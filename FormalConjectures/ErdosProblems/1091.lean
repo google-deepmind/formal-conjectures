@@ -54,8 +54,8 @@ least two diagonals?
 
 The first question was solved in the affirmative by Voss [Vo82].
 -/
-@[category research solved, AMS 5]
-theorem erdos_1091.parts.i : answer(True) ↔
+@[category research solved, question, AMS 5]
+theorem erdos_1091.parts.i :
     ∀ {V : Type*} [Finite V] (G : SimpleGraph V),
       G.CliqueFree 4 → G.chromaticNumber = 4 → HasOddCycleWithChords G 2 := by
   sorry
@@ -67,9 +67,9 @@ with at least $f(r)$ diagonals?
 
 An internal OpenAI model (see [APSSV26b]) has provided a negative answer to the second question.
 -/
-@[category research solved, AMS 5]
-theorem erdos_1091.parts.ii : answer(False) ↔
-    ∃ f : ℕ → ℕ, Tendsto f atTop atTop ∧
+@[category research solved, question, AMS 5]
+theorem erdos_1091.parts.ii :
+    ¬ ∃ f : ℕ → ℕ, Tendsto f atTop atTop ∧
       ∀ (r : ℕ) {V : Type*} [Finite V] (G : SimpleGraph V),
         G.chromaticNumber = 4 → G.IsLocallyColorable r 3 →
           HasOddCycleWithChords G (f r) := by
