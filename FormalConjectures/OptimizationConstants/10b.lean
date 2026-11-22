@@ -22,6 +22,7 @@ public import FormalConjecturesUtil
 
 *Reference:* [Tao's optimization constant 10b](https://teorth.github.io/optimizationproblems/constants/10b.html)
 
+Formulation from [MathWorld](https://mathworld.wolfram.com/GrothendiecksConstant.html):
 Let `m ∈ ℕ` and `A` be a complex `m × m` matrix such that for all complex numbers `s 1,...,s m`
 and `t 1,...,t m` satisfying `|s i|, |t j|≤ 1` it holds `|∑ (A i j) * (s i) * (t j)| ≤ 1`.
 Let `n ∈ ℕ` and `x 1,...,x m` and `y 1,...,y m` be complex vectors in `ℂ ^ n` with
@@ -38,6 +39,8 @@ these bounds.
 *Remarks:* Shifting to 0 indexing in this formalization to follow lean conventions.
 By zero padding, the square matrix formulation used in this file immediately generalizes to a
 rectangular matrix formulation.
+The inequality is normalized for matrices where the factor after the constant on the right hand
+side is one, captured by the matrix property (see `HasMatrixProperty`).
 [Tao's optimization constant 10b] asks for `m` and `n` to be positive integers.
 However, them being zero leads to trivial cases, so allowing `m n : ℕ` is an equivalent
 formulation, which is used here for simplicity.
@@ -48,7 +51,7 @@ formulation, which is used here for simplicity.
   Bol. Soc. Mat. São Paulo 8 (1953), 1-79.
 - [Haa87] U. Haagerup, A new upper bound for the complex Grothendieck constant,
   Israel J. Math. 60 (1987), 199–224.
-- [HJM26] Sharper Bounds for the Complex Grothendieck Constant, arXiv:2609.25462 [math.FA].
+- [HJM26] S. Heilman and C. Jones and G. Malavolta, Sharper Bounds for the Complex Grothendieck Constant, arXiv:2609.25462 [math.FA].
 - [Pis12] G. Pisier, Grothendieck’s theorem, past and present,
   Bull. Amer. Math. Soc. 49 (2012), 237-323.
 -/
@@ -61,7 +64,7 @@ open Complex Matrix
 open scoped InnerProductSpace
 
 /--
-The matrix property that appears in the complex Grothendieck inequality.
+The matrix property that normalizes the Grothendieck inequality. It expresses that the infinity norm of `A` is lesser or equal to one.
 
 Let `m ∈ ℕ` and `A` be a complex `m × m` matrix. Then it has the matrix property iff for all
 complex numbers `s 1,...,s m` and `t 1,...,t m` satisfying `|s i|, |t j|≤ 1` it holds
