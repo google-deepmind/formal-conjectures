@@ -84,9 +84,7 @@ theorem erdos_30.variants.erdos_turan :
 The proofs of Erdős–Turán [ErTu41] and Lindström [Li69] in fact give, for all $N$,
 $h(N) \le N^{1/2} + N^{1/4} + 1$.
 -/
-@[category research solved, AMS 11,
-  formal_proof using lean4 at
-    "https://github.com/aimer-qz/erdos-406-lean4-certified/blob/0fcaacaf4d1c1a6d726cfb287b4ee78f4e07060c/Erdos30.lean#L352"]
+@[category research solved, AMS 11]
 theorem erdos_30.variants.lindstrom (N : ℕ) :
     (h N : ℝ) ≤ (N : ℝ).sqrt + (N : ℝ) ^ (4⁻¹ : ℝ) + 1 := by
   sorry
