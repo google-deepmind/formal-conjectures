@@ -124,6 +124,7 @@ theorem x_eq_tan_sum_arctan (n : ℕ) (hn : 1 ≤ n) :
       congr_arg Complex.im hprod
   rw [x, Rat.cast_div, Rat.cast_intCast, Rat.cast_intCast, hre, him,
     mul_div_mul_left _ _ hR.ne', Real.tan_eq_sin_div_cos]
+
 /-- $\omega_n = A_n^2 + B_n^2 = \prod_{k=1}^n (1 + k^2)$, the norm of $Z_n$. -/
 def omega (n : ℕ) : ℕ := (A n).natAbs ^ 2 + (B n).natAbs ^ 2
 
