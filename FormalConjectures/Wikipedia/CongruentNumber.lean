@@ -43,6 +43,37 @@ theorem not_congruentNumber_1 : ¬ congruentNumber 1 := by
   sorry
 
 /--
+**Genocchi (1855), two-prime case:** if $p$ and $q$ are distinct primes with
+$p \equiv q \equiv 3 \pmod{8}$, then $pq$ is not a congruent number.
+
+*References:*
+- A. Genocchi (1855); see L. E. Dickson, *History of the Theory of Numbers*, Vol. II, Ch. XVI
+- [Wikipedia (Congruent number)](https://en.wikipedia.org/wiki/Congruent_number)
+- [Keith Conrad, *The congruent number problem*](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/congnumber.pdf)
+-/
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/EulersMules/congruent-numbers/blob/d60883c4c59beaee1c44fc47282038934c66a655/CongruentNumberPQ.lean#L1371"]
+theorem not_congruentNumber_pq {p q : ℕ} [Fact p.Prime] [Fact q.Prime]
+    (hp8 : p % 8 = 3) (hq8 : q % 8 = 3) (hpq : p ≠ q) :
+    ¬ congruentNumber (p * q) := by
+  sorry
+
+/--
+Consequently, $pq k^2$ is not a congruent number for any positive integer $k$.
+
+*References:*
+- A. Genocchi (1855); see L. E. Dickson, *History of the Theory of Numbers*, Vol. II, Ch. XVI
+- [Wikipedia (Congruent number)](https://en.wikipedia.org/wiki/Congruent_number)
+- [Keith Conrad, *The congruent number problem*](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/congnumber.pdf)
+-/
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/EulersMules/congruent-numbers/blob/d60883c4c59beaee1c44fc47282038934c66a655/CongruentNumberPQ.lean#L1362"]
+theorem not_congruentNumber_pq_sq {p q : ℕ} [Fact p.Prime] [Fact q.Prime]
+    (hp8 : p % 8 = 3) (hq8 : q % 8 = 3) (hpq : p ≠ q) {k : ℕ}
+    (hk : k ≠ 0) : ¬ congruentNumber (p * q * k ^ 2) := by
+  sorry
+
+/--
 The rational right triangle with side lengths $\frac{3}{2}$, $\frac{20}{3}$, and
 $\frac{41}{6}$ witnesses that $5$ is a congruent number.
 -/
