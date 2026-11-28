@@ -158,4 +158,169 @@ theorem erdos_620.variants.exponent_half :
       (n : ℝ) ^ ((1 : ℝ) / 2 - ε) ≤ (f n : ℝ) ∧ (f n : ℝ) ≤ (n : ℝ) ^ ((1 : ℝ) / 2 + ε) := by
   sorry
 
+
+/-- Any constant multiple of a logarithm is eventually
+bounded by any positive power of its argument. -/
+@[category API, AMS 5]
+theorem eventually_mul_log_le_rpow
+    (g : ℕ → ℝ) (hg : Tendsto g atTop atTop)
+    (C r : ℝ) (hr : 0 < r) :
+    ∀ᶠ n in atTop, C * Real.log (g n) ≤ (g n) ^ r := by
+
+  -- make constant positive
+  let D := max C 1
+  have hD : 0 < D := by
+    dsimp [D]
+    exact lt_of_lt_of_le zero_lt_one (le_max_right C 1)
+  have hCD : C ≤ D := le_max_left C 1
+
+  have ho :
+      (fun n : ℕ => Real.log (g n)) =o[atTop]
+        (fun n : ℕ => (g n) ^ r) :=
+    (isLittleO_log_rpow_atTop hr).comp_tendsto hg
+
+  have hb := ho.bound (one_div_pos.mpr hD)
+
+  filter_upwards [hb, tendsto_atTop.1 hg 1] with n hn hn1
+
+  have hg0 : 0 ≤ g n := by linarith
+  have hl : 0 ≤ Real.log (g n) :=
+    Real.log_nonneg hn1
+
+  change ‖Real.log (g n)‖ ≤
+    (1 / D) * ‖(g n) ^ r‖ at hn
+
+  rw [Real.norm_eq_abs, abs_of_nonneg hl,
+    Real.norm_eq_abs,
+    abs_of_nonneg (Real.rpow_nonneg hg0 r)] at hn
+
+  have hn' : Real.log (g n) ≤ (g n) ^ r / D := by
+    simpa [div_eq_mul_inv, mul_comm] using hn
+
+  calc
+    C * Real.log (g n) ≤ D * Real.log (g n) :=
+      mul_le_mul_of_nonneg_right hCD hl
+    _ ≤ (g n) ^ r := by
+      simpa [mul_comm] using (le_div_iff₀ hD).mp hn'
+
+/--
+Shearer's lower bound and the upper bound of Mubayi and
+Verstraëte together imply $f(n) = n^{1/2 + o(1)}$.
+-/
+@[category test, AMS 5]
+theorem erdos_620.tests.bounds_imply_exponent_half :
+    (type_of% erdos_620.variants.lower_shearer) →
+    (type_of% erdos_620.variants.upper_mubayi_verstraete) →
+    (type_of% erdos_620.variants.exponent_half) := by
+  intro hLower hUpper ε hε
+
+  -- Extract the constants from the Big-O bounds.
+  obtain ⟨CL, hL⟩ := hLower.bound
+  obtain ⟨CU, hU⟩ := hUpper.bound
+
+  -- Both n and log n tend to infinity.
+  have ht : Tendsto (fun n : ℕ => (n : ℝ))
+      atTop atTop :=
+    tendsto_natCast_atTop_atTop
+
+  have htLog : Tendsto (fun n : ℕ => Real.log (n : ℝ))
+      atTop atTop :=
+    Real.tendsto_log_atTop.comp ht
+
+  have htLogLog :
+      Tendsto (fun n : ℕ => Real.log (Real.log (n : ℝ)))
+        atTop atTop :=
+    Real.tendsto_log_atTop.comp htLog
+
+  -- CU * log n ≤ n ^ ε eventually.
+  have hUpperLog :=
+    eventually_mul_log_le_rpow
+      (fun n : ℕ => (n : ℝ)) ht CU ε hε
+
+  -- CL * log (log n) ≤ (log n) ^ (1/2) eventually.
+  have hLowerLog :=
+    eventually_mul_log_le_rpow
+      (fun n : ℕ => Real.log (n : ℝ))
+      htLog CL (1 / 2) (by norm_num)
+
+  -- Combine all eventual inequalities.
+  filter_upwards [
+    hL, hU, hUpperLog, hLowerLog,
+    tendsto_atTop.1 ht 1,
+    tendsto_atTop.1 htLog 1,
+    tendsto_atTop.1 htLogLog 1
+  ] with n hnL hnU hnUL hnLL hn hlog hloglog
+
+  have hnPos : 0 < (n : ℝ) := by linarith
+  have hlogPos : 0 < Real.log (n : ℝ) := by linarith
+  have hloglogPos :
+      0 < Real.log (Real.log (n : ℝ)) := by linarith
+  have hf : 0 ≤ (f n : ℝ) := by positivity
+
+  -- Remove norms from the lower bound.
+  change
+    ‖Real.sqrt ((n : ℝ) * Real.log n) /
+      Real.log (Real.log n)‖ ≤ CL * ‖(f n : ℝ)‖
+    at hnL
+
+  rw [Real.norm_eq_abs,
+    abs_of_nonneg
+      (div_nonneg (Real.sqrt_nonneg _) hloglogPos.le),
+    Real.norm_eq_abs, abs_of_nonneg hf] at hnL
+
+  -- Remove norms from the upper bound.
+  change
+    ‖(f n : ℝ)‖ ≤
+      CU * ‖Real.sqrt n * Real.log n‖ at hnU
+
+  rw [Real.norm_eq_abs, abs_of_nonneg hf,
+    Real.norm_eq_abs,
+    abs_of_nonneg
+      (mul_nonneg (Real.sqrt_nonneg _) hlogPos.le)]
+    at hnU
+
+  constructor
+
+  -- Lower bound: n ^ (1/2 - ε) ≤ f n.
+  · change
+      CL * Real.log (Real.log n) ≤
+        (Real.log n) ^ ((1 : ℝ) / 2) at hnLL
+
+    rw [← Real.sqrt_eq_rpow] at hnLL
+
+    have hsqrt : Real.sqrt (n : ℝ) ≤ (f n : ℝ) := by
+      apply le_of_mul_le_mul_right _
+        (Real.sqrt_pos.2 hlogPos)
+      calc
+        Real.sqrt (n : ℝ) * Real.sqrt (Real.log n)
+            = Real.sqrt ((n : ℝ) * Real.log n) :=
+              (Real.sqrt_mul hnPos.le _).symm
+        _ ≤ (CL * (f n : ℝ)) *
+              Real.log (Real.log n) :=
+              (div_le_iff₀ hloglogPos).mp hnL
+        _ = (f n : ℝ) *
+              (CL * Real.log (Real.log n)) := by ring
+        _ ≤ (f n : ℝ) * Real.sqrt (Real.log n) :=
+              mul_le_mul_of_nonneg_left hnLL hf
+
+    calc
+      (n : ℝ) ^ ((1 : ℝ) / 2 - ε)
+          ≤ (n : ℝ) ^ ((1 : ℝ) / 2) :=
+            Real.rpow_le_rpow_of_exponent_le hn (by linarith)
+      _ = Real.sqrt n := (Real.sqrt_eq_rpow _).symm
+      _ ≤ (f n : ℝ) := hsqrt
+
+  -- Upper bound: f n ≤ n ^ (1/2 + ε).
+  · change
+      CU * Real.log n ≤ (n : ℝ) ^ ε at hnUL
+    calc
+      (f n : ℝ) ≤ CU * (Real.sqrt n * Real.log n) := hnU
+      _ = Real.sqrt n * (CU * Real.log n) := by ring
+      _ ≤ Real.sqrt n * (n : ℝ) ^ ε :=
+            mul_le_mul_of_nonneg_left hnUL
+              (Real.sqrt_nonneg _)
+      _ = (n : ℝ) ^ ((1 : ℝ) / 2 + ε) := by
+            rw [Real.sqrt_eq_rpow,
+              Real.rpow_add hnPos]
+
 end Erdos620
