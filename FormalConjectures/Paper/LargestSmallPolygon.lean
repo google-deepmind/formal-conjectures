@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Maximum-area small polygons
@@ -32,10 +33,14 @@ References:
 * C. Bingane and M. J. Mossinghoff, *Small polygons with large area*,
   Journal of Global Optimization 88 (2024), 1035–1050.
   https://doi.org/10.1007/s10898-023-01329-1
+* R. L. Graham, *The largest small hexagon*, Journal of Combinatorial Theory,
+  Series A 18 (1975), 165–170. https://doi.org/10.1016/0097-3165(75)90004-7
 * D. Trela, *Maximum-Area Small Polygons of Even Order* (2026),
-  Theorem 1.1 and Section 2. https://arxiv.org/abs/2608.15666
+  Theorem 1 and Section 2. https://arxiv.org/abs/2608.15666v2
 * https://github.com/google-deepmind/formal-conjectures/issues/5303
 -/
+
+@[expose] public section
 
 open scoped EuclideanGeometry
 
@@ -106,7 +111,8 @@ theorem maximalArea_eq_convex_eq_hull (n : ℕ) (hn : 3 ≤ n) :
   sorry
 
 /-- At a hull maximum with $n \geq 3$, all $n$ entries are distinct extreme points
-and the diameter is $1$; see Proposition 2.3 in Trela's preprint. -/
+and the diameter is $1$. See Proposition 1 (Attainment, strict monotonicity, and
+extremality) in Section 2 of Trela's preprint. -/
 @[category textbook, AMS 52]
 theorem hull_maximizer_has_genuine_vertices (n : ℕ) (hn : 3 ≤ n)
     (p : Polygon ℝ² n) (hp : IsHullFeasible p) (ha : p.hullArea = hullMaximalArea n) :
@@ -120,12 +126,13 @@ theorem isMaximizer_iff_area_eq (n : ℕ) (hn : 3 ≤ n) (p : Polygon ℝ² n) :
     IsMaximizer p ↔ IsAdmissible p ∧ p.area = maximalArea n := by
   sorry
 
-/-- Determine the maximal area $A_n$ for every $n \geq 3$.
-The answer is a function of the order; its values below $3$ are unconstrained. -/
-@[category research open, AMS 52 90]
+/-- The unknown maximal area as a function of the number of vertices. -/
+def determine_maximalArea.answer : ℕ → ℝ := sorry
+
+/-- What is the maximal area $A_n$ for each $n \geq 3$? -/
+@[category research open, question value, AMS 52 90]
 theorem determine_maximalArea :
-    let a : ℕ → ℝ := answer(sorry)
-    ∀ n : ℕ, 3 ≤ n → maximalArea n = a n := by
+    ∀ n : ℕ, 3 ≤ n → maximalArea n = determine_maximalArea.answer n := by
   sorry
 
 /-- For odd $n \geq 3$, Reinhardt's maximal area is
@@ -148,8 +155,8 @@ theorem quadrilateral_infinitely_many_maximizers :
       ∀ i j, i ≠ j → ¬ (p i).Congruent (p j) := by
   sorry
 
-/-- The proposed even-order theorem in Trela's preprint: for every even
-$n \geq 8$, there is exactly one congruence class of global maximizers. -/
+/-- For every even $n \geq 8$, Trela's preprint proposes that there is exactly one
+congruence class of global maximizers. Graham proved uniqueness for $n = 6$. -/
 @[category research open, AMS 52 90]
 theorem unique_maximizer_even (n : ℕ) (hn : 8 ≤ n) (heven : Even n) :
     HasUniqueMaximizer n := by
