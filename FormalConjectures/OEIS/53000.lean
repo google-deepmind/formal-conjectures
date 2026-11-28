@@ -52,9 +52,11 @@ theorem a_3 : a 3 = 2 := tsub_eq_of_eq_add <| IsLeast.csInf_eq <| by decide
 theorem a_4 : a 4 = 1 := tsub_eq_of_eq_add <| IsLeast.csInf_eq <| by decide
 
 /--
-OEIS credits Jianglin Luo (September 22, 2023) with the conjecture that
-$a(n) \le 1 + \phi(n)$ for $n > 0$. For $n \ge 2$ this implies the part of Oppermann's
-conjecture asking for a prime between $n^2$ and $n(n+1)$.
+"Conjecture: $a(n) \le 1+\phi(n) = 1+\mathrm{A000010}(n)$, for $n>0$."
+— Jianglin Luo, September 22, 2023 (OEIS A053000).
+
+For $n \ge 2$ this bound implies the part of Oppermann's conjecture asking for a prime
+between $n^2$ and $n(n+1)$.
 -/
 @[category research open, AMS 11]
 theorem conjecture (n : ℕ) (hn : 0 < n) : a n ≤ 1 + n.totient := by
