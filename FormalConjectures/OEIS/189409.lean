@@ -50,13 +50,39 @@ theorem a_3 : a 3 = 901 := by simp [a]
 @[category test, AMS 11]
 theorem a_4 : a 4 = 44101 := by simp [a]
 
+@[category API, AMS 11]
+private lemma kthPrimorial_nine : Nat.kthPrimorial 9 = 223092870 := by
+  have hnth : ∀ p k, p.Prime → Nat.count Nat.Prime p = k → Nat.nth Nat.Prime k = p := by
+    intro p k hp hk
+    rw [← hk]
+    exact Nat.nth_count hp
+  have h4 : Nat.nth Nat.Prime 4 = 11 := hnth 11 4 (by decide) (by decide)
+  have h5 : Nat.nth Nat.Prime 5 = 13 := hnth 13 5 (by decide) (by decide)
+  have h6 : Nat.nth Nat.Prime 6 = 17 := hnth 17 6 (by decide) (by decide)
+  have h7 : Nat.nth Nat.Prime 7 = 19 := hnth 19 7 (by decide) (by decide)
+  have h8 : Nat.nth Nat.Prime 8 = 23 := hnth 23 8 (by decide) (by decide)
+  simp only [Nat.kthPrimorial_succ, h4, h5, h6, h7, h8]
+  norm_num
+
 /--
 It is unknown whether or not numbers in this sequence are always squarefree.
 - _John M. Campbell_, Apr 21 2011
+
+Answer: false. For $n = 9$,
+$a(9) = (p_9\#)^2 + 1 = 223092870^2 + 1 = 49770428644836901 = 29^2 \cdot 59180057841661$
+is divisible by $29^2$.
 -/
-@[category research open, question, AMS 11]
-theorem conjecture_1 : ∀ n : ℕ, Squarefree (a n) := by
-  sorry
+@[category research solved, question, AMS 11]
+theorem conjecture_1 : ¬ ∀ n : ℕ, Squarefree (a n) := by
+  intro h
+  have h9 : Squarefree (a 9) := h 9
+  have hdvd : 29 * 29 ∣ a 9 := by
+    refine ⟨59180057841661, ?_⟩
+    rw [a, kthPrimorial_nine]
+    norm_num
+  have hu : IsUnit (29 : ℕ) := h9 29 hdvd
+  rw [Nat.isUnit_iff] at hu
+  omega
 
 /--
 It is unknown whether or not there exist infinitely many primes in this sequence.
