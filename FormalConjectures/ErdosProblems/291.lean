@@ -76,14 +76,18 @@ theorem erdos_291.parts.ii :
   sorry
 
 /--
-More generally, if the leading digit of $n$ in base $p$ is $p-1$ then $p\mid (a_n,L_n)$. There is
-in fact a necessary and sufficient condition: a prime $p\leq n$ divides $(a_n,L_n)$ if and only if
-$p$ divides the numerator of $1+\cdots+\frac{1}{k}$, where $k$ is the leading digit of $n$ in base
-$p$. This can be seen by writing $a_n = \frac{L_n}{1}+\cdots+\frac{L_n}{n}$ and observing that the
-right-hand side is congruent to $1+\cdots+1/k$ modulo $p$. (The previous claim about $p-1$ follows
-immediately from Wolstenholme's theorem.)
+More generally, if $p$ is an odd prime and the leading digit of $n$ in base $p$ is $p-1$ then
+$p\mid (a_n,L_n)$. There is in fact a necessary and sufficient condition: a prime $p\leq n$ divides
+$(a_n,L_n)$ if and only if $p$ divides the numerator of $1+\cdots+\frac{1}{k}$, where $k$ is the
+leading digit of $n$ in base $p$. This can be seen by writing
+$a_n = \frac{L_n}{1}+\cdots+\frac{L_n}{n}$ and observing that the right-hand side is congruent to
+$\frac{L_n}{q}\left(1+\cdots+1/k\right)$ modulo $p$, where $q = p^{\lfloor \log_p n \rfloor}$, and
+$\frac{L_n}{q}$ is not divisible by $p$. (The previous claim about $p-1$ follows from
+Wolstenholme's theorem for $p \geq 5$, and directly for $p = 3$; it fails for $p = 2$, where
+$k = 1$.)
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000053"]
 theorem erdos_291.variants.steinerberger_generalization (n p : ℕ) (hp : p.Prime) (hpn : p ≤ n) :
     let k := n / p ^ Nat.log p n;
     p ∣ Nat.gcd (a n) (L n) ↔ (p : ℤ) ∣ (∑ i ∈ Finset.Icc 1 k, (1 : ℚ) / i).num := by
