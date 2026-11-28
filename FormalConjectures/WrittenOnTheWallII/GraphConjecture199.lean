@@ -53,6 +53,30 @@ theorem conjecture199 (G : SimpleGraph α) (h : G.Connected)
     ∃ a b : α, ∃ p : G.Walk a b, p.IsHamiltonian := by
   sorry
 
+/--
+WOWII Conjecture 199 holds when `κ(G) ≤ 1`. Indeed `tree(G) ≤ κ(G) + 2 ≤ 3`, and every connected
+graph whose induced trees have at most three vertices has a Hamiltonian path
+(`conjecture199.variants.largestInducedTreeSize_le_three`).
+-/
+@[category research solved, AMS 5]
+theorem conjecture199.variants.vertexConnectivity_le_one (G : SimpleGraph α) (h : G.Connected)
+    (hκ1 : vertexConnectivity G ≤ 1)
+    (hκ : largestInducedTreeSize G - 2 ≤ vertexConnectivity G) :
+    ∃ a b : α, ∃ p : G.Walk a b, p.IsHamiltonian := by
+  sorry
+
+/--
+A connected graph whose induced trees have at most three vertices has a Hamiltonian path. Such a
+graph has no independent set of size three: a shortest path between two non-adjacent vertices, or
+a claw, would give an induced tree on four vertices. A longest-path rotation argument then gives
+a Hamiltonian path.
+-/
+@[category research solved, AMS 5]
+theorem conjecture199.variants.largestInducedTreeSize_le_three (G : SimpleGraph α)
+    (h : G.Connected) (ht : largestInducedTreeSize G ≤ 3) :
+    ∃ a b : α, ∃ p : G.Walk a b, p.IsHamiltonian := by
+  sorry
+
 -- Sanity checks
 
 /-- The `largestInducedTreeSize` is nonneg. -/
