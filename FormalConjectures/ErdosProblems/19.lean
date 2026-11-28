@@ -241,7 +241,8 @@ least three of the copies of $K_n$ together meet at most ten of the copies, and 
 every $n \le 10$ (see also [KPS23, Theorem 5]). Romero and Alonso-Pecina [RoAl14] extended the
 verification to $n \le 12$, and [KPS23] re-verified it with a SAT solver.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000067"]
 theorem erdos_19.variants.le_ten :
     ∀ (V : Type) (n : ℕ) (C : EFLConfig V n), n ≤ 10 → C.graph.chromaticNumber = n := by
   sorry
