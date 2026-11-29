@@ -25,35 +25,38 @@ public import FormalConjectures.Wikipedia.InverseGalois
 This file states the Main Conjecture [DD97, §2.2], which implies all of them:
 
 ```text
-               ┌────────────┐
-               │ Main Conj. │
-               └────────────┘
-                 │        │
-        ┌────────┘        └────────┐
-        ▼                          ▼
- ┌─────────────┐          ┌─────────────────┐
- │ RIGP / K(T) │          │ Split EP / K(T) │
- └─────────────┘          └─────────────────┘
-        │                          ▲
-        │                          ▼
-        │                 ┌─────────────────┐
-        │                 │ Split EP / hilb │
-        │                 └─────────────────┘
-        │                    │           │
-        ▼                    │           ▼
- ┌─────────────┐             │        ┌──────┐
- │ IGP / hilb  │ ◀───────────┘        │ FrVo │
- └─────────────┘                      └──────┘
-        │                                │
-        ▼                                ▼
-     ┌─────┐                          ┌─────┐
-     │ IGP │                          │ SHA │
-     └─────┘                          └─────┘
+                            ┌───────────────────┐
+                            │    Main Conj.     │
+                            │ (main_conjecture) │
+                            └───────────────────┘
+                                 │         │
+                    ┌────────────┘         └────────────┐
+                    ▼                                   ▼
+            ┌────────────────┐                ┌────────────────────┐
+            │  RIGP / K(T)   │                │  Split EP / K(T)   │
+            │ (rigp_ratFunc) │                │ (split_ep_ratFunc) │
+            └────────────────┘                └────────────────────┘
+                    │                                   ▲
+                    │                                   ▼
+                    │                       ┌───────────────────────┐
+                    │                       │    Split EP / hilb    │
+                    │                       │ (split_ep_hilbertian) │
+                    │                       └───────────────────────┘
+                    │                             │           │
+                    ▼                             │           ▼
+           ┌──────────────────┐                   │  ┌──────────────────┐
+           │    IGP / hilb    │ ◀─────────────────┘  │  Fried–Völklein  │
+           │ (igp_hilbertian) │                      │ (fried_volklein) │
+           └──────────────────┘                      └──────────────────┘
+                    │                                         │
+                    ▼                                         ▼
+┌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┐      ┌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┐
+╎                  IGP                   ╎      ╎        Shafarevich        ╎
+╎ (InverseGalois.inverse_galois_problem) ╎      ╎ (Shafarevich.shafarevich) ╎
+└╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘      └╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘
 ```
 
-Here "hilb" means "over every Hilbertian field". The nodes are `main_conjecture`, `rigp_ratFunc`,
-`split_ep_ratFunc`, `split_ep_hilbertian`, `igp_hilbertian`, `fried_volklein`,
-`Shafarevich.shafarevich` (SHA), and `InverseGalois.inverse_galois_problem` (IGP).
+Here "hilb" means "over every Hilbertian field". Dashed boxes are stated in other files.
 
 Mathlib has no free profinite groups. As for `Shafarevich.shafarevich`, we state "pro-free" with
 Iwasawa's criterion [DD97, Th. 2.1], [FJ08, Cor. 24.8.3]: for a countable field $K$, $G_K$ is
