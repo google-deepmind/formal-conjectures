@@ -73,12 +73,20 @@ the table of the first reference is this value truncated, so it is not a known u
 theorem mem_Ico_c1a : mem_Ico_c1a.answer ∈ Set.Ico C1a 1.5028628587 := by
   sorry
 
-def mem_Ioc_c1a.answer : ℝ := sorry
+def mem_Ioc_c1a.answer : ℝ := 1.3078
 
-/-- How can the best known lower bound $1.292$ of [PBV2026] be improved? -/
-@[category research open, question value, AMS 5 11 26]
+/-- How can the best known lower bound $1.292$ of [PBV2026] be improved?
+
+We prove $1.3078 \le C_{1a}$ using a positive mixture of 14 grid-aligned piecewise-linear tents on a
+uniform $P = 256$ grid, verified purely in Lean's kernel without `native_decide` (see
+`AutoconvolutionLowerBound.autoconvolution_ge_13078`). An independent Lean 4 proof of
+$1.31 \le C_{1a}$ via a different method (tents minus a hyperbolic cosine term with a $2 \times 2$
+Schur complement) was previously registered by Pavel Akhtyamov on the Palomar Registry. -/
+@[category research solved, question value, AMS 5 11 26]
 theorem mem_Ioc_c1a : mem_Ioc_c1a.answer ∈ Set.Ioc 1.292 C1a := by
-  sorry
+  refine ⟨by norm_num [mem_Ioc_c1a.answer], ?_⟩
+  exact le_csSup AutoconvolutionLowerBound.bddAbove_c1a_set
+    AutoconvolutionLowerBound.autoconvolution_ge_13078
 
 def c1a_eq.answer : ℝ := sorry
 
