@@ -51,7 +51,7 @@ set_option linter.style.formal_proof_palomar false in
 $$g(k,n) \sim \frac{n^2}{k-1}.$$
 The conjecture was proved by Dixmier [Di90]. -/
 @[category research solved, question, AMS 11, formal_proof using lean4 at
-  "https://github.com/Jayyhk/erdos-lean/blob/81159e5b05b427ecb717aa1f689f7e4d1ea86c3f/problems/433/Erdos433.lean#L6629"]
+  "https://github.com/Ellweb3/erdos-433-fc-bridge/blob/bf3da3e47cc2c597d70fd0ee8ac064379af3346a/Erdos433Bridge.lean#L144"]
 theorem erdos_433 : ∀ k, 2 ≤ k →
     Tendsto (fun n : ℕ => (g k n : ℝ) / ((n : ℝ) ^ 2 / ((k : ℝ) - 1))) atTop (𝓝 1) := by
   sorry
