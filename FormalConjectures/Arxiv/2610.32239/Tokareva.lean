@@ -46,8 +46,10 @@ when $|W_f(\omega)| = 2^{n/2}$ for every $\omega$. Its algebraic degree is at mo
 the evaluation of a polynomial over $\mathbb{F}_2$ of total degree at most $d$, which is
 equivalent to the degree of its algebraic normal form.
 
-Both conjectures are false [arxiv/2610.32239]. The paper's counterexamples, with the family in
-every even dimension $n \ge 8$, are proved in Lean 4 in [Go26].
+Both conjectures are false [arxiv/2610.32239]. [Go26] proves in Lean 4 the paper's
+counterexamples to the first conjecture, with the family in every even dimension $n \ge 8$, and
+its counterexample to the second conjecture in dimension $10$. The paper's counterexamples to the
+second conjecture for even $n \ge 12$ are not formalized there.
 -/
 
 @[expose] public section
@@ -115,7 +117,8 @@ theorem tokareva_conjecture :
 
 /--
 The counterexample of [arxiv/2610.32239]: $x_1x_2(x_3x_4 + x_5x_6 + x_7x_8)$ is not a sum of two
-bent functions on $\mathbb{F}_2^8$.
+bent functions on $\mathbb{F}_2^8$. In [Go26] this is
+[`f8_not_isBentSum`](https://github.com/innov8ion/tokareva-bent-counterexamples/blob/105292f972eff7afd3ce695814c0c59bcd17dc3c/Tokareva/Eight.lean#L97).
 -/
 @[category research solved, AMS 6 94, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000015"]
@@ -140,8 +143,12 @@ theorem tokareva_conjecture.variants.even_ge_eight (n : ℕ) (hn : Even n) (h8 :
 $\mathbb{F}_2^n$ of algebraic degree at most $n/2 - 1$ with a nonzero period is a derivative
 $g(x) + g(x + a)$ of a bent function $g$.
 
-The three hypotheses are necessary: every derivative of a bent function in a nonzero direction
-has them. Potapov [Po23] showed that the conjecture fails for large $n$ by a counting argument,
+For $n \ge 4$ the three hypotheses are necessary: every derivative of a bent function in a
+nonzero direction has them. The degree bound comes from Rothaus's bound for bent functions
+[arxiv/2610.32239, Proposition 2.3] and fails for $n = 2$: on $\mathbb{F}_2^2$ the function
+$x_1x_2$ is bent and its derivative in the direction $(1, 0)$ is $x_2$, of degree
+$1 > n/2 - 1 = 0$. Potapov [Po23] showed that the conjecture fails for large $n$ by a counting
+argument,
 and Feng, Jiang, Li, Li and Tang give explicit counterexamples for every even $n \ge 10$
 [arxiv/2610.32239, Theorem 4.7]: $x_2 + f_8(x_3, \dots, x_{10})$ on $\mathbb{F}_2^{10}$ is
 balanced, has degree $4$ and the period $e_1$, but is not a derivative of a bent function. Some
