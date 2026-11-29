@@ -31,7 +31,7 @@ independence are exactly the simplicial vertices. When `δ(G) ≥ 2`, the right-
 
 *References:*
 - [E. DeLaViña, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)
-- [Hu26] D. Huang, [Simplicial leaves and Graffiti.pc Conjecture 162](https://github.com/ihateSAS/wowii162-lean/blob/b0abb4055b3c8d0a2e3419f9957b92810e105ff6/wowii162.pdf), 2026.
+- [Hu26] D. Huang, [Simplicial leaves and Graffiti.pc Conjecture 162](https://github.com/p-form/wowii162-lean/blob/b0abb4055b3c8d0a2e3419f9957b92810e105ff6/wowii162.pdf), 2026.
 -/
 
 @[expose] public section
@@ -61,7 +61,7 @@ The factor `⌊1/δ(G)⌋` is `1` when `δ(G) = 1` and `0` otherwise. Proved in 
 Lean file proves this statement with the definitions of `Ls` and `indepNeighborsCard` used here.
 -/
 @[category research solved, AMS 5,
-  formal_proof using lean4 at "https://github.com/ihateSAS/wowii162-lean/blob/b0abb4055b3c8d0a2e3419f9957b92810e105ff6/WOWII162.lean#L282"]
+  formal_proof using lean4 at "https://github.com/p-form/wowii162-lean/blob/b0abb4055b3c8d0a2e3419f9957b92810e105ff6/WOWII162.lean#L282"]
 theorem conjecture162 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected) :
     (freqMinIndepNeighbors G : ℝ) * ⌊1 / (G.minDegree : ℝ)⌋ ≤ Ls G := by
   sorry
