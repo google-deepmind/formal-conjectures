@@ -44,11 +44,21 @@ $$\lim_{k\to\infty} \frac{a_k}{k^2} = c$$
 for some $c \neq 0$?
 
 Erdős and Graham conjectured a negative answer to this question [ErGr80].
+This was answered affirmatively by Liang Wan Yiu David (2026), with limiting constant
+$c = 1/10000$; the linked Lean proof establishes the statement in its cofinite pointwise-sum
+formulation.
 
 "Minimal basis of order $2$" is formalised as `Minimal` for the predicate
 `Set.IsAsymptoticAddBasisOfOrder · 2` on sets of naturals ordered by inclusion.
 -/
-@[category research open, question, AMS 5 11]
+-- A Palomar entry for this proof is pending: its mechanical verification passed, but the
+-- Challenge rendering step hit Palomar's disk cap (run 45686059653, 2026-11-25), which Palomar
+-- classifies as a retryable infrastructure fault. Replace this opt-out with the Palomar link
+-- once the entry is registered.
+set_option linter.style.formal_proof_palomar false in
+@[category research solved, question, AMS 5 11,
+  formal_proof using lean4 at
+    "https://github.com/davidlueng986-alt/erdos-326-lean-proof/blob/70c8cd1bad641f449a8532ea8e874e241387daca/lean/Erdos326/Statement.lean#L22"]
 theorem erdos_326 : ∃ (a : ℕ → ℕ), StrictMono a ∧
     Minimal (fun A : Set ℕ ↦ A.IsAsymptoticAddBasisOfOrder 2) (Set.range a) ∧
       ∃ (c : ℝ), c ≠ 0 ∧ Tendsto (fun n ↦ (a n : ℝ) / n ^ 2) atTop (𝓝 c) := by
