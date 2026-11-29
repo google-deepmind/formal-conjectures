@@ -59,6 +59,12 @@ theorem a_3 : a 3 = 0 := by
 theorem a_4 : a 4 = -40 := by
   delta a; norm_num [Finset.prod]
 
+private def reIm : ℕ → ℤ × ℤ
+  | 0 => (1, 0)
+  | n + 1 =>
+    let (r, im) := reIm n
+    (r - (n + 1 : ℤ) * im, im + (n + 1 : ℤ) * r)
+
 /--
 Numerical calculation suggests that a similar division holds in this case.
 Type 1: primes p that do not divide any element of the sequence {$a(n)$}.
@@ -71,7 +77,109 @@ In particular, if $p$ is an odd prime then $p$ divides $a(p)$. For $p=2$, $2$ di
 @[category textbook, AMS 11]
 theorem prime_divides_some_term (p : ℕ) (hp : p.Prime) :
     ∃ n : ℕ, a n ≠ 0 ∧ (p : ℤ) ∣ a n := by
-  sorry
+  by_cases hp2 : p = 2
+  · subst hp2
+    exact ⟨4, by rw [a_4]; decide, by rw [a_4]; decide⟩
+  · have prod_eq_reIm : ∀ n : ℕ,
+        (Finset.range (n + 1)).prod (fun k : ℕ => (1 : ℂ) + (k : ℂ) * I) =
+          ((reIm n).1 : ℂ) + ((reIm n).2 : ℂ) * I := by
+      intro n
+      induction n with
+      | zero => simp [reIm]
+      | succ n ih =>
+        rw [Finset.prod_range_succ, ih]
+        simp only [reIm]
+        push_cast
+        linear_combination ((n : ℂ) + 1) * ((reIm n).2 : ℂ) * Complex.I_sq
+    have a_eq_reIm_snd : ∀ n : ℕ, a n = (reIm n).2 := by
+      intro n
+      unfold a
+      dsimp only
+      rw [prod_eq_reIm]
+      have him : (((reIm n).1 : ℂ) + ((reIm n).2 : ℂ) * I).im = ((reIm n).2 : ℝ) := by
+        simp
+      rw [him, Int.floor_intCast]
+    have reIm_sq_pos : ∀ n : ℕ, 0 < (reIm n).1 ^ 2 + (reIm n).2 ^ 2 := by
+      intro n
+      induction n with
+      | zero => simp [reIm]
+      | succ n ih =>
+        simp only [reIm]
+        have h : ((reIm n).1 - ((n : ℤ) + 1) * (reIm n).2) ^ 2 +
+            ((reIm n).2 + ((n : ℤ) + 1) * (reIm n).1) ^ 2 =
+            (1 + ((n : ℤ) + 1) ^ 2) * ((reIm n).1 ^ 2 + (reIm n).2 ^ 2) := by ring
+        rw [h]
+        exact mul_pos (by positivity) ih
+    have hodd : p % 2 = 1 := by
+      rcases hp.eq_two_or_odd with rfl | h
+      · exact absurd rfl hp2
+      · exact h
+    set m := p / 2
+    have hpm : p = 2 * m + 1 := by omega
+    let ImDiv : ℂ → Prop := fun z => ∃ x y : ℤ, z = (x : ℂ) + (((p : ℤ) * y : ℤ) : ℂ) * I
+    have imDiv_one : ImDiv 1 := ⟨1, 0, by simp⟩
+    have imDiv_mul : ∀ {z₁ z₂ : ℂ}, ImDiv z₁ → ImDiv z₂ → ImDiv (z₁ * z₂) := by
+      rintro z₁ z₂ ⟨x₁, y₁, rfl⟩ ⟨x₂, y₂, rfl⟩
+      refine ⟨x₁ * x₂ - (p : ℤ) * (p : ℤ) * y₁ * y₂, x₁ * y₂ + x₂ * y₁, ?_⟩
+      push_cast
+      linear_combination (p : ℂ) ^ 2 * (y₁ : ℂ) * (y₂ : ℂ) * Complex.I_sq
+    have imDiv_pair : ∀ {k : ℕ}, k ≤ p →
+        ImDiv (((1 : ℂ) + (k : ℂ) * I) * ((1 : ℂ) + ((p - k : ℕ) : ℂ) * I)) := by
+      intro k hk
+      refine ⟨1 - (k : ℤ) * ((p - k : ℕ) : ℤ), 1, ?_⟩
+      have hpk : ((p - k : ℕ) : ℂ) = (p : ℂ) - (k : ℂ) := Nat.cast_sub hk
+      push_cast
+      rw [hpk]
+      linear_combination ((k : ℂ) * ((p : ℂ) - (k : ℂ))) * Complex.I_sq
+    have hdvd_prev : (p : ℤ) ∣ a (2 * m) := by
+      rw [a_eq_reIm_snd]
+      let f : ℕ → ℂ := fun k => (1 : ℂ) + (k : ℂ) * I
+      have hprod : (Finset.range (2 * m + 1)).prod f =
+          (Finset.range m).prod (fun k => f (k + 1) * f (p - (k + 1))) := by
+        rw [Finset.prod_range_succ']
+        simp only [f, Nat.cast_zero, zero_mul, add_zero, mul_one]
+        rw [two_mul, Finset.prod_range_add, Finset.prod_mul_distrib]
+        congr 1
+        rw [← Finset.prod_range_reflect (fun k => (1 : ℂ) + ((m + k + 1 : ℕ) : ℂ) * I) m]
+        apply Finset.prod_congr rfl
+        intro k hk
+        rw [Finset.mem_range] at hk
+        have hidx : m + (m - 1 - k) + 1 = p - (k + 1) := by omega
+        rw [hidx]
+      have hdiv : ImDiv ((Finset.range (2 * m + 1)).prod f) := by
+        rw [hprod]
+        refine Finset.prod_induction _ ImDiv (fun _ _ ha hb => imDiv_mul ha hb) imDiv_one ?_
+        intro k hk
+        rw [Finset.mem_range] at hk
+        exact imDiv_pair (by omega)
+      rcases hdiv with ⟨x, y, hxy⟩
+      have hre : (Finset.range (2 * m + 1)).prod f =
+          ((reIm (2 * m)).1 : ℂ) + ((reIm (2 * m)).2 : ℂ) * I := prod_eq_reIm (2 * m)
+      have him : (((reIm (2 * m)).1 : ℂ) + ((reIm (2 * m)).2 : ℂ) * I).im =
+          ((x : ℂ) + ((((p : ℤ) * y : ℤ) : ℂ) * I)).im := by
+        rw [← hre, hxy]
+      simp only [add_im, intCast_im, mul_im, intCast_re, I_re, I_im, mul_zero, mul_one,
+        zero_add, add_zero] at him
+      exact ⟨y, by exact_mod_cast him⟩
+    by_cases h0 : a (2 * m) = 0
+    · refine ⟨2 * m + 1, ?_, ?_⟩
+      · rw [a_eq_reIm_snd]
+        simp only [reIm]
+        have him0 : (reIm (2 * m)).2 = 0 := by rwa [a_eq_reIm_snd] at h0
+        rw [him0, zero_add]
+        have hpos := reIm_sq_pos (2 * m)
+        rw [him0] at hpos
+        have hrne : (reIm (2 * m)).1 ≠ 0 := by
+          intro hr
+          rw [hr] at hpos
+          norm_num at hpos
+        exact mul_ne_zero (by positivity) hrne
+      · rw [a_eq_reIm_snd]
+        simp only [reIm]
+        have him0 : (reIm (2 * m)).2 = 0 := by rwa [a_eq_reIm_snd] at h0
+        rw [him0, zero_add, hpm]
+        exact ⟨(reIm (2 * m)).1, by push_cast; ring⟩
+    · exact ⟨2 * m, h0, hdvd_prev⟩
 
 set_option linter.style.formal_proof_palomar false in
 /--
