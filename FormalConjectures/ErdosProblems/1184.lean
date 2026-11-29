@@ -132,7 +132,8 @@ Take $x=n$, $h=y=k$ and $1/2<\theta<1/\alpha$: since $\log k/\log n\to 1/\alpha$
 $k\geq n^\theta$; and $u\to\alpha$, so $\sigma\to1$ and the error term tends to $0$. Then
 $\Psi(n,k)/n\to\rho(\alpha)$ by $\Psi(x,y)\sim x\rho(u)$ [Hi86] and the continuity of $\rho$.
 Without the Riemann Hypothesis, [Yo24, Theorem 1.1] (for $\theta>17/30$) gives $1<\alpha<30/17$
-the same way. For $\alpha\geq2$ the interval is shorter than $\sqrt n$, and the problem is open.
+the same way. For $\alpha\geq2$ there is no fixed $\theta$ with $1/2<\theta<1/\alpha$, so
+[Yo24, Theorem 1.3] no longer gives the asymptotic, and the problem is open.
 -/
 @[category research solved, AMS 11]
 theorem erdos_1184.variants.alpha_lt_two :
