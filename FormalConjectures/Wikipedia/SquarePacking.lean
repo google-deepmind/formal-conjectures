@@ -158,24 +158,24 @@ theorem three_square_packing_in_circle_bound :
   let embs : Fin 3 → (ℝ² ≃ᵢ ℝ²) :=
     ![shift (-1) (-13 / 16), shift 0 (-13 / 16), shift (-1 / 2) (3 / 16)]
   refine ⟨⟨embs, ?_, ?_⟩⟩
-· intro i j hij
-  rw [Set.disjoint_left]
-rintro p ⟨q, ⟨hq0, hq0', hq1, hq1'⟩, rfl⟩ ⟨r, ⟨hr0, hr0', hr1, hr1'⟩, hqr⟩
-have h0 := congr_arg (fun x : ℝ² => x 0) hqr
-have h1 := congr_arg (fun x : ℝ² => x 1) hqr
-fin_cases i <;> fin_cases j
-all_goals first
-  | exact absurd rfl hij
-| (simp [embs, shift] at h0 h1; linarith)
-· intro i p hp
-  rcases hp with ⟨q, ⟨hq0, hq0', hq1, hq1'⟩, rfl⟩
-have hr : (((5 * NNReal.sqrt 17) / 16 : ℝ≥0) : ℝ) ^ 2 = 425 / 256 := by
-  rw [← NNReal.coe_pow, div_pow, mul_pow, NNReal.sq_sqrt]
+  · intro i j hij
+    rw [Set.disjoint_left]
+    rintro p ⟨q, ⟨hq0, hq0', hq1, hq1'⟩, rfl⟩ ⟨r, ⟨hr0, hr0', hr1, hr1'⟩, hqr⟩
+    have h0 := congr_arg (fun x : ℝ² => x 0) hqr
+    have h1 := congr_arg (fun x : ℝ² => x 1) hqr
+    fin_cases i <;> fin_cases j
+    all_goals first
+      | exact absurd rfl hij
+      | (simp [embs, shift] at h0 h1; linarith)
+  · intro i p hp
+    rcases hp with ⟨q, ⟨hq0, hq0', hq1, hq1'⟩, rfl⟩
+    have hr : (((5 * NNReal.sqrt 17) / 16 : ℝ≥0) : ℝ) ^ 2 = 425 / 256 := by
+      rw [← NNReal.coe_pow, div_pow, mul_pow, NNReal.sq_sqrt]
       push_cast
       norm_num
-  change (embs i q) 0 ^ 2 + (embs i q) 1 ^ 2 < (((5 * NNReal.sqrt 17) / 16 : ℝ≥0) : ℝ) ^ 2
-rw [hr]
-fin_cases i <;> simp [embs, shift] <;> nlinarith
+    change (embs i q) 0 ^ 2 + (embs i q) 1 ^ 2 < (((5 * NNReal.sqrt 17) / 16 : ℝ≥0) : ℝ) ^ 2
+    rw [hr]
+    fin_cases i <;> simp [embs, shift] <;> nlinarith
 
 noncomputable def least_three_square_packing_in_circle.answer : ℝ≥0 := (5 * NNReal.sqrt 17) / 16
 
