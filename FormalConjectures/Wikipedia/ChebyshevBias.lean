@@ -75,12 +75,14 @@ theorem littlewood_mod_four_sign_changes :
       {n : ℕ | n.primeCountingMod 4 3 < n.primeCountingMod 4 1}.Infinite := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Conditional refutation of the Knapowski–Turán natural-density conjecture (Kaczorowski 1995):
 assuming the Generalized Riemann Hypothesis for $L(s, \chi_4)$, the set of $n \in \mathbb{N}$ with
 $\pi(n; 4, 3) > \pi(n; 4, 1)$ does not have natural density $1$. (Ford, Konyagin, and Lamzouri,
 `arXiv:1204.6715`, showed that hypothetical off-critical zeros could make the natural density $0$
 or $1$.) -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/ChironTheCentaur/rh-lab-littlewood-mod4/blob/8d2113a395e5143972391a5061aa7387f2b48586/LeanClassics/ChebyshevMod4Density.lean#L463"]
 theorem knapowski_turan_natural_density_false
     (hGRH : ∀ s : ℂ, 0 < s.re → s.re < 1 →
       DirichletCharacter.LFunction (ZMod.χ₄.ringHomComp (Int.castRingHom ℂ)) s = 0 →
