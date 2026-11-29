@@ -45,11 +45,28 @@ namespace Erdos150
 /-- A *minimal cut* of a graph `G` is a minimal set `T` of vertices whose removal disconnects
 `G`, that is, `G - T` fails to be preconnected while `G - S` is preconnected for every `S ⊂ T`. -/
 def IsMinimalCut {V : Type*} (G : SimpleGraph V) (T : Set V) : Prop :=
-  ¬ (G.induce Tᶜ).Preconnected ∧ ∀ S ⊂ T, (G.induce Sᶜ).Preconnected
+  G.IsMinimalVertexCut T
 
 /-- The maximum number $c(n)$ of minimal cuts a graph on $n$ vertices can have. -/
 noncomputable def maxMinimalCuts (n : ℕ) : ℕ :=
   sSup {k | ∃ G : SimpleGraph (Fin n), {T : Set (Fin n) | IsMinimalCut G T}.ncard = k}
+
+/-- The number of minimal cuts of any graph on $n$ vertices is at most $c(n)$. -/
+@[category API, AMS 5]
+theorem ncard_minimalCuts_le {V : Type*} [Fintype V] (G : SimpleGraph V) {n : ℕ}
+    (hn : Fintype.card V = n) : {T | G.IsMinimalVertexCut T}.ncard ≤ maxMinimalCuts n := by
+  let e := Fintype.equivFinOfCardEq hn
+  let H := G.map e
+  let iso : G ≃g H := SimpleGraph.Iso.map e G
+  have hcard : {T | G.IsMinimalVertexCut T}.ncard ≤ {T | IsMinimalCut H T}.ncard :=
+    Set.ncard_le_ncard_of_injOn (Set.image iso) (fun _ hT ↦ hT.image iso)
+      iso.injective.image_injective.injOn
+  apply hcard.trans
+  unfold maxMinimalCuts
+  refine le_csSup ?_ ⟨H, rfl⟩
+  refine ⟨Nat.card (Set (Fin n)), ?_⟩
+  rintro _ ⟨K, rfl⟩
+  exact Set.ncard_le_card _
 
 set_option linter.style.formal_proof_palomar false in
 /--
@@ -98,12 +115,7 @@ theorem five_le_maxMinimalCuts : 5 ≤ maxMinimalCuts 5 := by
     5 = ((fun T : Finset (Fin 5) ↦ (T : Set (Fin 5))) '' (F : Set _)).ncard := by
       rw [Set.ncard_image_of_injective _ Finset.coe_injective, Set.ncard_coe_finset, hF]
     _ ≤ {T | IsMinimalCut G T}.ncard := Set.ncard_le_ncard hsub
-    _ ≤ maxMinimalCuts 5 := by
-      unfold maxMinimalCuts
-      refine le_csSup ?_ ⟨G, rfl⟩
-      refine ⟨Nat.card (Set (Fin 5)), ?_⟩
-      rintro _ ⟨H, rfl⟩
-      exact Set.ncard_le_card _
+    _ ≤ maxMinimalCuts 5 := ncard_minimalCuts_le G (Fintype.card_fin 5)
 
 /-- Erdős and Nešetřil asked whether $c(3m+2)=3^m$. The five-cycle gives $c(5) \ge 5 > 3$,
 so equality fails at $m=1$. -/
@@ -134,27 +146,23 @@ theorem erdos_150.variants.lower_bound (α : ℝ)
     1.4457 ≤ α := by
   sorry
 
-/-- Seymour's lower bound is strict for every sufficiently large $m$. Bradač [Br24, p. 1]
-relates the growth rate for minimal cuts to that for minimal separators. The lower bound
-$1.4457$ of Gaspers and Mackenzie [GaMa18] exceeds $\sqrt[3]{3}$. -/
+/-- For $m \ge 2$, Seymour's graph has $3^m$ minimal cuts obtained by choosing one
+internal vertex per path. Removing the two common endpoints gives one more minimal cut. -/
+@[category research solved, AMS 5]
+theorem erdos_150.variants.seymour_strict (m : ℕ) (hm : 2 ≤ m) :
+    3 ^ m < maxMinimalCuts (3 * m + 2) := by
+  let : Nontrivial (Fin m) := Fin.nontrivial_iff_two_le.mpr hm
+  have size : Fintype.card (SimpleGraph.ParallelPaths.Vertex (Fin m) 3) = 3 * m + 2 := by
+    simp [SimpleGraph.ParallelPaths.Vertex, Nat.mul_comm, Nat.add_comm]
+  have h := SimpleGraph.ParallelPaths.pow_lt_ncard_minimalVertexCuts (Fin m) (n := 3) (by decide)
+  simp only [Fintype.card_fin] at h
+  exact h.trans_le (ncard_minimalCuts_le _ size)
+
+/-- Seymour's lower bound is strict for every sufficiently large $m$. -/
 @[category research solved, AMS 5]
 theorem erdos_150.variants.eventually_gt_seymour :
-    ∀ᶠ m : ℕ in atTop, 3 ^ m < maxMinimalCuts (3 * m + 2) := by
-  obtain ⟨α, -, hα⟩ := erdos_150
-  have hbase : (1.445 : ℝ) < α := lt_of_lt_of_le (by norm_num) (erdos_150.variants.lower_bound α hα)
-  obtain ⟨N, hN⟩ := eventually_atTop.mp (hα.eventually_const_lt hbase)
-  filter_upwards [eventually_ge_atTop N] with m hm
-  have hn : 3 * m + 2 ≠ 0 := by omega
-  have hpow := pow_lt_pow_left₀ (hN (3 * m + 2) (by omega)) (by norm_num) hn
-  rw [one_div, Real.rpow_inv_natCast_pow (Nat.cast_nonneg _) hn] at hpow
-  have hle : (3 : ℝ) ^ m ≤ 1.445 ^ (3 * m + 2) := calc
-    _ ≤ ((1.445 : ℝ) ^ 3) ^ m := by
-      gcongr
-      norm_num
-    _ ≤ _ := by
-      rw [pow_add, pow_mul]
-      exact le_mul_of_one_le_right (by positivity) (by norm_num)
-  exact_mod_cast hle.trans_lt hpow
+    ∀ᶠ m : ℕ in atTop, 3 ^ m < maxMinimalCuts (3 * m + 2) :=
+  (eventually_ge_atTop 2).mono erdos_150.variants.seymour_strict
 
 /--
 The current best-known bounds on $\alpha$ are
