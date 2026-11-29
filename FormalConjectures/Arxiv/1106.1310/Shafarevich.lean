@@ -62,8 +62,7 @@ local notation "G" => Field.absoluteGaloisGroup ℚᵃᵇ
 properly solvable. By Iwasawa's criterion this is equivalent to
 $G_{\mathbb{Q}^{ab}} \cong \hat{F}_\omega$, the free profinite group of countable rank. -/
 @[category research open, AMS 12 20]
-theorem shafarevich {A B : Type} [Group A] [Group B] (α : G →* A) (β : B →* A)
-    (h : IsFinite α β) : ∃ γ, IsProperSolution α β γ := by
+theorem shafarevich : IsOmegaFree G := by
   sorry
 
 /-- Every finite group is a Galois group over $\mathbb{Q}^{ab}$. This is the case $A = 1$ of
@@ -76,8 +75,7 @@ theorem shafarevich.variants.inverse_galois {B : Type*} [Group B] [Finite B] :
 /-- $G_{\mathbb{Q}^{ab}}$ is projective, because its cohomological dimension is $1$ (Tate).
 Equivalently, every finite embedding problem for it has a weak solution. -/
 @[category research solved, AMS 12 20]
-theorem shafarevich.variants.projective {A B : Type} [Group A] [Group B] (α : G →* A)
-    (β : B →* A) (h : IsFinite α β) : ∃ γ, IsWeakSolution α β γ := by
+theorem shafarevich.variants.projective : IsProjective G := by
   sorry
 
 /-- The maximal prosolvable quotient of $G_{\mathbb{Q}^{ab}}$ is free prosolvable of countable
@@ -98,9 +96,8 @@ as an abelian extension of $K$ [FJ08, Th. 16.11.3], and its absolute Galois grou
 cohomological dimension at most $1$, hence is projective [NSW08, Cor. 8.1.18, proof of
 Cor. 9.5.4]. -/
 @[category research open, AMS 11 12 20]
-theorem shafarevich.variants.numberField (K : Type) [Field K] [NumberField K] {A B : Type}
-    [Group A] [Group B] (α : Field.absoluteGaloisGroup (IntermediateField.cyclotomicClosure K) →* A)
-    (β : B →* A) (h : IsFinite α β) : ∃ γ, IsProperSolution α β γ := by
+theorem shafarevich.variants.numberField (K : Type) [Field K] [NumberField K] :
+    IsOmegaFree (Field.absoluteGaloisGroup (IntermediateField.cyclotomicClosure K)) := by
   sorry
 
 /-- **Shafarevich's conjecture for the maximal abelian extension of a number field.** For a number
@@ -112,11 +109,9 @@ It follows from `DebesDeschamps.fried_volklein` for the same reasons as
 `shafarevich.variants.numberField` [FJ08, Th. 16.11.3], [NSW08, Cor. 8.1.18, proof of
 Cor. 9.5.4]. Its maximal prosolvable quotient is free prosolvable [NSW08, Cor. 9.5.4 (iii)]. -/
 @[category research open, AMS 11 12 20]
-theorem shafarevich.variants.numberField_ab (K : Type) [Field K] [NumberField K] {A B : Type}
-    [Group A] [Group B]
-    (α : Field.absoluteGaloisGroup
-      (IntermediateField.fixedField (commutator (Field.absoluteGaloisGroup K))) →* A)
-    (β : B →* A) (h : IsFinite α β) : ∃ γ, IsProperSolution α β γ := by
+theorem shafarevich.variants.numberField_ab (K : Type) [Field K] [NumberField K] :
+    IsOmegaFree (Field.absoluteGaloisGroup
+      (IntermediateField.fixedField (commutator (Field.absoluteGaloisGroup K)))) := by
   sorry
 
 end Shafarevich

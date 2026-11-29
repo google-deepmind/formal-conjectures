@@ -79,16 +79,15 @@ open EmbeddingProblem
 whose absolute Galois group $G_K$ is projective. Then $G_K$ is pro-free.
 
 Projective means that every finite embedding problem for $G_K$ has a weak solution. Pro-free is
-stated with Iwasawa's criterion: every finite embedding problem for $G_K$ has a proper solution.
+stated with Iwasawa's criterion: every finite embedding problem for $G_K$ has a proper solution,
+that is, $G_K$ is $\omega$-free.
 
 This implies `Shafarevich.shafarevich`, since $\mathbb{Q}^{ab}$ is Hilbertian (Kuyk) and has
 cohomological dimension at most $1$, so $G_{\mathbb{Q}^{ab}}$ is projective [DD97, §2.1.2]. -/
 @[category research open, AMS 12 20]
 theorem fried_volklein (K : Type) [Field K] [Countable K] (hK : Field.IsHilbertian K)
-    (hproj : ∀ (A B : Type) [Group A] [Group B] (α : Field.absoluteGaloisGroup K →* A)
-      (β : B →* A), IsFinite α β → ∃ γ, IsWeakSolution α β γ)
-    {A B : Type} [Group A] [Group B] (α : Field.absoluteGaloisGroup K →* A) (β : B →* A)
-    (h : IsFinite α β) : ∃ γ, IsProperSolution α β γ := by
+    (hproj : IsProjective (Field.absoluteGaloisGroup K)) :
+    IsOmegaFree (Field.absoluteGaloisGroup K) := by
   sorry
 
 /-- **Split embedding problem conjecture over Hilbertian fields** [DD97, §2.1.2]. Let $K$ be a
@@ -142,7 +141,7 @@ gives one over every extension of $K$, so it suffices to treat the prime fields 
 theorem rigp_ratFunc (K : Type*) [Field K] (G : Type*) [Group G] [Finite G] :
     ∃ E : IntermediateField (RatFunc K) (AlgebraicClosure (RatFunc K)),
       IsGalois (RatFunc K) E ∧ Nonempty (G ≃* (E ≃ₐ[RatFunc K] E)) ∧
-      ∀ x : E, IsAlgebraic K x → x ∈ (algebraMap K E).range := by
+      algebraicClosure K E = ⊥ := by
   sorry
 
 /-- **Main Conjecture** [DD97, §2.2]. Let $K$ be any field, and let $N = G_{K_s(T)}$ as a closed
@@ -157,7 +156,7 @@ $G_{K_s(T)} \hookrightarrow G_{K(T)} \twoheadrightarrow G_K$. The vertical maps 
 and the rows are exact, so the diagram is determined by $(f, \alpha)$: $\bar H = f(N)$,
 $\Gamma = H / \bar H$ and $\bar G = \alpha^{-1}(\bar H)$, as in [DD97, §2.2.2].
 By [DD97, Remark 2.3 (a)], a weak solution of the diagram is a weak solution $g$ of $(f, \alpha)$.
-It is proper if, in addition, $g$ is surjective and $g(N) = \bar G$.
+It is proper if, in addition, $g$ is surjective and $g(N) = \bar G = \alpha^{-1}(f(N))$.
 
 We take $N$ to be the subgroup fixing $\bar K(T)$, where $\bar K$ is the algebraic closure of
 $K$ in `AlgebraicClosure (RatFunc K)`. The field $\bar K(T)$ is purely inseparable over
@@ -171,7 +170,7 @@ theorem main_conjecture (K : Type*) [Field K] {G H : Type} [Group G] [Group H]
     (hweak : ∃ g, IsWeakSolution f α g) :
     let N : Subgroup (Field.absoluteGaloisGroup (RatFunc K)) :=
       (IntermediateField.adjoin (RatFunc K)
-        {x : AlgebraicClosure (RatFunc K) | IsAlgebraic K x}).fixingSubgroup
+        (algebraicClosure K (AlgebraicClosure (RatFunc K)) : Set _)).fixingSubgroup
     ∃ g, IsProperSolution f α g ∧ N.map g = (N.map f).comap α := by
   sorry
 

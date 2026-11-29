@@ -15,8 +15,10 @@ limitations under the License.
 -/
 module
 
+public import Mathlib.Algebra.Group.Fin.Basic
 public import Mathlib.Algebra.Group.PUnit
 public import Mathlib.Algebra.Group.Subgroup.Ker
+public import Mathlib.Algebra.Group.TypeTags.Finite
 public import Mathlib.Topology.Algebra.Group.Defs
 
 /-!
@@ -30,7 +32,10 @@ is surjective.
 Finite groups carry the discrete topology. For a topological group, a homomorphism to a discrete
 group is continuous if and only if its kernel is open. We state continuity in that form.
 
-*Reference:* M. D. Fried, M. Jarden, *Field Arithmetic*, 3rd ed., Springer, 2008, Section 22.2.
+These definitions follow [FJ08, Definition 22.3.1, pp. 502–503], where a proper solution is
+called a "solution".
+
+*Reference:* [FJ08] M. D. Fried, M. Jarden, *Field Arithmetic*, 3rd ed., Springer, 2008.
 -/
 
 @[expose] public section
@@ -53,7 +58,32 @@ def IsWeakSolution [IsTopologicalGroup G] (α : G →* A) (β : B →* A) (γ : 
 def IsProperSolution [IsTopologicalGroup G] (α : G →* A) (β : B →* A) (γ : G →* B) : Prop :=
   IsWeakSolution α β γ ∧ Function.Surjective γ
 
+variable (G) in
+/-- `G` is projective: every finite embedding problem for `G` has a weak solution.
+
+[FJ08, Section 22.4, p. 506] calls a profinite group projective if every embedding problem for it
+is weakly solvable. By Gruenberg's lemma [FJ08, Lemma 22.3.2], finite embedding problems
+suffice. -/
+def IsProjective [IsTopologicalGroup G] : Prop :=
+  ∀ ⦃A B : Type⦄ [Group A] [Group B] (α : G →* A) (β : B →* A),
+    IsFinite α β → ∃ γ, IsWeakSolution α β γ
+
+variable (G) in
+/-- `G` is `ω`-free: every finite embedding problem for `G` has a proper solution.
+
+[FJ08, Section 27.1, p. 655] calls a field `K` `ω`-free if its absolute Galois group has this
+property. The name comes from Iwasawa's criterion [FJ08, Cor. 24.8.2, Cor. 24.8.3]: a profinite
+group of rank at most `ℵ₀` is `ω`-free if and only if it is isomorphic to `F̂_ω`, the free
+profinite group of rank `ℵ₀`. -/
+def IsOmegaFree [IsTopologicalGroup G] : Prop :=
+  ∀ ⦃A B : Type⦄ [Group A] [Group B] (α : G →* A) (β : B →* A),
+    IsFinite α β → ∃ γ, IsProperSolution α β γ
+
 variable [IsTopologicalGroup G]
+
+/-- An `ω`-free group is projective. -/
+theorem IsOmegaFree.isProjective (h : IsOmegaFree G) : IsProjective G := fun _ _ _ _ α β hαβ ↦
+  (h α β hαβ).imp fun _ hγ ↦ hγ.1
 
 /-- Every group has finite embedding problems: the trivial map onto `Unit` and any finite `B`. -/
 theorem isFinite_one [Finite B] : IsFinite (1 : G →* Unit) (1 : B →* Unit) :=
@@ -72,5 +102,10 @@ theorem not_isProperSolution_of_subsingleton [Subsingleton G] [Nontrivial B]
   obtain ⟨g, rfl⟩ := h.2 x
   obtain ⟨g', rfl⟩ := h.2 y
   exact hxy (congrArg γ (Subsingleton.elim g g'))
+
+/-- The trivial group is not `ω`-free. So `IsOmegaFree` is not a vacuous property. -/
+theorem not_isOmegaFree_of_subsingleton [Subsingleton G] : ¬IsOmegaFree G := fun h ↦ by
+  obtain ⟨γ, hγ⟩ := h _ _ (isFinite_one (G := G) (B := Multiplicative (Fin 2)))
+  exact not_isProperSolution_of_subsingleton _ _ γ hγ
 
 end EmbeddingProblem
