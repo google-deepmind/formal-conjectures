@@ -48,6 +48,10 @@ hence implies the version averaged over `e` with `∑ eᵢ ~ n/2`. The "almost a
 *References:*
 * [LO85] Lagarias, J. C., and Odlyzko, A. M. (1985). "Solving low-density subset sum problems."
   *J. ACM* 32(1), pp. 229--246. [doi:10.1145/2455.2461](https://doi.org/10.1145/2455.2461)
+* [Ah26] Ahmed, A. (2026). "The planted vector is almost never shortest above the critical
+  density: the 'almost no' half of the Lagarias–Odlyzko sharpness conjecture." IACR Cryptology
+  ePrint Archive, Paper 2026/3090. [eprint.iacr.org/2026/3090](https://eprint.iacr.org/2026/3090).
+  Proves the statement below; the formal proof is linked in its attribute.
 -/
 
 @[expose] public section
