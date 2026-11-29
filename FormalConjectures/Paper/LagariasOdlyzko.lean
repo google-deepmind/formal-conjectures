@@ -23,9 +23,10 @@ public import FormalConjecturesUtil
 
 Lagarias and Odlyzko attack a subset-sum instance `(a, M)`, `M = ∑ eᵢ aᵢ` with `e ∈ {0,1}ⁿ`, by
 finding a shortest vector of the lattice `L(a, M)`, which contains the planted vector `(e, 0)`.
-They prove (Thm 3.3) that for density `d(a) = n / log₂ max aᵢ < 1/1.54725 = 0.6463…` the planted
-vector is the shortest nonzero vector for almost all `a`, and in §5(2) they conjecture that this
-is sharp, with critical density `β₀ = 1/c₀`:
+They prove (Thm 3.3) that for a fixed binary vector `e` with `∑ eᵢ ≤ n/2` and density
+`d(a) = n / log₂ max aᵢ < 1/1.54725 = 0.6463…`, the planted vector is the shortest nonzero vector
+for almost all `a`. In §5(2) they conjecture that this is sharp, with the cutoff `1/c₀` in place
+of `1/1.54725` and with an average over the binary vectors `e` as well:
 
 > "(2) We conjecture that Theorem 3.3 is sharp in the sense that there is a critical density β₀
 > below which Theorem 3.3 is true for "almost all" subset sum problems of density d(a) ≤ β for any
@@ -35,15 +36,18 @@ is sharp, with critical density `β₀ = 1/c₀`:
 > density is β₀ = (c₀)⁻¹ = 0.645…, …" [LO85, §5(2), pp. 242–243]
 
 (Quotation transcribed from an OCR text of the journal scan; ellipses as in our transcription.)
-Here `c₀ = lim (1/n) log₂ #{x ∈ ℤⁿ : ‖x‖² ≤ n/2} = 1.5472433…` [LO85, (5.1)], so
-`β₀ = 0.6463107…`; LO's printed decimal "0.645…" is not the expansion of `(c₀)⁻¹`, and we use the
-defining expression `(c₀)⁻¹`.
+Here `c₀ = lim (1/n) log₂ #{x ∈ ℤⁿ : ‖x‖² ≤ n/2} = 1.5472433…` [LO85, (5.2)]; the printed
+(5.2) omits the factor `1/n`, and the normalized limit is the exponential growth rate used in the
+discussion right after (5.2). Equation (5.1) gives `β₀ = (c₀)⁻¹`, so `β₀ = 0.6463107…`; LO's
+printed decimal "0.645…" is not the expansion of `(c₀)⁻¹`, and we use the defining expression
+`(c₀)⁻¹`.
 
 This file states the "almost no" half: above density `1/c₀`, for almost every weight vector
 `a ∈ [1, B]ⁿ` with `B = ⌊2^{n/d}⌋` (i.e. among all `a` of density `≥ d`), *no* 0/1 vector `e` of
 weight `≥ (1/2 − δ)n` makes `(e, 0)` a shortest vector of `L(a, M(a, e))`. This is uniform in `e`,
-hence implies the version averaged over `e` with `∑ eᵢ ~ n/2`. The "almost all" half for
-`β < 1/c₀` is LO's Theorem 3.3 (for `∑ eᵢ ≤ n/2`), and is not stated here.
+hence implies the version averaged over `e` with `∑ eᵢ ~ n/2`. The "almost all" half (densities
+below `1/c₀`, averaged over `e`) is not stated here; it is not LO's Theorem 3.3, which fixes `e`
+with `∑ eᵢ ≤ n/2` and has the cutoff `1/1.54725`.
 
 *References:*
 * [LO85] Lagarias, J. C., and Odlyzko, A. M. (1985). "Solving low-density subset sum problems."
@@ -87,7 +91,8 @@ noncomputable def theta (s : ℝ) : ℝ := ∑' k : ℤ, Real.exp (-s * (k : ℝ
 
 /-- The constant `c₀ = inf_{s > 0} (log₂ θ(s) + s · (1/2) / ln 2) = 1.5472433…`.
 By the saddle-point (Chernoff) bound and its converse, this infimum is
-`lim_{n → ∞} (1/n) log₂ #{x ∈ ℤⁿ : ‖x‖² ≤ n/2}`, which is how [LO85, (5.1)] defines `c₀`
+`lim_{n → ∞} (1/n) log₂ #{x ∈ ℤⁿ : ‖x‖² ≤ n/2}`, which is how [LO85, (5.2)] defines `c₀`
+(printed there without the factor `1/n`)
 (this equality is proved in Lean as `PaperResults.lemma0` in the repository linked below); LO's
 Thm 3.2 evaluates the same expression at `s = x₀ = 0.997994` to get `c₀ ≤ 1.54725`.
 The conjectured critical density is `β₀ = 1/c₀ = 0.6463107…`. -/
