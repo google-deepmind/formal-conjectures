@@ -104,7 +104,8 @@ theorem hajos_conjecture.variants.five_six :
 
 *Reference:* [Ca79].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000037&version=1"]
 theorem hajos_conjecture.variants.catlin (k : ℕ) (hk : 7 ≤ k) :
     ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V),
       (k : ℕ∞) ≤ G.chromaticNumber ∧ ¬ ContainsSubdivision (completeGraph (Fin k)) G := by
