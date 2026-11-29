@@ -181,7 +181,8 @@ theorem direct_finiteness_conjecture.variants.char_two :
 /--
 Kaplansky proved the conjecture for fields of characteristic zero [Ka69].
 -/
-@[category research solved, AMS 16 20]
+@[category research solved, AMS 16 20, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000016&version=1"]
 theorem direct_finiteness_conjecture.variants.char_zero (K : Type*) [Field K] [CharZero K]
     (G : Type*) [Group G] : IsDedekindFiniteMonoid (MonoidAlgebra K G) := by
   sorry
