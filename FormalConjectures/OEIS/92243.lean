@@ -84,9 +84,17 @@ theorem a_3 : a 3 = 1 := by
 
 /--
 Is the score $a(n) > 0$ for some $n > 250000$?-/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11]
 theorem conjecture1 : ∃ n > 250000, a n > 0 := by
-  sorry
+  refine ⟨261150, by decide, ?_⟩
+  unfold a primeGap
+  rw [if_neg (by decide)]
+  exact PrimeGapBitmask.primeGapTugOfWar_pos_of_bitmask 21 1833291
+    (PrimeGapBitmask.compMask 957 0 5 21) 10 956 77 261150
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+    (fun k hk =>
+      (PrimeGapBitmask.testBit_compMask_sound 957 0 5 21 k (by decide) (by decide) hk).2)
+    (by rfl)
 
 /--
 Is the score $a(n)$ bounded from below?-/
