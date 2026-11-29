@@ -59,9 +59,12 @@ Do there exist simple pro-orderable groups?
 Yes. [Ba25, Corollary 4.22 and Remark 4.23] constructs a linearly ordered group in which any two
 positive elements are conjugate. Such a group is simple and pro-orderable. [BGKM09, comment on
 Problem 3.31] notes that it would answer the question. [Lu26] proves that the commutator subgroup
-of Thompson's group $F$ is simple and pro-orderable.
+of Thompson's group $F$ is simple and pro-orderable. The linked Lean proof uses a third group: the
+commutator subgroup of the group of compactly supported piecewise linear homeomorphisms of
+$\mathbb{R}$ with finitely many breakpoints and all slopes in $2^{\mathbb{Z}}$.
 -/
-@[category research solved, question, AMS 20]
+@[category research solved, question, AMS 20, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000108"]
 theorem kourovka_1_35c :
     ∃ (G : Type) (_ : Group G), IsSimpleGroup G ∧ ProOrderable G := by
   sorry
