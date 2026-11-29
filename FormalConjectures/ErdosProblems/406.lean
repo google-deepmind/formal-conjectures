@@ -33,10 +33,23 @@ public import FormalConjecturesUtil
   [arXiv:2610.03789](https://arxiv.org/abs/2610.03789)
 - OEIS [A351927](https://oeis.org/A351927), [A351928](https://oeis.org/A351928)
 
-The conjecture has three equivalent forms, all recorded below: the finiteness form
-(`erdos_406`), the exact classification (`erdos_406.strong`), and the per-exponent form
-(`Arxiv.«2107.12475».CollatzLike`). Saye verified the per-exponent form for
-$n \le 2 \cdot 3^{45} \approx 5.9 \times 10^{21}$; the finiteness question remains open.
+Erdos considered two related statements concerning the ternary digits of powers of 2
+(see Lagarias §1 and Idowu Problems 2.2–2.3):
+
+1. **The Weaker Finiteness Conjecture (`erdos_406`):**
+   There are only finitely many powers of $2$ whose base-$3$ expansion contains only the
+   digits $0$ and $1$. Equivalently, there exists some cutoff exponent $N_0$ such that every
+   $n \ge N_0$ has at least one ternary digit equal to $2$.
+
+2. **The Exact Classification (`erdos_406.strong`):**
+   The only powers of $2$ whose base-$3$ expansion contains only the digits $0$ and $1$ are
+   $2^0 = 1$, $2^2 = 4$, and $2^8 = 256$ (the specific cutoff is $8$).
+   The per-exponent formulation of this exact classification is formalized in its own module
+   as `Arxiv.«2107.12475».CollatzLike`.
+
+Saye verified that no exponent $8 < n \le 2 \cdot 3^{45} \approx 5.9 \times 10^{21}$ produces
+a power of $2$ with ternary digits restricted to $\{0, 1\}$. Both the exact classification and
+the weaker finiteness conjecture remain open for larger exponents.
 -/
 
 @[expose] public section
@@ -52,12 +65,13 @@ theorem erdos_406 : { n | n.isPowerOfTwo ∧ Nat.digits 3 n ⊆ [0, 1] }.Finite 
   sorry
 
 /--
-**Strong form.** The only powers of $2$ whose base-$3$ expansion uses only the digits $0$ and
-$1$ are $2^0 = 1$, $2^2 = 4$ and $2^8 = 256$. Equivalently, $2^n$ has no digit $2$ in base
-$3$ exactly when $n \in \{0, 2, 8\}$.
+**Strong form (Exact classification).** The only powers of $2$ whose base-$3$ expansion uses
+only the digits $0$ and $1$ are $2^0 = 1$, $2^2 = 4$ and $2^8 = 256$. Equivalently, $2^n$ has
+no digit $2$ in base $3$ exactly when $n \in \{0, 2, 8\}$.
 
-This is the form conjectured by Erdős, and it implies the finiteness statement `erdos_406`.
-The per-exponent form is `Arxiv.«2107.12475».CollatzLike`.
+This exact classification implies the weaker finiteness conjecture `erdos_406`.
+The equivalent per-exponent formulation is formalized in its own module as
+`Arxiv.«2107.12475».CollatzLike`.
 -/
 @[category research open, AMS 11]
 theorem erdos_406.strong :
