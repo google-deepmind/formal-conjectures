@@ -77,7 +77,7 @@ theorem erdos_1045.variants.odd (n : ℕ) (hn : 3 ≤ n) (hodd : Odd n) :
 
 /-- Is $\lim M(n) / n^n = e^{\pi^2/8}$ as $n \to \infty$ through odd $n$? This would follow from
 `erdos_1045.variants.odd`. -/
-@[category research open, AMS 30 52]
+@[category research open, question, AMS 30 52]
 theorem erdos_1045.variants.odd_limit :
     Tendsto (fun k : ℕ => M (2 * k + 1) / ((2 * k + 1 : ℕ) : ℝ) ^ (2 * k + 1)) atTop
       (𝓝 (Real.exp (Real.pi ^ 2 / 8))) := by
