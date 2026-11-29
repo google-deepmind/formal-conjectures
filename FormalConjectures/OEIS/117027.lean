@@ -162,9 +162,10 @@ theorem conjecture :
   ∃ L : ℝ, Tendsto ratioSeq atTop (nhds L) ∧ 0.8 < L ∧ L < 0.9 :=
 by sorry
 
-/-- The OEIS entry also reports a consistent excess of negative terms.
-Does every nonempty initial segment contain more negative terms than positive terms? -/
-@[category research open, question, AMS 11]
+/-- OEIS A117027 conjectures a negative majority in every nonempty initial segment.
+"The number of negative values in this sequence appears to be consistently larger than
+the number of positive values." -/
+@[category research open, AMS 11]
 theorem conjecture.variants.negative_majority : ∀ N > 0, positiveCount N < negativeCount N := by
   sorry
 
