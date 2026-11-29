@@ -205,4 +205,22 @@ instance decidableConnected : Decidable G.Connected :=
       fun _ _ ↦ Subsingleton.elim ..
 
 end BFS
+
+/-- A cut vertex of `G` is a vertex `v` that separates two other vertices of its connected
+component. There exist `u` and `w`, both different from `v`, such that `G.Reachable u w`,
+but `u` and `w` are not reachable in `G.induce {v}ᶜ`.
+
+Every `u`–`w` walk in `G` then meets `v`, so `u` and `w` lie in the component of `v`.
+On a finite graph this agrees with the counting definition: deleting `v` strictly increases
+the number of connected components. That comparison fails when there are already infinitely
+many components. For example, a disjoint union of countably many copies of `P₃` has `ℵ₀`
+components, and deleting the middle vertex of one copy still leaves `ℵ₀` components.
+
+Mathlib states the edge analogue `SimpleGraph.IsBridge` as non-reachability after deletion,
+rather than as a comparison of component counts. -/
+def IsCutVertex (G : SimpleGraph V) (v : V) : Prop :=
+  ∃ (u w : V) (hu : u ≠ v) (hw : w ≠ v),
+    G.Reachable u w ∧
+      ¬ (G.induce ({v}ᶜ : Set V)).Reachable ⟨u, hu⟩ ⟨w, hw⟩
+
 end SimpleGraph
