@@ -62,7 +62,7 @@ theorem erdos_780.variants.sharp (k r t : ℕ) (hk : 1 ≤ k) (hr : 1 ≤ r) (ht
     ∃ c : {e : Finset (Fin (k * r - 1 + (t - 1) * (k - 1))) // e.card = r} → Fin t,
       ¬ ∃ (i : Fin t) (e : Fin k → {e : Finset (Fin (k * r - 1 + (t - 1) * (k - 1))) //
           e.card = r}), (∀ j, c (e j) = i) ∧ Pairwise fun a b ↦ Disjoint (e a).1 (e b).1 := by
- set n := k * r - 1 + (t - 1) * (k - 1)
+  set n := k * r - 1 + (t - 1) * (k - 1)
   by_cases hk1 : k = 1
   · refine ⟨fun _ => ⟨0, ht⟩, ?_⟩
     rintro ⟨_, e, -, -⟩
