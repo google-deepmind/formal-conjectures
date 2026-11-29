@@ -98,7 +98,8 @@ $\min\{\chi(G), \chi(H)\} \le 4$.
 
 *Reference:* [ES85].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000055"]
 theorem hedetniemi_conjecture.variants.el_zahar_sauer
     {α β : Type} [Fintype α] [Fintype β] (G : SimpleGraph α) (H : SimpleGraph β)
     (h : min G.chromaticNumber H.chromaticNumber ≤ 4) :
