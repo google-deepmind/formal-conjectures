@@ -104,7 +104,8 @@ theorem sidorenko_conjecture_graphon :
 
 If `H` is a finite tree then Sidorenko's inequality holds for all graphons on $[0, 1]$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000065"]
 theorem sidorenko_tree_graphon {V : Type*} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (hTree : H.IsTree)
     (W : LimitObjects.Graphon) :
@@ -116,7 +117,8 @@ theorem sidorenko_tree_graphon {V : Type*} [Fintype V] [DecidableEq V]
 
 Every even cycle $C_{2k}$ satisfies Sidorenko's inequality for all graphons on $[0, 1]$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000065"]
 theorem sidorenko_even_cycle_graphon (k : ℕ) (hk : 1 ≤ k)
     (W : LimitObjects.Graphon) :
     (graphonEdgeDensity W) ^ (cycleGraph (2 * k)).edgeFinset.card ≤
@@ -129,7 +131,8 @@ open scoped Classical in
 
 Every complete bipartite graph $K_{a,b}$ satisfies Sidorenko's inequality for all graphons on $[0, 1]$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000065"]
 theorem sidorenko_completeBipartiteGraph_graphon {A B : Type*} [Fintype A] [Fintype B]
     [DecidableEq A] [DecidableEq B] (W : LimitObjects.Graphon) :
     (graphonEdgeDensity W) ^ (completeBipartiteGraph A B).edgeFinset.card ≤
@@ -733,7 +736,8 @@ nicely in the degree sequence of `G`, and AM–GM / convexity gives the required
 
 The full proof is left as `sorry`; the subsingleton case is closed.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000065"]
 theorem sidorenko_tree {V W : Type} [Fintype V] [Fintype W]
     [DecidableEq V] [DecidableEq W] [Nonempty W]
     (H : SimpleGraph V) (G : SimpleGraph W)
@@ -772,7 +776,8 @@ Hölder inequality. The `s = t = 2` instance is `sidorenko_K22`.
 
 *Reference:* [Si93].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000065"]
 theorem sidorenko_conjecture.variants.complete_bipartite (s t : ℕ)
     [DecidableRel (completeBipartiteGraph (Fin s) (Fin t)).Adj]
     {W : Type} [Fintype W] [DecidableEq W] [Nonempty W]
@@ -791,7 +796,8 @@ with `K_{2,2}` (`sidorenko_K22`).
 
 *Reference:* [Si93].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000065"]
 theorem sidorenko_conjecture.variants.even_cycle (k : ℕ) (hk : 2 ≤ k)
     {W : Type} [Fintype W] [DecidableEq W] [Nonempty W]
     (G : SimpleGraph W) [DecidableRel G.Adj] :
@@ -810,7 +816,8 @@ Sidorenko's general conjecture. Paths are trees, so this is also a special case 
 
 *Reference:* [BR65].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000065"]
 theorem sidorenko_conjecture.variants.path_blakley_roy (n : ℕ)
     [DecidableRel (pathGraph n).Adj]
     {W : Type} [Fintype W] [DecidableEq W] [Nonempty W]
