@@ -184,12 +184,11 @@ theorem erdos_1011.variants.five_small :
     ⟨h23, fun _ hm ↦ erdos_1011.variants.five_lower 1 hm⟩,
     ⟨h24, fun _ hm ↦ erdos_1011.variants.five_lower 2 hm⟩⟩
 
-set_option linter.style.formal_proof_palomar false in
 /-- For every $n \ge 47$, the least number of edges forcing a triangle in an $n$-vertex graph
 of chromatic number at least five is $\lfloor (n-6)^2/4 \rfloor + 6$.
 This extends Kitamura's five-colour theorem to orders $47$ through $79$. -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://github.com/prabhavag/formal-maths/blob/7a8a1eb080a94cb330d73a717f3783348ea06f74/lean/erdos-1011-five-color/Proof/From47.lean#L143"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000008"]
 theorem erdos_1011.variants.five_ge_47 {n : ℕ} (hn : 47 ≤ n) :
     IsLeast (thresholds 5 n) ((n - 6) ^ 2 / 4 + 6) := by
   sorry
