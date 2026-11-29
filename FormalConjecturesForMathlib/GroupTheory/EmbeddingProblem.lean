@@ -17,15 +17,15 @@ module
 
 public import Mathlib.Algebra.Group.PUnit
 public import Mathlib.Algebra.Group.Subgroup.Ker
-public import Mathlib.Topology.Basic
+public import Mathlib.Topology.Algebra.Group.Defs
 
 /-!
 # Finite embedding problems
 
 A finite embedding problem for a topological group `G` is a pair `(α, β)` of a continuous
 epimorphism `α : G → A` onto a finite group and an epimorphism `β : B → A` of finite groups.
-A solution is a continuous homomorphism `γ : G → B` with `β ∘ γ = α`. It is proper if `γ` is
-surjective.
+A (weak) solution is a continuous homomorphism `γ : G → B` with `β ∘ γ = α`. It is proper if `γ`
+is surjective.
 
 Finite groups carry the discrete topology. For a topological group, a homomorphism to a discrete
 group is continuous if and only if its kernel is open. We state continuity in that form.
@@ -41,17 +41,19 @@ variable {G A B : Type*} [Group G] [TopologicalSpace G] [Group A] [Group B]
 
 /-- `(α, β)` is a finite embedding problem for `G`: `B` is finite, `α : G → A` is surjective with
 open kernel, and `β : B → A` is surjective. -/
-def IsFinite (α : G →* A) (β : B →* A) : Prop :=
+def IsFinite [IsTopologicalGroup G] (α : G →* A) (β : B →* A) : Prop :=
   Finite B ∧ IsOpen (α.ker : Set G) ∧ Function.Surjective α ∧ Function.Surjective β
 
 /-- `γ` is a (weak) solution of the embedding problem `(α, β)`: it has open kernel and
 `β ∘ γ = α`. -/
-def IsWeakSolution (α : G →* A) (β : B →* A) (γ : G →* B) : Prop :=
+def IsWeakSolution [IsTopologicalGroup G] (α : G →* A) (β : B →* A) (γ : G →* B) : Prop :=
   IsOpen (γ.ker : Set G) ∧ β.comp γ = α
 
 /-- `γ` is a proper solution of the embedding problem `(α, β)`: a surjective weak solution. -/
-def IsProperSolution (α : G →* A) (β : B →* A) (γ : G →* B) : Prop :=
+def IsProperSolution [IsTopologicalGroup G] (α : G →* A) (β : B →* A) (γ : G →* B) : Prop :=
   IsWeakSolution α β γ ∧ Function.Surjective γ
+
+variable [IsTopologicalGroup G]
 
 /-- Every group has finite embedding problems: the trivial map onto `Unit` and any finite `B`. -/
 theorem isFinite_one [Finite B] : IsFinite (1 : G →* Unit) (1 : B →* Unit) :=

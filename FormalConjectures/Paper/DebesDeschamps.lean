@@ -23,15 +23,37 @@ public import FormalConjectures.Wikipedia.InverseGalois
 
 [DD97, §2] arranges classical conjectures on absolute Galois groups in a chain of implications.
 This file states the Main Conjecture [DD97, §2.2], which implies all of them:
-$$\textbf{Main Conj.} \implies \textbf{RIGP}/K(T), \qquad
-  \textbf{Main Conj.} \implies \textbf{Split EP}/K(T),$$
-together with the chains
-$$\textbf{Split EP}/K(T) \iff \textbf{Split EP}/K_{hilb.} \implies \textbf{FrVo}
-  \implies \textbf{SHA},$$
-$$\textbf{RIGP}/K(T) \implies \textbf{IGP}/K_{hilb.} \implies \textbf{IGP}, \qquad
-  \textbf{Split EP}/K_{hilb.} \implies \textbf{IGP}/K_{hilb.},$$
-where **SHA** is Shafarevich's conjecture `Shafarevich.shafarevich` and **IGP** is the inverse
-Galois problem `InverseGalois.inverse_galois_problem`.
+
+```text
+               ┌────────────┐
+               │ Main Conj. │
+               └────────────┘
+                 │        │
+        ┌────────┘        └────────┐
+        ▼                          ▼
+ ┌─────────────┐          ┌─────────────────┐
+ │ RIGP / K(T) │          │ Split EP / K(T) │
+ └─────────────┘          └─────────────────┘
+        │                          ▲
+        │                          ▼
+        │                 ┌─────────────────┐
+        │                 │ Split EP / hilb │
+        │                 └─────────────────┘
+        │                    │           │
+        ▼                    │           ▼
+ ┌─────────────┐             │        ┌──────┐
+ │ IGP / hilb  │ ◀───────────┘        │ FrVo │
+ └─────────────┘                      └──────┘
+        │                                │
+        ▼                                ▼
+     ┌─────┐                          ┌─────┐
+     │ IGP │                          │ SHA │
+     └─────┘                          └─────┘
+```
+
+Here "hilb" means "over every Hilbertian field". The nodes are `main_conjecture`, `rigp_ratFunc`,
+`split_ep_ratFunc`, `split_ep_hilbertian`, `igp_hilbertian`, `fried_volklein`,
+`Shafarevich.shafarevich` (SHA), and `InverseGalois.inverse_galois_problem` (IGP).
 
 Mathlib has no free profinite groups. As for `Shafarevich.shafarevich`, we state "pro-free" with
 Iwasawa's criterion [DD97, Th. 2.1], [FJ08, Cor. 24.8.3]: for a countable field $K$, $G_K$ is
