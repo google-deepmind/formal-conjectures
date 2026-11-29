@@ -1,15 +1,49 @@
-import Mathlib.Combinatorics.SimpleGraph.Metric
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Combinatorics.SimpleGraph.Paths
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+module
+
+public import FormalConjecturesUtil
 
 /-!
-A finite disproof of Graffiti.pc / Written on the Wall II, Conjecture 138.
-Checked with Lean 4.33.1 and Mathlib at 0df444a360eaa60ab8c11dca51a86af692955474.
-Run `lake env lean /absolute/path/to/wowii138.lean` from that Mathlib project.
-The companion manuscript proves the infinite family by hand.
+# Written on the Wall II - Conjecture 138
+
+Conjecture 138 (announced July 12, 2005) states that every simple connected graph `G` satisfies
+`path(G) ≥ (2 + u(G)) · dist_min(M(G²))`.
+Here `path(G)` is the number of vertices of a largest induced path, `u(G)` is `1` if `G` has a
+unique maximum independent set and `0` otherwise, `G²` is the square of `G`, `M(G²)` is the set of
+maximum-degree vertices of `G²`, and `dist_min(M)` is the minimum distance between two distinct
+vertices of `M`. The catalogue minimizes over distinct vertices, so the bound applies when `G²` has
+at least two maximum-degree vertices. The catalogue does not say whether the distance is taken
+in `G` or in `G²`, so both readings are formalized.
+
+The conjecture is false under both readings [Hu26]. Attach two pendant leaves to each end of a
+path with `14` edges. The resulting `19`-vertex double broom has a unique maximum independent set,
+so the coefficient is `3`. Its square has exactly two maximum-degree vertices, at distance `12` in
+the tree and `6` in the square. A longest induced path has `17` vertices, while the proposed bounds
+are `36` and `18`.
+
+*References:*
+- [E. DeLaViña, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/),
+  [catalogue entry (p. 80)](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=80)
+- [Hu26] D. Huang, [Double brooms refute Graffiti.pc Conjecture 138](https://zenodo.org/records/24613174), 2026.
 -/
 
-namespace WowII138
+@[expose] public section
+
+namespace WrittenOnTheWallII.GraphConjecture138
 
 set_option maxRecDepth 20000
 set_option maxHeartbeats 5000000
@@ -37,10 +71,11 @@ def UniqueMaximumIndependent {V : Type*} (G : SimpleGraph V) : Prop :=
 def coefficient {V : Type*} (G : SimpleGraph V) (k : Nat) : Prop :=
   k = 3 ∧ UniqueMaximumIndependent G ∨ k = 2 ∧ ¬ UniqueMaximumIndependent G
 
-/-- The catalogue bound, with both interpretations of the distance metric.
-    The existence of a long induced path is encoded by a simple walk with no chords.
-    For a maximum-degree set with at least two vertices, the chosen distinct pair
-    realizes the minimum distance when all other eligible pairs are at least as far. -/
+/-- The catalogue bound `path(G) ≥ (2 + u(G)) · dist_min(M(G²))`, with the distance taken in `G`
+(`useSquareDistance = false`) or in `G²` (`useSquareDistance = true`).
+The existence of a long induced path is encoded by a simple walk with no chords.
+The bound is stated for every pair of distinct maximum-degree vertices `u, v` of `G²` that
+realizes the minimum distance, so it applies when `G²` has at least two maximum-degree vertices. -/
 def Conjecture (useSquareDistance : Bool) : Prop :=
   ∀ (n : Nat) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj], G.Connected →
     ∀ (k : Nat), coefficient G k →
@@ -70,8 +105,10 @@ private def broom : SimpleGraph V where
 
 private instance : DecidableRel broom.Adj := fun u v => inferInstanceAs (Decidable (edge u v))
 
+@[category API, AMS 5]
 private theorem descends : ∀ v : V, v ≠ 0 → ∃ u : V, u.val < v.val ∧ broom.Adj v u := by decide
 
+@[category API, AMS 5]
 private theorem reachesZero (v : V) : broom.Reachable v 0 := by
   by_cases zero : v = 0
   · subst v; exact .refl _
@@ -79,6 +116,7 @@ private theorem reachesZero (v : V) : broom.Reachable v 0 := by
     exact adjacent.reachable.trans (reachesZero u)
 termination_by v.val
 
+@[category API, AMS 5]
 private theorem broomConnected : broom.Connected :=
   ⟨fun u v => (reachesZero u).trans (reachesZero v).symm⟩
 
@@ -89,6 +127,7 @@ private def representative (v : V) : V :=
   if v = 0 then 15 else if v = 14 then 17 else
     if v.val ≤ 12 ∧ v.val % 2 = 0 then Fin.ofNat 19 (v.val - 1) else v
 
+@[category API, AMS 5]
 private theorem uniqueIndep : UniqueMaximumIndependent broom := by
   refine ⟨chosen, by decide, ?_⟩
   intro S independent large
@@ -145,6 +184,7 @@ private def extendPath {n : Nat} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] 
   | k + 1, x, available => available.any fun y =>
       decide (G.Adj x y) && extendPath G k y (available.erase y)
 
+@[category API, AMS 5]
 private theorem extendPath_complete {n : Nat} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
     (k : Nat) (x : Fin n) (tail available : List (Fin n))
     (long : k ≤ tail.length) (chain : (x :: tail).IsChain G.Adj)
@@ -167,9 +207,11 @@ private theorem extendPath_complete {n : Nat} (G : SimpleGraph (Fin n)) [Decidab
       exact (List.mem_erase_of_ne (show z ≠ y from fun he => notRepeated (he ▸ hz))).2
         (remaining z (by simp [hz]))
 
+@[category API, AMS 5]
 private theorem noPath18 : ∀ x : V,
     extendPath broom 17 x ((List.finRange 19).erase x) = false := by decide
 
+@[category API, AMS 5]
 private theorem pathBound {x y : V} (p : broom.Walk x y) (simple : p.IsPath) :
     p.support.length ≤ 17 := by
   let tail := p.support.tail
@@ -185,14 +227,17 @@ private theorem pathBound {x y : V} (p : broom.Walk x y) (simple : p.IsPath) :
   rw [noPath18 x] at reaches
   contradiction
 
+@[category API, AMS 5]
 private theorem maxDegreeVertices : ∀ v : V,
     (square broom).degree v = (square broom).maxDegree ↔ v = 1 ∨ v = 13 := by decide
 
 private def coordinate (v : V) : Nat :=
   if v.val ≤ 14 then v.val + 1 else if v.val ≤ 16 then 0 else 16
 
+@[category API, AMS 5]
 private theorem edgeStep : ∀ u v : V, broom.Adj u v → coordinate v ≤ coordinate u + 1 := by decide
 
+@[category API, AMS 5]
 private theorem squareStep : ∀ u v : V, (square broom).Adj u v →
     coordinate v ≤ coordinate u + 2 := by
   rintro u v ⟨_, edge | ⟨w, first, second⟩⟩
@@ -201,6 +246,7 @@ private theorem squareStep : ∀ u v : V, (square broom).Adj u v →
     have := edgeStep w v second
     omega
 
+@[category API, AMS 5]
 private theorem walkStepBound {G : SimpleGraph V} (step : Nat)
     (h : ∀ u v, G.Adj u v → coordinate v ≤ coordinate u + step)
     {u v : V} (p : G.Walk u v) : coordinate v ≤ coordinate u + step * p.length := by
@@ -211,9 +257,11 @@ private theorem walkStepBound {G : SimpleGraph V} (step : Nat)
     simp only [Walk.length_cons, Nat.mul_succ]
     omega
 
+@[category API, AMS 5]
 private theorem squareConnected : (square broom).Connected :=
   broomConnected.mono (fun _ _ h => ⟨h.ne, Or.inl h⟩)
 
+@[category API, AMS 5]
 private theorem distancesLarge : ∀ (useSquare : Bool),
     6 ≤ (if useSquare then square broom else broom).dist 1 13 := by
   intro useSquare
@@ -233,7 +281,11 @@ private theorem distancesLarge : ∀ (useSquare : Bool),
     rw [distance, start, finish] at bound
     omega
 
-/-- The same graph disproves the conjecture using either distance metric. -/
+/-- WOWII [Conjecture 138](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)
+is false under either reading of the distance: the `19`-vertex double broom has a longest induced
+path on `17` vertices, while the proposed bound is `36` with distance in `G` and `18` with distance
+in `G²` [Hu26]. -/
+@[category research solved, AMS 5]
 theorem conjecture138_false (useSquare : Bool) : ¬ Conjecture useSquare := by
   intro conjecture
   let G := if useSquare then square broom else broom
@@ -255,6 +307,4 @@ theorem conjecture138_false (useSquare : Bool) : ¬ Conjecture useSquare := by
   have distance := distancesLarge useSquare
   omega
 
-#print axioms conjecture138_false
-
-end WowII138
+end WrittenOnTheWallII.GraphConjecture138
