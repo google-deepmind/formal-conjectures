@@ -74,7 +74,9 @@ $$
 
 [Bl84] Blokhuis, A., Few-distance sets. (1984), iv+70.
 -/
-@[category research solved, AMS 51]
+@[category research solved, AMS 51,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000047"]
 theorem erdos_503.variants.upper_bound (n : ℕ) :
     ∀ m ∈ {(A.ncard) | (A : Set (ℝ^n)) (hA : A.IsIsosceles)}, m ≤ (n + 2).choose 2 := by
   sorry
