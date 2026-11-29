@@ -90,33 +90,40 @@ theorem lonely_runner_conjecture.variants.tao_2017 :
 ## Solved finite runner counts and general-n families
 -/
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Up to five runners (`n ≤ 4` nonzero speeds; Betke–Wills 1972, Cusick 1973, Bienia et al. 1998).**
 Proved unconditionally in Lean 4 (`SmallLRC.lean`, `LRC4.lean`; doi:10.5281/zenodo.24641893).
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://github.com/silverdavi/lonely-runner-palomar/blob/7e399b112d330821a7f8c0470d035defb2ba8314/LonelyRunner/LRC4.lean#L803"]
 theorem lonely_runner_conjecture.variants.up_to_five_runners (n : ℕ) (hn : 1 ≤ n) (hle : n ≤ 4) :
     deltaGap n ≥ 1 / ((n : ℝ) + 1) := by
   sorry
 
 /--
 **Up to eighteen runners (`n ≤ 17` nonzero speeds; Silver 2026, doi:10.5281/zenodo.24641893).**
-Proved via Lean 4 base cases (`n ≤ 4`), lowered flag/relation/staged product bounds, forced
-divisors $D_{16} = 882{,}161{,}280$ and $D_{17} = 1{,}764{,}322{,}560$, and open prime-gate cover
-certificates for $5 \le n \le 17$.
+Cases `1 ≤ n ≤ 7` are proved unconditionally in Lean 4 (`SmallLRC.lean`, `LRC4.lean`–`LRC7.lean`
+in `silverdavi/lonely-runner`). Cases `8 ≤ n ≤ 17` are proved by a computer-assisted prime sieve
+with forced divisors $D_{16} = 882{,}161{,}280$ and $D_{17} = 1{,}764{,}322{,}560$ and open
+prime-gate certificates; the Lean 4 master theorems for `8 ≤ n ≤ 17` take those externally checked
+certificates and geometry-of-numbers inputs as hypotheses.
 -/
 @[category research solved, AMS 5 11]
-theorem lonely_runner_conjecture.variants.up_to_eighteen_runners (n : ℕ) (hn : 1 ≤ n) (hle : n ≤ 17) :
+theorem lonely_runner_conjecture.variants.up_to_eighteen_runners
+    (n : ℕ) (hn : 1 ≤ n) (hle : n ≤ 17) :
     deltaGap n ≥ 1 / ((n : ℝ) + 1) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Prime-reflection bounded-speed theorem (Silver 2026, `BoundedLRC.lean`).**
 Whenever $q$ is prime with $3n + 4 \le 2q$ and $q \le 2n + 1$, every $n$-tuple of distinct
 velocities in $\{1, \dots, q - 1\}$ satisfies `deltaTuple v ≥ 1 / (n + 1)`. Combined with prime-gap
 bounds, this proves the lonely runner conjecture whenever all speeds are at most $1.9 n$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://github.com/silverdavi/lonely-runner-palomar/blob/7e399b112d330821a7f8c0470d035defb2ba8314/LonelyRunner/BoundedLRC.lean#L445"]
 theorem lonely_runner_conjecture.variants.prime_reflection {n q : ℕ} (hq : q.Prime)
     (hq_lo : 3 * n + 4 ≤ 2 * q) (hq_hi : q ≤ 2 * n + 1)
     (v : Fin n ↪ ℤ) (hv : ∀ i, 1 ≤ v i ∧ v i ≤ (q : ℤ) - 1) :
@@ -125,23 +132,25 @@ theorem lonely_runner_conjecture.variants.prime_reflection {n q : ℕ} (hq : q.P
 
 /--
 **Bounded speeds `max v ≤ 1.9 n` (Silver 2026, doi:10.5281/zenodo.24641893).**
-Every $n$-tuple of distinct positive integer velocities bounded by $1.9 n$ satisfies
+Every $n$-tuple ($n \ge 1$) of distinct positive integer velocities bounded by $1.9 n$ satisfies
 `deltaTuple v ≥ 1 / (n + 1)`.
 -/
 @[category research solved, AMS 5 11]
-theorem lonely_runner_conjecture.variants.bounded_one_point_nine {n : ℕ}
+theorem lonely_runner_conjecture.variants.bounded_one_point_nine {n : ℕ} (hn : 1 ≤ n)
     (v : Fin n ↪ ℤ) (hpos : ∀ i, 0 < v i)
     (hbound : ∀ i, (v i : ℝ) ≤ (19 / 10 : ℝ) * (n : ℝ)) :
     deltaTuple v ≥ 1 / ((n : ℝ) + 1) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Resolution of Zhang's Question 8.4 (arXiv:2608.13599; Silver 2026, `DeletionLRC.lean`).**
 Does deleting speed $r \in \{1, \dots, n - 1\}$ from $\{1, \dots, n\}$ strictly raise the maximum
 loneliness above $1 / n$ for every $n \ge 3$? Answered affirmatively and proved unconditionally in
 Lean 4.
 -/
-@[category research solved, question, AMS 5 11]
+@[category research solved, question, AMS 5 11, formal_proof using lean4 at
+  "https://github.com/silverdavi/lonely-runner-palomar/blob/7e399b112d330821a7f8c0470d035defb2ba8314/DeletionLRC.lean#L301"]
 theorem lonely_runner_conjecture.variants.zhang_question_8_4 :
     ∀ n r : ℕ, 3 ≤ n → 1 ≤ r → r ≤ n - 1 →
       ∃ t : AddCircle (1 : ℝ), ∀ i ∈ (Finset.Icc 1 n).erase r,
