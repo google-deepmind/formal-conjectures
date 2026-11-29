@@ -20,16 +20,15 @@ public import FormalConjecturesUtil
 /-!
 # Passive-Output Catalytic Register Programs (`arXiv:2609.18692`)
 
-Formalization of open questions from Section 6 of Antoine Vinciguerra's operator analysis of
-passive-output catalytic register programs (`RP^{pass}_K(r, t)`), together with the
-positive-characteristic two-register digit-sum characterization proved in Lean 4 and registered
-on Palomar (`PALOMAR-2026-11-26-000004`).
+Donahue's prime-field two-register characterization and two fixed-three-register questions
+motivated by Vinciguerra's operator analysis. Section 6 of Vinciguerra asks whether four
+accesses can give degree greater than `2r - 1` and how much additional accesses increase the
+maximum degree. Donahue's specialization below asks about monomials over `ℚ`.
 
 In a passive-output `r`-register program over a commutative ring `R`, register `0` is the
-output register `O` (written to via additive updates `O ← O + p(R_1, ..., R_{r-1}, x)` and
-never read on the right-hand side of any instruction), while registers `1, ..., r - 1` are
-catalytic work registers that must be restored identically to their initial values at program
-termination. An instruction that depends on the input `x` counts as one input access.
+output register `O`. A basic update adds a polynomial in other work registers to the target.
+An input update adds a scalar multiple of `x` to any one register and costs one access.
+The output is never read, and all work registers are restored to their initial values.
 
 *References:*
 - Antoine Vinciguerra, *An Operator Approach to Register Programs for Catalytic Computing*,
@@ -47,18 +46,20 @@ namespace Arxiv.«2609.18692»
 
 /-- Instructions of a two-register passive-output catalytic register program `(O, U)` with
 coefficients in `ℤ` (reduced modulo `p` over `ZMod p` or cast into any commutative ring `R`).
-`addU c` performs `U ← U + c`; `addUX c` performs `U ← U + c * x` (one input access);
+`addU c` adds a constant to `U`. The input instructions `addUX c` and `addOX c` add
+`c * x` to `U` and `O` respectively, each at a cost of one access.
 `addOPow k c` performs `O ← O + c * U^k` (no input access). -/
 inductive Pass2Instr where
   | addU (c : ℤ)
   | addUX (c : ℤ)
+  | addOX (c : ℤ)
   | addOPow (k : ℕ) (c : ℤ)
   deriving DecidableEq, Repr
 
-/-- Number of input accesses (`addUX` instructions) in a two-register passive program. -/
+/-- Number of input accesses (`addUX` and `addOX` instructions) in a two-register passive program. -/
 def Pass2Instr.accesses : List Pass2Instr → ℕ
   | [] => 0
-  | .addUX _ :: rest => 1 + accesses rest
+  | .addUX _ :: rest | .addOX _ :: rest => 1 + accesses rest
   | _ :: rest => accesses rest
 
 /-- Execute a two-register passive program on `(O, U)` with input `x` in any commutative ring `R`. -/
@@ -66,6 +67,7 @@ def Pass2Instr.exec {R : Type*} [CommRing R] (x : R) : List Pass2Instr → R × 
   | [], st => st
   | .addU c :: rest, (o, u) => exec x rest (o, u + c)
   | .addUX c :: rest, (o, u) => exec x rest (o, u + c * x)
+  | .addOX c :: rest, (o, u) => exec x rest (o + c * x, u)
   | .addOPow k c :: rest, (o, u) => exec x rest (o + c * u ^ k, u)
 
 /-- A univariate polynomial `f ∈ 𝔽_p[x]` is cleanly computable in `RP^{pass}_{𝔽_p}(2, t)`
@@ -86,8 +88,12 @@ def basePDigitSum (p d : ℕ) : ℕ :=
 For every prime `p`, every `t ≥ 1`, and every `f ∈ 𝔽_p[x]`, `f` is cleanly computable in
 `RP^{pass}_{𝔽_p}(2, t)` (formal-polynomial cleanliness) if and only if every degree `d ≥ 2`
 with nonzero `[x^d] f` satisfies `s_p(d) ≤ min (p - 1) (t - 1)`.
-In particular, `x^(p^m)` is cleanly computable in only `2` input accesses for every `m`, showing
+In particular, `x^(p^m)` is cleanly computable in at most `2` input accesses for every `m`, showing
 that Vinciguerra's characteristic-0 lower bounds do not extend to characteristic `p`.
+The registered proof uses coefficient lists and formal polynomial equality. This statement
+uses Mathlib polynomials and tests execution in every characteristic-`p` ring. Transfer
+requires translating instructions and coefficients. The converse from ring execution to
+coefficient equality uses the test ring `𝔽_p[U,X]`. This file leaves the bridge unproved.
 -/
 @[category research solved, AMS 11 12 68,
   formal_proof using lean4 at
@@ -103,6 +109,7 @@ with polynomial updates to `O` and linear-in-`x` / polynomial-in-other-register 
 inductive Pass3Instr where
   | addU (c : ℚ)
   | addUX (c : ℚ)
+  | addOX (c : ℚ)
   | addUPowV (k : ℕ) (c : ℚ)
   | addV (c : ℚ)
   | addVX (c : ℚ)
@@ -113,7 +120,7 @@ inductive Pass3Instr where
 /-- Number of input accesses in a three-register passive program. -/
 def Pass3Instr.accesses : List Pass3Instr → ℕ
   | [] => 0
-  | .addUX _ :: rest => 1 + accesses rest
+  | .addUX _ :: rest | .addOX _ :: rest => 1 + accesses rest
   | .addVX _ :: rest => 1 + accesses rest
   | _ :: rest => accesses rest
 
@@ -123,6 +130,7 @@ def Pass3Instr.exec {R : Type*} [CommRing R] [Algebra ℚ R] (x : R) :
   | [], st => st
   | .addU c :: rest, (o, u, v) => exec x rest (o, u + algebraMap ℚ R c, v)
   | .addUX c :: rest, (o, u, v) => exec x rest (o, u + algebraMap ℚ R c * x, v)
+  | .addOX c :: rest, (o, u, v) => exec x rest (o + algebraMap ℚ R c * x, u, v)
   | .addUPowV k c :: rest, (o, u, v) => exec x rest (o, u + algebraMap ℚ R c * v ^ k, v)
   | .addV c :: rest, (o, u, v) => exec x rest (o, u, v + algebraMap ℚ R c)
   | .addVX c :: rest, (o, u, v) => exec x rest (o, u, v + algebraMap ℚ R c * x)
@@ -137,11 +145,11 @@ def PowerInRPPass3Q (t d : ℕ) : Prop :=
       Pass3Instr.exec x prog (o, u, v) = (o + x ^ d, u, v)
 
 /--
-**Open Question (Vinciguerra `arXiv:2609.18692` §6 / Donahue 2026 §5):**
+**Open question (monomial construction for Donahue’s three-register frontier):**
 For every `t ≥ 5`, does there exist a three-register passive-output catalytic program over `ℚ`
 with at most `t` input accesses cleanly computing `x^(2t - 3)`?
-Confirmed explicitly in Lean 4 for `t = 5, 6, 7, 8, 9` (`x^7, x^9, x^11, x^13, x^15`) in
-`PALOMAR-2026-11-26-000004`; open for all `t ≥ 10`.
+The registered Lean development gives constructions for `t = 5, 6, 7, 8, 9`
+(`x^7, x^9, x^11, x^13, x^15`). The uniform existence question for `t ≥ 10` remains open.
 -/
 @[category research open, AMS 12 68]
 theorem three_register_passive_powering_linear_frontier :
@@ -149,10 +157,10 @@ theorem three_register_passive_powering_linear_frontier :
   sorry
 
 /--
-**Open Question (Vinciguerra `arXiv:2609.18692` §6):**
-Is the maximum degree of a monomial `x^d` cleanly computable in `RP^{pass}_ℚ(3, t)` bounded
-linearly in `t` (specifically `d ≤ 2t - 3` for all `t ≥ 4`), or can three passive catalytic
-registers achieve superlinear degree growth in `t`?
+**Open question (monomial upper bound from Donahue’s three-register frontier):**
+For every `t ≥ 4`, does each cleanly computable monomial `x^d` in `RP^{pass}_ℚ(3, t)`
+satisfy `d ≤ 2t - 3`? A single monomial exceeding this bound at one budget would refute it.
+Donahue’s proposed degree frontier ranges over all computable polynomials.
 -/
 @[category research open, AMS 12 68]
 theorem three_register_passive_degree_upper_bound :
