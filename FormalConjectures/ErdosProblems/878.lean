@@ -139,12 +139,9 @@ noncomputable def cofactorGood (x m : ℕ) (u : ℝ) : Prop :=
 noncomputable def cofactorLower (m : ℕ) (Y : ℝ) : ℝ :=
   max Y ((m.primeFactors.sup id : ℕ) : ℝ)
 
-/-- The upper endpoint of the variable prime. -/
-noncomputable def cofactorUpper (x m : ℕ) : ℝ := (x : ℝ) / m
-
 /-- Cofactors which meet the size and prime-factor cutoffs. -/
 noncomputable def cofactorIndices (x K : ℕ) (Y : ℝ) : Finset ℕ :=
-  (Finset.Ico 1 x).filter fun m ↦ m.primeFactors.card ≤ K ∧ Y < cofactorUpper x m
+  (Finset.Ico 1 x).filter fun m ↦ m.primeFactors.card ≤ K ∧ Y < (x : ℝ) / m
 
 open MeasureTheory in
 /-- The logarithmic integral over the part of the interval passing the cofactor test. -/
@@ -154,7 +151,7 @@ noncomputable def cofactorIntegral (x m : ℕ) (l r : ℝ) : ℝ :=
 /-- The finite sum of logarithmic integrals in the answer to part (iv). -/
 noncomputable def cofactorAnswer (x : ℕ) : ℝ :=
   ∑ m ∈ cofactorIndices x (omegaCutoff x) (cofactorThreshold x),
-    cofactorIntegral x m (cofactorLower m (cofactorThreshold x)) (cofactorUpper x m)
+    cofactorIntegral x m (cofactorLower m (cofactorThreshold x)) ((x : ℝ) / m)
 
 /-- The explicit sum of logarithmic integrals for the equality count. -/
 noncomputable def erdos_878.parts.iv.answer : ℕ → ℝ := cofactorAnswer
@@ -174,7 +171,7 @@ theorem erdos_878.parts.iv :
 /-- The truncated prime sum in the asymptotic formula for part (v). -/
 noncomputable def erdos_878.parts.v.answer (x : ℕ) : ℝ :=
   (x : ℝ) * ∑ p ∈ (Finset.range (⌊(Real.log (x : ℝ)) ^ 2⌋₊ + 1)).filter Nat.Prime,
-    let r := Real.log x - (Nat.log p x : ℝ) * Real.log p
+    letI r := Real.log x - (Nat.log p x : ℝ) * Real.log p
     Real.exp (-r) / p * (r + Real.log p / ((p : ℝ) - 1))
 
 /-- Find an asymptotic formula for $H(x)=\sum_{n<x}f(n)/n$.
