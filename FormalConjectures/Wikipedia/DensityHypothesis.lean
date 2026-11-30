@@ -37,6 +37,8 @@ Guth and Maynard's bound for $\sigma \ge \frac{7}{10}$ yields the uniform expone
 
 *References:*
 - [Al26] L. Alpöge, [Note on the Riemann Hypothesis](https://alpo.ge/remark.pdf), 2026.
+- S. Enamakel, [The density hypothesis from RH in Lean](https://github.com/senamakel/density-rh/tree/91ffb87856da458ef93fcc139af0d1d389a82af2).
+- @domthedeveloper, [Weighted proof and Palomar comparison files](https://github.com/DomTheDeveloper/formal-conjectures/tree/821de65f2d35d2fd7bed24e7680d0910a8c4e5e0).
 - [Wikipedia](https://en.wikipedia.org/wiki/Lindel%C3%B6f_hypothesis#The_density_hypothesis)
 - A. E. Ingham, *On the estimation of $N(\sigma, T)$*, Quart. J. Math. Oxford Ser. **11** (1940),
   DOI: `10.1093/qmath/os-11.1.201`.
