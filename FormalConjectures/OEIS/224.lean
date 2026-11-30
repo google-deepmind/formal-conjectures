@@ -25,6 +25,8 @@ This is the cardinality of the set $\{k^2 \bmod n \mid k \in \{0, 1, \dots, n-1\
 
 *References:*
 - [A000224](https://oeis.org/A000224)
+- [Proof and exact-arithmetic verifier for the prime-factor variants](
+  https://github.com/raidwaleed/formal-conjectures/tree/99f552ae28300d391e573b6427ece7bd65e4be3a/research/ordowski-224)
 -/
 
 @[expose] public section
@@ -220,6 +222,24 @@ $n^2 \equiv 1 \pmod{a(n)(a(n)-1)}$ if and only if $n$ is an odd prime.
 @[category research open, AMS 11]
 theorem conjecture (n : ℕ) (hn : 1 < n) :
     (n.Prime ∧ n ≠ 2) ↔ n ^ 2 ≡ 1 [MOD a n * (a n - 1)] := by
+  sorry
+
+/-- Ordowski's conjecture holds when $n$ has at most two distinct prime factors.
+The linked proof gives bounds on the primes and exponents and verifies the remaining cases
+with exact arithmetic. -/
+@[category research solved, AMS 11]
+theorem conjecture.variants.at_most_two_prime_factors (n : ℕ) (hn : 1 < n)
+    (hfactors : n.primeFactors.card ≤ 2) :
+    (n.Prime ∧ n ≠ 2) ↔ n ^ 2 ≡ 1 [MOD a n * (a n - 1)] := by
+  sorry
+
+/-- For every fixed bound $k$ on the number of distinct prime factors, finitely many composite
+numbers satisfy the congruence in Ordowski's conjecture. See the finiteness argument in the
+linked proof. -/
+@[category research solved, AMS 11]
+theorem conjecture.variants.finite_composite_solutions (k : ℕ) :
+    {n : ℕ | 1 < n ∧ ¬ n.Prime ∧ n.primeFactors.card ≤ k ∧
+      n ^ 2 ≡ 1 [MOD a n * (a n - 1)]}.Finite := by
   sorry
 
 end OeisA224
