@@ -60,6 +60,7 @@ theorem gyarfas_sumner_conjecture :
       T.IsTree → ∃ f : ℕ → ℕ, IsChiBoundedBy T f := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Paths (Gyárfás 1987).**
 
@@ -68,7 +69,9 @@ nonempty $G$, Gyárfás's argument gives $\chi(G) \le (n-1)^{\omega(G) - 1}$.
 
 *Reference:* [Gy87].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/1bfd55f67e75628fde710e57ebb115022b9d76b1/FormalConjecturesProofs/GyarfasPathFC.lean#L364"]
 theorem gyarfas_sumner_conjecture.variants.path (n : ℕ) :
     ∃ f : ℕ → ℕ, IsChiBoundedBy (pathGraph n) f := by
   sorry
