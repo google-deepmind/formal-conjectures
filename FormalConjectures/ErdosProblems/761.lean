@@ -88,11 +88,14 @@ theorem erdos_761.parts.ii :
         ∃ H : G.Subgraph, (k : ℕ∞) ≤ dichromaticNumber H.coe := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 A positive answer to the second question implies a positive answer to the first via the bound
 mentioned in [760].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/db5db720dec73a4daf82f98f5d774fcca8f4350c/FormalConjecturesProofs/Erdos761FC.lean#L536"]
 theorem erdos_761.variants.parts_ii_imp_i :
     (∀ k : ℕ, ∃ m : ℕ, ∀ (V : Type u) [Finite V] (G : SimpleGraph V),
       (m : ℕ∞) ≤ G.cochromaticNumber →
