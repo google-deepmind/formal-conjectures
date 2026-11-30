@@ -73,7 +73,6 @@ pairs. -/
 def inducedEdgeCount (G : SimpleGraph α) [DecidableRel G.Adj] (W : Finset α) : ℕ :=
   (Finset.univ.filter fun q : α × α => q.1 ∈ W ∧ q.2 ∈ W ∧ G.Adj q.1 q.2).card / 2
 
-set_option linter.style.formal_proof_palomar false in
 /--
 WOWII [Conjecture 427](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)
 (corrected form) is false.
@@ -83,7 +82,8 @@ The bound `i(G) ≤ R` is stated as the existence of an independent dominating s
 statement with the `24`-vertex graph `G_4` [Hu26].
 -/
 @[category research solved, AMS 5,
-  formal_proof using lean4 at "https://github.com/p-form/wowii427-lean/blob/4aed1c62dbc8240610ab2eedb6caae566ff9713a/WOWII427.lean#L360"]
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000025&version=1"]
 theorem conjecture427 :
     ¬ ∀ (β : Type) [Fintype β] [DecidableEq β] (G : SimpleGraph β) [DecidableRel G.Adj],
       G.Connected → 3 < Fintype.card β →
