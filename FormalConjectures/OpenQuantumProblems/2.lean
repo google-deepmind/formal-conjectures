@@ -45,6 +45,7 @@ $q(a, C) = t_0(C) - a\,t_1(C) + a^2 t_2(C) - a^3 t_3(C)$ on rank-at-most-two ope
   Phys. Rev. A 61, 062312 (2000), [arXiv:quant-ph/9910026](https://arxiv.org/abs/quant-ph/9910026).
 - [MB26] I. MacCormack and N. Bao, *Three-copy Werner state distillability* (`oqp-batch-2026`),
   [GitHub](https://github.com/physical-superintelligence/oqp-batch-2026/tree/7049357c42a8fe85262da08fdc10d57b4d9e67a0/oqp02-three-copy-werner) (2026).
+- [Liu's exact certificate for the dimension-four endpoint](https://github.com/GLiuax/d4-three-copy-werner/tree/2ba792faf30ba677b0b61ab319fa049ea002c307).
 - [Su26] Mar Allen P. Sugui,
   [Formal Certification of Rational-Matrix Reductions and Uniform Certificate Blocks for Three Copies of the Werner State in Lean 4](https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/docs/werner-3copy-certify/werner-3copy-certify.pdf),
   2026.
@@ -200,10 +201,12 @@ theorem threeCopy_sharp_curve_of_endpoint_and_cuts (d : ℕ) (hd : 2 ≤ d)
         wernerForm a c = 2 * ((1 - 2 * a) * (1 - a) ^ 2) := by
   sorry
 
-/-- Open benchmark question for three-copy Werner states in dimension $d = 4$: does every
-rank-at-most-two complex test matrix have nonnegative three-copy form at the endpoint $a = 1/2$?
-The rational-dyad reduction to this endpoint is certified above; see [MB26] and [Su26]. -/
-@[category research open, question, AMS 15 81]
+/-- At $a = 1/2$, the three-copy Werner form is nonnegative on rational test matrices of rank
+at most $2$ in dimension $4$. This is the rational restriction of the complex endpoint theorem
+of MacCormack and Bao [MB26], based on Liu's exact certificate. Both Lean theorems above assume
+endpoint nonnegativity. Sugui's package [Su26] leaves the extension from rational dyads to
+complex tests outside its scope. -/
+@[category research solved, AMS 15 81]
 theorem threeCopy_endpoint_dim4 :
     ∀ c : RatTestMatrix 4, RankAtMostTwo c → 0 ≤ wernerForm (1 / 2) c := by
   sorry
