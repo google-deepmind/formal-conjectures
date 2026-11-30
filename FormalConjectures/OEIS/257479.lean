@@ -18,7 +18,7 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# Kissing numbers in $\mathbb{R}^d$ (OEIS A001116)
+# OEIS A257479
 
 The **kissing number** $K(d)$ in dimension $d$ is the maximum number of non-overlapping unit
 spheres in $\mathbb{R}^d$ that can simultaneously touch a central unit sphere. Equivalently,
@@ -29,7 +29,7 @@ Exact values are known only for $d \in \{1, 2, 3, 4, 8, 24\}$: $K(1) = 2$, $K(2)
 $K(3) = 12$, $K(4) = 24$, $K(8) = 240$, and $K(24) = 196560$.
 
 *References:*
-- [OEIS A001116](https://oeis.org/A001116)
+- [OEIS A257479](https://oeis.org/A257479)
 - [Wikipedia: Kissing number](https://en.wikipedia.org/wiki/Kissing_number)
 - [Cohn's Table of Spherical Codes](https://cohn.mit.edu/spherical-codes/)
 - [Ma26] C. Ma et al., *Finding Kissing Numbers with Game-theoretic Reinforcement Learning*,
@@ -44,7 +44,7 @@ $K(3) = 12$, $K(4) = 24$, $K(8) = 240$, and $K(24) = 196560$.
 
 @[expose] public section
 
-namespace OeisA1116
+namespace OeisA257479
 
 /-- A kissing configuration of `N` unit vectors in $\mathbb{R}^d$ with minimum angular
 separation at least $\pi/3$, i.e. pairwise inner product at most $1/2$. -/
@@ -53,7 +53,7 @@ def IsKissingConfig (d N : ℕ) : Prop :=
     (∀ i, ‖x i‖ = 1) ∧
     (∀ i j, i ≠ j → inner ℝ (x i) (x j) ≤ (1 / 2 : ℝ))
 
-/-- The kissing number $K(d)$ in dimension $d$ (OEIS A001116). -/
+/-- The spherical kissing number $K(d)$ in dimension $d$ (OEIS A257479). -/
 noncomputable def kissingNumber (d : ℕ) : ℕ :=
   sSup {N : ℕ | IsKissingConfig d N}
 
@@ -121,4 +121,4 @@ def kissingNumber_13.answer : ℕ := sorry
 theorem kissingNumber_13 : kissingNumber 13 = kissingNumber_13.answer := by
   sorry
 
-end OeisA1116
+end OeisA257479
