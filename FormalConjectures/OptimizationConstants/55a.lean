@@ -88,7 +88,7 @@ theorem c55a_le_4 : C55a ≤ 4 := by
 theorem c55a_le_3_569 : C55a ≤ 3.569 := by
   sorry
 
-/-- The best known upper bound: $\chi_a'(G) \le 3.142(\Delta - 1) + 1$ [KLS2026]. -/
+/-- The best known upper bound: $\chi_a'(G) \le \lceil 3.142(\Delta - 1) \rceil + 1$ [KLS2026]. -/
 @[category research solved, AMS 5]
 theorem c55a_upper_bound : C55a ≤ 3.142 := by
   sorry
