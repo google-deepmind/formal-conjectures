@@ -23,14 +23,14 @@ public import FormalConjecturesUtil
 A nondegenerate $q$-ary quantum error-correcting code $((n, K, d))_q$ correcting $t < d/2$ errors
 satisfies the quantum Hamming bound
 $$K \sum_{j=0}^{t} (q^2 - 1)^j \binom{n}{j} \le q^n.$$
-Whether the same bound holds for all **degenerate** quantum codes with $K > 1$ has been a
+Whether the same bound holds for all **degenerate** quantum codes with $K > 1$ was a
 long-standing open problem in quantum coding theory (Open Quantum Problems catalog `A30`).
 
 For binary (qubit, $q = 2$) codes, Zhang and Chen (`arXiv:2606.15558v1`) proved the bound for
 every correction radius $t$ via the Li–Xing Krawtchouk linear-programming overlap inequality
 $V(n, t)\, I(n, s, t) \le L_t(n, s)^2$ at all lengths $6t \le n + 1$ allowed by Rains' shadow
-bound. A follow-up preprint [ZC26b] addresses arbitrary local dimension $q \ge 3$ and has not
-yet been formalized in Lean.
+bound. Zhang and Chen prove the bound for every local dimension $q \ge 3$ in [ZC26b,
+Theorem 1 and §S7].
 
 *References:*
 - [arxiv/2606.15558](https://arxiv.org/abs/2606.15558)
@@ -146,13 +146,13 @@ theorem qubit_quantum_hamming_bound_t_le_4 (n K d t : ℕ)
     K * volume n t ≤ 2 ^ n := by
   sorry
 
-/- ## Open qudit (q ≥ 3) conjecture -/
+/- ## Nonbinary quantum Hamming bound (q ≥ 3) -/
 
-/-- **Qudit quantum Hamming bound for degenerate quantum codes ($q \ge 3$):**
-for every local dimension $q \ge 3$, every nontrivial $q$-ary quantum code $((n, K, d))_q$
-($K > 1$) with Shor–Laflamme enumerators (and $2t < d$) satisfies
+/-- Zhang and Chen [ZC26b, Theorem 1 and §S7] prove the quantum Hamming bound for nontrivial
+$q$-ary quantum codes with $q \ge 3$, including degenerate codes. In the Shor–Laflamme
+enumerator formulation below, $K > 1$ and $2t < d$ imply
 $K \sum_{j=0}^{t} (q^2 - 1)^j \binom{n}{j} \le q^n$. -/
-@[category research open, question, AMS 5 81 94]
+@[category research solved, AMS 5 81 94]
 theorem qudit_quantum_hamming_bound :
     ∀ (q n K d t : ℕ), 3 ≤ q → 1 < K → 2 * t < d →
       QWeightEnumerators q n K d → K * qVolume q n t ≤ q ^ n := by
