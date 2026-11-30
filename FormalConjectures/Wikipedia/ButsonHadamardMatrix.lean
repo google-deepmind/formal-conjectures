@@ -93,6 +93,7 @@ theorem not_exists_isButsonHadamard_two_three : ¬ ∃ M, IsButsonHadamard (n :=
     rcases hentry 0 2 with a2 | a2 <;> rcases hentry 1 2 with b2 | b2 <;>
     rw [a0, b0, a1, b1, a2, b2] at hrow01 <;> norm_num at hrow01
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Butson's prime divisibility theorem** [Bu62]: if $p$ is prime, $n \ge 2$, and a Butson-type
 Hadamard matrix $H(p, n)$ exists, then $p \mid n$.
@@ -100,7 +101,9 @@ Hadamard matrix $H(p, n)$ exists, then $p \mid n$.
 The hypothesis $n \ge 2$ excludes the trivial $1 \times 1$ matrix $[1]$, which satisfies
 $H(p, 1)$ for every $p \ge 1$.
 -/
-@[category research solved, AMS 5 15]
+@[category research solved, AMS 5 15,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/1bfd55f67e75628fde710e57ebb115022b9d76b1/FormalConjecturesProofs/ButsonHadamardFC.lean#L11"]
 theorem butson_prime_divisibility {p n : ℕ} (hp : p.Prime) (hn : 2 ≤ n)
     (hex : ∃ M, IsButsonHadamard (n := n) p M) :
     p ∣ n := by
