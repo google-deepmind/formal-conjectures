@@ -38,12 +38,12 @@ Erdos considered two related statements concerning the ternary digits of powers 
 
 1. **The Weaker Finiteness Conjecture (`erdos_406`):**
    There are only finitely many powers of $2$ whose base-$3$ expansion contains only the
-   digits $0$ and $1$. Equivalently, there exists some cutoff exponent $N_0$ such that every
-   $n \ge N_0$ has at least one ternary digit equal to $2$.
+   digits $0$ and $1$. Equivalently, there exists a cutoff exponent $N_0$ such that for every
+   $n \ge N_0$, the ternary expansion of $2^n$ contains a digit $2$.
 
 2. **The Exact Classification (`erdos_406.strong`):**
    The only powers of $2$ whose base-$3$ expansion contains only the digits $0$ and $1$ are
-   $2^0 = 1$, $2^2 = 4$, and $2^8 = 256$ (the specific cutoff is $8$).
+   $2^0 = 1$, $2^2 = 4$, and $2^8 = 256$ (the largest exception is $n = 8$).
    The per-exponent formulation of this exact classification is formalized in its own module
    as `Arxiv.«2107.12475».CollatzLike`.
 
