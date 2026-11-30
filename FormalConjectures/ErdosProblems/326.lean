@@ -36,6 +36,11 @@ open scoped Topology
 
 namespace Erdos326
 
+-- A Palomar entry for this proof is pending: its mechanical verification passed, but the
+-- Challenge rendering step hit Palomar's disk cap (run 45686059653, 2026-11-25), which Palomar
+-- classifies as a retryable infrastructure fault. Replace this opt-out with the Palomar link
+-- once the entry is registered.
+set_option linter.style.formal_proof_palomar false in
 /--
 Does there exist $A = \{a_1 < a_2 < \cdots\} \subset \mathbb{N}$ which is a minimal basis of
 order $2$ (i.e. every large integer is the sum of $2$ elements from $A$, and no proper subset of
@@ -51,11 +56,6 @@ formulation.
 "Minimal basis of order $2$" is formalised as `Minimal` for the predicate
 `Set.IsAsymptoticAddBasisOfOrder · 2` on sets of naturals ordered by inclusion.
 -/
--- A Palomar entry for this proof is pending: its mechanical verification passed, but the
--- Challenge rendering step hit Palomar's disk cap (run 45686059653, 2026-11-25), which Palomar
--- classifies as a retryable infrastructure fault. Replace this opt-out with the Palomar link
--- once the entry is registered.
-set_option linter.style.formal_proof_palomar false in
 @[category research solved, question, AMS 5 11,
   formal_proof using lean4 at
     "https://github.com/davidlueng986-alt/erdos-326-lean-proof/blob/70c8cd1bad641f449a8532ea8e874e241387daca/lean/Erdos326/Statement.lean#L22"]
