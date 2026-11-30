@@ -111,13 +111,16 @@ theorem pompeiu_conjecture :
       IsAdmissibleDomain Ω → (¬ HasPompeiuProperty Ω ↔ IsBall Ω) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The classical (easy) direction, proved by Brown–Schreiber–Taylor [BST73]: a Euclidean ball fails
 to have the Pompeiu property. For a ball of radius `R`, an explicit witness is `f(x) = sin(a x₁)`
 where `a > 0` is chosen so that the Bessel function `J_{n/2}(a R) = 0`; its integral over every
 congruent ball vanishes.
 -/
-@[category research solved, AMS 42]
+@[category research solved, AMS 42,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/8d20d6d434e16c03f8a910529c46506c43ab887b/FormalConjecturesProofs/PompeiuProblemFC.lean#L582"]
 theorem ball_not_hasPompeiuProperty (Ω : Set (EuclideanSpace ℝ (Fin (N + 1))))
     (hball : IsBall Ω) :
     ¬ HasPompeiuProperty Ω := by
