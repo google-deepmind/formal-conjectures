@@ -25,8 +25,8 @@ public import FormalConjecturesUtil
 - [Bo71] J. A. Bondy, *Pancyclic graphs I*, J. Combin. Theory Ser. B 11 (1971), 80–84.
 - [Gr13] S. Griffin, *Minimal pancyclicity*,
   [arXiv:1312.0274](https://arxiv.org/abs/1312.0274) (2013).
-- [GKW16] J. C. George, A. Khodkar and W. D. Wallis, *Pancyclic and bipancyclic graphs*,
-  SpringerBriefs in Mathematics (2016), Chapter 4.5.
+- [KNT26] KNT, *The minimum number of edges in a pancyclic graph: a short proof* (2026), with a
+  Lean formalization at [github.com/JWKNT/erdos1016](https://github.com/JWKNT/erdos1016).
 -/
 
 @[expose] public section
@@ -61,8 +61,14 @@ contains a cycle on $k$ vertices for every $3 \le k \le n$. Is it true that
 $$h(n) \ge \log_2 n + \log_* n - O(1)?$$
 
 Here $\log_*$ is `Nat.iteratedLog 2`. Other choices of base change $\log_* n$ by $O(1)$.
+
+The answer is yes: KNT [KNT26] proved $h(n) \ge \log_2 n + \log_* n - O(1)$ for every $n \ge 3$.
+Their $\log_*$ is the least tower height dominating $n$, which differs from `Nat.iteratedLog 2` by
+at most one, so the additive constant absorbs the difference.
 -/
-@[category research open, question, AMS 5]
+set_option linter.style.formal_proof_palomar false in
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/JWKNT/erdos1016/blob/b3468b92adca7a2eed482840aec7c7c9e1da6297/Erdos1016/Main.lean#L18"]
 theorem erdos_1016 :
     ∃ C : ℝ, ∀ᶠ n : ℕ in atTop,
       Real.logb 2 n + Nat.iteratedLog 2 n - C ≤ h n := by
@@ -80,10 +86,12 @@ theorem erdos_1016.variants.lower (n : ℕ) (hn : 3 ≤ n) :
   sorry
 
 /--
-Bondy [Bo71] stated without proof the upper bound $h(n) \le \log_2 n + \log_* n + O(1)$. The first
-published proof is in George, Khodkar and Wallis [GKW16, Chapter 4.5].
+Bondy [Bo71] stated without proof the upper bound $h(n) \le \log_2 n + \log_* n + O(1)$. KNT [KNT26]
+proved it for every $n \ge 3$.
 -/
-@[category research solved, AMS 5]
+set_option linter.style.formal_proof_palomar false in
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/JWKNT/erdos1016/blob/b3468b92adca7a2eed482840aec7c7c9e1da6297/Erdos1016/Main.lean#L18"]
 theorem erdos_1016.variants.upper :
     ∃ C : ℝ, ∀ᶠ n : ℕ in atTop,
       (h n : ℝ) ≤ Real.logb 2 n + Nat.iteratedLog 2 n + C := by
