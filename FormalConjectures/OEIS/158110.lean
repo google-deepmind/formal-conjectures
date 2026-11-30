@@ -51,7 +51,17 @@ noncomputable def a (n : ℕ) : ℚ :=
 
 @[category test, AMS 5 11]
 theorem a_0 : a 0 = 1 := by
-  sorry
+  have h0 : MvPowerSeries.constantCoeff (logSeries 2 3) = 0 := by
+    change PowerSeries.constantCoeff (logSeries 2 3) = 0
+    simp [logSeries]
+  rw [a, coeff_zero_eq_constantCoeff_apply]
+  change MvPowerSeries.constantCoeff (subst (logSeries 2 3) (exp ℚ)) = 1
+  rw [constantCoeff_subst (HasSubst.of_constantCoeff_zero h0),
+    finsum_eq_single (0 : ℕ)
+      (f := fun d => (coeff d) (exp ℚ) • MvPowerSeries.constantCoeff (logSeries 2 3 ^ d))]
+  · simp
+  · intro d hd
+    simp [h0, hd]
 
 @[category test, AMS 5 11]
 theorem a_1 : a 1 = 2 := by
