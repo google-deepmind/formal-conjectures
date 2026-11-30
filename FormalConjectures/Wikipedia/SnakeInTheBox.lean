@@ -148,7 +148,8 @@ theorem snake_dim_nine : LongestSnakeInTheBox 9 = snake_dim_nine.answer := by
 /--
 The best length found so far for dimension nine is 190.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000085"]
 theorem snake_dim_nine_lower_bound : 190 ≤ LongestSnakeInTheBox 9 := by
   sorry
 
