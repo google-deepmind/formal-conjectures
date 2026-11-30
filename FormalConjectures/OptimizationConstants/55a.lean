@@ -93,9 +93,9 @@ theorem c55a_le_3_569 : C55a ≤ 3.569 := by
 theorem c55a_upper_bound : C55a ≤ 3.142 := by
   sorry
 
-/-- Can the best known upper bound $3.142$ be improved? -/
+/-- Can the best known upper bound be improved to below $3.141$? -/
 @[category research open, question, AMS 5]
-theorem c55a_upper_bound_improved : C55a < 3.142 := by
+theorem c55a_upper_bound_improved : C55a < 3.141 := by
   sorry
 
 end Constant55a
