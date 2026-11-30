@@ -28,6 +28,11 @@ public import FormalConjecturesUtil
   Soc. (1970), 324–326.
 - [Er73] P. Erdős, _Problems and results on combinatorial number theory_, in
   *A Survey of Combinatorial Theory*, North-Holland, 1973.
+- [SKC26] H. Sunder, S. Kumrawat, and K. Cheri, *Equal pairwise greatest common divisors and
+  sunflowers* (2026), [Erdős Problems discussion](https://www.erdosproblems.com/forum/thread/535?order=newest).
+- [OAI26] OpenAI, [*An exponential bound for sunflowers*](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf) (2026).
+- [Ki26] K. Kitamura, *Erdős 535 — An upper bound for sets avoiding equal pairwise GCDs*
+  (2026), [Lean formalization](https://github.com/KitaKen1/erdos535-equal-pairwise-gcds/tree/e98df24dbb6033eaf4ba4e90153ed12931607a04).
 -/
 
 @[expose] public section
@@ -63,26 +68,35 @@ noncomputable def f (r N : ℕ) : ℕ :=
       ¬ (∃ d, (S : Set ℕ).Pairwise fun a b => Nat.gcd a b = d)) ∧
     A.card = k}
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $r \geq 3$, and let $f_r(N)$ denote the size of the largest subset of $\{1,\ldots,N\}$
 such that no subset of size $r$ has the same pairwise greatest common divisor between all
 elements. Erdős [Er64] proved that $f_3(N) > N^{c/\log\log N}$ for some constant $c > 0$, and
-conjectured this should also be an upper bound; here we state the conjectural upper bound
-for all $r \geq 3$.
+conjectured a matching upper bound. In equation (7), Erdős [Er64] sketched the reduction to an
+exponential sunflower bound. The Lean proof [Ki26] uses the prime-power layers described in
+[SKC26], fixing the small-prime valuations before applying OpenAI's fixed-petal exponential
+sunflower theorem [OAI26].
 
 See also [536].
 -/
-@[category research open, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://github.com/KitaKen1/erdos535-equal-pairwise-gcds/blob/e98df24dbb6033eaf4ba4e90153ed12931607a04/lean/Erdos535.lean#L19-L24"]
 theorem erdos_535 : ∀ r ≥ 3, ∃ c > (0 : ℝ),
     ∀ᶠ (N : ℕ) in atTop,
       (f r N : ℝ) ≤ (N : ℝ) ^ (c / log (log (N : ℝ))) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
-The first open case of Erdős Problem 535 is $r = 3$: there should exist $c > 0$ such that
-$f_3(N) \leq N^{c/\log\log N}$ for all sufficiently large $N$.
+The case $r = 3$ asks for $f_3(N) \leq N^{c/\log\log N}$ for some $c > 0$ and all
+sufficiently large $N$, as in [Er73, equation (4.1)]. It follows by taking $r = 3$ in
+the general bound proved in [Ki26].
 -/
-@[category research open, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://github.com/KitaKen1/erdos535-equal-pairwise-gcds/blob/e98df24dbb6033eaf4ba4e90153ed12931607a04/lean/Erdos535.lean#L26-L30"]
 theorem erdos_535.variants.first_open_case : ∃ c > (0 : ℝ),
     ∀ᶠ (N : ℕ) in atTop,
       (f 3 N : ℝ) ≤ (N : ℝ) ^ (c / log (log (N : ℝ))) := by
@@ -110,13 +124,20 @@ theorem erdos_535.variants.abbott_hanson {r : ℕ} (hr : 3 ≤ r) :
       (f r N : ℝ) ≤ (N : ℝ) ^ ((1 : ℝ) / 2 + ε) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős [Er73] records that Abbott pointed out the ordinary sunflower conjecture
 does not seem to suffice here. The stronger auxiliary conjecture uses $Ω(n)=k$,
 i.e. prime factors counted with multiplicity; this stronger statement would imply
 the conjectured upper bound for $f_r(N)$.
+
+For [Er73, equation (4.3)], [Ki26] applies [OAI26] to two copies of the prime-power
+layers, tagging the second copy with the full prime valuation. The tags force each
+quotient to be coprime to the common GCD.
 -/
-@[category research open, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://github.com/KitaKen1/erdos535-equal-pairwise-gcds/blob/e98df24dbb6033eaf4ba4e90153ed12931607a04/lean/Erdos535.lean#L32-L40"]
 theorem erdos_535.variants.sunflower_strong {r : ℕ} (hr : 3 ≤ r) :
     ∃ c_r > (0 : ℝ),
       ∀ k : ℕ, ∀ A : Finset ℕ,
