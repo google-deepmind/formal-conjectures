@@ -29,6 +29,9 @@ public import FormalConjecturesUtil
 - [PBV2026] Piterbarg, Andrei, Jai Bajaj, and Derrick Vincent. "A multi-scale arcsine lower bound
   for the Sidon autocorrelation constant $C_{1a}$," 2026,
   [GitHub](https://github.com/AndreiPiterbarg/sidon-autocorrelation)
+- [Su26] Sugui, Mar Allen P., "A Kernel-Verified Rational Step-Function Upper Bound for the Sidon
+  Autoconvolution Constant $C_{1a}$ in Lean 4," 2026,
+  [PDF](https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/docs/sidon-c1a/sidon-c1a.pdf)
 -/
 
 @[expose] public section
@@ -58,18 +61,29 @@ noncomputable def C1a : ℝ :=
 theorem c1a_lower_bound : 1.2748 ≤ C1a := by
   sorry
 
-/-- An upper bound, proven by Yuksekgonul et al. in [Y2026]. -/
-@[category research solved, AMS 5 11 26]
+set_option linter.style.formal_proof_palomar false in
+/-- An upper bound, proven by Yuksekgonul et al. in [Y2026]. Also follows from the certified
+65,536-bin rational step-function bound in [Su26]. -/
+@[category research solved, AMS 5 11 26,
+  formal_proof using lean4 at
+    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/SidonC1a.lean#L531"]
 theorem c1a_upper_bound : C1a ≤ 1.5029 := by
   sorry
 
-def mem_Ico_c1a.answer : ℝ := sorry
+noncomputable def mem_Ico_c1a.answer : ℝ := 161356128776814592 / 107374188298240081
 
+set_option linter.style.formal_proof_palomar false in
 /-- How can the best known upper bound $1.5028628587\ldots$ of [T2026] be improved?
 
 The step function published with [T2026] gives $1.50286285870\ldots$. The figure $1.502862$ in
-the table of the first reference is this value truncated, so it is not a known upper bound. -/
-@[category research open, question value, AMS 5 11 26]
+the table of the first reference is this value truncated, so it is not a known upper bound.
+
+A 65,536-bin integer step function on $[-1/4, 1/4]$ gives the exact upper bound
+$C_{1a} \le 161356128776814592 / 107374188298240081 \approx 1.502745970276 < 1.5028628587$;
+see [Su26] and the linked Lean 4 proof. -/
+@[category research solved, question value, AMS 5 11 26,
+  formal_proof using lean4 at
+    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/SidonC1a.lean#L525"]
 theorem mem_Ico_c1a : mem_Ico_c1a.answer ∈ Set.Ico C1a 1.5028628587 := by
   sorry
 
