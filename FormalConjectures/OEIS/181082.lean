@@ -50,7 +50,15 @@ noncomputable def a (m : ℕ) : ℚ :=
 
 @[category test, AMS 11]
 theorem a_0 : a 0 = 1 := by
-  sorry
+  have h0 : constantCoeff (hannaLog fun n k => if k ≤ n then (n.choose k : ℤ) ^ (n + k) else 0) = 0 := by
+    simp [← coeff_zero_eq_constantCoeff_apply, hannaLog]
+  rw [a, hannaExp, coeff_zero_eq_constantCoeff_apply]
+  change MvPowerSeries.constantCoeff _ = 1
+  rw [constantCoeff_subst (HasSubst.of_constantCoeff_zero' h0), finsum_eq_single _ 0]
+  · simp
+  · intro d hd
+    simp [hd]
+    exact Or.inr h0
 
 @[category test, AMS 11]
 theorem a_1 : a 1 = 1 := by
