@@ -61,6 +61,9 @@ of the parties, the corresponding reduced density matrix is maximally mixed.
 - S. Bevins and Y. Bidav,
   *Symmetry-guided constructions of absolutely maximally entangled states in five open cases*,
   [arXiv:2608.05781](https://arxiv.org/abs/2608.05781) (2026).
+- M. A. P. Sugui, *Formal Certification of Five 2026 Absolutely Maximally
+  Entangled Stabilizer Tableaux in Lean 4*,
+  [PDF](https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/docs/ame-mds-certify/ame-mds-certify.pdf).
 - F. Shi, X. Zhang, Q. Zhao, and L. Li,
   *Complete Existence Classification of Seven-Partite Absolutely Maximally Entangled States*,
   [arXiv:2608.01011](https://arxiv.org/abs/2608.01011) (2026).
@@ -914,6 +917,38 @@ formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-02-000014"]
 theorem ame_12_5_open :
     ExistsAME 12 5 := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/-- An $\mathrm{AME}(17,11)$ state exists. -/
+@[category research solved, AMS 5 15 81 94,
+  formal_proof using lean4 at
+    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/AmeMds.lean#L800"]
+theorem ame_17_11_exists : ExistsAME 17 11 := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/-- An $\mathrm{AME}(18,11)$ state exists. -/
+@[category research solved, AMS 5 15 81 94,
+  formal_proof using lean4 at
+    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/AmeMds.lean#L797"]
+theorem ame_18_11_exists : ExistsAME 18 11 := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/-- An $\mathrm{AME}(17,13)$ state exists. -/
+@[category research solved, AMS 5 15 81 94,
+  formal_proof using lean4 at
+    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/AmeMds.lean#L806"]
+theorem ame_17_13_exists : ExistsAME 17 13 := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/-- An $\mathrm{AME}(18,13)$ state exists. -/
+@[category research solved, AMS 5 15 81 94,
+  formal_proof using lean4 at
+    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/AmeMds.lean#L803"]
+theorem ame_18_13_exists : ExistsAME 18 13 := by
   sorry
 
 /-- Open benchmark statement: does an $\mathrm{AME}(12,6)$ state exist? -/
