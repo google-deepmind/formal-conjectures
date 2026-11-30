@@ -93,7 +93,7 @@ If $n$ is a product of distinct primes from A003625 then $a((n-1)/2)$ is divisib
 -/
 @[category research open, AMS 11]
 theorem conjecture4 (S : Finset ℕ) (hS : ∀ p ∈ S, OeisA3625.A p) :
-    (∏ p ∈ S, p) ^ 2 ∣ a ((∏ p ∈ S, p - 1) / 2) := by
+    (∏ p ∈ S, p) ^ 2 ∣ a (((∏ p ∈ S, p) - 1) / 2) := by
   sorry
 
 end OeisA79727
