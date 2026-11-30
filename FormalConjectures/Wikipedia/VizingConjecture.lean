@@ -52,6 +52,7 @@ theorem vizing_conjecture :
       G.dominationNumber * H.dominationNumber ≤ (G □ H).dominationNumber := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **The Clark–Suen inequality (2000).**
 
@@ -61,7 +62,9 @@ up to a factor of $2$.
 
 *Reference:* [ClSu00].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/1bfd55f67e75628fde710e57ebb115022b9d76b1/FormalConjecturesProofs/VizingClarkSuenFC.lean#L43"]
 theorem vizing_conjecture.variants.clark_suen
     {α β : Type} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
     (G : SimpleGraph α) (H : SimpleGraph β) :
