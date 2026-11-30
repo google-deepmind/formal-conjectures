@@ -21,7 +21,7 @@ public import FormalConjecturesUtil
 # Written on the Wall II - Conjecture 155
 
 *References:*
-- [E. DeLaViña, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf), entry 155 (August 8, 2005).
+- [E. DeLaViña, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), entry 155 (August 8, 2005).
 - [takumayellow/math-autoresearch, Lower bounds for the spanning-tree leaf number (p0010)](https://github.com/takumayellow/math-autoresearch/tree/c24c95c4e0f706f5e236ad6b5bd68ca9a851710c/papers/p0010_wowii_ls_lower_bounds).
 
 For a finite nontrivial connected simple graph $G$ of radius $r = \mathrm{rad}(G)$, let
@@ -62,7 +62,7 @@ noncomputable def radialCircleOrders {V : Type*} [Fintype V]
   (centerFinset G).image fun v => (radialCircle G v).card
 
 /--
-WOWII [Conjecture 155](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf):
+WOWII [Conjecture 155](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html):
 does every finite nontrivial connected simple graph $G$ satisfy
 $L_s(G) \ge 1 + |\{|R(v)| \mid v \in C(G)\}|$,
 where $C(G)$ is the center of $G$ and $R(v)$ is the radial circle of $v$?
