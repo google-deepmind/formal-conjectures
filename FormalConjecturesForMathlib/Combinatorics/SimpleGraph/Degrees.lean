@@ -31,6 +31,10 @@ namespace SimpleGraph
 
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
+/-- The vertices of degree exactly `d`. -/
+def verticesOfDegree (G : SimpleGraph α) [DecidableRel G.Adj] (d : ℕ) : Set α :=
+  {v | G.degree v = d}
+
 /-- The average degree of `G`. -/
 noncomputable def averageDegree (G : SimpleGraph α) [DecidableRel G.Adj] : ℚ  :=
   (∑ v, (G.degree v : ℚ)) / (Fintype.card α : ℚ)
