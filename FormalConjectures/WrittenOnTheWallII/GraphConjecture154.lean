@@ -21,7 +21,7 @@ public import FormalConjecturesUtil
 # Written on the Wall II - Conjecture 154
 
 *References:*
-- [E. DeLaViña, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf), entry 154 (August 8, 2005).
+- [E. DeLaViña, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), entry 154 (August 8, 2005).
 - [takumayellow/math-autoresearch, Lower bounds for the spanning-tree leaf number (p0010)](https://github.com/takumayellow/math-autoresearch/tree/c24c95c4e0f706f5e236ad6b5bd68ca9a851710c/papers/p0010_wowii_ls_lower_bounds).
 
 For a finite nontrivial connected simple graph $G$ of radius $r = \mathrm{rad}(G)$, let
@@ -70,14 +70,14 @@ theorem radialCircleOrders_nonempty {V : Type*} [Fintype V] [Nonempty V]
     Finset.mem_image.mpr ⟨u, by simpa [centerFinset] using hu, rfl⟩⟩
 
 /--
-WOWII [Conjecture 154](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf):
+WOWII [Conjecture 154](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html):
 does every finite nontrivial connected simple graph $G$ satisfy
 $L_s(G) \ge (1 + \max_{v \in C(G)} |R(v)|) / \min_{v \in C(G)} |R(v)|$,
 where $C(G)$ is the center of $G$ and $R(v)$ is the radial circle of $v$?
 
 This is false: a $15$-vertex connected graph of radius $3$ attains radial-circle orders
 $\{1, 4, 5, 6, 8\}$ over its centers and has $L_s(G) = 8 < (1 + 8) / 1 = 9$.
-The linked Palomar proof certifies the equivalent cross-multiplied inequality on this graph.
+The linked Palomar proof certifies the failure of the equivalent cross-multiplied inequality on this graph.
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000012"]
