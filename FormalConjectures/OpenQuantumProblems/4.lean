@@ -63,6 +63,10 @@ functions $f_r$ ($r \in \mathbb{R}$) closely related to the Rényi entropies and
 - M. Klimesh,
   *Inequalities that Collectively Completely Characterize the Catalytic Majorization Relation*,
   [arXiv:0709.3680](https://arxiv.org/abs/0709.3680) (2007).
+- F. G. S. L. Brandão, M. Horodecki, N. H. Y. Ng, J. Oppenheim, and S. Wehner,
+  *The second laws of quantum thermodynamics*,
+  Proc. Natl. Acad. Sci. USA 112, 3275–3279 (2015),
+  [arXiv:1305.5278](https://arxiv.org/abs/1305.5278).
 -/
 
 @[expose] public section
@@ -215,18 +219,41 @@ theorem catalytic_majorization {d : ℕ} {p q : Fin d → ℝ}
   sorry
 
 /--
-**Approximate catalytic majorization (OQP #4):**
-For strictly positive probability vectors $p, q \in \mathbb{R}^d$, $p$ can be catalytically
-transformed into arbitrarily close $\ell^1$-approximations of $q$ if and only if the non-strict
-inequalities $f_r(p) \le f_r(q)$ hold for every $r \in \mathbb{R}$.
+**Approximate catalytic majorization (Brandão et al., 2015, Appendix B, Proposition 5):**
+For arbitrary probability vectors $p, q \in \mathbb{R}^d$ (allowing zero entries in either or both
+vectors), $p$ can be approximated arbitrarily closely in $\ell^1$ by probability vectors $p'$ that
+are catalytically majorized by $q$ (that is, $q \otimes r \succ p' \otimes r$ in the doubly
+stochastic direction) if and only if $f_r(p) \le f_r(q)$ in $\overline{\mathbb{R}}$ for every
+$r \in \mathbb{R}$.
+
+Proved by Brandão, Horodecki, Ng, Oppenheim, and Wehner
+([arXiv:1305.5278](https://arxiv.org/abs/1305.5278), Appendix B, Proposition 5).
 -/
 @[category research solved, AMS 15 81 94]
 theorem catalytic_majorization.variants.approximate {d : ℕ} {p q : Fin d → ℝ}
+    (hp : IsProbabilityVector p) (hq : IsProbabilityVector q) :
+    (∀ ε : ℝ, 0 < ε → ∃ p' : Fin d → ℝ, IsProbabilityVector p' ∧
+      (∑ i, |p' i - p i|) < ε ∧ CatalyticallyMajorized p' q) ↔
+      ∀ r : ℝ, klimeshFnEReal r p ≤ klimeshFnEReal r q := by
+  sorry
+
+/--
+**Approximate catalytic majorization (approximating the majorizing vector):**
+Let $p, q \in \mathbb{R}^d$ be probability vectors that do not both contain a zero entry.
+Then $p$ is catalytically majorized by arbitrarily close $\ell^1$-approximations $q'$ of $q$
+if and only if $f_r(p) \le f_r(q)$ in $\overline{\mathbb{R}}$ for every $r \in \mathbb{R}$.
+
+The hypothesis that $p$ and $q$ do not both contain a zero entry excludes the case where both
+vectors share the same positive number of zero entries, where $f_r(p) = f_r(q) = \infty$ for all
+$r \le 0$ even if the positive-support subvectors fail $f_r(p_0) \le f_r(q_0)$ for some $r < 0$.
+-/
+@[category research solved, AMS 15 81 94]
+theorem catalytic_majorization.variants.approximate_majorizing {d : ℕ} {p q : Fin d → ℝ}
     (hp : IsProbabilityVector p) (hq : IsProbabilityVector q)
-    (hp_pos : ∀ i, 0 < p i) (hq_pos : ∀ i, 0 < q i) :
+    (hzero : ¬ ((∃ i, p i = 0) ∧ (∃ i, q i = 0))) :
     (∀ ε : ℝ, 0 < ε → ∃ q' : Fin d → ℝ, IsProbabilityVector q' ∧
       (∑ i, |q' i - q i|) < ε ∧ CatalyticallyMajorized p q') ↔
-      ∀ r : ℝ, klimeshFn r p ≤ klimeshFn r q := by
+      ∀ r : ℝ, klimeshFnEReal r p ≤ klimeshFnEReal r q := by
   sorry
 
 /-! ## Tests: The Jonathan–Plenio (1999) catalysis example -/
