@@ -75,8 +75,9 @@ theorem a_6 : a 6 = 14 := by decide
 > For n > 2, a(n+2) = 1 + 2^floor(log_2(n)) + Sum_{k=1..n} (3^A007814(k) + 1)/2
 > = 1 + A053644(n) + A005836(n) (conjectured and checked up to n=512).
 
-Here $A007814(k)=v_2(k)$. The sum also gives $a(3)=3$ and $a(4)=6$, so we include
-$n=1,2$. -/
+Here $A007814(k)=v_2(k)$. With the one-based indexing of A005836, the sum equals
+$A005836(n+1)$, so the quoted $A005836(n)$ is off by one. The sum also gives $a(3)=3$ and
+$a(4)=6$, so we include $n=1,2$. -/
 @[category research solved, AMS 5 11]
 theorem conjecture (n : ℕ) (hn : 1 ≤ n) :
     a (n + 2) = 1 + 2 ^ Nat.log 2 n + ∑ k ∈ Finset.Icc 1 n, (3 ^ padicValNat 2 k + 1) / 2 := by
