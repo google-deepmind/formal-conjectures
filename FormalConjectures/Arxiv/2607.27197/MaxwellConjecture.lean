@@ -225,7 +225,8 @@ them.
 *Reference:* [Maxwell's conjecture on three point charges with equal magnitudes](https://doi.org/10.1016/j.physd.2015.07.007)
 by *Ya-Lun Tsai*
 -/
-@[category research solved, AMS 31 78]
+@[category research solved, AMS 31 78, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000045&version=1"]
 theorem maxwell_conjecture.variants.three_equal_magnitudes (q : Fin 3 → ℝ)
     (a : Fin 3 → EuclideanSpace ℝ (Fin 3)) (ha : Function.Injective a) (hq : ∀ j, q j ≠ 0)
     (hq' : ∀ i j, |q i| = |q j|)
