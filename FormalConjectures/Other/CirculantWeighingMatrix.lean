@@ -80,40 +80,22 @@ theorem existsCW_4_4 : ExistsCW 4 4 := by
   · ext i j
     fin_cases i <;> fin_cases j <;> decide
 
-/- ## Open benchmark cases from Strassler's table and the La Jolla repository -/
-
-/-- Open case from Strassler's table: does a circulant weighing matrix $\mathrm{CW}(112, 36)$
-exist? -/
-@[category research open, question, AMS 5 15]
-theorem existsCW_112_36 : ExistsCW 112 36 := by
+/-- No circulant weighing matrix $\mathrm{CW}(132, 81)$ exists.
+See [Arasu, Gordon, and Zhang (2021), Proposition 4.2, p. 784](https://www.riversideresearch.org/uploads/2021ArasuGordonZhang-Reprint-CWPaper.pdf). -/
+@[category research solved, AMS 5 15]
+theorem no_cw_132_81 : ¬ ExistsCW 132 81 := by
   sorry
 
-/-- Open case from Strassler's table: does a circulant weighing matrix $\mathrm{CW}(112, 100)$
-exist? -/
-@[category research open, question, AMS 5 15]
-theorem existsCW_112_100 : ExistsCW 112 100 := by
-  sorry
+/- ## Open cases in the La Jolla repository -/
 
-/-- Open case from Strassler's table: does a circulant weighing matrix $\mathrm{CW}(120, 100)$
-exist? -/
-@[category research open, question, AMS 5 15]
-theorem existsCW_120_100 : ExistsCW 120 100 := by
-  sorry
-
-/-- Open case from Strassler's table: does a circulant weighing matrix $\mathrm{CW}(132, 81)$
-exist? -/
-@[category research open, question, AMS 5 15]
-theorem existsCW_132_81 : ExistsCW 132 81 := by
-  sorry
-
-/-- Open case from Strassler's table: does a circulant weighing matrix $\mathrm{CW}(140, 121)$
-exist? -/
+/-- The La Jolla repository lists this case as open. Does a circulant weighing
+matrix $\mathrm{CW}(140, 121)$ exist? -/
 @[category research open, question, AMS 5 15]
 theorem existsCW_140_121 : ExistsCW 140 121 := by
   sorry
 
-/-- Open case from Strassler's table: does a circulant weighing matrix $\mathrm{CW}(154, 144)$
-exist? -/
+/-- The La Jolla repository lists this case as open. Does a circulant weighing
+matrix $\mathrm{CW}(154, 144)$ exist? -/
 @[category research open, question, AMS 5 15]
 theorem existsCW_154_144 : ExistsCW 154 144 := by
   sorry
@@ -156,8 +138,10 @@ theorem cw_2026_existence_36 :
   sorry
 
 set_option linter.style.formal_proof_palomar false in
-/-- No circulant weighing matrix $\mathrm{CW}(858, 361)$ exists (certified via $C_2$/$C_6$
-contraction together with 118 prime-power multiplier-orbit nonexistence cases in [Su26]). -/
+/-- No circulant weighing matrix $\mathrm{CW}(858, 361)$ exists. The
+[Lean proof](https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/cw-2026-nonexist/CwNonexistCertify/Contraction.lean#L123)
+uses multiplier $19$ and parity ($C_2$) contraction [Su26, §4.2]. The $C_6$ calculation was
+checked in Python. The 118 August exclusions are separate results. -/
 @[category research solved, AMS 5 11 15,
   formal_proof using lean4 at
     "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/CirculantWeighing.lean#L198"]
