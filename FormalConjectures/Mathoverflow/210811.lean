@@ -135,13 +135,13 @@ theorem kriesell_conjecture (V : Type) [Fintype V] (G : SimpleGraph V) [Decidabl
   sorry
 
 /--
-Katona, Soltész and Varga [KSV18] proved that every minimally $1$-tough graph on $n$ vertices
-has a vertex of degree at most $\frac{n + 2}{3}$.
+Katona, Soltész and Varga [KSV18, Theorem 1.7] proved that every minimally $1$-tough graph on
+$n$ vertices has a vertex of degree at most $\frac{n}{3} + 1$.
 -/
 @[category research solved, AMS 5]
 theorem kriesell_conjecture.variants.katona_soltesz_varga (V : Type) [Fintype V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (hG : IsMinimallyTough G 1) :
-    ∃ v, (G.degree v : ℝ) ≤ (Fintype.card V + 2 : ℝ) / 3 := by
+    ∃ v, (G.degree v : ℝ) ≤ (Fintype.card V : ℝ) / 3 + 1 := by
   sorry
 
 /--
