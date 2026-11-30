@@ -1,10 +1,26 @@
-import Mathlib
+/-
+Copyright 2026 The Formal Conjectures Authors.
+Licensed under the Apache License, Version 2.0.
+-/
+module
+
+public import FormalConjecturesUtil
+
+/-!
+# The Unentwined Hypothesis
+
+*Reference:* [The Four UH Hypotheses](https://doi.org/10.5281/zenodo.24623735),
+pp. 1–2, Definitions 1.1 and 1.2 and Conjecture 2.1.
+-/
+
+@[expose] public section
 
 open scoped BigOperators
 noncomputable section
 namespace Unentwined
 
 abbrev Coord (n : ℕ) := Fin (2 ^ (n - 1)) → ℤ
+
 structure Path (n : ℕ) where
   positive : 0 < n
   ζ : ℂ
@@ -39,7 +55,9 @@ inductive Value {n : ℕ} (P : Path n) : Finset ℤ → ℂ → Prop where
       (hv : ∀ i, Value P (S i) (v i)) (hb : 0 < e ∨ (∑ i, v i) ≠ 0) :
       Value P (Finset.univ.biUnion S) ((∑ i, v i) ^ e)
 
-/-- BILLENNIUM 777, Problem 001; The Four UH Hypotheses (2026-11-28). -/
+/-- Conjecture 2.1: recursive values on admissible pairwise disjoint nonempty
+supports are nonzero and multiplicatively independent. -/
+@[category research open, AMS 11]
 theorem unentwined {n : ℕ} (P : Path n) (K : Finset ℤ) (hK : Admissible P K)
     {r : ℕ} (hr : 0 < r) (S : Fin r → Finset ℤ) (E : Fin r → ℂ)
     (hS : ∀ i, (S i).Nonempty ∧ S i ⊆ K)
