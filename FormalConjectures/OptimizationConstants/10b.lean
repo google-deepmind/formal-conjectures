@@ -33,8 +33,8 @@ such vectors `x i, y j`.
 In [Haa87] Haagerup doubted that his upper bound is the exact value of `C10b`
 and proposed the smaller candidate `1/(∫_0^(π/2) (cos^2 θ)/√(1+sin^2 θ) dθ) ≈ 1.40458`
 
-Recent progress [HJM26] showed `1.4 < C10b < 1.404898554746`. Haagerup's candidate lies in between
-these bounds.
+Recent progress [HJM26] showed `1.4 < C10b < 1.404898554745441`, though the computational result
+is yet to be independently verified. Haagerup's candidate lies in between these bounds.
 
 *Remarks:* Shifting to 0 indexing in this formalization to follow lean conventions.
 By zero padding, the square matrix formulation used in this file immediately generalizes to a
@@ -47,6 +47,8 @@ formulation, which is used here for simplicity.
 
 ## References
 
+- [GFL26] Guo, S., Fang, E. X., Lu, J. An Improved Lower Bound for the Complex Grothendieck
+  Constant (2026) arXiv:2609.07000 [math.FA]
 - [Gro53] A. Grothendieck, Résumé de la théorie métrique des produits tensoriels topologiques,
   Bol. Soc. Mat. São Paulo 8 (1953), 1-79.
 - [Haa87] U. Haagerup, A new upper bound for the complex Grothendieck constant,
@@ -138,28 +140,14 @@ constant, since the supremum is bounded as established in `grothendieck_set_boun
 @[optimization_constant "10b"]
 noncomputable def C10b : ℝ := sSup grothendieckSet
 
-/-- A lower bound, proven by Steven Heilman, Chris Jones, Giulio Malavolta in [HJM26]. -/
+/-- A lower bound, proven by Guo, S., Fang, E. X., Lu, J. in [GFL26]. -/
 @[category research solved, AMS 42 46 47]
-theorem c10b_lower_bound : 1.4 < C10b := by
+theorem c10b_lower_bound : 1.35584631827168 < C10b := by
   sorry
 
-/-- An upper bound, proven by Steven Heilman, Chris Jones, Giulio Malavolta in [HJM26]. -/
+/-- An upper bound, proven by Uffe Haagerup in [Haa87]. -/
 @[category research solved, AMS 42 46 47]
-theorem c10b_upper_bound : C10b < 1.404898554746 := by
-  sorry
-
-def mem_Ico_c10b.answer : ℝ := sorry
-
-/-- How can the upper bound `1.404898554746` of [HJM26] be improved? -/
-@[category research open, question value, AMS 42 46 47]
-theorem mem_Ico_c10b : mem_Ico_c10b.answer ∈ Set.Ico C10b 1.404898554746 := by
-  sorry
-
-def mem_Ioc_c10b.answer : ℝ := sorry
-
-/-- How can the lower bound $1.4$ of [HJM26] be improved? -/
-@[category research open, question value, AMS 42 46 47]
-theorem mem_Ioc_c10b : mem_Ioc_c10b.answer ∈ Set.Ioc 1.4 C10b := by
+theorem c10b_upper_bound : C10b < 1.40491 := by
   sorry
 
 def c10b_eq.answer : ℝ := sorry
@@ -173,7 +161,7 @@ theorem c10b_eq : C10b = c10b_eq.answer := by
 Haagerups "sensible candidate" conjectured as complex Grothendieck Constant in [Haa87], defined as
 `1/(∫_0^(π/2) (cos^2 θ)/√(1+sin^2 θ) dθ) ≈ 1.40458`
 -/
-noncomputable def c10b_eq_haagerup.answer : ℝ :=
+noncomputable def haagerup_c10b_candidate : ℝ :=
   (∫ θ in (0:ℝ)..(Real.pi / 2),
     Real.cos θ ^ 2 / √(1 + Real.sin θ ^ 2))⁻¹
 
@@ -182,8 +170,8 @@ The conjecture that the complex Grothendieck Constant equals `1/(∫_0^(π/2) (c
 
 This was proposed as "sensible candidate" by Haagerup in [Haa87].
 -/
-@[category research open, question value, AMS 42 46 47]
-theorem c10b_eq_haagerup : C10b = c10b_eq_haagerup.answer := by
+@[category research open, AMS 42 46 47]
+theorem c10b_eq_haagerup : C10b = haagerup_c10b_candidate := by
   sorry
 
 end Constant10b
