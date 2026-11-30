@@ -21,7 +21,7 @@ public import FormalConjecturesUtil
 # Written on the Wall II - Conjecture 166
 
 *References:*
-- [E. DeLaViña, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf), entry 166 (2005).
+- [E. DeLaViña, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), entry 166 (2005).
 - [takumayellow/math-autoresearch, Lower bounds for the spanning-tree leaf number (p0010)](https://github.com/takumayellow/math-autoresearch/tree/c24c95c4e0f706f5e236ad6b5bd68ca9a851710c/papers/p0010_wowii_ls_lower_bounds).
 
 For a finite nontrivial connected simple graph $G$, let $L_s(G)$ denote the maximum number of
@@ -55,14 +55,14 @@ def externalMaxDegreeNeighbors {V : Type*} [Fintype V] [DecidableEq V]
     w ∉ maxDegreeVertices G ∧ ∃ v ∈ maxDegreeVertices G, G.Adj v w
 
 /--
-WOWII [Conjecture 166](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf):
+WOWII [Conjecture 166](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html):
 does every finite nontrivial connected simple graph $G$ satisfy
 $L_s(G) \ge |N_G(M) \setminus M| / \sqrt{\mathrm{rad}(G)}$,
 where $M$ is the set of maximum-degree vertices of $G$?
 
 This is false: a $20$-vertex connected subcubic graph of radius $5$ satisfies
 $|N_G(M) \setminus M| = 14$ and $L_s(G) = 6$, whereas $14 / \sqrt{5} > 6$ ($196 > 5 \cdot 36$).
-The linked Palomar proof certifies the equivalent squared integer formulation on this graph.
+The linked Palomar proof certifies the failure of the equivalent squared integer formulation on this graph.
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000010"]
