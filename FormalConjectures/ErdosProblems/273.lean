@@ -19,7 +19,11 @@ public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 273
-*Reference:* [erdosproblems.com/273](https://www.erdosproblems.com/273)
+
+*References:*
+- [erdosproblems.com/273](https://www.erdosproblems.com/273)
+- [ErGr80] Erdős, P. and Graham, R., *Old and new problems and results in combinatorial number
+  theory*. Monographies de L'Enseignement Mathematique (1980).
 -/
 
 @[expose] public section
@@ -36,11 +40,12 @@ theorem erdos_273 : ∃ c : StrictCoveringSystem ℤ, ∀ i, ∃ (p : ℕ), p.Pr
 
 /--
 Is there a covering system all of whose moduli are of the form $p-1$ for some primes $p \geq 3$?
+
+Selfridge gave such a covering system with moduli among the divisors of $360$ [ErGr80, p. 24].
 -/
 @[category research solved, question, AMS 5 11]
 theorem erdos_273.variants.three : ∃ c : StrictCoveringSystem ℕ, ∀ i, ∃ p, p.Prime ∧ 3 ≤ p ∧
     c.moduli i = Ideal.span {↑(p - 1)} := by
-  -- TODO(Paul-Lez): find reference for this.
   have hcov : ∀ k : Fin 360, ∃ i : Fin 12,
       (k : ℕ) % ![2, 4, 6, 10, 12, 18, 30, 36, 40, 60, 72, 180] i =
         ![0, 1, 1, 1, 3, 5, 5, 11, 3, 47, 71, 179] i := by
