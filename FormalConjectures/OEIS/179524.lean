@@ -80,12 +80,12 @@ If $p$ is a prime with $p \equiv 11, 13, 17, 19 \pmod{20}$,
 then $\sum_{k=0}^{p-1} a(k) \equiv 0 \pmod{p^2}$.
 - _Zhi-Wei Sun_, Jul 01 2010
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11]
 theorem conjecture3 (p : ℕ) (hp : p.Prime)
     (h_mod : (p : ℤ) ≡ 11 [ZMOD 20] ∨ (p : ℤ) ≡ 13 [ZMOD 20] ∨
       (p : ℤ) ≡ 17 [ZMOD 20] ∨ (p : ℤ) ≡ 19 [ZMOD 20]) :
-    ∑ k ∈ Finset.range p, a k ≡ 0 [ZMOD (p : ℤ) ^ 2] := by
-  sorry
+    ∑ k ∈ Finset.range p, a k ≡ 0 [ZMOD (p : ℤ) ^ 2] :=
+  Oeis179524Conj3.conjecture3_main p hp h_mod
 
 /--
 $\sum_{k=0}^{n-1}(20k+17)a(k) \equiv 0 \pmod n$ for all $n=1,2,3,\dots$.
