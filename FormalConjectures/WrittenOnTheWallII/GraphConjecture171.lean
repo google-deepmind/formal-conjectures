@@ -21,7 +21,7 @@ public import FormalConjecturesUtil
 # Written on the Wall II - Conjecture 171
 
 *References:*
-- [E. DeLaViña, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf), entry 171 (August 8, 2005).
+- [E. DeLaViña, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), entry 171 (August 8, 2005).
 - [takumayellow/math-autoresearch, Lower bounds for the spanning-tree leaf number (p0010)](https://github.com/takumayellow/math-autoresearch/tree/c24c95c4e0f706f5e236ad6b5bd68ca9a851710c/papers/p0010_wowii_ls_lower_bounds).
 
 For a finite nontrivial connected simple graph $G$, let $L_s(G)$ denote the maximum number of
@@ -52,7 +52,7 @@ noncomputable def distEvenPos {V : Type*} [Fintype V] (G : SimpleGraph V) (v : V
   (Finset.univ.filter fun w => 0 < G.dist v w ∧ Even (G.dist v w)).card
 
 /--
-WOWII [Conjecture 171](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf):
+WOWII [Conjecture 171](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html):
 does every finite nontrivial connected simple graph $G$ satisfy
 $L_s(G) \ge (\max_v \mathrm{distEven}(v) - 1) / \mathrm{dist}_{\mathrm{avg}}(B(G))$,
 where $B(G)$ is the periphery (`maxEccentricityVertices G`) and $\mathrm{distEven}(v)$ includes
@@ -60,7 +60,7 @@ $v$ itself at distance $0$?
 
 This is false: a $399$-vertex tree has $L_s(T) = 58$, $\max_v \mathrm{distEven}(v) = 216$, and
 $\mathrm{dist}_{\mathrm{avg}}(B(T)) = 62 / 17$, giving $(216 - 1) / (62 / 17) = 3655 / 62 > 58$.
-The linked Palomar proof certifies the equivalent cross-multiplied inequality on this tree.
+The linked Palomar proof certifies the failure of the equivalent cross-multiplied inequality on this tree.
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000009"]
