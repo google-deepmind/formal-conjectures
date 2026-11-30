@@ -40,7 +40,7 @@ number is at most the ceiling of one plus one third of the smallest total distan
 from a vertex to all vertices.
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://github.com/raidwaleed/formal-conjectures/blob/6d407c0b646c887a816bb83cad0fece5e6ceec36/FormalConjectures/WrittenOnTheWallII/GraphConjecture310.lean#L131"]
+  "https://github.com/raidwaleed/formal-conjectures/blob/cbe549d1facbe8ec783e8ca4d70eee4e9d188c93/FormalConjectures/WrittenOnTheWallII/GraphConjecture310.lean#L148"]
 theorem conjecture310 (G : SimpleGraph V) (hG : G.Connected) (hn : 2 < Fintype.card V) :
     G.totalDominationNumber ≤ ⌈1 + (G.minTotalDistance : ℝ) / 3⌉₊ := by
   sorry
