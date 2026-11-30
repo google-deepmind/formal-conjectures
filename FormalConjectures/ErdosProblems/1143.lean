@@ -27,9 +27,9 @@ public import FormalConjecturesUtil
   [PDF](https://web.math.pmf.unizg.hr/~vjekovac/EP/Some_of_Pauls_favorite_problems.pdf)
 - [Er78] Erdős, P., *Problems and results in combinatorial analysis and combinatorial number
   theory*. Congressus Numerantium XXI (1978), 29–40, §6.
-  [PDF](https://www.renyi.hu/~p_erdos/1978-36.pdf)
+  [PDF, Theorem 1](https://www.renyi.hu/~p_erdos/1978-36.pdf#page=8)
 - [Ru95] Ruzsa, I. Z., *Few multiples of many primes*. Studia Sci. Math. Hungar. 30 (1995),
-  123–125. [PDF](https://real-j.mtak.hu/5473/1/StudScientMath_30.pdf)
+  123–125. [PDF, theorem on p. 123](https://real-j.mtak.hu/5473/1/StudScientMath_30.pdf#page=125)
 - [GrTa08] Green, B. and Tao, T., *The primes contain arbitrarily long arithmetic
   progressions*. Ann. of Math. 167 (2008), 481–547. [Preprint](https://arxiv.org/abs/math/0404188)
 - [Pl26] Plasma AI, [The prime-multiple block extremum between two and
@@ -130,8 +130,11 @@ theorem erdos_1143.variants.short (α : ℝ) (hα : 2 ≤ α) (hα' : α < 3)
     (u : ℕ) (hu : 0 < u) : extremal α u = ⌈2 * Real.sqrt u⌉₊ := by
   sorry
 
-/-- Ruzsa [Ru95] gives an upper bound of order $(u\log u)^{1-1/r}$ for the minimum over all
-sets of `u` primes at any fixed integer ratio $r\ge 3$. -/
+/--
+Ruzsa [Ru95] gives an upper bound of order $(u\log u)^{1-1/r}$ for the minimum over all sets
+of `u` primes at any fixed integer ratio $r\ge 3$. This bound is $o(u)$, which answers Erdős's
+question about sparse blocks of arbitrarily large fixed ratio [Er78, p. 36].
+-/
 @[category research solved, AMS 11]
 theorem erdos_1143.variants.ruzsa (r : ℕ) (hr : 3 ≤ r) :
     (fun u ↦ (extremal r u : ℝ)) =O[atTop]
