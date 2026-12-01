@@ -109,7 +109,7 @@ theorem kissingNumber_5 : kissingNumber 5 = kissingNumber_5.answer := by
 def kissingNumber_11.answer : ℕ := sorry
 
 /-- What is the exact kissing number $K(11)$ in dimension $11$? Known bounds include
-$604 \le K(11) \le 868$. -/
+$604 \le K(11) \le 867$. -/
 @[category research open, question value, AMS 5 52]
 theorem kissingNumber_11 : kissingNumber 11 = kissingNumber_11.answer := by
   sorry
