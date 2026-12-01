@@ -41,14 +41,14 @@ section CircuitCounting
 
 /-- Normalized straight-line gate for `n` inputs and circuits of length `s`, with all wire and
 input indices bounded by `Fin s` and `Fin n`. -/
-private inductive NormGate (n s : ℕ)
+public inductive NormGate (n s : ℕ)
   | const (b : Bool)
   | input (i : Fin n)
   | not (a : Fin s)
   | and (a b : Fin s)
   | or (a b : Fin s)
 
-private def NormGate.toCircuit {n s : ℕ} : NormGate n s → CircuitGate
+@[expose] public def NormGate.toCircuit {n s : ℕ} : NormGate n s → CircuitGate
   | .const b => .const b
   | .input i => .input i.val
   | .not a => .not a.val
@@ -192,11 +192,11 @@ private lemma circuitValuesAux_map_normalize {n s : ℕ} (inp : Fin n → Bool) 
       omega
 
 /-- Evaluate a normalized circuit of exact length `s` with output wire `out : Fin s`. -/
-private def evalNormCircuit {n s : ℕ} (c : (Fin s → NormGate n s) × Fin s)
+@[expose] public def evalNormCircuit {n s : ℕ} (c : (Fin s → NormGate n s) × Fin s)
     (inp : Fin n → Bool) : Bool :=
   circuitEvalAt inp (List.ofFn fun i => (c.1 i).toCircuit) c.2.val
 
-private lemma exists_normCircuit_eq {n s : ℕ} (gs : List CircuitGate) (out : ℕ)
+public lemma exists_normCircuit_eq {n s : ℕ} (gs : List CircuitGate) (out : ℕ)
     (hout : out < gs.length) (hlen : gs.length ≤ s) :
     ∃ c : (Fin s → NormGate n s) × Fin s,
       ∀ inp : Fin n → Bool, evalNormCircuit c inp = circuitEvalAt inp gs out := by

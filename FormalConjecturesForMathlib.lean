@@ -140,6 +140,7 @@ public import FormalConjecturesForMathlib.Computability.Complexity
 public import FormalConjecturesForMathlib.Computability.DFA
 public import FormalConjecturesForMathlib.Computability.PSubsetInPPoly
 public import FormalConjecturesForMathlib.Computability.Primrec
+public import FormalConjecturesForMathlib.Computability.RangeAvoidance
 public import FormalConjecturesForMathlib.Computability.TuringMachine.BusyBeavers
 public import FormalConjecturesForMathlib.Computability.TuringMachine.Notation
 public import FormalConjecturesForMathlib.Computability.TuringMachine.PostTuringMachine
