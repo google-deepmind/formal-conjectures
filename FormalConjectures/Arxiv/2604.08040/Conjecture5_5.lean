@@ -120,7 +120,131 @@ $15$ of order $2$, $10$ of order $3$ and $6$ of order $5$.
 -/
 @[category test, AMS 20]
 theorem cyc_alternatingGroup_five : cyc (alternatingGroup (Fin 5)) = 32 := by
-  sorry
+  open scoped Classical in
+  let A5 := alternatingGroup (Fin 5)
+  let ofCT (m : Multiset ℕ) : Finset A5 :=
+    Finset.univ.filter (fun g : A5 => (g : Equiv.Perm (Fin 5)).cycleType = m)
+  have hcard_ofCT : ∀ m : Multiset ℕ, (-(1 : ℤˣ)) ^ (m.sum + Multiset.card m) = 1 →
+      (ofCT m).card =
+        (Finset.univ.filter (fun σ : Equiv.Perm (Fin 5) => σ.cycleType = m)).card := by
+    intro m hm
+    refine Finset.card_bij (fun g _ => (g : Equiv.Perm (Fin 5)))
+      (fun g hg => by simpa [ofCT] using hg) (fun _ _ _ _ h => Subtype.ext h) fun σ hσ => ?_
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hσ
+    have hmem : σ ∈ A5 := by
+      rw [Equiv.Perm.mem_alternatingGroup, Equiv.Perm.sign_of_cycleType, hσ]; exact hm
+    exact ⟨⟨σ, hmem⟩, by simp [ofCT, hσ], rfl⟩
+  have hc0 : (ofCT 0).card = 1 := by
+    rw [hcard_ofCT 0 (by decide), Equiv.Perm.card_of_cycleType]; simp [Fintype.card_fin]; decide
+  have hc22 : (ofCT {2, 2}).card = 15 := by
+    rw [hcard_ofCT {2, 2} (by decide), Equiv.Perm.card_of_cycleType]
+    rw [if_pos (by decide : ({2, 2} : Multiset ℕ).sum ≤ Fintype.card (Fin 5) ∧
+      ∀ a ∈ ({2, 2} : Multiset ℕ), 2 ≤ a)]
+    decide
+  have hc3 : (ofCT {3}).card = 20 := by
+    rw [hcard_ofCT {3} (by decide),
+      Equiv.Perm.card_of_cycleType_singleton (by decide) (by decide)]
+    decide
+  have hc5 : (ofCT {5}).card = 24 := by
+    rw [hcard_ofCT {5} (by decide),
+      Equiv.Perm.card_of_cycleType_singleton (by decide) (by decide)]
+    decide
+  let cts : Finset (Multiset ℕ) := {0, {2, 2}, {3}, {5}}
+  have hunion : cts.biUnion ofCT = Finset.univ := by
+    apply Finset.eq_of_subset_of_card_le (Finset.subset_univ _)
+    rw [Finset.card_biUnion fun m₁ _ m₂ _ hne =>
+      Finset.disjoint_filter.mpr fun g _ h1 h2 => hne (h1.symm.trans h2)]
+    dsimp only [cts]
+    rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+      Finset.sum_insert (by decide), Finset.sum_singleton,
+      hc0, hc22, hc3, hc5, Finset.card_univ, card_alternatingGroup_fin_five]
+    omega
+  have hord_ofCT : ∀ (g : A5) (m : Multiset ℕ), g ∈ ofCT m → orderOf g = m.lcm := by
+    intro g m hg
+    simp only [ofCT, Finset.mem_filter, Finset.mem_univ, true_and] at hg
+    rw [← Subgroup.orderOf_coe, ← Equiv.Perm.lcm_cycleType, hg]
+  have hord_all : ∀ g : A5, orderOf g ∈ ({1, 2, 3, 5} : Finset ℕ) := by
+    intro g
+    obtain ⟨m, hm, hgm⟩ := Finset.mem_biUnion.mp (hunion ▸ Finset.mem_univ g)
+    rw [hord_ofCT g m hgm]
+    exact (by decide : ∀ m ∈ cts, m.lcm ∈ ({1, 2, 3, 5} : Finset ℕ)) m hm
+  have hfilter_eq : ∀ m ∈ cts, (∀ m' ∈ cts, m'.lcm = m.lcm → m' = m) →
+      Finset.univ.filter (fun g : A5 => orderOf g = m.lcm) = ofCT m := by
+    intro m _ huniq
+    ext g
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    refine ⟨fun hgd => ?_, fun hg => hord_ofCT g m hg⟩
+    obtain ⟨m', hm', hgm'⟩ := Finset.mem_biUnion.mp (hunion ▸ Finset.mem_univ g)
+    rwa [← huniq m' hm' (by rw [← hord_ofCT g m' hgm', hgd])]
+  let Cyc : Finset (Subgroup A5) := Finset.univ.filter (fun H : Subgroup A5 => IsCyclic H)
+  let cycOf (d : ℕ) : Finset (Subgroup A5) := Cyc.filter (fun H : Subgroup A5 => Nat.card H = d)
+  have hcyc_ord : ∀ H ∈ Cyc, Nat.card H ∈ ({1, 2, 3, 5} : Finset ℕ) := by
+    intro H hH
+    obtain ⟨⟨g, hg⟩⟩ := (Finset.mem_filter.mp hH).2
+    have hH' : Subgroup.zpowers (g : A5) = H := by
+      ext x
+      exact ⟨fun ⟨k, hk⟩ => hk ▸ zpow_mem g.2 k,
+        fun hx => let ⟨k, hk⟩ := hg ⟨x, hx⟩; ⟨k, congrArg Subtype.val hk⟩⟩
+    rw [← hH', Nat.card_zpowers]
+    exact hord_all g
+  have hgen_prime : ∀ p : ℕ, p.Prime →
+      (p - 1) * (cycOf p).card =
+        (Finset.univ.filter (fun g : A5 => orderOf g = p)).card := by
+    intro p hp
+    have hmaps : ∀ g ∈ Finset.univ.filter (fun g : A5 => orderOf g = p),
+        Subgroup.zpowers g ∈ cycOf p := fun g hg => by
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hg
+      simp only [cycOf, Cyc, Finset.mem_filter, Finset.mem_univ, true_and, Nat.card_zpowers, hg]
+      exact ⟨inferInstance, trivial⟩
+    rw [Finset.card_eq_sum_card_fiberwise hmaps]
+    have hfib : ∀ H ∈ cycOf p,
+        ((Finset.univ.filter (fun g : A5 => orderOf g = p)).filter
+          (fun g => Subgroup.zpowers g = H)).card = p - 1 := by
+      intro H hH
+      simp only [cycOf, Cyc, Finset.mem_filter, Finset.mem_univ, true_and] at hH
+      have hset : (Finset.univ.filter (fun g : A5 => orderOf g = p)).filter
+          (fun g => Subgroup.zpowers g = H) = (H : Set A5).toFinset.erase 1 := by
+        ext g
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_erase,
+          Set.mem_toFinset, SetLike.mem_coe]
+        refine ⟨?_, ?_⟩
+        · rintro ⟨hg, rfl⟩
+          exact ⟨fun h1 => hp.ne_one (by simpa [h1] using hg.symm), Subgroup.mem_zpowers g⟩
+        · rintro ⟨hg1, hgH⟩
+          have hdvd : orderOf g ∣ p := by
+            rw [← hH.2]
+            simpa [Subgroup.orderOf_coe] using orderOf_dvd_natCard (⟨g, hgH⟩ : H)
+          have hord_g : orderOf g = p := (hp.eq_one_or_self_of_dvd _ hdvd).resolve_left
+            fun h1 => hg1 (orderOf_eq_one_iff.mp h1)
+          exact ⟨hord_g, Subgroup.eq_of_le_of_card_ge (Subgroup.zpowers_le.mpr hgH)
+            (by rw [Nat.card_zpowers, hord_g, hH.2])⟩
+      rw [hset, Finset.card_erase_of_mem (by simp [H.one_mem]), Set.toFinset_card,
+        ← Nat.card_eq_fintype_card]
+      exact congrArg (· - 1) hH.2
+    rw [Finset.sum_congr rfl hfib, Finset.sum_const, smul_eq_mul, mul_comm]
+  have hcyc1 : (cycOf 1).card = 1 := by
+    have hbot : cycOf 1 = {⊥} := by
+      ext H
+      simp only [cycOf, Cyc, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+      exact ⟨fun ⟨_, h1⟩ => (Subgroup.eq_bot_iff_forall _).mpr fun x hx =>
+        have : Subsingleton H := (Nat.card_eq_one_iff_unique.mp h1).1
+        congrArg Subtype.val (Subsingleton.elim (⟨x, hx⟩ : H) 1),
+        fun h => h ▸ ⟨inferInstance, by simp⟩⟩
+    rw [hbot, Finset.card_singleton]
+  have hcyc_p : ∀ (p : ℕ) (m : Multiset ℕ), p.Prime → m ∈ cts → m.lcm = p →
+      (∀ m' ∈ cts, m'.lcm = m.lcm → m' = m) → (p - 1) * (cycOf p).card = (ofCT m).card := by
+    intro p m hp hm hl huniq
+    rw [hgen_prime p hp, ← hl, hfilter_eq m hm huniq]
+  have h2 := hcyc_p 2 {2, 2} Nat.prime_two (by decide) (by decide) (by decide)
+  have h3 := hcyc_p 3 {3} Nat.prime_three (by decide) (by decide) (by decide)
+  have h5 := hcyc_p 5 {5} (by decide) (by decide) (by decide) (by decide)
+  rw [cyc, Nat.card_eq_fintype_card, Fintype.card_subtype,
+    Finset.card_eq_sum_card_fiberwise (f := fun H : Subgroup A5 => Nat.card H)
+      (t := ({1, 2, 3, 5} : Finset ℕ)) hcyc_ord,
+    Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_singleton]
+  change (cycOf 1).card + ((cycOf 2).card + ((cycOf 3).card + (cycOf 5).card)) = 32
+  omega
 
 /--
 $A_5$ is the sharpness witness: it has $\pi(A_5) = 3$ and $\mathrm{cyc}(A_5) = 32 = 2^{3+2}$,
