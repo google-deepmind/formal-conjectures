@@ -166,6 +166,26 @@ theorem unitary_orbit_amplification.variants.order_two (k : ℕ) (hk : 0 < k)
     orbitDist (amplify k A) (amplify k B) = orbitDist A B := by
   sorry
 
+/-- Finite repetition preserves the orbit distance when the spectra of two normal matrices lie
+on circles with a common center. -/
+@[category research solved, AMS 15 47]
+theorem unitary_orbit_amplification.variants.concentric_circles {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
+    (A B : Mat (Fin n)) (hA : IsStarNormal A) (hB : IsStarNormal B)
+    (c : ℂ) (r s : ℝ) (ha : spectrum ℂ A ⊆ Metric.sphere c r)
+    (hb : spectrum ℂ B ⊆ Metric.sphere c s) :
+    orbitDist (amplify k A) (amplify k B) = orbitDist A B := by
+  sorry
+
+/-- Finite repetition preserves the orbit distance when the spectra of two normal matrices lie
+on perpendicular lines through $c$. -/
+@[category research solved, AMS 15 47]
+theorem unitary_orbit_amplification.variants.perpendicular_lines {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
+    (A B : Mat (Fin n)) (hA : IsStarNormal A) (hB : IsStarNormal B)
+    (c u : ℂ) (ha : spectrum ℂ A ⊆ Set.range (fun t : ℝ ↦ c + u * t))
+    (hb : spectrum ℂ B ⊆ Set.range (fun t : ℝ ↦ c + u * (Complex.I * t))) :
+    orbitDist (amplify k A) (amplify k B) = orbitDist A B := by
+  sorry
+
 /-- Marcoux, Sarkowicz and Zhang, Corollary 3.5. Finite repetition preserves the orbit
 distance of self-adjoint matrices of every positive order. -/
 @[category research solved, AMS 15 47]
