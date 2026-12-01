@@ -45,7 +45,29 @@ at least `6 / 5`, but has subsequences of successive ratios tending to two diffe
 theorem erdos_346 : ¬ ∀ {A : ℕ → ℕ}, IsLacunary A → IsAddStronglyCompleteNatSeq A →
     (∀ B : Set ℕ, B ⊆ range A → B.Infinite → ¬ IsAddComplete (range A \ B)) →
     Tendsto (fun n => A (n + 1) / (A n : ℝ)) atTop (𝓝 ((1 + √5) / 2)) := by
-  sorry
+  -- `A (m + 1) / A m ≥ 6 / 5` for `m ≥ 3`, and `A (n + 1) / A n ≥ 9 / 5 > (1 + √5) / 2` infinitely
+  -- often; see `IsAddStronglyCompleteNatSeq.exists_frequently_nine_mul_le`.
+  obtain ⟨A, hA, hsum, hlac, hsc, hfreq⟩ :=
+    IsAddStronglyCompleteNatSeq.exists_frequently_nine_mul_le
+  intro h
+  have hpos : ∀ n, 2 ≤ n → (0 : ℝ) < A n := fun n hn => by
+    have : n - 1 ≤ A (1 + (n - 1)) := hA.id_le (n - 1)
+    rw [show 1 + (n - 1) = n by omega] at this
+    exact_mod_cast (show 0 < A n by omega)
+  have hlim := h (A := A) ⟨11 / 10, by norm_num, Filter.eventually_atTop.2 ⟨3, fun m hm => by
+      have h1 : (6 : ℝ) * A m ≤ 5 * A (m + 1) := by exact_mod_cast hlac m hm
+      linarith [hpos m (by omega)]⟩⟩ hsc
+    (fun B hB hB' => not_isAddComplete_range_diff_of_sum_range_le (n₀ := 1) hA
+      (fun m _ => hsum m) hB hB')
+  have hφ : (1 + √5) / 2 < 9 / 5 := by
+    have : √5 < 13 / 5 := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
+    linarith
+  obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 (hlim.eventually (gt_mem_nhds hφ))
+  obtain ⟨n, hn, h9⟩ := hfreq (N + 2)
+  have h1 := hN n (by omega)
+  have h2 : (9 : ℝ) * A n ≤ 5 * A (n + 1) := by exact_mod_cast h9
+  rw [div_lt_iff₀ (hpos n (by omega))] at h1
+  linarith
 
 /-- We define a sequence `f` by the formula `f n = n.fib - (- 1) ^ n`. -/
 def f (n : ℕ) : ℕ := if Even n then n.fib - 1 else n.fib + 1
