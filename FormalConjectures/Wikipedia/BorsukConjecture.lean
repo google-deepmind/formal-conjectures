@@ -168,11 +168,9 @@ theorem borsuk_conjecture.four.eight_parts (s : Set (ℝ^4)) (hs : IsBounded s)
   sorry
 
 /-- **Borsuk's conjecture** holds vacuously in dimension $0$: the space is a single point. -/
-@[category test, AMS 52,
-  formal_proof using formal_conjectures at
-    "https://github.com/mo271/formal-conjectures/blob/07a6d25f07ba0e16a916be14e9830c36cfcb9777/FormalConjectures/Wikipedia/BorsukConjecture.lean#L118"]
-theorem borsuk_conjecture.zero : BorsukConjecture 0 := by
-  sorry
+@[category test, AMS 52]
+theorem borsuk_conjecture.zero : BorsukConjecture 0 := fun _ _ hs =>
+  (hs.not_subsingleton Set.subsingleton_of_subsingleton).elim
 
 /--
 **Borsuk's conjecture** in dimension $1$: a bounded set of reals with at least two points
