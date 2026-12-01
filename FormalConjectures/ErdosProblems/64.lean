@@ -24,7 +24,7 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/64](https://www.erdosproblems.com/64)
 - [Ma04] K. Markström, *Extremal graphs for some problems on cycles in graphs*, Congr. Numer. 171 (2004), 179–192.
 - [Ga26] D. Garcia, *Small graphs without power-of-two cycles: a lower bound of 24, a correction to a construction of Exoo, and explicit bounds for $f(k)$*, arXiv:2609.04686 (2026).
-- [Al26] A. Albayrak, *Mixed gadget constructions for $f(5) \le 370$ and $f(6) \le 11{,}568$ and resolution of open $\mathrm{AGL}(1,p)$ orientation instances for the Erdős–Gyárfás conjecture* (2026).
+- [He26] K. Henry, *Improved cubic graph constructions avoiding power-of-two cycle lengths*, Zenodo preprint (2026), doi:10.5281/zenodo.23886386.
 -/
 
 @[expose] public section
@@ -130,30 +130,25 @@ minimum degree at least $3$ contains a cycle of length $4$ or $8$. -/
 theorem erdos_64.variants.card_le_23 (V : Type*) (G : SimpleGraph V)
     [Fintype V] [DecidableRel G.Adj] (hcard : Fintype.card V ≤ 23) (hdeg : G.minDegree ≥ 3) :
     ∃ (k : ℕ) (v : V) (c : G.Walk v v),
-      k ≥ 2 ∧ c.IsCycle ∧ c.length = 2 ^ k := by
+      k ≥ 2 ∧ k ≤ 3 ∧ c.IsCycle ∧ c.length = 2 ^ k := by
   sorry
 
-/-- Markström [Ma04] showed that the Petersen graph ($10$ vertices) is the smallest cubic graph
-containing no $4$-cycle, so $f(2) = 10$. -/
+/-- The Petersen graph ($10$ vertices) is the smallest cubic graph containing no $4$-cycle,
+so $f(2) = 10$; see [Ga26]. (Garcia also records $f(3) = 24$, due to Markström [Ma04].) -/
 @[category research solved, AMS 5]
-theorem erdos_64.variants.markstrom_f2 : minCubicOrderAvoiding 2 = 10 := by
+theorem erdos_64.variants.f2_eq_10 : minCubicOrderAvoiding 2 = 10 := by
   sorry
 
-/-- Albayrak [Al26] constructed explicit cubic graphs via distance-separated mixed
-$\{H_7, H_{15}\}$ gadget expansions showing $0 < f(5) \le 370$ and $0 < f(6) \le 11{,}568$
-(improving Garcia's bounds $f(5) \le 450$ and $f(6) \le 32{,}640$ [Ga26]). -/
+/-- Henry [He26] constructed an explicit cubic graph on $370$ vertices with no cycle of length
+$4$, $8$, $16$ or $32$, showing $f(5) \le 370$ and improving the bound $f(5) \le 450$ [Ga26].
+An independently constructed witness is archived at
+https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/releases/tag/v2.0.0-frontier-2026.
+Henry [He26] also reports $f(6) \le 10{,}522$, conditional on an externally reported
+$702$-vertex cubic graph of girth $16$; that bound is not stated formally here. -/
 @[category research solved, AMS 5]
 theorem erdos_64.variants.f5_le_370 :
     ∃ (G : SimpleGraph (Fin 370)) (_ : DecidableRel G.Adj),
       G.IsRegularOfDegree 3 ∧ AvoidsPowerOfTwoCyclesUpTo G 5 := by
-  sorry
-
-/-- Albayrak [Al26] constructed an explicit $11{,}568$-vertex cubic graph avoiding all cycles of
-lengths $4, 8, 16, 32, 64$ via a mixed $\{H_7, H_{15}\}$ expansion of a girth-$16$ cubic base graph. -/
-@[category research solved, AMS 5]
-theorem erdos_64.variants.f6_le_11568 :
-    ∃ (G : SimpleGraph (Fin 11568)) (_ : DecidableRel G.Adj),
-      G.IsRegularOfDegree 3 ∧ AvoidsPowerOfTwoCyclesUpTo G 6 := by
   sorry
 
 end Erdos64
