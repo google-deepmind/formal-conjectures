@@ -138,6 +138,7 @@ public import FormalConjecturesForMathlib.Computability.Circuit
 public import FormalConjecturesForMathlib.Computability.CircuitLowerBound
 public import FormalConjecturesForMathlib.Computability.Complexity
 public import FormalConjecturesForMathlib.Computability.DFA
+public import FormalConjecturesForMathlib.Computability.LocalNC0
 public import FormalConjecturesForMathlib.Computability.PSubsetInPPoly
 public import FormalConjecturesForMathlib.Computability.Primrec
 public import FormalConjecturesForMathlib.Computability.RangeAvoidance
