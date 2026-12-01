@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+public import FormalConjecturesForMathlib.Data.Set.Density
 public import FormalConjectures.Wikipedia.CollatzConjecture
 
 /-!
@@ -34,25 +35,7 @@ for arbitrary diverging $f$ remains open.
 
 @[expose] public section
 
-namespace Arxiv.«1909.03562»
-
-/-- The logarithmic weight $\sum_{n \in A, \, 1 \le n \le N} 1/n$ of a subset $A \subseteq \mathbb{N}$. -/
-noncomputable def logWeight (A : Set ℕ) (N : ℕ) : ℝ :=
-  open scoped Classical in
-  ∑ n ∈ (Finset.Icc 1 N).filter (fun n => n ∈ A), (1 : ℝ) / (n : ℝ)
-
-/-- A subset $A \subseteq \mathbb{N}$ has logarithmic density zero if
-$(\log N)^{-1} \sum_{n \in A,\, 1 \le n \le N} 1/n \to 0$ as $N \to \infty$. -/
-def HasLogDensityZero (A : Set ℕ) : Prop :=
-  ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
-    logWeight A N ≤ ε * Real.log (N : ℝ)
-
-/-- A subset $A \subseteq \mathbb{N}$ has natural density zero if
-$|A \cap \{1, \dots, N\}| / N \to 0$ as $N \to \infty$. -/
-def HasNaturalDensityZero (A : Set ℕ) : Prop :=
-  ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
-    open scoped Classical in
-    (((Finset.Icc 1 N).filter (fun n => n ∈ A)).card : ℝ) ≤ ε * (N : ℝ)
+namespace Arxiv.«1909.03562».AlmostBoundedOrbits
 
 /--
 Tao (2019/2022), Theorem 1.3: for every function $f : \mathbb{N} \to \mathbb{R}$ with
@@ -62,8 +45,8 @@ Collatz orbit stays at or above $f(n)$ has logarithmic density zero.
 @[category research solved, AMS 11 37]
 theorem tao_almost_all_collatz_log_density_zero
     (f : ℕ → ℝ) (hf : Filter.Tendsto f Filter.atTop Filter.atTop) :
-    HasLogDensityZero
-      {n : ℕ | 0 < n ∧ ∀ t : ℕ, f n ≤ (CollatzConjecture.collatzStep^[t] n : ℝ)} := by
+    Set.HasLogDensity
+      {n : ℕ | 0 < n ∧ ∀ t : ℕ, f n ≤ (CollatzConjecture.collatzStep^[t] n : ℝ)} 0 := by
   sorry
 
 /--
@@ -74,8 +57,8 @@ integers $n$ whose entire Collatz orbit stays at or above $f(n)$ has natural den
 @[category research open, AMS 11 37]
 theorem natural_density_tao_collatz
     (f : ℕ → ℝ) (hf : Filter.Tendsto f Filter.atTop Filter.atTop) :
-    HasNaturalDensityZero
-      {n : ℕ | 0 < n ∧ ∀ t : ℕ, f n ≤ (CollatzConjecture.collatzStep^[t] n : ℝ)} := by
+    Set.HasDensity
+      {n : ℕ | 0 < n ∧ ∀ t : ℕ, f n ≤ (CollatzConjecture.collatzStep^[t] n : ℝ)} 0 := by
   sorry
 
-end Arxiv.«1909.03562»
+end Arxiv.«1909.03562».AlmostBoundedOrbits
