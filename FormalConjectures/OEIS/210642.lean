@@ -216,8 +216,6 @@ private theorem conjecture_of_cert {N n : ℕ} (hcert : conjectureCert N = true)
   rw [heq]
   exact ⟨decide_eq_true_iff.mp hprime, decide_eq_true_iff.mp hle⟩
 
-set_option maxHeartbeats 200000000 in
-set_option maxRecDepth 10000 in
 /--
 The conjecture holds for every positive integer $n \le 100$, except the known exceptions
 $n = 4$ and $n = 6$.
@@ -225,6 +223,6 @@ $n = 4$ and $n = 6$.
 @[category research solved, AMS 11]
 theorem conjecture.variants.le_100 (n : ℕ) (hn : 0 < n) (hN : n ≤ 100) (h4 : n ≠ 4)
     (h6 : n ≠ 6) : (a n).Prime ∧ a n ≤ 2 * n :=
-  conjecture_of_cert (by decide) hn hN h4 h6
+  conjecture_of_cert (by decide +kernel) hn hN h4 h6
 
 end OeisA210642
