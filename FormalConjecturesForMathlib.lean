@@ -138,6 +138,7 @@ public import FormalConjecturesForMathlib.Computability.BitstringEncoding
 public import FormalConjecturesForMathlib.Computability.Circuit
 public import FormalConjecturesForMathlib.Computability.Complexity
 public import FormalConjecturesForMathlib.Computability.DFA
+public import FormalConjecturesForMathlib.Computability.GoldreichLevin
 public import FormalConjecturesForMathlib.Computability.ImpagliazzoHardcore
 public import FormalConjecturesForMathlib.Computability.PSubsetInPPoly
 public import FormalConjecturesForMathlib.Computability.Primrec
