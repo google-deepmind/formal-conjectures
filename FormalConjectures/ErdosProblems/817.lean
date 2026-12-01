@@ -63,11 +63,14 @@ theorem erdos_817 :
     ¬ (fun n => (3 ^ n : ℝ)) =O[atTop] fun n => (g 3 n : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- A problem of Erdős and Sárközy who proved
 $$
   g_3(n) \gg \frac{3^n}{n^{O(1)}}.
 $$ -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/039df61c4d40b14bf56398ad30811fda28c435e7/FormalConjecturesProofs/Erdos817FC.lean#L347"]
 theorem erdos_817.variants.bdd_power : ∃ O > (0 : ℝ),
     (fun (n : ℕ) => (3 ^ n : ℝ) / n ^ O) =O[atTop] fun n => (g 3 n : ℝ) := by
   sorry
