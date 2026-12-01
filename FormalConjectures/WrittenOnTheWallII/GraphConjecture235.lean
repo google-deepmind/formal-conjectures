@@ -20,7 +20,11 @@ public import FormalConjecturesUtil
 /-!
 # Written on the Wall II - Conjecture 235
 
-*Reference:* [Ermelinda DeLaVina, Written on the Wall II](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)
+*References:*
+- [Ermelinda DeLaVina, Written on the Wall II](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)
+- [HY14] M. A. Henning and A. Yeo, [A new lower bound for the total domination number in graphs
+  proving a Graffiti.pc Conjecture](https://doi.org/10.1016/j.dam.2014.03.013), Discrete Applied
+  Mathematics 173 (2014), 45-52.
 -/
 
 @[expose] public section
@@ -36,8 +40,15 @@ open scoped Classical in
 For a finite connected graph with at least two vertices, the total domination
 number is at least two thirds of the eccentricity of its periphery, plus one if the graph
 is bipartite.
+
+This is solved. Write $e$ for the eccentricity of the periphery. [HY14] proves
+$\gamma_t \ge (3e + 2)/4$, which gives the bound for nonbipartite graphs and for bipartite graphs
+with $e \ge 6$. For bipartite graphs with $e \in \{1, 3, 4, 5\}$ the bound follows by rounding
+up, and for $e = 0$ from $\gamma_t \ge 2$. For bipartite graphs with $e = 2$ one checks that
+$\gamma_t = 2$ is impossible: a total dominating pair is an edge whose endpoints are each adjacent
+to the whole opposite part, which forces $e \le 1$.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5]
 theorem conjecture235 (G : SimpleGraph V) (hG : G.Connected) :
     (2 / 3 : ℝ) * G.eccSet G.maxEccentricityVertices +
       (if G.IsBipartite then 1 else 0) ≤ (G.totalDominationNumber : ℝ) := by
