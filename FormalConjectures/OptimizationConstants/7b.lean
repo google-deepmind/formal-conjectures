@@ -31,6 +31,8 @@ public import FormalConjecturesUtil
   d'irrationalité :
   le cas de $\Gamma(1/4)$ et $\Gamma(1/3)$*](https://doi.org/10.4064/aa104-3-3).
   Acta Arith. **104** (2002), 243–281.
+- [NG2026] Niedbala Giraudin, D., *Irrationality measures for $\Gamma(1/4)$ and $\Gamma(1/3)$*.
+  [arXiv:2611.01711](https://arxiv.org/abs/2611.01711) (2026).
 -/
 
 @[expose] public section
@@ -60,15 +62,27 @@ theorem c7b_lower_bound : 2 ≤ C7b :=
 theorem c7b_lower_bound_improved : 2 < C7b := by
   sorry
 
-/-- The first and current best known upper bound, proved by Bruiltet in [Bru2002]. It follows from
-an explicit lower bound on $|\Gamma(1/4) - p/q|$ for rational $p/q$ of sufficiently large height. -/
+/-- The first explicit upper bound, proved by Bruiltet in [Bru2002]. It follows from an explicit
+lower bound on $|\Gamma(1/4) - p/q|$ for rational $p/q$ of sufficiently large height. -/
 @[category research solved, AMS 11 33]
 theorem c7b_upper_bound : C7b ≤ 10 ^ 143 := by
   sorry
 
-/-- Can the current best upper bound be improved? -/
-@[category research open, question, AMS 11 33]
+/-- Can Bruiltet's upper bound $10^{143}$ be improved? Yes, as proved in [NG2026]. -/
+@[category research solved, question, AMS 11 33]
 theorem c7b_upper_bound_improved : C7b < 10 ^ 143 := by
+  sorry
+
+/-- Upper bound proved by Niedbala Giraudin in [NG2026] (Theorem 1). It
+follows from the explicit bound $|\Gamma(1/4) - p/q| > (1/(qe))^{3.24 \cdot 10^{26}}$ for every
+rational $p/q$ with $h(p/q) \ge 5.4 \cdot 10^7$. -/
+@[category research solved, AMS 11 33]
+theorem c7b_upper_bound_giraudin : C7b ≤ 3.24 * 10 ^ 26 := by
+  sorry
+
+/-- Can Niedbala Giraudin's upper bound $3.24 \cdot 10^{26}$ in [NG2026] be improved? -/
+@[category research open, question, AMS 11 33]
+theorem c7b_upper_bound_giraudin_improved : C7b < 3.24 * 10 ^ 26 := by
   sorry
 
 end Constant7b
