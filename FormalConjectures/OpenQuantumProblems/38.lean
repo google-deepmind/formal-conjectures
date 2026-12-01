@@ -284,11 +284,9 @@ on the middle systems of the dimension-ten Choi pair yields an entangled output,
 theorem ppt_squared_conjecture : ¬ PPTSwappingConjecture := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- Two PPT maps on $M_{10}(\mathbb C)$ can have a non-entanglement-breaking composition
 (OpenAI, Theorem 1.2). -/
-@[category research solved, AMS 15 47 81 94, formal_proof using lean4 at
-  "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Analysis/Quantum/DimensionTen/Main.lean#L90"]
+@[category research solved, AMS 15 47 81 94]
 theorem ppt_squared_conjecture.variants.dim_ten : ¬ PPTCompositionConjecture 10 10 10 := by
   sorry
 
@@ -297,11 +295,9 @@ theorem ppt_squared_conjecture.variants.dim_ten : ¬ PPTCompositionConjecture 10
 theorem ppt_squared_conjecture.variants.maps : ¬ ∀ a b c, PPTCompositionConjecture a b c :=
   fun h ↦ ppt_squared_conjecture.variants.dim_ten (h 10 10 10)
 
-set_option linter.style.formal_proof_palomar false in
 /-- A trace-preserving PPT channel on $M_{21}(\mathbb C)$ can have a square that is not
 entanglement breaking (OpenAI, Theorem 1.3). -/
-@[category research solved, AMS 15 47 81 94, formal_proof using lean4 at
-  "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Analysis/Quantum/DimensionTen/Channel.lean#L140"]
+@[category research solved, AMS 15 47 81 94]
 theorem ppt_squared_conjecture.variants.dim_twenty_one : ¬ PPTSquareConjecture 21 := by
   sorry
 
