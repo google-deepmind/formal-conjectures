@@ -61,4 +61,18 @@ theorem lennon_pittel_conjecture
       atTop (𝓝 1) := by
   sorry
 
+/--
+Cowgill and Cook give a quantitative lower-tail bound for the number $S_n$ of stable
+matchings. There are absolute constants $C,t_0>0$ such that for each fixed $0<t<t_0$,
+the limit superior of $\Pr(S_n \le t n \log n)$ is at most $C t^2 \log(e/t)$.
+-/
+@[category research solved, AMS 5 60, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000048&version=2"]
+theorem fixed_threshold_lower_tail :
+    ∃ C t₀ : ℝ, 0 < C ∧ 0 < t₀ ∧ ∀ t : ℝ, 0 < t → t < t₀ →
+      limsup (fun n : ℕ ↦ ((StableMarriage.uniformProfile n).toMeasure
+        {p | (StableMarriage.numStableMatchings p : ℝ) ≤
+          t * ((n : ℝ) * Real.log n)}).toReal) atTop ≤ C * t ^ 2 * Real.log (Real.exp 1 / t) := by
+  sorry
+
 end LennonPittel
