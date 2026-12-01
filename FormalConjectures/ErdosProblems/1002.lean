@@ -23,6 +23,9 @@ public import FormalConjecturesUtil
 *References:*
 - [erdosproblems.com/1002](https://www.erdosproblems.com/1002)
 - [Ke60] Kesten, Harry, Uniform distribution {${\rm mod}\,1$}. Ann. of Math. (2) (1960), 445--471.
+- [Kw26] S. Kwon, [A Cauchy Limit for a Sawtooth Sum](https://github.com/ronut01/erdos1002-lean/blob/f1099a8f35c065406975251a9a7420e17aa23fbf/manuscript/erdos1002_cauchy_limit_revision_v11.pdf) (2026)
+- [KMS26] S. Kwon, I. Mian and S. Siddique, [Lean formalisation of Kwon's proof of Erdős problem 1002](https://github.com/ronut01/erdos1002-lean/tree/f1099a8f35c065406975251a9a7420e17aa23fbf) (2026)
+- [Wa26] S. Wang, [Proof and Lean formalisation of Erdős problem 1002](https://github.com/ShouqiaoW/erdos/tree/b43def81f902a087cc0f27cd8a270986a84aa0f5/1002) (2026)
 -/
 
 @[expose] public section
@@ -31,14 +34,20 @@ open Real Set Filter Finset MeasureTheory Topology
 
 namespace Erdos1002
 
+set_option linter.style.formal_proof_palomar false in
 /--
 For any $0<\alpha<1$, let $f(\alpha,n)=\frac{1}{\log n}\sum_{1\leq k\leq n}(\tfrac{1}{2}-
 \{ \alpha k\})$. Does $f(\alpha,n)$ have an asymptotic distribution function?
 
 In other words, is there a non-decreasing function $g$ such that $g(-\infty)=0$, $g(\infty)=1$,
 and $\lim_{n\to \infty}\lvert \{ \alpha\in (0,1): f(\alpha,n)\leq c\}\rvert=g(c)$?
+
+The answer is yes, with $g(c)=\tfrac{1}{2}+\tfrac{1}{\pi}\arctan(2\pi c)$. This was proved
+independently by Kwon [Kw26] and by Wang [Wa26]. Lean formalisations are available in [KMS26]
+and [Wa26].
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://github.com/ronut01/erdos1002-lean/blob/f1099a8f35c065406975251a9a7420e17aa23fbf/Kwon1002/FormalConjectures.lean#L41"]
 theorem erdos_1002 :
     ∃ g : ℝ → ℝ, Monotone g ∧
     Tendsto g atBot (𝓝 0) ∧
