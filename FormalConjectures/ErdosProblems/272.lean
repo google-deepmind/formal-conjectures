@@ -23,8 +23,7 @@ public import FormalConjecturesUtil
 *References:*
 - [erdosproblems.com/272](https://www.erdosproblems.com/272)
 - [Sz99] T. Szabó, *Intersection properties of subsets of integers*, European J. Combin. 20 (1999), 429–444.
-- [Ya26] Z. Yang, *Maximum families with arithmetic progression intersections*, arXiv:2607.23004 (2026).
-- [Al26] A. Albayrak, *Unconditional verification of $t(13) = 82$ and non-starred bounds for Erdős Problem 272* (2026).
+- [Ya26] Z. Yang, *Exact values and exact upper bounds for families of integers with arithmetic progression intersections (Erdős Problem #272)*, arXiv:2607.23004 (2026).
 -/
 
 @[expose] public section
@@ -90,12 +89,16 @@ theorem erdos_272.variants.szabo_strong :
 /-- Szabó's explicit construction value $B(N) = \binom{N}{2} + 1 + \lfloor (N - 1) / 4 \rfloor$. -/
 def szaboBound (N : ℕ) : ℕ := N.choose 2 + 1 + (N - 1) / 4
 
-/-- Szabó [Sz99] conjectured that for sufficiently large $N$, the maximum size of an arithmetic
-intersection family on $\{1, \dots, N\}$ equals $B(N) = \binom{N}{2} + 1 + \lfloor (N - 1) / 4 \rfloor$
-(proved for starred families for all $N$ and unconditionally for $N \le 12$ by Yang [Ya26], and extended unconditionally to $N = 13$, $t(13) = 82$, by Albayrak [Al26]). -/
+/-- Yang's Conjecture 1.3 [Ya26]: for every $N \ge 1$, the maximum size of an arithmetic
+intersection family on $\{1, \dots, N\}$ equals
+$B(N) = \binom{N}{2} + 1 + \lfloor (N - 1) / 4 \rfloor$.
+Szabó [Sz99, §5] gives a construction showing that this value is a lower bound, and asks for the
+exact value in [Sz99, §6]. Yang [Ya26] proves that $B(N)$ is the exact maximum over starred
+families (those whose members share a common element) for every $N$, and that equality holds
+unconditionally for $N \le 12$. -/
 @[category research open, AMS 5]
 theorem erdos_272.variants.szabo_exact :
-    ∀ᶠ N in atTop, maxArithInterCard N = szaboBound N := by
+    ∀ N ≥ 1, maxArithInterCard N = szaboBound N := by
   sorry
 
 @[category API, AMS 5]
