@@ -166,6 +166,14 @@ theorem unitary_orbit_amplification.variants.order_two (k : ℕ) (hk : 0 < k)
     orbitDist (amplify k A) (amplify k B) = orbitDist A B := by
   sorry
 
+/-- The orbit distance of two normal matrices of order four is at most $\sqrt{2}$ times their
+orbit distance after any positive number of repetitions. -/
+@[category research solved, AMS 15 47]
+theorem unitary_orbit_amplification.variants.order_four_bound (k : ℕ) (hk : 0 < k)
+    (A B : Mat (Fin 4)) (hA : IsStarNormal A) (hB : IsStarNormal B) :
+    orbitDist A B ≤ Real.sqrt 2 * orbitDist (amplify k A) (amplify k B) := by
+  sorry
+
 /-- Marcoux, Sarkowicz and Zhang, Corollary 3.5. Finite repetition preserves the orbit
 distance of self-adjoint matrices of every positive order. -/
 @[category research solved, AMS 15 47]
