@@ -26,6 +26,9 @@ Question 5.4 and Theorems 5.1 and 5.3.
 
 L. W. Marcoux, P. Sarkowicz and Y. Zhang, *Kaplansky's problem and unitary orbits
 in matrix amplifications*, [Corollary 3.5](https://arxiv.org/html/2508.13834v1#S3.SS5).
+
+S. Holden, *Exact orbit distance when one spectrum has two points*,
+[Corollary 2](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/ecc57b82bbcb33aa37dd403530669f74bdf2ec30/references/holden-spectral-2026-09-12/SP-09/proof.md#corollary-2).
 -/
 
 @[expose] public section
@@ -163,6 +166,15 @@ two normal matrices of order two. -/
 @[category research solved, AMS 15 47]
 theorem unitary_orbit_amplification.variants.order_two (k : ℕ) (hk : 0 < k)
     (A B : Mat (Fin 2)) (hA : IsStarNormal A) (hB : IsStarNormal B) :
+    orbitDist (amplify k A) (amplify k B) = orbitDist A B := by
+  sorry
+
+/-- Holden, Corollary 2. Finite repetition preserves the orbit distance of normal matrices
+when either matrix has at most two distinct eigenvalues. -/
+@[category research solved, AMS 15 47]
+theorem unitary_orbit_amplification.variants.two_spectral_values {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
+    (A B : Mat (Fin n)) (hA : IsStarNormal A) (hB : IsStarNormal B)
+    (h : (spectrum ℂ A).ncard ≤ 2 ∨ (spectrum ℂ B).ncard ≤ 2) :
     orbitDist (amplify k A) (amplify k B) = orbitDist A B := by
   sorry
 
