@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+public import FormalConjectures.Wikipedia.ABC
 
 /-!
 # Erdős Problem 367
@@ -126,7 +127,7 @@ $5/4 = r/(r-1)$ cannot be improved (compare de Weger and van de Woestijne, 1999,
 there for the $k$-th-power-free part; the same radical argument applies to $B_r$).
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/mnn31/erdos-lean/blob/47504904ee6338b94501f3e5a13e16c776edad27/ErdosLean/Erdos367OddR5.lean"]
+  "https://github.com/mnn31/erdos-lean/blob/4d577d5396eefc68a6a13e6472fa298484608a5a/ErdosLean/Erdos367OddR5.lean"]
 theorem erdos_367.variants.five_full_lower :
     ∀ k : ℕ, 2 ≤ k → ∀ ε : ℝ, 0 < ε →
       ∃ᶠ n : ℕ in atTop,
@@ -147,7 +148,7 @@ method of Danilov and Elkies. Together with the upper bound $3/2$ under $abc$ no
 this gives exponent exactly $3/2$ for $r = 3$ under $abc$.
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/mnn31/erdos-lean/blob/47504904ee6338b94501f3e5a13e16c776edad27/ErdosLean/Erdos367OddR5.lean"]
+  "https://github.com/mnn31/erdos-lean/blob/4d577d5396eefc68a6a13e6472fa298484608a5a/ErdosLean/Erdos367OddR5.lean"]
 theorem erdos_367.variants.three_full_lower :
     ∀ k : ℕ, 2 ≤ k → ∀ ε : ℝ, 0 < ε →
       ∃ᶠ n : ℕ in atTop,
@@ -170,12 +171,54 @@ $P$ is Langevin's (Langevin 2001, Theorems 2 and 3), and the Hensel step is the 
 from the forum post of Hughes; the new ingredient is combining the two.
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/mnn31/erdos-lean/blob/47504904ee6338b94501f3e5a13e16c776edad27/ErdosLean/Erdos367OddR5.lean"]
+  "https://github.com/mnn31/erdos-lean/blob/4d577d5396eefc68a6a13e6472fa298484608a5a/ErdosLean/Erdos367OddR5.lean"]
 theorem erdos_367.variants.odd_full_lower :
     ∀ r k : ℕ, 5 ≤ r → Odd r → 2 ≤ k → ∀ ε : ℝ, 0 < ε →
       ∃ᶠ n : ℕ in atTop,
         (n : ℝ) ^ (1 + ((r : ℝ) ^ 2 + 1) / ((r : ℝ) * ((r : ℝ) ^ 2 - r + 1)) - ε) ≤
           ((∏ m ∈ .Ico n (n + k), B r m : ℕ) : ℝ) := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/--
+For every even $r \geq 2$ and every $k \geq 2$, every $\epsilon < 1/(r-1)$ works in
+`erdos_367.variants.higher_full_parts`:
+$\limsup \frac{\prod_{n \leq m < n+k} B_r(m)}{n^{1+\epsilon}} = \infty$.
+This improves the exponent $(r+1)/r^2$ claimed in the forum for even $r$.
+
+Let $z_0 = x \geq 2$ and $z_{i+1} = 2 z_i^r - 1$, and put $n = z_L^r - 1$. Then $B_r(n+1) = z_L^r$.
+Since $z_{i+1}^2 - 1 = 4 z_i^r (z_i^r - 1)$ and $z^2 - 1 \mid z^r - 1$ for even $r$, induction on
+$L$ gives $(z_0 z_1 \cdots z_{L-1})^r \mid n$, so $B_r(n) \geq (z_0 \cdots z_{L-1})^r$.
+As $x \to \infty$ with $L$ fixed this gives the exponent $1 + r^{-1} + \cdots + r^{-L}$, and
+$L \to \infty$ gives $r/(r-1)$.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/mnn31/erdos-lean/blob/4d577d5396eefc68a6a13e6472fa298484608a5a/ErdosLean/Erdos367EvenR.lean"]
+theorem erdos_367.variants.higher_full_parts_even :
+    ∀ r k : ℕ, 2 ≤ r → Even r → 2 ≤ k → ∀ ε : ℝ, ε < 1 / ((r : ℝ) - 1) →
+      atTop.limsup (fun n ↦
+        ((∏ m ∈ .Ico n (n + k), B r m : ℕ) / (n : ℝ) ^ (1 + ε) |>.toEReal)) = ⊤ := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/--
+Conditional on the $abc$ conjecture (`ABC.abc`), the exponent $1/(r-1)$ is optimal for $k = 2$:
+for every $r \geq 2$ and every $\epsilon > 1/(r-1)$,
+$\frac{B_r(n) B_r(n+1)}{n^{1+\epsilon}} \to 0$.
+Together with `erdos_367.variants.higher_full_parts_even`, under $abc$ the threshold for $k = 2$
+and even $r$ is exactly $1/(r-1)$.
+
+Write $P = B_r(n) B_r(n+1)$ and $R = \operatorname{rad}(n(n+1))$. Every prime exponent of $B_r(m)$
+is at least $r$, which gives $R^r P^{r-1} \leq (n(n+1))^r$. The $abc$ conjecture applied to the
+triple $(n, 1, n + 1)$ gives $n + 1 \leq R^{1+\eta}$ for all large $n$, and hence
+$P \ll n^{(1+2\eta) r/(r-1)}$ for every $\eta > 0$. This bound is known in substance: de Weger and van de Woestijne (Acta Arith. 90 (1999), Prop. 3.3); see also Shorey and Tijdeman (2016, Thm 8.1(a)).
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/mnn31/erdos-lean/blob/4d577d5396eefc68a6a13e6472fa298484608a5a/ErdosLean/Erdos367EvenR.lean"]
+theorem erdos_367.variants.higher_full_parts_abc_two (habc : type_of% ABC.abc) :
+    ∀ r : ℕ, 2 ≤ r → ∀ ε : ℝ, 1 / ((r : ℝ) - 1) < ε →
+      Tendsto (fun n ↦ ((∏ m ∈ .Ico n (n + 2), B r m : ℕ) : ℝ) / (n : ℝ) ^ (1 + ε))
+        atTop (nhds 0) := by
   sorry
 
 end Erdos367
