@@ -52,7 +52,7 @@ Cambridge University Press, 2009, and
 [Wikipedia: P/poly](https://en.wikipedia.org/wiki/P/poly).
 -/
 @[category textbook, AMS 68]
-theorem P_subset_InPPoly : P ⊆ InPPoly := by
-  sorry
+theorem P_subset_InPPoly : P ⊆ InPPoly :=
+  Pin.p_subset_InPPoly
 
 end ComplexityTheory
