@@ -73,10 +73,12 @@ theorem c1a_upper_bound : C1a ≤ 1.5029 := by
 noncomputable def mem_Ico_c1a.answer : ℝ := 161356128776814592 / 107374188298240081
 
 set_option linter.style.formal_proof_palomar false in
-/-- How can the best known upper bound $1.5028628587\ldots$ of [T2026] be improved?
+/-- How can the historical Together AI comparison threshold $1.5028628587\ldots$ of [T2026]
+be improved?
 
-The step function published with [T2026] gives $1.50286285870\ldots$. The figure $1.502862$ in
-the table of the first reference is this value truncated, so it is not a known upper bound.
+The step function published with [T2026] gives $1.50286285870\ldots$; the truncated figure
+$1.502862$ lies below Together AI's exact ratio while still being a valid upper bound by the
+witness below (and Tao's table now lists stronger bounds).
 
 A 65,536-bin integer step function on $[-1/4, 1/4]$ gives the exact upper bound
 $C_{1a} \le 161356128776814592 / 107374188298240081 \approx 1.502745970276 < 1.5028628587$;
