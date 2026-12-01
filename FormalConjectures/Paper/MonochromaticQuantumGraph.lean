@@ -367,7 +367,7 @@ end N6_D2
 # Known obstruction for nonnegative real weights (Bogdanov)
 
 Informal proof ("Bogdanov's lemma"): see
-[MathOverflow answer](https://mathoverflow.net/a/311021/531914).
+[MathOverflow answer](https://mathoverflow.net/questions/267002/graphs-with-only-disjoint-perfect-matchings/267013#267013).
 
 We record it as `research solved` statements over `ℝ≥0`, without formalizing the proof here.
 -/
