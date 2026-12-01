@@ -21,7 +21,7 @@ import FormalConjecturesForMathlib.Computability.PSubsetInPPoly
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -257,7 +257,7 @@ end AdlemanCounting
 section CircuitCombinators
 
 /-- Shift all internal wire references of a gate by `off`, leaving `.const` and `.input` intact. -/
-private def shiftGate (off : ℕ) : CircuitGate → CircuitGate
+public def shiftGate (off : ℕ) : CircuitGate → CircuitGate
   | .const b => .const b
   | .input i => .input i
   | .not a => .not (a + off)
@@ -292,7 +292,7 @@ private lemma circuitValuesAux_getD_prefix {n : ℕ} (inp : Fin n → Bool) (acc
       rw [circuitValuesAux, ih _ hi']
       simp only [List.getD_eq_getElem?_getD, List.getElem?_append_left hi]
 
-private lemma circuitEvalAt_append_left {n : ℕ} (inp : Fin n → Bool) (gs extra : List CircuitGate)
+public lemma circuitEvalAt_append_left {n : ℕ} (inp : Fin n → Bool) (gs extra : List CircuitGate)
     (i : ℕ) (hi : i < gs.length) :
     circuitEvalAt inp (gs ++ extra) i = circuitEvalAt inp gs i := by
   unfold circuitEvalAt circuitValues
@@ -326,7 +326,7 @@ private lemma circuitValuesAux_shift {n : ℕ} (inp : Fin n → Bool) (pref : Li
       simp only [List.map_cons, circuitValuesAux, circuitEvalOne_shiftGate, List.append_assoc]
       exact ih _
 
-private lemma circuitEvalAt_append_shift {n : ℕ} (inp : Fin n → Bool) (gs₁ gs₂ : List CircuitGate)
+public lemma circuitEvalAt_append_shift {n : ℕ} (inp : Fin n → Bool) (gs₁ gs₂ : List CircuitGate)
     (i : ℕ) :
     circuitEvalAt inp (gs₁ ++ gs₂.map (shiftGate gs₁.length)) (i + gs₁.length) =
       circuitEvalAt inp gs₂ i := by
@@ -344,7 +344,7 @@ private lemma circuitEvalAt_append_shift {n : ℕ} (inp : Fin n → Bool) (gs₁
 
 /-- Append `k` independent circuits in parallel, returning the combined gate list and each
 circuit's shifted output wire. -/
-private def parallelCircuits :
+public def parallelCircuits :
     ∀ (k : ℕ), (Fin k → List CircuitGate × ℕ) → List CircuitGate × (Fin k → ℕ)
   | 0, _ => ([], Fin.elim0)
   | k + 1, cs =>
@@ -354,7 +354,7 @@ private def parallelCircuits :
       (prev.1 ++ c.1.map (shiftGate off),
         Fin.lastCases (c.2 + off) prev.2)
 
-private lemma parallelCircuits_length (k : ℕ) (cs : Fin k → List CircuitGate × ℕ) (B : ℕ)
+public lemma parallelCircuits_length (k : ℕ) (cs : Fin k → List CircuitGate × ℕ) (B : ℕ)
     (hB : ∀ j, (cs j).1.length ≤ B) :
     (parallelCircuits k cs).1.length ≤ k * B := by
   induction k with
@@ -366,7 +366,7 @@ private lemma parallelCircuits_length (k : ℕ) (cs : Fin k → List CircuitGate
       rw [Nat.succ_mul]
       omega
 
-private lemma parallelCircuits_wire_lt (k : ℕ) (cs : Fin k → List CircuitGate × ℕ)
+public lemma parallelCircuits_wire_lt (k : ℕ) (cs : Fin k → List CircuitGate × ℕ)
     (hout : ∀ j, (cs j).2 < (cs j).1.length) (j : Fin k) :
     (parallelCircuits k cs).2 j < (parallelCircuits k cs).1.length := by
   induction k with
@@ -381,7 +381,7 @@ private lemma parallelCircuits_wire_lt (k : ℕ) (cs : Fin k → List CircuitGat
         have h := ih (fun r => cs r.castSucc) (fun r => hout r.castSucc) i
         omega
 
-private lemma parallelCircuits_eval {n : ℕ} (inp : Fin n → Bool) (k : ℕ)
+public lemma parallelCircuits_eval {n : ℕ} (inp : Fin n → Bool) (k : ℕ)
     (cs : Fin k → List CircuitGate × ℕ) (hout : ∀ j, (cs j).2 < (cs j).1.length) (j : Fin k) :
     circuitEvalAt inp (parallelCircuits k cs).1 ((parallelCircuits k cs).2 j) =
       circuitEvalAt inp (cs j).1 (cs j).2 := by
@@ -399,7 +399,7 @@ private lemma parallelCircuits_eval {n : ℕ} (inp : Fin n → Bool) (k : ℕ)
         exact ih (fun r => cs r.castSucc) (fun r => hout r.castSucc) i
 
 /-- Helper: evaluate a single appended gate at its fresh wire index `gs.length`. -/
-private lemma circuitEvalAt_snoc_last {n : ℕ} (inp : Fin n → Bool) (gs : List CircuitGate)
+public lemma circuitEvalAt_snoc_last {n : ℕ} (inp : Fin n → Bool) (gs : List CircuitGate)
     (g : CircuitGate) :
     circuitEvalAt inp (gs ++ [g]) gs.length = circuitEvalOne inp (circuitValues inp gs) g := by
   unfold circuitEvalAt circuitValues
@@ -410,13 +410,13 @@ private lemma circuitEvalAt_snoc_last {n : ℕ} (inp : Fin n → Bool) (gs : Lis
   rw [← hlen, List.getElem?_append_right le_rfl]
   simp
 
-private lemma circuitEvalAt_and {n : ℕ} (inp : Fin n → Bool) (gs : List CircuitGate) (a b : ℕ) :
+public lemma circuitEvalAt_and {n : ℕ} (inp : Fin n → Bool) (gs : List CircuitGate) (a b : ℕ) :
     circuitEvalAt inp (gs ++ [.and a b]) gs.length =
       (circuitEvalAt inp gs a && circuitEvalAt inp gs b) := by
   rw [circuitEvalAt_snoc_last]
   rfl
 
-private lemma circuitEvalAt_or {n : ℕ} (inp : Fin n → Bool) (gs : List CircuitGate) (a b : ℕ) :
+public lemma circuitEvalAt_or {n : ℕ} (inp : Fin n → Bool) (gs : List CircuitGate) (a b : ℕ) :
     circuitEvalAt inp (gs ++ [.or a b]) gs.length =
       (circuitEvalAt inp gs a || circuitEvalAt inp gs b) := by
   rw [circuitEvalAt_snoc_last]
@@ -424,7 +424,7 @@ private lemma circuitEvalAt_or {n : ℕ} (inp : Fin n → Bool) (gs : List Circu
 
 /-- One DP layer for threshold counting: given wires `dp c` representing "at least `c` of the
 previous bits are true" for `c = 0 .. m`, append `2 * m` gates to incorporate one new bit `w`. -/
-private def threshStep (gs : List CircuitGate) (w : ℕ) (dp : ℕ → ℕ) :
+public def threshStep (gs : List CircuitGate) (w : ℕ) (dp : ℕ → ℕ) :
     ℕ → List CircuitGate × (ℕ → ℕ)
   | 0 => (gs, dp)
   | c + 1 =>
@@ -511,7 +511,7 @@ private lemma threshStep_eval {n : ℕ} (inp : Fin n → Bool) (gs : List Circui
 /-- Build a threshold circuit on top of existing gate list `gs` with `k` Boolean wires
 `ws : Fin k → ℕ`, returning `(gs', dp)` where `dp c` computes
 `decide (c ≤ count of true wires in ws)` for `c ≤ m`. -/
-private def buildThreshold (gs : List CircuitGate) (m : ℕ) :
+public def buildThreshold (gs : List CircuitGate) (m : ℕ) :
     ∀ (k : ℕ), (Fin k → ℕ) → List CircuitGate × (ℕ → ℕ)
   | 0, _ =>
       let fIdx := gs.length
@@ -521,7 +521,7 @@ private def buildThreshold (gs : List CircuitGate) (m : ℕ) :
       let prev := buildThreshold gs m k (fun j => ws j.castSucc)
       threshStep prev.1 (ws (Fin.last k)) prev.2 m
 
-private lemma buildThreshold_eq_append (gs : List CircuitGate) (m k : ℕ) (ws : Fin k → ℕ) :
+public lemma buildThreshold_eq_append (gs : List CircuitGate) (m k : ℕ) (ws : Fin k → ℕ) :
     ∃ extra : List CircuitGate,
       (buildThreshold gs m k ws).1 = gs ++ extra ∧ extra.length = 2 + 2 * k * m := by
   induction k with
@@ -539,7 +539,7 @@ private lemma buildThreshold_eq_append (gs : List CircuitGate) (m k : ℕ) (ws :
       · simp only [List.length_append, hl1, hl2]
         ring
 
-private lemma buildThreshold_wire_lt (gs : List CircuitGate) (m k : ℕ) (ws : Fin k → ℕ) :
+public lemma buildThreshold_wire_lt (gs : List CircuitGate) (m k : ℕ) (ws : Fin k → ℕ) :
     ∀ c, c ≤ m → (buildThreshold gs m k ws).2 c < (buildThreshold gs m k ws).1.length := by
   induction k with
   | zero =>
@@ -549,7 +549,7 @@ private lemma buildThreshold_wire_lt (gs : List CircuitGate) (m k : ℕ) (ws : F
   | succ k ih =>
       exact threshStep_wire_lt _ _ _ m (ih (fun j => ws j.castSucc))
 
-private lemma buildThreshold_eval {n : ℕ} (inp : Fin n → Bool) (gs : List CircuitGate)
+public lemma buildThreshold_eval {n : ℕ} (inp : Fin n → Bool) (gs : List CircuitGate)
     (m k : ℕ) (ws : Fin k → ℕ) (hws : ∀ j, ws j < gs.length) :
     ∀ c, c ≤ m →
       circuitEvalAt inp (buildThreshold gs m k ws).1 ((buildThreshold gs m k ws).2 c) =
