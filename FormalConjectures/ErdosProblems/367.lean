@@ -109,4 +109,73 @@ theorem erdos_367.variants.higher_full_parts :
         ((∏ m ∈ .Ico n (n + k), B r m : ℕ) / (n : ℝ) ^ (1 + ε) |>.toEReal)) = ⊤ := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
+/--
+For $r = 5$: for every $k \geq 2$ and $\epsilon > 0$ there are infinitely many $n$ with
+$\prod_{n \leq m < n+k} B_5(m) \geq n^{5/4 - \epsilon}$.
+
+On the solutions of the Pell equation $x^2 - 77y^2 = 1$ (fundamental solution $(351, 40)$) the
+identity
+$$(x^2+6xy-35y^2)^5 (x^2-30xy+253y^2) - (x^2-77y^2)^6 = 1728\, y^5 E_7(x,y),$$
+with $E_7$ an explicit binary form of degree $7$, gives $n = 1728\, y^5 E_7(x,y)$ and
+$n + 1 = (x^2+6xy-35y^2)^5 (x^2-30xy+253y^2)$. Then $B_5(n) \geq y^5$,
+$B_5(n+1) \geq (x^2+6xy-35y^2)^5$ and $n \asymp y^{12}$, so the product is at least
+$n^{15/12 - o(1)}$. This improves the exponent $1 + 6/25$ claimed in the
+[forum](https://www.erdosproblems.com/forum/thread/367). Under the $abc$ conjecture the exponent
+$5/4 = r/(r-1)$ cannot be improved (compare de Weger and van de Woestijne, 1999, Prop. 3.3, stated
+there for the $k$-th-power-free part; the same radical argument applies to $B_r$).
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/mnn31/erdos-lean/blob/47504904ee6338b94501f3e5a13e16c776edad27/ErdosLean/Erdos367OddR5.lean"]
+theorem erdos_367.variants.five_full_lower :
+    ∀ k : ℕ, 2 ≤ k → ∀ ε : ℝ, 0 < ε →
+      ∃ᶠ n : ℕ in atTop,
+        (n : ℝ) ^ ((5 : ℝ) / 4 - ε) ≤ ((∏ m ∈ .Ico n (n + k), B 5 m : ℕ) : ℝ) := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/--
+For $r = 3$: for every $k \geq 2$ and $\epsilon > 0$ there are infinitely many $n$ with
+$\prod_{n \leq m < n+k} B_3(m) \geq n^{3/2 - \epsilon}$.
+
+The identity $x^3(9x-8y) - 64y(x-y)^3 = (3x^2-12xy+8y^2)^2$ on the solutions of
+$3x^2 - 12xy + 8y^2 = -1$ (the orbit of $(3, 1)$ under $(x, y) \mapsto (19x - 16y, 6x - 5y)$)
+gives $n = 64y(x-y)^3$ and $n + 1 = x^3(9x-8y)$, with $B_3(n) B_3(n+1) \geq (x-y)^3 x^3$ and
+$n \asymp y^4$. For example $512 = 2^9$ and $513 = 3^3 \cdot 19$. The identity is the classical
+$X_0(3)$ Hauptmodul identity, and evaluating such identities on a Pell conic is the Fermat-Pell
+method of Danilov and Elkies. Together with the upper bound $3/2$ under $abc$ noted in the forum,
+this gives exponent exactly $3/2$ for $r = 3$ under $abc$.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/mnn31/erdos-lean/blob/47504904ee6338b94501f3e5a13e16c776edad27/ErdosLean/Erdos367OddR5.lean"]
+theorem erdos_367.variants.three_full_lower :
+    ∀ k : ℕ, 2 ≤ k → ∀ ε : ℝ, 0 < ε →
+      ∃ᶠ n : ℕ in atTop,
+        (n : ℝ) ^ ((3 : ℝ) / 2 - ε) ≤ ((∏ m ∈ .Ico n (n + k), B 3 m : ℕ) : ℝ) := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/--
+For every odd $r \geq 5$, every $k \geq 2$ and every $\epsilon > 0$ there are infinitely many
+$n$ with
+$$\prod_{n \leq m < n+k} B_r(m) \geq n^{1 + \frac{r^2+1}{r(r^2-r+1)} - \epsilon}.$$
+This exponent is larger than the exponent $1 + (r+1)/r^2$ claimed in the
+[forum](https://www.erdosproblems.com/forum/thread/367), since $r(r^2+1) > r^3 + 1$.
+
+Let $P(t) = \kappa \int_0^t (u^r-1)^{r-1}\,du$ with $P(1) = 1$. Then $P(\zeta t) = \zeta P(t)$ for
+$\zeta^r = 1$, and $(t^r-1)^r$ divides $P(t)^r - 1 = (t^r-1)^r L(t^r)$. Taking $n + 1 = P(z)^r$ for
+suitable integers $z$ gives $B_r(n+1) = n+1$ and $B_r(n) \geq (z^r - 1)^r$, and a Hensel lift of a
+simple root of $L(z^r)$ modulo a prime $p$ adds a factor $p^{rj} \gg z$ to $B_r(n)$. The polynomial
+$P$ is Langevin's (Langevin 2001, Theorems 2 and 3), and the Hensel step is the Schur-Hensel device
+from the forum post of Hughes; the new ingredient is combining the two.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/mnn31/erdos-lean/blob/47504904ee6338b94501f3e5a13e16c776edad27/ErdosLean/Erdos367OddR5.lean"]
+theorem erdos_367.variants.odd_full_lower :
+    ∀ r k : ℕ, 5 ≤ r → Odd r → 2 ≤ k → ∀ ε : ℝ, 0 < ε →
+      ∃ᶠ n : ℕ in atTop,
+        (n : ℝ) ^ (1 + ((r : ℝ) ^ 2 + 1) / ((r : ℝ) * ((r : ℝ) ^ 2 - r + 1)) - ε) ≤
+          ((∏ m ∈ .Ico n (n + k), B r m : ℕ) : ℝ) := by
+  sorry
+
 end Erdos367
