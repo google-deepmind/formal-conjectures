@@ -115,11 +115,14 @@ theorem erdos_792 :
     (fun n : ℕ => (f n : ℝ) - n / 3) =Θ[atTop] erdos_792.answer := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Alon and Kleitman [AlKl90, Proposition 1.1] improved the lower bound to $(n+1)/3$.
 Here we restrict to sets of $n \geq 3$ positive integers, to match Bourgain's bound below.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/039df61c4d40b14bf56398ad30811fda28c435e7/FormalConjecturesProofs/Erdos792FC.lean#L88"]
 theorem erdos_792.variants.alon_kleitman (A : Finset ℤ)
     (h_positive : ∀ a ∈ A, 0 < a) (h_card : 3 ≤ A.card) :
     ∃ B ⊆ A, IsSumFree (B : Set ℤ) ∧ A.card + 1 ≤ 3 * B.card := by
