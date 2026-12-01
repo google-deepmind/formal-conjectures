@@ -48,8 +48,7 @@ Erdős suggested in [Er99] that this problem is 'perhaps undecidable'. Lee [Le26
 ZFC, a positive answer is equivalent to Koepke's free-subset property
 $\mathrm{Fr}_\omega(\aleph_\omega, \omega)$. By Koepke [Ko84], a positive answer is then
 equiconsistent with a measurable cardinal, and the answer is no in $L$. So the question is
-**independent of ZFC** if a measurable cardinal is consistent, and this `sorry` cannot be filled
-either way.
+**independent of ZFC** if a measurable cardinal is consistent.
 -/
 @[category research solved, question, AMS 3]
 theorem erdos_623 : ∀ (X : Type u) (hX : #X = ℵ_ ω)
