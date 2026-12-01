@@ -151,7 +151,8 @@ theorem borsuk_conjecture.four : BorsukConjecture 4 := by
 points can be partitioned into $9$ sets of strictly smaller diameter. Proved by Lassak [La82],
 who showed more generally that $2^{n-1} + 1$ parts suffice in $\mathbb{R}^n$.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000057"]
 theorem borsuk_conjecture.four.nine_parts (s : Set (ℝ^4)) (hs : IsBounded s)
     (hs' : s.Nontrivial) : HasBorsukCover 9 s := by
   sorry
