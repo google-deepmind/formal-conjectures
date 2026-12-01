@@ -94,7 +94,9 @@ This guarantees that $N_0(r)$ is well-defined.
 
 Note: [Mo17] also establishes that $x$ is of the same colour.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000026&version=1"]
 theorem green_22.variants.moreira_infinite :
     ∀ (r : ℕ) (coloring : ℕ → Fin r),
     Set.Infinite { p : ℕ × ℕ |
