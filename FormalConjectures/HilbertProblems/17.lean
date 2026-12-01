@@ -69,7 +69,8 @@ theorem f_nonneg : ∀ x y : ℝ, 0 ≤ f.eval ![x, y] := by
   linear_combination H
 
 /-- The Motzkin polynomial cannot be written as a sum of squares of polynomials. -/
-@[category textbook, AMS 12]
+@[category textbook, AMS 12, formal_proof using lean4 at
+  "https://github.com/ToolsEnabled-Inc/formal-conjectures/blob/9a3f51f99a23aa0ff8bfd6d96c944d47a65352cf/HaloProofs/hilbert17_motzkin_not_sos.lean#L92"]
 theorem f_not_sum_of_squares :
     ¬∃ (n : ℕ) (hn : 0 < n) (S : Fin n → MvPolynomial (Fin 2) ℝ), f = ∑ i, S i ^ 2 := by
   sorry

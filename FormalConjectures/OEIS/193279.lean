@@ -59,7 +59,8 @@ theorem a_6 : a 6 = 6 := by decide
 If $n$ is an even perfect number, then $a(n) = n$.
 - _Michael Engling_, Jul 20 2011
 -/
-@[category textbook, AMS 11]
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/ToolsEnabled-Inc/formal-conjectures/blob/9a3f51f99a23aa0ff8bfd6d96c944d47a65352cf/HaloProofs/oeis_a193279_even_perfect.lean#L197"]
 theorem a_eq_self_of_perfect_of_even (n : ℕ) (hperf : n.Perfect) (heven : Even n) :
     a n = n := by
   sorry
