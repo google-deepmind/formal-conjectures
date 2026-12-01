@@ -70,7 +70,8 @@ theorem erdos_945.variants.constant : Erdos945Constant := by
 /--
 The two ways of phrasing the conjecture are equivalent.
 -/
-@[category textbook, AMS 11]
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/earakely-scale/erdos/blob/c7849beac8a737b4cce6b8f426031ebc5bc84353/ErdosSwarm/Results.lean#L48"]
 theorem erdos_945.variants.equivalence : Erdos945Prop ↔ Erdos945Constant := by
   sorry
 

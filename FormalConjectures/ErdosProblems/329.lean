@@ -109,7 +109,8 @@ theorem erdos_329.variants.converse_implication :
 /--
 It is possible to construct a Sidon set with positive density.
 -/
-@[category textbook, AMS 5 11]
+@[category textbook, AMS 5 11, formal_proof using lean4 at
+  "https://github.com/earakely-scale/erdos/blob/c7849beac8a737b4cce6b8f426031ebc5bc84353/ErdosSwarm/Results.lean#L60"]
 theorem exists_sidon_pos_density : ∃ (A : Set ℕ), IsSidon A ∧ 0 < sidonUpperDensity A := by
   sorry
 

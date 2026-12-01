@@ -70,7 +70,8 @@ An easy sanity check is to prove that for every natural number `t` the density `
 a positive number.
 Hint: investigate some multiplicative structure of `DivisorSumSet t`.
 -/
-@[category textbook, AMS 11]
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/earakely-scale/erdos/blob/c7849beac8a737b4cce6b8f426031ebc5bc84353/ErdosSwarm/Results.lean#L45"]
 lemma erdos_859.variants.positive_density (t : ℕ) :
     (DivisorSumSet t).HasPosDensity := by
   sorry

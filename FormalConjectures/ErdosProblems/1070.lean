@@ -96,7 +96,8 @@ The Moser spindle shows $f(n)\leq \frac{2}{7}n\approx 0.285n$.
 The Moser spindle has $7$ points and independence number $2$, so $m$ far-apart copies give the
 bound for $n=7m$.
 -/
-@[category textbook, AMS 5 52]
+@[category textbook, AMS 5 52, formal_proof using lean4 at
+  "https://github.com/earakely-scale/erdos/blob/c7849beac8a737b4cce6b8f426031ebc5bc84353/ErdosSwarm/Results.lean#L57"]
 theorem erdos_1070.variants.moser_spindle (m : ℕ) : f (7 * m) ≤ 2 * m := by
   sorry
 
