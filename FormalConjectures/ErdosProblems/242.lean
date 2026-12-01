@@ -25,7 +25,7 @@ public import FormalConjecturesUtil
 - [Si56] Sierpiński, W., Sur les décompositions de nombres rationnels en fractions primaires.
   Mathesis (1956), 16--32.
 - [Mo69] Mordell, L. J., Diophantine equations. Pure and Applied Mathematics 30,
-  Academic Press (1969).
+  Academic Press (1969), p. 288.
 -/
 
 @[expose] public section
