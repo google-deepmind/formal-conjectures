@@ -69,10 +69,13 @@ theorem erdos_798 :
     (fun n : ℕ => (t n : ℝ)) =o[atTop] (fun n : ℕ => (n : ℝ)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 A problem of Erdős and Purdy, who proved $t(n) \gg n^{2/3}$.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/c3bd4481fd23e549adf4c854dd89b5eae194c3b1/FormalConjecturesProofs/Erdos798FC.lean#L396"]
 theorem erdos_798.variants.lower_bound :
     (fun n : ℕ => (n : ℝ) ^ (2 / 3 : ℝ)) =O[atTop] (fun n : ℕ => (t n : ℝ)) := by
   sorry
