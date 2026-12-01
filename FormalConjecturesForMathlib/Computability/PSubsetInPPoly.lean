@@ -3378,4 +3378,456 @@ public theorem p_subset_InPPoly : ComplexityTheory.P ⊆ ComplexityTheory.InPPol
     rw [evalAt_toCircuit]
     exact heval inp
 
+/-! ## Fixed-advice pair decider compilation (for $BPP \subseteq \mathsf{P/poly}$) -/
+
+lemma delimit_bitEncode_cons (b : Bool) (t : List Bool) :
+    delimit (bitEncode (b :: t)) = [true, true, true, b, true, false] ++ delimit (bitEncode t) := by
+  rw [bitEncode_bool_cons]
+  rfl
+
+lemma delimit_bitEncode_length (x : List Bool) :
+    (delimit (bitEncode x)).length = 6 * x.length + 1 := by
+  rw [length_delimit, bitEncode_listBool_length]
+  omega
+
+lemma delimit_bitEncode_at (x : List Bool) (q : ℕ) (hq : q < x.length) :
+    (delimit (bitEncode x))[6 * q]? = some true ∧
+    (delimit (bitEncode x))[6 * q + 1]? = some true ∧
+    (delimit (bitEncode x))[6 * q + 2]? = some true ∧
+    (delimit (bitEncode x))[6 * q + 3]? = some (x[q]'hq) ∧
+    (delimit (bitEncode x))[6 * q + 4]? = some true ∧
+    (delimit (bitEncode x))[6 * q + 5]? = some false := by
+  induction x generalizing q with
+  | nil => simp at hq
+  | cons b t ih =>
+      rw [delimit_bitEncode_cons]
+      cases q with
+      | zero => simp
+      | succ q =>
+          have hq' : q < t.length := by simpa using hq
+          rcases ih q hq' with ⟨h0, h1, h2, h3, h4, h5⟩
+          have hlen : ([true, true, true, b, true, false] : List Bool).length = 6 := rfl
+          refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+          · have e : 6 * (q + 1) = 6 + 6 * q := by omega
+            rw [e, List.getElem?_append_right (by simp [hlen])]
+            simpa [hlen] using h0
+          · have e : 6 * (q + 1) + 1 = 6 + (6 * q + 1) := by omega
+            rw [e, List.getElem?_append_right (by simp [hlen])]
+            simpa [hlen] using h1
+          · have e : 6 * (q + 1) + 2 = 6 + (6 * q + 2) := by omega
+            rw [e, List.getElem?_append_right (by simp [hlen])]
+            simpa [hlen] using h2
+          · have e : 6 * (q + 1) + 3 = 6 + (6 * q + 3) := by omega
+            rw [e, List.getElem?_append_right (by simp [hlen])]
+            simpa [hlen, List.getElem_cons_succ] using h3
+          · have e : 6 * (q + 1) + 4 = 6 + (6 * q + 4) := by omega
+            rw [e, List.getElem?_append_right (by simp [hlen])]
+            simpa [hlen] using h4
+          · have e : 6 * (q + 1) + 5 = 6 + (6 * q + 5) := by omega
+            rw [e, List.getElem?_append_right (by simp [hlen])]
+            simpa [hlen] using h5
+
+lemma delimit_bitEncode_end (x : List Bool) :
+    (delimit (bitEncode x))[6 * x.length]? = some false := by
+  induction x with
+  | nil => rfl
+  | cons b t ih =>
+      rw [delimit_bitEncode_cons]
+      have hlen : ([true, true, true, b, true, false] : List Bool).length = 6 := rfl
+      have e : 6 * (b :: t).length = 6 + 6 * t.length := by simp; omega
+      rw [e, List.getElem?_append_right (by simp [hlen])]
+      simpa [hlen] using ih
+
+def initCellWirePair {M : FinTM2} (n m : ℕ) (r : Fin m → Bool)
+    (k : M.K) (i : ℕ) (t : Option (Tok M)) : ℕ :=
+  if k = M.k₀ then
+    if _h1 : i < 6 * n then
+      if i % 6 = 3 then
+        if t = some (Tok.input true) then bitW (i / 6)
+        else if t = some (Tok.input false) then notBitW (i / 6)
+        else falseW
+      else if i % 6 = 5 then
+        if t = some (Tok.input false) then trueW else falseW
+      else
+        if t = some (Tok.input true) then trueW else falseW
+    else if _h2 : i = 6 * n then
+      if t = some (Tok.input false) then trueW else falseW
+    else if _htail : i < 6 * n + 1 + 3 * m then
+      let j := i - (6 * n + 1)
+      if j % 3 = 0 then
+        if t = some (Tok.input true) then trueW else falseW
+      else if j % 3 = 1 then
+        if t = some (Tok.input (r ⟨j / 3, by omega⟩)) then trueW else falseW
+      else
+        if t = some (Tok.input false) then trueW else falseW
+    else
+      if t = none then trueW else falseW
+  else
+    if t = none then trueW else falseW
+
+lemma initCellWirePair_lt {M : FinTM2} (n m : ℕ) (r : Fin m → Bool)
+    (k : M.K) (i : ℕ) (t : Option (Tok M)) :
+    initCellWirePair n m r k i t < (initGates n).length := by
+  have hlen : (initGates n).length = 2 * n + 2 := initGates_length n
+  unfold initCellWirePair
+  dsimp only
+  split_ifs <;> simp only [trueW, falseW, bitW, notBitW, hlen] <;> omega
+
+def initToksRaw (M : FinTM2) (w : List Bool) (k : M.K) : List (Tok M) :=
+  if k = M.k₀ then w.map Tok.input else []
+
+def initTokRaw (M : FinTM2) (w : List Bool) : TokCfg M where
+  label := some M.main
+  state := M.initialState
+  stk := initToksRaw M w
+
+lemma initToksRaw_getElem? (M : FinTM2) (w : List Bool) (k : M.K) (i : ℕ) :
+    getElem? (initToksRaw M w k) i =
+      if k = M.k₀ then Option.map Tok.input (getElem? w i) else none := by
+  simp only [initToksRaw]
+  by_cases hk : k = M.k₀
+  · simp [hk, List.getElem?_map]
+  · simp [hk]
+
+lemma initToksRaw_length (M : FinTM2) (w : List Bool) (k : M.K) :
+    (initToksRaw M w k).length ≤ w.length := by
+  simp only [initToksRaw]
+  split_ifs <;> simp
+
+lemma iterTokRaw_len {M : FinTM2} (inpA : M.Γ M.k₀ ≃ Bool) (w : List Bool) (t : ℕ) (k : M.K) :
+    (((stepTok inpA)^[t] (initTokRaw M w)).stk k).length ≤
+      (initToksRaw M w k).length + pushAlongMax M * t := by
+  induction t with
+  | zero => simp [initTokRaw]
+  | succ t ih =>
+      have hstep := stepTok_len inpA ((stepTok inpA)^[t] (initTokRaw M w)) k
+      simp only [Function.iterate_succ_apply'] at hstep ⊢
+      have h := le_trans hstep (Nat.add_le_add_right ih _)
+      simpa [Nat.mul_succ, Nat.add_assoc, Nat.add_left_comm] using h
+
+lemma decodes_initRaw {M : FinTM2} (inpA : M.Γ M.k₀ ≃ Bool) (w : List Bool) :
+    Decodes inpA (initTokRaw M w) (initList M (w.map inpA.invFun)) := by
+  refine ⟨rfl, rfl, ?_⟩
+  intro k
+  by_cases hk : k = M.k₀
+  · subst hk
+    simp [initTokRaw, initToksRaw, initList, decodeList_inputs]
+  · simp [initTokRaw, initToksRaw, initList, decodeList, hk]
+
+lemma decodes_iterateRaw {M : FinTM2} (inpA : M.Γ M.k₀ ≃ Bool) (w : List Bool) (t : ℕ) :
+    Decodes inpA ((stepTok inpA)^[t] (initTokRaw M w))
+      ((machineStutter M)^[t] (initList M (w.map inpA.invFun))) := by
+  induction t with
+  | zero => simpa using decodes_initRaw inpA w
+  | succ t ih =>
+      simpa [Function.iterate_succ_apply'] using decodes_step inpA ih
+
+lemma initCellWirePair_oh {M : FinTM2} {n m : ℕ} (inp : Fin n → Bool) (r : Fin m → Bool)
+    (k : M.K) (i : ℕ) :
+    OneHotAt inp (initGates n) (initCellWirePair n m r k i)
+      (getElem? (initToksRaw M (bitEncode (List.ofFn inp, List.ofFn r)) k) i) := by
+  intro t
+  rw [initToksRaw_getElem?]
+  have hpairEnc : bitEncode (List.ofFn inp, List.ofFn r) =
+      delimit (bitEncode (List.ofFn inp)) ++ bitEncode (List.ofFn r) := rfl
+  have hdLen : (delimit (bitEncode (List.ofFn inp))).length = 6 * n + 1 := by
+    rw [delimit_bitEncode_length, List.length_ofFn]
+  have hrLen : (bitEncode (List.ofFn r)).length = 3 * m := by
+    rw [bitEncode_listBool_length, List.length_ofFn]
+  by_cases hk : k = M.k₀
+  · rw [if_pos hk]
+    unfold initCellWirePair
+    rw [if_pos hk]
+    by_cases h1 : i < 6 * n
+    · rw [dif_pos h1]
+      have hq : i / 6 < (List.ofFn inp).length := by rw [List.length_ofFn]; omega
+      have hat := delimit_bitEncode_at (List.ofFn inp) (i / 6) hq
+      have hget : (List.ofFn inp)[i / 6]'hq = inp ⟨i / 6, by omega⟩ := by
+        simp [List.getElem_ofFn]
+      have happ : getElem? (bitEncode (List.ofFn inp, List.ofFn r)) i =
+          (delimit (bitEncode (List.ofFn inp)))[i]? := by
+        rw [hpairEnc, List.getElem?_append_left (by omega)]
+      rw [happ]
+      by_cases hm3 : i % 6 = 3
+      · rw [if_pos hm3]
+        have henc : (delimit (bitEncode (List.ofFn inp)))[i]? = some (inp ⟨i / 6, by omega⟩) := by
+          have hiEq : i = 6 * (i / 6) + 3 := by omega
+          conv_lhs => rw [hiEq]
+          rw [hat.2.2.2.1, hget]
+        rw [henc, Option.map_some]
+        have hbitv := eval_init_bit inp (le_refl n) ⟨i / 6, by omega⟩
+        have hnot := eval_init_not inp (le_refl n) ⟨i / 6, by omega⟩
+        cases hb : inp ⟨i / 6, by omega⟩
+        · by_cases ht : t = some (Tok.input true)
+          · rw [if_pos ht, hbitv, hb, ht]; simp
+          · by_cases hf : t = some (Tok.input false)
+            · rw [if_neg ht, if_pos hf, hnot, hb, hf]; simp
+            · rw [if_neg ht, if_neg hf, eval_init_false]; simp [hf]
+        · by_cases ht : t = some (Tok.input true)
+          · rw [if_pos ht, hbitv, hb, ht]; simp
+          · by_cases hf : t = some (Tok.input false)
+            · rw [if_neg ht, if_pos hf, hnot, hb, hf]; simp
+            · rw [if_neg ht, if_neg hf, eval_init_false]; simp [ht]
+      · rw [if_neg hm3]
+        by_cases hm5 : i % 6 = 5
+        · rw [if_pos hm5]
+          have hiEq : i = 6 * (i / 6) + 5 := by omega
+          rw [hiEq, hat.2.2.2.2.2, Option.map_some]
+          exact flag_eval inp (some (Tok.input false)) t
+        · rw [if_neg hm5]
+          have henc : (delimit (bitEncode (List.ofFn inp)))[i]? = some true := by
+            have hrem : i % 6 = 0 ∨ i % 6 = 1 ∨ i % 6 = 2 ∨ i % 6 = 4 := by omega
+            rcases hrem with r0 | r1 | r2 | r4
+            · rw [show i = 6 * (i / 6) by omega]; exact hat.1
+            · rw [show i = 6 * (i / 6) + 1 by omega]; exact hat.2.1
+            · rw [show i = 6 * (i / 6) + 2 by omega]; exact hat.2.2.1
+            · rw [show i = 6 * (i / 6) + 4 by omega]; exact hat.2.2.2.2.1
+          rw [henc, Option.map_some]
+          exact flag_eval inp (some (Tok.input true)) t
+    · rw [dif_neg h1]
+      by_cases h2 : i = 6 * n
+      · rw [dif_pos h2]
+        have henc : getElem? (bitEncode (List.ofFn inp, List.ofFn r)) i = some false := by
+          rw [hpairEnc, List.getElem?_append_left (by omega), h2]
+          simpa [List.length_ofFn] using delimit_bitEncode_end (List.ofFn inp)
+        rw [henc, Option.map_some]
+        exact flag_eval inp (some (Tok.input false)) t
+      · rw [dif_neg h2]
+        by_cases h3 : i < 6 * n + 1 + 3 * m
+        · rw [dif_pos h3]
+          dsimp only
+          set j := i - (6 * n + 1)
+          have hj_lt : j < 3 * m := by omega
+          have hq : j / 3 < (List.ofFn r).length := by rw [List.length_ofFn]; omega
+          have hat := bitEncode_at (List.ofFn r) (j / 3) hq
+          have hget : (List.ofFn r)[j / 3]'hq = r ⟨j / 3, by omega⟩ := by
+            simp [List.getElem_ofFn]
+          have happ : getElem? (bitEncode (List.ofFn inp, List.ofFn r)) i =
+              (bitEncode (List.ofFn r))[j]? := by
+            rw [hpairEnc, List.getElem?_append_right (by omega), hdLen]
+          rw [happ]
+          by_cases hm0 : j % 3 = 0
+          · rw [if_pos hm0]
+            rw [show j = 3 * (j / 3) by omega, hat.1, Option.map_some]
+            exact flag_eval inp (some (Tok.input true)) t
+          · rw [if_neg hm0]
+            by_cases hm1 : j % 3 = 1
+            · rw [if_pos hm1]
+              have henc : (bitEncode (List.ofFn r))[j]? = some (r ⟨j / 3, by omega⟩) := by
+                have hjEq : j = 3 * (j / 3) + 1 := by omega
+                conv_lhs => rw [hjEq]
+                rw [hat.2.1, hget]
+              rw [henc, Option.map_some]
+              exact flag_eval inp (some (Tok.input (r ⟨j / 3, by omega⟩))) t
+            · rw [if_neg hm1]
+              have henc : (bitEncode (List.ofFn r))[j]? = some false := by
+                rw [show j = 3 * (j / 3) + 2 by omega]; exact hat.2.2
+              rw [henc, Option.map_some]
+              exact flag_eval inp (some (Tok.input false)) t
+        · rw [dif_neg h3]
+          have hnone : getElem? (bitEncode (List.ofFn inp, List.ofFn r)) i = none := by
+            rw [List.getElem?_eq_none_iff, hpairEnc, List.length_append, hdLen, hrLen]
+            omega
+          rw [hnone, Option.map_none]
+          exact flag_eval inp none t
+  · rw [if_neg hk]
+    unfold initCellWirePair
+    rw [if_neg hk]
+    exact flag_eval inp none t
+
+def initWiresPair (M : FinTM2) (n m : ℕ) (r : Fin m → Bool) (cap : ℕ) : ConfigWires M cap :=
+  initHeadWires M cap fun k i t => initCellWirePair n m r k i.val t
+
+theorem initPair_represents {M : FinTM2} {n m cap : ℕ} (inp : Fin n → Bool) (r : Fin m → Bool) :
+    ConfigWires.Represents inp (initGates n) (initWiresPair M n m r cap)
+      (some M.main) M.initialState (initToksRaw M (bitEncode (List.ofFn inp, List.ofFn r))) where
+  valid_label x := by
+    simp only [initWiresPair, initHeadWires, initLabelWire]
+    by_cases hx : x = some M.main
+    · simp [hx, trueW, initGates_length]
+    · simp [hx, falseW, initGates_length]
+  valid_state s := by
+    simp only [initWiresPair, initHeadWires, initStateWire]
+    by_cases hs : s = M.initialState
+    · simp [hs, trueW, initGates_length]
+    · simp [hs, falseW, initGates_length]
+  valid_cell k i t := by
+    simp only [initWiresPair, initHeadWires]
+    exact initCellWirePair_lt n m r k i.val t
+  label_oh := by
+    simpa [initWiresPair, initHeadWires] using initLabel_oh (M := M) inp
+  state_oh := by
+    simpa [initWiresPair, initHeadWires] using initState_oh (M := M) inp
+  cell_oh k i := by
+    simpa [initWiresPair, initHeadWires] using initCellWirePair_oh (M := M) inp r k i.val
+
+def rolloutPair {M : FinTM2} (inpA : M.Γ M.k₀ ≃ Bool) (n m : ℕ) (r : Fin m → Bool) (cap : ℕ) :
+    ℕ → List Gate × ConfigWires M cap
+  | 0 => (initGates n, initWiresPair M n m r cap)
+  | t + 1 =>
+      let prev := rolloutPair inpA n m r cap t
+      stepCircuit inpA cap prev.1 prev.2
+
+lemma rolloutPair_length_le {M : FinTM2} (inpA : M.Γ M.k₀ ≃ Bool) (n m : ℕ)
+    (r : Fin m → Bool) (cap t : ℕ) :
+    (rolloutPair inpA n m r cap t).1.length ≤ (initGates n).length + t * stepGateBound M cap := by
+  induction t with
+  | zero => simp [rolloutPair]
+  | succ t ih =>
+      simp only [rolloutPair]
+      have hstep :=
+        stepCircuit_length_le inpA cap (rolloutPair inpA n m r cap t).1
+          (rolloutPair inpA n m r cap t).2
+      refine le_trans hstep (le_trans (Nat.add_le_add_right ih _) ?_)
+      rw [Nat.succ_mul, Nat.add_assoc]
+
+lemma rolloutPair_represents {M : FinTM2} (inpA : M.Γ M.k₀ ≃ Bool) {n m cap T : ℕ}
+    (hcap : 6 * n + 1 + 3 * m + pushAlongMax M * T ≤ cap)
+    (inp : Fin n → Bool) (r : Fin m → Bool) (t : ℕ) (ht : t ≤ T) :
+    let w := bitEncode (List.ofFn inp, List.ofFn r)
+    let c := (stepTok inpA)^[t] (initTokRaw M w)
+    BoolRails inp (rolloutPair inpA n m r cap t).1 ∧
+      ConfigWires.Represents inp (rolloutPair inpA n m r cap t).1 (rolloutPair inpA n m r cap t).2
+        c.label c.state c.stk := by
+  induction t with
+  | zero =>
+      simpa [rolloutPair, initTokRaw] using
+        And.intro (rails_init inp) (initPair_represents (M := M) inp r)
+  | succ t ih =>
+      have ht' : t ≤ T := Nat.le_of_succ_le ht
+      have ih' := ih ht'
+      set w := bitEncode (List.ofFn inp, List.ofFn r)
+      have hwLen : w.length = 6 * n + 1 + 3 * m := by
+        change (delimit (bitEncode (List.ofFn inp)) ++ bitEncode (List.ofFn r)).length = _
+        rw [List.length_append, delimit_bitEncode_length, bitEncode_listBool_length,
+          List.length_ofFn, List.length_ofFn]
+      have hlen : ∀ k,
+          (((stepTok inpA)^[t] (initTokRaw M w)).stk k).length + pushAlongMax M ≤ cap := by
+        intro k
+        have hgrow := iterTokRaw_len inpA w t k
+        have hinit : (initToksRaw M w k).length ≤ 6 * n + 1 + 3 * m := by
+          rw [← hwLen]; exact initToksRaw_length M w k
+        have hT : 6 * n + 1 + 3 * m + pushAlongMax M * (t + 1) ≤
+            6 * n + 1 + 3 * m + pushAlongMax M * T :=
+          Nat.add_le_add_left (Nat.mul_le_mul_left _ ht) _
+        have hmul : pushAlongMax M * t + pushAlongMax M = pushAlongMax M * (t + 1) := by
+          rw [Nat.mul_succ]
+        omega
+      have hstep := step_represents inp inpA (rolloutPair inpA n m r cap t).1
+        (rolloutPair inpA n m r cap t).2
+        ((stepTok inpA)^[t] (initTokRaw M w)).label
+        ((stepTok inpA)^[t] (initTokRaw M w)).state
+        ((stepTok inpA)^[t] (initTokRaw M w)).stk ih'.1 ih'.2 hlen
+      simpa [rolloutPair, Function.iterate_succ_apply', stepTok] using hstep
+
+/-- Compile a polynomial-time two-argument decider `R(x, r)` with fixed advice
+`r : Fin (p.eval n) → Bool` into a polynomial-size `CircuitGate` family whose size bound is
+independent of `r`. -/
+public theorem p_pair_fixed_advice {R : (List Bool × List Bool) → Bool}
+    (hR : IsPolyTime R) (p : Polynomial ℕ) :
+    ∃ q : Polynomial ℕ, ∀ (n : ℕ) (r : Fin (p.eval n) → Bool),
+      ∃ gs : List CircuitGate, ∃ out : ℕ,
+        out < gs.length ∧
+        gs.length ≤ q.eval n ∧
+        ∀ inp : Fin n → Bool,
+          circuitEvalAt inp gs out = R (List.ofFn inp, List.ofFn r) := by
+  unfold IsPolyTime IsPolyTimeWithEncoding at hR
+  obtain ⟨H⟩ := hR
+  let inpLenPoly : Polynomial ℕ :=
+    Polynomial.C 6 * Polynomial.X + Polynomial.C 1 + Polynomial.C 3 * p
+  let tPoly : Polynomial ℕ := H.time.comp inpLenPoly
+  let capPoly : Polynomial ℕ :=
+    inpLenPoly + Polynomial.C (pushAlongMax H.tm) * tPoly + Polynomial.C 1
+  let coeff : ℕ := stepCoeff H.tm
+  let extra : ℕ := Fintype.card (Option (Tok H.tm)) + 1
+  let q : Polynomial ℕ :=
+    Polynomial.C coeff * tPoly * (capPoly + 1) + Polynomial.C 2 * Polynomial.X +
+      Polynomial.C 2 + Polynomial.C extra
+  refine ⟨q, fun n r => ?_⟩
+  let m : ℕ := p.eval n
+  let L0 : ℕ := 6 * n + 1 + 3 * m
+  let T : ℕ := H.time.eval L0
+  let cap : ℕ := L0 + pushAlongMax H.tm * T + 1
+  let ran := rolloutPair H.inputAlphabet n m r cap T
+  have h0 : 0 < cap := Nat.succ_pos _
+  let i0 : Fin cap := ⟨0, h0⟩
+  let cell : Option (Tok H.tm) → ℕ := ran.2.cell H.tm.k₁ i0
+  let look := lookupOne ran.1 cell (outBit H.inputAlphabet H.outputAlphabet)
+  refine ⟨look.1.map Gate.toCircuit, look.2, ?_, ?_, ?_⟩
+  · simpa [List.length_map] using
+      lookupOne_wire_lt ran.1 cell (outBit H.inputAlphabet H.outputAlphabet)
+  · rw [List.length_map]
+    have hL0 : inpLenPoly.eval n = L0 := by
+      simp [inpLenPoly, L0, m]
+    have hT : tPoly.eval n = T := by
+      simp [tPoly, T, Polynomial.eval_comp, hL0]
+    have hcap : capPoly.eval n = cap := by
+      simp [capPoly, cap, hL0, hT]
+    have hroll : ran.1.length ≤ coeff * T * (cap + 1) + (2 * n + 2) := by
+      have hr := rolloutPair_length_le H.inputAlphabet n m r cap T
+      have hstep : stepGateBound H.tm cap ≤ coeff * (cap + 1) := stepGateBound_le H.tm cap
+      have hmul : T * stepGateBound H.tm cap ≤ coeff * T * (cap + 1) := by
+        have := Nat.mul_le_mul_left T hstep
+        simpa [Nat.mul_assoc, Nat.mul_left_comm] using this
+      have hinit : (initGates n).length = 2 * n + 2 := initGates_length n
+      calc ran.1.length
+          ≤ (initGates n).length + T * stepGateBound H.tm cap := hr
+        _ ≤ coeff * T * (cap + 1) + (2 * n + 2) := by rw [hinit]; omega
+    have hlook := lookupOne_length_le ran.1 cell (outBit H.inputAlphabet H.outputAlphabet)
+    have hqEval : q.eval n = coeff * T * (cap + 1) + 2 * n + 2 + extra := by
+      simp [q, hT, hcap, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_X]
+    rw [hqEval]
+    change look.1.length ≤ _
+    dsimp only [look, extra] at hlook ⊢
+    omega
+  · intro inp
+    rw [evalAt_toCircuit]
+    let x := List.ofFn inp
+    let rv := List.ofFn r
+    let w := bitEncode (x, rv)
+    let inpA := H.inputAlphabet
+    let outA := H.outputAlphabet
+    have hwLen : w.length = L0 := by
+      change (delimit (bitEncode x) ++ bitEncode rv).length = 6 * n + 1 + 3 * m
+      rw [List.length_append, delimit_bitEncode_length, bitEncode_listBool_length]
+      simp [x, rv, m]
+    let ev := H.outputsFun (x, rv)
+    have hsteps : ev.steps ≤ T := by
+      change ev.steps ≤ H.time.eval L0
+      rw [← hwLen]
+      exact ev.steps_le_m
+    let real0 := initList H.tm (w.map inpA.invFun)
+    let haltCfg := haltList H.tm ((bitEncode (R (x, rv))).map outA.invFun)
+    have hbind : (flip Option.bind H.tm.step)^[ev.steps] real0 = some haltCfg :=
+      ev.evals_in_steps
+    have hst := bind_stutter ev.steps real0 haltCfg hbind
+    have hnone : haltCfg.l = none := by simp [haltCfg, haltList]
+    have hpad := stutter_pad hst (k := T - ev.steps) hnone
+    have hsum : ev.steps + (T - ev.steps) = T := Nat.add_sub_of_le hsteps
+    have hfinal : (machineStutter H.tm)^[T] real0 = haltCfg := by simp [hsum] at hpad; exact hpad
+    have hdec := decodes_iterateRaw inpA w T
+    have hdec' : Decodes inpA ((stepTok inpA)^[T] (initTokRaw H.tm w)) haltCfg := by
+      rw [← hfinal]
+      exact hdec
+    have hcapLe : 6 * n + 1 + 3 * m + pushAlongMax H.tm * T ≤ cap := by
+      simp only [cap, L0]
+      exact Nat.le_succ _
+    obtain ⟨-, hrep⟩ := rolloutPair_represents inpA hcapLe inp r T le_rfl
+    have hlook := lookupOne_eval inp ran.1 cell (outBit inpA outA)
+      (getElem? (((stepTok inpA)^[T] (initTokRaw H.tm w)).stk H.tm.k₁) 0)
+      (hrep.cell_oh H.tm.k₁ i0) (fun t => hrep.valid_cell H.tm.k₁ i0 t)
+    have heq : evalAt inp look.1 look.2 =
+        outBit inpA outA
+          (getElem? (((stepTok inpA)^[T] (initTokRaw H.tm w)).stk H.tm.k₁) 0) := by
+      simpa [look, cell] using hlook
+    rw [heq]
+    have hstack := hdec'.2.2 H.tm.k₁
+    have hk1 : haltCfg.stk H.tm.k₁ = [outA.invFun (R (x, rv))] := by
+      simp [haltCfg, haltList, show bitEncode (R (x, rv)) = [R (x, rv)] by rfl]
+    have hhead : (haltCfg.stk H.tm.k₁)[0]? = some (outA.invFun (R (x, rv))) := by
+      simp [hk1]
+    rcases decode_at_zero inpA hstack hhead with ⟨tok, htok, hdecT⟩
+    rw [htok, outBit_of_decode inpA outA hdecT]
+    exact outA.apply_symm_apply (R (x, rv))
+
 end Pin
