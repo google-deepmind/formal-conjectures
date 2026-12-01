@@ -166,8 +166,9 @@ $xy(c_1 x^2 + c_2 y^2 + c_3 z^2)$ is a square.
 Disproved for $(c_1, c_2, c_3) = (42, 98, 14)$ at $n = 56271$. In v12 (Dec 2016) of
 [arXiv:1604.06723](https://arxiv.org/abs/1604.06723) (Conjecture 4.13(iv), which also
 includes $(7, 9, 5)$), Zhi-Wei Sun removed $(42, 98, 14)$ while keeping the remaining six
-[OEIS A261876](https://oeis.org/A261876) triples open; see
-`conjecture_3.variants.remaining_triples`.
+[OEIS A261876](https://oeis.org/A261876) triples open. Subsequently, $(18, 38, 18)$ was
+also disproved at $n = 822335$ (`conjecture_3.variants.triple_18_38_18`), leaving five
+open triples in `conjecture_3.variants.remaining_triples`.
 -/
 @[category research solved, AMS 11]
 theorem conjecture_3 :
@@ -291,15 +292,30 @@ theorem conjecture_3 :
   · rw [ha, hok] at htrue; exact Bool.false_ne_true htrue
 
 /--
-Open variant of `conjecture_3` restricted to the six remaining triples
-$\{(1,8,20), (3,5,15), (6,14,4), (7,29,5), (18,38,18), (39,81,51)\}$ from part (ii) of
-[OEIS A261876](https://oeis.org/A261876) after removing $(42, 98, 14)$. This is a
-restriction of Zhi-Wei Sun's Conjecture 4.13(iv) in
-[arXiv:1604.06723](https://arxiv.org/abs/1604.06723), whose list also includes $(7, 9, 5)$.
+Disproof of the $(18, 38, 18)$ case of part (ii) of [OEIS A261876](https://oeis.org/A261876)
+at $n = 822335$: none of the $496{,}920$ ordered representations
+$822335 = x^2 + y^2 + z^2 + w^2$ with $x, y, z, w \in \mathbb{N}$ makes
+$xy(18x^2 + 38y^2 + 18z^2)$ a square (reported by `@DomTheDeveloper` and independently
+verified).
+-/
+@[category research solved, AMS 11]
+theorem conjecture_3.variants.triple_18_38_18 :
+    ¬ ∀ n : ℕ, ∃ x y z w : ℕ, n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧
+      IsSquare (x * y * (18 * x ^ 2 + 38 * y ^ 2 + 18 * z ^ 2)) := by
+  sorry
+
+/--
+Open variant of `conjecture_3` restricted to the five remaining triples
+$\{(1,8,20), (3,5,15), (6,14,4), (7,29,5), (39,81,51)\}$ from part (ii) of
+[OEIS A261876](https://oeis.org/A261876) after removing $(42, 98, 14)$ (disproved at
+$n = 56271$) and $(18, 38, 18)$ (disproved at $n = 822335$; see
+`conjecture_3.variants.triple_18_38_18`). This is a restriction of Zhi-Wei Sun's
+Conjecture 4.13(iv) in [arXiv:1604.06723](https://arxiv.org/abs/1604.06723), whose list
+also includes $(7, 9, 5)$.
 -/
 @[category research open, AMS 11]
 theorem conjecture_3.variants.remaining_triples (t : ℕ × ℕ × ℕ) (ht : t ∈ triples)
-    (hne : t ≠ (42, 98, 14)) (n : ℕ) :
+    (hne₁ : t ≠ (42, 98, 14)) (hne₂ : t ≠ (18, 38, 18)) (n : ℕ) :
     ∃ x y z w : ℕ, n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧
       IsSquare (x * y * (t.1 * x ^ 2 + t.2.1 * y ^ 2 + t.2.2 * z ^ 2)) := by
   sorry
