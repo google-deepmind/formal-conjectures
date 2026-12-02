@@ -137,9 +137,7 @@ At least there is a counterexample for any prime and zero characteristic:
 [Pa21] Passman, D. (2021). On the counterexamples to the unit conjecture for group rings.
 [Ga24] Gardam, G. (2024). Non-trivial units of complex group rings.
 -/
-@[category research solved, AMS 16 20,
-  formal_proof using lean4 at
-    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000045"]
+@[category research solved, AMS 16 20]
 theorem counter_unit_conjecture :
     ∃ (G : Type) (_ : Group G) (_ : Monoid.IsTorsionFree G),
     ∀ (p : ℕ) (_ : p = 0 ∨ p.Prime),
@@ -151,9 +149,7 @@ theorem counter_unit_conjecture :
 /--
 There is a counterexample to **Unit Conjecture** in any characteristic.
 -/
-@[category research solved, AMS 16 20,
-  formal_proof using lean4 at
-    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000045"]
+@[category research solved, AMS 16 20]
 theorem counter_unit_conjecture_weak (p : ℕ) (hp : p = 0 ∨ p.Prime) :
     ∃ (G : Type) (_ : Group G) (_ : Monoid.IsTorsionFree G)
       (K : Type) (_ : Field K) (_ :  CharP K p) (u : (MonoidAlgebra K G)ˣ), ¬IsTrivialUnit u.val :=
