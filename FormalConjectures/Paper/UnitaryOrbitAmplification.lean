@@ -174,9 +174,9 @@ theorem unitary_orbit_amplification.variants.selfAdjoint {n k : ℕ} (hn : 0 < n
     orbitDist (amplify k A) (amplify k B) = orbitDist A B := by
   sorry
 
-/-- Finite repetition preserves the orbit distance when the spectra of two normal matrices lie
-on circles with a common center.
-[Circle statement](https://github.com/frido22/formal-conjectures/blob/4e41c9f7fde66a34126922d1e5828a6c62ccfbd5/AmplificationProof.lean#L41-L47). -/
+/-- Finite repetition preserves the orbit distance when the spectra lie on concentric circles.
+This follows from the spectral matching inequality of Bhatia and Holbrook,
+[Theorem 3.2](https://doi.org/10.1090/S0002-9939-1985-0787876-5). -/
 @[category research solved, AMS 15 47]
 theorem unitary_orbit_amplification.variants.concentric_circles {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
     (A B : Mat (Fin n)) (hA : IsStarNormal A) (hB : IsStarNormal B)
@@ -185,9 +185,9 @@ theorem unitary_orbit_amplification.variants.concentric_circles {n k : ℕ} (hn 
     orbitDist (amplify k A) (amplify k B) = orbitDist A B := by
   sorry
 
-/-- Finite repetition preserves the orbit distance when the spectra of two normal matrices lie
-on perpendicular lines through $c$.
-[Perpendicular-line statement](https://github.com/frido22/formal-conjectures/blob/4e41c9f7fde66a34126922d1e5828a6c62ccfbd5/AmplificationProof.lean#L59-L65). -/
+/-- Finite repetition preserves the orbit distance when the spectra lie on perpendicular lines.
+Translating their intersection to zero and rotating gives the Hermitian and skew-Hermitian
+case of Sunder, [Theorem 2](https://doi.org/10.1090/S0002-9939-1982-0643734-5). -/
 @[category research solved, AMS 15 47]
 theorem unitary_orbit_amplification.variants.perpendicular_lines {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
     (A B : Mat (Fin n)) (hA : IsStarNormal A) (hB : IsStarNormal B)
