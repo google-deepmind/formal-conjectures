@@ -64,6 +64,13 @@ theorem erdos_739 :
         ∃ H : G.Subgraph, H.coe.chromaticCardinal = n := by
   sorry
 
+/-- A colouring by `C` bounds the chromatic cardinal by `#C`. -/
+@[category API, AMS 5]
+private lemma chromaticCardinal_le_of_coloring {V C : Type u} {G : SimpleGraph V}
+    (f : G.Coloring C) :
+    G.chromaticCardinal ≤ #C :=
+  csInf_le' ⟨C, rfl, ⟨f⟩⟩
+
 /--
 Every graph with chromatic number $\mathfrak{m}>\aleph_0$ has a subgraph with chromatic number
 $\aleph_0$. This is the case $\mathfrak{n}=\aleph_0$ of the question and follows from the
@@ -75,7 +82,39 @@ $\mathfrak{n}=\aleph_0$.
 theorem erdos_739.variants.aleph_zero :
     ∀ (V : Type u) (G : SimpleGraph V), ℵ₀ < G.chromaticCardinal →
       ∃ H : G.Subgraph, H.coe.chromaticCardinal = ℵ₀ := by
-  sorry
+  intro V G hG
+  -- for every `m`, a finite subgraph that is not `m`-colourable
+  have hfin : ∀ m : ℕ, ∃ G' : G.Subgraph,
+      G'.verts.Finite ∧ IsEmpty (G'.coe.Coloring (Fin m)) := by
+    intro m
+    by_contra! h
+    obtain ⟨f⟩ := nonempty_hom_of_forall_finite_subgraph_hom (F := completeGraph (Fin m))
+      fun G' hG' => (h G' hG').some
+    have hle := chromaticCardinal_le_of_coloring
+      ((Embedding.completeGraph Equiv.ulift.symm.toEmbedding).toHom.comp f)
+    exact absurd (hle.trans_lt (by simp)) (not_lt.2 hG.le)
+  choose Gm hGm_fin hGm using hfin
+  let H : G.Subgraph := ⨆ m, Gm m
+  have hcount : H.verts.Countable := by
+    rw [Subgraph.verts_iSup]
+    exact Set.countable_iUnion fun m => (hGm_fin m).countable
+  have : Countable H.verts := hcount.to_subtype
+  obtain ⟨g, hg⟩ := exists_injective_nat H.verts
+  let c : H.coe.Coloring (ULift ℕ) :=
+    Coloring.mk (fun v => ULift.up (g v)) fun hadj e => hadj.ne (hg (congrArg ULift.down e))
+  refine ⟨H, le_antisymm ?_ ?_⟩
+  · -- `χ(H) ≤ ℵ₀`: an injective colouring by `ℕ`
+    simpa using chromaticCardinal_le_of_coloring c
+  · -- `χ(H) ≥ ℵ₀`: a finite colouring of `H` would colour some `G m` with `m` colours
+    refine le_csInf ⟨_, _, rfl, ⟨c⟩⟩ ?_
+    rintro κ ⟨C, rfl, ⟨c⟩⟩
+    by_contra! hlt
+    have : Finite C := Cardinal.lt_aleph0_iff_finite.1 hlt
+    let e := Finite.equivFin C
+    let m := Nat.card C
+    have hle : Gm m ≤ H := le_iSup Gm m
+    exact (hGm m).false
+      ((Embedding.completeGraph e.toEmbedding).toHom.comp (c.comp (Subgraph.inclusion hle)))
 
 /--
 Galvin [Ga73] proved that the stronger version of `erdos_739`, in which the subgraph is induced,
