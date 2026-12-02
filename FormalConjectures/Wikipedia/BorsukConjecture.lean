@@ -44,6 +44,7 @@ Erdős Problem 505 (`FormalConjectures.ErdosProblems.«505»`) points to this fi
 
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Borsuk%27s_conjecture)
+- [Tao's optimization constant 28a](https://teorth.github.io/optimizationproblems/constants/28a.html)
 - [Bo33] Borsuk, K. (1933). *Drei Sätze über die n-dimensionale euklidische Sphäre*.
   Fundamenta Mathematicae 20, 177–190. https://doi.org/10.4064/fm-20-1-177-190
 - [Pe47] Perkal, J. (1947). *Sur la subdivision des ensembles en parties de diamètre inférieur*.
@@ -125,6 +126,27 @@ least two points can be partitioned into $n + 1$ sets of strictly smaller diamet
 -/
 def BorsukConjecture (n : ℕ) : Prop :=
   ∀ s : Set (ℝ^n), IsBounded s → s.Nontrivial → HasBorsukCover (n + 1) s
+
+/-- **Tao's optimization constant 28a / first failing dimension of Borsuk's conjecture**: the
+smallest dimension in which Borsuk's conjecture fails.
+
+The conjecture holds in dimensions `0` through `3`, so `C28 ≥ 4`; it fails in dimension `9`
+[OAI26], and failure propagates to all higher dimensions, so `C28 ≤ 9`. The cases `4` to `8`
+remain open, and the smallest dimension with a refereed counterexample is `63` [Gr26]. -/
+@[optimization_constant "28a"]
+noncomputable def borsukDimensionConstant : ℕ :=
+  sInf {n : ℕ | ¬ BorsukConjecture n}
+
+/-- A lower bound: Borsuk's conjecture holds in dimensions `0` through `3` [Bo33, Pe47, Eg55]. -/
+@[category research solved, AMS 52]
+theorem borsukDimensionConstant_lower_bound : 4 ≤ borsukDimensionConstant := by
+  sorry
+
+/-- An upper bound: Borsuk's conjecture fails in dimension `9` [OAI26], and the counterexample
+embeds in every higher dimension. -/
+@[category research solved, AMS 52]
+theorem borsukDimensionConstant_upper_bound : borsukDimensionConstant ≤ 9 := by
+  sorry
 
 set_option linter.style.formal_proof_palomar false in
 /--
