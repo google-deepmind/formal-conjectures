@@ -23,6 +23,8 @@ public import FormalConjecturesUtil
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Moser%27s_worm_problem)
 - [Tao's optimization constant 13a](https://teorth.github.io/optimizationproblems/constants/13a.html)
+- [K2026] Keller, E., *Improved bounds for universal convex covers of unit arcs*,
+  arXiv:2609.21968v1, 2026.
 -/
 
 @[expose] public section
@@ -121,29 +123,34 @@ theorem convex_mosers_worm_problem_bound_attained :
   sorry
 
 /--
-There is a convex set of area 0.270911861 that covers all worms.
+There is a convex set of area at most `0.24633224` that covers all worms.
+
+Keller [K2026] proves the bound `0.2463322372…`; the statement rounds it up to eight decimal
+places so that it does not strengthen the bound. The paper's covers allow reflections, but the
+reflection of a unit arc is a unit arc, so they also cover every unit arc by a rotation and a
+translation.
 
 *Reference:*
-Wang, Wei (2006), "An improved upper bound for the worm problem",
-Acta Mathematica Sinica, 49 (4): 835–846, MR 2264090.
+Keller, Ethan. "Improved bounds for universal convex covers of unit arcs."
+arXiv:2609.21968v1, 18 September 2026.
 -/
 @[category research solved, AMS 52]
 theorem convex_mosers_worm_problem_upper_bound :
-    ∃ X ∈ WormCovers, Convex ℝ X ∧ volume X = 0.270911861 := by
+    ∃ X ∈ WormCovers, Convex ℝ X ∧ volume X ≤ 0.24633224 := by
   sorry
 
 /--
-0.232239 is a lower bound on the area of a convex set that covers all worms.
+`0.239` is a lower bound on the area of a convex set that covers all worms, due to Keller
+[K2026]. This improves the earlier `0.232239` of Khandhawit–Pagonakis–Sriswasdi. The bound is
+computer-assisted; the formalization is reported by the author.
 
 *Reference:*
-Khandhawit, Tirasan; Pagonakis, Dimitrios; Sriswasdi, Sira (2013),
-"Lower Bound for Convex Hull Area and Universal Cover Problems",
-International Journal of Computational Geometry & Applications,
-23 (3): 197–212, arXiv:1101.5638, doi:10.1142/S0218195913500076, MR 3158583, S2CID 207132316.
+Keller, Ethan. "Improved bounds for universal convex covers of unit arcs."
+arXiv:2609.21968v1, 18 September 2026.
 -/
 @[category research solved, AMS 52]
 theorem convex_mosers_worm_problem_lower_bound :
-    0.232239 ≤ convexWormCoverConstant := by
+    0.239 ≤ convexWormCoverConstant := by
   sorry
 
 end MoserWorm
