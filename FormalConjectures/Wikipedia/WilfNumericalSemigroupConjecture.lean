@@ -100,7 +100,9 @@ theorem wilf_numerical_semigroup_conjecture {S : AddSubmonoid ℕ} (hS : IsNumer
 
 /-- **Fröberg–Gottlieb–Häggkvist Theorem** [FGH87, Theorem 20]: Every numerical semigroup
 $S \le \mathbb{N}$ with embedding dimension $e(S) \le 3$ satisfies $c(S) \le e(S) \cdot n(S)$. -/
-@[category research solved, AMS 11 20]
+@[category research solved, AMS 11 20,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000048"]
 theorem wilf_conjecture_embedding_dim_le_three {S : AddSubmonoid ℕ} (hS : IsNumericalSemigroup S)
     (he : embeddingDim S ≤ 3) :
     conductor S ≤ embeddingDim S * sporadicCount S := by
