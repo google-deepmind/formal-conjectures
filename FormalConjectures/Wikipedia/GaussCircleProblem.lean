@@ -20,7 +20,11 @@ public import FormalConjecturesUtil
 /-!
 # Gauss circle problem
 
-*Reference:* [Wikipedia](https://en.wikipedia.org/wiki/Gauss_circle_problem)
+*References:*
+- [Wikipedia](https://en.wikipedia.org/wiki/Gauss_circle_problem)
+- [Tao's optimization constant 64a](https://teorth.github.io/optimizationproblems/constants/64a.html)
+- [Hux2003] Huxley, M. N., *Exponential sums and lattice points III*, Proc. London Math. Soc.
+  (3) 87 (2003), 591–609.
 -/
 
 @[expose] public section
@@ -54,6 +58,40 @@ Let $E(r)$ be the error term between the number of integral points inside the ci
 area of the circle; that is $N(r) = \pi r^2 + E(r)$.
 -/
 noncomputable abbrev E (r : ℝ) : ℝ := N r - π * r ^ 2
+
+/-- **Tao's Optimization Constant 64a / The Gauss circle problem exponent**: the smallest
+exponent $\theta$ such that $N(r) = \pi r^2 + O(r^{\theta+\varepsilon})$ for every
+$\varepsilon > 0$. -/
+@[optimization_constant "64a"]
+noncomputable def gaussCircleExponent : ℝ :=
+  sInf {θ : ℝ | ∀ ε > 0, E =O[atTop] (fun r : ℝ => r ^ (θ + ε))}
+
+/-- Hardy's lower bound: the exponent is at least `1 / 2`. -/
+@[category research solved, AMS 11]
+theorem gaussCircleExponent_lower_bound : (1 / 2 : ℝ) ≤ gaussCircleExponent := by
+  sorry
+
+/-- Huxley's upper bound `131 / 208`. A 2023 preprint of Li and Yang claims
+`0.6289663519…`, but it is not peer reviewed. -/
+@[category research solved, AMS 11]
+theorem gaussCircleExponent_upper_bound : gaussCircleExponent ≤ 131 / 208 := by
+  sorry
+
+def gaussCircleExponent_eq.answer : ℝ := sorry
+
+/-- What is the exact Gauss circle exponent? Hardy conjectured `1 / 2`. -/
+@[category research open, question value, AMS 11]
+theorem gaussCircleExponent_eq :
+    gaussCircleExponent = gaussCircleExponent_eq.answer := by
+  sorry
+
+def mem_Ico_gaussCircleExponent.answer : ℝ := sorry
+
+/-- How can the best known upper bound `131 / 208` be improved? -/
+@[category research open, question value, AMS 11]
+theorem mem_Ico_gaussCircleExponent :
+    mem_Ico_gaussCircleExponent.answer ∈ Set.Ico gaussCircleExponent (131 / 208) := by
+  sorry
 
 /--
 Gauss proved that
