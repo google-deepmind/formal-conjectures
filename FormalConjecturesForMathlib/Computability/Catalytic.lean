@@ -18,17 +18,29 @@ module
 public import FormalConjecturesForMathlib.Computability.Circuit
 
 /-!
-# Clean 3-Register Catalytic Simulation of Boolean Formulas
+# Clean Affine 3-Register Catalytic Simulation of Boolean Formulas
 
 This file formalizes the core algebraic engine of catalytic computing (Ben-Or–Cleve 1992;
-Buhrman–Cleve–Koucký–Loff–Speelman, STOC 2014) over $\mathbb{F}_2$: every fan-in-2 Boolean
-formula `φ` of depth `d` compiles to a reversible straight-line register program `P` of length
-at most `6 * 4 ^ d` acting on **3 dirty catalytic registers** `r : Fin 3 → Bool`. Every
-elementary instruction is an involution (`CatalyticInstr.exec_involutive`), and for *every*
-initial dirty state `r : Fin 3 → Bool`, `P` XORs `φ.eval inp` into register `0` while restoring
-registers `1` and `2` identically (`exists_clean_catalytic_program`).
+Buhrman–Cleve–Koucký–Loff–Speelman, STOC 2014) over $\mathbb{F}_2$ in two layers:
 
-We also include:
+1. **Linear $\mathrm{SL}_3(\mathbb{F}_2)$ compiler (`compileCatalyticMul`, Ben-Or–Cleve Theorem 1):**
+   Using only the two linear register-XOR shear instructions (`xorReg` and `xorInputReg`, which
+   lie in $\mathrm{SL}_3(\mathbb{F}_2)$ and therefore fix the all-zero state), every fan-in-2
+   Boolean formula `φ` of depth `d` compiles to a reversible program cleanly XORing
+   `(φ.eval inp) && r b` into register `a` while restoring the other two registers via the
+   $\mathrm{SL}_3(\mathbb{F}_2)$ commutator (`execCatalytic_commutator`).
+2. **Affine clean simulation (`exists_clean_catalytic_program`, Buhrman et al. §3):**
+   Applying the linear compiler twice and toggling the source register (`toggle 1`, an affine
+   instruction that adds a constant `1`) between the two applications cancels the source
+   register's initial value. This yields a reversible straight-line program `P` of length at
+   most `6 * 4 ^ d` on **3 dirty catalytic registers** `r : Fin 3 → Bool` that, for *every*
+   initial dirty state `r`, XORs `φ.eval inp` into register `0` while restoring registers `1`
+   and `2` identically. Because `toggle` adds a constant (for instance, on `.const true` the
+   program sends `(0, 0, 0)` to `(1, 0, 0)`, whereas every element of $\mathrm{SL}_3(\mathbb{F}_2)$
+   fixes zero), the resulting clean simulation is **affine**, matching the skew instruction
+   model of Buhrman et al. where adding a constant is allowed.
+
+Every elementary instruction is an involution (`CatalyticInstr.exec_involutive`). We also include:
 * `BoolFormula.exists_circuit`: compilation from `BoolFormula` to `ComplexityTheory.CircuitGate`.
 * `commuting_involutions_commutator_eq_id`: the elementary contrast showing that *commuting*
   involutions have trivial commutators (so non-commutativity in $\mathrm{SL}_3(\mathbb{F}_2)$
@@ -37,17 +49,21 @@ We also include:
 ## Main definitions
 
 * `ComplexityTheory.BoolFormula`: fan-in-2 Boolean formulas with `depth` and `eval`.
-* `ComplexityTheory.CatalyticInstr`: involutive elementary instructions on 3 `Bool` registers.
+* `ComplexityTheory.CatalyticInstr`: involutive elementary instructions on 3 `Bool` registers
+  (linear $\mathrm{SL}_3(\mathbb{F}_2)$ shears `xorReg`, `xorInputReg`, plus the affine constant
+  addition `toggle`).
 * `ComplexityTheory.execCatalytic`: sequential execution of a catalytic register program.
+* `ComplexityTheory.compileCatalyticMul`: linear $\mathrm{SL}_3(\mathbb{F}_2)$ compiler
+  (Ben-Or–Cleve Theorem 1) adding `(φ.eval inp) && r b` into register `a`.
 
 ## Main theorems
 
 * `ComplexityTheory.CatalyticInstr.exec_involutive`: every elementary instruction is an involution.
 * `ComplexityTheory.execCatalytic_reverse`: reversing a program inverts it.
 * `ComplexityTheory.execCatalytic_commutator`: the $\mathrm{SL}_3(\mathbb{F}_2)$ commutator
-  `Q ++ P ++ Q ++ P` cleanly multiplies two catalytic additions.
+  `Q ++ P ++ Q ++ P` cleanly multiplies two linear catalytic additions.
 * `ComplexityTheory.exists_clean_catalytic_program`: every depth-`d` Boolean formula has a clean
-  3-register catalytic program of length at most `6 * 4 ^ d`.
+  affine 3-register catalytic program of length at most `6 * 4 ^ d` in the skew instruction model.
 * `ComplexityTheory.BoolFormula.exists_circuit`: every `BoolFormula` compiles to `List CircuitGate`.
 -/
 
@@ -82,7 +98,12 @@ def BoolFormula.eval {n : ℕ} (inp : Fin n → Bool) : BoolFormula → Bool
 
 /-! ### Elementary involutive instructions on 3 catalytic registers -/
 
-/-- Elementary reversible (involutive) instructions on 3 catalytic `Bool` registers. -/
+/--
+Elementary reversible (involutive) instructions on 3 catalytic `Bool` registers.
+`xorReg` and `xorInputReg` are linear shears in $\mathrm{SL}_3(\mathbb{F}_2)$ (they fix the
+all-zero register state), whereas `toggle` adds the constant `1` to a register (an affine
+involution matching the skew instruction model of Buhrman et al., §3).
+-/
 inductive CatalyticInstr
   | toggle (dst : Fin 3)
   | xorReg (dst src : Fin 3) (h : dst ≠ src)
@@ -161,7 +182,7 @@ theorem commuting_involutions_commutator_eq_id {α : Type*} {f g : α → α}
   intro x
   rw [hcomm x, hg (f x), hf x]
 
-/-! ### The $\mathrm{SL}_3(\mathbb{F}_2)$ commutator and clean formula compilation -/
+/-! ### Linear $\mathrm{SL}_3(\mathbb{F}_2)$ commutator compiler and affine clean simulation -/
 
 /--
 **Core Commutator Lemma ($\mathrm{SL}_3(\mathbb{F}_2)$):**
@@ -210,8 +231,12 @@ theorem ne_thirdReg_right {a b : Fin 3} (hab : a ≠ b) : b ≠ thirdReg a b := 
   have hne : a.val ≠ b.val := fun he => hab (Fin.ext he)
   omega
 
-/-- Compile a Boolean formula `φ` into a catalytic program cleanly XORing
-`(φ.eval inp) && r b` into register `a` (preserving all other registers). -/
+/--
+Linear $\mathrm{SL}_3(\mathbb{F}_2)$ compiler (Ben-Or–Cleve 1992, Theorem 1): compiles a Boolean
+formula `φ` using only the linear shear instructions `xorReg` and `xorInputReg` (no `toggle`)
+into a catalytic program cleanly XORing `(φ.eval inp) && r b` into register `a` while restoring
+all other registers.
+-/
 def compileCatalyticMul : (φ : BoolFormula) → (a b : Fin 3) → a ≠ b → List CatalyticInstr
   | .const false, _, _, _ => []
   | .const true, a, b, hab => [.xorReg a b hab]
@@ -325,11 +350,19 @@ private theorem compileCatalyticMul_spec (φ : BoolFormula) (a b : Fin 3) (hab :
     simpa [compileCatalyticMul, BoolFormula.eval, Bool.not_and, Bool.not_not] using hfin
 
 /--
-**Clean 3-Register Catalytic Simulation of Boolean Formulas (Ben-Or–Cleve 1992 / BCKLS 2014):**
+**Clean Affine 3-Register Catalytic Simulation of Boolean Formulas
+(Ben-Or–Cleve 1992, Theorem 1; Buhrman–Cleve–Koucký–Loff–Speelman, STOC 2014, §3):**
 Every Boolean formula `φ` of depth `d` has a reversible 3-register catalytic program `P` of
 length at most `6 * 4 ^ d` that, for *every* input `inp` and *every* dirty initial register
 state `r : Fin 3 → Bool`, XORs `φ.eval inp` into register `0` and restores registers `1` and `2`
 identically.
+
+The construction applies the linear $\mathrm{SL}_3(\mathbb{F}_2)$ compiler `compileCatalyticMul`
+twice and toggles source register `1` (`toggle 1`) between the two applications to cancel its
+initial value `r 1`. Because `toggle` adds a constant (for example, on `.const true` this sends
+the all-zero state to `(1, 0, 0)`, whereas every element of $\mathrm{SL}_3(\mathbb{F}_2)$ fixes
+zero), the resulting clean simulation is **affine**, matching the skew instruction model of
+Buhrman et al. where adding a constant is allowed.
 -/
 theorem exists_clean_catalytic_program (φ : BoolFormula) :
     ∃ P : List CatalyticInstr,
