@@ -34,7 +34,7 @@ open Set
 namespace Constant81
 
 /-- The contribution `1 / p + 1 / (p + 2)` of the twin-prime pair with lesser member `p`. -/
-private noncomputable def twinTerm (p : ℕ) : ℝ :=
+noncomputable def twinTerm (p : ℕ) : ℝ :=
   (p : ℝ)⁻¹ + ((p + 2 : ℕ) : ℝ)⁻¹
 
 /-- **Tao's Optimization Constant 81a / Brun's constant**: the sum of the reciprocals of the
