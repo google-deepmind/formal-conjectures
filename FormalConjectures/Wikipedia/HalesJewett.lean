@@ -31,10 +31,12 @@ Almost all larger values remain open, including $HJ(4, 2)$ and $HJ(3, 3)$.
 - [Wikipedia: Hales–Jewett theorem](https://en.wikipedia.org/wiki/Hales%E2%80%93Jewett_theorem)
 - [HT14] N. Hindman and E. Tressler, *The first nontrivial Hales-Jewett number is four*,
   Ars Combinatoria **113** (2014), 385–390.
+- [La16] M. Lavrov, *An upper bound for the Hales-Jewett number $HJ(4, 2)$*,
+  SIAM J. Discrete Math. **30** (2016), no. 2, 1333–1342.
+- [Co22] D. Conlon, *Monochromatic combinatorial lines of length three*,
+  Proc. Amer. Math. Soc. **150** (2022), 1–4.
 - [MH26] Y. Mouhib and L. Halbeisen, *Lower Bounds for the Hales-Jewett Numbers via Symmetric and
-  One-Weight Colorings*, arXiv:2606.22155 (2026).
-- [Mo26] Y. Mouhib, *More Lower Bounds for Hales-Jewett and van der Waerden Numbers*,
-  arXiv:2611.22205 (2026).
+  One-Weight Colorings*, [arXiv:2606.22155](https://arxiv.org/abs/2606.22155) (2026).
 -/
 
 @[expose] public section
@@ -83,6 +85,49 @@ theorem isHalesJewett_one_one {t : ℕ} (_ht : 0 < t) : IsHalesJewett 1 t 1 := b
   intro C
   refine ⟨⟨fun _ ↦ none, ⟨0, rfl⟩⟩, 0, fun x ↦ Subsingleton.elim _ _⟩
 
+/-- Sanity check: $HJ(2, 2) = 2$. -/
+@[category test, AMS 5]
+theorem halesJewettNumber_two_two : halesJewettNumber 2 2 = 2 := by
+  have h2 : IsHalesJewett 2 2 2 := by
+    intro C
+    by_cases h00 : C ![0, 0] = C ![1, 1]
+    · refine ⟨⟨![none, none], ⟨0, rfl⟩⟩, C ![0, 0], fun x ↦ ?_⟩
+      fin_cases x
+      · exact congrArg C (by ext i; fin_cases i <;> rfl)
+      · exact (congrArg C (by ext i; fin_cases i <;> rfl)).trans h00.symm
+    · by_cases h01 : C ![0, 1] = C ![0, 0]
+      · refine ⟨⟨![some 0, none], ⟨1, rfl⟩⟩, C ![0, 0], fun x ↦ ?_⟩
+        fin_cases x
+        · exact congrArg C (by ext i; fin_cases i <;> rfl)
+        · exact (congrArg C (by ext i; fin_cases i <;> rfl)).trans h01
+      · have hf2 : ∀ a : Fin 2, a = 0 ∨ a = 1 := fun a ↦ by
+          fin_cases a
+          · exact Or.inl rfl
+          · exact Or.inr rfl
+        have h11 : C ![0, 1] = C ![1, 1] := by
+          rcases hf2 (C ![0, 0]) with h0 | h0 <;>
+          rcases hf2 (C ![1, 1]) with h1 | h1 <;>
+          rcases hf2 (C ![0, 1]) with h2' | h2' <;>
+          simp_all
+        refine ⟨⟨![none, some 1], ⟨0, rfl⟩⟩, C ![0, 1], fun x ↦ ?_⟩
+        fin_cases x
+        · exact congrArg C (by ext i; fin_cases i <;> rfl)
+        · exact (congrArg C (by ext i; fin_cases i <;> rfl)).trans h11.symm
+  refine le_antisymm (Nat.sInf_le h2) (le_csInf (IsHalesJewett.nonempty 2 2) fun n hn ↦ ?_)
+  by_contra hlt
+  have h01 : n = 0 ∨ n = 1 := by omega
+  rcases h01 with rfl | rfl
+  · obtain ⟨l, _⟩ := hn (fun _ ↦ 0)
+    obtain ⟨i, _⟩ := l.proper
+    exact Fin.elim0 i
+  · obtain ⟨l, c, hc⟩ := hn fun w ↦ w 0
+    have hl0 : l.idxFun 0 = none :=
+      let ⟨i, hi⟩ := l.proper; Subsingleton.elim i 0 ▸ hi
+    have h0 : (l.idxFun 0).getD 0 = c := hc 0
+    have h1 : (l.idxFun 0).getD 1 = c := hc 1
+    rw [hl0] at h0 h1
+    exact absurd (h0.trans h1.symm) (by decide)
+
 /--
 Hindman and Tressler [HT14] proved that $HJ(3, 2) = 4$.
 -/
@@ -95,6 +140,8 @@ def hales_jewett_four_two.answer : ℕ := sorry
 /--
 Determine the Hales–Jewett number $HJ(4, 2)$: the least dimension $n$ such that every
 $2$-colouring of $[4]^n$ contains a monochromatic combinatorial line.
+
+Lavrov [La16] proved $HJ(4, 2) \le 10^{11}$ and Mouhib–Halbeisen [MH26] proved $HJ(4, 2) \ge 14$.
 -/
 @[category research open, question value, AMS 5]
 theorem hales_jewett_four_two : halesJewettNumber 4 2 = hales_jewett_four_two.answer := by
@@ -105,6 +152,9 @@ def hales_jewett_three_three.answer : ℕ := sorry
 /--
 Determine the Hales–Jewett number $HJ(3, 3)$: the least dimension $n$ such that every
 $3$-colouring of $[3]^n$ contains a monochromatic combinatorial line.
+
+Conlon [Co22] proved $HJ(3, 3) \le 3^{36} + 732$ and Mouhib–Halbeisen [MH26] proved
+$HJ(3, 3) \ge 22$.
 -/
 @[category research open, question value, AMS 5]
 theorem hales_jewett_three_three : halesJewettNumber 3 3 = hales_jewett_three_three.answer := by
