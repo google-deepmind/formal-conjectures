@@ -25,6 +25,10 @@ $P_n(s) = \sum_{k=0}^{n-1} (k+1) s^k$ is a prime number.
 
 *References:*
 - [A217785](https://oeis.org/A217785)
+- [Ch26] Y. Chen, *Lax-Homomorphic Duality for Extremal Combinatorics, Markov Asymmetry, and
+  Arithmetic Reducibility*,
+  [yingchen066/lhd-extremal-graphs-lean](https://github.com/yingchen066/lhd-extremal-graphs-lean)
+  (2026).
 -/
 
 @[expose] public section
@@ -128,6 +132,18 @@ positive integer.
 theorem conjecture_4 (n : ℕ) (hn : 1 ≤ n) :
     (∀ p : ℕ, p.Prime → ¬ Irreducible (Polynomial.map (Int.castRingHom (ZMod p)) (polyS n))) ↔
       ∃ k : ℕ, 0 < k ∧ n = 8 * k * (k + 1) := by
+  sorry
+
+/--
+The backward ("if") direction of `conjecture_4` holds unconditionally: for every integer $k > 0$
+and $n = 8 k (k + 1)$, the polynomial $s_n(x) = \sum_{j=0}^n (j+1) x^j$ is reducible modulo every
+prime $p$ via Frobenius--Stickelberger discriminant duality [Ch26].
+-/
+@[category research solved, AMS 11 12]
+theorem conjecture_4.variants.if_dir (n : ℕ) (hn : 1 ≤ n) :
+    (∃ k : ℕ, 0 < k ∧ n = 8 * k * (k + 1)) →
+      ∀ p : ℕ, p.Prime →
+        ¬ Irreducible (Polynomial.map (Int.castRingHom (ZMod p)) (polyS n)) := by
   sorry
 
 end OeisA217785
