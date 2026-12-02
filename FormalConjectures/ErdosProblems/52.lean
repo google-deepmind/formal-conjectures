@@ -65,13 +65,13 @@ theorem sumProductExponentReal_lower_bound :
     (4 / 3 : ℝ) + (10 : ℝ) / 4407 ≤ sumProductExponentReal := by
   sorry
 
-/-- The upper bound `1.9993` of Althoefer [Al26]. In particular, the sum-product conjecture
-`C84b = 2` of Erdős–Szemerédi [ErSz83] is false for the reals, as proved by
-Bloom–Sawin–Schildkraut–Zhelezov [BSSZ2026]. The published explicit bound of [BSSZ2026] is
-`1.99999913`; `1.9993` is the sharper value from the forum note [EPF52]. -/
+/-- The explicit upper bound `1.99999913` of Bloom–Sawin–Schildkraut–Zhelezov [BSSZ2026]. In
+particular, the sum-product conjecture `C84b = 2` of Erdős–Szemerédi [ErSz83] is false for the
+reals. An unverified forum note [Al26], [EPF52] claims the sharper value `1.9993`; it is not
+recorded here. -/
 @[category research solved, AMS 11]
 theorem sumProductExponentReal_upper_bound :
-    sumProductExponentReal ≤ 1.9993 := by
+    sumProductExponentReal ≤ 1.99999913 := by
   sorry
 
 def sumProductExponentReal_eq.answer : ℝ := sorry
@@ -92,10 +92,10 @@ theorem mem_Ioc_84b :
 
 def mem_Ico_84b.answer : ℝ := sorry
 
-/-- How can the best known upper bound `1.9993` be improved? -/
+/-- How can the best known explicit upper bound `1.99999913` be improved? -/
 @[category research open, question value, AMS 11]
 theorem mem_Ico_84b :
-    mem_Ico_84b.answer ∈ Set.Ico sumProductExponentReal 1.9993 := by
+    mem_Ico_84b.answer ∈ Set.Ico sumProductExponentReal 1.99999913 := by
   sorry
 
 end Erdos52
