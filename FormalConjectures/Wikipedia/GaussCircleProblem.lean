@@ -25,6 +25,8 @@ public import FormalConjecturesUtil
 - [Tao's optimization constant 64a](https://teorth.github.io/optimizationproblems/constants/64a.html)
 - [Hux2003] Huxley, M. N., *Exponential sums and lattice points III*, Proc. London Math. Soc.
   (3) 87 (2003), 591–609.
+- [LY2023] Li, X. and Yang, X., *An improvement on Gauss's circle problem and Dirichlet's
+  divisor problem*, [arXiv:2308.14859](https://arxiv.org/abs/2308.14859) (2023).
 -/
 
 @[expose] public section
@@ -71,10 +73,10 @@ noncomputable def gaussCircleExponent : ℝ :=
 theorem gaussCircleExponent_lower_bound : (1 / 2 : ℝ) ≤ gaussCircleExponent := by
   sorry
 
-/-- Huxley's upper bound `131 / 208`. A 2023 preprint of Li and Yang claims
-`0.6289663519…`, but it is not peer reviewed. -/
+/-- The upper bound `2θ* = 0.6289663519…` of Li and Yang [LY2023], rounded up to
+`0.6289663520`; the earlier Huxley bound is `131/208 ≈ 0.6298`. -/
 @[category research solved, AMS 11]
-theorem gaussCircleExponent_upper_bound : gaussCircleExponent ≤ 131 / 208 := by
+theorem gaussCircleExponent_upper_bound : gaussCircleExponent ≤ 0.6289663520 := by
   sorry
 
 def gaussCircleExponent_eq.answer : ℝ := sorry
@@ -87,10 +89,10 @@ theorem gaussCircleExponent_eq :
 
 def mem_Ico_gaussCircleExponent.answer : ℝ := sorry
 
-/-- How can the best known upper bound `131 / 208` be improved? -/
+/-- How can the best known upper bound `0.6289663520` be improved? -/
 @[category research open, question value, AMS 11]
 theorem mem_Ico_gaussCircleExponent :
-    mem_Ico_gaussCircleExponent.answer ∈ Set.Ico gaussCircleExponent (131 / 208) := by
+    mem_Ico_gaussCircleExponent.answer ∈ Set.Ico gaussCircleExponent 0.6289663520 := by
   sorry
 
 /--
