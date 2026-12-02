@@ -80,9 +80,4 @@ rational $p/q$ with $h(p/q) \ge 5.4 \cdot 10^7$. -/
 theorem c7b_upper_bound_giraudin : C7b ≤ 3.24 * 10 ^ 26 := by
   sorry
 
-/-- Can Niedbala Giraudin's upper bound $3.24 \cdot 10^{26}$ in [NG2026] be improved? -/
-@[category research open, question, AMS 11 33]
-theorem c7b_upper_bound_giraudin_improved : C7b < 3.24 * 10 ^ 26 := by
-  sorry
-
 end Constant7b
