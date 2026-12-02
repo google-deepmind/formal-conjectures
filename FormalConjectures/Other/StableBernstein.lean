@@ -18,12 +18,18 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# The stable Bernstein problem
+# The stable Bernstein problem, properly embedded case
 
 A complete, two-sided, stable minimal hypersurface of $\mathbb{R}^{n+1}$ is a hyperplane when
 $n ≤ 6$. The bound is sharp: for $n ≥ 7$ there are stable minimal hypersurfaces that are not flat.
 
-The statement here is for properly embedded hypersurfaces $M ⊆ \mathbb{R}^{n+1}$, in the analytic
+The literature states the problem for complete immersed hypersurfaces. This file states the special
+case of properly embedded hypersurfaces $M ⊆ \mathbb{R}^{n+1}$, because Mathlib has no area measure
+or second fundamental form for immersions. It has the same answer in every dimension: the proofs
+cover immersions, and the counterexamples are properly embedded. The general immersed statement is
+not stated here.
+
+The hypersurfaces are described in the analytic
 form of Schoen, Simon and Yau. Minimal means that the mean curvature $H$ vanishes. Stable means
 $\int_M |A|^2 φ^2 ≤ \int_M |∇_M φ|^2$ for every smooth compactly supported $φ$, where $A$ is the
 second fundamental form and the area measure is `μHE[n]`. The curvatures are computed from the
@@ -113,16 +119,16 @@ def IsStable (M : Set (Ambient n)) (ν : Ambient n → Ambient n) : Prop :=
 def IsHyperplane (M : Set (Ambient n)) : Prop :=
   ∃ S : AffineSubspace ℝ (Ambient n), Module.finrank ℝ S.direction = n ∧ M = S
 
-/-- The stable Bernstein property in dimension `n`: every closed, connected, smooth embedded
+/-- The stable Bernstein property for properly embedded hypersurfaces, in dimension `n`: every closed, connected, smooth embedded
 hypersurface of `ℝⁿ⁺¹` with a smooth unit normal that is minimal and stable is a hyperplane.
 True for `n ≤ 5`, claimed for `n = 6` (Hong–Li–Wang 2026), false for `n ≥ 7`. -/
-def StableBernstein (n : ℕ) : Prop :=
+def EmbeddedStableBernstein (n : ℕ) : Prop :=
   ∀ (M : Set (Ambient n)) (ν : Ambient n → Ambient n),
     IsClosed M → IsConnected M → IsSmoothHypersurface M → IsSmoothUnitNormal M ν →
       IsMinimal M ν → IsStable M ν → IsHyperplane M
 
 /-- Sanity check: a hyperplane `{x | ⟪e, x⟫ = c}`, with its constant unit normal `e`, satisfies
-every hypothesis of `StableBernstein`. So the hypotheses are not contradictory. -/
+every hypothesis of `EmbeddedStableBernstein`. So the hypotheses are not contradictory. -/
 @[category test, AMS 49 53]
 theorem hyperplane_satisfies (e : Ambient n) (he : ‖e‖ = 1) (c : ℝ) :
     let M := {x : Ambient n | ⟪e, x⟫_ℝ = c}
@@ -172,40 +178,40 @@ theorem hyperplane_satisfies (e : Ambient n) (he : ‖e‖ = 1) (c : ℝ) :
     simp only [h0, integral_zero]
     exact integral_nonneg fun x => Finset.sum_nonneg fun i _ => sq_nonneg _
 
-/-- Stable Bernstein holds for $n ≤ 6$: a closed, connected, smooth embedded, two-sided, stable
+/-- Embedded stable Bernstein holds for $n ≤ 6$: a closed, connected, smooth embedded, two-sided, stable
 minimal hypersurface of $\mathbb{R}^{n+1}$ is a hyperplane. -/
 @[category research open, AMS 49 53]
-theorem stableBernstein_le_six (hn : n ≤ 6) : StableBernstein n := by
+theorem embeddedStableBernstein_le_six (hn : n ≤ 6) : EmbeddedStableBernstein n := by
   sorry
 
-/-- Stable Bernstein holds in $\mathbb{R}^3$ (do Carmo–Peng, Fischer-Colbrie–Schoen, Pogorelov). -/
+/-- Embedded stable Bernstein holds in $\mathbb{R}^3$ (do Carmo–Peng, Fischer-Colbrie–Schoen, Pogorelov). -/
 @[category research solved, AMS 49 53]
-theorem stableBernstein_two : StableBernstein 2 := by
+theorem embeddedStableBernstein_two : EmbeddedStableBernstein 2 := by
   sorry
 
-/-- Stable Bernstein holds in $\mathbb{R}^4$ (Chodosh–Li; Catino–Mastrolia–Roncoroni). -/
+/-- Embedded stable Bernstein holds in $\mathbb{R}^4$ (Chodosh–Li; Catino–Mastrolia–Roncoroni). -/
 @[category research solved, AMS 49 53]
-theorem stableBernstein_three : StableBernstein 3 := by
+theorem embeddedStableBernstein_three : EmbeddedStableBernstein 3 := by
   sorry
 
-/-- Stable Bernstein holds in $\mathbb{R}^5$ (Chodosh–Li–Minter–Stryker). -/
+/-- Embedded stable Bernstein holds in $\mathbb{R}^5$ (Chodosh–Li–Minter–Stryker). -/
 @[category research solved, AMS 49 53]
-theorem stableBernstein_four : StableBernstein 4 := by
+theorem embeddedStableBernstein_four : EmbeddedStableBernstein 4 := by
   sorry
 
-/-- Stable Bernstein holds in $\mathbb{R}^6$ (Mazet). -/
+/-- Embedded stable Bernstein holds in $\mathbb{R}^6$ (Mazet). -/
 @[category research solved, AMS 49 53]
-theorem stableBernstein_five : StableBernstein 5 := by
+theorem embeddedStableBernstein_five : EmbeddedStableBernstein 5 := by
   sorry
 
-/-- Stable Bernstein in $\mathbb{R}^7$, the last open case. -/
+/-- Embedded stable Bernstein in $\mathbb{R}^7$, the last open case. -/
 @[category research open, AMS 49 53]
-theorem stableBernstein_six : StableBernstein 6 := by
+theorem embeddedStableBernstein_six : EmbeddedStableBernstein 6 := by
   sorry
 
-/-- Stable Bernstein fails for $n ≥ 7$ (Hardt–Simon, Bombieri–De Giorgi–Giusti). -/
+/-- Embedded stable Bernstein fails for $n ≥ 7$ (Hardt–Simon, Bombieri–De Giorgi–Giusti). -/
 @[category research solved, AMS 49 53]
-theorem not_stableBernstein_of_seven_le (hn : 7 ≤ n) : ¬ StableBernstein n := by
+theorem not_embeddedStableBernstein_of_seven_le (hn : 7 ≤ n) : ¬ EmbeddedStableBernstein n := by
   sorry
 
 end StableBernsteinProblem
