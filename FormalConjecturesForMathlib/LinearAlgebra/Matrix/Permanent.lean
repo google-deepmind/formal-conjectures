@@ -17,7 +17,7 @@ module
 
 public import Mathlib.GroupTheory.Perm.Fin
 public import Mathlib.LinearAlgebra.Matrix.Permanent
-public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+import Mathlib.NumberTheory.Padics.PadicVal.Basic
 
 /-!
 # Permanents of matrices with odd entries
