@@ -30,8 +30,8 @@ import Mathlib.Data.Finset.Max
 /-!
 # Negation-Limited Circuit Complexity: Markov's Exact Theorem
 
-This file formalizes Markov's (1957) / Fischer's (1974) exact characterization of the minimum
-number of NOT gates required in a Boolean DAG circuit over `{const, AND, OR, NOT}`:
+This file formalizes Markov's (1957, 1963) / Fischer's (1974) exact characterization of the
+minimum number of NOT gates required in a Boolean DAG circuit over `{const, AND, OR, NOT}`:
 
 1. **Straight-line DAG Boolean circuit model** (`NegGate`, `GateSeq`, `NegCircuit`):
    Wires `0, ..., n - 1` carry the `n` Boolean inputs, each subsequent gate reads previously
@@ -44,23 +44,31 @@ number of NOT gates required in a Boolean DAG circuit over `{const, AND, OR, NOT
    For any monotone function `rank : (Fin n → Bool) → ℕ` strictly bounded by `2 ^ r`, the `r`
    negated binary bits of `rank x` can be computed using `r` NOT gates.
 4. **Markov's Inversion Theorem** (`markov_inverter_exists`) and **General Upper Bound**
-   (`markov_general_upper_bound`):
+   (`markov_general_upper_bound`, Markov 1957, §6):
    Both the `n`-bit inverter `allNot n` and every multi-output Boolean function
    `f : (Fin n → Bool) → (Fin m → Bool)` can be computed with at most `Nat.clog 2 (n + 1)`
    NOT gates.
 5. **Markov's Alternation Lower Bound** (`markov_alternation_lower_bound`) and **Exact Tightness**
    (`markov_allNot_tight`, `minNotCount_allNot_eq`):
    Along any monotone chain in `(Fin n → Bool)`, a circuit with `r` NOT gates has at most
-   `2 ^ r - 1` decreasing steps; consequently `minNotCount (allNot n) = Nat.clog 2 (n + 1)`.
-6. **Full Exact Characterization** (`minNotCount_eq_clog_altNum`,
-   `minNotCount_eq_zero_iff_monotone`):
+   `2 ^ r - 1` decreasing steps (`decreaseCount`, counting each step once whenever at least one
+   output drops from `1` to `0`, matching Markov 1963, §3); consequently
+   `minNotCount (allNot n) = Nat.clog 2 (n + 1)`.
+6. **Full Exact Multi-Output Characterization** (`markov_exact_upper_bound`,
+   `markov_exact_lower_bound`, `minNotCount_eq_clog_altNum`,
+   `minNotCount_eq_zero_iff_monotone`, Markov 1963, Theorem 4.1):
    For *every* multi-output Boolean function `f : (Fin n → Bool) → (Fin m → Bool)`,
    `minNotCount f = Nat.clog 2 (altNum f + 1)`, where `altNum f` is the maximum number of
-   decreases of `f` along a monotone chain.
+   decreases of `f` along a monotone chain (extending Markov's 1957 §5.1 single-output formula
+   to arbitrary multi-output systems).
 
 *References:*
 - A. A. Markov, *On the inversion complexity of a system of functions*, Dokl. Akad. Nauk SSSR
-  116 (1957), 917–919; J. ACM 5 (1958), 331–334.
+  116(6) (1957), 917–919; English translation in J. ACM 5(4) (1958), 331–334 (exact formula for
+  a single output in §5.1; worst-case bounds for systems in §6).
+- A. A. Markov, *On the inversion complexity of systems of Boolean functions*, Dokl. Akad. Nauk
+  SSSR 150(3) (1963), 477–479; English translation in Soviet Math. Dokl. 4 (1963), 694–696
+  (exact formula for arbitrary multi-output systems in Theorem 4.1; chain decrease count in §3).
 - M. J. Fischer, *The complexity of negation-limited networks — a brief survey*, Lecture Notes
   in Computer Science 33 (1975), 71–82 (1974).
 - S. Jukna, *Boolean Function Complexity: Advances and Frontiers*, Springer, 2012, Chapter 10.
@@ -636,7 +644,8 @@ theorem markov_general_upper_bound {n m : ℕ} (f : (Fin n → Bool) → (Fin m 
 
 /-! ## Section 5: Markov's Alternation Lower Bound and Exact Tightness -/
 
-/-- The number of decreasing (non-monotone) steps of `f` along a chain `chain`. -/
+/-- The number of decreasing (non-monotone) steps of `f` along a chain `chain`, counting each
+step once whenever at least one output coordinate drops from `true` to `false` (Markov 1963, §3). -/
 def decreaseCount {n m L : ℕ} (f : (Fin n → Bool) → (Fin m → Bool))
     (chain : Fin (L + 1) → (Fin n → Bool)) : ℕ :=
   (Finset.univ.filter fun j : Fin L =>
@@ -834,8 +843,9 @@ lemma card_wireDecreases_le {n L : ℕ} :
         le_trans (Finset.card_le_card hsub) (Finset.card_union_le _ _)
       omega
 
-/-- **Markov's Alternation Lower Bound (1957)**: Along any monotone chain in `(Fin n → Bool)`,
-a circuit `c` with `r` NOT gates can have at most `2 ^ r - 1` decreasing steps. -/
+/-- **Markov's Alternation Lower Bound (1957/1963)**: Along any monotone chain in
+`(Fin n → Bool)`, a multi-output circuit `c` with `r` NOT gates can have at most `2 ^ r - 1`
+decreasing steps (`decreaseCount`, as in Markov 1963, §3). -/
 theorem markov_alternation_lower_bound {n m L : ℕ} (c : NegCircuit n m)
     (chain : Fin (L + 1) → (Fin n → Bool)) (hchain : Monotone chain) :
     decreaseCount c.eval chain ≤ 2 ^ c.notCount - 1 := by
@@ -903,7 +913,7 @@ theorem minNotCount_allNot_eq (n : ℕ) :
     · rintro r ⟨c, hceval, rfl⟩
       exact markov_allNot_tight n c hceval
 
-/-! ## Section 6: Markov's Full Exact Characterization for All Boolean Functions -/
+/-! ## Section 6: Markov's (1963) Full Exact Characterization for Multi-Output Boolean Functions -/
 
 lemma hammingWeight_lt_of_lt {n : ℕ} {x y : Fin n → Bool} (h : x < y) :
     hammingWeight x < hammingWeight y := by
@@ -1098,8 +1108,9 @@ lemma exists_chain_decreaseCount_eq_decreaseRank {n m : ℕ}
           exact hsup.symm
   exact fun x => hstrong (hammingWeight x) x rfl
 
-/-- **Markov's Exact Upper Bound (1957)**: Every multi-output Boolean function `f` is computed
-by a DAG Boolean circuit using at most `Nat.clog 2 (altNum f + 1)` NOT gates. -/
+/-- **Markov's Exact Upper Bound (1963, Theorem 4.1)**: Every multi-output Boolean function `f` is
+computed by a DAG Boolean circuit using at most `Nat.clog 2 (altNum f + 1)` NOT gates
+(generalizing Markov 1957, §5.1 from single-output functions to systems). -/
 theorem markov_exact_upper_bound {n m : ℕ} (f : (Fin n → Bool) → (Fin m → Bool)) :
     ∃ c : NegCircuit n m, c.eval = f ∧ c.notCount ≤ Nat.clog 2 (altNum f + 1) := by
   set r := Nat.clog 2 (altNum f + 1)
@@ -1142,8 +1153,8 @@ theorem markov_exact_upper_bound {n m : ℕ} (f : (Fin n → Bool) → (Fin m �
       exact ⟨x, fun _ => le_rfl, hfx, le_rfl⟩
   · simp [NegCircuit.notCount, hnot', hnot]
 
-/-- **Markov's Exact Lower Bound (1957)**: Every DAG Boolean circuit `c` uses at least
-`Nat.clog 2 (altNum c.eval + 1)` NOT gates. -/
+/-- **Markov's Exact Lower Bound (1963, Theorem 4.1)**: Every multi-output DAG Boolean circuit `c`
+uses at least `Nat.clog 2 (altNum c.eval + 1)` NOT gates. -/
 theorem markov_exact_lower_bound {n m : ℕ} (c : NegCircuit n m) :
     Nat.clog 2 (altNum c.eval + 1) ≤ c.notCount := by
   rcases exists_chain_decreaseCount_eq_decreaseRank c.eval (fun _ => true) with
@@ -1151,9 +1162,11 @@ theorem markov_exact_lower_bound {n m : ℕ} (c : NegCircuit n m) :
   have h := clog_decreaseCount_le_notCount c chain hmono
   rwa [hcnt] at h
 
-/-- **Markov's Exact Characterization Theorem (1957)**: For *every* multi-output Boolean function
-`f : (Fin n → Bool) → (Fin m → Bool)`, the minimum number of NOT gates required in a DAG circuit
-computing `f` equals `Nat.clog 2 (altNum f + 1)`. -/
+/-- **Markov's Exact Characterization Theorem for Systems (1963, Theorem 4.1)**: For *every*
+multi-output Boolean function `f : (Fin n → Bool) → (Fin m → Bool)`, the minimum number of NOT
+gates required in a DAG circuit computing `f` equals `Nat.clog 2 (altNum f + 1)`, where `altNum f`
+is the maximum decrease count along a monotone chain (Markov 1963, §3; extending Markov 1957, §5.1
+for a single output). -/
 theorem minNotCount_eq_clog_altNum {n m : ℕ} (f : (Fin n → Bool) → (Fin m → Bool)) :
     minNotCount f = Nat.clog 2 (altNum f + 1) := by
   apply le_antisymm
