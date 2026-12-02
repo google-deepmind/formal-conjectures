@@ -72,7 +72,7 @@ theorem permanentProbability_pos_iff (n : ℕ) (x : ℤ) :
   simp [permanentProbability, Finset.dens_pos, Finset.filter_nonempty_iff]
 
 /-- In order two, eight of the sixteen sign matrices have zero permanent. -/
-@[category API, AMS 15 60]
+@[category test, AMS 15 60]
 theorem permanentProbability_two : permanentProbability 2 0 = 1 / 2 := by
   have h : (Finset.univ.filter fun a : Fin 2 → Fin 2 → Bool ↦ signPermanent a = 0).card = 8 := by
     decide
