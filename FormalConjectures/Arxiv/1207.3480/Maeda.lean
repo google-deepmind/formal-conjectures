@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Maeda's conjecture
@@ -43,6 +45,8 @@ property*, that this rational polynomial is irreducible with Galois group $S_d$,
 below. The sanity checks about it are stated with `sorry`: their proofs rest on the rationality
 of the characteristic polynomial.
 -/
+
+@[expose] public section
 
 namespace Arxiv.«1207.3480»
 
