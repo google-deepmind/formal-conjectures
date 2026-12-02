@@ -31,6 +31,7 @@ public import Mathlib.Data.Rat.Defs
 public import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.MvPolynomial.CommRing
+import Mathlib.Algebra.MvPolynomial.SchwartzZippel
 import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Data.Finset.Sigma
@@ -206,103 +207,29 @@ theorem degreeOf_sub_le {σ R : Type*} [CommRing R] (i : σ) (P Q : MvPolynomial
 /-- **Schwartz–Zippel Lemma (1979/1980)** (integer-counting form):
 Over any integral domain `R`, if `P : MvPolynomial (Fin n) R` is nonzero with total degree `≤ d`,
 and `S : Finset R`, then
-`S.card * |{a ∈ S^n | P(a) = 0}| ≤ d * S.card ^ n`. -/
-theorem schwartz_zippel {R : Type*} [CommRing R] [IsDomain R] [DecidableEq R] :
-    ∀ {n d : ℕ} (P : MvPolynomial (Fin n) R) (_hP : P ≠ 0) (_hdeg : P.totalDegree ≤ d)
-      (S : Finset R),
-      S.card * ((Fintype.piFinset fun _ : Fin n => S).filter fun a =>
-        MvPolynomial.eval a P = 0).card ≤ d * S.card ^ n
-  | 0, d, P, hP, _, S => by
-    have hempty : ((Fintype.piFinset fun _ : Fin 0 => S).filter fun a =>
-        MvPolynomial.eval a P = 0) = ∅ := by
-      rw [Finset.filter_eq_empty_iff]
-      intro a _
-      rw [P.eq_C_of_isEmpty] at hP ⊢
-      simpa [MvPolynomial.eval_C] using MvPolynomial.C_ne_zero.mp hP
-    rw [hempty]
-    simp
-  | n + 1, d, P, hP, hdeg, S => by
-    let Q : Polynomial (MvPolynomial (Fin n) R) := MvPolynomial.finSuccEquiv R n P
-    have hQ : Q ≠ 0 := by
-      simpa [Q] using (EmbeddingLike.map_ne_zero_iff (f := MvPolynomial.finSuccEquiv R n)).2 hP
-    let k : ℕ := Q.natDegree
-    let L : MvPolynomial (Fin n) R := Q.leadingCoeff
-    have hL : L ≠ 0 := Polynomial.leadingCoeff_ne_zero.2 hQ
-    have hdeg_add : L.totalDegree + k ≤ d := by
-      have h1 : (Q.coeff k).totalDegree + k ≤ P.totalDegree :=
-        MvPolynomial.totalDegree_coeff_finSuccEquiv_add_le P k
-          (show ((MvPolynomial.finSuccEquiv R n) P).coeff Q.natDegree ≠ 0 from hL)
-      exact h1.trans hdeg
-    have hk_le : k ≤ d := le_trans (Nat.le_add_left k L.totalDegree) hdeg_add
-    have hL_deg : L.totalDegree ≤ d - k := Nat.le_sub_of_add_le hdeg_add
-    let B : Finset (Fin n → R) := Fintype.piFinset fun _ : Fin n => S
-    have hB_card : B.card = S.card ^ n := by
-      simp [B, Fintype.card_piFinset]
-    let B₀ : Finset (Fin n → R) := B.filter fun b => MvPolynomial.eval b L = 0
-    let B₁ : Finset (Fin n → R) := B.filter fun b => MvPolynomial.eval b L ≠ 0
-    have hzeros_eq :
-        ((Fintype.piFinset fun _ : Fin (n + 1) => S).filter fun a =>
-            MvPolynomial.eval a P = 0).card =
-          ∑ b ∈ B, (S.filter fun x =>
-            (Q.map (MvPolynomial.eval b)).eval x = 0).card := by
-      rw [card_filter_piFinset_succ S (fun a => MvPolynomial.eval a P = 0)]
-      refine Finset.sum_congr rfl fun b _ => ?_
-      congr 1
-      ext x
-      simp [Q, MvPolynomial.eval_eq_eval_mv_eval']
-    have hsplit :
-        ∑ b ∈ B, (S.filter fun x => (Q.map (MvPolynomial.eval b)).eval x = 0).card =
-          (∑ b ∈ B₀, (S.filter fun x => (Q.map (MvPolynomial.eval b)).eval x = 0).card) +
-          (∑ b ∈ B₁, (S.filter fun x => (Q.map (MvPolynomial.eval b)).eval x = 0).card) := by
-      simpa [B₀, B₁] using (Finset.sum_filter_add_sum_filter_not B
-        (fun b => MvPolynomial.eval b L = 0)
-        (fun b => (S.filter fun x => (Q.map (MvPolynomial.eval b)).eval x = 0).card)).symm
-    have hsum0 :
-        ∑ b ∈ B₀, (S.filter fun x => (Q.map (MvPolynomial.eval b)).eval x = 0).card ≤
-          B₀.card * S.card := by
-      calc
-        ∑ b ∈ B₀, (S.filter fun x => (Q.map (MvPolynomial.eval b)).eval x = 0).card
-            ≤ ∑ _b ∈ B₀, S.card := Finset.sum_le_sum fun _ _ => Finset.card_filter_le _ _
-        _ = B₀.card * S.card := by simp
-    have hsum1 :
-        ∑ b ∈ B₁, (S.filter fun x => (Q.map (MvPolynomial.eval b)).eval x = 0).card ≤
-          S.card ^ n * k := by
-      have hterm : ∀ b ∈ B₁,
-          (S.filter fun x => (Q.map (MvPolynomial.eval b)).eval x = 0).card ≤ k := by
-        intro b hb
-        rw [Finset.mem_filter] at hb
-        let qb : Polynomial R := Q.map (MvPolynomial.eval b)
-        have hqb_ne : qb ≠ 0 := by
-          intro hzero
-          have hc : qb.coeff k = 0 := by simp [hzero]
-          rw [Polynomial.coeff_map] at hc
-          exact hb.2 hc
-        have hqb_deg : qb.natDegree ≤ k := Polynomial.natDegree_map_le
-        exact (card_roots_in_finset_le qb hqb_ne S).trans hqb_deg
-      calc
-        ∑ b ∈ B₁, (S.filter fun x => (Q.map (MvPolynomial.eval b)).eval x = 0).card
-            ≤ ∑ _b ∈ B₁, k := Finset.sum_le_sum hterm
-        _ = B₁.card * k := by simp
-        _ ≤ B.card * k := Nat.mul_le_mul_right k (Finset.card_filter_le _ _)
-        _ = S.card ^ n * k := by rw [hB_card]
-    have hIH : S.card * B₀.card ≤ (d - k) * S.card ^ n :=
-      schwartz_zippel L hL hL_deg S
+`S.card * |{a ∈ S^n | P(a) = 0}| ≤ d * S.card ^ n`.
+Derived directly from Mathlib's `MvPolynomial.schwartz_zippel_totalDegree`. -/
+theorem schwartz_zippel {R : Type*} [CommRing R] [IsDomain R] [DecidableEq R]
+    {n d : ℕ} (P : MvPolynomial (Fin n) R) (hP : P ≠ 0) (hdeg : P.totalDegree ≤ d)
+    (S : Finset R) :
+    S.card * ((Fintype.piFinset fun _ : Fin n => S).filter fun a =>
+      MvPolynomial.eval a P = 0).card ≤ d * S.card ^ n := by
+  obtain rfl | hS := S.eq_empty_or_nonempty
+  · simp
+  · have hsz := MvPolynomial.schwartz_zippel_totalDegree hP S
+    have hS_pos : (0 : ℚ≥0) < S.card := Nat.cast_pos.2 hS.card_pos
+    have hSn_pos : (0 : ℚ≥0) < (S.card : ℚ≥0) ^ n := pow_pos hS_pos n
+    rw [div_le_div_iff₀ hSn_pos hS_pos] at hsz
+    have hnat : ((Fintype.piFinset fun _ : Fin n => S).filter fun a =>
+        MvPolynomial.eval a P = 0).card * S.card ≤ P.totalDegree * S.card ^ n := by
+      exact_mod_cast hsz
     calc
-      S.card * ((Fintype.piFinset fun _ : Fin (n + 1) => S).filter fun a =>
+      S.card * ((Fintype.piFinset fun _ : Fin n => S).filter fun a =>
           MvPolynomial.eval a P = 0).card
-          = S.card * ((∑ b ∈ B₀, (S.filter fun x => (Q.map (MvPolynomial.eval b)).eval x = 0).card) +
-              (∑ b ∈ B₁, (S.filter fun x => (Q.map (MvPolynomial.eval b)).eval x = 0).card)) := by
-            rw [hzeros_eq, hsplit]
-      _ ≤ S.card * (B₀.card * S.card + S.card ^ n * k) :=
-            Nat.mul_le_mul_left _ (Nat.add_le_add hsum0 hsum1)
-      _ = (S.card * B₀.card) * S.card + k * S.card ^ (n + 1) := by
-            rw [pow_succ]; ring
-      _ ≤ ((d - k) * S.card ^ n) * S.card + k * S.card ^ (n + 1) :=
-            Nat.add_le_add_right (Nat.mul_le_mul_right _ hIH) _
-      _ = ((d - k) + k) * S.card ^ (n + 1) := by
-            rw [pow_succ]; ring
-      _ = d * S.card ^ (n + 1) := by
-            rw [Nat.sub_add_cancel hk_le]
+          = ((Fintype.piFinset fun _ : Fin n => S).filter fun a =>
+              MvPolynomial.eval a P = 0).card * S.card := mul_comm _ _
+      _ ≤ P.totalDegree * S.card ^ n := hnat
+      _ ≤ d * S.card ^ n := Nat.mul_le_mul_right _ hdeg
 
 /-- **Schwartz–Zippel Lemma** (rational probability form):
 For a nonempty finite subset `S` of an integral domain `R`, a nonzero polynomial `P` of total
