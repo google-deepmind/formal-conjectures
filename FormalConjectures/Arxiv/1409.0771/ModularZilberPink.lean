@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Modular Zilber–Pink conjecture
@@ -96,6 +98,8 @@ Section 3.2 describes the special subvarieties of $Y(1)^n$.
 - [J. Pila, *Point-counting and the Zilber–Pink conjecture*, Cambridge Tracts in Math. 228,
   Cambridge Univ. Press (2022)](https://doi.org/10.1017/9781009170314)
 -/
+
+@[expose] public section
 
 open TopologicalSpace UpperHalfPlane ModularForm
 open scoped MatrixGroups

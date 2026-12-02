@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Modular Schanuel conjecture
@@ -60,6 +62,8 @@ by *Vahagn Aslanyan, Sebastian Eterović, Jonathan Kirby*, Israel J. Math. 253 (
   2587–2605](https://doi.org/10.1215/00127094-3620005)
   ([arXiv](https://arxiv.org/abs/1412.8255))
 -/
+
+@[expose] public section
 
 open IntermediateField UpperHalfPlane ModularForm
 open scoped MatrixGroups
