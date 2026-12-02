@@ -121,7 +121,7 @@ one-dimensional socle (equivalently, is Gorenstein) if and only if `d = 2` and
 [arxiv/2005.12953](https://arxiv.org/abs/2005.12953) unconditionally and in all characteristics.
 -/
 @[category research solved, AMS 13, formal_proof using lean4 at
-  "https://github.com/shubhamphal/arxiv-2005-12953/blob/2f7d0b20a2e929789d1a6a592a00aa0034c5e4ea/Arxiv200512953.lean#L5838"]
+  "https://github.com/shubhamphal/arxiv-2005-12953/blob/565b8d42b41446ed50aad0be6a76e86278de8f39/Arxiv200512953.lean#L5928"]
 theorem generic_equigenerated_gorenstein_iff :
     ∀ (K : Type u) [Field K], ∀ n d r : ℕ, 2 ≤ n → 2 ≤ d → n + 2 ≤ r →
       (OneDimensionalSocle K n d r ↔ d = 2 ∧ r = Nat.choose (n + 1) 2 - 1) := by
@@ -135,7 +135,7 @@ for all `n ≥ 2`, `d ≥ 2`, and `r ≥ n + 1`, `GenericQuotient K n d r` has o
 and only if `d = 2` and `r = Nat.choose (n + 1) 2 - 1`.
 -/
 @[category research solved, AMS 13, formal_proof using lean4 at
-  "https://github.com/shubhamphal/arxiv-2005-12953/blob/2f7d0b20a2e929789d1a6a592a00aa0034c5e4ea/Arxiv200512953.lean#L5808"]
+  "https://github.com/shubhamphal/arxiv-2005-12953/blob/565b8d42b41446ed50aad0be6a76e86278de8f39/Arxiv200512953.lean#L5898"]
 theorem generic_equigenerated_gorenstein_iff_ge_succ :
     ∀ (K : Type u) [Field K], ∀ n d r : ℕ, 2 ≤ n → 2 ≤ d → n + 1 ≤ r →
       (OneDimensionalSocle K n d r ↔ d = 2 ∧ r = Nat.choose (n + 1) 2 - 1) := by
@@ -148,7 +148,7 @@ A generic equigenerated almost complete intersection (`r = n + 1`) of forms of d
 equigenerated setting).
 -/
 @[category research solved, AMS 13, formal_proof using lean4 at
-  "https://github.com/shubhamphal/arxiv-2005-12953/blob/2f7d0b20a2e929789d1a6a592a00aa0034c5e4ea/Arxiv200512953.lean#L5820"]
+  "https://github.com/shubhamphal/arxiv-2005-12953/blob/565b8d42b41446ed50aad0be6a76e86278de8f39/Arxiv200512953.lean#L5910"]
 theorem generic_almost_ci_not_gorenstein :
     ∀ (K : Type u) [Field K], ∀ n d : ℕ, 2 ≤ n → 2 ≤ d →
       ¬ OneDimensionalSocle K n d (n + 1) := by
@@ -164,7 +164,7 @@ palindromic of degree `s`, vanishes above `s`, and equals the coefficient of `z^
 `(1 - z^d)^r / (1 - z)^n` for every `t ≤ s`.
 -/
 @[category research solved, AMS 13, formal_proof using lean4 at
-  "https://github.com/shubhamphal/arxiv-2005-12953/blob/2f7d0b20a2e929789d1a6a592a00aa0034c5e4ea/Arxiv200512953.lean#L5317"]
+  "https://github.com/shubhamphal/arxiv-2005-12953/blob/565b8d42b41446ed50aad0be6a76e86278de8f39/Arxiv200512953.lean#L5406"]
 theorem generic_gorenstein_froberg_hilbert (K : Type u) [Field K] {n d r : ℕ}
     (hn : 2 ≤ n) (hd : 2 ≤ d) (hr : n + 1 ≤ r) (hsoc : OneDimensionalSocle K n d r) :
     ∃ s : ℕ, d ≤ s ∧ s + 1 ≤ n * (d - 1) ∧
