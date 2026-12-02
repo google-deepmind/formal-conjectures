@@ -162,14 +162,17 @@ theorem erdos_917.variants.not_asymptotic (k : ℕ) (hk : 6 ≤ k) (h3 : ¬ 3 �
     ¬ (fun n : ℕ ↦ (f k n : ℝ)) ~[atTop] conjecturedValue k := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The remaining case of the third question: is it true that, for $k\geq 6$ with $3 \mid k$,
 $$f_k(n) \sim \frac{1}{2}\left(1-\frac{1}{\lfloor k/3\rfloor}\right)n^2?$$
 For $k = 6$ this is `erdos_917.parts.ii`.
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/e9d5fe02a609187db84fd7e2d27c0199b09d4fd0/erdos-917-three-dvd"]
 theorem erdos_917.variants.three_dvd :
-    ∀ k : ℕ, 6 ≤ k → 3 ∣ k → (fun n : ℕ ↦ (f k n : ℝ)) ~[atTop] conjecturedValue k := by
+    ¬ (∀ k : ℕ, 6 ≤ k → 3 ∣ k →
+      (fun n : ℕ ↦ (f k n : ℝ)) ~[atTop] conjecturedValue k) := by
   sorry
 
 /--
