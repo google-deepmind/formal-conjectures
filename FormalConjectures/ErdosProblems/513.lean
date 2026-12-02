@@ -65,12 +65,13 @@ theorem erdos_513 : maxTermConstant = erdos_513.answer := by
 theorem erdos_513.variants.upper_bound : ∃ c > 0, maxTermConstant ≤ 2 / π - c := by
   sorry
 
-/-- The best known lower bound `0.5850788196744`, due to Röhrig [R2026b] and independently
-verified by Canli [Can2026d]. Earlier bounds are `> 1 / 2` (Kövári, unpublished), `> 4 / 7`
-[ClHa64], `> 0.5850724` [HT2026], and `> 0.5850788` [S2026]. The bound does not hold for every
-`f`: for `f = exp` the `liminf` is `0`. -/
+/-- The best known lower bound, due to Röhrig [R2026b] and independently verified by Canli
+[Can2026d]. The source records `0.5850788196744`; following the repository convention for
+known bounds, the statement rounds it down to ten decimal places. Earlier bounds are `> 1 / 2`
+(Kövári, unpublished), `> 4 / 7` [ClHa64], `> 0.5850724` [HT2026], and `> 0.5850788` [S2026].
+The bound does not hold for every `f`: for `f = exp` the `liminf` is `0`. -/
 @[category research solved, AMS 30]
-theorem erdos_513.variants.lower_bound : maxTermConstant > 0.5850788196744 := by
+theorem erdos_513.variants.lower_bound : maxTermConstant > 0.5850788196 := by
   sorry
 
 end Erdos513
