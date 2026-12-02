@@ -39,21 +39,17 @@ def admissibleErrors (k : ℕ) : Set ℝ :=
   {c | 0 ≤ c ∧ ∀ n : ℕ, 0 < n → ∀ A : Fin k → Matrix (Fin n) (Fin n) ℂ,
     (∀ j, ‖A j‖ ≤ 1) → CFC.abs (∑ j, A j) ≤ c • 1 + ∑ j, CFC.abs (A j)}
 
-set_option linter.style.formal_proof_palomar false in
 /-- The least dimension-independent additive error for $k\ge 2$ contractions is $k/4$.
 Bourin and Lee proved the bound and its sharpness for even $k$ and conjectured sharpness
 for odd $k>1$. -/
-@[category research solved, AMS 15 47, formal_proof using lean4 at
-  "https://github.com/sgstepaniants/OpenProblemsInNLA/blob/901ba5ffad3b57557b60c7360df67659d8b8aa21/matrix-inequalities-and-norms/MI-03/lean/Solution.lean#L64-L67"]
+@[category research solved, AMS 15 47]
 theorem sharp_contraction_error (k : ℕ) (hk : 2 ≤ k) :
     IsLeast (admissibleErrors k) ((k : ℝ) / 4) := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- Colbrook's two-dimensional example attains the error $k/4$ on the first coordinate
 for every $k\ge 2$. -/
-@[category research solved, AMS 15 47, formal_proof using lean4 at
-  "https://github.com/sgstepaniants/OpenProblemsInNLA/blob/901ba5ffad3b57557b60c7360df67659d8b8aa21/matrix-inequalities-and-norms/MI-03/lean/Solution.lean#L50-L60"]
+@[category research solved, AMS 15 47]
 theorem sharp_contraction_error.variants.two_dimensional (k : ℕ) (hk : 2 ≤ k) :
     ∃ A : Fin k → Matrix (Fin 2) (Fin 2) ℂ, (∀ j, ‖A j‖ = 1) ∧
       CFC.abs (∑ j, A j) - ∑ j, CFC.abs (A j) =
