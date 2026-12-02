@@ -11,6 +11,10 @@ Use these detailed guides when the task needs them:
 - [PROOFS.md](PROOFS.md) for proofs and `formal_proof` claims
 - [STATEMENTS.md](STATEMENTS.md) for adding and reviewing statements
 
+Do not disable the Palomar entry linter (`linter.style.formal_proof_palomar`). For a
+`research solved` problem, link `formal_proof` to a [Palomar](https://palomar-registry.org/)
+entry. If no entry exists, create one first, then link to it.
+
 ## Start with existing code
 
 Follow the style of an existing file. Start by copying one from the same directory.
