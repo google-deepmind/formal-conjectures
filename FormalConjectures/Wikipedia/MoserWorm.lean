@@ -123,12 +123,13 @@ theorem convex_mosers_worm_problem_bound_attained :
   sorry
 
 /--
-There is a convex set of area at most `0.24633224` that covers all worms.
+There is a convex set of area at most `0.2463322373` that covers all worms.
 
-Keller [K2026] proves the bound `0.2463322372…`; the statement rounds it up to eight decimal
-places so that it does not strengthen the bound. The paper's covers allow reflections, but the
-reflection of a unit arc is a unit arc, so they also cover every unit arc by a rotation and a
-translation.
+Keller [K2026] proves the exact bound
+`7170601298323360123534337 / 29109471743520000000000000 = 0.24633223720109…`; the statement
+rounds it up at the tenth decimal place so that it does not strengthen the bound. The paper's
+covers allow reflections, but the reflection of a unit arc is a unit arc, so they also cover
+every unit arc by a rotation and a translation.
 
 *Reference:*
 Keller, Ethan. "Improved bounds for universal convex covers of unit arcs."
@@ -136,7 +137,7 @@ arXiv:2609.21968v1, 18 September 2026.
 -/
 @[category research solved, AMS 52]
 theorem convex_mosers_worm_problem_upper_bound :
-    ∃ X ∈ WormCovers, Convex ℝ X ∧ volume X ≤ 0.24633224 := by
+    ∃ X ∈ WormCovers, Convex ℝ X ∧ volume X ≤ 0.2463322373 := by
   sorry
 
 /--
