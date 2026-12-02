@@ -87,7 +87,6 @@ noncomputable def freqMinTriangles [Nonempty V] (G : SimpleGraph V)
     [DecidableRel G.Adj] : ℕ :=
   (Finset.univ.filter fun v => numTrianglesAtVertex G v = minTrianglesAtVertex G).card
 
-set_option linter.style.formal_proof_palomar false in
 /--
 WOWII [Conjecture 431a](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
 states that every connected graph $G$ on $n > 3$ vertices satisfies
@@ -107,8 +106,7 @@ vertices $v$ with $T(v) = T_{\min}(G)$ (the frequency reading). The variant
 The conjecture is false. The graph `I?bnVrwyW` gives $4 \le 2 + 0 + 1$. Under this reading it
 is the unique smallest counterexample up to isomorphism.
 -/
-@[category research solved, AMS 5,
-  formal_proof using lean4 at "https://zenodo.org/records/24559666/files/GraphConjecture431aDisproof.lean"]
+@[category research solved, AMS 5]
 theorem conjecture431a :
     ¬ ∀ (V : Type) [Fintype V] [DecidableEq V] [Nonempty V]
       (G : SimpleGraph V) [DecidableRel G.Adj],
@@ -118,7 +116,6 @@ theorem conjecture431a :
             freqMinTriangles G := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 WOWII Conjecture 431a with $|T_{\min}(G)|$ read as the value $T_{\min}(G)$, the smallest
 number of triangles that contain a vertex:
@@ -128,8 +125,7 @@ This reading already fails on six vertices. Attach a pendant vertex to a vertex 
 part of size three of $K_{2,3}$. The result has $i(G) = 3$, but the bound is $2 + 0 + 0$.
 The graph `I?bnVrwyW` also refutes this reading, with $4 \le 2 + 0 + 0$.
 -/
-@[category research solved, AMS 5,
-  formal_proof using lean4 at "https://zenodo.org/records/24559666/files/GraphConjecture431aDisproof.lean"]
+@[category research solved, AMS 5]
 theorem conjecture431a.variants.min_value :
     ¬ ∀ (V : Type) [Fintype V] [DecidableEq V] [Nonempty V]
       (G : SimpleGraph V) [DecidableRel G.Adj],
