@@ -148,6 +148,14 @@ embeds in every higher dimension. -/
 theorem borsukDimensionConstant_upper_bound : borsukDimensionConstant ≤ 9 := by
   sorry
 
+def borsukDimensionConstant_eq.answer : ℕ := sorry
+
+/-- What is the smallest dimension in which Borsuk's conjecture fails? -/
+@[category research open, question value, AMS 52]
+theorem borsukDimensionConstant_eq :
+    borsukDimensionConstant = borsukDimensionConstant_eq.answer := by
+  sorry
+
 set_option linter.style.formal_proof_palomar false in
 /--
 **Borsuk's conjecture** fails in the formerly open range $4 \leq n \leq 62$: it is not the case
