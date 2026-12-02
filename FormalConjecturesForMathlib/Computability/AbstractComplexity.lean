@@ -32,11 +32,15 @@ complexity theory directly over Mathlib's acceptable numbering `Nat.Partrec.Code
 
 1. `BlumMeasure` & `evalnBlumMeasure`: Blum's two axioms instantiated concretely on
    Mathlib's `Nat.Partrec.Code.evaln` step-indexed fuel.
-2. `borodin_gap_theorem`: The Borodin–Trakhtenbrot Gap Theorem (1964/1972) via Asperti's
-   bounded pigeonhole search — for any Blum measure `M`, any total computable stretch `g`
-   with `∀ k, k ≤ g k`, and any computable floor `r`, there exists a total computable
-   bound `t ≥ r` with `BlumIndexClass M t = BlumIndexClass M (g ∘ t)` and
-   `BlumClass M t = BlumClass M (g ∘ t)`.
+2. `borodin_gap_theorem`: A variant of Borodin's Corollary 3.8 (Borodin–Trakhtenbrot Gap
+   Theorem, 1964/1972) via Asperti's bounded pigeonhole search (§5.1) — for any Blum measure
+   `M`, any total computable stretch `g` with `∀ k, k ≤ g k`, and any total computable floor
+   `r`, there exists a total computable bound `t` with `∀ x, r x ≤ t x` such that for each
+   program, its cost avoids `(t x, g (t x)]` for all sufficiently large `x`, yielding
+   `BlumIndexClass M t = BlumIndexClass M (g ∘ t)` and `BlumClass M t = BlumClass M (g ∘ t)`.
+   (Compared to Borodin 1972, Corollary 3.8 gives an increasing witness rather than pointwise
+   domination of `r`, and §2 Definition 2.4 restricts index classes to everywhere-halting
+   programs, whereas `BlumIndexClass` admits programs halting on all sufficiently large inputs.)
 3. `blum_recursive_relatedness`: Blum's Recursive Relatedness Theorem (1967, Theorem 3) —
    any two Blum complexity measures on `Nat.Partrec.Code` bound each other via a single
    computable function `r : ℕ → ℕ → ℕ` almost everywhere.
@@ -152,7 +156,10 @@ noncomputable def evalnBlumMeasure : BlumMeasure where
       (PrimrecRel.comp Primrec.nat_lt (Primrec.const 0) Primrec.snd).decide
     exact (Primrec.and.comp (Primrec.and.comp hpos hev) hprev).to_comp
 
-/-- The set of program codes whose Blum cost is eventually bounded by `f`. -/
+/-- The set of program codes whose Blum cost is defined and bounded by `f` on all sufficiently
+large inputs. Note that unlike Borodin (1972, §2, Definition 2.4), which restricts index classes
+to programs halting everywhere, `BlumIndexClass` admits programs that halt on all sufficiently
+large inputs. -/
 def BlumIndexClass (M : BlumMeasure) (f : ℕ → ℕ) : Set Code :=
   { c | ∀ᶠ x in atTop, ∃ m ∈ M.cost c x, m ≤ f x }
 
@@ -344,12 +351,20 @@ end ComputableLoops
 
 section BorodinGap
 
-/-- **Borodin–Trakhtenbrot Gap Theorem (1964/1972):**
+/-- **Borodin–Trakhtenbrot Gap Theorem (1964/1972; variant of Borodin's Corollary 3.8):**
 For any Blum complexity measure `M`, any total computable stretch `g : ℕ → ℕ` with
 `∀ k, k ≤ g k`, and any total computable lower bound `r : ℕ → ℕ`, there exists a total
-computable bound `t : ℕ → ℕ` with `∀ x, r x ≤ t x` such that no program's cost lands in
-`(t x, g (t x)]` for large `x`, hence `BlumIndexClass M t = BlumIndexClass M (g ∘ t)` and
-`BlumClass M t = BlumClass M (g ∘ t)`. -/
+computable bound `t : ℕ → ℕ` with `∀ x, r x ≤ t x` such that for each program, its cost avoids
+`(t x, g (t x)]` for all sufficiently large `x` (the search at input `x` only checks program
+indices below `x`, so the cutoff depends on the program, matching the quantifier order in
+Asperti's formal gap theorem, §5.1), hence `BlumIndexClass M t = BlumIndexClass M (g ∘ t)` and
+`BlumClass M t = BlumClass M (g ∘ t)`.
+
+*Comparison with Borodin (1972):* Corollary 3.8 gives an increasing witness `t`, whereas this
+variant requires pointwise domination `∀ x, r x ≤ t x`. Also, Borodin's index class
+(§2, Definition 2.4) requires programs to halt everywhere, whereas `BlumIndexClass` admits
+programs that halt on all sufficiently large inputs (making the index-class equality stronger
+in that respect). -/
 theorem borodin_gap_theorem (M : BlumMeasure) {g r : ℕ → ℕ}
     (hg : Computable g) (hg_ge : ∀ k, k ≤ g k) (hr : Computable r) :
     ∃ t : ℕ → ℕ, Computable t ∧ (∀ x, r x ≤ t x) ∧
