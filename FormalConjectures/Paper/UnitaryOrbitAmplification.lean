@@ -166,8 +166,17 @@ theorem unitary_orbit_amplification.variants.order_two (k : ℕ) (hk : 0 < k)
     orbitDist (amplify k A) (amplify k B) = orbitDist A B := by
   sorry
 
+/-- Marcoux, Sarkowicz and Zhang, Corollary 3.5. Finite repetition preserves the orbit
+distance of self-adjoint matrices of every positive order. -/
+@[category research solved, AMS 15 47]
+theorem unitary_orbit_amplification.variants.selfAdjoint {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
+    (A B : Mat (Fin n)) (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B) :
+    orbitDist (amplify k A) (amplify k B) = orbitDist A B := by
+  sorry
+
 /-- Finite repetition preserves the orbit distance when the spectra of two normal matrices lie
-on circles with a common center. -/
+on circles with a common center.
+[Circle statement](https://github.com/frido22/formal-conjectures/blob/4e41c9f7fde66a34126922d1e5828a6c62ccfbd5/AmplificationProof.lean#L41-L47). -/
 @[category research solved, AMS 15 47]
 theorem unitary_orbit_amplification.variants.concentric_circles {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
     (A B : Mat (Fin n)) (hA : IsStarNormal A) (hB : IsStarNormal B)
@@ -177,20 +186,13 @@ theorem unitary_orbit_amplification.variants.concentric_circles {n k : ℕ} (hn 
   sorry
 
 /-- Finite repetition preserves the orbit distance when the spectra of two normal matrices lie
-on perpendicular lines through $c$. -/
+on perpendicular lines through $c$.
+[Perpendicular-line statement](https://github.com/frido22/formal-conjectures/blob/4e41c9f7fde66a34126922d1e5828a6c62ccfbd5/AmplificationProof.lean#L59-L65). -/
 @[category research solved, AMS 15 47]
 theorem unitary_orbit_amplification.variants.perpendicular_lines {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
     (A B : Mat (Fin n)) (hA : IsStarNormal A) (hB : IsStarNormal B)
     (c u : ℂ) (ha : spectrum ℂ A ⊆ Set.range (fun t : ℝ ↦ c + u * t))
     (hb : spectrum ℂ B ⊆ Set.range (fun t : ℝ ↦ c + u * (Complex.I * t))) :
-    orbitDist (amplify k A) (amplify k B) = orbitDist A B := by
-  sorry
-
-/-- Marcoux, Sarkowicz and Zhang, Corollary 3.5. Finite repetition preserves the orbit
-distance of self-adjoint matrices of every positive order. -/
-@[category research solved, AMS 15 47]
-theorem unitary_orbit_amplification.variants.selfAdjoint {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
-    (A B : Mat (Fin n)) (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B) :
     orbitDist (amplify k A) (amplify k B) = orbitDist A B := by
   sorry
 
