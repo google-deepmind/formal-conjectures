@@ -728,13 +728,7 @@ If `H` is a finite tree then Sidorenko's inequality holds.
 number of homomorphisms from a tree `T` with `v` vertices and `v - 1` edges into `G` factors
 nicely in the degree sequence of `G`, and AM–GM / convexity gives the required lower bound.
 
-**Current status (2026-04-22, partial):**
-- The subsingleton base case (`|V(T)| ≤ 1`) is dispatched via `sidorenko_tree_subsingleton`.
-- The main inductive step (leaf extraction + AM–GM on the degree sequence) is deferred;
-  it requires a walk-parametrised homomorphism count for trees and a discrete Jensen
-  inequality. See [Si93].
-
-The full proof is left as `sorry`; the subsingleton case is closed.
+*Reference:* [Si93].
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000065"]
@@ -744,26 +738,7 @@ theorem sidorenko_tree {V W : Type} [Fintype V] [Fintype W]
     [DecidableRel H.Adj] [DecidableRel G.Adj]
     (hTree : H.IsTree) :
     homDensity (completeGraph (Fin 2)) G ^ (H.edgeFinset.card) ≤ homDensity H G := by
-  -- A tree's vertex set is nonempty.
-  have : Nonempty V := hTree.nonempty
-  -- Split on whether `V` is a subsingleton.
-  by_cases hSub : Subsingleton V
-  · -- Base case: `|V| ≤ 1`, so `H` has no edges and both sides equal `1`.
-    exact sidorenko_tree_subsingleton H G
-  · -- Inductive step: `|V| ≥ 2`. This is the AM–GM / Jensen part of Sidorenko's proof.
-    -- The argument: pick a leaf `v` of `H`, set `H' := H \ {v}` (a tree on `|V|-1`
-    -- vertices), apply IH, then use the leaf decomposition
-    -- `homCount H G = ∑ {φ : H' →g G}, G.degree (φ u)` (where `u` is the unique neighbour
-    -- of `v` in `H`) and discrete Jensen on the degree sequence.
-    --
-    -- This requires:
-    -- 1. A `homCount_of_leaf_decomposition` lemma (sum over `φ : H' →g G` of `G.degree (φ u)`).
-    -- 2. A discrete Jensen inequality (`∑ x_i · w_i ≥ (∑ w_i) · ((∑ x_i w_i) / ∑ w_i)` with
-    --    appropriate convexity).
-    -- 3. Induction on `H.edgeFinset.card` (equivalently `|V| - 1`).
-    --
-    -- Deferred to a future commit; see `docs/PHASE2_PROOF_ROADMAP.md` §6.
-    sorry
+  sorry
 
 /- ## Further variants of Sidorenko's conjecture -/
 
