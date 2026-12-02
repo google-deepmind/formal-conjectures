@@ -66,27 +66,23 @@ noncomputable def Mlambda : Finset V :=
 def closedNbhd (S : Finset V) : Finset V :=
   S ∪ univ.filter (fun v => ∃ u ∈ S, G.Adj u v)
 
-set_option linter.style.formal_proof_palomar false in
 /--
 WOWII [Conjecture 421c](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/):
 if $G$ is a connected graph on $n > 3$ vertices, then
 $i(G) \le \gamma(G)(|N[M_\lambda]| - 3)$.
 -/
-@[category research solved, AMS 5, formal_proof using lean4 at
-  "https://zenodo.org/records/24652040/files/GraphConjecture421bc.lean"]
+@[category research solved, AMS 5]
 theorem conjecture421c (hG : G.Connected) (hcard : 3 < Fintype.card V) :
     (G.indepDominationNumber : ℤ) ≤
       (G.dominationNumber : ℤ) * (((closedNbhd G (Mlambda G)).card : ℤ) - 3) := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 A stronger form of WOWII Conjecture 421c:
 $i(G) \le 1 + (\gamma(G) - 1)(|N[M_\lambda]| - 3)$
 for every connected graph $G$ on $n > 3$ vertices.
 -/
-@[category research solved, AMS 5, formal_proof using lean4 at
-  "https://zenodo.org/records/24652040/files/GraphConjecture421bc.lean"]
+@[category research solved, AMS 5]
 theorem conjecture421c.variants.strong (hG : G.Connected) (hcard : 3 < Fintype.card V) :
     G.indepDominationNumber ≤
       1 + (G.dominationNumber - 1) * ((closedNbhd G (Mlambda G)).card - 3) := by

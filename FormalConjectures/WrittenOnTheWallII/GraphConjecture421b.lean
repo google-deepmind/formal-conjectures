@@ -60,27 +60,23 @@ def edgeNbhdMax : ℕ :=
   ((univ ×ˢ univ).filter (fun p : V × V => G.Adj p.1 p.2)).sup
     (fun p => (G.neighborFinset p.1 ∪ G.neighborFinset p.2).card)
 
-set_option linter.style.formal_proof_palomar false in
 /--
 WOWII [Conjecture 421b](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/):
 if $G$ is a connected graph on $n > 3$ vertices, then
 $i(G) \le \gamma(G) \cdot \lfloor |N_{\max}(e)| / 2 - 1 \rfloor$.
 -/
-@[category research solved, AMS 5, formal_proof using lean4 at
-  "https://zenodo.org/records/24652040/files/GraphConjecture421bc.lean"]
+@[category research solved, AMS 5]
 theorem conjecture421b (hG : G.Connected) (hcard : 3 < Fintype.card V) :
     (G.indepDominationNumber : ℤ) ≤
       (G.dominationNumber : ℤ) * ⌊((edgeNbhdMax G : ℚ) / 2 - 1)⌋ := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 A stronger form of WOWII Conjecture 421b:
 $i(G) \le 1 + (\gamma(G) - 1)(\lfloor |N_{\max}(e)| / 2 \rfloor - 1)$
 for every connected graph $G$ on $n > 3$ vertices.
 -/
-@[category research solved, AMS 5, formal_proof using lean4 at
-  "https://zenodo.org/records/24652040/files/GraphConjecture421bc.lean"]
+@[category research solved, AMS 5]
 theorem conjecture421b.variants.strong (hG : G.Connected) (hcard : 3 < Fintype.card V) :
     G.indepDominationNumber ≤ 1 + (G.dominationNumber - 1) * (edgeNbhdMax G / 2 - 1) := by
   sorry
