@@ -289,8 +289,10 @@ theorem local_fourier_uniformity.variants.sup_outside (H : ℕ → ℕ)
 /-- **Local Fourier uniformity at power scales** [MRT18, Theorem 1.2]: for fixed
 $\theta \in (0, 1)$ and $H = X^{\theta}$,
 $\int_X^{2X} \sup_\alpha |\sum_{x < n \le x + H} \lambda(n) e(-\alpha n)| \, dx = o(XH)$.
-Stated with the integer sum over $X \le x < 2X$ and $H = \lfloor X^\theta \rfloor$ (the sum over
-$x < n \le x + X^{\theta}$ only depends on $\lfloor X^\theta \rfloor$). -/
+Stated with the integer sum over $X \le x < 2X$ and $H = \lfloor X^\theta \rfloor$. For integer $x$
+the sum over $x < n \le x + X^{\theta}$ only depends on $\lfloor X^\theta \rfloor$; for the real $x$
+of [MRT18] flooring can remove one endpoint term, and passing from the integral to the integer sum
+changes the total by $O(X) = o(XH)$, so the limit below is unaffected. -/
 @[category research solved, AMS 11]
 theorem local_fourier_uniformity.variants.power_scale (θ : ℝ) (hθ₀ : 0 < θ) (hθ₁ : θ < 1) :
     Tendsto (fun X : ℕ ↦ ordAvg liouvilleC ⌊(X : ℝ) ^ θ⌋₊ X) atTop (𝓝 0) := by
