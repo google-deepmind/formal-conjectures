@@ -101,10 +101,10 @@ theorem divisorProblemExponent_lower_bound : (1 / 4 : ℝ) ≤ divisorProblemExp
   sorry
 
 /-- The upper bound of Li and Yang [LY23]: the divisor problem exponent is at most
-`0.3144831759741`. -/
+`0.3144831759741…`, recorded as `0.3144831760` after rounding up at the tenth decimal. -/
 @[category research solved, AMS 11]
 theorem divisorProblemExponent_upper_bound :
-    divisorProblemExponent ≤ 0.3144831759741 := by
+    divisorProblemExponent ≤ 0.3144831760 := by
   sorry
 
 def divisorProblemExponent_eq.answer : ℝ := sorry
