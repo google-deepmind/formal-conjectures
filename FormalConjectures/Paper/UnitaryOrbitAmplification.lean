@@ -150,6 +150,19 @@ theorem orbitDist_amplify_scalar (k : ℕ) [NeZero k] (A : Mat ι) (z : ℂ) :
     (amplify (ι := ι) k).commutes z
   rw [hz, orbitDist_scalar, orbitDist_scalar, ← hz, ← map_sub, norm_amplify]
 
+/-- In every order at least three, two diagonal matrices with simple, disjoint spectra have
+unitary-orbit distance $36$ at every positive copy count. Every permutation of their eigenvalues
+has maximum error strictly greater than $36$ in this normalization.
+[Construction extending Krause's example](https://github.com/frido22/formal-conjectures/blob/7ea730ba676ad249ce5ccb09a32d2955e988f738/AmplificationProof/KrauseExtension.lean#L111-L169). -/
+@[category research solved, AMS 15 47]
+theorem exists_simple_disjoint_spectra_with_matching_gap (n : ℕ) :
+    ∃ a b : Fin (3 + n) → ℂ, Function.Injective a ∧ Function.Injective b ∧
+      (∀ i j, a i ≠ b j) ∧
+      (∀ k : ℕ, 0 < k →
+        orbitDist (amplify k (Matrix.diagonal a)) (amplify k (Matrix.diagonal b)) = 36) ∧
+      ∀ σ : Equiv.Perm (Fin (3 + n)), ∃ i, 36 < ‖a i - b (σ i)‖ := by
+  sorry
+
 /-- Marcoux and Zhang, Question 5.4. For normal matrices of order $n\ge 3$, does the
 operator-norm distance between their unitary orbits stay the same after $k\ge 2$ repetitions? -/
 @[category research open, question, AMS 15 47]
