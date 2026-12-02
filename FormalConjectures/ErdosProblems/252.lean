@@ -46,8 +46,10 @@ namespace Erdos252
 /-- The series `∑ σ k n / n!`. -/
 noncomputable def erdos_252_sum (k : ℕ) : ℝ := ∑' n, σ k n / (n ! : ℝ)
 
+set_option linter.style.formal_proof_palomar false in
 /-- Erdős Problem 252: irrationality of the sum for a given $k$. -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/e9d5fe02a609187db84fd7e2d27c0199b09d4fd0/erdos-252"]
 theorem erdos_252 :
     ∀ k ≥ 1, Irrational (erdos_252_sum k) := by
   sorry
@@ -78,8 +80,10 @@ theorem erdos_252.variants.k_eq_three : Irrational (erdos_252_sum 3) := by
 theorem erdos_252.variants.k_eq_four : Irrational (erdos_252_sum 4) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- For a fixed `k ≥ 5`, is `∑ σ k n / n!` irrational?. -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/e9d5fe02a609187db84fd7e2d27c0199b09d4fd0/erdos-252"]
 theorem erdos_252.variants.k_ge_five :
     ∀ k ≥ 5, Irrational (erdos_252_sum k) := by
   sorry
