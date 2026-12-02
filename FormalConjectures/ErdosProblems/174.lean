@@ -90,12 +90,15 @@ theorem erdos_174.variants.spherical {n : ℕ} (A : Set (EuclideanSpace ℝ (Fin
     (hA : IsRamsey A) : EuclideanGeometry.Cospherical A := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Graham has conjectured that every spherical set is Ramsey.
 -/
-@[category research open, AMS 5 52]
-theorem erdos_174.variants.graham {n : ℕ} (A : Set (EuclideanSpace ℝ (Fin n)))
-    (hA : A.Finite) (hs : EuclideanGeometry.Cospherical A) : IsRamsey A := by
+@[category research solved, AMS 5 52,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/e9d5fe02a609187db84fd7e2d27c0199b09d4fd0/erdos-174"]
+theorem erdos_174.variants.graham :
+    ¬ ∀ {n : ℕ} (A : Set (EuclideanSpace ℝ (Fin n))),
+      A.Finite → EuclideanGeometry.Cospherical A → IsRamsey A := by
   sorry
 
 /--
