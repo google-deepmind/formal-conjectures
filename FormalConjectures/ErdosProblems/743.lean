@@ -45,6 +45,8 @@ public import FormalConjecturesUtil
 
 open Filter SimpleGraph
 
+attribute [local instance] Classical.propDecidable
+
 namespace Erdos743
 
 /-- `IsPacking n S T` says that the graphs `T k`, for `k ∈ S`, pack into the complete graph
@@ -81,6 +83,74 @@ theorem sum_Icc_two_sub_one (n : ℕ) : ∑ k ∈ Finset.Icc 2 n, (k - 1) = n.ch
         show (n + 1).choose 2 = n.choose 1 + n.choose 2 from Nat.choose_succ_succ n 1,
         Nat.choose_one_right]
       omega
+
+/-- A tree on `k` vertices has `k - 1` edges, in the exact form the summation needs. -/
+@[category API, AMS 5]
+theorem tree_edgeFinset_card {k : ℕ} {G : SimpleGraph (Fin k)} (hG : G.IsTree) :
+    G.edgeFinset.card = k - 1 := by
+  classical
+  have h := hG.card_edgeFinset
+  simp only [Fintype.card_fin] at h
+  omega
+
+/-- The edge counts of trees `T_2, …, T_n` add up to `n.choose 2`, the number of edges of `K_n`. -/
+@[category API, AMS 5]
+theorem sum_tree_edges (n : ℕ) (T : (k : ℕ) → SimpleGraph (Fin k))
+    (hT : ∀ k ∈ Finset.Icc 2 n, (T k).IsTree) :
+    ∑ k ∈ Finset.Icc 2 n, (T k).edgeFinset.card = n.choose 2 := by
+  classical
+  rw [Finset.sum_congr rfl (fun k hk => tree_edgeFinset_card (hT k hk))]
+  exact sum_Icc_two_sub_one n
+
+/-- An injective relabelling preserves the number of edges. -/
+@[category API, AMS 5]
+theorem natCard_edgeSet_map {k n : ℕ} (G : SimpleGraph (Fin k)) {f : Fin k → Fin n}
+    (hf : Function.Injective f) :
+    Nat.card ((G.map f).edgeSet) = Nat.card G.edgeSet := by
+  classical
+  let g : Fin k ↪ Fin n := ⟨f, hf⟩
+  have h1 : (G.map f) = (G.map g) := rfl
+  rw [h1, edgeSet_map]
+  exact Nat.card_image_of_injective (Function.Embedding.sym2Map g).injective G.edgeSet
+
+/-- `Nat.card` of a graph's edge set is the cardinality of its edge finset. -/
+@[category API, AMS 5]
+theorem natCard_edgeSet_eq_edgeFinset_card {k : ℕ} (G : SimpleGraph (Fin k))
+    [DecidableRel G.Adj] : Nat.card G.edgeSet = G.edgeFinset.card := by
+  classical
+  simp [SimpleGraph.edgeFinset]
+
+/-- **A packing of trees fills `K_n` exactly.** If the trees `T_k`, `2 ≤ k ≤ n`, are embedded in
+`K_n` on `n` vertices by injective maps with pairwise disjoint edge images, then the edge sets of
+the images cover every edge of `K_n`: the packing is a decomposition. -/
+@[category API, AMS 5]
+theorem packing_uses_all_edges {n : ℕ} {T : (k : ℕ) → SimpleGraph (Fin k)}
+    (f : (k : ℕ) → Fin k → Fin n)
+    (hinj : ∀ k ∈ Finset.Icc 2 n, Function.Injective (f k))
+    (hdisj : ∀ k ∈ Finset.Icc 2 n, ∀ l ∈ Finset.Icc 2 n, k < l →
+      Disjoint ((T k).map (f k)).edgeSet ((T l).map (f l)).edgeSet)
+    (hT : ∀ k ∈ Finset.Icc 2 n, (T k).IsTree) :
+    (Finset.Icc 2 n).biUnion (fun k => ((T k).map (f k)).edgeFinset)
+      = (⊤ : SimpleGraph (Fin n)).edgeFinset := by
+  classical
+  apply Finset.eq_of_subset_of_card_le
+  · intro e he
+    obtain ⟨k, -, hk⟩ := Finset.mem_biUnion.mp he
+    exact SimpleGraph.edgeFinset_mono le_top hk
+  · have hcard : ∀ k ∈ Finset.Icc 2 n,
+        ((T k).map (f k)).edgeFinset.card = (T k).edgeFinset.card := by
+      intro k hk
+      rw [← natCard_edgeSet_eq_edgeFinset_card ((T k).map (f k)),
+        ← natCard_edgeSet_eq_edgeFinset_card (T k)]
+      exact natCard_edgeSet_map (T k) (hinj k hk)
+    rw [Finset.card_biUnion, card_edgeFinset_top_eq_card_choose_two, Finset.sum_congr rfl hcard,
+      sum_tree_edges n T hT]
+    simp
+    intro k hk l hl hne
+    rcases lt_or_gt_of_ne hne with h | h
+    · simpa [SimpleGraph.edgeFinset] using (Set.disjoint_toFinset).mpr (hdisj k hk l hl h)
+    · simpa [SimpleGraph.edgeFinset, disjoint_comm] using
+        (Set.disjoint_toFinset).mpr (hdisj l hl k hk h)
 
 /--
 Let $T_2,\ldots,T_n$ be a collection of trees such that $T_k$ has $k$ vertices. Can we always
