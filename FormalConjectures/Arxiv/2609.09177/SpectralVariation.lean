@@ -21,8 +21,8 @@ public import FormalConjecturesUtil
 # Optimal spectral matching for normal matrices
 
 Q. Tang, *A Truncated Singular-Value Bound for Spectral Variation of Normal Matrices*,
-[§§1–3](https://arxiv.org/html/2609.09177v2). The first two questions in §3 ask for the
-sharp perturbation constants in all dimensions and in dimension three.
+[§§1–3](https://arxiv.org/html/2609.09177v2). Questions 1, 2 and 4 in §3 concern
+the sharp perturbation constants for normal matrices.
 -/
 
 @[expose] public section
@@ -163,6 +163,21 @@ theorem sharp_spectral_variation.variants.order_three :
 @[category research solved, AMS 15]
 theorem sharp_spectral_variation.variants.order_three_bounds :
     Real.sqrt (28 / 27) ≤ sSup (spectralRatios 3) ∧ sSup (spectralRatios 3) ≤ Real.sqrt 2 := by
+  sorry
+
+noncomputable def sharp_spectral_variation.variants.higher_order.answer (n : ℕ) : ℝ := by sorry
+
+/-- Tang, §3, question 4. Determine the sharp spectral variation constant $c_n$ for
+each matrix order $n\ge 4$. -/
+@[category research open, question value, AMS 15]
+theorem sharp_spectral_variation.variants.higher_order (n : ℕ) (hn : 4 ≤ n) :
+    IsLUB (spectralRatios n) (higher_order.answer n) := by
+  sorry
+
+/-- Tang, §3, question 4. Is the operator-norm bound (3) sharp in any dimension $n\ge 3$? -/
+@[category research open, question, AMS 15]
+theorem sharp_spectral_variation.variants.operator_norm_sharp :
+    ∃ n ≥ 3, IsLUB (spectralRatios n) (Real.sqrt (((n + 1) / 2 : ℕ) : ℝ)) := by
   sorry
 
 end Arxiv.«2609.09177»
