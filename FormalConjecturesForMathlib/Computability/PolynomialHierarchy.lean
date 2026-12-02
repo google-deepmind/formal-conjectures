@@ -44,32 +44,56 @@ This module formalizes three foundational cornerstones of structural complexity 
      Chernoff bound `3 * 9 ^ t * (badMajSet bad t).card ≤ 2 * 8 ^ t * (Fintype.card α) ^ (2 * t + 1)`
      for `(2 * t + 1)`-fold majority voting on any `2/3`-accurate randomized predicate, together with
      explicit polynomial parameter bounds (`lautemann_params_cover`, `lautemann_params_no_cover`).
-2. **The Polynomial Hierarchy (`SigmaP`, `PiP`, `PH`) and Sipser–Gács–Lautemann (`BPP ⊆ Σ₂ᵖ ∩ Π₂ᵖ`)**:
-   - `PolyPredClass`: a minimal, genuine abstraction of polynomial-time languages (`P`) and
-     polynomial-time computable functions (`FP`) with an explicit consistency witness
-     `PolyPredClass.allPolyBounded`, designed to instantiate directly to
-     `FormalConjecturesForMathlib.Computability.Complexity.IsPolyTime`.
+2. **Abstract Polynomial Hierarchy (`SigmaP`, `PiP`, `PH`) and Abstract Sipser–Gács–Lautemann**:
+   - `PolyPredClass`: an abstract closure interface for polynomial-time languages and
+     polynomial-time computable functions, together with the consistency witness
+     `PolyPredClass.allPolyBounded` (which admits every Boolean language).
    - `SigmaP C k`, `PiP C k`, and `PH C := ⋃ k, SigmaP C k`, with full structural properties
      (`complement_mem_piP_iff`, `sigmaP_subset_sigmaP_succ`, `sigmaP_subset_piP_succ`,
      `piP_subset_sigmaP_succ`, `ph_eq_union_piP`).
    - `ph_collapse_of_sigma_eq_pi`: upward collapse theorem — for every `k ≥ 1`,
      `SigmaP C k = PiP C k` (equivalently `PiP C k ⊆ SigmaP C k`) implies
      `∀ j ≥ k, SigmaP C j = SigmaP C k ∧ PiP C j = SigmaP C k` and `PH C = SigmaP C k`.
-   - `sipser_gacs_lautemann`: `BPP_in C ⊆ SigmaP C 2 ∩ PiP C 2`.
-3. **Concrete Boolean Circuits, SAT Self-Reducibility, and the Karp–Lipton Theorem (1980)**:
+   - `sipser_gacs_lautemann`: abstract inclusion `BPP_in C ⊆ SigmaP C 2 ∩ PiP C 2` for any
+     `C : PolyPredClass`.
+3. **Concrete Boolean Circuits, SAT Self-Reducibility, and Abstract Karp–Lipton (1980)**:
    - Concrete straight-line Boolean circuits `PHCircuit n s` and multi-output circuits
      `PHMultiCircuit n s m`, together with `HasPolyCircuits` (`P/poly`), circuit composition,
      wire restriction, and polynomial-length bitstring encoding `encodeCircuit` / `decodeCircuit`.
    - Concrete CNF formulas `SATFormula v c`, `evalCNF`, `isSat`, and `SATLang`.
    - `exists_witness_circuit_of_decision_circuit`: a 100% concrete, assumption-free non-uniform
      self-reduction transforming any `s`-gate decision circuit for `SATFormula v (c + v)` into an
-     explicit `(2 + v * (s + 1))`-gate multi-output witness-finding circuit for `SATFormula v c`.
+     explicit `(2 + v * (s + 2))`-gate multi-output witness-finding circuit for `SATFormula v c`.
    - `sat_search_circuit_of_decision`: polynomial-size SAT decision circuits yield polynomial-size
      SAT witness-finding circuits.
-   - `karp_lipton_pi2_subset_sigma2` and `karp_lipton_ph_collapse`: if `SigmaP C 1 ⊆ HasPolyCircuits`
-     (`NP ⊆ P/poly`), then `PiP C 2 ⊆ SigmaP C 2` and `PH C = SigmaP C 2`.
-   - `karp_lipton_of_sat_in_ppoly`: if `SATLang` is complete for `SigmaP C 1` under polynomial-size
-     circuit reductions and `HasPolyCircuits SATLang`, then `PH C = SigmaP C 2`.
+   - `karp_lipton_pi2_subset_sigma2` and `karp_lipton_ph_collapse`: abstract collapse — for any
+     `C : PolyPredClass`, if `SigmaP C 1 ⊆ HasPolyCircuits`, then `PiP C 2 ⊆ SigmaP C 2` and
+     `PH C = SigmaP C 2`.
+   - `karp_lipton_of_sat_in_ppoly`: abstract SAT-formulated collapse — assuming the separate
+     hardness hypothesis `IsCircuitNPComplete C SATLang` together with `HasPolyCircuits SATLang`,
+     `PH C = SigmaP C 2`.
+
+## Scope and Remaining Specialization Obligations
+
+The combinatorial lemmas (Section 1) and the concrete circuit/SAT self-reduction results
+(`exists_witness_circuit_of_decision_circuit`, `sat_search_circuit_of_decision`) are completely
+concrete. By contrast, the two headline complexity-class theorems (`sipser_gacs_lautemann` and
+`karp_lipton_of_sat_in_ppoly`) are proved **abstractly** over an arbitrary `C : PolyPredClass`,
+with the following specialization obligations still outstanding to recover the standard concrete
+statements:
+
+- **Polynomial-time instance of `PolyPredClass`:** The only instance supplied in this file,
+  `PolyPredClass.allPolyBounded`, admits every Boolean language (serving only as a consistency
+  witness for the axioms). Recovering standard `PH` requires constructing a concrete
+  polynomial-time `PolyPredClass` instance (e.g., backed by
+  `FormalConjecturesForMathlib.Computability.Complexity.IsPolyTime`).
+- **Bridge to `ComplexityTheory.BPP`:** `sipser_gacs_lautemann` is stated for `BPP_in C`, whose
+  verifier operates on paired bitstrings `pairBits x (List.ofFn r)`. Recovering the standard
+  inclusion for the existing `ComplexityTheory.BPP` (whose verifier takes a pair) requires both
+  the polynomial-time `PolyPredClass` instance above and a bridge between the two verifier forms.
+- **Circuit NP-completeness of `SATLang`:** `karp_lipton_of_sat_in_ppoly` takes
+  `IsCircuitNPComplete C SATLang` as an explicit hypothesis; the concrete CNF search-to-decision
+  construction in this file does not discharge that Cook–Levin / hardness hypothesis.
 
 ## References
 
@@ -1954,10 +1978,12 @@ theorem ph_collapse_of_sigma_eq_pi (C : PolyPredClass) {k : ℕ} (hk : 1 ≤ k)
 ## Section 4: `BPP` and the Sipser–Gács–Lautemann Theorem (`BPP ⊆ Σ₂ᵖ ∩ Π₂ᵖ`)
 -/
 
-/-- The class `BPP` over a polynomial-time predicate class `C`:
-`L ∈ BPP_in C` iff there exist a polynomial `p` and a relation `R ∈ C.langs` such that
+/-- Abstract `BPP` over an arbitrary `C : PolyPredClass`:
+`L ∈ BPP_in C` iff there exist a polynomial `p` and a bitstring verifier `R ∈ C.langs` such that
 for every input `x`, on at least `2/3` of all random strings `r : Fin (p.eval x.length) → Bool`,
-`R (pairBits x (List.ofFn r)) = L x`. -/
+`R (pairBits x (List.ofFn r)) = L x`. Note that unlike `ComplexityTheory.BPP` (whose verifier
+takes a pair), `BPP_in C` takes a paired bitstring; recovering the standard `BPP` class requires
+instantiating `C` with a concrete polynomial-time class and bridging the two verifier forms. -/
 def BPP_in (C : PolyPredClass) : Set (List Bool → Bool) :=
   { L | ∃ (p : Polynomial ℕ), ∃ R ∈ C.langs,
       ∀ x : List Bool,
@@ -2264,8 +2290,11 @@ theorem sipser_gacs_lautemann_sigma2 (C : PolyPredClass) :
     rw [hCast] at hRand
     exact hRand
 
-/-- **Sipser–Gács–Lautemann Theorem (`BPP ⊆ Σ₂ᵖ ∩ Π₂ᵖ`):**
-Every language in `BPP_in C` belongs to both `SigmaP C 2` and `PiP C 2`. -/
+/-- **Abstract Sipser–Gács–Lautemann Theorem (`BPP_in C ⊆ SigmaP C 2 ∩ PiP C 2`):**
+For any `C : PolyPredClass`, every language in `BPP_in C` belongs to both `SigmaP C 2` and
+`PiP C 2`. Recovering the standard concrete inclusion `BPP ⊆ Σ₂ᵖ ∩ Π₂ᵖ` still requires a
+polynomial-time `PolyPredClass` instance and a bridge from `ComplexityTheory.BPP` (whose verifier
+takes a pair) to the bitstring verifier used in `BPP_in`. -/
 theorem sipser_gacs_lautemann (C : PolyPredClass) :
     BPP_in C ⊆ SigmaP C 2 ∩ PiP C 2 := by
   intro L hL
@@ -3399,18 +3428,23 @@ theorem karp_lipton_pi2_subset_sigma2 (C : PolyPredClass)
     exact (hSpecR (pairBits x y)).mpr
       ⟨klWitnessZ p₁ p₂ sPoly (pairBits (pairBits x encD) y), hCheck.1, hCheck.2⟩
 
-/-- **Karp–Lipton Theorem (`NP ⊆ P/poly → PH = Σ₂ᵖ`):**
-If every language in `SigmaP C 1` (`NP`) has polynomial-size circuits (`HasPolyCircuits`), then
-`SigmaP C 2 = PiP C 2`, every level `j ≥ 2` collapses to `SigmaP C 2`, and **`PH C = SigmaP C 2`**. -/
+/-- **Abstract Karp–Lipton Theorem (`SigmaP C 1 ⊆ HasPolyCircuits → PH C = SigmaP C 2`):**
+For any `C : PolyPredClass`, if every language in `SigmaP C 1` has polynomial-size circuits
+(`HasPolyCircuits`), then `SigmaP C 2 = PiP C 2`, every level `j ≥ 2` collapses to `SigmaP C 2`,
+and **`PH C = SigmaP C 2`**. Recovering the standard concrete theorem requires instantiating `C`
+with a concrete polynomial-time `PolyPredClass`. -/
 theorem karp_lipton_ph_collapse (C : PolyPredClass)
     (hNP : SigmaP C 1 ⊆ HasPolyCircuits) :
     (∀ j ≥ 2, SigmaP C j = SigmaP C 2 ∧ PiP C j = SigmaP C 2) ∧ PH C = SigmaP C 2 :=
   ph_collapse_of_piP_subset_sigmaP C (by decide : 1 ≤ 2) (karp_lipton_pi2_subset_sigma2 C hNP)
 
-/-- **Karp–Lipton Theorem (SAT Formulation: `SAT ∈ P/poly → PH = Σ₂ᵖ`):**
-If `SATLang` is complete for `SigmaP C 1` under polynomial-size circuit reductions and
-`SATLang` has polynomial-size circuits, then the entire Polynomial Hierarchy collapses to
-its second level: **`PH C = SigmaP C 2`**. -/
+/-- **Abstract Karp–Lipton Theorem (SAT Formulation):**
+For any `C : PolyPredClass`, assuming the separate circuit NP-completeness hypothesis
+`hComplete : IsCircuitNPComplete C SATLang` together with `HasPolyCircuits SATLang`, the
+abstract polynomial hierarchy collapses to its second level: **`PH C = SigmaP C 2`**.
+Note that the CNF search-to-decision construction in this file does not discharge `hComplete`;
+recovering the standard concrete SAT formulation requires both a polynomial-time `PolyPredClass`
+instance and a proof of `IsCircuitNPComplete C SATLang` for that instance. -/
 theorem karp_lipton_of_sat_in_ppoly (C : PolyPredClass)
     (hComplete : IsCircuitNPComplete C SATLang)
     (hSAT : HasPolyCircuits SATLang) :
