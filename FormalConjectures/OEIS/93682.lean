@@ -119,13 +119,14 @@ theorem a_10 : a 10 = 10 := by
 def twoAdic (n : ℕ) : ℕ :=
   (List.range n).findIdx fun i => Nat.mod (Nat.div n (2 ^ i)) 2 == 1
 
-/-- On the row with second term $7$, subtracting $\sum_{k=1}^{n-1}(3^{v_2(k)}+1)/2$
-leaves the period-$8$ sequence $1,6,5,6,2,6,5,7$ for $1 \le n \le 8$. -/
+/-- On the row with second term $7$, the integer difference of the row term and
+$\sum_{k=1}^{n-1}(3^{v_2(k)}+1)/2$ is $1,6,5,6,2,6,5,7$ for $1 \le n \le 8$. -/
 @[category test, AMS 5 11]
 theorem row_3_correction :
     (List.range 8).map (fun i =>
-      row 3 (i + 1) - ∑ k ∈ Finset.Icc 1 i, (3 ^ twoAdic k + 1) / 2) =
-      [1, 6, 5, 6, 2, 6, 5, 7] := by
+      (row 3 (i + 1) : ℤ) -
+        (∑ k ∈ Finset.Icc 1 i, (3 ^ twoAdic k + 1) / 2 : ℤ)) =
+      ([1, 6, 5, 6, 2, 6, 5, 7] : List ℤ) := by
   decide
 
 /--
@@ -136,14 +137,17 @@ OEIS states the formula
 
 Here $n \ge 1$, and $\mathrm{A007814}(k)$ is the $2$-adic valuation of the summation index.
 The index $m$ enumerates the seeds $1 + 3^k$ and $1 + 2 \cdot 3^k$.
+The correction $f$ is integer-valued: it is the signed difference of the row term and
+that partial sum.
 -/
 @[category research open, AMS 5 11]
 theorem conjecture (m : ℕ) :
     ∃ P, 0 < P ∧ P ≤ 2 ^ ((m + 3) / 2) ∧
-      ∃ f : ℕ → ℕ, Function.Periodic f P ∧
+      ∃ f : ℕ → ℤ, Function.Periodic f P ∧
         ∀ n, 0 < n →
-          row m n =
-            f n + ∑ k ∈ Finset.Icc 1 (n - 1), (3 ^ padicValNat 2 k + 1) / 2 := by
+          f n =
+            (row m n : ℤ) -
+              (∑ k ∈ Finset.Icc 1 (n - 1), (3 ^ padicValNat 2 k + 1) / 2 : ℤ) := by
   sorry
 
 end OeisA93682
