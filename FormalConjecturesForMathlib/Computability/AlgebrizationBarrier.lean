@@ -22,14 +22,18 @@ public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Nat.Prime.Defs
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Logic.Encodable.Pi
+public import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Polynomial.Eval.Degree
 import Mathlib.Algebra.Polynomial.Eval.SMul
+import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.Data.Countable.Small
 import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Data.List.OfFn
 import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.FieldTheory.Minpoly.Field
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
@@ -43,23 +47,31 @@ This file formalizes the Aaronson–Wigderson (2009) Algebrization Barrier for `
 there exist Boolean oracles `A` and `B` such that
 - `NP^A ⊆ P^{\tilde{A}}` and `P^{\tilde{A}} = NP^{\tilde{A}}` (no algebrizing proof of `P ≠ NP`),
 - `¬ (NP^B ⊆ P^{\tilde{B}})` (no algebrizing proof of `P = NP`),
-where `\tilde{A}` denotes the low-degree (multilinear) algebraic extension of `A` over finite
-prime fields `ZMod p`.
+where `\tilde{A}` denotes the low-degree (multilinear) algebraic extension of `A` over every
+finite field `𝔽_{p^e} ≃ AdjoinRoot f` (for every prime `p` and monic irreducible polynomial
+`f ∈ (ZMod p)[X]` of degree `e ≥ 1`, including prime fields `ZMod p` via `f = X` and proper
+extension fields such as `𝔽₄` via `p = 2, f = X^2 + X + 1`).
 
 ## Main Definitions and Results
 
-1. **Multilinear Extension over Commutative Rings and Finite Prime Fields (`ZMod p`)**:
+1. **Multilinear Extension over Commutative Rings and Arbitrary Finite Fields (`𝔽_{p^e}`)**:
    - `oracleSlice A m`: restriction of `A : List Bool → Bool` to `Fin m → Bool`.
    - `multilinearExt R f x`: canonical multilinear extension
      `∑ w, (if f w then 1 else 0) * ∏ i, (if w i then x i else 1 - x i)` in any `CommRing R`.
    - `multilinearExt_eq_on_bool`: agrees with `f` on `{0, 1}^m ⊆ R^m`.
+   - `map_multilinearExt`: commutes with every ring homomorphism `φ : R₁ →+* R₂`.
    - `multilinearExt_cons` and `multilinearExt_pairSlice_eq_of_eq`: the key Aaronson–Wigderson
      split identity showing that `multilinearExt R (pairSlice f₁ f₂) x` equals
      `(1 - x 0) * multilinearExt R f₁ (x ∘ Fin.succ) + x 0 * multilinearExt R f₂ (x ∘ Fin.succ)`,
      and is therefore independent of `x 0` whenever the two sub-extensions agree.
-   - `algEval A q`: decodes `q` as a modulus `p` and coordinate vector `z : Fin m → ℕ`
-     (with `m < |q|` and `p < 2 ^ |q|`), returning `(multilinearExt (ZMod p) (oracleSlice A m) z).val`
-     for prime `p` and `0` otherwise.
+   - `algEval A q`: decodes `q` as a prime `p`, degree `e ≥ 1`, lower coefficients `cs` of a monic
+     polynomial `f = X^e + ∑_{j < e} cs[j] X^j ∈ (ZMod p)[X]`, and `m` coordinates in
+     `AdjoinRoot f ≃ (ZMod p)[X] / (f)` (with `m < |q|` and `p^e < 2 ^ (|q| ^ 2)`). When `p` is
+     prime and `f` is irreducible, evaluates `multilinearExt (AdjoinRoot f) (oracleSlice A m) x`
+     and returns its canonical injective base-`p` encoding `< p^e`; otherwise returns `0`.
+   - `exists_monic_irreducible_equiv_adjoinRoot`, `algEval_encodeFieldQuery`,
+     `algEval_universal_finiteField`, and `algEval_F4`: prove that every finite field `F`
+     (including `𝔽₄`) is faithfully represented and queryable via `algEval`.
 2. **Concrete Countable Algebraic Oracle Machine (`AlgOracleTM`) and Complexity Classes**:
    - `AlgOracleTM`: deterministic finite-state machine with input tape, bidirectional work stacks,
      unary counter registers, query tape, and binary oracle answer stack (`ans`), supporting
@@ -73,10 +85,14 @@ prime fields `ZMod p`.
    - `NP_Alg_subset_P_O_algUnivOracle`, `P_Alg_eq_NP_Alg_algUnivOracle`, and
      `aaronson_wigderson_collapse : ∃ A : Oracle, NP_O A ⊆ P_Alg A ∧ P_Alg A = NP_Alg A`.
 4. **Separating Algebraic Oracle (`aaronson_wigderson_separation`)**:
-   - `pairDiffLang B`: `{ x | ∃ w, |w| = |x| ∧ B (false :: w) ≠ B (true :: w) } ∈ NP_O B`.
+   - `pairDiffLang B`: `{ x | ∃ w, |w| = |x| ∧ B (false :: w) ≠ B (true :: w) } ∈ NP_O B`,
+     a paired-slice difference witness language (distinct from the unary slice-nonemptiness
+     language used in Aaronson–Wigderson Theorem 5.3, yielding the same `¬ (NP^B ⊆ P^{\tilde{B}})`
+     separation over all finite fields `𝔽_{p^e}`).
    - Stage-by-stage diagonalization via transcript pigeonhole (`Fintype.exists_ne_map_eq_of_card_lt`)
-     and `multilinearExt_pairSlice_eq_of_eq`, proving `pairDiffLang diagOracle ∉ P_Alg diagOracle`
-     and `aaronson_wigderson_separation : ∃ B : Oracle, ¬ (NP_O B ⊆ P_Alg B)`.
+     and `multilinearExt_pairSlice_eq_of_eq` over arbitrary `AdjoinRoot f`, proving
+     `pairDiffLang diagOracle ∉ P_Alg diagOracle` and
+     `aaronson_wigderson_separation : ∃ B : Oracle, ¬ (NP_O B ⊆ P_Alg B)`.
 5. **Combined Algebrization Barrier (`aaronson_wigderson_algebrization_barrier`)**:
    - `(∃ A : Oracle, NP_O A ⊆ P_Alg A ∧ P_Alg A = NP_Alg A) ∧ (∃ B : Oracle, ¬ (NP_O B ⊆ P_Alg B))`.
 
@@ -261,7 +277,88 @@ theorem decodeNatList_length_le (l : List Bool) (zs : List ℕ)
           simp
           omega
 
-/-! ## Section 2: Multilinear Extension over Commutative Rings and `ZMod p` -/
+theorem bitsToNat_natToBits (n : ℕ) : bitsToNat (natToBits n) = n := by
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    cases n with
+    | zero => simp [bitsToNat]
+    | succ k =>
+      rw [natToBits, bitsToNat]
+      have hdiv : (k + 1) / 2 < k + 1 := Nat.div_lt_self (Nat.succ_pos k) (by omega)
+      rw [ih ((k + 1) / 2) hdiv]
+      split_ifs with hmod
+      · have : (k + 1) % 2 = 1 := of_decide_eq_true hmod
+        omega
+      · have : (k + 1) % 2 ≠ 1 := of_decide_eq_false (Bool.eq_false_iff.mpr hmod)
+        omega
+
+theorem decodeUnary_length : ∀ (l : List Bool) (k : ℕ) (rest : List Bool),
+    decodeUnary l = some (k, rest) → l.length = k + 1 + rest.length
+  | [], _, _, h => by simp [decodeUnary] at h
+  | false :: rest, k, rest', h => by
+    simp only [decodeUnary, Option.some.injEq, Prod.mk.injEq] at h
+    obtain ⟨rfl, rfl⟩ := h
+    simp
+    omega
+  | true :: rest0, k, rest', h => by
+    simp only [decodeUnary] at h
+    cases hd : decodeUnary rest0 with
+    | none => simp [hd] at h
+    | some p =>
+      simp only [hd, Option.some.injEq, Prod.mk.injEq] at h
+      obtain ⟨rfl, rfl⟩ := h
+      have ih := decodeUnary_length rest0 p.1 p.2 hd
+      simp
+      omega
+
+/-- Prefix-free doubled encoding of a bitstring `bs`, terminated by `false`. -/
+def encodeDoubled (bs : List Bool) : List Bool :=
+  (bs.flatMap fun b => [true, b]) ++ [false]
+
+/-- Prefix-free doubled LSB-first binary encoding of a natural number `n`. -/
+def encodeNatDoubled (n : ℕ) : List Bool :=
+  encodeDoubled (natToBits n)
+
+/-- Concatenate prefix-free doubled LSB-first binary encodings of a list of natural numbers. -/
+def encodeNatList (ns : List ℕ) : List Bool :=
+  ns.flatMap encodeNatDoubled
+
+theorem decodeDoubled_encodeNatDoubled (n : ℕ) (rest : List Bool) :
+    decodeDoubled (encodeNatDoubled n ++ rest) = some (natToBits n, rest) := by
+  unfold encodeNatDoubled encodeDoubled
+  rw [List.append_assoc]
+  simpa using decodeDoubled_append (natToBits n) rest
+
+theorem decodeNatList_encodeNatList (ns : List ℕ) :
+    decodeNatList (encodeNatList ns) = some ns := by
+  induction ns with
+  | nil =>
+    rw [encodeNatList, List.flatMap_nil, decodeNatList]
+  | cons n ns ih =>
+    have hcons : encodeNatList (n :: ns) = encodeNatDoubled n ++ encodeNatList ns := by
+      simp [encodeNatList]
+    rw [hcons]
+    have hne : encodeNatDoubled n ++ encodeNatList ns ≠ [] := by
+      unfold encodeNatDoubled encodeDoubled
+      simp
+    cases hlist : encodeNatDoubled n ++ encodeNatList ns with
+    | nil => exact absurd hlist hne
+    | cons a l' =>
+      rw [decodeNatList]
+      have hd : decodeDoubled (a :: l') = some (natToBits n, encodeNatList ns) := by
+        rw [← hlist]
+        exact decodeDoubled_encodeNatDoubled n (encodeNatList ns)
+      split
+      · rename_i hnone
+        rw [hd] at hnone
+        cases hnone
+      · rename_i bs rest hsome
+        rw [hd] at hsome
+        simp only [Option.some.injEq, Prod.mk.injEq] at hsome
+        obtain ⟨rfl, rfl⟩ := hsome
+        simp [ih, bitsToNat_natToBits]
+
+/-! ## Section 2: Multilinear Extension over Commutative Rings and Finite Fields `𝔽_{p^e}` -/
 
 /-- Slice of a Boolean oracle `A` on inputs of length `m`. -/
 def oracleSlice (A : Oracle) (m : ℕ) : (Fin m → Bool) → Bool :=
@@ -385,65 +482,358 @@ theorem multilinearExt_pairSlice_diag (R : Type*) [CommRing R] {m : ℕ}
     multilinearExt R (pairSlice f f) x = multilinearExt R f (x ∘ Fin.succ) :=
   multilinearExt_pairSlice_eq_of_eq R f f x rfl
 
-/-- Decode an algebraic oracle query string `q` into a field modulus `p` and coordinate list `zs`.
-The modulus `p` is encoded first as doubled LSB-first binary, followed by `zs` as concatenated
-doubled LSB-first binary numbers. -/
-def decodeAlgQuery (q : List Bool) : Option (ℕ × List ℕ) :=
+/-- Functoriality of `multilinearExt`: it commutes with every ring homomorphism `φ : R₁ →+* R₂`. -/
+theorem map_multilinearExt {R₁ R₂ : Type*} [CommRing R₁] [CommRing R₂] (φ : R₁ →+* R₂)
+    {m : ℕ} (f : (Fin m → Bool) → Bool) (x : Fin m → R₁) :
+    φ (multilinearExt R₁ f x) = multilinearExt R₂ f (φ ∘ x) := by
+  unfold multilinearExt
+  rw [map_sum]
+  apply Finset.sum_congr rfl
+  intro w _
+  rw [map_mul, map_prod]
+  congr 1
+  · split_ifs <;> simp
+  · apply Finset.prod_congr rfl
+    intro i _
+    cases w i <;> simp
+
+/-- Construct the monic degree-`cs.length` polynomial
+`X ^ cs.length + ∑ j < cs.length, (cs[j] : ZMod p) * X ^ j` over `ZMod p`. -/
+noncomputable def monicPolyFromCoeffs (p : ℕ) (cs : List ℕ) : Polynomial (ZMod p) :=
+  Polynomial.X ^ cs.length +
+    ∑ j : Fin cs.length, Polynomial.monomial j.val (cs[j.val] : ZMod p)
+
+theorem monicPolyFromCoeffs_coeff_lt (p : ℕ) (cs : List ℕ) {k : ℕ} (hk : k < cs.length) :
+    (monicPolyFromCoeffs p cs).coeff k = (cs[k] : ZMod p) := by
+  unfold monicPolyFromCoeffs
+  rw [Polynomial.coeff_add, Polynomial.coeff_X_pow, if_neg (by omega), zero_add,
+    Polynomial.finsetSum_coeff]
+  rw [Finset.sum_eq_single ⟨k, hk⟩]
+  · simp
+  · intro j _ hne
+    have hval : j.val ≠ k := fun h => hne (Fin.ext h)
+    rw [Polynomial.coeff_monomial, if_neg hval]
+  · intro h
+    exact absurd (Finset.mem_univ _) h
+
+theorem monicPolyFromCoeffs_coeff_self (p : ℕ) (cs : List ℕ) :
+    (monicPolyFromCoeffs p cs).coeff cs.length = 1 := by
+  unfold monicPolyFromCoeffs
+  rw [Polynomial.coeff_add, Polynomial.coeff_X_pow, if_pos rfl, Polynomial.finsetSum_coeff]
+  have hzero : ∑ j : Fin cs.length,
+      (Polynomial.monomial j.val (cs[j.val] : ZMod p)).coeff cs.length = 0 := by
+    apply Finset.sum_eq_zero
+    intro j _
+    rw [Polynomial.coeff_monomial, if_neg (Nat.ne_of_lt j.isLt)]
+  rw [hzero, add_zero]
+
+theorem monicPolyFromCoeffs_coeff_gt (p : ℕ) (cs : List ℕ) {k : ℕ} (hk : cs.length < k) :
+    (monicPolyFromCoeffs p cs).coeff k = 0 := by
+  unfold monicPolyFromCoeffs
+  rw [Polynomial.coeff_add, Polynomial.coeff_X_pow, if_neg (by omega), zero_add,
+    Polynomial.finsetSum_coeff]
+  apply Finset.sum_eq_zero
+  intro j _
+  rw [Polynomial.coeff_monomial, if_neg (by omega)]
+
+theorem monicPolyFromCoeffs_natDegree {p : ℕ} (hp : p.Prime) (cs : List ℕ) :
+    (monicPolyFromCoeffs p cs).natDegree = cs.length := by
+  have : Fact p.Prime := ⟨hp⟩
+  apply le_antisymm
+  · rw [Polynomial.natDegree_le_iff_coeff_eq_zero]
+    intro k hk
+    exact monicPolyFromCoeffs_coeff_gt p cs hk
+  · apply Polynomial.le_natDegree_of_ne_zero
+    rw [monicPolyFromCoeffs_coeff_self]
+    exact one_ne_zero
+
+theorem monicPolyFromCoeffs_monic {p : ℕ} (hp : p.Prime) (cs : List ℕ) :
+    (monicPolyFromCoeffs p cs).Monic := by
+  rw [Polynomial.Monic, Polynomial.leadingCoeff, monicPolyFromCoeffs_natDegree hp cs]
+  exact monicPolyFromCoeffs_coeff_self p cs
+
+/-- Extract the lower `f.natDegree` canonical coefficients of `f : Polynomial (ZMod p)`. -/
+def polyLowerCoeffs {p : ℕ} (f : Polynomial (ZMod p)) : List ℕ :=
+  List.ofFn fun j : Fin f.natDegree => (f.coeff j.val).val
+
+theorem polyLowerCoeffs_length {p : ℕ} (f : Polynomial (ZMod p)) :
+    (polyLowerCoeffs f).length = f.natDegree := by
+  simp [polyLowerCoeffs]
+
+theorem monicPolyFromCoeffs_polyLowerCoeffs {p : ℕ} [NeZero p] {f : Polynomial (ZMod p)}
+    (hf : f.Monic) :
+    monicPolyFromCoeffs p (polyLowerCoeffs f) = f := by
+  ext k
+  rcases lt_trichotomy k f.natDegree with hlt | rfl | hgt
+  · have hlt' : k < (polyLowerCoeffs f).length := by simpa [polyLowerCoeffs_length] using hlt
+    rw [monicPolyFromCoeffs_coeff_lt p (polyLowerCoeffs f) hlt']
+    simp [polyLowerCoeffs]
+  · rw [← polyLowerCoeffs_length f, monicPolyFromCoeffs_coeff_self, polyLowerCoeffs_length]
+    exact hf.coeff_natDegree.symm
+  · have hgt' : (polyLowerCoeffs f).length < k := by simpa [polyLowerCoeffs_length] using hgt
+    rw [monicPolyFromCoeffs_coeff_gt p (polyLowerCoeffs f) hgt',
+      Polynomial.coeff_eq_zero_of_natDegree_lt hgt]
+
+/-- Extract the `i`-th degree-`< e` coordinate polynomial from a flat coefficient list `rem`. -/
+noncomputable def coordPolyFromList (p e : ℕ) (rem : List ℕ) (i : Fin (rem.length / e)) :
+    Polynomial (ZMod p) :=
+  ∑ j : Fin e, Polynomial.monomial j.val ((rem.getD (i.val * e + j.val) 0 : ℕ) : ZMod p)
+
+theorem sum_digits_mul_pow_lt {p e : ℕ} (d : Fin e → ℕ) (hd : ∀ k, d k < p) :
+    ∑ k : Fin e, d k * p ^ k.val < p ^ e := by
+  induction e with
+  | zero => simp
+  | succ e ih =>
+    rw [Fin.sum_univ_succ]
+    have hshift : ∑ k : Fin e, d k.succ * p ^ (k.succ : ℕ) =
+        p * ∑ k : Fin e, d k.succ * p ^ k.val := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro k _
+      simp only [Fin.val_succ, pow_succ']
+      ring
+    rw [hshift]
+    have hsub : ∑ k : Fin e, d k.succ * p ^ k.val < p ^ e :=
+      ih (fun k => d k.succ) (fun k => hd k.succ)
+    have h0 := hd 0
+    simp only [Fin.val_zero, pow_zero, mul_one]
+    have hpow : p ^ (e + 1) = p * p ^ e := by rw [pow_succ']
+    rw [hpow]
+    nlinarith
+
+theorem sum_digits_mul_pow_injective {p e : ℕ} (d₁ d₂ : Fin e → ℕ)
+    (hd₁ : ∀ k, d₁ k < p) (hd₂ : ∀ k, d₂ k < p)
+    (heq : ∑ k : Fin e, d₁ k * p ^ k.val = ∑ k : Fin e, d₂ k * p ^ k.val) :
+    d₁ = d₂ := by
+  induction e with
+  | zero =>
+    funext k
+    exact Fin.elim0 k
+  | succ e ih =>
+    rw [Fin.sum_univ_succ, Fin.sum_univ_succ] at heq
+    have hshift₁ : ∑ k : Fin e, d₁ k.succ * p ^ (k.succ : ℕ) =
+        p * ∑ k : Fin e, d₁ k.succ * p ^ k.val := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro k _
+      simp only [Fin.val_succ, pow_succ']
+      ring
+    have hshift₂ : ∑ k : Fin e, d₂ k.succ * p ^ (k.succ : ℕ) =
+        p * ∑ k : Fin e, d₂ k.succ * p ^ k.val := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro k _
+      simp only [Fin.val_succ, pow_succ']
+      ring
+    simp only [Fin.val_zero, pow_zero, mul_one, hshift₁, hshift₂] at heq
+    have h0₁ := hd₁ 0
+    have h0₂ := hd₂ 0
+    have hmod : (d₁ 0 + p * ∑ k : Fin e, d₁ k.succ * p ^ k.val) % p =
+        (d₂ 0 + p * ∑ k : Fin e, d₂ k.succ * p ^ k.val) % p := congrArg (· % p) heq
+    rw [Nat.add_mul_mod_self_left, Nat.add_mul_mod_self_left,
+      Nat.mod_eq_of_lt h0₁, Nat.mod_eq_of_lt h0₂] at hmod
+    have hp : 0 < p := Nat.lt_of_le_of_lt (Nat.zero_le _) h0₁
+    have htail : ∑ k : Fin e, d₁ k.succ * p ^ k.val = ∑ k : Fin e, d₂ k.succ * p ^ k.val := by
+      rw [hmod] at heq
+      have hmul := Nat.add_left_cancel heq
+      exact Nat.eq_of_mul_eq_mul_left hp hmul
+    have hsucc : d₁ ∘ Fin.succ = d₂ ∘ Fin.succ :=
+      ih (d₁ ∘ Fin.succ) (d₂ ∘ Fin.succ) (fun k => hd₁ k.succ) (fun k => hd₂ k.succ) htail
+    funext k
+    refine Fin.cases hmod (fun j => congrFun hsucc j) k
+
+/-- Canonical base-`p` encoding of an element of `AdjoinRoot f` (for monic `f : Polynomial (ZMod p)`)
+as a natural number in `{0, ..., p ^ f.natDegree - 1}`, obtained from the coefficients of the
+unique remainder `AdjoinRoot.modByMonicHom hf z` of degree `< f.natDegree`. -/
+noncomputable def encodeAdjoinRoot {p : ℕ} [NeZero p] {f : Polynomial (ZMod p)} (hf : f.Monic)
+    (z : AdjoinRoot f) : ℕ :=
+  ∑ k : Fin f.natDegree, ((AdjoinRoot.modByMonicHom hf z).coeff k.val).val * p ^ k.val
+
+theorem encodeAdjoinRoot_lt {p : ℕ} [NeZero p] {f : Polynomial (ZMod p)} (hf : f.Monic)
+    (z : AdjoinRoot f) :
+    encodeAdjoinRoot hf z < p ^ f.natDegree :=
+  sum_digits_mul_pow_lt _ (fun _ => ZMod.val_lt _)
+
+theorem modByMonicHom_coeff_eq_zero_of_le {p : ℕ} [Fact p.Prime] {f : Polynomial (ZMod p)}
+    (hf : f.Monic) (z : AdjoinRoot f) {k : ℕ} (hk : f.natDegree ≤ k) :
+    (AdjoinRoot.modByMonicHom hf z).coeff k = 0 := by
+  induction z using AdjoinRoot.induction_on with
+  | ih g =>
+    rw [AdjoinRoot.modByMonicHom_mk]
+    have hdeg : (g %ₘ f).degree < f.degree := Polynomial.degree_modByMonic_lt g hf
+    rw [Polynomial.degree_eq_natDegree hf.ne_zero] at hdeg
+    exact Polynomial.coeff_eq_zero_of_degree_lt (lt_of_lt_of_le hdeg (WithBot.coe_le_coe.mpr hk))
+
+theorem encodeAdjoinRoot_injective {p : ℕ} [Fact p.Prime] {f : Polynomial (ZMod p)} (hf : f.Monic) :
+    Function.Injective (encodeAdjoinRoot (p := p) hf) := by
+  intro z₁ z₂ heq
+  have hdigits :
+      (fun k : Fin f.natDegree => ((AdjoinRoot.modByMonicHom hf z₁).coeff k.val).val) =
+      (fun k : Fin f.natDegree => ((AdjoinRoot.modByMonicHom hf z₂).coeff k.val).val) :=
+    sum_digits_mul_pow_injective _ _ (fun _ => ZMod.val_lt _) (fun _ => ZMod.val_lt _) heq
+  have hpoly : AdjoinRoot.modByMonicHom hf z₁ = AdjoinRoot.modByMonicHom hf z₂ := by
+    ext k
+    by_cases hk : k < f.natDegree
+    · exact ZMod.val_injective p (congrFun hdigits ⟨k, hk⟩)
+    · rw [modByMonicHom_coeff_eq_zero_of_le hf z₁ (by omega),
+        modByMonicHom_coeff_eq_zero_of_le hf z₂ (by omega)]
+  have hmk := congrArg (AdjoinRoot.mk f) hpoly
+  rwa [AdjoinRoot.mk_leftInverse hf z₁, AdjoinRoot.mk_leftInverse hf z₂] at hmk
+
+theorem encodeAdjoinRoot_zero {p : ℕ} [NeZero p] {f : Polynomial (ZMod p)} (hf : f.Monic) :
+    encodeAdjoinRoot hf 0 = 0 := by
+  unfold encodeAdjoinRoot
+  simp
+
+theorem encodeAdjoinRoot_one_of_pos {p : ℕ} [Fact p.Prime] {f : Polynomial (ZMod p)}
+    (hf : f.Monic) (hdeg : 0 < f.natDegree) :
+    encodeAdjoinRoot hf 1 = 1 := by
+  unfold encodeAdjoinRoot
+  have h1 : (1 : AdjoinRoot f) = AdjoinRoot.mk f 1 := by simp
+  rw [h1, AdjoinRoot.modByMonicHom_mk]
+  have hdeg1 : (1 : Polynomial (ZMod p)).degree < f.degree := by
+    rw [Polynomial.degree_one, Polynomial.degree_eq_natDegree hf.ne_zero]
+    exact WithBot.coe_lt_coe.mpr hdeg
+  rw [Polynomial.modByMonic_eq_self_iff hf |>.mpr hdeg1]
+  rw [Finset.sum_eq_single ⟨0, hdeg⟩]
+  · simp [ZMod.val_one]
+  · intro k _ hne
+    have hk : k.val ≠ 0 := fun h => hne (Fin.ext h)
+    simp [Polynomial.coeff_one, hk]
+  · intro h
+    exact absurd (Finset.mem_univ _) h
+
+/-- Decoded representation of an algebraic oracle query over a finite field `𝔽_{p^e}`:
+modulus `p`, degree `e ≥ 1`, lower coefficients `cs` of length `e` defining the monic polynomial
+`f = X^e + ∑_{j < e} cs[j] X^j`, and flat coordinate list `rem` of length `m * e` specifying
+`m = rem.length / e` elements of `(ZMod p)[X] / (f)`. -/
+structure AlgQuery where
+  p : ℕ
+  e : ℕ
+  cs : List ℕ
+  rem : List ℕ
+  he : 1 ≤ e
+  hcs : cs.length = e
+  hdiv : e ∣ rem.length
+
+theorem AlgQuery.ext {a b : AlgQuery} (hp : a.p = b.p) (he : a.e = b.e)
+    (hcs : a.cs = b.cs) (hrem : a.rem = b.rem) : a = b := by
+  cases a
+  cases b
+  simp_all
+
+/-- Decode an algebraic oracle query bitstring `q` into an `AlgQuery`:
+1. Modulus `p` (doubled LSB-first binary, terminated by `false`),
+2. `e - 1` in unary (`e - 1` `true`s terminated by `false`, ensuring `e ≥ 1`),
+3. Concatenated doubled LSB-first natural numbers `allNums`: the first `e` entries are the lower
+   coefficients `cs` of the monic polynomial `f` of degree `e`, and the remaining `rem` entries
+   (with `e ∣ rem.length`) encode `m = rem.length / e` coordinates in `AdjoinRoot f`. -/
+def decodeAlgQuery (q : List Bool) : Option AlgQuery :=
   match decodeDoubled q with
   | none => none
-  | some (pBits, rest) =>
-    match decodeNatList rest with
+  | some (pBits, rest₁) =>
+    match decodeUnary rest₁ with
     | none => none
-    | some zs => some (bitsToNat pBits, zs)
+    | some (k, rest₂) =>
+      match decodeNatList rest₂ with
+      | none => none
+      | some allNums =>
+        let e := k + 1
+        if h : e ≤ allNums.length ∧ e ∣ (allNums.length - e) then
+          some {
+            p := bitsToNat pBits
+            e := e
+            cs := allNums.take e
+            rem := allNums.drop e
+            he := Nat.succ_le_succ (Nat.zero_le k)
+            hcs := by rw [List.length_take, Nat.min_eq_left h.1]
+            hdiv := by simpa [List.length_drop] using h.2
+          }
+        else
+          none
 
-/-- Every valid decoded algebraic query `(p, zs)` from string `q` satisfies `p < 2 ^ |q|` and
-`zs.length < |q|`. -/
-theorem decodeAlgQuery_bounds {q : List Bool} {p : ℕ} {zs : List ℕ}
-    (h : decodeAlgQuery q = some (p, zs)) :
-    p < 2 ^ q.length ∧ zs.length < q.length := by
+/-- Every valid decoded algebraic query `aq` from string `q` satisfies
+`aq.p ^ aq.e < 2 ^ (|q| * |q|)` and `aq.rem.length / aq.e < |q|`. -/
+theorem decodeAlgQuery_bounds {q : List Bool} {aq : AlgQuery}
+    (h : decodeAlgQuery q = some aq) :
+    aq.p ^ aq.e < 2 ^ (q.length * q.length) ∧ aq.rem.length / aq.e < q.length := by
   unfold decodeAlgQuery at h
   cases hd : decodeDoubled q with
   | none => simp [hd] at h
-  | some pair =>
-    rcases pair with ⟨pBits, rest⟩
+  | some pair₁ =>
+    rcases pair₁ with ⟨pBits, rest₁⟩
     simp only [hd] at h
-    cases hn : decodeNatList rest with
-    | none => simp [hn] at h
-    | some zs' =>
-      simp only [hn, Option.some.injEq, Prod.mk.injEq] at h
-      obtain ⟨rfl, rfl⟩ := h
-      have hlen := decodeDoubled_length q pBits rest hd
-      have hzlen := decodeNatList_length_le rest zs' hn
-      have hp1 : bitsToNat pBits < 2 ^ pBits.length := bitsToNat_lt_two_pow pBits
-      have hp2 : 2 ^ pBits.length ≤ 2 ^ q.length :=
-        Nat.pow_le_pow_right (by omega) (by omega)
-      exact ⟨lt_of_lt_of_le hp1 hp2, by omega⟩
+    cases hu : decodeUnary rest₁ with
+    | none => simp [hu] at h
+    | some pair₂ =>
+      rcases pair₂ with ⟨k, rest₂⟩
+      simp only [hu] at h
+      cases hn : decodeNatList rest₂ with
+      | none => simp [hn] at h
+      | some allNums =>
+        simp only [hn] at h
+        split_ifs at h with hcond
+        simp only [Option.some.injEq] at h
+        subst h
+        have hlen₁ := decodeDoubled_length q pBits rest₁ hd
+        have hlen₂ := decodeUnary_length rest₁ k rest₂ hu
+        have hzlen := decodeNatList_length_le rest₂ allNums hn
+        have hp1 : bitsToNat pBits < 2 ^ pBits.length := bitsToNat_lt_two_pow pBits
+        have hpe1 : (bitsToNat pBits) ^ (k + 1) < (2 ^ pBits.length) ^ (k + 1) :=
+          Nat.pow_lt_pow_left hp1 (Nat.succ_ne_zero k)
+        have hmul_le : pBits.length * (k + 1) ≤ q.length * q.length :=
+          Nat.mul_le_mul (by omega) (by omega)
+        have hpe2 : (2 ^ pBits.length) ^ (k + 1) ≤ 2 ^ (q.length * q.length) := by
+          rw [← pow_mul]
+          exact Nat.pow_le_pow_right (by omega) hmul_le
+        have hrem_le : (allNums.drop (k + 1)).length / (k + 1) ≤ (allNums.drop (k + 1)).length :=
+          Nat.div_le_self _ _
+        have hdrop : (allNums.drop (k + 1)).length = allNums.length - (k + 1) := List.length_drop
+        dsimp only
+        exact ⟨lt_of_lt_of_le hpe1 hpe2, by omega⟩
 
-/-- Algebraic oracle evaluator `\tilde{A}`: decodes `q` as `(p, zs)`; if `p` is prime, evaluates
-the multilinear extension of `oracleSlice A zs.length` over `ZMod p` at `zs` and returns its
-canonical representative `< p`; otherwise returns `0`. -/
+/-- Algebraic oracle evaluator `\tilde{A}` over arbitrary finite fields `𝔽_{p^e}`:
+decodes `q` into `aq = (p, e, cs, rem)` where `cs` specifies the monic degree-`e` polynomial
+`f = X^e + ∑_{j < e} cs[j] X^j ∈ (ZMod p)[X]`. If `p` is prime and `f` is irreducible
+(so `AdjoinRoot f ≃ 𝔽_{p^e}` is a finite field of order `p^e`), evaluates
+`multilinearExt (AdjoinRoot f) (oracleSlice A (rem.length / e)) x` and returns its canonical
+base-`p` encoding `< p^e`; otherwise returns `0`. -/
 noncomputable def algEval (A : Oracle) (q : List Bool) : ℕ :=
   match decodeAlgQuery q with
   | none => 0
-  | some (p, zs) =>
-    @dite ℕ p.Prime (Classical.propDecidable _)
-      (fun _ =>
-        ZMod.val (multilinearExt (ZMod p) (oracleSlice A zs.length)
-          (fun i => (zs[i.val] : ZMod p))))
+  | some aq =>
+    let f : Polynomial (ZMod aq.p) := monicPolyFromCoeffs aq.p aq.cs
+    @dite ℕ (aq.p.Prime ∧ Irreducible f) (Classical.propDecidable _)
+      (fun h =>
+        haveI : NeZero aq.p := ⟨h.1.ne_zero⟩
+        let hf : f.Monic := monicPolyFromCoeffs_monic h.1 aq.cs
+        let m := aq.rem.length / aq.e
+        let x : Fin m → AdjoinRoot f := fun i =>
+          AdjoinRoot.mk f (coordPolyFromList aq.p aq.e aq.rem i)
+        encodeAdjoinRoot hf (multilinearExt (AdjoinRoot f) (oracleSlice A m) x))
       (fun _ => 0)
 
-/-- Unconditional upper bound: `algEval A q < 2 ^ q.length` for every oracle `A` and query `q`. -/
-theorem algEval_lt_two_pow (A : Oracle) (q : List Bool) : algEval A q < 2 ^ q.length := by
+/-- Unconditional quadratic-exponent upper bound: `algEval A q < 2 ^ (q.length * q.length)` for
+every oracle `A` and query `q` (equivalently, every answer bit-length is at most `|q|^2`). -/
+theorem algEval_lt_two_pow_sq (A : Oracle) (q : List Bool) :
+    algEval A q < 2 ^ (q.length * q.length) := by
   unfold algEval
   cases h : decodeAlgQuery q with
-  | none => exact Nat.two_pow_pos q.length
-  | some pair =>
-    rcases pair with ⟨p, zs⟩
+  | none => exact Nat.two_pow_pos (q.length * q.length)
+  | some aq =>
     dsimp only
-    split_ifs with hp
-    · have : NeZero p := ⟨hp.ne_zero⟩
-      exact lt_trans (ZMod.val_lt _) (decodeAlgQuery_bounds h).1
-    · exact Nat.two_pow_pos q.length
+    split_ifs with hpf
+    · have : NeZero aq.p := ⟨hpf.1.ne_zero⟩
+      have hdeg : (monicPolyFromCoeffs aq.p aq.cs).natDegree = aq.e := by
+        rw [monicPolyFromCoeffs_natDegree hpf.1 aq.cs, aq.hcs]
+      have hlt := encodeAdjoinRoot_lt (monicPolyFromCoeffs_monic hpf.1 aq.cs)
+        (multilinearExt (AdjoinRoot (monicPolyFromCoeffs aq.p aq.cs))
+          (oracleSlice A (aq.rem.length / aq.e))
+          (fun i => AdjoinRoot.mk (monicPolyFromCoeffs aq.p aq.cs)
+            (coordPolyFromList aq.p aq.e aq.rem i)))
+      rw [hdeg] at hlt
+      exact lt_trans hlt (decodeAlgQuery_bounds h).1
+    · exact Nat.two_pow_pos (q.length * q.length)
 
 /-- If two oracles agree on all strings of length strictly less than `q.length`, then their
 algebraic extensions return the exact same value on query `q`. -/
@@ -453,25 +843,25 @@ theorem algEval_congr_lt {A₁ A₂ : Oracle} {q : List Bool}
   unfold algEval
   cases h : decodeAlgQuery q with
   | none => rfl
-  | some pair =>
-    rcases pair with ⟨p, zs⟩
+  | some aq =>
     dsimp only
-    split_ifs with hp
-    · have hm : zs.length < q.length := (decodeAlgQuery_bounds h).2
+    split_ifs with hpf
+    · have hm : aq.rem.length / aq.e < q.length := (decodeAlgQuery_bounds h).2
       congr 1
       apply multilinearExt_congr
       intro w
       exact hagree (List.ofFn w) (by simpa using hm)
     · rfl
 
-/-- Fixed 5-bit doubled binary prefix encoding the prime modulus `p = 2`. -/
-def algBoolPrefix : List Bool := [true, false, true, true, false]
+/-- Fixed 7-bit prefix encoding the prime field `𝔽₂ = AdjoinRoot X`:
+`p = 2` (`[true, false, true, true, false]`), `e - 1 = 0` (`[false]`), and `c₀ = 0` (`[false]`). -/
+def algBoolPrefix : List Bool := [true, false, true, true, false, false, false]
 
 /-- Encode a Boolean query string `w` as a sequence of doubled `{0, 1}` coordinates. -/
 def encodeBoolBits (w : List Bool) : List Bool :=
   w.flatMap fun b => if b then [true, true, false] else [false]
 
-/-- Encode a Boolean query `w` as an algebraic query at prime `p = 2` on `{0, 1}^{|w|}`. -/
+/-- Encode a Boolean query `w` as an algebraic query over `𝔽₂ = AdjoinRoot X` on `{0, 1}^{|w|}`. -/
 def encodeBoolAsAlg (w : List Bool) : List Bool :=
   algBoolPrefix ++ encodeBoolBits w
 
@@ -493,42 +883,377 @@ theorem decodeNatList_encodeBoolBits (w : List Bool) :
       simp [decodeDoubled, bitsToNat, ih]
 
 theorem decodeAlgQuery_encodeBoolAsAlg (w : List Bool) :
-    decodeAlgQuery (encodeBoolAsAlg w) = some (2, w.map fun b => if b then 1 else 0) := by
+    decodeAlgQuery (encodeBoolAsAlg w) = some {
+      p := 2
+      e := 1
+      cs := [0]
+      rem := w.map fun b => if b then 1 else 0
+      he := le_rfl
+      hcs := rfl
+      hdiv := one_dvd _
+    } := by
   unfold decodeAlgQuery encodeBoolAsAlg algBoolPrefix
-  have hd : decodeDoubled ([true, false, true, true, false] ++ encodeBoolBits w) =
-      some ([false, true], encodeBoolBits w) := by
+  have hd : decodeDoubled ([true, false, true, true, false, false, false] ++ encodeBoolBits w) =
+      some ([false, true], false :: false :: encodeBoolBits w) := by
     simp [decodeDoubled]
-  rw [hd]
-  simp [decodeNatList_encodeBoolBits, bitsToNat]
+  rw [hd]; dsimp only
+  have hu : decodeUnary (false :: false :: encodeBoolBits w) =
+      some (0, false :: encodeBoolBits w) := by
+    simp [decodeUnary]
+  rw [hu]; dsimp only
+  have hn : decodeNatList (false :: encodeBoolBits w) =
+      some (0 :: w.map fun b => if b then 1 else 0) := by
+    rw [decodeNatList]
+    simp [decodeDoubled, bitsToNat, decodeNatList_encodeBoolBits]
+  rw [hn]; dsimp only
+  simp [bitsToNat]
+
+theorem monicPolyFromCoeffs_singleton_zero (p : ℕ) :
+    monicPolyFromCoeffs p [0] = (Polynomial.X : Polynomial (ZMod p)) := by
+  unfold monicPolyFromCoeffs
+  simp
 
 /-- Evaluating `\tilde{A}` on `encodeBoolAsAlg w` recovers `boolOracle A w` exactly. -/
 theorem algEval_encodeBoolAsAlg (A : Oracle) (w : List Bool) :
     algEval A (encodeBoolAsAlg w) = boolOracle A w := by
   unfold algEval
   rw [decodeAlgQuery_encodeBoolAsAlg]
-  have hp : Nat.Prime 2 := Nat.prime_two
-  simp only [hp, ↓reduceDIte]
+  dsimp only
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have hpoly : monicPolyFromCoeffs 2 [0] = (Polynomial.X : Polynomial (ZMod 2)) :=
+    monicPolyFromCoeffs_singleton_zero 2
+  have hpf : Nat.Prime 2 ∧ Irreducible (monicPolyFromCoeffs 2 [0]) := by
+    rw [hpoly]
+    exact ⟨Nat.prime_two, Polynomial.irreducible_X⟩
+  rw [dif_pos hpf]
   let zs : List ℕ := w.map fun b => if b then 1 else 0
-  have hlen : zs.length = w.length := List.length_map _
-  let u : Fin zs.length → Bool := fun i => w[i.val]'(by omega)
-  have hcoords : (fun i : Fin zs.length => (zs[i.val] : ZMod 2)) =
-      (fun i : Fin zs.length => if u i then (1 : ZMod 2) else 0) := by
+  have hlen : zs.length / 1 = w.length := by simp [zs]
+  let u : Fin (zs.length / 1) → Bool := fun i => w[i.val]'(by omega)
+  let f := monicPolyFromCoeffs 2 [0]
+  have hf : f.Monic := monicPolyFromCoeffs_monic Nat.prime_two [0]
+  have hcoords :
+      (fun i : Fin (zs.length / 1) => AdjoinRoot.mk f (coordPolyFromList 2 1 zs i)) =
+      (fun i : Fin (zs.length / 1) => if u i then (1 : AdjoinRoot f) else 0) := by
     funext i
+    have hi : i.val < zs.length := by omega
+    have hcp : coordPolyFromList 2 1 zs i = Polynomial.C (zs[i.val] : ZMod 2) := by
+      unfold coordPolyFromList
+      simp [List.getElem?_eq_getElem hi]
+    rw [hcp]
     simp only [zs, u, List.getElem_map]
     split_ifs <;> simp
-  change ZMod.val (multilinearExt (ZMod 2) (oracleSlice A zs.length)
-    (fun i : Fin zs.length => (zs[i.val] : ZMod 2))) = boolOracle A w
+  change encodeAdjoinRoot hf (multilinearExt (AdjoinRoot f) (oracleSlice A (zs.length / 1))
+    (fun i => AdjoinRoot.mk f (coordPolyFromList 2 1 zs i))) = boolOracle A w
   rw [hcoords, multilinearExt_eq_on_bool]
   have hof : List.ofFn u = w := by
     apply List.ext_getElem (by simp [hlen])
     intro i hi₁ hi₂
     simp [u]
-  have hsl : oracleSlice A zs.length u = A w := by
-    simp [oracleSlice, hof]
+  have hsl : oracleSlice A (zs.length / 1) u = A w := by
+    rw [oracleSlice, hof]
   rw [hsl]
+  have hdeg : 0 < f.natDegree := by
+    change 0 < (monicPolyFromCoeffs 2 [0]).natDegree
+    rw [monicPolyFromCoeffs_natDegree Nat.prime_two [0]]
+    simp
   cases hA : A w with
-  | false => simp [boolOracle, hA]
-  | true => simp [boolOracle, hA]; decide
+  | false =>
+    simp [boolOracle, hA, encodeAdjoinRoot_zero]
+  | true =>
+    simp [boolOracle, hA, encodeAdjoinRoot_one_of_pos hf hdeg]
+
+/-- Encode an algebraic query over an arbitrary finite field `AdjoinRoot f ≃ 𝔽_{p^e}`
+(for prime `p` and monic `f : Polynomial (ZMod p)` of degree `e ≥ 1`) at coordinates
+`x : Fin m → AdjoinRoot f`. -/
+noncomputable def encodeFieldQuery {p : ℕ} [NeZero p] {f : Polynomial (ZMod p)} (hf : f.Monic)
+    {m : ℕ} (x : Fin m → AdjoinRoot f) : List Bool :=
+  let cs := polyLowerCoeffs f
+  let rem := (List.ofFn fun i : Fin m =>
+    List.ofFn fun j : Fin f.natDegree =>
+      ((AdjoinRoot.modByMonicHom hf (x i)).coeff j.val).val).flatten
+  encodeNatDoubled p ++ List.replicate (f.natDegree - 1) true ++ [false] ++
+    encodeNatList (cs ++ rem)
+
+private theorem flatten_ofFn_length {α : Type*} {m e : ℕ} (g : Fin m → Fin e → α) :
+    (List.ofFn fun i : Fin m => List.ofFn fun j : Fin e => g i j).flatten.length = m * e := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [List.ofFn_succ, List.flatten_cons, List.length_append, List.length_ofFn,
+      ih (fun i j => g i.succ j)]
+    ring
+
+private theorem flatten_ofFn_getD {α : Type*} {m e : ℕ} (g : Fin m → Fin e → α)
+    (i : Fin m) (j : Fin e) (d : α) :
+    (List.ofFn fun a : Fin m => List.ofFn fun b : Fin e => g a b).flatten.getD
+      (i.val * e + j.val) d = g i j := by
+  induction m with
+  | zero => exact Fin.elim0 i
+  | succ m ih =>
+    rw [List.ofFn_succ, List.flatten_cons]
+    refine Fin.cases ?_ ?_ i
+    · simp only [Fin.val_zero, zero_mul, zero_add]
+      rw [List.getD_eq_getElem?_getD, List.getElem?_append_left (by simp [j.isLt])]
+      simp [j.isLt]
+    · intro i'
+      have hge : e ≤ (i'.val + 1) * e + j.val := by nlinarith
+      have hsub : (i'.val + 1) * e + j.val - e = i'.val * e + j.val := by
+        have : (i'.val + 1) * e + j.val = e + (i'.val * e + j.val) := by ring
+        omega
+      simp only [Fin.val_succ]
+      rw [List.getD_eq_getElem?_getD, List.getElem?_append_right (by simpa using hge)]
+      simp only [List.length_ofFn, hsub]
+      rw [← List.getD_eq_getElem?_getD]
+      exact ih (fun a b => g a.succ b) i'
+
+private theorem encodeAdjoinRoot_multilinearExt_eq {p : ℕ} [NeZero p]
+    {f₁ f₂ : Polynomial (ZMod p)} (hf_eq : f₁ = f₂)
+    (hf₁ : f₁.Monic) (hf₂ : f₂.Monic)
+    {m₁ m₂ : ℕ} (hm : m₁ = m₂) (A : Oracle)
+    (x₁ : Fin m₁ → Polynomial (ZMod p)) (x₂ : Fin m₂ → AdjoinRoot f₂)
+    (hx : ∀ (i : ℕ) (h₁ : i < m₁) (h₂ : i < m₂),
+      AdjoinRoot.mk f₂ (x₁ ⟨i, h₁⟩) = x₂ ⟨i, h₂⟩) :
+    encodeAdjoinRoot hf₁ (multilinearExt (AdjoinRoot f₁) (oracleSlice A m₁)
+      (fun i => AdjoinRoot.mk f₁ (x₁ i))) =
+    encodeAdjoinRoot hf₂ (multilinearExt (AdjoinRoot f₂) (oracleSlice A m₂) x₂) := by
+  subst hf_eq
+  subst hm
+  congr 1
+  congr 1
+  funext i
+  exact hx i.val i.isLt i.isLt
+
+/-- Exact evaluation theorem over any finite field `AdjoinRoot f ≃ 𝔽_{p^e}`:
+for every prime `p`, monic irreducible `f : Polynomial (ZMod p)`, dimension `m`, and point
+`x : Fin m → AdjoinRoot f`, `algEval A (encodeFieldQuery hf x)` returns the canonical injective
+encoding of `multilinearExt (AdjoinRoot f) (oracleSlice A m) x`. -/
+theorem algEval_encodeFieldQuery (A : Oracle) {p : ℕ} (hp : p.Prime)
+    {f : Polynomial (ZMod p)} (hf : f.Monic) (hirr : Irreducible f)
+    {m : ℕ} (x : Fin m → AdjoinRoot f) :
+    letI : NeZero p := ⟨hp.ne_zero⟩
+    algEval A (encodeFieldQuery hf x) =
+      encodeAdjoinRoot hf (multilinearExt (AdjoinRoot f) (oracleSlice A m) x) := by
+  have : NeZero p := ⟨hp.ne_zero⟩
+  have : Fact p.Prime := ⟨hp⟩
+  have hdeg_pos : 1 ≤ f.natDegree := by
+    by_contra h0
+    have hdeg0 : f.natDegree = 0 := by omega
+    have hf1 : f = 1 := Polynomial.eq_one_of_monic_natDegree_zero hf hdeg0
+    exact hirr.not_isUnit (hf1 ▸ isUnit_one)
+  let cs := polyLowerCoeffs f
+  let rem := (List.ofFn fun i : Fin m =>
+    List.ofFn fun j : Fin f.natDegree =>
+      ((AdjoinRoot.modByMonicHom hf (x i)).coeff j.val).val).flatten
+  have hcs_len : cs.length = f.natDegree := polyLowerCoeffs_length f
+  have hrem_len : rem.length = m * f.natDegree := flatten_ofFn_length _
+  have hdecode : decodeAlgQuery (encodeFieldQuery hf x) = some {
+      p := p
+      e := f.natDegree
+      cs := cs
+      rem := rem
+      he := hdeg_pos
+      hcs := hcs_len
+      hdiv := ⟨m, by rw [hrem_len, mul_comm]⟩
+    } := by
+    unfold decodeAlgQuery encodeFieldQuery
+    rw [List.append_assoc, List.append_assoc, decodeDoubled_encodeNatDoubled]; dsimp only
+    have hcons : [false] ++ encodeNatList (cs ++ rem) = false :: encodeNatList (cs ++ rem) := rfl
+    rw [hcons, decodeUnary_append]; dsimp only
+    rw [decodeNatList_encodeNatList]; dsimp only
+    have hsub : f.natDegree - 1 + 1 = f.natDegree := by omega
+    have htake : (cs ++ rem).take f.natDegree = cs := by
+      rw [← hcs_len, List.take_left]
+    have hdrop : (cs ++ rem).drop f.natDegree = rem := by
+      rw [← hcs_len, List.drop_left]
+    have hcond : f.natDegree - 1 + 1 ≤ (cs ++ rem).length ∧
+        f.natDegree - 1 + 1 ∣ (cs ++ rem).length - (f.natDegree - 1 + 1) := by
+      rw [hsub, List.length_append, hcs_len, hrem_len]
+      refine ⟨Nat.le_add_right _ _, ⟨m, ?_⟩⟩
+      rw [Nat.add_sub_cancel_left, mul_comm]
+    rw [dif_pos hcond]
+    congr 1
+    exact AlgQuery.ext (bitsToNat_natToBits p) hsub
+      (by dsimp only; rw [hsub, htake]) (by dsimp only; rw [hsub, hdrop])
+  unfold algEval
+  rw [hdecode]
+  dsimp only
+  have hf_eq : monicPolyFromCoeffs p cs = f := monicPolyFromCoeffs_polyLowerCoeffs hf
+  have hpf : p.Prime ∧ Irreducible (monicPolyFromCoeffs p cs) := ⟨hp, hf_eq ▸ hirr⟩
+  rw [dif_pos hpf]
+  have hm : rem.length / f.natDegree = m := by
+    rw [hrem_len]
+    exact Nat.mul_div_cancel m (by omega)
+  refine encodeAdjoinRoot_multilinearExt_eq hf_eq
+    (monicPolyFromCoeffs_monic hp cs) hf hm A _ x ?_
+  intro i h₁ h₂
+  have hpoly_eq : coordPolyFromList p f.natDegree rem ⟨i, h₁⟩ =
+      AdjoinRoot.modByMonicHom hf (x ⟨i, h₂⟩) := by
+    ext k
+    unfold coordPolyFromList
+    rw [Polynomial.finsetSum_coeff]
+    by_cases hk : k < f.natDegree
+    · rw [Finset.sum_eq_single ⟨k, hk⟩]
+      · simp only [Polynomial.coeff_monomial, ↓reduceIte]
+        have hval := flatten_ofFn_getD
+          (fun a : Fin m => fun b : Fin f.natDegree =>
+            ((AdjoinRoot.modByMonicHom hf (x a)).coeff b.val).val) ⟨i, h₂⟩ ⟨k, hk⟩ 0
+        simpa [rem] using congrArg (Nat.cast (R := ZMod p)) hval
+      · intro j _ hne
+        have hne' : j.val ≠ k := fun h => hne (Fin.ext h)
+        rw [Polynomial.coeff_monomial, if_neg hne']
+      · intro h
+        exact absurd (Finset.mem_univ _) h
+    · rw [modByMonicHom_coeff_eq_zero_of_le hf (x ⟨i, h₂⟩) (by omega)]
+      apply Finset.sum_eq_zero
+      intro j _
+      rw [Polynomial.coeff_monomial, if_neg (by omega)]
+  rw [hpoly_eq, AdjoinRoot.mk_leftInverse hf]
+
+/-- Every finite field `F` is ring-isomorphic to `AdjoinRoot f` for some prime `p` and some monic
+irreducible polynomial `f : Polynomial (ZMod p)` of degree `≥ 1`. -/
+theorem exists_monic_irreducible_equiv_adjoinRoot (F : Type*) [Field F] [Fintype F] :
+    ∃ (p : ℕ) (f : Polynomial (ZMod p)),
+      p.Prime ∧ f.Monic ∧ 1 ≤ f.natDegree ∧ Irreducible f ∧ Nonempty (F ≃+* AdjoinRoot f) := by
+  obtain ⟨p, hc, _, hp, _⟩ := FiniteField.card' F
+  have : Fact p.Prime := ⟨hp⟩
+  let : Algebra (ZMod p) F := (ZMod.castHom dvd_rfl F : ZMod p →+* F).toAlgebra
+  obtain ⟨u, hu⟩ := IsCyclic.exists_generator (α := Fˣ)
+  simp_rw [← mem_powers_iff_mem_zpowers] at hu
+  let α : F := (u : F)
+  let f : Polynomial (ZMod p) := minpoly (ZMod p) α
+  have hint : IsIntegral (ZMod p) α := IsIntegral.of_finite (ZMod p) α
+  have hmonic : f.Monic := minpoly.monic hint
+  have hirr : Irreducible f := minpoly.irreducible hint
+  have hdeg : 1 ≤ f.natDegree := minpoly.natDegree_pos hint
+  have : Fact (Irreducible f) := ⟨hirr⟩
+  let ψ : AdjoinRoot f →+* F :=
+    AdjoinRoot.lift (Algebra.ofId (ZMod p) F).toRingHom α (minpoly.aeval (ZMod p) α)
+  have hsurj : Function.Surjective ψ := by
+    intro y
+    by_cases hy : y = 0
+    · exact ⟨0, by rw [hy, map_zero]⟩
+    · obtain ⟨j, hj⟩ := hu (Units.mk0 y hy)
+      refine ⟨AdjoinRoot.root f ^ j, ?_⟩
+      rw [map_pow]
+      have hroot : ψ (AdjoinRoot.root f) = α := AdjoinRoot.lift_root _
+      rw [hroot]
+      have hpow : (u ^ j : Fˣ) = Units.mk0 y hy := hj
+      have hcoe := congrArg (fun z : Fˣ => (z : F)) hpow
+      simpa [α] using hcoe
+  exact ⟨p, f, hp, hmonic, hdeg, hirr, ⟨(RingEquiv.ofBijective ψ ⟨ψ.injective, hsurj⟩).symm⟩⟩
+
+/-- Universal finite-field coverage of `algEval`: for EVERY finite field `F` (prime fields `ZMod p`
+and arbitrary extension fields `𝔽_{p^e}`, including `𝔽₄`), there exists an injective encoding
+`enc : F → ℕ` such that for every dimension `m` and every query point `x : Fin m → F`, there is an
+oracle-independent query string `q : List Bool` with
+`algEval A q = enc (multilinearExt F (oracleSlice A m) x)` for every Boolean oracle `A`. -/
+theorem algEval_universal_finiteField (F : Type*) [Field F] [Fintype F] :
+    ∃ enc : F → ℕ, Function.Injective enc ∧
+      ∀ {m : ℕ} (x : Fin m → F), ∃ q : List Bool,
+        ∀ A : Oracle, algEval A q = enc (multilinearExt F (oracleSlice A m) x) := by
+  obtain ⟨p, f, hp, hf, _, hirr, ⟨e⟩⟩ := exists_monic_irreducible_equiv_adjoinRoot F
+  have : NeZero p := ⟨hp.ne_zero⟩
+  have : Fact p.Prime := ⟨hp⟩
+  refine ⟨fun y => encodeAdjoinRoot hf (e y), (encodeAdjoinRoot_injective hf).comp e.injective, ?_⟩
+  intro m x
+  refine ⟨encodeFieldQuery hf (e ∘ x), fun A => ?_⟩
+  rw [algEval_encodeFieldQuery A hp hf hirr (e ∘ x)]
+  change encodeAdjoinRoot hf (multilinearExt (AdjoinRoot f) (oracleSlice A m) (e.toRingHom ∘ x)) = _
+  rw [← map_multilinearExt e.toRingHom]
+  rfl
+
+/-- Explicit irreducible quadratic polynomial `X^2 + X + 1 ∈ (ZMod 2)[X]` defining `𝔽₄`. -/
+noncomputable def f4Poly : Polynomial (ZMod 2) := monicPolyFromCoeffs 2 [1, 1]
+
+theorem f4Poly_eq : f4Poly = Polynomial.X ^ 2 + Polynomial.X + 1 := by
+  ext k
+  rcases k with _ | _ | _ | k
+  · simp [f4Poly, monicPolyFromCoeffs, Fin.sum_univ_two]
+  · simp [f4Poly, monicPolyFromCoeffs, Fin.sum_univ_two, Polynomial.coeff_one]
+  · simp [f4Poly, monicPolyFromCoeffs, Fin.sum_univ_two, Polynomial.coeff_one, Polynomial.coeff_X,
+      Polynomial.coeff_monomial]
+  · rw [f4Poly, monicPolyFromCoeffs_coeff_gt 2 [1, 1] (by simp)]
+    simp [Polynomial.coeff_X, Polynomial.coeff_X_pow, Polynomial.coeff_one]
+
+theorem f4Poly_monic : f4Poly.Monic :=
+  monicPolyFromCoeffs_monic Nat.prime_two [1, 1]
+
+theorem f4Poly_natDegree : f4Poly.natDegree = 2 :=
+  monicPolyFromCoeffs_natDegree Nat.prime_two [1, 1]
+
+theorem f4Poly_irreducible : Irreducible f4Poly := by
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  refine ⟨?_, ?_⟩
+  · intro hu
+    have h0 := Polynomial.natDegree_eq_zero_of_isUnit hu
+    rw [f4Poly_natDegree] at h0
+    omega
+  · intro a b hab
+    have hne0 : f4Poly ≠ 0 := f4Poly_monic.ne_zero
+    have ha0 : a ≠ 0 := fun h => hne0 (by rw [hab, h, zero_mul])
+    have hb0 : b ≠ 0 := fun h => hne0 (by rw [hab, h, mul_zero])
+    have hdeg := Polynomial.natDegree_mul ha0 hb0
+    rw [← hab, f4Poly_natDegree] at hdeg
+    by_cases ha : a.natDegree = 0
+    · left
+      rw [Polynomial.eq_C_of_natDegree_eq_zero ha]
+      exact Polynomial.isUnit_C.mpr (isUnit_iff_ne_zero.mpr (by
+        intro hc
+        apply ha0
+        rw [Polynomial.eq_C_of_natDegree_eq_zero ha, hc, map_zero]))
+    · by_cases hb : b.natDegree = 0
+      · right
+        rw [Polynomial.eq_C_of_natDegree_eq_zero hb]
+        exact Polynomial.isUnit_C.mpr (isUnit_iff_ne_zero.mpr (by
+          intro hc
+          apply hb0
+          rw [Polynomial.eq_C_of_natDegree_eq_zero hb, hc, map_zero]))
+      · exfalso
+        have ha1 : a.natDegree = 1 := by omega
+        have hroot : ∃ r : ZMod 2, a.eval r = 0 := by
+          let c0 : ZMod 2 := a.coeff 0
+          let c1 : ZMod 2 := a.coeff 1
+          refine ⟨-(c0 / c1), ?_⟩
+          have hlin : a = Polynomial.C c1 * Polynomial.X + Polynomial.C c0 := by
+            ext k
+            rcases k with _ | _ | k
+            · simp [c0]
+            · simp [c1]
+            · rw [Polynomial.coeff_eq_zero_of_natDegree_lt (by omega : a.natDegree < k + 2)]
+              simp
+          have hlc : c1 ≠ 0 := by
+            show a.coeff 1 ≠ 0
+            rw [← ha1]
+            exact Polynomial.leadingCoeff_ne_zero.mpr ha0
+          rw [congrArg (fun q => q.eval (-(c0 / c1))) hlin]
+          rw [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C,
+            Polynomial.eval_X, Polynomial.eval_C, mul_neg, mul_div_cancel₀ _ hlc,
+            neg_add_cancel]
+        obtain ⟨r, hr⟩ := hroot
+        have hfroot : f4Poly.eval r = 0 := by
+          rw [hab, Polynomial.eval_mul, hr, zero_mul]
+        rw [f4Poly_eq] at hfroot
+        have hr01 : r = 0 ∨ r = 1 := by
+          have hlt : r.val < 2 := ZMod.val_lt r
+          have hcast : (r.val : ZMod 2) = r := ZMod.natCast_zmod_val r
+          interval_cases hv : r.val
+          · left; simpa [hv] using hcast.symm
+          · right; simpa [hv] using hcast.symm
+        rcases hr01 with rfl | rfl
+        · simp at hfroot
+        · simp only [Polynomial.eval_add, Polynomial.eval_pow, Polynomial.eval_X,
+            Polynomial.eval_one, one_pow] at hfroot
+          have hval := congrArg ZMod.val hfroot
+          have h1 : ((1 : ZMod 2) + 1 + 1).val = 1 := rfl
+          have h0 : (0 : ZMod 2).val = 0 := rfl
+          omega
+
+/-- Concrete `𝔽₄` query theorem: `algEval` faithfully evaluates the multilinear extension over
+`𝔽₄ = AdjoinRoot (X^2 + X + 1 : Polynomial (ZMod 2))` via `encodeFieldQuery f4Poly_monic`. -/
+theorem algEval_F4 (A : Oracle) {m : ℕ} (x : Fin m → AdjoinRoot f4Poly) :
+    algEval A (encodeFieldQuery f4Poly_monic x) =
+      encodeAdjoinRoot f4Poly_monic (multilinearExt (AdjoinRoot f4Poly) (oracleSlice A m) x) :=
+  algEval_encodeFieldQuery A Nat.prime_two f4Poly_monic f4Poly_irreducible x
 
 /-! ## Section 3: Concrete Countable Algebraic Oracle Turing Machines -/
 
@@ -867,11 +1592,11 @@ theorem length_traceAnswersFrom (M : AlgOracleTM) (O : NumOracle) (fuel : ℕ)
         simp [ih]
 
 /-- Under an algebraic oracle `algEval A`, every entry in the `fuel`-step transcript from `cfg`
-is strictly less than `2 ^ (cfg.query.length + fuel)`. -/
+is strictly less than `2 ^ ((cfg.query.length + fuel) * (cfg.query.length + fuel))`. -/
 theorem mem_traceAnswersFrom_lt (M : AlgOracleTM) (A : Oracle) (fuel : ℕ)
     (st : Fin M.numStates) (cfg : TapeConfig M.numRegs) {a : ℕ}
     (ha : a ∈ M.traceAnswersFrom (algEval A) fuel st cfg) :
-    a < 2 ^ (cfg.query.length + fuel) := by
+    a < 2 ^ ((cfg.query.length + fuel) * (cfg.query.length + fuel)) := by
   induction fuel generalizing st cfg with
   | zero => simp [traceAnswersFrom] at ha
   | succ fuel ih =>
@@ -881,11 +1606,12 @@ theorem mem_traceAnswersFrom_lt (M : AlgOracleTM) (A : Oracle) (fuel : ℕ)
     | queryOracle next =>
       simp only [List.mem_cons] at ha
       rcases ha with rfl | htail
-      · exact lt_of_lt_of_le (algEval_lt_two_pow A cfg.query)
-          (Nat.pow_le_pow_right (by omega) (by omega))
+      · exact lt_of_lt_of_le (algEval_lt_two_pow_sq A cfg.query)
+          (Nat.pow_le_pow_right (by omega) (Nat.mul_le_mul (by omega) (by omega)))
       · have hsub := ih next { cfg with ans := natToBits (algEval A cfg.query) } htail
         dsimp only at hsub
-        exact lt_of_lt_of_le hsub (Nat.pow_le_pow_right (by omega) (by omega))
+        exact lt_of_lt_of_le hsub
+          (Nat.pow_le_pow_right (by omega) (Nat.mul_le_mul (by omega) (by omega)))
     | accept | reject | nop _ | readInput _ _ _ | pushWork _ _ _ | popWork _ _ _ _ | incReg _ _
     | decReg _ _ _ | pushQuery _ _ | clearQuery _ | popAns _ _ _ =>
       dsimp only at ha
@@ -900,7 +1626,8 @@ theorem mem_traceAnswersFrom_lt (M : AlgOracleTM) (A : Oracle) (fuel : ℕ)
         · exact Nat.two_pow_pos _
         · have hlen := stepInstr_query_length_le (algEval A) _ cfg hstep
           have hsub := ih st' cfg' htail
-          exact lt_of_lt_of_le hsub (Nat.pow_le_pow_right (by omega) (by omega))
+          exact lt_of_lt_of_le hsub
+            (Nat.pow_le_pow_right (by omega) (Nat.mul_le_mul (by omega) (by omega)))
 
 /-- If two numerical oracles agree on every query made by `M` under `O₁`, then `M` produces the
 exact same result under `O₁` and `O₂`. -/
@@ -1324,27 +2051,29 @@ theorem P_Alg_subset_NP_Alg (A : Oracle) : P_Alg A ⊆ NP_Alg A :=
   P_With_subset_NP_With (algEval A)
 
 /-- Exact-step simulation translating any `AlgOracleTM` using `boolOracle A` into an `AlgOracleTM`
-using `algEval A`: 5 startup states initialize the query tape with `algBoolPrefix` (`p = 2`),
-and each original state `s` expands to an exact 6-step slot `[6*s .. 6*s+5]` maintaining the
+using `algEval A`: 7 startup states initialize the query tape with `algBoolPrefix` (`𝔽₂ = AdjoinRoot X`),
+and each original state `s` expands to an exact 8-step slot `[8*s .. 8*s+7]` maintaining the
 invariant `cfg'.query = encodeBoolAsAlg cfg.query`. -/
 def boolToAlgTM (M : AlgOracleTM) : AlgOracleTM where
-  numStates := 6 * M.numStates + 5
+  numStates := 8 * M.numStates + 7
   numRegs := M.numRegs
-  start := ⟨6 * M.numStates, by omega⟩
+  start := ⟨8 * M.numStates, by omega⟩
   trans := fun st =>
-    if h : st.val < 6 * M.numStates then
-      let orig : Fin M.numStates := ⟨st.val / 6, by omega⟩
-      let off : ℕ := st.val % 6
-      let main : Fin M.numStates → Fin (6 * M.numStates + 5) := fun j => ⟨6 * j.val, by omega⟩
-      let slot : Fin 6 → Fin (6 * M.numStates + 5) := fun k => ⟨6 * orig.val + k.val, by omega⟩
+    if h : st.val < 8 * M.numStates then
+      let orig : Fin M.numStates := ⟨st.val / 8, by omega⟩
+      let off : ℕ := st.val % 8
+      let main : Fin M.numStates → Fin (8 * M.numStates + 7) := fun j => ⟨8 * j.val, by omega⟩
+      let slot : Fin 8 → Fin (8 * M.numStates + 7) := fun k => ⟨8 * orig.val + k.val, by omega⟩
       match M.trans orig with
       | .pushQuery true next =>
         match off with
         | 0 => .nop (slot 1)
         | 1 => .nop (slot 2)
         | 2 => .nop (slot 3)
-        | 3 => .pushQuery true (slot 4)
-        | 4 => .pushQuery true (slot 5)
+        | 3 => .nop (slot 4)
+        | 4 => .nop (slot 5)
+        | 5 => .pushQuery true (slot 6)
+        | 6 => .pushQuery true (slot 7)
         | _ => .pushQuery false (main next)
       | .clearQuery next =>
         match off with
@@ -1353,6 +2082,8 @@ def boolToAlgTM (M : AlgOracleTM) : AlgOracleTM where
         | 2 => .pushQuery false (slot 3)
         | 3 => .pushQuery true (slot 4)
         | 4 => .pushQuery true (slot 5)
+        | 5 => .pushQuery false (slot 6)
+        | 6 => .pushQuery false (slot 7)
         | _ => .pushQuery false (main next)
       | instr =>
         match off with
@@ -1361,19 +2092,23 @@ def boolToAlgTM (M : AlgOracleTM) : AlgOracleTM where
         | 2 => .nop (slot 3)
         | 3 => .nop (slot 4)
         | 4 => .nop (slot 5)
+        | 5 => .nop (slot 6)
+        | 6 => .nop (slot 7)
         | _ => instr.mapState main
     else
-      let rem := st.val - 6 * M.numStates
+      let rem := st.val - 8 * M.numStates
       match rem with
-      | 0 => .pushQuery true ⟨6 * M.numStates + 1, by omega⟩
-      | 1 => .pushQuery false ⟨6 * M.numStates + 2, by omega⟩
-      | 2 => .pushQuery true ⟨6 * M.numStates + 3, by omega⟩
-      | 3 => .pushQuery true ⟨6 * M.numStates + 4, by omega⟩
-      | _ => .pushQuery false ⟨6 * M.start.val, by omega⟩
+      | 0 => .pushQuery true ⟨8 * M.numStates + 1, by omega⟩
+      | 1 => .pushQuery false ⟨8 * M.numStates + 2, by omega⟩
+      | 2 => .pushQuery true ⟨8 * M.numStates + 3, by omega⟩
+      | 3 => .pushQuery true ⟨8 * M.numStates + 4, by omega⟩
+      | 4 => .pushQuery false ⟨8 * M.numStates + 5, by omega⟩
+      | 5 => .pushQuery false ⟨8 * M.numStates + 6, by omega⟩
+      | _ => .pushQuery false ⟨8 * M.start.val, by omega⟩
 
-def boolToAlgSlot (M : AlgOracleTM) (st : Fin M.numStates) (k : Fin 6) :
+def boolToAlgSlot (M : AlgOracleTM) (st : Fin M.numStates) (k : Fin 8) :
     Fin (boolToAlgTM M).numStates :=
-  ⟨6 * st.val + k.val, by dsimp [boolToAlgTM]; omega⟩
+  ⟨8 * st.val + k.val, by dsimp [boolToAlgTM]; omega⟩
 
 def boolToAlgMain (M : AlgOracleTM) (st : Fin M.numStates) :
     Fin (boolToAlgTM M).numStates :=
@@ -1420,7 +2155,7 @@ theorem stepInstr_encodeBoolAsAlg {s r : ℕ} (A : Oracle) (instr : Instr s r) (
       | nil => simp [stepInstr]
       | cons b _ => cases b <;> simp [stepInstr]
 
-theorem boolToAlgTM_trans_slot (M : AlgOracleTM) (st : Fin M.numStates) (k : Fin 6) :
+theorem boolToAlgTM_trans_slot (M : AlgOracleTM) (st : Fin M.numStates) (k : Fin 8) :
     (boolToAlgTM M).trans (boolToAlgSlot M st k) =
       match M.trans st with
       | .pushQuery true next =>
@@ -1428,8 +2163,10 @@ theorem boolToAlgTM_trans_slot (M : AlgOracleTM) (st : Fin M.numStates) (k : Fin
         | 0 => .nop (boolToAlgSlot M st 1)
         | 1 => .nop (boolToAlgSlot M st 2)
         | 2 => .nop (boolToAlgSlot M st 3)
-        | 3 => .pushQuery true (boolToAlgSlot M st 4)
-        | 4 => .pushQuery true (boolToAlgSlot M st 5)
+        | 3 => .nop (boolToAlgSlot M st 4)
+        | 4 => .nop (boolToAlgSlot M st 5)
+        | 5 => .pushQuery true (boolToAlgSlot M st 6)
+        | 6 => .pushQuery true (boolToAlgSlot M st 7)
         | _ => .pushQuery false (boolToAlgMain M next)
       | .clearQuery next =>
         match k.val with
@@ -1438,6 +2175,8 @@ theorem boolToAlgTM_trans_slot (M : AlgOracleTM) (st : Fin M.numStates) (k : Fin
         | 2 => .pushQuery false (boolToAlgSlot M st 3)
         | 3 => .pushQuery true (boolToAlgSlot M st 4)
         | 4 => .pushQuery true (boolToAlgSlot M st 5)
+        | 5 => .pushQuery false (boolToAlgSlot M st 6)
+        | 6 => .pushQuery false (boolToAlgSlot M st 7)
         | _ => .pushQuery false (boolToAlgMain M next)
       | instr =>
         match k.val with
@@ -1446,17 +2185,19 @@ theorem boolToAlgTM_trans_slot (M : AlgOracleTM) (st : Fin M.numStates) (k : Fin
         | 2 => .nop (boolToAlgSlot M st 3)
         | 3 => .nop (boolToAlgSlot M st 4)
         | 4 => .nop (boolToAlgSlot M st 5)
+        | 5 => .nop (boolToAlgSlot M st 6)
+        | 6 => .nop (boolToAlgSlot M st 7)
         | _ => instr.mapState (boolToAlgMain M) := by
-  have hlt : 6 * st.val + k.val < 6 * M.numStates := by omega
-  have hdiv : (6 * st.val + k.val) / 6 = st.val := by omega
-  have hmod : (6 * st.val + k.val) % 6 = k.val := by omega
+  have hlt : 8 * st.val + k.val < 8 * M.numStates := by omega
+  have hdiv : (8 * st.val + k.val) / 8 = st.val := by omega
+  have hmod : (8 * st.val + k.val) % 8 = k.val := by omega
   dsimp only [boolToAlgTM, boolToAlgSlot, boolToAlgMain]
   simp only [hlt, ↓reduceDIte, hdiv, hmod, Fin.val_zero, Nat.add_zero]
   cases M.trans st <;> rfl
 
 theorem boolToAlgTM_runFrom_exact (M : AlgOracleTM) (A : Oracle) :
     ∀ (t : ℕ) (st : Fin M.numStates) (cfg : TapeConfig M.numRegs),
-      (boolToAlgTM M).runFrom (algEval A) (6 * t) (boolToAlgMain M st)
+      (boolToAlgTM M).runFrom (algEval A) (8 * t) (boolToAlgMain M st)
         { cfg with query := encodeBoolAsAlg cfg.query } =
       M.runFrom (boolOracle A) t st cfg := by
   intro t
@@ -1464,8 +2205,8 @@ theorem boolToAlgTM_runFrom_exact (M : AlgOracleTM) (A : Oracle) :
   | zero => intros; rfl
   | succ t ih =>
     intro st cfg
-    have h6 : 6 * (t + 1) = 6 * t + 1 + 1 + 1 + 1 + 1 + 1 := by omega
-    rw [h6]
+    have h8 : 8 * (t + 1) = 8 * t + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 := by omega
+    rw [h8]
     by_cases hpt : ∃ next, M.trans st = .pushQuery true next
     · rcases hpt with ⟨next, htr⟩
       have h0 : (boolToAlgTM M).trans (boolToAlgSlot M st 0) = .nop (boolToAlgSlot M st 1) := by
@@ -1474,16 +2215,20 @@ theorem boolToAlgTM_runFrom_exact (M : AlgOracleTM) (A : Oracle) :
         simpa [htr] using boolToAlgTM_trans_slot M st 1
       have h2 : (boolToAlgTM M).trans (boolToAlgSlot M st 2) = .nop (boolToAlgSlot M st 3) := by
         simpa [htr] using boolToAlgTM_trans_slot M st 2
-      have h3 : (boolToAlgTM M).trans (boolToAlgSlot M st 3) =
-          .pushQuery true (boolToAlgSlot M st 4) := by
+      have h3 : (boolToAlgTM M).trans (boolToAlgSlot M st 3) = .nop (boolToAlgSlot M st 4) := by
         simpa [htr] using boolToAlgTM_trans_slot M st 3
-      have h4 : (boolToAlgTM M).trans (boolToAlgSlot M st 4) =
-          .pushQuery true (boolToAlgSlot M st 5) := by
+      have h4 : (boolToAlgTM M).trans (boolToAlgSlot M st 4) = .nop (boolToAlgSlot M st 5) := by
         simpa [htr] using boolToAlgTM_trans_slot M st 4
       have h5 : (boolToAlgTM M).trans (boolToAlgSlot M st 5) =
-          .pushQuery false (boolToAlgMain M next) := by
+          .pushQuery true (boolToAlgSlot M st 6) := by
         simpa [htr] using boolToAlgTM_trans_slot M st 5
-      change (boolToAlgTM M).runFrom (algEval A) (6 * t + 1 + 1 + 1 + 1 + 1 + 1)
+      have h6 : (boolToAlgTM M).trans (boolToAlgSlot M st 6) =
+          .pushQuery true (boolToAlgSlot M st 7) := by
+        simpa [htr] using boolToAlgTM_trans_slot M st 6
+      have h7 : (boolToAlgTM M).trans (boolToAlgSlot M st 7) =
+          .pushQuery false (boolToAlgMain M next) := by
+        simpa [htr] using boolToAlgTM_trans_slot M st 7
+      change (boolToAlgTM M).runFrom (algEval A) (8 * t + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1)
         (boolToAlgSlot M st 0) { cfg with query := encodeBoolAsAlg cfg.query } = _
       rw [AlgOracleTM.runFrom_succ, h0]; dsimp only [stepInstr]
       rw [AlgOracleTM.runFrom_succ, h1]; dsimp only [stepInstr]
@@ -1491,6 +2236,8 @@ theorem boolToAlgTM_runFrom_exact (M : AlgOracleTM) (A : Oracle) :
       rw [AlgOracleTM.runFrom_succ, h3]; dsimp only [stepInstr]
       rw [AlgOracleTM.runFrom_succ, h4]; dsimp only [stepInstr]
       rw [AlgOracleTM.runFrom_succ, h5]; dsimp only [stepInstr]
+      rw [AlgOracleTM.runFrom_succ, h6]; dsimp only [stepInstr]
+      rw [AlgOracleTM.runFrom_succ, h7]; dsimp only [stepInstr]
       rw [AlgOracleTM.runFrom_succ, htr]; dsimp only [stepInstr]
       have hq : encodeBoolAsAlg cfg.query ++ [true] ++ [true] ++ [false] =
           encodeBoolAsAlg (cfg.query ++ [true]) := by
@@ -1515,9 +2262,15 @@ theorem boolToAlgTM_runFrom_exact (M : AlgOracleTM) (A : Oracle) :
             .pushQuery true (boolToAlgSlot M st 5) := by
           simpa [htr] using boolToAlgTM_trans_slot M st 4
         have h5 : (boolToAlgTM M).trans (boolToAlgSlot M st 5) =
-            .pushQuery false (boolToAlgMain M next) := by
+            .pushQuery false (boolToAlgSlot M st 6) := by
           simpa [htr] using boolToAlgTM_trans_slot M st 5
-        change (boolToAlgTM M).runFrom (algEval A) (6 * t + 1 + 1 + 1 + 1 + 1 + 1)
+        have h6 : (boolToAlgTM M).trans (boolToAlgSlot M st 6) =
+            .pushQuery false (boolToAlgSlot M st 7) := by
+          simpa [htr] using boolToAlgTM_trans_slot M st 6
+        have h7 : (boolToAlgTM M).trans (boolToAlgSlot M st 7) =
+            .pushQuery false (boolToAlgMain M next) := by
+          simpa [htr] using boolToAlgTM_trans_slot M st 7
+        change (boolToAlgTM M).runFrom (algEval A) (8 * t + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1)
           (boolToAlgSlot M st 0) { cfg with query := encodeBoolAsAlg cfg.query } = _
         rw [AlgOracleTM.runFrom_succ, h0]; dsimp only [stepInstr]
         rw [AlgOracleTM.runFrom_succ, h1]; dsimp only [stepInstr]
@@ -1525,15 +2278,17 @@ theorem boolToAlgTM_runFrom_exact (M : AlgOracleTM) (A : Oracle) :
         rw [AlgOracleTM.runFrom_succ, h3]; dsimp only [stepInstr]
         rw [AlgOracleTM.runFrom_succ, h4]; dsimp only [stepInstr]
         rw [AlgOracleTM.runFrom_succ, h5]; dsimp only [stepInstr]
+        rw [AlgOracleTM.runFrom_succ, h6]; dsimp only [stepInstr]
+        rw [AlgOracleTM.runFrom_succ, h7]; dsimp only [stepInstr]
         rw [AlgOracleTM.runFrom_succ, htr]; dsimp only [stepInstr]
-        have hq : ([] : List Bool) ++ [true] ++ [false] ++ [true] ++ [true] ++ [false] =
-            encodeBoolAsAlg [] := by
+        have hq : ([] : List Bool) ++ [true] ++ [false] ++ [true] ++ [true] ++ [false] ++
+            [false] ++ [false] = encodeBoolAsAlg [] := by
           simp [encodeBoolAsAlg, algBoolPrefix, encodeBoolBits]
         rw [hq]
         exact ih next { cfg with query := [] }
       · have h1 : ∀ next, M.trans st ≠ .pushQuery true next := fun next h => hpt ⟨next, h⟩
         have h2 : ∀ next, M.trans st ≠ .clearQuery next := fun next h => hcl ⟨next, h⟩
-        have hslot_other : ∀ k : Fin 6,
+        have hslot_other : ∀ k : Fin 8,
             (boolToAlgTM M).trans (boolToAlgSlot M st k) =
               match k.val with
               | 0 => .nop (boolToAlgSlot M st 1)
@@ -1541,6 +2296,8 @@ theorem boolToAlgTM_runFrom_exact (M : AlgOracleTM) (A : Oracle) :
               | 2 => .nop (boolToAlgSlot M st 3)
               | 3 => .nop (boolToAlgSlot M st 4)
               | 4 => .nop (boolToAlgSlot M st 5)
+              | 5 => .nop (boolToAlgSlot M st 6)
+              | 6 => .nop (boolToAlgSlot M st 7)
               | _ => (M.trans st).mapState (boolToAlgMain M) := by
           intro k
           rw [boolToAlgTM_trans_slot]
@@ -1564,17 +2321,23 @@ theorem boolToAlgTM_runFrom_exact (M : AlgOracleTM) (A : Oracle) :
           simpa using hslot_other 3
         have hs4 : (boolToAlgTM M).trans (boolToAlgSlot M st 4) = .nop (boolToAlgSlot M st 5) := by
           simpa using hslot_other 4
-        have hs5 : (boolToAlgTM M).trans (boolToAlgSlot M st 5) =
-            (M.trans st).mapState (boolToAlgMain M) := hslot_other 5
-        change (boolToAlgTM M).runFrom (algEval A) (6 * t + 1 + 1 + 1 + 1 + 1 + 1)
+        have hs5 : (boolToAlgTM M).trans (boolToAlgSlot M st 5) = .nop (boolToAlgSlot M st 6) := by
+          simpa using hslot_other 5
+        have hs6 : (boolToAlgTM M).trans (boolToAlgSlot M st 6) = .nop (boolToAlgSlot M st 7) := by
+          simpa using hslot_other 6
+        have hs7 : (boolToAlgTM M).trans (boolToAlgSlot M st 7) =
+            (M.trans st).mapState (boolToAlgMain M) := hslot_other 7
+        change (boolToAlgTM M).runFrom (algEval A) (8 * t + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1)
           (boolToAlgSlot M st 0) { cfg with query := encodeBoolAsAlg cfg.query } = _
         rw [AlgOracleTM.runFrom_succ, hs0]; dsimp only [stepInstr]
         rw [AlgOracleTM.runFrom_succ, hs1]; dsimp only [stepInstr]
         rw [AlgOracleTM.runFrom_succ, hs2]; dsimp only [stepInstr]
         rw [AlgOracleTM.runFrom_succ, hs3]; dsimp only [stepInstr]
         rw [AlgOracleTM.runFrom_succ, hs4]; dsimp only [stepInstr]
-        refine (AlgOracleTM.runFrom_succ (boolToAlgTM M) (algEval A) (6 * t)
-          (boolToAlgSlot M st 5) { cfg with query := encodeBoolAsAlg cfg.query }).trans ?_
+        rw [AlgOracleTM.runFrom_succ, hs5]; dsimp only [stepInstr]
+        rw [AlgOracleTM.runFrom_succ, hs6]; dsimp only [stepInstr]
+        refine (AlgOracleTM.runFrom_succ (boolToAlgTM M) (algEval A) (8 * t)
+          (boolToAlgSlot M st 7) { cfg with query := encodeBoolAsAlg cfg.query }).trans ?_
         have hmap :
             stepInstr (algEval A) ((M.trans st).mapState (boolToAlgMain M))
               { cfg with query := encodeBoolAsAlg cfg.query } =
@@ -1583,7 +2346,7 @@ theorem boolToAlgTM_runFrom_exact (M : AlgOracleTM) (A : Oracle) :
           rw [stepInstr_mapState, stepInstr_encodeBoolAsAlg A (M.trans st) cfg h1 h2]
           cases stepInstr (boolOracle A) (M.trans st) cfg <;> rfl
         have hstep_full :
-            stepInstr (algEval A) ((boolToAlgTM M).trans (boolToAlgSlot M st 5))
+            stepInstr (algEval A) ((boolToAlgTM M).trans (boolToAlgSlot M st 7))
               ({ cfg with query := encodeBoolAsAlg cfg.query } :
                 TapeConfig (boolToAlgTM M).numRegs) =
             (stepInstr (boolOracle A) (M.trans st) cfg).map id
@@ -1592,7 +2355,7 @@ theorem boolToAlgTM_runFrom_exact (M : AlgOracleTM) (A : Oracle) :
                   TapeConfig (boolToAlgTM M).numRegs))) :=
           (congrArg (fun i => stepInstr (algEval A) i
             ({ cfg with query := encodeBoolAsAlg cfg.query } :
-              TapeConfig (boolToAlgTM M).numRegs)) hs5).trans hmap
+              TapeConfig (boolToAlgTM M).numRegs)) hs7).trans hmap
         rw [hstep_full, AlgOracleTM.runFrom_succ]
         cases hstep : stepInstr (boolOracle A) (M.trans st) cfg with
         | inl b => rfl
@@ -1600,12 +2363,12 @@ theorem boolToAlgTM_runFrom_exact (M : AlgOracleTM) (A : Oracle) :
           simp only [Sum.map_inr]
           exact ih nxt.1 nxt.2
 
-def boolToAlgInit (M : AlgOracleTM) (k : Fin 5) : Fin (boolToAlgTM M).numStates :=
-  ⟨6 * M.numStates + k.val, by dsimp [boolToAlgTM]; omega⟩
+def boolToAlgInit (M : AlgOracleTM) (k : Fin 7) : Fin (boolToAlgTM M).numStates :=
+  ⟨8 * M.numStates + k.val, by dsimp [boolToAlgTM]; omega⟩
 
-/-- Exact simulation of `M.run (boolOracle A) t x` by `(boolToAlgTM M).run (algEval A) (6 * t + 5) x`. -/
+/-- Exact simulation of `M.run (boolOracle A) t x` by `(boolToAlgTM M).run (algEval A) (8 * t + 7) x`. -/
 theorem boolToAlgTM_run (M : AlgOracleTM) (A : Oracle) (t : ℕ) (x : List Bool) :
-    (boolToAlgTM M).run (algEval A) (6 * t + 5) x = M.run (boolOracle A) t x := by
+    (boolToAlgTM M).run (algEval A) (8 * t + 7) x = M.run (boolOracle A) t x := by
   unfold AlgOracleTM.run
   have h0 : (boolToAlgTM M).trans (boolToAlgInit M 0) =
       .pushQuery true (boolToAlgInit M 1) := by
@@ -1620,9 +2383,15 @@ theorem boolToAlgTM_run (M : AlgOracleTM) (A : Oracle) (t : ℕ) (x : List Bool)
       .pushQuery true (boolToAlgInit M 4) := by
     simp [boolToAlgTM, boolToAlgInit]
   have h4 : (boolToAlgTM M).trans (boolToAlgInit M 4) =
+      .pushQuery false (boolToAlgInit M 5) := by
+    simp [boolToAlgTM, boolToAlgInit]
+  have h5 : (boolToAlgTM M).trans (boolToAlgInit M 5) =
+      .pushQuery false (boolToAlgInit M 6) := by
+    simp [boolToAlgTM, boolToAlgInit]
+  have h6 : (boolToAlgTM M).trans (boolToAlgInit M 6) =
       .pushQuery false (boolToAlgMain M M.start) := by
     simp [boolToAlgTM, boolToAlgInit, boolToAlgMain, boolToAlgSlot]
-  have ht : 6 * t + 5 = 6 * t + 1 + 1 + 1 + 1 + 1 := by omega
+  have ht : 8 * t + 7 = 8 * t + 1 + 1 + 1 + 1 + 1 + 1 + 1 := by omega
   rw [ht]
   have hstart : (boolToAlgTM M).start = boolToAlgInit M 0 := by
     apply Fin.ext; simp [boolToAlgTM, boolToAlgInit]
@@ -1632,8 +2401,11 @@ theorem boolToAlgTM_run (M : AlgOracleTM) (A : Oracle) (t : ℕ) (x : List Bool)
   rw [AlgOracleTM.runFrom_succ, h2]; dsimp only [stepInstr]
   rw [AlgOracleTM.runFrom_succ, h3]; dsimp only [stepInstr]
   rw [AlgOracleTM.runFrom_succ, h4]; dsimp only [stepInstr]
+  rw [AlgOracleTM.runFrom_succ, h5]; dsimp only [stepInstr]
+  rw [AlgOracleTM.runFrom_succ, h6]; dsimp only [stepInstr]
   have hq : (initTape (boolToAlgTM M).numRegs x).query ++ [true] ++ [false] ++ [true] ++
-      [true] ++ [false] = encodeBoolAsAlg (initTape M.numRegs x).query := by
+      [true] ++ [false] ++ [false] ++ [false] =
+      encodeBoolAsAlg (initTape M.numRegs x).query := by
     simp [initTape, encodeBoolAsAlg, algBoolPrefix, encodeBoolBits]
   rw [hq]
   exact boolToAlgTM_runFrom_exact M A t M.start (initTape M.numRegs x)
@@ -1641,7 +2413,7 @@ theorem boolToAlgTM_run (M : AlgOracleTM) (A : Oracle) (t : ℕ) (x : List Bool)
 /-- Every language in `P^A` belongs to `P^{\tilde{A}}`. -/
 theorem P_O_subset_P_Alg (A : Oracle) : P_O A ⊆ P_Alg A := by
   rintro L ⟨M, p, hM⟩
-  refine ⟨boolToAlgTM M, Polynomial.C 6 * p + Polynomial.C 5, fun x => ?_⟩
+  refine ⟨boolToAlgTM M, Polynomial.C 8 * p + Polynomial.C 7, fun x => ?_⟩
   simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C]
   rw [boolToAlgTM_run]
   exact hM x
@@ -1649,7 +2421,7 @@ theorem P_O_subset_P_Alg (A : Oracle) : P_O A ⊆ P_Alg A := by
 /-- Every language in `NP^A` belongs to `NP^{\tilde{A}}`. -/
 theorem NP_O_subset_NP_Alg (A : Oracle) : NP_O A ⊆ NP_Alg A := by
   rintro L ⟨M, p, q, hM⟩
-  refine ⟨boolToAlgTM M, Polynomial.C 6 * p + Polynomial.C 5, q, fun x => ?_⟩
+  refine ⟨boolToAlgTM M, Polynomial.C 8 * p + Polynomial.C 7, q, fun x => ?_⟩
   simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C, boolToAlgTM_run]
   exact hM x
 
@@ -3046,9 +3818,9 @@ theorem oracleSlice_patchOracle_ne (B₀ : Oracle) (n m : ℕ) (f₁ f₂ : (Fin
   funext w
   simp [oracleSlice, patchOracle, hne]
 
-/-- Core algebraic hybrid lemma: if `algEval` gives the same answer on `patchOracle B₀ n f₁ f₁`
-and `patchOracle B₀ n f₂ f₂` at query `q`, then it gives that exact same answer on the
-asymmetric oracle `patchOracle B₀ n f₁ f₂`. -/
+/-- Core algebraic hybrid lemma over every finite field `𝔽_{p^e} ≃ AdjoinRoot f`:
+if `algEval` gives the same answer on `patchOracle B₀ n f₁ f₁` and `patchOracle B₀ n f₂ f₂` at
+query `q`, then it gives that exact same answer on the asymmetric oracle `patchOracle B₀ n f₁ f₂`. -/
 theorem algEval_patchOracle_eq_of_diag_eq (B₀ : Oracle) (n : ℕ)
     (f₁ f₂ : (Fin n → Bool) → Bool) (q : List Bool)
     (h : algEval (patchOracle B₀ n f₁ f₁) q = algEval (patchOracle B₀ n f₂ f₂) q) :
@@ -3056,29 +3828,37 @@ theorem algEval_patchOracle_eq_of_diag_eq (B₀ : Oracle) (n : ℕ)
   unfold algEval at h ⊢
   cases hd : decodeAlgQuery q with
   | none => rfl
-  | some pair =>
-    rcases pair with ⟨p, zs⟩
+  | some aq =>
     simp only [hd] at h ⊢
-    split_ifs at h ⊢ with hp
-    · by_cases hm : zs.length = n + 1
-      · have hne0 : NeZero p := ⟨hp.ne_zero⟩
-        have hstep : ∀ (m : ℕ) (hm : m = n + 1) (x : Fin m → ZMod p),
-            ZMod.val (multilinearExt (ZMod p) (oracleSlice (patchOracle B₀ n f₁ f₁) m) x) =
-              ZMod.val (multilinearExt (ZMod p) (oracleSlice (patchOracle B₀ n f₂ f₂) m) x) →
-            ZMod.val (multilinearExt (ZMod p) (oracleSlice (patchOracle B₀ n f₁ f₁) m) x) =
-              ZMod.val (multilinearExt (ZMod p) (oracleSlice (patchOracle B₀ n f₁ f₂) m) x) := by
+    split_ifs at h ⊢ with hpf
+    · have : NeZero aq.p := ⟨hpf.1.ne_zero⟩
+      have : Fact aq.p.Prime := ⟨hpf.1⟩
+      let f := monicPolyFromCoeffs aq.p aq.cs
+      have hf : f.Monic := monicPolyFromCoeffs_monic hpf.1 aq.cs
+      by_cases hm : aq.rem.length / aq.e = n + 1
+      · have hstep : ∀ (m : ℕ) (hm : m = n + 1) (x : Fin m → AdjoinRoot f),
+            encodeAdjoinRoot hf
+                (multilinearExt (AdjoinRoot f) (oracleSlice (patchOracle B₀ n f₁ f₁) m) x) =
+              encodeAdjoinRoot hf
+                (multilinearExt (AdjoinRoot f) (oracleSlice (patchOracle B₀ n f₂ f₂) m) x) →
+            encodeAdjoinRoot hf
+                (multilinearExt (AdjoinRoot f) (oracleSlice (patchOracle B₀ n f₁ f₁) m) x) =
+              encodeAdjoinRoot hf
+                (multilinearExt (AdjoinRoot f) (oracleSlice (patchOracle B₀ n f₁ f₂) m) x) := by
           intro m hm x hval
           subst hm
           rw [oracleSlice_patchOracle_eq, oracleSlice_patchOracle_eq,
             multilinearExt_pairSlice_diag, multilinearExt_pairSlice_diag] at hval
-          have heq : multilinearExt (ZMod p) f₁ (x ∘ Fin.succ) =
-              multilinearExt (ZMod p) f₂ (x ∘ Fin.succ) :=
-            ZMod.val_injective p hval
+          have heq : multilinearExt (AdjoinRoot f) f₁ (x ∘ Fin.succ) =
+              multilinearExt (AdjoinRoot f) f₂ (x ∘ Fin.succ) :=
+            encodeAdjoinRoot_injective hf hval
           rw [oracleSlice_patchOracle_eq, oracleSlice_patchOracle_eq,
-            multilinearExt_pairSlice_diag, multilinearExt_pairSlice_eq_of_eq (ZMod p) f₁ f₂ x heq]
-        exact hstep zs.length hm (fun i => (zs[i.val] : ZMod p)) h
-      · rw [oracleSlice_patchOracle_ne B₀ n zs.length f₁ f₁ hm,
-          oracleSlice_patchOracle_ne B₀ n zs.length f₁ f₂ hm]
+            multilinearExt_pairSlice_diag,
+            multilinearExt_pairSlice_eq_of_eq (AdjoinRoot f) f₁ f₂ x heq]
+        exact hstep (aq.rem.length / aq.e) hm
+          (fun i => AdjoinRoot.mk f (coordPolyFromList aq.p aq.e aq.rem i)) h
+      · rw [oracleSlice_patchOracle_ne B₀ n (aq.rem.length / aq.e) f₁ f₁ hm,
+          oracleSlice_patchOracle_ne B₀ n (aq.rem.length / aq.e) f₁ f₂ hm]
     · rfl
 
 /-- Aaronson–Wigderson hybrid execution lemma: if `M` receives the exact same length-`fuel`
@@ -3174,21 +3954,22 @@ theorem exists_gt_and_poly_lt_two_pow (p : Polynomial ℕ) (bound : ℕ) :
       _ ≤ 2 ^ (2 ^ m) := Nat.pow_le_pow_right (by omega) hexp
 
 /-- For every polynomial `p : Polynomial ℕ` and threshold `bound`, there exists `n > bound`
-such that `(p.eval n) ^ 2 < 2 ^ n`. -/
-theorem exists_gt_and_poly_sq_lt_two_pow (p : Polynomial ℕ) (bound : ℕ) :
-    ∃ n : ℕ, bound < n ∧ p.eval n * p.eval n < 2 ^ n := by
-  obtain ⟨n, hgt, hlt⟩ := exists_gt_and_poly_lt_two_pow (p * p) bound
+such that `(p.eval n) ^ 3 < 2 ^ n`. -/
+theorem exists_gt_and_poly_cube_lt_two_pow (p : Polynomial ℕ) (bound : ℕ) :
+    ∃ n : ℕ, bound < n ∧ p.eval n * p.eval n * p.eval n < 2 ^ n := by
+  obtain ⟨n, hgt, hlt⟩ := exists_gt_and_poly_lt_two_pow (p * p * p) bound
   exact ⟨n, hgt, by simpa [Polynomial.eval_mul] using hlt⟩
 
-/-- Transcript pigeonhole theorem: whenever `T * T < 2 ^ n`, there exist distinct Boolean slices
-`f₁ ≠ f₂ : (Fin n → Bool) → Bool` such that `M` produces the exact same output in `T` steps
-under `algEval (patchOracle B₀ n f₁ f₁)` and `algEval (patchOracle B₀ n f₁ f₂)`. -/
+/-- Transcript pigeonhole theorem over arbitrary finite fields `𝔽_{p^e}`:
+whenever `T * T * T < 2 ^ n`, there exist distinct Boolean slices `f₁ ≠ f₂ : (Fin n → Bool) → Bool`
+such that `M` produces the exact same output in `T` steps under
+`algEval (patchOracle B₀ n f₁ f₁)` and `algEval (patchOracle B₀ n f₁ f₂)`. -/
 theorem exists_colliding_slices (M : AlgOracleTM) (B₀ : Oracle) (n T : ℕ) (x : List Bool)
-    (hcard : T * T < 2 ^ n) :
+    (hcard : T * T * T < 2 ^ n) :
     ∃ f₁ f₂ : (Fin n → Bool) → Bool, f₁ ≠ f₂ ∧
       M.run (algEval (patchOracle B₀ n f₁ f₁)) T x =
         M.run (algEval (patchOracle B₀ n f₁ f₂)) T x := by
-  let traceMap : ((Fin n → Bool) → Bool) → (Fin T → Fin (2 ^ T)) := fun f j =>
+  let traceMap : ((Fin n → Bool) → Bool) → (Fin T → Fin (2 ^ (T * T))) := fun f j =>
     let tr := M.traceAnswersFrom (algEval (patchOracle B₀ n f f)) T M.start (initTape M.numRegs x)
     ⟨tr[j.val]'(by rw [M.length_traceAnswersFrom]; exact j.isLt), by
       have hmem : tr[j.val]'(by rw [M.length_traceAnswersFrom]; exact j.isLt) ∈ tr :=
@@ -3197,7 +3978,7 @@ theorem exists_colliding_slices (M : AlgOracleTM) (B₀ : Oracle) (n T : ℕ) (x
         (initTape M.numRegs x) hmem
       simpa [initTape] using hlt⟩
   have hlt_card :
-      Fintype.card (Fin T → Fin (2 ^ T)) < Fintype.card ((Fin n → Bool) → Bool) := by
+      Fintype.card (Fin T → Fin (2 ^ (T * T))) < Fintype.card ((Fin n → Bool) → Bool) := by
     simp only [Fintype.card_fun, Fintype.card_fin, Fintype.card_bool, ← pow_mul]
     exact Nat.pow_lt_pow_right (by omega) hcard
   obtain ⟨f₁, f₂, hne, heq⟩ := Fintype.exists_ne_map_eq_of_card_lt traceMap hlt_card
@@ -3231,8 +4012,8 @@ noncomputable def diagStage : ℕ → DiagState
     let st := diagStage k
     let M := (diagEnum k).1
     let p := (diagEnum k).2
-    let n := Classical.choose (exists_gt_and_poly_sq_lt_two_pow p st.bound)
-    let hn := Classical.choose_spec (exists_gt_and_poly_sq_lt_two_pow p st.bound)
+    let n := Classical.choose (exists_gt_and_poly_cube_lt_two_pow p st.bound)
+    let hn := Classical.choose_spec (exists_gt_and_poly_cube_lt_two_pow p st.bound)
     let x := List.replicate n false
     let T := p.eval n
     let hcoll := exists_colliding_slices M st.oracle n T x hn.2
@@ -3246,29 +4027,30 @@ noncomputable def diagStage : ℕ → DiagState
     ⟨max (n + 1) T + 1, newOracle⟩
 
 noncomputable def diagLen (k : ℕ) : ℕ :=
-  Classical.choose (exists_gt_and_poly_sq_lt_two_pow (diagEnum k).2 (diagStage k).bound)
+  Classical.choose (exists_gt_and_poly_cube_lt_two_pow (diagEnum k).2 (diagStage k).bound)
 
 theorem diagLen_gt_bound (k : ℕ) : (diagStage k).bound < diagLen k :=
-  (Classical.choose_spec (exists_gt_and_poly_sq_lt_two_pow (diagEnum k).2 (diagStage k).bound)).1
+  (Classical.choose_spec (exists_gt_and_poly_cube_lt_two_pow (diagEnum k).2 (diagStage k).bound)).1
 
-theorem diagLen_poly_sq_lt (k : ℕ) :
-    (diagEnum k).2.eval (diagLen k) * (diagEnum k).2.eval (diagLen k) < 2 ^ diagLen k :=
-  (Classical.choose_spec (exists_gt_and_poly_sq_lt_two_pow (diagEnum k).2 (diagStage k).bound)).2
+theorem diagLen_poly_cube_lt (k : ℕ) :
+    (diagEnum k).2.eval (diagLen k) * (diagEnum k).2.eval (diagLen k) *
+      (diagEnum k).2.eval (diagLen k) < 2 ^ diagLen k :=
+  (Classical.choose_spec (exists_gt_and_poly_cube_lt_two_pow (diagEnum k).2 (diagStage k).bound)).2
 
 noncomputable def diagF1 (k : ℕ) : (Fin (diagLen k) → Bool) → Bool :=
   Classical.choose (exists_colliding_slices (diagEnum k).1 (diagStage k).oracle
     (diagLen k) ((diagEnum k).2.eval (diagLen k)) (List.replicate (diagLen k) false)
-    (diagLen_poly_sq_lt k))
+    (diagLen_poly_cube_lt k))
 
 noncomputable def diagF2 (k : ℕ) : (Fin (diagLen k) → Bool) → Bool :=
   Classical.choose (Classical.choose_spec (exists_colliding_slices (diagEnum k).1
     (diagStage k).oracle (diagLen k) ((diagEnum k).2.eval (diagLen k))
-    (List.replicate (diagLen k) false) (diagLen_poly_sq_lt k)))
+    (List.replicate (diagLen k) false) (diagLen_poly_cube_lt k)))
 
 theorem diagF1_ne_diagF2 (k : ℕ) : diagF1 k ≠ diagF2 k :=
   (Classical.choose_spec (Classical.choose_spec (exists_colliding_slices (diagEnum k).1
     (diagStage k).oracle (diagLen k) ((diagEnum k).2.eval (diagLen k))
-    (List.replicate (diagLen k) false) (diagLen_poly_sq_lt k)))).1
+    (List.replicate (diagLen k) false) (diagLen_poly_cube_lt k)))).1
 
 theorem diagF_run_eq (k : ℕ) :
     (diagEnum k).1.run (algEval (patchOracle (diagStage k).oracle (diagLen k) (diagF1 k) (diagF1 k)))
@@ -3277,7 +4059,7 @@ theorem diagF_run_eq (k : ℕ) :
         ((diagEnum k).2.eval (diagLen k)) (List.replicate (diagLen k) false) :=
   (Classical.choose_spec (Classical.choose_spec (exists_colliding_slices (diagEnum k).1
     (diagStage k).oracle (diagLen k) ((diagEnum k).2.eval (diagLen k))
-    (List.replicate (diagLen k) false) (diagLen_poly_sq_lt k)))).2
+    (List.replicate (diagLen k) false) (diagLen_poly_cube_lt k)))).2
 
 theorem diagStage_bound_succ (k : ℕ) :
     (diagStage (k + 1)).bound = max (diagLen k + 1) ((diagEnum k).2.eval (diagLen k)) + 1 := rfl
@@ -3425,16 +4207,23 @@ theorem pairDiffLang_not_mem_P_Alg_diagOracle :
     exact hacc hfinal
 
 /-- Aaronson–Wigderson (2009), Separating Direction (No Algebrizing Proof of `P = NP`):
-there exists an oracle `B` such that `¬ (NP^B ⊆ P^{\tilde{B}})`. -/
+there exists an oracle `B` such that `¬ (NP^B ⊆ P^{\tilde{B}})`, where `\tilde{B}` (`algEval B`)
+answers multilinear-extension queries over every finite field `𝔽_{p^e} ≃ AdjoinRoot f` (including
+prime fields `ZMod p` and proper extension fields such as `𝔽₄`; see `algEval_universal_finiteField`).
+The separating witness in `NP^B \ P^{\tilde{B}}` is the paired-slice difference language
+`pairDiffLang B = { x | ∃ w, |w| = |x| ∧ B (false :: w) ≠ B (true :: w) }` (distinct from the
+slice-nonemptiness language used in Aaronson–Wigderson Theorem 5.3). -/
 theorem aaronson_wigderson_separation : ∃ B : Oracle, ¬ (NP_O B ⊆ P_Alg B) := by
   refine ⟨diagOracle, fun hsub => ?_⟩
   exact pairDiffLang_not_mem_P_Alg_diagOracle (hsub (pairDiffLang_mem_NP_O diagOracle))
 
 /-! ## Section 8: The Aaronson–Wigderson Algebrization Barrier -/
 
-/-- The Aaronson–Wigderson (2009) Algebrization Barrier:
+/-- The Aaronson–Wigderson (2009) Algebrization Barrier over arbitrary finite fields `𝔽_{p^e}`:
 there exists a Boolean oracle `A` with `NP^A ⊆ P^{\tilde{A}}` and `P^{\tilde{A}} = NP^{\tilde{A}}`,
-and a Boolean oracle `B` with `¬ (NP^B ⊆ P^{\tilde{B}})`.
+and a Boolean oracle `B` with `¬ (NP^B ⊆ P^{\tilde{B}})`, where `\tilde{O}` (`algEval O`) answers
+low-degree (multilinear) extension queries over every finite field `𝔽_{p^e}` (including `𝔽₄`;
+see `algEval_universal_finiteField` and `algEval_F4`).
 Consequently, no algebrizing proof technique can resolve `P =? NP`. -/
 theorem aaronson_wigderson_algebrization_barrier :
     (∃ A : Oracle, NP_O A ⊆ P_Alg A ∧ P_Alg A = NP_Alg A) ∧
