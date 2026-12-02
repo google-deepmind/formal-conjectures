@@ -100,10 +100,10 @@ lemma FinDist.statDist_nonneg {α : Type*} [Fintype α] (p q : FinDist α) :
     0 ≤ p.statDist q :=
   mul_nonneg (by positivity) (Finset.sum_nonneg fun _ _ => abs_nonneg _)
 
-/-- A hash family `h : H → X → Y` is `δ`-almost universal if distinct inputs collide with
-probability at most `δ` over a uniform seed `s : H`. Setting `δ = (card Y)⁻¹` yields
-2-universal hashing (Carter–Wegman 1979). -/
-def IsAlmostUniversal {H X Y : Type*} [Fintype H] [DecidableEq Y]
+/-- A hash family `h : H → X → Y` on a nonempty finite seed type `H` is `δ`-almost universal if
+distinct inputs collide with probability at most `δ` over a uniform seed `s : H`. Setting
+`δ = (card Y)⁻¹` yields 2-universal hashing (Carter–Wegman 1979). -/
+def IsAlmostUniversal {H X Y : Type*} [Fintype H] [Nonempty H] [DecidableEq Y]
     (h : H → X → Y) (δ : ℝ) : Prop :=
   ∀ x₁ x₂ : X, x₁ ≠ x₂ →
     ((Finset.univ.filter fun s : H => h s x₁ = h s x₂).card : ℝ) / (Fintype.card H : ℝ) ≤ δ
