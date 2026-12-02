@@ -27,7 +27,8 @@ public import FormalConjecturesUtil
 - [Bir00] Biró, A., *An upper estimate in Turán's pure power sum problem*, Indag. Math. (N.S.)
   (2000), 499–508.
 - [Vat26] Vatopoulos, N., *C42 ≤ 0.686360751…*, 2026.
-- [C42rev26] Huang, J., *An explicit uniform lower bound for Turán's pure power sum constant*, 2026.
+- [C42rev26] Huang, J., *An explicit uniform lower bound for Turán's pure power sum constant*,
+  2026. [DOI](https://doi.org/10.5281/zenodo.24502737)
 -/
 
 @[expose] public section
@@ -59,9 +60,10 @@ noncomputable def C42 : ℝ :=
 theorem c42_lower_bound : 0.501 ≤ C42 := by
   sorry
 
-/-- The upper bound of Vatopoulos [Vat26]. -/
+/-- The upper bound of Huang [C42rev26, Theorem 4]; the earlier bound `0.686360751` of
+Vatopoulos [Vat26] is weaker. -/
 @[category research solved, AMS 30]
-theorem c42_upper_bound : C42 ≤ 0.686360751 := by
+theorem c42_upper_bound : C42 ≤ 0.6863607438 := by
   sorry
 
 def mem_Ioc_c42.answer : ℝ := sorry
@@ -73,9 +75,9 @@ theorem mem_Ioc_c42 : mem_Ioc_c42.answer ∈ Ioc 0.501 C42 := by
 
 def mem_Ico_c42.answer : ℝ := sorry
 
-/-- How can the best known upper bound `0.686360751` be improved? -/
+/-- How can the best known upper bound `0.6863607438` be improved? -/
 @[category research open, question value, AMS 30]
-theorem mem_Ico_c42 : mem_Ico_c42.answer ∈ Ico C42 0.686360751 := by
+theorem mem_Ico_c42 : mem_Ico_c42.answer ∈ Ico C42 0.6863607438 := by
   sorry
 
 def c42_eq.answer : ℝ := sorry
