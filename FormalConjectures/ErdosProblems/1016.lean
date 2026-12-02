@@ -66,9 +66,7 @@ The answer is yes: KNT [KNT26] proved $h(n) \ge \log_2 n + \log_* n - O(1)$ for 
 Their $\log_*$ is the least tower height dominating $n$, which differs from `Nat.iteratedLog 2` by
 at most one, so the additive constant absorbs the difference.
 -/
-set_option linter.style.formal_proof_palomar false in
-@[category research solved, AMS 5, formal_proof using lean4 at
-  "https://github.com/JWKNT/erdos1016/blob/b3468b92adca7a2eed482840aec7c7c9e1da6297/Erdos1016/Main.lean#L18"]
+@[category research solved, AMS 5]
 theorem erdos_1016 :
     ∃ C : ℝ, ∀ᶠ n : ℕ in atTop,
       Real.logb 2 n + Nat.iteratedLog 2 n - C ≤ h n := by
@@ -89,9 +87,7 @@ theorem erdos_1016.variants.lower (n : ℕ) (hn : 3 ≤ n) :
 Bondy [Bo71] stated without proof the upper bound $h(n) \le \log_2 n + \log_* n + O(1)$. KNT [KNT26]
 proved it for every $n \ge 3$.
 -/
-set_option linter.style.formal_proof_palomar false in
-@[category research solved, AMS 5, formal_proof using lean4 at
-  "https://github.com/JWKNT/erdos1016/blob/b3468b92adca7a2eed482840aec7c7c9e1da6297/Erdos1016/Main.lean#L18"]
+@[category research solved, AMS 5]
 theorem erdos_1016.variants.upper :
     ∃ C : ℝ, ∀ᶠ n : ℕ in atTop,
       (h n : ℝ) ≤ Real.logb 2 n + Nat.iteratedLog 2 n + C := by
