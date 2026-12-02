@@ -231,7 +231,6 @@ theorem sq_card_divisors_le (n : ℕ) :
 
 /- ### The problem itself -/
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Let $r(n)$ count the number of $d_1, d_2$ such that $d_1 \mid n$ and $d_2 \mid n$ and
 $d_1 < d_2 < 2 d_1$. Is it true that, for every $\epsilon > 0$,
@@ -243,8 +242,7 @@ $n$. Kevin Ford observed that this follows from the negative solution to Erdős 
 `sq_card_divisors_le` above; the same argument is given for an essentially identical problem by
 Hall and Tenenbaum [HaTe88, §4.6].
 -/
-@[category research solved, question, AMS 11, formal_proof using lean4 at
-  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos449.lean#L361"]
+@[category research solved, question, AMS 11]
 theorem erdos_449 :
     ¬ ∀ ε : ℝ, 0 < ε →
       {n : ℕ | (r n : ℝ) < ε * (n.divisors.card : ℝ)}.HasDensity 1 := by
