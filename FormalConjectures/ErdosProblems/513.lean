@@ -25,10 +25,12 @@ public import FormalConjecturesUtil
  - [ClHa64] Clunie, J. and Hayman, W. K., The maximum term of a power series. J. Analyse Math.
   (1964), 143-186.
  - [Tao's optimization constant 51a](https://teorth.github.io/optimizationproblems/constants/51a.html)
- - [HT2026] He, Y. and Tang, Q., Generalizing the Clunie–Hayman construction in an Erdős
-  maximum-term problem, 2026, [arXiv:2602.12217](https://arxiv.org/abs/2602.12217)
- - [S2026] Sothanaphan, N., A certified computation for an improved He–Tang parameter choice
-  in Erdős' maximum-term problem, 2026.
+ - [HT2026] He, Y. and Tang, Q., *Generalizing the Clunie–Hayman construction in an Erdős
+  maximum-term problem*, 2026, [arXiv:2602.12217](https://arxiv.org/abs/2602.12217);
+  [certification code](https://github.com/QuanyuTang/ep513-arb-certification)
+ - [S2026] Sothanaphan, N., *A certified computation for an improved He–Tang parameter choice
+  in Erdős' maximum-term problem*, 2026,
+  [computation](https://drive.google.com/file/d/1wZnzui_eeBE32HnkrnSB7YhfcTOiYolp/view)
  - [R2026b] Röhrig, A., A small parameter improvement for the Erdős maximum-term constant,
   2026, [certificate](https://github.com/AndreRoehrig/optimization-constants-certificates/blob/ed6387399cf6de02eaa4cf10c43787633496619a/notes/maximum_term.md)
  - [Can2026d] Canli, A., Independent exact replay of the [R2026b] certificate, 2026.
