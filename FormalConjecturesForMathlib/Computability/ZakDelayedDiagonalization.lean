@@ -24,23 +24,33 @@ public import Mathlib.Data.Set.Defs
 This file formalizes Stanislav Žák's (1983) delayed diagonalization method for separating
 nondeterministic time complexity classes without assuming closure under complementation:
 
-1. `zak_interval_disagreement`: The pure combinatorial core showing that if a language `D`
-   positively mimics a machine `M` shifted by `+1` on `[a, b)` and complements `M` only once
-   at the stretched endpoint `b` (against `a`), then `D` and `M` must disagree somewhere in
-   `[a, b]`.
+1. `zak_interval_disagreement`: The one-block argument in Žák's Theorem 2.1 (pp. 330–331),
+   showing that if a language `D` positively mimics a machine `M` shifted by `+1` on `[a, b)`
+   and complements `M` only once at the stretched endpoint `b` (against `a`), matching Žák's
+   construction with `a = |r|` and `b = |r| + z(r)`, then `D` and `M` must disagree at some
+   point in `[a, b]`.
 2. `IntervalPartition`: Constructive partition of `ℕ` into disjoint contiguous blocks
    `[lo i, hi i]` together with a computable `blockOf` map and uniqueness lemmas.
-3. `abstract_zak_ntime_hierarchy`: Exact abstract separation `NClass S f ⊊ NClass S g`
-   requiring only positive simulation on block interiors and single-point complementation
-   at block endpoints.
-4. `abstract_zak_ntime_hierarchy_bigO`: Full big-`O` separation `NClassBigO S f ⊊ NClassBigO S g`
-   absorbing multiplicative and additive constants via `Nat.unpair`.
-5. `zak_concrete_separation_example`: A concrete non-vacuous instantiation on a bounded
-   acceptance system demonstrating that all hypotheses are jointly satisfiable.
+3. `abstract_zak_ntime_hierarchy`: Abstract separation by a witness language
+   (`∃ L, L ∈ NClass S g ∧ L ∉ NClass S f`), assuming upper-class membership
+   `zakDiagLang S P f ∈ NClass S g`. Here nonmembership is exact (one block per machine index),
+   whereas Žák repeats each target on arbitrarily late blocks to rule out agreement up to
+   finitely many inputs (Theorem 2.1) and constructs the upper-class machine (Theorem 2.2).
+4. `abstract_zak_ntime_hierarchy_bigO`: Big-`O` separation by a witness language
+   (`∃ L, L ∈ NClassBigO S g ∧ L ∉ NClassBigO S f`), assuming upper-class membership and
+   indexing machine/constant pairs via `Nat.unpair`.
+5. `clockedSystem_strict_separation`: A concrete non-vacuous instantiation on a bounded
+   acceptance system producing a witness language in
+   `NClass (clockedSystem P f) g \ NClass (clockedSystem P f) f`.
+
+Note that the abstract theorems establish separation by a witness language (and hence
+`NClass S f ≠ NClass S g`); deducing strict containment `NClass S f ⊂ NClass S g` requires an
+additional class-inclusion hypothesis `NClass S f ⊆ NClass S g`, because `Acc_mono` preserves
+acceptance under larger budgets but `NClass` requires pointwise equality of rejections as well.
 
 *References:*
 - Stanislav Žák. *A Turing machine time hierarchy*. Theoretical Computer Science,
-  26(3):327–333, 1983.
+  26(3):327–333, 1983 (especially Theorems 2.1–2.2, pp. 330–331).
 - Sanjeev Arora and Boaz Barak. *Computational Complexity: A Modern Approach*.
   Cambridge University Press, 2009, Theorem 3.2.
 -/
@@ -51,10 +61,13 @@ namespace ComplexityTheory
 
 section ZakCore
 
-/-- **Žák's Pure Combinatorial Interval Contradiction (1983):**
+/-- **One-Block Argument in Žák's Theorem 2.1 (1983, pp. 330–331):**
 If `D` positively mimics `M` shifted by `+1` across `[a, b)` (`D n = M (n + 1)`) and flips
 `M` only once at the far endpoint `b` (`D b = !(M a)`), then `D` and `M` must disagree at
-some point `n ∈ [a, b]`. Crucially, `M` is never negated on the interior `[a, b)`. -/
+some point `n ∈ [a, b]`. Crucially, `M` is never negated on the interior `[a, b)`.
+This matches the shift and endpoint complement in Žák's Theorem 2.1 with `a = |r|` and
+`b = |r| + z(r)` (where Žák additionally repeats each target on arbitrarily late blocks to
+rule out agreement up to finitely many inputs). -/
 theorem zak_interval_disagreement {a b : ℕ} (hab : a ≤ b) (D M : ℕ → Bool)
     (h_shift : ∀ n, a ≤ n → n < b → D n = M (n + 1))
     (h_flip : D b = !(M a)) :
@@ -228,10 +241,11 @@ def zakDiagLang (S : AbstractNondetSystem) (P : IntervalPartition) (f : ℕ → 
   if n < P.hi i then S.Acc i (f (n + 1)) (n + 1)
   else !(S.Acc i (f (P.lo i)) (P.lo i))
 
-/-- **Abstract Žák Nondeterministic Time Hierarchy Theorem (Exact Budget):**
-If Žák's lazy diagonal language `zakDiagLang S P f` belongs to `NClass S g` (which requires
-only positive simulation on block interiors and complementation at stretched endpoints `hi i`),
-then `zakDiagLang S P f ∉ NClass S f`. -/
+/-- **Exact Nonmembership of Žák's Lazy Diagonal Language (Exact Budget):**
+`zakDiagLang S P f` does not belong to `NClass S f`, unconditionally (via the one-block
+disagreement lemma `zak_interval_disagreement` applied to block `i` for each machine `i`).
+Unlike Žák's Theorem 2.1, which repeats each machine on arbitrarily late blocks to rule out
+agreement up to finitely many inputs, this lemma states exact nonmembership. -/
 theorem zakDiagLang_not_mem_NClass (S : AbstractNondetSystem) (P : IntervalPartition) (f : ℕ → ℕ) :
     zakDiagLang S P f ∉ NClass S f := by
   rintro ⟨i, hi⟩
@@ -248,10 +262,13 @@ theorem zakDiagLang_not_mem_NClass (S : AbstractNondetSystem) (P : IntervalParti
       hshift hflip
   exact hne (hi n)
 
-/-- **Abstract Žák Strict Hierarchy Separation (`NClass S f ⊊ NClass S g`):**
-Under `h_upper : zakDiagLang S P f ∈ NClass S g`, there exists a unary language in
-`NClass S g \ NClass S f`. If `∀ n, f n ≤ g n`, this gives strict containment
-`NClass S f ⊂ NClass S g`. -/
+/-- **Abstract Žák Separation by a Witness Language (Exact Budget):**
+Assuming upper-class membership `h_upper : zakDiagLang S P f ∈ NClass S g` (which in Žák's
+Theorem 2.2 is supplied by constructing the upper-class simulating machine), there exists a
+witness language `L ∈ NClass S g` with `L ∉ NClass S f`.
+Deducing strict containment `NClass S f ⊂ NClass S g` requires an additional class-inclusion
+hypothesis `NClass S f ⊆ NClass S g`: `Acc_mono` preserves acceptance when the budget increases,
+but `NClass` requires equality of the entire language, including its rejections. -/
 theorem abstract_zak_ntime_hierarchy (S : AbstractNondetSystem) (P : IntervalPartition)
     (f g : ℕ → ℕ)
     (h_upper : zakDiagLang S P f ∈ NClass S g) :
@@ -267,9 +284,9 @@ def zakDiagLangBigO (S : AbstractNondetSystem) (P : IntervalPartition) (f : ℕ 
   if n < P.hi k then S.Acc i (c * f (n + 1) + c) (n + 1)
   else !(S.Acc i (c * f (P.lo k) + c) (P.lo k))
 
-/-- **Abstract Žák Big-`O` Nondeterministic Time Hierarchy Separation:**
-`zakDiagLangBigO S P f` lies outside `NClassBigO S f` unconditionally; hence whenever it
-is realizable in `NClassBigO S g`, `NClassBigO S g` strictly extends `NClassBigO S f`. -/
+/-- **Exact Nonmembership of Žák's Lazy Diagonal Language (Big-`O` Budget):**
+`zakDiagLangBigO S P f` lies outside `NClassBigO S f` unconditionally, via the one-block
+disagreement lemma `zak_interval_disagreement` applied to block `Nat.pair i c`. -/
 theorem zakDiagLangBigO_not_mem_NClassBigO (S : AbstractNondetSystem) (P : IntervalPartition)
     (f : ℕ → ℕ) :
     zakDiagLangBigO S P f ∉ NClassBigO S f := by
@@ -290,14 +307,19 @@ theorem zakDiagLangBigO_not_mem_NClassBigO (S : AbstractNondetSystem) (P : Inter
       (fun m => S.Acc i (c * f m + c) m) hshift hflip
   exact hne (hic n)
 
+/-- **Abstract Žák Big-`O` Separation by a Witness Language:**
+Assuming upper-class membership `h_upper : zakDiagLangBigO S P f ∈ NClassBigO S g`, there
+exists a witness language `L ∈ NClassBigO S g` with `L ∉ NClassBigO S f`. Deducing strict
+containment `NClassBigO S f ⊂ NClassBigO S g` requires a separate inclusion hypothesis
+`NClassBigO S f ⊆ NClassBigO S g`. -/
 theorem abstract_zak_ntime_hierarchy_bigO (S : AbstractNondetSystem) (P : IntervalPartition)
     (f g : ℕ → ℕ)
     (h_upper : zakDiagLangBigO S P f ∈ NClassBigO S g) :
     ∃ L : ℕ → Bool, L ∈ NClassBigO S g ∧ L ∉ NClassBigO S f :=
   ⟨zakDiagLangBigO S P f, h_upper, zakDiagLangBigO_not_mem_NClassBigO S P f⟩
 
-/-- Whenever `∀ n, f n ≤ g n` and every language in `NClass S f` also runs in `NClass S g`
-(via `Acc_mono` for exact-budget machines that stay accepting), `NClass S f ≠ NClass S g`. -/
+/-- Assuming `zakDiagLang S P f ∈ NClass S g`, the classes `NClass S f` and `NClass S g` are
+distinct (`NClass S f ≠ NClass S g`), separated by the witness language `zakDiagLang S P f`. -/
 theorem NClass_ne_of_zak_upper (S : AbstractNondetSystem) (P : IntervalPartition)
     (f g : ℕ → ℕ) (h_upper : zakDiagLang S P f ∈ NClass S g) :
     NClass S f ≠ NClass S g := by
@@ -361,10 +383,11 @@ def clockedSystem (P : IntervalPartition) (f : ℕ → ℕ) : AbstractNondetSyst
       unfold clockedAcc
       simp only [Nat.unpair_pair]⟩
 
-/-- **Concrete Non-Vacuity Theorem:**
+/-- **Concrete Non-Vacuity Theorem (Witness-Language Separation):**
 Whenever `g` strictly dominates `f (n + 1)` everywhere and `f (P.lo b)` at every endpoint
-`P.hi b`, `zakDiagLang` lies in `NClass (clockedSystem P f) g` and strictly outside
-`NClass (clockedSystem P f) f`. -/
+`P.hi b`, `zakDiagLang` witnesses that `NClass (clockedSystem P f) g` contains a language
+outside `NClass (clockedSystem P f) f`. (Class inclusion `NClass ... f ⊆ NClass ... g` is not
+claimed and fails in general—for instance, on singleton blocks with `f n = 0` and `g n = n + 1`.) -/
 theorem clockedSystem_strict_separation (P : IntervalPartition) (f g : ℕ → ℕ)
     (h_int : ∀ n, f (n + 1) < g n)
     (h_end : ∀ b, f (P.lo b) < g (P.hi b)) :
