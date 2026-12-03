@@ -53,9 +53,12 @@ $$\chi_S(n, \lfloor n^2/4 \rfloor + 1, C_{2k+1}) \sim \frac{n^2}{8}?$$
 
 Bucić, Chen, and Ma [BCM26] proved this for all $k \geq 4$, and Shahab [Sh26] proved the case
 $k = 3$.
+
+The [checked statement bridge](https://github.com/Asad-Shahab/erdos-809-lean/blob/15f8839e2a21f64fc5558714506ebba465926eda/Erdos809/Verification/FormalConjecturesBridge.lean#L37-L40)
+relates the registered result to the formulation below.
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://github.com/Asad-Shahab/erdos-809-lean/blob/15f8839e2a21f64fc5558714506ebba465926eda/Erdos809/Verification/FormalConjecturesBridge.lean#L37-L40"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-09-000006&version=1"]
 theorem erdos_809 : answer(True) ↔ ∀ k, 3 ≤ k →
     (fun n ↦ (strongChromaticNum (cycleGraph (2 * k + 1)) n (n ^ 2 / 4 + 1) : ℝ)) ~[atTop]
       fun n ↦ (n : ℝ) ^ 2 / 8 := by
@@ -74,9 +77,11 @@ theorem erdos_809.variants.burr_erdos_graham_sos (k : ℕ) (hk : 3 ≤ k) :
 /--
 Bucić, Chen, and Ma [BCM26] proved that
 $\chi_S(n, \lfloor n^2/4 \rfloor + 1, C_{2k+1}) \sim n^2/8$ for every $k \geq 4$.
+
+The [independently checked Lean bridge](https://github.com/Asad-Shahab/erdos-809-lean/blob/15f8839e2a21f64fc5558714506ebba465926eda/Erdos809/Verification/FormalConjecturesBridge.lean#L21-L24)
+proves this variant in the catalogue's formulation.
 -/
-@[category research solved, AMS 5, formal_proof using lean4 at
-  "https://github.com/Asad-Shahab/erdos-809-lean/blob/15f8839e2a21f64fc5558714506ebba465926eda/Erdos809/Verification/FormalConjecturesBridge.lean#L21-L24"]
+@[category research solved, AMS 5]
 theorem erdos_809.variants.bucic_chen_ma (k : ℕ) (hk : 4 ≤ k) :
     (fun n ↦ (strongChromaticNum (cycleGraph (2 * k + 1)) n (n ^ 2 / 4 + 1) : ℝ)) ~[atTop]
       fun n ↦ (n : ℝ) ^ 2 / 8 := by
@@ -84,9 +89,11 @@ theorem erdos_809.variants.bucic_chen_ma (k : ℕ) (hk : 4 ≤ k) :
 
 /--
 Shahab [Sh26] proved that $\chi_S(n, \lfloor n^2/4 \rfloor + 1, C_7) \sim n^2/8$.
+
+The [independently checked Lean bridge](https://github.com/Asad-Shahab/erdos-809-lean/blob/15f8839e2a21f64fc5558714506ebba465926eda/Erdos809/Verification/FormalConjecturesBridge.lean#L26-L34)
+proves this variant in the catalogue's formulation.
 -/
-@[category research solved, AMS 5, formal_proof using lean4 at
-  "https://github.com/Asad-Shahab/erdos-809-lean/blob/15f8839e2a21f64fc5558714506ebba465926eda/Erdos809/Verification/FormalConjecturesBridge.lean#L26-L34"]
+@[category research solved, AMS 5]
 theorem erdos_809.variants.seven_cycle :
     (fun n ↦ (strongChromaticNum (cycleGraph 7) n (n ^ 2 / 4 + 1) : ℝ)) ~[atTop]
       fun n ↦ (n : ℝ) ^ 2 / 8 := by
