@@ -99,7 +99,7 @@ noncomputable def cyclicDTVDispersion (n N : ℕ) : ℝ :=
 /-- Asymptotic traveling-ridge mode constant
 $K_0 = \frac{12(5\pi + 12\sqrt{3} - 30)}{8\sqrt{3} - 9} \approx 16.0429066509$. -/
 noncomputable def ridgeModeConstant : ℝ :=
-  12 * (5 * Real.pi + 12 * Real.sqrt 3 - 30) / (8 * Real.sqrt 3 - 9)
+  12 * (5 * π + 12 * √3 - 30) / (8 * √3 - 9)
 
 /-! ### Open global problems (`arXiv:2611.14735`) -/
 
@@ -153,10 +153,10 @@ noncomputable def hAdj (L : ℕ) : ℝ :=
         |(x2 : ℝ) - (x1 : ℝ)| * |((L - x1 - x2 : ℕ) : ℝ) - (x2 : ℝ)|
 
 /-- Linear slope $c_L = \frac{2\sqrt{3}}{3\pi} + \frac{1}{9}$. -/
-noncomputable def cL : ℝ := 2 * Real.sqrt 3 / (3 * Real.pi) + 1 / 9
+noncomputable def cL : ℝ := 2 * √3 / (3 * π) + 1 / 9
 
 /-- Constant offset $a_* = -\frac{2\sqrt{3}}{9\pi}$. -/
-noncomputable def aStar : ℝ := -(2 * Real.sqrt 3 / (9 * Real.pi))
+noncomputable def aStar : ℝ := -(2 * √3 / (9 * π))
 
 /-- Residue-class $1/L$ limit $b_r = \lim_{L \to \infty,\; L \equiv r \pmod 3} L (h_{\mathrm{adj}}(L) - c_L L - a_*)$. -/
 noncomputable def bRes (r : ℕ) : ℝ :=
@@ -167,10 +167,10 @@ noncomputable def bRes (r : ℕ) : ℝ :=
 noncomputable def d0 : ℝ := (bRes 0 + bRes 1 + bRes 2) / 3
 
 /-- Adjacent triangular-lattice second-order constant $a_\triangle = \frac{1}{32} + \frac{\pi}{9}(b_0 + b_1 + b_2)$. -/
-noncomputable def aTriangle : ℝ := 1 / 32 + Real.pi / 9 * (bRes 0 + bRes 1 + bRes 2)
+noncomputable def aTriangle : ℝ := 1 / 32 + π / 9 * (bRes 0 + bRes 1 + bRes 2)
 
 /-- Leading quadratic coefficient $\gamma_2 = \frac{64 a_\triangle - 3}{32\pi}$ of $\gamma(n)$ and $\gamma_c(n)$. -/
-noncomputable def gamma2 : ℝ := (64 * aTriangle - 3) / (32 * Real.pi)
+noncomputable def gamma2 : ℝ := (64 * aTriangle - 3) / (32 * π)
 
 /--
 **Solved Conjecture 7.7 (`conj:atriangle`, `arXiv:2610.17046` & `arXiv:2611.14735` Thm. 3.10 / Prop. 4.2):**
@@ -184,14 +184,14 @@ Matches verbatim `MultinomialTV.ComparatorTarget.target_conjecture_7_7` in `PALO
 @[category research solved, AMS 60 62, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000002&version=1"]
 theorem conjecture_7_7 :
-    aTriangle = 1 / 32 - 4 * Real.sqrt 3 / 243 ∧
-    gamma2 = -(1 / (32 * Real.pi)) - 8 * Real.sqrt 3 / (243 * Real.pi) ∧
-    d0 = -(4 * Real.sqrt 3 / (81 * Real.pi)) ∧
-    bRes 0 = 32 * Real.sqrt 3 / (81 * Real.pi) ∧
-    bRes 1 = -(22 * Real.sqrt 3 / (81 * Real.pi)) ∧
-    bRes 2 = -(22 * Real.sqrt 3 / (81 * Real.pi)) ∧
+    aTriangle = 1 / 32 - 4 * √3 / 243 ∧
+    gamma2 = -(1 / (32 * π)) - 8 * √3 / (243 * π) ∧
+    d0 = -(4 * √3 / (81 * π)) ∧
+    bRes 0 = 32 * √3 / (81 * π) ∧
+    bRes 1 = -(22 * √3 / (81 * π)) ∧
+    bRes 2 = -(22 * √3 / (81 * π)) ∧
     (∀ r ∈ ({0, 1, 2} : Finset ℕ),
-      bRes r = d0 + 4 * Real.sqrt 3 / (9 * Real.pi) * Real.cos (2 * Real.pi * (r : ℝ) / 3)) := by
+      bRes r = d0 + 4 * √3 / (9 * π) * cos (2 * π * (r : ℝ) / 3)) := by
   sorry
 
 /--
@@ -203,7 +203,7 @@ Matches verbatim `MultinomialTV.ComparatorTarget.target_tendsto_hAdj_mod0` in `P
 theorem tendsto_hAdj_mod0 :
     Tendsto (fun q : ℕ =>
       ((3 * q + 0 : ℕ) : ℝ) * (hAdj (3 * q + 0) - cL * ((3 * q + 0 : ℕ) : ℝ) - aStar))
-      atTop (𝓝 (32 * Real.sqrt 3 / (81 * Real.pi))) := by
+      atTop (𝓝 (32 * √3 / (81 * π))) := by
   sorry
 
 /--
@@ -215,7 +215,7 @@ Matches verbatim `MultinomialTV.ComparatorTarget.target_tendsto_hAdj_mod1` in `P
 theorem tendsto_hAdj_mod1 :
     Tendsto (fun q : ℕ =>
       ((3 * q + 1 : ℕ) : ℝ) * (hAdj (3 * q + 1) - cL * ((3 * q + 1 : ℕ) : ℝ) - aStar))
-      atTop (𝓝 (-(22 * Real.sqrt 3 / (81 * Real.pi)))) := by
+      atTop (𝓝 (-(22 * √3 / (81 * π)))) := by
   sorry
 
 /--
@@ -227,7 +227,7 @@ Matches verbatim `MultinomialTV.ComparatorTarget.target_tendsto_hAdj_mod2` in `P
 theorem tendsto_hAdj_mod2 :
     Tendsto (fun q : ℕ =>
       ((3 * q + 2 : ℕ) : ℝ) * (hAdj (3 * q + 2) - cL * ((3 * q + 2 : ℕ) : ℝ) - aStar))
-      atTop (𝓝 (-(22 * Real.sqrt 3 / (81 * Real.pi)))) := by
+      atTop (𝓝 (-(22 * √3 / (81 * π)))) := by
   sorry
 
 /--
