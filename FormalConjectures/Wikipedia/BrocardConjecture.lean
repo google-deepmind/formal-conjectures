@@ -51,7 +51,7 @@ Ferreira claimed this in arXiv:2307.08725v4, but Proposition 2.18 fails at $\lam
 the asymptotic statement remains open.
 -/
 @[category research open, AMS 11]
-theorem brocard_conjecture.ferreira_large_n : ∀ᶠ n in atTop,
+theorem brocard_conjecture.large_n : ∀ᶠ n in atTop,
     letI prev := n.nth Nat.Prime;
     letI next := (n+1).nth Nat.Prime;
     4 ≤ ((Ioo (prev^2) (next^2)).filter Nat.Prime).card := by
