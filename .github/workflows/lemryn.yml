@@ -1,6 +1,6 @@
 # .github/workflows/lemryn.yml
 #
-# Analyzes each pull request that touches .lean files and writes the report to the
+# Step 1 of 2. Analyzes each pull request that touches .lean files and writes the report to the
 # job summary. Runs with a read-only token, including for pull requests from forks.
 name: Lemryn
 
@@ -9,7 +9,7 @@ on:
     paths: ["**.lean"]
 
 permissions:
-  contents: read
+  contents: read # read .lean files as git objects; nothing is written
 
 concurrency:
   group: lemryn-${{ github.event.pull_request.number }}
@@ -17,10 +17,12 @@ concurrency:
 
 jobs:
   analyze:
+    name: Analyze pull request
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           fetch-depth: 0
-      - uses: erangeles/lemryn-action@0ffff1a1146e5c993d92129b8d0b45a3cf6aec4d # v0.4.0
+          persist-credentials: false
+      - uses: erangeles/lemryn-action@84aab17cec04bfd116fc6dd740d55950d0ea5b6b # v0.5.1

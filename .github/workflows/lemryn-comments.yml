@@ -1,0 +1,35 @@
+# .github/workflows/lemryn-comments.yml
+#
+# Every 10 minutes, posts or updates the one Lemryn comment on each open pull request that has new
+# commits. Runs from the default branch on a timer: no pull request event, and no pull request code,
+# ever runs with the write token. Pull request .lean files are fetched as git objects and read as text.
+
+name: Lemryn comments
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: lemryn-comments
+  cancel-in-progress: false
+
+jobs:
+  comment:
+    name: Comment on open pull requests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read # read .lean files of the base branch and of pull request heads, as git objects
+      pull-requests: write # post or update the one Lemryn comment per pull request
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: erangeles/lemryn-action@84aab17cec04bfd116fc6dd740d55950d0ea5b6b # v0.5.1
+        with:
+          mode: open-pull-requests
