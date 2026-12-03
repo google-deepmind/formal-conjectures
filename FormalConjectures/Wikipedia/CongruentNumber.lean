@@ -43,6 +43,29 @@ theorem not_congruentNumber_1 : ¬ congruentNumber 1 := by
   sorry
 
 /--
+17 is not a congruent number: there is no right triangle with rational sides and
+area 17. The proof is a 2-descent in Fermat's style; residual branches are
+ruled out by quadratic reciprocity modulo 17.
+
+*Reference:* [Wikipedia (Congruent number)](https://en.wikipedia.org/wiki/Congruent_number)
+-/
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/EulersMules/congruent-numbers/blob/ce9be32cacb9ace96892335196241ae92131a0a2/CongruentNumberSeventeen.lean#L656"]
+theorem not_congruentNumber_17 : ¬ congruentNumber 17 := by
+  sorry
+
+/--
+Consequently, $17 k^2$ is not a congruent number for any positive integer $k$.
+
+*Reference:* [Wikipedia (Congruent number)](https://en.wikipedia.org/wiki/Congruent_number)
+-/
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/EulersMules/congruent-numbers/blob/ce9be32cacb9ace96892335196241ae92131a0a2/CongruentNumberSeventeen.lean#L649"]
+theorem not_congruentNumber_17_mul_sq {k : ℕ} (hk : k ≠ 0) :
+    ¬ congruentNumber (17 * k ^ 2) := by
+  sorry
+
+/--
 The rational right triangle with side lengths $\frac{3}{2}$, $\frac{20}{3}$, and
 $\frac{41}{6}$ witnesses that $5$ is a congruent number.
 -/
