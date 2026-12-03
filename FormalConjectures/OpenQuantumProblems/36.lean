@@ -97,8 +97,8 @@ def tensorPow {Ω : Type*} (D : Matrix Ω Ω ℂ) (n : ℕ) : Matrix (Fin n → 
   fun u v => ∏ i, D (u i) (v i)
 
 /-- A decoherence functional on a joint measurement framework, with the axioms of Open Quantum
-Problem 36: Hermiticity, weak positivity, normalisation, and decoherence on the partition of the
-histories by the outcome of each experiment $x$ (for $a \ne a'$,
+Problem 36: Hermiticity, weak positivity, normalisation, and decoherence, required here only on
+the partition of the histories by the outcome of each experiment $x$ (for $a \ne a'$,
 $\langle A_{x,a}|D|A_{x,a'}\rangle = 0$, where $A_{x,a}$ is the event that experiment $x$
 gives $a$). -/
 structure IsDecoherenceFunctional {m : ℕ} {d : Fin m → ℕ}
@@ -165,13 +165,14 @@ theorem eventValue_empty {Ω : Type*} (D : Matrix Ω Ω ℂ) : eventValue D ∅ 
 
 /-! ### The first two conditions of `oqp_36` can hold together
 
-On two experiments with two outcomes each, with histories $00, 01, 10, 11$, the matrix
+On two experiments with two outcomes each, with histories $u_0 u_1 = 00, 01, 10, 11$ in this
+order, the matrix
 $\frac{1}{16}\begin{pmatrix} 1 & 0 & 2 & 0 \\ 0 & 7 & 0 & -2 \\ 2 & 0 & 1 & 0 \\
 0 & -2 & 0 & 7 \end{pmatrix}$ is a decoherence functional that is not positive semidefinite.
 So `oqp_36` is not vacuous; by `oqp_36`, some tensor power of this matrix is not weakly
 positive. -/
 
-/-- Two experiments with two outcomes each. -/
+/-- The histories of two experiments with two outcomes each. -/
 abbrev Hist2 := History 2 (fun _ => 2)
 
 /-- $16 D$ for the example, as an integer matrix. For histories $u = (u_0, u_1)$: the diagonal
@@ -191,21 +192,26 @@ theorem intCast_div_sixteen_nonneg_iff (k : ℤ) : 0 ≤ (k : ℂ) / 16 ↔ 0 �
   rw [h, Complex.zero_le_real, le_div_iff₀ (by norm_num), zero_mul]
   exact_mod_cast Iff.rfl
 
+/-- An event's value for the example is the integer event value over $16$. -/
 @[category test, AMS 15 81]
 theorem eventValue_exampleDF (A : Finset Hist2) :
     eventValue exampleDF A = ((∑ a ∈ A, ∑ b ∈ A, exampleInt a b : ℤ) : ℂ) / 16 := by
   simp only [eventValue, exampleDF, Int.cast_sum, Finset.sum_div]
 
+/-- The example is symmetric. -/
 @[category test, AMS 15 81]
 theorem exampleInt_symm : ∀ u v, exampleInt u v = exampleInt v u := by decide
 
+/-- Every event has a non-negative value. -/
 @[category test, AMS 15 81]
 theorem exampleInt_weaklyPositive :
     ∀ A : Finset Hist2, 0 ≤ ∑ a ∈ A, ∑ b ∈ A, exampleInt a b := by decide
 
+/-- The entries sum to $16$. -/
 @[category test, AMS 15 81]
 theorem exampleInt_total : ∑ a, ∑ b, exampleInt a b = 16 := by decide
 
+/-- The cross terms of both experiments vanish. -/
 @[category test, AMS 15 81]
 theorem exampleInt_decoheres : ∀ (x : Fin 2) (a a' : Fin 2), a ≠ a' →
     ∑ ω ∈ Finset.univ.filter (fun ω : Hist2 => ω x = a),
@@ -215,6 +221,7 @@ theorem exampleInt_decoheres : ∀ (x : Fin 2) (a a' : Fin 2), a ≠ a' →
 /-- The vector $e_{00} - e_{10}$. -/
 def exampleVec (u : Hist2) : ℤ := if u 1 = 0 then (if u 0 = 0 then 1 else -1) else 0
 
+/-- The quadratic form at `exampleVec` is $-2$. -/
 @[category test, AMS 15 81]
 theorem exampleInt_quadratic :
     ∑ u, ∑ v, exampleVec u * exampleInt u v * exampleVec v = -2 := by decide
