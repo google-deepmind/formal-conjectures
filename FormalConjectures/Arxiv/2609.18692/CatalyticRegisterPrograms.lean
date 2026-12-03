@@ -36,8 +36,7 @@ The output is never read, and all work registers are restored to their initial v
   Section 6.
 - Alexander S. Donahue, *Prime-Field Digit-Sum Dichotomy and Improved Three-Register Powering
   Exponents in Passive Catalytic Register Programs*,
-  [Zenodo 10.5281/zenodo.24517198](https://doi.org/10.5281/zenodo.24517198) ·
-  [Palomar PALOMAR-2026-11-26-000004](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000004).
+  [Zenodo 10.5281/zenodo.24517198](https://doi.org/10.5281/zenodo.24517198) (2026).
 -/
 
 @[expose] public section
@@ -84,20 +83,18 @@ def basePDigitSum (p d : ℕ) : ℕ :=
   (Nat.digits p d).sum
 
 /--
-**Solved positive-characteristic variant (`PALOMAR-2026-11-26-000004`):**
-For every prime `p`, every `t ≥ 1`, and every `f ∈ 𝔽_p[x]`, `f` is cleanly computable in
-`RP^{pass}_{𝔽_p}(2, t)` (formal-polynomial cleanliness) if and only if every degree `d ≥ 2`
-with nonzero `[x^d] f` satisfies `s_p(d) ≤ min (p - 1) (t - 1)`.
-In particular, `x^(p^m)` is cleanly computable in at most `2` input accesses for every `m`, showing
-that Vinciguerra's characteristic-0 lower bounds do not extend to characteristic `p`.
-The registered proof uses coefficient lists and formal polynomial equality. This statement
-uses Mathlib polynomials and tests execution in every characteristic-`p` ring. Transfer
-requires translating instructions and coefficients. The converse from ring execution to
-coefficient equality uses the test ring `𝔽_p[U,X]`. This file leaves the bridge unproved.
+**Solved positive-characteristic variant:**
+For every prime $p$, every $t \ge 1$, and every $f \in \mathbb{F}_p[x]$, $f$ is cleanly computable in
+$\mathrm{RP}^{\mathrm{pass}}_{\mathbb{F}_p}(2, t)$ (formal-polynomial cleanliness) if and only if
+every degree $d \ge 2$ with nonzero $[x^d] f$ satisfies $s_p(d) \le \min(p - 1, t - 1)$.
+In particular, $x^{p^m}$ is cleanly computable in at most $2$ input accesses for every $m$, showing
+that Vinciguerra's characteristic-$0$ lower bounds do not extend to characteristic $p$.
+A standalone zero-Mathlib Lean 4 proof of the coefficient-list formulation exists separately
+(`PALOMAR-2026-11-26-000004`); the `@[formal_proof]` attribute is intentionally omitted here until
+a Mathlib equivalence bridge (instruction translation and the converse via $\mathbb{F}_p[U, X]$) is
+proved against this exact Mathlib statement type.
 -/
-@[category research solved, AMS 11 12 68,
-  formal_proof using lean4 at
-    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000004"]
+@[category research solved, AMS 11 12 68]
 theorem two_register_prime_field_digit_sum_dichotomy (p t : ℕ) (hp : p.Prime) (ht : 1 ≤ t)
     (f : Polynomial (ZMod p)) :
     InRPPass2Formal p t f ↔
