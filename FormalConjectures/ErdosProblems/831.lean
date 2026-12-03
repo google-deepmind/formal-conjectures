@@ -92,7 +92,8 @@ Read literally this fails for a right-angled triangle, whose orthocentre is a ve
 that the triangle has no right angle. We also require the four points to be in general position,
 so that the four circles exist.
 -/
-@[category research solved, AMS 51 52]
+@[category research solved, AMS 51 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000079"]
 theorem erdos_831.variants.szekeres (x₁ x₂ x₃ : ℝ²)
     (hcol : ¬ Collinear ℝ ({x₁, x₂, x₃} : Set ℝ²)) (hright : ¬ IsRightAngled x₁ x₂ x₃) :
     ∃! x₄ : ℝ², x₄ ∉ ({x₁, x₂, x₃} : Set ℝ²) ∧
