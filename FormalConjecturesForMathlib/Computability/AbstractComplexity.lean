@@ -38,9 +38,12 @@ complexity theory directly over Mathlib's acceptable numbering `Nat.Partrec.Code
    `r`, there exists a total computable bound `t` with `∀ x, r x ≤ t x` such that for each
    program, its cost avoids `(t x, g (t x)]` for all sufficiently large `x`, yielding
    `BlumIndexClass M t = BlumIndexClass M (g ∘ t)` and `BlumClass M t = BlumClass M (g ∘ t)`.
-   (Compared to Borodin 1972, Corollary 3.8 gives an increasing witness rather than pointwise
-   domination of `r`, and §2 Definition 2.4 restricts index classes to everywhere-halting
-   programs, whereas `BlumIndexClass` admits programs halting on all sufficiently large inputs.)
+   (Compared to Borodin 1972, p. 166 and Corollary 3.8—where the paragraph immediately before
+   Corollary 3.8 already shows how to impose the floor `t(n) > r(n)` while keeping the witness
+   increasing—this Lean theorem makes the floor `∀ x, r x ≤ t x` explicit and drops the
+   requirement that the witness `t` be increasing; also, §2 Definition 2.4 restricts index classes
+   to everywhere-halting programs, whereas `BlumIndexClass` admits programs halting on all
+   sufficiently large inputs.)
 3. `blum_recursive_relatedness`: Blum's Recursive Relatedness Theorem (1967, Theorem 3) —
    any two Blum complexity measures on `Nat.Partrec.Code` bound each other via a single
    computable function `r : ℕ → ℕ → ℕ` almost everywhere.
@@ -360,11 +363,12 @@ indices below `x`, so the cutoff depends on the program, matching the quantifier
 Asperti's formal gap theorem, §5.1), hence `BlumIndexClass M t = BlumIndexClass M (g ∘ t)` and
 `BlumClass M t = BlumClass M (g ∘ t)`.
 
-*Comparison with Borodin (1972):* Corollary 3.8 gives an increasing witness `t`, whereas this
-variant requires pointwise domination `∀ x, r x ≤ t x`. Also, Borodin's index class
-(§2, Definition 2.4) requires programs to halt everywhere, whereas `BlumIndexClass` admits
-programs that halt on all sufficiently large inputs (making the index-class equality stronger
-in that respect). -/
+*Comparison with Borodin (1972):* The paragraph immediately before Corollary 3.8 (p. 166)
+already shows how to impose a floor `t(n) > r(n)` while keeping the witness increasing; this Lean
+theorem makes the floor `∀ x, r x ≤ t x` explicit and drops the requirement that the witness `t`
+be increasing. Also, Borodin's index class (§2, Definition 2.4) requires programs to halt
+everywhere, whereas `BlumIndexClass` admits programs that halt on all sufficiently large inputs
+(making the index-class equality stronger in that respect). -/
 theorem borodin_gap_theorem (M : BlumMeasure) {g r : ℕ → ℕ}
     (hg : Computable g) (hg_ge : ∀ k, k ≤ g k) (hr : Computable r) :
     ∃ t : ℕ → ℕ, Computable t ∧ (∀ x, r x ≤ t x) ∧
