@@ -137,7 +137,6 @@ theorem green_84.variants.golay :
       (1 + c) * (N : ℝ) ^ 2 ≤ ∫ θ in (0 : ℝ)..1, ‖fourierSum N f θ‖ ^ 4 := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 [Gr24]: "I am not sure if it known whether or not there exists, for infinitely many $q$, a subset
 $A \subset \mathbb{Z}/q\mathbb{Z}$ of size $\sim q^{1/3}$, all of whose nontrivial Fourier
@@ -149,7 +148,7 @@ follows easily from a random construction.
 -/
 @[category research solved, question, AMS 5 11 42,
   formal_proof using lean4 at
-    "https://github.com/miraleung/formal-conjectures-proofs/tree/e2ce9345031e5ab1059a684afcc4b3260001ae7a/green-84-ultraflat-mod"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000058"]
 theorem green_84.variants.ultraflat_mod :
     ∃ Q : Set ℕ, Q.Infinite ∧ ∃ C : ℝ, ∃ A : (q : ℕ) → Finset (ZMod q),
       Tendsto (fun q ↦ (#(A q) : ℝ) / (q : ℝ) ^ ((1 : ℝ) / 3))
