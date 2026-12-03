@@ -28,6 +28,8 @@ public import FormalConjecturesUtil
 
 open Cardinal Ordinal SimpleGraph
 
+universe u
+
 namespace Erdos1171
 
 /--
@@ -60,9 +62,44 @@ a witness for the `k`-color version yields one for any `j ≤ k`.
 -/
 @[category API, AMS 5]
 theorem mono_k {j k : ℕ} (hjk : j ≤ k)
-    (hk : OrdinalMultiColorRamsey (ω_ 1 ^ 2) (ω_ 1 * ω) 3 k) :
-    OrdinalMultiColorRamsey (ω_ 1 ^ 2) (ω_ 1 * ω) 3 j := by
-  sorry
+    (hk : OrdinalMultiColorRamsey (ω_ 1 ^ 2 : Ordinal.{u}) (ω_ 1 * ω : Ordinal.{u}) 3 k) :
+    OrdinalMultiColorRamsey (ω_ 1 ^ 2 : Ordinal.{u}) (ω_ 1 * ω : Ordinal.{u}) 3 j := by
+  have pair : ∀ {X : Type u} {A : Set X}, #A = 3 → ∃ x ∈ A, ∃ y ∈ A, x ≠ y := by
+    intro X A hA
+    have h2 : 2 ≤ #A := by rw [hA]; norm_num
+    obtain ⟨x, y, hxy⟩ := Cardinal.two_le_iff.mp h2
+    exact ⟨x.1, x.2, y.1, y.2, fun hsub => hxy (Subtype.ext hsub)⟩
+  intro col
+  rcases Nat.eq_zero_or_pos j with hj | hj
+  · subst hj
+    obtain ⟨A, hA, ht⟩ | ⟨i, A, hA, hc⟩ := hk (fun _ => (0 : Fin (k + 1)))
+    · refine Or.inl ⟨A, ?_, ht⟩
+      intro x hx y hy hxy
+      exact Fin.ext (by have h := (col s(x, y)).isLt; simp only [Fin.val_zero]; omega)
+    · obtain ⟨x, hx, y, hy, hxy⟩ := pair hc
+      exact absurd (hA x hx y hy hxy).symm (Fin.succ_ne_zero i)
+  · obtain ⟨A, hA0, htype⟩ | ⟨i, A, hA, hcard⟩ :=
+      hk (fun s => Fin.castLE (Nat.succ_le_succ hjk) (col s))
+    · refine Or.inl ⟨A, ?_, htype⟩
+      intro x hx y hy hxy
+      have h := congrArg Fin.val (hA0 x hx y hy hxy)
+      exact Fin.ext (by simpa using h)
+    · by_cases hex : ∃ x ∈ A, ∃ y ∈ A, x ≠ y
+      · obtain ⟨x, hx, y, hy, hxy⟩ := hex
+        have hv : (col s(x, y)).val = i.val + 1 := by
+          have h := congrArg Fin.val (hA x hx y hy hxy)
+          simpa using h
+        have hlt : i.val < j := by
+          have := (col s(x, y)).isLt
+          omega
+        refine Or.inr ⟨⟨i.val, hlt⟩, A, ?_, hcard⟩
+        intro a ha b hb hab
+        have h := congrArg Fin.val (hA a ha b hb hab)
+        have hv' : (col s(a, b)).val = i.val + 1 := by simpa using h
+        exact Fin.ext (by simp [hv'])
+      · refine Or.inr ⟨⟨0, hj⟩, A, ?_, hcard⟩
+        intro a ha b hb hab
+        exact absurd ⟨a, ha, b, hb, hab⟩ hex
 
 /- **Baumgartner under MA (currently deferred)** [Ba89b]: assuming a form of Martin's
 Axiom, the binary partition relation `ω₁·ω → (ω₁·ω, 3)²` holds. We omit the Lean
