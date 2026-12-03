@@ -183,9 +183,9 @@ theorem unitary_orbit_amplification.variants.strict_decrease :
   sorry
 
 /-- The orbit distance of two normal matrices of order four is at most $\sqrt{2}$ times their
-orbit distance after any positive number of repetitions.
-[Order-four bound](https://github.com/frido22/formal-conjectures/blob/4e41c9f7fde66a34126922d1e5828a6c62ccfbd5/AmplificationProof.lean#L77-L81). -/
-@[category research solved, AMS 15 47]
+orbit distance after any positive number of repetitions. -/
+@[category research solved, AMS 15 47, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000067"]
 theorem unitary_orbit_amplification.variants.order_four_bound (k : ℕ) (hk : 0 < k)
     (A B : Mat (Fin 4)) (hA : IsStarNormal A) (hB : IsStarNormal B) :
     orbitDist A B ≤ Real.sqrt 2 * orbitDist (amplify k A) (amplify k B) := by
