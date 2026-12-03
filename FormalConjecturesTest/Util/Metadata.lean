@@ -17,7 +17,7 @@ module
 
 public meta import FormalConjecturesUtil.Metadata
 
-/-! Tests for `FormalConjectures.Metadata.openSteps` and `restsOn`. -/
+/-! Tests for `FormalConjectures.Metadata.hasOwnSorry`, `openSteps` and `restsOn`. -/
 
 @[expose] public section
 
@@ -29,6 +29,11 @@ theorem stated : 1 = 1 := by
 theorem reduction : 1 = 1 ∧ True := ⟨stated, trivial⟩
 
 theorem twoSteps : True ∧ (1 = 1 ∧ True) := ⟨trivial, reduction⟩
+
+/-- Proved by `sorry`, and it also uses an open statement. -/
+theorem alsoOpen : 1 = 1 ∧ True := by
+  have _ := stated
+  sorry
 
 theorem proved : 2 = 2 := rfl
 
@@ -44,7 +49,17 @@ run_meta do
   -- An open statement does not list itself, and a finished proof rests on nothing.
   guard <| (← openSteps ``OpenStepsTest.stated) == #[]
   guard <| (← openSteps ``OpenStepsTest.proved) == #[]
+  -- `hasOwnSorry` is about the declaration alone, not what it reaches.
+  guard <| (← hasOwnSorry ``OpenStepsTest.stated)
+  guard <| (← hasOwnSorry ``OpenStepsTest.alsoOpen)
+  guard <| !(← hasOwnSorry ``OpenStepsTest.reduction)
+  guard <| !(← hasOwnSorry ``OpenStepsTest.proved)
   -- `restsOn` adds what is beyond the standard axioms; native evaluation shows as `native`.
   guard <| (← restsOn ``OpenStepsTest.reduction) == #["OpenStepsTest.stated"]
+  -- A declaration whose own proof is `sorry` lists itself, so an empty result is never
+  -- returned for an open statement. Its other open steps follow.
+  guard <| (← restsOn ``OpenStepsTest.stated) == #["OpenStepsTest.stated"]
+  guard <| (← restsOn ``OpenStepsTest.alsoOpen) ==
+    #["OpenStepsTest.alsoOpen", "OpenStepsTest.stated"]
   guard <| (← restsOn ``OpenStepsTest.proved) == #[]
   guard <| (← restsOn ``OpenStepsTest.computed) == #["native"]

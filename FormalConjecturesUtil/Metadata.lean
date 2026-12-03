@@ -73,14 +73,23 @@ def userFacingName (n : Name) : Name := Id.run do
     n := n.getPrefix
   return n
 
+/-- Whether the statement or the proof of `declName` itself contains `sorry`. This is about
+`declName` alone: a proof that only calls a lemma proved by `sorry` does not count. -/
+def hasOwnSorry (declName : Name) : CoreM Bool := do
+  let env := (← getEnv).setExporting false
+  let some info := env.find? declName | return false
+  return info.type.hasSorry || (info.value? (allowOpaque := true)).any (·.hasSorry)
+
 /-- The open statements `declName` rests on: every declaration its statement or
 proof reaches, through any number of steps, whose own statement or proof is
 `sorry`. `declName` itself is not listed.
 
 A problem is stated once, with `sorry`. Anything that uses it, a variant, a
 reduction, a test, rests on it, and this names it, so the open step is read
-off the environment rather than restated or re-solved elsewhere. Empty exactly
-when `#print axioms declName` shows no `sorryAx` beyond `declName`'s own.
+off the environment rather than restated or re-solved elsewhere.
+
+An empty result does not mean `declName` is settled: `declName` may itself be proved by
+`sorry`, and it does not list itself. Use `restsOn` for that, which does.
 
 The walk only enters declarations whose axioms include `sorryAx`. Those are a
 lookup for imported declarations, so the rest of Mathlib is never traversed. -/
@@ -109,20 +118,27 @@ partial def openSteps (declName : Name) : CoreM (Array Name) := do
 /-- The axioms every Mathlib proof may rest on. -/
 def standardAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
 
-/-- Everything `declName` rests on beyond `standardAxioms`: the open statements of
-`openSteps`, by name; `native` when native evaluation (`native_decide`,
-`decide +native`) was used, whose per-proof auxiliary axioms Lean names
-`…._native.….ax_<n>`; and any other axiom, by name. `sorryAx` itself is not
-listed: the open statements say where it comes from.
+/-- Everything `declName` rests on beyond `standardAxioms`:
 
-Empty means only the standard axioms: the statement is settled. -/
+* `declName` itself, when its own statement or proof is `sorry` (`hasOwnSorry`). Such a
+  declaration is an open statement, so it is the first entry.
+* the other open statements of `openSteps`, by name;
+* `native` when native evaluation (`native_decide`, `decide +native`) was used, whose
+  per-proof auxiliary axioms Lean names `…._native.….ax_<n>`;
+* any other axiom, by name.
+
+`sorryAx` itself is not listed: the open statements say where it comes from.
+
+Empty means only the standard axioms: the statement is settled. In particular, an open
+statement with no other dependencies is not empty, it lists itself. -/
 def restsOn (declName : Name) : CoreM (Array String) := do
   let axioms := (← collectAxioms declName).filter
     fun a => a != ``sorryAx && !standardAxioms.contains a
   let isNative (a : Name) := a.components.contains `_native
+  let own := if (← hasOwnSorry declName) then #[userFacingName declName] else #[]
   let native := if axioms.any isNative then #["native"] else #[]
   let others := (axioms.filter (!isNative ·)).map Name.toString
-  return (← openSteps declName).map Name.toString ++ native ++ others
+  return (own ++ (← openSteps declName)).map Name.toString ++ native ++ others
 
 end FormalConjectures.Metadata
 end
