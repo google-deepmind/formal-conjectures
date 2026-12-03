@@ -222,14 +222,18 @@ theorem erdos_669.variants.burr_grunbaum_sloane_atLeast :
       (fun n : ℕ => (n : ℝ)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 There is a trivial upper bound of $F_k(n) \leq \binom{n}{2}/\binom{k}{2}$.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/11f2ae0be268749cbe3ed25b3cd839f442a5101d/FormalConjecturesProofs/Erdos669FC.lean#L188"]
 theorem erdos_669.variants.upper_bound (k n : ℕ) (hk : 2 ≤ k) :
     (maxLinesAtLeast k n : ℝ) ≤ (n.choose 2 : ℝ) / (k.choose 2 : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 There is a trivial upper bound of $F_k(n) \leq \binom{n}{2}/\binom{k}{2}$, and hence
 $$\lim F_k(n)/n^2 \leq \frac{1}{k(k-1)}.$$
@@ -237,7 +241,9 @@ See also [101](https://www.erdosproblems.com/101).
 
 Here the limit is assumed to exist and is called `L`.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/11f2ae0be268749cbe3ed25b3cd839f442a5101d/FormalConjecturesProofs/Erdos669FC.lean#L318"]
 theorem erdos_669.variants.limit_le (k : ℕ) (hk : 2 ≤ k) (L : ℝ)
     (hL : Tendsto (fun n : ℕ => (maxLinesAtLeast k n : ℝ) / (n : ℝ) ^ 2) atTop (𝓝 L)) :
     L ≤ 1 / ((k : ℝ) * ((k : ℝ) - 1)) := by
