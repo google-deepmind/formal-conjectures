@@ -53,7 +53,6 @@ def setNeighborhood (G : SimpleGraph α) [DecidableRel G.Adj] (S : Finset α) : 
 def maxDegreeVertices (G : SimpleGraph α) [DecidableRel G.Adj] : Finset α :=
   Finset.univ.filter fun v => G.degree v = G.maxDegree
 
-set_option linter.style.formal_proof_palomar false in
 /--
 WOWII [Conjecture 426](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)
 (announced Dec. 8, 2010): let `G` be a connected graph on `n > 3` vertices and `M` the vertices of
@@ -62,7 +61,7 @@ maximum degree. Then `i(G) ≤ n - γ(G[N(M)])`, where `i` is the independent do
 -/
 @[category research solved, AMS 5,
   formal_proof using lean4 at
-    "https://github.com/p-form/wowii426-lean/blob/ada10fd054d01b261045217994c9fa040e5c1c17/WOWII426/Solution.lean#L196"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000004&version=1"]
 theorem conjecture426 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
     (hn : 3 < Fintype.card α) :
     (G.indepDominationNumber : ℤ) ≤ Fintype.card α -
