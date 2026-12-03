@@ -69,7 +69,7 @@ theorem error_le : ∀ᶠ r in atTop, |E r| ≤ 2 * √2 * π * r := by
   sorry
 
 /--
-Hardy and Laundau independently found a lower bound by showing that
+Hardy and Landau independently found a lower bound by showing that
 $$
   |E(r)| \neq o\left(r^{1/2}(\log r)^{1/4}\right)
 $$

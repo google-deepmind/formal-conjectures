@@ -111,7 +111,7 @@ theorem erdos_707.variants.counterexample_mian_chowla (A : Set ℕ) (hA : A = {1
 /--
 This conjecture was actually first disproved by Hall in 1947 [Ha47], long before Erdős asked
 this question.
-A counterexample for any modulus from from [Ha47] in the paragraph following Theorem 4.3, where it
+A counterexample for any modulus comes from [Ha47] in the paragraph following Theorem 4.3, where it
 was given as $\{-8, -6, 0, 1, 4\}$, but this can be shifted to natural numbers
 as pointed out in [arxiv/2510.19804].
 -/
