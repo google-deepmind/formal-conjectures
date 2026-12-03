@@ -104,7 +104,8 @@ theorem erdos_929.variants.rosser :
 /--
 It is trivial that $S(k)\leq k+1$ since, for example, one can take $n\equiv 1\pmod{(k+1)!}$.
 -/
-@[category textbook, AMS 11]
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/earakely-scale/erdos/blob/c7849beac8a737b4cce6b8f426031ebc5bc84353/ErdosSwarm/Results.lean#L36"]
 theorem erdos_929.variants.trivial_upper (k : ℕ) : S k ≤ k + 1 := by
   sorry
 

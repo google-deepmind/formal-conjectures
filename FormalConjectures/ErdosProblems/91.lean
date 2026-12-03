@@ -116,7 +116,8 @@ lemma erdos_91.test.equiTriangle_unique_optimal :
     ∀ A : Finset ℝ², IsOptimal A 3 → DilationEquivSimilar A equiTriangle := by
   sorry
 
-@[category test, AMS 52]
+@[category test, AMS 52, formal_proof using lean4 at
+  "https://github.com/earakely-scale/erdos/blob/c7849beac8a737b4cce6b8f426031ebc5bc84353/ErdosSwarm/Results.lean#L39"]
 lemma erdos_91.test.unitSquare_optimal : IsOptimal unitSquare 4 := by
   sorry
 

@@ -54,7 +54,8 @@ pairwise distances distinct.
 noncomputable def f (d n : ℕ) : ℕ := sInf (cardSet d n)
 
 /-- `f d n` is the least cardinality with the required distinct-distance property. -/
-@[category API, AMS 51]
+@[category API, AMS 51, formal_proof using lean4 at
+  "https://github.com/earakely-scale/erdos/blob/c7849beac8a737b4cce6b8f426031ebc5bc84353/ErdosSwarm/Results.lean#L54"]
 theorem f_isLeast (d n : ℕ) : IsLeast (cardSet d n) (f d n) := by
   sorry
 

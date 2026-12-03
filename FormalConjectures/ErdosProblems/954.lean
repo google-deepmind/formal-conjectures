@@ -102,7 +102,8 @@ theorem erdos_954.variants.upper :
 The number of solutions to $a_i+a_j\leq x$ is always at least $x$ by construction
 [Er77c, p. 71].
 -/
-@[category textbook, AMS 11]
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/earakely-scale/erdos/blob/c7849beac8a737b4cce6b8f426031ebc5bc84353/ErdosSwarm/Results.lean#L42"]
 theorem erdos_954.variants.lower : ∀ x : ℕ, x ≤ solutionCount x := by
   sorry
 
