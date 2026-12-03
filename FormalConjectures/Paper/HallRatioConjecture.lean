@@ -62,13 +62,16 @@ theorem hall_ratio_conjecture : ¬
       G.fractionalChromaticNumber ≤ C * hallRatio G := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **The Hall ratio is a lower bound for the fractional chromatic number.**
 
 For every graph, $\rho(G) \le \chi_f(G)$ (see [SU97]); the conjecture asked for an inequality in
 the other direction up to a constant.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/1bfd55f67e75628fde710e57ebb115022b9d76b1/FormalConjecturesProofs/HallRatioFC.lean#L97"]
 theorem hall_ratio_conjecture.variants.hallRatio_le_fractionalChromaticNumber
     {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
     hallRatio G ≤ G.fractionalChromaticNumber := by
