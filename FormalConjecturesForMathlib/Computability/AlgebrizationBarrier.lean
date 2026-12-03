@@ -83,7 +83,10 @@ extension fields such as `𝔽₄` via `p = 2, f = X^2 + X + 1`).
    - `algUnivOracle`: stratified universal oracle defined by well-founded recursion on `q.length`,
      deciding bounded `NP^{\tilde{A}}` verifiers via `run_algEval_congr_lt`.
    - `NP_Alg_subset_P_O_algUnivOracle`, `P_Alg_eq_NP_Alg_algUnivOracle`, and
-     `aaronson_wigderson_collapse : ∃ A : Oracle, NP_O A ⊆ P_Alg A ∧ P_Alg A = NP_Alg A`.
+     `aaronson_wigderson_collapse : ∃ A : Oracle, NP_Alg A ⊆ P_O A ∧ P_Alg A = NP_Alg A`
+     (Aaronson–Wigderson Definition 2.3 and Theorem 5.1, placing the extension oracle on the `NP`
+     side and the Boolean oracle on the `P` side, with `P_Alg A = NP_Alg A` as an additional
+     conclusion).
 4. **Separating Algebraic Oracle (`aaronson_wigderson_separation`)**:
    - `pairDiffLang B`: `{ x | ∃ w, |w| = |x| ∧ B (false :: w) ≠ B (true :: w) } ∈ NP_O B`,
      a paired-slice difference witness language (distinct from the unary slice-nonemptiness
@@ -94,7 +97,7 @@ extension fields such as `𝔽₄` via `p = 2, f = X^2 + X + 1`).
      `pairDiffLang diagOracle ∉ P_Alg diagOracle` and
      `aaronson_wigderson_separation : ∃ B : Oracle, ¬ (NP_O B ⊆ P_Alg B)`.
 5. **Combined Algebrization Barrier (`aaronson_wigderson_algebrization_barrier`)**:
-   - `(∃ A : Oracle, NP_O A ⊆ P_Alg A ∧ P_Alg A = NP_Alg A) ∧ (∃ B : Oracle, ¬ (NP_O B ⊆ P_Alg B))`.
+   - `(∃ A : Oracle, NP_Alg A ⊆ P_O A ∧ P_Alg A = NP_Alg A) ∧ (∃ B : Oracle, ¬ (NP_O B ⊆ P_Alg B))`.
 
 *References:*
 - S. Aaronson and A. Wigderson, *Algebrization: A New Barrier in Complexity Theory*,
@@ -3289,11 +3292,13 @@ theorem P_Alg_eq_NP_Alg_algUnivOracle : P_Alg algUnivOracle = NP_Alg algUnivOrac
 theorem NP_O_subset_P_Alg_algUnivOracle : NP_O algUnivOracle ⊆ P_Alg algUnivOracle :=
   (NP_O_subset_NP_Alg algUnivOracle).trans P_Alg_eq_NP_Alg_algUnivOracle.symm.subset
 
-/-- Aaronson–Wigderson (2009), Collapsing Direction (No Algebrizing Proof of `P ≠ NP`):
-there exists an oracle `A` such that `NP^A ⊆ P^{\tilde{A}}` and `P^{\tilde{A}} = NP^{\tilde{A}}`. -/
+/-- Aaronson–Wigderson (2009), Collapsing Direction (Definition 2.3 and Theorem 5.1; No Algebrizing
+Proof of `P ≠ NP`): there exists an oracle `A` such that `NP^{\tilde{A}} ⊆ P^A` (placing the
+extension oracle on the `NP` side and the Boolean oracle on the `P` side) and, as an additional
+conclusion, `P^{\tilde{A}} = NP^{\tilde{A}}`. -/
 theorem aaronson_wigderson_collapse :
-    ∃ A : Oracle, NP_O A ⊆ P_Alg A ∧ P_Alg A = NP_Alg A :=
-  ⟨algUnivOracle, NP_O_subset_P_Alg_algUnivOracle, P_Alg_eq_NP_Alg_algUnivOracle⟩
+    ∃ A : Oracle, NP_Alg A ⊆ P_O A ∧ P_Alg A = NP_Alg A :=
+  ⟨algUnivOracle, NP_Alg_subset_P_O_algUnivOracle, P_Alg_eq_NP_Alg_algUnivOracle⟩
 
 /-! ## Section 7: Half 2 — Separating Algebraic Oracle (`aaronson_wigderson_separation`) -/
 
@@ -4219,14 +4224,15 @@ theorem aaronson_wigderson_separation : ∃ B : Oracle, ¬ (NP_O B ⊆ P_Alg B) 
 
 /-! ## Section 8: The Aaronson–Wigderson Algebrization Barrier -/
 
-/-- The Aaronson–Wigderson (2009) Algebrization Barrier over arbitrary finite fields `𝔽_{p^e}`:
-there exists a Boolean oracle `A` with `NP^A ⊆ P^{\tilde{A}}` and `P^{\tilde{A}} = NP^{\tilde{A}}`,
-and a Boolean oracle `B` with `¬ (NP^B ⊆ P^{\tilde{B}})`, where `\tilde{O}` (`algEval O`) answers
-low-degree (multilinear) extension queries over every finite field `𝔽_{p^e}` (including `𝔽₄`;
-see `algEval_universal_finiteField` and `algEval_F4`).
+/-- The Aaronson–Wigderson (2009) Algebrization Barrier over arbitrary finite fields `𝔽_{p^e}`
+(Definition 2.3, Theorem 5.1, and the separating direction): there exists a Boolean oracle `A`
+with `NP^{\tilde{A}} ⊆ P^A` and `P^{\tilde{A}} = NP^{\tilde{A}}`, and a Boolean oracle `B` with
+`¬ (NP^B ⊆ P^{\tilde{B}})`, where `\tilde{O}` (`algEval O`) answers low-degree (multilinear)
+extension queries over every finite field `𝔽_{p^e}` (including `𝔽₄`; see
+`algEval_universal_finiteField` and `algEval_F4`).
 Consequently, no algebrizing proof technique can resolve `P =? NP`. -/
 theorem aaronson_wigderson_algebrization_barrier :
-    (∃ A : Oracle, NP_O A ⊆ P_Alg A ∧ P_Alg A = NP_Alg A) ∧
+    (∃ A : Oracle, NP_Alg A ⊆ P_O A ∧ P_Alg A = NP_Alg A) ∧
     (∃ B : Oracle, ¬ (NP_O B ⊆ P_Alg B)) :=
   ⟨aaronson_wigderson_collapse, aaronson_wigderson_separation⟩
 
