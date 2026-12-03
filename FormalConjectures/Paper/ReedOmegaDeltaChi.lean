@@ -60,12 +60,11 @@ theorem reed_omega_delta_chi_conjecture_for_finite_graphs :
     2 * χ ≤ ω + Δ + 2 := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
-The simplest open case is when $\Delta(G) = 6$ and $\omega(G) = 2$.
+Every graph $G$ with maximum degree $\Delta(G) = 6$ and clique number $\omega(G) = 2$
+has chromatic number $\chi(G) \leq 5$.
 -/
-@[category research solved, AMS 5,
-  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/e9d5fe02a609187db84fd7e2d27c0199b09d4fd0/reed-omega-delta-chi-6-2"]
+@[category research open, AMS 5]
 theorem reed_conjecture_Δ_6_ω_2 :
   ∀ {V : Type} (G : SimpleGraph V), G.emaxDegree = 6 ∧ G.cliqueNum = 2 → G.chromaticNumber ≤ 5 := by
     sorry
