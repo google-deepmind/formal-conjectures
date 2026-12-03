@@ -1,6 +1,6 @@
 # .github/workflows/lemryn.yml
 #
-# Step 1 of 2. Analyzes each pull request that touches .lean files and writes the report to the
+# Analyzes each pull request that touches .lean files and writes the report to the
 # job summary. Runs with a read-only token, including for pull requests from forks.
 name: Lemryn
 
