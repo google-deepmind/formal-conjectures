@@ -67,21 +67,21 @@ Conjecture (ii), part 1: For any prime $p \equiv 1 \pmod{3}$, we have
 $\sum_{k=0}^{p-1} a(k) \equiv \binom{2(p-1)/3}{(p-1)/3} \pmod{p^2}$.
 - _Zhi-Wei Sun_, Nov 12 2016
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11]
 theorem conjecture_2 (p : ℕ) (hp : p.Prime) (hmod : p % 3 = 1) :
     (∑ k ∈ Finset.range p, a k) % (p ^ 2) =
-      ((2 * (p - 1) / 3).choose ((p - 1) / 3)) % (p ^ 2) := by
-  sorry
+      ((2 * (p - 1) / 3).choose ((p - 1) / 3)) % (p ^ 2) :=
+  CentralBinomialSumMod.sum_trinomialTerm_mod_p_sq_of_mod_three_eq_one p hp hmod
 
 /--
 Conjecture (ii), part 2: For any prime $p \equiv 2 \pmod{3}$, we have
 $\sum_{k=0}^{p-1} a(k) \equiv \frac{2p}{\binom{2(p+1)/3}{(p+1)/3}} \pmod{p^2}$.
 - _Zhi-Wei Sun_, Nov 12 2016
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11]
 theorem conjecture_3 (p : ℕ) (hp : p.Prime) (hmod : p % 3 = 2) :
     ((∑ k ∈ Finset.range p, (a k : ℚ)) -
-      (2 * p : ℚ) / ((2 * (p + 1) / 3).choose ((p + 1) / 3) : ℚ)).num % (p ^ 2 : ℤ) = 0 := by
-  sorry
+      (2 * p : ℚ) / ((2 * (p + 1) / 3).choose ((p + 1) / 3) : ℚ)).num % (p ^ 2 : ℤ) = 0 :=
+  CentralBinomialSumMod.sum_trinomialTerm_sub_rat_num_mod_p_sq_eq_zero p hp hmod
 
 end OeisA208425
