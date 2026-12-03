@@ -47,7 +47,7 @@ Ferreira claimed this in arXiv:2307.08725v4, but Proposition 2.18 fails at $\lam
 the asymptotic statement remains open.
 -/
 @[category research open, AMS 11]
-theorem andrica_conjecture.ferreira_large_n :
+theorem andrica_conjecture.large_n :
     ∀ᶠ n in atTop, Real.sqrt ((n+1).nth Nat.Prime) - Real.sqrt (n.nth Nat.Prime) < 1 := by
   sorry
 
