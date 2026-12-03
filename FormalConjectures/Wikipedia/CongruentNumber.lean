@@ -43,6 +43,37 @@ theorem not_congruentNumber_1 : ¬ congruentNumber 1 := by
   sorry
 
 /--
+If $p$ and $q$ are primes with $p \equiv 1 \pmod{8}$, $q \equiv 5 \pmod{8}$ and
+$\bigl(\frac{q}{p}\bigr) = -1$, then $2pq$ is not a congruent number.
+
+*References:*
+- [Wikipedia (Congruent number)](https://en.wikipedia.org/wiki/Congruent_number)
+- [Lagrange, *Nombres congruents et courbes elliptiques*, §14](https://www.numdam.org/item/SDPP_1974-1975__16_1_A11_0.pdf)
+- [Keith Conrad, *The congruent number problem*](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/congnumber.pdf)
+-/
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/EulersMules/congruent-numbers/blob/e43b792a06f0bba2fff3f48dfd65b0f718287f40/CongruentNumberTwoPQOneFive.lean#L821"]
+theorem not_congruentNumber_two_pq_one_five {p q : ℕ} [Fact p.Prime] [Fact q.Prime]
+    (hp8 : p % 8 = 1) (hq8 : q % 8 = 5) (hL : legendreSym q p = -1) :
+    ¬ congruentNumber (2 * p * q) := by
+  sorry
+
+/--
+Consequently, $2pq k^2$ is not a congruent number for any positive integer $k$.
+
+*References:*
+- [Wikipedia (Congruent number)](https://en.wikipedia.org/wiki/Congruent_number)
+- [Lagrange, *Nombres congruents et courbes elliptiques*, §14](https://www.numdam.org/item/SDPP_1974-1975__16_1_A11_0.pdf)
+- [Keith Conrad, *The congruent number problem*](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/congnumber.pdf)
+-/
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/EulersMules/congruent-numbers/blob/e43b792a06f0bba2fff3f48dfd65b0f718287f40/CongruentNumberTwoPQOneFive.lean#L811"]
+theorem not_congruentNumber_two_pq_one_five_sq {p q : ℕ} [Fact p.Prime] [Fact q.Prime]
+    (hp8 : p % 8 = 1) (hq8 : q % 8 = 5) (hL : legendreSym q p = -1) {k : ℕ}
+    (hk : k ≠ 0) : ¬ congruentNumber (2 * p * q * k ^ 2) := by
+  sorry
+
+/--
 The rational right triangle with side lengths $\frac{3}{2}$, $\frac{20}{3}$, and
 $\frac{41}{6}$ witnesses that $5$ is a congruent number.
 -/
