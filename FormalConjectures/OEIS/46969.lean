@@ -114,6 +114,7 @@ theorem a_5 : a 5 = 1188 := by
   rw [bernoulli_eq_bernoulli'_of_ne_one (by decide), bernoulli'_ten]
   norm_num
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Conjecture I: if $n > 2$, then $\frac{a(\text{A005382}(n))}{12}$ is prime,
 where A005382 is the sequence of primes $p$ such that $2p-1$ is also prime.
@@ -121,7 +122,8 @@ Since $\text{A005382}(1) = 2$, $\text{A005382}(2) = 3$ and $\text{A005382}(3) = 
 that $\frac{a(p)}{12}$ is prime for every prime $p > 3$ such that $2p-1$ is also prime.
 - Lorenzo Sauras Altuzarra, Oct 13 2020
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/e9d5fe02a609187db84fd7e2d27c0199b09d4fd0/oeis-46969-conjecture1"]
 theorem conjecture1 (p : ℕ) (hp : p.Prime) (hp' : (2 * p - 1).Prime) (h3 : 3 < p) :
     (a p / 12).Prime := by
   sorry
