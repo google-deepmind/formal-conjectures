@@ -114,6 +114,8 @@ exceeding $2\sigma(G)$ by unbounded vertex excess $|V| - 2\sigma(G) = t + 2 \to 
 @[category research solved, AMS 5]
 theorem conjecture189.variants.dirac_ore_obstruction (t : ℕ) (ht : 1 ≤ t) :
     ∃ (G : SimpleGraph (Fin 7 × Fin t)) (_ : DecidableRel G.Adj),
+      (∀ u v : Fin 7 × Fin t, G.Adj u v ↔
+        u ≠ v ∧ (u.1 = v.1 ∨ u.1 + 1 = v.1 ∨ v.1 + 1 = u.1)) ∧
       G.Connected ∧
       (∀ u : Fin 7 × Fin t, G.degree u = 3 * t - 1) ∧
       secondSmallestDegree G = 3 * t - 1 ∧
