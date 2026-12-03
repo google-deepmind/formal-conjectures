@@ -968,6 +968,34 @@ a.sibling-item__name:hover { color: var(--color-link); text-decoration: none; }
   margin: 1rem 0;
 }
 
+.prose .team-maintainers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+.team-maintainers li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg-alt);
+  text-align: center;
+}
+
+.team-maintainers img {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 /* ============================================================
    Empty / loading states
    ============================================================ */
