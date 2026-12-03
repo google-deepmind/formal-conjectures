@@ -120,37 +120,40 @@ theorem natCard_edgeSet_eq_edgeFinset_card {k : ℕ} (G : SimpleGraph (Fin k))
   classical
   simp [SimpleGraph.edgeFinset]
 
-/-- **A packing of trees fills `K_n` exactly.** If the trees `T_k`, `2 ≤ k ≤ n`, are embedded in
-`K_n` on `n` vertices by injective maps with pairwise disjoint edge images, then the edge sets of
-the images cover every edge of `K_n`: the packing is a decomposition. -/
+/-- **A packing of trees fills `K_n` exactly.** Let `f k` be an embedding of `T_k` into `K_n` for
+each tree `T_k`, `2 ≤ k ≤ n`, and suppose the edge images are pairwise disjoint. Then the edge
+sets of the images cover every edge of `K_n`: the packing is a decomposition. The maps are indexed
+by the trees in the packing, so the lemma also applies when there are none. -/
 @[category API, AMS 5]
 theorem packing_uses_all_edges {n : ℕ} {T : (k : ℕ) → SimpleGraph (Fin k)}
-    (f : (k : ℕ) → Fin k → Fin n)
-    (hinj : ∀ k ∈ Finset.Icc 2 n, Function.Injective (f k))
-    (hdisj : ∀ k ∈ Finset.Icc 2 n, ∀ l ∈ Finset.Icc 2 n, k < l →
+    (f : (k : ↑(Finset.Icc 2 n)) → Fin k → Fin n)
+    (hinj : ∀ k : ↑(Finset.Icc 2 n), Function.Injective (f k))
+    (hdisj : ∀ k l : ↑(Finset.Icc 2 n), (k : ℕ) < (l : ℕ) →
       Disjoint ((T k).map (f k)).edgeSet ((T l).map (f l)).edgeSet)
     (hT : ∀ k ∈ Finset.Icc 2 n, (T k).IsTree) :
-    (Finset.Icc 2 n).biUnion (fun k => ((T k).map (f k)).edgeFinset)
+    (Finset.Icc 2 n).attach.biUnion (fun k => ((T k).map (f k)).edgeFinset)
       = (⊤ : SimpleGraph (Fin n)).edgeFinset := by
   classical
   apply Finset.eq_of_subset_of_card_le
   · intro e he
     obtain ⟨k, -, hk⟩ := Finset.mem_biUnion.mp he
     exact SimpleGraph.edgeFinset_mono le_top hk
-  · have hcard : ∀ k ∈ Finset.Icc 2 n,
+  · have hcard : ∀ k : ↑(Finset.Icc 2 n),
         ((T k).map (f k)).edgeFinset.card = (T k).edgeFinset.card := by
-      intro k hk
+      intro k
       rw [← natCard_edgeSet_eq_edgeFinset_card ((T k).map (f k)),
         ← natCard_edgeSet_eq_edgeFinset_card (T k)]
-      exact natCard_edgeSet_map (T k) (hinj k hk)
-    rw [Finset.card_biUnion, card_edgeFinset_top_eq_card_choose_two, Finset.sum_congr rfl hcard,
+      exact natCard_edgeSet_map (T k) (hinj k)
+    rw [Finset.card_biUnion, card_edgeFinset_top_eq_card_choose_two,
+      Finset.sum_congr rfl (fun k _ => hcard k),
+      Finset.sum_attach (Finset.Icc 2 n) (fun k => (T k).edgeFinset.card),
       sum_tree_edges n T hT]
     simp
     intro k hk l hl hne
     rcases lt_or_gt_of_ne hne with h | h
-    · simpa [SimpleGraph.edgeFinset] using (Set.disjoint_toFinset).mpr (hdisj k hk l hl h)
+    · simpa [SimpleGraph.edgeFinset] using (Set.disjoint_toFinset).mpr (hdisj k l h)
     · simpa [SimpleGraph.edgeFinset, disjoint_comm] using
-        (Set.disjoint_toFinset).mpr (hdisj l hl k hk h)
+        (Set.disjoint_toFinset).mpr (hdisj l k h)
 
 /--
 Let $T_2,\ldots,T_n$ be a collection of trees such that $T_k$ has $k$ vertices. Can we always
