@@ -49,7 +49,7 @@ theorem erdos_23.variants.n1 :
 open scoped Classical in
 /--
 There exists a triangle-free graph on $5$ vertices such that at least $1$ edge must be removed
-to make it bipartite. This shows the bound in `erdos_23_n1` is tight.
+to make it bipartite. This shows the bound in `erdos_23.variants.n1` is tight.
 -/
 @[category test, AMS 5]
 theorem erdos_23.variants.n1_tight :

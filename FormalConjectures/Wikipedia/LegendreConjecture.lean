@@ -62,7 +62,7 @@ Ferreira claimed this in arXiv:2307.08725v4, but Proposition 2.18 fails at $\lam
 the asymptotic statement remains open.
 -/
 @[category research open, AMS 11]
-theorem legendre_conjecture.ferreira_large_n :
+theorem legendre_conjecture.large_n :
     ∀ᶠ n in atTop, ∃ p ∈ Set.Ioo (n ^ 2) ((n + 1) ^ 2), Nat.Prime p := by
   sorry
 
