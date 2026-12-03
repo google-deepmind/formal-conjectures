@@ -47,7 +47,8 @@ variable {K : Type*} [Field K] {n : ℕ}
 matrices over a field $K$, then the unital $K$-algebra $K[A, B]$ they generate
 has dimension at most $n$.
 -/
-@[category research solved, AMS 15 16]
+@[category research solved, AMS 15 16, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000115"]
 theorem finrank_adjoin_pair_le (A B : Matrix (Fin n) (Fin n) K) (hAB : Commute A B) :
     Module.finrank K (Algebra.adjoin K {A, B}) ≤ n := by
   sorry
