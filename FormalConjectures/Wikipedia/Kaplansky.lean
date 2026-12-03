@@ -143,7 +143,8 @@ abbrev PromislowGroup : Type :=
 /--
 The Promislow group is torsion-free.
 -/
-@[category API, AMS 20]
+@[category API, AMS 20,
+  formal_proof using lean4 at "https://github.com/YuguangTong/formal-conjectures-proofs/blob/0e1c5c5e59fd3a3a17b27e802a59d9578468fb1c/FormalConjecturesProofs/Kaplansky/PromislowTorsionFree.lean#L44"]
 lemma promislow_group_is_torsionfree :
     Monoid.IsTorsionFree PromislowGroup := by
   sorry
