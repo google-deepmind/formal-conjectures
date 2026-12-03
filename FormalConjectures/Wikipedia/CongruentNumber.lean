@@ -43,6 +43,33 @@ theorem not_congruentNumber_1 : ¬ congruentNumber 1 := by
   sorry
 
 /--
+If $p$ is a prime with $p \equiv 5 \pmod{8}$, then $2p$ is not a congruent
+number.
+
+*References:*
+- [Wikipedia (Congruent number)](https://en.wikipedia.org/wiki/Congruent_number)
+- [Keith Conrad, *The congruent number problem*](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/congnumber.pdf)
+-/
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/EulersMules/congruent-numbers/blob/47709da21647b6a693dae3752a900b92235080a4/CongruentNumberTwoP.lean#L896"]
+theorem not_congruentNumber_two_p {p : ℕ} [Fact p.Prime] (hp8 : p % 8 = 5) :
+    ¬ congruentNumber (2 * p) := by
+  sorry
+
+/--
+Consequently, $2p k^2$ is not a congruent number for any positive integer $k$.
+
+*References:*
+- [Wikipedia (Congruent number)](https://en.wikipedia.org/wiki/Congruent_number)
+- [Keith Conrad, *The congruent number problem*](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/congnumber.pdf)
+-/
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/EulersMules/congruent-numbers/blob/47709da21647b6a693dae3752a900b92235080a4/CongruentNumberTwoP.lean#L885"]
+theorem not_congruentNumber_two_p_sq {p : ℕ} [Fact p.Prime] (hp8 : p % 8 = 5) {k : ℕ}
+    (hk : k ≠ 0) : ¬ congruentNumber (2 * p * k ^ 2) := by
+  sorry
+
+/--
 The rational right triangle with side lengths $\frac{3}{2}$, $\frac{20}{3}$, and
 $\frac{41}{6}$ witnesses that $5$ is a congruent number.
 -/
