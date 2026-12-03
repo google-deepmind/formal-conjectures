@@ -115,7 +115,8 @@ theorem pierce_birkhoff_conjecture_dim_one (f : ℝ → ℝ)
 The Pierce-Birkhoff conjecture holds for `n = 2`.
 This was proved by Louis Mahé.
 -/
-@[category research solved, AMS 13]
+@[category research solved, AMS 13, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000066&version=1"]
 theorem pierce_birkhoff_conjecture_dim_two
     (f : (Fin 2 → ℝ) → ℝ) (hf : IsPiecewiseMvPolynomial f) :
     ∃ (ι κ : Type) (g : ι → κ → MvPolynomial (Fin 2) ℝ), Finite ι ∧ Finite κ ∧
