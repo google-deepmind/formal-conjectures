@@ -43,6 +43,77 @@ theorem not_congruentNumber_1 : ¬ congruentNumber 1 := by
   sorry
 
 /--
+**Iskra's theorem.** Let $p_1, \ldots, p_k$ be distinct primes with $p_i \equiv 3 \pmod{8}$ and
+$\bigl(\frac{p_i}{p_j}\bigr) = -1$ for $i < j$. Then $p_1 \cdots p_k$ is not a congruent number.
+The hypotheses are written for a list `l` of primes, ordered so that `jacobiSym p q = -1` whenever
+`p` comes before `q`. The condition forces the primes to be distinct. The empty list gives
+Fermat's case $n = 1$.
+
+*References:*
+- [Wikipedia (Congruent number)](https://en.wikipedia.org/wiki/Congruent_number)
+- [B. Iskra, *Non-congruent numbers with arbitrarily many prime factors congruent to 3 modulo 8*, Proc. Japan Acad. Ser. A 72 (1996), 168–169](https://doi.org/10.3792/pjaa.72.168)
+- [Keith Conrad, *The congruent number problem*](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/congnumber.pdf)
+-/
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/EulersMules/congruent-numbers/blob/e43b792a06f0bba2fff3f48dfd65b0f718287f40/CongruentNumberIskraGeneral.lean#L904"]
+theorem not_congruentNumber_iskra (l : List ℕ) (hl : ∀ p ∈ l, p.Prime)
+    (h8 : ∀ p ∈ l, p % 8 = 3)
+    (hord : l.Pairwise (fun p q : ℕ => jacobiSym (p : ℤ) q = -1)) :
+    ¬ congruentNumber l.prod := by
+  sorry
+
+/--
+Consequently, $p_1 \cdots p_k m^2$ is not a congruent number for any positive integer $m$.
+
+*References:*
+- [Wikipedia (Congruent number)](https://en.wikipedia.org/wiki/Congruent_number)
+- [B. Iskra, *Non-congruent numbers with arbitrarily many prime factors congruent to 3 modulo 8*, Proc. Japan Acad. Ser. A 72 (1996), 168–169](https://doi.org/10.3792/pjaa.72.168)
+- [Keith Conrad, *The congruent number problem*](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/congnumber.pdf)
+-/
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/EulersMules/congruent-numbers/blob/e43b792a06f0bba2fff3f48dfd65b0f718287f40/CongruentNumberIskraGeneral.lean#L897"]
+theorem not_congruentNumber_iskra_sq (l : List ℕ) (hl : ∀ p ∈ l, p.Prime)
+    (h8 : ∀ p ∈ l, p % 8 = 3)
+    (hord : l.Pairwise (fun p q : ℕ => jacobiSym (p : ℤ) q = -1)) {m : ℕ}
+    (hm : m ≠ 0) : ¬ congruentNumber (l.prod * m ^ 2) := by
+  sorry
+
+/--
+The case $k = 3$ of Iskra's theorem. If $p$, $q$ and $t$ are primes with $p \equiv q \equiv t
+\equiv 3 \pmod{8}$ and $\bigl(\frac{q}{p}\bigr) = \bigl(\frac{t}{p}\bigr) =
+\bigl(\frac{t}{q}\bigr) = -1$, then $pqt$ is not a congruent number.
+
+*References:*
+- [Wikipedia (Congruent number)](https://en.wikipedia.org/wiki/Congruent_number)
+- [B. Iskra, *Non-congruent numbers with arbitrarily many prime factors congruent to 3 modulo 8*, Proc. Japan Acad. Ser. A 72 (1996), 168–169](https://doi.org/10.3792/pjaa.72.168)
+- [Keith Conrad, *The congruent number problem*](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/congnumber.pdf)
+-/
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/EulersMules/congruent-numbers/blob/e43b792a06f0bba2fff3f48dfd65b0f718287f40/CongruentNumberIskraThree.lean#L1216"]
+theorem not_congruentNumber_iskra_three {p q t : ℕ} [Fact p.Prime] [Fact q.Prime]
+    [Fact t.Prime] (hp8 : p % 8 = 3) (hq8 : q % 8 = 3) (ht8 : t % 8 = 3)
+    (hL₁ : legendreSym q p = -1) (hL₂ : legendreSym t p = -1)
+    (hL₃ : legendreSym t q = -1) : ¬ congruentNumber (p * q * t) := by
+  sorry
+
+/--
+Consequently, $pqt k^2$ is not a congruent number for any positive integer $k$.
+
+*References:*
+- [Wikipedia (Congruent number)](https://en.wikipedia.org/wiki/Congruent_number)
+- [B. Iskra, *Non-congruent numbers with arbitrarily many prime factors congruent to 3 modulo 8*, Proc. Japan Acad. Ser. A 72 (1996), 168–169](https://doi.org/10.3792/pjaa.72.168)
+- [Keith Conrad, *The congruent number problem*](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/congnumber.pdf)
+-/
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/EulersMules/congruent-numbers/blob/e43b792a06f0bba2fff3f48dfd65b0f718287f40/CongruentNumberIskraThree.lean#L1210"]
+theorem not_congruentNumber_iskra_three_sq {p q t : ℕ} [Fact p.Prime] [Fact q.Prime]
+    [Fact t.Prime] (hp8 : p % 8 = 3) (hq8 : q % 8 = 3) (ht8 : t % 8 = 3)
+    (hL₁ : legendreSym q p = -1) (hL₂ : legendreSym t p = -1)
+    (hL₃ : legendreSym t q = -1) {k : ℕ} (hk : k ≠ 0) :
+    ¬ congruentNumber (p * q * t * k ^ 2) := by
+  sorry
+
+/--
 The rational right triangle with side lengths $\frac{3}{2}$, $\frac{20}{3}$, and
 $\frac{41}{6}$ witnesses that $5$ is a congruent number.
 -/
