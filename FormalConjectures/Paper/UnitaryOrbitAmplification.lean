@@ -71,6 +71,12 @@ theorem orbitDist_eq_iInf_orbits (A B : Mat ι) :
     simpa only [conj, Unitary.conjStarAlgAut_symm_apply, OneMemClass.coe_one,
       star_one, one_mul, mul_one] using h
 
+/-- The distance between two unitary orbits is symmetric. -/
+@[category API, AMS 15 47]
+theorem orbitDist_comm (A B : Mat ι) : orbitDist A B = orbitDist B A := by
+  rw [orbitDist_eq_iInf_orbits, orbitDist_eq_iInf_orbits B A]
+  exact (Equiv.prodComm _ _).iInf_congr fun ⟨_, _⟩ ↦ norm_sub_rev _ _
+
 /-- In finite dimensions a unitary actually attains the orbit distance. -/
 @[category API, AMS 15 47]
 theorem exists_orbitDist_eq [Nonempty ι] (A B : Mat ι) :
