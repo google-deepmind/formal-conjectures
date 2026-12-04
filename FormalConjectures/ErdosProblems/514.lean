@@ -26,6 +26,14 @@ public import FormalConjecturesUtil
   Math. Soc. (N.S.) 24 (1960), 251--264.
 - [HaLi18] Hayman, W. K. and Lingham, E. F., *Research problems in function theory*.
   [arXiv:1809.07200](https://arxiv.org/abs/1809.07200) (2018), Problem 2.6.
+- [LRW84] Lewis, J. L., Rossi, J. and Weitsman, A., *On the growth of subharmonic functions
+  along paths*. Ark. Mat. 22 (1984), 109--119.
+  [DOI](https://doi.org/10.1007/BF02384375).
+- [Wu85] Wu, J.-M., *Length of paths for subharmonic functions*. J. London Math. Soc. (2)
+  32 (1985), 497--505, Theorem B. [DOI](https://doi.org/10.1112/jlms/s2-32.3.497).
+- [He26] HongJin HE, [external Lean 4 proof of part (i), JSP-000412](https://github.com/hongjin-he/erdos-lean/blob/b932841ff3d80f369a5a9308b6b3e88a78dd37ee/ErdosLean/Erdos514/Main.lean).
+- [Discussion of Problem 514](https://www.erdosproblems.com/forum/thread/514), including
+  Chojecki and Sothanaphan on parts (i) and (ii), and Oriike on part (iii).
 -/
 
 @[expose] public section
@@ -101,7 +109,13 @@ $$\lvert f(z)/z^n\rvert \to \infty$$
 as $z\to \infty$ along $L$?
 
 Boas (unpublished) has proved the first part, that such a path must exist. This is recorded in
-[HaLi18, Problem 2.6].
+[HaLi18, Problem 2.6]. The result also follows from [Wu85, Theorem B], applied to
+the subharmonic function $\log^+ |f|$; see also [LRW84].
+
+[He26] gives an external Lean proof of the first question (JSP-000412), using an explicit
+non-polynomial condition in place of the algebraic transcendence predicate below. The external
+statement and proof are linked for provenance; their relationship to this statement has not yet
+been checked mechanically. JSP-000412 does not include parts (ii) or (iii).
 
 A path is a continuous `γ : ℝ → ℂ` with $\lvert\gamma(t)\rvert\to\infty$, and "$z\to\infty$
 along $L$" means $t\to\infty$. Transcendence is `Transcendental ℂ[X] f`, as in Problem 513.
@@ -178,6 +192,10 @@ $M(r)^\epsilon$)?
 We formalise the power-growth example $M(r)^\epsilon$, with $\epsilon>0$ allowed to depend on $f$.
 Even with this choice of exponent, the answer is no: the functions of Hayman [Ha60] have
 no such path. This does not settle the question for arbitrary slower comparison functions.
+Oriike's earlier work in the discussion thread addresses a different quantifier order, in which
+a universal comparison function is fixed independently of $f$, and reports a Lean formalization
+of a negative answer to that version. Our deduction uses the Hayman existence statement above,
+which remains unproved in this file.
 See `erdos_514.variants.hayman` and `not_exists_fast_path`. The length estimate has no precise
 claim to state and is not formalised.
 -/
