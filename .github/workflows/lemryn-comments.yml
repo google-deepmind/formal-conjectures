@@ -1,8 +1,14 @@
 # .github/workflows/lemryn-comments.yml
 #
-# Every 10 minutes, posts or updates the one Lemryn comment on each open pull request that has new
-# commits. Runs from the default branch on a timer: no pull request event, and no pull request code,
-# ever runs with the write token. Pull request .lean files are fetched as git objects and read as text.
+# Every 10 minutes, posts or updates the one Lemryn comment on open pull requests with new commits.
+# Runs from the default branch on a timer: no pull request event, and no pull request code, ever
+# runs with the write token. Pull request .lean files are fetched as git objects and read as text.
+#
+# Best effort: each run considers at most 25 open pull requests updated in the last 60 minutes
+# (newest first), then skips those already reported at their current head and those without .lean
+# changes. A pull request can age out of that window without a comment, for example when many are
+# updated at once. Manual runs (workflow_dispatch) use the same limits; the read-only "Lemryn"
+# workflow still writes every report to its job summary.
 
 name: Lemryn comments
 
