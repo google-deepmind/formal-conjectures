@@ -188,4 +188,21 @@ theorem unitary_orbit_amplification.variants.strict_decrease :
       orbitDist (amplify k A) (amplify k B) < orbitDist A B := by
   sorry
 
+/-- A pair of normal matrices with four distinct eigenvalues on each side has distance
+one at every positive copy count. Every matrix commuting with both optimally aligned
+amplifications has rank divisible by four. In particular, a one-copy optimum has no proper
+nonzero common reducing subspace. -/
+@[category research solved, AMS 15 47]
+theorem unitary_orbit_amplification.variants.irreducible_four :
+    ∃ A B : Mat (Fin 4), IsStarNormal A ∧ IsStarNormal B ∧
+      (spectrum ℂ A).ncard = 4 ∧ (spectrum ℂ B).ncard = 4 ∧ orbitDist A B = 1 ∧
+      ∀ k > 0,
+        let Ak := amplify k A
+        let Bk := amplify k B
+        orbitDist Ak Bk = 1 ∧ ∀ U : Matrix.unitaryGroup (Fin 4 × Fin k) ℂ,
+          ‖Ak - star U.val * Bk * U.val‖ = orbitDist Ak Bk →
+          ∀ X : Mat (Fin 4 × Fin k),
+            Commute X Ak → Commute X (star U.val * Bk * U.val) → 4 ∣ X.rank := by
+  sorry
+
 end UnitaryOrbitAmplification
