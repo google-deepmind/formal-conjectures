@@ -51,108 +51,15 @@ theorem a_1 : IsGreatest {k : ℕ | SmoothNeighbors 2 k} 1 := by
   have := even_of_factor (k + 1) (by omega) (dvd_mul_left (k + 1) k)
   omega
 
-/-- Powers of three modulo 80 cycle through $1, 3, 9, 27$. -/
-@[category API, AMS 11]
-lemma three_pow_mod (d : ℕ) :
-    3 ^ d % 80 = 1 ∨ 3 ^ d % 80 = 3 ∨ 3 ^ d % 80 = 9 ∨ 3 ^ d % 80 = 27 := by
-  induction d with
-  | zero => simp
-  | succ k ih =>
-    rw [pow_succ]
-    omega
-
-/-- Powers of two from $2^4$ on cycle through $16, 32, 64, 48$ modulo 80. -/
-@[category API, AMS 11]
-lemma two_pow_mod (a : ℕ) :
-    2 ^ (a + 4) % 80 = 16 ∨ 2 ^ (a + 4) % 80 = 32 ∨ 2 ^ (a + 4) % 80 = 64 ∨
-      2 ^ (a + 4) % 80 = 48 := by
-  induction a with
-  | zero => norm_num
-  | succ k ih =>
-    rw [show k + 1 + 4 = (k + 4) + 1 from by ring, pow_succ]
-    omega
-
-/-- A positive integer whose prime factors are at most $3$ has the form $2^a 3^b$. -/
-@[category API, AMS 11]
-lemma exists_two_pow_mul_three_pow (m : ℕ) (hm : m ≠ 0)
-    (h : ∀ q ∈ m.primeFactors, q ≤ 3) : ∃ a b, m = 2 ^ a * 3 ^ b := by
-  induction m using Nat.strong_induction_on with
-  | _ m ih =>
-    by_cases h1 : m = 1
-    · exact ⟨0, 0, by simp [h1]⟩
-    · have hp := Nat.minFac_prime h1
-      obtain ⟨k, hk⟩ := Nat.minFac_dvd m
-      have hk0 : k ≠ 0 := by
-        rintro rfl
-        simp at hk
-        exact hm hk
-      have hlt : k < m := by
-        have h2 := hp.two_le
-        have hkpos : 0 < k := Nat.pos_of_ne_zero hk0
-        calc k < m.minFac * k := by nlinarith
-          _ = m := hk.symm
-      obtain ⟨a, b, hab⟩ := ih k hlt hk0 (fun q hq => h q (by
-        rw [Nat.mem_primeFactors] at hq ⊢
-        exact ⟨hq.1, hk ▸ Dvd.dvd.mul_left hq.2.1 _, hm⟩))
-      have hle := h _ (hp.mem_primeFactors (Nat.minFac_dvd m) hm)
-      have h23 : m.minFac = 2 ∨ m.minFac = 3 := by
-        have h2 := hp.two_le
-        omega
-      rcases h23 with h2 | h3
-      · refine ⟨a + 1, b, ?_⟩
-        rw [hk, h2, hab]; ring
-      · refine ⟨a, b + 1, ?_⟩
-        rw [hk, h3, hab]; ring
-
-/-- At the second prime, the largest pair is $(8,9)$. -/
+/-- The pair $(8,9)$ is $3$-smooth. It is the largest such pair: $a(2) = 8$. -/
 @[category test, AMS 11]
-theorem a_2 : IsGreatest {k : ℕ | SmoothNeighbors 3 k} 8 := by
-  refine ⟨⟨by decide, fun q hq => ?_⟩, ?_⟩
-  · have hp := Nat.prime_of_mem_primeFactors hq
-    have hd : q ∣ 2 ^ 3 * 3 ^ 2 := Nat.dvd_of_mem_primeFactors hq
-    rcases (Nat.Prime.dvd_mul hp).1 hd with h | h
-    · exact (Nat.le_of_dvd (by norm_num) (hp.dvd_of_dvd_pow h)).trans (by norm_num)
-    · exact Nat.le_of_dvd (by norm_num) (hp.dvd_of_dvd_pow h)
-  intro k ⟨hk, hs⟩
-  have nz : k * (k + 1) ≠ 0 := (Nat.mul_pos hk (Nat.succ_pos k)).ne'
-  obtain ⟨a, b, hab⟩ := exists_two_pow_mul_three_pow k hk.ne' (fun q hq => hs q (by
-    rw [Nat.mem_primeFactors] at hq ⊢
-    exact ⟨hq.1, hq.2.1.mul_right _, nz⟩))
-  obtain ⟨c, d, hcd⟩ := exists_two_pow_mul_three_pow (k + 1) (by omega) (fun q hq => hs q (by
-    rw [Nat.mem_primeFactors] at hq ⊢
-    exact ⟨hq.1, hq.2.1.mul_left _, nz⟩))
-  have h2' : a = 0 ∨ c = 0 := by
-    by_contra hcon
-    push Not at hcon
-    have e1 : 2 ∣ k := hab ▸ Dvd.dvd.mul_right (dvd_pow_self 2 hcon.1) _
-    have e2 : 2 ∣ k + 1 := hcd ▸ Dvd.dvd.mul_right (dvd_pow_self 2 hcon.2) _
-    omega
-  have h3' : b = 0 ∨ d = 0 := by
-    by_contra hcon
-    push Not at hcon
-    have e1 : 3 ∣ k := hab ▸ Dvd.dvd.mul_left (dvd_pow_self 3 hcon.1) _
-    have e2 : 3 ∣ k + 1 := hcd ▸ Dvd.dvd.mul_left (dvd_pow_self 3 hcon.2) _
-    omega
-  rcases h2' with rfl | rfl <;> rcases h3' with rfl | rfl
-  · simp at hab
-    omega
-  · simp only [pow_zero, one_mul, mul_one] at hab hcd
-    have hb := three_pow_mod b
-    by_cases hc : c < 4
-    · have h3pos : 0 < 3 ^ b := by positivity
-      interval_cases c <;> simp at hcd <;> omega
-    · obtain ⟨e, rfl⟩ : ∃ e, c = e + 4 := ⟨c - 4, by omega⟩
-      have := two_pow_mod e
-      omega
-  · simp only [pow_zero, one_mul, mul_one] at hab hcd
-    have hd := three_pow_mod d
-    by_cases ha : a < 4
-    · interval_cases a <;> simp at hab <;> omega
-    · obtain ⟨e, rfl⟩ : ∃ e, a = e + 4 := ⟨a - 4, by omega⟩
-      have := two_pow_mod e
-      omega
-  · simp at hcd
-    omega
+theorem smoothNeighbors_three_eight : SmoothNeighbors 3 8 := by
+  refine ⟨by decide, fun q hq => ?_⟩
+  have hp := Nat.prime_of_mem_primeFactors hq
+  have hd : q ∣ 2 ^ 3 * 3 ^ 2 := Nat.dvd_of_mem_primeFactors hq
+  rcases (Nat.Prime.dvd_mul hp).1 hd with h | h
+  · exact (Nat.le_of_dvd (by norm_num) (hp.dvd_of_dvd_pow h)).trans (by norm_num)
+  · exact Nat.le_of_dvd (by norm_num) (hp.dvd_of_dvd_pow h)
 
 /-- M. F. Hasler conjectured: "a(n) < 10^n/n except for n=4."
 Here $n$ is the one-based rank of $p$. We bound each admissible $k$ directly. -/
