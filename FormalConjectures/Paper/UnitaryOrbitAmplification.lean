@@ -71,6 +71,12 @@ theorem orbitDist_eq_iInf_orbits (A B : Mat ι) :
     simpa only [conj, Unitary.conjStarAlgAut_symm_apply, OneMemClass.coe_one,
       star_one, one_mul, mul_one] using h
 
+/-- The distance between two unitary orbits is symmetric. -/
+@[category API, AMS 15 47]
+theorem orbitDist_comm (A B : Mat ι) : orbitDist A B = orbitDist B A := by
+  rw [orbitDist_eq_iInf_orbits, orbitDist_eq_iInf_orbits B A]
+  exact (Equiv.prodComm _ _).iInf_congr fun ⟨_, _⟩ ↦ norm_sub_rev _ _
+
 /-- In finite dimensions a unitary actually attains the orbit distance. -/
 @[category API, AMS 15 47]
 theorem exists_orbitDist_eq [Nonempty ι] (A B : Mat ι) :
@@ -149,6 +155,58 @@ theorem orbitDist_amplify_scalar (k : ℕ) [NeZero k] (A : Mat ι) (z : ℂ) :
   have hz : amplify k (algebraMap ℂ (Mat ι) z) = algebraMap ℂ (Mat (ι × Fin k)) z :=
     (amplify (ι := ι) k).commutes z
   rw [hz, orbitDist_scalar, orbitDist_scalar, ← hz, ← map_sub, norm_amplify]
+
+/-- Repeating two eigenvalue lists preserves the radii at which they admit a permutation
+matching. For real spectra this gives Marcoux, Sarkowicz and Zhang,
+[Corollary 3.4](https://arxiv.org/html/2508.13834v1#S3.SS4). -/
+@[category API, AMS 15]
+theorem exists_perm_match_amplify_iff (k : ℕ) [NeZero k] (a b : ι → ℂ) (r : ℝ) :
+    (∃ τ : Equiv.Perm (ι × Fin k), ∀ p, ‖a p.1 - b (τ p).1‖ ≤ r) ↔
+      ∃ σ : Equiv.Perm ι, ∀ i, ‖a i - b (σ i)‖ ≤ r := by
+  classical
+  constructor
+  · rintro ⟨τ, hτ⟩
+    let neighbors (i : ι) := Finset.univ.filter fun j ↦ ‖a i - b j‖ ≤ r
+    have hall (s : Finset ι) : s.card ≤ (s.biUnion neighbors).card := by
+      let copies := (Finset.univ : Finset (Fin k))
+      have h : (s ×ˢ copies).map τ.toEmbedding ⊆ s.biUnion neighbors ×ˢ copies := by
+        intro p hp
+        obtain ⟨q, hq, rfl⟩ := Finset.mem_map.mp hp
+        refine Finset.mem_product.mpr ⟨?_, Finset.mem_univ _⟩
+        refine Finset.mem_biUnion.mpr ⟨q.1, (Finset.mem_product.mp hq).1, ?_⟩
+        simpa [neighbors] using hτ q
+      apply Nat.le_of_mul_le_mul_right _ (NeZero.pos k)
+      simpa [copies] using Finset.card_le_card h
+    obtain ⟨f, hf, hmem⟩ := (Finset.all_card_le_biUnion_card_iff_exists_injective _).mp hall
+    exact ⟨Equiv.ofBijective f (Finite.injective_iff_bijective.mp hf),
+      fun i ↦ (Finset.mem_filter.mp (hmem i)).2⟩
+  · rintro ⟨σ, hσ⟩
+    exact ⟨σ.prodCongr (Equiv.refl _), fun p ↦ hσ p.1⟩
+
+/-- An eigenvalue matching on the repeated lists gives an upper bound for the
+one-copy orbit distance between the diagonal matrices. -/
+@[category API, AMS 15 47]
+theorem orbitDist_diagonal_le_amplified_matching (k : ℕ) [NeZero k] (a b : ι → ℂ)
+    (τ : Equiv.Perm (ι × Fin k)) :
+    orbitDist (Matrix.diagonal a) (Matrix.diagonal b) ≤
+      ‖fun p : ι × Fin k ↦ a p.1 - b (τ p).1‖ := by
+  obtain ⟨σ, hσ⟩ := (exists_perm_match_amplify_iff k a b _).mp
+    ⟨τ, norm_le_pi_norm (fun p : ι × Fin k ↦ a p.1 - b (τ p).1)⟩
+  let P := (σ⁻¹).permMatrix ℂ
+  have hP : P ∈ Matrix.unitaryGroup ι ℂ := by
+    apply Matrix.mem_unitaryGroup_iff'.mpr
+    simp [P, Matrix.star_eq_conjTranspose, ← Matrix.permMatrix_mul]
+  have hdiag : star P * Matrix.diagonal b * P = Matrix.diagonal (b ∘ σ) := by
+    rw [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_permMatrix,
+      PEquiv.toMatrix_toPEquiv_mul, PEquiv.mul_toMatrix_toPEquiv]
+    ext i j
+    simp [Matrix.diagonal_apply, Equiv.Perm.inv_def]
+  calc
+    _ ≤ ‖Matrix.diagonal a - star P * Matrix.diagonal b * P‖ := orbitDist_le _ _ ⟨P, hP⟩
+    _ = ‖fun i ↦ a i - b (σ i)‖ := by
+      rw [hdiag, Matrix.diagonal_sub, Matrix.l2_opNorm_diagonal]
+      rfl
+    _ ≤ _ := (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr hσ
 
 /-- In every order at least three, two diagonal matrices with simple, disjoint spectra have
 unitary-orbit distance $36$ at every positive copy count. Every permutation of their eigenvalues
