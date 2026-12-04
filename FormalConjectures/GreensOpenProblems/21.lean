@@ -83,7 +83,8 @@ theorem green_21 : ∃ B : ℕ → ℕ, ∀ (k : ℕ) (a : Fin k → ℤ),
 The answer was shown to be affirmative for $k = 3$ by Fox and Kleitman [FoKl06], who showed that
 $c(a_1, a_2, a_3) \leq 24$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000031&version=1"]
 theorem green_21.variants.fox_kleitman (a : Fin 3 → ℤ) (ha : ¬ RadoCondition a) :
     minColours a ≤ 24 := by
   sorry
