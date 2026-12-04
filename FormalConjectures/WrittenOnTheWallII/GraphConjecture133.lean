@@ -22,10 +22,11 @@ public import FormalConjecturesUtil
 
 *References:*
 - [DeLaVina] [E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
-- [Ch26] Y. Chen, *Lax-Homomorphic Duality for Extremal Graph Conjectures: Machine-Checked SOS
-  Certificates, Traceability Regimes, and Star-Forest Size Ramsey Bounds*,
+- [Ch26] Y. Chen, *Formalized Results on Written on the Wall II, Erdős Problems 561 and 719,
+  Tree Hitting-Time Asymmetry, and OEIS A217785 in Lean 4*,
   [yingchen066/lhd-extremal-graphs-lean](https://github.com/yingchen066/lhd-extremal-graphs-lean)
-  (2026).
+  (2026), registered as
+  [PALOMAR-2026-12-04-000016](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016).
 -/
 
 @[expose] public section
@@ -61,7 +62,8 @@ theorem conjecture133 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected
 The $C_4$-containing ($cC_4(G) = 0$) branch of WOWII Conjecture 133 holds unconditionally for
 every nontrivial finite connected graph $G$ via shortest-walk induced paths [Ch26].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
 theorem conjecture133.variants.hasC4 (G : SimpleGraph α) [DecidableRel G.Adj]
     (h : G.Connected)
     (hC4 : ∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
@@ -79,7 +81,8 @@ term $l(G)$ satisfies the sharp global upper bound
 $n \, l(G)(l(G) - 1) \le n(n - 1) - 2|E(G)|$ (attained on $K_2$, $K_3$, $C_5$, and the Petersen
 graph) [Ch26].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
 theorem conjecture133.variants.c4Free_sos_bound {β : Type*} [Fintype β] [DecidableEq β]
     (G : SimpleGraph β) [DecidableRel G.Adj]
     (h_noC4 : ¬ ∃ a b c d : β, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
@@ -92,7 +95,8 @@ theorem conjecture133.variants.c4Free_sos_bound {β : Type*} [Fintype β] [Decid
 WOWII Conjecture 133 holds unconditionally for all nontrivial finite connected graphs of radius at
 most $1$ [Ch26].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
 theorem conjecture133.variants.radius_le_one (G : SimpleGraph α) [DecidableRel G.Adj]
     (h : G.Connected) (hrad : G.radius.toNat ≤ 1) :
     let rad := G.radius.toNat
@@ -105,7 +109,8 @@ theorem conjecture133.variants.radius_le_one (G : SimpleGraph α) [DecidableRel 
 /--
 WOWII Conjecture 133 holds unconditionally for all nontrivial finite trees [Ch26].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
 theorem conjecture133.variants.isTree (G : SimpleGraph α) [DecidableRel G.Adj]
     (hT : G.IsTree) :
     let rad := G.radius.toNat
