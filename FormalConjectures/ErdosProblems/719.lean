@@ -26,10 +26,11 @@ public import FormalConjecturesUtil
   intersections*, Canad. J. Math. **18** (1966), 106–112.
 - [Bo76] B. Bollobás, *On complete subgraphs of different orders*, Math. Proc. Cambridge Philos.
   Soc. **79** (1976), 19–24.
-- [Ch26] Y. Chen, *Lax-Homomorphic Duality for Extremal Combinatorics, Markov Asymmetry, and
-  Arithmetic Reducibility*,
+- [Ch26] Y. Chen, *Formalized Results on Written on the Wall II, Erdős Problems 561 and 719,
+  Tree Hitting-Time Asymmetry, and OEIS A217785 in Lean 4*,
   [yingchen066/lhd-extremal-graphs-lean](https://github.com/yingchen066/lhd-extremal-graphs-lean)
-  (2026).
+  (2026), registered as
+  [PALOMAR-2026-12-04-000016](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016).
 -/
 
 @[expose] public section
@@ -58,7 +59,8 @@ The graph case ($r = 2$) of Erdős Problem 719 holds unconditionally: every fini
 hypergraph on $n$ vertices decomposes into at most $\mathrm{ex}_2(n; K_3) = \lfloor n^2 / 4 \rfloor$
 edge-disjoint edges and triangles [EGP66], [Bo76], [Ch26].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
 theorem erdos_719.variants.two (n : ℕ) (H : Finset (Finset (Fin n)))
     (hH : H.IsUniform 2) :
     ∃ D : Finset (Finset (Fin n)),
@@ -70,7 +72,8 @@ theorem erdos_719.variants.two (n : ℕ) (H : Finset (Finset (Fin n)))
 Erdős Problem 719 holds unconditionally across all uniformities $r \ge 2$ in the low-codimension
 regime $n \le r + 2$ [Ch26].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
 theorem erdos_719.variants.codim_le_two (r : ℕ) (hr : 2 ≤ r) (n : ℕ) (hn : n ≤ r + 2)
     (H : Finset (Finset (Fin n))) (hH : H.IsUniform r) :
     ∃ D : Finset (Finset (Fin n)),
