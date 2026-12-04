@@ -37,6 +37,8 @@ $3 \nmid C(n - 1)$. The entry studies the block numbers and the $n$ with $3 \mid
   [arXiv:math/0407326](https://arxiv.org/abs/math/0407326).
 - [Is15] R. Israel, "A000108(n) == 1 (mod 6)", Sequence Fans Mailing List, December 2015,
   [archived copy](https://web.archive.org/web/*/http://list.seqfan.eu/oldermail/seqfan/2015-December/015749.html).
+- [Va15] E. Vantieghem, "A000108(n) == 1 (mod 6)", Sequence Fans Mailing List, November 2015,
+  [archived copy](https://web.archive.org/web/*/http://list.seqfan.eu/oldermail/seqfan/2015-November/015629.html).
 -/
 
 @[expose] public section
@@ -113,7 +115,7 @@ it in [Is15]. The formal proof is by Wentao Li, with AI assistance.
 -/
 @[category research solved, AMS 5 11, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000110"]
-theorem conjecture5 :
+theorem conjecture_5 :
     ∀ n : ℕ, catalan n % 3 = 0 ↔
       (∃ k : ℕ, n / 3 ^ k % 3 = 2) ∧ ∃ k : ℕ, (n + 1) / 3 ^ k % 3 = 2 := by
   sorry
@@ -128,7 +130,7 @@ statement. The formal proof is by Wentao Li, with AI assistance.
 -/
 @[category research solved, AMS 5 11, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000110"]
-theorem conjecture1 :
+theorem conjecture_1 :
     ∀ n : ℕ, IsBlockNumber n → ∃ i ≥ 1, a i = n := by
   sorry
 
@@ -140,7 +142,7 @@ This follows from Conjecture 5. The formal proof is by Wentao Li, with AI assist
 -/
 @[category research solved, AMS 5 11, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000110"]
-theorem conjecture2 :
+theorem conjecture_2 :
     ∀ m : ℕ, IsBlockNumber m → IsBlockNumber (3 * m - 1) := by
   sorry
 
@@ -153,8 +155,21 @@ This follows from Conjecture 5. The formal proof is by Wentao Li, with AI assist
 -/
 @[category research solved, AMS 5 11, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000110"]
-theorem conjecture3 :
+theorem conjecture_3 :
     ∀ n : ℕ, catalan n % 3 = 0 → catalan (3 * n - 1) % 3 = 0 := by
+  sorry
+
+/--
+"Since C(n) is odd if and only if n = 2^m - 1, for some m, Emmanuel Vantieghem (see links)
+stated the stronger conjecture that C(2^n-1) == 0 (mod 3), for all n>8."
+- L. Edson Jeffery, Dec 01 2015.
+
+See [Va15]. The bound is sharp: $C(2^8 - 1) \equiv 2 \pmod 3$. By Conjecture 5, the statement
+says that $2^n - 1$ and $2^n$ both have a base-3 digit $2$ for $n > 8$. So it implies Erdős's
+conjecture that $2^n$ has a base-3 digit $2$ for $n > 8$, which is `Arxiv.«2107.12475».CollatzLike`.
+-/
+@[category research open, AMS 5 11]
+theorem vantieghem_conjecture : ∀ n > 8, catalan (2 ^ n - 1) % 3 = 0 := by
   sorry
 
 end OeisA265100
