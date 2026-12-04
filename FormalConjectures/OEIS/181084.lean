@@ -52,21 +52,52 @@ noncomputable def a (m : ℕ) : ℚ :=
 theorem a_0 : a 0 = 1 := by
   sorry
 
+@[category API, AMS 11]
+private lemma coeff_subst_exp_eq_sum {L : ℚ⟦X⟧} (h0 : constantCoeff L = 0) (n : ℕ) :
+    coeff n (subst L (exp ℚ)) =
+      ∑ d ∈ Finset.range (n + 1), (1 / (d.factorial : ℚ)) * coeff n (L ^ d) := by
+  rw [coeff_subst' (.of_constantCoeff_zero' h0),
+    finsum_eq_sum_of_support_subset (s := Finset.range (n + 1)) _ fun d hd ↦ ?_]
+  · simp [coeff_exp]
+  · by_contra h
+    refine hd ?_
+    dsimp only
+    rw [coeff_of_lt_order n ((Nat.cast_lt.2 (by simpa using h)).trans_le
+      (le_order_pow_of_constantCoeff_eq_zero d h0)), smul_zero]
+
 @[category test, AMS 11]
 theorem a_1 : a 1 = 1 := by
-  sorry
+  rw [a, hannaExp, coeff_subst_exp_eq_sum (by simp [hannaLog])]
+  simp [Finset.sum_range_succ, hannaLog]
 
 @[category test, AMS 11]
 theorem a_2 : a 2 = 2 := by
-  sorry
+  rw [a, hannaExp, coeff_subst_exp_eq_sum (by simp [hannaLog])]
+  simp [Finset.sum_range_succ, pow_succ, coeff_mul, Finset.Nat.antidiagonal_succ, hannaLog,
+    Finset.sum_Icc_succ_top]
+  norm_num
 
 @[category test, AMS 11]
 theorem a_3 : a 3 = 10 := by
-  sorry
+  rw [a, hannaExp, coeff_subst_exp_eq_sum (by simp [hannaLog])]
+  simp [Finset.sum_range_succ, pow_succ, coeff_mul, Finset.Nat.antidiagonal_succ, hannaLog,
+    Finset.sum_Icc_succ_top]
+  norm_num
 
 @[category test, AMS 11]
 theorem a_4 : a 4 = 92 := by
-  sorry
+  rw [a, hannaExp]
+  set L := hannaLog fun n k => if k ≤ n then (n.choose k : ℤ) ^ (n + k + 1) else 0
+  have h0 : constantCoeff L = 0 := by simp [L, hannaLog]
+  have hc0 : coeff 0 L = 0 := by simp [L, hannaLog]
+  have hc1 : coeff 1 L = 1 := by simp [L, hannaLog]
+  have hc2 : coeff 2 L = 3 / 2 := by simp [L, hannaLog, Finset.sum_Icc_succ_top]; norm_num
+  have hc3 : coeff 3 L = 25 / 3 := by simp [L, hannaLog, Finset.sum_Icc_succ_top]; norm_num
+  have hc4 : coeff 4 L = 327 / 4 := by simp [L, hannaLog, Finset.sum_Icc_succ_top]; norm_num
+  rw [coeff_subst_exp_eq_sum h0]
+  simp [Finset.sum_range_succ, pow_succ, coeff_mul, Finset.Nat.antidiagonal_succ,
+    hc0, hc1, hc2, hc3, hc4]
+  norm_num
 
 /--
 "Conjecture: this sequence consists entirely of integers."
