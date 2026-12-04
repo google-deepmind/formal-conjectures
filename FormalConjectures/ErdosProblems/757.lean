@@ -49,12 +49,14 @@ theorem erdos_757 {A : Set ℝ} :
   sorry
 
 /-- The supremum is strictly larger than `1 / 2`, which is proved in [GyLe95]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000017"]
 theorem erdos_757.variants.lowerBound {A : Set ℝ} : 1 / (2 : ℝ) < sSup {c | IsAdmissible c} := by
   sorry
 
 /-- In [GyLe95], the authors also prove that the supremum is smaller than `3 / 5`. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000017"]
 theorem erdos_757.variants.upperBound {A : Set ℝ} : sSup {c | IsAdmissible c} < 3 / (5 : ℝ) := by
   sorry
 
