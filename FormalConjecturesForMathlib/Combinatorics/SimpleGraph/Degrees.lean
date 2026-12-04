@@ -151,4 +151,14 @@ noncomputable def degreeL2Norm (G : SimpleGraph α) [DecidableRel G.Adj] : ℝ :
 def countDegreeK (G : SimpleGraph α) [DecidableRel G.Adj] (k : ℕ) : ℕ :=
   (Finset.univ.filter (fun v => G.degree v = k)).card
 
+/-- The largest edge neighbourhood of `G`: the maximum over edges `uv` of `|N(u) ∪ N(v)|`.
+The set `N(u) ∪ N(v)` contains `u` and `v`. The value is `0` for a graph with no edges. -/
+def maxEdgeNeighborhoodCard (G : SimpleGraph α) [DecidableRel G.Adj] : ℕ :=
+  (Finset.univ.filter fun p : α × α => G.Adj p.1 p.2).sup
+    fun p => (G.neighborFinset p.1 ∪ G.neighborFinset p.2).card
+
+example : (⊥ : SimpleGraph (Fin 3)).maxEdgeNeighborhoodCard = 0 := by decide +kernel
+
+example : (⊤ : SimpleGraph (Fin 4)).maxEdgeNeighborhoodCard = 4 := by decide +kernel
+
 end SimpleGraph
