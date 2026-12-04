@@ -25,7 +25,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: erangeles/lemryn-action@7bcaefd6dd521e2122d8e1b2587c3cc465be9a86 # v0.6.0
+      - uses: erangeles/lemryn-action@fccb073121b430c4a6128c304fb53b50abf55290 # v0.6.2
         with:
           # Formal Conjectures states problems with `sorry` (CONTRIBUTING.md): a new
           # research open/solved statement or `.answer` definition is expected, not a finding.
