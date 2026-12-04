@@ -171,7 +171,8 @@ theorem unitary_orbit_amplification.variants.order_two (k : ℕ) (hk : 0 < k)
 
 /-- Holden, Corollary 2. Finite repetition preserves the orbit distance of normal matrices
 when either matrix has at most two distinct eigenvalues. -/
-@[category research solved, AMS 15 47]
+@[category research solved, AMS 15 47, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000020&version=1"]
 theorem unitary_orbit_amplification.variants.two_spectral_values {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
     (A B : Mat (Fin n)) (hA : IsStarNormal A) (hB : IsStarNormal B)
     (h : (spectrum ℂ A).ncard ≤ 2 ∨ (spectrum ℂ B).ncard ≤ 2) :
