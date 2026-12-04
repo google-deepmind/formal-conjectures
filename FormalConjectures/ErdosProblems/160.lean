@@ -62,36 +62,40 @@ theorem erdos_160.known_upper :
 
 open Real
 
-noncomputable def erdos_160.better_upper.answer : ℕ → ℝ := fun n => (n : ℝ) ^ ((2 : ℝ) / 5)
+def erdos_160.better_upper.answer : ℕ → ℝ := sorry
 
 /--
 Estimate $h(n)$ by finding a better upper bound.
 
-Hunter [Hu25] observed that $h(N) \leq N^{\frac{\log 3}{\log 22} + o(1)}$, where
-$\frac{\log 3}{\log 22} \approx 0.355$. Colourings with $N^{o(1)}$ colours exclude every pattern
-with at most two colours except $ABBA$, and [DTZ25] excludes $ABBA$ with
-$O(N^{\frac{\log 3}{\log 22}})$ colours. So $h(N) \ll N^{\frac 2 5}$. Shi and Dong [ShDo26] improve
-the exponent to $\frac 1 4 + o(1)$; [ShDo26] is a 2026 preprint.
+The best recorded upper bound is `erdos_160.variants.upper_hu25`.
 -/
-@[category research solved, question value, AMS 5 51]
+@[category research open, question value, AMS 5 51]
 theorem erdos_160.better_upper :
     (fun n => (erdos_160.h n : ℝ)) =O[atTop] erdos_160.better_upper.answer ∧
     erdos_160.better_upper.answer =o[atTop] fun n => (n : ℝ) ^ ((2 : ℝ) / 3) := by
   sorry
 
-noncomputable def erdos_160.better_lower.answer : ℕ → ℝ :=
-  fun n => exp (log n ^ ((1 : ℝ) / 10))
+/--
+Hunter [Hu25] observed that $h(N) \leq N^{\frac{\log 3}{\log 22} + o(1)}$, where
+$\frac{\log 3}{\log 22} \approx 0.355$. Colourings with $N^{o(1)}$ colours exclude every pattern
+with at most two colours except $ABBA$, and [DTZ25] excludes $ABBA$ with
+$O(N^{\frac{\log 3}{\log 22}})$ colours. In particular $h(N) \ll N^{\frac 2 5}$. Shi and Dong
+[ShDo26] improve the exponent to $\frac 1 4 + o(1)$; [ShDo26] is a 2026 preprint.
+-/
+@[category research solved, AMS 5 51]
+theorem erdos_160.variants.upper_hu25 :
+    ∀ ε > 0, (fun n => (erdos_160.h n : ℝ)) =O[atTop]
+      fun n => (n : ℝ) ^ (log 3 / log 22 + ε) := by
+  sorry
+
+def erdos_160.better_lower.answer : ℕ → ℝ := sorry
 
 /--
 Estimate $h(n)$ by finding a better lower bound.
 
-The observation of Zachary Hunter in [that question](https://mathoverflow.net/q/410808) coupled
-with the bound of Bloom and Sisask [BlSi23] on sets without three-term arithmetic progressions
-implies that $h(N) \gg \exp(c(\log N)^{\frac 1 9})$ for some $c > 0$. So
-$h(N) \gg \exp((\log N)^{\frac 1 {10}})$, which grows faster than
-$\exp(c(\log N)^{\frac 1 {12}})$ for every $c > 0$.
+The best recorded lower bound is `erdos_160.variants.lower_blsi23`.
 -/
-@[category research solved, question value, AMS 5 51]
+@[category research open, question value, AMS 5 51]
 theorem erdos_160.better_lower:
     (erdos_160.better_lower.answer =O[atTop] fun n => (erdos_160.h n : ℝ)) ∧
     ∀ c > 0,
@@ -110,6 +114,19 @@ for some $c > 0$.
 theorem erdos_160.variants.known_lower :
     ∃ c > 0, (fun (n : ℕ) => exp (c * log (n : ℝ) ^ ((1 : ℝ) / 12)))
     =O[atTop] fun n => (erdos_160.h n : ℝ):= by
+  sorry
+
+/--
+The observation of Zachary Hunter in [that question](https://mathoverflow.net/q/410808) coupled
+with the bound of Bloom and Sisask [BlSi23] on sets without three-term arithmetic progressions
+implies that
+$$h(N) \gg \exp(c(\log N)^{\frac 1 9})$$
+for some $c > 0$. In particular $h(N) \gg \exp((\log N)^{\frac 1 {10}})$.
+-/
+@[category research solved, AMS 5 51]
+theorem erdos_160.variants.lower_blsi23 :
+    ∃ c > 0, (fun (n : ℕ) => exp (c * log (n : ℝ) ^ ((1 : ℝ) / 9)))
+    =O[atTop] fun n => (erdos_160.h n : ℝ) := by
   sorry
 
 end Erdos160
