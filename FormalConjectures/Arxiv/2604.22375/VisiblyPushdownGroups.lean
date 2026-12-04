@@ -77,7 +77,6 @@ theorem isVPL_preimage_of_isRegular (X S : Set G) (h : (preimage X S).IsRegular)
     (preimage X S).IsVPL :=
   h.isVPL
 
-set_option linter.style.formal_proof_palomar false in
 /--
 **Theorem 1 (Ciobanu-Turaev, 2026).** If the word problem $\pi^{-1}(1)$ of a group $G$ with a
 finite generating set $X$ is a visibly pushdown language, then $G$ is finite.
@@ -85,8 +84,7 @@ finite generating set $X$ is a visibly pushdown language, then $G$ is finite.
 The paper also assumes $G \neq 1$, which is not needed here. It concludes as well that the word
 problem is regular, which then follows from Anisimov's theorem.
 -/
-@[category research solved, AMS 20 68, formal_proof using lean4 at
-  "https://github.com/Rul1an/vpl-groups-lean/blob/05d4df6df23b3bcfe3fda70ccd58d3921c677b4b/VPLGroups/WordProblem.lean#L432-L435"]
+@[category research solved, AMS 20 68]
 theorem finite_of_isVPL_preimage_one (X : Set G) (hX : X.Finite)
     (hgen : Subgroup.closure X = ⊤) (h : (preimage X {1}).IsVPL) : Finite G := by
   sorry
