@@ -20,7 +20,10 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 1052
 
-*Reference:* [erdosproblems.com/1052](https://www.erdosproblems.com/1052)
+*References:*
+- [erdosproblems.com/1052](https://www.erdosproblems.com/1052)
+- [SuWa66] Subbarao, M. V. and Warren, L. J., *Unitary perfect numbers*.
+  Canad. Math. Bull. 9 (1966), 147–153.
 -/
 
 @[expose] public section
@@ -51,6 +54,17 @@ Formal proof linked here provided by AlphaProof.
 -/
 @[category research solved, AMS 11, formal_proof using formal_conjectures at "https://github.com/mzhorvath1/formal-conjectures/blob/b70a2ddf5e55f743aac9d4f4a907786b39bc9807/FormalConjectures/ErdosProblems/1052.lean#L46"]
 theorem even_of_isUnitaryPerfect (n : ℕ) (hn : IsUnitaryPerfect n) : Even n := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/--
+Subbarao and Warren [SuWa66] classified all unitary perfect numbers $n$ with $2$-adic valuation
+$v_2(n) \le 2$, proving that $6$, $60$, and $90$ are the only such unitary perfect numbers.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/Viking78Bot/erdos-formal-proofs/blob/abe3ac662a0de6c5c5d42a8e0c358e7e98f36f3d/ErdosFormalProofs/Erdos1052.lean#L420"]
+theorem erdos_1052.variants.subbarao_warren (n : ℕ) :
+    (IsUnitaryPerfect n ∧ n.factorization 2 ≤ 2) ↔ n ∈ ({6, 60, 90} : Set ℕ) := by
   sorry
 
 @[category test, AMS 11]
