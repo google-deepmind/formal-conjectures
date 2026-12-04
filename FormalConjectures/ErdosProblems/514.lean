@@ -31,7 +31,7 @@ public import FormalConjecturesUtil
   [DOI](https://doi.org/10.1007/BF02384375).
 - [Wu85] Wu, J.-M., *Length of paths for subharmonic functions*. J. London Math. Soc. (2)
   32 (1985), 497--505, Theorem B. [DOI](https://doi.org/10.1112/jlms/s2-32.3.497).
-- [He26] HongJin HE, [external Lean 4 proof of part (i), JSP-000412](https://github.com/hongjin-he/erdos-lean/blob/b932841ff3d80f369a5a9308b6b3e88a78dd37ee/ErdosLean/Erdos514/Main.lean).
+- [He26] HongJin HE, [external Lean 4 proof of part (i)](https://github.com/hongjin-he/erdos-lean/blob/b932841ff3d80f369a5a9308b6b3e88a78dd37ee/ErdosLean/Erdos514/Main.lean).
 - [Discussion of Problem 514](https://www.erdosproblems.com/forum/thread/514), including
   Chojecki and Sothanaphan on parts (i) and (ii), and Oriike on part (iii).
 -/
@@ -102,6 +102,7 @@ theorem not_exists_path_id :
     simp [pow_two]
   exact not_tendsto_nhds_of_tendsto_atTop h 0 h0
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $f(z)$ be an entire transcendental function. Does there exist a path $L$ so that, for every
 $n$,
@@ -109,23 +110,44 @@ $$\lvert f(z)/z^n\rvert \to \infty$$
 as $z\to \infty$ along $L$?
 
 Boas (unpublished) has proved the first part, that such a path must exist. This is recorded in
-[HaLi18, Problem 2.6]. The result also follows from [Wu85, Theorem B], applied to
-the subharmonic function $\log^+ |f|$; see also [LRW84].
+[HaLi18, Problem 2.6]. It is also a consequence of results on the growth of
+subharmonic functions along paths, applied to $\log^+ |f|$; see [LRW84] and [Wu85].
 
-[He26] gives an external Lean proof of the first question (JSP-000412), using an explicit
-non-polynomial condition in place of the algebraic transcendence predicate below. The external
-statement and proof are linked for provenance; their relationship to this statement has not yet
-been checked mechanically. JSP-000412 does not include parts (ii) or (iii).
+[He26] gives an external Lean proof of the first question, assuming only that $f$ is not
+a polynomial function. Transcendence in the sense used below implies this, and
+`erdos_514.parts.i_of_not_polynomial` shows that the statement of [He26] implies
+`erdos_514.parts.i`. Parts (ii) and (iii) are not covered there.
 
 A path is a continuous `γ : ℝ → ℂ` with $\lvert\gamma(t)\rvert\to\infty$, and "$z\to\infty$
 along $L$" means $t\to\infty$. Transcendence is `Transcendental ℂ[X] f`, as in Problem 513.
 -/
-@[category research solved, question, AMS 30]
+@[category research solved, question, AMS 30, formal_proof using lean4 at
+  "https://github.com/hongjin-he/erdos-lean/blob/b932841ff3d80f369a5a9308b6b3e88a78dd37ee/ErdosLean/Erdos514/Main.lean#L19"]
 theorem erdos_514.parts.i :
     ∀ f : ℂ → ℂ, Differentiable ℂ f → Transcendental ℂ[X] f →
       ∃ γ, IsPathToInfinity γ ∧
         ∀ n : ℕ, Tendsto (fun t ↦ ‖f (γ t) / γ t ^ n‖) atTop atTop := by
   sorry
+
+/-- A transcendental function is not a polynomial function. -/
+@[category test, AMS 30]
+theorem not_polynomial_of_transcendental {f : ℂ → ℂ} (hf : Transcendental ℂ[X] f) :
+    ¬ ∃ p : ℂ[X], ∀ z, f z = p.eval z := by
+  rintro ⟨p, hp⟩
+  obtain rfl : f = fun z ↦ p.eval z := funext hp
+  exact not_transcendental_polynomial p hf
+
+/-- The statement of the formal proof linked from `erdos_514.parts.i`, for entire functions that
+are not polynomial functions, implies `erdos_514.parts.i`. -/
+@[category test, AMS 30]
+theorem erdos_514.parts.i_of_not_polynomial
+    (h : ∀ f : ℂ → ℂ, Differentiable ℂ f → (¬ ∃ p : ℂ[X], ∀ z, f z = p.eval z) →
+      ∃ γ : ℝ → ℂ, Continuous γ ∧ Tendsto (fun t ↦ ‖γ t‖) atTop atTop ∧
+        ∀ n : ℕ, Tendsto (fun t ↦ ‖f (γ t) / γ t ^ n‖) atTop atTop) :
+    type_of% erdos_514.parts.i := by
+  intro f hf htr
+  obtain ⟨γ, hc, hγ, hn⟩ := h f hf (not_polynomial_of_transcendental htr)
+  exact ⟨γ, ⟨hc, hγ⟩, hn⟩
 
 /--
 Hayman [Ha60] proved that there exist entire functions of infinite order, growing arbitrarily
@@ -192,10 +214,9 @@ $M(r)^\epsilon$)?
 We formalise the power-growth example $M(r)^\epsilon$, with $\epsilon>0$ allowed to depend on $f$.
 Even with this choice of exponent, the answer is no: the functions of Hayman [Ha60] have
 no such path. This does not settle the question for arbitrary slower comparison functions.
-Oriike's earlier work in the discussion thread addresses a different quantifier order, in which
-a universal comparison function is fixed independently of $f$, and reports a Lean formalization
-of a negative answer to that version. Our deduction uses the Hayman existence statement above,
-which remains unproved in this file.
+In the discussion thread, Oriike considers a different quantifier order, in which one
+comparison function is fixed for all $f$. Our deduction uses the Hayman existence
+statement above, which remains unproved in this file.
 See `erdos_514.variants.hayman` and `not_exists_fast_path`. The length estimate has no precise
 claim to state and is not formalised.
 -/
