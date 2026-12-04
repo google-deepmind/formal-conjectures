@@ -132,4 +132,25 @@ theorem erdos_470.variants.abundancy_index :
     (∀ n : ℕ, n.Weird → ¬Odd n) → ∀ n, n.Weird → AbundancyIndex n < 4 := by
   sorry
 
+/--
+Primitive weird numbers of the form $2^k p q$. Let $k \ge 1$, $M = 2^{k+1} - 1$ and let
+$p \ne q$ be primes greater than $2^{k+1}$. Then $2^k p q$ is primitive weird if and only if
+$(p - M)(q - M) < M(M + 1)$ and $M(M + 1) - (p - M)(q - M)$ is not of the form
+$c_0 + c_1 p + c_2 q$ with $0 \le c_i \le M$.
+
+This is the building block behind the constructions of primitive weird numbers from primes
+close to powers of two (cf. `erdos_470.variants.prime_gap_imp_inf_prim_weird`).
+-/
+@[category textbook, AMS 11,
+  formal_proof using lean4 at "https://github.com/kevin132046-ui/erdos-470-lean/blob/c6f9bb1da76647e420037aecb5cf21279f2fcb8c/Erdos470TwoPowPQ.lean#L452"]
+theorem erdos_470.variants.two_pow_mul_prime_mul_prime_iff {k p q : ℕ} (hk : 1 ≤ k)
+    (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
+    (hpk : 2 ^ (k + 1) < p) (hqk : 2 ^ (k + 1) < q) :
+    PrimitiveWeird (2 ^ k * p * q) ↔
+      (p - (2 ^ (k + 1) - 1)) * (q - (2 ^ (k + 1) - 1)) < (2 ^ (k + 1) - 1) * 2 ^ (k + 1) ∧
+      ¬ ∃ c₀ c₁ c₂, c₀ ≤ 2 ^ (k + 1) - 1 ∧ c₁ ≤ 2 ^ (k + 1) - 1 ∧ c₂ ≤ 2 ^ (k + 1) - 1 ∧
+        (2 ^ (k + 1) - 1) * 2 ^ (k + 1) - (p - (2 ^ (k + 1) - 1)) * (q - (2 ^ (k + 1) - 1))
+          = c₀ + c₁ * p + c₂ * q := by
+  sorry
+
 end Erdos470
