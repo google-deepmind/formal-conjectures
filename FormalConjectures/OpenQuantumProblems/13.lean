@@ -78,10 +78,8 @@ $k$ is the maximum number of mutually unbiased orthonormal bases in dimension $d
 ## References
 
 *Primary source list entry:*
-- IQOQI Vienna Open Quantum Problems, problem 13:
-  https://oqp.iqoqi.oeaw.ac.at/mutually-unbiased-bases
-- Master list of open quantum problems:
-  https://oqp.iqoqi.oeaw.ac.at/open-quantum-problems
+- [IQOQI Vienna Open Quantum Problems, problem 13](https://oqp.iqoqi.oeaw.ac.at/mutually-unbiased-bases)
+- [Master list of open quantum problems](https://oqp.iqoqi.oeaw.ac.at/open-quantum-problems)
 
 ### Foundational papers
 - I. D. Ivanović,
@@ -95,6 +93,11 @@ $k$ is the maximum number of mutually unbiased orthonormal bases in dimension $d
 - A. Klappenecker and M. Rötteler,
   *Constructions of mutually unbiased bases*,
   in *Finite Fields and Applications*, LNCS 2948 (2004).
+- M. Cárdenes Wuttig and J. Tindall, *More mutually unbiased bases*,
+  [arXiv:2609.40311v1](https://arxiv.org/abs/2609.40311).
+- M. A. P. Sugui, *Formal Certification of Phased Fourier and Fourier-Hadamard
+  Mutually Unbiased Bases in Dimensions 12 to 648 in Lean 4*,
+  [PDF](https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/docs/mub-phase-certify/mub-phase-certify.pdf).
 
 ### Dimension six and the maximal-number problem
 - M. Grassl,
@@ -115,11 +118,11 @@ $k$ is the maximum number of mutually unbiased orthonormal bases in dimension $d
 - [OAI26a] OpenAI,
   *Exact Fourier certificates for complex Hadamard matrices of order six*.
   OpenAI Math Release preprint (2026).
-  https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Exact-Fourier-certificates-for-complex-Hadamard-matrices-of-order-six-September-24-2026/Exact-Fourier-certificates-for-complex-Hadamard-matrices-of-order-six-September-24-2026.pdf
+  [PDF](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Exact-Fourier-certificates-for-complex-Hadamard-matrices-of-order-six-September-24-2026/Exact-Fourier-certificates-for-complex-Hadamard-matrices-of-order-six-September-24-2026.pdf)
 - [OAI26b] OpenAI,
   *The maximum number of mutually unbiased bases in dimension six*.
   OpenAI Math Release preprint (2026).
-  https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-maximum-number-of-mutually-unbiased-bases-in-dimension-six-September-24-2026/The-maximum-number-of-mutually-unbiased-bases-in-dimension-six-September-24-2026.pdf
+  [PDF](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-maximum-number-of-mutually-unbiased-bases-in-dimension-six-September-24-2026/The-maximum-number-of-mutually-unbiased-bases-in-dimension-six-September-24-2026.pdf)
 
 ## Remark on the status of $d = 6$
 
@@ -544,6 +547,62 @@ of `EuclideanSpace ℂ (Fin 6)`, which corresponds to the columns of a unitary m
   "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Analysis/MutuallyUnbiased/Main.lean#L22"]
 theorem mutuallyUnbiasedBases_dim6_bounds.variants.upper_five :
     ∀ m : ℕ, HasMUBs 6 m → m ≤ 5 := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/-- There exist $5$ mutually unbiased bases in $\mathbb{C}^{12}$. -/
+@[category research solved, AMS 5 15 81 94,
+  formal_proof using lean4 at
+    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/MubPhase.lean#L203"]
+theorem mutuallyUnbiasedBases_dim12_lower : HasMUBs 12 5 := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/-- There exist $7$ mutually unbiased bases in $\mathbb{C}^{36}$. -/
+@[category research solved, AMS 5 15 81 94,
+  formal_proof using lean4 at
+    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/MubPhase.lean#L204"]
+theorem mutuallyUnbiasedBases_dim36_lower : HasMUBs 36 7 := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/-- There exist $6$ mutually unbiased bases in $\mathbb{C}^{48}$. -/
+@[category research solved, AMS 5 15 81 94,
+  formal_proof using lean4 at
+    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/MubPhase.lean#L205"]
+theorem mutuallyUnbiasedBases_dim48_lower : HasMUBs 48 6 := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/-- There exist $6$ mutually unbiased bases in $\mathbb{C}^{96}$. -/
+@[category research solved, AMS 5 15 81 94,
+  formal_proof using lean4 at
+    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/MubPhase.lean#L206"]
+theorem mutuallyUnbiasedBases_dim96_lower : HasMUBs 96 6 := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/-- There exist $7$ mutually unbiased bases in $\mathbb{C}^{108}$. -/
+@[category research solved, AMS 5 15 81 94,
+  formal_proof using lean4 at
+    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/MubPhase.lean#L207"]
+theorem mutuallyUnbiasedBases_dim108_lower : HasMUBs 108 7 := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/-- There exist $6$ mutually unbiased bases in $\mathbb{C}^{192}$. -/
+@[category research solved, AMS 5 15 81 94,
+  formal_proof using lean4 at
+    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/MubPhase.lean#L208"]
+theorem mutuallyUnbiasedBases_dim192_lower : HasMUBs 192 6 := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/-- There exist $10$ mutually unbiased bases in $\mathbb{C}^{648}$. -/
+@[category research solved, AMS 5 15 81 94,
+  formal_proof using lean4 at
+    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/MubPhase.lean#L209"]
+theorem mutuallyUnbiasedBases_dim648_lower : HasMUBs 648 10 := by
   sorry
 
 /- ## Open problems -/
