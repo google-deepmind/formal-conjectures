@@ -23,10 +23,11 @@ public import FormalConjecturesUtil
 *References:*
 - [DeLaVina] E. DeLaVina, [Written on the Wall II, Conjectures of
   Graffiti.pc](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/).
-- [Ch26] Y. Chen, *Lax-Homomorphic Duality for Extremal Combinatorics, Markov Asymmetry, and
-  Arithmetic Reducibility*,
+- [Ch26] Y. Chen, *Formalized Results on Written on the Wall II, Erdős Problems 561 and 719,
+  Tree Hitting-Time Asymmetry, and OEIS A217785 in Lean 4*,
   [yingchen066/lhd-extremal-graphs-lean](https://github.com/yingchen066/lhd-extremal-graphs-lean)
-  (2026).
+  (2026), registered as
+  [PALOMAR-2026-12-04-000016](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016).
 -/
 
 @[expose] public section
@@ -55,7 +56,8 @@ theorem conjecture40 (h_conn : G.Connected) (h_nontrivial : 1 < Fintype.card α)
 WOWII Conjecture 40 holds unconditionally for every nontrivial connected graph with path cover
 number at most $1$ (i.e., every traceable graph) [Ch26].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
 theorem conjecture40.variants.pathCoverNumber_le_one (h_conn : G.Connected)
     (h_nontrivial : 1 < Fintype.card α) (hp : pathCoverNumber G ≤ 1) :
     ⌈(((pathCoverNumber G : ℝ) + b G + 1) / 2)⌉ ≤ G.largestInducedForestSize := by
@@ -64,7 +66,8 @@ theorem conjecture40.variants.pathCoverNumber_le_one (h_conn : G.Connected)
 /--
 WOWII Conjecture 40 holds unconditionally for every nontrivial Hamiltonian graph [Ch26].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
 theorem conjecture40.variants.isHamiltonian (h_ham : G.IsHamiltonian)
     (h_nontrivial : 1 < Fintype.card α) :
     ⌈(((pathCoverNumber G : ℝ) + b G + 1) / 2)⌉ ≤ G.largestInducedForestSize := by
@@ -73,7 +76,8 @@ theorem conjecture40.variants.isHamiltonian (h_ham : G.IsHamiltonian)
 /--
 WOWII Conjecture 40 holds unconditionally for every nontrivial finite tree [Ch26].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
 theorem conjecture40.variants.isTree (hT : G.IsTree)
     (h_nontrivial : 1 < Fintype.card α) :
     ⌈(((pathCoverNumber G : ℝ) + b G + 1) / 2)⌉ ≤ G.largestInducedForestSize := by
@@ -83,7 +87,8 @@ theorem conjecture40.variants.isTree (hT : G.IsTree)
 WOWII Conjecture 40 holds unconditionally for every nontrivial connected graph with at most
 $|V(G)|$ edges, covering all finite trees and all connected unicyclic graphs [Ch26].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
 theorem conjecture40.variants.unicyclic [DecidableRel G.Adj] (h_conn : G.Connected)
     (h_nontrivial : 1 < Fintype.card α) (hm : G.edgeFinset.card ≤ Fintype.card α) :
     ⌈(((pathCoverNumber G : ℝ) + b G + 1) / 2)⌉ ≤ G.largestInducedForestSize := by
@@ -93,7 +98,8 @@ theorem conjecture40.variants.unicyclic [DecidableRel G.Adj] (h_conn : G.Connect
 WOWII Conjecture 40 holds unconditionally for every nontrivial connected bipartite graph on
 bipartition $V = A \sqcup B$ ($|A| \le |B|$) satisfying $p(G) \le |B| - |A| + 1$ [Ch26].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
 theorem conjecture40.variants.bipartite_of_pathCover_le_diff (h_conn : G.Connected)
     (h_nontrivial : 1 < Fintype.card α) (A B : Finset α)
     (hdisj : Disjoint A B) (hcov : A ∪ B = Finset.univ)
@@ -108,7 +114,8 @@ end GeneralGraph
 WOWII Conjecture 40 holds unconditionally for all complete bipartite graphs $K_{m, n}$
 ($m, n \ge 1$) [Ch26].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
 theorem conjecture40.variants.completeBipartite
     {W₁ W₂ : Type*} [Fintype W₁] [Fintype W₂] [DecidableEq W₁] [DecidableEq W₂]
     [Nonempty W₁] [Nonempty W₂] :
