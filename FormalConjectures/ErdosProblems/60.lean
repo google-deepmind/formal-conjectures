@@ -24,6 +24,8 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/60](https://www.erdosproblems.com/60)
 - [HeMaYa21] He, J. and Ma, J. and Yang, T., *Some extremal results on 4-cycles*. Journal of
   Combinatorial Theory B (2021).
+- [HeMaYa19] He, J. and Ma, J. and Yang, T., *Stability and supersaturation of 4-cycles*.
+  [arXiv:1912.00986v1](https://arxiv.org/abs/1912.00986v1) (2019).
 -/
 
 @[expose] public section
@@ -65,6 +67,10 @@ theorem erdos_60.variants.he_ma_yang :
 
 /--
 Erdős and Simonovits conjectured that at least 2 copies of $C_4$ are guaranteed.
+
+This is open. [HeMaYa19, Proposition 10.3] shows that it fails for $n = q^2 + q + 2$ with
+$q = 2^k$ large if $\mathrm{ex}(q^2 + q + 2; C_4) = \frac{1}{2}q(q+1)^2 + 2$ for these $q$
+[HeMaYa19, Conjecture 10.2]. That conjecture is open, and version 4 of the preprint omits both.
 -/
 @[category research open, AMS 5]
 theorem erdos_60.variants.two_copies :
