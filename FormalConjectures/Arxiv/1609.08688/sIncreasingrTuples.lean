@@ -151,9 +151,66 @@ theorem maximalLength_one : maximalLength 1 = 1 := by
   simp [Nat.lt_one_iff.1 hn]
   exact ⟨1, ⟨[fun _ => 1], by simp⟩, one_ne_zero⟩
 
+private def agrees2 (a b c x y z : ℕ) : Bool :=
+  (a == x && b == y) || (a == x && c == z) || (b == y && c == z)
+
+/-- An 8-coloring of `{1, 2, 3, 4}³` into 2-stars around the 8 parity-subcube centers. -/
+private def color4 (a b c : ℕ) : Fin 8 :=
+  if agrees2 a b c 1 1 1 then 0
+  else if agrees2 a b c 4 4 4 then 7
+  else if agrees2 a b c 1 2 2 then 1
+  else if agrees2 a b c 2 1 2 then 2
+  else if agrees2 a b c 2 2 1 then 3
+  else if agrees2 a b c 3 3 4 then 4
+  else if agrees2 a b c 3 4 3 then 5
+  else 6
+
+@[category API, AMS 5]
+private lemma not_lt₂_of_color4_eq {u v : Fin 3 → ℕ}
+    (hu : Set.range u ⊆ Set.Icc 1 4) (hv : Set.range v ⊆ Set.Icc 1 4)
+    (hc : color4 (u 0) (u 1) (u 2) = color4 (v 0) (v 1) (v 2)) : ¬ u <₂ v := by
+  have hdec : ∀ (a₁ b₁ c₁ a₂ b₂ c₂ : Fin 4),
+      color4 (a₁.1 + 1) (b₁.1 + 1) (c₁.1 + 1) = color4 (a₂.1 + 1) (b₂.1 + 1) (c₂.1 + 1) →
+      (a₁.1 < a₂.1 → b₁.1 < b₂.1 → False) ∧ (a₁.1 < a₂.1 → c₁.1 < c₂.1 → False) ∧
+        (b₁.1 < b₂.1 → c₁.1 < c₂.1 → False) := by decide
+  have hu' : ∀ i, 1 ≤ u i ∧ u i ≤ 4 := fun i => Set.mem_Icc.mp (hu ⟨i, rfl⟩)
+  have hv' : ∀ i, 1 ≤ v i ∧ v i ≤ 4 := fun i => Set.mem_Icc.mp (hv ⟨i, rfl⟩)
+  have h0 := hu' 0; have h1 := hu' 1; have h2 := hu' 2
+  have g0 := hv' 0; have g1 := hv' 1; have g2 := hv' 2
+  obtain ⟨hab, hac, hbc⟩ := hdec ⟨u 0 - 1, by omega⟩ ⟨u 1 - 1, by omega⟩ ⟨u 2 - 1, by omega⟩
+    ⟨v 0 - 1, by omega⟩ ⟨v 1 - 1, by omega⟩ ⟨v 2 - 1, by omega⟩ (by
+      simpa [Nat.sub_add_cancel h0.1, Nat.sub_add_cancel h1.1, Nat.sub_add_cancel h2.1,
+        Nat.sub_add_cancel g0.1, Nat.sub_add_cancel g1.1, Nat.sub_add_cancel g2.1] using hc)
+  dsimp only at hab hac hbc
+  rintro ⟨i, j, hij, hi, hj⟩
+  match i, j with
+  | 0, 0 | 1, 1 | 2, 2 => exact hij rfl
+  | 0, 1 | 1, 0 => exact hab (by omega) (by omega)
+  | 0, 2 | 2, 0 => exact hac (by omega) (by omega)
+  | 1, 2 | 2, 1 => exact hbc (by omega) (by omega)
+
 @[category test, AMS 5]
 theorem maximalLength_four : maximalLength 4 = 8 := by
-  sorry
+  have hub : ∀ m ∈ { List.length s |
+      (s) (_ : ∀ a ∈ s, Set.range a ⊆ Set.Icc 1 4) (_ : IsIncreasing₂ s) }, m ≤ 8 := by
+    rintro _ ⟨s, hs_range, hs_inc, rfl⟩
+    let f : (Fin 3 → ℕ) → Fin 8 := fun u => color4 (u 0) (u 1) (u 2)
+    have hnodup : (s.map f).Nodup :=
+      List.pairwise_map.mpr <| hs_inc.imp_of_mem fun {u v} hu hv hlt hc =>
+        not_lt₂_of_color4_eq (hs_range u hu) (hs_range v hv) hc hlt
+    simpa using hnodup.length_le_card
+  refine le_antisymm (csSup_le ⟨0, [], by simp, isIncreasing₂_nil, rfl⟩ hub) ?_
+  refine le_csSup ⟨8, hub⟩ ?_
+  refine ⟨[![1, 1, 1], ![1, 2, 2], ![2, 1, 3], ![2, 2, 4],
+      ![3, 3, 1], ![3, 4, 2], ![4, 3, 3], ![4, 4, 4]], ?_, ?_, rfl⟩
+  · intro a ha
+    rw [Set.range_subset_iff]
+    intro i
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at ha
+    rcases ha with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      fin_cases i <;> simp
+  · unfold IsIncreasing₂ lt₂
+    decide
 
 /-- In a set of more than $n^2$ triples with coordinates from $\{1, ..., n\}$ we must
 have two triples that are equal in their first two coordinates. -/
