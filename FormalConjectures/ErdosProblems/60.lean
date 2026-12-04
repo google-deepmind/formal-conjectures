@@ -66,7 +66,7 @@ theorem erdos_60.variants.he_ma_yang :
 /--
 Erdős and Simonovits conjectured that at least 2 copies of $C_4$ are guaranteed.
 -/
-@[category research solved, AMS 5]
+@[category research open, AMS 5]
 theorem erdos_60.variants.two_copies :
     ∀ᶠ n : ℕ in atTop,
       ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],
