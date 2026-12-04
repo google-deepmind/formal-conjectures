@@ -1000,11 +1000,6 @@ a.sibling-item__name:hover { color: var(--color-link); text-decoration: none; }
   object-position: center 20%;
 }
 
-.team-grid .team-portrait--logo {
-  border-radius: 0;
-  object-fit: contain;
-}
-
 /* ============================================================
    Empty / loading states
    ============================================================ */
