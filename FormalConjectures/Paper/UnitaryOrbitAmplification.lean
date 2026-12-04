@@ -212,7 +212,8 @@ theorem orbitDist_diagonal_le_amplified_matching (k : ℕ) [NeZero k] (a b : ι 
 unitary-orbit distance $36$ at every positive copy count. Every permutation of their eigenvalues
 has maximum error strictly greater than $36$ in this normalization.
 [Construction extending Krause's example](https://github.com/frido22/formal-conjectures/blob/7ea730ba676ad249ce5ccb09a32d2955e988f738/AmplificationProof/KrauseExtension.lean#L111-L169). -/
-@[category research solved, AMS 15 47]
+@[category research solved, AMS 15 47, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000022&version=1"]
 theorem exists_simple_disjoint_spectra_with_matching_gap (n : ℕ) :
     ∃ a b : Fin (3 + n) → ℂ, Function.Injective a ∧ Function.Injective b ∧
       (∀ i j, a i ≠ b j) ∧
