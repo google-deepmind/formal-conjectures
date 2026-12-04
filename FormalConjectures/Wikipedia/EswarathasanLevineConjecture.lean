@@ -73,7 +73,8 @@ theorem harmonicNumDivisibleSet_two_small :
   fin_cases hn <;> simp [harmonicNumDivisibleSet, harmonic] <;> norm_num
 
 /-- Every $H_n$ with $n \ge 1$ has odd reduced numerator, hence $J_2 = \emptyset$. -/
-@[category textbook, AMS 11]
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/ToolsEnabled-Inc/formal-conjectures/blob/9a3f51f99a23aa0ff8bfd6d96c944d47a65352cf/HaloProofs/eswarathasan_levine_two_empty.lean#L29"]
 theorem harmonicNumDivisibleSet_two_empty : harmonicNumDivisibleSet 2 = ∅ := by
   sorry
 
