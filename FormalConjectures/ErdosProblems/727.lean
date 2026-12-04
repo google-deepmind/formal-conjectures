@@ -47,22 +47,28 @@ theorem erdos_727.variants.k_2 :
     Set.Infinite {n : ℕ | (Nat.factorial (n + k)) ^ 2 ∣ Nat.factorial (2 * n)} := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Balakran proved this holds for $k = 1$.
 
 Let $k = 1$. Does $((n+k)!)^2∣(2n)!$ for infinitely many $n$?
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/acikgozibrahim032-hub/erdos727-lean4-proof/blob/ca3ae87b4e1f98201299d27188542b81cd0fb205/Erdos727.lean#L2035-L2043"]
 theorem erdos_727.variants.k_1 :
     letI k := 1
     Set.Infinite {n : ℕ | (n + k)! ^ 2 ∣ (2 * n)!} := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős, Graham, Ruzsa, and Straus observe that the method of Balakran can be further used to prove
 that there are infinitely many $n$ such that $(n+k)!(n+1)!∣(2n)!$
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/acikgozibrahim032-hub/erdos727-lean4-proof/blob/ca3ae87b4e1f98201299d27188542b81cd0fb205/Erdos727.lean#L2026-L2030"]
 theorem erdos_727.variants.k_1_2 (k : ℕ) (hk : 2 ≤ k) :
     Set.Infinite {n : ℕ |
       (Nat.factorial (n + k)) * (Nat.factorial (n + 1)) ∣ Nat.factorial (2 * n)} := by
