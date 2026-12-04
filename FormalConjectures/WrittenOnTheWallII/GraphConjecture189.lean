@@ -29,10 +29,11 @@ public import FormalConjecturesUtil
 *References:*
 - [DeLaVina] [E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
 - [Or61] Ø. Ore, *Arc coverings of graphs*, Ann. Mat. Pura Appl. (4) 55 (1961), 315–321.
-- [Ch26] Y. Chen, *Lax-Homomorphic Duality for Extremal Graph Conjectures: Machine-Checked SOS
-  Certificates, Traceability Regimes, and Star-Forest Size Ramsey Bounds*,
+- [Ch26] Y. Chen, *Formalized Results on Written on the Wall II, Erdős Problems 561 and 719,
+  Tree Hitting-Time Asymmetry, and OEIS A217785 in Lean 4*,
   [yingchen066/lhd-extremal-graphs-lean](https://github.com/yingchen066/lhd-extremal-graphs-lean)
-  (2026).
+  (2026), registered as
+  [PALOMAR-2026-12-04-000016](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016).
 -/
 
 @[expose] public section
@@ -66,7 +67,8 @@ $\deg(u) + \deg(v) \ge |V| - 1$ for all distinct non-adjacent vertices $u \ne v$
 Hamiltonian path; WOWII Conjecture 189 reduces directly to this condition when
 $\operatorname{ediam}(G) \le 2$ (`conjecture189.variants.ediam_le_two`) [Ch26].
 -/
-@[category textbook, AMS 5]
+@[category textbook, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
 theorem conjecture189.variants.ore_traceable {β : Type*} [Fintype β] [DecidableEq β] [Nonempty β]
     (G : SimpleGraph β) [DecidableRel G.Adj]
     (hore : ∀ u v : β, u ≠ v → ¬ G.Adj u v → Fintype.card β - 1 ≤ G.degree u + G.degree v) :
@@ -77,7 +79,8 @@ theorem conjecture189.variants.ore_traceable {β : Type*} [Fintype β] [Decidabl
 WOWII Conjecture 189 holds unconditionally for all nontrivial finite connected graphs of extended
 diameter at most $2$ [Ch26].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
 theorem conjecture189.variants.ediam_le_two (G : SimpleGraph α) [DecidableRel G.Adj]
     (h : G.Connected) (hdiam : G.ediam ≤ 2)
     (hσ : (Finset.univ.image (distEven G)).max' (by simp) ≤ 1 + secondSmallestDegree G) :
@@ -88,7 +91,8 @@ theorem conjecture189.variants.ediam_le_two (G : SimpleGraph α) [DecidableRel G
 WOWII Conjecture 189 holds unconditionally for all nontrivial finite connected bipartite graphs
 [Ch26].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
 theorem conjecture189.variants.isBipartite (G : SimpleGraph α) [DecidableRel G.Adj]
     (h : G.Connected) (hbip : G.IsBipartite)
     (hσ : (Finset.univ.image (distEven G)).max' (by simp) ≤ 1 + secondSmallestDegree G) :
@@ -98,7 +102,8 @@ theorem conjecture189.variants.isBipartite (G : SimpleGraph α) [DecidableRel G.
 /--
 WOWII Conjecture 189 holds unconditionally for all nontrivial finite trees [Ch26].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
 theorem conjecture189.variants.isTree (G : SimpleGraph α) [DecidableRel G.Adj]
     (hT : G.IsTree)
     (hσ : (Finset.univ.image (distEven G)).max' (by simp) ≤ 1 + secondSmallestDegree G) :
@@ -111,7 +116,8 @@ there exists a $(3t - 1)$-regular connected graph on $7t$ vertices (the clique b
 satisfying $\max_v \operatorname{dist}_{\mathrm{even}}(v) = 2t + 1 \le 1 + \sigma(G)$ while
 exceeding $2\sigma(G)$ by unbounded vertex excess $|V| - 2\sigma(G) = t + 2 \to \infty$ [Ch26].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
 theorem conjecture189.variants.dirac_ore_obstruction (t : ℕ) (ht : 1 ≤ t) :
     ∃ (G : SimpleGraph (Fin 7 × Fin t)) (_ : DecidableRel G.Adj),
       (∀ u v : Fin 7 × Fin t, G.Adj u v ↔
