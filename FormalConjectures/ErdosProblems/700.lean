@@ -129,7 +129,8 @@ products $n = pqr$ of three primes with $f(n) = pq > n^{1/2}$; erdosproblems.com
 accepted. Tresmontant [Tr26] gives an elementary proof: $f(pqr) > (pqr)^{1/2}$ for all primes
 $p < q < r$ with $q - p < r - q$ and $2(r - p)^2 < p$, and there are infinitely many such
 triples. -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000028"]
 theorem erdos_700.parts.ii :
     {n : ℕ | ¬ n.Prime ∧ 1 < n ∧ (f n) ^ 2 > n}.Infinite := by
   sorry
