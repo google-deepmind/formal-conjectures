@@ -177,7 +177,8 @@ theorem unitary_orbit_amplification.variants.selfAdjoint {n k : ℕ} (hn : 0 < n
 /-- Finite repetition preserves the orbit distance when the spectra lie on concentric circles.
 This follows from the spectral matching inequality of Bhatia and Holbrook,
 [Theorem 3.2](https://doi.org/10.1090/S0002-9939-1985-0787876-5). -/
-@[category research solved, AMS 15 47]
+@[category research solved, AMS 15 47, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000020&version=1"]
 theorem unitary_orbit_amplification.variants.concentric_circles {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
     (A B : Mat (Fin n)) (hA : IsStarNormal A) (hB : IsStarNormal B)
     (c : ℂ) (r s : ℝ) (ha : spectrum ℂ A ⊆ Metric.sphere c r)
@@ -188,7 +189,8 @@ theorem unitary_orbit_amplification.variants.concentric_circles {n k : ℕ} (hn 
 /-- Finite repetition preserves the orbit distance when the spectra lie on perpendicular lines.
 Translating their intersection to zero and rotating gives the Hermitian and skew-Hermitian
 case of Sunder, [Theorem 2](https://doi.org/10.1090/S0002-9939-1982-0643734-5). -/
-@[category research solved, AMS 15 47]
+@[category research solved, AMS 15 47, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000020&version=1"]
 theorem unitary_orbit_amplification.variants.perpendicular_lines {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
     (A B : Mat (Fin n)) (hA : IsStarNormal A) (hB : IsStarNormal B)
     (c u : ℂ) (ha : spectrum ℂ A ⊆ Set.range (fun t : ℝ ↦ c + u * t))
