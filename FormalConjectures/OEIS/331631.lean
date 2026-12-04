@@ -789,8 +789,7 @@ end Proof
 The sequence is conjectured to be a permutation of the positive integers
 (see the Crossrefs section).
 -/
-@[category research solved, AMS 11]
-@[formal_proof using formal_conjectures at "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/331631.lean"]
+@[category research solved, AMS 11, formal_proof using formal_conjectures at "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/331631.lean"]
 theorem conjecture :
     ∃ a : ℕ → ℕ, FollowsRule a ∧ Function.Injective a ∧
       ∀ k > 0, ∃ n, a n = k :=
