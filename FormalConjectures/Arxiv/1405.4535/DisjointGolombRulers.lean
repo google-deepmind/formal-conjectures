@@ -22,8 +22,10 @@ public import FormalConjecturesUtil
 
 A family of disjoint Golomb rulers consists of pairwise disjoint sets of marks, each with
 unique positive differences. Let $H(I,J)$ be the least positive interval size that contains
-$I$ disjoint rulers with $J$ marks each. The disjoint-ruler conjecture says that every set of
-$H(I,J)$ positive integers contains such a family.
+$I$ disjoint rulers with $J$ marks each. The disjoint-ruler conjecture asked whether every set of
+$H(I,J)$ positive integers contains such a family. It is false for $I = 2$, $J = 9$, where
+$H(2,9) = 46$ yet the $46$-element set $\{1,\ldots,47\} \setminus \{2\}$ contains no two disjoint
+$9$-mark Golomb rulers.
 
 *References:*
 * B. Xiu, C. Fan and M. Liang,
@@ -103,13 +105,20 @@ theorem shared_distance_allowed :
     IsDGRFamily 2 2 {1, 2, 4, 5} {{1, 2}, {4, 5}} := by
   decide
 
+set_option linter.style.formal_proof_palomar false in
 /--
-For positive $I$ and $J$, every set of $H(I,J)$ positive integers contains $I$ disjoint
-$J$-mark Golomb rulers. Here the minimum defining $H(I,J)$ is stated explicitly.
+Conjecture 1 of [arXiv:1405.4535](https://arxiv.org/abs/1405.4535) and
+[arXiv:2409.14409](https://arxiv.org/abs/2409.14409) asserted that for positive $I$ and $J$, every
+set of $H(I,J)$ positive integers contains $I$ disjoint $J$-mark Golomb rulers (with the minimum
+defining $H(I,J)$ stated explicitly). This is false for $I = 2$ and $J = 9$: $H(2,9) = 46$,
+witnessed in $\{1,\ldots,46\}$ by $\{1,4,10,18,20,33,40,44,45\}$ and
+$\{2,3,7,14,27,29,37,43,46\}$, whereas the $46$-element set $\{1,\ldots,47\} \setminus \{2\}$
+contains no two disjoint $9$-mark Golomb rulers.
 -/
-@[category research open, AMS 5 11 94]
+@[category research solved, AMS 5 11 94, formal_proof using lean4 at
+  "https://github.com/shubhamphal/disjoint-golomb-rulers/blob/c7df4fb2d6af9b8b22d63577065eb4e2b9681d49/DisjointGolombRulers.lean#L1523"]
 theorem disjoint_golomb_rulers :
-    ∀ I J : ℕ, 0 < I → 0 < J →
+    ¬ ∀ I J : ℕ, 0 < I → 0 < J →
       ∃ N : ℕ, IsLeastDGRScope I J N ∧
         ∀ A : Finset ℕ, (∀ a ∈ A, 0 < a) → A.card = N → HasDGRIn I J A := by
   sorry
