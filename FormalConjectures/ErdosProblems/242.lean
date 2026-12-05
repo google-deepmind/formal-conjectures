@@ -43,6 +43,28 @@ theorem erdos_242 (n : ℕ) (hn : 2 < n) :
   sorry
 
 /--
+The even case of the Erdős–Straus conjecture: if $n > 2$ is even, write $n = 2k$;
+then $x = k$, $y = k + 1$, $z = k(k + 1)$ satisfy $1 \leq x < y < z$ and
+$\frac 4 n = \frac 1 x + \frac 1 y + \frac 1 z$, since
+$\frac 1 k + \frac 1 {k+1} + \frac 1 {k(k+1)} = \frac{2k+2}{k(k+1)} = \frac 2 k$.
+The full conjecture remains open; this is a solved variant.
+-/
+@[category research solved, AMS 11]
+theorem erdos_242.variants.even (n : ℕ) (hn : 2 < n) (he : Even n) :
+    ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
+      (4 / n : ℚ) = 1 / x + 1 / y + 1 / z := by
+  obtain ⟨k, rfl⟩ := he
+  have hk : 2 ≤ k := by omega
+  refine ⟨k, k + 1, k * (k + 1), by omega, by omega, ?_, ?_⟩
+  · nlinarith
+  · have hk0 : (k : ℚ) ≠ 0 := by positivity
+    have hk1 : (k : ℚ) + 1 ≠ 0 := by positivity
+    have hk2 : (k : ℚ) * ((k : ℚ) + 1) ≠ 0 := mul_ne_zero hk0 hk1
+    simp only [Nat.cast_add, Nat.cast_mul]
+    field_simp
+    ring
+
+/--
 Schinzel conjectured (see [Si56]) the generalisation that, for any fixed $a$, if $n$ is sufficiently
 large in terms of $a$ then there exist distinct integers $1\leq x < y < z$ such that
 $\frac{a}{n} = \frac{1}{x}+\frac{1}{y}+\frac{1}{z}.$
