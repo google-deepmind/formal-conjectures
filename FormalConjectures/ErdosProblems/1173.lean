@@ -50,11 +50,15 @@ def IsFreeSet (f : (ω_ (ω + 1)).ToType → Set (ω_ (ω + 1)).ToType)
 $f : \omega_{\omega+1} \to [\omega_{\omega+1}]^{\leq \aleph_\omega}$
 be a set mapping such that $|f(\alpha) \cap f(\beta)| < \aleph_\omega$ for all
 $\alpha \neq \beta$. Does there exist a free set of cardinality $\aleph_{\omega+1}$?
+
+The answer is no: assuming $2^{\aleph_\omega} = \aleph_{\omega+1}$ (in particular under GCH),
+there is such a set mapping with no free set of cardinality $\aleph_{\omega+1}$.
 -/
-@[category research open, question, AMS 3]
+@[category research solved, question, AMS 3, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000026&version=1"]
 theorem erdos_1173 :
     GCH →
-    ∀ f : (ω_ (ω + 1)).ToType → Set (ω_ (ω + 1)).ToType,
+    ¬ ∀ f : (ω_ (ω + 1)).ToType → Set (ω_ (ω + 1)).ToType,
       IsSetMapping f →
       ∃ Y : Set (ω_ (ω + 1)).ToType, IsFreeSet f Y ∧ #Y = ℵ_ (ω + 1) := by
   sorry
