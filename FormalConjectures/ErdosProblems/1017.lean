@@ -31,6 +31,8 @@ public import FormalConjecturesUtil
   Combinatorica (2017), 1113–1124.
 - [Lo68] Lovász, L., *On covering of graphs*.
   Theory of Graphs (Proc. Colloq., Tihany, 1966) (1968), 231–236.
+- [Pl26] Plasma AI, *An asymptotic formula for clique partitions above the Turán threshold*.
+  [Paper and Lean proof](https://github.com/plasma-ai/erdos-1017), 2026.
 -/
 
 @[expose] public section
@@ -200,7 +202,7 @@ noncomputable def erdos_1017.answer (d : ℝ) : ℝ :=
 /-- Let $f(n,k)$ be such that every graph on $n$ vertices and $k$ edges can be partitioned
 into at most $f(n,k)$ edge-disjoint complete graphs. Estimate $f(n,k)$ for $k>n^2/4$.
 
-Pettry [Pe26] gives an explicit function $B$ such that $f(n,k) = n^2 B(k/n^2) + o(n^2)$
+Plasma AI [Pl26] gives an explicit function $B$ such that $f(n,k) = n^2 B(k/n^2) + o(n^2)$
 uniformly over all feasible edge counts $k$. -/
 @[category research solved, question value, AMS 5, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-11-000003"]
