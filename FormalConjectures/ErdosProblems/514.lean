@@ -102,7 +102,6 @@ theorem not_exists_path_id :
     simp [pow_two]
   exact not_tendsto_nhds_of_tendsto_atTop h 0 h0
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Let $f(z)$ be an entire transcendental function. Does there exist a path $L$ so that, for every
 $n$,
@@ -116,13 +115,13 @@ subharmonic functions along paths, applied to $\log^+ |f|$; see [LRW84] and [Wu8
 [He26] gives an external Lean proof of the first question, assuming only that $f$ is not
 a polynomial function. Transcendence in the sense used below implies this, and
 `erdos_514.parts.i_of_not_polynomial` shows that the statement of [He26] implies
-`erdos_514.parts.i`. Parts (ii) and (iii) are not covered there.
+`erdos_514.parts.i`. Parts (ii) and (iii) are not covered there. The formal proof attribute
+is deferred until a Palomar entry covers the external proof and this bridge.
 
 A path is a continuous `γ : ℝ → ℂ` with $\lvert\gamma(t)\rvert\to\infty$, and "$z\to\infty$
 along $L$" means $t\to\infty$. Transcendence is `Transcendental ℂ[X] f`, as in Problem 513.
 -/
-@[category research solved, question, AMS 30, formal_proof using lean4 at
-  "https://github.com/hongjin-he/erdos-lean/blob/b932841ff3d80f369a5a9308b6b3e88a78dd37ee/ErdosLean/Erdos514/Main.lean#L19"]
+@[category research solved, question, AMS 30]
 theorem erdos_514.parts.i :
     ∀ f : ℂ → ℂ, Differentiable ℂ f → Transcendental ℂ[X] f →
       ∃ γ, IsPathToInfinity γ ∧
@@ -137,7 +136,7 @@ theorem not_polynomial_of_transcendental {f : ℂ → ℂ} (hf : Transcendental 
   obtain rfl : f = fun z ↦ p.eval z := funext hp
   exact not_transcendental_polynomial p hf
 
-/-- The statement of the formal proof linked from `erdos_514.parts.i`, for entire functions that
+/-- The statement of the external proof cited for `erdos_514.parts.i`, for entire functions that
 are not polynomial functions, implies `erdos_514.parts.i`. -/
 @[category test, AMS 30]
 theorem erdos_514.parts.i_of_not_polynomial
