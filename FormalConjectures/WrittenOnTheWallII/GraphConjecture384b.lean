@@ -21,7 +21,7 @@ public import FormalConjecturesUtil
 # Written on the Wall II - Conjecture 384b
 
 *Reference:*
-[E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html#conj384b)
+[E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
 -/
 
 @[expose] public section
@@ -33,7 +33,7 @@ open SimpleGraph
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
 /--
-WOWII [Conjecture 384b](http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html#conj384b):
+WOWII [Conjecture 384b](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html):
 
 For a simple connected graph $G$ on $n > 2$ vertices,
 $$\gamma_2(G) \le \left\lfloor n - \frac{|T|}{2} \right\rfloor,$$

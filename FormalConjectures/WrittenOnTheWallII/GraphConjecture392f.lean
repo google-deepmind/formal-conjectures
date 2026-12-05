@@ -21,7 +21,7 @@ public import FormalConjecturesUtil
 # Written on the Wall II - Conjecture 392f
 
 *Reference:*
-[E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html#conj392f)
+[E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
 -/
 
 @[expose] public section
@@ -34,7 +34,7 @@ variable {α : Type*} [Fintype α] [DecidableEq α]
 
 open scoped Classical in
 /--
-WOWII [Conjecture 392f](http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html#conj392f):
+WOWII [Conjecture 392f](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html):
 
 For a simple connected graph $G$ on $n > 2$ vertices,
 $$\gamma_2(G) \le \mu(G) + \mu(G[N(A_2)]) + |\{v : |N(v) \cap N(A)| = 1\}|,$$

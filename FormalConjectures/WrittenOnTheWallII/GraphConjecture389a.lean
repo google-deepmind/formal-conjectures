@@ -21,7 +21,7 @@ public import FormalConjecturesUtil
 # Written on the Wall II - Conjecture 389a
 
 *Reference:*
-[E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html#conj389a)
+[E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
 -/
 
 @[expose] public section
@@ -32,31 +32,54 @@ open SimpleGraph
 
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
-/-- The first quartile of the degree sequence $d_1 \le \dots \le d_n$, read as
-$d_{\lceil n/4 \rceil}$. -/
-noncomputable def firstQuartileDegree (G : SimpleGraph α) [DecidableRel G.Adj] : ℕ :=
-  (degreeSequence G).getD ((Fintype.card α + 3) / 4 - 1) 0
+/-- The $k$-th entry $d_k$ of the nondecreasing degree sequence $d_1 \le \dots \le d_n$,
+for $1 \le k \le n$. -/
+noncomputable def sortedDegree (G : SimpleGraph α) [DecidableRel G.Adj] (k : ℕ) : ℕ :=
+  (degreeSequence G).getD (k - 1) 0
 
 /--
-WOWII [Conjecture 389a](http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html#conj389a):
+WOWII [Conjecture 389a](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html):
 
 For a simple connected graph $G$ on $n > 2$ vertices,
 $$\gamma_2(G) \le |M| \, (q + |A_2|) - 1,$$
 where $\gamma_2(G)$ is the 2-domination number (the minimum size of a set $D$ such that every
-vertex outside $D$ has at least two neighbours in $D$), $M$ is the set of
-vertices whose degree is the smallest mode of the degree sequence, $q$ is the first quartile
-of the degree sequence, and $A_2$ is the set of vertices of degree at most two.
+vertex outside $D$ has at least two neighbours in $D$), $M$ is the set of vertices whose degree
+is the smallest mode of the degree sequence, $q$ is the first quartile of the degree sequence,
+and $A_2$ is the set of vertices of degree at most two.
 
-$|M|$ is the largest multiplicity of a degree, `degreeSequenceMultiplicity G`. WOWII defines the
-first quartile as the $d_{n/4}$ degree; for $n$ not divisible by $4$ the index is rounded up.
+$|M|$ is the largest multiplicity of a degree, `degreeSequenceMultiplicity G`. WOWII definition 96
+defines the first quartile as the entry $d_{n/4}$ and gives no rounding rule. This statement
+assumes that $4$ divides $n$; the variants round the index down or up.
 -/
-
 @[category research open, AMS 5]
 theorem conjecture389a (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
-    (hn : 2 < Fintype.card α) :
+    (hn : 2 < Fintype.card α) (h4 : 4 ∣ Fintype.card α) :
     let A2 := Finset.univ.filter fun v => G.degree v ≤ 2
     (G.kDominationNumber 2 : ℤ) ≤
-      degreeSequenceMultiplicity G * (firstQuartileDegree G + A2.card) - 1 := by
+      degreeSequenceMultiplicity G * (sortedDegree G (Fintype.card α / 4) + A2.card) - 1 := by
+  sorry
+
+/--
+WOWII Conjecture 389a for every $n > 2$, with the first quartile $q = d_k$ for
+$k = \max(1, \lfloor n/4 \rfloor)$.
+-/
+@[category research open, AMS 5]
+theorem conjecture389a.variants.floor (G : SimpleGraph α) [DecidableRel G.Adj]
+    (h : G.Connected) (hn : 2 < Fintype.card α) :
+    let A2 := Finset.univ.filter fun v => G.degree v ≤ 2
+    (G.kDominationNumber 2 : ℤ) ≤ degreeSequenceMultiplicity G *
+      (sortedDegree G (max 1 (Fintype.card α / 4)) + A2.card) - 1 := by
+  sorry
+
+/--
+WOWII Conjecture 389a for every $n > 2$, with the first quartile $q = d_{\lceil n/4 \rceil}$.
+-/
+@[category research open, AMS 5]
+theorem conjecture389a.variants.ceil (G : SimpleGraph α) [DecidableRel G.Adj]
+    (h : G.Connected) (hn : 2 < Fintype.card α) :
+    let A2 := Finset.univ.filter fun v => G.degree v ≤ 2
+    (G.kDominationNumber 2 : ℤ) ≤ degreeSequenceMultiplicity G *
+      (sortedDegree G ((Fintype.card α + 3) / 4) + A2.card) - 1 := by
   sorry
 
 end WrittenOnTheWallII.GraphConjecture389a

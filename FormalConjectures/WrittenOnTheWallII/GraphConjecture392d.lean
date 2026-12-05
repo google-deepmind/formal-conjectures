@@ -21,7 +21,7 @@ public import FormalConjecturesUtil
 # Written on the Wall II - Conjecture 392d
 
 *Reference:*
-[E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html#conj392d)
+[E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
 -/
 
 @[expose] public section
@@ -34,7 +34,7 @@ variable {α : Type*} [Fintype α] [DecidableEq α]
 
 open scoped Classical in
 /--
-WOWII [Conjecture 392d](http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html#conj392d):
+WOWII [Conjecture 392d](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html):
 
 For a simple connected graph $G$ on $n > 2$ vertices,
 $$\gamma_2(G) \le \mu(G) + \mu(G[V - N(N(P))]) + |A_d|,$$

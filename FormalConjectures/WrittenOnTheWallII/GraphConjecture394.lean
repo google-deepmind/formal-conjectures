@@ -21,7 +21,7 @@ public import FormalConjecturesUtil
 # Written on the Wall II - Conjecture 394
 
 *Reference:*
-[E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html#conj394)
+[E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
 -/
 
 @[expose] public section
@@ -33,17 +33,16 @@ open SimpleGraph
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
 /--
-WOWII [Conjecture 394](http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html#conj394):
+WOWII [Conjecture 394](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html):
 
 For a simple connected graph $G$ on $n > 2$ vertices,
 $$\gamma_2(G) \le \mu(G) + |E(G[A_2])| + |M|,$$
 where $\gamma_2(G)$ is the 2-domination number (the minimum size of a set $D$ such that every
-vertex outside $D$ has at least two neighbours in $D$),
-$\mu(H)$ is the matching number of $H$, $A_2$ is the set of vertices of degree two, and $M$ is the set of vertices of
-minimum local independence. The local independence $l(v)$ is the independence number of the
-subgraph induced by the neighbourhood of $v$.
+vertex outside $D$ has at least two neighbours in $D$), $\mu(H)$ is the matching number of $H$,
+$A_2$ is the set of vertices of degree two, and $M$ is the set of vertices of minimum local
+independence. The local independence $l(v)$ is the independence number of the subgraph induced
+by the neighbourhood of $v$.
 -/
-
 @[category research open, AMS 5]
 theorem conjecture394 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
     (hn : 2 < Fintype.card α) :
