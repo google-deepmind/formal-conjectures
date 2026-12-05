@@ -1,0 +1,34 @@
+# .github/workflows/lemryn.yml
+#
+# Step 1 of 2. Analyzes each pull request that touches .lean files and writes the report to the
+# job summary. Runs with a read-only token, including for pull requests from forks.
+name: Lemryn
+
+on:
+  pull_request:
+    paths: ["**.lean"]
+
+permissions:
+  contents: read # read .lean files as git objects; nothing is written
+
+concurrency:
+  group: lemryn-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    name: Analyze pull request
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: erangeles/lemryn-action@fccb073121b430c4a6128c304fb53b50abf55290 # v0.6.2
+        with:
+          # Formal Conjectures states problems with `sorry` (CONTRIBUTING.md): a new
+          # research open/solved statement or `.answer` definition is expected, not a finding.
+          # `sorry` added to an existing declaration is still reported.
+          placeholder-attributes: category research open, category research solved
+          placeholder-names: .answer

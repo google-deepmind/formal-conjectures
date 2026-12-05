@@ -1,0 +1,46 @@
+# .github/workflows/lemryn-comments.yml
+#
+# Every 10 minutes, posts or updates the one Lemryn comment on open pull requests with new commits.
+# Runs from the default branch on a timer: no pull request event, and no pull request code, ever
+# runs with the write token. Pull request .lean files are fetched as git objects and read as text.
+#
+# Best effort: each run considers at most 25 open pull requests updated in the last 60 minutes
+# (newest first), then skips those already reported at their current head and those without .lean
+# changes. A pull request can age out of that window without a comment, for example when many are
+# updated at once. Manual runs (workflow_dispatch) use the same limits; the read-only "Lemryn"
+# workflow still writes every report to its job summary.
+
+name: Lemryn comments
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: lemryn-comments
+  cancel-in-progress: false
+
+jobs:
+  comment:
+    name: Comment on open pull requests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read # read .lean files of the base branch and of pull request heads, as git objects
+      pull-requests: write # post or update the one Lemryn comment per pull request
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: erangeles/lemryn-action@fccb073121b430c4a6128c304fb53b50abf55290 # v0.6.2
+        with:
+          mode: open-pull-requests
+          # Formal Conjectures states problems with `sorry` (CONTRIBUTING.md): a new
+          # research open/solved statement or `.answer` definition is expected, not a finding.
+          # `sorry` added to an existing declaration is still reported.
+          placeholder-attributes: category research open, category research solved
+          placeholder-names: .answer
