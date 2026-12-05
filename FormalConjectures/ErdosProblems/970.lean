@@ -29,7 +29,7 @@ public import FormalConjecturesUtil
   (2026).
   https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf
 - [Ban26] Rahil Banthia, *A logarithmic gain for unrestricted prime coverings* (2026).
-  https://github.com/anotb/erdos-687-log-gain/releases/tag/v0.2.0
+  https://github.com/anotb/erdos-687-log-gain/releases/tag/v0.2.1
 -/
 
 @[expose] public section
