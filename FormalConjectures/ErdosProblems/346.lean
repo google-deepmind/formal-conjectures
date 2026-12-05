@@ -82,11 +82,6 @@ theorem erdos_346.variants.f_isLacunary : IsLacunary f := by
     push_cast [Nat.cast_sub hpos1]
     linarith
 
-/-- The sequence `f` is strongly complete, and this is proved in [Gr64d]. -/
-@[category research solved, AMS 11]
-theorem erdos_346.variants.f_isAddStronglyCompleteNatSeq : IsAddStronglyCompleteNatSeq f := by
-  sorry
-
 /-- The recurrence `f (m + 2) = f (m + 1) + f m - (-1) ^ m` for `m ≥ 1`, written without
 subtraction. -/
 @[category API, AMS 11]
@@ -144,6 +139,12 @@ theorem erdos_346.variants.f_strictMono : StrictMono fun k => f (4 + k) := by
       omega
   rw [show 4 + (k + 1) = 3 + k + 2 by omega, show 4 + k = 3 + k + 1 by omega]
   split_ifs at h <;> omega
+
+/-- The sequence `f` is strongly complete, and this is proved in [Gr64d]. -/
+@[category research solved, AMS 11]
+theorem erdos_346.variants.f_isAddStronglyCompleteNatSeq : IsAddStronglyCompleteNatSeq f :=
+  .of_add_two (n₀ := 4) (fun m hm => erdos_346.variants.f_add_two m (by omega))
+    erdos_346.variants.f_strictMono
 
 /-- The sequence `f` is not complete whenever infinitely many terms are removed from it, and this
 is proved in [Gr64d]. -/

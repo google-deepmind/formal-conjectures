@@ -16,6 +16,8 @@ limitations under the License.
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Algebra.Group.Nat.Even
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Set.Finite.Lattice
 public import Mathlib.Order.Filter.AtTopBot.Basic
@@ -277,3 +279,323 @@ theorem not_isAddComplete_range_diff_of_sum_range_le {A : ℕ → ℕ} {n₀ : �
     omega
   have := hsum m (by omega)
   omega
+
+/-! ### Sequences with `A (m + 2) = A (m + 1) + A m - (-1) ^ m`
+
+If `A : ℕ → ℕ` is strictly increasing from index `n₀` on and satisfies
+`A (m + 2) = A (m + 1) + A m - (-1) ^ m` for `m ≥ n₀`, then `A` is strongly complete. This is the
+argument of Graham [Gr64d] for the sequence `n ↦ fib n - (-1) ^ n`: the subset sums have bounded
+gaps [Gr64d, Lemma 1], and the identity `A r + A (r + 1) = A (r + 2) + (-1) ^ r` together with the
+symmetry of the subset sums lowers the bound on the gaps by one [Gr64d, Lemma 2]. -/
+
+namespace IsAddStronglyCompleteNatSeq
+
+section AddTwo
+
+
+variable {A : ℕ → ℕ} {n₀ k r : ℕ}
+
+/-- The sums of `A i` over the sets of indices contained in `[k, r)`. -/
+def icoSums (A : ℕ → ℕ) (k r : ℕ) : Set ℕ :=
+  {s | ∃ E : Finset ℕ, E ⊆ Finset.Ico k r ∧ s = ∑ i ∈ E, A i}
+
+/-- A sum over indices in `[k, r)` plus a sum over indices in `[r, r')` is a sum over indices in
+`[k, r')`. -/
+theorem add_mem_icoSums {r' s t : ℕ} (hs : s ∈ icoSums A k r) (ht : t ∈ icoSums A r r')
+    (hkr : k ≤ r) (hrr : r ≤ r') : s + t ∈ icoSums A k r' := by
+  obtain ⟨E, hE, rfl⟩ := hs
+  obtain ⟨E', hE', rfl⟩ := ht
+  have hd : Disjoint E E' := Finset.disjoint_left.2 fun i hi hi' => by
+    have h1 := Finset.mem_Ico.1 (hE hi)
+    have h2 := Finset.mem_Ico.1 (hE' hi')
+    omega
+  refine ⟨E ∪ E', fun i hi => ?_, (Finset.sum_union hd).symm⟩
+  rcases Finset.mem_union.1 hi with h | h
+  · have h1 := Finset.mem_Ico.1 (hE h)
+    exact Finset.mem_Ico.2 ⟨h1.1, by omega⟩
+  · have h1 := Finset.mem_Ico.1 (hE' h)
+    exact Finset.mem_Ico.2 ⟨by omega, h1.2⟩
+
+/-- `icoSums A k r` grows with the interval `[k, r)`. -/
+theorem icoSums_mono {k' r' s : ℕ} (hk : k ≤ k') (hr : r' ≤ r) (hs : s ∈ icoSums A k' r') :
+    s ∈ icoSums A k r := by
+  obtain ⟨E, hE, rfl⟩ := hs
+  exact ⟨E, hE.trans (Finset.Ico_subset_Ico hk hr), rfl⟩
+
+/-- A single term `A i` with `k ≤ i < r` belongs to `icoSums A k r`. -/
+theorem self_mem_icoSums {i : ℕ} (hi : k ≤ i) (hi' : i < r) : A i ∈ icoSums A k r :=
+  ⟨{i}, Finset.singleton_subset_iff.2 (Finset.mem_Ico.2 ⟨hi, hi'⟩), by simp⟩
+
+/-- `icoSums A k r` is symmetric about half of the sum of all terms `A i` with `k ≤ i < r`. -/
+theorem exists_add_eq_sum_of_mem_icoSums {s : ℕ} (hs : s ∈ icoSums A k r) :
+    ∃ s' ∈ icoSums A k r, s + s' = ∑ i ∈ Finset.Ico k r, A i := by
+  obtain ⟨E, hE, rfl⟩ := hs
+  exact ⟨_, ⟨Finset.Ico k r \ E, Finset.sdiff_subset, rfl⟩, by
+    rw [add_comm]; exact Finset.sum_sdiff hE⟩
+
+/-- Parity bookkeeping for the indicator of the even numbers. -/
+theorem ite_even_add (r : ℕ) :
+    ((if Even (r + 1) then 1 else 0 : ℕ) + (if Even r then 1 else 0) = 1) ∧
+      ((if Even r then 1 else 0 : ℕ) + (if Even r then 0 else 1) = 1) := by
+  by_cases he : Even r <;> simp [Nat.even_add_one, he]
+
+/-- A sequence that is strictly increasing from index `n₀` on grows at least linearly. -/
+theorem sub_le_of_strictMono (hA : StrictMono fun i => A (n₀ + i)) (hr : n₀ ≤ r) :
+    r - n₀ ≤ A r := by
+  have h := hA.id_le (r - n₀)
+  rwa [show n₀ + (r - n₀) = r by omega] at h
+
+/-- The analogue of [Gr64d, Eq. (1)] for the terms with index in `[k, r)`. -/
+theorem sum_Ico_add (hrec : ∀ m, n₀ ≤ m → A (m + 2) + (if Even m then 1 else 0) =
+    A (m + 1) + A m + (if Even m then 0 else 1)) (hk : n₀ ≤ k) (hkr : k ≤ r) :
+    ∑ i ∈ Finset.Ico k r, A i + A (k + 1) + (if Even r then 1 else 0) =
+      A (r + 1) + (if Even k then 1 else 0) := by
+  induction r, hkr using Nat.le_induction with
+  | base => simp
+  | succ r hkr ih =>
+    have h := hrec r (hk.trans hkr)
+    have hpar := ite_even_add r
+    have hn : A (r + 1 + 1) = A (r + 2) := rfl
+    rw [Finset.sum_Ico_succ_top hkr]
+    omega
+
+/-- For even `y` the numbers `A y + m`, and for odd `y` the numbers `A y - m`, are sums of terms
+with index in `[y - 2 * m, y]`. This is the identity
+`A (y - 1) + A (y - 3) + ⋯ + A (y - 2 * m + 1) + A (y - 2 * m) = A y + (-1) ^ y * m`. -/
+theorem exists_mem_icoSums_add (hrec : ∀ m, n₀ ≤ m → A (m + 2) + (if Even m then 1 else 0) =
+    A (m + 1) + A m + (if Even m then 0 else 1)) {j : ℕ} (hj : n₀ ≤ j) (m y : ℕ)
+    (hy : j + 2 * m ≤ y) :
+    ∃ s ∈ icoSums A j (y + 1), s + (if Even y then 0 else m) = A y + (if Even y then m else 0) := by
+  induction m generalizing y with
+  | zero => exact ⟨A y, self_mem_icoSums (by omega) (Nat.lt_succ_self y), by simp⟩
+  | succ m ih =>
+    obtain ⟨y, rfl⟩ : ∃ y', y = y' + 2 := ⟨y - 2, by omega⟩
+    obtain ⟨s, hs, hsum⟩ := ih y (by omega)
+    have h := hrec y (by omega)
+    have hmem : s + A (y + 1) ∈ icoSums A j (y + 2 + 1) :=
+      add_mem_icoSums hs (self_mem_icoSums le_rfl (by omega)) (by omega) (by omega)
+    refine ⟨s + A (y + 1), hmem, ?_⟩
+    by_cases he : Even y
+    · have he2 : Even (y + 2) := he.add (by decide)
+      simp only [if_pos he, if_pos he2] at h hsum ⊢
+      omega
+    · have he2 : ¬ Even (y + 2) := fun h2 => he ((Nat.even_add.1 h2).2 (by decide))
+      simp only [if_neg he, if_neg he2] at h hsum ⊢
+      omega
+
+/-- All integers within a fixed distance `R` of `A y` are sums of terms with index in `[k, y]`,
+for all sufficiently large even `y`. This is result (a) in the proof of [Gr64d, Lemma 2]. -/
+theorem exists_forall_even_mem_icoSums (hrec : ∀ m, n₀ ≤ m → A (m + 2) + (if Even m then 1 else 0) =
+    A (m + 1) + A m + (if Even m then 0 else 1)) (hA : StrictMono fun i => A (n₀ + i))
+    (hk : n₀ ≤ k) (R : ℕ) :
+    ∃ t, ∀ y, t ≤ y → Even y → ∀ x, A y ≤ x + R → x ≤ A y + R → x ∈ icoSums A k (y + 1) := by
+  refine ⟨k + 2 * R + 1 + 2 * A (k + R + 1 + 1) + 2, fun y hy hye x hx1 hx2 => ?_⟩
+  rcases Nat.le_total (A y) x with hx | hx
+  · -- Above `A y`: use the identity directly.
+    obtain ⟨s, hs, hsum⟩ := exists_mem_icoSums_add hrec hk (x - A y) y (by omega)
+    simp only [if_pos hye] at hsum
+    rwa [show x = s by omega]
+  · -- Below `A y`: reflect the sums just below `A (y - 1)` with index in `[k + R + 1, y)`.
+    set k' := k + R + 1 with hk'
+    have hc := sub_le_of_strictMono hA (show n₀ ≤ k' + 1 by omega)
+    obtain ⟨z, rfl⟩ : ∃ z, y = z + 1 := ⟨y - 1, by omega⟩
+    have hzo : ¬ Even z := by
+      intro hz
+      exact (Nat.even_add_one.1 hye) hz
+    have hS := sum_Ico_add hrec (show n₀ ≤ k' by omega) (show k' ≤ z + 1 by omega)
+    have hz := hrec z (by omega)
+    have hn : A (z + 1 + 1) = A (z + 2) := rfl
+    have he1 : (if Even k' then 1 else 0 : ℕ) ≤ 1 := by split_ifs <;> omega
+    simp only [if_pos hye] at hS
+    simp only [if_neg hzo] at hz
+    obtain ⟨s, hs, hsum⟩ := exists_mem_icoSums_add hrec (show n₀ ≤ k' by omega)
+      (x + A (k' + 1) - (if Even k' then 1 else 0) - A (z + 1)) z (by omega)
+    simp only [if_neg hzo] at hsum
+    obtain ⟨s', hs', hss⟩ := exists_add_eq_sum_of_mem_icoSums hs
+    rw [show x = s' by omega]
+    exact icoSums_mono (by omega) (by omega) hs'
+
+/-- All integers within a fixed distance `R` of `A z` are sums of terms with index in `[k, z]`,
+for all sufficiently large `z`. This is result (a) in the proof of [Gr64d, Lemma 2]. -/
+theorem exists_forall_mem_icoSums (hrec : ∀ m, n₀ ≤ m → A (m + 2) + (if Even m then 1 else 0) =
+    A (m + 1) + A m + (if Even m then 0 else 1)) (hA : StrictMono fun i => A (n₀ + i))
+    (hk : n₀ ≤ k) (R : ℕ) :
+    ∃ t, ∀ z, t ≤ z → ∀ x, A z ≤ x + R → x ≤ A z + R → x ∈ icoSums A k (z + 1) := by
+  obtain ⟨t, ht⟩ := exists_forall_even_mem_icoSums hrec hA hk (R + A (k + 1) + 2)
+  refine ⟨t + k + 2 * R + A (k + 1) + 3, fun z hz x hx1 hx2 => ?_⟩
+  by_cases hze : Even z
+  · exact ht z (by omega) hze x (by omega) (by omega)
+  rcases Nat.le_total x (A z) with hx | hx
+  · -- Below `A z`: use the identity directly.
+    obtain ⟨s, hs, hsum⟩ := exists_mem_icoSums_add hrec hk (A z - x) z (by omega)
+    simp only [if_neg hze] at hsum
+    rwa [show x = s by omega]
+  · -- Above `A z`: reflect the sums near `A (z - 1)`.
+    obtain ⟨y, rfl⟩ : ∃ y, z = y + 1 := ⟨z - 1, by omega⟩
+    have hye : Even y := by
+      by_contra hy
+      exact hze (Nat.even_add_one.2 hy)
+    have hS := sum_Ico_add hrec hk (show k ≤ y + 1 by omega)
+    have hy := hrec y (by omega)
+    have hn : A (y + 1 + 1) = A (y + 2) := rfl
+    have hlin := sub_le_of_strictMono hA (show n₀ ≤ y by omega)
+    have he1 : (if Even k then 1 else 0 : ℕ) ≤ 1 := by split_ifs <;> omega
+    simp only [if_neg hze] at hS
+    simp only [if_pos hye] at hy
+    have hs := ht y (by omega) hye
+      (A y + (if Even k then 1 else 0) - (A (k + 1) + 1 + (x - A (y + 1)))) (by omega) (by omega)
+    obtain ⟨s', hs', hss⟩ := exists_add_eq_sum_of_mem_icoSums hs
+    rw [show x = s' by omega]
+    exact icoSums_mono le_rfl (Nat.le_succ _) hs'
+
+/-- The sums of terms with index in `[k, r)` have gaps of length at most `A (k + 1)` up to the sum
+of all these terms. This is [Gr64d, Lemma 1]. -/
+theorem exists_mem_icoSums_le_add (hrec : ∀ m, n₀ ≤ m → A (m + 2) + (if Even m then 1 else 0) =
+    A (m + 1) + A m + (if Even m then 0 else 1)) (hA : StrictMono fun i => A (n₀ + i))
+    (hk : n₀ ≤ k) (hkr : k ≤ r) {x : ℕ} (hx : x ≤ ∑ i ∈ Finset.Ico k r, A i) :
+    ∃ p ∈ icoSums A k r, x ≤ p ∧ p ≤ x + A (k + 1) := by
+  induction r, hkr using Nat.le_induction generalizing x with
+  | base =>
+    have hx0 : x = 0 := by simpa using hx
+    exact ⟨0, ⟨∅, by simp, by simp⟩, by omega, by omega⟩
+  | succ r hkr ih =>
+    rw [Finset.sum_Ico_succ_top hkr] at hx
+    by_cases h1 : x ≤ ∑ i ∈ Finset.Ico k r, A i
+    · obtain ⟨p, hp, hp1, hp2⟩ := ih h1
+      exact ⟨p, icoSums_mono le_rfl (Nat.le_succ r) hp, hp1, hp2⟩
+    by_cases h2 : A r ≤ x
+    · obtain ⟨p, hp, hp1, hp2⟩ := ih (x := x - A r) (by omega)
+      exact ⟨p + A r, add_mem_icoSums hp (self_mem_icoSums le_rfl (Nat.lt_succ_self r)) hkr
+        (Nat.le_succ r), by omega, by omega⟩
+    · have hS := sum_Ico_add hrec hk hkr
+      have hlt : A r < A (r + 1) := by
+        obtain ⟨i, rfl⟩ := Nat.exists_eq_add_of_le (hk.trans hkr)
+        exact hA (Nat.lt_succ_self i)
+      have he1 : (if Even r then 1 else 0 : ℕ) ≤ 1 := by split_ifs <;> omega
+      exact ⟨A r, self_mem_icoSums hkr (Nat.lt_succ_self r), by omega, by omega⟩
+
+/-- If the sums of terms with index in `[k, r)` have gaps of length at most `w + 1` away from the
+two ends, for all large `r`, then they have gaps of length at most `w` away from the two ends, for
+all large `r`. This is [Gr64d, Lemma 2]. -/
+theorem exists_forall_mem_icoSums_le_add (hrec : ∀ m, n₀ ≤ m →
+    A (m + 2) + (if Even m then 1 else 0) = A (m + 1) + A m + (if Even m then 0 else 1))
+    (hA : StrictMono fun i => A (n₀ + i)) (hk : n₀ ≤ k) (w : ℕ)
+    (h : ∃ A₀ r₀, ∀ r, r₀ ≤ r → ∀ x, A₀ ≤ x → x + A₀ ≤ ∑ i ∈ Finset.Ico k r, A i →
+      ∃ p ∈ icoSums A k r, x ≤ p ∧ p ≤ x + (w + 1)) :
+    ∃ A₀ r₀, ∀ r, r₀ ≤ r → ∀ x, A₀ ≤ x → x + A₀ ≤ ∑ i ∈ Finset.Ico k r, A i →
+      ∃ p ∈ icoSums A k r, x ≤ p ∧ p ≤ x + w := by
+  obtain ⟨A₀, r₀, h⟩ := h
+  set R := A₀ + A (k + 1) + 2 with hR
+  obtain ⟨t, ht⟩ := exists_forall_mem_icoSums hrec hA hk R
+  set z₀ := t + r₀ + k + 2 with hz₀
+  -- Step 1: gaps of length at most `w` in `[A z - R, A (z + 1) - R]`.
+  have hB : ∀ z, z₀ ≤ z → ∀ x, A z ≤ x + R → x + R ≤ A (z + 1) →
+      ∃ p ∈ icoSums A k (z + 1), x ≤ p ∧ p ≤ x + w := by
+    intro z hz x hx1 hx2
+    by_cases hx : x ≤ A z + R
+    · exact ⟨x, ht z (by omega) x hx1 hx, le_rfl, by omega⟩
+    obtain ⟨r, rfl⟩ : ∃ r, z = r + 2 := ⟨z - 2, by omega⟩
+    have hr := hrec r (by omega)
+    have hr1 := hrec (r + 1) (by omega)
+    have hn : A (r + 1 + 1) = A (r + 2) := rfl
+    have hn' : A (r + 1 + 2) = A (r + 2 + 1) := rfl
+    have hS := sum_Ico_add hrec hk (show k ≤ r by omega)
+    have hp0 := ite_even_add r
+    have hp1 := ite_even_add (r + 1)
+    have he1 : (if Even k then 1 else 0 : ℕ) ≤ 1 := by split_ifs <;> omega
+    have hu1 : A (r + 2) ∈ icoSums A r (r + 2 + 1) := self_mem_icoSums (by omega) (by omega)
+    have hu2 : A r + A (r + 1) ∈ icoSums A r (r + 2 + 1) :=
+      add_mem_icoSums (self_mem_icoSums le_rfl (Nat.lt_succ_self r))
+        (self_mem_icoSums le_rfl (by omega)) (Nat.le_succ r) (by omega)
+    by_cases he : Even r
+    · have he' : (if Even r then 1 else 0 : ℕ) = 1 := if_pos he
+      obtain ⟨p, hp, hp1, hp2⟩ := h r (by omega) (x - A (r + 2) - 1) (by omega) (by omega)
+      by_cases hpx : p = x - A (r + 2) - 1
+      · exact ⟨p + (A r + A (r + 1)), add_mem_icoSums hp hu2 (by omega) (by omega),
+          by omega, by omega⟩
+      · exact ⟨p + A (r + 2), add_mem_icoSums hp hu1 (by omega) (by omega), by omega, by omega⟩
+    · have he' : (if Even r then 1 else 0 : ℕ) = 0 := if_neg he
+      obtain ⟨p, hp, hp1, hp2⟩ := h r (by omega) (x - A (r + 2)) (by omega) (by omega)
+      by_cases hpx : p ≤ x - A (r + 2) + w
+      · exact ⟨p + A (r + 2), add_mem_icoSums hp hu1 (by omega) (by omega), by omega, by omega⟩
+      · exact ⟨p + (A r + A (r + 1)), add_mem_icoSums hp hu2 (by omega) (by omega),
+          by omega, by omega⟩
+  -- Step 2: gaps of length at most `w` in `[A z₀, A r - R]`.
+  have hC : ∀ r, z₀ + 1 ≤ r → ∀ x, A z₀ ≤ x + R → x + R ≤ A r →
+      ∃ p ∈ icoSums A k r, x ≤ p ∧ p ≤ x + w := by
+    intro r hr
+    induction r, hr using Nat.le_induction with
+    | base => exact hB z₀ le_rfl
+    | succ r hr ih =>
+      intro x hx1 hx2
+      by_cases hx : x + R ≤ A r
+      · obtain ⟨p, hp, hp1, hp2⟩ := ih x hx1 hx
+        exact ⟨p, icoSums_mono le_rfl (Nat.le_succ r) hp, hp1, hp2⟩
+      · exact hB r (by omega) x (by omega) hx2
+  -- Step 3: the other half follows by symmetry.
+  refine ⟨A z₀ + w, z₀ + n₀ + 2 * R + 8, fun r hr x hx1 hx2 => ?_⟩
+  by_cases hc : x + R ≤ A r
+  · exact hC r (by omega) x (by omega) hc
+  obtain ⟨r', rfl⟩ : ∃ r', r = r' + 2 := ⟨r - 2, by omega⟩
+  have hS := sum_Ico_add hrec hk (show k ≤ r' + 2 by omega)
+  have hr := hrec r' (by omega)
+  have hr1 := hrec (r' + 1) (by omega)
+  have hn : A (r' + 1 + 1) = A (r' + 2) := rfl
+  have hn' : A (r' + 1 + 2) = A (r' + 2 + 1) := rfl
+  have hlin := sub_le_of_strictMono hA (show n₀ ≤ r' by omega)
+  have hp0 := ite_even_add r'
+  have hp1 := ite_even_add (r' + 1)
+  have hp2 := ite_even_add (r' + 2)
+  have he1 : (if Even k then 1 else 0 : ℕ) ≤ 1 := by split_ifs <;> omega
+  obtain ⟨p, hp, hp1', hp2'⟩ := hC (r' + 2) (by omega)
+    (∑ i ∈ Finset.Ico k (r' + 2), A i - (x + w)) (by omega) (by omega)
+  obtain ⟨p', hp', hpp⟩ := exists_add_eq_sum_of_mem_icoSums hp
+  exact ⟨p', hp', by omega, by omega⟩
+
+/-- A sequence `A : ℕ → ℕ` that is strictly increasing from index `n₀` on and satisfies
+`A (m + 2) = A (m + 1) + A m - (-1) ^ m` for `m ≥ n₀` is strongly complete. This is the theorem
+of Graham [Gr64d] for the sequence `n ↦ fib n - (-1) ^ n`. -/
+theorem of_add_two (hrec : ∀ m, n₀ ≤ m →
+    A (m + 2) + (if Even m then 1 else 0) = A (m + 1) + A m + (if Even m then 0 else 1))
+    (hA : StrictMono fun i => A (n₀ + i)) : IsAddStronglyCompleteNatSeq A := by
+  intro n
+  set k := n + n₀ with hk
+  refine IsAddComplete.mono (A := Set.range fun m => A (k + m)) ?_ ?_
+  · rintro _ ⟨m, rfl⟩
+    exact ⟨n₀ + m, by simp only [hk]; congr 1; omega⟩
+  -- Remove the gaps one unit at a time, starting from the bound `A (k + 1)`.
+  have hgap : ∀ w, (∃ A₀ r₀, ∀ r, r₀ ≤ r → ∀ x, A₀ ≤ x → x + A₀ ≤ ∑ i ∈ Finset.Ico k r, A i →
+      ∃ p ∈ icoSums A k r, x ≤ p ∧ p ≤ x + w) →
+      ∃ A₀ r₀, ∀ r, r₀ ≤ r → ∀ x, A₀ ≤ x → x + A₀ ≤ ∑ i ∈ Finset.Ico k r, A i →
+        ∃ p ∈ icoSums A k r, x ≤ p ∧ p ≤ x + 0 := by
+    intro w
+    induction w with
+    | zero => exact id
+    | succ w ih => exact fun h => ih (exists_forall_mem_icoSums_le_add hrec hA (by omega) w h)
+  obtain ⟨A₀, r₀, h⟩ := hgap (A (k + 1)) ⟨0, k, fun r hr x _ hx =>
+    exists_mem_icoSums_le_add hrec hA (by omega) hr (by omega)⟩
+  rw [IsAddComplete, Filter.eventually_atTop]
+  refine ⟨A₀, fun x hx => ?_⟩
+  -- The sum of all terms with index in `[k, r)` is large for large `r`.
+  set r := r₀ + k + x + A₀ + 1 with hr
+  have hlin := sub_le_of_strictMono hA (show n₀ ≤ r - 1 by omega)
+  have hle : A (r - 1) ≤ ∑ i ∈ Finset.Ico k r, A i :=
+    Finset.single_le_sum (f := A) (fun _ _ => Nat.zero_le _) (Finset.mem_Ico.2 ⟨by omega, by omega⟩)
+  obtain ⟨p, ⟨E, hE, rfl⟩, hp1, hp2⟩ := h r (by omega) x hx (by omega)
+  have hinj : Set.InjOn A E := by
+    intro i hi j hj hij
+    have hi' := (Finset.mem_Ico.1 (hE hi)).1
+    have hj' := (Finset.mem_Ico.1 (hE hj)).1
+    obtain ⟨a, rfl⟩ := Nat.exists_eq_add_of_le (show n₀ ≤ i by omega)
+    obtain ⟨b, rfl⟩ := Nat.exists_eq_add_of_le (show n₀ ≤ j by omega)
+    rw [hA.injective hij]
+  refine ⟨E.image A, fun b hb => ?_, ?_⟩
+  · obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hb)
+    have hi' := (Finset.mem_Ico.1 (hE hi)).1
+    exact ⟨i - k, by simp only; congr 1; omega⟩
+  · rw [Finset.sum_image hinj]
+    omega
+
+end AddTwo
+
+end IsAddStronglyCompleteNatSeq
