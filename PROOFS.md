@@ -32,6 +32,10 @@ proved, inspect its axioms:
 `sorryAx` means that the theorem is not proved. Native evaluation can add axioms such as
 `Lean.ofReduceBool` or `Lean.trustCompiler`; report them when they are relevant.
 
+For a `research solved` problem, use a [Palomar](https://palomar-registry.org/) entry.
+If no entry exists, create one first, then link to it. Do not disable the Palomar entry
+linter with `set_option linter.style.formal_proof_palomar false`.
+
 For a `formal_proof` link:
 
 1. Open the exact file and declaration that the link cites.
