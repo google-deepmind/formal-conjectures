@@ -1,0 +1,113 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+module
+
+public import FormalConjecturesUtil
+
+/-!
+# Erdős Problem 1123
+
+*References:*
+- [erdosproblems.com/1123](https://www.erdosproblems.com/1123)
+- [ARS85] Abraham, Uri and Rubin, Matatyahu and Shelah, Saharon, *On the consistency of some
+  partition theorems for continuous colorings, and the structure of $\aleph_1$-dense real order
+  types*. Ann. Pure Appl. Logic (1985), 123--206.
+- [Er81b] Erdős, P., *My Scottish Book 'Problems'*. The Scottish Book (1981), 27-35 (page numbers
+  are given for the 2nd edition of The Scottish Book).
+- [Fa00] Farah, Ilijas, *Analytic quotients: theory of liftings for quotients over analytic ideals
+  on the integers*. Mem. Amer. Math. Soc. (2000), xvi+177.
+- [JuKr84] Just, Winfried and Krawczyk, Adam, *On certain Boolean algebras $\mathcal{P}(\omega)/I$*.
+  Trans. Amer. Math. Soc. (1984), 411--429.
+- [VMR80] van Douwen, Eric K. and Monk, J. Donald and Rubin, Matatyahu, *Some questions about
+  Boolean algebras*. Algebra Universalis (1980), 220--243.
+-/
+
+@[expose] public section
+
+open Filter
+
+namespace Erdos1123
+
+/-- The filter of sets of natural numbers whose complement has natural density $0$. Sets of
+density $0$ are closed under subsets and finite unions, so the sets of this filter are exactly the
+sets whose complement has density $0$. -/
+def densityFilter : Filter ℕ :=
+  generate {s | sᶜ.HasDensity 0}
+
+/-- The filter of sets of natural numbers whose complement has logarithmic density $0$. Sets of
+logarithmic density $0$ are closed under subsets and finite unions, so the sets of this filter are
+exactly the sets whose complement has logarithmic density $0$. -/
+def logDensityFilter : Filter ℕ :=
+  generate {s | sᶜ.HasLogDensity 0}
+
+/-- $B_1$, the Boolean algebra of sets of integers modulo sets of density $0$. A set $A$ is
+represented by its indicator predicate, and two sets are identified when they differ by a set of
+density $0$. The order is inclusion modulo sets of density $0$. -/
+abbrev B₁ : Type := Germ densityFilter Prop
+
+/-- $B_2$, the Boolean algebra of sets of integers modulo sets of logarithmic density $0$. -/
+abbrev B₂ : Type := Germ logDensityFilter Prop
+
+/-- A complementing set of density $0$ is in `densityFilter`. -/
+@[category test, AMS 3 6 11]
+theorem mem_densityFilter {s : Set ℕ} (h : sᶜ.HasDensity 0) : s ∈ densityFilter :=
+  mem_generate_of_mem h
+
+/--
+Let $B_1$ be the Boolean algebra of sets of integers modulo sets of density $0$ (that is, in which
+two sets are equivalent if and only if they differ by a set of density $0$) and let $B_2$ be the
+Boolean algebra of sets modulo sets of logarithmic density $0$. Prove that $B_1$ and $B_2$ are not
+isomorphic.
+
+A question of Erdős and Ulam. In fact this problem is independent of ZFC: Just and Krawczyk
+[JuKr84] proved, assuming the continuum hypothesis, that these two algebras are isomorphic (see
+`erdos_1123.variants.continuum_hypothesis`), and Farah [Fa00] (see Corollary 3.4.4) proved that,
+assuming the Open Coloring Axiom and Martin's Axiom, $B_1$ and $B_2$ are not isomorphic (and
+Abraham, Rubin, and Shelah [ARS85] had already proved that there exists some model of ZFC in which
+the Open Coloring Axiom and Martin's Axiom both hold). So the statement below can be neither
+proved nor disproved from the usual axioms.
+
+The integers are taken to be the natural numbers. Isomorphism of Boolean algebras is isomorphism
+of their orders.
+-/
+@[category research solved, AMS 3 6 11]
+theorem erdos_1123 : IsEmpty (B₁ ≃o B₂) := by
+  sorry
+
+/--
+Just and Krawczyk [JuKr84] proved, assuming the continuum hypothesis, that $B_1$ and $B_2$ are
+isomorphic.
+-/
+@[category research solved, AMS 3 6 11]
+theorem erdos_1123.variants.continuum_hypothesis
+    (hCH : Cardinal.continuum = Cardinal.aleph 1) : Nonempty (B₁ ≃o B₂) := by
+  sorry
+
+/--
+Erdős and Ulam noted that the Boolean algebra modulo finite sets is not isomorphic to $B_1$.
+-/
+@[category research solved, AMS 3 6]
+theorem erdos_1123.variants.cofinite_B₁ : IsEmpty (Germ (cofinite : Filter ℕ) Prop ≃o B₁) := by
+  sorry
+
+/--
+Erdős and Ulam noted that the Boolean algebra modulo finite sets is not isomorphic to $B_2$.
+-/
+@[category research solved, AMS 3 6]
+theorem erdos_1123.variants.cofinite_B₂ : IsEmpty (Germ (cofinite : Filter ℕ) Prop ≃o B₂) := by
+  sorry
+
+end Erdos1123
