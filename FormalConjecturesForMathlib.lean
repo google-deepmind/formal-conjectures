@@ -232,6 +232,7 @@ public import FormalConjecturesForMathlib.NumberTheory.PisotNumber
 public import FormalConjecturesForMathlib.NumberTheory.PolygonalNumber
 public import FormalConjecturesForMathlib.NumberTheory.PracticalNumbers
 public import FormalConjecturesForMathlib.NumberTheory.PrimeGap
+public import FormalConjecturesForMathlib.NumberTheory.PrimeWindowMoment
 public import FormalConjecturesForMathlib.NumberTheory.PrimesInAP
 public import FormalConjecturesForMathlib.NumberTheory.Primitive
 public import FormalConjecturesForMathlib.NumberTheory.PrimitivePrimeDivisor
