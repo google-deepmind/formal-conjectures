@@ -30,6 +30,9 @@ public import FormalConjecturesUtil
   [arXiv:2512.00697](https://arxiv.org/abs/2512.00697) (2025).
 - [BBGW26] Bonolis, D., Browning, T., Glas, J. and Wang, V. Y., *The Artin-Davenport conjecture on
   cubic forms*. [arXiv:2610.08226](https://arxiv.org/abs/2610.08226) (2026).
+- [Palomar] [PALOMAR-2026-12-04-000070](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000070),
+  *Artin Quintic Counterexample ($d = 5$ over $\mathbb{Q}_2$) and Disproof of Ben Green's Open
+  Problem #98* (2026).
 -/
 
 @[expose] public section
@@ -89,17 +92,23 @@ it as a yes-or-no question: is the least threshold `nu d` equal to $d^2$ for eve
 
 For $d = 3$ the equality $\nu(3) = 9$ follows from the 2026 preprint [BBGW26]
 (`green_98.variants.cubic_ten`) and the lower bound recalled in [LSZ25] ("it is known that at
-least 10 variables are required"). The question is open for $d \ge 5$.
+least 10 variables are required"). For $d = 5$ the answer is no [Palomar]: an explicit
+$27$-variable homogeneous quintic $F(X, Y, Z) = H(X) + 4 H(Y) + 16 Q(Z)$ (with $H$ an $11$-variable
+$C_3 \wr C_3$-invariant mod-$4$ anisotropic quintic and $Q$ a $5$-variable mod-$2$ anisotropic
+quintic) is anisotropic over $\mathbb{Q}_2$ (hence over $\mathbb{Z}$), refuting `nu d = d ^ 2`
+unconditionally and yielding $\nu(5) \ge 27 > 5^2$ conditional on `green_98.variants.birch`.
 -/
-@[category research open, question, AMS 11]
-theorem green_98 : ∀ d : ℕ, Odd d → 3 ≤ d → nu d = d ^ 2 := by
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000070"]
+theorem green_98 : ¬ ∀ d : ℕ, Odd d → 3 ≤ d → nu d = d ^ 2 := by
   sorry
 
 def green_98.variants.order.answer : ℕ → ℝ := sorry
 
 /--
 The order of growth of the least threshold $\nu(d)$ (`nu`) along the odd degrees $d = 2k + 3$, up
-to constant factors. If the answer to `green_98` is yes, this is $k^2$.
+to constant factors. Although `green_98` fails at $d = 5$ ($\nu(5) \ge 27$), the asymptotic order
+of growth of $\nu(d)$ remains open.
 -/
 @[category research open, question value, AMS 11]
 theorem green_98.variants.order :
