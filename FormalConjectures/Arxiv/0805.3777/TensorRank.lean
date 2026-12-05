@@ -325,8 +325,11 @@ undetermined entry of the table of $\operatorname{mrank}(3, 3, p)$ for $p \leq 9
 theorem isMaxRank_three_three_five : IsMaxRank [3, 3, 5] isMaxRank_three_three_five.answer := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- The maximal rank is at most twice the generic rank [BT15, Theorem 1]. -/
-@[category research solved, AMS 14 15]
+@[category research solved, AMS 14 15,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/8d20d6d434e16c03f8a910529c46506c43ab887b/FormalConjecturesProofs/TensorRankFC.lean#L33"]
 theorem isMaxRank_le_two_mul_isGenericRank {ds : List ℕ} {r R : ℕ} (hr : IsGenericRank ds r)
     (hR : IsMaxRank ds R) : R ≤ 2 * r := by
   sorry
