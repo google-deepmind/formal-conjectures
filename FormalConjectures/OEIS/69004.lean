@@ -113,13 +113,20 @@ theorem conjecture2.variants.upper_bound_false :
 /--
 The part of the stronger conjecture that survives the counterexample to its upper bound:
 $5 a(n) \ge \pi(n)$ for $n > 1$, together with the three claimed equalities
-$\pi(2) = a(2)$, $\pi(10) = a(10)$ and $a(12) = \pi(12)/5$.-/
-@[category research open, AMS 11]
-theorem conjecture2.variants.without_upper_bound :
+$\pi(2) = a(2)$, $\pi(10) = a(10)$ and $a(12) = \pi(12)/5$.
+
+This conjunction is also false: an elementary Selberg sieve upper bound on $a(n)$ along
+integers $n$ divisible by many primes $p \equiv 3 \pmod 4$, combined with Chebyshev's lower
+bound on $\pi(n)$, shows that $5 a(n) < \pi(n)$ for some $n > 1$.
+-/
+@[category research solved, AMS 11]
+theorem conjecture2.variants.without_upper_bound : ¬ (
     (∀ n : ℕ, 1 < n → 5 * a n ≥ Nat.primeCounting n) ∧
     Nat.primeCounting 2 = a 2 ∧
     Nat.primeCounting 10 = a 10 ∧
-    5 * a 12 = Nat.primeCounting 12 := by
-  sorry
+    5 * a 12 = Nat.primeCounting 12) := by
+  rintro ⟨h, -, -, -⟩
+  obtain ⟨n, hn, hlt⟩ := SumOfSquaresSieve.exists_five_mul_sumOfSquaresPrimeCount_lt_primeCounting
+  exact absurd (h n hn) (not_le_of_gt hlt)
 
 end OeisA69004
