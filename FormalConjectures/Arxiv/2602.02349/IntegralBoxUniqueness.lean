@@ -135,10 +135,35 @@ theorem small_half_surface_areas :
 Is the sorted tuple of edge lengths of a minimum-surface integral box unique for every
 positive volume and every dimension at least two? Rotgé and Tenenbaum write:
 "We leave this question open for the time being" after discussing uniqueness of $(P_{n,k})$.
+
+The answer is **no**: for $k = 3$ and the squarefree $9$-prime volume
+$n = 443 \cdot 631 \cdot 1103 \cdot 1601 \cdot 2309 \cdot 2707 \cdot 3499 \cdot 5171 \cdot 6299
+= 351643186705871067273690732127$, the two distinct sorted boxes
+$(6178894597, 7534038409, 7553767099)$ and $(6363445069, 6894260689, 8015344747)$ both achieve
+the global minimum half-surface area $150136331390474545767$.
 -/
-@[category research open, question, AMS 11 52]
+@[category research solved, question, AMS 11 52]
 theorem minimum_surface_box_unique :
-    ∀ n : ℕ, 1 ≤ n → ∀ k : ℕ, 2 ≤ k → ∃! d : SideTuple n k, IsMinimizer d := by
-  sorry
+    ¬ ∀ n : ℕ, 1 ≤ n → ∀ k : ℕ, 2 ≤ k → ∃! d : SideTuple n k, IsMinimizer d := by
+  intro h
+  let p : Fin 9 → ℕ := ![443, 631, 1103, 1601, 2309, 2707, 3499, 5171, 6299]
+  let N : ℕ := 351643186705871067273690732127
+  let S : ℕ := 150136331390474545767
+  have hprod : ∏ i : Fin 9, p i = N := by decide
+  have hchk : IntegralBox.checkThreeWayBound S
+      ((List.finRange 9).map p) (fun _ ↦ 1) (fun _ ↦ 0) = true := by decide
+  have hmin : ∀ e : SideTuple N 3, IsAdmissible e → S ≤ halfSurfaceArea e := by
+    intro e ⟨hpos, _, hvol⟩
+    exact IntegralBox.halfSurface_ge_of_nine_primes (M := 6299)
+      (fun i ↦ by fin_cases i <;> norm_num [p]) (by decide) (by decide)
+      (by rw [hprod]; decide) hchk (fun j ↦ (e j : ℕ)) hpos (hvol.trans hprod.symm)
+  let d₁ : SideTuple N 3 := ![⟨6178894597, by decide⟩, ⟨7534038409, by decide⟩, ⟨7553767099, by decide⟩]
+  let d₂ : SideTuple N 3 := ![⟨6363445069, by decide⟩, ⟨6894260689, by decide⟩, ⟨8015344747, by decide⟩]
+  have hd₁ : IsMinimizer d₁ := ⟨by decide, fun e he ↦ by
+    simpa only [show halfSurfaceArea d₁ = S by decide] using hmin e he⟩
+  have hd₂ : IsMinimizer d₂ := ⟨by decide, fun e he ↦ by
+    simpa only [show halfSurfaceArea d₂ = S by decide] using hmin e he⟩
+  obtain ⟨_, _, huniq⟩ := h N (by decide) 3 (by decide)
+  exact (show d₁ ≠ d₂ by decide) ((huniq d₁ hd₁).trans (huniq d₂ hd₂).symm)
 
 end Arxiv.«2602.02349»
