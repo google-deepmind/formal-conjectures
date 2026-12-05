@@ -161,7 +161,25 @@ theorem practicalH_twelve : practicalH 12 = 3 := by
 @[category test, AMS 11, formal_proof using formal_conjectures at
   "https://github.com/AlperTheKing/formal-conjectures/blob/fae83fbe5662aa759b8570ca7d04bb118da64f1d/FormalConjectures/ErdosProblems/18.lean#L301"]
 theorem practicalH_fiftysix : practicalH 56 = 5 := by
-  sorry
+  have hdiv : Nat.divisors 56 = ({1, 2, 4, 7, 8, 14, 28, 56} : Finset ℕ) := by decide
+  have up : ∀ m ∈ Finset.Icc 1 56,
+      ∃ B ∈ (Nat.divisors 56).powerset, B.card ≤ 5 ∧ m = ∑ i ∈ B, i := by
+    rw [hdiv]; decide +kernel
+  have lo : ∀ B ∈ (Nat.divisors 56).powerset, B.card < 5 → 55 ≠ ∑ i ∈ B, i := by
+    rw [hdiv]; decide +kernel
+  apply le_antisymm
+  · refine Finset.sup_le fun m hm => ?_
+    obtain ⟨B, hB, hc, hs⟩ := up m hm
+    refine le_trans (Nat.sInf_le ?_) hc
+    exact ⟨B, Finset.mem_powerset.mp hB, rfl, B, subset_rfl, hs⟩
+  · have h55 : (55 : ℕ) ∈ Finset.Icc 1 56 := by decide
+    refine le_trans ?_ (Finset.le_sup h55)
+    obtain ⟨B, hB, -, hs⟩ := up 55 h55
+    refine le_csInf ⟨_, B, Finset.mem_powerset.mp hB, rfl, B, subset_rfl, hs⟩ ?_
+    rintro k ⟨D, hD, rfl, B, hB, hs⟩
+    by_contra! hk
+    have hBD : B ⊆ D := Finset.coe_subset.mp hB
+    exact lo B (Finset.mem_powerset.mpr (hBD.trans hD)) ((Finset.card_le_card hBD).trans_lt hk) hs
 
 /-- $h(7200) = 6$. The upper bound uses `7200 = 60 * 120`;
 the hard value is `6667`. -/
