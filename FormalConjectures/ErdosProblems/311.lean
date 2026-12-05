@@ -61,7 +61,8 @@ theorem erdos_311 :
 The trivial lower bound: every non-zero value of $1 - \sum_{n \in A} 1/n$ is a non-zero rational
 with denominator dividing $[1, \ldots, N]$, so $\delta(N) \geq 1/[1,\ldots,N]$.
 -/
-@[category textbook, AMS 11]
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/ToolsEnabled-Inc/formal-conjectures/blob/9a3f51f99a23aa0ff8bfd6d96c944d47a65352cf/HaloProofs/erdos311_delta_ge_inv_lcm.lean#L18"]
 theorem delta_ge_inv_lcm (N : ℕ) : 1 / (((Icc 1 N).lcm id : ℕ) : ℝ) ≤ delta N := by
   sorry
 

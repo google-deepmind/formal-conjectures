@@ -82,7 +82,8 @@ Precisely, for $f$ as in `erdos_1114` (degree $N+1$, roots $a+jd$ for $0\le j\le
 interval $(a+kd,a+(k+1)d)$ with $k<N$ contains exactly one zero of $f'$, and every zero of $f'$
 lies in one of these intervals.
 -/
-@[category textbook, AMS 12 26]
+@[category textbook, AMS 12 26, formal_proof using lean4 at
+  "https://github.com/ToolsEnabled-Inc/formal-conjectures/blob/9a3f51f99a23aa0ff8bfd6d96c944d47a65352cf/HaloProofs/erdos1114_rolle.lean#L10"]
 theorem erdos_1114.variants.rolle {N : ℕ} {a d : ℝ} (hd : 0 < d) {f : ℝ[X]}
     (hdegree : f.natDegree = N + 1)
     (hroots : ∀ j : ℕ, j ≤ N → f.eval (a + d * j) = 0) :
