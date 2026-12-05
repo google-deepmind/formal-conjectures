@@ -51,15 +51,19 @@ noncomputable def a (n : ℕ) : ℚ :=
 
 @[category test, AMS 5 11]
 theorem a_0 : a 0 = 1 := by
-  sorry
+  rw [a, coeff_subst_exp (by simp [logSeries])]
+  simp
 
 @[category test, AMS 5 11]
 theorem a_1 : a 1 = 2 := by
-  sorry
+  rw [a, coeff_subst_exp (by simp [logSeries])]
+  simp [Finset.sum_range_succ, logSeries]
 
 @[category test, AMS 5 11]
 theorem a_2 : a 2 = 130 := by
-  sorry
+  rw [a, coeff_subst_exp (by simp [logSeries])]
+  simp [Finset.sum_range_succ, logSeries, pow_succ, coeff_mul, Finset.Nat.antidiagonal_succ]
+  norm_num
 
 /--
 "Conjecture: given q and m are nonnegative integers, then exp( Sum_{n>=1} q^(n^m)*x^n/n ) is a

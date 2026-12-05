@@ -50,7 +50,8 @@ noncomputable def a (m : ℕ) : ℚ :=
 
 @[category test, AMS 11]
 theorem a_0 : a 0 = 1 := by
-  sorry
+  rw [a, hannaExp, coeff_subst_exp (by simp [hannaLog])]
+  simp
 
 @[category API, AMS 11]
 private lemma coeff_subst_exp_eq_sum {L : ℚ⟦X⟧} (h0 : constantCoeff L = 0) (n : ℕ) :

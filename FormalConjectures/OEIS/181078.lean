@@ -50,23 +50,34 @@ noncomputable def a (m : ℕ) : ℚ :=
 
 @[category test, AMS 11]
 theorem a_0 : a 0 = 1 := by
-  sorry
+  rw [a, hannaExp, coeff_subst_exp (by simp [hannaLog])]
+  simp
 
 @[category test, AMS 11]
 theorem a_1 : a 1 = 1 := by
-  sorry
+  rw [a, hannaExp, coeff_subst_exp (by simp [hannaLog])]
+  simp [Finset.sum_range_succ, hannaLog]
 
 @[category test, AMS 11]
 theorem a_2 : a 2 = 2 := by
-  sorry
+  rw [a, hannaExp, coeff_subst_exp (by simp [hannaLog])]
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, pow_succ, pow_zero, one_mul,
+    coeff_mul, Finset.Nat.sum_antidiagonal_succ, Finset.Nat.antidiagonal_zero, Finset.sum_singleton]
+  norm_num [hannaLog, Finset.sum_Icc_succ_top, Nat.factorial]
 
 @[category test, AMS 11]
 theorem a_3 : a 3 = 5 := by
-  sorry
+  rw [a, hannaExp, coeff_subst_exp (by simp [hannaLog])]
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, pow_succ, pow_zero, one_mul,
+    coeff_mul, Finset.Nat.sum_antidiagonal_succ, Finset.Nat.antidiagonal_zero, Finset.sum_singleton]
+  norm_num [hannaLog, Finset.sum_Icc_succ_top, Nat.factorial]
 
 @[category test, AMS 11]
 theorem a_4 : a 4 = 29 := by
-  sorry
+  rw [a, hannaExp, coeff_subst_exp (by simp [hannaLog])]
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, pow_succ, pow_zero, one_mul,
+    coeff_mul, Finset.Nat.sum_antidiagonal_succ, Finset.Nat.antidiagonal_zero, Finset.sum_singleton]
+  norm_num [hannaLog, Finset.sum_Icc_succ_top, Nat.factorial]
 
 /--
 "Conjecture: this sequence consists entirely of integers."
