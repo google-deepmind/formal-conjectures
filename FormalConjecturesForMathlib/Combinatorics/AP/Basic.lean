@@ -30,14 +30,14 @@ Main definitions:
   `a` and difference `d`. Useful for cases in which additional conditions need to be applied to
   the individual terms and/or difference.
 - `Set.IsAPOfLength (s : Set α) (l : ℕ∞)` : predicate asserting that `s` is the set consisting
-  of an arithmetic progression of length `l`, for some some first term and difference.
+  of an arithmetic progression of length `l`, for some first term and difference.
 -/
 
 variable {α : Type*} [AddCommMonoid α]
 
 /--
 A set $S$ is an arithmetic progression of length $l$ with first term $a$ and difference $d$
-if $S = \{a, a + d, ..., a + (l - 1)d\}$, if $l$ if finite, else $S = \{a, a + d, a + 2d, ...\}.
+if $S = \{a, a + d, ..., a + (l - 1)d\}$, if $l$ is finite, else $S = \{a, a + d, a + 2d, ...\}.
 This can be written as `s.IsAPOfLengthWith l a d`, where `l : ℕ∞` may take the infinite
 value `⊤`.
 -/
