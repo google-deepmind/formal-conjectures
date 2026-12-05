@@ -50,11 +50,14 @@ theorem erdos_762 :
         G.chromaticNumber ≤ G.cochromaticNumber + 2 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 A conjecture of Erdős, Gimbel, and Straight [EGS90], who proved that for every $n>2$ there exists
 some $f(n)$ such that if $G$ contains no clique on $n$ vertices then $\chi(G)\leq \zeta(G)+f(n)$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/dac29bb65486033b6081a6ef2dcd3a900966f577/FormalConjecturesProofs/Erdos762FC.lean#L228"]
 theorem erdos_762.variants.bounded_clique_number (n : ℕ) (hn : 2 < n) :
     ∃ f : ℕ, ∀ (V : Type*) [Fintype V] (G : SimpleGraph V),
       G.CliqueFree n → G.chromaticNumber ≤ G.cochromaticNumber + f := by
