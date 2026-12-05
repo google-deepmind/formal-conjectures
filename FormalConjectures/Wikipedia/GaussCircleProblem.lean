@@ -74,7 +74,8 @@ $$
   |E(r)| \neq o\left(r^{1/2}(\log r)^{1/4}\right)
 $$
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000072"]
 theorem error_not_isLittleO : ¬E =o[atTop] (fun r => √r * √√r.log) := by
   sorry
 
