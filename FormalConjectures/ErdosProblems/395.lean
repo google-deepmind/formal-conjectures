@@ -75,7 +75,8 @@ theorem erdos_395.variants.one : ¬ ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 0 < n �
 The bound of $1/n$ in [erdős_395](https://www.erdosproblems.com/395) is the best possible, as
 shown by taking $z_k=1$ for $1\leq k\leq n/2$ and $z_k=i$ otherwise.
 -/
-@[category research solved, AMS 5 60]
+@[category research solved, AMS 5 60, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000050"]
 theorem erdos_395.variants.sharp : ∃ C : ℝ, ∀ n : ℕ, 0 < n → ∃ z : Fin n → ℂ,
     (∀ i, ‖z i‖ = 1) ∧ (signedSumCount z √2 : ℝ) / 2 ^ n ≤ C / n := by
   sorry
