@@ -60,14 +60,13 @@ theorem erdos_688.parts.ii :
     epsilonFunction =o[atTop] (fun (n : ℕ) ↦ (1 : ℝ)) := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Erdős claims in [Er80] (p. 106) that it is not difficult to prove
 $\epsilon_n \gg \frac{\log\log\log n}{\log\log n}$.
 -/
 @[category research solved, AMS 11,
   formal_proof using lean4 at
-    "https://github.com/acikgozibrahim032-hub/erdos688-lean4-proof/blob/2c9ca928313831847caa1e32aeb1621cdc87975b/proofs/lower_bound.lean#L1929-L1945"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000041&version=1"]
 theorem erdos_688.variants.lglglg_over_lglg_is_big_o :
     (fun (n : ℕ) ↦ (log (log (log (n : ℝ)))) / (log (log (n : ℝ))))
       =O[atTop] epsilonFunction := by
