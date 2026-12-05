@@ -38,7 +38,12 @@ some $d \equiv 1 \pmod{m}$ with $1 < d < \exp (m ^ \alpha)$ exists. -/
 @[category research solved, AMS 11]
 theorem density_exists (m : ℕ) (α : ℝ) : ∃ δ, HasDensity
     {n : ℕ | ∃ d, d ≡ 1 [MOD m] ∧ (d : ℝ) ∈ Set.Ioo 1 (exp (m ^ α)) ∧ d ∣ n} δ := by
-  sorry
+  -- The set has period `⌈exp (m ^ α)⌉₊ !`, which every admissible `d` divides.
+  refine ⟨_, Nat.hasDensity_of_periodic (Nat.factorial_pos ⌈exp ((m : ℝ) ^ α)⌉₊) fun n ↦ ?_⟩
+  refine exists_congr fun d ↦ and_congr_right fun _ ↦ and_congr_right fun hd ↦ ?_
+  have hdvd : d ∣ (⌈exp ((m : ℝ) ^ α)⌉₊).factorial :=
+    Nat.dvd_factorial (by exact_mod_cast zero_lt_one.trans hd.1) (Nat.lt_ceil.mpr hd.2).le
+  exact (Nat.dvd_add_iff_left hdvd).symm
 
 /-- For each $m$ and $\alpha$, $\delta (m, \alpha)$ is the density of the set of integers which are
 divisible by some $d \equiv 1 \pmod{m}$ with $1 < d < exp (m ^ \alpha)$ exists. -/
