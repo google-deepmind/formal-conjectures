@@ -24,6 +24,13 @@ public import FormalConjecturesUtil
  - [Wikipedia](https://en.wikipedia.org/wiki/Hadamard_matrix#Hadamard_conjecture)
  - [Tao's optimization constant 23a](https://teorth.github.io/optimizationproblems/constants/23a.html)
  - [Résolution d'une question relative aux déterminants](https://gallica.bnf.fr/ark:/12148/bpt6k486252g/f400.image.r) by *Jacques Hadamard*,  Bull. des sciences math., p.245, 1893
+ - [Williamson conjecture (Wikipedia)](https://en.wikipedia.org/wiki/Williamson_conjecture)
+ - [Wi44] Williamson, J., *Hadamard's determinant theorem and the sum of four squares*. Duke Math. J.
+   11 (1944), 65-81.
+ - [Do93] Đoković, D. Ž., *Williamson matrices of order $4n$ for $n = 33, 35, 39$*. Discrete Math.
+   115 (1993), 267-271.
+ - [HKT08] Holzmann, W. H., Kharaghani, H. and Tayfeh-Rezaie, B., *Williamson matrices up to order
+   59*. Des. Codes Cryptogr. 46 (2008), 343-352.
 -/
 
 @[expose] public section
@@ -210,6 +217,81 @@ Is `hadamardConstant` larger than $668$?
 -/
 @[category research open, AMS 15]
 theorem HadamardConjecture.variants.«167» : 668 < hadamardConstant := by
+  sorry
+
+/--
+Four circulant matrices $A, B, C, D$ of order $m$, with first rows `a`, `b`, `c`, `d`, are
+*Williamson matrices* if they are symmetric, have entries $\pm 1$, and satisfy
+$A^2 + B^2 + C^2 + D^2 = 4m I_m$. Circulant matrices commute (`Matrix.circulant_mul_comm`), so the
+four matrices commute pairwise.
+-/
+def IsWilliamson {m : ℕ} (a b c d : Fin m → ℤ) : Prop :=
+  (∀ i, a i = 1 ∨ a i = -1) ∧ (∀ i, b i = 1 ∨ b i = -1) ∧
+    (∀ i, c i = 1 ∨ c i = -1) ∧ (∀ i, d i = 1 ∨ d i = -1) ∧
+    (Matrix.circulant a).IsSymm ∧ (Matrix.circulant b).IsSymm ∧
+    (Matrix.circulant c).IsSymm ∧ (Matrix.circulant d).IsSymm ∧
+    Matrix.circulant a * Matrix.circulant a + Matrix.circulant b * Matrix.circulant b +
+        Matrix.circulant c * Matrix.circulant c + Matrix.circulant d * Matrix.circulant d =
+      (4 * m : ℤ) • (1 : Matrix (Fin m) (Fin m) ℤ)
+
+instance {m : ℕ} (a b c d : Fin m → ℤ) : Decidable (IsWilliamson a b c d) := by
+  unfold IsWilliamson Matrix.IsSymm
+  infer_instance
+
+/-- Williamson matrices of order $1$: four copies of the $1 \times 1$ matrix $(1)$. -/
+@[category test, AMS 5 15]
+theorem isWilliamson_one : IsWilliamson (m := 1) 1 1 1 1 := by
+  decide
+
+/-- Williamson matrices of order $2$. -/
+@[category test, AMS 5 15]
+theorem isWilliamson_two : IsWilliamson ![1, 1] ![1, 1] ![1, -1] ![1, -1] := by
+  decide
+
+/-- Williamson matrices of order $3$: $A = J$ and $B = C = D = 2I - J$, where $J$ is the all-ones
+matrix. -/
+@[category test, AMS 5 15]
+theorem isWilliamson_three : IsWilliamson ![1, 1, 1] ![1, -1, -1] ![1, -1, -1] ![1, -1, -1] := by
+  decide
+
+/-- The square condition fails for $A = B = J$ and $C = D = 2I - J$ of order $3$. -/
+@[category test, AMS 5 15]
+theorem not_isWilliamson_three :
+    ¬ IsWilliamson ![1, 1, 1] ![1, 1, 1] ![1, -1, -1] ![1, -1, -1] := by
+  decide
+
+/--
+Williamson [Wi44]: if $A, B, C, D$ are Williamson matrices of order $m$, then
+$$\begin{pmatrix} A & B & C & D \\ -B & A & -D & C \\ -C & D & A & -B \\ -D & -C & B & A
+\end{pmatrix}$$
+is a Hadamard matrix of order $4m$.
+-/
+@[category textbook, AMS 5 15]
+theorem IsWilliamson.exists_isHadamard' {m : ℕ} {a b c d : Fin m → ℤ}
+    (h : IsWilliamson a b c d) : ∃ M, IsHadamard' (n := 4 * m) M := by
+  sorry
+
+/-- There are no Williamson matrices of order $35$ [Do93]. -/
+@[category research solved, AMS 5 15]
+theorem HadamardConjecture.variants.williamson_35 :
+    ¬ ∃ a b c d : Fin 35 → ℤ, IsWilliamson a b c d := by
+  sorry
+
+/--
+**The Williamson conjecture** states that Williamson matrices exist for every order $m \ge 1$. By
+`IsWilliamson.exists_isHadamard'` it would imply the Hadamard conjecture. Đoković [Do93] showed by an
+exhaustive computer search that there are no Williamson matrices of order $35$, so the conjecture is
+false.
+-/
+@[category research solved, AMS 5 15]
+theorem HadamardConjecture.variants.williamson :
+    ¬ ∀ m : ℕ, 0 < m → ∃ a b c d : Fin m → ℤ, IsWilliamson a b c d :=
+  fun h ↦ HadamardConjecture.variants.williamson_35 (h 35 (by norm_num))
+
+/-- There are no Williamson matrices of orders $47$, $53$ and $59$ [HKT08]. -/
+@[category research solved, AMS 5 15]
+theorem HadamardConjecture.variants.williamson_47_53_59 :
+    ∀ m ∈ ({47, 53, 59} : Finset ℕ), ¬ ∃ a b c d : Fin m → ℤ, IsWilliamson a b c d := by
   sorry
 
 end Hadamard
