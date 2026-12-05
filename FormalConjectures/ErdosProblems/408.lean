@@ -38,6 +38,8 @@ public import FormalConjecturesUtil
 - [FKL10] Ford, K., Konyagin, S. V. and Luca, F., *Prime chains and Pratt trees*. Geom. Funct.
   Anal. 20 (2010), 1231-1258. [arXiv:0904.0473](https://arxiv.org/abs/0904.0473)
   [doi:10.1007/s00039-010-0089-0](https://doi.org/10.1007/s00039-010-0089-0)
+- [Pl26] Plasma AI, *The normal order of iterated totient heights*.
+  [plasma-ai/erdos-408](https://github.com/plasma-ai/erdos-408) (2026).
 -/
 
 @[expose] public section
@@ -112,9 +114,11 @@ We ask for a distribution function $F$ (non-decreasing, with $F(-\infty) = 0$ an
 $F(+\infty) = 1$) such that, for every continuity point $c$ of $F$, the set
 $\{n : f(n)/\log n \leq c\}$ has natural density $F(c)$. For $n \leq 1$ the quotient is $0$ in
 Lean, which does not affect densities. Erdős, Granville, Pomerance and Spiro [EGPS90] proved
-that the answer is yes, conditional on a form of the Elliott–Halberstam conjecture.
+that the answer is yes, conditional on a form of the Elliott–Halberstam conjecture. The answer
+is yes unconditionally [Pl26]: $F$ is the point mass at the constant of `erdos_408.parts.ii`.
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-19-000009"]
 theorem erdos_408.parts.i :
     ∃ F : ℝ → ℝ, Monotone F ∧ Tendsto F atBot (𝓝 0) ∧ Tendsto F atTop (𝓝 1) ∧
       ∀ c : ℝ, ContinuousAt F c →
@@ -128,9 +132,11 @@ We read this as: is there a constant $\alpha$ such that, for every $\epsilon > 0
 $n$ with $|f(n)/\log n - \alpha| < \epsilon$ has natural density $1$? Erdős, Granville,
 Pomerance and Spiro [EGPS90] proved that, conditional on a form of the Elliott–Halberstam
 conjecture, $f(n)$ has normal order $\alpha \log n$ for some constant $\alpha > 0$, so that the
-answer is yes under this hypothesis.
+answer is yes under this hypothesis. The answer is yes unconditionally [Pl26], with
+$1 / \log 3 \leq \alpha \leq 1 / \log 2$.
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-19-000009"]
 theorem erdos_408.parts.ii :
     ∃ α : ℝ, ∀ ε > (0 : ℝ),
       {n : ℕ | |(f n : ℝ) / Real.log n - α| < ε}.HasDensity 1 := by
