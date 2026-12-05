@@ -43,7 +43,7 @@ namespace EllipticCurveRank
 
 open EllipticCurveRank
 
-/-- A data structure representing isomoprhism classes of elliptic curves over ℚ.
+/-- A data structure representing isomorphism classes of elliptic curves over ℚ.
 Every elliptic curve over ℚ is isomorphic to one with Weierstrass equation `y² = x³ + Ax + B`,
 and the pair `(A,B)` is unique if it satisfy the `reduced` condition below.
 See Section 5.1 in [PPVW2016]. -/
