@@ -81,7 +81,6 @@ lemma erdos124.ne_zero_three_four_seven :
       n ∈ sumsOfDistinctPowers 3 1 + sumsOfDistinctPowers 4 1 + sumsOfDistinctPowers 7 1 :=
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Let $D$ be a finite set of integers $\geq 3$, and write $D = C \sqcup E$, where $C$ is a nonempty
 set of powers $h^a$ ($a \geq 1$) of one integer $h$ with
@@ -100,7 +99,7 @@ the powers $c^e$ used in the pairs, if they are taken at scales where every $d \
 close to $c^e$ (compare the sparse deletions in [Fa26, Cor. 6.3]).
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/mnn31/erdos-lean/blob/19a780c7f73c6a3de7f29c552f4c70209c135419/ErdosLean/Erdos124ThmAB.lean"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000019&version=1"]
 lemma erdos124.variants.ne_zero_of_power_block :
     ∀ k ≠ 0, ∀ D C : Finset ℕ, ∀ h : ℕ, (∀ d ∈ D, 3 ≤ d) → C ⊆ D → C.Nonempty →
       (∀ x ∈ C, ∃ a ≥ 1, x = h ^ a) → 1 ≤ 2 * ∑ d ∈ C, (d - 1 : ℚ)⁻¹ →
@@ -108,7 +107,6 @@ lemma erdos124.variants.ne_zero_of_power_block :
       ∀ᶠ n in atTop, n ∈ ∑ d ∈ D, sumsOfDistinctPowers d k := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Let $k \ne 0$ and let $D$ be a finite set of integers $\geq 3$ with $3 \in D$, $\gcd(D) = 1$ and
 $$\sum_{d \in D}\frac 1{d - 1} > \frac 32.$$
@@ -120,7 +118,7 @@ $D \setminus \{3\}$ is not divisible by $3$ since $\gcd(D) = 1$. For example
 $D = \{3, 4, 5, 6, 7, 8\}$, with $\sum_{d \in D} 1/(d - 1) = 223/140 < 2$.
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/mnn31/erdos-lean/blob/19a780c7f73c6a3de7f29c552f4c70209c135419/ErdosLean/Erdos124ThmAB.lean"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000019&version=1"]
 lemma erdos124.variants.ne_zero_of_three_mem :
     ∀ k ≠ 0, ∀ D : Finset ℕ, (∀ d ∈ D, 3 ≤ d) → 3 ∈ D → 3 / 2 < ∑ d ∈ D, (d - 1 : ℚ)⁻¹ →
       D.gcd id = 1 → ∀ᶠ n in atTop, n ∈ ∑ d ∈ D, sumsOfDistinctPowers d k := by
