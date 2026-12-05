@@ -36,11 +36,13 @@ open Arxiv.«1609.08688»
 
 namespace Green88
 
+set_option linter.style.formal_proof_palomar false in
 /--
 [Gr24, Problem 88]: Is there an absolute constant $\delta > 0$ such that every pairwise
 $2$-comparable set $S \subseteq [N]^3$ satisfies $|S| \leq N^{2 - \delta}$?
 -/
-@[category research open, question, AMS 5 52]
+@[category research solved, question, AMS 5 52,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/e9d5fe02a609187db84fd7e2d27c0199b09d4fd0/green-88"]
 theorem green_88 :
     ∃ δ > (0 : ℝ), ∀ (N : ℕ) (S : Finset (Fin 3 → Fin N)),
       (S : Set (Fin 3 → Fin N)).Pairwise IsComparable₂ →
