@@ -134,27 +134,6 @@ theorem a_5 : a 5 = 23 := by
 theorem a_6 : a 6 = 46 := by
   decide +native
 
-@[category API, AMS 11]
-private lemma prime_of_pocklington {n r : ℕ} {c inv : ZMod n} (hn : 1 < n) (hr : r.Prime)
-    (hlt : n < r ^ 2) (h1 : c ^ r = 1) (h2 : inv * (c - 1) = 1) : n.Prime := by
-  by_contra hnp
-  have hd := minFac_prime hn.ne'
-  have : Fact n.minFac.Prime := ⟨hd⟩
-  let f := ZMod.castHom (minFac_dvd n) (ZMod n.minFac)
-  have hbr : f c ^ r = 1 := by rw [← map_pow, h1, map_one]
-  have hb1 : f c ≠ 1 := fun hb ↦ by simpa [hb] using congrArg f h2
-  have hb0 : f c ≠ 0 := fun hb ↦ by simp [hb, hr.ne_zero] at hbr
-  have hord : orderOf (f c) = r :=
-    (hr.eq_one_or_self_of_dvd _ (orderOf_dvd_of_pow_eq_one hbr)).resolve_left
-      (mt orderOf_eq_one_iff.mp hb1)
-  have hdvd : r ∣ n.minFac - 1 :=
-    hord ▸ orderOf_dvd_of_pow_eq_one (ZMod.pow_card_sub_one_eq_one hb0)
-  have h1 := hd.one_lt
-  have hle := Nat.le_of_dvd (Nat.sub_pos_of_lt h1) hdvd
-  have hsq := minFac_sq_le_self (by omega) hnp
-  have := Nat.pow_lt_pow_left (show r < n.minFac by omega) two_ne_zero
-  omega
-
 @[category test, AMS 11]
 theorem a_7 : a 7 = 73 := by
   have hp1896229 : (1896229 : ℕ).Prime := by norm_num
