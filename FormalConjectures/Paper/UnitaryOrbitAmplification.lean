@@ -137,6 +137,34 @@ theorem orbitDist_amplify_le (k : ℕ) [NeZero k] (A B : Mat ι) :
     _ = ‖φ (A - star (U : Mat ι) * B * (U : Mat ι))‖ := by rw [map_sub, map_mul, map_mul, map_star]
     _ = _ := norm_amplify k _
 
+/-- The intertwining residual has the same norm as the difference after unitary conjugation. -/
+@[category API, AMS 15 47]
+theorem norm_intertwiner (A B : Mat ι) (U : Matrix.unitaryGroup ι ℂ) :
+    ‖B * (U : Mat ι) - U * A‖ = ‖A - star (U : Mat ι) * B * U‖ := by
+  calc
+    _ = ‖(U : Mat ι) * (star (U : Mat ι) * B * U - A)‖ := by
+      rw [mul_sub, ← mul_assoc, ← mul_assoc, U.property.2, one_mul]
+    _ = _ := (CStarRing.norm_coe_unitary_mul _ _).trans (norm_sub_rev _ _)
+
+/-- Amplification preserves the orbit distance exactly when every amplified unitary
+admits a unitary on the original space with no larger intertwining residual. -/
+@[category API, AMS 15 47]
+theorem orbitDist_amplify_eq_iff_intertwiner [Nonempty ι] (k : ℕ) [NeZero k] (A B : Mat ι) :
+    orbitDist (amplify k A) (amplify k B) = orbitDist A B ↔
+      ∀ W : Matrix.unitaryGroup (ι × Fin k) ℂ, ∃ U : Matrix.unitaryGroup ι ℂ,
+        ‖B * (U : Mat ι) - U * A‖ ≤ ‖amplify k B * W - W * amplify k A‖ := by
+  constructor
+  · intro h W
+    obtain ⟨U, hU⟩ := exists_orbitDist_eq A B
+    refine ⟨U, ?_⟩
+    rw [norm_intertwiner, norm_intertwiner, ← hU, ← h]
+    exact orbitDist_le _ _ W
+  · intro h
+    refine le_antisymm (orbitDist_amplify_le ..) (le_ciInf fun W ↦ ?_)
+    obtain ⟨U, hU⟩ := h W
+    rw [norm_intertwiner, norm_intertwiner] at hU
+    exact (orbitDist_le A B U).trans hU
+
 /-- A scalar matrix has a singleton unitary orbit. -/
 @[category API, AMS 15]
 theorem orbitDist_scalar (A : Mat ι) (z : ℂ) :
