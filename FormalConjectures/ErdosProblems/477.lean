@@ -53,23 +53,29 @@ theorem erdos_477 :
       ∀ z, ∃! ab ∈ A ×ˢ (Set.range f.eval), z = ab.1 + ab.2 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 There is no such $A$ for the polynomial $f(x) = X^2$.
 
 This is shown in [Sek59].
 -/
-@[category research solved, AMS 12]
+@[category research solved, AMS 12,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/db5db720dec73a4daf82f98f5d774fcca8f4350c/FormalConjecturesProofs/Erdos477FC.lean#L100"]
 theorem erdos_477.variants.S_sq :
     letI f := X ^ 2
     ∀ A : Set ℤ, ∃ z, ¬ ∃! a ∈ A ×ˢ (Set.range f.eval), z = a.1 + a.2 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 There is no such $A$ for any polynomial $f(x) = aX^2 + bX + c$, if $a | b$
 with $a \ne 0$ and $b \ne 0$.
 This was found be AlphaProof for the specific instance $X^2 - X + 1$ and then generalised.
  -/
-@[category research solved, AMS 12]
+@[category research solved, AMS 12,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/db5db720dec73a4daf82f98f5d774fcca8f4350c/FormalConjecturesProofs/Erdos477FC.lean#L108"]
 theorem erdos_477.variants.degree_two_dvd_condition_b_ne_zero {a b c : ℤ} (ha : a ≠ 0) (hb : b ≠ 0)
     (hab : a ∣ b) :
     let f := a • X ^ 2 + b • X + C c
