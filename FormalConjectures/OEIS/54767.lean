@@ -48,17 +48,81 @@ def b (p n : ℕ) : ℕ := Nat.bell n % p
 $B(m + k) \equiv B(m) \pmod{n}$ for all $m$. -/
 noncomputable def a (n : ℕ) : ℕ := sInf {k | 0 < k ∧ ∀ m, b n (m + k) = b n m}
 
+open Polynomial in
+@[category API, AMS 11]
+private lemma touchard_mod_2_3 (n : ℕ) :
+    b 2 (n + 2) = (b 2 (n + 1) + b 2 n) % 2 ∧ b 3 (n + 3) = (b 3 (n + 1) + b 3 n) % 3 := by
+  let L (p : ℕ) : Polynomial (ZMod p) →ₗ[ZMod p] ZMod p :=
+    { toFun := fun q ↦ q.sum fun k c ↦ c * Nat.bell k
+      map_add' := fun p₁ p₂ ↦ sum_add_index p₁ p₂ _ (by simp) (by simp [add_mul])
+      map_smul' := fun c q ↦ by
+        rw [sum_smul_index' (hf := by simp)]
+        simp only [Polynomial.sum, mul_assoc, ← Finset.mul_sum, RingHom.id_apply, smul_eq_mul] }
+  have hX (p k : ℕ) : L p (X ^ k) = Nat.bell k := by simp [L, X_pow_eq_monomial, sum_monomial_index]
+  have hstep (p : ℕ) (q : Polynomial (ZMod p)) : L p (X * q) = L p (q.comp (1 + X)) := by
+    induction q using Polynomial.induction_on' with
+    | add q₁ q₂ h₁ h₂ => simp [mul_add, add_comp, h₁, h₂]
+    | monomial k c =>
+      rw [← C_mul_X_pow_eq_monomial, mul_comp, C_comp, pow_comp, X_comp, mul_left_comm, ← pow_succ',
+        ← smul_eq_C_mul, ← smul_eq_C_mul, map_smul, map_smul, hX, add_pow]
+      congr 1; simp only [one_pow, one_mul, map_sum, Nat.bell_succ, Nat.cast_sum]
+      refine Finset.sum_congr (by ext; simp) fun m _ ↦ by
+        rw [mul_comm (X ^ _), ← C_eq_natCast, ← smul_eq_C_mul, map_smul, hX, smul_eq_mul,
+          Nat.cast_mul]
+  let F (p : ℕ) (c : ZMod p) (m : ℕ) : ZMod p := L p ((C c + X) ^ m)
+  have hF0 (p m : ℕ) : F p 0 m = Nat.bell m := by simp [F, hX]
+  have hpow (p : ℕ) (c : ZMod p) (m : ℕ) : F p c (m + 1) = c * F p c m + F p (c + 1) m := by
+    dsimp only [F]; rw [pow_succ', add_mul, map_add, ← smul_eq_C_mul, map_smul, hstep, pow_comp,
+      add_comp, C_comp, X_comp, ← add_assoc, ← map_one C, ← map_add, smul_eq_mul]
+  have hF1 (p m : ℕ) : F p 1 m = Nat.bell (m + 1) := by simpa [hF0] using (hpow p 0 m).symm
+  refine ⟨?_, ?_⟩
+  · have h := hpow 2 1 n; rw [show (1 + 1 : ZMod 2) = 0 by decide, hF1, hF1, hF0, one_mul,
+      ← Nat.cast_add, ZMod.natCast_eq_natCast_iff'] at h; simpa [b, Nat.add_mod] using h
+  · have heq : (Nat.bell (n + 3) : ZMod 3) = Nat.bell (n + 1) + Nat.bell n := by
+      have h1 := hpow 3 1 (n + 1); have h2 := hpow 3 1 n; have h3 := hpow 3 2 n
+      rw [show (1 + 1 : ZMod 3) = 2 by decide] at h1 h2
+      rw [show (2 + 1 : ZMod 3) = 0 by decide] at h3
+      rw [← hF1 3 (n + 2), ← hF1 3 n, ← hF0 3 n, h1, h2, h3]; ring_nf
+      rw [show (3 : ZMod 3) = 0 by decide]; ring
+    rw [← Nat.cast_add, ZMod.natCast_eq_natCast_iff'] at heq; simpa [b, Nat.add_mod] using heq
+
+@[category API, AMS 11]
+private lemma period_eq_prime {n p : ℕ} (hn : 2 ≤ n) (hp : p.Prime)
+    (hper : Function.Periodic (b n) p) : a n = p := by
+  have hgcd : ∀ x y, Function.Periodic (b n) x → Function.Periodic (b n) y →
+      Function.Periodic (b n) (x.gcd y) := by
+    intro x y; induction x, y using Nat.gcd.induction with
+    | H0 y => exact fun _ hy ↦ by simpa using hy
+    | H1 x y _ ih => intro hx hy; rw [Nat.gcd_rec]; exact ih (fun m ↦ by
+        rw [← hx.nat_mul (y / x) (m + y % x), Nat.cast_id, add_assoc, mul_comm,
+          Nat.mod_add_div, hy]) hx
+  refine IsLeast.csInf_eq ⟨⟨hp.pos, hper⟩, fun k ⟨hk0, hk⟩ ↦ by_contra fun hlt ↦ ?_⟩
+  have h1 := ((hp.coprime_iff_not_dvd).mpr (Nat.not_dvd_of_pos_of_lt hk0 (by omega))).symm ▸
+    hgcd k p hk hper 1
+  have h2 : Nat.bell 2 = 2 := by
+    rw [Nat.bell_succ]; simp [Finset.Iic_eq_Icc, Finset.sum_Icc_succ_top]
+  simp only [b, Nat.bell_one, h2] at h1
+  rcases eq_or_lt_of_le hn with rfl | h3
+  · norm_num at h1
+  · rw [Nat.mod_eq_of_lt h3, Nat.mod_eq_of_lt (by omega)] at h1; omega
+
 @[category test, AMS 11]
-theorem a_1 : a 1 = 1 := by
-  sorry
+theorem a_1 : a 1 = 1 :=
+  IsLeast.csInf_eq ⟨⟨Nat.one_pos, fun _ ↦ by simp [b, Nat.mod_one]⟩, fun _ hk ↦ hk.1⟩
 
 @[category test, AMS 11]
 theorem a_2 : a 2 = 3 := by
-  sorry
+  refine period_eq_prime (by omega) (by decide) fun m ↦ ?_
+  have h0 := (touchard_mod_2_3 m).1; have h1 := (touchard_mod_2_3 (m + 1)).1
+  simp only [Nat.add_assoc] at h0 h1; dsimp [b] at *; omega
 
 @[category test, AMS 11]
 theorem a_3 : a 3 = 13 := by
-  sorry
+  refine period_eq_prime (by omega) (by decide) fun m ↦ ?_
+  have h (k : ℕ) := (touchard_mod_2_3 (m + k)).2
+  have := h 0; have := h 1; have := h 2; have := h 3; have := h 4; have := h 5
+  have := h 6; have := h 7; have := h 8; have := h 9; have := h 10
+  simp only [Nat.add_assoc] at *; dsimp [b] at *; omega
 
 @[category test, AMS 11]
 theorem a_4 : a 4 = 12 := by
