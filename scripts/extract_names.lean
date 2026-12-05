@@ -109,8 +109,9 @@ structure TheoremInfo where
   open statements (declarations proved by `sorry`) it reaches, `native` for native
   evaluation, other axioms by name; see `FormalConjectures.Metadata.restsOn`. Only
   recorded for a proof whose own term has no `sorry`, and omitted from the JSON when
-  empty. A declaration proved by `sorry` itself is not recorded here, since `restsOn` would
-  only list the declaration itself: it has `hasSorryFreeProof := false`. -/
+  empty. A declaration whose own proof, or a generated auxiliary of it, is `sorry` is not
+  recorded here, since `restsOn` would list the declaration itself: it has
+  `hasSorryFreeProof := false`. -/
   restsOn : List String
   subsets : List String
   /-- The kind of question (`"yes_no"` or `"value"`) if the declaration carries the

@@ -39,6 +39,28 @@ theorem proved : 2 = 2 := rfl
 
 theorem computed : 2 + 2 = 4 := by native_decide
 
+/-- Lean puts the `sorry` in a generated auxiliary (`viaAux._proof_1_1`). -/
+theorem viaAux : True := by
+  as_aux_lemma =>
+    exact sorry
+
+/-- Auxiliary `sorry`, and it also uses an open statement. -/
+theorem viaAuxAndOpen : True ∧ (1 = 1) := by
+  as_aux_lemma =>
+    exact ⟨sorry, stated⟩
+
+/-- Well-founded recursion whose `decreasing_by` is `sorry`. The `sorry` is
+inlined into the definition, so `hasOwnSorry` already sees it. -/
+def viaDecreasing : Nat → Nat
+  | 0 => 0
+  | n + 1 => viaDecreasing n
+decreasing_by
+  sorry
+
+/-- A finished-looking proof that only uses a declaration whose `sorry` is in an
+auxiliary. -/
+theorem usesViaAux : True := viaAux
+
 end OpenStepsTest
 
 open Lean FormalConjectures.Metadata in
@@ -46,20 +68,48 @@ run_meta do
   -- A proof that reaches an open statement names it, through any number of steps.
   guard <| (← openSteps ``OpenStepsTest.reduction) == #[``OpenStepsTest.stated]
   guard <| (← openSteps ``OpenStepsTest.twoSteps) == #[``OpenStepsTest.stated]
-  -- An open statement does not list itself, and a finished proof rests on nothing.
+  -- An open statement does not list itself, even when the `sorry` is in an auxiliary
+  -- that `userFacingName` maps back to the declaration, and a finished proof rests on
+  -- nothing.
   guard <| (← openSteps ``OpenStepsTest.stated) == #[]
+  guard <| (← openSteps ``OpenStepsTest.viaAux) == #[]
+  guard <| (← openSteps ``OpenStepsTest.viaAuxAndOpen) == #[``OpenStepsTest.stated]
+  guard <| (← openSteps ``OpenStepsTest.viaDecreasing) == #[]
+  guard <| (← openSteps ``OpenStepsTest.usesViaAux) == #[``OpenStepsTest.viaAux]
   guard <| (← openSteps ``OpenStepsTest.proved) == #[]
-  -- `hasOwnSorry` is about the declaration alone, not what it reaches.
+  -- `hasOwnSorry` is about the declaration alone, not what it reaches, and not a
+  -- generated auxiliary.
   guard <| (← hasOwnSorry ``OpenStepsTest.stated)
   guard <| (← hasOwnSorry ``OpenStepsTest.alsoOpen)
+  guard <| (← hasOwnSorry ``OpenStepsTest.viaDecreasing)
   guard <| !(← hasOwnSorry ``OpenStepsTest.reduction)
   guard <| !(← hasOwnSorry ``OpenStepsTest.proved)
+  guard <| !(← hasOwnSorry ``OpenStepsTest.viaAux)
+  guard <| !(← hasOwnSorry ``OpenStepsTest.viaAuxAndOpen)
+  guard <| !(← hasOwnSorry ``OpenStepsTest.usesViaAux)
   -- `restsOn` adds what is beyond the standard axioms; native evaluation shows as `native`.
   guard <| (← restsOn ``OpenStepsTest.reduction) == #["OpenStepsTest.stated"]
-  -- A declaration whose own proof is `sorry` lists itself, so an empty result is never
-  -- returned for an open statement. Its other open steps follow.
+  -- A declaration whose own proof is `sorry`, or whose `sorry` lives in an auxiliary
+  -- of its own, lists itself, so an empty result is never returned for an open
+  -- statement. Its other open steps follow.
   guard <| (← restsOn ``OpenStepsTest.stated) == #["OpenStepsTest.stated"]
   guard <| (← restsOn ``OpenStepsTest.alsoOpen) ==
     #["OpenStepsTest.alsoOpen", "OpenStepsTest.stated"]
+  guard <| (← restsOn ``OpenStepsTest.viaAux) == #["OpenStepsTest.viaAux"]
+  guard <| (← restsOn ``OpenStepsTest.viaAuxAndOpen) ==
+    #["OpenStepsTest.viaAuxAndOpen", "OpenStepsTest.stated"]
+  guard <| (← restsOn ``OpenStepsTest.viaDecreasing) == #["OpenStepsTest.viaDecreasing"]
+  guard <| (← restsOn ``OpenStepsTest.usesViaAux) == #["OpenStepsTest.viaAux"]
   guard <| (← restsOn ``OpenStepsTest.proved) == #[]
   guard <| (← restsOn ``OpenStepsTest.computed) == #["native"]
+  -- `restsOn` is empty exactly when `#print axioms` shows only `standardAxioms`
+  -- (no `sorryAx`, no native or other axioms).
+  let fixtures : Array Name :=
+    #[``OpenStepsTest.stated, ``OpenStepsTest.reduction, ``OpenStepsTest.twoSteps,
+      ``OpenStepsTest.alsoOpen, ``OpenStepsTest.proved, ``OpenStepsTest.computed,
+      ``OpenStepsTest.viaAux, ``OpenStepsTest.viaAuxAndOpen,
+      ``OpenStepsTest.viaDecreasing,
+      ``OpenStepsTest.usesViaAux]
+  for n in fixtures do
+    let onlyStandard := (← collectAxioms n).all (standardAxioms.contains ·)
+    guard <| (← restsOn n).isEmpty == onlyStandard
