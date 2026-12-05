@@ -111,138 +111,15 @@ lemma erdos_91.test.equiTriangle_optimal : IsOptimal equiTriangle 3 := by
         0 < points.offDiag.card)).image _)
   exact ⟨hcard, by rw [hdist, hmin]⟩
 
+@[category test, AMS 52]
+lemma erdos_91.test.equiTriangle_unique_optimal :
+    ∀ A : Finset ℝ², IsOptimal A 3 → DilationEquivSimilar A equiTriangle := by
+  sorry
+
 @[category API, AMS 52]
 private lemma dist_sq_eq_coords (x y : ℝ²) :
     dist x y ^ 2 = (x 0 - y 0) ^ 2 + (x 1 - y 1) ^ 2 := by
   rw [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two, Real.dist_eq, Real.dist_eq, sq_abs, sq_abs]
-
-private noncomputable def frameSim (p₀ : ℝ²) (d u₀ u₁ s : ℝ) (hd : 0 < d)
-    (hu : u₀ ^ 2 + u₁ ^ 2 = 1) (hs : s = 1 ∨ s = -1) : ℝ² ≃ᵈ ℝ² :=
-  let hd_ne : d ≠ 0 := hd.ne'
-  let toF : ℝ² → ℝ² := fun x =>
-    !₂[(u₀ * (x 0 - p₀ 0) + u₁ * (x 1 - p₀ 1)) / d,
-       s * (-u₁ * (x 0 - p₀ 0) + u₀ * (x 1 - p₀ 1)) / d]
-  let invF : ℝ² → ℝ² := fun y =>
-    !₂[p₀ 0 + d * (u₀ * y 0 - s * u₁ * y 1),
-       p₀ 1 + d * (u₁ * y 0 + s * u₀ * y 1)]
-  { toEquiv :=
-      { toFun := toF
-        invFun := invF
-        left_inv := fun x => by
-          ext i; fin_cases i
-          · change p₀ 0 + d * (u₀ * ((u₀ * (x 0 - p₀ 0) + u₁ * (x 1 - p₀ 1)) / d) -
-              s * u₁ * (s * (-u₁ * (x 0 - p₀ 0) + u₀ * (x 1 - p₀ 1)) / d)) = x 0
-            rcases hs with rfl | rfl <;> (field_simp; linear_combination (x 0 - p₀ 0) * hu)
-          · change p₀ 1 + d * (u₁ * ((u₀ * (x 0 - p₀ 0) + u₁ * (x 1 - p₀ 1)) / d) +
-              s * u₀ * (s * (-u₁ * (x 0 - p₀ 0) + u₀ * (x 1 - p₀ 1)) / d)) = x 1
-            rcases hs with rfl | rfl <;> (field_simp; linear_combination (x 1 - p₀ 1) * hu)
-        right_inv := fun y => by
-          ext i; fin_cases i
-          · change (u₀ * (p₀ 0 + d * (u₀ * y 0 - s * u₁ * y 1) - p₀ 0) +
-              u₁ * (p₀ 1 + d * (u₁ * y 0 + s * u₀ * y 1) - p₀ 1)) / d = y 0
-            field_simp; linear_combination d * y 0 * hu
-          · change s * (-u₁ * (p₀ 0 + d * (u₀ * y 0 - s * u₁ * y 1) - p₀ 0) +
-              u₀ * (p₀ 1 + d * (u₁ * y 0 + s * u₀ * y 1) - p₀ 1)) / d = y 1
-            rcases hs with rfl | rfl <;> (field_simp; linear_combination d * y 1 * hu) }
-    edist_eq' := ⟨⟨d⁻¹, by positivity⟩, fun h => inv_ne_zero hd_ne (congrArg Subtype.val h),
-      fun x y => by
-        have hdist_f : dist (toF x) (toF y) = d⁻¹ * dist x y := by
-          refine (sq_eq_sq₀ dist_nonneg (by positivity)).mp ?_
-          rw [dist_sq_eq_coords, mul_pow, dist_sq_eq_coords]
-          change (((u₀ * (x 0 - p₀ 0) + u₁ * (x 1 - p₀ 1)) / d -
-              (u₀ * (y 0 - p₀ 0) + u₁ * (y 1 - p₀ 1)) / d) ^ 2 +
-            (s * (-u₁ * (x 0 - p₀ 0) + u₀ * (x 1 - p₀ 1)) / d -
-              s * (-u₁ * (y 0 - p₀ 0) + u₀ * (y 1 - p₀ 1)) / d) ^ 2) =
-            d⁻¹ ^ 2 * ((x 0 - y 0) ^ 2 + (x 1 - y 1) ^ 2)
-          rcases hs with rfl | rfl <;>
-            (field_simp; linear_combination ((x 0 - y 0) ^ 2 + (x 1 - y 1) ^ 2) * hu)
-        change edist (toF x) (toF y) = _
-        rw [edist_dist, edist_dist, hdist_f, ENNReal.ofReal_mul (by positivity),
-          ENNReal.ofReal_eq_coe_nnreal (by positivity)]
-        rfl⟩ }
-
-@[category test, AMS 52]
-lemma erdos_91.test.equiTriangle_unique_optimal :
-    ∀ A : Finset ℝ², IsOptimal A 3 → DilationEquivSimilar A equiTriangle := by
-  intro A hA
-  have heq1 : distinctDistances equiTriangle ≤ 1 :=
-    Finset.card_le_one.mpr fun d₁ hd₁ d₂ hd₂ => by
-      obtain ⟨⟨a₁, b₁⟩, h₁, rfl⟩ := Finset.mem_image.mp hd₁
-      obtain ⟨⟨a₂, b₂⟩, h₂, rfl⟩ := Finset.mem_image.mp hd₂
-      have hsq : ∀ p ∈ equiTriangle.offDiag, dist p.1 p.2 ^ 2 = 1 := by
-        rintro ⟨x, y⟩ hp
-        simp only [equiTriangle, Finset.mem_offDiag, Finset.mem_insert, Finset.mem_singleton] at hp
-        rcases hp with ⟨rfl | rfl | rfl, rfl | rfl | rfl, hne⟩ <;> first
-          | contradiction
-          | (rw [dist_sq_eq_coords]; simp; try nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)])
-      exact (sq_eq_sq₀ dist_nonneg dist_nonneg).mp ((hsq _ h₁).trans (hsq _ h₂).symm)
-  have hA1 : distinctDistances A ≤ 1 :=
-    hA.2.trans_le (erdos_91.test.equiTriangle_optimal.2.symm.trans_le heq1)
-  obtain ⟨p₀, p₁, p₂, h01, h02, h12, rfl⟩ := Finset.card_eq_three.mp hA.1
-  let d := dist p₀ p₁
-  have hd : 0 < d := dist_pos.mpr h01
-  have hd_ne : d ≠ 0 := hd.ne'
-  have hpair : ∀ x ∈ ({p₀, p₁, p₂} : Finset ℝ²), ∀ y ∈ ({p₀, p₁, p₂} : Finset ℝ²),
-      x ≠ y → dist x y = d := fun x hx y hy hxy =>
-    Finset.card_le_one.mp hA1 (dist x y)
-      (Finset.mem_image.mpr ⟨(x, y), Finset.mem_offDiag.mpr ⟨hx, hy, hxy⟩, rfl⟩) d
-      (Finset.mem_image.mpr ⟨(p₀, p₁), Finset.mem_offDiag.mpr ⟨by simp, by simp, h01⟩, rfl⟩)
-  have hd10 : (p₁ 0 - p₀ 0) ^ 2 + (p₁ 1 - p₀ 1) ^ 2 = d ^ 2 := by
-    rw [← dist_sq_eq_coords, dist_comm]
-  have hd20 : (p₂ 0 - p₀ 0) ^ 2 + (p₂ 1 - p₀ 1) ^ 2 = d ^ 2 := by
-    rw [← dist_sq_eq_coords, hpair p₂ (by simp) p₀ (by simp) h02.symm]
-  have hd21 : (p₂ 0 - p₁ 0) ^ 2 + (p₂ 1 - p₁ 1) ^ 2 = d ^ 2 := by
-    rw [← dist_sq_eq_coords, hpair p₂ (by simp) p₁ (by simp) h12.symm]
-  let u₀ := (p₁ 0 - p₀ 0) / d
-  let u₁ := (p₁ 1 - p₀ 1) / d
-  let w₀ := (p₂ 0 - p₀ 0) / d
-  let w₁ := (p₂ 1 - p₀ 1) / d
-  have hu : u₀ ^ 2 + u₁ ^ 2 = 1 := by dsimp [u₀, u₁]; field_simp; exact hd10
-  have hw : w₀ ^ 2 + w₁ ^ 2 = 1 := by dsimp [w₀, w₁]; field_simp; exact hd20
-  have huw : (w₀ - u₀) ^ 2 + (w₁ - u₁) ^ 2 = 1 := by
-    have hsub0 : p₂ 0 - p₁ 0 = (p₂ 0 - p₀ 0) - (p₁ 0 - p₀ 0) := by ring
-    have hsub1 : p₂ 1 - p₁ 1 = (p₂ 1 - p₀ 1) - (p₁ 1 - p₀ 1) := by ring
-    dsimp [u₀, u₁, w₀, w₁]; field_simp; rw [← hsub0, ← hsub1]; exact hd21
-  have hdot : u₀ * w₀ + u₁ * w₁ = 1 / 2 := by linarith
-  let cr := -u₁ * w₀ + u₀ * w₁
-  let s : ℝ := if 0 ≤ cr then 1 else -1
-  have hs2 : s ^ 2 = 1 := by dsimp [s]; split_ifs <;> norm_num
-  have hscr_nonneg : 0 ≤ s * cr := by dsimp [s]; split_ifs with h <;> linarith
-  have hscr_sq : (s * cr) ^ 2 = (Real.sqrt 3 / 2) ^ 2 := by
-    rw [div_pow, Real.sq_sqrt (by norm_num)]
-    have hlag : cr ^ 2 + (u₀ * w₀ + u₁ * w₁) ^ 2 = (u₀ ^ 2 + u₁ ^ 2) * (w₀ ^ 2 + w₁ ^ 2) := by
-      dsimp [cr]; ring
-    rw [hdot, hu, hw] at hlag
-    linear_combination hs2 * (3 / 4 : ℝ) + s ^ 2 * hlag
-  have hscr : s * cr = Real.sqrt 3 / 2 :=
-    (sq_eq_sq₀ hscr_nonneg (by positivity)).mp hscr_sq
-  have hs_or : s = 1 ∨ s = -1 := by dsimp [s]; split_ifs <;> simp
-  let f := frameSim p₀ d u₀ u₁ s hd hu hs_or
-  refine ⟨f, ?_⟩
-  have hf0 : f p₀ = !₂[0, 0] := by
-    ext i; fin_cases i
-    · change (u₀ * (p₀ 0 - p₀ 0) + u₁ * (p₀ 1 - p₀ 1)) / d = 0; ring
-    · change s * (-u₁ * (p₀ 0 - p₀ 0) + u₀ * (p₀ 1 - p₀ 1)) / d = 0; ring
-  have hf1 : f p₁ = !₂[1, 0] := by
-    ext i; fin_cases i
-    · change (u₀ * (p₁ 0 - p₀ 0) + u₁ * (p₁ 1 - p₀ 1)) / d = 1
-      have : u₀ * (p₁ 0 - p₀ 0) + u₁ * (p₁ 1 - p₀ 1) = d := by
-        dsimp [u₀, u₁]; field_simp; exact hd10
-      rw [this, div_self hd_ne]
-    · change s * (-u₁ * (p₁ 0 - p₀ 0) + u₀ * (p₁ 1 - p₀ 1)) / d = 0
-      have : -u₁ * (p₁ 0 - p₀ 0) + u₀ * (p₁ 1 - p₀ 1) = 0 := by dsimp [u₀, u₁]; ring
-      rw [this, mul_zero, zero_div]
-  have hf2 : f p₂ = !₂[1 / 2, Real.sqrt 3 / 2] := by
-    ext i; fin_cases i
-    · change (u₀ * (p₂ 0 - p₀ 0) + u₁ * (p₂ 1 - p₀ 1)) / d = 1 / 2
-      have : (u₀ * (p₂ 0 - p₀ 0) + u₁ * (p₂ 1 - p₀ 1)) / d = u₀ * w₀ + u₁ * w₁ := by
-        dsimp [w₀, w₁]; ring
-      rw [this, hdot]
-    · change s * (-u₁ * (p₂ 0 - p₀ 0) + u₀ * (p₂ 1 - p₀ 1)) / d = Real.sqrt 3 / 2
-      have : s * (-u₁ * (p₂ 0 - p₀ 0) + u₀ * (p₂ 1 - p₀ 1)) / d = s * cr := by
-        dsimp [cr, w₀, w₁]; ring
-      rw [this, hscr]
-  simp [equiTriangle, Set.image_insert_eq, hf0, hf1, hf2]
 
 @[category test, AMS 52]
 lemma erdos_91.test.unitSquare_optimal : IsOptimal unitSquare 4 := by

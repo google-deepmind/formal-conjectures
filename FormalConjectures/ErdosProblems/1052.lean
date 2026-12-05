@@ -56,13 +56,13 @@ Formal proof linked here provided by AlphaProof.
 theorem even_of_isUnitaryPerfect (n : ℕ) (hn : IsUnitaryPerfect n) : Even n := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Subbarao and Warren [SuWa66] classified all unitary perfect numbers $n$ with $2$-adic valuation
 $v_2(n) \le 2$, proving that $6$, $60$, and $90$ are the only such unitary perfect numbers.
 -/
-@[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/Viking78Bot/erdos-formal-proofs/blob/abe3ac662a0de6c5c5d42a8e0c358e7e98f36f3d/ErdosFormalProofs/Erdos1052.lean#L420"]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000058&version=1"]
 theorem erdos_1052.variants.subbarao_warren (n : ℕ) :
     (IsUnitaryPerfect n ∧ n.factorization 2 ≤ 2) ↔ n ∈ ({6, 60, 90} : Set ℕ) := by
   sorry
