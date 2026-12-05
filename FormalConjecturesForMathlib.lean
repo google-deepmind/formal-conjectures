@@ -147,8 +147,10 @@ public import FormalConjecturesForMathlib.Data.Finset.Prod
 public import FormalConjecturesForMathlib.Data.Finset.ReciprocalSum
 public import FormalConjecturesForMathlib.Data.Int.IntermediateValue
 public import FormalConjecturesForMathlib.Data.Int.Order.Basic
+public import FormalConjecturesForMathlib.Data.Nat.Digits.Powers
 public import FormalConjecturesForMathlib.Data.Nat.Factorization.Basic
 public import FormalConjecturesForMathlib.Data.Nat.Full
+public import FormalConjecturesForMathlib.Data.Nat.GreedyGeometricBlock
 public import FormalConjecturesForMathlib.Data.Nat.Init
 public import FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac
 public import FormalConjecturesForMathlib.Data.Nat.PerfectPower
