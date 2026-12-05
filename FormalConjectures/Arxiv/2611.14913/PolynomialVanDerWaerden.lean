@@ -26,7 +26,7 @@ is a value of $P$ at an integer.
 
 Kumthekar, Gasarch, Regli and Whitehouse show that the least constant $C_4$ with
 $W(ex^2 + fx; 4) \le C_4(|e| + |f|) + 1$ for all nonzero $ex^2 + fx$ satisfies
-$57 \le C_4 \le 64$, and ask for its value.
+$57 \le C_4 \le 64$, and ask for its value. The lower bound comes from $W(x^2; 4) = 58$.
 
 *References:*
 - [arxiv/2611.14913](https://arxiv.org/abs/2611.14913)
@@ -84,16 +84,6 @@ nonzero polynomial $ex^2 + fx$? -/
 @[category research open, question value, AMS 5 11]
 theorem optimal_coefficient :
     IsLeast {C : ℝ | IsLinearCoefficient C} optimal_coefficient.answer := by
-  sorry
-
-/-- Kumthekar, Gasarch, Regli and Whitehouse: the coefficient $64$ works. -/
-@[category research solved, AMS 5 11]
-theorem optimal_coefficient.variants.upper : IsLinearCoefficient 64 := by
-  sorry
-
-/-- No coefficient below $57$ works, since $W(x^2; 4) = 58$. -/
-@[category research solved, AMS 5 11]
-theorem optimal_coefficient.variants.lower : ∀ C : ℝ, IsLinearCoefficient C → 57 ≤ C := by
   sorry
 
 end Arxiv.«2611.14913»
