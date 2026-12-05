@@ -216,6 +216,17 @@ theorem unitary_orbit_amplification :
       orbitDist (amplify k A) (amplify k B) = orbitDist A B := by
   sorry
 
+/-- Finite repetition preserves the orbit distance of two normal matrices when each has at most
+three distinct eigenvalues, with arbitrary multiplicities.
+[Three-eigenvalue statement](https://github.com/frido22/formal-conjectures/blob/4e41c9f7fde66a34126922d1e5828a6c62ccfbd5/AmplificationProof.lean#L31-L36). -/
+@[category research solved, AMS 15 47, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000006&version=1"]
+theorem unitary_orbit_amplification.variants.three_spectral_values {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
+    (A B : Mat (Fin n)) (hA : IsStarNormal A) (hB : IsStarNormal B)
+    (ha : (spectrum ℂ A).ncard ≤ 3) (hb : (spectrum ℂ B).ncard ≤ 3) :
+    orbitDist (amplify k A) (amplify k B) = orbitDist A B := by
+  sorry
+
 /-- Marcoux and Zhang, Theorem 5.3. Finite repetition preserves the orbit distance of
 two normal matrices of order two. -/
 @[category research solved, AMS 15 47]
