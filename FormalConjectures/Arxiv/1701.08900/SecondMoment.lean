@@ -37,24 +37,29 @@ namespace Arxiv.«1701.08900»
 
 open StableMarriage.Unbalanced
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Pittel conjectures that if $d_n \ge 1$ and $d_n/n \to 0$, then the second moment of the number
 $S_n$ of stable matchings is $O((\mathbb{E}[S_n])^2)$. The bound may depend on the sequence $d_n$.
 -/
-@[category research open, AMS 5 60 91]
-theorem second_moment (d : ℕ → ℕ) (hd : ∀ n, 1 ≤ d n)
-    (hd_limit : Tendsto (fun n ↦ (d n : ℝ) / n) atTop (𝓝 0)) :
-    ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,
-      secondMomentNumStableMatchings n (n + d n) ≤
-        C * (expectedNumStableMatchings n (n + d n)) ^ 2 := by
+@[category research solved, AMS 5 60 91,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/e9d5fe02a609187db84fd7e2d27c0199b09d4fd0/arxiv-1701-08900-second-moment"]
+theorem second_moment :
+    ¬ (∀ (d : ℕ → ℕ), (∀ n, 1 ≤ d n) →
+      Tendsto (fun n ↦ (d n : ℝ) / n) atTop (𝓝 0) →
+      ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,
+        secondMomentNumStableMatchings n (n + d n) ≤
+          C * (expectedNumStableMatchings n (n + d n)) ^ 2) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Pittel's second-moment conjecture for a market with exactly one more worker than firm. -/
-@[category research open, AMS 5 60 91]
+@[category research solved, AMS 5 60 91,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/e9d5fe02a609187db84fd7e2d27c0199b09d4fd0/arxiv-1701-08900-second-moment"]
 theorem second_moment_one_extra_worker :
-    ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,
+    ¬ (∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,
       secondMomentNumStableMatchings n (n + 1) ≤
-        C * (expectedNumStableMatchings n (n + 1)) ^ 2 := by
+        C * (expectedNumStableMatchings n (n + 1)) ^ 2) := by
   sorry
 
 end Arxiv.«1701.08900»
