@@ -84,7 +84,8 @@ finite generating set $X$ is a visibly pushdown language, then $G$ is finite.
 The paper also assumes $G \neq 1$, which is not needed here. It concludes as well that the word
 problem is regular, which then follows from Anisimov's theorem.
 -/
-@[category research solved, AMS 20 68]
+@[category research solved, AMS 20 68, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000095"]
 theorem finite_of_isVPL_preimage_one (X : Set G) (hX : X.Finite)
     (hgen : Subgroup.closure X = ⊤) (h : (preimage X {1}).IsVPL) : Finite G := by
   sorry
