@@ -49,6 +49,7 @@ def IsSubsetSumAntichain (A : Finset ℕ) : Prop :=
 noncomputable def maxAntichainCard (n : ℕ) : ℕ :=
   sSup {k | ∃ A ⊆ Finset.Icc 1 n, IsSubsetSumAntichain A ∧ A.card = k}
 
+set_option linter.style.formal_proof_palomar false in
 /--
 What is the size of the largest $A\subseteq \{1,\ldots,n\}$ such that in the set
 $$\left\{ \sum_{a\in S} a : \emptyset\neq S\subseteq A\right\}$$
@@ -60,7 +61,9 @@ and Sárközy [ELRSS99] (see `erdos_882.variants.lower_bound`), while
 [Erdős Problem 1](https://www.erdosproblems.com/1) gives
 $\lvert A\rvert \leq \log_2 n + \tfrac{1}{2}\log_2\log n + O(1)$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/c3bd4481fd23e549adf4c854dd89b5eae194c3b1/FormalConjecturesProofs/Erdos882FC.lean#L386"]
 theorem erdos_882 :
     Filter.Tendsto (fun n : ℕ => (maxAntichainCard n : ℝ) / Real.logb 2 n)
       Filter.atTop (nhds 1) := by
@@ -145,10 +148,13 @@ theorem erdos_882.variants.sandor (m : ℕ) (hm : 1 ≤ m) :
     IsSubsetSumAntichain ((Finset.range m).image (fun i => 2 ^ i + m * 2 ^ m)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The greedy algorithm shows that $\lvert A\rvert \geq (1-o(1))\log_3 n$ is possible.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/c3bd4481fd23e549adf4c854dd89b5eae194c3b1/FormalConjecturesProofs/Erdos882FC.lean#L398"]
 theorem erdos_882.variants.greedy :
     ∀ᶠ n : ℕ in Filter.atTop, (Real.logb 3 n - 1 : ℝ) ≤ (maxAntichainCard n : ℝ) := by
   sorry
