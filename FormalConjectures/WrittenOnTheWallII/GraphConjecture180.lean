@@ -21,7 +21,7 @@ public import FormalConjecturesUtil
 # Written on the Wall II - Conjecture 180
 
 *Reference:*
-[E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html#conj180)
+[E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
 -/
 
 @[expose] public section
@@ -33,7 +33,7 @@ open SimpleGraph
 variable {α : Type*} [Fintype α] [DecidableEq α] [Nontrivial α]
 
 /--
-WOWII [Conjecture 180](http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html#conj180):
+WOWII [Conjecture 180](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html):
 
 For a simple connected graph $G$ on at least two vertices,
 $$L_s(G) + b(G) \ge 1 + \alpha(G) + \max_v \operatorname{dist}_{\mathrm{even}}(v),$$

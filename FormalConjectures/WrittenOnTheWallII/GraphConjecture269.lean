@@ -21,7 +21,10 @@ public import FormalConjecturesUtil
 # Written on the Wall II - Conjecture 269
 
 *Reference:*
-[E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html#conj269)
+[E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+
+The register (last updated 2 December 2026) lists this conjecture as open. A counterexample was
+submitted on 27 November 2026 and has not been reviewed.
 -/
 
 @[expose] public section
@@ -33,7 +36,7 @@ open SimpleGraph
 variable {α : Type*} [Fintype α] [DecidableEq α] [Nontrivial α]
 
 /--
-WOWII [Conjecture 269](http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html#conj269):
+WOWII [Conjecture 269](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html):
 
 For a simple connected $C_4$-free graph $G$,
 $$\gamma_t(G) \ge \left\lceil 1 + \operatorname{dist}_{\mathrm{avg}}(C) \right\rceil,$$

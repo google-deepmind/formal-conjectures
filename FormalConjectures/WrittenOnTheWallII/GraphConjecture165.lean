@@ -21,7 +21,10 @@ public import FormalConjecturesUtil
 # Written on the Wall II - Conjecture 165
 
 *Reference:*
-[E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html#conj165)
+[E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+
+The register (last updated 2 December 2026) lists this conjecture as open. A proof was submitted on
+27 November 2026 and has not been reviewed.
 -/
 
 @[expose] public section
@@ -33,7 +36,7 @@ open SimpleGraph
 variable {α : Type*} [Fintype α] [DecidableEq α] [Nonempty α]
 
 /--
-WOWII [Conjecture 165](http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html#conj165):
+WOWII [Conjecture 165](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html):
 
 For a simple connected graph $G$,
 $$L_s(G) \ge \left\lceil \sqrt{2 |N(M) \setminus M|} \right\rceil,$$
