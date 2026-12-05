@@ -90,19 +90,21 @@ lemma exists_hasAddVCNDimAtMost_n_of_convex_rn_add_one (n : ℕ) (hn : 1 ≤ n) 
 /-- For every $n \ge 1$ there exists some $d$ such that every convex set in $\mathbb R^{n + 1}$ has
 $\mathrm{VC}_n$ dimension at most $d$.
 
-The bound can be taken to be $d = c^n$ for some constant $c \ge 2$ independent of $n$.
+The bound can be taken to be $d = c^n$ for some constant $c \ge 2$ independent of $n$
+(in fact $d = 2$ suffices for all $n \ge 2$ and $d = 3$ suffices for all $n \ge 1$).
 -/
-@[category research open, AMS 5 52]
+@[category research solved, AMS 5 52]
 lemma exists_exponential_bound_hasAddVCNDimAtMost_n_of_convex_rn_add_one :
     ∃ c : ℕ, 2 ≤ c ∧ ∀ (n : ℕ) (hn : 1 ≤ n),
-      ∀ C : Set (Fin (n + 1) → ℝ), Convex ℝ C → HasAddVCNDimAtMost C n (c ^ n) := sorry
+      ∀ C : Set (Fin (n + 1) → ℝ), Convex ℝ C → HasAddVCNDimAtMost C n (c ^ n) :=
+  VCDimConvexLib.exists_exponential_bound_vcn_convex
 
 /-- Is it true that, for all $n$, every convex set in $\mathbb R^{n + 1}$ has
 $\mathrm{VC}_n$ dimension at most 3? -/
-@[category research open, question, AMS 5 52]
+@[category research solved, question, AMS 5 52]
 lemma hasAddVCNDimAtMost_n_two_of_convex_rn_add_one :
     ∀ ⦃n : ℕ⦄, n ≠ 0 → ∀ ⦃C : Set (EuclideanSpace ℝ (Fin (n + 1)))⦄,
-      Convex ℝ C → HasAddVCNDimAtMost C n 3 := by
-  sorry
+      Convex ℝ C → HasAddVCNDimAtMost C n 3 :=
+  fun _ hn _ hC => VCDimConvexLib.hasAddVCNDimAtMost_three_of_convex_euclidean hn hC
 
 end VCDimConvex
