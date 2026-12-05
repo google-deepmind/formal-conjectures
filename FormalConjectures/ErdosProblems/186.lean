@@ -88,8 +88,11 @@ theorem erdos_186.variants.pham_zakharov :
     ∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in atTop, (F N : ℝ) ≤ (N : ℝ) ^ ((1 : ℝ) / 4 + ε) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- The lower bound $N^{1/4}\ll F(N)$ is due to Bosznay [Bo89]. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/dac29bb65486033b6081a6ef2dcd3a900966f577/FormalConjecturesProofs/Erdos186FC.lean#L167"]
 theorem erdos_186.variants.bosznay :
     ∃ c : ℝ, 0 < c ∧ ∀ᶠ N : ℕ in atTop, c * (N : ℝ) ^ ((1 : ℝ) / 4) ≤ F N := by
   sorry
