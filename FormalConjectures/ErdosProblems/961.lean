@@ -22,6 +22,8 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/961](https://www.erdosproblems.com/961)
+- [Er55d](https://static.renyi.hu/~p_erdos/1955-04.pdf) Erdős, P., On consecutive integers. Nieuw Arch. Wisk. (3) 3 (1955), 124--128.
+- [Er76e](https://publi.math.unideb.hu/paper/3385) Erdős, P., Problems and results on consecutive integers. Publ. Math. Debrecen 23 (1976), 271--282.
 - [Ju74] Jutila, Matti, On numbers with a large prime factor. {II}. J. Indian Math. Soc. (N.S.) (1974), 125--130.
 - [RaSh73](https://eudml.org/doc/urn:eudml:doc:205214) Ramachandra, K. and Shorey, T. N., On gaps between numbers with a large prime factor. Acta Arith. (1973), 99--111.
 -/
@@ -77,7 +79,10 @@ theorem erdos_961 : ∃ C : ℕ, ∀ᶠ k : ℕ in atTop, f k < log k ^ C := by
   sorry
 
 /--
-Erdos [Er55d] proved $f(k) < 3 \frac{k}{\log k}$ for sufficiently large $k$.
+Erdős [Er76e, p. 271] writes that he proved $f(k) < 3 \frac{k}{\log k}$ in [Er55d]. Theorem 1 of
+[Er55d] states $f(k) < c_1 \frac{k}{\log k}$ for a constant $c_1$, and its proof works for any
+$c_1 > 6$. The bound with constant $3$, for sufficiently large $k$, follows from the stronger
+bound of Jutila [Ju74] and Ramachandra--Shorey [RaSh73] below.
 -/
 @[category research solved, AMS 11]
 theorem erdos_961.variants.erdos_upper_bound :
