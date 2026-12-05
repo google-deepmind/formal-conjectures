@@ -56,7 +56,44 @@ variable (K L) in
 @[category textbook, AMS 11]
 lemma exists_quadraticAlgebra_of_isQuadraticExtension [IsQuadraticExtension K L] :
     ∃ a b, Nonempty (L ≃ₐ[K] QuadraticAlgebra K a b) := by
-  sorry
+  have h2 : Module.finrank K L = 2 := IsQuadraticExtension.finrank_eq_two K L
+  have hfin : Module.Finite K L := Module.finite_of_finrank_pos (by omega)
+  have hne : ∃ α : L, α ∉ (⊥ : Subalgebra K L) := by
+    by_contra hall; push Not at hall
+    have htop : LinearMap.range (Algebra.linearMap K L) = ⊤ :=
+      Submodule.eq_top_iff'.mpr fun x ↦ hall x
+    have hle : Module.finrank K L ≤ 1 := by
+      rw [← finrank_top K L, ← htop]
+      exact (LinearMap.finrank_range_le (Algebra.linearMap K L)).trans_eq (Module.finrank_self K)
+    omega
+  obtain ⟨α, hα_mem⟩ := hne
+  let v : Fin 2 → L := ![1, α]
+  have hv : LinearIndependent K v := by
+    rw [Fintype.linearIndependent_iff]; intro g hg
+    simp only [Fin.sum_univ_two, v, Matrix.cons_val_zero, Matrix.cons_val_one] at hg
+    have hg1 : g 1 = 0 := by
+      by_contra h1; apply hα_mem; refine ⟨-(g 1)⁻¹ * g 0, ?_⟩
+      change algebraMap K L _ = α; rw [Algebra.algebraMap_eq_smul_one]
+      have := congr_arg ((g 1)⁻¹ • ·) hg
+      simp only [smul_add, smul_smul, inv_mul_cancel₀ h1, one_smul, smul_zero] at this
+      rw [neg_mul, neg_smul]; exact (eq_neg_of_add_eq_zero_right this).symm
+    have hg0 : g 0 = 0 := by simpa [hg1, Algebra.smul_def] using hg
+    intro i; fin_cases i <;> assumption
+  let B := basisOfLinearIndependentOfCardEqFinrank hv (by rw [Fintype.card_fin, h2])
+  let a : K := B.repr (α * α) 0; let b : K := B.repr (α * α) 1
+  have hα : α * α = a • 1 + b • α := by
+    simpa [B, v, Fin.sum_univ_two, a, b] using (B.sum_repr (α * α)).symm
+  let f : QuadraticAlgebra K a b →ₐ[K] L := QuadraticAlgebra.lift ⟨α, hα⟩
+  have hsurj : Function.Surjective f := by
+    change Function.Surjective f.toLinearMap
+    rw [← LinearMap.range_eq_top, _root_.eq_top_iff, ← B.span_eq, Submodule.span_le]
+    rintro _ ⟨i, rfl⟩; fin_cases i
+    · exact ⟨1, by simp [B, v]⟩
+    · exact ⟨QuadraticAlgebra.omega, by simp [f, B, v]⟩
+  have hinj : Function.Injective f :=
+    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := f.toLinearMap)
+      (by rw [QuadraticAlgebra.finrank_eq_two, h2])).mpr hsurj
+  exact ⟨a, b, ⟨(AlgEquiv.ofBijective f ⟨hinj, hsurj⟩).symm⟩⟩
 
 /-- An algebra `L` is quadratic over a field `K` iff it is isomorphic to the explicit quadratic
 algebra `QuadraticAlgebra K a b` for some `a b : K`. -/
