@@ -41,12 +41,14 @@ noncomputable def minMaximalSidonSet (N : ℕ) : ℕ :=
   sInf (((Icc 1 N).powerset.filter fun (A : Finset ℕ) ↦
     Set.IsMaximalSidonSetIn (A : Set ℕ) N).image card : Set ℕ)
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Does there exist a maximal Sidon set $A\subset \{1,\ldots,N\}$ of size $O(N^{1/3})$?
 
 A question of Erdős, Sárközy, and Sós [ESS94].
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/113ecd64c8ec3d884acf16ef7e60e7f4b36bc0ff/erdos-156"]
 theorem erdos_156 :
     (fun N ↦ (minMaximalSidonSet N : ℝ)) =O[atTop] (fun N ↦ (N : ℝ) ^ (1 / 3 : ℝ)) := by
   sorry
