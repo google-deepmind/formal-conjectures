@@ -86,11 +86,13 @@ theorem conjecture_4_2 (k : ℕ) (hprim : k.Prime) (hodd : Odd k) (hgt : k > 233
 theorem conjecture_4_3 (k : ℕ) (hprim : k.Prime) (hodd : Odd k) (hgt : k > 3119) : 3 * k < S k := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Conjecture 4.4**: Given a natural number $n ∈ ℕ$, for all large enough odd prime $k$ (depending on $n$),
 $nk < S(k)$.
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/113ecd64c8ec3d884acf16ef7e60e7f4b36bc0ff/arxiv-2501-03234"]
 theorem conjecture_4_4 (n : ℕ) : ∀ᶠ (k : ℕ) in Filter.atTop, k.Prime → Odd k → n * k < S k := by
   sorry
 
