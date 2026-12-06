@@ -39,11 +39,13 @@ every critical set of edges has size $>r$
 def SimpleGraph.IsErdos944 (G : SimpleGraph V) (k r : ℕ) : Prop :=  G.IsCritical k ∧
     (∀ (edges : Set (Sym2 V)), G.IsCriticalEdges edges → r < edges.ncard)
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $k \ge 4$ and $r\ge 1$. Must there exist a graph $G$ with chromatic number $k$
  such that every vertex is critical, yet every critical set of edges has size $>r$?
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/113ecd64c8ec3d884acf16ef7e60e7f4b36bc0ff/erdos-944"]
 theorem erdos_944 :
     ∀ k ≥ 4, ∀ r ≥ 1, ∃ (V : Type u) (G : SimpleGraph V), G.IsErdos944 k r := by
   sorry
