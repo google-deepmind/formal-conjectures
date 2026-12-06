@@ -32,6 +32,7 @@ open Filter SimpleGraph
 
 namespace Erdos911
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $\hat{R}(G)$ denote the size Ramsey number, the minimal number of edges $m$ such that there is
 a graph $H$ with $m$ edges that is Ramsey for $G$.
@@ -43,7 +44,8 @@ $$\hat{R}(G) > f(C) e?$$
 Here $\hat{R}(G)$ is `sizeRamsey G G`, and $G$ has at least one vertex (for $n = 0$ the
 inequality fails trivially).
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/113ecd64c8ec3d884acf16ef7e60e7f4b36bc0ff/erdos-911"]
 theorem erdos_911 :
     ∃ f : ℝ → ℝ, Tendsto (fun x ↦ f x / x) atTop atTop ∧
       ∃ C₀ : ℝ, ∀ C ≥ C₀, ∀ (n : ℕ) (G : SimpleGraph (Fin n)), 0 < n →
