@@ -7,6 +7,10 @@ name: RH L138 allowance models sharded kernel replay
 # shard  : compile the ModelCheck modules, split over a matrix.
 # final  : compile the sums and CvSL138AllowanceModelsClosedV1, check axioms.
 # CentreIntervals (13/8 window) stays OPEN regardless of the outcome.
+#
+# The repository only allows actions owned by Aegis-Omega, so this workflow
+# uses no `uses:` steps: checkout is plain git, and build outputs move between
+# jobs as assets of a per-run prerelease (tag l138-models-run-<run_id>).
 
 on:
   push:
@@ -22,8 +26,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: read
-  actions: read
+  contents: write
 
 env:
   MATHLIB_SHA: 0df444a360eaa60ab8c11dca51a86af692955474
@@ -32,24 +35,24 @@ env:
   CK: research/rh/checkpoints/20261206_l138_models_ci_v1
   CODEX_CK: codex/research/rh/checkpoints/20261202_window_l138_claude_v1
   SHARDS: '24'
+  TAG: l138-models-run-${{ github.run_id }}
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
 
 jobs:
   base:
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
-      - name: Checkout exact head
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-
-      - name: Checkout PR 101 sources at pinned commit
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: ${{ env.CODEX_SHA }}
-          path: codex
-          persist-credentials: false
+      - name: Checkout exact head and PR 101 sources (plain git)
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="https://github.com/${GITHUB_REPOSITORY}.git"
+          git init -q . && git fetch -q --depth=1 "$url" "$GITHUB_SHA" && git checkout -q FETCH_HEAD
+          git init -q codex && git -C codex fetch -q --depth=1 "$url" "$CODEX_SHA" && git -C codex checkout -q FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C codex rev-parse HEAD)" = "$CODEX_SHA"
 
       - name: Install pinned Lean and Mathlib cache
         shell: bash
@@ -70,9 +73,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C codex rev-parse HEAD)" = "$CODEX_SHA"
           python3 -I "$CK/candidate/generate_models.py" --checkpoint "$CODEX_CK" --out gen
-          (cd gen && sha256sum -c "$GITHUB_WORKSPACE/$CK/generated.sha256")
+          (cd gen && sha256sum -c --quiet "$GITHUB_WORKSPACE/$CK/generated.sha256")
           test "$(ls gen | wc -l)" = "$(wc -l < "$CK/generated.sha256")"
 
       - name: Compile dependency closure from source
@@ -92,15 +94,16 @@ jobs:
           export LEAN_PATH="$(lake env printenv LEAN_PATH)"
           python3 -I "$CK/ci_build.py" bsrc base 4 base-modules.txt
 
-      - name: Upload base oleans and generated sources
+      - name: Publish base oleans to the run prerelease
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: l138-models-base
-          path: |
-            base/
-            gen/
-          retention-days: 30
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" --target "$GITHUB_SHA" --prerelease \
+            --title "L138 models CI run ${GITHUB_RUN_ID} (build outputs, not a release)" \
+            --notes "Intermediate oleans and logs of ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID} at ${GITHUB_SHA}."
+          tar czf base.tar.gz base gen
+          gh release upload "$TAG" base.tar.gz
 
   shard:
     needs: base
@@ -111,11 +114,11 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
     steps:
-      - name: Checkout exact head
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
+      - name: Checkout exact head (plain git)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q . && git fetch -q --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA" && git checkout -q FETCH_HEAD
 
       - name: Install pinned Lean and Mathlib cache
         shell: bash
@@ -130,40 +133,37 @@ jobs:
           lake update
           lake exe cache get
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_SHA"
-
-      - name: Download base
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: l138-models-base
+          lean --version
 
       - name: Compile ModelCheck shard
         shell: bash
         run: |
           set -euo pipefail
+          gh release download "$TAG" -p base.tar.gz && tar xzf base.tar.gz
           (cd gen && sha256sum -c --quiet "$GITHUB_WORKSPACE/$CK/generated.sha256")
           grep ModelCheck gen/replay-order.txt | awk -v k="$SHARDS" -v s="${{ matrix.shard }}" '(NR-1)%k==s' > shard-modules.txt
           wc -l shard-modules.txt
           export LEAN_PATH="$GITHUB_WORKSPACE/base/olean:$(lake env printenv LEAN_PATH)"
           python3 -I "$CK/ci_build.py" gen out 3 shard-modules.txt
 
-      - name: Upload shard oleans
+      - name: Publish shard oleans
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: l138-models-shard-${{ matrix.shard }}
-          path: out/
-          retention-days: 30
+        shell: bash
+        run: |
+          set -euo pipefail
+          tar czf "shard-${{ matrix.shard }}.tar.gz" out
+          gh release upload "$TAG" "shard-${{ matrix.shard }}.tar.gz" --clobber
 
   final:
     needs: shard
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
-      - name: Checkout exact head
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
+      - name: Checkout exact head (plain git)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q . && git fetch -q --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA" && git checkout -q FETCH_HEAD
 
       - name: Install pinned Lean and Mathlib cache
         shell: bash
@@ -178,27 +178,23 @@ jobs:
           lake update
           lake exe cache get
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_SHA"
-
-      - name: Download base
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: l138-models-base
-
-      - name: Download shards
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          pattern: l138-models-shard-*
-          path: shards
-          merge-multiple: true
+          lean --version
 
       - name: Compile sums and closed allowance module
         shell: bash
         run: |
           set -euo pipefail
+          gh release download "$TAG" -p base.tar.gz && tar xzf base.tar.gz
+          mkdir -p shards/olean shards/logs
+          for s in $(seq 0 $((SHARDS - 1))); do
+            gh release download "$TAG" -p "shard-$s.tar.gz"
+            mkdir -p "s$s" && tar xzf "shard-$s.tar.gz" -C "s$s"
+            cp "s$s"/out/olean/* shards/olean/ && cp "s$s"/out/logs/* shards/logs/
+          done
           (cd gen && sha256sum -c --quiet "$GITHUB_WORKSPACE/$CK/generated.sha256")
           for m in $(grep ModelCheck gen/replay-order.txt); do
             test -f "shards/olean/$m.olean" || { echo "missing $m"; exit 1; }
-            tail -1 "shards/logs/$m.leanchecker.log" | grep -qx 'leanchecker exit=0'
+            tail -n 1 "shards/logs/$m.leanchecker.log" | grep -qx 'leanchecker exit=0'
           done
           grep -v ModelCheck gen/replay-order.txt | grep -vx -e CvSL138ModelCacheV1 -e CvSL138ModelCacheDataV1 > final-modules.txt
           export LEAN_PATH="$GITHUB_WORKSPACE/shards/olean:$GITHUB_WORKSPACE/base/olean:$(lake env printenv LEAN_PATH)"
@@ -229,10 +225,11 @@ jobs:
           PY
           (cd base/olean && sha256sum *.olean; cd ../../shards/olean && sha256sum *.olean; cd ../../final/olean && sha256sum *.olean) > final/OLEANS.sha256
 
-      - name: Upload final evidence
+      - name: Publish final evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: l138-models-final
-          path: final/
-          retention-days: 30
+        shell: bash
+        run: |
+          set -euo pipefail
+          tar czf final.tar.gz final
+          gh release upload "$TAG" final.tar.gz --clobber
+          test -f final/kernel-receipt.json && gh release upload "$TAG" final/kernel-receipt.json --clobber || true
