@@ -23,6 +23,10 @@ public import FormalConjecturesUtil
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Lonely_runner_conjecture)
 - T. Tao, *Some remarks on the lonely runner conjecture*, Contrib. Discrete Math. 13 (2018), 1–31.
+- V. Bonfioli, *The lonely runner conjecture for eight and nine runners: a kernel-checked proof*,
+  https://github.com/ElVec1o/lonely-runner-eight-and-nine-runners,
+  doi:10.5281/zenodo.24359604 (2026) (formalizing Rosenfeld, arXiv:2509.14111 and arXiv:2512.01912,
+  and Trakulthongchai, arXiv:2511.22427).
 - Y. Zhang, *Tight instances of the lonely runner conjecture: one-entry modifications and the
   growth of speeds*, arXiv:2608.13599 (2026).
 - D. H. Silver, *Unconditional computer-assisted proofs and Lean 4 verification of the lonely
@@ -103,8 +107,11 @@ theorem lonely_runner_conjecture.variants.up_to_five_runners (n : ℕ) (hn : 1 �
 
 /--
 **Up to eighteen runners (`n ≤ 17` nonzero speeds; Silver 2026, doi:10.5281/zenodo.24641893).**
-Cases `1 ≤ n ≤ 7` are proved unconditionally in Lean 4 (`SmallLRC.lean`, `LRC4.lean`–`LRC7.lean`
-in `silverdavi/lonely-runner`). Cases `8 ≤ n ≤ 17` are proved by a computer-assisted prime sieve
+Unconditional Lean 4 proofs cover `1 ≤ n ≤ 7` in `silverdavi/lonely-runner` (`SmallLRC.lean`,
+`LRC4.lean`–`LRC7.lean`) and `n = 7, 8` (eight and nine runners) in Bonfioli's formalization
+(`ElVec1o/lonely-runner-eight-and-nine-runners`, doi:10.5281/zenodo.24359604, formalizing
+Rosenfeld arXiv:2509.14111, Trakulthongchai arXiv:2511.22427, and Rosenfeld arXiv:2512.01912).
+In `silverdavi/lonely-runner`, cases `8 ≤ n ≤ 17` are proved by a computer-assisted prime sieve
 with forced divisors $D_{16} = 882{,}161{,}280$ and $D_{17} = 1{,}764{,}322{,}560$ and open
 prime-gate certificates; the Lean 4 master theorems for `8 ≤ n ≤ 17` take those externally checked
 certificates and geometry-of-numbers inputs as hypotheses.
