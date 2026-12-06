@@ -49,10 +49,15 @@ theorem a_3 : a 3 = -1 := by norm_num [a]
 @[category test, AMS 11]
 theorem a_4 : a 4 = 1 := by norm_num [a]
 
+set_option linter.style.formal_proof_palomar false in
 /--
 "This sequence is positive on average, since 1/log(3) > 1/log(4). Do all integers appear
-infinitely often?" - Charles R Greathouse IV, Feb 07 2013-/
-@[category research open, AMS 11]
+infinitely often?" - Charles R Greathouse IV, Feb 07 2013.
+
+The answer is yes: every integer `z` occurs infinitely often as `s_3(n) - s_2(n)`.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/miraleung/formal-conjectures-proofs/blob/1748fe8dcc3c2b9505b7a0cca9d893f4eeb596d3/oeis-180017/Solution.lean"]
 theorem conjecture (z : ℤ) : Set.Infinite {n : ℕ | a n = z} := by
   sorry
 
