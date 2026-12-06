@@ -47,8 +47,10 @@ noncomputable def n (k : ℕ) : ℕ :=
   sInf {m | 2 * k ≤ m ∧ ∃ i0 < k, ¬ (m - i0) ∣ m.choose k ∧
     ∀ i < k, i ≠ i0 → (m - i) ∣ m.choose k}
 
-def erdos_1063.better_upper.answer : ℕ → ℝ := sorry
+noncomputable def erdos_1063.better_upper.answer : ℕ → ℝ :=
+  fun k => Real.exp (12 * (k : ℝ) * Real.log (Real.log k) / Real.log k)
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Estimate $n_k$ by finding a better upper bound than Cambie's
 $n_k \leq k \cdot \operatorname{lcm}(1, \dotsc, k-1)$.
@@ -57,7 +59,8 @@ The comparator takes its least common multiple in `ℕ` and casts the result. Wr
 ascription as `((… ).lcm (fun n : ℕ => n) : ℝ)` instead puts it on the `Finset.lcm`
 application, so the coercion lands on `n` and the `lcm` is taken in `ℝ`, where `lcm` of
 non-zero elements is `1` and the whole comparator collapses to `k`. -/
-@[category research open, question value, AMS 11]
+@[category research solved, question value, AMS 11,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/4374b3ddf98789221d704969d8805f4a186ecc5f/erdos-1063-upper"]
 theorem erdos_1063.better_upper :
     (fun k => (n k : ℝ)) =O[atTop] erdos_1063.better_upper.answer ∧
     erdos_1063.better_upper.answer =o[atTop] fun k =>
