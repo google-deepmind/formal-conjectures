@@ -30,6 +30,9 @@ public import FormalConjecturesUtil
 - [Er46b] Erdős, P., *On sets of distances of {$n$} points*. Amer. Math. Monthly (1946), 248--250.
 - [SoVu08] Solymosi, József and Vu, Van H., *Near optimal bounds for the {E}rdős distinct distances
   problem in high dimensions*. Combinatorica (2008), 113--125.
+- [OAI26] OpenAI, *The higher-dimensional Erdős distinct-distances conjecture*. OpenAI Math Release
+  preprint (2026).
+  https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-higher-dimensional-Erdos-distinct-distances-conjecture-September-23-2026/paper.pdf
 -/
 
 @[expose] public section
@@ -41,12 +44,26 @@ namespace Erdos1083
 
 /--
 Let $d\geq 3$, and let $f_d(n)$ be the minimal $m$ such that every set of $n$ points in $\mathbb{R}^d$ determines at least $m$ distinct distances. Estimate $f_d(n)$ - in particular, is it true that $$f_d(n)=n^{\frac{2}{d}-o(1)}?$$
+
+Yes. OpenAI [OAI26, Theorem 1.1] proved $f_d(n) \ge c_d n^{2/d}$ for all $n \ge 2$
+(`erdos_1083.variants.lower_bound`). The integer grid $\{1, \dots, t\}^d$ gives
+$f_d(n) \ll n^{2/d}$, since its squared distances are integers in $[1, d(t-1)^2]$.
 -/
-@[category research open, question, AMS 52]
+@[category research solved, question, AMS 52]
 theorem erdos_1083 :
     ∀ d : ℕ, 3 ≤ d → ∃ o : ℕ → ℝ, o =o[atTop] (1 : ℕ → ℝ) ∧
       ∀ᶠ n : ℕ in atTop,
         (minimalDistinctDistances (ℝ^d) n : ℝ) = (n : ℝ) ^ ((2 : ℝ) / (d : ℝ) - o n) := by
+  sorry
+
+/--
+OpenAI [OAI26, Theorem 1.1]: for every $d \ge 3$ there is $c_d > 0$ such that every set of
+$n \ge 2$ points in $\mathbb{R}^d$ determines at least $c_d n^{2/d}$ distinct distances.
+-/
+@[category research solved, AMS 52]
+theorem erdos_1083.variants.lower_bound :
+    ∀ d : ℕ, 3 ≤ d → ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 2 ≤ n →
+      c * (n : ℝ) ^ ((2 : ℝ) / d) ≤ minimalDistinctDistances (ℝ^d) n := by
   sorry
 
 end Erdos1083
