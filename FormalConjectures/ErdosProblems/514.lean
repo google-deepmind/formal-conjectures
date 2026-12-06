@@ -32,6 +32,8 @@ public import FormalConjecturesUtil
 - [Wu85] Wu, J.-M., *Length of paths for subharmonic functions*. J. London Math. Soc. (2)
   32 (1985), 497--505, Theorem B. [DOI](https://doi.org/10.1112/jlms/s2-32.3.497).
 - [He26] HongJin HE, [external Lean 4 proof of part (i)](https://github.com/hongjin-he/erdos-lean/blob/b932841ff3d80f369a5a9308b6b3e88a78dd37ee/ErdosLean/Erdos514/Main.lean).
+- [Be26] Benson, S. H., AI-assisted external Lean formalization, [pinned source](https://github.com/Svyable/erdos-514/tree/b59c5840beb744b0e6587c689b7c4b2c4638c13aa602e6aea2fbf1043672fa72), including the negative answer to part (iii), a radial envelope construction, and a cardinality variant.
+- [Or26] Oriike, Y., [revised note on the fixed-comparison question](https://github.com/yuta0x89/ErdosProblems/blob/main/notes/514/erdos_514_third_question_forum_note_revised.tex).
 - [Discussion of Problem 514](https://www.erdosproblems.com/forum/thread/514), including
   Chojecki and Sothanaphan on parts (i) and (ii), and Oriike on part (iii).
 -/
@@ -115,8 +117,10 @@ subharmonic functions along paths, applied to $\log^+ |f|$; see [LRW84] and [Wu8
 [He26] gives an external Lean proof of the first question, assuming only that $f$ is not
 a polynomial function. Transcendence in the sense used below implies this, and
 `erdos_514.parts.i_of_not_polynomial` shows that the statement of [He26] implies
-`erdos_514.parts.i`. Parts (ii) and (iii) are not covered there. The formal proof attribute
-is deferred until a Palomar entry covers the external proof and this bridge.
+`erdos_514.parts.i`. Parts (ii) and (iii) are not covered there. The external theorem
+[`Erdos514.adaptive_comparison`](https://github.com/Svyable/erdos-514/blob/b59c5840beb744b0e6587c689b7c4b2c4638c13aa602e6aea2fbf1043672fa72/Solution.lean)
+in [Be26] uses the attributed proof [He26] and implies part (i) by forgetting the comparison
+function. The formal proof attribute is deferred until a Palomar entry covers the exact statement.
 
 A path is a continuous `γ : ℝ → ℂ` with $\lvert\gamma(t)\rvert\to\infty$, and "$z\to\infty$
 along $L$" means $t\to\infty$. Transcendence is `Transcendental ℂ[X] f`, as in Problem 513.
@@ -156,6 +160,8 @@ See [HaLi18, Problem 2.6].
 
 We state the consequence that such an $f$ has infinite order. Such an $f$ is transcendental
 and has $M(r)\to\infty$, since both hold for every entire function of infinite order.
+[Be26] gives an unconditional discrete radial envelope with the same finite-order path bound;
+see [`Erdos514.CardinalPublication.radial_envelope`](https://github.com/Svyable/erdos-514/blob/b59c5840beb744b0e6587c689b7c4b2c4638c13aa602e6aea2fbf1043672fa72/CardinalSolution.lean).
 -/
 @[category research solved, AMS 30]
 theorem erdos_514.variants.hayman :
@@ -211,13 +217,12 @@ $\lvert f(z)\rvert$ tends to $\infty$ faster than a fixed function of $M(r)$ (su
 $M(r)^\epsilon$)?
 
 We formalise the power-growth example $M(r)^\epsilon$, with $\epsilon>0$ allowed to depend on $f$.
-Even with this choice of exponent, the answer is no: the functions of Hayman [Ha60] have
-no such path. This does not settle the question for arbitrary slower comparison functions.
-In the discussion thread, Oriike considers a different quantifier order, in which one
-comparison function is fixed for all $f$. Our deduction uses the Hayman existence
-statement above, which remains unproved in this file.
-See `erdos_514.variants.hayman` and `not_exists_fast_path`. The length estimate has no precise
-claim to state and is not formalised.
+Even with this choice of exponent, the answer is no, by Hayman [Ha60]. The statement below
+also has an unconditional external Lean proof in [Be26]:
+[`Erdos514.not_parts_iii`](https://github.com/Svyable/erdos-514/blob/b59c5840beb744b0e6587c689b7c4b2c4638c13aa602e6aea2fbf1043672fa72/Solution.lean),
+with the same definitions and quantifier order. The short deduction in this file uses the
+Hayman existence statement. For the reading with one comparison fixed independently of $f$,
+see `erdos_514.variants.fixed_comparison`. The path-length question is not formalised.
 -/
 @[category research solved, question, AMS 30]
 theorem erdos_514.parts.iii :
@@ -227,5 +232,42 @@ theorem erdos_514.parts.iii :
   intro h
   obtain ⟨f, hf, htrans, hM, hinf, hfin⟩ := erdos_514.variants.hayman
   exact not_exists_fast_path hM hinf hfin (h f hf htrans)
+
+/-- No divergent comparison function fixed independently of the entire function works for
+every transcendental entire function. This follows from Hayman [Ha60]; see [Or26].
+The unconditional external proof is `Erdos514.not_exists_universal_comparison` in [Be26]. -/
+@[category research solved, AMS 30]
+theorem erdos_514.variants.fixed_comparison :
+    ¬ ∃ Φ : ℝ → ℝ, Tendsto Φ atTop atTop ∧
+      ∀ f : ℂ → ℂ, Differentiable ℂ f → Transcendental ℂ[X] f →
+        ∃ γ, IsPathToInfinity γ ∧
+          Tendsto (fun t ↦ ‖f (γ t)‖ / Φ (maxModulus f ‖γ t‖)) atTop atTop := by
+  sorry
+
+/-- The dominating number: the least cardinality of an eventually dominating family of
+sequences of natural numbers. -/
+noncomputable def minimumDominatingCardinal : Cardinal.{0} :=
+  sInf {c : Cardinal.{0} | ∃ H : c.out → ℕ → ℕ,
+    ∀ g : ℕ → ℕ, ∃ i : c.out, ∀ᶠ n in atTop, g n ≤ H i n}
+
+/-- The least cardinality of a fixed family of divergent comparisons such that for every
+transcendental entire function one member admits a path with divergent quotient. -/
+noncomputable def minimumUniversalComparisonCardinal : Cardinal.{0} :=
+  sInf {c : Cardinal.{0} | ∃ F : c.out → ℝ → ℝ,
+    (∀ i, Tendsto (F i) atTop atTop) ∧
+    ∀ f : ℂ → ℂ, Differentiable ℂ f → Transcendental ℂ[X] f →
+      ∃ i : c.out, ∃ γ : ℝ → ℂ, IsPathToInfinity γ ∧
+        Tendsto (fun t ↦ ‖f (γ t)‖ / F i (maxModulus f ‖γ t‖)) atTop atTop}
+
+/-- The least size of a universal comparison family equals the dominating number
+$\mathfrak d$. This is a cardinality extension of part (iii), not a question stated by
+Erdős. The proof combines the classical escape-path and radial-envelope phenomena with
+eventual domination. See the external theorem
+[`Erdos514.CardinalPublication.exact_cardinal_threshold`](https://github.com/Svyable/erdos-514/blob/b59c5840beb744b0e6587c689b7c4b2c4638c13aa602e6aea2fbf1043672fa72/CardinalSolution.lean)
+in [Be26]. -/
+@[category research solved, AMS 3 30]
+theorem erdos_514.variants.cardinal_threshold :
+    minimumUniversalComparisonCardinal = minimumDominatingCardinal := by
+  sorry
 
 end Erdos514
