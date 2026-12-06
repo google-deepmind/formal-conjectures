@@ -366,12 +366,14 @@ theorem erdos_36.variants.lower:
       erdos_36.variants.lower.answer := by
   sorry
 
-def erdos_36.variants.upper.answer : ℝ := sorry
+noncomputable def erdos_36.variants.upper.answer : ℝ := (342807127 : ℝ) / 900000000
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Find a better upper bound!
 -/
-@[category research open, question value, AMS 5 11]
+@[category research solved, question value, AMS 5 11,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/e49f07d3e809425040e3b0c8a2e4252dc5bc2672/erdos-36-upper"]
 theorem erdos_36.variants.upper :
     ∃ (c : ℝ), c < 0.380926853433087 ∧ atTop.limsup MinOverlapQuotient ≤ c ∧ c =
       erdos_36.variants.upper.answer := by
