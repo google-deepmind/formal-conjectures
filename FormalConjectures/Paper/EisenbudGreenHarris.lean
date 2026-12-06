@@ -41,7 +41,8 @@ Clements-Lindström theorem [CL69], and when the degrees grow quickly, namely wh
 $d_i \ge \sum_{j < i} (d_j - 1)$ for all $i \ge 3$: this is due to Caviglia and De Stefani
 [CDS20], improving on Caviglia and Maclagan [CM08], who assumed the strict inequality. Other
 known cases are $c \le 2$, and $d_1 = \dots = d_c = 2$ with $c \le 5$ by Güntürkün and
-Hochster; [CDS20] lists these with references.
+Hochster; [CDS20] lists these with references. OpenAI [OAI26] proved the conjecture over every
+field of characteristic zero when all degrees are at least $2$.
 
 The Lex-plus-powers conjecture, attributed to Charalambous and Evans, predicts that the ideal
 $L + (x_1^{d_1}, \dots, x_c^{d_c})$ above also has the largest graded Betti numbers among all
@@ -71,6 +72,9 @@ ideal of pure powers `MvPolynomial.purePowersIdeal` are defined in
 - [FR12] C. A. Francisco, B. P. Richert, *Lex-plus-powers ideals*, in Syzygies and Hilbert
   functions, Lect. Notes Pure Appl. Math. 254, 113-144.
   [PDF](https://math.okstate.edu/people/chris/lpp-updated-final.pdf)
+- [OAI26] OpenAI, *Commuting Division-Coefficient Forms and the Artinian Eisenbud–Green–Harris
+  Conjecture*. OpenAI Math Release preprint (2026).
+  https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Commuting-Division-Coefficient-Forms-and-the-Artinian-Eisenbud-Green-Harris-Conjecture-September-23-2026/paper.pdf
 -/
 
 @[expose] public section
@@ -134,6 +138,22 @@ sequence of degrees `d` forces `1 ≤ d j`.
 theorem eisenbud_green_harris.variants.caviglia_deStefani {c : ℕ} (hc : c ≤ n) (d : Fin c → ℕ)
     (hd : Monotone d) (hgrow : ∀ i : Fin c, 2 ≤ (i : ℕ) → ∑ j ∈ Finset.Iio i, (d j - 1) ≤ d i)
     (I : Ideal (MvPolynomial (Fin n) k))
+    (hI : I.IsHomogeneous (homogeneousSubmodule (Fin n) k))
+    (f : Fin c → MvPolynomial (Fin n) k) (hfd : ∀ i, (f i).IsHomogeneous (d i))
+    (hfI : ∀ i, f i ∈ I)
+    (hf : RingTheory.Sequence.IsRegular (MvPolynomial (Fin n) k) (List.ofFn f)) :
+    ∃ L : Ideal (MvPolynomial (Fin n) k), IsLexIdeal L ∧
+      ∀ e, hilbertFunction I e = hilbertFunction (L + purePowersIdeal hc d) e := by
+  sorry
+
+/--
+The conjecture holds over every field of characteristic zero when all degrees are at least $2$
+[OAI26, Corollary 1.3]. The paper assumes $c \ge 1$; the case $c = 0$ is
+`eisenbud_green_harris.variants.macaulay`.
+-/
+@[category research solved, AMS 13]
+theorem eisenbud_green_harris.variants.char_zero [CharZero k] {c : ℕ} (hc : c ≤ n)
+    (d : Fin c → ℕ) (hd : Monotone d) (hd₂ : ∀ i, 2 ≤ d i) (I : Ideal (MvPolynomial (Fin n) k))
     (hI : I.IsHomogeneous (homogeneousSubmodule (Fin n) k))
     (f : Fin c → MvPolynomial (Fin n) k) (hfd : ∀ i, (f i).IsHomogeneous (d i))
     (hfI : ∀ i, f i ∈ I)
