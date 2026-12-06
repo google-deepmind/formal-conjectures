@@ -110,11 +110,14 @@ theorem poincare_conjecture.variants.smooth_known_cases (n : ℕ) (hn : n ∈ Sm
     SmoothConjectureFor n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- The smooth version of the conjecture fails in dimension $4$. [OAI26a, Theorem 1.1] constructs
 a smooth homotopy $4$-sphere $X$ with smooth Yamabe invariant $Y(X) = -8\sqrt{2}\pi$. The round
 $S^4$ has $Y(S^4) = 8\sqrt{6}\pi > 0$, so $X$ is not diffeomorphic to $S^4$. [OAI26b, Theorem 1.1]
-gives an independent counterexample using Khovanov homology. -/
-@[category research solved, AMS 54 57]
+gives an independent counterexample using Khovanov homology. The linked Lean proof is from the
+same OpenAI release. -/
+@[category research solved, AMS 54 57, formal_proof using lean4 at
+  "https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Geometry/SmoothPoincare.lean#L71"]
 theorem poincare_conjecture.variants.smooth_dimension_four : ¬ SmoothConjectureFor 4 := by
   sorry
 
