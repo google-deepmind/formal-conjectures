@@ -39,24 +39,29 @@ noncomputable def erdos_160.h (n : ℕ) : ℕ :=
 
 open Filter
 
+set_option linter.style.formal_proof_palomar false in
 /--
 On [Mathoverflow](https://mathoverflow.net/a/410815) user
 [leechlattice](https://mathoverflow.net/users/125498/leechlattice) shows that
 $h(n) \ll n^{\frac 2 3}$.
 -/
-@[category research solved, AMS 5 51]
+@[category research solved, AMS 5 51,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/cfbfd241bb2186cbe42cc184759a6c78a5bc504d/erdos-160-upper"]
 theorem erdos_160.known_upper :
     (fun n => (erdos_160.h n : ℝ)) =O[atTop] fun n => (n : ℝ) ^ ((2 : ℝ) / 3) := by
   sorry
 
 open Real
 
-def erdos_160.better_upper.answer : ℕ → ℝ := sorry
+noncomputable def erdos_160.better_upper.answer : ℕ → ℝ :=
+  fun n => (n : ℝ) ^ (Real.log 7 / Real.log 19)
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Estimate $h(n)$ by finding a better upper bound.
 -/
-@[category research open, question value, AMS 5 51]
+@[category research solved, question value, AMS 5 51,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/cfbfd241bb2186cbe42cc184759a6c78a5bc504d/erdos-160-upper"]
 theorem erdos_160.better_upper :
     (fun n => (erdos_160.h n : ℝ)) =O[atTop] erdos_160.better_upper.answer ∧
     erdos_160.better_upper.answer =o[atTop] fun n => (n : ℝ) ^ ((2 : ℝ) / 3) := by
