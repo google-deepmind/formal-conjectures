@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+public import FormalConjectures.ErdosProblems.«1115»
 
 /-!
 # Erdős Problem 514
@@ -32,6 +33,7 @@ public import FormalConjecturesUtil
 - [Wu85] Wu, J.-M., *Length of paths for subharmonic functions*. J. London Math. Soc. (2)
   32 (1985), 497--505, Theorem B. [DOI](https://doi.org/10.1112/jlms/s2-32.3.497).
 - [He26] HongJin HE, [external Lean 4 proof of part (i)](https://github.com/hongjin-he/erdos-lean/blob/b932841ff3d80f369a5a9308b6b3e88a78dd37ee/ErdosLean/Erdos514/Main.lean).
+- [Ch26] Chojecki, P., [A note on an Erdős path problem for transcendental entire functions](https://www.ulam.ai/research/erdos514.pdf) (2026), Theorem 1.
 - [Be26] Benson, S. H., AI-assisted external Lean formalization, [pinned source](https://github.com/Svyable/erdos-514/tree/b59c5840beb744b0e6587c689b7c4b2c4638c13aa602e6aea2fbf1043672fa72), including the negative answer to part (iii), a radial envelope construction, and a cardinality variant.
 - [Or26] Oriike, Y., [revised note on the fixed-comparison question](https://github.com/yuta0x89/ErdosProblems/blob/main/notes/514/erdos_514_third_question_forum_note_revised.tex).
 - [Discussion of Problem 514](https://www.erdosproblems.com/forum/thread/514), including
@@ -222,7 +224,9 @@ also has an unconditional external Lean proof in [Be26]:
 [`Erdos514.not_parts_iii`](https://github.com/Svyable/erdos-514/blob/b59c5840beb744b0e6587c689b7c4b2c4638c13aa602e6aea2fbf1043672fa72/Solution.lean),
 with the same definitions and quantifier order. The short deduction in this file uses the
 Hayman existence statement. For the reading with one comparison fixed independently of $f$,
-see `erdos_514.variants.fixed_comparison`. The path-length question is not formalised.
+see `erdos_514.variants.fixed_comparison`. For a precise positive length estimate on a superpolynomial escape path, see
+`erdos_514.variants.length_bound` below. The distinct linear-length question for finite-order
+functions is Problem 1115.
 -/
 @[category research solved, question, AMS 30]
 theorem erdos_514.parts.iii :
@@ -268,6 +272,26 @@ in [Be26]. -/
 @[category research solved, AMS 3 30]
 theorem erdos_514.variants.cardinal_threshold :
     minimumUniversalComparisonCardinal = minimumDominatingCardinal := by
+  sorry
+
+/-- A quantitative interpretation of the second question, using the same path for all powers
+in part (i) and all positive length exponents. Chojecki [Ch26, Theorem 1] states the estimate
+for the initial segment up to the first encounter with the circle of radius $r$.
+
+The full length inside the open disc (counted with multiplicity, as in Problem 1115) obeys
+the same bound: by [LRW84, Theorem 1], applied to a clipped logarithm of the modulus,
+one path has finite weighted arc length for each positive exponent. On every visit to
+the disc, the weight is at least $M(r)^{-\epsilon}$ for large $r$, by the maximum
+modulus principle. Thus the entire time spent in the disc in arc length
+parametrization is $O(M(r)^\epsilon)$. This specifies a valid bound, not an
+optimality assertion. The deep existence theorem is not yet formalized here. -/
+@[category research solved, AMS 30]
+theorem erdos_514.variants.length_bound :
+    ∀ f : ℂ → ℂ, Differentiable ℂ f → Transcendental ℂ[X] f →
+      ∃ γ : ℝ → ℂ, Erdos1115.IsArcLengthParam γ ∧ IsPathToInfinity γ ∧
+        (∀ n : ℕ, Tendsto (fun t ↦ ‖f (γ t) / γ t ^ n‖) atTop atTop) ∧
+        ∀ ε > (0 : ℝ), ∃ C > (0 : ℝ), ∀ᶠ r : ℝ in atTop,
+          Erdos1115.lengthInDisc γ r ≤ ENNReal.ofReal (C * maxModulus f r ^ ε) := by
   sorry
 
 end Erdos514
