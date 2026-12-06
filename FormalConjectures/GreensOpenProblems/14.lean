@@ -335,9 +335,12 @@ theorem W_3_31_lower : W 3 31 > 930 := sorry
 @[category research solved, question, AMS 5 11]
 theorem W_3_32_lower : W 3 32 > 1006 := sorry
 
-/-- $W(3, 33) > 1063$ from [AKS14, Table 3], proved by an explicit good partition. -/
-@[category research solved, question, AMS 5 11]
-theorem W_3_33_lower : W 3 33 > 1063 := sorry
+/-- $W(3, 33) > 1083$, proved by an explicit good partition. The bound extends the published
+$w(2;3,33) > 1070$ of Chowdhury, Codel and Heule (TaSSAT, TACAS 2024); see the linked proof
+for full provenance. -/
+@[category research solved, question, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000048&version=1"]
+theorem W_3_33_lower : W 3 33 > 1083 := sorry
 
 /-- $W(3, 34) > 1143$ from [AKS14, Table 3], proved by an explicit good partition. -/
 @[category research solved, question, AMS 5 11]
