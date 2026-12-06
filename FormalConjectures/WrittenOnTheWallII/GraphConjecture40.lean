@@ -22,7 +22,9 @@ public import FormalConjecturesUtil
 
 *References:*
 - [DeLaVina] E. DeLaVina, [Written on the Wall II, Conjectures of
-  Graffiti.pc](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/).
+  Graffiti.pc](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
+  (current PDF:
+  [Conjecture 40](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=23)).
 - [Ch26] Y. Chen, *Formalized Results on Written on the Wall II, Erdős Problems 561 and 719,
   Tree Hitting-Time Asymmetry, and OEIS A217785 in Lean 4*,
   [yingchen066/lhd-extremal-graphs-lean](https://github.com/yingchen066/lhd-extremal-graphs-lean)
@@ -53,8 +55,9 @@ theorem conjecture40 (h_conn : G.Connected) (h_nontrivial : 1 < Fintype.card α)
   sorry
 
 /--
-WOWII Conjecture 40 holds unconditionally for every nontrivial connected graph with path cover
-number at most $1$ (i.e., every traceable graph) [Ch26].
+WOWII Conjecture 40 holds for every nontrivial connected graph with path cover number at most $1$
+(i.e., every traceable graph), already noted in DeLaViña's March 6, 2004 comment [DeLaVina] and
+formalized in [Ch26].
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
