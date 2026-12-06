@@ -94,6 +94,21 @@ theorem zetaZeroSet_finite (σ T : ℝ) :
   refine ⟨⟨(s.re, s.im), ⟨⟨hs.1, hs.2.1⟩, ⟨hs.2.2.1.le, hs.2.2.2.1⟩⟩, ?_⟩, hs.2.2.2.2⟩
   simp [mul_comm Complex.I, Complex.re_add_im]
 
+/-- `zetaZeroCount σ T` is antitone in the abscissa $\sigma$. -/
+@[category API, AMS 11 30]
+theorem zetaZeroCount_anti_left {σ₁ σ₂ : ℝ} (hσ : σ₁ ≤ σ₂) (T : ℝ) :
+    zetaZeroCount σ₂ T ≤ zetaZeroCount σ₁ T := by
+  refine Complex.zeroCountOn_mono (fun _ hs => ⟨hσ.trans hs.1, hs.2⟩) ?_
+  simpa [and_assoc] using zetaZeroSet_finite σ₁ T
+
+/-- `zetaZeroCount σ T` is monotone in the height $T$. -/
+@[category API, AMS 11 30]
+theorem zetaZeroCount_mono_right (σ : ℝ) {T₁ T₂ : ℝ} (hT : T₁ ≤ T₂) :
+    zetaZeroCount σ T₁ ≤ zetaZeroCount σ T₂ := by
+  refine Complex.zeroCountOn_mono
+    (fun _ hs => ⟨hs.1, hs.2.1, hs.2.2.1, hs.2.2.2.trans hT⟩) ?_
+  simpa [and_assoc] using zetaZeroSet_finite σ T₂
+
 /-- Density Hypothesis: for every $\varepsilon > 0$, there exists $C > 0$ such that
 $N(\sigma, T) \le C \, T^{2(1 - \sigma) + \varepsilon}$ for all $\frac{1}{2} \le \sigma \le 1$
 and $T \ge 2$. -/
@@ -101,6 +116,52 @@ and $T \ge 2$. -/
 theorem density_hypothesis_zeta_zeros (ε : ℝ) (hε : 0 < ε) :
     ∃ C : ℝ, 0 < C ∧ ∀ σ T : ℝ, 1 / 2 ≤ σ → σ ≤ 1 → 2 ≤ T →
       (zetaZeroCount σ T : ℝ) ≤ C * T ^ (2 * (1 - σ) + ε) := by
+  sorry
+
+/-- Ingham's zero-density bound (1940): for every $\varepsilon > 0$, there exists $C > 0$ such that
+$N(\sigma, T) \le C \, T^{\frac{3(1 - \sigma)}{2 - \sigma} + \varepsilon}$ for all
+$\frac{1}{2} \le \sigma \le 1$ and $T \ge 2$. -/
+@[category research solved, AMS 11 30]
+theorem ingham_zero_density (ε : ℝ) (hε : 0 < ε) :
+    ∃ C : ℝ, 0 < C ∧ ∀ σ T : ℝ, 1 / 2 ≤ σ → σ ≤ 1 → 2 ≤ T →
+      (zetaZeroCount σ T : ℝ) ≤ C * T ^ ((3 * (1 - σ)) / (2 - σ) + ε) := by
+  sorry
+
+/-- Huxley's zero-density bound (1972): for every $\varepsilon > 0$, there exists $C > 0$ such that
+$N(\sigma, T) \le C \, T^{\frac{3(1 - \sigma)}{3\sigma - 1} + \varepsilon}$ for all
+$\frac{1}{2} \le \sigma \le 1$ and $T \ge 2$. -/
+@[category research solved, AMS 11 30]
+theorem huxley_zero_density (ε : ℝ) (hε : 0 < ε) :
+    ∃ C : ℝ, 0 < C ∧ ∀ σ T : ℝ, 1 / 2 ≤ σ → σ ≤ 1 → 2 ≤ T →
+      (zetaZeroCount σ T : ℝ) ≤ C * T ^ ((3 * (1 - σ)) / (3 * σ - 1) + ε) := by
+  sorry
+
+/-- Guth–Maynard sharp zero-density bound (2024, Theorem 1.2): for every $\varepsilon > 0$, there
+exists $C > 0$ such that
+$N(\sigma, T) \le C \, T^{\frac{15(1 - \sigma)}{5\sigma + 3} + \varepsilon}$ for all
+$\frac{1}{2} \le \sigma \le 1$ and $T \ge 2$. -/
+@[category research solved, AMS 11 30]
+theorem guth_maynard_sharp_zero_density (ε : ℝ) (hε : 0 < ε) :
+    ∃ C : ℝ, 0 < C ∧ ∀ σ T : ℝ, 1 / 2 ≤ σ → σ ≤ 1 → 2 ≤ T →
+      (zetaZeroCount σ T : ℝ) ≤ C * T ^ ((15 * (1 - σ)) / (5 * σ + 3) + ε) := by
+  sorry
+
+/-- Guth–Maynard large-values estimate for Dirichlet polynomials (2024, Theorem 1.1): for every
+$\varepsilon > 0$, there exists $C > 0$ such that for any $N \ge 1$, $T \ge 1$, $V > 0$,
+coefficients $b : \mathbb{N} \to \mathbb{C}$ with $\|b_n\| \le 1$, and $1$-separated finite set
+$W \subseteq [0, T]$ with $\|\sum_{N < n \le 2N} b_n n^{it}\| \ge V$ for all $t \in W$,
+$|W| \le C \, N^\varepsilon (N^2 V^{-2} + T N^{12/5} V^{-4})$. -/
+@[category research solved, AMS 11 30]
+theorem guth_maynard_large_values (ε : ℝ) (hε : 0 < ε) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ (N : ℕ) (T V : ℝ) (b : ℕ → ℂ) (W : Finset ℝ),
+        1 ≤ N → 1 ≤ T → 0 < V →
+        (∀ n ∈ Finset.Ioc N (2 * N), ‖b n‖ ≤ 1) →
+        (∀ x ∈ W, ∀ y ∈ W, x ≠ y → 1 ≤ dist x y) →
+        (∀ x ∈ W, 0 ≤ x ∧ x ≤ T) →
+        (∀ t ∈ W, V ≤ ‖∑ n ∈ Finset.Ioc N (2 * N), b n * (n : ℂ) ^ (Complex.I * (t : ℂ))‖) →
+        (W.card : ℝ) ≤ C * (N : ℝ) ^ ε *
+          ((N : ℝ) ^ (2 : ℕ) * V ^ (-2 : ℝ) + T * (N : ℝ) ^ (12 / 5 : ℝ) * V ^ (-4 : ℝ)) := by
   sorry
 
 /-- Guth–Maynard zero-density bound (2024): for every $\varepsilon > 0$, there exists $C > 0$ such
@@ -111,5 +172,32 @@ theorem guth_maynard_zero_density (ε : ℝ) (hε : 0 < ε) :
     ∃ C : ℝ, 0 < C ∧ ∀ σ T : ℝ, 1 / 2 ≤ σ → σ ≤ 1 → 2 ≤ T →
       (zetaZeroCount σ T : ℝ) ≤ C * T ^ ((30 / 13 : ℝ) * (1 - σ) + ε) := by
   sorry
+
+/-- Combining Ingham's bound for $\sigma \le \frac{7}{10}$ with Guth and Maynard's sharp bound for
+$\sigma \ge \frac{7}{10}$ yields the uniform $\frac{30}{13}$ zero-density exponent across
+$[\frac{1}{2}, 1]$. -/
+@[category textbook, AMS 11 30]
+theorem guth_maynard_of_ingham_and_sharp
+    (hI : type_of% @ingham_zero_density)
+    (hGM : type_of% @guth_maynard_sharp_zero_density) (ε : ℝ) (hε : 0 < ε) :
+    ∃ C : ℝ, 0 < C ∧ ∀ σ T : ℝ, 1 / 2 ≤ σ → σ ≤ 1 → 2 ≤ T →
+      (zetaZeroCount σ T : ℝ) ≤ C * T ^ ((30 / 13 : ℝ) * (1 - σ) + ε) := by
+  obtain ⟨CI, hCI, hI'⟩ := hI ε hε
+  obtain ⟨CG, hCG, hGM'⟩ := hGM ε hε
+  refine ⟨max CI CG, lt_max_of_lt_left hCI, fun σ T hσ12 hσ1 hT2 => ?_⟩
+  have hT1 : (1 : ℝ) ≤ T := by linarith
+  rcases le_or_gt σ (7 / 10) with hle | hgt
+  · have hexp : (3 * (1 - σ)) / (2 - σ) + ε ≤ (30 / 13 : ℝ) * (1 - σ) + ε := by
+      have hpos : (0 : ℝ) < 2 - σ := by linarith
+      rw [add_le_add_iff_right, div_le_iff₀ hpos]
+      nlinarith
+    exact (hI' σ T hσ12 hσ1 hT2).trans (mul_le_mul (le_max_left CI CG)
+      (Real.rpow_le_rpow_of_exponent_le hT1 hexp) (by positivity) (by positivity))
+  · have hexp : (15 * (1 - σ)) / (5 * σ + 3) + ε ≤ (30 / 13 : ℝ) * (1 - σ) + ε := by
+      have hpos : (0 : ℝ) < 5 * σ + 3 := by linarith
+      rw [add_le_add_iff_right, div_le_iff₀ hpos]
+      nlinarith
+    exact (hGM' σ T hσ12 hσ1 hT2).trans (mul_le_mul (le_max_right CI CG)
+      (Real.rpow_le_rpow_of_exponent_le hT1 hexp) (by positivity) (by positivity))
 
 end DensityHypothesis
