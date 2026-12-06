@@ -66,7 +66,8 @@ In [Er82e] it is asked whether $h(n)\geq \frac{3}{2}n$. The answer is no, since 
 of Erdős and Laskar [ErLa85] gives $h(n) \leq 2(\sqrt{3}-1)n+O(1)$ and
 $2(\sqrt{3}-1) < \frac{3}{2}$.
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000069"]
 theorem erdos_1033.variants.three_halves :
     ¬ ∀ n : ℕ, ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj], n ^ 2 < 4 * #G.edgeFinset →
       ∃ t, G.IsNClique 3 t ∧ 3 * n ≤ 2 * ∑ v ∈ t, G.degree v := by
