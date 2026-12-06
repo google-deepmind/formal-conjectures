@@ -118,9 +118,7 @@ set_option linter.style.formal_proof_palomar false in
 How large must the largest induced triangle-free subgraph of a $K_4$-free graph on $n$
 vertices be? Determine the order of growth of $f(n)$.
 
-Morris, Sahasrabudhe and Verstraëte [MSV26] claim $f(n) = \Theta(\sqrt{n \log n})$. This is a
-preprint and erdosproblems.com still lists the problem as open, so it is recorded as
-open here.
+Morris, Sahasrabudhe, and Verstraëte [MSV26] proved $f(n) = \Theta(\sqrt{n \log n})$.
 -/
 @[category research solved, question value, AMS 5,
   formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/79e1e8e365834731b032d3bd58a25e044ca23cd5/erdos-620"]
