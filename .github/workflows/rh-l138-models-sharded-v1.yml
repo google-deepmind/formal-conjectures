@@ -1,0 +1,238 @@
+name: RH L138 allowance models sharded kernel replay
+
+# Replays the L138 allowance model candidate (597 generated modules, 546 of
+# them single `decide +kernel` checks) with `lean --trust=0` + `leanchecker`.
+# base   : regenerate the candidate sources from the pinned #101 checkpoint and
+#          compile the 271-module dependency closure from source.
+# shard  : compile the ModelCheck modules, split over a matrix.
+# final  : compile the sums and CvSL138AllowanceModelsClosedV1, check axioms.
+# CentreIntervals (13/8 window) stays OPEN regardless of the outcome.
+
+on:
+  push:
+    branches:
+      - 'claude/prime-only-rh-derivation-b8tazu'
+    paths:
+      - '.github/workflows/rh-l138-models-sharded-v1.yml'
+      - 'research/rh/checkpoints/20261206_l138_models_ci_v1/**'
+  workflow_dispatch:
+
+concurrency:
+  group: rh-l138-models-sharded-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  MATHLIB_SHA: 0df444a360eaa60ab8c11dca51a86af692955474
+  LEAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+  CODEX_SHA: 140181ebc48fa66fd12911cee10fa95622a0f12a
+  CK: research/rh/checkpoints/20261206_l138_models_ci_v1
+  CODEX_CK: codex/research/rh/checkpoints/20261202_window_l138_claude_v1
+  SHARDS: '24'
+
+jobs:
+  base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Checkout exact head
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Checkout PR 101 sources at pinned commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CODEX_SHA }}
+          path: codex
+          persist-credentials: false
+
+      - name: Install pinned Lean and Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = "$LEAN_TOOLCHAIN"
+          grep -Fq "$MATHLIB_SHA" lake-manifest.json
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lake update
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_SHA"
+          lean --version
+
+      - name: Regenerate candidate sources and compare with recorded hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C codex rev-parse HEAD)" = "$CODEX_SHA"
+          python3 -I "$CK/candidate/generate_models.py" --checkpoint "$CODEX_CK" --out gen
+          (cd gen && sha256sum -c "$GITHUB_WORKSPACE/$CK/generated.sha256")
+          test "$(ls gen | wc -l)" = "$(wc -l < "$CK/generated.sha256")"
+
+      - name: Compile dependency closure from source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p bsrc
+          : > base-modules.txt
+          while IFS= read -r rel; do
+            m=$(basename "$rel" .lean.src)
+            cp "$CODEX_CK/codex_l138/$rel" "bsrc/$m.lean"
+            echo "$m" >> base-modules.txt
+          done < "$CK/base-order.txt"
+          for m in CvSL138ModelCacheV1 CvSL138ModelCacheDataV1; do
+            cp "gen/$m.lean" "bsrc/$m.lean"; echo "$m" >> base-modules.txt
+          done
+          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+          python3 -I "$CK/ci_build.py" bsrc base 4 base-modules.txt
+
+      - name: Upload base oleans and generated sources
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: l138-models-base
+          path: |
+            base/
+            gen/
+          retention-days: 30
+
+  shard:
+    needs: base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - name: Checkout exact head
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Install pinned Lean and Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = "$LEAN_TOOLCHAIN"
+          grep -Fq "$MATHLIB_SHA" lake-manifest.json
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lake update
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_SHA"
+
+      - name: Download base
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: l138-models-base
+
+      - name: Compile ModelCheck shard
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd gen && sha256sum -c --quiet "$GITHUB_WORKSPACE/$CK/generated.sha256")
+          grep ModelCheck gen/replay-order.txt | awk -v k="$SHARDS" -v s="${{ matrix.shard }}" '(NR-1)%k==s' > shard-modules.txt
+          wc -l shard-modules.txt
+          export LEAN_PATH="$GITHUB_WORKSPACE/base/olean:$(lake env printenv LEAN_PATH)"
+          python3 -I "$CK/ci_build.py" gen out 3 shard-modules.txt
+
+      - name: Upload shard oleans
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: l138-models-shard-${{ matrix.shard }}
+          path: out/
+          retention-days: 30
+
+  final:
+    needs: shard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Checkout exact head
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Install pinned Lean and Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = "$LEAN_TOOLCHAIN"
+          grep -Fq "$MATHLIB_SHA" lake-manifest.json
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lake update
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_SHA"
+
+      - name: Download base
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: l138-models-base
+
+      - name: Download shards
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: l138-models-shard-*
+          path: shards
+          merge-multiple: true
+
+      - name: Compile sums and closed allowance module
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd gen && sha256sum -c --quiet "$GITHUB_WORKSPACE/$CK/generated.sha256")
+          for m in $(grep ModelCheck gen/replay-order.txt); do
+            test -f "shards/olean/$m.olean" || { echo "missing $m"; exit 1; }
+            tail -1 "shards/logs/$m.leanchecker.log" | grep -qx 'leanchecker exit=0'
+          done
+          grep -v ModelCheck gen/replay-order.txt | grep -vx -e CvSL138ModelCacheV1 -e CvSL138ModelCacheDataV1 > final-modules.txt
+          export LEAN_PATH="$GITHUB_WORKSPACE/shards/olean:$GITHUB_WORKSPACE/base/olean:$(lake env printenv LEAN_PATH)"
+          python3 -I "$CK/ci_build.py" gen final 3 final-modules.txt
+
+      - name: Check final axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import json, re
+          from pathlib import Path
+          log = Path('final/logs/CvSL138AllowanceModelsClosedV1.lean.log').read_text()
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          res = {}
+          for t in ('nearModelSum_eq', 'farModelSum_eq', 'allowance_ok'):
+              m = re.search(r"'AEGIS\.CvSL138ModelSumsV1\." + t + r"' depends on axioms: \[([^\]]*)\]", log)
+              if not m:
+                  raise SystemExit('BLOCKED: no axiom report for ' + t)
+              ax = {x.strip() for x in m.group(1).split(',') if x.strip()}
+              if not ax <= allowed:
+                  raise SystemExit('BLOCKED: unexpected axioms ' + str(ax))
+              res[t] = sorted(ax)
+          receipt = {'lean_trust0': 'PASS', 'leanchecker': 'PASS', 'modules': 597 + 271,
+                     'axioms': res, 'CentreIntervals': 'OPEN'}
+          Path('final/kernel-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          print(json.dumps(receipt, indent=2))
+          PY
+          (cd base/olean && sha256sum *.olean; cd ../../shards/olean && sha256sum *.olean; cd ../../final/olean && sha256sum *.olean) > final/OLEANS.sha256
+
+      - name: Upload final evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: l138-models-final
+          path: final/
+          retention-days: 30
