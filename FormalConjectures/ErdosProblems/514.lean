@@ -34,7 +34,7 @@ public import FormalConjectures.ErdosProblems.«1115»
   32 (1985), 497--505, Theorem B. [DOI](https://doi.org/10.1112/jlms/s2-32.3.497).
 - [He26] HongJin HE, [external Lean 4 proof of part (i)](https://github.com/hongjin-he/erdos-lean/blob/b932841ff3d80f369a5a9308b6b3e88a78dd37ee/ErdosLean/Erdos514/Main.lean).
 - [Ch26] Chojecki, P., [A note on an Erdős path problem for transcendental entire functions](https://www.ulam.ai/research/erdos514.pdf) (2026), Theorem 1.
-- [Be26] Benson, S. H., AI-assisted external Lean formalization, [pinned source](https://github.com/Svyable/erdos-514/tree/b59c5840beb744b0e6587c689b7c4b2c4638c13aa602e6aea2fbf1043672fa72), including the negative answer to part (iii), a radial envelope construction, and a cardinality variant.
+- [Be26] Benson, S. H., [AI-assisted Lean formalization](https://github.com/Svyable/erdos-514/tree/b59c5840beb744b0e6587c689b7c4b2c4638c13aa602e6aea2fbf1043672fa72).
 - [Or26] Oriike, Y., [revised note on the fixed-comparison question](https://github.com/yuta0x89/ErdosProblems/blob/main/notes/514/erdos_514_third_question_forum_note_revised.tex).
 - [Discussion of Problem 514](https://www.erdosproblems.com/forum/thread/514), including
   Chojecki and Sothanaphan on parts (i) and (ii), and Oriike on part (iii).
@@ -112,17 +112,10 @@ $n$,
 $$\lvert f(z)/z^n\rvert \to \infty$$
 as $z\to \infty$ along $L$?
 
-Boas (unpublished) has proved the first part, that such a path must exist. This is recorded in
-[HaLi18, Problem 2.6]. It is also a consequence of results on the growth of
-subharmonic functions along paths, applied to $\log^+ |f|$; see [LRW84] and [Wu85].
-
-[He26] gives an external Lean proof of the first question, assuming only that $f$ is not
-a polynomial function. Transcendence in the sense used below implies this, and
-`erdos_514.parts.i_of_not_polynomial` shows that the statement of [He26] implies
-`erdos_514.parts.i`. Parts (ii) and (iii) are not covered there. The external theorem
-[`Erdos514.adaptive_comparison`](https://github.com/Svyable/erdos-514/blob/b59c5840beb744b0e6587c689b7c4b2c4638c13aa602e6aea2fbf1043672fa72/Solution.lean)
-in [Be26] uses the attributed proof [He26] and implies part (i) by forgetting the comparison
-function. The formal proof attribute is deferred until a Palomar entry covers the exact statement.
+Boas proved this; see [HaLi18, Problem 2.6]. It also follows from growth estimates for
+subharmonic functions applied to $\log^+ |f|$; see [LRW84] and [Wu85].
+The Lean proof [He26] assumes that $f$ is not a polynomial.
+`erdos_514.parts.i_of_not_polynomial` gives the implication to the statement below.
 
 A path is a continuous `γ : ℝ → ℂ` with $\lvert\gamma(t)\rvert\to\infty$, and "$z\to\infty$
 along $L$" means $t\to\infty$. Transcendence is `Transcendental ℂ[X] f`, as in Problem 513.
@@ -213,20 +206,15 @@ theorem not_exists_fast_path {f : ℂ → ℂ} (hM : Tendsto (maxModulus f) atTo
   linarith
 
 /--
-Can the length of this path be estimated in terms of
-$M(r)=\max_{\lvert z\rvert=r}\lvert f(z)\rvert$? Does there exist a path along which
+Let $M(r)=\max_{\lvert z\rvert=r}\lvert f(z)\rvert$. Does there exist a path along which
 $\lvert f(z)\rvert$ tends to $\infty$ faster than a fixed function of $M(r)$ (such as
 $M(r)^\epsilon$)?
 
-We formalise the power-growth example $M(r)^\epsilon$, with $\epsilon>0$ allowed to depend on $f$.
-Even with this choice of exponent, the answer is no, by Hayman [Ha60]. The statement below
-also has an unconditional external Lean proof in [Be26]:
-[`Erdos514.not_parts_iii`](https://github.com/Svyable/erdos-514/blob/b59c5840beb744b0e6587c689b7c4b2c4638c13aa602e6aea2fbf1043672fa72/Solution.lean),
-with the same definitions and quantifier order. The short deduction in this file uses the
-Hayman existence statement. For the reading with one comparison fixed independently of $f$,
-see `erdos_514.variants.fixed_comparison`. For a precise positive length estimate on a superpolynomial escape path, see
-`erdos_514.variants.length_bound` below. The distinct linear-length question for finite-order
-functions is Problem 1115.
+The answer is no even when $\epsilon>0$ may depend on $f$; see [Ha60].
+The deduction below uses `erdos_514.variants.hayman`.
+[Be26] gives a separate unconditional Lean proof in
+[`Erdos514.not_parts_iii`](https://github.com/Svyable/erdos-514/blob/b59c5840beb744b0e6587c689b7c4b2c4638c13aa602e6aea2fbf1043672fa72/Solution.lean).
+For a comparison fixed independently of $f$, see `erdos_514.variants.fixed_comparison`.
 -/
 @[category research solved, question, AMS 30]
 theorem erdos_514.parts.iii :
@@ -274,17 +262,13 @@ theorem erdos_514.variants.cardinal_threshold :
     minimumUniversalComparisonCardinal = minimumDominatingCardinal := by
   sorry
 
-/-- A quantitative interpretation of the second question, using the same path for all powers
-in part (i) and all positive length exponents. Chojecki [Ch26, Theorem 1] states the estimate
-for the initial segment up to the first encounter with the circle of radius $r$.
+/-- Can the length of the path in part (i) be estimated in terms of $M(r)$?
 
-The full length inside the open disc (counted with multiplicity, as in Problem 1115) obeys
-the same bound: by [LRW84, Theorem 1], applied to a clipped logarithm of the modulus,
-one path has finite weighted arc length for each positive exponent. On every visit to
-the disc, the weight is at least $M(r)^{-\epsilon}$ for large $r$, by the maximum
-modulus principle. Thus the entire time spent in the disc in arc length
-parametrization is $O(M(r)^\epsilon)$. This specifies a valid bound, not an
-optimality assertion. The deep existence theorem is not yet formalized here. -/
+This variant bounds the full length in the disc of radius $r$ by $O(M(r)^\epsilon)$
+for each $\epsilon>0$, on one path. The full length counts repeated visits, as in
+Problem 1115. [Ch26, Theorem 1] bounds the length up to the first hit of the circle.
+The full-disc estimate follows from [Wu85, Theorem B] by applying its weighted
+arc-length estimate to $\log^+ |f|$. -/
 @[category research solved, AMS 30]
 theorem erdos_514.variants.length_bound :
     ∀ f : ℂ → ℂ, Differentiable ℂ f → Transcendental ℂ[X] f →
