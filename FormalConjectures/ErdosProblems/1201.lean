@@ -44,7 +44,7 @@ Is it true that for every $\epsilon,\eta>0$ there exists a $k$ such that the den
 for which $P(n(n+1)\cdots(n+k))>n^{1-\epsilon}$ is at least $1-\eta$ (where $P(m)$ is the greatest
 prime divisor of $m$)?
 -/
-@[category research solved, AMS 11,
+@[category research solved, question, AMS 11,
   formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/eb48e625b39f977fb3966e375ea1d35b4fd69f47/erdos-1201"]
 theorem erdos_1201 :
     ∀ ε > 0, ∀ η > 0, ∃ k : ℕ,
