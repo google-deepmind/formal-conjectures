@@ -86,4 +86,18 @@ theorem isPolyTime_squareRootSumTwoSided :
     IsPolyTime (Function.uncurry squareRootSumTwoSided) := by
   sorry
 
+/--
+**Polynomial-time reduction from the single-sum version to the two-sum version.**
+
+If the two-sided square-root sum problem is solvable in polynomial time, then so is the
+single-sum version, via `squareRootSum l t = squareRootSumTwoSided l [t * t]` and
+polynomial-time binary squaring.
+-/
+@[category textbook, AMS 68, formal_proof using lean4 at
+  "https://github.com/mcmorrod-web/lean-complexity-theory/blob/a363f2a8a22cd6c554d1ba90d0cb723b3b5c752f/LeanComplexity/SquareRootSumReduction.lean#L1840"]
+theorem isPolyTime_squareRootSum_of_twoSided
+    (h : IsPolyTime (Function.uncurry squareRootSumTwoSided)) :
+    IsPolyTime (Function.uncurry squareRootSum) := by
+  sorry
+
 end PolyTime
