@@ -88,7 +88,6 @@ theorem erdos_597.variants.erdos_hajnal :
     OrdinalCardinalRamsey ((ω_ 1) ^ (2 : ℕ)) ((ω_ 1) * ω) 3 := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Erdős originally asked Problem 597 with just the assumption that $G$ is $K_4$-free, but
 Baumgartner proved that $\omega_1^2 \not\to (\omega_1 \omega, K_{\aleph_0,\aleph_0})^2$
@@ -98,11 +97,11 @@ This negative relation is **independent of ZFC**, so it is stated here under the
 hypothesis. Under CH it holds (see the formal proof). Under $\mathsf{MA}_{\aleph_1}$ the
 positive relation $\omega_1^2 \to (\omega_1 \omega, K_{\aleph_0,\aleph_0})^2$ holds: for a
 $K_{\aleph_0,\aleph_0}$-free blue graph the finite red sets form a ccc poset, and a generic filter
-gives a red set of order type $\omega_1 \omega$. Both directions are formalized at
-https://github.com/ssmele/erdos597-baumgartner-independence.
+gives a red set of order type $\omega_1 \omega$. Both directions are formalized in Palomar entry
+PALOMAR-2026-12-06-000080.
 -/
 @[category research solved, AMS 3 5, formal_proof using lean4 at
-  "https://github.com/ssmele/erdos597-baumgartner-independence/blob/126b915ab48a0aaab933f92a6cf2aadb4bfc6fd4/E597/CHMain.lean#L72"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000080&version=1"]
 theorem erdos_597.variants.baumgartner (hCH : 𝔠 = (ℵ_ 1 : Cardinal.{0})) :
     ¬ OrdinalGraphRamsey ((ω_ 1) ^ (2 : ℕ)) ((ω_ 1) * ω) (completeBipartiteGraph ℕ ℕ) := by
   sorry
