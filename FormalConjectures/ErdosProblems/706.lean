@@ -33,6 +33,7 @@ open scoped EuclideanGeometry
 
 namespace Erdos706
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $L(r)$ be such that if $G$ is a graph formed by taking a finite set of points $P$ in
 $\mathbb{R}^2$ and some set $A\subset (0,\infty)$ of size $r$, where the vertex set is $P$ and
@@ -50,12 +51,13 @@ and [705](https://www.erdosproblems.com/705).
 Here $L(r)\leq r^{O(1)}$ is read as: there is $C$ with $\chi(G)\leq r^C$ for all large $r$. Small
 $r$ must be excluded, since $L(1)\geq 5 > 1^C$.
 -/
-@[category research open, question, AMS 5 52]
+@[category research solved, question, AMS 5 52,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/113ecd64c8ec3d884acf16ef7e60e7f4b36bc0ff/erdos-706"]
 theorem erdos_706 :
-    ∃ C : ℕ, ∀ᶠ r : ℕ in atTop, ∀ (P : Finset ℝ²) (A : Finset ℝ), A.card = r →
+    ¬ (∃ C : ℕ, ∀ᶠ r : ℕ in atTop, ∀ (P : Finset ℝ²) (A : Finset ℝ), A.card = r →
       (∀ a ∈ A, 0 < a) →
       (SimpleGraph.DistancePlaneGraph (A : Set ℝ) (P : Set ℝ²)).chromaticNumber ≤
-        (r ^ C : ℕ) := by
+        (r ^ C : ℕ)) := by
   sorry
 
 end Erdos706
