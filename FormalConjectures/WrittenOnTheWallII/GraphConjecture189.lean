@@ -28,6 +28,8 @@ public import FormalConjecturesUtil
 
 *References:*
 - [DeLaVina] [E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
+  (current PDF:
+  [Conjecture 189](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=110)).
 - [Or61] Ø. Ore, *Arc coverings of graphs*, Ann. Mat. Pura Appl. (4) 55 (1961), 315–321.
 - [Ch26] Y. Chen, *Formalized Results on Written on the Wall II, Erdős Problems 561 and 719,
   Tree Hitting-Time Asymmetry, and OEIS A217785 in Lean 4*,
@@ -76,8 +78,8 @@ theorem conjecture189.variants.ore_traceable {β : Type*} [Fintype β] [Decidabl
   sorry
 
 /--
-WOWII Conjecture 189 holds unconditionally for all nontrivial finite connected graphs of extended
-diameter at most $2$ [Ch26].
+The conjecture holds for all nontrivial finite connected graphs of extended diameter at most $2$
+[Ch26].
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
@@ -88,8 +90,7 @@ theorem conjecture189.variants.ediam_le_two (G : SimpleGraph α) [DecidableRel G
   sorry
 
 /--
-WOWII Conjecture 189 holds unconditionally for all nontrivial finite connected bipartite graphs
-[Ch26].
+The conjecture holds for all nontrivial finite connected bipartite graphs [Ch26].
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
@@ -100,7 +101,7 @@ theorem conjecture189.variants.isBipartite (G : SimpleGraph α) [DecidableRel G.
   sorry
 
 /--
-WOWII Conjecture 189 holds unconditionally for all nontrivial finite trees [Ch26].
+The conjecture holds for all nontrivial finite trees [Ch26].
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
