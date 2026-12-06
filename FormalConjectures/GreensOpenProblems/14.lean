@@ -174,7 +174,8 @@ set_option linter.style.formal_proof_palomar false in
 theorem W_3_5 : W 3 5 = 22 := by sorry
 
 /-- $W(3, 6) = 32$ from [AKS14]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000047&version=1"]
 theorem W_3_6 : W 3 6 = 32 := by sorry
 
 /-- $W(3, 7) = 46$ from [AKS14]. -/
