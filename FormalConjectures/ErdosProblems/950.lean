@@ -26,6 +26,7 @@ public import FormalConjecturesUtil
 - [Er77c] Erdős, Paul, Problems and results on combinatorial number theory. III. Number theory day
   (Proc. Conf., Rockefeller Univ., New York, 1976) (1977), 43-72.
 - [mathoverflow/508491](https://mathoverflow.net/questions/508491)
+- [Al26] Alpöge, L., [Note on the Riemann Hypothesis](https://alpo.ge/remark.pdf) (2026).
 -/
 
 @[expose] public section
@@ -66,13 +67,43 @@ theorem erdos_950.parts.iii :
   sorry
 
 /--
-This function was considered by de Bruijn, Erdős, and Turán, who showed that
-$\sum_{n<x}f(n)\sim \sum_{n<x}f(n)^2\sim x$. They gave no proofs, but a proof of the (harder) second
-claim is given by Gorodetsky here [mathoverflow/508491].
+This function was considered by de Bruijn, Erdős, and Turán, who stated that
+$\sum_{n<x}f(n)\sim \sum_{n<x}f(n)^2\sim x$. They gave no proofs.
+
+The first asymptotic follows from the prime number theorem. The second is harder: it needs the
+prime number theorem in almost all short intervals $[x,x+x^\theta]$ for $\theta$ close to $0$,
+which is not available from the prime number theorem alone. It follows from the density
+hypothesis and hence from the Riemann hypothesis [Al26]. See [mathoverflow/508491] for
+discussion.
 -/
 @[category research solved, AMS 11]
 theorem erdos_950.variants.debruijn_erdos_turan :
     (fun x : ℕ ↦ ∑ n ∈ Finset.range x, f n) ~[atTop] (fun x : ℕ ↦ (x : ℝ)) ∧
+    (fun x : ℕ ↦ ∑ n ∈ Finset.range x, (f n) ^ 2) ~[atTop] (fun x : ℕ ↦ (x : ℝ)) := by
+  sorry
+
+/--
+The first asymptotic $\sum_{n<x}f(n)\sim x$ follows from the prime number theorem.
+-/
+@[category research solved, AMS 11]
+theorem erdos_950.variants.debruijn_erdos_turan.first_moment :
+    (fun x : ℕ ↦ ∑ n ∈ Finset.range x, f n) ~[atTop] (fun x : ℕ ↦ (x : ℝ)) := by
+  sorry
+
+/--
+The second asymptotic $\sum_{n<x}f(n)^2\sim x$ follows from the Riemann hypothesis.
+-/
+@[category research solved, AMS 11]
+theorem erdos_950.variants.debruijn_erdos_turan.second_moment (h : RiemannHypothesis) :
+    (fun x : ℕ ↦ ∑ n ∈ Finset.range x, (f n) ^ 2) ~[atTop] (fun x : ℕ ↦ (x : ℝ)) := by
+  sorry
+
+/--
+The second asymptotic $\sum_{n<x}f(n)^2\sim x$ is unconditional, since the Riemann hypothesis is
+proved [Al26].
+-/
+@[category research solved, AMS 11]
+theorem erdos_950.variants.debruijn_erdos_turan.second_moment_unconditional :
     (fun x : ℕ ↦ ∑ n ∈ Finset.range x, (f n) ^ 2) ~[atTop] (fun x : ℕ ↦ (x : ℝ)) := by
   sorry
 
