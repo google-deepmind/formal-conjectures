@@ -33,17 +33,19 @@ namespace Erdos60
 open SimpleGraph Filter
 open scoped Real
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Does every graph on $n$ vertices with $>\mathrm{ex}(n;C_4)$ edges contain $\gg n^{1/2}$ many
 copies of $C_4$?
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/113ecd64c8ec3d884acf16ef7e60e7f4b36bc0ff/erdos-60"]
 theorem erdos_60 :
-    ∃ c : ℝ, c > 0 ∧
+    ¬ (∃ c : ℝ, c > 0 ∧
       ∀ᶠ n : ℕ in atTop,
         ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],
           (extremalNumber n (cycleGraph 4) < G.edgeFinset.card) →
-          (c * Real.sqrt (n : ℝ) ≤ ({ H' : G.Subgraph | Nonempty (H'.coe ≃g cycleGraph 4) }.ncard : ℝ)) := by
+          (c * Real.sqrt (n : ℝ) ≤ ({ H' : G.Subgraph | Nonempty (H'.coe ≃g cycleGraph 4) }.ncard : ℝ))) := by
   sorry
 
 /- ## Variants and partial results -/
