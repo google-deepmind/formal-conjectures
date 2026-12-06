@@ -95,14 +95,16 @@ theorem erdos_394.variants.hall_bound :
     (fun x ↦ x ^ 2 * (Real.log (Real.log (Real.log x)) / Real.log (Real.log x))) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős and Hall conjecture that the sum is $o(x^2/(\log x)^c)$ for any $c<\log 2$.
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/873f7a5745bd096391581374ab5d45312e43cc6b/erdos-394-hall-conjecture"]
 theorem erdos_394.variants.hall_conjecture :
-    ∀ c < Real.log 2, (fun x ↦ ∑ n ∈ Icc 1 ⌊x⌋₊,
+    ¬ (∀ c < Real.log 2, (fun x ↦ ∑ n ∈ Icc 1 ⌊x⌋₊,
     (t 2 n : ℝ)) =o[atTop]
-    (fun x ↦ x ^ 2 / (Real.log x) ^ c) := by
+    (fun x ↦ x ^ 2 / (Real.log x) ^ c)) := by
   sorry
 
 /--
