@@ -31,6 +31,9 @@ public import FormalConjecturesUtil
    https://doi.org/10.1007/BFb0062705
 - [Smith2025] Alexander Smith. The Birch and Swinnerton-Dyer conjecture implies Goldfeld's
    conjecture, https://arxiv.org/abs/2503.17619
+- [OAI26] OpenAI. The two-primary Birch–Swinnerton-Dyer formula in Selmer corank at most one,
+   OpenAI Math Release preprint (2026),
+   https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-two-primary-Birch-Swinnerton-Dyer-formula-in-Selmer-corank-at-most-one-September-24-2026/paper.pdf
 - [Wikipedia](https://en.wikipedia.org/wiki/Rank_of_an_elliptic_curve)
 - [ICARM](https://elliptic-rank.icarm.cloud/curve/273)
 - [Stoll] Michael Stoll. EllipticCurves, a Lean 4 formalization of the Mordell–Weil theorem
@@ -188,8 +191,13 @@ $\mathbb{Q}$ are ordered by $|d|$, 50% of them have rank $0$ and 50% have rank $
 Goldfeld states the conjecture for the analytic rank of $E^d$, which the Birch and
 Swinnerton-Dyer conjecture predicts is equal to the Mordell–Weil rank used here. Corollary 1.2
 of [Smith2025] proves that the Birch and Swinnerton-Dyer conjecture for the quadratic twist
-family of $E$ implies Goldfeld's conjecture for $E$. -/
-@[category research open, AMS 11 14]
+family of $E$ implies Goldfeld's conjecture for $E$.
+
+The statement is now a theorem. By [OAI26, Theorem 1.1], an elliptic curve over $\mathbb{Q}$ whose
+$2^\infty$-Selmer group has corank at most $1$ has Mordell–Weil rank and analytic rank equal to
+that corank. By [Smith2025, Theorem 1.1], ordered by $|d|$, 50% of the twists $E^d$ have
+$2^\infty$-Selmer corank $0$ and 50% have corank $1$. -/
+@[category research solved, AMS 11 14]
 theorem goldfeld_conjecture (E : RatEllipticCurve) (r : ℕ) (hr : r = 0 ∨ r = 1) :
     atTop.Tendsto
       (fun H ↦ ({d ∈ twistIndexLE H | E.twistRank d = r}.ncard / (twistIndexLE H).ncard : ℝ))
@@ -216,8 +224,11 @@ theorem goldfeld_conjecture.variants.two_le (E : RatEllipticCurve) (r : ℕ) (hr
 stated informally: 50% of the quadratic twists of $E$ have rank $0$ and 50% have rank $1$. The
 twist $E^d$ only depends on the class of $d$ modulo nonzero rational squares, and the squarefree
 integers are a system of representatives of these classes. (They need not give pairwise
-non-isomorphic curves: if $B = 0$ then $E^{-d} = E^d$.) -/
-@[category research open, AMS 11 14]
+non-isomorphic curves: if $B = 0$ then $E^{-d} = E^d$.)
+
+This is [OAI26, Corollary 16.1]: among the squarefree $d$ with $0 < |d| \le X$, the twists of
+$2^\infty$-Selmer corank $j$ have density $1/2$ for $j = 0, 1$, and they have rank $j$. -/
+@[category research solved, AMS 11 14]
 theorem goldfeld_conjecture.variants.squarefree (E : RatEllipticCurve) (r : ℕ)
     (hr : r = 0 ∨ r = 1) :
     atTop.Tendsto
