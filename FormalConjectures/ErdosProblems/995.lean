@@ -57,7 +57,7 @@ For every lacunary sequence $(n_k)$ of integers and every $f \in L^2([0,1])$ wit
 $\int_0^1 f = 0$, is it true that for almost all $\alpha$,
 $$\sum_{k < N} f(\{\alpha n_k\}) = o\!\left(N \sqrt{\log\log N}\right)?$$
 -/
-@[category research solved, AMS 11 42,
+@[category research solved, question, AMS 11 42,
   formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/cc0a888b39dd85f557c4c40b20846349051bac58/erdos-995"]
 theorem erdos_995 :
     ¬ (∀ (n : ℕ → ℕ), IsLacunary n → ∀ (f : ℝ → ℝ),
