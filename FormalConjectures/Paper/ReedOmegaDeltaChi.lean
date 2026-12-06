@@ -61,7 +61,8 @@ theorem reed_omega_delta_chi_conjecture_for_finite_graphs :
   sorry
 
 /--
-The simplest open case is when $\Delta(G) = 6$ and $\omega(G) = 2$.
+Every graph $G$ with maximum degree $\Delta(G) = 6$ and clique number $\omega(G) = 2$
+has chromatic number $\chi(G) \leq 5$.
 -/
 @[category research open, AMS 5]
 theorem reed_conjecture_Δ_6_ω_2 :
