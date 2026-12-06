@@ -92,7 +92,8 @@ This can be proven by observing that for any language in P,
 we can construct a randomized decider that ignores the random bits
 and simply runs the poly-time decider for the language.
 -/
-@[category textbook, AMS 68]
+@[category textbook, AMS 68, formal_proof using lean4 at
+  "https://github.com/mcmorrod-web/lean-complexity-theory/blob/9b55c41361757bfc7e43fd4b92b0098118d45455/LeanComplexity/TM2Subroutine.lean#L1300"]
 theorem P_subset_BPP :
     P ⊆ BPP := by
   sorry
