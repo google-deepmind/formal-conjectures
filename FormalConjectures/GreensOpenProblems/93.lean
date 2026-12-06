@@ -30,6 +30,9 @@ public import FormalConjectures.Millennium.RiemannHypothesis
   [arXiv:2007.14567](https://arxiv.org/abs/2007.14567)
 - [Ko99] Konyagin, S. V., *On the number of irreducible polynomials with 0,1 coefficients*.
   Acta Arith. 88 (1999), 333--350.
+- [Kog26] Kogler, C., *The Odlyzko–Poonen conjecture on irreducibility of random polynomials*.
+  [arXiv:2609.26771](https://arxiv.org/abs/2609.26771) (2026). Lean formalization:
+  <https://github.com/ckkogler/odlyzko-poonen-lean>.
 -/
 
 @[expose] public section
@@ -94,8 +97,11 @@ take the values $0$ and $1$ with equal probability, does $p_n \to 1$?
 
 The probability $p_n$ is `irreducibleProb 1 n`. The conjecture is due to Odlyzko and Poonen
 [BrVa19, Section 1].
+
+Kogler [Kog26, Theorem 1.1] proved that $p_n \to 1$. The paper reports a Lean formalization of
+its results.
 -/
-@[category research open, question, AMS 11 12 60]
+@[category research solved, question, AMS 11 12 60]
 theorem green_93 : Tendsto (fun n : ℕ ↦ irreducibleProb 1 n) atTop (𝓝 1) := by
   sorry
 
@@ -163,6 +169,16 @@ number fields $\mathbb{Q}(a)$ with $a$ a root of a polynomial with coefficients 
 @[category research solved, AMS 11 12 60]
 theorem green_93.variants.breuillard_varju :
     ZeroOneRootFieldsRH → Tendsto (fun n : ℕ ↦ irreducibleProb 1 n) atTop (𝓝 1) := by
+  sorry
+
+/--
+Kogler [Kog26, Theorem 1.1, (1.1)]: the probability that the polynomial of `green_93` is reducible
+is $\sqrt{2 / (\pi n)} + O(1/n)$. The main term is the probability that $-1$ is a root.
+-/
+@[category research solved, AMS 11 12 60]
+theorem green_93.variants.kogler_asymptotic :
+    ∃ C : ℝ, ∀ᶠ n : ℕ in atTop,
+      |(1 - irreducibleProb 1 n) - √(2 / (Real.pi * n))| ≤ C / n := by
   sorry
 
 end Green93
