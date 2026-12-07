@@ -210,11 +210,16 @@ Let $M(r)=\max_{\lvert z\rvert=r}\lvert f(z)\rvert$. Does there exist a path alo
 $\lvert f(z)\rvert$ tends to $\infty$ faster than a fixed function of $M(r)$ (such as
 $M(r)^\epsilon$)?
 
-The answer is no even when $\epsilon>0$ may depend on $f$; see [Ha60].
+This theorem answers the power-growth example: there is a transcendental entire function
+for which no $\epsilon>0$ and no path to infinity give the divergent quotient, even if
+$\epsilon$ may depend on $f$; see [Ha60].
 The deduction below uses `erdos_514.variants.hayman`.
 [Be26] gives a separate unconditional Lean proof in
 [`Erdos514.not_parts_iii`](https://github.com/Svyable/erdos-514/blob/b59c5840beb744b0e6587c689b7c4b2c4638c13aa602e6aea2fbf1043672fa72/Solution.lean).
-For a comparison fixed independently of $f$, see `erdos_514.variants.fixed_comparison`.
+The source also asks about a general fixed comparison. That reading is addressed by
+`erdos_514.variants.fixed_comparison`, which rules out a single divergent comparison
+$\Phi$ chosen before $f$. The two statements have different quantifier orders and neither
+asserts that every divergent comparison chosen separately for each $f$ must fail.
 -/
 @[category research solved, question, AMS 30]
 theorem erdos_514.parts.iii :
@@ -225,8 +230,10 @@ theorem erdos_514.parts.iii :
   obtain ⟨f, hf, htrans, hM, hinf, hfin⟩ := erdos_514.variants.hayman
   exact not_exists_fast_path hM hinf hfin (h f hf htrans)
 
-/-- No divergent comparison function fixed independently of the entire function works for
-every transcendental entire function. This follows from Hayman [Ha60]; see [Or26].
+/-- The general fixed-comparison reading of part (iii): no single divergent comparison
+function $\Phi$, chosen independently of $f$, works for every transcendental entire function.
+For each such $\Phi$, there is a transcendental entire function for which no path gives a
+divergent quotient. This follows from Hayman [Ha60]; see [Or26].
 The unconditional external proof is `Erdos514.not_exists_universal_comparison` in [Be26]. -/
 @[category research solved, AMS 30]
 theorem erdos_514.variants.fixed_comparison :
@@ -234,32 +241,6 @@ theorem erdos_514.variants.fixed_comparison :
       ∀ f : ℂ → ℂ, Differentiable ℂ f → Transcendental ℂ[X] f →
         ∃ γ, IsPathToInfinity γ ∧
           Tendsto (fun t ↦ ‖f (γ t)‖ / Φ (maxModulus f ‖γ t‖)) atTop atTop := by
-  sorry
-
-/-- The dominating number: the least cardinality of an eventually dominating family of
-sequences of natural numbers. -/
-noncomputable def minimumDominatingCardinal : Cardinal.{0} :=
-  sInf {c : Cardinal.{0} | ∃ H : c.out → ℕ → ℕ,
-    ∀ g : ℕ → ℕ, ∃ i : c.out, ∀ᶠ n in atTop, g n ≤ H i n}
-
-/-- The least cardinality of a fixed family of divergent comparisons such that for every
-transcendental entire function one member admits a path with divergent quotient. -/
-noncomputable def minimumUniversalComparisonCardinal : Cardinal.{0} :=
-  sInf {c : Cardinal.{0} | ∃ F : c.out → ℝ → ℝ,
-    (∀ i, Tendsto (F i) atTop atTop) ∧
-    ∀ f : ℂ → ℂ, Differentiable ℂ f → Transcendental ℂ[X] f →
-      ∃ i : c.out, ∃ γ : ℝ → ℂ, IsPathToInfinity γ ∧
-        Tendsto (fun t ↦ ‖f (γ t)‖ / F i (maxModulus f ‖γ t‖)) atTop atTop}
-
-/-- The least size of a universal comparison family equals the dominating number
-$\mathfrak d$. This is a cardinality extension of part (iii), not a question stated by
-Erdős. The proof combines the classical escape-path and radial-envelope phenomena with
-eventual domination. See the external theorem
-[`Erdos514.CardinalPublication.exact_cardinal_threshold`](https://github.com/Svyable/erdos-514/blob/b59c5840beb744b0e6587c689b7c4b2c4638c13aa602e6aea2fbf1043672fa72/CardinalSolution.lean)
-in [Be26]. -/
-@[category research solved, AMS 3 30]
-theorem erdos_514.variants.cardinal_threshold :
-    minimumUniversalComparisonCardinal = minimumDominatingCardinal := by
   sorry
 
 /-- Can the length of the path in part (i) be estimated in terms of $M(r)$?
