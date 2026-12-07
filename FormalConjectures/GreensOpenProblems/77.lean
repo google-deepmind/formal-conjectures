@@ -38,10 +38,11 @@ namespace Green77
 Given $n$ points in the unit disc, must there be a triangle of area at most $n^{-2+o(1)}$
 determined by them?
 
-No. OpenAI [OAI26, Theorem 1.1] proved that there are absolute constants $\eta, c > 0$ such that,
-for all large $n$, some $n$ points in the unit square determine only triangles of area at least
-$c n^{-2+\eta}$. A translate of the unit square lies in the unit disc, so
-$\alpha(n) \gg n^{-2+\eta}$ (`Erdos507.erdos_507.variants.lower_power`).
+No. OpenAI [OAI26] gives a Lean proof that there are $\eta > 0$ and an unbounded sequence of
+sizes $n$ for which some $n$ points in the unit square determine only triangles of area at least
+$n^{-2+\eta}$. A translate of the unit square lies in the unit disc, so
+$\alpha(n) \ge n^{-2+\eta}$ for these $n$. [OAI26, Theorem 1.1] states the bound for all large
+$n$ (`Erdos507.erdos_507.variants.lower_power`).
 -/
 @[category research solved, question, AMS 5 52]
 theorem green_77 :

@@ -83,6 +83,9 @@ def erdos_507.lower.answer : ℕ → ℝ := sorry
 
 /--
 Estimate a lower bound for$\alpha(n)$.
+
+OpenAI [OAI26, Theorem 1.1] claims the answer $n \mapsto n^{-2+\eta}$ for some $\eta > 0$, in an
+unrefereed preprint (`erdos_507.variants.lower_power`).
 -/
 @[category research open, question value, AMS 51]
 theorem erdos_507.lower:
@@ -121,11 +124,12 @@ theorem erdos_507.variants.lower_kps82 : lowerBest ≪ α := by
   sorry
 
 /--
-OpenAI [OAI26, Theorem 1.1]: there is $\eta > 0$ with $\alpha(n) \gg n^{-2+\eta}$. The theorem
-places $n$ points in the unit square, and a translate of the unit square lies in the unit disk.
-This improves `erdos_507.variants.lower_kps82` by a power of $n$.
+There is $\eta > 0$ with $\alpha(n) \gg n^{-2+\eta}$. OpenAI states this as [OAI26, Theorem 1.1]
+in an unrefereed preprint. The theorem places $n$ points in the unit square, and a translate of
+the unit square lies in the unit disk. This would improve `erdos_507.variants.lower_kps82` by a
+power of $n$.
 -/
-@[category research solved, AMS 51]
+@[category research open, AMS 51]
 theorem erdos_507.variants.lower_power :
     ∃ η > (0 : ℝ), α ≫ (fun n ↦ (n : ℝ) ^ (-2 + η)) := by
   sorry
