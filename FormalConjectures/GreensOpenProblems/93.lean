@@ -98,8 +98,9 @@ take the values $0$ and $1$ with equal probability, does $p_n \to 1$?
 The probability $p_n$ is `irreducibleProb 1 n`. The conjecture is due to Odlyzko and Poonen
 [BrVa19, Section 1].
 
-Kogler [Kog26, Theorem 1.1] proved that $p_n \to 1$. The paper reports a Lean formalization of
-its results.
+Kogler [Kog26, Theorem 1.1] proved that $p_n \to 1$, with the sharper estimate
+$1 - p_n = \sqrt{2 / (\pi n)} + O(1/n)$. The main term is the probability that $-1$ is a root.
+The paper reports a Lean formalization of its results.
 -/
 @[category research solved, question, AMS 11 12 60]
 theorem green_93 : Tendsto (fun n : ℕ ↦ irreducibleProb 1 n) atTop (𝓝 1) := by
@@ -169,16 +170,6 @@ number fields $\mathbb{Q}(a)$ with $a$ a root of a polynomial with coefficients 
 @[category research solved, AMS 11 12 60]
 theorem green_93.variants.breuillard_varju :
     ZeroOneRootFieldsRH → Tendsto (fun n : ℕ ↦ irreducibleProb 1 n) atTop (𝓝 1) := by
-  sorry
-
-/--
-Kogler [Kog26, Theorem 1.1, (1.1)]: the probability that the polynomial of `green_93` is reducible
-is $\sqrt{2 / (\pi n)} + O(1/n)$. The main term is the probability that $-1$ is a root.
--/
-@[category research solved, AMS 11 12 60]
-theorem green_93.variants.kogler_asymptotic :
-    ∃ C : ℝ, ∀ᶠ n : ℕ in atTop,
-      |(1 - irreducibleProb 1 n) - √(2 / (Real.pi * n))| ≤ C / n := by
   sorry
 
 end Green93
