@@ -286,9 +286,11 @@ theorem maximalLength_pow {n : ℕ} {e : ℝ} (hn : 1 < n) (h : F n = (n : ℝ) 
     ∃ᶠ m : ℕ in Filter.atTop, (m : ℝ) ^ e ≤ F m := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Moreover, for every $\beta < \alpha$ and all sufficiently large $m$ we have
 $F(m) \geq m^{\beta}$. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/Arxiv1609_08688_MaximalLengthPowEventually/Bridge_Arxiv1609_08688_MaximalLengthPowEventually.lean"]
 theorem maximalLength_pow_eventually {n : ℕ} {e : ℝ} (hn : 1 < n) (h : F n = (n : ℝ) ^ e)
     {b : ℝ} (hb : b < e) :
     ∀ᶠ m : ℕ in Filter.atTop, (m : ℝ) ^ b ≤ F m := by
