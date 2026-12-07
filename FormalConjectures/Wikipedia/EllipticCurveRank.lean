@@ -282,7 +282,7 @@ set_option linter.style.formal_proof_palomar false in
 The answer is yes: such a curve was found by Noam Elkies, Zev Klagsbrun, and Samuel Li in 2026.
 See https://elliptic-rank.icarm.cloud/curve/4239. -/
 @[category research solved, AMS 11 14, formal_proof using lean4 at
-  "https://github.com/miraleung/formal-conjectures-proofs/blob/6b72f2c27280ab9aca196e0b7ed398aad2f91122/elliptic-curve-rank-32/Solution.lean"]
+  "https://github.com/miraleung/formal-conjectures-proofs/blob/06aa573a202713c47ccb2a06dfaeeaa7bd274235/elliptic-curve-rank-32/Solution.lean"]
 theorem exists_rank_ge_thirtytwo : ∃ E : RatEllipticCurve, 32 ≤ E.rank := by
   sorry
 
