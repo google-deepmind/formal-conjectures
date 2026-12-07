@@ -78,7 +78,7 @@ $A_1,\ldots,A_m$ is a pairwise balanced block design. The bound $\lvert A_i\rver
 kept, only the condition $c<1$ is omitted. The answer is no, disproved by Jiaxi Nie [Ni26].
 -/
 @[category research solved, question, AMS 5, formal_proof using lean4 at
-  "https://github.com/miraleung/formal-conjectures-proofs/blob/637e951e2ac6645b7c4c4636d3e3dcc72575c309/erdos-664-block-design/Solution.lean"]
+  "https://github.com/miraleung/formal-conjectures-proofs/blob/06aa573a202713c47ccb2a06dfaeeaa7bd274235/erdos-664-block-design/Solution.lean"]
 theorem erdos_664.variants.block_design :
     ¬ (∀ c : ℝ, 0 < c → ∃ K : ℕ, ∀ (n m : ℕ) (A : Fin m → Finset (Fin n)),
       (∀ i, c * √n < (A i).card) → (∀ x y : Fin n, x ≠ y → ∃! i, x ∈ A i ∧ y ∈ A i) →
