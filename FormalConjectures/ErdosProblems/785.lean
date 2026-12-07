@@ -185,7 +185,7 @@ Chen conjectured that this should be true with $3/2$. The answer is yes, proved 
 Zihan Zhang [Zh26].
 -/
 @[category research solved, question, AMS 11, formal_proof using lean4 at
-  "https://github.com/miraleung/formal-conjectures-proofs/blob/2f5751da620eecff47d77fc491b3dd11939164d5/erdos-785-chen/Solution.lean"]
+  "https://github.com/miraleung/formal-conjectures-proofs/blob/06aa573a202713c47ccb2a06dfaeeaa7bd274235/erdos-785-chen/Solution.lean"]
 theorem erdos_785.variants.chen_conjecture :
     ∀ A B : Set ℕ, A.Infinite → B.Infinite → 0 ∉ A → 0 ∉ B → IsAdditiveComplement A B →
       limsup (fun x : ℕ => ((counting A x * counting B x : ℝ) / (x : ℝ) : EReal)) atTop
