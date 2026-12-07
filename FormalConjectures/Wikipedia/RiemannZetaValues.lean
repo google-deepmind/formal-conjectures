@@ -73,12 +73,14 @@ theorem irrational_odd (n : ℕ) (hn : 0 < n) :
     ∃ x, Irrational x ∧ riemannZeta (2 * n + 1) = x := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 $\zeta(3)$ is irrational.
 
 [Ap79] Apéry, R. (1979). _Irrationalité de ζ(2) et ζ(3)_. Astérisque. 61: 11–13.
 -/
-@[category research solved, AMS 11 33]
+@[category research solved, AMS 11 33, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/AperyZetaThree_PaperLib/Bridge_AperyZetaThree.lean#L22"]
 theorem irrational_three : ∃ x, Irrational x ∧ riemannZeta 3 = x := by
   sorry
 
