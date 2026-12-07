@@ -25,6 +25,8 @@ public import FormalConjecturesUtil
   **Integer values of $\tan(\arctan 1+\arctan 2+\cdots+\arctan n)$ are rare** by *Ken Ono*
 - [AMM08] T. Amdeberhan, L. A. Medina, and V. H. Moll, *Arithmetical properties of a sequence
   arising from an arctangent sum*, J. Number Theory 128 (2008), no. 6, 1807-1846.
+- [Ci08] J. Cilleruelo, *Squares in $(1^2+1)\cdots(n^2+1)$*, J. Number Theory 128 (2008),
+  no. 8, 2488-2491.
 - [TanArctan](https://github.com/AxiomMath/TanArctan), a Lean formalisation of the three
   results of [Ono26], MIT licensed. Its `P`, `A`, `B` and `x` are the definitions used
   here.
@@ -68,8 +70,36 @@ theorem tan_arctan_sum_not_integer :
     ∀ n : ℕ, 5 ≤ n → ¬ IsIntegerValue n := by
   sorry
 
+/-- The tangent addition step $x_{n+1} = \dfrac{x_n + (n + 1)}{1 - (n + 1) x_n}$, assuming
+$A_n \neq 0$. Without this hypothesis Lean reads $x_n = B_n / 0$ as `0`, and the identity would
+need a separate argument. -/
+@[category API, AMS 11]
+theorem x_succ_of_A_ne_zero (n : ℕ) (hA : A n ≠ 0) :
+    x (n + 1) = (x n + (n + 1)) / (1 - (n + 1) * x n) := by
+  have hZ : gaussProd (n + 1) = gaussProd n * ⟨1, ((n + 1 : ℕ) : ℤ)⟩ :=
+    Finset.prod_Icc_succ_top (by omega) _
+  have hA' : A (n + 1) = A n - (n + 1) * B n := by
+    simp only [A, B, hZ, Zsqrtd.re_mul]
+    push_cast
+    ring
+  have hB' : B (n + 1) = B n + (n + 1) * A n := by
+    simp only [A, B, hZ, Zsqrtd.im_mul]
+    push_cast
+    ring
+  have hAq : (A n : ℚ) ≠ 0 := by exact_mod_cast hA
+  rw [x, x, hA', hB', ← div_div_div_cancel_right₀ hAq]
+  congr 1
+  · push_cast
+    field_simp
+  · push_cast
+    field_simp
+
 /-- $x_n$ satisfies $x_1 = 1$ and $x_n = \dfrac{x_{n-1} + n}{1 - n x_{n-1}}$, which is the
-tangent addition formula. -/
+tangent addition formula.
+
+This follows from `x_succ_of_A_ne_zero` once $A_n \neq 0$ is known. If $A_n = 0$, then
+$\prod_{k=1}^n (1 + k^2) = B_n^2$ would be a square. Cilleruelo [Ci08] proved this happens only
+for $n = 3$, and $A_3 = -10$. -/
 @[category textbook, AMS 11]
 theorem x_succ (n : ℕ) (hn : 1 ≤ n) :
     x (n + 1) = (x n + (n + 1)) / (1 - (n + 1) * x n) := by
