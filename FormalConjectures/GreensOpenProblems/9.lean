@@ -54,11 +54,13 @@ theorem green_9_i :
 /--
 Problem 9 (ii): is $r_5(N) \ll N(\log N)^{-c}$?
 
-Yes. OpenAI [OAI26, Theorem 1.1] proved that for each $k \ge 3$ there are constants
-$C_k, c_k, \varepsilon_k > 0$ with $r_k(N) \le C_k N \exp(-c_k (\log N)^{\varepsilon_k})$ for all
-$N \ge 2$. For $k = 5$ this is $\ll N(\log N)^{-c}$ for every $c > 0$.
+OpenAI [OAI26, Theorem 1.1] gives a positive answer in an unrefereed preprint: for each $k \ge 3$
+there are constants $C_k, c_k, \varepsilon_k > 0$ with
+$r_k(N) \le C_k N \exp(-c_k (\log N)^{\varepsilon_k})$ for all $N \ge 2$. For $k = 5$ this is
+$\ll N(\log N)^{-c}$ for every $c > 0$. OpenAI's Lean library proves this bound
+(`OAI.Erdos3.manuscriptQuantitativeDensityTheorem`); it has no Palomar entry yet.
 -/
-@[category research solved, question, AMS 5]
+@[category research open, question, AMS 5]
 theorem green_9_ii :
     ∃ c > (0 : ℝ), (fun (N : ℕ) ↦ (r 5 N : ℝ))
       ≪ fun (N : ℕ) ↦ (N : ℝ) * (Real.log N) ^ (-c) := by
