@@ -102,7 +102,8 @@ Kogler [Kog26, Theorem 1.1] proved that $p_n \to 1$, with the sharper estimate
 $1 - p_n = \sqrt{2 / (\pi n)} + O(1/n)$. The main term is the probability that $-1$ is a root.
 The paper reports a Lean formalization of its results.
 -/
-@[category research solved, question, AMS 11 12 60]
+@[category research solved, question, AMS 11 12 60, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000018&version=1"]
 theorem green_93 : Tendsto (fun n : ℕ ↦ irreducibleProb 1 n) atTop (𝓝 1) := by
   sorry
 
