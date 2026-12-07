@@ -77,7 +77,9 @@ theorem erdos_210.variants.green_tao_odd :
 
 /-- Green and Tao [GrTa13, Proposition 2.1] give configurations attaining $n/2$
 ordinary lines for sufficiently large even $n$. -/
-@[category research solved, AMS 5 51]
+@[category research solved, AMS 5 51,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000054"]
 theorem erdos_210.variants.even_upper_bound :
     ∀ᶠ n : ℕ in atTop, Even n → 2 * f n ≤ n := by
   sorry
