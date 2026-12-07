@@ -102,9 +102,10 @@ side $1$, the minimum spanning tree has length $2$ and the Steiner minimum tree 
 $\sqrt{3}$ [GP68].
 -/
 @[category research solved, AMS 5 52]
-theorem gilbert_pollak_conjecture.variants.equilateral_triangle :
-    ∃ P : Finset (EuclideanSpace ℝ (Fin 2)), 0 < steinerLength P ∧
-      mstLength P = 2 / Real.sqrt 3 * steinerLength P := by
+theorem gilbert_pollak_conjecture.variants.equilateral_triangle
+    (a b c : EuclideanSpace ℝ (Fin 2)) (hab : dist a b = 1) (hbc : dist b c = 1)
+    (hca : dist c a = 1) :
+    mstLength {a, b, c} = 2 ∧ steinerLength {a, b, c} = Real.sqrt 3 := by
   sorry
 
 /--
