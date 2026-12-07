@@ -18,9 +18,16 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# First Hardy–Littlewood conjecture
+# First and second Hardy–Littlewood conjectures
 
-*Reference:* [Wikipedia](https://en.wikipedia.org/wiki/First_Hardy%E2%80%93Littlewood_conjecture)
+*References:*
+- [First Hardy–Littlewood conjecture (Wikipedia)](https://en.wikipedia.org/wiki/First_Hardy%E2%80%93Littlewood_conjecture)
+- [Second Hardy–Littlewood conjecture (Wikipedia)](https://en.wikipedia.org/wiki/Second_Hardy%E2%80%93Littlewood_conjecture)
+- A. Selberg, *On an elementary method in the theory of primes*, Norske Vid. Selsk. Forh.
+  Trondhjem **19** (1947), no. 18, 64–67.
+- H. L. Montgomery and R. C. Vaughan, *The large sieve*, Mathematika **20** (1973), 119–134.
+- I. Richards, *On the incompatibility of two conjectures concerning primes*, Bull. Amer. Math.
+  Soc. **80** (1974), 419–438.
 -/
 
 @[expose] public section
@@ -95,6 +102,17 @@ theorem first_hardy_littlewood_conjecture {k : ℕ} (m : Fin k.succ → ℕ) :
     FirstHardyLittlewoodConjectureFor m := by
   sorry
 
+/-- **Brun–Selberg prime constellation upper bound** (Selberg 1947): for any admissible offset
+tuple $(m_0, \dots, m_k)$ with $m_0 = 0$ and pairwise distinct even offsets $m_i > 0$, Selberg's
+upper-bound quadratic sieve yields $\pi_P(n) \le C \, \frac{n}{(\log n)^{k+1}}$ for all $n \ge 3$,
+matching the order of magnitude predicted by `first_hardy_littlewood_conjecture`. -/
+@[category research solved, AMS 11]
+theorem selberg_prime_constellation_upper_bound {k : ℕ} (m : Fin k.succ → ℕ)
+    (hm0 : m 0 = 0) (heven : ∀ i ≠ 0, 0 < m i ∧ Even (m i)) (hinj : Function.Injective m) :
+    ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 3 ≤ n →
+      (Nat.primeTupleCounting m n : ℝ) ≤ C * (n : ℝ) / (Real.log n) ^ k.succ := by
+  sorry
+
 -- Wikipedia URL: https://en.wikipedia.org/wiki/Second_Hardy%E2%80%93Littlewood_conjecture
 /-  ## Second Hardy-Littlewood Conjecture -/
 def SecondHardyLittlewoodConjectureFor (x y : ℕ) : Prop :=
@@ -121,6 +139,56 @@ theorem second_hardy_littlewood_conjecture {x y : ℕ} (hx : 2 ≤ x) (hy : 2 �
 theorem not_first_and_secondHardyLittlewoodConjecture :
     (∀ {k : ℕ} (m : Fin k.succ → ℕ), FirstHardyLittlewoodConjectureFor m) →
       ¬(∀ {x y : ℕ} (hx : 2 ≤ x) (hy : 2 ≤ y), SecondHardyLittlewoodConjectureFor x y) := by
+  sorry
+
+/-- Finite Selberg quadratic-sieve upper bound on the short-interval prime count
+$\pi(x + y) - \pi(x)$ appearing in `SecondHardyLittlewoodConjectureFor`: for any sifting support
+$D \subseteq [1, x]$ containing $1$ and real weights $w$ with $w(1) = 1$, every prime in
+$(x, x + y]$ survives sifting by $D$, bounding $\pi(x + y) - \pi(x)$ by Selberg's quadratic form. -/
+@[category API, AMS 11]
+theorem primeCounting_add_sub_le_selberg_div (x y : ℕ) (D : Finset ℕ) (w : ℕ → ℝ)
+    (h1D : 1 ∈ D) (hpos : ∀ d ∈ D, 0 < d) (hDx : ∀ d ∈ D, d ≤ x) (hw1 : w 1 = 1) :
+    ((π (x + y) - π x : ℕ) : ℝ) ≤
+      ∑ d₁ ∈ D, ∑ d₂ ∈ D,
+        w d₁ * w d₂ * (((x + y) / Nat.lcm d₁ d₂ - x / Nat.lcm d₁ d₂ : ℕ) : ℝ) := by
+  have hsub : (Finset.range (x + 1)).filter Nat.Prime ⊆
+      (Finset.range (x + y + 1)).filter Nat.Prime :=
+    Finset.filter_subset_filter _ (Finset.range_mono (by omega))
+  have hsdiff : ((Finset.range (x + y + 1)).filter Nat.Prime) \
+      ((Finset.range (x + 1)).filter Nat.Prime) = (Finset.Ioc x (x + y)).filter Nat.Prime := by
+    ext n
+    simp only [Finset.mem_sdiff, Finset.mem_filter, Finset.mem_range, Finset.mem_Ioc]
+    refine ⟨fun ⟨⟨hlt, hp⟩, hnot⟩ => ?_,
+      fun ⟨⟨hgt, hle⟩, hp⟩ => ⟨⟨by omega, hp⟩, fun ⟨hlt, _⟩ => by omega⟩⟩
+    have hge : ¬ n < x + 1 := fun hxlt => hnot ⟨hxlt, hp⟩
+    exact ⟨⟨by omega, by omega⟩, hp⟩
+  have hpi_eq : π (x + y) - π x = ((Finset.Ioc x (x + y)).filter Nat.Prime).card := by
+    change Nat.count Nat.Prime (x + y + 1) - Nat.count Nat.Prime (x + 1) = _
+    rw [Nat.count_eq_card_filter_range, Nat.count_eq_card_filter_range,
+      ← Finset.card_sdiff_of_subset hsub, hsdiff]
+  have hsift : (Finset.Ioc x (x + y)).filter Nat.Prime ⊆
+      (Finset.Ioc x (x + y)).filter (fun n => ∀ d ∈ D, d ∣ n → d = 1) := by
+    intro n hn
+    obtain ⟨hnIoc, hp⟩ := Finset.mem_filter.mp hn
+    have hxn : x < n := (Finset.mem_Ioc.mp hnIoc).1
+    refine Finset.mem_filter.mpr ⟨hnIoc, fun d hdD hdn => ?_⟩
+    rcases hp.eq_one_or_self_of_dvd d hdn with rfl | rfl
+    · rfl
+    · exact absurd (hDx d hdD) (by omega)
+  have hle_nat : π (x + y) - π x ≤
+      ((Finset.Ioc x (x + y)).filter (fun n => ∀ d ∈ D, d ∣ n → d = 1)).card := by
+    rw [hpi_eq]
+    exact Finset.card_le_card hsift
+  exact (Nat.cast_le.mpr hle_nat).trans
+    (SelbergSieveQuadraticForm.sifted_Ioc_card_le_selberg_div x y D w h1D hpos hw1)
+
+/-- **Montgomery–Vaughan sharp Brun–Titchmarsh inequality** (1973, Theorem 2): optimizing Selberg's
+quadratic form on $(x, x + y]$ yields $\pi(x + y) - \pi(x) < \frac{2 y}{\log y}$ unconditionally
+for all integers $x \ge 1$ and $y \ge 2$ (exceeding the asymptotic $\pi(y) \sim \frac{y}{\log y}$ in
+`second_hardy_littlewood_conjecture` by Selberg's factor-of-$2$ parity barrier). -/
+@[category research solved, AMS 11]
+theorem montgomery_vaughan_brun_titchmarsh {x y : ℕ} (hx : 1 ≤ x) (hy : 2 ≤ y) :
+    ((π (x + y) - π x : ℕ) : ℝ) < 2 * (y : ℝ) / Real.log y := by
   sorry
 
 end HardyLittlewood

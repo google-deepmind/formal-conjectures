@@ -18,6 +18,7 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.GCDMonoid.Nat
+public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
@@ -26,8 +27,9 @@ public import Mathlib.Tactic.Ring
 /-!
 # Selberg Quadratic Sieve Identity and Sifted-Set Upper Bounds
 
-This file proves the algebraic core of Selberg's upper-bound sieve used in binary and ternary
-Goldbach reductions (Selberg 1947; Iwaniec and Kowalski 2004, §6.5):
+This file proves the algebraic core of Selberg's upper-bound sieve supporting
+`FormalConjectures.Wikipedia.HardyLittlewood` (Selberg 1947; Montgomery and Vaughan 1973;
+Iwaniec and Kowalski 2004, §6.5):
 
 1. `selberg_quadratic_expansion`: for any finite sample set $A \subseteq \mathbb{N}$, divisor
    support $D \subseteq \mathbb{N}$, and real weights $\lambda : \mathbb{N} \to \mathbb{R}$,
@@ -37,6 +39,9 @@ Goldbach reductions (Selberg 1947; Iwaniec and Kowalski 2004, §6.5):
 2. `sifted_card_le_selberg_quadratic`: when $\lambda_1 = 1$ and $1 \in D$, every element $n \in A$
    coprime to all $d \in D \setminus \{1\}$ contributes $\lambda_1^2 = 1$ while remaining elements
    contribute squares $\ge 0$, yielding Selberg's unconditional upper bound on the sifted set.
+3. `card_Ioc_filter_dvd` and `sifted_Ioc_card_le_selberg_div`: evaluates the congruence counts on a
+   shifted interval $(x, x + y]$ explicitly as $\lfloor (x + y) / \operatorname{lcm}(d_1, d_2) \rfloor -
+   \lfloor x / \operatorname{lcm}(d_1, d_2) \rfloor$ for positive sieve moduli.
 -/
 
 @[expose] public section
@@ -109,5 +114,49 @@ theorem sifted_card_le_selberg_quadratic (A D : Finset ℕ) (w : ℕ → ℝ)
       Finset.sum_congr rfl fun n hn => (hOnS n hn).symm
     _ ≤ ∑ n ∈ A, (∑ d ∈ D with d ∣ n, w d) ^ 2 :=
       Finset.sum_le_sum_of_subset_of_nonneg hSub fun _ _ _ => sq_nonneg _
+
+/-- Exact count of multiples of $m > 0$ inside the half-open interval $(x, x + y]$. -/
+theorem card_Ioc_filter_dvd (x y : ℕ) {m : ℕ} (hm : 0 < m) :
+    ((Finset.Ioc x (x + y)).filter (fun n => m ∣ n)).card = (x + y) / m - x / m := by
+  have hbij : ((Finset.Ioc x (x + y)).filter (fun n => m ∣ n)) =
+      (Finset.Ico (x / m) ((x + y) / m)).image (fun k => (k + 1) * m) := by
+    ext n
+    simp only [Finset.mem_filter, Finset.mem_Ioc, Finset.mem_image, Finset.mem_Ico]
+    constructor
+    · rintro ⟨⟨hxn, hny⟩, q, rfl⟩
+      have hq1 : 1 ≤ q := by
+        by_contra! hq0
+        have : q = 0 := by omega
+        subst this
+        omega
+      obtain ⟨k, rfl⟩ : ∃ k : ℕ, q = k + 1 := ⟨q - 1, (Nat.sub_add_cancel hq1).symm⟩
+      refine ⟨k, ⟨?_, ?_⟩, mul_comm (k + 1) m⟩
+      · have hlt : x < (k + 1) * m := by rwa [mul_comm]
+        have hdiv : x / m < k + 1 := (Nat.div_lt_iff_lt_mul hm).mpr hlt
+        omega
+      · have hmul : (k + 1) * m ≤ x + y := by rwa [mul_comm]
+        have hle : k + 1 ≤ (x + y) / m := (Nat.le_div_iff_mul_le hm).mpr hmul
+        omega
+    · rintro ⟨k, ⟨hk1, hk2⟩, rfl⟩
+      have hlt : x < (k + 1) * m := (Nat.div_lt_iff_lt_mul hm).mp (by omega)
+      have hle : (k + 1) * m ≤ x + y := (Nat.le_div_iff_mul_le hm).mp (by omega)
+      exact ⟨⟨hlt, hle⟩, k + 1, by ring⟩
+  rw [hbij, Finset.card_image_of_injective]
+  · exact Nat.card_Ico (x / m) ((x + y) / m)
+  · intro a b hab
+    have hmul := Nat.eq_of_mul_eq_mul_right hm hab
+    omega
+
+/-- Specialization of `sifted_card_le_selberg_quadratic` to $(x, x + y]$ for positive divisor sets
+$D \subseteq \mathbb{N}_+$. -/
+theorem sifted_Ioc_card_le_selberg_div (x y : ℕ) (D : Finset ℕ) (w : ℕ → ℝ)
+    (h1D : 1 ∈ D) (hpos : ∀ d ∈ D, 0 < d) (hw1 : w 1 = 1) :
+    (((Finset.Ioc x (x + y)).filter (fun n => ∀ d ∈ D, d ∣ n → d = 1)).card : ℝ) ≤
+      ∑ d₁ ∈ D, ∑ d₂ ∈ D,
+        w d₁ * w d₂ * (((x + y) / Nat.lcm d₁ d₂ - x / Nat.lcm d₁ d₂ : ℕ) : ℝ) := by
+  refine (sifted_card_le_selberg_quadratic (Finset.Ioc x (x + y)) D w h1D hw1).trans_eq ?_
+  refine Finset.sum_congr rfl fun d₁ hd₁ => Finset.sum_congr rfl fun d₂ hd₂ => ?_
+  have hlcm_pos : 0 < Nat.lcm d₁ d₂ := Nat.lcm_pos (hpos d₁ hd₁) (hpos d₂ hd₂)
+  rw [card_Ioc_filter_dvd x y hlcm_pos]
 
 end SelbergSieveQuadraticForm
