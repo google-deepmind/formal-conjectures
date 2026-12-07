@@ -133,19 +133,23 @@ theorem erdos_1000.variants.liminf_eq_zero :
       atTop.liminf (phiAvg n) = 0 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős [Er64b] proved that the limit of $\frac{\phi_A(k)}{n_k}$ as $k\to \infty$ cannot be $0$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/Erdos1000_ErdosLimsup/Bridge_Erdos1000_ErdosLimsup.lean"]
 theorem erdos_1000.variants.not_tendsto_zero (n : ℕ → ℕ) (hn : StrictMono n) (hn0 : 0 < n 0) :
     ¬ Tendsto (fun k : ℕ => (phiSeq n k : ℝ) / (n k : ℝ)) atTop (𝓝 0) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 In fact he proved that if $\liminf \frac{\phi_A(k)}{n_k}=0$ then
 $\limsup \frac{\phi_A(k)}{n_k}=1$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/Erdos1000_ErdosLimsup/Bridge_Erdos1000_ErdosLimsup.lean"]
 theorem erdos_1000.variants.limsup_eq_one (n : ℕ → ℕ) (hn : StrictMono n) (hn0 : 0 < n 0)
     (h : atTop.liminf (fun k : ℕ => (phiSeq n k : ℝ) / (n k : ℝ)) = 0) :
     atTop.limsup (fun k : ℕ => (phiSeq n k : ℝ) / (n k : ℝ)) = 1 := by
