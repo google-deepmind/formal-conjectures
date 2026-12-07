@@ -192,6 +192,7 @@ theorem erdos_669.variants.k_two (n : ℕ) :
     maxLinesExactly 2 n = n.choose 2 ∧ maxLinesAtLeast 2 n = n.choose 2 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The problem with $k=3$ is the classical 'Orchard problem' of Sylvester. Burr, Grünbaum, and Sloane
 [BGS74] have proved that
@@ -201,12 +202,14 @@ $$F_3(n)=\frac{n^2}{6}-O(n).$$
 
 This is the statement for $f_3$.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos669_BurrGrunbaumSloane/Bridge_Erdos669_BurrGrunbaumSloane.lean#L977"]
 theorem erdos_669.variants.burr_grunbaum_sloane_exactly :
     (fun n : ℕ => (maxLinesExactly 3 n : ℝ) - (n : ℝ) ^ 2 / 6) =O[atTop]
       (fun n : ℕ => (n : ℝ)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The problem with $k=3$ is the classical 'Orchard problem' of Sylvester. Burr, Grünbaum, and Sloane
 [BGS74] have proved that
@@ -216,7 +219,8 @@ $$F_3(n)=\frac{n^2}{6}-O(n).$$
 
 This is the statement for $F_3$.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos669_BurrGrunbaumSloane/Bridge_Erdos669_BurrGrunbaumSloane.lean#L998"]
 theorem erdos_669.variants.burr_grunbaum_sloane_atLeast :
     (fun n : ℕ => (maxLinesAtLeast 3 n : ℝ) - (n : ℝ) ^ 2 / 6) =O[atTop]
       (fun n : ℕ => (n : ℝ)) := by
