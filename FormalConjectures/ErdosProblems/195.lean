@@ -48,18 +48,22 @@ theorem erdos_195 :
     erdos_195.answer = sSup {k : ℕ | ∀ f : ℕ ≃ ℤ, HasMonotoneAP f k} := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Geneson [Ge19] proved that k ≤ 5.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/62b6823619e7475d4cba627d9126524cdeb05f24/proofs/Erdos195_Leq5/Bridge_Erdos195_Leq5.lean"]
 theorem erdos_195.variants.leq_5_bound :
     5 ≥ sSup {k : ℕ | ∀ f : ℕ ≃ ℤ, HasMonotoneAP f k} := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Adenwalla [Ad22] proved that k ≤ 4.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/a11ebe5d9d845548e7abd7ae753e3493463fb25a/proofs/Erdos195_Adenwalla/Bridge_Erdos195_Adenwalla.lean"]
 theorem erdos_195.variants.leq_4_bound :
     4 ≥ sSup {k : ℕ | ∀ f : ℕ ≃ ℤ, HasMonotoneAP f k} := by
   sorry
