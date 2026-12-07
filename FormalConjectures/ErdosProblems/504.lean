@@ -139,8 +139,14 @@ and $\alpha_N$ is nondecreasing in $N$ across the two branches.
 The problem page [erdosproblems.com/504](https://www.erdosproblems.com/504) prints the
 second branch as $\pi(1 - \frac{1}{2n-1})$, which would give $\alpha_5 = 4\pi/5 > \alpha_6$;
 that appears to be a typo.
+
+The proof in [Se95] is incomplete, so this is recorded as open. The lower bound rests on
+Lemma 4.1 of [Se95], which is proved by induction on the number $s$ of cluster centres; only
+$s = 2$ and $s = 3$ are argued, the maximiser claimed for $s = 4$ is wrong (four points with weight
+sum $10$ against the claimed $9$), and the step for $s \ge 5$ does not use the induction
+hypothesis. Small cases ($N \le 32$) have independent proofs.
 -/
-@[category research solved, AMS 52]
+@[category research open, AMS 52]
 theorem erdos_504.variants.sendov {n N : ℕ} (hn : 3 ≤ n)
     (h1 : 2 ^ (n - 1) < N) (h2 : N ≤ 2 ^ n) :
     minimaxAngle N =
