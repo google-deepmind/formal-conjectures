@@ -92,7 +92,7 @@ vaguer and is not formalised.
 -/
 @[category research solved, question, AMS 11,
   formal_proof using lean4 at
-    "https://github.com/miraleung/formal-conjectures-proofs/tree/06aa573a202713c47ccb2a06dfaeeaa7bd274235/erdos-876-parts-i"]
+    "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/erdos-876-parts-i"]
 theorem erdos_876.parts.i :
     ¬ ∃ A : Set ℕ, A.Infinite ∧ IsSubsetSumFree A ∧ ∀ᶠ n : ℕ in atTop, gap A n < n := by
   sorry
