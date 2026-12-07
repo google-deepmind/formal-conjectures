@@ -92,8 +92,10 @@ theorem erdos_121.variants.tao (k : ℕ) (hk : 4 ≤ k) :
 theorem erdos_121.variants.three : (fun N : ℕ => (F 3 N : ℝ)) ~[atTop] fun N : ℕ => (N : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Erdős, Sós, and Sárközy [ESS95] proved $F_2(N)=\left(\frac{6}{\pi^2}+o(1)\right)N$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/69258b4d1aef5c6d1d86b19de155edc02204c8b6/proofs/Erdos121_Two/Bridge_Erdos121_Two.lean"]
 theorem erdos_121.variants.two :
     (fun N : ℕ => (F 2 N : ℝ)) ~[atTop] fun N : ℕ => 6 / Real.pi ^ 2 * N := by
   sorry
