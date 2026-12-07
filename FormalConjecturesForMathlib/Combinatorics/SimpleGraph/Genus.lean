@@ -60,29 +60,28 @@ def IsRotationSystem (σ : Equiv.Perm G.Dart) : Prop :=
 faces of the corresponding embedding. -/
 def faceTracing (σ : Equiv.Perm G.Dart) : Equiv.Perm G.Dart :=
   σ * Dart.symm_involutive.toPerm
-
 /-- The number of faces of the embedding given by the rotation system `σ`: the orbits of the
 face-tracing permutation, plus one face for each isolated vertex. -/
-noncomputable def numFaces (σ : Equiv.Perm G.Dart) : ℕ :=
+noncomputable def numFaces [Finite V] (σ : Equiv.Perm G.Dart) : ℕ :=
   Nat.card (Quotient (Equiv.Perm.SameCycle.setoid (G.faceTracing σ))) +
     Nat.card {v : V // ∀ w, ¬ G.Adj v w}
 
 /-- Twice the total genus of the embedding given by the rotation system `σ`, computed with
 Euler's formula on each connected component:
 $2c - |V| + |E| - |F|$, where $c$ is the number of connected components. -/
-noncomputable def twiceGenusOf (σ : Equiv.Perm G.Dart) : ℤ :=
+noncomputable def twiceGenusOf [Finite V] (σ : Equiv.Perm G.Dart) : ℤ :=
   2 * Nat.card G.ConnectedComponent - Nat.card V + Nat.card G.edgeSet - G.numFaces σ
 
 /-- A finite graph `G` *embeds in the orientable surface of genus `n`* if some rotation system
 of `G` gives an embedding of total genus at most `n`. -/
-def EmbedsInOrientableSurface (n : ℕ) : Prop :=
+def EmbedsInOrientableSurface [Finite V] (n : ℕ) : Prop :=
   ∃ σ, G.IsRotationSystem σ ∧ G.twiceGenusOf σ ≤ 2 * n
 
 variable {G}
 
 /-- A graph that embeds in the orientable surface of genus `n` also embeds in every orientable
 surface of larger genus. -/
-theorem EmbedsInOrientableSurface.mono {n m : ℕ} (h : G.EmbedsInOrientableSurface n)
+theorem EmbedsInOrientableSurface.mono [Finite V] {n m : ℕ} (h : G.EmbedsInOrientableSurface n)
     (hnm : n ≤ m) : G.EmbedsInOrientableSurface m := by
   obtain ⟨σ, hσ, hg⟩ := h
   exact ⟨σ, hσ, hg.trans (by omega)⟩
