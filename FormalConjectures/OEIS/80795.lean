@@ -35,6 +35,7 @@ of an $n$-set into odd parts ([A006154](https://oeis.org/A006154)).
 - [St04] R. Stephan,
   [*Prove or disprove. 100 conjectures from the OEIS*](https://arxiv.org/abs/math/0409509),
   arXiv:math/0409509 (2004).
+- [PALOMAR-2026-12-07-000032](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000032&version=1)
 -/
 
 @[expose] public section
@@ -275,7 +276,8 @@ The number of minimax trees on $2n$ nodes is $2^n$ times the number of ordered p
 $2n$-set into odd parts. This is Conjecture 85 of [St04], which writes "$n$ nodes" for $2n$ nodes.
 For $n = 0$ both sides are $1$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000032"]
 theorem conjecture (n : ℕ) : a (2 * n) = 2 ^ n * b (2 * n) := by
   sorry
 
@@ -294,7 +296,8 @@ theorem coeff_sinh (n : ℕ) : coeff n sinh = if Odd n then (n ! : ℚ)⁻¹ els
 The conjecture in terms of generating functions, as in [St04]: the number of minimax trees on $2n$
 nodes is $2^n \left[\frac{x^{2n}}{(2n)!}\right] \frac{1}{1 - \sinh x}$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000032"]
 theorem conjecture.variants.egf (n : ℕ) :
     (a (2 * n) : ℚ) = 2 ^ n * ((2 * n)! * coeff (2 * n) (1 - sinh)⁻¹) := by
   sorry
