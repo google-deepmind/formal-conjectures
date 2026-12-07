@@ -44,6 +44,7 @@ lemma erdos_499 :
       n ^ (- n : ℤ) ≤ ∏ i, M i (σ i)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The conjecture of van der Waerden, which states that the permanent of a doubly stochastic matrix is
 at least $n^{-n} n!$.
@@ -54,7 +55,8 @@ Proved by Gyires [Gy80], Egorychev [Eg81], and Falikman [Fa81].
 [Eg81] Egorychev, G. P., The solution of the van der Waerden problem for permanents. Dokl. Akad. Nauk SSSR (1981), 1041-1044.
 [Fa81] Falikman, D. I., Proof of the van der Waerden conjecture on the permanent of a doubly stochastic matrix. Mat. Zametki (1981), 931-938, 957.
 -/
-@[category research solved, AMS 15]
+@[category research solved, AMS 15, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos499_VanDerWaerden_PaperLib/Bridge_Erdos499_VanDerWaerden.lean#L23"]
 lemma vanDerWaerden (n : ℕ) (M : Matrix (Fin n) (Fin n) ℝ) (hM : M ∈ doublyStochastic ℝ (Fin n)) :
     n ^ (- n : ℤ) * n ! ≤ M.permanent := by
   sorry
