@@ -34,11 +34,12 @@ theorem erdos_244 :
     ∀ C > (1 : ℝ), 0 < { p + ⌊C ^ k⌋₊ | (p) (k) (_ : p.Prime) }.lowerDensity := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Romanoff [Ro34] proved that the answer is yes if $C$ is an integer.
 
 [Ro34] Romanoff, N. P., _Über einige Sätze der additiven Zahlentheorie_.
 Math. Ann. (1934), 668-678. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos16_244_851_Romanoff/Bridge_Romanoff.lean"]
 theorem erdos_244.variants.Romanoff {C : ℕ} (hC : 1 < C) :
     0 < { p + ⌊C ^ k⌋₊ | (p) (k) (_ : p.Prime) }.lowerDensity := by
   sorry
