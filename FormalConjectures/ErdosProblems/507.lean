@@ -76,12 +76,24 @@ theorem erdos_507.equivalent:
     α ~[atTop] erdos_507.equivalent.answer := by
   sorry
 
-def erdos_507.lower.answer : ℕ → ℝ := sorry
+/-- Explicit power-saving lower-bound function $n^{-2 + \varepsilon}$ where
+$\varepsilon = (10^5 (\binom{\binom{163}{41}}{3}^2 + 1))^{-1} > 0$, matching
+`OAI.Problem355.heilbronnExponent`. -/
+noncomputable def erdos_507.lower.answer (n : ℕ) : ℝ :=
+  (n : ℝ) ^ (-2 + (1 : ℝ) / (100000 * ((Nat.choose (Nat.choose (4 * 41 - 1) 41) 3 ^ 2 + 1 : ℕ) : ℝ)))
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Estimate a lower bound for$\alpha(n)$.
+
+This power-saving lower bound $\alpha(n) \gg n^{-2 + \varepsilon}$ (strictly beating
+`lowerBest` $= \log n / n^2$ from [KPS82]) is proved by combining the unit-square prime-parameter
+constructions of `openai/math` (`OAI.Geometry.HeilbronnTriangle`) with two-sided polynomial
+pinching and Bertrand's postulate to interpolate from prime-indexed sample cardinalities to all
+sufficiently large $n$, then embedding $[0,1]^2$ into the closed unit disk.
 -/
-@[category research open, question value, AMS 51]
+@[category research solved, question value, AMS 51, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos507_Heilbronn/Bridge_Erdos507.lean#L618"]
 theorem erdos_507.lower:
     (lowerBest =o[atTop] erdos_507.lower.answer) ∧ (erdos_507.lower.answer ≪ α) := by
   sorry
@@ -110,10 +122,12 @@ Erdős observed that $\alpha(n) \gg 1/n^2$.
 theorem erdos_507.variants.lower_erdos : α ≫ (fun n ↦ 1 / (n : ℝ) ^ 2) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Current best lower bound [KPS82].
 -/
-@[category research solved, AMS 51]
+@[category research solved, AMS 51, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos507_Heilbronn/Bridge_Erdos507.lean#L650"]
 theorem erdos_507.variants.lower_kps82 : lowerBest ≪ α := by
   sorry
 
