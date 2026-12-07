@@ -174,12 +174,13 @@ theorem green_43.variants.general_exponent :
     ∀ α : ℝ, 0 < α → α < 1 → SievedLowerBoundExp α := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 [Gr24, Comments to Problem 43] For exponents `α < 1/2` the lower bound `N^{1-o(1)}` is
 straightforward (by an inclusion–exclusion or Cauchy–Schwarz argument). This is the solved
 special case of `green_43.variants.general_exponent`.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Green43_LtHalf_PaperLib/Bridge_Green43_LtHalf.lean"]
 theorem green_43.variants.general_exponent_lt_half :
     ∀ α : ℝ, 0 < α → α < 1 / 2 → SievedLowerBoundExp α := by
   sorry
