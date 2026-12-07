@@ -47,7 +47,7 @@ Disproved by Howe, Huffman, Kohlmeyer, and Kruer [HHKK26].
 -/
 @[category research solved, question, AMS 5,
   formal_proof using lean4 at
-    "https://github.com/miraleung/formal-conjectures-proofs/tree/06aa573a202713c47ccb2a06dfaeeaa7bd274235/erdos-566"]
+    "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/erdos-566"]
 theorem erdos_566 :
     ¬ ∀ (p : ℕ) (G : SimpleGraph (Fin p)),
       (∀ S : Finset (Fin p), 2 ≤ S.card → (G.induce S).edgeSet.ncard ≤ 2 * S.card - 3) →
