@@ -51,11 +51,12 @@ theorem problem_10_8 (ξ : ℝ) (p : ℕ) (hp : p.Prime) :
       x = q * padicNorm p q * distToNearestInt (q * ξ)} = 0 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The quadratic case of Problem 10.8. de Mathan and Teulié [dMT04] solved the
 $p$-adic Littlewood conjecture for quadratic real numbers.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Bugeaud08_PadicLittlewoodQuadratic/Bridge_Bugeaud08_PadicLittlewoodQuadratic.lean"]
 theorem problem_10_8.variants.quadratic (ξ : ℝ) (p : ℕ) (hp : p.Prime)
     (hξ : (minpoly ℚ ξ).natDegree = 2) :
     sInf {x : ℝ | ∃ q : ℕ, 1 ≤ q ∧
