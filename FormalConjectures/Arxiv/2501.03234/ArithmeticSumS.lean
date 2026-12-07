@@ -92,7 +92,7 @@ set_option linter.style.formal_proof_palomar false in
 $nk < S(k)$.
 -/
 @[category research solved, AMS 11,
-  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/06aa573a202713c47ccb2a06dfaeeaa7bd274235/arxiv-2501-03234"]
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/arxiv-2501-03234"]
 theorem conjecture_4_4 (n : ℕ) : ∀ᶠ (k : ℕ) in Filter.atTop, k.Prime → Odd k → n * k < S k := by
   sorry
 
