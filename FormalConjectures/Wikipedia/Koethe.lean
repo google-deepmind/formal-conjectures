@@ -29,8 +29,11 @@ it is equivalent to several matrix forms. The conjecture is false [Ad26, ABM26, 
   <https://github.com/tadamcz/koethe> (2026).
 * [ABM26] T. Adamczewski, B. Böhmler and R. Marczinzik, *A counterexample to Köthe's conjecture
   and a question of Rowen*, [arXiv:2609.07996](https://arxiv.org/abs/2609.07996) (2026).
-* [GKV26] B. Greenfeld, G. King and L. Vendramin, *The Köthe conjecture via point modules*,
+* [GKV26] B. Greenfeld, B. King and L. Vendramin, *The Köthe conjecture via point modules*,
   [arXiv:2609.15080](https://arxiv.org/abs/2609.15080) (2026).
+* [Kr72] J. Krempa, *Logical connections between some open problems concerning nil rings*,
+  Fund. Math. 76 (1972), 121-130,
+  [doi:10.4064/fm-76-2-121-130](https://doi.org/10.4064/fm-76-2-121-130).
 -/
 
 @[expose] public section
@@ -158,46 +161,54 @@ def MatrixOverKotheRadicalStatement : Prop :=
 This is false. Adamczewski, Böhmler and Marczinzik [ABM26] construct, over any countable field
 $F$, a nil algebra $N$ such that the two column ideals of $M_2(N)$ are nil left ideals of
 $M_2(F1 + N)$ whose sum is not nil. Greenfeld, King and Vendramin [GKV26] give an independent
-counterexample. -/
-@[category research solved, AMS 16]
+counterexample. The formal proof derives it from `KotherConjecture.variants.general_matrix` and the
+implication `KotherConjecture.variants.general_matrix_of_KotheConjecture` [Kr72]. -/
+@[category research solved, AMS 16, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000015&version=1"]
 theorem KotheConjecture : ¬ KotheConjectureStatement.{u} := by
   sorry
 
 /-- The **Köthe conjecture**: every nil left ideal is contained in the Köthe radical.
 
-This is false, since it implies `KotheConjectureStatement`
-(`KotherConjecture.variants.KotheConjecture_of_le_KotherRadical`). -/
-@[category research solved, AMS 16]
+This is false, since it implies the general matrix form
+(`KotherConjecture.variants.general_matrix_of_le_KotherRadical`, through
+`KotherConjecture.variants.KotheConjecture_of_le_KotherRadical` [Kr72]), which [Ad26] refutes. -/
+@[category research solved, AMS 16, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000015&version=1"]
 theorem KotherConjecture.variants.le_KotherRadical : ¬ LeKotheRadicalStatement.{u} := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- The **Köthe conjecture**: for any nil ideal `I` of `R`, the matrix ideal `M_n(I)` is a nil ideal
 of the matrix ring `M_n(R)`.
 
 This is false. Adamczewski [Ad26] gives a Lean 4 disproof of this statement, found by a
 pre-release version of GPT-6 Astra in an Epoch AI evaluation run. It gives a nil ideal `I` of an
 algebra over $\overline{\mathbb{F}_2}$ and a $2 \times 2$ matrix with entries in `I` that is not
-nilpotent. -/
+nilpotent. [ABM26] gives a human-written account over any countable field. -/
 @[category research solved, AMS 16, formal_proof using lean4 at
-  "https://github.com/tadamcz/koethe/blob/2463511ec0111a8decac6d5cfdf761a8cf783314/Solution.lean"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000015&version=1"]
 theorem KotherConjecture.variants.general_matrix : ¬ GeneralMatrixStatement.{u, v} := by
   sorry
 
 /-- The **Köthe conjecture**: for any nil ideal `I` of `R`, the matrix ideal `M_2(I)` is a nil ideal
 of the matrix ring `M_2(R)`.
 
-This is false: the counterexamples of [Ad26] and [ABM26] are $2 \times 2$ matrices. -/
-@[category research solved, AMS 16]
+This is false: the counterexamples of [Ad26] and [ABM26] are $2 \times 2$ matrices. The formal
+proof derives it from `KotherConjecture.variants.general_matrix` through
+`KotherConjecture.variants.general_matrix_of_two_by_two_matrix` [Kr72]. -/
+@[category research solved, AMS 16, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000015&version=1"]
 theorem KotherConjecture.variants.two_by_two_matrix : ¬ TwoByTwoMatrixStatement.{u} := by
   sorry
 
 /-- The **Köthe conjecture**: for any finite index type `n`, the Köthe radical of the matrix
 ring `M_n(R)` is the ideal `M_n(Nil*(R))` of matrices with entries in the Köthe radical of `R`.
 
-This is false, since it implies `GeneralMatrixStatement`
-(`KotherConjecture.variants.general_matrix_of_matrixOver_KotherRadical`). -/
-@[category research solved, AMS 16]
+This is false, since it implies the general matrix form
+(`KotherConjecture.variants.general_matrix_of_matrixOver_KotherRadical` [Kr72]), which [Ad26]
+refutes. -/
+@[category research solved, AMS 16, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000015&version=1"]
 theorem KotherConjecture.variants.matrixOver_KotherRadical :
     ¬ MatrixOverKotheRadicalStatement.{u, v} := by
   sorry
