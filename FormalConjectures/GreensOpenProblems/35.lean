@@ -118,10 +118,36 @@ supremum at most $1.5032$, which rescales to $0.7516$. -/
 theorem c_inf_upper_ggtw25 : c ∞ ≤ 0.7516 := by
   sorry
 
-/-- A comparison bound from Young's inequality. -/
+/-- A comparison bound. For a unit-interval density $f$ we have $\|f \ast f\|_1 = 1$, so
+$\|f \ast f\|_2^2 \le \|f \ast f\|_1 \|f \ast f\|_\infty = \|f \ast f\|_\infty$. -/
 @[category textbook, AMS 26 28 42]
 theorem c_inf_lower_young : (c 2) ^ 2 ≤ c ∞ := by
-  sorry
+  have key (g : ℝ → ℝ) (hg : Integrable g) (hg1 : eLpNorm g 1 = 1) :
+      eLpNorm g 2 ^ 2 ≤ eLpNorm g ⊤ := by
+    have h2 := eLpNorm_nnreal_pow_eq_lintegral (f := g) (μ := volume) (p := 2) two_ne_zero
+    norm_num at h2
+    have hle : ∫⁻ x, ‖g x‖ₑ ^ 2 ≤ ∫⁻ x, eLpNorm g ⊤ * ‖g x‖ₑ := by
+      refine lintegral_mono_ae ?_
+      filter_upwards [enorm_ae_le_eLpNormEssSup g volume] with x hx
+      rw [sq, eLpNorm_exponent_top]
+      gcongr
+    rw [lintegral_const_mul'' _ hg.aemeasurable.enorm, ← eLpNorm_one_eq_lintegral_enorm, hg1,
+      mul_one] at hle
+    exact_mod_cast h2.trans_le hle
+  refine le_sInf ?_
+  rintro _ ⟨f, hf, rfl⟩
+  have hc : c 2 ≤ eLpNorm (f ⋆ f) 2 := sInf_le ⟨f, hf, rfl⟩
+  obtain ⟨hint, hnn, -, h1⟩ := hf
+  have hgint : Integrable (f ⋆ f) := hint.integrable_convolution _ hint
+  have hgnn (x : ℝ) : 0 ≤ (f ⋆ f) x := by
+    simp only [convolution_def, ContinuousLinearMap.lsmul_apply, smul_eq_mul]
+    exact integral_nonneg fun t => mul_nonneg (hnn _) (hnn _)
+  have hg1 : eLpNorm (f ⋆ f) 1 = 1 := by
+    rw [eLpNorm_one_eq_lintegral_enorm, ← ofReal_integral_norm_eq_lintegral_enorm hgint]
+    simp_rw [Real.norm_of_nonneg (hgnn _)]
+    rw [integral_convolution _ hint hint, h1]
+    simp
+  exact (pow_le_pow_left' hc 2).trans (key _ hgint hg1)
 
 end variants
 
