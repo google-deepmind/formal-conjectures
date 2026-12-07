@@ -163,7 +163,7 @@ The answer is yes, with $c = \log 2$.
 -/
 @[category research solved, question, AMS 11,
   formal_proof using lean4 at
-    "https://github.com/miraleung/formal-conjectures-proofs/tree/06aa573a202713c47ccb2a06dfaeeaa7bd274235/erdos-820-two-pow-upper"]
+    "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/erdos-820-two-pow-upper"]
 theorem erdos_820.variants.two_pow_upper :
     ∃ c > (0 : ℝ), ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       (K n : ℝ) < Real.exp ((n : ℝ) ^ ((c + ε) / Real.log (Real.log (n : ℝ)))) := by
