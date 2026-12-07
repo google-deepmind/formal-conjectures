@@ -28,8 +28,10 @@ public import Mathlib.Tactic.Ring
 /-!
 # Operator-Gram and Hölder Estimates for Dirichlet Polynomials
 
-This file establishes spectral-theorem-free operator-Gram and discrete Hölder inequalities used in
-zero-density estimates for the Riemann zeta function (Ingham 1940; Guth and Maynard 2024, §4):
+This file establishes spectral-theorem-free operator-Gram and discrete Hölder inequalities used by
+`FormalConjectures.Books.MontgomeryLargeValues` to formalize basic API and reductions around
+Montgomery's Large Values Conjecture and the Guth–Maynard large-values theorem (Montgomery 1971,
+1994; Guth and Maynard 2024, §4):
 
 1. `hollow_gram_expand_complex`: splits the dyadic frequency square
    $\sum_{N < n \le 2N} \|\sum_{t \in W} f(t) n^{it}\|^2$ into its exact diagonal energy
