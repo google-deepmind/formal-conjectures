@@ -82,11 +82,13 @@ theorem erdos_1013.parts.ii :
     Tendsto (fun k : ℕ ↦ (h3 (k + 1) : ℝ) / h3 k) atTop (nhds 1) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Graver and Yackel [GrYa68] proved
 $$h_3(k)\gg \frac{\log k}{\log\log k}k^2.$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos1013_GraverYackel/Bridge_Erdos1013_GraverYackel.lean#L636-L638"]
 theorem erdos_1013.variants.graver_yackel :
     ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
       c * (Real.log k / Real.log (Real.log k)) * k ^ 2 ≤ (h3 k : ℝ) := by
