@@ -379,8 +379,10 @@ theorem eqSystem4_no_solution_nnreal_ge4 :
       ¬ ∃ W : WeightsN 4 D ℝ≥0, EqSystemN 4 D W := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Bogdanov: for all even $N \geq 6$ and $D \geq 3$, no solution exists over $\mathbb{R}_{\geq 0}$. -/
-@[category research solved, AMS 5 14 81]
+@[category research solved, AMS 5 14 81,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/8545b52f4d80c1007ca362d10ca7e190c165a906/proofs/MonochromaticQuantumGraph_NNReal_EvenGe6Ge3/Bridge_MonochromaticQuantumGraph_NNReal_EvenGe6Ge3.lean"]
 theorem eqSystem_no_solution_nnreal_even_ge6_ge3 :
     ∀ N D : Nat,
       N ≥ 6 → Even N → D ≥ 3 →
