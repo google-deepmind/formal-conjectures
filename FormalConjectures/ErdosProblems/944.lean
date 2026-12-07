@@ -45,7 +45,7 @@ Let $k \ge 4$ and $r\ge 1$. Must there exist a graph $G$ with chromatic number $
  such that every vertex is critical, yet every critical set of edges has size $>r$?
 -/
 @[category research solved, question, AMS 11,
-  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/06aa573a202713c47ccb2a06dfaeeaa7bd274235/erdos-944"]
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/erdos-944"]
 theorem erdos_944 :
     ∀ k ≥ 4, ∀ r ≥ 1, ∃ (V : Type u) (G : SimpleGraph V), G.IsErdos944 k r := by
   sorry
