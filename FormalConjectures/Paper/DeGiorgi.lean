@@ -29,7 +29,7 @@ The main theorems are:
 - `DeGiorgi_ge_nine`: the conclusion of the conjecture does not hold if $n ≥ 9$.
 
 The cases $1 ≤ n ≤ 8$ are also listed individually to enable partial solutions.
-All cases $1 ≤ n ≤ 8$ are solved.
+The cases $1 ≤ n ≤ 4$ are solved, while $5 ≤ n ≤ 8$ remains open.
 
 ## Existing results
 - The case $n = 1$ trivially holds ($u$ is injective since $∂_1 u > 0$).
@@ -38,8 +38,8 @@ All cases $1 ≤ n ≤ 8$ are solved.
 - The case $n = 4$ was proven independently by Liu, Luo, Wang, Wei, Wei, and Wu, and by Chan,
   Fernández-Real, Figalli, Florit-Simon, and Serra.
 - The case $4 ≤ n ≤ 8$ was proven under an extra assumption by Savin.
-- The case $n = 8$ was proven by OpenAI. The cases $4 ≤ n ≤ 7$ follow, since a solution on $ℝ^n$
-  extends to $ℝ^8$ by making it constant in the extra variables.
+- OpenAI claims a proof of the case $n = 8$, which would also give $5 ≤ n ≤ 7$. The proof is in an
+  unrefereed preprint, so these cases are still tagged open.
 - The counterexample for $n ≥ 9$ was proven by Del Pino, Kowalczyk, and Wei.
 
 ## References
@@ -58,7 +58,7 @@ All cases $1 ≤ n ≤ 8$ are solved.
   Annals of Mathematics 169 (2009) proves the case $4 ≤ n ≤ 8$ under an additional assumption.
 * OpenAI, *A positive resolution of De Giorgi's conjecture in dimension eight*,
   [PDF](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/De-Giorgis-conjecture-in-dimension-eight-September-26-2026/article.pdf)
-  (2026), Theorem 1.1, proves the conjecture for $n = 8$.
+  (2026), Theorem 1.1, claims a proof of the conjecture for $n = 8$.
 * [Del Pino, Kowalczyk, Wei](http://dx.doi.org/10.4007/annals.2011.174.3.3),
   Annals of Mathematics 174 (2011) shows that the condition $n ≤ 8$ is sharp.
 -/
@@ -103,11 +103,8 @@ def DeGiorgi_conclusion (n : ℕ) [NeZero n] : Prop :=
 
 /--
 De Giorgi's conjecture holds in dimension $n ≤ 8$.
-
-The cases $n ≤ 3$ are `DeGiorgi_one`, `DeGiorgi_two` and `DeGiorgi_three`. The cases $4 ≤ n ≤ 8$
-follow from `DeGiorgi_eight`.
 -/
-@[category research solved, AMS 35]
+@[category research open, AMS 35]
 theorem DeGiorgi_le_eight (hn : n ≤ 8) : (DeGiorgi_conclusion n) := by
   sorry
 
@@ -158,7 +155,6 @@ De Giorgi's conjecture holds in dimension $n = 4$.
 This was proven independently by Liu, Luo, Wang, Wei, Wei, and Wu (arXiv:2609.21680, Theorem 1.2)
 and by Chan, Fernández-Real, Figalli, Florit-Simon, and Serra (arXiv:2609.30194, Corollary 1.2).
 Both show that bounded stable solutions in $ℝ^3$ are one-dimensional, which gives the case $n = 4$.
-It also follows from `DeGiorgi_eight`.
 -/
 @[category research solved, AMS 35]
 theorem DeGiorgi_four : (DeGiorgi_conclusion 4) := by
@@ -166,43 +162,33 @@ theorem DeGiorgi_four : (DeGiorgi_conclusion 4) := by
 
 /--
 De Giorgi's conjecture holds in dimension $n = 5$.
-
-This follows from `DeGiorgi_eight`: a solution on $ℝ^5$ extends to $ℝ^8$ by making it constant in
-the extra variables.
 -/
-@[category research solved, AMS 35]
+@[category research open, AMS 35]
 theorem DeGiorgi_five : (DeGiorgi_conclusion 5) := by
   sorry
 
 /--
 De Giorgi's conjecture holds in dimension $n = 6$.
-
-This follows from `DeGiorgi_eight`: a solution on $ℝ^6$ extends to $ℝ^8$ by making it constant in
-the extra variables.
 -/
-@[category research solved, AMS 35]
+@[category research open, AMS 35]
 theorem DeGiorgi_six : (DeGiorgi_conclusion 6) := by
   sorry
 
 /--
 De Giorgi's conjecture holds in dimension $n = 7$.
-
-This follows from `DeGiorgi_eight`: a solution on $ℝ^7$ extends to $ℝ^8$ by making it constant in
-the extra variables.
 -/
-@[category research solved, AMS 35]
+@[category research open, AMS 35]
 theorem DeGiorgi_seven : (DeGiorgi_conclusion 7) := by
   sorry
 
 /--
 De Giorgi's conjecture holds in dimension $n = 8$.
 
-This was proven by OpenAI ("A positive resolution of De Giorgi's conjecture in dimension eight",
-2026, Theorem 1.1). The paper assumes that $u$ takes values in $(-1, 1)$ and that $∂_8 u > 0$. A
-bounded solution with $∂_1 u > 0$ satisfies this after a permutation of the coordinates, by the
-maximum principle.
+OpenAI claims a proof in an unrefereed preprint ("A positive resolution of De Giorgi's conjecture in
+dimension eight", 2026, Theorem 1.1). If it holds, it also gives the cases $5 ≤ n ≤ 7$: a solution
+on $ℝ^n$ extends to $ℝ^8$ by making it constant in the extra variables.
 -/
-@[category research solved, AMS 35]
+@[category research open, AMS 35]
 theorem DeGiorgi_eight : (DeGiorgi_conclusion 8) := by
   sorry
 
