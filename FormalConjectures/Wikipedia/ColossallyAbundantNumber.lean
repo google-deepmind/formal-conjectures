@@ -185,7 +185,8 @@ theorem alaoglu_erdos_prime_powers_rational_conjecture (p q : ℕ) (x : ℝ)
   sorry
 
 /-- Infinitely many integers satisfy `IsColossallyAbundant` [AE44]. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000056"]
 theorem infinite_colossallyAbundant :
     {n : ℕ | IsColossallyAbundant n}.Infinite := by
   sorry
