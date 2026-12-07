@@ -59,10 +59,12 @@ theorem jacobson_conjecture_of_comm_ring (R : Type u) [CommRing R] [IsNoetherian
     JacobsonConjectureFor R := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Originally, on page 200 of [Ja1956], Jacobson asked if the Jacobson conjecture holds for all right
 Noetherian rings. However in [He1965] Herstein constructs a right Noetherian ring for which the
 Jacobson conjecture does not hold. -/
-@[category research solved, question, AMS 16]
+@[category research solved, question, AMS 16, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Jacobson_RightNoetherian/Bridge_Jacobson_RightNoetherian.lean#L457"]
 theorem jacobson_conjecture_of_right_noetherian :
     ¬ ∀ (R : Type) [Ring R] [IsRightNoetherianRing R], JacobsonConjectureFor R := by
   sorry
