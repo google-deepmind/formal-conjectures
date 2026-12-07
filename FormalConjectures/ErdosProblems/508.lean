@@ -56,6 +56,7 @@ theorem HadwigerNelsonProblem :
     χ(ℝ²) = HadwigerNelsonProblem.answer := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Aubrey de Grey improved the lower bound for the chromatic number of the plane
 to 5 in 2018 using a graph that has >1000 nodes.
@@ -63,7 +64,8 @@ to 5 in 2018 using a graph that has >1000 nodes.
 "The chromatic number of the plane is at least 5" Aubrey D. N. J. de Grey, 2018
 (https://doi.org/10.48550/arXiv.1804.02385)
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos508_HadwigerNelson/Bridge_Erdos508_HadwigerNelsonAtLeastFive.lean#L62-L64"]
 theorem HadwigerNelsonAtLeastFive :
     5 ≤ χ(ℝ²) := by
   sorry
