@@ -58,7 +58,7 @@ $\int_0^1 f = 0$, is it true that for almost all $\alpha$,
 $$\sum_{k < N} f(\{\alpha n_k\}) = o\!\left(N \sqrt{\log\log N}\right)?$$
 -/
 @[category research solved, question, AMS 11 42,
-  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/cc0a888b39dd85f557c4c40b20846349051bac58/erdos-995"]
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/06aa573a202713c47ccb2a06dfaeeaa7bd274235/erdos-995"]
 theorem erdos_995 :
     ¬ (∀ (n : ℕ → ℕ), IsLacunary n → ∀ (f : ℝ → ℝ),
       MemLp f 2 (volume.restrict (Icc (0 : ℝ) 1)) →
