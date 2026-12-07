@@ -247,10 +247,12 @@ variable {α : Type*} [Fintype α] [DecidableEq α]
 def HasCompactdegreeSequence (G : SimpleGraph α) [DecidableRel G.Adj] : Prop :=
   DegreeSequencesTriangleFree.IsCompactSequenceOn (fun k => (degreeSequence G).getD k 0) {k | k + 2 < Fintype.card α}
 
+set_option linter.style.formal_proof_palomar false in
 /-- **Theorem 1.** If a triangle-free graph has `f = 2`,
 then it is bipartite, has minimum degree `1`, and
 its degree sequence is compact. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/DegreeSequencesTriangleFree_Theorem1_PaperLib/Bridge_DegreeSequencesTriangleFree_Theorem1_PaperLib.lean"]
 theorem theorem1 (G : SimpleGraph α) (h_conn: G.Connected) [DecidableRel G.Adj]
     (h₁ : G.CliqueFree 3) (h₂ : degreeSequenceMultiplicity G = 2) :
     G.IsBipartite ∧ G.minDegree = 1 ∧ HasCompactdegreeSequence G := by
@@ -282,9 +284,11 @@ lemma lemma4 (G : SimpleGraph α) [DecidableRel G.Adj] (h_conn: G.Connected)
       degreeSequenceMultiplicity J = 3 ∧ J.minDegree ≥ 2 * Fintype.card α := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- **Theorem 2.** Every triangle-free graph is an induced subgraph of one
 with `f = 3`. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/b2f0597fc73eebe5633759f52fab3b76aa4358f6/proofs/DegreeSequencesTriangleFree_Theorem2/Bridge_DegreeSequencesTriangleFree_Theorem2.lean"]
 theorem theorem2 (G : SimpleGraph α) [DecidableRel G.Adj] (h_conn: G.Connected)
     (h : G.CliqueFree 3) :
     ∃ (β : Type*) (_ : Fintype β) (H : SimpleGraph β) (_ : DecidableRel H.Adj) (i : G ↪g H),
