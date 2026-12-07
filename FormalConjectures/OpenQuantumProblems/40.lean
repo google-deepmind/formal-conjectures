@@ -98,7 +98,8 @@ No. Cha and Lee [CL26, Corollary 2] give $3 \times 3$ positive semidefinite matr
 $p_{nm}(A_x, B_x) / \operatorname{tr}(A_x^n B_x^m) \to \infty$ as $x \to 0$, for all $n, m \ge 5$.
 Both sides are real, so we compare real parts.
 -/
-@[category research solved, question, AMS 15 47 81]
+@[category research solved, question, AMS 15 47 81, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000009&version=1"]
 theorem refined_bmv.parts.upper :
     ¬ ∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ), A.PosSemidef → B.PosSemidef → ∀ n m : ℕ,
       (wordTraceAverage A B n m).re ≤ (A ^ n * B ^ m).trace.re := by
