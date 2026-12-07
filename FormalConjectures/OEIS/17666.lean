@@ -67,6 +67,8 @@ theorem conjecture (n : ℕ) (hn : 0 < n) : OeisA5153.A (a n) → OeisA5153.A n 
 /--
 `conjecture` holds for all $n > 0$ if and only if there is no odd multiply-perfect number $m > 1$
 ([A007691](https://oeis.org/A007691)).
+
+Proved and formalized in Lean 4 by LainsNL, with AI assistance.
 -/
 @[category research solved, AMS 11,
   formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000036&version=1"]
