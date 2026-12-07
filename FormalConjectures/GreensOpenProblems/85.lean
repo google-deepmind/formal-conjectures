@@ -39,8 +39,10 @@ namespace Green85
 
 set_option linter.style.formal_proof_palomar false in
 /--
-Suppose that $A$ is an open subset of $[0, 1]^2$ with measure $\alpha$. Are there four points in
-$A$ determining an axis-parallel rectangle with area $\gt c \alpha^2$?
+Suppose that $A$ is an open subset of $[0, 1]^2$ with measure $\alpha$. Must there be four points
+in $A$ determining an axis-parallel rectangle with area $\ge c \alpha^2$?
+
+This claim was disproved by Kovač ([Kovač, 2026](https://hexagonmath.org/2611.01444v1)).
 -/
 @[category research solved, question, AMS 28 52,
   formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/113ecd64c8ec3d884acf16ef7e60e7f4b36bc0ff/green-85"]
