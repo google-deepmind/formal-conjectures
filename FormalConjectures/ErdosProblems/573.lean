@@ -70,7 +70,7 @@ Disproved by Howe, Huffman, Kohlmeyer, and Kruer [HHKK26].
 -/
 @[category research solved, question, AMS 5,
   formal_proof using lean4 at
-    "https://github.com/miraleung/formal-conjectures-proofs/tree/8408bf583121c0af9081233c56d573ab5d8e6ca0/erdos-573"]
+    "https://github.com/miraleung/formal-conjectures-proofs/tree/06aa573a202713c47ccb2a06dfaeeaa7bd274235/erdos-573"]
 theorem erdos_573 :
     ¬ ((fun n : ℕ ↦ (cycleExtremalNumber {3, 4} n : ℝ)) ~[atTop]
       fun n : ℕ ↦ ((n : ℝ) / 2) ^ (3 / 2 : ℝ)) := by
