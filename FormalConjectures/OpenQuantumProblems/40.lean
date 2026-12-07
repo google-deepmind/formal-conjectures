@@ -119,26 +119,4 @@ theorem refined_bmv.parts.lower :
         (wordTraceAverage A B n m).re := by
   sorry
 
-/--
-The case $n = m = 1$ of the lower bound is the Golden–Thompson inequality
-$\operatorname{tr} \exp(\log A + \log B) \le \operatorname{tr}(AB)$ [Go65, Th65].
--/
-@[category research solved, AMS 15 47 81]
-theorem refined_bmv.variants.golden_thompson :
-    ∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ), A.PosDef → B.PosDef →
-      (cfc Real.exp (cfc Real.log A + cfc Real.log B)).trace.re ≤ (A * B).trace.re := by
-  sorry
-
-/--
-The Bessis–Moussa–Villani conjecture, proved by Stahl [St13]: $p_{nm}(A, B) \ge 0$ for all positive
-semidefinite $A, B$ and $n, m \ge 0$. Lieb and Seiringer [LS04] showed that this form is
-equivalent to the original conjecture [BMV75]. The lower bound would imply it for positive definite
-$A, B$.
--/
-@[category research solved, AMS 15 47 81]
-theorem refined_bmv.variants.nonneg :
-    ∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ), A.PosSemidef → B.PosSemidef → ∀ n m : ℕ,
-      0 ≤ (wordTraceAverage A B n m).re := by
-  sorry
-
 end OpenQuantumProblem40
