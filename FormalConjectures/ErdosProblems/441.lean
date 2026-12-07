@@ -103,14 +103,18 @@ theorem erdos_441.variants.chen_dai_infinitely_often :
     ∃ᶠ N : ℕ in atTop, (erdosConstruction N).card + Real.iteratedLog N ≤ g N + 2 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Erdős' construction proves that $g(N) \geq \left(\tfrac{9}{8}N\right)^{1/2}+O(1)$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos441_Bounds/Bridge_Erdos441_Bounds.lean#L82"]
 theorem erdos_441.variants.lower_bound :
     ∃ C : ℝ, ∀ N : ℕ, √(9 / 8 * N) - C ≤ g N := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Erdős [Er51b] proved $g(N) \leq (4N)^{1/2}+O(1)$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos441_Bounds/Bridge_Erdos441_Bounds.lean#L156"]
 theorem erdos_441.variants.erdos_upper_bound :
     ∃ C : ℝ, ∀ N : ℕ, (g N : ℝ) ≤ √(4 * N) + C := by
   sorry
