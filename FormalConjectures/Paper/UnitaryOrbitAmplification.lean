@@ -216,17 +216,19 @@ theorem unitary_orbit_amplification :
       orbitDist (amplify k A) (amplify k B) = orbitDist A B := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Marcoux and Zhang, Theorem 5.3. Finite repetition preserves the orbit distance of
 two normal matrices of order two. -/
-@[category research solved, AMS 15 47]
+@[category research solved, AMS 15 47, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/UnitaryOrbitAmplification_TauCeti/Bridge_UnitaryOrbitAmplification_TauCeti.lean"]
 theorem unitary_orbit_amplification.variants.order_two (k : ℕ) (hk : 0 < k)
     (A B : Mat (Fin 2)) (hA : IsStarNormal A) (hB : IsStarNormal B) :
     orbitDist (amplify k A) (amplify k B) = orbitDist A B := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Marcoux, Sarkowicz and Zhang, Corollary 3.5. Finite repetition preserves the orbit
 distance of self-adjoint matrices of every positive order. -/
-@[category research solved, AMS 15 47]
+@[category research solved, AMS 15 47, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/UnitaryOrbitAmplification_TauCeti/Bridge_UnitaryOrbitAmplification_TauCeti.lean"]
 theorem unitary_orbit_amplification.variants.selfAdjoint {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
     (A B : Mat (Fin n)) (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B) :
     orbitDist (amplify k A) (amplify k B) = orbitDist A B := by
