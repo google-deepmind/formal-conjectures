@@ -96,10 +96,10 @@ theorem cookson_hills_series_converges_of_flint_hills
 /--
 The Cookson Hills series summing $sec(n)^2 / n^3$ from $n=1$ to $\infty$ converges.
 
-This follows from `flint_hills_series_converges` by
+Convergence of the Flint Hills series implies this, by
 `cookson_hills_series_converges_of_flint_hills`.
 -/
-@[category research solved, question, AMS 40]
+@[category research open, question, AMS 40]
 theorem cookson_hills_series_converges :
     Summable (fun n : ℕ =>
       1 / ((((n + 1) : ℝ)^3) * (Real.cos (n + 1)^2))) := by
