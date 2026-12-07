@@ -35,6 +35,8 @@ public import FormalConjecturesUtil
   https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Bass-trace-conjecture-for-complex-group-rings-September-24-2026/The-Bass-trace-conjecture-for-complex-group-rings-September-24-2026.pdf
   Lean proof (`OAI.TorsionFreeBass.torsion_free_corollary`):
   https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/RingTheory/BassTrace/TorsionFree.lean#L50
+* [MD26] N. Mghirbi and S. Douglas, *Kaplansky's conjectures fail for torsion-free hyperbolic
+  groups in positive characteristic*, arXiv:2611.04599 (2026).
 
 Throughout, "torsion-free" means that the identity is the only element of finite order
 (`Monoid.IsTorsionFree`). This is weaker than Mathlib's `IsMulTorsionFree`, which asks for
@@ -68,19 +70,57 @@ theorem zero_divisor_conjecture :
       NoZeroDivisors (MonoidAlgebra K G) := by
   sorry
 
+omit hG in
 /--
 **The idempotent conjecture**
 
 If `G` is torsion-free, then `K[G]` has no non-trivial idempotents.
 
+This is false in every positive characteristic. Mghirbi and Douglas [MD26] construct, for
+every prime $p$, a finitely presented torsion-free group $G$ and $a, b \in \mathbb{F}_p[G]$
+with $ab = 1 \neq ba$; then $ba$ is a non-trivial idempotent. See
+`idempotent_conjecture.variants.charP` and `idempotent_conjecture_of_charP`.
+
 The case of characteristic zero was proved by an internal OpenAI model in September 2026
 [OAI26b]; see `idempotent_conjecture.variants.charZero` and
 `idempotent_conjecture_of_charZero`.
 -/
-@[category research open, AMS 16 20]
-theorem idempotent_conjecture (a : MonoidAlgebra K G) (h : IsIdempotentElem a) :
-    a = 0 ∨ a = 1 := by
+@[category research solved, AMS 16 20]
+theorem idempotent_conjecture :
+    ¬ ∀ (K : Type) [Field K] (G : Type) [Group G], Monoid.IsTorsionFree G →
+      ∀ a : MonoidAlgebra K G, IsIdempotentElem a → a = 0 ∨ a = 1 := by
   sorry
+
+omit hG in
+/--
+The counterexample of [MD26]: for every prime $p$ there is a finitely presented torsion-free
+group $G$ and $a, b \in \mathbb{F}_p[G]$ with $ab = 1$ and $ba \neq 1$. (The paper's groups are
+moreover word-hyperbolic with a finite two-dimensional classifying space; for $p = 2$ they come
+from the construction of [OAI26c].)
+-/
+@[category research solved, AMS 16 20]
+theorem idempotent_conjecture.variants.charP (p : ℕ) [Fact p.Prime] :
+    ∃ (G : Type) (_ : Group G) (_ : Monoid.IsTorsionFree G) (_ : Group.IsFinitelyPresented G)
+      (a b : MonoidAlgebra (ZMod p) G), a * b = 1 ∧ b * a ≠ 1 := by
+  sorry
+
+omit hG in
+/-- If $ab = 1 \neq ba$ in $K[G]$, then $ba$ is an idempotent different from $0$ and $1$, so the
+counterexample of [MD26] refutes `idempotent_conjecture`. -/
+@[category test, AMS 16 20]
+theorem idempotent_conjecture_of_charP
+    (h : type_of% @idempotent_conjecture.variants.charP) :
+    type_of% idempotent_conjecture := by
+  intro hall
+  obtain ⟨G, _, hG, _, a, b, hab, hba⟩ := h 2
+  have hidem : IsIdempotentElem (b * a) := by
+    rw [IsIdempotentElem, mul_assoc, ← mul_assoc a, hab, one_mul]
+  rcases hall (ZMod 2) G hG (b * a) hidem with h0 | h1
+  · apply one_ne_zero (α := MonoidAlgebra (ZMod 2) G)
+    calc (1 : MonoidAlgebra (ZMod 2) G) = a * b * (a * b) := by rw [hab, one_mul]
+      _ = a * (b * a) * b := by simp only [mul_assoc]
+      _ = 0 := by rw [h0, mul_zero, zero_mul]
+  · exact hba h1
 
 section CharZero
 
