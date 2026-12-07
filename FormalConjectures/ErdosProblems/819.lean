@@ -89,13 +89,14 @@ Estimate $f(N)$.
 theorem erdos_819 : (fun N ↦ (f N : ℝ)) ~[atTop] erdos_819.answer := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős and Freud [ErFr91] proved
 $$\left(\frac{3}{8}-o(1)\right)N \leq f(N) \leq \left(\frac{1}{2}+o(1)\right)N.$$
 
 This is the lower bound.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos819_ErdosFreudLower/Bridge_Erdos819_ErdosFreudLower.lean"]
 theorem erdos_819.variants.erdos_freud_lower :
     ∀ ε > (0 : ℝ), ∀ᶠ N : ℕ in atTop, (3 / 8 - ε) * N ≤ (f N : ℝ) := by
   sorry
