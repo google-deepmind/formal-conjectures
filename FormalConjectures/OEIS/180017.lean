@@ -57,7 +57,7 @@ infinitely often?" - Charles R Greathouse IV, Feb 07 2013.
 The answer is yes: every integer `z` occurs infinitely often as `s_3(n) - s_2(n)`.
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/miraleung/formal-conjectures-proofs/blob/1748fe8dcc3c2b9505b7a0cca9d893f4eeb596d3/oeis-180017/Solution.lean"]
+  "https://github.com/miraleung/formal-conjectures-proofs/blob/06aa573a202713c47ccb2a06dfaeeaa7bd274235/oeis-180017/Solution.lean"]
 theorem conjecture (z : ℤ) : Set.Infinite {n : ℕ | a n = z} := by
   sorry
 
