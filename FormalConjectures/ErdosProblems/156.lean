@@ -45,7 +45,9 @@ set_option linter.style.formal_proof_palomar false in
 /--
 Does there exist a maximal Sidon set $A\subset \{1,\ldots,N\}$ of size $O(N^{1/3})$?
 
-A question of Erdős, Sárközy, and Sós [ESS94].
+A question of Erdős, Sárközy, and Sós [ESS94], answered affirmatively by Howe, Huffman, Kohlmeyer,
+and Kruer ([Theorem 1.1](https://hexagonmath.org/pdf/2611.00767v1#page=1)), who established an
+$O(N^{1/3})$ bound for inclusion-maximal Sidon subsets of $\{1,\ldots,N\}$.
 -/
 @[category research solved, question, AMS 5,
   formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/113ecd64c8ec3d884acf16ef7e60e7f4b36bc0ff/erdos-156"]
