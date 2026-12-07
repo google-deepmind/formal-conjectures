@@ -62,8 +62,9 @@ theorem erdos_95 : ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ P : Finse
       C * (P.card : ℝ) ^ (3 + ε) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Guth and Katz [GuKa15] proved the upper bound $\sum_i f(u_i)^2 \ll n^3\log n$. -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos95_GuthKatz_PaperLib/Bridge_Erdos95_GuthKatz.lean"]
 theorem erdos_95.variants.guth_katz : ∃ C : ℝ, 0 < C ∧ ∀ P : Finset ℝ², 2 ≤ P.card →
     ∑ u ∈ distanceSet P, (distanceMultiplicity P u : ℝ) ^ 2 ≤
       C * (P.card : ℝ) ^ 3 * Real.log P.card := by
