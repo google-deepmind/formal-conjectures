@@ -70,39 +70,39 @@ def FaceRel (σ : Equiv.Perm G.Dart) (tw : Sym2 V → Bool) (x y : G.Dart × Boo
 
 /-- The number of faces of the embedding given by the rotation system `σ` and the signature
 `tw`: the classes of flags, plus one face for each isolated vertex. -/
-noncomputable def numFacesOfScheme (σ : Equiv.Perm G.Dart) (tw : Sym2 V → Bool) : ℕ :=
+noncomputable def numFacesOfScheme [Finite V] (σ : Equiv.Perm G.Dart) (tw : Sym2 V → Bool) : ℕ :=
   Nat.card (Quot (G.FaceRel σ tw)) + Nat.card {v : V // ∀ w, ¬ G.Adj v w}
 
 /-- The Euler genus of the embedding given by the rotation system `σ` and the signature `tw`,
 summed over the connected components: $2c - |V| + |E| - |F|$. -/
-noncomputable def eulerGenusOfScheme (σ : Equiv.Perm G.Dart) (tw : Sym2 V → Bool) : ℤ :=
+noncomputable def eulerGenusOfScheme [Finite V] (σ : Equiv.Perm G.Dart) (tw : Sym2 V → Bool) : ℤ :=
   2 * Nat.card G.ConnectedComponent - Nat.card V + Nat.card G.edgeSet -
     G.numFacesOfScheme σ tw
 
 /-- A finite graph `G` has Euler genus at most `k` if some general embedding scheme of `G` has
 Euler genus at most `k`. -/
-def EulerGenusLE (k : ℕ) : Prop :=
+def EulerGenusLE [Finite V] (k : ℕ) : Prop :=
   ∃ σ tw, G.IsRotationSystem σ ∧ G.eulerGenusOfScheme σ tw ≤ k
 
 /-- A finite graph is *planar* if it embeds in the sphere, that is, its Euler genus is $0$. -/
-def IsPlanar : Prop :=
+def IsPlanar [Finite V] : Prop :=
   G.EulerGenusLE 0
 
 /-- A finite graph is *projective-planar* if it embeds in the projective plane, that is, its
 Euler genus is at most $1$. -/
-def IsProjectivePlanar : Prop :=
+def IsProjectivePlanar [Finite V] : Prop :=
   G.EulerGenusLE 1
 
 variable {G}
 
 /-- Euler genus at most `k` implies Euler genus at most `l` for `k ≤ l`. -/
-theorem EulerGenusLE.mono {k l : ℕ} (h : G.EulerGenusLE k) (hkl : k ≤ l) :
+theorem EulerGenusLE.mono [Finite V] {k l : ℕ} (h : G.EulerGenusLE k) (hkl : k ≤ l) :
     G.EulerGenusLE l := by
   obtain ⟨σ, tw, hσ, hg⟩ := h
   exact ⟨σ, tw, hσ, hg.trans (by omega)⟩
 
 /-- A planar graph is projective-planar. -/
-theorem IsPlanar.isProjectivePlanar (h : G.IsPlanar) : G.IsProjectivePlanar :=
+theorem IsPlanar.isProjectivePlanar [Finite V] (h : G.IsPlanar) : G.IsProjectivePlanar :=
   EulerGenusLE.mono h zero_le_one
 
 /-- Sanity check: a graph with no edges is planar. Each vertex is its own connected component and
