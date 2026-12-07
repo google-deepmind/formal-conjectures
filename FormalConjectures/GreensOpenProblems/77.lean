@@ -44,7 +44,8 @@ $n^{-2+\eta}$. A translate of the unit square lies in the unit disc, so
 $\alpha(n) \ge n^{-2+\eta}$ for these $n$. [OAI26, Theorem 1.1] states the bound for all large
 $n$ (`Erdos507.erdos_507.variants.lower_power`).
 -/
-@[category research solved, question, AMS 5 52]
+@[category research solved, question, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000019&version=1"]
 theorem green_77 :
     ¬ ∃ (o : ℕ → ℝ), Tendsto o atTop (𝓝 0) ∧
       α ≪ fun n ↦ n ^ (-2 + o n) := by
