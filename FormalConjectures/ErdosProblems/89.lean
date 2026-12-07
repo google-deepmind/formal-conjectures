@@ -52,23 +52,27 @@ theorem erdos_89 :
       (fun n => (minimalDistinctDistances ℝ² n : ℝ)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Guth and Katz [GuKa15] proved that there are always $\gg \frac{n}{\log n}$
 many distinct distances.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos89_GuthKatz_PaperLib/Bridge_Erdos89_GuthKatz.lean#L158"]
 theorem erdos_89.variants.n_dvd_log_n :
     (fun (n : ℕ) => n/(n : ℝ).log) =O[atTop]
       (fun n => (minimalDistinctDistances ℝ² n : ℝ)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The square grid construction, going back to Erdős and Moser, shows that
 $\frac{n}{\sqrt{\log n}}$ is the correct order if the conjecture is true:
 there are configurations whose number of distinct distances is
 $O(\frac{n}{\sqrt{\log n}})$.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos89_GuthKatz_PaperLib/Bridge_Erdos89_GuthKatz.lean#L186"]
 theorem erdos_89.variants.grid_upper_bound :
     (fun n => (minimalDistinctDistances ℝ² n : ℝ)) =O[atTop]
       (fun (n : ℕ) => n/(n : ℝ).log.sqrt) := by
