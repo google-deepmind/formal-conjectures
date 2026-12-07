@@ -153,13 +153,15 @@ theorem u_invariant_values.variants.kaplansky_conjecture :
 theorem u_invariant_values.variants.not_three : ¬ IsUInvariant 3 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- The $u$-invariant is never $5$ [Lam2005, Proposition XI.6.8], [EKM2008, Corollary 36.4]. -/
-@[category research solved, AMS 11 12]
+@[category research solved, AMS 11 12, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/KaplanskyUInvariant_NotFiveSeven_Mathlib/Bridge_KaplanskyUInvariant_NotFiveSeven.lean"]
 theorem u_invariant_values.variants.not_five : ¬ IsUInvariant 5 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- The $u$-invariant is never $7$ [Lam2005, Proposition XI.6.8], [EKM2008, Corollary 36.4]. -/
-@[category research solved, AMS 11 12]
+@[category research solved, AMS 11 12, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/KaplanskyUInvariant_NotFiveSeven_Mathlib/Bridge_KaplanskyUInvariant_NotFiveSeven.lean"]
 theorem u_invariant_values.variants.not_seven : ¬ IsUInvariant 7 := by
   sorry
 
