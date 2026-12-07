@@ -67,7 +67,7 @@ set_option linter.style.formal_proof_palomar false in
 /-- We conjecture that the best-known upper bound can be lowered. -/
 @[category research solved, question value, AMS 5 11,
   formal_proof using lean4 at
-    "https://github.com/miraleung/formal-conjectures-proofs/tree/06aa573a202713c47ccb2a06dfaeeaa7bd274235/green-25-upper"]
+    "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/green-25-upper"]
 theorem green_25.upper :
     -- Ensure k is a valid partition size
     (∀ᶠ N in atTop, 1 ≤ green_25.upper.answer N ∧ green_25.upper.answer N ≤ N) ∧
