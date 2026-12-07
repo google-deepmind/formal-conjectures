@@ -37,7 +37,7 @@ This project follows
    and comment on the issue (e.g., "I plan to work on this") to have it
    assigned to you.
 
-   More generally, we encourage adding formalisations of open conjectures from
+   More generally, we encourage adding formalisations of *open* conjectures from
    all sorts of sources, including:
 
    - **Literature:** textbooks, problem books and research papers (including
@@ -55,9 +55,14 @@ This project follows
      [The Scottish Book](https://en.wikipedia.org/wiki/Scottish_Book).
 
    We are also interested in the formalised statements of solved variants of
-   open conjectures and solved statements from dedicated problem lists. While
-   the main goal is to collect conjecture statements, we appreciate the
-   inclusion of very short proofs for solved items or counterexamples,
+   open conjectures and solved statements from dedicated problem lists.
+   **Apart from that, new additions of solved problems are out of scope, even if
+   they were settled recently. In particular, do not add solved problems from
+   arXiv (`FormalConjectures/Arxiv`), the OEIS (`FormalConjectures/OEIS`), or
+   MathOverflow (`FormalConjectures/Mathoverflow`); add only open problems from
+   those sources.**
+   While the main goal is to collect conjecture statements, we appreciate
+   the inclusion of very short proofs for solved items or counterexamples,
    especially if they are illuminating and testing the definitions.
    **Longer proofs (i.e. more than 25-50 lines) are not to be included in this
    repository.** Instead, we welcome you to host your proof in your own
@@ -129,16 +134,16 @@ Each top-level directory under `FormalConjectures/` corresponds to where the
 conjecture was sourced from. Place your file in the directory that matches the
 source you cite:
 
-- `Arxiv` — arXiv preprints.
+- `Arxiv` — open problems from arXiv preprints (**do not add solved problems**; see [`FormalConjectures/Arxiv/README.md`](FormalConjectures/Arxiv/README.md)).
 - `Books` — books and textbooks.
 - `ErdosProblems` — [erdosproblems.com](https://www.erdosproblems.com/).
 - `GreensOpenProblems` — [Ben Green's open-problems list](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf).
 - `HilbertProblems` — [Hilbert's problems](https://en.wikipedia.org/wiki/Hilbert%27s_problems).
 - `Kourovka` — [Kourovka Notebook](https://arxiv.org/pdf/1401.0300) (group
   theory).
-- `Mathoverflow` — [MathOverflow](https://mathoverflow.net/).
+- `Mathoverflow` — open problems from [MathOverflow](https://mathoverflow.net/) (**do not add solved problems**; see [`FormalConjectures/Mathoverflow/README.md`](FormalConjectures/Mathoverflow/README.md)).
 - `Millennium` — [Millennium Prize Problems](https://www.claymath.org/millennium-problems/).
-- `OEIS` — [OEIS](https://oeis.org/).
+- `OEIS` — open problems from the [OEIS](https://oeis.org/) (**do not add solved problems**; see [`FormalConjectures/OEIS/README.md`](FormalConjectures/OEIS/README.md)).
 - `OpenQuantumProblems` — open problems in quantum theory.
 - `OptimizationConstants` — open problems about optimization constants.
 - `Paper` — research papers not on arXiv.
