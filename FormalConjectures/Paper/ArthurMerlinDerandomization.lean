@@ -30,9 +30,11 @@ witness exists with probability at most $1/3$.
 Babai and Moran (1988) proved the unconditional inclusions
 $\mathrm{NP} \subseteq \mathrm{AM} \subseteq \Pi_2^{\mathrm{p}}$
 (with $\mathrm{AM} \subseteq \Pi_2^{\mathrm{p}}$ via Sipser–Lautemann-style hashing). Under
-strong circuit lower-bound hypotheses (specifically, exponential nondeterministic/co-nondeterministic
-circuit lower bounds for $\mathrm{E}$), Klivans and van Melkebeek (2002) proved conditionally that
-$\mathrm{AM} = \mathrm{NP}$, completely derandomizing Arthur–Merlin protocols. Unconditionally,
+strong circuit lower-bound hypotheses (specifically, assuming some language in
+$\mathrm{NE} \cap \mathrm{coNE}$ requires $\mathrm{SAT}$-oracle circuits of exponential size at
+almost all input lengths; Klivans and van Melkebeek 2002, Table~1), Klivans and van Melkebeek
+proved conditionally that $\mathrm{AM} = \mathrm{NP}$, completely derandomizing Arthur–Merlin
+protocols. Unconditionally,
 however, even the weaker inclusion $\mathrm{AM} \subseteq \Sigma_2^{\mathrm{p}}$—listed in the
 Open Problem Garden as the question of whether $\mathrm{AM} \subseteq \Sigma_2^{\mathrm{p}}$ can
 be proved unconditionally—remains open; note that $\mathrm{AM} \subseteq \Sigma_2^{\mathrm{p}}$
