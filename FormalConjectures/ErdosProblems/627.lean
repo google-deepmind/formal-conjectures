@@ -69,43 +69,51 @@ theorem erdos_627 :
       atTop (𝓝 L) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős [Er67c] proved that
 $$f(n) \asymp \frac{n}{(\log_2 n)^2}.$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/Erdos627_ChromaticCliqueRatio/Bridge_Erdos627.lean"]
 theorem erdos_627.variants.theta :
     (fun n : ℕ ↦ maxChromaticCliqueRatio n) =Θ[atTop]
       (fun n : ℕ ↦ (n : ℝ) / Real.logb 2 n ^ 2) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős [Er67c] proved the lower bound
 $$f(n) \geq \left(\frac{1}{4} + o(1)\right) \frac{n}{(\log_2 n)^2}.$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/Erdos627_ChromaticCliqueRatio/Bridge_Erdos627.lean"]
 theorem erdos_627.variants.lower :
     ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       (1 / 4 - ε) * ((n : ℝ) / Real.logb 2 n ^ 2) ≤ maxChromaticCliqueRatio n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The method of Erdős [Er67c] gives the upper bound
 $$f(n) \leq (4 + o(1)) \frac{n}{(\log_2 n)^2}.$$
 Erdős states the constant as $1$, but Araujo, Filipe, and Miyazaki [AFM25] note that his method
 gives $4$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/Erdos627_ChromaticCliqueRatio/Bridge_Erdos627.lean"]
 theorem erdos_627.variants.upper :
     ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       maxChromaticCliqueRatio n ≤ (4 + ε) * ((n : ℝ) / Real.logb 2 n ^ 2) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Consequently, if the limit in `Erdos627.erdos_627` exists, it lies in $[1/4, 4]$ [Er67c]
 (with the correction of the upper constant from $1$ to $4$ noted in [AFM25]).
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/Erdos627_ChromaticCliqueRatio/Bridge_Erdos627.lean"]
 theorem erdos_627.variants.limit_bounds :
     ∀ L : ℝ, Tendsto (fun n : ℕ ↦ maxChromaticCliqueRatio n / ((n : ℝ) / Real.logb 2 n ^ 2))
       atTop (𝓝 L) → 1 / 4 ≤ L ∧ L ≤ 4 := by
@@ -122,6 +130,7 @@ theorem erdos_627.variants.afm_upper :
       maxChromaticCliqueRatio n ≤ (3.71943 + ε) * ((n : ℝ) / Real.logb 2 n ^ 2) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Araujo, Filipe, and Miyazaki [AFM25, Theorem 1.2]: suppose that $R(s,t) \leq R(k)$ for all
 $s, t, k \in \mathbb{N}$ with $st \leq k^2$ (their Conjecture 1.1), and that
@@ -130,7 +139,8 @@ $$f(n) = (\ell^2 + o(1)) \frac{n}{(\log_2 n)^2},$$
 so the limit in `Erdos627.erdos_627` exists and equals $\ell^2$. Here $R(s,t)$ is the
 two-colour Ramsey number and $R(k) = R(k,k)$ (see [77]). [AFM25] is an arXiv preprint.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/Erdos627_ChromaticCliqueRatio/Bridge_Erdos627.lean"]
 theorem erdos_627.variants.conditional (ℓ : ℝ)
     (hR : ∀ s t k : ℕ, s * t ≤ k ^ 2 → classicalRamsey s t ≤ diagonalRamsey k)
     (hlim : Tendsto (fun k : ℕ ↦ Real.logb 2 (diagonalRamsey k : ℝ) / (k : ℝ)) atTop (𝓝 ℓ)) :
