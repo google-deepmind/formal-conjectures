@@ -107,11 +107,11 @@ structure TheoremInfo where
   hasSorryFreeProof : Bool
   /-- What the proof rests on beyond `propext`, `Classical.choice` and `Quot.sound`: the
   open statements (declarations proved by `sorry`) it reaches, `native` for native
-  evaluation, other axioms by name; see `FormalConjectures.Metadata.restsOn`. Only
-  recorded for a proof whose own term has no `sorry`, and omitted from the JSON when
-  empty. A declaration whose own proof, or a generated auxiliary of it, is `sorry` is not
-  recorded here, since `restsOn` would list the declaration itself: it has
-  `hasSorryFreeProof := false`. -/
+  evaluation, other axioms by name; see `FormalConjectures.Metadata.restsOn`.
+  Omitted from the JSON when empty. A declaration whose own proof, or a generated auxiliary
+  of it, is `sorry` is not recorded here, since `restsOn` would list the declaration
+  itself: it has `hasSorryFreeProof := false`. The value is
+  `FormalConjectures.Metadata.exportedRestsOn`. -/
   restsOn : List String
   subsets : List String
   /-- The kind of question (`"yes_no"` or `"value"`) if the declaration carries the
@@ -291,9 +291,10 @@ unsafe def main (args : List String) : IO Unit := do
               let ownTermSorryFree := info.value? (allowOpaque := true) |>.any (!·.hasSorry)
               let hasSorryFreeProof :=
                 ownTermSorryFree && !(← collectAxioms name).contains ``sorryAx
-              let restsOn ← if ownTermSorryFree && !excludeSet.contains "restsOn" then
-                  pure (← restsOn name).toList
-                else pure []
+              -- `ownTermSorryFree` alone misses a `sorry` that Lean put in a generated
+              -- auxiliary of this theorem; `exportedRestsOn` uses the self entry of `restsOn`.
+              let restsOn ← if excludeSet.contains "restsOn" then pure []
+                else pure (← exportedRestsOn name).toList
               -- Warn about suspicious category / sorry combinations
               if let some catTag := categoryFullMap.get? name then
                 match catTag.category, hasSorryFreeProof with

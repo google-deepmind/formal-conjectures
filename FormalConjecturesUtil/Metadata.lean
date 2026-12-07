@@ -156,5 +156,17 @@ def restsOn (declName : Name) : CoreM (Array String) := do
   let others := (axioms.filter (!isNative ·)).map Name.toString
   return (own ++ othersOpen).map Name.toString ++ native ++ others
 
+/-- What `extract_names` records as a theorem's `restsOn`: `restsOn declName`, or nothing
+when that lists `declName` itself. Such a declaration is open, whether its own proof is
+`sorry` or Lean put the `sorry` in a generated auxiliary that `userFacingName` maps back to it
+(for example `as_aux_lemma`), so it has no sorry-free proof and `hasSorryFreeProof` says so.
+A proof that only uses a separate open declaration still records that declaration. -/
+def exportedRestsOn (declName : Name) : CoreM (Array String) := do
+  -- Cheap check first: an own `sorry` makes `restsOn` list the declaration anyway.
+  if ← hasOwnSorry declName then return #[]
+  let steps ← restsOn declName
+  if steps.contains (userFacingName declName).toString then return #[]
+  return steps
+
 end FormalConjectures.Metadata
 end

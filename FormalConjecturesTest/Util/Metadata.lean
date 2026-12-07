@@ -113,3 +113,20 @@ run_meta do
   for n in fixtures do
     let onlyStandard := (← collectAxioms n).all (standardAxioms.contains ·)
     guard <| (← restsOn n).isEmpty == onlyStandard
+  -- `exportedRestsOn` is what `extract_names` writes. A declaration that is open itself,
+  -- whether its `sorry` is in its own proof or in a generated auxiliary of it, records
+  -- nothing (`hasSorryFreeProof` is false), while a proof that uses a separate open
+  -- declaration names it.
+  guard <| (← exportedRestsOn ``OpenStepsTest.viaAux) == #[]
+  guard <| (← exportedRestsOn ``OpenStepsTest.usesViaAux) == #["OpenStepsTest.viaAux"]
+  guard <| (← exportedRestsOn ``OpenStepsTest.viaAuxAndOpen) == #[]
+  guard <| (← exportedRestsOn ``OpenStepsTest.stated) == #[]
+  guard <| (← exportedRestsOn ``OpenStepsTest.alsoOpen) == #[]
+  guard <| (← exportedRestsOn ``OpenStepsTest.viaDecreasing) == #[]
+  guard <| (← exportedRestsOn ``OpenStepsTest.reduction) == #["OpenStepsTest.stated"]
+  guard <| (← exportedRestsOn ``OpenStepsTest.twoSteps) == #["OpenStepsTest.stated"]
+  guard <| (← exportedRestsOn ``OpenStepsTest.computed) == #["native"]
+  guard <| (← exportedRestsOn ``OpenStepsTest.proved) == #[]
+  -- The exported field never lists the theorem itself.
+  for n in fixtures do
+    guard <| !(← exportedRestsOn n).contains (userFacingName n).toString
