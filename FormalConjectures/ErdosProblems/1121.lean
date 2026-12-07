@@ -54,13 +54,15 @@ theorem erdos_1121 {n : ℕ} (c : Fin n → ℝ²) (r : Fin n → ℝ) (hr : ∀
     ∃ z : ℝ², (⋃ i, Metric.closedBall (c i) (r i)) ⊆ Metric.closedBall z (∑ i, r i) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The proof of Goodman and Goodman [GoGo45] also generalises to higher dimensions: if
 $B_1,\ldots,B_n$ are balls in $\mathbb{R}^d$ with radii $r_1,\ldots,r_n$ such that no hyperplane
 disjoint from all the balls divides them into two non-empty sets then the balls can be covered by
 a ball of radius $r=\sum r_i$.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/Erdos1121_HigherDim/Bridge_Erdos1121.lean"]
 theorem erdos_1121.variants.higher_dimension {d n : ℕ} (c : Fin n → EuclideanSpace ℝ (Fin d))
     (r : Fin n → ℝ) (hr : ∀ i, 0 < r i)
     (hsep : ∀ (v : EuclideanSpace ℝ (Fin d)) (t : ℝ), v ≠ 0 →
