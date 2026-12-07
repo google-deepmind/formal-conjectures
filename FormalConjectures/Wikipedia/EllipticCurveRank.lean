@@ -193,11 +193,11 @@ Swinnerton-Dyer conjecture predicts is equal to the Mordell–Weil rank used her
 of [Smith2025] proves that the Birch and Swinnerton-Dyer conjecture for the quadratic twist
 family of $E$ implies Goldfeld's conjecture for $E$.
 
-The statement is now a theorem. By [OAI26, Theorem 1.1], an elliptic curve over $\mathbb{Q}$ whose
-$2^\infty$-Selmer group has corank at most $1$ has Mordell–Weil rank and analytic rank equal to
-that corank. By [Smith2025, Theorem 1.1], ordered by $|d|$, 50% of the twists $E^d$ have
-$2^\infty$-Selmer corank $0$ and 50% have corank $1$. -/
-@[category research solved, AMS 11 14]
+OpenAI proposes a proof in an unrefereed preprint. By [OAI26, Theorem 1.1], an elliptic curve
+over $\mathbb{Q}$ whose $2^\infty$-Selmer group has corank at most $1$ has Mordell–Weil rank and
+analytic rank equal to that corank. By [Smith2025, Theorem 1.1], ordered by $|d|$, 50% of the
+twists $E^d$ have $2^\infty$-Selmer corank $0$ and 50% have corank $1$. -/
+@[category research open, AMS 11 14]
 theorem goldfeld_conjecture (E : RatEllipticCurve) (r : ℕ) (hr : r = 0 ∨ r = 1) :
     atTop.Tendsto
       (fun H ↦ ({d ∈ twistIndexLE H | E.twistRank d = r}.ncard / (twistIndexLE H).ncard : ℝ))
@@ -226,9 +226,10 @@ twist $E^d$ only depends on the class of $d$ modulo nonzero rational squares, an
 integers are a system of representatives of these classes. (They need not give pairwise
 non-isomorphic curves: if $B = 0$ then $E^{-d} = E^d$.)
 
-This is [OAI26, Corollary 16.1]: among the squarefree $d$ with $0 < |d| \le X$, the twists of
-$2^\infty$-Selmer corank $j$ have density $1/2$ for $j = 0, 1$, and they have rank $j$. -/
-@[category research solved, AMS 11 14]
+OpenAI states this as [OAI26, Corollary 16.1] in an unrefereed preprint: among the squarefree
+$d$ with $0 < |d| \le X$, the twists of $2^\infty$-Selmer corank $j$ have density $1/2$ for
+$j = 0, 1$, and they have rank $j$. -/
+@[category research open, AMS 11 14]
 theorem goldfeld_conjecture.variants.squarefree (E : RatEllipticCurve) (r : ℕ)
     (hr : r = 0 ∨ r = 1) :
     atTop.Tendsto
