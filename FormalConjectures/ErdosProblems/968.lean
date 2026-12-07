@@ -104,6 +104,7 @@ theorem erdos_968.variants.infinite_increasingTriples :
     {n : ℕ | u n < u (n + 1) ∧ u (n + 1) < u (n + 2)}.Infinite := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős asked whether there are infinitely many solutions to `uₙ > uₙ₊₁ > uₙ₊₂`.
 
@@ -111,7 +112,8 @@ The answer is yes. Since `uₙ > uₙ₊₁` is equivalent to `pₙ₊₁ - pₙ
 infinitely many `n` with `pₙ₊₂ - pₙ` bounded, because `pₙ / n → ∞`. Maynard [Ma15] proved that
 `liminf (pₙ₊₂ - pₙ) < ∞`.
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos968_DecreasingTriples_PaperLib/Bridge_Erdos968_DecreasingTriples.lean#L40"]
 theorem erdos_968.variants.infinite_decreasingTriples :
     {n : ℕ | u n > u (n + 1) ∧ u (n + 1) > u (n + 2)}.Infinite := by
   sorry
