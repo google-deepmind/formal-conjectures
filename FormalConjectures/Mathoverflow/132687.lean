@@ -20,10 +20,15 @@ public import FormalConjecturesUtil
 /-!
 # Superstable configurations in Conway's Game of Life
 
-In [MathOverflow question 132687](https://mathoverflow.net/questions/132687),
-Joel David Hamkins asks whether a finite pattern must ever return at the same coordinates
-under every possible choice of the initial exterior. We formalize the conjectured negative
-answer to Question 1. Exterior boards may have infinitely many live cells.
+In [MathOverflow question 132687](https://mathoverflow.net/questions/132687#question),
+Joel David Hamkins asks (Question 1) whether there exists a superstable pattern in Conway's Game
+of Life: a finite pattern containing a live cell that must eventually return at the same
+coordinates under every possible choice of the initial exterior. The post leaves the answer open;
+here we formalize Question 1 as an open existence question. Exterior boards may have infinitely
+many live cells.
+
+In an answer on the same thread, Noam D. Elkies discusses the related question of keeping a
+particular cell alive at every tick regardless of the initial exterior.
 -/
 
 @[expose] public section
@@ -100,9 +105,11 @@ def IsSuperstable (window live : Finset Cell) : Prop :=
   live.Nonempty ∧ live ⊆ window ∧ ∀ b : Board, Matches window live b →
     ∃ t : ℕ, 0 < t ∧ Matches window live (step^[t] b)
 
-/-- No finite pattern containing a live cell is superstable (Question 1). -/
-@[category research open, AMS 37 68]
-theorem mathoverflow_132687 (window live : Finset Cell) : ¬ IsSuperstable window live := by
+/-- Does there exist a finite superstable pattern containing a live cell (Question 1), i.e., a
+pattern on a finite window that must eventually return at the same coordinates under every
+possible choice of the initial exterior? -/
+@[category research open, question, AMS 37 68]
+theorem mathoverflow_132687 : ∃ window live : Finset Cell, IsSuperstable window live := by
   sorry
 
 /-- The two-by-two block on coordinates zero and one. -/
