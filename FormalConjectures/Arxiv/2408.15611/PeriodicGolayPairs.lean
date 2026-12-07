@@ -166,7 +166,7 @@ equivalent.
 -/
 @[category research solved, question, AMS 5 11 68 94,
   formal_proof using lean4 at
-    "https://github.com/miraleung/formal-conjectures-proofs/tree/06aa573a202713c47ccb2a06dfaeeaa7bd274235/periodic-golay-106"]
+    "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/periodic-golay-106"]
 theorem exists_periodic_golay_pair_106 :
     ∃ A B : BinarySequence 106, IsPeriodicGolayPair A B := by
   sorry
