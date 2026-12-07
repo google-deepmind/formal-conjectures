@@ -31,8 +31,6 @@ The *game chromatic number* $\chi_g(G)$ is the least $k$ for which Alice has a w
 - [Wikipedia](https://en.wikipedia.org/wiki/Graph_coloring_game)
 - [Bo91] Bodlaender, H. L., *On the complexity of some coloring games*. Graph-Theoretic Concepts
   in Computer Science, Lecture Notes in Comput. Sci. 484 (1991), 30-40.
-- [FKKT93] Faigle, U., Kern, W., Kierstead, H. A. and Trotter, W. T., *On the game chromatic
-  number of some classes of graphs*. Ars Combin. 35 (1993), 143-150.
 - [Pe07] Peterin, I., *Game chromatic number of Cartesian product graphs*. Electron. Notes Discrete
   Math. 29 (2007), 353-357.
 -/
@@ -92,33 +90,24 @@ colours. Does she have one with $k + 1$ colours?
 -/
 @[category research open, question, AMS 5 91]
 theorem more_colors :
-    ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (k : ℕ), AliceWinsGame G k → AliceWinsGame G (k + 1) := by
+    ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (k : ℕ),
+      AliceWinsGame G k → AliceWinsGame G (k + 1) := by
   sorry
 
 /--
-Is $\chi_g(Q_n) = n + 1$ for every hypercube $Q_n$?
+Is $\chi_g(Q_n) = n + 1$ for every hypercube $Q_n$ of positive dimension $n$?
 -/
 @[category research open, question, AMS 5 91]
 theorem hypercube_game_chromatic :
-    ∀ n : ℕ, gameChromaticNumber (SimpleGraph.hypercube n) = n + 1 := by
+    ∀ n : ℕ, 0 < n → gameChromaticNumber (SimpleGraph.hypercube n) = n + 1 := by
   sorry
 
 /--
-$\chi_g(Q_n) = n + 1$ is known for $n \leq 4$ [Pe07].
+$\chi_g(Q_n) = n + 1$ is known for $1 \le n \le 4$ [Pe07].
 -/
 @[category research solved, AMS 5 91]
-theorem hypercube_game_chromatic.variants.le_four (n : ℕ) (hn : n ≤ 4) :
+theorem hypercube_game_chromatic.variants.le_four (n : ℕ) (hn₀ : 0 < n) (hn : n ≤ 4) :
     gameChromaticNumber (SimpleGraph.hypercube n) = n + 1 := by
-  sorry
-
-/--
-Every finite forest has game chromatic number at most $4$, and some forest needs $4$ colours
-[FKKT93].
--/
-@[category research solved, AMS 5 91]
-theorem forests :
-    (∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.IsAcyclic → gameChromaticNumber G ≤ 4) ∧
-      ∃ (n : ℕ) (G : SimpleGraph (Fin n)), G.IsAcyclic ∧ gameChromaticNumber G = 4 := by
   sorry
 
 end GraphColoringGame
