@@ -1,0 +1,54 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+module
+
+public import FormalConjecturesUtil
+
+/-!
+# Written on the Wall II - Conjecture 434a
+
+*Reference:*
+[E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+
+The register (last updated 2 December 2026) lists this conjecture as open. A proof was submitted on
+4 December 2026 and has not been reviewed.
+-/
+
+@[expose] public section
+
+namespace WrittenOnTheWallII.GraphConjecture434a
+
+open SimpleGraph
+
+variable {α : Type*} [Fintype α] [DecidableEq α]
+
+/--
+WOWII [Conjecture 434a](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html):
+
+For a simple connected graph $G$ on $n > 3$ vertices,
+$$i(G) \le |M| + 2 \left\lfloor \frac{\mathrm{SW}(G^c)}{2} \right\rfloor,$$
+where $i(G)$ is the independent domination number (the minimum size of an independent dominating
+set), $M$ is the set of vertices of maximum degree, $G^c$ is the complement of $G$, and
+$\mathrm{SW}(H)$ is the Szekeres–Wilf number (the largest minimum degree of a subgraph of $H$).
+-/
+@[category research open, AMS 5]
+theorem conjecture434a (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
+    (hn : 3 < Fintype.card α) :
+    let M := Finset.univ.filter fun v => G.degree v = G.maxDegree
+    G.indepDominationNumber ≤ M.card + 2 * (Gᶜ.szekeresWilfNumber / 2) := by
+  sorry
+
+end WrittenOnTheWallII.GraphConjecture434a
