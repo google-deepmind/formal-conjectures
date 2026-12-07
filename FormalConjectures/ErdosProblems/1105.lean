@@ -37,7 +37,6 @@ namespace Erdos1105
 
 open SimpleGraph Asymptotics Filter
 
-set_option linter.style.formal_proof_palomar false in
 /--
 The anti-Ramsey number $\mathrm{AR}(n,G)$ is the maximum possible number of colours in which the
 edges of $K_n$ can be coloured without creating a rainbow copy of $G$ (i.e. one in which all edges
@@ -51,14 +50,13 @@ which implies in particular that
 $\mathrm{AR}(n,C_k)=\left(\frac{k-2}{2}+\frac{1}{k-1}\right)n+O(1).$
 -/
 @[category research solved, question, AMS 5, formal_proof using lean4 at
-  "https://github.com/linrock/math-proofs/blob/ba96303b34a95ac458958c1eb0bbdee54733484a/erdos-1105/Solution.lean#L72"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-13-000006"]
 theorem erdos_1105.parts.i :
     ∀ k, 3 ≤ k →
     ((fun n => (antiRamseyNum (cycleGraph k) n : ℝ) - ((k - 2 : ℝ) / 2 + 1 / (k - 1)) * n)
       =O[atTop] (fun _ => (1 : ℝ))) := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Let $P_k$ be the path on $k$ vertices and $\ell=\lfloor\frac{k-1}{2}\rfloor$. If $n\geq k\geq 5$
 then is $\mathrm{AR}(n,P_k)$ equal to $\max\left(\binom{k-2}{2}+1,
@@ -69,7 +67,7 @@ A proof of the formula for $\mathrm{AR}(n,P_k)$ for all $n\geq k\geq 5$ has been
 Yuan [Yu21].
 -/
 @[category research solved, question, AMS 5, formal_proof using lean4 at
-  "https://github.com/linrock/math-proofs/blob/ba96303b34a95ac458958c1eb0bbdee54733484a/erdos-1105/Solution.lean#L79"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-13-000006"]
 theorem erdos_1105.parts.ii :
     ∀ (k n : ℕ), 5 ≤ k → k ≤ n →
     let ℓ := (k - 1) / 2
