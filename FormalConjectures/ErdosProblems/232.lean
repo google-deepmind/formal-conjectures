@@ -109,10 +109,12 @@ theorem erdos_232.variants.hexagonal_lower_bound :
     Real.pi / (8 * Real.sqrt 3) ≤ m₁ := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Croft [Cr67] gives a small improvement of $m_1\geq 0.22936$ (see [ACMVZ23, Section 1]).
 -/
-@[category research solved, AMS 28 52]
+@[category research solved, AMS 28 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos232_Croft_PaperLib/Bridge_Erdos232_Croft.lean#L42"]
 theorem erdos_232.variants.croft_lower_bound : 0.22936 ≤ m₁ := by
   sorry
 
