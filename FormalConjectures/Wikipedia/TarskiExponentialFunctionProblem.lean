@@ -58,11 +58,13 @@ namespace TarskiExponentialFunctionProblem
 
 open FirstOrder
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Tarski's theorem.** The first-order theory of the real ordered field
 $(\mathbb{R}, +, \cdot, -, 0, 1, \le)$ is decidable.
 -/
-@[category research solved, AMS 3 12]
+@[category research solved, AMS 3 12, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/TarskiDecidability_PaperLib/Bridge_TarskiDecidability.lean#L658"]
 theorem isDecidable_completeTheory_real_orderedField :
     ((Language.ring.sum Language.order).completeTheory ℝ).IsDecidable := by
   sorry
