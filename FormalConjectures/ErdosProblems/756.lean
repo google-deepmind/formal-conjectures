@@ -48,6 +48,7 @@ determine, each of which occurs for more than `n` many pairs of points of the se
 noncomputable def maxRichDistances (n : ℕ) : ℕ :=
   sSup {(richDistances A (n + 1)).card | (A : Finset ℝ²) (_ : A.card = n)}
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $A\subset \mathbb{R}^2$ be a set of $n$ points. Can there be $\gg n$ many distinct distances
 each of which occurs for more than $n$ many pairs from $A$?
@@ -55,7 +56,8 @@ each of which occurs for more than $n$ many pairs from $A$?
 The answer is yes: Bhowmick [Bh24] constructs a set of $n$ points in $\mathbb{R}^2$ such that
 $\lfloor\frac{n}{4}\rfloor$ distances occur at least $n+1$ times.
 -/
-@[category research solved, question, AMS 52]
+@[category research solved, question, AMS 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos756_RichDistances/Bridge_Erdos756.lean#L111"]
 theorem erdos_756 :
     (fun n : ℕ => (n : ℝ)) =O[atTop] (fun n : ℕ => (maxRichDistances n : ℝ)) := by
   sorry
@@ -70,12 +72,14 @@ theorem erdos_756.variants.bhowmick (n : ℕ) :
     ∃ A : Finset ℝ², A.card = n ∧ n / 4 ≤ (richDistances A (n + 1)).card := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 More generally, they construct, for any positive integer $m$ and large $n$, a set of $n$ points
 such that
 $\lfloor \frac{n}{2(m+1)}\rfloor$ distances occur at least $n+m$ times.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos756_RichDistances/Bridge_Erdos756.lean#L102"]
 theorem erdos_756.variants.bhowmick_general (m : ℕ) (hm : 1 ≤ m) :
     ∀ᶠ n : ℕ in atTop, ∃ A : Finset ℝ², A.card = n ∧
       n / (2 * (m + 1)) ≤ (richDistances A (n + m)).card := by
