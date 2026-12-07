@@ -57,45 +57,14 @@ theorem conjecture133 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected
     (rad : ℝ) + l G ^ cC4 ≤ (path G : ℝ) := by
   sorry
 
-/-- A shortest walk to a vertex at distance equal to the radius gives an induced path
-with one more vertex than the radius. -/
-@[category API, AMS 5]
-theorem radius_succ_le_path (G : SimpleGraph α) (h : G.Connected) :
-    G.radius.toNat + 1 ≤ path G := by
-  obtain ⟨u, v, hr⟩ := G.exists_edist_eq_radius_of_finite
-  obtain ⟨p, hpath, hp⟩ := h.exists_path_of_dist u v
-  have dist_getVert (k : ℕ) (hk : k ≤ p.length) : G.dist u (p.getVert k) = k := by
-    simpa only [Walk.take_length, inf_eq_left.mpr hk] using
-      (length_eq_dist_of_subwalk hp (p.isSubwalk_take k)).symm
-  have induced : G.isInducedPath p.support := by
-    refine ⟨hpath.support_nodup, ?_⟩
-    intro i j
-    have hi : i.val ≤ p.length := by simpa only [Walk.length_support, Nat.lt_succ_iff] using i.isLt
-    have hj : j.val ≤ p.length := by simpa only [Walk.length_support, Nat.lt_succ_iff] using j.isLt
-    change G.Adj p.support[i.val] p.support[j.val] ↔ _
-    rw [p.support_getElem_eq_getVert, p.support_getElem_eq_getVert]
-    constructor
-    · intro he
-      have hne : i.val ≠ j.val := fun hij ↦ he.ne (congrArg p.getVert hij)
-      have hd := he.diff_dist_adj (u := u)
-      rw [dist_getVert _ hi, dist_getVert _ hj] at hd
-      omega
-    · rintro (he | he)
-      · rw [← he]
-        exact p.adj_getVert_succ (by omega)
-      · rw [← he]
-        exact (p.adj_getVert_succ (by omega)).symm
-  rw [← hr]
-  change G.dist u v + 1 ≤ path G
-  simpa only [Walk.length_support, hp] using length_le_path_of_isInducedPath G p.support induced
-
+omit [Nontrivial α] in
 /-- Conjecture 133 holds whenever the graph contains a four-cycle: its exponent is zero. -/
 @[category research solved, AMS 5]
 theorem conjecture133.variants.hasC4 (G : SimpleGraph α) [DecidableRel G.Adj]
     (h : G.Connected) (hc : HasC4 G) :
     (G.radius.toNat : ℝ) + l G ^ (if HasC4 G then (0 : ℕ) else 1) ≤ (path G : ℝ) := by
   simp only [hc, ↓reduceIte, pow_zero]
-  exact_mod_cast radius_succ_le_path G h
+  exact_mod_cast G.radius_succ_le_path h
 
 set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxSize 2048 in
