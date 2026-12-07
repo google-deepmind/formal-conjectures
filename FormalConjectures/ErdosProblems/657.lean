@@ -97,13 +97,15 @@ theorem erdos_657.variants.dim_one_lower :
         (n : ℝ) * (Real.log n) ^ c ≤ (distinctDistances A : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 As noted in [Du08], Behrend's construction of large sets without three-term arithmetic
 progressions shows that there is a constant $C > 0$ such that, for all large $n$, some set
 of $n$ real numbers with no three-term arithmetic progression determines at most
 $n 2^{C\sqrt{\log n}}$ distinct distances.
 -/
-@[category research solved, AMS 11 52]
+@[category research solved, AMS 11 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos657_Behrend_Mathlib/Bridge_Erdos657_Behrend.lean#L102"]
 theorem erdos_657.variants.dim_one_upper :
     ∃ C > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       ∃ A : Finset ℝ, A.card = n ∧ (A : Set ℝ).IsIsoscelesFree ∧
