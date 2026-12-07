@@ -72,38 +72,13 @@ $\sum_{n<x}f(n)\sim \sum_{n<x}f(n)^2\sim x$. They gave no proofs.
 
 The first asymptotic follows from the prime number theorem. The second is harder: it needs the
 prime number theorem in almost all short intervals $[x,x+x^\theta]$ for $\theta$ close to $0$,
-which is not available from the prime number theorem alone. It follows from the density
-hypothesis and hence from the Riemann hypothesis [Al26]. See [mathoverflow/508491] for
-discussion.
+which is not available from the prime number theorem alone. The discussion at
+[mathoverflow/508491] and Tao's forum comment identify this short-interval input; [Al26]
+addresses the Riemann hypothesis itself, not the deduction from it to the second moment.
 -/
-@[category research solved, AMS 11]
+@[category research open, AMS 11]
 theorem erdos_950.variants.debruijn_erdos_turan :
     (fun x : ℕ ↦ ∑ n ∈ Finset.range x, f n) ~[atTop] (fun x : ℕ ↦ (x : ℝ)) ∧
-    (fun x : ℕ ↦ ∑ n ∈ Finset.range x, (f n) ^ 2) ~[atTop] (fun x : ℕ ↦ (x : ℝ)) := by
-  sorry
-
-/--
-The first asymptotic $\sum_{n<x}f(n)\sim x$ follows from the prime number theorem.
--/
-@[category research solved, AMS 11]
-theorem erdos_950.variants.debruijn_erdos_turan.first_moment :
-    (fun x : ℕ ↦ ∑ n ∈ Finset.range x, f n) ~[atTop] (fun x : ℕ ↦ (x : ℝ)) := by
-  sorry
-
-/--
-The second asymptotic $\sum_{n<x}f(n)^2\sim x$ follows from the Riemann hypothesis.
--/
-@[category research solved, AMS 11]
-theorem erdos_950.variants.debruijn_erdos_turan.second_moment (h : RiemannHypothesis) :
-    (fun x : ℕ ↦ ∑ n ∈ Finset.range x, (f n) ^ 2) ~[atTop] (fun x : ℕ ↦ (x : ℝ)) := by
-  sorry
-
-/--
-The second asymptotic $\sum_{n<x}f(n)^2\sim x$ is unconditional, since the Riemann hypothesis is
-proved [Al26].
--/
-@[category research solved, AMS 11]
-theorem erdos_950.variants.debruijn_erdos_turan.second_moment_unconditional :
     (fun x : ℕ ↦ ∑ n ∈ Finset.range x, (f n) ^ 2) ~[atTop] (fun x : ℕ ↦ (x : ℝ)) := by
   sorry
 
