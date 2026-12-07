@@ -41,9 +41,10 @@ structure ClosedInvariantSubspace [Module ℂ H] (T : H →L[ℂ] H) where
 
 set_option linter.style.formal_proof_palomar false in
 /--
-Show that every bounded linear operator `T : H → H` on a separable Hilbert space `H` of dimension
-at least 2 has a non-trivial closed `T`-invariant subspace: a closed linear subspace `W` of `H`,
-which is different from `H` and from `{0}`, such that `T ( W ) ⊂ W`. One needs the assumption that
+Disproof of the invariant subspace problem for separable complex Hilbert spaces: it is not true
+that every bounded linear operator `T : H → H` on a separable complex Hilbert space `H` of
+dimension at least 2 has a non-trivial closed `T`-invariant subspace (a closed linear subspace
+`W` of `H`, different from `H` and `{0}`, such that `T (W) ⊂ W`). One needs the assumption that
 the dimension of `H` is at least 2 because otherwise any subspace would be either `H` or `{0}`. -/
 @[category research solved, AMS 47,
   formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/113ecd64c8ec3d884acf16ef7e60e7f4b36bc0ff/invariant-subspace-problem"]
