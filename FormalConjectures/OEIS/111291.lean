@@ -75,6 +75,7 @@ noncomputable def countRefactorable (x : ℝ) : ℕ :=
   else
     0
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Simon Colton conjectures that the number of refactorable numbers less than $x$ is at least
 $\frac{x}{2\log x}$. This is an asymptotic claim, so we state it for sufficiently large $x$.
@@ -85,7 +86,8 @@ $\pi(n) \sim n / \log n$. It also follows from Spiro's asymptotic [Sp85], by whi
 $\frac{x}{\sqrt{\log x}} (\log \log x)^{-1 + o(1)}$. See `colton_conjecture` for the
 pointwise conjecture that remains open.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/OEIS_111291/Bridge_OEIS_111291.lean"]
 theorem conjecture : ∀ᶠ x in Filter.atTop,
     (countRefactorable x : ℝ) ≥ x / (2 * Real.log x) := by
   sorry
