@@ -96,10 +96,12 @@ equality of the finite part of $S$ with $[0,\infty)$.
 theorem erdos_5.variants.limit_point_set : limitPointSet = Ici 0 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 $\infty\in S$ by Westzynthius' result [We31] on large prime gaps.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Westzynthius_PrimeGaps/Bridge_Westzynthius.lean#L127"]
 theorem erdos_5.variants.westzynthius :
     ∃ n : ℕ → ℕ, StrictMono n ∧ Tendsto (fun i => normalizedGap (n i)) atTop atTop := by
   sorry
