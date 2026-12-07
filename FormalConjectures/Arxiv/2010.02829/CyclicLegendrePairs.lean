@@ -40,28 +40,55 @@ open Arxiv.«2408.15611» (BinarySequence periodicAutocorrelation)
 def IsLegendrePair {v : ℕ} (a b : BinarySequence v) : Prop :=
   ∀ s : Fin v, s.val ≠ 0 → periodicAutocorrelation a s + periodicAutocorrelation b s = -2
 
-/-- Binary sequence with negative signs at the positions in $S$. -/
-private def signs {v : ℕ} (S : Finset (Fin v)) : BinarySequence v :=
-  fun i => if i ∈ S then ⟨-1, Or.inr rfl⟩ else ⟨1, Or.inl rfl⟩
+/-- Swapping the sequences in a cyclic Legendre pair gives another cyclic Legendre pair. -/
+@[category API, AMS 5 94]
+theorem isLegendrePair_symm {v : ℕ} {a b : BinarySequence v} (h : IsLegendrePair a b) :
+    IsLegendrePair b a := by
+  intro s hs
+  rw [add_comm]
+  exact h s hs
+
+/-- A length-three binary sequence with one negative entry. -/
+def lengthThreeSeq : BinarySequence 3 :=
+  ![⟨-1, Or.inr rfl⟩, ⟨1, Or.inl rfl⟩, ⟨1, Or.inl rfl⟩]
+
+/-- A length-five binary sequence with adjacent negative entries. -/
+def lengthFiveA : BinarySequence 5 :=
+  ![⟨-1, Or.inr rfl⟩, ⟨-1, Or.inr rfl⟩, ⟨1, Or.inl rfl⟩, ⟨1, Or.inl rfl⟩, ⟨1, Or.inl rfl⟩]
+
+/-- A length-five binary sequence with negative entries at indices zero and two. -/
+def lengthFiveB : BinarySequence 5 :=
+  ![⟨-1, Or.inr rfl⟩, ⟨1, Or.inl rfl⟩, ⟨-1, Or.inr rfl⟩, ⟨1, Or.inl rfl⟩, ⟨1, Or.inl rfl⟩]
 
 /-- At length three, a sequence with one negative entry can be paired with itself. -/
 @[category test, AMS 5 94]
-theorem length_three : IsLegendrePair (signs {0} : BinarySequence 3) (signs {0}) := by
-  unfold IsLegendrePair
-  decide
+theorem length_three : IsLegendrePair lengthThreeSeq lengthThreeSeq := by
+  intro s hs
+  fin_cases s
+  · exact (hs rfl).elim
+  all_goals
+    norm_num [periodicAutocorrelation, lengthThreeSeq, Fin.sum_univ_three, Fin.add_def,
+      Matrix.cons_val_two, Matrix.vecHead, Matrix.vecTail]
 
 /-- At length five, adjacent and separated negative entries have complementary sidelobes. -/
 @[category test, AMS 5 94]
-theorem length_five : IsLegendrePair (signs {0, 1} : BinarySequence 5) (signs {0, 2}) := by
-  unfold IsLegendrePair
-  decide
+theorem length_five : IsLegendrePair lengthFiveA lengthFiveB := by
+  intro s hs
+  fin_cases s
+  · exact (hs rfl).elim
+  all_goals
+    norm_num [periodicAutocorrelation, lengthFiveA, lengthFiveB, Fin.sum_univ_five, Fin.add_def,
+      Matrix.cons_val_two, Matrix.cons_val_three, Matrix.cons_val_four, Matrix.vecHead,
+      Matrix.vecTail]
 
 /-- Repeating the first length-five sequence fails the correlation condition at shift one. -/
 @[category test, AMS 5 94]
-theorem length_five_repeated : ¬ IsLegendrePair (signs {0, 1} : BinarySequence 5)
-    (signs {0, 1}) := by
-  unfold IsLegendrePair
-  decide
+theorem length_five_repeated : ¬ IsLegendrePair lengthFiveA lengthFiveA := by
+  intro h
+  have hsum := h (1 : Fin 5) (by decide)
+  norm_num [periodicAutocorrelation, lengthFiveA, Fin.sum_univ_five, Fin.add_def,
+    Matrix.cons_val_two, Matrix.cons_val_three, Matrix.cons_val_four, Matrix.vecHead,
+    Matrix.vecTail] at hsum
 
 /-- Every odd length $v > 2$ admits a cyclic Legendre pair. -/
 @[category research open, AMS 5 94]
