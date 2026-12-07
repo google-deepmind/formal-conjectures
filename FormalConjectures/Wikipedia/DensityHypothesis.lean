@@ -146,24 +146,6 @@ theorem guth_maynard_sharp_zero_density (ε : ℝ) (hε : 0 < ε) :
       (zetaZeroCount σ T : ℝ) ≤ C * T ^ ((15 * (1 - σ)) / (5 * σ + 3) + ε) := by
   sorry
 
-/-- Guth–Maynard large-values estimate for Dirichlet polynomials (2024, Theorem 1.1): for every
-$\varepsilon > 0$, there exists $C > 0$ such that for any $N \ge 1$, $T \ge 1$, $V > 0$,
-coefficients $b : \mathbb{N} \to \mathbb{C}$ with $\|b_n\| \le 1$, and $1$-separated finite set
-$W \subseteq [0, T]$ with $\|\sum_{N < n \le 2N} b_n n^{it}\| \ge V$ for all $t \in W$,
-$|W| \le C \, N^\varepsilon (N^2 V^{-2} + T N^{12/5} V^{-4})$. -/
-@[category research solved, AMS 11 30]
-theorem guth_maynard_large_values (ε : ℝ) (hε : 0 < ε) :
-    ∃ C : ℝ, 0 < C ∧
-      ∀ (N : ℕ) (T V : ℝ) (b : ℕ → ℂ) (W : Finset ℝ),
-        1 ≤ N → 1 ≤ T → 0 < V →
-        (∀ n ∈ Finset.Ioc N (2 * N), ‖b n‖ ≤ 1) →
-        (∀ x ∈ W, ∀ y ∈ W, x ≠ y → 1 ≤ dist x y) →
-        (∀ x ∈ W, 0 ≤ x ∧ x ≤ T) →
-        (∀ t ∈ W, V ≤ ‖∑ n ∈ Finset.Ioc N (2 * N), b n * (n : ℂ) ^ (Complex.I * (t : ℂ))‖) →
-        (W.card : ℝ) ≤ C * (N : ℝ) ^ ε *
-          ((N : ℝ) ^ (2 : ℕ) * V ^ (-2 : ℝ) + T * (N : ℝ) ^ (12 / 5 : ℝ) * V ^ (-4 : ℝ)) := by
-  sorry
-
 /-- Guth–Maynard zero-density bound (2024): for every $\varepsilon > 0$, there exists $C > 0$ such
 that $N(\sigma, T) \le C \, T^{\frac{30}{13}(1 - \sigma) + \varepsilon}$ for all
 $\frac{1}{2} \le \sigma \le 1$ and $T \ge 2$. -/
