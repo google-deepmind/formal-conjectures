@@ -56,13 +56,15 @@ connected component is a single edge). -/
 def NoIsolatedEdge (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
   ∀ u v, G.Adj u v → 2 ≤ G.degree u ∨ 2 ≤ G.degree v
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **The 1-2-3 conjecture (Karoński–Łuczak–Thomason 2004), proved by Keusch (2024).**
 
 Every finite simple graph with no isolated edge admits an edge weighting with weights in
 $\{1, 2, 3\}$ such that adjacent vertices have different weighted degrees.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/OneTwoThreeConjecture_2303_02611/Bridge_OneTwoThreeConjecture.lean#L80"]
 theorem one_two_three_conjecture :
     ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
       NoIsolatedEdge G →
