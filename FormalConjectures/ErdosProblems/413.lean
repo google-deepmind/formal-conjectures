@@ -82,9 +82,11 @@ theorem erdos_413.variants.bigOmega_largest_barrier_lt_100k :
     IsGreatest {n : ℕ | n < 10 ^ 5 ∧ IsBarrier (fun m => Ω m) n} 99840 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Does there exist some $\epsilon > 0$ such that there are infinitely many
 $\epsilon$-barriers for $\omega$? Lau [La26, Theorem 1.3] gives a positive answer. -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos413_PartsII/Bridge_Erdos413_PartsII.lean#L79"]
 theorem erdos_413.parts.ii :
     (∃ ε > (0 : ℝ), { n | IsBarrier (fun n => ε * ω n) n }.Infinite) := by
   sorry
