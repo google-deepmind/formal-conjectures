@@ -40,7 +40,7 @@ namespace EarthMoon
 
 /-- A graph has *thickness at most `t`* if it is the union of `t` planar graphs on the same
 vertex set. Graphs of thickness at most $2$ are the *biplanar* graphs. -/
-def ThicknessLE {V : Type*} (G : SimpleGraph V) (t : ℕ) : Prop :=
+def ThicknessLE {V : Type*} [Finite V] (G : SimpleGraph V) (t : ℕ) : Prop :=
   ∃ H : Fin t → SimpleGraph V, (∀ i, (H i).IsPlanar) ∧ G = ⨆ i, H i
 
 /-- The maximum chromatic number of a finite graph of thickness at most `t`. The set is bounded:
@@ -51,7 +51,7 @@ noncomputable def maxChromaticNumber (t : ℕ) : ℕ :=
 
 /-- Sanity check: a planar graph has thickness at most $1$. -/
 @[category test, AMS 5]
-theorem thicknessLE_one_of_isPlanar {V : Type*} {G : SimpleGraph V} (h : G.IsPlanar) :
+theorem thicknessLE_one_of_isPlanar {V : Type*} [Finite V] {G : SimpleGraph V} (h : G.IsPlanar) :
     ThicknessLE G 1 :=
   ⟨fun _ ↦ G, fun _ ↦ h, (iSup_const).symm⟩
 
@@ -76,8 +76,9 @@ theorem earth_moon.variants.lower_bound : 9 ≤ maxChromaticNumber 2 := by
   sorry
 
 /--
-A biplanar graph on $n$ vertices has at most $6n - 12$ edges, so it has a vertex of degree at
-most $11$. Greedy colouring along a degeneracy ordering then uses at most $12$ colours [Hu93].
+A biplanar graph on $n \ge 3$ vertices has at most $6n - 12$ edges, so it has a vertex of degree
+at most $11$. A graph on fewer vertices needs at most $2$ colours. Greedy colouring along a
+degeneracy ordering then uses at most $12$ colours [Hu93].
 -/
 @[category research solved, AMS 5]
 theorem earth_moon.variants.upper_bound : maxChromaticNumber 2 ≤ 12 := by
