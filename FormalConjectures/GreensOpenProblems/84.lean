@@ -109,13 +109,14 @@ $f : [N] \to \{-1, 1\}$ with $\bigl||\hat f(\theta)| - \sqrt{N}\bigr| \le \varep
 all $\theta$. With unimodular complex coefficients in place of $\pm 1$ such polynomials exist,
 by Kahane's theorem `Erdos230.erdos_230.variants.ultraflat`.
 
-The answer is yes. OpenAI [OAI26b, Theorem 1] proved that for every $\varepsilon \in (0, 1)$ and
-all large $N$ there are signs $\varepsilon_0, \dots, \varepsilon_{N-1} \in \{-1, 1\}$ with
+OpenAI reports a solution in an unrefereed preprint: [OAI26b, Theorem 1] states that for every
+$\varepsilon \in (0, 1)$ and all large $N$ there are signs
+$\varepsilon_0, \dots, \varepsilon_{N-1} \in \{-1, 1\}$ with
 $(1 - \varepsilon)\sqrt{N} \le |P(z)| \le (1 + \varepsilon)\sqrt{N}$ for all $|z| = 1$, where
 $P(z) = \sum_{k=0}^{N-1} \varepsilon_k z^k$. With $f(n) = \varepsilon_{n-1}$ one has
 $|\hat f(\theta)| = |P(e(\theta))|$.
 -/
-@[category research solved, question, AMS 5 30 42]
+@[category research open, question, AMS 5 30 42]
 theorem green_84.variants.littlewood :
     ∀ ε : ℝ, 0 < ε → ∀ᶠ N in atTop, ∃ f : ℕ → ℤ, IsSignOn N f ∧
       ∀ θ : ℝ, |‖fourierSum N f θ‖ - √N| ≤ ε * √N := by
