@@ -28,13 +28,16 @@ a composite $n$ is a Carmichael number of order $m$ if and only if $n$ is square
 every prime $p \mid n$ and every $1 \le r \le m$, there is an $i \ge 0$ with
 $n \equiv p^i \pmod{p^r - 1}$. We take this criterion as the definition.
 
-Howe calls $n$ a *rigid* Carmichael number of order $m$ if $n \equiv 1 \pmod{p^r - 1}$ for
-every prime $p \mid n$ and every $1 \le r \le m$. In §6 he proves that a positive composite $n$
-is rigid if and only if $x \mapsto x^n$ is the identity on every finite étale
-$\mathbb{Z}/n\mathbb{Z}$-algebra that can be generated as a module by $m$ elements.
+Howe calls a squarefree composite $n$ a *rigid* Carmichael number of order $m$ if
+$n \equiv 1 \pmod{p^r - 1}$ for every prime $p \mid n$ and every $1 \le r \le m$. In §6 he
+proves that a positive composite $n$ is rigid if and only if $x \mapsto x^n$ is the identity on
+every finite étale $\mathbb{Z}/n\mathbb{Z}$-algebra that can be generated as a module by $m$
+elements.
 
-For $m = 2$ the criterion reads: $n \equiv 1$ or $n \equiv p \pmod{p^2 - 1}$ for every prime
-$p \mid n$. The smallest Carmichael number of order $2$ is
+For $m = 2$ the criterion reads: $n$ is squarefree and composite, and $n \equiv 1$ or
+$n \equiv p \pmod{p^2 - 1}$ for every prime $p \mid n$. The congruences alone do not suffice:
+$9$ satisfies them for its only prime divisor $3$ but is not squarefree, and every prime
+satisfies them. The smallest Carmichael number of order $2$ is
 $443372888629441 = 17 \cdot 31 \cdot 41 \cdot 43 \cdot 89 \cdot 97 \cdot 167 \cdot 331$, which
 is rigid; the list of those below $10^{30}$ is complete (A175531).
 
@@ -81,8 +84,8 @@ theorem pow_modEq_one_or_self {p : ℕ} (hp : 0 < p) (i : ℕ) :
   · right
     simpa [pow_succ, pow_mul] using (h2.pow k).mul_right p
 
-/-- Howe's criterion at $m = 2$: $n \equiv 1$ or $n \equiv p \pmod{p^2 - 1}$ for every prime
-$p \mid n$. -/
+/-- Howe's criterion at $m = 2$: $n$ is squarefree and composite, and $n \equiv 1$ or
+$n \equiv p \pmod{p^2 - 1}$ for every prime $p \mid n$. -/
 @[category API, AMS 11]
 theorem isCarmichaelOfOrder_two_iff {n : ℕ} :
     IsCarmichaelOfOrder 2 n ↔ Squarefree n ∧ 1 < n ∧ ¬ n.Prime ∧
@@ -163,11 +166,6 @@ theorem infinite_carmichaelOfOrder_two : {n | IsCarmichaelOfOrder 2 n}.Infinite 
 /--
 There are infinitely many rigid Carmichael numbers of order $2$. Howe's heuristic produces rigid
 numbers ([Howe00], §1), and this statement implies `infinite_carmichaelOfOrder_two`.
-
-Under the Halberstam–Richert sieve bound and Davenport's GRH bound for character sums, it has
-been reduced in Lean to a lower bound for the character deficit of one class of Dirichlet
-characters modulo $\operatorname{lcm}(1, \dots, z)$ (`Deficit3OnClassC` in
-https://github.com/pudepiedj/carmichael-order2-infinitude).
 -/
 @[category research open, AMS 11]
 theorem infinite_rigidCarmichaelOfOrder_two :
