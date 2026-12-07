@@ -52,7 +52,7 @@ Here $L(r)\leq r^{O(1)}$ is read as: there is $C$ with $\chi(G)\leq r^C$ for all
 $r$ must be excluded, since $L(1)\geq 5 > 1^C$.
 -/
 @[category research solved, question, AMS 5 52,
-  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/06aa573a202713c47ccb2a06dfaeeaa7bd274235/erdos-706"]
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/erdos-706"]
 theorem erdos_706 :
     ¬ (∃ C : ℕ, ∀ᶠ r : ℕ in atTop, ∀ (P : Finset ℝ²) (A : Finset ℝ), A.card = r →
       (∀ a ∈ A, 0 < a) →
