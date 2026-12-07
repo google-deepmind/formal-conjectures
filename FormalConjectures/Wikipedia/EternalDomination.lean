@@ -30,7 +30,6 @@ independence number and $\theta(G)$ is the clique cover number.
 
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Eternal_dominating_set)
-- [West's problem page](https://dwest.web.illinois.edu/regs/eterndom.html)
 - [GHH05] Goddard, W., Hedetniemi, S. M. and Hedetniemi, S. T., *Eternal security in graphs*.
   J. Combin. Math. Combin. Comput. 52 (2005), 169-180.
 - [KM07] Klostermeyer, W. F. and MacGillivray, G., *Eternal security in graphs of fixed
@@ -86,16 +85,6 @@ theorem eternal_domination_boxProd :
       (G : SimpleGraph V) (H : SimpleGraph W),
       eternalDominationNumber G * eternalDominationNumber H ≤
         eternalDominationNumber (G □ H) := by
-  sorry
-
-/--
-Is the eternal domination number bounded below by the Lovász theta function? That is, is
-$\vartheta(G) \le \gamma_\infty(G)$ for every finite graph $G$? (West's problem page, Question 2.)
--/
-@[category research open, question, AMS 5]
-theorem lovaszTheta_le_eternalDominationNumber :
-    ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
-      G.lovaszThetaFunction ≤ eternalDominationNumber G := by
   sorry
 
 /--
