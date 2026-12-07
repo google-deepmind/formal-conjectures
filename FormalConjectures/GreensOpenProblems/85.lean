@@ -45,7 +45,7 @@ in $A$ determining an axis-parallel rectangle with area $\ge c \alpha^2$?
 This claim was disproved by Kovač ([Kovač, 2026](https://hexagonmath.org/2611.01444v1)).
 -/
 @[category research solved, question, AMS 28 52,
-  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/113ecd64c8ec3d884acf16ef7e60e7f4b36bc0ff/green-85"]
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/06aa573a202713c47ccb2a06dfaeeaa7bd274235/green-85"]
 theorem green_85 :
   ¬ (∃ c > 0, ∀ A : Set (ℝ × ℝ),
     IsOpen A →
