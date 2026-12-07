@@ -30,8 +30,8 @@ infinite degree are allowed.
   Paul Erdős, Cambridge Univ. Press (1990), 373-384.
 - [AMP90] Aharoni, R., Milner, E. C. and Prikry, K., *Unfriendly partitions of a graph*.
   J. Combin. Theory Ser. B 50 (1990), 1-10.
-- [BDG10] Bruhn, H., Diestel, R. and Georgakopoulos, A., *Every rayless graph has an unfriendly
-  partition*. Combinatorica 30 (2010), 521-532.
+- [BDGS10] Bruhn, H., Diestel, R., Georgakopoulos, A. and Sprüssel, P., *Every rayless graph has
+  an unfriendly partition*. Combinatorica 30 (2010), 521-532.
 -/
 
 @[expose] public section
@@ -59,10 +59,10 @@ theorem isUnfriendly_bot {V ι : Type u} (c : V → ι) : IsUnfriendly (⊥ : Si
   simp
 
 /--
-**The unfriendly partition conjecture.** Does every countable graph have an unfriendly partition
-into two parts?
+**The unfriendly partition conjecture.** Every countable graph has an unfriendly partition into
+two parts.
 -/
-@[category research open, question, AMS 5]
+@[category research open, AMS 5]
 theorem unfriendly_partition_conjecture :
     ∀ (V : Type) [Countable V] (G : SimpleGraph V), ∃ c : V → Bool, IsUnfriendly G c := by
   sorry
@@ -113,7 +113,7 @@ theorem unfriendly_partition_conjecture.variants.all_infinite_degree :
   sorry
 
 /--
-Every rayless graph has an unfriendly partition into two parts [BDG10].
+Every rayless graph has an unfriendly partition into two parts [BDGS10].
 -/
 @[category research solved, AMS 5]
 theorem unfriendly_partition_conjecture.variants.rayless :
