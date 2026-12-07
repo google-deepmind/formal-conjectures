@@ -52,12 +52,14 @@ $v_0(n)=\max_{k\geq 0}v(n,k)\to \infty$ as $n\to \infty$?
 theorem erdos_889 : Tendsto v₀ atTop (𝓝 ⊤) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 $v_0(n) > 1$ for all $n$ except $n$ = 0, 1, 2, 3, 4, 7, 8, 16
 
 [ErSe67] Erdős, P. and Selfridge, J. L., Some problems on the prime factors of consecutive integers. Illinois J. Math. (1967), 428--430.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/abec48c8a19250194827a873812ae167a5926d34/proofs/Erdos889_V0Gt1/Bridge_Erdos889_V0Gt1.lean"]
 theorem erdos_889.variants.v0_gt_1 :
     ∀ n : ℕ, n ∉ ({0, 1, 2, 3, 4, 7, 8, 16} : Finset ℕ) → 1 < v₀ n := by
   sorry
