@@ -34,6 +34,16 @@ separability is equivalent to absolute PPT [AJR15]. We state this question as
 `separability_from_spectrum`. The converse implication holds: see
 `IsAbsolutelySeparable.isAbsolutelyPPT`.
 
+Known cases:
+- Johnston [Jo13, Theorem 1] answered the question positively on $\mathbb{C}^2 \otimes
+  \mathbb{C}^M$. There a state with eigenvalues $\lambda_1 \ge \dots \ge \lambda_{2M} \ge 0$ is
+  absolutely separable if and only if
+  $\lambda_1 \le \lambda_{2M-1} + 2\sqrt{\lambda_{2M-2}\lambda_{2M}}$. For $M = 2$ this is the
+  two-qubit criterion of Verstraete, Audenaert, De Bie and De Moor [VADD01, Theorem 1].
+- Gurvits and Barnum [GB02, Corollary 3] showed that every state on
+  $\mathbb{C}^N \otimes \mathbb{C}^M$ with purity $\operatorname{tr} \rho^2 \le 1/(NM - 1)$ is
+  separable. The purity is unitarily invariant, so such a state is absolutely separable.
+
 *References:*
 - Open Quantum Problems, Problem 15:
   <https://oqp.iqoqi.oeaw.ac.at/separability-from-spectrum>
@@ -141,44 +151,6 @@ characterization of absolutely PPT spectra [Hi07]. See [AJR15].
 theorem separability_from_spectrum :
     ∀ (N M : ℕ) (ρ : Matrix (Fin N × Fin M) (Fin N × Fin M) ℂ), IsDensityMatrix ρ →
       IsAbsolutelyPPT ρ → IsAbsolutelySeparable ρ := by
-  sorry
-
-/--
-Johnston [Jo13, Theorem 1]: on $\mathbb{C}^2 \otimes \mathbb{C}^M$, every absolutely PPT state is
-absolutely separable.
--/
-@[category research solved, AMS 15 81]
-theorem separability_from_spectrum.variants.qubit_qudit :
-    ∀ (M : ℕ) (ρ : Matrix (Fin 2 × Fin M) (Fin 2 × Fin M) ℂ), IsDensityMatrix ρ →
-      IsAbsolutelyPPT ρ → IsAbsolutelySeparable ρ := by
-  sorry
-
-/--
-Johnston [Jo13, Theorem 1]: for $M \ge 2$, a state on $\mathbb{C}^2 \otimes \mathbb{C}^M$ with
-eigenvalues $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_{2M} \ge 0$ is absolutely separable if
-and only if $\lambda_1 \le \lambda_{2M-1} + 2\sqrt{\lambda_{2M-2}\lambda_{2M}}$. For $M = 2$ this is
-the two-qubit criterion of Verstraete, Audenaert, De Bie and De Moor [VADD01, Theorem 1].
-
-Every state with spectrum $\lambda$ is unitarily equivalent to the diagonal state with entries
-$\lambda$, so we state the criterion for that state. The eigenvalues are indexed from $0$ here.
--/
-@[category research solved, AMS 15 81]
-theorem separability_from_spectrum.variants.qubit_qudit_spectrum (M : ℕ) (hM : 2 ≤ M)
-    (l : Fin (2 * M) → ℝ) (hl : Antitone l) (hl0 : ∀ i, 0 ≤ l i) (hl1 : ∑ i, l i = 1) :
-    IsAbsolutelySeparable (Matrix.diagonal fun x => (l (finProdFinEquiv x) : ℂ)) ↔
-      l ⟨0, by omega⟩ ≤
-        l ⟨2 * M - 2, by omega⟩ + 2 * √(l ⟨2 * M - 3, by omega⟩ * l ⟨2 * M - 1, by omega⟩) := by
-  sorry
-
-/--
-Gurvits and Barnum [GB02, Corollary 3]: a state on $\mathbb{C}^N \otimes \mathbb{C}^M$ with purity
-$\operatorname{tr} \rho^2 \le 1/(NM - 1)$ is separable. The purity is unitarily invariant, so such a
-state is absolutely separable.
--/
-@[category research solved, AMS 15 81]
-theorem separability_from_spectrum.variants.purity (N M : ℕ)
-    (ρ : Matrix (Fin N × Fin M) (Fin N × Fin M) ℂ) (hρ : IsDensityMatrix ρ)
-    (h : (ρ * ρ).trace.re ≤ 1 / ((N : ℝ) * M - 1)) : IsAbsolutelySeparable ρ := by
   sorry
 
 end OpenQuantumProblem15
