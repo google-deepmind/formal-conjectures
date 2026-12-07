@@ -93,19 +93,22 @@ theorem cereceda_conjecture.variants.polynomial :
   sorry
 
 /--
-Bousquet and Heinrich [BH19] proved that $O(n^2)$ recolouring steps suffice when the number $\ell$
-of colours is at least $(3d+3)/2$.
+Bousquet and Heinrich [BH19, Theorem 1] proved that $O(n^2)$ recolouring steps suffice when the
+number $\ell$ of colours is at least $(3d+3)/2$. The constant is uniform: it depends on neither
+$d$ nor $\ell$.
 -/
 @[category research solved, AMS 5]
 theorem cereceda_conjecture.variants.many_colours :
-    ∀ d ℓ : ℕ, 3 * d + 3 ≤ 2 * ℓ → ∃ C : ℕ, ∀ (n : ℕ) (G : SimpleGraph (Fin n)),
+    ∃ C : ℕ, ∀ d ℓ : ℕ, 3 * d + 3 ≤ 2 * ℓ → ∀ (n : ℕ) (G : SimpleGraph (Fin n)),
       G.IsDegenerate d → ∀ α β : Fin n → Fin ℓ, IsProper G α → IsProper G β →
         ReachableIn G α β (C * n ^ 2) := by
   sorry
 
 /--
-Bousquet and Bartier [BB19] asked whether $O(n)$ recolouring steps suffice when the number $\ell$
-of colours is at least $d + 3$.
+In the introduction of [BB19], Bousquet and Bartier suggest that $O(n)$ recolouring steps may
+suffice whenever the number $\ell$ of colours is at least $d + 3$. Here the constant may depend on
+$d$ and $\ell$. This is the suggestion from their introduction, not one of their numbered
+questions.
 -/
 @[category research open, question, AMS 5]
 theorem cereceda_conjecture.variants.linear :
