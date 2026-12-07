@@ -20,16 +20,24 @@ public import FormalConjecturesUtil
 /-!
 # Ben Green's Open Problem 67
 
-How many $k$-th powers suffice to represent every polynomial of sufficiently large degree
-over a finite field, with a bound on the degrees of the summands' roots?
+For $k \ge 2$ and a prime $p$ with $k < p < 2k$, how many $k$-th powers suffice to represent every
+polynomial $f \in \mathbb{F}_p[T]$ of sufficiently large degree $d$ as $\sum_{i=1}^s a_i^k$
+with $\deg a_i \le \lceil d / k \rceil$?
+
+*Degree convention:* If Green's printed bound $\deg a_i \le d/k$ were read literally as
+$\lfloor d / k \rfloor$, then every summand $a_i^k$ would have degree at most
+$k \lfloor d / k \rfloor < d$ whenever $k \nmid d$, so no sum of $k$-th powers could represent a
+polynomial of degree $d$ in that case. Liu and Wooley [LW10, pp. 2–3] (see also [Sa, Problem 1.1])
+explicitly use the ceiling $\lceil d / k \rceil$ in this characteristic range.
 
 *References:*
 - [Gr26] [Ben Green's Open Problem 67](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.67)
 - [LW10] Y.-R. Liu and T. D. Wooley,
-  [Waring's problem in function fields](https://doi.org/10.1515/crelle.2010.001), Theorem 1.1.
+  [Waring's problem in function fields](https://doi.org/10.1515/crelle.2010.001),
+  pp. 2–3 and Theorem 1.1.
 - [Sa] W. Sawin,
   [The asymptotic in Waring's problem over function fields via a singular locus in the circle method](https://arxiv.org/abs/2412.14053),
-  Theorem 1.2 and Lemma 3.11.
+  Problem 1.1, Theorem 1.2, and Lemma 3.11.
 - [HL] M. Hase-Liu,
   [The asymptotic in Waring's problem over function fields beyond twice the degree](https://arxiv.org/abs/2609.11888),
   Theorem 1.
@@ -120,10 +128,20 @@ theorem affine_squares_mod_three :
     · exact no_pair (a 0) 0 (by simpa using ha)
     · exact no_pair (a 0) (a 1) (by simpa [Fin.sum_univ_two] using ha)
 
+def green_67.answer : ℕ → ℕ → ℕ := sorry
+
+/-- For $k \ge 2$ and a prime $p$ with $k < p < 2k$, what is the least number of $k$-th powers
+needed to strictly represent every polynomial of sufficiently large degree over $\mathbb{F}_p$
+[Gr26, Problem 67]? -/
+@[category research open, question value, AMS 11]
+theorem green_67 (k : ℕ) (hk : 2 ≤ k) (p : ℕ) [Fact p.Prime] (hkp : k < p) (hp2k : p < 2 * k) :
+    IsLeast {s : ℕ | IsStrictBasis (ZMod p) k s} (green_67.answer k p) := by
+  sorry
+
 /-- For fields of characteristic $p\ge 2k$ and sufficiently large cardinality in terms of $k$,
 Sawin's theorem gives a uniform linear bound on the number of powers [Sa, Theorem 1.2]. -/
 @[category research solved, AMS 11]
-theorem green_67 :
+theorem green_67.variants.sawin :
     ∃ C > (0 : ℕ), ∀ k : ℕ, 2 ≤ k → ∃ Q : ℕ,
       ∀ (p : ℕ) (F : Type*) [Field F] [Fintype F] [CharP F p],
         2 * k ≤ p → Q ≤ Fintype.card F → IsStrictBasis F k (C * k) := by
