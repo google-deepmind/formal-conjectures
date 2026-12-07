@@ -101,12 +101,14 @@ theorem erdos_1184.variants.lower (α : ℝ) (hα : 1 < α) :
       k * (1 - 1 / α + ε) < (f n k : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős [Er76e, Theorem 3]: for $n\leq k^\alpha-k$
 $$f(n,k)<k(\alpha-1)+\frac{k}{\log k}.$$
 Erdős notes that this is trivial for $\alpha>2$. We take $k\geq 2$, so that $\log k>0$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/04beaac19d26e8081edb51dcddf804e3e27bcd08/proofs/Erdos1184_Upper/Bridge_Erdos1184.lean"]
 theorem erdos_1184.variants.upper (α : ℝ) (k n : ℕ) (hk : 2 ≤ k)
     (hn : (n : ℝ) ≤ (k : ℝ) ^ α - k) :
     (f n k : ℝ) < k * (α - 1) + k / Real.log k := by
