@@ -30,10 +30,12 @@ namespace EuclideanRamseyCircle
 
 local notation "E" => EuclideanSpace ℝ
 
+set_option linter.style.formal_proof_palomar false in
 /-- Every nonempty configuration of at most five distinct points on a circle is Euclidean
 Ramsey: every finite colouring of a suitable Euclidean space has a monochromatic
 copy with the same pairwise distances. Singletons and radius-zero circles are included. -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/EuclideanRamseyCircle/Bridge_EuclideanRamseyCircle.lean#L17"]
 theorem at_most_five_circle_points_ramsey {s : ℕ} (a : Fin s → E (Fin 2))
     (hs : 0 < s) (hs5 : s ≤ 5) (ha : Function.Injective a)
     (hsphere : ∃ c : E (Fin 2), ∃ r : ℝ, ∀ i, dist (a i) c = r) :
