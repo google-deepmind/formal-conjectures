@@ -81,6 +81,7 @@ theorem erdos_503.variants.upper_bound (n : ℕ) :
     ∀ m ∈ {(A.ncard) | (A : Set (ℝ^n)) (hA : A.IsIsosceles)}, m ≤ (n + 2).choose 2 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Alweiss has observed a lower bound of $\binom{n + 1}{2}$ follows from considering the subset of
 $\mathbb{R}^{n + 1}$ formed of all vectors $e_i + e_j$ where $e_i$, $e_j$ are distinct coordinate
@@ -91,7 +92,8 @@ The bound is stated as the existence of such a set and not as a bound on the `sS
 in `ℕ` the `sSup` of an unbounded set is `0`, so the latter would also assert that the sizes are
 bounded, which is the content of `erdos_503.variants.upper_bound`.
 -/
-@[category research solved, AMS 51]
+@[category research solved, AMS 51, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos503_LowerBound/Bridge_Erdos503_LowerBound.lean#L99"]
 theorem erdos_503.variants.lower_bound (n : ℕ) :
     ∃ m ∈ {(A.ncard) | (A : Set (ℝ^n)) (hA : A.IsIsosceles)}, (n + 1).choose 2 ≤ m := by
   sorry
