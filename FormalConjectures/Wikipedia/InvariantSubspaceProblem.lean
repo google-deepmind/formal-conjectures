@@ -47,7 +47,7 @@ dimension at least 2 has a non-trivial closed `T`-invariant subspace (a closed l
 `W` of `H`, different from `H` and `{0}`, such that `T (W) ⊂ W`). One needs the assumption that
 the dimension of `H` is at least 2 because otherwise any subspace would be either `H` or `{0}`. -/
 @[category research solved, AMS 47,
-  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/06aa573a202713c47ccb2a06dfaeeaa7bd274235/invariant-subspace-problem"]
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/invariant-subspace-problem"]
 theorem Invariant_subspace_problem :
     ¬ ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
       [TopologicalSpace.SeparableSpace H] [CompleteSpace H],
