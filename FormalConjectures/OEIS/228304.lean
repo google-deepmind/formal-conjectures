@@ -61,6 +61,7 @@ def c (n : ℕ) : ℤ :=
     (-1 : ℤ) ^ k * (n.choose k : ℤ) ^ 2 * ((2 * k).choose k : ℤ) *
       ((2 * (n - k)).choose (n - k) : ℤ)
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Conjecture: Let $p$ be any odd prime, and let $A(p)$ be the $p \times p$ determinant with
 $(i,j)$-entry equal to $a(i+j)$ for all $i, j = 0, \dots, p-1$. Then
@@ -68,19 +69,20 @@ $A(p) \equiv (-1)^{(p-1)/2} \pmod p$.
 
 Proved in [arXiv:2608.11941](https://arxiv.org/abs/2608.11941).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/cc6a15a377f1df98c96102db06e037d75307ed85/proofs/OEIS_228304/Bridge_OEIS_228304.lean"]
 theorem conjecture_1 (p : ℕ) (hp : p.Prime) (hodd : p ≠ 2) :
     let A : Matrix (Fin p) (Fin p) ℤ := fun i j => a (i.val + j.val)
     A.det ≡ (-1 : ℤ) ^ ((p - 1) / 2) [ZMOD p] := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Conjecture: Let $p$ be any odd prime, and let $C(p)$ be the $p \times p$ determinant with
 $(i,j)$-entry equal to $c(i+j)$ for all $i, j = 0, \dots, p-1$. Then $C(p) \equiv 1 \pmod p$.
 
 Proved in [arXiv:2608.11941](https://arxiv.org/abs/2608.11941).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/cc6a15a377f1df98c96102db06e037d75307ed85/proofs/OEIS_228304/Bridge_OEIS_228304.lean"]
 theorem conjecture_2 (p : ℕ) (hp : p.Prime) (hodd : p ≠ 2) :
     let C : Matrix (Fin p) (Fin p) ℤ := fun i j => c (i.val + j.val)
     C.det ≡ 1 [ZMOD p] := by
