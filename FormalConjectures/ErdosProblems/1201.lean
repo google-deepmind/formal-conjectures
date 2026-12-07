@@ -45,7 +45,7 @@ for which $P(n(n+1)\cdots(n+k))>n^{1-\epsilon}$ is at least $1-\eta$ (where $P(m
 prime divisor of $m$)?
 -/
 @[category research solved, question, AMS 11,
-  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/eb48e625b39f977fb3966e375ea1d35b4fd69f47/erdos-1201"]
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/06aa573a202713c47ccb2a06dfaeeaa7bd274235/erdos-1201"]
 theorem erdos_1201 :
     ∀ ε > 0, ∀ η > 0, ∃ k : ℕ,
       atTop.liminf (fun x : ℕ ↦
@@ -58,7 +58,7 @@ open scoped Classical in
 Erdős wrote he could prove this for $\epsilon=1/2$.
 -/
 @[category research solved, AMS 11,
-  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/eb48e625b39f977fb3966e375ea1d35b4fd69f47/erdos-1201"]
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/06aa573a202713c47ccb2a06dfaeeaa7bd274235/erdos-1201"]
 theorem erdos_1201.variants.epsilon_half :
     ∀ η > 0, ∃ k : ℕ,
       atTop.liminf (fun x : ℕ ↦
