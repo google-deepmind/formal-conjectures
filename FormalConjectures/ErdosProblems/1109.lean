@@ -69,18 +69,20 @@ theorem erdos_1109.variants.polylog :
       (fun N : ℕ => (f N : ℝ)) ≪ fun N : ℕ => (Real.log N) ^ C := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős and Sárközy [ErSa87] proved the lower bound $\log N \ll f(N)$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos1109_ErdosSarkozy_PaperLib/Bridge_Erdos1109_ErdosSarkozy.lean"]
 theorem erdos_1109.variants.erdos_sarkozy_lower :
     (fun N : ℕ => Real.log N) ≪ fun N : ℕ => (f N : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős and Sárközy [ErSa87] proved the upper bound $f(N) \ll N^{3/4}\log N$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos1109_ErdosSarkozy_PaperLib/Bridge_Erdos1109_ErdosSarkozy.lean"]
 theorem erdos_1109.variants.erdos_sarkozy_upper :
     (fun N : ℕ => (f N : ℝ)) ≪
       fun N : ℕ => (N : ℝ) ^ ((3 : ℝ) / 4) * Real.log N := by
