@@ -110,13 +110,15 @@ theorem erdos_535.variants.abbott_hanson {r : ℕ} (hr : 3 ≤ r) :
       (f r N : ℝ) ≤ (N : ℝ) ^ ((1 : ℝ) / 2 + ε) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős [Er73] records that Abbott pointed out the ordinary sunflower conjecture
 does not seem to suffice here. The stronger auxiliary conjecture uses $Ω(n)=k$,
 i.e. prime factors counted with multiplicity; this stronger statement would imply
 the conjectured upper bound for $f_r(N)$.
 -/
-@[category research open, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos535_SunflowerStrong/Bridge_Erdos535_SunflowerStrong.lean#L286"]
 theorem erdos_535.variants.sunflower_strong {r : ℕ} (hr : 3 ≤ r) :
     ∃ c_r > (0 : ℝ),
       ∀ k : ℕ, ∀ A : Finset ℕ,
