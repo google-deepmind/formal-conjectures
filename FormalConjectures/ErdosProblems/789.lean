@@ -88,10 +88,9 @@ theorem erdos_789.variants.sq :
     (fun n ↦ (subsetSumThreshold n : ℝ)) =Θ[atTop] fun n ↦ √n := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- Straus [Str66] proved that $h(n) \ll \sqrt{n}$. -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-"https://github.com/Sun16z/erdos789/blob/93896111234939bb112dd4566f2c3b8e6e8c8226/Erdos789/UpperBound.lean#L307"]
+"https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000024&version=1"]
 theorem erdos_789.variants.isBigO_sq :
     (fun n ↦ (subsetSumThreshold n : ℝ)) =O[atTop] fun n ↦ √n := by
   sorry
