@@ -142,10 +142,12 @@ theorem erdos_724.variants.euler_conjecture :
   have := h 10 rfl
   omega
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Bose, Parker, and Shrikhande [BPS60] proved that $f(n) \geq 2$ for all $n \geq 7$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos724_BoseParkerShrikhande_PaperLib/Bridge_Erdos724_BoseParkerShrikhande.lean#L50"]
 theorem erdos_724.variants.bose_parker_shrikhande :
     ∀ n : ℕ, 7 ≤ n → 2 ≤ maxMOLS n := by
   sorry
