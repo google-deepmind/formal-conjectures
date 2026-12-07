@@ -39,7 +39,7 @@ Does every graph on $n$ vertices with $>\mathrm{ex}(n;C_4)$ edges contain $\gg n
 copies of $C_4$?
 -/
 @[category research solved, AMS 5,
-  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/113ecd64c8ec3d884acf16ef7e60e7f4b36bc0ff/erdos-60"]
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/06aa573a202713c47ccb2a06dfaeeaa7bd274235/erdos-60"]
 theorem erdos_60 :
     ¬ (∃ c : ℝ, c > 0 ∧
       ∀ᶠ n : ℕ in atTop,
