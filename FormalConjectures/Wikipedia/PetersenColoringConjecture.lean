@@ -67,7 +67,7 @@ The conjecture is **false**, disproved in 2026 by Goedgebeur, Jooken, Máčajov�
 Mazzuoccolo, and Ulyanov [GJMMMU26] via an explicit `52`-vertex bridgeless cubic counterexample.
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://github.com/miraleung/formal-conjectures-proofs/blob/8e0f4f61a606945079c37105325e76c9dc574564/petersen-coloring-conjecture/Solution.lean"]
+  "https://github.com/miraleung/formal-conjectures-proofs/blob/06aa573a202713c47ccb2a06dfaeeaa7bd274235/petersen-coloring-conjecture/Solution.lean"]
 theorem petersen_coloring_conjecture :
     ¬ (∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
       (∀ v, G.degree v = 3) → G.IsBridgeless →
