@@ -41,6 +41,52 @@ definition in the `FormalConjecturesForMathlib/` file that defines it.
 Problem files normally import only `FormalConjecturesUtil`.
 `FormalConjecturesForMathlib/` files import only the required Mathlib modules.
 
+## Gap hunt and burner operating standard
+
+All gap-hunt targets and burners follow this pipeline:
+**scan → spec → define → attack → concentrate → certify → reduce**.
+This is a research workflow, not an exception to repository scope or [PROOFS.md](PROOFS.md).
+Keep exploratory work and long proofs outside the statement files; use the existing proof
+contribution rules for any upstream change.
+
+1. **Scan.** Inventory relevant published results, Mathlib declarations, local definitions,
+   and existing formal proofs. Confirm candidate types with `#check`. Separate known
+   mathematics, missing formal infrastructure, and genuinely open mathematical gaps.
+2. **Spec (Lamport, spec-first).** Work backwards from the exact full target theorem or an
+   exact reduction. Pin the Lean statement, assumptions, quantifiers, boundary cases, and
+   backwards proof skeleton. Enumerate the missing lemmas and dependencies as the gap list.
+   Do not start proof work until the specification is exact. Revalidate the skeleton when
+   definitions or assumptions change; never silently weaken the target.
+3. **Define (Alpöge, definition-first).** Look for the right existing abstraction before
+   introducing one. If a missing definition or interface exposes the mathematical
+   structure, build it first. Verify that it faithfully models the intended object.
+   Follow the existing conventions and keep shared infrastructure kernel-checked.
+4. **Attack (ulam.ai, truth-first).** Run a propose–verify–repair loop. Test candidate
+   lemmas against Lean and counterexamples, repair failures, and retain reproducible
+   traces of attempts and results. Do not infer mathematical truth from plausible prose
+   or a successful build containing placeholders.
+5. **Concentrate.** Rank the frontier best-first by leverage on the full target, not ease
+   of proof. Identify the one lemma most likely to flip the outcome, explain why its
+   discharge matters, and focus the next attack on it. Re-rank when evidence changes.
+6. **Certify.** Lean is the certification arbiter. Build the changed scope with
+   `--wfail`, inspect the target with `#print axioms`, and check the complete dependency
+   chain under the intended assumptions. Reject `sorryAx`, unapproved axioms, or
+   unreported trust assumptions as evidence of a full solution. Record exact declarations,
+   pinned revisions/toolchain, commands, outcomes, and any remaining assumptions as review
+   artifacts. Report unrun or failed checks explicitly. Follow [PROOFS.md](PROOFS.md).
+7. **Reduce.** A full solution or a certified reduction is a first-class deliverable.
+   To reduce target A to B, certify that B implies A (including any necessary translations
+   or side conditions). If B is established, discharge it and certify A. If B is open,
+   ship the certified conditional implication, explicitly label A unsolved, and queue B
+   with its own pinned spec and gap list. Repeat the pipeline for B.
+
+For each target, retain a reproducible record of the source and exact specification, backwards
+skeleton and gap list, definitions and existing results, ranked frontier and selected lemma,
+verification traces, and final disposition. Distinguish a certified full solution, a certified
+reduction with an unresolved premise, a certified supporting lemma, and an uncertified attempt.
+Supporting lemmas are useful intermediate work, not solved conjectures. Do not count a fragment,
+an unchecked claim, or a conditional result as a full solution.
+
 ## State the source faithfully
 
 Read the cited source. Make the Lean statement, its docstring, and the source agree. Check the
