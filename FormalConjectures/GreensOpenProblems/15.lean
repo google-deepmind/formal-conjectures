@@ -35,13 +35,12 @@ open scoped NNReal
 
 namespace Green15
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Does there exist a Lipschitz function $f : \mathbb{N} \to \mathbb{Z}$ whose graph
 $\Gamma = \{(n, f(n)) : n \in \mathbb{N}\} \subseteq \mathbb{Z}^2$ is free of 3-term progressions?
 -/
 @[category research solved, question, AMS 5 11,
-  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/green-15"]
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000070&version=1"]
 theorem green_15 :
     ∃ K : ℝ≥0, ∃ f : ℕ → ℤ, LipschitzWith K f ∧
       IsAPOfLengthFree {((n, f n) : ℤ × ℤ) | (n : ℕ)} 3 := by
