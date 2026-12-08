@@ -35,7 +35,6 @@ namespace Erdos566
 
 open SimpleGraph
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Let $G$ be such that any subgraph on $k$ vertices has at most $2k-3$ edges.
 Is it true that, if $H$ has $m$ edges and no isolated vertices, then $R(G,H) \ll m$?
@@ -47,7 +46,7 @@ Disproved by Howe, Huffman, Kohlmeyer, and Kruer [HHKK26].
 -/
 @[category research solved, question, AMS 5,
   formal_proof using lean4 at
-    "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/erdos-566"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000004&version=1"]
 theorem erdos_566 :
     ¬ ∀ (p : ℕ) (G : SimpleGraph (Fin p)),
       (∀ S : Finset (Fin p), 2 ≤ S.card → (G.induce S).edgeSet.ncard ≤ 2 * S.card - 3) →
