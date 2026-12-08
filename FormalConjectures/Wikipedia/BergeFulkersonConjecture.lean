@@ -99,6 +99,7 @@ theorem berge_fulkerson_conjecture.variants.fan_raspaud :
         ∀ e, ¬ (e ∈ (M 0).edgeSet ∧ e ∈ (M 1).edgeSet ∧ e ∈ (M 2).edgeSet) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Petersen's theorem (1891): every bridgeless cubic graph has a perfect matching.**
 
@@ -107,7 +108,8 @@ above.
 
 *Reference:* [Pe91].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/BergeFulkerson_Petersen/Bridge_Petersen.lean#L45"]
 theorem berge_fulkerson_conjecture.variants.petersen
     {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (hcubic : IsCubic G) (hbridgeless : G.IsBridgeless) :
