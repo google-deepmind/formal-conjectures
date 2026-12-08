@@ -23,8 +23,9 @@ public import FormalConjecturesUtil
 *Reference:*
 [E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
 
-The register (last updated 2 December 2026) lists this conjecture as open. A counterexample was
-submitted on 28 November 2026 and has not been reviewed.
+The register (last updated 2 December 2026) lists this conjecture as open, with a counterexample
+submitted on 28 November 2026 that has not been reviewed. Ronak Patel's formal counterexample is
+registered on Palomar (PALOMAR-2026-11-28-000020).
 -/
 
 @[expose] public section
@@ -33,24 +34,25 @@ namespace WrittenOnTheWallII.GraphConjecture422d
 
 open SimpleGraph
 
-variable {α : Type*} [Fintype α] [DecidableEq α]
-
 /--
-WOWII [Conjecture 422d](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html):
-
-For a simple connected graph $G$ on $n > 3$ vertices,
+WOWII [Conjecture 422d](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+claims that for a simple connected graph $G$ on $n > 3$ vertices,
 $$i(G) \le \alpha(G[V - D]) + \left\lfloor \frac{|E(G[D])| + 1}{3} \right\rfloor,$$
 where $i(G)$ is the independent domination number (the minimum size of an independent dominating
-set), $\alpha(H)$ is the independence number of $H$, and $D$ is the set of vertices $v$ whose closed
-neighbourhood $N[v]$ contains $N[u]$ for some vertex $u \ne v$.
+set), $\alpha(H)$ is the independence number of $H$, and $D$ is the set of vertices $v$ whose
+closed neighbourhood $N[v]$ contains $N[u]$ for some vertex $u \ne v$.
+
+The claim is false: Ronak Patel gave a connected counterexample on 16 vertices.
 -/
-@[category research open, AMS 5]
-theorem conjecture422d (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
-    (hn : 3 < Fintype.card α) :
-    let D := Finset.univ.filter fun v => ∃ u, u ≠ v ∧
-      insert u (G.neighborFinset u) ⊆ insert v (G.neighborFinset v)
-    G.indepDominationNumber ≤
-      (G.induce (↑Dᶜ : Set α)).indepNum + ((internalEdges G D).card + 1) / 3 := by
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000020"]
+theorem conjecture422d :
+    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
+      G.Connected → 3 < Fintype.card α →
+      let D := Finset.univ.filter fun v => ∃ u, u ≠ v ∧
+        insert u (G.neighborFinset u) ⊆ insert v (G.neighborFinset v)
+      G.indepDominationNumber ≤
+        (G.induce (↑Dᶜ : Set α)).indepNum + ((internalEdges G D).card + 1) / 3 := by
   sorry
 
 end WrittenOnTheWallII.GraphConjecture422d
