@@ -78,7 +78,6 @@ theorem not_isSubsetSumFree_one_two_three : ¬ IsSubsetSumFree ({1, 2, 3} : Set 
   simp at hx
   rcases hx with rfl | rfl <;> simp
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Let $A=\{a_1<a_2<\cdots\}\subset \mathbb{N}$ be an infinite sum-free set - that is, there are no
 solutions to
@@ -92,7 +91,7 @@ vaguer and is not formalised.
 -/
 @[category research solved, question, AMS 11,
   formal_proof using lean4 at
-    "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/erdos-876-parts-i"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000003&version=1"]
 theorem erdos_876.parts.i :
     ¬ ∃ A : Set ℕ, A.Infinite ∧ IsSubsetSumFree A ∧ ∀ᶠ n : ℕ in atTop, gap A n < n := by
   sorry
