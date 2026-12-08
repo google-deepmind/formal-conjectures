@@ -23,8 +23,9 @@ public import FormalConjecturesUtil
 *Reference:*
 [E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
 
-The register (last updated 2 December 2026) lists this conjecture as open. A proof was submitted on
-27 November 2026 and has not been reviewed.
+The register (last updated 2 December 2026) lists this conjecture as open, with a proof submitted on
+27 November 2026 that has not been reviewed. Ronak Patel's formal proof is registered on Palomar
+(PALOMAR-2026-11-28-000019).
 -/
 
 @[expose] public section
@@ -42,8 +43,11 @@ For a simple connected graph $G$,
 $$L_s(G) \ge \left\lceil \sqrt{2 |N(M) \setminus M|} \right\rceil,$$
 where $L_s(G)$ is the maximum number of leaves of a spanning tree, $M$ is the set of vertices
 of maximum degree, and $N(M)$ is the set of vertices adjacent to a vertex of $M$.
+
+The bound holds: Ronak Patel gave a formal proof.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000019"]
 theorem conjecture165 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected) :
     let M := Finset.univ.filter fun v => G.degree v = G.maxDegree
     let NM := Finset.univ.filter fun w => ∃ v ∈ M, G.Adj v w
