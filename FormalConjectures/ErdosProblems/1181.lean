@@ -40,13 +40,20 @@ Let $q(n,k)$ denote the least prime which does not divide $\prod_{1\leq i\leq k}
 true that there exists some $c>0$ such that, for all large $n$,
 $$q(n,\log n)<(1-c)(\log n)^2?$$
 
-The upper bound $q(n,\log n)\leq (1+o(1))(\log n)^2$ follows from observing that the primorial of
-$q(n,k)$ is at most $\prod_{1\leq i\leq k}(n+i)$.
+The upper bound $q(n,\log n)\leq (1+o(1))(\log n)^2$ follows from observing that every prime
+strictly below $q(n,k)$ divides $\prod_{1\leq i\leq k}(n+i)$, so the product of the primes
+strictly below $q(n,k)$ is at most $\prod_{1\leq i\leq k}(n+i)$. (The primorial through
+$q(n,k)$ itself can exceed the product: for $n=3$ and $k=1$ the product is $4$, $q(3,1)=3$, and
+the primorial through $3$ is $6$.)
 
 Probabilistic heuristics described by Tao in the comments of [457] suggest that
 $$q(n,\log n)\ll \frac{\log\log n}{\log\log\log n}{\log n}$$
-for all $n$. [457] concerns lower bounds for $q(n,\log n)$ (and in particular the constructions
-described there proved that the above upper bound would be best possible).
+for all $n$. [457] concerns lower bounds for $q(n,\log n)$: the construction described there
+(an elaboration sketched by Tao) gives
+$$q(n,\log n) > \frac{1-o(1)}{2}\frac{\log\log n}{\log\log\log n}\log n$$
+for infinitely many $n$, so it matches the heuristic $\log n\,\log\log n/\log\log\log n$
+scale up to constants along infinitely many $n$. In this sense the heuristic upper bound, not
+the $(1+o(1))(\log n)^2$ bound, would be best possible.
 
 This is the same statement as `Erdos457.erdos_457.variants.one_sub`, with $q$ as defined there.
 -/
