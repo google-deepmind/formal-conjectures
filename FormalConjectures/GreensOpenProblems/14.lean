@@ -186,7 +186,8 @@ theorem W_3_7 : W 3 7 = 46 := by sorry
 theorem W_3_8 : W 3 8 = 58 := by sorry
 
 /-- $W(3, 9) = 77$ from [AKS14]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000037&version=1"]
 theorem W_3_9 : W 3 9 = 77 := by sorry
 
 /-- $W(3, 10) = 97$ from [AKS14]. -/
