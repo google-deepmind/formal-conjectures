@@ -114,7 +114,6 @@ theorem erdos_1066.variants.pach_toth :
     ∀ ε > (0 : ℝ), ∃ᶠ n : ℕ in atTop, (g n : ℝ) ≤ (5 / 16 + ε) * n := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Pollack [Po85] also reports a letter from Erdős which poses the more general problem of, given
 $n$ points in $\mathbb{R}^d$ with minimum distance $1$, let $g_d(n)$ be maximal such that there
@@ -125,7 +124,7 @@ We read this with a constant independent of $d$ and $n$.
 -/
 @[category research solved, question, AMS 52,
   formal_proof using lean4 at
-    "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/erdos-1066-higher-dim"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000001&version=1"]
 theorem erdos_1066.variants.higher_dim :
     ¬ ∃ c > (0 : ℝ), ∀ d n : ℕ, 1 ≤ d → c * n / d ≤ (gDim d n : ℝ) := by
   sorry
