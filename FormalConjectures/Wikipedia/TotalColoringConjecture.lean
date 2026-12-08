@@ -68,13 +68,15 @@ theorem total_coloring_conjecture.variants.maxDegree_le_five
     G.totalChromaticNumber ≤ G.maxDegree + 2 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Complete graphs.**
 
 The total chromatic number of $K_n$ is $n$ for odd $n$ and $n + 1$ for even $n$ (see [Yap96]),
 so in particular the conjecture holds for complete graphs.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/TotalColoring_CompleteGraph/Bridge_TotalColoring_CompleteGraph.lean"]
 theorem total_coloring_conjecture.variants.complete_graph (n : ℕ) :
     (completeGraph (Fin n)).totalChromaticNumber ≤ (completeGraph (Fin n)).maxDegree + 2 := by
   sorry
