@@ -66,26 +66,29 @@ abbrev B₂ : Type := Germ logDensityFilter Prop
 theorem mem_densityFilter {s : Set ℕ} (h : sᶜ.HasDensity 0) : s ∈ densityFilter :=
   mem_generate_of_mem h
 
-/--
-Let $B_1$ be the Boolean algebra of sets of integers modulo sets of density $0$ (that is, in which
-two sets are equivalent if and only if they differ by a set of density $0$) and let $B_2$ be the
-Boolean algebra of sets modulo sets of logarithmic density $0$. Prove that $B_1$ and $B_2$ are not
-isomorphic.
+/-
+**Erdős Problem 1123** (prose record). Let $B_1$ be the Boolean algebra of sets of integers modulo
+sets of density $0$ (that is, in which two sets are equivalent if and only if they differ by a set
+of density $0$) and let $B_2$ be the Boolean algebra of sets modulo sets of logarithmic density
+$0$. Prove that $B_1$ and $B_2$ are not isomorphic.
 
-A question of Erdős and Ulam. In fact this problem is independent of ZFC: Just and Krawczyk
-[JuKr84] proved, assuming the continuum hypothesis, that these two algebras are isomorphic (see
-`erdos_1123.variants.continuum_hypothesis`), and Farah [Fa00] (see Corollary 3.4.4) proved that,
-assuming the Open Coloring Axiom and Martin's Axiom, $B_1$ and $B_2$ are not isomorphic (and
-Abraham, Rubin, and Shelah [ARS85] had already proved that there exists some model of ZFC in which
-the Open Coloring Axiom and Martin's Axiom both hold). So the statement below can be neither
-proved nor disproved from the usual axioms.
+A question of Erdős and Ulam. This problem is **independent of ZFC**, so it is not stated here as
+an unconditional theorem: the statement `IsEmpty (B₁ ≃o B₂)` would contradict
+`erdos_1123.variants.continuum_hypothesis` in any model of the continuum hypothesis.
+
+* Just and Krawczyk [JuKr84] proved, assuming the continuum hypothesis, that these two algebras
+  are isomorphic (see `erdos_1123.variants.continuum_hypothesis`).
+* Farah [Fa00] (see Corollary 3.4.4) proved that, assuming the Open Coloring Axiom and Martin's
+  Axiom, $B_1$ and $B_2$ are not isomorphic. Abraham, Rubin, and Shelah [ARS85] had already proved
+  that there is a model of ZFC in which the Open Coloring Axiom and Martin's Axiom both hold.
+
+So the non-isomorphism of $B_1$ and $B_2$ can be neither proved nor disproved from the usual
+axioms. The Open Coloring Axiom and Martin's Axiom are not available in Mathlib, so Farah's
+conditional result is recorded here in prose only.
 
 The integers are taken to be the natural numbers. Isomorphism of Boolean algebras is isomorphism
 of their orders.
 -/
-@[category research solved, AMS 3 6 11]
-theorem erdos_1123 : IsEmpty (B₁ ≃o B₂) := by
-  sorry
 
 /--
 Just and Krawczyk [JuKr84] proved, assuming the continuum hypothesis, that $B_1$ and $B_2$ are
