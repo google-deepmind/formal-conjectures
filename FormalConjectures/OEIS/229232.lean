@@ -92,7 +92,6 @@ theorem conjecture_3 (n : ℕ) (hn : n > 0) (hne : n ≠ 4) :
       (2 * ((π i).val + 1) * ((π ⟨(i.val + 1) % n, Nat.mod_lt _ hn⟩).val + 1) + 1).Prime := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Conjecture: Let $F$ be a finite field with $q > 7$ elements. Then, there is a circular
 permutation $a_1, \dots, a_{q-1}$ of the $q-1$ nonzero elements of $F$ such that all the $q-1$
@@ -102,7 +101,7 @@ $F \setminus \{0\}$).
 - _Zhi-Wei Sun_
 -/
 @[category research solved, AMS 11 12,
-  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/oeis-229232"]
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000074&version=1"]
 theorem conjecture_4 (F : Type*) [Field F] [Fintype F] (hF : Fintype.card F > 7) :
     let m := Fintype.card F - 1
     ∃ a : Fin m ≃ Fˣ,
@@ -110,7 +109,6 @@ theorem conjecture_4 (F : Type*) [Field F] [Fintype F] (hF : Fintype.card F > 7)
         ((a i : F) * (a ⟨(i.val + 1) % m, Nat.mod_lt _ (by omega)⟩ : F) - 1) m := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Conjecture: Let $F$ be a finite field with $q > 7$ elements. There is a circular permutation
 $b_1, \dots, b_{q-1}$ of the $q-1$ nonzero elements of $F$ such that all the $q-1$ elements
@@ -119,7 +117,7 @@ of the field $F$ (i.e., generators of the multiplicative group $F \setminus \{0\
 - _Zhi-Wei Sun_
 -/
 @[category research solved, AMS 11 12,
-  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/oeis-229232"]
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000074&version=1"]
 theorem conjecture_5 (F : Type*) [Field F] [Fintype F] (hF : Fintype.card F > 7) :
     let m := Fintype.card F - 1
     ∃ b : Fin m ≃ Fˣ,
