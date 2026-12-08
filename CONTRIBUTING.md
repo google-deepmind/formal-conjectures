@@ -273,6 +273,16 @@ Within a Lean file, you can use the `#AMS` command to list all the possible
 values. To determine the subject associated to a tag in VS Code, you can hover
 over the number.
 
+## Statements using Tau Ceti
+
+Put statements that depend on Tau Ceti in `FormalConjecturesWithTauCeti/`, following
+its [README](FormalConjecturesWithTauCeti/README.md). This is a separate Lake library
+with the same statement attributes and linters as `FormalConjectures`.
+
+Files in `FormalConjectures/` must not import `TauCeti`, `TauCeti.*`, or
+`FormalConjecturesWithTauCeti`, including through another module. The import linter
+checks this boundary.
+
 ## The `answer( )` elaborator
 
 Some open questions are formulated in a way that requires a user-provided

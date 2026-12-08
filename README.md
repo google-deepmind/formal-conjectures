@@ -58,7 +58,7 @@ lake build
 ### Directory structure
 
 The directory structure is organised by the type of sources of the conjectures.
-There are two special directories:
+There are three special directories:
 
 -   `FormalConjecturesUtil` contains utilities like the
     [`category` attribute](./FormalConjecturesUtil/Attributes/Basic.lean), the
@@ -67,6 +67,10 @@ There are two special directories:
 -   `FormalConjecturesForMathlib` contains code potentially suitable to be upstreamed to
     [mathlib](https://github.com/leanprover-community/mathlib4). Here we follow
     mathlib's directory structure.
+
+-   `FormalConjecturesWithTauCeti` contains statements that may use
+    [Tau Ceti](https://github.com/TauCetiProject/TauCeti). It is a separate Lake library;
+    see its [README](./FormalConjecturesWithTauCeti/README.md).
 
 For details on the `@[category]`, `@[formal_proof]`, `@[AMS]` attributes and
 the `answer( )` elaborator that statements in this repository use, see

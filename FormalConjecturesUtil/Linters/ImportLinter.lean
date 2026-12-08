@@ -28,6 +28,8 @@ This file implements a linter that enforces import conventions in `FormalConject
    `import FormalConjecturesUtil` instead.
 2. **Require `FormalConjecturesUtil`**: Problem files in `FormalConjectures` must
    import `FormalConjecturesUtil`.
+3. **Exclude Tau Ceti**: Imports must not bring in `TauCeti` or
+   `FormalConjecturesWithTauCeti`, directly or transitively.
 -/
 
 public meta section
@@ -41,9 +43,29 @@ register_option linter.style.imports : Bool := {
 
 namespace ImportLinter
 
+/-- Warns when imports cross the boundary into the Tau Ceti library.
+`importedModules` contains the actual transitive imports when checking a file.
+-/
+def checkTauCetiImports (importIds : Array Syntax) (importedModules : Array Name := #[])
+    (firstCmdStx : Syntax := .missing) : CommandElabM Unit := do
+  let forbidden := importIds.filter fun imp =>
+    imp.getId.getRoot == `TauCeti || imp.getId.getRoot == `FormalConjecturesWithTauCeti
+  for imp in forbidden do
+    logLintIf linter.style.imports imp
+      m!"Imports from '{imp.getId}' are disallowed in 'FormalConjectures'. \
+         Put statements using Tau Ceti in 'FormalConjecturesWithTauCeti' instead."
+  if forbidden.isEmpty && importedModules.any (fun mod =>
+      mod.getRoot == `TauCeti || mod.getRoot == `FormalConjecturesWithTauCeti) then
+    logLintIf linter.style.imports (importIds[0]? |>.getD firstCmdStx)
+      "Imports in 'FormalConjectures' must not depend transitively on Tau Ceti. \
+       Put statements using Tau Ceti in 'FormalConjecturesWithTauCeti' instead."
+
 /-- Checks an array of import identifiers against Formal Conjectures import rules. -/
 def checkImports (importIds : Array Syntax) (isFormalConjecturesModule : Bool := true)
-    (firstCmdStx : Syntax := .missing) : CommandElabM Unit := do
+    (firstCmdStx : Syntax := .missing) (importedModules : Array Name := #[]) :
+    CommandElabM Unit := do
+  if isFormalConjecturesModule then
+    checkTauCetiImports importIds importedModules firstCmdStx
   for imp in importIds do
     let modName := imp.getId
     if modName == `Mathlib || modName.getRoot == `Mathlib then
@@ -68,13 +90,13 @@ private initialize checkedFiles : IO.Ref (Std.HashSet String) ← IO.mkRef {}
 /-- The import linter ensures that:
 - Files in `FormalConjectures` do not import `Mathlib`, `Mathlib.*`, `FormalConjecturesForMathlib`, or `FormalConjecturesForMathlib.*` directly.
 - Files in `FormalConjectures` import `FormalConjecturesUtil`.
+- Files in `FormalConjectures` do not import Tau Ceti, directly or transitively.
 -/
 def importLinter : Linter where run := withSetOptionIn fun stx ↦ do
   if stx.getKind == ``Lean.Parser.Command.moduleDoc then return
   unless getLinterValue linter.style.imports (← getLinterOptions) do return
   if (← get).messages.hasErrors then return
   let fileName ← getFileName
-  if fileName.endsWith "FormalConjectures/All.lean" || fileName.endsWith "All.lean" then return
   let mainModule ← getMainModule
   unless mainModule.getRoot == `FormalConjectures do return
   let checked ← checkedFiles.get
@@ -84,7 +106,11 @@ def importLinter : Linter where run := withSetOptionIn fun stx ↦ do
   let fm ← getFileMap
   let (headerStx, _) ← Parser.parseHeader { inputString := fm.source, fileName := fileName, fileMap := fm }
   let importIds := Mathlib.Linter.getImportIds headerStx
-  checkImports importIds (isFormalConjecturesModule := true) stx
+  let importedModules := (← getEnv).header.moduleNames
+  if fileName.endsWith "All.lean" then
+    checkTauCetiImports importIds importedModules stx
+  else
+    checkImports importIds (isFormalConjecturesModule := true) stx importedModules
 
 initialize addLinter importLinter
 
