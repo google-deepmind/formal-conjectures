@@ -147,7 +147,6 @@ theorem erdos_820.variants.log_log_exponent :
         (H n : ℝ) < Real.exp ((n : ℝ) ^ ((c + ε) / Real.log (Real.log (n : ℝ)))) := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Let $K(n)$ be the smallest $k$ such that $(k^n-1, 2^n-1) = 1$. Does a similar upper bound hold
 for $K(n)$? That is, is there a constant $c > 0$ such that, for all $\epsilon > 0$,
@@ -163,7 +162,7 @@ The answer is yes, with $c = \log 2$.
 -/
 @[category research solved, question, AMS 11,
   formal_proof using lean4 at
-    "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/erdos-820-two-pow-upper"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000072&version=1"]
 theorem erdos_820.variants.two_pow_upper :
     ∃ c > (0 : ℝ), ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       (K n : ℝ) < Real.exp ((n : ℝ) ^ ((c + ε) / Real.log (Real.log (n : ℝ)))) := by
