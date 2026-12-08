@@ -55,7 +55,6 @@ noncomputable def cycleExtremalNumber (L : Set ℕ) (n : ℕ) : ℕ :=
   (Finset.univ.filter fun G : SimpleGraph (Fin n) => ∀ k ∈ L, (cycleGraph k).Free G).sup
     fun G => G.edgeFinset.card
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Is it true that
 $$\mathrm{ex}(n;\{C_3,C_4\})\sim (n/2)^{3/2}?$$
@@ -70,7 +69,7 @@ Disproved by Howe, Huffman, Kohlmeyer, and Kruer [HHKK26].
 -/
 @[category research solved, question, AMS 5,
   formal_proof using lean4 at
-    "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/erdos-573"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000010&version=1"]
 theorem erdos_573 :
     ¬ ((fun n : ℕ ↦ (cycleExtremalNumber {3, 4} n : ℝ)) ~[atTop]
       fun n : ℕ ↦ ((n : ℝ) / 2) ^ (3 / 2 : ℝ)) := by
