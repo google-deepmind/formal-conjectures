@@ -22,6 +22,9 @@ public import FormalConjecturesUtil
 
 *Reference:*
 [E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+
+The register (last updated 2 December 2026) lists this conjecture as open. Tomás Correia's formal
+proof is registered on Palomar (PALOMAR-2026-11-28-000048).
 -/
 
 @[expose] public section
@@ -42,8 +45,11 @@ where $\gamma_2(G)$ is the 2-domination number (the minimum size of a set $D$ su
 vertex outside $D$ has at least two neighbours in $D$),
 $\mu(H)$ is the matching number of $H$, $A_d$ is the set of
 vertices of minimum degree and $A_2$ is the set of vertices of degree two.
+
+The bound holds: Tomás Correia gave a formal proof.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000048"]
 theorem conjecture392b (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
     (hn : 2 < Fintype.card α) :
     let Ad := Finset.univ.filter fun v => G.degree v = G.minDegree
