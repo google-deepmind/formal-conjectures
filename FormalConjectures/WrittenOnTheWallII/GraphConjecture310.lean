@@ -33,14 +33,13 @@ open SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
-set_option linter.style.formal_proof_palomar false in
 /--
 For a finite connected graph on more than two vertices, the total domination
 number is at most the ceiling of one plus one third of the smallest total distance
 from a vertex to all vertices.
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://github.com/raidwaleed/formal-conjectures/blob/cbe549d1facbe8ec783e8ca4d70eee4e9d188c93/FormalConjectures/WrittenOnTheWallII/GraphConjecture310.lean#L148"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000060&version=1"]
 theorem conjecture310 (G : SimpleGraph V) (hG : G.Connected) (hn : 2 < Fintype.card V) :
     G.totalDominationNumber ≤ ⌈1 + (G.minTotalDistance : ℝ) / 3⌉₊ := by
   sorry
