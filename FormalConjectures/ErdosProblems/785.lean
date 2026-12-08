@@ -179,13 +179,12 @@ theorem erdos_785.variants.chen_fang_limsup (A B : Set ℕ) (hA : A.Infinite) (h
     Tendsto (fun x : ℕ => (counting A x * counting B x : ℝ) - (x : ℝ)) atTop atTop := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Chen conjectured that this should be true with $3/2$. The answer is yes, proved by
 Zihan Zhang [Zh26].
 -/
 @[category research solved, question, AMS 11, formal_proof using lean4 at
-  "https://github.com/miraleung/formal-conjectures-proofs/blob/b5f689741f556d956a9b4a018fdee4c1b2f5a935/erdos-785-chen/Solution.lean"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000073&version=1"]
 theorem erdos_785.variants.chen_conjecture :
     ∀ A B : Set ℕ, A.Infinite → B.Infinite → 0 ∉ A → 0 ∉ B → IsAdditiveComplement A B →
       limsup (fun x : ℕ => ((counting A x * counting B x : ℝ) / (x : ℝ) : EReal)) atTop
