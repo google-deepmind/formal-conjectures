@@ -173,7 +173,9 @@ There is equality $\tau_\perp(n)=\omega(n)$ for infinitely many $n$: Erdős and 
 note equality when $n=p_1\cdots p_k$ and $p_i>p_1\cdots p_{i-1}$ for $2\leq i\leq k$. Such $n$
 exist for every $k$, which we state.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000050"]
 theorem erdos_1100.variants.eq_omega (k : ℕ) :
     ∃ n : ℕ, Squarefree n ∧ ω n = k ∧ tauPerp n = k := by
   sorry

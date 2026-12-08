@@ -123,14 +123,18 @@ theorem minimal_primes_finite_in_every_base (b : ℕ) :
 
 /-- Base-$10$ classification (Shallit 2000): exactly $26$ primes satisfy
 `IsMinimalPrimeInBase 10 p`. -/
-@[category research solved, AMS 11 68]
+@[category research solved, AMS 11 68,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000053"]
 theorem base_ten_minimal_primes_card :
     {p : ℕ | IsMinimalPrimeInBase 10 p}.ncard = 26 := by
   sorry
 
 /-- Explicit base-$10$ minimal prime set (Shallit 2000, `OEIS A071062`): the primes satisfying
 `IsMinimalPrimeInBase 10 p` are precisely the $26$ integers listed below. -/
-@[category research solved, AMS 11 68]
+@[category research solved, AMS 11 68,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000053"]
 theorem base_ten_minimal_primes_eq :
     {p : ℕ | IsMinimalPrimeInBase 10 p} =
       {2, 3, 5, 7, 11, 19, 41, 61, 89, 409, 449, 499, 881, 991, 6469, 6949, 9001, 9049, 9649,
