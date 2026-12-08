@@ -22,6 +22,9 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/736](https://www.erdosproblems.com/736)
+- [HHKK26] Howe, Will and Huffman, Grant and Kohlmeyer, Jensen and Kruer, Liam, *A ZFC
+  counterexample to Taylor's conjecture on finite subgraphs*. Preprint (2026),
+  [hexagonmath.org/pdf/2611.00746v1](https://hexagonmath.org/pdf/2611.00746v1).
 - [KoSh05] Komjáth, Péter and Shelah, Saharon, *Finite subgraphs of uncountably chromatic
   graphs*. J. Graph Theory (2005), 28--38.
 -/
@@ -40,28 +43,32 @@ graph $G_m$ of chromatic number $m$ such that every finite subgraph of $G_m$ is 
 
 A conjecture of Walter Taylor.
 
-Komjáth [KoSh05] proved that it is consistent that the answer is no, in that there exists a graph
-$G$ with chromatic number $\aleph_1$ such that if $H$ is any graph all of whose finite subgraphs
-are subgraphs of $G$ then $H$ has chromatic number $\leq \aleph_2$. So the statement below is not
-provable in ZFC (if ZFC is consistent).
+The answer is no. Komjáth and Shelah [KoSh05] proved that it is consistent that the answer is no,
+in that there exists a graph $G$ with chromatic number $\aleph_1$ such that if $H$ is any graph all
+of whose finite subgraphs are subgraphs of $G$ then $H$ has chromatic number $\leq \aleph_2$.
+Howe, Huffman, Kohlmeyer and Kruer [HHKK26, Theorem 1.1] settled the question in ZFC: they
+construct a graph $G$ with chromatic number $\aleph_1$ such that every graph $H$ all of whose
+finite subgraphs are subgraphs of $G$ has chromatic number at most $2^{\aleph_0}$. Taking
+$m = (2^{\aleph_0})^+$ then refutes the statement.
 
 "Subgraph" means a not necessarily induced subgraph, that is, containment `⊑`. Every finite
 subgraph of $G_m$ is a subgraph of the subgraph of $G_m$ induced on its vertex set, so it suffices
 to consider induced subgraphs on finite vertex sets.
 -/
-@[category research open, question, AMS 3 5]
+@[category research solved, question, AMS 3 5]
 theorem erdos_736 :
-    ∀ (V : Type u) (G : SimpleGraph V), G.chromaticCardinal = ℵ_ 1 →
+    ¬ ∀ (V : Type u) (G : SimpleGraph V), G.chromaticCardinal = ℵ_ 1 →
       ∀ m : Cardinal.{u}, ∃ (W : Type u) (H : SimpleGraph W),
         H.chromaticCardinal = m ∧ ∀ s : Set W, s.Finite → H.induce s ⊑ G := by
   sorry
 
 /--
-The more general problem replaces $\aleph_1$ with any uncountable cardinal $\kappa$.
+The more general problem replaces $\aleph_1$ with any uncountable cardinal $\kappa$. The answer is
+again no, since the host graph of [HHKK26] has chromatic number $\aleph_1 > \aleph_0$.
 -/
-@[category research open, question, AMS 3 5]
+@[category research solved, question, AMS 3 5]
 theorem erdos_736.variants.uncountable :
-    ∀ (V : Type u) (G : SimpleGraph V), ℵ₀ < G.chromaticCardinal →
+    ¬ ∀ (V : Type u) (G : SimpleGraph V), ℵ₀ < G.chromaticCardinal →
       ∀ m : Cardinal.{u}, ∃ (W : Type u) (H : SimpleGraph W),
         H.chromaticCardinal = m ∧ ∀ s : Set W, s.Finite → H.induce s ⊑ G := by
   sorry
