@@ -15,8 +15,17 @@ limitations under the License.
 -/
 module
 
+public import Mathlib.Algebra.GroupWithZero.Nat
 public import Mathlib.Data.Finset.Prod
 public import Mathlib.Data.Finset.Image
+
+/-!
+# Unique products of two finite sets of naturals
+
+For finite sets `A B : Finset ℕ`, `mulRepresentationCount A B m` counts the pairs
+`(a, b) ∈ A × B` with `a * b = m`, and `uniqueMulProducts A B` is the set of products with exactly
+one such representation. These are used in Erdős Problem 896.
+-/
 
 @[expose] public section
 
@@ -239,23 +248,13 @@ lemma uniqueMulProducts_singleton_left (a : ℕ) (B : Finset ℕ) (ha : a ≠ 0)
     · exact mem_image.mpr ⟨(a, b), mem_product.mpr ⟨mem_singleton_self a, hb⟩, rfl⟩
     · rw [mulRepresentationCount_singleton_left a B (a * b) ha, if_pos ⟨b, hb, rfl⟩]
 
-/-- Left multiplication by nonzero `a` is injective. -/
-lemma mul_left_injective_nat {a : ℕ} (ha : a ≠ 0) :
-    Function.Injective fun b : ℕ => a * b :=
-  fun _ _ h => Nat.mul_left_cancel (Nat.pos_of_ne_zero ha) h
-
-/-- Right multiplication by nonzero `b` is injective. -/
-lemma mul_right_injective_nat {b : ℕ} (hb : b ≠ 0) :
-    Function.Injective fun a : ℕ => a * b :=
-  fun _ _ h => Nat.mul_right_cancel (Nat.pos_of_ne_zero hb) h
-
-/-- Hence `# uniqueMulProducts {a} B = #B` when `a ≠ 0`. -/
+/-- The number of unique products of `{a}` and `B` is `#B` when `a ≠ 0`. -/
 lemma card_uniqueMulProducts_singleton_left (a : ℕ) (B : Finset ℕ) (ha : a ≠ 0) :
     (uniqueMulProducts {a} B).card = B.card := by
   rw [uniqueMulProducts_singleton_left a B ha]
-  exact card_image_of_injective _ (mul_left_injective_nat ha)
+  exact card_image_of_injective _ (mul_right_injective₀ ha)
 
-/-- Symmetric: nonzero right singleton. -/
+/-- For nonzero `b`, the unique products of `A` and `{b}` are the multiples `a * b`. -/
 lemma uniqueMulProducts_singleton_right (A : Finset ℕ) (b : ℕ) (hb : b ≠ 0) :
     uniqueMulProducts A {b} = A.image (fun a => a * b) := by
   rw [uniqueMulProducts_comm, uniqueMulProducts_singleton_left b A hb]
@@ -264,7 +263,7 @@ lemma uniqueMulProducts_singleton_right (A : Finset ℕ) (b : ℕ) (hb : b ≠ 0
 lemma card_uniqueMulProducts_singleton_right (A : Finset ℕ) (b : ℕ) (hb : b ≠ 0) :
     (uniqueMulProducts A {b}).card = A.card := by
   rw [uniqueMulProducts_singleton_right A b hb]
-  exact card_image_of_injective _ (mul_right_injective_nat hb)
+  exact card_image_of_injective _ (mul_left_injective₀ hb)
 
 
 
@@ -380,15 +379,15 @@ lemma uniqueMulProducts_singleton_right_nonempty_iff (A : Finset ℕ) (b : ℕ) 
   rw [uniqueMulProducts_singleton_right A b hb, image_nonempty]
 
 /-- Two nonzero singletons: the unique product is exactly `{a * b}`. -/
-lemma uniqueMulProducts_singleton_singleton (a b : ℕ) (ha : a ≠ 0) (_hb : b ≠ 0) :
+lemma uniqueMulProducts_singleton_singleton (a b : ℕ) (ha : a ≠ 0) :
     uniqueMulProducts {a} {b} = {a * b} := by
   rw [uniqueMulProducts_singleton_left a {b} ha]
   simp
 
 @[simp]
-lemma card_uniqueMulProducts_singleton_singleton (a b : ℕ) (ha : a ≠ 0) (hb : b ≠ 0) :
+lemma card_uniqueMulProducts_singleton_singleton (a b : ℕ) (ha : a ≠ 0) :
     (uniqueMulProducts {a} {b}).card = 1 := by
-  simp [uniqueMulProducts_singleton_singleton a b ha hb]
+  simp [uniqueMulProducts_singleton_singleton a b ha]
 
 /-- Nonzero left singleton: the set of unique products has positive card iff `B` is nonempty. -/
 lemma card_pos_uniqueMulProducts_singleton_left_iff (a : ℕ) (B : Finset ℕ) (ha : a ≠ 0) :
@@ -420,7 +419,7 @@ lemma uniqueMulProducts_subset_image_of_subset {A B S T : Finset ℕ}
     uniqueMulProducts A B ⊆ (S.product T).image (fun p => p.1 * p.2) :=
   (uniqueMulProducts_subset_image A B).trans (image_mul_product_subset_of_subset hA hB)
 
-/-- Ford-style comparison: unique products of subsets cannot exceed all products of the ambient sets. -/
+/-- The unique products of subsets are at most as many as all products of the ambient sets. -/
 lemma card_uniqueMulProducts_le_card_image_of_subset {A B S T : Finset ℕ}
     (hA : A ⊆ S) (hB : B ⊆ T) :
     (uniqueMulProducts A B).card ≤ ((S.product T).image fun p => p.1 * p.2).card :=
