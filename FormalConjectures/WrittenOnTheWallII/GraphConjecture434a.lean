@@ -23,8 +23,10 @@ public import FormalConjecturesUtil
 *Reference:*
 [E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
 
-The register (last updated 2 December 2026) lists this conjecture as open. A proof was submitted on
-4 December 2026 and has not been reviewed.
+The register (checked 9 December 2026) lists this conjecture as open, with a proof submitted on 4
+December 2026 that has not been reviewed. Kaan Basmacı proved it in a preprint with a standalone
+Lean 4 proof:
+[doi:10.5281/zenodo.24861679](https://doi.org/10.5281/zenodo.24861679).
 -/
 
 @[expose] public section
@@ -44,7 +46,7 @@ where $i(G)$ is the independent domination number (the minimum size of an indepe
 set), $M$ is the set of vertices of maximum degree, $G^c$ is the complement of $G$, and
 $\mathrm{SW}(H)$ is the Szekeres–Wilf number (the largest minimum degree of a subgraph of $H$).
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5]
 theorem conjecture434a (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
     (hn : 3 < Fintype.card α) :
     let M := Finset.univ.filter fun v => G.degree v = G.maxDegree

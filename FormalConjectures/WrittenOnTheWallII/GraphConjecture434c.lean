@@ -22,6 +22,11 @@ public import FormalConjecturesUtil
 
 *Reference:*
 [E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+
+The register (checked 9 December 2026) lists this conjecture as open. Kaan Basmacı proved the
+statement below in a preprint with a standalone Lean 4 proof, and showed that the second claim of
+the register entry fails:
+[doi:10.5281/zenodo.24871173](https://doi.org/10.5281/zenodo.24871173).
 -/
 
 @[expose] public section
@@ -47,7 +52,7 @@ The register entry adds a second claim: if $\delta(G) = 1$, then
 $i(G) \le \delta(G[V - M]) + \mathrm{SW}(G^c)$. As written, it fails for the path $P_4$, so it is
 not stated here.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5]
 theorem conjecture434c (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
     (hn : 3 < Fintype.card α) :
     let M := Finset.univ.filter fun v => G.degree v = G.maxDegree
