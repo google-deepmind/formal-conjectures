@@ -23,8 +23,9 @@ public import FormalConjecturesUtil
 *Reference:*
 [E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
 
-The register (last updated 2 December 2026) lists this conjecture as open. A proof was submitted on
-26 November 2026 and has not been reviewed.
+The register (checked 9 December 2026) lists this conjecture as open, with a proof submitted on 26
+November 2026 that has not been reviewed. Barlas Ardıç posted a proof in a preprint:
+[doi:10.5281/zenodo.24696228](https://doi.org/10.5281/zenodo.24696228).
 -/
 
 @[expose] public section
