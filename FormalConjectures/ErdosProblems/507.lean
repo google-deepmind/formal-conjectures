@@ -99,14 +99,18 @@ theorem erdos_507.upper:
 /--
 It is trivial that $\alpha(n) \ll 1/n$.
 -/
-@[category research solved, AMS 51]
+@[category research solved, AMS 51,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000088"]
 theorem erdos_507.variants.upper_trivial : α ≪ (fun n ↦ 1 / (n : ℝ)) := by
   sorry
 
 /--
 Erdős observed that $\alpha(n) \gg 1/n^2$.
 -/
-@[category research solved, AMS 51]
+@[category research solved, AMS 51,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000088"]
 theorem erdos_507.variants.lower_erdos : α ≫ (fun n ↦ 1 / (n : ℝ) ^ 2) := by
   sorry
 
