@@ -48,7 +48,6 @@ theorem FugledeConjecture.variants.dim_1 :
     FugledeConjectureFor 1 := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 **Fuglede's conjecture** in two dimensions: A bounded subset of ℝ^2 with positive Lebesgue measure is spectral iff it tiles ℝ^2 by translation.
 
@@ -58,7 +57,7 @@ unions of unit squares in $\mathbb{R}^2$. It is not yet published.
 -/
 @[category research solved, question, AMS 42 46 47,
   formal_proof using lean4 at
-    "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/fuglede-dim-2"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000071&version=1"]
 theorem FugledeConjecture.variants.dim_2 :
     ¬ FugledeConjectureFor 2 := by
   sorry
