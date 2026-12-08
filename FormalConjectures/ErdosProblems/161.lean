@@ -28,11 +28,14 @@ public import FormalConjecturesUtil
   (1964), 183--190.
 - [Er90b] Erdős, Paul, Problems and results on graphs and hypergraphs: similarities and differences
   . Mathematics of Ramsey theory (1990), 12-28.
+- [Mu26] Mubayi, Dhruv, *Large blow-ups of uniform hypergraphs* (2026),
+  [arXiv:2611.33108v1](https://arxiv.org/abs/2611.33108v1).
 - [Ni08] Nikiforov, Vladimir, Graphs with many $r$-cliques have large complete $r$-partite
   subgraphs. Bull. Lond. Math. Soc. 40 (2008), 23--25.
   [arXiv:math/0703554](https://arxiv.org/abs/math/0703554)
 - [Ren26] Ren, Ronan Youyi, Erdős Problem #161 in Lean 4: Unconditional Threshold Windows and the
   Hypergraph Nikiforov Reduction (2026),
+  [PALOMAR-2026-12-08-000005](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000005&version=1),
   [imperialsailren-netizen/erdos-161-lean](https://github.com/imperialsailren-netizen/erdos-161-lean),
   doi:10.5281/zenodo.24771800.
 -/
@@ -53,7 +56,9 @@ $t$-subsets of $X$ of each colour. For fixed $n,t$ as we change $\alpha$ from $0
 $F^{(t)}(n,\alpha)$ increase continuously or are there jumps? Only one jump?
 
 Here growth is compared up to constant factors as $n\to\infty$. At $\alpha=0$,
-each color must occur, following the source's Ramsey convention.
+each color must occur, following the source's Ramsey convention. For $t \ge 4$, $\alpha = 0$ is
+the only jump by [Mu26, Corollary 3], while the jump at $\alpha = 0$ for triples ($t = 3$) remains
+open.
 -/
 @[category research open, question value, AMS 5]
 theorem erdos_161.parts.i :
@@ -66,8 +71,19 @@ theorem erdos_161.parts.i :
 
 /--
 For fixed $t\geq 3$, do all positive densities below $1/2$ give the same asymptotic order?
+
+The answer is yes by [Mu26, Corollary 3] (and equivalently by combining [Mu26, Theorem 1] with
+`erdos_161.variants.of_hypergraph_nikiforov`). Writing $F_{\mathrm{strict}}^{(t)}(n, \alpha)$ for
+Mubayi's strict-inequality threshold (requiring strictly more than $\alpha \binom{\lvert X\rvert}{t}$
+edges of each colour), at each fixed $0 < \alpha < 1/2$ the Lean threshold satisfies
+$F_{\mathrm{strict}}^{(t)}(n, \alpha/2) \le F^{(t)}(n, \alpha) \le F_{\mathrm{strict}}^{(t)}(n, \alpha)$:
+the upper comparison holds since strict exceeds non-strict and forces positivity, while the
+`0 < count` clause in `Hypergraph.balancedColoringThreshold` ensures the lower comparison also
+holds on subsets $X$ with no edges ($\binom{\lvert X\rvert}{t} = 0$). By [Mu26, Corollary 3],
+both bounds have asymptotic order $\Theta_{t,\alpha}((\log n)^{1/(t-1)})$. The jump at $\alpha = 0$
+for triples ($t = 3$) remains open.
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5]
 theorem erdos_161.parts.ii :
     ∀ t : ℕ, 3 ≤ t → ∀ α β : ℝ,
     0 < α → α < 1 / 2 → 0 < β → β < 1 / 2 →
@@ -79,14 +95,13 @@ theorem erdos_161.parts.ii :
 ## Solved bounds, exact-exponent windows, and conditional reduction
 -/
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Probabilistic upper bound via exponential tilting [Er90b, CFS11]: for all $t \ge 2$ and
 $\alpha \in (0, 1/2)$, $F^{(t)}(n, \alpha) \le C_{t,\alpha} (\log n)^{1/(t-1)}$ for all
 sufficiently large $n$. Formalized unconditionally in [Ren26].
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://github.com/imperialsailren-netizen/erdos-161-lean/blob/baa26a6b6a6c56de950226059867cb9c62a42567/Erdos161.lean#L12"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000005&version=1"]
 theorem erdos_161.variants.upper_bound :
     ∀ t : ℕ, 2 ≤ t → ∀ α : ℝ, 0 < α → α < 1 / 2 →
       ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,
@@ -94,40 +109,37 @@ theorem erdos_161.variants.upper_bound :
           C * (Real.log (n : ℝ)) ^ (1 / ((t : ℝ) - 1)) := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Full unconditional resolution for $t = 3$ [CFS11]: for all $\alpha, \beta \in (0, 1/2)$,
 $F^{(3)}(n, \alpha) = \Theta_{n\to\infty}(F^{(3)}(n, \beta))$. Formalized unconditionally in [Ren26].
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://github.com/imperialsailren-netizen/erdos-161-lean/blob/baa26a6b6a6c56de950226059867cb9c62a42567/Erdos161.lean#L15"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000005&version=1"]
 theorem erdos_161.variants.three :
     ∀ α β : ℝ, 0 < α → α < 1 / 2 → 0 < β → β < 1 / 2 →
       (fun n ↦ (Hypergraph.balancedColoringThreshold n 3 α : ℝ)) =Θ[atTop]
         (fun n ↦ (Hypergraph.balancedColoringThreshold n 3 β : ℝ)) := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Conlon–Fox–Sudakov polylogarithmic lower bound: for all $t \ge 2$ and $\alpha \in (0, 1/2)$,
 there exist $\delta, c > 0$ such that $F^{(t)}(n, \alpha) \ge c (\log n)^\delta$ eventually.
 Formalized unconditionally in [Ren26].
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://github.com/imperialsailren-netizen/erdos-161-lean/blob/baa26a6b6a6c56de950226059867cb9c62a42567/Erdos161.lean#L18"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000005&version=1"]
 theorem erdos_161.variants.cfs08_lower_bound :
     ∀ t : ℕ, 2 ≤ t → ∀ α : ℝ, 0 < α → α < 1 / 2 →
       ∃ δ c : ℝ, 0 < δ ∧ 0 < c ∧ ∀ᶠ n : ℕ in atTop,
         c * (Real.log (n : ℝ)) ^ δ ≤ (Hypergraph.balancedColoringThreshold n t α : ℝ) := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Quantitative single-jump theorem for $t = 4$ on $(343 / 838, 1 / 2)$, proved unconditionally in
 [Ren26] via link-pigeonhole and $4$-point Bernstein duality.
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://github.com/imperialsailren-netizen/erdos-161-lean/blob/baa26a6b6a6c56de950226059867cb9c62a42567/Erdos161.lean#L21"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000005&version=1"]
 theorem erdos_161.variants.four_window :
     ∀ α β : ℝ, 343 / 838 < α → α < 1 / 2 → 343 / 838 < β → β < 1 / 2 →
       (fun n ↦ (Hypergraph.balancedColoringThreshold n 4 α : ℝ)) =Θ[atTop]
@@ -156,7 +168,6 @@ theorem erdos161UniversalGap_four_bounds :
     0 < erdos161UniversalGap 4 ∧ erdos161UniversalGap 4 < 1 / 2 := by
   norm_num [erdos161UniversalGap, erdos161PowerSum, Finset.sum_range_succ]
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Universal exact-exponent discrepancy window for all $t \ge 4$ near $1 / 2$: for every $t \ge 4$
 and $\alpha, \beta \in (1/2 - \Delta_{\mathrm{CFS}}(t), 1/2)$,
@@ -164,7 +175,7 @@ $F^{(t)}(n, \alpha) = \Theta_{t,\alpha}((\log n)^{1/(t-1)})$ and
 $F^{(t)}(n, \alpha) = \Theta_{t,\alpha,\beta}(F^{(t)}(n, \beta))$. Formalized unconditionally in [Ren26].
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://github.com/imperialsailren-netizen/erdos-161-lean/blob/baa26a6b6a6c56de950226059867cb9c62a42567/Erdos161.lean#L24"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000005&version=1"]
 theorem erdos_161.variants.all_t_window :
     ∀ t : ℕ, 4 ≤ t →
       ∀ α β : ℝ,
@@ -198,40 +209,45 @@ def HypergraphNikiforovAt (t d : ℕ) : Prop :=
           e ∈ H)
 
 /-- The Hypergraph Nikiforov Conjecture for all uniformities $t \ge 2$ and clique orders
-$d \ge t$. -/
+$d \ge t$. Proved informally by Mubayi [Mu26, Theorem 1] (subhypergraph copy count,
+$a n^h$ coefficient, eventual vertex bound $n \ge n_0$, balanced clique blow-up $K_h^{(k)}[t]$,
+and base-$2$ vs natural logarithm up to a constant factor match `HypergraphNikiforovAt`). -/
 def HypergraphNikiforovConjecture : Prop :=
   ∀ t d : ℕ, 2 ≤ t → t ≤ d → HypergraphNikiforovAt t d
 
-set_option linter.style.formal_proof_palomar false in
 /--
-Nikiforov's theorem for $2$-graphs [Ni08]: `HypergraphNikiforovAt 2 d` holds unconditionally
-for every $d \ge 2$. Formalized in [Ren26].
+Equal-part corollary of Nikiforov's theorem for $2$-graphs [Ni08]: `HypergraphNikiforovAt 2 d`
+holds unconditionally for every $d \ge 2$, giving equal parts of size $\ge c \log N$ (without the
+additional polynomial-size part of the full published theorem). Formalized in [Ren26].
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://github.com/imperialsailren-netizen/erdos-161-lean/blob/baa26a6b6a6c56de950226059867cb9c62a42567/Erdos161/NikiforovReduction.lean#L860"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000005&version=1"]
 theorem erdos_161.variants.nikiforov_graphs :
     ∀ d : ℕ, 2 ≤ d → HypergraphNikiforovAt 2 d := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Erdős's diagonal multipartite theorem [Er64]: `HypergraphNikiforovAt t t` holds unconditionally
 for every $t \ge 2$. Formalized in [Ren26].
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://github.com/imperialsailren-netizen/erdos-161-lean/blob/baa26a6b6a6c56de950226059867cb9c62a42567/Erdos161/NikiforovReduction.lean#L914"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000005&version=1"]
 theorem erdos_161.variants.erdos_1964_diagonal :
     ∀ t : ℕ, 2 ≤ t → HypergraphNikiforovAt t t := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Conditional resolution of Erdős Problem #161: assuming `HypergraphNikiforovConjecture`,
 $F^{(t)}(n, \alpha) = \Theta_{n\to\infty}(F^{(t)}(n, \beta))$ holds for all $t \ge 3$ and
 all $\alpha, \beta \in (0, 1/2)$. Formalized in [Ren26].
+
+Mubayi [Mu26, Theorem 1] supplies this `HypergraphNikiforovConjecture` hypothesis: the
+subhypergraph copy count, the $a n^h$ coefficient, the eventual vertex bound $n \ge n_0$, the
+balanced clique blow-up $K_h^{(k)}[t]$, and the logarithmic base factor match
+`HypergraphNikiforovAt`.
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://github.com/imperialsailren-netizen/erdos-161-lean/blob/baa26a6b6a6c56de950226059867cb9c62a42567/Erdos161/NikiforovReduction.lean#L1543"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000005&version=1"]
 theorem erdos_161.variants.of_hypergraph_nikiforov :
     HypergraphNikiforovConjecture →
       ∀ t : ℕ, 3 ≤ t → ∀ α β : ℝ,
