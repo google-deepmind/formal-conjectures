@@ -22,6 +22,10 @@ public import FormalConjecturesUtil
 
 *Reference:*
 [E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+
+The register (checked 9 December 2026) lists this conjecture as open. Rithin Nagaraj proved it in a
+preprint with a Lean 4 proof (Mathlib):
+[doi:10.5281/zenodo.24863696](https://doi.org/10.5281/zenodo.24863696).
 -/
 
 @[expose] public section
@@ -44,7 +48,7 @@ $\mu(H)$ is the matching number of $H$, $N(S)$ is the set of
 vertices adjacent to a vertex of $S$, $P$ is the set of pendant vertices, and $A_d$ is the set of
 vertices of minimum degree.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5]
 theorem conjecture392d (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
     (hn : 2 < Fintype.card α) :
     let Ad := Finset.univ.filter fun v => G.degree v = G.minDegree

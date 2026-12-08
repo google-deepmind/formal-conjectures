@@ -22,6 +22,10 @@ public import FormalConjecturesUtil
 
 *Reference:*
 [E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+
+The register (checked 9 December 2026) lists this conjecture as open. A record by Yuekun Wang
+describes materials for a manuscript that refutes it with a minimum counterexample:
+[doi:10.5281/zenodo.24908226](https://doi.org/10.5281/zenodo.24908226).
 -/
 
 @[expose] public section
