@@ -122,4 +122,168 @@ theorem conjecture_3 (j k : ℕ) (hjk : 3 ≤ j ∧ j ≤ k) :
     (∀ n : ℕ, IsSumOfGmPjPk 5 n j k) ↔ (j, k) ∈ sunPolygonalPairsSet2 := by
   sorry
 
+
+private theorem twice_generalized_pentagonal (z : ℤ) :
+    2 * (Nat.generalizedPolygonalNumber 5 z : ℤ) = 3 * z ^ 2 - z := by
+  have hnon : 0 ≤ 3 * z ^ 2 - z := by
+    by_cases hz : z ≤ 0
+    · nlinarith [sq_nonneg z]
+    · have hz₁ : 1 ≤ z := by omega
+      nlinarith [mul_nonneg (show 0 ≤ z by omega) (show 0 ≤ z - 1 by omega)]
+  let t := z / 2
+  have ht : z = 2 * t ∨ z = 2 * t + 1 := by
+    dsimp [t]
+    omega
+  have he : (3 * z ^ 2 - z) % 2 = 0 := by
+    rcases ht with ht | ht
+    · have h : 3 * z ^ 2 - z = 2 * (6 * t ^ 2 - t) := by
+        rw [ht]
+        ring
+      rw [h]
+      omega
+    · have h : 3 * z ^ 2 - z = 2 * (6 * t ^ 2 + 5 * t + 1) := by
+        rw [ht]
+        ring
+      rw [h]
+      omega
+  change 2 * (((3 * z ^ 2 - z) / 2).toNat : ℤ) = 3 * z ^ 2 - z
+  rw [Int.toNat_of_nonneg (show 0 ≤ (3 * z ^ 2 - z) / 2 by omega)]
+  omega
+
+private theorem twice_triangular (x : ℕ) :
+    2 * (Nat.polygonalNumber 3 x : ℤ) = (x : ℤ) ^ 2 + x := by
+  cases x with
+  | zero => simp
+  | succ t =>
+    have hpar : ((t + 1) * t) % 2 = 0 := by
+      have h : t % 2 = 0 ∨ t % 2 = 1 := by omega
+      rw [Nat.mul_mod]
+      rcases h with h | h <;> simp [Nat.add_mod, h]
+    have he : 2 * ((t + 1) * t / 2) = (t + 1) * t := by omega
+    have hc : (2 : ℤ) * ((((t + 1) * t / 2 : ℕ)) : ℤ) =
+        ((t : ℤ) + 1) * t := by exact_mod_cast he
+    have hp : Nat.polygonalNumber 3 (t + 1) = (t + 1) * t / 2 + (t + 1) := by
+      simp [Nat.polygonalNumber]
+    rw [show t.succ = t + 1 by rfl, hp]
+    push_cast at hc ⊢
+    nlinarith only [hc]
+
+/-- An inert prime dividing an Eisenstein norm divides it to at least the second power. -/
+@[category API, AMS 11]
+theorem inert_norm_dvd_sq (p : ℕ) [Fact p.Prime] (hp : p % 3 = 2) (a b : ℤ)
+    (h : (p : ℤ) ∣ a ^ 2 + a * b + b ^ 2) :
+    (p : ℤ) ^ 2 ∣ a ^ 2 + a * b + b ^ 2 := by
+  have hz : (a : ZMod p) ^ 2 + (a : ZMod p) * (b : ZMod p) +
+      (b : ZMod p) ^ 2 = 0 := by
+    have h' := (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).2 h
+    push_cast at h'
+    exact h'
+  have hb : (b : ZMod p) = 0 := by
+    by_contra hb
+    let t := (a : ZMod p) / (b : ZMod p)
+    have ht : t ^ 2 + t + 1 = 0 := by
+      dsimp [t]
+      field_simp [hb] <;> linear_combination hz
+    have hc : t ^ 3 = 1 := by linear_combination (t - 1) * ht
+    have hn : t ≠ 0 := by
+      intro hzero
+      simp [hzero] at hc
+    have hf := ZMod.pow_card_sub_one_eq_one hn
+    have he : p - 1 = 3 * (p / 3) + 1 := by omega
+    rw [he, pow_add, pow_mul, hc, one_pow, one_mul] at hf
+    rw [hf] at ht
+    have hthree : (3 : ZMod p) = 0 := by linear_combination ht
+    have hd : p ∣ 3 := (ZMod.natCast_zmod_eq_zero_iff_dvd 3 p).1 (by exact_mod_cast hthree)
+    have hle := Nat.le_of_dvd (by decide : 0 < 3) hd
+    have htwo : p = 2 := by omega
+    rw [htwo] at hd
+    norm_num at hd
+  have ha : (a : ZMod p) = 0 := by
+    rw [hb] at hz
+    simpa [pow_two] using hz
+  obtain ⟨c, hc⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd a p).1 ha
+  obtain ⟨d, hd⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd b p).1 hb
+  refine ⟨c ^ 2 + c * d + d ^ 2, ?_⟩
+  rw [hc, hd]
+  ring
+
+/-- A pentagonal and triangular sum has no inert prime of valuation one in $6r+1$. -/
+@[category API, AMS 11]
+theorem pentagonal_triangular_inert_obstruction (r : ℤ) (z : ℤ) (x : ℕ)
+    (h : (Nat.generalizedPolygonalNumber 5 z : ℤ) + Nat.polygonalNumber 3 x = r)
+    (p : ℕ) (hp : p.Prime) (hpmod : p % 3 = 2)
+    (hd : (p : ℤ) ∣ 6 * r + 1) : (p : ℤ) ^ 2 ∣ 6 * r + 1 := by
+  letI : Fact p.Prime := ⟨hp⟩
+  let a : ℤ := 3 * z - (x : ℤ) - 1
+  let b : ℤ := 2 * (x : ℤ) + 1
+  have he : 6 * r + 1 = a ^ 2 + a * b + b ^ 2 := by
+    dsimp [a, b]
+    nlinarith only [h, twice_generalized_pentagonal z, twice_triangular x]
+  rw [he] at hd ⊢
+  exact inert_norm_dvd_sq p hpmod a b hd
+
+private def prefixPrime : ℕ → ℕ
+  | 0 => 5
+  | 1 => 71
+  | 2 => 11
+  | 3 => 17
+  | 4 => 311
+  | 5 => 5
+  | 6 => 17
+  | 7 => 479
+  | 8 => 18041
+  | 9 => 71
+  | 10 => 5
+  | 11 => 107
+  | 12 => 1721
+  | 13 => 11
+  | 14 => 53
+  | 15 => 383
+  | 16 => 23
+  | 17 => 2411
+  | 18 => 23
+  | 19 => 257
+  | 20 => 5
+  | 21 => 1481
+  | 22 => 17981
+  | 23 => 17
+  | 24 => 11
+  | 25 => 5
+  | 26 => 5717
+  | 27 => 1181
+  | 28 => 353
+  | 29 => 1409
+  | 30 => 5
+  | 31 => 41
+  | _ => 5
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 10000 in
+private theorem prefix_certificate (y : ℕ) (hy : y < 32) :
+    let p := prefixPrime y
+    p.Prime ∧ p % 3 = 2 ∧
+      (p : ℤ) ∣ 6 * (62835344 - (Nat.polygonalNumber 57 y : ℤ)) + 1 ∧
+      ¬ (p : ℤ) ^ 2 ∣ 6 * (62835344 - (Nat.polygonalNumber 57 y : ℤ)) + 1 := by
+  interval_cases y <;> norm_num [prefixPrime, Nat.polygonalNumber] <;> decide +kernel
+
+/-- The number $62835344$ has no such representation with 57-gonal index below $32$. -/
+@[category test, AMS 11]
+theorem witness_57_requires_index_32 (z : ℤ) (x y : ℕ)
+    (h : Nat.generalizedPolygonalNumber 5 z + Nat.polygonalNumber 3 x +
+      Nat.polygonalNumber 57 y = 62835344) : 32 ≤ y := by
+  by_contra! hy
+  have hsum : (Nat.generalizedPolygonalNumber 5 z : ℤ) +
+      Nat.polygonalNumber 3 x = 62835344 - (Nat.polygonalNumber 57 y : ℤ) := by
+    have h' := congrArg (fun n : ℕ => (n : ℤ)) h
+    push_cast at h'
+    omega
+  obtain ⟨hp, hm, hd, hn⟩ := prefix_certificate y hy
+  exact hn (pentagonal_triangular_inert_obstruction _ z x hsum _ hp hm hd)
+
+/-- A concrete representation of $62835344$ attains 57-gonal index $32$. -/
+@[category test, AMS 11]
+theorem witness_57_index_32 :
+    Nat.generalizedPolygonalNumber 5 (-3671) + Nat.polygonalNumber 3 9229 +
+      Nat.polygonalNumber 57 32 = 62835344 := by decide
+
 end OeisA255916
