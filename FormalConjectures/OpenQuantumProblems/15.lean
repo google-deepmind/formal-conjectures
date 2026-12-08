@@ -42,7 +42,8 @@ Known cases:
   two-qubit criterion of Verstraete, Audenaert, De Bie and De Moor [VADD01, Theorem 1].
 - Gurvits and Barnum [GB02, Corollary 3] showed that every state on
   $\mathbb{C}^N \otimes \mathbb{C}^M$ with purity $\operatorname{tr} \rho^2 \le 1/(NM - 1)$ is
-  separable. The purity is unitarily invariant, so such a state is absolutely separable.
+  separable. The purity is unitarily invariant, so such a state is absolutely separable. We
+  state this as `separability_from_spectrum.variants.purity`.
 
 *References:*
 - Open Quantum Problems, Problem 15:
@@ -151,6 +152,18 @@ characterization of absolutely PPT spectra [Hi07]. See [AJR15].
 theorem separability_from_spectrum :
     ∀ (N M : ℕ) (ρ : Matrix (Fin N × Fin M) (Fin N × Fin M) ℂ), IsDensityMatrix ρ →
       IsAbsolutelyPPT ρ → IsAbsolutelySeparable ρ := by
+  sorry
+
+/--
+Gurvits and Barnum [GB02, Corollary 3]: a state on $\mathbb{C}^N \otimes \mathbb{C}^M$ with purity
+$\operatorname{tr} \rho^2 \le 1/(NM - 1)$ is separable. The purity is unitarily invariant, so such a
+state is absolutely separable.
+-/
+@[category research solved, AMS 15 81, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000017&version=1"]
+theorem separability_from_spectrum.variants.purity (N M : ℕ)
+    (ρ : Matrix (Fin N × Fin M) (Fin N × Fin M) ℂ) (hρ : IsDensityMatrix ρ)
+    (h : (ρ * ρ).trace.re ≤ 1 / ((N : ℝ) * M - 1)) : IsAbsolutelySeparable ρ := by
   sorry
 
 end OpenQuantumProblem15
