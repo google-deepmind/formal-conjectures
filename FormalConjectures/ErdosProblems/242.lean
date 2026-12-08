@@ -54,4 +54,47 @@ theorem erdos_242.variants.schinzel_generalization
       (a / n : ℚ) = 1 / x + 1 / y + 1 / z := by
   sorry
 
+/-- The Erdős–Straus conjecture for strictly increasing denominators reduces to odd primes.
+A representation for a divisor scales to its multiples; the exceptional base case is
+`4 / 4 = 1 / 2 + 1 / 3 + 1 / 6`. -/
+@[category API, AMS 11]
+theorem erdos_242.iff_odd_primes :
+    (∀ n : ℕ, 2 < n → ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
+      (4 / n : ℚ) = 1 / x + 1 / y + 1 / z) ↔
+    (∀ p : ℕ, p.Prime → 2 < p → ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
+      (4 / p : ℚ) = 1 / x + 1 / y + 1 / z) := by
+  constructor
+  · exact fun h p _ hp => h p hp
+  · intro h n
+    induction n using Nat.strong_induction_on with
+    | h n ih =>
+      intro hn
+      have scale (d m : ℕ) (hd : n = d * m) (hm : 0 < m)
+          (hrep : ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
+            (4 / d : ℚ) = 1 / x + 1 / y + 1 / z) :
+          ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
+            (4 / n : ℚ) = 1 / x + 1 / y + 1 / z := by
+        obtain ⟨x, y, z, hx, hxy, hyz, hxyz⟩ := hrep
+        refine ⟨x * m, y * m, z * m, Nat.mul_pos hx hm,
+          Nat.mul_lt_mul_of_pos_right hxy hm, Nat.mul_lt_mul_of_pos_right hyz hm, ?_⟩
+        rw [hd]
+        simp only [Nat.cast_mul, div_mul_eq_div_div]
+        simpa only [add_div] using congrArg (fun q : ℚ => q / (m : ℚ)) hxyz
+      let p := n.minFac
+      have hp : p.Prime := Nat.minFac_prime (by omega)
+      obtain ⟨m, hm⟩ := Nat.minFac_dvd n
+      change n = p * m at hm
+      by_cases he : p = 2
+      · rw [he] at hm
+        by_cases hm₂ : m = 2
+        · have hfour : n = 4 := by omega
+          rw [hfour]
+          exact ⟨2, 3, 6, by norm_num⟩
+        · exact scale m 2 (by omega) (by decide) (ih m (by omega) (by omega))
+      · have hm₀ : 0 < m := by
+          by_contra! hzero
+          simp [show m = 0 by omega] at hm
+          omega
+        exact scale p m hm hm₀ (h p hp (lt_of_le_of_ne hp.two_le (Ne.symm he)))
+
 end Erdos242
