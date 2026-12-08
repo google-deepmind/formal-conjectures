@@ -89,9 +89,10 @@ theorem lonely_runner_conjecture.variants.nine_runners :
 /-
 ## Solved cases of the spectrum question
 
-N. Kravitz, *Barely lonely runners and very lonely runners*, arXiv:1912.06034 (2019), conjectures
-that for $n$ speeds `deltaTuple v` is either of the form $s/(ns+1)$ for a positive integer $s$, or
-at least $1/n$.
+N. Kravitz, *Barely lonely runners and very lonely runners*, arXiv:1912.06034 (2019), conjectured
+that for $n$ positive integer speeds `deltaTuple v` is either of the form $s/(ns+1)$ for a positive
+integer $s$, or at least $1/n$. H. T. Fan and A. Sun, *Amending the Lonely Runner Spectrum
+Conjecture*, arXiv:2306.10417, disproved this for $n = 4$.
 -/
 
 /--
