@@ -120,7 +120,9 @@ The Lean proof [He26] assumes that $f$ is not a polynomial.
 A path is a continuous `γ : ℝ → ℂ` with $\lvert\gamma(t)\rvert\to\infty$, and "$z\to\infty$
 along $L$" means $t\to\infty$. Transcendence is `Transcendental ℂ[X] f`, as in Problem 513.
 -/
-@[category research solved, question, AMS 30]
+@[category research solved, question, AMS 30,
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000043&version=1"]
 theorem erdos_514.parts.i :
     ∀ f : ℂ → ℂ, Differentiable ℂ f → Transcendental ℂ[X] f →
       ∃ γ, IsPathToInfinity γ ∧
@@ -158,7 +160,9 @@ and has $M(r)\to\infty$, since both hold for every entire function of infinite o
 [Be26] gives an unconditional discrete radial envelope with the same finite-order path bound;
 see [`Erdos514.CardinalPublication.radial_envelope`](https://github.com/Svyable/erdos-514/blob/b59c5840beb744b0e6587c689b7c4b2c4638c13aa602e6aea2fbf1043672fa72/CardinalSolution.lean).
 -/
-@[category research solved, AMS 30]
+@[category research solved, AMS 30,
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000043&version=1"]
 theorem erdos_514.variants.hayman :
     ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ Transcendental ℂ[X] f ∧
       Tendsto (maxModulus f) atTop atTop ∧ IsOfInfiniteOrder f ∧
@@ -221,7 +225,9 @@ The source also asks about a general fixed comparison. That reading is addressed
 $\Phi$ chosen before $f$. The two statements have different quantifier orders and neither
 asserts that every divergent comparison chosen separately for each $f$ must fail.
 -/
-@[category research solved, question, AMS 30]
+@[category research solved, question, AMS 30,
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000043&version=1"]
 theorem erdos_514.parts.iii :
     ¬ ∀ f : ℂ → ℂ, Differentiable ℂ f → Transcendental ℂ[X] f →
       ∃ ε > (0 : ℝ), ∃ γ, IsPathToInfinity γ ∧
@@ -235,7 +241,9 @@ function $\Phi$, chosen independently of $f$, works for every transcendental ent
 For each such $\Phi$, there is a transcendental entire function for which no path gives a
 divergent quotient. This follows from Hayman [Ha60]; see [Or26].
 The unconditional external proof is `Erdos514.not_exists_universal_comparison` in [Be26]. -/
-@[category research solved, AMS 30]
+@[category research solved, AMS 30,
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000043&version=1"]
 theorem erdos_514.variants.fixed_comparison :
     ¬ ∃ Φ : ℝ → ℝ, Tendsto Φ atTop atTop ∧
       ∀ f : ℂ → ℂ, Differentiable ℂ f → Transcendental ℂ[X] f →
