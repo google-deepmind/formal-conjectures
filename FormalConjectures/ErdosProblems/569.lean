@@ -32,7 +32,6 @@ namespace Erdos569
 
 def erdos_569.answer (k : ℕ) : ℝ := 2 * (k : ℝ) + 1
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Let $k\geq 1$. What is the best possible $c_k$ such that
 $$R(C_{2k+1},H)\leq c_k m$$
@@ -42,7 +41,7 @@ This problem is #34 in Ramsey Theory in the graphs problem collection.
 -/
 @[category research solved, question value, AMS 5,
   formal_proof using lean4 at
-    "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/erdos-569"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000002&version=1"]
 theorem erdos_569 :
     ∀ (k : ℕ) (hk : 1 ≤ k),
       sInf {C : ℝ | 0 < C ∧
