@@ -75,7 +75,9 @@ graph has a Petersen colouring iff it has a normal `5`-edge-colouring.
 
 *Reference:* [Ja88].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000052"]
 theorem petersen_coloring_conjecture.variants.normal_five_edge_coloring
     {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (hcubic : ∀ v, G.degree v = 3) :
