@@ -28,7 +28,7 @@ $$\operatorname{tr}(A^n B^m) \ge p_{nm}(A, B) \ge \operatorname{tr} \exp(n \log 
 
 The upper bound is false: Cha and Lee [CL26] give $3 \times 3$ counterexamples for all
 $n, m \ge 5$. The lower bound is open. For $n = m = 1$ it is the Golden–Thompson inequality
-[Go65, Th65].
+[Go65, Th65], stated as `refined_bmv.variants.golden_thompson`.
 
 Lieb and Seiringer [LS04] showed that the Bessis–Moussa–Villani conjecture [BMV75] is equivalent
 to $p_{nm}(A, B) \ge 0$ for all positive semidefinite $A, B$. Stahl [St13] proved it.
@@ -118,6 +118,17 @@ theorem refined_bmv.parts.lower :
     ∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ), A.PosDef → B.PosDef → ∀ n m : ℕ,
       (cfc Real.exp ((n : ℝ) • cfc Real.log A + (m : ℝ) • cfc Real.log B)).trace.re ≤
         (wordTraceAverage A B n m).re := by
+  sorry
+
+/--
+The case $n = m = 1$ of the lower bound is the Golden–Thompson inequality
+$\operatorname{tr} \exp(\log A + \log B) \le \operatorname{tr}(AB)$ [Go65, Th65].
+-/
+@[category research solved, AMS 15 47 81, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000018&version=1"]
+theorem refined_bmv.variants.golden_thompson :
+    ∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ), A.PosDef → B.PosDef →
+      (cfc Real.exp (cfc Real.log A + cfc Real.log B)).trace.re ≤ (A * B).trace.re := by
   sorry
 
 end OpenQuantumProblem40
