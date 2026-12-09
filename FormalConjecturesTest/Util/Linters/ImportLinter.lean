@@ -152,7 +152,7 @@ Note: This linter can be disabled with `set_option linter.style.imports false`
 #check_imports "module\nmeta import FormalConjecturesUtil"
 
 /--
-warning: Imports from 'TauCeti' are disallowed in 'FormalConjectures'. Put statements using Tau Ceti in 'FormalConjecturesWithTauCeti' instead.
+warning: Imports from 'TauCeti' are disallowed in 'FormalConjectures'. Put statements with non-Mathlib dependencies in 'FormalConjecturesFrontier' instead.
 
 Note: This linter can be disabled with `set_option linter.style.imports false`
 -/
@@ -160,7 +160,7 @@ Note: This linter can be disabled with `set_option linter.style.imports false`
 #check_imports "module\npublic import FormalConjecturesUtil\nimport TauCeti"
 
 /--
-warning: Imports from 'TauCeti.Data.Sym.Basic' are disallowed in 'FormalConjectures'. Put statements using Tau Ceti in 'FormalConjecturesWithTauCeti' instead.
+warning: Imports from 'TauCeti.Data.Sym.Basic' are disallowed in 'FormalConjectures'. Put statements with non-Mathlib dependencies in 'FormalConjecturesFrontier' instead.
 
 Note: This linter can be disabled with `set_option linter.style.imports false`
 -/
@@ -168,46 +168,46 @@ Note: This linter can be disabled with `set_option linter.style.imports false`
 #check_imports "module\npublic import FormalConjecturesUtil\npublic import TauCeti.Data.Sym.Basic"
 
 /--
-warning: Imports from 'FormalConjecturesWithTauCeti' are disallowed in 'FormalConjectures'. Put statements using Tau Ceti in 'FormalConjecturesWithTauCeti' instead.
+warning: Imports from 'FormalConjecturesFrontier' are disallowed in 'FormalConjectures'. Put statements with non-Mathlib dependencies in 'FormalConjecturesFrontier' instead.
 
 Note: This linter can be disabled with `set_option linter.style.imports false`
 -/
 #guard_msgs in
-#check_imports "module\npublic import FormalConjecturesUtil\nimport FormalConjecturesWithTauCeti"
+#check_imports "module\npublic import FormalConjecturesUtil\nimport FormalConjecturesFrontier"
 
 /--
-warning: Imports from 'FormalConjecturesWithTauCeti.Other.Problem' are disallowed in 'FormalConjectures'. Put statements using Tau Ceti in 'FormalConjecturesWithTauCeti' instead.
+warning: Imports from 'FormalConjecturesFrontier.Other.Problem' are disallowed in 'FormalConjectures'. Put statements with non-Mathlib dependencies in 'FormalConjecturesFrontier' instead.
 
 Note: This linter can be disabled with `set_option linter.style.imports false`
 -/
 #guard_msgs in
-#check_imports "module\npublic import FormalConjecturesUtil\nimport all FormalConjecturesWithTauCeti.Other.Problem"
+#check_imports "module\npublic import FormalConjecturesUtil\nimport all FormalConjecturesFrontier.Other.Problem"
 
 -- Indirect imports are checked using the elaborated environment's module list.
 /--
-warning: Imports in 'FormalConjectures' must not depend transitively on Tau Ceti. Put statements using Tau Ceti in 'FormalConjecturesWithTauCeti' instead.
+warning: Imports in 'FormalConjectures' must not depend transitively on Tau Ceti or FormalConjecturesFrontier. Put statements with non-Mathlib dependencies in 'FormalConjecturesFrontier' instead.
 
 Note: This linter can be disabled with `set_option linter.style.imports false`
 -/
 #guard_msgs in
 run_cmd do
-  checkTauCetiImports #[Lean.mkIdent `FormalConjecturesUtil, Lean.mkIdent `Other.Helper]
+  checkFrontierImports #[Lean.mkIdent `FormalConjecturesUtil, Lean.mkIdent `Other.Helper]
     (importedModules := #[`Mathlib, `TauCeti.Data.Sym.Basic, `Other.Helper])
 
 -- A direct import produces one diagnostic, even when the transitive list also contains Tau Ceti.
 /--
-warning: Imports from 'TauCeti.Data.Sym.Basic' are disallowed in 'FormalConjectures'. Put statements using Tau Ceti in 'FormalConjecturesWithTauCeti' instead.
+warning: Imports from 'TauCeti.Data.Sym.Basic' are disallowed in 'FormalConjectures'. Put statements with non-Mathlib dependencies in 'FormalConjecturesFrontier' instead.
 
 Note: This linter can be disabled with `set_option linter.style.imports false`
 -/
 #guard_msgs in
 run_cmd do
-  checkTauCetiImports #[Lean.mkIdent `FormalConjecturesUtil, Lean.mkIdent `TauCeti.Data.Sym.Basic]
+  checkFrontierImports #[Lean.mkIdent `FormalConjecturesUtil, Lean.mkIdent `TauCeti.Data.Sym.Basic]
     (importedModules := #[`TauCeti.Data.Sym.Basic])
 
 #guard_msgs in
 run_cmd do
-  checkTauCetiImports #[Lean.mkIdent `FormalConjecturesUtil, Lean.mkIdent `TauCetiExtra]
+  checkFrontierImports #[Lean.mkIdent `FormalConjecturesUtil, Lean.mkIdent `TauCetiExtra]
     (importedModules := #[`TauCetiExtra])
 
 set_option linter.style.imports false in
@@ -217,11 +217,11 @@ set_option linter.style.imports false in
 set_option linter.style.imports false in
 #guard_msgs in
 run_cmd do
-  checkTauCetiImports #[Lean.mkIdent `FormalConjecturesUtil]
+  checkFrontierImports #[Lean.mkIdent `FormalConjecturesUtil]
     (importedModules := #[`TauCeti.Data.Sym.Basic])
 
 /--
-warning: Imports from 'TauCeti.Data.Sym.Basic' are disallowed in 'FormalConjectures'. Put statements using Tau Ceti in 'FormalConjecturesWithTauCeti' instead.
+warning: Imports from 'TauCeti.Data.Sym.Basic' are disallowed in 'FormalConjectures'. Put statements with non-Mathlib dependencies in 'FormalConjecturesFrontier' instead.
 
 Note: This linter can be disabled with `set_option linter.style.imports false`
 -/

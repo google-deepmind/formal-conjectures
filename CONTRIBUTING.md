@@ -294,14 +294,19 @@ Within a Lean file, you can use the `#AMS` command to list all the possible
 values. To determine the subject associated to a tag in VS Code, you can hover
 over the number.
 
-## Statements using Tau Ceti
+## Statements using dependencies beyond Mathlib
 
-Put statements that depend on Tau Ceti in `FormalConjecturesWithTauCeti/`, following
-its [README](FormalConjecturesWithTauCeti/README.md). This is a separate Lake library
+Put statements that use dependencies beyond Mathlib in `FormalConjecturesFrontier/`, following
+its [README](FormalConjecturesFrontier/README.md). This is a separate Lake library
 with the same statement attributes and linters as `FormalConjectures`.
 
+Tau Ceti is currently available. To propose a new dependency, open a
+[GitHub issue](https://github.com/google-deepmind/formal-conjectures/issues/new) or start a
+thread in the [Formal Conjectures Zulip channel](https://leanprover.zulipchat.com/#narrow/channel/524981-Formal-conjectures)
+to discuss it.
+
 Files in `FormalConjectures/` must not import `TauCeti`, `TauCeti.*`, or
-`FormalConjecturesWithTauCeti`, including through another module. The import linter
+`FormalConjecturesFrontier`, including through another module. The import linter
 checks this boundary.
 
 ## The `@[question]` attribute

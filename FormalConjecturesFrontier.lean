@@ -19,10 +19,10 @@ public import FormalConjecturesUtil
 public import TauCeti
 
 /-!
-# Standard imports for conjectures using Tau Ceti
+# Standard imports for Formal Conjectures Frontier
 
-This library contains problem statements that may depend on
-[Tau Ceti](https://github.com/TauCetiProject/TauCeti).
+This library contains problem statements that may use dependencies beyond Mathlib,
+including [Tau Ceti](https://github.com/TauCetiProject/TauCeti).
 Tau Ceti's root module is empty. Problem files also import the specific
 `TauCeti.*` modules they need.
 -/
