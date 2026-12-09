@@ -22,17 +22,20 @@ public import FormalConjecturesUtil
 
 Given $N \ge 1$ and complex coefficients $(b_n)_{N < n \le 2N}$ with $\|b_n\| \le 1$, consider the
 dyadic Dirichlet polynomial $D_N(t) = \sum_{N < n \le 2N} b_n n^{it}$ on a $1$-separated finite set
-$W \subseteq [0, T]$. Montgomery's Large Values Conjecture [Mo71, Conjecture 9.2; Mo94, p. 142,
-Conjecture 2; GM24, Conjecture 1.5] predicts that for every $\sigma \in (\frac{1}{2}, 1]$,
-polynomial height bound $T \le N^K$, and $\varepsilon > 0$, if $\|D_N(t)\| \ge N^\sigma$ on $W$,
-then $|W| = O_{\sigma, K, \varepsilon}(N^{2 - 2\sigma + \varepsilon})$ (imposing $T \le N^K$ avoids
-Bohr almost-periodicity for fixed $N$ as $T \to \infty$). Montgomery's conjecture implies the
-Density Hypothesis for $\zeta(s)$.
+$W \subseteq [0, T]$. Montgomery [Mo94, p. 142, Conjecture 2] conjectures a bound on the sum of
+squared values $\sum_{t \in W} \|D_N(t)\|^2$ over the sample points (see also [Mo71, Conjecture 9.2]).
+Guth and Maynard [GM24, Conjecture 1.5] state the corresponding polynomial-height level-set counting
+form: for every $\sigma \in (\frac{1}{2}, 1]$, exponent $K \ge 1$ with $1 \le T \le N^K$, and
+$\varepsilon > 0$, if $\|D_N(t)\| \ge N^\sigma$ on $W$, then
+$|W| = O_{\sigma, K, \varepsilon}(N^{2 - 2\sigma + \varepsilon})$ (on the restricted range
+$T \le N^K$, a factor $T^\delta$ satisfies $T^\delta \le N^{K\delta}$, converting any $T^\delta$
+loss into $N^\varepsilon$; imposing $T \le N^K$ avoids Bohr almost-periodicity for fixed $N$ as
+$T \to \infty$). Montgomery's conjecture implies the Density Hypothesis for $\zeta(s)$.
 
 Unconditionally, combining the Montgomery–Vaughan mean-value theorem with the Halász–Montgomery–
 Huxley method yields $|W| \le C_\varepsilon T^\varepsilon (N^2 V^{-2} + T \min(N V^{-2}, N^4 V^{-6}))$
-[Hu72]. In 2024, Guth and Maynard [GM24, Theorem 1.1] broke the $\sigma = \frac{3}{4}$ barrier via
-a cubic hollow-Gram singular-value method ([GM24, Lemma 4.2]), proving
+[Hu72]. In 2024, Guth and Maynard [GM24, Theorem 1.1] broke the $\sigma = \frac{3}{4}$ barrier,
+bounding the largest singular value via a difference of traces ([GM24, Lemma 4.2]) to prove
 $|W| \le C_\varepsilon T^\varepsilon (N^2 V^{-2} + N^{18/5} V^{-4} + T N^{12/5} V^{-4})$.
 
 *References:*
@@ -83,10 +86,12 @@ theorem dual_l2_eq_diag_add_hollowGram {N : ℕ} (hN : 0 < N) (W : Finset ℝ) (
   simp only [Complex.ofReal_re, Complex.add_re, Complex.re_sum] at h
   exact h
 
-/-- Guth–Maynard centered cubic hollow-Gram inequality [GM24, Lemma 4.2]: when $2 N^2 < |W| V^2$
-and $\|u\|_2 = 1$ witnesses $|W| V^2 / N \le \sum_{N < n \le 2N} \|\sum_{t \in W} u(t) n^{it}\|^2$,
-the sixth-power large-values ratio $|W|^3 V^6 / (4 N^3)$ is bounded by the cubic hollow-Gram form
-along $h = H_N u$. -/
+/-- Quadratic-form bound in a fixed vector $h = H_N u$ inspired by [GM24, §4]: when
+$2 N^2 < |W| V^2$ and $\|u\|_2 = 1$ witnesses
+$|W| V^2 / N \le \sum_{N < n \le 2N} \|\sum_{t \in W} u(t) n^{it}\|^2$, the ratio
+$|W|^3 V^6 / (4 N^3)$ is bounded by $\|A h\|_2^2 = \langle h, (N I + H_N) h \rangle$, where $A$ is
+the dyadic phase map (whereas [GM24, Lemma 4.2] bounds the largest singular value using a difference
+of traces). -/
 @[category API, AMS 11 30]
 theorem guth_maynard_cubic_gram_reduction {N : ℕ} (hN : 0 < N) {V : ℝ} (hV : 0 < V)
     (W : Finset ℝ) (u : ℝ → ℂ) (hDiag : 2 * (N : ℝ) ^ (2 : ℕ) < (W.card : ℝ) * V ^ 2)
@@ -114,11 +119,14 @@ theorem mixed_sixth_moment_large_values_bound (W : Finset ℝ) (u w : ℝ → �
   exact (pow_le_pow_left₀ (by positivity) hsum 3).trans
     (DirichletPolynomialLargeValues.cubic_holder_three_two W u w hu hw)
 
-/-- **Montgomery's Large Values Conjecture** [Mo71, Conjecture 9.2; Mo94, p. 142, Conjecture 2;
-GM24, Conjecture 1.5]: for every $\sigma \in (\frac{1}{2}, 1]$, polynomial height exponent
-$K \ge 1$, and $\varepsilon > 0$, there exists $C > 0$ such that for all $N \ge 1$,
-$1 \le T \le N^K$, complex coefficients $\|b_n\| \le 1$, and $1$-separated $W \subseteq [0, T]$
-satisfying $\|D_N(t)\| \ge N^\sigma$ on $W$, one has $|W| \le C \, N^\varepsilon \, N^{2 - 2\sigma}$. -/
+/-- **Montgomery's Large Values Conjecture** in the polynomial-height counting form of
+[GM24, Conjecture 1.5] (whereas [Mo94, p. 142, Conjecture 2] bounds the sum of squared values
+$\sum_{t \in W} \|D_N(t)\|^2$ over the sample points; on the restricted range $T \le N^K$,
+$T^\delta \le N^{K\delta}$ converts a $T^\delta$ loss into $N^\varepsilon$): for every
+$\sigma \in (\frac{1}{2}, 1]$, polynomial height exponent $K \ge 1$, and $\varepsilon > 0$, there
+exists $C > 0$ such that for all $N \ge 1$, $1 \le T \le N^K$, complex coefficients
+$\|b_n\| \le 1$, and $1$-separated $W \subseteq [0, T]$ satisfying $\|D_N(t)\| \ge N^\sigma$ on
+$W$, one has $|W| \le C \, N^\varepsilon \, N^{2 - 2\sigma}$. -/
 @[category research open, AMS 11 30]
 theorem montgomery_large_values_conjecture (σ : ℝ) (hσ : 1 / 2 < σ) (hσ1 : σ ≤ 1)
     (K : ℕ) (hK : 1 ≤ K) (ε : ℝ) (hε : 0 < ε) :

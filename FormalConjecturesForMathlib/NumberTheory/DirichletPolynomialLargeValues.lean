@@ -36,10 +36,13 @@ Montgomery's Large Values Conjecture and the Guth–Maynard large-values theorem
 1. `hollow_gram_expand_complex`: splits the dyadic frequency square
    $\sum_{N < n \le 2N} \|\sum_{t \in W} f(t) n^{it}\|^2$ into its exact diagonal energy
    $N \sum_{t \in W} \|f(t)\|^2$ and hollow phase-difference Gram form.
-2. `centered_cubic_gram_bound` (Guth–Maynard Lemma 4.2 in unit-vector operator form): proves
-   $\frac{|W|^3 V^6}{4 N^3} \le N \|H u\|_2^2 +
+2. `centered_cubic_gram_bound`: quadratic-form bound in a fixed vector inspired by Guth and
+   Maynard (2024, §4), proving
+   $\frac{|W|^3 V^6}{4 N^3} \le N \|h\|_2^2 +
    \sum_{t_1, t_2 \in W} \operatorname{Re}(\overline{h(t_1)} h(t_2) H(t_1, t_2))$
-   whenever $2N^2 < |W| V^2$ and $\|u\|_2 = 1$, without Hermitian eigendecomposition.
+   for $h = H u$ whenever $2N^2 < |W| V^2$ and $\|u\|_2 = 1$; writing $A$ for the dyadic phase map,
+   the right-hand side equals $\|A h\|_2^2 = \langle h, (N I + H) h \rangle$, whereas Guth–Maynard
+   Lemma 4.2 bounds the largest singular value using a difference of traces.
 3. `cubic_holder_three_two`: proves the discrete $(3, 3/2)$ Hölder inequality
    $(\sum_{i \in s} u_i w_i^2)^3 \le (\sum_{i \in s} u_i^3)(\sum_{i \in s} w_i^3)^2$ used to
    combine the fourth moment of $\zeta(1/2 + it)$ with the $L^2$ mean value of a Möbius mollifier.
@@ -153,8 +156,10 @@ theorem hollow_gram_expand_complex (N : ℕ) (W : Finset ℝ) (f : ℝ → ℂ) 
       push_cast
       ring
 
-/-- Guth–Maynard centered cubic hollow-Gram inequality (Lemma 4.2 of `arXiv:2405.20552`) in
-spectral-theorem-free unit-vector form. -/
+/-- Quadratic-form bound in a fixed vector $h = H u$ inspired by Guth and Maynard
+(`arXiv:2405.20552`, §4): writing $A$ for the dyadic phase map, the right-hand side is
+$\|A h\|_2^2 = \langle h, (N I + H) h \rangle$, whereas Lemma 4.2 of Guth and Maynard bounds the
+largest singular value using a difference of traces. -/
 theorem centered_cubic_gram_bound (N : ℕ) (V : ℝ) (W : Finset ℝ) (u : ℝ → ℂ)
     (hN : 0 < N) (_hV : 0 < V) (hDiag : 2 * (N : ℝ) ^ (2 : ℕ) < (W.card : ℝ) * V ^ 2)
     (huNorm : ∑ t ∈ W, ‖u t‖ ^ 2 = 1)
