@@ -217,7 +217,7 @@ $M(r)^\epsilon$)?
 This theorem answers the power-growth example: there is a transcendental entire function
 for which no $\epsilon>0$ and no path to infinity give the divergent quotient, even if
 $\epsilon$ may depend on $f$; see [Ha60].
-The deduction below uses `erdos_514.variants.hayman`.
+It also follows from `erdos_514.variants.hayman` by `not_exists_fast_path`.
 [Be26] gives a separate unconditional Lean proof in
 [`Erdos514.not_parts_iii`](https://github.com/Svyable/erdos-514/blob/b59c5840beb744b0e6587c689b7c4b2c4638c13aa602e6aea2fbf1043672fa72/Solution.lean).
 The source also asks about a general fixed comparison. That reading is addressed by
@@ -232,9 +232,7 @@ theorem erdos_514.parts.iii :
     ¬ ∀ f : ℂ → ℂ, Differentiable ℂ f → Transcendental ℂ[X] f →
       ∃ ε > (0 : ℝ), ∃ γ, IsPathToInfinity γ ∧
         Tendsto (fun t ↦ ‖f (γ t)‖ / maxModulus f ‖γ t‖ ^ ε) atTop atTop := by
-  intro h
-  obtain ⟨f, hf, htrans, hM, hinf, hfin⟩ := erdos_514.variants.hayman
-  exact not_exists_fast_path hM hinf hfin (h f hf htrans)
+  sorry
 
 /-- The general fixed-comparison reading of part (iii): no single divergent comparison
 function $\Phi$, chosen independently of $f$, works for every transcendental entire function.
