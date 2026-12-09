@@ -129,6 +129,155 @@ def HasDTM (n k : ℕ) (p : Pos) : Prop :=
 noncomputable def A (n k : ℕ) : ℕ :=
   {o : Set Pos | ∃ p, HasDTM n k p ∧ o = orbit n p}.ncard
 
+/-! ### Initial terms
+
+To evaluate `A`, we decide `MateIn` by restricting its quantifiers to the board, and we count
+orbits through the finite set of the images of a position under the symmetries. -/
+
+section Terms
+
+deriving instance DecidableEq for Pos
+
+/-- The board as a finite set of squares. -/
+private def board (n : ℕ) : Finset (ℤ × ℤ) :=
+  (Finset.range n ×ˢ Finset.range n).image fun x => ((x.1 : ℤ), (x.2 : ℤ))
+
+@[category API, AMS 5]
+private lemma mem_board {n : ℕ} {s : ℤ × ℤ} : s ∈ board n ↔ OnBoard n s := by
+  simp only [board, OnBoard, Finset.mem_image, Finset.mem_product, Finset.mem_range,
+    Prod.exists, Prod.ext_iff]
+  constructor
+  · rintro ⟨a, b, ⟨ha, hb⟩, h1, h2⟩
+    omega
+  · rintro ⟨h1, h2, h3, h4⟩
+    exact ⟨s.1.toNat, s.2.toNat, by omega⟩
+
+/-- A rook line from `q` to `s` has length at most this bound. -/
+private def slideBound (q s : ℤ × ℤ) : ℕ :=
+  (s.1 - q.1).natAbs + (s.2 - q.2).natAbs + 1
+
+private instance (blk : ℤ × ℤ → Prop) [DecidablePred blk] (q s : ℤ × ℤ) :
+    Decidable (Slide blk q s) :=
+  decidable_of_iff (∃ d ∈ dirs, ∃ k < slideBound q s, 1 ≤ k ∧
+      s = (q.1 + k * d.1, q.2 + k * d.2) ∧
+        ∀ j < k, 1 ≤ j → ¬ blk (q.1 + j * d.1, q.2 + j * d.2)) <| by
+    refine ⟨fun ⟨d, hd, k, _, h1, hs, h⟩ => ⟨d, hd, k, h1, hs, fun j h1 hj => h j hj h1⟩,
+      fun ⟨d, hd, k, h1, hs, h⟩ => ⟨d, hd, k, ?_, h1, hs, fun j hj h1 => h j h1 hj⟩⟩
+    simp only [dirs, List.mem_cons, List.not_mem_nil, or_false] at hd
+    rcases hd with rfl | rfl | rfl | rfl <;> simp [slideBound, hs]
+
+private instance (wk q b : ℤ × ℤ) : Decidable (Attacked wk q b) :=
+  inferInstanceAs (Decidable (Slide _ _ _))
+
+private instance (a b : ℤ × ℤ) : Decidable (KAdj a b) := inferInstanceAs (Decidable (_ ∧ _))
+
+private instance (n : ℕ) (s : ℤ × ℤ) : Decidable (OnBoard n s) :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+private instance (n : ℕ) (wk wr bk b : ℤ × ℤ) : Decidable (BMove n wk wr bk b) :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+private instance (n : ℕ) (wk wr bk wk' wr' : ℤ × ℤ) : Decidable (WMove n wk wr bk wk' wr') :=
+  inferInstanceAs (Decidable (_ ∨ _))
+
+private instance (n : ℕ) (p : Pos) : Decidable (Legal n p) :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+@[category API, AMS 5]
+private lemma bMove_board {n : ℕ} {wk wr bk b : ℤ × ℤ} (h : BMove n wk wr bk b) : b ∈ board n :=
+  mem_board.2 h.1
+
+/-- A move of the rook side moves either the king or the rook to a square on the board. -/
+@[category API, AMS 5]
+private lemma exists_wMove {n : ℕ} {wk wr bk : ℤ × ℤ} (P : ℤ × ℤ → ℤ × ℤ → Prop) :
+    (∃ a b, WMove n wk wr bk a b ∧ P a b) ↔
+      (∃ a ∈ board n, WMove n wk wr bk a wr ∧ P a wr) ∨
+        ∃ b ∈ board n, WMove n wk wr bk wk b ∧ P wk b := by
+  constructor
+  · rintro ⟨a, b, h, hP⟩
+    obtain ⟨rfl, ha, -⟩ | ⟨rfl, hb, -⟩ := id h
+    exacts [.inl ⟨a, mem_board.2 ha, h, hP⟩, .inr ⟨b, mem_board.2 hb, h, hP⟩]
+  · rintro (⟨a, -, h⟩ | ⟨b, -, h⟩) <;> exact ⟨_, _, h⟩
+
+private def decMateIn (n : ℕ) : (k : ℕ) → (p : Pos) → Decidable (MateIn n k p)
+  | 0, p => decidable_of_iff
+      (¬ p.wtm ∧ Attacked p.wk p.wr p.bk ∧ ¬ ∃ b ∈ board n, BMove n p.wk p.wr p.bk b) <| by
+    simp only [MateIn]
+    exact and_congr_right' <| and_congr_right' <| not_congr
+      ⟨fun ⟨b, _, h⟩ => ⟨b, h⟩, fun ⟨b, h⟩ => ⟨b, bMove_board h, h⟩⟩
+  | k + 1, p =>
+    have := decMateIn n k
+    decidable_of_iff (MateIn n k p ∨ if p.wtm then
+        (∃ a ∈ board n, WMove n p.wk p.wr p.bk a p.wr ∧ MateIn n k ⟨a, p.wr, p.bk, false⟩) ∨
+          ∃ b ∈ board n, WMove n p.wk p.wr p.bk p.wk b ∧ MateIn n k ⟨p.wk, b, p.bk, false⟩
+      else
+        (∃ b ∈ board n, BMove n p.wk p.wr p.bk b ∧ b ≠ p.wr) ∧
+          ∀ b ∈ board n, BMove n p.wk p.wr p.bk b →
+            b ≠ p.wr ∧ MateIn n k ⟨p.wk, p.wr, b, true⟩) <| by
+    simp only [MateIn]
+    rw [exists_wMove (fun a b => MateIn n k ⟨a, b, p.bk, false⟩)]
+    refine or_congr_right ?_
+    split
+    · rfl
+    · exact and_congr ⟨fun ⟨b, _, h⟩ => ⟨b, h⟩, fun ⟨b, h⟩ => ⟨b, bMove_board h.1, h⟩⟩
+        ⟨fun h b hb => h b (bMove_board hb) hb, fun h b _ => h b⟩
+
+private instance (n k : ℕ) (p : Pos) : Decidable (MateIn n k p) := decMateIn n k p
+
+private instance (n k : ℕ) (p : Pos) : Decidable (HasDTM n k p) :=
+  decidable_of_iff (Legal n p ∧ MateIn n k p ∧ ∀ j < k, ¬ MateIn n j p) <| by
+    simp only [HasDTM, IsLeast, lowerBounds, Set.mem_ofPred_eq]
+    exact and_congr_right' <| and_congr_right'
+      ⟨fun h j hj => not_lt.1 fun h' => h j h' hj, fun h j hj hj' => absurd hj (not_lt.2 (h hj'))⟩
+
+/-- All positions with the three pieces on the board. -/
+private def allPos (n : ℕ) : Finset Pos :=
+  (board n ×ˢ board n ×ˢ board n ×ˢ (Finset.univ : Finset Bool)).map
+    ⟨fun x => ⟨x.1, x.2.1, x.2.2.1, x.2.2.2⟩, by rintro ⟨_, _, _, _⟩ ⟨_, _, _, _⟩ ⟨⟩; rfl⟩
+
+/-- The orbit of a position as a finite set. -/
+private def orbitFin (n : ℕ) (p : Pos) : Finset Pos :=
+  Finset.univ.image fun i => mapPos n i p
+
+@[category API, AMS 5]
+private lemma A_eq_card (n k : ℕ) :
+    A n k = (((allPos n).filter (HasDTM n k)).image (orbitFin n)).card := by
+  have : {o : Set Pos | ∃ p, HasDTM n k p ∧ o = orbit n p} =
+      (fun F : Finset Pos => (F : Set Pos)) ''
+        ↑(((allPos n).filter (HasDTM n k)).image (orbitFin n)) := by
+    ext o
+    simp only [Set.mem_ofPred_eq, Set.mem_image, Finset.coe_image, Finset.coe_filter,
+      exists_exists_and_eq_and]
+    constructor
+    · rintro ⟨p, hp, rfl⟩
+      refine ⟨p, ⟨?_, hp⟩, ?_⟩
+      · obtain ⟨⟨h1, h2, h3, -⟩, -⟩ := hp
+        simp only [allPos, Finset.mem_map, Finset.mem_product, Finset.mem_univ, and_true]
+        exact ⟨(p.wk, p.wr, p.bk, p.wtm), ⟨mem_board.2 h1, mem_board.2 h2, mem_board.2 h3⟩, rfl⟩
+      · ext q; simp [orbitFin, orbit]
+    · rintro ⟨p, ⟨-, hp⟩, rfl⟩
+      exact ⟨p, hp, by ext q; simp [orbitFin, orbit]⟩
+  rw [A, this, Set.ncard_image_of_injective _ Finset.coe_injective, Set.ncard_coe_finset]
+
+-- The tests below check all `2 * n ^ 6` placements of the pieces in the kernel.
+
+@[category test, AMS 5]
+theorem a_3_0 : A 3 0 = 2 := by
+  rw [A_eq_card]
+  decide +kernel
+
+@[category test, AMS 5]
+theorem a_3_1 : A 3 1 = 4 := by
+  rw [A_eq_card]
+  decide +kernel
+
+@[category test, AMS 5]
+theorem a_4_0 : A 4 0 = 5 := by
+  rw [A_eq_card]
+  decide +kernel
+
+end Terms
+
 @[category test, AMS 5]
 theorem kAdj_example : KAdj (0, 0) (1, 1) := by
   unfold KAdj
