@@ -67,12 +67,14 @@ def erdos_160.better_upper.answer : ℕ → ℝ := sorry
 /--
 Estimate $h(n)$ by finding a better upper bound.
 
-The best recorded upper bound is `erdos_160.variants.upper_hu25`.
+The best recorded upper bounds are `erdos_160.variants.upper_hu25` and the exponent
+$\frac 1 4 + o(1)$ of Shi and Dong [ShDo26]. The question asks for an upper bound that is
+$o(N^{\frac 1 4})$, which goes beyond both.
 -/
 @[category research open, question value, AMS 5 51]
 theorem erdos_160.better_upper :
     (fun n => (erdos_160.h n : ℝ)) =O[atTop] erdos_160.better_upper.answer ∧
-    erdos_160.better_upper.answer =o[atTop] fun n => (n : ℝ) ^ ((2 : ℝ) / 3) := by
+    erdos_160.better_upper.answer =o[atTop] fun n => (n : ℝ) ^ ((1 : ℝ) / 4) := by
   sorry
 
 /--
@@ -93,14 +95,15 @@ def erdos_160.better_lower.answer : ℕ → ℝ := sorry
 /--
 Estimate $h(n)$ by finding a better lower bound.
 
-The best recorded lower bound is `erdos_160.variants.lower_blsi23`.
+The best recorded lower bound is `erdos_160.variants.lower_blsi23`, of the shape
+$\exp(c(\log N)^{\frac 1 9})$ for some $c > 0$. The question asks for a lower bound that grows
+faster than $\exp(c(\log N)^{\frac 1 9})$ for every $c > 0$, so an improvement of the constant
+$c$ alone does not count.
 -/
 @[category research open, question value, AMS 5 51]
-theorem erdos_160.better_lower:
+theorem erdos_160.better_lower :
     (erdos_160.better_lower.answer =O[atTop] fun n => (erdos_160.h n : ℝ)) ∧
-    ∀ c > 0,
-    (fun (n : ℕ) => exp (c * log n ^ ((1 : ℝ) / 12))) =O[atTop] (fun n => (erdos_160.h n : ℝ)) →
-    ∀ c > 0, (fun (n : ℕ) => exp (c * log n ^ ((1 : ℝ) / 12))) =o[atTop]
+    ∀ c > 0, (fun (n : ℕ) => exp (c * log n ^ ((1 : ℝ) / 9))) =o[atTop]
       erdos_160.better_lower.answer := by
   sorry
 
