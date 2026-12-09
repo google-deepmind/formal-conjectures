@@ -270,20 +270,20 @@ Use `@[formal_proof using <kind> at "link"]` where `<kind>` is one of:
 - `other_system` — formally proved in another formal system (Rocq, Isabelle,
   etc.).
 
-For a `research solved` problem, new `formal_proof` links must point to a Palomar entry at
-`https://palomar-registry.org/entry.html?id=...`. This requirement applies only to
-`formal_proof` links; the `research solved` category alone does not require an entry.
-If no entry exists, submit one and wait for it to be accepted before adding the link.
-The attribute checks the URL's shape, not whether the entry exists. This also applies to
-conditional formal proofs.
-Existing proofs without a Palomar entry can disable this check for one declaration
-with `set_option linter.style.formal_proof_palomar false in` before its docstring.
-The other formal proof checks remain enabled.
+For a `research solved` problem with `formal_proof` annotations, at least one link must point
+to a Palomar entry at `https://palomar-registry.org/entry.html?id=...`. This requirement
+applies only to `formal_proof` links; the `research solved` category alone does not require an
+entry. If no entry exists, submit one and wait for it to be accepted before adding the link.
+The linter checks the URL's shape, not whether the entry exists. Violations are errors. This
+also applies to conditional formal proofs. Once a declaration has a Palomar entry link, sibling
+non-Palomar `formal_proof` links on the same declaration are accepted without disabling the
+linter. Existing proofs without a Palomar entry can disable this check for one declaration
+with `set_option linter.style.formal_proof_palomar false in` before its docstring. The other
+formal proof checks remain enabled.
 
 Do not replace an existing GitHub `formal_proof` link with a Palomar link. Add the Palomar
-`formal_proof` attribute in addition to it, and keep the declaration's existing
-`set_option linter.style.formal_proof_palomar false in` so the linter accepts the retained
-GitHub link.
+`formal_proof` attribute in addition to it. Once both are present, remove any
+`set_option linter.style.formal_proof_palomar false in` that was only there for the GitHub link.
 
 ```lean
 @[category research solved, AMS 11, formal_proof using lean4 at
