@@ -110,7 +110,6 @@ theorem erdos_367.variants.higher_full_parts :
         ((∏ m ∈ .Ico n (n + k), B r m : ℕ) / (n : ℝ) ^ (1 + ε) |>.toEReal)) = ⊤ := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 For $r = 5$: for every $k \geq 2$ and $\epsilon > 0$ there are infinitely many $n$ with
 $\prod_{n \leq m < n+k} B_5(m) \geq n^{5/4 - \epsilon}$.
@@ -127,14 +126,13 @@ $5/4 = r/(r-1)$ cannot be improved (compare de Weger and van de Woestijne, 1999,
 there for the $k$-th-power-free part; the same radical argument applies to $B_r$).
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/mnn31/erdos-lean/blob/4d577d5396eefc68a6a13e6472fa298484608a5a/ErdosLean/Erdos367OddR5.lean"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000004&version=1"]
 theorem erdos_367.variants.five_full_lower :
     ∀ k : ℕ, 2 ≤ k → ∀ ε : ℝ, 0 < ε →
       ∃ᶠ n : ℕ in atTop,
         (n : ℝ) ^ ((5 : ℝ) / 4 - ε) ≤ ((∏ m ∈ .Ico n (n + k), B 5 m : ℕ) : ℝ) := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 For $r = 3$: for every $k \geq 2$ and $\epsilon > 0$ there are infinitely many $n$ with
 $\prod_{n \leq m < n+k} B_3(m) \geq n^{3/2 - \epsilon}$.
@@ -148,14 +146,13 @@ method of Danilov and Elkies. Together with the upper bound $3/2$ under $abc$ no
 this gives exponent exactly $3/2$ for $r = 3$ under $abc$.
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/mnn31/erdos-lean/blob/4d577d5396eefc68a6a13e6472fa298484608a5a/ErdosLean/Erdos367OddR5.lean"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000004&version=1"]
 theorem erdos_367.variants.three_full_lower :
     ∀ k : ℕ, 2 ≤ k → ∀ ε : ℝ, 0 < ε →
       ∃ᶠ n : ℕ in atTop,
         (n : ℝ) ^ ((3 : ℝ) / 2 - ε) ≤ ((∏ m ∈ .Ico n (n + k), B 3 m : ℕ) : ℝ) := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 For every odd $r \geq 5$, every $k \geq 2$ and every $\epsilon > 0$ there are infinitely many
 $n$ with
@@ -171,7 +168,7 @@ $P$ is Langevin's (Langevin 2001, Theorems 2 and 3), and the Hensel step is the 
 from the forum post of Hughes; the new ingredient is combining the two.
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/mnn31/erdos-lean/blob/4d577d5396eefc68a6a13e6472fa298484608a5a/ErdosLean/Erdos367OddR5.lean"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000004&version=1"]
 theorem erdos_367.variants.odd_full_lower :
     ∀ r k : ℕ, 5 ≤ r → Odd r → 2 ≤ k → ∀ ε : ℝ, 0 < ε →
       ∃ᶠ n : ℕ in atTop,
@@ -179,7 +176,6 @@ theorem erdos_367.variants.odd_full_lower :
           ((∏ m ∈ .Ico n (n + k), B r m : ℕ) : ℝ) := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 For every even $r \geq 2$ and every $k \geq 2$, every $\epsilon < 1/(r-1)$ works in
 `erdos_367.variants.higher_full_parts`:
@@ -193,7 +189,7 @@ As $x \to \infty$ with $L$ fixed this gives the exponent $1 + r^{-1} + \cdots + 
 $L \to \infty$ gives $r/(r-1)$.
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/mnn31/erdos-lean/blob/4d577d5396eefc68a6a13e6472fa298484608a5a/ErdosLean/Erdos367EvenR.lean"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000004&version=1"]
 theorem erdos_367.variants.higher_full_parts_even :
     ∀ r k : ℕ, 2 ≤ r → Even r → 2 ≤ k → ∀ ε : ℝ, ε < 1 / ((r : ℝ) - 1) →
       atTop.limsup (fun n ↦
