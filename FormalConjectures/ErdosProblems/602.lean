@@ -159,7 +159,33 @@ theorem erdos_602.variants.countable_index :
       (∀ i j, i ≠ j → (A i ∩ A j).Finite) →
       (∀ i j, i ≠ j → Set.ncard (A i ∩ A j) ≠ 1) →
       HasPropertyB ℕ A := by
-  sorry
+  classical
+  intro α A hA _ _
+  have hfresh (n : ℕ) (s : Finset α) : ∃ x ∈ A (n / 2), x ∉ s :=
+    ((hA (n / 2)).2.sdiff s.finite_toSet).nonempty
+  choose pick hmem hnew using hfresh
+  let used : ℕ → Finset α :=
+    Nat.rec (motive := fun _ => Finset α) ∅ fun n s => insert (pick n s) s
+  let x (n : ℕ) := pick n (used n)
+  have hmono : Monotone used := monotone_nat_of_le_succ fun n =>
+    Finset.subset_insert (x n) (used n)
+  have hne {m n : ℕ} (hmn : m < n) : x m ≠ x n := by
+    intro heq
+    have hm : x m ∈ used (m + 1) := Finset.mem_insert_self (x m) (used m)
+    have hn : x m ∈ used n := hmono (Nat.succ_le_of_lt hmn) hm
+    rw [heq] at hn
+    exact hnew n (used n) hn
+  refine ⟨fun z => if ∃ j, x (2 * j) = z then 0 else 1, fun i h => ?_⟩
+  have he : ∃ j, x (2 * j) = x (2 * i) := ⟨i, rfl⟩
+  have ho : ¬ ∃ j, x (2 * j) = x (2 * i + 1) := by
+    rintro ⟨j, hj⟩
+    rcases lt_or_gt_of_ne (show 2 * j ≠ 2 * i + 1 by omega) with hlt | hgt
+    · exact hne hlt hj
+    · exact hne hgt hj.symm
+  have hx (n : ℕ) (e : n / 2 = i) : x n ∈ A i := e ▸ hmem n (used n)
+  apply (show (0 : Fin 2) ≠ 1 by decide)
+  simpa only [if_pos he, if_neg ho] using
+    h _ (hx (2 * i) (by omega)) _ (hx (2 * i + 1) (by omega))
 
 /--
 **Intersections of size ≥ 2 suffice.**
