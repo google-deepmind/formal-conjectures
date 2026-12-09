@@ -24,7 +24,8 @@ public import FormalConjecturesUtil
 The *diversity* of a family `ℱ` is `γ(ℱ) = |ℱ| - Δ(ℱ)`, where `Δ(ℱ)` is the largest number of
 members of `ℱ` that contain a common point. Frankl and Wang conjectured that every intersecting
 family `ℱ` of `k`-subsets of `[n]` with `n > 4 k` satisfies `γ(ℱ) ≤ C(n - 3, k - 2)`. Frankl and
-Wang proved this for `n > 10 k`, and the paper below proves it for `n ≥ 4 k` when `n ≥ 6000`.
+Wang proved this for `n > 10 k`, and the paper below proves it for `n ≥ 4 k` when `n ≥ 6000`,
+so the conjecture remains open for `4 k < n < 6000`.
 
 *Reference:* [arxiv/2612.08871](https://arxiv.org/abs/2612.08871)
 **Maximum diversity of intersecting families**
@@ -45,27 +46,6 @@ of `[n]`, then `γ(ℱ) ≤ C(n - 3, k - 2)`.
 -/
 @[category research open, AMS 5]
 theorem diversity_le_choose (n k : ℕ) (hk : 2 ≤ k) (hn : 4 * k < n)
-    (ℱ : Finset (Finset (Fin n))) (hℱ : (ℱ : Set (Finset (Fin n))).Intersecting)
-    (hsize : ∀ F ∈ ℱ, F.card = k) :
-    diversity ℱ ≤ (n - 3).choose (k - 2) := by
-  sorry
-
-/--
-Frankl and Wang proved the bound for `n > 10 k`.
--/
-@[category research solved, AMS 5]
-theorem diversity_le_choose.variants.ten (n k : ℕ) (hk : 2 ≤ k) (hn : 10 * k < n)
-    (ℱ : Finset (Finset (Fin n))) (hℱ : (ℱ : Set (Finset (Fin n))).Intersecting)
-    (hsize : ∀ F ∈ ℱ, F.card = k) :
-    diversity ℱ ≤ (n - 3).choose (k - 2) := by
-  sorry
-
-/--
-The paper proves the bound for `n ≥ 4 k` whenever `n ≥ 6000`.
--/
-@[category research solved, AMS 5]
-theorem diversity_le_choose.variants.large (n k : ℕ) (hk : 2 ≤ k) (hn : 4 * k ≤ n)
-    (h6000 : 6000 ≤ n)
     (ℱ : Finset (Finset (Fin n))) (hℱ : (ℱ : Set (Finset (Fin n))).Intersecting)
     (hsize : ∀ F ∈ ℱ, F.card = k) :
     diversity ℱ ≤ (n - 3).choose (k - 2) := by
