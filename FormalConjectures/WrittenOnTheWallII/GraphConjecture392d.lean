@@ -26,6 +26,8 @@ public import FormalConjecturesUtil
 The register (checked 9 December 2026) lists this conjecture as open. Rithin Nagaraj proved it in a
 preprint with a Lean 4 proof (Mathlib):
 [doi:10.5281/zenodo.24863696](https://doi.org/10.5281/zenodo.24863696).
+Zixuan He gave an earlier proof, without Lean:
+[doi:10.5281/zenodo.24670163](https://doi.org/10.5281/zenodo.24670163).
 -/
 
 @[expose] public section
