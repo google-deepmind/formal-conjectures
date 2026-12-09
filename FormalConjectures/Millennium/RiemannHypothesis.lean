@@ -156,15 +156,4 @@ theorem extended_riemann_hypothesis.variants.rat_iff_riemannHypothesis :
     rw [this] at h0
     linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
 
-/-- The **Extended Riemann Hypothesis for abelian number fields**. If $K/\mathbb{Q}$ is abelian,
-then $\zeta_K(s) = \prod_{\chi} L(s, \chi)$, where $\chi$ runs over the group of Dirichlet
-characters associated to $K$ (L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed.,
-Graduate Texts in Mathematics 83, Springer, 1997, Theorem 4.3). Combined with
-`GRH.generalized_riemann_hypothesis`, this implies `ExtendedRiemannHypothesis K`. The
-factorisation is not in Mathlib, so the implication is not proved here. -/
-@[category research solved, AMS 11]
-theorem extended_riemann_hypothesis.variants.isAbelianGalois (K : Type*) [Field K] [NumberField K]
-    [IsAbelianGalois ℚ K] : ExtendedRiemannHypothesis K := by
-  sorry
-
 end ERH
