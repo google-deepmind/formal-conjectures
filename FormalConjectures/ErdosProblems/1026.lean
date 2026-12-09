@@ -64,6 +64,7 @@ def admissibleConstants : Set ℝ :=
     (∀ i, 0 < x i) →
     ∃ S ∈ monotonicSubsequenceSums x, (c - ε) / Real.sqrt (n : ℝ) * (∑ i, x i) ≤ S}
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $x_1,\ldots,x_n$ be a sequence of distinct real numbers. Determine
 $$
@@ -90,14 +91,17 @@ and is also implicit in work of Wagner [Wa17]. A proof was given and formalised 
 (see the comments), with an alternative proof provided by Chan. In particular, this shows that
 $c=1$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos1026_Complete/Bridge_Erdos1026.lean#L559"]
 theorem erdos_1026 : IsGreatest admissibleConstants 1 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 A construction of Cambie in the comments shows that $c\leq 1$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos1026_Complete/Bridge_Erdos1026.lean#L211"]
 theorem erdos_1026.variants.upper_bound : 1 ∈ upperBounds admissibleConstants := by
   sorry
 
@@ -109,11 +113,13 @@ $(\sqrt{2}+o(1))\sqrt{n}$ many monotonic subsequences, whence $c\geq 1/\sqrt{2}$
 theorem erdos_1026.variants.lower_bound : 1 / Real.sqrt 2 ∈ admissibleConstants := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Hanani [Ha57] showed that every sequence is the disjoint union of at most
 $(\sqrt{2}+o(1))\sqrt{n}$ many monotonic subsequences.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos1026_Complete/Bridge_Erdos1026.lean#L170"]
 theorem erdos_1026.variants.hanani (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ n : ℕ in atTop, ∀ x : Fin n → ℝ, Function.Injective x →
       ∃ (m : ℕ) (I : Fin m → Finset (Fin n)),
