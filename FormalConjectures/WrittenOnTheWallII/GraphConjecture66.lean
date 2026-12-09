@@ -23,7 +23,7 @@ public import FormalConjecturesUtil
 
 *References:*
 - [E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
-- [D. Bhattacharjee, Conjecture 66 of Graffiti.pc is false](https://hexagonmath.org/pdf/2610.00501v1)
+- [D. Bhattacharjee, A counterexample to a conjecture of Graffiti.pc on the forest number](https://hexagonmath.org/pdf/2610.00501v1)
 
 The conjecture bounds the forest number $f(G)$ of a connected graph from below by
 $2\lceil \mathrm{em}(\overline G)/\deg_{\mathrm{avg}}(G)\rceil$, where $\mathrm{em}$ is the
@@ -56,12 +56,12 @@ def IsEvenMode {α : Type*} [Fintype α] (H : SimpleGraph α) [DecidableRel H.Ad
   0 < freq H d ∧ Even d ∧
     ∀ k, 0 < freq H k → Even k → freq H k ≤ freq H d ∧ (freq H k = freq H d → d ≤ k)
 
-/-- `d` is the even mode of `H` in the second reading: the smallest degree among the most
-frequent degrees overall, required to be even. -/
+/-- `d` is the even mode of `H` in the second reading: the smallest even degree among the
+degrees of greatest frequency overall. -/
 def IsEvenModeGlobal {α : Type*} [Fintype α] (H : SimpleGraph α) [DecidableRel H.Adj]
     (d : ℕ) : Prop :=
   0 < freq H d ∧ Even d ∧
-    ∀ k, 0 < freq H k → freq H k ≤ freq H d ∧ (freq H k = freq H d → d ≤ k)
+    ∀ k, 0 < freq H k → freq H k ≤ freq H d ∧ (Even k → freq H k = freq H d → d ≤ k)
 
 /-- The conjectured bound at degree `d`, as a real number:
 $d / \deg_{\mathrm{avg}}(G)$ with $\deg_{\mathrm{avg}}(G)=2|E|/|V|$. -/
@@ -221,11 +221,11 @@ lemma mode_global : IsEvenModeGlobal graphᶜ 34 := by
   refine ⟨by omega, by decide, ?_⟩
   intro k hk
   by_cases k34 : k = 34
-  · subst k34; exact ⟨le_rfl, fun _ => le_rfl⟩
+  · subst k34; exact ⟨le_rfl, fun _ _ => le_rfl⟩
   by_cases k33 : k = 33
-  · subst k33; rw [h33, h34]; exact ⟨by omega, fun h => by omega⟩
+  · subst k33; rw [h33, h34]; exact ⟨by omega, fun _ _ => by omega⟩
   by_cases k24 : k = 24
-  · subst k24; rw [h24, h34]; exact ⟨by omega, fun h => by omega⟩
+  · subst k24; rw [h24, h34]; exact ⟨by omega, fun _ _ => by omega⟩
   exfalso
   have : freq graphᶜ k = 0 := by
     unfold freq
@@ -237,7 +237,7 @@ lemma mode_global : IsEvenModeGlobal graphᶜ 34 := by
 @[category API, AMS 5]
 lemma mode : IsEvenMode graphᶜ 34 := by
   obtain ⟨h0, he, h⟩ := mode_global
-  exact ⟨h0, he, fun k hk _ => h k hk⟩
+  exact ⟨h0, he, fun k hk heven => ⟨(h k hk).1, (h k hk).2 heven⟩⟩
 
 /-- The ratio `em / degavg` equals `629/48`, between `13` and `14`. -/
 @[category API, AMS 5]
@@ -251,7 +251,7 @@ end Counterexample
 
 open Counterexample
 /-- Graffiti.pc Conjecture 66 as printed (ceiling, first reading of the even mode) is false. -/
-@[category research solved, question, AMS 5]
+@[category research solved, AMS 5]
 theorem conjecture66 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj]
       (_ : G.Connected) (d : ℕ), IsEvenMode Gᶜ d →
@@ -265,7 +265,7 @@ theorem conjecture66 :
   omega
 
 /-- The ceiling version with the second reading of the even mode is false. -/
-@[category research solved, question, AMS 5]
+@[category research solved, AMS 5]
 theorem conjecture66_global :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj]
       (_ : G.Connected) (d : ℕ), IsEvenModeGlobal Gᶜ d →
@@ -279,7 +279,7 @@ theorem conjecture66_global :
   omega
 
 /-- The floor version with the first reading of the even mode is false. -/
-@[category research solved, question, AMS 5]
+@[category research solved, AMS 5]
 theorem conjecture66_floor :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj]
       (_ : G.Connected) (d : ℕ), IsEvenMode Gᶜ d →
@@ -294,7 +294,7 @@ theorem conjecture66_floor :
 
 /-- The floor version with the second reading of the even mode is false. All four readings
 fail simultaneously at the 37-vertex graph above. -/
-@[category research solved, question, AMS 5]
+@[category research solved, AMS 5]
 theorem conjecture66_floor_global :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj]
       (_ : G.Connected) (d : ℕ), IsEvenModeGlobal Gᶜ d →
