@@ -110,8 +110,8 @@ $kn + 1$, then $n$ is prime. -/
 theorem conjecture : ∀ n : ℕ, 2 ≤ n → a n = A46800 n → n.Prime := by
   sorry
 
-/-- The equivalent form in the OEIS entry: $a(n) < A46800(n)$ for every composite $n$. -/
-@[category research open, AMS 11]
+/-- The equivalent form asked in the OEIS entry: is $a(n) < A46800(n)$ for every composite $n$? -/
+@[category research open, question, AMS 11]
 theorem conjecture_lt : ∀ n : ℕ, 2 ≤ n → ¬ n.Prime → a n < A46800 n := by
   sorry
 
