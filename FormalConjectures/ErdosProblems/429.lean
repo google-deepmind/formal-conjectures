@@ -38,18 +38,18 @@ namespace Erdos429
 
 set_option linter.style.formal_proof_palomar false in
 /--
-Is it true that, if $A\subseteq \mathbb{N}$ is sparse enough and does not cover all residue
-classes modulo $p$ for any prime $p$, then there exists some $n\in \mathbb{Z}$ such that $n+a$ is
-prime for all $a\in A$?
+Is it true that, if a set $A \subseteq \mathbb{N} \setminus \{0\}$ of positive integers is sparse
+enough and does not cover all residue classes modulo $p$ for any prime $p$, then there exists some
+$n \in \mathbb{Z}$ such that $n + a$ is prime for all $a \in A$?
 
 Weisenberg [We24] has shown the answer is no: $A$ can be arbitrarily sparse and missing at
-least one residue class modulo every prime $p$, and yet $A+n$ is not contained in the primes
-for any $n\in \mathbb{Z}$. (Weisenberg gives several constructions of such an $A$.)
+least one residue class modulo every prime $p$, and yet $A + n$ is not contained in the primes
+for any $n \in \mathbb{Z}$. (Weisenberg gives several constructions of such an $A$.)
 -/
 @[category research solved, question, AMS 11, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/1d7b3f00780b85ed0462e79a1cd5650ee9055655/src/v4.29.1/ErdosProblems/Erdos429.lean"]
 theorem erdos_429 :
     ¬ ∃ f : ℕ → ℕ, Tendsto f atTop atTop ∧
-      ∀ A : Set ℕ, A.Infinite → (∀ N, (A ∩ Set.Icc 1 N).ncard ≤ f N) →
+      ∀ A : Set ℕ, 0 ∉ A → A.Infinite → (∀ N, (A ∩ Set.Icc 1 N).ncard ≤ f N) →
         (∀ p : ℕ, p.Prime → ∃ b : ZMod p, ∀ a ∈ A, (a : ZMod p) ≠ b) →
         ∃ n : ℤ, ∀ a ∈ A, (n + a).toNat.Prime := by
   sorry
