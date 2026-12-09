@@ -51,7 +51,7 @@ The values of this attribute are
 ### Overview
 Provides information about the existence of a formal proof for a statement.
 This is independent of the category attribute and can be used with any category.
-On a `research solved` problem, the link must point to a Palomar entry.
+On a `research solved` problem, at least one `formal_proof` link must point to a Palomar entry.
 
 ### Values
 - `@[formal_proof using formal_conjectures at "link"]` : formally proved in this repository.
@@ -197,7 +197,7 @@ about it (bounds, exact values): those may get a separate annotation later.
 
 register_option linter.style.formal_proof_palomar : Bool := {
   defValue := true
-  descr := "require Palomar entry links for formal proofs of solved research problems"
+  descr := "require at least one Palomar entry link for formal proofs of solved research problems"
 }
 
 namespace ProblemAttributes
@@ -399,13 +399,15 @@ private def isPalomarEntryLink (link : String) : Bool :=
     | _ => false
   | _ => false
 
-/-- Requires Palomar entry links for solved research problems. Both attributes call this so
-the check runs whichever of `category` and `formal_proof` is applied second. -/
+private def palomarLinkErrorMsg : String :=
+  "A `formal_proof` annotation on a `research solved` problem must link to a \
+    Palomar entry (https://palomar-registry.org/entry.html?id=...)."
+
+/-- Requires a `formal_proof` link on a solved research problem to point to a Palomar entry. -/
 def checkFormalProofLink (cat : Category) (link : String) : CoreM Unit := do
   unless linter.style.formal_proof_palomar.get (← getOptions) do return
   if cat == .research .solved && !isPalomarEntryLink link then
-    throwError "A `formal_proof` annotation on a `research solved` problem must link to a \
-      Palomar entry (https://palomar-registry.org/entry.html?id=...)."
+    throwError palomarLinkErrorMsg
 
 /-- Convert from a syntax node to a term of type `Category` and annotate the syntax
 with the corresponding name's docstring. -/
@@ -482,9 +484,8 @@ initialize Lean.registerBuiltinAttribute {
     -- `checkNotOpenIfSorryFree`, which runs once the command has finished.
     if (questionExt.getState (← getEnv)).contains decl then
       checkQuestionCategory decl status
-    for tag in formalProofExt.getState (← getEnv) do
-      if tag.declName == decl then
-        checkFormalProofLink status tag.proofLink
+    -- Palomar link checking runs in `formalProofPalomarLinter` once all attributes on the command
+    -- have been applied.
     addCategoryEntry decl status oldDoc
   applicationTime := .afterTypeChecking
 }
@@ -499,9 +500,10 @@ Usage: `@[formal_proof using <kind> at "<link>"]` where `<kind>` is one of:
 - `lean4` : formally proved in Lean 4 elsewhere (e.g. Mathlib).
 - `other_system` : formally proved in another formal system (Roqc, Isabelle, Lean 3, HOL, etc.)
 
-On a `research solved` problem, the link must point to a Palomar entry at
-`https://palomar-registry.org/entry.html?id=...`. This checks the URL's shape,
-not the existence or contents of the entry.
+On a `research solved` problem with `formal_proof` annotations, at least one link must point to a
+Palomar entry at `https://palomar-registry.org/entry.html?id=...`. Once a declaration has a
+Palomar link, sibling non-Palomar links on the same declaration are allowed without disabling the
+linter. This checks the URL's shape, not the existence or contents of the entry.
 For an existing proof without a Palomar entry, disable only this check locally with
 `set_option linter.style.formal_proof_palomar false in` before the declaration.
 
@@ -549,9 +551,6 @@ private def addFormalProofAttribute (decl : Name) (stx : Syntax) : AttrM Unit :=
     let condName ← resolveGlobalConstNoOverload c.raw
     Elab.addConstInfo c.raw condName
     return condName
-  for tag in categoryExt.getState env do
-    if tag.declName == decl then
-      withRef link <| checkFormalProofLink tag.category link.getString
   -- Warn if this is attached to a `research open` problem. `formal_proof` asserts
   -- that a proof of this statement exists, which contradicts calling it open; a
   -- conditional result about an open problem belongs on a `research solved`
@@ -582,6 +581,78 @@ initialize Lean.registerBuiltinAttribute {
   add := fun decl stx _attrKind => addFormalProofAttribute decl stx
   applicationTime := .afterTypeChecking
 }
+
+private def isPalomarRelevantAttr (att : Syntax) : Bool :=
+  att.isOfKind ``Parser.Term.attrInstance &&
+    (att[1].isOfKind ``Category_attr || att[1].isOfKind ``FormalProof_attr)
+
+/-- Logs an error if `declName` is a `research solved` problem with at least one `formal_proof`
+annotation and none of them links to a Palomar entry. -/
+private def checkDeclPalomarLinks (ref : Syntax) (declName : Name) :
+    Command.CommandElabM Unit := do
+  let env ← getEnv
+  unless (categoryExt.getState env).toArray.any fun tag =>
+      tag.declName == declName && tag.category == .research .solved do
+    return
+  let proofTags := (formalProofExt.getState env).toArray.filter (·.declName == declName)
+  if !proofTags.isEmpty && !proofTags.any (fun tag => isPalomarEntryLink tag.proofLink) then
+    logErrorAt ref palomarLinkErrorMsg
+
+/-- Unwraps stacked `... in` command prefixes so `set_option` and `open` stay in scope even when
+nested inside prefixes such as `open scoped Classical in` or `omit h in`. -/
+private partial def withCommandIn (cmd : Command.CommandElab) : Command.CommandElab := fun stx => do
+  if stx.isOfKind ``Parser.Command.in then
+    if stx[0].isOfKind ``Parser.Command.set_option then
+      withSetOptionIn (withCommandIn cmd) stx
+    else if stx[0].isOfKind ``Parser.Command.open then
+      let openDecls ← withEnableInfoTree false <| Command.liftCoreM <| try
+          elabOpenDecl ⟨stx[0][1]⟩
+        catch _ => getOpenDecls
+      Command.withScope ({ · with openDecls }) do withCommandIn cmd stx[2]
+    else
+      withCommandIn cmd stx[2]
+  else
+    cmd stx
+
+/-- Checks that a `research solved` declaration touched by `category` or `formal_proof` includes
+at least one Palomar entry link whenever it has any `formal_proof` annotation.
+
+Runs after the command elaborates so sibling non-Palomar links are allowed alongside a Palomar
+link regardless of attribute order. Violations are logged as hard errors. -/
+def formalProofPalomarLinter : Command.Linter where
+  run := withCommandIn fun stx => do
+    unless linter.style.formal_proof_palomar.get (← getOptions) do return
+    if stx.getNumArgs >= 2 && stx[0].isOfKind ``Parser.Command.declModifiers &&
+        stx[1].getNumArgs >= 2 && stx[1][1].isOfKind ``Parser.Command.declId then
+      let attrsOpt := stx[0][1]
+      if attrsOpt.isNone then return
+      unless attrsOpt[0][1].getSepArgs.any isPalomarRelevantAttr do return
+      let modifiers ← withEnableInfoTree false <| elabModifiers ⟨stx[0]⟩
+      let declId := stx[1][1]
+      let (shortName, _) := Elab.expandDeclIdCore declId
+      let declName ←
+        if (`_root_).isPrefixOf shortName then
+          pure <| shortName.replacePrefix `_root_ .anonymous
+        else
+          pure <| (← getCurrNamespace) ++ shortName
+      let env ← getEnv
+      let declName := if modifiers.isPrivate then mkPrivateName env declName else declName
+      unless ← hasConst declName do return
+      checkDeclPalomarLinks declId declName
+    else if stx.isOfKind ``Parser.Command.attribute then
+      unless stx[2].getSepArgs.any isPalomarRelevantAttr do return
+      let mut seen : Std.HashSet Name := {}
+      for id in stx[4].getArgs do
+        let some declName ← withEnableInfoTree false <| Command.liftCoreM <| try
+            some <$> realizeGlobalConstNoOverload id
+          catch _ => pure none
+          | continue
+        unless seen.contains declName do
+          seen := seen.insert declName
+          checkDeclPalomarLinks id declName
+
+initialize do
+  Command.addLinter formalProofPalomarLinter
 
 syntax subjectList := many(num)
 
