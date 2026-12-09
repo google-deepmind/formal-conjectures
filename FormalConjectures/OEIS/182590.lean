@@ -74,8 +74,9 @@ theorem a_one : a 1 = A46800 1 ∧ ¬ (1 : ℕ).Prime := by
   simp [a, A46800]
 
 /-- If $n$ is prime, every prime factor $p$ of $2^n - 1$ satisfies $p \equiv 1 \pmod n$: the order
-of $2$ modulo $p$ divides the prime $n$ and is not $1$, so it is $n$, and it divides $p - 1$. -/
-@[category research solved, AMS 11]
+of $2$ modulo $p$ divides the prime $n$ and is not $1$, so it is $n$, and it divides $p - 1$.
+This is a classical consequence of Fermat's little theorem. -/
+@[category textbook, AMS 11]
 theorem a_eq_of_prime {n : ℕ} (hn : n.Prime) : a n = A46800 n := by
   unfold a A46800
   congr 1
