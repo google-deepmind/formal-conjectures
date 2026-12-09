@@ -69,7 +69,9 @@ theorem five_notMem_chebyshevModFourLeadSet : 5 ∉ chebyshevModFourLeadSet := b
 
 /-- Littlewood's oscillation theorem (1914): both $\pi(n; 4, 3) > \pi(n; 4, 1)$ and
 $\pi(n; 4, 1) > \pi(n; 4, 3)$ hold for infinitely many $n \in \mathbb{N}$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000025"]
 theorem littlewood_mod_four_sign_changes :
     chebyshevModFourLeadSet.Infinite ∧
       {n : ℕ | n.primeCountingMod 4 3 < n.primeCountingMod 4 1}.Infinite := by
