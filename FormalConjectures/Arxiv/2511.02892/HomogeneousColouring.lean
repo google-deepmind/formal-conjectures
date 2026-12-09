@@ -21,9 +21,10 @@ public import FormalConjecturesUtil
 # Homogeneous colourings of cubic graphs
 
 A *$k$-homogeneous colouring* of a graph is a proper vertex colouring in which exactly $k$ colours
-appear in the open neighbourhood of every vertex. A graph has a $1$-homogeneous colouring if and
-only if it is bipartite. Every bipartite cubic graph has a $2$-homogeneous colouring with at most
-$4$ colours (Hao, Liu and Romaniello), while some cubic graphs have no $2$-homogeneous colouring.
+appear in the open neighbourhood of every vertex. A graph without isolated vertices has a
+$1$-homogeneous colouring if and only if it is bipartite. Every bipartite cubic graph has a
+$2$-homogeneous colouring with at most $4$ colours (Hao, Liu and Romaniello), while some cubic
+graphs have no $2$-homogeneous colouring.
 
 *References:*
 - B. Lužar and R. Soták, *Homogeneous coloring of cubic graphs*, Problems 5.1 and 5.2 in
