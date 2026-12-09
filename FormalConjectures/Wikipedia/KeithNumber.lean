@@ -171,12 +171,14 @@ theorem keith_numbers_base_two_infinite :
   rw [hstep1, hiter k le_rfl]
   simp [keithWindowStep, hsum k]
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Klazar–Luca counting bound (2007, Theorem 1.2): there exists a constant $C > 0$ such that for every
 integer $x \ge 2$, the number of base-$10$ Keith integers at most $x$ satisfies
 $$\#\{N \le x : N \text{ is a Keith number}\} \le \frac{C x}{\sqrt{\log x}}.$$
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55c007b76cdfda157451546dcc1f8b924cd7c1e1/proofs/KeithNumber_KlazarLuca/Bridge_KeithNumber_KlazarLuca.lean"]
 theorem klazar_luca_keith_counting_bound :
     ∃ C : ℝ, 0 < C ∧ ∀ x : ℕ, 2 ≤ x →
       ({N : ℕ | N ≤ x ∧ IsKeithNumber N}.ncard : ℝ) ≤
