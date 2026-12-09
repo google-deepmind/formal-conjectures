@@ -237,3 +237,35 @@ not a replacement for it.
 Before upstream submission, follow the existing repository contribution
 and proof rules, including Palomar registration where required. Publish
 only claims supported by the actual checked artifact and its scope.
+
+## Svyable submission gate: full unconditional treatments
+
+This is the publication standard for Svyable research campaigns and all burners,
+not a change to upstream contribution scope. Research progress and submission
+readiness are separate. Do not submit a conditional result, reduction, fragment,
+scaffold, or weakened substitute for the intended problem to Palomar or represent
+it as a completed result in public correspondence.
+
+- Default to the full source-faithful main statement. A separately named variant
+  may be a submission target only when explicitly authorized as such; prove its
+  entire exact statement unconditionally and disclose the remaining parent scope.
+- Discharge every mathematical premise beyond the intrinsic hypotheses of the
+  pinned statement in the same auditable Lean dependency closure. Do not replace
+  an unresolved premise by a custom axiom, typeclass, oracle, vacuous definition,
+  or a theorem proved in a disconnected toolchain. A published theorem used as
+  an input must itself have a connected, certified Lean proof.
+- Require a proof-only build, exact statement and definition comparison, a
+  transitive axiom audit (standard foundational axioms only: `propext`,
+  `Classical.choice`, `Quot.sound`), zero reachable admissions, and independent
+  kernel replay at the same immutable submission revision. Run registry-specific
+  mechanical preflight when available. Do not infer success from green checks
+  for unrelated lemmas or an earlier revision.
+- Audit original source fidelity, non-vacuity, mathematical scope, prior art,
+  attribution, licensing, and submission authorization. Distinguish classical
+  formalization from new mathematics; do not assert priority without evidence.
+- Maintain an exact gap ledger for blocked targets. Pursue the missing lemma
+  with greatest leverage on the full unconditional theorem. Keep certified
+  reductions and conditional variants in the research queue; compose and replay
+  the complete proof once their premises are discharged.
+- Require explicit user approval for the external submission itself. Never
+  describe a candidate as registered without a registry record.
