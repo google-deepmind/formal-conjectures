@@ -78,7 +78,6 @@ theorem a_3 : a 3 = 8 := by
     rw [IsLeast.csInf_eq (by use ⟨by constructor, by norm_num⟩, fun and' => And.left)])
     (by constructor))
 
-set_option linter.style.formal_proof_palomar false in
 /--
 For statistical reasons it is conjectured that the sequence is finite.
 Finite means here that for some $n$, no power $b^n$ with base $b > 1$ has a zeroless decimal
@@ -110,9 +109,33 @@ depending on the divisibility of $b$ by $2$ and $5$:
 
 In every case, the decimal representation of $N$ contains the digit $0$, so $a(2500) = 0$.
 -/
-@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/anatoliiohorodnyk/lean-fc-proofs/blob/5da9642575b26c2c816a49bcb56b33fed5456619/Proofs/T_OeisA103662_conjecture.lean#L191"]
+@[category research solved, AMS 11]
 theorem conjecture : ∃ n : ℕ, a n = 0 := by
-  sorry
+  refine ⟨10000, ?_⟩
+  suffices h : {b | IsValidZerolessPower 10000 b} = ∅ by simp [a, h]
+  refine Set.eq_empty_iff_forall_notMem.mpr fun b ⟨hb, hz⟩ => ?_
+  have residues (p k : ℕ) (hp : p.Prime) (hk : totient (p ^ 5) * k = 10000) :
+      b ^ 10000 ≡ 0 [MOD p ^ 5] ∨ b ^ 10000 ≡ 1 [MOD p ^ 5] := by
+    by_cases h : p ∣ b
+    · exact .inl (modEq_zero_iff_dvd.2 ((pow_dvd_pow_of_dvd h 5).trans (pow_dvd_pow b (by decide))))
+    · have he : b ^ totient (p ^ 5) ≡ 1 [MOD p ^ 5] := by
+        apply Nat.ModEq.pow_totient
+        simpa only [Nat.coprime_comm] using (hp.coprime_iff_not_dvd.mpr h).pow_left 5
+      exact .inr (by simpa only [← pow_mul, hk, one_pow] using he.pow k)
+  have hn : 10000 ≤ b ^ 10000 := (by decide : 10000 ≤ 2 ^ 14).trans
+    ((Nat.pow_le_pow_left hb 14).trans (by gcongr <;> omega))
+  generalize b ^ 10000 = N at hz residues hn
+  simp (disch := omega) only [Nat.digits_def', Nat.div_div_eq_div_mul, Nat.reduceMul,
+    List.mem_cons, not_or] at hz
+  rcases hz with ⟨-, -, -, h₃, h₄, -⟩
+  have crt (r : ℕ) (u : N ≡ r [MOD 32]) (v : N ≡ r [MOD 3125]) : N % 100000 = r % 100000 :=
+    (Nat.modEq_and_modEq_iff_modEq_mul (by decide : Nat.Coprime 32 3125)).mp ⟨u, v⟩
+  rcases residues 2 625 (by decide) (by rw [totient_prime_pow] <;> decide) with u | u <;>
+    rcases residues 5 4 (by decide) (by rw [totient_prime_pow] <;> decide) with v | v
+  · have := crt 0 u v; omega
+  · have := crt 9376 u v; omega
+  · have := crt 90625 u v; omega
+  · have := crt 1 u v; omega
 
 /--
 $a(40)$, if it exists, is not known.
