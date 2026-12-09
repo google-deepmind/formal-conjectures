@@ -32,7 +32,6 @@ open Filter SimpleGraph
 
 namespace Erdos911
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Let $\hat{R}(G)$ denote the size Ramsey number, the minimal number of edges $m$ such that there is
 a graph $H$ with $m$ edges that is Ramsey for $G$.
@@ -45,7 +44,7 @@ Here $\hat{R}(G)$ is `sizeRamsey G G`, and $G$ has at least one vertex (for $n =
 inequality fails trivially).
 -/
 @[category research solved, question, AMS 5,
-  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/erdos-911"]
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000058&version=1"]
 theorem erdos_911 :
     ∃ f : ℝ → ℝ, Tendsto (fun x ↦ f x / x) atTop atTop ∧
       ∃ C₀ : ℝ, ∀ C ≥ C₀, ∀ (n : ℕ) (G : SimpleGraph (Fin n)), 0 < n →
