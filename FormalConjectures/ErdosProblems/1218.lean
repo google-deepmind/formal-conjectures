@@ -106,7 +106,7 @@ points. So this form of the problem is not open.
 -/
 @[category research solved, AMS 3 5, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000069"]
-theorem erdos_1218.variants.same_first_target :
+theorem Erdos1218.erdos_1218_komjath_variant :
     ¬ cardinalPartitionRel (ℵ_ (ω_ (ω + 1) + 1)) 3 ω (targets (ℵ_ (ω_ (ω + 1) + 1)) 4) := by
   sorry
 
