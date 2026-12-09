@@ -43,8 +43,14 @@ degree 2. If
 $$3 \mu(G) \le |E(G[S])|,$$
 then $G$ is well totally dominated. Here $\mu(G)$ is the matching number, and $G$ is well totally
 dominated if all its minimal total dominating sets have the same size.
+
+The hypothesis holds only for the triangle $K_3$. Every component $K$ of $H = G[S]$ is a path
+or a cycle, so $|E(K)| \le 3\mu(K)$, with equality only for isolated vertices and triangles.
+Hence $|E(H)| \le 3\mu(H) \le 3\mu(G)$, and the hypothesis forces equality. As $\mu(G) \ge 1$,
+$H$ contains a triangle whose vertices have degree $2$ in $G$, so $G = K_3$. All minimal total
+dominating sets of $K_3$ have size $2$.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5]
 theorem conjecture326 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
     (hn : 1 < Fintype.card α)
     (hG : 3 * G.matchingNumber ≤
