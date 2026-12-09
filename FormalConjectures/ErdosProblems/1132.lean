@@ -100,7 +100,6 @@ theorem erdos_1132.parts.i :
         2 / Real.pi * Real.log n - C < lebesgueFunction n x t := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 For $x_1,\ldots,x_n\in [-1,1]$ let
 $$l_k(x)=\frac{\prod_{i\neq k}(x-x_i)}{\prod_{i\neq k}(x_k-x_i)},$$
@@ -128,7 +127,7 @@ $\omega(n)=\log\log n$.
 The answer is yes, proved by Qiyuan Gu [Gu26].
 -/
 @[category research solved, question, AMS 41, formal_proof using lean4 at
-  "https://github.com/miraleung/formal-conjectures-proofs/blob/bddfca8a6dc44a2b75f85d2d911dd6216cab6ba2/erdos-1132-ii/Solution.lean"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000063&version=1"]
 theorem erdos_1132.parts.ii :
     ∀ x : ℕ → ℝ, (∀ k, x k ∈ Set.Icc (-1 : ℝ) 1) → Function.Injective x →
       ∀ᵐ t ∂(volume.restrict (Set.Ioo (-1 : ℝ) 1)),
