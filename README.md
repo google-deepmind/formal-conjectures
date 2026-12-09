@@ -69,8 +69,7 @@ There are three special directories:
     mathlib's directory structure.
 
 -   `FormalConjecturesWithTauCeti` contains statements that may use
-    [Tau Ceti](https://github.com/TauCetiProject/TauCeti). It is a separate Lake library;
-    see its [README](./FormalConjecturesWithTauCeti/README.md).
+    [Tau Ceti](https://github.com/TauCetiProject/TauCeti).
 
 For details on the `@[category]`, `@[formal_proof]`, `@[AMS]` attributes and
 the `answer( )` elaborator that statements in this repository use, see
