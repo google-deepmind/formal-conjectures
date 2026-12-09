@@ -226,7 +226,9 @@ theorem unitary_orbit_amplification.variants.order_two (k : ℕ) (hk : 0 < k)
 
 /-- Marcoux, Sarkowicz and Zhang, Corollary 3.5. Finite repetition preserves the orbit
 distance of self-adjoint matrices of every positive order. -/
-@[category research solved, AMS 15 47]
+@[category research solved, AMS 15 47,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000053"]
 theorem unitary_orbit_amplification.variants.selfAdjoint {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
     (A B : Mat (Fin n)) (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B) :
     orbitDist (amplify k A) (amplify k B) = orbitDist A B := by
