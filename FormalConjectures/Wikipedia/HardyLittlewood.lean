@@ -182,10 +182,11 @@ theorem primeCounting_add_sub_le_selberg_div (x y : ℕ) (D : Finset ℕ) (w : �
   exact (Nat.cast_le.mpr hle_nat).trans
     (SelbergSieveQuadraticForm.sifted_Ioc_card_le_selberg_div x y D w h1D hpos hw1)
 
-/-- **Montgomery–Vaughan sharp Brun–Titchmarsh inequality** (1973, Theorem 2): optimizing Selberg's
-quadratic form on $(x, x + y]$ yields $\pi(x + y) - \pi(x) < \frac{2 y}{\log y}$ unconditionally
-for all integers $x \ge 1$ and $y \ge 2$ (exceeding the asymptotic $\pi(y) \sim \frac{y}{\log y}$ in
-`second_hardy_littlewood_conjecture` by Selberg's factor-of-$2$ parity barrier). -/
+/-- **Montgomery–Vaughan sharp Brun–Titchmarsh inequality** (1973, Theorem 2, equation (1.10),
+modulus-one case): established via the large sieve and separate small-interval estimates,
+$\pi(x + y) - \pi(x) < \frac{2 y}{\log y}$ holds unconditionally for all integers $x \ge 1$ and
+$y \ge 2$ (compare the open bound $\pi(x + y) - \pi(x) \le \pi(y) \sim \frac{y}{\log y}$ in
+`second_hardy_littlewood_conjecture`). -/
 @[category research solved, AMS 11]
 theorem montgomery_vaughan_brun_titchmarsh {x y : ℕ} (hx : 1 ≤ x) (hy : 2 ≤ y) :
     ((π (x + y) - π x : ℕ) : ℝ) < 2 * (y : ℝ) / Real.log y := by

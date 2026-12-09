@@ -36,8 +36,8 @@ Iwaniec and Kowalski 2004, §6.5):
    $$\sum_{n \in A} \left(\sum_{d \in D,\, d \mid n} \lambda_d\right)^2 =
      \sum_{d_1 \in D} \sum_{d_2 \in D} \lambda_{d_1} \lambda_{d_2} \,
        |\{n \in A \mid \operatorname{lcm}(d_1, d_2) \mid n\}|.$$
-2. `sifted_card_le_selberg_quadratic`: when $\lambda_1 = 1$ and $1 \in D$, every element $n \in A$
-   coprime to all $d \in D \setminus \{1\}$ contributes $\lambda_1^2 = 1$ while remaining elements
+2. `sifted_card_le_selberg_quadratic`: when $\lambda_1 = 1$ and $1 \in D$, every surviving element
+   $n \in A$ with no divisor in $D$ other than $1$ contributes $\lambda_1^2 = 1$ while remaining elements
    contribute squares $\ge 0$, yielding Selberg's unconditional upper bound on the sifted set.
 3. `card_Ioc_filter_dvd` and `sifted_Ioc_card_le_selberg_div`: evaluates the congruence counts on a
    shifted interval $(x, x + y]$ explicitly as $\lfloor (x + y) / \operatorname{lcm}(d_1, d_2) \rfloor -
