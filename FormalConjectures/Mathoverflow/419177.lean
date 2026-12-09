@@ -23,9 +23,15 @@ public import FormalConjecturesUtil
 *Reference:* [mathoverflow/419177](https://mathoverflow.net/questions/419177)
 asked by user [*Dr. Pi*](https://mathoverflow.net/users/9232/dr-pi)
 
-For an odd prime $p$ let $n(p)$ be the least positive quadratic non-residue modulo $p$. Under GRH,
-$n(p) \le (\log p)^2$, and Montgomery showed that $n(p) \gg (\log p)(\log \log p)$ for infinitely
-many primes $p$. The question asks for the correct exponent.
+For an odd prime $p$ let $n(p)$ be the least positive quadratic non-residue modulo $p$. Assuming
+the Generalized Riemann Hypothesis, $n(p) \le (\log p)^2$ for every prime $p \ge 5$
+([Lamzouri, Li and Soundararajan, Corollary 1.1](https://arxiv.org/abs/1309.3595)); the cutoff is
+needed, since $n(3) = 2 > (\log 3)^2$. Also assuming GRH for quadratic Dirichlet $L$-functions,
+Montgomery showed that $n(p) \gg (\log p)(\log \log p)$ for infinitely many primes $p$
+(Montgomery and Vaughan, *Multiplicative Number Theory I*, §13.1.1, Exercise 9(e)). The question
+asks for the correct exponent. Read literally (an upper bound $(\log p)^c$ together with
+infinitely many $p$ above $(\log p)^{c'}$ for every $c' > c$) it has a negative answer, so only
+the upper-bound conjecture from the discussion is stated here.
 -/
 
 @[expose] public section
@@ -47,17 +53,6 @@ theorem leastNonResidue_three : leastNonResidue 3 = 2 := by
   have h1 : n = 1 := by omega
   subst h1
   exact hn' ⟨1, by decide⟩
-
-/--
-Is there a constant $1 \le c < 2$ such that $n(p) \ll (\log p)^c$ for all odd primes $p$, and for
-every $c' > c$ there are infinitely many primes $p$ with $n(p) > (\log p)^{c'}$?
--/
-@[category research open, question, AMS 11]
-theorem exists_correct_exponent :
-    ∃ c : ℝ, 1 ≤ c ∧ c < 2 ∧
-      (∃ C : ℝ, ∀ p : ℕ, p.Prime → 3 ≤ p → (leastNonResidue p : ℝ) ≤ C * Real.log p ^ c) ∧
-      ∀ c' > c, {p : ℕ | p.Prime ∧ Real.log p ^ c' < leastNonResidue p}.Infinite := by
-  sorry
 
 /--
 A comment on the question records the common belief that $n(p) \ll_\varepsilon
