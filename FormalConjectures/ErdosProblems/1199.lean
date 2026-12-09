@@ -35,7 +35,6 @@ open Pointwise
 
 namespace Erdos1199
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Is it true that in any 2-colouring of $\mathbb{N}$ there exists an infinite set $A$
 such that all elements of $A+A$ are the same colour?
@@ -44,7 +43,7 @@ A conjecture of Owings [Ow74]. The answer is yes, proved by Huang, Lian, Shao, X
 and Zhang [HLSXXZ26].
 -/
 @[category research solved, question, AMS 5, formal_proof using lean4 at
-  "https://github.com/miraleung/formal-conjectures-proofs/blob/fe89b6601e7a779f9a0a9832644ef2b1dbdcad17/erdos-1199/Solution.lean"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000064&version=1"]
 theorem erdos_1199 :
     ∀ (color : ℕ → Fin 2), ∃ (A : Set ℕ),
     A.Infinite ∧ ∀ n ∈ (A+A), ∀ m ∈ (A+A), color n = color m := by
