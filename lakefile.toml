@@ -70,3 +70,10 @@ srcDir = "scripts"
 root = "extract_names"
 exeName = "extract_names"
 supportInterpreter = true
+
+# Vendored Tao Sendov library (teorth/sendov @ 1ddea92, module-converted).
+# Kept at the repository root so module names `Sendov.*` match the upstream
+# imports verbatim; no semantic change beyond the module conversion.
+[[lean_lib]]
+name = "Sendov"
+globs = ["Sendov.+"]
