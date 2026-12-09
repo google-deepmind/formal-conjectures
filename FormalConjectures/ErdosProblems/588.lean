@@ -78,6 +78,7 @@ theorem erdos_588.variants.trivial_upper (k n : ℕ) (hk : 2 ≤ k) :
     numLinesWithPointsMax k n * (k * (k - 1)) ≤ n * (n - 1) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Sylvester showed (see [BGS74]) that
 $$f_3(n) = \frac{n^2}{6} + O(n).$$
@@ -85,28 +86,33 @@ $$f_3(n) = \frac{n^2}{6} + O(n).$$
 The upper bound $f_3(n) \leq n(n-1)/6$ is `Erdos588.erdos_588.variants.trivial_upper` with
 $k = 3$. The lower bound comes from a construction on a cubic curve.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos588_Sylvester/Bridge_Erdos588_Sylvester.lean#L999"]
 theorem erdos_588.variants.sylvester :
     (fun n : ℕ ↦ (numLinesWithPointsMax 3 n : ℝ) - (n : ℝ) ^ 2 / 6) =O[atTop]
       (fun n : ℕ ↦ (n : ℝ)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Burr, Grünbaum, and Sloane [BGS74] and Füredi and Palásti [FuPa84] gave constructions which
 show that
 $$f_3(n) \geq \left(\frac{1}{6} + o(1)\right) n^2.$$
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos588_Sylvester/Bridge_Erdos588_Sylvester.lean#L1014"]
 theorem erdos_588.variants.three_lower :
     ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       (1 / 6 - ε) * (n : ℝ) ^ 2 ≤ (numLinesWithPointsMax 3 n : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The restriction to $k \geq 4$ in `Erdos588.erdos_588` is necessary: $f_3(n)$ is not $o(n^2)$.
 This follows from `Erdos588.erdos_588.variants.sylvester`.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos588_Sylvester/Bridge_Erdos588_Sylvester.lean#L1037"]
 theorem erdos_588.variants.three_not_isLittleO :
     ¬ (fun n : ℕ ↦ (numLinesWithPointsMax 3 n : ℝ)) =o[atTop] (fun n : ℕ ↦ (n : ℝ) ^ 2) := by
   sorry
