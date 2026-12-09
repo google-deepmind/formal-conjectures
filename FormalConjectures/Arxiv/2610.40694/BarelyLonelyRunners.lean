@@ -57,14 +57,4 @@ theorem barely_lonely_sum_triple (n : ℕ) (hn : 4 ≤ n) (V : Finset ℕ) (hV :
     ∃ a ∈ V, ∃ b ∈ V, ∃ c ∈ V, a ≠ b ∧ a + b = c := by
   sorry
 
-/--
-The conjecture holds for $4 \le n \le 6$ (Proposition 20.1) and for $n = 7$ (Theorem 15.9).
--/
-@[category research solved, AMS 5 11]
-theorem barely_lonely_sum_triple.variants.up_to_seven (n : ℕ) (hn : 4 ≤ n) (hn7 : n ≤ 7)
-    (V : Finset ℕ) (hV : V.card = n) (hpos : ∀ v ∈ V, 0 < v)
-    (hML : maxLoneliness V < 1 / (n : ℝ)) :
-    ∃ a ∈ V, ∃ b ∈ V, ∃ c ∈ V, a ≠ b ∧ a + b = c := by
-  sorry
-
 end Arxiv.«2610.40694»
