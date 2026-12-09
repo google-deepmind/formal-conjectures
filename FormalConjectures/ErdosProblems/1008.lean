@@ -49,12 +49,13 @@ theorem erdos_1008 :
         c * (G.edgeSet.ncard : ℝ) ^ (2 / 3 : ℝ) ≤ (H.edgeSet.ncard : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Originally asked by Bollobás and Erdős in 'a colloquium on graph theory at Tihany' with $m^{2/3}$
 replaced by $m^{3/4}$. Folkman showed this is false with the counterexample $K_{n,n^2}$, which has
 $n^3$ edges, and yet every subgraph with $>n^2+\binom{n}{2}$ edges contains a $C_4$.
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos1008_Mathlib/Bridge_Erdos1008.lean"]
 theorem erdos_1008.variants.three_quarters :
     ¬ ∃ c > (0 : ℝ), ∀ (V : Type) [Fintype V] (G : SimpleGraph V),
       ∃ H ≤ G, (cycleGraph 4).Free H ∧
@@ -72,10 +73,11 @@ theorem erdos_1008.variants.folkman (n : ℕ) :
         n ^ 2 + n.choose 2 < H.edgeSet.ncard → cycleGraph 4 ⊑ H := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 In [Er71] Erdős revises the conjecture to $m^{2/3}$, and notes $\gg m^{1/2}$ is trivial.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos1008_Mathlib/Bridge_Erdos1008.lean"]
 theorem erdos_1008.variants.lower_bound :
     ∃ c > (0 : ℝ), ∀ (V : Type) [Fintype V] (G : SimpleGraph V),
       ∃ H ≤ G, (cycleGraph 4).Free H ∧
