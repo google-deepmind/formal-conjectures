@@ -40,7 +40,9 @@ Let `n` be sufficiently large. Is there some choice of congruence class `a_p` fo
 Yes: this follows from the greedy-matching reduction of Chojecki [Ch26] combined with an
 unconditional Fourier-analytic proof of the required three-prime counting estimate.
 -/
-@[category research solved, question, AMS 11, formal_proof using lean4 at "https://github.com/linrock/math-proofs/blob/54f272582dd71321ab9d458663d675edd3d0a463/erdos-689/Solution.lean#L18"]
+@[category research solved, question, AMS 11, formal_proof using lean4 at "https://github.com/linrock/math-proofs/blob/54f272582dd71321ab9d458663d675edd3d0a463/erdos-689/Solution.lean#L18",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-20-000002"]
 theorem erdos_689 :
     ∀ᶠ n in .atTop, ∃ a : ℕ → ℕ, ∀ m ∈ Finset.Icc 1 n,
       2 ≤ (Finset.Icc 1 n |>.filter fun p => p.Prime ∧ a p ≡ m [MOD p]).card := by
