@@ -31,7 +31,9 @@ Conventions:
 * A convex polyhedral solid is the convex hull of a finite set with nonempty interior. A
   polyhedral solid is a nonempty finite union of such convex polytopes. A convex solid is a convex
   set with nonempty interior.
-* A cut of $P$ into $A$ and $B$ means $P = A \cup B$ with disjoint interiors.
+* A cut of $P$ into $A$ and $B$ means $P = A \cup B$ with disjoint interiors. As in the title of
+  the question, the non-convex pieces are required to be connected (a finite union of convex
+  polytopes can be disconnected); convex pieces are connected automatically.
 * $A$ and $B$ are congruent when $B$ is the image of $A$ under an isometry of space (reflections
   allowed).
 * If $P$ has no cut into two congruent convex pieces, then the pieces of every cut into two
@@ -74,13 +76,13 @@ theorem IsConvexPolytope.isPolyhedralSolid {P : Set Space} (h : IsConvexPolytope
 
 /--
 Is there a three-dimensional convex polyhedral solid that can be cut into two mutually congruent
-(non-convex) polyhedral solids but not into two mutually congruent convex solids?
+connected (non-convex) polyhedral solids but not into two mutually congruent convex solids?
 -/
 @[category research open, question, AMS 52]
 theorem exists_convexPolytope_congruent_cut :
     ∃ P : Set Space, IsConvexPolytope P ∧
-      (∃ A B : Set Space, IsPolyhedralSolid A ∧ IsPolyhedralSolid B ∧ IsCut P A B ∧
-        Congruent A B) ∧
+      (∃ A B : Set Space, IsPolyhedralSolid A ∧ IsPolyhedralSolid B ∧ IsConnected A ∧
+        IsConnected B ∧ IsCut P A B ∧ Congruent A B) ∧
       ¬ (∃ A B : Set Space, Convex ℝ A ∧ Convex ℝ B ∧ (interior A).Nonempty ∧
         (interior B).Nonempty ∧ IsCut P A B ∧ Congruent A B) := by
   sorry
