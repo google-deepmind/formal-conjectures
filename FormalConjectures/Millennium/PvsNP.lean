@@ -20,7 +20,7 @@ public import FormalConjecturesUtil
 /-!
 # P versus NP
 
-This file states the P versus NP problem.
+This file states the P versus NP problem and the textbook inclusion of P in P/poly.
 
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/P_versus_NP_problem)
@@ -38,5 +38,21 @@ The conjecture that the complexity classes P and NP are not equal.
 -/
 @[category research open, AMS 68]
 theorem P_ne_NP : P ≠ NP := by sorry
+
+/--
+**$P \subseteq \mathsf{P/poly}$**:
+
+Every language in $P$ is decided by a polynomial-size family of straight-line Boolean circuits.
+
+A polynomial-time multi-stack machine yields, for each input length, one circuit on the basis
+of constants, inputs, negation, conjunction, and disjunction. The length of that circuit is
+bounded by a polynomial in the input length.
+See Theorem 6.6 of Arora and Barak, *Computational Complexity: A Modern Approach*,
+Cambridge University Press, 2009, and
+[Wikipedia: P/poly](https://en.wikipedia.org/wiki/P/poly).
+-/
+@[category textbook, AMS 68]
+theorem P_subset_InPPoly : P ⊆ InPPoly :=
+  Pin.p_subset_InPPoly
 
 end ComplexityTheory
