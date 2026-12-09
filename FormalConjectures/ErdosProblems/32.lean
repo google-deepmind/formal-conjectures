@@ -80,14 +80,13 @@ theorem erdos_32 : ∃ A : Set ℕ,
   sorry
 
 open scoped Classical in
-set_option linter.style.formal_proof_palomar false in
 /--
 Can the bound $O(\log N)$ be achieved for an additive complement to the primes? [Guy04] writes
 that Erdős offered \$50 for the solution. The answer is no, disproved by Artyom Radomskii
 [Ra26].
 -/
 @[category research solved, question, AMS 11, formal_proof using lean4 at
-  "https://github.com/miraleung/formal-conjectures-proofs/blob/bddfca8a6dc44a2b75f85d2d911dd6216cab6ba2/erdos-32-log-bound/Solution.lean"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000062&version=1"]
 theorem erdos_32.variants.log_bound : ¬ (∃ A : Set ℕ,
     IsAdditiveComplementToPrimes A ∧
     (fun N => (((Finset.Icc 1 N).filter (· ∈ A)).card : ℝ)) =O[atTop]
