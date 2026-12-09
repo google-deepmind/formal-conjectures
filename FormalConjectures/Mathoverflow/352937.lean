@@ -61,15 +61,17 @@ def IsOpenInterval (I : Set ℝ) : Prop :=
   IsOpen I ∧ I.Nonempty ∧ I.OrdConnected
 
 /-- The `G`-bundles `f⁻¹(I) → I` and `f⁻¹(J) → J` are isomorphic: a `G`-equivariant
-diffeomorphism `Φ : f⁻¹(I) → f⁻¹(J)` (with inverse `Ψ`) covering a smooth `φ : I → J`. -/
+diffeomorphism `Φ : f⁻¹(I) → f⁻¹(J)` (with inverse `Ψ`) covering a diffeomorphism `φ : I → J`
+(with inverse `ψ`) of the base intervals. -/
 def SlabIso (f : M → ℝ) (I J : Set ℝ) : Prop :=
-  ∃ (Φ Ψ : M → M) (φ : ℝ → ℝ),
+  ∃ (Φ Ψ : M → M) (φ ψ : ℝ → ℝ),
     MapsTo Φ (f ⁻¹' I) (f ⁻¹' J) ∧ MapsTo Ψ (f ⁻¹' J) (f ⁻¹' I) ∧
     (∀ x ∈ f ⁻¹' I, Ψ (Φ x) = x) ∧ (∀ y ∈ f ⁻¹' J, Φ (Ψ y) = y) ∧
     ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ Φ (f ⁻¹' I) ∧
     ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ Ψ (f ⁻¹' J) ∧
     (∀ g : G, ∀ x ∈ f ⁻¹' I, Φ (g • x) = g • Φ x) ∧
-    MapsTo φ I J ∧ ContDiffOn ℝ ∞ φ I ∧
+    MapsTo φ I J ∧ MapsTo ψ J I ∧ (∀ t ∈ I, ψ (φ t) = t) ∧ (∀ t ∈ J, φ (ψ t) = t) ∧
+    ContDiffOn ℝ ∞ φ I ∧ ContDiffOn ℝ ∞ ψ J ∧
     (∀ x ∈ f ⁻¹' I, f (Φ x) = φ (f x))
 
 /-- `ℝ` is an open interval. -/
@@ -80,9 +82,10 @@ theorem isOpenInterval_univ : IsOpenInterval univ :=
 /-- Every slab is isomorphic to itself, via the identity. -/
 @[category test, AMS 57]
 theorem slabIso_refl (f : M → ℝ) (I : Set ℝ) : SlabIso (E := E) (G := G) f I I :=
-  ⟨id, id, id, mapsTo_id _, mapsTo_id _, fun _ _ => rfl, fun _ _ => rfl,
+  ⟨id, id, id, id, mapsTo_id _, mapsTo_id _, fun _ _ => rfl, fun _ _ => rfl,
     contMDiff_id.contMDiffOn, contMDiff_id.contMDiffOn, fun _ _ _ => rfl, mapsTo_id _,
-    contDiff_id.contDiffOn, fun _ _ => rfl⟩
+    mapsTo_id _, fun _ _ => rfl, fun _ _ => rfl, contDiff_id.contDiffOn, contDiff_id.contDiffOn,
+    fun _ _ => rfl⟩
 
 /--
 Let $G$ be a Lie group acting smoothly on a connected manifold $M$ and $f : M \to \mathbb{R}$ a
