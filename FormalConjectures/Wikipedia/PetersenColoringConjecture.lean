@@ -54,7 +54,6 @@ def IsPetersenColoring (G : SimpleGraph V) [DecidableRel G.Adj]
     (G.incidenceFinset v).image φ = petersenGraph.incidenceFinset w ∧
       Set.InjOn φ (G.incidenceFinset v : Set (Sym2 V))
 
-set_option linter.style.formal_proof_palomar false in
 /--
 **Disproof of the Petersen colouring conjecture (Jaeger 1988).**
 
@@ -67,7 +66,7 @@ The conjecture is **false**, disproved in 2026 by Goedgebeur, Jooken, Máčajov�
 Mazzuoccolo, and Ulyanov [GJMMMU26] via an explicit `52`-vertex bridgeless cubic counterexample.
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://github.com/miraleung/formal-conjectures-proofs/blob/b5f689741f556d956a9b4a018fdee4c1b2f5a935/petersen-coloring-conjecture/Solution.lean"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000061&version=1"]
 theorem petersen_coloring_conjecture :
     ¬ (∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
       (∀ v, G.degree v = 3) → G.IsBridgeless →
