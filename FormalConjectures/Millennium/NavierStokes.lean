@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Existence And Smoothness Of The Navier–Stokes Equation
@@ -56,6 +57,8 @@ pressure in the periodic case. The sign correction to the weak-solution identity
 the errata is not represented here, since this file formalizes the four prize
 alternatives rather than the later weak-solution discussion.
 -/
+
+@[expose] public section
 
 open ContDiff Set InnerProductSpace MeasureTheory EuclideanGeometry
 open scoped Laplacian
@@ -280,6 +283,7 @@ theorem navier_stokes_existence_and_smoothness_periodic (nu : ℝ) (hnu : nu > 0
     ∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ (f := 0) v p := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 (C) Breakdown of (forced) Navier–Stokes solutions on ℝ³.
 
@@ -294,6 +298,7 @@ theorem navier_stokes_breakdown_R3 (nu : ℝ) (hnu : nu > 0) :
     ¬ (∃ v p, NavierStokesExistenceAndSmoothnessRn nu u₀ f v p) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 (D) Breakdown of (forced) Navier–Stokes solutions on ℝ³/ℤ³.
 

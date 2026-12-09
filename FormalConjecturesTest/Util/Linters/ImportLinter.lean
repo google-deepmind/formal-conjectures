@@ -25,7 +25,25 @@ set_option linter.style.imports true
 
 -- Standard valid import
 #guard_msgs in
+#check_imports "module\npublic import FormalConjecturesUtil"
+
+-- Files must be modules
+/--
+warning: Files in 'FormalConjectures' must be modules. Add 'module' before the imports, use 'public import FormalConjecturesUtil', and add '@[expose] public section' after the module docstring.
+
+Note: This linter can be disabled with `set_option linter.style.imports false`
+-/
+#guard_msgs in
 #check_imports "import FormalConjecturesUtil"
+
+-- In a module, a plain `import` is private
+/--
+warning: Use 'public import FormalConjecturesUtil'. In a module, a plain 'import' is private, so the statements of public declarations cannot use it.
+
+Note: This linter can be disabled with `set_option linter.style.imports false`
+-/
+#guard_msgs in
+#check_imports "module\nimport FormalConjecturesUtil"
 
 /--
 warning: Direct imports from 'Mathlib' (such as 'Mathlib.Data.Nat.Prime.Nth') are disallowed in 'FormalConjectures'. Use 'import FormalConjecturesUtil' instead.
@@ -33,7 +51,7 @@ warning: Direct imports from 'Mathlib' (such as 'Mathlib.Data.Nat.Prime.Nth') ar
 Note: This linter can be disabled with `set_option linter.style.imports false`
 -/
 #guard_msgs in
-#check_imports "import FormalConjecturesUtil\nimport Mathlib.Data.Nat.Prime.Nth"
+#check_imports "module\npublic import FormalConjecturesUtil\npublic import Mathlib.Data.Nat.Prime.Nth"
 
 /--
 warning: Direct imports from 'Mathlib' (such as 'Mathlib') are disallowed in 'FormalConjectures'. Use 'import FormalConjecturesUtil' instead.
@@ -41,7 +59,7 @@ warning: Direct imports from 'Mathlib' (such as 'Mathlib') are disallowed in 'Fo
 Note: This linter can be disabled with `set_option linter.style.imports false`
 -/
 #guard_msgs in
-#check_imports "import FormalConjecturesUtil\nimport Mathlib"
+#check_imports "module\npublic import FormalConjecturesUtil\npublic import Mathlib"
 
 /--
 warning: Direct imports from 'Mathlib' (such as 'Mathlib.Topology.Basic') are disallowed in 'FormalConjectures'. Use 'import FormalConjecturesUtil' instead.
@@ -53,7 +71,7 @@ warning: Files in 'FormalConjectures' must import 'FormalConjecturesUtil'.
 Note: This linter can be disabled with `set_option linter.style.imports false`
 -/
 #guard_msgs in
-#check_imports "import Mathlib.Topology.Basic"
+#check_imports "module\npublic import Mathlib.Topology.Basic"
 
 /--
 warning: Files in 'FormalConjectures' must import 'FormalConjecturesUtil'.
@@ -61,7 +79,7 @@ warning: Files in 'FormalConjectures' must import 'FormalConjecturesUtil'.
 Note: This linter can be disabled with `set_option linter.style.imports false`
 -/
 #guard_msgs in
-#check_imports "import FormalConjectures.ErdosProblems.«508»"
+#check_imports "module\npublic import FormalConjectures.ErdosProblems.«508»"
 
 /--
 warning: Direct imports from 'FormalConjecturesForMathlib' (such as 'FormalConjecturesForMathlib.Combinatorics.Basic') are disallowed in 'FormalConjectures'. Use 'import FormalConjecturesUtil' instead.
@@ -69,7 +87,7 @@ warning: Direct imports from 'FormalConjecturesForMathlib' (such as 'FormalConje
 Note: This linter can be disabled with `set_option linter.style.imports false`
 -/
 #guard_msgs in
-#check_imports "import FormalConjecturesUtil\nimport FormalConjecturesForMathlib.Combinatorics.Basic"
+#check_imports "module\npublic import FormalConjecturesUtil\npublic import FormalConjecturesForMathlib.Combinatorics.Basic"
 
 /--
 warning: Direct imports from 'FormalConjecturesForMathlib' (such as 'FormalConjecturesForMathlib') are disallowed in 'FormalConjectures'. Use 'import FormalConjecturesUtil' instead.
@@ -77,7 +95,7 @@ warning: Direct imports from 'FormalConjecturesForMathlib' (such as 'FormalConje
 Note: This linter can be disabled with `set_option linter.style.imports false`
 -/
 #guard_msgs in
-#check_imports "import FormalConjecturesUtil\nimport FormalConjecturesForMathlib"
+#check_imports "module\npublic import FormalConjecturesUtil\npublic import FormalConjecturesForMathlib"
 
 -- When disabled via set_option, no warnings are emitted
 set_option linter.style.imports false in
@@ -88,13 +106,58 @@ set_option linter.style.imports false in
 #guard_msgs in
 #check_imports "import FormalConjecturesForMathlib.Combinatorics.Basic"
 
+-- `meta import`s only load compiled code and are exempt from the direct-import rules
+#guard_msgs in
+#check_imports "module\npublic import FormalConjecturesUtil\nmeta import FormalConjecturesForMathlib.Combinatorics.Basic"
+
+#guard_msgs in
+#check_imports "module\npublic import FormalConjecturesUtil\nmeta import Mathlib.Combinatorics.Enumerative.Partition"
+
+-- `meta import`ing a whole library is disallowed
+/--
+warning: 'meta import FormalConjecturesUtil' loads the compiled code of the whole library. Instead, 'meta import' only the module defining the declaration that is evaluated (for example by 'native_decide').
+
+Note: This linter can be disabled with `set_option linter.style.imports false`
+-/
+#guard_msgs in
+#check_imports "module\npublic import FormalConjecturesUtil\nmeta import FormalConjecturesUtil"
+
+/--
+warning: 'meta import FormalConjecturesForMathlib' loads the compiled code of the whole library. Instead, 'meta import' only the module defining the declaration that is evaluated (for example by 'native_decide').
+
+Note: This linter can be disabled with `set_option linter.style.imports false`
+-/
+#guard_msgs in
+#check_imports "module\npublic import FormalConjecturesUtil\nmeta import FormalConjecturesForMathlib"
+
+/--
+warning: 'meta import Mathlib' loads the compiled code of the whole library. Instead, 'meta import' only the module defining the declaration that is evaluated (for example by 'native_decide').
+
+Note: This linter can be disabled with `set_option linter.style.imports false`
+-/
+#guard_msgs in
+#check_imports "module\npublic import FormalConjecturesUtil\nmeta import Mathlib"
+
+-- a `meta import` of `FormalConjecturesUtil` also does not count as importing it
+/--
+warning: 'meta import FormalConjecturesUtil' loads the compiled code of the whole library. Instead, 'meta import' only the module defining the declaration that is evaluated (for example by 'native_decide').
+
+Note: This linter can be disabled with `set_option linter.style.imports false`
+---
+warning: Files in 'FormalConjectures' must import 'FormalConjecturesUtil'.
+
+Note: This linter can be disabled with `set_option linter.style.imports false`
+-/
+#guard_msgs in
+#check_imports "module\nmeta import FormalConjecturesUtil"
+
 /--
 warning: Imports from 'TauCeti' are disallowed in 'FormalConjectures'. Put statements using Tau Ceti in 'FormalConjecturesWithTauCeti' instead.
 
 Note: This linter can be disabled with `set_option linter.style.imports false`
 -/
 #guard_msgs in
-#check_imports "import FormalConjecturesUtil\nimport TauCeti"
+#check_imports "module\npublic import FormalConjecturesUtil\nimport TauCeti"
 
 /--
 warning: Imports from 'TauCeti.Data.Sym.Basic' are disallowed in 'FormalConjectures'. Put statements using Tau Ceti in 'FormalConjecturesWithTauCeti' instead.
@@ -102,7 +165,7 @@ warning: Imports from 'TauCeti.Data.Sym.Basic' are disallowed in 'FormalConjectu
 Note: This linter can be disabled with `set_option linter.style.imports false`
 -/
 #guard_msgs in
-#check_imports "import FormalConjecturesUtil\npublic import TauCeti.Data.Sym.Basic"
+#check_imports "module\npublic import FormalConjecturesUtil\npublic import TauCeti.Data.Sym.Basic"
 
 /--
 warning: Imports from 'FormalConjecturesWithTauCeti' are disallowed in 'FormalConjectures'. Put statements using Tau Ceti in 'FormalConjecturesWithTauCeti' instead.
@@ -110,7 +173,7 @@ warning: Imports from 'FormalConjecturesWithTauCeti' are disallowed in 'FormalCo
 Note: This linter can be disabled with `set_option linter.style.imports false`
 -/
 #guard_msgs in
-#check_imports "import FormalConjecturesUtil\nimport FormalConjecturesWithTauCeti"
+#check_imports "module\npublic import FormalConjecturesUtil\nimport FormalConjecturesWithTauCeti"
 
 /--
 warning: Imports from 'FormalConjecturesWithTauCeti.Other.Problem' are disallowed in 'FormalConjectures'. Put statements using Tau Ceti in 'FormalConjecturesWithTauCeti' instead.
@@ -118,7 +181,7 @@ warning: Imports from 'FormalConjecturesWithTauCeti.Other.Problem' are disallowe
 Note: This linter can be disabled with `set_option linter.style.imports false`
 -/
 #guard_msgs in
-#check_imports "import FormalConjecturesUtil\nimport all FormalConjecturesWithTauCeti.Other.Problem"
+#check_imports "module\npublic import FormalConjecturesUtil\nimport all FormalConjecturesWithTauCeti.Other.Problem"
 
 -- Indirect imports are checked using the elaborated environment's module list.
 /--
@@ -128,7 +191,7 @@ Note: This linter can be disabled with `set_option linter.style.imports false`
 -/
 #guard_msgs in
 run_cmd do
-  checkImports #[Lean.mkIdent `FormalConjecturesUtil, Lean.mkIdent `Other.Helper]
+  checkTauCetiImports #[Lean.mkIdent `FormalConjecturesUtil, Lean.mkIdent `Other.Helper]
     (importedModules := #[`Mathlib, `TauCeti.Data.Sym.Basic, `Other.Helper])
 
 -- A direct import produces one diagnostic, even when the transitive list also contains Tau Ceti.
@@ -139,26 +202,28 @@ Note: This linter can be disabled with `set_option linter.style.imports false`
 -/
 #guard_msgs in
 run_cmd do
-  checkImports #[Lean.mkIdent `FormalConjecturesUtil, Lean.mkIdent `TauCeti.Data.Sym.Basic]
+  checkTauCetiImports #[Lean.mkIdent `FormalConjecturesUtil, Lean.mkIdent `TauCeti.Data.Sym.Basic]
     (importedModules := #[`TauCeti.Data.Sym.Basic])
 
 #guard_msgs in
 run_cmd do
-  checkImports #[Lean.mkIdent `FormalConjecturesUtil, Lean.mkIdent `TauCetiExtra]
+  checkTauCetiImports #[Lean.mkIdent `FormalConjecturesUtil, Lean.mkIdent `TauCetiExtra]
     (importedModules := #[`TauCetiExtra])
 
 set_option linter.style.imports false in
 #guard_msgs in
-#check_imports "import FormalConjecturesUtil\nimport TauCeti"
+#check_imports "module\npublic import FormalConjecturesUtil\nimport TauCeti"
 
 set_option linter.style.imports false in
 #guard_msgs in
 run_cmd do
-  checkImports #[Lean.mkIdent `FormalConjecturesUtil]
+  checkTauCetiImports #[Lean.mkIdent `FormalConjecturesUtil]
     (importedModules := #[`TauCeti.Data.Sym.Basic])
 
--- The Tau Ceti library is outside the restricted source tree.
+/--
+warning: Imports from 'TauCeti.Data.Sym.Basic' are disallowed in 'FormalConjectures'. Put statements using Tau Ceti in 'FormalConjecturesWithTauCeti' instead.
+
+Note: This linter can be disabled with `set_option linter.style.imports false`
+-/
 #guard_msgs in
-run_cmd do
-  checkImports #[Lean.mkIdent `FormalConjecturesWithTauCeti, Lean.mkIdent `TauCeti.Data.Sym.Basic]
-    (isFormalConjecturesModule := false) (importedModules := #[`TauCeti.Data.Sym.Basic])
+#check_imports "module\npublic import FormalConjecturesUtil\nmeta import TauCeti.Data.Sym.Basic"

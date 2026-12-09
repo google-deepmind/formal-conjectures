@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Numerator - denominator in $n$-th harmonic number
@@ -24,6 +25,8 @@ $H_n = 1 + 1/2 + \dots + 1/n$.
 
 *References:*
 - [A064169](https://oeis.org/A064169)-/
+
+@[expose] public section
 
 namespace OeisA64169
 
@@ -55,6 +58,7 @@ theorem a_4 : a 4 = 13 := by
 theorem a_5 : a 5 = 77 := by
   decide +native
 
+set_option linter.style.formal_proof_palomar false in
 /--
 "Conjecture: for $n > 2$, $n$ divides $a(n-2)$ if and only if $n$ is a prime.
 Checked up to 20000. - _Amiram Eldar_ and _Thomas Ordowski_, Jul 27 2019

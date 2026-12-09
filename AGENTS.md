@@ -3,6 +3,13 @@
 Formal Conjectures states open mathematical problems in Lean 4. It is a statement
 repository, not a proof repository: almost every problem is `sorry`.
 
+**Do not add solved problems from arXiv (`FormalConjectures/Arxiv`), the OEIS
+(`FormalConjectures/OEIS`), or MathOverflow (`FormalConjectures/Mathoverflow`). New
+additions of solved problems from these sources are out of scope, even if they were settled
+recently; add only open problems.** Solved statements belong here only as variants alongside
+an open conjecture in the same file, as part of a dedicated problem list, or when updating
+an existing `research open` entry after it is solved.
+
 [CONTRIBUTING.md](CONTRIBUTING.md) is the reference for conventions, folders, and attributes.
 Also follow any `README.md` in the directory that you change.
 
@@ -10,6 +17,10 @@ Use these detailed guides when the task needs them:
 
 - [PROOFS.md](PROOFS.md) for proofs and `formal_proof` claims
 - [STATEMENTS.md](STATEMENTS.md) for adding and reviewing statements
+
+Do not disable the Palomar entry linter (`linter.style.formal_proof_palomar`). For a
+`research solved` problem, link `formal_proof` to a [Palomar](https://palomar-registry.org/)
+entry. If no entry exists, create one first, then link to it.
 
 ## Start with existing code
 
@@ -36,8 +47,11 @@ Read the cited source. Make the Lean statement, its docstring, and the source ag
 order and scope of quantifiers, bounds, hypotheses, and all variants. Test empty and smallest
 inputs. See [STATEMENTS.md](STATEMENTS.md) for the detailed checks.
 
-Use `answer(sorry)` only for the information that the problem asks to determine. Put all
-quantifiers after it. A tautological term inside `answer()` is not a mathematical solution.
+State the unknown of a value question as a definition `<theorem>.answer := sorry` before the
+theorem, and refer to it by that name in the statement. A tautological value is not a
+mathematical solution.
+Tag a theorem with `@[question]` when the source asks a yes-or-no question, and with
+`@[question value]` when it asks for a value, rather than makes a claim.
 
 ## Write clear documentation
 

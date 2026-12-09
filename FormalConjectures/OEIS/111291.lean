@@ -13,8 +13,11 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
+meta import FormalConjecturesForMathlib.NumberTheory.Refactorable
+meta import Mathlib.NumberTheory.PrimeCounting
 
 /-!
 # Number of refactorable numbers (A033950) $\le 10^n$
@@ -31,13 +34,15 @@ A number $k$ is refactorable if its number of divisors, $\tau(k)$, divides $k$.
   J. Number Theory 21 (1985), 81--100.
 -/
 
+@[expose] public section
+
 namespace OeisA111291
 
 open Nat Finset Real
 
 /-- Helper function: number of refactorable numbers $\le m$. -/
 def countRefactorableNat (m : ℕ) : ℕ :=
-  (Icc 1 m).filter (fun k => k.divisors.card ∣ k) |>.card
+  (Icc 1 m).filter IsRefactorable |>.card
 
 /--
 `a n` is the number of refactorable numbers $\le 10^n$.
@@ -57,6 +62,9 @@ theorem a_2 : a 2 = 16 := by rfl
 
 @[category test, AMS 11]
 theorem a_3 : a 3 = 92 := by native_decide
+
+@[category test, AMS 11]
+theorem a_4 : a 4 = 665 := by native_decide
 
 /--
 `countRefactorable x` is the number of refactorable numbers $\le x$.

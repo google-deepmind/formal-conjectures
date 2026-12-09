@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Product of composite numbers in triangular intervals
@@ -24,6 +25,8 @@ where $n(n-1)/2 = \binom{n}{2}$ and $n(n+1)/2 = \binom{n+1}{2}$.
 
 *References:*
 - [A093456](https://oeis.org/A093456)-/
+
+@[expose] public section
 
 namespace OeisA93456
 
@@ -53,6 +56,7 @@ theorem a_3 : a 3 = 24 := by decide +native
 @[category test, AMS 11]
 theorem a_4 : a 4 = 720 := by decide +native
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Conjecture: There are finitely many numbers such that $a(n)$ is not $\equiv 0 \pmod{a(n-1)}$.
 (Also mentioned in A093455.) In fact there are infinitely many such numbers.-/

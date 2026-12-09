@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Expansion of g.f. $(1-\sqrt{1-4x-4x^2})/(2(1+x))$
@@ -24,6 +25,8 @@ $$a(n) = \sum_{k=0}^{n-1} \frac{1}{k+1} \binom{2k}{k} \binom{k}{n-1-k}$$
 
 *References:*
 - [A052709](https://oeis.org/A052709)-/
+
+@[expose] public section
 
 namespace OeisA52709
 
@@ -82,6 +85,7 @@ def avoidsPatternXYZ (l : List ℕ) : Prop :=
 def sequencesCountedByA052709 (n : ℕ) : Set (List ℕ) :=
   { l : List ℕ | l.length = n - 1 ∧ coversInitialInterval l ∧ avoidsPatternXYZ l }
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Conjecture: for $n > 0$, $a(n)$ is also the number of sequences of length $n - 1$ covering an
 initial interval of positive integers and avoiding three terms
