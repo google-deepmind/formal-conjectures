@@ -29,7 +29,9 @@ Erdős conjectured that every subset of a finite abelian group `G` with at least
 elements contains a nonempty zero-sum subset. Subocz conjectured in 2000 that cyclic groups
 maximize the Olson constant among finite abelian groups of the same order. Han and Zhong prove
 both statements for all sufficiently large orders, and determine `Ol(C_n)` exactly for all
-sufficiently large `n`. Both conjectures remain open for general orders.
+sufficiently large `n`. They also show that, for large `n` in the exceptional set `ℰ`, noncyclic
+groups of order `n` have strictly smaller Olson constant than the cyclic group. Both conjectures
+remain open for general orders.
 
 *Reference:* [arxiv/2612.03591](https://arxiv.org/abs/2612.03591)
 **Zero-Sum Free Subset Sums and Olson Constants**
@@ -65,15 +67,6 @@ theorem erdos_olson_threshold :
   sorry
 
 /--
-Han and Zhong prove Erdős's threshold for all finite abelian groups of sufficiently large order.
--/
-@[category research solved, AMS 5 11]
-theorem erdos_olson_threshold.variants.large_order :
-    ∃ N : ℕ, ∀ (G : Type) [AddCommGroup G] [Fintype G], N ≤ Fintype.card G →
-      ∀ A : Finset G, Real.sqrt (2 * Fintype.card G) ≤ A.card → ¬ IsZeroSumFree A := by
-  sorry
-
-/--
 Subocz's conjecture: among finite abelian groups of the same order, the cyclic group has the
 largest Olson constant.
 -/
@@ -83,41 +76,8 @@ theorem subocz_conjecture :
       olsonConstant G ≤ olsonConstant (ZMod (Fintype.card G)) := by
   sorry
 
-/--
-Han and Zhong prove Subocz's conjecture for all finite abelian groups of sufficiently large order.
--/
-@[category research solved, AMS 5 11 20]
-theorem subocz_conjecture.variants.large_order :
-    ∃ N : ℕ, ∀ (G : Type) [AddCommGroup G] [Fintype G], N ≤ Fintype.card G →
-      olsonConstant G ≤ olsonConstant (ZMod (Fintype.card G)) := by
-  sorry
-
-/--
-For `n` large and in `ℰ`, a noncyclic abelian group of order `n` has strictly smaller Olson
-constant than the cyclic group of order `n`.
--/
-@[category research solved, AMS 5 11 20]
-theorem subocz_conjecture.variants.strict_noncyclic :
-    ∃ N : ℕ, ∀ (G : Type) [AddCommGroup G] [Fintype G], N ≤ Fintype.card G →
-      Fintype.card G ∈ exceptionalOrders → ¬ IsAddCyclic G →
-        olsonConstant G < olsonConstant (ZMod (Fintype.card G)) := by
-  sorry
-
 /-- The threshold `k₀ = ⌈√(2n)⌉`. -/
 noncomputable def threshold (n : ℕ) : ℕ :=
   ⌈Real.sqrt (2 * n)⌉₊
-
-/--
-The Olson constant of a cyclic group of sufficiently large order `n`, with `k₀ = ⌈√(2n)⌉`: it
-equals `k₀ - 1` if `n` is odd, `n ∉ ℰ` and `k₀ (k₀ - 1) / 2 > n + 1`, and `k₀` otherwise.
--/
-@[category research solved, AMS 5 11]
-theorem subocz_conjecture.variants.cyclic_large_order :
-    ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
-      (Odd n ∧ n ∉ exceptionalOrders ∧ n + 1 < threshold n * (threshold n - 1) / 2 →
-        olsonConstant (ZMod n) = threshold n - 1) ∧
-      (¬ (Odd n ∧ n ∉ exceptionalOrders ∧ n + 1 < threshold n * (threshold n - 1) / 2) →
-        olsonConstant (ZMod n) = threshold n) := by
-  sorry
 
 end Arxiv.«2612.03591»
