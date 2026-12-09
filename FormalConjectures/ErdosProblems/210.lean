@@ -48,13 +48,15 @@ noncomputable def f (n : ℕ) : ℕ :=
 not all on a line, there are at least $f(n)$ lines which contain exactly two points
 (called ordinary lines). Does $f(n)\to\infty$?
 That $f(n)\to\infty$ was proved by Motzkin [Mo51]. -/
-@[category research solved, question, AMS 5 51]
+@[category research solved, question, AMS 5 51, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000062"]
 theorem erdos_210.parts.i : Tendsto f atTop atTop := by
   sorry
 
 /-- Kelly and Moser [KeMo58] proved that $f(n)\geq 3n/7$ for all $n$.
 Only $n\geq3$ have noncollinear configurations. -/
-@[category research solved, AMS 5 51]
+@[category research solved, AMS 5 51, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000062"]
 theorem erdos_210.lower_bound : ∀ n : ℕ, 3 ≤ n → 3 * n ≤ 7 * f n := by
   sorry
 
@@ -282,7 +284,8 @@ theorem erdos_210.upper_bound {n : ℕ} (hn : 3 ≤ n) : f n ≤ n :=
 
 /-- How fast does $f(n)$ tend to infinity? Kelly–Moser [KeMo58] and the near-pencil
 construction show that its growth is linear. -/
-@[category research solved, AMS 5 51]
+@[category research solved, AMS 5 51, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000062"]
 theorem erdos_210.parts.ii :
     (fun n : ℕ => (f n : ℝ)) =Θ[atTop] (fun n : ℕ => (n : ℝ)) := by
   sorry
