@@ -72,10 +72,12 @@ theorem erdos_211.variants.one_sixth :
   sorry
 
 open scoped Classical in
+set_option linter.style.formal_proof_palomar false in
 /-- There are arbitrarily large configurations with no four collinear points and
 $\sim n^2/6$ three-point lines, constructed by Burr, Grünbaum, and Sloane [BGS74]
 and Füredi and Palásti [FuPa84]. The index need not equal the number of points. -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos211_Sharpness/Bridge_Erdos211_Sharpness.lean#L720"]
 theorem erdos_211.variants.sharpness :
   ∃ s : ℕ → Finset ℝ²,
     Tendsto (fun i => (s i).card) atTop atTop ∧
