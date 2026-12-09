@@ -62,18 +62,4 @@ The KNRS conjecture: every finite graph is KNRS.
 theorem knrs_conjecture {V : Type} [Fintype V] (H : SimpleGraph V) : IsKNRS H := by
   sorry
 
-/--
-Complete graphs are KNRS.
--/
-@[category research solved, AMS 5]
-theorem knrs_conjecture.variants.complete (k : ℕ) : IsKNRS (⊤ : SimpleGraph (Fin k)) := by
-  sorry
-
-/--
-Cycles are KNRS. Reiher proved this for odd cycles, and Li proves it for all cycles.
--/
-@[category research solved, AMS 5]
-theorem knrs_conjecture.variants.cycle (k : ℕ) (hk : 3 ≤ k) : IsKNRS (cycleGraph k) := by
-  sorry
-
 end Arxiv.«2612.09732»
