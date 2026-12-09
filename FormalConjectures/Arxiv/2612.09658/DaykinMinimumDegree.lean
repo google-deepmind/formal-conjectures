@@ -71,23 +71,4 @@ theorem daykin_minimum_degree.variants.three (n : ℕ) (hn : 4 ≤ n)
     ∃ x, degree ℱ x ≤ 2 ^ (n - 4) := by
   sorry
 
-/--
-Daykin and Frankl proved Daykin's conjecture for `r ≥ 25`, and Frankl extended it to `r ≥ 5`.
--/
-@[category research solved, AMS 5]
-theorem daykin_minimum_degree.variants.five_le (r n : ℕ) (hr : 5 ≤ r) (hn : r + 1 ≤ n)
-    (ℱ : Finset (Finset (Fin n))) (hcov : IsCovering ℱ) (hunion : IsWiseUnion r ℱ) :
-    ∃ x, degree ℱ x ≤ 2 ^ (n - r - 1) := by
-  sorry
-
-/--
-Frankl and Wang prove the case `r = 4` of Daykin's conjecture. The covering hypothesis is not
-needed. The bound is sharp for every `n ≥ 5`.
--/
-@[category research solved, AMS 5]
-theorem daykin_minimum_degree.variants.four (n : ℕ) (hn : 5 ≤ n)
-    (ℱ : Finset (Finset (Fin n))) (hunion : IsWiseUnion 4 ℱ) :
-    ∃ x, degree ℱ x ≤ 2 ^ (n - 5) := by
-  sorry
-
 end Arxiv.«2612.09658»
