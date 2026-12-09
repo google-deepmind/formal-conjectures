@@ -21,6 +21,9 @@ public import FormalConjecturesUtil
 # Equational Theories
 
 *Reference:* [Equational Theories project site](https://teorth.github.io/equational_theories/implications/?677&finite)
+
+[EqTh1538] [Finite counterexample of order 377 to Equation 677 ⇒ Equation 255
+(Problem 8.1)](https://github.com/teorth/equational_theories/issues/1538)
 -/
 
 @[expose] public section
@@ -56,16 +59,19 @@ theorem Finite.Equation255_not_implies_Equation677 :
   ⟨Fin 3, ⟨![![1, 2, 0], ![2, 0, 1], ![0, 1, 2]]⟩, Finite.intro (Fintype.equivFin _),
     fun x ↦ by fin_cases x <;> rfl, of_decide_eq_false rfl⟩
 
+set_option linter.style.formal_proof_palomar false in
 /-- **Equational Theories, Problem 8.1.** Does Equation 677 imply Equation 255 in every finite
-magma? The project tentatively conjectures that the answer is no; a false answer is equivalent to
-the existence of a finite countermodel satisfying Equation 677 but not Equation 255.
+magma?
 
+The answer is no. A magma of was found that satisfies Equation 677 but not Equation 255
+[EqTh1538].
 
 Discussion thread:
 https://leanprover.zulipchat.com/#narrow/channel/458659-Equational/topic/FINITE.3A.20677.20-.3E.20255 -/
-@[category research open, question, AMS 8]
+@[category research solved, question, AMS 8, formal_proof using lean4 at
+  "https://github.com/teorth/equational_theories/blob/main/equational_theories/Generated/All4x4Tables/Refutation940.lean"]
 theorem Finite.Equation677_implies_Equation255 :
-    ∀ (G : Type) (_ : Magma G), Finite G → Equation677 G → Equation255 G := by
+    ¬ ∀ (G : Type) (_ : Magma G), Finite G → Equation677 G → Equation255 G := by
   sorry
 
 end EquationalTheories_677_255
