@@ -70,7 +70,6 @@ theorem erdos_664.variants.two_fifths :
           ∀ i, (B ∩ A i).card ≤ K := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 In [Er81] the condition $\lvert A_i\cap A_j\rvert\leq 1$ for all $i\neq j$ is replaced by every
 two points in $\{1,\ldots,n\}$ being contained in exactly one $A_i$, that is,
@@ -78,7 +77,7 @@ $A_1,\ldots,A_m$ is a pairwise balanced block design. The bound $\lvert A_i\rver
 kept, only the condition $c<1$ is omitted. The answer is no, disproved by Jiaxi Nie [Ni26].
 -/
 @[category research solved, question, AMS 5, formal_proof using lean4 at
-  "https://github.com/miraleung/formal-conjectures-proofs/blob/b5f689741f556d956a9b4a018fdee4c1b2f5a935/erdos-664-block-design/Solution.lean"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000060&version=1"]
 theorem erdos_664.variants.block_design :
     ¬ (∀ c : ℝ, 0 < c → ∃ K : ℕ, ∀ (n m : ℕ) (A : Fin m → Finset (Fin n)),
       (∀ i, c * √n < (A i).card) → (∀ x y : Fin n, x ≠ y → ∃! i, x ∈ A i ∧ y ∈ A i) →
