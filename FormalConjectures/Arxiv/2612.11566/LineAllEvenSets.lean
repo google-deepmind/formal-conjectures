@@ -72,16 +72,6 @@ theorem no_all_even_set_in_R3 :
       ∃ u, u ≠ 0 ∧ Odd (hyperplaneCount S u) := by
   sorry
 
-/--
-**Theorem 1.1.** For every $d \ge 3$ there is a line-all-even set that affinely spans
-$\mathbb{R}^d$ and has $8 \cdot 5^{d-2}$ points.
--/
-@[category research solved, AMS 52]
-theorem no_all_even_set_in_R3.variants.line_all_even_spanning (d : ℕ) (hd : 3 ≤ d) :
-    ∃ S : Set (EuclideanSpace ℝ (Fin d)),
-      IsLineAllEven S ∧ affineSpan ℝ S = ⊤ ∧ S.ncard = 8 * 5 ^ (d - 2) := by
-  sorry
-
 def smallest_non_planar_line_all_even.answer : ℕ := sorry
 
 /--
