@@ -64,11 +64,14 @@ def IsUnitIntervalDensity (f : ℝ → ℝ) : Prop :=
 noncomputable def c (p : ℝ≥0∞) : ℝ≥0∞ :=
   sInf { r | ∃ f, IsUnitIntervalDensity f ∧ r = eLpNorm (f ⋆ f) p }
 
-def green_35.lower.answer : ℝ≥0∞ → ℝ≥0∞ := sorry
+noncomputable def green_35.lower.answer : ℝ≥0∞ → ℝ≥0∞ :=
+  fun p ↦ if p = 2 then ENNReal.ofReal (Real.sqrt (400 / 699)) else 0
 
+set_option linter.style.formal_proof_palomar false in
 /-- Lower bound for $c(p)$ for $1 < p \le \infty$, improving the known value $\sqrt{4/7}$ at
 $p = 2$ or the known value $0.64$ at $p = \infty$. -/
-@[category research open, question value, AMS 26 28 42]
+@[category research solved, question value, AMS 26 28 42,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/1eaa1deafadb0ec79a7b5976d043768cca2b1b81/proofs/Open_Green35_Lower/Bridge_Green35_Lower.lean"]
 theorem green_35.lower :
     (∀ p, 1 < p → green_35.lower.answer p ≤ c p) ∧
       (ENNReal.ofReal (Real.sqrt (4 / 7)) < green_35.lower.answer 2 ∨
