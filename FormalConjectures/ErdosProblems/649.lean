@@ -33,7 +33,6 @@ public import FormalConjecturesUtil
 
 namespace Erdos649
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Let $P(m)$ denote the greatest prime factor of $m$. Is it true that, for any two primes $p,q$,
 there exists some integer $n$ such that $P(n)=p$ and $P(n+1)=q$?
@@ -46,11 +45,26 @@ sufficiently large primes' or such.
 The statement below assumes $p \neq q$: for $p = q$ no such $n$ exists, because $p$ would divide
 both $n$ and $n+1$.
 -/
-@[category research solved, question, AMS 11, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos649.lean#L488"]
+@[category research solved, question, AMS 11]
 theorem erdos_649 :
     ¬ ∀ p q : ℕ, p.Prime → q.Prime → p ≠ q →
       ∃ n : ℕ, n.maxPrimeFac = p ∧ (n + 1).maxPrimeFac = q := by
-  sorry
+  intro hall
+  obtain ⟨n, hn, hn'⟩ := hall 2 7 (by decide) (by decide) (by decide)
+  have h1n : 1 < n := by
+    have := (Nat.one_lt_maxPrimeFac_iff n).mp (by omega)
+    omega
+  obtain ⟨k, hpow⟩ : ∃ k, n = 2 ^ k :=
+    ⟨_, Nat.eq_prime_pow_of_unique_prime_dvd (by omega)
+      (fun {q} hq hqd ↦
+        le_antisymm (hn ▸ Nat.le_maxPrimeFac (by omega) hq hqd) hq.two_le)⟩
+  have h7 : 7 ∣ n + 1 := hn' ▸ Nat.maxPrimeFac_dvd
+  have hmod : 2 ^ k % 7 = 2 ^ (k % 3) % 7 := by
+    conv_lhs => rw [← Nat.div_add_mod k 3, pow_add, pow_mul]
+    rw [Nat.mul_mod, Nat.pow_mod]
+    norm_num
+  have hk3 : k % 3 < 3 := Nat.mod_lt _ (by norm_num)
+  interval_cases h : k % 3 <;> omega
 
 set_option linter.style.formal_proof_palomar false in
 /--
