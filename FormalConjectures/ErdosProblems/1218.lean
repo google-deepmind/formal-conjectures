@@ -94,6 +94,7 @@ theorem erdos_1218 :
     GCH → ¬ cardinalPartitionRel (ℵ_ (ω_ (ω + 1) + 1)) 3 ω (targets (ℵ_ (ω_ (ω + 1))) 4) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 With first target $\aleph_{\beta+1}$ instead of $\aleph_\beta$, the negative relation holds in
 ZFC:
@@ -104,7 +105,8 @@ $1$. A $0$-homogeneous set splits into two lexicographically monotone well-order
 has size at most $\aleph_\beta$. Restrict the colouring to $\aleph_{\beta+1}\le 2^{\aleph_\beta}$
 points. So this form of the problem is not open.
 -/
-@[category research solved, AMS 3 5]
+@[category research solved, AMS 3 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/62b6823619e7475d4cba627d9126524cdeb05f24/proofs/Erdos1218_SameFirstTarget/Bridge_Erdos1218.lean"]
 theorem erdos_1218.variants.same_first_target :
     ¬ cardinalPartitionRel (ℵ_ (ω_ (ω + 1) + 1)) 3 ω (targets (ℵ_ (ω_ (ω + 1) + 1)) 4) := by
   sorry
