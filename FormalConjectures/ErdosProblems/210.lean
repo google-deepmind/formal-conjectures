@@ -84,7 +84,8 @@ theorem erdos_210.variants.even_upper_bound :
 
 /-- Kelly and Moser [KeMo58] give a seven-point configuration with three ordinary
 lines, attaining their lower bound at $n=7$. -/
-@[category research solved, AMS 5 51]
+@[category research solved, AMS 5 51, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000042"]
 theorem erdos_210.variants.seven : f 7 = 3 := by
   sorry
 
