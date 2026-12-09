@@ -80,7 +80,9 @@ assuming the Generalized Riemann Hypothesis for $L(s, \chi_4)$, the set of $n \i
 $\pi(n; 4, 3) > \pi(n; 4, 1)$ does not have natural density $1$. (Ford, Konyagin, and Lamzouri,
 `arXiv:1204.6715`, showed that hypothetical off-critical zeros could make the natural density $0$
 or $1$.) -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000025"]
 theorem knapowski_turan_natural_density_false
     (hGRH : ∀ s : ℂ, 0 < s.re → s.re < 1 →
       DirichletCharacter.LFunction (ZMod.χ₄.ringHomComp (Int.castRingHom ℂ)) s = 0 →
