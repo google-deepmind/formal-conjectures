@@ -62,7 +62,8 @@ noncomputable def gcdCoprimeBand (n : ℕ) : ℕ :=
 
 /--
 For every `n ≥ 2` and every prime `q ≤ n` other than `p`, the largest power of `q` not exceeding `n`
-is greater than `b(n)`. The paper checks this for all `n ≤ 4 * 10 ^ 18`.
+is greater than `b(n)`. The paper establishes this for all `n ≤ 4 * 10 ^ 18` using a prime-gap
+bound together with a direct computation through `10 ^ 8`.
 -/
 @[category research open, AMS 11]
 theorem largest_prime_power_gt_soule (n : ℕ) (hn : 2 ≤ n) (q s : ℕ) (hq : q.Prime) (hs : 1 ≤ s)
