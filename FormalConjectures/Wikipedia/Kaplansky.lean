@@ -71,6 +71,7 @@ theorem zero_divisor_conjecture :
   sorry
 
 omit hG in
+set_option linter.style.formal_proof_palomar false in
 /--
 **The idempotent conjecture**
 
@@ -85,20 +86,24 @@ The case of characteristic zero was proved by an internal OpenAI model in Septem
 [OAI26b]; see `idempotent_conjecture.variants.charZero` and
 `idempotent_conjecture_of_charZero`.
 -/
-@[category research solved, AMS 16 20]
+@[category research solved, AMS 16 20, formal_proof using lean4 at
+  "https://github.com/Apsiape/kaplansky-conjectures-hyperbolic-groups/blob/70af652adcd6037445851b916f806058074bba62/lean/KaplanskyLean/Kaplansky/Final/Main.lean#L20-L26"]
 theorem idempotent_conjecture :
     ¬ ∀ (K : Type) [Field K] (G : Type) [Group G], Monoid.IsTorsionFree G →
       ∀ a : MonoidAlgebra K G, IsIdempotentElem a → a = 0 ∨ a = 1 := by
   sorry
 
 omit hG in
+set_option linter.style.formal_proof_palomar false in
 /--
 The counterexample of [MD26]: for every prime $p$ there is a finitely presented torsion-free
 group $G$ and $a, b \in \mathbb{F}_p[G]$ with $ab = 1$ and $ba \neq 1$. (The paper's groups are
 moreover word-hyperbolic with a finite two-dimensional classifying space; for $p = 2$ they come
-from the construction of [OAI26c].)
+from the construction of [OAI26c].) The linked Lean theorem `Kaplansky.Final.mainTheorem_proof`
+proves this together with those geometric conclusions, which are dropped here.
 -/
-@[category research solved, AMS 16 20]
+@[category research solved, AMS 16 20, formal_proof using lean4 at
+  "https://github.com/Apsiape/kaplansky-conjectures-hyperbolic-groups/blob/70af652adcd6037445851b916f806058074bba62/lean/KaplanskyLean/Kaplansky/Final/Main.lean#L20-L26"]
 theorem idempotent_conjecture.variants.charP (p : ℕ) [Fact p.Prime] :
     ∃ (G : Type) (_ : Group G) (_ : Monoid.IsTorsionFree G) (_ : Group.IsFinitelyPresented G)
       (a b : MonoidAlgebra (ZMod p) G), a * b = 1 ∧ b * a ≠ 1 := by
@@ -143,8 +148,10 @@ theorem idempotent_conjecture.variants.charZero :
   sorry
 
 omit hG in
-/-- OpenAI's Lean statement gives `idempotent_conjecture` for every field of characteristic
-zero. -/
+/-- OpenAI's Lean statement proves the characteristic-zero assertion: over every field of
+characteristic zero, the group algebra of a torsion-free group has no idempotents other than
+$0$ and $1$. (The unrestricted `idempotent_conjecture` is false; see
+`idempotent_conjecture_of_charP`.) -/
 @[category test, AMS 16 20]
 theorem idempotent_conjecture_of_charZero
     (h : type_of% @idempotent_conjecture.variants.charZero.{u, v})
