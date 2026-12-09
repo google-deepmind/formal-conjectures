@@ -227,7 +227,7 @@ theorem littlewood_criterion :
   sorry
 
 /-- The statement that Littlewood's criterion holds. -/
-@[category research solved, AMS 11]
+@[category research open, AMS 11]
 theorem littlewood_criterion_rhs {ε : ℝ} (hε : 0 < ε) :
     (fun x : ℝ ↦ (mertens x : ℝ)) =O[atTop] fun x ↦ x ^ (1 / 2 + ε) := by
   sorry
