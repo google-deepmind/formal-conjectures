@@ -188,7 +188,7 @@ theorem even_of_isColossallyAbundant {n : ℕ} (hn : IsColossallyAbundant n) : 2
 
 /-- Combining the four-prime Euler-product bound $\sigma_1(n) \le \frac{35}{8} n$ with downward
 prime-support closure shows that every colossally abundant integer $n$ with $35 n < 8 \sigma_1(n)$
-(such as $n = 55440$ and all larger terms of [OEIS A004490](https://oeis.org/A004490)) has at least
+(such as $n = 720720$, where $\sigma_1(720720) / 720720 = 248 / 55 > 35 / 8$) has at least
 five distinct prime factors and is divisible by the fifth primorial $2310 = 2 \cdot 3 \cdot 5 \cdot 7 \cdot 11$. -/
 @[category API, AMS 11]
 theorem primorial_five_dvd_of_isColossallyAbundant_of_thirty_five_eighths_lt {n : ℕ}
