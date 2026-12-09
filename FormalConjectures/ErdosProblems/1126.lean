@@ -33,7 +33,6 @@ open MeasureTheory
 
 namespace Erdos1126
 
-set_option linter.style.formal_proof_palomar false in
 /--
 If
 $$f(x+y)=f(x)+f(y)$$
@@ -43,7 +42,7 @@ for all $x,y\in\mathbb{R}$ such that $f(x)=g(x)$ for almost all $x$.
 
 Proved independently by de Bruijn [dB66] and Jurkat [Ju65].
 -/
-@[category research solved, question, AMS 26 28, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos1126.lean"]
+@[category research solved, question, AMS 26 28]
 theorem erdos_1126 : ∀
     (f : ℝ → ℝ)
     (h :
@@ -51,6 +50,24 @@ theorem erdos_1126 : ∀
         f (p.1 + p.2) = f p.1 + f p.2),
     ∃ h : ℝ → ℝ,
       (∀ x y, h (x + y) = h x + h y) ∧ (∀ᵐ x ∂volume, f x = h x) := by
-  sorry
+  classical
+  intro f h
+  have good : ∀ᵐ (x : ℝ), ∀ᵐ (y : ℝ), f (x + y) = f x + f y :=
+    Measure.ae_ae_of_ae_prod h
+  have shift (a : ℝ) {P : ℝ → Prop} (hp : ∀ᵐ t, P t) : ∀ᵐ t, P (a + t) :=
+    (measurePreserving_add_left volume a).quasiMeasurePreserving.tendsto_ae.eventually hp
+  have hex (x : ℝ) : ∃ c : ℝ, ∀ᵐ (y : ℝ), f (x + y) = c + f y := by
+    obtain ⟨t, ht, hxt⟩ := (good.and (shift x good)).exists
+    refine ⟨f (x + t) - f t, ?_⟩
+    filter_upwards [hxt, shift x ht] with y h₁ h₂
+    linarith only [h₁, h₂, congrArg f (show (x + t) + y = t + (x + y) by ac_rfl)]
+  choose g hg using hex
+  refine ⟨g, ?_, ?_⟩
+  · intro x y
+    obtain ⟨t, hxy, hy, hx⟩ := ((hg (x + y)).and ((hg y).and (shift y (hg x)))).exists
+    linarith only [hxy, hy, hx, congrArg f (add_assoc x y t)]
+  · filter_upwards [good] with x hx
+    obtain ⟨t, h₁, h₂⟩ := (hx.and (hg x)).exists
+    exact add_right_cancel (h₁.symm.trans h₂)
 
 end Erdos1126
