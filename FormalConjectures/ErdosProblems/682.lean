@@ -73,10 +73,32 @@ divisible by at least one of these primes.
 
 This was formalized in Lean by Codex and GPT-5.6 Sol.
 -/
-@[category textbook, AMS 11, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos682.lean#L5222"]
+@[category textbook, AMS 11]
 theorem erdos_682.variants.dickson_counterexample (d : ℕ) (h₁ : (2183 + 30030 * d).Prime)
     (h₂ : (2201 + 30030 * d).Prime) : ∃ n, p n = 2183 + 30030 * d ∧ p (n + 1) = 2201 + 30030 * d ∧
       ∀ m ∈ Set.Ioo (p n) (p (n + 1)), m.minFac < p (n + 1) - p n := by
-  sorry
+  have small {m : ℕ} (hl : 2183 + 30030 * d < m) (hu : m < 2201 + 30030 * d) :
+      m.minFac < 18 := by
+    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le (show 2184 + 30030 * d ≤ m by omega)
+    have cover : ∀ k < (17 : ℕ), ∃ q < 18, 2 ≤ q ∧ q ∣ 2184 + k ∧ q ∣ 30030 := by decide
+    obtain ⟨q, hlt, htwo, hbase, hstep⟩ := cover k (by omega)
+    rw [Nat.add_right_comm 2184 (30030 * d) k]
+    exact (Nat.minFac_le_of_dvd htwo (dvd_add hbase (dvd_mul_of_dvd_left hstep d))).trans_lt hlt
+  obtain ⟨n, hn⟩ : ∃ n, p n = 2183 + 30030 * d := ⟨_, Nat.nth_count h₁⟩
+  have hs : p n < p (n + 1) :=
+    Nat.nth_strictMono Nat.infinite_setOfPred_prime (Nat.lt_succ_self n)
+  rw [hn] at hs
+  have hnext : p (n + 1) = 2201 + 30030 * d := by
+    rcases lt_trichotomy (p (n + 1)) (2201 + 30030 * d) with h | h | h
+    · have hm := small hs h
+      have hp : (p (n + 1)).Prime := Nat.prime_nth_prime _
+      rw [hp.minFac_eq] at hm
+      omega
+    · exact h
+    · have hle : 2201 + 30030 * d ≤ p n := Nat.le_nth_of_lt_nth_succ h h₂
+      omega
+  refine ⟨n, hn, hnext, ?_⟩
+  rw [hn, hnext, Nat.add_sub_add_right]
+  exact fun m hm ↦ small hm.1 hm.2
 
 end Erdos682
