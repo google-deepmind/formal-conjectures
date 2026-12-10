@@ -305,9 +305,11 @@ Tau Ceti is currently available. To propose a new dependency, open a
 thread in the [Formal Conjectures Zulip channel](https://leanprover.zulipchat.com/#narrow/channel/524981-Formal-conjectures)
 to discuss it.
 
-Files in `FormalConjectures/` must not import `TauCeti`, `TauCeti.*`, or
-`FormalConjecturesFrontier`, including through another module. The import linter
-checks this boundary.
+Files in `FormalConjectures/` may import only standard libraries and the core FC
+libraries (`FormalConjectures`, `FormalConjecturesUtil`, and `FormalConjecturesForMathlib`).
+The import linter discovers the standard libraries from Mathlib's transitive imports
+and stores that allowlist in the environment. It checks direct and transitive imports,
+so a helper module cannot bring in a nonstandard dependency.
 
 ## The `@[question]` attribute
 

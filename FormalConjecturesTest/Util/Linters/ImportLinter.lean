@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public meta import FormalConjecturesUtil.Linters.ImportLinter
+import FormalConjecturesFrontier
 
 @[expose] public section
 
@@ -185,14 +186,14 @@ Note: This linter can be disabled with `set_option linter.style.imports false`
 
 -- Indirect imports are checked using the elaborated environment's module list.
 /--
-warning: Imports in 'FormalConjectures' must not depend transitively on Tau Ceti or FormalConjecturesFrontier. Put statements with non-Mathlib dependencies in 'FormalConjecturesFrontier' instead.
+warning: Imports in 'FormalConjectures' depend transitively on nonstandard library module 'TauCeti.Data.Sym.Basic'. Put statements with non-Mathlib dependencies in 'FormalConjecturesFrontier' instead.
 
 Note: This linter can be disabled with `set_option linter.style.imports false`
 -/
 #guard_msgs in
 run_cmd do
-  checkFrontierImports #[Lean.mkIdent `FormalConjecturesUtil, Lean.mkIdent `Other.Helper]
-    (importedModules := #[`Mathlib, `TauCeti.Data.Sym.Basic, `Other.Helper])
+  checkStandardImports #[Lean.mkIdent `FormalConjecturesUtil, Lean.mkIdent `FormalConjecturesForMathlib.Helper]
+    (importedModules := #[`Mathlib, `TauCeti.Data.Sym.Basic, `FormalConjecturesForMathlib.Helper])
 
 -- A direct import produces one diagnostic, even when the transitive list also contains Tau Ceti.
 /--
@@ -202,13 +203,17 @@ Note: This linter can be disabled with `set_option linter.style.imports false`
 -/
 #guard_msgs in
 run_cmd do
-  checkFrontierImports #[Lean.mkIdent `FormalConjecturesUtil, Lean.mkIdent `TauCeti.Data.Sym.Basic]
+  checkStandardImports #[Lean.mkIdent `FormalConjecturesUtil, Lean.mkIdent `TauCeti.Data.Sym.Basic]
     (importedModules := #[`TauCeti.Data.Sym.Basic])
 
+-- An arbitrary external library is rejected without being named in the linter.
+/--
+warning: Imports from 'ExternalLibrary.Basic' are disallowed in 'FormalConjectures'. Put statements with non-Mathlib dependencies in 'FormalConjecturesFrontier' instead.
+
+Note: This linter can be disabled with `set_option linter.style.imports false`
+-/
 #guard_msgs in
-run_cmd do
-  checkFrontierImports #[Lean.mkIdent `FormalConjecturesUtil, Lean.mkIdent `TauCetiExtra]
-    (importedModules := #[`TauCetiExtra])
+#check_imports "module\npublic import FormalConjecturesUtil\nimport ExternalLibrary.Basic"
 
 set_option linter.style.imports false in
 #guard_msgs in
@@ -217,7 +222,7 @@ set_option linter.style.imports false in
 set_option linter.style.imports false in
 #guard_msgs in
 run_cmd do
-  checkFrontierImports #[Lean.mkIdent `FormalConjecturesUtil]
+  checkStandardImports #[Lean.mkIdent `FormalConjecturesUtil]
     (importedModules := #[`TauCeti.Data.Sym.Basic])
 
 /--
@@ -227,3 +232,27 @@ Note: This linter can be disabled with `set_option linter.style.imports false`
 -/
 #guard_msgs in
 #check_imports "module\npublic import FormalConjecturesUtil\nmeta import TauCeti.Data.Sym.Basic"
+
+-- The allowlist comes from Mathlib, even though this file imports Frontier and Tau Ceti.
+#guard_msgs in
+run_cmd do
+  let libraries := standardLibraries.getState (← Lean.getEnv)
+  unless libraries.contains `Mathlib && libraries.contains `Batteries &&
+      libraries.contains `Aesop do
+    throwError "Mathlib's dependency libraries are missing from the allowlist"
+  if libraries.contains `TauCeti || libraries.contains `FormalConjecturesFrontier then
+    throwError "Downstream imports must not extend Mathlib's allowlist"
+  checkStandardImports #[Lean.mkIdent `Batteries.Tactic.Basic, Lean.mkIdent `Aesop]
+    (importedModules := #[`Init, `Lean, `Std, `Mathlib, `Batteries, `Aesop])
+  checkStandardImports #[Lean.mkIdent `FormalConjectures.Other.Problem,
+    Lean.mkIdent `FormalConjecturesUtil, Lean.mkIdent `FormalConjecturesForMathlib.Basic]
+
+/--
+warning: Imports in 'FormalConjectures' depend transitively on nonstandard library module 'AnotherLibrary.Basic'. Put statements with non-Mathlib dependencies in 'FormalConjecturesFrontier' instead.
+
+Note: This linter can be disabled with `set_option linter.style.imports false`
+-/
+#guard_msgs in
+run_cmd do
+  checkStandardImports #[Lean.mkIdent `FormalConjecturesUtil]
+    (importedModules := #[`Mathlib, `AnotherLibrary.Basic])
