@@ -62,21 +62,21 @@ $a+b\nmid ab$. Can $A$ be 'substantially more' than the odd numbers?
 Here this means that a fixed positive density improvement over $1/2$ is possible
 for arbitrarily large $N$.
 -/
-@[category research open, AMS 11]
-theorem erdos_327.parts.i : answer(sorry) ↔ Question1Weak := by
+@[category research open, AMS 11, question]
+theorem erdos_327.parts.i : Question1Weak := by
   sorry
 
 /--
 What if $a,b\in A$ with $a\neq b$ implies $a+b\nmid 2ab$? Must $\lvert A\rvert=o(N)$?
 -/
-@[category research open, AMS 11]
-theorem erdos_327.parts.ii : answer(sorry) ↔ Question2 := by
+@[category research open, AMS 11, question]
+theorem erdos_327.parts.ii : Question2 := by
   sorry
 
 /-- Does the first condition allow a fixed positive density improvement over $1/2$
 for every sufficiently large $N$? -/
-@[category research open, AMS 11]
-theorem erdos_327.variants.eventual_density : answer(sorry) ↔ Question1 := by
+@[category research open, AMS 11, question]
+theorem erdos_327.variants.eventual_density : Question1 := by
   sorry
 
 /-! ## Logical relations between the density formulations -/
