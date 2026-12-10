@@ -137,6 +137,34 @@ theorem orbitDist_amplify_le (k : ℕ) [NeZero k] (A B : Mat ι) :
     _ = ‖φ (A - star (U : Mat ι) * B * (U : Mat ι))‖ := by rw [map_sub, map_mul, map_mul, map_star]
     _ = _ := norm_amplify k _
 
+/-- The intertwining residual has the same norm as the difference after unitary conjugation. -/
+@[category API, AMS 15 47]
+theorem norm_intertwiner (A B : Mat ι) (U : Matrix.unitaryGroup ι ℂ) :
+    ‖B * (U : Mat ι) - U * A‖ = ‖A - star (U : Mat ι) * B * U‖ := by
+  calc
+    _ = ‖(U : Mat ι) * (star (U : Mat ι) * B * U - A)‖ := by
+      rw [mul_sub, ← mul_assoc, ← mul_assoc, U.property.2, one_mul]
+    _ = _ := (CStarRing.norm_coe_unitary_mul _ _).trans (norm_sub_rev _ _)
+
+/-- Amplification preserves the orbit distance exactly when every amplified unitary
+admits a unitary on the original space with no larger intertwining residual. -/
+@[category API, AMS 15 47]
+theorem orbitDist_amplify_eq_iff_intertwiner [Nonempty ι] (k : ℕ) [NeZero k] (A B : Mat ι) :
+    orbitDist (amplify k A) (amplify k B) = orbitDist A B ↔
+      ∀ W : Matrix.unitaryGroup (ι × Fin k) ℂ, ∃ U : Matrix.unitaryGroup ι ℂ,
+        ‖B * (U : Mat ι) - U * A‖ ≤ ‖amplify k B * W - W * amplify k A‖ := by
+  constructor
+  · intro h W
+    obtain ⟨U, hU⟩ := exists_orbitDist_eq A B
+    refine ⟨U, ?_⟩
+    rw [norm_intertwiner, norm_intertwiner, ← hU, ← h]
+    exact orbitDist_le _ _ W
+  · intro h
+    refine le_antisymm (orbitDist_amplify_le ..) (le_ciInf fun W ↦ ?_)
+    obtain ⟨U, hU⟩ := h W
+    rw [norm_intertwiner, norm_intertwiner] at hU
+    exact (orbitDist_le A B U).trans hU
+
 /-- A scalar matrix has a singleton unitary orbit. -/
 @[category API, AMS 15]
 theorem orbitDist_scalar (A : Mat ι) (z : ℂ) :
@@ -156,12 +184,89 @@ theorem orbitDist_amplify_scalar (k : ℕ) [NeZero k] (A : Mat ι) (z : ℂ) :
     (amplify (ι := ι) k).commutes z
   rw [hz, orbitDist_scalar, orbitDist_scalar, ← hz, ← map_sub, norm_amplify]
 
+/-- Repeating two eigenvalue lists preserves the radii at which they admit a permutation
+matching. For real spectra this gives Marcoux, Sarkowicz and Zhang,
+[Corollary 3.4](https://arxiv.org/html/2508.13834v1#S3.SS4). -/
+@[category API, AMS 15]
+theorem exists_perm_match_amplify_iff (k : ℕ) [NeZero k] (a b : ι → ℂ) (r : ℝ) :
+    (∃ τ : Equiv.Perm (ι × Fin k), ∀ p, ‖a p.1 - b (τ p).1‖ ≤ r) ↔
+      ∃ σ : Equiv.Perm ι, ∀ i, ‖a i - b (σ i)‖ ≤ r := by
+  classical
+  constructor
+  · rintro ⟨τ, hτ⟩
+    let neighbors (i : ι) := Finset.univ.filter fun j ↦ ‖a i - b j‖ ≤ r
+    have hall (s : Finset ι) : s.card ≤ (s.biUnion neighbors).card := by
+      let copies := (Finset.univ : Finset (Fin k))
+      have h : (s ×ˢ copies).map τ.toEmbedding ⊆ s.biUnion neighbors ×ˢ copies := by
+        intro p hp
+        obtain ⟨q, hq, rfl⟩ := Finset.mem_map.mp hp
+        refine Finset.mem_product.mpr ⟨?_, Finset.mem_univ _⟩
+        refine Finset.mem_biUnion.mpr ⟨q.1, (Finset.mem_product.mp hq).1, ?_⟩
+        simpa [neighbors] using hτ q
+      apply Nat.le_of_mul_le_mul_right _ (NeZero.pos k)
+      simpa [copies] using Finset.card_le_card h
+    obtain ⟨f, hf, hmem⟩ := (Finset.all_card_le_biUnion_card_iff_exists_injective _).mp hall
+    exact ⟨Equiv.ofBijective f (Finite.injective_iff_bijective.mp hf),
+      fun i ↦ (Finset.mem_filter.mp (hmem i)).2⟩
+  · rintro ⟨σ, hσ⟩
+    exact ⟨σ.prodCongr (Equiv.refl _), fun p ↦ hσ p.1⟩
+
+/-- An eigenvalue matching on the repeated lists gives an upper bound for the
+one-copy orbit distance between the diagonal matrices. -/
+@[category API, AMS 15 47]
+theorem orbitDist_diagonal_le_amplified_matching (k : ℕ) [NeZero k] (a b : ι → ℂ)
+    (τ : Equiv.Perm (ι × Fin k)) :
+    orbitDist (Matrix.diagonal a) (Matrix.diagonal b) ≤
+      ‖fun p : ι × Fin k ↦ a p.1 - b (τ p).1‖ := by
+  obtain ⟨σ, hσ⟩ := (exists_perm_match_amplify_iff k a b _).mp
+    ⟨τ, norm_le_pi_norm (fun p : ι × Fin k ↦ a p.1 - b (τ p).1)⟩
+  let P := (σ⁻¹).permMatrix ℂ
+  have hP : P ∈ Matrix.unitaryGroup ι ℂ := by
+    apply Matrix.mem_unitaryGroup_iff'.mpr
+    simp [P, Matrix.star_eq_conjTranspose, ← Matrix.permMatrix_mul]
+  have hdiag : star P * Matrix.diagonal b * P = Matrix.diagonal (b ∘ σ) := by
+    rw [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_permMatrix,
+      PEquiv.toMatrix_toPEquiv_mul, PEquiv.mul_toMatrix_toPEquiv]
+    ext i j
+    simp [Matrix.diagonal_apply, Equiv.Perm.inv_def]
+  calc
+    _ ≤ ‖Matrix.diagonal a - star P * Matrix.diagonal b * P‖ := orbitDist_le _ _ ⟨P, hP⟩
+    _ = ‖fun i ↦ a i - b (σ i)‖ := by
+      rw [hdiag, Matrix.diagonal_sub, Matrix.l2_opNorm_diagonal]
+      rfl
+    _ ≤ _ := (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr hσ
+
+/-- In every order at least three, two diagonal matrices with simple, disjoint spectra have
+unitary-orbit distance $36$ at every positive copy count. Every permutation of their eigenvalues
+has maximum error strictly greater than $36$ in this normalization.
+[Construction extending Krause's example](https://github.com/frido22/formal-conjectures/blob/7ea730ba676ad249ce5ccb09a32d2955e988f738/AmplificationProof/KrauseExtension.lean#L111-L169). -/
+@[category research solved, AMS 15 47, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000022&version=1"]
+theorem exists_simple_disjoint_spectra_with_matching_gap (n : ℕ) :
+    ∃ a b : Fin (3 + n) → ℂ, Function.Injective a ∧ Function.Injective b ∧
+      (∀ i j, a i ≠ b j) ∧
+      (∀ k : ℕ, 0 < k →
+        orbitDist (amplify k (Matrix.diagonal a)) (amplify k (Matrix.diagonal b)) = 36) ∧
+      ∀ σ : Equiv.Perm (Fin (3 + n)), ∃ i, 36 < ‖a i - b (σ i)‖ := by
+  sorry
+
 /-- Marcoux and Zhang, Question 5.4. For normal matrices of order $n\ge 3$, does the
 operator-norm distance between their unitary orbits stay the same after $k\ge 2$ repetitions? -/
 @[category research open, question, AMS 15 47]
 theorem unitary_orbit_amplification :
     ∀ n ≥ 3, ∀ k ≥ 2, ∀ A B : Mat (Fin n), IsStarNormal A → IsStarNormal B →
       orbitDist (amplify k A) (amplify k B) = orbitDist A B := by
+  sorry
+
+/-- Finite repetition preserves the orbit distance of two normal matrices when each has at most
+three distinct eigenvalues, with arbitrary multiplicities.
+[Three-eigenvalue statement](https://github.com/frido22/formal-conjectures/blob/4e41c9f7fde66a34126922d1e5828a6c62ccfbd5/AmplificationProof.lean#L31-L36). -/
+@[category research solved, AMS 15 47, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000006&version=1"]
+theorem unitary_orbit_amplification.variants.three_spectral_values {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
+    (A B : Mat (Fin n)) (hA : IsStarNormal A) (hB : IsStarNormal B)
+    (ha : (spectrum ℂ A).ncard ≤ 3) (hb : (spectrum ℂ B).ncard ≤ 3) :
+    orbitDist (amplify k A) (amplify k B) = orbitDist A B := by
   sorry
 
 /-- Marcoux and Zhang, Theorem 5.3. Finite repetition preserves the orbit distance of
@@ -174,7 +279,9 @@ theorem unitary_orbit_amplification.variants.order_two (k : ℕ) (hk : 0 < k)
 
 /-- Marcoux, Sarkowicz and Zhang, Corollary 3.5. Finite repetition preserves the orbit
 distance of self-adjoint matrices of every positive order. -/
-@[category research solved, AMS 15 47]
+@[category research solved, AMS 15 47,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000053"]
 theorem unitary_orbit_amplification.variants.selfAdjoint {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
     (A B : Mat (Fin n)) (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B) :
     orbitDist (amplify k A) (amplify k B) = orbitDist A B := by
@@ -186,6 +293,15 @@ unitary orbits after a finite repetition. -/
 theorem unitary_orbit_amplification.variants.strict_decrease :
     ∃ n > 0, ∃ k > 0, ∃ A B : Mat (Fin n),
       orbitDist (amplify k A) (amplify k B) < orbitDist A B := by
+  sorry
+
+/-- The orbit distance of two normal matrices of order four is at most $\sqrt{2}$ times their
+orbit distance after any positive number of repetitions. -/
+@[category research solved, AMS 15 47, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000067"]
+theorem unitary_orbit_amplification.variants.order_four_bound (k : ℕ) (hk : 0 < k)
+    (A B : Mat (Fin 4)) (hA : IsStarNormal A) (hB : IsStarNormal B) :
+    orbitDist A B ≤ Real.sqrt 2 * orbitDist (amplify k A) (amplify k B) := by
   sorry
 
 end UnitaryOrbitAmplification

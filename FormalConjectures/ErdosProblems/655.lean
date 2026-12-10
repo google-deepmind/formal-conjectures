@@ -62,8 +62,11 @@ all $n$ sufficiently large?
 
 In the spirit of related conjectures of Erdős and others, presumably
 some kind of assumption that the points are in general position
-(e.g. no three on a line and no four on a circle) was intended.-/
-@[category research open, question, AMS 5 52]
+(e.g. no three on a line and no four on a circle) was intended.
+
+The answer is **yes**: the linked Lean proof proves the statement below.-/
+@[category research solved, question, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000042&version=1"]
 theorem erdos_655.variants.general_position :
     ∃ c > (0 : ℝ), ∀ᶠ n in atTop, ∀ (X : Finset ℝ²), #X = n → IsValid X →
       InGeneralPosition X → (1 + c) * n / 2 ≤ distinctDistances X := by
