@@ -153,7 +153,8 @@ private theorem hex_lattice_cover (o : ℝ²) :
     rw [← sq_abs x, ← sq_abs y]
     by_cases hwy : w * |y| ≤ 1
     · have hwy2 : 3 * |y| ^ 2 ≤ 1 := by
-        have : (w * |y|) ^ 2 ≤ 1 := by nlinarith only [hw_pos, abs_nonneg y, hwy]
+        have : (w * |y|) ^ 2 ≤ 1 := by
+          nlinarith only [mul_nonneg hw_pos.le (abs_nonneg y), hwy]
         linear_combination this - |y| ^ 2 * hw2
       nlinarith only [hx, hwy2, abs_nonneg x]
     · push Not at hwy
@@ -237,38 +238,42 @@ theorem erdos_214.variants.juhasz_twelve_points : ¬ HasRedCopies 12 := by
         nlinarith [dist_nonneg (x := L a b) (y := L a' b')]
       linarith [dist_triangle (L a b) x (L a' b'), dist_triangle x y (L a' b'),
         dist_comm (L a b) x]
-  let Kq : Fin 12 → ℚ × ℚ :=
-    ![(0, 0), (7 / 8, 0), (-7 / 8, 0), (0, 7 / 8), (0, -7 / 8),
-      (5 / 8, 5 / 8), (-5 / 8, 5 / 8), (5 / 8, -5 / 8), (-5 / 8, -5 / 8),
-      (2, 0), (3, 0), (4, 0)]
-  let K : Fin 12 → ℝ² := fun i => !₂[(Kq i).1, (Kq i).2]
+  let Kq : Fin 12 → ℤ × ℤ :=
+    ![(0, 0), (7, 0), (-7, 0), (0, 7), (0, -7),
+      (5, 5), (-5, 5), (5, -5), (-5, -5),
+      (16, 0), (24, 0), (32, 0)]
+  let K : Fin 12 → ℝ² := fun i => !₂[(Kq i).1 / 8, (Kq i).2 / 8]
   have hK_inj : Function.Injective K := by
     have hKq : Function.Injective Kq := by decide
     intro i j hij
-    have h0 : ((Kq i).1 : ℝ) = (Kq j).1 := by simpa [K] using congrArg (fun v : ℝ² => v 0) hij
-    have h1 : ((Kq i).2 : ℝ) = (Kq j).2 := by simpa [K] using congrArg (fun v : ℝ² => v 1) hij
-    exact hKq (Prod.ext (Rat.cast_injective h0) (Rat.cast_injective h1))
+    have h0 : ((Kq i).1 : ℝ) / 8 = (Kq j).1 / 8 := by
+      simpa [K] using congrArg (fun v : ℝ² => v 0) hij
+    have h1 : ((Kq i).2 : ℝ) / 8 = (Kq j).2 / 8 := by
+      simpa [K] using congrArg (fun v : ℝ² => v 1) hij
+    have h0' : ((Kq i).1 : ℝ) = (Kq j).1 := by linarith
+    have h1' : ((Kq i).2 : ℝ) = (Kq j).2 := by linarith
+    exact hKq (Prod.ext (Int.cast_injective h0') (Int.cast_injective h1'))
   obtain ⟨p, hp, hcong⟩ := hH S hS K hK_inj
   have hd_eq : ∀ i j : Fin 12, dist (p i) (p j) ^ 2 = dist (K i) (K j) ^ 2 := fun i j => by
     rw [congruent_iff_dist_eq.mp hcong i j]
   let o : ℝ² := p 0
   let e₀ : ℝ² := (8 / 7 : ℝ) • (p 1 - p 0)
   let e₁ : ℝ² := (8 / 7 : ℝ) • (p 3 - p 0)
-  have he0 : e₀ 0 ^ 2 + e₀ 1 ^ 2 = 1 := by
-    have h1 := hd_eq 1 0; rw [hdist2, hdist2] at h1; norm_num [K, Kq] at h1
-    simp only [e₀, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul]
-    linear_combination (64 / 49 : ℝ) * h1
-  have he1 : e₁ 0 ^ 2 + e₁ 1 ^ 2 = 1 := by
-    have h1 := hd_eq 3 0; rw [hdist2, hdist2] at h1; norm_num [K, Kq] at h1
-    simp only [e₁, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul]
-    linear_combination (64 / 49 : ℝ) * h1
-  have he01 : e₀ 0 * e₁ 0 + e₀ 1 * e₁ 1 = 0 := by
-    have h1 := hd_eq 1 3; rw [hdist2, hdist2] at h1; norm_num [K, Kq] at h1
-    simp only [e₀, e₁, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul] at he0 he1 ⊢
-    linear_combination (1 / 2 : ℝ) * he0 + (1 / 2 : ℝ) * he1 - (32 / 49 : ℝ) * h1
   have hK0 : K 0 0 = 0 ∧ K 0 1 = 0 := by simp [K, Kq]
   have hK1 : K 1 0 = 7 / 8 ∧ K 1 1 = 0 := by simp [K, Kq]
   have hK3 : K 3 0 = 0 ∧ K 3 1 = 7 / 8 := by simp [K, Kq]
+  have he0 : e₀ 0 ^ 2 + e₀ 1 ^ 2 = 1 := by
+    have h1 := hd_eq 1 0; rw [hdist2, hdist2, hK1.1, hK1.2, hK0.1, hK0.2] at h1
+    simp only [e₀, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul]
+    linear_combination (64 / 49 : ℝ) * h1
+  have he1 : e₁ 0 ^ 2 + e₁ 1 ^ 2 = 1 := by
+    have h1 := hd_eq 3 0; rw [hdist2, hdist2, hK3.1, hK3.2, hK0.1, hK0.2] at h1
+    simp only [e₁, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul]
+    linear_combination (64 / 49 : ℝ) * h1
+  have he01 : e₀ 0 * e₁ 0 + e₀ 1 * e₁ 1 = 0 := by
+    have h1 := hd_eq 1 3; rw [hdist2, hdist2, hK1.1, hK1.2, hK3.1, hK3.2] at h1
+    simp only [e₀, e₁, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul] at he0 he1 ⊢
+    linear_combination (1 / 2 : ℝ) * he0 + (1 / 2 : ℝ) * he1 - (32 / 49 : ℝ) * h1
   have hdot0 : ∀ idx : Fin 12,
       (p idx 0 - o 0) * e₀ 0 + (p idx 1 - o 1) * e₀ 1 = K idx 0 := fun idx => by
     have h1 := hd_eq idx 0; have h2 := hd_eq idx 1
