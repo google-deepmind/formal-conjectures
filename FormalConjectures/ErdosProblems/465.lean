@@ -330,8 +330,8 @@ Is it true that, for any $0<\delta<1/2$, we have $N(X,\delta)=o(X)$?
 The first conjecture was proved by Sárközy [Sa76], who in fact proved
 $N(X,\delta)\ll\delta^{-3}X/\log\log X$.
 -/
-@[category research solved, AMS 11 52]
-theorem erdos_465.parts.i : answer(True) ↔ SublinearTarget := by
+@[category research solved, AMS 11 52, question]
+theorem erdos_465.parts.i : SublinearTarget := by
   sorry
 
 /--
@@ -339,8 +339,8 @@ In fact, is it true that (for any fixed $\delta>0$) $N(X,\delta)<X^{1/2+o(1)}$?
 
 Konyagin [Ko01] proved the strong upper bound $N(X,\delta)\ll_\delta X^{1/2}$.
 -/
-@[category research solved, AMS 11 52]
-theorem erdos_465.parts.ii : answer(True) ↔ ExponentTarget := by
+@[category research solved, AMS 11 52, question]
+theorem erdos_465.parts.ii : ExponentTarget := by
   sorry
 
 /-- Konyagin [Ko01] proved $N(X,\delta)\ll_\delta X^{1/2}$. -/
