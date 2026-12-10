@@ -22,8 +22,10 @@ public import FormalConjecturesUtil
 
 A conference graph is a strongly regular graph with parameters $v$, $k = (v-1)/2$,
 $\lambda = (v-5)/4$ and $\mu = (v-1)/4$. If one exists, then $v \equiv 1 \pmod 4$ and $v$ is a
-sum of two squares. It is open whether a conference graph exists for every such $v > 1$. The
-smallest open case is $v = 85$.
+sum of two squares [BCN89]. The Paley graphs are conference graphs on $q$ vertices for every prime
+power $q \equiv 1 \pmod 4$. It is open whether a conference graph exists for every $v > 1$ that
+satisfies the necessary conditions. A conference graph on $85$ vertices was constructed in 2026
+[Ve26].
 
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Conference_graph)
@@ -31,6 +33,8 @@ smallest open case is $v = 85$.
   Springer-Verlag, Berlin, 1989.
 - [BV22] Brouwer, A. E. and Van Maldeghem, H., *Strongly Regular Graphs*, Section 8.2.
   Cambridge University Press, 2022.
+- [Ve26] Verma, H., *A symmetric conference matrix of order 86*.
+  [arXiv:2610.08893](https://arxiv.org/abs/2610.08893) (2026).
 -/
 
 @[expose] public section
@@ -63,34 +67,6 @@ of two squares?
 theorem conference_graph_exists :
     ∀ v > 1, v % 4 = 1 → (∃ a b : ℕ, a ^ 2 + b ^ 2 = v) →
       ∃ G : SimpleGraph (Fin v), ∃ _ : DecidableRel G.Adj, IsConferenceGraph G := by
-  sorry
-
-/--
-Does a conference graph on $85$ vertices exist? This is the smallest open case.
--/
-@[category research open, question, AMS 5]
-theorem conference_graph_exists.variants.eighty_five :
-    ∃ G : SimpleGraph (Fin 85), ∃ _ : DecidableRel G.Adj, IsConferenceGraph G := by
-  sorry
-
-/--
-If a conference graph on $v$ vertices exists, then $v \equiv 1 \pmod 4$ and $v$ is a sum of two
-squares [BCN89].
--/
-@[category research solved, AMS 5]
-theorem conference_graph_exists.variants.necessary (v : ℕ) (G : SimpleGraph (Fin v))
-    [DecidableRel G.Adj] (hG : IsConferenceGraph G) :
-    v % 4 = 1 ∧ ∃ a b : ℕ, a ^ 2 + b ^ 2 = v := by
-  sorry
-
-/--
-The Paley graphs show that a conference graph exists on $q$ vertices for every prime power
-$q \equiv 1 \pmod 4$.
--/
-@[category research solved, AMS 5]
-theorem conference_graph_exists.variants.prime_power :
-    ∀ q, IsPrimePow q → q % 4 = 1 →
-      ∃ G : SimpleGraph (Fin q), ∃ _ : DecidableRel G.Adj, IsConferenceGraph G := by
   sorry
 
 end ConferenceGraph
