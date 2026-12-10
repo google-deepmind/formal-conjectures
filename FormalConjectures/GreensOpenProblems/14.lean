@@ -155,27 +155,32 @@ theorem green_14_variant_2r2 :
   sorry
 
 -- Known exact values for `W(3,r)` from [AKS14].
+set_option linter.style.formal_proof_palomar false in
 /-- $W(3, 3) = 9$ from [AKS14]. -/
 @[category research solved, AMS 5 11, formal_proof using formal_conjectures at
   "https://github.com/Konamiu/formal-conjectures/blob/d6a68af97f6ca7856d892569d88ab1ecc8e927bf/FormalConjectures/GreensOpenProblems/14.lean#L289"]
 theorem W_3_3 : W 3 3 = 9 := by sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- $W(3, 4) = 18$ from [AKS14]. -/
 @[category research solved, AMS 5 11, formal_proof using formal_conjectures at
   "https://github.com/Konamiu/formal-conjectures/blob/d6a68af97f6ca7856d892569d88ab1ecc8e927bf/FormalConjectures/GreensOpenProblems/14.lean#L301"]
 theorem W_3_4 : W 3 4 = 18 := by sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- $W(3, 5) = 22$ from [AKS14]. -/
 @[category research solved, AMS 5 11, formal_proof using formal_conjectures at
   "https://github.com/Konamiu/formal-conjectures/blob/d6a68af97f6ca7856d892569d88ab1ecc8e927bf/FormalConjectures/GreensOpenProblems/14.lean#L313"]
 theorem W_3_5 : W 3 5 = 22 := by sorry
 
 /-- $W(3, 6) = 32$ from [AKS14]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000047&version=1"]
 theorem W_3_6 : W 3 6 = 32 := by sorry
 
 /-- $W(3, 7) = 46$ from [AKS14]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000044&version=1"]
 theorem W_3_7 : W 3 7 = 46 := by sorry
 
 /-- $W(3, 8) = 58$ from [AKS14]. -/
@@ -183,7 +188,8 @@ theorem W_3_7 : W 3 7 = 46 := by sorry
 theorem W_3_8 : W 3 8 = 58 := by sorry
 
 /-- $W(3, 9) = 77$ from [AKS14]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000037&version=1"]
 theorem W_3_9 : W 3 9 = 77 := by sorry
 
 /-- $W(3, 10) = 97$ from [AKS14]. -/
@@ -228,6 +234,7 @@ theorem W_3_19 : W 3 19 = 349 := by sorry
 
 -- Lower bounds for W(3,r) from [AKS14, Table 2], established by the good partitions
 -- (certificates) in [AKS14, Appendix A]; [AKS14] conjectures these bounds to be exact.
+set_option linter.style.formal_proof_palomar false in
 /-- $W(3, 20) \ge 389$ from [AKS14, Table 2], proved by an explicit good partition.
 A kernel-checked Lean proof from the certificate was given by Dominic Dabish. -/
 @[category research solved, question, AMS 5 11, formal_proof using lean4 at
@@ -331,9 +338,12 @@ theorem W_3_31_lower : W 3 31 > 930 := sorry
 @[category research solved, question, AMS 5 11]
 theorem W_3_32_lower : W 3 32 > 1006 := sorry
 
-/-- $W(3, 33) > 1063$ from [AKS14, Table 3], proved by an explicit good partition. -/
-@[category research solved, question, AMS 5 11]
-theorem W_3_33_lower : W 3 33 > 1063 := sorry
+/-- $W(3, 33) > 1083$, proved by an explicit good partition. The bound extends the published
+$w(2;3,33) > 1070$ of Chowdhury, Codel and Heule (TaSSAT, TACAS 2024); see the linked proof
+for full provenance. -/
+@[category research solved, question, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000048&version=1"]
+theorem W_3_33_lower : W 3 33 > 1083 := sorry
 
 /-- $W(3, 34) > 1143$ from [AKS14, Table 3], proved by an explicit good partition. -/
 @[category research solved, question, AMS 5 11]
