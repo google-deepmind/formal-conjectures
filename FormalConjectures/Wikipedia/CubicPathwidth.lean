@@ -96,17 +96,6 @@ theorem cubic_pathwidth.variants.upper_bound :
   sorry
 
 /--
-Every graph on $n$ vertices with maximum degree at most $3$ has pathwidth at most
-$c_3 n + o(n)$, where $c_3 = \frac{3}{4\pi}\arccos\frac{5}{6} \approx 0.1398$ [Ga26].
--/
-@[category research solved, AMS 5]
-theorem cubic_pathwidth.variants.gaussian_sweep :
-    ∃ f : ℕ → ℝ, f =o[atTop] (fun n ↦ (n : ℝ)) ∧
-      ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj], (∀ v, G.degree v ≤ 3) →
-        (pathwidth G : ℝ) ≤ 3 / (4 * Real.pi) * Real.arccos (5 / 6) * n + f n := by
-  sorry
-
-/--
 For infinitely many $n$ there is a cubic graph on $n$ vertices with pathwidth at least
 $0.082n$ [FH06].
 -/
