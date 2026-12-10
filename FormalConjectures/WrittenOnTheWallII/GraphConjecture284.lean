@@ -1,0 +1,55 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+module
+
+public import FormalConjecturesUtil
+
+/-!
+# Written on the Wall II - Conjecture 284
+
+*Reference:*
+[E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+
+The register (checked 11 December 2026) lists this conjecture as closed by a counterexample.
+-/
+
+@[expose] public section
+
+namespace WrittenOnTheWallII.GraphConjecture284
+
+open SimpleGraph
+
+/--
+WOWII [Conjecture 284](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+claims that for a simple connected graph $G$ on $n > 2$ vertices,
+$$\gamma_t(G) \le |A| + \mu(G),$$
+where $\gamma_t(G)$ is the total domination number, $A$ is the set of vertices of minimum degree,
+and $\mu(G)$ is the matching number.
+
+The claim is false. Take the path $p_0 \dots p_8$, join a $5$-cycle by an edge to each of $p_0$,
+$p_2$, $p_4$, $p_6$ and $p_8$, and add a leaf at $p_4$ ($35$ vertices). The leaf is the only vertex
+of minimum degree, so $|A| = |N(A)| = 1$. Here $\mu = 15$ and $\gamma_t = 17$, while the right side
+is $16$.
+-/
+@[category research solved, AMS 5]
+theorem conjecture284 :
+    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
+      G.Connected → 2 < Fintype.card α →
+      let A := Finset.univ.filter fun v => G.degree v = G.minDegree
+      (G.totalDominationNumber : ℝ) ≤ A.card + G.matchingNumber := by
+  sorry
+
+end WrittenOnTheWallII.GraphConjecture284
