@@ -71,6 +71,8 @@ def Erdos336Answer (c : ℝ) : Prop :=
     ∀ h : ℕ → ℕ, IsH336 h →
       Filter.Tendsto (fun r : ℕ => (h r : ℝ) / (r : ℝ) ^ 2) Filter.atTop (nhds c)
 
+def erdos_336.answer : ℝ := by sorry
+
 /--
 For $r\geq 2$ let $h(r)$ be the maximal finite $k$ such that there exists a basis
 $A\subseteq \mathbb{N}$ of order $r$ (so every large integer is the sum of at most $r$
@@ -82,8 +84,8 @@ Find the value of $\lim_r \frac{h(r)}{r^2}$.
 Exact order means the least such $k$. `IsH336` requires an attained maximum for every
 $r \geq 2$, and `Erdos336Answer` includes its existence to avoid a vacuous limit statement.
 -/
-@[category research open, AMS 5 11]
-theorem erdos_336 : Erdos336Answer answer(sorry) := by
+@[category research open, AMS 5 11, question value]
+theorem erdos_336 : Erdos336Answer erdos_336.answer := by
   sorry
 
 /-- The best known bounds are $1/3 \leq \liminf_r h(r)/r^2$ and
