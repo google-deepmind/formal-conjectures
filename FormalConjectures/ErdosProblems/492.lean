@@ -52,8 +52,8 @@ The general conjecture is false, as shown by Schmidt [Sc69], as reported in
 The website specifies natural boundaries; that restriction is handled separately
 in `erdos_492.variants.natural_boundaries`.
 -/
-@[category research solved, AMS 11 28]
-theorem erdos_492 : answer(False) ↔ RealSubdivision.HistoricalRealQuestion := by
+@[category research solved, AMS 11 28, question]
+theorem erdos_492 : ¬ (RealSubdivision.HistoricalRealQuestion) := by
   sorry
 
 /--
@@ -66,8 +66,8 @@ hypothesis holds with $\delta=1$. The reduction is proved by
 `SubdivisionDistribution.natQuestion_of_davenportErdos`; the analytic theorem
 it uses is not proved here.
 -/
-@[category research solved, AMS 11 28]
-theorem erdos_492.variants.natural_boundaries : answer(True) ↔ NatQuestion := by
+@[category research solved, AMS 11 28, question]
+theorem erdos_492.variants.natural_boundaries : NatQuestion := by
   sorry
 
 /--
