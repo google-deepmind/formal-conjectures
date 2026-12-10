@@ -67,7 +67,8 @@ $K_k$ (a strengthening of Hadwiger's conjecture). This is **false**: Catlin [Ca7
 counterexamples for every $k \ge 7$, and Erdős and Fajtlowicz [EF81] showed that almost all
 graphs are counterexamples.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000041&version=1"]
 theorem hajos_conjecture : ¬
     ∀ {V : Type} [Fintype V] (G : SimpleGraph V) (k : ℕ),
       (k : ℕ∞) ≤ G.chromaticNumber → ContainsSubdivision (completeGraph (Fin k)) G := by
@@ -81,7 +82,9 @@ $k \le 3$ are elementary.
 
 *Reference:* [Di52].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000050"]
 theorem hajos_conjecture.variants.le_four
     {V : Type} [Fintype V] (G : SimpleGraph V) (k : ℕ) (hk : k ≤ 4)
     (h : (k : ℕ∞) ≤ G.chromaticNumber) : ContainsSubdivision (completeGraph (Fin k)) G := by
@@ -104,7 +107,8 @@ theorem hajos_conjecture.variants.five_six :
 
 *Reference:* [Ca79].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000037&version=1"]
 theorem hajos_conjecture.variants.catlin (k : ℕ) (hk : 7 ≤ k) :
     ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V),
       (k : ℕ∞) ≤ G.chromaticNumber ∧ ¬ ContainsSubdivision (completeGraph (Fin k)) G := by
