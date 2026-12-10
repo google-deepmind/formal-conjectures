@@ -78,6 +78,7 @@ abbrev graph : SimpleGraph (Fin 37) :=
     (x.val < 36 ∧ y.val < 36 ∧ x.val / 3 = y.val / 3) ∨ (x.val = 36 ∧ y.val % 3 = 0 ∧ y.val < 36)
 
 
+@[category API, AMS 5]
 lemma adj_iff (x y : Fin 37) : graph.Adj x y ↔ x ≠ y ∧
     ((x.val < 36 ∧ y.val < 36 ∧ x.val / 3 = y.val / 3) ∨ (x.val = 36 ∧ y.val % 3 = 0 ∧ y.val < 36) ∨
       (y.val < 36 ∧ x.val < 36 ∧ y.val / 3 = x.val / 3) ∨ (y.val = 36 ∧ x.val % 3 = 0 ∧ x.val < 36)) := by
@@ -113,6 +114,7 @@ private def block (x : Fin 37) : Fin 13 := ⟨x.val / 3, by have := x.isLt; omeg
 
 private def cap (i : Fin 13) : ℕ := if i.val = 12 then 1 else 2
 
+@[category API, AMS 5]
 private lemma block_card_le (F : Finset (Fin 37))
     (hF : (graph.induce (F : Set (Fin 37))).IsAcyclic) (i : Fin 13) :
     #{x ∈ F | block x = i} ≤ cap i := by
