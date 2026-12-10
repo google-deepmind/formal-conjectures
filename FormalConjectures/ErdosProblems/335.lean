@@ -63,11 +63,13 @@ def IsErdos335Pair (A B : Set ℕ) : Prop :=
     ∃ dA dB : ℝ, 0 < dA ∧ 0 < dB ∧ HasDensity A dA ∧ HasDensity B dB ∧
       HasDensity (A + B) (dA + dB)
 
+def erdos_335.answer : Set (Set ℕ × Set ℕ) := by sorry
+
 /-- Let $d(A)$ denote the density of $A \subseteq \mathbb{N}$. Characterise those
 $A, B \subseteq \mathbb{N}$ with positive density such that $d(A + B) = d(A) + d(B)$. -/
-@[category research open, AMS 11 28]
+@[category research open, AMS 11 28, question value]
 theorem erdos_335 :
-    {(A, B) : Set ℕ × Set ℕ | IsErdos335Pair A B} = answer(sorry) := by
+    {(A, B) : Set ℕ × Set ℕ | IsErdos335Pair A B} = erdos_335.answer := by
   sorry
 
 /-- The circle `ℝ/ℤ`. -/
