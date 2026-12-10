@@ -48,14 +48,12 @@ $i(n, k)$ in [BW15] and [EFG16]. -/
 noncomputable def i (n k : ℕ) : ℝ :=
   (Nat.card {σ : Equiv.Perm (Fin n) // FixesSet σ k} : ℝ) / (Nat.card (Equiv.Perm (Fin n)) : ℝ)
 
-set_option linter.style.formal_proof_palomar false in
 /-- For every $k$, $i(n, k)$ converges as $n \to \infty$ [BW15, Section 2]; the limit is
 $p(k)$ in Green's notation. It is the probability that the random multiset with
 $\mathrm{Pois}(1/j)$ parts of size $j$ ($1 \le j \le k$, independent) has a sub-multiset
 of total size $k$. -/
-@[category research solved, AMS 5 20 60,
-  formal_proof using lean4 at
-    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/8d20d6d434e16c03f8a910529c46506c43ab887b/FormalConjecturesProofs/Green87FC.lean#L1012"]
+@[category research solved, AMS 5 20 60, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000049"]
 theorem green_87.variants.exists_tendsto (k : ℕ) :
     ∃ L : ℝ, Tendsto (fun n ↦ i n k) atTop (𝓝 L) := by
   sorry
