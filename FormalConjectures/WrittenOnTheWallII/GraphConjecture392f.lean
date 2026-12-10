@@ -55,4 +55,26 @@ theorem conjecture392f (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connecte
       G.matchingNumber + (G.induce (↑(N A2) : Set α)).matchingNumber + X.card := by
   sorry
 
+/--
+WOWII Conjecture 392f holds when every vertex has degree at least $3$, without the connectivity and
+order hypotheses. Then $\gamma_2(G) \le \mu(G)$ by
+`SimpleGraph.kDominationNumber_two_le_matchingNumber`.
+This is the case $k = 2$ of Rautenbach and Volkmann, *New bounds on the $k$-domination number
+and the $k$-tuple domination number*, Appl. Math. Lett. 20 (2007) 98–102.
+-/
+@[category research solved, AMS 5]
+theorem conjecture392f.variants.three_le_minDegree (G : SimpleGraph α) [DecidableRel G.Adj]
+    (hδ : 3 ≤ G.minDegree) :
+    let Ad := Finset.univ.filter fun v => G.degree v = G.minDegree
+    let A2 := Finset.univ.filter fun v => G.degree v = 2
+    let N : Finset α → Finset α := fun S => Finset.univ.filter fun v => ∃ u ∈ S, G.Adj u v
+    let X := Finset.univ.filter fun v => (G.neighborFinset v ∩ N Ad).card = 1
+    (G.kDominationNumber 2 : ℝ) ≤
+      G.matchingNumber + (G.induce (↑(N A2) : Set α)).matchingNumber + X.card := by
+  intro Ad A2 N X
+  have h := G.kDominationNumber_two_le_matchingNumber fun v => hδ.trans (G.minDegree_le_degree v)
+  have h1 := (G.induce (↑(N A2) : Set α)).matchingNumber_nonneg
+  have h2 : (0 : ℝ) ≤ X.card := Nat.cast_nonneg _
+  linarith
+
 end WrittenOnTheWallII.GraphConjecture392f
