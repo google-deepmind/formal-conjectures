@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
 
 /-!
 # Legendre's conjecture
@@ -24,17 +25,21 @@ import FormalConjectures.Util.ProblemImports
 - [Legendre Conjecture Wikipedia Page](https://en.wikipedia.org/wiki/Legendre%27s_conjecture)
 - [Luan Alberto Ferreira, *Real exponential sums over primes and prime gaps*](https://arxiv.org/abs/2307.08725)
 -/
+
+@[expose] public section
+
 open Filter
 namespace LegendreConjecture
 
 /--
 Does there always exist at least one prime between consecutive perfect squares?
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem legendre_conjecture :
-    answer(sorry) ↔ ∀ n ≥ 1, ∃ p ∈ Set.Ioo (n ^ 2) ((n + 1) ^ 2), Nat.Prime p := by
+    ∀ n ≥ 1, ∃ p ∈ Set.Ioo (n ^ 2) ((n + 1) ^ 2), Nat.Prime p := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 If there exists a constant `c > 0` such that
 `(n + 1).nth Nat.Prime - n.nth Nat.Prime < (n.nth Nat.Prime) ^ (1 / 2 - c)` for all large `n`,
@@ -50,10 +55,14 @@ theorem bounded_gap_legendre
   sorry
 
 /--
-Ferreira proved that the conjecture is true for sufficiently large n.
+Legendre's conjecture holds for all sufficiently large $n$: there is at least one prime between
+$n^2$ and $(n + 1)^2$.
+
+Ferreira claimed this in arXiv:2307.08725v4, but Proposition 2.18 fails at $\lambda = 1/2$, so
+the asymptotic statement remains open.
 -/
-@[category research solved, AMS 11]
-theorem legendre_conjecture.ferreira_large_n :
+@[category research open, AMS 11]
+theorem legendre_conjecture.large_n :
     ∀ᶠ n in atTop, ∃ p ∈ Set.Ioo (n ^ 2) ((n + 1) ^ 2), Nat.Prime p := by
   sorry
 

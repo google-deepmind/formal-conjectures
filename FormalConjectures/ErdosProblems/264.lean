@@ -13,14 +13,17 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 264
 
 *Reference:* [erdosproblems.com/264](https://www.erdosproblems.com/264)
 -/
+
+@[expose] public section
 
 namespace Erdos264
 
@@ -49,14 +52,16 @@ Is $2^n$ an example of an irrationality sequence? Kovač and Tao proved that it 
 
 [KoTa24] Kovač, V. and Tao T., On several irrationality problems for Ahmes series. arXiv:2406.17593 (2024).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000002"]
 theorem erdos_264.parts.i : ¬IsIrrationalitySequence (2 ^ ·) := by sorry
 
 /--
 Is $n!$ an example of an irrationality sequence?
 -/
-@[category research open, AMS 11]
-theorem erdos_264.parts.ii : answer(sorry) ↔ IsIrrationalitySequence Nat.factorial := by sorry
+@[category research open, question, AMS 11]
+theorem erdos_264.parts.ii : IsIrrationalitySequence Nat.factorial := by sorry
 
 /--
 One example is $2^{2^n}$.
@@ -74,10 +79,12 @@ is not an irrationality sequence.
 
 [KoTa24] Kovač, V. and Tao T., On several irrationality problems for Ahmes series. arXiv:2406.17593 (2024).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000002"]
 theorem erdos_264.variants.ko_tao_neg {a : ℕ → ℕ} (h₁ : StrictMono a) (h₂ : 0 ∉ Set.range a)
     (h₃ : Summable ((1 : ℝ) / a ·))
-    (h₄ : 0 < atTop.liminf fun n ↦ a n ^ 2 * ∑' k : Set.Ioi n, (1 : ℝ) / a k ^ 2) :
+    (h₄ : ∃ C > 0, ∀ᶠ n in atTop, C ≤ a n ^ 2 * ∑' k : Set.Ioi n, (1 : ℝ) / a k ^ 2) :
     ¬IsIrrationalitySequence a := by
   sorry
 

@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
 
 /-!
 # Andrica's conjecture
@@ -23,6 +24,9 @@ import FormalConjectures.Util.ProblemImports
 - [Wikipedia](https://en.wikipedia.org/wiki/Andrica%27s_conjecture)
 - [Luan Alberto Ferreira, *Real exponential sums over primes and prime gaps*](https://arxiv.org/abs/2307.08725)
 -/
+
+@[expose] public section
+
 open Filter
 namespace Andrica
 
@@ -36,10 +40,14 @@ theorem andrica_conjecture (n : ℕ) :
   sorry
 
 /--
-Ferreira proved that Andrica's conjecture is true for sufficiently large n.
+Andrica's conjecture holds for all sufficiently large $n$: $\sqrt{p_{n+1}} - \sqrt{p_n} < 1$,
+where $p_n$ is the $n$-th prime number.
+
+Ferreira claimed this in arXiv:2307.08725v4, but Proposition 2.18 fails at $\lambda = 1/2$, so
+the asymptotic statement remains open.
 -/
-@[category research solved, AMS 11]
-theorem andrica_conjecture.ferreira_large_n :
+@[category research open, AMS 11]
+theorem andrica_conjecture.large_n :
     ∀ᶠ n in atTop, Real.sqrt ((n+1).nth Nat.Prime) - Real.sqrt (n.nth Nat.Prime) < 1 := by
   sorry
 
