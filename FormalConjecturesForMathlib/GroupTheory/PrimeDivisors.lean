@@ -18,7 +18,6 @@ module
 public import Mathlib.Algebra.Group.Defs
 public import Mathlib.Data.Nat.PrimeFin
 public import Mathlib.SetTheory.Cardinal.Finite
-public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 public import FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac
 
 @[expose] public section
@@ -27,20 +26,21 @@ public import FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac
 # Prime divisors of the order of a group
 
 * `Group.numPrimeDivisors G`: the number of distinct primes dividing `Nat.card G`;
-* `Group.largestPrimeDivisor G`: the largest of them, or `0` if there is none.
+* `Group.largestPrimeDivisor G`: the largest of them, or `1` if `G` is trivial and `0` if `G` is
+  infinite.
 -/
 
 namespace Group
 
 variable (G : Type*) [Group G]
 
-open scoped Nat ArithmeticFunction.sigma
+open scoped Nat
 
 /-- The number of distinct primes dividing the order of `G`. -/
-noncomputable def numPrimeDivisors : ℕ := σ 0 (Nat.card G).primeFactors.card
+noncomputable def numPrimeDivisors : ℕ := (Nat.card G).primeFactors.card
 
-/-- The largest prime dividing the order of `G`, or `0` if there is none (`G` trivial or
-infinite). -/
+/-- The largest prime dividing the order of `G`, or `1` if `G` is trivial, or `0` if `G` is
+infinite (matching `Nat.maxPrimeFac`). -/
 noncomputable def largestPrimeDivisor : ℕ := (Nat.card G).maxPrimeFac
 
 
