@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Ben Green's Open Problem 19
@@ -28,6 +29,8 @@ import FormalConjecturesUtil
 - [Ch11] Chu, Qing. "Multiple recurrence for two commuting transformations." Ergodic Theory and
   Dynamical Systems 31.3 (2011): 771-792.
 -/
+
+@[expose] public section
 
 open Finset Real
 
@@ -76,7 +79,8 @@ corners $(x,y), (x,y+d), (x+d,y)$.
 
 This question has been resolved by [FSS20], showing that $C = 4$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000074"]
 theorem green_19 : C = 4 := by
   sorry
 

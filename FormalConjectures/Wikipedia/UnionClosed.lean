@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Union-closed sets conjecture
@@ -27,6 +28,8 @@ In this file, we:
 * prove two solved variants of the conjecture
 * prove the conjecture is sharp
 -/
+
+@[expose] public section
 
 open Finset
 
@@ -65,7 +68,9 @@ Yu [Yu23] showed that the union-closed sets conjecture holds with a constant of 
 0.38234 instead of 1/2.
 [Yu23] Yu, Lei (2023). "Dimension-free bounds for the union-closed sets conjecture". Entropy. 25 (5): 767.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000025&version=1"]
 theorem union_closed.variants.yu
     [Nonempty n]
     (h_ne_singleton_empty : A ≠ {∅})

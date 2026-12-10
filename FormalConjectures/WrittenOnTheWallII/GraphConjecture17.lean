@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Written on the Wall II - Conjecture 17
@@ -22,6 +23,8 @@ import FormalConjecturesUtil
 *Reference:*
 [E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
 -/
+
+@[expose] public section
 
 
 namespace WrittenOnTheWallII.GraphConjecture17
@@ -37,7 +40,9 @@ For a simple connected graph `G`, the size `b(G)` of a largest induced bipartite
 satisfies `b(G) ≥ α(G) + ⌈diam(G) / 3⌉`, where `α(G)` is the independence number of `G`
 and `diam(G)` is the diameter of `G`.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000051"]
 theorem conjecture17 (G : SimpleGraph α) (h : G.Connected) :
     (G.indepNum : ℝ) + ⌈(G.diam : ℝ) / 3⌉ ≤ b G := by
   sorry
@@ -50,6 +55,6 @@ example (G : SimpleGraph (Fin 3)) : 0 ≤ b G := Nat.cast_nonneg _
 
 /-- The independence number `α(K₂)` equals 1 (each independent set contains at most one vertex). -/
 @[category test, AMS 5]
-example : (⊤ : SimpleGraph (Fin 2)).edgeFinset.card = 1 := by decide +native
+example : (⊤ : SimpleGraph (Fin 2)).edgeFinset.card = 1 := by decide
 
 end WrittenOnTheWallII.GraphConjecture17

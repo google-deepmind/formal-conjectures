@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 1085
@@ -24,6 +25,8 @@ of points which are distance 1 apart. Estimate f_d(n).
 
 *Reference:* [erdosproblems.com/1085](https://www.erdosproblems.com/1085)
 -/
+
+@[expose] public section
 
 open Filter Real
 open scoped EuclideanGeometry Topology
@@ -55,8 +58,8 @@ theorem erdos_1085.variants.lower_d3 :
   sorry
 
 /-- Is the $n^{4/3}\log\log n$ lower bound in 3D also an upper bound?. -/
-@[category research open, AMS 52]
-theorem erdos_1085.variants.upper_d3 : answer(sorry) ↔
+@[category research open, question, AMS 52]
+theorem erdos_1085.variants.upper_d3 :
     (fun n ↦ (f 3 n : ℝ)) =O[atTop] (fun n : ℕ ↦ (n : ℝ) ^ (4/3 : ℝ) * log (log n)) := by
   sorry
 
@@ -69,7 +72,8 @@ theorem erdos_1085.variants.lower_d4_lenz (hd : 4 ≤ d) :
 
 /-- Erdős showed that, for $d \ge 4$, $f_d(n) \le \left(\frac{p - 1}{2p} + o(1)\right) n^2$ where
 $p = \lfloor\frac d2\rfloor$. -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000059"]
 theorem erdos_1085.variants.upper_d4_erdos (hd : 4 ≤ d) :
     ∃ g : ℕ → ℝ, Tendsto g atTop (𝓝 0) ∧
       ∀ n, f d n ≤ (↑(d / 2 - 1) / (2 * ↑(d / 2)) + g n) * n ^ 2 := by
