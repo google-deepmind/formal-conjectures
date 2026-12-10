@@ -44,9 +44,8 @@ after removing at most $2k$ edges?
 
 A problem of Tuza.
 -/
-@[category research open, AMS 5]
-theorem erdos_167 : answer(sorry) ↔
-    ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ),
+@[category research open, AMS 5, question]
+theorem erdos_167 : ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ),
       (∀ T, IsTrianglePacking G T → T.card ≤ k) → CanBeMadeTriangleFree G (2 * k) := by
   sorry
 
