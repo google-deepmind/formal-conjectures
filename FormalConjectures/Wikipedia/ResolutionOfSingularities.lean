@@ -158,6 +158,129 @@ theorem exists_not_hasResolution_of_not_perfectField (k : Type u) [Field k]
     ∃ (X : Scheme.{u}) (sX : X ⟶ Spec (.of k)), IsIntegral X ∧ LocallyOfFiniteType sX ∧
       QuasiCompact sX ∧ IsSeparated sX ∧ topologicalKrullDim X = 0 ∧
       ¬ Scheme.HasResolution sX := by
-  sorry
+  let p := ringChar k
+  have hp0 : p ≠ 0 := fun h0 =>
+    hk (have : CharP k 0 := ⟨by simpa [p, h0] using ringChar.spec k⟩
+      have : CharZero k := CharP.charP_to_charZero k
+      inferInstance)
+  have hp : p.Prime := (CharP.char_is_prime_or_zero k p).resolve_right hp0
+  have : Fact p.Prime := ⟨hp⟩
+  have : CharP k p := ⟨ringChar.spec k⟩
+  have ha : ∃ a : k, ∀ b : k, b ^ p ≠ a := by
+    by_contra hall; push Not at hall
+    have : PerfectRing k p := PerfectRing.ofSurjective k p (fun a => hall a)
+    exact hk (PerfectRing.toPerfectField k p)
+  obtain ⟨a, ha⟩ := ha
+  let P : Polynomial k := Polynomial.X ^ p - Polynomial.C a
+  have hP : Irreducible P := X_pow_sub_C_irreducible_of_prime hp ha
+  have : Fact (Irreducible P) := ⟨hP⟩
+  let K : Type u := AdjoinRoot P
+  let X : Scheme.{u} := Spec (.of K)
+  let sX : X ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
+  have hft : LocallyOfFiniteType sX := by
+    rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+    have : Algebra.FiniteType k K :=
+      Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ k (Ideal.span {P}))
+        Ideal.Quotient.mk_surjective
+    exact RingHom.finiteType_algebraMap.mpr this
+  have hX_sub : Subsingleton X := by
+    change Subsingleton (PrimeSpectrum K); infer_instance
+  have hX_ne : Nonempty X := by
+    change Nonempty (PrimeSpectrum K); infer_instance
+  have hdim : topologicalKrullDim X = 0 := by
+    have : Subsingleton (TopologicalSpace.IrreducibleCloseds X) :=
+      ⟨fun A B => by
+        ext x
+        obtain ⟨a, ha⟩ := A.isIrreducible.nonempty
+        obtain ⟨b, hb⟩ := B.isIrreducible.nonempty
+        exact ⟨fun _ => Subsingleton.elim x b ▸ hb, fun _ => Subsingleton.elim x a ▸ ha⟩⟩
+    obtain ⟨x₀⟩ := hX_ne
+    let : Unique (TopologicalSpace.IrreducibleCloseds X) :=
+      ⟨⟨⟨Set.univ, ⟨⟨x₀, trivial⟩, fun _ _ _ _ ⟨a, _, ha⟩ ⟨b, _, hb⟩ =>
+        ⟨x₀, trivial, Subsingleton.elim x₀ a ▸ ha, Subsingleton.elim x₀ b ▸ hb⟩⟩,
+        isClosed_univ⟩⟩, fun _ => Subsingleton.elim _ _⟩
+    exact Order.krullDim_eq_zero_of_unique
+  refine ⟨X, sX, inferInstance, hft, inferInstance, inferInstance, hdim, ?_⟩
+  rintro ⟨Y, f, _, _, hsm, ⟨g, hg⟩⟩
+  have htop : g.target = ⊤ := by
+    ext x
+    refine ⟨fun _ => trivial, fun _ => ?_⟩
+    obtain ⟨y, hy⟩ := g.dense_target.nonempty
+    rwa [Subsingleton.elim x y]
+  have : IsIso g.target.ι := by
+    rw [htop]; exact (X.topIso).isIso_hom
+  have hsX_eq : sX = inv g.target.ι ≫ g.iso.inv ≫ g.source.ι ≫ (f ≫ sX) := by
+    have hg' : (g.iso.hom ≫ g.target.ι : (g.source : Scheme) ⟶ X) = g.source.ι ≫ f := by
+      unfold Scheme.PartialIso.IsOver at hg
+      simpa only [Category.comp_id] using hg
+    rw [← Category.assoc g.source.ι, ← hg', ← Category.assoc g.iso.inv, Iso.inv_hom_id_assoc,
+      IsIso.inv_hom_id_assoc]
+  have hsX_sm : Smooth sX := by
+    rw [hsX_eq]; infer_instance
+  rw [HasRingHomProperty.Spec_iff (P := @Smooth)] at hsX_sm
+  have : Algebra.Smooth k K := RingHom.smooth_algebraMap.mp hsX_sm
+  let I₂ : Ideal (Polynomial k) := Ideal.span {P ^ 2}
+  let B := Polynomial k ⧸ I₂
+  let mkB : Polynomial k →ₐ[k] B := Ideal.Quotient.mkₐ k I₂
+  let J : Ideal B := Ideal.span {mkB P}
+  have hJ2 : J ^ 2 = ⊥ := by
+    rw [Ideal.span_singleton_pow, eq_bot_iff]
+    intro x hx
+    rw [Ideal.mem_span_singleton] at hx
+    obtain ⟨c, rfl⟩ := hx
+    have h0 : mkB P ^ 2 = 0 := by
+      rw [← map_pow, Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem]
+      exact Ideal.subset_span rfl
+    simp [h0]
+  let π : K →ₐ[k] B ⧸ J := AdjoinRoot.liftAlgHom P (Algebra.ofId k (B ⧸ J))
+    (Ideal.Quotient.mk J (mkB Polynomial.X)) (by
+      have hval : Polynomial.eval₂ (algebraMap k (B ⧸ J))
+          (Ideal.Quotient.mk J (mkB Polynomial.X)) P = Ideal.Quotient.mk J (mkB P) := by
+        simp [P, Polynomial.eval₂_sub, Polynomial.eval₂_C, mkB]
+        rfl
+      change Polynomial.eval₂ (algebraMap k (B ⧸ J)) _ P = 0
+      rw [hval, Ideal.Quotient.eq_zero_iff_mem]
+      exact Ideal.subset_span rfl)
+  obtain ⟨φ, hφ⟩ := Algebra.FormallySmooth.exists_lift J ⟨2, hJ2⟩ π
+  obtain ⟨q, hq⟩ := Ideal.Quotient.mk_surjective (φ (AdjoinRoot.root P))
+  have hq_mod : P ∣ q - Polynomial.X := by
+    have h1 := AlgHom.congr_fun hφ (AdjoinRoot.root P)
+    simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk, π] at h1
+    rw [AdjoinRoot.liftAlgHom_root, ← hq, Ideal.Quotient.eq, Ideal.mem_span_singleton] at h1
+    obtain ⟨c, hc⟩ := h1
+    obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective c
+    have h2 : mkB (q - Polynomial.X - P * r) = 0 := by
+      rw [map_sub, map_sub, map_mul]
+      simp only [mkB] at hc ⊢
+      exact sub_eq_zero.mpr hc
+    rw [Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton] at h2
+    obtain ⟨s, hs⟩ := h2
+    exact ⟨r + P * s, by linear_combination hs⟩
+  obtain ⟨r, hr⟩ := hq_mod
+  have hq_pow : P ^ 2 ∣ q ^ p - Polynomial.C a := by
+    have hroot : (AdjoinRoot.root P) ^ p - algebraMap k K a = 0 := by
+      have := AdjoinRoot.eval₂_root P
+      simp only [P, Polynomial.eval₂_sub, Polynomial.eval₂_pow, Polynomial.eval₂_X,
+        Polynomial.eval₂_C] at this
+      exact this
+    have h2 : mkB (q ^ p - Polynomial.C a) = 0 := by
+      have := congrArg φ hroot
+      simp only [map_sub, map_pow, AlgHom.commutes, map_zero] at this
+      rw [map_sub, map_pow, show mkB q = φ (AdjoinRoot.root P) from hq,
+        show mkB (Polynomial.C a) = algebraMap k B a from mkB.commutes a]
+      exact this
+    rwa [Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton] at h2
+  have hqp : q ^ p - Polynomial.C a = P + r ^ p * P ^ p := by
+    have hq_eq : q = Polynomial.X + P * r := by linear_combination hr
+    rw [hq_eq, add_pow_char, mul_pow]
+    ring
+  have hP2_dvd_Pp : P ^ 2 ∣ P ^ p := pow_dvd_pow P hp.two_le
+  have hP2_dvd_P : P ^ 2 ∣ P := by
+    rw [hqp] at hq_pow
+    exact (dvd_add_left (dvd_mul_of_dvd_right hP2_dvd_Pp _)).mp hq_pow
+  have hdeg : (P ^ 2).natDegree ≤ P.natDegree :=
+    Polynomial.natDegree_le_of_dvd hP2_dvd_P (Polynomial.X_pow_sub_C_ne_zero hp.pos a)
+  rw [Polynomial.natDegree_pow, Polynomial.natDegree_X_pow_sub_C] at hdeg
+  have := hp.two_le; omega
 
 end AlgebraicGeometry
