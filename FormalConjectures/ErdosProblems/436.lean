@@ -41,6 +41,9 @@ public import FormalConjecturesUtil
   330-332.
 - [Hi91] Hildebrand, Adolf, *On consecutive $k$th power residues. II*. Michigan Math. J. (1991),
   241-253.
+- [Su26] Sufiyanov, Eldar, *Three consecutive quintic residues: a lower bound, the pretentious
+  case, and a spectral reduction for Erdős Problem 436*. Preprint (2026),
+  [doi:10.5281/zenodo.25016750](https://doi.org/10.5281/zenodo.25016750).
 -/
 
 @[expose] public section
@@ -130,6 +133,15 @@ theorem erdos_436.variants.even_three : ∀ k ≥ 2, Even k → Λ k 3 = ⊤ := 
 /-- Graham [Gr64g] proved $\Lambda(k, l) = \infty$ for all $k \geq 2$ and $l \geq 4$. -/
 @[category research solved, AMS 11]
 theorem erdos_436.variants.ge_four : ∀ k ≥ 2, ∀ l ≥ 4, Λ k l = ⊤ := by
+  sorry
+
+/-- Sufiyanov [Su26] gave an explicit completely additive labelling $f : \mathbb{N} \to \mathbb{Z}/5$
+whose first run $f(r) = f(r + 1) = f(r + 2) = 0$ is at $r = 3669607237$. By a theorem of Mills on
+prescribing the values of a quintic character at finitely many primes, this gives
+$\Lambda(5, 3) \geq 3669607237$. Whether $\Lambda(5, 3)$ is finite is `erdos_436.parts.ii` for
+$k = 5$. -/
+@[category research solved, AMS 11]
+theorem erdos_436.variants.five_three_lower : (3669607237 : ℕ∞) ≤ Λ 5 3 := by
   sorry
 
 /-- Modulo $13$, the quadratic residues are $1, 3, 4, 9, 10, 12$, so the first pair of
