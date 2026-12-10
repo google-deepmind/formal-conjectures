@@ -76,7 +76,8 @@ theorem manickam_miklos_singhi_conjecture.variants.pokrovskiy :
 
 *Reference:* [CSS14].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000077"]
 theorem manickam_miklos_singhi_conjecture.variants.quadratic (n k : ℕ) (hk : 1 ≤ k)
     (hn : 8 * k ^ 2 ≤ n) (x : Fin n → ℝ) (hx : ∑ i, x i = 0) :
     (n - 1).choose (k - 1) ≤ nonnegSubsetCount n k x := by
