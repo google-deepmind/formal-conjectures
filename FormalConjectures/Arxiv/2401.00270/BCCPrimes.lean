@@ -1,0 +1,64 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+module
+
+public import FormalConjecturesUtil
+
+/-!
+# BCC primes and pseudo-real Riemann surfaces
+
+Bujalance, Cirre and Conder study the maximum order of an abelian group of automorphisms of a
+pseudo-real Riemann surface. Their extremal genera have the form `g = p + 1`, where `p` is a
+*BCC prime*: a prime `p` such that every prime factor `q` of `p + 2` satisfies `q ≡ -1 (mod 4)`.
+The first BCC primes are `5, 7, 17, 19, 29, 31, 41, 47, 61, 67, 79, 97, 101, 127, 131, 137`.
+
+It is not known whether there are infinitely many BCC primes. Iwaniec's theorem gives infinitely
+many primes `p` such that every prime factor of `p + 2` is `≡ 1 (mod 4)`, but the case `-1` is
+open. A Hardy–Littlewood style heuristic gives an asymptotic count with a constant `c' ≈ 0.8981`.
+
+*Reference:* [A number-theoretic problem concerning pseudo-real Riemann surfaces](https://arxiv.org/abs/2401.00270)
+
+**A number-theoretic problem concerning pseudo-real Riemann surfaces**
+by *Gareth A. Jones, Alexander K. Zvonkin*
+-/
+
+@[expose] public section
+
+open Asymptotics Filter
+
+namespace Arxiv.«2401.00270»
+
+/-- A *BCC prime* is a prime `p` such that every prime factor `q` of `p + 2` satisfies
+`q ≡ -1 (mod 4)`. -/
+def IsBCCPrime (p : ℕ) : Prop :=
+  p.Prime ∧ ∀ q ∈ (p + 2).primeFactors, q % 4 = 3
+
+/-- **Conjecture 1.3** (Bujalance, Cirre, Conder): there are infinitely many BCC primes. -/
+@[category research open, AMS 11]
+theorem infinite_bcc_primes : {p : ℕ | IsBCCPrime p}.Infinite := by
+  sorry
+
+/-- **Conjecture 6.1** (Jones, Zvonkin): the number of BCC primes `p ≤ x` is asymptotic to
+`c' ∫₂ˣ dt / (ln t)^(3/2)` for a constant `c' ≈ 0.8981`. The constant is only given numerically
+in the paper's abstract, so it is stated here as lying in `[0.8981, 0.8982]`. -/
+@[category research open, AMS 11]
+theorem bcc_primes_asymptotic :
+    ∃ c : ℝ, c ∈ Set.Icc (0.8981 : ℝ) 0.8982 ∧
+      (fun x : ℕ => ({p : ℕ | p ≤ x ∧ IsBCCPrime p}.ncard : ℝ)) ~[atTop]
+        fun x : ℕ => c * ∫ t in (2 : ℝ)..x, Real.log t ^ (-(3 / 2 : ℝ)) := by
+  sorry
+
+end Arxiv.«2401.00270»
