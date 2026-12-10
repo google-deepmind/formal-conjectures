@@ -50,15 +50,13 @@ Mrazović and Kovač, and independently Alon, observed that the answer follows f
 Vinogradov's theorem that every sufficiently large odd integer is a sum of three distinct
 primes. One can start with all primes up to a sufficiently large threshold.
 -/
-@[category research solved, AMS 11]
-theorem erdos_471 : answer(True) ↔
-    ∃ Q : Finset ℕ, (∀ p ∈ Q, Nat.Prime p) ∧
+@[category research solved, AMS 11, question]
+theorem erdos_471 : ∃ Q : Finset ℕ, (∀ p ∈ Q, Nat.Prime p) ∧
       ∀ B : ℕ, ∃ i : ℕ, B < (stage Q i).card := by sorry
 
 /-- In particular, what about $Q=\{3,5,7,11\}$? -/
-@[category research open, AMS 11]
-theorem erdos_471.variants.ulam_seed : answer(sorry) ↔
-    ∀ B : ℕ, ∃ i : ℕ, B < (stage {3, 5, 7, 11} i).card := by sorry
+@[category research open, AMS 11, question]
+theorem erdos_471.variants.ulam_seed : ∀ B : ℕ, ∃ i : ℕ, B < (stage {3, 5, 7, 11} i).card := by sorry
 
 /-- The first stage for Ulam's seed adds $19$ and $23$. -/
 @[category test, AMS 11]
