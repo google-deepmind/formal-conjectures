@@ -49,9 +49,8 @@ for at least $r$ values of $1\leq k<n$ exist? Is this density $>0$?
 Aggarwal and Cambie have observed this problem is resolved by the results of Granville
 and Ramaré [GrRa96].
 -/
-@[category research solved, AMS 11]
-theorem erdos_378 : answer(True) ↔
-    ∀ r : ℕ, ∃ d : ℝ, 0 < d ∧
+@[category research solved, AMS 11, question]
+theorem erdos_378 : ∀ r : ℕ, ∃ d : ℝ, 0 < d ∧
       Tendsto (fun N : ℕ => (countUpTo r N : ℝ) / N) atTop (𝓝 d) := by
   sorry
 
@@ -67,8 +66,10 @@ theorem erdos_378.variants.lower_density_pos (r : ℕ) :
 /-- Any existing density is positive, by the positive lower density bound. -/
 @[category API, AMS 11]
 theorem density_pos_of_tendsto (r : ℕ) (d : ℝ)
-    (hd : Tendsto (fun N : ℕ => (countUpTo r N : ℝ) / N) atTop (𝓝 d)) : 0 < d := by
-  obtain ⟨c, hc, hev⟩ := erdos_378.variants.lower_density_pos r
+    (hd : Tendsto (fun N : ℕ => (countUpTo r N : ℝ) / N) atTop (𝓝 d))
+    (hlower : ∃ c : ℝ, 0 < c ∧ ∀ᶠ N : ℕ in atTop, c * N ≤ (countUpTo r N : ℝ)) :
+    0 < d := by
+  obtain ⟨c, hc, hev⟩ := hlower
   refine lt_of_lt_of_le hc (ge_of_tendsto hd ?_)
   filter_upwards [hev, eventually_gt_atTop 0] with N hN hN0
   rw [le_div_iff₀ (by exact_mod_cast hN0)]
