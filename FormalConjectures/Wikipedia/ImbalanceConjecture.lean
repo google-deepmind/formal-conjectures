@@ -18,7 +18,7 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# The imbalance conjecture
+# Imbalance graphic line graphs of trees
 
 The imbalance of an edge $uv$ of a graph $G$ is $|\deg u - \deg v|$. The imbalance sequence $M_G$
 is the multiset of the imbalances of all edges of $G$. A multiset of natural numbers is graphic if
@@ -26,8 +26,11 @@ it is the multiset of vertex degrees of some finite simple graph. A graph is imb
 its imbalance sequence is graphic.
 
 Kozerenko and Skochko conjectured that a graph is imbalance graphic if every edge has positive
-imbalance [KS14]. The conjecture has been verified for all graphs with at most $12$ vertices
-[KS23]. A proof has been claimed in a 2026 preprint [SY26].
+imbalance [KS14]. Schreib and Yavari proved this conjecture [SY26]. Trees and unicyclic graphs
+are imbalance graphic [KS23]. Kozerenko and Serdiuk conjectured that every block graph is
+imbalance graphic, and in particular that the line graph of every tree is imbalance graphic
+[KS23, Conjectures 5.1 and 5.2]. The line-graph conjecture has been verified for all line graphs
+of trees with at most $21$ vertices [KS23].
 
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Imbalance_conjecture)
@@ -66,44 +69,6 @@ def IsImbalanceGraphic (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
 @[category test, AMS 5]
 theorem isImbalanceGraphic_bot : IsImbalanceGraphic (⊥ : SimpleGraph V) :=
   ⟨0, ⊥, inferInstance, by simp [imbalanceMultiset]⟩
-
-/--
-The imbalance conjecture: if every edge of $G$ has positive imbalance, then $G$ is imbalance
-graphic [KS14], [KS23, Conjecture 5.5].
--/
-@[category research open, AMS 5]
-theorem imbalance_conjecture (G : SimpleGraph V) [DecidableRel G.Adj]
-    (hG : ∀ u v, G.Adj u v → G.degree u ≠ G.degree v) : IsImbalanceGraphic G := by
-  sorry
-
-/--
-Every tree is imbalance graphic [KS14], [KS23, Corollary 3.3].
--/
-@[category research solved, AMS 5]
-theorem imbalance_conjecture.variants.trees (G : SimpleGraph V) [DecidableRel G.Adj]
-    (hG : G.IsTree) : IsImbalanceGraphic G := by
-  sorry
-
-/--
-Every connected unicyclic graph is imbalance graphic [KS23, Theorem 3.4].
--/
-@[category research solved, AMS 5]
-theorem imbalance_conjecture.variants.unicyclic (G : SimpleGraph V) [DecidableRel G.Adj]
-    (hG : G.Connected) (hcard : G.edgeFinset.card = Fintype.card V) :
-    IsImbalanceGraphic G := by
-  sorry
-
-/--
-Kozerenko and Skochko also conjectured that $G$ is imbalance graphic if
-$I(G) \ge 2|E(G)|$, where $I(G)$ is the sum of all edge imbalances. This is false: for every
-$c > 0$ there is a graph that is not imbalance graphic with $I(G) \ge c \, |E(G)|$
-[KS23, Proposition 5.4].
--/
-@[category research solved, AMS 5]
-theorem imbalance_conjecture.variants.mean_imbalance (c : ℝ) (hc : 0 < c) :
-    ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (_ : DecidableRel G.Adj), ¬ IsImbalanceGraphic G ∧
-      c * G.edgeFinset.card ≤ (imbalanceMultiset G).sum := by
-  sorry
 
 open scoped Classical in
 /--
