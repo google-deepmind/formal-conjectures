@@ -18,12 +18,18 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# The periodic tiling conjecture
+# The continuous periodic tiling conjecture in the plane, and the periodic tiling conjecture
 
 A finite set $F \subseteq \mathbb{Z}^d$ *tiles* $\mathbb{Z}^d$ by translations if there is a set
 $A \subseteq \mathbb{Z}^d$ such that every point of $\mathbb{Z}^d$ is uniquely $f + a$ with
 $f \in F$ and $a \in A$. The periodic tiling conjecture asserts that every such $F$ also tiles
 $\mathbb{Z}^d$ with a translation set $A$ that is invariant under a subgroup of finite index.
+
+Greenfeld and Tao ask (Question 10.2 of [arxiv/2211.15847]) whether the continuous periodic tiling
+conjecture holds in $\mathbb{R}^2$: does every bounded measurable set of positive measure that
+tiles $\mathbb{R}^2$ by translations, up to null sets, also tile it with a fully periodic
+translation set? This is open. It is known for topological disks [Ke92] and for convex tiles in
+every dimension [Ve54], [McM80], and it fails in $\mathbb{R}^3$ [OAI26].
 
 *References:*
 - [LW96] J. C. Lagarias and Y. Wang, *Tiling the line with translates of one tile*,
@@ -31,6 +37,11 @@ $\mathbb{Z}^d$ with a translation set $A$ that is invariant under a subgroup of 
 - [Ne77] D. J. Newman, *Tesselation of integers*, J. Number Theory 9 (1977), 107–111.
 - [Bh20] S. Bhattacharya, *Periodicity and decidability of tilings of $\mathbb{Z}^2$*,
   Amer. J. Math. 142 (2020), 255–266.
+- [Ke92] R. Kenyon, *Rigidity of planar tilings*, Invent. Math. 107 (1992), 637–651.
+- [Ve54] B. A. Venkov, *On a class of Euclidean polyhedra*,
+  Vestnik Leningrad Univ. Ser. Mat. Fiz. Him. 9 (1954), 11–31.
+- [McM80] P. McMullen, *Convex bodies which tile space by translation*,
+  Mathematika 27 (1980), 113–121.
 - [arxiv/2211.15847](https://arxiv.org/abs/2211.15847)
   **A counterexample to the periodic tiling conjecture**
   by *Rachel Greenfeld and Terence Tao*, Ann. of Math. 200 (2024), 301–363.
@@ -85,6 +96,22 @@ def EuclideanFullyPeriodic (A : Set (Fin d → ℝ)) : Prop :=
 end Euclidean
 
 /--
+**The continuous periodic tiling conjecture in the plane** ([arxiv/2211.15847], Question 10.2):
+if a bounded measurable set $\Sigma \subseteq \mathbb{R}^2$ of positive measure tiles
+$\mathbb{R}^2$ by translations, up to null sets, does it also tile $\mathbb{R}^2$ with a fully
+periodic translation set?
+
+This is open. It holds when $\Sigma$ is a topological disk [Ke92] and when $\Sigma$ is convex
+[Ve54], [McM80]. The analogous statements hold in $\mathbb{R}$ [LW96] and fail in $\mathbb{R}^3$
+[OAI26]; see `periodic_tiling_conjecture.variants.euclidean_dim_three`.
+-/
+@[category research open, question, AMS 5 52]
+theorem continuous_periodic_tiling_conjecture_dim_two :
+    ∀ Ω : Set (Fin 2 → ℝ), Bornology.IsBounded Ω → NullMeasurableSet Ω volume →
+      0 < volume Ω → (∃ A, AETiles Ω A) → ∃ A, AETiles Ω A ∧ EuclideanFullyPeriodic A := by
+  sorry
+
+/--
 **The periodic tiling conjecture** [LW96]: if a finite set $F \subseteq \mathbb{Z}^d$ tiles
 $\mathbb{Z}^d$ by translations, then it also tiles $\mathbb{Z}^d$ with a fully periodic
 translation set.
@@ -123,7 +150,8 @@ theorem periodic_tiling_conjecture.variants.dim_le_two (d : ℕ) (hd : d ≤ 2)
 /--
 The Euclidean version fails in $\mathbb{R}^3$: the union of unit cubes over the tile of
 `periodic_tiling_conjecture.variants.dim_three` tiles $\mathbb{R}^3$ by translations, up to null
-sets, but never with a fully periodic translation set [OAI26].
+sets, but never with a fully periodic translation set [OAI26]. The case of $\mathbb{R}^2$ is open;
+see `continuous_periodic_tiling_conjecture_dim_two`.
 -/
 @[category research solved, AMS 5 52]
 theorem periodic_tiling_conjecture.variants.euclidean_dim_three :
