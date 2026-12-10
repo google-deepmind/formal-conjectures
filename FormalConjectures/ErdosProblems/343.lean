@@ -58,9 +58,8 @@ A problem of Folkman. The original question was answered by Szemerédi and Vu [S
 The multiset is represented by a sequence of positive integers. The implicit constant may
 depend on the sequence, and the bound is required for every $N\geq 1$.
 -/
-@[category research solved, AMS 5 11]
-theorem erdos_343 : answer(True) ↔
-    ∀ A : ℕ → ℕ, (∀ i, 0 < A i) →
+@[category research solved, AMS 5 11, question]
+theorem erdos_343 : ∀ A : ℕ → ℕ, (∀ i, 0 < A i) →
       (∃ c : ℝ, 0 < c ∧ ∀ N : ℕ, 1 ≤ N → CountAtLeast A c N) →
       IsSubcomplete A := by
   sorry
