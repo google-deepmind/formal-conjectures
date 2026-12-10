@@ -371,14 +371,14 @@ example :
     · exact ⟨(Set.countable_univ).mono (Set.subset_univ _), odds_infinite⟩
   · intro i j hij
     fin_cases i <;> fin_cases j
-    all_goals first | exact absurd rfl hij | skip
+    all_goals try exact absurd rfl hij
     · show ({n : ℕ | Even n} ∩ {n | Odd n}).Finite
       rw [evens_inter_odds_empty]; exact Set.finite_empty
     · show ({n : ℕ | Odd n} ∩ {n | Even n}).Finite
       rw [Set.inter_comm, evens_inter_odds_empty]; exact Set.finite_empty
   · intro i j hij
     fin_cases i <;> fin_cases j
-    all_goals first | exact absurd rfl hij | skip
+    all_goals try exact absurd rfl hij
     · show Set.ncard ({n : ℕ | Even n} ∩ {n | Odd n}) ≠ 1
       rw [evens_inter_odds_empty, Set.ncard_empty]; decide
     · show Set.ncard ({n : ℕ | Odd n} ∩ {n | Even n}) ≠ 1
