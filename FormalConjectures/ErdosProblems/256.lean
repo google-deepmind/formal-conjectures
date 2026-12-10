@@ -224,9 +224,9 @@ Is it true that there exists some constant $c > 0$ such that $\log f(n) \gg n^c$
 The answer is no. Belov and Konyagin [BeKo96] proved that $\log f(n) \ll (\log n)^4$.
 Estimating $f(n)$ more sharply remains open.
 -/
-@[category research solved, AMS 11 30]
+@[category research solved, AMS 11 30, question]
 theorem erdos_256 :
-    answer(False) ↔ ∃ c > (0 : ℝ), (fun n ↦ log (f n)) ≫ (fun n ↦ (n : ℝ) ^ c) := by
+    ¬ (∃ c > (0 : ℝ), (fun n ↦ log (f n)) ≫ (fun n ↦ (n : ℝ) ^ c)) := by
   sorry
 
 /--
