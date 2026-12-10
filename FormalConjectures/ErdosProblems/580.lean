@@ -39,9 +39,8 @@ open scoped Classical in
 Let $G$ be a graph on $n$ vertices such that at least $n/2$ vertices have degree at least
 $n/2$. Must $G$ contain every tree on at most $n/2$ vertices?
 -/
-@[category research open, AMS 5]
-theorem erdos_580 : answer(sorry) ↔
-    ∀ (n : ℕ) (G : SimpleGraph (Fin n)),
+@[category research open, AMS 5, question]
+theorem erdos_580 : ∀ (n : ℕ) (G : SimpleGraph (Fin n)),
       n ≤ 2 * (Finset.univ.filter (fun v => n ≤ 2 * G.degree v)).card →
         ∀ m : ℕ, 2 * m ≤ n → ∀ T : SimpleGraph (Fin m), T.IsTree → T.IsContained G := by
   sorry
@@ -79,9 +78,8 @@ degree at least $k$ then $G$ contains any tree with $k$ vertices.
 
 The host graph is nonempty to exclude the vacuous degree condition on an empty graph.
 -/
-@[category research open, AMS 5]
-theorem erdos_580.variants.komlos_sos : answer(sorry) ↔
-    ∀ n : ℕ, 0 < n → ∀ (k : ℕ) (G : SimpleGraph (Fin n)),
+@[category research open, AMS 5, question]
+theorem erdos_580.variants.komlos_sos : ∀ n : ℕ, 0 < n → ∀ (k : ℕ) (G : SimpleGraph (Fin n)),
       n ≤ 2 * (Finset.univ.filter (fun v => k ≤ G.degree v)).card →
         ∀ T : SimpleGraph (Fin k), T.IsTree → T.IsContained G := by
   sorry
