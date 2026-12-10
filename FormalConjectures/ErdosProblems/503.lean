@@ -29,7 +29,7 @@ namespace Erdos503
 
 open scoped EuclideanGeometry
 
-def erdos_503.answer : ℕ := sorry
+def erdos_503.answer (n : ℕ) : ℕ := sorry
 
 /--
 What is the size of the largest $A \subseteq \mathbb{R}^n$ such that every three points from $A$
@@ -38,7 +38,7 @@ of the distances $|x - y|$, $|y - z|$, $|x - z|$ are equal.
 -/
 @[category research open, question value, AMS 51]
 theorem erdos_503 (n : ℕ) :
-    IsGreatest {(A.ncard) | (A : Set (ℝ^n)) (hA : A.IsIsosceles)} erdos_503.answer := by
+    IsGreatest {(A.ncard) | (A : Set (ℝ^n)) (hA : A.IsIsosceles)} (erdos_503.answer n) := by
   sorry
 
 /--
@@ -47,7 +47,9 @@ When $n = 2$, the answer is 6 (due to Kelly [ErKe47] - an alternative proof is g
 [ErKe47] Erdős, Paul and Kelly, L. M., Elementary Problems and Solutions: Solutions: E735. Amer. Math. Monthly (1947), 227-229.
 [Ko24c] Z. Kovács, A note on Erdős's mysterious remark. arXiv:2412.05190 (2024).
 -/
-@[category research solved, AMS 51]
+@[category research solved, AMS 51,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000102&version=1"]
 theorem erdos_503.variants.R2 :
     IsGreatest {(A.ncard) | (A : Set ℝ²) (hA : A.IsIsosceles)} 6 := by
   sorry
@@ -57,7 +59,9 @@ When $n = 3$, the answer is 8 (due to Croft [Cr62]).
 
 [Cr62] Croft, H. T., $9$-point and $7$-point configurations in $3$-space. Proc. London Math. Soc. (3) (1962), 400-424.
 -/
-@[category research solved, AMS 51]
+@[category research solved, AMS 51,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000104&version=1"]
 theorem erdos_503.variants.R3 :
     IsGreatest {(A.ncard) | (A : Set ℝ³) (hA : A.IsIsosceles)} 8 := by
   sorry
@@ -70,7 +74,9 @@ $$
 
 [Bl84] Blokhuis, A., Few-distance sets. (1984), iv+70.
 -/
-@[category research solved, AMS 51]
+@[category research solved, AMS 51,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000047"]
 theorem erdos_503.variants.upper_bound (n : ℕ) :
     ∀ m ∈ {(A.ncard) | (A : Set (ℝ^n)) (hA : A.IsIsosceles)}, m ≤ (n + 2).choose 2 := by
   sorry
