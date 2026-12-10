@@ -367,7 +367,7 @@ end N6_D2
 # Known obstruction for nonnegative real weights (Bogdanov)
 
 Informal proof ("Bogdanov's lemma"): see
-[MathOverflow answer](https://mathoverflow.net/a/311021/531914).
+[MathOverflow answer](https://mathoverflow.net/questions/267002/graphs-with-only-disjoint-perfect-matchings/267013#267013).
 
 We record it as `research solved` statements over `ℝ≥0`, without formalizing the proof here.
 -/
@@ -377,7 +377,50 @@ We record it as `research solved` statements over `ℝ≥0`, without formalizing
 theorem eqSystem4_no_solution_nnreal_ge4 :
     ∀ D : Nat, D ≥ 4 →
       ¬ ∃ W : WeightsN 4 D ℝ≥0, EqSystemN 4 D W := by
-  sorry
+  rintro D hD ⟨W, hW⟩
+  have hpm4 (ι : V 4 → Fin D) :
+      pmSumN 4 D W ι =
+        W (mkEdge 0 1 (ι 0) (ι 1)) * W (mkEdge 2 3 (ι 2) (ι 3)) +
+        W (mkEdge 0 2 (ι 0) (ι 2)) * W (mkEdge 1 3 (ι 1) (ι 3)) +
+        W (mkEdge 0 3 (ι 0) (ι 3)) * W (mkEdge 1 2 (ι 1) (ι 2)) := by
+    simp [pmSumN, pmSumList, pmSumListAux, vertices, add_assoc]
+  have hM : ∀ c : Fin D, ∃ k : Fin 3,
+      match k with
+      | 0 => W (mkEdge 0 1 c c) * W (mkEdge 2 3 c c) ≠ 0
+      | 1 => W (mkEdge 0 2 c c) * W (mkEdge 1 3 c c) ≠ 0
+      | 2 => W (mkEdge 0 3 c c) * W (mkEdge 1 2 c c) ≠ 0 := by
+    intro c
+    have hc := hW (fun _ => c)
+    rw [hpm4] at hc
+    simp only [allEqual, allEqualList, vertices, List.map, List.isChain_cons_cons,
+      List.isChain_singleton, and_self, ↓reduceIte] at hc
+    by_contra h; push Not at h
+    have h0 := h 0; have h1 := h 1; have h2 := h 2
+    dsimp only at h0 h1 h2
+    push Not at h0 h1 h2
+    rw [h0, h1, h2, add_zero, add_zero] at hc
+    exact zero_ne_one hc
+  choose f hf using hM
+  obtain ⟨c1, c2, hne, hfeq⟩ : ∃ c1 c2 : Fin D, c1 ≠ c2 ∧ f c1 = f c2 :=
+    Fintype.exists_ne_map_eq_of_card_lt f (by simp; omega)
+  have hkill (ι : V 4 → Fin D) (hι : ¬ allEqual ι) :
+      W (mkEdge 0 1 (ι 0) (ι 1)) * W (mkEdge 2 3 (ι 2) (ι 3)) = 0 ∧
+      W (mkEdge 0 2 (ι 0) (ι 2)) * W (mkEdge 1 3 (ι 1) (ι 3)) = 0 ∧
+      W (mkEdge 0 3 (ι 0) (ι 3)) * W (mkEdge 1 2 (ι 1) (ι 2)) = 0 := by
+    have hz := hW ι
+    rw [hpm4, if_neg hι] at hz
+    simp only [add_eq_zero] at hz
+    exact ⟨hz.1.1, hz.1.2, hz.2⟩
+  have h1 := hf c1; have h2 := hf c2; rw [← hfeq] at h2
+  rcases hk : f c1 with ⟨k, hklt⟩
+  rw [hk] at h1 h2
+  interval_cases k
+  · exact absurd ((hkill ![c1, c1, c2, c2] (by simp [allEqual, allEqualList, vertices, hne])).1)
+      (mul_ne_zero (left_ne_zero_of_mul h1) (right_ne_zero_of_mul h2))
+  · exact absurd ((hkill ![c1, c2, c1, c2] (by simp [allEqual, allEqualList, vertices, hne])).2.1)
+      (mul_ne_zero (left_ne_zero_of_mul h1) (right_ne_zero_of_mul h2))
+  · exact absurd ((hkill ![c1, c2, c2, c1] (by simp [allEqual, allEqualList, vertices, hne])).2.2)
+      (mul_ne_zero (left_ne_zero_of_mul h1) (right_ne_zero_of_mul h2))
 
 /-- Bogdanov: for all even $N \geq 6$ and $D \geq 3$, no solution exists over $\mathbb{R}_{\geq 0}$. -/
 @[category research solved, AMS 5 14 81]

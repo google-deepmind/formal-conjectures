@@ -169,7 +169,8 @@ the Mellin transform of $g$ vanishes at $\pm i / 2$, where $g^*(x) := \bar{g}(x^
 are the multiplicative Weil factors defined in [Co26]. We formalise this as the corresponding
 additive statement (via $x = e^u$), since convolution in mathlib is additive, and restrict to
 real-valued test functions $g$, which suffices for the equivalence. -/
-@[category research solved, AMS 11 46]
+@[category research solved, AMS 11 46, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000028&version=1"]
 theorem weil_positivity_criterion :
     RiemannHypothesis ↔ ∀ g : C_c(ℝ, ℝ), ContDiff ℝ ∞ g → IsTestFunction g →
       weilArchimedean (g ⋆ fun x ↦ g (-x)) +
