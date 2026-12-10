@@ -550,4 +550,60 @@ theorem kDominationNumber_two_le_matchingNumber (hδ : ∀ v, 3 ≤ G.degree v) 
   have h4 : G.kDominationNumber 2 ≤ N.edgeSet.toFinset.card := by omega
   exact (Nat.cast_le.mpr h4).trans h3
 
+open scoped Classical in
+/-- $\gamma_2(G) \le \mu(G - T) + |T|$ for every vertex set $T$, when every degree of $G$ is at
+least $3$. -/
+theorem kDominationNumber_two_le_induce_add (hδ : ∀ v, 3 ≤ G.degree v) (T : Finset V) :
+    (G.kDominationNumber 2 : ℝ) ≤ (G.induce (↑Tᶜ : Set V)).matchingNumber + T.card := by
+  obtain ⟨D, N, hN, hdom, hcard⟩ := G.exists_twoDominating_le_matching hδ
+  set W := (↑Tᶜ : Set V)
+  -- the edges of `N` with both ends outside `T`
+  let N' : (G.induce W).Subgraph :=
+    { verts := {x | ∃ y : W, N.Adj x y}
+      Adj := fun x y => N.Adj x y
+      adj_sub := fun h => N.adj_sub h
+      edge_vert := fun h => ⟨_, h⟩
+      symm := ⟨fun _ _ h => N.symm.symm _ _ h⟩ }
+  have hN' : N'.IsMatching := by
+    rintro x ⟨y, hy⟩
+    refine ⟨y, hy, fun y' hy' => ?_⟩
+    obtain ⟨w, -, hw⟩ := hN (N.edge_vert hy)
+    exact Subtype.ext ((hw _ hy').trans (hw _ hy).symm)
+  -- vertices of `N` that are lost: those in `T` and the partners of those in `T`
+  set S' : Set V := Subtype.val '' N'.verts
+  set Q : Set V := {x | ∃ t ∈ T, N.Adj t x}
+  have hcover : N.verts ⊆ S' ∪ (T : Set V) ∪ Q := by
+    intro x hx
+    obtain ⟨y, hxy, -⟩ := hN hx
+    by_cases hxT : x ∈ T
+    · exact Or.inl (Or.inr hxT)
+    by_cases hyT : y ∈ T
+    · exact Or.inr ⟨y, hyT, N.symm.symm _ _ hxy⟩
+    · exact Or.inl (Or.inl ⟨⟨x, by simpa [W] using hxT⟩, ⟨⟨y, by simpa [W] using hyT⟩, hxy⟩, rfl⟩)
+  have hQ : Q.ncard ≤ T.card := by
+    rw [← Set.ncard_coe_finset T]
+    have hpick : ∀ x ∈ Q, ∃ t ∈ T, N.Adj t x := fun x hx => hx
+    choose! f hfT hfadj using hpick
+    refine Set.ncard_le_ncard_of_injOn f (fun x hx => hfT x hx) (fun x hx x' hx' h => ?_)
+    have h1 := hfadj x hx
+    have h2 := hfadj x' hx'
+    rw [h] at h1
+    obtain ⟨w, -, hw⟩ := hN (N.edge_vert h2)
+    exact (hw _ h1).trans (hw _ h2).symm
+  have hS' : S'.ncard = N'.verts.ncard := Set.ncard_image_of_injective _ Subtype.val_injective
+  have hV : N.verts.ncard ≤ N'.verts.ncard + T.card + T.card := by
+    calc N.verts.ncard ≤ (S' ∪ (T : Set V) ∪ Q).ncard := Set.ncard_le_ncard hcover
+      _ ≤ (S' ∪ (T : Set V)).ncard + Q.ncard := Set.ncard_union_le _ _
+      _ ≤ S'.ncard + (T : Set V).ncard + Q.ncard := by
+          gcongr; exact Set.ncard_union_le _ _
+      _ ≤ N'.verts.ncard + T.card + T.card := by
+          rw [hS', Set.ncard_coe_finset]; omega
+  have h1 : G.kDominationNumber 2 ≤ D.card := Nat.sInf_le ⟨D, hdom, rfl⟩
+  have h2 := (G.induce W).ncard_verts_le_of_isMatching N' hN'
+  have h3 := (G.induce W).card_edges_le_matchingNumber N' hN'
+  have h4 : G.kDominationNumber 2 ≤ N'.edgeSet.toFinset.card + T.card := by omega
+  have h5 : (G.kDominationNumber 2 : ℝ) ≤ (N'.edgeSet.toFinset.card : ℝ) + T.card := by
+    exact_mod_cast h4
+  linarith
+
 end SimpleGraph
