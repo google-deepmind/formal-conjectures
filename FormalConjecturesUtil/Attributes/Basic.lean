@@ -383,7 +383,7 @@ def checkQuestionCategory (declName : Name) (cat : Category) : CoreM Unit :=
       problem, but '{declName}' is categorised as `{cat}`"
 
 /-- Checks the URL's host, entry page, and nonempty entry id without contacting Palomar. -/
-private def isPalomarEntryLink (link : String) : Bool :=
+def isPalomarEntryLink (link : String) : Bool :=
   match link.splitOn "://" with
   | [scheme, rest] =>
     (scheme.toLower == "https" || scheme.toLower == "http") &&
@@ -400,14 +400,12 @@ private def isPalomarEntryLink (link : String) : Bool :=
   | _ => false
 
 private def palomarLinkErrorMsg : String :=
-  "A `formal_proof` annotation on a `research solved` problem must link to a \
+  "At least one `formal_proof` annotation on a `research solved` problem must link to a \
     Palomar entry (https://palomar-registry.org/entry.html?id=...)."
 
-/-- Requires a `formal_proof` link on a solved research problem to point to a Palomar entry. -/
-def checkFormalProofLink (cat : Category) (link : String) : CoreM Unit := do
-  unless linter.style.formal_proof_palomar.get (← getOptions) do return
-  if cat == .research .solved && !isPalomarEntryLink link then
-    throwError palomarLinkErrorMsg
+private def unconditionalPalomarLinkErrorMsg : String :=
+  "At least one unconditional `formal_proof` annotation on a `research solved` problem must link \
+    to a Palomar entry (https://palomar-registry.org/entry.html?id=...)."
 
 /-- Convert from a syntax node to a term of type `Category` and annotate the syntax
 with the corresponding name's docstring. -/
@@ -501,7 +499,8 @@ Usage: `@[formal_proof using <kind> at "<link>"]` where `<kind>` is one of:
 - `other_system` : formally proved in another formal system (Roqc, Isabelle, Lean 3, HOL, etc.)
 
 On a `research solved` problem with `formal_proof` annotations, at least one link must point to a
-Palomar entry at `https://palomar-registry.org/entry.html?id=...`. Once a declaration has a
+Palomar entry at `https://palomar-registry.org/entry.html?id=...`. A conditional Palomar link does
+not satisfy this requirement for an unconditional `formal_proof`. Once a declaration has a matching
 Palomar link, sibling non-Palomar links on the same declaration are allowed without disabling the
 linter. This checks the URL's shape, not the existence or contents of the entry.
 For an existing proof without a Palomar entry, disable only this check locally with
@@ -586,8 +585,9 @@ private def isPalomarRelevantAttr (att : Syntax) : Bool :=
   att.isOfKind ``Parser.Term.attrInstance &&
     (att[1].isOfKind ``Category_attr || att[1].isOfKind ``FormalProof_attr)
 
-/-- Logs an error if `declName` is a `research solved` problem with at least one `formal_proof`
-annotation and none of them links to a Palomar entry. -/
+/-- Logs an error if `declName` is a `research solved` problem with `formal_proof` annotations
+and no Palomar entry link, or with an unconditional `formal_proof` annotation and only conditional
+Palomar entry links. -/
 private def checkDeclPalomarLinks (ref : Syntax) (declName : Name) :
     Command.CommandElabM Unit := do
   let env ← getEnv
@@ -595,8 +595,13 @@ private def checkDeclPalomarLinks (ref : Syntax) (declName : Name) :
       tag.declName == declName && tag.category == .research .solved do
     return
   let proofTags := (formalProofExt.getState env).toArray.filter (·.declName == declName)
-  if !proofTags.isEmpty && !proofTags.any (fun tag => isPalomarEntryLink tag.proofLink) then
+  if proofTags.isEmpty then return
+  if !proofTags.any (fun tag => isPalomarEntryLink tag.proofLink) then
     logErrorAt ref palomarLinkErrorMsg
+  else
+    let uncondTags := proofTags.filter (·.conditions.isEmpty)
+    if !uncondTags.isEmpty && !uncondTags.any (fun tag => isPalomarEntryLink tag.proofLink) then
+      logErrorAt ref unconditionalPalomarLinkErrorMsg
 
 /-- Unwraps stacked `... in` command prefixes so `set_option` and `open` stay in scope even when
 nested inside prefixes such as `open scoped Classical in` or `omit h in`. -/
@@ -627,7 +632,6 @@ def formalProofPalomarLinter : Command.Linter where
       let attrsOpt := stx[0][1]
       if attrsOpt.isNone then return
       unless attrsOpt[0][1].getSepArgs.any isPalomarRelevantAttr do return
-      let modifiers ← withEnableInfoTree false <| elabModifiers ⟨stx[0]⟩
       let declId := stx[1][1]
       let (shortName, _) := Elab.expandDeclIdCore declId
       let declName ←
@@ -636,7 +640,17 @@ def formalProofPalomarLinter : Command.Linter where
         else
           pure <| (← getCurrNamespace) ++ shortName
       let env ← getEnv
-      let declName := if modifiers.isPrivate then mkPrivateName env declName else declName
+      let isPublicScope := (← Command.getScope).isPublic
+      -- Read visibility syntax directly instead of calling `elabModifiers` or `elabVisibility`,
+      -- avoiding duplicate attribute errors or `linter.redundantVisibility` warnings.
+      let isPrivate : Bool := match stx[0][2].getOptional? with
+        | some v =>
+          match v with
+          | `(Parser.Command.visibility| private) => true
+          | `(Parser.Command.visibility| public) => false
+          | _ => env.header.isModule && !isPublicScope
+        | none => env.header.isModule && !isPublicScope
+      let declName := bif isPrivate then mkPrivateName env declName else declName
       unless ← hasConst declName do return
       checkDeclPalomarLinks declId declName
     else if stx.isOfKind ``Parser.Command.attribute then
