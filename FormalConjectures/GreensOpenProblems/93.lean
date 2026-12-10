@@ -30,6 +30,9 @@ public import FormalConjectures.Millennium.RiemannHypothesis
   [arXiv:2007.14567](https://arxiv.org/abs/2007.14567)
 - [Ko99] Konyagin, S. V., *On the number of irreducible polynomials with 0,1 coefficients*.
   Acta Arith. 88 (1999), 333--350.
+- [Kog26] Kogler, C., *The Odlyzko–Poonen conjecture on irreducibility of random polynomials*.
+  [arXiv:2609.26771](https://arxiv.org/abs/2609.26771) (2026). Lean formalization:
+  <https://github.com/ckkogler/odlyzko-poonen-lean>.
 -/
 
 @[expose] public section
@@ -94,8 +97,13 @@ take the values $0$ and $1$ with equal probability, does $p_n \to 1$?
 
 The probability $p_n$ is `irreducibleProb 1 n`. The conjecture is due to Odlyzko and Poonen
 [BrVa19, Section 1].
+
+Kogler [Kog26, Theorem 1.1] proved that $p_n \to 1$, with the sharper estimate
+$1 - p_n = \sqrt{2 / (\pi n)} + O(1/n)$. The main term is the probability that $-1$ is a root.
+The paper reports a Lean formalization of its results.
 -/
-@[category research open, question, AMS 11 12 60]
+@[category research solved, question, AMS 11 12 60, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000018&version=1"]
 theorem green_93 : Tendsto (fun n : ℕ ↦ irreducibleProb 1 n) atTop (𝓝 1) := by
   sorry
 
