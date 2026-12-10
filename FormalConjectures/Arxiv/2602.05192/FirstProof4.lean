@@ -101,7 +101,7 @@ theorem finiteAdditiveConvolution_monic' (n : ℕ) (p q : ℝ[X]) (hn : 0 < n)
     rw [Polynomial.finsetSum_coeff]
     conv_lhs =>
       arg 2; ext k
-      rw [Polynomial.coeff_smul, Polynomial.coeff_X_pow]
+      rw [AddMonoidAlgebra.coeff_smul_apply, Polynomial.coeff_X_pow]
     simp only [smul_eq_mul]
     -- Now: ∑ k ∈ range (n+1), c(k) * if n = n - k then 1 else 0
     -- Only k=0 contributes (since n = n - k ↔ k = 0 for k ≤ n)

@@ -1306,14 +1306,14 @@ abbrev Eq.relExt {k : ℕ} (r : L.Rel k) : Sentence L :=
 
 variable (L)
 
-inductive eqAxiom : Theory L
+inductive eqAxiom : Sentence L → Prop
   | refl : eqAxiom (Eq.refl L)
   | symm : eqAxiom (Eq.symm L)
   | trans : eqAxiom (Eq.trans L)
   | funcExt {k : ℕ} (f : L.Func k) : eqAxiom (Eq.funcExt f)
   | relExt {k : ℕ} (r : L.Rel k) : eqAxiom (Eq.relExt r)
 
-notation "𝗘𝗤" => eqAxiom
+notation "𝗘𝗤" L:max => Set.ofPred (eqAxiom L)
 
 end Eq
 
@@ -1457,7 +1457,7 @@ def choice : SetTheorySentence :=
 end Axiom
 
 /-- Zermelo-Fraenkel set theory. -/
-inductive ZermeloFraenkel : SetTheory
+inductive ZermeloFraenkel : SetTheorySentence → Prop
   /-- Axiom of equality. -/
   | axiom_of_equality : ∀ φ ∈ 𝗘𝗤 ℒₛₑₜ, ZermeloFraenkel φ
   /-- Axiom of empty set. -/
@@ -1479,7 +1479,7 @@ inductive ZermeloFraenkel : SetTheory
   /-- Axiom schema of replacement. -/
   | axiom_of_replacement (φ : SetTheorySemiproposition 2) : ZermeloFraenkel (Axiom.replacementSchema φ)
 
-notation "𝗭𝗙" => ZermeloFraenkel
+notation "𝗭𝗙" => Set.ofPred ZermeloFraenkel
 
 /-- AC: Axiom of choice. -/
 def AxiomOfChoice : SetTheory := {Axiom.choice}

@@ -36,10 +36,6 @@ open scoped ArithmeticFunction.omega
 
 namespace ArithmeticFunction
 
-/-- The number of distinct prime factors is the cardinality of `Nat.primeFactors`. -/
-lemma cardDistinctFactors_eq_card_primeFactors (m : ℕ) : (ω m) = m.primeFactors.card := by
-  rw [ArithmeticFunction.cardDistinctFactors_apply, Nat.primeFactors, List.card_toFinset]
-
 /-- The term `primeDivTerm m p` is `(1 / 2) ^ m` when `p` is a prime dividing the positive
 integer `m`, and `0` otherwise. -/
 private noncomputable def primeDivTerm (m p : ℕ) : ℝ :=

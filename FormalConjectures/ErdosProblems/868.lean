@@ -62,7 +62,7 @@ Larsen and Larsen [LaLa26] constructed a counterexample with $f(n) > c \log n$ f
 -/
 @[category research solved, question, AMS 5 11]
 theorem erdos_868.parts.ii :
-    ¬ ∀ᵉ (A : Set ℕ) (ε > 0), A.IsAsymptoticAddBasisOfOrder 2 →
+    ¬ ∀ A : Set ℕ, ∀ ε > 0, A.IsAsymptoticAddBasisOfOrder 2 →
       (∀ᶠ (n : ℕ) in atTop, ε * Real.log n < ncard_add_repr A 2 n) → ∃ B ⊆ A,
       B.IsAsymptoticAddBasisOfOrder 2 ∧ ∀ b ∈ B, ¬(B \ {b}).IsAsymptoticAddBasisOfOrder 2 := by
   sorry
@@ -71,7 +71,7 @@ theorem erdos_868.parts.ii :
 some fixed constant $c > (\log \frac{4}{3})^{-1}$. -/
 @[category research solved, question, AMS 5 11]
 theorem erdos_868.variants.fixed_ε :
-    ∀ᵉ (A : Set ℕ) (c > (Real.log (4 / 3))⁻¹), A.IsAsymptoticAddBasisOfOrder 2 →
+    ∀ A : Set ℕ, ∀ c > (Real.log (4 / 3))⁻¹, A.IsAsymptoticAddBasisOfOrder 2 →
       (∀ᶠ (n : ℕ) in atTop, c * Real.log n < ncard_add_repr A 2 n) → ∃ B ⊆ A,
       B.IsAsymptoticAddBasisOfOrder 2 ∧ ∀ b ∈ B, ¬(B \ {b}).IsAsymptoticAddBasisOfOrder 2 := by
   sorry

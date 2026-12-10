@@ -48,7 +48,7 @@ theorem Nat.Prime.h_eq_add_one {n : ℕ} (hn : 2 < n) : h n = n + 1 ↔ (n + 1).
 /-- For odd `n`, the values of `h n` form an unbounded set.
 This is described as 'easy to see' in [Er74b]. -/
 @[category textbook, AMS 11]
-theorem erdos_770.variants.odd_h_unbounded : Unbounded (· ≤ ·) (ENat.toNat '' (h '' Odd)):= by
+theorem erdos_770.variants.odd_h_unbounded : Unbounded (· ≤ ·) (ENat.toNat '' (h '' {n | Odd n})):= by
   sorry
 
 

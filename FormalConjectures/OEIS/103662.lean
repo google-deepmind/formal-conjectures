@@ -66,9 +66,9 @@ theorem a_1 : a 1 = 2 := by
 
 @[category test, AMS 11]
 theorem a_2 : a 2 = 4 := by
-  norm_num[a]
-  delta IsValidZerolessPower
-  exact (congr_arg) (.^2) (IsLeast.csInf_eq ⟨.symm (by norm_num), fun and=>And.left⟩)
+  have h : IsLeast {b : ℕ | IsValidZerolessPower 2 b} 2 :=
+    ⟨by norm_num [IsValidZerolessPower], fun b hb => hb.1⟩
+  norm_num [a, h.csInf_eq]
 
 @[category test, AMS 11]
 theorem a_3 : a 3 = 8 := by

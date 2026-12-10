@@ -51,7 +51,7 @@ preimage), and the identity is asked for sufficiently large $x$: at $x = 1$ the 
 $f_\max(1) / f_\min(1) = 2$ while $\log \log 1 = 0$.
 -/
 @[category research solved, AMS 11]
-theorem erdos_694 : ∀ᵉ (fmax : ℕ → ℕ) (fmin : ℕ → ℕ),
+theorem erdos_694 : ∀ fmax : ℕ → ℕ, ∀ fmin : ℕ → ℕ,
       (∀ n, (∃ m, Nat.totient m = n) → IsGreatest (Nat.totient ⁻¹' {n}) (fmax n)) →
       (∀ n, (∃ m, Nat.totient m = n) → IsLeast (Nat.totient ⁻¹' {n}) (fmin n)) →
       ∃ o : ℕ → ℝ, Tendsto o atTop (𝓝 0) ∧

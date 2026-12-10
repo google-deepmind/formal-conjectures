@@ -69,7 +69,7 @@ Dirichlet $L$-function of $\chi$ which is always a set of non-positive integers.
   zeroes at all negative even integers (exclude $0$).
 - $\chi$ is odd, then the trivial zeroes are the negative odd integers.
 - $\chi \neq 1$ is even, then the trivial zeroes are the non-positive even integers. -/
-def trivialZeros {q : ℕ} (χ : DirichletCharacter ℂ q) : Set ℤ :=
+noncomputable def trivialZeros {q : ℕ} (χ : DirichletCharacter ℂ q) : Set ℤ :=
   if q = 1 then {-2 * (n + 1) | (n : ℕ) } else
     if χ.Odd then { -2 * n - 1 | (n : ℕ) } else
       { - 2 * n | (n : ℕ) }

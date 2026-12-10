@@ -66,7 +66,7 @@ theorem GCH.toCH (h : GCH) : CH := by
 
 /-- The **beth-aleph characterisation of GCH**: `GCH` holds if and only if
 $\beth_o = \aleph_o$ for every ordinal `o`. The forward direction is a transfinite
-induction using `Cardinal.beth_succ` at successors and cofinality of the suprema at
+induction using `Cardinal.beth_add_one` at successors and cofinality of the suprema at
 limits; the backward direction rewrites $2^{\aleph_o} = 2^{\beth_o} = \beth_{o+1} =
 \aleph_{o+1}$. -/
 theorem GCH_iff_beth_eq_aleph : GCH ↔ ∀ o : Ordinal.{0}, ℶ_ o = ℵ_ o := by
@@ -79,6 +79,6 @@ theorem GCH_iff_beth_eq_aleph : GCH ↔ ∀ o : Ordinal.{0}, ℶ_ o = ℵ_ o := 
       rw [beth_limit ho, aleph_limit ho]
       exact iSup_congr fun i => ih i i.2
   · intro h o
-    rw [← h o, ← beth_succ, h (Order.succ o)]
+    rw [Order.succ_eq_add_one, ← h o, ← beth_add_one, h (o + 1)]
 
 end Cardinal

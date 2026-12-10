@@ -67,7 +67,7 @@ def unitSquare : Set (ℝ × ℝ) :=
   { p | 0 ≤ p.1 ∧ p.1 ≤ 1 ∧ 0 ≤ p.2 ∧ p.2 ≤ 1 }
 
 /-- Converts a rectangle to a set in `ℝ × ℝ`. -/
-def Rectangle.toSet (r : Rectangle) : Set (ℝ × ℝ) :=
+noncomputable def Rectangle.toSet (r : Rectangle) : Set (ℝ × ℝ) :=
   rigidMotion r.start r.rotation '' (scale r.width r.height '' unitSquare)
 
 /-- The standard Lebesgue measure on `ℝ²`. -/
