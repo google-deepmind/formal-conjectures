@@ -13,6 +13,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+
 module
 
 public import FormalConjecturesUtil
@@ -20,38 +21,66 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 530
 
-*References:*
-- [erdosproblems.com/530](https://www.erdosproblems.com/530)
-- [Ri69] Riddell, J., _On sets of numbers containing no $l$ terms in arithmetic
-  progression_. Nieuw Arch. Wisk. (3) (1969), 204–209.
-- [KSS75] Komlós, J., Sulyok, M., and Szemerédi, E., _Linear problems in
-  combinatorial number theory_. Acta Math. Acad. Sci. Hungar. (1975), 113–121.
-- [BR26] Bailleul, Alexandre and Riblet, Robin, _On the largest Sidon subset in
-  a finite subset of $\mathbb R^N$_.
-  [arXiv:2605.03181](https://arxiv.org/abs/2605.03181)
+*Reference:* [Erdős Problem 530](https://www.erdosproblems.com/530)
+- [BR26] Bailleul, A. and Riblet, R., *On the largest Sidon subset in a finite subset of
+  $\mathbb R^N$*. [arXiv:2605.03181](https://arxiv.org/abs/2605.03181) (2026), Theorem 2.1.
 -/
 
 @[expose] public section
 
-open Filter Asymptotics
-open scoped Topology
-
 namespace Erdos530
+
+open Filter Asymptotics
 
 /-- `A` contains a Sidon subset of cardinality exactly `k`. -/
 def HasSidonSubsetOfCard (A : Finset ℝ) (k : ℕ) : Prop :=
   ∃ S : Finset ℝ, S ⊆ A ∧ IsSidon (S : Set ℝ) ∧ S.card = k
 
-/-- Every $N$-element finite set of reals contains a Sidon subset of size $k$. -/
+/-- Every $N$-element finite set of reals contains a Sidon subset of cardinality $k$. -/
 def UniformSidonSubsetSize (N k : ℕ) : Prop :=
   ∀ A : Finset ℝ, A.card = N → HasSidonSubsetOfCard A k
 
-/-- The largest Sidon subset size guaranteed in every $N$-element real set. -/
+/-- The largest $k$ such that every $N$-element finite set of reals contains a Sidon subset of
+cardinality $k$. -/
 noncomputable def ell (N : ℕ) : ℕ := by
   classical
   exact Nat.findGreatest (UniformSidonSubsetSize N) N
 
 local notation "ℓ" => ell
+
+/--
+`A` can be written as a union of at most `k` Sidon subsets of `A`.
+The Sidon pieces are not required to be disjoint, matching the phrase
+"written as the union".
+-/
+def HasSidonCoverOfCardAtMost (A : Finset ℝ) (k : ℕ) : Prop :=
+  ∃ C : Finset (Finset ℝ),
+    C.card ≤ k ∧ (∀ S ∈ C, S ⊆ A ∧ IsSidon (S : Set ℝ)) ∧ C.biUnion id = A
+
+/-- `k` Sidon sets always suffice to cover every `N`-element finite real set. -/
+def UniformSidonCoverBound (N k : ℕ) : Prop :=
+  ∀ A : Finset ℝ, A.card = N → HasSidonCoverOfCardAtMost A k
+
+/-- Let $\ell(N)$ be maximal such that every $N$-element finite set of reals contains a Sidon
+subset of cardinality $\ell(N)$. Komlós, Sulyok, and Szemerédi proved that
+$\ell(N) = \Theta(\sqrt N)$. -/
+@[category research solved, AMS 5 11]
+theorem erdos_530.parts.i :
+    (fun N : ℕ => (ℓ N : ℝ)) =Θ[atTop] (fun N : ℕ => (N : ℝ).sqrt) := by
+  sorry
+
+/-- Is $\ell(N) \sim \sqrt N$? -/
+@[category research open, question, AMS 5 11]
+theorem erdos_530.parts.ii : (fun N : ℕ => (ℓ N : ℝ)) ~[atTop] (fun N : ℕ => (N : ℝ).sqrt) := by
+  sorry
+
+/-- Alon and Erdős asked whether every $N$-element finite set of reals can be written as the
+union of at most $(1 + o(1))\sqrt N$ Sidon sets. -/
+@[category research open, question, AMS 5 11]
+theorem erdos_530.variants.alon_erdos : ∃ K : ℕ → ℕ,
+    (∀ N, UniformSidonCoverBound N (K N)) ∧
+    ∀ ε > 0, ∀ᶠ N in atTop, (K N : ℝ) ≤ (1 + ε) * (N : ℝ).sqrt := by
+  sorry
 
 @[category API, AMS 5 11]
 theorem uniformSidonSubsetSize_zero (N : ℕ) : UniformSidonSubsetSize N 0 := by
@@ -106,23 +135,6 @@ theorem ell_one : ℓ 1 = 1 := by
   intro A hA
   obtain ⟨a, rfl⟩ := Finset.card_eq_one.mp hA
   exact ⟨{a}, Finset.Subset.refl _, by simp [IsSidon], by simp⟩
-
-/-- Let $\ell(N)$ be maximal such that in any finite set $A\subset\mathbb R$ of
-size $N$ there exists a Sidon subset $S$ of size $\ell(N)$ (i.e. the only solutions
-to $a+b=c+d$ in $S$ are the trivial ones). Determine the order of $\ell(N)$.
-
-The lower bound was improved to $N^{1/2}\ll\ell(N)$ by Komlós, Sulyok, and
-Szemerédi [KSS75]. Together with the interval upper bound this gives the order. -/
-@[category research solved, AMS 5 11]
-theorem erdos_530.parts.i :
-    (fun N : ℕ => (ℓ N : ℝ)) =Θ[atTop] (fun N : ℕ => Real.sqrt N) := by
-  sorry
-
-/-- In particular, is it true that $\ell(N)\sim N^{1/2}$? -/
-@[category research open, AMS 5 11]
-theorem erdos_530.parts.ii : answer(sorry) ↔
-    (fun N : ℕ => (ℓ N : ℝ)) ~[atTop] (fun N : ℕ => Real.sqrt N) := by
-  sorry
 
 /-- Bailleul and Riblet [BR26, Theorem 2.1] prove
 $\ell(N)\geq(1/(3\sqrt3)+o(1))\sqrt N$. -/
