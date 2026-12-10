@@ -342,77 +342,77 @@ theorem bb84Family_not_isSICFamily : ¬ IsSICFamily 2 bb84Family := by
 Solved as a special case of `sicPOVMs`, which D. Radchenko and C. Wheeler proved
 in [RW26] and [RW-rec] using [AFK25]. -/
 @[category research solved, question, AMS 15 47 81,
-  formal_proof using lean4 at "https://github.com/Hertaspace/sic-povm-lean/blob/e74571352233162adee70895903d82f8465fd054/SICLean/Solution.lean#L23"]
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1"]
 theorem hasSICPOVM_56 : HasSICPOVM 56 := by sorry
 
 /-- Benchmark subproblem: existence of a SIC-POVM in dimension $58$.
 Solved as a special case of `sicPOVMs`, which D. Radchenko and C. Wheeler proved
 in [RW26] and [RW-rec] using [AFK25]. -/
 @[category research solved, question, AMS 15 47 81,
-  formal_proof using lean4 at "https://github.com/Hertaspace/sic-povm-lean/blob/e74571352233162adee70895903d82f8465fd054/SICLean/Solution.lean#L26"]
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1"]
 theorem hasSICPOVM_58 : HasSICPOVM 58 := by sorry
 
 /-- Benchmark subproblem: existence of a SIC-POVM in dimension $59$.
 Solved as a special case of `sicPOVMs`, which D. Radchenko and C. Wheeler proved
 in [RW26] and [RW-rec] using [AFK25]. -/
 @[category research solved, question, AMS 15 47 81,
-  formal_proof using lean4 at "https://github.com/Hertaspace/sic-povm-lean/blob/e74571352233162adee70895903d82f8465fd054/SICLean/Solution.lean#L29"]
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1"]
 theorem hasSICPOVM_59 : HasSICPOVM 59 := by sorry
 
 /-- Benchmark subproblem: existence of a SIC-POVM in dimension $60$.
 Solved as a special case of `sicPOVMs`, which D. Radchenko and C. Wheeler proved
 in [RW26] and [RW-rec] using [AFK25]. -/
 @[category research solved, question, AMS 15 47 81,
-  formal_proof using lean4 at "https://github.com/Hertaspace/sic-povm-lean/blob/e74571352233162adee70895903d82f8465fd054/SICLean/Solution.lean#L32"]
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1"]
 theorem hasSICPOVM_60 : HasSICPOVM 60 := by sorry
 
 /-- Benchmark subproblem: existence of a SIC-POVM in dimension $64$.
 Solved as a special case of `sicPOVMs`, which D. Radchenko and C. Wheeler proved
 in [RW26] and [RW-rec] using [AFK25]. -/
 @[category research solved, question, AMS 15 47 81,
-  formal_proof using lean4 at "https://github.com/Hertaspace/sic-povm-lean/blob/e74571352233162adee70895903d82f8465fd054/SICLean/Solution.lean#L35"]
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1"]
 theorem hasSICPOVM_64 : HasSICPOVM 64 := by sorry
 
 /-- Benchmark subproblem: existence of a SIC-POVM in dimension $68$.
 Solved as a special case of `sicPOVMs`, which D. Radchenko and C. Wheeler proved
 in [RW26] and [RW-rec] using [AFK25]. -/
 @[category research solved, question, AMS 15 47 81,
-  formal_proof using lean4 at "https://github.com/Hertaspace/sic-povm-lean/blob/e74571352233162adee70895903d82f8465fd054/SICLean/Solution.lean#L38"]
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1"]
 theorem hasSICPOVM_68 : HasSICPOVM 68 := by sorry
 
 /-- Benchmark subproblem: existence of a SIC-POVM in dimension $69$.
 Solved as a special case of `sicPOVMs`, which D. Radchenko and C. Wheeler proved
 in [RW26] and [RW-rec] using [AFK25]. -/
 @[category research solved, question, AMS 15 47 81,
-  formal_proof using lean4 at "https://github.com/Hertaspace/sic-povm-lean/blob/e74571352233162adee70895903d82f8465fd054/SICLean/Solution.lean#L41"]
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1"]
 theorem hasSICPOVM_69 : HasSICPOVM 69 := by sorry
 
 /-- Benchmark subproblem: existence of a SIC-POVM in dimension $70$.
 Solved as a special case of `sicPOVMs`, which D. Radchenko and C. Wheeler proved
 in [RW26] and [RW-rec] using [AFK25]. -/
 @[category research solved, question, AMS 15 47 81,
-  formal_proof using lean4 at "https://github.com/Hertaspace/sic-povm-lean/blob/e74571352233162adee70895903d82f8465fd054/SICLean/Solution.lean#L44"]
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1"]
 theorem hasSICPOVM_70 : HasSICPOVM 70 := by sorry
 
 /-- Benchmark subproblem: existence of a SIC-POVM in dimension $71$.
 Solved as a special case of `sicPOVMs`, which D. Radchenko and C. Wheeler proved
 in [RW26] and [RW-rec] using [AFK25]. -/
 @[category research solved, question, AMS 15 47 81,
-  formal_proof using lean4 at "https://github.com/Hertaspace/sic-povm-lean/blob/e74571352233162adee70895903d82f8465fd054/SICLean/Solution.lean#L47"]
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1"]
 theorem hasSICPOVM_71 : HasSICPOVM 71 := by sorry
 
 /-- Benchmark subproblem: existence of a SIC-POVM in dimension $72$.
 Solved as a special case of `sicPOVMs`, which D. Radchenko and C. Wheeler proved
 in [RW26] and [RW-rec] using [AFK25]. -/
 @[category research solved, question, AMS 15 47 81,
-  formal_proof using lean4 at "https://github.com/Hertaspace/sic-povm-lean/blob/e74571352233162adee70895903d82f8465fd054/SICLean/Solution.lean#L50"]
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1"]
 theorem hasSICPOVM_72 : HasSICPOVM 72 := by sorry
 
 /-- Benchmark subproblem: existence of a SIC-POVM in dimension $75$.
 Solved as a special case of `sicPOVMs`, which D. Radchenko and C. Wheeler proved
 in [RW26] and [RW-rec] using [AFK25]. -/
 @[category research solved, question, AMS 15 47 81,
-  formal_proof using lean4 at "https://github.com/Hertaspace/sic-povm-lean/blob/e74571352233162adee70895903d82f8465fd054/SICLean/Solution.lean#L53"]
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1"]
 theorem hasSICPOVM_75 : HasSICPOVM 75 := by sorry
 
 /- ## Full conjecture -/
@@ -425,7 +425,7 @@ M. Appleby, S. T. Flammia and G. S. Kopp [AFK25]. The formal proof registered as
 [PALOMAR-2026-11-26-000040] proves `sicPOVMs` for these definitions.
 -/
 @[category research solved, question, AMS 15 47 81,
-  formal_proof using lean4 at "https://github.com/Hertaspace/sic-povm-lean/blob/e74571352233162adee70895903d82f8465fd054/SICLean/Solution.lean#L18"]
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000040&version=1"]
 theorem sicPOVMs :
     ∀ d : ℕ, 1 ≤ d → HasSICPOVM d := by
   sorry
