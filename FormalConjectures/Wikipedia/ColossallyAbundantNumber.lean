@@ -185,7 +185,8 @@ theorem alaoglu_erdos_prime_powers_rational_conjecture (p q : ℕ) (x : ℝ)
   sorry
 
 /-- Infinitely many integers satisfy `IsColossallyAbundant` [AE44]. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000056"]
 theorem infinite_colossallyAbundant :
     {n : ℕ | IsColossallyAbundant n}.Infinite := by
   sorry
@@ -197,7 +198,8 @@ yields the same set of integers under `IsAlaogluErdosColossallyAbundant` as unde
 greatest-maximizer convention, so both give the same consecutive pairs; some one-sided strict
 tie-breaker is needed, since a four-way tie $n, np, nq, npq$ with primes $p < q$ under two-sided
 non-strict `IsColossallyAbundant` would include consecutive terms $np, nq$ of ratio $q / p$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000056"]
 theorem alaoglu_erdos_prime_or_semiprime_ratio (m n : ℕ)
     (h : AreConsecutiveAlaogluErdosColossallyAbundant m n) :
     (∃ p : ℕ, p.Prime ∧ n = p * m) ∨
@@ -206,7 +208,8 @@ theorem alaoglu_erdos_prime_or_semiprime_ratio (m n : ℕ)
 
 /-- By the six exponentials theorem [La66, Ra68], for each $\varepsilon > 0$, at most four integers
 $n > 1$ simultaneously maximize $\sigma_1(n) / n^{1+\varepsilon}$ [AE44, EN75]. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000056"]
 theorem encard_colossallyAbundant_maximizers_le_four (ε : ℝ) (hε : 0 < ε) :
     Set.encard {n : ℕ | 1 < n ∧ ∀ k : ℕ, 1 < k →
       (σ 1 k : ℝ) / (k : ℝ) ^ (1 + ε) ≤ (σ 1 n : ℝ) / (n : ℝ) ^ (1 + ε)} ≤ 4 := by
