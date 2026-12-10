@@ -307,9 +307,6 @@ to discuss it.
 
 Files in `FormalConjectures/` may import only standard libraries and the core FC
 libraries (`FormalConjectures`, `FormalConjecturesUtil`, and `FormalConjecturesForMathlib`).
-The import linter discovers the standard libraries from Mathlib's transitive imports
-and stores that allowlist in the environment. It checks direct and transitive imports,
-so a helper module cannot bring in a nonstandard dependency.
 
 ## The `@[question]` attribute
 
