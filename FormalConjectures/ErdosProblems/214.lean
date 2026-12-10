@@ -328,6 +328,7 @@ private theorem not_hasRedCopies_1600 : ¬ HasRedCopies 1600 := by
     set x1 : ℝ := p idx 1 - (2 * (b : ℝ) + 1 / 4)
     have h0 : -1 / 4 < x0 ∧ x0 < 1 / 4 := ⟨by nlinarith only [hpq], by nlinarith only [hpq]⟩
     have h1 : -1 / 4 < x1 ∧ x1 < 1 / 4 := ⟨by nlinarith only [hpq], by nlinarith only [hpq]⟩
+    dsimp only [x0, x1] at h0 h1
     exact ⟨a, b, by linarith, by linarith, by linarith, by linarith⟩
   exact hp idx hmem
 
