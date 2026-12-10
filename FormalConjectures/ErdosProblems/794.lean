@@ -45,6 +45,7 @@ def harrisHypergraph : Finset (Finset (Fin 9)) :=
         (Finset.image (fun v : Fin 9 => (v : ℕ) / 3) e).card = 3)
       (Finset.powersetCard 3 Finset.univ))
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Is it true that every $3$-uniform hypergraph on $3n$ vertices with at least $n^3+1$ edges must
 contain either a subgraph on $4$ vertices with $3$ edges or a subgraph on $5$ vertices with $7$
@@ -54,9 +55,9 @@ Harris has provided the following simple counterexample to the problem as stated
 $3$-uniform graph on $\{1,\ldots,9\}$ with $28$ edges, formed by taking $27$ edges by choosing
 one element each from $\{1,2,3\},\{4,5,6\},\{7,8,9\}$, and then adding the edge $\{1,2,3\}$.
 -/
-@[category research solved, AMS 5, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos794.lean"]
-theorem erdos_794 : answer(False) ↔
-    ∀ n : ℕ, ∀ H : Finset (Finset (Fin (3 * n))), H.IsUniform 3 →
+@[category research solved, question, AMS 5, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos794.lean"]
+theorem erdos_794 :
+    ¬ ∀ n : ℕ, ∀ H : Finset (Finset (Fin (3 * n))), H.IsUniform 3 →
       n ^ 3 + 1 ≤ H.card → H.ContainsSubgraph 4 3 ∨ H.ContainsSubgraph 5 7 := by
   sorry
 
@@ -118,7 +119,9 @@ construction of Frankl and Füredi [FrFu84] showing it must be at least $2/7$, w
 conjectured truth (although Turán conjectured before [Er69] that the edge density was $1/4$, and
 so likely there is simply a typo in this problem's statement).
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000071"]
 theorem erdos_794.variants.frankl_furedi (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ n : ℕ in atTop, ∃ H : Finset (Finset (Fin n)), H.IsUniform 3 ∧
       ¬ H.ContainsSubgraph 4 3 ∧ (2 / 7 - ε) * (n.choose 3 : ℝ) ≤ (H.card : ℝ) := by
