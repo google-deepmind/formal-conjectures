@@ -49,7 +49,6 @@ noncomputable def boxNorm4 {G : Type*} [Fintype G] (g : G × G → ℂ) : ℝ :=
   (1 / (Nat.card G : ℝ)^4) * (∑ x₁ : G, ∑ x₂ : G, ∑ y₁ : G, ∑ y₂ : G,
     g (x₁, y₁) * star (g (x₁, y₂)) * star (g (x₂, y₁)) * g (x₂, y₂)).re
 
-set_option linter.style.formal_proof_palomar false in
 /--
 The diagonal-direction inverse question [Gr24, Problem 55; Au14, §1.3].
 
@@ -64,7 +63,7 @@ $e_p(t) = \exp(2\pi i t/p)$?
 NOTE: here "correlate" means that the inner product is at least $C(\delta) > 0$, see [GTZ12, Conjecture 1.2].
 -/
 @[category research solved, question, AMS 5 11,
-  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/green-55"]
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000065&version=1"]
 theorem green_55 :
     ∀ (p : ℕ) [Fact p.Prime] (hp : p ≠ 2), ∃ C : ℝ → ℝ, (∀ δ > 0, 0 < C δ) ∧
       ∀ (δ : ℝ) (hδ : 0 < δ) (n : ℕ)
