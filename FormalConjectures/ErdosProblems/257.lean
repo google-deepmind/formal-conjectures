@@ -34,8 +34,8 @@ $$
 $$
 irrational?
 -/
-@[category research open, AMS 11]
-theorem erdos_257 : answer(sorry) ↔ ∀ (A : Set ℕ), A.Infinite →
+@[category research open, question, AMS 11]
+theorem erdos_257 : ∀ (A : Set ℕ), A.Infinite →
     Irrational (∑' n : A, (1 : ℝ) / (2 ^ n.1 - 1)) := by
   sorry
 
@@ -86,6 +86,7 @@ theorem erdos_257.variants.tsum_top_eq :
   rw [← (tsum_zero_pnat_eq_tsum_nat hsummL), ← (tsum_zero_pnat_eq_tsum_nat hsummR)]
   simpa using key
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Show that
 $$
@@ -96,11 +97,12 @@ is irrational.
 [Er48] Erdős, P., _On arithmetical properties of Lambert series_. J. Indian Math. Soc. (N.S.) (1948), 63-66.
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/wcook04/plectis-erdos/blob/b9f1eb80aa11bbf66fb1df88804502b8c9c27d8e/research/adapters/FormalConjecturesAdapter.lean#L121-L134"]
+  "https://github.com/wcook04/plectis-erdos-lean/blob/c4eab2571b4692ee9c08d3ec138176f7fbfa09a9/verification/FCMergedIntegerAdapters/research/adapters/FormalConjecturesAdapter.lean#L121-L134"]
 theorem erdos_257.variants.tsum_top :
     Irrational <| ∑' n, n.divisors.card / (2 ^ n : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $A \subseteq \mathbb{N}$ be infinite with $\sum_{a \in A} 1/a < \infty$.
 For every integer base $b \ge 2$, the series
