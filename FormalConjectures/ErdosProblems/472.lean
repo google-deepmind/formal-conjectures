@@ -57,23 +57,20 @@ that the resulting sequence is infinite?
 
 A problem of Ulam [ErGr80, p.94]. The book restricts the partner to $1\leq i<n$.
 -/
-@[category research open, AMS 11]
-theorem erdos_472 : answer(sorry) ↔
-    ∃ m, ∃ q : ℕ → ℕ, InfiniteOrbit false m q := by
+@[category research open, AMS 11, question]
+theorem erdos_472 : ∃ m, ∃ q : ℕ → ℕ, InfiniteOrbit false m q := by
   sorry
 
 /-- Does the process continue forever if the current term is also an allowed partner,
 so that $1\leq i\leq n$? This is an alternative interpretation of the unspecified index
 range on the website. -/
-@[category research open, AMS 11]
-theorem erdos_472.variants.inclusive_history : answer(sorry) ↔
-    ∃ m, ∃ q : ℕ → ℕ, InfiniteOrbit true m q := by
+@[category research open, AMS 11, question]
+theorem erdos_472.variants.inclusive_history : ∃ m, ∃ q : ℕ → ℕ, InfiniteOrbit true m q := by
   sorry
 
 /-- Does the strict-history process starting from $3,5$ continue forever [ErGr80, p.94]? -/
-@[category research open, AMS 11]
-theorem erdos_472.variants.seed_three_five : answer(sorry) ↔
-    ∃ q : ℕ → ℕ, InfiniteOrbit false 2 q ∧ q 0 = 3 ∧ q 1 = 5 := by
+@[category research open, AMS 11, question]
+theorem erdos_472.variants.seed_three_five : ∃ q : ℕ → ℕ, InfiniteOrbit false 2 q ∧ q 0 = 3 ∧ q 1 = 5 := by
   sorry
 
 /-- A singleton seed cannot extend under the strict-history rule. -/
