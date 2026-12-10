@@ -30,6 +30,8 @@ public import FormalConjecturesUtil
 - [Er67] Erdős, P., *Problems and results on the convergence and divergence properties of the
   Lagrange interpolation polynomials and some extremal problems*. Mathematica (Cluj) 10 (1968),
   65-73. [PDF](https://www.renyi.hu/~p_erdos/1967-20.pdf)
+- [Pe26] Pettry, R., *Erdős Problem 1132: nested interpolation nodes*.
+  [plasma-ai/erdos-1132](https://github.com/plasma-ai/erdos-1132) (2026).
 - [Ta26b] Tao, T., *Local Bernstein theory, and lower bounds for Lebesgue constants*.
   [arXiv:2603.21453](https://arxiv.org/abs/2603.21453) (2026).
 - [Va99] Various, *Some of Paul's favorite problems*. Booklet produced for the conference
@@ -83,8 +85,13 @@ This is the first part, asked in [Er67, p. 68] (see also [Va99, 2.43]); [Er61c, 
 problem page, we take the first $n$ terms of one sequence, a special case. The nodes are required
 to be distinct, so that $l_k$ is defined. We let the constant $C$ in $O(1)$ depend on the sequence
 and on $x$, the weakest reading. In [Er61c, (4)] it is an absolute constant.
+
+The answer is yes, even with $C = 0$ [Pe26]: for every such sequence,
+$L_n(x)-\frac{2}{\pi}\log n$ is unbounded above along every tail for all $x$ in a comeager
+subset of $(-1,1)$.
 -/
-@[category research open, question, AMS 41]
+@[category research solved, question, AMS 41, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000010"]
 theorem erdos_1132.parts.i :
     ∀ x : ℕ → ℝ, (∀ k, x k ∈ Set.Icc (-1 : ℝ) 1) → Function.Injective x →
       ∃ t ∈ Set.Ioo (-1 : ℝ) 1, ∃ C : ℝ, ∃ᶠ n : ℕ in atTop,
