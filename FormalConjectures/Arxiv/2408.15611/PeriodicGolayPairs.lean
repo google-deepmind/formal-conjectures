@@ -154,7 +154,6 @@ theorem is_periodic_golay_pair_length_two :
   · exact (hs rfl).elim
   · norm_num [periodicAutocorrelation, lengthTwoA, lengthTwoB, Fin.sum_univ_two, Fin.add_def]
 
-set_option linter.style.formal_proof_palomar false in
 /--
 A periodic Golay pair of length $106$ exists (answering the question from the cited paper, which
 previously identified $106$ as the smallest length for which existence was undecided). At this
@@ -166,7 +165,7 @@ equivalent.
 -/
 @[category research solved, question, AMS 5 11 68 94,
   formal_proof using lean4 at
-    "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/periodic-golay-106"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000003&version=1"]
 theorem exists_periodic_golay_pair_106 :
     ∃ A B : BinarySequence 106, IsPeriodicGolayPair A B := by
   sorry
