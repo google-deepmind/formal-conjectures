@@ -87,7 +87,7 @@ theorem wowii248Cycle_isCycle : wowii248Cycle.IsCycle := by
 /-- The counterexample has girth $6$. -/
 @[category test, AMS 5]
 theorem wowii248Counterexample_girth : wowii248Counterexample.girth = 6 := by
-  have h1 := egirth_le_length wowii248Cycle_isCycle
+  have h1 := le_egirth.mp le_rfl _ _ wowii248Cycle_isCycle
   have h2 : wowii248Counterexample.egirth = 6 :=
     le_antisymm (by simpa [wowii248Cycle] using h1) wowii248Counterexample_egirth_ge
   simp [girth, h2]
