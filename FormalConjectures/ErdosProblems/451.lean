@@ -32,7 +32,6 @@ public import FormalConjecturesUtil
 
 namespace Erdos451
 
-open scoped BigOperators
 
 /-- Exactly the primes in the strict interval `(k, 2*k)`. -/
 def primeWindow (k : ℕ) : Finset ℕ :=
@@ -46,7 +45,7 @@ theorem mem_primeWindow {k p : ℕ} :
 /-- The product $\prod_{1\le i\le k}(n-i)$. -/
 def block (k n : ℕ) : ℕ := ∏ i ∈ Finset.Icc 1 k, (n - i)
 
-/-- The exact condition from the source, expressed by bounded quantification. -/
+/-- $n>2k$, and no prime in $(k,2k)$ divides the product of $n-1,\ldots,n-k$. -/
 def Admissible (k n : ℕ) : Prop :=
   2 * k < n ∧ ∀ p ∈ primeWindow k, ¬ p ∣ block k n
 
@@ -263,15 +262,6 @@ theorem primeProduct_upper_bound_fails_at_two : primeProduct 2 < least 2 := by
   rw [least_two]
   decide
 
-/-- The sequence $n_k$ eventually exceeds every positive real power of $k$. -/
-def SuperpolynomialLower : Prop :=
-  ∀ d : ℝ, 0 < d → ∃ K : ℕ, ∀ k : ℕ, K ≤ k → (k : ℝ) ^ d < (least k : ℝ)
-
-/-- The sequence $n_k$ is eventually below $e^{\epsilon k}$ for every $\epsilon>0$. -/
-def SubexponentialUpper : Prop :=
-  ∀ ε : ℝ, 0 < ε → ∃ K : ℕ, ∀ k : ℕ, K ≤ k →
-    (least k : ℝ) < Real.exp (ε * (k : ℝ))
-
 /-- The eventual quantitative lower bound of van Doorn and Tang [vDTa26]. -/
 def VanDoornTangLower : Prop :=
   ∃ K : ℕ, ∀ k : ℕ, K ≤ k →
@@ -300,7 +290,8 @@ The lower-bound conjecture in [Er79d] asks whether $n_k>k^d$ for every constant 
 for all sufficiently large $k$. Van Doorn and Tang [vDTa26] proved this.
 -/
 @[category research solved, AMS 11]
-theorem erdos_451.lower_bound : SuperpolynomialLower := by
+theorem erdos_451.lower_bound :
+    ∀ d : ℝ, 0 < d → ∃ K : ℕ, ∀ k : ℕ, K ≤ k → (k : ℝ) ^ d < (least k : ℝ) := by
   sorry
 
 /--
@@ -309,7 +300,9 @@ Equivalently, for every $\epsilon>0$, we have $n_k<e^{\epsilon k}$ for all
 sufficiently large $k$.
 -/
 @[category research open, AMS 11]
-theorem erdos_451.upper_bound : SubexponentialUpper := by
+theorem erdos_451.upper_bound :
+    ∀ ε : ℝ, 0 < ε → ∃ K : ℕ, ∀ k : ℕ, K ≤ k →
+    (least k : ℝ) < Real.exp (ε * (k : ℝ)) := by
   sorry
 
 /--
