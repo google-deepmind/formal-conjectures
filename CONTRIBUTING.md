@@ -267,8 +267,9 @@ Use `@[formal_proof using <kind> at "link"]` where `<kind>` is one of:
 For a `research solved` problem with `formal_proof` annotations, at least one link must point
 to a Palomar entry at `https://palomar-registry.org/entry.html?id=...`. The linter checks the
 URL's shape, not whether the entry exists. Violations are errors. This also applies to conditional
-formal proofs. Once a declaration has a Palomar entry link, sibling non-Palomar `formal_proof`
-links on the same declaration are accepted without disabling the linter. Existing proofs without a
+formal proofs, and a conditional Palomar link does not satisfy it for an unconditional
+`formal_proof`. Once a declaration has a matching Palomar entry link, sibling non-Palomar
+`formal_proof` links on the same declaration are accepted without disabling the linter. Existing proofs without a
 Palomar entry can disable this check for one declaration with
 `set_option linter.style.formal_proof_palomar false in` before its docstring. The other formal
 proof checks remain enabled.
