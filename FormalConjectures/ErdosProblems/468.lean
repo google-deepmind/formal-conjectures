@@ -103,29 +103,31 @@ theorem D_twelve : D 12 = {2, 5, 9, 15, 27} := by decide
 @[category test, AMS 11]
 theorem newCount_twelve : newCount 12 = 3 := by decide
 
+def erdos_468.parts.i.answer : ℕ → ℕ := by sorry
+
 /-- For any $n$ let $D_n$ be the set of sums of the shape
 $d_1,d_1+d_2,d_1+d_2+d_3,\ldots$ where $1<d_1<d_2<\cdots$ are the divisors of $n$.
 What is the size of $D_n\backslash \cup_{m<n}D_m$? -/
-@[category research open, AMS 11]
-theorem erdos_468.parts.i : newCount = answer(sorry) := by
+@[category research open, AMS 11, question value]
+theorem erdos_468.parts.i : newCount = erdos_468.parts.i.answer := by
   sorry
 
 /-- If $f(N)$ is the minimal $n$ such that $N\in D_n$ then is it true that $f(N)=o(N)$?
 
 The witness formulation requires eventual representability and avoids assigning a value to
 $f(N)$ when $N$ has no preimage. -/
-@[category research open, AMS 11]
+@[category research open, AMS 11, question]
 theorem erdos_468.parts.ii :
-    answer(sorry) ↔ ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, 2 ≤ N₀ ∧
+    ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, 2 ≤ N₀ ∧
       ∀ N : ℕ, N₀ ≤ N → SmallWitness N ε := by
   sorry
 
 /-- Perhaps just for almost all $N$?
 
 This asks whether $f(N)=o(N)$ outside a single exceptional set of natural density zero. -/
-@[category research open, AMS 11]
+@[category research open, AMS 11, question]
 theorem erdos_468.parts.iii :
-    answer(sorry) ↔ ∃ E : Set ℕ, E.HasDensity 0 ∧
+    ∃ E : Set ℕ, E.HasDensity 0 ∧
       ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, 2 ≤ N₀ ∧
         ∀ N : ℕ, N₀ ≤ N → N ∉ E → SmallWitness N ε := by
   sorry
