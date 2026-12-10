@@ -32,8 +32,8 @@ public import FormalConjecturesUtil
 namespace Erdos475
 
 /--
-A finite set $A\subseteq \mathbb{F}_p$ has a *valid ordering* if the elements of $A$ can be listed
-as $a_1,\ldots,a_t$ so that the partial sums $\sum_{1\leq k\leq m}a_k$ are distinct for all
+The list $l$ is a *valid ordering* of $A\subseteq \mathbb{F}_p$ if it lists each element of $A$
+once, as $a_1,\ldots,a_t$, and the partial sums $\sum_{1\leq k\leq m}a_k$ are distinct for all
 $1\leq m\leq t$.
 
 The empty partial sum is not one of the partial sums compared here. Thus an intermediate or the
@@ -53,9 +53,8 @@ This is a problem of Graham, who proved it when $t=p-1$. Such an ordering is oft
 ordering. It is known for $t\leq 12$ and for $p-3\leq t\leq p-1$, and it is known for all
 sufficiently large primes.
 -/
-@[category research open, AMS 5 11]
-theorem erdos_475 : answer(sorry) ↔
-    ∀ (p : ℕ), p.Prime → ∀ A : Finset (ZMod p), 0 ∉ A →
+@[category research open, AMS 5 11, question]
+theorem erdos_475 : ∀ (p : ℕ), p.Prime → ∀ A : Finset (ZMod p), 0 ∉ A →
       ∃ l : List (ZMod p), IsValidOrdering A l := by
   sorry
 
