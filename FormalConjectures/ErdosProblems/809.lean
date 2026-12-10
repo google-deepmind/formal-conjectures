@@ -57,9 +57,9 @@ $k = 3$.
 The [checked statement bridge](https://github.com/Asad-Shahab/erdos-809-lean/blob/15f8839e2a21f64fc5558714506ebba465926eda/Erdos809/Verification/FormalConjecturesBridge.lean#L37-L40)
 relates the registered result to the formulation below.
 -/
-@[category research solved, AMS 5, formal_proof using lean4 at
+@[category research solved, question, AMS 5, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-09-000006&version=1"]
-theorem erdos_809 : answer(True) ↔ ∀ k, 3 ≤ k →
+theorem erdos_809 : ∀ k, 3 ≤ k →
     (fun n ↦ (strongChromaticNum (cycleGraph (2 * k + 1)) n (n ^ 2 / 4 + 1) : ℝ)) ~[atTop]
       fun n ↦ (n : ℝ) ^ 2 / 8 := by
   sorry
