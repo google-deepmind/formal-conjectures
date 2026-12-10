@@ -60,9 +60,8 @@ vertex they are on a cycle of length $4$?
 
 The cycles are contained in $H_1$, as in [DuEr82] and [DER84].
 -/
-@[category research open, AMS 5]
-theorem erdos_584.parts.i : answer(sorry) ↔
-    ∃ c : ℝ, 0 < c ∧ ∀ δ : ℝ, 0 < δ → ∀ n : ℕ, 0 < n →
+@[category research open, AMS 5, question]
+theorem erdos_584.parts.i : ∃ c : ℝ, 0 < c ∧ ∀ δ : ℝ, 0 < δ → ∀ n : ℕ, 0 < n →
       ∀ G : SimpleGraph (Fin n), (G.edgeFinset.card : ℝ) = δ * (n : ℝ) ^ 2 →
         ∃ H : SimpleGraph (Fin n), H ≤ G ∧
           c * δ ^ 3 * (n : ℝ) ^ 2 ≤ (H.edgeFinset.card : ℝ) ∧
@@ -78,13 +77,12 @@ are contained in a cycle of length at most $8$?
 The cycles are contained in $H_2$. Without a density restriction, the answer is negative:
 graphs of high girth give counterexamples, as noted in [FoSu08b, Section 3].
 -/
-@[category research solved, AMS 5]
-theorem erdos_584.parts.ii : answer(False) ↔
-    ∃ c : ℝ, 0 < c ∧ ∀ δ : ℝ, 0 < δ → ∀ n : ℕ, 0 < n →
+@[category research solved, AMS 5, question]
+theorem erdos_584.parts.ii : ¬ (∃ c : ℝ, 0 < c ∧ ∀ δ : ℝ, 0 < δ → ∀ n : ℕ, 0 < n →
       ∀ G : SimpleGraph (Fin n), (G.edgeFinset.card : ℝ) = δ * (n : ℝ) ^ 2 →
         ∃ H : SimpleGraph (Fin n), H ≤ G ∧
           c * δ ^ 2 * (n : ℝ) ^ 2 ≤ (H.edgeFinset.card : ℝ) ∧
-          IsEightCycleConnected H := by
+          IsEightCycleConnected H) := by
   sorry
 
 open scoped Classical in
