@@ -71,26 +71,22 @@ as $n\to \infty$?
 The finite scan records the positive selected values below $n$. The prescribed
 $a_1=1$ is inserted unconditionally; subsequent candidates must pass the gcd tests.
 -/
-@[category research open, AMS 11]
-theorem erdos_460.parts.i : answer(sorry) ↔
-    Filter.Tendsto (totalSum true) Filter.atTop Filter.atTop := by sorry
+@[category research open, AMS 11, question]
+theorem erdos_460.parts.i : Filter.Tendsto (totalSum true) Filter.atTop Filter.atTop := by sorry
 
 /-- Does the sum restricted to those $a_i$ for which $n-a_i$ is divisible by some
 prime $\leq a_i$ tend to infinity as $n\to\infty$? -/
-@[category research open, AMS 11]
-theorem erdos_460.parts.ii : answer(sorry) ↔
-    Filter.Tendsto (properSum true) Filter.atTop Filter.atTop := by sorry
+@[category research open, AMS 11, question]
+theorem erdos_460.parts.ii : Filter.Tendsto (properSum true) Filter.atTop Filter.atTop := by sorry
 
 /-- Does the complementary reciprocal subsum tend to infinity as $n\to\infty$? -/
-@[category research open, AMS 11]
-theorem erdos_460.parts.iii : answer(sorry) ↔
-    Filter.Tendsto (roughSum true) Filter.atTop Filter.atTop := by sorry
+@[category research open, AMS 11, question]
+theorem erdos_460.parts.iii : Filter.Tendsto (roughSum true) Filter.atTop Filter.atTop := by sorry
 
 /-- The formulation in [ErGr80] omits the gcd test against $a_0$. Does its truncated
 reciprocal sum tend to infinity as $n\to\infty$? -/
-@[category research open, AMS 11]
-theorem erdos_460.variants.erdos_graham : answer(sorry) ↔
-    Filter.Tendsto (totalSum false) Filter.atTop Filter.atTop := by sorry
+@[category research open, AMS 11, question]
+theorem erdos_460.variants.erdos_graham : Filter.Tendsto (totalSum false) Filter.atTop Filter.atTop := by sorry
 
 /-- At $n=6$, testing against zero selects only $1$ and $5$. -/
 @[category test, AMS 11]
