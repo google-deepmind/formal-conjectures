@@ -152,7 +152,9 @@ theorem microscopic_weighting_iff_finite_concentration :
 One direction is known: a microscopic weighting implies finite concentration (Theorem 3.1(3)).
 Together with the conjecture above this leaves the converse, that finite concentration is enough.
 -/
-@[category research solved, AMS 15 51]
+@[category research solved, AMS 15 51,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000085"]
 theorem hasFiniteConcentration_of_hasMicroscopicWeighting
     (h : HasMicroscopicWeighting X) : HasFiniteConcentration (distanceMatrix X) := by
   sorry
@@ -161,7 +163,9 @@ theorem hasFiniteConcentration_of_hasMicroscopicWeighting
 Theorem 3.8: the conjecture is known when the distance matrix is invertible, and the microscopic
 weighting is then the unique gauging.
 -/
-@[category research solved, AMS 15 51]
+@[category research solved, AMS 15 51,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000085"]
 theorem hasMicroscopicWeighting_iff_of_isUnit (h : IsUnit (distanceMatrix X).det) :
     HasMicroscopicWeighting X ↔ HasFiniteConcentration (distanceMatrix X) := by
   sorry
