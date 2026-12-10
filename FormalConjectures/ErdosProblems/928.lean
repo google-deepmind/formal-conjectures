@@ -31,6 +31,9 @@ public import FormalConjecturesUtil
   271-282.
 - [ErPo78] Erdős, Paul and Pomerance, Carl, *On the largest prime factors of $n$ and $n+1$*.
   Aequationes Math. (1978), 311-321.
+- [OAI26] OpenAI, *The joint Dickman law for consecutive integers*, Theorem 1.1
+  (24 September 2026).
+  [Preprint](https://github.com/openai/math/blob/fd4aeeb/preprints/The-joint-Dickman-law-for-consecutive-integers-September-24-2026/paper.pdf)
 - [Te18] Teräväinen, Joni, *On binary correlations of multiplicative functions*. Forum Math. Sigma
   (2018), Paper No. e10, 41.
 - [Wa21] Wang, Zhiwei, *Three conjectures on $P^+(n)$ and $P^+(n+1)$ hold under the
@@ -51,10 +54,12 @@ def S (α β : ℝ) : Set ℕ :=
 Let $\alpha,\beta\in (0,1)$ and let $P(n)$ denote the largest prime divisor of $n$. Does the
 density of integers $n$ such that $P(n)<n^{\alpha}$ and $P(n+1)<(n+1)^\beta$ exist?
 
-Teräväinen [Te18] proved that the logarithmic density exists and equals
-$\rho(1/\alpha)\rho(1/\beta)$, where $\rho$ is the Dickman function.
+The joint Dickman law [OAI26, Theorem 1.1] gives natural density
+$\rho(1/\alpha)\rho(1/\beta)$, where $\rho$ is the Dickman function. The continuous
+limiting distribution allows strict cutoffs and replacing $n^\beta$ by $(n+1)^\beta$.
+Teräväinen [Te18] previously obtained this value for logarithmic density.
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11]
 theorem erdos_928 :
     ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ β ∈ Set.Ioo (0 : ℝ) 1, ∃ d : ℝ, (S α β).HasDensity d := by
   sorry
