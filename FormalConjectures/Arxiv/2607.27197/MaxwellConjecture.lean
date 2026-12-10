@@ -211,7 +211,9 @@ distinct locations has at most $(2-1)^2 = 1$ critical point.
 
 *Reference:* [arXiv:2607.27197](https://arxiv.org/abs/2607.27197)
 -/
-@[category textbook, AMS 31 78]
+@[category textbook, AMS 31 78,
+  formal_proof using lean4 at
+    "https://github.com/l4rp7/formal-conjectures-proofs/blob/7ce23bfe969184cdfa58c0f9e5a9d5b761263d98/proofs/arxiv/2607.27197_MaxwellConjecture.lean#L325"]
 theorem maxwell_conjecture.variants.two_charges (q : Fin 2 → ℝ)
     (a : Fin 2 → EuclideanSpace ℝ (Fin 3)) (ha : Function.Injective a) (hq : ∀ j, q j ≠ 0) :
     (equilibria q a).encard ≤ 1 := by
