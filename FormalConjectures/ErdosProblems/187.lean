@@ -44,12 +44,14 @@ def IsAdmissible (f : ℕ → ℕ) : Prop :=
   ∀ C : ℤ → Bool, ∃ b : Bool,
     ∃ᶠ d in atTop, 0 < d ∧ HasMonochromaticAP C b d (f d)
 
+def erdos_187.answer : Set (ℕ → ℕ) := by sorry
+
 /-- Find the best function $f(d)$ such that, in any 2-colouring of the integers, at least
 one colour class contains an arithmetic progression with common difference $d$ of length
 $f(d)$ for infinitely many $d$. -/
-@[category research open, AMS 5 11]
+@[category research open, AMS 5 11, question value]
 theorem erdos_187 :
-    (answer(sorry) : Set (ℕ → ℕ)) = {f | IsAdmissible f} := by
+    (erdos_187.answer : Set (ℕ → ℕ)) = {f | IsAdmissible f} := by
   sorry
 
 /-- Infinitely many natural-number differences means an infinite set of differences. -/
