@@ -37,6 +37,7 @@ open scoped ArithmeticFunction.sigma Nat
 
 namespace Erdos823
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $\alpha\geq 1$. Is there a sequence of integers $n_k,m_k$ such that $n_k/m_k\to \alpha$ and
 $\sigma(n_k)=\sigma(m_k)$ for all $k\geq 1$, where $\sigma$ is the sum of divisors function?
@@ -57,7 +58,9 @@ For every $\alpha\geq 1$ there are sequences of integers $n_k,m_k$ such that $n_
 and $\phi(n_k)=\phi(m_k)$ for all $k\geq 1$. Erdős [Er74b] writes it is 'easy to prove the
 analogous result for $\phi(n)$'.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000050"]
 theorem erdos_823.variants.totient : ∀ α : ℝ, 1 ≤ α →
     ∃ n m : ℕ → ℕ, (∀ k, 0 < n k) ∧ (∀ k, 0 < m k) ∧ (∀ k, φ (n k) = φ (m k)) ∧
       Tendsto (fun k ↦ (n k : ℝ) / m k) atTop (𝓝 α) := by

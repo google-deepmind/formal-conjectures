@@ -126,6 +126,7 @@ least two points can be partitioned into $n + 1$ sets of strictly smaller diamet
 def BorsukConjecture (n : ℕ) : Prop :=
   ∀ s : Set (ℝ^n), IsBounded s → s.Nontrivial → HasBorsukCover (n + 1) s
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Borsuk's conjecture** fails in the formerly open range $4 \leq n \leq 62$: it is not the case
 that every bounded subset of $\mathbb{R}^n$ with at least two points can be partitioned into
@@ -150,7 +151,8 @@ theorem borsuk_conjecture.four : BorsukConjecture 4 := by
 points can be partitioned into $9$ sets of strictly smaller diameter. Proved by Lassak [La82],
 who showed more generally that $2^{n-1} + 1$ parts suffice in $\mathbb{R}^n$.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000057"]
 theorem borsuk_conjecture.four.nine_parts (s : Set (ℝ^4)) (hs : IsBounded s)
     (hs' : s.Nontrivial) : HasBorsukCover 9 s := by
   sorry
@@ -167,11 +169,9 @@ theorem borsuk_conjecture.four.eight_parts (s : Set (ℝ^4)) (hs : IsBounded s)
   sorry
 
 /-- **Borsuk's conjecture** holds vacuously in dimension $0$: the space is a single point. -/
-@[category test, AMS 52,
-  formal_proof using formal_conjectures at
-    "https://github.com/mo271/formal-conjectures/blob/07a6d25f07ba0e16a916be14e9830c36cfcb9777/FormalConjectures/Wikipedia/BorsukConjecture.lean#L118"]
-theorem borsuk_conjecture.zero : BorsukConjecture 0 := by
-  sorry
+@[category test, AMS 52]
+theorem borsuk_conjecture.zero : BorsukConjecture 0 := fun _ _ hs =>
+  (hs.not_subsingleton Set.subsingleton_of_subsingleton).elim
 
 /--
 **Borsuk's conjecture** in dimension $1$: a bounded set of reals with at least two points
@@ -183,6 +183,7 @@ splits at the midpoint of its smallest enclosing interval into two parts of smal
 theorem borsuk_conjecture.one : BorsukConjecture 1 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- **Borsuk's conjecture** in the plane, proved by Borsuk [Bo33]. -/
 @[category research solved, AMS 52,
   formal_proof using formal_conjectures at
@@ -190,6 +191,7 @@ theorem borsuk_conjecture.one : BorsukConjecture 1 := by
 theorem borsuk_conjecture.two : BorsukConjecture 2 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- **Borsuk's conjecture** in dimension $3$, proved by Perkal [Pe47] and Eggleston [Eg55]. -/
 @[category research solved, AMS 52,
   formal_proof using formal_conjectures at
@@ -197,6 +199,7 @@ theorem borsuk_conjecture.two : BorsukConjecture 2 := by
 theorem borsuk_conjecture.three : BorsukConjecture 3 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Borsuk's conjecture** is false in general: Kahn and Kalai [KK93] gave counterexamples in
 dimension $1325$ and in every dimension $n > 2014$.
@@ -207,6 +210,7 @@ dimension $1325$ and in every dimension $n > 2014$.
 theorem borsuk_conjecture.not_forall : ¬ ∀ n, BorsukConjecture n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- **Borsuk's conjecture** fails in dimension $65$, by Bondarenko [Bo14]. -/
 @[category research solved, AMS 52,
   formal_proof using formal_conjectures at
@@ -214,6 +218,7 @@ theorem borsuk_conjecture.not_forall : ¬ ∀ n, BorsukConjecture n := by
 theorem borsuk_conjecture.not_sixty_five : ¬ BorsukConjecture 65 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Borsuk's conjecture** fails in dimension $64$, by Jenrich and Brouwer [JB14]. This is the
 smallest dimension with a refereed counterexample.
@@ -224,6 +229,7 @@ smallest dimension with a refereed counterexample.
 theorem borsuk_conjecture.not_sixty_four : ¬ BorsukConjecture 64 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Borsuk's conjecture** fails in dimension $63$, by a 321-point configuration found in 2026
 by Grinsztajn [Gr26] and independently by Konz and Ji [Ji26]. This was the smallest dimension
@@ -235,6 +241,7 @@ with a known counterexample before [OAI26].
 theorem borsuk_conjecture.not_sixty_three : ¬ BorsukConjecture 63 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Borsuk's conjecture** fails in dimension $9$: the set of rank-one orthogonal projectors on
 $\mathbb{R}^4$, a compact subset of the nine-dimensional Euclidean space of trace-one symmetric

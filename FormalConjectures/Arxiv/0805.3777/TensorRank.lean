@@ -222,7 +222,8 @@ theorem isGenericRank_four {m : ℕ} (hm : 3 ≤ m) :
 
 /-- For $n \neq 3$ the generic rank of an $n \times n \times n$ tensor is
 $\lceil n^3 / (3n - 2) \rceil$ [Fri12, (5.8)]. -/
-@[category research solved, AMS 14 15]
+@[category research solved, AMS 14 15, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000095"]
 theorem isGenericRank_cube {n : ℕ} (hn : 1 ≤ n) (hn3 : n ≠ 3) :
     IsGenericRank [n, n, n] (n ^ 3 ⌈/⌉ (3 * n - 2)) := by
   sorry
@@ -314,6 +315,7 @@ theorem isMaxRank_three_three_five_bounds {R : ℕ} (hR : IsMaxRank [3, 3, 5] R)
 
 def isMaxRank_three_three_five.answer : ℕ := 6
 
+set_option linter.style.formal_proof_palomar false in
 /-- Determine the maximal rank of a $3 \times 3 \times 5$ tensor. It was the one
 undetermined entry of the table of $\operatorname{mrank}(3, 3, p)$ for $p \leq 9$
 [BFZ24, (4.20)]. The answer is `6`. A Lean proof is given in [Ki26]. -/
@@ -324,7 +326,9 @@ theorem isMaxRank_three_three_five : IsMaxRank [3, 3, 5] isMaxRank_three_three_f
   sorry
 
 /-- The maximal rank is at most twice the generic rank [BT15, Theorem 1]. -/
-@[category research solved, AMS 14 15]
+@[category research solved, AMS 14 15,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000053"]
 theorem isMaxRank_le_two_mul_isGenericRank {ds : List ℕ} {r R : ℕ} (hr : IsGenericRank ds r)
     (hR : IsMaxRank ds R) : R ≤ 2 * r := by
   sorry
