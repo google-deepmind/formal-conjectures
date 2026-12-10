@@ -90,7 +90,7 @@ $h(n) = O(n^{4/3})$ and posed this superlinear lower-bound question. The answer 
 [Va05] announced the matching growth exponent $h(n) = \Theta(n^{4/3})$, and Chojecki [Ch26] gave
 an explicit Euclidean parabolic-cap construction.
 -/
-@[category research solved, question, AMS 5 52, formal_proof using lean4 at "https://github.com/linrock/math-proofs/blob/2afe25fe500b036dfabef8e00c369a434bfff763/erdos-956/Solution.lean#L61"]
+@[category research solved, question, AMS 5 52, formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-04-000008&version=1"]
 theorem erdos_956 :
     ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, (n : ℝ) ^ (1 + c) < (h n : ℝ) := by
   sorry
@@ -100,7 +100,7 @@ Explicit $\Omega(n^{4/3})$ lower bound: for all $n \ge 80$, $\frac{1}{26} n^{4/3
 Constructed via a centrally symmetric signed parabolic cap and a
 four-layer rectangular grid of disjoint translates.
 -/
-@[category research solved, AMS 5 52, formal_proof using lean4 at "https://github.com/linrock/math-proofs/blob/2afe25fe500b036dfabef8e00c369a434bfff763/erdos-956/Solution.lean#L67"]
+@[category research solved, AMS 5 52, formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-04-000008&version=1"]
 theorem erdos_956.variants.omega_four_thirds :
     ∀ n : ℕ, 80 ≤ n → (1 / 26 : ℝ) * (n : ℝ) ^ ((4 : ℝ) / 3) < (h n : ℝ) := by
   sorry
@@ -111,7 +111,7 @@ $n \ge 204{,}525{,}328$), $\frac{2}{5} n^{4/3} < h(n)$, obtained from
 the four-layer signed parabolic grid bound
 $h(48q^3 + 16q^2 + 12q + 4) \ge 72q^4 + 32q^3 + 24q^2 + 13q + 3$.
 -/
-@[category research solved, AMS 5 52, formal_proof using lean4 at "https://github.com/linrock/math-proofs/blob/2afe25fe500b036dfabef8e00c369a434bfff763/erdos-956/Solution.lean#L91"]
+@[category research solved, AMS 5 52, formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-04-000008&version=1"]
 theorem erdos_956.variants.eventual_two_fifths :
     ∀ᶠ n : ℕ in atTop, (2 / 5 : ℝ) * (n : ℝ) ^ ((4 : ℝ) / 3) < (h n : ℝ) := by
   sorry
