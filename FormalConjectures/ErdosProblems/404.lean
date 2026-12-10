@@ -63,25 +63,29 @@ theorem f_le_iff (a p K : ℕ) : f a p ≤ (K : ℕ∞) ↔ ∀ k, Achievable a 
     rintro v ⟨k, hk, rfl⟩
     exact ENat.natCast_le_natCast.mpr (h k hk)
 
+def erdos_404.parts.i.answer : Set (ℕ × ℕ) := by sorry
+
 /--
 For which integers $a\geq 1$ and primes $p$ is there a finite upper bound on those $k$
 such that there are $a=a_1<\cdots<a_n$ with
 $$p^k \mid (a_1!+\cdots+a_n!)?$$
 -/
-@[category research open, AMS 11]
+@[category research open, AMS 11, question value]
 theorem erdos_404.parts.i :
     {(a, p) : ℕ × ℕ | 1 ≤ a ∧ p.Prime ∧
-      ∃ K : ℕ, ∀ k : ℕ, Achievable a p k → k ≤ K} = answer(sorry) := by
+      ∃ K : ℕ, ∀ k : ℕ, Achievable a p k → k ≤ K} = erdos_404.parts.i.answer := by
   sorry
+
+def erdos_404.parts.ii.answer : ℕ+ → Nat.Primes → ℕ∞ := by sorry
 
 /--
 If $f(a,p)$ is the greatest such $k$, how does this function behave?
 
 The function takes values in $\mathbb{N}\cup\{\infty\}$, allowing unbounded exponents.
 -/
-@[category research open, AMS 11]
+@[category research open, AMS 11, question value]
 theorem erdos_404.parts.ii :
-    (fun (a : ℕ+) (p : Nat.Primes) => f a p) = answer(sorry) := by
+    (fun (a : ℕ+) (p : Nat.Primes) => f a p) = erdos_404.parts.ii.answer := by
   sorry
 
 /-- The sum of the first $n+1$ factorials in a sequence. -/
@@ -100,9 +104,8 @@ is the highest power of $p$ dividing $\sum_{i\leq k}a_i!$ then $m_k\to \infty$?
 
 The sequence consists of positive integers, indexed from $0$ in Lean.
 -/
-@[category research open, AMS 11]
-theorem erdos_404.parts.iii : answer(sorry) ↔
-    ∃ p : ℕ, p.Prime ∧ ∃ u : ℕ → ℕ,
+@[category research open, AMS 11, question]
+theorem erdos_404.parts.iii : ∃ p : ℕ, p.Prime ∧ ∃ u : ℕ → ℕ,
       StrictMono u ∧ 1 ≤ u 0 ∧
         Tendsto (fun n => padicValNat p (partialSum u n)) atTop atTop := by
   sorry
