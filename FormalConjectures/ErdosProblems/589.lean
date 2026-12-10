@@ -51,6 +51,8 @@ lemma g_le (n : ℕ) : g n ≤ n := by
 lemma g_zero : g 0 = 0 :=
   Nat.eq_zero_of_le_zero (g_le 0)
 
+def erdos_589.lower_bound.answer : ℕ → ℝ := by sorry
+
 /--
 Let $g(n)$ be maximal such that in any set of $n$ points in $\mathbb{R}^2$ with no four
 points on a line there exists a subset on $g(n)$ points with no three points on a line.
@@ -58,15 +60,17 @@ Estimate $g(n)$.
 
 This asks for an asymptotic lower bound.
 -/
-@[category research open, AMS 5 52]
+@[category research open, AMS 5 52, question value]
 theorem erdos_589.lower_bound :
-    (answer(sorry) : ℕ → ℝ) =O[atTop] (fun n => (g n : ℝ)) := by
+    (erdos_589.lower_bound.answer : ℕ → ℝ) =O[atTop] (fun n => (g n : ℝ)) := by
   sorry
 
+def erdos_589.upper_bound.answer : ℕ → ℝ := by sorry
+
 /-- Estimate $g(n)$: this asks for an asymptotic upper bound. -/
-@[category research open, AMS 5 52]
+@[category research open, AMS 5 52, question value]
 theorem erdos_589.upper_bound :
-    (fun n => (g n : ℝ)) =O[atTop] (answer(sorry) : ℕ → ℝ) := by
+    (fun n => (g n : ℝ)) =O[atTop] (erdos_589.upper_bound.answer : ℕ → ℝ) := by
   sorry
 
 /-- Füredi [Fu91b] proved $\sqrt{n\log n}\ll g(n)$. -/
