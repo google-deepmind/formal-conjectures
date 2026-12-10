@@ -13,11 +13,13 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import Mathlib
-import FormalConjectures.Util.Attributes
+public import Mathlib
 
 open scoped InnerProductSpace
+
+@[expose] public section
 
 /-!
 # Parseval frames in Hilbert spaces
@@ -38,11 +40,8 @@ def IsParsevalFrame {𝕜 H ι : Type*} [RCLike 𝕜] [SeminormedAddCommGroup H]
     [InnerProductSpace 𝕜 H] (g : ι → H) : Prop :=
   ∀ f : H, ∑' i, ‖⟪f, g i⟫_𝕜‖ ^ 2 = ‖f‖ ^ 2
 
-section Sanity
-
 /-- Every finite orthonormal basis of a Hilbert space is a Parseval frame.
 Follows directly from `OrthonormalBasis.sum_sq_norm_inner_left`. -/
-@[category test, AMS 46]
 theorem isParsevalFrame_of_fintype_orthonormalBasis {𝕜 H ι : Type*} [RCLike 𝕜]
     [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H] [Fintype ι]
     (b : OrthonormalBasis ι 𝕜 H) : IsParsevalFrame (𝕜 := 𝕜) b := by
@@ -50,5 +49,3 @@ theorem isParsevalFrame_of_fintype_orthonormalBasis {𝕜 H ι : Type*} [RCLike 
   intro f
   rw [tsum_fintype]
   exact b.sum_sq_norm_inner_left f
-
-end Sanity
