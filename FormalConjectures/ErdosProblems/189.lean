@@ -13,14 +13,17 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 189
 
 *Reference:* [erdosproblems.com/189](https://www.erdosproblems.com/189)
 -/
+
+@[expose] public section
 
 open Affine EuclideanGeometry
 
@@ -34,6 +37,7 @@ def Erdos189For (P : ℝ² → ℝ² → ℝ² → ℝ² → Prop) (A : ℝ² �
       A a b c d = area ∧
       P a b c d
 
+set_option linter.style.formal_proof_palomar false in
 /--
 If $\mathbb{R}^2$ is finitely coloured then must there exist some colour class which contains the
 vertices of a rectangle of every area?
@@ -49,9 +53,9 @@ monochromatic region is Lebesgue measurable and has measure zero).
 
 This was formalized in Lean by Alexeev and Kovac using Aristotle.
 -/
-@[category research solved, AMS 5 51, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/main/src/v4.24.0/ErdosProblems/Erdos189.lean"]
+@[category research solved, question, AMS 5 51, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/main/src/v4.24.0/ErdosProblems/Erdos189.lean"]
 theorem erdos_189 :
-    answer(False) ↔ Erdos189For
+    ¬ Erdos189For
       (fun a b c d ↦
         line[ℝ, a, b].direction ⟂ line[ℝ, b, c].direction ∧
         line[ℝ, b, c].direction ⟂ line[ℝ, c, d].direction ∧
@@ -60,7 +64,9 @@ theorem erdos_189 :
   sorry
 
 /-- Graham claims this is "easy to see". -/
-@[category research solved, AMS 5 51]
+@[category research solved, AMS 5 51,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000088"]
 theorem erdos_189.variants.square :
     ¬ Erdos189For
       (fun a b c d ↦
@@ -72,11 +78,16 @@ theorem erdos_189.variants.square :
   sorry
 
 /--
-Seems to be open, as of January 2025.
+For parallelograms the answer is yes: in every finite colouring of $\mathbb{R}^2$, some colour
+class contains the vertices of a parallelogram of every area. Kovač lists this question, due to
+Erdős and Graham, as open (Problem 6 of [arXiv:2309.09973](https://arxiv.org/abs/2309.09973)).
+It was proved in Lean by avivorly
+([avivorly/erdos-189-parallelogram](https://github.com/avivorly/erdos-189-parallelogram)).
 -/
-@[category research open, AMS 5 51]
+@[category research solved, AMS 5 51, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000140"]
 theorem erdos_189.variants.parallelogram :
-    ¬ Erdos189For
+    Erdos189For
       (fun a b c d ↦
         line[ℝ, a, b] ∥ line[ℝ, c, d] ∧
         line[ℝ, a, d] ∥ line[ℝ, b, c])
