@@ -48,6 +48,8 @@ theorem sumsetCounting_empty_left (B : Set ℕ) (n : ℕ) :
     sumsetCounting ∅ B n = 0 := by
   simp [sumsetCounting]
 
+def erdos_432.answer : Set (ℕ → ℝ) := by sorry
+
 /--
 Let $A,B\subseteq \mathbb{N}$ be two infinite sets. How dense can $A+B$ be if all elements
 of $A+B$ are pairwise relatively prime?
@@ -58,9 +60,9 @@ Here density is measured by the counting function $|(A+B)\cap\{1,\ldots,n\}|$.
 The answer specifies the attainable asymptotic orders, up to positive constant factors,
 represented by eventually nonnegative functions $f\colon\mathbb{N}\to\mathbb{R}$.
 -/
-@[category research open, AMS 11]
+@[category research open, AMS 11, question value]
 theorem erdos_432 :
-    (answer(sorry) : Set (ℕ → ℝ)) =
+    (erdos_432.answer : Set (ℕ → ℝ)) =
       {f | (∀ᶠ n in atTop, 0 ≤ f n) ∧
         ∃ A B : Set ℕ, A.Infinite ∧ B.Infinite ∧ (A + B).Pairwise Nat.Coprime ∧
           (fun n ↦ (sumsetCounting A B n : ℝ)) =Θ[atTop] f} := by
