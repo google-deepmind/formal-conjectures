@@ -134,8 +134,7 @@ and $n = 2^r - 3$ with $r \ge 4$.
 -/
 @[category research open, question value, AMS 11 12]
 theorem u_invariant_values :
-    let S : Set ℕ := u_invariant_values.answer
-    ∀ n, n ∈ S ↔ IsUInvariant n := by
+    ∀ n, n ∈ u_invariant_values.answer ↔ IsUInvariant n := by
   sorry
 
 /--
@@ -164,6 +163,7 @@ theorem u_invariant_values.variants.not_five : ¬ IsUInvariant 5 := by
 theorem u_invariant_values.variants.not_seven : ¬ IsUInvariant 7 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Every power of $2$ is a $u$-invariant [Kaplansky1953, p. 202]: Theorem 3 of [Kaplansky1953]
 gives $u(F((t))) = 2u(F)$, so $u(\mathbb{C}((t_1)) \cdots ((t_k))) = 2^k$; see also

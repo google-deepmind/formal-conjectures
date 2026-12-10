@@ -59,12 +59,12 @@ application, so the coercion lands on `n` and the `lcm` is taken in `ℝ`, where
 non-zero elements is `1` and the whole comparator collapses to `k`. -/
 @[category research open, question value, AMS 11]
 theorem erdos_1063.better_upper :
-    let upper_bound : ℕ → ℝ := erdos_1063.better_upper.answer
-    (fun k => (n k : ℝ)) =O[atTop] upper_bound ∧
-    upper_bound =o[atTop] fun k =>
+    (fun k => (n k : ℝ)) =O[atTop] erdos_1063.better_upper.answer ∧
+    erdos_1063.better_upper.answer =o[atTop] fun k =>
       (k : ℝ) * (((Finset.Icc 1 (k - 1)).lcm id : ℕ) : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 An improved upper bound
 $n_k \ll \exp\left(\frac{k}{\log k}(\log \log k + \log \log \log k + \log 2)\right)$,
@@ -84,6 +84,7 @@ theorem erdos_1063.variants.subexponential_upper_bound :
       (k : ℝ) * (((Finset.Icc 1 (k - 1)).lcm id : ℕ) : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős and Selfridge noted that, for $n \ge 2k$ with $k \ge 2$, at least one of the numbers
 $n - i$ for $0 \le i < k$ fails to divide $\binom{n}{k}$ ([ErSe83]).
@@ -134,6 +135,7 @@ theorem erdos_1063.variants.small_values :
       · exact absurd hb (by decide)
       · exact absurd hb (by decide)
 
+set_option linter.style.formal_proof_palomar false in
 /-- Monier observed that $n_k \le k!$ for $k \ge 3$ ([Mo85]), since $\binom{k!}{k}$ is divisible
 by $k! - i$ for $1 \le i < k$.
 
@@ -145,6 +147,7 @@ theorem erdos_1063.variants.monier_upper_bound {k : ℕ} (hk : 3 ≤ k) :
     n k ≤ k ! := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- [Cambie observed](https://www.erdosproblems.com/1063) the improved bound
 $n_k \le k \cdot \operatorname{lcm}(1, \dotsc, k - 1)$.
 
@@ -160,6 +163,7 @@ theorem erdos_1063.variants.cambie_upper_bound {k : ℕ} (hk : 3 ≤ k) :
     n k ≤ k * (Finset.Icc 1 (k - 1)).lcm id := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- The least common multiple bound implies $n_k \le \exp((1 + o(1))k)$. -/
 @[category research solved, AMS 11,
   formal_proof using formal_conjectures at

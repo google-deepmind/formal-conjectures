@@ -37,7 +37,7 @@ This project follows
    and comment on the issue (e.g., "I plan to work on this") to have it
    assigned to you.
 
-   More generally, we encourage adding formalisations of open conjectures from
+   More generally, we encourage adding formalisations of *open* conjectures from
    all sorts of sources, including:
 
    - **Literature:** textbooks, problem books and research papers (including
@@ -55,32 +55,39 @@ This project follows
      [The Scottish Book](https://en.wikipedia.org/wiki/Scottish_Book).
 
    We are also interested in the formalised statements of solved variants of
-   open conjectures and solved statements from dedicated problem lists. While
-   the main goal is to collect conjecture statements, we appreciate the
-   inclusion of very short proofs for solved items or counterexamples,
+   open conjectures and solved statements from dedicated problem lists.
+   **Apart from that, new additions of solved problems are out of scope, even if
+   they were settled recently. In particular, do not add solved problems from
+   arXiv (`FormalConjectures/Arxiv`), the OEIS (`FormalConjectures/OEIS`), or
+   MathOverflow (`FormalConjectures/Mathoverflow`); add only open problems from
+   those sources.**
+   While the main goal is to collect conjecture statements, we appreciate
+   the inclusion of very short proofs for solved items or counterexamples,
    especially if they are illuminating and testing the definitions.
    **Longer proofs (i.e. more than 25-50 lines) are not to be included in this
    repository.** Instead, we welcome you to host your proof in your own
    repository and link to it using the `formal_proof` mechanism described
-   below. This does not apply to `FormalConjecturesForMathlib`, where we want
+   below. For formal proofs of research problems, the `formal_proof` mechanism should always link to
+   a [Palomar](https://palomar-registry.org/) entry.
+   This does not apply to `FormalConjecturesForMathlib`, where we want
    all statements to have proofs.
 
-2. **Open issues** describing problems you'd like to see formalised. Such an
+3. **Open issues** describing problems you'd like to see formalised. Such an
    issue should contain links to suitable references, and ideally a precise
    informal statement of the conjecture.
 
-3. **Improve referencing and tagging** of existing problems — for example,
+4. **Improve referencing and tagging** of existing problems — for example,
    adding pointers to references in already existing files, or adding
    additional relevant `AMS` subject attributes to statements.
 
-4. **Mark a problem as solved.** If you become aware that a problem currently
+5. **Mark a problem as solved.** If you become aware that a problem currently
    tagged `@[category research open]` has been solved, update its tag to
    `@[category research solved]` and add a `@[formal_proof using <kind> at
    "<url>"]` attribute pointing to the proof (formal or informal). See
    [The `@[formal_proof]` attribute](#the-formal_proof-attribute) for the
    accepted `<kind>` values.
 
-5. **Fix misformalisations.** PRs fixing incorrect formal statements and issues
+6. **Fix misformalisations.** PRs fixing incorrect formal statements and issues
    flagging problems are especially appreciated.
 
 ## Contribution process
@@ -127,16 +134,16 @@ Each top-level directory under `FormalConjectures/` corresponds to where the
 conjecture was sourced from. Place your file in the directory that matches the
 source you cite:
 
-- `Arxiv` — arXiv preprints.
+- `Arxiv` — open problems from arXiv preprints (**do not add solved problems**; see [`FormalConjectures/Arxiv/README.md`](FormalConjectures/Arxiv/README.md)).
 - `Books` — books and textbooks.
 - `ErdosProblems` — [erdosproblems.com](https://www.erdosproblems.com/).
 - `GreensOpenProblems` — [Ben Green's open-problems list](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf).
 - `HilbertProblems` — [Hilbert's problems](https://en.wikipedia.org/wiki/Hilbert%27s_problems).
 - `Kourovka` — [Kourovka Notebook](https://arxiv.org/pdf/1401.0300) (group
   theory).
-- `Mathoverflow` — [MathOverflow](https://mathoverflow.net/).
+- `Mathoverflow` — open problems from [MathOverflow](https://mathoverflow.net/) (**do not add solved problems**; see [`FormalConjectures/Mathoverflow/README.md`](FormalConjectures/Mathoverflow/README.md)).
 - `Millennium` — [Millennium Prize Problems](https://www.claymath.org/millennium-problems/).
-- `OEIS` — [OEIS](https://oeis.org/).
+- `OEIS` — open problems from the [OEIS](https://oeis.org/) (**do not add solved problems**; see [`FormalConjectures/OEIS/README.md`](FormalConjectures/OEIS/README.md)).
 - `OpenQuantumProblems` — open problems in quantum theory.
 - `OptimizationConstants` — open problems about optimization constants.
 - `Paper` — research papers not on arXiv.
@@ -251,14 +258,27 @@ any category.
 
 Use `@[formal_proof using <kind> at "link"]` where `<kind>` is one of:
 
-- `formal_conjectures` — formally proved in this repository (link to commit).
+- `formal_conjectures` — formally proved in this repository.
 - `lean4` — formally proved in Lean 4 elsewhere (e.g. Mathlib or another
   repository).
 - `other_system` — formally proved in another formal system (Rocq, Isabelle,
   etc.).
 
+For a `research solved` problem, new `formal_proof` links must point to a Palomar entry at
+`https://palomar-registry.org/entry.html?id=...`. The attribute checks the URL's
+shape, not whether the entry exists. This also applies to conditional formal proofs.
+Existing proofs without a Palomar entry can disable this check for one declaration
+with `set_option linter.style.formal_proof_palomar false in` before its docstring.
+The other formal proof checks remain enabled.
+
+Do not replace an existing GitHub `formal_proof` link with a Palomar link. Add the Palomar
+`formal_proof` attribute in addition to it, and keep the declaration's existing
+`set_option linter.style.formal_proof_palomar false in` so the linter accepts the retained
+GitHub link.
+
 ```lean
-@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/example"]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-05-000002"]
 theorem some_problem : ... := by
   sorry
 ```
@@ -345,8 +365,6 @@ theorem hadwiger_nelson : UnitDistancePlaneGraph.chromaticNumber = hadwiger_nels
 - Once the question is answered, fill in the definition, for example
   `def foo.answer : ℕ := 5`, and leave the statement unchanged. The proof then
   proves the statement for that value.
-- Do not use the `answer(sorry)` elaborator for new problems. It is being
-  replaced by this convention.
 
 ### Problems that require answers
 
@@ -394,8 +412,7 @@ is outside of the scope of this repository.
   This way the informal "Does ...", "Are there ..." or "Is it true that ..."
   is recorded by the tag, and the statement stays a plain proposition. Once
   the question is answered, keep the tag and state what holds: `P` if the
-  answer is yes, `¬ P` if the answer is no. Do not use a `Prop`-valued
-  `answer(sorry)` such as `answer(sorry) ↔ P`.
+  answer is yes, `¬ P` if the answer is no.
 
   If the problem is not stated as a question, the following style is preferred:
 

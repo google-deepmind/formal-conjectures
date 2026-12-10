@@ -145,6 +145,7 @@ def FourProp (p q : ℝ[X]) (n : ℕ) : Prop :=
     p.degree = n → p.roots.card = n → q.degree = n  → q.roots.card = n → p.Monic → q.Monic →
     1 / Φ p + 1 / Φ q ≤ 1 / Φ (p (⊞_n) q)
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Is it true that if $p(x)$ and $q(x)$ are monic real-rooted polynomials of
 degree $n$, then
@@ -162,7 +163,9 @@ Is it true that if $p(x)$ and $q(x)$ are monic real-rooted polynomials of
 degree $2$, then
 $$\frac{1}{\Phi_2(p\boxplus_n q)} \ge \frac{1}{\Phi_2(p)}+\frac{1}{\Phi_2(q)}?$$
 -/
-@[category research solved, question, AMS 26]
+@[category research solved, question, AMS 26,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000085"]
 theorem four_2 : ∀ (p q : ℝ[X]), FourProp p q 2 := by
   sorry
 
@@ -171,7 +174,9 @@ Is it true that if $p(x)$ and $q(x)$ are monic real-rooted polynomials of
 degree $3$, then
 $$\frac{1}{\Phi_3(p\boxplus_n q)} \ge \frac{1}{\Phi_3(p)}+\frac{1}{\Phi_3(q)}?$$
 -/
-@[category research solved, question, AMS 26]
+@[category research solved, question, AMS 26,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000085"]
 theorem four_3 : ∀ (p q : ℝ[X]), FourProp p q 3 := by
   sorry
 

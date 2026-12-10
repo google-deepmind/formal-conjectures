@@ -143,6 +143,7 @@ theorem isKilledBy_of_isUniversalKillingExponent (n m : ℕ+)
   haveI : NeZero (n : ℕ) := ⟨n.ne_zero⟩
   h R _ (rankAtStalk_monoidAlgebra R n)
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Grothendieck's question: is every finite locally free group scheme of rank $n$, over every
 commutative ring, killed by $n$?
@@ -206,8 +207,8 @@ multiples of the least one, so minimality for $\le$ agrees with minimality for d
 -/
 @[category research open, question value, AMS 14 16]
 theorem optimal_exponent :
-    let exponent : ℕ+ → ℕ := optimal_exponent.answer
-    ∀ n, sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} n m} : Set ℕ) = exponent n := by
+    ∀ n, sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} n m} : Set ℕ) = optimal_exponent.answer
+      n := by
   sorry
 
 end FiniteLocallyFreeGroupSchemeExponent

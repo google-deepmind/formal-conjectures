@@ -93,9 +93,9 @@ Polak and Zuiddam [BPZ26] improved the rate further, to $3.258789\ldots$ and $3.
 respectively; the latter is formalised in Lean. The exact growth rate remains open. -/
 @[category research solved, question value, AMS 5 11]
 theorem green_38.lower :
-    let ans := green_38.lower.answer
-    (∀ᶠ n in atTop, 0 ≤ ans n) ∧ ans ≤ᶠ[atTop] LargestAdmissibleCardinality ∧
-    ∃ c > C₁, (fun n ↦ c ^ n) =O[atTop] ans := by
+    (∀ᶠ n in atTop, 0 ≤ green_38.lower.answer n) ∧ green_38.lower.answer ≤ᶠ[atTop]
+      LargestAdmissibleCardinality ∧
+    ∃ c > C₁, (fun n ↦ c ^ n) =O[atTop] green_38.lower.answer := by
   sorry
 
 def green_38.upper.answer : ℕ → ℝ := sorry
@@ -104,9 +104,8 @@ def green_38.upper.answer : ℕ → ℝ := sorry
 norms. -/
 @[category research open, question value, AMS 5 11]
 theorem green_38.upper :
-    let ans := green_38.upper.answer
-    LargestAdmissibleCardinality ≤ᶠ[atTop] ans ∧
-    ∃ c : ℝ, 0 < c ∧ c < C₂ ∧ ans =O[atTop] (fun n ↦ c ^ n) := by
+    LargestAdmissibleCardinality ≤ᶠ[atTop] green_38.upper.answer ∧
+    ∃ c : ℝ, 0 < c ∧ c < C₂ ∧ green_38.upper.answer =O[atTop] (fun n ↦ c ^ n) := by
   sorry
 
 /--
@@ -129,7 +128,9 @@ theorem green_38.variants.lower_itty_rosin_carstensen_reichman (n : ℕ) :
 
 /-- The current best upper bound is $|A| \leqslant (C_2 + o(1))^n$ where
 $C_2 = \frac{7 \cos(\pi/7)}{1 + \cos(\pi/7)} \approx 3.3177$ [La79, Corollary 5]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000055"]
 theorem green_38.variants.best_upper :
     ∀ ε > 0, ∀ᶠ n in atTop, LargestAdmissibleCardinality n ≤ (C₂ + ε) ^ n := by
   sorry

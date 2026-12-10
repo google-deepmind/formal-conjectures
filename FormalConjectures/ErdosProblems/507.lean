@@ -83,8 +83,7 @@ Estimate a lower bound for$\alpha(n)$.
 -/
 @[category research open, question value, AMS 51]
 theorem erdos_507.lower:
-    let ans := erdos_507.lower.answer
-    (lowerBest =o[atTop] ans) ∧ (ans ≪ α) := by
+    (lowerBest =o[atTop] erdos_507.lower.answer) ∧ (erdos_507.lower.answer ≪ α) := by
   sorry
 
 def erdos_507.upper.answer : ℕ → ℝ := sorry
@@ -94,21 +93,24 @@ Estimate an upper bound for$\alpha(n)$.
 -/
 @[category research open, question value, AMS 51]
 theorem erdos_507.upper:
-    let ans := erdos_507.upper.answer
-    (α ≪ ans) ∧ (ans =o[atTop] upperBarrier) := by
+    (α ≪ erdos_507.upper.answer) ∧ (erdos_507.upper.answer =o[atTop] upperBarrier) := by
   sorry
 
 /--
 It is trivial that $\alpha(n) \ll 1/n$.
 -/
-@[category research solved, AMS 51]
+@[category research solved, AMS 51,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000088"]
 theorem erdos_507.variants.upper_trivial : α ≪ (fun n ↦ 1 / (n : ℝ)) := by
   sorry
 
 /--
 Erdős observed that $\alpha(n) \gg 1/n^2$.
 -/
-@[category research solved, AMS 51]
+@[category research solved, AMS 51,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000088"]
 theorem erdos_507.variants.lower_erdos : α ≫ (fun n ↦ 1 / (n : ℝ) ^ 2) := by
   sorry
 
