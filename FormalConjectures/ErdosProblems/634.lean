@@ -28,6 +28,7 @@ Erdős Problem 634
 
 namespace Erdos634
 
+/-- A nondegenerate triangle in the Euclidean plane. -/
 abbrev Triangle := Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))
 
 namespace Triangle
@@ -48,14 +49,13 @@ def Congruent (t₁ t₂ : Triangle) : Prop :=
     dist (t₂.points 2) (t₂.points 0)} : Multiset ℝ)
 
 /--
-Checks whether a triangle t is covered by a collection of triangles C
+The union of the closed interiors of the triangles in $C$ equals the closed interior of $t$.
 -/
 def IsCoveredBy (t : Triangle) (C : Finset Triangle) : Prop :=
   (⋃ c ∈ C, c.closedInterior) = t.closedInterior
 
 /--
-Condition from Erdős Problem 634, `n` is congruent_triangle tileable, if
-there exists a triangle which can be cut into `n` congruent triangles.
+Some triangle can be partitioned into $n$ congruent triangles with disjoint interiors.
 -/
 def IsCongruentTriangleTileable (n : ℕ) : Prop :=
   ∃ t : Triangle,
@@ -70,8 +70,8 @@ end Triangle
 def erdos_634.answer : Set ℕ := sorry
 
 /--
-Find all positive integers `n` such that
-there exists a triangle that can be cut into `n` congruent triangles.
+Find all positive integers $n$ such that there exists a triangle that can be cut into $n$
+congruent triangles.
 -/
 @[category research open, question value, AMS 52]
 theorem erdos_634 : erdos_634.answer = {n : ℕ | Triangle.IsCongruentTriangleTileable n} := by
