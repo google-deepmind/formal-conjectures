@@ -92,7 +92,7 @@ graphs, none of them acyclic, for which no single member controls the family ext
 (see `erdos_575.variants.counterexample` and Problem 180).
 -/
 @[category research solved, question, AMS 5, formal_proof using lean4 at
-  "https://github.com/linrock/math-proofs/blob/b135fd8f6e5ee25129c4855e06c93739dd80651d/erdos-575/Proofs/Erdos575.lean#L189"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-06-000004&version=1"]
 theorem erdos_575 :
     ¬ ∀ family : Finset ((n : ℕ) × SimpleGraph (Fin n)),
       family.Nonempty → IsCyclicFamily family →
@@ -105,7 +105,7 @@ forest family $\mathcal{F}=\{K_{1,2}, 2K_2\}$, where $\mathrm{ex}(n;\mathcal{F})
 while $\mathrm{ex}(n;K_{1,2})=\lfloor n/2\rfloor$ and $\mathrm{ex}(n;2K_2)=n-1$.
 -/
 @[category research solved, question, AMS 5, formal_proof using lean4 at
-  "https://github.com/linrock/math-proofs/blob/b135fd8f6e5ee25129c4855e06c93739dd80651d/erdos-575/Proofs/Erdos575.lean#L197"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-06-000004&version=1"]
 theorem erdos_575.variants.unrestricted :
     ¬ ∀ family : Finset ((n : ℕ) × SimpleGraph (Fin n)),
       family.Nonempty → ContainsBipartiteMember family → IsBipartiteCompactFamily family := by
@@ -116,7 +116,7 @@ The non-forest counterexample: a nonempty cyclic family of connected bipartite g
 bipartite-compact.
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://github.com/linrock/math-proofs/blob/b135fd8f6e5ee25129c4855e06c93739dd80651d/erdos-575/Proofs/Erdos575.lean#L111"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-06-000004&version=1"]
 theorem erdos_575.variants.counterexample :
     ∃ family : Finset ((n : ℕ) × SimpleGraph (Fin n)),
       family.Nonempty ∧
