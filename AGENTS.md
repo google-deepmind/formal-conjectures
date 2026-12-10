@@ -18,9 +18,11 @@ Use these detailed guides when the task needs them:
 - [PROOFS.md](PROOFS.md) for proofs and `formal_proof` claims
 - [STATEMENTS.md](STATEMENTS.md) for adding and reviewing statements
 
-Do not disable the Palomar entry linter (`linter.style.formal_proof_palomar`). For a
-`research solved` problem, link `formal_proof` to a [Palomar](https://palomar-registry.org/)
-entry. If no entry exists, create one first, then link to it.
+Do not disable the Palomar entry linter (`linter.style.formal_proof_palomar`) for a new link.
+For a `research solved` problem, link `formal_proof` to a [Palomar](https://palomar-registry.org/)
+entry. If no entry exists, create one first, then link to it. When a statement already has a
+GitHub `formal_proof` link, do not replace it. Add the Palomar `formal_proof` link in addition,
+and keep the declaration's existing `set_option linter.style.formal_proof_palomar false in`.
 
 ## Start with existing code
 
