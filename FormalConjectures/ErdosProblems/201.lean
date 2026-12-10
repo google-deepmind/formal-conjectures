@@ -39,18 +39,20 @@ sets of $N$ integers. -/
 noncomputable def G (k N : ℕ) : ℕ :=
   sInf {m : ℕ | ∃ s : Finset ℤ, s.card = N ∧ s.maxAPFreeCard k = m}
 
+def erdos_201.parts.i.answer : ℕ → ℕ → ℕ := by sorry
+
 /-- Let $G_k(N)$ be such that any set of $N$ integers contains a subset of size at least
 $G_k(N)$ which does not contain a $k$-term arithmetic progression. Determine the size of $G_k(N)$.
 How does it relate to $R_k(N)$, the size of the largest subset of $\{1,\ldots,N\}$
 without a $k$-term arithmetic progression? -/
-@[category research open, AMS 5 11]
-theorem erdos_201.parts.i : answer(sorry) = G := by
+@[category research open, AMS 5 11, question value]
+theorem erdos_201.parts.i : erdos_201.parts.i.answer = G := by
   sorry
 
 /-- Is it true that $\lim_{N\to\infty} R_3(N)/G_3(N)=1$? -/
-@[category research open, AMS 5 11]
+@[category research open, AMS 5 11, question]
 theorem erdos_201.parts.ii :
-    answer(sorry) ↔ Tendsto (fun N : ℕ => (R 3 N : ℝ) / (G 3 N : ℝ)) atTop (𝓝 1) := by
+    Tendsto (fun N : ℕ => (R 3 N : ℝ) / (G 3 N : ℝ)) atTop (𝓝 1) := by
   sorry
 
 /-- An integer interval $\{1,\ldots,N\}$ has $N$ elements, including when $N=0$. -/
