@@ -134,7 +134,9 @@ theorem sidon_set_lower_bound (N : ℕ) (hN : 1 ≤ N) :
 The greedy construction gives a Sidon set `A ⊆ {1, ..., N}` of size at least $N^{1/3}$,
 stated here as $N \le |A|^3$. See Section 1 of [arXiv:2103.15850](https://arxiv.org/abs/2103.15850).
 -/
-@[category textbook, AMS 5 11]
+@[category textbook, AMS 5 11,
+  formal_proof using lean4 at
+    "https://github.com/aimer-qz/erdos-406-lean4-certified/blob/0fcaacaf4d1c1a6d726cfb287b4ee78f4e07060c/Erdos44Greedy.lean#L182"]
 theorem greedy_sidon_construction (N : ℕ) (hN : 1 ≤ N) :
     ∃ᵉ (A ⊆ Finset.Icc 1 N), IsSidon (A : Set ℕ) ∧ N ≤ A.card ^ 3 := by
   sorry

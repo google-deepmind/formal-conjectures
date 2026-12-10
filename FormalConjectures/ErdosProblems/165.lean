@@ -22,64 +22,83 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/165](https://www.erdosproblems.com/165)
-- [Sh83] J. Shearer, *A note on the independence number of triangle-free graphs*,
-  Discrete Math. 46 (1983), 83–87.
-- [AKS80] M. Ajtai, J. Komlós and E. Szemerédi, *A note on Ramsey numbers*,
-  J. Combin. Theory Ser. A 29 (1980), 354–360.
-- [Ki95] J. H. Kim, *The Ramsey number $R(3,t)$ has order of magnitude $t^2/\log t$*,
-  Random Structures Algorithms 7 (1995), 173–207.
-- [BoKe21] T. Bohman and P. Keevash, *Dynamic concentration of the triangle-free process*,
+- [Er61] Erdős, P., *Graph theory and probability. II*. Canad. J. Math. (1961), 346-352.
+- [Er71] Erdős, P., *Some unsolved problems in graph theory and combinatorial analysis*.
+  Combinatorial Mathematics and its Applications (Proc. Conf., Oxford, 1969) (1971), 97-109.
+- [Er90b] Erdős, Paul, *Problems and results on graphs and hypergraphs: similarities and
+  differences*. Mathematics of Ramsey theory (1990), 12-28.
+- [Er93] Erdős, Paul, *Some of my favorite solved and unsolved problems in graph theory*.
+  Quaestiones Math. (1993), 333-350.
+- [Er97c] Erdős, Paul, *Some of my favorite problems and results*. The mathematics of Paul Erdős,
+  I (1997), 47-67.
+- [Sh83] Shearer, J. B., *A note on the independence number of triangle-free graphs*. Discrete
+  Math. (1983), 83-87.
+- [Ki95] Kim, J. H., *The Ramsey number $R(3,t)$ has order of magnitude $t^2/\log t$*. Random
+  Structures Algorithms (1995), 173-207.
+- [CJMS25] Campos, M. and Jenssen, M. and Michelen, M. and Sahasrabudhe, J., *A new lower bound
+  for the Ramsey numbers $R(3,k)$*. arXiv:2505.13371 (2025).
+- [HHKP25] Hefty, Z. and Horn, P. and King, D. and Pfender, F., *Improving $R(3,k)$ in just two
+  bites*. arXiv:2510.19718 (2025).
+- [BoKe21] Bohman, T. and Keevash, P., *Dynamic concentration of the triangle-free process*.
   Random Structures Algorithms 58 (2021), 221–293.
-- [PGM20] G. Fiz Pontiveros, S. Griffiths and R. Morris, *The triangle-free process and the
-  Ramsey number $R(3,k)$*, Mem. Amer. Math. Soc. 263 (2020), no. 1274, v+125.
-- [CJMS25] M. Campos, M. Jenssen, M. Michelen and J. Sahasrabudhe, *A new lower bound for
-  the Ramsey numbers $R(3,k)$*, arXiv:2505.13371 (2025).
-- [HHKP25] Z. Hefty, P. Horn, D. King and F. Pfender, *Improving $R(3,k)$ in just two bites*,
-  arXiv:2510.19718 (2025).
+- [PGM20] Fiz Pontiveros, G., Griffiths, S. and Morris, R., *The triangle-free process and the
+  Ramsey number $R(3,k)$*. Mem. Amer. Math. Soc. 263 (2020), no. 1274.
 -/
 
 @[expose] public section
 
-namespace Erdos165
+open Filter
 
-open Filter Real Topology
 open scoped Asymptotics
+
+open Real Topology
+
+namespace Erdos165
 
 local notation "R(" k ", " l ")" => SimpleGraph.classicalRamsey k l
 
 def erdos_165.answer : ℕ → ℝ := sorry
 
-/-- Give an asymptotic formula for $R(3,k)$. -/
+/--
+Give an asymptotic formula for $R(3,k)$.
+-/
 @[category research open, question value, AMS 5]
 theorem erdos_165 :
     (fun k : ℕ ↦ (R(3, k) : ℝ)) ~[atTop] erdos_165.answer := by
+  sorry
+
+/--
+Campos, Jenssen, Michelen and Sahasrabudhe [CJMS25] and Hefty, Horn, King and Pfender [HHKP25]
+conjecture that $R(3,k) \sim \frac{k^2}{2\log k}$.
+-/
+@[category research open, AMS 5]
+theorem erdos_165.variants.conjecture :
+    (fun k : ℕ ↦ (R(3, k) : ℝ)) ~[atTop] (fun k : ℕ ↦ (k : ℝ) ^ 2 / (2 * Real.log k)) := by
+  sorry
+
+/--
+Shearer [Sh83] proved $R(3,k) \leq (1+o(1))\frac{k^2}{\log k}$.
+-/
+@[category research solved, AMS 5]
+theorem erdos_165.variants.upper :
+    ∀ ε > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+      (R(3, k) : ℝ) ≤ (1 + ε) * (k : ℝ) ^ 2 / Real.log k := by
+  sorry
+
+/--
+Hefty, Horn, King and Pfender [HHKP25] proved $R(3,k) \geq (1/2+o(1))\frac{k^2}{\log k}$,
+improving earlier bounds of Kim [Ki95] and Campos, Jenssen, Michelen and Sahasrabudhe [CJMS25].
+-/
+@[category research solved, AMS 5]
+theorem erdos_165.variants.lower :
+    ∀ ε > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+      (1 / 2 - ε) * (k : ℝ) ^ 2 / Real.log k ≤ (R(3, k) : ℝ) := by
   sorry
 
 /-- Does the normalised Ramsey number converge to a positive constant? -/
 @[category research open, question, AMS 5]
 theorem erdos_165.variants.limit_exists : ∃ c : ℝ, 0 < c ∧
     Tendsto (fun k : ℕ ↦ (R(3, k) : ℝ) * log k / k ^ 2) atTop (𝓝 c) := by
-  sorry
-
-/--
-Shearer's upper bound [Sh83]: $R(3,k) \leq (1 + o(1)) k^2 / \log k$, i.e.
-$$\limsup_{k \to \infty} \frac{R(3,k) \log k}{k^2} \leq 1.$$
-This improved an earlier bound of Ajtai, Komlós and Szemerédi [AKS80].
--/
-@[category research solved, AMS 5]
-theorem erdos_165.variants.shearer_upper :
-    limsup (fun k : ℕ ↦ (R(3, k) : ℝ) * log k / k ^ 2) atTop ≤ 1 := by
-  sorry
-
-/--
-Kim's lower bound [Ki95]: $R(3,k) \geq (c + o(1)) k^2 / \log k$ for some constant $c > 0$
-(Kim's original proof gave $c = 1/162$). Together with Shearer's upper bound this settled
-the order of magnitude of $R(3,k)$.
--/
-@[category research solved, AMS 5]
-theorem erdos_165.variants.kim_lower :
-    ∃ c : ℝ, 0 < c ∧
-      c ≤ liminf (fun k : ℕ ↦ (R(3, k) : ℝ) * log k / k ^ 2) atTop := by
   sorry
 
 /--
@@ -102,15 +121,6 @@ theorem erdos_165.variants.lower_bound_third :
   sorry
 
 /--
-The Hefty–Horn–King–Pfender lower bound [HHKP25], the current record:
-$$\liminf_{k \to \infty} \frac{R(3,k) \log k}{k^2} \geq \frac{1}{2}.$$
--/
-@[category research solved, AMS 5]
-theorem erdos_165.variants.lower_bound_half :
-    (1 : ℝ) / 2 ≤ liminf (fun k : ℕ ↦ (R(3, k) : ℝ) * log k / k ^ 2) atTop := by
-  sorry
-
-/--
 Fiz Pontiveros–Griffiths–Morris [PGM20] conjectured that the triangle-free process lower
 bound $1/4$ gives the correct constant, i.e. that $R(3,k) \log k / k^2 \to 1/4$. This was
 disproved by the lower bound $\liminf \geq 1/3$ of [CJMS25] (and a fortiori by
@@ -120,30 +130,5 @@ $\liminf \geq 1/2$ of [HHKP25]).
 theorem erdos_165.variants.limit_not_quarter :
     ¬ Tendsto (fun k : ℕ ↦ (R(3, k) : ℝ) * log k / k ^ 2) atTop (𝓝 (1 / 4)) := by
   sorry
-
-/--
-Is $c = 1/2$ the correct asymptotic, i.e. does
-$$\lim_{k \to \infty} \frac{R(3,k) \log k}{k^2} = \frac{1}{2}?$$
-This is conjectured in both [CJMS25] and [HHKP25].
--/
-@[category research open, AMS 5]
-theorem erdos_165.variants.limit_eq_half :
-    Tendsto (fun k : ℕ ↦ (R(3, k) : ℝ) * log k / k ^ 2) atTop (𝓝 (1 / 2)) := by
-  sorry
-
-/-- The empty independent set gives $R(3,0)=0$. -/
-@[category test, AMS 5]
-theorem classicalRamsey_three_zero : R(3, 0) = 0 := by
-  apply Nat.sInf_eq_zero.mpr
-  exact Or.inl fun _ ↦ Or.inr SimpleGraph.IsContained.of_isEmpty
-
-/-- Every graph on one vertex contains an independent set of size one. -/
-@[category test, AMS 5]
-theorem classicalRamsey_three_one_le : R(3, 1) ≤ 1 := by
-  apply Nat.sInf_le
-  intro G
-  refine Or.inr (SimpleGraph.IsContained.of_le ?_)
-  intro x y h
-  exact (h (Subsingleton.elim x y)).elim
 
 end Erdos165

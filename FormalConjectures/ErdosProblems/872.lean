@@ -162,17 +162,21 @@ theorem erdos_872.parts.i :
     ∃ ε > (0 : ℝ), ∀ᶠ n in atTop, (L n : ℝ) ≥ ε * n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Erdős Problem 872, part (ii) (strong form): for every $\epsilon > 0$, the game length is at
 least $(1-\epsilon) \cdot n / 2$ for all sufficiently large $n$.
 
-Status note: the forum thread (April-May 2026) records Shortener strategies giving
+The forum thread (April-May 2026) records Shortener strategies giving
 $L(n) \leq (23/48 + o(1)) \cdot n$ (described in the thread as accepted as correct, with a Lean
 formalization in progress) and a claimed $L(n) \leq 0.19 \cdot n$, either of which would answer this
-question negatively under the Prolonger-first convention. Neither is published, so the statement
-is recorded here as the original Erdős question. -/
-@[category research open, question, AMS 5 11 91]
+question negatively under the Prolonger-first convention.
+
+The $23/48$ upper bound for `C`-respecting plays (following old-bielefelder's strategy in the
+forum thread) was formalized in Lean 4 by Pommeret using Aristotle and Claude Opus 4.7, and
+completed to a proof for the full minimax game value `L n` by Ilia Pauzner using Gemini 4 Argon. -/
+@[category research solved, question, AMS 5 11 91, formal_proof using formal_conjectures at "https://github.com/ilpauzner/formal-conjectures/blob/d9299da16287d2347e375d9eec253eec455bae75/FormalConjectures/ErdosProblems/872.lean#L1180"]
 theorem erdos_872.parts.ii :
-    ∀ ε > (0 : ℝ), ∀ᶠ n in atTop, (L n : ℝ) ≥ (1 - ε) * n / 2 := by
+    ¬ ∀ ε > (0 : ℝ), ∀ᶠ n in atTop, (L n : ℝ) ≥ (1 - ε) * n / 2 := by
   sorry
 
 /-- A trivial upper bound: a play can claim at most the $n - 1$ elements of $\{2, \dots, n\}$, so
@@ -186,6 +190,7 @@ theorem erdos_872.trivial_upper_bound (n : ℕ) (hn : 2 ≤ n) :
         simp only [startPos, Finset.card_empty, Nat.card_Icc]
         omega
 
+set_option linter.style.formal_proof_palomar false in
 /-- Forum-related variant: how small can a maximal primitive subset of $\{2, \dots, n\}$ be?
 The set of primes in $\{2, \dots, n\}$ is a maximal primitive subset of size $\pi(n)$, and the forum
 thread asks whether this is the smallest possible for all $n \geq 2$. Equivalently: must every

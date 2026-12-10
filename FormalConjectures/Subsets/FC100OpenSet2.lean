@@ -65,6 +65,7 @@ public import FormalConjectures.Wikipedia.Bunyakovsky
 public import FormalConjectures.Wikipedia.Catalan
 public import FormalConjectures.Wikipedia.ClassNumberProblem
 public import FormalConjectures.Wikipedia.CollatzConjecture
+public import FormalConjectures.Wikipedia.ComplexityClasses
 public import FormalConjectures.Wikipedia.DiameterSimpleFiniteGroups
 public import FormalConjectures.Wikipedia.Dickson
 public import FormalConjectures.Wikipedia.ElliottHalberstamConjecture
@@ -135,7 +136,7 @@ def problems : List Name := [
   decl_name% RiemannHypothesis.riemannHypothesis,
   decl_name% ComplexityTheory.P_ne_NP,
   decl_name% GRH.generalized_riemann_hypothesis,
-  decl_name% BSD.weak_birch_swinnerton_dyer_conjecture,
+  decl_name% WeierstrassCurve.Affine.Rat.weakBSD,
   decl_name% NavierStokes.navier_stokes_existence_and_smoothness_R3,
   decl_name% ABC.abc,
   decl_name% AlgebraicGeometry.resolution_of_singularities,
@@ -238,5 +239,6 @@ end Subsets.FC100OpenSet2
 
 open Lean Meta ProblemAttributes in
 #eval verifyCategoryCounts Subsets.FC100OpenSet2.problems [
-  ("research open", 100)
+  ("research open", 94),
+  ("research solved", 6)
 ]
