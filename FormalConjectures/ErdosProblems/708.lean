@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 708
@@ -27,6 +28,8 @@ import FormalConjectures.Util.ProblemImports
   (1992), 34-50.
 -/
 
+@[expose] public section
+
 open Filter
 
 namespace Erdos708
@@ -38,8 +41,8 @@ $B \subseteq I$ with $|B| \leq k$ such that $\prod_{a \in A} a \mid \prod_{b \in
 
 Implementation notes:
 - The window of $\max(A)$ consecutive integers starting at $m$ is `Finset.Ico m (m + A.sup id)`;
-  `A.sup id` is $\max(A)$ (the junk value `0` for `A = ∅` is irrelevant since `A.card = n` is
-  only instantiated at `n ≥ 1` in the statements below).
+  `A.sup id` is $\max(A)$. For $n=0$, the set and window are empty, and the least bound is
+  $g(0)=0$.
 - We require `0 < m`, reading "consecutive integers" as consecutive *positive* integers.
   This matches the primary formulation in [Er92c], where the windows are
   $\{x + 1, \dots, x + a_n\}$ with $x \geq 0$. [ErSu59] phrases the windows as arbitrary
@@ -66,9 +69,8 @@ of $\max(A)$ consecutive integers there exists some $B \subseteq I$ with $|B| \l
 `HasCoveringSize` for the `≤`/`=` discussion) such that
 $$\prod_{a \in A} a \mid \prod_{b \in B} b.$$
 
-The existence of such a `g` (i.e. that some finite `k` works for every `A`) is itself a theorem
-of Erdős and Surányi [ErSu59]; stating the conjectures with `IsMinCoveringSize g` as a
-hypothesis sidesteps this existence question.
+The conjectures below take the existence of a finite uniform minimum for every $n$ as a
+hypothesis.
 -/
 def IsMinCoveringSize (g : ℕ → ℕ) : Prop :=
   ∀ n, IsLeast {k | HasCoveringSize n k} (g n)
@@ -76,13 +78,13 @@ def IsMinCoveringSize (g : ℕ → ℕ) : Prop :=
 /--
 Let $g(n)$ be minimal such that for any $A\subseteq [2,\infty)\cap \mathbb{N}$ with
 $\lvert A\rvert = n$ and any set $I$ of $\max(A)$ consecutive integers there exists some
-$B\subseteq I$ with $\lvert B\rvert = g(n)$ such that
+$B\subseteq I$ with $\lvert B\rvert \leq g(n)$ such that
 $$\prod_{a\in A} a \mid \prod_{b\in B} b.$$
 Is it true that
 $$g(n) \leq (2+o(1))n?$$
 -/
-@[category research open, AMS 11]
-theorem erdos_708.parts.i : answer(sorry) ↔ ∀ g : ℕ → ℕ, IsMinCoveringSize g →
+@[category research open, AMS 11, question]
+theorem erdos_708.parts.i : ∀ g : ℕ → ℕ, IsMinCoveringSize g →
     ∃ E : ℕ → ℝ, E =o[atTop] (fun _ => (1 : ℝ)) ∧
       ∀ n, (g n : ℝ) ≤ (2 + E n) * n := by
   sorry
@@ -90,14 +92,14 @@ theorem erdos_708.parts.i : answer(sorry) ↔ ∀ g : ℕ → ℕ, IsMinCovering
 /--
 Or perhaps even $g(n)\leq 2n$?
 -/
-@[category research open, AMS 11]
-theorem erdos_708.parts.ii : answer(sorry) ↔ ∀ g : ℕ → ℕ, IsMinCoveringSize g →
+@[category research open, AMS 11, question]
+theorem erdos_708.parts.ii : ∀ g : ℕ → ℕ, IsMinCoveringSize g →
     ∀ n, g n ≤ 2 * n := by
   sorry
 
 /--
 Erdős and Surányi [ErSu59] proved that $g(n) \geq (2-o(1))n$. Their lower bound construction
-takes $A$ as the set of $p_ip_j$ for $i\neq j$, where $p_1<\cdots <p_\ell$ is some set of primes
+takes $A$ as the set of $p_ip_j$ for $1\leq i\leq j\leq\ell$, where $p_1<\cdots <p_\ell$ is some set of primes
 such that $2p_1^2>p_\ell^2$.
 -/
 @[category research solved, AMS 11]
