@@ -37,12 +37,6 @@ open EuclideanGeometry
 
 namespace Erdos216
 
-/-- The set `P` contains an empty convex `n`-gon: `n` points of `P` in convex position
-whose convex hull has no point of `P` in its interior. -/
-def HasEmptyConvexNGon (n : ℕ) (P : Set ℝ²) : Prop :=
-  ∃ S : Finset ℝ², S.card = n ∧ ↑S ⊆ P ∧ ConvexIndep (S : Set ℝ²) ∧
-    ∀ p ∈ P, p ∉ interior (convexHull ℝ (S : Set ℝ²))
-
 /-- The set of $N$ such that any $N$ points in the plane, no three on a line,
 contain an empty convex $k$-gon. -/
 def cardSet (k : ℕ) := { N | ∀ (pts : Finset ℝ²), pts.card = N → NonTrilinear (pts : Set ℝ²) →
@@ -68,8 +62,8 @@ Heule and Scheucher [HeSc24] have proved that $g(6)=30$.
 
 This problem is #2 in Ramsey Theory in the graphs problem collection.
 -/
-@[category research solved, AMS 52]
-theorem erdos_216 : (∀ k ≥ 3, (cardSet k).Nonempty) ↔ answer(False) := by
+@[category research solved, AMS 52, question]
+theorem erdos_216 : ¬ ((∀ k ≥ 3, (cardSet k).Nonempty)) := by
   sorry
 
 /-- The empty set is an empty convex $0$-gon. -/
