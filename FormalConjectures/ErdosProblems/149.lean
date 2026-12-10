@@ -45,9 +45,9 @@ $sq(G) \le \frac{5}{4}\Delta^2$?
 Here $sq(G)$ is the strong chromatic index: the least $k$ such that the edges of $G$ can be
 partitioned into $k$ sets of strongly independent edges. A question of Erdős and Nešetřil.
 -/
-@[category research open, AMS 5]
+@[category research open, AMS 5, question]
 theorem erdos_149 :
-    answer(sorry) ↔ ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
+    ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
       (G.strongChromaticIndex : ℝ) ≤ 5 / 4 * (G.maxDegree : ℝ) ^ 2 := by
   sorry
 
