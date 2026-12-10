@@ -25,6 +25,10 @@ $n$-dimensional hypercube $Q_n$ can be routed with edge-disjoint paths in the do
 hypercube. That is, each vertex $v$ gets a path from $v$ to $\sigma(v)$, and no two paths for
 different vertices use the same edge in the same direction.
 
+Computer search verified the conjecture for $n \le 4$ [BFH01]. For $n \ge 1$, the vertices can be
+split into two sets of equal size, each of which can be routed [GT97]. For $n \ge 5$, some
+permutation cannot be routed with edge-disjoint shortest paths [Lu90].
+
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Szymanski%27s_conjecture)
 - [Sz89] Szymanski, T. H., *On the permutation capability of a circuit-switched hypercube*.
@@ -62,34 +66,6 @@ routed with paths that are edge-disjoint in the doubly directed hypercube.
 @[category research open, AMS 5 68]
 theorem szymanski_conjecture :
     ∀ n (σ : Equiv.Perm (Fin n → Bool)), RoutesOn n σ Set.univ := by
-  sorry
-
-/--
-Computer search verified Szymanski's conjecture for $n \le 4$ [BFH01].
--/
-@[category research solved, AMS 5 68]
-theorem szymanski_conjecture.variants.le_four :
-    ∀ n ≤ 4, ∀ σ : Equiv.Perm (Fin n → Bool), RoutesOn n σ Set.univ := by
-  sorry
-
-/--
-The hypercube is $2$-rearrangeable: the vertices can be split into two sets, each of which can be
-routed [GT97].
--/
-@[category research solved, AMS 5 68]
-theorem szymanski_conjecture.variants.two_rearrangeable :
-    ∀ n (σ : Equiv.Perm (Fin n → Bool)), ∃ A, RoutesOn n σ A ∧ RoutesOn n σ Aᶜ := by
-  sorry
-
-/--
-Shortest paths are not enough: for $n \ge 5$ some permutation cannot be routed with
-edge-disjoint shortest paths [Lu90].
--/
-@[category research solved, AMS 5 68]
-theorem szymanski_conjecture.variants.not_shortest :
-    ∀ n ≥ 5, ∃ σ : Equiv.Perm (Fin n → Bool), ¬∃ p : ∀ v, (hypercube n).Walk v (σ v),
-      (∀ v, (p v).length = (hypercube n).dist v (σ v)) ∧
-        Pairwise fun u v ↦ (p u).darts.Disjoint (p v).darts := by
   sorry
 
 end SzymanskiConjecture
