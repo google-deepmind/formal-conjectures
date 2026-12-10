@@ -41,15 +41,17 @@ namespace Erdos576
 
 open Asymptotics Filter SimpleGraph
 
+def erdos_576.answer : ℕ → ℕ → ℝ := by sorry
+
 /--
 Let $Q_k$ be the $k$-dimensional hypercube graph (so that $Q_k$ has $2^k$ vertices and
 $k2^{k-1}$ edges). Determine the behaviour of $$\mathrm{ex}(n;Q_k).$$
 
 The answer specifies the order of growth for each fixed dimension $k$.
 -/
-@[category research open, AMS 5]
+@[category research open, AMS 5, question value]
 theorem erdos_576 :
-    (answer(sorry) : ℕ → ℕ → ℝ) ∈
+    (erdos_576.answer : ℕ → ℕ → ℝ) ∈
       {f | ∀ k : ℕ,
         (fun n : ℕ => (extremalNumber n (hypercube k) : ℝ)) =Θ[atTop] f k} := by
   sorry
@@ -58,10 +60,9 @@ theorem erdos_576 :
 In [Er74c], [Er81], and [Er93], Erdős asked whether
 $\mathrm{ex}(n;Q_3)\asymp n^{8/5}$.
 -/
-@[category research open, AMS 5]
+@[category research open, AMS 5, question]
 theorem erdos_576.variants.three_dimensional :
-    answer(sorry) ↔
-      (fun n : ℕ => (extremalNumber n (hypercube 3) : ℝ)) =Θ[atTop]
+    (fun n : ℕ => (extremalNumber n (hypercube 3) : ℝ)) =Θ[atTop]
         (fun n : ℕ => (n : ℝ) ^ (8 / 5 : ℝ)) := by
   sorry
 
