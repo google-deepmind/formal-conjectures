@@ -255,22 +255,27 @@ $$
 where $b_i^k$ is the $i$-th bit of $k$. However, this formula is not computationally
 efficient for large $n$.
 -/
-@[category research solved, AMS 5 6]
+@[category research solved, AMS 5 6, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-24-000019"]
 theorem M_eq_kisielewiczFormula : M = kisielewiczFormula := by
   sorry
+
+def M_eq.answer : ℕ → ℕ := sorry
 
 /--
   No closed-form expression that allows efficient computation of Dedekind numbers is
   currently known.
 -/
-@[category research open, AMS 5 6]
-theorem M_eq : M = answer(sorry) := by
+@[category research open, question value, AMS 5 6]
+theorem M_eq : M = M_eq.answer := by
   sorry
+
+def Dedekind_10.answer : ℕ := sorry
 
 /--
   In particular, the Dedekind number for `n = 10` is currently unknown.
 -/
-@[category research open, AMS 5 6]
-theorem Dedekind_10 : M 10 = answer(sorry) := by sorry
+@[category research open, question value, AMS 5 6]
+theorem Dedekind_10 : M 10 = Dedekind_10.answer := by sorry
 
 end DedekindNumber

@@ -122,7 +122,9 @@ The conjecture holds in dimension at most $2$. For a complete local domain the i
 is a small Cohen-Macaulay module [Ho17]; the general case follows by passing to $R/P$ for a
 minimal prime $P$ with $\dim R/P = \dim R$.
 -/
-@[category research solved, AMS 13]
+@[category research solved, AMS 13,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000099&version=1"]
 theorem exists_isSmallCohenMacaulay.variants.ringKrullDim_le_two
     [IsAdicComplete (maximalIdeal R) R] (hR : ringKrullDim R ≤ 2) :
     ∃ (M : Type u) (_ : AddCommGroup M) (_ : Module R M), IsSmallCohenMacaulay R M := by

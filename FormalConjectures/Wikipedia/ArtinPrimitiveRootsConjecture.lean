@@ -51,32 +51,20 @@ covered by the Generalized Riemann Hypothesis for Dirichlet $L$-functions.
 
 @[expose] public section
 
-open GRH
+open ERH
 open scoped Topology Nat
 
 namespace ArtinPrimitiveRootsConjecture
-
-/-- `Z` is a Dedekind zeta function of the number field `K`: it is holomorphic away from $s = 1$
-and agrees with the Dedekind zeta series of `K` on $\operatorname{Re} s > 1$, where that series
-converges. Such a `Z` is uniquely determined on $\mathbb{C} \setminus \{1\}$. -/
-def IsDedekindZeta (K : Type*) [Field K] [NumberField K] (Z : ℂ → ℂ) : Prop :=
-  DifferentiableOn ℂ Z {1}ᶜ ∧ ∀ s : ℂ, 1 < s.re → Z s = NumberField.dedekindZeta K s
-
-/-- The **Riemann hypothesis for the Dedekind zeta function** $\zeta_K$ of a number field $K$:
-every zero of (the analytic continuation of) $\zeta_K$ in the critical strip
-$0 < \operatorname{Re} s < 1$ has real part $\frac{1}{2}$. -/
-def DedekindZetaRH (K : Type*) [Field K] [NumberField K] : Prop :=
-  ∀ Z : ℂ → ℂ, IsDedekindZeta K Z → ∀ s : ℂ, 0 < s.re → s.re < 1 → Z s = 0 → s.re = 1 / 2
 
 open Polynomial in
 /-- **Hooley's hypothesis** for $a$: the Riemann hypothesis holds for the Dedekind zeta function
 of the Kummer field $\mathbb{Q}(\zeta_k, a^{1/k})$, the splitting field of $X^k - a$ over
 $\mathbb{Q}$, for every squarefree $k$. This is the hypothesis under which Hooley [Ho67] proved
-Artin's conjecture. -/
+Artin's conjecture. It is a special case of `ERH.extended_riemann_hypothesis`. -/
 def HooleyHypothesis (a : ℤ) : Prop :=
   ∀ k : ℕ, Squarefree k →
     letI := NumberField.of_module_finite ℚ (X ^ k - C (a : ℚ)).SplittingField
-    DedekindZetaRH (X ^ k - C (a : ℚ)).SplittingField
+    ExtendedRiemannHypothesis (X ^ k - C (a : ℚ)).SplittingField
 
 /-- Let $S(a)$ be the set of primes such that $a$ is a primitive root modulo $p$. -/
 abbrev S (a : ℤ) : Set ℕ :=
@@ -162,6 +150,32 @@ theorem conditional_artin_primitive_roots.parts.ii
     (S a).HasDensity ArtinConstant {p | p.Prime} := by
   sorry
 
+/-- If `a` is a square or `-1`, every prime `p` for which `a` is a primitive root
+modulo `p` belongs to `{2, 3}`. -/
+@[category API, AMS 11]
+lemma S_subset_of_isSquare_or_eq_neg_one {a : ℤ} (ha : IsSquare a ∨ a = -1) :
+    S a ⊆ {2, 3} := by
+  rintro p ⟨hp, hord⟩
+  have := Fact.mk hp
+  have h2 := hp.two_le
+  by_contra hne
+  have hp3 : 3 < p := by
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hne
+    omega
+  have hdvd : ∀ k : ℕ, 0 < k → (a : ZMod p) ^ k = 1 → p - 1 ≤ k := fun k hk h =>
+    hord ▸ Nat.le_of_dvd hk (orderOf_dvd_of_pow_eq_one h)
+  rcases ha with ⟨r, rfl⟩ | rfl
+  · by_cases hr : (r : ZMod p) = 0
+    · simp [hr, orderOf_zero] at hord
+      omega
+    · have h1 := hdvd ((p - 1) / 2) (by omega) (by
+        push_cast
+        rw [← sq, ← pow_mul, Nat.mul_div_cancel' ((hp.even_sub_one (by omega)).two_dvd)]
+        exact ZMod.pow_card_sub_one_eq_one hr)
+      omega
+  · have := hdvd 2 (by norm_num) (by simp)
+    omega
+
 /--
 **Artin's Conjecture on Primitive Roots**, second half, different residue version
 If $a$ is a square number or $a = −1$, then the density of the set $S(a)$ of primes
@@ -172,7 +186,9 @@ $p$ such that $a$ is a primitive root modulo $p$ is $0$.
 theorem artin_primitive_roots.variants.part_ii_square_or_minus_one
     (a : ℤ) (ha : IsSquare a ∨ a = -1) :
     (S a).HasDensity 0 {p | p.Prime} := by
-  sorry
+  have hfin : (S a).Finite :=
+    (Set.toFinite {2, 3}).subset (S_subset_of_isSquare_or_eq_neg_one ha)
+  exact Nat.hasDensity_zero_of_finite_of_infinite hfin Nat.infinite_setOfPred_prime
 
 /--
 **Artin's Conjecture on Primitive Roots**, second half, power version

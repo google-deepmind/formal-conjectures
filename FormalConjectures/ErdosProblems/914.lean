@@ -33,6 +33,7 @@ public import FormalConjecturesUtil
 
 namespace Erdos914
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $r\geq 2$ and $m\geq 1$. Every graph with $rm$ vertices and minimum degree at least $m(r-1)$
 contains $m$ vertex disjoint copies of $K_r$.
@@ -55,7 +56,8 @@ Equivalently, every graph with $rm$ vertices and maximum degree at most $m-1$ ha
 colouring with $m$ colours in which every colour class has exactly $r$ vertices (an equitable
 colouring).
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-13-000007"]
 theorem erdos_914.variants.equitable_colouring {r m : ℕ} (hr : 2 ≤ r) (hm : 1 ≤ m) {V : Type*}
     [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (hV : Fintype.card V = r * m)
     (hdeg : G.maxDegree ≤ m - 1) :
