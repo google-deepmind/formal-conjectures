@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
+meta import FormalConjecturesForMathlib.Combinatorics.LatinSquare
 
 /-!
 # Conjectures about Latin Squares
@@ -25,35 +27,56 @@ This file formalizes some conjectures and theorems around latin squares.
 * [Wa2011] Wanless, Ian. "Transversals in Latin Squares: A Survey."
   Surveys in Combinatorics 2011, R. Chapman, Ed. Cambridge University Press, 2011, pp. 403–437.
   https://users.monash.edu.au/~iwanless/papers/transurveyBCC.pdf
+* [EMM19] Eberhard, Sean, Freddie Manners, and Rudi Mrazović. "Additive triples of bijections, or
+  the toroidal semiqueens problem." J. Eur. Math. Soc. 21 (2019), no. 2, pp. 441–463.
+  https://arxiv.org/abs/1510.05987
 * https://en.wikipedia.org/wiki/Problems_in_Latin_squares
 -/
 
+@[expose] public section
+
 namespace LatinSquare
 
-variable {n : ℕ}
+/--
+Two latin squares of the same order are orthogonal if superimposing them gives each ordered pair of
+symbols at most once.
+-/
+def Orthogonal {n : ℕ} (L M : LatinSquare n) : Prop :=
+  Function.Injective fun p : Fin n × Fin n => (L.mat p.1 p.2, M.mat p.1 p.2)
+
+/-- A family of latin squares is mutually orthogonal if any two distinct members are orthogonal. -/
+def MutuallyOrthogonal {k n : ℕ} (L : Fin k → LatinSquare n) : Prop :=
+  ∀ ⦃i j : Fin k⦄, i ≠ j → Orthogonal (L i) (L j)
+
+/--
+A complete set of mutually orthogonal latin squares (MOLS) of order `n` consists of `n - 1`
+latin squares of order `n`, pairwise orthogonal to each other.
+-/
+def HasCompleteMOLS (n : ℕ) : Prop :=
+  0 < n ∧ ∃ L : Fin (n - 1) → LatinSquare n, MutuallyOrthogonal L
 
 /--
 Conjecture 3.2 in [Wa2011]:
 Each Latin square of odd order has at least one transversal.
 -/
-@[category research open, AMS 5]
-theorem oddOrderLatinSquareTransversal : answer(sorry) ↔
-    Odd n → ∀ (L : LatinSquare n), ∃ σ, IsTransversal L σ := by
+@[category research open, question, AMS 5]
+theorem oddOrderLatinSquareTransversal :
+    ∀ (n : ℕ), Odd n → ∀ (L : LatinSquare n), ∃ σ, IsTransversal L σ := by
   sorry
 
 /--
 The conjecture is known to be true for $n \leq 9$.
 -/
-@[category research solved, AMS 5]
-theorem oddOrderLeq9LatinSquareTransversal : answer(sorry) ↔
+@[category research solved, question, AMS 5]
+theorem oddOrderLeq9LatinSquareTransversal :
     ∀ n ≤ 9, Odd n → ∀ (L : LatinSquare n), ∃ σ, IsTransversal L σ := by
   sorry
 
 /--
 The smallest odd number for which this conjecture is not known is 11.
 -/
-@[category research open, AMS 5]
-theorem latinSquareOrder11Transversal : answer(sorry) ↔
+@[category research open, question, AMS 5]
+theorem latinSquareOrder11Transversal :
     ∀ (L : LatinSquare 11), ∃ σ, IsTransversal L σ := by
   sorry
 
@@ -67,9 +90,9 @@ square of order $n$ such that $\lambda(L) = m$.
 Conjecture 5.1 in [Wa2011]:
 Every latin square has a near-transversal
 -/
-@[category research open, AMS 5]
-theorem latinSquareNearTransversal : answer(sorry) ↔
-    ∀ (L : LatinSquare n), ∃ ρ σ, IsNearTransversal L ρ σ := by
+@[category research open, question, AMS 5]
+theorem latinSquareNearTransversal :
+    ∀ (n : ℕ) (L : LatinSquare n), ∃ ρ σ, IsNearTransversal L ρ σ := by
   sorry
 
 /-- The number of transversals of the Cayley table of the cyclic group $\mathbb{Z}_n$ -/
@@ -83,7 +106,9 @@ def z (n : ℕ) : ℕ := numTransversals {
 
 /-- The $0 \times 0$ Cayley table has exactly $1$ transversal (vacuously). -/
 @[category test, AMS 5]
-theorem z_zero : z 0 = 1 := by native_decide
+theorem z_zero : z 0 = 1 := by
+  simp only [z, numTransversals]
+  decide
 
 /-- The number of transversals of the Cayley table of $\mathbb{Z}_n$ for odd $n$ forms
 [OEIS A006717](https://oeis.org/A006717), starting with
@@ -96,7 +121,7 @@ theorem z_odd_values : [z 1, z 3, z 5, z 7] = [1, 3, 15, 133] := by native_decid
 theorem z_even (n : ℕ) : z (2 * (n + 1)) = 0 := by
   set N := 2 * (n + 1) with hN_def
   have hNpos : 0 < N := by positivity
-  haveI : NeZero N := ⟨hNpos.ne'⟩
+  have : NeZero N := ⟨hNpos.ne'⟩
   rw [z, numTransversals, Fintype.card_eq_zero_iff]
   refine ⟨fun ⟨σ, hσ, himg⟩ => ?_⟩
   simp only [Matrix.of_apply] at himg
@@ -142,9 +167,14 @@ $$
 c_1^n n! \leq z_n \leq c_2^n n!
 $$
 for all odd $n \geq 3$.
+
+This is true. By [EMM19, Theorem 1.2], $z_n = (e^{-1/2} + o(1)) \, n!^2 / n^{n-1}$ for odd $n$
+(the paper's $s_n$ equals $n! \, z_n$), which proves Vardi's conjecture [EMM19, Conjecture 1.1]:
+the bounds hold for all large odd $n$ with any $0 < c_1 < 1/e < c_2 < 1$. The finitely many
+remaining odd $n \geq 3$ are covered by $0 < z_n < n!$, after decreasing $c_1$ and increasing $c_2$.
 -/
-@[category research open, AMS 5]
-theorem numTransversalsZn : answer(sorry) ↔
+@[category research solved, question, AMS 5]
+theorem numTransversalsZn :
       ∃ᵉ (c₁ > (0 : ℝ)) (c₂ < (1 : ℝ)) (_ : c₁ < c₂),
       ∀ n ≥ 3, Odd n →
         (z n : ℝ) ∈ Set.Icc (c₁ ^ n * n.factorial) (c₂ ^ n * n.factorial) := by
@@ -155,11 +185,15 @@ Conjecture 6.9 in [Wa2011]:
 $$
 \lim_{\substack{n \to \infty \\ n \text{ odd}}} \frac{1}{n} \log(z_n / n!) = -1
 $$
-It is not even known if this limit exists. Note that $z_n = 0$ for even $n$ (see `z_even`), so the
-limit must be restricted to odd $n$; here we parametrise odd $n$ as $2k + 1$.
+Note that $z_n = 0$ for even $n$ (see `z_even`), so the limit must be restricted to odd $n$; here
+we parametrise odd $n$ as $2k + 1$.
+
+This is true: the limit exists and equals $-1$. It follows from the asymptotic
+$z_n = (e^{-1/2} + o(1)) \, n!^2 / n^{n-1}$ for odd $n$ of [EMM19, Theorem 1.2] and Stirling's
+formula; the introduction of [EMM19] notes that the theorem confirms this conjecture.
 -/
-@[category research open, AMS 5]
-theorem growthRateZn : answer(sorry) ↔
+@[category research solved, question, AMS 5]
+theorem growthRateZn :
     Filter.Tendsto (fun k => (1 : ℝ) / (2 * k + 1) *
       Real.log (z (2 * k + 1) / (2 * k + 1).factorial)) Filter.atTop
       (nhds (-1)) := by
@@ -183,6 +217,27 @@ theorem maxTransversalsBound :
       (T n : ℝ) ∈ Set.Icc ((15 : ℝ) ^ ((n : ℝ) / 5)) (c ^ n * Real.sqrt n * n.factorial) := by
   sorry
 
+def molsExistenceProblem.answer : Set ℕ := sorry
+
+/--
+MOLS existence problem: determine exactly which orders `n` admit a complete set of `n - 1`
+mutually orthogonal latin squares.
+
+Equivalently, this asks for which orders affine planes of order `n` exist. Complete sets are known
+for prime-power orders; the smallest currently unresolved order is `12`.
+-/
+@[category research open, question value, AMS 5]
+theorem molsExistenceProblem : molsExistenceProblem.answer = {n : ℕ | HasCompleteMOLS n} := by
+  sorry
+
+/--
+The smallest unresolved case of the MOLS existence problem: whether there are `11` mutually
+orthogonal latin squares of order `12`.
+-/
+@[category research open, question, AMS 5]
+theorem molsOrder12 : HasCompleteMOLS 12 := by
+  sorry
+
 /-
 TODO(rao107): Conjecture 8.5 in [Wa2011]:
 Every latin square has the maximum number of disjoint duplexes. In particular, every latin square of
@@ -203,7 +258,7 @@ If $n$ is even, then $f(n, 2) = n$; if $n$ is odd, then $f(n, 2) > n$.
 
 /-
 TODO(rao107): Conjecture 10.10 in [Wa2011]:
-Every latin hypercube of odd dimension or of odd oder has a transversal.
+Every latin hypercube of odd dimension or of odd order has a transversal.
 -/
 
 end LatinSquare

@@ -14,70 +14,81 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjectures.Util.ProblemImports
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 768
 
-*Reference:* [erdosproblems.com/768](https://www.erdosproblems.com/768)
-
-Let `A ⊆ ℕ` be the set of `n` such that for every prime `p ∣ n` there is a
-divisor `d ∣ n` with `d > 1` and `d ≡ 1 (mod p)`. Is it true that there is a
-constant `c > 0` such that
-`|A ∩ [1,N]| / N = exp(-(c + o(1)) √(log N) · log log N)`?
-
-Note that 1 ∈ A vacuously, and that the condition d > 1 is essential: with d = 1 permitted the condition would hold for every n (the number of Sylow p-subgroups of a nonabelian finite simple group is ≡ 1 (mod p) and ≠ 1).
-
-Resolved by Li [Li26]: the limit exists and equals `1/(2√(log 2))`.
-The proof was formalised in Lean by Li using Aristotle (Harmonic); the
-definitions below match the proof repository verbatim.
-
-[Li26] Li, E., _The Sylow Divisor Condition: a Resolution of Erdős
-Problem 768_. [arXiv:2606.24872](https://arxiv.org/abs/2606.24872)
+*References:*
+- [erdosproblems.com/768](https://www.erdosproblems.com/768)
+- [Er74b] Erdős, P., *Remarks on some problems in number theory*.
+  Math. Balkanica (1974), 197–202.
+- [Li26] Li, E., *A Resolution of Erdős Problem 768: the Sylow Divisor Condition*.
+  [arXiv:2606.24872v2](https://arxiv.org/abs/2606.24872v2) (2026).
 -/
 
-open Filter
-
-open scoped Classical
+@[expose] public section
 
 namespace Erdos768
 
-/-- `n` satisfies the **Sylow divisor condition** if for every prime `p ∣ n`
-there is a divisor `d ∣ n` with `d > 1` and `d ≡ 1 (mod p)`. Note that `1`
-satisfies the condition vacuously. -/
-def SylowDivisor (n : ℕ) : Prop :=
-  ∀ p : ℕ, p.Prime → p ∣ n → ∃ d : ℕ, d ∣ n ∧ 1 < d ∧ d % p = 1
+open Filter Asymptotics
 
-/-- `Acount x = #{n ≤ x : n satisfies the Sylow divisor condition}`. -/
-noncomputable def Acount (x : ℝ) : ℕ :=
-  ((Finset.Icc 1 ⌊x⌋₊).filter SylowDivisor).card
+/-- The defining property of $A$: for every prime $p \mid n$, there is some $d \mid n$ with
+$d>1$ and $d \equiv 1 \pmod p$. -/
+def HasErdos768Property (n : ℕ) : Prop :=
+  ∀ p, p.Prime → p ∣ n → ∃ d, d ∣ n ∧ 1 < d ∧ d % p = 1
 
-/-- Is there a constant `c > 0` such that
-`A(x)/x = exp(-(c + o(1)) √(log x) · log log x)`, i.e. such that
-`log(x / A(x)) / (√(log x) · log log x) → c`?
+/-- The divisors $3$, $10$ and $6$ witness the property for the prime factors of $30$. -/
+@[category test, AMS 11]
+theorem hasErdos768Property_thirty : HasErdos768Property 30 := by
+  intro p hp hpd
+  have hp_le : p ≤ 30 := Nat.le_of_dvd (by decide) hpd
+  refine ⟨if p = 2 then 3 else if p = 3 then 10 else 6, ?_⟩
+  interval_cases p <;> norm_num at *
 
-Resolved affirmatively by Li [Li26], with `c = 1/(2√(log 2))`. -/
-@[category research solved, AMS 11,
-  formal_proof using lean4 at
-    "https://github.com/ericlisg/erdos768-lean/blob/v1.0.0/RequestProject/Main.lean"]
-theorem erdos_768 : answer(True) ↔ ∃ c : ℝ, 0 < c ∧
-    Tendsto (fun x : ℝ =>
-        Real.log (x / (Acount x : ℝ)) /
-          (Real.sqrt (Real.log x) * Real.log (Real.log x)))
-      atTop (nhds c) := by
+/-- A prime has no divisor other than $1$ that is congruent to $1$ modulo itself. -/
+@[category test, AMS 11]
+theorem not_hasErdos768Property_prime {p : ℕ} (hp : p.Prime) :
+    ¬ HasErdos768Property p := by
+  intro h
+  obtain ⟨d, hd, hgt, hmod⟩ := h p hp (dvd_refl p)
+  rcases (Nat.dvd_prime hp).mp hd with rfl | rfl
+  · omega
+  · simp at hmod
+
+/-- The counting function $\lvert A \cap [1,N]\rvert$. -/
+noncomputable def erdos768Count (N : ℕ) : ℕ := by
+  classical
+  exact ((Finset.Icc 1 N).filter HasErdos768Property).card
+
+/-- The normalized density $\lvert A \cap [1,N]\rvert/N$. -/
+noncomputable def erdos768Density (N : ℕ) : ℝ :=
+  (erdos768Count N : ℝ) / (N : ℝ)
+
+/-- The scale $\sqrt{\log N}\log\log N$ appearing in the conjecture. -/
+noncomputable def erdos768Scale (N : ℕ) : ℝ :=
+  Real.sqrt (Real.log (N : ℝ)) * Real.log (Real.log (N : ℝ))
+
+/-- Let $A \subset \mathbb{N}$ be the set of $n$ such that for every prime $p \mid n$ there is
+some $d \mid n$ with $d>1$ and $d \equiv 1 \pmod p$. Is there a constant $c>0$ such that,
+for all large $N$,
+$$\frac{\lvert A\cap[1,N]\rvert}{N}=
+\exp\big(-(c+o(1))\sqrt{\log N}\log\log N\big)?$$ -/
+@[category research open, question, AMS 11]
+theorem erdos_768 : ∃ c > 0, ∃ error : ℕ → ℝ,
+    error =o[atTop] (fun _ ↦ (1 : ℝ)) ∧ ∀ᶠ N in atTop,
+      erdos768Density N = Real.exp (-(c + error N) * erdos768Scale N) := by
   sorry
 
-/-- The explicit constant (Theorem 1.1 of [Li26]):
-`log(x / A(x)) / (√(log x) · log log x) → 1/(2√(log 2))`.
-This is verbatim the statement proved as `Erdos768.erdos_768` in the linked
-repository. -/
-@[category research solved, AMS 11,
-  formal_proof using lean4 at
-    "https://github.com/ericlisg/erdos768-lean/blob/v1.0.0/RequestProject/Main.lean"]
+/-- Li [Li26, Theorem 1.1] claims the exact constant $1/(2\sqrt{\log 2})$.
+This records the stronger proposed conclusion using the counting function above. -/
+@[category research open, question, AMS 11]
 theorem erdos_768.variants.explicit_constant :
     Tendsto (fun x : ℝ =>
-        Real.log (x / (Acount x : ℝ)) /
-          (Real.sqrt (Real.log x) * Real.log (Real.log x)))
+      Real.log (x / (erdos768Count ⌊x⌋₊ : ℝ)) /
+        (Real.sqrt (Real.log x) * Real.log (Real.log x)))
       atTop (nhds (1 / (2 * Real.sqrt (Real.log 2)))) := by
   sorry
 
