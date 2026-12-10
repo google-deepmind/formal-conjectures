@@ -329,22 +329,24 @@ theorem countD_le (k n : ℕ) : countD k n ≤ n := by
   have h := Finset.card_filter_le (s := Finset.Icc 1 n) (p := fun m => HasMinimum m k)
   simpa using h
 
+def erdos_374.parts.i.answer : ℕ → ℕ → ℝ := by sorry
+
 /--
 For any $m\in \mathbb{N}$, let $F(m)$ be the minimal $k\geq 2$ (if it exists) such
 that there are $a_1<\cdots <a_k=m$ with $a_1!\cdots a_k!$ a square.
 Let $D_k=\{ m : F(m)=k\}$. What is the order of growth of
 $\lvert D_k\cap\{1,\ldots,n\}\rvert$ for $3\leq k\leq 6$?
 -/
-@[category research open, AMS 11]
+@[category research open, AMS 11, question value]
 theorem erdos_374.parts.i :
-    let growth : ℕ → ℕ → ℝ := answer(sorry)
+    let growth : ℕ → ℕ → ℝ := erdos_374.parts.i.answer
     ∀ k, 3 ≤ k → k ≤ 6 →
       (fun n => (countD k n : ℝ)) =Θ[Filter.atTop] growth k := by
   sorry
 
 /-- Is it true that $\lvert D_6\cap \{1,\ldots,n\}\rvert \gg n$? -/
-@[category research open, AMS 11]
-theorem erdos_374.parts.ii : answer(sorry) ↔ PositiveLowerDensitySix := by
+@[category research open, AMS 11, question]
+theorem erdos_374.parts.ii : PositiveLowerDensitySix := by
   sorry
 
 end Erdos374
