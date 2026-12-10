@@ -38,6 +38,8 @@ open Filter Nat
 /-- The map $g(n) = n + \phi(n)$. -/
 def g (n : ℕ) : ℕ := n + φ n
 
+def erdos_411.answer : Set (ℕ × ℕ) := by sorry
+
 /--
 Let $g_1=g(n)=n+\phi(n)$ and $g_k(n)=g(g_{k-1}(n))$. For which $n$ and $r$ is it true that
 $g_{k+r}(n)=2g_k(n)$ for all large $k$?
@@ -53,10 +55,10 @@ seed itself need not satisfy it. For instance $\phi(18) + \phi(18 + \phi(18)) = 
 $g(18) = 24$ does satisfy the equation, so $(18, 2)$ is a solution
 (see `erdos_411.variants.eighteen`).
 -/
-@[category research open, AMS 11]
+@[category research open, AMS 11, question value]
 theorem erdos_411 :
     {p : ℕ × ℕ | 0 < p.1 ∧ 0 < p.2 ∧ ∀ᶠ k in atTop, g^[k + p.2] p.1 = 2 * g^[k] p.1} =
-      answer(sorry) := by
+      erdos_411.answer := by
   sorry
 
 /--
@@ -68,9 +70,8 @@ the seed would be strictly stronger and false: $(18, 2)$ is a solution whose odd
 it is excluded by any condition imposed directly on the seed, while `g^[1] 18 = 24 = 2 ^ 3 * 3`
 lies in the family. Taking $j = 0$ recovers the seed case.
 -/
-@[category research open, AMS 11]
-theorem erdos_411.variants.cambie : answer(sorry) ↔
-    {p : ℕ × ℕ | 0 < p.1 ∧ 0 < p.2 ∧ ∀ᶠ k in atTop, g^[k + p.2] p.1 = 2 * g^[k] p.1} =
+@[category research open, AMS 11, question]
+theorem erdos_411.variants.cambie : {p : ℕ × ℕ | 0 < p.1 ∧ 0 < p.2 ∧ ∀ᶠ k in atTop, g^[k + p.2] p.1 = 2 * g^[k] p.1} =
       {p : ℕ × ℕ | p.2 = 2 ∧ ∃ j l, 1 ≤ l ∧
         ∃ q ∈ ({2, 3, 5, 7, 35, 47} : Finset ℕ), g^[j] p.1 = 2 ^ l * q} := by
   sorry
