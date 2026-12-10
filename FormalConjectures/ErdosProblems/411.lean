@@ -244,6 +244,8 @@ theorem eighteen_not_doubling_from_zero :
   have hbad : orbit 2 18 ≠ 2 * orbit 0 18 := by decide
   exact hbad (h 0)
 
+def erdos_411.answer : Set (ℕ × ℕ) := by sorry
+
 /--
 Let $g_1=g(n)=n+\phi(n)$ and $g_k(n)=g(g_{k-1}(n))$.
 For which $n$ and $r$ is it true that $g_{k+r}(n)=2g_k(n)$ for all large $k$?
@@ -251,8 +253,8 @@ For which $n$ and $r$ is it true that $g_{k+r}(n)=2g_k(n)$ for all large $k$?
 Both $n$ and $r$ are positive. Including the zero-fold iterate does not change
 the eventual condition.
 -/
-@[category research open, AMS 11]
-theorem erdos_411 : SolutionPairs = answer(sorry) := by
+@[category research open, AMS 11, question value]
+theorem erdos_411 : SolutionPairs = erdos_411.answer := by
   sorry
 
 /--
@@ -260,9 +262,8 @@ An orbit-entry variant of Cambie's proposed classification on erdosproblems.com/
 exactly for shift $r=2$ and starting values whose orbits enter one of the six known
 cycle families. The initial value need not itself be a cycle state.
 -/
-@[category research open, AMS 11]
-theorem erdos_411.variants.orbit_entry_classification : answer(sorry) ↔
-    ∀ n r : ℕ, EventuallyMultiplies n r 2 ↔
+@[category research open, AMS 11, question]
+theorem erdos_411.variants.orbit_entry_classification : ∀ n r : ℕ, EventuallyMultiplies n r 2 ↔
       (0 < n ∧ r = 2 ∧ ∃ K : ℕ, KnownCycleFamily (orbit K n)) := by
   sorry
 
@@ -282,9 +283,8 @@ theorem erdos_411.variants.steinerberger : ∀ n : ℕ, CycleState n →
 Steinerberger [St25] asks whether the known solutions $5,35,1295,1679615$ are the only
 positive solutions of $\phi(n)=\frac{2}{3}(n+1)$.
 -/
-@[category research open, AMS 11]
-theorem erdos_411.variants.totient_equation : answer(sorry) ↔
-    ∀ n : ℕ, 0 < n →
+@[category research open, AMS 11, question]
+theorem erdos_411.variants.totient_equation : ∀ n : ℕ, 0 < n →
       (3 * n.totient = 2 * (n + 1) ↔
         n ∈ ({5, 35, 1295, 1679615} : Finset ℕ)) := by
   sorry
