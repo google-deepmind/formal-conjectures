@@ -113,7 +113,6 @@ theorem f_three : f 3 = 2 := by
 /-- The order of growth of `f`. -/
 noncomputable def erdos_620.answer : ℕ → ℝ := fun n => Real.sqrt ((n : ℝ) * Real.log n)
 
-set_option linter.style.formal_proof_palomar false in
 /--
 How large must the largest induced triangle-free subgraph of a $K_4$-free graph on $n$
 vertices be? Determine the order of growth of $f(n)$.
@@ -121,7 +120,7 @@ vertices be? Determine the order of growth of $f(n)$.
 Morris, Sahasrabudhe, and Verstraëte [MSV26] proved $f(n) = \Theta(\sqrt{n \log n})$.
 -/
 @[category research solved, question value, AMS 5,
-  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/erdos-620"]
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000002&version=1"]
 theorem erdos_620 : (fun n : ℕ => (f n : ℝ)) =Θ[atTop] erdos_620.answer := by
   sorry
 
