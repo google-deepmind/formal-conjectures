@@ -249,10 +249,9 @@ Pollack, Pomerance, and Treviño [PPT13] have proved that the maximum length of 
 block is asymptotic to $\log\log\log n/\log\log\log\log\log\log n$.
 Since $F(n)\leq G(n)$, the positive-scale question has a negative answer.
 -/
-@[category research solved, AMS 11]
-theorem erdos_415.parts.i : answer(False) ↔
-    ∃ c : ℝ, 0 < c ∧
-      Tendsto (fun N : ℕ => (F N : ℝ) / iterLog 3 (N : ℝ)) atTop (nhds c) := by
+@[category research solved, AMS 11, question]
+theorem erdos_415.parts.i : ¬ (∃ c : ℝ, 0 < c ∧
+      Tendsto (fun N : ℕ => (F N : ℝ) / iterLog 3 (N : ℝ)) atTop (nhds c)) := by
   sorry
 
 /--
@@ -262,10 +261,9 @@ $\phi(m+1)>\phi(m+2)>\cdots>\phi(m+k)$?
 For strict patterns, this asks whether the decreasing pattern of length $F(n)+1$
 is absent for every cutoff $n$.
 -/
-@[category research solved, AMS 11]
-theorem erdos_415.parts.ii : answer(False) ↔
-    ∀ N : ℕ, ¬ HasDecreasing N (F N + 1) := by
-  exact iff_of_false (by simp) not_first_missing_decreasing
+@[category research solved, AMS 11, question]
+theorem erdos_415.parts.ii : ¬ (∀ N : ℕ, ¬ HasDecreasing N (F N + 1)) := by
+  exact not_first_missing_decreasing
 
 /--
 Pollack, Pomerance, and Treviño [PPT13] proved that the maximum length $G(n)$ of a
@@ -282,4 +280,3 @@ theorem erdos_415.variants.unrestricted_scale : ProposedScaleUnrestricted := by
   sorry
 
 end Erdos415
-
