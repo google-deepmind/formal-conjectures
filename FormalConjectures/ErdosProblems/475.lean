@@ -143,9 +143,8 @@ Let $p$ be a prime. Given any finite set $A\subseteq \mathbb{F}_p\backslash \{0\
 is there always a rearrangement $A=\{a_1,\ldots,a_t\}$ such that all partial sums
 $\sum_{1\leq k\leq m}a_{k}$ are distinct, for all $1\leq m\leq t$?
 -/
-@[category research open, AMS 5 11]
-theorem erdos_475 : answer(sorry) ↔
-    ∀ p : ℕ, Nat.Prime p → ∀ A : Finset (ZMod p),
+@[category research open, AMS 5 11, question]
+theorem erdos_475 : ∀ p : ℕ, Nat.Prime p → ∀ A : Finset (ZMod p),
       (0 : ZMod p) ∉ A → HasValidOrdering A := by
   sorry
 
