@@ -37,7 +37,6 @@ open Filter MeasureTheory Set Topology
 
 namespace Green85
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Suppose that $A$ is an open subset of $[0, 1]^2$ with measure $\alpha$. Must there be four points
 in $A$ determining an axis-parallel rectangle with area $\ge c \alpha^2$?
@@ -45,7 +44,7 @@ in $A$ determining an axis-parallel rectangle with area $\ge c \alpha^2$?
 This claim was disproved by Kovač ([Kovač, 2026](https://hexagonmath.org/2611.01444v1)).
 -/
 @[category research solved, question, AMS 28 52,
-  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/green-85"]
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000001&version=1"]
 theorem green_85 :
   ¬ (∃ c > 0, ∀ A : Set (ℝ × ℝ),
     IsOpen A →
