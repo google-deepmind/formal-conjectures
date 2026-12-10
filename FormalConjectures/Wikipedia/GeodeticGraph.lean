@@ -20,9 +20,9 @@ public import FormalConjecturesUtil
 /-!
 # Strongly regular geodetic graphs
 
-A graph is geodetic if any two vertices are joined by a unique shortest path. A connected,
-non-complete strongly regular graph has diameter $2$. It is geodetic exactly when any two
-non-adjacent vertices have exactly one common neighbour, that is, when $\mu = 1$.
+A graph is geodetic if any two vertices are joined by a unique shortest path. A non-complete
+strongly regular graph is geodetic exactly when any two non-adjacent vertices have exactly one
+common neighbour, that is, when $\mu = 1$.
 
 The known strongly regular geodetic graphs are the $5$-cycle, the Petersen graph and the
 Hoffman–Singleton graph. These are Moore graphs of diameter $2$. It is not known whether there
@@ -43,33 +43,25 @@ open SimpleGraph
 
 namespace GeodeticGraph
 
-variable {V : Type*}
-
-/-- `G` is geodetic: any two connected vertices are joined by a unique shortest walk. -/
-def IsGeodetic (G : SimpleGraph V) : Prop :=
-  ∀ u v, G.Reachable u v → ∃! p : G.Walk u v, p.length = G.dist u v
-
-/-- Sanity check: every complete graph is geodetic. -/
-@[category test, AMS 5]
-theorem isGeodetic_top : IsGeodetic (⊤ : SimpleGraph V) := by
-  intro u v _
-  by_cases h : u = v
-  · subst h
-    exact ⟨Walk.nil, by simp, fun p hp ↦ (Walk.length_eq_zero_iff.mp (by simpa using hp)).eq_nil⟩
-  · have hd : (⊤ : SimpleGraph V).dist u v = 1 := by simpa using h
-    refine ⟨Walk.cons (by simpa using h) Walk.nil, by simp [hd], fun p hp ↦ ?_⟩
-    rw [hd] at hp
-    cases p with
-    | nil => exact absurd rfl h
-    | cons h' q =>
-      simp only [Walk.length_cons, add_eq_right] at hp
-      obtain rfl := Walk.eq_of_length_eq_zero hp
-      rw [(Walk.length_eq_zero_iff.mp hp).eq_nil]
-
-/-- `G` is a strongly regular geodetic graph on `n` vertices: a connected, non-complete, strongly
-regular graph that is geodetic. -/
+/-- `G` is a strongly regular geodetic graph on `n` vertices: a non-complete strongly regular
+graph with $\mu = 1$. Any two non-adjacent vertices then have a unique common neighbour, so `G` is
+connected and any two vertices are joined by a unique shortest path. -/
 def IsStronglyRegularGeodetic {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : Prop :=
-  G.Connected ∧ G ≠ ⊤ ∧ (∃ k ℓ μ, G.IsSRGWith n k ℓ μ) ∧ IsGeodetic G
+  G ≠ ⊤ ∧ ∃ k ℓ, G.IsSRGWith n k ℓ 1
+
+/-- Sanity check: the $5$-cycle is a strongly regular geodetic graph. -/
+@[category test, AMS 5]
+theorem isStronglyRegularGeodetic_cycleGraph_five :
+    IsStronglyRegularGeodetic (cycleGraph 5) := by
+  refine ⟨fun h ↦ ?_, 2, 0,
+    { card := rfl
+      regular := fun v ↦ by revert v; decide
+      of_adj := by decide
+      of_not_adj := by unfold Pairwise; decide }⟩
+  have h02 : (⊤ : SimpleGraph (Fin 5)).Adj 0 2 := by simp
+  rw [← h] at h02
+  revert h02
+  decide
 
 /--
 Are there infinitely many strongly regular geodetic graphs? We ask whether infinitely many
