@@ -32,6 +32,8 @@ namespace Erdos558
 
 open SimpleGraph
 
+def erdos_558.answer : ℕ → ℕ → ℕ → ℕ := by sorry
+
 /--
 Let $R_k(G)$ denote the minimal $m$ such that if the edges of $K_m$ are $k$-coloured then there
 is a monochromatic copy of $G$. Determine
@@ -41,9 +43,9 @@ other.
 
 The parameters $k,s,t$ are positive integers.
 -/
-@[category research open, AMS 5]
+@[category research open, AMS 5, question value]
 theorem erdos_558 :
-    let R : ℕ → ℕ → ℕ → ℕ := answer(sorry)
+    let R : ℕ → ℕ → ℕ → ℕ := erdos_558.answer
     ∀ k ≥ 1, ∀ s ≥ 1, ∀ t ≥ 1,
       IsLeast {m : ℕ | ∀ C : TopEdgeLabeling (Fin m) (Fin k),
         ∃ i, completeBipartiteGraph (Fin s) (Fin t) ⊑ C.labelGraph i} (R k s t) := by
