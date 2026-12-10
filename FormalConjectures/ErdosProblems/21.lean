@@ -58,6 +58,7 @@ def IsErdosLovaszFamily (n : ℕ) (F : Finset (Finset ℕ)) : Prop :=
 noncomputable def f (n : ℕ) : ℕ :=
   sInf {m : ℕ | ∃ F : Finset (Finset ℕ), IsErdosLovaszFamily n F ∧ F.card = m}
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $f(n)$ be minimal such that there is an intersecting family $\mathcal{F}$ of sets of size $n$
 (so $A\cap B\neq\emptyset$ for all $A,B\in \mathcal{F}$) with $\lvert \mathcal{F}\rvert=f(n)$
@@ -86,7 +87,8 @@ theorem erdos_21 : ∃ C : ℕ, ∀ᶠ n : ℕ in atTop, f n ≤ C * n := by
   sorry
 
 /-- Erdős and Lovász [ErLo75] proved that $\frac{8}{3}n-3\leq f(n)$ for all $n$. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000050&version=1"]
 theorem erdos_21.variants.lower (n : ℕ) : (8 / 3 : ℝ) * n - 3 ≤ f n := by
   sorry
 
