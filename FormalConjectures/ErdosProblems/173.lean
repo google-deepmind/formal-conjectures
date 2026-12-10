@@ -24,6 +24,8 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/173](https://www.erdosproblems.com/173)
 - [Sh76] Shader, L. E., *All right triangles are Ramsey in $E^2$!*. J. Combin. Theory Ser. A
   (1976), 385-389.
+- [Pl26] Plasma AI, *Every two-coloring of the plane misses at most one triangle, which is
+  equilateral*. [plasma-ai/erdos-173](https://github.com/plasma-ai/erdos-173) (2026).
 -/
 
 @[expose] public section
@@ -47,8 +49,12 @@ congruence), there is a monochromatic congruent copy of $T$.
 
 The colouring is arbitrary. No measurability is assumed. `≅` compares vertices with the same
 label, so the conclusion allows a relabelling `σ`.
+
+This is true [Pl26]: every non-equilateral triangle has a monochromatic congruent copy, and
+at most one equilateral triangle can be missed.
 -/
-@[category research open, question, AMS 5 51]
+@[category research solved, question, AMS 5 51, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-19-000008"]
 theorem erdos_173 : ∀ (c : ℝ² → Fin 2) (T₁ T₂ : Triangle ℝ ℝ²),
     ¬ HasMonochromaticCopy c T₁ → ¬ HasMonochromaticCopy c T₂ →
       ∃ σ : Equiv.Perm (Fin 3), T₁.points ∘ σ ≅ T₂.points := by
@@ -58,7 +64,8 @@ theorem erdos_173 : ∀ (c : ℝ² → Fin 2) (T₁ T₂ : Triangle ℝ ℝ²),
 Shader [Sh76] proved that in any $2$-colouring of $\mathbb{R}^2$, every right-angled triangle
 has a monochromatic congruent copy.
 -/
-@[category research solved, AMS 5 51]
+@[category research solved, AMS 5 51, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-19-000008"]
 theorem erdos_173.variants.right_triangle (c : ℝ² → Fin 2) (T : Triangle ℝ ℝ²)
     (hT : ∠ (T.points 0) (T.points 1) (T.points 2) = Real.pi / 2) :
     HasMonochromaticCopy c T := by
