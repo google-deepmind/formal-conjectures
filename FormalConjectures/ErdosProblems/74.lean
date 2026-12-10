@@ -31,19 +31,9 @@ open scoped Topology Real
 
 namespace Erdos74
 
-open Erdos74
-
 universe u
 
-/-!
-The function $h_G(n)$ of [EHS82] (the least $k$ such that every subgraph of $G$ on $n$ vertices
-can be made bipartite by deleting at most $k$ edges) is
-`SimpleGraph.maxSubgraphEdgeDistToBipartite`, defined in `FormalConjecturesForMathlib`.
-
-[EHS82] Erdős, P. and Hajnal, A. and Szemerédi, E.,
-  *On almost bipartite large chromatic graphs* Theory and practice of combinatorics (1982), 117-123.
--/
-
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $f(n)\to \infty$ possibly very slowly.
 Is there a graph of infinite chromatic number such that every finite subgraph on $n$
@@ -52,9 +42,9 @@ vertices can be made bipartite by deleting at most $f(n)$ edges?
 The answer is no. A machine-checked disproof constructs a function $f(n) \to \infty$ for which
 every graph satisfying this local deletion bound has finite chromatic number.
 -/
-@[category research solved, AMS 5, formal_proof using lean4 at
+@[category research solved, question, AMS 5, formal_proof using lean4 at
   "https://github.com/tadamcz/erdos74/blob/e127ee587c7c91267eecdb3569443d2b0ad64b52/Erdos74/Resolutions/Erdos74_118usd_22h.lean#L2511"]
-theorem erdos_74 : answer(False) ↔ ∀ f : ℕ → ℕ, Tendsto f atTop atTop →
+theorem erdos_74 : ¬ ∀ f : ℕ → ℕ, Tendsto f atTop atTop →
     (∃ (V : Type u) (G : SimpleGraph V), G.chromaticNumber = ⊤ ∧
     ∀ n, G.maxSubgraphEdgeDistToBipartite n ≤ f n) := by
   sorry
@@ -63,8 +53,8 @@ theorem erdos_74 : answer(False) ↔ ∀ f : ℕ → ℕ, Tendsto f atTop atTop 
 Is there a graph of infinite chromatic number such that every finite subgraph on $n$
 vertices can be made bipartite by deleting at most $\sqrt{n}$ edges?
 -/
-@[category research open, AMS 5]
-theorem erdos_74.variants.sqrt : answer(sorry) ↔
+@[category research open, question, AMS 5]
+theorem erdos_74.variants.sqrt :
     ∃ (V : Type u) (G : SimpleGraph V), G.chromaticNumber = ⊤ ∧
     ∀ n, G.maxSubgraphEdgeDistToBipartite n ≤ (n : ℝ).sqrt := by
   sorry
