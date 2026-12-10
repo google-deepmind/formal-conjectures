@@ -24,6 +24,11 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/561](https://www.erdosproblems.com/561)
 - [BEFRS78] Burr, S. A. and Erdős, P. and Faudree, R. J. and Rousseau, C. C. and Schelp, R. H.,
   Ramsey-minimal graphs for multiple copies. Nederl. Akad. Wetensch. Indag. Math. (1978), 187-195.
+- [Ch26] Y. Chen, *Formalized Results on Written on the Wall II, Erdős Problems 561 and 719,
+  Tree Hitting-Time Asymmetry, and OEIS A217785 in Lean 4*,
+  [yingchen066/lhd-extremal-graphs-lean](https://github.com/yingchen066/lhd-extremal-graphs-lean)
+  (2026), registered as
+  [PALOMAR-2026-12-04-000016](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016).
 -/
 
 @[expose] public section
@@ -60,6 +65,25 @@ theorem erdos_561 :
     ∀ (n : Fin s → ℕ) (m : Fin t → ℕ),
       Antitone n → Antitone m → (∀ i, 1 ≤ n i) → (∀ j, 1 ≤ m j) →
       sizeRamsey F(s, n) F(t, m) =
+        ∑ k ∈ Finset.Icc 2 (s + t),
+          ((Finset.univ : Finset (Fin s × Fin t)).filter
+            (fun p ↦ (p.1.val + 1) + (p.2.val + 1) = k)).sup
+              (fun p ↦ n p.1 + m p.2 - 1) := by
+  sorry
+
+/--
+Universal constructive upper bound for the two-colour size Ramsey number of arbitrary pairs of
+star forests: taking the host star forest $H = \bigsqcup_{k=2}^{s+t} K_{1, l_k}$ with
+$l_k = \max_{(i+1)+(j+1)=k}(n_i + m_j - 1)$ forces either $F_1 \sqsubseteq R$ or
+$F_2 \sqsubseteq H \setminus R$ in every $2$-edge-colouring [BEFRS78, Ch26].
+-/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
+theorem erdos_561.variants.upper :
+    ∀ (s t : ℕ), 1 ≤ s → 1 ≤ t →
+    ∀ (n : Fin s → ℕ) (m : Fin t → ℕ),
+      Antitone n → Antitone m → (∀ i, 1 ≤ n i) → (∀ j, 1 ≤ m j) →
+      sizeRamsey F(s, n) F(t, m) ≤
         ∑ k ∈ Finset.Icc 2 (s + t),
           ((Finset.univ : Finset (Fin s × Fin t)).filter
             (fun p ↦ (p.1.val + 1) + (p.2.val + 1) = k)).sup
