@@ -48,8 +48,8 @@ namespace Erdos1083
 Let $d\geq 3$, and let $f_d(n)$ be the minimal $m$ such that every set of $n$ points in $\mathbb{R}^d$ determines at least $m$ distinct distances. Estimate $f_d(n)$ - in particular, is it true that $$f_d(n)=n^{\frac{2}{d}-o(1)}?$$
 
 OpenAI [OAI26, Theorem 1.1] gives a positive answer in an unrefereed preprint:
-$f_d(n) \ge c_d n^{2/d}$ for all $n \ge 2$ (`erdos_1083.variants.lower_bound`). The integer grid
-$\{1, \dots, t\}^d$ gives $f_d(n) \ll n^{2/d}$, since its squared distances are integers in
+$f_d(n) \ge c_d n^{2/d}$ for all $n \ge 2$. The integer grid $\{1, \dots, t\}^d$
+gives $f_d(n) \ll n^{2/d}$, since its squared distances are integers in
 $[1, d(t-1)^2]$. Xu [Xu26] gives a Lean proof of both bounds; it has no Palomar entry yet.
 -/
 @[category research open, question, AMS 52]
@@ -57,17 +57,6 @@ theorem erdos_1083 :
     ∀ d : ℕ, 3 ≤ d → ∃ o : ℕ → ℝ, o =o[atTop] (1 : ℕ → ℝ) ∧
       ∀ᶠ n : ℕ in atTop,
         (minimalDistinctDistances (ℝ^d) n : ℝ) = (n : ℝ) ^ ((2 : ℝ) / (d : ℝ) - o n) := by
-  sorry
-
-/--
-For every $d \ge 3$ there is $c_d > 0$ such that every set of $n \ge 2$ points in $\mathbb{R}^d$
-determines at least $c_d n^{2/d}$ distinct distances. This is [OAI26, Theorem 1.1], an unrefereed
-preprint. Xu [Xu26] gives a Lean proof; it has no Palomar entry yet.
--/
-@[category research open, AMS 52]
-theorem erdos_1083.variants.lower_bound :
-    ∀ d : ℕ, 3 ≤ d → ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 2 ≤ n →
-      c * (n : ℝ) ^ ((2 : ℝ) / d) ≤ minimalDistinctDistances (ℝ^d) n := by
   sorry
 
 end Erdos1083
