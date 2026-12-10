@@ -22,17 +22,21 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/1123](https://www.erdosproblems.com/1123)
-- [ARS85] Abraham, Uri and Rubin, Matatyahu and Shelah, Saharon, *On the consistency of some
-  partition theorems for continuous colorings, and the structure of $\aleph_1$-dense real order
-  types*. Ann. Pure Appl. Logic (1985), 123--206.
 - [Er81b] Erdős, P., *My Scottish Book 'Problems'*. The Scottish Book (1981), 27-35 (page numbers
   are given for the 2nd edition of The Scottish Book).
 - [Fa00] Farah, Ilijas, *Analytic quotients: theory of liftings for quotients over analytic ideals
   on the integers*. Mem. Amer. Math. Soc. (2000), xvi+177.
+- [FGVV] Farah, I., Ghasemi, S., Vaccaro, A. and Vignati, A., *Corona rigidity*,
+  Theorem 7.8 and Corollary 7.9. [arXiv:2201.11618v3](https://arxiv.org/abs/2201.11618v3).
 - [JuKr84] Just, Winfried and Krawczyk, Adam, *On certain Boolean algebras $\mathcal{P}(\omega)/I$*.
   Trans. Amer. Math. Soc. (1984), 411--429.
 - [VMR80] van Douwen, Eric K. and Monk, J. Donald and Rubin, Matatyahu, *Some questions about
   Boolean algebras*. Algebra Universalis (1980), 220--243.
+- [To89] Todorcevic, Stevo, *Partition problems in topology*. Contemporary Mathematics 84
+  (1989).
+- [Vi] Vignati, Alessandro, *Rigidity of Roe-like algebras*, Section 2.4.1
+  (Definition 2.32 and the following consistency statement).
+  [Memoir](https://www.automorph.net/avignati/pdf/HDR.pdf)
 -/
 
 @[expose] public section
@@ -78,9 +82,12 @@ an unconditional theorem: the statement `IsEmpty (B₁ ≃o B₂)` would contrad
 
 * Just and Krawczyk [JuKr84] proved, assuming the continuum hypothesis, that these two algebras
   are isomorphic (see `erdos_1123.variants.continuum_hypothesis`).
-* Farah [Fa00] (see Corollary 3.4.4) proved that, assuming the Open Coloring Axiom and Martin's
-  Axiom, $B_1$ and $B_2$ are not isomorphic. Abraham, Rubin, and Shelah [ARS85] had already proved
-  that there is a model of ZFC in which the Open Coloring Axiom and Martin's Axiom both hold.
+* Farah [Fa00, Corollary 3.4.4] proved non-isomorphism under the Open Coloring Axiom
+  and Martin's Axiom. The relevant lifting theorem needs only $\mathrm{MA}_{\aleph_1}$
+  together with OCA; see [FGVV, Theorem 7.8 and Corollary 7.9]. Here OCA is Todorcevic's axiom [To89],
+  rather than the Abraham–Rubin–Shelah axiom with the same name. The consistency of
+  Todorcevic's OCA together with $\mathrm{MA}_{\aleph_1}$ relative to ZFC is recorded in
+  [Vi, Section 2.4.1].
 
 So the non-isomorphism of $B_1$ and $B_2$ can be neither proved nor disproved from the usual
 axioms. The Open Coloring Axiom and Martin's Axiom are not available in Mathlib, so Farah's
