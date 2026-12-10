@@ -13,14 +13,17 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 8
 
 *Reference:* [erdosproblems.com/8](https://www.erdosproblems.com/8)
 -/
+
+@[expose] public section
 
 namespace Erdos8
 
@@ -37,11 +40,10 @@ which no monochromatic covering system exists.
 [Ho15] Hough, B., _Solution of the minimum modulus problem for covering systems_.
 Ann. of Math. (2) 181 (2015), 361-382.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, question]
 theorem erdos_8 :
-    answer(False) ↔
-      ∀ (n : ℕ) (color : ℤ → Fin n), ∃ (c : StrictCoveringSystem ℤ) (col : Fin n),
-        ∀ i, ∃ m : ℕ, c.moduli i = Ideal.span {(m : ℤ)} ∧ color (m : ℤ) = col := by
+    ¬ (∀ (n : ℕ) (color : ℤ → Fin n), ∃ (c : StrictCoveringSystem ℤ) (col : Fin n),
+        ∀ i, ∃ m : ℕ, c.moduli i = Ideal.span {(m : ℤ)} ∧ color (m : ℤ) = col) := by
   sorry
 
 end Erdos8
