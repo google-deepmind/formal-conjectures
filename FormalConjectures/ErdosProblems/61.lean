@@ -87,7 +87,9 @@ polynomial size.
 [NSS23] Nguyen, T., Scott, A. and Seymour, P., Induced subgraph density. VII. The
 five-vertex path. [arXiv:2312.15333](https://arxiv.org/abs/2312.15333)
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000023&version=1"]
 theorem erdos_61.variants.p5 :
     ∃ c > (0 : ℝ), IsErdosHajnalLowerBound (pathGraph 5) (fun n : ℕ => (n : ℝ) ^ c) := by
   sorry
