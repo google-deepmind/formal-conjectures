@@ -181,7 +181,126 @@ theorem isMaxRank_one : IsMaxRank [1, 1, 1] 1 := by
 /-- The generic rank of an $m \times n$ matrix is $\min(m, n)$: the 2-tensor case. -/
 @[category textbook, AMS 15]
 theorem isGenericRank_matrix (m n : ℕ) : IsGenericRank [m, n] (min m n) := by
-  sorry
+  classical
+  let k := min m n
+  let idx (i : Fin m) (j : Fin n) : HolorIndex [m, n] := ⟨[i.1, j.1], by simp [i.2, j.2]⟩
+  let sub (T : Holor ℂ [m, n]) : Matrix (Fin k) (Fin k) ℂ :=
+    fun i j => T (idx ⟨i.1, lt_of_lt_of_le i.2 (min_le_left m n)⟩
+      ⟨j.1, lt_of_lt_of_le j.2 (min_le_right m n)⟩)
+  have h1d : ∀ {d : ℕ} (v : Holor ℂ [d]), Holor.CPRankMax1 v := fun {d} v => by
+    have hv : v = Holor.mul v (fun _ => (1 : ℂ) : Holor ℂ []) := by
+      funext ⟨_, hl⟩; cases hl with
+      | cons _ h2 => cases h2; simp [Holor.mul, HolorIndex.take]
+    rw [hv]; exact Holor.CPRankMax1.cons v _ (Holor.CPRankMax1.nil _)
+  have hle : ∀ T : Holor ℂ [m, n], T.cprank ≤ k := fun T => by
+    refine le_min ?_ ?_
+    · have hm : Holor.CPRankMax m T := by
+        rw [← Holor.sum_unitVec_mul_slice T]
+        simpa [Finset.card_range] using Holor.cprankMax_sum (Finset.range m).attach
+          (fun i => Holor.mul (Holor.unitVec m i.1) (Holor.slice T i.1 (Finset.mem_range.1 i.2)))
+          fun i _ => Holor.cprankMax_1 (Holor.CPRankMax1.cons _ _ (h1d _))
+      exact Nat.find_min' _ hm
+    · have hcol : T = ∑ j ∈ (Finset.range n).attach, Holor.mul
+          (fun t : HolorIndex [m] => T ⟨t.1 ++ [j.1], by
+            rcases t with ⟨_, hl⟩; cases hl with
+            | cons h1 h2 =>
+              cases h2
+              exact List.Forall₂.cons h1 (List.Forall₂.cons (Finset.mem_range.1 j.2) .nil)⟩)
+          (Holor.unitVec n j.1) := by
+        apply Holor.slice_eq; funext i hi; rw [← Holor.slice_sum]
+        apply Holor.slice_eq; funext j hj; rw [← Holor.slice_sum]
+        rw [Finset.sum_eq_single ⟨j, Finset.mem_range.2 hj⟩]
+        · funext ⟨_, hl⟩; cases hl
+          simp [Holor.slice, Holor.mul, Holor.unitVec, HolorIndex.take, HolorIndex.drop]
+        · intro x _ hxj; funext ⟨_, hl⟩; cases hl
+          have : x.1 ≠ j := fun h => hxj (Subtype.ext h)
+          simp [Holor.slice, Holor.mul, Holor.unitVec, HolorIndex.drop, Ne.symm this]; rfl
+        · intro h; exact absurd (Finset.mem_attach _ _) h
+      have hn : Holor.CPRankMax n T := by
+        rw [hcol]
+        simpa [Finset.card_range] using Holor.cprankMax_sum (Finset.range n).attach _
+          fun j _ => Holor.cprankMax_1 (Holor.CPRankMax1.cons _ _ (h1d _))
+      exact Nat.find_min' _ hn
+  have hge : ∀ {r : ℕ} {T : Holor ℂ [m, n]}, Holor.CPRankMax r T → (sub T).rank ≤ r := by
+    intro r; induction r with
+    | zero => intro T hT; cases hT; exact Matrix.rank_zero.le
+    | succ r ih =>
+      intro T hT; cases hT with
+      | succ _ x y hx hy =>
+        have hsub_add : sub (x + y) = sub x + sub y := rfl
+        have hadd : (sub x + sub y).rank ≤ (sub x).rank + (sub y).rank := by
+          have hs : (sub x + sub y).mulVecLin.range ≤
+              (sub x).mulVecLin.range ⊔ (sub y).mulVecLin.range := by
+            rintro _ ⟨v, rfl⟩; rw [Matrix.mulVecLin_apply, Matrix.add_mulVec]
+            exact Submodule.add_mem_sup (LinearMap.mem_range_self _ v)
+              (LinearMap.mem_range_self _ v)
+          have := Submodule.finrank_sup_add_finrank_inf_eq
+            (sub x).mulVecLin.range (sub y).mulVecLin.range
+          have := Submodule.finrank_mono hs; simp only [Matrix.rank]; omega
+        have hx1 : (sub x).rank ≤ 1 := by
+          cases hx with
+          | cons a b _ =>
+            have hfac : sub (Holor.mul a b) = Matrix.of (fun (i : Fin k) (_ : Fin 1) =>
+                  a ⟨[i.1], by simp [lt_of_lt_of_le i.2 (min_le_left m n)]⟩) *
+                Matrix.of (fun (_ : Fin 1) (j : Fin k) =>
+                  b ⟨[j.1], by simp [lt_of_lt_of_le j.2 (min_le_right m n)]⟩) := by
+              ext i j
+              simp [sub, idx, Holor.mul, HolorIndex.take, HolorIndex.drop, Matrix.mul_apply]
+            rw [hfac]
+            exact (Matrix.rank_mul_le_left _ _).trans (by simpa using
+              (Matrix.of (fun (i : Fin k) (_ : Fin 1) =>
+                a ⟨[i.1], by simp [lt_of_lt_of_le i.2 (min_le_left m n)]⟩)).rank_le_card_width)
+        have := ih hy; rw [hsub_add]; omega
+  refine ⟨{T | (sub T).det ≠ 0}, isOpen_compl_singleton.preimage
+      (Continuous.matrix_det (continuous_pi fun i => continuous_pi fun j =>
+        continuous_apply (idx ⟨i.1, lt_of_lt_of_le i.2 (min_le_left m n)⟩
+          ⟨j.1, lt_of_lt_of_le j.2 (min_le_right m n)⟩))),
+      ?_, fun T hT => ?_⟩
+  · intro T
+    let I₀ : Holor ℂ [m, n] := fun t => if t.1.head? = t.1.tail.head? then 1 else 0
+    have hdet : ∀ t : ℂ, (sub (T + t • I₀)).det = (-sub T).charpoly.eval t := fun t => by
+      have hM : sub (T + t • I₀) = Matrix.scalar (Fin k) t - (-sub T) := by
+        ext i j
+        change T (idx _ _) + t * I₀ (idx _ _) = (if i = j then t else 0) - -(T (idx _ _))
+        simp only [idx, I₀, List.head?_cons, List.tail_cons, Option.some.injEq, Fin.ext_iff]
+        split_ifs <;> ring
+      rw [hM, Matrix.charpoly, ← Polynomial.coe_evalRingHom, RingHom.map_det]
+      congr 1; ext i j
+      by_cases h : i = j <;> simp [Matrix.charmatrix, Matrix.scalar_apply, h]
+    have hne : (-sub T).charpoly ≠ 0 := (Matrix.charpoly_monic (-sub T)).ne_zero
+    have hfreq : ∀ᶠ N : ℕ in Filter.atTop,
+        T + ((((N : ℝ) + 1)⁻¹ : ℝ) : ℂ) • I₀ ∈ {T | (sub T).det ≠ 0} := by
+      have hS :
+          {N : ℕ | (-sub T).charpoly.eval ((((N : ℝ) + 1)⁻¹ : ℝ) : ℂ) = 0}.Finite := by
+        refine (((-sub T).charpoly.roots.toFinset.finite_toSet).preimage fun a _ b _ h => ?_).subset
+          fun N hN => by simpa [Polynomial.mem_roots hne] using hN
+        have h1 : (a : ℂ) + 1 = (b : ℂ) + 1 := inv_injective (by simpa using h)
+        have h2 : (a : ℂ) = b := by linear_combination h1
+        exact_mod_cast h2
+      rw [← Nat.cofinite_eq_atTop]
+      have hco : ∀ᶠ N : ℕ in Filter.cofinite,
+          (-sub T).charpoly.eval ((((N : ℝ) + 1)⁻¹ : ℝ) : ℂ) ≠ 0 :=
+        Filter.eventually_cofinite.mpr (by simpa using hS)
+      filter_upwards [hco] with N hN
+      simpa [hdet] using hN
+    have htend : Filter.Tendsto (fun N : ℕ => T + ((((N : ℝ) + 1)⁻¹ : ℝ) : ℂ) • I₀)
+        Filter.atTop (nhds T) := by
+      have h0 : Filter.Tendsto (fun N : ℕ => ((((N : ℝ) + 1)⁻¹ : ℝ) : ℂ))
+          Filter.atTop (nhds 0) := by
+        simpa [Function.comp_def] using (Complex.continuous_ofReal.tendsto 0).comp
+          (tendsto_inv_atTop_zero.comp
+            (tendsto_natCast_atTop_atTop.atTop_add (tendsto_const_nhds (x := (1 : ℝ)))))
+      refine tendsto_pi_nhds.mpr fun t => ?_
+      change Filter.Tendsto (fun N : ℕ => T t + ((((N : ℝ) + 1)⁻¹ : ℝ) : ℂ) * I₀ t)
+        Filter.atTop (nhds (T t))
+      simpa using tendsto_const_nhds.add (h0.mul tendsto_const_nhds)
+    exact mem_closure_of_tendsto htend hfreq
+  · have hspec : Holor.CPRankMax T.cprank T :=
+      Nat.find_spec (p := fun r => Holor.CPRankMax r T)
+        ⟨[m, n].prod, Holor.cprankMax_upper_bound T⟩
+    have hfull : (sub T).rank = k := by
+      simpa [Fintype.card_fin] using Matrix.rank_of_det_ne_zero hT
+    exact le_antisymm (hle T) (hfull.symm.trans_le (hge hspec))
 
 /--
 Above the critical range, a generic tensor of format $(m_1, m_2, m_3)$ has rank
