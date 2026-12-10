@@ -30,7 +30,7 @@ theorem Finset.Iio_eventually_card_ne_zero (β : Type*) [PartialOrder β]
     [LocallyFiniteOrder β] [OrderBot β] [Nontrivial β] :
     ∃ (b : β), ∀ n ≥ b, (Finset.Iio n).card ≠ 0 :=
   let ⟨b, hb⟩ := Iio_eventually_nonempty β
-  ⟨b, fun n hn => by simp [nonempty_iff_ne_empty.1 <| hb n hn]⟩
+  ⟨b, fun n hn => by simp [ne_empty_iff_nonempty.2 <| hb n hn]⟩
 
 theorem Set.Iio_eventually_ncard_ne_zero (β : Type*) [PartialOrder β]
     [LocallyFiniteOrder β] [OrderBot β] [Nontrivial β] :

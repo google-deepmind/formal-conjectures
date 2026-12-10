@@ -102,7 +102,7 @@ The longest coil in the $0$-dimensional cube is zero, since it contains no cycle
 @[category test, AMS 5]
 theorem coil_zero_zero : LongestCoilInTheBox 0 = 0 := by
   simp_rw [LongestCoilInTheBox, LongestCoilInGraph, IsCoilInGraphOfLength, Hypercube]
-  convert! csSup_empty
+  convert! sSup_empty
   simp only [Set.mem_eq_mem, Set.mem_empty_iff_false, iff_false, not_exists, not_and]
   intro S _ u P hCycle _ _
   cases P with

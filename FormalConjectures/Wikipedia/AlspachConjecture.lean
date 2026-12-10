@@ -159,7 +159,7 @@ theorem alspach_conjecture.variants.three (m : Multiset ℕ) (hm : ∀ x ∈ m, 
     apply h
     have he' : e ∈ (completeGraph (Fin 3)).edgeSet := mem_edgeFinset.mp he
     induction e using Sym2.ind with
-    | h a b =>
+    | mk a b =>
       rw [mem_edgeSet, completeGraph_eq_top, top_adj] at he'
       fin_cases a <;> fin_cases b <;> first | exact absurd rfl he' | decide
 

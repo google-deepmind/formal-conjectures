@@ -295,7 +295,7 @@ theorem erdos_602.variants.two_sets :
     have hge2 : 1 < Set.ncard (A 0 ∩ A 1) := by
       have hpos : 0 < Set.ncard (A 0 ∩ A 1) := by
         rw [Set.ncard_pos hFin]
-        exact Set.nonempty_iff_ne_empty.mpr hEmpty
+        exact Set.ne_empty_iff_nonempty.mp hEmpty
       omega
     -- Get two distinct elements x, y in the intersection.
     obtain ⟨x, hxI, y, hyI, hxy⟩ := (Set.one_lt_ncard hFin).mp hge2

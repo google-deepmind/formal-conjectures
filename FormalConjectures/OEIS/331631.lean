@@ -172,9 +172,7 @@ private theorem initialBlocks_valid : ValidBlockPrefix initialBlocks := by
           interval_cases smaller <;> norm_num)
         (by
           norm_num [StopsAt, ContainsSeed, List.infix_cons_iff, List.prefix_cons_iff,
-            Nat.digits_of_two_le_of_pos]
-          intro j hj hzero
-          omega)
+            Nat.digits_of_two_le_of_pos])
   exact h4
 
 @[category test, AMS 11]

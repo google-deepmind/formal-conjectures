@@ -163,7 +163,7 @@ $I = \emptyset$".
 @[category test, AMS 5 11]
 theorem not_radoCondition_iff {k : ℕ} (a : Fin k → ℤ) :
     ¬ RadoCondition a ↔ ∀ I : Finset (Fin k), ∑ i ∈ I, a i = 0 → I = ∅ := by
-  simp only [RadoCondition, not_exists, not_and, Finset.nonempty_iff_ne_empty]
+  simp only [RadoCondition, not_exists, not_and, ← Finset.ne_empty_iff_nonempty]
   exact ⟨fun h I hI => by_contra fun hne => h I hne hI, fun h I hne hI => hne (h I hI)⟩
 
 /--
@@ -211,6 +211,6 @@ theorem minColours_ones : minColours ![(1 : ℤ), 1, 1] = 1 := by
     exact (col 0).elim0
   rw [minColours]
   exact le_antisymm (Nat.sInf_le h1) (Nat.one_le_iff_ne_zero.2 fun h =>
-    h0 ((Nat.sInf_eq_zero.mp h).resolve_right (Set.nonempty_iff_ne_empty.mp ⟨1, h1⟩)))
+    h0 ((Nat.sInf_eq_zero.mp h).resolve_right (Set.ne_empty_iff_nonempty.mpr ⟨1, h1⟩)))
 
 end Green21
