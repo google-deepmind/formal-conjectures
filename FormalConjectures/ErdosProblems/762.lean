@@ -32,6 +32,7 @@ public import FormalConjecturesUtil
 
 namespace Erdos762
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The cochromatic number of $G$, denoted by $\zeta(G)$, is the minimum number of colours needed to
 colour the vertices of $G$ such that each colour class induces either a complete graph or empty
@@ -42,9 +43,9 @@ Is it true that if $G$ has no $K_5$ and $\zeta(G)\geq 4$ then $\chi(G) \leq \zet
 This has been disproved by Steiner [St24b], who constructed a graph $G$ with $\omega(G)=4$,
 $\zeta(G)=4$, and $\chi(G)=7$.
 -/
-@[category research solved, AMS 5, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos762.lean"]
-theorem erdos_762 : answer(False) ↔
-    ∀ (V : Type*) [Fintype V] (G : SimpleGraph V),
+@[category research solved, question, AMS 5, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos762.lean"]
+theorem erdos_762 :
+    ¬ ∀ (V : Type*) [Fintype V] (G : SimpleGraph V),
       G.CliqueFree 5 → 4 ≤ G.cochromaticNumber →
         G.chromaticNumber ≤ G.cochromaticNumber + 2 := by
   sorry
@@ -53,7 +54,9 @@ theorem erdos_762 : answer(False) ↔
 A conjecture of Erdős, Gimbel, and Straight [EGS90], who proved that for every $n>2$ there exists
 some $f(n)$ such that if $G$ contains no clique on $n$ vertices then $\chi(G)\leq \zeta(G)+f(n)$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000052"]
 theorem erdos_762.variants.bounded_clique_number (n : ℕ) (hn : 2 < n) :
     ∃ f : ℕ, ∀ (V : Type*) [Fintype V] (G : SimpleGraph V),
       G.CliqueFree n → G.chromaticNumber ≤ G.cochromaticNumber + f := by
