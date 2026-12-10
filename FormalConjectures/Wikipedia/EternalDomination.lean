@@ -26,7 +26,8 @@ is an eternal dominating set if the defender can answer every sequence of attack
 domination number $\gamma_\infty(G)$ is the minimum size of an eternal dominating set.
 
 It is known that $\alpha(G) \le \gamma_\infty(G) \le \theta(G)$, where $\alpha(G)$ is the
-independence number and $\theta(G)$ is the clique cover number.
+independence number and $\theta(G)$ is the clique cover number [GHH05]. Moreover,
+$\gamma_\infty(G) \le \alpha(G)(\alpha(G) + 1)/2$ [KM07].
 
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Eternal_dominating_set)
@@ -85,24 +86,6 @@ theorem eternal_domination_boxProd :
       (G : SimpleGraph V) (H : SimpleGraph W),
       eternalDominationNumber G * eternalDominationNumber H ≤
         eternalDominationNumber (G □ H) := by
-  sorry
-
-/--
-The eternal domination number lies between the independence number $\alpha(G)$ and the clique
-cover number $\theta(G) = \chi(\overline{G})$ [GHH05].
--/
-@[category research solved, AMS 5]
-theorem indepNum_le_eternalDominationNumber_le_cliqueCover (G : SimpleGraph V) :
-    G.indepNum ≤ eternalDominationNumber G ∧
-      (eternalDominationNumber G : ℕ∞) ≤ Gᶜ.chromaticNumber := by
-  sorry
-
-/--
-If $\alpha(G) = a$, then $\gamma_\infty(G) \le a(a+1)/2$ [KM07].
--/
-@[category research solved, AMS 5]
-theorem eternalDominationNumber_le_indepNum (G : SimpleGraph V) :
-    eternalDominationNumber G ≤ G.indepNum * (G.indepNum + 1) / 2 := by
   sorry
 
 end EternalDomination
