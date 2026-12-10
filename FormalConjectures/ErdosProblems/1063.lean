@@ -50,7 +50,6 @@ noncomputable def n (k : ℕ) : ℕ :=
 noncomputable def erdos_1063.better_upper.answer : ℕ → ℝ :=
   fun k => Real.exp (12 * (k : ℝ) * Real.log (Real.log k) / Real.log k)
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Estimate $n_k$ by finding a better upper bound than Cambie's
 $n_k \leq k \cdot \operatorname{lcm}(1, \dotsc, k-1)$.
@@ -60,7 +59,7 @@ ascription as `((… ).lcm (fun n : ℕ => n) : ℝ)` instead puts it on the `Fi
 application, so the coercion lands on `n` and the `lcm` is taken in `ℝ`, where `lcm` of
 non-zero elements is `1` and the whole comparator collapses to `k`. -/
 @[category research solved, question value, AMS 11,
-  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/erdos-1063-upper"]
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000006&version=1"]
 theorem erdos_1063.better_upper :
     (fun k => (n k : ℝ)) =O[atTop] erdos_1063.better_upper.answer ∧
     erdos_1063.better_upper.answer =o[atTop] fun k =>
