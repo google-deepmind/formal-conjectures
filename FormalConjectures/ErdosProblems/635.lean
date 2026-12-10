@@ -106,12 +106,14 @@ theorem exists_admissible_card_half (N : ℕ) :
     omega
   · rw [card_image_of_injective _ (by intro a b hab; dsimp only at hab; omega), card_range]
 
+def erdos_635.parts.i.answer : ℕ+ → ℕ → ℕ := by sorry
+
 /--
 Let $t\geq 1$ and $A\subseteq \{1,\ldots,N\}$ be such that whenever $a,b\in A$ with
 $b-a\geq t$ we have $b-a\nmid b$. How large can $\lvert A\rvert$ be?
 -/
 @[question value, category research open, AMS 5 11]
-theorem erdos_635.parts.i : (fun (t : ℕ+) (N : ℕ) ↦ maxCard t N) = answer(sorry) := by
+theorem erdos_635.parts.i : (fun (t : ℕ+) (N : ℕ) ↦ maxCard t N) = erdos_635.parts.i.answer := by
   sorry
 
 /--
@@ -122,8 +124,7 @@ Tao has since observed that a positive answer also follows fairly quickly from a
 due to Elliott [El79].
 -/
 @[question, category research solved, AMS 5 11]
-theorem erdos_635.parts.ii : answer(True) ↔
-    ∀ t : ℕ, 1 ≤ t → ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N ≥ N₀,
+theorem erdos_635.parts.ii : ∀ t : ℕ, 1 ≤ t → ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N ≥ N₀,
       ∀ A : Finset ℕ, A ⊆ Finset.Icc 1 N → IsAdmissible t A →
         (A.card : ℝ) ≤ (1 / 2 + ε) * N := by
   sorry
