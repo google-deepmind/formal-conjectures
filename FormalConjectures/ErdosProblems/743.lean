@@ -97,8 +97,8 @@ A tree with $k$ vertices has $k - 1$ edges, and $\sum_{k=2}^{n} (k - 1) = \binom
 number of edges of $K_n$. Hence the copies $f_k(T_k)$ of a packing cover every edge of $K_n$.
 So a packing is the same as a decomposition of $K_n$ into copies of $T_2, \ldots, T_n$.
 -/
-@[category research open, AMS 5]
-theorem erdos_743 : answer(sorry) ↔
+@[category research open, question, AMS 5]
+theorem erdos_743 :
     ∀ n : ℕ, ∀ T : (k : ℕ) → SimpleGraph (Fin k),
       (∀ k ∈ Set.Icc 2 n, (T k).IsTree) → IsPacking n (Set.Icc 2 n) T := by
   sorry
@@ -148,7 +148,9 @@ packed greedily into $K_n$.
 The smallest trees are $T_1, \ldots, T_m$ with $m = \lfloor n/\sqrt{2} \rfloor$. The tree $T_1$ is
 a single vertex, so we only pack $T_2, \ldots, T_m$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000052"]
 theorem erdos_743.variants.bollobas (n : ℕ) (T : (k : ℕ) → SimpleGraph (Fin k))
     (hT : ∀ k ∈ Set.Icc 2 ⌊(n : ℝ) / Real.sqrt 2⌋₊, (T k).IsTree) :
     IsPacking n (Set.Icc 2 ⌊(n : ℝ) / Real.sqrt 2⌋₊) T := by
