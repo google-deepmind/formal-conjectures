@@ -131,85 +131,12 @@ theorem commMatrix_const_false_rank {X Y : Type*} [Fintype X] [Fintype Y] :
 **Log-rank lower bound**: for every finite two-party Boolean function $f$ that takes the value
 `true` at least once, $\log_2 \operatorname{rank}_{\mathbb{R}}(M_f) \le D(f)$.
 -/
-@[category textbook, AMS 15 68 94]
+@[category textbook, AMS 15 68 94, formal_proof using lean4 at
+  "https://github.com/raidwaleed/formal-conjectures-proofs/blob/dcd634a738b4fd8aeeb9d6a1f03a7beb103a2fa6/FormalConjecturesProofs/Wikipedia/LogRankConjecture.lean#L129"]
 theorem log_lower_bound {X Y : Type*} [Fintype X] [Fintype Y]
     (f : X → Y → Bool) (hf : ∃ x y, f x y = true) :
     Real.logb 2 (commMatrix f).rank ≤ (detCommComplexity f : ℝ) := by
-  classical
-  have hstep {A B : Matrix X Y ℝ} {d₀ d₁} (h0 : A.rank ≤ 2 ^ d₀)
-      (h1 : B.rank ≤ 2 ^ d₁) : (A + B).rank ≤ 2 ^ (1 + max d₀ d₁) := by
-    have hs : (A + B).mulVecLin.range ≤ A.mulVecLin.range ⊔ B.mulVecLin.range := by
-      rintro _ ⟨v, rfl⟩; rw [Matrix.mulVecLin_apply, Matrix.add_mulVec]
-      exact Submodule.add_mem_sup (LinearMap.mem_range_self _ v) (LinearMap.mem_range_self _ v)
-    have := Submodule.finrank_sup_add_finrank_inf_eq A.mulVecLin.range B.mulVecLin.range
-    have := Submodule.finrank_mono hs
-    have hadd : (A + B).rank ≤ A.rank + B.rank := by simp only [Matrix.rank]; omega
-    rw [pow_add, pow_one, two_mul]
-    exact hadd.trans <| Nat.add_le_add
-      (h0.trans <| Nat.pow_le_pow_right (by omega) (le_max_left _ _))
-      (h1.trans <| Nat.pow_le_pow_right (by omega) (le_max_right _ _))
-  have hrank : ∀ P : Protocol X Y, (commMatrix P.eval).rank ≤ 2 ^ P.depth := by
-    intro P; induction P with
-    | leaf b =>
-      cases b
-      · simp [Protocol.eval, Protocol.depth, commMatrix_const_false_rank]
-      · have hf1 : commMatrix (Protocol.leaf (X := X) (Y := Y) true).eval =
-            Matrix.of (fun _ (_ : Fin 1) => (1 : ℝ)) *
-              Matrix.of (fun (_ : Fin 1) _ => (1 : ℝ)) := by
-          ext x y; simp [commMatrix, Protocol.eval, Matrix.mul_apply]
-        rw [hf1, Protocol.depth, pow_zero]
-        exact (Matrix.rank_mul_le_left _ _).trans (by simpa using
-          (Matrix.of (fun (_ : X) (_ : Fin 1) => (1 : ℝ))).rank_le_card_width)
-    | sendLeft g next ih =>
-      have hd : commMatrix (Protocol.sendLeft g next).eval =
-          Matrix.diagonal (fun x => if g x = false then (1 : ℝ) else 0) *
-            commMatrix (next false).eval +
-          Matrix.diagonal (fun x => if g x = true then (1 : ℝ) else 0) *
-            commMatrix (next true).eval := by
-        ext x y; cases h : g x <;> simp [commMatrix, Protocol.eval, Matrix.diagonal_mul, h]
-      rw [hd, Protocol.depth]
-      exact hstep ((Matrix.rank_mul_le_right _ _).trans (ih false))
-        ((Matrix.rank_mul_le_right _ _).trans (ih true))
-    | sendRight g next ih =>
-      have hd : commMatrix (Protocol.sendRight g next).eval =
-          commMatrix (next false).eval *
-            Matrix.diagonal (fun y => if g y = false then (1 : ℝ) else 0) +
-          commMatrix (next true).eval *
-            Matrix.diagonal (fun y => if g y = true then (1 : ℝ) else 0) := by
-        ext x y; cases h : g y <;> simp [commMatrix, Protocol.eval, Matrix.mul_diagonal, h]
-      rw [hd, Protocol.depth]
-      exact hstep ((Matrix.rank_mul_le_left _ _).trans (ih false))
-        ((Matrix.rank_mul_le_left _ _).trans (ih true))
-  have hX : ∀ S : Finset X, ∃ P : Protocol X Y, ∀ x ∈ S, ∀ y, P.eval x y = f x y := by
-    intro S; induction S using Finset.induction_on with
-    | empty => exact ⟨.leaf false, by simp⟩
-    | @insert x₀ S _ ih =>
-      have hY : ∀ T : Finset Y,
-          ∃ Q : Protocol X Y, ∀ x, ∀ y ∈ T, Q.eval x y = f x₀ y := by
-        intro T; induction T using Finset.induction_on with
-        | empty => exact ⟨.leaf false, by simp⟩
-        | @insert y₀ T _ ihY =>
-          obtain ⟨Q, hQ⟩ := ihY
-          refine ⟨.sendRight (fun y => decide (y = y₀))
-            (fun b => if b then .leaf (f x₀ y₀) else Q), fun x y hy => ?_⟩
-          by_cases h : y = y₀ <;> simp_all [Protocol.eval]
-      obtain ⟨P, hP⟩ := ih; obtain ⟨Q, hQ⟩ := hY Finset.univ
-      refine ⟨.sendLeft (fun x => decide (x = x₀))
-        (fun b => if b then Q else P), fun x hx y => ?_⟩
-      by_cases h : x = x₀ <;> simp_all [Protocol.eval]
-  obtain ⟨P₀, hP₀⟩ := hX Finset.univ
-  obtain ⟨P, hPeval, hPdepth⟩ := Nat.sInf_mem (⟨P₀.depth, P₀,
-    funext fun x => funext fun y => hP₀ x (Finset.mem_univ x) y, le_rfl⟩ :
-    {d : ℕ | ∃ P : Protocol X Y, P.eval = f ∧ P.depth ≤ d}.Nonempty)
-  have hpos : 0 < (commMatrix f).rank := by
-    obtain ⟨x, y, hxy⟩ := hf
-    refine Module.finrank_pos_iff_exists_ne_zero.mpr ⟨⟨(commMatrix f).mulVec (Pi.single y 1),
-      ⟨Pi.single y 1, rfl⟩⟩, fun h => ?_⟩
-    have := congr_fun (congrArg Subtype.val h) x
-    simp [commMatrix, Matrix.mulVec_single, hxy] at this
-  exact (Real.logb_le_iff_le_rpow (by norm_num) (by exact_mod_cast hpos)).mpr (by
-    rw [Real.rpow_natCast]
-    exact_mod_cast (hPeval ▸ hrank P).trans (Nat.pow_le_pow_right (by omega) hPdepth))
+  sorry
 
 /--
 **Lovett's root-rank bound** [Lo16]: there exists an absolute constant $C > 0$ such that every
