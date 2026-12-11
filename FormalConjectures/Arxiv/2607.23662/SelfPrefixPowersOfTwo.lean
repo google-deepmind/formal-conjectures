@@ -49,13 +49,13 @@ def selfPrefixSet : Set ℕ :=
   {m | 1 ≤ m ∧ ∃ k : ℕ, m * 10 ^ k ≤ 2 ^ m ∧ 2 ^ m < (m + 1) * 10 ^ k}
 
 /-- **Infinitude.** There are infinitely many `m` such that `2 ^ m` begins with `m` in decimal. -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem selfPrefixSet_infinite : selfPrefixSet.Infinite := by
   sorry
 
 /-- **Logarithmic law.** The number of `m ≤ X` such that `2 ^ m` begins with `m` in decimal is
 asymptotic to `log₁₀ X`. -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem selfPrefixSet_count_asymptotic :
     (fun X : ℕ => ((selfPrefixSet ∩ Set.Icc 1 X).ncard : ℝ)) ~[atTop]
       fun X : ℕ => Real.logb 10 X := by
