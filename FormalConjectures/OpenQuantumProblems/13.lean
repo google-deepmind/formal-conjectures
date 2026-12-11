@@ -16,6 +16,8 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+public import Mathlib.LinearAlgebra.Matrix.Reindex
+public import Mathlib.LinearAlgebra.UnitaryGroup
 
 /-!
 # Open Quantum Problem 13: Mutually unbiased bases
@@ -189,6 +191,43 @@ theorem hasMUBs_zero (d : ℕ) : HasMUBs d 0 := by
 @[category test, AMS 5 15 81 94]
 theorem hasMUBs_one (d : ℕ) : HasMUBs d 1 := by
   exact ⟨fun _ => 1, fun {i j} hij => absurd (Subsingleton.elim i j) hij⟩
+
+open scoped Kronecker in
+/-- The product basis of two unitary bases, indexed in the product dimension. -/
+def tensorBasis {d e : ℕ} (U : UMat d) (V : UMat e) : UMat (d * e) :=
+  ⟨(U.val ⊗ₖ V.val).submatrix finProdFinEquiv.symm finProdFinEquiv.symm, by
+    have h := Matrix.kronecker_mem_unitary U.property V.property
+    change _ ∈ Matrix.unitaryGroup _ _ at h
+    rw [Matrix.mem_unitaryGroup_iff'] at h ⊢
+    rw [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_submatrix, Matrix.submatrix_mul_equiv]
+    simpa only [Matrix.star_eq_conjTranspose, Matrix.submatrix_one_equiv] using
+        congrArg (fun M => M.submatrix finProdFinEquiv.symm finProdFinEquiv.symm) h⟩
+
+open scoped Kronecker in
+/-- Tensoring two unbiased pairs gives an unbiased pair in the product dimension. -/
+@[category API, AMS 5 15 81 94]
+lemma IsUnbiased.tensorBasis {d e : ℕ} {U U' : UMat d} {V V' : UMat e}
+    (hU : IsUnbiased U U') (hV : IsUnbiased V V') :
+    IsUnbiased (tensorBasis U V) (tensorBasis U' V') := by
+  intro i j
+  let f := (finProdFinEquiv : Fin d × Fin e ≃ Fin (d * e)).symm
+  change ‖(star ((U.val ⊗ₖ V.val).submatrix f f) *
+      (U'.val ⊗ₖ V'.val).submatrix f f) i j‖ ^ 2 = (↑(d * e) : ℝ)⁻¹
+  rw [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_submatrix, Matrix.submatrix_mul_equiv,
+    Matrix.conjTranspose_kronecker, ← Matrix.mul_kronecker_mul]
+  simp only [Matrix.submatrix_apply, Matrix.kroneckerMap_apply, norm_mul, mul_pow, Nat.cast_mul,
+    mul_inv_rev]
+  rw [← Matrix.star_eq_conjTranspose, ← Matrix.star_eq_conjTranspose]
+  exact (congrArg₂ (· * ·) (hU _ _) (hV _ _)).trans (mul_comm _ _)
+
+/-- Equally large mutually unbiased families in two dimensions give a family of the
+same size in the product dimension. -/
+@[category API, AMS 5 15 81 94]
+theorem HasMUBs.mul {d e k : ℕ} (hd : HasMUBs d k) (he : HasMUBs e k) :
+    HasMUBs (d * e) k := by
+  obtain ⟨B, hB⟩ := hd
+  obtain ⟨C, hC⟩ := he
+  exact ⟨fun i => tensorBasis (B i) (C i), fun {i j} hij => (hB hij).tensorBasis (hC hij)⟩
 
 namespace Qubit
 
