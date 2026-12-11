@@ -21,11 +21,10 @@ public import FormalConjecturesUtil
 /-!
 # Sophie Germain primes and the totient of Fibonacci numbers
 
-For a prime `q`, let `π(q)` be the Pisano period of `q` and let `S(q)` be the set of residue classes
+For an odd prime `q`, let `π(q)` be the Pisano period of `q` and let `S(q)` be the set of residue classes
 `r` modulo `π(q)` such that `q ∣ φ(F_m)` for every `m ≡ r (mod π(q))`. Here `z(p)` is the rank of
 apparition of `p`, the least `k > 0` with `p ∣ F_k`. The paper shows that if a prime `p ≡ 1 (mod q)`
-has `z(p) ∣ π(q)`, then `S(q)` is nonempty, and conjectures the converse. It verifies the converse
-for all `q ≤ 50000`.
+has `z(p) ∣ π(q)`, then `S(q)` is nonempty, and conjectures the converse.
 
 *Reference:* [arxiv/2604.17847](https://arxiv.org/abs/2604.17847)
 **Sophie Germain Primes and the Totient of Fibonacci Numbers**
@@ -51,9 +50,9 @@ noncomputable def rankOfApparition (p : ℕ) : ℕ :=
 def totientClasses (q : ℕ) : Set ℕ :=
   {r | r < pisanoPeriod q ∧ ∀ m, 0 < m → m % pisanoPeriod q = r → q ∣ φ (fib m)}
 
-/-- If `S(q)` is nonempty for a prime `q`, then some prime `p ≡ 1 (mod q)` has `z(p) ∣ π(q)`. -/
+/-- If `S(q)` is nonempty for an odd prime `q`, then some prime `p ≡ 1 (mod q)` has `z(p) ∣ π(q)`. -/
 @[category research open, AMS 11]
-theorem exists_prime_rankOfApparition_dvd_pisanoPeriod (q : ℕ) (hq : q.Prime)
+theorem exists_prime_rankOfApparition_dvd_pisanoPeriod (q : ℕ) (hq : q.Prime) (hq2 : q ≠ 2)
     (hS : (totientClasses q).Nonempty) :
     ∃ p, p.Prime ∧ p ≡ 1 [MOD q] ∧ rankOfApparition p ∣ pisanoPeriod q := by
   sorry
