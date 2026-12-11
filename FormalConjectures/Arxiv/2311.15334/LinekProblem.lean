@@ -18,12 +18,15 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# Linek's conjecture on independent sets of trees
+# Linek's question and Conjecture 1 on independent sets of trees
 
 For a graph `G`, let `i(G)` be the number of independent sets of `G`, including the empty set. This
-is the Merrifield–Simmons index, also called the Fibonacci number of a graph. Linek conjectured in
-1989 that all but finitely many positive integers are of the form `i(T)` for a tree `T`. Law checked
-by computer that, among the integers up to `832040`, only `823` are not of this form.
+is the Merrifield–Simmons index, also called the Fibonacci number of a graph. Section 3.1 of the
+paper credits Linek with asking whether infinitely many positive integers are not of the form
+`i(T)` for a tree `T`. The paper separately states, as its Conjecture 1, that all but finitely many
+positive integers are of this form. The Lean statement below is Conjecture 1 as written. Law checked
+by computer that, among the integers up to `832040`, only `823` are not of this form (see
+[Chan, Heilman and Panova, §1](https://arxiv.org/abs/2604.19094)).
 
 *Reference:* [The number of independent sets in bipartite graphs and benzenoids](https://arxiv.org/abs/2311.15334)
 
@@ -40,7 +43,7 @@ namespace Arxiv.«2311.15334»
 noncomputable def indepCount {V : Type*} [Fintype V] (G : SimpleGraph V) : ℕ :=
   Nat.card {s : Finset V // G.IsIndepSet (s : Set V)}
 
-/-- **Linek's conjecture.** All but finitely many positive integers are the number of independent
+/-- **Conjecture 1** of Han et al., related to a question of Linek. All but finitely many positive integers are the number of independent
 sets of some tree. -/
 @[category research open, AMS 5]
 theorem linek_conjecture :
