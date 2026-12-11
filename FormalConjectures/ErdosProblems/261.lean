@@ -67,14 +67,16 @@ theorem erdos_261.variants.borwein_loring (m : ℕ) (_hm : 0 < m) :
     | succ b hb ih =>
       rw [Finset.sum_Ioc_succ_top hb, ih]
       simp only [Nat.cast_add, Nat.cast_one, pow_succ]
-      field_simp <;> ring
+      field_simp
+      ring
   have hn : n + m + 2 = 2 ^ (m + 1) := by
     have : m + 1 < 2 ^ (m + 1) := Nat.lt_two_pow_self
     dsimp only [n]
     omega
   have hq : (↑(n + m) : ℚ) + 2 = 2 ^ (m + 1) := by exact_mod_cast hn
   rw [hsum _ (Nat.le_add_right n m), hq, pow_add (2 : ℚ) n m, pow_succ (2 : ℚ) m]
-  field_simp <;> ring
+  field_simp
+  ring
 
 /-- The Borwein--Loring construction gives the required property when $m \ge 2$. This lower
 bound ensures that the representation contains at least two terms. -/
@@ -96,7 +98,8 @@ theorem erdos_261.variants.borwein_loring_property (m : ℕ) (hm : 2 ≤ m) :
       (n : ℚ) / 2 ^ n = f n - f (n + m) := by
         have h : (n : ℚ) + m + 2 = (2 : ℚ) ^ (m + 1) := by exact_mod_cast hn
         simp only [f, Nat.cast_add, h, pow_add, pow_one]
-        field_simp <;> ring
+        field_simp
+        ring
       _ = ∑ k ∈ Finset.range m, (f (n + k) - f (n + k + 1)) :=
         (Finset.sum_range_sub' (fun k => f (n + k)) m).symm
       _ = _ := by
@@ -104,7 +107,8 @@ theorem erdos_261.variants.borwein_loring_property (m : ℕ) (hm : 2 ≤ m) :
         apply Finset.sum_congr rfl
         intro i _
         simp only [f, Nat.cast_add, Nat.cast_one, pow_succ]
-        field_simp <;> ring
+        field_simp
+        ring
 
 set_option linter.style.formal_proof_palomar false in
 /-- Are there infinitely many positive integers $n$ such that there exist some $t \ge 2$ and
