@@ -40,13 +40,15 @@ $$f(G) \ge \left\lceil 2 + \tfrac{1}{6} \, \mathrm{length}(\overline{G}) \right\
 where $f(G)$ is the order of a largest induced forest and $\mathrm{length}(\overline{G})$ is the
 square root of the sum of the squared degrees of the complement.
 
+The statement assumes at least two vertices, since for $K_1$ the right side is $2$ while $f = 1$.
+
 The claim is false: for $K_7$ with a pendant vertex ($8$ vertices), $f = 3$, while the complement
 has degrees $6, 0$ and six times $1$, so the right side is $\lceil 2 + \sqrt{42}/6 \rceil = 4$.
 -/
 @[category research solved, AMS 5]
 theorem conjecture49 :
-    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
-      G.Connected →
+    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α] (G : SimpleGraph α)
+      [DecidableRel G.Adj], G.Connected →
       (⌈2 + Gᶜ.degreeL2Norm / 6⌉ : ℤ) ≤ G.largestInducedForestSize := by
   sorry
 

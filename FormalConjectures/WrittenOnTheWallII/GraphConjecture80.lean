@@ -41,13 +41,16 @@ where $\mathrm{tree}(G)$ is the order of a largest induced tree, $M$ is the set 
 maximum degree in the complement $\overline{G}$, and $N(M)$ is the set of vertices adjacent in $G$
 to a vertex of $M$.
 
+The statement assumes at least two vertices, since for $K_1$ the right side is $2$ while
+$\mathrm{tree}(K_1) = 1$.
+
 The claim is false already for $K_4$: $\mathrm{tree}(K_4) = 2$, while $M$ is all four vertices, so
 the right side is $\lceil \sqrt{2 \sqrt{5}} \rceil = 3$.
 -/
 @[category research solved, AMS 5]
 theorem conjecture80 :
-    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
-      G.Connected →
+    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α] (G : SimpleGraph α)
+      [DecidableRel G.Adj], G.Connected →
       let M := Finset.univ.filter fun v => Gᶜ.degree v = Gᶜ.maxDegree
       let NM := Finset.univ.filter fun v => ∃ u ∈ M, G.Adj u v
       (⌈Real.sqrt (2 * Real.sqrt (NM.card + 1))⌉ : ℤ) ≤ G.largestInducedTreeSize := by

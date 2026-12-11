@@ -40,14 +40,16 @@ $$f(G) \ge \left\lceil \left(\mathrm{dd}(G) + 1 + (n \bmod \Delta(G))\right) / 2
 where $f(G)$ is the order of a largest induced forest, $\mathrm{dd}(G)$ is the number of distinct
 degrees, and $\Delta(G)$ is the maximum degree.
 
+The statement assumes at least two vertices, since $\Delta(K_1) = 0$ and $n \bmod 0$ is undefined.
+
 The claim is false. Take the vertices $0, \dots, 8$ and the edges $02, 04, 06, 07, 08, 13, 15, 17,
 18, 24, 26, 27, 28, 35, 38, 46, 47, 48, 67, 68, 78$. Here $f = 4$, there are $6$ distinct degrees,
 and $\Delta = 7$, so the right side is $\lceil 9/2 \rceil = 5$.
 -/
 @[category research solved, AMS 5]
 theorem conjecture52 :
-    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
-      G.Connected →
+    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α] (G : SimpleGraph α)
+      [DecidableRel G.Adj], G.Connected →
       let dd := (Finset.univ.image fun v => G.degree v).card
       (⌈((dd + 1 + Fintype.card α % G.maxDegree : ℕ) : ℝ) / 2⌉ : ℤ) ≤
         G.largestInducedForestSize := by

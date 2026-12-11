@@ -40,13 +40,16 @@ $$\mathrm{tree}(G) \ge \left\lceil \sqrt{2 \left(1 + \sqrt{|N(A)|}\right)} \righ
 where $\mathrm{tree}(G)$ is the order of a largest induced tree, $A$ is the set of vertices of
 minimum degree, and $N(A)$ is the set of vertices adjacent to a vertex of $A$.
 
-The claim is false already for $K_3$: $\mathrm{tree}(K_3) = 2$, while $|N(A)| = 3$, so the right
-side is $\lceil \sqrt{2 + 2\sqrt{3}} \rceil = 3$.
+The statement assumes at least two vertices, since for $K_1$ the right side is $2$ while
+$\mathrm{tree}(K_1) = 1$.
+
+The claim is false already for $K_2$: $\mathrm{tree}(K_2) = 2$, while $|N(A)| = 2$, so the right
+side is $\lceil \sqrt{2 + 2\sqrt{2}} \rceil = 3$.
 -/
 @[category research solved, AMS 5]
 theorem conjecture81 :
-    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
-      G.Connected →
+    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α] (G : SimpleGraph α)
+      [DecidableRel G.Adj], G.Connected →
       let A := Finset.univ.filter fun v => G.degree v = G.minDegree
       let NA := Finset.univ.filter fun v => ∃ u ∈ A, G.Adj u v
       (⌈Real.sqrt (2 * (1 + Real.sqrt NA.card))⌉ : ℤ) ≤ G.largestInducedTreeSize := by
