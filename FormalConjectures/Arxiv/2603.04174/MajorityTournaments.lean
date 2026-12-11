@@ -24,8 +24,8 @@ public import FormalConjecturesUtil
 Take `2k - 1` linear orders of `{1, …, n}`. The `k`-majority tournament has an edge from `u` to `v`
 if `u` precedes `v` in at least `k` of the orders. Choose the orders uniformly at random. Let
 `X(n, k)` be the size of the largest transitive subtournament, and let `r_k` be the infimum of the
-`α` such that `E[X(n, k)] ≤ n ^ α` for all large `n`. The paper shows `r_k < 1` for every `k`
-and conjectures that `r_k` is at most a constant times `1 / k`.
+`α` such that `E[X(n, k)] ≤ n ^ α` for all large `n`. The paper shows `r_k < 1` for every `k ≥ 2`
+(for `k = 1` a single order is transitive, so `r_1 = 1`) and conjectures that `r_k` is at most a constant times `1 / k`.
 
 *Reference:* [arxiv/2603.04174](https://arxiv.org/abs/2603.04174)
 **On Ramsey Properties of k-Majority Tournaments**
