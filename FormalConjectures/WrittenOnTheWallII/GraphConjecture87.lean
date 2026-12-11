@@ -39,19 +39,18 @@ claims that for a simple connected graph $G$,
 $$b(G) \le 1 + \lambda_{\min}(G) + \Delta(\overline{G}),$$
 where $b(G)$ is the order of a largest induced bipartite subgraph, $\lambda_{\min}(G)$ is the
 smallest $\lambda(v)$, where $\lambda(v)$ is the independence number of the subgraph induced by the
-neighbours of $v$, and $\Delta(\overline{G})$ is the maximum degree of the complement. The minimum
-is attained, so the claim says that some vertex $v$ satisfies the bound with $\lambda(v)$ in place
-of $\lambda_{\min}(G)$.
+neighbours of $v$, and $\Delta(\overline{G})$ is the maximum degree of the complement. Equivalently,
+every vertex $v$ satisfies the bound with $\lambda(v)$ in place of $\lambda_{\min}(G)$.
 
 The claim is false. Take the vertices $0, \dots, 8$ and the edges $04, 05, 06, 07, 08, 14, 15, 16,
 18, 25, 26, 27, 28, 35, 36, 37, 38, 47, 48$. Here $b = 8$, $\lambda_{\min} = 2$ and
-$\Delta(\overline{G}) = 4$, so the right side is $7$.
+$\Delta(\overline{G}) = 4$, so the right side is $7$ at vertex $4$, where $\lambda(4) = 2$.
 -/
 @[category research solved, AMS 5]
 theorem conjecture87 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected →
-      ∃ v, G.b ≤ 1 + indepNeighborsCard G v + Gᶜ.maxDegree := by
+      ∀ v, G.b ≤ 1 + indepNeighborsCard G v + Gᶜ.maxDegree := by
   sorry
 
 end WrittenOnTheWallII.GraphConjecture87
