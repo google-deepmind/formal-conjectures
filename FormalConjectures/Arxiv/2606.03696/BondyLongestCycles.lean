@@ -25,12 +25,14 @@ public import FormalConjecturesUtil
   **Longest cycles and Dirac-type results in highly connected graphs**
   by *Jie Ma, Bo Ning, Ziyuan Zhao*, where this is Conjecture 1.
 - [Bo80] Bondy, J. A., Longest paths and cycles in graphs of high degree. (1980).
+- [Fa90] Fan, G., *Long cycles and the codiameter of a graph. I*. J. Combin. Theory Ser. B
+  49(2) (1990), 151-180.
 
 Take a `k`-connected graph with a large minimum degree. Bondy says that the graph outside any
 longest cycle holds no long path.
 
 The case `k = 1` is Dirac's theorem and the case `k = 2` is the theorem of Nash-Williams. The
-case `k = 3` is proved. The cases `k ≥ 4` are open.
+cases `k = 3` and `k = 4` are proved. The cases `k ≥ 5` with `n < 5k^2 + 7k` remain open.
 -/
 
 @[expose] public section
@@ -56,9 +58,9 @@ because subtraction on `ℕ` is truncated. The two forms agree for `k ≥ 1`.
 
 A longest cycle is a cycle whose length is the circumference of `G`.
 -/
-@[category research open, AMS 5]
+@[category research open, question, AMS 5]
 theorem bondy_conjecture :
-    answer(sorry) ↔ ∀ (k : ℕ), 1 ≤ k → ∀ (V : Type) [Fintype V] [DecidableEq V]
+    ∀ (k : ℕ), 1 ≤ k → ∀ (V : Type) [Fintype V] [DecidableEq V]
       (G : SimpleGraph V) [DecidableRel G.Adj], IsKConnected G k →
       ((Fintype.card V : ℝ) + k * (k - 1)) / (k + 1) ≤ G.minDegree →
       ∀ (a : V) (C : G.Walk a a), C.IsCycle → C.length = G.circumference →
@@ -101,6 +103,35 @@ theorem bondy_conjecture.variants.three {G : SimpleGraph V} [DecidableRel G.Adj]
   sorry
 
 /--
+The case $k = 4$ holds for all finite orders $n$, combining [Fa90] with Theorem 6.1 of
+[arxiv/2606.03696].
+-/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000066&version=1"]
+theorem bondy_conjecture.variants.four {G : SimpleGraph V} [DecidableRel G.Adj]
+    (hG : IsKConnected G 4) (hd : ((Fintype.card V : ℝ) + 12) / 5 ≤ G.minDegree)
+    {a : V} (C : G.Walk a a) (hC : C.IsCycle) (hlong : C.length = G.circumference)
+    (u v : offWalk C) (P : (G.induce (offWalk C)).Walk u v) (hP : P.IsPath) :
+    P.support.length + 1 ≤ 4 := by
+  sorry
+
+/--
+**Theorem 1.1 (Ma-Ning-Zhao, 2026), explicit threshold.** Bondy's conjecture holds when
+$n \geq 5k^2 + 7k$. This value of $n_k$ is given after Theorem 1.1 and in its reduction
+from Theorem 2.2.
+-/
+@[category research solved, AMS 5]
+theorem bondy_conjecture.variants.large_explicit :
+    ∀ k : ℕ, 1 ≤ k → ∀ (V : Type) [Fintype V] [DecidableEq V]
+      (G : SimpleGraph V) [DecidableRel G.Adj],
+      5 * k ^ 2 + 7 * k ≤ Fintype.card V → IsKConnected G k →
+      ((Fintype.card V : ℝ) + k * (k - 1)) / (k + 1) ≤ G.minDegree →
+      ∀ (a : V) (C : G.Walk a a), C.IsCycle → C.length = G.circumference →
+      ∀ (u v : offWalk C) (P : (G.induce (offWalk C)).Walk u v), P.IsPath →
+        P.support.length + 1 ≤ k := by
+  sorry
+
+/--
 **Theorem 1.1 (Ma-Ning-Zhao, 2026).** The conjecture holds for every graph with enough
 vertices. The full conjecture, for graphs of every size, stays open.
 -/
@@ -112,6 +143,7 @@ theorem bondy_conjecture.variants.large :
       ∀ (a : V) (C : G.Walk a a), C.IsCycle → C.length = G.circumference →
       ∀ (u v : offWalk C) (P : (G.induce (offWalk C)).Walk u v), P.IsPath →
         P.support.length + 1 ≤ k := by
-  sorry
+  intro k hk
+  exact ⟨5 * k ^ 2 + 7 * k, bondy_conjecture.variants.large_explicit k hk⟩
 
 end Arxiv.«2606.03696»
