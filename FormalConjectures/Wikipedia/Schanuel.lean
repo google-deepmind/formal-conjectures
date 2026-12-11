@@ -46,12 +46,22 @@ degree exactly when at least one of the two numbers is transcendental. -/
 theorem one_le_trdeg_adjoin_union_range_iff (z : Fin 1 → ℂ) :
     1 ≤ Algebra.trdeg ℚ (adjoin ℚ (Set.range z ∪ Set.range (Complex.exp ∘ z))) ↔
       Transcendental ℚ (z 0) ∨ Transcendental ℚ (Complex.exp (z 0)) := by
-  rw [Cardinal.one_le_iff_ne_zero, Ne, trdeg_eq_zero_iff,
-    IntermediateField.isAlgebraic_adjoin_iff_isAlgebraic]
-  simp only [Set.forall_mem_union, Set.forall_mem_range, Function.comp_apply, Transcendental]
-  have h (p : Fin 1 → Prop) : (∀ i, p i) ↔ p 0 :=
-    ⟨fun f => f 0, fun f i => by simpa only [Subsingleton.elim i 0] using f⟩
-  rw [h, h, not_and_or]
+  rw [Cardinal.one_le_iff_ne_zero, Ne, trdeg_eq_zero_iff]
+  erw [IntermediateField.isAlgebraic_adjoin_iff_isAlgebraic ℚ ℂ]
+  have h : (∀ w ∈ Set.range z ∪ Set.range (Complex.exp ∘ z), IsAlgebraic ℚ w) ↔
+      IsAlgebraic ℚ (z 0) ∧ IsAlgebraic ℚ (Complex.exp (z 0)) := by
+    constructor
+    · intro ha
+      exact ⟨ha _ (Or.inl ⟨0, rfl⟩), ha _ (Or.inr ⟨0, rfl⟩)⟩
+    · intro ha w hw
+      change w ∈ Set.range z ∨ w ∈ Set.range (Complex.exp ∘ z) at hw
+      rcases hw with h₁ | h₂
+      · obtain ⟨i, rfl⟩ := h₁
+        simpa only [Subsingleton.elim i 0] using ha.1
+      · obtain ⟨i, rfl⟩ := h₂
+        simpa only [Subsingleton.elim i 0, Function.comp_apply] using ha.2
+  rw [h]
+  exact not_and_or
 
 /-- The one-variable case of Schanuel's conjecture is equivalent to Hermite–Lindemann. -/
 @[category API, AMS 11 33]
