@@ -66,6 +66,8 @@ theorem a_3 : a 3 = 2 := a_of_isLeast <| by decide
 @[category test, AMS 11]
 theorem a_4 : a 4 = 1 := a_of_isLeast <| by decide
 
+/-- A covering congruence gives a proper divisor of the Riesel expression. -/
+@[category API, AMS 11]
 private theorem riesel_of_cover {m p q r : ℕ} (hr : m % q = r)
     (hq : 2 ^ q ≡ 1 [MOD p]) (hres : 509203 * 2 ^ r ≡ 1 [MOD p])
     (hp : 2 ≤ p) (hp' : p < 509202) : ¬ (509203 * 2 ^ m - 1).Prime := by
