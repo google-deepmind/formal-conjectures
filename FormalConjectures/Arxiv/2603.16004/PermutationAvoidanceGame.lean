@@ -63,8 +63,41 @@ inductive IsNPosition (n k : ℕ) : Set (Equiv.Perm (Fin n)) → Prop
 
 end
 
+/-- The reverse of a pattern: the pattern read from right to left. -/
+def reversePattern {k : ℕ} (p : Equiv.Perm (Fin k)) : Equiv.Perm (Fin k) :=
+  Fin.revPerm.trans p
+
+/-- The permutations of `X` that avoid the pattern `p`. -/
+def avoiding {n k : ℕ} (X : Set (Equiv.Perm (Fin n))) (p : Equiv.Perm (Fin k)) :
+    Set (Equiv.Perm (Fin n)) :=
+  {σ ∈ X | ¬ Contains σ p}
+
+/-- The reverse strategy wins from `X` with Player I to move: after every legal move `p` of Player I,
+the reverse pattern of `p` is a legal move in the resulting position, and the reverse strategy wins
+again from the position after that reply. This is the least fixed point, which is the same as
+winning in the finite game, since every legal move strictly shrinks the finite position. -/
+inductive ReverseStrategyWins (n k : ℕ) : Set (Equiv.Perm (Fin n)) → Prop
+  | intro (X : Set (Equiv.Perm (Fin n)))
+      (hlegal : ∀ p : Equiv.Perm (Fin k), (∃ σ ∈ X, Contains σ p) →
+        ∃ σ ∈ avoiding X p, Contains σ (reversePattern p))
+      (hrec : ∀ p : Equiv.Perm (Fin k), (∃ σ ∈ X, Contains σ p) →
+        ReverseStrategyWins n k (avoiding (avoiding X p) (reversePattern p))) :
+      ReverseStrategyWins n k X
+
+/-- **Conjecture 2.9.** For every pattern length `k ≥ 3` and all sufficiently large `n`, the reverse
+strategy wins for Player II in the game started from all permutations of length `n`: whatever
+pattern Player I chooses, Player II may answer with its reverse. This is stronger than the
+statement that the starting position is a `P`-position, since Player II is allowed any winning reply
+there. By Proposition 2.7, at `k = 4` and `n = 5` the starting position is a `P`-position but the
+reverse strategy fails. -/
+@[category research open, AMS 5 91]
+theorem reverse_strategy_wins (k : ℕ) (hk : 3 ≤ k) :
+    ∃ n₀, ∀ n ≥ n₀, ReverseStrategyWins n k Set.univ := by
+  sorry
+
 /-- For every pattern length `k ≥ 3`, the second player wins the game started from all permutations
-of length `n`, for all sufficiently large `n`. -/
+of length `n`, for all sufficiently large `n`. The paper gives this as a consequence of
+Conjecture 2.9 (`reverse_strategy_wins`). -/
 @[category research open, AMS 5 91]
 theorem second_player_wins (k : ℕ) (hk : 3 ≤ k) :
     ∃ n₀, ∀ n ≥ n₀, IsPPosition n k Set.univ := by
