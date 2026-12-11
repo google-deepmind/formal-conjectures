@@ -43,10 +43,12 @@ def IsPrimitiveLine (α δ : GaussianInt) : Prop :=
 
 /--
 The `n` consecutive Gaussian integers `α + k δ, …, α + (k + n - 1) δ` of the line have the property
-that none of them is coprime to all the others.
+that none of them is coprime to all the others. A run has at least two terms, matching the
+minimum length in the definition of `g_L`; this excludes the empty run, for which the condition
+holds vacuously.
 -/
 def IsPillaiRun (α δ : GaussianInt) (n : ℕ) (k : ℤ) : Prop :=
-  ∀ i ∈ Finset.range n, ∃ j ∈ Finset.range n, j ≠ i ∧
+  2 ≤ n ∧ ∀ i ∈ Finset.range n, ∃ j ∈ Finset.range n, j ≠ i ∧
     ¬ IsCoprime (linePoint α δ (k + i)) (linePoint α δ (k + j))
 
 /--
