@@ -101,4 +101,12 @@ theorem erdos_831.variants.szekeres (x₁ x₂ x₃ : ℝ²)
       (circleRadii ({x₁, x₂, x₃, x₄} : Set ℝ²)).ncard = 1 := by
   sorry
 
+/-- Among sets of five points in the Euclidean plane with no three collinear and no four
+concyclic, the minimum number of distinct circumradii is four.
+See [the preprint](https://doi.org/10.5281/zenodo.24939293). -/
+@[category research solved, AMS 51 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000030"]
+theorem erdos_831.variants.h_five : h 5 = 4 := by
+  sorry
+
 end Erdos831
