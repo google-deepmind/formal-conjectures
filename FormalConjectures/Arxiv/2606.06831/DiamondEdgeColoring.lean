@@ -44,19 +44,23 @@ open SimpleGraph
 variable {V : Type*}
 
 /-- An edge coloring `c` of `G` is a D-coloring if it is proper and every diamond subgraph is
-rainbow. The colors are values of `c` on the edges of `G`, written as unordered pairs.
+rainbow. The coloring is a function on the edges of `G`, that is on the subtype `G.edgeSet`, so
+that a graph with no edges has the empty coloring and uses no colors.
 
 A diamond has a vertex pair `a, b` joined to two vertices `x, y`, with `a ~ b`, and `x`, `y` both
 adjacent to `a` and `b`. Its only pairs of disjoint edges are `ax, by` and `ay, bx`; all other pairs
 of edges meet and are separated by properness. -/
-def IsDColoring (G : SimpleGraph V) {k : ℕ} (c : Sym2 V → Fin k) : Prop :=
-  (∀ u v w, G.Adj u v → G.Adj u w → v ≠ w → c s(u, v) ≠ c s(u, w)) ∧
-  ∀ a b x y, G.Adj a b → G.Adj a x → G.Adj a y → G.Adj b x → G.Adj b y → x ≠ y →
-    c s(a, x) ≠ c s(b, y) ∧ c s(a, y) ≠ c s(b, x)
+def IsDColoring (G : SimpleGraph V) {k : ℕ} (c : G.edgeSet → Fin k) : Prop :=
+  (∀ u v w (huv : G.Adj u v) (huw : G.Adj u w), v ≠ w →
+    c ⟨s(u, v), G.mem_edgeSet.mpr huv⟩ ≠ c ⟨s(u, w), G.mem_edgeSet.mpr huw⟩) ∧
+  ∀ a b x y (hax : G.Adj a x) (hay : G.Adj a y) (hbx : G.Adj b x) (hby : G.Adj b y),
+    G.Adj a b → x ≠ y →
+    c ⟨s(a, x), G.mem_edgeSet.mpr hax⟩ ≠ c ⟨s(b, y), G.mem_edgeSet.mpr hby⟩ ∧
+    c ⟨s(a, y), G.mem_edgeSet.mpr hay⟩ ≠ c ⟨s(b, x), G.mem_edgeSet.mpr hbx⟩
 
 /-- The D-chromatic index of `G`: the least number of colors in a D-coloring. -/
 noncomputable def dChromaticIndex (G : SimpleGraph V) : ℕ :=
-  sInf {k | ∃ c : Sym2 V → Fin k, IsDColoring G c}
+  sInf {k | ∃ c : G.edgeSet → Fin k, IsDColoring G c}
 
 /--
 **Conjecture 1.4** of the paper: every finite graph of maximum degree `Δ` has D-chromatic index at
