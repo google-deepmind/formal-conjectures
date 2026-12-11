@@ -25,7 +25,9 @@ For `n ≥ 2`, let `P(n)` be the set of all prime divisors of the integers in th
 `n, n ^ 2 - 1, (n ^ 2 - 1) ^ 2 - 1, …`. Penkov and Stoll ask whether `P(n)` determines `n`
 uniquely among integers that are not of the form `m ^ 2 - 1` with `m ≥ 2`. The question comes from
 the structure theory of infinite-dimensional Lie algebras. They show that the sets `P(n)` separate
-all integers up to `2 ^ 29`.
+all such admissible seeds up to `2 ^ 29` (Theorem 3.3, with the restricted meaning of separation in
+Definition 3.1). The restriction on the seeds matters: for instance `P(2) = P(3)`, since
+`3 = 2 ^ 2 - 1` and each prime dividing the initial term recurs two steps later.
 
 *Reference:* [arxiv/2502.11929](https://arxiv.org/abs/2502.11929)
 **Prime numbers and dynamics of the polynomial $x^2-1$**
@@ -41,12 +43,14 @@ of `n` under `x ↦ x ^ 2 - 1`. -/
 def primeDivisorsOfOrbit (n : ℕ) : Set ℕ :=
   {p | p.Prime ∧ ∃ k : ℕ, p ∣ (fun x : ℕ ↦ x ^ 2 - 1)^[k] n}
 
-/-- Question of Penkov and Stoll: if `n, m ≥ 2` are not of the form `a ^ 2 - 1` with `a ≥ 2`, and
-`P(n) = P(m)`, is `n = m`? -/
-@[category research open, AMS 11 37]
-theorem primeDivisorsOfOrbit_injective (n m : ℕ) (hn : 2 ≤ n) (hm : 2 ≤ m)
-    (hn' : ¬ ∃ a : ℕ, 2 ≤ a ∧ n = a ^ 2 - 1) (hm' : ¬ ∃ a : ℕ, 2 ≤ a ∧ m = a ^ 2 - 1)
-    (h : primeDivisorsOfOrbit n = primeDivisorsOfOrbit m) : n = m := by
+/-- Question 1.1 of Penkov and Stoll: is it true that for all `n, m ≥ 2` that are not of the form
+`a ^ 2 - 1` with `a ≥ 2`, `P(n) = P(m)` implies `n = m`? A negative answer would negate the whole
+universal statement. -/
+@[category research open, question, AMS 11 37]
+theorem primeDivisorsOfOrbit_injective :
+    ∀ n m : ℕ, 2 ≤ n → 2 ≤ m → (¬ ∃ a : ℕ, 2 ≤ a ∧ n = a ^ 2 - 1) →
+      (¬ ∃ a : ℕ, 2 ≤ a ∧ m = a ^ 2 - 1) →
+      primeDivisorsOfOrbit n = primeDivisorsOfOrbit m → n = m := by
   sorry
 
 end Arxiv.«2502.11929»
