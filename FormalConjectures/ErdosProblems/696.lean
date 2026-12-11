@@ -22,8 +22,10 @@ public import FormalConjecturesUtil
 
 *References:*
 * [erdosproblems.com/696](https://www.erdosproblems.com/696)
-* [Lean proof](https://github.com/davidturturean/erdos-696/blob/4fa1bf2c6ff6f2e0c7024f814614c7455404fdd3/Erdos696/Main.lean#L35), assuming
+* [Turturean's original formalization](https://github.com/davidturturean/erdos-696/blob/4fa1bf2c6ff6f2e0c7024f814614c7455404fdd3/Erdos696/Main.lean#L35), assuming
   the Siegel-Walfisz theorem, the Brun-Titchmarsh inequality, and Mertens' theorem as custom axioms.
+* [Banthia's completed proof and report](https://github.com/anotb/erdos-696-palomar/releases/tag/v0.1.0),
+  completing the analytic inputs and transporting the result to the definitions below.
 -/
 
 @[expose] public section
@@ -74,7 +76,8 @@ Is it true that $H(n)/h(n)\to \infty$ for almost all $n$?
 Formalised as: for every threshold $M$, the set of $n$ with $h(n) > 0$ and $H(n)/h(n) > M$
 has natural density $1$. This is false: in fact, $H(n)/h(n) = 2 + o(1)$ for almost all $n$.
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000053&version=1"]
 theorem erdos_696 :
     ¬ ∀ M : ℝ,
       {n : ℕ | (h n : ℝ) > 0 ∧ (H n : ℝ) / (h n : ℝ) > M}.HasDensity 1 := by
