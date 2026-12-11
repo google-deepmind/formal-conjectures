@@ -77,11 +77,10 @@ Hardy and Littlewood, where $c_1 = 1$ [Co26, §3.4.5]. -/
 theorem moment_isEquiv₁ : moment 1 ~[atTop] fun T ↦ T.log := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- The asymptotic behaviour of the second moment of the Riemann zeta function was proved by
 Ingham [In26], where $c_2 = 1/(2\pi^2)$. -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/ChironTheCentaur/rh-lab-zeta-moments/blob/ee6e00e6142b575ef424a38df8d8f1d794d63910/ZetaMomentsFC/Ingham.lean#L51"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000010"]
 theorem moment_isEquiv₂ : moment 2 ~[atTop] fun T ↦ (1 / (2 * π ^ 2)) * T.log ^ 4 := by
   sorry
 
