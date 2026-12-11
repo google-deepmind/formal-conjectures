@@ -48,8 +48,8 @@ def B (n : ℕ) : ℤ := (gaussProd n).im
 /-- Appending the final Gaussian factor gives the product recurrence. -/
 @[category API, AMS 11]
 theorem gaussProd_succ (n : ℕ) :
-    gaussProd (n + 1) = gaussProd n * (⟨1, ((n + 1 : ℕ) : ℤ)⟩ : GaussianInt) := by
-  exact Finset.prod_Icc_succ_top (by omega) _
+    gaussProd (n + 1) = gaussProd n * (⟨1, ((n + 1 : ℕ) : ℤ)⟩ : GaussianInt) :=
+  Finset.prod_Icc_succ_top (by omega) _
 
 /-- The real-part recurrence for the Gaussian product. -/
 @[category API, AMS 11]
@@ -71,7 +71,7 @@ noncomputable def x (n : ℕ) : ℚ := (B n : ℚ) / (A n : ℚ)
 Stated as $A_n \mid B_n$ rather than as `∃ m : ℤ, x n = m`, so that it still says the right
 thing if $A_n$ were ever $0$. There $x_n$ is a pole of the tangent rather than an integer, but
 `(B n : ℚ) / 0` is `0` in Lean and would count as one. The two agree whenever $A_n \neq 0$,
-which holds for every $n \leq 3000$. -/
+which holds for all positive $n$ by [AMM08, Corollary 2.7], and for $n=0$ by the empty product. -/
 def IsIntegerValue (n : ℕ) : Prop := A n ∣ B n
 
 instance (n : ℕ) : Decidable (IsIntegerValue n) := by unfold IsIntegerValue; infer_instance
@@ -99,9 +99,9 @@ theorem isIntegerValue_iff_exists_intCast {n : ℕ} (hA : A n ≠ 0) :
 $$x_n = \tan(\arctan 1 + \arctan 2 + \cdots + \arctan n)$$
 is not an integer.
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem tan_arctan_sum_not_integer :
-    answer(sorry) ↔ ∀ n : ℕ, 5 ≤ n → ¬ IsIntegerValue n := by
+    ∀ n : ℕ, 5 ≤ n → ¬ IsIntegerValue n := by
   sorry
 
 /-- $x_n$ satisfies $x_1 = 1$ and $x_n = \dfrac{x_{n-1} + n}{1 - n x_{n-1}}$, which is the
@@ -132,6 +132,7 @@ noncomputable def angleSum (n : ℕ) : ℝ := ∑ k ∈ Finset.Icc 1 n, Real.arc
 pole of the tangent rather than a large value, and is counted in, reading $|x_n|$ as infinite. -/
 def exceptional : Set ℕ := {n | 5 ≤ n ∧ (A n = 0 ∨ ((n : ℚ) / 2 + 1 < |x n|))}
 
+set_option linter.style.formal_proof_palomar false in
 /--
 An integer value is divisible in a way that forces it to be large: if $x_n = m$ then
 $K_n \mid 1 + m^2$, and $|m| \geq \sqrt{K_n - 1}$ once $K_n > 1$.
@@ -144,6 +145,7 @@ theorem kernel_dvd_of_eq_intCast {n : ℕ} (hn : 1 ≤ n) (hA : A n ≠ 0) {m : 
       (1 < kernel n → Real.sqrt ((kernel n : ℝ) - 1) ≤ |(m : ℝ)|) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Every exceptional index sits close to a multiple of $\pi/2$ in angle. -/
 @[category research solved, AMS 11, formal_proof using lean4 at
   "https://github.com/AxiomMath/TanArctan/blob/5382d3c20ee3f30e2cbd84362eb07a7e93250348/output/solution.lean#L453"]
@@ -151,6 +153,7 @@ theorem exists_near_half_pi {n : ℕ} (hn : n ∈ exceptional) :
     ∃ j : ℤ, |angleSum n - (j : ℝ) * (Real.pi / 2)| < 2 / (n : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- The exceptional indices are sparse: $\#(E \cap [1,N]) = O(\log N)$. This is the sense in
 which integer values are rare, and it is what [Ono26] proves. -/
 @[category research solved, AMS 11, formal_proof using lean4 at
