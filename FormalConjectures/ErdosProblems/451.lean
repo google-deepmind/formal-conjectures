@@ -262,26 +262,6 @@ theorem primeProduct_upper_bound_fails_at_two : primeProduct 2 < least 2 := by
   rw [least_two]
   decide
 
-/-- The eventual quantitative lower bound of van Doorn and Tang [vDTa26]. -/
-def VanDoornTangLower : Prop :=
-  ∃ K : ℕ, ∀ k : ℕ, K ≤ k →
-    Real.exp ((Real.log (k : ℝ)) ^ 2 /
-      (20 * Real.log (Real.log (k : ℝ)))) < (least k : ℝ)
-
-/-- Equivalent uniform formulation: every admissible candidate exceeds the bound. -/
-@[category API, AMS 11]
-theorem vanDoornTangLower_iff_all_admissible : VanDoornTangLower ↔
-    ∃ K : ℕ, ∀ k : ℕ, K ≤ k → ∀ n : ℕ, Admissible k n →
-      Real.exp ((Real.log (k : ℝ)) ^ 2 /
-        (20 * Real.log (Real.log (k : ℝ)))) < (n : ℝ) := by
-  constructor
-  · rintro ⟨K, hK⟩
-    refine ⟨K, ?_⟩
-    intro k hk n hn
-    exact lt_of_lt_of_le (hK k hk) (by exact_mod_cast least_le hn)
-  · rintro ⟨K, hK⟩
-    exact ⟨K, fun k hk => hK k hk (least k) (least_admissible k)⟩
-
 /--
 Estimate $n_k$, the smallest integer $>2k$ such that
 $\prod_{1\leq i\leq k}(n_k-i)$ has no prime factor in $(k,2k)$.
@@ -310,7 +290,10 @@ Van Doorn and Tang [vDTa26] proved that
 $n_k>\exp((\log k)^2/(20\log\log k))$ for all sufficiently large $k$.
 -/
 @[category research solved, AMS 11]
-theorem erdos_451.variants.van_doorn_tang : VanDoornTangLower := by
+theorem erdos_451.variants.van_doorn_tang :
+    ∃ K : ℕ, ∀ k : ℕ, K ≤ k →
+      Real.exp ((Real.log (k : ℝ)) ^ 2 /
+        (20 * Real.log (Real.log (k : ℝ)))) < (least k : ℝ) := by
   sorry
 
 end Erdos451
