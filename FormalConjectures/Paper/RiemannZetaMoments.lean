@@ -73,7 +73,8 @@ theorem moment_isEquiv (k : ℕ) : ∃ c > (0 : ℝ),
 
 /-- The asymptotic behaviour of the first moment of the Riemann zeta function was proved by
 Hardy and Littlewood, where $c_1 = 1$ [Co26, §3.4.5]. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000010"]
 theorem moment_isEquiv₁ : moment 1 ~[atTop] fun T ↦ T.log := by
   sorry
 
