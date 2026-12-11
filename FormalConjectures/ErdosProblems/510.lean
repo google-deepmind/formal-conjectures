@@ -48,7 +48,7 @@ sets $A$ of positive integers with $\sum_{n\in A}\cos(n\theta) > -\varepsilon |A
 every $\theta$.
 -/
 @[category research solved, question, AMS 11, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000032"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000032&version=1"]
 theorem erdos_510 :
     ¬ ∃ (c : ℝ) (hc : 0 < c),
       ∀ᶠ N in atTop, ∀ (A : Finset ℕ), 0 ∉ A → #A = N →
