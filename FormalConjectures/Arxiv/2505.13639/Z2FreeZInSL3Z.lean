@@ -35,7 +35,7 @@ by *Sami Douba, Dmitry Kubrak, Konstantinos Tsouvalas*
 namespace Arxiv.«2505.13639»
 
 /-- Open question: does `SL₃(ℤ)` contain a subgroup isomorphic to the free product `ℤ² ∗ ℤ`? -/
-@[category research open, AMS 20]
+@[category research open, question, AMS 20]
 theorem exists_subgroup_z2_free_z_sl3z :
     ∃ H : Subgroup (Matrix.SpecialLinearGroup (Fin 3) ℤ),
       Nonempty (H ≃* (Monoid.Coprod (Multiplicative (ℤ × ℤ)) (Multiplicative ℤ))) := by
