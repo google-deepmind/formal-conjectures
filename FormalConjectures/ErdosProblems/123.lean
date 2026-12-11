@@ -97,7 +97,36 @@ Erdős and Lewin [ErLe96] proved this conjecture when $a = 3$, $b = 5$, and $c =
 -/
 @[category research solved, AMS 11]
 theorem erdos_123.variants.erdos_lewin_3_5_7 :
-    IsDComplete (↑(powers 3) * ↑(powers 5) * ↑(powers 7)) := by sorry
+    IsDComplete (↑(powers 3) * ↑(powers 5) * ↑(powers 7)) := by
+  -- Instantiate the general theorem, ported in `FormalConjecturesForMathlib.NumberTheory.Erdos123`.
+  have h := Erdos123Port.erdos_123 3 5 7 (by norm_num) (by norm_num) (by norm_num)
+    ⟨by decide, by decide, by decide⟩
+  -- The port's smooth set is the product of the three power submonoids.
+  have hset : Erdos123Port.Smooth3 3 5 7 =
+      ↑(powers 3) * ↑(powers 5) * ↑(powers 7) := by
+    ext x
+    simp only [Erdos123Port.Smooth3, Set.mem_setOf_eq]
+    constructor
+    · rintro ⟨k, l, m, rfl⟩
+      exact Set.mem_mul.2 ⟨3 ^ k * 5 ^ l,
+        Set.mem_mul.2 ⟨3 ^ k, Submonoid.mem_powers_iff.2 ⟨k, rfl⟩,
+          5 ^ l, Submonoid.mem_powers_iff.2 ⟨l, rfl⟩, rfl⟩,
+        7 ^ m, Submonoid.mem_powers_iff.2 ⟨m, rfl⟩, rfl⟩
+    · intro hx
+      obtain ⟨y, hy, z, hz, rfl⟩ := Set.mem_mul.1 hx
+      obtain ⟨a, ha, b, hb, rfl⟩ := Set.mem_mul.1 hy
+      obtain ⟨k, rfl⟩ := Submonoid.mem_powers_iff.1 ha
+      obtain ⟨l, rfl⟩ := Submonoid.mem_powers_iff.1 hb
+      obtain ⟨m, rfl⟩ := Submonoid.mem_powers_iff.1 hz
+      exact ⟨k, l, m, rfl⟩
+  -- Convert the port's `∃ N` form of d-completeness to the `∀ᶠ` form used here.
+  obtain ⟨N, hN⟩ := h
+  refine Filter.eventually_atTop.2 ⟨N, fun n hn => ?_⟩
+  obtain ⟨s, hmem, hprim, hsum⟩ := hN n hn
+  refine ⟨s, ?_, hprim, hsum⟩
+  intro x hx
+  rw [← hset]
+  exact hmem x hx
 
 /--
 A simpler case: the set of numbers of the form $2^k 3^l$ ($k, l ≥ 0$) is d-complete.
