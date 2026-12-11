@@ -115,8 +115,8 @@ theorem erdos_10.variants.two_pows :
   have power : ∀ k : ℕ, 2 ^ k ≡ a (f k) [MOD m] :=
     Nat.rec (by rfl) fun k h => (h.mul (Nat.ModEq.refl 2)).trans (cert (f k)).1.choose_spec
   intro hf; obtain ⟨b, hb⟩ := hf.bddAbove
-  refine (show ¬ m * b + r ≤ b by norm_num [m, r] <;> omega) (hb ⟨⟨m / 2 * b + r / 2, ?_⟩, ?_⟩)
-  · norm_num [m, r] <;> omega
+  refine (show ¬ m * b + r ≤ b by norm_num [m, r]; omega) (hb ⟨⟨m / 2 * b + r / 2, ?_⟩, ?_⟩)
+  · norm_num [m, r]; omega
   rintro ⟨p, s, hp, hc, he⟩
   obtain ⟨i, j, hs⟩ : ∃ i j, (s.map (2 ^ ·)).sum ≡ a i + a j [MOD m] := by
     rcases s with ⟨_ | ⟨x, _ | ⟨y, _ | ⟨_, t⟩⟩⟩⟩
@@ -125,7 +125,7 @@ theorem erdos_10.variants.two_pows :
     · exact ⟨f x, f y, by simpa using (power x).add (power y)⟩
     · change t.length + 3 ≤ 2 at hc; omega
   have h : p + (a i + a j) ≡ r [MOD m] := ((Nat.ModEq.refl p).add hs.symm).trans (by
-    rw [he]; change (m * b + r) % m = r % m; rw [Nat.add_mod] <;> simp)
+    rw [he]; change (m * b + r) % m = r % m; rw [Nat.add_mod]; simp)
   obtain ⟨d, _, hd, hm, hr, hn⟩ := (cert i).2 j
   have hdvd : d ∣ p := by
     simpa using (Nat.modEq_iff_dvd' (Nat.le_add_left _ _)).mp ((h.of_dvd hm).trans hr).symm
