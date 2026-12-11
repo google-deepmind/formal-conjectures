@@ -78,7 +78,11 @@ noncomputable def green_25.lower.answer : ℕ → ℝ := fun N ↦ Real.log N
 /-- The classical lower bound can be raised to $L(N) = \log N$ [XH26].
 If $r_3(N)$ is the Roth number, their finite bound gives at least $N - k r_3(N)$ even
 monochromatic sums of distinct elements. The quantitative Roth bound [KM24, Theorem 1.2]
-then yields the claim for $k = O(\log N)$. -/
+then yields the claim for $k = O(\log N)$.
+
+The [Lean formalization](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000005&version=1)
+proves the finite inequality unconditionally. Its deduction of the logarithmic lower bound
+assumes the Kelley–Meka quantitative Roth bound [KM24, Theorem 1.2]. -/
 @[category research solved, question value, AMS 5 11]
 theorem green_25.lower :
     (bestLower =o[atTop] green_25.lower.answer) ∧
