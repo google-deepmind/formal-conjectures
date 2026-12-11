@@ -16,8 +16,6 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
-public import Mathlib.LinearAlgebra.Matrix.Reindex
-public import Mathlib.LinearAlgebra.UnitaryGroup
 
 /-!
 # Open Quantum Problem 13: Mutually unbiased bases
