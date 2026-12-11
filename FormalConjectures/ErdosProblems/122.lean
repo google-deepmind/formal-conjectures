@@ -26,6 +26,8 @@ public import FormalConjecturesUtil
 - [Er97e] Erdős, Paul, *Some of my favourite unsolved problems*. Math. Japon. (1997), 527-537.
 - [EPS97] Erdős, P. and Pomerance, C. and Sárközy, A., *On locally repeated values of certain
   arithmetic functions. IV*. Ramanujan J. (1997), 227-241.
+  [PDF](https://math.dartmouth.edu/~carlp/PDF/paper112.pdf).
+- [Thomas Bloom’s clarification](https://www.erdosproblems.com/forum/thread/122#post-5061).
 -/
 
 @[expose] public section
@@ -43,46 +45,53 @@ since $n \le n + f(n) < x + F(x)$. -/
 noncomputable def count (f : ℕ → ℕ) (F : ℕ → ℝ) (x : ℕ) : ℕ :=
   {n : ℕ | (x : ℝ) < (n + f n : ℕ) ∧ ((n + f n : ℕ) : ℝ) < x + F x}.ncard
 
-/-- The property of $f$ in Erdős Problem 122: for every $F$ with $F(x) \to \infty$ and
+/-- A nondegenerate interpretation of the property in Erdős Problem 122: for every $F$ with $F(x) \to \infty$ and
 $F(n)/f(n) \to 0$ for almost all $n$, there are infinitely many $x$ with
 $\operatorname{count}(x) > C F(x)$, for every $C$.
 
 We read "there are infinitely many $x$ such that $\operatorname{count}(x)/F(x) \to \infty$" as
-$\limsup_{x} \operatorname{count}(x)/F(x) = \infty$. We require $F(x) \to \infty$ to exclude a
-degenerate case: if $F(x) < 1$ for all $x$, the interval $(x, x + F(x))$ contains no integer, so
-no $f$ has the property. -/
+$\limsup_{x} \operatorname{count}(x)/F(x) = \infty$. We use $F(x) \to \infty$ as a modeling
+convention, not as a verified hypothesis of the historical formulation. Without a restriction,
+the width $F(x)=1/(x+1)$ makes the interval empty of integers and gives $F(n)/f(n) \to 0$
+for every positive integer-valued $f$.
+The density-one interpretation is also a modeling convention; the ratio uses Lean’s division
+convention where $f(n)=0$. -/
 def Erdos122Property (f : ℕ → ℕ) : Prop :=
   ∀ F : ℕ → ℝ, Tendsto F atTop atTop → RatioTendsToZeroAlmostAll F f →
     ∀ C : ℝ, ∃ᶠ x in atTop, C * F x < count f F x
 
+/-- The class of number-theoretic functions requested in the question, to be determined. -/
+def erdos_122.answer : Set (ℕ → ℕ) := sorry
+
 /--
-For which number theoretic functions $f$ is it true that, for any $F(n)$ such that
-$F(n)/f(n)\to 0$ for almost all $n$, there are infinitely many $x$ such that
-$$\frac{\#\{ n\in \mathbb{N} : n+f(n)\in (x,x+F(x))\}}{F(x)}\to \infty?$$
+Characterize the functions $f$ for which, for every $F$ tending to infinity and satisfying
+$F(n)/f(n)\to 0$ on a density-one set, the normalized count of $n+f(n)$ falling in
+$(x,x+F(x))$ is arbitrarily large for infinitely many $x$.
+
+This records a nondegenerate reading of the corrected ratio discussed by Bloom. The
+growth condition on $F$ is not claimed as an exact transcription of [Er97] or [Er97e].
 -/
-@[category research open, AMS 11]
-theorem erdos_122 : {f : ℕ → ℕ | Erdos122Property f} = answer(sorry) := by
+@[category research open, question value, AMS 11]
+theorem erdos_122 : {f : ℕ → ℕ | Erdos122Property f} = erdos_122.answer := by
   sorry
 
-/-- Erdős, Pomerance and Sárközy [EPS97] proved the property for the divisor function
-$\tau(n)$. -/
+/--
+Erdős, Pomerance and Sárközy [EPS97, Theorem 1] proved that the multiplicity of
+$m+\omega(m)=n$ for positive integers $m$ is unbounded. This is not a claim about
+all interval-width functions $F$ for $\omega$ or for the divisor function.
+-/
 @[category research solved, AMS 11]
-theorem erdos_122.variants.divisor_count : Erdos122Property fun n ↦ n.divisors.card := by
+theorem erdos_122.variants.omega_fiber_unbounded :
+    ∀ C : ℕ, ∃ n : ℕ, C < {m : ℕ | 0 < m ∧ m + m.primeFactors.card = n}.ncard := by
   sorry
 
-/-- Erdős, Pomerance and Sárközy [EPS97] proved the property for $\omega(n)$, the number of
-distinct prime divisors of $n$. -/
-@[category research solved, AMS 11]
-theorem erdos_122.variants.omega : Erdos122Property fun n ↦ n.primeFactors.card := by
-  sorry
-
-/-- Erdős conjectured that the property fails for Euler's totient function $\phi(n)$. -/
-@[category research open, AMS 11]
+/-- Does the property in this formulation fail for Euler's totient function $\phi(n)$? -/
+@[category research open, question, AMS 11]
 theorem erdos_122.variants.totient : ¬ Erdos122Property Nat.totient := by
   sorry
 
-/-- Erdős conjectured that the property fails for the sum of divisors function $\sigma(n)$. -/
-@[category research open, AMS 11]
+/-- Does the property in this formulation fail for the sum of divisors function $\sigma(n)$? -/
+@[category research open, question, AMS 11]
 theorem erdos_122.variants.sigma : ¬ Erdos122Property fun n ↦ ∑ d ∈ n.divisors, d := by
   sorry
 
