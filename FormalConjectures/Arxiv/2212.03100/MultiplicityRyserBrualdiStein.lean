@@ -38,25 +38,20 @@ Ryser–Brualdi–Stein conjecture.
 
 namespace Arxiv.«2212.03100»
 
-/-- A Latin square of order `n` with symbols in `Fin n`: every row and every column is a
-permutation of the symbols. -/
-def IsLatinSquare {n : ℕ} (L : Fin n → Fin n → Fin n) : Prop :=
-  (∀ i, Function.Bijective (L i)) ∧ ∀ j, Function.Bijective (fun i => L i j)
-
 /-- A set of cells of an `n × n` grid is a matching of `K_{n,n}` if no two cells share a row or
 a column. -/
 def IsCellMatching {n : ℕ} (M : Finset (Fin n × Fin n)) : Prop :=
   ∀ x ∈ M, ∀ y ∈ M, x ≠ y → x.1 ≠ y.1 ∧ x.2 ≠ y.2
 
 /-- **Conjecture 1.4** (multiplicity Ryser–Brualdi–Stein conjecture). Let `L` be a Latin square of
-order `n`, so that the symbol classes `Mc = {(i, j) | L i j = c}` decompose `K_{n,n}` into `n`
+order `n`, so that the symbol classes `Mc = {(i, j) | L.mat i j = c}` decompose `K_{n,n}` into `n`
 perfect matchings. If `a : Fin n → ℕ` satisfies `∑ c, a c = n - 1`, then there is a matching `M`
 with `|M ∩ Mc| = a c` for every `c`. -/
 @[category research open, AMS 5]
-theorem multiplicity_ryser_brualdi_stein (n : ℕ) (L : Fin n → Fin n → Fin n)
-    (hL : IsLatinSquare L) (a : Fin n → ℕ) (ha : ∑ c, a c = n - 1) :
+theorem multiplicity_ryser_brualdi_stein (n : ℕ) (L : LatinSquare n) (a : Fin n → ℕ)
+    (ha : ∑ c, a c = n - 1) :
     ∃ M : Finset (Fin n × Fin n), IsCellMatching M ∧
-      ∀ c, (M.filter fun x => L x.1 x.2 = c).card = a c := by
+      ∀ c, (M.filter fun x => L.mat x.1 x.2 = c).card = a c := by
   sorry
 
 end Arxiv.«2212.03100»
