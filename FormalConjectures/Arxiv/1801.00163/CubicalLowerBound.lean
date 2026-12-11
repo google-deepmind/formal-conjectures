@@ -65,7 +65,7 @@ noncomputable def longH {d : ℕ} (P : Set (Fin d → ℝ)) : ℕ → ℤ
 /-- For a cubical $d$-polytope, the long cubical $h$-numbers are nondecreasing
 up to index $\lfloor d/2\rfloor$. -/
 @[category research open, AMS 5 52]
-theorem cubical_generalized_lower_bound (d : ℕ) (hd : 2 ≤ d)
+theorem cubical_generalized_lower_bound (d : ℕ) (hd : 3 ≤ d)
     (P : Set (Fin d → ℝ)) (hP : IsCubicalPolytope P) (i : ℕ)
     (hi : 1 ≤ i) (him : 2 * i ≤ d) : longH P (i - 1) ≤ longH P i := by
   sorry
