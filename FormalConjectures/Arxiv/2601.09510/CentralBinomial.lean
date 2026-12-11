@@ -23,10 +23,10 @@ public import FormalConjecturesUtil
 
 It is an open problem whether `4` or `9` divides `(2n choose n)` for every `n > 256`. The
 positive exceptions at or below `256` are `n = 1, 2, 4, 64, 256`. The exponent of `2` in
-`(2n choose n)` is the number of ones in the binary expansion of `n`, so the problem reduces to the case where `n` is
-a power of `2`. Holdum, Klausen and Rasmussen prove that for each odd `m` the set of `k` with
-`m ∤ (2^(k+1) choose 2^k)` has asymptotic density `0` (Theorem 1.2). The statement below captures the open range of
-Conjecture 1.1 and is the only declaration here.
+`(2n choose n)` is the number of ones in the binary expansion of `n`, so the problem reduces to the
+case where `n` is a power of `2`. Holdum, Klausen and Rasmussen prove that for each odd `m` the
+set of `k` with `m ∤ (2^(k+1) choose 2^k)` has asymptotic density `0` (Theorem 1.2). The statement
+below captures the open range of Conjecture 1.1 and is the only declaration here.
 
 *Reference:* [arxiv/2601.09510](https://arxiv.org/abs/2601.09510)
 **Powers in prime bases and a problem on central binomial coefficients**
