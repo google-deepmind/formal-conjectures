@@ -39,6 +39,8 @@ private def ones : ℕ → ℕ
   | 0 => 0
   | k + 1 => 1 + 10 * ones k
 
+/-- Concatenating two strings of ones corresponds to a shifted sum. -/
+@[category API, AMS 11]
 private theorem ones_add (i j : ℕ) : ones (i + j) = ones i + 10 ^ i * ones j := by
   induction i with
   | zero => simp [ones]
@@ -46,6 +48,8 @@ private theorem ones_add (i j : ℕ) : ones (i + j) = ones i + 10 ^ i * ones j :
     rw [Nat.succ_add, ones, ih, ones, pow_succ']
     ring
 
+/-- The repunit with a given length is smaller than the next power of ten. -/
+@[category API, AMS 11]
 private theorem ones_lt_pow (k : ℕ) : ones k < 10 ^ k := by
   induction k with
   | zero => decide
@@ -53,6 +57,8 @@ private theorem ones_lt_pow (k : ℕ) : ones k < 10 ^ k := by
     rw [ones, pow_succ']
     omega
 
+/-- The decimal digits of a repunit are all ones. -/
+@[category API, AMS 11]
 private theorem ones_digits (k : ℕ) : Nat.digits 10 (ones k) = List.replicate k 1 := by
   induction k with
   | zero => simp [ones]
