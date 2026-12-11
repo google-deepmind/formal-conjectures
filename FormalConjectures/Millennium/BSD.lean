@@ -84,7 +84,7 @@ end WeierstrassCurve.Affine.NumberField
 
 namespace WeierstrassCurve.Affine
 
-open Projective HasseWeil NumberField
+open Projective HasseWeil _root_.NumberField
 
 attribute [local instance] EllipticCurveRank.mordell_weil
 
