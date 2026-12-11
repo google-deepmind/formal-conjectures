@@ -58,7 +58,7 @@ theorem erdos_443.parts.i :
     Finset.mem_image.mpr ⟨a, Finset.mem_Icc.mpr ⟨ha, by omega⟩, by simp [← ht]⟩
   have H (i : Fin s) : ∃ p ∈ A n ∩ A (2 * n), 2 * n ^ 2 / p = i.val + 11 := by
     obtain ⟨q, hq⟩ : (i.val + 8) * (i.val + 10) ∣ n :=
-      Nat.dvd_factorial (by positivity) (by have hi := i.isLt; gcongr <;> omega)
+      Nat.dvd_factorial (by positivity) (by have hi := i.isLt; gcongr)
     have hqpos : 0 < q := by cases q <;> simp_all
     have hq2 : 0 < q ^ 2 := by positivity
     let k := i.val + 9
