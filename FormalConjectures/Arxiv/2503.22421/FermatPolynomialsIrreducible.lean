@@ -25,13 +25,20 @@ For odd `n`, the polynomial `K_{a,n}(x) = x ^ n + (1 - x) ^ n + a ^ n` has a rat
 rational `a ∉ {0, -1}` if and only if Fermat's Last Theorem fails for exponent `n`. Karapetyan
 conjectures the stronger statement that these polynomials are irreducible over `ℚ`.
 
-The paper states the conjecture without a parity condition on `n`, but it fails for even `n`: for
-`n = 4` and `a = 1` one has `K_{1,4}(x) = 2 (x ^ 2 - x + 1) ^ 2`. This file therefore states the
-conjecture for odd `n`, the case relevant to Fermat's Last Theorem.
+Karapetyan's original conjecture is stated without a parity condition on `n`, but it fails for even
+`n`: for `n = 4` and `a = 1` one has `K_{1,4}(x) = 2 (x ^ 2 - x + 1) ^ 2`. In a follow-up paper,
+Karapetyan and Hambardzumyan ask the revised yes-or-no Question 1.2: is `K_{a,n}` irreducible over
+`ℚ` for every `n > 1` and every rational `a ∉ {0, 1, -1}`? The excluded value `a = 1` is the one
+for which the quartic above is reducible. For odd `n`, `K_{1,n}` equals `S_n(-x)` in the notation
+of the follow-up, and Nanninga proved that it is irreducible for odd `n ≥ 3`. This file formalizes
+the revised question.
 
 *Reference:* [arxiv/2503.22421](https://arxiv.org/abs/2503.22421)
 **On a property of the polynomials $x^n + (1-x)^n + a^n$**
 by *Hayk Karapetyan*
+
+*Follow-up:* [arxiv/2510.00020](https://arxiv.org/abs/2510.00020), Question 1.2
+by *Hayk Karapetyan and Vahagn Hambardzumyan*
 -/
 
 @[expose] public section
@@ -43,18 +50,19 @@ open Polynomial
 /-- The polynomial `K_{a,n}(x) = x ^ n + (1 - x) ^ n + a ^ n` over `ℚ`. -/
 noncomputable def K (a : ℚ) (n : ℕ) : ℚ[X] := X ^ n + (1 - X) ^ n + C (a ^ n)
 
-/-- For `a = 1` and `n = 4`, the polynomial `K_{a,n}` is twice a square, so the conjecture needs a
-restriction on `n`. -/
+/-- For `a = 1` and `n = 4`, the polynomial `K_{a,n}` is twice a square, which is why the revised
+question excludes `a = 1`. -/
 @[category test, AMS 11 12]
 theorem K_one_four : K 1 4 = 2 * (X ^ 2 - X + 1) ^ 2 := by
   simp only [K, one_pow, map_one]
   ring
 
-/-- Conjecture of Karapetyan: for odd `n ≥ 3` and rational `a ∉ {0, -1}`, the polynomial
-`x ^ n + (1 - x) ^ n + a ^ n` is irreducible over `ℚ`. -/
-@[category research open, AMS 11 12]
-theorem irreducible_K (a : ℚ) (ha0 : a ≠ 0) (ha1 : a ≠ -1) (n : ℕ) (hn : Odd n) (hn3 : 3 ≤ n) :
-    Irreducible (K a n) := by
+/-- **Question 1.2** of Karapetyan and Hambardzumyan: is `x ^ n + (1 - x) ^ n + a ^ n` irreducible
+over `ℚ` for every `n > 1` and every rational `a ∉ {0, 1, -1}`? A negative answer would negate the
+whole universal statement. -/
+@[category research open, question, AMS 11 12]
+theorem irreducible_K :
+    ∀ (a : ℚ), a ≠ 0 → a ≠ 1 → a ≠ -1 → ∀ n : ℕ, 1 < n → Irreducible (K a n) := by
   sorry
 
 end Arxiv.«2503.22421»
