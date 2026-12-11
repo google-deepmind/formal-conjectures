@@ -22,6 +22,11 @@ public import FormalConjecturesUtil
 
 *Reference:*
 [E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+
+*Variant reference:*
+[DGHPV2011] E. DeLaViña, W. Goddard, M. A. Henning, R. Pepper and E. R. Vaughan,
+[*Bounds on the $k$-domination number of a graph*](https://doi.org/10.1016/j.aml.2011.01.013),
+Appl. Math. Lett. 24 (2011) 996–998.
 -/
 
 @[expose] public section
@@ -57,10 +62,8 @@ theorem conjecture392f (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connecte
 
 /--
 WOWII Conjecture 392f holds when every vertex has degree at least $3$, without the connectivity and
-order hypotheses. Then $\gamma_2(G) \le \mu(G)$ by
-`SimpleGraph.kDominationNumber_two_le_matchingNumber`.
-This is the case $k = 2$ of Rautenbach and Volkmann, *New bounds on the $k$-domination number
-and the $k$-tuple domination number*, Appl. Math. Lett. 20 (2007) 98–102.
+order hypotheses. Theorem 3 of [DGHPV2011] with $k = 2$ gives $\gamma_2(G) \le \mu(G)$ in this
+case, and the other two terms on the right side are non-negative.
 -/
 @[category research solved, AMS 5]
 theorem conjecture392f.variants.three_le_minDegree (G : SimpleGraph α) [DecidableRel G.Adj]
@@ -71,10 +74,6 @@ theorem conjecture392f.variants.three_le_minDegree (G : SimpleGraph α) [Decidab
     let X := Finset.univ.filter fun v => (G.neighborFinset v ∩ N Ad).card = 1
     (G.kDominationNumber 2 : ℝ) ≤
       G.matchingNumber + (G.induce (↑(N A2) : Set α)).matchingNumber + X.card := by
-  intro Ad A2 N X
-  have h := G.kDominationNumber_two_le_matchingNumber fun v => hδ.trans (G.minDegree_le_degree v)
-  have h1 := (G.induce (↑(N A2) : Set α)).matchingNumber_nonneg
-  have h2 : (0 : ℝ) ≤ X.card := Nat.cast_nonneg _
-  linarith
+  sorry
 
 end WrittenOnTheWallII.GraphConjecture392f
