@@ -157,7 +157,7 @@ theorem r_two_two_thirteen : r 2 2 13 = 3 := by
 def erdos_436.parts.iii.answer : (ℕ → ℕ∞) × (ℕ → ℕ∞) := by sorry
 
 /--
-How large are they? Determine the growth rate of $\runLimsup(k,2)$ and $\runLimsup(k,3)$ as
+How large are they? Determine the growth rate of $\Lambda(k, 2)$ and $\Lambda(k, 3)$ as
 functions of $k$.
 
 Here growth is specified up to positive constant factors, with the second function
