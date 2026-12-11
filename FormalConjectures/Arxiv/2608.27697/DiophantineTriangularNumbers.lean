@@ -21,8 +21,10 @@ public import FormalConjecturesUtil
 /-!
 # Diophantine pairs of triangular numbers
 
-A `D(n)` pair of triangular numbers is a pair of distinct triangular numbers `T a` and `T b`, with
-`T k = k * (k + 1) / 2`, such that `T a * T b + n` is a perfect square.
+A `D(n)` pair of triangular numbers is a pair of positive triangular numbers `T a` and `T b`, with
+`T k = k * (k + 1) / 2`, such that `T a * T b + n` is a perfect square. Following §3 of the paper, `n`
+is an arbitrary integer and the two entries may be equal: for `n = 7`, `a = b = 2` gives
+`T 2 * T 2 + 7 = 16`.
 
 The paper shows that no `D(n)` triangular pair exists when `n ≡ 2` or `5 (mod 9)`, since the
 residues of `T a * T b + n` modulo `9` are then never squares. A search over `1 ≤ a ≤ 10^5` finds
@@ -38,19 +40,20 @@ by *Sounak Bagchi and Christian Zhou-Zheng*
 
 namespace Arxiv.«2608.27697»
 
-/-- `n` admits a `D(n)` pair of triangular numbers: two distinct positive triangular numbers
-whose product plus `n` is a perfect square. -/
-def HasTriangularPair (n : ℕ) : Prop :=
-  ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ a ≠ b ∧
-    IsSquare ((a * (a + 1) / 2) * (b * (b + 1) / 2) + n)
+/-- The integer `n` admits a `D(n)` pair of triangular numbers: two positive triangular numbers
+`T a` and `T b`, not necessarily distinct, whose product plus `n` equals a positive perfect
+square `s ^ 2`. The equation is evaluated in `ℤ`. -/
+def HasTriangularPair (n : ℤ) : Prop :=
+  ∃ a b : ℕ, ∃ s : ℤ, 0 < a ∧ 0 < b ∧ 0 < s ∧
+    ((a * (a + 1) / 2 : ℕ) : ℤ) * ((b * (b + 1) / 2 : ℕ) : ℤ) + n = s ^ 2
 
 /--
-**Sporadic values (Conjecture 12).** There are infinitely many positive integers
+**Sporadic values (Conjecture 12).** There are infinitely many integers
 `n ≢ 2, 5 (mod 9)` for which no `D(n)` pair of triangular numbers exists.
 -/
 @[category research open, AMS 11]
 theorem infinite_sporadic_no_triangular_pair :
-    {n : ℕ | 0 < n ∧ n % 9 ≠ 2 ∧ n % 9 ≠ 5 ∧ ¬ HasTriangularPair n}.Infinite := by
+    {n : ℤ | n % 9 ≠ 2 ∧ n % 9 ≠ 5 ∧ ¬ HasTriangularPair n}.Infinite := by
   sorry
 
 end Arxiv.«2608.27697»
