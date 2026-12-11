@@ -44,8 +44,9 @@ largest induced bipartite subgraph, $G^2$ is the square of $G$, $B(G^2)$ is the 
 of maximum eccentricity in $G^2$, and $\mathrm{dist}_{\mathrm{avg}}(B, V)$ is the average of the
 distances in $G^2$ from a vertex of $B$ to the other vertices.
 
-The claim is false: Mattia Calzavara gave counterexamples, the smallest on 17 vertices with
-$L_s + b = 19$ and right side $19 + 1/64$.
+The claim is false: Mattia Calzavara gave counterexamples. The smallest one in the preprint's
+one-bridge family has 17 vertices, with $L_s + b = 19$ and right side $19 + 1/64$. The preprint
+does not determine the smallest counterexample overall.
 -/
 @[category research solved, AMS 5]
 theorem conjecture184 :
