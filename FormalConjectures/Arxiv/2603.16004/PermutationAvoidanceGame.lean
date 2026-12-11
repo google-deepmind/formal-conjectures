@@ -72,8 +72,8 @@ def avoiding {n k : ℕ} (X : Set (Equiv.Perm (Fin n))) (p : Equiv.Perm (Fin k))
     Set (Equiv.Perm (Fin n)) :=
   {σ ∈ X | ¬ Contains σ p}
 
-/-- The reverse strategy wins from `X` with Player I to move: after every legal move `p` of Player I,
-the reverse pattern of `p` is a legal move in the resulting position, and the reverse strategy wins
+/-- The reverse strategy wins from `X` with Player I to move: after every legal move `p` of
+Player I, the reverse pattern of `p` is a legal move in the resulting position, and the reverse strategy wins
 again from the position after that reply. This is the least fixed point, which is the same as
 winning in the finite game, since every legal move strictly shrinks the finite position. -/
 inductive ReverseStrategyWins (n k : ℕ) : Set (Equiv.Perm (Fin n)) → Prop
