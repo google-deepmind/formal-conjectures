@@ -56,7 +56,7 @@ noncomputable def chromaticSymmetricCoeff {V : Type*} [Fintype V] (G : SimpleGra
 **Stanley's tree isomorphism question.** If two trees have the same chromatic symmetric function,
 then they are isomorphic.
 -/
-@[category research open, AMS 5]
+@[category research open, question, AMS 5]
 theorem stanley_tree_conjecture {V W : Type*} [Fintype V] [Fintype W]
     (T₁ : SimpleGraph V) (T₂ : SimpleGraph W) (h₁ : T₁.IsTree) (h₂ : T₂.IsTree)
     (h : ∀ m : ℕ →₀ ℕ, chromaticSymmetricCoeff T₁ m = chromaticSymmetricCoeff T₂ m) :
