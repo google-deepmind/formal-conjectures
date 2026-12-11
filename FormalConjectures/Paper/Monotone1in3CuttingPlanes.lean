@@ -220,12 +220,23 @@ theorem cp_immunity_g4_sharp {S : Formula1in3} {n : ℕ}
   sorry
 
 /--
-**Global Iterated Rank-$R$ Cutting Planes Immunity (D2(b)):**
+**Global Iterated Rank-$R$ Cutting Planes Immunity (proposed formalization of D2(b)):**
+This theorem is a proposed deterministic formalization of Open Obstruction 1 (`Global Iterated
+Rank-$R$ D2(b)`) from §6 of *Its Map*.
+
 There exists a universal constant $d > 0$ such that for every duplicate-free, distinct-variable
 Monotone 1-in-3 SAT formula $F$ with hypergraph girth $g_{\mathrm{hyp}}(F) \ge 4$ and local
 $(r, \frac{9}{5})$-vertex expansion (every nonempty subformula $S' \subseteq F$ with
 $|S'| \le r$ satisfies $9 |S'| \le 5 |V(S')|$), no Gomory–Chvátal Cutting Planes derivation
 of Chvátal rank $R$ with $d \cdot R \le r$ can refute $F$ (derive $0 \le -1$).
+
+*Relation to the $\Omega(n)$ bound in §6 of Its Map:* §6 states the target global rank bound
+as $R = \Omega(n)$ on high-girth expanding $n$-variable formulas near the critical density
+$\alpha_c \approx 0.6263$. Parameterizing the statement by the local expansion radius $r$
+separates the deterministic Cutting Planes rank lower bound ($R = \Omega(r)$) from the
+probabilistic/combinatorial hypothesis that a formula family on $n$ variables achieves linear
+local $(r, \frac{9}{5})$-vertex expansion with $r = \Theta(n)$ (under which $d \cdot R \le r$
+recovers $R = \Omega(n)$).
 -/
 @[category research open, AMS 5 68]
 theorem global_rank_cp_immunity :
