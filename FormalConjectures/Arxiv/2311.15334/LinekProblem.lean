@@ -43,8 +43,8 @@ namespace Arxiv.«2311.15334»
 noncomputable def indepCount {V : Type*} [Fintype V] (G : SimpleGraph V) : ℕ :=
   Nat.card {s : Finset V // G.IsIndepSet (s : Set V)}
 
-/-- **Conjecture 1** of Han et al., related to a question of Linek. All but finitely many positive integers are the number of independent
-sets of some tree. -/
+/-- **Conjecture 1** of Han et al., related to a question of Linek. All but finitely many
+positive integers are the number of independent sets of some tree. -/
 @[category research open, AMS 5]
 theorem linek_conjecture :
     {n : ℕ | 0 < n ∧
