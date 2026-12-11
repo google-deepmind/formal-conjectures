@@ -61,23 +61,14 @@ theorem threshold_of_lt {n r : ℕ} (h : n < r) : IsLeast (thresholds r n) 0 := 
     simpa using G.chromaticNumber_le_card
   exact (h.not_ge (by exact_mod_cast hG.trans hcard)).elim
 
-@[category API, AMS 5]
-private lemma card_turanGraph_two (n : ℕ) : (turanGraph n 2).edgeFinset.card = n ^ 2 / 4 := by
-  rw [card_edgeFinset_turanGraph]
-  rcases Nat.mod_two_eq_zero_or_one n with h | h <;> simp [h]
-  obtain ⟨a, ha⟩ := Nat.odd_iff.mpr h
-  rw [ha]
-  have hs : (2 * a + 1) ^ 2 = 4 * (a ^ 2 + a) + 1 := by ring
-  omega
-
 /-- Turán's theorem gives $f_2(n)=\lfloor n^2/4\rfloor+1$ for $n\geq 2$. -/
 @[category textbook, AMS 5]
 theorem erdos_1011.variants.two {n : ℕ} (hn : 2 ≤ n) :
     IsLeast (thresholds 2 n) (n ^ 2 / 4 + 1) := by
   classical
-  have ht := card_turanGraph_two n
+  have ht : (turanGraph n 2).edgeFinset.card = n ^ 2 / 4 := turanNumber_two
   have bound (G : SimpleGraph (Fin n)) (h : G.CliqueFree 3) : G.edgeSet.ncard ≤ n ^ 2 / 4 := by
-    rw [← coe_edgeFinset, Set.ncard_coe_finset, ← ht, card_edgeFinset_turanGraph]
+    rw [← coe_edgeFinset, Set.ncard_coe_finset, ← ht]
     simpa using h.card_edgeFinset_le (r := 2)
   constructor
   · intro G hm _ h
