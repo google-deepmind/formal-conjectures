@@ -27,7 +27,8 @@ The first BCC primes are `5, 7, 17, 19, 29, 31, 41, 47, 61, 67, 79, 97, 101, 127
 
 It is not known whether there are infinitely many BCC primes. Iwaniec's theorem gives infinitely
 many primes `p` such that every prime factor of `p + 2` is `≡ 1 (mod 4)`, but the case `-1` is
-open. A Hardy–Littlewood style heuristic gives an asymptotic count with a constant `c' ≈ 0.8981`.
+open. A Hardy–Littlewood style heuristic gives an asymptotic count with the explicit constant `c'` of
+equation (29), which is numerically about `0.8981`.
 
 *Reference:* [A number-theoretic problem concerning pseudo-real Riemann surfaces](https://arxiv.org/abs/2401.00270)
 
@@ -51,14 +52,27 @@ def IsBCCPrime (p : ℕ) : Prop :=
 theorem infinite_bcc_primes : {p : ℕ | IsBCCPrime p}.Infinite := by
   sorry
 
+/-- The Mertens-type constant `C(4, 1)` of Languasco and Zaccagnini, equation (10) of the paper:
+`∏_{q ≤ x, q ≡ 1 (4)} (1 - 1 / q) ~ C(4, 1) / √(ln x)` as `x → ∞`, with the product over primes. -/
+noncomputable def mertensC41 : ℝ :=
+  limUnder atTop fun x : ℕ =>
+    Real.sqrt (Real.log x) * ∏ q ∈ (Finset.range (x + 1)).filter (fun q => q.Prime ∧ q % 4 = 1),
+      (1 - 1 / (q : ℝ))
+
+/-- The constant `c'` of equation (29) of the paper:
+`c' = ∏_{q ≡ 1 (4)} (1 - 1 / (q - 1) ^ 2) · √(e ^ γ / π) · C(4, 1)`, where `γ` is the
+Euler–Mascheroni constant and the product is over primes `q ≡ 1 (mod 4)`. Section 7 of the paper
+gives the approximation `c' ≈ 0.8981`. -/
+noncomputable def bccConstant : ℝ :=
+  (∏' q : {q : ℕ // q.Prime ∧ q % 4 = 1}, (1 - 1 / ((q : ℝ) - 1) ^ 2)) *
+    Real.sqrt (Real.exp Real.eulerMascheroniConstant / Real.pi) * mertensC41
+
 /-- **Conjecture 6.1** (Jones, Zvonkin): the number of BCC primes `p ≤ x` is asymptotic to
-`c' ∫₂ˣ dt / (ln t)^(3/2)` for a constant `c' ≈ 0.8981`. The constant is only given numerically
-in the paper's abstract, so it is stated here as lying in `[0.8981, 0.8982]`. -/
+`c' ∫₂ˣ dt / (ln t)^(3/2)`, where `c'` is the constant `bccConstant` of equation (29). -/
 @[category research open, AMS 11]
 theorem bcc_primes_asymptotic :
-    ∃ c : ℝ, c ∈ Set.Icc (0.8981 : ℝ) 0.8982 ∧
-      (fun x : ℕ => ({p : ℕ | p ≤ x ∧ IsBCCPrime p}.ncard : ℝ)) ~[atTop]
-        fun x : ℕ => c * ∫ t in (2 : ℝ)..x, Real.log t ^ (-(3 / 2 : ℝ)) := by
+    (fun x : ℕ => ({p : ℕ | p ≤ x ∧ IsBCCPrime p}.ncard : ℝ)) ~[atTop]
+      fun x : ℕ => bccConstant * ∫ t in (2 : ℝ)..x, Real.log t ^ (-(3 / 2 : ℝ)) := by
   sorry
 
 end Arxiv.«2401.00270»
