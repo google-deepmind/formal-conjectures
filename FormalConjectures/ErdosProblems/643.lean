@@ -47,7 +47,13 @@ It is one more than the maximum size of an avoiding family. -/
 noncomputable def forcingThreshold (n t : ℕ) : ℕ :=
   Hypergraph.extremalNumber n t (fun H ↦ ¬ H.HasRepeatedDisjointUnion) + 1
 
-def erdos_643.parts.i.answer : ℕ → ℕ → ℝ := sorry
+/-- Closed-form asymptotic answer for `erdos_643.parts.i`:
+$n$ for $t = 1$, $\frac{1}{2} n^{3/2}$ for $t = 2$, and $\binom{n}{t - 1}$ for $t \ge 3$. -/
+noncomputable def erdos_643.parts.i.answer (t n : ℕ) : ℝ :=
+  match t with
+  | 1 => (n : ℝ)
+  | 2 => (1 / 2 : ℝ) * (n : ℝ) ^ (3 / 2 : ℝ)
+  | _ => (n.choose (t - 1) : ℝ)
 
 /--
 Let $f(n;t)$ be minimal such that if a $t$-uniform hypergraph on $n$ vertices contains at least
@@ -58,7 +64,9 @@ $$A\cap B=C\cap D=\emptyset.$$
 Estimate $f(n;t)$ - in particular, is it true that for $t\geq 3$
 $$f(n;t)=(1+o(1))\binom{n}{t-1}?$$
 -/
-@[category research open, question value, AMS 5]
+@[category research solved, question value, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000039&version=1"]
 theorem erdos_643.parts.i :
     ∀ t : ℕ, 1 ≤ t →
       (fun n ↦ (forcingThreshold n t : ℝ)) ~[atTop] erdos_643.parts.i.answer t := by
