@@ -66,7 +66,8 @@ distributed on their ranges?
 Mathematically, this equivalence is established via Probability Generating Functions (PGFs),
 shifting the support to $\mathbb{N}$, and appropriately scaling the coefficients.
 -/
-@[category textbook, AMS 60]
+@[category textbook, AMS 60, formal_proof using lean4 at
+  "https://github.com/lefttosolve2/open-math-agents/blob/c74058345499a062db36b5cae304204e71fa674f/proofs/Mathoverflow339137.mathoverflow_339137_probabilistic.lean#L317"]
 theorem mathoverflow_339137_probabilistic :
     type_of% Mathoverflow339137.mathoverflow_339137 ↔ type_of% Green28.green_28 := by
   sorry
