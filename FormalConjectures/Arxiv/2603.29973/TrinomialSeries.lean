@@ -34,6 +34,7 @@ by *Zhi-Wei Sun*
 @[expose] public section
 
 open Polynomial
+open scoped Real
 
 namespace Arxiv.«2603.29973»
 
@@ -67,7 +68,8 @@ theorem series_three : HasSum
   sorry
 
 /-- Part of Conjecture 2.2 (i): for `n > 1` the partial sum of the first series, divided by
-`n * binom (2 n) n`, is a positive integer. -/
+`n * binom (2 n) n`, is a positive integer. The first `n` terms are scaled by `76 ^ (2 (n - 1))`
+before the binomial normalization. -/
 @[category research open, AMS 11]
 theorem integrality_one (n : ℕ) (hn : 1 < n) : ∃ z : ℤ, 0 < z ∧
     ∑ k ∈ Finset.range n, (24 * k + 5 : ℤ) * 76 ^ (2 * (n - 1 - k)) *
@@ -76,7 +78,8 @@ theorem integrality_one (n : ℕ) (hn : 1 < n) : ∃ z : ℤ, 0 < z ∧
   sorry
 
 /-- Part of Conjecture 2.3 (i): for `n > 0` the alternating partial sum of the second series,
-divided by `2 * n * binom (2 n) n`, is a positive integer. -/
+divided by `2 * n * binom (2 n) n`, is a positive integer. The first `n` terms are scaled by
+`85 ^ (2 (n - 1))` before the binomial normalization. -/
 @[category research open, AMS 11]
 theorem integrality_two (n : ℕ) (hn : 0 < n) : ∃ z : ℤ, 0 < z ∧
     ∑ k ∈ Finset.range n, (-1 : ℤ) ^ k * (585 * k + 136) * 85 ^ (2 * (n - 1 - k)) *
