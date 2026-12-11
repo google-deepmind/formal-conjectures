@@ -346,6 +346,156 @@ theorem mainTarget_iff_excess_negligible : MainTarget ↔
   exact ht.congr' hid.symm
 
 
+/-! ## Comparison with the external proof's counting convention -/
+
+/-- The external convention takes the supremum of the prime factors, with a minimum of $1$.
+It agrees with `Nat.maxPrimeFac` on positive integers. -/
+@[category API, AMS 11]
+theorem maxPrimeFac_eq_max_sup {n : ℕ} (hn : 0 < n) :
+    Nat.maxPrimeFac n = max 1 (n.primeFactors.sup id) := by
+  by_cases hn1 : n = 1
+  · subst n
+    simp
+  have hn' : 1 < n := by omega
+  have hp := Nat.prime_maxPrimeFac_of_one_lt n hn'
+  apply le_antisymm
+  · exact (Finset.le_sup (f := id) (Nat.mem_primeFactors.mpr
+      ⟨hp, Nat.maxPrimeFac_dvd, hn.ne'⟩)).trans (le_max_right _ _)
+  · refine max_le hp.one_le (Finset.sup_le ?_)
+    intro p hp'
+    exact Nat.le_maxPrimeFac hn.ne' (Nat.prime_of_mem_primeFactors hp')
+      (Nat.dvd_of_mem_primeFactors hp')
+
+/-- The bad-interval predicate expressed using the external proof's prime-factor convention. -/
+def supBadInterval (u v : ℕ) : Prop :=
+  1 ≤ u ∧ u ≤ v ∧ 1 < intervalProduct u v ∧
+    (max 1 ((intervalProduct u v).primeFactors.sup id)) ^ 2 ∣ intervalProduct u v
+
+/-- The alternate largest-prime-factor convention does not change the bad intervals. -/
+@[category API, AMS 11]
+theorem supBadInterval_iff (u v : ℕ) : supBadInterval u v ↔ BadInterval u v := by
+  constructor
+  · rintro ⟨hu, huv, hprod, hdvd⟩
+    refine ⟨hu, huv, hprod, ?_⟩
+    rwa [maxPrimeFac_eq_max_sup (by omega)]
+  · rintro ⟨hu, huv, hprod, hdvd⟩
+    refine ⟨hu, huv, hprod, ?_⟩
+    rwa [← maxPrimeFac_eq_max_sup (by omega)]
+
+/-- The external numerator, counting through the same real cutoff. -/
+noncomputable def supCoveredCount (x : ℝ) : ℝ := by
+  classical
+  exact (((Finset.Icc 1 ⌊x⌋₊).filter
+    (fun n => ∃ u v : ℕ, supBadInterval u v ∧ u ≤ n ∧ n ≤ v)).card : ℝ)
+
+/-- The external numerator equals the repository numerator. -/
+@[category API, AMS 11]
+theorem supCoveredCount_eq (x : ℝ) : supCoveredCount x = (B x : ℝ) := by
+  classical
+  have h : (Finset.Icc 1 ⌊x⌋₊).filter
+      (fun n => ∃ u v : ℕ, supBadInterval u v ∧ u ≤ n ∧ n ≤ v) =
+      coveredUpTo ⌊x⌋₊ := by
+    ext n
+    simp [coveredUpTo, Covered, supBadInterval_iff]
+  rw [supCoveredCount, h, B]
+
+/-- The external comparison set keeps $1$ because its convention makes $P(1)=1$. -/
+noncomputable def supRepeatedPrimeUpTo (N : ℕ) : Finset ℕ := by
+  classical
+  exact (Finset.Icc 1 N).filter (fun n => (max 1 (n.primeFactors.sup id)) ^ 2 ∣ n)
+
+/-- The external comparison count, including $1$ once the cutoff is at least $1$. -/
+noncomputable def supRepeatedPrimeCount (x : ℝ) : ℝ :=
+  (supRepeatedPrimeUpTo ⌊x⌋₊).card
+
+/-- At a positive cutoff, $1$ is the only element added to the singleton comparison set. -/
+@[category API, AMS 11]
+theorem supRepeatedPrimeUpTo_eq_insert {N : ℕ} (hN : 1 ≤ N) :
+    supRepeatedPrimeUpTo N = insert 1 (singletonUpTo N) := by
+  classical
+  ext n
+  by_cases hn : n = 1
+  · subst n
+    simp [supRepeatedPrimeUpTo, hN]
+  · simp only [supRepeatedPrimeUpTo, singletonUpTo, Finset.mem_filter, Finset.mem_Icc,
+      Finset.mem_insert, BadNumber, hn, false_or]
+    constructor
+    · rintro ⟨h, hdvd⟩
+      have hn' : 1 < n := by omega
+      refine ⟨h, hn', ?_⟩
+      rwa [maxPrimeFac_eq_max_sup (by omega)]
+    · rintro ⟨h, hn', hdvd⟩
+      refine ⟨h, ?_⟩
+      rwa [← maxPrimeFac_eq_max_sup (by omega)]
+
+/-- The external denominator differs from the repository denominator by exactly one. -/
+@[category API, AMS 11]
+theorem supRepeatedPrimeCount_eq_add_one {x : ℝ} (hx : 1 ≤ x) :
+    supRepeatedPrimeCount x = (S x : ℝ) + 1 := by
+  classical
+  have hx' : 1 ≤ ⌊x⌋₊ := Nat.le_floor (by simpa using hx)
+  have hnot : 1 ∉ singletonUpTo ⌊x⌋₊ := by
+    simp [singletonUpTo]
+  simp [supRepeatedPrimeCount, supRepeatedPrimeUpTo_eq_insert hx',
+    Finset.card_insert_of_notMem hnot, S]
+
+/-- Including the extra element $1$ has no effect on the limiting ratio. -/
+@[category API, AMS 11]
+theorem mainTarget_iff_sup_ratio :
+    MainTarget ↔ Tendsto (fun x : ℝ => supCoveredCount x / supRepeatedPrimeCount x)
+      atTop (nhds 1) := by
+  have hgrowth : Tendsto (fun x : ℝ => (S x : ℝ)) atTop atTop := by
+    refine tendsto_atTop.2 fun b => ?_
+    obtain ⟨k, hk⟩ := exists_nat_ge b
+    obtain ⟨X, hX⟩ := S_unbounded k
+    filter_upwards [eventually_ge_atTop X] with x hx
+    exact hk.trans (by exact_mod_cast hX x hx)
+  have hsmall : Tendsto (fun x : ℝ => (S x : ℝ)⁻¹) atTop (nhds 0) :=
+    tendsto_inv_atTop_zero.comp hgrowth
+  have hfactor : Tendsto (fun x : ℝ => 1 + (S x : ℝ)⁻¹) atTop (nhds 1) := by
+    simpa using tendsto_const_nhds.add hsmall
+  have heq : (fun x : ℝ => supCoveredCount x / supRepeatedPrimeCount x *
+      (1 + (S x : ℝ)⁻¹)) =ᶠ[atTop] (fun x : ℝ => (B x : ℝ) / (S x : ℝ)) := by
+    filter_upwards [S_eventually_pos, eventually_ge_atTop (1 : ℝ)] with x hx hx'
+    have hs : 0 < (S x : ℝ) := by exact_mod_cast hx
+    rw [supCoveredCount_eq, supRepeatedPrimeCount_eq_add_one hx']
+    field_simp [hs.ne', show (S x : ℝ) + 1 ≠ 0 by positivity]
+  unfold MainTarget
+  constructor
+  · intro h
+    have eq' : (fun x : ℝ => ((B x : ℝ) / (S x : ℝ)) /
+        (1 + (S x : ℝ)⁻¹)) =ᶠ[atTop]
+          (fun x : ℝ => supCoveredCount x / supRepeatedPrimeCount x) := by
+      filter_upwards [heq, S_eventually_pos] with x he hx
+      have hs : 0 < (S x : ℝ) := by exact_mod_cast hx
+      rw [← he]
+      exact mul_div_cancel_right₀ _ (by positivity)
+    simpa using (h.div hfactor one_ne_zero).congr' eq'
+  · intro h
+    simpa using (h.mul hfactor).congr' heq
+
+/-- The ratio in the external proof is equivalent to the exact proposition exported here. -/
+@[category API, AMS 11]
+theorem answer_iff_mainTarget_iff_sup_ratio :
+    (answer(True) ↔ MainTarget) ↔
+      Tendsto (fun x : ℝ => supCoveredCount x / supRepeatedPrimeCount x)
+        atTop (nhds 1) := by
+  simpa using mainTarget_iff_sup_ratio
+
+
+/-- This matches the external theorem's asymptotic-equivalence form, not just its ratio form. -/
+@[category API, AMS 11]
+theorem answer_iff_mainTarget_iff_sup_equivalent :
+    (answer(True) ↔ MainTarget) ↔
+      Asymptotics.IsEquivalent atTop supCoveredCount supRepeatedPrimeCount := by
+  have hne : ∀ᶠ x : ℝ in atTop, supRepeatedPrimeCount x ≠ 0 := by
+    filter_upwards [eventually_ge_atTop (1 : ℝ)] with x hx
+    rw [supRepeatedPrimeCount_eq_add_one hx]
+    positivity
+  exact answer_iff_mainTarget_iff_sup_ratio.trans
+    (Asymptotics.isEquivalent_iff_tendsto_one hne).symm
+
+
 /--
 We call an interval $[u,v]$ 'bad' if the greatest prime factor of $\prod_{u\leq m\leq v}m$
 occurs with an exponent greater than $1$. Let $B(x)$ count the number of $n\leq x$ which
