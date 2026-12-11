@@ -28,10 +28,10 @@ Fodor and Grundbacher.
 
 The paper proposes a stronger statement of a polygonal nature, the *chord conjecture*: every
 convex polygon `P` is contained in a quadrilateral of area at most `3 / √5 · |P|` whose sides are
-parallel to sides or diagonals of `P`. By Proposition 2.3 the chord conjecture implies Kuperberg's area bound. The argument does not
+parallel to sides or diagonals of `P`. For pentagons it is a theorem of Hong, Ismailescu, Kwak and
+Park. By Proposition 2.3 the chord conjecture implies Kuperberg's area bound. The argument does not
 yield the equality characterization of the extremal bodies, so the declarations below are the
-inequality parts of Conjectures 1.1 and 2.2 only. For pentagons it is a
-theorem of Hong, Ismailescu, Kwak and Park.
+inequality parts of Conjectures 1.1 and 2.2 only.
 
 In both statements a quadrilateral may be degenerate, so a triangle is allowed.
 
@@ -61,8 +61,8 @@ theorem kuperberg_quadrilateral (K : Set Plane) (hK : Convex ℝ K) (hc : IsComp
   sorry
 
 /--
-**The chord conjecture** (the inequality part of Conjecture 2.2): a convex polygon `P`, given by its set `S` of vertices in convex
-position, is contained in a quadrilateral `Q` of area at most `3 / √5 · |P|` whose sides are
+**The chord conjecture** (the inequality part of Conjecture 2.2): a convex polygon `P`, given by its
+set `S` of vertices in convex position, is contained in a quadrilateral `Q` of area at most `3 / √5 · |P|` whose sides are
 parallel to sides or diagonals of `P`. Here `Q` is an intersection of four half-planes
 `{x | ⟪n i, x⟫ ≤ b i}`, and each side direction is orthogonal to the normal `n i`.
 -/
