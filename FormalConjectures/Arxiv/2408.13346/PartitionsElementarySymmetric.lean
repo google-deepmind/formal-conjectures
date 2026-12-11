@@ -22,11 +22,20 @@ public import FormalConjecturesUtil
 
 For a partition $\lambda$, $\mathrm{pre}_j(\lambda)$ is the multiset of monomials of the
 elementary symmetric polynomial $e_j$ evaluated at the parts of $\lambda$. It is the multiset
-of products of $j$ parts of $\lambda$ taken from distinct positions. The paper conjectures
-that $\mathrm{pre}_2$ is injective on the partitions of $n$, that $\mathrm{pre}_j$ is injective
-on partitions of length greater than $j$ for $j \ge 3$, and that $\mathrm{pre}_j(\mathcal P(n))$
-contains at least as many odd-part elements as distinct-part elements for $j = 2$ and for
-$j = 3$ with $n \ge 21$.
+of products of $j$ parts of $\lambda$ taken from distinct positions. The paper conjectures that
+$o_3(n) \ge d_3(n)$ for $n \ge 21$ (Conjecture 1 (ii)), where $o_j(n)$ and $d_j(n)$ count the
+elements of $\mathrm{pre}_j(\mathcal P(n))$ with only odd parts and with distinct parts. This is the
+open conjecture formalized below.
+
+The other conjectures of the paper are resolved. Injectivity of $\mathrm{pre}_2$ on the partitions
+of $n$ (Conjecture 2) was proved for positive $n$ by Li
+([Theorem 1.2](https://arxiv.org/abs/2508.00971)); for $n = 0$ there is only the empty partition.
+It settles the degree-two inequality $o_2(n) \ge d_2(n)$ (Conjecture 1 (i)) by the implication
+that follows Conjecture 1. Injectivity of $\mathrm{pre}_j$ on partitions of length greater than $j$
+for $j \ge 3$ (Conjecture 3) is false: Theorem 1.2 and Remark 4.11 of
+[Counterexamples regarding elementary symmetric partitions](https://arxiv.org/abs/2606.00420) give
+a collision at $j = 3$, $n = 234$, between the partitions $(90, 50, 45, 25, 12, 12)$ and
+$(75, 75, 36, 20, 18, 10)$.
 
 *Reference:* [Partitions and elementary symmetric polynomials - an experimental approach](https://arxiv.org/abs/2408.13346)
 
@@ -51,27 +60,10 @@ noncomputable def oddCount (j n : ℕ) : ℕ :=
 noncomputable def distinctCount (j n : ℕ) : ℕ :=
   {m : Multiset ℕ | (∃ p : Nat.Partition n, pre j p = m) ∧ m.Nodup}.ncard
 
-/-- **Conjecture 1 (i).** $o_2(n) \ge d_2(n)$ for all $n \ge 0$. -/
-@[category research open, AMS 5 11]
-theorem oddCount_two_ge_distinctCount_two (n : ℕ) : distinctCount 2 n ≤ oddCount 2 n := by
-  sorry
-
 /-- **Conjecture 1 (ii).** $o_3(n) \ge d_3(n)$ for $n \ge 21$. -/
 @[category research open, AMS 5 11]
 theorem oddCount_three_ge_distinctCount_three (n : ℕ) (hn : 21 ≤ n) :
     distinctCount 3 n ≤ oddCount 3 n := by
-  sorry
-
-/-- **Conjecture 2.** $\mathrm{pre}_2$ is injective on the partitions of $n$. -/
-@[category research open, AMS 5 11]
-theorem pre_two_injective (n : ℕ) : Function.Injective (pre 2 (n := n)) := by
-  sorry
-
-/-- **Conjecture 3.** For $j \ge 3$, $\mathrm{pre}_j$ is injective on the partitions of $n$ of
-length greater than $j$. -/
-@[category research open, AMS 5 11]
-theorem pre_injOn_long (j n : ℕ) (hj : 3 ≤ j) :
-    Set.InjOn (pre j (n := n)) {p : Nat.Partition n | j < p.parts.card} := by
   sorry
 
 end Arxiv.«2408.13346»
