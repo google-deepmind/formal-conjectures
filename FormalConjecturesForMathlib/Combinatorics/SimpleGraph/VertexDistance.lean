@@ -175,6 +175,11 @@ noncomputable def distAvgSet (G : SimpleGraph α) (S : Set α) : ℝ :=
     (∑ p ∈ pairs, (G.dist p.1 p.2 : ℝ)) / (pairs.card : ℝ)
   else 0
 
+/-- The minimum, over vertices, of the sum of distances from that vertex to all vertices.
+Returns zero on an empty vertex type. -/
+noncomputable def minTotalDistance (G : SimpleGraph α) : ℕ :=
+  sInf (Set.range fun v : α => ∑ w : α, G.dist v w)
+
 /-- Average distance from all vertices to a given set. -/
 noncomputable def distavg (G : SimpleGraph α) (S : Set α) : ℝ :=
   if Fintype.card α > 0 then

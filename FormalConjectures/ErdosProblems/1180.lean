@@ -28,7 +28,7 @@ public import FormalConjecturesUtil
   445-448.
 - [Gl06] Glibichuk, A. A., *Combinatorial properties of sets of residues modulo a prime and the
   Erdős-Graham problem*. Mat. Zametki (2006), 384-395.
-- [PALOMAR-2026-10-12-000005](https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-12-000005&version=1)
+- Linmiao Xu, [Lean proofs of the quantitative bounds](https://github.com/linrock/math-proofs/blob/ba96303b34a95ac458958c1eb0bbdee54733484a/erdos-1180/Solution.lean#L83-L103).
 -/
 
 @[expose] public section
@@ -72,7 +72,6 @@ theorem erdos_1180 : ∀ ε : ℝ, 0 < ε → ∃ C : ℕ, ∀ p : ℕ, p.Prime 
     ∃ s : Multiset ℕ, s.card ≤ C ∧ Represents ε p a s := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Shparlinski [Sh02] proved that $\ll \epsilon^{-3}$ summands suffice for every residue modulo
 every sufficiently large prime, where the threshold on $p$ may depend on $\epsilon$. No bound
@@ -80,30 +79,40 @@ polynomial in $\epsilon^{-1}$ can hold for all primes, since when $p^\epsilon < 
 admissible denominator is $1$.
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/linrock/math-proofs/blob/ba96303b34a95ac458958c1eb0bbdee54733484a/erdos-1180/Solution.lean#L89"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-12-000005&version=1"]
 theorem erdos_1180.variants.shparlinski : ∃ K : ℝ, ∀ ε : ℝ, 0 < ε → ε ≤ 1 →
     ∃ P : ℕ, ∀ p : ℕ, P ≤ p → p.Prime → ∀ a : ZMod p,
       ∃ s : Multiset ℕ, (s.card : ℝ) ≤ K * ε⁻¹ ^ 3 ∧ Represents ε p a s := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Glibichuk [Gl06] improved the bound to $\ll \epsilon^{-2}$ summands, again for every
 sufficiently large prime.
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/linrock/math-proofs/blob/ba96303b34a95ac458958c1eb0bbdee54733484a/erdos-1180/Solution.lean#L83"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-12-000005&version=1"]
 theorem erdos_1180.variants.glibichuk : ∃ K : ℝ, ∀ ε : ℝ, 0 < ε → ε ≤ 1 →
     ∃ P : ℕ, ∀ p : ℕ, P ≤ p → p.Prime → ∀ a : ZMod p,
       ∃ s : Multiset ℕ, (s.card : ℝ) ≤ K * ε⁻¹ ^ 2 ∧ Represents ε p a s := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
-/-- It is trivial that at least $\gg \epsilon^{-1}$ summands are required. -/
+/-- The least summand bound valid for every prime is $\gg \epsilon^{-1}$. -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/linrock/math-proofs/blob/ba96303b34a95ac458958c1eb0bbdee54733484a/erdos-1180/Solution.lean#L95"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-12-000005&version=1"]
 theorem erdos_1180.variants.lower_bound : ∃ K : ℝ, 0 < K ∧ ∀ ε : ℝ, 0 < ε → ε ≤ 1 →
     K * ε⁻¹ ≤ C ε := by
+  sorry
+
+/--
+For each $0 < \epsilon \le 1$ and every sufficiently large prime $p$, some residue modulo $p$
+requires $\gg \epsilon^{-1}$ summands. For $B\in\mathbb N$ with $B\epsilon < 1$, sums of at most
+$B$ admissible inverses take at most $(\lfloor p^\epsilon\rfloor+1)^B < p$ values for large $p$.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-12-000005&version=1"]
+theorem erdos_1180.variants.lower_bound_large_primes : ∃ K : ℝ, 0 < K ∧ ∀ ε : ℝ, 0 < ε → ε ≤ 1 →
+    ∃ P : ℕ, ∀ p : ℕ, P ≤ p → p.Prime → ∃ a : ZMod p,
+      ∀ s : Multiset ℕ, Represents ε p a s → K * ε⁻¹ ≤ s.card := by
   sorry
 
 /--
