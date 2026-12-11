@@ -41,10 +41,8 @@ namespace PierceBirkhoff
 A set is semi-algebraic in `ℝⁿ` if it can be described by a finite union of sets, each defined by
 finitely many simultaneous multivariate polynomial equations and strict inequalities.
 -/
-def IsSemiAlgebraic {n : ℕ} (S : Set (Fin n → ℝ)) : Prop :=
-  ∃ (ι : Type) (p₀ p₁ : ι → Finset (MvPolynomial (Fin n) ℝ)), Finite ι ∧
-    S = ⋃ i, {x | (∀ p ∈ p₀ i, MvPolynomial.eval x p = 0) ∧
-      ∀ p ∈ p₁ i, MvPolynomial.eval x p > 0}
+abbrev IsSemiAlgebraic {n : ℕ} (S : Set (Fin n → ℝ)) : Prop :=
+  Set.IsSemialgebraic S
 
 /--
 A set is semi-algebraic in `ℝ` if it can be described by a finite boolean combination
