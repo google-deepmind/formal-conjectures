@@ -37,16 +37,10 @@ def aliquot (n : ℕ) : ℕ := ∑ d ∈ n.properDivisors, d
 
 /-- **Conjecture 1.1** (Pollack–Singha Roy), cases `k = 2` and `k = 3`. For `k = 2` or `k = 3`,
 the number `n` is `k`-free if and only if `s(n)` is `k`-free, on a set of natural density `1`,
-where `s(n)` is the sum of the proper divisors of `n`. -/
+where `s(n)` is the sum of the proper divisors of `n`. Pollack and Singha Roy prove the same
+statement for every `k ≥ 4`, so the conjecture is open only for `k = 2` and `k = 3`. -/
 @[category research open, AMS 11]
 theorem powerfree_iff_aliquot_powerfree_of_two_three (k : ℕ) (hk : k = 2 ∨ k = 3) :
-    {n : ℕ | IsKFree k n ↔ IsKFree k (aliquot n)}.HasDensity 1 := by
-  sorry
-
-/-- **Theorem** (Pollack–Singha Roy). The equivalence of Conjecture 1.1 holds on a set of
-natural density `1` for every `k ≥ 4`. -/
-@[category research solved, AMS 11]
-theorem powerfree_iff_aliquot_powerfree_of_four_le (k : ℕ) (hk : 4 ≤ k) :
     {n : ℕ | IsKFree k n ↔ IsKFree k (aliquot n)}.HasDensity 1 := by
   sorry
 
