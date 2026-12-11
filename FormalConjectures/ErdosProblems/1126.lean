@@ -45,7 +45,7 @@ Proved independently by de Bruijn [dB66] and Jurkat [Ju65].
 @[category research solved, question, AMS 26 28]
 theorem erdos_1126 : ∀
     (f : ℝ → ℝ)
-    (h :
+    (_h :
       ∀ᵐ (p : ℝ × ℝ) ∂(volume.prod volume),
         f (p.1 + p.2) = f p.1 + f p.2),
     ∃ h : ℝ → ℝ,
