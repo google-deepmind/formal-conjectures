@@ -62,8 +62,8 @@ theorem kuperberg_quadrilateral (K : Set Plane) (hK : Convex ℝ K) (hc : IsComp
 
 /--
 **The chord conjecture** (the inequality part of Conjecture 2.2): a convex polygon `P`, given by its
-set `S` of vertices in convex position, is contained in a quadrilateral `Q` of area at most `3 / √5 · |P|` whose sides are
-parallel to sides or diagonals of `P`. Here `Q` is an intersection of four half-planes
+set `S` of vertices in convex position, is contained in a quadrilateral `Q` of area at most
+`3 / √5 · |P|` whose sides are parallel to sides or diagonals of `P`. Here `Q` is an intersection of four half-planes
 `{x | ⟪n i, x⟫ ≤ b i}`, and each side direction is orthogonal to the normal `n i`.
 -/
 @[category research open, AMS 52]
