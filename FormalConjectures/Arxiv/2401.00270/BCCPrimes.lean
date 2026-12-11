@@ -27,8 +27,8 @@ The first BCC primes are `5, 7, 17, 19, 29, 31, 41, 47, 61, 67, 79, 97, 101, 127
 
 It is not known whether there are infinitely many BCC primes. Iwaniec's theorem gives infinitely
 many primes `p` such that every prime factor of `p + 2` is `≡ 1 (mod 4)`, but the case `-1` is
-open. A Hardy–Littlewood style heuristic gives an asymptotic count with the explicit constant `c'` of
-equation (29), which is numerically about `0.8981`.
+open. A Hardy–Littlewood style heuristic gives an asymptotic count with the explicit constant
+`c'` of equation (29), which is numerically about `0.8981`.
 
 *Reference:* [A number-theoretic problem concerning pseudo-real Riemann surfaces](https://arxiv.org/abs/2401.00270)
 
