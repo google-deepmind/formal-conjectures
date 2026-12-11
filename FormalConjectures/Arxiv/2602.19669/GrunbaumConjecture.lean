@@ -76,7 +76,8 @@ the edgeless graph, every one-vertex induced subgraph is traceable by the trivia
 has more than one vertex, so the statement would fail. For `n - k ≥ 2`, any two vertices lie in a
 common traceable induced subgraph, so connectivity already follows. -/
 @[category research open, AMS 5]
-theorem grunbaum_paths (n k : ℕ) (hk : 2 ≤ k) (hkn : k < n) (hnk : 2 ≤ n - k) (G : SimpleGraph (Fin n)) :
+theorem grunbaum_paths (n k : ℕ) (hk : 2 ≤ k) (hkn : k < n) (hnk : 2 ≤ n - k)
+    (G : SimpleGraph (Fin n)) :
     ¬ ((∀ S : Finset (Fin n), S.card = n - k → InducedTraceable G S) ∧
       NoPathLongerThan G (n - k)) := by
   sorry
