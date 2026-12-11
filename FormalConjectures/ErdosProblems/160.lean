@@ -29,6 +29,8 @@ public import FormalConjecturesUtil
 - [Hu25] Hunter, Zach,
   [comment on erdosproblems.com/160](https://www.erdosproblems.com/forum/thread/160#post-1200)
   (2025).
+- [Ra26] Raghavan, Rushil, *Improved Bounds for 3-Progressions*.
+  [arXiv:2603.27045](https://arxiv.org/abs/2603.27045) (2026).
 - [ShDo26] Shi, Ruizhe and Dong, Yiqi, *An Improved Upper Bound for Colorings Without
   Symmetrically Colored $k$-Term Arithmetic Progressions*.
   [arXiv:2607.20752](https://arxiv.org/abs/2607.20752) (2026).
@@ -95,15 +97,15 @@ def erdos_160.better_lower.answer : ℕ → ℝ := sorry
 /--
 Estimate $h(n)$ by finding a better lower bound.
 
-The best recorded lower bound is `erdos_160.variants.lower_blsi23`, of the shape
-$\exp(c(\log N)^{\frac 1 9})$ for some $c > 0$. The question asks for a lower bound that grows
-faster than $\exp(c(\log N)^{\frac 1 9})$ for every $c > 0$, so an improvement of the constant
-$c$ alone does not count.
+The best recorded lower bound is `erdos_160.variants.lower_ra26`, of the shape
+$\exp\bigl(c(\log N / \log\log N)^{\frac 1 6}\bigr)$ for some $c > 0$. The question asks for a
+lower bound that grows faster than $\exp\bigl(c(\log N / \log\log N)^{\frac 1 6}\bigr)$ for every
+$c > 0$, so an improvement of the constant $c$ alone does not count.
 -/
 @[category research open, question value, AMS 5 51]
 theorem erdos_160.better_lower :
     (erdos_160.better_lower.answer =O[atTop] fun n => (erdos_160.h n : ℝ)) ∧
-    ∀ c > 0, (fun (n : ℕ) => exp (c * log n ^ ((1 : ℝ) / 9))) =o[atTop]
+    ∀ c > 0, (fun (n : ℕ) => exp (c * (log n / log (log n)) ^ ((1 : ℝ) / 6))) =o[atTop]
       erdos_160.better_lower.answer := by
   sorry
 
@@ -129,6 +131,23 @@ for some $c > 0$. In particular $h(N) \gg \exp((\log N)^{\frac 1 {10}})$.
 @[category research solved, AMS 5 51]
 theorem erdos_160.variants.lower_blsi23 :
     ∃ c > 0, (fun (n : ℕ) => exp (c * log (n : ℝ) ^ ((1 : ℝ) / 9)))
+    =O[atTop] fun n => (erdos_160.h n : ℝ) := by
+  sorry
+
+/--
+The same observation coupled with the bound of Raghavan [Ra26] on sets without three-term
+arithmetic progressions, $|A| \leq N\exp\bigl(-c(\log N / \log\log N)^{\frac 1 6}\bigr)$, implies
+that
+$$h(N) \gg \exp\bigl(c(\log N / \log\log N)^{\frac 1 6}\bigr)$$
+for some $c > 0$: in a colouring of $\{1, \ldots, N\}$ in which every four-term arithmetic
+progression has at least three colours, each colour class contains no three-term arithmetic
+progression inside $\{1, \ldots, \lfloor N/2 \rfloor\}$, since such a progression extends to a
+four-term progression with at most two colours. In particular
+$h(N) \gg \exp((\log N)^{\frac 1 7})$. [Ra26] is a 2026 preprint.
+-/
+@[category research solved, AMS 5 51]
+theorem erdos_160.variants.lower_ra26 :
+    ∃ c > 0, (fun (n : ℕ) => exp (c * (log (n : ℝ) / log (log (n : ℝ))) ^ ((1 : ℝ) / 6)))
     =O[atTop] fun n => (erdos_160.h n : ℝ) := by
   sorry
 
