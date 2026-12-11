@@ -111,6 +111,7 @@ public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInduc
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LovaszTheta
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Mycielski
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Neighborhood
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Petersen
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Prod
