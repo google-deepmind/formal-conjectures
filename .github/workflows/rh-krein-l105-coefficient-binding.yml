@@ -371,6 +371,19 @@ jobs:
           for root in roots:
               for p in root.rglob("*.lean"):
                   modules[p.stem]=p
+
+          # The critical-line proof uses the #693 Gamma chain with 0 < c.
+          # The PR606 port has the earlier statements restricted to 1 < c.
+          for name in ("WeilFixedLineGammaXSpaceV10", "WeilFixedLineCompletedGammaV10",
+                       "WeilFixedLineGammaFubiniV10", "WeilFixedLineGammaAssemblyV10"):
+              source=Path(os.environ["L105SRC"])/(name+".lean")
+              pinned=Path("research/rh/aegis_source_4f93fff/lean")/(name+".lean.src")
+              if not source.is_file() or not pinned.is_file():
+                  raise SystemExit(f"L105_CRITICAL_LINE_SOURCE_MISSING:{name}")
+              if source.read_bytes()!=pinned.read_bytes():
+                  raise SystemExit(f"L105_CRITICAL_LINE_SOURCE_MISMATCH:{name}")
+              modules[name]=source
+
           skip={"Mathlib","Lean","Std","Aesop","Batteries","Qq","Lc","Hadamard","FormalConjectures"}
           import_spellings={}
           def imported_names(path):
