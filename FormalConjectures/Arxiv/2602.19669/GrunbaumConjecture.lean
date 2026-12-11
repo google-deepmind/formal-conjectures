@@ -69,9 +69,14 @@ theorem grunbaum_cycles (n k : ℕ) (hk : 2 ≤ k) (hkn : k < n) (G : SimpleGrap
 
 /-- **Grünbaum's conjecture** (1974), path version: for `n > k ≥ 2` there is no graph on `n`
 vertices with longest path of `n - k` vertices in which every induced subgraph on `n - k`
-vertices is traceable. -/
+vertices is traceable.
+
+The singleton case `n - k = 1` is excluded by `2 ≤ n - k`. For example, for `n = 3`, `k = 2` and
+the edgeless graph, every one-vertex induced subgraph is traceable by the trivial walk and no path
+has more than one vertex, so the statement would fail. For `n - k ≥ 2`, any two vertices lie in a
+common traceable induced subgraph, so connectivity already follows. -/
 @[category research open, AMS 5]
-theorem grunbaum_paths (n k : ℕ) (hk : 2 ≤ k) (hkn : k < n) (G : SimpleGraph (Fin n)) :
+theorem grunbaum_paths (n k : ℕ) (hk : 2 ≤ k) (hkn : k < n) (hnk : 2 ≤ n - k) (G : SimpleGraph (Fin n)) :
     ¬ ((∀ S : Finset (Fin n), S.card = n - k → InducedTraceable G S) ∧
       NoPathLongerThan G (n - k)) := by
   sorry
