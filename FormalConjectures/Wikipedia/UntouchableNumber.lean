@@ -99,7 +99,9 @@ theorem isUntouchable_five : Nat.IsUntouchable 5 := by
 /-- **Erdős (1973); Chen–Zhao (2011):** Untouchable integers have lower asymptotic density at least
 $0.06$ (Chen and Zhao prove that at least $0.06 x + o(x)$ even integers below $x$ are nonaliquot;
 compare `Erdos418.erdos_418.variants.sigma`). -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000053"]
 theorem chen_zhao_untouchable_lower_density :
     (6 / 100 : ℝ) ≤ Set.lowerDensity {m : ℕ | m.IsUntouchable} := by
   sorry
