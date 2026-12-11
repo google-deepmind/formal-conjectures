@@ -60,10 +60,12 @@ theorem satStar_bounded_or_ge (P : Type) [PartialOrder P] [Fintype P] [Nonempty 
     (∃ C : ℕ, ∀ n, satStar n P ≤ C) ∨ ∀ n, n + 1 ≤ satStar n P := by
   sorry
 
-/-- It is believed that for every finite poset `P`, `sat*(n, P)` grows at most linearly in `n`. -/
+/-- It is believed that for every finite poset `P`, `sat*(n, P)` grows at most linearly in `n`.
+The bound is stated for positive dimensions: at `n = 0` and `P` the two-element chain, the only
+saturated family is `{∅}`, so `sat*(0, P) = 1` while `C * 0 = 0`. -/
 @[category research open, AMS 5 6]
 theorem satStar_le_linear (P : Type) [PartialOrder P] [Fintype P] [Nonempty P] :
-    ∃ C : ℕ, ∀ n, satStar n P ≤ C * n := by
+    ∃ C : ℕ, ∀ n, 0 < n → satStar n P ≤ C * n := by
   sorry
 
 end Arxiv.«2503.12223»
