@@ -42,7 +42,7 @@ def IsTodaPrime (n p : ℕ) : Prop :=
   p.Prime ∧ Odd p ∧ ∃ k : ℕ, 4 * n = (p - 1) * k ∧ k.Coprime p
 
 /-- Every positive integer has at least one Toda prime. The paper gives only a partial proof. -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem exists_todaPrime (n : ℕ) (hn : 0 < n) : ∃ p, IsTodaPrime n p := by
   sorry
 
