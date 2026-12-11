@@ -18,8 +18,8 @@ import FormalConjecturesUtil
 /-!
 # Tests for SorryProofLinter
 
-`bad`, `badIndirect` and `UsesMarker` are built from a proof that is still `sorry` and are
-reported. `good`, `fine` and the `answer` placeholder are not.
+`bad`, `badIndirect`, `UsesMarker` and the anonymous `Witness` instance are built from a proof
+that is still `sorry` and are reported. `good`, `fine` and the `answer` placeholder are not.
 -/
 
 set_option linter.style.sorryProof true
@@ -74,5 +74,16 @@ Note: This linter can be disabled with `set_option linter.style.sorryProof false
 structure UsesMarker where
   val : ℕ
   proof : @Marker.holds marker = @Marker.holds marker
+
+class Witness where
+  n : ℕ
+
+/--
+warning: `SorryProofLinterTest.instWitness` is built from the proof of `SorryProofLinterTest.exists_one`, which is still `sorry`, so every statement that mentions `SorryProofLinterTest.instWitness` depends on `sorryAx`. Avoid that proof here: for example, define the constant with `sInf` or `Classical.epsilon` of the same predicate.
+
+Note: This linter can be disabled with `set_option linter.style.sorryProof false`
+-/
+#guard_msgs(warning) in
+noncomputable instance : Witness := ⟨Classical.choose exists_one⟩
 
 end SorryProofLinterTest

@@ -101,7 +101,7 @@ def checkConst (stx : Syntax) (declName : Name) : CommandElabM Unit := do
       `Classical.epsilon` of the same predicate."
 
 /-- The name declared by a declaration command, resolved the way `CategoryLinter` does it.
-Anonymous instances have no `declId` and are skipped. -/
+Anonymous instances have no `declId`; `declNamesAt` finds their generated names. -/
 def declName? (stx : Syntax) : CommandElabM (Option Name) := do
   let decl := stx[1]
   let some declId := decl.find? (·.isOfKind ``Lean.Parser.Command.declId) | return none
@@ -114,6 +114,17 @@ def declName? (stx : Syntax) : CommandElabM (Option Name) := do
   let isPrivate := (stx[0].find? (·.isOfKind ``Lean.Parser.Command.private)).isSome
   return some (if isPrivate then mkPrivateName env name else name)
 
+/-- The constants of this file whose declaration range starts where `stx` starts. This finds the
+name Lean generates for an anonymous instance. -/
+def declNamesAt (stx : Syntax) : CommandElabM (Array Name) := do
+  let some pos := stx.getPos? | return #[]
+  let start := (← getFileMap).toPosition pos
+  let mut out := #[]
+  for (n, _) in (← getEnv).constants.map₂.toList do
+    if let some r ← findDeclarationRanges? n then
+      if r.range.pos == start then out := out.push n
+  return out
+
 /-- The sorry proof linter checks every definition, instance and inductive type declared by a
 command. -/
 def sorryProofLinter : Linter where
@@ -125,8 +136,10 @@ def sorryProofLinter : Linter where
     unless kind == ``Lean.Parser.Command.definition || kind == ``Lean.Parser.Command.abbrev ||
       kind == ``Lean.Parser.Command.instance || kind == ``Lean.Parser.Command.structure ||
       kind == ``Lean.Parser.Command.inductive do return
-    let some n ← declName? stx | return
-    checkConst stx n
+    let names ← match ← declName? stx with
+      | some n => pure #[n]
+      | none => declNamesAt stx
+    for n in names do checkConst stx n
 
 initialize do
   addLinter sorryProofLinter
