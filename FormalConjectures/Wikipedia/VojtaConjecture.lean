@@ -117,16 +117,20 @@ def lines (s : Set (Fin (n + 1) → K)) : Set (Submodule K (Fin (n + 1) → K)) 
 /-- **Vojta's conjecture for $\mathbb{P}^n$** [Vo11, Conjecture 14.6 (b)]. Let $D = \sum_j V(F_j)$
 be a divisor with strict normal crossings on $\mathbb{P}^n_K$, $n \ge 1$. For every
 $\varepsilon > 0$ there is a nonzero homogeneous polynomial $G$, so that $Z = V(G)$ is a proper
-Zariski-closed subset of $\mathbb{P}^n$, such that for every $C$ only finitely many points
+Zariski-closed subset of $\mathbb{P}^n$, such that for every finite set $S \supseteq S_\infty$ of
+places and every $C$ only finitely many points
 $x \in \mathbb{P}^n(K) \setminus (Z \cup \operatorname{Supp} D)$ satisfy
-$$\sum_j m_S(V(F_j), x) > (n + 1 + \varepsilon)\, h_K(x) + C.$$ -/
+$$\sum_j m_S(V(F_j), x) > (n + 1 + \varepsilon)\, h_K(x) + C.$$
+The exceptional set depends only on the variety, the divisor, the ample sheaf, and
+$\varepsilon$, not on $S$. -/
 @[category research open, AMS 11 14]
 theorem vojta_projective_space (hn : 1 ≤ n) (F : Fin q → MvPolynomial (Fin (n + 1)) K)
     (hF : ∀ j, ∃ d, 0 < d ∧ (F j).IsHomogeneous d) (hD : IsStrictNormalCrossings F)
-    (T : Finset (FinitePlace K)) (ε : ℝ) (hε : 0 < ε) :
-    ∃ G : MvPolynomial (Fin (n + 1)) K, G ≠ 0 ∧ (∃ e, G.IsHomogeneous e) ∧ ∀ C : ℝ,
-      (lines {x | x ≠ 0 ∧ eval x G ≠ 0 ∧ (∀ j, eval x (F j) ≠ 0) ∧
-        (n + 1 + ε) * logHeight x + C < ∑ j, proximity T (F j) x}).Finite := by
+    (ε : ℝ) (hε : 0 < ε) :
+    ∃ G : MvPolynomial (Fin (n + 1)) K, G ≠ 0 ∧ (∃ e, G.IsHomogeneous e) ∧
+      ∀ (T : Finset (FinitePlace K)) (C : ℝ),
+        (lines {x | x ≠ 0 ∧ eval x G ≠ 0 ∧ (∀ j, eval x (F j) ≠ 0) ∧
+          (n + 1 + ε) * logHeight x + C < ∑ j, proximity T (F j) x}).Finite := by
   sorry
 
 /-- **Vojta's conjecture for $\mathbb{P}^1$** is a theorem: for curves of genus $0$ it follows from
