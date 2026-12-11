@@ -99,4 +99,75 @@ theorem isSternPrime_iff :
     ∀ q : ℕ, IsSternPrime q ↔ q ∈ ({2, 3, 17, 137, 227, 977, 1187, 1493} : Set ℕ) := by
   sorry
 
+/--
+The qualitative clause of Conjecture I in Hardy–Littlewood,
+*Some problems of 'Partitio numerorum'; III*, §5.44, p. 49,
+Acta Math. 44 (1923), doi:10.1007/BF02403921.
+Problems.cc: <https://www.problems.cc/es/p/cVy3IF>.
+Every sufficiently large odd integer is a prime plus twice a positive square.
+The separate conjectured representation-count asymptotic is not included here.
+-/
+def EventuallyAllOddRepresentable : Prop :=
+  ∃ N : ℕ, ∀ n ≥ N, Odd n → HasPrimePlusTwiceSquare n
+
+/-- The qualitative conjecture is equivalent to finiteness of the odd exceptions. -/
+@[category API, AMS 11]
+theorem eventuallyAllOddRepresentable_iff_finite :
+    EventuallyAllOddRepresentable ↔ {n : ℕ | Odd n ∧ ¬ HasPrimePlusTwiceSquare n}.Finite := by
+  constructor
+  · rintro ⟨N, hN⟩
+    refine (Finset.range N).finite_toSet.subset ?_
+    intro n hn
+    exact Finset.mem_range.mpr (lt_of_not_ge fun hn' ↦ hn.2 (hN n hn' hn.1))
+  · intro h
+    obtain ⟨B, hB⟩ := h.bddAbove
+    refine ⟨B + 1, fun n hn hodd ↦ ?_⟩
+    by_contra hrep
+    have hle := hB (show n ∈ {n : ℕ | Odd n ∧ ¬ HasPrimePlusTwiceSquare n} from ⟨hodd, hrep⟩)
+    omega
+
+/-- Restricting the qualitative conjecture to primes implies the weaker
+Stern-prime finiteness statement that Formal Conjectures already records. -/
+@[category API, AMS 11]
+theorem finite_stern_primes_of_eventual (h : EventuallyAllOddRepresentable) :
+    {q : ℕ | IsSternPrime q}.Finite := by
+  rcases h with ⟨N, hN⟩
+  refine (Finset.range (max N 3)).finite_toSet.subset ?_
+  intro q hq
+  apply Finset.mem_range.mpr
+  by_contra! hlarge
+  have hodd : Odd q := hq.1.odd_of_ne_two (by omega)
+  exact hq.2 (hN q (le_trans (le_max_left _ _) hlarge) hodd)
+
+/-- Literal nonnegative-square reading of the catalogue's wording. -/
+def EventuallyAllOddRepresentableZeroAllowed : Prop :=
+  ∃ N : ℕ, ∀ n ≥ N, Odd n → ∃ p b : ℕ, p.Prime ∧ n = p + 2 * b ^ 2
+
+/-- Allowing the square zero is equivalent to treating all prime inputs as
+automatic. The precise difference between the two eventual formulations is
+therefore the existing Stern-prime finiteness conjecture. -/
+@[category API, AMS 11]
+theorem eventual_positive_iff_zero_allowed_and_finite_stern :
+    EventuallyAllOddRepresentable ↔ EventuallyAllOddRepresentableZeroAllowed ∧
+      {q : ℕ | IsSternPrime q}.Finite := by
+  constructor
+  · intro h
+    refine ⟨?_, finite_stern_primes_of_eventual h⟩
+    obtain ⟨N, hN⟩ := h
+    refine ⟨N, fun n hn hOdd ↦ ?_⟩
+    obtain ⟨p, b, hp, _, e⟩ := hN n hn hOdd
+    exact ⟨p, b, hp, e⟩
+  · rintro ⟨⟨N, hN⟩, hf⟩
+    obtain ⟨B, hB⟩ := hf.bddAbove
+    refine ⟨max N (B + 1), fun n hn hOdd ↦ ?_⟩
+    obtain ⟨p, b, hp, e⟩ := hN n (le_trans (le_max_left _ _) hn) hOdd
+    by_cases hb : b = 0
+    · have hEq : n = p := by simpa [hb] using e
+      by_contra hrep
+      have hle := hB (show n ∈ {q : ℕ | IsSternPrime q}
+        from ⟨hEq.symm ▸ hp, hrep⟩)
+      have hgt := le_trans (le_max_right N (B + 1)) hn
+      omega
+    · exact ⟨p, b, hp, by omega, e⟩
+
 end SternPrime
