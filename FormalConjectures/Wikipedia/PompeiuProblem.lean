@@ -117,7 +117,9 @@ to have the Pompeiu property. For a ball of radius `R`, an explicit witness is `
 where `a > 0` is chosen so that the Bessel function `J_{n/2}(a R) = 0`; its integral over every
 congruent ball vanishes.
 -/
-@[category research solved, AMS 42]
+@[category research solved, AMS 42,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000053"]
 theorem ball_not_hasPompeiuProperty (Ω : Set (EuclideanSpace ℝ (Fin (N + 1))))
     (hball : IsBall Ω) :
     ¬ HasPompeiuProperty Ω := by

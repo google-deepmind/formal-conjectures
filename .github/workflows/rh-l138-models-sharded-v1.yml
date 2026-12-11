@@ -25,8 +25,7 @@ concurrency:
   group: rh-l138-models-sharded-${{ github.ref }}
   cancel-in-progress: false
 
-permissions:
-  contents: write
+permissions: {}
 
 env:
   MATHLIB_SHA: 0df444a360eaa60ab8c11dca51a86af692955474
@@ -36,11 +35,12 @@ env:
   CODEX_CK: codex/research/rh/checkpoints/20261202_window_l138_claude_v1
   SHARDS: '24'
   TAG: l138-models-run-${{ github.run_id }}
-  GH_TOKEN: ${{ github.token }}
   GH_REPO: ${{ github.repository }}
 
 jobs:
   base:
+    permissions:
+      contents: write
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
@@ -95,6 +95,8 @@ jobs:
           python3 -I "$CK/ci_build.py" bsrc base 4 base-modules.txt
 
       - name: Publish base oleans to the run prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
         if: always()
         shell: bash
         run: |
@@ -106,6 +108,8 @@ jobs:
           gh release upload "$TAG" base.tar.gz
 
   shard:
+    permissions:
+      contents: write
     needs: base
     runs-on: ubuntu-24.04
     timeout-minutes: 360
@@ -136,6 +140,8 @@ jobs:
           lean --version
 
       - name: Compile ModelCheck shard
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
@@ -147,6 +153,8 @@ jobs:
           python3 -I "$CK/ci_build.py" gen out 3 shard-modules.txt
 
       - name: Publish shard oleans
+        env:
+          GH_TOKEN: ${{ github.token }}
         if: always()
         shell: bash
         run: |
@@ -155,6 +163,8 @@ jobs:
           gh release upload "$TAG" "shard-${{ matrix.shard }}.tar.gz" --clobber
 
   final:
+    permissions:
+      contents: write
     needs: shard
     runs-on: ubuntu-24.04
     timeout-minutes: 360
@@ -181,6 +191,8 @@ jobs:
           lean --version
 
       - name: Compile sums and closed allowance module
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
@@ -226,6 +238,8 @@ jobs:
           (cd base/olean && sha256sum *.olean; cd ../../shards/olean && sha256sum *.olean; cd ../../final/olean && sha256sum *.olean) > final/OLEANS.sha256
 
       - name: Publish final evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
         if: always()
         shell: bash
         run: |

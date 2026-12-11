@@ -23,7 +23,11 @@ public import FormalConjecturesUtil
 *References:*
 - [Wikipedia: Mersenne conjectures](https://en.wikipedia.org/wiki/Mersenne_conjectures)
 - [Wikipedia: Catalan's Mersenne conjecture](https://en.wikipedia.org/wiki/Catalan%27s_Mersenne_conjecture)
+- [Wikipedia: List of unsolved problems in mathematics](https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers)
+- [Wikipedia: Wieferich prime](https://en.wikipedia.org/wiki/Wieferich_prime)
 - [MathWorld: Catalan-Mersenne Number](https://mathworld.wolfram.com/Catalan-MersenneNumber.html)
+- A. Rotkiewicz, *Sur les nombres de Mersenne dépourvus de diviseurs carrés et sur les nombres
+  naturels $n$, tels que $n^2 \mid 2^n - 2$*, Mat. Vesnik **2** (17) (1965), 78–80.
 -/
 
 @[expose] public section
@@ -144,6 +148,101 @@ Are all Catalan-Mersenne numbers $c_n$ with $n \geq 5$ prime?
 @[category research open, question, AMS 11]
 theorem catalans_mersenne_conjecture :
     ∀ n ≥ 5, Nat.Prime (catalanMersenne n) := by
+  sorry
+
+/-- Checks `Squarefree (mersenne p)` at $p = 2, 3$ and at the first composite prime-exponent value
+$M_{11} = 2047 = 23 \cdot 89$. -/
+@[category test, AMS 11]
+theorem squarefree_mersenne_small_primes :
+    Squarefree (mersenne 2) ∧ Squarefree (mersenne 3) ∧ Squarefree (mersenne 11) := by
+  decide +kernel
+
+/-- Confirms that $M_0 = 0$ and $M_6 = 63 = 3^2 \cdot 7$ fail `Squarefree`, motivating the
+restriction to prime exponents. -/
+@[category test, AMS 11]
+theorem not_squarefree_mersenne_zero_and_six :
+    ¬ Squarefree (mersenne 0) ∧ ¬ Squarefree (mersenne 6) := by
+  refine ⟨by rw [mersenne_zero]; exact not_squarefree_zero, fun h => ?_⟩
+  have h3 : IsUnit (3 : ℕ) := h 3 ⟨7, rfl⟩
+  rw [Nat.isUnit_iff] at h3
+  omega
+
+/-- At composite exponent $q = 6$, $3^2 \mid M_6 = 63$ even though $3$ is not a Wieferich prime. -/
+@[category test, AMS 11]
+theorem composite_index_sq_dvd_not_wieferich :
+    3 ^ 2 ∣ mersenne 6 ∧ ¬ IsWieferichPrime 3 :=
+  ⟨⟨7, rfl⟩, by decide⟩
+
+/--
+Is $M_p = 2^p - 1$ squarefree for every prime $p$?
+-/
+@[category research open, question, AMS 11]
+theorem squarefree_mersenne_of_prime :
+    ∀ p : ℕ, p.Prime → Squarefree (mersenne p) := by
+  sorry
+
+/--
+For primes $q$ and $p$ with $p \mid M_q$, the square $p^2$ divides $M_q = 2^q - 1$ precisely when
+`IsWieferichPrime p` holds. The unsolved-problems source states the forward direction from
+$p^2 \mid M_q$ to `IsWieferichPrime p`; the converse under $p \mid M_q$ is added here.
+-/
+@[category textbook, AMS 11]
+theorem sq_dvd_mersenne_iff_isWieferichPrime
+    {q p : ℕ} (hq : q.Prime) (hp : p.Prime) (hdvd : p ∣ mersenne q) :
+    p ^ 2 ∣ mersenne q ↔ IsWieferichPrime p := by
+  have : Fact p.Prime := ⟨hp⟩
+  have : Fact q.Prime := ⟨hq⟩
+  -- Divisibility of `2 ^ k - 1` by `N` is the equation `2 ^ k = 1` in `ZMod N`.
+  have cast_iff : ∀ N k : ℕ, N ∣ 2 ^ k - 1 ↔ (2 : ZMod N) ^ k = 1 := fun N k => by
+    rw [← ZMod.natCast_eq_zero_iff, Nat.cast_sub Nat.one_le_two_pow, sub_eq_zero]
+    norm_num
+  -- The order of `2` modulo `p` is `q`, hence `q ∣ p - 1`.
+  have hbq : (2 : ZMod p) ^ q = 1 := (cast_iff p q).1 hdvd
+  have hb1 : (2 : ZMod p) ≠ 1 := fun h => by
+    have h1 : ((1 : ℕ) : ZMod p) = 0 := by
+      push_cast
+      linear_combination h
+    exact hp.ne_one (Nat.dvd_one.mp ((ZMod.natCast_eq_zero_iff 1 p).1 h1))
+  have hb0 : (2 : ZMod p) ≠ 0 := fun h => by
+    rw [h, zero_pow hq.ne_zero] at hbq
+    exact zero_ne_one hbq
+  have hqdvd : q ∣ p - 1 := by
+    rw [← orderOf_eq_prime hbq hb1]
+    exact orderOf_dvd_of_pow_eq_one (ZMod.pow_card_sub_one_eq_one hb0)
+  rw [show mersenne q = 2 ^ q - 1 from rfl, IsWieferichPrime, isWieferichPrimeBase_iff, cast_iff,
+    cast_iff]
+  refine ⟨fun h => ⟨hp, ?_⟩, fun ⟨_, h⟩ => ?_⟩
+  · obtain ⟨m, hm⟩ := hqdvd
+    rw [hm, pow_mul, h, one_pow]
+  · -- `2 ^ q ≡ 1 [MOD p]` lifts to `(2 ^ q) ^ p ≡ 1 [MOD p ^ 2]`.
+    have hpq : (2 : ZMod (p ^ 2)) ^ (q * p) = 1 := by
+      obtain ⟨k, hk⟩ := hdvd
+      have h1 : ((p : ℕ) : ZMod (p ^ 2)) ∣ (2 : ZMod (p ^ 2)) ^ q - 1 := by
+        refine ⟨(k : ZMod (p ^ 2)), ?_⟩
+        have := congrArg (Nat.cast : ℕ → ZMod (p ^ 2)) hk
+        rw [show mersenne q = 2 ^ q - 1 from rfl, Nat.cast_sub Nat.one_le_two_pow] at this
+        push_cast at this
+        exact this
+      have h2 := dvd_sub_pow_of_dvd_sub h1 1
+      rw [pow_one, one_pow, ← Nat.cast_pow, ZMod.natCast_self, zero_dvd_iff, sub_eq_zero,
+        ← pow_mul] at h2
+      exact h2
+    have hgcd : Nat.gcd (q * p) (p - 1) = q := by
+      rw [mul_comm, Nat.Coprime.gcd_mul_left_cancel q
+        ((Nat.coprime_self_sub_right hp.one_le).mpr (Nat.coprime_one_right p))]
+      exact Nat.gcd_eq_left hqdvd
+    have hg := pow_gcd_eq_one.mpr ⟨hpq, h⟩
+    rwa [hgcd] at hg
+
+/--
+Rotkiewicz's theorem (1965): if infinitely many values $M_n = 2^n - 1$ are squarefree, then
+infinitely many primes fail `IsWieferichPrime`. Allowing $n$ to range over all natural numbers
+rather than only primes gives the stronger form of this implication.
+-/
+@[category research solved, AMS 11]
+theorem rotkiewicz_infinite_non_wieferich_of_squarefree_mersenne :
+    {n : ℕ | Squarefree (mersenne n)}.Infinite →
+      {p : ℕ | p.Prime ∧ ¬ IsWieferichPrime p}.Infinite := by
   sorry
 
 end Mersenne
