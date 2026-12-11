@@ -39,10 +39,14 @@ $$\gamma_t(G) \le \mathrm{diam}(G) + |\{v : T(v) = T_{\min}\}|,$$
 where $\gamma_t(G)$ is the total domination number, $T(v)$ is the number of triangles at $v$, and
 $T_{\min}$ is the smallest $T(v)$.
 
-The claim is false. Stand four ladders with $3$, $5$, $5$ and $3$ squares side by side, add one
-diagonal to every square, join the bottom corners of consecutive ladders by an edge, and add a leaf
-at each end of the resulting bottom path ($42$ vertices). Here $\gamma_t = 15$ and the diameter is
-$12$. The two leaves are the only vertices in no triangle, so the right side is $14$.
+The claim is false. Take four vertical ladders with $h_1 = 3$, $h_2 = 5$, $h_3 = 5$ and
+$h_4 = 3$ squares. Ladder $t$ has vertices $a_{t,r}$ and $b_{t,r}$ for $0 \le r \le h_t$. Its edges
+are $a_{t,r} a_{t,r+1}$, $b_{t,r} b_{t,r+1}$ and $a_{t,r} b_{t,r+1}$ for $r < h_t$, and
+$a_{t,r} b_{t,r}$ for $r \le h_t$. Join the ladders at the bottom by the edges $b_{1,0} a_{2,0}$,
+$b_{2,0} a_{3,0}$ and $b_{3,0} a_{4,0}$, and add a leaf at $a_{1,0}$ and a leaf at $b_{4,0}$.
+This graph has $42$ vertices and $73$ edges. Here $\gamma_t = 15$, and the diameter is $12$,
+attained between the tops of the outer ladders. The two leaves are the only vertices in no
+triangle, so the right side is $14$.
 -/
 @[category research solved, AMS 5]
 theorem conjecture313 :
