@@ -69,6 +69,7 @@ nondegenerate segment. -/
 @[category textbook, AMS 42]
 theorem kakeya_1d : KakeyaSetConjectureDim 1 := by
   intro S hS
+  rw [Nat.cast_one]
   let v : EuclideanSpace ℝ (Fin 1) := EuclideanSpace.single 0 1
   have hv : ‖v‖ = 1 := by simp [v, EuclideanSpace.single, PiLp.norm_single]
   obtain ⟨a, ha⟩ := hS v hv
