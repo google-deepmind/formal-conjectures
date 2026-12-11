@@ -22,8 +22,8 @@ public import FormalConjecturesUtil
 # Diophantine pairs of triangular numbers
 
 A `D(n)` pair of triangular numbers is a pair of positive triangular numbers `T a` and `T b`, with
-`T k = k * (k + 1) / 2`, such that `T a * T b + n` is a perfect square. Following §3 of the paper, `n`
-is an arbitrary integer and the two entries may be equal: for `n = 7`, `a = b = 2` gives
+`T k = k * (k + 1) / 2`, such that `T a * T b + n` is a perfect square. Following §3 of the paper,
+`n` is an arbitrary integer and the two entries may be equal: for `n = 7`, `a = b = 2` gives
 `T 2 * T 2 + 7 = 16`.
 
 The paper shows that no `D(n)` triangular pair exists when `n ≡ 2` or `5 (mod 9)`, since the
