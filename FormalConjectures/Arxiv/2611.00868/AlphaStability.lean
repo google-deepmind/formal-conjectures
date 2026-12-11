@@ -27,9 +27,12 @@ probability `(1 - ρ) / 2`. The `α`-stability of `f` is `E[(T_ρ f) ^ α]`. A d
 `M_α(ρ) = (((1 + ρ) / 2) ^ α + ((1 - ρ) / 2) ^ α) / 2`.
 
 The `1/2`-stability conjecture says that for `1/2 ≤ α < 1` every balanced Boolean function has
-`α`-stability at least `M_α(ρ)`; it strengthens a conjecture of Li and Médard. The paper proves it
-for `7/8 ≤ α < 1`. The `α`-stability conjecture of Li and Médard says that for `1 < α < 2` the
-reverse inequality holds. The paper claims a proof of it, which has not been formally checked.
+`α`-stability at least `M_α(ρ)`; it strengthens a conjecture of Li and Médard. The paper's Theorem 1
+proves it for `7/8 ≤ α < 1`. The `α`-stability conjecture of Li and Médard says that for
+`1 < α < 2` the reverse inequality holds, and Theorem 1 also reports it as a consequence. Both the
+result for `7/8 ≤ α < 1` and this consequence use Proposition 2 of the paper, which cites
+Proposition 3.5 of an OpenAI report. Neither result has been formally checked, and the statement
+for `1 < α < 2` is recorded here as open.
 
 *Reference:* [arxiv/2611.00868](https://arxiv.org/abs/2611.00868)
 **Noise Stability on the Hypercube: Order `7/8`**
