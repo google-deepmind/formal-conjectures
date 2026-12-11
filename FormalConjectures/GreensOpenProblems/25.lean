@@ -60,10 +60,13 @@ $\left|\bigcup^k_{i=1} (A_i \hat{+} A_i)\right| \geq \frac{1}{10} N$?
 theorem green_25 : {k : ℕ → ℕ | ∀ᶠ N in atTop, Property25 (k N) N} = green_25.answer := by
   sorry
 
-def green_25.upper.answer : ℕ → ℕ := sorry
+noncomputable def green_25.upper.answer : ℕ → ℕ :=
+  fun N => Nat.ceil ((N : ℝ) ^ (23 / 40 : ℝ))
 
 /-- We conjecture that the best-known upper bound can be lowered. -/
-@[category research open, question value, AMS 5 11]
+@[category research solved, question value, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000067&version=1"]
 theorem green_25.upper :
     -- Ensure k is a valid partition size
     (∀ᶠ N in atTop, 1 ≤ green_25.upper.answer N ∧ green_25.upper.answer N ≤ N) ∧

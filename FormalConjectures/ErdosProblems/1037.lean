@@ -58,7 +58,9 @@ Cambie, Chan, and Hunter have in the comment section given a simple construction
 $n$ vertices with at least $\frac{3}{4}n$ distinct degrees, every degree appears at most twice,
 and the largest trivial subgraph has size $O(\log n)$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000055"]
 theorem erdos_1037.variants.cambie_chan_hunter :
     ∃ C : ℝ, ∀ᶠ n : ℕ in atTop, ∃ G : SimpleGraph (Fin n),
       (∀ d : ℕ, {v : Fin n | (G.neighborSet v).ncard = d}.ncard ≤ 2) ∧
