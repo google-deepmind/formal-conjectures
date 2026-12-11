@@ -104,7 +104,9 @@ theorem one_two_three_conjecture.variants.one_to_thirty
 A single edge `K₂` has no vertex-colouring edge weighting at all: both endpoints receive the
 weight of the unique edge as their weighted degree.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000121"]
 theorem one_two_three_conjecture.variants.isolated_edge_necessary :
     ¬ ∃ w : Sym2 (Fin 2) → ℕ, IsVertexColouringWeighting (completeGraph (Fin 2)) w := by
   rintro ⟨w, hw⟩
@@ -130,7 +132,9 @@ In `K₃` the three vertex sums are `a + b`, `a + c`, `b + c` for the three edge
 `a, b, c`, and they are pairwise distinct only if `a, b, c` are, which is impossible with
 two available weights. Hence the constant `3` in the conjecture cannot be lowered to `2`.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000121"]
 theorem one_two_three_conjecture.variants.two_weights_insufficient :
     ¬ ∃ w : Sym2 (Fin 3) → ℕ, (∀ e ∈ (completeGraph (Fin 3)).edgeFinset, 1 ≤ w e ∧ w e ≤ 2) ∧
       IsVertexColouringWeighting (completeGraph (Fin 3)) w := by
