@@ -108,4 +108,44 @@ theorem wilf_conjecture_embedding_dim_le_three {S : AddSubmonoid ℕ} (hS : IsNu
     conductor S ≤ embeddingDim S * sporadicCount S := by
   sorry
 
+/--
+**Strict asymptotic Wilf density gap**: for every embedding dimension $e \ge 3$, there exist
+$\delta > 0$ and a conductor cutoff $C \in \mathbb{N}$ such that every numerical semigroup
+$S \le \mathbb{N}$ with $e(S) = e$, multiplicity $m(S) > e$ (every positive element of $S$
+exceeds $e$), and $c(S) > C$ satisfies $n(S) / c(S) > 1 / e + \delta$. The multiplicity
+condition $m(S) > e$ is sharp because the boundary family
+$\langle e, k e + 1, \dots, k e + e - 1 \rangle$ has $m(S) = e$, $c(S) = k e \to \infty$, and
+$n(S) / c(S) = 1 / e$. The linked Lean 4 proof (accompanying
+[hexagon:2612.01240v1](https://hexagonmath.org/2612.01240v1)) gives explicit rational
+constants $\delta(e)$ and $C(e)$, also resolving Zhai's limiting density question
+([arXiv:1111.2779](https://arxiv.org/abs/1111.2779), Section 5, Question 1) in the negative.
+-/
+@[category research solved, AMS 11 20,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000023&version=1"]
+theorem wilf_numerical_semigroup_conjecture.variants.strict_asymptotic_density_gap
+    (e : ℕ) (he : 3 ≤ e) :
+    ∃ δ > (0 : ℝ), ∃ C : ℕ, ∀ S : AddSubmonoid ℕ,
+      IsNumericalSemigroup S → embeddingDim S = e →
+      (∀ x ∈ S, 0 < x → e < x) → C < conductor S →
+      1 / (e : ℝ) + δ < (sporadicCount S : ℝ) / (conductor S : ℝ) := by
+  sorry
+
+/--
+**Finiteness of counterexamples at fixed embedding dimension**: for every $e \in \mathbb{N}$,
+only finitely many numerical semigroups $S \le \mathbb{N}$ of embedding dimension $e(S) = e$
+violate Wilf's inequality $c(S) \le e(S) \cdot n(S)$. The linked Lean 4 proof (accompanying
+[hexagon:2612.01240v1](https://hexagonmath.org/2612.01240v1)) deduces this from
+`wilf_numerical_semigroup_conjecture.variants.strict_asymptotic_density_gap` together with the
+boundary case $m(S) = e(S)$ and the cases $e \le 2$.
+-/
+@[category research solved, AMS 11 20,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000023&version=1"]
+theorem wilf_numerical_semigroup_conjecture.variants.finite_counterexamples_fixed_embedding_dim
+    (e : ℕ) :
+    {S : AddSubmonoid ℕ | IsNumericalSemigroup S ∧ embeddingDim S = e ∧
+      embeddingDim S * sporadicCount S < conductor S}.Finite := by
+  sorry
+
 end WilfNumericalSemigroupConjecture
