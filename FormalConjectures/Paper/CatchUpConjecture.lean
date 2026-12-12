@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # The Catch-Up game and conjecture
@@ -47,6 +48,8 @@ A. Isaksen, M. Ismail, S. J. Brams, A. Nealen,
 *Catch-Up: A Game in Which the Lead Alternates,* Game & Puzzle Design 1(2), 38–49 (2015).
 
 -/
+
+@[expose] public section
 
 namespace CatchUp
 
@@ -179,6 +182,28 @@ then under optimal play the game `Catch-Up($\{1, \ldots, N\}$)` ends in a draw.
 theorem value_of_even_mul_succ_self_div_two
     (N : ℕ) (h_even : Even (N * (N + 1) / 2)) :
     value (.Icc 1 N) = .draw := by
+  sorry
+
+/--
+For $N \ge 15$, the first player can avoid losing in Catch-Up on $\{1, \ldots, N\}$
+after opening with $1$ and receiving the fourth-largest reply $N - 3$.
+-/
+@[category research solved, AMS 91, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000083&version=1"]
+theorem fourth_from_top_nonloss (N : ℕ) (hN : 15 ≤ N) :
+    valueAux (((Finset.Icc 1 N).erase 1).erase (N - 3)) 0
+      (N - 3 - 1) false ≠ .loss := by
+  sorry
+
+/--
+For $N \ge 23$, the first player can avoid losing in Catch-Up on $\{1, \ldots, N\}$
+after opening with $1$ and receiving the fifth-largest reply $N - 4$.
+-/
+@[category research solved, AMS 91, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000083&version=1"]
+theorem fifth_from_top_nonloss (N : ℕ) (hN : 23 ≤ N) :
+    valueAux (((Finset.Icc 1 N).erase 1).erase (N - 4)) 0
+      (N - 4 - 1) false ≠ .loss := by
   sorry
 
 end CatchUp
