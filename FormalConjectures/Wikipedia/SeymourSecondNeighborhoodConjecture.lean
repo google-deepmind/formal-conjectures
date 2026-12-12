@@ -33,8 +33,9 @@ public import FormalConjecturesUtil
 * [CSY03] Chen, G., Shen, J. and Yuster, R. (2003). "Second neighborhood via first neighborhood
   in digraphs." *Ann. Comb.* 7, pp. 15--20.
 * [OAI26] OpenAI (2026). *A proof of Seymour's second-neighborhood conjecture*. Preprint,
-  23 September 2026, not yet refereed. Lean theorem `OAI.SeymourSecondNeighborhood.exists_goodVertex`
-  in [github.com/openai/math](https://github.com/openai/math/blob/0a7d702/lean/OAI/Combinatorics/SecondNeighborhood/Main.lean).
+  23 September 2026, not yet refereed. Lean theorem
+  `OAI.SeymourSecondNeighborhood.exists_goodVertex` in
+  https://github.com/openai/math/blob/0a7d702/lean/OAI/Combinatorics/SecondNeighborhood/Main.lean
 -/
 
 @[expose] public section
