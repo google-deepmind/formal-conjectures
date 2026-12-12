@@ -44,7 +44,8 @@ theorem Equation255_not_implies_Equation677 :
     fun x ↦ by fin_cases x <;> rfl, of_decide_eq_false rfl⟩
 
 /-- Equation 677 does not imply Equation 255. -/
-@[category research solved, AMS 8]
+@[category research solved, AMS 8, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000041"]
 theorem Equation677_not_implies_Equation255 :
     ∃ (G : Type) (_ : Magma G), Equation677 G ∧ ¬ Equation255 G := by
   sorry
@@ -63,9 +64,9 @@ the existence of a finite countermodel satisfying Equation 677 but not Equation 
 
 Discussion thread:
 https://leanprover.zulipchat.com/#narrow/channel/458659-Equational/topic/FINITE.3A.20677.20-.3E.20255 -/
-@[category research open, AMS 8]
+@[category research open, question, AMS 8]
 theorem Finite.Equation677_implies_Equation255 :
-    answer(sorry) ↔ ∀ (G : Type) (_ : Magma G), Finite G → Equation677 G → Equation255 G := by
+    ∀ (G : Type) (_ : Magma G), Finite G → Equation677 G → Equation255 G := by
   sorry
 
 end EquationalTheories_677_255
