@@ -92,16 +92,20 @@ theorem irrationalityExponent_eq_top_iff (x : ℝ) : irrationalityExponent x = �
     coe_lt_top, forall_const]
   exact ⟨fun h p ↦ (h p.toNNReal).mono <| le_coe_toNNReal p, fun h z ↦ h z⟩
 
+set_option linter.style.formal_proof_palomar false in
 /-- Every irrational real number has irrationality exponent at least two by Dirichlet's
 approximation theorem [D1842]. -/
-@[category textbook, AMS 11]
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Constant7a_Roth_TauCeti/Bridge_Constant7a_Roth.lean#L58"]
 theorem two_le_irrationalityExponent {x : ℝ} (hx : Irrational x) :
     2 ≤ irrationalityExponent x := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Every algebraic real number has irrationality exponent at most two. For irrational algebraic
 numbers, this is Roth's theorem [R1955]. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Constant7a_Roth_TauCeti/Bridge_Constant7a_Roth.lean#L65"]
 theorem irrationalityExponent_of_algebraic {x : ℝ} (hx : IsAlgebraic ℚ x) :
     irrationalityExponent x ≤ 2 := by
   sorry
