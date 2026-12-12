@@ -65,13 +65,19 @@ theorem erdos_490 : ∃ C : ℝ, ∀ᶠ N : ℕ in atTop,
         (A.card * B.card : ℝ) ≤ C * N ^ 2 / Real.log N := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős [Er72] asks whether
 $$\lim_{N\to \infty}\max_{A,B\subseteq [N]}\frac{\lvert A\rvert\lvert B\rvert\log N}{N^2}$$
 exists, where the maximum is over $A$ and $B$ with all the products $ab$ distinct, and to
 determine its value.
+
+Proved: the limit $L$ exists unconditionally and satisfies
+$81706891 / 80621568 \le L \le 12$ (in particular $L > 1$). Determining the exact value of $L$
+remains open.
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://github.com/shubhamphal/erdos-490/blob/860c63d4f5bab727faf116b34bd6e3ba9b78dd98/Erdos490.lean#L7848"]
 theorem erdos_490.variants.limit : ∃ L : ℝ, Tendsto (fun N : ℕ =>
     (sSup {x : ℝ | ∃ A B : Finset ℕ, A ⊆ Finset.Icc 1 N ∧ B ⊆ Finset.Icc 1 N ∧
       (∀ a₁ ∈ A, ∀ b₁ ∈ B, ∀ a₂ ∈ A, ∀ b₂ ∈ B, a₁ * b₁ = a₂ * b₂ → a₁ = a₂ ∧ b₁ = b₂) ∧
