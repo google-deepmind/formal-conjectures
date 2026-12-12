@@ -85,6 +85,35 @@ def StrongBSD [E.IsElliptic] : Prop := ∃ L : ℂ → ℂ,
   HasMeromorphicContinuation E L ∧ meromorphicOrderAt L 1 = Module.finrank ℤ E.Point ∧
     Finite E.tateShafarevich ∧ meromorphicTrailingCoeffAt L 1 = bsdQuotient E
 
+open Filter Topology
+
+/-- For any meromorphic continuation $L$, weak BSD is equivalent to the existence of a
+nonzero limit of $L(s)/(s-1)^r$ as $s$ tends to $1$, where $r$ is the Mordell--Weil rank.
+The punctured limit is independent of the value assigned to $L(1)$. -/
+@[category API, AMS 11 14]
+theorem weakBSD_iff_tendsto {L : ℂ → ℂ} (hL : HasMeromorphicContinuation E L) :
+    WeakBSD E ↔ ∃ c : ℂ, c ≠ 0 ∧
+      Tendsto (fun s ↦ L s / (s - 1) ^ Module.finrank ℤ E.Point) (𝓝[≠] 1) (𝓝 c) := by
+  have hg : MeromorphicAt (fun s : ℂ ↦ (s - 1) ^ Module.finrank ℤ E.Point) 1 := by fun_prop
+  rw [tendsto_ne_zero_iff_meromorphicOrderAt_eq_zero ((hL.1 1).fun_div hg),
+    fun_meromorphicOrderAt_div (hL.1 1) hg, fun_meromorphicOrderAt_pow_id_sub_const,
+    LinearOrderedAddCommGroupWithTop.sub_eq_zero (by simp)]
+  constructor
+  · rintro ⟨F, hF, hord⟩
+    exact (meromorphicOrderAt_congr (hL.unique hF 1)).trans hord
+  · exact fun hord ↦ ⟨L, hL, hord⟩
+
+/-- Under weak BSD, the normalized limit in the leading coefficient formula of
+[DD2010], Conjecture 2.1 (2), is the trailing coefficient used in `StrongBSD`. -/
+@[category API, AMS 11 14]
+theorem WeakBSD.tendsto (h : WeakBSD E) {L : ℂ → ℂ} (hL : HasMeromorphicContinuation E L) :
+    Tendsto (fun s ↦ L s / (s - 1) ^ Module.finrank ℤ E.Point) (𝓝[≠] 1)
+      (𝓝 (meromorphicTrailingCoeffAt L 1)) := by
+  obtain ⟨F, hF, hord⟩ := h
+  have horder := (meromorphicOrderAt_congr (hL.unique hF 1)).trans hord
+  simpa [horder, smul_eq_mul, div_eq_inv_mul] using!
+    (hL.1 1).tendsto_nhds_meromorphicTrailingCoeffAt
+
 /-- The **weak Birch and Swinnerton-Dyer conjecture** ([DD2010], Conjecture 2.1 (1); the order
 statement on its own is [Tate1966], Conjecture (A)). -/
 @[category research open, AMS 11 14]
