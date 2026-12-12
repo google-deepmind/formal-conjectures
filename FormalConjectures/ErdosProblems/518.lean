@@ -48,8 +48,8 @@ The two colours are the edges of `G` and `Gᶜ`. Paths may overlap and singleton
 allowed. `Nat.sqrt n` is $\lfloor\sqrt{n}\rfloor$.
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://github.com/AItoBit/erdos518-lean/blob/51892f283436b4dd119eedaf736834ddc953e8bc/Verified518.lean#L44"]
-theorem erdos_518 : answer(True) ↔ ∀ (n : ℕ) (G : SimpleGraph (Fin n)),
+  "https://github.com/AItoBit/erdos518-lean/blob/51892f283436b4dd119eedaf736834ddc953e8bc/Verified518.lean#L44", question]
+theorem erdos_518 : ∀ (n : ℕ) (G : SimpleGraph (Fin n)),
     G.HasPathCover (Nat.sqrt n) ∨ Gᶜ.HasPathCover (Nat.sqrt n) := by
   sorry
 
