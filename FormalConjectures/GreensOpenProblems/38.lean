@@ -128,7 +128,9 @@ theorem green_38.variants.lower_itty_rosin_carstensen_reichman (n : ℕ) :
 
 /-- The current best upper bound is $|A| \leqslant (C_2 + o(1))^n$ where
 $C_2 = \frac{7 \cos(\pi/7)}{1 + \cos(\pi/7)} \approx 3.3177$ [La79, Corollary 5]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000055"]
 theorem green_38.variants.best_upper :
     ∀ ε > 0, ∀ᶠ n in atTop, LargestAdmissibleCardinality n ≤ (C₂ + ε) ^ n := by
   sorry
