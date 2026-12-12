@@ -127,7 +127,9 @@ $$
 \liminf_{N\to \infty}\frac{1}{N}\sum_{k\leq N}\frac{\phi_A(k)}{n_k}=0.
 $$
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000058"]
 theorem erdos_1000.variants.liminf_eq_zero :
     ∃ n : ℕ → ℕ, StrictMono n ∧ 0 < n 0 ∧
       atTop.liminf (phiAvg n) = 0 := by
@@ -136,7 +138,9 @@ theorem erdos_1000.variants.liminf_eq_zero :
 /--
 Erdős [Er64b] proved that the limit of $\frac{\phi_A(k)}{n_k}$ as $k\to \infty$ cannot be $0$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000058"]
 theorem erdos_1000.variants.not_tendsto_zero (n : ℕ → ℕ) (hn : StrictMono n) (hn0 : 0 < n 0) :
     ¬ Tendsto (fun k : ℕ => (phiSeq n k : ℝ) / (n k : ℝ)) atTop (𝓝 0) := by
   sorry
@@ -145,7 +149,9 @@ theorem erdos_1000.variants.not_tendsto_zero (n : ℕ → ℕ) (hn : StrictMono 
 In fact he proved that if $\liminf \frac{\phi_A(k)}{n_k}=0$ then
 $\limsup \frac{\phi_A(k)}{n_k}=1$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000058"]
 theorem erdos_1000.variants.limsup_eq_one (n : ℕ → ℕ) (hn : StrictMono n) (hn0 : 0 < n 0)
     (h : atTop.liminf (fun k : ℕ => (phiSeq n k : ℝ) / (n k : ℝ)) = 0) :
     atTop.limsup (fun k : ℕ => (phiSeq n k : ℝ) / (n k : ℝ)) = 1 := by
