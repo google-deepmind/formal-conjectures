@@ -69,6 +69,7 @@ they are false at, say, `c = 2` for reasons unrelated to the question. -/
 noncomputable def f (c : ℝ) (n : ℕ) : ℕ :=
   sInf {m | ∃ G : SimpleGraph (Fin n), Admissible c G ∧ bookNumber G = m}
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $c>0$ and let $f_c(n)$ be the maximal $m$ such that every graph $G$ with $n$ vertices and
 at least $cn^2$ edges, where each edge is contained in at least one triangle, must contain a
@@ -82,7 +83,9 @@ different: $f_c(n) \geq n/6$, see [erdosproblems.com/80](https://www.erdosproble
 The bound $c < 1/2$ is what makes the hypothesis satisfiable: a simple graph on $n$ vertices
 has at most $n(n-1)/2$ edges, so no graph has $cn^2$ of them once $c \geq 1/2$.
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/acikgozibrahim032-hub/erdos80-fox-loh-lean4/blob/114c5595b6de23f8f808f7f5bce39f4828fc5963/Erdos80.lean#L968-L1011"]
 theorem erdos_80.parts.i :
     ¬ ∀ c : ℝ, 0 < c → c < 1 / 2 →
       ∃ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop, (n : ℝ) ^ ε < f c n := by
