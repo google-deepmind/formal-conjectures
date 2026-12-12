@@ -29,6 +29,21 @@ namespace Erdos475
 
 section General
 
+/--
+The list $l$ is a *valid ordering* of $A\subseteq \mathbb{F}_p$ if it lists each element of $A$
+once, as $a_1,\ldots,a_t$, and the partial sums $\sum_{1\leq k\leq m}a_k$ are distinct for all
+$1\leq m\leq t$.
+
+The empty partial sum is not one of the partial sums compared here. Thus an intermediate or the
+total partial sum may be $0$, provided the positive-length partial sums remain pairwise distinct.
+-/
+abbrev IsValidOrdering {p : ℕ} (A : Finset (ZMod p)) (l : List (ZMod p)) : Prop :=
+  l.Nodup ∧ l.toFinset = A ∧
+    ∀ m ∈ Finset.Icc 1 l.length, ∀ n ∈ Finset.Icc 1 l.length,
+      (l.take m).sum = (l.take n).sum → m = n
+
+
+
 variable {G : Type*} [AddCommGroup G] [DecidableEq G]
 
 /-- The nonempty partial sums $s_1,\ldots,s_t$. -/
@@ -131,6 +146,32 @@ theorem orderingSearch_iff (l : List G) (hl : l.Nodup) :
 
 end General
 
+/-- The finite-list predicate agrees with the existing formulation of Problem 475. -/
+@[category API, AMS 5 11]
+theorem validOrdering_iff_isValidOrdering {p : ℕ} (A : Finset (ZMod p))
+    (l : List (ZMod p)) : ValidOrdering A l ↔ IsValidOrdering A l := by
+  constructor
+  · rintro ⟨hn, he, hi⟩
+    rw [prefixSums_nodup_iff] at hi
+    refine ⟨hn, he, ?_⟩
+    intro a ha b hb hab
+    obtain ⟨ha1, ha2⟩ := Finset.mem_Icc.mp ha
+    obtain ⟨hb1, hb2⟩ := Finset.mem_Icc.mp hb
+    have h := congrArg Fin.val (@hi ⟨a - 1, by omega⟩
+      ⟨b - 1, by omega⟩ (by
+        simpa only [show a - 1 + 1 = a by omega,
+          show b - 1 + 1 = b by omega] using hab))
+    dsimp only at h
+    omega
+  · rintro ⟨hn, he, hi⟩
+    refine ⟨hn, he, (prefixSums_nodup_iff l).2 ?_⟩
+    intro a b hab
+    apply Fin.ext
+    have h := hi (a.val + 1) (Finset.mem_Icc.mpr ⟨by omega, by have := a.isLt; omega⟩)
+      (b.val + 1) (Finset.mem_Icc.mpr ⟨by omega, by have := b.isLt; omega⟩) hab
+    omega
+
+
 /-- The full assertion for a fixed modulus; no primality assumption is hidden. -/
 def ModulusStatement (p : ℕ) : Prop :=
   ∀ A : Finset (ZMod p), (0 : ZMod p) ∉ A → HasValidOrdering A
@@ -139,14 +180,19 @@ def ModulusStatement (p : ℕ) : Prop :=
 def Statement : Prop := ∀ p : ℕ, Nat.Prime p → ModulusStatement p
 
 /--
-Let $p$ be a prime. Given any finite set $A\subseteq \mathbb{F}_p\backslash \{0\}$,
-is there always a rearrangement $A=\{a_1,\ldots,a_t\}$ such that all partial sums
-$\sum_{1\leq k\leq m}a_{k}$ are distinct, for all $1\leq m\leq t$?
+Let $p$ be a prime. Given any finite set $A\subseteq \mathbb{F}_p\backslash \{0\}$, is there always
+a rearrangement $A=\{a_1,\ldots,a_t\}$ such that all partial sums $\sum_{1\leq k\leq m}a_k$ are
+distinct, for all $1\leq m\leq t$?
+
+This is a problem of Graham, who proved it when $t=p-1$. Such an ordering is often called a valid
+ordering. It is known for $t\leq 12$ and for $p-3\leq t\leq p-1$, and it is known for all
+sufficiently large primes.
 -/
 @[category research open, AMS 5 11, question]
-theorem erdos_475 : ∀ p : ℕ, Nat.Prime p → ∀ A : Finset (ZMod p),
-      (0 : ZMod p) ∉ A → HasValidOrdering A := by
+theorem erdos_475 : ∀ (p : ℕ), p.Prime → ∀ A : Finset (ZMod p), 0 ∉ A →
+      ∃ l : List (ZMod p), IsValidOrdering A l := by
   sorry
+
 
 /-- The all-sufficiently-large-primes assertion reported in the literature. -/
 def EventuallyStatement : Prop :=

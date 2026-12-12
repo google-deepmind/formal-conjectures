@@ -47,7 +47,9 @@ If F is a decreasing family of sets of some finite type α, then there is some e
 x of α such that the family consisting of all members of F containing x is an intersecting
 subfamily of F with maximal cardinality.
 -/
-@[category research solved, AMS 5, formal_proof using lean4 at "https://github.com/boonsuan/chvatal/blob/c19ed3aaac9e42d446f963a862d39d8a09eddbf9/Solution.lean#L22-L33"]
+@[category research solved, AMS 5, formal_proof using lean4 at "https://github.com/boonsuan/chvatal/blob/c19ed3aaac9e42d446f963a862d39d8a09eddbf9/Solution.lean#L22-L33",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-17-000004"]
 theorem exists_maximal_star :
     ∀ F : Finset (Finset α), Decreasing F →
         ∃ x : α, ∀ G, G ⊆ F → Intersecting G → G.card ≤ { A ∈ F | x ∈ A }.card := by
