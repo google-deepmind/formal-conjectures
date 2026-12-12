@@ -106,7 +106,9 @@ theorem green_31.variants.upper_eventually :
   sorry
 
 /-- [Li69] proved $F(n) \le n^{1/2} + n^{1/4} + O(1)$. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000051"]
 theorem green_31.variants.upper_li69 :
     ∃ C : ℝ, ∀ᶠ N in atTop, F N ≤ Real.sqrt (N : ℝ) + (N : ℝ) ^ (4⁻¹ : ℝ) + C := by
   sorry
