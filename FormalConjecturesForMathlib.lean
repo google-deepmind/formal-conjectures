@@ -88,6 +88,7 @@ public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Lis
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CompleteGraphEdgeCount
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CubicIndepDomination
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cvetkovic
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cycle
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CycleRank
