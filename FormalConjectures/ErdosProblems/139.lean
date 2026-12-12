@@ -44,8 +44,22 @@ theorem erdos_139 (k : ℕ) (hk : 1 < k) :
     Filter.Tendsto (fun N => (r k N / N : ℝ)) Filter.atTop (𝓝 0) := by
   sorry
 
-/-
-TODO(lezeau): add the various known bounds as variants.
+/--
+Behrend's lower bound for the size of a largest subset of $\{1, \ldots, N\}$ containing no
+nontrivial three-term arithmetic progression. The explicit form with constant $4$, valid
+for all $N$, is Mathlib's `Behrend.roth_lower_bound`, transferred to the interval convention
+used here.
+
+[Behrend, *On sets of integers which contain no three terms in arithmetical progression*
+(1946)](https://doi.org/10.1073/pnas.32.12.331).
 -/
+@[category research solved, AMS 5 11]
+theorem erdos_139.variants.behrend_lower_bound (N : ℕ) :
+    (N : ℝ) * Real.exp (-4 * Real.sqrt (Real.log N)) ≤ (r 3 N : ℝ) := by
+  change _ ≤ (Set.IsAPOfLengthFree.maxCard 3 N : ℝ)
+  rw [Set.IsAPOfLengthFree.maxCard_three_eq_rothNumberNat]
+  exact Behrend.roth_lower_bound
+
+/- TODO(lezeau): add further known bounds as variants. -/
 
 end Erdos139
