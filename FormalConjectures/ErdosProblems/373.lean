@@ -49,8 +49,7 @@ only finitely many solutions.
 
 This follows from the $abc$ conjecture [Lu07] (see `erdos_373.variants.of_abc`). OpenAI has
 announced a proof of the $abc$ conjecture with a Lean development of `ABC.abc` [OAI26] (preprint,
-not yet refereed). A Lean derivation of this statement from that development is at
-https://github.com/markprizmic1-source/erdos373-lean (commit 56889c7).
+not yet refereed).
 -/
 @[category research open, AMS 11]
 theorem erdos_373 : S.Finite := by
