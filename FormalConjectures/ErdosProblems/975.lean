@@ -93,17 +93,21 @@ theorem erdos_975.variants.quadratic (f : ℤ[X]) (hf : Irreducible f)
       (fun x ↦ Erdos975Sum f x / (x * log x)) atTop (𝓝 c) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 More concrete example for $f(n) = n^2 + 1$, where the asymptote is
 $\sum_{n \le x} \tau(n^2 + 1) \sim \frac{3}{\pi} x \log x + O(x)$. See Tao's blog [T].
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/95cf7d9b1c5b5e82b527d02033cf06d1aec0bd5e/proofs/Erdos975_N2Plus1/Bridge_Erdos975_N2Plus1.lean"]
 theorem erdos_975.variants.n2_plus_1_strong :
     (fun x ↦ Erdos975Sum (X ^ 2 + 1) x - (3 / π) * x * log x) =O[atTop] id := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Asymptotics for `Erdos975Sum` with $f(X) = X^2 + 1$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/95cf7d9b1c5b5e82b527d02033cf06d1aec0bd5e/proofs/Erdos975_N2Plus1/Bridge_Erdos975_N2Plus1.lean"]
 theorem erdos_975.variants.n2_plus_1 :
     ∃ c > (0 : ℝ), Tendsto (fun x ↦ Erdos975Sum (X ^ 2 + 1) x / (x * log x)) atTop (𝓝 c) := by
   sorry
