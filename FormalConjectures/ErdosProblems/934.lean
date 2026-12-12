@@ -119,21 +119,25 @@ Cambie, Cames van Batenburg, de Joannis de Verclos, and Kang [CCJK22, Theorem 2]
 theorem erdos_934.variants.h_three_three : h 3 3 = 23 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The same authors prove that for all $t\geq 1$ we have
 $$h_t(d) \leq \tfrac{3}{2}d^t+1.$$
 See [CCJK22, Theorem 6]. Here the inequality is stated as `2 * h t d ≤ 3 * d ^ t + 2`.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/62b6823619e7475d4cba627d9126524cdeb05f24/proofs/Erdos934_UpperAndRefutation/Bridge_Erdos934.lean"]
 theorem erdos_934.variants.upper :
     ∀ t d : ℕ, 1 ≤ t → 2 * h t d ≤ 3 * d ^ t + 2 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The same authors prove that, if $t$ is large, then there are infinitely many $d$ such that
 $h_t(d) \geq 0.629^td^t$. See [CCJK22, Proposition 5].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos934_MooreLower/Bridge_Erdos934_MooreLower.lean"]
 theorem erdos_934.variants.lower_large_t :
     ∃ t₀ : ℕ, ∀ t : ℕ, t₀ ≤ t →
       ∃ᶠ d : ℕ in atTop, ((629 : ℝ) / 1000) ^ t * (d : ℝ) ^ t ≤ (h t d : ℝ) := by
@@ -171,12 +175,14 @@ theorem erdos_934.variants.kmp_liminf :
     ∀ ε > (0 : ℝ), ∀ᶠ d : ℕ in atTop, (253 / 225 - ε) * (d : ℝ) ^ 3 ≤ (h 3 d : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 For every fixed $t\geq 2$, $\liminf_{d\to\infty} h_t(d)/d^t \geq 1$ [CvBK26, Corollary 1.2]. This
 confirms, in a strong form, the conjecture of [CCJK22] that $h_t(d)\geq (1-o(1))d^t$ for
 infinitely many $d$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos934_MooreLower/Bridge_Erdos934_MooreLower.lean"]
 theorem erdos_934.variants.lower_liminf :
     ∀ t : ℕ, 2 ≤ t → ∀ ε > (0 : ℝ), ∀ᶠ d : ℕ in atTop,
       (1 - ε) * (d : ℝ) ^ t ≤ (h t d : ℝ) := by
