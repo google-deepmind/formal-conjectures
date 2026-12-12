@@ -434,6 +434,7 @@ lemma bezierBias_mul_sqrt_mul_iteratedDerivWithin (α : ℝ) (f : ℝ → ℝ) {
   rw [iteratedDerivWithin_one, derivWithin_of_mem_nhds]
   exact Icc_mem_nhds hx0 hx1
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Classical Voronovskaja theorem (α = 1).
 
@@ -444,7 +445,8 @@ n\bigl( B_n f(x) - f(x) \bigr)
 \frac{1}{2}\, x(1 - x)\, f''(x)
 $$
 -/
-@[category research solved, AMS 26 40 47]
+@[category research solved, AMS 26 40 47, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Voronovskaja_Bernstein/Bridge_Voronovskaja_Bernstein.lean#L303"]
 theorem voronovskaja_theorem.bernstein_operators
     (f : ℝ → ℝ) (x : ℝ) (hx : x ∈ I)
     (hf : ContDiffOn ℝ 2 f I) :
