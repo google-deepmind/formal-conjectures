@@ -34,6 +34,12 @@ open Filter Asymptotics
 def HasDistinctSums {ι α : Type*} [Preorder ι] [AddCommMonoid α] (a : ι → α) : Prop :=
   {J : Finset ι | (J : Set ι).OrdConnected}.InjOn (fun J ↦ ∑ x ∈ J, a x)
 
+/-- All sums over intervals are distinct, except that two one-term sums are not compared.
+This allows repeated terms. -/
+def HasDistinctSumsWeak {ι α : Type*} [Preorder ι] [AddCommMonoid α] (a : ι → α) : Prop :=
+  ∀ ⦃J₁ J₂ : Finset ι⦄, (J₁ : Set ι).OrdConnected → (J₂ : Set ι).OrdConnected →
+    ¬(J₁.card = 1 ∧ J₂.card = 1) → ∑ x ∈ J₁, a x = ∑ x ∈ J₂, a x → J₁ = J₂
+
 /-- Let $f(n)$ be the maximal $k$ such that there exist integers $1 \le a_1 < \dotsc < a_k \le n$
 such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct. -/
 noncomputable def f (n : ℕ) : ℕ :=
@@ -156,16 +162,19 @@ theorem erdos_357.variants.hegyvari : ∃ (o o' : ℕ → ℝ), o =o[atTop] (1 :
   sorry
 
 /-- Let $h(n)$ be the maximal $k$ such that there exist integers $1 \le a_1 \leq \dotsc \leq a_k \le n$
-such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct. -/
+such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct, except that sums over two
+one-term intervals are not compared (otherwise repeated terms would be impossible).
+Source for this reading: https://www.erdosproblems.com/forum/thread/357. -/
 noncomputable def h (n : ℕ) : ℕ :=
-  sSup {k : ℕ | ∃ a : Fin k → ℤ, Set.range a ⊆ Set.Icc 1 n ∧ Monotone a ∧ HasDistinctSums a}
+  sSup {k : ℕ | ∃ a : Fin k → ℤ, Set.range a ⊆ Set.Icc 1 n ∧ Monotone a ∧ HasDistinctSumsWeak a}
 
 -- The analogous question assuming only monotonicity of the $a_i$. The wording of the website
 -- suggests that this is open, though it's not clear whether the difficulty is the same as for the
 -- strictly monotone case.
 
 /-- Let $h(n)$ be the maximal $k$ such that there exist integers $1 \le a_1 \leq \dotsc \leq a_k \le n$
-such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct. Is $h(n)=o(n)$? -/
+such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct, except that two one-term
+sums may be equal. Is $h(n)=o(n)$? -/
 @[category research open, AMS 11]
 theorem erdos_357.variants.monotone.parts.i : (fun n ↦ (h n : ℝ)) =o[atTop] (fun n ↦ (n : ℝ)) := by
   sorry
@@ -173,7 +182,8 @@ theorem erdos_357.variants.monotone.parts.i : (fun n ↦ (h n : ℝ)) =o[atTop] 
 def erdos_357.variants.monotone.parts.ii.bigO_version.answer : ℕ → ℝ := sorry
 
 /-- Let $h(n)$ be the maximal $k$ such that there exist integers $1 \le a_1 \leq \dotsc \leq a_k \le n$
-such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct. How does $h(n)$ grow?
+such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct, except that two one-term
+sums may be equal. How does $h(n)$ grow?
 Can we find a (good) explicit function $g$ such that $g = O(h)$ ? -/
 @[category research open, question value, AMS 11]
 theorem erdos_357.variants.monotone.parts.ii.bigO_version :
@@ -183,7 +193,8 @@ theorem erdos_357.variants.monotone.parts.ii.bigO_version :
 def erdos_357.variants.monotone.parts.ii.bigO_version_symm.answer : ℕ → ℝ := sorry
 
 /-- Let $h(n)$ be the maximal $k$ such that there exist integers $1 \le a_1 \leq \dotsc \leq a_k \le n$
-such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct. How does $h(n)$ grow?
+such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct, except that two one-term
+sums may be equal. How does $h(n)$ grow?
 Can we find a (good) explicit function $g$ such that $h = O(g)$ ? -/
 @[category research open, question value, AMS 11]
 theorem erdos_357.variants.monotone.parts.ii.bigO_version_symm :
@@ -194,7 +205,8 @@ theorem erdos_357.variants.monotone.parts.ii.bigO_version_symm :
 def erdos_357.variants.monotone.parts.ii.bigTheta_version.answer : ℕ → ℝ := sorry
 
 /-- Let $h(n)$ be the maximal $k$ such that there exist integers $1 \le a_1 \leq \dotsc \leq a_k \le n$
-such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct. How does $h(n)$ grow?
+such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct, except that two one-term
+sums may be equal. How does $h(n)$ grow?
 Can we find a (good) explicit function $g$ such that $h = \Theta(g)$ ? -/
 @[category research open, question value, AMS 11]
 theorem erdos_357.variants.monotone.parts.ii.bigTheta_version :
@@ -204,7 +216,8 @@ theorem erdos_357.variants.monotone.parts.ii.bigTheta_version :
 def erdos_357.variants.monotone.parts.ii.littleO_version.answer : ℕ → ℝ := sorry
 
 /-- Let $h(n)$ be the maximal $k$ such that there exist integers $1 \le a_1 \leq \dotsc \leq a_k \le n$
-such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct. How does $h(n)$ grow?
+such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct, except that two one-term
+sums may be equal. How does $h(n)$ grow?
 Can we find a (good) explicit function $g$ such that $g = o(h)$ ? -/
 @[category research open, question value, AMS 11]
 theorem erdos_357.variants.monotone.parts.ii.littleO_version :
@@ -214,7 +227,8 @@ theorem erdos_357.variants.monotone.parts.ii.littleO_version :
 def erdos_357.variants.monotone.parts.ii.littleO_version_symm.answer : ℕ → ℝ := sorry
 
 /-- Let $h(n)$ be the maximal $k$ such that there exist integers $1 \le a_1 \leq \dotsc \leq a_k \le n$
-such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct. How does $h(n)$ grow?
+such that all sums of the shape $\sum_{u \le i \le v} a_i$ are distinct, except that two one-term
+sums may be equal. How does $h(n)$ grow?
 Can we find a (good) explicit function $g$ such that $h = o(g)$ ? -/
 @[category research open, question value, AMS 11]
 theorem erdos_357.variants.monotone.parts.ii.littleO_version_symm :
