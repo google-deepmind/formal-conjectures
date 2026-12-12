@@ -32,6 +32,8 @@ public import FormalConjectures.Wikipedia.ABC
   [arXiv:2204.08423](https://arxiv.org/abs/2204.08423)
 - [Lu02] Luca, Florian, *The Diophantine equation $P(x)=n!$ and a result of M. Overholt*.
   Glas. Mat. Ser. III 37 (2002), 269-273.
+- [OAI26] OpenAI, *The abc conjecture*, OpenAI Math Release preprint (December 2026, not yet
+  refereed), [github.com/openai/math](https://github.com/openai/math) (commit 0a7d702).
 - [OEIS A388302](https://oeis.org/A388302): the values $f(n)$ for $n \geq 2$.
 -/
 
@@ -111,9 +113,10 @@ $$n! = a_1\cdots a_t$$
 with $a_1<\cdots <a_t=a_1+m$. What is the behaviour of $f(n)$?
 
 We formalise the question as: does $f(n) \to \infty$? A result of Luca [Lu02] implies a positive
-answer, conditional on the $abc$ conjecture (see `Erdos393.erdos_393.variants.luca`).
+answer, conditional on the $abc$ conjecture (see `Erdos393.erdos_393.variants.luca`). The $abc$
+conjecture was proved by OpenAI in December 2026 [OAI26], so the answer is yes.
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11]
 theorem erdos_393 : Tendsto f atTop atTop := by
   sorry
 
@@ -121,10 +124,13 @@ theorem erdos_393 : Tendsto f atTop atTop := by
 Erdős and Graham [ErGr80, p. 76] write that they do not even know whether $f(n) = 1$ for infinitely
 many $n$, that is, whether a factorial is the product of two consecutive integers infinitely
 often.
+
+No: by Luca [Lu02], the $abc$ conjecture implies that $x(x + 1) = n!$ has only finitely many
+solutions, and the $abc$ conjecture was proved by OpenAI in December 2026 [OAI26].
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11]
 theorem erdos_393.variants.infinitely_often_one :
-    {n : ℕ | f n = 1}.Infinite := by
+    ¬ {n : ℕ | f n = 1}.Infinite := by
   sorry
 
 /--
