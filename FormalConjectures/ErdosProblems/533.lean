@@ -106,6 +106,7 @@ theorem erdos_533.variants.lrss_lower (ε δ : ℝ) (hε : 0 < ε) (hδ : 0 < δ
   sorry
 
 open scoped Classical in
+set_option linter.style.formal_proof_palomar false in
 /--
 The contrasting positive result $\delta_3(4) = 0$ of Erdős, Hajnal, Simonovits, Sós, and
 Szemerédi [EHSSS94]: the $K_4$ analogue of `erdos_533` is **true**. For every $\delta > 0$
@@ -113,7 +114,9 @@ there is a $c > 0$ such that for all sufficiently large $n$, every $K_4$-free gr
 $n$ vertices with at least $\delta n^2$ edges contains a triangle-free vertex set of size at
 least $c n$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/dac29bb65486033b6081a6ef2dcd3a900966f577/FormalConjecturesProofs/Erdos533FC.lean#L21"]
 theorem erdos_533.variants.delta_four_eq_zero :
     ∀ δ : ℝ, 0 < δ → ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,
       ∀ G : SimpleGraph (Fin n), G.CliqueFree 4 →
