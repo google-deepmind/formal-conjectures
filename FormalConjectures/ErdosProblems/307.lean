@@ -135,4 +135,99 @@ theorem erdos_307.barrier_sixtyone {P Q : Finset ℕ}
     61 ≤ #(P ∪ Q) := by
   sorry
 
+/--
+A side with exactly two primes forces at least `1414` primes in total (Bonfioli, 2026; Proposition
+`prop:giant` of the paper, release v1.78.2,
+[doi:10.5281/zenodo.25128228](https://doi.org/10.5281/zenodo.25128228)). By the barrier, the
+largest prime of that side exceeds `10¹²`, so the other side has mass above `1/(1/2 + 10⁻¹²)`.
+The full `sorry`-free proof is `giant_a2` (`Giant.lean`) in the linked repository at tag
+`v1.78.2`. Its axioms are `propext, Classical.choice, Quot.sound`; no `native_decide`. Y. Qiao
+earlier proved in Lean that a side with at most three primes forces at least `208` primes
+(https://github.com/YichengQiao/erdos307-lean).
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+"https://github.com/ElVec1o/erdos307/blob/f2c6ad2aeea8633e30df59295b205e9e1a629f61/lean/Erdos307/Giant.lean#L200"]
+theorem erdos_307.card_two {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)) (hk : #P = 2) :
+    1414 ≤ #(P ∪ Q) := by
+  sorry
+
+/--
+A side with exactly three primes forces at least `209` primes in total (Bonfioli, 2026; Proposition
+`prop:three` of the paper, release v1.78.2). Y. Qiao proved `208` first, in Lean
+(https://github.com/YichengQiao/erdos307-lean); the proof linked here uses his table bound, and the
+extra prime comes from the parity of the number of primes of the other side. The full
+`sorry`-free proof is `three_primes_209` (`ThreePrimes.lean`) in the linked repository at tag
+`v1.78.2`. Its axioms are `propext, Classical.choice, Quot.sound`; no `native_decide`.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+"https://github.com/ElVec1o/erdos307/blob/f2c6ad2aeea8633e30df59295b205e9e1a629f61/lean/Erdos307/ThreePrimes.lean#L154"]
+theorem erdos_307.card_three {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)) (hk : #P = 3) :
+    209 ≤ #(P ∪ Q) := by
+  sorry
+
+/--
+A side with exactly four primes forces at least `66` primes in total (Bonfioli, 2026; Proposition
+`prop:four` of the paper, release v1.78.2). The full `sorry`-free proof is `four_primes_66`
+(`Four.lean`) in the linked repository at tag `v1.78.2`. Its axioms are `propext, Classical.choice,
+Quot.sound`; no `native_decide`.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+"https://github.com/ElVec1o/erdos307/blob/f2c6ad2aeea8633e30df59295b205e9e1a629f61/lean/Erdos307/Four.lean#L180"]
+theorem erdos_307.card_four {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹)) (hk : #P = 4) :
+    66 ≤ #(P ∪ Q) := by
+  sorry
+
+/--
+At level `61`, the small primes (Bonfioli, 2026): every solution with exactly `61` primes in total
+contains every prime up to `167` (Corollary `cor:l61n167` of the paper, release v1.78.2,
+[doi:10.5281/zenodo.25128228](https://doi.org/10.5281/zenodo.25128228)).
+
+**This statement is computer-assisted and not machine-checked; no `formal_proof` attribute is
+given.** Let `h` be the least prime not in `P ∪ Q`. The case `h ≤ 103` rests on a height bound
+(some prime of `P ∪ Q` exceeds `10⁸`, Proposition `prop:l61height`) and the cases
+`107 ≤ h ≤ 167` on branch searches, all run by the author's programs. In the linked repository
+(tag `v1.78.2`) only the assembly is in Lean: `cor_l61n167_of` (`L61Assembly.lean`) derives this
+statement from those computations, taken as named hypotheses (`L61Height (10^8)` and
+`L61Branch h` for the twelve primes `107 ≤ h ≤ 167`). J. A. Royce stated the same up to `139`
+earlier, by an independent computation that is not used here.
+-/
+@[category research solved, AMS 11]
+theorem erdos_307.sixtyone_primes_le_167 {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hc : #(P ∪ Q) = 61) :
+    ∀ p, p.Prime → p ≤ 167 → p ∈ P ∪ Q := by
+  sorry
+
+/--
+At level `61`, the sizes of the two sides (Bonfioli, 2026): in every solution with exactly `61`
+primes in total, each of `P` and `Q` has between `14` and `47` primes (Corollary `cor:l61sizes`
+of the paper, release v1.78.2,
+[doi:10.5281/zenodo.25128228](https://doi.org/10.5281/zenodo.25128228)).
+
+**This statement is computer-assisted and not machine-checked; no `formal_proof` attribute is
+given.** A side has at least two primes; sides of two, three and four primes are excluded by
+`erdos_307.card_two`, `erdos_307.card_three` and `erdos_307.card_four` above, and a side of six
+primes by a short argument that is in Lean (`l61_no_side_six'`, `L61Sides.lean`). The sides of
+`5` and of `7` to `13` primes (Proposition `prop:l61sides`) are excluded by exhaustive computations
+of the author that are not in Lean (several of them use `erdos_307.sixtyone_primes_le_167`); for
+some of these sizes the linked repository reduces the case in Lean to named statements about those
+computations. The bound `47` is `61 - 14`, as `P` and `Q` are disjoint. Y. Qiao states in Lean,
+earlier, that each side has at least `5` primes (https://github.com/YichengQiao/erdos307-lean); that
+statement is not used here.
+-/
+@[category research solved, AMS 11]
+theorem erdos_307.sixtyone_card_sides {P Q : Finset ℕ}
+    (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
+    (heq : 1 = (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹))
+    (hc : #(P ∪ Q) = 61) :
+    14 ≤ #P ∧ #P ≤ 47 ∧ 14 ≤ #Q ∧ #Q ≤ 47 := by
+  sorry
+
 end Erdos307
