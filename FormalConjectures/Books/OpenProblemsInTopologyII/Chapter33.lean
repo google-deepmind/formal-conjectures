@@ -21,7 +21,7 @@ public import FormalConjecturesUtil
 # Inverse limits and dynamical systems
 
 W. T. Ingram, Chapter 33 in E. Pearl (ed.), *Open Problems in Topology II*,
-Elsevier, 2007, pp. 289–302. We use the height parameter of p. 294 for
+Elsevier, 2007, pp. 289–301. We use the height parameter of p. 294 for
 Problem 641 and the slope parameter of the rescaled cores on p. 295 for Problem 642.
 -/
 

@@ -268,11 +268,13 @@ theorem problem_541 :
       Continuous (fun A : Continua X ↦ jones A.val) → ContinuousJones X := by
   sorry
 
-/-- Problem 542 (Nadler and Bellamy, Conjecture 23). Jones's function is
-continuous on every one-dimensional homogeneous continuum. -/
-@[category research open, AMS 54]
+/-- Problem 542 (Nadler and Bellamy, Conjecture 23). Jones's function can fail
+to be continuous on a one-dimensional homogeneous continuum. See S. Macías,
+*Homogeneous continua for which the set function T is continuous*,
+Topology Appl. 153 (2006), 3397–3401, doi:10.1016/j.topol.2006.02.003. -/
+@[category research solved, AMS 54]
 theorem problem_542 :
-    ∀ (X : Type) (_ : TopologicalSpace X), MetricContinuum X → HomogeneousSpace X →
+    ¬ ∀ (X : Type) (_ : TopologicalSpace X), MetricContinuum X → HomogeneousSpace X →
       HasLebesgueCoveringDimensionEq X 1 → ContinuousJones X := by
   sorry
 

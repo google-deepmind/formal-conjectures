@@ -47,7 +47,10 @@ def FiniteTree (X : Type*) [TopologicalSpace X] : Prop :=
   Dendrite X ∧ (endpoints X).Finite
 
 /-- Problem 701 (Problem 1). Can one retract each dendroid onto a subtree
-with all fibers of diameter less than any prescribed positive bound? -/
+with all fibers of diameter less than any prescribed positive bound? Cauty,
+Charatonik and Smith announced a stronger result in *Approximation of dendroids
+by trees* (2008). We retain the open status in view of the reservations in
+R. Mańka, Topology Proc. 39 (2012), p. 121, following Theorem 3.6. -/
 @[category research open, question, AMS 54]
 theorem problem_701 :
     ∀ (X : Type) (_ : MetricSpace X), Dendroid X → ∀ ε : ℝ, 0 < ε →
@@ -284,7 +287,9 @@ theorem problem_728 :
 
 attribute [local instance] TopologicalSpace.vietoris
 
-/-- Problem 730 (Problem 27). Does $C(X)$ have the fixed point property? -/
+/-- Problem 730 (Problem 27). Does $C(X)$ have the fixed point property?
+The authors note that an affirmative answer to Problem 701 would settle all
+three parts of Problem 27 (730–732). -/
 @[category research open, question, AMS 54]
 theorem problem_730 :
     ∀ (X : Type) (_ : TopologicalSpace X), Dendroid X → HasFPP (Continua X) := by
