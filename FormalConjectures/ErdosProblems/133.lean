@@ -75,11 +75,14 @@ set_option linter.style.formal_proof_palomar false in
 theorem erdos_133.variants.isTheta : (fun n : ℕ ↦ (f n : ℝ)) =Θ[atTop] fun n ↦ √n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The lower bound $f(n)\geq (1-o(1))\sqrt{n}$ follows from the fact that a graph with maximum degree
 $d$ and diameter $2$ has at most $d^2+1$ many vertices.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/039df61c4d40b14bf56398ad30811fda28c435e7/FormalConjecturesProofs/Erdos133FC.lean#L123"]
 theorem erdos_133.variants.lower_bound : ∀ ε : ℝ, 0 < ε →
     ∀ᶠ n : ℕ in atTop, (1 - ε) * √n ≤ f n := by
   sorry
