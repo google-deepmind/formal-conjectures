@@ -24,7 +24,8 @@ For a graph `G`, let `i(G)` be the number of independent sets of `G`, including 
 is the Merrifield–Simmons index, also called the Fibonacci number of a graph. Section 3.1 of the
 paper credits Linek with asking whether infinitely many positive integers are not of the form
 `i(T)` for a tree `T`. The paper separately states, as its Conjecture 1, that all but finitely many
-positive integers are of this form. The Lean statement below is Conjecture 1 as written. Law checked
+positive integers are of this form. The paper credits this claim to Li, Li and Wang, and says the
+authors believe it is false. The Lean statement below is Conjecture 1 as written. Law checked
 by computer that, among the integers up to `832040`, only `823` are not of this form (see
 [Chan, Heilman and Panova, §1](https://arxiv.org/abs/2604.19094)).
 
@@ -43,7 +44,8 @@ namespace Arxiv.«2311.15334»
 noncomputable def indepCount {V : Type*} [Fintype V] (G : SimpleGraph V) : ℕ :=
   Nat.card {s : Finset V // G.IsIndepSet (s : Set V)}
 
-/-- **Conjecture 1** of Han et al., related to a question of Linek. All but finitely many
+/-- **Conjecture 1** of Han et al., credited there to Li, Li and Wang, who conjecture finiteness;
+Han et al. believe it is false. It is related to a question of Linek. All but finitely many
 positive integers are the number of independent sets of some tree. -/
 @[category research open, AMS 5]
 theorem linek_conjecture :
