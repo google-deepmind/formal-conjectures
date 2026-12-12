@@ -89,6 +89,30 @@ theorem isEquidistributedModuloOne_three_halves_pow :
     IsEquidistributedModuloOne (fun n => (3 / 2 : ℝ)^n) := by
   sorry
 
+/-- Comparing a fractional part of $(3/2)^n$ with a dyadic rational requires only
+the residue of $3^n$ modulo $2^n$. -/
+@[category API, AMS 11]
+theorem fract_three_halves_pow_le_iff (n k a : ℕ) :
+    Int.fract ((3 / 2 : ℝ) ^ n) ≤ a / (2 : ℝ) ^ k ↔
+      2 ^ k * (3 ^ n % 2 ^ n) ≤ a * 2 ^ n := by
+  have h : Int.fract ((3 / 2 : ℝ) ^ n) = ((3 ^ n % 2 ^ n : ℕ) : ℝ) / 2 ^ n := by
+    simpa only [Nat.cast_pow, Nat.cast_ofNat, div_pow] using
+      (Int.fract_div_natCast_eq_div_natCast_mod (k := ℝ) (m := 3 ^ n) (n := 2 ^ n))
+  rw [h, div_le_div_iff₀ (by positivity) (by positivity), mul_comm _ ((2 : ℝ) ^ k)]
+  norm_cast
+
+open Filter in
+/-- Equidistribution of $(3/2)^n$ is equivalent to testing the residues of $3^n$ modulo
+$2^n$ at all dyadic thresholds in $[0,1]$. -/
+@[category textbook, AMS 11]
+theorem isEquidistributedModuloOne_three_halves_pow_iff_dyadic :
+    (type_of% isEquidistributedModuloOne_three_halves_pow) ↔
+      ∀ k a : ℕ, a ≤ 2 ^ k →
+        Tendsto (fun N : ℕ => (((Finset.range N).filter fun n =>
+          2 ^ k * (3 ^ n % 2 ^ n) ≤ a * 2 ^ n).card : ℝ) / N) atTop (𝓝 ((a : ℝ) / 2 ^ k)) := by
+  rw [isEquidistributedModuloOne_iff_dyadic]
+  simp_rw [← fract_three_halves_pow_le_iff]
+
 open Set in
 /-- Equidistribution of $(3/2)^n$ would give every point of $[0,1]$ as an accumulation
 point of its fractional parts, including both endpoints. -/
