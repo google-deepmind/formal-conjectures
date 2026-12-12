@@ -55,14 +55,14 @@ noncomputable def erdosN (k : ℕ) (ℓ : ℝ) : ℕ := sInf {N | APProp k ℓ N
 /-- Is it true that for every $c > 0$ there is $C > 1$ with $N(k, ck) \le C^k$ for all $k$?
 
 For $c > 1$ no $N$ exists, so `erdosN` is `0` and the bound holds trivially. -/
-@[category research open, AMS 5 11]
-theorem erdos_176 : answer(sorry) ↔
+@[category research open, AMS 5 11, question]
+theorem erdos_176 :
     ∀ c : ℝ, 0 < c → ∃ C : ℝ, 1 < C ∧ ∀ k : ℕ, 1 ≤ k → (erdosN k (c * k) : ℝ) ≤ C ^ k := by
   sorry
 
 /-- Is there $C > 1$ with $N(k, \sqrt{k}) \le C^k$ for all $k \ge 1$? -/
-@[category research open, AMS 5 11]
-theorem erdos_176.variants.sqrt : answer(sorry) ↔
+@[category research open, AMS 5 11, question]
+theorem erdos_176.variants.sqrt :
     ∃ C : ℝ, 1 < C ∧ ∀ k : ℕ, 1 ≤ k → (erdosN k (√(k:ℝ)) : ℝ) ≤ C ^ k := by
   sorry
 
