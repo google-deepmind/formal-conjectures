@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 879
@@ -25,6 +27,8 @@ import FormalConjecturesUtil
   (https://www.renyi.hu/~p_erdos/1984-16.pdf)
 - [OEIS A186736](https://oeis.org/A186736)
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 open Filter Asymptotics
@@ -63,10 +67,9 @@ $$H(n)=\sum_{p<n}p + n\pi(n^{1/2}).$$
 Is it true that
 $$G(n) > H(n)-n^{1+o(1)}?$$
 -/
-@[category research open, AMS 11]
+@[category research open, AMS 11, question]
 theorem erdos_879.parts.i :
-    answer(sorry) ↔
-      ∃ o : ℕ → ℝ, o =o[atTop] (1 : ℕ → ℝ) ∧
+    ∃ o : ℕ → ℝ, o =o[atTop] (1 : ℕ → ℝ) ∧
         ∀ᶠ n : ℕ in atTop,
           (G n : ℝ) > (H n : ℝ) - (n : ℝ) ^ (1 + o n) := by
   sorry
@@ -80,12 +83,11 @@ The linked Lean proof gives a negative answer, already for $k=3$.
 -/
 @[category research solved, AMS 11,
   formal_proof using lean4 at
-    "https://github.com/KitaKen1/erdos-879-lean/blob/e5356c5579acdfbe488acf72514a19cc332da501/lean/Erdos879Final.lean#L233-L243"]
+    "https://github.com/KitaKen1/erdos-879-lean/blob/e5356c5579acdfbe488acf72514a19cc332da501/lean/Erdos879Final.lean#L233-L243", question]
 theorem erdos_879.parts.ii :
-    answer(False) ↔
-      ∀ k : ℕ, 2 ≤ k →
+    ¬ (∀ k : ℕ, 2 ≤ k →
         ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
-          ∃ S : Finset ℕ, IsOptimal n S ∧ ∃ a ∈ S, k ≤ a.primeFactors.card := by
+          ∃ S : Finset ℕ, IsOptimal n S ∧ ∃ a ∈ S, k ≤ a.primeFactors.card) := by
   sorry
 
 end Erdos879
