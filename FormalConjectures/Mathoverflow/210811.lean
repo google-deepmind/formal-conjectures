@@ -145,6 +145,31 @@ theorem kriesell_conjecture.variants.katona_soltesz_varga (V : Type) [Fintype V]
   sorry
 
 /--
+Every minimally $1$-tough finite simple graph on $n$ vertices has a vertex of degree strictly
+less than $\frac{33}{100} n + 6$, lowering the universal asymptotic minimum-degree slope of
+Katona, Soltész and Varga (`kriesell_conjecture.variants.katona_soltesz_varga`) from
+$\frac{1}{3}$ to $\frac{33}{100}$.
+-/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000009&version=1"]
+theorem kriesell_conjecture.variants.minDegree_lt_33_over_100 (V : Type) [Fintype V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hG : IsMinimallyTough G 1) :
+    ∃ v, (G.degree v : ℝ) < (33 / 100 : ℝ) * (Fintype.card V : ℝ) + 6 := by
+  sorry
+
+/--
+Kriesell's conjecture holds for regular graphs of degree at most $4$: every regular minimally
+$1$-tough finite simple graph of degree $r \leq 4$ has a vertex of degree $2$ (in particular,
+no $3$-regular or $4$-regular graph is minimally $1$-tough).
+-/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000009&version=1"]
+theorem kriesell_conjecture.variants.regular_degree_le_four (V : Type) [Fintype V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℕ) (hr : r ≤ 4) (hReg : G.IsRegularOfDegree r)
+    (hG : IsMinimallyTough G 1) : ∃ v, G.degree v = 2 := by
+  sorry
+
+/--
 The generalised Kriesell conjecture of Katona and Varga [KaVa18] says that every minimally
 $t$-tough graph has a vertex of degree $\lceil 2t \rceil$, for every $t > 0$. Zheng and Sun
 [ZhSu24] disproved it: for every integer $k \geq 2$ there is a $4$-regular minimally
