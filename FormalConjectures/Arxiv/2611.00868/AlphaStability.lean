@@ -32,7 +32,7 @@ proves it for `7/8 ≤ α < 1`. The `α`-stability conjecture of Li and Médard 
 `1 < α < 2` the reverse inequality holds, and Theorem 1 also reports it as a consequence. Both the
 result for `7/8 ≤ α < 1` and this consequence use Proposition 2 of the paper, which cites
 Proposition 3.5 of an OpenAI report. Neither result has been formally checked, and the statement
-for `1 < α < 2` is recorded here as open.
+for `1 < α < 2` is left out of this file.
 
 *Reference:* [arxiv/2611.00868](https://arxiv.org/abs/2611.00868)
 **Noise Stability on the Hypercube: Order `7/8`**
@@ -67,14 +67,6 @@ def Balanced {n : ℕ} (f : (Fin n → Bool) → Bool) : Prop :=
 theorem half_stability_conjecture (n : ℕ) (f : (Fin n → Bool) → Bool) (hf : Balanced f)
     (α ρ : ℝ) (hα : 1 / 2 ≤ α ∧ α < 1) (hρ : 0 ≤ ρ ∧ ρ ≤ 1) :
     dictatorStability α ρ ≤ stability α ρ f := by
-  sorry
-
-/-- **The `α`-stability conjecture of Li and Médard.** For `1 < α < 2`, every balanced Boolean
-function has `α`-stability at most that of a dictator. -/
-@[category research open, AMS 60 94]
-theorem alpha_stability_conjecture (n : ℕ) (f : (Fin n → Bool) → Bool) (hf : Balanced f)
-    (α ρ : ℝ) (hα : 1 < α ∧ α < 2) (hρ : 0 ≤ ρ ∧ ρ ≤ 1) :
-    stability α ρ f ≤ dictatorStability α ρ := by
   sorry
 
 end Arxiv.«2611.00868»
