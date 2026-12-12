@@ -199,11 +199,13 @@ theorem erdos_1129.variants.free_nodes_not_unique (n : ℕ) (hn : 3 ≤ n) :
     ¬ {x : Fin n → ℝ | IsMinimiser x}.Countable := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 For $n=3$ the canonical minimiser is $-1,0,1$, with $\Lambda=\frac54$ (Bernstein [Be31], see
 [RaVa15, Section 2]).
 -/
-@[category research solved, AMS 41]
+@[category research solved, AMS 41,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/95cf7d9b1c5b5e82b527d02033cf06d1aec0bd5e/proofs/Erdos1129_ThreeNodes/Bridge_Erdos1129.lean"]
 theorem erdos_1129.variants.three_nodes :
     {x : Fin 3 → ℝ | IsCanonical x ∧ IsMinimiser x} = ({![(-1 : ℝ), 0, 1]} : Set (Fin 3 → ℝ)) ∧
       lebesgueConstant (![(-1 : ℝ), 0, 1] : Fin 3 → ℝ) = 5 / 4 := by
