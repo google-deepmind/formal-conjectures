@@ -296,20 +296,24 @@ theorem minimum_overlap.variants.lower.swierczkowski_1958 :
     (4 - 6 ^ ((1 : ℝ) / 2)) / 5 < atTop.liminf MinOverlapQuotient := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 A lower bound of $\sqrt{4 - \sqrt{15}}$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos36_MinimumOverlap/Bridge_Erdos36.lean#L500"]
 theorem minimum_overlap.variants.lower.haugland_1996 :
     (4 - 15 ^((1 : ℝ) / 2)) ^ ((1 : ℝ) / 2) < atTop.liminf MinOverlapQuotient := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 A lower bound of $0.379005$: the minimum overlap constant is at least $0.379005$.
 See [Erdős' minimum overlap problem](https://arxiv.org/abs/2201.05704)
 by *Ethan Patrick White*, 2022
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos36_MinimumOverlap/Bridge_Erdos36.lean#L476"]
 theorem minimum_overlap.variants.lower.white_2022 :
     0.379005 ≤ atTop.liminf MinOverlapQuotient := by
   sorry
