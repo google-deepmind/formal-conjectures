@@ -55,10 +55,9 @@ This argument is given for an essentially identical problem by Hall and Tenenbau
 Section 4.6.
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos449.lean#L361"]
-theorem erdos_449 : answer(False) ↔
-    ∀ ε : ℝ, 0 < ε →
-      {n : ℕ | (r n : ℝ) < ε * (n.divisors.card : ℝ)}.HasDensity 1 := by sorry
+  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos449.lean#L361", question]
+theorem erdos_449 : ¬ (∀ ε : ℝ, 0 < ε →
+      {n : ℕ | (r n : ℝ) < ε * (n.divisors.card : ℝ)}.HasDensity 1) := by sorry
 
 /-- For every $K > 0$, the set of $n$ with $r(n) > K\tau(n)$ contains a subset
 of positive natural density. -/
