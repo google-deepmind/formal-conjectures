@@ -51,9 +51,10 @@ grow if $\sum\frac{1}{a_n}$ and $\sum\frac{1}{a_n-1}$ are both rational?
 The remaining critical question asks whether one can achieve $\limsup a_n^{1/2^n}>1$.
 Here this is expressed as $a_n\geq c^{2^n}$ infinitely often for some $c>1$.
 The zero-based indexing changes the critical root by a square, preserving this question.
+
+[Related external Lean development](https://github.com/AItoBit/formal-conjectures/blob/2a18dc351bdf5a45d75c232c79c9f609e177b13d/Erdos265Proof.lean).
 -/
-@[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/AItoBit/formal-conjectures/blob/2a18dc351bdf5a45d75c232c79c9f609e177b13d/Erdos265Proof.lean", question]
+@[category research solved, AMS 11, question]
 theorem erdos_265 : ¬ (∃ a : ℕ → ℕ, IsRationalPair a ∧
     ∃ c : ℝ, 1 < c ∧ ∃ᶠ n : ℕ in atTop, c ^ 2 ^ n ≤ (a n : ℝ)) := by
   sorry
@@ -64,9 +65,10 @@ $\sum\frac{1}{a_n-1}$ are both rational?
 
 The exponent uses $n+1$ because the source indexes the sequence from $1$.
 The limsup is taken in the extended reals to include unbounded sequences.
+
+[Related external Lean development](https://github.com/AItoBit/formal-conjectures/blob/2a18dc351bdf5a45d75c232c79c9f609e177b13d/Erdos265Proof.lean).
 -/
-@[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/AItoBit/formal-conjectures/blob/2a18dc351bdf5a45d75c232c79c9f609e177b13d/Erdos265Proof.lean", question]
+@[category research solved, AMS 11, question]
 theorem erdos_265.variants.limsup : ¬ (∃ a : ℕ → ℕ, IsRationalPair a ∧
     1 < atTop.limsup (fun n : ℕ ↦
       (Real.rpow (a n : ℝ) (1 / (2 : ℝ) ^ (n + 1)) : EReal))) := by
