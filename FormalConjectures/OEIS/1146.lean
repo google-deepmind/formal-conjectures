@@ -82,6 +82,75 @@ theorem divisibility_fact (n : ℕ) (hn : 2 ≤ n) : (((a n)^4 - 1) : ℕ) ∣ (
   rw [H2]
   exact Nat.sub_one_dvd_pow_sub_one (a n ^ 4) m
 
+/-- Every solution of Hasler's divisibility condition is a multiple of four.
+For $k = 4m+2$ the condition would make $2$ a square modulo $k^2+1$, in contradiction
+to the second supplementary law of quadratic reciprocity. -/
+@[category textbook, AMS 11]
+theorem four_dvd_of_divisibility {k : ℕ} (h : k ^ 4 - 1 ∣ 2 ^ k - 1) : 4 ∣ k := by
+  by_contra hk
+  have he : k % 2 = 0 := by
+    by_contra ho
+    have ho' : Odd k := Nat.odd_iff.mpr (by omega)
+    have hodd := Nat.odd_iff.mp (show Odd (k ^ 4) from ho'.pow)
+    have hd := (show 2 ∣ k ^ 4 - 1 by omega).trans h
+    have he' : 2 ∣ 2 ^ k := dvd_pow_self _ (by omega)
+    have hpos : 0 < 2 ^ k := by positivity
+    omega
+  obtain ⟨m, hm⟩ : ∃ m : ℕ, k = 4 * m + 2 := ⟨k / 4, by omega⟩
+  let N := k ^ 2 + 1
+  have h8 : N % 8 = 5 := by
+    have hN : N = 8 * (2 * m ^ 2 + 2 * m) + 5 := by unfold N; rw [hm]; ring
+    omega
+  have hj : jacobiSym 2 N = -1 := by
+    rw [jacobiSym.at_two (Nat.odd_iff.mpr (by omega : N % 2 = 1)),
+      ZMod.χ₈_nat_eq_if_mod_eight, h8, show N % 2 = 1 by omega]
+    decide
+  have hi : (k : ZMod N) ^ 2 = -1 := by
+    apply eq_neg_of_add_eq_zero_left
+    rw [← Nat.cast_one (R := ZMod N), ← Nat.cast_pow, ← Nat.cast_add]
+    exact ZMod.natCast_self N
+  have hN : N ∣ k ^ 4 - 1 := by
+    refine ⟨k ^ 2 - 1, ?_⟩
+    unfold N
+    rw [Nat.mul_sub, mul_one, add_mul, one_mul, ← pow_add, add_comm (k ^ 2) 1,
+      Nat.add_sub_add_right]
+  have hpow : (2 : ZMod N) ^ k = 1 := by
+    have hd := (ZMod.natCast_eq_zero_iff _ _).mpr (hN.trans h)
+    rw [Nat.cast_sub (Nat.one_le_pow' k 1), Nat.cast_pow, Nat.cast_two, Nat.cast_one,
+      sub_eq_zero] at hd
+    exact hd
+  let A := (2 : ZMod N) ^ m
+  let B := (2 : ZMod N) ^ (3 * m + 1)
+  have hs : A ^ 2 = B ^ 2 := by
+    unfold A B
+    rw [← pow_mul, ← pow_mul, show (3 * m + 1) * 2 = m * 2 + k by omega,
+      pow_add, hpow, mul_one]
+  have hp : 2 * A * B = 1 := by
+    unfold A B
+    rw [← pow_succ', ← pow_add, show m + 1 + (3 * m + 1) = k by omega, hpow]
+  apply ZMod.nonsquare_of_jacobiSym_eq_neg_one hj
+  refine ⟨A * (1 + k) + B * (1 - k), ?_⟩
+  rw [Int.cast_ofNat]
+  linear_combination -(A - B) ^ 2 * hi - 2 * (k : ZMod N) * hs - 2 * hp
+
+/-- Hasler's reverse implication holds for every prime power. Parity forces the base to be
+$2$, and for $k = 2^m$ the divisibility condition reduces to $4m \mid 2^m$. -/
+@[category textbook, AMS 11]
+theorem conjecture_of_isPrimePow {k : ℕ} (hk : IsPrimePow k)
+    (h : k ^ 4 - 1 ∣ 2 ^ k - 1) : ∃ n : ℕ, 2 ≤ n ∧ k = a n := by
+  obtain ⟨p, m, hp, _, rfl⟩ := (isPrimePow_nat_iff k).mp hk
+  have hp2 := Nat.prime_eq_prime_of_dvd_pow Nat.prime_two hp
+    ((by decide : 2 ∣ 4).trans (four_dvd_of_divisibility h))
+  subst p
+  rw [← pow_mul, Nat.dvd_iff_mod_eq_zero, Nat.pow_sub_one_mod_pow_sub_one,
+    Nat.sub_eq_zero_iff_le, ← pow_zero (2 : ℕ),
+    Nat.pow_le_pow_iff_right (by decide : 1 < (2 : ℕ))] at h
+  have hd : m * 4 ∣ 2 ^ m := Nat.dvd_iff_mod_eq_zero.mpr (by omega)
+  obtain ⟨n, _, rfl⟩ := (Nat.dvd_prime_pow Nat.prime_two).mp ((dvd_mul_right m 4).trans hd)
+  refine ⟨n, ?_, rfl⟩
+  by_contra! hn
+  interval_cases n <;> revert hd <;> decide
+
 /--
 I conjecture that { $a(n)$ ; $n>1$ } are the numbers such that $n^4-1$ divides $2^n-1$,
 intersection of A247219 and A247165. - M. F. Hasler, Jul 25 2015

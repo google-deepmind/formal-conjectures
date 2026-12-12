@@ -80,6 +80,33 @@ theorem a_270 : A 270 := by
   refine ⟨by norm_num, ?_⟩
   decide
 
+/-- For a harmonic number $n>1$, the divisor sum and $n$ have a common prime factor. -/
+@[category API, AMS 11]
+theorem not_coprime_sigma_one {n : ℕ} (hn : A n) (h : 1 < n) :
+    ¬ n.Coprime (σ 1 n) := by
+  intro hc
+  have hd := hc.symm.dvd_of_dvd_mul_left hn.2
+  have hlt : σ 0 n < σ 1 n := by
+    rw [ArithmeticFunction.sigma_zero_apply, ArithmeticFunction.sigma_one_apply]
+    simpa using (Finset.sum_lt_sum (s := n.divisors) (f := fun _ ↦ (1 : ℕ))
+      (g := fun d ↦ d) (fun _ hd ↦ Nat.pos_of_mem_divisors hd)
+      ⟨n, Nat.mem_divisors_self n hn.1.ne', h⟩)
+  exact Nat.not_dvd_of_pos_of_lt (ArithmeticFunction.sigma_pos_iff.mpr hn.1) hlt hd
+
+/-- No prime power is harmonic. -/
+@[category API, AMS 11]
+theorem not_a_of_isPrimePow {n : ℕ} (hn : IsPrimePow n) : ¬ A n := by
+  intro h
+  apply not_coprime_sigma_one h hn.one_lt
+  obtain ⟨p, k, hp, _, rfl⟩ := (isPrimePow_nat_iff n).mp hn
+  apply Nat.Coprime.pow_left
+  rw [ArithmeticFunction.sigma_one_apply_prime_pow hp, Finset.sum_range_succ', pow_zero,
+    hp.coprime_iff_not_dvd]
+  have hd : p ∣ ∑ i ∈ Finset.range k, p ^ (i + 1) :=
+    Finset.dvd_sum fun i _ ↦ dvd_pow_self p (Nat.succ_ne_zero i)
+  rw [Nat.dvd_add_right hd]
+  exact hp.not_dvd_one
+
 /--
 "Ore conjectured that 1 is the only odd harmonic number."
 

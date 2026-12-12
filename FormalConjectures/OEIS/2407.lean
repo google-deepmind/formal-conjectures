@@ -60,6 +60,47 @@ theorem a_127 : A 127 := by
 theorem not_a_91 : ¬ A 91 := by
   norm_num [A, Nat.prime_def_lt]
 
+/-- Hasler's quadratic description in [A002407](https://oeis.org/A002407).
+The parameter zero gives $1$, which is excluded by primality. -/
+@[category API, AMS 11]
+theorem a_iff_quadratic {p : ℕ} : A p ↔ p.Prime ∧ ∃ k : ℕ, p = 3 * k * (k + 1) + 1 := by
+  constructor
+  · rintro ⟨hp, k, _, h⟩
+    exact ⟨hp, k, by linarith only [h]⟩
+  · rintro ⟨hp, k, rfl⟩
+    have hk : 0 < k := Nat.pos_of_ne_zero (by rintro rfl; exact hp.ne_one rfl)
+    exact ⟨hp, k, hk, by ring⟩
+
+/-- The equivalent square criterion of Somos in [A002407](https://oeis.org/A002407). -/
+@[category API, AMS 11]
+theorem a_iff_square {p : ℕ} : A p ↔ p.Prime ∧ ∃ s : ℕ, 4 * p = 1 + 3 * s ^ 2 := by
+  rw [a_iff_quadratic]
+  refine and_congr_right fun _ ↦ ⟨?_, ?_⟩
+  · rintro ⟨k, rfl⟩
+    exact ⟨2 * k + 1, by ring⟩
+  · rintro ⟨s, hs⟩
+    obtain ⟨k, rfl | rfl⟩ := Nat.even_or_odd' s
+    · have : 4 * p = 1 + 12 * k ^ 2 := by linarith only [hs]
+      omega
+    · exact ⟨k, by linarith only [hs]⟩
+
+/-- The infinitude question is equivalent to primality at infinitely many inputs. -/
+@[category API, AMS 11]
+theorem infinite_iff_quadratic :
+    {p : ℕ | A p}.Infinite ↔ {k : ℕ | (3 * k * (k + 1) + 1).Prime}.Infinite := by
+  let f : ℕ → ℕ := fun k ↦ 3 * k * (k + 1) + 1
+  have hf : StrictMono f := strictMono_nat_of_lt_succ fun k ↦ by dsimp [f]; linarith
+  have hs : {p : ℕ | A p} = f '' {k | (f k).Prime} := by
+    ext p
+    rw [Set.mem_ofPred_eq, a_iff_quadratic]
+    constructor
+    · rintro ⟨hp, k, rfl⟩
+      exact ⟨k, hp, rfl⟩
+    · rintro ⟨k, hk, rfl⟩
+      exact ⟨hk, k, rfl⟩
+  rw [hs]
+  exact Set.infinite_image_iff hf.injective.injOn
+
 /--
 This sequence is believed to be infinite.
 -/
