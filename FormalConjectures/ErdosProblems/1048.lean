@@ -110,7 +110,25 @@ $f(z)=z^n$ shows is best possible.
 @[category research solved, AMS 30]
 theorem erdos_1048.variants.diam_ge_two_is_best (n : ℕ) (hn : 1 ≤ n) :
     Metric.ediam (connectedComponentIn (levelSet ((X : ℂ[X]) ^ n)) 0) = 2 := by
-  sorry
+  -- The level set of `z ^ n` is the closed unit disc, which is connected.
+  have hset : levelSet ((X : ℂ[X]) ^ n) = Metric.closedBall 0 1 := by
+    ext z
+    simp only [levelSet, Set.mem_ofPred_eq, eval_pow, eval_X, norm_pow, Metric.mem_closedBall,
+      dist_zero_right]
+    exact pow_le_one_iff_of_nonneg (norm_nonneg z) (by omega)
+  have hc : connectedComponentIn (Metric.closedBall (0 : ℂ) 1) 0 = Metric.closedBall 0 1 :=
+    ((convex_closedBall (0 : ℂ) 1).isPreconnected.subset_connectedComponentIn
+      (Metric.mem_closedBall_self zero_le_one) le_rfl).antisymm' (connectedComponentIn_subset _ _)
+  rw [hset, hc]
+  apply le_antisymm
+  · refine Metric.ediam_le fun x hx y hy => ?_
+    rw [Metric.mem_closedBall, dist_zero_right] at hx hy
+    rw [edist_dist, show (2 : ENNReal) = ENNReal.ofReal 2 by norm_num]
+    exact ENNReal.ofReal_le_ofReal ((dist_le_norm_add_norm x y).trans (by linarith))
+  · refine le_trans (le_of_eq ?_) (Metric.edist_le_ediam_of_mem
+      (s := Metric.closedBall (0 : ℂ) 1) (x := 1) (y := -1) (by simp) (by simp))
+    rw [edist_dist, Complex.dist_eq]
+    norm_num
 
 /--
 If $1/2<r\leq \frac{\sqrt{5}-1}{2}$ then the component which contains $0$ must have
