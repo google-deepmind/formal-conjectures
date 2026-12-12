@@ -32,6 +32,8 @@ by *L. Kuipers* and *H. Niederreiter*, 1974
     Acta Mathematica Hungarica 36.3-4 (1980): 237-241.
   - [Pol79] Pollington, Andrew Douglas. "On the density of sequence $\{n_ {k}\xi\} $."
     Illinois Journal of Mathematics 23.4 (1979): 511-515.
+  - [Vij40] T. Vijayaraghavan, *On the Fractional Parts of the Powers of a Number (I)*.
+    [J. London Math. Soc. 15 (1940), 159–160](https://doi.org/10.1112/jlms/s1-15.2.159).
 -/
 
 @[expose] public section
@@ -82,6 +84,7 @@ theorem isEquidistributedModuloOne_three_halves_pow :
     IsEquidistributedModuloOne (fun n => (3 / 2 : ℝ)^n) := by
   sorry
 
+open Filter Set in
 /-- It is not true that for every transcendental number `x` the sequence `x * (3 / 2) ^ n` is
 equidistributed modulo `1`. The sequence `(3 / 2) ^ n` is lacunary, so by the theorem of
 Pollington [Pol79] and de Mathan [Mat80] the set of real numbers `x` for which `x * (3 / 2) ^ n`
@@ -95,15 +98,56 @@ transcendental numbers. Alternatively, an elementary nested-interval constructio
 theorem isEquidistributedModuloOne_transcendental_three_halves_pow :
     ¬ ∀ x : ℝ, Transcendental ℚ x →
       IsEquidistributedModuloOne (fun n ↦ x * (3 / 2 : ℝ) ^ n) := by
-  sorry
-
-/--
-The sequence `(3/2)^n` has infinitely many accumulation points modulo `1`.
--/
-@[category research solved, AMS 11]
-theorem isAccumulationPoint_three_halves_pow_infinite :
-    {x | IsAccumulationPoint x (fun n => Int.fract <| (3 / 2 : ℝ)^n)}.Infinite := by
-  sorry
+  intro hall
+  obtain ⟨b, hb⟩ := countable_iff_exists_subset_range.1 (Algebraic.countable ℚ ℝ)
+  let q := (3 / 2 : ℝ) ^ 8
+  have hq : 0 < q := by norm_num [q]
+  let J (n : ℕ) (k : ℤ) := Icc (k / q ^ n) ((k + 1 / 10 : ℝ) / q ^ n)
+  have mem (n : ℕ) (k : ℤ) (x : ℝ) :
+      x ∈ J n k ↔ (k : ℝ) ≤ x * q ^ n ∧ x * q ^ n ≤ k + 1 / 10 :=
+    and_congr (div_le_iff₀ (pow_pos hq _)) (le_div_iff₀ (pow_pos hq _))
+  -- At each level, choose one of two children to exclude the next algebraic number.
+  have step (n : ℕ) (k : ℤ) : ∃ l : ℤ, ∀ x ∈ J (n + 1) l, x ∈ J n k ∧ x ≠ b n := by
+    let z := ⌈(k : ℝ) * q⌉
+    have hz : (k : ℝ) * q ≤ z := Int.le_ceil _
+    have hz' : (z : ℝ) < k * q + 1 := Int.ceil_lt_add_one _
+    refine ⟨if b n * (q ^ n * q) ≤ (z : ℝ) + 1 / 10 then z + 1 else z, fun x hx => ?_⟩
+    rw [mem, pow_succ] at hx
+    rw [mem]
+    dsimp only [q] at hz hz' hx ⊢
+    split_ifs at hx <;> push_cast at hx <;>
+      exact ⟨⟨by linarith, by linarith⟩, fun e => by subst x; linarith⟩
+  choose nextK hnext using step
+  let k : ℕ → ℤ := Nat.rec (motive := fun _ => ℤ) 0 nextK
+  obtain ⟨x, hx⟩ := IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed
+    (fun n => J n (k n)) (fun n y hy => (hnext n (k n) y hy).1)
+    (fun n => nonempty_Icc.2 (div_le_div_of_nonneg_right (by linarith) (pow_pos hq n).le))
+    isCompact_Icc (fun _ => isClosed_Icc)
+  rw [mem_iInter] at hx
+  have ht : Transcendental ℚ x := fun ha =>
+    (hb ha).elim fun n hn => (hnext n (k n) x (hx (n + 1))).2 hn.symm
+  have hlim := hall x ht 0 (1 / 10) (by norm_num) (Icc_subset_Icc le_rfl (by norm_num))
+  have hsub : Tendsto (fun n : ℕ => 8 * n) atTop atTop := tendsto_atTop_mono
+    (fun n => show n ≤ 8 * n by omega) tendsto_id
+  have hbad : (1 : ℝ) / 8 ≤ (1 / 10 - 0) / (1 - 0) := by
+    apply ge_of_tendsto (hlim.comp hsub)
+    filter_upwards [eventually_gt_atTop 0] with n hn
+    have hcard : n ≤ ((Finset.range (8 * n)).filter fun m =>
+        Int.fract (x * (3 / 2 : ℝ) ^ m) ∈ Icc (0 : ℝ) (1 / 10)).card := by
+      refine (Finset.card_range n).symm.le.trans (Finset.card_le_card_of_injOn (8 * ·) ?_
+        (fun _ _ _ _ h => mul_left_cancel₀ (by decide : (8 : ℕ) ≠ 0) h))
+      intro j hj
+      rw [Finset.mem_coe, Finset.mem_range] at hj
+      refine Finset.mem_filter.2 ⟨Finset.mem_range.2 (Nat.mul_lt_mul_of_pos_left hj (by decide)),
+        Int.fract_nonneg _, ?_⟩
+      obtain ⟨hl, hu⟩ := (mem j (k j) x).1 (hx j)
+      rw [pow_mul, Int.fract]
+      exact (sub_le_sub_left (Int.cast_le.mpr (Int.le_floor.mpr hl)) _).trans
+        (sub_le_iff_le_add'.2 hu)
+    rw [Function.comp_apply, le_div_iff₀ (by positivity)]
+    push_cast
+    linarith only [Nat.cast_le (α := ℝ) |>.2 hcard]
+  norm_num at hbad
 
 def isAccumulationPoint_three_halves_pow.answer : ℝ := sorry
 
@@ -157,5 +201,61 @@ theorem isAccumulationPoint_three_halves_pow_exists :
     exact ⟨Int.fract_nonneg _, (Int.fract_lt_one _).le⟩
   obtain ⟨x, -, hx⟩ := hinf.exists_accPt_of_subset_isCompact isCompact_Icc hsub
   exact ⟨x, mem_closure_iff_clusterPt.2 (accPt_principal_iff_clusterPt.1 hx)⟩
+
+open Filter Set in
+/-- The sequence $(3/2)^n$ has infinitely many accumulation points modulo $1$ [Vij40]. -/
+@[category research solved, AMS 11]
+theorem isAccumulationPoint_three_halves_pow_infinite :
+    {x | IsAccumulationPoint x (fun n => Int.fract <| (3 / 2 : ℝ)^n)}.Infinite := by
+  let f (n : ℕ) := Int.fract ((3 / 2 : ℝ) ^ n)
+  let S := {x | IsAccumulationPoint x f}
+  intro hs
+  change S.Finite at hs
+  have hf : Tendsto f atTop cofinite :=
+    fract_three_halves_pow_injective.tendsto_cofinite.mono_left atTop_le_cofinite
+  -- Approximate each term by a nearest accumulation point.
+  choose a ha hmin using fun n => exists_min_image S (dist (f n)) hs
+    isAccumulationPoint_three_halves_pow_exists
+  let e (n : ℕ) := f n - a n
+  have he : Tendsto e atTop (𝓝 0) := by
+    refine tendsto_of_subseq_tendsto fun u hu => ?_
+    obtain ⟨x, -, v, hv, hx⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := 1)).tendsto_subseq
+      (x := f ∘ u) (fun n => ⟨Int.fract_nonneg _, (Int.fract_lt_one _).le⟩)
+    have hxs : x ∈ S := by
+      refine mem_closure_of_tendsto hx ?_
+      filter_upwards [(hf.comp hu |>.comp hv.tendsto_atTop).eventually
+        (finite_singleton x).compl_mem_cofinite] with n hn using ⟨mem_range_self _, hn⟩
+    refine ⟨v, tendsto_iff_dist_tendsto_zero.2 (squeeze_zero (fun _ => dist_nonneg)
+      (fun n => ?_) (tendsto_iff_dist_tendsto_zero.1 hx))⟩
+    simpa only [e, Real.dist_eq, sub_zero, Function.comp_apply] using! hmin (u (v n)) x hxs
+  -- The integer relation between successive terms eventually holds exactly for a.
+  have hlim := (he.const_mul 3).sub ((he.comp (tendsto_add_atTop_nat 1)).const_mul 2)
+  simp only [mul_zero, sub_zero, Function.comp_def] at hlim
+  have hsep : ∀ᶠ n in atTop, ∀ x ∈ S, ∀ y ∈ S, ∀ z : ℤ,
+      (z : ℝ) = 3 * e n - 2 * e (n + 1) + (3 * x - 2 * y) → e (n + 1) = 3 / 2 * e n := by
+    refine hs.eventually_all.2 fun x _ => hs.eventually_all.2 fun y _ => ?_
+    let t := 3 * x - 2 * y
+    have hc := Real.isClosedEmbedding_intCast.isClosedMap _
+      (isClosed_discrete {z : ℤ | (z : ℝ) ≠ t})
+    have ht := hlim.add_const t
+    rw [zero_add] at ht
+    filter_upwards [ht.eventually (hc.isOpen_compl.mem_nhds (by simp))] with n hn z hz
+    have : (z : ℝ) = t := Classical.byContradiction fun h => hn ⟨z, h, hz⟩
+    dsimp [t] at this
+    linarith
+  obtain ⟨N, hN⟩ := eventually_atTop.1 (hsep.and (hf.eventually hs.compl_mem_cofinite))
+  have hpos : 0 < |e N| := abs_pos.2 (sub_ne_zero.2 fun h =>
+    (hN N le_rfl).2 (h.symm ▸ ha N : f N ∈ S))
+  apply hpos.not_ge
+  refine ge_of_tendsto (show Tendsto (fun n => |e n|) atTop (𝓝 0) by simpa using he.abs) ?_
+  refine eventually_atTop.2 ⟨N, fun n hn => ?_⟩
+  induction n, hn using Nat.le_induction with
+  | base => exact le_rfl
+  | succ n hn ih =>
+    have h := (hN n hn).1 _ (ha n) _ (ha (n + 1))
+      (2 * ⌊(3 / 2 : ℝ) ^ (n + 1)⌋ - 3 * ⌊(3 / 2 : ℝ) ^ n⌋) (by
+        simp only [e, f, Int.fract, pow_succ]; push_cast; ring)
+    rw [h, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)]
+    linarith [abs_nonneg (e n)]
 
 end Equidistribution
