@@ -166,6 +166,37 @@ theorem areConsecutiveColossallyAbundant_bounds {m n : ℕ}
   exact ⟨hm.1, by omega, fun h3 => not_isColossallyAbundant_three_and_five.1 (h3 ▸ hn),
     fun h5 => not_isColossallyAbundant_three_and_five.2 (h5 ▸ hn)⟩
 
+/-- Consecutive-prime support of colossally abundant numbers [AE44]: if `IsColossallyAbundant n`,
+$q \in n.\text{primeFactors}$, and $p < q$ is prime, then $p \in n.\text{primeFactors}$. -/
+@[category API, AMS 11]
+theorem isColossallyAbundant_primeFactors_downward_closed {n p q : ℕ}
+    (hn : IsColossallyAbundant n) (hp : p.Prime) (hq : q ∈ n.primeFactors) (hpq : p < q) :
+    p ∈ n.primeFactors := by
+  rcases hn with ⟨hn1, ε, hε, hmax⟩
+  exact ColossallyAbundantSupport.prime_mem_primeFactors_of_lt hn1 hε hp hq hpq hmax
+
+/-- Every colossally abundant integer is even. -/
+@[category API, AMS 11]
+theorem even_of_isColossallyAbundant {n : ℕ} (hn : IsColossallyAbundant n) : 2 ∣ n := by
+  have hmin_prime : n.minFac.Prime := Nat.minFac_prime hn.1.ne'
+  have hmin_mem : n.minFac ∈ n.primeFactors :=
+    Nat.mem_primeFactors.mpr ⟨hmin_prime, Nat.minFac_dvd n, (lt_trans zero_lt_one hn.1).ne'⟩
+  rcases lt_or_eq_of_le hmin_prime.two_le with hgt2 | heq2
+  · exact Nat.dvd_of_mem_primeFactors
+      (isColossallyAbundant_primeFactors_downward_closed hn Nat.prime_two hmin_mem hgt2)
+  · exact heq2 ▸ Nat.minFac_dvd n
+
+/-- Combining the four-prime Euler-product bound $\sigma_1(n) \le \frac{35}{8} n$ with downward
+prime-support closure shows that every colossally abundant integer $n$ with $35 n < 8 \sigma_1(n)$
+(such as $n = 720720$, where $\sigma_1(720720) / 720720 = 248 / 55 > 35 / 8$) has at least
+five distinct prime factors and is divisible by the fifth primorial $2310 = 2 \cdot 3 \cdot 5 \cdot 7 \cdot 11$. -/
+@[category API, AMS 11]
+theorem primorial_five_dvd_of_isColossallyAbundant_of_thirty_five_eighths_lt {n : ℕ}
+    (hn : IsColossallyAbundant n) (habund : 35 * n < 8 * σ 1 n) :
+    5 ≤ n.primeFactors.card ∧ 2310 ∣ n :=
+  ColossallyAbundantSupport.primorial_five_dvd_of_primeFactors_downward_closed hn.1
+    (fun _ _ hp hq hpq => isColossallyAbundant_primeFactors_downward_closed hn hp hq hpq) habund
+
 /-- **Alaoglu–Erdős Prime-Ratio Conjecture** [AE44]: whenever $m < n$ satisfy
 `AreConsecutiveColossallyAbundant m n`, $n = p m$ for some prime $p$. -/
 @[category research open, AMS 11]
