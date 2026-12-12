@@ -60,9 +60,11 @@ noncomputable def g (A : ℕ → ℕ) (n : ℕ) : ℕ :=
   Nat.card (intervalRepresentationsNonTrivial A n)
 
 /--
-When $A_n = n$, the function $f$ defined above counts the number of odd divisors of $n$.
+When $A_n = n$, the function $f$ counts the odd divisors of each positive integer $n$.
+At $n = 0$, the representation set is infinite and `Nat.divisors 0` is empty, so both counts are $0$.
 -/
-@[category textbook, AMS 5 11]
+@[category textbook, AMS 5 11, formal_proof using lean4 at
+  "https://github.com/nan0techn0/formal-math-portfolio/blob/4680007578627b99a48bfa8914e69668f6c8f215/proofs/Erdos358Proof.lean#L150-L165"]
 theorem f_id : f id = fun n ↦ #{d ∈ n.divisors | Odd d} := by
   sorry
 
