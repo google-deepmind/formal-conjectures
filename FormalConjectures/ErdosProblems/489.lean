@@ -30,6 +30,9 @@ namespace Erdos489
 open Filter
 open scoped Topology
 
+/-- The set of positive integers not divisible by any element of `A`. -/
+def sievedSet (A : Set ℕ) : Set ℕ := {n : ℕ | 0 < n ∧ ∀ a ∈ A, ¬(a ∣ n)}
+
 /-- The squared-gap sum `∑_{b_i < x} (b_{i+1} - b_i)²`, where `b_i` enumerates the positive
 integers not divisible by any element of `A`. -/
 noncomputable def GapSumSq (A : Set ℕ) (x : ℕ) : ℝ :=
@@ -39,6 +42,7 @@ noncomputable def GapSumSq (A : Set ℕ) (x : ℕ) : ℝ :=
   ∑ i < Nat.count (· ∈ B) x, ((b (i + 1) : ℝ) - b i) ^ 2
 
 open scoped Classical in
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $A\subseteq \mathbb{N}$ be a set such that $\lvert A\cap [1,x]\rvert=o(x^{1/2})$. Let
 $B=\{ n\geq 1 : a\nmid n\textrm{ for all }a\in A\}$.
