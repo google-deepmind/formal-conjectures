@@ -773,13 +773,11 @@ set_option linter.style.formal_proof_palomar false in
 theorem ame_4_6_exists : ExistsAME 4 6 := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- An $\mathrm{AME}(4,d)$ state exists for every odd local dimension $d$. A witness is the
 uniform superposition over the code $\{(s, t, s+t, s+2t) : s, t \in \mathbb{Z}/d\}$, i.e. the pair
 of orthogonal Latin squares $s + t$ and $s + 2t$, which is an MDS code because $2$ is invertible
 modulo an odd $d$; see Goyeneche et al. (2015). The case $d = 3$ is `ame_4_3_exists`. -/
-@[category research solved, AMS 5 15 81 94, formal_proof using lean4 at
-"https://github.com/Rafffaelb/fc-ame-4-odd/blob/e31f707e60603e2c5f7b70ca2c7af5098350e080/AME4Odd/FormalTarget.lean#L20-L23"]
+@[category research solved, AMS 5 15 81 94]
 theorem ame_4_exists_of_odd {d : ℕ} (hodd : Odd d) : ExistsAME 4 d := by
   sorry
 
