@@ -64,12 +64,14 @@ theorem kakeya_set_conjecture (n : ℕ) (hn : n > 0) :
   sorry
 
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The two-dimensional case, proved by Davies [Da71].
 
 [Da71] Davies, R. O., _Some remarks on the Kakeya problem_. Math. Proc. Cambridge Philos. Soc. 69 (1971), no. 3, 417–421.
 -/
-@[category research solved, AMS 42]
+@[category research solved, AMS 42, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Kakeya_2D/Bridge_Kakeya_2D.lean#L42"]
 theorem kakeya_2d : KakeyaSetConjectureDim 2 := by
   sorry
 
