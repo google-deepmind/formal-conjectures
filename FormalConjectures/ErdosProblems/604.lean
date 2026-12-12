@@ -108,12 +108,14 @@ theorem erdos_604.variants.grid_upper_bound :
       (fun n : ℕ => (n : ℝ) / (n : ℝ).log.sqrt) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Katz and Tardos [KaTa04] proved that some point of $A$ has $\gg n^{c-o(1)}$ distinct distances to
 the other points of $A$, where
 $$c=\frac{48-14e}{55-16e}=0.864137\cdots.$$
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos604_PinnedDistances/Bridge_Erdos604_KatzTardos.lean#L68-L71"]
 theorem erdos_604.variants.katz_tardos :
     ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
       (n : ℝ) ^ ((48 - 14 * Real.exp 1) / (55 - 16 * Real.exp 1) - ε) ≤
