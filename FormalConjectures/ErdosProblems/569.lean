@@ -30,7 +30,7 @@ public import FormalConjecturesUtil
 
 namespace Erdos569
 
-def erdos_569.answer : ℕ → ℝ := sorry
+def erdos_569.answer (k : ℕ) : ℝ := 2 * (k : ℝ) + 1
 
 /--
 Let $k\geq 1$. What is the best possible $c_k$ such that
@@ -39,7 +39,9 @@ for any graph $H$ on $m$ edges without isolated vertices?
 
 This problem is #34 in Ramsey Theory in the graphs problem collection.
 -/
-@[category research open, question value, AMS 5]
+@[category research solved, question value, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000002&version=1"]
 theorem erdos_569 :
     ∀ (k : ℕ) (hk : 1 ≤ k),
       sInf {C : ℝ | 0 < C ∧
