@@ -90,13 +90,14 @@ theorem problem_10_61 (α : ℝ) (hα : IsPisot α) (hα2 : 2 < α) :
     ∀ ξ ∈ pisotCantorSet α, ¬ IsEquidistributedModuloOne fun n : ℕ => ξ * α ^ (n + 1) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The hypothesis $\xi \in C(\alpha)$ cannot be dropped: by Koksma's metric theorem [Kok35],
 for a fixed $\alpha > 1$ the sequence $(\xi \alpha^n)_{n \ge 1}$ is uniformly distributed
 modulo one for Lebesgue-almost every $\xi$. Problem 10.61 asks a null set of starting
 points to defeat an almost-everywhere law.
 -/
-@[category research solved, AMS 11 37]
+@[category research solved, AMS 11 37, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Bugeaud61_KoksmaAlmostEvery/Bridge_Bugeaud61_KoksmaAlmostEvery.lean"]
 theorem problem_10_61.variants.almost_every (α : ℝ) (hα : 1 < α) :
     ∀ᵐ ξ ∂(MeasureTheory.volume : MeasureTheory.Measure ℝ),
       IsEquidistributedModuloOne fun n : ℕ => ξ * α ^ (n + 1) := by
