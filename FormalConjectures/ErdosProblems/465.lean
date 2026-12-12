@@ -37,20 +37,6 @@ namespace Erdos465
 
 abbrev Point := EuclideanSpace ℝ (Fin 2)
 
-
-@[category API, AMS 11 52]
-theorem distToNearestInt_le (x : ℝ) (z : ℤ) : distToNearestInt x ≤ |x - z| :=
-  round_le x z
-
-@[category API, AMS 11 52]
-theorem distToNearestInt_ge_iff (x δ : ℝ) :
-    δ ≤ distToNearestInt x ↔ ∀ z : ℤ, δ ≤ |x - z| := by
-  constructor
-  · intro h z
-    exact h.trans (distToNearestInt_le x z)
-  · intro h
-    exact h (round x)
-
 /-- The finite set lies in the disk and every distinct pair avoids integers. -/
 def Admissible (X δ : ℝ) (s : Finset Point) : Prop :=
   (∀ p ∈ s, ‖p‖ ≤ X) ∧
@@ -165,14 +151,6 @@ theorem maximum_le_iff (X : ℝ) {δ : ℝ} (hδ : 0 < δ) (b : ℕ) :
 theorem maximum_ge_one {X δ : ℝ} (hX : 0 ≤ X) (hδ : 0 < δ) :
     1 ≤ maximum X δ := by
   simpa using card_le_maximum hδ (admissible_singleton (δ := δ) hX)
-
-@[category API, AMS 11 52]
-theorem distToNearestInt_le_half (x : ℝ) : distToNearestInt x ≤ 1 / 2 := by
-  unfold distToNearestInt
-  rw [abs_le]
-  have h1 := sub_half_lt_round x
-  have h2 := round_le_add_half x
-  constructor <;> linarith
 
 /-- For thresholds above 1/2 at most one point is possible. -/
 @[category API, AMS 11 52]
