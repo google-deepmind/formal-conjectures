@@ -85,14 +85,11 @@ theorem erdos_340 (ε : ℝ) (hε : ε > 0) :
 def erdos_340.variants.isTheta.answer : ℕ → ℝ := sorry
 
 /--
-Let $A = \{1, 2, 4, 8, 13, 21, 31, 45, 66, 81, 97, \ldots\}$ be the greedy Sidon sequence:
-we begin with $1$ and iteratively include the next smallest integer that preserves the
-Sidon property (i.e. there are no non-trivial solutions to $a + b = c + d$). What is the
-order of growth of $A$? Is it true that $|A \cap \{1, \ldots, N\}| \gg N^{1/2 - \varepsilon}$
-for all $\varepsilon > 0$ and large $N$?
+What is the order of growth of $A$?
+Here we ask for the order of the counting function $|A \cap \{1, \ldots, N\}|$.
 -/
 @[category research open, question value, AMS 5]
-theorem erdos_340.variants.isTheta (ε : ℝ) (hε : ε > 0) :
+theorem erdos_340.variants.isTheta :
     (fun n : ℕ ↦ ((Set.range greedySidon ∩ Set.Icc 1 n).ncard : ℝ)) =Θ[atTop]
       erdos_340.variants.isTheta.answer := by
   sorry
@@ -139,6 +136,32 @@ The smallest integer which is unknown to be in $A - A$ is $33$.
 theorem erdos_340.variants._33_mem_sub :
     33 ∈ Set.range greedySidon - Set.range greedySidon := by
   sorry
+
+/--
+It may be true that all or almost all integers are in $A - A$.
+This is the version with all integers.
+-/
+@[category research open, question, AMS 5]
+theorem erdos_340.variants.all_mem_sub :
+    ∀ z : ℤ, ∃ i j : ℕ, (greedySidon i : ℤ) - greedySidon j = z := by
+  sorry
+
+/-- The integer difference set is symmetric, so it suffices to check natural numbers. -/
+@[category test, AMS 5]
+theorem all_mem_sub_iff :
+    type_of% erdos_340.variants.all_mem_sub ↔
+      ∀ n : ℕ, n ∈ Set.range greedySidon - Set.range greedySidon := by
+  constructor
+  · intro h n
+    obtain ⟨i, j, hij⟩ := h n
+    exact Set.mem_sub.mpr ⟨_, Set.mem_range_self i, _, Set.mem_range_self j, by omega⟩
+  · intro h z
+    by_cases hz : z = 0
+    · exact ⟨0, 0, by simp [hz]⟩
+    obtain ⟨_, ⟨i, rfl⟩, _, ⟨j, rfl⟩, hij⟩ := Set.mem_sub.mp (h z.natAbs)
+    rcases lt_or_gt_of_ne hz with hneg | hpos
+    · exact ⟨j, i, by omega⟩
+    · exact ⟨i, j, by omega⟩
 
 -- Formalisation note: there is some slight ambiguity in the meaning of
 -- "almost all" so we provide two variants for "all but finitely many"
