@@ -43,7 +43,7 @@ noncomputable def visitAverage (E : Set ℝ) (α : ℝ) (n : ℕ) : ℝ :=
   (∑ k ∈ Finset.Icc 1 n, if Int.fract (k * α) ∈ E then (1 : ℝ) else 0) / n
 
 /--
-Let $E\subseteq (0,1)$ be a meaurable subset with Lebesgue measure $\lambda(E)$. Is it true that,
+Let $E\subseteq (0,1)$ be a measurable subset with Lebesgue measure $\lambda(E)$. Is it true that,
 for almost all $\alpha$,
 $$\lim_{n\to \infty}\frac{1}{n}\sum_{1\leq k\leq n}1_{\{k\alpha \}\in E}=\lambda(E)$$
 for all $E$?
