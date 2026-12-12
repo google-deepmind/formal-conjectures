@@ -89,9 +89,11 @@ The gap question is discussed by Erdős in [Er98]. We state the second question.
 $a_{n+1}-a_n<n$ is required for all large $n$, because it fails for $n=1$. The first question is
 vaguer and is not formalised.
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000003&version=1"]
 theorem erdos_876.parts.i :
-    ∃ A : Set ℕ, A.Infinite ∧ IsSubsetSumFree A ∧ ∀ᶠ n : ℕ in atTop, gap A n < n := by
+    ¬ ∃ A : Set ℕ, A.Infinite ∧ IsSubsetSumFree A ∧ ∀ᶠ n : ℕ in atTop, gap A n < n := by
   sorry
 
 def erdos_876.parts.ii.answer : ℝ := sorry
