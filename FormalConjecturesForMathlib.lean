@@ -63,6 +63,7 @@ public import FormalConjecturesForMathlib.Combinatorics.Basic
 public import FormalConjecturesForMathlib.Combinatorics.Digraph.Tournament
 public import FormalConjecturesForMathlib.Combinatorics.DistinctSubsetProducts
 public import FormalConjecturesForMathlib.Combinatorics.Enumerative.Partition.Basic
+public import FormalConjecturesForMathlib.Combinatorics.Graph.LineGraph
 public import FormalConjecturesForMathlib.Combinatorics.Hypergraph.Basic
 public import FormalConjecturesForMathlib.Combinatorics.Hypergraph.Extremal
 public import FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite
