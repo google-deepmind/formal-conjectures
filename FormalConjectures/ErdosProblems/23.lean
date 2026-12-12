@@ -38,7 +38,9 @@ open scoped Classical in
 Every triangle-free graph on $5$ vertices can be made bipartite by removing at most $1$ edge.
 This is the $n = 1$ case of Erdős Problem 23.
 -/
-@[category test, AMS 5]
+@[category test, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/YuguangTong/formal-conjectures-proofs/blob/c6e4b131d584b2ea3cf4d2a8510c80ccc1cbacda/FormalConjecturesProofs/Erdos23/SmallCases.lean#L32"]
 theorem erdos_23.variants.n1 :
     ∀ (G : SimpleGraph (Fin 5)), G.CliqueFree 3 → ∃ (H : SimpleGraph (Fin 5)),
         H ≤ G ∧ H.IsBipartite ∧ (G.edgeFinset \ H.edgeFinset).card ≤ 1 := by
@@ -47,7 +49,7 @@ theorem erdos_23.variants.n1 :
 open scoped Classical in
 /--
 There exists a triangle-free graph on $5$ vertices such that at least $1$ edge must be removed
-to make it bipartite. This shows the bound in `erdos_23_n1` is tight.
+to make it bipartite. This shows the bound in `erdos_23.variants.n1` is tight.
 -/
 @[category test, AMS 5]
 theorem erdos_23.variants.n1_tight :
@@ -108,7 +110,9 @@ open scoped Classical in
 The blow-up of $C_5$ shows that the bound $n^2$ in Erdős Problem 23 is tight:
 any bipartite subgraph must omit at least $n^2$ edges.
 -/
-@[category test, AMS 5]
+@[category test, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/YuguangTong/formal-conjectures-proofs/blob/c6e4b131d584b2ea3cf4d2a8510c80ccc1cbacda/FormalConjecturesProofs/Erdos23/SmallCases.lean#L100"]
 theorem blowupC5_tight (n : ℕ) (_hn : 0 < n) (H : SimpleGraph (ZMod 5 × Fin n))
     (hH : H ≤ blowupC5 n) (hBip : H.IsBipartite) :
     n ^ 2 ≤ ((blowupC5 n).edgeFinset \ H.edgeFinset).card := by

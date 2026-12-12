@@ -64,7 +64,8 @@ namespace PartitionParity
 open Nat Real Filter Topology Asymptotics Polynomial
 
 /-- `p(n)` is even for infinitely many `n` and odd for infinitely many `n`. (Kolberg) -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-13-000019"]
 theorem kolberg :
     {n : ℕ | Even (partitionNumber n)}.Infinite ∧ {n : ℕ | Odd (partitionNumber n)}.Infinite := by
   sorry
@@ -178,6 +179,7 @@ theorem classNumber_eq_ncard_reducedForms (D : ℕ) (hsq : Squarefree D) (h3 : D
       {⟨a, b, c⟩ : ℤ × ℤ × ℤ | IsReducedForm D a b c}.ncard := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Zheng's explicit lower bound: `liminf_{X → ∞} N_odd(X) / √X ≥ 243 / (64 √6 π⁵)`, where
 `N_odd(X)` is the number of `n ≤ X` with `p(n)` odd [Ono-Swaminathan, Appendix A, Corollary 2]. -/
 @[category research solved, AMS 11,
