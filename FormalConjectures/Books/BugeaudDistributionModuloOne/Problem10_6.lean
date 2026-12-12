@@ -46,9 +46,12 @@ can be chosen so that consecutive terms have ratio at least $1 + 1/\log n$. The 
 is not constructive. [Kat16, Cor. 4.9] gives a universally densifying sequence of multiplicative
 shape $\{2^n 3^e\}$ whose ratio behaviour reduces to a Diophantine statement about $\log_2 3$.
 
-The three statements that need a long proof carry a `formal_proof` link to the version of this
-file that contains it: the construction by runs, its counting function, and the growth estimate
-behind `hasIntermediateGrowth_of_isGenuinelySublacunary`.
+Earlier proofs of the [construction by runs][runs], its [counting bound][sparse] and
+the [growth estimate][growth] are available in the original development.
+
+[runs]: https://github.com/rwst/formal-conjectures/blob/63c3e7233f1e512ea2474f35f4f2cd70624583f6/FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_6.lean#L398
+[sparse]: https://github.com/rwst/formal-conjectures/blob/63c3e7233f1e512ea2474f35f4f2cd70624583f6/FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_6.lean#L411
+[growth]: https://github.com/rwst/formal-conjectures/blob/63c3e7233f1e512ea2474f35f4f2cd70624583f6/FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_6.lean#L589
 
 *References:*
   - [AHK83] Ajtai, M., Havas, I. and Komlós, J. "Every group admits a bad topology." Studies in
@@ -114,7 +117,6 @@ def countingFn (m : ℕ → ℕ) (N : ℕ) : ℕ :=
 
 /- ## Growth and sparsity alone are not a restriction -/
 
-set_option linter.style.formal_proof_palomar false in
 /-- **A lower bound on the size of the terms cannot make Problem 10.6 nontrivial.** For every
 growth demand `f` there is a strictly increasing sequence dominating `f` at every index which
 is dense modulo one for every irrational $\xi$.
@@ -122,30 +124,71 @@ is dense modulo one for every irrational $\xi$.
 In the subexponential range this is a special case of [Bos83, Thm. 1.5], which produces such a
 sequence inside any prescribed corridor $[n_k, m_k)$ with $m_k - n_k \to \infty$ and
 $m_k^{1/k} \to 1$, and in the stronger form of uniform distribution; the elementary
-construction of the linked proof is uniform in `f` and has no growth ceiling. -/
-@[category research solved, AMS 11, formal_proof using formal_conjectures at
-"https://github.com/rwst/formal-conjectures/blob/63c3e7233f1e512ea2474f35f4f2cd70624583f6/FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_6.lean#L398"]
+construction below is uniform in `f` and has no growth ceiling. -/
+@[category research solved, AMS 11]
 theorem exists_dense_of_growth (f : ℕ → ℕ) :
     ∃ m : ℕ → ℕ, StrictMono m ∧ (∀ n, f n ≤ m n) ∧
       ∀ ξ : ℝ, Irrational ξ →
         Dense (Set.range fun n => (↑(ξ * m n) : AddCircle (1 : ℝ))) := by
-  sorry
+  -- Use a constant offset between consecutive squares.
+  let F (k : ℕ) := (Finset.range ((k + 1) ^ 2)).sup f
+  let m (n : ℕ) := F n.sqrt + n
+  refine ⟨m, ?_, ?_, fun ξ hξ => ?_⟩
+  · intro i j hij
+    exact Nat.add_lt_add_of_le_of_lt (Finset.sup_mono (Finset.range_mono
+      (Nat.pow_le_pow_left (Nat.succ_le_succ (Nat.sqrt_le_sqrt hij.le)) 2))) hij
+  · intro n
+    exact (Finset.le_sup (f := f) (Finset.mem_range.2 (Nat.lt_succ_sqrt' n))).trans
+      (Nat.le_add_right _ _)
+  -- A limit of block starts yields a whole translated irrational orbit in the closure.
+  obtain ⟨a, u, hu, ha⟩ := CompactSpace.tendsto_subseq
+    (fun k : ℕ => (↑(ξ * m (k ^ 2)) : AddCircle (1 : ℝ)))
+  have hd : DenseRange (fun k : ℕ => k • (ξ : AddCircle (1 : ℝ))) :=
+    denseRange_zsmul_iff_nsmul.mp (AddCircle.denseRange_zsmul_coe_iff.mpr (by simpa using hξ))
+  let e := Homeomorph.addLeft a
+  apply Dense.of_closure
+  refine Dense.mono ?_ (e.surjective.denseRange.comp hd e.continuous)
+  rintro _ ⟨k, rfl⟩
+  refine mem_closure_of_tendsto (ha.add_const (k • (ξ : AddCircle (1 : ℝ)))) ?_
+  filter_upwards [hu.tendsto_atTop.eventually (eventually_ge_atTop k)] with i hi
+  have hm : m (u i ^ 2 + k) = m (u i ^ 2) + k := by
+    simp only [m, Nat.sqrt_add_eq' (u i) (hi.trans (Nat.le_add_right _ _)),
+      Nat.sqrt_eq', add_assoc]
+  refine ⟨u i ^ 2 + k, ?_⟩
+  simp only [Function.comp_apply, hm, Nat.cast_add, mul_add, AddCircle.coe_add,
+    ← AddCircle.coe_nsmul, nsmul_eq_mul, mul_comm (k : ℝ)]
 
-set_option linter.style.formal_proof_palomar false in
 /-- **Neither can an upper bound on the counting function, even together with the growth
 demand.** The same sequence dominates an arbitrary `f` *and* has counting function below
 $(\log\log N)^2$ — an exponential below the $\log N$ floor that every sublacunary sequence
 obeys, and so below the counting function of [Kat16, Cor. 4.10]. So a reading of "very rapidly
 increasing" that constrains only the size of the terms or the sparsity of their range leaves
 Problem 10.6 with no content. -/
-@[category research solved, AMS 11, formal_proof using formal_conjectures at
-"https://github.com/rwst/formal-conjectures/blob/63c3e7233f1e512ea2474f35f4f2cd70624583f6/FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_6.lean#L411"]
+@[category research solved, AMS 11]
 theorem exists_dense_of_growth_and_sparsity (f : ℕ → ℕ) :
     ∃ m : ℕ → ℕ, StrictMono m ∧ (∀ n, f n ≤ m n) ∧
       (∀ᶠ N : ℕ in atTop, (countingFn m N : ℝ) ≤ (Real.log (Real.log N)) ^ 2) ∧
       ∀ ξ : ℝ, Irrational ξ →
         Dense (Set.range fun n => (↑(ξ * m n) : AddCircle (1 : ℝ))) := by
-  sorry
+  -- Choose the offset so that index n is counted only if n + 1 ≤ log log N.
+  obtain ⟨m, hmono, hg, hdense⟩ := exists_dense_of_growth
+    (fun n => max (f n) ⌈Real.exp (Real.exp (n + 1 : ℝ))⌉₊)
+  refine ⟨m, hmono, fun n => (le_max_left _ _).trans (hg n), .of_forall fun N => ?_, hdense⟩
+  suffices countingFn m N ≤ ⌊(Real.log (Real.log N)) ^ 2⌋₊ by
+    exact (Nat.cast_le.mpr this).trans (Nat.floor_le (sq_nonneg _))
+  unfold countingFn
+  rw [← Finset.card_range ⌊(Real.log (Real.log N)) ^ 2⌋₊]
+  apply Finset.card_le_card
+  intro n hn
+  have hN : Real.exp (Real.exp (n + 1 : ℝ)) ≤ N :=
+    (Nat.le_ceil _).trans (Nat.cast_le.mpr
+      ((le_max_right _ _).trans ((hg n).trans (Finset.mem_filter.mp hn).2)))
+  have hlog := (Real.le_log_iff_exp_le ((Real.exp_pos _).trans_le hN)).2 hN
+  have hn' := (Real.le_log_iff_exp_le ((Real.exp_pos _).trans_le hlog)).2 hlog
+  apply Finset.mem_range.mpr
+  apply Nat.le_floor
+  push_cast
+  exact hn'.trans (le_self_pow₀ (by linarith [Nat.cast_nonneg (α := ℝ) n]) (by decide))
 
 /- ## The ratio-floor reading -/
 
@@ -198,17 +241,61 @@ growth when $\alpha > 1$, and stretched-exponential when $0 < \alpha < 1$. -/
 def HasIntermediateGrowth (α : ℝ) (m : ℕ → ℕ) : Prop :=
   ∀ᶠ (n : ℕ) in atTop, Real.exp ((n : ℝ) ^ α) ≤ m n
 
-/-- **A ratio floor implies intermediate growth**, at every exponent $\alpha < 1$. So the
+open Real in
+/-- **A ratio floor implies intermediate growth** for every $0 < \alpha < 1$. So the
 ratio reading of Problem 10.6 is strictly stronger than the growth reading, and by
 `exists_dense_of_growth` it is the reading that carries the content of the problem. -/
-@[category API, AMS 11, formal_proof using formal_conjectures at
-"https://github.com/rwst/formal-conjectures/blob/63c3e7233f1e512ea2474f35f4f2cd70624583f6/FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_6.lean#L589"]
+@[category API, AMS 11]
 theorem hasIntermediateGrowth_of_isGenuinelySublacunary {m : ℕ → ℕ}
     (h : IsGenuinelySublacunary m) {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1) :
     HasIntermediateGrowth α m := by
-  sorry
+  obtain ⟨c, hc, h⟩ := h
+  have hl : ∀ᶠ k : ℕ in atTop, c ≤ log k :=
+    (tendsto_log_atTop.comp tendsto_natCast_atTop_atTop).eventually (eventually_ge_atTop c)
+  obtain ⟨N, hN⟩ := eventually_atTop.1 (h.and hl)
+  have hm (k : ℕ) (hk : N ≤ k) : 0 < (m k : ℝ) := by
+    have hk' := hc.trans_le (hN k hk).2
+    have hp : 0 < (m (k + 1) : ℝ) / m k := lt_of_lt_of_le (by positivity) (hN k hk).1
+    exact lt_of_le_of_ne (Nat.cast_nonneg _) (div_ne_zero_iff.mp hp.ne').2.symm
+  have hsmall : ∀ᶠ x : ℝ in atTop, ‖log x‖ ≤ c / 4 * ‖x ^ (1 - α)‖ :=
+    (isLittleO_log_rpow_atTop (sub_pos.mpr hα1)).bound (by positivity)
+  filter_upwards [eventually_ge_atTop (2 * N), tendsto_natCast_atTop_atTop.eventually hsmall,
+    eventually_ge_atTop 1] with n hn hs hn1
+  have hn' : N ≤ n := by omega
+  have hlog := hc.trans_le (hN n hn').2
+  have grow (k : ℕ) (hk : N ≤ k) (hkn : k ≤ n) :
+      ((k : ℝ) - N) * (c / (log n + c)) ≤ log (m k) := by
+    induction k, hk using Nat.le_induction with
+    | base => simpa using log_natCast_nonneg (m N)
+    | succ k hk ih =>
+      have hk' := hc.trans_le (hN k hk).2
+      have hkn' : (k : ℝ) ≤ n := by exact_mod_cast (show k ≤ n by omega)
+      have hk0 := zero_lt_one.trans ((log_pos_iff (Nat.cast_nonneg k)).mp hk')
+      have hstep : 1 + c / log n ≤ (m (k + 1) : ℝ) / m k :=
+        le_trans (add_le_add_right (div_le_div_of_nonneg_left hc.le hk'
+          (log_le_log hk0 hkn')) _) (hN k hk).1
+      have hpos : 0 < 1 + c / log n := by positivity
+      have hd : c / (log n + c) ≤ log ((m (k + 1) : ℝ) / m k) := calc
+        _ = 1 - (1 + c / log n)⁻¹ := by field_simp; ring
+        _ ≤ _ := (one_sub_inv_le_log_of_pos hpos).trans
+          (log_le_log hpos hstep)
+      rw [log_div (hm (k + 1) (by omega)).ne' (hm _ hk).ne'] at hd
+      rw [Nat.cast_succ]
+      linarith [ih (by omega)]
+  rw [← le_log_iff_exp_le (hm n hn')]
+  refine le_trans ?_ (grow n hn' le_rfl)
+  rw [norm_of_nonneg hlog.le, norm_of_nonneg (rpow_nonneg (Nat.cast_nonneg _) _)] at hs
+  rw [← mul_div_assoc, le_div_iff₀ (by positivity)]
+  have hnR : 2 * (N : ℝ) ≤ n := by exact_mod_cast hn
+  have hn1R : (1 : ℝ) ≤ n := by exact_mod_cast hn1
+  have hα := one_le_rpow hn1R hα0.le
+  have hh := mul_le_mul_of_nonneg_left hs (zero_le_one.trans hα)
+  rw [mul_left_comm _ (c / 4), ← rpow_add (zero_lt_one.trans_le hn1R),
+    add_sub_cancel, rpow_one] at hh
+  linarith [mul_le_mul_of_nonneg_left (hN n hn').2 (zero_le_one.trans hα),
+    mul_le_mul_of_nonneg_right hnR hc.le]
 
-/-- `mSeq` has intermediate (subexponential but super-polynomial) growth: for every
+/-- `mSeq` has intermediate growth: for every
 `0 < α < 1` its terms eventually dominate $\exp(n^\alpha)$. This is the ratio floor of
 `example_isGenuineSublacunary` fed into
 `hasIntermediateGrowth_of_isGenuinelySublacunary`. -/
