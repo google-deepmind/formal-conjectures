@@ -55,10 +55,13 @@ Erdős Problem 995:
 For every lacunary sequence $(n_k)$ of integers and every $f \in L^2([0,1])$ with
 $\int_0^1 f = 0$, is it true that for almost all $\alpha$,
 $$\sum_{k < N} f(\{\alpha n_k\}) = o\!\left(N \sqrt{\log\log N}\right)?$$
+
+The answer is no; see the linked formal proof.
 -/
-@[category research open, question, AMS 11 42]
+@[category research solved, question, AMS 11 42, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000007&version=1"]
 theorem erdos_995 :
-    ∀ (n : ℕ → ℕ), IsLacunary n → ∀ (f : ℝ → ℝ),
+    ¬ ∀ (n : ℕ → ℕ), IsLacunary n → ∀ (f : ℝ → ℝ),
       MemLp f 2 (volume.restrict (Icc (0 : ℝ) 1)) →
       ∫ x in (0 : ℝ)..1, f x = 0 →
       ∀ᵐ α ∂(volume.restrict (Icc (0 : ℝ) 1)),
@@ -72,7 +75,8 @@ that for every $\varepsilon > 0$, for almost all $\alpha$,
 $$\limsup_{N \to \infty} \frac{\sum_{k < N} f(\{\alpha n_k\})}{N (\log\log N)^{1/2 - \varepsilon}}
   = \infty.$$
 -/
-@[category research solved, AMS 11 42]
+@[category research solved, AMS 11 42, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000007&version=1"]
 theorem erdos_995.variants.erdos_lower_bound :
     ∃ (n : ℕ → ℕ), IsLacunary n ∧ ∃ (f : ℝ → ℝ),
       MemLp f 2 (volume.restrict (Icc (0 : ℝ) 1)) ∧
