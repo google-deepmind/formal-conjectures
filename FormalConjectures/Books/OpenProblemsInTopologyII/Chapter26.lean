@@ -57,7 +57,7 @@ A set $B$ converges to $x$ if every open neighbourhood of $x$ omits strictly few
 than $|B|$ points of $B$.
 -/
 def ConvergesTo {X : Type} [TopologicalSpace X] (B : Set X) (x : X) : Prop :=
-  ∀ U : Set X, IsOpen U → x ∈ U → #(B \ U) < #B
+  ∀ U : Set X, IsOpen U → x ∈ U → #(B \ U : Set X) < #B
 
 /--
 Each subset of uncountable regular cardinality at most the weight of the space has a
