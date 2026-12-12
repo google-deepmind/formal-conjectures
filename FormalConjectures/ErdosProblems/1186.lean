@@ -97,7 +97,9 @@ Van der Waerden's theorem implies $\delta_k\gg_k 1$.
 
 For fixed $k$ this says $\delta_k > 0$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000055"]
 theorem erdos_1186.variants.van_der_waerden (k : ℕ) (hk : 2 ≤ k) : 0 < δ k := by
   sorry
 
@@ -105,7 +107,9 @@ theorem erdos_1186.variants.van_der_waerden (k : ℕ) (hk : 2 ≤ k) : 0 < δ k 
 The probabilistic method implies
 $$\delta_k \leq \frac{1}{(k-1)2^{k}}.$$
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000055"]
 theorem erdos_1186.variants.probabilistic (k : ℕ) (hk : 2 ≤ k) :
     δ k ≤ 1 / (((k : ℝ) - 1) * 2 ^ k) := by
   sorry
