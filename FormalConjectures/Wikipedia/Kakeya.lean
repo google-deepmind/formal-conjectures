@@ -111,4 +111,14 @@ theorem kakeya_finite {F : Type*} [Field F] [Fintype F] {n : ℕ} (hn : 0 < n)
     card F ^ n / (2 - 1 / card F : ℚ) ^ (n - 1) ≤ K.card := by
   sorry
 
+/-- The compact three-dimensional Kakeya theorem suffices for all closed Kakeya sets. -/
+@[category API, AMS 42]
+theorem kakeya_3d_closed_of_compact
+    (hcompact : ∀ S : Set (ℝ^3), IsCompact S → IsKakeya S → dimH S = 3)
+    {S : Set (ℝ^3)} (hS : IsClosed S) (hK : IsKakeya S) : dimH S = 3 := by
+  have hs : (sphere (0 : ℝ^3) 1).Nonempty :=
+    ⟨EuclideanSpace.single 0 1, by simp [EuclideanSpace.single, PiLp.norm_single]⟩
+  simpa using KakeyaDirectionPatch.dimH_eq_of_closed_kakeya hS hs hK
+    (fun B hB hKB => by simpa using hcompact B hB hKB)
+
 end Kakeya
