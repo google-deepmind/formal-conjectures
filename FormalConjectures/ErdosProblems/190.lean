@@ -123,4 +123,10 @@ theorem erdos_190.variants.H :
       ∀ C : ℕ, ∀ᶠ k in atTop, (C * k) ^ k < H k := by
   sorry
 
+/-- Fox and Hunter [FoHu26] proved that $H(k) \geq k^{(1-o(1))k\log k}$. -/
+@[category research solved, AMS 5 11]
+theorem erdos_190.variants.fox_hunter : ∀ ε : ℝ, 0 < ε → ∀ᶠ k : ℕ in atTop,
+    (k : ℝ) ^ ((1 - ε) * k * Real.log k) ≤ Erdos190.H k := by
+  sorry
+
 end Erdos190
