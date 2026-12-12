@@ -35,6 +35,7 @@ open SimpleGraph
 
 variable {α : Type u} [Fintype α] [DecidableEq α]
 
+set_option linter.style.formal_proof_palomar false in
 /--
 WOWII [Conjecture 3](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
 
@@ -42,7 +43,8 @@ For a connected simple graph `G`, the number of leaves in a maximum spanning
 tree satisfies `Ls(G) ≥ G.indepDominationNumber * MaxTemp(G)`, where `G.indepDominationNumber` is the independent
 domination number and `MaxTemp(G)` is `max_v deg(v)/(n(G) - deg(v))`.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/8545b52f4d80c1007ca362d10ca7e190c165a906/proofs/WOWII_GraphConjecture3/Bridge_WOWII_GraphConjecture3.lean"]
 theorem conjecture3 {G : SimpleGraph α} [DecidableRel G.Adj] [Nontrivial α] (h_conn : G.Connected) :
     G.indepDominationNumber * MaxTemp G ≤ Ls G := by
   sorry
