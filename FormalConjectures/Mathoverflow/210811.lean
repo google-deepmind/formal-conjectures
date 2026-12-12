@@ -144,6 +144,7 @@ theorem kriesell_conjecture.variants.katona_soltesz_varga (V : Type) [Fintype V]
     ∃ v, (G.degree v : ℝ) ≤ (Fintype.card V : ℝ) / 3 + 1 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The generalised Kriesell conjecture of Katona and Varga [KaVa18] says that every minimally
 $t$-tough graph has a vertex of degree $\lceil 2t \rceil$, for every $t > 0$. Zheng and Sun
@@ -151,7 +152,8 @@ $t$-tough graph has a vertex of degree $\lceil 2t \rceil$, for every $t > 0$. Zh
 $\left(1 + \frac{1}{2k - 1}\right)$-tough graph, while $\lceil 2t \rceil = 3$ for
 $1 < t \leq 3/2$. See also [Ha25].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/b2cc4faefc49d9ab272a8b6ec738891fc49d94bc/proofs/Mathoverflow210811_GeneralizedKriesell/Bridge_Mathoverflow210811_GeneralizedKriesell.lean"]
 theorem generalized_kriesell_conjecture_false :
     ¬ ∀ t : ℝ, 0 < t → ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
       IsMinimallyTough G t → ∃ v, G.degree v = ⌈2 * t⌉₊ := by
