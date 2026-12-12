@@ -152,7 +152,7 @@ If the index set is countable, the answer is yes, and the intersection
 condition is unnecessary. This is Bernstein's Lemma:
 every countable system of infinite sets has Property B.
 -/
-@[category research solved, question, AMS 3 5]
+@[category textbook, AMS 3 5]
 theorem erdos_602.variants.countable_index :
     ∀ {α : Type*} (A : ℕ → Set α),
       (∀ i, (A i).Countable ∧ (A i).Infinite) →
