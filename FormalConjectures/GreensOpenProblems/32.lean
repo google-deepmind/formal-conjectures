@@ -110,8 +110,10 @@ theorem green_32.variants.sh20_sqrt :
       ∃ c : (ZMod p)ˣ, HasGap (c • A) (⌊2 * Real.sqrt p⌋₊ - 2) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- In the regime $\omega(p) \sim c p$, this is Szemerédi's theorem [Gr24]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Green32_Szemeredi_PaperLib/Bridge_Green32_Szemeredi.lean#L40"]
 theorem green_32.variants.szemeredi_regime :
     ∀ c, 0 < c ∧ c < 1 → ∀ ω : ℕ → ℝ, ω ~[atTop] (fun p ↦ c * p) →
       HasLargeGapDilate ω := by
