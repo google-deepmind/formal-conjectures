@@ -22,6 +22,11 @@ public import FormalConjecturesUtil
 
 *Reference:*
 [E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+
+*Variant reference:*
+[DGHPV2011] E. DeLaViña, W. Goddard, M. A. Henning, R. Pepper and E. R. Vaughan,
+[*Bounds on the $k$-domination number of a graph*](https://doi.org/10.1016/j.aml.2011.01.013),
+Appl. Math. Lett. 24 (2011) 996–998.
 -/
 
 @[expose] public section
@@ -47,6 +52,22 @@ set of vertices of minimum degree.
 @[category research open, AMS 5]
 theorem conjecture392f (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
     (hn : 2 < Fintype.card α) :
+    let Ad := Finset.univ.filter fun v => G.degree v = G.minDegree
+    let A2 := Finset.univ.filter fun v => G.degree v = 2
+    let N : Finset α → Finset α := fun S => Finset.univ.filter fun v => ∃ u ∈ S, G.Adj u v
+    let X := Finset.univ.filter fun v => (G.neighborFinset v ∩ N Ad).card = 1
+    (G.kDominationNumber 2 : ℝ) ≤
+      G.matchingNumber + (G.induce (↑(N A2) : Set α)).matchingNumber + X.card := by
+  sorry
+
+/--
+WOWII Conjecture 392f holds when every vertex has degree at least $3$, without the connectivity and
+order hypotheses. Theorem 3 of [DGHPV2011] with $k = 2$ gives $\gamma_2(G) \le \mu(G)$ in this
+case, and the other two terms on the right side are non-negative.
+-/
+@[category research solved, AMS 5]
+theorem conjecture392f.variants.three_le_minDegree (G : SimpleGraph α) [DecidableRel G.Adj]
+    (hδ : 3 ≤ G.minDegree) :
     let Ad := Finset.univ.filter fun v => G.degree v = G.minDegree
     let A2 := Finset.univ.filter fun v => G.degree v = 2
     let N : Finset α → Finset α := fun S => Finset.univ.filter fun v => ∃ u ∈ S, G.Adj u v

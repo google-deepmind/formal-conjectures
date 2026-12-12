@@ -25,6 +25,11 @@ public import FormalConjecturesUtil
 
 The register (checked 9 December 2026) lists this conjecture as open, with a counterexample
 submitted on 28 November 2026 that has not been reviewed.
+
+*Variant reference:*
+[DGHPV2011] E. DeLaViña, W. Goddard, M. A. Henning, R. Pepper and E. R. Vaughan,
+[*Bounds on the $k$-domination number of a graph*](https://doi.org/10.1016/j.aml.2011.01.013),
+Appl. Math. Lett. 24 (2011) 996–998.
 -/
 
 @[expose] public section
@@ -49,6 +54,27 @@ of vertices adjacent to a vertex of $S$.
 @[category research open, AMS 5]
 theorem conjecture395a (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
     (hn : 2 < Fintype.card α) :
+    let f : ℕ → ℕ := fun d => (Finset.univ.filter fun v => G.degree v = d).card
+    let M := Finset.univ.filter fun v => ∀ u, f (G.degree u) ≤ f (G.degree v) ∧
+      (f (G.degree u) = f (G.degree v) → G.degree v ≤ G.degree u)
+    let Ad := Finset.univ.filter fun v => G.degree v = G.minDegree
+    let A2 := Finset.univ.filter fun v => G.degree v = 2
+    let N : Finset α → Finset α := fun S => Finset.univ.filter fun v => ∃ u ∈ S, G.Adj u v
+    (G.kDominationNumber 2 : ℝ) ≤
+      M.card + (G.induce (↑Adᶜ : Set α)).matchingNumber +
+        (G.induce (↑(N A2) : Set α)).matchingNumber := by
+  sorry
+
+/--
+WOWII Conjecture 395a holds when every vertex has degree at least $3$, without the connectivity and
+order hypotheses. This is a corollary of the matching bound $\gamma_2(G) \le \mu(G)$, which is
+Theorem 3 of [DGHPV2011] with $k = 2$. A maximum matching of $G$ has at most $|A_\delta|$ edges
+that meet $A_\delta$, so $\mu(G) \le \mu(G[V - A_\delta]) + |A_\delta|$. Finally
+$|A_\delta| \le |M|$, because $A_\delta$ is a degree class and $M$ is a largest one.
+-/
+@[category research solved, AMS 5]
+theorem conjecture395a.variants.three_le_minDegree (G : SimpleGraph α) [DecidableRel G.Adj]
+    (hδ : 3 ≤ G.minDegree) :
     let f : ℕ → ℕ := fun d => (Finset.univ.filter fun v => G.degree v = d).card
     let M := Finset.univ.filter fun v => ∀ u, f (G.degree u) ≤ f (G.degree v) ∧
       (f (G.degree u) = f (G.degree v) → G.degree v ≤ G.degree u)
