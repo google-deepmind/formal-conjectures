@@ -66,12 +66,16 @@ theorem erdos_767 :
   sorry
 
 /-- Czipszer proved that $g_k(n)\leq (k+1)n$. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000055"]
 theorem erdos_767.variants.czipszer (k n : ℕ) : g k n ≤ (k + 1) * n := by
   sorry
 
 /-- Pósa proved that $g_1(n)=2n-4$ for $n\geq 4$. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000055"]
 theorem erdos_767.variants.posa (n : ℕ) (hn : 4 ≤ n) : g 1 n = 2 * n - 4 := by
   sorry
 
