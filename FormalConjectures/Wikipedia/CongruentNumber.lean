@@ -43,6 +43,35 @@ theorem not_congruentNumber_1 : ¬ congruentNumber 1 := by
   sorry
 
 /--
+If $p$ and $q$ are primes with $p \equiv 3 \pmod{8}$, $q \equiv 7 \pmod{8}$
+and $\bigl(\frac{p}{q}\bigr) = -1$, then $2pq$ is not a congruent number.
+
+*References:*
+- [Wikipedia (Congruent number)](https://en.wikipedia.org/wiki/Congruent_number)
+- [Keith Conrad, *The congruent number problem*](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/congnumber.pdf)
+-/
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/EulersMules/congruent-numbers/blob/f11643b3928177d483e6dbe3c336a7f400b97752/CongruentNumberTwoPQThreeSeven.lean#L838"]
+theorem not_congruentNumber_two_pq_three_seven {p q : ℕ} [Fact p.Prime] [Fact q.Prime]
+    (hp8 : p % 8 = 3) (hq8 : q % 8 = 7) (hL : legendreSym q p = -1) :
+    ¬ congruentNumber (2 * p * q) := by
+  sorry
+
+/--
+Consequently, $2pq k^2$ is not a congruent number for any positive integer $k$.
+
+*References:*
+- [Wikipedia (Congruent number)](https://en.wikipedia.org/wiki/Congruent_number)
+- [Keith Conrad, *The congruent number problem*](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/congnumber.pdf)
+-/
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/EulersMules/congruent-numbers/blob/f11643b3928177d483e6dbe3c336a7f400b97752/CongruentNumberTwoPQThreeSeven.lean#L828"]
+theorem not_congruentNumber_two_pq_three_seven_sq {p q : ℕ} [Fact p.Prime] [Fact q.Prime]
+    (hp8 : p % 8 = 3) (hq8 : q % 8 = 7) (hL : legendreSym q p = -1) {k : ℕ}
+    (hk : k ≠ 0) : ¬ congruentNumber (2 * p * q * k ^ 2) := by
+  sorry
+
+/--
 The rational right triangle with side lengths $\frac{3}{2}$, $\frac{20}{3}$, and
 $\frac{41}{6}$ witnesses that $5$ is a congruent number.
 -/
