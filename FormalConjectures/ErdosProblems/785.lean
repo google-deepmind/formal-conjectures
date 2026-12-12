@@ -40,6 +40,8 @@ public import FormalConjecturesUtil
 - [Ru17] Ruzsa, Imre Z., *Exact additive complements*. Q. J. Math. (2017), 227-235.
 - [SaSz94] Sárközy, A. and Szemerédi, E., *On a problem in additive number theory*.
   Acta Math. Hungar. (1994), 237-245.
+- [Zh26] Zhang, Zihan, *A sharp bound for additive complements*.
+  arXiv:2610.29963 (2026).
 -/
 
 @[expose] public section
@@ -180,9 +182,11 @@ theorem erdos_785.variants.chen_fang_limsup (A B : Set ℕ) (hA : A.Infinite) (h
   sorry
 
 /--
-Chen conjectures that this should be true with $3/2$.
+Chen conjectured that this should be true with $3/2$. The answer is yes, proved by
+Zihan Zhang [Zh26].
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000073&version=1"]
 theorem erdos_785.variants.chen_conjecture :
     ∀ A B : Set ℕ, A.Infinite → B.Infinite → 0 ∉ A → 0 ∉ B → IsAdditiveComplement A B →
       limsup (fun x : ℕ => ((counting A x * counting B x : ℝ) / (x : ℝ) : EReal)) atTop
