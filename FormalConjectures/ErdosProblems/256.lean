@@ -85,22 +85,6 @@ theorem pow_X_sub_one_dvd_prodPoly {n : ℕ} (a : Fin n → ℕ) :
   rw [one_pow] at this
   simpa using dvd_neg.mpr this
 
-/-- A nonzero polynomial has at least `signVariations + 1` nonzero coefficients. -/
-@[category API, AMS 12]
-theorem signVariations_add_one_le_card_support {P : ℤ[X]} (hP : P ≠ 0) :
-    P.signVariations + 1 ≤ P.support.card := by
-  induction h : P.support.card generalizing P with
-  | zero => simp_all
-  | succ k ih =>
-    by_cases hE : P.eraseLead = 0
-    · have := eraseLead_add_monomial_natDegree_leadingCoeff P
-      rw [hE, zero_add] at this
-      rw [← this, signVariations_monomial]
-      omega
-    · have h1 := signVariations_le_eraseLead_succ P
-      have h2 := ih hE (by rw [card_support_eraseLead, h]; rfl)
-      omega
-
 /-- By Descartes' rule of signs, since $1$ is a root of multiplicity at least $n$. -/
 @[category API, AMS 11 30]
 theorem le_signVariations_prodPoly {n : ℕ} (a : Fin n → ℕ) (ha : ∀ i, 1 ≤ a i) :
