@@ -98,12 +98,13 @@ theorem erdos_1033.variants.seven_fifths (n : ℕ) (hn : 2000 ≤ n) (G : Simple
   sorry
 
 open scoped Classical in
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős and Laskar [ErLa85] gave a construction showing that $h(n) \leq 2(\sqrt{3}-1)n+O(1)$:
 for all large $n$ there is a graph on $n$ vertices with $>n^2/4$ edges in which every triangle
 has degree sum at most $2(\sqrt{3}-1)n+O(1)$. The construction is made explicit in [Fa88].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos1033_ErdosLaskar/Bridge_Erdos1033_ErdosLaskar.lean"]
 theorem erdos_1033.variants.erdos_laskar :
     ∃ C : ℝ, ∀ᶠ n : ℕ in atTop, ∃ G : SimpleGraph (Fin n), n ^ 2 < 4 * #G.edgeFinset ∧
       ∀ t, G.IsNClique 3 t → ∑ v ∈ t, (G.degree v : ℝ) ≤ 2 * (Real.sqrt 3 - 1) * n + C := by
