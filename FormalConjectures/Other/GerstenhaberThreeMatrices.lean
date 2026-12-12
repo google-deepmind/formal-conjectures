@@ -77,7 +77,9 @@ algebra of dimension greater than $4$. The standard example is
 $e_{13}, e_{14}, e_{23}, e_{24}$, whose pairwise products all vanish, so the algebra
 they generate has dimension $5$.
 -/
-@[category research solved, AMS 15 16]
+@[category research solved, AMS 15 16,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000028"]
 theorem exists_finrank_adjoin_quadruple_gt (K : Type*) [Field K] :
     ∃ A B C D : Matrix (Fin 4) (Fin 4) K,
       ({A, B, C, D} : Set (Matrix (Fin 4) (Fin 4) K)).Pairwise Commute ∧
