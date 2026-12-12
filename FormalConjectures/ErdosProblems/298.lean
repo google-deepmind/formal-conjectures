@@ -47,10 +47,12 @@ theorem erdos_298 : (∀ (A : Set ℕ), 0 ∉ A → 0 < A.upperDensity →
     ∃ (S : Finset ℕ), ↑S ⊆ A ∧ ∑ n ∈ S, (1 / n : ℚ) = 1) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The literal natural-density interpretation of Erdős Problem 298 follows from [Bl21].
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos298_299_UnitFractions/Bridge_Erdos298_299.lean#L118"]
 theorem erdos_298.variants.natural_density : (∀ (A : Set ℕ), 0 ∉ A →
     A.HasPosDensity →
     ∃ (S : Finset ℕ), ↑S ⊆ A ∧ ∑ n ∈ S, (1 / n : ℚ) = 1) := by
