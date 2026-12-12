@@ -64,6 +64,7 @@ $\chi_L(G)>k$.
 theorem erdos_629 : n = erdos_629.answer := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 A problem of Erdős, Rubin, and Taylor [ERT80], who proved that
 $$2^{k-1}<n(k) <k^22^{k+2}.$$
@@ -71,11 +72,12 @@ $$2^{k-1}<n(k) <k^22^{k+2}.$$
 The chain of inequalities in [ERT80, p. 129] needs $k \geq 2$, since $m(1) = 1 = 2^0$; for
 $k = 1$ the claim holds because $n(1) = 2$. The case $k = 0$ is degenerate ($n(0) = 1$).
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos629_ERT_PropertyB/Bridge_Erdos629_ERT_PropertyB.lean"]
 theorem erdos_629.variants.ert_bounds (k : ℕ) (hk : 1 ≤ k) :
     2 ^ (k - 1) < n k ∧ n k < k ^ 2 * 2 ^ (k + 2) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 They also prove that if $m(k)$ is the size of the smallest family of $k$-sets without property B
 (i.e. the smallest number of $k$-sets in a graph with chromatic number $3$) then
@@ -85,7 +87,7 @@ $m(k)\leq n(k)\leq m(k+1)$.
 `Hypergraph.minChromaticEdges k 3`, as in Erdős Problem 901. We assume $k \geq 2$: for $k = 1$
 this is `⊤`, since singleton edges admit no proper colouring, whereas $m(1) = 1$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos629_ERT_PropertyB/Bridge_Erdos629_ERT_PropertyB.lean"]
 theorem erdos_629.variants.property_b (k : ℕ) (hk : 2 ≤ k) :
     (Hypergraph.minChromaticEdges k 3).toNat ≤ n k ∧
       n k ≤ 2 * (Hypergraph.minChromaticEdges k 3).toNat := by
