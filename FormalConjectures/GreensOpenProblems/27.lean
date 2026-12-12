@@ -130,14 +130,16 @@ theorem green_27.variants.upper_be23 :
   m =O[primesAtTop] upperBest := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Previous best-known lower bound $\log p \ll m(p)$ from [St76]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/cc6a15a377f1df98c96102db06e037d75307ed85/proofs/Green27_PreviousLower_Mathlib/Bridge_Green27_PreviousLower.lean"]
 theorem green_27.variants.previous_lower :
   (fun p ↦ Real.log (p : ℝ)) =O[primesAtTop] m := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Previous best-known upper bound $m(p) \ll \sqrt{p}$ from [Be23]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/cc6a15a377f1df98c96102db06e037d75307ed85/proofs/Green27_PreviousUpper_Mathlib/Bridge_Green27_PreviousUpper.lean"]
 theorem green_27.variants.previous_upper :
   m =O[primesAtTop] (fun p ↦ Real.sqrt (p : ℝ)) := by
   sorry
