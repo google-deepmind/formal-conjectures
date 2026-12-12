@@ -79,4 +79,5 @@ open AEGIS.RHKreinL105CheckerV1 AEGIS.RHKreinL105TailV1
         open(f'{R}/{nm}.lean','w').write(s)
     (TOOLS / 'batches105.json').write_text(json.dumps(names), encoding='utf-8')
     print(len(B),'batch files')
-write(int(sys.argv[1]) if len(sys.argv)>1 else 200)
+if __name__ == "__main__":
+    write(int(sys.argv[1]) if len(sys.argv)>1 else 200)

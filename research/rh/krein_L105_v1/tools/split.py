@@ -2,7 +2,8 @@
 import json, sys
 from fractions import Fraction as Q
 from m105 import *
-d = json.load(open('design105F.json'))
+from pathlib import Path
+d = json.loads(Path(__file__).with_name('design105F.json').read_text(encoding='utf-8'))
 def cc(lo, hi): return (Q(0), hi) if lo == 0 else ((lo + hi) / 2, (hi - lo) / 2)
 def check(cell, lo, hi, br):
     pa = (36,30,12,120,36,40) if cell['deg'] == 36 else (16,30,12,120,16,40)

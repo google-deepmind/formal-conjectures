@@ -1,14 +1,21 @@
 # Re-split heavy L105 batches (kernel OOM) into sub-files of <= UNIT pieces; each sub-cell re-checked in the mirror.
-import json, sys
+import argparse, json
 from pathlib import Path
 from fractions import Fraction as Q
 from gen105 import HDR, qs, rq, glue_chain, R, D
 from split import check
 S=str(Path(__file__).resolve().parent)
 B=json.loads((Path(S) / 'batches105.json').read_text(encoding='utf-8'))
-ok=set(l.split()[0] for l in open(f'{S}/batch105.log') if ' OK' in l)
+parser = argparse.ArgumentParser()
+parser.add_argument('--heavy-cells', action='store_true',
+                    help='Split every batch above the memory budget without consulting a local run log.')
+args = parser.parse_args()
+ok = set()
+if not args.heavy_cells:
+    with open(f'{S}/batch105.log') as log:
+        ok = {line.split()[0] for line in log if ' OK' in line}
 UNIT=25
-def w(i): return len(D[i]['breaks'])*D[i]['N']/256
+def w(i): return Q(len(D[i]['breaks'])*D[i]['N'], 256)
 def units(i):
     c=D[i]; lo,hi=Q(c['lo']),Q(c['hi']); br=[Q(b) for b in c['breaks']]
     if len(br)<=UNIT: return [(lo,hi,br)]
@@ -30,11 +37,12 @@ for nm,idx in B:
     U=[]
     for i in idx:
         for u,(lo,hi,br) in enumerate(units(i)):
-            assert check(D[i],lo,hi,br), (i,lo,hi)
+            if not check(D[i],lo,hi,br):
+                raise ValueError(f'L105_INVALID_SUBCELL {i} {lo} {hi}')
             U.append((f"w{i:04d}_{u}",i,lo,hi,br))
     groups=[]; cur=[]; cw=0
     for x in U:
-        xw=len(x[4])*D[x[1]]['N']/256
+        xw=Q(len(x[4])*D[x[1]]['N'], 256)
         if cur and cw+xw>UNIT: groups.append(cur); cur=[]; cw=0
         cur.append(x); cw+=xw
     groups.append(cur)

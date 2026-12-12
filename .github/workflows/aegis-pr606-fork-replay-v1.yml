@@ -11,11 +11,33 @@ on:
       - 'proof/rh-deepmind-target-direct-replay-v2'
     paths:
       - 'AegisRH/PR606/**'
+      - 'research/rh/aegis_source_4f93fff/lean/WeilFixedLine*Gamma*.lean.src'
+      - 'scripts/rh_pr63_sources.py'
+      - 'scripts/rh_pr63_proved_window_prebuild.sh'
+      - 'scripts/test_rh_pr63_sources.py'
+      - 'scripts/rh_official_target_gate.py'
+      - 'scripts/test_rh_official_target_gate.py'
+      - 'scripts/verify_rh_overlay_axioms.py'
+      - 'AegisRH/SmallWindow/**'
+      - 'AEGISOverlay/**'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
       - 'FormalConjectures/Millennium/RiemannHypothesis.lean'
       - '.github/workflows/aegis-pr606-fork-replay-v1.yml'
   pull_request:
     paths:
       - 'AegisRH/PR606/**'
+      - 'research/rh/aegis_source_4f93fff/lean/WeilFixedLine*Gamma*.lean.src'
+      - 'scripts/rh_pr63_sources.py'
+      - 'scripts/rh_pr63_proved_window_prebuild.sh'
+      - 'scripts/test_rh_pr63_sources.py'
+      - 'scripts/rh_official_target_gate.py'
+      - 'scripts/test_rh_official_target_gate.py'
+      - 'scripts/verify_rh_overlay_axioms.py'
+      - 'AegisRH/SmallWindow/**'
+      - 'AEGISOverlay/**'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
       - 'FormalConjectures/Millennium/RiemannHypothesis.lean'
       - '.github/workflows/aegis-pr606-fork-replay-v1.yml'
   workflow_dispatch:
@@ -37,9 +59,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
-      - name: Checkout fork port
+      - name: Checkout exact PR head
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 1
           persist-credentials: false
 
@@ -154,7 +177,12 @@ jobs:
           path: .li/.lake/build
           key: li-provider-v1-${{ runner.os }}-${{ runner.arch }}-${{ env.LI_PROVIDER_SHA }}-${{ env.MATHLIB_SHA }}
 
-      - name: Compute full #606 fork closure
+      - name: Test source selection and official target checks
+        run: |
+          python3 -m unittest discover -s scripts -p test_rh_pr63_sources.py -v
+          python3 -m unittest discover -s scripts -p test_rh_official_target_gate.py -v
+
+      - name: Compute full PR606 fork closure
         shell: bash
         run: |
           set -euo pipefail
@@ -164,65 +192,17 @@ jobs:
           OUT="$GITHUB_WORKSPACE/.lake/aegis-pr606"
           mkdir -p "$OUT"
 
-          python3 - "$BASE" "$SRC" "$COMPAT" "$GITHUB_WORKSPACE/.pr606-order.txt" <<'PY'
-          import pathlib, sys
-          base=pathlib.Path(sys.argv[1])
-          src=pathlib.Path(sys.argv[2])
-          compat=pathlib.Path(sys.argv[3])
-          out=pathlib.Path(sys.argv[4])
-
-          base_mods={p.stem:p for p in base.glob('*.lean')}
-          src_mods={p.stem:p for p in src.glob('*.lean')}
-          compat_mods={p.stem:p for p in compat.glob('*.lean')}
-          mods=set(base_mods)|set(src_mods)|set(compat_mods)
-
-          def selected(m):
-            if m in compat_mods: return compat_mods[m]
-            if m in src_mods: return src_mods[m]
-            if m in base_mods: return base_mods[m]
-            raise SystemExit('missing:'+m)
-
-          deps={}
-          for m in mods:
-            ds=[]
-            for line in selected(m).read_text(encoding='utf-8').splitlines():
-              s=line.split('--',1)[0].strip()
-              if not s.startswith('import '): continue
-              for tok in s[7:].split():
-                root=tok.split('.')[0]
-                if root in mods: ds.append(root)
-            deps[m]=ds
-
-          seen=set(); temp=set(); order=[]
-          def visit(m):
-            if m in seen: return
-            if m in temp: raise SystemExit('cycle:'+m)
-            temp.add(m)
-            for d in deps[m]: visit(d)
-            temp.remove(m); seen.add(m); order.append(m)
-
-          for target in sorted(src_mods):
-            visit(target)
-
-          out.write_text('\n'.join(order)+'\n')
-          print('PR606_IMPORTED_MODULES',len(src_mods))
-          print('PR606_FULL_CLOSURE_COUNT',len(order))
-          print('\n'.join(
-            ('COMPAT  ' if m in compat_mods else 'PR606   ' if m in src_mods else 'BASE580 ')+m
-            for m in order
-          ))
-          PY
+          python3 scripts/rh_pr63_sources.py plan --critical-line --targets-from "$SRC" \
+            "$COMPAT" "$SRC" "$BASE" > "$GITHUB_WORKSPACE/.pr606-order.txt"
 
       - name: Restore incremental PR606 fork closure cache
         id: pr606-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/aegis-pr606
-          key: pr606-fork-v2-${{ runner.os }}-${{ runner.arch }}-${{ env.AEGIS_HEAD_SHA }}-${{ env.LI_PROVIDER_SHA }}-${{ env.MATHLIB_SHA }}-${{ github.event.pull_request.head.sha || github.sha }}
-          restore-keys: |
-            pr606-fork-v2-${{ runner.os }}-${{ runner.arch }}-${{ env.AEGIS_HEAD_SHA }}-${{ env.LI_PROVIDER_SHA }}-${{ env.MATHLIB_SHA }}-
+          key: pr606-fork-v3-${{ runner.os }}-${{ runner.arch }}-${{ env.AEGIS_HEAD_SHA }}-${{ env.LI_PROVIDER_SHA }}-${{ env.MATHLIB_SHA }}-${{ github.event.pull_request.head.sha || github.sha }}
 
-      - name: Compile full #606 fork closure
+      - name: Compile full PR606 fork closure
         shell: bash
         run: |
           set -euo pipefail
@@ -233,37 +213,16 @@ jobs:
           BASE_LEAN_PATH="$GITHUB_WORKSPACE/.li/.lake/build/lib/lean:$(lake env printenv LEAN_PATH)"
           export LEAN_PATH="$OUT:$COMPAT:$SRC:$BASE:$BASE_LEAN_PATH"
 
-          dirty=0
-          while IFS= read -r MOD; do
-            [ -z "$MOD" ] && continue
-            FILE="$BASE/$MOD.lean"
-            KIND="BASE580"
-            if [ -f "$SRC/$MOD.lean" ]; then FILE="$SRC/$MOD.lean"; KIND="PR606"; fi
-            if [ -f "$COMPAT/$MOD.lean" ]; then FILE="$COMPAT/$MOD.lean"; KIND="COMPAT"; fi
-            FILE_SHA="$(sha256sum "$FILE" | awk '{print $1}')"
-            STAMP="$OUT/$MOD.source.sha256"
-            if [ "$dirty" -eq 0 ] && [ -f "$OUT/$MOD.olean" ] && [ -f "$STAMP" ] && [ "$(cat "$STAMP")" = "$FILE_SHA" ]; then
-              echo "=== $KIND $MOD (CACHED) ==="
-              continue
-            fi
-            dirty=1
-            echo "=== $KIND $MOD ==="
-            if lean -o "$OUT/$MOD.olean" "$FILE"; then
-              printf '%s\n' "$FILE_SHA" > "$STAMP"
-            else
-              rm -f "$OUT/$MOD.olean" "$STAMP"
-              exit 1
-            fi
-          done < "$GITHUB_WORKSPACE/.pr606-order.txt"
+          python3 scripts/rh_pr63_sources.py compile "$GITHUB_WORKSPACE/.pr606-order.txt" "$OUT"
 
       - name: Save incremental PR606 fork closure cache
-        if: always()
+        if: success() && steps.pr606-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/aegis-pr606
-          key: pr606-fork-v2-${{ runner.os }}-${{ runner.arch }}-${{ env.AEGIS_HEAD_SHA }}-${{ env.LI_PROVIDER_SHA }}-${{ env.MATHLIB_SHA }}-${{ github.event.pull_request.head.sha || github.sha }}
+          key: pr606-fork-v3-${{ runner.os }}-${{ runner.arch }}-${{ env.AEGIS_HEAD_SHA }}-${{ env.LI_PROVIDER_SHA }}-${{ env.MATHLIB_SHA }}-${{ github.event.pull_request.head.sha || github.sha }}
 
-      - name: Compile upstream #606 spec
+      - name: Compile upstream PR606 spec
         shell: bash
         run: |
           set -euo pipefail
@@ -284,9 +243,9 @@ jobs:
           COMPAT="$GITHUB_WORKSPACE/AegisRH/PR606/Compat"
           OUT="$GITHUB_WORKSPACE/.lake/aegis-pr606"
           BASE_LEAN_PATH="$GITHUB_WORKSPACE/.li/.lake/build/lib/lean:$(lake env printenv LEAN_PATH)"
-          export LEAN_PATH="$GITHUB_WORKSPACE/AegisRH/PR606:$OUT:$COMPAT:$SRC:$BASE:$BASE_LEAN_PATH"
+          export LEAN_PATH="$OUT:$COMPAT:$SRC:$GITHUB_WORKSPACE/AegisRH/PR606:$BASE:$BASE_LEAN_PATH"
 
-          ! grep -R -n -E '\bsorry\b|\badmit\b' AegisRH/PR606/Compat AegisRH/PR606/V13Scratch.lean
+          if grep -R -n -E '\bsorry\b|\badmit\b' AegisRH/PR606/Compat AegisRH/PR606/V13Scratch.lean; then exit 1; fi
           lean -o "$OUT/V13Scratch.olean" AegisRH/PR606/V13Scratch.lean
 
           cat >/tmp/PR606V13Audit.lean <<'LEAN'
@@ -297,52 +256,41 @@ jobs:
           #print axioms AEGIS.V13Scratch.restricted_weil_criterion_kernel_bridge_v13
           LEAN
           lean /tmp/PR606V13Audit.lean 2>&1 | tee /tmp/pr606-v13-axioms.log
-          ! grep -F 'sorryAx' /tmp/pr606-v13-axioms.log
+          python3 scripts/verify_rh_overlay_axioms.py /tmp/PR606V13Audit.lean /tmp/pr606-v13-axioms.log
 
-      - name: Compile exact DeepMind RH target
+      - name: Compile the source-bound 693/2000 window
         shell: bash
         run: |
           set -euo pipefail
-          BASE="$GITHUB_WORKSPACE/.aegis-base/sovereign-omega-v2/formal/bridges/lean"
-          SRC="$GITHUB_WORKSPACE/AegisRH/PR606/Source"
-          COMPAT="$GITHUB_WORKSPACE/AegisRH/PR606/Compat"
-          OUT="$GITHUB_WORKSPACE/.lake/aegis-pr606"
-          BASE_LEAN_PATH="$GITHUB_WORKSPACE/.li/.lake/build/lib/lean:$(lake env printenv LEAN_PATH)"
-          export LEAN_PATH="$GITHUB_WORKSPACE/AegisRH/PR606:$OUT:$COMPAT:$SRC:$BASE:$BASE_LEAN_PATH"
+          bash scripts/rh_pr63_proved_window_prebuild.sh "$GITHUB_WORKSPACE/.lake/aegis-pr606"
 
-          # Build the native fork prerequisite in this isolated replay environment.
-          lake build FormalConjecturesUtil
-
-          # V13Scratch alone does not provide the imported terminal module.
-          lean -o "$OUT/RHRestrictedWeilCriterionV13.olean" \
-            AegisRH/PR606/RHRestrictedWeilCriterionV13.lean 2>&1 | tee /tmp/pr606-rh-terminal.log
-          ! grep -F 'sorryAx' /tmp/pr606-rh-terminal.log
-
-          # Compile the exact proved-window producer consumed by the official RH statement.
-          bash scripts/rh_pr63_proved_window_prebuild.sh "$OUT"
-
-          python3 -m unittest discover -s scripts -p test_rh_official_target_gate.py -v
+      - name: Compile and audit the official RH declaration
+        shell: bash
+        run: |
+          set -euo pipefail
           EVIDENCE="$GITHUB_WORKSPACE/evidence-rh-official"
-          mkdir -p "$EVIDENCE"
-          export RH_EXACT_HEAD="$(git rev-parse HEAD)"
           TARGET="FormalConjectures/Millennium/RiemannHypothesis.lean"
-          test -f "$TARGET"
-          ! grep -n -A3 'theorem riemannHypothesis : RiemannHypothesis' "$TARGET" | grep -F 'sorry'
+          export RH_EXACT_HEAD="$(git rev-parse HEAD)"
+          python3 scripts/rh_official_target_gate.py --source-preflight \
+            --source "$TARGET" --receipt "$EVIDENCE/source-preflight.json"
+          lake build FormalConjecturesUtil
+          OUT="$GITHUB_WORKSPACE/.lake/aegis-pr606"
+          export LEAN_PATH="$OUT:$GITHUB_WORKSPACE/.li/.lake/build/lib/lean:$(lake env printenv LEAN_PATH)"
           mkdir -p .lake/build/lib/lean/FormalConjectures/Millennium
           set +e
-          lean -o .lake/build/lib/lean/FormalConjectures/Millennium/RiemannHypothesis.olean "$TARGET" > "$EVIDENCE/target-compile.log" 2>&1
+          lean --trust=0 -o .lake/build/lib/lean/FormalConjectures/Millennium/RiemannHypothesis.olean "$TARGET" > "$EVIDENCE/target-compile.log" 2>&1
           lean_rc=$?
           set -e
           cat "$EVIDENCE/target-compile.log"
           python3 scripts/rh_official_target_gate.py \
             --source "$TARGET" --log "$EVIDENCE/target-compile.log" \
-            --lean-exit "$lean_rc" --receipt "$EVIDENCE/receipt.json"
+            --lean-exit "$lean_rc" --receipt "$EVIDENCE/receipt.json" \
+            --write-audit "$EVIDENCE/DeepMindRHTargetAudit.lean"
 
-          cat >/tmp/DeepMindRHTargetAudit.lean <<'LEAN'
-          import FormalConjectures.Millennium.RiemannHypothesis
-          #print axioms RiemannHypothesis.riemannHypothesis
-          LEAN
-          lean /tmp/DeepMindRHTargetAudit.lean 2>&1 | tee "$EVIDENCE/target-axioms.log"
+          export LEAN_PATH="$GITHUB_WORKSPACE/.lake/build/lib/lean:$LEAN_PATH"
+          lean --trust=0 "$EVIDENCE/DeepMindRHTargetAudit.lean" 2>&1 | tee "$EVIDENCE/target-axioms.log"
+          leanchecker FormalConjectures.Millennium.RiemannHypothesis 2>&1 | tee -a "$EVIDENCE/target-axioms.log"
+          echo 'RH_KERNEL_REPLAY=PASS' | tee -a "$EVIDENCE/target-axioms.log"
           python3 scripts/rh_official_target_gate.py \
             --source "$TARGET" --log "$EVIDENCE/target-compile.log" \
             --lean-exit 0 --axioms-log "$EVIDENCE/target-axioms.log" \

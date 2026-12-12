@@ -21,7 +21,7 @@ import RHWindowConnectedL105V1
 # The window `L < 21/40`, unconditional
 
 `RHWindowConnectedL105V1` instantiated with the kernel-checked finite range
-(`RHKreinL105AllV1.fcert_finite`, 116 batches) and the tail check.  AUTHORITY_EFFECT = NONE.
+(`RHKreinL105AllV1.fcert_finite`) and the tail check.  AUTHORITY_EFFECT = NONE.
 -/
 
 set_option autoImplicit false

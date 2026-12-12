@@ -16,9 +16,10 @@ SRC="$ROOT/AegisRH/PR606/Source"
 COMPAT="$ROOT/AegisRH/PR606/Compat"
 LOCAL="$ROOT/AegisRH/PR606"
 OUT="$ROOT/.lake/build/lib/lean"
-ORDER="$RUNNER_TEMP/rh-pr63-imports.order"
-AUDIT="$RUNNER_TEMP/RHPR63ImportAudit.lean"
-AUDIT_LOG="$RUNNER_TEMP/rh-pr63-import-audit.log"
+WORKTMP="${RUNNER_TEMP:-${TMPDIR:-/tmp}}"
+ORDER="$WORKTMP/rh-pr63-imports.order"
+AUDIT="$WORKTMP/RHPR63ImportAudit.lean"
+AUDIT_LOG="$WORKTMP/rh-pr63-import-audit.log"
 
 [[ "$(git -C .aegis-base rev-parse HEAD)" == "$AEGIS_BASE_SHA" ]]
 [[ "$(git -C .li rev-parse HEAD)" == "$LI_PROVIDER_SHA" ]]
@@ -71,51 +72,11 @@ fi
 mkdir -p "$OUT"
 cp -a .li/.lake/build/lib/lean/. "$OUT/"
 
-# Match PR606's existing BASE < Source < Compat < local import precedence.
-# Fail on missing files and cycles; do not alter proof statements.
-python3 - "$BASE" "$SRC" "$COMPAT" "$LOCAL" "$ORDER" <<'PY'
-from pathlib import Path
-import sys
-base, src, compat, local, out=map(Path, sys.argv[1:])
-groups=[{p.stem:p for p in root.glob('*.lean')}
-        for root in (base,src,compat,local)]
-mods=set().union(*(set(g) for g in groups))
-def chosen(name):
-    for group in reversed(groups):
-        if name in group: return group[name]
-    raise SystemExit(f'RH_IMPORT_MISSING:{name}')
-order=[]
-visited=set()
-active=set()
-def visit(name):
-    if name in visited: return
-    if name in active: raise SystemExit(f'RH_IMPORT_CYCLE:{name}')
-    active.add(name)
-    for line in chosen(name).read_text(encoding='utf-8').splitlines():
-        s=line.split('--',1)[0].strip()
-        if not s.startswith('import '): continue
-        for imported in s[7:].split():
-            root=imported.split('.')[0]
-            if root in mods: visit(root)
-    active.remove(name)
-    visited.add(name)
-    order.append(name)
-visit('RHRestrictedWeilCriterionV13')
-out.write_text('\n'.join(order)+'\n', encoding='utf-8')
-print('RH_PR63_IMPORT_CLOSURE_COUNT',len(order))
-PY
-
+python3 "$ROOT/scripts/rh_pr63_sources.py" plan --critical-line --target RHRestrictedWeilCriterionV13 \
+  "$COMPAT" "$SRC" "$LOCAL" "$BASE" > "$ORDER"
 ROOT_LEAN_PATH="$(lake env printenv LEAN_PATH)"
-export LEAN_PATH="$OUT:$LOCAL:$COMPAT:$SRC:$BASE:$ROOT/.li/.lake/build/lib/lean:$ROOT_LEAN_PATH"
-while IFS= read -r mod; do
-  [[ -n "$mod" ]] || continue
-  file="$BASE/$mod.lean"
-  [[ -f "$SRC/$mod.lean" ]] && file="$SRC/$mod.lean"
-  [[ -f "$COMPAT/$mod.lean" ]] && file="$COMPAT/$mod.lean"
-  [[ -f "$LOCAL/$mod.lean" ]] && file="$LOCAL/$mod.lean"
-  echo "RH_IMPORT_BUILD $mod $file"
-  lean -o "$OUT/$mod.olean" "$file"
-done < "$ORDER"
+export LEAN_PATH="$OUT:$COMPAT:$SRC:$LOCAL:$BASE:$ROOT:$ROOT/.li/.lake/build/lib/lean:$ROOT_LEAN_PATH"
+python3 "$ROOT/scripts/rh_pr63_sources.py" compile "$ORDER" "$OUT"
 
 cat > "$AUDIT" <<'LEAN'
 import RHRestrictedWeilCriterionV13

@@ -10,11 +10,33 @@ on:
       - 'proof/rh-deepmind-target-direct-replay-v2'
     paths:
       - 'AegisRH/PR606/**'
+      - 'research/rh/aegis_source_4f93fff/lean/WeilFixedLine*Gamma*.lean.src'
+      - 'scripts/rh_pr63_sources.py'
+      - 'scripts/rh_pr63_proved_window_prebuild.sh'
+      - 'scripts/test_rh_pr63_sources.py'
+      - 'scripts/rh_official_target_gate.py'
+      - 'scripts/test_rh_official_target_gate.py'
+      - 'scripts/verify_rh_overlay_axioms.py'
+      - 'AegisRH/SmallWindow/**'
+      - 'AEGISOverlay/**'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
       - 'FormalConjectures/Millennium/RiemannHypothesis.lean'
       - '.github/workflows/aegis-rh-deepmind-target-direct-v1.yml'
   pull_request:
     paths:
       - 'AegisRH/PR606/**'
+      - 'research/rh/aegis_source_4f93fff/lean/WeilFixedLine*Gamma*.lean.src'
+      - 'scripts/rh_pr63_sources.py'
+      - 'scripts/rh_pr63_proved_window_prebuild.sh'
+      - 'scripts/test_rh_pr63_sources.py'
+      - 'scripts/rh_official_target_gate.py'
+      - 'scripts/test_rh_official_target_gate.py'
+      - 'scripts/verify_rh_overlay_axioms.py'
+      - 'AegisRH/SmallWindow/**'
+      - 'AEGISOverlay/**'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
       - 'FormalConjectures/Millennium/RiemannHypothesis.lean'
       - '.github/workflows/aegis-rh-deepmind-target-direct-v1.yml'
   workflow_dispatch:
@@ -90,9 +112,15 @@ jobs:
           test "$(git -C .port-source rev-parse HEAD)" = "$PORT_SOURCE_SHA"
           test "$(git -C .li rev-parse HEAD)" = "$LI_PROVIDER_SHA"
           test "$(git -C .li hash-object Hadamard/General/Factorization.lean)" = "$LI_FACTORIZATION_BLOB"
-          test -f FormalConjectures/Millennium/RiemannHypothesis.lean
-          grep -Fx 'import RHRestrictedWeilCriterionV13' FormalConjectures/Millennium/RiemannHypothesis.lean
-          ! grep -n -A3 'theorem riemannHypothesis : RiemannHypothesis' FormalConjectures/Millennium/RiemannHypothesis.lean | grep -F 'sorry'
+
+      - name: Verify official theorem source before compiling
+        shell: bash
+        run: |
+          set -euo pipefail
+          export RH_EXACT_HEAD="$(git rev-parse HEAD)"
+          python3 scripts/rh_official_target_gate.py --direct-source-preflight \
+            --source FormalConjectures/Millennium/RiemannHypothesis.lean \
+            --receipt evidence-rh-official/source-preflight.json
 
       - name: Install pinned Lean and Mathlib cache
         shell: bash
@@ -163,54 +191,8 @@ jobs:
           OUT="$GITHUB_WORKSPACE/.lake/deepmind-rh-target"
           mkdir -p "$OUT"
 
-          python3 - "$BASE" "$LOCAL" "$SRC" "$COMPAT" "$GITHUB_WORKSPACE/.deepmind-rh-order.txt" <<'PY'
-          import pathlib, sys
-          base=pathlib.Path(sys.argv[1])
-          local=pathlib.Path(sys.argv[2])
-          src=pathlib.Path(sys.argv[3])
-          compat=pathlib.Path(sys.argv[4])
-          out=pathlib.Path(sys.argv[5])
-
-          groups = [
-              ("BASE", {p.stem:p for p in base.glob("*.lean")}),
-              ("SRC", {p.stem:p for p in src.glob("*.lean")}),
-              ("COMPAT", {p.stem:p for p in compat.glob("*.lean")}),
-              ("LOCAL", {p.stem:p for p in local.glob("*.lean")}),
-          ]
-          mods=set()
-          for _,g in groups: mods |= set(g)
-
-          def selected(m):
-              for _,g in reversed(groups):
-                  if m in g: return g[m]
-              raise SystemExit("missing:"+m)
-
-          deps={}
-          for m in mods:
-              ds=[]
-              for line in selected(m).read_text(encoding="utf-8").splitlines():
-                  s=line.split("--",1)[0].strip()
-                  if not s.startswith("import "): continue
-                  for tok in s[7:].split():
-                      root=tok.split(".")[0]
-                      if root in mods: ds.append(root)
-              deps[m]=ds
-
-          target="RHRestrictedWeilCriterionV13"
-          assert target in mods
-          seen=set(); temp=set(); order=[]
-          def visit(m):
-              if m in seen: return
-              if m in temp: raise SystemExit("cycle:"+m)
-              temp.add(m)
-              for d in deps[m]: visit(d)
-              temp.remove(m); seen.add(m); order.append(m)
-          visit(target)
-          out.write_text("\n".join(order)+"\n")
-          print("DEEPMIND_RH_TERMINAL_CLOSURE_COUNT", len(order))
-          for m in order:
-              print(m, selected(m))
-          PY
+          python3 scripts/rh_pr63_sources.py plan --critical-line --target RHRestrictedWeilCriterionV13 \
+            "$COMPAT" "$SRC" "$LOCAL" "$BASE" > "$GITHUB_WORKSPACE/.deepmind-rh-order.txt"
 
       - name: Compile V13 terminal closure
         shell: bash
@@ -222,17 +204,9 @@ jobs:
           COMPAT="$GITHUB_WORKSPACE/.port-source/AegisRH/PR606/Compat"
           OUT="$GITHUB_WORKSPACE/.lake/deepmind-rh-target"
           ROOT_LEAN_PATH="$(lake env printenv LEAN_PATH)"
-          export LEAN_PATH="$OUT:$LOCAL:$COMPAT:$SRC:$BASE:$GITHUB_WORKSPACE/.li/.lake/build/lib/lean:$ROOT_LEAN_PATH"
+          export LEAN_PATH="$OUT:$COMPAT:$SRC:$LOCAL:$BASE:$GITHUB_WORKSPACE/.li/.lake/build/lib/lean:$ROOT_LEAN_PATH"
 
-          while IFS= read -r MOD; do
-            [ -z "$MOD" ] && continue
-            FILE="$BASE/$MOD.lean"
-            [ -f "$SRC/$MOD.lean" ] && FILE="$SRC/$MOD.lean"
-            [ -f "$COMPAT/$MOD.lean" ] && FILE="$COMPAT/$MOD.lean"
-            [ -f "$LOCAL/$MOD.lean" ] && FILE="$LOCAL/$MOD.lean"
-            echo "=== $MOD ==="
-            lean -o "$OUT/$MOD.olean" "$FILE"
-          done < "$GITHUB_WORKSPACE/.deepmind-rh-order.txt"
+          python3 scripts/rh_pr63_sources.py compile "$GITHUB_WORKSPACE/.deepmind-rh-order.txt" "$OUT"
 
       - name: Compile source-bound canonical RH proved-window join
         shell: bash
@@ -252,7 +226,7 @@ jobs:
           COMPAT="$GITHUB_WORKSPACE/.port-source/AegisRH/PR606/Compat"
           OUT="$GITHUB_WORKSPACE/.lake/deepmind-rh-target"
           ROOT_LEAN_PATH="$(lake env printenv LEAN_PATH)"
-          export LEAN_PATH="$OUT:$LOCAL:$COMPAT:$SRC:$BASE:$GITHUB_WORKSPACE/.li/.lake/build/lib/lean:$ROOT_LEAN_PATH"
+          export LEAN_PATH="$OUT:$COMPAT:$SRC:$LOCAL:$BASE:$GITHUB_WORKSPACE/.li/.lake/build/lib/lean:$ROOT_LEAN_PATH"
 
           lake build FormalConjecturesUtil
           python3 -m unittest discover -s scripts -p test_rh_official_target_gate.py -v
@@ -261,22 +235,21 @@ jobs:
           export RH_EXACT_HEAD="$(git rev-parse HEAD)"
           TARGET="FormalConjectures/Millennium/RiemannHypothesis.lean"
           test -f "$TARGET"
-          ! grep -n -A3 'theorem riemannHypothesis : RiemannHypothesis' "$TARGET" | grep -F 'sorry'
           mkdir -p .lake/build/lib/lean/FormalConjectures/Millennium
           set +e
-          lean -o .lake/build/lib/lean/FormalConjectures/Millennium/RiemannHypothesis.olean "$TARGET" > "$EVIDENCE/target-compile.log" 2>&1
+          lean --trust=0 -o .lake/build/lib/lean/FormalConjectures/Millennium/RiemannHypothesis.olean "$TARGET" > "$EVIDENCE/target-compile.log" 2>&1
           lean_rc=$?
           set -e
           cat "$EVIDENCE/target-compile.log"
           python3 scripts/rh_official_target_gate.py \
             --source "$TARGET" --log "$EVIDENCE/target-compile.log" \
-            --lean-exit "$lean_rc" --receipt "$EVIDENCE/receipt.json"
+            --lean-exit "$lean_rc" --receipt "$EVIDENCE/receipt.json" \
+            --write-audit "$EVIDENCE/DeepMindRHTargetAudit.lean"
 
-          cat >/tmp/DeepMindRHTargetAudit.lean <<'LEAN'
-          import FormalConjectures.Millennium.RiemannHypothesis
-          #print axioms RiemannHypothesis.riemannHypothesis
-          LEAN
-          lean /tmp/DeepMindRHTargetAudit.lean 2>&1 | tee "$EVIDENCE/target-axioms.log"
+          export LEAN_PATH="$GITHUB_WORKSPACE/.lake/build/lib/lean:$LEAN_PATH"
+          lean --trust=0 "$EVIDENCE/DeepMindRHTargetAudit.lean" 2>&1 | tee "$EVIDENCE/target-axioms.log"
+          leanchecker FormalConjectures.Millennium.RiemannHypothesis 2>&1 | tee -a "$EVIDENCE/target-axioms.log"
+          echo 'RH_KERNEL_REPLAY=PASS' | tee -a "$EVIDENCE/target-axioms.log"
           python3 scripts/rh_official_target_gate.py \
             --source "$TARGET" --log "$EVIDENCE/target-compile.log" \
             --lean-exit 0 --axioms-log "$EVIDENCE/target-axioms.log" \

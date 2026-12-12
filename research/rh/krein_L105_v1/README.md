@@ -40,7 +40,21 @@ are 4517 pieces, and every piece passes in the mirror. Each cell carries its own
 (36 or 16), its number of digamma terms N (16–256), and K₀.
 
 `tools/gen105.py` writes 116 batch modules with one `decide +kernel` per wide cell.
-`tools/genall105.py` writes `RHKreinL105AllV1`.
+The checked-in assembly uses the signed tail. After generating the design, run these
+commands from this directory.
+
+```sh
+python3 tools/gen105.py 200
+python3 tools/resplit.py --heavy-cells
+python3 tools/genall105.py --signed-tail
+```
+
+The first 75 batches cover the first 207 cells through `2351/10`. Batches 007 and 008
+import 12 and 5 smaller modules, respectively. Compile each child before its parent.
+The remaining 1537 cells are covered by `L105SignedTail.even_signed_tail`. It groups the
+five boundary terms by phase and saves `7400 t²` for the hat estimate. The old
+`tailCheck 120 256 (2351/10)` returns false. The bridge still consumes its original
+finite interval and the check at 3000. Generating the files alone does not prove the prefix.
 
 ## Build
 

@@ -5,14 +5,36 @@ on:
     branches:
       - 'integration/rh-proof-spine-main-root-v1'
     paths:
-      - 'research/rh/krein_L105_v1/tools/**'
+      - 'research/rh/krein_L105_v1/**'
+      - 'research/rh/krein_reflective_v1/**'
+      - 'research/rh/aegis_source_4d7578e/lean/**'
+      - 'research/rh/aegis_source_4d7578e/research/krein_lp_L1.05_svd.json'
+      - 'research/rh/aegis_source_4f93fff/lean/**'
+      - 'AegisRH/PR606/**'
+      - 'AEGISOverlay/**'
+      - 'FormalConjectures/Millennium/RHSnowflakeLog23.lean'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
+      - 'scripts/rh_pr63_sources.py'
+      - 'scripts/verify_rh_overlay_axioms.py'
       - '.github/workflows/rh-krein-l105-coefficient-binding.yml'
       - 'scripts/test_rh_l105_workflow_contract.py'
   pull_request:
     branches:
       - main
     paths:
-      - 'research/rh/krein_L105_v1/tools/**'
+      - 'research/rh/krein_L105_v1/**'
+      - 'research/rh/krein_reflective_v1/**'
+      - 'research/rh/aegis_source_4d7578e/lean/**'
+      - 'research/rh/aegis_source_4d7578e/research/krein_lp_L1.05_svd.json'
+      - 'research/rh/aegis_source_4f93fff/lean/**'
+      - 'AegisRH/PR606/**'
+      - 'AEGISOverlay/**'
+      - 'FormalConjectures/Millennium/RHSnowflakeLog23.lean'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
+      - 'scripts/rh_pr63_sources.py'
+      - 'scripts/verify_rh_overlay_axioms.py'
       - '.github/workflows/rh-krein-l105-coefficient-binding.yml'
       - 'scripts/test_rh_l105_workflow_contract.py'
   workflow_dispatch:
@@ -29,7 +51,7 @@ jobs:
   data-rebind:
     name: validate 399 hat plus 5 delta dyadic inputs
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout exact fork HEAD
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -49,9 +71,10 @@ jobs:
           test "$(git hash-object research/rh/krein_L105_v1/RHKreinL105DataV1.lean)" = 1b88c253ed33ab041880bc0cd3c117d1d2e09e34
           test "$(git hash-object research/rh/aegis_source_4d7578e/research/krein_lp_L1.05_svd.json)" = 8693c140b4be1f785074aa7040b5c50be5ef5fd2
           test "$(git hash-object research/rh/krein_L105_v1/tools/m105.py)" = edb52a548ea8befa22ba155553c175bd721ea756
-          test "$(git hash-object research/rh/krein_L105_v1/tools/gen105.py)" = 3f283411bb216bd79099600dd4945c74b5e8eff6
-          test "$(git hash-object research/rh/krein_L105_v1/tools/genall105.py)" = f3769a0b5b34a0c10f167a5782970d772d2de974
-          test "$(git hash-object research/rh/krein_L105_v1/tools/resplit.py)" = 5107d8e04454e814bd9a897b17876ae46d36c523
+          test "$(git hash-object research/rh/krein_L105_v1/tools/gen105.py)" = fc0f51c842e3501da0b70600529f7ff96ba0ae38
+          test "$(git hash-object research/rh/krein_L105_v1/tools/genall105.py)" = 43d2349f65d2adb9ab8ef6ae499914df7b8c7fed
+          test "$(git hash-object research/rh/krein_L105_v1/tools/split.py)" = 9c1435c6fce3d4644203f0b45a5937b4d30d15bc
+          test "$(git hash-object research/rh/krein_L105_v1/tools/resplit.py)" = 9dbf10b70b5b1bdc63544fa43ecab33802d8d19a
           test "$(git hash-object research/rh/krein_L105_v1/tools/sweep.py)" = ed523d5040912814843f6028d7a576c28fca32c8
           test "$(git hash-object research/rh/krein_L105_v1/tools/minN.py)" = 1f34cdd274ad09fb7f58818733258721bf817ddd
           test "$(git hash-object research/rh/krein_L105_v1/tools/deg16.py)" = fc93a9781c89103418a558c06d5382eea9c9b047
@@ -60,7 +83,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m py_compile research/rh/krein_L105_v1/tools/{m105,gen105,genall105,resplit}.py
+          python3 -m py_compile research/rh/krein_L105_v1/tools/{m105,gen105,genall105,split,resplit}.py
           python3 - <<'PY' | tee evidence-l105/coefficients.log
           from pathlib import Path
           from fractions import Fraction
@@ -140,7 +163,9 @@ jobs:
           python3 "$TOOLS/minN.py" | tee evidence-l105/minN.log
           python3 "$TOOLS/deg16.py" | tee evidence-l105/deg16.log
           python3 "$TOOLS/gen105.py" 200 | tee evidence-l105/gen105.log
-          python3 "$TOOLS/genall105.py" | tee evidence-l105/genall105.log
+          python3 "$TOOLS/resplit.py" --heavy-cells | tee evidence-l105/resplit.log
+          python3 "$TOOLS/genall105.py" --signed-tail | tee evidence-l105/genall105.log
+          git diff --exit-code -- "$ROOT/RHKreinL105BatchV1.lean" "$ROOT/RHKreinL105AllV1.lean"
           python3 - <<'PY' | tee evidence-l105/reconstruction-summary.txt
           import json
           from pathlib import Path
@@ -158,22 +183,37 @@ jobs:
           assert all(name == f"RHKreinL105Batch{i:03d}" and ids for i,(name,ids) in enumerate(batches))
           files=sorted(root.glob("RHKreinL105Batch[0-9][0-9][0-9].lean"))
           assert len(files)==116, len(files)
-          assert (root/"RHKreinL105AllV1.lean").is_file()
+          parts=set()
+          for i,cell,count in ((7,12,12),(8,13,5)):
+              name,ids=batches[i]
+              assert ids==[cell], "L105_SPLIT_CELL_MISMATCH"
+              submodules=[f"{name}p{j}" for j in range(count)]
+              imports=[line for line in (root/f"{name}.lean").read_text().splitlines() if line.startswith("import ")]
+              assert imports==[f"import {part}" for part in submodules], "L105_SPLIT_IMPORT_MISMATCH"
+              parts.update(submodules)
+          assert {p.stem for p in root.glob("RHKreinL105Batch[0-9]*.lean")}==parts|{name for name,_ in batches}, "L105_SPLIT_FILES_MISMATCH"
+          assembly=(root/"RHKreinL105AllV1.lean").read_text().splitlines()
+          imported=[line for line in assembly if line.startswith("import RHKreinL105Batch")]
+          assert imported==[f"import {name}" for name,_ in batches[:75]], "L105_PREFIX_IMPORT_MISMATCH"
+          assert "import RHKreinL105SignedTailV1" in assembly, "L105_SIGNED_TAIL_MISSING"
           print("DESIGN105F_RECONSTRUCTION=PASS")
           print("CELLS=1744")
           print("PIECES=4517")
           print("HAT_CELLS=170")
-          print("BATCH_MODULES=116")
+          print("BATCH_MODULES_GENERATED=116")
+          print("BATCH_MODULES_REQUIRED=75")
+          print("SPLIT_MODULES_REQUIRED=17")
+          print("SIGNED_TAIL_START=2351/10")
           print("FINITE_CERTIFICATE_SOURCE=RECONSTRUCTED_AT_EXACT_HEAD")
           print("REAL_L105_BATCH_KERNEL_REPLAY=NOT_RUN")
           print("WINDOWS_L_GE_21_OVER_40=OPEN")
           print("RIEMANN_HYPOTHESIS=NOT_PROVED")
           PY
           git rev-parse HEAD > evidence-l105/generated/exact-head.txt
-          sha256sum "$TOOLS/design105F.json" "$TOOLS/batches105.json" "$ROOT"/RHKreinL105Batch[0-9][0-9][0-9].lean "$ROOT/RHKreinL105AllV1.lean" |
+          sha256sum "$TOOLS/design105F.json" "$TOOLS/batches105.json" "$ROOT"/RHKreinL105Batch[0-9]*.lean "$ROOT/RHKreinL105AllV1.lean" |
             sort > evidence-l105/generated/source-sha256.txt
           cp "$TOOLS/design105F.json" "$TOOLS/batches105.json" evidence-l105/generated/
-          cp "$ROOT"/RHKreinL105Batch[0-9][0-9][0-9].lean "$ROOT/RHKreinL105AllV1.lean" evidence-l105/generated/
+          cp "$ROOT"/RHKreinL105Batch[0-9]*.lean "$ROOT/RHKreinL105AllV1.lean" evidence-l105/generated/
 
       - name: Record known missing finite certificate design without inventing data
         if: always()
@@ -261,13 +301,15 @@ jobs:
               assert len(digest)==64 and name not in found, 'L105_BAD_MANIFEST'
               found[name]=digest
           expected={f'RHKreinL105Batch{i:03d}.lean' for i in range(116)}
+          expected.update(f'RHKreinL105Batch{i:03d}p{j}.lean' for i,n in ((7,12),(8,5)) for j in range(n))
           expected.update({'RHKreinL105AllV1.lean','design105F.json','batches105.json'})
+          assert {p.name for p in root.glob('*.lean')} == {n for n in expected if n.endswith('.lean')}, 'L105_BAD_MODULE_SET'
           assert set(found)==expected, 'L105_MANIFEST_INCOMPLETE'
           for name,expected_hash in found.items():
               assert hashlib.sha256((root/name).read_bytes()).hexdigest()==expected_hash, ('L105_SOURCE_HASH_MISMATCH',name)
-          print('L105_GENERATED_HASH_BINDING=119/119')
+          print('L105_GENERATED_HASH_BINDING=136/136')
           PY
-          cp evidence-l105/generated/RHKreinL105Batch[0-9][0-9][0-9].lean .lake/l105-generated/
+          cp evidence-l105/generated/RHKreinL105Batch[0-9]*.lean .lake/l105-generated/
           cp evidence-l105/generated/RHKreinL105AllV1.lean .lake/l105-generated/
           for source_root in \
             research/rh/aegis_source_4d7578e/lean \
@@ -360,87 +402,28 @@ jobs:
           OUT="$GITHUB_WORKSPACE/.lake/l105-build"
           mkdir -p "$OUT"
           ROOT_LEAN_PATH="$(lake env printenv LEAN_PATH)"
-          export LEAN_PATH="$OUT:$GITHUB_WORKSPACE:$GEN:$L105:$REFLECTIVE:$OVERLAY:$SRC:$COMPAT:$L105SRC:$WIN:$BASE:$ROOT_LEAN_PATH"
-          export GEN L105 REFLECTIVE OVERLAY SRC COMPAT L105SRC WIN BASE OUT
-          python3 - <<'PY'
-          from pathlib import Path
-          import os, sys
-          roots=[Path(os.environ[k]) for k in
-                 ("BASE","WIN","L105SRC","SRC","COMPAT","OVERLAY","REFLECTIVE","L105","GEN")]
-          modules={}
-          for root in roots:
-              for p in root.rglob("*.lean"):
-                  modules[p.stem]=p
-
-          # The critical-line proof uses the #693 Gamma chain with 0 < c.
-          # The PR606 port has the earlier statements restricted to 1 < c.
-          for name in ("WeilFixedLineGammaXSpaceV10", "WeilFixedLineCompletedGammaV10",
-                       "WeilFixedLineGammaFubiniV10", "WeilFixedLineGammaAssemblyV10"):
-              source=Path(os.environ["L105SRC"])/(name+".lean")
-              pinned=Path("research/rh/aegis_source_4f93fff/lean")/(name+".lean.src")
-              if not source.is_file() or not pinned.is_file():
-                  raise SystemExit(f"L105_CRITICAL_LINE_SOURCE_MISSING:{name}")
-              if source.read_bytes()!=pinned.read_bytes():
-                  raise SystemExit(f"L105_CRITICAL_LINE_SOURCE_MISMATCH:{name}")
-              modules[name]=source
-
-          skip={"Mathlib","Lean","Std","Aesop","Batteries","Qq","Lc","Hadamard","FormalConjectures"}
-          import_spellings={}
-          def imported_names(path):
-              for raw in path.read_text(encoding="utf-8").splitlines():
-                  line=raw.split("--",1)[0].strip()
-                  if not line.startswith("import "):
-                      continue
-                  for token in line[7:].split():
-                      top=token.split(".",1)[0]
-                      if top in skip:
-                          continue
-                      name=token.split(".")[-1]
-                      if name in modules:
-                          previous=import_spellings.get(name)
-                          if previous is not None and previous != token:
-                              raise SystemExit(f"L105_IMPORT_ALIAS_CONFLICT:{name}:{previous}:{token}")
-                          import_spellings[name]=token
-                          yield name
-                      else:
-                          raise SystemExit(f"L105_IMPORT_UNRESOLVED:{path.name}:{token}")
-          seen=set()
-          active=set()
-          order=[]
-          def visit(name):
-              if name in seen:
-                  return
-              if name in active:
-                  raise SystemExit(f"L105_IMPORT_CYCLE:{name}")
-              if name not in modules:
-                  raise SystemExit(f"L105_MODULE_UNRESOLVED:{name}")
-              active.add(name)
-              for dep in imported_names(modules[name]):
-                  visit(dep)
-              active.remove(name)
-              seen.add(name)
-              order.append(name)
-          visit("RHWindowL105FinalV1")
-          order_path=Path(".lake/l105-order.txt")
-          order_path.write_text("\n".join(f"{n}\t{import_spellings.get(n,n).replace('.', '/')}\t{modules[n]}" for n in order)+"\n",encoding="utf-8")
-          print("L105_CLOSURE_COUNT",len(order))
-          print("L105_TARGET",modules["RHWindowL105FinalV1"])
-          PY
-          while IFS="$(printf '\t')" read -r name module_path file; do
-            test -n "$name" || continue
-            test -n "$module_path" || { echo "L105_IMPORT_NAME_MISSING:$name" >&2; exit 1; }
-            # The 116 generated certificates and final joins compile in separate jobs.
-            case "$name" in
-              RHKreinL105Batch[0-9][0-9][0-9]|RHKreinL105AllV1|RHWindowL105FinalV1) continue ;;
-            esac
-            echo "=== L105 BASE $name [$module_path] ==="
-            # Emit exactly where Lean resolves the actual import spelling.
-            olean="$OUT/$module_path.olean"
-            mkdir -p "$(dirname "$olean")"
-            lean -o "$olean" "$file" 2>&1 | tee "evidence-l105/replay/$name.log"
-            test -s "$olean" || { echo "L105_OLEAN_MISSING:$olean" >&2; exit 1; }
-          done < .lake/l105-order.txt
-          ! grep -R -n -E 'sorryAx|declaration uses .sorry.' evidence-l105/replay
+          # The critical-line formula specializes at c = 1/2. Pin all four
+          # sources together so no 1 < c declaration shadows a 0 < c proof.
+          export LEAN_PATH="$OUT:$ROOT_LEAN_PATH"
+          python3 scripts/rh_pr63_sources.py plan --critical-line \
+            --target RHKreinL105BatchV1 --target RHKreinL105SignedTailV1 --target RHWindowL105FinalV1 \
+            "$GEN" "$L105" "$REFLECTIVE" "$OVERLAY" "$COMPAT" "$SRC" "$L105SRC" "$WIN" "$BASE" \
+            > .lake/l105-order.txt
+          # Compile all 75 prefix modules and their 17 submodules on the
+          # owning shards. Keep the two joins for the final replay.
+          awk -F '\t' '$1 !~ /^(RHKreinL105Batch[0-9][0-9][0-9](p[0-9]+)?|RHKreinL105AllV1|RHWindowL105FinalV1)$/' \
+            .lake/l105-order.txt > .lake/l105-common.txt
+          python3 scripts/rh_pr63_sources.py compile .lake/l105-common.txt "$OUT" 2>&1 |
+            tee evidence-l105/replay/common.log
+          # Lean 4.33.1 replays multiple arguments concurrently. Keep peak RAM
+          # bounded to one imported environment and record each module.
+          for module in WeilFixedLineGammaFubiniV10 WeilFixedLineGammaAssemblyV10 \
+            WeilFixedLineGammaXSpaceV10 WeilFixedLineCompletedGammaV10 \
+            WeilCriticalLineArchV1 WeilCriticalLineKreinFormV1 RHKreinL105SignedTailV1; do
+            test -s "$OUT/$module.olean"
+            leanchecker -v "$module" 2>&1 | tee -a evidence-l105/replay/common-kernel.log
+          done
+          if grep -R -n -E 'sorryAx|declaration uses .sorry.' evidence-l105/replay; then exit 1; fi
       - name: Export independently verifiable base oleans
         shell: bash
         run: |
@@ -448,7 +431,8 @@ jobs:
           OUT="$GITHUB_WORKSPACE/.lake/l105-build"
           test -s "$OUT/RHKreinL105BatchV1.olean"
           test -s "$OUT/RHKreinL105BridgeV1.olean"
-          test ! -e "$OUT/RHKreinL105Batch000.olean"
+          test -s "$OUT/RHKreinL105SignedTailV1.olean"
+          test -z "$(find "$OUT" -maxdepth 1 -name 'RHKreinL105Batch[0-9]*.olean' -print -quit)"
           test ! -e "$OUT/RHKreinL105AllV1.olean"
           mkdir -p l105-base-upload
           cp -a "$OUT/." l105-base-upload/
@@ -477,7 +461,8 @@ jobs:
     name: L105 batch shard ${{ matrix.shard }} of 12
     needs: [data-rebind, kernel-base]
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    # The two heavy shards replay 18 and 11 modules respectively, one at a time.
+    timeout-minutes: ${{ matrix.shard == 7 && 300 || matrix.shard == 8 && 210 || 120 }}
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -526,7 +511,6 @@ jobs:
           ROOT_LEAN_PATH="$(lake env printenv LEAN_PATH)"
           export LEAN_PATH="$OUT:$GEN:$ROOT_LEAN_PATH"
           mkdir -p "$GEN" l105-shard-upload evidence-l105/shard
-          cp evidence-l105/generated/RHKreinL105Batch[0-9][0-9][0-9].lean "$GEN/"
           python3 - <<'PY'
           from pathlib import Path
           import hashlib
@@ -538,26 +522,36 @@ jobs:
               assert len(digest)==64 and name not in found, 'L105_BAD_GENERATED_MANIFEST'
               found[name]=digest
           expected={f'RHKreinL105Batch{i:03d}.lean' for i in range(116)}
+          expected.update(f'RHKreinL105Batch{i:03d}p{j}.lean' for i,n in ((7,12),(8,5)) for j in range(n))
           expected.update({'RHKreinL105AllV1.lean','design105F.json','batches105.json'})
+          assert {p.name for p in root.glob('*.lean')} == {n for n in expected if n.endswith('.lean')}, 'L105_BAD_MODULE_SET'
           assert set(found)==expected, 'L105_BATCH_MANIFEST_INCOMPLETE'
           for name,digest in found.items():
               assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest, ('L105_BATCH_SOURCE_MISMATCH',name)
-          print('L105_SHARD_SOURCE_HASHES=119/119_PASS')
+          print('L105_SHARD_SOURCE_HASHES=136/136_PASS')
           PY
-          for ((i=L105_SHARD; i<116; i+=12)); do
-            name="$(printf 'RHKreinL105Batch%03d' "$i")"
+          cp evidence-l105/generated/RHKreinL105Batch[0-9]*.lean "$GEN/"
+          modules=()
+          for ((i=L105_SHARD; i<75; i+=12)); do
+            batch="$(printf 'RHKreinL105Batch%03d' "$i")"
+            case "$i" in
+              7) modules+=("$batch"p{0..11}) ;;
+              8) modules+=("$batch"p{0..4}) ;;
+            esac
+            modules+=("$batch")
+          done
+          for name in "${modules[@]}"; do
             echo "=== L105 BATCH $name (shard $L105_SHARD) ==="
-            lean -o "$OUT/$name.olean" "$GEN/$name.lean" 2>&1 | tee "evidence-l105/shard/$name.log"
+            test ! -e "$OUT/$name.olean"
+            lean -j1 --trust=0 -o "$OUT/$name.olean" "$GEN/$name.lean" 2>&1 | tee "evidence-l105/shard/$name.log"
             test -s "$OUT/$name.olean" || { echo "L105_BATCH_OLEAN_MISSING:$name" >&2; exit 1; }
             cp "$OUT/$name.olean" l105-shard-upload/
           done
-          expected_count=0
-          for ((i=L105_SHARD; i<116; i+=12)); do expected_count=$((expected_count+1)); done
-          test "$(find l105-shard-upload -maxdepth 1 -name '*.olean' | wc -l)" -eq "$expected_count"
+          test "$(find l105-shard-upload -maxdepth 1 -name '*.olean' | wc -l)" -eq "${#modules[@]}"
           printf '%s\n' "$L105_SOURCE_SHA" > l105-shard-upload/exact-head.txt
           printf '%s\n' "$L105_SHARD" > l105-shard-upload/shard.txt
           (cd l105-shard-upload && sha256sum ./*.olean > olean-sha256.txt)
-          ! grep -R -n -E 'sorryAx|declaration uses .sorry.' evidence-l105/shard
+          if grep -R -n -E 'sorryAx|declaration uses .sorry.' evidence-l105/shard; then exit 1; fi
       - name: Upload verified batch objects
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -576,7 +570,7 @@ jobs:
           retention-days: 14
 
   kernel-replay:
-    name: assemble all 116 L105 certificates and audit final Lean axioms
+    name: assemble 75 L105 batches with the signed tail and audit final Lean axioms
     needs: [data-rebind, kernel-base, kernel-batches]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -624,7 +618,10 @@ jobs:
           OUT="$GITHUB_WORKSPACE/.lake/l105-build"
           GEN="$GITHUB_WORKSPACE/.lake/l105-generated"
           mkdir -p "$GEN" evidence-l105/replay
+          test -s "$OUT/RHKreinL105SignedTailV1.olean"
           cp evidence-l105/generated/RHKreinL105AllV1.lean "$GEN/"
+          digest="$(awk '/\/RHKreinL105AllV1[.]lean$/ {print $1}' evidence-l105/generated/source-sha256.txt)"
+          printf '%s  %s\n' "$digest" "$GEN/RHKreinL105AllV1.lean" | sha256sum -c -
           test "$(find l105-shards -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 12
           for shard in {0..11}; do
             dir="l105-shards/rh-l105-shard-$shard-$L105_SOURCE_SHA"
@@ -632,36 +629,47 @@ jobs:
             test "$(cat "$dir/exact-head.txt")" = "$L105_SOURCE_SHA"
             test "$(cat "$dir/shard.txt")" = "$shard"
             (cd "$dir" && sha256sum -c olean-sha256.txt)
-            expected_count=0
-            for ((i=shard; i<116; i+=12)); do
-              name="$(printf 'RHKreinL105Batch%03d' "$i")"
+            modules=()
+            for ((i=shard; i<75; i+=12)); do
+              batch="$(printf 'RHKreinL105Batch%03d' "$i")"
+              case "$i" in
+                7) modules+=("$batch"p{0..11}) ;;
+                8) modules+=("$batch"p{0..4}) ;;
+              esac
+              modules+=("$batch")
+            done
+            test "$(find "$dir" -maxdepth 1 -type f -name '*.olean' | wc -l)" -eq "${#modules[@]}"
+            for name in "${modules[@]}"; do
               test -s "$dir/$name.olean"
               test ! -e "$OUT/$name.olean"
               cp "$dir/$name.olean" "$OUT/"
-              expected_count=$((expected_count+1))
             done
-            test "$(find "$dir" -maxdepth 1 -type f -name '*.olean' | wc -l)" -eq "$expected_count"
           done
-          test "$(find "$OUT" -maxdepth 1 -type f -name 'RHKreinL105Batch[0-9][0-9][0-9].olean' | wc -l)" -eq 116
-          printf 'EXACT_HEAD=%s\nL105_SHARDS=12_OF_12_SHA256_VERIFIED\nL105_BATCHES=116_OF_116_OLEANS_PRESENT\n' "$L105_SOURCE_SHA" > evidence-l105/replay/completeness.txt
+          test "$(find "$OUT" -maxdepth 1 -type f -name 'RHKreinL105Batch[0-9][0-9][0-9].olean' | wc -l)" -eq 75
+          test "$(find "$OUT" -maxdepth 1 -type f -name 'RHKreinL105Batch[0-9]*p*.olean' | wc -l)" -eq 17
+          printf 'EXACT_HEAD=%s\nL105_SHARDS=12_OF_12_SHA256_VERIFIED\nL105_PREFIX_BATCHES=75_OF_75_OLEANS_PRESENT\nL105_SUBMODULES=17_OF_17_OLEANS_PRESENT\nL105_SIGNED_TAIL_START=2351/10\n' "$L105_SOURCE_SHA" > evidence-l105/replay/completeness.txt
           ROOT_LEAN_PATH="$(lake env printenv LEAN_PATH)"
           export LEAN_PATH="$OUT:$GEN:$ROOT_LEAN_PATH"
-          lean -o "$OUT/RHKreinL105AllV1.olean" "$GEN/RHKreinL105AllV1.lean" 2>&1 |
+          lean --trust=0 -o "$OUT/RHKreinL105AllV1.olean" "$GEN/RHKreinL105AllV1.lean" 2>&1 |
             tee evidence-l105/replay/RHKreinL105AllV1.log
           test -s "$OUT/RHKreinL105AllV1.olean"
-          lean -o "$OUT/RHWindowL105FinalV1.olean" \
+          lean --trust=0 -o "$OUT/RHWindowL105FinalV1.olean" \
             research/rh/krein_L105_v1/RHWindowL105FinalV1.lean 2>&1 |
             tee evidence-l105/replay/RHWindowL105FinalV1.log
           test -s "$OUT/RHWindowL105FinalV1.olean"
           cat > /tmp/RHL105Axioms.lean <<'LEAN'
           import RHWindowL105FinalV1
+          #print axioms AEGIS.L105SignedTail.finite_of_prefix
+          #print axioms AEGIS.L105SignedTail.signed_tail_from_2351_over_10
           #print axioms AEGIS.RHKreinL105AllV1.zero_quadratic_nonneg_width_21_20
           #print axioms AEGIS.RHWindowL105FinalV1.window_lt_21_40
           #print axioms AEGIS.RHWindowL105FinalV1.rh_of_windows_from_21_40
           LEAN
           lean /tmp/RHL105Axioms.lean 2>&1 | tee evidence-l105/replay/axioms.log
-          test "$(grep -c 'depends on axioms:' evidence-l105/replay/axioms.log)" -eq 3
-          ! grep -R -n -E 'sorryAx|declaration uses .sorry.|error:' evidence-l105/replay
+          leanchecker -v RHKreinL105AllV1 2>&1 | tee evidence-l105/replay/final-kernel.log
+          leanchecker -v RHWindowL105FinalV1 2>&1 | tee -a evidence-l105/replay/final-kernel.log
+          python3 scripts/verify_rh_overlay_axioms.py /tmp/RHL105Axioms.lean evidence-l105/replay/axioms.log
+          if grep -R -n -E 'sorryAx|declaration uses .sorry.|error:' evidence-l105/replay; then exit 1; fi
           printf 'L105_BATCH_KERNEL_REPLAY=PASS\nWINDOW_LT_21_OVER_40=PROVED\nWINDOWS_L_GE_21_OVER_40=OPEN\nRIEMANN_HYPOTHESIS=NOT_PROVED\n' > evidence-l105/replay/disposition.txt
       - name: Upload final source-bound L105 kernel evidence
         if: always()

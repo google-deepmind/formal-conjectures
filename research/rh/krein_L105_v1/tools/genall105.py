@@ -1,14 +1,31 @@
+import argparse
 import json
 from pathlib import Path
 from fractions import Fraction as Q
+parser = argparse.ArgumentParser()
+parser.add_argument('--signed-tail', action='store_true',
+                    help='Use the analytic bound from 2351/10 after the initial 75 batches.')
+args = parser.parse_args()
 R=str(Path(__file__).resolve().parents[1])
 B=json.loads((Path(__file__).resolve().parent / 'batches105.json').read_text(encoding='utf-8'))
 HDR=(Path(R)/'RHKreinHatAtV1.lean').read_text().split('-/')[0]+'-/\n'
 if not B or any(name != f'RHKreinL105Batch{i:03d}' or not indices for i,(name,indices) in enumerate(B)):
     raise ValueError('L105_INVALID_BATCH_MANIFEST')
+if args.signed_tail:
+    design = json.loads((Path(R) / 'tools/design105F.json').read_text())
+    if len(B) != 116 or [k for _, ids in B[:75] for k in ids] != list(range(207)):
+        raise ValueError('L105_SIGNED_PREFIX_MISMATCH')
+    if Q(design[206]['hi']) != Q(2351, 10) or Q(design[207]['lo']) != Q(2351, 10):
+        raise ValueError('L105_SIGNED_CUTOFF_MISMATCH')
+    B = B[:75]
 imports="\n".join(f"import {nm}" for nm,_ in B)
 e=f"b{0:03d}"
 for k in range(1,len(B)): e=f"(glue {e} b{k:03d})"
+coverage = "cover the interval [0, 3000]"
+if args.signed_tail:
+    imports += "\nimport RHKreinL105SignedTailV1"
+    e = "AEGIS.L105SignedTail.finite_of_prefix " + e
+    coverage = "cover [0, 2351/10] and the signed estimate covers the remaining tail"
 s=HDR+f"""
 {imports}
 import RHKreinL105BridgeV1
@@ -16,10 +33,9 @@ import RHKreinL105BridgeV1
 /-!
 # The `L = 21/20` Krein certificate, assembled
 
-{len(B)} batch modules of kernel-checked wide cells cover `[0, 3000]`; the tail `t ≥ 3000` is one
-`decide`; evenness covers `t < 0`.  The bridge turns this into nonnegativity of the actual zeta zero
-quadratic on every moment-zero packet with `2r < 21/20`.  A fixed support width; not RH.
-AUTHORITY_EFFECT = NONE.
+{len(B)} batch modules {coverage}.
+Evenness extends the estimate to negative frequencies. The bridge gives nonnegativity
+of the zeta zero quadratic on every moment-zero packet with `2r < 21/20`.
 -/
 
 set_option autoImplicit false
