@@ -35,38 +35,6 @@ open ContinuumTheory Topology TopologicalSpace Set
 
 attribute [local instance] TopologicalSpace.vietoris
 
-/-- Problem 520 (Conjecture 1). Some indecomposable subcontinuum meets its
-image. This follows from R. Mańka, *Results and problems in fixed point theory
-for tree-like continua*, Topology Proc. 39 (2012), Theorem 1.4. A fixed point
-gives a singleton witness. -/
-@[category research solved, AMS 54]
-theorem problem_520 :
-    ∀ (X : Type) (_ : TopologicalSpace X), MetricContinuum X → TreeLike X →
-      ∀ f : X → X, Continuous f → ∃ W : Set X,
-        IsSubcontinuum W ∧ Indecomposable W ∧ (f '' W ∩ W).Nonempty := by
-  sorry
-
-/-- Problem 521 (Passmore, Conjecture 2). A pseudo-arc in $C(P)$ need not lie
-in any Whitney level. See A. Illanes and E. R. Márquez, *Pseudo-arcs in the
-hyperspace of subcontinua of the pseudo-arc*, Topology Appl. (2024), 108726. -/
-@[category research solved, AMS 54]
-theorem problem_521 :
-    ¬ ∀ (P : Type) (_ : TopologicalSpace P), IsPseudoArc P →
-      ∀ Q : Set (Continua P), IsPseudoArc Q →
-        ∃ (μ : Continua P → ℝ) (t : ℝ), IsWhitney μ ∧ ∀ A ∈ Q, μ A = t := by
-  sorry
-
-/-- Problem 522 (Cook, Conjecture 3). A compact set whose nondegenerate
-components are pseudo-arcs lies in a pseudo-arc in the same ambient space.
-The intended range starts in the plane. See A. Illanes, *Closed subsets of
-Euclidean spaces contained in pseudo-arcs*, Topology Proc. 47 (2016), 15–37. -/
-@[category research solved, AMS 54]
-theorem problem_522 :
-    ∀ n : ℕ, 2 ≤ n → ∀ A : Set (Fin n → ℝ), IsCompact A →
-      (∀ x ∈ A, (connectedComponentIn A x).Subsingleton ∨ IsPseudoArc (connectedComponentIn A x)) →
-      ∃ P : Set (Fin n → ℝ), A ⊆ P ∧ IsPseudoArc P := by
-  sorry
-
 /-- Problem 523 (Conjecture 4). Embed the original Euclidean space as the
 hyperplane with first coordinate zero. -/
 @[category research open, AMS 54]
@@ -100,15 +68,6 @@ theorem problem_525 :
 @[category research open, AMS 54]
 theorem problem_526 :
     ∀ X : Set (ℝ × ℝ), IsSubcontinuum X → HereditarilyIndecomposable X → EmbedsInPower X 2 := by
-  sorry
-
-/-- Problem 527 (Conjecture 8). The diagonal of the square of a chainable
-continuum has a basis of connected open neighborhoods. -/
-@[category research open, AMS 54]
-theorem problem_527 :
-    ∀ (X : Type) (_ : TopologicalSpace X), MetricContinuum X → Chainable X →
-      ∀ U : Set (X × X), IsOpen U → diagonal X ⊆ U →
-        ∃ V : Set (X × X), IsOpen V ∧ IsConnected V ∧ diagonal X ⊆ V ∧ V ⊆ U := by
   sorry
 
 /-- The remainder of the Stone–Čech compactification. -/
@@ -171,15 +130,6 @@ widely connected Tychonoff space indecomposable? -/
 theorem problem_533 :
     ∀ (W : Type) (_ : TopologicalSpace W), T35Space W → WidelyConnected W →
       Indecomposable (StoneCech W) := by
-  sorry
-
-/-- Problem 534 (Problem 15). Widely connected spaces exist in arbitrarily large
-cardinalities. See D. S. Lipham, *Compactifications of indecomposable topological
-spaces*, Auburn University, 2017, Theorem 2.25. -/
-@[category research solved, question, AMS 54]
-theorem problem_534 :
-    ∀ κ : Cardinal.{0}, ∃ (W : Type) (_ : TopologicalSpace W),
-      T35Space W ∧ WidelyConnected W ∧ κ ≤ Cardinal.mk W := by
   sorry
 
 /-- A quotient presentation of $X$ as a suspension over $Y$ with poles $p,q$.
@@ -266,16 +216,6 @@ implies continuity on $2^X$. -/
 theorem problem_541 :
     ∀ (X : Type) (_ : TopologicalSpace X), MetricContinuum X →
       Continuous (fun A : Continua X ↦ jones A.val) → ContinuousJones X := by
-  sorry
-
-/-- Problem 542 (Nadler and Bellamy, Conjecture 23). Jones's function can fail
-to be continuous on a one-dimensional homogeneous continuum. See S. Macías,
-*Homogeneous continua for which the set function T is continuous*,
-Topology Appl. 153 (2006), 3397–3401, doi:10.1016/j.topol.2006.02.003. -/
-@[category research solved, AMS 54]
-theorem problem_542 :
-    ¬ ∀ (X : Type) (_ : TopologicalSpace X), MetricContinuum X → HomogeneousSpace X →
-      HasLebesgueCoveringDimensionEq X 1 → ContinuousJones X := by
   sorry
 
 /-- The tendril class of $x$, also called its meager composant. Compact subsets

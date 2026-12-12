@@ -38,14 +38,6 @@ def SpanZero (X : Type) [TopologicalSpace X] : Prop :=
   ∀ C : Set (X × X), IsSubcontinuum C → Prod.fst '' C = Prod.snd '' C →
     ∃ x : X, (x, x) ∈ C
 
-/-- Problem 639 (Problem 2). A continuum of span zero need not be chainable.
-See L. C. Hoehn, *A non-chainable plane continuum with span zero*,
-Fund. Math. 211 (2011), 149–174. -/
-@[category research solved, question, AMS 54]
-theorem problem_639 :
-    ¬ ∀ (X : Type) (_ : TopologicalSpace X), MetricContinuum X → SpanZero X → Chainable X := by
-  sorry
-
 /-- The inverse limit with the single bonding function $f$.
 Writing the equations in the reals lets us use the formulas directly. -/
 abbrev IntervalLimit (f : ℝ → ℝ) :=
@@ -53,23 +45,6 @@ abbrev IntervalLimit (f : ℝ → ℝ) :=
 
 /-- The tent of height $s$ has absolute slope $2s$. -/
 abbrev TentLimit (s : ℝ) := IntervalLimit (fun t ↦ 2 * s * min t (1 - t))
-
-/-- Problem 641 (Problem 4), with the full height interval printed on p. 294.
-The answer is negative. For $0 \le s < 1/2$ each coordinate is bounded above
-by $(2s)^k$ for every $k$, so every such limit is a singleton. -/
-@[category research solved, question, AMS 37 54]
-theorem problem_641 :
-    ¬ ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1,
-      Nonempty (TentLimit s ≃ₜ TentLimit t) → s = t := by
-  sorry
-
-/-- Problem 641, the Ingram conjecture for slopes in $[1,2]$. See M. Barge,
-H. Bruin and S. Štimac, *The Ingram conjecture*, Geom. Topol. 16 (2012), 2481–2516. -/
-@[category research solved, question, AMS 37 54]
-theorem problem_641_ingram :
-    ∀ s ∈ Icc (1 / 2 : ℝ) 1, ∀ t ∈ Icc (1 / 2 : ℝ) 1,
-      Nonempty (TentLimit s ≃ₜ TentLimit t) → s = t := by
-  sorry
 
 /-- The rescaled tent core with absolute slope $s$ and turning point $1-1/s$. -/
 noncomputable def coreMap (s x : ℝ) : ℝ := min (s * x + 2 - s) (s - s * x)
@@ -106,16 +81,5 @@ theorem problem_647 :
 /-- The inverse limit of a single set-valued bonding function. -/
 abbrev SetValuedLimit (f : unitInterval → Set unitInterval) :=
   {x : ℕ → unitInterval // ∀ n, x n ∈ f (x (n + 1))}
-
-/-- Problem 648 (Problem 11). A single upper semicontinuous bonding function on
-the interval cannot yield a two-cell. We use the closed graph criterion for
-closed-valued maps into a compact Hausdorff space. See W. T. Ingram and
-W. S. Mahavier, *Inverse Limits in a General Setting*, in *Inverse Limits* (2012). -/
-@[category research solved, question, AMS 54]
-theorem problem_648 :
-    ¬ ∃ f : unitInterval → Set unitInterval, (∀ t, (f t).Nonempty) ∧
-      IsClosed {p : unitInterval × unitInterval | p.2 ∈ f p.1} ∧
-      Nonempty (SetValuedLimit f ≃ₜ (unitInterval × unitInterval)) := by
-  sorry
 
 end OpenProblemsInTopologyII.Chapter33

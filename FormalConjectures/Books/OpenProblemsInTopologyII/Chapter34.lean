@@ -65,15 +65,6 @@ theorem problem_661 :
       HereditarilyIndecomposable X → WeaklyChainable X → IsPseudoArc X := by
   sorry
 
-/-- Problem 662 (Question 3). Is the pseudo-arc the only nondegenerate homogeneous
-nonseparating plane continuum? The classification in [HO16] gives a positive answer. -/
-@[category research solved, question, AMS 54]
-theorem problem_662 :
-    ∀ (X : Type) (_ : TopologicalSpace X), MetricContinuum X → Nontrivial X →
-      HomogeneousSpace X → (∃ f : X → ℝ × ℝ, IsEmbedding f ∧ IsConnected (range f)ᶜ) →
-        IsPseudoArc X := by
-  sorry
-
 /-- Problem 663 (Question 4). Is every nondegenerate homogeneous tree-like continuum
 a pseudo-arc? -/
 @[category research open, question, AMS 54]
@@ -102,14 +93,6 @@ complement in the former has at least three components. See [HM25, p. 1]. -/
 def Atriodic (X : Type*) [TopologicalSpace X] : Prop :=
   ¬ ∃ A B : Set X, IsSubcontinuum A ∧ IsSubcontinuum B ∧ B ⊆ A ∧
     Nonempty (Fin 3 ↪ ConnectedComponents ↥(A \ B))
-
-/-- Problem 666 (Question 7, Mohler). Must a weakly chainable atriodic tree-like
-continuum be chainable? Hoehn's span-zero example [H11] gives a negative answer. -/
-@[category research solved, question, AMS 54]
-theorem problem_666 :
-    ¬ ∀ (X : Type) (_ : TopologicalSpace X), MetricContinuum X →
-      WeaklyChainable X → Atriodic X → TreeLike X → Chainable X := by
-  sorry
 
 /-- Problem 667 (Question 8, Rogers). Is every nondegenerate homogeneous
 indecomposable continuum one-dimensional? -/
@@ -146,14 +129,6 @@ continuum circle-like? -/
 theorem problem_669 :
     ∀ (X : Type) (_ : TopologicalSpace X), MetricContinuum X → Nontrivial X →
       HomogeneousSpace X → Indecomposable X → CircleLike X := by
-  sorry
-
-/-- Problem 670 (Question 11). Is every nondegenerate homogeneous plane continuum
-circle-like? The classification in [HO16] gives a positive answer. -/
-@[category research solved, question, AMS 54]
-theorem problem_670 :
-    ∀ (X : Type) (_ : TopologicalSpace X), MetricContinuum X → Nontrivial X →
-      HomogeneousSpace X → (∃ f : X → ℝ × ℝ, IsEmbedding f) → CircleLike X := by
   sorry
 
 /-- Problem 671 (Question 12, J. Charatonik). Can a hereditarily indecomposable
@@ -220,16 +195,6 @@ theorem problem_676 :
       (∀ i, MetricContinuum (X i) ∧ HereditarilyIndecomposable (X i)) →
       ∀ h : (∀ i, X i) ≃ₜ (∀ i, X i), ∃ (σ : Equiv.Perm ι) (g : ∀ i, X i ≃ₜ X (σ i)),
         ∀ x i, h x (σ i) = g i (x i) := by
-  sorry
-
-/-- Problem 677 (Question 18, Bellamy). Does every nondegenerate subcontinuum
-of a finite power of the pseudo-arc contain a pseudo-arc? Illanes [I17] constructed
-a counterexample in the square. -/
-@[category research solved, question, AMS 54]
-theorem problem_677 :
-    ¬ ∀ (P : Type) (_ : TopologicalSpace P), IsPseudoArc P → ∀ n : ℕ,
-      ∀ S : Set (Fin n → P), IsSubcontinuum S → S.Nontrivial →
-        ∃ T ⊆ S, IsPseudoArc T := by
   sorry
 
 /-- A pseudo-contraction deforms the identity into a constant map using a continuum
@@ -316,17 +281,6 @@ asked for in Question 26. -/
 def SeparatesOds (X : Type*) [MetricSpace X] (n : ℕ) : Prop :=
   CompactSpace X ∧ ConnectedSpace X ∧ Atriodic X ∧ IsGLike X (SimpleOd (n + 1)) ∧
     ¬ IsGLike X (SimpleOd n)
-
-/-- Problem 685 (Question 26, planar and arc cases). For every $n \ge 2$, can an
-atriodic plane continuum be simple $(n+1)$-od-like but not simple $n$-od-like,
-with all nondegenerate proper subcontinua arcs? [HM25] gives these examples
-for $n \ge 3$ and recalls Ingram's example for $n=2$. -/
-@[category research solved, question, AMS 54]
-theorem problem_685 :
-    ∀ n : ℕ, 2 ≤ n → ∃ (X : Type) (_ : MetricSpace X), SeparatesOds X n ∧
-      (∃ f : X → ℝ × ℝ, IsEmbedding f) ∧
-      ∀ A : Set X, IsSubcontinuum A → A ≠ univ → A.Nontrivial → IsArc A := by
-  sorry
 
 /-- Problem 685 (Question 26, pseudo-arc case). Can every nondegenerate proper
 subcontinuum of the example be a pseudo-arc? No planarity assumption is imposed. -/

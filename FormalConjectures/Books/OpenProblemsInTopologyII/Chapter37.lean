@@ -95,22 +95,6 @@ theorem problem_790 :
       LocallyConnectedSpace X := by
   sorry
 
-/-- Problem 791 (Question 4). Is every path-connected homogeneous continuum uniformly
-path connected? Prajs proved this in [P16]. -/
-@[category research solved, question, AMS 54]
-theorem problem_791 :
-    ∀ (X : Type) (_ : TopologicalSpace X), HomogeneousContinuum X → PathConnectedSpace X →
-      UniformlyPathConnected X := by
-  sorry
-
-/-- Problem 792 (Question 5). Is every path-connected homogeneous continuum weakly
-chainable? See [P16, p. 299] for the affirmative answer. -/
-@[category research solved, question, AMS 54]
-theorem problem_792 :
-    ∀ (X : Type) (_ : TopologicalSpace X), HomogeneousContinuum X → PathConnectedSpace X →
-      WeaklyChainable X := by
-  sorry
-
 /-- An open surjection onto a locally connected continuum along which every path
 lifts uniquely once a point over its initial point has been specified. -/
 def HasPathLiftingQuotient (X : Type*) [TopologicalSpace X] : Prop :=
@@ -466,17 +450,6 @@ ample subcontinua the Jones aposyndetic decomposition? -/
 theorem problem_817 :
     ∀ (X : Type) (_ : TopologicalSpace X), HomogeneousContinuum X → MinimalAmpleClosed X →
       ∀ A : Set X, MinimalAmple A ↔ ∃ x : X, jonesElement x = A := by
-  sorry
-
-/-- Problem 818 (Question 28). Does closedness imply membership in Class IV?
-As printed this fails for a nondegenerate homogeneous indecomposable continuum such as
-the pseudo-arc [B48]. By Proposition 3.2, the whole space is the unique ample
-subcontinuum, so the family of minimal ample subcontinua is closed in the metrizable
-hyperspace, whereas every singleton is co-filament. -/
-@[category research solved, question, AMS 54]
-theorem problem_818 :
-    ¬ ∀ (X : Type) (_ : TopologicalSpace X), HomogeneousContinuum X → MinimalAmpleClosed X →
-      ∀ A : Set X, IsSubcontinuum A → CoFilament A → A = univ := by
   sorry
 
 /-- Problem 819 (Question 29). Does an ample locally connected subcontinuum imply

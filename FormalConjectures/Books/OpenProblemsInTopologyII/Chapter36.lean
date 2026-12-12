@@ -56,14 +56,6 @@ theorem problem_768 :
       Indecomposable X ∧ Chainable X := by
   sorry
 
-/-- Problem 769 (Problem 3.13). Is there a half-homogeneous indecomposable
-circle-like continuum? Pyrih and Vejnar constructed one [PV13, §2]. -/
-@[category research solved, question, AMS 54]
-theorem problem_769 :
-    ∃ (X : Type) (_ : TopologicalSpace X), MetricContinuum X ∧ HalfHomogeneous X ∧
-      Indecomposable X ∧ CircleLike X := by
-  sorry
-
 /-- Problem 770 (Problem 3.15). Is the Hawaiian earring the only half-homogeneous
 hereditarily locally connected continuum that is not a finite graph? -/
 @[category research open, question, AMS 54]

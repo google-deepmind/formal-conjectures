@@ -269,15 +269,6 @@ theorem problem_606 :
       HasFPP X → SymFPP X := by
   sorry
 
-/-- Problem 607 (Problem 23). Can one symmetric product have the fixed point property
-and another lack it? Higuera and Illanes give an example with $m=1$
-(Topology Appl. 159 (2012), 1–6). -/
-@[category research solved, question, AMS 54]
-theorem problem_607 :
-    ∃ (X : Type) (_ : TopologicalSpace X), NondegenerateContinuum X ∧
-      ∃ n m : ℕ, 1 < n ∧ 0 < m ∧ HasFPP (SymProduct X n) ∧ ¬ HasFPP (SymProduct X m) := by
-  sorry
-
 /-- Problem 608 (Problem 24). Can $X$ and $F_2(X)$ have the fixed point property while
 $F_3(X)$ lacks it? -/
 @[category research open, question, AMS 54]
@@ -360,16 +351,6 @@ theorem problem_618 :
       HereditarilyUnicoherent X ∧ HereditarilyDecomposable X ∧ ¬ Unicoherent (SymProduct X 2) := by
   sorry
 
-/-- Problem 619 (Problem 35). If $X$ has a planar neighborhood in $C(X)$, must it have a
-neighborhood homeomorphic to the closed square? See *Continua $X$ for which $C(X)$ has
-a plane neighborhood at the top*, Topology Proc. 44 (2014), 151–159. -/
-@[category research solved, question, AMS 54]
-theorem problem_619 :
-    ∀ (X : Type) (_ : TopologicalSpace X), NondegenerateContinuum X →
-      ∀ p : Continua X, p.val = univ → (∃ D ∈ 𝓝 p, ∃ f : D → ℝ × ℝ, IsEmbedding f) →
-        ∃ E ∈ 𝓝 p, SameSpace E (unitInterval × unitInterval) := by
-  sorry
-
 /-- Problem 621 (Problem 37). Does $F_2(X)$ determine a hereditarily indecomposable continuum
 among all continua? -/
 @[category research open, question, AMS 54]
@@ -377,17 +358,6 @@ theorem problem_621 :
     ∀ (X Y : Type) (_ : TopologicalSpace X) (_ : TopologicalSpace Y),
       NondegenerateContinuum X → NondegenerateContinuum Y → HereditarilyIndecomposable X →
         SameSpace (SymProduct X 2) (SymProduct Y 2) → SameSpace X Y := by
-  sorry
-
-/-- Problem 622 (Problem 38). Does $C_2$ distinguish dendrites with closed endpoint sets?
-Herrera-Carrasco, Illanes, López and Macías-Romero proved this in
-*Dendrites with unique hyperspace $C_2(X)$*, Topology Appl. 156 (2009), 549–557. -/
-@[category research solved, question, AMS 54]
-theorem problem_622 :
-    ∀ (X Y : Type) (_ : TopologicalSpace X) (_ : TopologicalSpace Y),
-      NondegenerateContinuum X → NondegenerateContinuum Y → Dendrite X → Dendrite Y →
-        IsClosed (endpoints X) → IsClosed (endpoints Y) →
-        SameSpace (Multi X 2) (Multi Y 2) → SameSpace X Y := by
   sorry
 
 /-- Problem 623 (Problem 39). Does $F_n$ detect dendrites among continua for $n ≥ 3$? -/
@@ -424,16 +394,6 @@ theorem problem_625 :
     ∀ (X Y : Type) (_ : TopologicalSpace X) (_ : TopologicalSpace Y),
       NondegenerateContinuum X → NondegenerateContinuum Y → CompactifiesRay X → CompactifiesRay Y →
         SameSpace (SymProduct X 3) (SymProduct Y 3) → SameSpace X Y := by
-  sorry
-
-/-- Problem 626 (Problem 42). Does $F_n$ detect metric compactifications of the ray?
-Illanes and Martínez-Montejano proved this for every $n$
-(Glas. Mat. Ser. III 44 (2009), 457–478, Theorem 2.2). -/
-@[category research solved, question, AMS 54]
-theorem problem_626 :
-    ∀ (X Y : Type) (_ : TopologicalSpace X) (_ : TopologicalSpace Y),
-      NondegenerateContinuum X → NondegenerateContinuum Y → CompactifiesRay X → ∀ n : ℕ, 1 < n →
-        SameSpace (SymProduct X n) (SymProduct Y n) → CompactifiesRay Y := by
   sorry
 
 /-- Problem 627 (Problem 43). Does the second symmetric product of every finite graph
@@ -478,16 +438,6 @@ of $2^X$ induced by a self-homeomorphism of $X$? -/
 theorem problem_630 :
     ∀ (X : Type) (_ : TopologicalSpace X), NondegenerateContinuum X → HereditarilyIndecomposable X →
       ∀ F : Hyperspace X ≃ₜ Hyperspace X, ∃ f : X ≃ₜ X, ∀ A, (F A).val = f '' A.val := by
-  sorry
-
-/-- Problem 631 (Problem 47). Is $F_n(X)$ zero-dimensional closed set aposyndetic?
-Illanes and Martínez-Montejano proved this even for $n=2$ in *Zero-dimensional
-closed set aposyndesis and symmetric products*, Houston J. Math. 37 (2011). -/
-@[category research solved, question, AMS 54]
-theorem problem_631 :
-    ∀ (X : Type) (_ : TopologicalSpace X), NondegenerateContinuum X → ∀ n : ℕ, 3 ≤ n →
-      ∀ A : Set (SymProduct X n), IsClosed A → HasLebesgueCoveringDimensionLE A 0 →
-        ∀ p ∉ A, ∃ M : Set (SymProduct X n), IsSubcontinuum M ∧ p ∈ interior M ∧ Disjoint M A := by
   sorry
 
 /-- Problem 632 (Problem 48). Can $C_n(X)$ and $C_m(Y)$ be homeomorphic for $1<n<m$
@@ -544,18 +494,6 @@ theorem problem_636_indecomposable :
     ∀ (X Y : Type) (_ : TopologicalSpace X) (_ : TopologicalSpace Y),
       NondegenerateContinuum X → NondegenerateContinuum Y → IsFiniteGraph Y → ¬ SameSpace X Y →
         SameSpace (PointFamilies X) (PointFamilies Y) → Indecomposable X := by
-  sorry
-
-/-- Problem 637 (Problem 53). Can every continuum occur as the remainder of uncountably many
-pairwise non-homeomorphic metric compactifications of the ray? See *Uncountable families
-of metric compactifications of the ray*, Topology Appl. 173 (2014), 28–31. -/
-@[category research solved, question, AMS 54]
-theorem problem_637 :
-    ∀ (X : Type) (_ : TopologicalSpace X), NondegenerateContinuum X →
-      ∃ (ι : Type) (Y : ι → Type) (_ : ∀ i, TopologicalSpace (Y i)), Uncountable ι ∧
-        (∀ i, NondegenerateContinuum (Y i) ∧ ∃ f : Ico (0 : ℝ) 1 → Y i,
-          IsEmbedding f ∧ DenseRange f ∧ SameSpace X ((range f)ᶜ : Set (Y i))) ∧
-        ∀ i j, i ≠ j → ¬ SameSpace (Y i) (Y j) := by
   sorry
 
 end OpenProblemsInTopologyII.Chapter32

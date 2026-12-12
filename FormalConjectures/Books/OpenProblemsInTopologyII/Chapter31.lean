@@ -48,16 +48,6 @@ def IsComplexOfDim {n : ℕ} (K : Finset (Finset (Fin n))) (d : ℕ) : Prop :=
 abbrev Realization {n : ℕ} (K : Finset (Finset (Fin n))) :=
   {x : Fin n → ℝ // (∀ i, 0 ≤ x i) ∧ (∑ i, x i) = 1 ∧ ∃ s ∈ K, ∀ i, i ∉ s → x i = 0}
 
-/-- Problem 546 (Bing's Question 1). Does a two-dimensional compact polyhedron with
-the fixed-point property and even Euler characteristic exist? Sadofschi Costa proved
-that it does [SC17, Corollary 2.7]. Modulo two, the Euler characteristic counts
-all nonempty faces. -/
-@[category research solved, question, AMS 54 55]
-theorem problem_546 :
-    ∃ (n : ℕ) (K : Finset (Finset (Fin n))),
-      IsComplexOfDim K 2 ∧ HasFPP (Realization K) ∧ Even K.card := by
-  sorry
-
 /-- Three copies of the unit interval joined at their common origin. -/
 abbrev Triod :=
   {x : Fin 3 → unitInterval // ∀ i j, x i ≠ 0 → x j ≠ 0 → i = j}
@@ -323,20 +313,6 @@ theorem problem_572 :
       (∀ A : Set X, ¬ IsSimpleClosedCurve A) → HasDeformationFPP X := by
   sorry
 
-/-- The minimum dimension found by Sadofschi Costa [SC17]. -/
-def problem_573.answer : ℕ := 2
-
-/-- Problem 573 (Bing's Question 8). What is the least dimension of a compact
-polyhedron with the fixed-point property that loses it on attaching a disk
-along an arc? The answer is two [SC17, Theorem 2.12]. -/
-@[category research solved, question value, AMS 54 55]
-theorem problem_573 :
-    IsLeast {d : ℕ | ∃ (n : ℕ) (K : Finset (Finset (Fin n))) (Z : Type)
-        (_ : TopologicalSpace Z) (P D : Set Z), IsComplexOfDim K d ∧ T2Space Z ∧
-          Nonempty (P ≃ₜ Realization K) ∧ Nonempty (D ≃ₜ Disk) ∧ IsArc (P ∩ D : Set Z) ∧
-          HasFPP P ∧ ¬ HasFPP (P ∪ D : Set Z)} problem_573.answer := by
-  sorry
-
 /-- Problem 574 (Problem 23, Mańka). Must the union of two one-dimensional
 plane continua with the fixed-point property have that property if their
 intersection is nonempty and arcwise connected? -/
@@ -404,13 +380,6 @@ have the fixed-point property? -/
 @[category research open, question, AMS 54]
 theorem problem_581 :
     ∀ (X : Type) (_ : TopologicalSpace X), ArcContinuum X → HasFPP (ConeSpace X) := by
-  sorry
-
-/-- Problem 582 (Problem 30, Prajs). Must the cone over a dendroid have the
-fixed-point property? Mańka proved this in [M12, Corollary 3.5]. -/
-@[category research solved, question, AMS 54]
-theorem problem_582 :
-    ∀ (X : Type) (_ : TopologicalSpace X), Dendroid X → Nontrivial X → HasFPP (ConeSpace X) := by
   sorry
 
 /-- Problem 583 (Problem 31). Must the cone over a uniquely arcwise connected
