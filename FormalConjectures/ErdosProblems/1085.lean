@@ -48,8 +48,10 @@ theorem erdos_1085.variants.lower_d2 :
     ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, (n : ℝ) ^ (1 + c / log (log n)) < f 2 n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Spencer, Szemerédi, and Trotter showed $f_2(n) = O(n^{4/3})$. -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos1085_UpperD2/Bridge_Erdos1085_UpperD2.lean#L68-L69"]
 theorem erdos_1085.variants.upper_d2 : (fun n ↦ (f 2 n : ℝ)) =O[atTop] (fun n ↦ (n : ℝ) ^ (4/3 : ℝ)) := by
   sorry
 
