@@ -86,11 +86,12 @@ theorem erdos_150.variants.erdos_nesetril :
     ¬ ∀ m : ℕ, maxMinimalCuts (3 * m + 2) = 3 ^ m := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Seymour observed that $c(3m+2)\geq 3^m$, as seen by the graph of $m$ independent paths of length
 $4$ joining two vertices.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos150_Seymour/Bridge_Erdos150_Seymour.lean"]
 theorem erdos_150.variants.seymour (m : ℕ) : 3 ^ m ≤ maxMinimalCuts (3 * m + 2) := by
   sorry
 
