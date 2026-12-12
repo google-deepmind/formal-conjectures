@@ -317,7 +317,55 @@ theorem W_3_29_lower : W 3 29 ≥ 868 := sorry
 /-- [AKS14, Table 2] conjectures that $W(3, 29) = 868$. This is false: Chowdhury, Codel, and Heule
 [CCH23, Section 6.3] found a good partition of $\{1, \ldots, 868\}$, so $W(3, 29) \geq 869$. -/
 @[category research solved, question, AMS 5 11]
-theorem W_3_29_eq : ¬ W 3 29 = 868 := sorry
+theorem W_3_29_eq : ¬ W 3 29 = 868 := by
+  -- Bit i encodes the colour of i + 1.
+  let blue : ℕ :=
+    0xff7ffffff7effffffbffdfbfffddffffff7f6ffffffbfffed7ffffbdfdfbfefeffb5fff7e * 2 ^ 576 +
+    0xffd3effffb3fff7ffffbf6bffffdeffddfffe6ffffffbff7fffffdffdf6bffffdefeffff * 2 ^ 288 +
+    0x7fffdafffbf7fe9f7fffd9fdfbfffefff5ffffff7f6fffffbffff7fffdffffbffffeffff
+  let red := (2 ^ 868 - 1) ^^^ blue
+  -- Bit i survives k shifts if a progression of length k + 1 starts at i + 1.
+  let runs (m d : ℕ) := Nat.rec (motive := fun _ => ℕ) m
+    (fun j r => r &&& (m >>> ((j + 1) * d)))
+  have avoid (m k : ℕ) (hk : 0 < k) (check : ∀ i < 867 / k, runs m (i + 1) k = 0)
+      (s : Finset (Icc 1 868)) (hap : ({(x : ℕ) | x ∈ s}).IsAPOfLength (↑(k + 1 : ℕ)))
+      (hc : ∀ x ∈ s, m.testBit (x.val - 1)) : False := by
+    obtain ⟨a, d, hcard, heq⟩ := hap
+    have mem (j : ℕ) (hj : j ≤ k) : ∃ x ∈ s, x.val = a + j * d := by
+      change a + j * d ∈ {(x : ℕ) | x ∈ s}
+      rw [heq]
+      exact ⟨j, ENat.natCast_lt_natCast.mpr (by omega), by simp⟩
+    have hd : d ≠ 0 := by
+      rintro rfl
+      rw [heq] at hcard
+      simp [show ∃ j : ℕ, (j : ℕ∞) < ↑k + 1 from ⟨0, by simp⟩, eq_comm (a := a)] at hcard
+      norm_cast at hcard; omega
+    obtain ⟨x, _, hx⟩ := mem 0 (by omega)
+    obtain ⟨y, _, hy⟩ := mem k le_rfl
+    have ha : 1 ≤ a := by simpa [hx] using x.property.1
+    have hd' : d ≤ 867 / k := (Nat.le_div_iff_mul_le hk).mpr (by
+      rw [mul_comm]; have := y.property.2; omega)
+    have bit (j : ℕ) (hj : j ≤ k) : m.testBit (j * d + (a - 1)) := by
+      obtain ⟨z, hz, he⟩ := mem j hj
+      rw [show j * d + (a - 1) = z.val - 1 by omega, hc z hz]
+    have hr (j : ℕ) (hj : j ≤ k) : (runs m d j).testBit (a - 1) := by
+      induction j with
+      | zero => simpa [runs] using bit 0 hj
+      | succ j ih =>
+        change (runs m d j &&& (m >>> ((j + 1) * d))).testBit (a - 1) = true
+        rw [Nat.testBit_and, Nat.testBit_shiftRight, ih (by omega), bit _ hj]; rfl
+    obtain ⟨i, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hd
+    simpa [check i (by omega)] using hr k le_rfl
+  intro h
+  have hn : (mixedMonoAPGuaranteeSet 3 29).Nonempty := by
+    by_contra! he; simp [W, he] at h
+  have hall : 868 ∈ mixedMonoAPGuaranteeSet 3 29 := by rw [← h]; exact Nat.sInf_mem hn
+  rcases hall (fun x => if blue.testBit (x.val - 1) then 1 else 0) with ⟨s, hs, hc⟩ | ⟨s, hs, hc⟩
+  · refine avoid red 2 (by decide) (by decide +kernel) s hs fun x hx => ?_
+    have hlt : x.val - 1 < 868 := by have := x.property.2; omega
+    simp only [red, Nat.testBit_xor, Nat.testBit_two_pow_sub_one]
+    simpa [hlt] using hc x hx
+  · exact avoid blue 28 (by decide) (by decide +kernel) s hs fun x hx => by simpa using hc x hx
 
 /-- $W(3, 30) \ge 903$ from [AKS14, Table 2], proved by an explicit good partition. -/
 @[category research solved, question, AMS 5 11]
