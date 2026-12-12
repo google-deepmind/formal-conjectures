@@ -87,6 +87,7 @@ theorem erdos_573.variants.c4_c5 :
       (cycleExtremalNumber {4, 5} n : ℝ) ≤ ((n : ℝ) / 2) ^ (3 / 2 : ℝ) + C * n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Kővári, Sós, and Turán [KST54] proved that the extremal number of edges for containing either
 $C_4$ or an odd cycle of any length is $\sim (n/2)^{3/2}$, that is,
@@ -95,7 +96,7 @@ Equivalently, the maximum number of edges of a bipartite $C_4$-free graph on $n$
 $\sim (n/2)^{3/2}$. The attribution follows erdosproblems.com; the matching lower bound comes from
 finite-geometry constructions.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos573_KST_PaperLib/Bridge_Erdos573_KST.lean"]
 theorem erdos_573.variants.kst :
     (fun n : ℕ ↦ (cycleExtremalNumber ({4} ∪ {k | Odd k ∧ 3 ≤ k}) n : ℝ)) ~[atTop]
       fun n : ℕ ↦ ((n : ℝ) / 2) ^ (3 / 2 : ℝ) := by
