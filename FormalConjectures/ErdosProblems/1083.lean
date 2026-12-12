@@ -30,6 +30,11 @@ public import FormalConjecturesUtil
 - [Er46b] Erdős, P., *On sets of distances of {$n$} points*. Amer. Math. Monthly (1946), 248--250.
 - [SoVu08] Solymosi, József and Vu, Van H., *Near optimal bounds for the {E}rdős distinct distances
   problem in high dimensions*. Combinatorica (2008), 113--125.
+- [OAI26] OpenAI, *The higher-dimensional Erdős distinct-distances conjecture*. OpenAI Math Release
+  preprint (2026).
+  https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-higher-dimensional-Erdos-distinct-distances-conjecture-September-23-2026/paper.pdf
+- [Xu26] Xu, Yao, *The higher-dimensional Erdős distinct-distances bound, in Lean 4* (2026).
+  https://github.com/cadamcat/distinct-distances-lean4/blob/88919b8137844c402935f0c6f2cb2ba082c054d7/DistinctDistances/Main.lean
 -/
 
 @[expose] public section
@@ -41,6 +46,11 @@ namespace Erdos1083
 
 /--
 Let $d\geq 3$, and let $f_d(n)$ be the minimal $m$ such that every set of $n$ points in $\mathbb{R}^d$ determines at least $m$ distinct distances. Estimate $f_d(n)$ - in particular, is it true that $$f_d(n)=n^{\frac{2}{d}-o(1)}?$$
+
+OpenAI [OAI26, Theorem 1.1] gives a positive answer in an unrefereed preprint:
+$f_d(n) \ge c_d n^{2/d}$ for all $n \ge 2$. The integer grid $\{1, \dots, t\}^d$
+gives $f_d(n) \ll n^{2/d}$, since its squared distances are integers in
+$[1, d(t-1)^2]$. Xu [Xu26] gives a Lean proof of both bounds; it has no Palomar entry yet.
 -/
 @[category research open, question, AMS 52]
 theorem erdos_1083 :
