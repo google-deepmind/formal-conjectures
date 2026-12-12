@@ -100,7 +100,8 @@ prime: Alexander Violette (June 2026, [OEIS A007593](https://oeis.org/A007593)) 
 four-prime-factor $2$-hyperperfect counterexample
 $n = 3^{16} \cdot 129140227 \cdot 256572153302107 \cdot 225205396855537107298933866373$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000002"]
 theorem two_hyperperfect_characterization :
     ¬ ∀ n : ℕ, IsHyperperfect 2 n →
       ∃ m ≥ 1, (3 ^ (m + 1) - 2).Prime ∧ n = 3 ^ m * (3 ^ (m + 1) - 2) := by

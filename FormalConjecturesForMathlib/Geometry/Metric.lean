@@ -106,8 +106,9 @@ theorem sum_distanceMultiplicity (points : Finset X) :
   · simp [h]
   · rw [Nat.mul_sub_one]
 
-/-- A set has pairwise distinct distances if equal distances between pairs of distinct points
-determine the same unordered pair. -/
+/-- A set `A` in a metric space has *pairwise distinct distances* if any two pairs of distinct
+points of `A` realising the same distance are equal as unordered pairs: whenever
+`x, y, z, w ∈ A` with `x ≠ y`, `z ≠ w` and `dist x y = dist z w`, then `{x, y} = {z, w}`. -/
 def PairwiseDistinctDistances (A : Set X) : Prop :=
   ∀ x ∈ A, ∀ y ∈ A, ∀ z ∈ A, ∀ w ∈ A,
     x ≠ y → z ≠ w → dist x y = dist z w → (x = z ∧ y = w) ∨ (x = w ∧ y = z)

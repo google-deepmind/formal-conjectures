@@ -100,7 +100,11 @@ Hadamard matrix $H(p, n)$ exists, then $p \mid n$.
 The hypothesis $n \ge 2$ excludes the trivial $1 \times 1$ matrix $[1]$, which satisfies
 $H(p, 1)$ for every $p \ge 1$.
 -/
-@[category research solved, AMS 5 15]
+@[category research solved, AMS 5 15,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-23-000020",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000053"]
 theorem butson_prime_divisibility {p n : ℕ} (hp : p.Prime) (hn : 2 ≤ n)
     (hex : ∃ M, IsButsonHadamard (n := n) p M) :
     p ∣ n := by
@@ -112,7 +116,8 @@ stated on [Wikipedia](https://en.wikipedia.org/wiki/Butson-type_Hadamard_matrix#
 not true that a Butson-type Hadamard matrix $H(p, m p)$ exists for every odd prime $p \ge 3$ and
 every positive integer $m \ge 1$ (for instance, no $H(3, 15)$ matrix exists).
 -/
-@[category research solved, AMS 5 15]
+@[category research solved, AMS 5 15, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000032"]
 theorem not_forall_odd_prime_mul_exists :
     ¬ ∀ (p m : ℕ), p.Prime → 3 ≤ p → 1 ≤ m →
       ∃ M, IsButsonHadamard (n := m * p) p M := by
