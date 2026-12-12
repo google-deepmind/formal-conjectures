@@ -99,12 +99,14 @@ Ambrus, Csiszárik, Matolcsi, Varga, and Zsámboki [ACMVZ23] proved that $m_1\le
 theorem erdos_232.variants.acmvz : m₁ ≤ 247 / 1000 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 A lower bound of $m_1\geq \pi/(8\sqrt{3})\approx 0.2267$ is given by taking the union of open
 circular discs of radius $1/2$ at a regular hexagonal lattice suitably spaced apart
 (see [ACMVZ23, Section 1]).
 -/
-@[category research solved, AMS 28 52]
+@[category research solved, AMS 28 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos232_HexagonalLower/Bridge_Erdos232_HexagonalLower.lean#L187"]
 theorem erdos_232.variants.hexagonal_lower_bound :
     Real.pi / (8 * Real.sqrt 3) ≤ m₁ := by
   sorry
