@@ -175,7 +175,13 @@ for $\mathbb{P}^n$ and a sum of hyperplanes $H_j = V(a_j \cdot x)$ in general po
 exceptional set that is a finite union of proper linear subspaces. Hyperplanes are in general
 position [Vo11, Definition 7.1] exactly when any at most $n + 1$ of the $a_j$ are linearly
 independent. For hyperplanes this is the same as normal crossings (discussion after
-[Vo11, Conjecture 14.2]). -/
+[Vo11, Conjecture 14.2]).
+
+The linked Palomar entry states this multiplicatively and without the constant $c$, as
+`NumberField.exists_finset_submodule_of_generalProd_le` with the extension field equal to $K$.
+Taking logarithms, using $\varepsilon / 2$ in place of $\varepsilon$ and adding the finitely many
+points of bounded height (Northcott's theorem) gives the statement here, as in the last step for
+`vojta_projective_space.variants.projective_line`. -/
 @[category research solved, AMS 11, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-25-000022"]
 theorem vojta_projective_space.variants.schmidt_subspace (hn : 1 ≤ n)
