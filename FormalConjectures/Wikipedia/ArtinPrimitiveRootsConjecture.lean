@@ -51,32 +51,20 @@ covered by the Generalized Riemann Hypothesis for Dirichlet $L$-functions.
 
 @[expose] public section
 
-open GRH
+open ERH
 open scoped Topology Nat
 
 namespace ArtinPrimitiveRootsConjecture
-
-/-- `Z` is a Dedekind zeta function of the number field `K`: it is holomorphic away from $s = 1$
-and agrees with the Dedekind zeta series of `K` on $\operatorname{Re} s > 1$, where that series
-converges. Such a `Z` is uniquely determined on $\mathbb{C} \setminus \{1\}$. -/
-def IsDedekindZeta (K : Type*) [Field K] [NumberField K] (Z : ℂ → ℂ) : Prop :=
-  DifferentiableOn ℂ Z {1}ᶜ ∧ ∀ s : ℂ, 1 < s.re → Z s = NumberField.dedekindZeta K s
-
-/-- The **Riemann hypothesis for the Dedekind zeta function** $\zeta_K$ of a number field $K$:
-every zero of (the analytic continuation of) $\zeta_K$ in the critical strip
-$0 < \operatorname{Re} s < 1$ has real part $\frac{1}{2}$. -/
-def DedekindZetaRH (K : Type*) [Field K] [NumberField K] : Prop :=
-  ∀ Z : ℂ → ℂ, IsDedekindZeta K Z → ∀ s : ℂ, 0 < s.re → s.re < 1 → Z s = 0 → s.re = 1 / 2
 
 open Polynomial in
 /-- **Hooley's hypothesis** for $a$: the Riemann hypothesis holds for the Dedekind zeta function
 of the Kummer field $\mathbb{Q}(\zeta_k, a^{1/k})$, the splitting field of $X^k - a$ over
 $\mathbb{Q}$, for every squarefree $k$. This is the hypothesis under which Hooley [Ho67] proved
-Artin's conjecture. -/
+Artin's conjecture. It is a special case of `ERH.extended_riemann_hypothesis`. -/
 def HooleyHypothesis (a : ℤ) : Prop :=
   ∀ k : ℕ, Squarefree k →
     letI := NumberField.of_module_finite ℚ (X ^ k - C (a : ℚ)).SplittingField
-    DedekindZetaRH (X ^ k - C (a : ℚ)).SplittingField
+    ExtendedRiemannHypothesis (X ^ k - C (a : ℚ)).SplittingField
 
 /-- Let $S(a)$ be the set of primes such that $a$ is a primitive root modulo $p$. -/
 abbrev S (a : ℤ) : Set ℕ :=
@@ -126,7 +114,9 @@ theorem artin_primitive_roots.parts.i (a : ℤ) (ha : ¬IsSquare a) (ha' : a ≠
 for the Dedekind zeta functions of the fields $\mathbb{Q}(\zeta_k, a^{1/k})$, $k$ squarefree
 [Ho67].
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000042"]
 theorem conditional_artin_primitive_roots.parts.i (a : ℤ) (ha : ¬IsSquare a) (ha' : a ≠ -1)
     (h : HooleyHypothesis a) :
     ∃ x > 0, (S a).HasDensity x {p | p.Prime} := by
@@ -153,7 +143,9 @@ theorem artin_primitive_roots.parts.ii
 for the Dedekind zeta functions of the fields $\mathbb{Q}(\zeta_k, a^{1/k})$, $k$ squarefree
 [Ho67].
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000042"]
 theorem conditional_artin_primitive_roots.parts.ii
     (a a_0 b : ℤ) (ha : a = a_0 * b ^ 2)
     (ha' : ∀ n m, m ≠ 1 → a ≠ n ^ m) (ha_0 : Squarefree a_0)
@@ -222,7 +214,9 @@ theorem artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_on
 Riemann hypothesis for the Dedekind zeta functions of the fields $\mathbb{Q}(\zeta_k, a^{1/k})$,
 $k$ squarefree [Ho67].
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000042"]
 theorem conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one
     (a m b : ℕ) (ha : a = b ^ m) (hb : ∀ u v, 1 < u → b ≠ v ^ u) (hm₁ : 1 < m)
     (hm₂ : Odd m) (hb' : ¬ b.squarefreePart ≡ 1 [MOD 4])
@@ -254,7 +248,9 @@ theorem artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one
 Riemann hypothesis for the Dedekind zeta functions of the fields $\mathbb{Q}(\zeta_k, a^{1/k})$,
 $k$ squarefree [Ho67].
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000042"]
 theorem conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one
     (a m b : ℕ) (ha : a = b ^ m) (hb : ∀ u v, 1 < u → b ≠ v ^ u) (hm₁ : 1 < m)
     (hm₂ : Odd m) (hb' : b.squarefreePart ≡ 1 [MOD 4])
