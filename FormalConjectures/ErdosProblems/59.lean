@@ -49,6 +49,7 @@ theorem numFree_pos {k : ℕ} {H : SimpleGraph (Fin k)} (hH : H ≠ ⊥) (n : �
   unfold numFree
   exact (Set.ncard_pos (Set.toFinite _)).2 ⟨⊥, SimpleGraph.free_bot hH⟩
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Is it true that the number of graphs on $n$ vertices which do not contain $G$ is
 $$\leq 2^{(1+o(1))\mathrm{ex}(n;G)}?$$
@@ -69,13 +70,16 @@ theorem erdos_59 :
 /--
 If $G$ is not bipartite the answer is yes, proved by Erdős, Frankl, and Rödl [EFR86].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000052&version=1"]
 theorem erdos_59.variants.erdos_frankl_rodl {k : ℕ} (H : SimpleGraph (Fin k))
     (hH : ¬ H.IsBipartite) :
     ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       (numFree H n : ℝ) ≤ (2 : ℝ) ^ ((1 + ε) * (extremalNumber n H : ℝ)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The answer is no for $G=C_6$, the cycle on 6 vertices. Morris and Saxton [MoSa16, Proposition
 1.4] have proved there are at least

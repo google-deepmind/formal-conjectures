@@ -59,7 +59,9 @@ theorem erdos_683 :
 /--
 Sylvester and Schur [Er34] proved that $P(n, k) > k$ for $k \le n/2$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000087"]
 theorem erdos_683.variant.sylvester_schur :
     ∀ n k : ℕ, 0 < k ∧ k ≤ n / 2 → P n k > k := by
   sorry
