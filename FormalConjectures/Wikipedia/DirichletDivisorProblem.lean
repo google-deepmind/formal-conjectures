@@ -66,7 +66,8 @@ theorem divisorSummatory_one : divisorSummatory 1 = 1 := by
     Finset.card_singleton, Nat.cast_one]
 
 /-- Dirichlet's bound [Di49]: $\Delta(x) = O(x^{1/2})$. -/
-@[category textbook, AMS 11]
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000072"]
 theorem divisor_error_dirichlet :
     divisorError =O[atTop] fun x => Real.sqrt x := by
   sorry
@@ -84,7 +85,8 @@ theorem dirichlet_divisor_problem :
 Hardy's lower bound [Ha16]: $\Delta(x)$ is not $o(x^{1/4})$, so the exponent $1/4$ in the
 Dirichlet divisor problem cannot be improved.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000072"]
 theorem divisor_error_hardy :
     ¬ (divisorError =o[atTop] fun x => x ^ ((1 : ℝ) / 4)) := by
   sorry
