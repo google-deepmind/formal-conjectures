@@ -196,7 +196,6 @@ theorem erdos_367.variants.higher_full_parts_even :
         ((∏ m ∈ .Ico n (n + k), B r m : ℕ) / (n : ℝ) ^ (1 + ε) |>.toEReal)) = ⊤ := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Conditional on the $abc$ conjecture (`ABC.abc`), the exponent $1/(r-1)$ is optimal for $k = 2$:
 for every $r \geq 2$ and every $\epsilon > 1/(r-1)$,
@@ -210,7 +209,7 @@ triple $(n, 1, n + 1)$ gives $n + 1 \leq R^{1+\eta}$ for all large $n$, and henc
 $P \ll n^{(1+2\eta) r/(r-1)}$ for every $\eta > 0$. This bound is known in substance: de Weger and van de Woestijne (Acta Arith. 90 (1999), Prop. 3.3); see also Shorey and Tijdeman (2016, Thm 8.1(a)).
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/mnn31/erdos-lean/blob/4d577d5396eefc68a6a13e6472fa298484608a5a/ErdosLean/Erdos367EvenR.lean"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000010&version=1"]
 theorem erdos_367.variants.higher_full_parts_abc_two (habc : type_of% ABC.abc) :
     ∀ r : ℕ, 2 ≤ r → ∀ ε : ℝ, 1 / ((r : ℝ) - 1) < ε →
       Tendsto (fun n ↦ ((∏ m ∈ .Ico n (n + 2), B r m : ℕ) : ℝ) / (n : ℝ) ^ (1 + ε))
