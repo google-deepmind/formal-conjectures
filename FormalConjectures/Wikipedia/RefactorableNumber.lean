@@ -27,7 +27,8 @@ them as refactorable numbers (see `FormalConjectures.OEIS.«111291»` for Colton
 Joshua Zelinsky (2002) proved that three consecutive integers cannot all be refactorable, and
 conjectured (Conjecture 32) that every arithmetic progression containing a refactorable integer
 contains infinitely many (proved below via Dirichlet's theorem and $n_0 \cdot p^{p - 1}$).
-Colton's conjecture on infinitely many refactorable pairs $(n, n + 1)$ remains open.
+Colton's conjecture on infinitely many refactorable pairs $(n, n + 1)$ has been proved via an
+elementary three-linear-form squarefree sieve and $\omega$-bound [Palomar].
 
 *References:*
 - [Wikipedia: Refactorable number](https://en.wikipedia.org/wiki/Refactorable_number)
@@ -35,6 +36,9 @@ Colton's conjecture on infinitely many refactorable pairs $(n, n + 1)$ remains o
 - R. E. Kennedy and C. N. Cooper (1990), *Int. J. Math. Math. Sci.* **13**(2), 383–386.
 - S. Colton (1999), *J. Integer Seq.* **2**, Art. 99.1.2.
 - J. Zelinsky (2002), *J. Integer Seq.* **5**, Art. 02.2.8.
+- [Palomar] [PALOMAR-2026-12-05-000017](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000017),
+  *Elementary Proof of Colton's Conjecture 2 (Infinitely Many Consecutive Refactorable Numbers)*
+  (2026).
 -/
 
 @[expose] public section
@@ -65,7 +69,8 @@ theorem no_three_consecutive_refactorable (n : ℕ) :
 
 /-- **Colton's Conjecture (1999, Conjecture 2):** Infinitely many positive integers $n$ satisfy
 both $n$ and $n + 1$ refactorable. -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000017"]
 theorem infinitely_many_consecutive_refactorable_pairs :
     {n : ℕ | n.IsRefactorable ∧ (n + 1).IsRefactorable}.Infinite := by
   sorry

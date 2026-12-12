@@ -264,12 +264,17 @@ Use `@[formal_proof using <kind> at "link"]` where `<kind>` is one of:
 - `other_system` — formally proved in another formal system (Rocq, Isabelle,
   etc.).
 
-For a `research solved` problem, the link must point to a Palomar entry at
+For a `research solved` problem, new `formal_proof` links must point to a Palomar entry at
 `https://palomar-registry.org/entry.html?id=...`. The attribute checks the URL's
 shape, not whether the entry exists. This also applies to conditional formal proofs.
 Existing proofs without a Palomar entry can disable this check for one declaration
 with `set_option linter.style.formal_proof_palomar false in` before its docstring.
 The other formal proof checks remain enabled.
+
+Do not replace an existing GitHub `formal_proof` link with a Palomar link. Add the Palomar
+`formal_proof` attribute in addition to it, and keep the declaration's existing
+`set_option linter.style.formal_proof_palomar false in` so the linter accepts the retained
+GitHub link.
 
 ```lean
 @[category research solved, AMS 11, formal_proof using lean4 at
