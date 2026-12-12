@@ -100,6 +100,7 @@ noncomputable def primes : ℕ → ℕ
   | 0 => 0
   | i + 1 => Nat.nth Nat.Prime i
 
+/-- The one-based prime sequence is strictly increasing, including the step from $0$ to $2$. -/
 @[category API, AMS 5 11]
 theorem primes_strictMono : StrictMono primes := by
   apply strictMono_nat_of_lt_succ
@@ -107,6 +108,7 @@ theorem primes_strictMono : StrictMono primes := by
   · simp [primes]
   · exact Nat.nth_strictMono Nat.infinite_setOfPred_prime (Nat.lt_succ_self i)
 
+/-- The interval $[1,1]$ represents $2$, the first prime. -/
 @[category test, AMS 5 11]
 theorem two_mem_intervalRepresentations : (1, 1) ∈ intervalRepresentations primes 2 := by
   simp [intervalRepresentations, primes]
