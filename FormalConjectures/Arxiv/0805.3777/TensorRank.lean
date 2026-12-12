@@ -179,7 +179,8 @@ theorem isMaxRank_one : IsMaxRank [1, 1, 1] 1 := by
     simpa using Holor.cprank_upper_bound T
 
 /-- The generic rank of an $m \times n$ matrix is $\min(m, n)$: the 2-tensor case. -/
-@[category textbook, AMS 15]
+@[category textbook, AMS 15, formal_proof using lean4 at
+  "https://github.com/raidwaleed/formal-conjectures-proofs/blob/dcd634a738b4fd8aeeb9d6a1f03a7beb103a2fa6/FormalConjecturesProofs/Arxiv/TensorRank.lean#L175"]
 theorem isGenericRank_matrix (m n : ℕ) : IsGenericRank [m, n] (min m n) := by
   sorry
 
