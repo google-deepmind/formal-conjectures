@@ -98,7 +98,8 @@ hypothesis.**
 
 Assuming CH (`ℵ₁ = 𝔠`), there exists a family `A : ℝ → Set ℝ` of bounded sets with
 Lebesgue outer measure `< 1` for which no infinite independent set exists. -/
-@[category research solved, question, AMS 5 28]
+@[category research solved, question, AMS 5 28, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-19-000002"]
 theorem erdos_501.variants.hechler_CH :
     (ℵ₁ = 𝔠) →
     ∃ (A : ℝ → Set ℝ),
@@ -107,6 +108,7 @@ theorem erdos_501.variants.hechler_CH :
       ¬ ∃ X : Set ℝ, X.Infinite ∧ X.Pairwise (fun x y => x ∉ A y) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Closed sets case: existence of an independent set of size 3.**
 
@@ -124,6 +126,7 @@ theorem erdos_501.variants.closed_size3 :
       ∃ X : Set ℝ, 3 ≤ X.ncard ∧ X.Pairwise (fun x y => x ∉ A y) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Newelski–Pawlikowski–Seredyński (1987) [NPS87]: infinite independent set in the closed case.**
 
@@ -147,7 +150,8 @@ distinct reals `x y` such that `x ∉ A y` and `y ∉ A x`.
 
 This is a weaker result proved by Gladysz before the full Newelski–Pawlikowski–
 Seredyński theorem [NPS87]. -/
-@[category research solved, question, AMS 5 28]
+@[category research solved, question, AMS 5 28, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-19-000002"]
 theorem erdos_501.variants.gladysz_size2 :
     ∀ (A : ℝ → Set ℝ),
       (∀ x, IsClosed (A x)) →
