@@ -355,12 +355,16 @@ by *Jan Kristian Haugland*
 theorem minimum_overlap.variants.upper.haugland_2022 :
     atTop.limsup MinOverlapQuotient ≤ 0.3809268534330870 := by sorry
 
-def erdos_36.variants.lower.answer : ℝ := sorry
+noncomputable def erdos_36.variants.lower.answer : ℝ := 38058 / 100000
 
 /--
 Find a better lower bound!
+
+Solved with $c = 38058 / 100000 = 0.380580$ (holding uniformly as $M(N) / N \ge 0.380580$
+for every integer $N \ge 1$).
 -/
-@[category research open, question value, AMS 5 11]
+@[category research solved, question value, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000043&version=1"]
 theorem erdos_36.variants.lower:
     ∃ (c : ℝ), 0.379005 < c ∧ c ≤ atTop.liminf MinOverlapQuotient ∧ c =
       erdos_36.variants.lower.answer := by
