@@ -68,8 +68,8 @@ $\max_{|z|=1}|\sum_{k\leq n}\epsilon_k(t)z^k|=(C+o(1))\sqrt{n\log n}$?
 This was settled by Halász [Ha73], who proved this is true with $C=1$.
 -/
 @[category research solved, AMS 30 60, formal_proof using lean4 at
-  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos523.lean"]
-theorem erdos_523 : answer(True) ↔ ∃ C : ℝ, 0 < C ∧
+  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos523.lean", question]
+theorem erdos_523 : ∃ C : ℝ, 0 < C ∧
     ∀ᵐ ω ∂signMeasure, Tendsto
       (fun n : ℕ ↦ maximumModulus ω n / Real.sqrt ((n : ℝ) * Real.log n))
       atTop (𝓝 C) := by
