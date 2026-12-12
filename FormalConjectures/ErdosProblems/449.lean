@@ -53,16 +53,19 @@ This is false - indeed, for any constant $K>0$ we have $r(n)>K\tau(n)$ for a pos
 density set of $n$. Kevin Ford has observed this follows from the negative solution to [448].
 This argument is given for an essentially identical problem by Hall and Tenenbaum [HaTe88],
 Section 4.6.
+
+[Related external Lean development](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos449.lean#L361).
 -/
-@[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos449.lean#L361", question]
+@[category research solved, AMS 11, question]
 theorem erdos_449 : ¬ (∀ ε : ℝ, 0 < ε →
       {n : ℕ | (r n : ℝ) < ε * (n.divisors.card : ℝ)}.HasDensity 1) := by sorry
 
 /-- For every $K > 0$, the set of $n$ with $r(n) > K\tau(n)$ contains a subset
-of positive natural density. -/
-@[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos449.lean#L309"]
+of positive natural density.
+
+[Related external Lean development](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos449.lean#L309).
+-/
+@[category research solved, AMS 11]
 theorem erdos_449.variants.positive_density :
     ∀ K : ℝ, 0 < K → ∃ S : Set ℕ, S.HasPosDensity ∧
       S ⊆ {n : ℕ | K * (n.divisors.card : ℝ) < (r n : ℝ)} := by sorry
