@@ -23,7 +23,10 @@ public import FormalConjecturesUtil
 Let f_d(n) be minimal such that, in any set of n points in ℝ^d, there exist at most f_d(n) pairs
 of points which are distance 1 apart. Estimate f_d(n).
 
-*Reference:* [erdosproblems.com/1085](https://www.erdosproblems.com/1085)
+*References:*
+- [erdosproblems.com/1085](https://www.erdosproblems.com/1085)
+- [Er46b] Erdős, P., *On sets of distances of n points*. Amer. Math. Monthly (1946), 248-250.
+- [Ope26] OpenAI, [*Planar Point Sets with Many Unit Distances*](https://cdn.openai.com/pdf/74c24085-19b0-4534-9c90-465b8e29ad73/unit-distance-proof.pdf) (2026)
 -/
 
 @[expose] public section
@@ -40,7 +43,17 @@ noncomputable def f (d n : ℕ) : ℕ := ⨆ (s : Finset (ℝ^ d)) (_ : s.card =
 
 -- TODO: Add erdos_1085.
 
-/-- Erdős showed $f_2(n) > n^{1+c/\log\log n}$ for some $c > 0$. -/
+/--
+Erdős showed $f_2(n) > n^{1+c/\log\log n}$ for some $c > 0$ ([Er46b], Theorem 2).
+
+Note: erdosproblems.com/1085 strengthened the lower bound to $n^{1+c}$ on
+2026-05-23. The strengthened bound has a public source: the disproof of the
+unit distance conjecture gives a fixed $\delta > 0$ with
+$f_2(n) \ge n^{1+\delta}$ for infinitely many $n$ ([Ope26], Theorem 1.1), and
+taking any $0 < c < \delta$ yields the strict inequality stated on the page.
+This entry keeps the historical statement, matching the page as it stood from
+2025-10-20 to 2026-05-23.
+-/
 @[category research solved, AMS 52]
 theorem erdos_1085.variants.lower_d2 :
     ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, (n : ℝ) ^ (1 + c / log (log n)) < f 2 n := by
