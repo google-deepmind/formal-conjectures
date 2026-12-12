@@ -15,6 +15,10 @@ class SourceSelection(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.project = Path(tmp.name)
+        # The workflow installs elan without a default. Subprocesses with cwd
+        # outside the checkout need the same explicit toolchain as the project.
+        pin = Path(__file__).resolve().parents[1] / "lean-toolchain"
+        (self.project / "lean-toolchain").write_bytes(pin.read_bytes())
         self.compat = self.project / "Compat"
         self.raw = self.project / "Raw"
         self.roots = [self.compat, self.raw]
