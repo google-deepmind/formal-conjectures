@@ -20,7 +20,7 @@ public import FormalConjecturesUtil
 /-!
 # Equational Theories
 
-*Reference:* [Equational Theories project site](https://teorth.github.io/equational_theories/implications/?677&finite)
+[EqTh1538] [Order-377 counterexample to Problem 8.1](https://github.com/teorth/equational_theories/issues/1538)
 -/
 
 @[expose] public section
@@ -58,15 +58,13 @@ theorem Finite.Equation255_not_implies_Equation677 :
     fun x ↦ by fin_cases x <;> rfl, of_decide_eq_false rfl⟩
 
 /-- **Equational Theories, Problem 8.1.** Does Equation 677 imply Equation 255 in every finite
-magma? The project tentatively conjectures that the answer is no; a false answer is equivalent to
-the existence of a finite countermodel satisfying Equation 677 but not Equation 255.
+magma?
 
-
-Discussion thread:
-https://leanprover.zulipchat.com/#narrow/channel/458659-Equational/topic/FINITE.3A.20677.20-.3E.20255 -/
-@[category research open, question, AMS 8]
+The answer is no. [EqTh1538] reports a magma of order $377$ that satisfies Equation 677
+and fails Equation 255. -/
+@[category research solved, question, AMS 8]
 theorem Finite.Equation677_implies_Equation255 :
-    ∀ (G : Type) (_ : Magma G), Finite G → Equation677 G → Equation255 G := by
+    ¬ ∀ (G : Type) (_ : Magma G), Finite G → Equation677 G → Equation255 G := by
   sorry
 
 end EquationalTheories_677_255
