@@ -77,7 +77,9 @@ theorem erdos_1022.variants.lt_two :
 Erdős originally conjectured, in this language, that $c_2=1$, which he reports in [Er71] was
 proved by Lovász.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000071"]
 theorem erdos_1022.variants.lovasz :
     IsGreatest {c : ℝ | SparseImpliesPropertyB 2 c} 1 := by
   sorry

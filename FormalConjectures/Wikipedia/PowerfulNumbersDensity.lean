@@ -84,7 +84,8 @@ O(x^{1/6 - \delta})?$$
 The answer is yes. Liu proved the exponent $121/860 + \varepsilon$ assuming the Riemann
 Hypothesis [SA26, §1], and the Riemann Hypothesis is proved [Al26].
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000032&version=1"]
 theorem error_term_improvement :
     ∃ δ > (0 : ℝ),
       (fun x : ℝ => (Q x : ℝ) - A * x ^ ((1 : ℝ) / 2) - B * x ^ ((1 : ℝ) / 3)) =O[atTop]
