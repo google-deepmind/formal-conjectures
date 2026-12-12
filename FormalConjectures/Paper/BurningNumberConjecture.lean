@@ -81,7 +81,9 @@ theorem burning_number_conjecture {V : Type} [Fintype V] (G : SimpleGraph V)
 The burning number of the path on `n ≥ 1` vertices is exactly `⌈√n⌉`, so the bound in the
 burning number conjecture cannot be improved.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000055"]
 theorem burning_number_conjecture.variants.path (n : ℕ) (hn : 1 ≤ n) :
     burningNumber (SimpleGraph.pathGraph n) = ⌈Real.sqrt n⌉₊ := by
   sorry
