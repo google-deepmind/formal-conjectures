@@ -37,13 +37,14 @@ open scoped Real
 Does every graph on $n$ vertices with $>\mathrm{ex}(n;C_4)$ edges contain $\gg n^{1/2}$ many
 copies of $C_4$?
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000059&version=1"]
 theorem erdos_60 :
-    ∃ c : ℝ, c > 0 ∧
+    ¬ (∃ c : ℝ, c > 0 ∧
       ∀ᶠ n : ℕ in atTop,
         ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],
           (extremalNumber n (cycleGraph 4) < G.edgeFinset.card) →
-          (c * Real.sqrt (n : ℝ) ≤ ({ H' : G.Subgraph | Nonempty (H'.coe ≃g cycleGraph 4) }.ncard : ℝ)) := by
+          (c * Real.sqrt (n : ℝ) ≤ ({ H' : G.Subgraph | Nonempty (H'.coe ≃g cycleGraph 4) }.ncard : ℝ))) := by
   sorry
 
 /- ## Variants and partial results -/
