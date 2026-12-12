@@ -107,14 +107,16 @@ theorem walkCount_zero_dimension (n : ℕ) : walkCount (n + 1) 0 = 0 := by
   apply Nat.eq_zero_of_le_zero
   simpa using walkCount_le (n + 1) 0
 
+def erdos_528.answer : ℕ → ℝ := by sorry
+
 /-- Let $f(n,k)$ count the number of self-avoiding walks of $n$ steps (beginning at
 the origin) in $\mathbb{Z}^k$ (i.e. those walks which do not intersect themselves).
 Determine $C_k=\lim_{n\to\infty}f(n,k)^{1/n}$.
 
 The dimension is positive; $\mathbb Z^0$ has no nontrivial walks. -/
-@[category research open, AMS 5 60]
+@[category research open, question value, AMS 5 60]
 theorem erdos_528 :
-    (answer(sorry) : ℕ → ℝ) ∈ {C | ∀ k : ℕ, 0 < k →
+    erdos_528.answer ∈ {C | ∀ k : ℕ, 0 < k →
       Tendsto (fun n : ℕ => (walkCount n k : ℝ) ^ (1 / (n : ℝ))) atTop (𝓝 (C k))} := by
   sorry
 
