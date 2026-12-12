@@ -215,49 +215,82 @@ theorem erdos_416.parts.ii :
     Filter.Tendsto (fun x => V x / erdos_416.parts.ii.answer x) atTop (𝓝 1) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let `V(x)` count the number of `n≤x` such that `ϕ(m)=n` is solvable.
 Pillai proved `V(x)=o(x)`.
 Ref: S. Sivasankaranarayana Pillai, _On some functions connected with $\phi(n)$_
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos416_TotientAsymptotic/Bridge_Erdos416_TotientAsymptotic.lean#L984"]
 theorem erdos_416.variants.Pillai : V =o[atTop] id := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let `V(x)` count the number of `n≤x` such that `ϕ(m)=n` is solvable.
 Erdős proved V(x)=x(logx)^(−1+o(1)).
 Ref: Erdős, P., _On the normal number of prime factors of $p-1$ and some related problems concerning Euler's $\varphi$-function._
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos416_TotientAsymptotic/Bridge_Erdos416_TotientAsymptotic.lean#L947"]
 theorem erdos_416.variants.Erdos : ∃ f : ℝ → ℝ, f =o[atTop] (1 : ℝ → ℝ) ∧
     ∀ᶠ x in Filter.atTop, V x = x * x.log ^ (-1 + f x) := by
   sorry
 
--- TODO: define the constant from the paper, 0.8178146... here and add it in the statement
-def erdos_416.variants.Maier_Pomerance.answer : ℝ := sorry
+namespace FordConstants
 
+/-- $a_j = (j + 1) \log(j + 1) - j \log j - 1$. -/
+noncomputable def a (j : ℕ) : ℝ := (j + 1 : ℝ) * Real.log (j + 1) - j * Real.log j - 1
+
+/-- $\rho \in (0, 1)$, the unique root of $\sum_{j \ge 1} a_j \rho^j = 1$. -/
+noncomputable def rho : ℝ :=
+  sInf {z : ℝ | 0 < z ∧ z < 1 ∧ (∑' j : ℕ, a (j + 1) * z ^ (j + 1)) = 1}
+
+/-- $\lambda = \log(1 / \rho)$. -/
+noncomputable def lam : ℝ := Real.log (1 / rho)
+
+/-- $\gamma = (\sum_{j \ge 1} j a_j \rho^j)^{-1}$. -/
+noncomputable def gamma : ℝ := (∑' j : ℕ, ((j + 1 : ℕ) : ℝ) * a (j + 1) * rho ^ (j + 1))⁻¹
+
+/-- Maier–Pomerance constant $C_1 = 1 / (2 \lambda) \approx 0.81781464\dots$. -/
+noncomputable def C₁ : ℝ := 1 / (2 * lam)
+
+/-- Ford's linear $L_3$ constant $C_2 = (1 + \log \lambda - \log \gamma - \lambda / 2) / \lambda \approx 2.17696874\dots$. -/
+noncomputable def C₂ : ℝ := (1 + Real.log lam - Real.log gamma - lam / 2) / lam
+
+/-- Ford's linear $L_4$ constant $C_3 = (\log \lambda - \log \gamma) / \lambda \approx 1.04133946\dots$. -/
+noncomputable def C₃ : ℝ := (Real.log lam - Real.log gamma) / lam
+
+end FordConstants
+
+noncomputable def erdos_416.variants.Maier_Pomerance.answer : ℝ := FordConstants.C₁
+
+set_option linter.style.formal_proof_palomar false in
 /--
 Let `V(x)` count the number of `n≤x` such that `ϕ(m)=n` is solvable.
 `V(x)=x/logx * e^((C+o(1))(log log log x)^2)`, for some explicit constant `C>0`.
 Ref:Maier, Helmut and Pomerance, Carl, _On the number of distinct values of Euler's $\phi$-function_.
 -/
-@[category research solved, question value, AMS 11]
+@[category research solved, question value, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos416_TotientAsymptotic/Bridge_Erdos416_TotientAsymptotic.lean#L831"]
 theorem erdos_416.variants.Maier_Pomerance :
     0 < erdos_416.variants.Maier_Pomerance.answer ∧ ∃ f : ℝ → ℝ, f =o[atTop] (1 : ℝ → ℝ) ∧
       ∀ᶠ x in Filter.atTop, (V x : ℝ) = x / x.log *
         (rexp <| (erdos_416.variants.Maier_Pomerance.answer + f x) * x.log.log.log ^ 2) := by
   sorry
 
--- TODO: add the constants `C₁, C₂, C₃` from the paper here
-def erdos_416.variants.Ford.answer : ℝ × ℝ × ℝ := sorry
+noncomputable def erdos_416.variants.Ford.answer : ℝ × ℝ × ℝ :=
+  (FordConstants.C₁, FordConstants.C₂, FordConstants.C₃)
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let `V(x)` count the number of `n≤x` such that `ϕ(m)=n` is solvable.
 `V(x) ≍ x/log x*e^(C_1*(log log log x − log log log log x)^2+C_2 log log log x − C_3 log log log log x)`
 Ref: Ford, Kevin, _The distribution of totients_.
 -/
-@[category research solved, question value, AMS 11]
+@[category research solved, question value, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos416_TotientAsymptotic/Bridge_Erdos416_TotientAsymptotic.lean#L799"]
 theorem erdos_416.variants.Ford :
     let (C₁, C₂, C₃) : ℝ × ℝ × ℝ := erdos_416.variants.Ford.answer
     0 < C₁ ∧ 0 < C₂ ∧ 0 < C₃ ∧
