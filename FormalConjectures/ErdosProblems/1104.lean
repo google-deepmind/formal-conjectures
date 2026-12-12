@@ -51,6 +51,7 @@ theorem erdos_1104.variants.lower :
         ≤ (triangleFreeMaxChromatic n : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Upper bound (Davies–Illingworth 2022).
 $$
@@ -59,7 +60,8 @@ $$
 where $f(n)$ denotes the maximum chromatic number of a triangle-free graph on
 $n$ vertices, formalized as `triangleFreeMaxChromatic n`.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos1104_Upper/Bridge_Erdos1104_Upper.lean#L419"]
 theorem erdos_1104.variants.upper :
     ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       (triangleFreeMaxChromatic n : ℝ)
