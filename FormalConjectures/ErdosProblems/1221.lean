@@ -186,32 +186,35 @@ theorem erdos_1221.variants.r_one :
       smallLambda 1 = ENNReal.ofReal (1 / Real.log 4) ∧ mu 1 = 2 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 De Bruijn and Erdős [dBEr49, (3.3)] proved that, for any $r\geq 1$,
 $$\Lambda_r \geq \frac{1}{\log(1+1/r)}.$$
 Here $\Lambda_r$ is as in `bigLambda`, with no normalisation by $r$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos1221_DeBruijnErdos/Bridge_Erdos1221.lean"]
 theorem erdos_1221.variants.bigLambda_ge {r : ℕ} (hr : 1 ≤ r) :
     ENNReal.ofReal (1 / Real.log (1 + 1 / (r : ℝ))) ≤ bigLambda r := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 De Bruijn and Erdős [dBEr49, (4.3)] proved that, for any $r\geq 1$,
 $$\lambda_r \leq \frac{r}{r+1}\frac{1}{\log(1+1/r)}.$$
 Here $\lambda_r$ is as in `smallLambda`, with no normalisation by $r$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos1221_DeBruijnErdos/Bridge_Erdos1221.lean"]
 theorem erdos_1221.variants.smallLambda_le {r : ℕ} (hr : 1 ≤ r) :
     smallLambda r ≤
       ENNReal.ofReal ((r : ℝ) / ((r : ℝ) + 1) * (1 / Real.log (1 + 1 / (r : ℝ)))) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 De Bruijn and Erdős [dBEr49, §1 and (5.7)] proved that, for any $r\geq 1$,
 $$\mu_r \geq 1+\frac{1}{r}.$$
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos1221_DeBruijnErdos/Bridge_Erdos1221.lean"]
 theorem erdos_1221.variants.mu_ge {r : ℕ} (hr : 1 ≤ r) :
     ENNReal.ofReal (1 + 1 / (r : ℝ)) ≤ mu r := by
   sorry
