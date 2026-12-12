@@ -54,6 +54,8 @@ def classifiedLineCounts (n : ℕ) : Set ℕ :=
     (Set.Icc (k * (n - k) - k.choose 2 + 1) (n.choose 2) \
       {n.choose 2 - 1, n.choose 2 - 3})
 
+def erdos_606.answer : ℕ → Set ℕ := classifiedLineCounts
+
 /--
 Given any $n$ distinct points in $\mathbb{R}^2$ let $f(n)$ count the number of distinct
 lines determined by these points. For all sufficiently large $n$, what are the possible
@@ -62,8 +64,8 @@ values of $f(n)$?
 A question of Grünbaum. Solved (for all sufficiently large $n$) completely by Erdős
 and Salamon [ErSa88].
 -/
-@[category research solved, AMS 5 52]
-theorem erdos_606 : possibleLineCounts =ᶠ[Filter.atTop] answer(classifiedLineCounts) := by
+@[category research solved, question value, AMS 5 52]
+theorem erdos_606 : possibleLineCounts =ᶠ[Filter.atTop] erdos_606.answer := by
   sorry
 
 /--
