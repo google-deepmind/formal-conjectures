@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Finite generation of the cohomology of finite-dimensional Hopf algebras
@@ -76,6 +78,8 @@ finite-dimensional modules, as the module docstring of
   Rep. (2019), 663–693; "asked by a number of mathematicians", p. 664.
 -/
 
+@[expose] public section
+
 open Bialgebra
 open scoped ModuleCat.Algebra
 
@@ -120,7 +124,9 @@ theorem cohomology_finite_of_isCocomm [Coalgebra.IsCocomm k A] (M : ModuleCat.{u
 /-- **Evens–Venkov.** For a finite group $G$ and a field $k$, the cohomology ring
 $H^*(G, k) = \mathrm{Ext}^*_{k[G]}(k, k)$ of the group algebra $k[G]$ is a finitely generated
 $k$-algebra. -/
-@[category research solved, AMS 16 20]
+@[category research solved, AMS 16 20,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000031&version=1"]
 theorem cohomologyRing_finiteType_monoidAlgebra (G : Type u) [Group G] [Finite G] :
     Algebra.FiniteType k (cohomologyRing k (MonoidAlgebra k G)) := by
   sorry

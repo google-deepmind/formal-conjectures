@@ -16,6 +16,11 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+meta import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination
+meta import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity
+meta import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Petersen
+meta import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue
+meta import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 
 /-!
 # Testing Graph Invariants
@@ -56,16 +61,9 @@ abbrev HouseGraph : SimpleGraph (Fin 5) :=
 /-- K4: Complete graph on 4 vertices. -/
 abbrev K4 : SimpleGraph (Fin 4) := completeGraph (Fin 4)
 
-/-- Petersen Graph on 10 vertices. -/
-abbrev PetersenGraph : SimpleGraph (Fin 10) :=
-  SimpleGraph.fromEdgeSet {
-    -- Outer Cycle
-    s(0, 1), s(1, 2), s(2, 3), s(3, 4), s(4, 0),
-    -- Spokes
-    s(0, 5), s(1, 6), s(2, 7), s(3, 8), s(4, 9),
-    -- Inner Star
-    s(5, 7), s(7, 9), s(9, 6), s(6, 8), s(8, 5)
-  }
+/-- Petersen Graph on 10 vertices (the Kneser graph `K(5,2)` from
+`FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Petersen`). -/
+abbrev PetersenGraph : SimpleGraph PetersenVertex := petersenGraph
 
 /-- C6: Cycle graph on 6 vertices. -/
 abbrev C6 : SimpleGraph (Fin 6) := cycleGraph 6
@@ -124,7 +122,7 @@ theorem house_order : Fintype.card ↥(⊤ : Subgraph HouseGraph).verts = 5 := b
 
 @[category test, AMS 5]
 theorem house_size : HouseGraph.edgeFinset.card = 6 := by
-  sorry --this was previously proven using `native_decide`
+  decide +native
 
 @[category test, AMS 5]
 theorem house_szeged : szegedIndex HouseGraph = 24 := by
@@ -171,7 +169,7 @@ theorem house_matching : matchingNumber HouseGraph = 2 := by
 
 @[category test, AMS 5]
 theorem house_residue : residue HouseGraph = 2 := by
-  sorry --this was previously proven using `native_decide`
+  unfold residue; decide +native
 
 @[category test, AMS 5]
 theorem house_annihilation : annihilationNumber HouseGraph = 3 := by
@@ -276,7 +274,7 @@ theorem K4_matching : matchingNumber K4 = 2 := by
 
 @[category test, AMS 5]
 theorem K4_residue : residue K4 = 1 := by
-  sorry --this was previously proven using `native_decide`
+  unfold residue; decide +native
 
 @[category test, AMS 5]
 theorem K4_annihilation : annihilationNumber K4 = 2 := by
@@ -295,7 +293,7 @@ theorem petersen_indep : α(PetersenGraph) = 4 := by
 
 @[category test, AMS 5]
 theorem petersen_dom : dominationNumber PetersenGraph = 3 := by
-  sorry --this was previously proven using `native_decide`
+  rw [dom_num_eq_computable]; decide +native
 
 @[category test, AMS 5]
 theorem petersen_avg_dist : averageDistance PetersenGraph = 5/3 := by
@@ -305,7 +303,8 @@ theorem petersen_avg_dist : averageDistance PetersenGraph = 5/3 := by
 
 @[category test, AMS 5]
 theorem petersen_diameter : ediam PetersenGraph = 2 := by
-  sorry --this was previously proven using `native_decide`
+  rw [ediam_eq_computable PetersenGraph (by decide)]
+  exact_mod_cast (by decide +native : computable_ediam PetersenGraph = 2)
 
 @[category test, AMS 5]
 theorem petersen_radius : radius PetersenGraph = 2 := by
@@ -314,7 +313,36 @@ theorem petersen_radius : radius PetersenGraph = 2 := by
 
 @[category test, AMS 5]
 theorem petersen_girth : PetersenGraph.girth = 5 := by
-  sorry
+  have hfive : cycleGraph 5 ⊑ PetersenGraph := by
+    let vertices : Fin 5 → PetersenVertex :=
+      ![⟨{0, 1}, by decide⟩, ⟨{2, 3}, by decide⟩, ⟨{0, 4}, by decide⟩,
+        ⟨{1, 2}, by decide⟩, ⟨{3, 4}, by decide⟩]
+    have hinj : Function.Injective vertices := by decide +kernel
+    have hadj : ∀ a b, (cycleGraph 5).Adj a b → PetersenGraph.Adj (vertices a) (vertices b) := by
+      decide +kernel
+    exact ⟨⟨⟨vertices, fun h => hadj _ _ h⟩, hinj⟩⟩
+  obtain ⟨_, w, hw, hwlength⟩ := (cycleGraph_isContained_iff (by decide)).1 hfive
+  refine le_antisymm ((girth_le_length hw).trans_eq hwlength) ?_
+  obtain ⟨v, p, hp, hlength⟩ := exists_girth_eq_length.mpr (fun h => h _ hw)
+  rw [hlength]
+  by_contra! hshort
+  have := hp.three_le_length
+  rcases (show p.length = 3 ∨ p.length = 4 by omega) with hthree | hfour
+  · obtain ⟨f⟩ := (cycleGraph_isContained_iff (n := 3) (by decide)).2 ⟨v, p, hp, hthree⟩
+    have hnoTriangle : ∀ a b c : PetersenVertex,
+        PetersenGraph.Adj a b → PetersenGraph.Adj b c → PetersenGraph.Adj c a → False := by
+      decide +kernel
+    exact hnoTriangle (f 0) (f 1) (f 2)
+      (f.toHom.map_rel (by decide)) (f.toHom.map_rel (by decide)) (f.toHom.map_rel (by decide))
+  · obtain ⟨f⟩ := (cycleGraph_isContained_iff (n := 4) (by decide)).2 ⟨v, p, hp, hfour⟩
+    have hnoSquare : ∀ a b c d : PetersenVertex,
+        PetersenGraph.Adj a b → PetersenGraph.Adj b c → PetersenGraph.Adj c d →
+        PetersenGraph.Adj d a → a ≠ c → b ≠ d → False := by
+      decide +kernel
+    exact hnoSquare (f 0) (f 1) (f 2) (f 3)
+      (f.toHom.map_rel (by decide)) (f.toHom.map_rel (by decide))
+      (f.toHom.map_rel (by decide)) (f.toHom.map_rel (by decide))
+      (f.injective.ne (by decide)) (f.injective.ne (by decide))
 
 open scoped Classical in
 @[category test, AMS 5]
@@ -324,7 +352,7 @@ theorem petersen_order : Fintype.card ↥(⊤ : Subgraph PetersenGraph).verts = 
 
 @[category test, AMS 5]
 theorem petersen_size : PetersenGraph.edgeFinset.card = 15 := by
-  sorry --this was previously proven using `native_decide`
+  decide +native
 
 @[category test, AMS 5]
 theorem petersen_szeged : szegedIndex PetersenGraph = 135 := by
@@ -350,40 +378,40 @@ theorem petersen_avg_deg : averageDegree PetersenGraph = 3 := by
 theorem petersen_matching : matchingNumber PetersenGraph = 5 := by
   classical
   have hbdd : BddAbove (Set.image (fun M : Subgraph PetersenGraph => (M.edgeSet.toFinset.card : ℝ)) {M | M.IsMatching}) := by
-    refine ⟨(Fintype.card (Fin 10) : ℝ), ?_⟩
+    refine ⟨(Fintype.card PetersenVertex : ℝ), ?_⟩
     rintro x ⟨M, hM, rfl⟩
-    show (M.edgeSet.toFinset.card : ℝ) ≤ Fintype.card (Fin 10)
+    show (M.edgeSet.toFinset.card : ℝ) ≤ Fintype.card PetersenVertex
     have hb := matching_card_bound PetersenGraph M hM
-    exact_mod_cast (by omega : M.edgeSet.toFinset.card ≤ Fintype.card (Fin 10))
+    exact_mod_cast (by omega : M.edgeSet.toFinset.card ≤ Fintype.card PetersenVertex)
   unfold matchingNumber
   apply le_antisymm
   · apply csSup_le (Set.Nonempty.image _ ⟨⊥, by simp [Subgraph.IsMatching]⟩)
     rintro x ⟨M, hM, rfl⟩
     show (M.edgeSet.toFinset.card : ℝ) ≤ 5
     have hb := matching_card_bound PetersenGraph M hM
-    simp only [Fintype.card_fin] at hb
+    simp only [card_petersenVertex] at hb
     exact_mod_cast (by omega : M.edgeSet.toFinset.card ≤ 5)
   · apply le_csSup hbdd
-    refine ⟨PetersenGraph.subgraphOfAdj (show PetersenGraph.Adj 0 5 by decide) ⊔ PetersenGraph.subgraphOfAdj (show PetersenGraph.Adj 1 6 by decide) ⊔ PetersenGraph.subgraphOfAdj (show PetersenGraph.Adj 2 7 by decide) ⊔ PetersenGraph.subgraphOfAdj (show PetersenGraph.Adj 3 8 by decide) ⊔ PetersenGraph.subgraphOfAdj (show PetersenGraph.Adj 4 9 by decide), ?_, ?_⟩
+    refine ⟨PetersenGraph.subgraphOfAdj (show PetersenGraph.Adj (⟨{0, 1}, by decide⟩ : PetersenVertex) (⟨{2, 3}, by decide⟩ : PetersenVertex) by decide) ⊔ PetersenGraph.subgraphOfAdj (show PetersenGraph.Adj (⟨{0, 2}, by decide⟩ : PetersenVertex) (⟨{3, 4}, by decide⟩ : PetersenVertex) by decide) ⊔ PetersenGraph.subgraphOfAdj (show PetersenGraph.Adj (⟨{0, 3}, by decide⟩ : PetersenVertex) (⟨{1, 4}, by decide⟩ : PetersenVertex) by decide) ⊔ PetersenGraph.subgraphOfAdj (show PetersenGraph.Adj (⟨{0, 4}, by decide⟩ : PetersenVertex) (⟨{1, 2}, by decide⟩ : PetersenVertex) by decide) ⊔ PetersenGraph.subgraphOfAdj (show PetersenGraph.Adj (⟨{1, 3}, by decide⟩ : PetersenVertex) (⟨{2, 4}, by decide⟩ : PetersenVertex) by decide), ?_, ?_⟩
     · apply Subgraph.IsMatching.sup
       · apply Subgraph.IsMatching.sup
         · apply Subgraph.IsMatching.sup
           · exact (Subgraph.IsMatching.subgraphOfAdj _).sup (Subgraph.IsMatching.subgraphOfAdj _)
-              (by rw [support_subgraphOfAdj, support_subgraphOfAdj]; simp [Set.disjoint_left])
+              (by rw [support_subgraphOfAdj, support_subgraphOfAdj]; (simp [Set.disjoint_left]; decide))
           · exact Subgraph.IsMatching.subgraphOfAdj _
           · apply Set.disjoint_of_subset (Subgraph.support_subset_verts _) (Subgraph.support_subset_verts _)
-            simp [Subgraph.verts_sup, subgraphOfAdj_verts, Set.disjoint_left]
+            (simp [Subgraph.verts_sup, subgraphOfAdj_verts, Set.disjoint_left]; decide)
         · exact Subgraph.IsMatching.subgraphOfAdj _
         · apply Set.disjoint_of_subset (Subgraph.support_subset_verts _) (Subgraph.support_subset_verts _)
-          simp [Subgraph.verts_sup, subgraphOfAdj_verts, Set.disjoint_left]
+          (simp [Subgraph.verts_sup, subgraphOfAdj_verts, Set.disjoint_left]; decide)
       · exact Subgraph.IsMatching.subgraphOfAdj _
       · apply Set.disjoint_of_subset (Subgraph.support_subset_verts _) (Subgraph.support_subset_verts _)
-        simp [Subgraph.verts_sup, subgraphOfAdj_verts, Set.disjoint_left]
-    · simp
+        (simp [Subgraph.verts_sup, subgraphOfAdj_verts, Set.disjoint_left]; decide)
+    · simp; norm_cast
 
 @[category test, AMS 5]
 theorem petersen_residue : residue PetersenGraph = 3 := by
-  sorry --this was previously proven using `native_decide`
+  unfold residue; decide +native
 
 @[category test, AMS 5]
 theorem petersen_annihilation : annihilationNumber PetersenGraph = 5 := by
@@ -421,7 +449,24 @@ theorem C6_radius : radius C6 = 3 := by
 
 @[category test, AMS 5]
 theorem C6_girth : C6.girth = 6 := by
-  sorry
+  have hcycle := cycleGraph.isCycle_cycle (n := 3)
+  refine le_antisymm (by simpa [C6, cycleGraph.length_cycle] using girth_le_length hcycle) ?_
+  obtain ⟨v, p, hp, hlength⟩ := exists_girth_eq_length.mpr (fun h => h _ hcycle)
+  rw [hlength]
+  by_contra! hshort
+  have heven := ((cycleGraph.bicoloring_of_even 6 (by decide)).even_length_iff_congr p).2 Iff.rfl
+  have hfour : p.length = 4 := by
+    obtain ⟨k, hk⟩ := heven
+    have := hp.three_le_length
+    omega
+  obtain ⟨f⟩ := (cycleGraph_isContained_iff (n := 4) (by decide)).2 ⟨v, p, hp, hfour⟩
+  have hnoSquare : ∀ a b c d : Fin 6,
+      C6.Adj a b → C6.Adj b c → C6.Adj c d → C6.Adj d a → a ≠ c → b ≠ d → False := by
+    decide +kernel
+  exact hnoSquare (f 0) (f 1) (f 2) (f 3)
+    (f.toHom.map_rel (by decide)) (f.toHom.map_rel (by decide))
+    (f.toHom.map_rel (by decide)) (f.toHom.map_rel (by decide))
+    (f.injective.ne (by decide)) (f.injective.ne (by decide))
 
 open scoped Classical in
 @[category test, AMS 5]
@@ -482,7 +527,7 @@ theorem C6_matching : matchingNumber C6 = 3 := by
 
 @[category test, AMS 5]
 theorem C6_residue : residue C6 = 2 := by
-  sorry --this was previously proven using `native_decide`
+  unfold residue; decide +native
 
 @[category test, AMS 5]
 theorem C6_annihilation : annihilationNumber C6 = 3 := by
@@ -617,7 +662,7 @@ theorem Star5_matching : matchingNumber Star5 = 1 := by
 
 @[category test, AMS 5]
 theorem Star5_residue : residue Star5 = 5 := by
-  sorry --this was previously proven using `native_decide`
+  unfold residue; decide +native
 
 @[category test, AMS 5]
 theorem Star5_annihilation : annihilationNumber Star5 = 5 := by
