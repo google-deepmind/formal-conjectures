@@ -63,12 +63,14 @@ theorem erdos_94.variants.sum_multiplicity (P : Finset ℝ²) :
     ∑ u ∈ distanceSet P, distanceMultiplicity P u = P.card.choose 2 :=
   sum_distanceMultiplicity P
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Lefmann and Theile [LeTh95] prove a stronger version of this question, that
 $$\sum_i f(u_i)^2 \ll n^3$$
 under the weaker assumption that no three points are on a line.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/Erdos94_NoThreeOnLine/Bridge_Erdos94_NoThreeOnLine.lean"]
 theorem erdos_94.variants.no_three_on_a_line : ∃ C > (0 : ℝ), ∀ P : Finset ℝ²,
     NonTrilinear (P : Set ℝ²) →
     ∑ u ∈ distanceSet P, (distanceMultiplicity P u : ℝ) ^ 2 ≤ C * (P.card : ℝ) ^ 3 := by
