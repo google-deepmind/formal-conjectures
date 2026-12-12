@@ -50,6 +50,12 @@ from `x`.
 def IsAccumulationPoint (x : ℝ) (s : ℕ → ℝ) : Prop :=
   x ∈ closure (Set.range s \ {x})
 
+/-- The accumulation points of a sequence form the derived set of its range. -/
+@[category API, AMS 54]
+theorem isAccumulationPoint_iff_mem_derivedSet {x : ℝ} {s : ℕ → ℝ} :
+    IsAccumulationPoint x s ↔ x ∈ derivedSet (Set.range s) :=
+  mem_closure_iff_clusterPt.trans accPt_principal_iff_clusterPt.symm
+
 /--
 If a point `x` is an accumulation point of a sequence `s_0, s_1, ...` then
 there is a subsequence of `s` that tends to `x`
@@ -76,13 +82,47 @@ theorem isAccumulationPoint_exists_subsequence_tendsto
   · exact hyI n (Finset.mem_range.2 hn) hyx rfl
   · exact hcon n hn hyU
 
-/--
-The sequence `(3/2)^n` is equidistributed modulo `1`.
--/
+/-- The sequence $(3/2)^n$ is equidistributed modulo $1$ (Kuipers–Niederreiter, Chapter 1,
+after Corollary 4.2). This would force every point of $[0,1]$ to be an accumulation point. -/
 @[category research open, AMS 11]
 theorem isEquidistributedModuloOne_three_halves_pow :
     IsEquidistributedModuloOne (fun n => (3 / 2 : ℝ)^n) := by
   sorry
+
+open Set in
+/-- Equidistribution of $(3/2)^n$ would give every point of $[0,1]$ as an accumulation
+point of its fractional parts, including both endpoints. -/
+@[category textbook, AMS 11 54]
+theorem isAccumulationPoint_three_halves_pow_eq_Icc_of_equidistributed
+    (h : type_of% isEquidistributedModuloOne_three_halves_pow) :
+    {x | IsAccumulationPoint x (fun n => Int.fract <| (3 / 2 : ℝ)^n)} = Icc 0 1 := by
+  let f (n : ℕ) := Int.fract ((3 / 2 : ℝ) ^ n)
+  have hp : Perfect (Icc (0 : ℝ) 1) := by
+    rw [← closure_Ioo zero_ne_one]
+    exact isOpen_Ioo.perfect_closure
+  suffices hd : closure (range f) = Icc 0 1 by
+    change {x | IsAccumulationPoint x f} = _
+    rw [show {x | IsAccumulationPoint x f} = derivedSet (range f) from
+      Set.ext fun _ => isAccumulationPoint_iff_mem_derivedSet, ← derivedSet_closure, hd]
+    exact (perfect_iff_eq_derivedSet.mp hp).symm
+  refine Subset.antisymm (closure_minimal (range_subset_iff.mpr fun _ =>
+    ⟨Int.fract_nonneg _, (Int.fract_lt_one _).le⟩) isClosed_Icc) ?_
+  rw [← closure_Ioo zero_ne_one]
+  refine closure_minimal ?_ isClosed_closure
+  intro x hx
+  refine mem_closure_iff_nhds.mpr fun U hU => ?_
+  obtain ⟨a, b, ⟨ha, hb⟩, hsub⟩ := mem_nhds_iff_exists_Ioo_subset.mp
+    (Filter.inter_mem hU (isOpen_Ioo.mem_nhds hx))
+  obtain ⟨d, hd, hdb⟩ := exists_between hb
+  have hi := (Icc_subset_Ioo ha hdb).trans hsub
+  have ht := h x d hd.le (hi.trans (inter_subset_right.trans Ioo_subset_Icc_self))
+  have hpos : (0 : ℝ) < (d - x) / (1 - 0) := by simpa using hd
+  obtain ⟨n, hn⟩ := (ht.eventually (lt_mem_nhds hpos)).exists
+  obtain ⟨m, hm⟩ : ((Finset.range n).filter fun m => f m ∈ Icc x d).Nonempty :=
+    Finset.card_pos.mp <| Nat.pos_of_ne_zero fun h0 => by
+      change 0 < (((Finset.range n).filter fun m => f m ∈ Icc x d).card : ℝ) / n at hn
+      simp only [h0, Nat.cast_zero, zero_div, lt_irrefl] at hn
+  exact ⟨f m, (hi (Finset.mem_filter.mp hm).2).1, m, rfl⟩
 
 open Filter Set in
 /-- It is not true that for every transcendental number `x` the sequence `x * (3 / 2) ^ n` is
@@ -187,20 +227,16 @@ theorem fract_three_halves_pow_injective :
     show (3 : ZMod 2) = 1 from rfl] at hmod
   simp at hmod
 
-/--
-There is an accumulation point of the sequence `(3/2)^n` modulo `1`: its values are pairwise
-distinct and lie in `[0, 1]`, so they have an accumulation point by compactness.
--/
+/-- The fractional parts of $(3/2)^n$ have an accumulation point by injectivity and
+compactness of $[0,1]$. -/
 @[category test, AMS 11]
 theorem isAccumulationPoint_three_halves_pow_exists :
     ∃ p, (IsAccumulationPoint p (fun n => Int.fract <| (3 / 2 : ℝ)^n)) := by
-  have hinf : (Set.range fun n : ℕ => Int.fract ((3 / 2 : ℝ) ^ n)).Infinite :=
-    Set.infinite_range_of_injective fract_three_halves_pow_injective
-  have hsub : (Set.range fun n : ℕ => Int.fract ((3 / 2 : ℝ) ^ n)) ⊆ Set.Icc 0 1 := by
-    rintro _ ⟨n, rfl⟩
-    exact ⟨Int.fract_nonneg _, (Int.fract_lt_one _).le⟩
-  obtain ⟨x, -, hx⟩ := hinf.exists_accPt_of_subset_isCompact isCompact_Icc hsub
-  exact ⟨x, mem_closure_iff_clusterPt.2 (accPt_principal_iff_clusterPt.1 hx)⟩
+  have hinf := Set.infinite_range_of_injective fract_three_halves_pow_injective
+  obtain ⟨x, -, hx⟩ := hinf.exists_accPt_of_subset_isCompact
+    (isCompact_Icc (a := (0 : ℝ)) (b := 1))
+    (Set.range_subset_iff.mpr fun _ => ⟨Int.fract_nonneg _, (Int.fract_lt_one _).le⟩)
+  exact ⟨x, isAccumulationPoint_iff_mem_derivedSet.mpr hx⟩
 
 open Filter Set in
 /-- The sequence $(3/2)^n$ has infinitely many accumulation points modulo $1$ [Vij40]. -/
