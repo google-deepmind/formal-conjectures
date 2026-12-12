@@ -136,7 +136,8 @@ theorem vojta_projective_space (hn : 1 ≤ n) (F : Fin q → MvPolynomial (Fin (
 /-- **Vojta's conjecture for $\mathbb{P}^1$** is a theorem: for curves of genus $0$ it follows from
 Roth's theorem (discussion after [Vo11, Conjecture 14.6]); compare the formulation of Roth's
 theorem in [Vo11, Theorem 3.5] and its extension to algebraic $\alpha_v$ in [Vo11, Theorem 3.3]. -/
-@[category research solved, AMS 11 14]
+@[category research solved, AMS 11 14, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-25-000022"]
 theorem vojta_projective_space.variants.projective_line
     (F : Fin q → MvPolynomial (Fin 2) K)
     (hF : ∀ j, ∃ d, 0 < d ∧ (F j).IsHomogeneous d) (hD : IsStrictNormalCrossings F)
@@ -152,7 +153,8 @@ exceptional set that is a finite union of proper linear subspaces. Hyperplanes a
 position [Vo11, Definition 7.1] exactly when any at most $n + 1$ of the $a_j$ are linearly
 independent. For hyperplanes this is the same as normal crossings (discussion after
 [Vo11, Conjecture 14.2]). -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-25-000022"]
 theorem vojta_projective_space.variants.schmidt_subspace (hn : 1 ≤ n)
     (a : Fin q → Fin (n + 1) → K)
     (ha : ∀ J : Finset (Fin q), J.card ≤ n + 1 → LinearIndependent K (fun j : J ↦ a j))
