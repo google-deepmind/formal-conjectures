@@ -20,7 +20,20 @@ public import FormalConjecturesUtil
 /-!
 # Köthe conjecture
 
-*Reference:* [Wikipedia](https://en.wikipedia.org/wiki/K%C3%B6the_conjecture)
+Köthe's conjecture asks whether the sum of two nil left ideals of a ring is nil. Krempa showed that
+it is equivalent to several matrix forms. The conjecture is false [Ad26, ABM26, GKV26].
+
+*References:*
+* [Wikipedia](https://en.wikipedia.org/wiki/K%C3%B6the_conjecture)
+* [Ad26] T. Adamczewski, *Machine-checked disproof of the Köthe conjecture in Lean 4*,
+  <https://github.com/tadamcz/koethe> (2026).
+* [ABM26] T. Adamczewski, B. Böhmler and R. Marczinzik, *A counterexample to Köthe's conjecture
+  and a question of Rowen*, [arXiv:2609.07996](https://arxiv.org/abs/2609.07996) (2026).
+* [GKV26] B. Greenfeld, B. King and L. Vendramin, *The Köthe conjecture via point modules*,
+  [arXiv:2609.15080](https://arxiv.org/abs/2609.15080) (2026).
+* [Kr72] J. Krempa, *Logical connections between some open problems concerning nil rings*,
+  Fund. Math. 76 (1972), 121-130,
+  [doi:10.4064/fm-76-2-121-130](https://doi.org/10.4064/fm-76-2-121-130).
 -/
 
 @[expose] public section
@@ -110,53 +123,106 @@ theorem IsNil.map_mulRight {L : Ideal R} (hL : IsNil L) (y : R) :
   refine ⟨k + 1, ?_⟩
   rw [LinearMap.mulRight_apply, pow_succ, ← mul_assoc, mul_pow_mul, hk, mul_zero, zero_mul]
 
-/-- The **Köthe conjecture**: In any ring, the sum of two nil left ideals is nil. -/
-@[category research open, AMS 16]
-theorem KotheConjecture (I J : Ideal R) (hI : IsNil I) (hJ : IsNil J) : IsNil (I + J) := by
-  sorry
+/-! ### Statements
 
-/-- The **Köthe conjecture**: every left nil radical is contained in the Köthe radical. -/
-@[category research open, AMS 16]
-theorem KotherConjecture.variants.le_KotherRadical {I : Ideal R} (hI : IsNil I) :
-    (I : Set R) ⊆ KotheRadical R := by
-  sorry
+The conjecture and its equivalent forms are false. Each positive form is a `Prop` below, and the
+theorem is its negation, so that the implications between the forms can still be stated. -/
+
+/-- The Köthe conjecture for rings in universe `u`: in any ring, the sum of two nil left ideals is
+nil. -/
+def KotheConjectureStatement : Prop :=
+  ∀ {R : Type u} [Ring R] (I J : Ideal R), IsNil I → IsNil J → IsNil (I + J)
+
+/-- The form of the Köthe conjecture, for rings in universe `u`, that every nil left ideal is
+contained in the Köthe radical. -/
+def LeKotheRadicalStatement : Prop :=
+  ∀ {R : Type u} [Ring R] {I : Ideal R}, IsNil I → (I : Set R) ⊆ KotheRadical R
 
 open scoped Classical in
+/-- The matrix form of the Köthe conjecture, for rings in universe `u` and index types in universe
+`v`: for any nil ideal `I` of `R`, the matrix ideal `M_n(I)` is a nil ideal of `M_n(R)`. -/
+def GeneralMatrixStatement : Prop :=
+  ∀ {R : Type u} [Ring R] {I : TwoSidedIdeal R}, IsNil I →
+    ∀ (n : Type v) [Fintype n], IsNil (matrix n I)
+
+/-- The `2 × 2` matrix form of the Köthe conjecture, for rings in universe `u`: for any nil ideal
+`I` of `R`, the matrix ideal `M_2(I)` is a nil ideal of `M_2(R)`. -/
+def TwoByTwoMatrixStatement : Prop :=
+  ∀ {R : Type u} [Ring R] {I : TwoSidedIdeal R}, IsNil I → IsNil (matrix (Fin 2) I)
+
+open scoped Classical in
+/-- The form of the Köthe conjecture, for rings in universe `u` and index types in universe `v`,
+that the Köthe radical of `M_n(R)` is the ideal `M_n(Nil*(R))`. -/
+def MatrixOverKotheRadicalStatement : Prop :=
+  ∀ {R : Type u} [Ring R] (n : Type v) [Fintype n], matrix n (Nil* R) = Nil* (Matrix n n R)
+
+/-- The **Köthe conjecture**: in any ring, the sum of two nil left ideals is nil.
+
+This is false. Adamczewski, Böhmler and Marczinzik [ABM26] construct, over any countable field
+$F$, a nil algebra $N$ such that the two column ideals of $M_2(N)$ are nil left ideals of
+$M_2(F1 + N)$ whose sum is not nil. Greenfeld, King and Vendramin [GKV26] give an independent
+counterexample. The formal proof derives it from `KotherConjecture.variants.general_matrix` and the
+implication `KotherConjecture.variants.general_matrix_of_KotheConjecture` [Kr72]. -/
+@[category research solved, AMS 16, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000015&version=1"]
+theorem KotheConjecture : ¬ KotheConjectureStatement.{u} := by
+  sorry
+
+/-- The **Köthe conjecture**: every nil left ideal is contained in the Köthe radical.
+
+This is false, since it implies the general matrix form
+(`KotherConjecture.variants.general_matrix_of_le_KotherRadical`, through
+`KotherConjecture.variants.KotheConjecture_of_le_KotherRadical` [Kr72]), which [Ad26] refutes. -/
+@[category research solved, AMS 16, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000015&version=1"]
+theorem KotherConjecture.variants.le_KotherRadical : ¬ LeKotheRadicalStatement.{u} := by
+  sorry
+
 /-- The **Köthe conjecture**: for any nil ideal `I` of `R`, the matrix ideal `M_n(I)` is a nil ideal
-of the matrix ring `M_n(R)`. -/
-@[category research open, AMS 16]
-theorem KotherConjecture.variants.general_matrix {I : TwoSidedIdeal R} (hI : IsNil I)
-    (n : Type*) [Fintype n] : IsNil (matrix n I) := by
+of the matrix ring `M_n(R)`.
+
+This is false. Adamczewski [Ad26] gives a Lean 4 disproof of this statement, found by a
+pre-release version of GPT-6 Astra in an Epoch AI evaluation run. It gives a nil ideal `I` of an
+algebra over $\overline{\mathbb{F}_2}$ and a $2 \times 2$ matrix with entries in `I` that is not
+nilpotent. [ABM26] gives a human-written account over any countable field. -/
+@[category research solved, AMS 16, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000015&version=1"]
+theorem KotherConjecture.variants.general_matrix : ¬ GeneralMatrixStatement.{u, v} := by
   sorry
 
 /-- The **Köthe conjecture**: for any nil ideal `I` of `R`, the matrix ideal `M_2(I)` is a nil ideal
-of the matrix ring `M_2(R)`. -/
-@[category research open, AMS 16]
-theorem KotherConjecture.variants.two_by_two_matrix {I : TwoSidedIdeal R} (hI : IsNil I) :
-    IsNil (matrix (Fin 2) I) := by
+of the matrix ring `M_2(R)`.
+
+This is false: the counterexamples of [Ad26] and [ABM26] are $2 \times 2$ matrices. The formal
+proof derives it from `KotherConjecture.variants.general_matrix` through
+`KotherConjecture.variants.general_matrix_of_two_by_two_matrix` [Kr72]. -/
+@[category research solved, AMS 16, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000015&version=1"]
+theorem KotherConjecture.variants.two_by_two_matrix : ¬ TwoByTwoMatrixStatement.{u} := by
   sorry
 
-open scoped Classical in
 /-- The **Köthe conjecture**: for any finite index type `n`, the Köthe radical of the matrix
-ring `M_n(R)` is the ideal `M_n(Nil*(R))` of matrices with entries in the Köthe radical of `R`. -/
-@[category research open, AMS 16]
-theorem KotherConjecture.variants.matrixOver_KotherRadical (n : Type*) [Fintype n] :
-    matrix n (Nil* R) = Nil* (Matrix n n R) := by
+ring `M_n(R)` is the ideal `M_n(Nil*(R))` of matrices with entries in the Köthe radical of `R`.
+
+This is false, since it implies the general matrix form
+(`KotherConjecture.variants.general_matrix_of_matrixOver_KotherRadical` [Kr72]), which [Ad26]
+refutes. -/
+@[category research solved, AMS 16, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000015&version=1"]
+theorem KotherConjecture.variants.matrixOver_KotherRadical :
+    ¬ MatrixOverKotheRadicalStatement.{u, v} := by
   sorry
 
 /-
 ### Relations between the different formulations
 
-All the formulations of the Köthe conjecture above are known to be equivalent (Krempa). We record
-here the implications that have a short formal proof. In particular each of
-`KotheConjecture`, `KotherConjecture.variants.le_KotherRadical`,
-`KotherConjecture.variants.two_by_two_matrix` and
-`KotherConjecture.variants.matrixOver_KotherRadical` implies
-`KotherConjecture.variants.general_matrix`, so that a counterexample to the latter immediately
-yields counterexamples to all the others.
+All the formulations of the Köthe conjecture above are equivalent (Krempa). We record here the
+implications that have a short formal proof. In particular each of `KotheConjectureStatement`,
+`LeKotheRadicalStatement`, `TwoByTwoMatrixStatement` and `MatrixOverKotheRadicalStatement` implies
+`GeneralMatrixStatement`, so the counterexample to the latter [Ad26] refutes all the others.
 
-The implication `KotherConjecture.variants.general_matrix → KotheConjecture` (also due to Krempa)
-is not formalized here.
+The implication `GeneralMatrixStatement → KotheConjectureStatement` (also due to Krempa) is not
+formalized here.
 -/
 
 section ColumnIdeal
@@ -221,7 +287,7 @@ end ColumnIdeal
 /-- If the Köthe conjecture holds (for rings in universe `w`), then a finite sum of nil left
 ideals is nil. -/
 @[category API, AMS 16]
-theorem isNil_iSup_of_kotheConjecture (h : type_of% @KotheConjecture.{w}) {S : Type w} [Ring S]
+theorem isNil_iSup_of_kotheConjecture (h : KotheConjectureStatement.{w}) {S : Type w} [Ring S]
     {ι : Type*} [Fintype ι] {L : ι → Ideal S} (hL : ∀ i, IsNil (L i)) :
     IsNil (⨆ i, L i) := by
   rw [← Finset.sup_univ_eq_iSup]
@@ -234,8 +300,8 @@ theorem isNil_iSup_of_kotheConjecture (h : type_of% @KotheConjecture.{w}) {S : T
 formulation for rings in universe `u` and index types in universe `v`. -/
 @[category research solved, AMS 16]
 theorem KotherConjecture.variants.general_matrix_of_KotheConjecture
-    (h : type_of% @KotheConjecture.{max u v}) :
-    type_of% @KotherConjecture.variants.general_matrix.{u, v} := by
+    (h : KotheConjectureStatement.{max u v}) :
+    GeneralMatrixStatement.{u, v} := by
   classical
   intro R _ I hI n _ M hM
   exact isNil_iSup_of_kotheConjecture h (fun j => isNil_columnIdeal hI j) M
@@ -244,8 +310,8 @@ theorem KotherConjecture.variants.general_matrix_of_KotheConjecture
 /-- If every nil left ideal is contained in the Köthe radical, then the Köthe conjecture holds. -/
 @[category research solved, AMS 16]
 theorem KotherConjecture.variants.KotheConjecture_of_le_KotherRadical
-    (h : type_of% @KotherConjecture.variants.le_KotherRadical.{u}) :
-    type_of% @KotheConjecture.{u} := by
+    (h : LeKotheRadicalStatement.{u}) :
+    KotheConjectureStatement.{u} := by
   intro R _ I J hI hJ x hx
   rw [Submodule.add_eq_sup, Submodule.mem_sup] at hx
   obtain ⟨y, hy, z, hz, rfl⟩ := hx
@@ -254,8 +320,8 @@ theorem KotherConjecture.variants.KotheConjecture_of_le_KotherRadical
 /-- The Köthe conjecture implies that every nil left ideal is contained in the Köthe radical. -/
 @[category research solved, AMS 16]
 theorem KotherConjecture.variants.le_KotherRadical_of_KotheConjecture
-    (h : type_of% @KotheConjecture.{u}) :
-    type_of% @KotherConjecture.variants.le_KotherRadical.{u} := by
+    (h : KotheConjectureStatement.{u}) :
+    LeKotheRadicalStatement.{u} := by
   intro R _ I hI
   -- The union of all nil left ideals is a nil two-sided ideal.
   let K : TwoSidedIdeal R := .mk' {x | ∃ L : Ideal R, IsNil L ∧ x ∈ L}
@@ -281,15 +347,15 @@ theorem KotherConjecture.variants.le_KotherRadical_of_KotheConjecture
 then the general matrix formulation holds. -/
 @[category research solved, AMS 16]
 theorem KotherConjecture.variants.general_matrix_of_le_KotherRadical
-    (h : type_of% @KotherConjecture.variants.le_KotherRadical.{max u v}) :
-    type_of% @KotherConjecture.variants.general_matrix.{u, v} :=
+    (h : LeKotheRadicalStatement.{max u v}) :
+    GeneralMatrixStatement.{u, v} :=
   general_matrix_of_KotheConjecture (KotheConjecture_of_le_KotherRadical h)
 
 /-- The general matrix formulation of the Köthe conjecture trivially implies the `2 × 2` one. -/
 @[category test, AMS 16]
 theorem KotherConjecture.variants.two_by_two_matrix_of_general_matrix
-    (h : type_of% @KotherConjecture.variants.general_matrix.{u, 0}) :
-    type_of% @KotherConjecture.variants.two_by_two_matrix.{u} := by
+    (h : GeneralMatrixStatement.{u, 0}) :
+    TwoByTwoMatrixStatement.{u} := by
   intro R _ I hI
   convert h hI (Fin 2)
 
@@ -330,7 +396,7 @@ end MatrixTransfer
 `M_m(I)` implies nilness of `M_{2m}(I)`, using `M_2(M_m(R)) ≃ M_{2m}(R)`. -/
 @[category API, AMS 16]
 theorem isNil_matrix_prod_of_two_by_two_matrix
-    (h : type_of% @KotherConjecture.variants.two_by_two_matrix.{u}) {R : Type u} [Ring R]
+    (h : TwoByTwoMatrixStatement.{u}) {R : Type u} [Ring R]
     {m : Type} [Fintype m] [DecidableEq m] {I : TwoSidedIdeal R}
     (hm : IsNil (TwoSidedIdeal.matrix m I)) : IsNil (TwoSidedIdeal.matrix (Fin 2 × m) I) := by
   intro M hM
@@ -344,8 +410,8 @@ the general matrix formulation (Krempa): one first deduces the case of `2 ^ k ×
 by induction and then embeds `M_n(R)` in a corner of `M_{2 ^ k}(R)`. -/
 @[category research solved, AMS 16]
 theorem KotherConjecture.variants.general_matrix_of_two_by_two_matrix
-    (h : type_of% @KotherConjecture.variants.two_by_two_matrix.{u}) :
-    type_of% @KotherConjecture.variants.general_matrix.{u, v} := by
+    (h : TwoByTwoMatrixStatement.{u}) :
+    GeneralMatrixStatement.{u, v} := by
   classical
   intro R _ I hI n _
   have key : ∀ k, IsNil (TwoSidedIdeal.matrix (Fin (k + 1) → Fin 2) I) := by
@@ -366,8 +432,8 @@ theorem KotherConjecture.variants.general_matrix_of_two_by_two_matrix
 the general matrix formulation. -/
 @[category research solved, AMS 16]
 theorem KotherConjecture.variants.general_matrix_of_matrixOver_KotherRadical
-    (h : type_of% @KotherConjecture.variants.matrixOver_KotherRadical.{u, v}) :
-    type_of% @KotherConjecture.variants.general_matrix.{u, v} := by
+    (h : MatrixOverKotheRadicalStatement.{u, v}) :
+    GeneralMatrixStatement.{u, v} := by
   classical
   intro R _ I hI n _
   refine (isNil_kotheRadical (Matrix n n R)).mono ?_
@@ -378,8 +444,8 @@ theorem KotherConjecture.variants.general_matrix_of_matrixOver_KotherRadical
 the Köthe radical of matrix rings. -/
 @[category research solved, AMS 16]
 theorem KotherConjecture.variants.matrixOver_KotherRadical_of_general_matrix
-    (h : type_of% @KotherConjecture.variants.general_matrix.{u, v}) :
-    type_of% @KotherConjecture.variants.matrixOver_KotherRadical.{u, v} := by
+    (h : GeneralMatrixStatement.{u, v}) :
+    MatrixOverKotheRadicalStatement.{u, v} := by
   classical
   intro R _ n _
   refine le_antisymm (le_sSup (h (isNil_kotheRadical R) n)) ?_

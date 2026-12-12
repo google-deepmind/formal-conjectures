@@ -46,7 +46,8 @@ theorem erdos_81 :
 
 /-- Chen, Erdős, and Ordman [CEO94] have shown that any split graph can be partitioned
 into $\frac{3}{16}n^2+O(n)$ many cliques. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-29-000006"]
 theorem erdos_81.variants.split :
     ∃ C : ℝ, ∀ n : ℕ, ∀ G : SimpleGraph (Fin n), G.IsSplitGraph →
       ∃ P : Finset (Finset (Fin n)), G.IsCliqueEdgePartition P ∧
