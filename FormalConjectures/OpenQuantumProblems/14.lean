@@ -241,7 +241,56 @@ theorem tough_error_models.variants.upper_bound (e n : ℕ) (he : 1 ≤ e) (hen 
     ∃ E : Submodule ℂ (Op n), Module.finrank ℂ E = e ∧
       ∀ C : Submodule ℂ (Hilb n), CorrectsErrors C E →
         Module.finrank ℂ C ≤ ⌈(n : ℝ) / e⌉₊ := by
-  sorry
+  let k := ⌈(n : ℝ) / e⌉₊
+  -- Put the coordinate vectors into e blocks of size at most k, padding with zeros.
+  obtain ⟨f⟩ : Nonempty (Fin n ↪ Fin k × Fin e) := Function.Embedding.nonempty_of_card_le (by
+    simp only [Fintype.card_prod, Fintype.card_fin]
+    exact_mod_cast (div_le_iff₀ (by positivity : (0 : ℝ) < e)).mp (Nat.le_ceil ((n : ℝ) / e)))
+  let v := Function.extend f (fun j => EuclideanSpace.single j (1 : ℂ)) 0
+  let V (i : Fin e) := Submodule.span ℂ (Set.range fun a : Fin k => v (a, i))
+  let P (i : Fin e) := (V i).starProjection
+  let S := Submodule.span ℂ (Set.range P)
+  -- Extend the span of the projections to dimension e, even if some blocks are empty.
+  have extend (d : ℕ) (hd : Module.finrank ℂ S ≤ d) (hd' : d ≤ n ^ 2) :
+      ∃ E : Submodule ℂ (Op n), S ≤ E ∧ Module.finrank ℂ E = d := by
+    induction d, hd using Nat.le_induction with
+    | base => exact ⟨S, le_rfl, rfl⟩
+    | succ d _ ih =>
+      obtain ⟨E, hSE, hE⟩ := ih (by omega)
+      have dim : Module.finrank ℂ (Op n) = n ^ 2 := by
+        rw [← (LinearMap.toContinuousLinearMap (𝕜 := ℂ) (E := Hilb n) (F' := Hilb n)).finrank_eq,
+          Module.finrank_linearMap, finrank_euclideanSpace_fin, sq]
+      obtain ⟨T, hT⟩ := E.exists_of_finrank_lt (by rw [hE, dim]; omega)
+      have ht : T ∉ E := by simpa using hT 1 one_ne_zero
+      exact ⟨_, hSE.trans le_sup_left, by rw [Submodule.finrank_sup_span_singleton ht, hE]⟩
+  obtain ⟨E, hSE, hE⟩ := extend e (by simpa using! finrank_range_le_card (R := ℂ) P) hen
+  refine ⟨E, hE, fun C hC => ?_⟩
+  rcases eq_or_ne C ⊥ with rfl | h
+  · simp
+  obtain ⟨x, hx, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot h
+  obtain ⟨j, hj⟩ : ∃ j, x j ≠ 0 := by contrapose! hx0; ext j; exact hx0 j
+  let i := (f j).2
+  have hp : P i ∈ E := hSE (Submodule.subset_span (Set.mem_range_self i))
+  obtain ⟨c, hc⟩ := hC _ hp _ hp
+  have hc0 : c ≠ 0 := by
+    rintro rfl
+    have hz : P i * C.starProjection = 0 := by
+      apply (CStarRing.star_mul_self_eq_zero_iff _).mp
+      simpa [star_mul, (isSelfAdjoint_starProjection C).star_eq, mul_assoc] using hc
+    have hpx := DFunLike.congr_fun hz x
+    rw [mul_apply_eq_comp, Submodule.starProjection_eq_self_iff.mpr hx] at hpx
+    have ho := ((V i).starProjection_apply_eq_zero_iff.mp hpx) _
+      (Submodule.subset_span (Set.mem_range_self (f j).1))
+    simp [v, i, f.injective.extend_apply, EuclideanSpace.inner_single_left, hj] at ho
+  -- Knill–Laflamme makes this nonzero block projection injective on the code.
+  refine le_trans (LinearMap.finrank_le_finrank_of_injective
+    (f := (V i).orthogonalProjectionOnto.toLinearMap.domRestrict C) ?_) ?_
+  · intro y z hyz
+    have hyz' : P i y = P i z := congrArg Subtype.val hyz
+    have hv (u : C) : C.starProjection (star (P i) (P i u)) = c • (u : Hilb n) := by
+      simpa [ContinuousLinearMap.mul_def] using DFunLike.congr_fun hc (u : Hilb n)
+    exact Subtype.ext (smul_right_injective _ hc0 (by dsimp; rw [← hv, ← hv, hyz']))
+  · simpa using! finrank_range_le_card (R := ℂ) (fun a : Fin k => v (a, i))
 
 /-- Knill, Laflamme and Viola, Theorem 4, for an $e$-dimensional error model containing the
 identity: the products $A^* B$ span a $*$-closed space of dimension $D \le e^2$ containing the
