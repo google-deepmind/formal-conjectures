@@ -52,14 +52,81 @@ theorem erdos_105 :
       ∃ p ∈ A, ∃ q ∈ A, p ≠ q ∧ ∀ b ∈ B, b ∉ line[ℝ, p, q] := by
   sorry
 
+/-- The set $A$ of the counterexample to `erdos_105.variants.sub_four` (Core_65536, see below). -/
+def subFourA : List (ℤ × ℤ) :=
+  [(168, 0), (280, 560), (280, 140), (420, 630), (360, 240), (504, 672), (280, -280), (420, 0),
+    (840, 840), (0, -840)]
+
+/-- The set $B$ of the counterexample to `erdos_105.variants.sub_four`, with the two extra
+points $(0, 0)$ and $(1, 0)$. -/
+def subFourB : List (ℤ × ℤ) :=
+  [(0, 420), (840, 3360), (336, 336), (280, 0), (420, 315), (-840, -2520), (0, 0), (1, 0)]
+
 /--
 A construction of Hickerson shows that this fails with $n-2$.
+
+The proof below uses the counterexample to `erdos_105.variants.sub_four`, with two more points
+added to $B$.
 -/
 @[category research solved, AMS 5 52]
 theorem erdos_105.variants.hickerson : ¬ ∀ A B : Finset ℝ², Disjoint A B →
     A.card = B.card + 2 → ¬ Collinear ℝ (A : Set ℝ²) →
     ∃ p ∈ A, ∃ q ∈ A, p ≠ q ∧ ∀ b ∈ B, b ∉ line[ℝ, p, q] := by
-  sorry
+  let pt (p : ℤ × ℤ) : ℝ² := !₂[(p.1 : ℝ), p.2]
+  have hpt : Function.Injective pt := fun p q h => by
+    have h0 := congr_arg (· 0) h; have h1 := congr_arg (· 1) h
+    simp [pt] at h0 h1
+    exact Prod.ext (by exact_mod_cast h0) (by exact_mod_cast h1)
+  -- `pt b` lies on the line through `pt p` and `pt q` iff the cross product vanishes.
+  have iff_cross (p q b : ℤ × ℤ) (hpq : p ≠ q) : pt b ∈ line[ℝ, pt p, pt q] ↔
+      (q.1 - p.1) * (b.2 - p.2) - (q.2 - p.2) * (b.1 - p.1) = 0 := by
+    rw [mem_affineSpan_pair_iff_exists_lineMap_eq, ← Int.cast_inj (α := ℝ)]
+    push_cast
+    constructor
+    · rintro ⟨r, hr⟩
+      have h0 := congr_arg (· 0) hr; have h1 := congr_arg (· 1) hr
+      simp [pt, AffineMap.lineMap_apply] at h0 h1
+      linear_combination ((q.2 : ℝ) - p.2) * h0 - ((q.1 : ℝ) - p.1) * h1
+    · intro h
+      have hD : ((q.1 : ℝ) - p.1) ^ 2 + ((q.2 : ℝ) - p.2) ^ 2 ≠ 0 := fun hD => hpq <| Prod.ext
+        (by exact_mod_cast (sub_eq_zero.1 (by nlinarith : (q.1 : ℝ) - p.1 = 0)).symm)
+        (by exact_mod_cast (sub_eq_zero.1 (by nlinarith : (q.2 : ℝ) - p.2 = 0)).symm)
+      set t := (((b.1 : ℝ) - p.1) * (q.1 - p.1) + (b.2 - p.2) * (q.2 - p.2)) /
+        (((q.1 : ℝ) - p.1) ^ 2 + (q.2 - p.2) ^ 2) with ht
+      have ht0 : t * ((q.1 : ℝ) - p.1) + p.1 = b.1 := by
+        rw [ht, div_mul_eq_mul_div, div_add' _ _ _ hD, div_eq_iff hD]
+        linear_combination ((q.2 : ℝ) - p.2) * h
+      have ht1 : t * ((q.2 : ℝ) - p.2) + p.2 = b.2 := by
+        rw [ht, div_mul_eq_mul_div, div_add' _ _ _ hD, div_eq_iff hD]
+        linear_combination (p.1 - (q.1 : ℝ)) * h
+      refine ⟨t, ?_⟩
+      ext i
+      fin_cases i
+      · simpa [pt, AffineMap.lineMap_apply] using ht0
+      · simpa [pt, AffineMap.lineMap_apply] using ht1
+  have key : subFourA.all (fun p => subFourA.all fun q => p == q || subFourB.any fun b =>
+      (q.1 - p.1) * (b.2 - p.2) - (q.2 - p.2) * (b.1 - p.1) == 0) = true := by decide +kernel
+  simp only [List.all_eq_true, Bool.or_eq_true, beq_iff_eq, List.any_eq_true] at key
+  intro h
+  obtain ⟨x, hx, y, hy, hxy, hB⟩ :=
+    h (subFourA.toFinset.image pt) (subFourB.toFinset.image pt)
+    (by rw [Finset.disjoint_image hpt]; decide +kernel)
+    (by rw [Finset.card_image_of_injective _ hpt, Finset.card_image_of_injective _ hpt]
+        decide +kernel)
+    (fun hcol => by
+      have := (iff_cross (168, 0) (280, 560) (280, 140) (by decide)).1
+        (hcol.mem_affineSpan_of_mem_of_ne
+          (Finset.mem_coe.2 (Finset.mem_image_of_mem _ (by decide +kernel)))
+          (Finset.mem_coe.2 (Finset.mem_image_of_mem _ (by decide +kernel)))
+          (Finset.mem_coe.2 (Finset.mem_image_of_mem _ (by decide +kernel))) (hpt.ne (by decide)))
+      norm_num at this)
+  obtain ⟨p, hp, rfl⟩ := Finset.mem_image.1 hx
+  obtain ⟨q, hq, rfl⟩ := Finset.mem_image.1 hy
+  have hpq : p ≠ q := fun e => hxy (e ▸ rfl)
+  rcases key p (List.mem_toFinset.1 hp) q (List.mem_toFinset.1 hq) with e | ⟨b, hb, hc⟩
+  · exact hpq e
+  · exact hB (pt b) (Finset.mem_image_of_mem pt (List.mem_toFinset.2 hb))
+      ((iff_cross p q b hpq).2 hc)
 
 /--
 A result independently proved by Beck [Be83] and Szemerédi and Trotter [SzTr83] (see [211])
