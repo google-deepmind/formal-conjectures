@@ -103,6 +103,7 @@ theorem a_6 : a 6 = -8 := by
   rw [a, h, hM]
   eval_det
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Conjecture: $a(n) = 0$ if and only if $p_n \equiv 3 \pmod 4$.
 - _Zhi-Wei Sun_, Aug 13 2013
@@ -110,7 +111,7 @@ Conjecture: $a(n) = 0$ if and only if $p_n \equiv 3 \pmod 4$.
 Proved in the OEIS Open project, see T. Adamczewski, OEIS Open: How many conjectures can
 language models turn into theorems?, [arXiv:2608.11941](https://arxiv.org/abs/2608.11941).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/OEIS_226163/Bridge_OEIS_226163.lean"]
 theorem conjecture (n : ℕ) (hn : 2 ≤ n) :
     a n = 0 ↔ Nat.nth Nat.Prime (n - 1) % 4 = 3 := by
   sorry
