@@ -53,9 +53,9 @@ Here this is expressed as $a_n\geq c^{2^n}$ infinitely often for some $c>1$.
 The zero-based indexing changes the critical root by a square, preserving this question.
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/AItoBit/formal-conjectures/blob/2a18dc351bdf5a45d75c232c79c9f609e177b13d/Erdos265Proof.lean"]
-theorem erdos_265 : answer(False) ↔ ∃ a : ℕ → ℕ, IsRationalPair a ∧
-    ∃ c : ℝ, 1 < c ∧ ∃ᶠ n : ℕ in atTop, c ^ 2 ^ n ≤ (a n : ℝ) := by
+  "https://github.com/AItoBit/formal-conjectures/blob/2a18dc351bdf5a45d75c232c79c9f609e177b13d/Erdos265Proof.lean", question]
+theorem erdos_265 : ¬ (∃ a : ℕ → ℕ, IsRationalPair a ∧
+    ∃ c : ℝ, 1 < c ∧ ∃ᶠ n : ℕ in atTop, c ^ 2 ^ n ≤ (a n : ℝ)) := by
   sorry
 
 /--
@@ -66,10 +66,10 @@ The exponent uses $n+1$ because the source indexes the sequence from $1$.
 The limsup is taken in the extended reals to include unbounded sequences.
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/AItoBit/formal-conjectures/blob/2a18dc351bdf5a45d75c232c79c9f609e177b13d/Erdos265Proof.lean"]
-theorem erdos_265.variants.limsup : answer(False) ↔ ∃ a : ℕ → ℕ, IsRationalPair a ∧
+  "https://github.com/AItoBit/formal-conjectures/blob/2a18dc351bdf5a45d75c232c79c9f609e177b13d/Erdos265Proof.lean", question]
+theorem erdos_265.variants.limsup : ¬ (∃ a : ℕ → ℕ, IsRationalPair a ∧
     1 < atTop.limsup (fun n : ℕ ↦
-      (Real.rpow (a n : ℝ) (1 / (2 : ℝ) ^ (n + 1)) : EReal)) := by
+      (Real.rpow (a n : ℝ) (1 / (2 : ℝ) ^ (n + 1)) : EReal))) := by
   sorry
 
 /--
