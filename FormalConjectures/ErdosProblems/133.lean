@@ -84,14 +84,16 @@ theorem erdos_133.variants.lower_bound : ∀ ε : ℝ, 0 < ε →
     ∀ᶠ n : ℕ in atTop, (1 - ε) * √n ≤ f n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Hanson and Seyffarth [HaSe84] proved that $f(n)\leq (\sqrt{2}+o(1))\sqrt{n}$. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos133_FurediSeress_PaperLib/Bridge_Erdos133.lean"]
 theorem erdos_133.variants.hanson_seyffarth : ∀ ε : ℝ, 0 < ε →
     ∀ᶠ n : ℕ in atTop, (f n : ℝ) ≤ (√2 + ε) * √n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Füredi and Seress [FuSe94] proved that $f(n)\leq (\frac{2}{\sqrt{3}}+o(1))\sqrt{n}$. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos133_FurediSeress_PaperLib/Bridge_Erdos133.lean"]
 theorem erdos_133.variants.furedi_seress : ∀ ε : ℝ, 0 < ε →
     ∀ᶠ n : ℕ in atTop, (f n : ℝ) ≤ (2 / √3 + ε) * √n := by
   sorry
