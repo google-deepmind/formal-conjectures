@@ -62,6 +62,7 @@ theorem FugledeConjecture.variants.dim_2 :
     ¬ FugledeConjectureFor 2 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Fuglede's conjecture** fails in every dimension $n \geq 3$: for each such $n$ there is a bounded
 subset of $\mathbb{R}^n$ with positive Lebesgue measure that is spectral but does not tile
@@ -69,7 +70,8 @@ $\mathbb{R}^n$ by translation, or that tiles $\mathbb{R}^n$ by translation but i
 (Note that counterexamples in lower dimensions would also disprove the conjecture in higher
 dimensions.)
 -/
-@[category research solved, AMS 42 46 47]
+@[category research solved, AMS 42 46 47, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Fuglede_Dim3Plus/Bridge_Fuglede_Dim3Plus.lean#L310"]
 theorem FugledeConjecture.variants.dim_3_or_higher (n : ℕ) (hn : 3 ≤ n) :
     ¬ FugledeConjectureFor n := by
   sorry
