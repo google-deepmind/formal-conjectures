@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 1040, part (ii)
@@ -24,6 +26,8 @@ import FormalConjecturesUtil
 - [EHP58] Erdős, P., Herzog, F., and Piranian, G., *Metric properties of polynomials*.
   J. Analyse Math. 6 (1958), 125–148, Problem 4, p. 135.
 -/
+
+@[expose] public section
 
 namespace Erdos1040
 
@@ -64,9 +68,8 @@ In particular, is $\mu(F)=0$ whenever the transfinite diameter of $F$ is $\geq 1
 -/
 @[category research solved, AMS 30,
   formal_proof using lean4 at
-    "https://github.com/WoshuaJolk/jig-verifier/blob/a23af0a9a7a426a97d5b7efd8ccc2a5a4f5eaa7c/Submissions/Erdos1040CapacityPolynomialSublevels/CapacityOne.lean"]
-theorem erdos_1040.parts.ii : answer(True) ↔
-    ∀ F : Set ℂ, IsClosed F → F.Infinite →
+    "https://github.com/WoshuaJolk/jig-verifier/blob/a23af0a9a7a426a97d5b7efd8ccc2a5a4f5eaa7c/Submissions/Erdos1040CapacityPolynomialSublevels/CapacityOne.lean", question]
+theorem erdos_1040.parts.ii : ∀ F : Set ℂ, IsClosed F → F.Infinite →
       1 ≤ transfiniteDiameter F → polynomialSublevelInfimum F = 0 := by
   sorry
 
