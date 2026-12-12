@@ -110,11 +110,12 @@ Here $A$ ranges over infinite sum-free sets, and the maximum is read as the supr
 theorem erdos_876.parts.ii : maxRecipSum = erdos_876.parts.ii.answer := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős [Er62c, Theorem I] proved that a sum-free set has density zero (restated as
 [DEM99, Theorem 1]).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos876_DensityZero/Bridge_Erdos876_DensityZero.lean"]
 theorem erdos_876.variants.density_zero (A : Set ℕ) (hA : A.Infinite) (hs : IsSubsetSumFree A) :
     A.HasDensity 0 := by
   sorry
