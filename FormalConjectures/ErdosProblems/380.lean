@@ -474,25 +474,16 @@ theorem mainTarget_iff_sup_ratio :
   · intro h
     simpa using (h.mul hfactor).congr' heq
 
-/-- The ratio in the external proof is equivalent to the exact proposition exported here. -/
-@[category API, AMS 11]
-theorem answer_iff_mainTarget_iff_sup_ratio :
-    (answer(True) ↔ MainTarget) ↔
-      Tendsto (fun x : ℝ => supCoveredCount x / supRepeatedPrimeCount x)
-        atTop (nhds 1) := by
-  simpa using mainTarget_iff_sup_ratio
-
-
 /-- This matches the external theorem's asymptotic-equivalence form, not just its ratio form. -/
 @[category API, AMS 11]
-theorem answer_iff_mainTarget_iff_sup_equivalent :
-    (answer(True) ↔ MainTarget) ↔
+theorem mainTarget_iff_sup_equivalent :
+    MainTarget ↔
       Asymptotics.IsEquivalent atTop supCoveredCount supRepeatedPrimeCount := by
   have hne : ∀ᶠ x : ℝ in atTop, supRepeatedPrimeCount x ≠ 0 := by
     filter_upwards [eventually_ge_atTop (1 : ℝ)] with x hx
     rw [supRepeatedPrimeCount_eq_add_one hx]
     positivity
-  exact answer_iff_mainTarget_iff_sup_ratio.trans
+  exact mainTarget_iff_sup_ratio.trans
     (Asymptotics.isEquivalent_iff_tendsto_one hne).symm
 
 
@@ -503,14 +494,14 @@ are contained in at least one bad interval. Is it true that
 $$B(x)\sim \#\{ n\leq x: P(n)^2\mid n\},$$
 where $P(n)$ is the largest prime factor of $n$?
 
-Tao [Ta26c] has proved this asymptotic.
+Tao [Ta26c] has proved this asymptotic. See also
+[the external Lean development](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos380.lean#L67-L69).
 
 Intervals are positive and nonempty. The integer $1$ is not bad because it has no prime factors.
 The witness interval for a counted integer may extend beyond $x$.
 -/
-@[category research solved, AMS 11,
-  formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos380.lean#L63"]
-theorem erdos_380 : answer(True) ↔ MainTarget := by
+@[category research solved, question, AMS 11]
+theorem erdos_380 : MainTarget := by
   sorry
 
 end Erdos380
