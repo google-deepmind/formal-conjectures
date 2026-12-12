@@ -68,11 +68,12 @@ theorem bondy_conjecture :
         P.support.length + 1 ≤ k := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The case $k = 1$ is Dirac's theorem. The condition reads $\delta(G) \geq n/2$, and no path in
 $G - V(C)$ can hold a vertex, so a longest cycle covers every vertex.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/BondyLongestCycles_One/Bridge_BondyLongestCycles_One.lean"]
 theorem bondy_conjecture.variants.one {G : SimpleGraph V} [DecidableRel G.Adj]
     (hG : IsKConnected G 1) (hd : ((Fintype.card V : ℝ)) / 2 ≤ G.minDegree)
     {a : V} (C : G.Walk a a) (hC : C.IsCycle) (hlong : C.length = G.circumference)
