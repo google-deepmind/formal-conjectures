@@ -84,4 +84,49 @@ theorem sierpinski_egyptian_fraction_conjecture {n : ℕ} (hn : 2 ≤ n) :
     HasSierpinskiDecomposition n := by
   sorry
 
+/-- Multiplicative scaling: if `HasSierpinskiDecomposition d` and `d ∣ n` with `0 < n`, then
+`HasSierpinskiDecomposition n`. -/
+@[category API, AMS 11]
+theorem hasSierpinskiDecomposition_of_dvd {d n : ℕ} (hd : HasSierpinskiDecomposition d)
+    (hdvd : d ∣ n) (hn : 0 < n) : HasSierpinskiDecomposition n := by
+  obtain ⟨x, y, z, hx, hy, hz, heq⟩ := hd
+  obtain ⟨k, rfl⟩ := hdvd
+  have hk : 1 ≤ k := by
+    by_contra h
+    have : k = 0 := by omega
+    simp [this] at hn
+  refine ⟨x * k, y * k, z * k, by nlinarith, by nlinarith, by nlinarith, ?_⟩
+  have hk0 : (k : ℚ) ≠ 0 := by positivity
+  push_cast
+  calc (5 : ℚ) / (d * k) = ((5 : ℚ) / d) / k := by ring
+    _ = (1 / x + 1 / y + 1 / z) / k := by rw [heq]
+    _ = 1 / (x * k) + 1 / (y * k) + 1 / (z * k) := by ring
+
+/-- Every integer $n \ge 2$ with $n \not\equiv 1 \pmod 5$ admits a Sierpiński decomposition. -/
+@[category textbook, AMS 11]
+theorem sierpinski_of_mod_five_ne_one {n : ℕ} (hn : 2 ≤ n) (h5 : n % 5 ≠ 1) :
+    HasSierpinskiDecomposition n := by
+  have hmod : n % 5 = 0 ∨ n % 5 = 2 ∨ n % 5 = 3 ∨ n % 5 = 4 := by omega
+  rcases hmod with h0 | h2 | h3 | h4
+  · exact hasSierpinskiDecomposition_of_dvd sierpinski_small_cases.2.2.2
+      (Nat.dvd_of_mod_eq_zero h0) (by omega)
+  · set x := (2 * n + 1) / 5
+    have hx5 : 5 * x = 2 * n + 1 := by omega
+    have hx1 : 1 ≤ x := by omega
+    refine ⟨x, x, n * x, hx1, hx1, by nlinarith, ?_⟩
+    have hx5q : (5 : ℚ) * x = 2 * n + 1 := by exact_mod_cast hx5
+    push_cast; field_simp; linear_combination hx5q
+  · set x := (n + 2) / 5
+    have hx5 : 5 * x = n + 2 := by omega
+    have hx1 : 1 ≤ x := by omega
+    refine ⟨x, n * x, n * x, hx1, by nlinarith, by nlinarith, ?_⟩
+    have hx5q : (5 : ℚ) * x = n + 2 := by exact_mod_cast hx5
+    push_cast; field_simp; linear_combination hx5q
+  · set x := (n + 1) / 5
+    have hx5 : 5 * x = n + 1 := by omega
+    have hx1 : 1 ≤ x := by omega
+    refine ⟨x, 2 * n * x, 2 * n * x, hx1, by nlinarith, by nlinarith, ?_⟩
+    have hx5q : (5 : ℚ) * x = n + 1 := by exact_mod_cast hx5
+    push_cast; field_simp; linear_combination 2 * hx5q
+
 end SierpinskiEgyptianFractionConjecture
