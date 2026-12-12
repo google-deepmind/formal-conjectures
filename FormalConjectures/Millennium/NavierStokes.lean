@@ -313,4 +313,105 @@ theorem navier_stokes_breakdown_periodic (nu : ℝ) (hnu : nu > 0) :
     ¬ (∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f v p) := by
   sorry
 
+/-! ## Tests of the solution classes -/
+
+/-- The zero flow solves equations (1)–(3) and (6) with zero data and zero force. -/
+@[category test, AMS 35]
+theorem navierStokesExistenceAndSmoothness_zero (nu : ℝ) :
+    NavierStokesExistenceAndSmoothness (n := n) nu 0 0 0 0 where
+  navier_stokes x t _ := by simp
+  div_free x t _ := divergence_zero x
+  initial_condition _ := rfl
+  velocity_smooth := contDiffOn_const
+  pressure_smooth := contDiffOn_const
+
+/-- The uniformly accelerated flow $v(x, t) = t e$ with pressure $p(x, t) = -\langle e, x \rangle$
+solves equations (1)–(3) and (6) with zero data and zero force, for every $e$. -/
+@[category test, AMS 35]
+theorem navierStokesExistenceAndSmoothness_accel (nu : ℝ) (e : ℝ^n) :
+    NavierStokesExistenceAndSmoothness nu 0 0 (fun _ t => t • e) (fun x _ => -⟪e, x⟫_ℝ) where
+  navier_stokes x t ht := by
+    have hd : derivWithin (fun s : ℝ => s • e) (Ici 0) t = e := by
+      have h : HasDerivWithinAt (fun s : ℝ => s • e) ((1 : ℝ) • e) (Ici 0) t :=
+        ((hasDerivAt_id t).smul_const e).hasDerivWithinAt
+      rw [h.derivWithin (uniqueDiffOn_Ici 0 t ht), one_smul]
+    simp [hd, gradient_neg_inner_const_left]
+  div_free x t _ := divergence_const _ x
+  initial_condition x := by simp
+  velocity_smooth := (contDiff_snd.smul contDiff_const).contDiffOn
+  pressure_smooth := ((innerSL ℝ e).contDiff.comp contDiff_fst).neg.contDiffOn
+
+/-- For $e \ne 0$ the accelerated flow is a nonzero constant in space at each $t > 0$. So it is not
+square-integrable, and condition (7) excludes it. -/
+@[category test, AMS 35]
+theorem not_navierStokesExistenceAndSmoothnessRn_accel (nu : ℝ) {e : ℝ^n} (he : e ≠ 0) :
+    ¬ NavierStokesExistenceAndSmoothnessRn nu 0 0 (fun _ t => t • e) (fun x _ => -⟪e, x⟫_ℝ) := by
+  intro h
+  have : Nonempty (Fin n) := by
+    by_contra h0
+    rw [not_nonempty_iff] at h0
+    exact he (by ext i; exact h0.elim i)
+  have hm := h.integrable 1 zero_le_one
+  simp only [one_smul] at hm
+  exact not_memLp_const two_ne_zero ENNReal.ofNat_ne_top (measure_univ_of_isAddLeftInvariant _)
+    (norm_ne_zero_iff.2 he) hm
+
+/-- The accelerated flow is spatially periodic, but for $e \ne 0$ its pressure is not. So only the
+pressure periodicity from the Clay errata excludes it from the periodic class. -/
+@[category test, AMS 35]
+theorem not_navierStokesExistenceAndSmoothnessPeriodic_accel (nu : ℝ) {e : ℝ^n} (he : e ≠ 0) :
+    (∀ t ≥ 0, IsOnePeriodic fun _ : ℝ^n => t • e) ∧
+    ¬ NavierStokesExistenceAndSmoothnessPeriodic nu 0 0 (fun _ t => t • e)
+      (fun x _ => -⟪e, x⟫_ℝ) := by
+  refine ⟨fun _ _ _ _ => rfl, fun h => ?_⟩
+  obtain ⟨i, hi⟩ : ∃ i, e i ≠ 0 := by
+    by_contra! h0
+    exact he (by ext i; exact h0 i)
+  have := h.isOnePeriodic_pressure 0 le_rfl 0 i
+  simp [EuclideanSpace.inner_single_right] at this
+  exact hi this
+
+/-- (A) holds for the zero initial velocity: the hypothesis on $u_0$ is satisfiable and the zero
+flow is a solution. -/
+@[category test, AMS 35]
+theorem navier_stokes_existence_and_smoothness_R3.variants.zero (nu : ℝ) :
+    InitialVelocityConditionDecay (0 : ℝ³ → ℝ³) ∧
+    ∃ v p, NavierStokesExistenceAndSmoothnessRn nu (0 : ℝ³ → ℝ³) (f := 0) v p := by
+  refine ⟨⟨⟨divergence_zero, contDiff_const⟩, fun _ _ => ⟨0, fun _ => by simp⟩⟩,
+    0, 0, ⟨navierStokesExistenceAndSmoothness_zero nu, fun _ _ => by simp, ⟨1, fun _ _ => by simp⟩⟩⟩
+
+/-- Condition (7) is needed in (A): without it, zero data has two different smooth solutions of
+(1)–(3) and (6), the zero flow and an accelerated flow. -/
+@[category test, AMS 35]
+theorem navier_stokes_existence_and_smoothness_R3.variants.not_unique_without_energy (nu : ℝ) :
+    ∃ v₁ v₂ p₁ p₂, v₁ ≠ v₂ ∧ NavierStokesExistenceAndSmoothness nu (0 : ℝ³ → ℝ³) 0 v₁ p₁ ∧
+      NavierStokesExistenceAndSmoothness nu (0 : ℝ³ → ℝ³) 0 v₂ p₂ := by
+  refine ⟨0, _, 0, _, fun h => ?_, navierStokesExistenceAndSmoothness_zero nu,
+    navierStokesExistenceAndSmoothness_accel nu (EuclideanSpace.single 0 1)⟩
+  simpa using congrArg (fun w : ℝ³ => w 0) (congrFun (congrFun h 0) 1)
+
+/-- (B) holds for the zero initial velocity: the hypothesis on $u_0$ is satisfiable and the zero
+flow is a solution. -/
+@[category test, AMS 35]
+theorem navier_stokes_existence_and_smoothness_periodic.variants.zero (nu : ℝ) :
+    InitialVelocityConditionPeriodic (0 : ℝ³ → ℝ³) ∧
+    ∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu (0 : ℝ³ → ℝ³) (f := 0) v p :=
+  ⟨⟨⟨divergence_zero, contDiff_const⟩, fun _ _ => rfl⟩,
+    0, 0, ⟨navierStokesExistenceAndSmoothness_zero nu, fun _ _ _ _ => rfl, fun _ _ _ _ => rfl⟩⟩
+
+/-- The pressure periodicity from the Clay errata is needed in (B): without it, zero data has two
+different smooth solutions of (1)–(3), (10) and (11), the zero flow and an accelerated flow. -/
+@[category test, AMS 35]
+theorem navier_stokes_existence_and_smoothness_periodic.variants.not_unique_without_pressure
+    (nu : ℝ) :
+    ∃ v₁ v₂ p₁ p₂, v₁ ≠ v₂ ∧
+      (NavierStokesExistenceAndSmoothness nu (0 : ℝ³ → ℝ³) 0 v₁ p₁ ∧
+        ∀ t ≥ 0, IsOnePeriodic (v₁ · t)) ∧
+      (NavierStokesExistenceAndSmoothness nu (0 : ℝ³ → ℝ³) 0 v₂ p₂ ∧
+        ∀ t ≥ 0, IsOnePeriodic (v₂ · t)) := by
+  refine ⟨0, _, 0, _, fun h => ?_, ⟨navierStokesExistenceAndSmoothness_zero nu, fun _ _ _ _ => rfl⟩,
+    navierStokesExistenceAndSmoothness_accel nu (EuclideanSpace.single 0 1),
+    fun _ _ _ _ => rfl⟩
+  simpa using congrArg (fun w : ℝ³ => w 0) (congrFun (congrFun h 0) 1)
+
 end NavierStokes

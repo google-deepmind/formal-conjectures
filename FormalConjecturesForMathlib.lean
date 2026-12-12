@@ -41,6 +41,7 @@ public import FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.TateSh
 public import FormalConjecturesForMathlib.AlgebraicGeometry.ProjectiveSpace
 public import FormalConjecturesForMathlib.AlgebraicGeometry.VectorBundle
 public import FormalConjecturesForMathlib.Analysis.Asymptotics.Basic
+public import FormalConjecturesForMathlib.Analysis.Calculus.Gradient.Basic
 public import FormalConjecturesForMathlib.Analysis.Equidistribution.ModOne
 public import FormalConjecturesForMathlib.Analysis.Fourier.SpectralSets
 public import FormalConjecturesForMathlib.Analysis.HasGaps
@@ -200,6 +201,7 @@ public import FormalConjecturesForMathlib.LinearAlgebra.GeneralLinearGroup
 public import FormalConjecturesForMathlib.LinearAlgebra.QuadraticForm.UInvariant
 public import FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup
 public import FormalConjecturesForMathlib.Logic.Equiv.Fin.Rotate
+public import FormalConjecturesForMathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import FormalConjecturesForMathlib.ModelTheory.Decidability
 public import FormalConjecturesForMathlib.ModelTheory.Encoding
 public import FormalConjecturesForMathlib.ModelTheory.Real
