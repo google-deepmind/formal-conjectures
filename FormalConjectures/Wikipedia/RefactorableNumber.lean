@@ -56,13 +56,15 @@ theorem not_isRefactorable_zero_and_ten : ¬ Nat.IsRefactorable 0 ∧ ¬ Nat.IsR
   decide
 
 /-- **Kennedy–Cooper Theorem (1990):** Refactorable integers have natural density $0$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000022"]
 theorem refactorable_hasDensity_zero :
     {n : ℕ | n.IsRefactorable}.HasDensity 0 := by
   sorry
 
 /-- **Zelinsky's Theorem (2002):** Three consecutive integers cannot all be refactorable. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000022"]
 theorem no_three_consecutive_refactorable (n : ℕ) :
     ¬ (n.IsRefactorable ∧ (n + 1).IsRefactorable ∧ (n + 2).IsRefactorable) := by
   sorry
