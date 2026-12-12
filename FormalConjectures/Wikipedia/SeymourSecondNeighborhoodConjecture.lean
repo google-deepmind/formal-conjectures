@@ -32,6 +32,9 @@ public import FormalConjecturesUtil
   distance 2 conjecture." *Congr. Numer.* 148, pp. 201--206.
 * [CSY03] Chen, G., Shen, J. and Yuster, R. (2003). "Second neighborhood via first neighborhood
   in digraphs." *Ann. Comb.* 7, pp. 15--20.
+* [OAI26] OpenAI (2026). *A proof of Seymour's second-neighborhood conjecture*. Preprint,
+  23 September 2026, not yet refereed. Lean theorem `OAI.SeymourSecondNeighborhood.exists_goodVertex`
+  in [github.com/openai/math](https://github.com/openai/math/blob/0a7d702/lean/OAI/Combinatorics/SecondNeighborhood/Main.lean).
 -/
 
 @[expose] public section
@@ -61,6 +64,10 @@ def secondOutNeighbors (D : Digraph V) [DecidableRel D.Adj] (v : V) : Finset V :
 
 Every finite oriented graph with at least one vertex has a vertex $v$ whose second
 out-neighbourhood is at least as large as its first: $|N^{++}(v)| \ge |N^{+}(v)|$.
+
+OpenAI claims a proof [OAI26]. Its Lean theorem uses the same definitions of oriented graph and
+of first and second out-neighbourhoods as this file (for the relation `D.Adj`); the preprint has
+not yet been refereed and no Palomar entry exists, so the problem is kept open here.
 -/
 @[category research open, AMS 5]
 theorem seymour_second_neighborhood_conjecture :
