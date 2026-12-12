@@ -65,6 +65,7 @@ there exists a Sidon set whose upper density is *at least* `1 / 2`.
 theorem erdos_329.variants.lower_bound : ∃ (A : Set ℕ), IsSidon A ∧ sidonUpperDensity A ≥ 1/2 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Krückeberg ([Kr61]) exhibited an infinite Sidon set `A` with
 `sidonUpperDensity A = 1 / Real.sqrt 2`, improving Erdős’ earlier
@@ -72,7 +73,7 @@ Krückeberg ([Kr61]) exhibited an infinite Sidon set `A` with
 
 [Kr61] Krückeberg, Fritz, $B\sb{2}$-Folgen und verwandte Zahlenfolgen. J. Reine Angew. Math. (1961), 53-60.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos329_Kruckeberg/Bridge_Erdos329_Kruckeberg.lean"]
 theorem erdos_329.variants.kruckeberg_1961 : ∃ (A : Set ℕ), IsSidon A ∧
     sidonUpperDensity A = 1 / Real.sqrt 2 := by
   sorry
