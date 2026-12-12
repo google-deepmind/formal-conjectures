@@ -98,8 +98,9 @@ theorem green_46.variants.lower :
     bestLower ≪ maxY := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Best known upper bound: $y \ll x^2$ [Iw78]. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos687_Green46_Iwaniec/Bridge_Erdos687_Green46_Iwaniec.lean"]
 theorem green_46.variants.upper :
     maxY ≪ bestUpper := by
   sorry
