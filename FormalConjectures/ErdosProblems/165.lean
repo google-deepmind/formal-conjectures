@@ -39,6 +39,10 @@ public import FormalConjecturesUtil
   for the Ramsey numbers $R(3,k)$*. arXiv:2505.13371 (2025).
 - [HHKP25] Hefty, Z. and Horn, P. and King, D. and Pfender, F., *Improving $R(3,k)$ in just two
   bites*. arXiv:2510.19718 (2025).
+- [BoKe21] Bohman, T. and Keevash, P., *Dynamic concentration of the triangle-free process*.
+  Random Structures Algorithms 58 (2021), 221–293.
+- [PGM20] Fiz Pontiveros, G., Griffiths, S. and Morris, R., *The triangle-free process and the
+  Ramsey number $R(3,k)$*. Mem. Amer. Math. Soc. 263 (2020), no. 1274.
 -/
 
 @[expose] public section
@@ -46,6 +50,8 @@ public import FormalConjecturesUtil
 open Filter
 
 open scoped Asymptotics
+
+open Real Topology
 
 namespace Erdos165
 
@@ -87,6 +93,42 @@ improving earlier bounds of Kim [Ki95] and Campos, Jenssen, Michelen and Sahasra
 theorem erdos_165.variants.lower :
     ∀ ε > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
       (1 / 2 - ε) * (k : ℝ) ^ 2 / Real.log k ≤ (R(3, k) : ℝ) := by
+  sorry
+
+/-- Does the normalised Ramsey number converge to a positive constant? -/
+@[category research open, question, AMS 5]
+theorem erdos_165.variants.limit_exists : ∃ c : ℝ, 0 < c ∧
+    Tendsto (fun k : ℕ ↦ (R(3, k) : ℝ) * log k / k ^ 2) atTop (𝓝 c) := by
+  sorry
+
+/--
+The triangle-free process lower bound, proved independently by Bohman–Keevash [BoKe21] and
+Fiz Pontiveros–Griffiths–Morris [PGM20]:
+$$\liminf_{k \to \infty} \frac{R(3,k) \log k}{k^2} \geq \frac{1}{4}.$$
+-/
+@[category research solved, AMS 5]
+theorem erdos_165.variants.lower_bound_quarter :
+    (1 : ℝ) / 4 ≤ liminf (fun k : ℕ ↦ (R(3, k) : ℝ) * log k / k ^ 2) atTop := by
+  sorry
+
+/--
+The Campos–Jenssen–Michelen–Sahasrabudhe lower bound [CJMS25]:
+$$\liminf_{k \to \infty} \frac{R(3,k) \log k}{k^2} \geq \frac{1}{3}.$$
+-/
+@[category research solved, AMS 5]
+theorem erdos_165.variants.lower_bound_third :
+    (1 : ℝ) / 3 ≤ liminf (fun k : ℕ ↦ (R(3, k) : ℝ) * log k / k ^ 2) atTop := by
+  sorry
+
+/--
+Fiz Pontiveros–Griffiths–Morris [PGM20] conjectured that the triangle-free process lower
+bound $1/4$ gives the correct constant, i.e. that $R(3,k) \log k / k^2 \to 1/4$. This was
+disproved by the lower bound $\liminf \geq 1/3$ of [CJMS25] (and a fortiori by
+$\liminf \geq 1/2$ of [HHKP25]).
+-/
+@[category research solved, AMS 5]
+theorem erdos_165.variants.limit_not_quarter :
+    ¬ Tendsto (fun k : ℕ ↦ (R(3, k) : ℝ) * log k / k ^ 2) atTop (𝓝 (1 / 4)) := by
   sorry
 
 end Erdos165
