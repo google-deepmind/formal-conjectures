@@ -153,7 +153,9 @@ $\omega(G) = 2$ and $\chi(G) = k$.
 We require $k \geq 2$: a graph with $\omega(G) = 2$ has an edge, so $\chi(G) \geq 2$.
 The proof here uses Mycielski's construction [My55].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-14-000006"]
 theorem erdos_627.variants.tutte_zykov :
     ∀ k : ℕ, 2 ≤ k → ∃ (n : ℕ) (G : SimpleGraph (Fin n)),
       G.cliqueNum = 2 ∧ G.chromaticNumber = (k : ℕ∞) := by
