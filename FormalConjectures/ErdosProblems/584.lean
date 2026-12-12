@@ -59,13 +59,16 @@ are contained in a cycle of length at most $6$, and furthermore if two edges sha
 vertex they are on a cycle of length $4$?
 
 The cycles are contained in $H_1$, as in [DuEr82] and [DER84].
+Without a density restriction, the answer is negative: incidence graphs of finite
+projective planes have no four-cycles and give counterexamples. The fixed-density
+statement for sufficiently large $n$ is recorded in `erdos_584.variants.duke_erdos`.
 -/
-@[category research open, AMS 5, question]
-theorem erdos_584.parts.i : ∃ c : ℝ, 0 < c ∧ ∀ δ : ℝ, 0 < δ → ∀ n : ℕ, 0 < n →
+@[category research solved, AMS 5, question]
+theorem erdos_584.parts.i : ¬ (∃ c : ℝ, 0 < c ∧ ∀ δ : ℝ, 0 < δ → ∀ n : ℕ, 0 < n →
       ∀ G : SimpleGraph (Fin n), (G.edgeFinset.card : ℝ) = δ * (n : ℝ) ^ 2 →
         ∃ H : SimpleGraph (Fin n), H ≤ G ∧
           c * δ ^ 3 * (n : ℝ) ^ 2 ≤ (H.edgeFinset.card : ℝ) ∧
-          IsStronglySixCycleConnected H := by
+          IsStronglySixCycleConnected H) := by
   sorry
 
 open scoped Classical in
