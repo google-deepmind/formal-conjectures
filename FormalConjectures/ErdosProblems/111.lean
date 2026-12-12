@@ -145,4 +145,15 @@ theorem erdos_111.variants.erdos_conjecture :
         (fun n : ℕ => (hG G n : ℝ)) =O[atTop] (fun n : ℕ => (n : ℝ) ^ (1 + ε)) := by
   sorry
 
+/-- A stronger variant asks for a single graph that works for every $\varepsilon>0$.
+The Erdős conjecture `erdos_111.variants.erdos_conjecture` allows the graph to depend on
+$\varepsilon$; its solution does not settle this variant. -/
+@[category research open, question, AMS 5]
+theorem erdos_111.variants.one_add_eps :
+    ∃ (V : Type) (G : SimpleGraph V), G.chromaticCardinal = ℵ_ 1 ∧
+      ∀ ε : ℝ, 0 < ε →
+        (fun n : ℕ => (G.maxSubgraphEdgeDistToBipartite n : ℝ)) =O[atTop]
+          (fun n : ℕ => (n : ℝ) ^ (1 + ε)) := by
+  sorry
+
 end Erdos111
