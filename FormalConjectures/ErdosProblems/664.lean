@@ -26,6 +26,8 @@ public import FormalConjecturesUtil
   Combinatorica (1981), 25-42.
 - [Er97f] Erdős, Paul, _Some unsolved problems_. Combinatorics, geometry and probability
   (Cambridge, 1993) (1997), 1-10.
+- [Ni26] Nie, Jiaxi, _Block Designs with Large Transversal–Block Intersections_.
+  arXiv:2609.07736 (2026).
 -/
 
 @[expose] public section
@@ -72,15 +74,15 @@ theorem erdos_664.variants.two_fifths :
 In [Er81] the condition $\lvert A_i\cap A_j\rvert\leq 1$ for all $i\neq j$ is replaced by every
 two points in $\{1,\ldots,n\}$ being contained in exactly one $A_i$, that is,
 $A_1,\ldots,A_m$ is a pairwise balanced block design. The bound $\lvert A_i\rvert>c\sqrt{n}$ is
-kept, only the condition $c<1$ is omitted. This weaker version remains open, although Alon
-conjectures the answer there to also be no.
+kept, only the condition $c<1$ is omitted. The answer is no, disproved by Jiaxi Nie [Ni26].
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000060&version=1"]
 theorem erdos_664.variants.block_design :
-    ∀ c : ℝ, 0 < c → ∃ K : ℕ, ∀ (n m : ℕ) (A : Fin m → Finset (Fin n)),
+    ¬ (∀ c : ℝ, 0 < c → ∃ K : ℕ, ∀ (n m : ℕ) (A : Fin m → Finset (Fin n)),
       (∀ i, c * √n < (A i).card) → (∀ x y : Fin n, x ≠ y → ∃! i, x ∈ A i ∧ y ∈ A i) →
         ∃ B : Finset (Fin n), (∀ i, (B ∩ A i).Nonempty) ∧
-          ∀ i, (B ∩ A i).card ≤ K := by
+          ∀ i, (B ∩ A i).card ≤ K) := by
   sorry
 
 end Erdos664

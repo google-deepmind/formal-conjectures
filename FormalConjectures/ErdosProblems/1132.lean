@@ -30,6 +30,8 @@ public import FormalConjecturesUtil
 - [Er67] Erdős, P., *Problems and results on the convergence and divergence properties of the
   Lagrange interpolation polynomials and some extremal problems*. Mathematica (Cluj) 10 (1968),
   65-73. [PDF](https://www.renyi.hu/~p_erdos/1967-20.pdf)
+- [Gu26] Gu, Q., *Sharp pointwise bounds for Lebesgue functions and Erdős Problem 1132*.
+  [hexagon:2612.00152](https://hexagonmath.org/abs/2612.00152) (2026).
 - [Pe26] Pettry, R., *Erdős Problem 1132: nested interpolation nodes*.
   [plasma-ai/erdos-1132](https://github.com/plasma-ai/erdos-1132) (2026).
 - [Ta26b] Tao, T., *Local Bernstein theory, and lower bounds for Lebesgue constants*.
@@ -121,8 +123,11 @@ The problem page says that a result of Bernstein [Be31] implies that the set of 
 everywhere dense. In [Er67, p. 68] Erdős derives this from his own unpublished bound (6), which
 sharpens a result of Bernstein. It also follows from `erdos_1132.variants.tao` with
 $\omega(n)=\log\log n$.
+
+The answer is yes, proved by Qiyuan Gu [Gu26].
 -/
-@[category research open, question, AMS 41]
+@[category research solved, question, AMS 41, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000063&version=1"]
 theorem erdos_1132.parts.ii :
     ∀ x : ℕ → ℝ, (∀ k, x k ∈ Set.Icc (-1 : ℝ) 1) → Function.Injective x →
       ∀ᵐ t ∂(volume.restrict (Set.Ioo (-1 : ℝ) 1)),
