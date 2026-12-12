@@ -78,9 +78,10 @@ z^n$$converges?
 
 This is true, and was proved by Michelen and Sawhney [MiSa25], who in fact proved
 that the set of such $z$ has Hausdorff dimension $1$.
+
+[Related external Lean development](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos527.lean).
 -/
-@[category research solved, AMS 30 60, formal_proof using lean4 at
-  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos527.lean", question]
+@[category research solved, AMS 30 60, question]
 theorem erdos_527 : ∀ a : ℕ → ℝ,
     SquareSumDiverges a → DecaysFasterThanInvSqrt a →
       ∀ᵐ ε ∂rademacherProductMeasure,
