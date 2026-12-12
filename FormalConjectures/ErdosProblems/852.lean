@@ -102,6 +102,7 @@ theorem erdos_852.parts.ii :
       ∀ n : ℕ, (n : ℝ) < x → ∀ H : ℕ, DistinctGapRun n H → (H : ℝ) ≤ ε * Real.log x := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Brun's sieve implies $h(x) \to \infty$ as $x \to \infty$ (remark on
 [erdosproblems.com/852](https://www.erdosproblems.com/852)).
@@ -113,7 +114,8 @@ every $H$, some $n$ has $d_n, \ldots, d_{n+H-1}$ all distinct.
 This also follows from `Erdos6.erdos_6.variants.increasing`, because strictly increasing prime
 gaps are distinct.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos852_DistinctGaps_PaperLib/Bridge_Erdos852_DistinctGaps.lean#L185"]
 theorem erdos_852.variants.tendsto_atTop :
     ∀ H : ℕ, ∀ᶠ x : ℝ in atTop, ∃ n : ℕ, (n : ℝ) < x ∧ DistinctGapRun n H := by
   sorry
