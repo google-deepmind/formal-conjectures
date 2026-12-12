@@ -113,11 +113,11 @@ $$n! = a_1\cdots a_t$$
 with $a_1<\cdots <a_t=a_1+m$. What is the behaviour of $f(n)$?
 
 We formalise the question as: does $f(n) \to \infty$? A result of Luca [Lu02] implies a positive
-answer, conditional on the $abc$ conjecture (see `Erdos393.erdos_393.variants.luca`). The $abc$
-conjecture was proved by OpenAI in December 2026 [OAI26], so the answer is yes. A Lean proof that
-combines the two is at https://github.com/markprizmic1-source/erdos393-lean (commit e78c82a).
+answer, conditional on the $abc$ conjecture (see `Erdos393.erdos_393.variants.luca`). OpenAI has
+announced a proof of the $abc$ conjecture [OAI26] (preprint, not yet refereed). A Lean derivation
+from that development is at https://github.com/markprizmic1-source/erdos393-lean (commit e78c82a).
 -/
-@[category research solved, question, AMS 11]
+@[category research open, question, AMS 11]
 theorem erdos_393 : Tendsto f atTop atTop := by
   sorry
 
@@ -126,13 +126,13 @@ Erdős and Graham [ErGr80, p. 76] write that they do not even know whether $f(n)
 many $n$, that is, whether a factorial is the product of two consecutive integers infinitely
 often.
 
-No: by Luca [Lu02], the $abc$ conjecture implies that $x(x + 1) = n!$ has only finitely many
-solutions, and the $abc$ conjecture was proved by OpenAI in December 2026 [OAI26]. A Lean proof is
-at https://github.com/markprizmic1-source/erdos393-lean (commit e78c82a).
+By Luca [Lu02], the $abc$ conjecture implies that $x(x + 1) = n!$ has only finitely many
+solutions, so the answer would be no given the $abc$ proof announced in [OAI26]. A Lean derivation
+is at https://github.com/markprizmic1-source/erdos393-lean (commit e78c82a).
 -/
-@[category research solved, question, AMS 11]
+@[category research open, question, AMS 11]
 theorem erdos_393.variants.infinitely_often_one :
-    ¬ {n : ℕ | f n = 1}.Infinite := by
+    {n : ℕ | f n = 1}.Infinite := by
   sorry
 
 /--
