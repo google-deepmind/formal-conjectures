@@ -72,11 +72,9 @@ theorem a_2 : a 2 = 4 := by
 
 @[category test, AMS 11]
 theorem a_3 : a 3 = 8 := by
-  norm_num[a]
-  delta IsValidZerolessPower
-  exact (.trans (by
-    rw [IsLeast.csInf_eq (by use ⟨by constructor, by norm_num⟩, fun and' => And.left)])
-    (by constructor))
+  have h : IsLeast {b : ℕ | IsValidZerolessPower 3 b} 2 :=
+    ⟨by norm_num [IsValidZerolessPower], fun b hb => hb.1⟩
+  norm_num [a, h.csInf_eq]
 
 set_option linter.style.formal_proof_palomar false in
 /--
