@@ -249,12 +249,14 @@ theorem sq_dvd_mersenne_iff_isWieferichPrime
     have hg := pow_gcd_eq_one.mpr ⟨hpq, h⟩
     rwa [hgcd] at hg
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Rotkiewicz's theorem (1965): if infinitely many values $M_n = 2^n - 1$ are squarefree, then
 infinitely many primes fail `IsWieferichPrime`. Allowing $n$ to range over all natural numbers
 rather than only primes gives the stronger form of this implication.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Mersenne_Rotkiewicz/Bridge_Mersenne_Rotkiewicz.lean#L146"]
 theorem rotkiewicz_infinite_non_wieferich_of_squarefree_mersenne :
     {n : ℕ | Squarefree (mersenne n)}.Infinite →
       {p : ℕ | p.Prime ∧ ¬ IsWieferichPrime p}.Infinite := by
