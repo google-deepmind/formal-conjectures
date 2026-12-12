@@ -57,6 +57,7 @@ theorem erdos_668.parts.i :
       ∀ i j, i ≠ j → ¬ ∃ f : ℝ² ≃ᵢ ℝ², f '' A i = A j := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Is it always $>1$ for $n>3$?
 
@@ -68,19 +69,24 @@ Mixon, and Parshall [AMP25] suggests that this count is $=1$ for various other $
 (although these calculations were checking only up to graph isomorphism, rather than
 congruency).
 -/
-@[category research solved, question, AMS 52]
+@[category research solved, question, AMS 52,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/db5db720dec73a4daf82f98f5d774fcca8f4350c/FormalConjecturesProofs/Erdos668FC.lean#L713"]
 theorem erdos_668.parts.ii :
     ¬ ∀ n : ℕ, 3 < n → ∃ A B : Finset ℝ², A.card = n ∧ B.card = n ∧
       unitDistNum A = maxUnitDistances n ∧ unitDistNum B = maxUnitDistances n ∧
       ¬ ∃ f : ℝ² ≃ᵢ ℝ², f '' A = B := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 For $n=4$ there is, up to congruence, exactly one set of points in $\mathbb{R}^2$ which maximises
 the number of unit distances: two unit equilateral triangles $abc$ and $bcd$ joined by the edge
 $bc$, with $a\neq d$.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/db5db720dec73a4daf82f98f5d774fcca8f4350c/FormalConjecturesProofs/Erdos668FC.lean#L697"]
 theorem erdos_668.variants.four_points :
     ∃ a b c d : ℝ², dist a b = 1 ∧ dist a c = 1 ∧ dist b c = 1 ∧ dist b d = 1 ∧ dist c d = 1 ∧
       ({a, b, c, d} : Finset ℝ²).card = 4 ∧
