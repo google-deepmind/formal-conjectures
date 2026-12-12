@@ -114,7 +114,8 @@ with $a_1<\cdots <a_t=a_1+m$. What is the behaviour of $f(n)$?
 
 We formalise the question as: does $f(n) \to \infty$? A result of Luca [Lu02] implies a positive
 answer, conditional on the $abc$ conjecture (see `Erdos393.erdos_393.variants.luca`). The $abc$
-conjecture was proved by OpenAI in December 2026 [OAI26], so the answer is yes.
+conjecture was proved by OpenAI in December 2026 [OAI26], so the answer is yes. A Lean proof that
+combines the two is at https://github.com/markprizmic1-source/erdos393-lean (commit e78c82a).
 -/
 @[category research solved, question, AMS 11]
 theorem erdos_393 : Tendsto f atTop atTop := by
@@ -126,7 +127,8 @@ many $n$, that is, whether a factorial is the product of two consecutive integer
 often.
 
 No: by Luca [Lu02], the $abc$ conjecture implies that $x(x + 1) = n!$ has only finitely many
-solutions, and the $abc$ conjecture was proved by OpenAI in December 2026 [OAI26].
+solutions, and the $abc$ conjecture was proved by OpenAI in December 2026 [OAI26]. A Lean proof is
+at https://github.com/markprizmic1-source/erdos393-lean (commit e78c82a).
 -/
 @[category research solved, question, AMS 11]
 theorem erdos_393.variants.infinitely_often_one :
