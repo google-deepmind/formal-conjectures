@@ -83,7 +83,9 @@ subgraphs, and $n - 1$ suffice: $\operatorname{bp}(K_n) = n - 1$.
 
 *Reference:* [GP71].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000052"]
 theorem alon_saks_seymour_conjecture.variants.graham_pollak (n : ℕ) :
     bicliquePartitionNumber (completeGraph (Fin n)) = n - 1 := by
   sorry

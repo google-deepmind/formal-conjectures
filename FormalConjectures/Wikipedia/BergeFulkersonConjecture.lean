@@ -107,7 +107,9 @@ above.
 
 *Reference:* [Pe91].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000052"]
 theorem berge_fulkerson_conjecture.variants.petersen
     {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (hcubic : IsCubic G) (hbridgeless : G.IsBridgeless) :
