@@ -31,6 +31,10 @@ namespace SimpleGraph
 
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
+/-- The vertices of degree exactly `d`. -/
+def verticesOfDegree (G : SimpleGraph α) [DecidableRel G.Adj] (d : ℕ) : Set α :=
+  {v | G.degree v = d}
+
 /-- The average degree of `G`. -/
 noncomputable def averageDegree (G : SimpleGraph α) [DecidableRel G.Adj] : ℚ  :=
   (∑ v, (G.degree v : ℚ)) / (Fintype.card α : ℚ)
@@ -150,5 +154,16 @@ noncomputable def degreeL2Norm (G : SimpleGraph α) [DecidableRel G.Adj] : ℝ :
 /-- The number of vertices of degree k in `G`. -/
 def countDegreeK (G : SimpleGraph α) [DecidableRel G.Adj] (k : ℕ) : ℕ :=
   (Finset.univ.filter (fun v => G.degree v = k)).card
+
+/-- The Szekeres–Wilf number of `G`: the largest minimum degree of a nonempty induced subgraph.
+Taking all subgraphs instead of induced ones gives the same value. It is `0` when `G` has no
+vertices. -/
+def szekeresWilfNumber (G : SimpleGraph α) [DecidableRel G.Adj] : ℕ :=
+  Finset.univ.powerset.sup fun S =>
+    if h : S.Nonempty then S.inf' h fun v => (S.filter (G.Adj v)).card else 0
+
+example : (⊤ : SimpleGraph (Fin 4)).szekeresWilfNumber = 3 := by decide +kernel
+
+example : (⊥ : SimpleGraph (Fin 4)).szekeresWilfNumber = 0 := by decide +kernel
 
 end SimpleGraph
