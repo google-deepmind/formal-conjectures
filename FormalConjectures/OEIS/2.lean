@@ -27,7 +27,7 @@ by $a(0) = 0$.
 
 *References:*
 - [A000002](https://oeis.org/A000002)
-- E. S. Kupin and E. S. Rowland,
+- E. J. Kupin and E. S. Rowland,
   ["Bounds on the frequency of 1 in the Kolakoski word"](https://arxiv.org/abs/0809.2776),
   arXiv:0809.2776 [math.CO] (2008).
 -/
@@ -128,6 +128,58 @@ theorem a_9 : a 9 = 2 := by norm_num [a, wordPrefix]
 
 @[category test, AMS 11 68]
 theorem a_10 : a 10 = 1 := by norm_num [a, wordPrefix]
+
+/-- The next run length read from the prefix agrees with the public sequence. -/
+@[category API, AMS 11 68]
+theorem cursor_eq_a (n : ℕ) : (wordPrefix n).getD (n + 2) 1 = a (n + 3) := by
+  have step (m i d : ℕ) (hi : i < (wordPrefix m).length) :
+      (wordPrefix (m + 1)).getD i d = (wordPrefix m).getD i d := by
+    rw [wordPrefix, List.getD_append _ _ _ _ hi]
+  have h := cursor_lt_prefix_length n
+  rw [a, step (n + 1) _ _ (by have := prefix_length (n + 1); omega), step n _ _ h,
+    List.getD_eq_getElem _ _ h, List.getD_eq_getElem _ _ h]
+
+/-- After $n+2$ runs the length is twice the number of runs minus the number of ones
+among their lengths. The extra index $0$ contributes nothing since $a(0)=0$. -/
+@[category API, AMS 11 68]
+theorem prefix_length_add_count (n : ℕ) :
+    (wordPrefix n).length + ((Finset.range (n + 3)).filter (fun i ↦ a i = 1)).card =
+      2 * (n + 2) := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    rw [wordPrefix, List.length_append, List.length_replicate, cursor_eq_a,
+      show n + 1 + 3 = n + 3 + 1 by omega, Finset.range_add_one, Finset.filter_insert]
+    rcases a_one_or_two (show 0 < n + 3 by omega) with h | h <;>
+      simp [h] <;> omega
+
+open Filter Topology
+
+/-- The density question is equivalent to a limit for the lengths of the constructed
+prefixes. The shifts account for the two seed runs and the extra index $0$. -/
+@[category API, AMS 11 68]
+theorem density_one_iff_prefix_growth :
+    {i : ℕ | a i = 1}.HasDensity (1 / 2 : ℝ) ↔
+      Tendsto (fun n : ℕ ↦ ((wordPrefix n).length + 2 : ℝ) / (n + 3 : ℝ))
+        atTop (𝓝 (3 / 2)) := by
+  let S := {i : ℕ | a i = 1}
+  have hid (n : ℕ) : S.partialDensity Set.univ (n + 3) =
+      2 - ((wordPrefix n).length + 2 : ℝ) / (n + 3 : ℝ) := by
+    have h : S ∩ Set.Iio (n + 3) =
+        ↑((Finset.range (n + 3)).filter (fun i ↦ a i = 1)) := by
+      ext i
+      simp [S, and_comm]
+    rw [Set.partialDensity, Set.inter_univ, Set.univ_inter, h, Set.ncard_coe_finset,
+      ← Finset.coe_range, Set.ncard_coe_finset, Finset.card_range, Nat.cast_add, Nat.cast_ofNat]
+    field_simp
+    linarith [show ((wordPrefix n).length : ℝ) +
+      ((Finset.range (n + 3)).filter (fun i ↦ a i = 1)).card = 2 * (n + 2 : ℝ) by
+        exact_mod_cast prefix_length_add_count n]
+  rw [Set.HasDensity, ← tendsto_add_atTop_iff_nat 3]
+  change Tendsto (fun n : ℕ ↦ S.partialDensity Set.univ (n + 3)) _ _ ↔ _
+  simp_rw [hid]
+  constructor <;> intro h <;>
+    convert (tendsto_const_nhds (x := (2 : ℝ))).sub h using 1 <;> norm_num
 
 /--
 "It is an unsolved problem to show that the density of 1's is equal to 1/2."

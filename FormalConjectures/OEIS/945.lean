@@ -78,6 +78,46 @@ theorem a_6 : a 6 = 53 := by norm_num [a, b]
 @[category test, AMS 11]
 theorem a_7 : a 7 = 5 := by norm_num [a, b]
 
+/-- Every term at a positive index is prime. -/
+@[category API, AMS 11]
+theorem prime_a_succ (n : ℕ) : (a (n + 1)).Prime := by
+  have h : 0 < b n := by
+    induction n with
+    | zero => exact Nat.zero_lt_one
+    | succ n ih => exact Nat.mul_pos ih (Nat.minFac_pos _)
+  exact Nat.minFac_prime (show b n + 1 ≠ 1 by omega)
+
+/-- A prime divides the running product exactly when it has already appeared. -/
+@[category API, AMS 11]
+theorem prime_dvd_b_iff {p : ℕ} (hp : p.Prime) (n : ℕ) :
+    p ∣ b n ↔ ∃ i, 1 ≤ i ∧ i ≤ n ∧ a i = p := by
+  induction n with
+  | zero =>
+    exact ⟨fun h ↦ (hp.not_dvd_one h).elim, fun ⟨i, hi, hi', _⟩ ↦ by omega⟩
+  | succ n ih =>
+    change p ∣ b n * a (n + 1) ↔ _
+    rw [hp.dvd_mul, ih, Nat.prime_dvd_prime_iff_eq hp (prime_a_succ n)]
+    constructor
+    · rintro (⟨i, hi, hin, he⟩ | he)
+      · exact ⟨i, hi, by omega, he⟩
+      · exact ⟨n + 1, by omega, le_rfl, he.symm⟩
+    · rintro ⟨i, hi, hin, he⟩
+      rcases lt_or_eq_of_le hin with h | rfl
+      · exact .inl ⟨i, hi, by omega, he⟩
+      · exact .inr he.symm
+
+/-- A later prime divides one more than a product divisible by every earlier prime. -/
+@[category API, AMS 11]
+theorem injective_a_succ : Function.Injective (fun n ↦ a (n + 1)) := by
+  have h : ∀ i j : ℕ, i < j → a (i + 1) ≠ a (j + 1) := by
+    intro i j hij he
+    have hp := prime_a_succ j
+    have hd := (prime_dvd_b_iff hp j).mpr ⟨i + 1, by omega, hij, he⟩
+    exact hp.not_dvd_one ((Nat.dvd_add_right hd).mp (Nat.minFac_dvd (b j + 1)))
+  intro i j he
+  exact le_antisymm (le_of_not_gt fun hji ↦ h j i hji he.symm)
+    (le_of_not_gt fun hij ↦ h i j hij he)
+
 /--
 "Does the sequence ... contain every prime? ... [It] was considered by Guy and Nowakowski
 and later by Shanks, [Wagstaff93] computed the sequence through the 43rd term. The

@@ -64,6 +64,43 @@ theorem a_4 : a 4 = 7 := by
   change Nat.nth Nat.Prime 3 = 7
   exact Nat.nth_prime_three_eq_seven
 
+open Real in
+/-- Ordowski's inequality holds at arbitrarily large indices. Otherwise $\log p_n$ grows at
+least linearly, contradicting the divergence of the sum of the reciprocals of the primes. -/
+@[category textbook, AMS 11]
+theorem exists_gt_log_log_sub_lt (N : ℕ) :
+    ∃ n > N, log (log (a (n + 1) : ℝ)) - log (log (a n : ℝ)) < 1 / (n : ℝ) := by
+  by_contra! h
+  have hp (n : ℕ) (hn : 0 < n) : 1 < (a n : ℝ) := by
+    obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn.ne'
+    exact_mod_cast (Nat.prime_nth_prime m).one_lt
+  let c := log (a (N + 1) : ℝ) / ((N + 1 : ℕ) : ℝ)
+  have hc : 0 < c := div_pos (log_pos (hp (N + 1) (by omega))) (by positivity)
+  have bound (n : ℕ) (hn : N + 1 ≤ n) : (n : ℝ) * c ≤ log (a n : ℝ) := by
+    induction n, hn using Nat.le_induction with
+    | base => exact le_of_eq (mul_div_cancel₀ _ (by positivity))
+    | succ n hn ih =>
+      have hn' : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
+      have hs := h n hn
+      rw [le_sub_iff_add_le, ← exp_le_exp, exp_add,
+        exp_log (log_pos (hp n (by omega))), exp_log (log_pos (hp (n + 1) (by omega)))] at hs
+      rw [Nat.cast_add, Nat.cast_one]
+      refine le_trans ?_ hs
+      calc
+        _ = (1 / (n : ℝ) + 1) * (n * c) := by field_simp; rw [add_comm]
+        _ ≤ _ := mul_le_mul (add_one_le_exp _) ih (by positivity) (exp_pos _).le
+  have hs : Summable fun n : ℕ ↦ (1 : ℝ) / a n := by
+    refine (summable_geometric_of_lt_one (exp_pos (-c)).le
+      (exp_lt_one_iff.mpr (neg_lt_zero.mpr hc))).of_norm_bounded_eventually_nat ?_
+    filter_upwards [Filter.eventually_ge_atTop (N + 1)] with n hn
+    rw [Real.norm_of_nonneg (by positivity), one_div, ← exp_nat_mul, mul_neg, exp_neg]
+    exact inv_anti₀ (exp_pos _)
+      ((le_log_iff_exp_le (zero_lt_one.trans (hp n (by omega)))).mp (bound n hn))
+  apply Nat.Primes.not_summable_one_div
+  have hi : Function.Injective (fun p : Nat.Primes ↦ Nat.count Nat.Prime p + 1) :=
+    fun p q h ↦ Subtype.ext (Nat.count_injective p.prop q.prop (Nat.succ.inj h))
+  exact (hs.comp_injective hi).congr (fun p ↦ by simp [a, Nat.nth_count p.prop])
+
 /--
 **Conjecture from Thomas Ordowski (2023)**:
 $\log \log a(n+1) - \log \log a(n) < 1/n$ for $n > 0$.
