@@ -20,7 +20,16 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 212
 
-*Reference:* [erdosproblems.com/212](https://www.erdosproblems.com/212)
+*References:*
+- [erdosproblems.com/212](https://www.erdosproblems.com/212)
+- [Ta14] T. Tao, *The Erdős–Ulam problem, varieties of general type, and the Bombieri–Lang
+  conjecture*, blog post, 20 December 2014,
+  https://terrytao.wordpress.com/2014/12/20/the-erdos-ulam-problem-varieties-of-general-type-and-the-bombieri-lang-conjecture/
+- [Sh18] J. Shaffaf, *A solution of the Erdős–Ulam problem on rational distance sets assuming
+  the Bombieri–Lang conjecture*, Discrete Comput. Geom. 60 (2018), 283–293.
+- [OAI26] OpenAI, *Vojta's conjecture and strong Bombieri–Lang* (preprint, 11 December 2026,
+  not yet refereed), https://github.com/openai/math (commit 0a7d702), Lean declaration
+  `OAI.NumberTheory.Vojta.strong_bombieri_lang`.
 -/
 
 @[expose] public section
@@ -30,9 +39,14 @@ namespace Erdos212
 /--
 Is there a dense subset of ℝ^2 such that all pairwise distances
 are rational?
+
+No. Tao [Ta14] and Shaffaf [Sh18] independently showed that the Bombieri–Lang conjecture
+(rational points on a variety of general type over a number field are not Zariski dense)
+implies that no such set exists. The strong Bombieri–Lang conjecture, which implies this form,
+was proved by OpenAI in December 2026 [OAI26].
 -/
-@[category research open, question, AMS 52]
+@[category research solved, question, AMS 52]
 theorem erdos_212 :
-    ∃ u : Set ℂ, Dense u ∧ u.Pairwise fun c₁ c₂ => dist c₁ c₂ ∈ Set.range Rat.cast := by sorry
+    ¬ ∃ u : Set ℂ, Dense u ∧ u.Pairwise fun c₁ c₂ => dist c₁ c₂ ∈ Set.range Rat.cast := by sorry
 
 end Erdos212
