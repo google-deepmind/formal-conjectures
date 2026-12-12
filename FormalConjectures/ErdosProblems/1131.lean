@@ -108,7 +108,7 @@ $$
 $$
 which rules out convergence to $1$. A
 [write-up of the argument](https://github.com/seanm27lol/erdos-1131-lean/blob/31574acf09ae50430c08da92288800fe7d26c7fd/SOLUTION.md)
-accompanies the formal proof.
+accompanies the [Lean proof of this bound and the disproof](https://github.com/seanm27lol/erdos-1131-lean/blob/31574acf09ae50430c08da92288800fe7d26c7fd/Erdos1131/Main.lean).
 -/
 @[category research solved, AMS 28 41 65,
   formal_proof using lean4 at "https://github.com/seanm27lol/erdos-1131-lean/blob/31574acf09ae50430c08da92288800fe7d26c7fd/Erdos1131/Main.lean", question]
