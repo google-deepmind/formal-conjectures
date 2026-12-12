@@ -23,7 +23,11 @@ public import FormalConjecturesUtil
 A safe prime is a prime $p$ with $(p-1)/2$ prime. Finite-field Diffie--Hellman groups in TLS use
 safe primes, and the generator $2$ is common. If $p \equiv 7 \pmod 8$ then $2$ is a square and
 generates the subgroup of prime order $(p-1)/2$. If $p \equiv 3 \pmod 8$ then $2$ is a primitive
-root. Dickson's conjecture implies that both kinds of safe prime are infinite. Neither is known.
+root. [Dickson's conjecture](https://en.wikipedia.org/wiki/Dickson%27s_conjecture) implies that
+both kinds of safe prime are infinite: the two statements are its special cases for the pairs
+$(4n+3, 8n+7)$ and $(4n+1, 8n+3)$. Whenever both members of a pair are prime, the second
+member $p$ is a safe prime, with $p \equiv 7 \pmod 8$ in the first pair and
+$p \equiv 3 \pmod 8$ in the second. Neither infinitude is known.
 
 *References:*
 - [RFC 7919: Negotiated Finite Field Diffie-Hellman Ephemeral Parameters for TLS](https://www.rfc-editor.org/rfc/rfc7919)
