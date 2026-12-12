@@ -65,12 +65,9 @@ determining only $\ll n^2 / \sqrt{\log n}$ distinct distances (see `erdos_135.va
 The hypothesis $2 \le n$ only excludes the degenerate empty and one-point sets, which
 determine no distances at all.
 -/
-@[category research solved, AMS 5 52]
-theorem erdos_135 : answer(False) ↔
-    ∃ C : ℝ, 0 < C ∧ ∀ A : Finset ℝ², 2 ≤ A.card → FourFive A →
-      C * (A.card : ℝ) ^ 2 ≤ distinctDistances A := by
-  show False ↔ _
-  refine ⟨False.elim, ?_⟩
+@[category research solved, AMS 5 52, question]
+theorem erdos_135 : ¬ (∃ C : ℝ, 0 < C ∧ ∀ A : Finset ℝ², 2 ≤ A.card → FourFive A →
+      C * (A.card : ℝ) ^ 2 ≤ distinctDistances A) := by
   rintro ⟨C, hC, hQ⟩
   obtain ⟨K, N₀, hT⟩ := erdos_135.variants.tao
   -- choose `n` so large that `K / √(log n) < C`
