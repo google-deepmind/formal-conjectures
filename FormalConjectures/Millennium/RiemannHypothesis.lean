@@ -39,7 +39,7 @@ number fields.
 - J. Neukirch, *Algebraic Number Theory*, Springer (Grundlehren 322), 1999, Chapter VII, §5.
 - D. A. Marcus, *Number Fields*, Springer (GTM 81), 1977, Chapter VII.
 
-This was proved by OpenAI in December 2026: *The extended Riemann hypothesis for Dedekind zeta
+OpenAI has announced a proof (not yet refereed): *The extended Riemann hypothesis for Dedekind zeta
 functions*, OpenAI Math Release preprint (11 December 2026, not yet refereed),
 [github.com/openai/math](https://github.com/openai/math) (commit 0a7d702), whose Lean development
 proves `ERH.extended_riemann_hypothesis` with the statement given here.
@@ -125,7 +125,7 @@ def ExtendedRiemannHypothesis (K : Type*) [Field K] [NumberField K] : Prop :=
 /-- The **Extended Riemann Hypothesis**: for every number field $K$, all zeros of the Dedekind
 zeta function $\zeta_K$ in the critical strip $0 < \operatorname{Re} s < 1$ have real part
 $\frac{1}{2}$. -/
-@[category research solved, AMS 11]
+@[category research open, AMS 11]
 theorem extended_riemann_hypothesis (K : Type*) [Field K] [NumberField K] :
     ExtendedRiemannHypothesis K := by
   sorry
