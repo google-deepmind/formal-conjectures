@@ -49,6 +49,7 @@ theorem erdos_299 : ¬ (∃ (a : ℕ → ℕ),
     ∀ S : Finset ℕ, ∑ i ∈ S, (1 : ℝ) / a i ≠ 1) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The corresponding question is also false if one replaces sequences such that $a_{i+1} - a_i = O(1)$
 with sets of positive density, as follows from [Bl21].
@@ -57,7 +58,8 @@ The statement is as follows:
 If $A \subset \mathbb{N}$ has positive upper density (and hence certainly if $A$ has positive
 density) then there is a finite $S \subset A$ such that $\sum_{n \in S} \frac{1}{n} = 1$.
 -/
-@[category research solved, AMS 11 40]
+@[category research solved, AMS 11 40, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos298_299_UnitFractions/Bridge_Erdos298_299.lean#L128"]
 theorem erdos_299.variants.density : ∀ (A : Set ℕ), 0 ∉ A → 0 < A.upperDensity →
     ∃ S : Finset ℕ, ↑S ⊆ A ∧ ∑ n ∈ S, (1 : ℝ) / n = 1 := by
   sorry
