@@ -41,9 +41,9 @@ The continuum is represented internally by the power set of $\omega$.
 This is a semantic model-existence question; no equivalence to syntactic or
 relative consistency is asserted.
 -/
-@[category research open, AMS 3]
+@[category research open, question, AMS 3]
 theorem erdos_474.variants.aleph_two_model :
-    answer(sorry) ↔ Erdos474Model.SemanticConsistencyQuestion := by
+    Erdos474Model.SemanticConsistencyQuestion := by
   sorry
 
 end Erdos474
