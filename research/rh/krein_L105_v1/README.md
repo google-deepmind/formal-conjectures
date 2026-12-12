@@ -40,8 +40,9 @@ are 4517 pieces, and every piece passes in the mirror. Each cell carries its own
 (36 or 16), its number of digamma terms N (16–256), and K₀.
 
 `tools/gen105.py` writes 116 batch modules with one `decide +kernel` per wide cell.
-The checked-in assembly uses the signed tail. After generating the design, run these
-commands from this directory.
+The historical assembly remains pinned by `consolidated_v1/manifest.json`. The L105 workflow
+generates the shorter assembly at `signed/RHKreinL105AllV1.lean` and selects it before the
+historical source. After generating the design, run these commands from this directory.
 
 ```sh
 python3 tools/gen105.py 200

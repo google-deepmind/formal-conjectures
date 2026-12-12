@@ -18,6 +18,7 @@ on:
       - 'scripts/rh_pr63_sources.py'
       - 'scripts/verify_rh_overlay_axioms.py'
       - '.github/workflows/rh-krein-l105-coefficient-binding.yml'
+      - 'research/rh/consolidated_v1/manifest.json'
       - 'scripts/test_rh_l105_workflow_contract.py'
   pull_request:
     branches:
@@ -36,6 +37,7 @@ on:
       - 'scripts/rh_pr63_sources.py'
       - 'scripts/verify_rh_overlay_axioms.py'
       - '.github/workflows/rh-krein-l105-coefficient-binding.yml'
+      - 'research/rh/consolidated_v1/manifest.json'
       - 'scripts/test_rh_l105_workflow_contract.py'
   workflow_dispatch:
 
@@ -72,7 +74,7 @@ jobs:
           test "$(git hash-object research/rh/aegis_source_4d7578e/research/krein_lp_L1.05_svd.json)" = 8693c140b4be1f785074aa7040b5c50be5ef5fd2
           test "$(git hash-object research/rh/krein_L105_v1/tools/m105.py)" = edb52a548ea8befa22ba155553c175bd721ea756
           test "$(git hash-object research/rh/krein_L105_v1/tools/gen105.py)" = fc0f51c842e3501da0b70600529f7ff96ba0ae38
-          test "$(git hash-object research/rh/krein_L105_v1/tools/genall105.py)" = 43d2349f65d2adb9ab8ef6ae499914df7b8c7fed
+          test "$(git hash-object research/rh/krein_L105_v1/tools/genall105.py)" = 0ab783f4e0df3465378373fe9e662c360c328d1f
           test "$(git hash-object research/rh/krein_L105_v1/tools/split.py)" = 9c1435c6fce3d4644203f0b45a5937b4d30d15bc
           test "$(git hash-object research/rh/krein_L105_v1/tools/resplit.py)" = 9dbf10b70b5b1bdc63544fa43ecab33802d8d19a
           test "$(git hash-object research/rh/krein_L105_v1/tools/sweep.py)" = ed523d5040912814843f6028d7a576c28fca32c8
@@ -165,7 +167,10 @@ jobs:
           python3 "$TOOLS/gen105.py" 200 | tee evidence-l105/gen105.log
           python3 "$TOOLS/resplit.py" --heavy-cells | tee evidence-l105/resplit.log
           python3 "$TOOLS/genall105.py" --signed-tail | tee evidence-l105/genall105.log
-          git diff --exit-code -- "$ROOT/RHKreinL105BatchV1.lean" "$ROOT/RHKreinL105AllV1.lean"
+          # Keep both SHA-pinned historical sources intact and verify the signed assembly separately.
+          git diff --exit-code -- "$ROOT/RHKreinL105BatchV1.lean" "$ROOT/RHKreinL105AllV1.lean" "$ROOT/RHWindowL105FinalV1.lean"
+          SIGNED="$ROOT/signed/RHKreinL105AllV1.lean"
+          printf '%s  %s\n' "5cbe7954050b61f6a2d2d1a6f4216649bee3a4aaefec88554cdbe2c470893164" "$SIGNED" | sha256sum -c -
           python3 - <<'PY' | tee evidence-l105/reconstruction-summary.txt
           import json
           from pathlib import Path
@@ -192,7 +197,7 @@ jobs:
               assert imports==[f"import {part}" for part in submodules], "L105_SPLIT_IMPORT_MISMATCH"
               parts.update(submodules)
           assert {p.stem for p in root.glob("RHKreinL105Batch[0-9]*.lean")}==parts|{name for name,_ in batches}, "L105_SPLIT_FILES_MISMATCH"
-          assembly=(root/"RHKreinL105AllV1.lean").read_text().splitlines()
+          assembly=(root/"signed"/"RHKreinL105AllV1.lean").read_text().splitlines()
           imported=[line for line in assembly if line.startswith("import RHKreinL105Batch")]
           assert imported==[f"import {name}" for name,_ in batches[:75]], "L105_PREFIX_IMPORT_MISMATCH"
           assert "import RHKreinL105SignedTailV1" in assembly, "L105_SIGNED_TAIL_MISSING"
@@ -210,10 +215,10 @@ jobs:
           print("RIEMANN_HYPOTHESIS=NOT_PROVED")
           PY
           git rev-parse HEAD > evidence-l105/generated/exact-head.txt
-          sha256sum "$TOOLS/design105F.json" "$TOOLS/batches105.json" "$ROOT"/RHKreinL105Batch[0-9]*.lean "$ROOT/RHKreinL105AllV1.lean" |
+          sha256sum "$TOOLS/design105F.json" "$TOOLS/batches105.json" "$ROOT"/RHKreinL105Batch[0-9]*.lean "$SIGNED" |
             sort > evidence-l105/generated/source-sha256.txt
           cp "$TOOLS/design105F.json" "$TOOLS/batches105.json" evidence-l105/generated/
-          cp "$ROOT"/RHKreinL105Batch[0-9]*.lean "$ROOT/RHKreinL105AllV1.lean" evidence-l105/generated/
+          cp "$ROOT"/RHKreinL105Batch[0-9]*.lean "$SIGNED" evidence-l105/generated/
 
       - name: Record known missing finite certificate design without inventing data
         if: always()
@@ -226,7 +231,7 @@ jobs:
           else
             echo 'DESIGN105F=NOT_RECONSTRUCTED' > evidence-l105/design-status.txt
           fi
-          if test -f research/rh/krein_L105_v1/RHKreinL105AllV1.lean; then
+          if test -f research/rh/krein_L105_v1/signed/RHKreinL105AllV1.lean; then
             echo 'L105_ASSEMBLY_SOURCE=PRESENT' >> evidence-l105/design-status.txt
           fi
           printf 'WINDOWS_L_GE_21_OVER_40=OPEN\nPROTECTED_MAIN_ADMISSION=NOT_EXECUTED\n' >> evidence-l105/design-status.txt

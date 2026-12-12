@@ -61,4 +61,8 @@ end AEGIS.RHKreinL105AllV1
 
 #print axioms AEGIS.RHKreinL105AllV1.zero_quadratic_nonneg_width_21_20
 """
-open(f'{R}/RHKreinL105AllV1.lean','w').write(s); print('written', len(B))
+# The historical 116-batch assembly is SHA-pinned by consolidated_v1.
+destination = Path(R) / 'signed' if args.signed_tail else Path(R)
+destination.mkdir(exist_ok=True)
+(destination / 'RHKreinL105AllV1.lean').write_text(s, encoding='utf-8')
+print('written', len(B))

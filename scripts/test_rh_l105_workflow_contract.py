@@ -149,6 +149,18 @@ class L105WorkflowContractTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertIsNone(source_for(name, [expected.parent], Path(tmp)))
 
+    def test_shared_sources_match_the_consolidated_manifest(self):
+        repo = WORKFLOW.parents[2]
+        pins = json.loads((repo / "research/rh/consolidated_v1/manifest.json").read_text())
+        shared = {e["module"]: e for e in pins if e["path"].startswith("research/rh/krein_L105_v1/")}
+        for name in ("RHKreinL105AllV1", "RHWindowL105FinalV1"):
+            self.assertIn(name, shared)
+        for item in shared.values():
+            source = repo / item["path"]
+            self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(), item["sha256"], str(source))
+        self.assertIn('SIGNED="$ROOT/signed/RHKreinL105AllV1.lean"', self.source)
+        self.assertIn('"$GEN" "$L105" "$REFLECTIVE"', self.source)
+
     def test_signed_generator_checks_prefix_and_boundary(self):
         self.assertIn('python3 "$TOOLS/genall105.py" --signed-tail', self.source)
         src = WORKFLOW.parents[2] / "research/rh/krein_L105_v1"
@@ -172,9 +184,12 @@ class L105WorkflowContractTests(unittest.TestCase):
                 return subprocess.run([sys.executable, tools / "genall105.py", "--signed-tail"],
                                       cwd=root, capture_output=True, text=True)
 
+            original = root / "RHKreinL105AllV1.lean"
+            original.write_text("-- historical assembly")
             ok = generate()
             self.assertEqual(ok.returncode, 0, ok.stderr)
-            assembly = (root / "RHKreinL105AllV1.lean").read_text()
+            self.assertEqual(original.read_text(), "-- historical assembly")
+            assembly = (root / "signed/RHKreinL105AllV1.lean").read_text()
             self.assertEqual(re.findall(r"^import (RHKreinL105Batch.*)$", assembly, re.M),
                              [name for name, _ in batches[:BATCHES]])
             self.assertIn("import RHKreinL105SignedTailV1", assembly.splitlines())
