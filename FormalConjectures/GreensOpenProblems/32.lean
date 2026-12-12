@@ -88,7 +88,8 @@ theorem green_32 :
   sorry
 
 /-- [Sh20, Theorem 1] implies a gap of at least $\lfloor 2p/|A| - 2 \rfloor$. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000017"]
 theorem green_32.variants.sh20_general :
     ∀ (p : ℕ), p.Prime → -- Theorem 1 is for any prime p, not just asymptotically
       ∀ A : Finset (ZMod p), 1 < A.card →
