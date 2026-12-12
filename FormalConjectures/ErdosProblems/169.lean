@@ -77,8 +77,11 @@ theorem erdos_169.variants.finite_extremal_sums :
 In [Er80], Erdős asks whether, for each $k \geq 3$ and $\varepsilon > 0$, the
 reciprocal sum of any admissible set is below $\varepsilon$ when all its terms
 are sufficiently large, uniformly over the set. The cutoff also handles the empty set.
+
+The answer is yes. By the separated-block argument of Gerver [Ge77], this follows
+from the affirmative solution of Erdős Problem 3.
 -/
-@[category research open, question, AMS 5 11]
+@[category research solved, question, AMS 5 11]
 theorem erdos_169.variants.uniform_tail :
     ∀ k : ℕ, 3 ≤ k → ∀ ε : ℝ, 0 < ε →
       ∃ N : ℕ, ∀ A : Set ℕ, 0 ∉ A → A.IsAPOfLengthFree k →
