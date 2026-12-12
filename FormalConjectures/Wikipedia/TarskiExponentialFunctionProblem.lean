@@ -23,8 +23,9 @@ public import FormalConjecturesUtil
 Tarski proved that the first-order theory of the real ordered field
 $(\mathbb{R}, +, \cdot, -, 0, 1, \le)$ is decidable, and asked whether the same holds for the
 real exponential field $\mathbb{R}_{\exp} = (\mathbb{R}, +, \cdot, -, 0, 1, \le, \exp)$.
-The problem is open. Macintyre and Wilkie proved that the theory of $\mathbb{R}_{\exp}$ is
-decidable if the real version of Schanuel's conjecture holds.
+Macintyre and Wilkie proved that the theory of $\mathbb{R}_{\exp}$ is decidable if the real
+version of Schanuel's conjecture holds. Schanuel's conjecture was proved by OpenAI in
+December 2026 [OAI26], so the answer is yes.
 
 Decidability of a theory is formalised in `FirstOrder.Language.Theory.IsDecidable`: the set of
 consequences of the theory is computable, with respect to the Gödel numbering of sentences from
@@ -50,6 +51,10 @@ decidability.
 - A. Berarducci, F. Gallinaro, [*On the elementary theory of the real exponential field*](https://arxiv.org/abs/2603.08365),
   arXiv:2603.08365 (2026). Assuming Schanuel's conjecture, gives an axiomatisation of the
   theory of $\mathbb{R}_{\exp}$ and recovers the Macintyre–Wilkie decidability result.
+- [OAI26] OpenAI, *Schanuel's conjecture* (preprint, 11 December 2026, not yet refereed),
+  https://github.com/openai/math (commit 0a7d702), Lean declaration
+  `OAI.NumberTheory.Transcendence.schanuel`, whose statement is word for word the hypothesis
+  of `realSchanuelConjecture_of_schanuelConjecture`.
 -/
 
 @[expose] public section
@@ -70,8 +75,12 @@ theorem isDecidable_completeTheory_real_orderedField :
 /--
 **Tarski's exponential function problem.** Is the first-order theory of the real exponential
 field $\mathbb{R}_{\exp} = (\mathbb{R}, +, \cdot, -, 0, 1, \le, \exp)$ decidable?
+
+Yes: this follows from `isDecidable_completeTheory_realExp_of_realSchanuelConjecture`
+(Macintyre–Wilkie) and `realSchanuelConjecture_of_schanuelConjecture`, applied to
+Schanuel's conjecture as proved in [OAI26].
 -/
-@[category research open, question, AMS 3 12]
+@[category research solved, question, AMS 3 12]
 theorem tarski_exponential_function_problem :
     (Language.orderedExpField.completeTheory ℝ).IsDecidable := by
   sorry
