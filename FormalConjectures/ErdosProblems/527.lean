@@ -80,8 +80,8 @@ This is true, and was proved by Michelen and Sawhney [MiSa25], who in fact prove
 that the set of such $z$ has Hausdorff dimension $1$.
 -/
 @[category research solved, AMS 30 60, formal_proof using lean4 at
-  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos527.lean"]
-theorem erdos_527 : answer(True) ↔ ∀ a : ℕ → ℝ,
+  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos527.lean", question]
+theorem erdos_527 : ∀ a : ℕ → ℝ,
     SquareSumDiverges a → DecaysFasterThanInvSqrt a →
       ∀ᵐ ε ∂rademacherProductMeasure,
         ∃ z : ℂ, ‖z‖ = 1 ∧ SeriesConvergesAt a ε z := by
