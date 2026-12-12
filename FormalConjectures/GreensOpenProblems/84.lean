@@ -116,6 +116,7 @@ theorem green_84.variants.littlewood :
       ∀ θ : ℝ, |‖fourierSum N f θ‖ - √N| ≤ ε * √N := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The merit factor problem of Golay: "it is conjectured ... that
 $\int_0^1 |P(z)|^4 \, dz \geq (1 + c)N^2$ for some universal $c > 0$" [Gr24], for every
@@ -131,7 +132,8 @@ conjecture says that the merit factor of binary sequences is bounded.
 of length $N$ tends to infinity as $N \to \infty$ [OAI26a, Corollary 8.1], a consequence of
 [OAI26a, Theorem 1.1], which answers `Erdos1150.erdos_1150`. [OAI26a] is a 2026 preprint.
 -/
-@[category research solved, AMS 5 42]
+@[category research solved, AMS 5 42, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Green84_Golay/Bridge_Green84_Golay.lean#L82-L84"]
 theorem green_84.variants.golay :
     ¬ ∃ c : ℝ, 0 < c ∧ ∀ N : ℕ, 2 ≤ N → ∀ f : ℕ → ℤ, IsSignOn N f →
       (1 + c) * (N : ℝ) ^ 2 ≤ ∫ θ in (0 : ℝ)..1, ‖fourierSum N f θ‖ ^ 4 := by
