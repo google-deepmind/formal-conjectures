@@ -85,7 +85,8 @@ theorem irrational {A} (hA : IsMinMills A) :
 **Mills' constant lower bound** (Caldwell–Cheng, 2005): assuming the Riemann hypothesis,
 Mills' constant begins at $1.3063778838\ldots$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000045"]
 theorem lower_bound_of_RH (hRH : RiemannHypothesis) {A} (hA : IsMinMills A) :
     A ∈ Set.Ioo (1.3063778838 : ℝ) 1.3063778839 := by
   sorry
