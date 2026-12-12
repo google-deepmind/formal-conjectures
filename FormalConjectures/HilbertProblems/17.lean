@@ -107,6 +107,93 @@ theorem Hilbert17thProblemHomogenousPoly_zero_right (n : ℕ) :
     simpa [constantCoeff] using hf₀ 0]
   simpa using hfd
 
+section Quadratics
+
+open Matrix
+open scoped MatrixOrder
+
+/-- A degree-two exponent consists of two unit exponents, possibly at the same index. -/
+@[category API, AMS 12]
+private lemma degree_two_exponent {ι : Type*} (s : ι →₀ ℕ)
+    (hs : s.sum (fun _ a => a) = 2) :
+    ∃ i j, s = Finsupp.single i 1 + Finsupp.single j 1 := by
+  classical
+  have hne : s ≠ 0 := by rintro rfl; simp at hs
+  obtain ⟨i, hi⟩ := Finsupp.support_nonempty_iff.mpr hne
+  have hle : Finsupp.single i 1 ≤ s := by
+    intro j
+    by_cases h : j = i
+    · subst j
+      simpa using Nat.one_le_iff_ne_zero.mpr (Finsupp.mem_support_iff.mp hi)
+    · simp [Finsupp.single_eq_of_ne h]
+  let t := s - Finsupp.single i 1
+  have he : t + Finsupp.single i 1 = s := tsub_add_cancel_of_le hle
+  have ht : t.sum (fun _ a => a) = 1 := by
+    rw [← he, Finsupp.sum_add_index' (fun _ => rfl) (fun _ _ _ => rfl),
+      Finsupp.sum_single_index (by rfl)] at hs
+    omega
+  obtain ⟨j, hj⟩ := (Finsupp.sum_eq_one_iff t).mp ht
+  exact ⟨j, i, by rw [← he, hj]⟩
+
+/-- Every homogeneous real quadratic polynomial admits a symmetric matrix representation. -/
+@[category API, AMS 12]
+lemma exists_symmetric_matrix_of_homogeneous_two {n : ℕ} (f : MvPolynomial (Fin n) ℝ)
+    (hf : f.IsHomogeneous 2) :
+    ∃ A : Matrix (Fin n) (Fin n) ℝ, A.IsHermitian ∧
+      ∀ x, f.eval x = x ⬝ᵥ (A *ᵥ x) := by
+  classical
+  have hmono : ∀ s ∈ f.support, ∃ A : Matrix (Fin n) (Fin n) ℝ,
+      A.IsHermitian ∧ ∀ x, (monomial s (f.coeff s)).eval x = x ⬝ᵥ (A *ᵥ x) := by
+    intro s hs
+    obtain ⟨i, j, he⟩ := degree_two_exponent s (by
+      simpa [Finsupp.weight, Finsupp.linearCombination_apply] using hf (mem_support_iff.mp hs))
+    let c := f.coeff s / 2
+    refine ⟨Matrix.single i j c + Matrix.single j i c, ?_, ?_⟩
+    · rw [IsHermitian, conjTranspose_eq_transpose_of_trivial, transpose_add,
+        transpose_single, transpose_single, add_comm]
+    · intro x
+      rw [eval_monomial]
+      have hprod : s.prod (fun k a => x k ^ a) = x i * x j := by
+        rw [he, Finsupp.prod_add_index' (fun _ => pow_zero _) (fun _ _ _ => pow_add ..)]
+        simp
+      rw [hprod,
+        add_mulVec, dotProduct_add, single_mulVec_eq, single_mulVec_eq,
+        dotProduct_smul, dotProduct_smul, dotProduct_single, dotProduct_single]
+      simp [c]; ring
+  choose A hA he using hmono
+  let B := fun s => if h : s ∈ f.support then A s h else 0
+  refine ⟨∑ s ∈ f.support, B s, ?_, fun x => ?_⟩
+  · rw [IsHermitian, conjTranspose_sum]
+    exact Finset.sum_congr rfl fun s hs => by simpa only [B, dif_pos hs, IsHermitian] using hA s hs
+  · conv_lhs => rw [f.as_sum]
+    simp only [map_sum, sum_mulVec, dotProduct_sum]
+    exact Finset.sum_congr rfl fun s hs => by simpa only [B, dif_pos hs] using he s hs x
+
+/-- A positive semidefinite matrix representation produces a polynomial sum of squares. -/
+@[category API, AMS 12]
+lemma sum_squares_of_gram {n : ℕ} {f : MvPolynomial (Fin n) ℝ}
+    (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.PosSemidef)
+    (he : ∀ x, f.eval x = x ⬝ᵥ (A *ᵥ x)) :
+    ∃ (g : Fin n → MvPolynomial (Fin n) ℝ), f = ∑ i, (g i) ^ 2 := by
+  obtain ⟨B, hB⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hA.nonneg
+  refine ⟨fun i => ∑ j, C (B i j) * X j, MvPolynomial.funext fun x => ?_⟩
+  rw [he, hB, ← mulVec_mulVec, dotProduct_mulVec, star_eq_conjTranspose,
+    conjTranspose_eq_transpose_of_trivial, vecMul_transpose]
+  simp only [map_sum, map_mul, eval_C, eval_X, dotProduct, mulVec, pow_two]
+
+/-- A nonnegative homogeneous quadratic over the reals is a sum of polynomial squares. -/
+@[category textbook, AMS 12]
+theorem Hilbert17thProblemHomogenousPoly_degree_two (n : ℕ) :
+    Hilbert17thProblemHomogenousPoly n 1 := by
+  intro f hf hnonneg
+  obtain ⟨A, hA, he⟩ := exists_symmetric_matrix_of_homogeneous_two f (by simpa using hf)
+  have hpos : A.PosSemidef := posSemidef_iff_dotProduct_mulVec.mpr
+    ⟨hA, fun x => by simpa only [star_trivial, ← he x] using hnonneg x⟩
+  obtain ⟨g, hg⟩ := sum_squares_of_gram A hpos he
+  exact ⟨n, g, hg⟩
+
+end Quadratics
+
 /--
 Hilbert's 17th problem for homogeneous polynomials: characterization of dimensions and degrees
 where non-negative polynomials are sums of squares of polynomials.
