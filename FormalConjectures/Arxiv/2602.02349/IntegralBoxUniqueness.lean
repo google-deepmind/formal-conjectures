@@ -72,7 +72,7 @@ theorem edge_le_volume {n k : ℕ} (d : Fin k → ℕ)
     (hpos : ∀ i, 0 < d i) (hvol : ∏ i, d i = n) (i : Fin k) : d i ≤ n := by
   calc
     d i ≤ ∏ j, d j :=
-      Finset.single_le_prod' (fun j _ => hpos j) (Finset.mem_univ i)
+      Finset.single_le_prod (fun j _ => hpos j) (Finset.mem_univ i)
     _ = n := hvol
 
 @[category test, AMS 11 52]

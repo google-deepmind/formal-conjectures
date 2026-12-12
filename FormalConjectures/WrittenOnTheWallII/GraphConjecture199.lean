@@ -78,7 +78,7 @@ theorem vertexConnectivity_disconnected : vertexConnectivity (⊥ : SimpleGraph 
 @[category test, AMS 5]
 theorem vertexConnectivity_complete_three : vertexConnectivity (⊤ : SimpleGraph (Fin 3)) = 2 := by
   classical
-  rw [vertexConnectivity, if_neg (by decide)]
+  rw [vertexConnectivity, ite_eq_right (by decide)]
   apply le_antisymm
   · exact csInf_le' ⟨{0, 1}, by decide, Or.inr (by decide)⟩
   · refine le_csInf ?_ ?_

@@ -126,7 +126,7 @@ theorem maxCosetDim_singleton (K V : Type*) [DivisionRing K] [AddCommGroup V] [M
             intro h_emp
             apply ne_of_gt h_nonempty
             exact (AffineSubspace.coe_eq_bot_iff S).mp h_emp
-          obtain ⟨p, hp⟩ : (S : Set V).Nonempty := Set.nonempty_iff_ne_empty.mpr h_coe
+          obtain ⟨p, hp⟩ : (S : Set V).Nonempty := Set.ne_empty_iff_nonempty.mp h_coe
           have hpv : p = v := hS hp
           have hpy : y +ᵥ p ∈ S := AffineSubspace.vadd_mem_of_mem_direction hy hp
           have hpyv : y +ᵥ p = v := hS hpy

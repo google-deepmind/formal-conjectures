@@ -120,13 +120,13 @@ theorem erdos_1074.variants.PillaiPrimes_infinite : PillaiPrimes.Infinite := by
 /-- The sequence $S$ begins $8, 9, 13, 14, 15, 16, 17, ...$ -/
 @[category test, AMS 11]
 theorem erdos_1074.variants.EHSNumbers_init :
-    nth EHSNumbers '' (Set.Icc 0 6) = {8, 9, 13, 14, 15, 16, 17} := by
+    nth (· ∈ EHSNumbers) '' (Set.Icc 0 6) = {8, 9, 13, 14, 15, 16, 17} := by
   sorry
 
 /-- The sequence $P$ begins $23, 29, 59, 61, 67, 71, ...$ -/
 @[category test, AMS 11]
 theorem erdos_1074.variants.PillaiPrimes_init :
-    nth PillaiPrimes '' (Set.Icc 0 5) = {23, 29, 59, 61, 67, 71} := by
+    nth (· ∈ PillaiPrimes) '' (Set.Icc 0 5) = {23, 29, 59, 61, 67, 71} := by
   sorry
 
 /-- Regarding the first question, Hardy and Subbarao computed all EHS numbers up to $2^{10}$, and

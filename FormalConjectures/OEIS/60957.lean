@@ -99,7 +99,7 @@ def primeMonomial {ι : Type*} [Fintype ι] (q : ι → ℕ) (e : ι → ℕ) : 
   ∏ i, q i ^ e i
 
 /-- The original-domain initial-segment endpoint. -/
-irreducible_def circuitN : ℕ := circuitPrime * 2 ^ 189
+@[no_expose, irreducible] def circuitN : ℕ := circuitPrime * 2 ^ 189
 
 /-- All auxiliary coordinates have multiplicity two in the target core. -/
 def circuitCoreExp : Option CircuitCoord → ℕ
@@ -107,7 +107,7 @@ def circuitCoreExp : Option CircuitCoord → ℕ
   | some _ => 2
 
 /-- The common p-free core of the two circuit profiles. -/
-irreducible_def circuitCore : ℕ := primeMonomial circuitBasis circuitCoreExp
+@[no_expose, irreducible] def circuitCore : ℕ := primeMonomial circuitBasis circuitCoreExp
 
 /-- Balanced-base combination of finitely many additive weights. -/
 def combinedWeight (B : ℤ) : List (ℕ → ℤ) → ℕ → ℤ
@@ -137,7 +137,7 @@ def circuitWeightBase : ℤ := 4 * (circuitN : ℤ) + 1
 def circuitWeight : ℕ → ℤ := combinedWeight circuitWeightBase circuitWeights
 
 /-- The positive-weight factors are forced in every endpoint representation. -/
-irreducible_def circuitPositive : Finset ℕ :=
+@[no_expose, irreducible] def circuitPositive : Finset ℕ :=
   (Finset.Icc 1 circuitN).filter (fun x => 0 < circuitWeight x)
 
 /-- The explicit common multiplier obtained from the supporting face. -/

@@ -121,7 +121,7 @@ lemma hasMulVCNDimAtMost_zero : HasMulVCNDimAtMost A 0 d ↔ A = ∅ ∨ A = .un
     beta_reduce
     split_ifs with hs
     · simp_all
-    · rw [← ne_eq, ← Set.nonempty_iff_ne_empty] at hs
+    · rw [← ne_eq, Set.ne_empty_iff_nonempty] at hs
       obtain ⟨z, hz⟩ := hs
       simp_all [Subsingleton.elim z finZeroElim]
   mpr := by simp +contextual [or_imp]
@@ -130,7 +130,7 @@ lemma hasMulVCNDimAtMost_zero : HasMulVCNDimAtMost A 0 d ↔ A = ∅ ∨ A = .un
 lemma hasMulVCNDimAtMost_one : HasMulVCNDimAtMost A 1 d ↔ HasMulVCDimAtMost A d := by
   symm
   refine (Equiv.funUnique ..).symm.forall_congr fun x ↦
-    ((Equiv.Set.congr <| Equiv.funUnique ..).arrowCongr <| .refl _).symm.forall_congr fun y ↦
+    ((Equiv.setCongr <| Equiv.funUnique ..).arrowCongr <| .refl _).symm.forall_congr fun y ↦
     not_congr <| (Equiv.funUnique ..).symm.forall_congr fun i ↦
-    (Equiv.Set.congr <| Equiv.funUnique ..).symm.forall_congr fun s ↦ ?_
+    (Equiv.setCongr <| Equiv.funUnique ..).symm.forall_congr fun s ↦ ?_
   simp [Set.image_image, funext_iff]

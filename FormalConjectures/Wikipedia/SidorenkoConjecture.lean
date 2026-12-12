@@ -671,7 +671,7 @@ lemma edgeCount_eq_zero_of_subsingleton {V : Type*} [Fintype V] [Subsingleton V]
   intro e he
   rw [mem_edgeFinset] at he
   induction e with
-  | h u v =>
+  | mk u v =>
     rw [mem_edgeSet] at he
     exact H.ne_of_adj he (Subsingleton.elim u v)
 

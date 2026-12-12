@@ -87,7 +87,6 @@ since there only is one induced path and it is of length zero.
 theorem snake_zero_zero : LongestSnakeInTheBox 0 = 0 := by
   simp_rw [LongestSnakeInTheBox, LongestSnakeInGraph, IsSnakeInGraphOfLength, Hypercube]
   convert! csSup_singleton 0
-  ext n
   refine ⟨fun ⟨S, ⟨h_induced, ⟨u, ⟨v, ⟨P, ⟨hPath, hSupport, hLength⟩⟩⟩⟩⟩⟩ ↦ ?_, ?_⟩
   · have hu := Finset.eq_empty_of_isEmpty u
     have hv := Finset.eq_empty_of_isEmpty v
@@ -103,9 +102,8 @@ The longest coil in the $0$-dimensional cube is zero, since it contains no cycle
 @[category test, AMS 5]
 theorem coil_zero_zero : LongestCoilInTheBox 0 = 0 := by
   simp_rw [LongestCoilInTheBox, LongestCoilInGraph, IsCoilInGraphOfLength, Hypercube]
-  convert! csSup_empty
-  ext n
-  simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_exists, not_and]
+  convert! sSup_empty
+  simp only [Set.mem_eq_mem, Set.mem_empty_iff_false, iff_false, not_exists, not_and]
   intro S _ u P hCycle _ _
   cases P with
   | nil => exact hCycle.ne_nil rfl

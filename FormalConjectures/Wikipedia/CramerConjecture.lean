@@ -72,7 +72,7 @@ theorem cramerRatio_small_index_bounds :
   · rw [cramerRatio, hg1, Nat.nth_prime_one_eq_three]
     have hpos : 0 < Real.log 3 := Real.log_pos (by norm_num)
     have hpow : Real.log ((3 : ℝ) ^ 3) < 4 := (Real.log_lt_iff_lt_exp (by norm_num)).mpr (by
-      rw [show (4 : ℝ) = (4 : ℕ) * (1 : ℝ) by norm_num, Real.exp_nat_mul]
+      rw [show (4 : ℝ) = (4 : ℕ) * (1 : ℝ) by norm_num, Real.exp_natCast_mul]
       nlinarith [Real.exp_one_gt_d9, sq_nonneg (Real.exp 1 - 2.7)])
     rw [Real.log_pow] at hpow
     exact (one_lt_div (sq_pos_of_pos hpos)).mpr (by push_cast at hpow ⊢; nlinarith)

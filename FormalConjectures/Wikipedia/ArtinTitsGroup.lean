@@ -97,7 +97,7 @@ theorem ofMatrix_rank_zero_torsion_free (M : CoxeterMatrix (Fin 0)) :
   have : Subsingleton (FreeGroup (Fin 0)) := ⟨fun x y => (h1 x).trans (h1 y).symm⟩
   have : Subsingleton (ofMatrix M) := by
     unfold ofMatrix PresentedGroup
-    infer_instance
+    exact (QuotientGroup.mk'_surjective _).subsingleton
   intro g hg
   exact False.elim (hg (Subsingleton.elim g 1))
 

@@ -66,15 +66,15 @@ structure IsMovingSofa (s : Set ℝ²) (m : I → E(2)) : Prop where
   final : m 1 '' s ⊆ verticalHallway
 
 /-- The unit square. -/
-def unitSquare : Set ℝ² := parallelepiped (EuclideanSpace.basisFun (Fin 2) ℝ)
+def unitSquare : Set ℝ² := parallelepiped ℝ (EuclideanSpace.basisFun (Fin 2) ℝ)
 
 /-- Coordinates of points in the unit square lie in `[0,1]`. -/
 @[category API, AMS 49]
 private lemma mem_Icc_of_mem_unitSquare {p : ℝ²} (hp : p ∈ unitSquare) (i : Fin 2) :
     p i ∈ Set.Icc (0:ℝ) 1 := by
   have h := parallelepiped_basis_eq (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis
-  rw [unitSquare, show parallelepiped ⇑(EuclideanSpace.basisFun (Fin 2) ℝ) =
-    parallelepiped (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis by
+  rw [unitSquare, show parallelepiped ℝ ⇑(EuclideanSpace.basisFun (Fin 2) ℝ) =
+    parallelepiped ℝ (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis by
       rw [OrthonormalBasis.coe_toBasis], h] at hp
   simpa using hp i
 
@@ -230,7 +230,7 @@ def sofaConstant : ℝ≥0∞ := ⨆ (s : Set ℝ²) (_ : ∃ m, IsMovingSofa s 
 theorem one_le_sofaConstant : 1 ≤ sofaConstant := by
   calc
     _ = volume unitSquare := (OrthonormalBasis.volume_parallelepiped _).symm
-    _ ≤ sofaConstant := le_iSup₂ (α := ℝ≥0∞) unitSquare isMovingSofa_unitSquare
+    _ ≤ sofaConstant := le_iSup₂ (f := fun s _ => volume s) unitSquare isMovingSofa_unitSquare
 
 def sofaConstant_eq.answer : ℝ≥0∞ := volume gerversSofa
 
@@ -348,13 +348,13 @@ theorem one_le_ambidextrousSofaConstant : 1 ≤ ambidextrousSofaConstant := by
   calc
     _ = volume unitSquare := (OrthonormalBasis.volume_parallelepiped _).symm
     _ ≤ ambidextrousSofaConstant :=
-      le_iSup₂ (α := ℝ≥0∞) unitSquare isAmbidextrousSofa_unitSquare
+      le_iSup₂ (f := fun s _ => volume s) unitSquare isAmbidextrousSofa_unitSquare
 
 /-- Every ambidextrous sofa is a moving sofa. -/
 @[category API, AMS 49]
 theorem ambidextrousSofaConstant_le_sofaConstant :
     ambidextrousSofaConstant ≤ sofaConstant :=
-  iSup₂_le fun s hs => le_iSup₂ (α := ℝ≥0∞) s hs.1
+  iSup₂_le fun s hs => le_iSup₂ (f := fun s _ => volume s) s hs.1
 
 namespace RomiksSofa
 

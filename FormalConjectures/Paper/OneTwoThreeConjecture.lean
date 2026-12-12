@@ -115,7 +115,7 @@ theorem one_two_three_conjecture.variants.isolated_edge_necessary :
     rw [mem_incidenceFinset, Finset.mem_singleton]
     refine ⟨fun ⟨he, hv⟩ => ?_, fun he => ?_⟩
     · induction e with
-      | h a b =>
+      | mk a b =>
         rw [mem_edgeSet, completeGraph_eq_top, top_adj] at he
         fin_cases a <;> fin_cases b <;> first | exact absurd rfl he | rfl | exact Sym2.eq_swap
     · subst he
