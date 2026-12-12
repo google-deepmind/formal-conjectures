@@ -37,15 +37,21 @@ def HasHighChromaticOddCycle {V : Type*} (G : SimpleGraph V) (k : ℕ) : Prop :=
   ∃ v, ∃ p : G.Walk v v, p.IsCycle ∧ Odd p.length ∧
     (k : ℕ∞) ≤ (G.induce {x | x ∈ p.support}).chromaticNumber
 
+set_option linter.style.formal_proof_palomar false in
 /--
 For every $k \geq 3$, does there exist $f(k)$ such that every finite graph of chromatic
 number at least $f(k)$ has an odd cycle whose vertices induce a graph of chromatic
 number at least $k$? The cycle may have chords in the ambient graph.
+
+Disproved: no such $f(k)$ exists for any $k \geq 4$, even for finite connected graphs of
+arbitrarily large odd girth (in which every simple path and every cycle induce $3$-colorable
+subgraphs).
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://github.com/shubhamphal/erdos-640/blob/cb98b4011e3d76cce6ede393d3b137763625fe15/Erdos640.lean#L4667"]
 theorem erdos_640 :
-    ∀ k : ℕ, 3 ≤ k → ∃ N : ℕ, ∀ n : ℕ, ∀ G : SimpleGraph (Fin n),
-      (N : ℕ∞) ≤ G.chromaticNumber → HasHighChromaticOddCycle G k := by
+    ¬ (∀ k : ℕ, 3 ≤ k → ∃ N : ℕ, ∀ n : ℕ, ∀ G : SimpleGraph (Fin n),
+      (N : ℕ∞) ≤ G.chromaticNumber → HasHighChromaticOddCycle G k) := by
   sorry
 
 /-- Every finite graph of chromatic number at least $3$ has an odd cycle whose vertices
