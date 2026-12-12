@@ -80,11 +80,12 @@ theorem volume_lpSum_le (K : Set ℝ²) (hK : Convex ℝ K) (hKc : IsCompact K)
     volume (lpSum p K (-K)) ≤ ENNReal.ofReal (rsConstant q) * volume K := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Parallelograms with a vertex at the origin attain the bound, which is the sharpness half of
 Corollary 29.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/LpRogersShephard_Parallelogram/Bridge_LpRogersShephard_Parallelogram.lean"]
 theorem volume_lpSum_eq_of_isParallelogramAtOrigin (K : Set ℝ²)
     (hpar : IsParallelogramAtOrigin K) (p q : ℝ) (hp : 1 < p) (hq : 1 / p + 1 / q = 1) :
     volume (lpSum p K (-K)) = ENNReal.ofReal (rsConstant q) * volume K := by
