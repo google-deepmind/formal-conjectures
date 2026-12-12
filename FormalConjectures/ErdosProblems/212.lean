@@ -27,6 +27,8 @@ public import FormalConjecturesUtil
   https://terrytao.wordpress.com/2014/12/20/the-erdos-ulam-problem-varieties-of-general-type-and-the-bombieri-lang-conjecture/
 - [Sh18] J. Shaffaf, *A solution of the Erdős–Ulam problem on rational distance sets assuming
   the Bombieri–Lang conjecture*, Discrete Comput. Geom. 60 (2018), 283–293.
+- [Pa17] H. Pasten, *Definability of Frobenius orbits and a result on rational distance sets*,
+  Monatsh. Math. 182 (2017), 99–126.
 - [OAI26] OpenAI, *Vojta's conjecture and strong Bombieri–Lang* (preprint, 11 December 2026,
   not yet refereed), https://github.com/openai/math (commit 0a7d702), Lean declaration
   `OAI.NumberTheory.Vojta.strong_bombieri_lang`.
@@ -43,7 +45,9 @@ are rational?
 No. Tao [Ta14] and Shaffaf [Sh18] independently showed that the Bombieri–Lang conjecture
 (rational points on a variety of general type over a number field are not Zariski dense)
 implies that no such set exists. The strong Bombieri–Lang conjecture, which implies this form,
-was proved by OpenAI in December 2026 [OAI26].
+was proved by OpenAI in December 2026 [OAI26]. Pasten [Pa17] showed by a different method that
+the abc conjecture also implies a negative answer; OpenAI's December 2026 release also proves
+abc [OAI26].
 -/
 @[category research solved, question, AMS 52]
 theorem erdos_212 :
