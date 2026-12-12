@@ -28,6 +28,9 @@ public import FormalConjecturesUtil
   Amer. J. Math. 68 (1946), 230-236. [PDF](https://www.renyi.hu/~p_erdos/1946-12.pdf)
 - [Ya51] Yamamoto, K., *On the asymptotic number of Latin rectangles*.
   Jpn. J. Math. 21 (1951), 113-119.
+- [Mi26] Mineev, D. A. and Devin (an AI agent), Lean proof of an asymptotic formula for the
+  number of $k\times n$ Latin rectangles for all $k\leq n$.
+  [MrMineev/erdos725](https://github.com/MrMineev/erdos725) (2026).
 -/
 
 @[expose] public section
@@ -62,15 +65,27 @@ theorem L_one (n : ℕ) : L 1 n = n.factorial := by
   unfold L
   rw [Nat.card_congr e, Nat.card_perm, Nat.card_eq_fintype_card, Fintype.card_fin]
 
-def erdos_725.answer : ℕ → ℕ → ℝ := sorry
+/-- The formula
+$$\Phi(k,n)=(n!)^k\Big(\frac{n!}{(n-k)!}\Big)^{2n}\frac{((n-k)n)!}{(n^2)!}e^{-k/2+k/(3n)}$$
+for $k<n$, and $\Phi(n-1,n)$ for $k\geq n$, since $L(n,n)=L(n-1,n)$. This is the formula
+of [Mi26]. -/
+noncomputable def erdos_725.answer : ℕ → ℕ → ℝ := fun k n ↦
+  let Φ : ℕ → ℝ := fun k ↦
+    (n.factorial : ℝ) ^ k * ((n.factorial : ℝ) / ((n - k).factorial : ℝ)) ^ (2 * n)
+      * (((n - k) * n).factorial : ℝ) / ((n * n).factorial : ℝ)
+      * Real.exp (-(k : ℝ) / 2 + k / (3 * (n : ℝ)))
+  if k < n then Φ k else Φ (n - 1)
 
 /--
 Give an asymptotic formula for the number of $k\times n$ Latin rectangles.
 
 The formula $F(k,n)$ must satisfy $L(k,n)\sim F(k,n)$ as $n\to\infty$ for every choice of
 $k=k(n)\leq n$, so it also covers Latin squares ($k=n$).
+
+The formula `erdos_725.answer` has this property [Mi26].
 -/
-@[category research open, question value, AMS 5]
+@[category research solved, question value, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000074"]
 theorem erdos_725 (k : ℕ → ℕ) (hk : ∀ n, k n ≤ n) :
     (fun n ↦ (L (k n) n : ℝ)) ~[atTop] fun n ↦ erdos_725.answer (k n) n := by
   sorry
