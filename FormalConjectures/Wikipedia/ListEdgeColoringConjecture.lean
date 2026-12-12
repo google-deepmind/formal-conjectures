@@ -89,25 +89,27 @@ theorem list_edge_coloring_conjecture.variants.bipartite
   sorry
 
 /--
-**Dinitz's conjecture (1979), proved by Galvin (1995).**
+**Dinitz's problem (1979), answered affirmatively by Galvin (1995).**
 
-The complete bipartite graph $K_{n,n}$ is $n$-edge-choosable: given any $n \times n$ array of
-lists of $n$ colours, one can choose one colour from each cell so that no colour repeats in any
-row or column.
+Is the complete bipartite graph $K_{n,n}$ $n$-edge-choosable — that is, given any $n \times n$
+array of lists of $n$ colours, can one always choose one colour from each cell so that no colour
+repeats in any row or column? Galvin [Ga95] proved that the answer is yes.
 
 *Reference:* [Ga95].
 -/
-@[category research solved, AMS 5]
+@[category research solved, question, AMS 5]
 theorem list_edge_coloring_conjecture.variants.dinitz (n : ℕ) :
     (completeBipartiteGraph (Fin n) (Fin n)).lineGraph.IsKChoosable n := by
   sorry
 
 /--
-**Kahn's asymptotic theorem (2000): multigraphs.**
+**Consequence of Kahn's asymptotic theorem (2000): multigraphs.**
 
 As $\chi'(G) \to \infty$, the list chromatic index of any finite loopless multigraph $G$ satisfies
-$\chi'_L(G) \le (1 + o(1))\,\chi'(G)$. Kahn proved this first for simple graphs [Ka96] and then
-for all loopless multigraphs [Ka00].
+$\chi'_L(G) \le (1 + o(1))\,\chi'(G)$. Kahn [Ka00, Theorem 1.1] proved asymptotic agreement with
+the fractional chromatic index, $\chi'_L(G) \sim \chi'_f(G)$ (extending the simple-graph result
+[Ka96]); the stated upper bound follows from this asymptotic agreement together with
+$\chi'_f(G) \le \chi'(G)$.
 
 *References:* [Ka96], [Ka00].
 -/
