@@ -81,6 +81,7 @@ theorem erdos_593.variants.obligatory_implies_two_colorable :
       F.IsObligatory → F.IsNColorable 2 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Sufficient direction fails**: it is not the case that every finite 2-colorable 3-uniform
 hypergraph is obligatory.
@@ -89,7 +90,8 @@ The hypergraph `commonPair` with edges $\{0,1,2\}$ and $\{0,1,3\}$ is 2-colorabl
 not appear in the 3-uniform hypergraphs of large chromatic number consisting of edge-disjoint
 triples constructed in [EHR73], see `erdos_593.variants.common_pair_not_obligatory`.
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/8d66324e4d1e81b41411d309e5487428320b5d06/proofs/Erdos593_Variants/Bridge_Erdos593_Variants.lean"]
 theorem erdos_593.variants.two_colorable_implies_obligatory :
     ¬ ∀ (W : Type) [Fintype W] (F : UniformHypergraph W 3),
       F.IsNColorable 2 → F.IsObligatory := by
@@ -109,17 +111,20 @@ theorem erdos_593.variants.commonPair_isTwoColorable : commonPair.IsNColorable 2
       ({{0, 1, 2}, {0, 1, 3}} : Finset (Finset (Fin 4)))
       (by unfold Finset.IsUniform; decide) _).mpr (by unfold Finset.IsProperHypergraphColoring; decide)⟩
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Two triples sharing a pair are **not** obligatory: by [EHR73] (see [EGH75, p. 426]) there are
 3-uniform hypergraphs of arbitrarily large chromatic number consisting of edge-disjoint
 triples, and `commonPair` does not appear in any of them.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/8d66324e4d1e81b41411d309e5487428320b5d06/proofs/Erdos593_Variants/Bridge_Erdos593_Variants.lean"]
 theorem erdos_593.variants.common_pair_not_obligatory : ¬ commonPair.IsObligatory := by
   sorry
 
 /- ## Variants and partial results -/
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Graph analogue — bipartite graphs are obligatory (Erdős–Galvin–Hajnal [EGH75])**:
 For the 2-uniform (graph) case, a graph of chromatic cardinal $> \aleph_0$ must contain all
@@ -130,7 +135,8 @@ This uses `F ⊑ G` (`SimpleGraph.IsContained`, an injective graph homomorphism)
 the injective edge-preserving map used in the hypergraph `Appears` definition. A graph embedding
 `F ↪g G` would require an induced copy, which the theorem does not provide.
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/8d66324e4d1e81b41411d309e5487428320b5d06/proofs/Erdos593_Variants/Bridge_Erdos593_Variants.lean"]
 theorem erdos_593.variants.graph_case_bipartite_obligatory :
     ∀ (V : Type*) (G : SimpleGraph V),
       ℵ₀ < G.chromaticCardinal →
