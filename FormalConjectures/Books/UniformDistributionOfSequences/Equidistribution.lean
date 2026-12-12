@@ -28,6 +28,9 @@ are equidistributed modulo 1 or not.
   - [Uniform Distribution of Sequences](https://store.doverpublications.com/products/9780486149998)
 by *L. Kuipers* and *H. Niederreiter*, 1974
   - [Wikipedia](https://en.wikipedia.org/wiki/Equidistributed_sequence)
+  - [FLP95] L. Flatto, J. C. Lagarias and A. D. Pollington, *On the range of fractional
+    parts $\{\xi(p/q)^n\}$*. Acta Arithmetica 70 (1995), 125–147.
+    [Equation (1.1)](https://matwbn.icm.edu.pl/ksiazki/aa/aa70/aa7023.pdf).
   - [Mat80] de Mathan, Bernard. "Numbers contravening a condition in density modulo 1."
     Acta Mathematica Hungarica 36.3-4 (1980): 237-241.
   - [Pol79] Pollington, Andrew Douglas. "On the density of sequence $\{n_ {k}\xi\} $."
@@ -317,5 +320,94 @@ theorem isAccumulationPoint_three_halves_pow_infinite :
         simp only [e, f, Int.fract, pow_succ]; push_cast; ring)
     rw [h, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)]
     linarith [abs_nonneg (e n)]
+
+open Filter Set in
+/-- For an injective sequence in $[0,1]$, arbitrarily close returns in any tail
+cannot all come from multiplying the previous difference by $3/2$. -/
+@[category textbook, AMS 11 54]
+theorem exists_close_return {f : ℕ → ℝ} (hf : Function.Injective f)
+    (hb : ∀ n, f n ∈ Icc 0 1) (N : ℕ) {ε : ℝ} (hε : 0 < ε) :
+    ∃ i j : ℕ, N ≤ i ∧ N ≤ j ∧ |f (i + 1) - f (j + 1)| < ε ∧
+      3 * (f i - f j) ≠ 2 * (f (i + 1) - f (j + 1)) := by
+  by_contra! h
+  -- Take a pointwise limit of translates, then two close coordinates of that limit.
+  obtain ⟨g, hg, u, hu, hlim⟩ := (isCompact_Icc (a := fun _ : ℕ => (0 : ℝ))
+    (b := fun _ => 1)).tendsto_subseq (x := fun n i => f (N + i + n))
+      (fun n => ⟨fun i => (hb _).1, fun i => (hb _).2⟩)
+  obtain ⟨_, _, v, hv, ht⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := 1)).tendsto_subseq
+    (x := g) (fun i => ⟨hg.1 i, hg.2 i⟩)
+  obtain ⟨k, hk⟩ := Metric.cauchySeq_iff'.mp ht.cauchySeq ε hε
+  have hclose : |g (v (k + 1)) - g (v k)| < ε := by
+    simpa only [Real.dist_eq, Function.comp_apply] using hk (k + 1) (by omega)
+  let D (n : ℕ) := f (N + v (k + 1) + n) - f (N + v k + n)
+  have hsmall : ∀ᶠ n in atTop, |D (u n)| < ε :=
+    ((tendsto_pi_nhds.mp hlim (v (k + 1))).sub
+      (tendsto_pi_nhds.mp hlim (v k))).abs.eventually (gt_mem_nhds hclose)
+  have hpos : 0 < |D 0| := abs_pos.mpr (sub_ne_zero.mpr
+    (hf.ne (by have hlt : v k < v (k + 1) := hv (by omega); omega)))
+  -- Every close return would force the exact same scaling back to the first pair.
+  have scale (n : ℕ) (hn : |D n| < ε) : |D n| = (3 / 2 : ℝ) ^ n * |D 0| := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      have he : 3 * D n = 2 * D (n + 1) := h (N + v (k + 1) + n)
+        (N + v k + n) (by omega) (by omega) hn
+      have he' : |D (n + 1)| = 3 / 2 * |D n| := by
+        rw [show D (n + 1) = 3 / 2 * D n by linarith, abs_mul,
+          abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)]
+      rw [he', ih (by linarith [abs_nonneg (D n)]), pow_succ']
+      ring
+  have hlarge := ((tendsto_pow_atTop_atTop_of_one_lt
+    (by norm_num : (1 : ℝ) < 3 / 2)).atTop_mul_const hpos).comp hu.tendsto_atTop
+  obtain ⟨n, hn, hn'⟩ := (hsmall.and (hlarge.eventually (eventually_ge_atTop ε))).exists
+  exact hn.not_ge (le_trans hn' (scale _ hn).ge)
+
+open Filter Set in
+/-- Two accumulation points of the fractional parts of $(3/2)^n$ differ by a nonzero
+integer multiple of $1/3$. In particular their distance is at least $1/3$, as in [FLP95]. -/
+@[category research solved, AMS 11]
+theorem isAccumulationPoint_three_halves_pow_separated :
+    ∃ x y, IsAccumulationPoint x (fun n => Int.fract <| (3 / 2 : ℝ)^n) ∧
+      IsAccumulationPoint y (fun n => Int.fract <| (3 / 2 : ℝ)^n) ∧
+      1 / 3 ≤ |x - y| ∧ ∃ z : ℤ, 3 * (x - y) = z := by
+  let f (n : ℕ) := Int.fract ((3 / 2 : ℝ) ^ n)
+  have hb (n : ℕ) : f n ∈ Icc (0 : ℝ) 1 := ⟨Int.fract_nonneg _, (Int.fract_lt_one _).le⟩
+  have hf : Function.Injective f := fract_three_halves_pow_injective
+  choose i j hi hj hnear hne using fun n : ℕ =>
+    exists_close_return hf hb n (show (0 : ℝ) < 1 / (n + 1 : ℝ) by positivity)
+  obtain ⟨⟨x, y⟩, _, u, hu, hxy⟩ := (isCompact_Icc.prod isCompact_Icc).tendsto_subseq
+    (x := fun n => (f (i n), f (j n))) (fun n => ⟨hb _, hb _⟩)
+  have acc (v : ℕ → ℕ) (hv : ∀ n, n ≤ v n) (a : ℝ)
+      (ha : Tendsto (fun n => f (v (u n))) atTop (𝓝 a)) : IsAccumulationPoint a f := by
+    have ht := (hf.tendsto_cofinite.mono_left atTop_le_cofinite).comp
+      ((tendsto_atTop_mono hv tendsto_id).comp hu.tendsto_atTop)
+    refine mem_closure_of_tendsto ha ?_
+    filter_upwards [ht.eventually (finite_singleton a).compl_mem_cofinite] with n hn
+      using ⟨mem_range_self _, hn⟩
+  refine ⟨x, y, acc i hi x hxy.fst_nhds, acc j hj y hxy.snd_nhds, ?_⟩
+  let d (n : ℕ) := f (i n + 1) - f (j n + 1)
+  have hd : Tendsto d atTop (𝓝 0) :=
+    tendsto_iff_dist_tendsto_zero.mpr (by
+      simp only [Real.dist_eq, sub_zero]
+      exact squeeze_zero (fun _ => abs_nonneg _)
+        (fun n => (hnear n).le) tendsto_one_div_add_atTop_nhds_zero_nat)
+  have ht := ((hxy.fst_nhds.sub hxy.snd_nhds).const_mul 3).sub
+    ((hd.comp hu.tendsto_atTop).const_mul 2)
+  simp only [mul_zero, sub_zero] at ht
+  -- The scaled differences converge to a nonzero integer.
+  have hc := Real.isClosedEmbedding_intCast.isClosedMap _ (isClosed_discrete {z : ℤ | z ≠ 0})
+  have hm : 3 * (x - y) ∈ (Int.cast : ℤ → ℝ) '' {z : ℤ | z ≠ 0} := by
+    refine hc.mem_of_tendsto ht (.of_forall fun n => ?_)
+    let c (k : ℕ) := 2 * ⌊(3 / 2 : ℝ) ^ (k + 1)⌋ - 3 * ⌊(3 / 2 : ℝ) ^ k⌋
+    have eq : ((c (i (u n)) - c (j (u n)) : ℤ) : ℝ) =
+        3 * (f (i (u n)) - f (j (u n))) - 2 * d (u n) := by
+      simp only [c, d, f, Int.fract, pow_succ]; push_cast; ring
+    refine ⟨_, ?_, eq⟩
+    intro hz
+    exact sub_ne_zero.mpr (hne (u n)) (eq.symm.trans (by rw [hz, Int.cast_zero]))
+  obtain ⟨z, hz, he⟩ := hm
+  have hz' : (1 : ℝ) ≤ |(z : ℝ)| := by exact_mod_cast Int.one_le_abs (show z ≠ 0 from hz)
+  rw [he, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 3)] at hz'
+  exact ⟨by linarith, z, he.symm⟩
 
 end Equidistribution
