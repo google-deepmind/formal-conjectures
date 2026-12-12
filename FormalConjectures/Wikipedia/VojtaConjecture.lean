@@ -135,7 +135,30 @@ theorem vojta_projective_space (hn : 1 ≤ n) (F : Fin q → MvPolynomial (Fin (
 
 /-- **Vojta's conjecture for $\mathbb{P}^1$** is a theorem: for curves of genus $0$ it follows from
 Roth's theorem (discussion after [Vo11, Conjecture 14.6]); compare the formulation of Roth's
-theorem in [Vo11, Theorem 3.5] and its extension to algebraic $\alpha_v$ in [Vo11, Theorem 3.3]. -/
+theorem in [Vo11, Theorem 3.5] and its extension to algebraic $\alpha_v$ in [Vo11, Theorem 3.3].
+
+The linked Palomar entry proves the Subspace Theorem for linear forms over a finite extension
+$L / K$, with several forms at each place in general position, as
+`NumberField.exists_finset_submodule_of_generalProd_le`. For two variables this is Roth's theorem;
+see also `NumberField.finite_setOf_prod_min_one_le_card_two`. The entry has no statement for
+forms $F_j$ of higher degree. The statement here follows from it by the argument below, which the
+entry does not formalise.
+* Let $L$ be a splitting field of $\prod_j F_j$ over $K$ and write $F_j = c_j \prod_k \ell_{jk}$
+  with linear forms $\ell_{jk}$ over $L$. By Euler's formula, `IsStrictNormalCrossings` forces each
+  $F_j$ to be squarefree and the $F_j$ to be pairwise coprime. So the $\ell_{jk}$ are pairwise
+  non-proportional, that is, in general position.
+* At each place $v$ of $K$ choose an absolute value $w$ of $L$ over $v$. Since $F_j(x) \in K$, we
+  have $w(F_j(x)) = v(F_j(x))$, hence
+  $\lambda_{F_j, v}(x) = -\sum_k \log (w(\ell_{jk}(x)) / \max_i v(x_i)) - \log w(c_j)$.
+  So $\sum_j m_S(V(F_j), x) = -\log P(x) - c_0$. Here $P(x)$ is the product of the Palomar theorem
+  over all $\ell_{jk}$ and the places in $S$, and $c_0$ does not depend on $x$.
+* Apply the Palomar theorem with $\varepsilon / 2$. It gives finitely many lines. Let $G$ be the
+  product of linear forms vanishing on them. For a given $C$, the inequality in the statement gives
+  $P(x) \le H(x)^{-2 - \varepsilon / 2}$ once $H(x)$ is larger than a bound that depends on $C$.
+  The remaining $x$ have bounded height, so there are finitely many of them by Northcott's theorem.
+
+[Vo11, p. 121 and p. 135] use the same base change for algebraic $\alpha_v$ and for hyperplanes
+with algebraic coefficients. -/
 @[category research solved, AMS 11 14, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-25-000022"]
 theorem vojta_projective_space.variants.projective_line
