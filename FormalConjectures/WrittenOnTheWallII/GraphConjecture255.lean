@@ -144,7 +144,297 @@ theorem conjecture255.variants.fixed_total_domination_sharp
       (_ : DecidableRel G.Adj),
       G.Connected ∧ G.totalDominationNumber = t ∧
         (t * maxEdgeNeighborhood G : ℝ) < c * G.center.ncard := by
-  sorry
+  by_cases ht2 : t = 2
+  · subst ht2
+    refine ⟨Fin 2, inferInstance, inferInstance, ⊤, inferInstance,
+      SimpleGraph.connected_top, ?_, ?_⟩
+    · refine le_antisymm ?_ ?_
+      · exact Nat.sInf_le
+          ⟨Finset.univ, fun v => ⟨1 - v, Finset.mem_univ _, by fin_cases v <;> decide⟩, by simp⟩
+      · refine le_csInf
+          ⟨2, Finset.univ, fun v => ⟨1 - v, Finset.mem_univ _, by fin_cases v <;> decide⟩,
+            by simp⟩ ?_
+        rintro n ⟨D, hD, rfl⟩
+        have h0 : (0 : Fin 2) ∈ D := by
+          obtain ⟨w, hw, hadj⟩ := hD 1; fin_cases w <;> simp_all
+        have h1 : (1 : Fin 2) ∈ D := by
+          obtain ⟨w, hw, hadj⟩ := hD 0; fin_cases w <;> simp_all
+        have hsub : ({0, 1} : Finset (Fin 2)) ⊆ D := by intro x hx; fin_cases x <;> assumption
+        exact le_trans (by decide : 2 ≤ ({0, 1} : Finset (Fin 2)).card) (Finset.card_le_card hsub)
+    · have hM : maxEdgeNeighborhood (⊤ : SimpleGraph (Fin 2)) = 2 := by decide
+      have hC : (⊤ : SimpleGraph (Fin 2)).center.ncard = 2 := by
+        rw [SimpleGraph.center_eq_univ_iff_radius_eq_ediam.mpr (by simp), Set.ncard_univ,
+          Nat.card_eq_fintype_card, Fintype.card_fin]
+      rw [hM, hC]; norm_num at hc ⊢; linarith
+  · have hk2 : 2 ≤ t - 1 := by omega
+    set k := t - 1
+    have hkt : k + 1 = t := by omega
+    have hkpos : (0 : ℝ) < k := by exact_mod_cast (by omega : 0 < k)
+    have hδ : 0 < c * (k : ℝ) - (t : ℝ) := by
+      have h1 : (t : ℝ) - 1 = (k : ℝ) := by
+        have : (k : ℝ) + 1 = (t : ℝ) := by exact_mod_cast hkt
+        linarith
+      rw [h1, div_lt_iff₀ hkpos] at hc; linarith
+    obtain ⟨m₀, hm₀⟩ := exists_nat_gt ((t : ℝ) * (2 * (k : ℝ) + 2) / (c * (k : ℝ) - (t : ℝ)))
+    let m := max m₀ (2 * k + 1)
+    have hm_ge : 2 * k + 1 ≤ m := le_max_right _ _
+    have hm_gt : (t : ℝ) * (2 * (k : ℝ) + 2) / (c * (k : ℝ) - (t : ℝ)) < (m : ℝ) :=
+      lt_of_lt_of_le hm₀ (by exact_mod_cast le_max_left m₀ (2 * k + 1))
+    let V := Option (Fin k ⊕ (Fin k × Fin m × Fin m))
+    let adj : V → V → Prop
+      | none, some (Sum.inl _) => True
+      | some (Sum.inl _), none => True
+      | some (Sum.inl i), some (Sum.inr (i', _, _)) => i = i'
+      | some (Sum.inr (i', _, _)), some (Sum.inl i) => i = i'
+      | some (Sum.inr (i₁, r₁, c₁)), some (Sum.inr (i₂, r₂, c₂)) =>
+          (i₁, r₁, c₁) ≠ (i₂, r₂, c₂) ∧ (r₁ = r₂ ∨ c₁ = c₂)
+      | _, _ => False
+    have hadj_symm : Std.Symm adj := ⟨by
+      rintro (_ | _ | ⟨_, _, _⟩) (_ | _ | ⟨_, _, _⟩) h <;> simp only [adj] at h ⊢
+      · exact h
+      · exact h
+      · exact ⟨h.1.symm, h.2.imp Eq.symm Eq.symm⟩⟩
+    have hadj_loop : Std.Irrefl adj := ⟨by rintro (_ | _ | ⟨_, _, _⟩) h <;> simp [adj] at h⟩
+    let G : SimpleGraph V := ⟨adj, hadj_symm, hadj_loop⟩
+    let _ : DecidableRel G.Adj := fun u v => by
+      dsimp only [G, adj]
+      cases u with
+      | none => cases v with
+        | none => exact inferInstanceAs (Decidable False)
+        | some v => cases v <;> infer_instance
+      | some u => cases u with
+        | inl i => cases v with
+          | none => exact inferInstanceAs (Decidable True)
+          | some v => cases v <;> infer_instance
+        | inr p => cases v with
+          | none => exact inferInstanceAs (Decidable False)
+          | some v => cases v <;> infer_instance
+    have hdist2 : ∀ u v : V, G.edist u v ≤ 2 := by
+      have h2step : ∀ u w v : V, G.Adj u w → G.Adj w v → G.edist u v ≤ 2 := fun u w v h1 h2 =>
+        SimpleGraph.edist_le (SimpleGraph.Walk.cons h1 (SimpleGraph.Walk.cons h2 .nil))
+      have h1step : ∀ u v : V, G.Adj u v → G.edist u v ≤ 2 := fun u v h =>
+        (SimpleGraph.edist_le (SimpleGraph.Walk.cons h .nil)).trans (by norm_num)
+      intro u v
+      by_cases huv : u = v
+      · subst huv; simp
+      rcases u with _ | i | ⟨i₁, r₁, c₁⟩ <;> rcases v with _ | j | ⟨i₂, r₂, c₂⟩
+      · exact absurd rfl huv
+      · exact h1step _ _ trivial
+      · exact h2step _ (some (Sum.inl i₂)) _ trivial rfl
+      · exact h1step _ _ trivial
+      · exact h2step _ none _ trivial trivial
+      · by_cases hij : i = i₂
+        · exact h1step _ _ hij
+        · exact h2step _ (some (Sum.inr (i, r₂, c₂))) _ rfl ⟨by simp [hij], Or.inl rfl⟩
+      · exact h2step _ (some (Sum.inl i₁)) _ rfl trivial
+      · by_cases hij : i₁ = j
+        · exact h1step _ _ hij.symm
+        · exact h2step _ (some (Sum.inr (j, r₁, c₁))) _ ⟨by simp [hij], Or.inl rfl⟩ rfl
+      · by_cases hrc : r₁ = r₂ ∨ c₁ = c₂
+        · exact h1step _ _ ⟨by intro h; apply huv; rw [h], hrc⟩
+        · push Not at hrc
+          exact h2step _ (some (Sum.inr (i₁, r₁, c₂))) _
+            ⟨by simp [hrc.2], Or.inl rfl⟩ ⟨by simp [hrc.1], Or.inr rfl⟩
+    have hconn : G.Connected := by
+      refine ⟨fun u v => ?_⟩
+      exact SimpleGraph.edist_ne_top_iff_reachable.mp (ne_top_of_le_ne_top (by simp) (hdist2 u v))
+    have hecc : ∀ u : V, G.eccent u = 2 := by
+      intro u
+      refine le_antisymm (iSup_le fun v => hdist2 u v) ?_
+      have hnonadj : ∃ v : V, u ≠ v ∧ ¬ G.Adj u v := by
+        rcases u with _ | i | ⟨i, r, c⟩
+        · exact ⟨some (Sum.inr (⟨0, by omega⟩, ⟨0, by omega⟩, ⟨0, by omega⟩)), by simp, id⟩
+        · by_cases hi0 : i.1 = 0
+          · refine ⟨some (Sum.inl ⟨1, by omega⟩), ?_, id⟩
+            intro h
+            have : i.1 = 1 := by
+              injection h with h'; injection h' with h''; exact congrArg Fin.val h''
+            omega
+          · refine ⟨some (Sum.inl ⟨0, by omega⟩), ?_, id⟩
+            intro h
+            have : i.1 = 0 := by
+              injection h with h'; injection h' with h''; exact congrArg Fin.val h''
+            omega
+        · exact ⟨none, by simp, id⟩
+      obtain ⟨v, hne, hna⟩ := hnonadj
+      refine le_trans ?_ (le_iSup (fun v => G.edist u v) v)
+      have h0 : G.edist u v ≠ 0 := SimpleGraph.edist_eq_zero_iff.ne.mpr hne
+      have h1 : G.edist u v ≠ 1 := fun h => hna (SimpleGraph.edist_eq_one_iff_adj.mp h)
+      rcases h : G.edist u v with _ | n
+      · exact le_top
+      · have hn0 : n ≠ 0 := fun h' => h0 (by rw [h, h']; rfl)
+        have hn1 : n ≠ 1 := fun h' => h1 (by rw [h, h']; rfl)
+        exact Nat.cast_le.mpr (by omega : 2 ≤ n)
+    have hcenter : G.center.ncard = Fintype.card V := by
+      have huniv : G.center = Set.univ := by
+        ext u; simp only [SimpleGraph.mem_center_iff, SimpleGraph.radius, hecc, ciInf_const,
+          Set.mem_univ]
+      rw [huniv, Set.ncard_univ, Nat.card_eq_fintype_card]
+    have hdom : G.totalDominationNumber = t := by
+      let D₀ : Finset V := insert none (Finset.univ.image fun i : Fin k => some (Sum.inl i))
+      have hD₀_tot : G.IsTotalDominating (D₀ : Set V) := by
+        rintro (_ | i | ⟨i, _, _⟩)
+        · exact ⟨some (Sum.inl ⟨0, by omega⟩), by simp [D₀], trivial⟩
+        · exact ⟨none, by simp [D₀], trivial⟩
+        · exact ⟨some (Sum.inl i), by simp [D₀], rfl⟩
+      have hD₀_card : D₀.card = t := by
+        rw [Finset.card_insert_of_notMem (by simp), Finset.card_image_of_injective _
+          (fun _ _ h => by injection h with h'; injection h'), Finset.card_univ,
+          Fintype.card_fin]; omega
+      refine le_antisymm (Nat.sInf_le ⟨D₀, hD₀_tot, hD₀_card⟩)
+        (le_csInf ⟨t, D₀, hD₀_tot, hD₀_card⟩ ?_)
+      rintro n ⟨D, hD, rfl⟩
+      by_contra hlt; push Not at hlt
+      have hDk : D.card ≤ k := by omega
+      by_cases hall : ∀ i : Fin k, some (Sum.inl i) ∈ D
+      · let sp : Finset V := Finset.univ.image fun i : Fin k => some (Sum.inl i)
+        have hsub : sp ⊆ D := by
+          intro x hx; obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hx; exact hall i
+        have hsp_card : sp.card = k := by
+          rw [Finset.card_image_of_injective _
+            (fun _ _ h => by injection h with h'; injection h'), Finset.card_univ,
+            Fintype.card_fin]
+        have hEq : sp = D := Finset.eq_of_subset_of_card_le hsub (by omega)
+        obtain ⟨w, hw, hadj⟩ := hD (some (Sum.inl ⟨0, by omega⟩))
+        rw [Finset.mem_coe, ← hEq] at hw
+        obtain ⟨j, -, rfl⟩ := Finset.mem_image.mp hw
+        exact hadj
+      · push Not at hall
+        obtain ⟨i₀, hi₀⟩ := hall
+        let rows : Finset (Fin m) := D.biUnion fun v => match v with
+          | some (Sum.inr (_, r, _)) => {r}
+          | _ => ∅
+        let cols : Finset (Fin m) := D.biUnion fun v => match v with
+          | some (Sum.inr (_, _, c)) => {c}
+          | _ => ∅
+        have hrcard : rows.card < (Finset.univ : Finset (Fin m)).card := by
+          have h1 : rows.card ≤ ∑ v ∈ D, (match v with
+              | some (Sum.inr (_, r, _)) => ({r} : Finset (Fin m))
+              | _ => ∅).card := Finset.card_biUnion_le
+          have h2 : ∑ v ∈ D, (match v with
+              | some (Sum.inr (_, r, _)) => ({r} : Finset (Fin m))
+              | _ => ∅).card ≤ ∑ _v ∈ D, 1 := Finset.sum_le_sum fun v _ => by
+            rcases v with _ | _ | ⟨_, _, _⟩ <;> simp
+          simp only [Finset.sum_const, smul_eq_mul, mul_one, Finset.card_univ,
+            Fintype.card_fin] at h2 ⊢
+          omega
+        have hccard : cols.card < (Finset.univ : Finset (Fin m)).card := by
+          have h1 : cols.card ≤ ∑ v ∈ D, (match v with
+              | some (Sum.inr (_, _, c)) => ({c} : Finset (Fin m))
+              | _ => ∅).card := Finset.card_biUnion_le
+          have h2 : ∑ v ∈ D, (match v with
+              | some (Sum.inr (_, _, c)) => ({c} : Finset (Fin m))
+              | _ => ∅).card ≤ ∑ _v ∈ D, 1 := Finset.sum_le_sum fun v _ => by
+            rcases v with _ | _ | ⟨_, _, _⟩ <;> simp
+          simp only [Finset.sum_const, smul_eq_mul, mul_one, Finset.card_univ,
+            Fintype.card_fin] at h2 ⊢
+          omega
+        obtain ⟨r₀, -, hr₀⟩ := Finset.exists_mem_notMem_of_card_lt_card hrcard
+        obtain ⟨c₀, -, hc₀⟩ := Finset.exists_mem_notMem_of_card_lt_card hccard
+        obtain ⟨w, hw, hadj⟩ := hD (some (Sum.inr (i₀, r₀, c₀)))
+        rw [Finset.mem_coe] at hw
+        rcases w with _ | j | ⟨j, r, c⟩
+        · exact hadj
+        · dsimp only [G, adj] at hadj; subst hadj; exact hi₀ hw
+        · dsimp only [G, adj] at hadj
+          rcases hadj.2 with rfl | rfl
+          · exact hr₀ (Finset.mem_biUnion.mpr ⟨some (Sum.inr (j, r₀, c)), hw, by simp⟩)
+          · exact hc₀ (Finset.mem_biUnion.mpr ⟨some (Sum.inr (j, r, c₀)), hw, by simp⟩)
+    have hM_le : maxEdgeNeighborhood G ≤ m ^ 2 + 2 * k * m + 2 := by
+      have hdeg_none : (G.neighborFinset none).card ≤ k := by
+        calc (G.neighborFinset none).card
+            ≤ (Finset.univ.image fun i : Fin k => (some (Sum.inl i) : V)).card := by
+              refine Finset.card_le_card fun v hv => ?_
+              rw [SimpleGraph.mem_neighborFinset] at hv
+              rcases v with _ | i | ⟨_, _, _⟩
+              · exact absurd hv id
+              · exact Finset.mem_image.mpr ⟨i, Finset.mem_univ _, rfl⟩
+              · exact absurd hv id
+          _ ≤ k := (Finset.card_image_le).trans (by simp)
+      have hdeg_sp : ∀ i : Fin k, (G.neighborFinset (some (Sum.inl i))).card ≤ 1 + m ^ 2 := by
+        intro i
+        calc (G.neighborFinset (some (Sum.inl i))).card
+            ≤ (insert (none : V) (Finset.univ.image fun p : Fin m × Fin m =>
+                (some (Sum.inr (i, p.1, p.2)) : V))).card := by
+              refine Finset.card_le_card fun v hv => ?_
+              rw [SimpleGraph.mem_neighborFinset] at hv
+              rcases v with _ | j | ⟨j, r, c⟩
+              · exact Finset.mem_insert_self _ _
+              · exact absurd hv id
+              · dsimp only [G, adj] at hv; subst hv
+                exact Finset.mem_insert_of_mem
+                  (Finset.mem_image.mpr ⟨(r, c), Finset.mem_univ _, rfl⟩)
+          _ ≤ (Finset.univ.image fun p : Fin m × Fin m =>
+                (some (Sum.inr (i, p.1, p.2)) : V)).card + 1 := Finset.card_insert_le _ _
+          _ ≤ 1 + m ^ 2 := by
+              have hle : (Finset.univ.image fun p : Fin m × Fin m =>
+                (some (Sum.inr (i, p.1, p.2)) : V)).card ≤ m ^ 2 :=
+                (Finset.card_image_le).trans (by simp [sq])
+              omega
+      have hdeg_lf : ∀ (i : Fin k) (r c : Fin m),
+          (G.neighborFinset (some (Sum.inr (i, r, c)))).card ≤ 1 + 2 * k * m := by
+        intro i r c
+        let Rset : Finset V := Finset.univ.image fun p : Fin k × Fin m =>
+          some (Sum.inr (p.1, r, p.2))
+        let Cset : Finset V := Finset.univ.image fun p : Fin k × Fin m =>
+          some (Sum.inr (p.1, p.2, c))
+        calc (G.neighborFinset (some (Sum.inr (i, r, c)))).card
+            ≤ (insert (some (Sum.inl i) : V) (Rset ∪ Cset)).card := by
+              refine Finset.card_le_card fun v hv => ?_
+              rw [SimpleGraph.mem_neighborFinset] at hv
+              rcases v with _ | j | ⟨j, r', c'⟩
+              · exact absurd hv id
+              · dsimp only [G, adj] at hv; subst hv; exact Finset.mem_insert_self _ _
+              · dsimp only [G, adj] at hv
+                refine Finset.mem_insert_of_mem ?_
+                rcases hv.2 with rfl | rfl
+                · exact Finset.mem_union_left _
+                    (Finset.mem_image.mpr ⟨(j, c'), Finset.mem_univ _, rfl⟩)
+                · exact Finset.mem_union_right _
+                    (Finset.mem_image.mpr ⟨(j, r'), Finset.mem_univ _, rfl⟩)
+          _ ≤ (Rset ∪ Cset).card + 1 := Finset.card_insert_le _ _
+          _ ≤ (Rset.card + Cset.card) + 1 := by gcongr; exact Finset.card_union_le _ _
+          _ ≤ (k * m + k * m) + 1 := by
+              gcongr
+              · exact (Finset.card_image_le).trans (by simp)
+              · exact (Finset.card_image_le).trans (by simp)
+          _ = 1 + 2 * k * m := by ring
+      refine Finset.sup_le fun p hp => ?_
+      have hadj : G.Adj p.1 p.2 := (Finset.mem_filter.mp hp).2
+      refine (Finset.card_union_le _ _).trans ?_
+      rcases hp1 : p.1 with _ | i | ⟨i, r, c⟩ <;> rcases hp2 : p.2 with _ | j | ⟨j, r', c'⟩
+      · rw [hp1, hp2] at hadj; exact absurd hadj id
+      · have := hdeg_none; have := hdeg_sp j; nlinarith
+      · rw [hp1, hp2] at hadj; exact absurd hadj id
+      · have := hdeg_sp i; have := hdeg_none; nlinarith
+      · rw [hp1, hp2] at hadj; exact absurd hadj id
+      · have := hdeg_sp i; have := hdeg_lf j r' c'; omega
+      · rw [hp1, hp2] at hadj; exact absurd hadj id
+      · have := hdeg_lf i r c; have := hdeg_sp j; omega
+      · have := hdeg_lf i r c; have := hdeg_lf j r' c'; nlinarith
+    refine ⟨V, inferInstance, inferInstance, G, inferInstance, hconn, hdom, ?_⟩
+    have hcardV : k * m ^ 2 ≤ Fintype.card V := by
+      simp [V, Fintype.card_option, Fintype.card_sum, Fintype.card_prod, sq]; omega
+    have hm_pos : (0 : ℝ) < m := by exact_mod_cast (by omega : 0 < m)
+    have hm_ge1 : (1 : ℝ) ≤ m := by exact_mod_cast (by omega : 1 ≤ m)
+    have hM_r : (maxEdgeNeighborhood G : ℝ) ≤ (m : ℝ) ^ 2 + 2 * (k : ℝ) * (m : ℝ) + 2 := by
+      exact_mod_cast hM_le
+    have hC_r : (k : ℝ) * (m : ℝ) ^ 2 ≤ (G.center.ncard : ℝ) := by
+      rw [hcenter]; exact_mod_cast hcardV
+    have hstep : (t : ℝ) * (2 * (k : ℝ) + 2) < (m : ℝ) * (c * (k : ℝ) - (t : ℝ)) :=
+      (div_lt_iff₀ hδ).mp hm_gt
+    have ht_pos : (0 : ℝ) < (t : ℝ) := by exact_mod_cast (by omega : 0 < t)
+    have htm : (t : ℝ) * (2 * (k : ℝ) * (m : ℝ) + 2) < (c * (k : ℝ) - (t : ℝ)) * (m : ℝ) ^ 2 := by
+      have h1 : (t : ℝ) * (2 * (k : ℝ) * (m : ℝ) + 2) ≤ (t : ℝ) * (2 * (k : ℝ) + 2) * (m : ℝ) := by
+        nlinarith
+      nlinarith
+    have hcpos : (0 : ℝ) < c := by
+      have htm1 : (0 : ℝ) < (t : ℝ) - 1 := by
+        have : (2 : ℝ) ≤ (t : ℝ) := by exact_mod_cast ht
+        linarith
+      have : (0 : ℝ) < (t : ℝ) / ((t : ℝ) - 1) := div_pos ht_pos htm1
+      linarith
+    nlinarith
 
 -- Sanity checks
 
