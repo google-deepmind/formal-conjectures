@@ -32,6 +32,10 @@ public import FormalConjecturesUtil
   Quaestiones Math. (1993), 333-350.
 - [KST54] Kővári, T. and Sós, V. T. and Turán, P., *On a problem of K. Zarankiewicz*.
   Colloq. Math. (1954), 50-57.
+- [LLF22] Lv, Z., Lu, M., and Fang, C., *Density of Balanced 3-Partite Graphs without 3-Cycles or
+  4-Cycles*. Electronic Journal of Combinatorics 29(4) (2022), #P4.44.
+- [HHKK26] Howe, W., Huffman, G., Kohlmeyer, J., and Kruer, L., *A counterexample to the Erdős
+  triangle–four-cycle asymptotic* ([hexagon:2611.00749v1](https://hexagonmath.org/2611.00749v1), 2026).
 -/
 
 @[expose] public section
@@ -60,11 +64,15 @@ for forbidding $C_4$ and all odd cycles (see `erdos_573.variants.kst`) if one on
 cycle of length $3$. See also [574] for the general case, and [765] for $\mathrm{ex}(n;C_4)$.
 
 This problem is #48 in Extremal Graph Theory in the graphs problem collection.
+
+Disproved by Howe, Huffman, Kohlmeyer, and Kruer [HHKK26].
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000010&version=1"]
 theorem erdos_573 :
-    (fun n : ℕ ↦ (cycleExtremalNumber {3, 4} n : ℝ)) ~[atTop]
-      fun n : ℕ ↦ ((n : ℝ) / 2) ^ (3 / 2 : ℝ) := by
+    ¬ ((fun n : ℕ ↦ (cycleExtremalNumber {3, 4} n : ℝ)) ~[atTop]
+      fun n : ℕ ↦ ((n : ℝ) / 2) ^ (3 / 2 : ℝ)) := by
   sorry
 
 /--
