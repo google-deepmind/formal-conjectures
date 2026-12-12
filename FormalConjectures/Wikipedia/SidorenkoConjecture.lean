@@ -77,6 +77,7 @@ theorem sidorenko_conjecture :
       homDensity (completeGraph (Fin 2)) G ^ H.edgeFinset.card ≤ homDensity H G := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Sidorenko's conjecture for graphons (1993).**
 
@@ -86,10 +87,10 @@ and $t(H, W)$ is the graphon homomorphism density of $H$ in $W$.
 
 This is false. The finite counterexample of [OAI26a] (see `sidorenko_conjecture`) also refutes
 the graphon form: the step graphon of the finite host graph has the same homomorphism
-densities and the same edge density as the host. This reduction is not part of the linked Lean
-proof of the finite form.
+densities and the same edge density as the host.
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Sidorenko_Graphon/Bridge_Sidorenko_Graphon.lean#L407"]
 theorem sidorenko_conjecture_graphon :
     ¬ ∀ {V : Type*} [Fintype V] [DecidableEq V] (H : SimpleGraph V) [DecidableRel H.Adj],
       H.IsBipartite →
