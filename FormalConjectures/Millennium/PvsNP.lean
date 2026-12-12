@@ -20,9 +20,18 @@ public import FormalConjecturesUtil
 /-!
 # P versus NP
 
-This file states the P versus NP problem.
+Since $\mathsf{P} \subseteq \mathsf{NP}$, separating the classes requires a binary language in
+$\mathsf{NP}$ that no deterministic polynomial-time machine decides. For such a language,
+a polynomial-time verifier accepts exactly the positive instances given a suitable certificate
+of polynomially bounded length.
+
+The verifier takes a pair of binary strings. For an input of length $n$ and a certificate of
+length $m$, the encoded pair has length $6n + 3m + 1$
+(`BitstringEncoding.length_bitEncode_prod_bitstring`).
 
 *References:*
+- Stephen Cook,
+  [The P versus NP Problem](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf), §1.
 - [Wikipedia](https://en.wikipedia.org/wiki/P_versus_NP_problem)
 - [The Clay Institute](https://www.claymath.org/millennium/p-vs-np/)
 -/

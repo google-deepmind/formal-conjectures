@@ -87,7 +87,8 @@ There are infinitely many $\zeta(2n + 1)$, $n \in \mathbb{N}$, that are irration
 
 [Ri00] Rivoal, T. (2000). _La fonction zeta de Riemann prend une infinité de valeurs irrationnelles aux entiers impairs_. Comptes Rendus de l'Académie des Sciences, Série I. 331 (4): 267–270.
 -/
-@[category research solved, AMS 11 33]
+@[category research solved, AMS 11 33, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000056"]
 theorem infinite_irrational_at_odd :
     { n : ℕ | ∃ x, Irrational x ∧ riemannZeta (2 * n + 1) = x }.Infinite := by
   sorry
