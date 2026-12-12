@@ -85,7 +85,9 @@ $$f_3(n) = \frac{n^2}{6} + O(n).$$
 The upper bound $f_3(n) \leq n(n-1)/6$ is `Erdos588.erdos_588.variants.trivial_upper` with
 $k = 3$. The lower bound comes from a construction on a cubic curve.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000054"]
 theorem erdos_588.variants.sylvester :
     (fun n : ℕ ↦ (numLinesWithPointsMax 3 n : ℝ) - (n : ℝ) ^ 2 / 6) =O[atTop]
       (fun n : ℕ ↦ (n : ℝ)) := by
@@ -96,7 +98,9 @@ Burr, Grünbaum, and Sloane [BGS74] and Füredi and Palásti [FuPa84] gave const
 show that
 $$f_3(n) \geq \left(\frac{1}{6} + o(1)\right) n^2.$$
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000054"]
 theorem erdos_588.variants.three_lower :
     ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       (1 / 6 - ε) * (n : ℝ) ^ 2 ≤ (numLinesWithPointsMax 3 n : ℝ) := by
@@ -106,7 +110,9 @@ theorem erdos_588.variants.three_lower :
 The restriction to $k \geq 4$ in `Erdos588.erdos_588` is necessary: $f_3(n)$ is not $o(n^2)$.
 This follows from `Erdos588.erdos_588.variants.sylvester`.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000054"]
 theorem erdos_588.variants.three_not_isLittleO :
     ¬ (fun n : ℕ ↦ (numLinesWithPointsMax 3 n : ℝ)) =o[atTop] (fun n : ℕ ↦ (n : ℝ) ^ 2) := by
   sorry
