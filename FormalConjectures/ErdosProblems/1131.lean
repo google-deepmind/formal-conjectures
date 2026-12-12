@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 1131
@@ -38,6 +40,8 @@ import FormalConjecturesUtil
   "Paul Erdős and his mathematics", Budapest, July 1999 (1999).
 - [Informal disproof](https://github.com/seanm27lol/erdos-1131-lean/blob/31574acf09ae50430c08da92288800fe7d26c7fd/SOLUTION.md)
 -/
+
+@[expose] public section
 
 open scoped BigOperators Interval
 open Filter Set
@@ -66,6 +70,8 @@ noncomputable def M (n : ℕ) : ℝ :=
 noncomputable def scaledDefect (n : ℕ) : ℝ :=
   ((n + 1 : ℕ) : ℝ) * (2 - M (n + 1))
 
+def erdos_1131.parts.i.answer : ℕ → ℝ := by sorry
+
 /--
 For $x_1,\ldots,x_n\in [-1,1]$ let
 $$
@@ -78,9 +84,9 @@ $$
 I(x_1,\ldots,x_n)=\int_{-1}^1 \sum_k \lvert l_k(x)\rvert^2\mathrm{d}x?
 $$
 -/
-@[category research open, AMS 28 41 65]
+@[category research open, question value, AMS 28 41 65]
 theorem erdos_1131.parts.i (n : ℕ) :
-    M n = answer(sorry) := by
+    M n = erdos_1131.parts.i.answer n := by
   sorry
 
 /--
@@ -105,9 +111,9 @@ which rules out convergence to $1$. A
 accompanies the formal proof.
 -/
 @[category research solved, AMS 28 41 65,
-  formal_proof using lean4 at "https://github.com/seanm27lol/erdos-1131-lean/blob/31574acf09ae50430c08da92288800fe7d26c7fd/Erdos1131/Main.lean"]
+  formal_proof using lean4 at "https://github.com/seanm27lol/erdos-1131-lean/blob/31574acf09ae50430c08da92288800fe7d26c7fd/Erdos1131/Main.lean", question]
 theorem erdos_1131.parts.ii :
-    answer(False) ↔ Tendsto scaledDefect atTop (nhds 1) := by
+    ¬ (Tendsto scaledDefect atTop (nhds 1)) := by
   sorry
 
 -- TODO: Formalize `erdos_1131.variants.szabados`, Szabados' [Sz66] result that for every
