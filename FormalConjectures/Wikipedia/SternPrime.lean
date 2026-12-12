@@ -110,6 +110,12 @@ The separate conjectured representation-count asymptotic is not included here.
 def EventuallyAllOddRepresentable : Prop :=
   ∃ N : ℕ, ∀ n ≥ N, Odd n → HasPrimePlusTwiceSquare n
 
+/-- Hardy–Littlewood's qualitative Conjecture I (§5.44): every sufficiently large odd
+    integer is a prime plus twice a positive square. -/
+@[category research open, AMS 11]
+theorem hardy_littlewood_conjecture_I : EventuallyAllOddRepresentable := by
+  sorry
+
 /-- The qualitative conjecture is equivalent to finiteness of the odd exceptions. -/
 @[category API, AMS 11]
 theorem eventuallyAllOddRepresentable_iff_finite :
@@ -142,6 +148,12 @@ theorem finite_stern_primes_of_eventual (h : EventuallyAllOddRepresentable) :
 /-- Literal nonnegative-square reading of the catalogue's wording. -/
 def EventuallyAllOddRepresentableZeroAllowed : Prop :=
   ∃ N : ℕ, ∀ n ≥ N, Odd n → ∃ p b : ℕ, p.Prime ∧ n = p + 2 * b ^ 2
+
+/-- The nonnegative-square variant of Hardy–Littlewood's qualitative representation conjecture. -/
+@[category research open, AMS 11]
+theorem hardy_littlewood_conjecture_I_zero_allowed :
+    EventuallyAllOddRepresentableZeroAllowed := by
+  sorry
 
 /-- Allowing the square zero is equivalent to treating all prime inputs as
 automatic. The precise difference between the two eventual formulations is
