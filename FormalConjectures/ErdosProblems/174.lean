@@ -81,11 +81,13 @@ theorem erdos_174 (n : ℕ) :
     {A : Set (EuclideanSpace ℝ (Fin n)) | IsRamsey A} = erdos_174.answer n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős, Graham, Montgomery, Rothschild, Spencer, and Straus [EGMRSS73] proved that every Ramsey
 set is 'spherical': it lies on the surface of some sphere.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos174_Full/Bridge_Erdos174_Full.lean#L95"]
 theorem erdos_174.variants.spherical {n : ℕ} (A : Set (EuclideanSpace ℝ (Fin n)))
     (hA : IsRamsey A) : EuclideanGeometry.Cospherical A := by
   sorry
