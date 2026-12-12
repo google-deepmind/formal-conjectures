@@ -78,6 +78,24 @@ The bridge requires the PR #693 versions of `WeilFixedLineGammaXSpaceV10`,
   - `window_lt_21_40 : 0 ≤ L → L < 21/40 → WindowArithmeticNonpositiveV1 L`, with no hypotheses;
   - `rh_of_windows_from_21_40 : (∀ L ≥ 21/40, WindowArithmeticNonpositiveV1 L) → RiemannHypothesis`.
 
+### Closed endpoint
+
+`RHKreinClosedV1` extends column cancellation to a displacement equal to
+the support width by continuity of the Fourier transform. Its hat pairing
+uses the open set where the smooth function is nonzero.
+
+Compile `RHKreinClosedV1` after `RHKreinCertificateV1`. Compile
+`RHWindowL105ClosedV1` after both `RHKreinClosedV1` and `RHWindowL105FinalV1`.
+The latter can use either the original assembly or the signed assembly.
+For moment-zero packets with `2*r ≤ 21/20`, the new integral identity is
+
+```text
+Re Q(g) = (1 / (2π)) ∫ Fcert(t) · Nr(g,t) / (t² + 1/4)² dt.
+```
+
+`window_le` proves the arithmetic sign for every `L ≤ 21/40`.
+`rh_of_strict_windows` still requires the signs at every larger width.
+
 ## Status at this commit (2026-10-05)
 
 - Kernel run complete: all 133 batch modules (116 batches; cells 12 and 13 split into 17

@@ -204,13 +204,35 @@ class L105WorkflowContractTests(unittest.TestCase):
             self.assertNotEqual(missing.returncode, 0)
             self.assertIn("L105_SIGNED_PREFIX_MISMATCH", missing.stderr)
 
+    def test_closed_window_uses_both_predecessors(self):
+        root = WORKFLOW.parents[2] / "research/rh/krein_L105_v1"
+        imports = (root / "RHWindowL105ClosedV1.lean").read_text().splitlines()
+        self.assertIn("import RHKreinClosedV1", imports)
+        self.assertIn("import RHWindowL105FinalV1", imports)
+        base, final = self.source.split("\n  kernel-replay:\n", 1)
+        self.assertIn("RHKreinL105SignedTailV1 RHKreinClosedV1; do", base)
+        order = [
+            'lean --trust=0 -o "$OUT/RHWindowL105FinalV1.olean"',
+            'test -s "$OUT/RHKreinClosedV1.olean"',
+            '-o "$OUT/RHWindowL105ClosedV1.olean"',
+            'import RHWindowL105ClosedV1',
+            '#print axioms AEGIS.RHKreinL105AllV1.fcert_finite',
+            '#print axioms AEGIS.RHWindowL105ClosedV1.quadratic_eq_integral',
+            '#print axioms AEGIS.RHWindowL105ClosedV1.window_le',
+            'leanchecker -v RHWindowL105ClosedV1',
+            'WINDOW_LE_21_OVER_40=PROVED',
+            'WINDOWS_L_GT_21_OVER_40=OPEN',
+        ]
+        positions = [final.index(step) for step in order]
+        self.assertEqual(positions, sorted(positions))
+
     def test_import_path_and_kernel_enforcement(self):
         s = self.source
         self.assertEqual(s.count("      - 'scripts/rh_pr63_sources.py'"), 2)
         self.assertIn("python3 scripts/rh_pr63_sources.py plan --critical-line", s)
-        self.assertIn("--target RHKreinL105SignedTailV1 --target RHWindowL105FinalV1", s)
+        self.assertIn("--target RHKreinL105SignedTailV1 --target RHWindowL105ClosedV1", s)
         self.assertIn('"$GEN" "$L105" "$REFLECTIVE" "$OVERLAY" "$COMPAT" "$SRC" "$L105SRC"', s)
-        self.assertIn("RHKreinL105Batch[0-9][0-9][0-9](p[0-9]+)?|RHKreinL105AllV1|RHWindowL105FinalV1)$", s)
+        self.assertIn("RHKreinL105Batch[0-9][0-9][0-9](p[0-9]+)?|RHKreinL105AllV1|RHWindowL105FinalV1|RHWindowL105ClosedV1)$", s)
         self.assertIn('python3 scripts/rh_pr63_sources.py compile .lake/l105-common.txt "$OUT"', s)
         self.assertIn('leanchecker -v "$module"', s)
         self.assertIn("for module in WeilFixedLineGammaFubiniV10 WeilFixedLineGammaAssemblyV10", s)

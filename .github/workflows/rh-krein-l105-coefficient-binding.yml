@@ -211,7 +211,7 @@ jobs:
           print("SIGNED_TAIL_START=2351/10")
           print("FINITE_CERTIFICATE_SOURCE=RECONSTRUCTED_AT_EXACT_HEAD")
           print("REAL_L105_BATCH_KERNEL_REPLAY=NOT_RUN")
-          print("WINDOWS_L_GE_21_OVER_40=OPEN")
+          print("WINDOWS_L_GT_21_OVER_40=OPEN")
           print("RIEMANN_HYPOTHESIS=NOT_PROVED")
           PY
           git rev-parse HEAD > evidence-l105/generated/exact-head.txt
@@ -234,7 +234,7 @@ jobs:
           if test -f research/rh/krein_L105_v1/signed/RHKreinL105AllV1.lean; then
             echo 'L105_ASSEMBLY_SOURCE=PRESENT' >> evidence-l105/design-status.txt
           fi
-          printf 'WINDOWS_L_GE_21_OVER_40=OPEN\nPROTECTED_MAIN_ADMISSION=NOT_EXECUTED\n' >> evidence-l105/design-status.txt
+          printf 'WINDOWS_L_GT_21_OVER_40=OPEN\nPROTECTED_MAIN_ADMISSION=NOT_EXECUTED\n' >> evidence-l105/design-status.txt
       - name: Upload machine-checkable data receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -411,12 +411,12 @@ jobs:
           # sources together so no 1 < c declaration shadows a 0 < c proof.
           export LEAN_PATH="$OUT:$ROOT_LEAN_PATH"
           python3 scripts/rh_pr63_sources.py plan --critical-line \
-            --target RHKreinL105BatchV1 --target RHKreinL105SignedTailV1 --target RHWindowL105FinalV1 \
+            --target RHKreinL105BatchV1 --target RHKreinL105SignedTailV1 --target RHWindowL105ClosedV1 \
             "$GEN" "$L105" "$REFLECTIVE" "$OVERLAY" "$COMPAT" "$SRC" "$L105SRC" "$WIN" "$BASE" \
             > .lake/l105-order.txt
           # Compile all 75 prefix modules and their 17 submodules on the
-          # owning shards. Keep the two joins for the final replay.
-          awk -F '\t' '$1 !~ /^(RHKreinL105Batch[0-9][0-9][0-9](p[0-9]+)?|RHKreinL105AllV1|RHWindowL105FinalV1)$/' \
+          # owning shards. Keep the three joins for the final replay.
+          awk -F '\t' '$1 !~ /^(RHKreinL105Batch[0-9][0-9][0-9](p[0-9]+)?|RHKreinL105AllV1|RHWindowL105FinalV1|RHWindowL105ClosedV1)$/' \
             .lake/l105-order.txt > .lake/l105-common.txt
           python3 scripts/rh_pr63_sources.py compile .lake/l105-common.txt "$OUT" 2>&1 |
             tee evidence-l105/replay/common.log
@@ -424,7 +424,7 @@ jobs:
           # bounded to one imported environment and record each module.
           for module in WeilFixedLineGammaFubiniV10 WeilFixedLineGammaAssemblyV10 \
             WeilFixedLineGammaXSpaceV10 WeilFixedLineCompletedGammaV10 \
-            WeilCriticalLineArchV1 WeilCriticalLineKreinFormV1 RHKreinL105SignedTailV1; do
+            WeilCriticalLineArchV1 WeilCriticalLineKreinFormV1 RHKreinL105SignedTailV1 RHKreinClosedV1; do
             test -s "$OUT/$module.olean"
             leanchecker -v "$module" 2>&1 | tee -a evidence-l105/replay/common-kernel.log
           done
@@ -662,8 +662,19 @@ jobs:
             research/rh/krein_L105_v1/RHWindowL105FinalV1.lean 2>&1 |
             tee evidence-l105/replay/RHWindowL105FinalV1.log
           test -s "$OUT/RHWindowL105FinalV1.olean"
+          test -s "$OUT/RHKreinClosedV1.olean"
+          lean --trust=0 -DwarningAsError=true -o "$OUT/RHWindowL105ClosedV1.olean" \
+            research/rh/krein_L105_v1/RHWindowL105ClosedV1.lean 2>&1 |
+            tee evidence-l105/replay/RHWindowL105ClosedV1.log
+          test -s "$OUT/RHWindowL105ClosedV1.olean"
           cat > /tmp/RHL105Axioms.lean <<'LEAN'
-          import RHWindowL105FinalV1
+          import RHWindowL105ClosedV1
+          #print axioms AEGIS.RHKreinL105AllV1.fcert_finite
+          #print axioms AEGIS.RHKreinClosedV1.column_closed
+          #print axioms AEGIS.RHKreinClosedV1.erase_corrections
+          #print axioms AEGIS.RHWindowL105ClosedV1.quadratic_eq_integral
+          #print axioms AEGIS.RHWindowL105ClosedV1.window_le
+          #print axioms AEGIS.RHWindowL105ClosedV1.rh_of_strict_windows
           #print axioms AEGIS.L105SignedTail.finite_of_prefix
           #print axioms AEGIS.L105SignedTail.signed_tail_from_2351_over_10
           #print axioms AEGIS.RHKreinL105AllV1.zero_quadratic_nonneg_width_21_20
@@ -673,9 +684,10 @@ jobs:
           lean /tmp/RHL105Axioms.lean 2>&1 | tee evidence-l105/replay/axioms.log
           leanchecker -v RHKreinL105AllV1 2>&1 | tee evidence-l105/replay/final-kernel.log
           leanchecker -v RHWindowL105FinalV1 2>&1 | tee -a evidence-l105/replay/final-kernel.log
+          leanchecker -v RHWindowL105ClosedV1 2>&1 | tee -a evidence-l105/replay/final-kernel.log
           python3 scripts/verify_rh_overlay_axioms.py /tmp/RHL105Axioms.lean evidence-l105/replay/axioms.log
           if grep -R -n -E 'sorryAx|declaration uses .sorry.|error:' evidence-l105/replay; then exit 1; fi
-          printf 'L105_BATCH_KERNEL_REPLAY=PASS\nWINDOW_LT_21_OVER_40=PROVED\nWINDOWS_L_GE_21_OVER_40=OPEN\nRIEMANN_HYPOTHESIS=NOT_PROVED\n' > evidence-l105/replay/disposition.txt
+          printf 'L105_BATCH_KERNEL_REPLAY=PASS\nWINDOW_LE_21_OVER_40=PROVED\nWINDOWS_L_GT_21_OVER_40=OPEN\nRIEMANN_HYPOTHESIS=NOT_PROVED\n' > evidence-l105/replay/disposition.txt
       - name: Upload final source-bound L105 kernel evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
