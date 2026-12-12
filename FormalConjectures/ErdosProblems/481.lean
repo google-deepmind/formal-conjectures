@@ -41,6 +41,7 @@ sequence `T a b A` of length $rn$ given by $(a_ix_j+b_i)_{1\leq j\leq n, 1\leq i
 def T {r : ℕ} (a b : Fin r → ℕ) (A : List ℕ) : List ℕ :=
   (List.finRange r).flatMap (fun i : Fin r => A.map (fun x : ℕ => a i * x + b i))
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $a_1,\ldots,a_r,b_1,\ldots,b_r\in \mathbb{N}$ such that $\sum_{i}\frac{1}{a_i}>1$. For any
 finite sequence of $n$ (not necessarily distinct) integers $A=(x_1,\ldots,x_n)$ let $T(A)$ denote
@@ -53,7 +54,8 @@ This is true. This appears to have first been shown by Klarner [Kl82], with a ge
 given by Kolpakov and Talambutsa [KoTa22]. Essentially the same proof was found independently by
 Barreto in the comment section.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/606ae39d1f78ca8d16607f02f6726be9a22161bb/proofs/Erdos481_Klarner/Bridge_Erdos481_Klarner.lean"]
 theorem erdos_481 {r : ℕ} (a b : Fin r → ℕ) (ha : ∀ i, 0 < a i)
     (hab : 1 < ∑ i, (1 : ℝ) / a i) :
     ∃ k, ¬ ((T a b)^[k] [1]).Nodup := by
