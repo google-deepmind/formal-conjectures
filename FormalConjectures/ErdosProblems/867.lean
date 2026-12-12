@@ -133,4 +133,18 @@ theorem erdos_867.variants.coppersmith_phillips_upper_bound :
       (A.card : ℝ) ≤ (2 / 3 - 1 / 512) * (N : ℝ) + Real.log (N : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
+/--
+The constant $\frac{1}{512}$ of Coppersmith and Phillips [CoPh96] can be improved to
+$\frac{13}{3840}$:
+$$\lvert A\rvert \leq \left(\frac{2}{3}-\frac{13}{3840}\right)N+O(\log N).$$
+This was obtained by strengthening the local lemma in the Lean formalisation of [CoPh96]
+(window cost at least $13$ instead of $8$), with a computer-checked certificate.
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at "https://github.com/jakehdchoi/erdos867-upper/blob/4420f2c6b4b84623b75afbff37a154178138fee8/Erdos867Upper13.lean"]
+theorem erdos_867.variants.upper_bound_13_3840 :
+    ∃ C : ℝ, ∀ N : ℕ, ∀ A ⊆ Finset.Icc 1 N, ConsecutiveSumFree A →
+      (A.card : ℝ) ≤ (2 / 3 - 13 / 3840) * (N : ℝ) + C * (Real.log (N : ℝ) + 1) := by
+  sorry
+
 end Erdos867
