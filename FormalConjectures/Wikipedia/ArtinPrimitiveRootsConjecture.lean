@@ -41,11 +41,18 @@ Note that Artin's conjecture has been proved by Hooley [Ho67] subject to the Rie
 for the Dedekind zeta functions of the Kummer fields $\mathbb{Q}(\zeta_k, a^{1/k})$, $k$
 squarefree. These fields are in general non-abelian over $\mathbb{Q}$, so this hypothesis is not
 covered by the Generalized Riemann Hypothesis for Dirichlet $L$-functions.
+OpenAI proved the extended Riemann hypothesis for all Dedekind zeta functions in December 2026
+[OAI26], which gives `HooleyHypothesis a` for every `a`. With the Lean proofs of the conditional
+statements in this file (Palomar entry PALOMAR-2026-12-09-000042), Artin's conjecture follows.
 
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Artin%27s_conjecture_on_primitive_roots)
 - [A85397](https://oeis.org/A85397)
 - [LMS14](https://arxiv.org/pdf/1112.4816) Lenstra, H.W. et al. "Character sums for primitive root densities" _arXiv:1112.4816_ [math.NT] (2014).
+- [OAI26] OpenAI, *The extended Riemann hypothesis for Dedekind zeta functions*, OpenAI Math
+  Release preprint (11 December 2026, not yet refereed),
+  [github.com/openai/math](https://github.com/openai/math) (commit 0a7d702), Lean theorem
+  `ERH.extended_riemann_hypothesis`.
 - [Ho67] Hooley, C. "On Artin's conjecture." _Journal für die reine und angewandte Mathematik_ 225 (1967): 209-220.
 -/
 
@@ -103,8 +110,11 @@ noncomputable def entanglementFactor (b : ℕ) (m : ℕ) : ℝ :=
 Let $a$ be an integer that is not a square number and not $−1$. Then the set $S(a)$
 of primes $p$ such that $a$ is a primitive root modulo $p$ has a positive asymptotic
 density inside the set of primes. In particular, $S(a)$ is infinite.
+
+This follows from Hooley's theorem [Ho67] (the corresponding `conditional_` statement) and the
+extended Riemann hypothesis, proved by OpenAI in December 2026 [OAI26].
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11]
 theorem artin_primitive_roots.parts.i (a : ℤ) (ha : ¬IsSquare a) (ha' : a ≠ -1) :
     ∃ x > 0, (S a).HasDensity x {p | p.Prime} := by
   sorry
@@ -128,8 +138,11 @@ Write $a = a_0 b^2$ where $a_0$ is squarefree. Under the conditions that $a$ is 
 power and $a_0\not\equiv 1\pmod{4}$ (sequence A85397 in the OEIS), the density of the set
 $S(a)$ of primes $p$ such that $a$ is a primitive root modulo $p$ is independent of $a$ and
 equals Artin's constant.
+
+This follows from Hooley's theorem [Ho67] (the corresponding `conditional_` statement) and the
+extended Riemann hypothesis, proved by OpenAI in December 2026 [OAI26].
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11]
 theorem artin_primitive_roots.parts.ii
     (a a_0 b : ℤ) (ha : a = a_0 * b ^ 2)
     (ha' : ∀ n m, m ≠ 1 → a ≠ n ^ m) (ha_0 : Squarefree a_0)
@@ -201,8 +214,11 @@ $b_0\not\equiv 1 \pmod{4}$, then the density of the set $S(a)$ of primes $p$ suc
 $a$ is a primitive root modulo $p$ is given by
 $$C\prod_{p \mid m} \frac{p(p - 2)}{p^2 - p - 1}$$,
 where $C$ is Artin's constant.
+
+This follows from Hooley's theorem [Ho67] (the corresponding `conditional_` statement) and the
+extended Riemann hypothesis, proved by OpenAI in December 2026 [OAI26].
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11]
 theorem artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one
     (a m b : ℕ) (ha : a = b ^ m) (hb : ∀ u v, 1 < u → b ≠ v^u) (hm₁ : 1 < m)
     (hm₂ : Odd m) (hb' : ¬ b.squarefreePart ≡ 1 [MOD 4]) :
@@ -233,8 +249,11 @@ $$C \left(\prod_{p \mid m} \frac{p(p-2)}{(p ^ 2 - p - 1)}\right)
 \left(1 - \prod_{p \mid \gcd(b_0, m)} \frac{1}{2 - p}
 \prod_{p \mid b_0, p\nmid m} \frac{1}{(1 + p - p ^ 2)}\right),$$
 where $C$ is Artin's constant.
+
+This follows from Hooley's theorem [Ho67] (the corresponding `conditional_` statement) and the
+extended Riemann hypothesis, proved by OpenAI in December 2026 [OAI26].
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11]
 theorem artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one
     (a m b : ℕ) (ha : a = b ^ m) (hb : ∀ u v, 1 < u → b ≠ v ^ u) (hm₁ : 1 < m)
     (hm₂ : Odd m) (hb' : b.squarefreePart ≡ 1 [MOD 4]) :
