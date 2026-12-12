@@ -168,6 +168,7 @@ noncomputable def count3 (N : ℕ) : ℕ :=
 noncomputable def count2 (N : ℕ) : ℕ :=
   ∑ n ∈ Finset.range N, if diff (n + 1) = 2 then 1 else 0
 
+set_option linter.style.formal_proof_palomar false in
 /--
 "Conjecture: the difference sequence of A206911 consists of $2$s and $3$s."
 - _Clark Kimberling_, Feb 13 2012
@@ -175,10 +176,12 @@ noncomputable def count2 (N : ℕ) : ℕ :=
 Proved in the OEIS Open project, see T. Adamczewski, OEIS Open: How many conjectures can
 language models turn into theorems?, [arXiv:2608.11941](https://arxiv.org/abs/2608.11941).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/OEIS_206911/Bridge_OEIS_206911.lean"]
 theorem conjecture_1 (n : ℕ) (hn : 1 ≤ n) : diff n = 2 ∨ diff n = 3 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 "Conjecture: the ratio (number of $3$s)/(number of $2$s) tends to a number between $3.5$ and $3.6$."
 - _Clark Kimberling_, Feb 13 2012
@@ -186,7 +189,8 @@ theorem conjecture_1 (n : ℕ) (hn : 1 ≤ n) : diff n = 2 ∨ diff n = 3 := by
 Proved in the OEIS Open project, see T. Adamczewski, OEIS Open: How many conjectures can
 language models turn into theorems?, [arXiv:2608.11941](https://arxiv.org/abs/2608.11941).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/OEIS_206911/Bridge_OEIS_206911.lean"]
 theorem conjecture_2 :
     ∃ l : ℝ, 3.5 < l ∧ l < 3.6 ∧
       Filter.Tendsto (fun N : ℕ => (count3 N : ℝ) / (count2 N : ℝ)) Filter.atTop (nhds l) := by
