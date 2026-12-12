@@ -95,24 +95,28 @@ theorem green_95.variants.zakharov :
       ((sumsOfTwoPositive g ∩ Set.Iio X).ncard : ℝ) ≤ (X : ℝ) / Real.log X ^ c := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Cilleruelo, Luca and Baxter.** Let $g \ge 5$. Then every positive integer is a sum of three
 base-$g$ palindromes [CLB18, Theorem 1.2]. Here $0$ counts as a palindrome, as in [CLB18], so
 this says that every positive integer is a sum of at most three positive palindromes.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Green95_Palindromes/Bridge_Green95.lean#L44"]
 theorem green_95.variants.three_palindromes :
     ∀ g : ℕ, 5 ≤ g → ∀ n : ℕ, 0 < n →
       ∃ p q r, IsPalindrome g p ∧ IsPalindrome g q ∧ IsPalindrome g r ∧ p + q + r = n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Cilleruelo, Luca and Baxter.** Let $g \ge 2$. There is a constant $c_1 > 0$ such that, for all
 real $x \ge 2$, the number of $n \le x$ which are a sum of two base-$g$ palindromes is at least
 $x^{1 - c_1 / \sqrt{\log x}} = x e^{-c_1 \sqrt{\log x}}$ [CLB18, Theorem 1.3]. We count positive
 $n$ only.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Green95_Palindromes/Bridge_Green95.lean#L60"]
 theorem green_95.variants.lower_bound :
     ∀ g : ℕ, 2 ≤ g → ∃ c₁ : ℝ, 0 < c₁ ∧ ∀ x : ℝ, 2 ≤ x →
       x ^ (1 - c₁ / Real.sqrt (Real.log x)) ≤
