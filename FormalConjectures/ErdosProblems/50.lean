@@ -65,7 +65,8 @@ theorem erdos_50_schoenberg : ∃ f : ℝ → ℝ, IsDistributionOfPhiRatio f :=
 Erdős [Er95] proved that the distribution function of $\varphi(n)/n$ is purely singular on
 $[0, 1]$: it is continuous there, but its derivative is zero almost everywhere on $[0, 1]$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000061"]
 theorem erdos_50_singular (f : ℝ → ℝ) (hf : IsDistributionOfPhiRatio f) :
     IsPurelySingularOn f (Icc 0 1) := by
   sorry
@@ -75,8 +76,8 @@ Let $f$ be the asymptotic distribution function of $\varphi(n)/n$, so that for e
 $f(c)$ is the natural density of $\{n : \varphi(n) < cn\}$. Is it true that there is no $x$ such
 that the derivative $f'(x)$ exists and is positive?
 -/
-@[category research open, AMS 11]
-theorem erdos_50 : answer(sorry) ↔ ∀ᵉ (f : ℝ → ℝ) (hf : IsDistributionOfPhiRatio f),
+@[category research open, question, AMS 11]
+theorem erdos_50 : ∀ᵉ (f : ℝ → ℝ) (hf : IsDistributionOfPhiRatio f),
     ¬∃ x ∈ Icc (0 : ℝ) 1, ∃ y > 0, HasDerivWithinAt f y (Icc 0 1) x := by
   sorry
 
