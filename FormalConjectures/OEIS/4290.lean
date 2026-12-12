@@ -34,6 +34,77 @@ namespace OeisA4290
 noncomputable def a (n : ℕ) : ℕ :=
   sInf { m : ℕ | 0 < m ∧ n ∣ m ∧ ∀ d ∈ Nat.digits 10 m, d = 0 ∨ d = 1 }
 
+/-- The decimal repunit with the given number of digits. -/
+private def ones : ℕ → ℕ
+  | 0 => 0
+  | k + 1 => 1 + 10 * ones k
+
+/-- Concatenating two strings of ones corresponds to a shifted sum. -/
+@[category API, AMS 11]
+private theorem ones_add (i j : ℕ) : ones (i + j) = ones i + 10 ^ i * ones j := by
+  induction i with
+  | zero => simp [ones]
+  | succ i ih =>
+    rw [Nat.succ_add, ones, ih, ones, pow_succ']
+    ring
+
+/-- The repunit with a given length is smaller than the next power of ten. -/
+@[category API, AMS 11]
+private theorem ones_lt_pow (k : ℕ) : ones k < 10 ^ k := by
+  induction k with
+  | zero => decide
+  | succ k ih =>
+    rw [ones, pow_succ']
+    omega
+
+/-- The decimal digits of a repunit are all ones. -/
+@[category API, AMS 11]
+private theorem ones_digits (k : ℕ) : Nat.digits 10 (ones k) = List.replicate k 1 := by
+  induction k with
+  | zero => simp [ones]
+  | succ k ih =>
+    rw [ones, Nat.digits_add 10 (by decide) 1 (ones k) (by decide) (Or.inl (by decide)),
+      ih, List.replicate_succ]
+
+/-- A positive modulus has a positive multiple with only binary decimal digits
+and at most as many digits as the modulus. -/
+@[category API, AMS 11]
+theorem exists_multiple_lt_pow (n : ℕ) (hn : 0 < n) :
+    ∃ m < 10 ^ n, 0 < m ∧ n ∣ m ∧ ∀ d ∈ Nat.digits 10 m, d = 0 ∨ d = 1 := by
+  let f (i : Fin (n + 1)) : Fin n := ⟨ones i % n, Nat.mod_lt _ hn⟩
+  obtain ⟨i, j, hij, heq⟩ := Fintype.exists_ne_map_eq_of_card_lt f (by simp)
+  wlog hlt : i < j generalizing i j
+  · exact this j i hij.symm heq.symm (lt_of_le_of_ne (le_of_not_gt hlt) hij.symm)
+  let k : ℕ := (j : ℕ) - i
+  have hk : 0 < k := Nat.sub_pos_of_lt hlt
+  have hsum : (i : ℕ) + k = j := Nat.add_sub_of_le hlt.le
+  have hrep : ones j = ones i + 10 ^ (i : ℕ) * ones k := by rw [← hsum, ones_add]
+  have hpos : 0 < ones k := by
+    obtain ⟨l, hl⟩ := Nat.exists_eq_succ_of_ne_zero hk.ne'
+    simp [hl, ones]
+  have hmod : ones i ≡ ones j [MOD n] := congrArg Fin.val heq
+  have hle : ones i ≤ ones j := by rw [hrep]; exact Nat.le_add_right _ _
+  have hdvd : n ∣ 10 ^ (i : ℕ) * ones k := by
+    simpa [hrep] using (Nat.modEq_iff_dvd' hle).mp hmod
+  refine ⟨10 ^ (i : ℕ) * ones k, ?_, by positivity, hdvd, ?_⟩
+  · calc
+      _ < 10 ^ (i : ℕ) * 10 ^ k :=
+        Nat.mul_lt_mul_of_pos_left (ones_lt_pow k) (by positivity)
+      _ = 10 ^ (j : ℕ) := by rw [← pow_add, hsum]
+      _ ≤ 10 ^ n := Nat.pow_le_pow_right (by decide) (by omega)
+  · intro d hd
+    rw [Nat.digits_base_pow_mul (by decide) hpos, ones_digits, List.mem_append] at hd
+    rcases hd with hd | hd
+    · exact Or.inl (List.eq_of_mem_replicate hd)
+    · exact Or.inr (List.eq_of_mem_replicate hd)
+
+/-- The least positive multiple using only binary decimal digits is below $10^n$. -/
+@[category API, AMS 11]
+theorem a_lt_pow (n : ℕ) (hn : 0 < n) : a n < 10 ^ n := by
+  obtain ⟨m, hm, hmem⟩ := exists_multiple_lt_pow n hn
+  exact (Nat.sInf_le hmem).trans_lt hm
+
+
 @[category test, AMS 11]
 theorem a_0 : a 0 = 0 := by
   dsimp [a]
