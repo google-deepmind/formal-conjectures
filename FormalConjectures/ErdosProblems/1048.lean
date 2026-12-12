@@ -39,6 +39,7 @@ open Polynomial Erdos1043
 def openLevelSet (f : Polynomial ℂ) : Set ℂ :=
   {z : ℂ | ‖f.eval z‖ < 1}
 
+set_option linter.style.formal_proof_palomar false in
 /--
 If $f\in \mathbb{C}[x]$ is a monic polynomial with all roots satisfying
 $\lvert z\rvert \leq r$ for some $0 < r < 2$, then must
@@ -66,7 +67,7 @@ $\to 0$ as $n\to \infty$.
 @[category research solved, AMS 30]
 theorem erdos_1048.variants.pommerenke_ncard_components (r : ℝ) (hr : 1 < r) (n : ℕ) (hn : 1 ≤ n)
     (f : ℂ[X]) (hf : f = (X : ℂ[X]) ^ n - C ((r : ℂ) ^ n)) :
-    (Set.connectedComponents (levelSet f)).ncard = n := by
+    {C : Set ℂ | ∃ z ∈ levelSet f, C = connectedComponentIn (levelSet f) z}.ncard = n := by
   sorry
 
 /--
