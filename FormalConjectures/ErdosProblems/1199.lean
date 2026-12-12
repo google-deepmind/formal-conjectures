@@ -24,6 +24,8 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/1199](https://www.erdosproblems.com/1199)
 - [Hi79] Hindman, Neil, Partitions and sums of integers with repetition.
   J. Combin. Theory Ser. A (1979), 19--32.
+- [HLSXXZ26] Huang, W., Lian, Z., Shao, S., Xiao, H., Xu, H., and Zhang, X., *An affirmative
+  answer to Owings's sumset question*. arXiv:2607.17333 (2026).
 - [Ow74] J. Owings, E2494. Amer. Math. Monthly (1974), 902.
 -/
 
@@ -37,9 +39,11 @@ namespace Erdos1199
 Is it true that in any 2-colouring of $\mathbb{N}$ there exists an infinite set $A$
 such that all elements of $A+A$ are the same colour?
 
-A conjecture of Owings [Ow74].
+A conjecture of Owings [Ow74]. The answer is yes, proved by Huang, Lian, Shao, Xiao, Xu,
+and Zhang [HLSXXZ26].
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000064&version=1"]
 theorem erdos_1199 :
     ∀ (color : ℕ → Fin 2), ∃ (A : Set ℕ),
     A.Infinite ∧ ∀ n ∈ (A+A), ∀ m ∈ (A+A), color n = color m := by
