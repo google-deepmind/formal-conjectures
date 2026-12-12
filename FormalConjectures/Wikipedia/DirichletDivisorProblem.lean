@@ -59,6 +59,12 @@ asymptotic, where $\gamma$ is the Euler–Mascheroni constant. -/
 noncomputable def divisorError (x : ℝ) : ℝ :=
   divisorSummatory x - x * Real.log x - (2 * eulerMascheroniConstant - 1) * x
 
+/-- **Tao's Optimization Constant 63a / Dirichlet divisor problem exponent**: the infimum
+$$\alpha = \inf\{a \ge 0 : \Delta(x) = O(x^{a+\varepsilon}) \text{ for all } \varepsilon > 0\}.$$ -/
+@[optimization_constant "63a"]
+noncomputable def divisorProblemExponent : ℝ :=
+  sInf {a : ℝ | 0 ≤ a ∧ ∀ ε > 0, divisorError =O[atTop] fun x => x ^ (a + ε)}
+
 /-- $D(1) = d(1) = 1$. -/
 @[category test, AMS 11]
 theorem divisorSummatory_one : divisorSummatory 1 = 1 := by
@@ -89,6 +95,27 @@ Dirichlet divisor problem cannot be improved.
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000072"]
 theorem divisor_error_hardy :
     ¬ (divisorError =o[atTop] fun x => x ^ ((1 : ℝ) / 4)) := by
+  sorry
+
+/-- Hardy's lower bound [Ha16]: the divisor problem exponent is at least `1/4`. -/
+@[category research solved, AMS 11]
+theorem divisorProblemExponent_lower_bound : (1 / 4 : ℝ) ≤ divisorProblemExponent := by
+  sorry
+
+/-- The upper bound of Li and Yang [LY23]: the divisor problem exponent is at most
+`0.3144831759741…`, recorded as `0.3144831760` after rounding up at the tenth decimal. -/
+@[category research solved, AMS 11]
+theorem divisorProblemExponent_upper_bound :
+    divisorProblemExponent ≤ 0.3144831760 := by
+  sorry
+
+def divisorProblemExponent_eq.answer : ℝ := sorry
+
+/-- What is the exact value of the Dirichlet divisor problem exponent? It is conjectured to
+be `1/4`, which would match Hardy's lower bound. -/
+@[category research open, question value, AMS 11]
+theorem divisorProblemExponent_eq :
+    divisorProblemExponent = divisorProblemExponent_eq.answer := by
   sorry
 
 end DirichletDivisorProblem
