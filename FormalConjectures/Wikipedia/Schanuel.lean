@@ -63,7 +63,8 @@ theorem one_le_trdeg_adjoin_union_range_iff (z : Fin 1 → ℂ) :
   rw [h]
   exact not_and_or
 
-/-- The one-variable case of Schanuel's conjecture is equivalent to Hermite–Lindemann. -/
+/-- The one-variable case of Schanuel's conjecture is equivalent to Hermite–Lindemann.
+See Waldschmidt, [Schanuel's conjecture](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/SchanuelEn.pdf#page=29), p. 29. -/
 @[category API, AMS 11 33]
 theorem schanuel_n_one_iff_hermite_lindemann :
     (∀ z : Fin 1 → ℂ, LinearIndependent ℚ z →
