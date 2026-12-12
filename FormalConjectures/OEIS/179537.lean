@@ -75,11 +75,11 @@ If $p$ is a prime with $(p/7) = -1$, then
 $\sum_{k=0}^{p-1} (-1)^k a(k) \equiv 0 \pmod{p^2}$.
 - _Zhi-Wei Sun_, Jul 17 2010
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11]
 theorem conjecture2 (p : ℕ) [Fact p.Prime] (hp7 : p ≠ 7)
     (h_leg : letI : Fact (Nat.Prime 7) := ⟨by decide⟩; legendreSym 7 p = -1) :
-    (∑ k ∈ Finset.range p, (-1 : ℤ) ^ k * a k) ≡ 0 [ZMOD (p : ℤ) ^ 2] := by
-  sorry
+    (∑ k ∈ Finset.range p, (-1 : ℤ) ^ k * a k) ≡ 0 [ZMOD (p : ℤ) ^ 2] :=
+  AlternatingCentralBinomialMod.sum_alt_a_modEq_zero p hp7 h_leg
 
 /--
 $\sum_{k=0}^{n-1} (42k + 37) (-1)^k a(k) \equiv 0 \pmod n$ for all $n \ge 1$.
@@ -92,15 +92,21 @@ theorem conjecture3 (n : ℕ) (hn : 1 ≤ n) :
   sorry
 
 /--
-$\sum_{k=0}^{p-1} (42k + 37) (-1)^k a(k) \equiv p(21(p/7) + 16) \pmod{p^2}$ for any prime $p \ne 7$.
+$\sum_{k=0}^{p-1} (42k + 37) (-1)^k a(k) \equiv p(21(p/7) + 16) \pmod{p^2}$ for any prime $p$.
 - _Zhi-Wei Sun_, Jul 17 2010
 -/
-@[category research open, AMS 11]
-theorem conjecture4 (p : ℕ) [Fact p.Prime] (_hp7 : p ≠ 7) :
+@[category research solved, AMS 11]
+theorem conjecture4 (p : ℕ) [Fact p.Prime] :
     letI : Fact (Nat.Prime 7) := ⟨by decide⟩
     (∑ k ∈ Finset.range p, ((42 * (k : ℤ) + 37) * (-1 : ℤ) ^ k * a k)) ≡
       (p : ℤ) * (21 * legendreSym 7 p + 16) [ZMOD (p : ℤ) ^ 2] := by
-  sorry
+  rcases eq_or_ne p 7 with rfl | hp7
+  · have hleg : @legendreSym 7 ⟨by decide⟩ (7 : ℤ) = 0 := by
+      rw [legendreSym.eq_zero_iff]
+      decide
+    simp only [Nat.cast_ofNat, hleg, mul_zero, zero_add]
+    decide
+  · exact AlternatingCentralBinomialMod.sum_weighted_alt_a_modEq p hp7
 
 
 end OeisA179537
