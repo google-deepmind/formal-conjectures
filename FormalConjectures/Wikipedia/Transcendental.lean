@@ -105,6 +105,16 @@ as it could in principle be proven by direct computation.
 theorem pi_pow_pi_pow_pi_pow_pi_not_integer : ¬ ∃ (n : ℤ), π ^ π ^ π ^ π = n := by
   sorry
 
+/-- Assuming Schanuel’s conjecture for complex numbers, $\pi^{\pi^{\pi^\pi}}$ is not an integer.
+The hypothesis is the statement of `Schanuel.schanuel_conjecture`. -/
+@[category research solved, AMS 11 33]
+theorem pi_pow_pi_pow_pi_pow_pi_not_integer.variants.of_schanuel
+    (h : ∀ (n : ℕ) (z : Fin n → ℂ), LinearIndependent ℚ z →
+      n ≤ Algebra.trdeg ℚ
+        (IntermediateField.adjoin ℚ (Set.range z ∪ Set.range (Complex.exp ∘ z)))) :
+    ¬ ∃ (n : ℤ), π ^ π ^ π ^ π = n := by
+  sorry
+
 /--
 $\log(\pi)$ is transcendental.
 -/
