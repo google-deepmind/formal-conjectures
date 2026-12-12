@@ -1,0 +1,232 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+module
+
+public import FormalConjecturesUtil
+
+/-!
+# Selection problems for hyperspaces
+
+*Reference:* V. Gutev and T. Nogura, *Selection problems for hyperspaces*, in
+E. Pearl (ed.), *Open Problems in Topology II*, Elsevier, 2007, Chapter 17, pp. 161–170.
+
+Throughout the chapter, spaces are infinite and Hausdorff. Selections are continuous
+in the relative Vietoris topology. The chapter calls a space totally disconnected
+if every singleton is an intersection of clopen sets (p. 167). This is
+`TotallySeparatedSpace` in Mathlib.
+
+* [HM09] M. Hrušák and I. Martínez-Ruiz, *Selections and weak orderability*,
+  Fund. Math. 203 (2009), 1–20.
+* [HM10] M. Hrušák and I. Martínez-Ruiz, *Spaces determined by selections*,
+  Topology Appl. 157 (2010), 1448–1453.
+* [G14] V. Gutev, *Selections and hyperspaces*, in *Recent Progress in General
+  Topology III*, Springer, 2014, pp. 535–579.
+* [G25] V. Gutev, *Extension of hyperspace selections*, https://arxiv.org/abs/2310.19085
+* [G26] V. Gutev, *On the variety of hyperspace selections*, https://arxiv.org/abs/2606.01431
+-/
+
+@[expose] public section
+
+namespace OpenProblemsInTopologyII.Chapter17
+
+open TopologicalSpace Set
+
+/-- A continuous selection on $D$. The values of $f$ outside $D$ are immaterial.
+Any map from $D$ to a nonempty $X$ extends to a function on all subsets of $X$. -/
+def IsSelection {X : Type*} [TopologicalSpace X] (D : Set (Set X)) (f : Set X → X) : Prop :=
+  letI := TopologicalSpace.vietoris X
+  ContinuousOn f D ∧ ∀ s ∈ D, f s ∈ s
+
+/-- The family $D$ admits a continuous selection. -/
+def HasSelection {X : Type*} [TopologicalSpace X] (D : Set (Set X)) : Prop :=
+  ∃ f, IsSelection D f
+
+/-- The family $\mathcal F_n(X)$ of nonempty sets with at most $n$ points.
+All such sets are closed in a Hausdorff space. -/
+def finiteFamily (X : Type*) (n : ℕ) : Set (Set X) :=
+  {s | s.Nonempty ∧ s.encard ≤ n}
+
+/-- The hyperspace $\mathcal F(X)$ of nonempty closed subsets of $X$. -/
+def closedFamily (X : Type*) [TopologicalSpace X] : Set (Set X) :=
+  {s | s.Nonempty ∧ IsClosed s}
+
+/-- Some linear order induces a topology coarser than the given topology. -/
+def WeaklyOrderable (X : Type*) [t : TopologicalSpace X] : Prop :=
+  ∃ _ : LinearOrder X, t ≤ Preorder.topology X
+
+/-- Problem 381 (Question 2). Must a space with a continuous weak selection be weakly
+orderable? Hrušák and Martínez-Ruiz gave a counterexample [HM09, Theorem 2.7]. -/
+@[category research solved, question, AMS 54]
+theorem problem_381 :
+    ¬ ∀ (X : Type) (_ : TopologicalSpace X), Infinite X → T2Space X →
+      HasSelection (finiteFamily X 2) → WeaklyOrderable X := by
+  sorry
+
+/-- Problem 382 (Question 3). Must a locally compact space with a continuous weak
+selection be weakly orderable? The counterexample in [HM09, Theorem 2.7] is locally compact. -/
+@[category research solved, question, AMS 54]
+theorem problem_382 :
+    ¬ ∀ (X : Type) (_ : TopologicalSpace X), Infinite X → T2Space X → LocallyCompactSpace X →
+      HasSelection (finiteFamily X 2) → WeaklyOrderable X := by
+  sorry
+
+/-- Problem 383 (Question 4). Can a space admit a continuous weak selection but
+no continuous selection on $\mathcal F_n(X)$ for some $n > 2$? See [G25, Question 43]. -/
+@[category research open, question, AMS 54]
+theorem problem_383 :
+    ∃ (X : Type) (_ : TopologicalSpace X), Infinite X ∧ T2Space X ∧
+      HasSelection (finiteFamily X 2) ∧ ∃ n : ℕ, 2 < n ∧ ¬ HasSelection (finiteFamily X n) := by
+  sorry
+
+/-- Problem 384 (Question 5). For $n \ge 3$, do selections on $\mathcal F_n(X)$ and
+on the sets of size $n+1$ imply one on $\mathcal F_{n+1}(X)$? See [G25, Theorem 6.3]. -/
+@[category research solved, question, AMS 54]
+theorem problem_384 :
+    ∀ (X : Type) (_ : TopologicalSpace X), Infinite X → T2Space X → ∀ n : ℕ, 3 ≤ n →
+      HasSelection (finiteFamily X n) → HasSelection {s : Set X | s.encard = ↑(n + 1)} →
+        HasSelection (finiteFamily X (n + 1)) := by
+  sorry
+
+/-- Problem 385 (Question 6). For $n \ge 2$, does a selection on $\mathcal F_{2n+1}(X)$
+imply one on $\mathcal F_{2n+2}(X)$? See [G25, Theorem 6.4]. -/
+@[category research solved, question, AMS 54]
+theorem problem_385 :
+    ∀ (X : Type) (_ : TopologicalSpace X), Infinite X → T2Space X → ∀ n : ℕ, 2 ≤ n →
+      HasSelection (finiteFamily X (2 * n + 1)) → HasSelection (finiteFamily X (2 * n + 2)) := by
+  sorry
+
+/-- The selection topology is generated by the strict lower and upper rays of the
+relation $x \preceq_f y$ defined by $f(\{x,y\}) = x$. -/
+def selectionTopology {X : Type*} (f : Set X → X) : TopologicalSpace X :=
+  generateFrom {U | ∃ a : X, U = {x | x ≠ a ∧ f {x, a} = x} ∨ U = {x | x ≠ a ∧ f {a, x} = a}}
+
+/--
+Problem 386 (Question 7). Does each continuous weak selection have a coarsest
+Hausdorff topology for which it remains continuous? In Lean, coarser topologies
+are greater. Both the Vietoris topology and the target topology must change.
+
+By [HM10, Proposition 3.3], such a topology would be the selection topology.
+The examples cited on p. 165 of the chapter need not be continuous in that topology.
+-/
+@[category research solved, question, AMS 54]
+theorem problem_386 :
+    ¬ ∀ (X : Type) (t : TopologicalSpace X), Infinite X → T2Space X →
+      ∀ f : Set X → X, IsSelection (finiteFamily X 2) f →
+        ∃ t' : TopologicalSpace X, t ≤ t' ∧
+          IsGreatest {τ : TopologicalSpace X | @T2Space X τ ∧
+            @IsSelection X τ (finiteFamily X 2) f} t' := by
+  sorry
+
+/-- Problem 387 (Question 8). Can every continuous weak selection on a space induce
+its topology even if the space is neither compact nor both connected and locally
+connected? See [HM10, Example 3.8]. -/
+@[category research solved, question, AMS 54]
+theorem problem_387 :
+    ∃ (X : Type) (t : TopologicalSpace X), Infinite X ∧ T2Space X ∧ ¬ CompactSpace X ∧
+      ¬ (ConnectedSpace X ∧ LocallyConnectedSpace X) ∧ HasSelection (finiteFamily X 2) ∧
+      ∀ f, IsSelection (finiteFamily X 2) f → selectionTopology f = t := by
+  sorry
+
+/-- By [G26, Theorem 2.4], a Sorgenfrey well-ordering is a weak ordering for which
+every nonempty set closed in the original topology has a least element. -/
+def SorgenfreyWellOrderable (X : Type*) [t : TopologicalSpace X] : Prop :=
+  ∃ _ : LinearOrder X, t ≤ Preorder.topology X ∧ ∀ s ∈ closedFamily X, ∃ x, IsLeast s x
+
+/-- Problem 388 (Question 9). Must a space with a selection on $\mathcal F(X)$
+be Sorgenfrey well-orderable? See [G26, Question 1]. -/
+@[category research open, question, AMS 54]
+theorem problem_388 :
+    ∀ (X : Type) (_ : TopologicalSpace X), Infinite X → T2Space X →
+      HasSelection (closedFamily X) → SorgenfreyWellOrderable X := by
+  sorry
+
+/-- Problem 389 (Question 10). Must a sequentially compact space with a selection
+on $\mathcal F(X)$ be Sorgenfrey well-orderable? See [G26, Question 3]. -/
+@[category research open, question, AMS 54]
+theorem problem_389 :
+    ∀ (X : Type) (_ : TopologicalSpace X), Infinite X → T2Space X → SeqCompactSpace X →
+      HasSelection (closedFamily X) → SorgenfreyWellOrderable X := by
+  sorry
+
+/-- Points obtained by evaluating a continuous selection on the whole space. -/
+def selectionValues (X : Type*) [TopologicalSpace X] : Set X :=
+  {x | ∃ f, IsSelection (closedFamily X) f ∧ f univ = x}
+
+/-- Problem 390 (Question 11). Can the selection values be dense in a space that
+is not zero-dimensional? See Gutev and Nogura, *Set-maximal selections*, Topology
+Appl. 157 (2010), 53–61, Example 4.4, also discussed in [G14] before Problem 4.16. -/
+@[category research solved, question, AMS 54]
+theorem problem_390 :
+    ∃ (X : Type) (_ : TopologicalSpace X), Infinite X ∧ T2Space X ∧
+      ¬ HasSmallInductiveDimensionLE X 0 ∧ Dense (selectionValues X) := by
+  sorry
+
+/-- Problem 391 (Question 12). In a totally separated space admitting a selection
+on $\mathcal F(X)$, must the selection values be dense? See [G26, Question 5]. -/
+@[category research open, question, AMS 54]
+theorem problem_391 :
+    ∀ (X : Type) (_ : TopologicalSpace X), Infinite X → T2Space X → TotallySeparatedSpace X →
+      HasSelection (closedFamily X) → Dense (selectionValues X) := by
+  sorry
+
+/-- Problem 391 (Question 13). Must the space have a clopen $\pi$-base?
+This is equivalent to Question 12 by [G26, Theorem 4.1]. -/
+@[category research open, question, AMS 54]
+theorem problem_391_clopen :
+    ∀ (X : Type) (_ : TopologicalSpace X), Infinite X → T2Space X → TotallySeparatedSpace X →
+      HasSelection (closedFamily X) → ∀ U : Set X, IsOpen U → U.Nonempty →
+        ∃ V ⊆ U, IsClopen V ∧ V.Nonempty := by
+  sorry
+
+/-- Problem 394 (Question 16). Must the small inductive dimension of a space with a
+selection on $\mathcal F(X)$ be at most one? See the counterexample of Nogura and
+Shakhmatov reported in [G14, Theorem 4.6]. -/
+@[category research solved, question, AMS 54]
+theorem problem_394 :
+    ¬ ∀ (X : Type) (_ : TopologicalSpace X), Infinite X → T2Space X →
+      HasSelection (closedFamily X) → HasSmallInductiveDimensionLE X 1 := by
+  sorry
+
+/--
+Problem 395 (Question 17). Does a second countable totally separated space admit
+a continuous selection on its nonempty compact subsets?
+
+Such a space is weakly orderable by the discussion following [G26, Question 5].
+Michael's lemma cited on p. 163 of the chapter gives the selection.
+-/
+@[category research solved, question, AMS 54]
+theorem problem_395 :
+    ∀ (X : Type) (_ : TopologicalSpace X), Infinite X → T2Space X →
+      SecondCountableTopology X → TotallySeparatedSpace X →
+        HasSelection {s : Set X | s.Nonempty ∧ IsCompact s} := by
+  sorry
+
+/--
+Problem 396 (Question 18, special case). Is a topological group admitting a
+continuous selection on $\mathcal F(G)$ zero-dimensional?
+
+By translation every point is a selection value, so [G26, Theorem 4.1] gives a clopen
+$\pi$-base. For any identity neighborhood $U$, take an open identity neighborhood
+$V$ with $VV^{-1} \subseteq U$. Choose a nonempty clopen $W \subseteq V$ and $w \in W$.
+Then $Ww^{-1}$ is a clopen identity neighborhood contained in $U$.
+-/
+@[category research solved, question, AMS 22 54]
+theorem problem_396 :
+    ∀ (G : Type) (_ : Group G) (_ : TopologicalSpace G), Infinite G → T2Space G →
+      IsTopologicalGroup G → HasSelection (closedFamily G) → HasSmallInductiveDimensionLE G 0 := by
+  sorry
+
+end OpenProblemsInTopologyII.Chapter17

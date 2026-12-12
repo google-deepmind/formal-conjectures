@@ -16,7 +16,6 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
-public import FormalConjectures.Paper.Homogenous
 
 /-!
 # Homogeneous compacta
@@ -33,7 +32,7 @@ Problems 424 and 427 are already stated as
 
 namespace OpenProblemsInTopologyII.Chapter21
 
-open TopologicalSpace Homogeneous
+open TopologicalSpace
 open scoped Cardinal
 
 /--
