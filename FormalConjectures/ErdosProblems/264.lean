@@ -66,7 +66,9 @@ theorem erdos_264.parts.ii : IsIrrationalitySequence Nat.factorial := by sorry
 /--
 One example is $2^{2^n}$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000003&version=1"]
 theorem erdos_264.variants.example : IsIrrationalitySequence (fun n ↦ 2 ^ (2 ^ n)) := by sorry
 
 /--

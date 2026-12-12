@@ -24,8 +24,9 @@ public import FormalConjecturesUtil
 A periodic Golay pair consists of two finite $\{\pm 1\}$-sequences whose periodic
 autocorrelations sum to zero at every nontrivial cyclic shift. Periodic autocorrelation is
 invariant under replacing a shift $s$ by $-s$, so it is enough to check
-$1 \le s \le \lfloor v/2\rfloor$. This is the half-range convention used in the cited paper.
-The smallest length for which the existence of such a pair is currently undecided is $106$.
+$1 \le s \le \lfloor v/2\rfloor$. This is the half-range convention used in the cited paper,
+which previously identified $106$ as the smallest length for which existence was undecided. A
+periodic Golay pair of length $106$ is now known to exist (see `exists_periodic_golay_pair_106`).
 
 *References:*
 - T. Lumsden, I. Kotsireas, and C. Bright,
@@ -154,14 +155,17 @@ theorem is_periodic_golay_pair_length_two :
   · norm_num [periodicAutocorrelation, lengthTwoA, lengthTwoB, Fin.sum_univ_two, Fin.add_def]
 
 /--
-Does a periodic Golay pair of length $106$ exist? The cited paper identifies $106$ as the smallest
-length for which existence is undecided. At this length, the displayed paper definition checks
-shifts $1,\ldots,53$; `is_periodic_golay_pair_iff_half_range` proves that the all-nonzero-shifts
-predicate used here is equivalent.
+A periodic Golay pair of length $106$ exists (answering the question from the cited paper, which
+previously identified $106$ as the smallest length for which existence was undecided). At this
+length, the displayed paper definition checks shifts $1,\ldots,53$;
+`is_periodic_golay_pair_iff_half_range` proves that the all-nonzero-shifts predicate used here is
+equivalent.
 
 *Reference:* [New Results on Periodic Golay Pairs](https://arxiv.org/abs/2408.15611)
 -/
-@[category research open, question, AMS 5 11 68 94]
+@[category research solved, question, AMS 5 11 68 94,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000003&version=1"]
 theorem exists_periodic_golay_pair_106 :
     ∃ A B : BinarySequence 106, IsPeriodicGolayPair A B := by
   sorry
