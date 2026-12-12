@@ -62,11 +62,13 @@ theorem erdos_920 :
       (fun n ↦ f k n) ≫ (fun n ↦ (n : ℝ) ^ (1 - 1 / ((k : ℝ) - 1)) / (log n) ^ c) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Graver and Yackel [GrYa68] proved that
 $f_k(n) \ll \left(n\frac{\log\log n}{\log n}\right)^{1-\frac{1}{k-1}}.$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos920_UpperBound/Bridge_Erdos920_UpperBound.lean#L873-L874"]
 theorem erdos_920.variants.upper_bound (k : ℕ) (hk : k ≥ 3) :
     (fun n ↦ f k n) ≪ (fun n ↦ ((n : ℝ) * log (log n) / log n) ^ (1 - 1 / ((k : ℝ) - 1))) := by
   sorry
