@@ -94,6 +94,7 @@ theorem erdos_604.variants.sqrt_log :
       (fun n => (pinnedDistinctDistances n : ℝ)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The integer grid shows that $\frac{n}{\sqrt{\log n}}$ would be best possible: there are sets of
 $n$ points in $\mathbb{R}^2$ in which every point has $O(\frac{n}{\sqrt{\log n}})$ distinct
@@ -102,7 +103,8 @@ distinct distances in the grid (see Erdős Problem 89), since the number of dist
 is at most the total number of distances. For $n$ that is not a square, take $n$ points of the
 smallest square grid with at least $n$ points.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos604_GridUpper_PaperLib/Bridge_Erdos604_GridUpper.lean#L152"]
 theorem erdos_604.variants.grid_upper_bound :
     (fun n => (pinnedDistinctDistances n : ℝ)) =O[atTop]
       (fun n : ℕ => (n : ℝ) / (n : ℝ).log.sqrt) := by
