@@ -41,13 +41,13 @@ prescribed-difference profile of a perfect matching of $\mathbb{F}_2^s$.
 The equivalence $e$ indexes the two endpoints of each pair and ensures that the pairs are disjoint
 and exhaust the ambient vector space.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5]
 theorem balister_gyori_schelp_conjecture (s : ℕ) (hs : 2 ≤ s)
     (v : Fin (2 ^ (s - 1)) → 𝔽₂ s)
     (hv_nonzero : ∀ i, v i ≠ 0)
     (hv_sum : ∑ i, v i = 0) :
     ∃ e : Fin (2 ^ (s - 1)) × Fin 2 ≃ 𝔽₂ s,
-      ∀ i, e (i, 0) + e (i, 1) = v i := by
-  sorry
+      ∀ i, e (i, 0) + e (i, 1) = v i :=
+  BGS.balister_gyori_schelp_conjecture s hs v hv_nonzero hv_sum
 
 end Arxiv.«2607.08630»
