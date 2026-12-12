@@ -65,7 +65,42 @@ theorem finiteAdditiveConvolution_comm (n : ℕ) (p q : F[X]) :
 theorem finiteAdditiveConvolution_degree (n : ℕ) (p q : ℝ[X])
   (hp : p.degree = n) (hq : q.degree = n):
     (p (⊞_n) q).degree = n := by
-  sorry
+  have hp_ne : p.coeff n ≠ 0 := by
+    have hnat : p.natDegree = n := natDegree_eq_of_degree_eq_some hp
+    have hne : p ≠ 0 := by intro h; simp [h] at hp
+    rw [← hnat]
+    exact leadingCoeff_ne_zero.mpr hne
+  have hq_ne : q.coeff n ≠ 0 := by
+    have hnat : q.natDegree = n := natDegree_eq_of_degree_eq_some hq
+    have hne : q ≠ 0 := by intro h; simp [h] at hq
+    rw [← hnat]
+    exact leadingCoeff_ne_zero.mpr hne
+  have hcoeff : (p (⊞_n) q).coeff n = p.coeff n * q.coeff n := by
+    simp only [finiteAdditiveConvolution]
+    rw [Polynomial.finsetSum_coeff]
+    conv_lhs =>
+      arg 2; ext k
+      rw [Polynomial.coeff_smul, Polynomial.coeff_X_pow]
+    simp only [smul_eq_mul]
+    rw [Finset.sum_eq_single 0]
+    · simp only [Nat.sub_zero, ite_true, mul_one, Finset.Nat.antidiagonal_zero,
+        Finset.sum_singleton]
+      have h_ne : (n ! : ℝ) ≠ 0 := by positivity
+      field_simp [h_ne]
+    · intro k hk hk0
+      have hk_le : k ≤ n := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+      have : n ≠ n - k := by omega
+      simp [this]
+    · intro h
+      exact absurd (Finset.mem_range.mpr (Nat.zero_lt_succ n)) h
+  have hle : (p (⊞_n) q).degree ≤ n := by
+    simp only [finiteAdditiveConvolution]
+    refine (Polynomial.degree_sum_le _ _).trans (Finset.sup_le fun k _ => ?_)
+    refine (Polynomial.degree_smul_le _ _).trans ?_
+    exact (Polynomial.degree_X_pow_le (n - k)).trans (Nat.cast_le.mpr (Nat.sub_le n k))
+  have hge : (n : WithBot ℕ) ≤ (p (⊞_n) q).degree :=
+    Polynomial.le_degree_of_ne_zero (by rw [hcoeff]; exact mul_ne_zero hp_ne hq_ne)
+  exact le_antisymm hle hge
 
 @[category test, AMS 26]
 theorem finiteAdditiveConvolution_monic' (n : ℕ) (p q : ℝ[X]) (hn : 0 < n)
@@ -145,6 +180,7 @@ def FourProp (p q : ℝ[X]) (n : ℕ) : Prop :=
     p.degree = n → p.roots.card = n → q.degree = n  → q.roots.card = n → p.Monic → q.Monic →
     1 / Φ p + 1 / Φ q ≤ 1 / Φ (p (⊞_n) q)
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Is it true that if $p(x)$ and $q(x)$ are monic real-rooted polynomials of
 degree $n$, then
@@ -152,9 +188,9 @@ $$\frac{1}{\Phi_n(p\boxplus_n q)} \ge \frac{1}{\Phi_n(p)}+\frac{1}{\Phi_n(q)}?$$
 
 [arxiv/2602.05192v2](https://arxiv.org/abs/2602.05192v2) contains a proof.
 -/
-@[category research solved, AMS 26, formal_proof using lean4 at
+@[category research solved, question, AMS 26, formal_proof using lean4 at
 "https://github.com/frenzymath/Archon-FirstProof-Results/blob/main/FirstProof/FirstProof4/Problem4.lean"]
-theorem four : answer(True) ↔ ∀ (p q : ℝ[X]) (n : ℕ), FourProp p q n := by
+theorem four : ∀ (p q : ℝ[X]) (n : ℕ), FourProp p q n := by
   sorry
 
 /--
@@ -162,8 +198,10 @@ Is it true that if $p(x)$ and $q(x)$ are monic real-rooted polynomials of
 degree $2$, then
 $$\frac{1}{\Phi_2(p\boxplus_n q)} \ge \frac{1}{\Phi_2(p)}+\frac{1}{\Phi_2(q)}?$$
 -/
-@[category research solved, AMS 26]
-theorem four_2 : answer(True) ↔ ∀ (p q : ℝ[X]), FourProp p q 2 := by
+@[category research solved, question, AMS 26,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000085"]
+theorem four_2 : ∀ (p q : ℝ[X]), FourProp p q 2 := by
   sorry
 
 /--
@@ -171,8 +209,10 @@ Is it true that if $p(x)$ and $q(x)$ are monic real-rooted polynomials of
 degree $3$, then
 $$\frac{1}{\Phi_3(p\boxplus_n q)} \ge \frac{1}{\Phi_3(p)}+\frac{1}{\Phi_3(q)}?$$
 -/
-@[category research solved, AMS 26]
-theorem four_3 : answer(True  ) ↔ ∀ (p q : ℝ[X]), FourProp p q 3 := by
+@[category research solved, question, AMS 26,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000085"]
+theorem four_3 : ∀ (p q : ℝ[X]), FourProp p q 3 := by
   sorry
 
 end Arxiv.«2602.05192»
