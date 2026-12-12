@@ -75,6 +75,12 @@ for each fixed list of positive masses. This proposition is not proved here. -/
 def planarRelativeEquilibriaFinite : Prop :=
   ∀ (n : ℕ) (m : Fin n → ℝ), (∀ i, 0 < m i) → Finite (Quotient (rotationSetoid m))
 
+/-- Smale's sixth problem asks whether there are finitely many normalized planar relative
+    equilibria up to rotation for each fixed list of positive masses. -/
+@[category research open, AMS 70, question]
+theorem smale_6 : planarRelativeEquilibriaFinite := by
+  sorry
+
 /-- Every pair of two-body normalized relative equilibria differs by a rotation. -/
 @[category API, AMS 70]
 theorem relativeEquilibria_two_sameRotation (m : Fin 2 → ℝ) (hm : ∀ i, 0 < m i)
