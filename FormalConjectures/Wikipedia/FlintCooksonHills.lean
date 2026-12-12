@@ -59,7 +59,45 @@ theorem flint_hills_series_converges_of_natCast
   simpa using h
 
 /--
+The Cookson Hills series is dominated by the even-indexed terms of the Flint Hills series:
+$\sec^2(m) / m^3 \le 32 \csc^2(2m) / (2m)^3$ for every integer $m \ge 1$, because
+$\sin^2(2m) = 4 \sin^2(m) \cos^2(m) \le 4 \cos^2(m)$. The irrationality of $\pi$ gives
+$\sin(m) \ne 0$. So convergence of the Flint Hills series implies convergence of the Cookson Hills
+series.
+-/
+@[category API, AMS 40]
+theorem cookson_hills_series_converges_of_flint_hills
+    (h : type_of% flint_hills_series_converges) :
+    Summable (fun n : ℕ => 1 / ((((n + 1) : ℝ)^3) * (Real.cos (n + 1)^2))) := by
+  have hinj : Function.Injective (fun n : ℕ => 2 * n + 1) := fun a b hab => by simpa using hab
+  refine Summable.of_nonneg_of_le (fun n => by positivity) (fun n => ?_)
+    ((h.comp_injective hinj).mul_left 32)
+  set x : ℝ := n + 1 with hx
+  have hx0 : 0 < x := by positivity
+  have hsin : Real.sin x ≠ 0 := by
+    rw [Ne, Real.sin_eq_zero_iff]
+    rintro ⟨k, hk⟩
+    have hk0 : k ≠ 0 := by
+      rintro rfl
+      simp at hk
+      linarith
+    exact (irrational_pi.intCast_mul hk0).ne_nat (n + 1) (by rw [hk, hx]; push_cast; ring)
+  have h2 : ((2 * n + 1 : ℕ) : ℝ) + 1 = 2 * x := by rw [hx]; push_cast; ring
+  simp only [Function.comp_apply, h2, Real.sin_two_mul]
+  rcases eq_or_ne (Real.cos x) 0 with hc | hc
+  · simp [hc]
+  · have hpos : 0 < x ^ 3 * Real.sin x ^ 2 * Real.cos x ^ 2 := by positivity
+    rw [show 32 * (1 / ((2 * x) ^ 3 * (2 * Real.sin x * Real.cos x) ^ 2)) =
+        1 / (x ^ 3 * Real.sin x ^ 2 * Real.cos x ^ 2) by field_simp; ring]
+    apply one_div_le_one_div_of_le hpos
+    nlinarith [mul_nonneg (by positivity : (0 : ℝ) ≤ x ^ 3 * Real.cos x ^ 2)
+      (sub_nonneg.2 (Real.sin_sq_le_one x))]
+
+/--
 The Cookson Hills series summing $sec(n)^2 / n^3$ from $n=1$ to $\infty$ converges.
+
+Convergence of the Flint Hills series implies this, by
+`cookson_hills_series_converges_of_flint_hills`.
 -/
 @[category research open, question, AMS 40]
 theorem cookson_hills_series_converges :
