@@ -70,7 +70,9 @@ theorem erdos_127.variants.edwards {V : Type*} [Finite V] (G : SimpleGraph V) :
   sorry
 
 /-- Alon [Al96] showed that $f(m)\ll m^{1/4}$ for all $m$. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000055"]
 theorem erdos_127.variants.alon_upper : ∃ C : ℝ, ∀ m : ℕ, (f m : ℝ) ≤ C * (m : ℝ) ^ (1 / 4 : ℝ) := by
   sorry
 
