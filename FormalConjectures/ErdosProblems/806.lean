@@ -74,7 +74,8 @@ Erdős and Newman [ErNe77] proved that there exist $A\subseteq\{1,\ldots,n\}$ wi
 $\lvert A\rvert\asymp n^{1/2}$ such that if $A\subseteq B+B$ then
 $\lvert B\rvert \gg \frac{\log\log n}{\log n}n^{1/2}$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000036"]
 theorem erdos_806.variants.erdos_newman : ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,
     ∃ A : Finset ℕ, A ⊆ Finset.Icc 1 n ∧ c * √n ≤ A.card ∧ (A.card : ℝ) ≤ √n ∧
       ∀ B : Finset ℤ, A.map Nat.castEmbedding ⊆ B + B →
