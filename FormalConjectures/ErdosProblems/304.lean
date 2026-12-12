@@ -142,11 +142,13 @@ lemma smallestCollection_two_fifteen : smallestCollection 2 15 = 2 := by
 noncomputable def smallestCollectionTo (b : ℕ) : ℕ :=
   sSup {smallestCollection a b | a ∈ Finset.Ico 1 b}
 
+set_option linter.style.formal_proof_palomar false in
 /--
 In 1950, Erdős [Er50c] proved the upper bound $$N(b) \ll \log b / \log \log b$$.
 [Er50c] Erdős, P., Az ${1}/{x_1} + {1}/{x_2} + \ldots + {1}/{x_n} =A/B$ egyenlet eg\'{E}sz sz\'{A}m\'{u} megold\'{A}sairól. Mat. Lapok (1950), 192-210.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos304_ShortEgyptian/Bridge_Erdos304.lean#L174"]
 theorem erdos_304.variants.upper_1950 :
     (fun b => (smallestCollectionTo b : ℝ)) =O[atTop]
       (fun b => Real.log b / Real.log (Real.log b)) := by
@@ -163,11 +165,13 @@ theorem erdos_304.variants.lower_1950 :
       (fun b => (smallestCollectionTo b : ℝ)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 In 1985 Vose [Vo85] proved the upper bound $$N(b) \ll \sqrt{\log b}$$.
 [Vo85] Vose, Michael D., Egyptian fractions. Bull. London Math. Soc. (1985), 21-24.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos304_ShortEgyptian/Bridge_Erdos304.lean#L148"]
 theorem erdos_304.variants.upper_1985 :
     (fun b => (smallestCollectionTo b : ℝ)) =O[atTop]
       (fun b => Real.sqrt (Real.log b)) := by
