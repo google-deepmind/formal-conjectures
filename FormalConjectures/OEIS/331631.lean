@@ -46,7 +46,6 @@ theorem contains_seed_12_5123 : ContainsSeed 12 5123 := by
 theorem not_contains_seed_12_5213 : ¬ContainsSeed 12 5213 := by
   norm_num [ContainsSeed, List.infix_cons_iff, List.prefix_cons_iff,
     Nat.digits_of_two_le_of_pos]
-  decide
 
 /-- `exponent` is the first positive tripling exponent whose value contains the seed. -/
 def StopsAt (seed exponent : ℕ) : Prop :=

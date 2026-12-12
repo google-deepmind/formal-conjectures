@@ -48,7 +48,7 @@ theorem targets_zero (κ₀ κ : Cardinal.{0}) :
       κ₀ := by
   simp only [targets]
   erw [typein_enum]
-  exact if_pos rfl
+  exact ite_eq_left rfl
 
 /-- Colour $1$ has target $\kappa$. -/
 @[category test, AMS 3 5]
@@ -57,7 +57,7 @@ theorem targets_one (κ₀ κ : Cardinal.{0}) :
       κ := by
   simp only [targets]
   erw [typein_enum]
-  exact if_neg one_ne_zero
+  exact ite_eq_right one_ne_zero
 
 /-- There are $\aleph_0$ colours. -/
 @[category test, AMS 3 5]

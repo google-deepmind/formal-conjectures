@@ -104,7 +104,7 @@ theorem stabilizer_function_fourth_power {n : ℕ}
     (q : Matrix (Fin n) (Fin n) (ZMod 2)) (x : BitVector n) (hx : x - t ∈ U) :
     stabilizerFunction U t l q x ^ 4 = 1 := by
   classical
-  simp only [stabilizerFunction, if_pos hx]
+  simp only [stabilizerFunction, ite_eq_left hx]
   have hi : (Complex.I ^ (linearValue l x).val) ^ 4 = 1 := by
     rw [← pow_mul, Nat.mul_comm (linearValue l x).val 4, pow_mul,
       Complex.I_pow_four, one_pow]
@@ -156,10 +156,10 @@ theorem magic_state_one_not_scalar_stabilizer :
     exact he (by simpa [hs] using h1)
   have hm0 : (0 : BitVector 1) - t ∈ U := by
     by_contra hm
-    exact hz (by simp only [stabilizerFunction, if_neg hm])
+    exact hz (by simp only [stabilizerFunction, ite_eq_right hm])
   have hm1 : (1 : BitVector 1) - t ∈ U := by
     by_contra hm
-    exact ho (by simp only [stabilizerFunction, if_neg hm])
+    exact ho (by simp only [stabilizerFunction, ite_eq_right hm])
   have hc : c ^ 4 = (1 : ℂ) := by
     calc
       c ^ 4 = c ^ 4 * stabilizerFunction U t l q (0 : BitVector 1) ^ 4 := by

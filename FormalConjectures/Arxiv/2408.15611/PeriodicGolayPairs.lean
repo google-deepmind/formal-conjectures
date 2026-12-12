@@ -105,7 +105,7 @@ theorem is_periodic_golay_pair_iff_half_range {v : ℕ} (hv : 0 < v)
       have hnegVal : (-s : Fin v).val ≠ 0 :=
         Fin.val_ne_zero_iff.mpr hnegne
       have hnegHalf : (-s : Fin v).val ≤ v / 2 := by
-        rw [Fin.val_neg, if_neg hsne]
+        rw [Fin.val_neg, ite_eq_right hsne]
         omega
       have hzero := h (-s) hnegVal hnegHalf
       rw [periodic_autocorrelation_neg A s,

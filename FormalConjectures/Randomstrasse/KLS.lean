@@ -109,7 +109,7 @@ theorem isTestFunction_abs_coordinate {n : ℕ} {μ : Measure (Space n)} (h : Is
     (i : Fin n) : IsTestFunction μ (fun x => |x i|) := by
   constructor
   · simpa [Function.comp_def, Real.norm_eq_abs] using
-      (lipschitzWith_one_norm.comp (EuclideanSpace.proj (𝕜 := ℝ) i).lipschitz).locallyLipschitz
+      (lipschitzWith_one_norm.comp (EuclideanSpace.proj (𝕜 := ℝ) i).lipschitzWith).locallyLipschitz
   · have hm : AEStronglyMeasurable (fun x : Space n => x i) μ := by
       simpa using (EuclideanSpace.proj (𝕜 := ℝ) i).continuous.aestronglyMeasurable (μ := μ)
     have hL2 : MemLp (fun x : Space n => x i) 2 μ :=

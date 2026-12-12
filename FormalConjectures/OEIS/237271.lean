@@ -205,7 +205,7 @@ of `IsCarmichael`, so $k > 2$, and if $k$ were even then the coprime base $k - 1
 would give $k \mid (-1)^{k-1} - 1 = -2$.
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/anatoliiohorodnyk/lean-fc-proofs/blob/5da9642575b26c2c816a49bcb56b33fed5456619/Proofs/T_OeisA237271_observation_carmichael.lean#L260"]
-theorem observation_carmichael (k : ℕ) (hk : IsCarmichael k) :
+theorem observation_carmichael (k : ℕ) (hk : _root_.IsCarmichael k) :
     3 ≤ a k := by
   sorry
 

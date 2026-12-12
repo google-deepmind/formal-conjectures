@@ -861,15 +861,15 @@ def univCl (φ : Proposition L) : Sentence L := φ.univCl'.toEmpty (by
       rw [ih]
       by_cases hx : x < m
       · have hx' : x < m + 1 := by omega
-        simp only [dif_pos hx, dif_pos hx']
+        simp only [dite_eq_left hx, dite_eq_left hx']
         rfl
       · by_cases hx' : x < m + 1
         · have he : x = m := by omega
           subst x
-          simp only [dif_neg (Nat.lt_irrefl m), dif_pos (Nat.lt_succ_self m), Nat.sub_self]
+          simp only [dite_eq_right (Nat.lt_irrefl m), dite_eq_left (Nat.lt_succ_self m), Nat.sub_self]
           rfl
         · have he : x - m = x - (m + 1) + 1 := by omega
-          simp only [dif_neg hx, dif_neg hx', he]
+          simp only [dite_eq_right hx, dite_eq_right hx', he]
           rfl
   change (∀¹* (Semiformula.rewAux (Rew.fixitr 0 φ.fvSup) φ)).freeVariables = ∅
   rw [freeVariables_allClosure]

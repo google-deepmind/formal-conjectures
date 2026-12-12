@@ -54,7 +54,7 @@ noncomputable def series : PowerSeries ℤ := PowerSeries.mk f
 
 /-- The coefficients of $xF'(x)/F(x)$. -/
 noncomputable def a (n : ℕ) : ℤ :=
-  coeff n (X * derivative ℤ series * invOfUnit series 1)
+  coeff n (X * derivative series * invOfUnit series 1)
 
 @[category API, AMS 11]
 private lemma f_eq (n : ℕ) :
@@ -126,10 +126,10 @@ private lemma f_4 : f 4 = -5 := by
       have h1 : n ≠ 1 := by omega
       have h2 : n ≠ 2 := by omega
       have h3 : n ≠ 3 := by omega
-      simp [coeff_mk, hn, coeff_X_pow, h0, h1, h2, h3, coeff_X, coeff_ofNat_mul]
+      simp [coeff_mk, hn, coeff_X_pow, h0, h1, h2, h3, coeff_X]
   rw [f_eq]
   norm_num only [primeN, Nat.reduceSub, Nat.nth_prime_three_eq_seven, Nat.cast_ofNat,
-    show (4 : ℕ) ≠ 0 from by decide, show (4 : ℕ) ≠ 1 from by decide, if_false]
+    show (4 : ℕ) ≠ 0 from by decide, show (4 : ℕ) ≠ 1 from by decide, ite_false]
   rw [ht]
   ring_nf
   norm_num [map_add, coeff_mul, coeff_X_pow, coeff_X, coeff_ofNat, map_ofNat,
@@ -148,10 +148,10 @@ private lemma f_5 : f 5 = 13 := by
       have h2 : n ≠ 2 := by omega
       have h3 : n ≠ 3 := by omega
       have h4 : n ≠ 4 := by omega
-      simp [coeff_mk, hn, coeff_X_pow, h0, h1, h2, h3, h4, coeff_X, coeff_ofNat_mul]
+      simp [coeff_mk, hn, coeff_X_pow, h0, h1, h2, h3, h4, coeff_X]
   rw [f_eq]
   norm_num only [primeN, Nat.reduceSub, Nat.nth_prime_four_eq_eleven, Nat.cast_ofNat,
-    show (5 : ℕ) ≠ 0 from by decide, show (5 : ℕ) ≠ 1 from by decide, if_false]
+    show (5 : ℕ) ≠ 0 from by decide, show (5 : ℕ) ≠ 1 from by decide, ite_false]
   rw [ht]
   ring_nf
   norm_num [map_add, coeff_mul, coeff_X_pow, coeff_X, coeff_ofNat, map_ofNat,

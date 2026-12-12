@@ -56,7 +56,7 @@ private lemma tsum_primeDivTerm_right (m : ℕ) : ∑' p, primeDivTerm m p = (ω
     have : ¬ (p.Prime ∧ p ∣ m) := fun ⟨h1, h2⟩ =>
       h (Finset.mem_coe.mpr (Nat.mem_primeFactors.mpr ⟨h1, h2, hm⟩))
     unfold primeDivTerm
-    rw [if_neg (fun ⟨h1, h2, _⟩ => this ⟨h1, h2⟩)]
+    rw [ite_eq_right (fun ⟨h1, h2, _⟩ => this ⟨h1, h2⟩)]
   rw [tsum_eq_sum (s := m.primeFactors) (fun p hp => by
     by_contra h
     exact hp (hsupp (by simpa using h)))]

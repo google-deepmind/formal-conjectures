@@ -49,11 +49,11 @@ theorem a_4 : a 4 = 1 := by
   have hp : ∀ {k : ℕ}, (k + 1).Prime →
       Nat.primeCounting (k + 1) = Nat.primeCounting k + 1 := fun {k} h => by
     rw [← Nat.primesLE_card_eq_primeCounting, ← Nat.primesLE_card_eq_primeCounting,
-      Nat.primesLE_succ, if_pos h, Finset.card_insert_of_notMem (Nat.notMem_primesLE k)]
+      Nat.primesLE_succ, ite_eq_left h, Finset.card_insert_of_notMem (Nat.notMem_primesLE k)]
   have hn : ∀ {k : ℕ}, ¬ (k + 1).Prime →
       Nat.primeCounting (k + 1) = Nat.primeCounting k := fun {k} h => by
     rw [← Nat.primesLE_card_eq_primeCounting, ← Nat.primesLE_card_eq_primeCounting,
-      Nat.primesLE_succ, if_neg h]
+      Nat.primesLE_succ, ite_eq_right h]
   rw [a, show 4 ^ 3 - 4 = 60 by norm_num, show 4 ^ 3 = 63 + 1 by norm_num]
   rw [hn (by norm_num : ¬ (63 + 1).Prime)]
   rw [show (63 : ℕ) = 62 + 1 from rfl, hn (by norm_num)]
@@ -66,7 +66,7 @@ theorem a_5 : a 5 = 0 := by
   have hn : ∀ {k : ℕ}, ¬ (k + 1).Prime →
       Nat.primeCounting (k + 1) = Nat.primeCounting k := fun {k} h => by
     rw [← Nat.primesLE_card_eq_primeCounting, ← Nat.primesLE_card_eq_primeCounting,
-      Nat.primesLE_succ, if_neg h]
+      Nat.primesLE_succ, ite_eq_right h]
   rw [a, show 5 ^ 3 - 5 = 120 by norm_num, show 5 ^ 3 = 124 + 1 by norm_num]
   rw [hn (by norm_num : ¬ (124 + 1).Prime)]
   rw [show (124 : ℕ) = 123 + 1 from rfl, hn (by norm_num)]
@@ -80,11 +80,11 @@ theorem a_10 : a 10 = 2 := by
   have hp : ∀ {k : ℕ}, (k + 1).Prime →
       Nat.primeCounting (k + 1) = Nat.primeCounting k + 1 := fun {k} h => by
     rw [← Nat.primesLE_card_eq_primeCounting, ← Nat.primesLE_card_eq_primeCounting,
-      Nat.primesLE_succ, if_pos h, Finset.card_insert_of_notMem (Nat.notMem_primesLE k)]
+      Nat.primesLE_succ, ite_eq_left h, Finset.card_insert_of_notMem (Nat.notMem_primesLE k)]
   have hn : ∀ {k : ℕ}, ¬ (k + 1).Prime →
       Nat.primeCounting (k + 1) = Nat.primeCounting k := fun {k} h => by
     rw [← Nat.primesLE_card_eq_primeCounting, ← Nat.primesLE_card_eq_primeCounting,
-      Nat.primesLE_succ, if_neg h]
+      Nat.primesLE_succ, ite_eq_right h]
   rw [a, show 10 ^ 3 - 10 = 990 by norm_num, show 10 ^ 3 = 999 + 1 by norm_num]
   rw [hn (by norm_num : ¬ (999 + 1).Prime)]
   rw [show (999 : ℕ) = 998 + 1 from rfl, hn (by norm_num)]
