@@ -48,13 +48,39 @@ if `B ⊂ A` is any infinite set, then `A \ B` is not a basis of order `k`.
 
 Must there exist an infinite `B ⊂ A` such that `A \ B`
 is an additive basis of order `k + 1`?
+
+The answer is no: there is a minimal basis `A` of order `17` such that `A \ B` is not a basis of
+order `18` for any infinite `B ⊂ A`.
 -/
-@[category research open, question, AMS 5 11]
+@[category research solved, question, AMS 5 11,
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000121&version=1"]
 theorem erdos_881 :
-    ∀ (k : ℕ) (A : Set ℕ),
+    ¬ ∀ (k : ℕ) (A : Set ℕ),
       IsMinimalAsymptoticAddBasisOfOrder k A →
         ∃ (B : Set ℕ), B ⊆ A ∧ B.Infinite ∧
           (A \ B).IsAsymptoticAddBasisOfOrder (k + 1) := by
+  sorry
+
+/--
+The case `k = 2` has a positive answer.
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-09-000017"]
+theorem erdos_881.variants.two :
+    ∀ A : Set ℕ, IsMinimalAsymptoticAddBasisOfOrder 2 A →
+      ∃ B : Set ℕ, B ⊆ A ∧ B.Infinite ∧ (A \ B).IsAsymptoticAddBasisOfOrder 3 := by
+  sorry
+
+/--
+The case `k = 2` holds without minimality: every asymptotic additive basis of order `2` contains
+an infinite set whose removal leaves an asymptotic additive basis of order `3`.
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-09-000017"]
+theorem erdos_881.variants.two_of_basis :
+    ∀ A : Set ℕ, A.IsAsymptoticAddBasisOfOrder 2 →
+      ∃ B : Set ℕ, B ⊆ A ∧ B.Infinite ∧ (A \ B).IsAsymptoticAddBasisOfOrder 3 := by
   sorry
 
 end Erdos881
