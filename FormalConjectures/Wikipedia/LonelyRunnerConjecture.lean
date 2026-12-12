@@ -74,6 +74,62 @@ over all $n$-tuples of distinct nonzero integer velocities.
 noncomputable def deltaGap (n : ℕ) : ℝ :=
   sInf { d : ℝ | ∃ v : Fin n ↪ ℤ, (∀ i : Fin n, v i ≠ 0) ∧ d = deltaTuple v }
 
+/-
+## Solved cases: eight and nine runners
+-/
+
+/--
+**Eight runners** ($7$ nonzero speeds). Proved by M. Rosenfeld, *The lonely runner conjecture
+holds for eight runners*, arXiv:2509.14111 (2025).
+-/
+@[category research solved, AMS 11]
+theorem lonely_runner_conjecture.variants.eight_runners :
+    deltaGap 7 ≥ 1 / 8 := by
+  sorry
+
+/--
+**Nine runners** ($8$ nonzero speeds). Proved by T. Trakulthongchai, *Nine and ten lonely
+runners*, arXiv:2511.22427 (2025), and independently by M. Rosenfeld, *The lonely runner
+conjecture holds for nine runners*, arXiv:2512.01912 (2025).
+-/
+@[category research solved, AMS 11]
+theorem lonely_runner_conjecture.variants.nine_runners :
+    deltaGap 8 ≥ 1 / 9 := by
+  sorry
+
+/-
+## Solved cases of the spectrum question
+
+N. Kravitz, *Barely lonely runners and very lonely runners*, arXiv:1912.06034 (2019), conjectured
+that for $n$ positive integer speeds `deltaTuple v` is either of the form $s/(ns+1)$ for a positive
+integer $s$, or at least $1/n$. H. T. Fan and A. Sun, *Amending the Lonely Runner Spectrum
+Conjecture*, arXiv:2306.10417, disproved this for $n = 4$.
+-/
+
+/--
+**Four speeds.** The values of `deltaTuple` below $1/4$ on four distinct positive integer speeds
+are exactly $j/(4j+2)$, $j \ge 2$, $j \ne 3$ (H. Yi, K. Gill, R. Kim and B. Bu,
+arXiv:2610.40694, Theorem 1.2).
+-/
+@[category research solved, AMS 11]
+theorem lonely_runner_conjecture.variants.four_speed_spectrum :
+    {x : ℝ | ∃ v : Fin 4 ↪ ℤ, (∀ i, 0 < v i) ∧ deltaTuple v = x ∧ x < 1 / 4} =
+      {x : ℝ | ∃ j : ℤ, 2 ≤ j ∧ j ≠ 3 ∧ x = (j : ℝ) / (4 * (j : ℝ) + 2)} := by
+  sorry
+
+/--
+**Five speeds.** The values of `deltaTuple` below $1/5$ on five distinct positive integer speeds
+are exactly $s/(5s+1)$, $s \ge 1$. The classification is due to V. Bonfioli, *The five-speed lonely
+runner spectrum below 1/5: a kernel-checked proof*, doi:10.5281/zenodo.24443755 (2026); see
+H. Yi, K. Gill, R. Kim and B. Bu, arXiv:2610.40694, Theorem 14.10. Each value is attained by
+$(1,2,3,4,5s)$ (N. Kravitz, arXiv:1912.06034, Theorem 5.1).
+-/
+@[category research solved, AMS 11]
+theorem lonely_runner_conjecture.variants.five_speed_spectrum :
+    {x : ℝ | ∃ v : Fin 5 ↪ ℤ, (∀ i, 0 < v i) ∧ deltaTuple v = x ∧ x < 1 / 5} =
+      {x : ℝ | ∃ s : ℕ, 1 ≤ s ∧ x = (s : ℝ) / (5 * (s : ℝ) + 1)} := by
+  sorry
+
 /--
 **Theorem 1.3 (Tao, 2017; arXiv:1701.02048).**
 There exists an absolute constant $c > 0$ such that for all sufficiently large $n$,
