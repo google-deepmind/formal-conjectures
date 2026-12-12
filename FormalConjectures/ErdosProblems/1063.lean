@@ -30,6 +30,7 @@ public import FormalConjecturesUtil
    Lockhart, E., Le, Q. V., Gokturk, B., Luong, T., Pfister, T., & Peng, N. (2026). _LEAP:
    Supercharging LLMs for Formal Mathematics with Agentic Frameworks_.
    [arXiv:2606.03303](https://arxiv.org/abs/2606.03303).
+ * [PALOMAR-2026-10-23-000014](https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-23-000014&version=1)
 -/
 
 @[expose] public section
@@ -47,6 +48,8 @@ noncomputable def n (k : ℕ) : ℕ :=
   sInf {m | 2 * k ≤ m ∧ ∃ i0 < k, ¬ (m - i0) ∣ m.choose k ∧
     ∀ i < k, i ≠ i0 → (m - i) ∣ m.choose k}
 
+def erdos_1063.better_upper.answer : ℕ → ℝ := sorry
+
 /--
 Estimate $n_k$ by finding a better upper bound than Cambie's
 $n_k \leq k \cdot \operatorname{lcm}(1, \dotsc, k-1)$.
@@ -55,14 +58,14 @@ The comparator takes its least common multiple in `ℕ` and casts the result. Wr
 ascription as `((… ).lcm (fun n : ℕ => n) : ℝ)` instead puts it on the `Finset.lcm`
 application, so the coercion lands on `n` and the `lcm` is taken in `ℝ`, where `lcm` of
 non-zero elements is `1` and the whole comparator collapses to `k`. -/
-@[category research open, AMS 11]
+@[category research open, question value, AMS 11]
 theorem erdos_1063.better_upper :
-    let upper_bound : ℕ → ℝ := answer(sorry)
-    (fun k => (n k : ℝ)) =O[atTop] upper_bound ∧
-    upper_bound =o[atTop] fun k =>
+    (fun k => (n k : ℝ)) =O[atTop] erdos_1063.better_upper.answer ∧
+    erdos_1063.better_upper.answer =o[atTop] fun k =>
       (k : ℝ) * (((Finset.Icc 1 (k - 1)).lcm id : ℕ) : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 An improved upper bound
 $n_k \ll \exp\left(\frac{k}{\log k}(\log \log k + \log \log \log k + \log 2)\right)$,
@@ -82,6 +85,7 @@ theorem erdos_1063.variants.subexponential_upper_bound :
       (k : ℝ) * (((Finset.Icc 1 (k - 1)).lcm id : ℕ) : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős and Selfridge noted that, for $n \ge 2k$ with $k \ge 2$, at least one of the numbers
 $n - i$ for $0 \le i < k$ fails to divide $\binom{n}{k}$ ([ErSe83]).
@@ -132,6 +136,7 @@ theorem erdos_1063.variants.small_values :
       · exact absurd hb (by decide)
       · exact absurd hb (by decide)
 
+set_option linter.style.formal_proof_palomar false in
 /-- Monier observed that $n_k \le k!$ for $k \ge 3$ ([Mo85]), since $\binom{k!}{k}$ is divisible
 by $k! - i$ for $1 \le i < k$.
 
@@ -143,6 +148,7 @@ theorem erdos_1063.variants.monier_upper_bound {k : ℕ} (hk : 3 ≤ k) :
     n k ≤ k ! := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- [Cambie observed](https://www.erdosproblems.com/1063) the improved bound
 $n_k \le k \cdot \operatorname{lcm}(1, \dotsc, k - 1)$.
 
@@ -158,6 +164,7 @@ theorem erdos_1063.variants.cambie_upper_bound {k : ℕ} (hk : 3 ≤ k) :
     n k ≤ k * (Finset.Icc 1 (k - 1)).lcm id := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- The least common multiple bound implies $n_k \le \exp((1 + o(1))k)$. -/
 @[category research solved, AMS 11,
   formal_proof using formal_conjectures at
@@ -165,6 +172,39 @@ theorem erdos_1063.variants.cambie_upper_bound {k : ℕ} (hk : 3 ≤ k) :
 theorem erdos_1063.variants.exp_upper_bound :
     ∃ f : ℕ → ℝ, Tendsto f atTop (𝓝 0) ∧
       ∀ k, (n k : ℝ) ≤ exp ((1 + f k) * k) := by
+  sorry
+
+/--
+Lower bound: for $k \ge 2$,
+$$n_k \ge \prod_{p^a \| k} p^{a + \lfloor \log_p (k - 1) \rfloor}.$$
+The user rickyc proved this in the comments at
+[erdosproblems.com/1063](https://www.erdosproblems.com/forum/thread/1063), first with
+$\lfloor \log_p (k/2) \rfloor$ in the exponent and then with $\lfloor \log_p (k - 1) \rfloor$.
+-/
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-23-000014"]
+theorem erdos_1063.variants.lower_bound {k : ℕ} (hk : 2 ≤ k) :
+    ∏ p ∈ k.primeFactors, p ^ (padicValNat p k + Nat.log p (k - 1)) ≤ n k := by
+  sorry
+
+/--
+Let $n \ge 2k$ and $k \ge 2$. If $n - i$ divides $\binom{n}{k}$ for every $0 \le i < k$ with
+$i \ne e$, then $e = n \bmod k$ and
+$$\prod_{p^a \| k} p^{a + v_p\left(\binom{k-1}{e}\right)
+  + \lfloor \log_p \max(e, k - 1 - e) \rfloor} \mid n - e.$$
+The user rickyc proved this in the comments at
+[erdosproblems.com/1063](https://www.erdosproblems.com/forum/thread/1063).
+-/
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-23-000014"]
+theorem erdos_1063.variants.exception_dvd {n k e : ℕ} (hk : 2 ≤ k) (h : 2 * k ≤ n) (he : e < k)
+    (hgood : ∀ i < k, i ≠ e → (n - i) ∣ n.choose k) :
+    e = n % k ∧
+      ∏ p ∈ k.primeFactors,
+        p ^ (padicValNat p k + padicValNat p ((k - 1).choose e) + Nat.log p (max e (k - 1 - e)))
+        ∣ n - e := by
   sorry
 
 end Erdos1063
