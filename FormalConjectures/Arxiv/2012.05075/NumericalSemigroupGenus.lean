@@ -44,10 +44,4 @@ theorem numSemigroups_fibonacci_lt (g : ℕ) (hg : 2 < g) :
     numSemigroups (g - 1) + numSemigroups (g - 2) < numSemigroups g := by
   sorry
 
-/-- **Bras-Amorós conjecture, weak form.** The number of numerical semigroups of genus `g` is
-nondecreasing in `g`. This follows from the strict Fibonacci-type inequality above. -/
-@[category research open, AMS 20 11]
-theorem numSemigroups_mono : Monotone numSemigroups := by
-  sorry
-
 end Arxiv.«2012.05075»
