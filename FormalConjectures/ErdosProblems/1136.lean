@@ -62,21 +62,25 @@ theorem erdos_1136.variants.multiples_of_three :
     AvoidsPowersOfTwo {n : ℕ | 3 ∣ n} ∧ Set.HasDensity {n : ℕ | 3 ∣ n} (1 / 3) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Müller [Mu11] settled this question in the affirmative: in fact one can take $A$ to be
 the set of all integers congruent to $3\cdot 2^i\pmod{2^{i+2}}$ for any $i\geq 0$, which has
 density $1/2$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/883e29492912af79e9c65380917a4216c9146457/proofs/Erdos1136_Mueller/Bridge_Erdos1136.lean"]
 theorem erdos_1136.variants.mueller :
     AvoidsPowersOfTwo muellerSet ∧ muellerSet.HasDensity (1 / 2) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Müller also proved this is best possible, in that $A$ with the property in the question has
 lower density at most $1/2$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/883e29492912af79e9c65380917a4216c9146457/proofs/Erdos1136_Mueller/Bridge_Erdos1136.lean"]
 theorem erdos_1136.variants.upper_bound (A : Set ℕ) (hA : AvoidsPowersOfTwo A) :
     A.lowerDensity ≤ 1 / 2 := by
   sorry
