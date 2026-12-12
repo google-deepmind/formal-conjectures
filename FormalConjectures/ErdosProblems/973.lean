@@ -82,11 +82,13 @@ theorem erdos_973.variants.luo_yang_zhu (lam : ℝ) (hlam : 0 < lam) :
         Real.exp (-lam * n) < ‖∑ i ∈ Icc 1 n, z i ^ k‖ := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős proved (as described on p.35 of [Tu84b]) that such a sequence does exist with
 $\lvert z_i\rvert\leq 1$. Indeed, Erdős' construction gives a value of $C\approx 1.32$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/ca25d72814fded3a5bc8f814dfe6f9fbd6e0af68/proofs/Erdos973_LeOne/Bridge_Erdos973_LeOne.lean"]
 theorem erdos_973.variants.le_one :
     ∃ C : ℝ, C > 1 ∧
       ∀ n : ℕ, n ≥ 2 → ∃ z : ℕ → ℂ,
