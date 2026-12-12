@@ -48,9 +48,8 @@ Here a basis of order $r$ represents every sufficiently large integer using at m
 summands, as in the website's definitions. Repetitions are allowed in the basis hypothesis.
 The hypothesis uses `insert 0 A` to pad these representations to exactly $r$ summands.
 -/
-@[category research solved, AMS 5 11]
-theorem erdos_339 : answer(True) ↔
-    ∀ (A : Set ℕ) (r : ℕ), (insert 0 A).IsAsymptoticAddBasisOfOrder r →
+@[category research solved, AMS 5 11, question]
+theorem erdos_339 : ∀ (A : Set ℕ) (r : ℕ), (insert 0 A).IsAsymptoticAddBasisOfOrder r →
       0 < (distinctSums r A).lowerDensity := by
   sorry
 
@@ -61,9 +60,8 @@ of exactly $r$ distinct elements have positive upper density?
 
 The answer to both questions is yes, as proved by Hegyvári, Hennecart, and Plagne [HHP03].
 -/
-@[category research solved, AMS 5 11]
-theorem erdos_339.variants.upper_density : answer(True) ↔
-    ∀ (A : Set ℕ) (r : ℕ), 0 < (r • A).upperDensity →
+@[category research solved, AMS 5 11, question]
+theorem erdos_339.variants.upper_density : ∀ (A : Set ℕ) (r : ℕ), 0 < (r • A).upperDensity →
       0 < (distinctSums r A).upperDensity := by
   sorry
 
