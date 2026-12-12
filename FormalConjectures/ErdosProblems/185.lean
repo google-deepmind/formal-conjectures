@@ -43,6 +43,7 @@ noncomputable def f3 (n : ℕ) : ℕ :=
       ¬ Collinear ℝ ({fun i => ((x i : ℕ) : ℝ), fun i => ((y i : ℕ) : ℝ),
         fun i => ((z i : ℕ) : ℝ)} : Set (Fin n → ℝ))) ∧ A.card = m}
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $f_3(n)$ be the maximal size of a subset of $\{0,1,2\}^n$ which contains no three points on
 a line. Is it true that $f_3(n)=o(3^n)$?
@@ -60,7 +61,9 @@ theorem erdos_185 : (fun n : ℕ => (f3 n : ℝ)) =o[atTop] fun n : ℕ => (3 : 
   sorry
 
 /-- Moser showed that $f_3(n) \gg \frac{3^n}{\sqrt{n}}$. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000053"]
 theorem erdos_185.variants.moser :
     (fun n : ℕ => (3 : ℝ) ^ n / √n) =O[atTop] fun n : ℕ => (f3 n : ℝ) := by
   sorry
