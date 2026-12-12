@@ -25,8 +25,11 @@ only if $N$ lies in the Hasse interval of $p$ (Waterhouse). For $p = N$ this giv
 curves, which are weak for the discrete logarithm problem. It is open whether every prime $N > 3$
 is the group order of an elliptic curve over some prime field $\mathbb{F}_p$ with $p \ne N$.
 By the symmetry $N \in H_p \iff p \in H_N$ this asks for a prime $p \ne N$ in a window of width
-about $4\sqrt{N}$ around $N$. It follows from Andrica's conjecture, and from the existence of a
-prime in $(x, x + \sqrt{x}]$ for all large $x$.
+about $4\sqrt{N}$ around $N$. It follows from Andrica's conjecture, which covers every prime
+$N > 3$. A prime in $(x, x + \sqrt{x}]$ for all sufficiently large $x$ would give, by taking
+$x = N$, such a prime $p$ for all sufficiently large prime $N$; since the statement asks for
+every prime $N > 3$, the primes below an unspecified threshold would still have to be checked
+separately.
 
 *References:*
 - R. Bröker and P. Stevenhagen, *Constructing elliptic curves of prime order*, Contemp. Math.
