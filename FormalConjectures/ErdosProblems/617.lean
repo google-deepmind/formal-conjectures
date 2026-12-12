@@ -51,7 +51,7 @@ Erdős and Gyárfás [ErGy99] proved the conjecture for $r=3$.
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000042"]
-theorem erdos_617.variants.r_eq_3 (r : ℕ) (hr : r ≥ 3) {V : Type} [Fintype V] [DecidableEq V]
+theorem erdos_617.variants.r_eq_3 {V : Type} [Fintype V] [DecidableEq V]
     (hV : Fintype.card V = 3^2 + 1) (coloring : Sym2 V → Fin 3) :
     ∃ (S : Finset V) (k : Fin 3),
       S.card = 3 + 1 ∧
@@ -62,7 +62,7 @@ theorem erdos_617.variants.r_eq_3 (r : ℕ) (hr : r ≥ 3) {V : Type} [Fintype V
 Erdős and Gyárfás [ErGy99] proved the conjecture for $r=4$.
 -/
 @[category research solved, AMS 5]
-theorem erdos_617.variants.r_eq_4 (r : ℕ) (hr : r ≥ 3) {V : Type} [Fintype V] [DecidableEq V]
+theorem erdos_617.variants.r_eq_4 {V : Type} [Fintype V] [DecidableEq V]
     (hV : Fintype.card V = 4^2 + 1) (coloring : Sym2 V → Fin 4) :
     ∃ (S : Finset V) (k : Fin 4),
       S.card = 4 + 1 ∧
