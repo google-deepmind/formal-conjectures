@@ -127,7 +127,50 @@ $|C| \le n$.
 theorem conjecture255.variants.fixed_total_domination [Nontrivial V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) :
     G.center.ncard ≤ (G.totalDominationNumber - 1) * maxEdgeNeighborhood G := by
-  sorry
+  have huniv_dom : G.IsTotalDominating (Finset.univ : Finset V) := fun v => by
+    obtain ⟨w, hvw⟩ := exists_ne v
+    obtain ⟨p⟩ := hG v w
+    cases p with
+    | nil => exact absurd rfl hvw
+    | @cons _ u _ hadj _ => exact ⟨u, Finset.mem_coe.mpr (Finset.mem_univ u), hadj⟩
+  have hne_set : {n | ∃ D : Finset V, G.IsTotalNDominatingSet n D}.Nonempty :=
+    ⟨Fintype.card V, Finset.univ, huniv_dom, Finset.card_univ⟩
+  obtain ⟨D, hD_dom, hD_card⟩ := Nat.sInf_mem hne_set
+  obtain ⟨u₀, hu₀D, -⟩ := hD_dom (Classical.arbitrary V)
+  obtain ⟨v₀, hv₀D, huv₀⟩ := hD_dom u₀
+  have hne₀ : u₀ ≠ v₀ := huv₀.ne
+  choose f hfD hfadj using hD_dom
+  let e : V → V × V := fun u => if u = u₀ then (u₀, v₀) else (u, f u)
+  let E : Finset (V × V) := (D.erase v₀).image e
+  have hE_adj : ∀ p ∈ E, G.Adj p.1 p.2 := by
+    rintro p hp
+    obtain ⟨u, -, rfl⟩ := Finset.mem_image.mp hp
+    dsimp only [e]
+    split_ifs
+    · exact huv₀
+    · exact hfadj u
+  have hcov : Finset.univ ⊆ E.biUnion fun p => G.neighborFinset p.1 ∪ G.neighborFinset p.2 := by
+    intro v _
+    rw [Finset.mem_biUnion]
+    by_cases huv : f v = v₀
+    · exact ⟨(u₀, v₀), Finset.mem_image.mpr ⟨u₀, Finset.mem_erase.mpr ⟨hne₀, hu₀D⟩, by simp [e]⟩,
+        Finset.mem_union_right _ ((G.mem_neighborFinset _ _).mpr (huv ▸ (hfadj v).symm))⟩
+    · refine ⟨e (f v), Finset.mem_image.mpr ⟨f v, Finset.mem_erase.mpr ⟨huv, hfD v⟩, rfl⟩,
+        Finset.mem_union_left _ ((G.mem_neighborFinset _ _).mpr ?_)⟩
+      have he1 : (e (f v)).1 = f v := by dsimp only [e]; split_ifs with h <;> simp [h]
+      exact he1.symm ▸ (hfadj v).symm
+  calc G.center.ncard ≤ (Set.univ : Set V).ncard := Set.ncard_le_ncard (Set.subset_univ _)
+    _ = Finset.univ.card := by rw [Set.ncard_univ, Nat.card_eq_fintype_card, Finset.card_univ]
+    _ ≤ (E.biUnion fun p => G.neighborFinset p.1 ∪ G.neighborFinset p.2).card :=
+        Finset.card_le_card hcov
+    _ ≤ ∑ p ∈ E, (G.neighborFinset p.1 ∪ G.neighborFinset p.2).card := Finset.card_biUnion_le
+    _ ≤ ∑ _p ∈ E, maxEdgeNeighborhood G := Finset.sum_le_sum fun p hp =>
+        Finset.le_sup (f := fun q : V × V => (G.neighborFinset q.1 ∪ G.neighborFinset q.2).card)
+          (Finset.mem_filter.mpr ⟨Finset.mem_univ p, hE_adj p hp⟩)
+    _ = E.card * maxEdgeNeighborhood G := by simp
+    _ ≤ (D.card - 1) * maxEdgeNeighborhood G := Nat.mul_le_mul_right _ <|
+        (Finset.card_image_le).trans (by rw [Finset.card_erase_of_mem hv₀D])
+    _ = (G.totalDominationNumber - 1) * maxEdgeNeighborhood G := by rw [hD_card]; rfl
 
 /--
 The constant $t/(t-1)$ of `conjecture255.variants.fixed_total_domination` is best possible
