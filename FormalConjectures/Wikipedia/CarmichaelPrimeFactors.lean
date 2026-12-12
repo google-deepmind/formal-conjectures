@@ -38,6 +38,11 @@ every $R$. Granville and Pomerance conjectured the order of growth of the count.
   [doi:10.1017/S0004972719000133](https://doi.org/10.1017/S0004972719000133)
 - D. Larsen and T. Wright, *Carmichael numbers with a specified number of prime factors*,
   [arXiv:2510.16632](https://arxiv.org/abs/2510.16632)
+- W. R. Alford, J. Grantham, S. Hayman and A. Shallue, *Constructing Carmichael numbers through
+  improved subset-product algorithms*, Math. Comp. **83** (2014), 899--915,
+  [arXiv:1203.6664](https://arxiv.org/abs/1203.6664)
+- J. Grantham, A. Shallue and J. Webster, *Constructing large Euler pseudoprimes through
+  Carmichael products*, [arXiv:2611.33446](https://arxiv.org/abs/2611.33446), §5.2
 -/
 
 @[expose] public section
@@ -62,8 +67,12 @@ theorem infinite_carmichael_three_prime_factors :
 /--
 For every $R \ge 3$ there are infinitely many Carmichael numbers with exactly $R$ prime factors.
 
-The case of all sufficiently large $R$ is only known to give existence (Larsen--Wright), and
-existence is known for $3 \le R \le 10^{10}$ by computation.
+Existence is known for all sufficiently large $R$ (Larsen--Wright, Theorem 1). By computation,
+a Carmichael number with exactly $R$ prime factors is known for every
+$3 \le R \le 340{,}210{,}163$ (Grantham--Shallue--Webster, §5.2). This extends the range
+$3 \le R \le 19{,}565{,}220$ of Alford--Grantham--Hayman--Shallue, who also constructed a
+Carmichael number with $10{,}333{,}229{,}505$ prime factors. It remains open whether a Carmichael
+number with exactly $R$ prime factors exists for every $R \ge 3$.
 -/
 @[category research open, AMS 11]
 theorem infinite_carmichael_card_primeFactors (R : ℕ) (hR : 3 ≤ R) :
