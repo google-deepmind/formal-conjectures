@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Written on the Wall II - Conjecture 5
@@ -22,6 +23,8 @@ import FormalConjecturesUtil
 *Reference:*
 [E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
 -/
+
+@[expose] public section
 
 
 namespace WrittenOnTheWallII.GraphConjecture5
@@ -38,7 +41,9 @@ WOWII [Conjecture 5](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
 For a simple connected graph `G`, `Ls(G)` is bounded below by the maximal size
 of a sphere of radius `radius(G)` around the centres of `G`.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000051"]
 theorem conjecture5 (G : SimpleGraph V) (h_conn : G.Connected) :
     letI centers := { v : V | G.eccent v = G.radius }
     letI r_nat := G.radius.toNat

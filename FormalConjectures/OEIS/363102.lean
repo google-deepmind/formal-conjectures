@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Primality of continued fraction denominators $a(n)$ for $n \ge 3$
@@ -32,6 +33,8 @@ The formula is valid for $n \ge 3$.
 - [arxiv/2605.22763](https://arxiv.org/abs/2605.22763) *Advancing Mathematics Research with AI-Driven Formal Proof Search* by George Tsoukalas et al.
 - [A051403](https://oeis.org/A051403)
 -/
+
+@[expose] public section
 
 namespace OeisA363102
 
@@ -77,6 +80,7 @@ lemma a_6 : a 6 = 17 := by rfl
 lemma a_7 : a 7 = 47 := by rfl
 
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Conjecture: The sequence contains only 1's and primes.
 
@@ -84,7 +88,9 @@ A formal proof has been found with the methods described in
 [arxiv/2605.22763](https://arxiv.org/abs/2605.22763).
 -/
 @[category research solved, AMS 11, formal_proof using formal_conjectures at
-"https://github.com/mo271/formal-conjectures/blob/a32396489dcb8f86c3549b93aa358ac6a10a3a1f/FormalConjectures/OEIS/363102.wip.lean#L283"]
+"https://github.com/mo271/formal-conjectures/blob/a32396489dcb8f86c3549b93aa358ac6a10a3a1f/FormalConjectures/OEIS/363102.wip.lean#L283",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000050"]
 theorem a_eq_one_or_prime : ∀ n : ℕ, 3 ≤ n → a n = 1 ∨ Nat.Prime (a n) := by
     sorry
 

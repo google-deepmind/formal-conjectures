@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 1190
@@ -26,6 +27,8 @@ import FormalConjecturesUtil
 - [Er80] Erdős, Paul, *A survey of problems in combinatorial number theory*. Ann. Discrete Math.
   (1980), 89-115.
 -/
+
+@[expose] public section
 
 open Filter Real
 
@@ -43,6 +46,7 @@ noncomputable def eps (m : ℕ) : ℝ :=
     (∀ n ∈ S, ∀ n' ∈ S, n ≠ n' → ¬ ∃ x : ℤ, x ≡ a n [ZMOD n] ∧ x ≡ a n' [ZMOD n']) ∧
     (∑ n ∈ S, (n : ℝ)⁻¹) = s}
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let
 $$\epsilon_m=\max \sum \frac{1}{n_i}$$
@@ -64,7 +68,8 @@ theorem erdos_1190 : ∀ ε : ℝ, 0 < ε → ∀ᶠ m : ℕ in atTop,
 Erdős [Er80] seems to credit Mirsky and Newman with the result that $\epsilon_m<1$, but gives no
 reference.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000024"]
 theorem erdos_1190.variants.lt_one (m : ℕ) (hm : 1 ≤ m) (S : Finset ℕ) (a : ℕ → ℤ)
     (hS : ∀ n ∈ S, m < n)
     (hdisj : ∀ n ∈ S, ∀ n' ∈ S, n ≠ n' → ¬ ∃ x : ℤ, x ≡ a n [ZMOD n] ∧ x ≡ a n' [ZMOD n']) :

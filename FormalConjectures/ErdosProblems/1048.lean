@@ -13,9 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
-import FormalConjectures.ErdosProblems.«1043»
+public import FormalConjecturesUtil
+public import FormalConjectures.ErdosProblems.«1043»
 
 /-!
 # Erdős Problem 1048
@@ -28,6 +29,8 @@ import FormalConjectures.ErdosProblems.«1043»
   (1961), 97-115.
 -/
 
+@[expose] public section
+
 namespace Erdos1048
 
 open Polynomial Erdos1043
@@ -36,9 +39,10 @@ open Polynomial Erdos1043
 def openLevelSet (f : Polynomial ℂ) : Set ℂ :=
   {z : ℂ | ‖f.eval z‖ < 1}
 
+set_option linter.style.formal_proof_palomar false in
 /--
 If $f\in \mathbb{C}[x]$ is a monic polynomial with all roots satisfying
-$\lvert z\rvert \leq r$ for some $r<2$, then must
+$\lvert z\rvert \leq r$ for some $0 < r < 2$, then must
 $$\{ z: \lvert f(z)\rvert <1\}$$
 have a connected component with diameter $>2-r$?
 
@@ -48,9 +52,9 @@ Pommerenke [Po61] proved the answer is no for $r>1$, showing that if $f(z)=z^n-r
 $\{ z: \lvert f(z)\rvert \leq 1\}$ has $n$ connected components, all with diameter
 $\to 0$ as $n\to \infty$.
 -/
-@[category research solved, AMS 30, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos1048.lean"]
-theorem erdos_1048 : answer(False) ↔
-    ∀ (r : ℝ) (f : ℂ[X]), r < 2 → f.Monic → f.degree ≥ 1 → (∀ z ∈ f.roots, ‖z‖ ≤ r) →
+@[category research solved, question, AMS 30, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos1048.lean"]
+theorem erdos_1048 :
+    ¬ ∀ (r : ℝ) (f : ℂ[X]), 0 < r → r < 2 → f.Monic → f.degree ≥ 1 → (∀ z ∈ f.roots, ‖z‖ ≤ r) →
       ∃ z ∈ openLevelSet f, ENNReal.ofReal (2 - r) <
         Metric.ediam (connectedComponentIn (openLevelSet f) z) := by
   sorry
@@ -82,7 +86,8 @@ theorem erdos_1048.variants.pommerenke_diam_tendsto_zero (r : ℝ) (hr : 1 < r) 
 /--
 On the other hand, if $0<r\leq 1$, then the answer is yes, as also shown by Pommerenke [Po61].
 -/
-@[category research solved, AMS 30]
+@[category research solved, AMS 30, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000023"]
 theorem erdos_1048.variants.r_le_one (r : ℝ) (hr₀ : 0 < r) (hr₁ : r ≤ 1) (f : ℂ[X])
     (hmonic : f.Monic) (hdeg : f.degree ≥ 1) (hroots : ∀ z ∈ f.roots, ‖z‖ ≤ r) :
     ∃ z ∈ openLevelSet f, ENNReal.ofReal (2 - r) <
@@ -112,7 +117,8 @@ theorem erdos_1048.variants.diam_ge_two_is_best (n : ℕ) (hn : 1 ≤ n) :
 If $1/2<r\leq \frac{\sqrt{5}-1}{2}$ then the component which contains $0$ must have
 diameter $>1/r$.
 -/
-@[category research solved, AMS 30]
+@[category research solved, AMS 30, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000023"]
 theorem erdos_1048.variants.diam_gt_inv_r (r : ℝ) (hr₀ : 1 / 2 < r)
     (hr₁ : r ≤ (Real.sqrt 5 - 1) / 2) (f : ℂ[X]) (hmonic : f.Monic) (hdeg : f.degree ≥ 1)
     (hroots : ∀ z ∈ f.roots, ‖z‖ ≤ r) :
@@ -123,7 +129,8 @@ theorem erdos_1048.variants.diam_gt_inv_r (r : ℝ) (hr₀ : 1 / 2 < r)
 If $\frac{\sqrt{5}-1}{2}\leq r\leq 1$ then the component which contains $0$ must have
 diameter $>2-r^2$.
 -/
-@[category research solved, AMS 30]
+@[category research solved, AMS 30, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000023"]
 theorem erdos_1048.variants.diam_gt_two_sub_sq (r : ℝ) (hr₀ : (Real.sqrt 5 - 1) / 2 ≤ r)
     (hr₁ : r ≤ 1) (f : ℂ[X]) (hmonic : f.Monic) (hdeg : f.degree ≥ 1)
     (hroots : ∀ z ∈ f.roots, ‖z‖ ≤ r) :

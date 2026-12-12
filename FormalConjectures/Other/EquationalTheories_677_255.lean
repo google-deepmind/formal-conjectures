@@ -13,14 +13,17 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Equational Theories
 
 *Reference:* [Equational Theories project site](https://teorth.github.io/equational_theories/implications/?677&finite)
 -/
+
+@[expose] public section
 
 namespace EquationalTheories_677_255
 
@@ -41,7 +44,8 @@ theorem Equation255_not_implies_Equation677 :
     fun x ↦ by fin_cases x <;> rfl, of_decide_eq_false rfl⟩
 
 /-- Equation 677 does not imply Equation 255. -/
-@[category research solved, AMS 8]
+@[category research solved, AMS 8, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000041"]
 theorem Equation677_not_implies_Equation255 :
     ∃ (G : Type) (_ : Magma G), Equation677 G ∧ ¬ Equation255 G := by
   sorry
@@ -53,24 +57,16 @@ theorem Finite.Equation255_not_implies_Equation677 :
   ⟨Fin 3, ⟨![![1, 2, 0], ![2, 0, 1], ![0, 1, 2]]⟩, Finite.intro (Fintype.equivFin _),
     fun x ↦ by fin_cases x <;> rfl, of_decide_eq_false rfl⟩
 
-/-- The negation of `Finite.Equation677_implies_Equation255`.
+/-- **Equational Theories, Problem 8.1.** Does Equation 677 imply Equation 255 in every finite
+magma? The project tentatively conjectures that the answer is no; a false answer is equivalent to
+the existence of a finite countermodel satisfying Equation 677 but not Equation 255.
 
-Probably this is true. It would be a stronger form of
-`Equation677_not_implies_Equation255`.
 
-Discussion thread here:
+Discussion thread:
 https://leanprover.zulipchat.com/#narrow/channel/458659-Equational/topic/FINITE.3A.20677.20-.3E.20255 -/
-@[category research open, AMS 8]
-theorem Finite.Equation677_not_implies_Equation255 :
-    ∃ (G : Type) (_ : Magma G), Finite G ∧ Equation677 G ∧ ¬ Equation255 G := by
-  sorry
-
-/-- The negation of `Finite.Equation677_not_implies_Equation255`.
-
-Probably this is false. -/
-@[category research open, AMS 8]
-theorem Finite.Equation677_implies_Equation255 (G : Type) [Magma G] [Finite G]
-    (h : Equation677 G) : Equation255 G := by
+@[category research open, question, AMS 8]
+theorem Finite.Equation677_implies_Equation255 :
+    ∀ (G : Type) (_ : Magma G), Finite G → Equation677 G → Equation255 G := by
   sorry
 
 end EquationalTheories_677_255

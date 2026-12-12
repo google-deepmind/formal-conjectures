@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 5
@@ -44,6 +45,8 @@ import FormalConjecturesUtil
 - [We31] Westzynthius, E., *Über die Verteilung der Zahlen, die zu den n ersten Primzahlen
   teilerfremd sind*. Commentat. Phys. Math. (1931), 1-37.
 -/
+
+@[expose] public section
 
 open Filter MeasureTheory Real Set
 open scoped Topology
@@ -77,8 +80,8 @@ We formalise "an infinite sequence of $n_i$" as a strictly monotone sequence of 
 $p_{n_i}$ and $p_{n_i+1}$, which is `primeGap (n i)`, and not the gap between the primes
 indexed by two consecutive members of the sequence.
 -/
-@[category research open, AMS 11]
-theorem erdos_5 : answer(sorry) ↔ ∀ C : ℝ, 0 ≤ C →
+@[category research open, question, AMS 11]
+theorem erdos_5 : ∀ C : ℝ, 0 ≤ C →
     ∃ n : ℕ → ℕ, StrictMono n ∧ Tendsto (fun i => normalizedGap (n i)) atTop (𝓝 C) := by
   sorry
 
@@ -89,14 +92,16 @@ $S=[0,\infty]$.
 Since $\infty\in S$ is known (see `erdos_5.variants.westzynthius`), the open content is the
 equality of the finite part of $S$ with $[0,\infty)$.
 -/
-@[category research open, AMS 11]
-theorem erdos_5.variants.limit_point_set : answer(sorry) ↔ limitPointSet = Ici 0 := by
+@[category research open, question, AMS 11]
+theorem erdos_5.variants.limit_point_set : limitPointSet = Ici 0 := by
   sorry
 
 /--
 $\infty\in S$ by Westzynthius' result [We31] on large prime gaps.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000058"]
 theorem erdos_5.variants.westzynthius :
     ∃ n : ℕ → ℕ, StrictMono n ∧ Tendsto (fun i => normalizedGap (n i)) atTop atTop := by
   sorry
@@ -200,8 +205,8 @@ theorem erdos_5.variants.merikoski_bounded_gaps :
 In [Er65b], [Er85c], and [Er97c] Erdős asks whether $S$ is everywhere dense (but Weisenberg
 notes that clearly $S$ is closed so this is equivalent to asking whether $S=[0,\infty]$).
 -/
-@[category research open, AMS 11]
-theorem erdos_5.variants.dense : answer(sorry) ↔ Ici (0 : ℝ) ⊆ closure limitPointSet := by
+@[category research open, question, AMS 11]
+theorem erdos_5.variants.dense : Ici (0 : ℝ) ⊆ closure limitPointSet := by
   sorry
 
 /--
