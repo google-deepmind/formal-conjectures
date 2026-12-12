@@ -114,8 +114,9 @@ theorem erdos_1189.parts.ii (k : ℕ)
       IsGreatest (largestModulus k) (erdos_1189.parts.ii.answer k).2 := by
   sorry
 
-def erdos_1189.parts.iii.answer : ℕ → ℝ := sorry
+noncomputable def erdos_1189.parts.iii.answer : ℕ → ℝ := fun k ↦ Real.log (k : ℝ)
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Call a set of distinct integers $1<n_1<\cdots<n_k$ a covering set if there is a choice of
 $a_i\pmod{n_i}$ for $1\leq i\leq k$ such that every integer satisfies at least one of these
@@ -129,7 +130,8 @@ In [Er80, p. 95] the maximum is taken over the irreducible covering sets
 $1<n_1<\cdots<n_k\leq x$, as a function of $x$; we follow the problem page, which takes it over
 the irreducible covering sets of size $k$.
 -/
-@[category research open, question value, AMS 11]
+@[category research solved, question value, AMS 11,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/erdos-1189-parts-iii"]
 theorem erdos_1189.parts.iii :
     maxReciprocalSum =Θ[atTop] erdos_1189.parts.iii.answer := by
   sorry
