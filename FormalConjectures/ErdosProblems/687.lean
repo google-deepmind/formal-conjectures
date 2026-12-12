@@ -193,10 +193,11 @@ theorem erdos_687.parts.iii :
     ∀ ε > (0 : ℝ), (fun x : ℕ ↦ (Y x : ℝ)) =O[atTop] (fun x : ℕ ↦ (x : ℝ) ^ (1 + ε)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Iwaniec's upper bound for Jacobsthal's function [Iw78] gives $Y(x) \ll x^2$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos687_Green46_Iwaniec/Bridge_Erdos687_Green46_Iwaniec.lean"]
 theorem erdos_687.variants.iwaniec :
     (fun x : ℕ ↦ (Y x : ℝ)) =O[atTop] (fun x : ℕ ↦ (x : ℝ) ^ 2) := by
   sorry
