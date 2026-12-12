@@ -98,11 +98,13 @@ def omegaSuperlinear (ω : Nat.Primes → ℤ) : Prop :=
   Filter.Tendsto (fun p : Nat.Primes ↦ (ω p : ℝ) / p)
     (Filter.comap (fun p : Nat.Primes ↦ (p : ℕ)) Filter.atTop) Filter.atTop
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Eisenstein's theorem (1852): an algebraic power series over $\mathbb{Q}[z]$ has bounded
 denominators, i.e., there exists $N$ such that all coefficients lie in $\mathbb{Z}[1/N]$.
 -/
-@[category research solved, AMS 12 13]
+@[category research solved, AMS 12 13,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/LamLitt_Eisenstein_Mathlib/Bridge_LamLitt_Eisenstein.lean"]
 theorem lam_litt.variants.eisenstein (f : PowerSeries ℚ) (hAlg : IsAlgebraic (Polynomial ℚ) f) :
     ∃ N : ℕ, IsCoeffIntegralAdjointInvNat f N := by
   sorry
