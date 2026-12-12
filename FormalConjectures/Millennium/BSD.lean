@@ -102,13 +102,42 @@ already has the predicted order at `s = 1`. -/
 theorem StrongBSD.weakBSD [E.IsElliptic] (h : StrongBSD E) : WeakBSD E :=
   ⟨h.choose, h.choose_spec.left, h.choose_spec.right.left⟩
 
+/-- For an analytic continuation of the Hasse--Weil L-series, weak BSD says that the
+order of the Taylor series at the central point is the Mordell--Weil rank. -/
+@[category API, AMS 11 14]
+theorem weakBSD_iff_analyticOrder {L : ℂ → ℂ} (hL : HasAnalyticContinuation E L) :
+    WeakBSD E ↔ analyticOrderAt L 1 = Module.finrank ℤ E.Point := by
+  constructor
+  · rintro ⟨F, hF, hord⟩
+    apply ENat.map_natCast_injective (α := ℤ)
+    exact (hL.1 1).meromorphicOrderAt_eq.symm.trans
+      ((meromorphicOrderAt_congr (hL.hasMeromorphicContinuation.unique hF 1)).trans hord)
+  · intro hord
+    exact ⟨L, hL.hasMeromorphicContinuation,
+      (hL.1 1).meromorphicOrderAt_eq.trans (congrArg (ENat.map (Nat.cast : ℕ → ℤ)) hord)⟩
+
+/-- Weak BSD is equivalent to the vanishing of every derivative below the Mordell--Weil rank
+at $s = 1$ and the nonvanishing of the derivative at that rank. -/
+@[category API, AMS 11 14]
+theorem weakBSD_iff_iteratedDeriv {L : ℂ → ℂ} (hL : HasAnalyticContinuation E L) :
+    WeakBSD E ↔ (∀ k < Module.finrank ℤ E.Point, iteratedDeriv k L 1 = 0) ∧
+      iteratedDeriv (Module.finrank ℤ E.Point) L 1 ≠ 0 :=
+  (weakBSD_iff_analyticOrder E hL).trans
+    (analyticOrderAt_eq_nat_iff_iteratedDeriv_eq_zero (hL.1 1))
+
 end NumberField
 
 namespace Rat
 
 variable (E : Affine ℚ) [E.IsElliptic]
 
-/-- The **weak Birch and Swinnerton-Dyer conjecture** over `ℚ`, a Clay Millennium Prize Problem. -/
+/-- The **weak Birch and Swinnerton-Dyer conjecture** over $\mathbb{Q}$, a Clay Millennium Prize
+Problem. For an entire continuation of `E.LSeries`, `NumberField.weakBSD_iff_iteratedDeriv`
+expresses the predicted first nonzero Taylor coefficient at $s = 1$.
+
+Wiles (p. 2) omits the Euler factors at primes dividing $2\Delta$ in his chosen integral equation.
+These may include primes of good reduction. The omitted factors are holomorphic and nonzero at
+$s = 1$, so they preserve the order. The formal equivalence uses Mathlib's `E.LSeries` throughout. -/
 @[category research open, AMS 11 14]
 theorem weakBSD : NumberField.WeakBSD E := by
   sorry
