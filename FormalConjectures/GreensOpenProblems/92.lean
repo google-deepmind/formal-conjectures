@@ -111,6 +111,7 @@ theorem green_92.variants.chase_upper :
       numTraces n ≤ ⌈Real.exp (C * (n : ℝ) ^ (1 / 5 : ℝ) * Real.log n ^ 5)⌉₊ := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Chase's lower bound.** For every deletion probability $q \in (0, 1)$ and every
 $\delta \in (0, 1)$ there is $c > 0$ such that at least $c n^{3/2} / \log^7 n$ traces are required
@@ -120,7 +121,8 @@ every string distinguishes these two. We state it for $q = 1/2$ and $\delta = 1/
 $n \equiv 3 \pmod 4$. [Gr24] quotes the bound $n^{3/2} (\log n)^{-16}$ of the first arXiv
 version of [Ch21]; the published version has $(\log n)^{-7}$.
 -/
-@[category research solved, AMS 60 68]
+@[category research solved, AMS 60 68, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Green92_ChaseLower/Bridge_Green92_ChaseLower.lean#L245-L247"]
 theorem green_92.variants.chase_lower :
     ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop, n % 4 = 3 →
       c * (n : ℝ) ^ (3 / 2 : ℝ) / Real.log n ^ 7 ≤ numTraces n := by
