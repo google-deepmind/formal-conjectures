@@ -131,7 +131,8 @@ theorem commMatrix_const_false_rank {X Y : Type*} [Fintype X] [Fintype Y] :
 **Log-rank lower bound**: for every finite two-party Boolean function $f$ that takes the value
 `true` at least once, $\log_2 \operatorname{rank}_{\mathbb{R}}(M_f) \le D(f)$.
 -/
-@[category textbook, AMS 15 68 94]
+@[category textbook, AMS 15 68 94, formal_proof using lean4 at
+  "https://github.com/raidwaleed/formal-conjectures-proofs/blob/dcd634a738b4fd8aeeb9d6a1f03a7beb103a2fa6/FormalConjecturesProofs/Wikipedia/LogRankConjecture.lean#L129"]
 theorem log_lower_bound {X Y : Type*} [Fintype X] [Fintype Y]
     (f : X → Y → Bool) (hf : ∃ x y, f x y = true) :
     Real.logb 2 (commMatrix f).rank ≤ (detCommComplexity f : ℝ) := by
