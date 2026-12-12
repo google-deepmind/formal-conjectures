@@ -47,9 +47,12 @@ abbrev FourFive (A : Finset ℝ²) : Prop := PointsDetermine 4 5 A
 Tao's construction [Ta24c]: for every sufficiently large $n$ there is a set of $n$ points in
 $\mathbb{R}^2$ in which any four points determine at least five distinct distances, yet which
 determines only $O(n^2 / \sqrt{\log n})$ distinct distances.
+
+The [pinned external Lean development](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos135.lean)
+proves a stronger bound that implies this variant. See the
+[kernel and axiom audit](https://github.com/AItoBit/formal-conjectures/actions/runs/38023249736).
 -/
-@[category research solved, AMS 5 52,
-  formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos135.lean"]
+@[category research solved, AMS 5 52]
 theorem erdos_135.variants.tao :
     ∃ K N₀ : ℝ, ∀ n : ℕ, N₀ ≤ n → ∃ A : Finset ℝ², A.card = n ∧ FourFive A ∧
       (distinctDistances A : ℝ) ≤ K * (n : ℝ) ^ 2 / Real.sqrt (Real.log n) := by
