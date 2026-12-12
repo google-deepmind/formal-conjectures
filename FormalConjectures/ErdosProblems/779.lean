@@ -25,21 +25,47 @@ public import FormalConjecturesUtil
 
 @[expose] public section
 
-open Finset Nat
+open Nat
 
 namespace Erdos779
 
-/--
-A Conjecture of Marian Deaconescu, see p.120 in https://doi.org/10.2307/2975810
+/-- For the first $n$ primes with product $P$, a prime $p$ strictly between $p_n$ and $P$
+such that $P+p$ is also prime. The prime sequence in Lean starts at index zero. -/
+def IsWitness (n p : ℕ) : Prop :=
+  p.Prime ∧ (kthPrimorial n + p).Prime ∧ nth Nat.Prime (n - 1) < p ∧ p < kthPrimorial n
 
-[Needed to index shift in order to avoid trivial case $n = 0$,
-where the conjecture is trivially false.]
+/--
+Let $n>1$ and let $P$ be the product of the first $n$ primes $p_1<\cdots<p_n$.
+Deaconescu asked whether there is always a prime $p_n<p<P$ such that $P+p$ is prime.
+See [Deaconescu, p. 120](https://doi.org/10.2307/2975810).
 -/
--- TODO(firsching): add formalization of the known cases for this conjecture:
--- n ≤ 1000, as well as the conjecture that p ≤ n^O(1)
-@[category research open, AMS 11]
-theorem erdos_779 (n : ℕ) (hn : n ≥ 1): let P := ∏ i ∈ range (n + 1), nth Nat.Prime i
-    ∃ p, p.Prime ∧ (P + p).Prime ∧ nth Nat.Prime n < p ∧ p < P := by
+@[category research open, question, AMS 11]
+theorem erdos_779 : ∀ n : ℕ, 1 < n → ∃ p, IsWitness n p := by
   sorry
+
+/--
+Erdős expected that the least such prime satisfies $p\leq n^{O(1)}$.
+Since $n\geq 2$, a multiplicative constant can be absorbed into the exponent.
+-/
+@[category research open, AMS 11]
+theorem erdos_779.variants.polynomial_bound :
+    ∃ C : ℕ, ∀ n : ℕ, 1 < n → ∃ p, IsWitness n p ∧ p ≤ n ^ C := by
+  sorry
+
+/-- The polynomial bound implies Deaconescu's original conjecture. -/
+@[category test, AMS 11]
+theorem erdos_779_of_polynomial_bound (h : type_of% erdos_779.variants.polynomial_bound) :
+    type_of% erdos_779 := by
+  obtain ⟨_, h⟩ := h
+  intro n hn
+  obtain ⟨p, hp, _⟩ := h n hn
+  exact ⟨p, hp⟩
+
+/-- At the first admissible index, $3<5<6$ and $6+5=11$ is prime. -/
+@[category test, AMS 11]
+theorem isWitness_two_five : IsWitness 2 5 := by
+  norm_num [IsWitness]
+
+-- TODO: Formalize Deaconescu's verification for 2 ≤ n ≤ 1000.
 
 end Erdos779
