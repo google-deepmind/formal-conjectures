@@ -186,9 +186,10 @@ Question 11 (476, Pavlov). Does $\aleph_\omega < \mathfrak c$ suffice for a firs
 countable linearly Lindelöf Tychonoff space that is not Lindelöf?
 -/
 @[category research open, question, AMS 3 54]
-theorem problem_476 (h : (ℵ_ ω : Cardinal.{0}) < 𝔠) :
-    ∃ (X : Type) (_ : TopologicalSpace X), T35Space X ∧ FirstCountableTopology X ∧
-      LinearlyLindelof X ∧ ¬ LindelofSpace X := by
+theorem problem_476 :
+    ((ℵ_ ω : Cardinal.{0}) < 𝔠) →
+      ∃ (X : Type) (_ : TopologicalSpace X), T35Space X ∧ FirstCountableTopology X ∧
+        LinearlyLindelof X ∧ ¬ LindelofSpace X := by
   sorry
 
 /--
@@ -196,9 +197,10 @@ Question 11 (477, Pavlov). Does $2^{\aleph_\omega} = \mathfrak c$ suffice for a 
 countable linearly Lindelöf Tychonoff space that is not Lindelöf?
 -/
 @[category research open, question, AMS 3 54]
-theorem problem_477 (h : (2 : Cardinal.{0}) ^ (ℵ_ ω) = 𝔠) :
-    ∃ (X : Type) (_ : TopologicalSpace X), T35Space X ∧ FirstCountableTopology X ∧
-      LinearlyLindelof X ∧ ¬ LindelofSpace X := by
+theorem problem_477 :
+    ((2 : Cardinal.{0}) ^ (ℵ_ ω) = 𝔠) →
+      ∃ (X : Type) (_ : TopologicalSpace X), T35Space X ∧ FirstCountableTopology X ∧
+        LinearlyLindelof X ∧ ¬ LindelofSpace X := by
   sorry
 
 /--
@@ -206,9 +208,10 @@ Question 12 (478, Pavlov). Does $\aleph_\omega < \mathfrak c$ suffice for a line
 Lindelöf Tychonoff space of countable pseudocharacter which is not Lindelöf?
 -/
 @[category research open, question, AMS 3 54]
-theorem problem_478 (h : (ℵ_ ω : Cardinal.{0}) < 𝔠) :
-    ∃ (X : Type) (_ : TopologicalSpace X), T35Space X ∧ HasGδSingletons X ∧
-      LinearlyLindelof X ∧ ¬ LindelofSpace X := by
+theorem problem_478 :
+    ((ℵ_ ω : Cardinal.{0}) < 𝔠) →
+      ∃ (X : Type) (_ : TopologicalSpace X), T35Space X ∧ HasGδSingletons X ∧
+        LinearlyLindelof X ∧ ¬ LindelofSpace X := by
   sorry
 
 /--

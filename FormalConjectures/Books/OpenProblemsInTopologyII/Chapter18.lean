@@ -76,9 +76,9 @@ must every infinite compact Hausdorff space without nontrivial convergent sequen
 contain a copy of $\beta\mathbb{N}$? No, by Dow and Shelah [DS13].
 -/
 @[category research solved, question, AMS 3 54]
-theorem problem_398 (h : maNotCH) :
-    ¬ ∀ (X : Type) (_ : TopologicalSpace X), Infinite X → CompactSpace X → T2Space X →
-      ¬ HasConvergentSequence X → ∃ f : StoneCech ℕ → X, IsEmbedding f := by
+theorem problem_398 :
+    maNotCH → ¬ (∀ (X : Type) (_ : TopologicalSpace X), Infinite X → CompactSpace X → T2Space X →
+        ¬ HasConvergentSequence X → ∃ f : StoneCech ℕ → X, IsEmbedding f) := by
   sorry
 
 /--
@@ -91,10 +91,10 @@ Since $\aleph_1 < \mathfrak c$, this also refutes the version asking for every
 cube of weight below the continuum.
 -/
 @[category research solved, question, AMS 3 54]
-theorem problem_399 (h : maNotCH) :
-    ¬ ∀ (X : Type) (_ : TopologicalSpace X), Infinite X → CompactSpace X → T2Space X →
-      ¬ HasConvergentSequence X →
-        ∃ f : X → ((ℵ₁ : Cardinal.{0}).out → unitInterval), Continuous f ∧ f.Surjective := by
+theorem problem_399 :
+    maNotCH → ¬ (∀ (X : Type) (_ : TopologicalSpace X), Infinite X → CompactSpace X → T2Space X →
+        ¬ HasConvergentSequence X →
+          ∃ f : X → ((ℵ₁ : Cardinal.{0}).out → unitInterval), Continuous f ∧ f.Surjective) := by
   sorry
 
 /--
