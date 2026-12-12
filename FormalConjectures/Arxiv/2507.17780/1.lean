@@ -41,6 +41,7 @@ open SimpleGraph
 
 namespace Arxiv.«2507.17780»
 
+set_option linter.style.formal_proof_palomar false in
 /--
 TxGraffiti [Conjecture 1](https://arxiv.org/abs/2507.17780):
 for every nontrivial connected graph $G$ with $\Delta(G) \ge 2$,
@@ -56,7 +57,8 @@ annihilation number has a closed form in the degree counts $(n_1, n_2, n_3)$ and
 $a \le 2W$ is verified in three regimes. See
 [arXiv:2606.29553](https://arxiv.org/abs/2606.29553).
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/a158eb0860b8c708930f1e0cb24e6f7cd46ba519/proofs/TxGraffitiConjecture1_PaperLib/Bridge_TxGraffitiConjecture1_PaperLib.lean"]
 theorem tx_graffiti_conjecture_1 (V : Type) [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (_hConn : G.Connected)
     (_hDeg : 2 ≤ G.maxDegree) :
