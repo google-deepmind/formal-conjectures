@@ -154,4 +154,22 @@ theorem r_two_two_thirteen : r 2 2 13 = 3 := by
       · exact h2 (h 0 (by norm_num))
     exact_mod_cast this
 
+def erdos_436.parts.iii.answer : (ℕ → ℕ∞) × (ℕ → ℕ∞) := by sorry
+
+/--
+How large are they? Determine the growth rate of $\Lambda(k, 2)$ and $\Lambda(k, 3)$ as
+functions of $k$.
+
+Here growth is specified up to positive constant factors, with the second function
+restricted to odd $k$. The comparison takes place in $\mathbb{N}\cup\{\infty\}$, so it
+also records infinite values without assuming an answer to the finiteness question.
+-/
+@[category research open, question value, AMS 11]
+theorem erdos_436.parts.iii :
+    let f : (ℕ → ℕ∞) × (ℕ → ℕ∞) := erdos_436.parts.iii.answer
+    ∃ C D : ℕ, 0 < C ∧ 0 < D ∧ ∀ᶠ k : ℕ in atTop,
+      runLimsup k 2 ≤ C * f.1 k ∧ f.1 k ≤ D * runLimsup k 2 ∧
+        (Odd k → runLimsup k 3 ≤ C * f.2 k ∧ f.2 k ≤ D * runLimsup k 3) := by
+  sorry
+
 end Erdos436
