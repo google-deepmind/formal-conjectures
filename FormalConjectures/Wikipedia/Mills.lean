@@ -54,7 +54,8 @@ abbrev IsMills (A : ℝ) : Prop := ∀ (n : ℕ+), Prime ⌊A ^ (3 ^ (n : ℕ))�
 **Mills' theorem** (Mills, 1947).
 There is a real number $A > 1$ such that $\lfloor A^{3^n}\rfloor$ is prime.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000032"]
 theorem exists' : ∃ A > 1, IsMills A := by
   sorry
 
@@ -67,7 +68,8 @@ abbrev IsMinMills (A : ℝ) : Prop := IsLeast {x | x > 1 ∧ IsMills x} A
 **Mills' constant.**
 There is a *least* Mills number.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000032"]
 theorem exists_least : ∃ A, IsMinMills A := by
   sorry
 
