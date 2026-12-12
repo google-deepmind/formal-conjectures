@@ -86,12 +86,16 @@ theorem cyclic_decomposition_of_unique_differences {V : Type*} (T : SimpleGraph 
     (hd : ∀ d : Fin (2 * n + 1), d ≠ 0 →
       ∃! e : V × V, T.Adj e.1 e.2 ∧ g e.2 - g e.1 = d) :
     ∃ f : Fin (2 * n + 1) → (V ↪ Fin (2 * n + 1)),
+      f 0 = g ∧
       (∀ i v, f i v = f 0 v + i) ∧
       Pairwise (fun i j => Disjoint (T.map (f i)).edgeSet (T.map (f j)).edgeSet) ∧
       ⨆ i, T.map (f i) = (⊤ : SimpleGraph (Fin (2 * n + 1))) := by
   let f (i : Fin (2 * n + 1)) : V ↪ Fin (2 * n + 1) :=
     ⟨fun v => g v + i, fun _ _ h => g.injective (add_right_cancel h)⟩
-  refine ⟨f, fun i v => by change g v + i = (g v + 0) + i; rw [add_zero], ?_, ?_⟩
+  refine ⟨f, ?_, fun i v => by change g v + i = (g v + 0) + i; rw [add_zero], ?_, ?_⟩
+  · ext v
+    change g v + 0 = g v
+    exact add_zero _
   · intro i j hij
     refine Set.disjoint_left.2 ?_
     intro e hi hj
