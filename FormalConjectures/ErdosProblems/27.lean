@@ -57,9 +57,13 @@ Is there a constant $C > 1$ such that for every $\varepsilon > 0$ and $N \geq 1$
 $\varepsilon$-almost covering system with $N \leq n_1 < \cdots < n_k \leq CN$?
 
 The answer is no, as proved by Filaseta, Ford, Konyagin, Pomerance and Yu [FFKPY07].
+
+The [pinned external Lean development](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos27.lean#L2157)
+proves the negative result
+using the density of the uncovered residues in a common period; periodicity identifies it with
+natural density for the positive moduli used here.
 -/
-@[category research solved, AMS 11,
-  formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos27.lean#L2157", question]
+@[category research solved, AMS 11, question]
 theorem erdos_27 : ¬ (∃ C > (1 : ℝ), ∀ ε > (0 : ℝ), ∀ N ≥ 1, ∃ (S : Finset ℕ) (a : ℕ → ℕ),
       (∀ n ∈ S, N ≤ n ∧ (n : ℝ) ≤ C * N) ∧ IsAlmostCovering ε S a) := by
   sorry
