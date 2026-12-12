@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 688
@@ -22,6 +23,8 @@ import FormalConjecturesUtil
 - [erdosproblems.com/688](https://www.erdosproblems.com/688)
 - [Er80] Erdős, Paul, _A survey of problems in combinatorial number theory_. Ann. Discrete Math. (1980), 89-115.
 -/
+
+@[expose] public section
 
 open Real Filter
 
@@ -39,27 +42,21 @@ def Erdos688Prop (n : ℕ) (ε : ℝ) : Prop :=
 
 noncomputable def epsilonFunction (n : ℕ) : ℝ := sSup {ε : ℝ | Erdos688Prop n ε}
 
-/--
-Estimate $\epsilon_n$ - lower bound.
--/
-@[category research open, AMS 11]
-theorem erdos_688.parts.i.lower_bound :
-    (answer(sorry) : ℕ → ℝ) =O[atTop] epsilonFunction := by
-  sorry
+def erdos_688.parts.i.answer : ℕ → ℝ := sorry
 
 /--
-Estimate $\epsilon_n$ - upper bound.
+Estimate $\epsilon_n$.
 -/
-@[category research open, AMS 11]
-theorem erdos_688.parts.i.upper_bound :
-    epsilonFunction =O[atTop] (answer(sorry) : ℕ → ℝ) := by
+@[category research open, question value, AMS 11]
+theorem erdos_688.parts.i :
+    epsilonFunction =Θ[atTop] erdos_688.parts.i.answer := by
   sorry
 
 /--
 In particular, is it true that $\epsilon_n = o(1)$?
 -/
-@[category research open, AMS 11]
-theorem erdos_688.parts.ii : answer(sorry) ↔
+@[category research open, question, AMS 11]
+theorem erdos_688.parts.ii :
     epsilonFunction =o[atTop] (fun (n : ℕ) ↦ (1 : ℝ)) := by
   sorry
 
@@ -67,7 +64,9 @@ theorem erdos_688.parts.ii : answer(sorry) ↔
 Erdős claims in [Er80] (p. 106) that it is not difficult to prove
 $\epsilon_n \gg \frac{\log\log\log n}{\log\log n}$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000041&version=1"]
 theorem erdos_688.variants.lglglg_over_lglg_is_big_o :
     (fun (n : ℕ) ↦ (log (log (log (n : ℝ)))) / (log (log (n : ℝ))))
       =O[atTop] epsilonFunction := by
