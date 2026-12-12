@@ -30,6 +30,8 @@ public import FormalConjecturesUtil
 
 namespace Erdos334
 
+def erdos_334.answer : ℕ → ℕ := by sorry
+
 /--
 Find the best function $f(n)$ such that every $n$ can be written as $n=a+b$ where
 both $a,b$ are $f(n)$-smooth (that is, are not divisible by any prime $p>f(n)$.)
@@ -37,8 +39,8 @@ both $a,b$ are $f(n)$-smooth (that is, are not divisible by any prime $p>f(n)$.)
 `F` records the least natural smoothness threshold. It describes positive summands
 for $n \geq 2$; the values at $n=0,1$ are set to $0$.
 -/
-@[category research open, AMS 11]
-theorem erdos_334 : F = answer(sorry) := by
+@[category research open, question value, AMS 11]
+theorem erdos_334 : F = erdos_334.answer := by
   sorry
 
 /--
