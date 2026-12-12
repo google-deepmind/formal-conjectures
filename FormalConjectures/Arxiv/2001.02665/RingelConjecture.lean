@@ -93,7 +93,8 @@ theorem cyclic_decomposition_of_unique_differences {V : Type*} (T : SimpleGraph 
   let f (i : Fin (2 * n + 1)) : V ↪ Fin (2 * n + 1) :=
     ⟨fun v => g v + i, fun _ _ h => g.injective (add_right_cancel h)⟩
   refine ⟨f, ?_, fun i v => by change g v + i = (g v + 0) + i; rw [add_zero], ?_, ?_⟩
-  · ext v
+  · apply Function.Embedding.ext
+    intro v
     change g v + 0 = g v
     exact add_zero _
   · intro i j hij
