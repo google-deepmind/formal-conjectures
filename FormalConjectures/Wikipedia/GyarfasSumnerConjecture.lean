@@ -75,6 +75,7 @@ theorem gyarfas_sumner_conjecture.variants.path (n : ℕ) :
     ∃ f : ℕ → ℕ, IsChiBoundedBy (pathGraph n) f := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Trees of radius two (Kierstead–Penrice 1994).**
 
@@ -83,7 +84,8 @@ specifies a $\chi$-bounded class.
 
 *Reference:* [KP94].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/GyarfasSumner_RadiusTwo/Bridge_GyarfasSumner_RadiusTwo.lean#L32"]
 theorem gyarfas_sumner_conjecture.variants.radius_two
     {W : Type} [Fintype W] [DecidableEq W] (T : SimpleGraph W) [DecidableRel T.Adj]
     (hT : T.IsTree) (hrad : ∃ c : W, ∀ w : W, T.dist c w ≤ 2) :
