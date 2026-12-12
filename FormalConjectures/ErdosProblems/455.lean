@@ -38,10 +38,12 @@ theorem erdos_455: ∀ q : ℕ → ℕ, StrictMono q →
     Tendsto (fun n : ℕ => (q n : ℝ) / n ^ 2) atTop atTop := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--  Let `q : ℕ → ℕ` be a strictly increasing sequence of primes such that
 `q (n + 2) - q (n + 1) ≥ q (n + 1) - q n`. Then `liminf q n / (n ^ 2) > 0.352`, and this is proved in
 [Ri76]. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/5a3666e884a501841409358918e95edb4d94abdd/proofs/Erdos455_Richter_Mathlib/Bridge_Erdos455_Richter.lean"]
 theorem erdos_455.variants.liminf : ∀ q : ℕ → ℕ, StrictMono q →
     (∀ n, (q n).Prime ∧ q (n + 2) - q (n + 1) ≥ q (n + 1) - q n) →
     liminf (fun n : ℕ => (q n : ℝ≥0∞) / n ^ 2) atTop > 0.352 := by
