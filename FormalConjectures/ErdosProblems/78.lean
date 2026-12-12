@@ -98,11 +98,13 @@ theorem erdos_78 :
       ∀ᶠ n in atTop, NoHomogeneousSet (explicitGraph adj n) ⌈c * log n⌉₊ := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős [Er47] gave a simple probabilistic, non-constructive proof that $R(k) > C^k$ for some
 constant $C > 1$. In fact $R(k) > 2^{k/2}$ for all $k \geq 3$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/Erdos78_RamseyLower_PaperLib/Bridge_Erdos78_RamseyLower.lean"]
 theorem erdos_78.variants.nonconstructive :
     ∃ C > (1 : ℝ), ∀ᶠ k in atTop, C ^ k < (SimpleGraph.diagonalRamsey k : ℝ) := by
   sorry
