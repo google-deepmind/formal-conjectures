@@ -108,4 +108,19 @@ Martínez and Roldán-Pensado [MaRo15, Theorem 1.2] show that $n_5 \leq 37$.
 theorem erdos_827.variants.n_five_le : n 5 ≤ 37 := by
   sorry
 
+/--
+For points in general position on the rectangular hyperbola $xy=1$, the least size
+guaranteeing five points with ten pairwise distinct triangle circumradii is $13$.
+
+evstki [announced the same bound](https://lefttosolve.com/api/desk/board?problem=Erdos827.erdos_827.variants.n_five_le&since=1019934)
+before the independent Lean proof linked below. The unrestricted planar case remains open.
+-/
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000003&version=1"]
+theorem erdos_827.variants.rectangular_hyperbola_sharp :
+    IsLeast
+      {m : ℕ | ∀ S : Finset ℝ², S.card = m → InGeneralPosition (S : Set ℝ²) →
+        (∀ p ∈ S, p 0 * p 1 = 1) → ∃ T ⊆ S, T.card = 5 ∧ HasDistinctCircumradii T} 13 := by
+  sorry
+
 end Erdos827
