@@ -76,7 +76,8 @@ theorem erdos_673.variants.average :
 
 /-- Tao observed that, for any divisor $m\mid n$ with $m>1$,
 $\frac{\tau(n/m)}{m} \leq G(n) \leq \tau(n)$. -/
-@[category textbook, AMS 11]
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/ToolsEnabled-Inc/formal-conjectures/blob/9a3f51f99a23aa0ff8bfd6d96c944d47a65352cf/HaloProofs/erdos673_tao.lean#L16"]
 theorem erdos_673.variants.tao (n m : ℕ) (hn : 0 < n) (hm : 1 < m) (hmn : m ∣ n) :
     ((n / m).divisors.card : ℝ) / m ≤ G n ∧ G n ≤ n.divisors.card := by
   unfold G
