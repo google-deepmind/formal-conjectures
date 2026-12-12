@@ -49,7 +49,8 @@ The claim is false: Yuekun Wang gave a counterexample on 12 vertices with 15 edg
 $M$. Here $\gamma_2 = 7$, $\mu = 5$ and no two vertices of degree two are adjacent, so the right
 side is $6$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000039&version=1"]
 theorem conjecture394 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected → 2 < Fintype.card α →
