@@ -72,12 +72,14 @@ theorem chowla_liouville_conjecture.variants.one_point :
       Filter.atTop (nhds 0) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- **Shift-Averaged Two-Point Chowla Theorem** [MRT15, Theorem 1.1, eq. (1-3)]: the average over
 shifts $1 \le h \le H$ of $\left|\frac{1}{N} \sum_{n=1}^N \lambda(n)\lambda(n + h)\right|$ becomes
 arbitrarily small for sufficiently large $H$ and $N$. Because `∀ᶠ H, ∀ᶠ N` lets the threshold for
 $N$ depend on $H$, this fixed-$H$-threshold statement is weaker than [MRT15]'s uniform bound across
 growing scales $H = H(N) \le N$ (see `averaged_two_point_uniform`). -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/ChowlaLiouville_TwoPoint/Bridge_ChowlaLiouville_TwoPoint.lean#L77"]
 theorem chowla_liouville_conjecture.variants.averaged_two_point (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ H : ℕ in Filter.atTop, ∀ᶠ N : ℕ in Filter.atTop,
       (∑ h ∈ Finset.Icc 1 H,
@@ -103,9 +105,11 @@ theorem chowla_liouville_conjecture.variants.averaged_two_point_uniform
       Filter.atTop (nhds 0) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- **Logarithmically Averaged Two-Point Chowla Theorem** [Ta16]: for every shift $a \ge 1$,
 $\frac{1}{\log N} \sum_{n=1}^N \frac{\lambda(n)\lambda(n + a)}{n} \to 0$ as $N \to \infty$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/ChowlaLiouville_TwoPoint/Bridge_ChowlaLiouville_TwoPoint.lean#L162"]
 theorem chowla_liouville_conjecture.variants.logarithmic_two_point (a : ℕ) (ha : 1 ≤ a) :
     Filter.Tendsto
       (fun N : ℕ ↦
