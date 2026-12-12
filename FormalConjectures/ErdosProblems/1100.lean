@@ -134,7 +134,7 @@ theorem erdos_1100.variants.omega_le : ∀ n : ℕ, 0 < n → ω n ≤ tauPerp n
     ext d
     simp [hn.ne']
   have hω : ω n = n.primeFactors.card := by
-    rw [ArithmeticFunction.cardDistinctFactors_apply, ← List.card_toFinset]
+    rw [ArithmeticFunction.cardDistinctFactors_eq_length_dedup_primeFactorsList, ← List.card_toFinset]
     rfl
   rw [hω]
   -- Each prime factor `p` is the upper member of a coprime pair of consecutive divisors: the

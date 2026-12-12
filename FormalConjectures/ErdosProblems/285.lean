@@ -47,15 +47,15 @@ Proved by Martin [Ma00].
 -/
 @[category research solved, question, AMS 5 11]
 theorem erdos_285 :
-    ∀ᵉ (f : ℕ → ℕ)
-    (S : Set ℕ)
-    (hS : S = {k | ∃ (n : Fin k.succ → ℕ), StrictMono n ∧ 0 ∉ Set.range n ∧
-      1 = ∑ i, (1 : ℝ) / n i })
-    (h : ∀ k ∈ S,
+    ∀ f : ℕ → ℕ,
+    ∀ S : Set ℕ,
+    ∀ hS : S = {k | ∃ (n : Fin k.succ → ℕ), StrictMono n ∧ 0 ∉ Set.range n ∧
+      1 = ∑ i, (1 : ℝ) / n i },
+    ∀ h : ∀ k ∈ S,
       IsLeast
         { n (Fin.last k) | (n : Fin k.succ → ℕ) (_ : StrictMono n) (_ : 0 ∉ Set.range n)
           (_ : 1 = ∑ i, (1 : ℝ) / n i) }
-        (f k)),
+        (f k),
     ∃ (o : ℕ → ℝ) (_ : o =o[atTop] (1 : ℕ → ℝ)),
       ∀ k ∈ S, f k = (1 + o k) * rexp 1 / (rexp 1 - 1) * (k + 1) := by
   sorry

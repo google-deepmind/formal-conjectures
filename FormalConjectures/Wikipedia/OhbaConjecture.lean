@@ -92,6 +92,6 @@ number. Ohba's conjecture is the statement that equality holds for small graphs.
 @[category API, AMS 5]
 theorem chromaticNumber_le_choiceNumber [Fintype V] (G : SimpleGraph V)
     (h : ∃ k, Choosable G k) : G.chromaticNumber ≤ choiceNumber G :=
-  (Choosable.colorable (G := G) (Nat.sInf_mem h)).chromaticNumber_le
+  (Choosable.colorable (G := G) (Nat.sInf_mem (s := {k | Choosable G k}) h)).chromaticNumber_le
 
 end OhbaConjecture

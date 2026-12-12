@@ -32,7 +32,7 @@ namespace Erdos655
 /-- A collection $x_1, \dots, x_n\in\mathbb{R}^2$ is _valid_ if
 no circle whose centre is one of the $x_i$ contains three other points. -/
 def IsValid (X : Finset ℝ²) : Prop :=
-  ∀ᵉ (x ∈ X) (r > 0), ¬3 ≤ (Metric.sphere x r ∩ X).ncard
+  ∀ x ∈ X, ∀ r > 0, ¬3 ≤ (Metric.sphere x r ∩ X).ncard
 
 set_option linter.style.formal_proof_palomar false in
 /--

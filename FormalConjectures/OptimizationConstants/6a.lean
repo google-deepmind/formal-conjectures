@@ -49,7 +49,7 @@ element that belongs to at least a $c$ fraction of its sets. -/
 @[optimization_constant "6a"]
 noncomputable def C6a : ℝ :=
   sSup {c : ℝ | ∀ (A : Finset (Finset ℕ)), A ≠ {∅} →
-    (∀ᵉ (X ∈ A) (Y ∈ A), X ∪ Y ∈ A) → ∃ i, c * #A ≤ #{x ∈ A | i ∈ x}}
+    (∀ X ∈ A, ∀ Y ∈ A, X ∪ Y ∈ A) → ∃ i, c * #A ≤ #{x ∈ A | i ∈ x}}
 
 /-- The union-closed sets conjecture of Frankl: $C_{6a} = 1/2$. -/
 @[category research open, AMS 5]

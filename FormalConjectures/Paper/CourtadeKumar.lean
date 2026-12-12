@@ -126,12 +126,17 @@ theorem courtade_kumar (n : ℕ) (f : Cube n → Bool) (p : ℝ) (hp₀ : 0 ≤ 
 def cubeXor {n : ℕ} (x z : Cube n) : Cube n :=
   fun i => Bool.xor (x i) (z i)
 
+/-- The uniform probability mass function on the Boolean cube. -/
+noncomputable def uniformInput (n : ℕ) : PMF (Cube n) :=
+  PMF.ofFintype (fun _ => (Fintype.card (Cube n) : ℝ≥0∞)⁻¹)
+    (by simp [ENNReal.mul_inv_cancel])
+
 /-- The joint law of a uniform input and independent i.i.d. Bernoulli channel noise.
 
 On this probability space the input and noise are the two coordinate projections. -/
 noncomputable def inputNoiseLaw (n : ℕ) (p : ℝ) (hp₀ : 0 ≤ p) (hp₁ : p ≤ 1) :
     Measure (Cube n × Cube n) :=
-  (PMF.uniformOfFintype (Cube n)).toMeasure.prod
+  (uniformInput n).toMeasure.prod
     (Measure.pi fun _ : Fin n =>
       ProbabilityTheory.bernoulliMeasure true false (⟨p, hp₀, hp₁⟩ : unitInterval))
 
@@ -168,7 +173,7 @@ theorem courtade_kumar_random_variable :
       Measurable X →
       Measurable Z →
       μ.map (fun ω => (X ω, Z ω)) =
-        (PMF.uniformOfFintype (Cube n)).toMeasure.prod
+        (uniformInput n).toMeasure.prod
           (Measure.pi fun _ : Fin n =>
             ProbabilityTheory.bernoulliMeasure true false
               (⟨p, hp₀, hp₁⟩ : unitInterval)) →
@@ -218,7 +223,7 @@ private theorem inputNoiseLaw_real_singleton (n : ℕ) (p : ℝ)
     simp [Prod.ext_iff, Set.mem_pi, funext_iff]
   rw [measureReal_def, inputNoiseLaw, hs, Measure.prod_prod, Measure.pi_pi,
     ENNReal.toReal_mul, ENNReal.toReal_prod]
-  simp [hB, Cube, zpow_neg]
+  simp [hB, uniformInput, Cube, zpow_neg]
 
 /-- The joint probability of $(f(X), X \oplus Z)$ on the product probability space is
 the elementary `jointProb`. -/
@@ -390,7 +395,7 @@ theorem mutualInfo_dictator (p : ℝ) :
     unfold entropy binEntropyBits
     rw [Fintype.sum_prod_type, Fintype.sum_bool, sum_cube_one, sum_cube_one]
     simp only [jm]
-    simp only [if_true, if_false, Bool.true_eq_false, Bool.false_eq_true]
+    simp only [ite_true, ite_false, Bool.true_eq_false, Bool.false_eq_true]
     rw [Real.binEntropy_eq_negMulLog_add_negMulLog_one_sub, negMulLog_div_two, negMulLog_div_two]
     field_simp
     ring

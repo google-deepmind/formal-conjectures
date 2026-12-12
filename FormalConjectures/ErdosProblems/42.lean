@@ -44,7 +44,7 @@ This was proved for all $M$ by GPT 5.5 Pro (prompted by Sandhu), see discussion 
 @[category research solved, question, AMS 5 11, formal_proof using lean4 at "https://github.com/Shashi456/erdos-formalizations/blob/main/Erdos/P42/CompactCayley/Proof.lean"]
 theorem erdos_42 :
     ∀ M ≥ 1, ∀ᶠ N in atTop, ∀ (A : Set ℕ) (_ : IsMaximalSidonSetIn A N),
-    ∃ᵉ (B : Set ℕ), B ⊆ Set.Icc 1 N ∧ IsSidon B ∧ B.ncard = M ∧
+    ∃ B : Set ℕ, B ⊆ Set.Icc 1 N ∧ IsSidon B ∧ B.ncard = M ∧
     ((A - A) ∩ (B - B)) = {0} := by
   sorry
 
@@ -60,7 +60,7 @@ disjoint difference sets (apart from 0).
   formal_proof using formal_conjectures at "https://github.com/KitaKen1/erdos-42-constructive-variant/blob/1f82c76be43cb56f22e2f7f792e392d5fb3ff78c/lean/Erdos42Constructive.lean"]
 theorem erdos_42.variants.constructive :
     ∃ (f : ℕ → ℕ), ∀ (M N : ℕ) (_ : 1 ≤ M) (_ : f M ≤ N),
-    ∀ (A : Set ℕ) (_ : IsMaximalSidonSetIn A N), ∃ᵉ (B : Set ℕ),
+    ∀ (A : Set ℕ) (_ : IsMaximalSidonSetIn A N), ∃ B : Set ℕ,
       B ⊆ Set.Icc 1 N ∧ IsSidon B ∧ B.ncard = M ∧
       ((A - A) ∩ (B - B)) = {0} := by
   sorry

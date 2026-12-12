@@ -133,13 +133,13 @@ theorem erdos_602.variants.disjoint :
   -- f (a_fn i) = 0: ¬ ∃ j, a_fn i = b_fn j.
   have hfa : f (a_fn i) = 0 := by
     simp only [f]
-    rw [if_neg]
+    rw [ite_eq_right]
     rintro ⟨j, hj⟩
     exact key i j hj
   -- f (b_fn i) = 1: witnessed by i itself.
   have hfb : f (b_fn i) = 1 := by
     simp only [f]
-    rw [if_pos ⟨i, rfl⟩]
+    rw [ite_eq_left ⟨i, rfl⟩]
   -- hMono says f is constant on A i, but f (a_fn i) = 0 ≠ 1 = f (b_fn i).
   have hne := hMono (a_fn i) (ha_mem i) (b_fn i) (hb_mem i)
   rw [hfa, hfb] at hne
@@ -371,14 +371,14 @@ example :
     · exact ⟨(Set.countable_univ).mono (Set.subset_univ _), odds_infinite⟩
   · intro i j hij
     fin_cases i <;> fin_cases j
-    all_goals first | exact absurd rfl hij | skip
+    all_goals try exact absurd rfl hij
     · show ({n : ℕ | Even n} ∩ {n | Odd n}).Finite
       rw [evens_inter_odds_empty]; exact Set.finite_empty
     · show ({n : ℕ | Odd n} ∩ {n | Even n}).Finite
       rw [Set.inter_comm, evens_inter_odds_empty]; exact Set.finite_empty
   · intro i j hij
     fin_cases i <;> fin_cases j
-    all_goals first | exact absurd rfl hij | skip
+    all_goals try exact absurd rfl hij
     · show Set.ncard ({n : ℕ | Even n} ∩ {n | Odd n}) ≠ 1
       rw [evens_inter_odds_empty, Set.ncard_empty]; decide
     · show Set.ncard ({n : ℕ | Odd n} ∩ {n | Even n}) ≠ 1

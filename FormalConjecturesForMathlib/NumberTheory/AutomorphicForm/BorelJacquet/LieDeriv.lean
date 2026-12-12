@@ -180,13 +180,13 @@ noncomputable def extendGL (φ : GL n ℝ → ℂ) : Matrix n n ℝ → ℂ :=
 
 lemma contDiffOn_extendGL {φ : GL n ℝ → ℂ} (hφ : IsSmoothOnGL φ) :
     ContDiffOn ℝ ∞ (extendGL φ) {M : Matrix n n ℝ | IsUnit M} := by
-  rw [extendGL, dif_pos hφ]
+  rw [extendGL, dite_eq_left hφ]
   exact hφ.choose_spec.1
 
 @[simp]
 lemma extendGL_coe {φ : GL n ℝ → ℂ} (hφ : IsSmoothOnGL φ) (y : GL n ℝ) :
     extendGL φ (y : Matrix n n ℝ) = φ y := by
-  rw [extendGL, dif_pos hφ]
+  rw [extendGL, dite_eq_left hφ]
   exact hφ.choose_spec.2 y
 
 lemma contDiffAt_extendGL {φ : GL n ℝ → ℂ} (hφ : IsSmoothOnGL φ) (y : GL n ℝ) :
@@ -466,8 +466,8 @@ lemma lieDerivC_smul (c : ℂ) (Z : Matrix n n ℂ) : lieDerivC (c • Z) = c �
       Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im]
     match_scalars
     all_goals ring_nf
-    all_goals (try simp only [Complex.I_sq])
-    all_goals ring
+    simp only [Complex.I_sq]
+    ring
   simpa [Complex.re_add_im] using key c.re c.im Z
 
 lemma lieDerivC_bracket (Z W : Matrix n n ℂ) :
@@ -480,8 +480,8 @@ lemma lieDerivC_bracket (Z W : Matrix n n ℂ) :
     mul_smul_comm, smul_smul, smul_add]
   match_scalars
   all_goals ring_nf
-  all_goals (try simp only [Complex.I_sq])
-  all_goals ring
+  all_goals simp only [Complex.I_sq]
+  ring
 
 end Smooth
 

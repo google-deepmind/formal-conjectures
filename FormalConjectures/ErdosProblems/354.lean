@@ -50,7 +50,7 @@ values remains complete after deletion of any finite set of values.
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
   "https://github.com/Andrewyzzz/erdos354/blob/c735d9389a79a2aa20fc04103d8890dd330b531e/formalization/Dyadic354/UpstreamBridge.lean#L34"]
-theorem erdos_354.parts.i : ∀ᵉ (α > 0) (β > 0), Irrational (α / β) →
+theorem erdos_354.parts.i : ∀ α > 0, ∀ β > 0, Irrational (α / β) →
     IsAddCompleteNatSeq' (FloorMultiples.interleave α β 2) := by
   sorry
 
@@ -58,7 +58,7 @@ theorem erdos_354.parts.i : ∀ᵉ (α > 0) (β > 0), Irrational (α / β) →
 $$\{ \lfloor \alpha\rfloor,\lfloor \gamma\alpha\rfloor,\lfloor \gamma^2\alpha\rfloor,\ldots\}\cup
 \{ \lfloor \beta\rfloor,\lfloor \gamma\beta\rfloor,\lfloor \gamma^2\beta\rfloor,\ldots\}$$ complete? -/
 @[category research open, question, AMS 11]
-theorem erdos_354.parts.ii : ∃ γ ∈ Set.Ioo (1 : ℝ) 2, ∀ᵉ (α > 0) (β > 0), Irrational (α / β) →
+theorem erdos_354.parts.ii : ∃ γ ∈ Set.Ioo (1 : ℝ) 2, ∀ α > 0, ∀ β > 0, Irrational (α / β) →
     IsAddCompleteNatSeq' (FloorMultiples.interleave α β γ) := by
   sorry
 

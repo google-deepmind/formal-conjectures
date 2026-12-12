@@ -105,7 +105,7 @@ private lemma subst_coeff_eq_zero {e : ℕ} (he : 3 ≤ e) :
     (by change constantCoeff B = 0; simpa [coeff_zero_eq_constantCoeff] using coeff_B_zero)
   have h : coeff e (series.subst B) = coeff e (X ^ 2 : PowerSeries ℤ) :=
     congrArg (coeff e) series_spec.2.2
-  rw [coeff_subst' hsub, coeff_X_pow, if_neg (by omega)] at h
+  rw [coeff_subst' hsub, coeff_X_pow, ite_eq_right (by omega)] at h
   rw [← h, finsum_eq_sum_of_support_subset _ (s := Finset.range (e / 2 + 1))]
   · simp [a]
   · intro d hd

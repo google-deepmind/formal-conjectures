@@ -52,7 +52,7 @@ This was formalized in Lean by Alexeev using ChatGPT.
 -/
 @[category research solved, AMS 5 11, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/main/src/v4.24.0/ErdosProblems/Erdos707.lean"]
 theorem erdos_707 : (∀ (A : Set ℕ) (h : A.Finite), IsSidon A →
-    ∃ᵉ (B : Set ℕ) (n > 0), A ⊆ B ∧ IsPerfectDifferenceSet B n) ↔ False := by
+    ∃ B : Set ℕ, ∃ n > 0, A ⊆ B ∧ IsPerfectDifferenceSet B n) ↔ False := by
   sorry
 
 
@@ -79,7 +79,7 @@ The proof of this has been formalized.
 -/
 @[category research solved, AMS 5 11]
 theorem erdos_707.variants.prime : (∀ (A : Set ℕ) (h : A.Finite), IsSidon A →
-    ∃ᵉ (B : Set ℕ) (p : ℕ), p.Prime ∧ A ⊆ B ∧ IsPerfectDifferenceSet B (p^2 + p + 1)) ↔ False := by
+    ∃ B : Set ℕ, ∃ p : ℕ, p.Prime ∧ A ⊆ B ∧ IsPerfectDifferenceSet B (p^2 + p + 1)) ↔ False := by
   sorry
 
 
