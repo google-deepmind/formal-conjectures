@@ -61,6 +61,7 @@ theorem erdos_806 : ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
 Alon, Bukh, and Sudakov [ABS09] proved that for any $A\subseteq \{1,\ldots,n\}$ with
 $\lvert A\rvert \leq n^{1/2}$ there exists some $B$ such that $A\subseteq B+B$ and
 $\lvert B\rvert \ll \frac{\log\log n}{\log n}n^{1/2}$.
+The finite covering construction gives the explicit constant $320$ for all $n \ge 2^{16}$.
 -/
 @[category research solved, AMS 11]
 theorem erdos_806.variants.alon_bukh_sudakov : ∃ C : ℝ, ∀ᶠ n : ℕ in atTop,
