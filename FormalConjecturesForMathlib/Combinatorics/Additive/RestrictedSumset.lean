@@ -21,7 +21,6 @@ public import Mathlib.Data.Finset.Image
 public import Mathlib.Algebra.Group.Defs
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Tactic
 
 @[expose] public section
 
@@ -86,6 +85,6 @@ theorem coe_restrictedSums {M : Type*} [AddCommMonoid M] [DecidableEq M]
   ext n
   simp only [restrictedSums, Set.restrictedSums, mem_coe, mem_image, mem_powersetCard,
     Set.mem_ofPred_eq, coe_subset]
-  aesop
+  simp only [and_assoc]
 
 end Finset
