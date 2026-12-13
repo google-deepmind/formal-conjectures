@@ -39,10 +39,11 @@ number fields.
 - J. Neukirch, *Algebraic Number Theory*, Springer (Grundlehren 322), 1999, Chapter VII, §5.
 - D. A. Marcus, *Number Fields*, Springer (GTM 81), 1977, Chapter VII.
 
-OpenAI has announced a proof (not yet refereed): *The extended Riemann hypothesis for Dedekind zeta
-functions*, OpenAI Math Release preprint (11 December 2026, not yet refereed),
-[github.com/openai/math](https://github.com/openai/math) (commit 0a7d702), whose Lean development
-proves `ERH.extended_riemann_hypothesis` with the statement given here.
+OpenAI has announced a proof: *The extended Riemann hypothesis for Dedekind zeta functions*,
+OpenAI Math Release preprint, 11 December 2026, not yet refereed
+([preprint](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf)).
+Its [Lean development](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean)
+claims a Lean proof of `ERH.extended_riemann_hypothesis` with the statement given here.
 -/
 
 @[expose] public section
