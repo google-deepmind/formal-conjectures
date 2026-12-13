@@ -194,7 +194,8 @@ $n\ge 3$, this is still $\Lambda^*$ for all $\tau\ge 1$ close to $1$ (see the pr
 $\pm 1/\tau,\pm t/\tau$ with $1\le\tau\le b$ for a constant $b\approx 1.0433$, where $t$ is as
 in `erdos_1129.variants.four_nodes`, are all optimal [RaVa15, Theorem 4.2].
 -/
-@[category research solved, AMS 41]
+@[category research solved, AMS 41, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000052"]
 theorem erdos_1129.variants.free_nodes_not_unique (n : ℕ) (hn : 3 ≤ n) :
     ¬ {x : Fin n → ℝ | IsMinimiser x}.Countable := by
   sorry
@@ -235,12 +236,14 @@ theorem erdos_1129.variants.erdos_lower_bound :
       2 / Real.pi * Real.log n - C < lebesgueConstant x := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 This is best possible: for the zeros of the Chebyshev polynomial $T_n$ there is an absolute
 constant $c_2$ with $\max_{x\in[-1,1]}\sum_k\lvert l_k(x)\rvert<\frac{2}{\pi}\log n+c_2$
 ([Er61c, p. 236], [Er67, p. 66]). [Ib16, Section 3.2] gives the precise asymptotics.
 -/
-@[category research solved, AMS 41]
+@[category research solved, AMS 41, formal_proof using lean4 at
+  "https://github.com/lefttosolve2/open-math-agents/blob/d00db652fe96c702aa92938cc9fcd9fad6f0cba6/proofs/Erdos1129.erdos_1129.variants.chebyshev_upper_bound.lean#L544"]
 theorem erdos_1129.variants.chebyshev_upper_bound :
     ∃ C : ℝ, ∀ (n : ℕ) (x : Fin n → ℝ), 1 ≤ n → IsChebyshevNodes x →
       lebesgueConstant x < 2 / Real.pi * Real.log n + C := by
