@@ -217,7 +217,8 @@ many components. For example, a disjoint union of countably many copies of `P₃
 components, and deleting the middle vertex of one copy still leaves `ℵ₀` components.
 
 Mathlib states the edge analogue `SimpleGraph.IsBridge` as non-reachability after deletion,
-rather than as a comparison of component counts. -/
+rather than as a comparison of component counts. Mathlib has no cut-vertex predicate, so this
+definition lives in `FormalConjecturesForMathlib`. -/
 def IsCutVertex (G : SimpleGraph V) (v : V) : Prop :=
   ∃ (u w : V) (hu : u ≠ v) (hw : w ≠ v),
     G.Reachable u w ∧

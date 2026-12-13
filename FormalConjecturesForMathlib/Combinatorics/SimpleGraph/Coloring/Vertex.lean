@@ -158,14 +158,9 @@ noncomputable def antiRamseyNum {α : Type*} [Fintype α] (H : SimpleGraph α) (
   sSup {k | ∃ c : TopEdgeLabeling (Fin n) (Fin k), Function.Surjective c ∧
     ∀ f : H.Copy ⊤, ¬IsRainbow f.toHom c}
 
-/-- Every subgraph of `G` on at most `r` vertices has chromatic number at most `n`. -/
+/-- Every subgraph of `G` on at most `r` vertices has chromatic number at most `n`.
+
+Mathlib has no local chromatic-number hypothesis of this form, so the predicate lives in
+`FormalConjecturesForMathlib`. -/
 def IsLocallyColorable (G : SimpleGraph V) (r n : ℕ) : Prop :=
   ∀ H : G.Subgraph, H.verts.encard ≤ r → H.coe.chromaticNumber ≤ n
-
-lemma IsLocallyColorable.mono_r {G : SimpleGraph V} {r r' n : ℕ}
-    (h : IsLocallyColorable G r n) (hle : r' ≤ r) : IsLocallyColorable G r' n :=
-  fun H hverts ↦ h H (hverts.trans (Nat.cast_le.mpr hle))
-
-lemma IsLocallyColorable.mono_n {G : SimpleGraph V} {r n n' : ℕ}
-    (h : IsLocallyColorable G r n) (hle : n ≤ n') : IsLocallyColorable G r n' :=
-  fun H hverts ↦ (h H hverts).trans (Nat.cast_le.mpr hle)
