@@ -30,7 +30,7 @@ by *Ulrik Enstad, Jordy Timo van Velthoven*
 
 For $A, P \in \mathrm{GL}(d, \mathbb{R})$ and $\psi \in L^2(\mathbb{R}^d)$, the wavelet system
 associated to the dilation matrix $A$, translation matrix $P$, and mother wavelet $\psi$ is
-$$\bigl\{|\det(A)|^{-j/2}\,\psi(A^j \cdot - Pk)\bigr\}_{j \in \mathbb{Z},\; k \in \mathbb{Z}^d}. \tag{1.1}$$
+$$\bigl\{|\det(A)|^{-j/2}\,\psi(A^{-j} \cdot - Pk)\bigr\}_{j \in \mathbb{Z},\; k \in \mathbb{Z}^d}. \tag{1.1}$$
 Bownik [Conj. 1 in Bo17; OP 3.3 in Bo20] and Speegle [Sp03] conjectured that whenever this
 family is a Parseval frame for $L^2(\mathbb{R}^d)$, the **Calderón sum formula** holds for
 almost every $\xi \in \mathbb{R}^d$:
@@ -40,16 +40,18 @@ Conjecture 1.1). Enstad and van Velthoven establish (1.2) under the Bessel orbit
 $\psi \in \mathcal{B}_\pi$ (Theorem 1.2), but the general case for all $\psi \in L^2(\mathbb{R}^d)$
 is open.
 
-**Fourier convention.** We use Mathlib's `Real.fourierIntegral` (notation `𝓕`):
-$$\hat{f}(\xi) = \int_{\mathbb{R}^d} f(x)\, e^{-2\pi i \langle x, \xi\rangle}\, \mathrm{d}x.$$
-This agrees with the convention in the paper, so the right-hand side constant $|\det P|$
-requires no adjustment.
+**Fourier convention.** For $\psi \in L^2(\mathbb{R}^d)$ we use the $L^2$ Plancherel extension
+of Mathlib's `Real.fourierIntegral` (notation `𝓕`), accessed via `MeasureTheory.Lp.fourierTransformₗᵢ`.
+The integral formula $\hat{f}(\xi) = \int f(x)\,e^{-2\pi i\langle x,\xi\rangle}\,dx$ defines `𝓕` on
+$L^1 \cap L^2$; for general $L^2$ functions the Plancherel extension is used (applying `𝓕` to
+the `Lp` representative via `MemLp.toLp`). The convention matches the paper, so the constant
+$|\det P|$ requires no adjustment.
 
-**Dilation sign.** The normalization $|\det A|^{-j/2}\psi(A^j\cdot - Pk)$ used in (1.1)
-agrees with the unitary representation $\pi(A^j Pk, A^j)\psi$ of page 2: since $j$ ranges
-over all of $\mathbb{Z}$, the indexed family $\{|\det A|^{-j/2}\psi(A^j\cdot-Pk)\}_{j\in\mathbb{Z}}$
-equals (as a set, by re-indexing $j\mapsto -j$) the $L^2$-normalised family
-$\{|\det A|^{j/2}\psi(A^{-j}\cdot-Pk)\}_{j\in\mathbb{Z}}$.
+**Dilation sign.** The normalization $|\det A|^{-j/2}\psi(A^{-j}\cdot - Pk)$ is unitary on
+$L^2$: the substitution $u = A^{-j}x$ gives $\|\psi_{j,k}\|_2 = \|\psi\|_2$ for every $j$,
+consistent with Parseval frame membership. This matches the unitary representation of page 2 of
+the paper. (The paper's displayed formula (1.1) writes $A^j$, but the correspondence with the
+unitary representation (1.3) on the following line shows the correct sign is $A^{-j}$.)
 
 **The case $d = 0$.** For $d=0$ the frame hypothesis is vacuously false (the system is an
 infinite repetition of the same element), so the conjecture is vacuously true; no positivity
@@ -65,31 +67,32 @@ namespace Arxiv.«2602.10766»
 
 variable {d : ℕ}
 
-/-- The wavelet element $\psi_{j,k}(x) := |\det(A)|^{-j/2}\,\psi(A^j x - Pk)$
-for $j \in \mathbb{Z}$ and $k \in \mathbb{Z}^d$. -/
+/-- The wavelet element $\psi_{j,k}(x) := |\det(A)|^{-j/2}\,\psi(A^{-j} x - Pk)$
+for $j \in \mathbb{Z}$ and $k \in \mathbb{Z}^d$. The factor $|\det A|^{-j/2}$ with the
+inverse dilation $A^{-j}$ gives an $L^2$-isometric family: $\|\psi_{j,k}\|_2 = \|\psi\|_2$. -/
 noncomputable def waveletFun
     (A P : GL (Fin d) ℝ)
     (ψ : EuclideanSpace ℝ (Fin d) → ℝ)
     (j : ℤ) (k : Fin d → ℤ) : EuclideanSpace ℝ (Fin d) → ℝ :=
   fun x =>
     |(A.val.det : ℝ)| ^ (-(j : ℝ) / 2) *
-      ψ (toEuclideanLin (A ^ j : GL (Fin d) ℝ).val x -
+      ψ (toEuclideanLin (A ^ (-j) : GL (Fin d) ℝ).val x -
          toEuclideanLin P.val (WithLp.toLp 2 (fun i => (k i : ℝ))))
 
 /-- **Calderón sum formula for Parseval wavelet frames** (Conjecture 1.1 of [2602.10766],
 citing Bownik [Conj. 1 in Bo17; OP 3.3 in Bo20] and Speegle [Sp03]).
 
 Let $A, P \in \mathrm{GL}(d, \mathbb{R})$ and $\psi \in L^2(\mathbb{R}^d)$.
-If the wavelet system $\{|\det(A)|^{-j/2}\,\psi(A^j \cdot - Pk)\}_{j \in \mathbb{Z}, k \in \mathbb{Z}^d}$
+If the wavelet system $\{|\det(A)|^{-j/2}\,\psi(A^{-j} \cdot - Pk)\}_{j \in \mathbb{Z}, k \in \mathbb{Z}^d}$
 is a Parseval frame for $L^2(\mathbb{R}^d)$ — that is, for all square-integrable $f$,
 $$\sum_{j \in \mathbb{Z},\, k \in \mathbb{Z}^d}
   \Bigl(\int f(x)\,\psi_{j,k}(x)\,\mathrm{d}x\Bigr)^2 = \int |f(x)|^2\,\mathrm{d}x,$$
 then the Calderón sum formula holds: for almost every $\xi \in \mathbb{R}^d$,
 $$\sum_{j \in \mathbb{Z}} \bigl|\widehat{\psi}\bigl((A^t)^j\xi\bigr)\bigr|^2 = |\det(P)|.$$
 
-Here $\hat\psi = \mathcal{F}(\psi)$ uses Mathlib's convention
-$\hat f(\xi) = \int f(x) e^{-2\pi i\langle x,\xi\rangle}\,\mathrm{d}x$,
-which matches the paper's convention, so the constant $|\det P|$ is unmodified. -/
+Here $\hat\psi$ is the $L^2$ Plancherel extension of the Fourier transform, applied to the
+`Lp`-representative of $\psi$ via `MeasureTheory.MemLp.toLp` and `MeasureTheory.Lp.fourierTransformₗᵢ`.
+The convention matches the paper, so the constant $|\det P|$ is unmodified. -/
 @[category research open, AMS 42]
 theorem calderon_sum_formula
     (A P : GL (Fin d) ℝ)
@@ -104,7 +107,7 @@ theorem calderon_sum_formula
     -- Calderón sum formula holds for a.e. ξ:
     ∀ᵐ ξ : EuclideanSpace ℝ (Fin d) ∂volume,
       ∑' j : ℤ,
-        ‖𝓕 (fun x => (ψ x : ℂ))
+        ‖(𝓕 (MemLp.toLp (fun x => (ψ x : ℂ)) hψ.ofReal))
             (toEuclideanLin (A ^ j : GL (Fin d) ℝ).val.transpose ξ)‖ ^ 2 =
         |(P.val.det : ℝ)| := by
   sorry
