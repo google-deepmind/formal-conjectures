@@ -138,33 +138,6 @@ theorem green_67 (k : ℕ) (hk : 2 ≤ k) (p : ℕ) [Fact p.Prime] (hkp : k < p)
     IsLeast {s : ℕ | IsStrictBasis (ZMod p) k s} (green_67.answer k p) := by
   sorry
 
-/-- For fields of characteristic $p\ge 2k$ and sufficiently large cardinality in terms of $k$,
-Sawin's theorem gives a uniform linear bound on the number of powers [Sa, Theorem 1.2]. -/
-@[category research solved, AMS 11]
-theorem green_67.variants.sawin :
-    ∃ C > (0 : ℕ), ∀ k : ℕ, 2 ≤ k → ∃ Q : ℕ,
-      ∀ (p : ℕ) (F : Type*) [Field F] [Fintype F] [CharP F p],
-        2 * k ≤ p → Q ≤ Fintype.card F → IsStrictBasis F k (C * k) := by
-  sorry
-
-/-- Liu and Wooley give a $(1+o(1))k\log k$ bound for prime fields of characteristic
-greater than $k$ [LW10, Theorem 1.1]. -/
-@[category research solved, AMS 11]
-theorem green_67.variants.liu_wooley :
-    ∀ ε > (0 : ℝ), ∃ k₀ : ℕ, ∀ k ≥ max k₀ 2, ∀ (p : ℕ) [Fact p.Prime],
-      k < p → ∃ s : ℕ, (s : ℝ) ≤ (1 + ε) * k * Real.log k ∧
-        IsStrictBasis (ZMod p) k s := by
-  sorry
-
-/-- For $k\ge 3$ and $p>(k-1)^2$, specializing [HL, Theorem 1] to $s=2k+1$ gives a
-strict basis over all sufficiently large fields of characteristic $p$. -/
-@[category research solved, AMS 11]
-theorem green_67.variants.hase_liu :
-    ∀ k : ℕ, 3 ≤ k → ∃ Q : ℕ, ∀ (p : ℕ) (F : Type*) [Field F] [Fintype F] [CharP F p],
-      (k - 1) ^ 2 < p → Q ≤ Fintype.card F →
-      IsStrictBasis F k (2 * k + 1) := by
-  sorry
-
 /-- Does a uniform linear bound hold over the prime field for every $k<p<2k$?
 This open strengthening isolates Green's original prime window [Gr26, Problem 67]. -/
 @[category research open, question, AMS 11]
