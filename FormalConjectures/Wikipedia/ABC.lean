@@ -24,8 +24,9 @@ public import FormalConjecturesUtil
 
 *Claimed proof:*
 - [OAI26] OpenAI, *The abc conjecture*, OpenAI Math Release preprint (December 2026, not yet
-  refereed), [github.com/openai/math](https://github.com/openai/math) (commit 0a7d702). Its Lean
-  development states and proves `abc`, `abc.variants.lt_constant_mul` and `abc.variants.quality` with the
+  refereed), [preprint](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf).
+  Its [Lean development](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean)
+  states and proves `abc`, `abc.variants.lt_constant_mul` and `abc.variants.quality` with the
   statements given here.
 -/
 
