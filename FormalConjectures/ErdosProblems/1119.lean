@@ -96,25 +96,29 @@ theorem erdos_1119.variants.easy_case (m : Cardinal.{0}) (hm : ℵ₀ < m)
     #F ≤ m := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős's theorem [Er64g], answering a question of Wetzel: if $\mathfrak{c} > \aleph_1$,
 then every family of entire functions taking only countably many distinct values at each
 point $z_0 \in \mathbb{C}$ is itself countable.
 -/
-@[category research solved, AMS 3 30]
+@[category research solved, AMS 3 30, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos1119_Wetzel/Bridge_Erdos1119_Wetzel.lean#L28"]
 theorem erdos_1119.variants.erdos_wetzel (h : ℵ_ 1 < 𝔠) (F : Set (ℂ → ℂ))
     (hF : ∀ f ∈ F, Differentiable ℂ f)
     (hval : ∀ z₀ : ℂ, {y : ℂ | ∃ f ∈ F, f z₀ = y}.Countable) :
     F.Countable := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős [Er64g] also showed that the previous statement fails under the continuum
 hypothesis: if $\mathfrak{c} = \aleph_1$, then there is an **uncountable** family of
 entire functions taking only countably many distinct values at each point
 $z_0 \in \mathbb{C}$.
 -/
-@[category research solved, AMS 3 30]
+@[category research solved, AMS 3 30, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos1119_Wetzel/Bridge_Erdos1119_Wetzel.lean#L45"]
 theorem erdos_1119.variants.erdos_wetzel_ch (h : 𝔠 = ℵ_ 1) :
     ∃ F : Set (ℂ → ℂ), (∀ f ∈ F, Differentiable ℂ f) ∧
       (∀ z₀ : ℂ, {y : ℂ | ∃ f ∈ F, f z₀ = y}.Countable) ∧
