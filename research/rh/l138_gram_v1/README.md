@@ -46,6 +46,30 @@ A proof of their interval checks and a Lean identification with the packed
 witness are still required for this route. The block estimates do not
 establish the full window or the Riemann hypothesis.
 
+## Reflection in the full band
+
+The compressed ordering omits 0 and +1. Reversing those 719 coordinates
+changes the form. The kernel verifies that the last diagonal entry exceeds
+the first by more than 1/400. Reflect the lifted vector x on −360,…,360
+instead. For δ = 331193072669257693603099 / 2^112 and x± the two parity
+projections, `lower_identity` gives
+
+    form lowerForm z = sector x⁺ + sector x⁻ + δ (‖x₀‖² + ‖x₁‖²).
+
+Here `sector x` subtracts δ times the full squared norm from the centred
+form. The mixed term before this correction is exactly the rank-one
+expression in `rank_one`. The theorem `gap_bound` transfers the identity
+as a lower bound under the entry and tau enclosures.
+
+`mix_bijective` proves that the 360 even and 359 odd coordinates cover
+all complex inputs. Given a factor F and nonnegative signed residual row
+sums, `weighted` bounds the corrected form below by
+
+    (255 / 2^42) ‖x⁺‖² + (311 / 2^35) ‖x⁻‖².
+
+The residual includes all cross-sector entries. This replay checks the
+implication. It does not discharge the 719 residual row inequalities.
+
 ## Replay
 
 Use Linux x86-64, Lean 4.33.1, the pinned Lake manifest and an installed Mathlib
@@ -69,8 +93,8 @@ python3 "$p/replay.py" "$assets"
 
 Use `--project PATH` to select a separate, prepared Lake checkout. The script
 verifies 26 release digests and the 868 individual object hashes. It compiles
-three pinned dependencies and seven modules here with `--trust=0`, checks the
-printed axioms and runs `leanchecker` on the release endpoint and the seven new
+three pinned dependencies and twelve modules here with `--trust=0`, checks the
+printed axioms and runs `leanchecker` on the release endpoint and the twelve local
 modules. This is a targeted replay with imported objects. It does not rebuild
 the 868 historical modules or run the full project build.
 Before compiling, Python also compares the literal submatrix with the

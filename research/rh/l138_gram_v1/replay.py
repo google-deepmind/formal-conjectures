@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay the L138 allowance and the two signed submatrices at the pinned PR 101 revision."""
+"""Replay the L138 allowance, signed submatrices and reflection bounds at the pinned PR 101 revision."""
 
 import argparse
 import hashlib
@@ -19,8 +19,9 @@ MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
 RUN = "47645691140"
 ALLOW = "CvSL138AllowanceModelsClosedV2"
 CORE = ["IntegerCheck", "CentreInterval", "CentredTransfer"]
-NEW = ["CentreFast", "CentreRange", "CheckedPair", "PairGap", "Dominance", "Suffix", "Block"]
-COUNTS = {"Dominance": 1, "Suffix": 1, "Block": 4}
+NEW = ["CentreFast", "CentreRange", "CheckedPair", "PairGap", "Dominance", "Suffix", "Block",
+       "Mirror", "MirrorGap", "MirrorDefect", "MirrorBasis", "MirrorRows"]
+COUNTS = {"Dominance": 1, "Suffix": 1, "Block": 4, "MirrorBasis": 1}
 
 
 def require(ok, message):
