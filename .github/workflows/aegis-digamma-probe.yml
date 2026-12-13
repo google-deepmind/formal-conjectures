@@ -1,6 +1,20 @@
 name: AEGIS Digamma Closure Probe
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 on:
+  pull_request:
+    paths:
+      - '.github/workflows/aegis-digamma-probe.yml'
+      - 'AegisRH/PR606/WeilDigammaIntegralReductionV1.lean'
+      - 'AegisRH/PR606/WeilDigammaSeriesRealV1.lean'
+      - 'AegisRH/PR606/Source/WeilDigammaSeriesRealV1.lean'
+      - 'scripts/verify_rh_overlay_axioms.py'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
+      - 'lakefile.toml'
   push:
     branches:
       - 'proof/riemann-hypothesis-aegis-v1'
@@ -20,12 +34,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - name: Checkout fork
+      - name: Checkout candidate
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
 
       - name: Checkout exact AEGIS head
+        if: github.event_name != 'pull_request'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: Aegis-Omega/AEGIS-OMEGA
@@ -42,6 +58,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Apply standalone compatibility patch
+        if: github.event_name != 'pull_request'
         shell: bash
         run: |
           set -euo pipefail
@@ -81,7 +98,41 @@ jobs:
           set -euo pipefail
           lake exe cache get
 
+      # PRs exercise the checked-in modules. The historical probe patches a separate repository.
+      - name: Compile and check the PR606 digamma modules
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PR_HEAD_SHA"
+          base="$(lake env printenv LEAN_PATH)"
+          out="$(mktemp -d)"
+          export LEAN_PATH="$out:$base"
+          src=AegisRH/PR606
+          integral=WeilDigammaIntegralReductionV1
+          series=WeilDigammaSeriesRealV1
+          lean --trust=0 -R "$src" -o "$out/$integral.olean" "$src/$integral.lean"
+          cat > "$out/Probe.lean" <<'LEAN'
+          import WeilDigammaSeriesRealV1
+          #print axioms AEGIS.WeilDigammaIntegralReductionV1.tsum_seriesTerm_eq_integral
+          #print axioms AEGIS.WeilDigammaSeriesRealV1.digamma_series_ofReal_v1
+          LEAN
+          # The consolidated and PR606 builds resolve the real series from different roots.
+          for root in "$src" "$src/Source"; do
+            if [[ "$root" != "$src" ]] && cmp -s "$src/$series.lean" "$root/$series.lean"; then
+              continue
+            fi
+            echo "Checking $root/$series.lean"
+            lean --trust=0 -R "$root" -o "$out/$series.olean" "$root/$series.lean"
+            leanchecker -v "$integral" "$series"
+            lean --trust=0 "$out/Probe.lean" 2>&1 | tee "$out/Probe.log"
+            python3 scripts/verify_rh_overlay_axioms.py "$out/Probe.lean" "$out/Probe.log"
+          done
+
       - name: Compile digamma dependency closure
+        if: github.event_name != 'pull_request'
         shell: bash
         run: |
           set -euo pipefail

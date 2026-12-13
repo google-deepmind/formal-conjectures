@@ -106,6 +106,17 @@ Re Q(g) = (1 / (2π)) ∫ Fcert(t) · Nr(g,t) / (t² + 1/4)² dt.
 `window_le` proves the arithmetic sign for every `L ≤ 21/40`.
 `rh_of_strict_windows` still requires the signs at every larger width.
 
+### Strict arithmetic sign
+
+After `RHWindowL105ClosedV1` and the signed tail, compile
+[`RHPlancherelPacketV1`](../krein_ring_v1/RHPlancherelPacketV1.lean) and
+[`RHWindowL105CoerciveV1`](RHWindowL105CoerciveV1.lean), in that order.
+For both vanishing moments, `0 ≤ r` and `2*r ≤ 21/20`, the real part of
+the explicit arithmetic side is bounded above by
+`-c * ∫ u, ‖Gm g u‖²` with `c = 1/(100*(1+2*257^2200))`.
+Use `AEGIS.L105Filter.arithmetic_bound` or, when `g.1 ≠ 0`,
+`AEGIS.L105Filter.arithmetic_strict`. The support width is unchanged.
+
 ## Historical full assembly (2026-10-05)
 
 - Kernel run complete: all 133 batch modules (116 batches; cells 12 and 13 split into 17

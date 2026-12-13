@@ -4,7 +4,7 @@ A Cloudflare Worker that handles GitHub OAuth token exchange and vote storage vi
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) >= 18
+- [Node.js](https://nodejs.org/) >= 22.12.0 for the locked Wrangler and Miniflare versions
 - A [Cloudflare account](https://dash.cloudflare.com/sign-up) (free tier works)
 - A GitHub OAuth App
 
@@ -21,8 +21,8 @@ A Cloudflare Worker that handles GitHub OAuth token exchange and vote storage vi
 ## Setup
 
 ```bash
-cd worker
-npm install
+cd site/worker  # from the repository root
+npm ci
 ```
 
 ## Create KV Namespace

@@ -6,6 +6,7 @@ on:
       - 'integration/rh-proof-spine-main-root-v1'
     paths:
       - 'research/rh/krein_L105_v1/**'
+      - 'research/rh/krein_ring_v1/RHPlancherelPacketV1.lean'
       - 'research/rh/krein_reflective_v1/**'
       - 'research/rh/aegis_source_4d7578e/lean/**'
       - 'research/rh/aegis_source_4d7578e/research/krein_lp_L1.05_svd.json'
@@ -25,6 +26,7 @@ on:
       - main
     paths:
       - 'research/rh/krein_L105_v1/**'
+      - 'research/rh/krein_ring_v1/RHPlancherelPacketV1.lean'
       - 'research/rh/krein_reflective_v1/**'
       - 'research/rh/aegis_source_4d7578e/lean/**'
       - 'research/rh/aegis_source_4d7578e/research/krein_lp_L1.05_svd.json'
@@ -667,8 +669,21 @@ jobs:
             research/rh/krein_L105_v1/RHWindowL105ClosedV1.lean 2>&1 |
             tee evidence-l105/replay/RHWindowL105ClosedV1.log
           test -s "$OUT/RHWindowL105ClosedV1.olean"
+          lean --trust=0 -DwarningAsError=true -o "$OUT/RHPlancherelPacketV1.olean" \
+            research/rh/krein_ring_v1/RHPlancherelPacketV1.lean 2>&1 |
+            tee evidence-l105/replay/RHPlancherelPacketV1.log
+          lean --trust=0 -DwarningAsError=true -o "$OUT/RHWindowL105CoerciveV1.olean" \
+            research/rh/krein_L105_v1/RHWindowL105CoerciveV1.lean 2>&1 |
+            tee evidence-l105/replay/RHWindowL105CoerciveV1.log
           cat > /tmp/RHL105Axioms.lean <<'LEAN'
           import RHWindowL105ClosedV1
+          import RHWindowL105CoerciveV1
+          #print axioms AEGIS.L105Filter.wave_zero
+          #print axioms AEGIS.L105Filter.signed_floor
+          #print axioms AEGIS.L105Filter.margin_pos
+          #print axioms AEGIS.L105Filter.coercive
+          #print axioms AEGIS.L105Filter.arithmetic_bound
+          #print axioms AEGIS.L105Filter.arithmetic_strict
           #print axioms AEGIS.RHKreinL105AllV1.fcert_finite
           #print axioms AEGIS.RHKreinClosedV1.column_closed
           #print axioms AEGIS.RHKreinClosedV1.erase_corrections
@@ -685,6 +700,8 @@ jobs:
           leanchecker -v RHKreinL105AllV1 2>&1 | tee evidence-l105/replay/final-kernel.log
           leanchecker -v RHWindowL105FinalV1 2>&1 | tee -a evidence-l105/replay/final-kernel.log
           leanchecker -v RHWindowL105ClosedV1 2>&1 | tee -a evidence-l105/replay/final-kernel.log
+          leanchecker -v RHPlancherelPacketV1 2>&1 | tee -a evidence-l105/replay/final-kernel.log
+          leanchecker -v RHWindowL105CoerciveV1 2>&1 | tee -a evidence-l105/replay/final-kernel.log
           python3 scripts/verify_rh_overlay_axioms.py /tmp/RHL105Axioms.lean evidence-l105/replay/axioms.log
           if grep -R -n -E 'sorryAx|declaration uses .sorry.|error:' evidence-l105/replay; then exit 1; fi
           printf 'L105_BATCH_KERNEL_REPLAY=PASS\nWINDOW_LE_21_OVER_40=PROVED\nWINDOWS_L_GT_21_OVER_40=OPEN\nRIEMANN_HYPOTHESIS=NOT_PROVED\n' > evidence-l105/replay/disposition.txt
