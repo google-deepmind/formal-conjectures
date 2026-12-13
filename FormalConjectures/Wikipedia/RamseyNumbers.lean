@@ -180,11 +180,13 @@ $102 \le R(6,6) \le 165$.
 theorem ramsey_number_six_six : R(6, 6) = ramsey_number_six_six.answer := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Lower bound $102 \le R(6,6)$, equivalently: there exists a graph on $101$ vertices with no
 $6$-clique and no independent set of size $6$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/RamseyNumbers_SixSixLower/Bridge_RamseyNumbers_SixSixLower.lean"]
 theorem ramsey_number_six_six_lower_bound :
     ∃ G : SimpleGraph (Fin 101), G.CliqueFree 6 ∧ (Gᶜ).CliqueFree 6 := by
   sorry
