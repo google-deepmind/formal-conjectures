@@ -42,9 +42,11 @@ at even distance from $v$ (including $v$), $A$ is the set of vertices of minimum
 is the set of vertices adjacent to a vertex of $A$. The minimum is attained, so the claim says that
 some vertex $v$ satisfies the bound.
 
-The claim is false. Take the vertices $0, \dots, 6$ and the edges $03, 04, 05, 06, 13, 15, 16, 24,
-25, 26, 34, 36$. Here $f = 4$, the smallest $\mathrm{even}(v)$ is $3$, and $|N(A)| = 7$, so the
-right side is $\lceil 13/3 \rceil = 5$.
+The claim is false. Take the vertices $0, \dots, 7$ and the edges $03, 04, 05, 07, 13, 15, 16, 17,
+24, 25, 26, 27, 34, 36, 46, 57$. This graph is $4$-regular, so $A$ and $N(A)$ are all $8$ vertices.
+Here $f = 4$ and the smallest $\mathrm{even}(v)$ is $4$, so the right side is
+$\lceil 17/3 \rceil = 6$. The graph is still a counterexample if $\mathrm{even}(v)$ does not count
+$v$ itself: then the right side is $\lceil 14/3 \rceil = 5$.
 -/
 @[category research solved, AMS 5]
 theorem conjecture55 :
