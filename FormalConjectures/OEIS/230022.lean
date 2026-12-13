@@ -27,7 +27,7 @@ distinct counts. For instance, the counts $2,1,1$ for $n = 3$ give $a(3) = 2$.
 - [A230022](https://oeis.org/A230022)
 - [A000720](https://oeis.org/A000720)
 - Z.-W. Sun, [Problems on combinatorial properties of primes](https://arxiv.org/abs/1402.6641),
-  Conjecture 2.10.
+  Conjecture 2.10 for part (i).
 -/
 
 @[expose] public section
@@ -81,6 +81,13 @@ We square both sides of $a(n) \ge \sqrt{n-1}$, which are nonnegative.
 @[category research open, AMS 11]
 theorem conjecture_1 (n : ℕ) (hn : 0 < n) :
     n - 1 ≤ a n ^ 2 ∧ (a n ^ 2 = n - 1 → n = 2 ∨ n = 26) := by
+  sorry
+
+/--
+"(ii) The sequence contains all positive integers."
+-/
+@[category research open, AMS 11]
+theorem conjecture_2 (m : ℕ) (hm : 0 < m) : ∃ n : ℕ, 0 < n ∧ a n = m := by
   sorry
 
 end OeisA230022
