@@ -129,7 +129,8 @@ with $K(n)$ as in the module docstring. Equivalently, for every $c > 0$ we have
 $F(c\log n, n) < 2$ for infinitely many $n$. In particular
 $\liminf F(c\log n, n) \leq 2$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem erdos_420.variants.log_frequently_lt_two :
     ∀ c > (0 : ℝ), ∃ᶠ n : ℕ in atTop, F (fun m ↦ c * Real.log m) n < 2 := by
   sorry
@@ -140,7 +141,8 @@ $$K(n) > \frac{\log n \cdot \log\log n \cdot \log\log\log\log n}{9(\log\log\log 
 with $K(n)$ as in the module docstring. Equivalently,
 $F(f,n) < 2$ for infinitely many $n$, where $f(n)$ is the right-hand side.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem erdos_420.variants.rankin_frequently_lt_two :
     ∃ᶠ n : ℕ in atTop, F (fun m ↦ Real.log m * Real.log (Real.log m) *
       Real.log (Real.log (Real.log (Real.log m))) /

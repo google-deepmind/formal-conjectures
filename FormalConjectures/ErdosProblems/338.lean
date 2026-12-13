@@ -161,7 +161,8 @@ theorem erdos_338.variants.lowerDensity_pos :
 Bateman observed that for $h \geq 3$ the set $A = \{1\} \cup \{x > 0 : h \mid x\}$ is a basis of
 order $h$ with no restricted order.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_338.variants.bateman (h : ℕ) (hh : 3 ≤ h) :
     basisOrder (insert 1 {x : ℕ | 0 < x ∧ h ∣ x}) = h ∧
       ¬ ∃ t, HasRestrictedOrder (insert 1 {x : ℕ | 0 < x ∧ h ∣ x}) t := by
@@ -170,7 +171,8 @@ theorem erdos_338.variants.bateman (h : ℕ) (hh : 3 ≤ h) :
 /--
 Kelly [Ke57] showed that any basis of order $2$ has restricted order at most $4$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_338.variants.kelly (A : Set ℕ) (hA : HasOrder A 2) : HasRestrictedOrder A 4 := by
   sorry
 
@@ -178,7 +180,8 @@ theorem erdos_338.variants.kelly (A : Set ℕ) (hA : HasOrder A 2) : HasRestrict
 Kelly [Ke57] showed that any basis of order $2$ with positive lower density has restricted order
 at most $3$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_338.variants.kelly_lowerDensity (A : Set ℕ) (hA : HasOrder A 2)
     (hd : 0 < A.lowerDensity) : HasRestrictedOrder A 3 := by
   sorry
@@ -324,7 +327,8 @@ The set of squares has order $4$ and restricted order $5$ (see [Pa33]).
 Here $0$ is a square. The order is $4$ by Lagrange's four-square theorem, and is not $3$ because
 no integer $\equiv 7 \pmod 8$ is a sum of three squares.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_338.variants.squares :
     basisOrder (Set.range fun k : ℕ ↦ k ^ 2) = 4 ∧
       restrictedOrder (Set.range fun k : ℕ ↦ k ^ 2) = 5 := by
@@ -350,7 +354,8 @@ finite restricted order, equal to $2^{k-2}+k-1$. The finiteness matters: without
 example `Erdos338.erdos_338.variants.bateman` would already give the bound. For $k = 2$ the bound
 is $2$, and $A = \{1\} \cup \{x : 2 \mid x\}$ works.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_338.variants.hegyvari_hennecart_plagne :
     ∀ k : ℕ, 2 ≤ k → ∃ A : Set ℕ,
       basisOrder A = k ∧ restrictedOrder A = (2 ^ (k - 2) + k - 1 : ℕ) := by

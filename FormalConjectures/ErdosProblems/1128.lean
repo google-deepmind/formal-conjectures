@@ -102,7 +102,8 @@ This is the unpublished result of Prikry and Mills (1978). The proof proceeds by
 transfinite induction along $\omega_1$, which has uncountable cofinality, ensuring
 every countable box is non-monochromatic.
 -/
-@[category research solved, AMS 3 5]
+@[category research solved, AMS 3 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000074"]
 theorem erdos_1128.prikryMills :
     ∃ (X : Type) (_ : #X = aleph 1) (f : X → X → X → Fin 2),
       ∀ (A₁ B₁ C₁ : Set X),
@@ -177,7 +178,8 @@ This is the content of the Prikry–Mills theorem (1978, unpublished), stated
 using Lean's ordinal type `{o : Ordinal // o < ω_ 1}` as the
 representation of $\omega_1$.
 -/
-@[category research solved, AMS 3 5]
+@[category research solved, AMS 3 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000074"]
 theorem erdos_1128.variants.prikryMills_explicit :
     ∃ (f : {o : Ordinal // o < ω_ 1} →
            {o : Ordinal // o < ω_ 1} →
