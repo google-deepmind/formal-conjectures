@@ -52,8 +52,8 @@ Artin's conjecture would follow.
 - [LMS14](https://arxiv.org/pdf/1112.4816) Lenstra, H.W. et al. "Character sums for primitive root densities" _arXiv:1112.4816_ [math.NT] (2014).
 - [OAI26] OpenAI, *The extended Riemann hypothesis for Dedekind zeta functions*, OpenAI Math
   Release preprint (11 December 2026, not yet refereed),
-  [github.com/openai/math](https://github.com/openai/math) (commit 0a7d702), Lean theorem
-  `ERH.extended_riemann_hypothesis`.
+  [preprint](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf), Lean theorem
+  `ERH.extended_riemann_hypothesis` in [FormalConjectures.lean](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean).
 - [Ho67] Hooley, C. "On Artin's conjecture." _Journal für die reine und angewandte Mathematik_ 225 (1967): 209-220.
 -/
 
