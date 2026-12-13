@@ -59,9 +59,12 @@ is equivalent to the inequality being violated by some no-signalling behavior.
   violation by a finite-dimensional quantum behavior, so 26.B is insensitive to this choice.
 - Facets are expressed through affine dimensions: the face cut out by the inequality has
   `Module.finrank` of its `vectorSpan` exactly one less than that of the local polytope.
-- Problem 26.A is stated in support-function form: the negative answer exhibits a Bell
-  functional whose quantum value exceeds the value of every behavior obtained from pure states,
-  local dimension $K$ and projective measurements.
+- Problem 26.A defines `pureProjectiveSet` using pure states, local dimension $K$, and complete
+  projective measurements with nonzero outcome projectors (so on $\mathbb{C}^K$ every projector
+  has rank one). The theorem `oqp26a` states the negative answer for a quantum behavior on the
+  relative boundary of $Q$ (`intrinsicFrontier`) and in the relative interior of $P$
+  (`intrinsicInterior`), while `oqp26a.variants.bell_functional` records the related
+  support-function separation by a Bell functional.
 
 *References:*
 - Open Quantum Problems, Problem 26:
@@ -146,12 +149,12 @@ def quantumSet (N M K : ℕ) : Set (Behavior N M K) :=
     IsDensityMatrix ρ ∧ (∀ i x, IsPOVM (E i x)) ∧ p = quantumBehavior ρ E}
 
 /-- Behaviors realized with pure states on local Hilbert spaces of dimension `K` and complete
-projective measurements, as in Problem 26.A. -/
+projective (von Neumann) measurements with nonzero outcome projectors, as in Problem 26.A. -/
 def pureProjectiveSet (N M K : ℕ) : Set (Behavior N M K) :=
   {p | ∃ (ψ : ((i : Fin N) → Fin K) → ℂ)
     (E : (i : Fin N) → Fin M → Fin K → Matrix (Fin K) (Fin K) ℂ),
     ∑ α, star (ψ α) * ψ α = 1 ∧ (∀ i x, IsPOVM (E i x)) ∧
-    (∀ i x a, E i x a * E i x a = E i x a) ∧
+    (∀ i x a, E i x a * E i x a = E i x a) ∧ (∀ i x a, E i x a ≠ 0) ∧
     p = quantumBehavior (d := fun _ => K) (vecMulVec ψ (star ψ)) E}
 
 /-- The value $\sum_{x,a} \beta(x, a) \, p(a \mid x)$ of a Bell functional on a behavior. -/
@@ -255,12 +258,25 @@ theorem chsh_isLocalBound : IsLocalBound chsh 2 := by
 
 /-! ### Main statements -/
 
-/-- **Problem 26.A, negative answer** (Vértesi–Pál 2008). There is a bipartite two-outcome Bell
-functional whose quantum value exceeds its value on every behavior realized with pure states,
-qubits and projective measurements. -/
+/-- **Problem 26.A, negative answer** (Vértesi–Pál 2008). There is a bipartite two-outcome
+quantum behavior on the relative boundary of the quantum set and in the relative interior of
+the no-signalling polytope that cannot be realized with a pure two-qubit state and complete
+projective measurements. -/
+@[category research solved, AMS 52 81]
+theorem oqp26a : ∃ (M : ℕ) (q : Behavior 2 M 2),
+    q ∈ quantumSet 2 M 2 ∧
+    q ∈ intrinsicFrontier ℝ (quantumSet 2 M 2) ∧
+    q ∈ intrinsicInterior ℝ (noSignallingSet 2 M 2) ∧
+    q ∉ pureProjectiveSet 2 M 2 := by
+  sorry
+
+/-- **Support-function separation for Problem 26.A** (Vértesi–Pál 2008). There is a bipartite
+two-outcome Bell functional whose quantum value exceeds its value on every behavior realized
+with pure two-qubit states and complete projective measurements. -/
 @[category research solved, AMS 81]
-theorem oqp26a : ∃ (M : ℕ) (β : Behavior 2 M 2), ∃ q ∈ quantumSet 2 M 2,
-    ∀ q' ∈ pureProjectiveSet 2 M 2, bellValue β q' < bellValue β q := by
+theorem oqp26a.variants.bell_functional : ∃ (M : ℕ) (β : Behavior 2 M 2),
+    ∃ q ∈ quantumSet 2 M 2,
+      ∀ q' ∈ pureProjectiveSet 2 M 2, bellValue β q' < bellValue β q := by
   sorry
 
 /-- **Problem 26.A for two dichotomic observables per site** (Masanes 2005). In the
@@ -283,8 +299,9 @@ theorem oqp26b_tripartite : ∃ (β : Behavior 3 2 2) (L : ℝ), IsProperTight �
 /-- **Problem 26.B, bipartite case (open).** Is every proper tight Bell inequality of a
 bipartite scenario violated by some quantum behavior? -/
 @[category research open, question, AMS 52 81]
-theorem oqp26b_bipartite (M K : ℕ) (hM : 2 ≤ M) (hK : 2 ≤ K) (β : Behavior 2 M K) (L : ℝ)
-    (h : IsProperTight β L) : ∃ q ∈ quantumSet 2 M K, L < bellValue β q := by
+theorem oqp26b_bipartite :
+    ∀ (M K : ℕ), 2 ≤ M → 2 ≤ K → ∀ (β : Behavior 2 M K) (L : ℝ),
+      IsProperTight β L → ∃ q ∈ quantumSet 2 M K, L < bellValue β q := by
   sorry
 
 end OpenQuantumProblem26
