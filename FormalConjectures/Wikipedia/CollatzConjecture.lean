@@ -54,6 +54,8 @@ public import FormalConjecturesUtil
 * [Ban26] Banthia, Rahil, Explicit positive density for Collatz convergence at
   $1/2^{2^{2^{116}}}$. Lean formalization (2026).
   [GitHub](https://github.com/anotb/collatz-density-116)
+* [Ban26b] Banthia, Rahil, Collatz density by additive routing. Lean formalization (2026).
+  [GitHub](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502)
 -/
 
 @[expose] public section
@@ -149,6 +151,19 @@ Davis (2026) [Da26, §7].
 @[category research solved, AMS 11 37,
   formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000043"]
 theorem hasLogTimeDensity_116 : HasLogTimeDensity (1 / 2 ^ 2 ^ 2 ^ 116) := by
+  sorry
+
+/--
+Banthia (2026) [Ban26b] improved the constant in `hasLogTimeDensity_116` to $1/2^{2^{2560}}$,
+with a Lean proof. The proof counts odd $n$ in $(N/5, N)$ and also bounds the number of
+accelerated steps; this is the ordinary-step consequence. The seed for the fixed binary time
+argument is found by additive routing: blocks of $62$ inverse steps give translations whose
+difference set covers the residues modulo $3^q$, and the Plünnecke–Ruzsa inequality controls
+the growth of the reachable classes.
+-/
+@[category research solved, AMS 11 37,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000034"]
+theorem hasLogTimeDensity_two_pow_two_pow_2560 : HasLogTimeDensity (1 / 2 ^ 2 ^ 2560) := by
   sorry
 
 /--
