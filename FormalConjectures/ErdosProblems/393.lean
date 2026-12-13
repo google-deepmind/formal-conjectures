@@ -32,8 +32,9 @@ public import FormalConjectures.Wikipedia.ABC
   [arXiv:2204.08423](https://arxiv.org/abs/2204.08423)
 - [Lu02] Luca, Florian, *The Diophantine equation $P(x)=n!$ and a result of M. Overholt*.
   Glas. Mat. Ser. III 37 (2002), 269-273.
-- [OAI26] OpenAI, *The abc conjecture*, OpenAI Math Release preprint (December 2026, not yet
-  refereed), [github.com/openai/math](https://github.com/openai/math) (commit 0a7d702).
+- [OAI26] OpenAI, *The abc conjecture*, OpenAI Math Release preprint (11 December 2026, not
+  yet refereed), [preprint](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf),
+  [Lean development](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean).
 - [OEIS A388302](https://oeis.org/A388302): the values $f(n)$ for $n \geq 2$.
 -/
 
