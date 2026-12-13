@@ -87,4 +87,33 @@ theorem graceful_tree_conjecture {V : Type*} [Fintype V] [DecidableEq V]
                   rw [← Int.natAbs_neg, neg_sub]⟩) = Finset.Icc 1 m := by
   sorry
 
+/--
+A caterpillar is a tree with a path that dominates every vertex: each vertex either lies on the
+path or is adjacent to a vertex on it. For trees this is the same as requiring that removing all
+leaves leaves a path.
+-/
+@[category API, AMS 5]
+def IsCaterpillar {V : Type*} (T : SimpleGraph V) : Prop :=
+  ∃ (u v : V) (w : T.Walk u v), w.IsPath ∧ ∀ x : V, x ∈ w.support ∨ ∃ y ∈ w.support, T.Adj x y
+
+/--
+Rosa (1967): every caterpillar is graceful.
+
+[Ro67] Rosa, A., "On certain valuations of the vertices of a graph", Theory of Graphs
+(Internat. Sympos., Rome, 1966), Gordon and Breach, New York (1967), 349-355.
+-/
+@[category research solved, AMS 5]
+theorem graceful_tree_conjecture.variants.caterpillar {V : Type*} [Fintype V] [DecidableEq V]
+    (T : SimpleGraph V) [DecidableRel T.Adj] (hT : T.IsTree) (hc : IsCaterpillar T) :
+    let m := T.edgeFinset.card
+    ∃ f : V → ℕ,
+      Function.Injective f ∧
+      (∀ v, f v ≤ m) ∧
+      T.edgeFinset.image (fun e =>
+        e.lift ⟨fun u v => Int.natAbs ((f u : ℤ) - (f v : ℤ)),
+                fun u v => by
+                  show ((f u : ℤ) - f v).natAbs = ((f v : ℤ) - f u).natAbs
+                  rw [← Int.natAbs_neg, neg_sub]⟩) = Finset.Icc 1 m := by
+  sorry
+
 end GracefulLabeling
