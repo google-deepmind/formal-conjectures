@@ -28,12 +28,11 @@ by *Simone Costa, Stefano Della Fiore*
 
 @[expose] public section
 
-open scoped Classical
-
 namespace Arxiv.«2205.12017»
 
 variable {G : Type*} [AddCommGroup G]
 
+open Classical in
 /--
 A finite subset `A` of an abelian group is `t`-weak sequenceable if its elements can be listed as
 `a₁, …, aₖ` so that the partial sums `s₀ = 0, s₁ = a₁, …, sₖ = a₁ + ⋯ + aₖ` satisfy `sᵢ ≠ sⱼ`
