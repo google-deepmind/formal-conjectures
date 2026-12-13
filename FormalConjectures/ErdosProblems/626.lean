@@ -126,6 +126,7 @@ theorem erdos_626.parts.ii :
       Tendsto (fun n : ℕ ↦ Real.log (h m n : ℝ) / Real.log n) atTop (𝓝 L) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős [Er59b] proved that
 $$\lim_{n\to\infty}\frac{\log h^{(m)}(n)}{\log n} \gg \frac{1}{m}.$$
@@ -133,19 +134,22 @@ The existence of the limit is open, so we state the lower bound for the lower li
 an absolute constant $c > 0$ such that for every $m \geq 1$ and $\varepsilon > 0$, eventually
 $h^{(m)}(n) \geq n^{c/m - \varepsilon}$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55c007b76cdfda157451546dcc1f8b924cd7c1e1/proofs/Erdos626_GirthChromatic/Bridge_Erdos626_GirthChromatic.lean"]
 theorem erdos_626.variants.h_lower :
     ∃ c > (0 : ℝ), ∀ m : ℕ, 1 ≤ m → ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       (n : ℝ) ^ (c / (m : ℝ) - ε) ≤ (h m n : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős [Er59b] proved that for odd $m$
 $$\lim_{n\to\infty}\frac{\log h^{(m)}(n)}{\log n} \leq \frac{2}{m+1}.$$
 The existence of the limit is open, so we state the bound for the upper limit: for every
 $\varepsilon > 0$, eventually $h^{(m)}(n) \leq n^{2/(m+1) + \varepsilon}$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55c007b76cdfda157451546dcc1f8b924cd7c1e1/proofs/Erdos626_GirthChromatic/Bridge_Erdos626_GirthChromatic.lean"]
 theorem erdos_626.variants.h_upper_odd :
     ∀ m : ℕ, Odd m → ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       (h m n : ℝ) ≤ (n : ℝ) ^ (2 / ((m : ℝ) + 1) + ε) := by
