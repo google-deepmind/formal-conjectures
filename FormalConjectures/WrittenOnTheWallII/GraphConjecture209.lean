@@ -78,7 +78,7 @@ vertices attaining that maximum.
 This conjecture is false. The counterexample family in the module docstring
 satisfies the premise and has no Hamiltonian path.
 -/
-@[category research solved, AMS 5, formal_proof using formal_conjectures at
+@[category research solved, AMS 5, formal_proof using lean4 at
   "https://github.com/infinityscroll/formal-conjectures/blob/5780128350a91f732ca1cacc439d59d25976206e/FormalConjectures/WrittenOnTheWallII/GraphConjecture209Counterexample.lean"]
 theorem conjecture209 : answer(False) ↔
     ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α]
