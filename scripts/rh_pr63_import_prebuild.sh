@@ -87,9 +87,8 @@ LEAN
 lean "$AUDIT" > "$AUDIT_LOG" 2>&1
 python3 scripts/verify_rh_overlay_axioms.py "$AUDIT" "$AUDIT_LOG"
 
-# Reuse the certified near-log-two window as an actual Mathlib RH input.
-# The large-window obligation remains visible in the official target.
-bash "$ROOT/scripts/rh_pr63_proved_window_prebuild.sh" "$OUT"
+# Check the conditional window bridge using the same V13 dependencies.
+bash "$ROOT/scripts/rh_pr63_proved_window_prebuild.sh" "$OUT" "$ORDER"
 
 # Canary: native Lake must find all imported .olean files without custom paths.
 unset LEAN_PATH

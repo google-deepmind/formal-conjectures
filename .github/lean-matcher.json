@@ -1,0 +1,30 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "lean",
+      "pattern": [
+        {
+          "regexp": "^(error|warning)(?:\\([^)]+\\))?:\\s+(.+\\.lean):(\\d+):(\\d+):\\s*(.*)$",
+          "file": 2,
+          "line": 3,
+          "column": 4,
+          "severity": 1,
+          "message": 5
+        }
+      ]
+    },
+    {
+      "owner": "lean-file",
+      "pattern": [
+        {
+          "regexp": "^(.+\\.lean):(\\d+):(\\d+):\\s*(error|warning)(?:\\([^)]+\\))?:\\s*(.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      ]
+    }
+  ]
+}

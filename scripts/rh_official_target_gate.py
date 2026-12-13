@@ -147,7 +147,11 @@ def main(argv: list[str] | None = None) -> int:
         }
         args.receipt.parent.mkdir(parents=True, exist_ok=True)
         args.receipt.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        print(f"RH_EXACT_HEAD={data['head_sha']} RH_SOURCE_SHA256={data['source_sha256']}")
         print(f"RH_DIRECT_SOURCE_DISPOSITION={status}")
+        if status == "OFFICIAL_RH_PLACEHOLDER" and os.environ.get("GITHUB_ACTIONS") == "true":
+            print(f"::error file={OFFICIAL}::{THEOREM} contains a placeholder. "
+                  "The official proof check stopped before compilation of this declaration.")
         return 0 if status == "DIRECT_SOURCE_READY_FOR_COMPILATION" else 1
     if args.log is None or args.lean_exit is None:
         p.error("--log and --lean-exit are required for compilation classification")

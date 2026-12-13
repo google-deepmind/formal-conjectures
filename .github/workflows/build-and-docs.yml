@@ -95,10 +95,9 @@ jobs:
       # `site` builds the website and the literate source pages. Rendering the
       # literate pages alone takes longer than the Lean build, and a pull
       # request cannot deploy the result: the `deploy` job below is restricted
-      # to `main` and `-webtest` branches. So a pull request skips it, and it
-      # runs in the merge queue and on `main`, which is where breaking it
-      # would matter. A pull request that changes the site itself still builds
-      # it, so the author sees the failure before the queue does.
+      # to upstream `main` and fork `-webtest` branches. Build the site in
+      # the merge queue and on `main`. A pull request that changes the site
+      # also builds it, so the author sees failures before the queue does.
       - name: Detect build mode
         id: mode
         env:
@@ -200,10 +199,7 @@ jobs:
 
       - name: Begin Lean problem matcher
         if: steps.mode.outputs.website_only != 'true'
-        uses: leanprover-community/gh-problem-matcher-wrap@65a654fcdf7b64ff7633bc7a558f7b46d59a27bf # master
-        with:
-          action: add
-          linters: lean
+        run: echo "::add-matcher::.github/lean-matcher.json"
 
       - name: Build ForMathlib, utilities, and test
         if: steps.mode.outputs.website_only != 'true'
@@ -219,10 +215,9 @@ jobs:
 
       - name: End Lean problem matcher
         if: always() && steps.mode.outputs.website_only != 'true'
-        uses: leanprover-community/gh-problem-matcher-wrap@65a654fcdf7b64ff7633bc7a558f7b46d59a27bf # master
-        with:
-          action: remove
-          linters: lean
+        run: |
+          echo "::remove-matcher owner=lean::"
+          echo "::remove-matcher owner=lean-file::"
 
       # Documentation can rebuild problem modules with different traces in
       # .lake/build. Save the Lean cache before entering that build context.
@@ -424,7 +419,8 @@ jobs:
   # Deployment job
   deploy:
     if: >-
-      github.ref == 'refs/heads/main' ||
+      (github.repository == 'google-deepmind/formal-conjectures' &&
+       github.ref == 'refs/heads/main') ||
       (github.repository != 'google-deepmind/formal-conjectures' &&
        endsWith(github.ref_name, '-webtest'))
     environment:

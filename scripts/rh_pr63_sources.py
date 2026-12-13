@@ -139,6 +139,27 @@ def provider_digest():
     return result.hexdigest()
 
 
+def check_shared_modules(previous, current):
+    """Reject a change of source precedence before replacing any compiled artifact."""
+    def entries(path):
+        result = {}
+        for line in path.read_text().splitlines():
+            name, source, digest, closure = line.split("\t")
+            if name in result:
+                raise ValueError(f"duplicate module {name} in {path}")
+            result[name] = (source, digest, closure)
+        return result
+
+    old, new = entries(previous), entries(current)
+    common = old.keys() & new.keys()
+    if not common:
+        raise ValueError("no shared modules between initial and window plans")
+    for name in sorted(common):
+        if old[name] != new[name]:
+            raise ValueError(f"source or dependency changed for {name}: {old[name]} -> {new[name]}")
+    print(f"SHARED_MODULES_VERIFIED={len(common)}")
+
+
 def compile_plan(order, out):
     provider_sha = provider_digest()
     compiled = reused = 0
@@ -171,18 +192,26 @@ def main():
     planner = commands.add_parser("plan")
     planner.add_argument("--critical-line", action="store_true",
                          help="use the four c > 0 Gamma sources needed at c = 1/2")
-    group = planner.add_mutually_exclusive_group(required=True)
-    group.add_argument("--target", action="append")
-    group.add_argument("--targets-from", type=Path, help="include every flat .lean module in this directory")
+    planner.add_argument("--target", action="append")
+    planner.add_argument("--targets-from", type=Path, help="include every flat .lean module in this directory")
     planner.add_argument("roots", type=Path, nargs="+", help="highest priority first")
     build = commands.add_parser("compile")
     build.add_argument("order", type=Path)
     build.add_argument("out", type=Path)
+    build.add_argument("--shared-with", type=Path,
+                       help="require shared imports to have the same source and closure as the earlier plan")
     args = p.parse_args()
     if args.command == "compile":
+        if args.shared_with:
+            check_shared_modules(args.shared_with, args.order)
         compile_plan(args.order, args.out)
         return
-    targets = args.target or sorted(p.stem for p in args.targets_from.glob("*.lean"))
+    targets = []
+    if args.targets_from:
+        targets = sorted(path.stem for path in args.targets_from.glob("*.lean"))
+        if not targets:
+            p.error(f"no Lean modules in {args.targets_from}")
+    targets.extend(args.target or [])
     if not targets:
         p.error("empty set of target modules")
     if args.critical_line:

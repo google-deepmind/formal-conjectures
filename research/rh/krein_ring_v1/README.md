@@ -36,8 +36,10 @@ tree. The tree is `formal-conjectures` `AEGISOverlay` plus the PR #693 versions 
 - **L = 21/20** (`../krein_L105_v1`): kernel run complete (133 batch modules). `RHWindowL105FinalV1`
   compiles with the standard axioms: every window `L < 21/40` has the arithmetic sign, and RH
   follows from the sign on the windows `L ≥ 21/40`.
-  - `tools/design105F.json` (209 KB) is not committed. Regenerate it with
-    `python3 sweep.py && python3 minN.py && python3 deg16.py`; these are exact Fraction
-    computations and deterministic.
+
+The later [L105 replay instructions](../krein_L105_v1/README.md#design)
+give the complete generation order, including the signed tail. The closed
+assembly now proves the endpoint `L = 21/40` and requires the signs for
+`L > 21/40` to conclude RH.
 
 Not RH. Every result is for a fixed support width. AUTHORITY_EFFECT = NONE.

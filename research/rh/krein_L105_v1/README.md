@@ -1,8 +1,11 @@
 # The L = 21/20 Krein window
 
-Target: nonnegativity of the zeta zero quadratic on every moment-zero packet of logarithmic
-half-width `r` with `2r < 21/20`. It goes through `RHKreinZetaBridgeV1.certificate_zero_quadratic_nonneg`
-with `m = 0`.
+For moment-zero packets of logarithmic half-width `r` with `2r ≤ 21/20`,
+[`RHWindowL105ClosedV1`](RHWindowL105ClosedV1.lean) includes the endpoint.
+Use `window_le` for `L ≤ 21/40`. Its `rh_of_strict_windows` requires
+`∀ L : ℝ, 21 / 40 < L → WindowArithmeticNonpositiveV1 L`.
+The earlier `RHKreinZetaBridgeV1.certificate_zero_quadratic_nonneg` with
+`m = 0` covers the strict interior.
 
 The certificate is the SVD-regularized LP solution `krein_lp_L1.05_svd.json`: 399 hats at
 `u_k = 21/20 + (k+1)/50` and five `δ` terms. Its coefficients are taken as the exact dyadic values
@@ -42,9 +45,14 @@ are 4517 pieces, and every piece passes in the mirror. Each cell carries its own
 `tools/gen105.py` writes 116 batch modules with one `decide +kernel` per wide cell.
 The historical assembly remains pinned by `consolidated_v1/manifest.json`. The L105 workflow
 generates the shorter assembly at `signed/RHKreinL105AllV1.lean` and selects it before the
-historical source. After generating the design, run these commands from this directory.
+historical source. From a clean working copy of this directory, follow the
+[L105 workflow](../../../.github/workflows/rh-krein-l105-coefficient-binding.yml)
+to regenerate the design and signed assembly in order.
 
 ```sh
+python3 tools/sweep.py
+python3 tools/minN.py
+python3 tools/deg16.py
 python3 tools/gen105.py 200
 python3 tools/resplit.py --heavy-cells
 python3 tools/genall105.py --signed-tail
@@ -59,7 +67,9 @@ finite interval and the check at 3000. Generating the files alone does not prove
 
 ## Build
 
-The bridge requires the PR #693 versions of `WeilFixedLineGammaXSpaceV10`,
+Use `scripts/rh_pr63_sources.py plan --critical-line` from the repository root.
+The workflow stages four `.lean.src` files from `research/rh/aegis_source_4f93fff/lean`
+together in `.lake/rh-critical-line`. These take precedence over the port versions of `WeilFixedLineGammaXSpaceV10`,
 `WeilFixedLineCompletedGammaV10`, `WeilFixedLineGammaFubiniV10` and
 `WeilFixedLineGammaAssemblyV10`. The `0 < c` hypothesis there replaces `1 < c`.
 
@@ -96,7 +106,7 @@ Re Q(g) = (1 / (2π)) ∫ Fcert(t) · Nr(g,t) / (t² + 1/4)² dt.
 `window_le` proves the arithmetic sign for every `L ≤ 21/40`.
 `rh_of_strict_windows` still requires the signs at every larger width.
 
-## Status at this commit (2026-10-05)
+## Historical full assembly (2026-10-05)
 
 - Kernel run complete: all 133 batch modules (116 batches; cells 12 and 13 split into 17
   sub-files by `tools/resplit.py`, every sub-cell re-checked in the exact mirror `tools/split.py`
@@ -107,4 +117,4 @@ Re Q(g) = (1 / (2π)) ∫ Fcert(t) · Nr(g,t) / (t² + 1/4)² dt.
 - The batch modules are not committed. Regenerate them with `tools/gen105.py` and
   `tools/resplit.py` from `tools/design105F.json` (see Design).
 
-The windows `L ≥ 21/40` are not proved. Not RH. AUTHORITY_EFFECT = NONE.
+The closed assembly above covers equality. The strict larger-window hypothesis remains open.

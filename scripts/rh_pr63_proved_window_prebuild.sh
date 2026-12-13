@@ -6,14 +6,13 @@
 set -euo pipefail
 ROOT="$(pwd)"
 OUT="$1"
+PRIOR="${2:?supply the initial PR606 or direct V13 plan}"
 WINDOW_SHA="2c3d041b633147ec97c7ef753aa9d157a47bb9f5"
 WBASE="$ROOT/.aegis-window/sovereign-omega-v2/formal/bridges/lean"
 BASE="$ROOT/.aegis-base/sovereign-omega-v2/formal/bridges/lean"
 SRC="$ROOT/AegisRH/PR606/Source"
 COMPAT="$ROOT/AegisRH/PR606/Compat"
 LOCAL="$ROOT/AegisRH/PR606"
-if [[ -v RH_WINDOW_SRC_OVERRIDE ]]; then SRC="$RH_WINDOW_SRC_OVERRIDE"; fi
-if [[ -v RH_WINDOW_COMPAT_OVERRIDE ]]; then COMPAT="$RH_WINDOW_COMPAT_OVERRIDE"; fi
 OVERLAY="$ROOT/AEGISOverlay"
 WIN="$ROOT/AegisRH/SmallWindow"
 WORKTMP="${RUNNER_TEMP:-${TMPDIR:-/tmp}}"
@@ -30,7 +29,7 @@ python3 "$ROOT/scripts/rh_pr63_sources.py" plan --critical-line --target RHSmall
   "$WIN" "$OVERLAY" "$COMPAT" "$SRC" "$LOCAL" "$WBASE" "$BASE" > "$ORDER"
 BASE_LEAN_PATH="$(lake env printenv LEAN_PATH)"
 export LEAN_PATH="$OUT:$WIN:$OVERLAY:$COMPAT:$SRC:$LOCAL:$WBASE:$BASE:$ROOT:$ROOT/.li/.lake/build/lib/lean:$BASE_LEAN_PATH"
-python3 "$ROOT/scripts/rh_pr63_sources.py" compile "$ORDER" "$OUT"
+python3 "$ROOT/scripts/rh_pr63_sources.py" compile "$ORDER" "$OUT" --shared-with "$PRIOR"
 
 cat > "$AUDIT" <<'LEAN'
 import RHSmallWindowCanonicalJoinV1

@@ -204,6 +204,14 @@ class L105WorkflowContractTests(unittest.TestCase):
             self.assertNotEqual(missing.returncode, 0)
             self.assertIn("L105_SIGNED_PREFIX_MISMATCH", missing.stderr)
 
+    def test_documented_generation_matches_workflow(self):
+        root = WORKFLOW.parents[2] / "research/rh/krein_L105_v1"
+        readme = (root / "README.md").read_text()
+        commands = re.findall(r'^python3 tools/(.*)$', readme, re.MULTILINE)
+        steps = re.findall(r'python3 "\$TOOLS/([^"]+)"([^|\n]*)\| tee evidence-l105/', self.source)
+        self.assertTrue(steps)
+        self.assertEqual(commands, [(tool + args).strip() for tool, args in steps])
+
     def test_closed_window_uses_both_predecessors(self):
         root = WORKFLOW.parents[2] / "research/rh/krein_L105_v1"
         imports = (root / "RHWindowL105ClosedV1.lean").read_text().splitlines()

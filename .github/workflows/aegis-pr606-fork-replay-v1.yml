@@ -15,6 +15,7 @@ on:
       - 'scripts/rh_pr63_sources.py'
       - 'scripts/rh_pr63_proved_window_prebuild.sh'
       - 'scripts/test_rh_pr63_sources.py'
+      - 'scripts/rh_pr63_lean_tests.py'
       - 'scripts/rh_official_target_gate.py'
       - 'scripts/test_rh_official_target_gate.py'
       - 'scripts/verify_rh_overlay_axioms.py'
@@ -31,6 +32,7 @@ on:
       - 'scripts/rh_pr63_sources.py'
       - 'scripts/rh_pr63_proved_window_prebuild.sh'
       - 'scripts/test_rh_pr63_sources.py'
+      - 'scripts/rh_pr63_lean_tests.py'
       - 'scripts/rh_official_target_gate.py'
       - 'scripts/test_rh_official_target_gate.py'
       - 'scripts/verify_rh_overlay_axioms.py'
@@ -97,6 +99,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           test "$(git -C .aegis-base rev-parse HEAD)" = "$AEGIS_BASE_SHA"
           test "$(git -C .li rev-parse HEAD)" = "$LI_PROVIDER_SHA"
           test "$(git -C .li hash-object Hadamard/General/Factorization.lean)" = "$LI_FACTORIZATION_BLOB"
@@ -119,6 +122,9 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           lake exe cache get
           lean --version
+
+      - name: Run PR606 import and cache integration tests with the pinned Lean
+        run: python3 scripts/rh_pr63_lean_tests.py -v
 
       - name: Restore exact Li provider build
         id: li-cache
@@ -187,31 +193,35 @@ jobs:
         run: |
           set -euo pipefail
           BASE="$GITHUB_WORKSPACE/.aegis-base/sovereign-omega-v2/formal/bridges/lean"
-          SRC="$GITHUB_WORKSPACE/AegisRH/PR606/Source"
-          COMPAT="$GITHUB_WORKSPACE/AegisRH/PR606/Compat"
+          LOCAL="$GITHUB_WORKSPACE/AegisRH/PR606"
+          SRC="$LOCAL/Source"
+          COMPAT="$LOCAL/Compat"
           OUT="$GITHUB_WORKSPACE/.lake/aegis-pr606"
           mkdir -p "$OUT"
 
-          python3 scripts/rh_pr63_sources.py plan --critical-line --targets-from "$SRC" \
-            "$COMPAT" "$SRC" "$BASE" > "$GITHUB_WORKSPACE/.pr606-order.txt"
+          python3 scripts/rh_pr63_sources.py plan --critical-line --targets-from "$SRC" --target V13Scratch \
+            "$COMPAT" "$SRC" "$LOCAL" "$BASE" > "$GITHUB_WORKSPACE/.pr606-order.txt"
 
+      # The plan includes every selected source, its transitive imports, Lean,
+      # manifests and the Li revision. Compile also checks the actual binaries.
       - name: Restore incremental PR606 fork closure cache
         id: pr606-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/aegis-pr606
-          key: pr606-fork-v3-${{ runner.os }}-${{ runner.arch }}-${{ env.AEGIS_HEAD_SHA }}-${{ env.LI_PROVIDER_SHA }}-${{ env.MATHLIB_SHA }}-${{ github.event.pull_request.head.sha || github.sha }}
+          key: pr606-fork-v4-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.pr606-order.txt', 'scripts/rh_pr63_sources.py') }}
 
       - name: Compile full PR606 fork closure
         shell: bash
         run: |
           set -euo pipefail
           BASE="$GITHUB_WORKSPACE/.aegis-base/sovereign-omega-v2/formal/bridges/lean"
-          SRC="$GITHUB_WORKSPACE/AegisRH/PR606/Source"
-          COMPAT="$GITHUB_WORKSPACE/AegisRH/PR606/Compat"
+          LOCAL="$GITHUB_WORKSPACE/AegisRH/PR606"
+          SRC="$LOCAL/Source"
+          COMPAT="$LOCAL/Compat"
           OUT="$GITHUB_WORKSPACE/.lake/aegis-pr606"
           BASE_LEAN_PATH="$GITHUB_WORKSPACE/.li/.lake/build/lib/lean:$(lake env printenv LEAN_PATH)"
-          export LEAN_PATH="$OUT:$COMPAT:$SRC:$BASE:$BASE_LEAN_PATH"
+          export LEAN_PATH="$OUT:$COMPAT:$SRC:$LOCAL:$BASE:$BASE_LEAN_PATH"
 
           python3 scripts/rh_pr63_sources.py compile "$GITHUB_WORKSPACE/.pr606-order.txt" "$OUT"
 
@@ -220,33 +230,36 @@ jobs:
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/aegis-pr606
-          key: pr606-fork-v3-${{ runner.os }}-${{ runner.arch }}-${{ env.AEGIS_HEAD_SHA }}-${{ env.LI_PROVIDER_SHA }}-${{ env.MATHLIB_SHA }}-${{ github.event.pull_request.head.sha || github.sha }}
+          key: pr606-fork-v4-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.pr606-order.txt', 'scripts/rh_pr63_sources.py') }}
 
       - name: Compile upstream PR606 spec
         shell: bash
         run: |
           set -euo pipefail
           BASE="$GITHUB_WORKSPACE/.aegis-base/sovereign-omega-v2/formal/bridges/lean"
-          SRC="$GITHUB_WORKSPACE/AegisRH/PR606/Source"
-          COMPAT="$GITHUB_WORKSPACE/AegisRH/PR606/Compat"
+          LOCAL="$GITHUB_WORKSPACE/AegisRH/PR606"
+          SRC="$LOCAL/Source"
+          COMPAT="$LOCAL/Compat"
           OUT="$GITHUB_WORKSPACE/.lake/aegis-pr606"
           BASE_LEAN_PATH="$GITHUB_WORKSPACE/.li/.lake/build/lib/lean:$(lake env printenv LEAN_PATH)"
-          export LEAN_PATH="$OUT:$COMPAT:$SRC:$BASE:$BASE_LEAN_PATH"
+          export LEAN_PATH="$OUT:$COMPAT:$SRC:$LOCAL:$BASE:$BASE_LEAN_PATH"
           lean AegisRH/PR606/Test/WeilAutocorrelationMellinV11Spec.lean
 
-      - name: Compile and audit V13 fork bridge
+      - name: Audit the V13 fork bridge from the checked closure
         shell: bash
         run: |
           set -euo pipefail
           BASE="$GITHUB_WORKSPACE/.aegis-base/sovereign-omega-v2/formal/bridges/lean"
-          SRC="$GITHUB_WORKSPACE/AegisRH/PR606/Source"
-          COMPAT="$GITHUB_WORKSPACE/AegisRH/PR606/Compat"
+          LOCAL="$GITHUB_WORKSPACE/AegisRH/PR606"
+          SRC="$LOCAL/Source"
+          COMPAT="$LOCAL/Compat"
           OUT="$GITHUB_WORKSPACE/.lake/aegis-pr606"
           BASE_LEAN_PATH="$GITHUB_WORKSPACE/.li/.lake/build/lib/lean:$(lake env printenv LEAN_PATH)"
-          export LEAN_PATH="$OUT:$COMPAT:$SRC:$GITHUB_WORKSPACE/AegisRH/PR606:$BASE:$BASE_LEAN_PATH"
+          export LEAN_PATH="$OUT:$COMPAT:$SRC:$LOCAL:$BASE:$BASE_LEAN_PATH"
 
           if grep -R -n -E '\bsorry\b|\badmit\b' AegisRH/PR606/Compat AegisRH/PR606/V13Scratch.lean; then exit 1; fi
-          lean -o "$OUT/V13Scratch.olean" AegisRH/PR606/V13Scratch.lean
+          test -s "$OUT/V13Scratch.closure.sha256"
+          leanchecker -v V13Scratch
 
           cat >/tmp/PR606V13Audit.lean <<'LEAN'
           import V13Scratch
@@ -262,9 +275,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          bash scripts/rh_pr63_proved_window_prebuild.sh "$GITHUB_WORKSPACE/.lake/aegis-pr606"
+          bash scripts/rh_pr63_proved_window_prebuild.sh "$GITHUB_WORKSPACE/.lake/aegis-pr606" "$GITHUB_WORKSPACE/.pr606-order.txt"
 
-      - name: Compile and audit the official RH declaration
+      - name: Require a proof in the official RH declaration after the bridge replay
         shell: bash
         run: |
           set -euo pipefail
@@ -273,6 +286,14 @@ jobs:
           export RH_EXACT_HEAD="$(git rev-parse HEAD)"
           python3 scripts/rh_official_target_gate.py --source-preflight \
             --source "$TARGET" --receipt "$EVIDENCE/source-preflight.json"
+
+      - name: Compile and audit the official RH declaration
+        shell: bash
+        run: |
+          set -euo pipefail
+          EVIDENCE="$GITHUB_WORKSPACE/evidence-rh-official"
+          TARGET="FormalConjectures/Millennium/RiemannHypothesis.lean"
+          export RH_EXACT_HEAD="$(git rev-parse HEAD)"
           lake build FormalConjecturesUtil
           OUT="$GITHUB_WORKSPACE/.lake/aegis-pr606"
           export LEAN_PATH="$OUT:$GITHUB_WORKSPACE/.li/.lake/build/lib/lean:$(lake env printenv LEAN_PATH)"

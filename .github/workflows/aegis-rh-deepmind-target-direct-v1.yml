@@ -14,6 +14,7 @@ on:
       - 'scripts/rh_pr63_sources.py'
       - 'scripts/rh_pr63_proved_window_prebuild.sh'
       - 'scripts/test_rh_pr63_sources.py'
+      - 'scripts/rh_pr63_lean_tests.py'
       - 'scripts/rh_official_target_gate.py'
       - 'scripts/test_rh_official_target_gate.py'
       - 'scripts/verify_rh_overlay_axioms.py'
@@ -30,6 +31,7 @@ on:
       - 'scripts/rh_pr63_sources.py'
       - 'scripts/rh_pr63_proved_window_prebuild.sh'
       - 'scripts/test_rh_pr63_sources.py'
+      - 'scripts/rh_pr63_lean_tests.py'
       - 'scripts/rh_official_target_gate.py'
       - 'scripts/test_rh_official_target_gate.py'
       - 'scripts/verify_rh_overlay_axioms.py'
@@ -48,11 +50,9 @@ env:
   AEGIS_BASE_SHA: cfe368ce2ffa0d196a4319c02b956997edf9f3fa
   MATHLIB_SHA: 0df444a360eaa60ab8c11dca51a86af692955474
   LEAN_TOOLCHAIN: leanprover/lean4:v4.33.1
-  UPSTREAM_RH_BLOB: 5b1dcd5c46ab4a5f449d7d4a5c5ddce7c89c3542
   LI_PROVIDER_SHA: 35df682f3b709ffe5fbcfdd452dfa964bd622b87
   LI_PROVIDER_ORIGINAL_MATHLIB_SHA: de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11
   LI_FACTORIZATION_BLOB: 10d38a54580ff72d698a30be64fe1c3c44f862a2
-  PORT_SOURCE_SHA: 357251d0e6ea64319357eb141776c0e3cdcd7311
 
 jobs:
   direct-target:
@@ -66,14 +66,15 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
-      - name: Checkout exact PR606 fork source
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          repository: tarikskalic33/formal-conjectures
-          ref: ${{ env.PORT_SOURCE_SHA }}
-          path: .port-source
-          fetch-depth: 1
-          persist-credentials: false
+      - name: Verify official theorem source before compiling
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          export RH_EXACT_HEAD="$(git rev-parse HEAD)"
+          python3 scripts/rh_official_target_gate.py --direct-source-preflight \
+            --source FormalConjectures/Millennium/RiemannHypothesis.lean \
+            --receipt evidence-rh-official/source-preflight.json
 
       - name: Checkout exact AEGIS base
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -109,18 +110,8 @@ jobs:
           test "$(cat lean-toolchain)" = "$LEAN_TOOLCHAIN"
           grep -F "$MATHLIB_SHA" lake-manifest.json
           test "$(git -C .aegis-base rev-parse HEAD)" = "$AEGIS_BASE_SHA"
-          test "$(git -C .port-source rev-parse HEAD)" = "$PORT_SOURCE_SHA"
           test "$(git -C .li rev-parse HEAD)" = "$LI_PROVIDER_SHA"
           test "$(git -C .li hash-object Hadamard/General/Factorization.lean)" = "$LI_FACTORIZATION_BLOB"
-
-      - name: Verify official theorem source before compiling
-        shell: bash
-        run: |
-          set -euo pipefail
-          export RH_EXACT_HEAD="$(git rev-parse HEAD)"
-          python3 scripts/rh_official_target_gate.py --direct-source-preflight \
-            --source FormalConjectures/Millennium/RiemannHypothesis.lean \
-            --receipt evidence-rh-official/source-preflight.json
 
       - name: Install pinned Lean and Mathlib cache
         shell: bash
@@ -186,8 +177,8 @@ jobs:
           set -euo pipefail
           BASE="$GITHUB_WORKSPACE/.aegis-base/sovereign-omega-v2/formal/bridges/lean"
           LOCAL="$GITHUB_WORKSPACE/AegisRH/PR606"
-          SRC="$GITHUB_WORKSPACE/.port-source/AegisRH/PR606/Source"
-          COMPAT="$GITHUB_WORKSPACE/.port-source/AegisRH/PR606/Compat"
+          SRC="$LOCAL/Source"
+          COMPAT="$LOCAL/Compat"
           OUT="$GITHUB_WORKSPACE/.lake/deepmind-rh-target"
           mkdir -p "$OUT"
 
@@ -200,8 +191,8 @@ jobs:
           set -euo pipefail
           BASE="$GITHUB_WORKSPACE/.aegis-base/sovereign-omega-v2/formal/bridges/lean"
           LOCAL="$GITHUB_WORKSPACE/AegisRH/PR606"
-          SRC="$GITHUB_WORKSPACE/.port-source/AegisRH/PR606/Source"
-          COMPAT="$GITHUB_WORKSPACE/.port-source/AegisRH/PR606/Compat"
+          SRC="$LOCAL/Source"
+          COMPAT="$LOCAL/Compat"
           OUT="$GITHUB_WORKSPACE/.lake/deepmind-rh-target"
           ROOT_LEAN_PATH="$(lake env printenv LEAN_PATH)"
           export LEAN_PATH="$OUT:$COMPAT:$SRC:$LOCAL:$BASE:$GITHUB_WORKSPACE/.li/.lake/build/lib/lean:$ROOT_LEAN_PATH"
@@ -212,9 +203,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          export RH_WINDOW_SRC_OVERRIDE="$GITHUB_WORKSPACE/.port-source/AegisRH/PR606/Source"
-          export RH_WINDOW_COMPAT_OVERRIDE="$GITHUB_WORKSPACE/.port-source/AegisRH/PR606/Compat"
-          bash scripts/rh_pr63_proved_window_prebuild.sh "$GITHUB_WORKSPACE/.lake/deepmind-rh-target"
+          bash scripts/rh_pr63_proved_window_prebuild.sh "$GITHUB_WORKSPACE/.lake/deepmind-rh-target" "$GITHUB_WORKSPACE/.deepmind-rh-order.txt"
 
       - name: Compile current DeepMind RH target
         shell: bash
@@ -222,8 +211,8 @@ jobs:
           set -euo pipefail
           BASE="$GITHUB_WORKSPACE/.aegis-base/sovereign-omega-v2/formal/bridges/lean"
           LOCAL="$GITHUB_WORKSPACE/AegisRH/PR606"
-          SRC="$GITHUB_WORKSPACE/.port-source/AegisRH/PR606/Source"
-          COMPAT="$GITHUB_WORKSPACE/.port-source/AegisRH/PR606/Compat"
+          SRC="$LOCAL/Source"
+          COMPAT="$LOCAL/Compat"
           OUT="$GITHUB_WORKSPACE/.lake/deepmind-rh-target"
           ROOT_LEAN_PATH="$(lake env printenv LEAN_PATH)"
           export LEAN_PATH="$OUT:$COMPAT:$SRC:$LOCAL:$BASE:$GITHUB_WORKSPACE/.li/.lake/build/lib/lean:$ROOT_LEAN_PATH"

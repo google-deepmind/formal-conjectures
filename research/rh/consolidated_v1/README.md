@@ -1,6 +1,6 @@
 # The Riemann Hypothesis, consolidated into one statement
 
-`src/RHConsolidatedV1.lean` collects every proved RH result of this repository into one theorem.
+`src/RHConsolidatedV1.lean` combines the results pinned in this directory’s manifest.
 All of it is kernel-checked from the sources listed in `manifest.json`, with axioms
 `[propext, Classical.choice, Quot.sound]` and no `sorry`.
 
@@ -24,12 +24,13 @@ theorem consolidated :
   for `L ≥ 21/40` alone.
 * **`nine_zeros`**: nine zeros of `ζ` on the critical line, from `research/rh/critical_line_v1`.
 
-## What is open
+## Scope of this checkpoint
 
-One statement: `∀ L : ℝ, 21 / 40 ≤ L → WindowArithmeticNonpositiveV1 L`. By
-`rh_iff_windows_from_21_40` it is equivalent to the Riemann Hypothesis, so this directory does
-**not** prove RH; it reduces it to that statement. `WindowArithmeticNonpositiveV1` is monotone
-downward only (`windowArithmeticNonpositive_mono_v1`); no theorem here extends a window upward.
+`rh_iff_windows_from_21_40` keeps its original `21 / 40 ≤ L` hypothesis.
+The [later closed assembly](../krein_L105_v1/README.md#closed-endpoint)
+proves equality separately. Use `RHWindowL105ClosedV1.rh_of_strict_windows`
+for the remaining `∀ L : ℝ, 21 / 40 < L → WindowArithmeticNonpositiveV1 L`.
+Window monotonicity only passes the sign to smaller windows.
 
 ## Sources
 
