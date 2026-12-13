@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
+meta import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence
 
 /-!
 # Written on the Wall II - Conjecture 209
@@ -48,9 +50,11 @@ on $4 \leq n \leq 11$ vertices (graphs on at most 3 vertices are trivially
 traceable) shows it is the unique counterexample of minimum order.
 -/
 
+@[expose] public section
+
 namespace WrittenOnTheWallII.GraphConjecture209
 
-open Classical SimpleGraph
+open SimpleGraph
 
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
@@ -65,6 +69,7 @@ independence number attains the maximum. -/
 noncomputable def lambdaMaxFreq (G : SimpleGraph α) : ℕ :=
   (Finset.univ.filter fun v => indepNeighborsCard G v = lambdaMax G).card
 
+set_option linter.style.formal_proof_palomar false in
 /--
 WOWII [Conjecture 209](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
 
@@ -80,7 +85,7 @@ satisfies the premise and has no Hamiltonian path.
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
   "https://github.com/infinityscroll/formal-conjectures/blob/5780128350a91f732ca1cacc439d59d25976206e/FormalConjectures/WrittenOnTheWallII/GraphConjecture209Counterexample.lean"]
-theorem conjecture209 : answer(False) ↔
+theorem conjecture209 : ¬
     ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α]
       (G : SimpleGraph α) [DecidableRel G.Adj] (_h : G.Connected),
       (1 : ℝ) / 6 * (1 + 2 * ((Gᶜ).edgeFinset.card : ℝ)) ≤ lambdaMaxFreq G →
