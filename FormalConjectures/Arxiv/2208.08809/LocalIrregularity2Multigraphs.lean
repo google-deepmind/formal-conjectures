@@ -28,12 +28,11 @@ by *Igor Grzelec, Mariusz Woźniak*
 
 @[expose] public section
 
-open scoped Classical
-
 namespace Arxiv.«2208.08809»
 
 variable {V : Type*} [Fintype V]
 
+open Classical in
 /--
 The multigraph `²G` doubles every edge of `G`. A colouring `c` of its edges assigns to each edge
 `e` of `G` and each of its two parallel copies `j : Fin 2` a colour `c e j`. This is the degree of
