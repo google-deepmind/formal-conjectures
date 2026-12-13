@@ -40,18 +40,6 @@ open TopologicalSpace
 open scoped Cardinal symmDiff
 
 /--
-Problem 1 (431, Malykhin). Is every separable Fréchet–Urysohn topological group metrizable?
-
-This is independent of ZFC. Hrušák and Ramos-García constructed a model in which the
-answer is yes. Under $\mathfrak p > \aleph_1$, the answer is no by Example 3 of the chapter.
--/
-@[category research solved, question, AMS 3 22 54]
-theorem problem_431 :
-    ∀ (G : Type) (_ : Group G) (_ : TopologicalSpace G), IsTopologicalGroup G → T2Space G →
-      SeparableSpace G → FrechetUrysohnSpace G → MetrizableSpace G := by
-  sorry
-
-/--
 Question 1 (432) asks whether the Boolean group of finite subsets of $\mathbb N$
 admits a nonmetrizable Hausdorff Fréchet–Urysohn group topology. Inversion is the
 identity, so it suffices to require joint continuity of symmetric difference.

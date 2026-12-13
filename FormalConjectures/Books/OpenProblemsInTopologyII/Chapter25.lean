@@ -49,16 +49,6 @@ theorem problem_454 :
 def IsOmegaBounded (X : Type*) [TopologicalSpace X] : Prop :=
   ∀ s : Set X, s.Countable → IsCompact (closure s)
 
-/-- Problem 2 (455). Is there a first countable $\omega$-bounded Hausdorff space
-that is not strongly $\omega$-bounded, i.e. in which some $\sigma$-compact subset
-has noncompact closure? -/
-@[category research solved, question, AMS 54]
-theorem problem_455 :
-    ∃ (X : Type) (_ : TopologicalSpace X),
-      T2Space X ∧ FirstCountableTopology X ∧ IsOmegaBounded X ∧
-        ∃ s : Set X, IsSigmaCompact s ∧ ¬ IsCompact (closure s) := by
-  sorry
-
 /--
 A cofinal Kurepa family on $Y$ consists of countably infinite subsets of $Y$.
 Each countable subset of $Y$ lies in a member of the family and has only countably

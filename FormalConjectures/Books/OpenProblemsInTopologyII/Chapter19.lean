@@ -146,13 +146,6 @@ theorem problem_410_bounding :
       ∃ 𝒜, IsTotallyMAD 𝒜 := by
   sorry
 
-/-- Problem 9. Does $\mathfrak c \le \aleph_2$ suffice for a completely separable MAD
-family? Shelah proved existence under $\mathfrak c < \aleph_\omega$. -/
-@[category research solved, question, AMS 3]
-theorem problem_411 :
-    (𝔠 : Cardinal.{0}) ≤ ℵ_ 2 → ∃ 𝒜, IsCompletelySeparableMAD 𝒜 := by
-  sorry
-
 /-- Problem 10. Is there a Cohen-indestructible MAD family? We use the characterization
 on p. 182 by somewhere dense preimages in the rationals. -/
 @[category research open, question, AMS 3 54]
@@ -171,16 +164,6 @@ be Katětov below the trace of the countable ideal on Cantor space. -/
 theorem problem_413 :
     ∃ 𝒜, IsMAD 𝒜 ∧ ∀ f : List Bool → ℕ, ∃ X : Set ℕ,
       (∃ ℬ ⊆ 𝒜, ℬ.Finite ∧ (X \ ⋃₀ ℬ).Finite) ∧ ¬ (branchSet (f ⁻¹' X)).Countable := by
-  sorry
-
-/-- Problem 12 (Roitman). Does $\mathfrak d = \aleph_1$ imply $\mathfrak a = \aleph_1$?
-These are the least sizes of an eventually dominating family and an infinite MAD family.
-J. de J. Pelayo Gómez reports a positive answer in
-[Theorem 1.1 of his preprint](https://arxiv.org/abs/2610.00639). -/
-@[category research solved, question, AMS 3]
-theorem problem_414 :
-    IsLeast {κ | ∃ F : Set (ℕ → ℕ), #F = κ ∧ ∀ g : ℕ → ℕ, ∃ f ∈ F, g ≤ᶠ[atTop] f} ℵ₁ →
-      IsLeast {κ | ∃ 𝒜, IsMAD 𝒜 ∧ #𝒜 = κ} ℵ₁ := by
   sorry
 
 end OpenProblemsInTopologyII.Chapter19

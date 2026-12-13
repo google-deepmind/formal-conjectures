@@ -154,12 +154,6 @@ theorem problem_359_separable :
       (HasLebesgueCoveringDimensionLE X n ↔ indLT (n + 1) X) := by
   sorry
 
-/-- Problem 360. Is the space of continuous real-valued functions on the irrationals
-with the compact-open topology an $M_1$-space? Tamano proved this for every Polish domain. -/
-@[category research solved, question, AMS 46 54]
-theorem problem_360 : IsM1 C({x : ℝ // Irrational x}, ℝ) := by
-  sorry
-
 /-- Problem 361. Does $C_k(X)$ have weak approximation by points for every Polish $X$?
 For every nonclosed set $A$, some subset of $A$ must have exactly one closure point
 outside $A$. -/
@@ -167,14 +161,6 @@ outside $A$. -/
 theorem problem_361 :
     ∀ (X : Type) (_ : TopologicalSpace X), PolishSpace X →
       ∀ A : Set C(X, ℝ), ¬ IsClosed A → ∃ B ⊆ A, ∃ f, closure B \ A = {f} := by
-  sorry
-
-/-- Problem 362. Must a separable metrizable space $X$ be Polish if $C_k(X)$
-is stratifiable? Reznichenko proved this in 2008. -/
-@[category research solved, question, AMS 46 54]
-theorem problem_362 :
-    ∀ (X : Type) (_ : TopologicalSpace X), SeparableSpace X → MetrizableSpace X →
-      Stratifiable C(X, ℝ) → PolishSpace X := by
   sorry
 
 end OpenProblemsInTopologyII.Chapter15

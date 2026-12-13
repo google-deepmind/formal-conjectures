@@ -307,31 +307,4 @@ def IsPSpace (X : Type) [TopologicalSpace X] : Prop :=
     ∀ (x : X) (y : StoneCech X), (∀ n, ∃ u ∈ U n, stoneCechUnit x ∈ u ∧ y ∈ u) →
       y ∈ range (stoneCechUnit : X → StoneCech X)
 
-/--
-Question 20 (486). Is every product of two linearly Lindelöf $p$-spaces Lindelöf?
-As printed, the answer is negative. Take the locally compact Hausdorff example of
-Kunen (reference [15] of the chapter) and a singleton. A locally compact Hausdorff
-space is open in its Stone–Čech compactification, so it is a $p$-space.
-
-The *Spring Topology and Dynamics Conference 2004 Report*, Topology Proceedings 28,
-Problem 9 of the general topology section, asks instead for a linearly Lindelöf product.
--/
-@[category research solved, question, AMS 54]
-theorem problem_486 :
-    ¬ ∀ (X Y : Type) (_ : TopologicalSpace X) (_ : TopologicalSpace Y),
-      IsPSpace X → IsPSpace Y → LinearlyLindelof X → LinearlyLindelof Y →
-        LindelofSpace (X × Y) := by
-  sorry
-
-/--
-Question 20 (486), countable version. Is every countable product of linearly Lindelöf
-$p$-spaces Lindelöf? The same counterexample works by taking all other factors to be
-singletons.
--/
-@[category research solved, question, AMS 54]
-theorem problem_486_countable :
-    ¬ ∀ (X : ℕ → Type) (_ : ∀ i, TopologicalSpace (X i)),
-      (∀ i, IsPSpace (X i)) → (∀ i, LinearlyLindelof (X i)) → LindelofSpace (∀ i, X i) := by
-  sorry
-
 end OpenProblemsInTopologyII.Chapter26

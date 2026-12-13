@@ -70,49 +70,4 @@ def maNotCH : Prop :=
       ∀ D : Set (Set P), #D < 𝔠 → (∀ d ∈ D, IsCoinitial d) →
         ∃ G : Order.PFilter P, ∀ d ∈ D, ∃ p ∈ d, p ∈ G
 
-/--
-Problem 398 (Question 1, Martin's axiom case). Under $\mathrm{MA} + \neg\mathrm{CH}$,
-must every infinite compact Hausdorff space without nontrivial convergent sequences
-contain a copy of $\beta\mathbb{N}$? No, by Dow and Shelah [DS13].
--/
-@[category research solved, question, AMS 3 54]
-theorem problem_398 :
-    maNotCH → ¬ (∀ (X : Type) (_ : TopologicalSpace X), Infinite X → CompactSpace X → T2Space X →
-        ¬ HasConvergentSequence X → ∃ f : StoneCech ℕ → X, IsEmbedding f) := by
-  sorry
-
-/--
-Problem 399 (Question 2, Martin's axiom case). Under $\mathrm{MA} + \neg\mathrm{CH}$,
-must every such space map continuously onto $[0,1]^{\omega_1}$?
-No. The Boolean algebra constructed in [DS13, Theorem 3.3 and §4] has no uncountable
-independent family. A surjection would give such a family by choosing, for each
-coordinate, a clopen set separating the preimages of its two endpoints.
-Since $\aleph_1 < \mathfrak c$, this also refutes the version asking for every
-cube of weight below the continuum.
--/
-@[category research solved, question, AMS 3 54]
-theorem problem_399 :
-    maNotCH → ¬ (∀ (X : Type) (_ : TopologicalSpace X), Infinite X → CompactSpace X → T2Space X →
-        ¬ HasConvergentSequence X →
-          ∃ f : X → ((ℵ₁ : Cardinal.{0}).out → unitInterval), Continuous f ∧ f.Surjective) := by
-  sorry
-
-/--
-Problem 402 (Question 5). Suppose every countably infinite discrete subset of an
-infinite compact Hausdorff space has at least two accumulation points. Must some
-such subset have $2^{\mathfrak c}$ accumulation points?
-
-The answer depends on set theory. Martin's axiom gives a positive answer
-[Ha07, §4], while the Cohen model example of [Ha07, §2, (3)] has no nontrivial
-convergent sequence and fewer than $2^{\mathfrak c}$ points. A countably infinite
-discrete set with a unique accumulation point in a compact Hausdorff space would
-converge to that point in any injective enumeration.
--/
-@[category research solved, question, AMS 3 54]
-theorem problem_402 :
-    ∀ (X : Type) (_ : TopologicalSpace X), Infinite X → CompactSpace X → T2Space X →
-      (∀ D : Set X, #D = ℵ₀ → IsDiscrete D → 1 < #(derivedSet D)) →
-        ∃ D : Set X, #D = ℵ₀ ∧ IsDiscrete D ∧ #(derivedSet D) = 2 ^ 𝔠 := by
-  sorry
-
 end OpenProblemsInTopologyII.Chapter18

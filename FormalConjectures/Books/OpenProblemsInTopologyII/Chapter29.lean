@@ -32,17 +32,6 @@ existence statement has no additional set-theoretic hypotheses.
 
 namespace OpenProblemsInTopologyII.Chapter29
 
-/--
-Problem 1.1 (517). Must a product of sequentially compact Hausdorff spaces be countably
-compact? Nyikos and Vaughan gave a counterexample, as recalled in Theorem 3.3 of the chapter.
--/
-@[category research solved, question, AMS 54]
-theorem problem_517 :
-    ¬ ∀ (ι : Type) (X : ι → Type) (_ : ∀ i, TopologicalSpace (X i)),
-      (∀ i, T2Space (X i)) → (∀ i, SeqCompactSpace (X i)) →
-        CountablyCompactSpace (∀ i, X i) := by
-  sorry
-
 /-- Problem 1.2 (518). Is there a family of sequentially compact Tychonoff spaces
 whose product fails to be countably compact? -/
 @[category research open, question, AMS 3 54]

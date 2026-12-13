@@ -168,15 +168,6 @@ def ExtentEqLindelofNumber (Y : Type u) [TopologicalSpace Y] : Prop :=
     ((∀ D : Set Y, IsClosed D → IsDiscrete D → #D ≤ κ) ↔
       ∀ C : Set (Set Y), CoversByOpens C → ∃ F ⊆ C, ⋃₀ F = univ ∧ #F ≤ κ)
 
-/-- Question 7. Must a regular space whose every subspace has equal extent and Lindelöf
-number be a $D$-space? [Nyikos, Example 1.4](https://people.math.sc.edu/nyikos/Dspaces.pdf)
-gives a counterexample. -/
-@[category research solved, question, AMS 3 54]
-theorem problem_342 :
-    ¬ ∀ (X : Type*) (_ : TopologicalSpace X),
-      T3Space X → (∀ Y : Set X, ExtentEqLindelofNumber Y) → IsDSpace X := by
-  sorry
-
 /-- Question 8. If $X$ is Tychonoff and $C_p(X)$ is Lindelöf, is $C_p(X)$ a $D$-space?
 The functions carry the subspace topology from $\mathbb R^X$. -/
 @[category research open, question, AMS 54]
@@ -215,14 +206,6 @@ a $D$-space? -/
 @[category research open, question, AMS 54]
 theorem problem_344_tychonoff :
     ∀ (X : Type*) (_ : TopologicalSpace X), T35Space X → IsUnionOfTwoDSpaces X → IsDSpace X := by
-  sorry
-
-/-- Question 10. Is a countably compact regular space covered by countably many
-$D$-subspaces compact? [Peng](https://doi.org/10.1016/j.topol.2007.01.020) proved this. -/
-@[category research solved, question, AMS 54]
-theorem problem_345 :
-    ∀ (X : Type*) (_ : TopologicalSpace X), T3Space X → CountablyCompactSpace X →
-      (∃ s : ℕ → Set X, (⋃ n, s n) = univ ∧ ∀ n, IsDSpace (s n)) → CompactSpace X := by
   sorry
 
 end OpenProblemsInTopologyII.Chapter13
