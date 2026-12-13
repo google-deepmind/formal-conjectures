@@ -41,8 +41,11 @@ where $\gamma_t(T)$ is the total domination number, $B$ is the periphery (the ve
 eccentricity), $\mathrm{dist}_{\mathrm{avg}}(B)$ is the average distance to $B$ over the vertices
 outside $B$, and $\mathrm{median}(T)$ is the median of the degree sequence.
 
-The claim is false already for the path $P_4$. Here $\gamma_t(P_4) = 2$, while $B$ is the two end
-vertices, $\mathrm{dist}_{\mathrm{avg}}(B) = 1$, and the median degree is $3/2$.
+The claim is false. Take the tree on the vertices $0, \dots, 11$ with the edges $01, 12, 03, 34$
+and $0i$ for $5 \le i \le 11$. Here $\gamma_t = 3$, $B = \{2, 4\}$,
+$\mathrm{dist}_{\mathrm{avg}}(B) = 5/2$ and the median degree is $1$, so the right side is $7/2$.
+The tree is still a counterexample if $\mathrm{dist}_{\mathrm{avg}}(B)$ averages over all vertices,
+with distance $0$ on $B$: then the right side is $37/12$.
 -/
 @[category research solved, AMS 5]
 theorem conjecture374 :
