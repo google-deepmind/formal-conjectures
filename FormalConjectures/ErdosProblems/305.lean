@@ -78,7 +78,9 @@ theorem erdos_305.variants.bleicher_erdos : ∃ C : ℝ, 0 < C ∧
   sorry
 
 /-- If $b=p$ is a prime then $D(p) \gg p\log p$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000002"]
 theorem erdos_305.variants.prime_lower_bound : ∃ c : ℝ, 0 < c ∧
     ∀ᶠ p : ℕ in atTop, p.Prime → c * p * log p ≤ Dmax p := by
   sorry

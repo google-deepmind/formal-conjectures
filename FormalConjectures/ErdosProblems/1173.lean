@@ -20,7 +20,13 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 1173
 
-*Reference:* [erdosproblems.com/1173](https://www.erdosproblems.com/1173)
+*References:*
+- [erdosproblems.com/1173](https://www.erdosproblems.com/1173)
+- [EH74] Erdős, Paul and Hajnal, András, *Unsolved and solved problems in set theory*.
+  Proceedings of the Tarski Symposium, Proc. Sympos. Pure Math. 25 (1974), 269--287.
+- [GoMo26] Alexander Gomez and Divij Motwani, *A set mapping on $\omega_{\omega+1}$ with no large
+  free set*. (2026). [PDF](https://github.com/divij-mot/erdos1173/blob/e473185945ca3fc44a9d1c6a1ac49e0924cec2fd/paper.pdf)
+- [Sh10] Shelah, Saharon, *Diamonds*. Proc. Amer. Math. Soc. 138 (2010), 2151--2161.
 -/
 
 @[expose] public section
@@ -50,11 +56,20 @@ def IsFreeSet (f : (ω_ (ω + 1)).ToType → Set (ω_ (ω + 1)).ToType)
 $f : \omega_{\omega+1} \to [\omega_{\omega+1}]^{\leq \aleph_\omega}$
 be a set mapping such that $|f(\alpha) \cap f(\beta)| < \aleph_\omega$ for all
 $\alpha \neq \beta$. Does there exist a free set of cardinality $\aleph_{\omega+1}$?
+
+No. Assuming only $2^{\aleph_\omega} = \aleph_{\omega+1}$ (in particular under GCH), there is
+such a set mapping with no free set of cardinality $\aleph_{\omega+1}$. The construction uses
+$\diamondsuit$ at $\aleph_{\omega+1}$, which follows from this hypothesis by a theorem of Shelah
+[Sh10].
+
+This was proved by Alex Gomez and Divij Motwani [GoMo26], who also formalized the proof in Lean 4,
+including the needed case of Shelah's theorem; see the linked Palomar entry.
 -/
-@[category research open, question, AMS 3]
+@[category research solved, question, AMS 3, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000026&version=1"]
 theorem erdos_1173 :
     GCH →
-    ∀ f : (ω_ (ω + 1)).ToType → Set (ω_ (ω + 1)).ToType,
+    ¬ ∀ f : (ω_ (ω + 1)).ToType → Set (ω_ (ω + 1)).ToType,
       IsSetMapping f →
       ∃ Y : Set (ω_ (ω + 1)).ToType, IsFreeSet f Y ∧ #Y = ℵ_ (ω + 1) := by
   sorry

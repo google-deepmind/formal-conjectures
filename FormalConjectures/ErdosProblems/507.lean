@@ -30,6 +30,9 @@ public import FormalConjecturesUtil
   Journal of the London Mathematical Society 2.1 (1982): 13-24.
 - [KPS81] Komlós, János, János Pintz, and Endre Szemerédi. "On Heilbronn's triangle problem."
   Journal of the London Mathematical Society 2.3 (1981): 385-396.
+- [OAI26] OpenAI, *A power improvement in the Heilbronn triangle lower bound*. OpenAI Math Release
+  preprint (2026).
+  https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-power-improvement-in-the-Heilbronn-triangle-lower-bound-September-25-2026/main.pdf
 -/
 
 @[expose] public section
@@ -56,7 +59,7 @@ noncomputable def α (n : ℕ) : ℝ :=
     S.card = n ∧ ↑S ⊆ Metric.closedBall (0 : ℝ²) 1 ∧ ¬ Collinear ℝ (S : Set ℝ²) })
 
 /--
-Current best lower bound [KPS82].
+The lower bound of [KPS82].
 -/
 noncomputable def lowerBest (n : ℕ) : ℝ := Real.log n / (n : ℝ) ^ 2
 
@@ -80,6 +83,9 @@ def erdos_507.lower.answer : ℕ → ℝ := sorry
 
 /--
 Estimate a lower bound for$\alpha(n)$.
+
+OpenAI [OAI26, Theorem 1.1] claims the answer $n \mapsto n^{-2+\eta}$ for some $\eta > 0$, in an
+unrefereed preprint (`erdos_507.variants.lower_power`).
 -/
 @[category research open, question value, AMS 51]
 theorem erdos_507.lower:
@@ -99,22 +105,37 @@ theorem erdos_507.upper:
 /--
 It is trivial that $\alpha(n) \ll 1/n$.
 -/
-@[category research solved, AMS 51]
+@[category research solved, AMS 51,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000088"]
 theorem erdos_507.variants.upper_trivial : α ≪ (fun n ↦ 1 / (n : ℝ)) := by
   sorry
 
 /--
 Erdős observed that $\alpha(n) \gg 1/n^2$.
 -/
-@[category research solved, AMS 51]
+@[category research solved, AMS 51,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000088"]
 theorem erdos_507.variants.lower_erdos : α ≫ (fun n ↦ 1 / (n : ℝ) ^ 2) := by
   sorry
 
 /--
-Current best lower bound [KPS82].
+Lower bound of [KPS82].
 -/
 @[category research solved, AMS 51]
 theorem erdos_507.variants.lower_kps82 : lowerBest ≪ α := by
+  sorry
+
+/--
+There is $\eta > 0$ with $\alpha(n) \gg n^{-2+\eta}$. OpenAI states this as [OAI26, Theorem 1.1]
+in an unrefereed preprint. The theorem places $n$ points in the unit square, and a translate of
+the unit square lies in the unit disk. This would improve `erdos_507.variants.lower_kps82` by a
+power of $n$.
+-/
+@[category research open, AMS 51]
+theorem erdos_507.variants.lower_power :
+    ∃ η > (0 : ℝ), α ≫ (fun n ↦ (n : ℝ) ^ (-2 + η)) := by
   sorry
 
 /--
