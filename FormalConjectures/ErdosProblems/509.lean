@@ -86,6 +86,7 @@ theorem erdos_509 : ∀ (f : ℂ[X]), f.Monic → f.natDegree ≠ 0 →
     ∃ (ι : Type), Nonempty (BoundedDiscCover {z | ‖f.eval z‖ ≤ 1} 2 ι) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $f(z) ∈ ℂ[z]$ be a monic non-constant polynomial. Can the set
 $\{z ∈ ℂ : |f(z)| ≤ 1\}$
@@ -95,7 +96,8 @@ See *Sur les systèmes de fonctions holomorphes à variétés linéaires
 lacunaires et leurs applications*, Henri Cartan,
 http://www.numdam.org/article/ASENS_1928_3_45__255_0.pdf
 -/
-@[category research solved, question, AMS 30]
+@[category research solved, question, AMS 30,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/5a3666e884a501841409358918e95edb4d94abdd/proofs/Erdos509_CartanBound/Bridge_Erdos509_CartanBound.lean"]
 theorem erdos_509.variants.Cartan_bound : ∀ (f : ℂ[X]), f.Monic → f.natDegree ≠ 0 →
     ∃ (ι : Type), Nonempty (BoundedDiscCover {z | ‖f.eval z‖ ≤ 1} (2*rexp 1) ι) := by
   sorry
