@@ -23,9 +23,15 @@ public import FormalConjecturesUtil
 Sloane asks whether a binary self-dual linear code of length $72$ and dimension $36$
 can have minimum Hamming distance $16$. Duality uses the standard binary dot product.
 
+Sloane also requires every codeword to have weight divisible by four. This follows
+from Rains's Theorem 5 with $m = 3$, since every binary self-dual code with parameters
+$[24m,12m,4m+4]$ is doubly even.
+
 *References:*
 * N. J. A. Sloane, *Is there a $(72,36)$ $d = 16$ self-dual code?*,
   [IEEE Trans. Inf. Theory 19 (1973), p. 251](https://doi.org/10.1109/TIT.1973.1054975).
+* E. M. Rains, [Shadow bounds for self-dual codes](https://doi.org/10.1109/18.651000),
+  Theorem 5, p. 136.
 * J.-H. Baek and J.-L. Kim, *The automorphism group of a self-dual $[72,36,16]$ code
   has order at most 2*, [Sections 1 and 2](https://arxiv.org/abs/2612.10610).
 -/
