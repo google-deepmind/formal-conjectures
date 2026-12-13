@@ -61,6 +61,39 @@ maximal clique of `G` with at least two vertices, so isolated vertices are not c
 noncomputable def cliqueTransversalNumber (G : SimpleGraph V) : ℕ :=
   sInf {k | ∃ T : Finset V, G.IsCliqueTransversal T ∧ T.card = k}
 
+/-- A bound on the clique transversal number is equivalent to finding a set of the
+prescribed size containing no maximal clique of order at least two. -/
+theorem cliqueTransversalNumber_add_le_card_iff [Fintype V] {k : ℕ} :
+    G.cliqueTransversalNumber + k ≤ Fintype.card V ↔
+      ∃ S : Finset V, S.card = k ∧ ∀ C, G.IsBigMaximalClique C → ¬ C ⊆ S := by
+  classical
+  constructor
+  · intro h
+    have hu : G.IsCliqueTransversal univ := by
+      intro C hC
+      obtain ⟨v, hv⟩ := Finset.card_pos.mp (lt_of_lt_of_le (by decide : 0 < 2) hC.2)
+      exact ⟨v, hv, mem_univ v⟩
+    obtain ⟨T, hT, hcard⟩ : ∃ T : Finset V, G.IsCliqueTransversal T ∧
+        T.card = G.cliqueTransversalNumber :=
+      Nat.sInf_mem (s := {j | ∃ T : Finset V, G.IsCliqueTransversal T ∧ T.card = j})
+        ⟨_, univ, hu, rfl⟩
+    have hsize : k ≤ Tᶜ.card := by rw [Finset.card_compl, hcard]; omega
+    obtain ⟨S, hS, hSk⟩ := Finset.exists_subset_card_eq hsize
+    refine ⟨S, hSk, fun C hC hCS ↦ ?_⟩
+    obtain ⟨v, hv, hvT⟩ := hT C hC
+    exact mem_compl.mp (hS (hCS hv)) hvT
+  · rintro ⟨S, rfl, hS⟩
+    have hT : G.IsCliqueTransversal Sᶜ := by
+      intro C hC
+      obtain ⟨v, hv, hvS⟩ := Finset.not_subset.mp (hS C hC)
+      exact ⟨v, hv, mem_compl.mpr hvS⟩
+    have h : G.cliqueTransversalNumber ≤ Sᶜ.card :=
+      Nat.sInf_le (s := {j | ∃ T : Finset V, G.IsCliqueTransversal T ∧ T.card = j})
+        (show ∃ T : Finset V, G.IsCliqueTransversal T ∧ T.card = Sᶜ.card from ⟨_, hT, rfl⟩)
+    rw [Finset.card_compl] at h
+    have := S.card_le_univ
+    omega
+
 open scoped Classical in
 /-- The triangles of `G` containing the edge `uv`, that is, the `3`-cliques of `G` whose vertex
 set contains both endpoints of `uv`. -/
