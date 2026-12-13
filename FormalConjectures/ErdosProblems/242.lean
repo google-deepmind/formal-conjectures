@@ -59,7 +59,7 @@ For every $n > 2$ with $n \equiv 1 \pmod{12}$, if $(n + 3) / 4$ has a divisor $q
 then there exist distinct integers $1 \le x < y < z$ such that
 $\frac{4}{n} = \frac{1}{x} + \frac{1}{y} + \frac{1}{z}$.
 -/
-@[category research solved, AMS 11]
+@[category textbook, AMS 11]
 theorem erdos_242.variants.mod_twelve_divisor
     (n : ℕ) (hn : 2 < n) (hn12 : n % 12 = 1)
     (hdiv : ∃ q, q ∣ (n + 3) / 4 ∧ q % 3 = 2) :
