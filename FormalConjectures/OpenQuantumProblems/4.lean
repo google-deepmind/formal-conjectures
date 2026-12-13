@@ -193,7 +193,8 @@ $r \in \mathbb{R}$, where $f_r$ is Klimesh's one-parameter family of Rényi/Burg
 Proved independently by Turgut ([arXiv:0707.0444](https://arxiv.org/abs/0707.0444)) and
 Klimesh ([arXiv:0709.3680](https://arxiv.org/abs/0709.3680), Theorem 2).
 -/
-@[category research solved, AMS 15 81 94]
+@[category research solved, AMS 15 81 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem catalytic_majorization_positive {d : ℕ} {p q : Fin d → ℝ}
     (hp : IsProbabilityVector p) (hq : IsProbabilityVector q)
     (hp_pos : ∀ i, 0 < p i) (hq_pos : ∀ i, 0 < q i)
@@ -210,7 +211,8 @@ $f_r(p) < f_r(q)$ in $\overline{\mathbb{R}}$ for every $r \in \mathbb{R}$.
 Proved by Klimesh ([arXiv:0709.3680](https://arxiv.org/abs/0709.3680), Theorem 2) and
 Turgut ([arXiv:0707.0444](https://arxiv.org/abs/0707.0444)).
 -/
-@[category research solved, AMS 15 81 94]
+@[category research solved, AMS 15 81 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem catalytic_majorization {d : ℕ} {p q : Fin d → ℝ}
     (hp : IsProbabilityVector p) (hq : IsProbabilityVector q)
     (hzero : ¬ ((∃ i, p i = 0) ∧ (∃ i, q i = 0)))
@@ -229,7 +231,8 @@ $r \in \mathbb{R}$.
 Proved by Brandão, Horodecki, Ng, Oppenheim, and Wehner
 ([arXiv:1305.5278](https://arxiv.org/abs/1305.5278), Appendix B, Proposition 5).
 -/
-@[category research solved, AMS 15 81 94]
+@[category research solved, AMS 15 81 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem catalytic_majorization.variants.approximate {d : ℕ} {p q : Fin d → ℝ}
     (hp : IsProbabilityVector p) (hq : IsProbabilityVector q) :
     (∀ ε : ℝ, 0 < ε → ∃ p' : Fin d → ℝ, IsProbabilityVector p' ∧
@@ -247,7 +250,8 @@ The hypothesis that $p$ and $q$ do not both contain a zero entry excludes the ca
 vectors share the same positive number of zero entries, where $f_r(p) = f_r(q) = \infty$ for all
 $r \le 0$ even if the positive-support subvectors fail $f_r(p_0) \le f_r(q_0)$ for some $r < 0$.
 -/
-@[category research solved, AMS 15 81 94]
+@[category research solved, AMS 15 81 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem catalytic_majorization.variants.approximate_majorizing {d : ℕ} {p q : Fin d → ℝ}
     (hp : IsProbabilityVector p) (hq : IsProbabilityVector q)
     (hzero : ¬ ((∃ i, p i = 0) ∧ (∃ i, q i = 0))) :
