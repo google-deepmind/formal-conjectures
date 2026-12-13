@@ -66,7 +66,7 @@ theorem erdos_674.variants.infinite : solutionSet.Infinite := by
     apply mul_dvd_mul <;> apply pow_dvd_pow <;>
       dsimp only [a, b, c, v] <;> ring_nf <;> omega
   · have hc : 0 < c := by dsimp only [c, v]; positivity
-    exact (ne_of_gt (pow_pos hc c)) (by simpa using hk)
+    exact (ne_of_gt (pow_pos hc c)) (hk.trans (mul_zero _))
   let s := k + 1
   have hscale : (a * s) ^ a * (b * s) ^ b = (c * s) ^ c := by
     rw [mul_pow a s, mul_pow b s, mul_pow c s, mul_mul_mul_comm, ← pow_add s, hab,
