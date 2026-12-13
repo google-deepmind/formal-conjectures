@@ -34,7 +34,6 @@ by *Alexei Entin*
 
 @[expose] public section
 
-open scoped NumberField
 open NumberField
 
 namespace Arxiv.«2408.12441»
