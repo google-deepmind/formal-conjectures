@@ -31,6 +31,8 @@ public import FormalConjecturesUtil
   [arXiv:2609.13831](https://arxiv.org/abs/2609.13831).
 * [Ka26] Kandasamy, A. (2026). "Tuza's Conjecture for Graphs of Maximum Degree at Most 10."
   [arXiv:2610.15269](https://arxiv.org/abs/2610.15269).
+* [Ja26] Jandhyala, V. (2026). "Tuza's conjecture for graphs with an independent set meeting every
+  triangle." [doi:10.5281/zenodo.25158026](https://doi.org/10.5281/zenodo.25158026).
 -/
 
 @[expose] public section
@@ -112,6 +114,22 @@ $\tau(G) \le 2\nu(G)$.
 @[category research solved, AMS 5]
 theorem tuza_conjecture.variants.maxDegree_le_ten {V : Type} [Fintype V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (hΔ : G.maxDegree ≤ 10) :
+    triangleCoverNumber G ≤ 2 * trianglePackingNumber G := by
+  sorry
+
+/--
+Jandhyala (2026): if a finite graph $G$ has an independent set of at most four vertices that
+meets every triangle, then $\tau(G) \le 2\nu(G)$. More generally the inequality holds when $G$
+has an independent set $S$ meeting every triangle such that every vertex $x \notin S$ has at most
+four neighbours in $S$, or lies on at most three edges $xy$ of $G - S$ with
+$|N(x) \cap N(y) \cap S| \ge 2$.
+
+*Reference:* [Ja26].
+-/
+@[category research solved, AMS 5]
+theorem tuza_conjecture.variants.independent_transversal_card_le_four {V : Type} [Fintype V]
+    (G : SimpleGraph V) (S : Finset V) (hS : G.IsIndepSet (S : Set V)) (hcard : S.card ≤ 4)
+    (hmeet : ∀ t : Finset V, G.IsNClique 3 t → ∃ v ∈ t, v ∈ S) :
     triangleCoverNumber G ≤ 2 * trianglePackingNumber G := by
   sorry
 
