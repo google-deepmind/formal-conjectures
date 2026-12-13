@@ -73,4 +73,18 @@ theorem grunbaum_nash_williams_conjecture [Fintype V] [DecidableEq V] (G : Simpl
     (hG : G.IsKConnected 4) (hT : IsToroidal G) : G.IsHamiltonian := by
   sorry
 
+/-- A subgraph of a toroidal graph is toroidal. -/
+@[category API, AMS 5]
+theorem IsToroidal.mono {G H : SimpleGraph V} (h : G ≤ H) (hH : IsToroidal H) :
+    IsToroidal G := by
+  obtain ⟨D⟩ := hH
+  exact ⟨{
+    pos := D.pos
+    pos_injective := D.pos_injective
+    arc := fun d => D.arc ⟨d.toProd, h d.adj⟩
+    arc_symm := fun d => D.arc_symm ⟨d.toProd, h d.adj⟩
+    arc_injective := fun d => D.arc_injective ⟨d.toProd, h d.adj⟩
+    arc_avoid := fun d => D.arc_avoid ⟨d.toProd, h d.adj⟩
+    arc_disjoint := fun d e => D.arc_disjoint ⟨d.toProd, h d.adj⟩ ⟨e.toProd, h e.adj⟩ }⟩
+
 end GrunbaumNashWilliamsConjecture
