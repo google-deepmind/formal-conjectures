@@ -86,7 +86,8 @@ theorem erdos_1048.variants.pommerenke_diam_tendsto_zero (r : ℝ) (hr : 1 < r) 
 /--
 On the other hand, if $0<r\leq 1$, then the answer is yes, as also shown by Pommerenke [Po61].
 -/
-@[category research solved, AMS 30]
+@[category research solved, AMS 30, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000023"]
 theorem erdos_1048.variants.r_le_one (r : ℝ) (hr₀ : 0 < r) (hr₁ : r ≤ 1) (f : ℂ[X])
     (hmonic : f.Monic) (hdeg : f.degree ≥ 1) (hroots : ∀ z ∈ f.roots, ‖z‖ ≤ r) :
     ∃ z ∈ openLevelSet f, ENNReal.ofReal (2 - r) <
@@ -116,7 +117,8 @@ theorem erdos_1048.variants.diam_ge_two_is_best (n : ℕ) (hn : 1 ≤ n) :
 If $1/2<r\leq \frac{\sqrt{5}-1}{2}$ then the component which contains $0$ must have
 diameter $>1/r$.
 -/
-@[category research solved, AMS 30]
+@[category research solved, AMS 30, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000023"]
 theorem erdos_1048.variants.diam_gt_inv_r (r : ℝ) (hr₀ : 1 / 2 < r)
     (hr₁ : r ≤ (Real.sqrt 5 - 1) / 2) (f : ℂ[X]) (hmonic : f.Monic) (hdeg : f.degree ≥ 1)
     (hroots : ∀ z ∈ f.roots, ‖z‖ ≤ r) :
@@ -127,7 +129,8 @@ theorem erdos_1048.variants.diam_gt_inv_r (r : ℝ) (hr₀ : 1 / 2 < r)
 If $\frac{\sqrt{5}-1}{2}\leq r\leq 1$ then the component which contains $0$ must have
 diameter $>2-r^2$.
 -/
-@[category research solved, AMS 30]
+@[category research solved, AMS 30, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000023"]
 theorem erdos_1048.variants.diam_gt_two_sub_sq (r : ℝ) (hr₀ : (Real.sqrt 5 - 1) / 2 ≤ r)
     (hr₁ : r ≤ 1) (f : ℂ[X]) (hmonic : f.Monic) (hdeg : f.degree ≥ 1)
     (hroots : ∀ z ∈ f.roots, ‖z‖ ≤ r) :
