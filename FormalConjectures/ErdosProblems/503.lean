@@ -91,7 +91,8 @@ The bound is stated as the existence of such a set and not as a bound on the `sS
 in `ℕ` the `sSup` of an unbounded set is `0`, so the latter would also assert that the sizes are
 bounded, which is the content of `erdos_503.variants.upper_bound`.
 -/
-@[category research solved, AMS 51]
+@[category research solved, AMS 51, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000005"]
 theorem erdos_503.variants.lower_bound (n : ℕ) :
     ∃ m ∈ {(A.ncard) | (A : Set (ℝ^n)) (hA : A.IsIsosceles)}, (n + 1).choose 2 ≤ m := by
   sorry
