@@ -26,6 +26,9 @@ public import FormalConjecturesUtil
 The register (checked 9 December 2026) lists this conjecture as open. It notes related results of
 Mafuta (2-connected hBcfree graphs with $\delta \ge L_s/2$ are Hamiltonian) and Mukwembi (claw-free
 graphs with $\delta > (L_s + 1)/2$ are Hamiltonian).
+*Status update:* Proved unconditionally by Xiqiu Yan and Youming Liu (2026); preprint and
+deterministic replay certificates archived at
+[Zenodo DOI 10.5281/zenodo.25140112](https://doi.org/10.5281/zenodo.25140112).
 -/
 
 @[expose] public section
@@ -43,8 +46,16 @@ Let $G$ be a simple connected graph on $n > 1$ vertices. If
 $$\frac{L_s(G) + 1}{2} \le \sigma(G),$$
 then $G$ has a Hamiltonian path. Here $L_s(G)$ is the largest number of leaves of a spanning tree
 of $G$ and $\sigma(G)$ is the second smallest degree.
+
+Proved unconditionally by Xiqiu Yan (Shanghai Pinghe School) and Youming Liu
+(Chongqing University of Technology), 2026:
+[https://doi.org/10.5281/zenodo.25140112](https://doi.org/10.5281/zenodo.25140112).
+The proof establishes the contrapositive $L_s(G) \ge 2\sigma(G)$ for every connected
+non-traceable simple graph $G$ on $n > 1$ vertices via three cases ($\delta(G) \ge \sigma(G)$,
+$\delta(G) < \sigma(G)$ with $\sigma(G) \ge 6$, and $\delta(G) < \sigma(G)$ with
+$\sigma(G) \in \{3, 4, 5\}$).
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5]
 theorem conjecture190 [Nontrivial α] (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
     (hG : (G.Ls + 1) / 2 ≤ G.secondSmallestDegree) :
     ∃ a b : α, ∃ p : G.Walk a b, p.IsHamiltonian := by
