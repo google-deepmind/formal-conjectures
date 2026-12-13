@@ -93,7 +93,8 @@ since $f$ can be replaced by its running maximum. Kelly [Ke57] showed that $f(2)
 Hennecart [He05] showed that $4$ is optimal. Hegyvári, Hennecart and Plagne [HHP07] showed that
 any such $f$ has $f(k) \geq 2^{k-2}+k-1$ for $k \geq 3$.
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://github.com/abdulrahimiqbal/erdos338-bounded-by-order/blob/352b50d93607c6b39961820718e6f588265e7bec/Erdos338/Main.lean#L32"]
 theorem erdos_338.variants.bounded_by_order :
     ∃ f : ℕ → ℕ, ∀ (A : Set ℕ) (h : ℕ), HasOrder A h →
       (∃ t, HasRestrictedOrder A t) → HasRestrictedOrder A (f h) := by
