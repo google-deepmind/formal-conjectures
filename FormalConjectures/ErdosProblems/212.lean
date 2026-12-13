@@ -23,13 +23,13 @@ public import FormalConjecturesUtil
 *References:*
 - [erdosproblems.com/212](https://www.erdosproblems.com/212)
 - [Ta14] T. Tao, *The Erdős–Ulam problem, varieties of general type, and the Bombieri–Lang
-  conjecture*, blog post, 20 December 2014,
-  https://terrytao.wordpress.com/2014/12/20/the-erdos-ulam-problem-varieties-of-general-type-and-the-bombieri-lang-conjecture/
+  conjecture*, [blog post](https://terrytao.wordpress.com/2014/12/20/the-erdos-ulam-problem-varieties-of-general-type-and-the-bombieri-lang-conjecture/),
+  20 December 2014.
 - [Sh18] J. Shaffaf, *A solution of the Erdős–Ulam problem on rational distance sets assuming
   the Bombieri–Lang conjecture*, Discrete Comput. Geom. 60 (2018), 283–293.
 - [OAI26] OpenAI, *Vojta's conjecture and strong Bombieri–Lang* (preprint, 11 December 2026,
-  not yet refereed), https://github.com/openai/math (commit 0a7d702), Lean declaration
-  `OAI.NumberTheory.Vojta.strong_bombieri_lang`.
+  not yet refereed), [preprint](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf),
+  Lean declaration `OAI.NumberTheory.Vojta.strong_bombieri_lang` in [Main.lean](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Vojta/Main.lean).
 -/
 
 @[expose] public section
