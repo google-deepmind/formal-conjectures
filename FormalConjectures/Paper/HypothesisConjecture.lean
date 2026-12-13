@@ -22,6 +22,8 @@ public import FormalConjecturesUtil
 
 *Reference:* [The Hypothesis Conjecture (MathDB)](https://mathdb.com/p/c6ff3540ff68/the-four-conjectures-hereditary-heterology-homologous-and-hy), independent research manuscript, 13 December 2026.
 
+*Statement:* [HC_statement.pdf](https://github.com/user-attachments/files/36274691/HC_statement.pdf).
+
 For the analytic tetration background, see W. Paulsen, [Tetration for complex bases](https://doi.org/10.1007/s10444-018-9615-7), *Advances in Computational Mathematics* 45 (2019), 243–267.
 -/
 
@@ -55,23 +57,6 @@ def normalize (z : ℂ) : ℂ := by
   classical
   exact if InRAll z then z else z⁻¹
 
-/-- An element of iℤ, stored by its integer coefficient. -/
-structure ImagIndex where
-  coeff : ℤ
-  deriving DecidableEq
-
-def ImagIndex.toComplex (j : ImagIndex) : ℂ :=
-  (j.coeff : ℂ) * Complex.I
-
-def ImagIndex.zero : ImagIndex := ⟨0⟩
-
-/-- The injection ℓ ↦ iℓ, expressed using the exact index representation. -/
-def ImagIndex.ofInt : ℤ ↪ ImagIndex where
-  toFun k := ⟨k⟩
-  inj' := by
-    intro a b h
-    exact congrArg ImagIndex.coeff h
-
 structure Params where
   n : ℕ
   m : ℤ
@@ -82,48 +67,48 @@ def Params.Valid (P : Params) : Prop :=
   1 ≤ P.n ∧ P.m ≠ 0 ∧
   InR P.n P.t ∧ InR P.n P.W ∧ P.W ≠ 0
 
-/-- For j = iℓ, t - ijW = t + ℓW. -/
-def sample (P : Params) (j : ImagIndex) : ℂ :=
-  P.t + (j.coeff : ℂ) * P.W
+/-- The affine sample t + jW. -/
+def sample (P : Params) (j : ℤ) : ℂ :=
+  P.t + (j : ℂ) * P.W
 
-def visit (P : Params) (j : ImagIndex) : ℂ :=
+def visit (P : Params) (j : ℤ) : ℂ :=
   (sample P j) ^ P.m
 
 /-- Exclude undefined negative integer powers at zero. -/
-def VisitDefined (P : Params) (j : ImagIndex) : Prop :=
+def VisitDefined (P : Params) (j : ℤ) : Prop :=
   P.m ≥ 0 ∨ sample P j ≠ 0
 
-/-- The inclusive interval on iℤ from 0 to s. -/
-def path (s : ImagIndex) : Finset ImagIndex :=
-  (Finset.Icc (min 0 s.coeff) (max 0 s.coeff)).map ImagIndex.ofInt
+/-- The inclusive integer interval from 0 to s. -/
+def path (s : ℤ) : Finset ℤ :=
+  Finset.Icc (min 0 s) (max 0 s)
 
 /-- Shared visits are counted once. -/
-def visited (K : Finset ImagIndex) : Finset ImagIndex :=
+def visited (K : Finset ℤ) : Finset ℤ :=
   K.biUnion path
 
-def pathProduct (P : Params) (s : ImagIndex) : ℂ :=
+def pathProduct (P : Params) (s : ℤ) : ℂ :=
   ∏ j ∈ path s, visit P j
 
 /-! ## 2. Admissibility -/
 
 /-- Distinct nonzero coordinate occurrences, even within a single visit,
     must have coprime magnitudes with neither dividing the other. -/
-def CoordCondition (q : ℕ) (J : Finset ImagIndex)
-    (c : ImagIndex → Fin (degree q) → ℤ) : Prop :=
-  ∀ (j l : ImagIndex) (h b : Fin (degree q)),
+def CoordCondition (q : ℕ) (J : Finset ℤ)
+    (c : ℤ → Fin (degree q) → ℤ) : Prop :=
+  ∀ (j l : ℤ) (h b : Fin (degree q)),
     j ∈ J → l ∈ J → (j ≠ l ∨ h ≠ b) →
     c j h ≠ 0 → c l b ≠ 0 →
     Nat.Coprime (c j h).natAbs (c l b).natAbs ∧
     ¬ ((c j h).natAbs ∣ (c l b).natAbs) ∧
     ¬ ((c l b).natAbs ∣ (c j h).natAbs)
 
-def Admissible (P : Params) (K : Finset ImagIndex) : Prop :=
-  P.Valid ∧ K.Nonempty ∧ ImagIndex.zero ∉ K ∧
+def Admissible (P : Params) (K : Finset ℤ) : Prop :=
+  P.Valid ∧ K.Nonempty ∧ 0 ∉ K ∧
   (∀ j ∈ visited K, VisitDefined P j ∧ visit P j ≠ 0) ∧
   (∀ j ∈ visited K, ∀ l ∈ visited K,
     j ≠ l → visit P j ≠ visit P l) ∧
   ∃ q : ℕ, 1 ≤ q ∧
-    ∃ c : ImagIndex → Fin (degree q) → ℤ,
+    ∃ c : ℤ → Fin (degree q) → ℤ,
       (∀ j ∈ visited K, ofCoords q (c j) = normalize (visit P j)) ∧
       CoordCondition q (visited K) c
 
@@ -139,11 +124,6 @@ def Operation.combine (op : Operation) (a b : ℂ) : ℂ :=
   match op with
   | .add => a + b
   | .mul => a * b
-
-def Operation.identity (op : Operation) : ℂ :=
-  match op with
-  | .add => 0
-  | .mul => 1
 
 /-- Exactly one transform is selected at each leaf or binary node. -/
 inductive Transform where
@@ -212,45 +192,42 @@ def restrictTetration (D : Set ℂ) (κ : AnalyticFamily) : Tetration := by
   classical
   exact fun b z => if b ∈ D ∧ z ∈ heightDomain then some (κ b z) else none
 
-def imagHeight (k : ℤ) : ℂ := (k : ℂ) * Complex.I
-
-/-- The graph of Fᵣ,ₖ. Complex.log is the principal logarithm.
-    Lean totalizes log at zero, so that input is explicitly excluded. -/
+/-- Both parameters are nonzero integers. The power at zero is allowed
+    for positive exponents only. Tetration is restricted to defined heights. -/
 def Applies (κ : Tetration) (r : Transform) (k : ℤ) (a b : ℂ) : Prop :=
   k ≠ 0 ∧
     (match r with
-     | .power => a ≠ 0 ∧ b = Complex.exp (imagHeight k * Complex.log a)
-     | .tetration => κ a (imagHeight k) = some b)
+     | .power => (0 < k ∨ a ≠ 0) ∧ b = a ^ k
+     | .tetration => κ a (k : ℂ) = some b)
 
 /-! ## 4. Recursive grammar -/
 
 /-- Exact syntactic support. There is no unary constructor and no
     repeated transformation at a node. Both children of a binary node
     arise from nonempty supports by construction. -/
-inductive Value (κ : Tetration) (op : Operation) (X : ImagIndex → ℂ) :
-    Finset ImagIndex → ℂ → Prop where
-  | leaf (s : ImagIndex) (r : Transform) (k : ℤ) {z : ℂ} :
+inductive Value (κ : Tetration) (op : Operation) (X : ℤ → ℂ) :
+    Finset ℤ → ℂ → Prop where
+  | leaf (s : ℤ) (r : Transform) (k : ℤ) {z : ℂ} :
       Applies κ r k (X s) z →
       Value κ op X {s} z
-  | node {S T : Finset ImagIndex} {a b z : ℂ}
+  | node {S T : Finset ℤ} {a b z : ℂ}
       (r : Transform) (k : ℤ) :
       Value κ op X S a → Value κ op X T b → Disjoint S T →
       Applies κ r k (op.combine a b) z →
       Value κ op X (S ∪ T) z
 
-/-- Empty supports are comparison identities only, never grammar children. -/
 def V (κ : Tetration) (P : Params) (op : Operation)
-    (S : Finset ImagIndex) : Set ℂ :=
-  if S = ∅ then {op.identity}
-  else {z | Value κ op (pathProduct P) S z}
+    (S : Finset ℤ) : Set ℂ :=
+  {z | Value κ op (pathProduct P) S z}
 
 /-! ## HC 001 -/
 
-/-- Separation of complementary supports for the expression grammar. -/
+/-- Complementary nonempty supports have no common nonzero value. -/
 def Separation (κ : Tetration) : Prop :=
-  ∀ (P : Params) (K : Finset ImagIndex), Admissible P K →
-    ∀ (op : Operation) (S : Finset ImagIndex), S ⊆ K →
-      Disjoint (V κ P op S) (V κ P op (K \ S))
+  ∀ (P : Params) (K : Finset ℤ), Admissible P K →
+    ∀ (op : Operation) (S : Finset ℤ), S ⊆ K →
+      S.Nonempty → (K \ S).Nonempty →
+      ∀ z : ℂ, z ≠ 0 → z ∈ V κ P op S → z ∉ V κ P op (K \ S)
 
 /-- Analytic existence is recorded explicitly, so failure to construct a
     family cannot make the conjecture vacuously true. This component is
@@ -266,7 +243,7 @@ def Hypothesis : Prop :=
     Separation (restrictTetration paulsenBaseDomain κ)
 
 /-- The conjecture comprises analytic-family existence and separation on complementary
-supports for the specified branch. The `sorry` denotes the open research statement. -/
+nonempty supports, restricted to nonzero values, for the specified branch. The `sorry` denotes the open research statement. -/
 @[category research open, AMS 11 30]
 theorem hypothesis_conjecture : Hypothesis := by
   sorry
