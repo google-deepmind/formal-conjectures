@@ -27,14 +27,13 @@ by *Wayne Barrett, Emily Evans, H. Tracy Hall, Mark Kempton*
 
 @[expose] public section
 
-open scoped Classical
-
 namespace Arxiv.«2201.04225»
 
 open SimpleGraph
 
 variable {V : Type*} [Fintype V]
 
+open Classical in
 /--
 The algebraic connectivity $\lambda_2(G)$ of a graph: the second smallest Laplacian eigenvalue,
 written as the smallest Rayleigh quotient $x^T L x / x^T x$ of the Laplacian $L$ over nonzero
