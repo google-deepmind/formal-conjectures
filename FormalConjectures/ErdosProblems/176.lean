@@ -30,7 +30,19 @@ What about $N(k, 2) \le C^k$ or $N(k, \sqrt{k}) \le C^k$?
 
 The two cubic forcing bounds below are verified in the linked Palomar entry by a second-moment
 argument. The first implies the exponential bound for $N(k,2)$ when $k\ge2$ (the $k=1$ case is
-impossible). The second concerns $0\le c<1$ and does not settle the exact $\sqrt{k}$ question.
+impossible).
+
+The linear-threshold question has a negative answer as stated: at $c=1$, the discrepancy
+condition is equivalent to finding a monochromatic progression. Thus $N(k,k)$ is the
+two-colour van der Waerden number, which has a
+[superexponential lower bound](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Quantitative-Superexponential-Bounds-for-van-der-Waerden-Numbers-September-23-2026/paper.pdf).
+
+For the exact square-root threshold, Bo Cowgill observed that taking
+$c=\sqrt{1-1/(2k)}$ in the second bound gives $m=4k$. The squared integer discrepancy is then
+at least $k-1/2$, hence at least $k$. Consequently $N(k,\sqrt{k})\le64k^5\le64^k$ for
+$k\ge1$. See also [Kenta Kitamura's separate Fejér-weight bound](https://www.erdosproblems.com/forum/thread/176?embed=1).
+The linked Palomar entry checks the two cubic bounds, not these two answers as separate
+declarations.
 -/
 
 @[expose] public section
@@ -50,7 +62,7 @@ def APProp (k : ℕ) (ℓ : ℝ) (N : ℕ) : Prop :=
 /-- `N(k, ℓ)`: the least `N` with `APProp k ℓ N` (by convention `0` if no such `N` exists). -/
 noncomputable def erdosN (k : ℕ) (ℓ : ℝ) : ℕ := sInf {N | APProp k ℓ N}
 
-/-! ### The open questions -/
+/-! ### The original questions -/
 
 /-- Is it true that for every $c > 0$ there is $C > 1$ with $N(k, ck) \le C^k$ for all $k$?
 
