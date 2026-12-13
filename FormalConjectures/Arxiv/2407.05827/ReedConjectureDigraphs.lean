@@ -41,19 +41,10 @@ namespace Arxiv.«2407.05827»
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
-/-- A set of vertices of the digraph `D` induces an acyclic subdigraph: every nonempty subset
-contains a vertex with no out-neighbour inside that subset. -/
-def IsAcyclicSet (D : Digraph V) (S : Set V) : Prop :=
-  ∀ T : Finset V, ↑T ⊆ S → T.Nonempty → ∃ v ∈ T, ∀ w ∈ T, ¬ D.Adj v w
-
-/-- A biclique: a set of vertices that are pairwise joined by arcs in both directions. -/
-def IsBiclique (D : Digraph V) (B : Finset V) : Prop :=
-  ∀ x ∈ B, ∀ y ∈ B, x ≠ y → D.Adj x y
-
 open scoped Classical in
 /-- $\overleftrightarrow\omega(D)$: the order of a largest biclique of `D`. -/
 noncomputable def bicliqueNumber (D : Digraph V) : ℕ :=
-  (univ.filter (fun B : Finset V => IsBiclique D B)).sup Finset.card
+  (univ.filter (fun B : Finset V => D.IsBiclique B)).sup Finset.card
 
 open scoped Classical in
 /-- $\tilde\Delta(D) = \max_v \sqrt{d^+(v)\, d^-(v)}$. -/
@@ -66,7 +57,7 @@ sets inducing acyclic subdigraphs. -/
 @[category research open, AMS 5]
 theorem dichromatic_number_le (D : Digraph V) (hD : ∀ v, ¬ D.Adj v v) :
     ∃ c : V → Fin ⌈(deltaTilde D + 1 + bicliqueNumber D) / 2⌉₊,
-      ∀ i, IsAcyclicSet D {v | c v = i} := by
+      ∀ i, D.IsAcyclicSet {v | c v = i} := by
   sorry
 
 end Arxiv.«2407.05827»
