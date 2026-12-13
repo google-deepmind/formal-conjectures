@@ -27,8 +27,24 @@ same `codex_l138` tree `53db0b50f82fba829a95f99b93d737a0c97c610e`.
   same enclosure. Only the real form uses transpose symmetry. The rounded
   enclosures can differ. `joinRanges` combines adjacent verified subranges.
 
-The all-pairs Boolean check still needs a Lean proof. The two-coordinate bound
-does not establish the full window or the Riemann hypothesis.
+* `CvSL138SuffixV1.tail_ok` checks the whole principal block 704 through
+  718 by kernel reduction. This covers 120 pairs and 225 ordered entries.
+  The lower bound of each diagonal minus the sum of the upper absolute
+  bounds off that diagonal is at least 267. The calculation subtracts one
+  unit of radius for every entry, including the diagonal.
+* `CvSL138DominanceV1.supported` uses symmetry and the two-term norm
+  inequality to convert those row bounds to a complex quadratic bound.
+  `CvSL138SuffixV1.lower` gives `267 * ∑ i ∈ block, ‖z i‖^2 ≤ form lowerForm z`
+  for every vector supported on the block. `gap` transfers the same bound
+  to the perturbed matrix under the stated box hypotheses.
+* `CvSL138SuffixV1.assemble` combines a check of rows 0 through 703 with
+  the checked suffix once the 225 entries of the witness are identified
+  with the block. The lookup outside the block is never used for that proof.
+
+The remaining 704 upper rows include all couplings to the last 15 modes.
+A proof of their interval checks and a Lean identification with the packed
+witness are still required for this route. The block estimates do not
+establish the full window or the Riemann hypothesis.
 
 ## Replay
 
@@ -53,7 +69,11 @@ python3 "$p/replay.py" "$assets"
 
 Use `--project PATH` to select a separate, prepared Lake checkout. The script
 verifies 26 release digests and the 868 individual object hashes. It compiles
-three pinned dependencies and four modules here with `--trust=0`, checks the
-printed axioms and runs `leanchecker` on the release endpoint and the four new
+three pinned dependencies and seven modules here with `--trust=0`, checks the
+printed axioms and runs `leanchecker` on the release endpoint and the seven new
 modules. This is a targeted replay with imported objects. It does not rebuild
 the 868 historical modules or run the full project build.
+Before compiling, Python also compares the literal submatrix with the
+15 rows of `lean/generated/CvSL138Rows704V1.lean.src` from the pinned commit.
+The comparison is separate from the Lean proof of the bound, which uses
+direct enclosures of the real form.

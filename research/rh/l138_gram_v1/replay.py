@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Replay the L138 allowance and the two-coordinate gap at the pinned PR 101 revision."""
+"""Replay the L138 allowance and the two signed submatrices at the pinned PR 101 revision."""
 
 import argparse
 import hashlib
+import json
 import os
 from pathlib import Path
 import re
@@ -18,7 +19,8 @@ MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
 RUN = "47645691140"
 ALLOW = "CvSL138AllowanceModelsClosedV2"
 CORE = ["IntegerCheck", "CentreInterval", "CentredTransfer"]
-NEW = ["CentreFast", "CentreRange", "CheckedPair", "PairGap"]
+NEW = ["CentreFast", "CentreRange", "CheckedPair", "PairGap", "Dominance", "Suffix", "Block"]
+COUNTS = {"Dominance": 1, "Suffix": 1, "Block": 4}
 
 
 def require(ok, message):
@@ -63,6 +65,24 @@ def restore(inputs, target):
     print(f"Verified all {len(actual)} objects from run {RUN}", flush=True)
 
 
+def verify_block(repo):
+    """Bind both directions of the small matrix to the actual PR 101 rows."""
+    source = f"{PIN}:{TREE}/lean/generated/CvSL138Rows704V1.lean.src"
+    data = subprocess.check_output(["git", "-C", repo, "show", source], text=True)
+    expected = []
+    rows = [line for line in data.splitlines() if line.startswith("def entries")]
+    require(len(rows) == 15, "witness row count")
+    for index, line in enumerate(rows, 704):
+        require(line.startswith(f"def entries{index} : List Entry := "), "witness row order")
+        values = re.findall(r"⟨(-?\d+), 1⟩", line)
+        require(len(values) == 719, "witness width or radius")
+        expected.append([int(n) for n in values[704:]])
+    text = (HERE / "CvSL138SuffixV1.lean").read_text()
+    literal = text.split("def data : List (List ℤ) := ", 1)[1].split("def m ", 1)[0]
+    require(json.loads(literal) == expected, "suffix differs from witness")
+    print("Verified 225 directed entries against the pinned 15 witness rows", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", type=Path, help="26 assets named in release.sha256")
@@ -70,6 +90,7 @@ def main():
     parser.add_argument("--project", type=Path, help="prepared Lake project with the same manifest")
     args = parser.parse_args()
     repo = args.repo.resolve()
+    verify_block(repo)
     project = (args.project or repo).resolve()
     env = dict(os.environ, LEAN_NUM_THREADS="1")
     env.pop("LEAN_PATH", None)
@@ -104,7 +125,7 @@ def main():
             result.check_returncode()
             if module in NEW:
                 reports = re.findall(r"depends on axioms: \[([^\]]*)\]", result.stdout)
-                require(len(reports) == 2, f"{name} axiom count")
+                require(len(reports) == COUNTS.get(module, 2), f"{name} axiom count")
                 for report in reports:
                     require({s.strip() for s in report.split(",")} <=
                             {"propext", "Classical.choice", "Quot.sound"}, report)
