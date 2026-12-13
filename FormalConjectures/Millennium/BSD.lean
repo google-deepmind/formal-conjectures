@@ -49,9 +49,42 @@ public import FormalConjectures.Wikipedia.HasseWeil
 
 @[expose] public section
 
+namespace WeierstrassCurve.Affine.NumberField
+
+open IsDedekindDomain _root_.NumberField
+open scoped Topology
+
+variable {K : Type*} [Field K] [NumberField K]
+
+/-- The local Euler denominator at a finite place, using the same completed curve and
+valuation ring as `WeierstrassCurve.LFunction`. -/
+noncomputable def finitePlaceEulerDenominator (W : WeierstrassCurve K)
+    (p : HeightOneSpectrum (𝓞 K)) : ℂ → ℂ :=
+  (W.baseChange (p.adicCompletion K)).localEulerDenominator (p.adicCompletionIntegers K)
+
+/-- If two germs at `s = 1` differ by a finite product of local Euler denominators,
+they have the same meromorphic order there. This lemma assumes the germ identity; it
+does not establish the Euler-product comparison or analytic continuation. -/
+@[category API, AMS 11 14]
+theorem order_eq_of_finite_euler_correction (W : WeierstrassCurve K)
+    (S : Finset (HeightOneSpectrum (𝓞 K))) {f g : ℂ → ℂ}
+    (hfinite : ∀ p ∈ S, Finite (IsLocalRing.ResidueField (p.adicCompletionIntegers K)))
+    (h : g =ᶠ[𝓝[≠] (1 : ℂ)] fun s =>
+      (∏ p ∈ S, finitePlaceEulerDenominator W p s) * f s) :
+    meromorphicOrderAt g 1 = meromorphicOrderAt f 1 := by
+  rw [meromorphicOrderAt_congr h]
+  apply meromorphicOrderAt_mul_of_ne_zero
+  · exact S.analyticAt_fun_prod fun p _ =>
+      (W.baseChange (p.adicCompletion K)).localEulerDenominator_analyticAt _ _
+  · refine Finset.prod_ne_zero_iff.mpr fun p hp => ?_
+    let := hfinite p hp
+    exact (W.baseChange (p.adicCompletion K)).localEulerDenominator_one_ne_zero _
+
+end WeierstrassCurve.Affine.NumberField
+
 namespace WeierstrassCurve.Affine
 
-open Projective HasseWeil NumberField
+open Projective HasseWeil _root_.NumberField
 
 attribute [local instance] EllipticCurveRank.mordell_weil
 
