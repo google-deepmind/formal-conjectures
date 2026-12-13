@@ -62,6 +62,7 @@ theorem lovasz_conjecture :
       G.Connected → IsVertexTransitive G → HasHamiltonianPath G := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Babai (1979): long cycles in vertex-transitive graphs.**
 
@@ -70,7 +71,7 @@ at least $\sqrt{3n}$.
 
 *Reference:* [Ba79].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/LovaszConjecture_Babai/Bridge_LovaszConjecture_Babai.lean"]
 theorem lovasz_conjecture.variants.babai
     {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (hconn : G.Connected) (htrans : IsVertexTransitive G) (hcard : 3 ≤ Fintype.card V) :
