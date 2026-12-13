@@ -70,12 +70,14 @@ theorem erdos_1048.variants.pommerenke_ncard_components (r : ℝ) (hr : 1 < r) (
     {C : Set ℂ | ∃ z ∈ levelSet f, C = connectedComponentIn (levelSet f) z}.ncard = n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Pommerenke [Po61] proved the answer is no for $r>1$, showing that if $f(z)=z^n-r^n$ then
 $\{ z: \lvert f(z)\rvert \leq 1\}$ has $n$ connected components, all with diameter
 $\to 0$ as $n\to \infty$.
 -/
-@[category research solved, AMS 30]
+@[category research solved, AMS 30,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/a158eb0860b8c708930f1e0cb24e6f7cd46ba519/proofs/Erdos1048_PommerenkeDiam/Bridge_Erdos1048.lean"]
 theorem erdos_1048.variants.pommerenke_diam_tendsto_zero (r : ℝ) (hr : 1 < r) (ε : ℝ)
     (hε : 0 < ε) :
     ∀ᶠ n : ℕ in Filter.atTop, ∀ f : ℂ[X], f = (X : ℂ[X]) ^ n - C ((r : ℂ) ^ n) →
