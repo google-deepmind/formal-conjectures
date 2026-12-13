@@ -41,7 +41,8 @@ nonpositive coefficients give values at least $2$ for positive $x,y$.
 @[category research solved, AMS 11, question]
 theorem erdos_496 : ∀ α : ℝ, 0 < α → Irrational α → ∀ ε : ℝ, 0 < ε →
       ∃ x y z : ℕ, 0 < x ∧ 0 < y ∧ 0 < z ∧
-        |(x : ℝ) ^ 2 + (y : ℝ) ^ 2 - (z : ℝ) ^ 2 * α| < ε := by sorry
+        |(x : ℝ) ^ 2 + (y : ℝ) ^ 2 - (z : ℝ) ^ 2 * α| < ε := by
+  sorry
 
 /--
 Without the restriction $\alpha>0$, the displayed question has a negative answer:
