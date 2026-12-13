@@ -161,6 +161,48 @@ theorem majorized_of_isPermEquivalent {ι : Type*} [Fintype ι] [DecidableEq ι]
   rcases h with ⟨σ, rfl⟩
   exact ⟨σ.permMatrix ℝ, permMatrix_mem_doublyStochastic, Matrix.permMatrix_mulVec σ⟩
 
+/-- Majorization cannot increase the sum of a convex function of the entries. -/
+@[category API, AMS 15 81 94]
+theorem majorized_sum_convex_le {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {p q : ι → ℝ} (h : Majorized p q) {f : ℝ → ℝ} (hf : ConvexOn ℝ Set.univ f) :
+    (∑ i, f (p i)) ≤ ∑ i, f (q i) := by
+  obtain ⟨D, hD, rfl⟩ := h
+  calc
+    _ ≤ ∑ i, ∑ j, D i j * f (q j) := by
+      refine Finset.sum_le_sum fun i _ => ?_
+      simpa only [Matrix.mulVec, dotProduct, smul_eq_mul] using
+        (hf.map_sum_le (t := Finset.univ) (w := D i) (p := q)
+          (fun j _ => nonneg_of_mem_doublyStochastic hD)
+          (sum_row_of_mem_doublyStochastic hD i) (fun _ _ => Set.mem_univ _))
+    _ = _ := by
+      rw [Finset.sum_comm]
+      simp only [← Finset.sum_mul, sum_col_of_mem_doublyStochastic hD, one_mul]
+
+/-- A catalyst returned unchanged cannot reverse the ordering of the squared
+Euclidean norms of the two vectors. -/
+@[category API, AMS 15 81 94]
+theorem catalyticallyMajorized_sum_sq_le {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {p q : ι → ℝ} (h : CatalyticallyMajorized p q) :
+    (∑ i, (p i) ^ 2) ≤ ∑ i, (q i) ^ 2 := by
+  obtain ⟨c, r, hr, hpr⟩ := h
+  have hf : ConvexOn ℝ Set.univ (fun x : ℝ => x ^ (2 : ℕ)) :=
+    (show Even (2 : ℕ) by decide).convexOn_pow
+  have hprod := majorized_sum_convex_le hpr hf
+  simp only [tensorProd, Fintype.sum_prod_type, mul_pow, ← Finset.mul_sum,
+    ← Finset.sum_mul] at hprod
+  have hpos : 0 < ∑ j, (r j) ^ 2 := by
+    by_contra! hnonpos
+    have hzero : ∑ j, (r j) ^ 2 = 0 :=
+      le_antisymm hnonpos (Finset.sum_nonneg fun j _ => sq_nonneg (r j))
+    have hz (j : Fin c) : r j = 0 := by
+      have hle : (r j) ^ 2 ≤ ∑ k, (r k) ^ 2 :=
+        Finset.single_le_sum (fun k _ => sq_nonneg (r k)) (Finset.mem_univ j)
+      rw [hzero] at hle
+      nlinarith
+    have hs := hr.2
+    simp [hz] at hs
+  exact (mul_le_mul_iff_of_pos_right hpos).mp hprod
+
 /-- Ordinary majorization implies catalytic majorization (using a trivial 1-dimensional catalyst). -/
 @[category API, AMS 15 81 94]
 theorem catalyticallyMajorized_of_majorized {ι : Type*} [Fintype ι] [DecidableEq ι] {p q : ι → ℝ}
