@@ -43,4 +43,22 @@ def bipartiteOffsetGraph (m : ℕ) (D : Finset ℤ) : SimpleGraph (Fin (m + 1) �
   loopless.irrefl v := by
     cases v <;> intro h <;> exact h
 
+-- A negative offset gives an edge from a larger left index to a smaller right index.
+example :
+    (bipartiteOffsetGraph 2 ({-1, 0} : Finset ℤ)).Adj (.inl 1) (.inr 0) := by
+  change (-1 : ℤ) ∈ ({-1, 0} : Finset ℤ)
+  decide
+
+-- An offset absent from the palette does not give an edge.
+example :
+    ¬ (bipartiteOffsetGraph 2 ({-1, 0} : Finset ℤ)).Adj (.inl 0) (.inr 1) := by
+  change ¬ ((1 : ℤ) ∈ ({-1, 0} : Finset ℤ))
+  decide
+
+-- Two vertices in the left part are not adjacent.
+example :
+    ¬ (bipartiteOffsetGraph 2 ({-1, 0} : Finset ℤ)).Adj (.inl 0) (.inl 1) := by
+  change ¬ False
+  simp
+
 end SimpleGraph

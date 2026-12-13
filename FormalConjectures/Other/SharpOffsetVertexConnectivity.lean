@@ -30,27 +30,6 @@ namespace SharpOffsetVertexConnectivity
 
 open SimpleGraph
 
-/-- A negative offset gives an edge from a larger left index to a smaller right index. -/
-@[category test, AMS 5]
-theorem negative_offset_adj :
-    (bipartiteOffsetGraph 2 ({-1, 0} : Finset ℤ)).Adj (.inl 1) (.inr 0) := by
-  change (-1 : ℤ) ∈ ({-1, 0} : Finset ℤ)
-  decide
-
-/-- An offset absent from the palette does not give an edge. -/
-@[category test, AMS 5]
-theorem absent_offset_not_adj :
-    ¬ (bipartiteOffsetGraph 2 ({-1, 0} : Finset ℤ)).Adj (.inl 0) (.inr 1) := by
-  change ¬ ((1 : ℤ) ∈ ({-1, 0} : Finset ℤ))
-  decide
-
-/-- Two vertices in the left part are not adjacent. -/
-@[category test, AMS 5]
-theorem same_part_not_adj :
-    ¬ (bipartiteOffsetGraph 2 ({-1, 0} : Finset ℤ)).Adj (.inl 0) (.inl 1) := by
-  change ¬ False
-  simp
-
 /--
 Let $k \geq 3$ and let $D$ contain at least $k$ negative and $k$ nonnegative integers.
 If $m \geq \max D - \min D - k + 1$, every connected component of the bipartite
@@ -59,7 +38,7 @@ offset graph is $k$-vertex-connected.
 The span bound is written as $e-d+1\leq m+k$ for all $d,e\in D$.
 The hypothesis that $D$ is nonempty follows from the two sign-count bounds.
 -/
-@[category research open, AMS 5]
+@[category research open, question, AMS 5]
 theorem sharp_vertex_connectivity (D : Finset ℤ) (m k : ℕ)
     (hk : 3 ≤ k)
     (hneg : k ≤ (D.filter (· < 0)).card)
