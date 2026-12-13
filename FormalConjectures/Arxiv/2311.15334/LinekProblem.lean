@@ -49,7 +49,7 @@ noncomputable def indepCount {V : Type*} [Fintype V] (G : SimpleGraph V) : ℕ :
 believe it is false. It is related to a question of Linek. All but finitely many positive integers
 are the number of independent sets of some tree. -/
 @[category research open, AMS 5]
-theorem linek_conjecture :
+theorem conjecture_1 :
     {n : ℕ | 0 < n ∧
       ¬ ∃ (m : ℕ) (T : SimpleGraph (Fin m)), T.IsTree ∧ indepCount T = n}.Finite := by
   sorry
