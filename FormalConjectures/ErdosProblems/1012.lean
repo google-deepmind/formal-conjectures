@@ -40,18 +40,6 @@ namespace Erdos1012
 def edgeThreshold (k n : ℕ) : ℕ :=
   (n - k - 1).choose 2 + (k + 2).choose 2 + 1
 
-@[simp, category test, AMS 5]
-lemma edgeThreshold_pos (k n : ℕ) : 1 ≤ edgeThreshold k n := by
-  simp [edgeThreshold]
-
-/-- The Woodall/Ore threshold is nondecreasing in `n`. -/
-@[category API, AMS 5]
-lemma edgeThreshold_mono_right (k : ℕ) {n n' : ℕ} (h : n ≤ n') :
-    edgeThreshold k n ≤ edgeThreshold k n' := by
-  have : n - k - 1 ≤ n' - k - 1 := by omega
-  unfold edgeThreshold
-  gcongr
-
 /--
 `ForcesCycle k n` means that every graph on `n` vertices with at least
 `edgeThreshold k n` edges contains a cycle of length $n-k$.
@@ -69,14 +57,6 @@ lemma ForcesCycle.of_all_lengths {k n : ℕ}
         ∀ l, 3 ≤ l → l ≤ n - k → l ∈ G.cycleLengths)
     (hnk : 3 ≤ n - k) : ForcesCycle k n :=
   fun G he ↦ h G he (n - k) hnk le_rfl
-
-/-- A stronger edge count still forces an `(n-k)`-cycle once `ForcesCycle` holds. -/
-@[category API, AMS 5]
-lemma ForcesCycle.mono_ncard {k n : ℕ} (h : ForcesCycle k n)
-    {G : SimpleGraph (Fin n)} {N : ℕ}
-    (hN : edgeThreshold k n ≤ N) (he : N ≤ G.edgeSet.ncard) :
-    n - k ∈ G.cycleLengths :=
-  h G (le_trans hN he)
 
 /--
 $f(k)$ is the least positive $N$ such that every graph on $n\geq N$ vertices with at least
@@ -97,23 +77,6 @@ lemma f_le {k N : ℕ} (hN : 0 < N) (h : ∀ n ≥ N, ForcesCycle k n) : f k ≤
 @[category API, AMS 5]
 lemma zero_lt_f_of_bound {k N : ℕ} (hN : 0 < N) (h : ∀ n ≥ N, ForcesCycle k n) : 0 < f k :=
   (Nat.sInf_mem (s := {N : ℕ | 0 < N ∧ ∀ n ≥ N, ForcesCycle k n}) ⟨N, ⟨hN, h⟩⟩).1
-
-/-- Positivity of `f k` means the defining set is nonempty, so `f k` itself is a forcing threshold. -/
-@[category API, AMS 5]
-lemma mem_forcesCycleSet_of_f_pos {k : ℕ} (hf : 0 < f k) :
-    0 < f k ∧ ∀ n ≥ f k, ForcesCycle k n := by
-  have hne : ({N : ℕ | 0 < N ∧ ∀ n ≥ N, ForcesCycle k n}).Nonempty := by
-    by_contra hempty
-    have : f k = 0 := by
-      simp [f, Set.not_nonempty_iff_eq_empty.mp hempty]
-    exact (hf.ne' this).elim
-  exact Nat.sInf_mem hne
-
-/-- Once `f k` is known positive, every `n ≥ f k` forces an `(n - k)`-cycle at the threshold. -/
-@[category API, AMS 5]
-lemma ForcesCycle_of_f_le {k n : ℕ} (hf : 0 < f k) (hn : f k ≤ n) : ForcesCycle k n :=
-  (mem_forcesCycleSet_of_f_pos hf).2 n hn
-
 
 /-- Woodall's all-lengths statement implies `f k ≤ 2 * k + 3`. -/
 @[category API, AMS 5]
@@ -138,6 +101,9 @@ theorem erdos_1012.variants.woodall (k n : ℕ) (G : SimpleGraph (Fin n))
     ∀ l, 3 ≤ l → l ≤ n - k → l ∈ G.cycleLengths := by
   sorry
 
+/-- Woodall's upper estimate $2k+3$ for $f(k)$. This is not asserted to be sharp. -/
+def erdos_1012.answer (k : ℕ) : ℕ := 2 * k + 3
+
 /--
 Let $k\geq 0$. Let $f(k)$ be such that every graph on $n\geq f(k)$ vertices with at least
 $\binom{n-k-1}{2}+\binom{k+2}{2}+1$ edges contains a cycle on $n-k$ vertices. Determine or
@@ -145,14 +111,17 @@ estimate $f(k)$.
 
 Woodall [Wo72] proved that every graph on $n\geq 2k+3$ vertices with at least
 $\binom{n-k-1}{2}+\binom{k+2}{2}+1$ edges contains a cycle on $l$ vertices for all
-$3\leq l\leq n-k$. This settles this question completely.
+$3\leq l\leq n-k$. The page says this settles the question completely.
 
-The inequality is `f_le` at `N = 2k+3`, using Woodall specialised to `l = n-k`.
+The recorded value `erdos_1012.answer` is that upper estimate: the theorem is
+$f(k) \le 2k+3$, not an equality. It is not sharp for every $k$. Ore and Bondy proved
+$f(0) = f(1) = 1$ (`erdos_1012.variants.ore`, `erdos_1012.variants.bondy`).
 -/
-@[category research solved, AMS 5]
-theorem erdos_1012 (k : ℕ) : f k ≤ 2 * k + 3 :=
-  f_le_two_mul_add_three_of_woodall
-    (fun k n hn G he ↦ erdos_1012.variants.woodall k n G hn he) k
+@[category research solved, question value, AMS 5]
+theorem erdos_1012 (k : ℕ) : f k ≤ erdos_1012.answer k := by
+  simpa [erdos_1012.answer] using
+    f_le_two_mul_add_three_of_woodall
+      (fun k n hn G he ↦ erdos_1012.variants.woodall k n G hn he) k
 
 /--
 Erdős [Er62e] proved that $f(k)$ exists for all $k\geq 0$; this is not immediately stated in
@@ -195,109 +164,5 @@ theorem erdos_1012.variants.edgeThreshold_one {n : ℕ} (hn : 2 ≤ n) :
   have hfour : (3).choose 2 + 1 = 4 := rfl
   unfold edgeThreshold
   rw [hsub, show (1 + 2) = 3 from rfl, Nat.add_assoc, hfour]
-
-
-/-- `K_n` on `Fin n` (`n ≥ 3`) has circumference `n`. -/
-@[category API, AMS 5]
-theorem erdos_1012.variants.circumference_completeGraph {n : ℕ} (hn : 3 ≤ n) :
-    (completeGraph (Fin n)).circumference = n :=
-  SimpleGraph.circumference_completeGraph_of_three_le hn
-
-/-- `C_{n+3}` has circumference `n + 3`. -/
-@[category test, AMS 5]
-theorem erdos_1012.variants.circumference_cycleGraph (n : ℕ) :
-    (cycleGraph (n + 3)).circumference = n + 3 :=
-  SimpleGraph.circumference_cycleGraph n
-
-
-
-/-- If `#V < 3` then every graph on `V` has circumference `0`. -/
-@[category API, AMS 5]
-theorem erdos_1012.variants.circumference_eq_zero_of_card_lt_three
-    {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
-    (h : Fintype.card V < 3) : G.circumference = 0 :=
-  SimpleGraph.circumference_eq_zero_of_card_lt_three h
-
-/-- `K_n` on `Fin n` has circumference `n` when `n ≥ 3`, else `0`. -/
-@[category test, AMS 5]
-theorem erdos_1012.variants.circumference_completeGraph_fin_eq (n : ℕ) :
-    (completeGraph (Fin n)).circumference = if 3 ≤ n then n else 0 :=
-  SimpleGraph.circumference_completeGraph_fin_eq
-
-/-- Girth ≤ circumference when the graph is not a forest. -/
-@[category API, AMS 5]
-theorem erdos_1012.variants.girth_le_circumference
-    {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
-    (h : ¬ G.IsAcyclic) : G.girth ≤ G.circumference :=
-  SimpleGraph.girth_le_circumference h
-
-/-- `K_n` on `Fin n` (`n ≥ 3`) has girth `3`. -/
-@[category API, AMS 5]
-theorem erdos_1012.variants.girth_completeGraph {n : ℕ} (hn : 3 ≤ n) :
-    (completeGraph (Fin n)).girth = 3 :=
-  SimpleGraph.girth_completeGraph_of_three_le hn
-
-/-- Girth of `C_{n+3}` is at most `n+3`. -/
-@[category test, AMS 5]
-theorem erdos_1012.variants.girth_cycleGraph_le (n : ℕ) :
-    (cycleGraph (n + 3)).girth ≤ n + 3 :=
-  SimpleGraph.girth_cycleGraph_le n
-
-/-- A positive circumference is attained by some cycle. -/
-@[category API, AMS 5]
-theorem erdos_1012.variants.mem_cycleLengths_of_circumference_pos
-    {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
-    (h : 0 < G.circumference) : G.circumference ∈ G.cycleLengths :=
-  SimpleGraph.mem_cycleLengths_of_circumference_pos h
-
-/-- `K_n` (`n ≥ 3`) has a Hamiltonian cycle. -/
-@[category API, AMS 5]
-theorem erdos_1012.variants.mem_cycleLengths_completeGraph {n : ℕ} (hn : 3 ≤ n) :
-    n ∈ (completeGraph (Fin n)).cycleLengths :=
-  SimpleGraph.mem_cycleLengths_completeGraph_of_three_le hn
-
-/-- Every vertex of `C_{n+3}` has two neighbours. -/
-@[category API, AMS 5]
-theorem erdos_1012.variants.ncard_neighborSet_cycleGraph {n : ℕ} (v : Fin (n + 3)) :
-    ((cycleGraph (n + 3)).neighborSet v).ncard = 2 :=
-  SimpleGraph.ncard_neighborSet_cycleGraph v
-
-/-- Every cycle in `C_{n+3}` has length `n + 3`. -/
-@[category API, AMS 5]
-theorem erdos_1012.variants.length_eq_of_isCycle_cycleGraph {n : ℕ} {a : Fin (n + 3)}
-    {w : (cycleGraph (n + 3)).Walk a a} (hw : w.IsCycle) :
-    w.length = n + 3 :=
-  SimpleGraph.length_eq_of_isCycle_cycleGraph hw
-
-/-- Girth of `C_{n+3}` is exactly `n + 3`. -/
-@[category API, AMS 5]
-theorem erdos_1012.variants.girth_cycleGraph (n : ℕ) :
-    (cycleGraph (n + 3)).girth = n + 3 :=
-  SimpleGraph.girth_cycleGraph n
-
-/-- Cycle lengths of `C_{n+3}` are exactly `{n + 3}`. -/
-@[category API, AMS 5]
-theorem erdos_1012.variants.mem_cycleLengths_cycleGraph_iff {n m : ℕ} :
-    m ∈ (cycleGraph (n + 3)).cycleLengths ↔ m = n + 3 :=
-  SimpleGraph.mem_cycleLengths_cycleGraph_iff
-
-/-- `cycleLengths(C_{n+3}) = {n + 3}`. -/
-@[category test, AMS 5]
-theorem erdos_1012.variants.cycleLengths_cycleGraph (n : ℕ) :
-    (cycleGraph (n + 3)).cycleLengths = {n + 3} :=
-  SimpleGraph.cycleLengths_cycleGraph n
-
-/-- Girth and circumference of `C_{n+3}` coincide. -/
-@[category API, AMS 5]
-theorem erdos_1012.variants.girth_eq_circumference_cycleGraph (n : ℕ) :
-    (cycleGraph (n + 3)).girth = (cycleGraph (n + 3)).circumference :=
-  SimpleGraph.girth_eq_circumference_cycleGraph n
-
-/-- Non-acyclic finite graphs satisfy `girth ≤ #V`. -/
-@[category API, AMS 5]
-theorem erdos_1012.variants.girth_le_card
-    {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
-    (h : ¬ G.IsAcyclic) : G.girth ≤ Fintype.card V :=
-  SimpleGraph.girth_le_card h
 
 end Erdos1012
