@@ -154,22 +154,24 @@ theorem rectangles_pack_unit_square :
     ∃ c : Configuration, (∀ n, (c.rect n).toSet ⊆ unitSquare) ∧ c.IsPacking := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- It is known that packing the rectangles into a square of side length `133/132` is possible.
 
 Reference: https://www.sciencedirect.com/science/article/pii/0097316594901163
 -/
-@[category research solved, AMS 51]
+@[category research solved, AMS 51, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Mathoverflow34145_RectanglesPack/Bridge_Mathoverflow34145.lean"]
 theorem rectangles_pack_square_133_div_132 :
     (∃ c : Configuration,
       (∀ n, (c.rect n).toSet ⊆ Rectangle.toSet ⟨133/132, 133/132, (0, 0), 0⟩) ∧
       c.IsPacking) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- It is known that packing the rectangles into a square of side length `501/500` is possible.
 
 Reference: https://www.sciencedirect.com/science/article/pii/S0167506008706009
 -/
-@[category research solved, AMS 51]
+@[category research solved, AMS 51, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Mathoverflow34145_RectanglesPack/Bridge_Mathoverflow34145.lean"]
 theorem rectangles_pack_square_501_div_500 :
     (∃ c : Configuration,
       (∀ n, (c.rect n).toSet ⊆ Rectangle.toSet ⟨501/500, 501/500, (0, 0), 0⟩) ∧
