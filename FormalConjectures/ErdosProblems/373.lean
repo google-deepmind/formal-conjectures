@@ -25,8 +25,9 @@ public import FormalConjectures.Wikipedia.ABC
 - [erdosproblems.com/373](https://www.erdosproblems.com/373)
 - [Lu07] Luca, Florian, *On factorials which are products of factorials*. Math. Proc. Cambridge
   Philos. Soc. 143 (2007), no. 3, 533-542.
-- [OAI26] OpenAI, *The abc conjecture*, OpenAI Math Release preprint (December 2026, not yet refereed),
-  [github.com/openai/math](https://github.com/openai/math).
+- [OAI26] OpenAI, *The abc conjecture*, OpenAI Math Release preprint (11 December 2026, not
+  yet refereed), [preprint](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf),
+  [Lean development](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean).
 -/
 
 @[expose] public section
