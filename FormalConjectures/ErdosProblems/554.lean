@@ -114,12 +114,14 @@ theorem erdos_554.variants.n_eq_two :
       (multicolourGraphRamsey k (completeGraph (Fin 3)) : ℝ)) atTop (𝓝 0) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Bondy and Erdős [BoEr73] and Erdős and Graham [ErGr75] proved the lower bound
 $$n2^k+1\leq R_k(C_{2n+1})$$
 for all $n, k \geq 1$. The condition $k \geq 1$ excludes the junk value $R_0(G) = 2$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos554_LowerBound/Bridge_Erdos554_LowerBound.lean#L356"]
 theorem erdos_554.variants.lower_bound :
     ∀ n : ℕ, 1 ≤ n → ∀ k : ℕ, 1 ≤ k →
       n * 2 ^ k + 1 ≤ multicolourGraphRamsey k (cycleGraph (2 * n + 1)) := by
