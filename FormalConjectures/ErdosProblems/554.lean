@@ -125,12 +125,14 @@ theorem erdos_554.variants.lower_bound :
       n * 2 ^ k + 1 ≤ multicolourGraphRamsey k (cycleGraph (2 * n + 1)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős and Graham [ErGr75] (see also [BoEr73]) proved the upper bound
 $$R_k(C_{2n+1})\leq 2n(k+2)!$$
 for all $n, k \geq 1$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos554_UpperBound/Bridge_Erdos554_UpperBound.lean#L488"]
 theorem erdos_554.variants.upper_bound :
     ∀ n : ℕ, 1 ≤ n → ∀ k : ℕ, 1 ≤ k →
       multicolourGraphRamsey k (cycleGraph (2 * n + 1)) ≤ 2 * n * (k + 2).factorial := by
