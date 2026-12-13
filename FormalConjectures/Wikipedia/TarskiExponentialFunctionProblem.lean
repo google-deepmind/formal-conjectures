@@ -53,8 +53,8 @@ decidability.
   arXiv:2603.08365 (2026). Assuming Schanuel's conjecture, gives an axiomatisation of the
   theory of $\mathbb{R}_{\exp}$ and recovers the Macintyre–Wilkie decidability result.
 - [OAI26] OpenAI, *Schanuel's conjecture* (preprint, 11 December 2026, not yet refereed),
-  https://github.com/openai/math (commit 0a7d702), Lean declaration
-  `OAI.NumberTheory.Transcendence.schanuel`, whose statement is word for word the hypothesis
+  [preprint](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf), Lean declaration
+  `OAI.NumberTheory.Transcendence.schanuel` in [Schanuel.lean](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel.lean), whose statement is word for word the hypothesis
   of `realSchanuelConjecture_of_schanuelConjecture`.
 -/
 
