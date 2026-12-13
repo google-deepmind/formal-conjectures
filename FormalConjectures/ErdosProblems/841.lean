@@ -87,9 +87,12 @@ theorem erdos_841.variants.selfridge_large_prime (n : ℕ) (hn : 1 < n)
     refine if e : d = a then ⟨{p, 3 * a}, ?_, 2 * a * (a + 1) * p, ?_⟩
       else if f : d = a + 1 then ⟨{p, a}, ?_, 2 * a * (a + 1) * p, ?_⟩
       else ⟨{p, a, d, b + d, b + a + 1}, ?_, 2 * a * (a + 1) * p * b * (b + 1) * (2 * a + 1), ?_⟩
-    all_goals (try subst d) <;> first
+    all_goals
+      try subst d
+      first
       | intro j hj; simp at hj; exact Finset.mem_Icc.mpr (by constructor <;> omega)
-      | simp (disch := simp <;> omega) only [Finset.prod_insert, Finset.prod_singleton, ha, hb, hd] <;> ring
+      | simp (disch := simp <;> omega) only [Finset.prod_insert, Finset.prod_singleton, ha, hb, hd]
+        ring
   · rintro T ⟨J, hJ, k, hk⟩
     obtain ⟨r, rfl⟩ := (hp.dvd_mul.mp (hk ▸ dvd_mul_of_dvd_left ⟨a, ha⟩ _ : p ∣ k * k)).elim id id
     have hd : p ∣ a * ∏ j ∈ J, (n + j) := ⟨r * r, Nat.eq_of_mul_eq_mul_left hp.pos (by
