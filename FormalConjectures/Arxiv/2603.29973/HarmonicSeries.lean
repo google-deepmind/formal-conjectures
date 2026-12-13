@@ -35,6 +35,8 @@ by *Zhi-Wei Sun*
 
 namespace Arxiv.«2603.29973»
 
+open scoped Real
+
 /-- The harmonic number `H_n` as a real number. -/
 noncomputable def H (n : ℕ) : ℝ := (harmonic n : ℝ)
 
