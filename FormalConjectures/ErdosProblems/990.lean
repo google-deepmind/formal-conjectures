@@ -109,12 +109,14 @@ theorem erdos_990.variants.hayman :
         (f.support.card : ℝ) - 1 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 An internal OpenAI model (see [APSSV26b]) has disproved the conjecture, constructing, for every
 $n\geq 1$, a polynomial $f$ with $n$ non-zero coefficients such that $M<3$ and with a positive real
 zero of multiplicity $n-1$.
 -/
-@[category research solved, AMS 12 30]
+@[category research solved, AMS 12 30,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/62b6823619e7475d4cba627d9126524cdeb05f24/proofs/Erdos990_Counterexample/Bridge_Erdos990_Counterexample.lean"]
 theorem erdos_990.variants.counterexample :
     ∀ n : ℕ, 1 ≤ n → ∃ f : ℂ[X], f.coeff 0 ≠ 0 ∧ f.support.card = n ∧ M f < 3 ∧
       ∃ x : ℝ, 0 < x ∧ f.rootMultiplicity (x : ℂ) = n - 1 := by
