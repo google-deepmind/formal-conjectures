@@ -35,10 +35,10 @@ public import FormalConjectures.ErdosProblems.«466»
 
 namespace Erdos465
 
-abbrev Point := EuclideanSpace ℝ (Fin 2)
+open scoped EuclideanGeometry
 
 /-- The finite set lies in the disk and every distinct pair avoids integers. -/
-def Admissible (X δ : ℝ) (s : Finset Point) : Prop :=
+def Admissible (X δ : ℝ) (s : Finset (ℝ^2)) : Prop :=
   (∀ p ∈ s, ‖p‖ ≤ X) ∧
   ∀ p ∈ s, ∀ q ∈ s, p ≠ q → δ ≤ distToNearestInt (dist p q)
 
@@ -52,24 +52,24 @@ theorem admissible_singleton {X δ : ℝ} (hX : 0 ≤ X) :
   simp [Admissible, hX]
 
 @[category API, AMS 11 52]
-theorem admissible_separated {X δ : ℝ} {s : Finset Point}
-    (hs : Admissible X δ s) {p q : Point} (hp : p ∈ s) (hq : q ∈ s) (hne : p ≠ q) :
+theorem admissible_separated {X δ : ℝ} {s : Finset (ℝ^2)}
+    (hs : Admissible X δ s) {p q : ℝ^2} (hp : p ∈ s) (hq : q ∈ s) (hne : p ≠ q) :
     δ ≤ dist p q := by
   have h := (distToNearestInt_ge_iff (dist p q) δ).mp (hs.2 p hp q hq hne) 0
   simpa using h
 
 @[category API, AMS 11 52]
-theorem admissible_mono_radius {X Y δ : ℝ} {s : Finset Point}
+theorem admissible_mono_radius {X Y δ : ℝ} {s : Finset (ℝ^2)}
     (hs : Admissible X δ s) (hXY : X ≤ Y) : Admissible Y δ s :=
   ⟨fun p hp => (hs.1 p hp).trans hXY, hs.2⟩
 
 @[category API, AMS 11 52]
-theorem admissible_mono_delta {X δ η : ℝ} {s : Finset Point}
+theorem admissible_mono_delta {X δ η : ℝ} {s : Finset (ℝ^2)}
     (hs : Admissible X δ s) (hηδ : η ≤ δ) : Admissible X η s :=
   ⟨hs.1, fun p hp q hq hne => hηδ.trans (hs.2 p hp q hq hne)⟩
 
 /-- Cardinalities actually realized by admissible configurations. -/
-def cardSet (X δ : ℝ) : Set ℕ := {n | ∃ s : Finset Point, Admissible X δ s ∧ s.card = n}
+def cardSet (X δ : ℝ) : Set ℕ := {n | ∃ s : Finset (ℝ^2), Admissible X δ s ∧ s.card = n}
 
 @[category API, AMS 11 52]
 theorem cardSet_nonempty (X δ : ℝ) : (cardSet X δ).Nonempty :=
@@ -80,12 +80,12 @@ theorem cardSet_nonempty (X δ : ℝ) : (cardSet X δ).Nonempty :=
 theorem cardSet_bddAbove (X : ℝ) {δ : ℝ} (hδ : 0 < δ) : BddAbove (cardSet X δ) := by
   classical
   obtain ⟨t, ht, hcover⟩ := Metric.totallyBounded_iff.mp
-    (isCompact_closedBall (0 : Point) X).totallyBounded (δ / 2) (by positivity)
+    (isCompact_closedBall (0 : ℝ^2) X).totallyBounded (δ / 2) (by positivity)
   refine ⟨t.ncard, ?_⟩
   rintro n ⟨s, hs, rfl⟩
-  have hc : ∀ p : s, ∃ y : t, dist (p : Point) y < δ / 2 := by
+  have hc : ∀ p : s, ∃ y : t, dist (p : ℝ^2) y < δ / 2 := by
     intro p
-    have hp : (p : Point) ∈ Metric.closedBall 0 X := by
+    have hp : (p : ℝ^2) ∈ Metric.closedBall 0 X := by
       simpa [Metric.mem_closedBall, dist_zero_right] using hs.1 p p.property
     have hy := hcover hp
     simp only [Set.mem_iUnion, Metric.mem_ball, exists_prop] at hy
@@ -95,10 +95,10 @@ theorem cardSet_bddAbove (X : ℝ) {δ : ℝ} (hδ : 0 < δ) : BddAbove (cardSet
   have hinj : Function.Injective f := by
     intro p q hpq
     by_contra hne
-    have hne' : (p : Point) ≠ (q : Point) := fun he => hne (Subtype.ext he)
+    have hne' : (p : ℝ^2) ≠ (q : ℝ^2) := fun he => hne (Subtype.ext he)
     have hl := admissible_separated hs p.property q.property hne'
-    have hu := dist_triangle (p : Point) (f p : Point) (q : Point)
-    have hq : dist (f p : Point) q < δ / 2 := by
+    have hu := dist_triangle (p : ℝ^2) (f p : ℝ^2) (q : ℝ^2)
+    have hq : dist (f p : ℝ^2) q < δ / 2 := by
       rw [dist_comm, hpq]
       exact hf q
     have hp := hf p
@@ -113,11 +113,11 @@ noncomputable def maximum (X δ : ℝ) : ℕ := sSup (cardSet X δ)
 
 @[category API, AMS 11 52]
 theorem maximum_attained (X : ℝ) {δ : ℝ} (hδ : 0 < δ) :
-    ∃ s : Finset Point, Admissible X δ s ∧ s.card = maximum X δ :=
+    ∃ s : Finset (ℝ^2), Admissible X δ s ∧ s.card = maximum X δ :=
   (cardSet_nonempty X δ).csSup_mem (cardSet_bddAbove X hδ).finite
 
 @[category API, AMS 11 52]
-theorem card_le_maximum {X δ : ℝ} (hδ : 0 < δ) {s : Finset Point}
+theorem card_le_maximum {X δ : ℝ} (hδ : 0 < δ) {s : Finset (ℝ^2)}
     (hs : Admissible X δ s) : s.card ≤ maximum X δ :=
   le_csSup (cardSet_bddAbove X hδ) ⟨s, hs, rfl⟩
 
@@ -138,7 +138,7 @@ theorem maximum_anti_delta (X : ℝ) {δ η : ℝ} (hη : 0 < η) (hηδ : η �
 /-- Any uniform finite-configuration upper bound is exactly an upper bound on N. -/
 @[category API, AMS 11 52]
 theorem maximum_le_iff (X : ℝ) {δ : ℝ} (hδ : 0 < δ) (b : ℕ) :
-    maximum X δ ≤ b ↔ ∀ s : Finset Point, Admissible X δ s → s.card ≤ b := by
+    maximum X δ ≤ b ↔ ∀ s : Finset (ℝ^2), Admissible X δ s → s.card ≤ b := by
   constructor
   · intro h s hs
     exact (card_le_maximum hδ hs).trans h
@@ -170,12 +170,12 @@ theorem maximum_eq_one_of_half_lt {X δ : ℝ} (hX : 0 ≤ X) (hδ : 1 / 2 < δ)
 /-- Translating a configuration to the origin preserves its cardinality and distances. -/
 @[category API, AMS 11 52]
 theorem card_le_maximum_of_center {X δ : ℝ} (hδ : 0 < δ)
-    {c : Point} {s : Finset Point}
-    (hs : (s : Set Point) ⊆ Metric.closedBall c X)
-    (hpair : (s : Set Point).Pairwise fun p q => δ ≤ distToNearestInt (dist p q)) :
+    {c : ℝ^2} {s : Finset (ℝ^2)}
+    (hs : (s : Set (ℝ^2)) ⊆ Metric.closedBall c X)
+    (hpair : (s : Set (ℝ^2)).Pairwise fun p q => δ ≤ distToNearestInt (dist p q)) :
     s.card ≤ maximum X δ := by
   classical
-  let f : Point → Point := fun p => p - c
+  let f : ℝ^2 → ℝ^2 := fun p => p - c
   have hf : Function.Injective f := by
     intro p q h
     simpa [f] using h
@@ -198,9 +198,9 @@ theorem card_le_maximum_of_center {X δ : ℝ} (hδ : 0 < δ)
 @[category API, AMS 11 52]
 theorem maximum_eq_N (X : ℝ) {δ : ℝ} (hδ : 0 < δ) :
     maximum X δ = Erdos466.N X δ := by
-  have hb : BddAbove {n | ∃ (c : Point) (s : Finset Point),
-      s.card = n ∧ (s : Set Point) ⊆ Metric.closedBall c X ∧
-        (s : Set Point).Pairwise fun p q => δ ≤ distToNearestInt (dist p q)} := by
+  have hb : BddAbove {n | ∃ (c : ℝ^2) (s : Finset (ℝ^2)),
+      s.card = n ∧ (s : Set (ℝ^2)) ⊆ Metric.closedBall c X ∧
+        (s : Set (ℝ^2)).Pairwise fun p q => δ ≤ distToNearestInt (dist p q)} := by
     refine ⟨maximum X δ, ?_⟩
     rintro n ⟨c, s, rfl, hs, hp⟩
     exact card_le_maximum_of_center hδ hs hp
