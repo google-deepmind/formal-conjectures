@@ -20,11 +20,13 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 66
 
-*Reference:* [erdosproblems.com/66](https://www.erdosproblems.com/66)
+*References:*
+- [erdosproblems.com/66](https://www.erdosproblems.com/66)
+- [Er80] Erdős, Paul, *A survey of problems in combinatorial number theory*.
+  Ann. Discrete Math. (1980), 89–115.
 -/
 
 @[expose] public section
-
 
 namespace Erdos66
 
@@ -32,7 +34,7 @@ open Filter AdditiveCombinatorics
 open scoped Topology
 
 /--
-Is there and $A \subset \mathbb{N}$ is such that
+Is there a set $A \subseteq \mathbb{N}$ such that
 $$\lim_{n\to \infty}\frac{1_A\ast 1_A(n)}{\log n}$$
 exists and is $\ne 0$?
 -/
@@ -41,6 +43,21 @@ theorem erdos_66 : ∃ (A : Set ℕ) (c : ℝ), c ≠ 0 ∧
     Tendsto (fun n ↦ (sumRep A n : ℝ) / Real.log n) atTop (𝓝 c) := by
   sorry
 
--- TODO(firsching): add the theorems/conjectures for the comments on the page
+/--
+Erdős [Er80] asked whether there is a set $A\subseteq\mathbb{N}$ such that
+$$\lim_{n\to\infty}\frac{1_A\ast 1_A(n)}{\log n}=1.$$
+-/
+@[category research open, question, AMS 11]
+theorem erdos_66.variants.limit_one :
+    ∃ A : Set ℕ, Tendsto (fun n ↦ (sumRep A n : ℝ) / Real.log n) atTop (𝓝 1) := by
+  sorry
+
+/-- A set attaining limit one also witnesses the nonzero limit question. -/
+@[category test, AMS 11]
+theorem erdos_66_of_limit_one (h : type_of% erdos_66.variants.limit_one) : type_of% erdos_66 := by
+  obtain ⟨A, hA⟩ := h
+  exact ⟨A, 1, one_ne_zero, hA⟩
+
+-- TODO: Formalize the discrepancy bounds of Erdős–Sárközy and Horváth.
 
 end Erdos66
