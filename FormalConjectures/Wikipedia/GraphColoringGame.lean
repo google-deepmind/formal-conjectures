@@ -79,4 +79,17 @@ theorem graph_coloring_game_monotone :
       AliceWinsGame G k → AliceWinsGame G (k + 1) := by
   sorry
 
+/-- With no colors, Alice loses on every nonempty graph. -/
+@[category test, AMS 5 91]
+theorem not_aliceWinsGame_zero [Nonempty V] (G : SimpleGraph V) : ¬ AliceWinsGame G 0 := by
+  intro h
+  cases h with
+  | done hf => exact hf (Classical.arbitrary V) rfl
+  | alice _ c _ _ => exact c.elim0
+
+/-- With one color, Alice wins on a graph with one vertex. -/
+@[category test, AMS 5 91]
+theorem aliceWinsGame_unique [Unique V] (G : SimpleGraph V) : AliceWinsGame G 1 :=
+  .alice default 0 ⟨rfl, by simp⟩ (.done fun v => by simp [Unique.eq_default v])
+
 end GraphColoringGame
