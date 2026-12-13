@@ -56,6 +56,7 @@ theorem erdos_707 : (∀ (A : Set ℕ) (h : A.Finite), IsSidon A →
   sorry
 
 
+set_option linter.style.formal_proof_palomar false in
 /--
 It is false that any finite Sidon set can be embedded in a perfect
 difference set modulo `p^2 + p + 1` for some prime power `p`.
@@ -63,13 +64,14 @@ difference set modulo `p^2 + p + 1` for some prime power `p`.
 As described in [arxiv/2510.19804], a counterexample is provided in [Ha47], see below.
 The proof of this has been formalized.
 --/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos707_ForbiddenSidon/Bridge_Erdos707.lean#L129"]
 theorem erdos_707.variants.prime_power : (∀ (A : Set ℕ) (h : A.Finite), IsSidon A →
     ∃ (B : Set ℕ) (p : ℕ), IsPrimePow p ∧ A ⊆ B ∧
     IsPerfectDifferenceSet B (p^2 + p + 1)) ↔ False := by
-  simp
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 It is false that any finite Sidon set can be embedded in a perfect
 difference set modulo `p^2 + p + 1` for some prime `p`.
@@ -77,18 +79,21 @@ difference set modulo `p^2 + p + 1` for some prime `p`.
 As described in [arxiv/2510.19804], a counterexample is provided in [Ha47], see below.
 The proof of this has been formalized.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos707_ForbiddenSidon/Bridge_Erdos707.lean#L140"]
 theorem erdos_707.variants.prime : (∀ (A : Set ℕ) (h : A.Finite), IsSidon A →
     ∃ᵉ (B : Set ℕ) (p : ℕ), p.Prime ∧ A ⊆ B ∧ IsPerfectDifferenceSet B (p^2 + p + 1)) ↔ False := by
   sorry
 
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Alexeev and Mixon [arxiv/2510.19804] have disproved this conjecture, proving that $\{1,2,4,8\}$
 cannot be extended to a perfect difference set modulo $p^2+p+1$
 for any prime $p$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos707_ForbiddenSidon/Bridge_Erdos707.lean#L77"]
 theorem erdos_707.variants.counterexample_prime (A : Set ℕ) (hA : A = {1, 2, 4, 8}) :
    Finite A ∧ IsSidon A ∧
    ∀ (B : Set ℕ) (p : ℕ),
@@ -96,18 +101,21 @@ theorem erdos_707.variants.counterexample_prime (A : Set ℕ) (hA : A = {1, 2, 4
   sorry
 
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Alexeev and Mixon [arxiv/2510.19804] have disproved this conjecture,
 showing that $\{1, 2, 4, 8, 13\}$ cannot be extended to any perfect difference set modulo a
 positive integer. The modulus `0` is excluded, as in `erdos_707`: `IsPerfectDifferenceSet B 0`
 describes an infinite perfect difference set in `ℤ`, and every finite Sidon set extends to one.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos707_ForbiddenSidon/Bridge_Erdos707.lean#L95"]
 theorem erdos_707.variants.counterexample_mian_chowla (A : Set ℕ) (hA : A = {1, 2, 4, 8, 13}) :
    Finite A ∧ IsSidon A ∧
    ∀ (B : Set ℕ) (n : ℕ), 0 < n → A ⊆ B → ¬IsPerfectDifferenceSet B n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 This conjecture was actually first disproved by Hall in 1947 [Ha47], long before Erdős asked
 this question.
@@ -115,7 +123,8 @@ A counterexample for any modulus from from [Ha47] in the paragraph following The
 was given as $\{-8, -6, 0, 1, 4\}$, but this can be shifted to natural numbers
 as pointed out in [arxiv/2510.19804].
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos707_ForbiddenSidon/Bridge_Erdos707.lean#L112"]
 theorem erdos_707.variants.counterexample_hall (A : Set ℕ) (hA : A = {1, 3, 9, 10, 13}) :
    Finite A ∧ IsSidon A ∧
    ∀ (B : Set ℕ) (n : ℕ), 0 < n → A ⊆ B → ¬IsPerfectDifferenceSet B n := by
@@ -156,11 +165,13 @@ theorem erdos_707.variants.perfect_difference_set_size_bound (B : Set ℕ) (n : 
   linarith [h_sq_le, h_mul_eq, h_off_le]
   have := Set.Infinite.ncard hfin; omega
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The Singer construction gives perfect difference sets for `n = p^2 + p + 1` where `p` is a
 prime power.
 -/
-@[category textbook, AMS 5 11]
+@[category textbook, AMS 5 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos707_ForbiddenSidon/Bridge_Erdos707.lean#L151"]
 theorem erdos_707.variants.singer_construction (p : ℕ) (hp : IsPrimePow p) :
     ∃ (B : Set ℕ), IsPerfectDifferenceSet B (p^2 + p + 1) ∧ B.ncard = p + 1 := by
   sorry
