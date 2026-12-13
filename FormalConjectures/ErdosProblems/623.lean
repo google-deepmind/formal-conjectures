@@ -50,7 +50,7 @@ $\mathrm{Fr}_\omega(\aleph_\omega, \omega)$. By Koepke [Ko84], a positive answer
 equiconsistent with a measurable cardinal, and the answer is no in $L$. So the question is
 **independent of ZFC** if a measurable cardinal is consistent.
 -/
-@[category research solved, question, AMS 3]
+@[category research open, question, AMS 3]
 theorem erdos_623 : ∀ (X : Type u) (hX : #X = ℵ_ ω)
     (f : Finset X → X), (∀ A : Finset X, f A ∉ A) →
     (∃ Y : Set X, Set.Infinite Y ∧ (∀ (B : Finset X), ↑B ⊆ Y → f B ∉ Y)) := by
@@ -61,7 +61,9 @@ Erdős and Hajnal [ErHa58] proved that the answer is no if $|X| < \aleph_\omega$
 $f$ with $f(A) \notin A$ for all finite $A$ and no infinite independent set. We require $X$ to be
 infinite, since for finite $X$ no such $f$ exists (take $A = X$).
 -/
-@[category research solved, AMS 3]
+@[category research solved, AMS 3,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000007"]
 theorem erdos_623.variants.lt_aleph_omega (X : Type u) (hX₀ : ℵ₀ ≤ #X) (hX : #X < ℵ_ ω) :
     ∃ f : Finset X → X, (∀ A : Finset X, f A ∉ A) ∧
       ∀ Y : Set X, Y.Infinite → ∃ B : Finset X, ↑B ⊆ Y ∧ f B ∈ Y := by
