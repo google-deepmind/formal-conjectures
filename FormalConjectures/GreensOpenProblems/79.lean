@@ -25,7 +25,8 @@ the alternating group mix?
 
 *References:*
 - [Ben Green, *100 Open Problems*, Problem 79 and comments, pp. 37–38](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.79).
-- [J. D. Dixon, *Asymptotics of generating the symmetric and alternating groups*](https://doi.org/10.37236/1953).
+- [J. D. Dixon, *Asymptotics of generating the symmetric and alternating groups*](https://doi.org/10.37236/1953)
+  (establishing that for fixed $k \ge 2$, almost all $k$-tuples generate $A_n$ as $n \to \infty$).
 - [H. Helfgott, Á. Seress and A. Żuk, *Random generators of the symmetric group:
   diameter, mixing time and spectral gap*](https://arxiv.org/abs/1311.6742).
 -/
@@ -65,16 +66,9 @@ theorem green_79 : ∃ k : ℕ+, 2 ≤ k ∧ MixesRapidly k := by
 theorem green_79.variants.all_fixed : ∀ k : ℕ+, 2 ≤ k → MixesRapidly k := by
   sorry
 
-/-- For fixed $k \ge 2$, the proportion of tuples generating $A_n$ tends to one (Dixon). -/
-@[category research solved, AMS 20 60]
-theorem green_79.variants.random_generation (k : ℕ+) (hk : 2 ≤ k) :
-    Tendsto (fun n : ℕ ↦ tupleProb n k fun x ↦ Subgroup.closure (Set.range x) = ⊤)
-      atTop (𝓝 1) := by
-  sorry
-
 /-- Reaching TV distance $1/4$ requires $(2k)^t \ge 3|A_n|/4$. Since $|A_n|=n!/2$ for
 $n \ge 2$, this gives the lower bound $\Omega_k(n \log n)$ for fixed $k$. -/
-@[category research solved, AMS 20 60]
+@[category textbook, AMS 20 60]
 theorem green_79.variants.counting_lower_bound (x : Fin k → Alt n) (t : ℕ)
     (ht : tvDist x t ≤ 1 / 4) : 3 * Fintype.card (Alt n) ≤ 4 * (2 * (k : ℕ)) ^ t := by
   let S := Finset.univ.image (signedGenerator x)
