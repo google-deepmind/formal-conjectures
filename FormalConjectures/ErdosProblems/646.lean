@@ -50,15 +50,15 @@ theorem erdos_646 :
   intro S hS hfin
   have shift (p j k : ℕ) (hp : p.Prime) (hk : p * k ≤ j) :
       padicValNat p ((j ! + k) !) = padicValNat p ((j !) !) + padicValNat p (k !) := by
-    letI : Fact p.Prime := ⟨hp⟩
+    let : Fact p.Prime := ⟨hp⟩
     induction k with | zero => simp | succ k ih =>
       obtain ⟨c, hc⟩ := Nat.dvd_factorial (Nat.mul_pos hp.pos (Nat.succ_pos k)) hk
       have hn : ¬ p ∣ p * c + 1 := fun h => hp.not_dvd_one (by
         simpa using Nat.dvd_sub h (show p ∣ p * c from ⟨c, rfl⟩))
       have he : j ! + k + 1 = (p * c + 1) * (k + 1) := by simp only [hc, Nat.succ_eq_add_one]; ring
       rw [Nat.add_succ, Nat.factorial_succ (j ! + k), Nat.factorial_succ k]
-      simp (disch := first | positivity | simp) only [Nat.succ_eq_add_one, he, padicValNat.mul,
-        padicValNat.eq_zero_of_not_dvd hn, ih ((Nat.mul_le_mul_left p k.le_succ).trans hk)] <;> omega
+      simp (disch := first | positivity | simp) only [he, padicValNat.mul,
+        padicValNat.eq_zero_of_not_dvd hn, ih ((Nat.mul_le_mul_left p k.le_succ).trans hk)]; omega
   let f (n : ℕ) : Set S := {p | Even (padicValNat p.1 ((n !) !))}
   obtain ⟨v, hv⟩ : ∃ v, ∀ b : ℕ, ∃ k ≥ b, f k = v := by
     by_contra! h
