@@ -56,6 +56,8 @@ infinite repetition of the same element), so the conjecture is vacuously true; n
 hypothesis on $d$ is needed.
 -/
 
+@[expose] public section
+
 open MeasureTheory Real Matrix
 open scoped FourierTransform
 
