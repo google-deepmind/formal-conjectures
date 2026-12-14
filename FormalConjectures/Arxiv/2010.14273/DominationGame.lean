@@ -52,26 +52,26 @@ def gameValue (G : SimpleGraph V) [DecidableRel G.Adj] :
           moves.sup' h fun v => gameValue G k true (D ∪ insert v (G.neighborFinset v)))
       else 0
 
-/-- The game domination number `γ_g(G)`: the number of moves in the domination game on `G` when
+/-- The game domination number $\gamma_g(G)$: the number of moves in the domination game on `G` when
 Dominator starts and both players play optimally. -/
 def gameDominationNumber (G : SimpleGraph V) [DecidableRel G.Adj] : ℕ :=
   gameValue G (Fintype.card V) true ∅
 
-/-- A graph is traceable if it has a Hamiltonian path: an ordering `f 0, f 1, …` of all vertices
-in which consecutive vertices are adjacent. -/
+/-- A graph is traceable if it has a Hamiltonian path: an ordering $f(0), f(1), \dots$ of all
+vertices in which consecutive vertices are adjacent. -/
 def IsTraceable (G : SimpleGraph V) : Prop :=
   ∃ f : Fin (Fintype.card V) ≃ V,
     ∀ (i : Fin (Fintype.card V)) (h : i.val + 1 < Fintype.card V), G.Adj (f i) (f ⟨i.val + 1, h⟩)
 
 /-- **Rall's 1/2-conjecture.** If `G` is a traceable graph on `n` vertices, then
-`γ_g(G) ≤ ⌈n / 2⌉`. -/
+$\gamma_g(G) \le \lceil n / 2\rceil$. -/
 @[category research open, AMS 5 91]
 theorem rall_half_conjecture (G : SimpleGraph V) [DecidableRel G.Adj] (hG : IsTraceable G) :
     gameDominationNumber G ≤ ⌈(Fintype.card V : ℚ) / 2⌉₊ := by
   sorry
 
-/-- **Second 1/2-conjecture** (Conjecture 1.2). If `G` has minimum degree at least `2`, then
-`γ_g(G) ≤ ⌈n / 2⌉`. -/
+/-- **Second 1/2-conjecture** (Conjecture 1.2). If `G` has minimum degree at least $2$, then
+$\gamma_g(G) \le \lceil n / 2\rceil$. -/
 @[category research open, AMS 5 91]
 theorem half_conjecture_min_degree_two (G : SimpleGraph V) [DecidableRel G.Adj]
     (hG : ∀ v, 2 ≤ G.degree v) :
