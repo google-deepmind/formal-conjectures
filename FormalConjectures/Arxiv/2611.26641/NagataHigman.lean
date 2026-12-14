@@ -22,8 +22,8 @@ public import FormalConjecturesUtil
 # The Nagata-Higman index and Kuzmin's conjecture
 
 By the Nagata-Higman theorem, an associative algebra without unit over a field of characteristic
-zero in which $x^n = 0$ for every `x` is nilpotent. The Nagata-Higman index $d(n)$ is the least
-`m` such that every such algebra satisfies $x_1 x_2 \cdots x_m = 0$. Razmyslov proved $d(n) \le n^2$
+zero in which $x^n = 0$ for every $x$ is nilpotent. The Nagata-Higman index $d(n)$ is the least
+$m$ such that every such algebra satisfies $x_1 x_2 \cdots x_m = 0$. Razmyslov proved $d(n) \le n^2$
 in 1974, and Kuzmin proved $d(n) \ge n (n + 1) / 2$. Kuzmin's conjecture (1975) is that
 $d(n) = n (n + 1) / 2$. The paper improves the upper bound to $n^2 - 2$ for $n \ge 3$.
 
@@ -40,8 +40,8 @@ by *Dave Goel*
 namespace Arxiv.«2611.26641»
 
 /-- **Kuzmin's conjecture.** The Nagata-Higman index $d(n)$ equals $n (n + 1) / 2$: this is the
-least `m` such that every non-unital algebra over a field of characteristic zero with $x^n = 0$
-for all `x` has every product of `m` elements equal to zero. The lower bound is due to Kuzmin, the
+least $m$ such that every non-unital algebra over a field of characteristic zero with $x^n = 0$
+for all $x$ has every product of $m$ elements equal to zero. The lower bound is due to Kuzmin, the
 upper bound is open. -/
 @[category research open, AMS 16]
 theorem kuzmin_conjecture (n : ℕ) (hn : 1 ≤ n) :
