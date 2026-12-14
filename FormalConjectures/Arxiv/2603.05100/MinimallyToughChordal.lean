@@ -24,8 +24,8 @@ public import FormalConjectures.Mathoverflow.«210811»
 
 A graph is minimally `t`-tough if its toughness is `t` and deleting any edge lowers the
 toughness. Dallard et al. conjectured that a non-complete chordal graph that is
-minimally `t`-tough has `t ≤ 1`. The question is still open. Minimal toughness of chordal graphs
-is settled for `t ≤ 1`; the paper studies the larger class of weakly chordal graphs.
+minimally `t`-tough has $t \le 1$. The question is still open. Minimal toughness of chordal graphs
+is settled for $t \le 1$; the paper studies the larger class of weakly chordal graphs.
 
 *Reference:* [arxiv/2603.05100](https://arxiv.org/abs/2603.05100)
 **Minimal toughness in subclasses of weakly chordal graphs**
@@ -38,7 +38,7 @@ namespace Arxiv.«2603.05100»
 
 open SimpleGraph Mathoverflow210811
 
-/-- No finite non-complete chordal graph is minimally `t`-tough for any `t > 1`.
+/-- No finite non-complete chordal graph is minimally `t`-tough for any $t > 1$.
 `IsMinimallyTough` already excludes complete graphs. -/
 @[category research open, AMS 5]
 theorem no_minimally_tough_chordal_above_one :
