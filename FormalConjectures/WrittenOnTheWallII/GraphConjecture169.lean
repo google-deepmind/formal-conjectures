@@ -24,8 +24,11 @@ public import FormalConjecturesUtil
 [E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
 
 Proved using two BFS parent spanning trees rooted at vertices maximizing and minimizing
-`distEven G`: these give `Ls G ≥ 2 * maxDistEven - n + 1` and `Ls G ≥ n - 2 * minDistEven + 1`,
-whose average yields `Ls G ≥ 1 + maxDistEven - minDistEven`.
+$\operatorname{dist}_{\mathrm{even}}(v)$: these give
+$L_s(G) \ge 2 \max_v \operatorname{dist}_{\mathrm{even}}(v) - n + 1$ and
+$L_s(G) \ge n - 2 \min_v \operatorname{dist}_{\mathrm{even}}(v) + 1$, whose average yields
+$L_s(G) \ge 1 + \max_v \operatorname{dist}_{\mathrm{even}}(v) -$
+$\min_v \operatorname{dist}_{\mathrm{even}}(v)$.
 -/
 
 @[expose] public section
