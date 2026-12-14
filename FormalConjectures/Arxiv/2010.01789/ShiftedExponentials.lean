@@ -29,8 +29,8 @@ by *Olli Järviniemi, Joni Teräväinen*
 
 namespace Arxiv.«2010.01789»
 
-/-- **Hooley's problem.** The number `2 ^ n + 5` is composite for almost all `n`: the set of
-`n` for which `2 ^ n + 5` is prime has natural density `0`. This was proposed by Kalai as a
+/-- **Hooley's problem.** The number $2^n + 5$ is composite for almost all `n`: the set of
+`n` for which $2^n + 5$ is prime has natural density $0$. This was proposed by Kalai as a
 possible Polymath project and is open. Järviniemi and Teräväinen prove it assuming the
 generalized Riemann hypothesis and a form of the pair correlation conjecture. -/
 @[category research open, AMS 11]
