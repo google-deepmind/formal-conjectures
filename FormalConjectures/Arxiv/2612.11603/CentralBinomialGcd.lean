@@ -21,15 +21,15 @@ public import FormalConjecturesUtil
 /-!
 # The gcd of central binomial coefficients with coprime indices
 
-For $n \ge 2$ let $p^e$ be the largest prime power not exceeding `n`, and let $b(n) = n - p^e$.
-By a theorem of Granville, $b(n)$ is the least `b` such that the binomial coefficients $C(n, k)$
+For $n \ge 2$ let $p^e$ be the largest prime power not exceeding $n$, and let $b(n) = n - p^e$.
+By a theorem of Granville, $b(n)$ is the least $b$ such that the binomial coefficients $C(n, k)$
 with $b < k < n - b$ have a nontrivial common divisor. The range $b(n) < k < n - b(n)$ is the
-*central band*. Write $B_1(n)$ for the set of $C(n, k)$ with `k` in the central band and
+*central band*. Write $B_1(n)$ for the set of $C(n, k)$ with $k$ in the central band and
 $\gcd(n, k) = 1$.
 
-Chung studies $\gcd B_1(n)$. Xiao et al. proved that the gcd over the whole central band is `p`.
-Chung proves that for odd `n` and for all sufficiently large `n`, the prime divisors of
-$\gcd B_1(n)$ are `p` and the prime divisors of `n`. The paper leaves three conjectures open, stated
+Chung studies $\gcd B_1(n)$. Xiao et al. proved that the gcd over the whole central band is $p$.
+Chung proves that for odd $n$ and for all sufficiently large $n$, the prime divisors of
+$\gcd B_1(n)$ are $p$ and the prime divisors of $n$. The paper leaves three conjectures open, stated
 below.
 
 *Reference:* [arxiv/2612.11603](https://arxiv.org/abs/2612.11603)
@@ -46,7 +46,7 @@ namespace Arxiv.«2612.11603»
 noncomputable def largestPrimePower (n : ℕ) : ℕ :=
   sSup {m | m ≤ n ∧ IsPrimePow m}
 
-/-- The prime `p` with $p^e$ the largest prime power not exceeding `n`. -/
+/-- The prime $p$ with $p^e$ the largest prime power not exceeding `n`. -/
 noncomputable def distinguishedPrime (n : ℕ) : ℕ :=
   (largestPrimePower n).minFac
 
@@ -61,8 +61,8 @@ noncomputable def gcdCoprimeBand (n : ℕ) : ℕ :=
   ((Finset.Ioo (soule n) (n - soule n)).filter (Nat.Coprime n)).gcd (n.choose ·)
 
 /--
-For every $n \ge 2$ and every prime $q \le n$ other than `p`, the largest power of `q` not exceeding
-`n` is greater than $b(n)$. The paper establishes this for all $n \le 4 \cdot 10^{18}$ using a
+For every $n \ge 2$ and every prime $q \le n$ other than $p$, the largest power of $q$ not exceeding
+$n$ is greater than $b(n)$. The paper establishes this for all $n \le 4 \cdot 10^{18}$ using a
 prime-gap bound together with a direct computation through $10^8$.
 -/
 @[category research open, AMS 11]
