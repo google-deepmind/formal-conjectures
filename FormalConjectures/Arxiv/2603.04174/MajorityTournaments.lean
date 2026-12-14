@@ -19,12 +19,12 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# Random `k`-majority tournaments
+# Random $k$-majority tournaments
 
-Take $2k - 1$ linear orders of $\{1, \dots, n\}$. The `k`-majority tournament has an edge from `u`
-to `v` if `u` precedes `v` in at least `k` of the orders. Choose the orders uniformly at random. Let
+Take $2k - 1$ linear orders of $\{1, \dots, n\}$. The $k$-majority tournament has an edge from $u$
+to $v$ if $u$ precedes $v$ in at least $k$ of the orders. Choose the orders uniformly at random. Let
 $X(n, k)$ be the size of the largest transitive subtournament, and let $r_k$ be the infimum of the
-$\alpha$ such that $E[X(n, k)] \le n^\alpha$ for all large `n`. The paper shows $r_k < 1$ for every
+$\alpha$ such that $E[X(n, k)] \le n^\alpha$ for all large $n$. The paper shows $r_k < 1$ for every
 $k \ge 2$ (for $k = 1$ a single order is transitive, so $r_1 = 1$) and conjectures that $r_k$ is at
 most a constant times $1 / k$.
 
@@ -49,7 +49,7 @@ def IsTransitiveSet {n k : ℕ} (σ : Fin (2 * k - 1) → Equiv.Perm (Fin n)) (S
     Prop :=
   ∀ u ∈ S, ∀ v ∈ S, ∀ w ∈ S, Beats σ u v → Beats σ v w → Beats σ u w
 
-/-- The size `X` of the largest transitive set of vertices. -/
+/-- The size $X$ of the largest transitive set of vertices. -/
 noncomputable def maxTransitiveSize {n k : ℕ} (σ : Fin (2 * k - 1) → Equiv.Perm (Fin n)) : ℕ :=
   sSup {m | ∃ S : Finset (Fin n), IsTransitiveSet σ S ∧ S.card = m}
 
