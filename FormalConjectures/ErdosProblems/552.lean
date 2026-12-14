@@ -103,6 +103,16 @@ theorem erdos_552.variants.parsons_prime_power_sq (q : ℕ) (hq : IsPrimePow q) 
         (completeBipartiteGraph (Fin 1) (Fin (q ^ 2))) = q ^ 2 + q + 1 := by
   sorry
 
+/--
+Parsons [Pa75, Theorem 1] proved that $R(C_4, S_{q^2 + 1}) = q^2 + q + 2$ when $q = 1$ or $q$ is
+a prime power. The paper omits the details of the upper bound for $q = 5$.
+-/
+@[category research solved, AMS 5]
+theorem erdos_552.variants.parsons_prime_power_sq_succ (q : ℕ) (hq : q = 1 ∨ IsPrimePow q) :
+    SimpleGraph.graphRamsey (SimpleGraph.cycleGraph 4)
+        (completeBipartiteGraph (Fin 1) (Fin (q ^ 2 + 1))) = q ^ 2 + q + 2 := by
+  sorry
+
 -- TODO: Add variants of the problem.
 
 end Erdos552
