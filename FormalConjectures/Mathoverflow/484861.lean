@@ -31,10 +31,15 @@ and also asks about the surfaces $X_0^d + X_1^d = X_2^d + X_3^d$ for $d \geq 6$.
 J. Silverman notes that, to his knowledge, Bombieri–Lang is not known for these surfaces over
 $\mathbb{Q}$ (it would follow from a suitable $abcd$-conjecture).
 
-We state the conjecture as: the rational points are not Zariski dense. For a surface this is
-equivalent to the Hindry–Silverman formulation: a proper closed subset of $V$ is a finite union
-of curves and points, and by Faltings' theorem only curves of geometric genus $0$ or $1$ can carry
-infinitely many rational points.
+We state the weak Bombieri–Lang conjecture for $V$: the rational points are not Zariski dense.
+This implies the formulation of the question. The Zariski closure of $V(\mathbb{Q})$ is then a
+proper closed subset of $V$, i.e. a finite union of curves and points, and by Faltings' theorem
+each component curve of geometric genus at least $2$ has only finitely many rational points. So
+all but finitely many rational points lie on finitely many curves of geometric genus $0$ or $1$,
+hence on rational or elliptic curves. We do not claim the converse: deducing non-density from
+the formulation of the question would need the union of the rational and elliptic curves of $V$
+to lie in a proper closed subset (or finitely many of them to suffice), and we know of no such
+result for $V$.
 
 Concretely, a rational point of $\mathbb{P}^3$ is represented by a nonzero vector in
 $\mathbb{Q}^4$, and non-density means that some homogeneous $g \in \mathbb{Q}[X_0, \dots, X_3]$
@@ -98,14 +103,14 @@ theorem mem_ratPoints_equalSums (d : ℕ) : ![1, 0, 1, 0] ∈ RatPoints (equalSu
   refine ⟨fun h => by simpa using congrFun h 0, ?_⟩
   simp [equalSums]
 
-/-- **Bombieri–Lang for the Fermat quintic surface.** The rational points of
+/-- **Weak Bombieri–Lang for the Fermat quintic surface.** The rational points of
 $X_0^5 + X_1^5 + X_2^5 + X_3^5 = 0$ are not Zariski dense; equivalently, all but finitely many of
 them lie on finitely many curves of geometric genus $0$ or $1$. -/
 @[category research open, AMS 11 14]
 theorem fermat_quintic_ratPoints_not_dense : RatPointsNotDense fermatQuintic := by
   sorry
 
-/-- **Bombieri–Lang for $X_0^d + X_1^d = X_2^d + X_3^d$, $d \geq 6$.** The rational points of
+/-- **Weak Bombieri–Lang for $X_0^d + X_1^d = X_2^d + X_3^d$, $d \geq 6$.** The rational points of
 this surface (smooth, of general type) are not Zariski dense. For odd $d$ the surface is
 isomorphic to a Fermat surface via $X_2 \mapsto -X_2$, $X_3 \mapsto -X_3$. -/
 @[category research open, AMS 11 14]
