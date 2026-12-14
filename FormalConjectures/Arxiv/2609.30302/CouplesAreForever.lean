@@ -21,10 +21,10 @@ public import FormalConjecturesUtil
 /-!
 # Couples-are-Forever
 
-Conway's game Couples-are-Forever starts with one heap of `n` coins. A move selects a heap with more
+Conway's game Couples-are-Forever starts with one heap of $n$ coins. A move selects a heap with more
 than two coins and breaks it into two nonempty heaps. The player who cannot move loses. It is open
 whether the sequence of nimbers (Grundy values) of this game is periodic. The first player loses
-for only 14 values of `n` up to 50 million.
+for only 14 values of $n$ up to 50 million.
 
 *Reference:* [arxiv/2609.30302](https://arxiv.org/abs/2609.30302)
 **Hull Games of Induced Path Convexities in Graphs**
