@@ -39,12 +39,12 @@ def IsSteady {α : Type*} (w : List α) : Prop :=
   IsSquareFreeWord w ∧ ∀ i : ℕ, IsSquareFreeWord (w.eraseIdx i)
 
 /--
-**Conjecture 1.** For every sequence of alphabets `A₀, A₁, …` of size `4` and every `n`, there is a
-steady word `w₀ w₁ ⋯ wₙ₋₁` with `wᵢ ∈ Aᵢ` for all `i < n`.
+**Conjecture 1.** For every sequence of alphabets $A_0, A_1, \dots$ of size $4$ and every `n`, there
+is a steady word $w_0 w_1 \cdots w_{n-1}$ with $w_i \in A_i$ for all $i < n$.
 
-The paper proves this when every alphabet has at least `7` letters, and also that there are
-infinitely many steady words over one fixed alphabet of size `4`. Symbols are taken from `ℕ`
-without loss of generality, since the alphabets are arbitrary finite sets.
+The paper proves this when every alphabet has at least $7$ letters, and also that there are
+infinitely many steady words over one fixed alphabet of size $4$. Symbols are taken from
+$\mathbb{N}$ without loss of generality, since the alphabets are arbitrary finite sets.
 -/
 @[category research open, AMS 5 68]
 theorem steady_words_from_lists (A : ℕ → Finset ℕ) (hA : ∀ i, (A i).card = 4) (n : ℕ) :
