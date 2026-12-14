@@ -21,9 +21,9 @@ public import FormalConjecturesUtil
 /-!
 # The Bollobás–Meir TSP conjecture
 
-For a finite set $X \subseteq [0, 1]^k$, a tour of `X` visits every point once and returns to the
+For a finite set $X \subseteq [0, 1]^k$, a tour of $X$ visits every point once and returns to the
 start. Bollobás and Meir showed that some tour has $\sum |x_i - x_{i+1}|^k$ bounded by a constant
-$c_k$ that depends only on `k`. They conjectured $c_k = 2 \cdot k^{k / 2}$. This is false for
+$c_k$ that depends only on $k$. They conjectured $c_k = 2 \cdot k^{k / 2}$. This is false for
 $k = 3$, where the lower bound is $2^{7 / 2}$. The adjusted conjecture is open for every $k > 2$.
 The paper proves it up to a factor $1 + o(1)$.
 
