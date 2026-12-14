@@ -26,12 +26,12 @@ public import FormalConjecturesUtil
 **Apéry-like sequences defined by four-term recurrence relations**
 by *Shaun Cooper*
 
-The integer-valued sequence `T` with `T(0) = 1` and
-`(n + 1)³ T(n + 1) = 2(2n + 1)(5n² + 5n + 2) T(n) - 8n(7n² + 1) T(n - 1)
-  + 22n(2n - 1)(n - 1) T(n - 2)`
-is conjectured to satisfy the supercongruence `T(pn) ≡ T(n) (mod p²)` for `p = 2, 59, 5581`
-(the modulo `p²` clause of Conjecture 11.1). The abstract adds that the supercongruence holds for
-no other prime `p < 10⁴`.
+The integer-valued sequence `T` with $T(0) = 1$ and
+$$(n + 1)^3 T(n + 1) = 2(2n + 1)(5n^2 + 5n + 2) T(n) - 8n(7n^2 + 1) T(n - 1) +
+22n(2n - 1)(n - 1) T(n - 2)$$
+is conjectured to satisfy the supercongruence $T(pn) \equiv T(n) \pmod{p^2}$ for $p = 2, 59, 5581$
+(the modulo $p^2$ clause of Conjecture 11.1). The abstract adds that the supercongruence holds for
+no other prime $p < 10^4$.
 
 Cooper also conjectured a Lucas congruence for `T` modulo every prime `p` (Conjecture 5.1). This
 was proved by Beukers, Tsai and Ye in
@@ -43,8 +43,8 @@ not formalized here.
 
 namespace Arxiv.«2302.00757»
 
-/-- The sequence `T`, defined over `ℚ` by the four-term recurrence and `T(0) = 1`. The terms
-`T(-1)` and `T(-2)` have coefficient `0`, so the first two steps are written out. -/
+/-- The sequence `T`, defined over $\mathbb{Q}$ by the four-term recurrence and $T(0) = 1$. The
+terms $T(-1)$ and $T(-2)$ have coefficient $0$, so the first two steps are written out. -/
 def T : ℕ → ℚ
   | 0 => 1
   | 1 => 2 * (2 * 0 + 1) * (5 * 0 ^ 2 + 5 * 0 + 2) * T 0 / 1 ^ 3
@@ -55,8 +55,8 @@ def T : ℕ → ℚ
       + 22 * ((n : ℚ) + 2) * (2 * ((n : ℚ) + 2) - 1) * ((n : ℚ) + 2 - 1) * T n) /
       ((n : ℚ) + 3) ^ 3
 
-/-- The supercongruence `T(pn) ≡ T(n) (mod p²)` for all positive integers `n`, conjectured for
-`p = 2, 59, 5581`: the modulo `p²` clause of Conjecture 11.1 of Cooper. -/
+/-- The supercongruence $T(pn) \equiv T(n) \pmod{p^2}$ for all positive integers `n`, conjectured
+for $p = 2, 59, 5581$: the modulo $p^2$ clause of Conjecture 11.1 of Cooper. -/
 @[category research open, AMS 11]
 theorem T_supercongruence :
     ∃ t : ℕ → ℤ, (∀ n, (t n : ℚ) = T n) ∧
