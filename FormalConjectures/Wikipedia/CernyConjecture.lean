@@ -77,4 +77,50 @@ theorem shitov_upper_bound :
       + f (Fintype.card σ : ℝ) := by
   sorry
 
+/-- **Asymptotic sub-$\frac{7}{48}$ cubic bound with quadratic remainder**: There exists a
+constant $C \in \mathbb{N}$ such that every synchronizing DFA with $n$ states (over any
+alphabet) admits a synchronizing word of length at most
+$\left(\frac{7}{48} - \frac{121}{10^{15}}\right) n^3 + C n^2$, strictly improving the
+leading cubic coefficient below $\frac{7}{48}$ (and below Shitov's bound).
+-/
+@[category research solved, AMS 68, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000040&version=1"]
+theorem cerny_conjecture.variants.sub_seven_forty_eight_upper_bound :
+    ∃ C : ℕ,
+    ∀ {α : Type*} {σ : Type*} [Fintype σ] (M : DFA α σ),
+    M.IsSynchronizing →
+    ∃ w : List α, M.IsSynchronizingWord w ∧
+    (w.length : ℝ) ≤ (7 / 48 - 121 / 10 ^ 15 : ℝ) * (Fintype.card σ : ℝ) ^ 3 +
+      (C : ℝ) * (Fintype.card σ : ℝ) ^ 2 := by
+  sorry
+
+/-- **Asymptotic pure-cubic sub-$\frac{7}{48}$ bound**: There exists $N \in \mathbb{N}$ such
+that every synchronizing DFA with $n \ge N$ states (over any alphabet) admits a synchronizing
+word of length at most $\left(\frac{7}{48} - \frac{1}{10^{13}}\right) n^3$.
+-/
+@[category research solved, AMS 68, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000040&version=1"]
+theorem cerny_conjecture.variants.sub_seven_forty_eight_eventually :
+    ∃ N : ℕ,
+    ∀ {α : Type*} {σ : Type*} [Fintype σ] (M : DFA α σ),
+    M.IsSynchronizing → N ≤ Fintype.card σ →
+    ∃ w : List α, M.IsSynchronizingWord w ∧
+    (w.length : ℝ) ≤ (7 / 48 - 1 / 10 ^ 13 : ℝ) * (Fintype.card σ : ℝ) ^ 3 := by
+  sorry
+
+/-- **Explicit all-$n$ cubic bound**: Every synchronizing DFA with $n$ states (over any
+alphabet) admits a synchronizing word of length at most $\frac{41}{250} n^3 + 42 n^2$
+(improving Shitov's leading coefficient $\approx 0.1654$ to $0.164$ with an explicit
+quadratic remainder valid for all $n \ge 1$).
+-/
+@[category research solved, AMS 68, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000040&version=1"]
+theorem cerny_conjecture.variants.explicit_all_n_upper_bound :
+    ∀ {α : Type*} {σ : Type*} [Fintype σ] (M : DFA α σ),
+    M.IsSynchronizing →
+    ∃ w : List α, M.IsSynchronizingWord w ∧
+    (w.length : ℝ) ≤ (41 / 250 : ℝ) * (Fintype.card σ : ℝ) ^ 3 +
+      42 * (Fintype.card σ : ℝ) ^ 2 := by
+  sorry
+
 end CernyConjecture
