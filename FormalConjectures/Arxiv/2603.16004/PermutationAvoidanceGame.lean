@@ -21,14 +21,14 @@ public import FormalConjecturesUtil
 /-!
 # A permutation avoidance game
 
-In the impartial game PAP with pattern length `k`, a position is a set `X` of permutations of
-$\{1, \dots, n\}$. A move chooses a pattern `p` of length `k` contained in at least one permutation
-of `X` and replaces `X` by the permutations in `X` that avoid `p`. The player who cannot move loses.
-The game starts from the set of all permutations of length `n`.
+In the impartial game PAP with pattern length $k$, a position is a set $X$ of permutations of
+$\{1, \dots, n\}$. A move chooses a pattern $p$ of length $k$ contained in at least one permutation
+of $X$ and replaces $X$ by the permutations in $X$ that avoid $p$. The player who cannot move loses.
+The game starts from the set of all permutations of length $n$.
 
 The paper shows that the second player wins by replying with the reverse of the last pattern when
 $k = 3$ or $k = 4$ and $n \ge 10$, and conjectures that the second player wins for every $k \ge 3$
-once `n` is large enough.
+once $n$ is large enough.
 
 *Reference:* [arxiv/2603.16004](https://arxiv.org/abs/2603.16004)
 **A Permutation Avoidance Game with Reverse Replies and Monotone Traps**
@@ -51,12 +51,12 @@ def moves (n k : ℕ) (X : Set (Equiv.Perm (Fin n))) : Set (Set (Equiv.Perm (Fin
 
 mutual
 
-/-- A `P`-position: the player to move loses, so every move leads to an `N`-position. -/
+/-- A $P$-position: the player to move loses, so every move leads to an $N$-position. -/
 inductive IsPPosition (n k : ℕ) : Set (Equiv.Perm (Fin n)) → Prop
   | intro (X : Set (Equiv.Perm (Fin n))) (h : ∀ Y ∈ moves n k X, IsNPosition n k Y) :
       IsPPosition n k X
 
-/-- An `N`-position: the player to move wins, so some move leads to a `P`-position. -/
+/-- An $N$-position: the player to move wins, so some move leads to a $P$-position. -/
 inductive IsNPosition (n k : ℕ) : Set (Equiv.Perm (Fin n)) → Prop
   | intro (X Y : Set (Equiv.Perm (Fin n))) (hY : Y ∈ moves n k X) (h : IsPPosition n k Y) :
       IsNPosition n k X
@@ -84,11 +84,11 @@ inductive ReverseStrategyWins (n k : ℕ) : Set (Equiv.Perm (Fin n)) → Prop
         ReverseStrategyWins n k (avoiding (avoiding X p) (reversePattern p))) :
       ReverseStrategyWins n k X
 
-/-- **Conjecture 2.9.** For every pattern length $k \ge 3$ and all sufficiently large `n`, the
-reverse strategy wins for Player II in the game started from all permutations of length `n`:
+/-- **Conjecture 2.9.** For every pattern length $k \ge 3$ and all sufficiently large $n$, the
+reverse strategy wins for Player II in the game started from all permutations of length $n$:
 whatever pattern Player I chooses, Player II may answer with its reverse. This is stronger than the
-statement that the starting position is a `P`-position, since Player II is allowed any winning reply
-there. By Proposition 2.7, at $k = 4$ and $n = 5$ the starting position is a `P`-position but the
+statement that the starting position is a $P$-position, since Player II is allowed any winning reply
+there. By Proposition 2.7, at $k = 4$ and $n = 5$ the starting position is a $P$-position but the
 reverse strategy fails. -/
 @[category research open, AMS 5 91]
 theorem reverse_strategy_wins (k : ℕ) (hk : 3 ≤ k) :
@@ -96,7 +96,7 @@ theorem reverse_strategy_wins (k : ℕ) (hk : 3 ≤ k) :
   sorry
 
 /-- For every pattern length $k \ge 3$, the second player wins the game started from all
-permutations of length `n`, for all sufficiently large `n`. The paper gives this as a consequence of
+permutations of length $n$, for all sufficiently large $n$. The paper gives this as a consequence of
 Conjecture 2.9 (`reverse_strategy_wins`). -/
 @[category research open, AMS 5 91]
 theorem second_player_wins (k : ℕ) (hk : 3 ≤ k) :
