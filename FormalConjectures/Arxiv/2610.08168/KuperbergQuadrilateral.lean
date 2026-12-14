@@ -21,14 +21,14 @@ public import FormalConjecturesUtil
 /-!
 # Kuperberg's quadrilateral conjecture and the chord conjecture
 
-Kuperberg conjectured in 1983 that every convex body `K` in the plane is contained in a
+Kuperberg conjectured in 1983 that every convex body $K$ in the plane is contained in a
 quadrilateral of area at most $3 / \sqrt{5} \cdot |K|$. The extremal bodies are the affine-regular
 pentagons. The best known upper bound for the constant is the explicit
 $(1 - 2.6 \cdot 10^{-7}) \sqrt{2}$ of Fodor and Grundbacher.
 
 The paper proposes a stronger statement of a polygonal nature, the *chord conjecture*: every
-convex polygon `P` is contained in a quadrilateral of area at most $3 / \sqrt{5} \cdot |P|$ whose
-sides are parallel to sides or diagonals of `P`. For pentagons it is a theorem of Hong, Ismailescu,
+convex polygon $P$ is contained in a quadrilateral of area at most $3 / \sqrt{5} \cdot |P|$ whose
+sides are parallel to sides or diagonals of $P$. For pentagons it is a theorem of Hong, Ismailescu,
 Kwak and Park. By Proposition 2.3 the chord conjecture implies Kuperberg's area bound. The argument
 does not yield the equality characterization of the extremal bodies, so the declarations below are
 the inequality parts of Conjectures 1.1 and 2.2 only.
@@ -51,7 +51,7 @@ abbrev Plane := EuclideanSpace ℝ (Fin 2)
 
 /--
 **Kuperberg's quadrilateral conjecture** (the inequality part of Conjecture 1.1): every convex
-body `K` in the plane is contained in a quadrilateral of area at most $3 / \sqrt{5} \cdot |K|$.
+body $K$ in the plane is contained in a quadrilateral of area at most $3 / \sqrt{5} \cdot |K|$.
 -/
 @[category research open, AMS 52]
 theorem kuperberg_quadrilateral (K : Set Plane) (hK : Convex ℝ K) (hc : IsCompact K)
@@ -61,9 +61,9 @@ theorem kuperberg_quadrilateral (K : Set Plane) (hK : Convex ℝ K) (hc : IsComp
   sorry
 
 /--
-**The chord conjecture** (the inequality part of Conjecture 2.2): a convex polygon `P`, given by its
-set `S` of vertices in convex position, is contained in a quadrilateral `Q` of area at most
-$3 / \sqrt{5} \cdot |P|$ whose sides are parallel to sides or diagonals of `P`. Here `Q` is an
+**The chord conjecture** (the inequality part of Conjecture 2.2): a convex polygon $P$, given by its
+set $S$ of vertices in convex position, is contained in a quadrilateral $Q$ of area at most
+$3 / \sqrt{5} \cdot |P|$ whose sides are parallel to sides or diagonals of $P$. Here $Q$ is an
 intersection of four half-planes $\{x \mid \langle n_i, x\rangle \le b_i\}$, and each side direction
 is orthogonal to the normal $n_i$.
 -/
