@@ -156,7 +156,7 @@ to translation, $90^\circ$ rotation, and phase along the cycle. Note that succes
 determine the headings and turns along the path
 ([Gajardo, Moreira, and Goles, §1.2](https://arxiv.org/abs/nlin/0306022);
 [Jillhewar, Conjecture 1.1 and Appendix A](https://doi.org/10.21203/rs.3.rs-10516269/v1)). -/
-@[category research open, question, AMS 37 68]
+@[category research open, AMS 37 68]
 theorem highway_conjecture (init : State) (hfin : {p | init.grid p = true}.Finite) :
     ∃ t₀ : ℕ, ∃ k : Fin 4, ∃ phase : Fin 104, ∃ shift : ℤ × ℤ,
       ∀ n : ℕ,
