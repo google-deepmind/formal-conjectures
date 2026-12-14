@@ -32,6 +32,9 @@ set of bases works for all $n$.
 Alford, Granville and Pomerance show that $w(n)$ is unbounded. They argue heuristically that the
 maximal order of $w(n)$ is $c \log n \log\log n$ for some constant $c$. Equivalently, let $W(N)$ be
 the largest $w(m)$ over odd composite $m \le N$. Then $W(N) = \Theta(\log N \log \log N)$.
+This file formalizes that order-of-growth prediction. The final conjecture in Section 3 of
+[AGP94](https://math.dartmouth.edu/~carlp/PDF/reliable.pdf#page=12) gives a more precise upper
+bound with leading constant $1 / \log 4$.
 Under the Generalized Riemann Hypothesis one has $w(n) \ll (\log n)^2$ ([AGP94], equation (3));
 the statement below is much stronger.
 
@@ -39,8 +42,7 @@ the statement below is much stronger.
 - [AGP94] W. R. Alford, A. Granville and C. Pomerance, *On the difficulty of finding reliable
   witnesses*, Algorithmic Number Theory (ANTS-I), LNCS 877, Springer (1994), 1--16,
   [PDF](http://www.math.dartmouth.edu/~carlp/PDF/reliable.pdf). The conjectured order of
-  magnitude is stated in the introduction and argued in Section 3. The scanned PDF is partly
-  illegible, so the exact constant in the paper's upper bound conjecture is not recorded here.
+  magnitude is stated in the introduction and argued in Section 3.
 - [Wikipedia: Miller--Rabin primality test](https://en.wikipedia.org/wiki/Miller%E2%80%93Rabin_primality_test),
   section "Testing against small sets of bases".
 -/
