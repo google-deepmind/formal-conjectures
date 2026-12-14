@@ -51,8 +51,8 @@ theorem twin_primes.variants.chen :
   sorry
 
 /--
-Maynard (2015) and the Polymath8b project (2014): infinitely many primes have the next prime
-within 246, i.e. `lim inf (p_{n+1} - p_n) ≤ 246`.
+Polymath8b (2014): infinitely many primes have the next prime within 246, i.e.
+`lim inf (p_{n+1} - p_n) ≤ 246`. Maynard's earlier bound by the same method was 600.
 
 [Ma15] Maynard, J., "Small gaps between primes", Ann. of Math. 181 (2015), 383-413.
 [Po14] Polymath, D.H.J., "Variants of the Selberg sieve, and bounded intervals containing many
