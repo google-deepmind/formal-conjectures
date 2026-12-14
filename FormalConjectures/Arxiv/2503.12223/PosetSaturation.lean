@@ -21,12 +21,12 @@ public import FormalConjecturesUtil
 /-!
 # Induced saturation numbers of posets
 
-A family `F` of subsets of $[n]$ is `P`-saturated if it contains no induced copy of the finite
-poset `P`, but adding any other set creates one. The induced saturation number
-$\mathrm{sat}^*(n, P)$ is the size of a smallest `P`-saturated family. Keszegh, Lemons, Martin,
+A family $F$ of subsets of $[n]$ is $P$-saturated if it contains no induced copy of the finite
+poset $P$, but adding any other set creates one. The induced saturation number
+$\mathrm{sat}^*(n, P)$ is the size of a smallest $P$-saturated family. Keszegh, Lemons, Martin,
 Pálvölgyi and Patkós proved that $\mathrm{sat}^*(n, P)$ is either bounded or at least $\log_2 n$,
 and conjectured that it is either bounded or at least $n + 1$. It is also believed that
-$\mathrm{sat}^*(n, P)$ grows at most linearly in `n` for every finite poset `P`, which Ivan and
+$\mathrm{sat}^*(n, P)$ grows at most linearly in $n$ for every finite poset $P$, which Ivan and
 Jaffe call a major open problem.
 
 *Reference:* [arxiv/2503.12223](https://arxiv.org/abs/2503.12223)
@@ -55,14 +55,14 @@ noncomputable def satStar (n : ℕ) (P : Type) [PartialOrder P] : ℕ :=
   sInf {k | ∃ F : Finset (Finset (Fin n)), IsSaturated P F ∧ F.card = k}
 
 /-- Conjecture of Keszegh, Lemons, Martin, Pálvölgyi and Patkós: for every finite nonempty poset
-`P`, $\mathrm{sat}^*(n, P)$ is either bounded or at least $n + 1$. -/
+$P$, $\mathrm{sat}^*(n, P)$ is either bounded or at least $n + 1$. -/
 @[category research open, AMS 5 6]
 theorem satStar_bounded_or_ge (P : Type) [PartialOrder P] [Fintype P] [Nonempty P] :
     (∃ C : ℕ, ∀ n, satStar n P ≤ C) ∨ ∀ n, n + 1 ≤ satStar n P := by
   sorry
 
-/-- It is believed that for every finite poset `P`, $\mathrm{sat}^*(n, P)$ grows at most linearly in
-`n`. The bound is stated for positive dimensions: at $n = 0$ and `P` the two-element chain, the only
+/-- It is believed that for every finite poset $P$, $\mathrm{sat}^*(n, P)$ grows at most linearly in
+$n$. The bound is stated for positive dimensions: at $n = 0$ and $P$ the two-element chain, the only
 saturated family is $\{\emptyset\}$, so $\mathrm{sat}^*(0, P) = 1$ while $C \cdot 0 = 0$. -/
 @[category research open, AMS 5 6]
 theorem satStar_le_linear (P : Type) [PartialOrder P] [Fintype P] [Nonempty P] :
