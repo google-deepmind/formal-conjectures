@@ -26,10 +26,10 @@ public import FormalConjecturesUtil
 **Hitting all maximum stable sets in $P_5$-free graphs**
 by *Sepehr Hajebi, Yanjia Li, Sophie Spirkl*
 
-For a finite graph `G`, let $\eta(G)$ be the smallest size of a set of vertices meeting every
-maximum stable set of `G`. A class of graphs is $\eta$-bounded if $\eta(G) \le f(\omega(G))$ for
-some function `f` and every graph `G` in the class. The authors conjecture an analogue of the
-Gyárfás–Sumner conjecture: for every forest `H`, the class of `H`-free graphs is $\eta$-bounded.
+For a finite graph $G$, let $\eta(G)$ be the smallest size of a set of vertices meeting every
+maximum stable set of $G$. A class of graphs is $\eta$-bounded if $\eta(G) \le f(\omega(G))$ for
+some function $f$ and every graph $G$ in the class. The authors conjecture an analogue of the
+Gyárfás–Sumner conjecture: for every forest $H$, the class of $H$-free graphs is $\eta$-bounded.
 -/
 
 @[expose] public section
@@ -55,8 +55,8 @@ def IsEtaBoundedBy {W : Type} (H : SimpleGraph W) (f : ℕ → ℕ) : Prop :=
     ¬ SimpleGraph.IsIndContained H G → eta G ≤ f G.cliqueNum
 
 /-- **Conjecture 1.8** (Hajebi, Li, Spirkl), the Gyárfás–Sumner conjecture for $\eta$-boundedness:
-for every forest `H` there is a function $f : \mathbb{N} \to \mathbb{N}$ such that every `H`-free
-graph `G` satisfies $\eta(G) \le f(\omega(G))$. -/
+for every forest $H$ there is a function $f : \mathbb{N} \to \mathbb{N}$ such that every $H$-free
+graph $G$ satisfies $\eta(G) \le f(\omega(G))$. -/
 @[category research open, AMS 5]
 theorem eta_bounded_of_isAcyclic :
     ∀ {W : Type} [Fintype W] [DecidableEq W] (H : SimpleGraph W),
