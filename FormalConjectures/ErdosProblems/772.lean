@@ -73,8 +73,10 @@ theorem erdos_772.parts.ii :
     ∀ k ≥ 1, ∃ c > 0, ∀ᶠ n : ℕ in atTop, (n : ℝ) ^ (1 / 2 + c : ℝ) < H k n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Alon and Erdős [AlEr85] proved that $H_k(n) \gg_k n^{2/3}$. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos772_AlonErdos/Bridge_Erdos772_AlonErdos.lean#L144"]
 theorem erdos_772.variants.alon_erdos (k : ℕ) (hk : 1 ≤ k) :
     ∃ c > 0, ∀ᶠ n : ℕ in atTop, c * (n : ℝ) ^ (2 / 3 : ℝ) ≤ H k n := by
   sorry
