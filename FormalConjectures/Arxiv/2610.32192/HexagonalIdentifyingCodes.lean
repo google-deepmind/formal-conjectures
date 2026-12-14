@@ -21,8 +21,8 @@ public import FormalConjecturesUtil
 /-!
 # Identifying codes of the hexagonal grid
 
-An *identifying code* of a graph is a dominating set `C` such that the sets $N[v] \cap C$, with
-$N[v]$ the closed neighborhood of `v`, are pairwise distinct. The minimum density of an identifying
+An *identifying code* of a graph is a dominating set $C$ such that the sets $N[v] \cap C$, with
+$N[v]$ the closed neighborhood of $v$, are pairwise distinct. The minimum density of an identifying
 code is known to be $1/4$ for the triangular grid and $7/20$ for the square grid. For the hexagonal
 grid it is open, and lies between $5/12$ and $53/126$.
 
