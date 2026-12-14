@@ -21,11 +21,11 @@ public import FormalConjecturesUtil
 /-!
 # The proper hat guessing number
 
-In the hat guessing game on a graph `G`, an adversary gives every vertex a hat colour from `q`
+In the hat guessing game on a graph $G$, an adversary gives every vertex a hat colour from $q$
 colours. Each vertex sees the colours of its neighbours and guesses its own colour. The players
 choose their strategy in advance and win if at least one vertex guesses correctly. In the proper
 version the adversary may only use proper colourings, so adjacent vertices get different colours.
-The proper hat guessing number $\mathrm{HG}_P(G)$ is the largest `q` for which the players have a
+The proper hat guessing number $\mathrm{HG}_P(G)$ is the largest $q$ for which the players have a
 winning strategy.
 
 The paper shows $\mathrm{HG}_P(K_n) = 2n - 1$ for $n \ge 2$. For $K_n - e$, the complete graph minus
