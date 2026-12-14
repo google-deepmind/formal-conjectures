@@ -21,10 +21,10 @@ public import FormalConjecturesUtil
 /-!
 # Forest cuts in sparse graphs
 
-A forest cut of a graph `G` is a set `S` of vertices such that $G - S$ is disconnected and the
-subgraph induced by `S` is a forest. Chen and Yu showed that every graph on `n` vertices with
+A forest cut of a graph $G$ is a set $S$ of vertices such that $G - S$ is disconnected and the
+subgraph induced by $S$ is a forest. Chen and Yu showed that every graph on $n$ vertices with
 fewer than $2n - 3$ edges has an independent cut. The paper conjectures the analogue for forest
-cuts: every graph on `n` vertices with fewer than $3n - 6$ edges has a forest cut. The bound
+cuts: every graph on $n$ vertices with fewer than $3n - 6$ edges has a forest cut. The bound
 would be sharp, since planar triangulations have $3n - 6$ edges and no forest cut. The conjecture
 was independently proposed by Kaneko in 2003 and is known for planar graphs, for graphs with a
 universal vertex, and for graphs with fewer than $11n/5 - 18/5$ edges.
@@ -45,7 +45,7 @@ disconnects the graph. -/
 def IsForestCut {V : Type*} (G : SimpleGraph V) (S : Set V) : Prop :=
   (G.induce S).IsAcyclic ∧ ¬ (G.induce Sᶜ).Preconnected
 
-/-- Every graph on `n` vertices with fewer than $3 \cdot n - 6$ edges has a forest cut. The
+/-- Every graph on $n$ vertices with fewer than $3 \cdot n - 6$ edges has a forest cut. The
 inequality is written as `edges + 6 < 3 * n` to avoid truncated subtraction. -/
 @[category research open, AMS 5]
 theorem forest_cut_of_edges_lt (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
