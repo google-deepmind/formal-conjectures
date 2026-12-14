@@ -23,7 +23,8 @@ public import FormalConjecturesUtil
 
 A proper colouring of a graph is `h`-conflict-free if every vertex `v` has at least
 $\min\{h, \deg v\}$ colours that appear exactly once in its neighbourhood. The authors show that
-$\chi_{\mathrm{pcf}}^h(G) \le h\Delta + O(\log \Delta)$ and conjecture that
+for each fixed $h \ge 1$, $\chi_{\mathrm{pcf}}^h(G) \le h\Delta + O(\log \Delta)$, and
+conjecture that
 $\chi_{\mathrm{pcf}}^h(G) \le h\Delta + 1$ once the maximum degree $\Delta$ is large enough, which
 would be tight.
 
