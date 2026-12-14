@@ -20,10 +20,10 @@ public import FormalConjecturesUtil
 /-!
 # Cilleruelo's conjecture on the least common multiple of polynomial values
 
-For an irreducible polynomial `f ∈ ℤ[X]` of degree `d ≥ 2`, Cilleruelo conjectured that
-`log lcm (f 1, …, f N) ∼ (d - 1) N log N` as `N → ∞`. He proved this for `d = 2`. The upper bound
-holds for every `d` by his argument, but the asymptotic is open for every `d > 2`. The paper studies
-the analogue for polynomials over `𝔽_q[T]`.
+For an irreducible polynomial $f \in \mathbb{Z}[X]$ of degree $d \ge 2$, Cilleruelo conjectured that
+$\log \operatorname{lcm}(f(1), \dots, f(N)) \sim (d - 1) N \log N$ as $N \to \infty$. He proved this
+for $d = 2$. The upper bound holds for every `d` by his argument, but the asymptotic is open for
+every $d > 2$. The paper studies the analogue for polynomials over $\mathbb{F}_q[T]$.
 
 *Reference:* [The Least Common Multiple of Polynomial Values over Function Fields](https://arxiv.org/abs/2310.04164)
 
@@ -37,13 +37,13 @@ open Filter Asymptotics Polynomial
 
 namespace Arxiv.«2310.04164»
 
-/-- The least common multiple `lcm (f 1, …, f N)` of the first `N` values of an integer
-polynomial `f`. -/
+/-- The least common multiple $\operatorname{lcm}(f(1), \dots, f(N))$ of the first `N` values of an
+integer polynomial `f`. -/
 def lcmValues (f : ℤ[X]) (N : ℕ) : ℕ :=
   (Finset.Icc 1 N).lcm fun n : ℕ => (f.eval (n : ℤ)).natAbs
 
-/-- **Cilleruelo's conjecture.** For an irreducible polynomial `f ∈ ℤ[X]` of degree `d > 2`,
-`log lcm (f 1, …, f N) ∼ (d - 1) N log N`. -/
+/-- **Cilleruelo's conjecture.** For an irreducible polynomial $f \in \mathbb{Z}[X]$ of degree
+$d > 2$, $\log \operatorname{lcm}(f(1), \dots, f(N)) \sim (d - 1) N \log N$. -/
 @[category research open, AMS 11]
 theorem cilleruelo_lcm_conjecture (f : ℤ[X]) (hf : Irreducible f) (hd : 2 < f.natDegree) :
     (fun N : ℕ => Real.log (lcmValues f N)) ~[atTop]
