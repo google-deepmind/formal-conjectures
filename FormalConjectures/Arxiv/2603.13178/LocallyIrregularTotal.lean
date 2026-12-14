@@ -21,8 +21,8 @@ public import FormalConjecturesUtil
 /-!
 # Locally irregular total colorings
 
-Colour both the vertices and the edges of a graph `G` with `k` colours. A colour class `i` gives a
-total subgraph: its edges, its full vertices (the vertices of colour `i`) and its empty vertices
+Colour both the vertices and the edges of a graph $G$ with $k$ colours. A colour class $i$ gives a
+total subgraph: its edges, its full vertices (the vertices of colour $i$) and its empty vertices
 (the ends of its edges that have another colour). The *total degree* of a vertex in a class is the
 number of edges of that colour at the vertex, plus $1$ if the vertex itself has that colour. The
 colouring is locally irregular if in every class the two ends of every edge have different total
