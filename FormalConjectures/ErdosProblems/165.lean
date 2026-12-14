@@ -79,7 +79,8 @@ theorem erdos_165.variants.conjecture :
 /--
 Shearer [Sh83] proved $R(3,k) \leq (1+o(1))\frac{k^2}{\log k}$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000005"]
 theorem erdos_165.variants.upper :
     ∀ ε > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
       (R(3, k) : ℝ) ≤ (1 + ε) * (k : ℝ) ^ 2 / Real.log k := by

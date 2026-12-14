@@ -44,7 +44,8 @@ theorem Equation255_not_implies_Equation677 :
     fun x ↦ by fin_cases x <;> rfl, of_decide_eq_false rfl⟩
 
 /-- Equation 677 does not imply Equation 255. -/
-@[category research solved, AMS 8]
+@[category research solved, AMS 8, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000041"]
 theorem Equation677_not_implies_Equation255 :
     ∃ (G : Type) (_ : Magma G), Equation677 G ∧ ¬ Equation255 G := by
   sorry
