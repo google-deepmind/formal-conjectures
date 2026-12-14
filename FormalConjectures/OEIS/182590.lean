@@ -23,9 +23,9 @@ public import FormalConjecturesUtil
 A182590: $a(n)$ is the number of distinct prime factors of $2^n - 1$ of the form $kn + 1$
 (offset $2$). A46800: the number of distinct prime factors of $2^n - 1$.
 
-T. Ordowski (OEIS, 2017) notes that $a(n) = A46800(n)$ whenever $n$ is prime, since every prime
-factor of $2^n - 1$ then has multiplicative order $n$ modulo itself (proved below), and
-conjectures the converse: if $a(n) = A46800(n)$, then $n$ is prime. Equivalently,
+T. Ordowski (OEIS, 2017) notes that $a(n) = A46800(n)$ whenever $n$ is prime, since $2$ has
+multiplicative order $n$ modulo every prime factor $p$ of $2^n - 1$, so $n \mid p - 1$ (proved
+below), and conjectures the converse: if $a(n) = A46800(n)$, then $n$ is prime. Equivalently,
 $a(n) < A46800(n)$ for every composite $n$.
 
 *References:*
