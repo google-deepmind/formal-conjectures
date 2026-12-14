@@ -21,8 +21,8 @@ public import FormalConjecturesUtil
 /-!
 # Abelian squares in binary words
 
-An abelian square is a word $xy$ where `y` is a permutation of `x`. Fici and Saarela conjectured
-that every binary word of length `n` contains at least $\lfloor n / 4\rfloor$ distinct abelian
+An abelian square is a word $xy$ where $y$ is a permutation of $x$. Fici and Saarela conjectured
+that every binary word of length $n$ contains at least $\lfloor n / 4\rfloor$ distinct abelian
 squares as factors.
 
 *Reference:* [arxiv/2604.23188](https://arxiv.org/abs/2604.23188)
@@ -42,7 +42,7 @@ def IsAbelianSquare (u : List Bool) : Prop :=
 def abelianSquareFactors (w : List Bool) : Set (List Bool) :=
   {u | IsAbelianSquare u ∧ u <:+: w}
 
-/-- **Fici–Saarela conjecture**: a binary word of length `n` contains at least
+/-- **Fici–Saarela conjecture**: a binary word of length $n$ contains at least
 $\lfloor n / 4\rfloor$ distinct abelian squares. -/
 @[category research open, AMS 5 68]
 theorem fici_saarela_abelian_squares (w : List Bool) :
