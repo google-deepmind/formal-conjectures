@@ -25,11 +25,11 @@ In the hat guessing game on a graph `G`, an adversary gives every vertex a hat c
 colours. Each vertex sees the colours of its neighbours and guesses its own colour. The players
 choose their strategy in advance and win if at least one vertex guesses correctly. In the proper
 version the adversary may only use proper colourings, so adjacent vertices get different colours.
-The proper hat guessing number `HG_P(G)` is the largest `q` for which the players have a winning
-strategy.
+The proper hat guessing number $\mathrm{HG}_P(G)$ is the largest `q` for which the players have a
+winning strategy.
 
-The paper shows `HG_P(K_n) = 2n - 1` for `n ≥ 2`. For `K_n - e`, the complete graph minus an edge,
-it shows that `HG_P` is `2n - 3` or `2n - 2`, and asks which.
+The paper shows $\mathrm{HG}_P(K_n) = 2n - 1$ for $n \ge 2$. For $K_n - e$, the complete graph minus
+an edge, it shows that $\mathrm{HG}_P$ is $2n - 3$ or $2n - 2$, and asks which.
 
 *Reference:* [arxiv/2603.04909](https://arxiv.org/abs/2603.04909)
 **Hat guessing with proper colorings**
@@ -55,16 +55,16 @@ strategy against an adversary who only plays proper `q`-colourings. -/
 noncomputable def properHatGuessingNumber {V : Type*} (G : SimpleGraph V) : ℕ :=
   sSup {q | ∃ s : Strategy G q, s.IsWinning}
 
-/-- The complete graph on `n` vertices minus the edge between vertices `0` and `1`. Two distinct
-vertices are adjacent unless their labels add up to `1`. -/
+/-- The complete graph on `n` vertices minus the edge between vertices $0$ and $1$. Two distinct
+vertices are adjacent unless their labels add up to $1$. -/
 def completeGraphMinusEdge (n : ℕ) : SimpleGraph (Fin n) :=
   SimpleGraph.fromRel fun a b => a.val + b.val ≠ 1
 
-/-- The unknown value. The paper shows that it is `2n - 3` or `2n - 2`. -/
+/-- The unknown value. The paper shows that it is $2n - 3$ or $2n - 2$. -/
 def properHatGuessingNumber_completeGraphMinusEdge.answer : ℕ → ℕ := sorry
 
-/-- **Problem 7.4.** What is the proper hat guessing number of `K_n - e`, the complete graph minus
-an edge? The paper shows that it is either `2n - 3` or `2n - 2`. -/
+/-- **Problem 7.4.** What is the proper hat guessing number of $K_n - e$, the complete graph minus
+an edge? The paper shows that it is either $2n - 3$ or $2n - 2$. -/
 @[category research open, question value, AMS 5 91]
 theorem properHatGuessingNumber_completeGraphMinusEdge {n : ℕ} (hn : 3 ≤ n) :
     properHatGuessingNumber (completeGraphMinusEdge n) =
