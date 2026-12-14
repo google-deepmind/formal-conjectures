@@ -35,6 +35,7 @@ public import FormalConjecturesForMathlib.Algebra.QuadraticAlgebra.Instances
 public import FormalConjecturesForMathlib.Algebra.Ring.PythagorasNumber
 public import FormalConjecturesForMathlib.Algebra.WeylAlgebra
 public import FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.GlobalPeriod
+public import FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.LocalEulerDenominator
 public import FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.MinimalDiscriminant
 public import FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Regulator
 public import FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Tamagawa
@@ -57,6 +58,7 @@ public import FormalConjecturesForMathlib.Combinatorics.Additive.Basis
 public import FormalConjecturesForMathlib.Combinatorics.Additive.Convolution
 public import FormalConjecturesForMathlib.Combinatorics.Additive.Coset
 public import FormalConjecturesForMathlib.Combinatorics.Additive.DifferenceBasis
+public import FormalConjecturesForMathlib.Combinatorics.Additive.EssentialComponent
 public import FormalConjecturesForMathlib.Combinatorics.Additive.GowersNorm
 public import FormalConjecturesForMathlib.Combinatorics.Additive.RestrictedSumset
 public import FormalConjecturesForMathlib.Combinatorics.Additive.VCDim
@@ -113,6 +115,7 @@ public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInduc
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LovaszTheta
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Mycielski
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Neighborhood
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Petersen
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Prod
@@ -142,11 +145,13 @@ public import FormalConjecturesForMathlib.Computability.Primrec
 public import FormalConjecturesForMathlib.Computability.TuringMachine.BusyBeavers
 public import FormalConjecturesForMathlib.Computability.TuringMachine.Notation
 public import FormalConjecturesForMathlib.Computability.TuringMachine.PostTuringMachine
+public import FormalConjecturesForMathlib.Computability.VisiblyPushdown
 public import FormalConjecturesForMathlib.Data.Bool.Basic
 public import FormalConjecturesForMathlib.Data.Finset.Card
 public import FormalConjecturesForMathlib.Data.Finset.Powerset
 public import FormalConjecturesForMathlib.Data.Finset.Prod
 public import FormalConjecturesForMathlib.Data.Finset.ReciprocalSum
+public import FormalConjecturesForMathlib.Data.Holor
 public import FormalConjecturesForMathlib.Data.Int.IntermediateValue
 public import FormalConjecturesForMathlib.Data.Int.Order.Basic
 public import FormalConjecturesForMathlib.Data.Nat.Factorization.Basic
@@ -167,6 +172,7 @@ public import FormalConjecturesForMathlib.Data.Set.Density
 public import FormalConjecturesForMathlib.Data.Set.Interval
 public import FormalConjecturesForMathlib.Data.Set.Triplewise
 public import FormalConjecturesForMathlib.Data.Sym.Sym2
+public import FormalConjecturesForMathlib.Data.TreeSet.Card
 public import FormalConjecturesForMathlib.Data.ZMod.Fp
 public import FormalConjecturesForMathlib.Data.ZMod.PerfectDifferenceSet
 public import FormalConjecturesForMathlib.Dynamics.SymbolicDynamics.BlockComplexity
@@ -226,6 +232,7 @@ public import FormalConjecturesForMathlib.NumberTheory.Harmonic
 public import FormalConjecturesForMathlib.NumberTheory.Lacunary
 public import FormalConjecturesForMathlib.NumberTheory.LegendreSymbol.Basic
 public import FormalConjecturesForMathlib.NumberTheory.MultiplicativelyIndependent
+public import FormalConjecturesForMathlib.NumberTheory.NonUnitFractionSets
 public import FormalConjecturesForMathlib.NumberTheory.NormalNumber
 public import FormalConjecturesForMathlib.NumberTheory.NumberField.FundamentalDiscriminant
 public import FormalConjecturesForMathlib.NumberTheory.NumberField.Quadratic
@@ -242,6 +249,7 @@ public import FormalConjecturesForMathlib.NumberTheory.Refactorable
 public import FormalConjecturesForMathlib.NumberTheory.RiemannZetaZeros
 public import FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber
 public import FormalConjecturesForMathlib.NumberTheory.SmoothScale
+public import FormalConjecturesForMathlib.NumberTheory.UnitFractionGap
 public import FormalConjecturesForMathlib.NumberTheory.Untouchable
 public import FormalConjecturesForMathlib.NumberTheory.WallSunSunPrimes
 public import FormalConjecturesForMathlib.NumberTheory.WieferichPrime

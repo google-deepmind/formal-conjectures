@@ -26,6 +26,7 @@ public import FormalConjecturesUtil
 - [Wikipedia: List of unsolved problems in mathematics](https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers)
 - [Wikipedia: Wieferich prime](https://en.wikipedia.org/wiki/Wieferich_prime)
 - [MathWorld: Catalan-Mersenne Number](https://mathworld.wolfram.com/Catalan-MersenneNumber.html)
+- S. S. Wagstaff Jr., *Divisors of Mersenne numbers*, Math. Comp. 40 (1983), 385–397.
 - A. Rotkiewicz, *Sur les nombres de Mersenne dépourvus de diviseurs carrés et sur les nombres
   naturels $n$, tels que $n^2 \mid 2^n - 2$*, Mat. Vesnik **2** (17) (1965), 78–80.
 -/
@@ -140,6 +141,20 @@ theorem infinitely_many_mersenne_primes :
   Set.Infinite { p : ℕ | (mersenne p).Prime } := by
     sorry
 
+/-- `mersenneExponentCount y` counts the exponents $p < y$ such that $2^p - 1$ is a
+Mersenne prime. -/
+def mersenneExponentCount (y : ℕ) : ℕ := Nat.count (fun p => (mersenne p).Prime) y
+
+open Filter Asymptotics in
+/-- The *Lenstra–Pomerance–Wagstaff conjecture* states that the number of exponents $p < y$
+such that $2^p - 1$ is a Mersenne prime is asymptotic to $e^\gamma \log_2 y$ as $y \to \infty$,
+where $\gamma$ is the Euler–Mascheroni constant. -/
+@[category research open, AMS 11]
+theorem lenstra_pomerance_wagstaff_conjecture :
+    (fun y => (mersenneExponentCount y : ℝ)) ~[atTop]
+      (fun y => Real.exp Real.eulerMascheroniConstant * Real.logb 2 y) := by
+  sorry
+
 /--
 The first five Catalan-Mersenne numbers $c_0, \ldots, c_4$ are known to be prime.
 Catalan conjectured that they are prime "up to a certain limit".
@@ -183,8 +198,9 @@ theorem squarefree_mersenne_of_prime :
 
 /--
 For primes $q$ and $p$ with $p \mid M_q$, the square $p^2$ divides $M_q = 2^q - 1$ precisely when
-`IsWieferichPrime p` holds. The unsolved-problems source states the forward direction from
-$p^2 \mid M_q$ to `IsWieferichPrime p`; the converse under $p \mid M_q$ is added here.
+`IsWieferichPrime p` holds. This is stated in the "Connection with Mersenne and Fermat primes"
+section of the Wikipedia article on Wieferich primes: a prime divisor $p$ of $M_q$ is a Wieferich
+prime if and only if $p^2$ divides $M_q$.
 -/
 @[category textbook, AMS 11]
 theorem sq_dvd_mersenne_iff_isWieferichPrime
