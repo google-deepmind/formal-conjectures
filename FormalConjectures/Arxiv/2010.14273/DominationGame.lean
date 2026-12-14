@@ -63,14 +63,14 @@ def IsTraceable (G : SimpleGraph V) : Prop :=
   ∃ f : Fin (Fintype.card V) ≃ V,
     ∀ (i : Fin (Fintype.card V)) (h : i.val + 1 < Fintype.card V), G.Adj (f i) (f ⟨i.val + 1, h⟩)
 
-/-- **Rall's 1/2-conjecture.** If `G` is a traceable graph on `n` vertices, then
+/-- **Rall's 1/2-conjecture.** If $G$ is a traceable graph on $n$ vertices, then
 $\gamma_g(G) \le \lceil n / 2\rceil$. -/
 @[category research open, AMS 5 91]
 theorem rall_half_conjecture (G : SimpleGraph V) [DecidableRel G.Adj] (hG : IsTraceable G) :
     gameDominationNumber G ≤ ⌈(Fintype.card V : ℚ) / 2⌉₊ := by
   sorry
 
-/-- **Second 1/2-conjecture** (Conjecture 1.2). If `G` has minimum degree at least $2$, then
+/-- **Second 1/2-conjecture** (Conjecture 1.2). If $G$ has minimum degree at least $2$, then
 $\gamma_g(G) \le \lceil n / 2\rceil$. -/
 @[category research open, AMS 5 91]
 theorem half_conjecture_min_degree_two (G : SimpleGraph V) [DecidableRel G.Adj]
