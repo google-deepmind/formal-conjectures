@@ -22,11 +22,11 @@ public import FormalConjecturesUtil
 # A generalized Erdős–Sierpiński conjecture
 
 Let $\sigma$ be the sum-of-divisors function. The classical Erdős–Sierpiński conjecture asserts that
-$\sigma(n + 1) = \sigma(n)$ has infinitely many solutions `n`. Fatehizadeh and Luca conjecture that
-for all positive integers `h` and `k` the equation $\sigma(n + h) = k \cdot \sigma(n)$ has
+$\sigma(n + 1) = \sigma(n)$ has infinitely many solutions $n$. Fatehizadeh and Luca conjecture that
+for all positive integers $h$ and $k$ the equation $\sigma(n + h) = k \cdot \sigma(n)$ has
 infinitely many solutions. The case $h = k = 1$ is the classical conjecture.
 
-For comparison, they show that for each fixed `h` the number of solutions up to `x` of
+For comparison, they show that for each fixed $h$ the number of solutions up to $x$ of
 $\sigma(n) \mid \sigma(n + h)$ is $O_h(x / (\log x)^2)$, and that the set of solutions of
 $\sigma(n + 1) = 2 \cdot \sigma(n)$ is infinite under Schinzel's Hypothesis H.
 
@@ -43,8 +43,8 @@ namespace Arxiv.«2609.04980»
 open scoped ArithmeticFunction.sigma
 
 /--
-**Generalized Erdős–Sierpiński conjecture.** For all positive integers `h` and `k`, there are
-infinitely many positive integers `n` with $\sigma(n + h) = k \cdot \sigma(n)$.
+**Generalized Erdős–Sierpiński conjecture.** For all positive integers $h$ and $k$, there are
+infinitely many positive integers $n$ with $\sigma(n + h) = k \cdot \sigma(n)$.
 -/
 @[category research open, AMS 11]
 theorem generalized_erdos_sierpinski (h k : ℕ) (hh : 0 < h) (hk : 0 < k) :
@@ -53,7 +53,7 @@ theorem generalized_erdos_sierpinski (h k : ℕ) (hh : 0 < h) (hk : 0 < k) :
 
 /--
 The classical **Erdős–Sierpiński conjecture**, the case $h = k = 1$: there are infinitely many
-positive integers `n` with $\sigma(n + 1) = \sigma(n)$.
+positive integers $n$ with $\sigma(n + 1) = \sigma(n)$.
 -/
 @[category research open, AMS 11]
 theorem erdos_sierpinski :
