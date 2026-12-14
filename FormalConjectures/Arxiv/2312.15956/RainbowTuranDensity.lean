@@ -20,15 +20,15 @@ public import FormalConjecturesUtil
 /-!
 # Rainbow Turán densities are algebraic
 
-A graph system is a tuple $G = (G_1, \dots, G_k)$ of graphs on a common vertex set. A graph `H` is a
-rainbow subgraph of `G` if its edges can be assigned distinct indices `i` so that each edge lies in
-the corresponding $G_i$. The rainbow Turán number $\mathrm{ex}^*_k(n, H)$ is the largest `m` such
-that some `n`-vertex graph system with every $|E(G_i)| \ge m$ has no rainbow copy of `H`, and the
+A graph system is a tuple $G = (G_1, \dots, G_k)$ of graphs on a common vertex set. A graph $H$ is a
+rainbow subgraph of $G$ if its edges can be assigned distinct indices $i$ so that each edge lies in
+the corresponding $G_i$. The rainbow Turán number $\mathrm{ex}^*_k(n, H)$ is the largest $m$ such
+that some $n$-vertex graph system with every $|E(G_i)| \ge m$ has no rainbow copy of $H$, and the
 rainbow Turán density is $\pi^*_k(H) = \lim \mathrm{ex}^*_k(n, H) / C(n, 2)$. The limit exists for
-every `H`, and unlike the classical Turán density it can be irrational.
+every $H$, and unlike the classical Turán density it can be irrational.
 
 Im, Kim, Lee and Seo conjecture that $\pi^*_k(H)$ is always an algebraic number, and prove this when
-`H` is a tree.
+$H$ is a tree.
 
 *Reference:* [On rainbow Turán Densities of Trees](https://arxiv.org/abs/2312.15956)
 
@@ -63,14 +63,14 @@ def RainbowTuranDensityAlgebraic {W : Type*} (k : ℕ) (H : SimpleGraph W) : Pro
   ∃ π : ℝ, Tendsto (fun n : ℕ => (rainbowEx k n H : ℝ) / (n.choose 2 : ℝ)) atTop (𝓝 π) ∧
     IsAlgebraic ℚ π
 
-/-- **Conjecture (Im–Kim–Lee–Seo).** For every $k \ge 1$ and every finite graph `H`, the rainbow
+/-- **Conjecture (Im–Kim–Lee–Seo).** For every $k \ge 1$ and every finite graph $H$, the rainbow
 Turán density $\pi^*_k(H)$ is an algebraic number. -/
 @[category research open, AMS 5]
 theorem rainbow_turan_density_algebraic (k : ℕ) (hk : 0 < k) {W : Type} [Finite W]
     (H : SimpleGraph W) : RainbowTuranDensityAlgebraic k H := by
   sorry
 
-/-- The conjecture holds when `H` is a tree. -/
+/-- The conjecture holds when $H$ is a tree. -/
 @[category research solved, AMS 5]
 theorem rainbow_turan_density_tree_algebraic (k : ℕ) (hk : 0 < k) {W : Type} [Finite W]
     (T : SimpleGraph W) (hT : T.IsTree) : RainbowTuranDensityAlgebraic k T := by
