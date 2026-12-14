@@ -22,7 +22,9 @@ public import FormalConjecturesUtil
 
 *Reference:* [The Hypothesis Conjecture (MathDB)](https://mathdb.com/p/c6ff3540ff68/the-four-conjectures-hereditary-heterology-homologous-and-hy), independent research manuscript, 13 December 2026.
 
-*Statement:* [Revised HC manuscript](https://github.com/user-attachments/files/36314030/HC_revised.1.pdf).
+*Previous statement (14 December):* [HC manuscript](https://github.com/user-attachments/files/36314030/HC_revised.1.pdf).
+
+The evaluation grammar below follows the 15 December 2026 revision.
 
 For the integer-height recurrence, see W. Paulsen, [Tetration for complex bases](https://doi.org/10.1007/s10444-018-9615-7), *Advances in Computational Mathematics* 45 (2019), 243–267.
 -/
@@ -125,41 +127,56 @@ def Operation.combine (op : Operation) (a b : ℂ) : ℂ :=
   | .add => a + b
   | .mul => a * b
 
-/-- Exactly one transform is selected at each leaf or binary node. -/
+/-- A single transformation, with its own integer parameter. -/
 inductive Transform where
-  | power
-  | tetration
+  | power (k : ℤ)
+  | tetration (k : ℤ)
   deriving DecidableEq
 
-/-! ### Integer-height tetration
+/-! ### Partial evaluation
 
-The principal-logarithm recurrence defines the integer values directly.
-Both HC and UUHC use the same nonzero complex base domain. This includes
-base I and extends the previous slit-right-half-plane restriction.
-Height zero is an auxiliary initial value, not an allowed transformation.
+Every transformation is evaluated individually at its current input.
+An undefined or indeterminate operation has no value and cannot be
+cancelled or combined with later operations to recover a value.
 -/
 
+/-- The forward integer-height recurrence, evaluated with the principal
+    complex logarithm. The caller excludes a zero base. -/
 def tetrationNat (a : ℂ) : ℕ → ℂ
   | 0 => 1
   | n + 1 => Complex.exp (Complex.log a * tetrationNat a n)
 
 abbrev Tetration := ℂ → ℤ → Option ℂ
 
+/-- Evaluate a candidate integer height using the anchored recurrence.
+    Below the anchor at -1 no finite complex solution can exist:
+    the preceding recurrence would require a complex exponential to
+    equal zero. At nonnegative heights the forward recurrence is unique.
+    Height zero is an auxiliary value; it is excluded as a transformation
+    by `evalTransform`. -/
 def integerTetration : Tetration := by
   classical
   exact fun a k =>
     if a = 0 then none
-    else if k = -1 then some 0
-    else if 0 < k then some (tetrationNat a k.toNat)
-    else none
+    else if k < -1 then none
+    else if k < 0 then some 0
+    else some (tetrationNat a k.toNat)
 
-/-- Both parameters are nonzero integers. The power at zero is allowed
-    for positive exponents only. Tetration is restricted to defined heights. -/
-def Applies (κ : Tetration) (r : Transform) (k : ℤ) (a b : ℂ) : Prop :=
-  k ≠ 0 ∧
-    (match r with
-     | .power => (0 < k ∨ a ≠ 0) ∧ b = a ^ k
-     | .tetration => κ a k = some b)
+/-- An ordinary integer power is evaluated only on its allowed domain. -/
+def integerPower (a : ℂ) (k : ℤ) : Option ℂ := by
+  classical
+  exact if k = 0 ∨ (a = 0 ∧ k < 0) then none else some (a ^ k)
+
+/-- Each step has its own nonzero integer parameter. Undefined results
+    are rejected rather than assigned a value by totalized operations. -/
+def evalTransform (κ : Tetration) (F : Transform) (a : ℂ) : Option ℂ :=
+  match F with
+  | .power k => integerPower a k
+  | .tetration k => if k = 0 then none else κ a k
+
+/-- A step is admissible exactly when its partial evaluation succeeds. -/
+def Applies (κ : Tetration) (F : Transform) (a b : ℂ) : Prop :=
+  evalTransform κ F a = some b
 
 /-! ## 4. Recursive grammar -/
 
@@ -168,13 +185,13 @@ def Applies (κ : Tetration) (r : Transform) (k : ℤ) (a b : ℂ) : Prop :=
     arise from nonempty supports by construction. -/
 inductive Value (κ : Tetration) (op : Operation) (X : ℤ → ℂ) :
     Finset ℤ → ℂ → Prop where
-  | leaf (s : ℤ) (r : Transform) (k : ℤ) {z : ℂ} :
-      Applies κ r k (X s) z →
+  | leaf (s : ℤ) (F : Transform) {z : ℂ} :
+      Applies κ F (X s) z →
       Value κ op X {s} z
   | node {S T : Finset ℤ} {a b z : ℂ}
-      (r : Transform) (k : ℤ) :
+      (F : Transform) :
       Value κ op X S a → Value κ op X T b → Disjoint S T →
-      Applies κ r k (op.combine a b) z →
+      Applies κ F (op.combine a b) z →
       Value κ op X (S ∪ T) z
 
 def V (κ : Tetration) (P : Params) (op : Operation)
