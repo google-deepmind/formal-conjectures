@@ -41,7 +41,9 @@ noncomputable def f (d n : ℕ) : ℕ := ⨆ (s : Finset (ℝ^ d)) (_ : s.card =
 -- TODO: Add erdos_1085.
 
 /-- Erdős showed $f_2(n) > n^{1+c/\log\log n}$ for some $c > 0$. -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000002"]
 theorem erdos_1085.variants.lower_d2 :
     ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, (n : ℝ) ^ (1 + c / log (log n)) < f 2 n := by
   sorry
@@ -65,14 +67,17 @@ theorem erdos_1085.variants.upper_d3 :
 
 /-- Lenz showed that, for $d \ge 4$, $f_d(n) \ge \frac{p - 1}{2p} n^2 - O(1)$ where
 $p = \lfloor\frac d2\rfloor$. -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000002"]
 theorem erdos_1085.variants.lower_d4_lenz (hd : 4 ≤ d) :
     ∃ C : ℝ, ∀ n : ℕ, ↑(d / 2 - 1) / (2 * ↑(d / 2)) * n ^ 2 - C ≤ f d n := by
   sorry
 
 /-- Erdős showed that, for $d \ge 4$, $f_d(n) \le \left(\frac{p - 1}{2p} + o(1)\right) n^2$ where
 $p = \lfloor\frac d2\rfloor$. -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000059"]
 theorem erdos_1085.variants.upper_d4_erdos (hd : 4 ≤ d) :
     ∃ g : ℕ → ℝ, Tendsto g atTop (𝓝 0) ∧
       ∀ n, f d n ≤ (↑(d / 2 - 1) / (2 * ↑(d / 2)) + g n) * n ^ 2 := by

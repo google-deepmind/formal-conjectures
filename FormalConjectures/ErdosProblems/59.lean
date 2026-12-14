@@ -70,7 +70,9 @@ theorem erdos_59 :
 /--
 If $G$ is not bipartite the answer is yes, proved by Erdős, Frankl, and Rödl [EFR86].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000052&version=1"]
 theorem erdos_59.variants.erdos_frankl_rodl {k : ℕ} (H : SimpleGraph (Fin k))
     (hH : ¬ H.IsBipartite) :
     ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,

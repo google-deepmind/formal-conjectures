@@ -38,7 +38,8 @@ theorem erdos_376 : { (n : ℕ) | n.centralBinom.Coprime 105 }.Infinite := by
 Erdős, Graham, Ruzsa, and Straus [EGRS75] have shown that, for any two odd primes $p$ and $q$,
 there are infinite many $n$ such that ${2n\choose n}$ is coprime to $pq$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000013"]
 theorem erdos_376.variants.prime {p q : ℕ} (h₁ : p.Prime)
     (h₂ : Odd p) (h₃ : q.Prime) (h₄ : Odd q) :
     { (n : ℕ) | n.centralBinom.Coprime (p * q) }.Infinite := by

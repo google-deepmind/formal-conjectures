@@ -76,7 +76,69 @@ theorem isHadamard_equiv_isHadamard' (n : ℕ) (M : Matrix (Fin n) (Fin n) ℝ) 
     · norm_num
     · rw [← Real.rpow_mul <| Nat.cast_nonneg' n]
       norm_num
-  · sorry
+  · intro hdet
+    rcases Nat.eq_zero_or_pos n with rfl | hn_pos
+    · exact Subsingleton.elim _ _
+    have hn : (0 : ℝ) < n := Nat.cast_pos.mpr hn_pos
+    have hN_eq : N = M.conjTranspose * M := by
+      simp [N, Matrix.conjTranspose_eq_transpose_of_trivial]
+    have hN : N.IsHermitian := hN_eq ▸ Matrix.isHermitian_conjTranspose_mul_self M
+    have hN_psd : N.PosSemidef := hN_eq ▸ Matrix.posSemidef_conjTranspose_mul_self M
+    have h_eig_nonneg : ∀ i, 0 ≤ hN.eigenvalues i :=
+      (hN.posSemidef_iff_eigenvalues_nonneg).mp hN_psd
+    have h_diag : ∀ i, N i i = (n : ℝ) := by
+      intro i
+      simp only [N, Matrix.mul_apply, Matrix.transpose_apply]
+      have hsq : ∀ k : Fin n, M k i * M k i = 1 := fun k => by
+        rcases h k i with hk | hk <;> simp [hk]
+      simp [hsq]
+    have h_sum : ∑ i : Fin n, hN.eigenvalues i = (n : ℝ) * n := by
+      have ht : N.trace = ∑ i : Fin n, hN.eigenvalues i := by
+        simpa using hN.trace_eq_sum_eigenvalues
+      rw [← ht, Matrix.trace]
+      simp [h_diag]
+    have h_prod : ∏ i : Fin n, hN.eigenvalues i = (n : ℝ) ^ n := by
+      have hd : N.det = ∏ i : Fin n, hN.eigenvalues i := by
+        simpa using hN.det_eq_prod_eigenvalues
+      rw [← hd]
+      simp only [N, Matrix.det_mul, Matrix.det_transpose]
+      have hsq : M.det * M.det = |M.det| ^ 2 := by rw [sq_abs, sq]
+      rw [hsq, hdet, ← Real.rpow_natCast ((n : ℝ) ^ ((n : ℝ) / 2)) 2,
+        ← Real.rpow_mul (Nat.cast_nonneg n)]
+      have h2 : (n : ℝ) / 2 * (2 : ℕ) = (n : ℝ) := by push_cast; ring
+      rw [h2, Real.rpow_natCast]
+    have h_eig_pos : ∀ i, 0 < hN.eigenvalues i := by
+      intro i
+      refine lt_of_le_of_ne (h_eig_nonneg i) (fun h0 => ?_)
+      have hprod0 : ∏ j : Fin n, hN.eigenvalues j = 0 :=
+        Finset.prod_eq_zero (Finset.mem_univ i) h0.symm
+      rw [h_prod] at hprod0
+      exact (pow_pos hn n).ne' hprod0
+    have h_eig_eq : ∀ i, hN.eigenvalues i = (n : ℝ) := by
+      have hsum : ∑ i : Fin n,
+          (hN.eigenvalues i / n - 1 - Real.log (hN.eigenvalues i / n)) = 0 := by
+        have hlog_sum : ∑ i : Fin n, Real.log (hN.eigenvalues i / n) = 0 := by
+          rw [← Real.log_prod (fun i _ => (div_pos (h_eig_pos i) hn).ne'),
+            Finset.prod_div_distrib, h_prod, Finset.prod_const, Finset.card_univ,
+            Fintype.card_fin, div_self (pow_pos hn n).ne', Real.log_one]
+        rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib, ← Finset.sum_div, h_sum,
+          Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one,
+          mul_div_cancel_left₀ _ hn.ne', sub_self, hlog_sum, sub_zero]
+      have hzero := (Finset.sum_eq_zero_iff_of_nonneg fun i _ =>
+        sub_nonneg.mpr (Real.log_le_sub_one_of_pos (div_pos (h_eig_pos i) hn))).mp hsum
+      intro i
+      have hi : Real.log (hN.eigenvalues i / n) = hN.eigenvalues i / n - 1 :=
+        (sub_eq_zero.mp (hzero i (Finset.mem_univ i))).symm
+      by_contra hne
+      have hne1 : hN.eigenvalues i / n ≠ 1 := fun h1 => hne ((div_eq_one_iff_eq hn.ne').mp h1)
+      exact (Real.log_lt_sub_one_of_pos (div_pos (h_eig_pos i) hn) hne1).ne hi
+    have hspec := hN.spectral_theorem
+    have hdiag_eq : Matrix.diagonal (RCLike.ofReal ∘ hN.eigenvalues) =
+        (n : ℝ) • (1 : Matrix (Fin n) (Fin n) ℝ) := by
+      ext i j
+      simp [Matrix.diagonal, Matrix.one_apply, h_eig_eq]
+    rw [hdiag_eq, map_smul, map_one] at hspec
+    simpa [N, Nat.cast_smul_eq_nsmul, nsmul_eq_mul] using hspec
 
 /- Note: the conjecture was originally formulated by
 Hadamard as a question: "For which values of $n=4k$ does
@@ -143,10 +205,14 @@ theorem HadamardConjecture.variants.first_cases : 668 ≤ hadamardConstant := by
   sorry
 
 /--
-The smallest order for which no Hadamard matrix is presently known is $668 = 4 * 167$.
-Is `hadamardConstant` larger than $668$?
+There exists a Hadamard matrix of order $668 = 4 * 167$, so `hadamardConstant` is larger
+than $668$.
+
+See the [order-668 construction](https://x.com/__alpoge__/status/2087504785952182273)
+by Levent Alpöge et al. (2026).
 -/
-@[category research open, AMS 15]
+@[category research solved, AMS 15, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-17-000002&version=1"]
 theorem HadamardConjecture.variants.«167» : 668 < hadamardConstant := by
   sorry
 

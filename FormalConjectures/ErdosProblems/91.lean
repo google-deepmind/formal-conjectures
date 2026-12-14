@@ -116,9 +116,82 @@ lemma erdos_91.test.equiTriangle_unique_optimal :
     ∀ A : Finset ℝ², IsOptimal A 3 → DilationEquivSimilar A equiTriangle := by
   sorry
 
+@[category API, AMS 52]
+private lemma dist_sq_eq_coords (x y : ℝ²) :
+    dist x y ^ 2 = (x 0 - y 0) ^ 2 + (x 1 - y 1) ^ 2 := by
+  rw [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two, Real.dist_eq, Real.dist_eq, sq_abs, sq_abs]
+
 @[category test, AMS 52]
 lemma erdos_91.test.unitSquare_optimal : IsOptimal unitSquare 4 := by
-  sorry
+  have hcard : unitSquare.card = 4 := by
+    simp [unitSquare, Finset.mem_insert, Finset.mem_singleton]
+  have hdeq : ∀ {x y : ℝ²} {d : ℝ}, 0 ≤ d →
+      (x 0 - y 0) ^ 2 + (x 1 - y 1) ^ 2 = d ^ 2 → dist x y = d := fun hd h =>
+    (sq_eq_sq₀ dist_nonneg hd).mp (by rw [dist_sq_eq_coords, h])
+  have hdist : distinctDistances unitSquare = 2 := by
+    unfold distinctDistances distanceSet
+    have hd : ∀ a ∈ unitSquare, ∀ b ∈ unitSquare, a ≠ b →
+        dist a b = 1 ∨ dist a b = Real.sqrt 2 := by
+      intro a ha b hb hab
+      simp only [unitSquare, Finset.mem_insert, Finset.mem_singleton] at ha hb
+      rcases ha with rfl | rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl | rfl
+      all_goals first
+        | exact absurd rfl hab
+        | (left; apply hdeq (by norm_num); simp; done)
+        | (right; apply hdeq (Real.sqrt_nonneg 2); simp; norm_num)
+    have himg : unitSquare.offDiag.image (fun p : ℝ² × ℝ² => dist p.1 p.2) = {1, Real.sqrt 2} := by
+      ext d
+      simp only [Finset.mem_image, Finset.mem_offDiag, Finset.mem_insert, Finset.mem_singleton]
+      constructor
+      · rintro ⟨⟨a, b⟩, ⟨ha, hb, hab⟩, rfl⟩; exact hd a ha b hb hab
+      · rintro (rfl | rfl)
+        · exact ⟨⟨!₂[0, 0], !₂[1, 0]⟩, by simp [unitSquare], hdeq (by norm_num) (by simp)⟩
+        · exact ⟨⟨!₂[0, 0], !₂[1, 1]⟩, by simp [unitSquare],
+            hdeq (Real.sqrt_nonneg 2) (by simp; norm_num)⟩
+    rw [himg, Finset.card_pair]
+    exact fun h => by have := congrArg (· ^ 2) h; norm_num at this
+  have hmin : minimalDistinctDistances ℝ² 4 = 2 := by
+    unfold minimalDistinctDistances
+    apply le_antisymm
+    · exact Nat.sInf_le ⟨unitSquare, hcard, hdist⟩
+    · apply le_csInf
+      · exact ⟨_, unitSquare, hcard, rfl⟩
+      rintro m ⟨A, hA4, hm⟩
+      by_contra hlt
+      have hm1 : distinctDistances A ≤ 1 := by omega
+      obtain ⟨p₀, p₁, p₂, p₃, h01, h02, h03, h12, h13, h23, hA⟩ := Finset.card_eq_four.mp hA4
+      have hpair_sq : ∀ x ∈ A, ∀ y ∈ A, x ≠ y →
+          (x 0 - y 0) ^ 2 + (x 1 - y 1) ^ 2 = dist p₀ p₁ ^ 2 := fun x hx y hy hxy => by
+        rw [← dist_sq_eq_coords, Finset.card_le_one.mp (by simpa [distinctDistances, distanceSet] using hm1)
+          (dist x y) (Finset.mem_image.mpr ⟨(x, y), Finset.mem_offDiag.mpr ⟨hx, hy, hxy⟩, rfl⟩)
+          (dist p₀ p₁) (Finset.mem_image.mpr ⟨(p₀, p₁), Finset.mem_offDiag.mpr
+            ⟨by simp [hA], by simp [hA], h01⟩, rfl⟩)]
+      have hno4 : ∀ u₀ u₁ v₀ v₁ w₀ w₁ d : ℝ, 0 < d →
+          u₀ ^ 2 + u₁ ^ 2 = d ^ 2 → v₀ ^ 2 + v₁ ^ 2 = d ^ 2 → w₀ ^ 2 + w₁ ^ 2 = d ^ 2 →
+          (u₀ - v₀) ^ 2 + (u₁ - v₁) ^ 2 = d ^ 2 → (u₀ - w₀) ^ 2 + (u₁ - w₁) ^ 2 = d ^ 2 →
+          (v₀ - w₀) ^ 2 + (v₁ - w₁) ^ 2 = d ^ 2 → False := by
+        intro u₀ u₁ v₀ v₁ w₀ w₁ d hd hu hv hw huv huw hvw
+        have huv' : u₀ * v₀ + u₁ * v₁ = d ^ 2 / 2 := by linarith
+        have huw' : u₀ * w₀ + u₁ * w₁ = d ^ 2 / 2 := by linarith
+        have hvw' : v₀ * w₀ + v₁ * w₁ = d ^ 2 / 2 := by linarith
+        set a := u₀ * v₁ - u₁ * v₀; set b := v₀ * w₁ - v₁ * w₀; set c := w₀ * u₁ - w₁ * u₀
+        have ha : 2 * d ^ 2 * a = 0 := by
+          linear_combination -3 * a * hw + b * hu + c * hv -
+            (3 * b - a) * huw' - (3 * c - a) * hvw' + (b + c) * huv'
+        have ha0 : a = 0 := (mul_eq_zero.mp ha).resolve_left (by positivity)
+        have hlag : a ^ 2 + (u₀ * v₀ + u₁ * v₁) ^ 2 = (u₀ ^ 2 + u₁ ^ 2) * (v₀ ^ 2 + v₁ ^ 2) := by
+          ring
+        rw [ha0, huv', hu, hv] at hlag
+        linarith only [hlag, pow_pos hd 4]
+      exact hno4 (p₁ 0 - p₀ 0) (p₁ 1 - p₀ 1) (p₂ 0 - p₀ 0) (p₂ 1 - p₀ 1)
+        (p₃ 0 - p₀ 0) (p₃ 1 - p₀ 1) (dist p₀ p₁) (dist_pos.mpr h01)
+        (hpair_sq p₁ (by simp [hA]) p₀ (by simp [hA]) h01.symm)
+        (hpair_sq p₂ (by simp [hA]) p₀ (by simp [hA]) h02.symm)
+        (hpair_sq p₃ (by simp [hA]) p₀ (by simp [hA]) h03.symm)
+        (by linear_combination hpair_sq p₁ (by simp [hA]) p₂ (by simp [hA]) h12)
+        (by linear_combination hpair_sq p₁ (by simp [hA]) p₃ (by simp [hA]) h13)
+        (by linear_combination hpair_sq p₂ (by simp [hA]) p₃ (by simp [hA]) h23)
+  exact ⟨hcard, by rw [hdist, hmin]⟩
 
 @[category test, AMS 52]
 lemma erdos_91.test.circleSeven_optimal : IsOptimal circleSeven 7 := by
@@ -131,7 +204,48 @@ lemma erdos_91.test.wheelSeven_optimal : IsOptimal wheelSeven 7 := by
 @[category test, AMS 52]
 lemma erdos_91.test.dissimilar_circleSeven_wheelSeven :
     ¬DilationEquivSimilar circleSeven wheelSeven := by
-  sorry
+  rintro ⟨f, hf⟩
+  set r := 1 / (2 * Real.sin (Real.pi / 7))
+  set O : ℝ² := !₂[r * Real.cos (Real.pi / 7), r * Real.sin (4 * Real.pi / 7)]
+  have hcirc : ∀ p ∈ circleSeven, dist p O ^ 2 = r ^ 2 := by
+    intro p hp
+    simp only [circleSeven, Finset.mem_image] at hp
+    obtain ⟨k, -, rfl⟩ := hp
+    rw [dist_sq_eq_coords]
+    simp only [O, Matrix.cons_val_zero, Matrix.cons_val_one]
+    linear_combination r ^ 2 * Real.cos_sq_add_sin_sq (2 * Real.pi * ↑k / 7)
+  have hpre : ∀ q ∈ wheelSeven, ∃ p ∈ circleSeven, f p = q := fun q hq => by
+    obtain ⟨p, hp, rfl⟩ := (hf.symm ▸ Finset.mem_coe.mpr hq : q ∈ f '' (circleSeven : Set ℝ²))
+    exact ⟨p, Finset.mem_coe.mp hp, rfl⟩
+  obtain ⟨a, ha, hfa⟩ := hpre !₂[0, Real.sqrt 3 / 2] (by simp [wheelSeven])
+  obtain ⟨b, hb, hfb⟩ := hpre !₂[1, Real.sqrt 3 / 2] (by simp [wheelSeven])
+  obtain ⟨c, hc, hfc⟩ := hpre !₂[2, Real.sqrt 3 / 2] (by simp [wheelSeven])
+  have hk_ab : (Dilation.ratio f : ℝ) ^ 2 * dist a b ^ 2 = 1 := by
+    rw [← mul_pow, ← Dilation.dist_eq, hfa, hfb, dist_sq_eq_coords]; simp
+  have hk_bc : (Dilation.ratio f : ℝ) ^ 2 * dist b c ^ 2 = 1 := by
+    rw [← mul_pow, ← Dilation.dist_eq, hfb, hfc, dist_sq_eq_coords]; simp; norm_num
+  have hk_ac : (Dilation.ratio f : ℝ) ^ 2 * dist a c ^ 2 = 4 := by
+    rw [← mul_pow, ← Dilation.dist_eq, hfa, hfc, dist_sq_eq_coords]; simp; norm_num
+  have hpar : 2 * dist a b ^ 2 + 2 * dist b c ^ 2 - dist a c ^ 2 = 0 := by
+    have h : (Dilation.ratio f : ℝ) ^ 2 *
+        (2 * dist a b ^ 2 + 2 * dist b c ^ 2 - dist a c ^ 2) = 0 := by
+      linear_combination 2 * hk_ab + 2 * hk_bc - hk_ac
+    exact (mul_eq_zero.mp h).resolve_left
+      (pow_ne_zero 2 (NNReal.coe_pos.mpr (Dilation.ratio_pos f)).ne')
+  have hmid : a 0 + c 0 = 2 * b 0 ∧ a 1 + c 1 = 2 * b 1 := by
+    rw [dist_sq_eq_coords, dist_sq_eq_coords, dist_sq_eq_coords] at hpar
+    have hsum : (a 0 + c 0 - 2 * b 0) ^ 2 + (a 1 + c 1 - 2 * b 1) ^ 2 = 0 := by
+      linear_combination hpar
+    constructor <;> nlinarith [sq_nonneg (a 0 + c 0 - 2 * b 0), sq_nonneg (a 1 + c 1 - 2 * b 1)]
+  have hca := hcirc a ha; rw [dist_sq_eq_coords] at hca
+  have hcb := hcirc b hb; rw [dist_sq_eq_coords] at hcb
+  have hcc := hcirc c hc; rw [dist_sq_eq_coords] at hcc
+  rw [show c 0 = 2 * b 0 - a 0 by linarith, show c 1 = 2 * b 1 - a 1 by linarith] at hcc
+  have hzero : 2 * dist a b ^ 2 = 0 := by
+    linear_combination 2 * dist_sq_eq_coords a b + hca + hcc - 2 * hcb
+  have hab0 : dist a b ^ 2 = 0 := by linarith
+  rw [hab0, mul_zero] at hk_ab
+  norm_num at hk_ab
 
 /--
 The predicate on $n$ asserting all $A, B\subset \mathbb{R}^2$,
