@@ -36,7 +36,9 @@ Germain primes is itself open.
 - [Wikipedia: Safe and Sophie Germain primes](https://en.wikipedia.org/wiki/Safe_and_Sophie_Germain_primes),
   section "Infinitude and density". It cites V. Shoup, *A Computational Introduction to Number
   Theory and Algebra* (2009), Section 5.5.5, and P. Ribenboim, *Fermat's Last Theorem for
-  Amateurs* (1999), p. 141. These books were not consulted.
+  Amateurs* (1999), p. 141. Ribenboim's book was not consulted.
+- Victor Shoup, *A Computational Introduction to Number Theory and Algebra*, version 2,
+  §5.5.5, Conjecture 5.24, [PDF](https://www.shoup.net/ntb/ntb-v2_1.pdf#page=140).
 -/
 
 @[expose] public section
