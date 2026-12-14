@@ -32,7 +32,7 @@ open Filter Topology
 namespace Arxiv.«2108.03664»
 
 /-- The `n`-th partial quotient $a_{n+1}$ of the continued fraction $[a_0; a_1, a_2, \dots]$ of
-`x`, as a natural number (and `0` if the expansion has fewer terms). -/
+`x`, as a natural number (and $0$ if the expansion has fewer terms). -/
 noncomputable def partialQuotient (x : ℝ) (n : ℕ) : ℕ :=
   match (GenContFract.of x).partDens.get? n with
   | some a => ⌊a⌋₊
