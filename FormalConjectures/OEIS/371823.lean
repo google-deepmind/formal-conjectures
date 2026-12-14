@@ -18,18 +18,25 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# A371823: Triangle T(n, k) read by rows: maximum number of patterns of length k
-# in a permutation from row n in A371822.
+# Pattern counts in the rows of A371822
 
-A371822 is the triangle whose n-th row is the lexicographically earliest permutation of
-{1, ..., n} obtained from row n-1 by inserting the element n and optionally cyclically
-shifting, so as to maximize the pattern density. Following the A371822 comments, the
-overall pattern density of a permutation is the total number of distinct classical
-patterns of all lengths that it contains. T(n, k) is then the number of distinct
-patterns of length k in that row-n permutation.
+A371822 is a triangle of permutations. Row $n$ is the lexicographically earliest permutation of
+$\{1, \dots, n\}$ that is obtained from row $n - 1$ by inserting $n$ and optionally shifting
+cyclically, and that maximizes the pattern density. Following the comments in A371822, the
+pattern density of a permutation is the total number of distinct classical patterns of all
+lengths that it contains. A371823 gives $T(n, k)$, the number of distinct patterns of length $k$
+in row $n$.
 
-The recorded conjecture is T(n, n-2) = ceiling(n*(n-1)/2) for n > 6. For integer n
-the product n*(n-1) is even, so the ceiling equals n*(n-1)/2.
+The published rows deviate from this rule at row $3$ only. The four permutations of length $3$
+other than $[1, 2, 3]$ and $[3, 2, 1]$ all arise from $[1, 2]$ and all have the maximal pattern
+density $4$. The lexicographically earliest of them is $[1, 3, 2]$, but A371822 lists $[3, 1, 2]$,
+and all later rows are built from it. We therefore take row $3$ to be $[3, 1, 2]$ as published,
+and use the rule from row $4$ on. We checked by computer that this reproduces every published row
+of A371822 (rows $1$ to $14$) and every published term of A371823. The test theorems below
+check rows $1$ to $6$ in Lean.
+
+The conjecture recorded in A371823 is $T(n, n - 2) = \lceil n(n-1)/2 \rceil$ for $n > 6$.
+Since $n(n-1)$ is even, the ceiling equals $n(n-1)/2$.
 
 *References:*
 - [A371823](https://oeis.org/A371823)
@@ -40,58 +47,70 @@ the product n*(n-1) is even, so the ceiling equals n*(n-1)/2.
 
 namespace OeisA371823
 
-/-- Two finite sequences are order-isomorphic. -/
-def SamePattern (xs π : List ℕ) : Prop :=
-  ∃ h : xs.length = π.length,
-    ∀ i j : ℕ, ∀ hi : i < xs.length, ∀ hj : j < xs.length,
-      xs.get ⟨i, hi⟩ < xs.get ⟨j, hj⟩ ↔
-        π.get ⟨i, h ▸ hi⟩ < π.get ⟨j, h ▸ hj⟩
+/-- The pattern of a list of distinct natural numbers: each entry is replaced by its rank, so
+the result is a permutation of $\{1, \dots, k\}$ in one-line notation. -/
+def pattern (xs : List ℕ) : List ℕ :=
+  xs.map fun x => (xs.filter (· ≤ x)).length
 
-/-- `π` is a permutation of `{1, ..., k}`, written in one-line notation. -/
-def IsPermOf (k : ℕ) (π : List ℕ) : Prop :=
-  π.length = k ∧ π.Nodup ∧ ∀ x ∈ π, 1 ≤ x ∧ x ≤ k
+/-- The number of distinct patterns of length `k` contained in `σ`. -/
+def numPatterns (k : ℕ) (σ : List ℕ) : ℕ :=
+  ((σ.sublistsLen k).map pattern).dedup.length
 
-/-- Number of distinct classical patterns of length `k` in `σ`. -/
-noncomputable def numPatterns (k : ℕ) (σ : List ℕ) : ℕ :=
-  {π : List ℕ | IsPermOf k π ∧ ∃ xs, xs.Sublist σ ∧ SamePattern xs π}.ncard
-
-/-- Overall pattern density: total number of distinct patterns of all lengths. -/
-noncomputable def patternDensity (σ : List ℕ) : ℕ :=
+/-- The pattern density of `σ`: the total number of distinct patterns of all lengths. -/
+def patternDensity (σ : List ℕ) : ℕ :=
   ∑ k ∈ Finset.range (σ.length + 1), numPatterns k σ
 
-/-- Insert `x` so that it occupies index `i`. -/
-def insertAt (i x : ℕ) (xs : List ℕ) : List ℕ :=
-  xs.take i ++ x :: xs.drop i
-
-/-- The lists obtained by inserting `n` into `prev` in every position and then
-taking every cyclic shift. -/
+/-- The lists obtained from `prev` by inserting `n` at any position and then shifting cyclically
+by any amount. -/
 def candidates (n : ℕ) (prev : List ℕ) : List (List ℕ) :=
   (List.range (prev.length + 1)).flatMap fun i =>
-    let ins := insertAt i n prev
-    (List.range (ins.length)).map fun r => ins.drop r ++ ins.take r
+    let ins := prev.take i ++ n :: prev.drop i
+    (List.range ins.length).map fun r => ins.drop r ++ ins.take r
 
-/-- The lexicographically earliest insertion-and-shift of `prev` with maximal
-pattern density. -/
-noncomputable def nextRow (n : ℕ) (prev : List ℕ) : List ℕ :=
-  Classical.epsilon fun σ : List ℕ =>
-    σ ∈ candidates n prev ∧
-      ∀ τ ∈ candidates n prev,
-        patternDensity τ < patternDensity σ ∨
-          (patternDensity τ = patternDensity σ ∧ ¬ List.Lex (· < ·) τ σ)
+/-- `σ` is preferred to `τ`: it has a larger pattern density, or the same density and it is
+lexicographically smaller. -/
+def Better (σ τ : List ℕ) : Prop :=
+  patternDensity τ < patternDensity σ ∨ (patternDensity σ = patternDensity τ ∧ σ < τ)
 
-/-- Row `n` of A371822 (row `0` is unused; row `1` is `[1]`). -/
-noncomputable def row : ℕ → List ℕ
+instance (σ τ : List ℕ) : Decidable (Better σ τ) := by
+  unfold Better; infer_instance
+
+/-- The lexicographically earliest candidate of maximal pattern density. -/
+def nextRow (n : ℕ) (prev : List ℕ) : List ℕ :=
+  (candidates n prev).foldl (fun best σ => if Better σ best then σ else best) (n :: prev)
+
+/-- Row `n` of A371822. Rows `1` to `3` are as published; row `0` is unused. -/
+def row : ℕ → List ℕ
   | 0 => []
   | 1 => [1]
-  | n + 2 => nextRow (n + 2) (row (n + 1))
+  | 2 => [1, 2]
+  | 3 => [3, 1, 2]
+  | n + 4 => nextRow (n + 4) (row (n + 3))
 
-/-- The triangle T(n, k): number of distinct length-`k` patterns in row `n`. -/
-noncomputable def T (n k : ℕ) : ℕ :=
+/-- The triangle $T(n, k)$: the number of distinct patterns of length `k` in row `n`. -/
+def T (n k : ℕ) : ℕ :=
   numPatterns k (row n)
 
-/-- The conjecture recorded in A371823: $T(n, n-2) = \lceil n(n-1)/2 \rceil$ for $n > 6$. -/
+/-- Row $2$ is what the rule gives from row $1$. -/
+@[category test, AMS 5]
+theorem nextRow_two : nextRow 2 (row 1) = row 2 := by decide
+
+/-- Rows $4$ to $6$ of A371822. -/
+@[category test, AMS 5]
+theorem row_four_to_six :
+    row 4 = [3, 1, 4, 2] ∧ row 5 = [2, 5, 3, 1, 4] ∧ row 6 = [2, 5, 3, 6, 1, 4] := by
+  decide
+
+/-- Rows $1$ to $6$ of A371823. -/
+@[category test, AMS 5]
+theorem T_rows_one_to_six :
+    (List.range 6).map (fun n => (List.range (n + 1)).map fun k => T (n + 1) (k + 1)) =
+      [[1], [1, 1], [1, 2, 1], [1, 2, 4, 1], [1, 2, 6, 5, 1], [1, 2, 6, 12, 6, 1]] := by
+  decide
+
+/-- The conjecture recorded in A371823: $T(n, n - 2) = \lceil n(n-1)/2 \rceil$ for $n > 6$. -/
 @[category research open, AMS 5]
-theorem T_sub_two : ∀ n : ℕ, 6 < n → T n (n - 2) = n * (n - 1) / 2 := by
+theorem T_sub_two (n : ℕ) (hn : 6 < n) : T n (n - 2) = n * (n - 1) / 2 := by
   sorry
 
 end OeisA371823
