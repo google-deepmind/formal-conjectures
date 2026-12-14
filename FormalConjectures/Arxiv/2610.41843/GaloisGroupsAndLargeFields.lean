@@ -19,18 +19,18 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# Galois groups prime to `p` and large fields
+# Galois groups prime to $p$ and large fields
 
-A field `K` is *large* (in the sense of Pop) if every smooth algebraic curve over `K` with a
-`K`-rational point has infinitely many `K`-rational points. Jarden proved that `K` is large when
-its absolute Galois group is a pro-`p` group, that is, when every finite Galois extension of `K`
-has degree a power of `p`. Johnson conjectures the complementary statement: if `p` is prime to the
-absolute Galois group of `K`, that is, `p` divides the degree of no finite Galois extension of
-`K`, then `K` is large. The conjecture would imply the expected classification of stable fields of
+A field $K$ is *large* (in the sense of Pop) if every smooth algebraic curve over $K$ with a
+$K$-rational point has infinitely many $K$-rational points. Jarden proved that $K$ is large when
+its absolute Galois group is a pro-$p$ group, that is, when every finite Galois extension of $K$
+has degree a power of $p$. Johnson conjectures the complementary statement: if $p$ is prime to the
+absolute Galois group of $K$, that is, $p$ divides the degree of no finite Galois extension of
+$K$, then $K$ is large. The conjecture would imply the expected classification of stable fields of
 positive characteristic.
 
-To state it, a smooth curve is replaced by an affine curve given by a standard smooth `K`-algebra
-of relative dimension one. Every smooth curve with a `K`-point has such an affine open
+To state it, a smooth curve is replaced by an affine curve given by a standard smooth $K$-algebra
+of relative dimension one. Every smooth curve with a $K$-point has such an affine open
 neighbourhood of that point, so this is equivalent to the definition above.
 
 *Reference:* [arxiv/2610.41843](https://arxiv.org/abs/2610.41843)
@@ -45,9 +45,9 @@ universe u
 namespace Arxiv.«2610.41843»
 
 /--
-**Johnson's conjecture.** Let `p` be a prime and let `K` be a field such that `p` divides the degree
-of no finite Galois extension of `K`. Then `K` is large: every affine smooth curve over `K` with a
-`K`-rational point has infinitely many `K`-rational points.
+**Johnson's conjecture.** Let $p$ be a prime and let $K$ be a field such that $p$ divides the degree
+of no finite Galois extension of $K$. Then $K$ is large: every affine smooth curve over $K$ with a
+$K$-rational point has infinitely many $K$-rational points.
 -/
 @[category research open, AMS 11 12 14]
 theorem galois_prime_to_p_large (p : ℕ) (hp : p.Prime) (K : Type u) [Field K]
