@@ -36,8 +36,8 @@ def IsKFree (k n : ℕ) : Prop := ∀ m : ℕ, 1 < m → ¬ m ^ k ∣ n
 def aliquot (n : ℕ) : ℕ := ∑ d ∈ n.properDivisors, d
 
 /-- **Conjecture 1.1** (Pollack–Singha Roy), cases $k = 2$ and $k = 3$. For $k = 2$ or $k = 3$,
-the number `n` is `k`-free if and only if $s(n)$ is `k`-free, on a set of natural density $1$,
-where $s(n)$ is the sum of the proper divisors of `n`. Pollack and Singha Roy prove the same
+the number $n$ is $k$-free if and only if $s(n)$ is $k$-free, on a set of natural density $1$,
+where $s(n)$ is the sum of the proper divisors of $n$. Pollack and Singha Roy prove the same
 statement for every $k \ge 4$, so the conjecture is open only for $k = 2$ and $k = 3$. -/
 @[category research open, AMS 11]
 theorem powerfree_iff_aliquot_powerfree_of_two_three (k : ℕ) (hk : k = 2 ∨ k = 3) :
