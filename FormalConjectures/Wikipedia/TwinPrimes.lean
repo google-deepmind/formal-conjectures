@@ -39,8 +39,8 @@ theorem twin_primes :
   sorry
 
 /--
-Chen's Theorem II (Chen 1973): for a positive even `h`, infinitely many primes `p` have `p + h`
-prime or a product of two primes. This is the case `h = 2`.
+Chen's Theorem II (Chen 1973): for a positive even $h$, infinitely many primes $p$ have $p + h$
+prime or a product of two primes. This is the case $h = 2$.
 
 [Ch73] Chen, J.-R., "On the representation of a larger even integer as the sum of a prime and
 the product of at most two primes", Sci. Sinica 16 (1973).
@@ -52,7 +52,7 @@ theorem twin_primes.variants.chen :
 
 /--
 Polymath8b (2014): infinitely many primes have the next prime within 246, i.e.
-`lim inf (p_{n+1} - p_n) ≤ 246`. Maynard's earlier bound by the same method was 600.
+$\liminf (p_{n+1} - p_n) \le 246$. Maynard's earlier bound by the same method was 600.
 
 [Ma15] Maynard, J., "Small gaps between primes", Ann. of Math. 181 (2015), 383-413.
 [Po14] Polymath, D.H.J., "Variants of the Selberg sieve, and bounded intervals containing many
