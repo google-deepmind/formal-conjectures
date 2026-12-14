@@ -57,7 +57,8 @@ theorem erdos_1136 :
 /--
 Achieving density $1/3$ is trivial, taking $A$ to be all multiples of $3$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem erdos_1136.variants.multiples_of_three :
     AvoidsPowersOfTwo {n : ℕ | 3 ∣ n} ∧ Set.HasDensity {n : ℕ | 3 ∣ n} (1 / 3) := by
   sorry
@@ -67,7 +68,8 @@ Müller [Mu11] settled this question in the affirmative: in fact one can take $A
 the set of all integers congruent to $3\cdot 2^i\pmod{2^{i+2}}$ for any $i\geq 0$, which has
 density $1/2$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem erdos_1136.variants.mueller :
     AvoidsPowersOfTwo muellerSet ∧ muellerSet.HasDensity (1 / 2) := by
   sorry
@@ -76,7 +78,8 @@ theorem erdos_1136.variants.mueller :
 Müller also proved this is best possible, in that $A$ with the property in the question has
 lower density at most $1/2$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem erdos_1136.variants.upper_bound (A : Set ℕ) (hA : AvoidsPowersOfTwo A) :
     A.lowerDensity ≤ 1 / 2 := by
   sorry
