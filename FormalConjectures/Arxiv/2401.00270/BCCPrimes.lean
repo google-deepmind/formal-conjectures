@@ -21,13 +21,13 @@ public import FormalConjecturesUtil
 # BCC primes and pseudo-real Riemann surfaces
 
 Bujalance, Cirre and Conder study the maximum order of an abelian group of automorphisms of a
-pseudo-real Riemann surface. Their extremal genera have the form $g = p + 1$, where `p` is a
-*BCC prime*: a prime `p` such that every prime factor `q` of $p + 2$ satisfies
+pseudo-real Riemann surface. Their extremal genera have the form $g = p + 1$, where $p$ is a
+*BCC prime*: a prime $p$ such that every prime factor $q$ of $p + 2$ satisfies
 $q \equiv -1 \pmod{4}$. The first BCC primes are
 $5, 7, 17, 19, 29, 31, 41, 47, 61, 67, 79, 97, 101, 127, 131, 137$.
 
 It is not known whether there are infinitely many BCC primes. Iwaniec's theorem gives infinitely
-many primes `p` such that every prime factor of $p + 2$ is $\equiv 1 \pmod{4}$, but the case $-1$ is
+many primes $p$ such that every prime factor of $p + 2$ is $\equiv 1 \pmod{4}$, but the case $-1$ is
 open. A Hardy–Littlewood style heuristic gives an asymptotic count with the explicit constant
 $c'$ of equation (29), which is numerically about $0.8981$.
 
