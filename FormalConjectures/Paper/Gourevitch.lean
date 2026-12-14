@@ -38,7 +38,7 @@ This was originally conjectured in [G2003] by Guillera and proven in [A2025] by 
 -/
 @[category research solved, AMS 11 33,
   formal_proof using lean4 at
-    "https://github.com/pusulurikrishna/AIAssistedLeanGourevitch/blob/444bc98b15e3f06df209665a0fd40f12e66e9964/RamanujanPi/GourevitchUnconditional.lean#L2238"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000007&version=1"]
 theorem gourevitch_series_identity :
     ∑' n : ℕ, ((1 + 14 * n + 76 * n ^ 2 + 168 * n ^ 3) / (2 ^ (20 * n)) : ℝ)
       * Nat.centralBinom n ^ 7 = 32 / (Real.pi ^ 3) := by
