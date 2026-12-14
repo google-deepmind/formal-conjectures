@@ -22,13 +22,13 @@ public import FormalConjecturesUtil
 # A permutation avoidance game
 
 In the impartial game PAP with pattern length `k`, a position is a set `X` of permutations of
-`{1, …, n}`. A move chooses a pattern `p` of length `k` contained in at least one permutation of `X`
-and replaces `X` by the permutations in `X` that avoid `p`. The player who cannot move loses. The
-game starts from the set of all permutations of length `n`.
+$\{1, \dots, n\}$. A move chooses a pattern `p` of length `k` contained in at least one permutation
+of `X` and replaces `X` by the permutations in `X` that avoid `p`. The player who cannot move loses.
+The game starts from the set of all permutations of length `n`.
 
 The paper shows that the second player wins by replying with the reverse of the last pattern when
-`k = 3` or `k = 4` and `n ≥ 10`, and conjectures that the second player wins for every `k ≥ 3` once
-`n` is large enough.
+$k = 3$ or $k = 4$ and $n \ge 10$, and conjectures that the second player wins for every $k \ge 3$
+once `n` is large enough.
 
 *Reference:* [arxiv/2603.16004](https://arxiv.org/abs/2603.16004)
 **A Permutation Avoidance Game with Reverse Replies and Monotone Traps**
@@ -39,8 +39,8 @@ by *Henning Ulfarsson*
 
 namespace Arxiv.«2603.16004»
 
-/-- A permutation `σ` of `Fin n` contains a pattern `p` of length `k` if some `k` positions of `σ`,
-read left to right, are order-isomorphic to `p`. -/
+/-- A permutation $\sigma$ of `Fin n` contains a pattern `p` of length `k` if some `k` positions of
+$\sigma$, read left to right, are order-isomorphic to `p`. -/
 def Contains {n k : ℕ} (σ : Equiv.Perm (Fin n)) (p : Equiv.Perm (Fin k)) : Prop :=
   ∃ f : Fin k → Fin n, StrictMono f ∧ ∀ i j, p i < p j ↔ σ (f i) < σ (f j)
 
@@ -84,19 +84,19 @@ inductive ReverseStrategyWins (n k : ℕ) : Set (Equiv.Perm (Fin n)) → Prop
         ReverseStrategyWins n k (avoiding (avoiding X p) (reversePattern p))) :
       ReverseStrategyWins n k X
 
-/-- **Conjecture 2.9.** For every pattern length `k ≥ 3` and all sufficiently large `n`, the reverse
-strategy wins for Player II in the game started from all permutations of length `n`: whatever
-pattern Player I chooses, Player II may answer with its reverse. This is stronger than the
+/-- **Conjecture 2.9.** For every pattern length $k \ge 3$ and all sufficiently large `n`, the
+reverse strategy wins for Player II in the game started from all permutations of length `n`:
+whatever pattern Player I chooses, Player II may answer with its reverse. This is stronger than the
 statement that the starting position is a `P`-position, since Player II is allowed any winning reply
-there. By Proposition 2.7, at `k = 4` and `n = 5` the starting position is a `P`-position but the
+there. By Proposition 2.7, at $k = 4$ and $n = 5$ the starting position is a `P`-position but the
 reverse strategy fails. -/
 @[category research open, AMS 5 91]
 theorem reverse_strategy_wins (k : ℕ) (hk : 3 ≤ k) :
     ∃ n₀, ∀ n ≥ n₀, ReverseStrategyWins n k Set.univ := by
   sorry
 
-/-- For every pattern length `k ≥ 3`, the second player wins the game started from all permutations
-of length `n`, for all sufficiently large `n`. The paper gives this as a consequence of
+/-- For every pattern length $k \ge 3$, the second player wins the game started from all
+permutations of length `n`, for all sufficiently large `n`. The paper gives this as a consequence of
 Conjecture 2.9 (`reverse_strategy_wins`). -/
 @[category research open, AMS 5 91]
 theorem second_player_wins (k : ℕ) (hk : 3 ≤ k) :
