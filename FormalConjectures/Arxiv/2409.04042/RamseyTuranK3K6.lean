@@ -19,14 +19,15 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# A step towards the Ramsey–Turán conjecture for `K₃` and `K₆`
+# A step towards the Ramsey–Turán conjecture for $K_3$ and $K_6$
 
-A graph `G` is `(K_p, K_q)`-free if its edges can be coloured red and blue so that there is no red
-`K_p` and no blue `K_q`. Let `RT(n, p, q, δ n)` be the maximum number of edges of an `n`-vertex
-`(K_p, K_q)`-free graph with independence number at most `δ n`, and let `ρ(p, q, δ)` be the limit
-of `RT(n, p, q, δ n) / n ^ 2`. Kim, Kim and Liu (2019) showed `ρ(3, 6, δ) ≥ 5/12 + δ/2 + 2 δ ^ 2`
-by an explicit construction and conjectured equality for all sufficiently small `δ > 0`. Hu and Lin
-prove the upper bound `ρ(3, 6, δ) ≤ 5/12 + δ/2 + 2.1025 δ ^ 2`.
+A graph `G` is $(K_p, K_q)$-free if its edges can be coloured red and blue so that there is no red
+$K_p$ and no blue $K_q$. Let $\mathrm{RT}(n, p, q, \delta n)$ be the maximum number of edges of an
+`n`-vertex $(K_p, K_q)$-free graph with independence number at most $\delta n$, and let
+$\rho(p, q, \delta)$ be the limit of $\mathrm{RT}(n, p, q, \delta n) / n^2$. Kim, Kim and Liu (2019)
+showed $\rho(3, 6, \delta) \ge 5/12 + \delta/2 + 2 \delta^2$ by an explicit construction and
+conjectured equality for all sufficiently small $\delta > 0$. Hu and Lin prove the upper bound
+$\rho(3, 6, \delta) \le 5/12 + \delta/2 + 2.1025 \delta^2$.
 
 *Reference:* [arxiv/2409.04042](https://arxiv.org/abs/2409.04042)
 **A step towards the Ramsey-Turán conjecture for $K_3$ and $K_6$**
@@ -40,11 +41,13 @@ open Filter SimpleGraph
 namespace Arxiv.«2409.04042»
 
 open scoped Classical in
-/-- Conjecture of Kim, Kim and Liu: there is `δ₀ > 0` such that for every `0 < δ < δ₀` the
-Ramsey–Turán density satisfies `ρ(3, 6, δ) ≤ 5/12 + δ/2 + 2 δ ^ 2`. That is, for every `ε > 0` and
-all large `n`, every `n`-vertex graph with independence number at most `δ n` whose edges can be
-coloured with no red `K₃` and no blue `K₆` has at most `(5/12 + δ/2 + 2 δ ^ 2 + ε) n ^ 2` edges.
-The matching lower bound is the construction of Kim, Kim and Liu. -/
+/-- Conjecture of Kim, Kim and Liu: there is $\delta_0 > 0$ such that for every
+$0 < \delta < \delta_0$ the Ramsey–Turán density satisfies
+$\rho(3, 6, \delta) \le 5/12 + \delta/2 + 2 \delta^2$. That is, for every $\varepsilon > 0$ and all
+large `n`, every `n`-vertex graph with independence number at most $\delta n$ whose edges can be
+coloured with no red $K_3$ and no blue $K_6$ has at most
+$(5/12 + \delta/2 + 2 \delta^2 + \varepsilon) n^2$ edges. The matching lower bound is the
+construction of Kim, Kim and Liu. -/
 @[category research open, AMS 5]
 theorem ramsey_turan_k3_k6_upper_bound :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ < δ₀ → ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
