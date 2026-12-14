@@ -23,9 +23,9 @@ public import FormalConjecturesUtil
 
 It is an open problem whether $4$ or $9$ divides $\binom{2n}{n}$ for every $n > 256$. The
 positive exceptions at or below $256$ are $n = 1, 2, 4, 64, 256$. The exponent of $2$ in
-$\binom{2n}{n}$ is the number of ones in the binary expansion of `n`, so the problem reduces to the
-case where `n` is a power of $2$. Holdum, Klausen and Rasmussen prove that for each odd `m` the
-set of `k` with $m \nmid \binom{2^{k+1}}{2^k}$ has asymptotic density $0$ (Corollary 3.5). They
+$\binom{2n}{n}$ is the number of ones in the binary expansion of $n$, so the problem reduces to the
+case where $n$ is a power of $2$. Holdum, Klausen and Rasmussen prove that for each odd $m$ the
+set of $k$ with $m \nmid \binom{2^{k+1}}{2^k}$ has asymptotic density $0$ (Corollary 3.5). They
 also verify the conjecture for $4 < n \le 2^{10^{13}}$ apart from $64$ and $256$ (Theorem 1.2). The
 statement below is Conjecture 1.1 for $n > 256$ and is the only declaration here.
 
