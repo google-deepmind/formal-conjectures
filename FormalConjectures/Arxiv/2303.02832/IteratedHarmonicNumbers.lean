@@ -26,7 +26,7 @@ public import FormalConjecturesUtil
 **Iterated harmonic numbers**
 by *J Marshall Ash, Michael Ash, Rafael Ash, Ángel Plaza*
 
-The harmonic numbers are $h_1(n) = \sum_{k=1}^n 1/k$. For $j \ge 2$ the `j`th iterated harmonic
+The harmonic numbers are $h_1(n) = \sum_{k=1}^n 1/k$. For $j \ge 2$ the $j$-th iterated harmonic
 numbers are $h_j(n) = \sum_{k=1}^n 1/(k h_1(k) h_2(k) \cdots h_{j-1}(k))$. Only $h_1(1) = 1$ is an
 integer among the harmonic numbers. The authors conjecture the same for every $j \ge 2$.
 -/
@@ -51,7 +51,7 @@ def iteratedHarmonicPair : ℕ → (ℕ → ℚ) × (ℕ → ℚ)
 /-- The `j`th iterated harmonic number $h_j(n)$, for $j \ge 1$. -/
 def iteratedHarmonic (j n : ℕ) : ℚ := (iteratedHarmonicPair j).1 n
 
-/-- For each $j \ge 2$, the only `j`th iterated harmonic number that is an integer is
+/-- For each $j \ge 2$, the only $j$-th iterated harmonic number that is an integer is
 $h_j(1) = 1$. -/
 @[category research open, AMS 11]
 theorem iteratedHarmonic_isInt_iff (j : ℕ) (hj : 2 ≤ j) (n : ℕ) (hn : 1 ≤ n) :
