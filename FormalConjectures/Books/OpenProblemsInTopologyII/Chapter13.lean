@@ -161,13 +161,6 @@ theorem problem_341_tychonoff :
 
 universe u
 
-/-- The extent and Lindelöf number have the same infinite cardinal upper bounds.
-This normalizes both invariants to at least $\aleph_0$, including on finite subspaces. -/
-def ExtentEqLindelofNumber (Y : Type u) [TopologicalSpace Y] : Prop :=
-  ∀ κ : Cardinal.{u}, ℵ₀ ≤ κ →
-    ((∀ D : Set Y, IsClosed D → IsDiscrete D → #D ≤ κ) ↔
-      ∀ C : Set (Set Y), CoversByOpens C → ∃ F ⊆ C, ⋃₀ F = univ ∧ #F ≤ κ)
-
 /-- Question 8. If $X$ is Tychonoff and $C_p(X)$ is Lindelöf, is $C_p(X)$ a $D$-space?
 The functions carry the subspace topology from $\mathbb R^X$. -/
 @[category research open, question, AMS 54]

@@ -296,15 +296,4 @@ theorem problem_485 :
       ¬ LindelofSpace X ∧ weight X = ℵ_ ω := by
   sorry
 
-/--
-An Arhangel'skiĭ $p$-space admits a sequence of covers of $X$ by open subsets of
-$\beta X$ such that the stars of any point of $X$ intersect only inside $X$.
-See C. M. Pareek, *Characterizations of p-spaces*, Canad. Math. Bull. 14 (1971), Def. 2.1.
--/
-def IsPSpace (X : Type) [TopologicalSpace X] : Prop :=
-  T35Space X ∧ ∃ U : ℕ → Set (Set (StoneCech X)),
-    (∀ n, (∀ u ∈ U n, IsOpen u) ∧ range (stoneCechUnit : X → StoneCech X) ⊆ ⋃₀ U n) ∧
-    ∀ (x : X) (y : StoneCech X), (∀ n, ∃ u ∈ U n, stoneCechUnit x ∈ u ∧ y ∈ u) →
-      y ∈ range (stoneCechUnit : X → StoneCech X)
-
 end OpenProblemsInTopologyII.Chapter26

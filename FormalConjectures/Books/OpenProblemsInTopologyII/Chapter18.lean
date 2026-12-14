@@ -58,16 +58,4 @@ theorem problem_397 :
       HasConvergentSequence X ∨ ∃ f : StoneCech ℕ → X, IsEmbedding f := by
   sorry
 
-/--
-The hypothesis $\mathrm{MA} + \neg\mathrm{CH}$ of Questions 1 and 2.
-Stronger conditions are smaller, so dense sets are coinitial. The countable chain
-condition says that any set of pairwise incompatible conditions is countable.
--/
-def maNotCH : Prop :=
-  (ℵ₁ : Cardinal.{0}) < 𝔠 ∧
-    ∀ (P : Type) (_ : PartialOrder P), Nonempty P →
-      (∀ A : Set P, A.Pairwise (fun p q ↦ ¬ ∃ r, r ≤ p ∧ r ≤ q) → A.Countable) →
-      ∀ D : Set (Set P), #D < 𝔠 → (∀ d ∈ D, IsCoinitial d) →
-        ∃ G : Order.PFilter P, ∀ d ∈ D, ∃ p ∈ d, p ∈ G
-
 end OpenProblemsInTopologyII.Chapter18
