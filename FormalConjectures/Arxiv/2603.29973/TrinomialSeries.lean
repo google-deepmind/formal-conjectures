@@ -68,7 +68,7 @@ theorem series_three : HasSum
   sorry
 
 /-- Part of Conjecture 2.2 (i): for $n > 1$ the partial sum of the first series, divided by
-$n \cdot \binom{2n}{n}$, is a positive integer. The first `n` terms are scaled by $76^{2 (n - 1)}$
+$n \cdot \binom{2n}{n}$, is a positive integer. The first $n$ terms are scaled by $76^{2 (n - 1)}$
 before the binomial normalization. -/
 @[category research open, AMS 11]
 theorem integrality_one (n : ℕ) (hn : 1 < n) : ∃ z : ℤ, 0 < z ∧
@@ -78,7 +78,7 @@ theorem integrality_one (n : ℕ) (hn : 1 < n) : ∃ z : ℤ, 0 < z ∧
   sorry
 
 /-- Part of Conjecture 2.3 (i): for $n > 0$ the alternating partial sum of the second series,
-divided by $2 \cdot n \cdot \binom{2n}{n}$, is a positive integer. The first `n` terms are scaled by
+divided by $2 \cdot n \cdot \binom{2n}{n}$, is a positive integer. The first $n$ terms are scaled by
 $85^{2 (n - 1)}$ before the binomial normalization. -/
 @[category research open, AMS 11]
 theorem integrality_two (n : ℕ) (hn : 0 < n) : ∃ z : ℤ, 0 < z ∧
