@@ -162,7 +162,9 @@ Reference: [The Casas-Alvero conjecture for infinitely many degrees](https://arx
 
 Formal proof linked here provided by AlphaProof.
 -/
-@[category research solved, AMS 12, formal_proof using formal_conjectures at "https://github.com/mzhorvath1/formal-conjectures/blob/4f2343508f2c157f35abb7be4814bd550280ce81/FormalConjectures/Paper/CasasAlvero.lean#163"]
+@[category research solved, AMS 12, formal_proof using formal_conjectures at "https://github.com/mzhorvath1/formal-conjectures/blob/4f2343508f2c157f35abb7be4814bd550280ce81/FormalConjectures/Paper/CasasAlvero.lean#163",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000002"]
 theorem casas_alvero.positive_char_counterexample {p : ℕ} (hp : p.Prime) :
     ∃ (K : Type*) (_ : Field K) (_ : CharP K p),
       let P := X ^ (p + 1) - X ^ p

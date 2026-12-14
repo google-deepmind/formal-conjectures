@@ -120,7 +120,7 @@ noncomputable def edgeBoundary (n : ℕ) (p : ℝ) (F : Finset (Finset (Fin n)))
 
 /--
 A family $F$ of subsets of $2^X$ is monotone increasing if when $S$ belongs to $F$ and $T$
-contains $S$ then $T$ also belongs to $F$. (Monotone increasing families also also called "filtes"
+contains $S$ then $T$ also belongs to $F$. (Monotone increasing families are also called "filters"
 and "up-families".) From now on we will restrict our attention to the case of monotone increasing
 families.
 
