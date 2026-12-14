@@ -62,8 +62,8 @@ def trottNumbers (b : ℕ) : Set ℝ := {x | IsTrottNumber b x}
 
 /--
 **Conjecture** (Allaart, Jackson, Jones, Lambert). The sets of Trott numbers in different bases are
-disjoint: no number has matching continued fraction and base-`b` expansions for two different
-bases $b \ne b'$. The authors prove this under several sufficient conditions on `b` and `b'`.
+disjoint: no number has matching continued fraction and base-$b$ expansions for two different
+bases $b \ne b'$. The authors prove this under several sufficient conditions on $b$ and $b'$.
 -/
 @[category research open, AMS 11]
 theorem trott_numbers_disjoint (b b' : ℕ) (hb : 2 ≤ b) (hb' : 2 ≤ b') (hne : b ≠ b') :
