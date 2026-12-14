@@ -21,9 +21,9 @@ public import FormalConjecturesUtil
 /-!
 # Alpha-stability of Boolean functions
 
-For $0 \le \rho \le 1$ the noise operator $T_\rho$ sends a Boolean indicator `f` on the hypercube
+For $0 \le \rho \le 1$ the noise operator $T_\rho$ sends a Boolean indicator $f$ on the hypercube
 to the function $T_\rho f(x) = \mathbb{E}[f(Y) \mid X = x]$, where $Y$ flips each coordinate of $X$
-independently with probability $(1 - \rho) / 2$. The $\alpha$-stability of `f` is
+independently with probability $(1 - \rho) / 2$. The $\alpha$-stability of $f$ is
 $\mathbb{E}[(T_\rho f)^\alpha]$. A dictator attains
 $M_\alpha(\rho) = (((1 + \rho) / 2)^\alpha + ((1 - \rho) / 2)^\alpha) / 2$.
 
