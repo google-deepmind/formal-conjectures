@@ -15,8 +15,10 @@ limitations under the License.
 -/
 module
 
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.Diam
 public import Mathlib.Combinatorics.SimpleGraph.Prod
 public import Mathlib.Order.Lattice.Nat
 
@@ -236,5 +238,128 @@ theorem dominationNumber_le_dominationNumber_boxProd
       · obtain rfl : v = w := hvw
         exact Or.inl (Finset.mem_coe.mpr (Finset.mem_image_of_mem Prod.fst (Finset.mem_coe.mp hw)))
   · exact hcard ▸ Finset.card_image_le
+
+/-! ### Total domination lower bound in trees -/
+
+omit [Fintype α] [DecidableEq α] in
+/-- In a tree `G`, every path realizes the graph distance between its endpoints. -/
+lemma IsTree.dist_eq_length_of_isPath (hT : G.IsTree) {u v : α} {p : G.Walk u v}
+    (hp : p.IsPath) : G.dist u v = p.length := by
+  obtain ⟨q, hq, hqlen⟩ := hT.connected.exists_path_of_dist u v
+  rw [← hqlen, (hT.existsUnique_path u v).unique hq hp]
+
+omit [Fintype α] [DecidableEq α] in
+/-- In a tree `G`, the distance between two vertices along a path `p` equals the difference
+of their indices. -/
+lemma IsTree.dist_getVert_eq_sub (hT : G.IsTree) {x y : α} {p : G.Walk x y}
+    (hp : p.IsPath) {a b : ℕ} (hab : a ≤ b) (hb : b ≤ p.length) :
+    G.dist (p.getVert a) (p.getVert b) = b - a := by
+  have hle : ∀ i k, i + k ≤ p.length → G.dist (p.getVert i) (p.getVert (i + k)) ≤ k := by
+    intro i k
+    induction k with
+    | zero => intro _; simp
+    | succ k ih =>
+      intro hk
+      have hadj : G.Adj (p.getVert (i + k)) (p.getVert (i + k + 1)) :=
+        p.adj_getVert_succ (by omega)
+      calc G.dist (p.getVert i) (p.getVert (i + k + 1))
+          ≤ G.dist (p.getVert i) (p.getVert (i + k)) +
+            G.dist (p.getVert (i + k)) (p.getVert (i + k + 1)) := hT.connected.dist_triangle
+        _ ≤ k + 1 := Nat.add_le_add (ih (by omega)) (G.dist_le (.cons hadj .nil))
+  have h1 : G.dist x (p.getVert a) ≤ a := by
+    simpa [Walk.getVert_zero] using hle 0 a (by omega)
+  have h2 : G.dist (p.getVert a) (p.getVert b) ≤ b - a := by
+    simpa [Nat.add_sub_of_le hab] using hle a (b - a) (by omega)
+  have h3 : G.dist (p.getVert b) y ≤ p.length - b := by
+    have := hle b (p.length - b) (by omega)
+    simpa [Nat.add_sub_of_le hb, Walk.getVert_length] using this
+  have htot : p.length ≤ G.dist x (p.getVert a) + G.dist (p.getVert a) (p.getVert b) +
+      G.dist (p.getVert b) y := by
+    calc p.length = G.dist x y := (hT.dist_eq_length_of_isPath hp).symm
+      _ ≤ G.dist x (p.getVert b) + G.dist (p.getVert b) y := hT.connected.dist_triangle
+      _ ≤ G.dist x (p.getVert a) + G.dist (p.getVert a) (p.getVert b) +
+            G.dist (p.getVert b) y := Nat.add_le_add_right hT.connected.dist_triangle _
+  omega
+
+omit [Fintype α] in
+/-- In a tree `G`, every vertex has at most two neighbours on any simple path `p`. -/
+lemma IsTree.card_filter_adj_path_le_two (hT : G.IsTree) {x y : α} {p : G.Walk x y}
+    (hp : p.IsPath) (u : α) [DecidablePred (G.Adj u)] :
+    (p.support.toFinset.filter (G.Adj u)).card ≤ 2 := by
+  classical
+  let S := (Finset.range (p.length + 1)).filter fun i => G.Adj u (p.getVert i)
+  have hsub : p.support.toFinset.filter (G.Adj u) ⊆ S.image p.getVert := by
+    intro v hv
+    obtain ⟨hv_supp, hadj⟩ := Finset.mem_filter.mp hv
+    obtain ⟨i, rfl, hi⟩ := Walk.mem_support_iff_exists_getVert.mp (List.mem_toFinset.mp hv_supp)
+    exact Finset.mem_image.mpr ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), hadj⟩,
+      rfl⟩
+  refine ((Finset.card_le_card hsub).trans Finset.card_image_le).trans ?_
+  rcases S.eq_empty_or_nonempty with hS | hS
+  · simp [hS]
+  · let i₀ := S.min' hS
+    have hi₀ : i₀ ∈ S := Finset.min'_mem S hS
+    have hi₀_adj : G.Adj u (p.getVert i₀) := (Finset.mem_filter.mp hi₀).2
+    have hS_sub : S ⊆ {i₀, i₀ + 2} := by
+      intro j hj
+      have hj_le : j ≤ p.length :=
+        Nat.lt_succ_iff.mp (Finset.mem_range.mp (Finset.mem_filter.mp hj).1)
+      have hj_adj : G.Adj u (p.getVert j) := (Finset.mem_filter.mp hj).2
+      have hij : i₀ ≤ j := Finset.min'_le S j hj
+      have hdist_eq : G.dist (p.getVert i₀) (p.getVert j) = j - i₀ :=
+        hT.dist_getVert_eq_sub hp hij hj_le
+      have hdist_le : G.dist (p.getVert i₀) (p.getVert j) ≤ 2 := by
+        calc G.dist (p.getVert i₀) (p.getVert j)
+            ≤ G.dist (p.getVert i₀) u + G.dist u (p.getVert j) := hT.connected.dist_triangle
+          _ ≤ 1 + 1 := Nat.add_le_add (G.dist_le (.cons hi₀_adj.symm .nil))
+              (G.dist_le (.cons hj_adj .nil))
+      have hne1 : j ≠ i₀ + 1 := by
+        rintro rfl
+        have hadj1 : G.Adj (p.getVert i₀) (p.getVert (i₀ + 1)) := p.adj_getVert_succ (by omega)
+        have hd1 : G.dist u (p.getVert i₀) = 1 := G.dist_eq_one_iff_adj.mpr hi₀_adj
+        have hd2 : G.dist u (p.getVert (i₀ + 1)) = 1 := G.dist_eq_one_iff_adj.mpr hj_adj
+        exact hT.dist_ne_of_adj u hadj1 (hd1.trans hd2.symm)
+      simp only [Finset.mem_insert, Finset.mem_singleton]
+      omega
+    exact (Finset.card_le_card hS_sub).trans (Finset.card_le_two)
+
+/-- In a nontrivial finite tree `G`, the total domination number satisfies
+`G.diam + 1 ≤ 2 * G.totalDominationNumber`. -/
+theorem IsTree.diam_add_one_le_two_mul_totalDominationNumber [Nontrivial α] (hT : G.IsTree) :
+    G.diam + 1 ≤ 2 * G.totalDominationNumber := by
+  classical
+  have hne : {n | ∃ D : Finset α, G.IsTotalNDominatingSet n D}.Nonempty := by
+    refine ⟨Fintype.card α, Finset.univ, ⟨fun v => ?_, Finset.card_univ⟩⟩
+    obtain ⟨w, hvw⟩ := exists_ne v
+    obtain ⟨p⟩ := hT.connected v w
+    cases p with
+    | nil => exact absurd rfl hvw.symm
+    | @cons _ z _ hadj _ => exact ⟨z, Finset.mem_coe.mpr (Finset.mem_univ z), hadj⟩
+  obtain ⟨D, hD_dom, hD_card⟩ := Nat.sInf_mem hne
+  change D.card = G.totalDominationNumber at hD_card
+  rw [← hD_card]
+  obtain ⟨x, y, hxy⟩ := G.exists_dist_eq_diam
+  obtain ⟨p, hp, hplen⟩ := hT.connected.exists_path_of_dist x y
+  have hcard : p.support.toFinset.card = G.diam + 1 := by
+    rw [List.toFinset_card_of_nodup hp.support_nodup, Walk.length_support, hplen, hxy]
+  rw [← hcard]
+  have h1 : p.support.toFinset.card ≤
+      ∑ v ∈ p.support.toFinset, (D.filter (G.Adj v)).card := by
+    calc p.support.toFinset.card
+        = ∑ _v ∈ p.support.toFinset, 1 := by simp
+      _ ≤ ∑ v ∈ p.support.toFinset, (D.filter (G.Adj v)).card := by
+          refine Finset.sum_le_sum fun v _ => Finset.card_pos.mpr ?_
+          obtain ⟨u, huD, hadj⟩ := hD_dom v
+          exact ⟨u, Finset.mem_filter.mpr ⟨Finset.mem_coe.mp huD, hadj⟩⟩
+  have hswap : ∑ v ∈ p.support.toFinset, (D.filter (G.Adj v)).card =
+      ∑ u ∈ D, (p.support.toFinset.filter (G.Adj u)).card := by
+    simp_rw [Finset.card_filter]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => ?_
+    simp [G.adj_comm]
+  calc p.support.toFinset.card
+      ≤ ∑ u ∈ D, (p.support.toFinset.filter (G.Adj u)).card := hswap ▸ h1
+    _ ≤ ∑ _u ∈ D, 2 := Finset.sum_le_sum fun u _ => hT.card_filter_adj_path_le_two hp u
+    _ = 2 * D.card := by simp [mul_comm]
 
 end SimpleGraph
