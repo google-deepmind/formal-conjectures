@@ -57,12 +57,18 @@ theorem erdos_143.parts.i : ∀ (A : Set ℝ), WellSeparatedSet A →
 /--
 Or
 $$
-\sum_{x \in A} \frac{1}{x \log x} < \infty,
+\sum_{x \in A} \frac{1}{x \log x} < \infty?
 $$
+
+The answer is no. Apicella constructed a countable set $A \subset [2, \infty)$ of rationals such
+that $|kx - y| \geq 1$ for all $x \neq y \in A$ and integers $k \geq 1$, and
+$\sum_{x \in A} \frac{1}{x \log x} = \infty$
+([proof claim](https://www.erdosproblems.com/forum/thread/143/proof-claims),
+[Lean proof](https://github.com/mapice/erdos-143-candidate-disproof/tree/0f4b96940c97c7e0c36d17b584ec2bf1d842c02a)).
 -/
-@[category research open, AMS 11]
-theorem erdos_143.parts.ii (A : Set ℝ) (h : WellSeparatedSet A) :
-    Summable fun (x : A) ↦ 1 / (x * Real.log x) := by
+@[category research solved, question, AMS 11]
+theorem erdos_143.parts.ii :
+    ¬ ∀ (A : Set ℝ), WellSeparatedSet A → Summable fun (x : A) ↦ 1 / (x * Real.log x) := by
   sorry
 
 -- TODO(firsching): add the two other conjectures.
