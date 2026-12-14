@@ -71,7 +71,8 @@ $$2^{k-1}<n(k) <k^22^{k+2}.$$
 The chain of inequalities in [ERT80, p. 129] needs $k \geq 2$, since $m(1) = 1 = 2^0$; for
 $k = 1$ the claim holds because $n(1) = 2$. The case $k = 0$ is degenerate ($n(0) = 1$).
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 theorem erdos_629.variants.ert_bounds (k : ℕ) (hk : 1 ≤ k) :
     2 ^ (k - 1) < n k ∧ n k < k ^ 2 * 2 ^ (k + 2) := by
   sorry
@@ -85,7 +86,8 @@ $m(k)\leq n(k)\leq m(k+1)$.
 `Hypergraph.minChromaticEdges k 3`, as in Erdős Problem 901. We assume $k \geq 2$: for $k = 1$
 this is `⊤`, since singleton edges admit no proper colouring, whereas $m(1) = 1$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 theorem erdos_629.variants.property_b (k : ℕ) (hk : 2 ≤ k) :
     (Hypergraph.minChromaticEdges k 3).toNat ≤ n k ∧
       n k ≤ 2 * (Hypergraph.minChromaticEdges k 3).toNat := by
@@ -95,7 +97,8 @@ theorem erdos_629.variants.property_b (k : ℕ) (hk : 2 ≤ k) :
 The lower bounds on $m(k)$ by Radhakrishnan and Srinivasan [RaSr00] imply that
 $$2^k \left(\frac{k}{\log k}\right)^{1/2}\ll n(k).$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 theorem erdos_629.variants.radhakrishnan_srinivasan :
     ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
       c * 2 ^ k * Real.sqrt (k / Real.log k) ≤ (n k : ℝ) := by
@@ -111,7 +114,8 @@ theorem erdos_629.variants.n_two : n 2 = 6 := by
 /--
 Hanson, MacGillivray, and Toft [HMT96] proved $n(3)=14$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 theorem erdos_629.variants.n_three : n 3 = 14 := by
   sorry
 
@@ -119,7 +123,8 @@ theorem erdos_629.variants.n_three : n 3 = 14 := by
 Hanson, MacGillivray, and Toft [HMT96] proved
 $$n(k) \leq kn(k-2)+2^k.$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 theorem erdos_629.variants.hmt_recursion (k : ℕ) (hk : 2 ≤ k) :
     n k ≤ k * n (k - 2) + 2 ^ k := by
   sorry
