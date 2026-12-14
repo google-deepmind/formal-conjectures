@@ -19,12 +19,12 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# Series for `1 / π` and `ζ(3)` with harmonic numbers
+# Series for $1 / \pi$ and $\zeta(3)$ with harmonic numbers
 
 Sun conjectures variants of Ramanujan-type series in which the summands also carry harmonic
-numbers `H_n`, or the second-order harmonic numbers `H_n^(2) = ∑_{i ≤ n} 1 / i ^ 2`. The values
-involve `1 / π`, `π`, logarithms and `ζ(3)`. Each series below was checked numerically to about
-25 digits against the stated value.
+numbers $H_n$, or the second-order harmonic numbers $H_n^{(2)} = \sum_{i \le n} 1 / i^2$. The values
+involve $1 / \pi$, $\pi$, logarithms and $\zeta(3)$. Each series below was checked numerically to
+about 25 digits against the stated value.
 
 *Reference:* [arxiv/2603.29973](https://arxiv.org/abs/2603.29973)
 **Various conjectural series identities**
@@ -37,10 +37,10 @@ namespace Arxiv.«2603.29973»
 
 open scoped Real
 
-/-- The harmonic number `H_n` as a real number. -/
+/-- The harmonic number $H_n$ as a real number. -/
 noncomputable def H (n : ℕ) : ℝ := (harmonic n : ℝ)
 
-/-- The second-order harmonic number `H_n^(2) = ∑_{i = 1}^n 1 / i ^ 2`. -/
+/-- The second-order harmonic number $H_n^{(2)} = \sum_{i = 1}^n 1 / i^2$. -/
 noncomputable def H2 (n : ℕ) : ℝ := ∑ i ∈ Finset.Icc 1 n, 1 / (i : ℝ) ^ 2
 
 /-- Conjecture 3.1, first series. -/
@@ -107,8 +107,8 @@ theorem harmonic_3375 : HasSum
     (30 * √15 * Real.log 3 / π) := by
   sorry
 
-/-- Conjecture 3.8. The sum over `k ≥ 1` is written over `k ≥ 0` with the index `k` replaced by
-`k + 1`. -/
+/-- Conjecture 3.8. The sum over $k \ge 1$ is written over $k \ge 0$ with the index `k` replaced by
+$k + 1$. -/
 @[category research open, AMS 11 33]
 theorem harmonic_zeta_three : HasSum
     (fun k : ℕ => ((21 * ((k : ℝ) + 1) - 8) * (2 * H (3 * (k + 1) - 1) - H k) -
