@@ -88,9 +88,16 @@ theorem graceful_tree_conjecture {V : Type*} [Fintype V] [DecidableEq V]
   sorry
 
 /--
-A caterpillar is a tree with a path that dominates every vertex: each vertex either lies on the
-path or is adjacent to a vertex on it. For trees this is the same as requiring that removing all
-leaves leaves a path.
+`IsCaterpillar T` says that some path of `T` dominates every vertex: each vertex either lies on
+the path or is adjacent to a vertex on it. The predicate does not itself imply that `T` is a tree
+- a triangle satisfies it through a one-vertex path - so the theorems below carry the tree
+hypothesis separately.
+
+For a tree other than the one-edge tree, this is the same as requiring that removing all leaves
+leaves a path. The one-edge tree is the exception: both of its vertices are leaves, so deleting
+them leaves the empty graph, while the tree itself is a path and that path dominates both
+vertices. Rosa's Theorem 2 allows the tree itself to be a path, which covers this case.
+[Rosa (1967), Theorem 2](https://www.cs.columbia.edu/~tim/teaching/cs4203/Rosa-GracefulLabelings.pdf#page=3)
 -/
 @[category API, AMS 5]
 def IsCaterpillar {V : Type*} (T : SimpleGraph V) : Prop :=
