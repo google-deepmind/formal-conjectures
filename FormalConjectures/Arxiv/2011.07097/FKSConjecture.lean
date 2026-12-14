@@ -30,9 +30,9 @@ by *Nikhil Bansal, David G. Harris*
 namespace Arxiv.«2011.07097»
 
 /-- **Füredi-Kahn-Seymour conjecture** (primal form, Conjecture 1.1).
-Let `E` be a finite set of nonempty edges on a vertex type `V`, and let `x : Finset V → ℝ` be a
-fractional matching, i.e. $x \ge 0$ on `E` and $\sum_{e \ni v} x(e) \le 1$ for every vertex `v`.
-Then for every weight function $w \ge 0$ on `E` there is a matching $M \subseteq E$ (a family of
+Let $E$ be a finite set of nonempty edges on a vertex type `V`, and let `x : Finset V → ℝ` be a
+fractional matching, i.e. $x \ge 0$ on $E$ and $\sum_{e \ni v} x(e) \le 1$ for every vertex $v$.
+Then for every weight function $w \ge 0$ on $E$ there is a matching $M \subseteq E$ (a family of
 pairwise disjoint edges) with
 $\sum_{e \in M} (|e| - 1 + 1/|e|) w(e) \ge \sum_{e \in E} w(e) \cdot x(e)$.
 
