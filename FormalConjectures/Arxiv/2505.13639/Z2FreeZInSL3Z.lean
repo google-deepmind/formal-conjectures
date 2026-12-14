@@ -21,7 +21,7 @@ public import FormalConjecturesUtil
 /-!
 # A subgroup $\mathbb{Z}^2 * \mathbb{Z}$ in $\mathrm{SL}_3(\mathbb{Z})$
 
-Douba, Kubrak and Tsouvalas show that every lattice in $\mathrm{SL}_3(k)$, for `k` a nonarchimedean
+Douba, Kubrak and Tsouvalas show that every lattice in $\mathrm{SL}_3(k)$, for $k$ a nonarchimedean
 local field, contains an undistorted subgroup isomorphic to the free product
 $\mathbb{Z}^2 * \mathbb{Z}$. They note that for $\mathrm{SL}_3(\mathbb{Z})$ the existence of such a
 subgroup remains open.
