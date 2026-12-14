@@ -19,7 +19,7 @@ public import Mathlib.Data.Finset.Prod
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Data.Nat.Choose.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Tactic.Linarith
 
 /-!
