@@ -20,7 +20,7 @@ public import FormalConjecturesUtil
 /-!
 # The Hypothesis Conjecture (HC 001)
 
-*Reference:* [The Hypothesis Conjecture (MathDB)](https://mathdb.com/p/c6ff3540ff68/the-four-conjectures-hereditary-heterology-homologous-and-hy), independent research manuscript, 13 December 2026.
+*Reference:* [HC, issue #10412](https://github.com/google-deepmind/formal-conjectures/issues/10412).
 
 The evaluation grammar below follows the 15 December 2026 revision.
 
