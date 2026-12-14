@@ -36,6 +36,10 @@ public import FormalConjecturesUtil
   coloring small graphs." [arXiv:2108.01633](https://arxiv.org/abs/2108.01633)
 * [Se16] Seymour, P. (2016). "Hadwiger's conjecture." In *Open Problems in Mathematics*,
   Springer, pp. 417--437.
+* [OAI26] OpenAI (2026). *A counterexample to Hadwiger's conjecture*, Corollary 1.2.
+  https://github.com/openai/math/blob/301488868beec11bfd897168433b0a64f5258559/preprints/A-counterexample-to-Hadwigers-conjecture-September-23-2026/paper.pdf
+* [NS26] Norin, S. and Steiner, R. (2026).
+  [A proof of the linear Hadwiger conjecture](https://arxiv.org/abs/2610.05291), Theorem 2.
 -/
 
 @[expose] public section
@@ -51,11 +55,12 @@ noncomputable def hadwigerNumber {V : Type*} [Fintype V] (G : SimpleGraph V) : �
 /--
 **Hadwiger's conjecture [Ha43].**
 
-Every finite graph $G$ with chromatic number $\chi(G) \ge k$ has the complete graph $K_k$ as a
-minor. Equivalently, $\chi(G) \le h(G)$ where $h(G)$ is the Hadwiger number.
+Hadwiger conjectured that every finite graph $G$ with $\chi(G) \ge k$ has $K_k$ as a minor.
+OpenAI [OAI26, Corollary 1.2] constructed arbitrarily large graphs with $\chi(G) > h(G)$,
+where $h(G)$ is the largest order of a complete minor of $G$.
 -/
-@[category research open, AMS 5]
-theorem hadwiger_conjecture :
+@[category research solved, AMS 5]
+theorem hadwiger_conjecture : ¬
     ∀ {V : Type} [Fintype V] (G : SimpleGraph V) (k : ℕ),
       (k : ℕ∞) ≤ G.chromaticNumber → (completeGraph (Fin k)).IsMinor G := by
   sorry
@@ -102,9 +107,9 @@ theorem hadwiger_conjecture.variants.six
 **The linear Hadwiger conjecture.**
 
 There is a constant $C$ such that every graph with no $K_k$ minor is $Ck$-colourable
-(see [DP21], [Ko84]).
+[NS26, Theorem 2].
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5]
 theorem hadwiger_conjecture.variants.linear :
     ∃ C : ℕ, ∀ {V : Type} [Fintype V] (G : SimpleGraph V) (k : ℕ),
       ¬ (completeGraph (Fin k)).IsMinor G → G.chromaticNumber ≤ C * k := by
