@@ -40,8 +40,8 @@ def IsClique (H : Finset (Finset V)) (S : Finset V) : Prop :=
 def IsMaximumClique (H : Finset (Finset V)) (S : Finset V) : Prop :=
   IsClique H S ∧ ∀ S' : Finset V, IsClique H S' → S'.card ≤ S.card
 
-/-- **Szemerédi-Petruska conjecture.** Let `H` be a 3-uniform hypergraph of order `n` with clique
-number `k` such that the intersection of all maximum cliques of `H` is empty. Then, writing
+/-- **Szemerédi-Petruska conjecture.** Let $H$ be a 3-uniform hypergraph of order $n$ with clique
+number $k$ such that the intersection of all maximum cliques of $H$ is empty. Then, writing
 $m = n - k$, we have $n \le \binom{m + 2}{2}$. The bound is attained. It is known that
 $n \le \binom{m + 2}{2} + O(m^{5 / 3})$, and the conjecture is verified for $m \le 4$. -/
 @[category research open, AMS 5]
