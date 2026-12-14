@@ -20,14 +20,14 @@ public import FormalConjecturesUtil
 /-!
 # Rainbow Turán densities are algebraic
 
-A graph system is a tuple `G = (G₁, …, G_k)` of graphs on a common vertex set. A graph `H` is a
+A graph system is a tuple $G = (G_1, \dots, G_k)$ of graphs on a common vertex set. A graph `H` is a
 rainbow subgraph of `G` if its edges can be assigned distinct indices `i` so that each edge lies in
-the corresponding `G_i`. The rainbow Turán number `ex*_k(n, H)` is the largest `m` such that some
-`n`-vertex graph system with every `|E(G_i)| ≥ m` has no rainbow copy of `H`, and the rainbow Turán
-density is `π*_k(H) = lim ex*_k(n, H) / C(n, 2)`. The limit exists for every `H`, and unlike the
-classical Turán density it can be irrational.
+the corresponding $G_i$. The rainbow Turán number $\mathrm{ex}^*_k(n, H)$ is the largest `m` such
+that some `n`-vertex graph system with every $|E(G_i)| \ge m$ has no rainbow copy of `H`, and the
+rainbow Turán density is $\pi^*_k(H) = \lim \mathrm{ex}^*_k(n, H) / C(n, 2)$. The limit exists for
+every `H`, and unlike the classical Turán density it can be irrational.
 
-Im, Kim, Lee and Seo conjecture that `π*_k(H)` is always an algebraic number, and prove this when
+Im, Kim, Lee and Seo conjecture that $\pi^*_k(H)$ is always an algebraic number, and prove this when
 `H` is a tree.
 
 *Reference:* [On rainbow Turán Densities of Trees](https://arxiv.org/abs/2312.15956)
@@ -43,28 +43,28 @@ open Filter Topology
 namespace Arxiv.«2312.15956»
 
 /-- `H` has a rainbow copy in the graph system `G`: there is an injective map `f` of the vertices of
-`H` and an injective assignment `ψ` of indices to the edges of `H` such that each edge `{a, b}` of
-`H` is sent to an edge of the graph `G (ψ {a, b})`. -/
+`H` and an injective assignment $\psi$ of indices to the edges of `H` such that each edge $\{a, b\}$
+of `H` is sent to an edge of the graph $G_{\psi(\{a, b\})}$. -/
 def IsRainbowCopy {W V : Type*} {k : ℕ} (H : SimpleGraph W) (G : Fin k → SimpleGraph V) : Prop :=
   ∃ f : W → V, Function.Injective f ∧
     ∃ ψ : H.edgeSet → Fin k, Function.Injective ψ ∧
       ∀ (a b : W) (h : H.Adj a b),
         (G (ψ ⟨s(a, b), h⟩)).Adj (f a) (f b)
 
-/-- The rainbow Turán number `ex*_k(n, H)`: the largest `m` such that some graph system of `k`
-graphs on `n` vertices, each with at least `m` edges, has no rainbow copy of `H`. -/
+/-- The rainbow Turán number $\mathrm{ex}^*_k(n, H)$: the largest `m` such that some graph system of
+`k` graphs on `n` vertices, each with at least `m` edges, has no rainbow copy of `H`. -/
 noncomputable def rainbowEx {W : Type*} (k n : ℕ) (H : SimpleGraph W) : ℕ :=
   sSup {m | ∃ G : Fin k → SimpleGraph (Fin n),
     (∀ i, m ≤ (G i).edgeSet.ncard) ∧ ¬ IsRainbowCopy H G}
 
-/-- The rainbow Turán density `π*_k(H) = lim ex*_k(n, H) / C(n, 2)` exists and is an algebraic
-number. -/
+/-- The rainbow Turán density $\pi^*_k(H) = \lim \mathrm{ex}^*_k(n, H) / C(n, 2)$ exists and is an
+algebraic number. -/
 def RainbowTuranDensityAlgebraic {W : Type*} (k : ℕ) (H : SimpleGraph W) : Prop :=
   ∃ π : ℝ, Tendsto (fun n : ℕ => (rainbowEx k n H : ℝ) / (n.choose 2 : ℝ)) atTop (𝓝 π) ∧
     IsAlgebraic ℚ π
 
-/-- **Conjecture (Im–Kim–Lee–Seo).** For every `k ≥ 1` and every finite graph `H`, the rainbow
-Turán density `π*_k(H)` is an algebraic number. -/
+/-- **Conjecture (Im–Kim–Lee–Seo).** For every $k \ge 1$ and every finite graph `H`, the rainbow
+Turán density $\pi^*_k(H)$ is an algebraic number. -/
 @[category research open, AMS 5]
 theorem rainbow_turan_density_algebraic (k : ℕ) (hk : 0 < k) {W : Type} [Finite W]
     (H : SimpleGraph W) : RainbowTuranDensityAlgebraic k H := by
