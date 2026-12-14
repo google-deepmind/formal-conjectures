@@ -28,7 +28,8 @@ $2$ on average. It conjectures that $|\mathcal{A}(n)| \le 3$ for every `n`, and 
 $n < 10^{15}$.
 
 *Reference:* [arxiv/2603.17434](https://arxiv.org/abs/2603.17434)
-**On the size of {a : 1 ≤ a < n, n ∣ a² - 1, a ∣ n² - 1}**
+**On the size of $\{a : 1 \le a < n, n \mid a^2 - 1, a \mid n^2 - 1\}$ for number $n$:
+Connections to Fibonacci-like Sequences and Twin Primes**
 by *Srikanth Cherukupally*
 -/
 
