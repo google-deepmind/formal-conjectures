@@ -48,7 +48,7 @@ theorem targets_zero (κ₀ κ : Cardinal.{0}) :
       κ₀ := by
   simp only [targets]
   erw [typein_enum]
-  exact if_pos rfl
+  exact ite_eq_left rfl
 
 /-- Colour $1$ has target $\kappa$. -/
 @[category test, AMS 3 5]
@@ -57,7 +57,7 @@ theorem targets_one (κ₀ κ : Cardinal.{0}) :
       κ := by
   simp only [targets]
   erw [typein_enum]
-  exact if_neg one_ne_zero
+  exact ite_eq_right one_ne_zero
 
 /-- There are $\aleph_0$ colours. -/
 @[category test, AMS 3 5]
@@ -104,7 +104,8 @@ $1$. A $0$-homogeneous set splits into two lexicographically monotone well-order
 has size at most $\aleph_\beta$. Restrict the colouring to $\aleph_{\beta+1}\le 2^{\aleph_\beta}$
 points. So this form of the problem is not open.
 -/
-@[category research solved, AMS 3 5]
+@[category research solved, AMS 3 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000069"]
 theorem erdos_1218.variants.same_first_target :
     ¬ cardinalPartitionRel (ℵ_ (ω_ (ω + 1) + 1)) 3 ω (targets (ℵ_ (ω_ (ω + 1) + 1)) 4) := by
   sorry

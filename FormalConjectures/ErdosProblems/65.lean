@@ -46,7 +46,9 @@ The bound is stated for all sufficiently large $k$: [GKS84, Theorem 4'] proves i
 where $b$ is a constant. The case of $k$ slightly larger than $1$ is a separate problem, studied
 in [GPSV85].
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000048&version=1"]
 theorem erdos_65.parts.i :
     ∃ c > (0 : ℝ), ∀ᶠ k : ℝ in Filter.atTop,
       ∀ (n : ℕ) (V : Type) [Fintype V] (G : SimpleGraph V),

@@ -66,7 +66,8 @@ Erdős originally asked [erdős_395](https://www.erdosproblems.com/395) with $\s
 $1$, but Carnielli and Carolino [CaCa11] observed that this is false, choosing $z_1=1$ and $z_k=i$
 for $2\leq k\leq n$, where $n$ is even, since then the sum is at least $\sqrt{2}$ always.
 -/
-@[category research solved, question, AMS 5 60]
+@[category research solved, question, AMS 5 60, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000050"]
 theorem erdos_395.variants.one : ¬ ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 0 < n →
     ∀ z : Fin n → ℂ, (∀ i, ‖z i‖ = 1) → c / n ≤ (signedSumCount z 1 : ℝ) / 2 ^ n := by
   sorry
@@ -75,7 +76,8 @@ theorem erdos_395.variants.one : ¬ ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 0 < n �
 The bound of $1/n$ in [erdős_395](https://www.erdosproblems.com/395) is the best possible, as
 shown by taking $z_k=1$ for $1\leq k\leq n/2$ and $z_k=i$ otherwise.
 -/
-@[category research solved, AMS 5 60]
+@[category research solved, AMS 5 60, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000050"]
 theorem erdos_395.variants.sharp : ∃ C : ℝ, ∀ n : ℕ, 0 < n → ∃ z : Fin n → ℂ,
     (∀ i, ‖z i‖ = 1) ∧ (signedSumCount z √2 : ℝ) / 2 ^ n ≤ C / n := by
   sorry
