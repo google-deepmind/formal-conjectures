@@ -29,27 +29,28 @@ by *Brooke Logan Ogrodnik*
 
 namespace Arxiv.«2103.14594»
 
-/-- The level-2 principal congruence subgroup `Γ(2)` of `SL₂(ℤ)`: the matrices that reduce to the
-identity modulo `2`. -/
+/-- The level-2 principal congruence subgroup $\Gamma(2)$ of $\mathrm{SL}_2(\mathbb{Z})$: the
+matrices that reduce to the identity modulo $2$. -/
 def gamma2 : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ) :=
   (Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod 2))).ker
 
-/-- The commutator subgroup `Γ(2)'` of `Γ(2)`. -/
+/-- The commutator subgroup $\Gamma(2)'$ of $\Gamma(2)$. -/
 def gamma2Commutator : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ) :=
   ⁅gamma2, gamma2⁆
 
-/-- The trace set `Tr(Γ(2)')`: the integers that occur as the trace of an element of `Γ(2)'`. -/
+/-- The trace set $\mathrm{Tr}(\Gamma(2)')$: the integers that occur as the trace of an element of
+$\Gamma(2)'$. -/
 def traceSet : Set ℤ :=
   {t | ∃ g ∈ gamma2Commutator, (g : Matrix (Fin 2) (Fin 2) ℤ).trace = t}
 
-/-- An integer `t` is *admissible* if it is a trace of an element of `Γ(2)'` modulo `q` for every
-`q ≥ 1`, that is, there is no local obstruction to `t` being a trace. -/
+/-- An integer `t` is *admissible* if it is a trace of an element of $\Gamma(2)'$ modulo `q` for
+every $q \ge 1$, that is, there is no local obstruction to `t` being a trace. -/
 def IsAdmissible (t : ℤ) : Prop :=
   ∀ q : ℕ, 0 < q → ∃ g ∈ gamma2Commutator, ((g : Matrix (Fin 2) (Fin 2) ℤ).trace : ZMod q) = t
 
 /-- **Conjecture 1.8** (Ogrodnik). The only admissible integers that are not the trace of an
-element of `Γ(2)'` are `-1006`, `-1726`, `-2558` and `-4718`. The paper verifies this for
-`|t| < 10 ^ 6`. -/
+element of $\Gamma(2)'$ are $-1006$, $-1726$, $-2558$ and $-4718$. The paper verifies this for
+$|t| < 10^6$. -/
 @[category research open, AMS 11 20]
 theorem admissible_not_trace_iff :
     {t : ℤ | IsAdmissible t ∧ t ∉ traceSet} = {-1006, -1726, -2558, -4718} := by
