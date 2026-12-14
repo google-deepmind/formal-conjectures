@@ -21,7 +21,7 @@ public import FormalConjecturesUtil
 /-!
 # Krzyż's conjecture
 
-If `f` is holomorphic on the unit disc, bounded in modulus by one, and has no zeros, then Krzyż's
+If $f$ is holomorphic on the unit disc, bounded in modulus by one, and has no zeros, then Krzyż's
 conjecture says that every Taylor coefficient of positive order has modulus at most $2 / e$. The
 bound is attained by $\exp(-(1 - z^n) / (1 + z^n))$. The conjecture is known for the first few
 coefficients, and the cited paper treats the seventh.
