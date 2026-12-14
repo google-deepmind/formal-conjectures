@@ -43,7 +43,7 @@ OpenAI has announced a proof: *The extended Riemann hypothesis for Dedekind zeta
 OpenAI Math Release preprint, 11 December 2026, not yet refereed
 ([preprint](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf)).
 Its [Lean development](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean)
-claims a Lean proof of `ERH.extended_riemann_hypothesis` with the statement given here.
+claims a Lean proof of `OAI.NumberTheory.ERH.extended_riemann_hypothesis` with the statement given here.
 -/
 
 @[expose] public section
