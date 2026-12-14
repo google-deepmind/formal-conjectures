@@ -21,11 +21,11 @@ public import FormalConjecturesUtil
 /-!
 # Stanley's tree isomorphism question
 
-The chromatic symmetric function of a graph `G` is the formal power series
+The chromatic symmetric function of a graph $G$ is the formal power series
 $X_G = \sum_{\kappa} \prod_{v} x_{\kappa(v)}$, summed over the proper colorings
-$\kappa : V \to \mathbb{N}$ of `G`. Richard Stanley asked whether every tree is determined up to
+$\kappa : V \to \mathbb{N}$ of $G$. Richard Stanley asked whether every tree is determined up to
 isomorphism by $X_T$. The coefficient of the monomial $\prod_{c} x_c^{m_c}$ in $X_G$ is the number
-of proper colorings in which each color `c` is used exactly $m_c$ times, and this is what is
+of proper colorings in which each color $c$ is used exactly $m_c$ times, and this is what is
 formalized here.
 
 The paper proves that a first-derivative invariant of $X_T$ separates a family of proper trees, and
