@@ -22,12 +22,12 @@ public import FormalConjecturesUtil
 # A Coprime Buratti–Horak–Rosa Conjecture
 
 Label the vertices of the complete graph $K_v$ by $0, 1, \dots, v - 1$ and define the length of an
-edge $\{x, y\}$ to be $\min(|y - x|, v - |y - x|)$. A multiset `L` of size $v - 1$ is *realizable*
-if some Hamiltonian path of $K_v$ has exactly the multiset `L` as its edge lengths. The
-Buratti–Horak–Rosa conjecture says that a multiset `L` of size $v - 1$ with support in
-$\{1, \dots, \lfloor v / 2\rfloor\}$ is realizable if and only if, for every divisor `d` of `v`, at
-most $v - d$ elements of `L` are multiples of `d`; for prime `v` this is Buratti's conjecture.
-Ağırseven and Ollis propose the specialization in which every element of `L` is coprime to `v`.
+edge $\{x, y\}$ to be $\min(|y - x|, v - |y - x|)$. A multiset $L$ of size $v - 1$ is *realizable*
+if some Hamiltonian path of $K_v$ has exactly the multiset $L$ as its edge lengths. The
+Buratti–Horak–Rosa conjecture says that a multiset $L$ of size $v - 1$ with support in
+$\{1, \dots, \lfloor v / 2\rfloor\}$ is realizable if and only if, for every divisor $d$ of $v$, at
+most $v - d$ elements of $L$ are multiples of $d$; for prime $v$ this is Buratti's conjecture.
+Ağırseven and Ollis propose the specialization in which every element of $L$ is coprime to $v$.
 
 *Reference:* [arxiv/2412.05750](https://arxiv.org/abs/2412.05750)
 **A Coprime Buratti-Horak-Rosa Conjecture and Grid-Based Linear Realizations**
@@ -48,9 +48,9 @@ def Realizable (v : ℕ) (L : Multiset ℕ) : Prop :=
   ∃ p : ℕ → ℕ, (∀ i < v, p i < v) ∧ Set.InjOn p (Set.Iio v) ∧
     L = (Multiset.range (v - 1)).map fun i ↦ edgeLength v (p i) (p (i + 1))
 
-/-- The Buratti–Horak–Rosa conjecture (open direction): if `L` has size $v - 1$, support in
-$\{1, \dots, \lfloor v / 2\rfloor\}$, and for every divisor `d` of `v` at most $v - d$ elements of
-`L` are multiples of `d`, then `L` is realizable. The converse is known. For prime `v` this is
+/-- The Buratti–Horak–Rosa conjecture (open direction): if $L$ has size $v - 1$, support in
+$\{1, \dots, \lfloor v / 2\rfloor\}$, and for every divisor $d$ of $v$ at most $v - d$ elements of
+$L$ are multiples of $d$, then $L$ is realizable. The converse is known. For prime $v$ this is
 Buratti's conjecture. -/
 @[category research open, AMS 5]
 theorem buratti_horak_rosa (v : ℕ) (hv : 0 < v) (L : Multiset ℕ) (hL : Multiset.card L = v - 1)
@@ -59,9 +59,9 @@ theorem buratti_horak_rosa (v : ℕ) (hv : 0 < v) (L : Multiset ℕ) (hL : Multi
     Realizable v L := by
   sorry
 
-/-- The Coprime Buratti–Horak–Rosa conjecture of Ağırseven and Ollis: if `L` has size $v - 1$,
-support in $\{1, \dots, \lfloor v / 2\rfloor\}$, and every element of `L` is coprime to `v`, then
-`L` is realizable. -/
+/-- The Coprime Buratti–Horak–Rosa conjecture of Ağırseven and Ollis: if $L$ has size $v - 1$,
+support in $\{1, \dots, \lfloor v / 2\rfloor\}$, and every element of $L$ is coprime to $v$, then
+$L$ is realizable. -/
 @[category research open, AMS 5]
 theorem coprime_buratti_horak_rosa (v : ℕ) (hv : 0 < v) (L : Multiset ℕ)
     (hL : Multiset.card L = v - 1) (hsupp : ∀ x ∈ L, 1 ≤ x ∧ x ≤ v / 2)
