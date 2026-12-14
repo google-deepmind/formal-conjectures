@@ -23,15 +23,15 @@ public import FormalConjecturesUtil
 
 For $A \subseteq \mathbb{Z}/m\mathbb{Z}$ and $n \in \mathbb{Z}/m\mathbb{Z}$, let $\sigma_A(n)$ be
 the number of ordered pairs $(a, a')$ in $A^2$ with $a + a' \equiv n \pmod{m}$. The Ruzsa number
-$R_m$ is the least `r` such that some `A` has $1 \le \sigma_A(n) \le r$ for all `n`. Ruzsa proved
+$R_m$ is the least $r$ such that some $A$ has $1 \le \sigma_A(n) \le r$ for all $n$. Ruzsa proved
 that $R_m$ is bounded by an absolute constant. Let $\mathcal{A}_m$ be the set of
-$A \subseteq [0, m - 1]$ with $1 \le \sigma_A(n) \le R_m$ for all `n`.
+$A \subseteq [0, m - 1]$ with $1 \le \sigma_A(n) \le R_m$ for all $n$.
 
 The paper disproves the conjecture of Ding and Zhao that $|R_{m+1} - R_m| \le 1$, and poses several
 problems on the structure of the sets in $\mathcal{A}_m$. The three problems formalized here ask
 whether $\mathcal{A}_m$ contains sets of different sizes, whether the largest cyclic gap of a set in
 $\mathcal{A}_m$ is $o(m)$, and whether the proportion of even elements tends to $1 / 2$ for even
-`m`.
+$m$.
 
 *Reference:* [arxiv/2606.11069](https://arxiv.org/abs/2606.11069)
 **Adjacent comparison bounds and extremal sets for Ruzsa numbers**
@@ -66,7 +66,7 @@ noncomputable def largestGap (m : ℕ) (A : Finset ℕ) : ℕ := A.sup (gap m A)
 noncomputable def evenProportion (A : Finset ℕ) : ℝ := ((A.filter Even).card : ℝ) / A.card
 
 /--
-**Problem 1.** For all sufficiently large `m`, are there two sets in $\mathcal{A}_m$ of different
+**Problem 1.** For all sufficiently large $m$, are there two sets in $\mathcal{A}_m$ of different
 sizes?
 -/
 @[category research open, question, AMS 11]
@@ -85,7 +85,7 @@ theorem extremalSets_largestGap_small :
   sorry
 
 /--
-**Problem 3.** For even `m`, does $\sup_{A \in \mathcal{A}_m} |p_m(A) - 1 / 2|$ tend to $0$?
+**Problem 3.** For even $m$, does $\sup_{A \in \mathcal{A}_m} |p_m(A) - 1 / 2|$ tend to $0$?
 -/
 @[category research open, question, AMS 11]
 theorem extremalSets_even_proportion :
