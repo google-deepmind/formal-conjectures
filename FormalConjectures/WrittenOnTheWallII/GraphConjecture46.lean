@@ -39,7 +39,7 @@ claims that for a simple connected graph $G$,
 $$f(G) \ge \left\lfloor \mathrm{path}(G) - 1 + \tfrac{1}{3} \, (n \bmod \Delta(G)) \right\rfloor,$$
 where $f(G)$ is the order of a largest induced forest, $\mathrm{path}(G)$ is the order of a largest
 induced path, and $n \bmod \Delta(G)$ is the remainder of $n$ divided by the maximum degree. The
-statement assumes two vertices, so that $\Delta(G) \ge 1$, as definition 32 requires.
+statement assumes at least two vertices, so that $\Delta(G) \ge 1$, as definition 32 requires.
 
 The claim is false. Take a clique on $0, \dots, 6$ and the path $0, 7, 8, 9, 10, 11, 12$. Here
 $n = 13$ and $\Delta = 7$, so $n \bmod \Delta = 6$. An induced forest has at most two vertices of
