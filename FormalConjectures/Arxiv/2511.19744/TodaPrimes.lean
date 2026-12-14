@@ -21,8 +21,8 @@ public import FormalConjecturesUtil
 /-!
 # Toda primes
 
-A Toda prime of a positive integer `n` is an odd prime `p` such that $4 \cdot n = (p - 1) \cdot k$
-for some `k` coprime to `p`. The paper conjectures that every positive integer has at least two Toda
+A Toda prime of a positive integer $n$ is an odd prime $p$ such that $4 \cdot n = (p - 1) \cdot k$
+for some $k$ coprime to $p$. The paper conjectures that every positive integer has at least two Toda
 primes, and gives a partial proof that every positive integer has at least one. The author checks
 the conjecture computationally and relates Toda primes to denominators of Bernoulli numbers and to
 a generalization of Sophie Germain primes.
