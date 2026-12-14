@@ -29,6 +29,8 @@ public import FormalConjecturesUtil
 - [MaRo15] Martínez, L. and Roldán-Pensado, E., *Points defining triangles with distinct
   circumradii*. Acta Math. Hungar. 145 (2015), 136-141.
   [arXiv:1402.6276](https://arxiv.org/abs/1402.6276)
+- [MRR15] Martínez-Sandoval, L., Raggi, M., and Roldán-Pensado, E., *A sunflower anti-Ramsey
+  theorem and its applications*. [arXiv:1505.05170](https://arxiv.org/abs/1505.05170) (2015).
 -/
 
 @[expose] public section
@@ -84,7 +86,8 @@ theorem erdos_827 : n = erdos_827.answer := by
 /--
 In [Er78c] Erdős gave an argument for $n_k \leq k+2\binom{k-1}{2}\binom{k-1}{3}$, but this
 argument is incorrect, as explained by Martínez and Roldán-Pensado [MaRo15], who give a corrected
-argument that proves $n_k\ll k^9$.
+argument that proves $n_k\ll k^9$. Martínez-Sandoval, Raggi, and Roldán-Pensado
+[MRR15, Corollary 1(1)] subsequently improved this to $n_k \ll k^5 / \log k$.
 
 [MaRo15, Theorem 1.1] assumes only that no four points lie on a line or a circle. That class
 contains the sets in general position, so the bound holds for $n_k$ as defined here.
@@ -95,7 +98,11 @@ theorem erdos_827.variants.martinez_roldan_pensado :
   sorry
 
 /--
-Martínez and Roldán-Pensado [MaRo15, Theorem 1.2] show that $n_4 \leq 9$.
+Martínez and Roldán-Pensado [MaRo15, Theorem 1.2] show that $n_4 \leq 9$. Under the general
+position convention used here (no three collinear, no four concyclic), the exact value $n_4 = 7$
+was later established computationally and independently machine-checked in Lean 4 (see
+[erdosproblems.com/forum/thread/827](https://www.erdosproblems.com/forum/thread/827) and
+[Kiichi's Lean 4 write-up](https://computoergosum.com/en/principia/erdos-827-n4.html)).
 -/
 @[category research solved, AMS 52]
 theorem erdos_827.variants.n_four_le : n 4 ≤ 9 := by
@@ -106,6 +113,21 @@ Martínez and Roldán-Pensado [MaRo15, Theorem 1.2] show that $n_5 \leq 37$.
 -/
 @[category research solved, AMS 52]
 theorem erdos_827.variants.n_five_le : n 5 ≤ 37 := by
+  sorry
+
+/--
+For points in general position on the rectangular hyperbola $xy=1$, the least size
+guaranteeing five points with ten pairwise distinct triangle circumradii is $13$.
+
+evstki [announced the same bound](https://lefttosolve.com/api/desk/board?problem=Erdos827.erdos_827.variants.n_five_le&since=1019934)
+before the independent Lean proof linked below. The unrestricted planar case remains open.
+-/
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000003&version=1"]
+theorem erdos_827.variants.rectangular_hyperbola_sharp :
+    IsLeast
+      {m : ℕ | ∀ S : Finset ℝ², S.card = m → InGeneralPosition (S : Set ℝ²) →
+        (∀ p ∈ S, p 0 * p 1 = 1) → ∃ T ⊆ S, T.card = 5 ∧ HasDistinctCircumradii T} 13 := by
   sorry
 
 end Erdos827

@@ -73,13 +73,15 @@ theorem moment_isEquiv (k : ℕ) : ∃ c > (0 : ℝ),
 
 /-- The asymptotic behaviour of the first moment of the Riemann zeta function was proved by
 Hardy and Littlewood, where $c_1 = 1$ [Co26, §3.4.5]. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000010"]
 theorem moment_isEquiv₁ : moment 1 ~[atTop] fun T ↦ T.log := by
   sorry
 
 /-- The asymptotic behaviour of the second moment of the Riemann zeta function was proved by
 Ingham [In26], where $c_2 = 1/(2\pi^2)$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000010"]
 theorem moment_isEquiv₂ : moment 2 ~[atTop] fun T ↦ (1 / (2 * π ^ 2)) * T.log ^ 4 := by
   sorry
 

@@ -89,7 +89,8 @@ theorem erdos_789.variants.sq :
   sorry
 
 /-- Straus [Str66] proved that $h(n) \ll \sqrt{n}$. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+"https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000024&version=1"]
 theorem erdos_789.variants.isBigO_sq :
     (fun n ↦ (subsetSumThreshold n : ℝ)) =O[atTop] fun n ↦ √n := by
   sorry
