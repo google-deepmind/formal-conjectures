@@ -21,10 +21,10 @@ public import FormalConjecturesUtil
 /-!
 # Proper edge colorings with rainbow diamonds
 
-A *diamond* is the graph $K_4$ minus an edge. A *D-coloring* of a graph `G` is a proper edge
-coloring such that every diamond subgraph of `G` is rainbow, meaning that its five edges get
+A *diamond* is the graph $K_4$ minus an edge. A *D-coloring* of a graph $G$ is a proper edge
+coloring such that every diamond subgraph of $G$ is rainbow, meaning that its five edges get
 distinct colors. The *D-chromatic index* $\chi'_D(G)$ is the least number of colors in a D-coloring
-of `G`. This is a weakening of the B-coloring of Gyárfás and Sárközy.
+of $G$. This is a weakening of the B-coloring of Gyárfás and Sárközy.
 
 In analogy with the Erdős–Nešetřil conjecture on the strong chromatic index, the paper conjectures
 that $\chi'_D(G) \le \Delta^2 / 2 + \Delta / 2$ for every graph of maximum degree $\Delta$. The
