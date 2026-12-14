@@ -31,11 +31,12 @@ namespace Arxiv.«2011.07097»
 
 /-- **Füredi-Kahn-Seymour conjecture** (primal form, Conjecture 1.1).
 Let `E` be a finite set of nonempty edges on a vertex type `V`, and let `x : Finset V → ℝ` be a
-fractional matching, i.e. `x ≥ 0` on `E` and `∑_{e ∋ v} x e ≤ 1` for every vertex `v`.
-Then for every weight function `w ≥ 0` on `E` there is a matching `M ⊆ E` (a family of pairwise
-disjoint edges) with `∑_{e ∈ M} (|e| - 1 + 1/|e|) w e ≥ ∑_{e ∈ E} w e * x e`.
+fractional matching, i.e. $x \ge 0$ on `E` and $\sum_{e \ni v} x(e) \le 1$ for every vertex `v`.
+Then for every weight function $w \ge 0$ on `E` there is a matching $M \subseteq E$ (a family of
+pairwise disjoint edges) with
+$\sum_{e \in M} (|e| - 1 + 1/|e|) w(e) \ge \sum_{e \in E} w(e) \cdot x(e)$.
 
-This is known for uniform hypergraphs, and for hypergraphs of rank at most `3`. -/
+This is known for uniform hypergraphs, and for hypergraphs of rank at most $3$. -/
 @[category research open, AMS 5]
 theorem fks_conjecture {V : Type*} [DecidableEq V] (E : Finset (Finset V))
     (hE : ∀ e ∈ E, e.Nonempty) (x w : Finset V → ℝ)
