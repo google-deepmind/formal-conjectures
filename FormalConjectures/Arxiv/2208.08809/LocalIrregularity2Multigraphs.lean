@@ -35,7 +35,7 @@ variable {V : Type*} [Fintype V]
 open Classical in
 /--
 The multigraph ${}^2G$ doubles every edge of `G`. A colouring `c` of its edges assigns to each edge
-`e` of `G` and each of its two parallel copies `j : Fin 2` a colour $c(e, j)$. This is the degree of
+$e$ of `G` and each of its two parallel copies `j : Fin 2` a colour $c(e, j)$. This is the degree of
 `v` in the submultigraph formed by the copies of colour `i`.
 -/
 noncomputable def colourDegree (G : SimpleGraph V) (c : Sym2 V → Fin 2 → Fin 2) (i : Fin 2)
@@ -52,7 +52,7 @@ def IsLocallyIrregularColouring (G : SimpleGraph V) (c : Sym2 V → Fin 2 → Fi
 
 /--
 **Local Irregularity Conjecture for 2-multigraphs** (Grzelec and Woźniak). For every connected
-graph `G` that is not $K_2$, the multigraph obtained by doubling each edge of `G` admits a locally
+graph $G$ that is not $K_2$, the multigraph obtained by doubling each edge of $G$ admits a locally
 irregular colouring with two colours, that is, $\mathrm{lir}({}^2G) \le 2$.
 
 A connected graph is $K_2$ exactly when it has $2$ vertices, so the exception is stated that way.
