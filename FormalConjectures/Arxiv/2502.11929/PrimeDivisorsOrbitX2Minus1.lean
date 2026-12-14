@@ -22,7 +22,7 @@ public import FormalConjecturesUtil
 # Prime numbers and dynamics of the polynomial $x^2 - 1$
 
 For $n \ge 2$, let $P(n)$ be the set of all prime divisors of the integers in the sequence
-$n, n^2 - 1, (n^2 - 1)^2 - 1, \dots$. Penkov and Stoll ask whether $P(n)$ determines `n`
+$n, n^2 - 1, (n^2 - 1)^2 - 1, \dots$. Penkov and Stoll ask whether $P(n)$ determines $n$
 uniquely among integers that are not of the form $m^2 - 1$ with $m \ge 2$. The question comes from
 the structure theory of infinite-dimensional Lie algebras. They show that the sets $P(n)$ separate
 all such admissible seeds up to $2^{29}$ (Theorem 3.3, with the restricted meaning of separation in
