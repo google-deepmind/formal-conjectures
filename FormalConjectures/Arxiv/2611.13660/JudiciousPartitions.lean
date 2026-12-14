@@ -21,10 +21,10 @@ public import FormalConjecturesUtil
 /-!
 # Judicious partitions of uniform hypergraphs
 
-For a hypergraph `H` and a set `X` of vertices, let $d_H(X)$ be the number of edges of `H` that
-meet `X`. Bollobás and Thomason conjectured that every `r`-uniform hypergraph with `m` edges has a
-partition of its vertex set into `r` classes $V_1, \dots, V_r$ with $d_H(V_i) \ge r m / (2 r - 1)$
-for every `i`. The case $r = 2$ follows from the local optimality of a maximum cut, and Haslegrave
+For a hypergraph $H$ and a set $X$ of vertices, let $d_H(X)$ be the number of edges of $H$ that
+meet $X$. Bollobás and Thomason conjectured that every $r$-uniform hypergraph with $m$ edges has a
+partition of its vertex set into $r$ classes $V_1, \dots, V_r$ with $d_H(V_i) \ge r m / (2 r - 1)$
+for every $i$. The case $r = 2$ follows from the local optimality of a maximum cut, and Haslegrave
 proved the case $r = 3$. The paper below proves the weaker bound $(11 - \sqrt{13}) m / 18$ for every
 $r \ge 2$.
 
@@ -37,9 +37,9 @@ $r \ge 2$.
 namespace Arxiv.«2611.13660»
 
 /--
-The conjecture of Bollobás and Thomason: every `r`-uniform hypergraph with `m` edges has a
-partition of its vertices into `r` classes such that each class meets at least $r m / (2 r - 1)$
-edges. Here the partition is given by a map `f : V → Fin r`, and class `i` meets the edge `e` if
+The conjecture of Bollobás and Thomason: every $r$-uniform hypergraph with $m$ edges has a
+partition of its vertices into $r$ classes such that each class meets at least $r m / (2 r - 1)$
+edges. Here the partition is given by a map `f : V → Fin r`, and class $i$ meets the edge $e$ if
 $f(v) = i$ for some $v \in e$.
 -/
 @[category research open, AMS 5]
