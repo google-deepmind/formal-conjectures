@@ -43,11 +43,11 @@ def IsWeakSequenceable (t : ℕ) (A : Finset G) : Prop :=
     ∀ i j : ℕ, i < j → j ≤ l.length → j - i ≤ t → (l.take i).sum ≠ (l.take j).sum
 
 /--
-**Conjecture 1.5.** Every abelian group is strongly `t`-weak sequenceable: for every positive
-integer `t`, every finite subset `A` of $G \setminus \{0\}$ with $|A| > t$ is `t`-weak sequenceable.
+**Conjecture 1.5.** Every abelian group is strongly $t$-weak sequenceable: for every positive
+integer $t$, every finite subset $A$ of $G \setminus \{0\}$ with $|A| > t$ is $t$-weak sequenceable.
 
 This is the weak analogue of the conjecture of Alspach and Liversidge that every abelian group is
-strongly sequenceable. The paper proves it for $G = \mathbb{Z}/p\mathbb{Z}$ with `p` prime and
+strongly sequenceable. The paper proves it for $G = \mathbb{Z}/p\mathbb{Z}$ with $p$ prime and
 $t < 7$.
 -/
 @[category research open, AMS 5 20]
