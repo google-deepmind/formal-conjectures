@@ -21,14 +21,15 @@ public import FormalConjecturesUtil
 /-!
 # Daykin's minimum degree conjecture
 
-A family `ℱ` of subsets of an `n`-element set `X` is *`r`-wise union* if no `r` members of `ℱ`
-(repetitions allowed) have union `X`. It is *covering* if its members have union `X`. The minimum
-degree of `ℱ` is the least number of members of `ℱ` that contain a given point of `X`.
+A family $\mathcal{F}$ of subsets of an `n`-element set `X` is *`r`-wise union* if no `r` members of
+$\mathcal{F}$ (repetitions allowed) have union `X`. It is *covering* if its members have union `X`.
+The minimum degree of $\mathcal{F}$ is the least number of members of $\mathcal{F}$ that contain a
+given point of `X`.
 
-For `|Z| = r + 1`, the family of all sets meeting `Z` in at most one point is covering and
-`r`-wise union, with minimum degree `2 ^ (n - r - 1)`. Daykin conjectured in 1978 that this is
-optimal. Daykin and Frankl proved the conjecture for `r ≥ 25`, and Frankl extended this to `r ≥ 5`.
-Frankl and Wang prove the case `r = 4`. The case `r = 3` remains open.
+For $|Z| = r + 1$, the family of all sets meeting `Z` in at most one point is covering and
+`r`-wise union, with minimum degree $2^{n - r - 1}$. Daykin conjectured in 1978 that this is
+optimal. Daykin and Frankl proved the conjecture for $r \ge 25$, and Frankl extended this to
+$r \ge 5$. Frankl and Wang prove the case $r = 4$. The case $r = 3$ remains open.
 
 *Reference:* [arxiv/2612.09658](https://arxiv.org/abs/2612.09658)
 **The Minimum Degree of Four-wise Union Families**
@@ -39,8 +40,8 @@ by *Peter Frankl and Jian Wang*
 
 namespace Arxiv.«2612.09658»
 
-/-- A family `ℱ` of subsets of an `n`-element set is `r`-wise union if no `r` members of `ℱ`
-(repetitions allowed) have union the whole set. -/
+/-- A family $\mathcal{F}$ of subsets of an `n`-element set is `r`-wise union if no `r` members of
+$\mathcal{F}$ (repetitions allowed) have union the whole set. -/
 def IsWiseUnion {n : ℕ} (r : ℕ) (ℱ : Finset (Finset (Fin n))) : Prop :=
   ∀ f : Fin r → Finset (Fin n), (∀ i, f i ∈ ℱ) → ∃ x, ∀ i, x ∉ f i
 
@@ -48,13 +49,15 @@ def IsWiseUnion {n : ℕ} (r : ℕ) (ℱ : Finset (Finset (Fin n))) : Prop :=
 def IsCovering {n : ℕ} (ℱ : Finset (Finset (Fin n))) : Prop :=
   ∀ x, ∃ F ∈ ℱ, x ∈ F
 
-/-- The degree of a point `x` in `ℱ`: the number of members of `ℱ` that contain `x`. -/
+/-- The degree of a point `x` in $\mathcal{F}$: the number of members of $\mathcal{F}$ that contain
+`x`. -/
 def degree {n : ℕ} (ℱ : Finset (Finset (Fin n))) (x : Fin n) : ℕ :=
   (ℱ.filter (x ∈ ·)).card
 
 /--
-Daykin's conjecture: if `r ≥ 3`, `n ≥ r + 1`, and `ℱ` is a covering `r`-wise union family of
-subsets of an `n`-element set, then some point lies in at most `2 ^ (n - r - 1)` members of `ℱ`.
+Daykin's conjecture: if $r \ge 3$, $n \ge r + 1$, and $\mathcal{F}$ is a covering `r`-wise union
+family of subsets of an `n`-element set, then some point lies in at most $2^{n - r - 1}$ members of
+$\mathcal{F}$.
 -/
 @[category research open, AMS 5]
 theorem daykin_minimum_degree (r n : ℕ) (hr : 3 ≤ r) (hn : r + 1 ≤ n)
@@ -63,7 +66,7 @@ theorem daykin_minimum_degree (r n : ℕ) (hr : 3 ≤ r) (hn : r + 1 ≤ n)
   sorry
 
 /--
-The case `r = 3` of Daykin's conjecture, the only case that remains open.
+The case $r = 3$ of Daykin's conjecture, the only case that remains open.
 -/
 @[category research open, AMS 5]
 theorem daykin_minimum_degree.variants.three (n : ℕ) (hn : 4 ≤ n)
