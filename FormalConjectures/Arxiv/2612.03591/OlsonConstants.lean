@@ -27,7 +27,7 @@ every `k`-element subset of `G` contains a nonempty zero-sum subset.
 
 Erdős conjectured that every subset of a finite abelian group `G` with at least $\sqrt{2|G|}$
 elements contains a nonempty zero-sum subset. Subocz conjectured in 2000 that cyclic groups
-maximize the Olson constant among finite abelian groups of the same order. Han and Zhong prove
+maximize the Olson constant among finite abelian groups of the same order. Han, Liu and Zhong prove
 both statements for all sufficiently large orders, and determine $\mathrm{Ol}(C_n)$ exactly for all
 sufficiently large `n`. They also show that, for large `n` in the exceptional set $\mathcal{E}$,
 noncyclic groups of order `n` have strictly smaller Olson constant than the cyclic group. Both
@@ -35,7 +35,7 @@ conjectures remain open for general orders.
 
 *Reference:* [arxiv/2612.03591](https://arxiv.org/abs/2612.03591)
 **Zero-Sum Free Subset Sums and Olson Constants**
-by *Dongchun Han and Qinghai Zhong*
+by *Dongchun Han, Chao Liu and Qinghai Zhong*
 -/
 
 @[expose] public section
