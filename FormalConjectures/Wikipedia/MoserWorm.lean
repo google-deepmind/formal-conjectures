@@ -133,6 +133,36 @@ theorem convex_mosers_worm_problem_upper_bound :
   sorry
 
 /--
+There is a convex mirror-symmetric quadrilateral (kite) of exact area
+$\frac{6586486847528767067}{25548294529600000000} \approx 0.257805343519$ that covers every
+unit-length curve by orientation-preserving rigid motions (`SE(2)`). This improves Wang's
+convex bound `0.270911861` (`convex_mosers_worm_problem_upper_bound`), Panraksa and
+Wichiramala's convex bound $\pi / 12 \approx 0.261799$, Deng's convex bound
+$\frac{11511821678274125}{44639604443512928} \approx 0.2578836$
+([arXiv:2609.04591](https://arxiv.org/abs/2609.04591)), and Norwood and Poole's non-convex
+bound `0.260437` (`mosers_worm_problem_upper_bound`).
+-/
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000007&version=1"]
+theorem convex_mosers_worm_problem_upper_bound.variants.symmetric_kite :
+    ∃ X ∈ WormCovers, Convex ℝ X ∧
+      volume X = ENNReal.ofReal (6586486847528767067 / 25548294529600000000) := by
+  sorry
+
+/--
+Upper bound on Moser's convex worm cover constant (`convexWormCoverConstant`, Tao's
+optimization constant 13a) implied by the mirror-symmetric kite cover
+`convex_mosers_worm_problem_upper_bound.variants.symmetric_kite`:
+$$C_{13\mathrm{a}} \leq \frac{6586486847528767067}{25548294529600000000} \approx 0.257805343519.$$
+-/
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000007&version=1"]
+theorem convex_mosers_worm_problem_upper_bound.variants.constant_le_symmetric_kite :
+    convexWormCoverConstant ≤
+      ENNReal.ofReal (6586486847528767067 / 25548294529600000000) := by
+  sorry
+
+/--
 0.232239 is a lower bound on the area of a convex set that covers all worms.
 
 *Reference:*
