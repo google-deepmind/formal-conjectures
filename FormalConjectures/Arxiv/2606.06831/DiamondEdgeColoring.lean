@@ -21,15 +21,15 @@ public import FormalConjecturesUtil
 /-!
 # Proper edge colorings with rainbow diamonds
 
-A *diamond* is the graph `K₄` minus an edge. A *D-coloring* of a graph `G` is a proper edge coloring
-such that every diamond subgraph of `G` is rainbow, meaning that its five edges get distinct colors.
-The *D-chromatic index* `χ'_D(G)` is the least number of colors in a D-coloring of `G`. This is a
-weakening of the B-coloring of Gyárfás and Sárközy.
+A *diamond* is the graph $K_4$ minus an edge. A *D-coloring* of a graph `G` is a proper edge
+coloring such that every diamond subgraph of `G` is rainbow, meaning that its five edges get
+distinct colors. The *D-chromatic index* $\chi'_D(G)$ is the least number of colors in a D-coloring
+of `G`. This is a weakening of the B-coloring of Gyárfás and Sárközy.
 
 In analogy with the Erdős–Nešetřil conjecture on the strong chromatic index, the paper conjectures
-that `χ'_D(G) ≤ Δ² / 2 + Δ / 2` for every graph of maximum degree `Δ`. The bound would be sharp,
-since `K_{Δ+1}` needs `(Δ + 1).choose 2` colors. The paper verifies the conjecture for `Δ ≤ 5` and
-proves the general upper bound `9 Δ² / 16 + Δ / 2`.
+that $\chi'_D(G) \le \Delta^2 / 2 + \Delta / 2$ for every graph of maximum degree $\Delta$. The
+bound would be sharp, since $K_{\Delta+1}$ needs $\binom{\Delta + 1}{2}$ colors. The paper verifies
+the conjecture for $\Delta \le 5$ and proves the general upper bound $9 \Delta^2 / 16 + \Delta / 2$.
 
 *Reference:* [arxiv/2606.06831](https://arxiv.org/abs/2606.06831)
 **Proper edge coloring with rainbow diamonds**
@@ -47,8 +47,8 @@ variable {V : Type*}
 rainbow. The coloring is a function on the edges of `G`, that is on the subtype `G.edgeSet`, so
 that a graph with no edges has the empty coloring and uses no colors.
 
-A diamond has a vertex pair `a, b` joined to two vertices `x, y`, with `a ~ b`, and `x`, `y` both
-adjacent to `a` and `b`. Its only pairs of disjoint edges are `ax, by` and `ay, bx`; all other pairs
+A diamond has a vertex pair $a, b$ joined to two vertices $x, y$, with $a \sim b$, and `x`, `y` both
+adjacent to `a` and `b`. Its only pairs of disjoint edges are $ax, by$ and $ay, bx$; all other pairs
 of edges meet and are separated by properness. -/
 def IsDColoring (G : SimpleGraph V) {k : ℕ} (c : G.edgeSet → Fin k) : Prop :=
   (∀ u v w (huv : G.Adj u v) (huw : G.Adj u w), v ≠ w →
@@ -63,8 +63,8 @@ noncomputable def dChromaticIndex (G : SimpleGraph V) : ℕ :=
   sInf {k | ∃ c : G.edgeSet → Fin k, IsDColoring G c}
 
 /--
-**Conjecture 1.4** of the paper: every finite graph of maximum degree `Δ` has D-chromatic index at
-most `Δ² / 2 + Δ / 2 = (Δ + 1).choose 2`.
+**Conjecture 1.4** of the paper: every finite graph of maximum degree $\Delta$ has D-chromatic index
+at most $\Delta^2 / 2 + \Delta / 2 = \binom{\Delta + 1}{2}$.
 -/
 @[category research open, AMS 5]
 theorem d_chromatic_index_le [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] :
