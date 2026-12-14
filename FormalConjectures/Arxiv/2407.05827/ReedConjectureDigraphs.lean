@@ -51,7 +51,7 @@ open scoped Classical in
 noncomputable def deltaTilde (D : Digraph V) : ℝ :=
   ⨆ v : V, Real.sqrt (((univ.filter (D.Adj v)).card : ℝ) * (univ.filter (fun w => D.Adj w v)).card)
 
-/-- **Conjecture (Kawarabayashi, Picasarri-Arrieta).** Every loopless finite digraph `D` can be
+/-- **Conjecture (Kawarabayashi, Picasarri-Arrieta).** Every loopless finite digraph $D$ can be
 partitioned into at most $\lceil (\tilde\Delta(D) + 1 + \overleftrightarrow\omega(D)) / 2 \rceil$
 sets inducing acyclic subdigraphs. -/
 @[category research open, AMS 5]
