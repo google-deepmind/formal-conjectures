@@ -24,7 +24,7 @@ public import FormalConjecturesUtil
 The *diversity* of a family $\mathcal{F}$ is
 $\gamma(\mathcal{F}) = |\mathcal{F}| - \Delta(\mathcal{F})$, where $\Delta(\mathcal{F})$ is the
 largest number of members of $\mathcal{F}$ that contain a common point. Frankl and Wang conjectured
-that every intersecting family $\mathcal{F}$ of `k`-subsets of $[n]$ with $n > 4 k$ satisfies
+that every intersecting family $\mathcal{F}$ of $k$-subsets of $[n]$ with $n > 4 k$ satisfies
 $\gamma(\mathcal{F}) \le C(n - 3, k - 2)$. Frankl and Wang proved this for $n > 10 k$, and the paper
 below proves it for $n \ge 4 k$ when $n \ge 6000$, so the conjecture remains open for
 $4 k < n < 6000$ with $n \le 10 k$.
@@ -45,7 +45,7 @@ def diversity {n : ℕ} (ℱ : Finset (Finset (Fin n))) : ℕ :=
 
 /--
 The conjecture of Frankl and Wang: if $n > 4 k$ and $\mathcal{F}$ is an intersecting family of
-`k`-subsets of $[n]$, then $\gamma(\mathcal{F}) \le C(n - 3, k - 2)$.
+$k$-subsets of $[n]$, then $\gamma(\mathcal{F}) \le C(n - 3, k - 2)$.
 -/
 @[category research open, AMS 5]
 theorem diversity_le_choose (n k : ℕ) (hk : 2 ≤ k) (hn : 4 * k < n)
