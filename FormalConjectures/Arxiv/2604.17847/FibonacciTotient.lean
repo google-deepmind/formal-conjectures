@@ -21,9 +21,9 @@ public import FormalConjecturesUtil
 /-!
 # Sophie Germain primes and the totient of Fibonacci numbers
 
-For an odd prime `q`, let $\pi(q)$ be the Pisano period of `q` and let $S(q)$ be the set of residue
-classes `r` modulo $\pi(q)$ such that $q \mid \varphi(F_m)$ for every $m \equiv r \pmod{\pi(q)}$.
-Here $z(p)$ is the rank of apparition of `p`, the least $k > 0$ with $p \mid F_k$. The paper shows
+For an odd prime $q$, let $\pi(q)$ be the Pisano period of $q$ and let $S(q)$ be the set of residue
+classes $r$ modulo $\pi(q)$ such that $q \mid \varphi(F_m)$ for every $m \equiv r \pmod{\pi(q)}$.
+Here $z(p)$ is the rank of apparition of $p$, the least $k > 0$ with $p \mid F_k$. The paper shows
 that if a prime $p \equiv 1 \pmod{q}$ has $z(p) \mid \pi(q)$, then $S(q)$ is nonempty, and
 conjectures the converse.
 
@@ -52,7 +52,7 @@ $m \equiv r \pmod{\pi(q)}$. -/
 def totientClasses (q : ℕ) : Set ℕ :=
   {r | r < pisanoPeriod q ∧ ∀ m, 0 < m → m % pisanoPeriod q = r → q ∣ φ (fib m)}
 
-/-- If $S(q)$ is nonempty for an odd prime `q`, then some prime $p \equiv 1 \pmod{q}$ has
+/-- If $S(q)$ is nonempty for an odd prime $q$, then some prime $p \equiv 1 \pmod{q}$ has
 $z(p) \mid \pi(q)$. -/
 @[category research open, AMS 11]
 theorem exists_prime_rankOfApparition_dvd_pisanoPeriod (q : ℕ) (hq : q.Prime) (hq2 : q ≠ 2)
