@@ -131,66 +131,27 @@ inductive Transform where
   | tetration
   deriving DecidableEq
 
-/-! ### Analytic branch of Kneser–Paulsen tetration
+/-! ### Integer-height tetration
 
-The specification uses a total Lean function only as a representation;
-its values outside the declared domain are never used. On real bases
-above the critical base the two principal fixed points are characterized
-by the principal logarithm equation and opposite imaginary signs.
-The vertical limits select Kneser's solution. Holomorphy in the base
-then selects the continuation, rather than an arbitrary periodic solution.
+The principal-logarithm recurrence defines the integer values directly.
+Both HC and UUHC use the same nonzero complex base domain. This includes
+base I and extends the previous slit-right-half-plane restriction.
+Height zero is an auxiliary initial value, not an allowed transformation.
 -/
 
-def criticalBase : ℝ := Real.exp (1 / Real.exp 1)
+def tetrationNat (a : ℂ) : ℕ → ℂ
+  | 0 => 1
+  | n + 1 => Complex.exp (Complex.log a * tetrationNat a n)
 
-def heightDomain : Set ℂ := {z | -2 < z.re}
+abbrev Tetration := ℂ → ℤ → Option ℂ
 
-/-- The slit right half-plane. The real cut is excluded, not assigned
-    either boundary value or an unrelated real tetration. -/
-def paulsenBaseDomain : Set ℂ :=
-  {b | 0 < b.re ∧ (b.im ≠ 0 ∨ criticalBase < b.re)}
-
-abbrev AnalyticFamily := ℂ → ℂ → ℂ
-
-/-- Principal fixed point, on a positive real base above the critical base. -/
-def PrincipalFixedPoint (b L : ℂ) : Prop :=
-  L ≠ 0 ∧ Complex.log L = Complex.log b * L
-
-/-- Real-base Kneser normalization and both vertical limits. -/
-def KneserAt (b : ℂ) (f : ℂ → ℂ) : Prop :=
-  DifferentiableOn ℂ f heightDomain ∧
-  f 0 = 1 ∧
-  (∀ z ∈ heightDomain, f (z + 1) = Complex.exp (Complex.log b * f z)) ∧
-  ∃ Lplus Lminus : ℂ,
-    PrincipalFixedPoint b Lplus ∧ 0 < Lplus.im ∧
-    PrincipalFixedPoint b Lminus ∧ Lminus.im < 0 ∧
-    ∀ x : ℝ, -2 < x →
-      Tendsto (fun y : ℝ => f ((x : ℂ) + (y : ℂ) * Complex.I)) atTop (𝓝 Lplus) ∧
-      Tendsto (fun y : ℝ => f ((x : ℂ) + (y : ℂ) * Complex.I)) atBot (𝓝 Lminus)
-
-/-- Holomorphic continuation of the normalized real-base solution.
-    The identity theorem fixes the branch on a connected domain;
-    no proof of the analytic existence/uniqueness theorem is included. -/
-def IsPaulsenOn (D : Set ℂ) (κ : AnalyticFamily) : Prop :=
-  IsOpen D ∧ IsConnected D ∧
-  (∀ b : ℝ, criticalBase < b → (b : ℂ) ∈ D) ∧
-  (∀ b ∈ D, b ≠ 0 ∧ b ≠ 1 ∧
-    DifferentiableOn ℂ (κ b) heightDomain ∧
-    κ b 0 = 1 ∧
-    ∀ z ∈ heightDomain, κ b (z + 1) = Complex.exp (Complex.log b * κ b z)) ∧
-  (∀ z ∈ heightDomain, DifferentiableOn ℂ (fun b => κ b z) D) ∧
-  (∀ b : ℝ, criticalBase < b → KneserAt (b : ℂ) (κ (b : ℂ)))
-
-/-- Restriction to the explicitly chosen analytic domain. -/
-def IsPaulsen (κ : AnalyticFamily) : Prop := IsPaulsenOn paulsenBaseDomain κ
-
-/-- Partial function supplied to the expression grammar. -/
-abbrev Tetration := ℂ → ℂ → Option ℂ
-
-/-- The total representation is never evaluated outside its analytic domain. -/
-def restrictTetration (D : Set ℂ) (κ : AnalyticFamily) : Tetration := by
+def integerTetration : Tetration := by
   classical
-  exact fun b z => if b ∈ D ∧ z ∈ heightDomain then some (κ b z) else none
+  exact fun a k =>
+    if a = 0 then none
+    else if k = -1 then some 0
+    else if 0 < k then some (tetrationNat a k.toNat)
+    else none
 
 /-- Both parameters are nonzero integers. The power at zero is allowed
     for positive exponents only. Tetration is restricted to defined heights. -/
@@ -198,7 +159,7 @@ def Applies (κ : Tetration) (r : Transform) (k : ℤ) (a b : ℂ) : Prop :=
   k ≠ 0 ∧
     (match r with
      | .power => (0 < k ∨ a ≠ 0) ∧ b = a ^ k
-     | .tetration => κ a (k : ℂ) = some b)
+     | .tetration => κ a k = some b)
 
 /-! ## 4. Recursive grammar -/
 
@@ -229,23 +190,9 @@ def Separation (κ : Tetration) : Prop :=
       S.Nonempty → (K \ S).Nonempty →
       ∀ z : ℂ, z ≠ 0 → z ∈ V κ P op S → z ∉ V κ P op (K \ S)
 
-/-- Analytic existence is recorded explicitly, so failure to construct a
-    family cannot make the conjecture vacuously true. This component is
-    separate from the proposed arithmetic separation. -/
-def PaulsenExists : Prop := ∃ κ : AnalyticFamily, IsPaulsen κ
-
-/-- HC 001 on the chosen slit right half-plane. All families satisfying
-    the branch specification give the same intended values on the domain
-    by analytic uniqueness. That uniqueness has not been verified in Lean. -/
-def Hypothesis : Prop :=
-  PaulsenExists ∧
-  ∀ κ : AnalyticFamily, IsPaulsen κ →
-    Separation (restrictTetration paulsenBaseDomain κ)
-
-/-- The conjecture comprises analytic-family existence and separation on complementary
-nonempty supports, restricted to nonzero values, for the specified branch. The `sorry` denotes the open research statement. -/
+/-- Separation for the direct integer-height evaluator. -/
 @[category research open, AMS 11 30]
-theorem hypothesis_conjecture : Hypothesis := by
+theorem hypothesis_conjecture : Separation integerTetration := by
   sorry
 
 end HypothesisConjecture
