@@ -27,6 +27,8 @@ public import FormalConjecturesUtil
   1985) (1989), 79-89.
 - [Ch97] Chen, G., *A result on $C_4$-star Ramsey numbers*. Discrete Mathematics **163** (1997),
   243-246.
+- [Pa75] Parsons, T. D., *Ramsey graphs and block designs. I*. Transactions of the American
+  Mathematical Society **209** (1975), 33-44.
 -/
 
 @[expose] public section
@@ -77,6 +79,28 @@ theorem erdos_552.variants.succ_le_add_two (n : ℕ) (hn : 1 ≤ n) :
         (completeBipartiteGraph (Fin 1) (Fin (n + 1))) ≤
       SimpleGraph.graphRamsey (SimpleGraph.cycleGraph 4)
         (completeBipartiteGraph (Fin 1) (Fin n)) + 2 := by
+  sorry
+
+/--
+Parsons [Pa75, Theorem 1] proved that $R(C_4, S_n) \le n + \lceil \sqrt{n} \rceil + 1$ for all
+$n \ge 2$. He states the bound as $n + \sqrt{n - 1} + 2$. This is the same bound, since
+$R(C_4, S_n)$ is an integer and $\lfloor \sqrt{n - 1} \rfloor + 1 = \lceil \sqrt{n} \rceil$ for
+$n \ge 1$. The bound fails for $n = 1$, since $R(C_4, S_1) = 4$.
+-/
+@[category research solved, AMS 5]
+theorem erdos_552.variants.parsons_upper (n : ℕ) (hn : 2 ≤ n) :
+    SimpleGraph.graphRamsey (SimpleGraph.cycleGraph 4)
+        (completeBipartiteGraph (Fin 1) (Fin n)) ≤ n + ⌈Real.sqrt n⌉₊ + 1 := by
+  sorry
+
+/--
+Parsons and Lawrence [Pa75, Theorem 2] proved that $R(C_4, S_{q^2}) = q^2 + q + 1$ for every
+prime power $q$.
+-/
+@[category research solved, AMS 5]
+theorem erdos_552.variants.parsons_prime_power_sq (q : ℕ) (hq : IsPrimePow q) :
+    SimpleGraph.graphRamsey (SimpleGraph.cycleGraph 4)
+        (completeBipartiteGraph (Fin 1) (Fin (q ^ 2))) = q ^ 2 + q + 1 := by
   sorry
 
 -- TODO: Add variants of the problem.
