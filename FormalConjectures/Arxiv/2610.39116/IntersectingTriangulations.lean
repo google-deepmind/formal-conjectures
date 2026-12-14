@@ -22,11 +22,11 @@ public import FormalConjecturesUtil
 # Intersecting families of triangulations
 
 A family of triangulations of an `n`-gon is *intersecting* if any two of its triangulations share a
-chord. Kalai conjectured that the largest intersecting family has size `T_{n-1}`, the number of
-triangulations of an `(n - 1)`-gon, attained by all triangulations that contain a fixed ear (a
-chord between two vertices at distance `2`). The paper below verifies the conjecture for families
+chord. Kalai conjectured that the largest intersecting family has size $T_{n-1}$, the number of
+triangulations of an $(n - 1)$-gon, attained by all triangulations that contain a fixed ear (a
+chord between two vertices at distance $2$). The paper below verifies the conjecture for families
 in which any two triangulations share a chord from some fixed vertex, and shows that an
-ear-intersecting family has size at most `T_{n-1} + T_{n-3}`.
+ear-intersecting family has size at most $T_{n-1} + T_{n-3}$.
 
 *Reference:* [arxiv/2610.39116](https://arxiv.org/abs/2610.39116)
 **Some results on intersecting families of triangulations**
@@ -36,24 +36,24 @@ ear-intersecting family has size at most `T_{n-1} + T_{n-3}`.
 
 namespace Arxiv.«2610.39116»
 
-/-- A chord of the `n`-gon with vertices `0, …, n - 1` is a pair `(a, b)` with `a + 2 ≤ b < n`
-that is not the pair `(0, n - 1)` of adjacent vertices. -/
+/-- A chord of the `n`-gon with vertices $0, \dots, n - 1$ is a pair $(a, b)$ with $a + 2 \le b < n$
+that is not the pair $(0, n - 1)$ of adjacent vertices. -/
 def IsChord (n : ℕ) (c : ℕ × ℕ) : Prop :=
   c.1 + 2 ≤ c.2 ∧ c.2 < n ∧ ¬ (c.1 = 0 ∧ c.2 = n - 1)
 
-/-- Two chords `(a, b)` and `(c, d)` with `a < b` and `c < d` cross if their endpoints
+/-- Two chords $(a, b)$ and $(c, d)$ with $a < b$ and $c < d$ cross if their endpoints
 interleave. -/
 def Crosses (c d : ℕ × ℕ) : Prop :=
   (c.1 < d.1 ∧ d.1 < c.2 ∧ c.2 < d.2) ∨ (d.1 < c.1 ∧ c.1 < d.2 ∧ d.2 < c.2)
 
-/-- A triangulation of the `n`-gon is a set of `n - 3` pairwise non-crossing chords. -/
+/-- A triangulation of the `n`-gon is a set of $n - 3$ pairwise non-crossing chords. -/
 def IsTriangulation (n : ℕ) (T : Finset (ℕ × ℕ)) : Prop :=
   (∀ c ∈ T, IsChord n c) ∧ (∀ c ∈ T, ∀ d ∈ T, ¬ Crosses c d) ∧ T.card = n - 3
 
 /--
-Kalai's conjecture: an intersecting family of triangulations of an `n`-gon has at most `T_{n-1}`
-members, where `T_{n-1} = C_{n-3}` is the number of triangulations of an `(n - 1)`-gon, and
-`C_k` is the `k`-th Catalan number.
+Kalai's conjecture: an intersecting family of triangulations of an `n`-gon has at most $T_{n-1}$
+members, where $T_{n-1} = C_{n-3}$ is the number of triangulations of an $(n - 1)$-gon, and
+$C_k$ is the `k`-th Catalan number.
 -/
 @[category research open, AMS 5]
 theorem kalai_triangulations (n : ℕ) (hn : 4 ≤ n) (𝒯 : Finset (Finset (ℕ × ℕ)))
