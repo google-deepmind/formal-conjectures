@@ -21,7 +21,7 @@ public import FormalConjecturesUtil
 /-!
 # Irreducibility of $x^n + (1 - x)^n + a^n$
 
-For odd `n`, the polynomial $K_{a,n}(x) = x^n + (1 - x)^n + a^n$ has a rational root for some
+For odd $n > 1$, the polynomial $K_{a,n}(x) = x^n + (1 - x)^n + a^n$ has a rational root for some
 rational $a \notin \{0, -1\}$ if and only if Fermat's Last Theorem fails for exponent `n`.
 Karapetyan conjectures the stronger statement that these polynomials are irreducible over
 $\mathbb{Q}$.
@@ -39,7 +39,7 @@ file formalizes the revised question.
 by *Hayk Karapetyan*
 
 *Follow-up:* [arxiv/2510.00020](https://arxiv.org/abs/2510.00020), Question 1.2
-by *Hayk Karapetyan and Vahagn Hambardzumyan*
+by *Hayk Karapetyan and Ruben Hambardzumyan*
 -/
 
 @[expose] public section
