@@ -16,6 +16,8 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+public import Mathlib.Analysis.Asymptotics.Defs
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # Erdős Problem 271
@@ -32,6 +34,19 @@ public import FormalConjecturesUtil
 namespace Erdos271
 
 open StanleySequence
+
+/--
+The Odlyzko–Stanley growth conjecture for the greedy sequence with seed $\{0,n\}$, $n>0$:
+the $k$th term has order $k^{\log_2 3}$ or $k^2/\log k$.
+See [Sothanaphan](https://arxiv.org/abs/2512.11983).
+-/
+@[category research open, AMS 5 11]
+theorem erdos_271 {n : ℕ} (hn : 0 < n) {b : ℕ → ℕ} (hb : IsStanley n b) :
+    Asymptotics.IsTheta Filter.atTop (fun k : ℕ ↦ (b k : ℝ))
+      (fun k : ℕ ↦ Real.rpow (k : ℝ) (Real.log 3 / Real.log 2)) ∨
+    Asymptotics.IsTheta Filter.atTop (fun k : ℕ ↦ (b k : ℝ))
+      (fun k : ℕ ↦ (k : ℝ)^2 / Real.log (k : ℝ)) := by
+  sorry
 
 /-- van Doorn and Sothanaphan have noted in the comment section that Moy's proof can be
 upgraded to give a fully explicit result of $a_k\leq \frac{(k-1)(k+2)}{2}+n$ for all $k\geq 0$.
