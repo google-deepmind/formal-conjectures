@@ -21,8 +21,8 @@ public import FormalConjecturesUtil
 /-!
 # Open problems on permutation patterns: unimodality and moment sequences
 
-A permutation `τ` of length `k` is contained in a permutation `π` of length `n` if `π` has a
-subsequence that is order-isomorphic to `τ`. The permutations contained in `π` form a ranked
+A permutation $\tau$ of length `k` is contained in a permutation $\pi$ of length `n` if $\pi$ has a
+subsequence that is order-isomorphic to $\tau$. The permutations contained in $\pi$ form a ranked
 poset, graded by length. Conjecture 2.1 asks whether the rank sizes of every principal downset
 are unimodal. Conjecture 2.2 (McNamara and Steingrímsson) asks the same for every interval.
 Question 2.7 (Elvey Price) asks whether the number of permutations of length `n` that avoid a
@@ -40,8 +40,8 @@ open MeasureTheory
 
 namespace Arxiv.«2602.16355»
 
-/-- The permutation `τ` of length `k` is contained in the permutation `p` of length `n`: there is
-a strictly increasing choice of positions of `p` that is order-isomorphic to `τ`. -/
+/-- The permutation $\tau$ of length `k` is contained in the permutation `p` of length `n`: there is
+a strictly increasing choice of positions of `p` that is order-isomorphic to $\tau$. -/
 def IsPattern {k n : ℕ} (τ : Equiv.Perm (Fin k)) (p : Equiv.Perm (Fin n)) : Prop :=
   ∃ f : Fin k → Fin n, StrictMono f ∧ ∀ i j, τ i < τ j ↔ p (f i) < p (f j)
 
@@ -61,9 +61,9 @@ theorem principal_downset_unimodal (n : ℕ) (p : Equiv.Perm (Fin n)) :
   sorry
 
 /-- **Conjecture 2.2** (McNamara and Steingrímsson): every interval in the permutation pattern
-poset is rank-unimodal. For `σ` contained in `p`, the rank sizes of the interval `[σ, p]` are the
-numbers of permutations `τ` of each length `k` with `σ` contained in `τ` and `τ` contained in
-`p`. -/
+poset is rank-unimodal. For $\sigma$ contained in `p`, the rank sizes of the interval $[\sigma, p]$
+are the numbers of permutations $\tau$ of each length `k` with $\sigma$ contained in $\tau$ and
+$\tau$ contained in `p`. -/
 @[category research open, AMS 5]
 theorem interval_unimodal {s n : ℕ} (σ : Equiv.Perm (Fin s)) (p : Equiv.Perm (Fin n))
     (h : IsPattern σ p) :
@@ -71,9 +71,9 @@ theorem interval_unimodal {s n : ℕ} (σ : Equiv.Perm (Fin s)) (p : Equiv.Perm 
       (fun k => {τ : Equiv.Perm (Fin k) | IsPattern σ τ ∧ IsPattern τ p}.ncard) s n := by
   sorry
 
-/-- **Question 2.7** (Elvey Price): is the number of permutations of length `n` that avoid `β` a
-Stieltjes moment sequence for every `β` of length at least two? That is, is there a measure on
-`[0, ∞)` whose `n`-th moment is the number of avoiders of length `n`, for every `n`? -/
+/-- **Question 2.7** (Elvey Price): is the number of permutations of length `n` that avoid $\beta$ a
+Stieltjes moment sequence for every $\beta$ of length at least two? That is, is there a measure on
+$[0, \infty)$ whose `n`-th moment is the number of avoiders of length `n`, for every `n`? -/
 @[category research open, question, AMS 5]
 theorem avoiders_stieltjes_moment_sequence :
     ∀ (k : ℕ) (β : Equiv.Perm (Fin k)), 2 ≤ k →
