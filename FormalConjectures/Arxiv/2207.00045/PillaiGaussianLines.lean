@@ -54,12 +54,12 @@ def IsPillaiRun (α δ : GaussianInt) (n : ℕ) (k : ℤ) : Prop :=
     ¬ IsCoprime (linePoint α δ (k + i)) (linePoint α δ (k + j))
 
 /--
-For a primitive Gaussian line `L`, let $g_L$ be the smallest `n` such that `L` contains `n`
+For a primitive Gaussian line $L$, let $g_L$ be the smallest $n$ such that $L$ contains $n$
 consecutive Gaussian integers none of which is coprime to all the others. On the real line this is
 Pillai's problem, where $g = G = 17$.
 
-**Conjecture.** $g_L$ can be arbitrarily large: for every `N` there is a primitive Gaussian line on
-which no run of fewer than `N` consecutive Gaussian integers has the property. The paper proves that
+**Conjecture.** $g_L$ can be arbitrarily large: for every $N$ there is a primitive Gaussian line on
+which no run of fewer than $N$ consecutive Gaussian integers has the property. The paper proves that
 $g_L \ge 7$ for every line and that $g_L \ge 260000$ for infinitely many lines.
 -/
 @[category research open, AMS 11]
@@ -68,11 +68,11 @@ theorem gL_unbounded (N : ℕ) :
   sorry
 
 /--
-For a primitive Gaussian line `L`, let $G_L$ be the smallest `m` such that for every $n \ge m$ the
-line `L` contains `n` consecutive Gaussian integers none of which is coprime to all the others.
+For a primitive Gaussian line $L$, let $G_L$ be the smallest $m$ such that for every $n \ge m$ the
+line $L$ contains $n$ consecutive Gaussian integers none of which is coprime to all the others.
 
-**Conjecture.** $G_L$ can be arbitrarily large: for every `N` there is a primitive Gaussian line
-and some $n \ge N$ for which no run of `n` consecutive Gaussian integers has the property.
+**Conjecture.** $G_L$ can be arbitrarily large: for every $N$ there is a primitive Gaussian line
+and some $n \ge N$ for which no run of $n$ consecutive Gaussian integers has the property.
 Since $g_L \le G_L$, this follows from `gL_unbounded`.
 -/
 @[category research open, AMS 11]
