@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Hadwiger's conjecture (1943)
@@ -25,6 +26,8 @@ import FormalConjecturesUtil
   *Vierteljschr. Naturforsch. Ges. Zürich* 88, pp. 133--142.
 * [Wa37] Wagner, K. (1937). "Über eine Eigenschaft der ebenen Komplexe." *Math. Ann.* 114,
   pp. 570--590.
+* [Go] Gonthier, G.,
+  [Formal proof of the four colour theorem in Rocq](https://github.com/rocq-community/fourcolor).
 * [RST93] Robertson, N., Seymour, P. and Thomas, R. (1993). "Hadwiger's conjecture for
   $K_6$-free graphs." *Combinatorica* 13, pp. 279--361.
 * [Ko84] Kostochka, A. V. (1984). "Lower bound of the Hadwiger number of graphs by their
@@ -35,6 +38,8 @@ import FormalConjecturesUtil
   Springer, pp. 417--437.
 -/
 
+@[expose] public section
+
 open SimpleGraph
 
 namespace HadwigerConjecture
@@ -44,7 +49,7 @@ noncomputable def hadwigerNumber {V : Type*} [Fintype V] (G : SimpleGraph V) : �
   sSup {k | (completeGraph (Fin k)).IsMinor G}
 
 /--
-**Hadwiger's conjecture (1943).**
+**Hadwiger's conjecture [Ha43].**
 
 Every finite graph $G$ with chromatic number $\chi(G) \ge k$ has the complete graph $K_k$ as a
 minor. Equivalently, $\chi(G) \le h(G)$ where $h(G)$ is the Hadwiger number.
@@ -72,13 +77,11 @@ theorem hadwiger_conjecture.variants.le_four
 /--
 **The case $k = 5$ (Wagner 1937; equivalent to the four colour theorem).**
 
-Wagner showed that the case $k = 5$ is equivalent to the four colour theorem, which was proved
-by Appel and Haken (1976) and Robertson, Sanders, Seymour and Thomas (1997).
-
-*Reference:* [Wa37].
+Wagner [Wa37] showed that the case $k = 5$ is equivalent to the four colour theorem, which was
+proved by Appel and Haken (1976) and Robertson, Sanders, Seymour and Thomas (1997).
+Gonthier [Go] formalised the four colour theorem in Rocq.
 -/
-@[category research solved, AMS 5, formal_proof using other_system at
-"https://github.com/rocq-community/fourcolor"]
+@[category research solved, AMS 5]
 theorem hadwiger_conjecture.variants.five
     {V : Type} [Fintype V] (G : SimpleGraph V)
     (h : (5 : ℕ∞) ≤ G.chromaticNumber) : (completeGraph (Fin 5)).IsMinor G := by
