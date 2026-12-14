@@ -36,8 +36,8 @@ by *Eurinardo Costa, Leon Almeida, Rudini Sampaio*
 namespace Arxiv.«2609.30302»
 
 /-- The nimber of a heap of `n` coins in Couples-are-Forever: heaps of at most two coins have
-nimber `0`, and a larger heap has the least nimber not reached by breaking it into two nonempty
-heaps of sizes `a` and `n - a`. -/
+nimber $0$, and a larger heap has the least nimber not reached by breaking it into two nonempty
+heaps of sizes `a` and $n - a$. -/
 noncomputable def grundy (n : ℕ) : ℕ :=
   if n ≤ 2 then 0 else
     sInf {m | ∀ a ∈ Finset.Ico 1 n, m ≠ grundy a ^^^ grundy (n - a)}
