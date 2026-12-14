@@ -20,11 +20,11 @@ public import FormalConjecturesUtil
 /-!
 # Sum-intersecting families of positive integers
 
-A family `ℱ` of subsets of `{1, …, n}` is *sum-intersecting* if for every `A, B ∈ ℱ` the
-intersection `A ∩ B` contains `x, y, z` (not necessarily distinct) with `x + y = z`. Berger and
-Mani conjecture that every sum-intersecting family has at most `2 ^ (n - 2)` members. This would be
-tight, as the family of all sets containing `1` and `2` shows. They prove the weaker bound
-`0.32 * 2 ^ n`.
+A family $\mathcal{F}$ of subsets of $\{1, \dots, n\}$ is *sum-intersecting* if for every
+$A, B \in \mathcal{F}$ the intersection $A \cap B$ contains $x, y, z$ (not necessarily distinct)
+with $x + y = z$. Berger and Mani conjecture that every sum-intersecting family has at most
+$2^{n - 2}$ members. This would be tight, as the family of all sets containing $1$ and $2$ shows.
+They prove the weaker bound $0.32 \cdot 2^n$.
 
 *Reference:* [On sum-intersecting families of positive integers](https://arxiv.org/abs/2304.14167)
 
@@ -37,12 +37,12 @@ by *Aaron Berger and Nitya Mani*
 namespace Arxiv.«2304.14167»
 
 /-- A family of finite sets of integers is sum-intersecting if the intersection of any two of its
-members (possibly equal) contains `x, y, z`, not necessarily distinct, with `x + y = z`. -/
+members (possibly equal) contains $x, y, z$, not necessarily distinct, with $x + y = z$. -/
 def IsSumIntersecting (ℱ : Finset (Finset ℕ)) : Prop :=
   ∀ A ∈ ℱ, ∀ B ∈ ℱ, ∃ x ∈ A ∩ B, ∃ y ∈ A ∩ B, ∃ z ∈ A ∩ B, x + y = z
 
-/-- **Berger and Mani's conjecture.** A sum-intersecting family of subsets of `{1, …, n}` has at
-most `2 ^ n / 4` members. -/
+/-- **Berger and Mani's conjecture.** A sum-intersecting family of subsets of $\{1, \dots, n\}$ has
+at most $2^n / 4$ members. -/
 @[category research open, AMS 5 11]
 theorem sum_intersecting_card_le (n : ℕ) (ℱ : Finset (Finset ℕ))
     (hsub : ℱ ⊆ (Finset.Icc 1 n).powerset) (h : IsSumIntersecting ℱ) :
