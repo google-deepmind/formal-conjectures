@@ -73,7 +73,8 @@ theorem erdos_860 : (fun n ↦ (h n : ℝ)) =Θ[atTop] erdos_860.answer := by
 Erdős and Pomerance [ErPo80] proved that
 $$h(n) \ll \frac{n^{3/2}}{(\log n)^{1/2}}.$$
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000054"]
 theorem erdos_860.variants.erdos_pomerance_upper :
     (fun n : ℕ ↦ (h n : ℝ)) =O[atTop]
       fun n : ℕ ↦ (n : ℝ) ^ (3 / 2 : ℝ) / Real.sqrt (Real.log n) := by
