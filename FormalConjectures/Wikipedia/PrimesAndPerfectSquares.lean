@@ -37,8 +37,8 @@ theorem infinite_prime_sq_add_one :
   sorry
 
 /--
-Iwaniec (1978): infinitely many `n` have `n^2 + 1` with at most two prime factors, counted
-with multiplicity, i.e. `Ω (n^2 + 1) ≤ 2`.
+Iwaniec (1978): infinitely many $n$ have $n^2 + 1$ with at most two prime factors, counted
+with multiplicity, i.e. $\Omega(n^2 + 1) \le 2$.
 
 [Iw78] Iwaniec, H., "Almost-primes represented by quadratic polynomials", Invent. Math. 47
 (1978), 171-188.
