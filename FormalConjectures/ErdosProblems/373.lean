@@ -49,12 +49,14 @@ only finitely many solutions.
 theorem erdos_373 : S.Finite := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Show that if `P(n(n+1)) / log n → ∞` where `P(m)` denotes the largest prime factor of `m`, then
 the equation `n!=a_1!a_2!···a_k!`, with `n−1 > a_1 ≥ a_2 ≥ ··· ≥ a_k`, has only
 finitely many solutions.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/5e9691302d507289225a930e4e82f1e0e48907ab/proofs/Erdos373_MaxPrimeFac_PaperLib/Bridge_Erdos373_MaxPrimeFac.lean"]
 theorem erdos_373.variants.of_limit
     (H : Filter.atTop.Tendsto (fun (n : ℕ) => (n*(n+1)).maxPrimeFac / (n : ℝ).log) Filter.atTop) :
     S.Finite := by
@@ -66,12 +68,14 @@ theorem erdos_373.variants.of_limit
 -- The referenced material (Theorem 2 of https://users.renyi.hu/~p_erdos/1976-39.pdf), shows
 -- that no non-trivial solutions hold for any `n` with `n > n_0` and `P(n(n - 1)) > 4 log n`.
 -- So for finiteness, it is enough to assume the inequality holds for sufficiently large `n`.
+set_option linter.style.formal_proof_palomar false in
 /--
 Show that if `P(n(n−1)) > 4 log n` for large enough `n`, where `P(m)` denotes the
 largest prime factor of `m`, then the equation `n!=a_1!a_2!···a_k!`, with
 `n−1 > a_1 ≥ a_2 ≥ ··· ≥ a_k`, has only finitely many solutions.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/5e9691302d507289225a930e4e82f1e0e48907ab/proofs/Erdos373_MaxPrimeFac_PaperLib/Bridge_Erdos373_MaxPrimeFac.lean"]
 theorem erdos_373.variants.of_lower_bound
     (H : ∀ᶠ (n : ℕ) in Filter.atTop, 4*(n : ℝ).log < (n*(n-1 : ℕ)).maxPrimeFac) :
     S.Finite := by
