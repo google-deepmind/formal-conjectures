@@ -22,7 +22,7 @@ public import FormalConjecturesUtil
 
 For an irreducible polynomial $f \in \mathbb{Z}[X]$ of degree $d \ge 2$, Cilleruelo conjectured that
 $\log \operatorname{lcm}(f(1), \dots, f(N)) \sim (d - 1) N \log N$ as $N \to \infty$. He proved this
-for $d = 2$. The upper bound holds for every `d` by his argument, but the asymptotic is open for
+for $d = 2$. The upper bound holds for every $d$ by his argument, but the asymptotic is open for
 every $d > 2$. The paper studies the analogue for polynomials over $\mathbb{F}_q[T]$.
 
 *Reference:* [The Least Common Multiple of Polynomial Values over Function Fields](https://arxiv.org/abs/2310.04164)
