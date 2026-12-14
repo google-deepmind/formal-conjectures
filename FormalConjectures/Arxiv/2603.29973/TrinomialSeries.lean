@@ -19,11 +19,11 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# Series for `1 / π` with generalized central trinomial coefficients
+# Series for $1 / \pi$ with generalized central trinomial coefficients
 
-The generalized central trinomial coefficient `T_n(b, c)` is the coefficient of `x ^ n` in
-`(x ^ 2 + b * x + c) ^ n`. Sun conjectures three series for `1 / π` of a new type that involve
-`binom (2 k) k * T_k(b, c) * T_{2 k}(b', c')`, together with integrality statements for the
+The generalized central trinomial coefficient $T_n(b, c)$ is the coefficient of $x^n$ in
+$(x^2 + b \cdot x + c)^n$. Sun conjectures three series for $1 / \pi$ of a new type that involve
+$\binom{2k}{k} \cdot T_k(b, c) \cdot T_{2k}(b', c')$, together with integrality statements for the
 partial sums of the first two.
 
 *Reference:* [arxiv/2603.29973](https://arxiv.org/abs/2603.29973)
@@ -38,8 +38,8 @@ open scoped Real
 
 namespace Arxiv.«2603.29973»
 
-/-- The generalized central trinomial coefficient `T_n(b, c)`: the coefficient of `x ^ n` in
-`(x ^ 2 + b * x + c) ^ n`. -/
+/-- The generalized central trinomial coefficient $T_n(b, c)$: the coefficient of $x^n$ in
+$(x^2 + b \cdot x + c)^n$. -/
 noncomputable def T (n : ℕ) (b c : ℤ) : ℤ :=
   ((X ^ 2 + C b * X + C c : ℤ[X]) ^ n).coeff n
 
@@ -67,8 +67,8 @@ theorem series_three : HasSum
     (43 * √101 / (75 * π)) := by
   sorry
 
-/-- Part of Conjecture 2.2 (i): for `n > 1` the partial sum of the first series, divided by
-`n * binom (2 n) n`, is a positive integer. The first `n` terms are scaled by `76 ^ (2 (n - 1))`
+/-- Part of Conjecture 2.2 (i): for $n > 1$ the partial sum of the first series, divided by
+$n \cdot \binom{2n}{n}$, is a positive integer. The first `n` terms are scaled by $76^{2 (n - 1)}$
 before the binomial normalization. -/
 @[category research open, AMS 11]
 theorem integrality_one (n : ℕ) (hn : 1 < n) : ∃ z : ℤ, 0 < z ∧
@@ -77,9 +77,9 @@ theorem integrality_one (n : ℕ) (hn : 1 < n) : ∃ z : ℤ, 0 < z ∧
     (n * Nat.centralBinom n : ℤ) * z := by
   sorry
 
-/-- Part of Conjecture 2.3 (i): for `n > 0` the alternating partial sum of the second series,
-divided by `2 * n * binom (2 n) n`, is a positive integer. The first `n` terms are scaled by
-`85 ^ (2 (n - 1))` before the binomial normalization. -/
+/-- Part of Conjecture 2.3 (i): for $n > 0$ the alternating partial sum of the second series,
+divided by $2 \cdot n \cdot \binom{2n}{n}$, is a positive integer. The first `n` terms are scaled by
+$85^{2 (n - 1)}$ before the binomial normalization. -/
 @[category research open, AMS 11]
 theorem integrality_two (n : ℕ) (hn : 0 < n) : ∃ z : ℤ, 0 < z ∧
     ∑ k ∈ Finset.range n, (-1 : ℤ) ^ k * (585 * k + 136) * 85 ^ (2 * (n - 1 - k)) *
