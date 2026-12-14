@@ -30,14 +30,14 @@ by *Louis Esperet, Sébastien Julliot, Arnaud de Mesmay*
 namespace Arxiv.«2106.12322»
 
 /-- The unit-disk graph of a family of points `p` in the Euclidean plane: two distinct vertices
-are adjacent when their points are at distance at most `1`. -/
+are adjacent when their points are at distance at most $1$. -/
 def unitDiskGraph {V : Type*} (p : V → EuclideanSpace ℝ (Fin 2)) : SimpleGraph V :=
   SimpleGraph.fromRel fun u v => dist (p u) (p v) ≤ 1
 
 /-- **Conjecture 1.7** (Esperet–Julliot–de Mesmay). Every unit-disk graph `G` has average degree
-at most `4 ω(G)`, where `ω(G)` is the clique number. The average degree is the sum of the
+at most $4 \omega(G)$, where $\omega(G)$ is the clique number. The average degree is the sum of the
 degrees divided by the number of vertices, so the statement is written without division. The
-paper proves the weaker bound `5.68 ω(G)` and notes that the constant `4` would be best
+paper proves the weaker bound $5.68 \omega(G)$ and notes that the constant $4$ would be best
 possible. -/
 @[category research open, AMS 5 52]
 theorem average_degree_unitDiskGraph_le {V : Type*} [Fintype V]
