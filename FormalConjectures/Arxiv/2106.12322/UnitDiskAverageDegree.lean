@@ -34,7 +34,7 @@ are adjacent when their points are at distance at most $1$. -/
 def unitDiskGraph {V : Type*} (p : V → EuclideanSpace ℝ (Fin 2)) : SimpleGraph V :=
   SimpleGraph.fromRel fun u v => dist (p u) (p v) ≤ 1
 
-/-- **Conjecture 1.7** (Esperet–Julliot–de Mesmay). Every unit-disk graph `G` has average degree
+/-- **Conjecture 1.7** (Esperet–Julliot–de Mesmay). Every unit-disk graph $G$ has average degree
 at most $4 \omega(G)$, where $\omega(G)$ is the clique number. The average degree is the sum of the
 degrees divided by the number of vertices, so the statement is written without division. The
 paper proves the weaker bound $5.68 \omega(G)$ and notes that the constant $4$ would be best
