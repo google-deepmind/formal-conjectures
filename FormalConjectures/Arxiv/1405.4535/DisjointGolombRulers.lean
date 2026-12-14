@@ -33,8 +33,8 @@ $H(I,J)$ positive integers contains such a family.
   Conjectures 1, 2, 3 and 5.
 
 The declarations for Conjectures 2, 3 and 5 below share the predicates of Conjecture 1. A family
-is *regular* when the ambient interval of the family has size `I * J`, so the equality
-`H(I,J) = I * J` says that a regular family exists.
+is *regular* when the ambient interval of the family has size $I \cdot J$, so the equality
+$H(I,J) = I \cdot J$ says that a regular family exists.
 -/
 
 @[expose] public section
