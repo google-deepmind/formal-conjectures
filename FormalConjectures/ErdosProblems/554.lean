@@ -119,7 +119,8 @@ Bondy and Erdős [BoEr73] and Erdős and Graham [ErGr75] proved the lower bound
 $$n2^k+1\leq R_k(C_{2n+1})$$
 for all $n, k \geq 1$. The condition $k \geq 1$ excludes the junk value $R_0(G) = 2$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_554.variants.lower_bound :
     ∀ n : ℕ, 1 ≤ n → ∀ k : ℕ, 1 ≤ k →
       n * 2 ^ k + 1 ≤ multicolourGraphRamsey k (cycleGraph (2 * n + 1)) := by
@@ -130,7 +131,8 @@ Erdős and Graham [ErGr75] (see also [BoEr73]) proved the upper bound
 $$R_k(C_{2n+1})\leq 2n(k+2)!$$
 for all $n, k \geq 1$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_554.variants.upper_bound :
     ∀ n : ℕ, 1 ≤ n → ∀ k : ℕ, 1 ≤ k →
       multicolourGraphRamsey k (cycleGraph (2 * n + 1)) ≤ 2 * n * (k + 2).factorial := by
@@ -142,7 +144,8 @@ $$R_k(C_{2n+1}) \leq (4n-2)^k k^{k/n}+1$$
 for all $n, k \geq 1$. For $n \geq 2$ this improves the upper bound in
 `Erdos554.erdos_554.variants.upper_bound`, since $k^{k/n}$ grows much more slowly than $(k+2)!$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_554.variants.acjmr :
     ∀ n : ℕ, 1 ≤ n → ∀ k : ℕ, 1 ≤ k →
       (multicolourGraphRamsey k (cycleGraph (2 * n + 1)) : ℝ) ≤
@@ -155,7 +158,8 @@ $$R_k(C_{2n+1}) > 2n(2+c_n)^{k-1}$$
 for all sufficiently large $k$. So the lower bound in `Erdos554.erdos_554.variants.lower_bound`
 is not sharp for fixed $n$ and large $k$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_554.variants.day_johnson :
     ∀ n : ℕ, 1 ≤ n → ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
       (2 * n : ℝ) * (2 + c) ^ (k - 1) <

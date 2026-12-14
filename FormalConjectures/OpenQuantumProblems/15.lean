@@ -141,6 +141,50 @@ theorem IsAbsolutelySeparable.isAbsolutelyPPT {ρ : Matrix (n × m) (n × m) ℂ
     (h : IsAbsolutelySeparable ρ) : IsAbsolutelyPPT ρ :=
   fun U hU => (h U hU).isPPT
 
+/-- The projector onto a coordinate basis vector is a density matrix. -/
+@[category API, AMS 15 81]
+theorem isDensityMatrix_single_diag_one {ι : Type*} [Fintype ι] [DecidableEq ι] (u : ι) :
+    IsDensityMatrix (Matrix.single u u (1 : ℂ)) := by
+  refine ⟨?_, Matrix.trace_single_eq_same _ _⟩
+  rw [← Matrix.diagonal_single]
+  exact Matrix.posSemidef_diagonal_iff.mpr fun j => by
+    by_cases h : u = j <;> simp [h, eq_comm]
+
+/-- A diagonal density matrix in a product basis is separable. -/
+@[category API, AMS 15 81]
+theorem IsDensityMatrix.isSeparable_diagonal {f : n × m → ℂ}
+    (hρ : IsDensityMatrix (Matrix.diagonal f)) : IsSeparable (Matrix.diagonal f) := by
+  have hf : ∀ i, 0 ≤ f i := Matrix.posSemidef_diagonal_iff.mp hρ.1
+  have hcast (i : n × m) : ((f i).re : ℂ) = f i :=
+    Complex.ext rfl ((Complex.nonneg_iff.mp (hf i)).2)
+  let e := (Fintype.equivFin (n × m)).symm
+  refine ⟨Fintype.card (n × m), fun j => (f (e j)).re,
+    fun j => Matrix.single (e j).1 (e j).1 1, fun j => Matrix.single (e j).2 (e j).2 1,
+    fun j => (Complex.nonneg_iff.mp (hf (e j))).1, ?_, fun j => isDensityMatrix_single_diag_one (e j).1,
+    fun j => isDensityMatrix_single_diag_one (e j).2, ?_⟩
+  · rw [e.sum_comp (fun i => (f i).re)]
+    simpa [Matrix.trace, Complex.re_sum] using congrArg Complex.re hρ.2
+  · have hs (i : n × m) : (f i).re • (1 : ℂ) = f i := by
+      simpa only [Complex.real_smul, mul_one] using hcast i
+    simp only [Matrix.single_kronecker_single, one_mul, Matrix.smul_single, hs]
+    change Matrix.diagonal f = ∑ i, Matrix.single (e i) (e i) (f (e i))
+    rw [e.sum_comp (fun j => Matrix.single j j (f j))]
+    exact (Matrix.sum_single_eq_diagonal f).symm
+
+/-- A scalar density matrix is absolutely separable. -/
+@[category textbook, AMS 15 81]
+theorem IsDensityMatrix.isAbsolutelySeparable_smul_one {c : ℝ}
+    (hρ : IsDensityMatrix (c • (1 : Matrix (n × m) (n × m) ℂ))) :
+    IsAbsolutelySeparable (c • (1 : Matrix (n × m) (n × m) ℂ)) := by
+  intro U hU
+  rw [Matrix.mul_smul, Matrix.smul_mul, mul_one, Matrix.mem_unitaryGroup_iff.mp hU]
+  have he : c • (1 : Matrix (n × m) (n × m) ℂ) =
+      Matrix.diagonal (fun _ : n × m => (c : ℂ)) := by
+    ext i j
+    by_cases h : i = j <;> simp [Complex.real_smul, h]
+  rw [he] at hρ ⊢
+  exact hρ.isSeparable_diagonal
+
 /--
 **Open Quantum Problem 15, absolute PPT versus absolute separability.** Is every absolutely PPT
 state on $\mathbb{C}^N \otimes \mathbb{C}^M$ absolutely separable?

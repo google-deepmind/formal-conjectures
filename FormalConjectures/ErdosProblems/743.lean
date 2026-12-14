@@ -111,7 +111,8 @@ path.
 Here a star on `Fin k` is `starGraph c` for a centre `c`, and a path is a graph isomorphic to
 `pathGraph k`.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_743.variants.stars_or_paths (n : ℕ) (T : (k : ℕ) → SimpleGraph (Fin k))
     (hT : ∀ k ∈ Set.Icc 2 n, (T k).IsTree ∧
       ((∃ c : Fin k, T k = starGraph c) ∨ Nonempty (T k ≃g pathGraph k))) :
@@ -125,7 +126,8 @@ or if all the trees are stars or paths. This variant is the first case.
 Here a star on `Fin k` is `starGraph c` for a centre `c`. The two trees that may fail to be
 stars are $T_a$ and $T_b$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_743.variants.all_but_two_stars (n : ℕ) (T : (k : ℕ) → SimpleGraph (Fin k))
     (hT : ∀ k ∈ Set.Icc 2 n, (T k).IsTree)
     (hstar : ∃ a b : ℕ, ∀ k ∈ Set.Icc 2 n, k ≠ a → k ≠ b → ∃ c : Fin k, T k = starGraph c) :
