@@ -26,8 +26,12 @@ public import FormalConjecturesUtil
   graph*. Combinatorica 5 (1985), 295-300.
 - [NSS24] Nguyen, T., Scott, A. and Seymour, P., *On a problem of El-Zahar and Erdős*.
   J. Combin. Theory Ser. B 165 (2024), 211-222. [arXiv:2303.13449](https://arxiv.org/abs/2303.13449)
+- [Ka26] Kawane, R. R., *Exact Sharp Four-Colorability for All Odd Girth $g \ge 7$,
+  Projective-Planar Sharpness, and Structural Reductions for Erdős Problem #1111* (Version 4).
+  Zenodo (2026), [10.5281/zenodo.25208040](https://doi.org/10.5281/zenodo.25208040).
 - [Wa80b] Wagon, S., *A bound on the chromatic number of graphs without certain induced
   subgraphs*. J. Combin. Theory Ser. B 29 (1980), 345-346.
+- [Yo96] Youngs, D. A., *4-chromatic projective graphs*. J. Graph Theory 21(2) (1996), 219-227.
 -/
 
 @[expose] public section
@@ -118,6 +122,37 @@ theorem erdos_1111.variants.nguyen_scott_seymour :
           ∃ A B : Set V, Anticomplete G A B ∧
             A.Nonempty ∧ (∀ v ∈ A, c ≤ (A ∩ G.neighborSet v).ncard) ∧
             (c : ℕ∞) ≤ (G.induce B).chromaticNumber := by
+  sorry
+
+/--
+Kawane [Ka26] proved that for every finite graph $G$ of odd girth at least $7$ (i.e., containing no
+odd cycle of length $< 7$), $\chi(G) \ge 5$ guarantees two anticomplete $3$-chromatic induced
+subgraphs, so $d_7(3, 3) \le 5$.
+-/
+@[category research solved, AMS 5]
+theorem erdos_1111.variants.three_three_odd_girth_ge_seven :
+    ∀ (V : Type*) [Finite V] (G : SimpleGraph V),
+      5 ≤ G.chromaticNumber →
+      (∀ (v : V) (c : G.Walk v v), c.IsCycle → Odd c.length → 7 ≤ c.length) →
+        ∃ A B : Set V, Anticomplete G A B ∧
+          3 ≤ (G.induce A).chromaticNumber ∧ 3 ≤ (G.induce B).chromaticNumber := by
+  sorry
+
+/--
+Kawane [Ka26] proved that the bound $d_g(3, 3) \le 5$ is sharp for every odd girth
+$g = 2r + 1 \ge 7$: the generalized Mycielskian $M_r(C_{2r+1})$ embeds as a non-bipartite
+quadrangulation of $\mathbb{R}P^2$, hence has odd girth $2r + 1$, chromatic number $4$ by
+Youngs [Yo96], and no two anticomplete $3$-chromatic induced subgraphs.
+-/
+@[category research solved, AMS 5]
+theorem erdos_1111.variants.three_three_odd_girth_sharp :
+    ∀ r : ℕ, 3 ≤ r →
+      ∃ (n : ℕ) (G : SimpleGraph (Fin n)),
+        G.chromaticNumber = 4 ∧
+        (∀ (v : Fin n) (c : G.Walk v v), c.IsCycle → Odd c.length → 2 * r + 1 ≤ c.length) ∧
+        (∃ (v : Fin n) (c : G.Walk v v), c.IsCycle ∧ c.length = 2 * r + 1) ∧
+        ¬ ∃ A B : Set (Fin n), Anticomplete G A B ∧
+          3 ≤ (G.induce A).chromaticNumber ∧ 3 ≤ (G.induce B).chromaticNumber := by
   sorry
 
 end Erdos1111
