@@ -21,11 +21,13 @@ public import FormalConjecturesUtil
 /-!
 # Maximum diversity of intersecting families
 
-The *diversity* of a family `ℱ` is `γ(ℱ) = |ℱ| - Δ(ℱ)`, where `Δ(ℱ)` is the largest number of
-members of `ℱ` that contain a common point. Frankl and Wang conjectured that every intersecting
-family `ℱ` of `k`-subsets of `[n]` with `n > 4 k` satisfies `γ(ℱ) ≤ C(n - 3, k - 2)`. Frankl and
-Wang proved this for `n > 10 k`, and the paper below proves it for `n ≥ 4 k` when `n ≥ 6000`,
-so the conjecture remains open for `4 k < n < 6000` with `n ≤ 10 k`.
+The *diversity* of a family $\mathcal{F}$ is
+$\gamma(\mathcal{F}) = |\mathcal{F}| - \Delta(\mathcal{F})$, where $\Delta(\mathcal{F})$ is the
+largest number of members of $\mathcal{F}$ that contain a common point. Frankl and Wang conjectured
+that every intersecting family $\mathcal{F}$ of `k`-subsets of $[n]$ with $n > 4 k$ satisfies
+$\gamma(\mathcal{F}) \le C(n - 3, k - 2)$. Frankl and Wang proved this for $n > 10 k$, and the paper
+below proves it for $n \ge 4 k$ when $n \ge 6000$, so the conjecture remains open for
+$4 k < n < 6000$ with $n \le 10 k$.
 
 *Reference:* [arxiv/2612.08871](https://arxiv.org/abs/2612.08871)
 **Maximum diversity of intersecting families**
@@ -35,14 +37,15 @@ so the conjecture remains open for `4 k < n < 6000` with `n ≤ 10 k`.
 
 namespace Arxiv.«2612.08871»
 
-/-- The diversity `γ(ℱ) = |ℱ| - Δ(ℱ)` of a family `ℱ` of subsets of `[n]`, where `Δ(ℱ)` is the
-largest number of members of `ℱ` that contain a common point. -/
+/-- The diversity $\gamma(\mathcal{F}) = |\mathcal{F}| - \Delta(\mathcal{F})$ of a family
+$\mathcal{F}$ of subsets of $[n]$, where $\Delta(\mathcal{F})$ is the largest number of members of
+$\mathcal{F}$ that contain a common point. -/
 def diversity {n : ℕ} (ℱ : Finset (Finset (Fin n))) : ℕ :=
   ℱ.card - Finset.univ.sup fun x => (ℱ.filter (x ∈ ·)).card
 
 /--
-The conjecture of Frankl and Wang: if `n > 4 k` and `ℱ` is an intersecting family of `k`-subsets
-of `[n]`, then `γ(ℱ) ≤ C(n - 3, k - 2)`.
+The conjecture of Frankl and Wang: if $n > 4 k$ and $\mathcal{F}$ is an intersecting family of
+`k`-subsets of $[n]$, then $\gamma(\mathcal{F}) \le C(n - 3, k - 2)$.
 -/
 @[category research open, AMS 5]
 theorem diversity_le_choose (n k : ℕ) (hk : 2 ≤ k) (hn : 4 * k < n)
