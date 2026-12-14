@@ -18,6 +18,7 @@ module
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.Combinatorics.SimpleGraph.Diam
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence
 
 @[expose] public section
 
@@ -74,12 +75,12 @@ lemma card_leaves_le_Ls {G T : SimpleGraph α} [DecidableRel G.Adj] [DecidableRe
       exact ⟨trivial, (hdeg v _).trans hv⟩
 
 /-- A connected finite graph `G` admits a breadth-first spanning tree `T ≤ G` rooted at any vertex
-`v₀`: every `u ≠ v₀` has a parent `p` with `G.dist v₀ p + 1 = G.dist v₀ u`, and every `w ≠ v₀`
-attaining `G.eccent v₀` is a leaf of `T`. -/
+`v₀`: every `u ≠ v₀` has a parent `p` adjacent in `T` with `G.dist v₀ p + 1 = G.dist v₀ u`, and
+every `w ≠ v₀` attaining `G.eccent v₀` is a leaf of `T`. -/
 lemma Connected.exists_bfs_spanningTree {G : SimpleGraph α} (h : G.Connected) (v₀ : α) :
     ∃ (T : SimpleGraph α) (_ : DecidableRel T.Adj),
       T ≤ G ∧ T.IsTree ∧
-      (∀ u : α, u ≠ v₀ → ∃ p : α, G.Adj u p ∧ G.dist v₀ p + 1 = G.dist v₀ u) ∧
+      (∀ u : α, u ≠ v₀ → ∃ p : α, T.Adj u p ∧ G.dist v₀ p + 1 = G.dist v₀ u) ∧
       (∀ w : α, w ≠ v₀ → (G.dist v₀ w : ℕ∞) = G.eccent v₀ → T.degree w = 1) := by
   classical
   have hpar_ex : ∀ u : α, u ≠ v₀ → ∃ p : α, G.Adj u p ∧ G.dist v₀ p + 1 = G.dist v₀ u := by
@@ -163,7 +164,8 @@ lemma Connected.exists_bfs_spanningTree {G : SimpleGraph α} (h : G.Connected) (
           · rfl
           · have := hpar_dist h0; rw [h1] at this; omega
         exact hxy (hpx.symm.trans hpy)
-  refine ⟨T, inferInstance, hTG, ⟨hT_conn, hT_acyc⟩, hpar_ex, fun w hne hw_ecc => ?_⟩
+  refine ⟨T, inferInstance, hTG, ⟨hT_conn, hT_acyc⟩,
+    fun u hu => ⟨parent u, Or.inl ⟨hu, rfl⟩, hpar_dist hu⟩, fun w hne hw_ecc => ?_⟩
   have hnb : T.neighborFinset w = {parent w} := by
     ext y
     simp only [mem_neighborFinset, Finset.mem_singleton]
@@ -179,5 +181,37 @@ lemma Connected.exists_bfs_spanningTree {G : SimpleGraph α} (h : G.Connected) (
     · rintro rfl; exact Or.inl ⟨hne, rfl⟩
   rw [← T.card_neighborFinset_eq_degree w, hnb, Finset.card_singleton]
 
+omit [DecidableEq α] in
+/-- Every pendant vertex of `G` is a leaf of any spanning tree `T ≤ G`. -/
+lemma degree_eq_one_of_le_of_isTree {G T : SimpleGraph α} [DecidableRel G.Adj] [DecidableRel T.Adj]
+    (hTG : T ≤ G) (hT : T.IsTree) {w : α} (h1 : G.degree w = 1) : T.degree w = 1 := by
+  have hle : T.degree w ≤ 1 := h1 ▸ SimpleGraph.degree_le_of_le hTG
+  obtain ⟨y, hy⟩ := Finset.card_pos.mp (by rw [G.card_neighborFinset_eq_degree w, h1]; decide)
+  obtain ⟨_ | ⟨hadj, _⟩⟩ := hT.connected w y
+  · exact absurd rfl ((G.mem_neighborFinset _ _).mp hy).ne
+  · have : 0 < T.degree w := Finset.card_pos.mpr ⟨_, (T.mem_neighborFinset _ _).mpr hadj⟩
+    omega
+
+/-- Twice the number of internal edges in `S` is at most the square of the number of non-isolated
+vertices of `G[S]`. -/
+lemma two_mul_card_internalEdges_le_sq (G : SimpleGraph α) [DecidableRel G.Adj] (S : Finset α) :
+    2 * (internalEdges G S).card ≤ (S.filter fun w => ∃ u ∈ S, G.Adj w u).card ^ 2 := by
+  classical
+  let R' := S.filter fun w => ∃ u ∈ S, G.Adj w u
+  let H := G.induce (R' : Set α)
+  have hsub : internalEdges G S ⊆ H.edgeFinset.image (Sym2.map Subtype.val) := by
+    intro e he
+    obtain ⟨heG, heS⟩ := Finset.mem_filter.mp he
+    induction e using Sym2.ind with | _ a b =>
+      have hadj : G.Adj a b := G.mem_edgeFinset.mp heG
+      exact Finset.mem_image.mpr ⟨s(⟨a, Finset.mem_filter.mpr ⟨heS (by simp), b, heS (by simp),
+        hadj⟩⟩, ⟨b, Finset.mem_filter.mpr ⟨heS (by simp), a, heS (by simp), hadj.symm⟩⟩),
+        H.mem_edgeFinset.mpr hadj, rfl⟩
+  calc 2 * (internalEdges G S).card
+      ≤ 2 * H.edgeFinset.card :=
+        Nat.mul_le_mul_left 2 ((Finset.card_le_card hsub).trans Finset.card_image_le)
+    _ = ∑ x : R', H.degree x := H.sum_degrees_eq_twice_card_edges.symm
+    _ ≤ ∑ _x : R', Fintype.card R' := Finset.sum_le_sum fun _ _ => Finset.card_le_univ _
+    _ = R'.card ^ 2 := by simp [sq]
 
 end SimpleGraph

@@ -24,10 +24,11 @@ public import FormalConjecturesUtil
 [E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
 
 The register (last updated 2 December 2026) listed this conjecture as open. It is true: taking a
-breadth-first spanning tree `T` rooted at a center `v₀` attaining the maximum in the right-hand
-side, every pendant vertex of `G` and every non-isolated vertex of `G[R(v₀)]` is a leaf of `T`,
-and those two sets are disjoint because every non-isolated vertex of `G[R(v₀)]` has a neighbour in
-`R(v₀)` and a parent at distance `rad(G) - 1`. By handshaking, `2 * |E(R(v₀))| ≤ |R'(v₀)|²`.
+breadth-first spanning tree $T$ rooted at a center $v_0$ attaining the maximum on the right-hand
+side, every pendant vertex of $G$ and every non-isolated vertex of $G[R(v_0)]$ is a leaf of $T$,
+and those two sets are disjoint because every non-isolated vertex of $G[R(v_0)]$ has a neighbour in
+$R(v_0)$ and a parent in $T$ at distance $\operatorname{rad}(G) - 1$. By handshaking,
+$2 |E(R(v_0))| \le |R'(v_0)|^2$.
 -/
 
 @[expose] public section
@@ -76,7 +77,7 @@ theorem conjecture157 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected
         exact_mod_cast (Finset.mem_filter.mp hwR).2.trans (Finset.mem_filter.mp huR).2.symm
       rw [hEq] at hpdist; omega
     have hsub : ({p, u} : Finset α) ⊆ G.neighborFinset w := by
-      simp [Finset.insert_subset_iff, hpadj, hadj]
+      simp [Finset.insert_subset_iff, hTG hpadj, hadj]
     have h2 : 2 ≤ G.degree w := (Finset.card_pair hpu).symm.trans_le <|
       (Finset.card_le_card hsub).trans_eq (G.card_neighborFinset_eq_degree w)
     have h1 : G.degree w = 1 := (Finset.mem_filter.mp hwp).2
@@ -85,13 +86,7 @@ theorem conjecture157 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected
     intro w hw
     refine Finset.mem_filter.mpr ⟨Finset.mem_univ w, ?_⟩
     rcases Finset.mem_union.mp hw with hwp | hwR'
-    · have h1 : G.degree w = 1 := (Finset.mem_filter.mp hwp).2
-      have hle : T.degree w ≤ 1 := h1 ▸ SimpleGraph.degree_le_of_le hTG
-      obtain ⟨y, hy⟩ := Finset.card_pos.mp (by rw [G.card_neighborFinset_eq_degree w, h1]; decide)
-      obtain ⟨_ | ⟨hadj, _⟩⟩ := hT.connected w y
-      · exact absurd rfl ((G.mem_neighborFinset _ _).mp hy).ne
-      · have : 0 < T.degree w := Finset.card_pos.mpr ⟨_, (T.mem_neighborFinset _ _).mpr hadj⟩
-        omega
+    · exact degree_eq_one_of_le_of_isTree hTG hT (Finset.mem_filter.mp hwp).2
     · exact hfar w (hR'_ne w hwR')
         ((Finset.mem_filter.mp (Finset.mem_filter.mp hwR').1).2.trans hv₀.symm)
   have hcard : ((pendantVertices G).card : ℝ) + R'.card ≤ Ls G := by
@@ -103,23 +98,7 @@ theorem conjecture157 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected
   have hsqrt : Real.sqrt (2 * (maxE : ℝ)) ≤ R'.card := by
     dsimp only [maxE]; rw [hmaxE]
     refine Real.sqrt_le_iff.mpr ⟨Nat.cast_nonneg _, ?_⟩
-    let H := G.induce (R' : Set α)
-    have hsub : internalEdges G (R v₀) ⊆ H.edgeFinset.image (Sym2.map Subtype.val) := by
-      intro e he
-      obtain ⟨heG, heR⟩ := Finset.mem_filter.mp he
-      induction e using Sym2.ind with | _ a b =>
-        have hadj : G.Adj a b := G.mem_edgeFinset.mp heG
-        exact Finset.mem_image.mpr ⟨s(⟨a, Finset.mem_filter.mpr ⟨heR (by simp), b, heR (by simp),
-          hadj⟩⟩, ⟨b, Finset.mem_filter.mpr ⟨heR (by simp), a, heR (by simp), hadj.symm⟩⟩),
-          H.mem_edgeFinset.mpr hadj, rfl⟩
-    have h2e : 2 * (internalEdges G (R v₀)).card ≤ R'.card ^ 2 := calc
-      2 * (internalEdges G (R v₀)).card
-          ≤ 2 * H.edgeFinset.card :=
-            Nat.mul_le_mul_left 2 ((Finset.card_le_card hsub).trans Finset.card_image_le)
-      _ = ∑ x : R', H.degree x := H.sum_degrees_eq_twice_card_edges.symm
-      _ ≤ ∑ _x : R', Fintype.card R' := Finset.sum_le_sum fun _ _ => Finset.card_le_univ _
-      _ = R'.card ^ 2 := by simp [sq]
-    exact_mod_cast h2e
+    exact_mod_cast two_mul_card_internalEdges_le_sq G (R v₀)
   exact (add_le_add le_rfl hsqrt).trans hcard
 
 end WrittenOnTheWallII.GraphConjecture157
