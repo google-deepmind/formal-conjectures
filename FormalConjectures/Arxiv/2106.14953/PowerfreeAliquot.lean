@@ -29,16 +29,16 @@ by *Paul Pollack, Akash Singha Roy*
 
 namespace Arxiv.«2106.14953»
 
-/-- A natural number `n` is `k`-free if no integer `m > 1` has `m ^ k ∣ n`. -/
+/-- A natural number `n` is `k`-free if no integer $m > 1$ has $m^k \mid n$. -/
 def IsKFree (k n : ℕ) : Prop := ∀ m : ℕ, 1 < m → ¬ m ^ k ∣ n
 
 /-- The sum of the proper divisors of `n`. -/
 def aliquot (n : ℕ) : ℕ := ∑ d ∈ n.properDivisors, d
 
-/-- **Conjecture 1.1** (Pollack–Singha Roy), cases `k = 2` and `k = 3`. For `k = 2` or `k = 3`,
-the number `n` is `k`-free if and only if `s(n)` is `k`-free, on a set of natural density `1`,
-where `s(n)` is the sum of the proper divisors of `n`. Pollack and Singha Roy prove the same
-statement for every `k ≥ 4`, so the conjecture is open only for `k = 2` and `k = 3`. -/
+/-- **Conjecture 1.1** (Pollack–Singha Roy), cases $k = 2$ and $k = 3$. For $k = 2$ or $k = 3$,
+the number `n` is `k`-free if and only if $s(n)$ is `k`-free, on a set of natural density $1$,
+where $s(n)$ is the sum of the proper divisors of `n`. Pollack and Singha Roy prove the same
+statement for every $k \ge 4$, so the conjecture is open only for $k = 2$ and $k = 3$. -/
 @[category research open, AMS 11]
 theorem powerfree_iff_aliquot_powerfree_of_two_three (k : ℕ) (hk : k = 2 ∨ k = 3) :
     {n : ℕ | IsKFree k n ↔ IsKFree k (aliquot n)}.HasDensity 1 := by
