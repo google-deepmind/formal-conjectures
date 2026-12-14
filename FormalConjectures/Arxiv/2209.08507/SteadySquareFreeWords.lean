@@ -39,7 +39,7 @@ def IsSteady {α : Type*} (w : List α) : Prop :=
   IsSquareFreeWord w ∧ ∀ i : ℕ, IsSquareFreeWord (w.eraseIdx i)
 
 /--
-**Conjecture 1.** For every sequence of alphabets $A_0, A_1, \dots$ of size $4$ and every `n`, there
+**Conjecture 1.** For every sequence of alphabets $A_0, A_1, \dots$ of size $4$ and every $n$, there
 is a steady word $w_0 w_1 \cdots w_{n-1}$ with $w_i \in A_i$ for all $i < n$.
 
 The paper proves this when every alphabet has at least $7$ letters, and also that there are
