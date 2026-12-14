@@ -21,13 +21,13 @@ public import FormalConjecturesUtil
 /-!
 # Daykin's minimum degree conjecture
 
-A family $\mathcal{F}$ of subsets of an `n`-element set `X` is *`r`-wise union* if no `r` members of
-$\mathcal{F}$ (repetitions allowed) have union `X`. It is *covering* if its members have union `X`.
+A family $\mathcal{F}$ of subsets of an $n$-element set $X$ is *$r$-wise union* if no $r$ members of
+$\mathcal{F}$ (repetitions allowed) have union $X$. It is *covering* if its members have union $X$.
 The minimum degree of $\mathcal{F}$ is the least number of members of $\mathcal{F}$ that contain a
-given point of `X`.
+given point of $X$.
 
-For $|Z| = r + 1$, the family of all sets meeting `Z` in at most one point is covering and
-`r`-wise union, with minimum degree $2^{n - r - 1}$. Daykin conjectured in 1978 that this is
+For $|Z| = r + 1$, the family of all sets meeting $Z$ in at most one point is covering and
+$r$-wise union, with minimum degree $2^{n - r - 1}$. Daykin conjectured in 1978 that this is
 optimal. Daykin and Frankl proved the conjecture for $r \ge 25$, and Frankl extended this to
 $r \ge 5$. Frankl and Wang prove the case $r = 4$. The case $r = 3$ remains open.
 
@@ -55,8 +55,8 @@ def degree {n : ℕ} (ℱ : Finset (Finset (Fin n))) (x : Fin n) : ℕ :=
   (ℱ.filter (x ∈ ·)).card
 
 /--
-Daykin's conjecture: if $r \ge 3$, $n \ge r + 1$, and $\mathcal{F}$ is a covering `r`-wise union
-family of subsets of an `n`-element set, then some point lies in at most $2^{n - r - 1}$ members of
+Daykin's conjecture: if $r \ge 3$, $n \ge r + 1$, and $\mathcal{F}$ is a covering $r$-wise union
+family of subsets of an $n$-element set, then some point lies in at most $2^{n - r - 1}$ members of
 $\mathcal{F}$.
 -/
 @[category research open, AMS 5]
