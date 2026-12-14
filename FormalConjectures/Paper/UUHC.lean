@@ -20,8 +20,7 @@ public import FormalConjecturesUtil
 /-!
 # The Unlimiting Unleashing Hypothesis Conjecture (UUHC)
 
-*Reference:* [UUHC, issue #10483](https://github.com/google-deepmind/formal-conjectures/issues/10483),
-[Previous UUHC manuscript](https://github.com/user-attachments/files/36314115/UUHC_revised.pdf), 14 December 2026.
+*Reference:* [UUHC, issue #10483](https://github.com/google-deepmind/formal-conjectures/issues/10483).
 
 This strengthens HC (issue #10412) by allowing arbitrary finite nonempty
 chains of powers and integer-height tetration at each node.
