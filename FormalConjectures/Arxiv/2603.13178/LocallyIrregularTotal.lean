@@ -24,11 +24,11 @@ public import FormalConjecturesUtil
 Colour both the vertices and the edges of a graph `G` with `k` colours. A colour class `i` gives a
 total subgraph: its edges, its full vertices (the vertices of colour `i`) and its empty vertices
 (the ends of its edges that have another colour). The *total degree* of a vertex in a class is the
-number of edges of that colour at the vertex, plus `1` if the vertex itself has that colour. The
+number of edges of that colour at the vertex, plus $1$ if the vertex itself has that colour. The
 colouring is locally irregular if in every class the two ends of every edge have different total
-degrees. Let `tlir G` be the least number of colours that suffice. Baudon, Bensmail, Przybyło and
-Woźniak conjectured in 2015 that `tlir G ≤ 2` for every graph. The paper proves this for cacti,
-subcubic graphs and split graphs.
+degrees. Let $\mathrm{tlir}(G)$ be the least number of colours that suffice. Baudon, Bensmail,
+Przybyło and Woźniak conjectured in 2015 that $\mathrm{tlir}(G) \le 2$ for every graph. The paper
+proves this for cacti, subcubic graphs and split graphs.
 
 *Reference:* [arxiv/2603.13178](https://arxiv.org/abs/2603.13178)
 **Locally Irregular Total Colorings of Graphs**
@@ -42,7 +42,7 @@ namespace Arxiv.«2603.13178»
 variable {V : Type*} [Fintype V]
 
 /-- The total degree of `v` in colour class `i`: the number of edges at `v` that have colour `i`,
-plus `1` if `v` has colour `i`. Here `cv` colours the vertices and `ce` colours the edges. The
+plus $1$ if `v` has colour `i`. Here `cv` colours the vertices and `ce` colours the edges. The
 values of `ce` on non-edges are ignored. -/
 def totalDegree (G : SimpleGraph V) [DecidableRel G.Adj] {k : ℕ} (cv : V → Fin k)
     (ce : Sym2 V → Fin k) (i : Fin k) (v : V) : ℕ :=
@@ -56,7 +56,7 @@ def IsLocallyIrregularTotalColoring (G : SimpleGraph V) [DecidableRel G.Adj] {k 
     totalDegree G cv ce (ce s(u, v)) u ≠ totalDegree G cv ce (ce s(u, v)) v
 
 /-- **Total Local Irregularity Conjecture**: every finite graph has a locally irregular total
-colouring with `2` colours. -/
+colouring with $2$ colours. -/
 @[category research open, AMS 5]
 theorem tlir_le_two (G : SimpleGraph V) [DecidableRel G.Adj] :
     ∃ (cv : V → Fin 2) (ce : Sym2 V → Fin 2), IsLocallyIrregularTotalColoring G cv ce := by
