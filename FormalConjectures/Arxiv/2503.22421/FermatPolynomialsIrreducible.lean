@@ -22,15 +22,15 @@ public import FormalConjecturesUtil
 # Irreducibility of $x^n + (1 - x)^n + a^n$
 
 For odd $n > 1$, the polynomial $K_{a,n}(x) = x^n + (1 - x)^n + a^n$ has a rational root for some
-rational $a \notin \{0, -1\}$ if and only if Fermat's Last Theorem fails for exponent `n`.
+rational $a \notin \{0, -1\}$ if and only if Fermat's Last Theorem fails for exponent $n$.
 Karapetyan conjectures the stronger statement that these polynomials are irreducible over
 $\mathbb{Q}$.
 
-Karapetyan's original conjecture is stated without a parity condition on `n`, but it fails for even
-`n`: for $n = 4$ and $a = 1$ one has $K_{1,4}(x) = 2 (x^2 - x + 1)^2$. In a follow-up paper,
+Karapetyan's original conjecture is stated without a parity condition on $n$, but it fails for even
+$n$: for $n = 4$ and $a = 1$ one has $K_{1,4}(x) = 2 (x^2 - x + 1)^2$. In a follow-up paper,
 Karapetyan and Hambardzumyan ask the revised yes-or-no Question 1.2: is $K_{a,n}$ irreducible over
 $\mathbb{Q}$ for every $n > 1$ and every rational $a \notin \{0, 1, -1\}$? The excluded value
-$a = 1$ is the one for which the quartic above is reducible. For odd `n`, $K_{1,n}$ equals $S_n(-x)$
+$a = 1$ is the one for which the quartic above is reducible. For odd $n$, $K_{1,n}$ equals $S_n(-x)$
 in the notation of the follow-up, and Nanninga proved that it is irreducible for odd $n \ge 3$. This
 file formalizes the revised question.
 
