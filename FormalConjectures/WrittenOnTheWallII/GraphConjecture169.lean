@@ -23,8 +23,9 @@ public import FormalConjecturesUtil
 *Reference:*
 [E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
 
-The register (last updated 2 December 2026) lists this conjecture as open. A proof was submitted on
-25 November 2026 and has not been reviewed.
+Proved using two BFS parent spanning trees rooted at vertices maximizing and minimizing
+`distEven G`: these give `Ls G ≥ 2 * maxDistEven - n + 1` and `Ls G ≥ n - 2 * minDistEven + 1`,
+whose average yields `Ls G ≥ 1 + maxDistEven - minDistEven`.
 -/
 
 @[expose] public section
@@ -45,11 +46,18 @@ $\operatorname{dist}_{\mathrm{even}}(v)$ is the number of vertices at even dista
 
 The graph has at least two vertices. On $K_1$ the inequality reads $0 \ge 1$.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5]
 theorem conjecture169 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected) :
     let maxDistEven := (Finset.univ.image (distEven G)).max' (by simp)
     let minDistEven := (Finset.univ.image (distEven G)).min' (by simp)
     1 + (maxDistEven : ℝ) - minDistEven ≤ Ls G := by
-  sorry
+  intro maxDistEven minDistEven
+  obtain ⟨u, -, hu⟩ := Finset.mem_image.mp (Finset.max'_mem (Finset.univ.image (distEven G)) _)
+  obtain ⟨w, -, hw⟩ := Finset.mem_image.mp (Finset.min'_mem (Finset.univ.image (distEven G)) _)
+  have h1 : 2 * (maxDistEven : ℝ) - (Fintype.card α : ℝ) + 1 ≤ Ls G := by
+    simpa [maxDistEven, ← hu] using two_mul_distEven_sub_card_add_one_le_Ls G h u
+  have h2 : (Fintype.card α : ℝ) - 2 * (minDistEven : ℝ) + 1 ≤ Ls G := by
+    simpa [minDistEven, ← hw] using card_sub_two_mul_distEven_add_one_le_Ls G h w
+  linarith
 
 end WrittenOnTheWallII.GraphConjecture169
