@@ -78,7 +78,7 @@ degree at least $k$ then $G$ contains any tree with $k$ vertices.
 
 The host graph is nonempty to exclude the vacuous degree condition on an empty graph.
 -/
-@[category research open, AMS 5, question]
+@[category research open, AMS 5]
 theorem erdos_580.variants.komlos_sos : ∀ n : ℕ, 0 < n → ∀ (k : ℕ) (G : SimpleGraph (Fin n)),
       n ≤ 2 * (Finset.univ.filter (fun v => k ≤ G.degree v)).card →
         ∀ T : SimpleGraph (Fin k), T.IsTree → T.IsContained G := by
