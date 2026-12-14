@@ -26,9 +26,10 @@ public import FormalConjecturesUtil
 The register (checked 9 December 2026) listed this conjecture as open, with an unreviewed proof
 submitted on 4 December 2026. It is true: by Jordan's tree center theorem and an
 ancestor-descendant double count on the one or two subtrees rooted at the center vertices,
-`|C| * ∑_{v ∈ P} dist(v, L) ≤ ⌊(diam(T) + 2) / 2⌋ * |P|`, while along any diameter path every
-vertex of a total dominating set dominates at most two vertices, giving
-`diam(T) + 1 ≤ 2 * γ_t(T)`.
+$|C| \sum_{v \in P} \operatorname{dist}(v, L) \le$
+$\lfloor (\operatorname{diam}(T) + 2) / 2 \rfloor |P|$,
+while along any diameter path every vertex of a total dominating set dominates at most two
+vertices, giving $\operatorname{diam}(T) + 1 \le 2 \gamma_t(T)$.
 -/
 
 @[expose] public section
