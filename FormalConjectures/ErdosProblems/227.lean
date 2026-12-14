@@ -50,7 +50,7 @@ This was disproved in general by Clunie and Hayman [ClHa64], who showed that the
 can take any value in $[0,1/2]$.
 -/
 @[category research solved, AMS 30, question]
-theorem erdos_227 : ¬ (Statement) := by
+theorem erdos_227 : ¬ Statement := by
   sorry
 
 /-- For every entire function, any limit of $\mu(r)/M(r)$ lies in $[0,1]$. -/
