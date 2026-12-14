@@ -22,12 +22,13 @@ public import FormalConjecturesUtil
 # Stanley's tree isomorphism question
 
 The chromatic symmetric function of a graph `G` is the formal power series
-`X_G = ∑ κ, ∏ v, x_{κ v}`, summed over the proper colorings `κ : V → ℕ` of `G`.
-Richard Stanley asked whether every tree is determined up to isomorphism by `X_T`.
-The coefficient of the monomial `∏ c, x_c ^ m c` in `X_G` is the number of proper colorings in which
-each color `c` is used exactly `m c` times, and this is what is formalized here.
+$X_G = \sum_{\kappa} \prod_{v} x_{\kappa(v)}$, summed over the proper colorings
+$\kappa : V \to \mathbb{N}$ of `G`. Richard Stanley asked whether every tree is determined up to
+isomorphism by $X_T$. The coefficient of the monomial $\prod_{c} x_c^{m_c}$ in $X_G$ is the number
+of proper colorings in which each color `c` is used exactly $m_c$ times, and this is what is
+formalized here.
 
-The paper proves that a first-derivative invariant of `X_T` separates a family of proper trees, and
+The paper proves that a first-derivative invariant of $X_T$ separates a family of proper trees, and
 gives an equivalent form of Stanley's question in terms of that invariant. The general question
 stays open.
 
@@ -43,9 +44,9 @@ namespace Arxiv.«2609.13464»
 open Finset
 
 /--
-The coefficient of the monomial `∏ c, x_c ^ m c` in the chromatic symmetric function of `G`: the
-number of proper colorings of `G` with colors in `ℕ` in which every color `c` is used exactly
-`m c` times.
+The coefficient of the monomial $\prod_{c} x_c^{m_c}$ in the chromatic symmetric function of `G`:
+the number of proper colorings of `G` with colors in $\mathbb{N}$ in which every color `c` is used
+exactly $m_c$ times.
 -/
 noncomputable def chromaticSymmetricCoeff {V : Type*} [Fintype V] (G : SimpleGraph V)
     (m : ℕ →₀ ℕ) : ℕ :=
