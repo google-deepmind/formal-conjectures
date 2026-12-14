@@ -16,8 +16,6 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
-public import Mathlib.Analysis.Asymptotics.Defs
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # Erdős Problem 271
