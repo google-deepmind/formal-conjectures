@@ -26,7 +26,7 @@ Pairs of cospectral regular graphs are known where one graph has a perfect match
 does not, so the existence of a perfect matching is not determined by the spectrum of a regular
 graph. None of these examples are cubic. Haemers asks whether the existence of a perfect matching
 in a cubic graph can be seen from its spectrum, and shows that the analogous statement for three
-edge-disjoint perfect matchings (a proper `3`-edge-colouring) fails for infinitely many pairs.
+edge-disjoint perfect matchings (a proper $3$-edge-colouring) fails for infinitely many pairs.
 
 *Reference:* [arxiv/2601.03778](https://arxiv.org/abs/2601.03778)
 **On perfect matchings, edge-colourings and eigenvalues of cubic graphs**
