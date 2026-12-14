@@ -45,7 +45,7 @@ $T_a$ and $T_b$, not necessarily distinct, whose product plus `n` equals a posit
 square $s^2$. The equation is evaluated in $\mathbb{Z}$. -/
 def HasTriangularPair (n : ℤ) : Prop :=
   ∃ a b : ℕ, ∃ s : ℤ, 0 < a ∧ 0 < b ∧ 0 < s ∧
-    ((a * (a + 1) / 2 : ℕ) : ℤ) * ((b * (b + 1) / 2 : ℕ) : ℤ) + n = s ^ 2
+    (Nat.triangular a : ℤ) * (Nat.triangular b : ℤ) + n = s ^ 2
 
 /--
 **Sporadic values (Conjecture 12).** There are infinitely many integers
