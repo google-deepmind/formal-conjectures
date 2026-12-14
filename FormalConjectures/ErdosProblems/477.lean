@@ -58,7 +58,9 @@ There is no such $A$ for the polynomial $f(x) = X^2$.
 
 This is shown in [Sek59].
 -/
-@[category research solved, AMS 12]
+@[category research solved, AMS 12,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000051"]
 theorem erdos_477.variants.S_sq :
     letI f := X ^ 2
     ∀ A : Set ℤ, ∃ z, ¬ ∃! a ∈ A ×ˢ (Set.range f.eval), z = a.1 + a.2 := by
@@ -69,7 +71,9 @@ There is no such $A$ for any polynomial $f(x) = aX^2 + bX + c$, if $a | b$
 with $a \ne 0$ and $b \ne 0$.
 This was found be AlphaProof for the specific instance $X^2 - X + 1$ and then generalised.
  -/
-@[category research solved, AMS 12]
+@[category research solved, AMS 12,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000051"]
 theorem erdos_477.variants.degree_two_dvd_condition_b_ne_zero {a b c : ℤ} (ha : a ≠ 0) (hb : b ≠ 0)
     (hab : a ∣ b) :
     let f := a • X ^ 2 + b • X + C c

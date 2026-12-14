@@ -62,7 +62,9 @@ theorem erdos_1057 :
 Erdős [Er56c] proved $C(x) < x \exp\left(-c \frac{\log x\log\log\log x}{\log\log x}\right)$
 for some constant $c>0$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000058"]
 theorem erdos_1057.variants.upper_bound :
     ∃ c > 0, ∀ᶠ x in atTop,
       carmichaelCounting x < x * Real.exp (-c * (Real.log x * Real.log (Real.log (Real.log x))) /

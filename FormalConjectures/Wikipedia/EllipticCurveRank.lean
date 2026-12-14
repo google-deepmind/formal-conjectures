@@ -112,10 +112,16 @@ theorem half_rank_zero_and_half_rank_one (r : ℕ) (hr : r = 0 ∨ r = 1) :
   sorry
 
 /-- Theorem 3 of [BS2013]:
-when elliptic curves over ℚ are ordered by height, their average rank is < .885. -/
+when elliptic curves over ℚ are ordered by height, their average rank is < .885.
+
+The average rank is also required to be eventually bounded above: for real sequences,
+`Filter.limsup` of a sequence that is not bounded above is `0`, which would make the
+inequality vacuous. -/
 @[category research solved, AMS 11 14]
 theorem avg_rank_lt_0885 :
-    atTop.limsup (fun H ↦ ((∑ᶠ E : heightLE H, E.1.rank) / (heightLE H).ncard : ℝ)) < 0.885 := by
+    Filter.IsBoundedUnder (· ≤ ·) atTop
+        (fun H : ℕ ↦ ((∑ᶠ E : heightLE H, E.1.rank) / (heightLE H).ncard : ℝ)) ∧
+      atTop.limsup (fun H ↦ ((∑ᶠ E : heightLE H, E.1.rank) / (heightLE H).ncard : ℝ)) < 0.885 := by
   sorry
 
 /-- Theorem 4 of [BS2013]:

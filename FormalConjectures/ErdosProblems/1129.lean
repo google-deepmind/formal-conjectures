@@ -194,7 +194,8 @@ $n\ge 3$, this is still $\Lambda^*$ for all $\tau\ge 1$ close to $1$ (see the pr
 $\pm 1/\tau,\pm t/\tau$ with $1\le\tau\le b$ for a constant $b\approx 1.0433$, where $t$ is as
 in `erdos_1129.variants.four_nodes`, are all optimal [RaVa15, Theorem 4.2].
 -/
-@[category research solved, AMS 41]
+@[category research solved, AMS 41, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
 theorem erdos_1129.variants.free_nodes_not_unique (n : ℕ) (hn : 3 ≤ n) :
     ¬ {x : Fin n → ℝ | IsMinimiser x}.Countable := by
   sorry
@@ -203,7 +204,8 @@ theorem erdos_1129.variants.free_nodes_not_unique (n : ℕ) (hn : 3 ≤ n) :
 For $n=3$ the canonical minimiser is $-1,0,1$, with $\Lambda=\frac54$ (Bernstein [Be31], see
 [RaVa15, Section 2]).
 -/
-@[category research solved, AMS 41]
+@[category research solved, AMS 41, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
 theorem erdos_1129.variants.three_nodes :
     {x : Fin 3 → ℝ | IsCanonical x ∧ IsMinimiser x} = ({![(-1 : ℝ), 0, 1]} : Set (Fin 3 → ℝ)) ∧
       lebesgueConstant (![(-1 : ℝ), 0, 1] : Fin 3 → ℝ) = 5 / 4 := by
@@ -214,7 +216,8 @@ For $n=4$ the canonical minimiser is $-1,-t,t,1$, where $t>0$ is the (unique pos
 $25t^6+17t^4+2t^2-1$, so $t\approx 0.4178$, and
 $\Lambda=\frac{1+t^2}{1-t^2}\approx 1.4229$ [RaVa15, Section 3, (3.4)-(3.9)].
 -/
-@[category research solved, AMS 41]
+@[category research solved, AMS 41, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
 theorem erdos_1129.variants.four_nodes (t : ℝ) (ht : 0 < t)
     (hroot : 25 * t ^ 6 + 17 * t ^ 4 + 2 * t ^ 2 - 1 = 0) :
     {x : Fin 4 → ℝ | IsCanonical x ∧ IsMinimiser x} =
@@ -240,7 +243,8 @@ This is best possible: for the zeros of the Chebyshev polynomial $T_n$ there is 
 constant $c_2$ with $\max_{x\in[-1,1]}\sum_k\lvert l_k(x)\rvert<\frac{2}{\pi}\log n+c_2$
 ([Er61c, p. 236], [Er67, p. 66]). [Ib16, Section 3.2] gives the precise asymptotics.
 -/
-@[category research solved, AMS 41]
+@[category research solved, AMS 41, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
 theorem erdos_1129.variants.chebyshev_upper_bound :
     ∃ C : ℝ, ∀ (n : ℕ) (x : Fin n → ℝ), 1 ≤ n → IsChebyshevNodes x →
       lebesgueConstant x < 2 / Real.pi * Real.log n + C := by

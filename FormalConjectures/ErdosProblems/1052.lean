@@ -20,7 +20,10 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 1052
 
-*Reference:* [erdosproblems.com/1052](https://www.erdosproblems.com/1052)
+*References:*
+- [erdosproblems.com/1052](https://www.erdosproblems.com/1052)
+- [SuWa66] Subbarao, M. V. and Warren, L. J., *Unitary perfect numbers*.
+  Canad. Math. Bull. 9 (1966), 147–153.
 -/
 
 @[expose] public section
@@ -53,6 +56,17 @@ Formal proof linked here provided by AlphaProof.
 theorem even_of_isUnitaryPerfect (n : ℕ) (hn : IsUnitaryPerfect n) : Even n := by
   sorry
 
+/--
+Subbarao and Warren [SuWa66] classified all unitary perfect numbers $n$ with $2$-adic valuation
+$v_2(n) \le 2$, proving that $6$, $60$, and $90$ are the only such unitary perfect numbers.
+-/
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000058&version=1"]
+theorem erdos_1052.variants.subbarao_warren (n : ℕ) :
+    (IsUnitaryPerfect n ∧ n.factorization 2 ≤ 2) ↔ n ∈ ({6, 60, 90} : Set ℕ) := by
+  sorry
+
 @[category test, AMS 11]
 theorem isUnitaryPerfect_6 : IsUnitaryPerfect 6 := by
   norm_num [IsUnitaryPerfect, properUnitaryDivisors]
@@ -68,11 +82,19 @@ theorem isUnitaryPerfect_90 : IsUnitaryPerfect 90 := by
   norm_num [IsUnitaryPerfect, properUnitaryDivisors]
   decide +kernel
 
+open scoped Pointwise in
+/-- Writing the divisors of $87360 = 2^6 \cdot 3 \cdot 5 \cdot 7 \cdot 13$ as a pointwise
+product keeps the kernel computation small. -/
 @[category test, AMS 11]
 theorem isUnitaryPerfect_87360 : IsUnitaryPerfect 87360 := by
-  -- TODO: Find a quicker proof. This one is too slow.
-  stop
-  norm_num [IsUnitaryPerfect, properUnitaryDivisors]
+  have h : properUnitaryDivisors 87360 =
+      {d ∈ Nat.divisors 64 * Nat.divisors 3 * Nat.divisors 5 * Nat.divisors 7 * Nat.divisors 13 |
+        d < 87360 ∧ d.Coprime (87360 / d)} := by
+    simp only [← Nat.divisors_mul]
+    ext d; simp only [properUnitaryDivisors, Finset.mem_filter, Finset.mem_Ico, Nat.mem_divisors]
+    exact ⟨fun ⟨⟨_, h⟩, hd, hc⟩ ↦ ⟨⟨hd, by norm_num⟩, h, hc⟩,
+      fun ⟨⟨hd, _⟩, h, hc⟩ ↦ ⟨⟨Nat.pos_of_dvd_of_pos hd (by norm_num), h⟩, hd, hc⟩⟩
+  rw [IsUnitaryPerfect, h]
   decide +kernel
 
 @[category test, AMS 11, formal_proof using formal_conjectures at "https://github.com/Sanexxxx777/formal-conjectures/blob/be8aed15e8888a08bbe723170698e26c046412a4/FormalConjectures/ErdosProblems/1052.lean#L346"]

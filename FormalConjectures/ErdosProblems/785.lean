@@ -89,7 +89,9 @@ theorem erdos_785 :
 Danzer [Da64] proved that exact additive complements exist (Hanani had earlier conjectured they
 do not exist, as reported in [Er57] and [Er61]).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000059"]
 theorem erdos_785.variants.danzer :
     ∃ A B : Set ℕ, A.Infinite ∧ B.Infinite ∧ 0 ∉ A ∧ 0 ∉ B ∧ IsExactAdditiveComplement A B := by
   sorry
@@ -193,7 +195,9 @@ This is sharp, as Chen and Fang [ChFa11] also proved that there exist such $A$ a
 $$\limsup_{x\to \infty}\frac{A(x)B(x)}{x}=\frac{3}{2}$$
 for which $A(x)B(x)-x=1$ for infinitely many $x$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000059"]
 theorem erdos_785.variants.chen_fang_sharp :
     ∃ A B : Set ℕ, A.Infinite ∧ B.Infinite ∧ 0 ∉ A ∧ 0 ∉ B ∧ IsAdditiveComplement A B ∧
       limsup (fun x : ℕ => ((counting A x * counting B x : ℝ) / (x : ℝ) : EReal)) atTop

@@ -25,6 +25,8 @@ public import FormalConjecturesUtil
   number theory*, Monographies de L'Enseignement Mathématique **28** (1980), §6, p. 57.
 - [Gr64e] Graham, R. L., *On a conjecture of Erdős in additive number theory*,
   Acta Arith. **10** (1964), 63–70. [doi:10.4064/aa-10-1-63-70](https://doi.org/10.4064/aa-10-1-63-70)
+- [Ge26] Geneson, J., *Deletion thresholds and exponential examples for complete sequences*.
+  [arXiv:2609.25107](https://arxiv.org/abs/2609.25107) (2026).
 -/
 
 @[expose] public section
@@ -69,12 +71,15 @@ theorem erdos_349 :
   sorry
 
 /--
-It seems likely that the sequence is complete for all
-for all $t>0$ and all $1 < \alpha < \frac{1+\sqrt{5}}{2}$.
+Graham suggested that the sequence is complete for all $t>0$ and all
+$1 < \alpha < \frac{1+\sqrt{5}}{2}$. Geneson [Ge26, Theorem 9] disproved this: for the Salem number
+$\alpha$ with minimal polynomial $x^{18} - x^{12} - x^{11} - x^{10} - x^9 - x^8 - x^7 - x^6 + 1$,
+which satisfies $6/5 < \alpha < 13/10$, there are arbitrarily large $t > 0$ such that
+$\lfloor t\alpha^n\rfloor$ is even for every $n \geq 0$, so no odd integer is a sum of terms.
 -/
-@[category research open, AMS 11]
-theorem complete_for_alpha_in_Ioo_one_to_goldenRatio (t α : ℝ) (ht : 0 < t)
-    (hα : α ∈ Set.Ioo 1 ((1 + √5) / 2)) : IsGoodPair t α := by
+@[category research solved, AMS 11]
+theorem complete_for_alpha_in_Ioo_one_to_goldenRatio :
+    ¬ ∀ t α : ℝ, 0 < t → α ∈ Set.Ioo 1 ((1 + √5) / 2) → IsGoodPair t α := by
   sorry
 
 /--

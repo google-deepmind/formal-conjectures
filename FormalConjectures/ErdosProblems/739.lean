@@ -71,7 +71,9 @@ de Bruijn–Erdős theorem [dBE51]. The source credits Galvin [Ga73] with the ca
 $\mathfrak{m}=\aleph_0$, which has no infinite $\mathfrak{n}<\mathfrak{m}$; it is read here as
 $\mathfrak{n}=\aleph_0$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000052"]
 theorem erdos_739.variants.aleph_zero :
     ∀ (V : Type u) (G : SimpleGraph V), ℵ₀ < G.chromaticCardinal →
       ∃ H : G.Subgraph, H.coe.chromaticCardinal = ℵ₀ := by
