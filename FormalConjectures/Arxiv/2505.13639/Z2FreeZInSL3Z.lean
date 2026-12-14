@@ -19,11 +19,12 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# A subgroup `ℤ² ∗ ℤ` in `SL₃(ℤ)`
+# A subgroup $\mathbb{Z}^2 * \mathbb{Z}$ in $\mathrm{SL}_3(\mathbb{Z})$
 
-Douba, Kubrak and Tsouvalas show that every lattice in `SL₃(k)`, for `k` a nonarchimedean local
-field, contains an undistorted subgroup isomorphic to the free product `ℤ² ∗ ℤ`. They note that
-for `SL₃(ℤ)` the existence of such a subgroup remains open.
+Douba, Kubrak and Tsouvalas show that every lattice in $\mathrm{SL}_3(k)$, for `k` a nonarchimedean
+local field, contains an undistorted subgroup isomorphic to the free product
+$\mathbb{Z}^2 * \mathbb{Z}$. They note that for $\mathrm{SL}_3(\mathbb{Z})$ the existence of such a
+subgroup remains open.
 
 *Reference:* [arxiv/2505.13639](https://arxiv.org/abs/2505.13639)
 **Ping-pong in the projective plane over a nonarchimedean field**
@@ -34,7 +35,8 @@ by *Sami Douba, Dmitry Kubrak, Konstantinos Tsouvalas*
 
 namespace Arxiv.«2505.13639»
 
-/-- Open question: does `SL₃(ℤ)` contain a subgroup isomorphic to the free product `ℤ² ∗ ℤ`? -/
+/-- Open question: does $\mathrm{SL}_3(\mathbb{Z})$ contain a subgroup isomorphic to the free
+product $\mathbb{Z}^2 * \mathbb{Z}$? -/
 @[category research open, question, AMS 20]
 theorem exists_subgroup_z2_free_z_sl3z :
     ∃ H : Subgroup (Matrix.SpecialLinearGroup (Fin 3) ℤ),
