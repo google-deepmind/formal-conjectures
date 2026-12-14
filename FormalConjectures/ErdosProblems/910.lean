@@ -88,7 +88,8 @@ connected subset $C'$ such that $C\setminus C'$ has cardinality $2^{\aleph_0}$. 
 p. 77] reports that Rudin's examples answer both questions of this problem in the negative; see
 the docstrings of `erdos_910.parts.i` and `erdos_910.parts.ii`.
 -/
-@[category research solved, AMS 54]
+@[category research solved, AMS 54, formal_proof using lean4 at
+  "https://github.com/abdulrahimiqbal/jsp-000755-erdos910/blob/3055776764dc27139e1d8e8c05d28d54a1576291/Erdos910/Main.lean#L1109"]
 theorem erdos_910.variants.rudin_CH :
     (ℵ₁ = 𝔠) → ∃ M : Set (EuclideanSpace ℝ (Fin 2)), IsConnected M ∧ M.Nontrivial ∧
       ∀ N ⊆ M, IsConnected N → N.Nontrivial → (M \ N).Countable := by
