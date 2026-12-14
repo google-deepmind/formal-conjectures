@@ -107,7 +107,7 @@ theorem harmonic_3375 : HasSum
     (30 * √15 * Real.log 3 / π) := by
   sorry
 
-/-- Conjecture 3.8. The sum over $k \ge 1$ is written over $k \ge 0$ with the index `k` replaced by
+/-- Conjecture 3.8. The sum over $k \ge 1$ is written over $k \ge 0$ with the index $k$ replaced by
 $k + 1$. -/
 @[category research open, AMS 11 33]
 theorem harmonic_zeta_three : HasSum
