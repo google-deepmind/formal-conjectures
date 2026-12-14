@@ -35,7 +35,8 @@ Conventions:
 * An open interval is an open, nonempty, order-connected subset of $\mathbb{R}$ (half-lines and
   $\mathbb{R}$ included).
 * An isomorphism of the $G$-bundles over $I$ and $J$ is a $G$-equivariant diffeomorphism
-  $\Phi : f^{-1}(I) \to f^{-1}(J)$ (with inverse $\Psi$) and a smooth $\varphi : I \to J$ with
+  $\Phi : f^{-1}(I) \to f^{-1}(J)$ (with inverse $\Psi$) over a diffeomorphism
+  $\varphi : I \to J$ (with smooth inverse $\psi : J \to I$) of the bases, i.e.
   $f \circ \Phi = \varphi \circ f$. Maps are given on all of $M$ and only their restrictions
   matter.
 * Since $f^{-1}(0)$ is not a priori a manifold, triviality is stated as the existence of a smooth
