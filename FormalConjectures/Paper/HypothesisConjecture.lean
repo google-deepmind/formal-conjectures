@@ -22,8 +22,6 @@ public import FormalConjecturesUtil
 
 *Reference:* [The Hypothesis Conjecture (MathDB)](https://mathdb.com/p/c6ff3540ff68/the-four-conjectures-hereditary-heterology-homologous-and-hy), independent research manuscript, 13 December 2026.
 
-*Previous statement (14 December):* [HC manuscript](https://github.com/user-attachments/files/36314030/HC_revised.1.pdf).
-
 The evaluation grammar below follows the 15 December 2026 revision.
 
 For the integer-height recurrence, see W. Paulsen, [Tetration for complex bases](https://doi.org/10.1007/s10444-018-9615-7), *Advances in Computational Mathematics* 45 (2019), 243–267.
