@@ -22,9 +22,9 @@ public import FormalConjecturesUtil
 # Seeking the dense half in $K_4$-free graphs
 
 A bipartition $A \cup B$ of the vertices of a graph is *balanced* if $||A| - |B|| \le 1$. Let
-$D(G)$ be the minimum, over all balanced bipartitions $A \cup B$ of `G`, of the larger of the
-numbers of edges inside `A` and inside `B`. Balogh, Clemen and Lidický conjectured that
-$D(G) \le n^2 / 16$ for every $K_4$-free graph `G` on `n` vertices, which Xu and Zhang disproved.
+$D(G)$ be the minimum, over all balanced bipartitions $A \cup B$ of $G$, of the larger of the
+numbers of edges inside $A$ and inside $B$. Balogh, Clemen and Lidický conjectured that
+$D(G) \le n^2 / 16$ for every $K_4$-free graph $G$ on $n$ vertices, which Xu and Zhang disproved.
 The paper below proves $D(G) \le 0.0671 n^2 + o(n^2)$ and constructs $K_4$-free graphs with
 $D(G) = 425 n^2 / 6498$. It conjectures that this construction is optimal.
 
@@ -42,7 +42,7 @@ noncomputable def innerEdges {n : ℕ} (G : SimpleGraph (Fin n)) (A : Finset (Fi
   (G.edgeFinset.filter fun e => ∀ v ∈ e, v ∈ A).card
 
 /--
-The conjecture of the paper: every $K_4$-free graph on `n` vertices has a balanced
+The conjecture of the paper: every $K_4$-free graph on $n$ vertices has a balanced
 bipartition in which each part contains at most $425 n^2 / 6498 + o(n^2)$ edges.
 -/
 @[category research open, AMS 5]
