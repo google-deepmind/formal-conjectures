@@ -21,14 +21,14 @@ public import FormalConjecturesUtil
 /-!
 # The Erdős–Odlyzko–Sárközy conjecture on products of two primes
 
-Erdős, Odlyzko and Sárközy conjectured that for all large `q`, every reduced residue class modulo
-`q` contains a product of two primes that do not exceed `q`.
+Erdős, Odlyzko and Sárközy conjectured that for all large $q$, every reduced residue class modulo
+$q$ contains a product of two primes that do not exceed $q$.
 
-Matomäki and Teräväinen showed that for each $\varepsilon > 0$ and all sufficiently large `q`, at
+Matomäki and Teräväinen showed that for each $\varepsilon > 0$ and all sufficiently large $q$, at
 least $(2/3 - \varepsilon) \varphi(q)$ reduced residue classes contain a product of two primes at
-most `q`, so the proportion of such classes is at least $2/3 - \varepsilon$. They also showed that
-products of three primes $\le q$ reach every reduced class for all large cube-free `q`. Klurman,
-Mangerel and Teräväinen showed that three primes suffice when `q` is sufficiently smooth. The paper
+most $q$, so the proportion of such classes is at least $2/3 - \varepsilon$. They also showed that
+products of three primes $\le q$ reach every reduced class for all large cube-free $q$. Klurman,
+Mangerel and Teräväinen showed that three primes suffice when $q$ is sufficiently smooth. The paper
 below studies moduli that are powers of a fixed prime and shows that the third prime can be taken
 subpolynomially small. The binary conjecture itself remains open.
 
@@ -42,8 +42,8 @@ by *William Banks and Igor E. Shparlinski*
 namespace Arxiv.«2610.19597»
 
 /--
-**Erdős–Odlyzko–Sárközy conjecture.** For all sufficiently large `q`, every reduced residue class
-modulo `q` contains a product of two primes $\ell_1, \ell_2 \le q$.
+**Erdős–Odlyzko–Sárközy conjecture.** For all sufficiently large $q$, every reduced residue class
+modulo $q$ contains a product of two primes $\ell_1, \ell_2 \le q$.
 -/
 @[category research open, AMS 11]
 theorem erdos_odlyzko_sarkozy :
