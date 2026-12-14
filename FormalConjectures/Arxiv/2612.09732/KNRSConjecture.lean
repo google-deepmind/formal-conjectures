@@ -21,11 +21,11 @@ public import FormalConjecturesUtil
 /-!
 # The Kohayakawa–Nagle–Rödl–Schacht conjecture
 
-A graph `G` is $(\varepsilon, p)$-locally dense if $|E(G[U])| \ge (p / 2) |U|^2$ for every vertex
-set `U` with $|U| \ge \varepsilon |V(G)|$. The Kohayakawa–Nagle–Rödl–Schacht (KNRS) conjecture says
-that for every graph `H` and all $p, \eta \in (0, 1)$ there is $\varepsilon \in (0, 1]$ such that
-the homomorphism density of `H` in every $(\varepsilon, p)$-locally dense graph is at least
-$(1 - \eta) p^{e(H)}$. A graph `H` is *KNRS* if this holds for `H`.
+A graph $G$ is $(\varepsilon, p)$-locally dense if $|E(G[U])| \ge (p / 2) |U|^2$ for every vertex
+set $U$ with $|U| \ge \varepsilon |V(G)|$. The Kohayakawa–Nagle–Rödl–Schacht (KNRS) conjecture says
+that for every graph $H$ and all $p, \eta \in (0, 1)$ there is $\varepsilon \in (0, 1]$ such that
+the homomorphism density of $H$ in every $(\varepsilon, p)$-locally dense graph is at least
+$(1 - \eta) p^{e(H)}$. A graph $H$ is *KNRS* if this holds for $H$.
 
 Cliques are KNRS by induction on the order, and Reiher proved that odd cycles are KNRS. Li proves
 that every graph whose blocks are cliques or cycles is KNRS.
