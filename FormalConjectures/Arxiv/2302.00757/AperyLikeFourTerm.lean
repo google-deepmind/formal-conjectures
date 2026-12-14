@@ -33,7 +33,7 @@ is conjectured to satisfy the supercongruence $T(pn) \equiv T(n) \pmod{p^2}$ for
 (the modulo $p^2$ clause of Conjecture 11.1). The abstract adds that the supercongruence holds for
 no other prime $p < 10^4$.
 
-Cooper also conjectured a Lucas congruence for `T` modulo every prime `p` (Conjecture 5.1). This
+Cooper also conjectured a Lucas congruence for `T` modulo every prime $p$ (Conjecture 5.1). This
 was proved by Beukers, Tsai and Ye in
 [Lucas congruences using modular forms](https://arxiv.org/abs/2408.16616) (Theorem 1.2), so it is
 not formalized here.
@@ -55,7 +55,7 @@ def T : ℕ → ℚ
       + 22 * ((n : ℚ) + 2) * (2 * ((n : ℚ) + 2) - 1) * ((n : ℚ) + 2 - 1) * T n) /
       ((n : ℚ) + 3) ^ 3
 
-/-- The supercongruence $T(pn) \equiv T(n) \pmod{p^2}$ for all positive integers `n`, conjectured
+/-- The supercongruence $T(pn) \equiv T(n) \pmod{p^2}$ for all positive integers $n$, conjectured
 for $p = 2, 59, 5581$: the modulo $p^2$ clause of Conjecture 11.1 of Cooper. -/
 @[category research open, AMS 11]
 theorem T_supercongruence :
