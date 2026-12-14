@@ -79,7 +79,8 @@ theorem erdos_214.variants.juhasz : HasRedCopies 4 := by
 Erdős, Graham, Montgomery, Rothschild, Spencer, and Straus [EGMRSS75] had earlier showed that
 $3\leq k\leq 10^{12}$.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000015"]
 theorem erdos_214.variants.egmrss : 3 ≤ k ∧ k ≤ 10 ^ 12 := by
   sorry
 
