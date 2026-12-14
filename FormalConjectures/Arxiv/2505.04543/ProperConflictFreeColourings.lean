@@ -19,9 +19,9 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# Proper `h`-conflict-free colourings
+# Proper $h$-conflict-free colourings
 
-A proper colouring of a graph is `h`-conflict-free if every vertex `v` has at least
+A proper colouring of a graph is $h$-conflict-free if every vertex $v$ has at least
 $\min\{h, \deg v\}$ colours that appear exactly once in its neighbourhood. The authors show that
 for each fixed $h \ge 1$, $\chi_{\mathrm{pcf}}^h(G) \le h\Delta + O(\log \Delta)$, and
 conjecture that
@@ -48,7 +48,7 @@ def IsProperConflictFree {V κ : Type*} (G : SimpleGraph V) [Fintype V] [Decidab
     ∀ v, min h (G.degree v) ≤ {a : κ | ∃! w, G.Adj v w ∧ c w = a}.ncard
 
 /-- Conjecture of Chuet, Dai, Ouyang and Pirot: for every $h \ge 1$, every graph of sufficiently
-large maximum degree $\Delta$ has a proper `h`-conflict-free colouring with at most $h\Delta + 1$
+large maximum degree $\Delta$ has a proper $h$-conflict-free colouring with at most $h\Delta + 1$
 colours. The large-degree hypothesis is necessary: for $h = 1$ the bound fails for some graphs with
 $\Delta = 2$. -/
 @[category research open, AMS 5]
