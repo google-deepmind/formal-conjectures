@@ -99,14 +99,14 @@ theorem nextRow_two : nextRow 2 (row 1) = row 2 := by decide
 @[category test, AMS 5]
 theorem row_four_to_six :
     row 4 = [3, 1, 4, 2] ∧ row 5 = [2, 5, 3, 1, 4] ∧ row 6 = [2, 5, 3, 6, 1, 4] := by
-  decide
+  decide +kernel
 
 /-- Rows $1$ to $6$ of A371823. -/
 @[category test, AMS 5]
 theorem T_rows_one_to_six :
     (List.range 6).map (fun n => (List.range (n + 1)).map fun k => T (n + 1) (k + 1)) =
       [[1], [1, 1], [1, 2, 1], [1, 2, 4, 1], [1, 2, 6, 5, 1], [1, 2, 6, 12, 6, 1]] := by
-  decide
+  decide +kernel
 
 /-- The conjecture recorded in A371823: $T(n, n - 2) = \lceil n(n-1)/2 \rceil$ for $n > 6$. -/
 @[category research open, AMS 5]
