@@ -20,14 +20,14 @@ public import FormalConjecturesUtil
 /-!
 # Linek's question and Conjecture 1 on independent sets of trees
 
-For a graph `G`, let `i(G)` be the number of independent sets of `G`, including the empty set. This
+For a graph `G`, let $i(G)$ be the number of independent sets of `G`, including the empty set. This
 is the Merrifield–Simmons index, also called the Fibonacci number of a graph. Section 3.1 of the
 paper credits Linek with asking whether infinitely many positive integers are not of the form
-`i(T)` for a tree `T`. The paper separately states, as its Conjecture 1, that all but finitely many
+$i(T)$ for a tree `T`. The paper separately states, as its Conjecture 1, that all but finitely many
 positive integers are of this form. It notes that this was posed as a conjecture attributed to
 Wagner, who attributes it to Li, Li and Wang, and says the authors believe it is false. The Lean
 statement below is Conjecture 1 as written. Law checked by computer that, among the integers up to
-`832040`, only `823` are not of this form (see
+$832040$, only $823$ are not of this form (see
 [Chan, Heilman and Panova, §1](https://arxiv.org/abs/2604.19094)).
 
 *Reference:* [The number of independent sets in bipartite graphs and benzenoids](https://arxiv.org/abs/2311.15334)
