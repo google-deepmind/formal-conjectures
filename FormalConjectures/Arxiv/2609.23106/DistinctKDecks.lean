@@ -19,12 +19,12 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# The number of distinct `k`-decks
+# The number of distinct $k$-decks
 
-The `k`-deck of a word `w` is the vector that records, for every word `u` of length `k`, how many
-times `u` occurs in `w` as a subsequence. Let $D(q, k, n)$ be the number of distinct `k`-decks of
-words of length `n` over an alphabet of size `q`, and let $L(q, j)$ be the number of Lyndon words of
-length `j` over that alphabet, which is given by the Möbius sum
+The $k$-deck of a word $w$ is the vector that records, for every word $u$ of length $k$, how many
+times $u$ occurs in $w$ as a subsequence. Let $D(q, k, n)$ be the number of distinct $k$-decks of
+words of length $n$ over an alphabet of size $q$, and let $L(q, j)$ be the number of Lyndon words of
+length $j$ over that alphabet, which is given by the Möbius sum
 $L(q, j) = (1 / j) \cdot \sum_{d \mid j} \mu(d) \cdot q^{j / d}$.
 
 Nilforoushan and Parvaresh prove $D(q, k, n) = O(n^{E(q, k)})$ with
@@ -67,7 +67,7 @@ def deckExponent (q k : ℕ) : ℕ :=
 
 /--
 **Conjecture 8.1.** For every fixed alphabet size $q \ge 2$ and $k \ge 1$, the number of distinct
-`k`-decks of words of length `n` is of order $n^{E(q, k)}$.
+$k$-decks of words of length $n$ is of order $n^{E(q, k)}$.
 -/
 @[category research open, AMS 5 68]
 theorem numDecks_isTheta (q k : ℕ) (hq : 2 ≤ q) (hk : 1 ≤ k) :
