@@ -22,9 +22,9 @@ public import FormalConjecturesUtil
 
 *Reference:* [The Hypothesis Conjecture (MathDB)](https://mathdb.com/p/c6ff3540ff68/the-four-conjectures-hereditary-heterology-homologous-and-hy), independent research manuscript, 13 December 2026.
 
-*Statement:* [HC_statement.pdf](https://github.com/user-attachments/files/36274691/HC_statement.pdf).
+*Statement:* [Revised HC manuscript](https://github.com/user-attachments/files/36314030/HC_revised.1.pdf).
 
-For the analytic tetration background, see W. Paulsen, [Tetration for complex bases](https://doi.org/10.1007/s10444-018-9615-7), *Advances in Computational Mathematics* 45 (2019), 243–267.
+For the integer-height recurrence, see W. Paulsen, [Tetration for complex bases](https://doi.org/10.1007/s10444-018-9615-7), *Advances in Computational Mathematics* 45 (2019), 243–267.
 -/
 
 @[expose] public section
