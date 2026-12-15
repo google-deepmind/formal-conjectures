@@ -23,12 +23,12 @@
 | [017](017.md) | `Green14.W_3_25_eq` | partial |
 | [018](018.md) | `Green14.W_3_26_eq` | partial |
 | [019](019.md) | `Green14.W_3_27_eq` | partial |
-| [020](020.md) | `Green14.W_3_28_eq` | pending |
+| [020](020.md) | `Green14.W_3_28_eq` | partial |
 | [021](021.md) | `Green16.green_16` | partial |
-| [022](022.md) | `Green16.zhao_question` | pending |
-| [023](023.md) | `Green17.green_17.parts.i` | pending |
-| [024](024.md) | `Green17.green_17.parts.ii` | pending |
-| [025](025.md) | `Green17.green_17.variants.exponential` | pending |
+| [022](022.md) | `Green16.zhao_question` | partial |
+| [023](023.md) | `Green17.green_17.parts.i` | partial |
+| [024](024.md) | `Green17.green_17.parts.ii` | partial |
+| [025](025.md) | `Green17.green_17.variants.exponential` | partial |
 | [026](026.md) | `Green18.green_18` | pending |
 | [027](027.md) | `Green21.green_21` | pending |
 | [028](028.md) | `Green21.green_21.variants.fox_kleitman_sharp` | pending |

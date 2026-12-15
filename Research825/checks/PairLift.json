@@ -1,0 +1,31 @@
+{
+  "file": "batches/004/PairLift.lean",
+  "targets": [
+    "PairLift.step",
+    "PairLift.zero",
+    "PairLift.lift"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "one source and the named declarations, not the project or statement fidelity",
+  "sha256": "e1dc17b2dc41096d032b287a609db81d18fa070f6662de0610ac5d63c39b8c2c",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'PairLift.step' does not depend on any axioms\n'PairLift.zero' depends on axioms: [propext]\n'PairLift.lift' depends on axioms: [propext, Quot.sound]\nPairLift.step : ∀ (x y d e : PairLift.T),\n  x + d + (y + e) = x + y + (d + e) ∧ x + d + d + (y + e + e) = x + y + (d + e) + (d + e)\n'PairLift.step' does not depend on any axioms\nPairLift.zero : ∀ (d e : PairLift.T), PairLift.binary d → PairLift.binary e → d + e = 0 → d = 0 ∧ e = 0\n'PairLift.zero' depends on axioms: [propext]\n@PairLift.lift : ∀ {ι : Type} {A : (ι → PairLift.T) → Prop},\n  PairLift.Cap A →\n    ∀ (x y d e : ι → PairLift.T),\n      (∀ (i : ι), PairLift.binary (d i)) →\n        (∀ (i : ι), PairLift.binary (e i)) →\n          A (PairLift.plus x y) →\n            A (PairLift.plus (PairLift.plus x d) (PairLift.plus y e)) →\n              A (PairLift.plus (PairLift.plus (PairLift.plus x d) d) (PairLift.plus (PairLift.plus y e) e)) →\n                ∀ (i : ι), d i = 0 ∧ e i = 0\n'PairLift.lift' depends on axioms: [propext, Quot.sound]\n\n",
+  "axioms": {
+    "PairLift.step": [],
+    "PairLift.zero": [
+      "propext"
+    ],
+    "PairLift.lift": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

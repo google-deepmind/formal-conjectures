@@ -1,0 +1,16 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'MixedMasks.cert21' depends on axioms: [propext]
+'MixedMasks.cert22' depends on axioms: [propext]
+'MixedMasks.lower21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedMasks.lower22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mask28.cert28' depends on axioms: [propext]
+'Mask28.witness28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mask28.lower28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mask28.breakShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZhaoTrits.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZhaoTrits.zhao' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLift.step' does not depend on any axioms
+'PairLift.zero' depends on axioms: [propext]
+'PairLift.lift' depends on axioms: [propext, Quot.sound]
+'OddLines.checked' does not depend on any axioms
+'OddLines.odd' depends on axioms: [propext, Classical.choice, Quot.sound]

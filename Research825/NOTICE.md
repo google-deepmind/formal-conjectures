@@ -8,4 +8,6 @@ Software from that project is distributed under [Apache 2.0](LICENSE). Other pro
 
 [Batch 003](batches/003/README.md) uses five partitions from Ahmed, Kullmann and Snevily, [Appendix A.1, pp. 32–33](https://arxiv.org/pdf/1102.5433#page=32), transcribed as run lengths and bit masks.
 
+[Batch 004](batches/004/020.md) uses the Ahmed, Kullmann and Snevily partition for blue length 28 from [Appendix A.1, p. 33](https://arxiv.org/pdf/1102.5433#page=33).
+
 The separate notes identify the sources of numerical witnesses and published results. In particular, the order-377 multiplication data is credited to [lukasimons](https://github.com/teorth/equational_theories/issues/1538). No authorship of prior results is claimed. This is an independent research project.

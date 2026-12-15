@@ -1,0 +1,42 @@
+{
+  "file": "batches/004/Mask28.lean",
+  "targets": [
+    "Mask28.cert28",
+    "Mask28.witness28",
+    "Mask28.lower28",
+    "Mask28.breakShift"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "one source and the named declarations, not the project or statement fidelity",
+  "sha256": "27b8f82b65bf48d8b6b92c41ede555a42c89fa40c4f399592a5e5c0401c9ce22",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Mask28.cert28' depends on axioms: [propext]\n'Mask28.witness28' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Mask28.lower28' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Mask28.breakShift' depends on axioms: [propext, Classical.choice, Quot.sound]\nMask28.cert28 : MixedMasks.valid Mask28.red28 826 27 = true\n'Mask28.cert28' depends on axioms: [propext]\nMask28.witness28 : MixedMasks.Good 826 28 Mask28.red28.testBit\n'Mask28.witness28' depends on axioms: [propext, Classical.choice, Quot.sound]\n@Mask28.lower28 : ∀ {m : Nat}, MixedMasks.Forces m 28 → 827 ≤ m\n'Mask28.lower28' depends on axioms: [propext, Classical.choice, Quot.sound]\n@Mask28.breakShift : ∀ {n : Nat} {c : Nat → Bool},\n  MixedMasks.Good n 28 c →\n    ∀ {a d p : Nat},\n      0 < d →\n        0 < p →\n          a + 27 * d + 2 * p < n →\n            ∃ i, i ≤ 27 ∧ c (a + i * d) = true ∧ (c (a + i * d + p) = false ∨ c (a + i * d + 2 * p) = false)\n'Mask28.breakShift' depends on axioms: [propext, Classical.choice, Quot.sound]\n\n",
+  "axioms": {
+    "Mask28.cert28": [
+      "propext"
+    ],
+    "Mask28.witness28": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Mask28.lower28": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Mask28.breakShift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

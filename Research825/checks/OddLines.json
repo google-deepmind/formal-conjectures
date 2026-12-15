@@ -1,0 +1,28 @@
+{
+  "file": "batches/004/OddLines.lean",
+  "targets": [
+    "OddLines.checked",
+    "OddLines.odd"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "one source and the named declarations, not the project or statement fidelity",
+  "sha256": "b1893c7e751e4713a538f159b9be13ded7d96a676234fb6998c09ffde7bbf854",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'OddLines.checked' does not depend on any axioms\n'OddLines.odd' depends on axioms: [propext, Classical.choice, Quot.sound]\nOddLines.checked : OddLines.edges.length = 25 ∧\n  (OddLines.edges.all fun e => OddLines.valid e.fst e.snd.fst e.snd.snd) = true\n'OddLines.checked' does not depend on any axioms\nOddLines.odd : ∀ (f : Nat → Nat), f 0 = 1 → ∃ e, e ∈ OddLines.edges ∧ (f e.fst + f e.snd.fst + f e.snd.snd) % 2 = 1\n'OddLines.odd' depends on axioms: [propext, Classical.choice, Quot.sound]\n\n",
+  "axioms": {
+    "OddLines.checked": [],
+    "OddLines.odd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

@@ -42,4 +42,9 @@ if [ "${FULL_DENSITY:-0}" = 1 ]; then
   cmp checks/threshold.log "$tmpdir/threshold.log"
   tail -n 2 "$tmpdir/threshold.log"
 fi
+python3 batches/004/waerden28.py
+python3 batches/004/zhao.py
+python3 batches/004/ternary.py
+c++ -std=c++17 -O3 -Wall -Wextra -pedantic batches/004/slices.cpp -o "$tmpdir/slices"
+"$tmpdir/slices"
 echo "Requested finite replays completed."

@@ -1,0 +1,32 @@
+{
+  "file": "batches/004/ZhaoTrits.lean",
+  "targets": [
+    "ZhaoTrits.recover",
+    "ZhaoTrits.zhao"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "one source and the named declarations, not the project or statement fidelity",
+  "sha256": "70370c8a28a6dd683850fcf5c045b2c5d6099d974220f048658a6de0f6a77297",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'ZhaoTrits.recover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ZhaoTrits.zhao' depends on axioms: [propext, Classical.choice, Quot.sound]\n@ZhaoTrits.recover : ∀ {n x y z u v w : Nat},\n  ZhaoTrits.Digits n x →\n    ZhaoTrits.Digits n y →\n      ZhaoTrits.Digits n z →\n        ZhaoTrits.Digits n u →\n          ZhaoTrits.Digits n v →\n            ZhaoTrits.Digits n w →\n              x + 2 * y + 3 * z = u + 2 * v + 3 * w ∨ x + v = u + y → ZhaoTrits.diff n x y = ZhaoTrits.diff n u v\n'ZhaoTrits.recover' depends on axioms: [propext, Classical.choice, Quot.sound]\n@ZhaoTrits.zhao : ∀ {n : Nat} {A : Nat → Prop},\n  (∀ (x : Nat), A x → ZhaoTrits.Digits n x) →\n    ZhaoTrits.Sidon n A →\n      ∀ {x y z u v w : Nat},\n        A x →\n          A y →\n            A z →\n              A u →\n                A v →\n                  A w →\n                    x + 2 * y + 3 * z = u + 2 * v + 3 * w →\n                      ∀ (a : Nat), ZhaoTrits.weight x y z a = ZhaoTrits.weight u v w a\n'ZhaoTrits.zhao' depends on axioms: [propext, Classical.choice, Quot.sound]\n\n",
+  "axioms": {
+    "ZhaoTrits.recover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ZhaoTrits.zhao": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
