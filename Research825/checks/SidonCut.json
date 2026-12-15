@@ -1,0 +1,31 @@
+{
+  "file": "batches/007/SidonCut.lean",
+  "targets": [
+    "SidonCut.difference",
+    "SidonCut.cut"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "0533c834603ee0d0d90135b731757cb8245b755945dde9d5b2fcd920da265ea4",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'SidonCut.difference' depends on axioms: [propext, Quot.sound]\n'SidonCut.cut' depends on axioms: [propext, Classical.choice, Quot.sound]\nSidonCut.difference (v t x y : Int) : (SidonCut.mark v t x - SidonCut.mark v t y) % v = (x - y) % v\n'SidonCut.difference' depends on axioms: [propext, Quot.sound]\nSidonCut.cut {k : Nat} (d : Fin k → Int) (v t G : Int) (hv : 0 < v) (gap : ∀ (i : Fin k), (d i - t) % v ≤ v - G)\n  (unique : ∀ (i j r s : Fin k), i ≠ j → r ≠ s → (d i - d j) % v = (d r - d s) % v → i = r ∧ j = s) :\n  let a := fun i => SidonCut.mark v t (d i);\n  (∀ (i : Fin k), 1 ≤ a i ∧ a i ≤ v - G + 1) ∧\n    (∀ (i j : Fin k), a i = a j → i = j) ∧ ∀ (i j r s : Fin k), a i + a j = a r + a s → i = r ∧ j = s ∨ i = s ∧ j = r\n'SidonCut.cut' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "SidonCut.difference": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SidonCut.cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

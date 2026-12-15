@@ -1,5 +1,5 @@
 825 individual declarations across 12 collections and 477 source modules
-Counter({'pending': 702, 'partial': 57, 'first-pass': 30, 'written-positive': 12, 'external-positive': 7, 'written-negative': 6, 'external-negative': 4, 'finite-negative': 4, 'lean-negative': 1, 'specialized-negative': 1, 'lean-positive': 1})
-101 declarations covered by named reports. Source hashes match.
+Counter({'pending': 697, 'partial': 62, 'first-pass': 30, 'written-positive': 12, 'external-positive': 7, 'written-negative': 6, 'external-negative': 4, 'finite-negative': 4, 'lean-negative': 1, 'specialized-negative': 1, 'lean-positive': 1})
+106 declarations covered by named reports. Source hashes match.
 Recorded 209 preflight passes. Registration is separate.
-Batch 6 next IDs [36, 37, 38, 39, 40] counts {'positive': 20, 'negative': 16, 'partial_or_first_pass': 87, 'pending': 702}
+Batch 7 next IDs [41, 42, 43, 44, 45] counts {'positive': 20, 'negative': 16, 'partial_or_first_pass': 92, 'pending': 697}

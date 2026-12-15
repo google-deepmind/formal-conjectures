@@ -1,0 +1,32 @@
+{
+  "file": "batches/007/Mirror.lean",
+  "targets": [
+    "Mirror.boundary",
+    "Mirror.peel",
+    "Mirror.mirroredPrefix"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "fb514df3d5da4f0fbd70ee6ab27ca217488b48cc85d3577adc45fede4ca7082c",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Mirror.boundary' does not depend on any axioms\n'Mirror.peel' depends on axioms: [propext, Quot.sound]\n'Mirror.mirroredPrefix' depends on axioms: [propext, Quot.sound]\nMirror.boundary {W : Type} [OfNat W 0] [OfNat W 1] [Add W] [Mul W] (L : Mirror.Laws W) (x y u v : W) (h : x + y = u + v)\n  (b : Mirror.Binary (x + y)) (hv : x = 0 ∨ v = 0) (hu : y = 0 ∨ u = 0) :\n  x = u ∧ y = v ∧ Mirror.Binary x ∧ Mirror.Binary y\n'Mirror.boundary' does not depend on any axioms\nMirror.peel {W : Type} [OfNat W 0] [OfNat W 1] [Add W] [Mul W] (L : Mirror.Laws W) (f g : Nat → W) (x y : W) (k : Nat)\n  (hfg : ∀ (i : Nat), 1 ≤ i → i ≤ k → f i = g i ∧ Mirror.Binary (f i))\n  (h : Mirror.addTerms f x k = Mirror.addTerms g y k) (b : Mirror.Binary (Mirror.addTerms f x k)) :\n  x = y ∧ Mirror.Binary x\n'Mirror.peel' depends on axioms: [propext, Quot.sound]\nMirror.mirroredPrefix {W : Type} [OfNat W 0] [OfNat W 1] [Add W] [Mul W] (L : Mirror.Laws W) (p q u v : Nat → W)\n  (t : Nat) (sat : ∀ (i : Nat), 1 ≤ i → i ≤ t → (p i = 0 ∨ v i = 0) ∧ (q i = 0 ∨ u i = 0))\n  (sym : ∀ (i : Nat), 1 ≤ i → i ≤ t → Mirror.coeff p q i = Mirror.coeff u v i ∧ Mirror.Binary (Mirror.coeff p q i))\n  (n : Nat) : 1 ≤ n → n ≤ t → p n = u n ∧ q n = v n ∧ Mirror.Binary (p n) ∧ Mirror.Binary (q n)\n'Mirror.mirroredPrefix' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Mirror.boundary": [],
+    "Mirror.peel": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Mirror.mirroredPrefix": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

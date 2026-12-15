@@ -39,11 +39,11 @@
 | [033](033.md) | `Green25.green_25` | partial |
 | [034](034.md) | `Green25.green_25.lower` | written-positive |
 | [035](035.md) | `Green26.green_26.variants.open` | partial |
-| [036](036.md) | `Green27.green_27.equivalent` | pending |
-| [037](037.md) | `Green27.green_27.upper` | pending |
-| [038](038.md) | `Green28.green_28` | pending |
-| [039](039.md) | `Green29.green_29` | pending |
-| [040](040.md) | `Green31.green_31.lower` | pending |
+| [036](036.md) | `Green27.green_27.equivalent` | partial |
+| [037](037.md) | `Green27.green_27.upper` | partial |
+| [038](038.md) | `Green28.green_28` | partial |
+| [039](039.md) | `Green29.green_29` | partial |
+| [040](040.md) | `Green31.green_31.lower` | partial |
 | [041](041.md) | `Green31.green_31.variants.lower_eventually` | pending |
 | [042](042.md) | `Green31.green_31.variants.zmod_p` | pending |
 | [043](043.md) | `Green31.green_31.variants.abelian` | pending |

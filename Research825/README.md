@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 15 December 2026
 
-**36 proposed answers** comprise 20 affirmative answers and 16 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 87 statements have partial results or first-pass notes. The remaining 702 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**36 proposed answers** comprise 20 affirmative answers and 16 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 92 statements have partial results or first-pass notes. The remaining 697 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 007 · Green 27, 28, 29 and 31](batches/007/README.md) studies sumsets, uniform convolutions, approximate groups and Sidon gaps. Lean checks the mirrored coefficient induction and the cyclic cut.
 - [Batch 006 · Green 24–26](batches/006/README.md) covers determinant compression, a profile inequality, restricted sums and cube coverage.
 - [Batch 005 · Green 18, 21 and 22](batches/005/README.md) contains a conditional Lean transfer of the Rado obstruction to prime moduli, a sum-product bound and partial results on corners and colorings.
 - [All 825 source declarations](batches/reconciliation/README.md) were compared with an updated upstream revision. [079](batches/reconciliation/079.md) has an external proof.
@@ -29,7 +30,7 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 
 | Collection | Statements | With notes or results | Pending |
 |---|---:|---:|---:|
-| [Green's Open Problems](catalog/GreensOpenProblems/README.md) | 127 | 36 | 91 |
+| [Green's Open Problems](catalog/GreensOpenProblems/README.md) | 127 | 41 | 86 |
 | [Hilbert Problems](catalog/HilbertProblems/README.md) | 2 | 2 | 0 |
 | [Kourovka Notebook](catalog/Kourovka/README.md) | 18 | 18 | 0 |
 | [LittProblems](catalog/LittProblems/README.md) | 2 | 2 | 0 |
@@ -41,7 +42,7 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [Wikipedia](catalog/Wikipedia/README.md) | 365 | 1 | 364 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **123** | **702** |
+| **Total** | **825** | **128** | **697** |
 
 ## Reproduce
 
