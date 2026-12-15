@@ -44,11 +44,11 @@
 | [038](038.md) | `Green28.green_28` | partial |
 | [039](039.md) | `Green29.green_29` | partial |
 | [040](040.md) | `Green31.green_31.lower` | partial |
-| [041](041.md) | `Green31.green_31.variants.lower_eventually` | pending |
-| [042](042.md) | `Green31.green_31.variants.zmod_p` | pending |
-| [043](043.md) | `Green31.green_31.variants.abelian` | pending |
-| [044](044.md) | `Green31.green_31.variants.sidon_01n` | pending |
-| [045](045.md) | `Green32.green_32` | pending |
+| [041](041.md) | `Green31.green_31.variants.lower_eventually` | partial |
+| [042](042.md) | `Green31.green_31.variants.zmod_p` | partial |
+| [043](043.md) | `Green31.green_31.variants.abelian` | partial |
+| [044](044.md) | `Green31.green_31.variants.sidon_01n` | partial |
+| [045](045.md) | `Green32.green_32` | partial |
 | [046](046.md) | `Green32.green_32.variants.log_regime` | pending |
 | [047](047.md) | `Green33.green_33` | pending |
 | [048](048.md) | `Green36.green_36` | pending |

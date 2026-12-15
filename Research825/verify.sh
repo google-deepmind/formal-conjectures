@@ -50,4 +50,5 @@ c++ -std=c++17 -O3 -Wall -Wextra -pedantic batches/004/slices.cpp -o "$tmpdir/sl
 (cd batches/005 && python3 corners.py && python3 rado.py && python3 dyadic.py && python3 states.py && python3 sumshift.py)
 (cd batches/006 && python3 compress.py && python3 area.py && python3 threshold.py && python3 roth.py && python3 cubes.py)
 sh batches/007/replay.sh
+sh batches/008/replay.sh
 echo "Requested finite replays completed."

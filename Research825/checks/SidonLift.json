@@ -1,0 +1,26 @@
+{
+  "file": "batches/008/SidonLift.lean",
+  "targets": [
+    "SidonLift.distinct",
+    "SidonLift.pairSum",
+    "SidonLift.lift"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "564795717f261fbfbfe80d89cf687115f73faf877d2c9c42326c8e0d6f5c1703",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'SidonLift.distinct' does not depend on any axioms\n'SidonLift.pairSum' does not depend on any axioms\n'SidonLift.lift' does not depend on any axioms\nSidonLift.distinct {X G : Type} [Add G] (f : X → G) (h : SidonLift.Weak f) {x y : X} (e : f x = f y) : x = y\n'SidonLift.distinct' does not depend on any axioms\nSidonLift.pairSum {I G : Type} [Add G] (r : SidonLift.Rules G) (f : I → G) {i j k l : I}\n  (p : SidonLift.Paired i j k l) : f i + f j = f k + f l\n'SidonLift.pairSum' does not depend on any axioms\nSidonLift.lift {X I G Q : Type} [Add G] [Add Q] (r : SidonLift.Rules G) (label : X → I) (tag rep : I → G) (h : X → G)\n  (π : G → Q) (hom : ∀ (a b : G), π (a + b) = π a + π b)\n  (coset : ∀ (x : X), π (rep (label x) + h x) = π (rep (label x)))\n  (unique : ∀ (i j k l : I), π (rep i) + π (rep j) = π (rep k) + π (rep l) → SidonLift.Paired i j k l)\n  (aux : SidonLift.Weak fun x => tag (label x) + h x) : SidonLift.Weak fun x => rep (label x) + h x\n'SidonLift.lift' does not depend on any axioms\n",
+  "axioms": {
+    "SidonLift.distinct": [],
+    "SidonLift.pairSum": [],
+    "SidonLift.lift": []
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
