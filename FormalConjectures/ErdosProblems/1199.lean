@@ -24,7 +24,7 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/1199](https://www.erdosproblems.com/1199)
 - [Hi79] Hindman, Neil, Partitions and sums of integers with repetition.
   J. Combin. Theory Ser. A (1979), 19--32.
-- [HLSXXZ26] Huang, W., Lian, Z., Shao, S., Xiao, H., Xu, H., and Zhang, X., *An affirmative
+- [HLSXXZ26] Huang, W., Lian, Z., Shao, S., Xiao, R., Xu, L., and Zhang, S., *An affirmative
   answer to Owings's sumset question*. arXiv:2607.17333 (2026).
 - [Ow74] J. Owings, E2494. Amer. Math. Monthly (1974), 902.
 -/
