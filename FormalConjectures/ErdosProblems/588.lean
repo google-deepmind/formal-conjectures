@@ -33,6 +33,8 @@ public import FormalConjecturesUtil
   (1963), 3-10.
 - [SoSt13] Solymosi, József and Stojaković, Miloš, *Many collinear $k$-tuples with no $k+1$
   collinear points*. Discrete Comput. Geom. (2013), 811-820.
+- [To26] Tokengrinder, *Erdős 588 on lines containing exactly $k$ points in the real plane* (2026).
+  [Lean 4](https://github.com/tokengr1nder/Erdos588/tree/aebd8ab627eee5789942ed4939baf9f8d441126b).
 -/
 
 @[expose] public section
@@ -61,8 +63,10 @@ for $k \geq 4$?
 
 The case $k = 4$ is Erdős Problem 101. The restriction $k \geq 4$ is needed: see
 `Erdos588.erdos_588.variants.three_not_isLittleO`.
+
+The bound is proved in Lean for every fixed $k \geq 4$ in [To26].
 -/
-@[category research open, question, AMS 52]
+@[category research solved, question, AMS 52]
 theorem erdos_588 :
     ∀ k : ℕ, 4 ≤ k →
       (fun n : ℕ ↦ (numLinesWithPointsMax k n : ℝ)) =o[atTop] (fun n : ℕ ↦ (n : ℝ) ^ 2) := by
