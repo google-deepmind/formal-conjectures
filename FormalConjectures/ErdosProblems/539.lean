@@ -79,7 +79,8 @@ theorem erdos_539.variants.sq :
   sorry
 
 /-- Erdős and Szemerédi proved that$$n^{1/2} \ll h(n)$$. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000005"]
 theorem erdos_539.variants.sq_isBigO :
     (fun n : ℕ ↦ √n) =O[atTop] fun n ↦ (cofactorThreshold n : ℝ) := by
   sorry
@@ -107,7 +108,8 @@ theorem erdos_539.variants.sq_cube_root :
   sorry
 
 /-- Granville and Roesler [GR99] showed that $$h(n)\ll n^{2/3}$$.-/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000005"]
 theorem erdos_539.variants.isBigO_sq_cube_root :
     (fun n ↦ (cofactorThreshold n : ℝ)) =O[atTop] fun n ↦ (n : ℝ) ^ ((2 : ℝ) / 3) := by
   sorry

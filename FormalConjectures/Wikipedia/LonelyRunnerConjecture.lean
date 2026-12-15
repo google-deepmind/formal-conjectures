@@ -80,7 +80,8 @@ There exists an absolute constant $c > 0$ such that for all sufficiently large $
 the gap of loneliness satisfies
 $\delta_n \ge \frac{1}{2n} + \frac{c \log n}{n^2 (\log \log n)^2}$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000047"]
 theorem lonely_runner_conjecture.variants.tao_2017 :
     ∃ c : ℝ, 0 < c ∧
       (∀ᶠ n : ℕ in Filter.atTop,

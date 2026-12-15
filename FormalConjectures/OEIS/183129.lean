@@ -50,7 +50,17 @@ noncomputable def a (m : ℕ) : ℚ :=
 
 @[category test, AMS 11]
 theorem a_0 : a 0 = 1 := by
-  sorry
+  unfold a hannaExp
+  have h0 : MvPowerSeries.constantCoeff
+      (hannaLog fun n k => ((n + k - 1).choose k : ℤ) ^ (k ^ 2 + k)) = 0 := by
+    change constantCoeff _ = 0
+    simp [hannaLog]
+  rw [coeff_zero_eq_constantCoeff_apply]
+  change MvPowerSeries.constantCoeff _ = 1
+  rw [constantCoeff_subst (HasSubst.of_constantCoeff_zero h0), finsum_eq_single _ (0 : ℕ)]
+  · simp
+  · intro d hd
+    simp [map_pow, h0, hd]
 
 @[category API, AMS 11]
 private lemma coeff_subst_exp_eq_sum {L : ℚ⟦X⟧} (h0 : constantCoeff L = 0) (n : ℕ) :

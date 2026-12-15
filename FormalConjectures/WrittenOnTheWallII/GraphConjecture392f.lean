@@ -55,4 +55,25 @@ theorem conjecture392f (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connecte
       G.matchingNumber + (G.induce (↑(N A2) : Set α)).matchingNumber + X.card := by
   sorry
 
+open scoped Classical in
+/--
+WOWII [Conjecture 392f](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+for graphs of minimum degree at least 2:
+
+For any finite simple graph $G$ with $\delta(G) \ge 2$,
+$$\gamma_2(G) \le \mu(G) + \mu(G[N(A_2)]) + |\{v : |N(v) \cap N(A)| = 1\}|.$$
+-/
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000003"]
+theorem conjecture392f.variants.minDegree_ge_two (G : SimpleGraph α) [DecidableRel G.Adj]
+    (hδ : 2 ≤ G.minDegree) :
+    let Ad := Finset.univ.filter fun v => G.degree v = G.minDegree
+    let A2 := Finset.univ.filter fun v => G.degree v = 2
+    let N : Finset α → Finset α := fun S => Finset.univ.filter fun v => ∃ u ∈ S, G.Adj u v
+    let X := Finset.univ.filter fun v => (G.neighborFinset v ∩ N Ad).card = 1
+    (G.kDominationNumber 2 : ℝ) ≤
+      G.matchingNumber + (G.induce (↑(N A2) : Set α)).matchingNumber + X.card := by
+  sorry
+
 end WrittenOnTheWallII.GraphConjecture392f
