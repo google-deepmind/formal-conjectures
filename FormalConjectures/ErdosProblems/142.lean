@@ -79,4 +79,59 @@ theorem erdos_142.variants.three : (fun N => (r 3 N : ℝ)) ~[atTop] erdos_142.v
     := by
   sorry
 
+def erdos_142.variants.elementary.answer (k : ℕ) : Real.ExpLogExpr := sorry
+
+/--
+Prove an elementary exponential-logarithmic asymptotic formula for $r_k(N)$ ($k \ge 3$),
+where the asymptotic formula is restricted to a syntactic expression in `Real.ExpLogExpr`
+(ruling out self-referential definitions such as $f_k(N) = r_k(N)$).
+-/
+@[category research open, question value, AMS 11]
+theorem erdos_142.variants.elementary (k : ℕ) (hk : 3 ≤ k) :
+    (fun N => (r k N : ℝ)) ~[atTop]
+      (fun N => (erdos_142.variants.elementary.answer k).eval (N : ℝ)) := by
+  sorry
+
+def erdos_142.variants.elementary_isTheta.answer (k : ℕ) : Real.ExpLogExpr := sorry
+
+/--
+Determine the order of magnitude of $r_k(N)$ ($k \ge 3$) via an elementary
+exponential-logarithmic expression in `Real.ExpLogExpr`.
+-/
+@[category research open, question value, AMS 11]
+theorem erdos_142.variants.elementary_isTheta (k : ℕ) (hk : 3 ≤ k) :
+    (fun N => (r k N : ℝ)) =Θ[atTop]
+      (fun N => (erdos_142.variants.elementary_isTheta.answer k).eval (N : ℝ)) := by
+  sorry
+
+def erdos_142.variants.three_elementary.answer : Real.ExpLogExpr := sorry
+
+/--
+Prove an elementary exponential-logarithmic asymptotic formula for $r_3(N)$
+in `Real.ExpLogExpr`.
+-/
+@[category research open, question value, AMS 11]
+theorem erdos_142.variants.three_elementary :
+    (fun N => (r 3 N : ℝ)) ~[atTop]
+      (fun N => erdos_142.variants.three_elementary.answer.eval (N : ℝ)) := by
+  sorry
+
+/--
+Show that $r_k(N) = o_{k, A}(N / (\log N)^A)$ for every $k \ge 3$ and every $A \in \mathbb{N}$
+(super-polylogarithmic decay beyond the $o(N / \log N)$ threshold).
+-/
+@[category research open, AMS 11]
+theorem erdos_142.variants.polylog (k : ℕ) (hk : 3 ≤ k) (A : ℕ) :
+    (fun N => (r k N : ℝ)) =o[atTop] (fun N : ℕ => (N : ℝ) / ((N : ℝ).log) ^ A) := by
+  sorry
+
+/--
+Sanity test: the Behrend shape $N \exp(-c (\log N)^{1/2})$ is expressible in `Real.ExpLogExpr`.
+-/
+@[category test, AMS 11]
+theorem erdos_142.test_behrend_expressible (c : ℚ) (N : ℕ) :
+    (Real.ExpLogExpr.subexpTemplate c (1 / 2)).eval (N : ℝ) =
+      (N : ℝ) * Real.exp (-(c : ℝ) * (Real.log (N : ℝ)) ^ ((1 / 2 : ℚ) : ℝ)) := by
+  simp
+
 end Erdos142
