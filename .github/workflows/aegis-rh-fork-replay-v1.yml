@@ -8,11 +8,13 @@ on:
       - '.github/workflows/aegis-rh-fork-replay-v1.yml'
       - 'AegisRH/**'
       - 'FormalConjectures/Millennium/RiemannHypothesis.lean'
+      - 'scripts/aegis_lean434_compat.py'
   pull_request:
     paths:
       - '.github/workflows/aegis-rh-fork-replay-v1.yml'
       - 'AegisRH/**'
       - 'FormalConjectures/Millennium/RiemannHypothesis.lean'
+      - 'scripts/aegis_lean434_compat.py'
   workflow_dispatch:
 
 permissions:
@@ -20,8 +22,8 @@ permissions:
 
 env:
   AEGIS_SHA: 589adf0480bd4d7c12c9828027ea6228398377f4
-  MATHLIB_SHA: 0df444a360eaa60ab8c11dca51a86af692955474
-  LEAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+  MATHLIB_SHA: d13f23b723b8a846827a245b89c10fc7d3f11612
+  LEAN_TOOLCHAIN: leanprover/lean4:v4.34.1
   LI_PROVIDER_SHA: 35df682f3b709ffe5fbcfdd452dfa964bd622b87
   LI_PROVIDER_ORIGINAL_MATHLIB_SHA: de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11
   LI_FACTORIZATION_BLOB: 10d38a54580ff72d698a30be64fe1c3c44f862a2
@@ -63,7 +65,7 @@ jobs:
           test "$(git -C .li rev-parse HEAD)" = "$LI_PROVIDER_SHA"
           test "$(git -C .li hash-object Hadamard/General/Factorization.lean)" = "$LI_FACTORIZATION_BLOB"
           grep -F "$MATHLIB_SHA" lake-manifest.json
-          grep -F 'leanprover/lean4:v4.33.1' lean-toolchain
+          grep -F 'leanprover/lean4:v4.34.1' lean-toolchain
 
       - name: Install pinned elan
         shell: bash
@@ -918,6 +920,12 @@ jobs:
           print("TRANSLATED_KERNEL_SCALAR_COMPAT=PASS")
           PY
 
+      - name: Apply Lean 4.34 Mathlib compatibility patches
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/aegis_lean434_compat.py .aegis/sovereign-omega-v2/formal/bridges/lean
+
       - name: Fetch exact Mathlib cache
         shell: bash
         run: |
@@ -962,7 +970,39 @@ jobs:
           text = q.read_text()
           assert text.count('ite_eq_right') == 2, text.count('ite_eq_right')
           assert text.count('ite_eq_left') == 1, text.count('ite_eq_left')
-          q.write_text(text.replace('ite_eq_right', 'if_neg').replace('ite_eq_left', 'if_pos'))
+          text = text.replace('ite_eq_right', 'if_neg').replace('ite_eq_left', 'if_pos')
+          # Mathlib v4.34.1 names the nonnegative product bound `prod_le_prod₀`.
+          old = 'Finset.prod_le_prod (fun i _ => (Real.exp_pos _).le)'
+          assert text.count(old) == 1, text.count(old)
+          q.write_text(text.replace(old, 'Finset.prod_le_prod₀ (fun i _ => (Real.exp_pos _).le)'))
+
+          # Mathlib v4.34.1 states `logDeriv_mul` and `logDeriv_prod` for Pi
+          # products, so these goals are rewritten to that form first.
+          r = Path('Lc/LiCriterion/LogDerivPole.lean')
+          text = r.read_text()
+          old = (
+              '      simpa [mul_comm, mul_left_comm, mul_assoc] using\n'
+              '        (_root_.logDeriv_mul (f := fun w : ℂ => (w - z0) ^ n) (g := g) (x := z)\n'
+              '          hzpow hzgn hdf hzdiff)'
+          )
+          new = (
+              '      exact _root_.logDeriv_mul (f := fun w : ℂ => (w - z0) ^ n) (g := g) (x := z)\n'
+              '          hzpow hzgn hdf hzdiff'
+          )
+          assert text.count(old) == 1, text.count(old)
+          r.write_text(text.replace(old, new))
+          r = Path('Lc/LiCriterion/GenusOnePairedSumFormula.lean')
+          text = r.read_text()
+          old = (
+              '    simpa [term, fac, logDeriv_eq_rootLogDeriv] using\n'
+              '      (_root_.logDeriv_prod (s := T k) (f := fac) (x := z) hfac_ne hfac_diff)'
+          )
+          new = (
+              '    rw [show (fun w => ∏ ρ ∈ T k, fac ρ w) = ∏ ρ ∈ T k, fac ρ from\n'
+              '      funext fun w => (Finset.prod_apply w (T k) fac).symm]\n' + old
+          )
+          assert text.count(old) == 2, text.count(old)
+          r.write_text(text.replace(old, new))
           PY
           rm -f lake-manifest.json
           lake update mathlib

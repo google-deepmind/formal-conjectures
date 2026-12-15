@@ -48,8 +48,8 @@ permissions:
 
 env:
   AEGIS_BASE_SHA: cfe368ce2ffa0d196a4319c02b956997edf9f3fa
-  MATHLIB_SHA: 0df444a360eaa60ab8c11dca51a86af692955474
-  LEAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+  MATHLIB_SHA: d13f23b723b8a846827a245b89c10fc7d3f11612
+  LEAN_TOOLCHAIN: leanprover/lean4:v4.34.1
   LI_PROVIDER_SHA: 35df682f3b709ffe5fbcfdd452dfa964bd622b87
   LI_PROVIDER_ORIGINAL_MATHLIB_SHA: de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11
   LI_FACTORIZATION_BLOB: 10d38a54580ff72d698a30be64fe1c3c44f862a2
@@ -156,6 +156,9 @@ jobs:
              'have hgz : g z = Q z := by simp [g]'),
             ('rw [ite_eq_right heq, hQ_eq_div z (hz heq)]',
              'rw [if_neg heq, hQ_eq_div z (hz heq)]'),
+            # Mathlib v4.34.1 names the nonnegative product bound `prod_le_prod₀`.
+            ('Finset.prod_le_prod (fun i _ => (Real.exp_pos _).le)',
+             'Finset.prod_le_prod₀ (fun i _ => (Real.exp_pos _).le)'),
           ]
           for old,new in replacements:
             if old in text:
