@@ -28,6 +28,8 @@ public import FormalConjecturesUtil
   409-415. [arXiv:0805.2295](https://arxiv.org/abs/0805.2295)
 - [Ta25] Tao, T., *The maximal length of the Erdős–Herzog–Piranian lemniscate in high degree*
   (2025). [arXiv:2512.12455](https://arxiv.org/abs/2512.12455)
+- [Zh26] Zhang, T., *A proof of the Erdős-Herzog-Piranian lemniscate conjecture* (2026).
+  [arXiv:2611.12830](https://arxiv.org/abs/2611.12830)
 -/
 
 @[expose] public section
@@ -42,14 +44,19 @@ def lemniscate (p : ℂ[X]) : Set ℂ := {z | ‖p.eval z‖ = 1}
 /-- The length of the lemniscate of $p$, as its one-dimensional Hausdorff measure. -/
 noncomputable def lemniscateLength (p : ℂ[X]) : ENNReal := μH[1] (lemniscate p)
 
+set_option linter.style.formal_proof_palomar false in
 /--
 If $p(z) \in \mathbb{C}[z]$ is a monic polynomial of degree $n$, is the length of the curve
 $\{z \in \mathbb{C} : \lvert p(z)\rvert = 1\}$ maximised when $p(z) = z^n - 1$?
 
 We require $n \geq 1$. For $n = 0$ the only monic polynomial is $1$, whose level set is all of
 $\mathbb{C}$, while $z^0 - 1 = 0$ has an empty level set.
+
+Zhang [Zh26] proved this for every positive degree and classified the equality cases.
+The first conclusion of `EHP.erdos_herzog_piranian` gives the length comparison.
 -/
-@[category research open, question, AMS 28 30]
+@[category research solved, question, AMS 28 30, formal_proof using lean4 at
+  "https://github.com/zhangteng2000/ehp-lemniscate-verification-20261108/blob/f40d41fa0a73b47d19f36574ed06c0fab387b5f1/lean/EHP/MainTheorem.lean#L38-L47"]
 theorem erdos_114 :
     ∀ n : ℕ, 1 ≤ n → ∀ p : ℂ[X], p.Monic → p.natDegree = n →
       lemniscateLength p ≤ lemniscateLength (X ^ n - 1) := by
