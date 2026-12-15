@@ -26,13 +26,14 @@ onto $P$. By Yannakakis's theorem, $\mathrm{xc}(P)$ equals the nonnegative rank 
 matrix of $P$. For planar polygons, let
 $$\mathrm{pc}(n) := \sup\bigl\{\mathrm{xc}(P) : P \subset \mathbb{R}^2 \text{ is a convex } n\text{-gon}\bigr\}.$$
 
-Fiorini, Rothvoß, and Tiwary proved $\mathrm{pc}(n) \ge \sqrt{2n}$, which Padrol sharpened to
-$\mathrm{pc}(n) \ge 2\sqrt{2n - 2} - 1$. On the upper-bound side, Shitov (2014) and Padrol–Pfeifle
-(2015) first broke the trivial $n$-facet barrier with $\mathrm{pc}(n) \le \lceil 6n/7 \rceil$, and
-Shitov (*Proc. Lond. Math. Soc.*, 2026) established $\mathrm{pc}(n) \le 147 n^{2/3}$. For
-*cyclic* convex $n$-gons (whose vertices lie on a common circle), Kwan, Sauermann, and Zhao (2022)
-proved $\mathrm{xc}(P) \le 24\sqrt{n}$. Whether $\mathrm{pc}(n) = \Theta(\sqrt{n})$ holds for all
-convex $n$-gons (Padrol's conjecture) remains open.
+Fiorini, Rothvoß, and Tiwary proved $\mathrm{pc}(n) \ge \sqrt{2n}$, which Padrol (2016,
+Corollary 20) sharpened to $\mathrm{pc}(n) \ge 2\sqrt{2n - 2} - 1$. On the upper-bound side,
+Shitov (2014) and Padrol–Pfeifle (2015) first broke the trivial $n$-facet barrier with
+$\mathrm{pc}(n) \le \lceil 6n/7 \rceil$, and Shitov (*Proc. Lond. Math. Soc.*, 2026) established
+$\mathrm{pc}(n) \le 147 n^{2/3}$. For *cyclic* convex $n$-gons (whose vertices lie on a common
+circle), Kwan, Sauermann, and Zhao (2022, Theorem 1.3) proved $\mathrm{xc}(P) \le 24\sqrt{n}$.
+Whether $\mathrm{pc}(n) = O(\sqrt{n})$ holds for all convex $n$-gons (the planar case of the
+conjecture immediately after Theorem 1.3 in Kwan, Sauermann, and Zhao, 2022) remains open.
 
 *References:*
 
@@ -139,34 +140,14 @@ theorem hasExtendedFormulation_convexHull_range {n : ℕ} (hn : 0 < n) (p : Fin 
       · rw [Finset.affineCombination_eq_linear_combination _ _ _ hsum]
         simp [LinearMap.lsum, z, Finset.sum_ite_mem]
 
-/-- There exists an absolute constant $C > 0$ such that every convex $n$-gon $P \subset \mathbb{R}^2$
-($n \ge 3$) has linear extension complexity $\mathrm{xc}(P) \le C \sqrt{n \log n}$. -/
-@[category research open, AMS 52]
-theorem polygon_extension_complexity_sqrt_log :
-    ∃ C : ℝ, 0 < C ∧ ∀ (n : ℕ), 3 ≤ n → ∀ (p : Fin n → ℝ²),
-      IsConvexPolygon p →
-      (extensionComplexity (convexHull ℝ (Set.range p)) : ℝ) ≤
-        C * Real.sqrt ((n : ℝ) * Real.log (n : ℝ)) := by
-  sorry
-
-/-- Padrol's conjecture on worst-case polygon extension complexity: there exists an absolute
-constant $C > 0$ such that every convex $n$-gon $P \subset \mathbb{R}^2$ ($n \ge 3$) has linear
-extension complexity $\mathrm{xc}(P) \le C \sqrt{n}$. -/
+/-- Planar case of the conjecture stated immediately after Theorem 1.3 in Kwan, Sauermann, and
+Zhao (2022, arXiv:2006.08836): there exists an absolute constant $C > 0$ such that every convex
+$n$-gon $P \subset \mathbb{R}^2$ ($n \ge 3$) has linear extension complexity
+$\mathrm{xc}(P) \le C \sqrt{n}$. -/
 @[category research open, AMS 52]
 theorem polygon_extension_complexity_sqrt :
     ∃ C : ℝ, 0 < C ∧ ∀ (n : ℕ), 3 ≤ n → ∀ (p : Fin n → ℝ²),
       IsConvexPolygon p →
-      (extensionComplexity (convexHull ℝ (Set.range p)) : ℝ) ≤
-        C * Real.sqrt (n : ℝ) := by
-  sorry
-
-/-- There exists an absolute constant $C > 0$ such that every cyclic convex $n$-gon
-$P \subset \mathbb{R}^2$ ($n \ge 3$) — that is, a convex $n$-gon whose vertices lie on a common
-circle — has linear extension complexity $\mathrm{xc}(P) \le C \sqrt{n}$. -/
-@[category research open, AMS 52]
-theorem polygon_extension_complexity_cyclic_sqrt :
-    ∃ C : ℝ, 0 < C ∧ ∀ (n : ℕ), 3 ≤ n → ∀ (p : Fin n → ℝ²),
-      IsConvexPolygon p → Cospherical (Set.range p) →
       (extensionComplexity (convexHull ℝ (Set.range p)) : ℝ) ≤
         C * Real.sqrt (n : ℝ) := by
   sorry
