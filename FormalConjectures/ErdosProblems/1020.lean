@@ -77,6 +77,7 @@ theorem erdos_1020 (r : ℕ) (hr : 3 ≤ r) (n k : ℕ) (hk : 0 < k)
   sorry
 
 /-- An admissible `r`-uniform family has at most `f n r k` edges. -/
+@[category API, AMS 5]
 private lemma card_le_f {n r k : ℕ} {H : Finset (Finset (Fin n))}
     (hH : H ⊆ Finset.univ.powersetCard r) (hno : ¬ H.HasHypergraphMatching k) :
     H.card ≤ f n r k := by
@@ -166,8 +167,11 @@ theorem erdos_1020.variants.lower_bound (r n k : ℕ) (hr : 0 < r) (hk : 0 < k)
         have h1 : (Finset.univ \ T).card = n - (k - 1) := by
           rw [Finset.card_sdiff_of_subset (Finset.subset_univ T), Finset.card_univ,
             Fintype.card_fin, hT]
+        rw [h1]
         omega
       rw [hsdiff, ← hHdef] at hsplit
+      have hchoose : (n - k + 1).choose r ≤ n.choose r :=
+        Nat.choose_le_choose r (by omega)
       omega
     rw [← hcard]
     apply card_le_f (Finset.filter_subset _ _)
@@ -211,6 +215,7 @@ theorem erdos_1020.variants.lower_bound_25_8_3 : 591261 ≤ f 25 8 3 := by
     (by norm_num)
   have hmax : max ((8 * 3 - 1).choose 8) ((25).choose 8 - (25 - 3 + 1).choose 8)
       = 591261 := by decide
-  omega
+  rw [hmax] at h
+  exact h
 
 end Erdos1020
