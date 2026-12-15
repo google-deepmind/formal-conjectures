@@ -18,28 +18,17 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# A350000: cells of a regular n-gon after k generations of mitosis.
+# Cells of a regular $n$-gon after $k$ generations of mitosis
 
-T(n,k) (n >= 3, k >= 0) is the number of cells in a regular n-gon after k
-generations of mitosis, in the sense of planar graph theory (bounded faces).
+$a(n,k)$ ($n \ge 3$, $k \ge 0$) is the number of cells in a regular $n$-gon after $k$ generations
+of mitosis, where a cell is a bounded face of the planar drawing.
 
-Generation 0 is the regular n-gon with a single cell. At each later stage,
-every existing cell is split by drawing the chords between every pair of
-arrangement vertices on the boundary of that cell. Vertices and edges are those
-of the planar drawing itself (points where the drawing is not locally a single
-line, and the pieces between them), so a chord drawn along an existing side
-changes nothing. The first step is the classical dissection by all diagonals of
-a regular n-gon, so T(n,1) = A007678(n).
-
-Conjecture 1: for each fixed n, T(n,k) agrees for all sufficiently large k
-with a polynomial in k (with rational coefficients, since an integer-valued
-polynomial such as k(k-1)/2 need not have integer coefficients). (The source
-also remarks that the degree and the eventual threshold are small compared to
-n, without giving a precise bound; that size remark is not formalised.)
-
-Conjecture 2: apart from the central regular n-gon when n is odd, any cell
-eventually splits into a mixture of triangles and pentagons (read per cell: all
-descendants of each non-central cell are eventually triangles or pentagons).
+Generation $0$ is the regular $n$-gon with a single cell. At each later stage, every existing cell
+is split by drawing the chords between every pair of arrangement vertices on the boundary of that
+cell. Vertices and edges are those of the planar drawing itself (points where the drawing is not
+locally a single line, and the pieces between them), so a chord drawn along an existing side
+changes nothing. The first step is the classical dissection by all diagonals of a regular $n$-gon,
+so $a(n,1)$ is [A007678](https://oeis.org/A007678)$(n)$.
 
 *References:*
 - [A350000](https://oeis.org/A350000)
@@ -95,13 +84,38 @@ def mitosisStep (segs : Set (Set ℂ)) : Set (Set ℂ) :=
 
 /-- The segment arrangement after `k` generations, starting from the regular
 `n`-gon. -/
-noncomputable def mitosisSegs (n : ℕ) : ℕ → Set (Set ℂ)
+def mitosisSegs (n : ℕ) : ℕ → Set (Set ℂ)
   | 0 => gonEdges n
   | k + 1 => mitosisStep (mitosisSegs n k)
 
-/-- T(n,k): the number of cells after `k` generations. -/
-noncomputable def T (n k : ℕ) : ℕ :=
+/-- The number of cells of a regular $n$-gon after $k$ generations. -/
+noncomputable def a (n k : ℕ) : ℕ :=
   (cells (mitosisSegs n k)).ncard
+
+/-- The triangle is a single cell: $a(3,0) = 1$. -/
+@[category test, AMS 5 52]
+theorem a_3_0 : a 3 0 = 1 := by
+  sorry
+
+/-- The two diagonals split the square into $4$ cells: $a(4,1) = 4$. -/
+@[category test, AMS 5 52]
+theorem a_4_1 : a 4 1 = 4 := by
+  sorry
+
+/-- The diagonals split the pentagon into $11$ cells: $a(5,1) = 11$. -/
+@[category test, AMS 5 52]
+theorem a_5_1 : a 5 1 = 11 := by
+  sorry
+
+/-- $a(6,2) = 42$. -/
+@[category test, AMS 5 52]
+theorem a_6_2 : a 6 2 = 42 := by
+  sorry
+
+/-- $a(7,1) = 50$. -/
+@[category test, AMS 5 52]
+theorem a_7_1 : a 7 1 = 50 := by
+  sorry
 
 /-- The edges of an arrangement: the connected pieces of the drawing between its vertices. Like
 `arrVertices`, this depends only on the union of the segments. -/
@@ -122,21 +136,24 @@ def IsHarmlessCell (segs : Set (Set ℂ)) (R : Set ℂ) : Prop :=
 def IsCentralCell (segs : Set (Set ℂ)) (R : Set ℂ) : Prop :=
   IsCell segs R ∧ 0 ∈ R
 
-/-- Conjecture 1 of A350000: for each fixed $n \ge 3$, $T(n,k)$ agrees with a polynomial in $k$
-for all sufficiently large $k$. -/
+/-- "For a fixed value of n, there are integers r and s, which are small compared to n, such that
+T(n,k) is a polynomial in k of degree r for all k >= s." - Conjecture 1 of A350000.
+
+The remark that $r$ and $s$ are small compared to $n$ gives no precise bound, so it is not
+formalised. The polynomial has rational coefficients, since an integer-valued polynomial need not
+have integer coefficients. -/
 @[category research open, AMS 5 52]
 theorem eventually_polynomial :
     ∀ n : ℕ, 3 ≤ n →
       ∃ P : Polynomial ℚ, ∃ s : ℕ,
-        ∀ k : ℕ, s ≤ k → (T n k : ℚ) = Polynomial.eval (k : ℚ) P := by
+        ∀ k : ℕ, s ≤ k → (a n k : ℚ) = Polynomial.eval (k : ℚ) P := by
   sorry
 
-/-- Conjecture 2 of A350000: apart from the central regular $n$-gon when $n$ is odd, any cell will
-eventually split into a mixture of triangles and pentagons. This is read per cell, as in the source:
-for every cell `R` after `k₀` generations that is not the central cell, all cells inside `R` are
-triangles or pentagons from some generation on. (For odd $n$ the central cell is subdivided again at
-every step, so new cells of other shapes keep appearing next to it; a reading in which all cells are
-eventually triangles or pentagons would be false for $n = 7$ and $n = 9$.) -/
+/-- "Apart from the central n-gon when n is odd, any cell will eventually split into a mixture of
+triangles and pentagons." - Conjecture 2 of A350000.
+
+This is read per cell: for every cell `R` after `k₀` generations that is not the central cell, all
+cells inside `R` are triangles or pentagons from some generation on. -/
 @[category research open, AMS 5 52]
 theorem eventually_triangles_or_pentagons :
     ∀ n : ℕ, 3 ≤ n → ∀ k₀ : ℕ, ∀ R : Set ℂ, IsCell (mitosisSegs n k₀) R →
