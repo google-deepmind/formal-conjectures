@@ -276,13 +276,12 @@ below. -/
 theorem exists_rank_ge_thirtyone : ∃ E : RatEllipticCurve, 31 ≤ E.rank := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- Is there an elliptic curve over ℚ of rank at least 32?
 
 The answer is yes: such a curve was found by Noam Elkies, Zev Klagsbrun, and Samuel Li in 2026.
 See https://elliptic-rank.icarm.cloud/curve/4239. -/
 @[category research solved, AMS 11 14, formal_proof using lean4 at
-  "https://github.com/miraleung/formal-conjectures-proofs/blob/b5f689741f556d956a9b4a018fdee4c1b2f5a935/elliptic-curve-rank-32/Solution.lean"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000016&version=1"]
 theorem exists_rank_ge_thirtytwo : ∃ E : RatEllipticCurve, 32 ≤ E.rank := by
   sorry
 
