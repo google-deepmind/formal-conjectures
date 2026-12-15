@@ -46,7 +46,7 @@ theorem erdos_66 : ∃ (A : Set ℕ) (c : ℝ), c ≠ 0 ∧
 set_option linter.style.formal_proof_palomar false in
 /--
 Erdős [Er80] asked whether there is a set $A\subseteq\mathbb{N}$ such that
-$$\lim_{n\to\infty}\frac{1_A\ast 1_A(n)}{\log n}=1.$
+$$\lim_{n\to\infty}\frac{1_A\ast 1_A(n)}{\log n}=1.$$
 
 The answer is yes. Take $c=1$ in Chengyi Fang's `prescribed_sumRep` and forget the
 additional conditions that $A$ is infinite and contains only positive integers.
