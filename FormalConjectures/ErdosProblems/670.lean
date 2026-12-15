@@ -72,7 +72,8 @@ Erdős [Er97f] proved the claim when $d = 1$: if $A\subseteq \mathbb{R}$ is a se
 such that all pairwise distances differ by at least $1$, then the diameter of $A$ is at least
 $(1+o(1))n^2$.
 -/
-@[category research solved, question, AMS 52]
+@[category research solved, question, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000013"]
 theorem erdos_670.variants.dim_one :
     ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       ∀ A : Finset (EuclideanSpace ℝ (Fin 1)), A.card = n → HasSeparatedDistances A →
@@ -132,7 +133,8 @@ theorem erdos_670.variants.tripodo :
 The version of the problem where the $o(1)$ term must be uniform in the dimension $d$ has a
 negative answer. This follows from `Erdos670.erdos_670.variants.ho` (Ho [Ho26]).
 -/
-@[category research solved, question, AMS 52]
+@[category research solved, question, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000013"]
 theorem erdos_670.variants.uniform_in_dim :
     ¬ ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop, ∀ d : ℕ,
       ∀ A : Finset (EuclideanSpace ℝ (Fin d)), A.card = n → HasSeparatedDistances A →

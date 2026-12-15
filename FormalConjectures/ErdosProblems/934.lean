@@ -97,7 +97,8 @@ It is easy to see that $h_t(d)\leq 2d^t$ always and $h_1(d)=d+1$.
 The site (and [CCJK22, p. 1]) states $h_1(d)=d+1$ without restriction; it fails for $d=2$ (the
 triangle has three pairwise intersecting edges, so $h_1(2)=4$), hence we assume $d\neq 2$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000013"]
 theorem erdos_934.variants.h_one : ∀ d : ℕ, d ≠ 2 → h 1 d = d + 1 := by
   sorry
 
@@ -125,7 +126,8 @@ The same authors prove that for all $t\geq 1$ we have
 $$h_t(d) \leq \tfrac{3}{2}d^t+1.$$
 See [CCJK22, Theorem 6]. Here the inequality is stated as `2 * h t d ≤ 3 * d ^ t + 2`.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000013"]
 theorem erdos_934.variants.upper :
     ∀ t d : ℕ, 1 ≤ t → 2 * h t d ≤ 3 * d ^ t + 2 := by
   sorry
@@ -134,7 +136,8 @@ theorem erdos_934.variants.upper :
 The same authors prove that, if $t$ is large, then there are infinitely many $d$ such that
 $h_t(d) \geq 0.629^td^t$. See [CCJK22, Proposition 5].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000013"]
 theorem erdos_934.variants.lower_large_t :
     ∃ t₀ : ℕ, ∀ t : ℕ, t₀ ≤ t →
       ∃ᶠ d : ℕ in atTop, ((629 : ℝ) / 1000) ^ t * (d : ℝ) ^ t ≤ (h t d : ℝ) := by
@@ -167,7 +170,8 @@ Kumar, Mohar and Pragada [KMP26, Theorem 1.11] proved
 $$\liminf_{d\to\infty}\frac{h_3(d)}{d^3}\geq \frac{253}{225}.$$
 In particular the conjecture of [CCJK22] that $h_t(d)\leq (1+o(1))d^t$ is false for $t=3$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000013"]
 theorem erdos_934.variants.kmp_liminf :
     ∀ ε > (0 : ℝ), ∀ᶠ d : ℕ in atTop, (253 / 225 - ε) * (d : ℝ) ^ 3 ≤ (h 3 d : ℝ) := by
   sorry
@@ -177,7 +181,8 @@ For every fixed $t\geq 2$, $\liminf_{d\to\infty} h_t(d)/d^t \geq 1$ [CvBK26, Cor
 confirms, in a strong form, the conjecture of [CCJK22] that $h_t(d)\geq (1-o(1))d^t$ for
 infinitely many $d$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000013"]
 theorem erdos_934.variants.lower_liminf :
     ∀ t : ℕ, 2 ≤ t → ∀ ε > (0 : ℝ), ∀ᶠ d : ℕ in atTop,
       (1 - ε) * (d : ℝ) ^ t ≤ (h t d : ℝ) := by
