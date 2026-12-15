@@ -102,7 +102,8 @@ theorem erdos_1047.variants.goodman :
 /--
 Goodman [Go66] constructed an example with simple roots, of degree $4$.
 -/
-@[category research solved, AMS 30 52]
+@[category research solved, AMS 30 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000054"]
 theorem erdos_1047.variants.goodman_simple_roots :
     ∃ (f : ℂ[X]) (c : ℝ), f.Monic ∧ f.natDegree = 4 ∧ (f.rootSet ℂ).ncard = 4 ∧ 0 < c ∧
       (componentsIn (sublevelSet f c)).ncard = 4 ∧
