@@ -116,7 +116,6 @@ theorem erdos_1189.parts.ii (k : ℕ)
 
 noncomputable def erdos_1189.parts.iii.answer : ℕ → ℝ := fun k ↦ Real.log (k : ℝ)
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Call a set of distinct integers $1<n_1<\cdots<n_k$ a covering set if there is a choice of
 $a_i\pmod{n_i}$ for $1\leq i\leq k$ such that every integer satisfies at least one of these
@@ -131,7 +130,7 @@ $1<n_1<\cdots<n_k\leq x$, as a function of $x$; we follow the problem page, whic
 the irreducible covering sets of size $k$.
 -/
 @[category research solved, question value, AMS 11,
-  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/erdos-1189-parts-iii"]
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000013&version=1"]
 theorem erdos_1189.parts.iii :
     maxReciprocalSum =Θ[atTop] erdos_1189.parts.iii.answer := by
   sorry
