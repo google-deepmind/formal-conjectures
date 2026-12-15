@@ -3,6 +3,7 @@ import csv, json, hashlib, re
 from collections import Counter
 from pathlib import Path
 from os import chdir
+from batches.queue_state import validate, STATE
 chdir(Path(__file__).parent)
 with open("index.csv",encoding="utf-8") as f:
     rows = list(csv.DictReader(f))
@@ -23,7 +24,7 @@ for r in rows:
     assert all(url in t for url in r['related_prs'].split())
 print("825 individual declarations across 12 collections and 477 source modules")
 print(Counter(r['status'] for r in rows))
-n=0
+audited = set()
 for f in sorted(Path('checks').glob('*.json')):
     d=json.loads(f.read_text())
     if not d.get('targets'):
@@ -33,11 +34,12 @@ for f in sorted(Path('checks').glob('*.json')):
     assert hashlib.sha256(Path(d['file']).read_bytes()).hexdigest()==d['sha256']
     for name in d['targets']:
         assert set(d['axioms'][name]) <= {'propext','Quot.sound','Classical.choice'}
-        n+=1
-assert n==24
-for f in Path("Research").rglob("*.lean"):
+        assert (d['file'], name) not in audited
+        audited.add((d['file'], name))
+assert len(audited) >= 24
+for f in [*Path("Research").rglob("*.lean"), *Path("batches").rglob("*.lean")]:
     assert not re.search(r'\b(sorry|axiom|admit|native_decide|unsafe|sorryAx)\b',f.read_text()), f
-print(n,"declarations covered by named reports. Source hashes match.")
+print(len(audited),"declarations covered by named reports. Source hashes match.")
 
 # Selected preflight evidence for the separate submission branch.
 report=json.loads(Path("checks/palomar209.json").read_text())
@@ -47,7 +49,13 @@ assert {x["name"] for x in report["kernel_attempts"]}=={"con-ron","nanoda"}
 assert all(x["status"]=="accepted" and x["exit_code"]==0 for x in report["kernel_attempts"])
 assert report["source"]["commit"]=="fa808f5afb89ff3f586fc25fbef218e385816383"
 print("Recorded 209 preflight passes. Registration is separate.")
-counts = Counter(r["status"] for r in rows)
-assert sum(n for k,n in counts.items() if k.endswith("-positive"))==12
-assert sum(n for k,n in counts.items() if k.endswith("-negative"))==12
-assert counts['pending']==734 and counts['first-pass']+counts['partial']==67
+state = json.loads(STATE.read_text())
+validate(rows, state)
+for r in rows:
+    record = Path(r['record'])
+    label = r['declaration'].replace('«', '').replace('»', '')
+    entry = f"| [{record.stem}]({record.name}) | `{label}` | {r['status']} |"
+    assert entry in (record.parent/'README.md').read_text(), record
+for f in Path("batches").rglob("*.lean"):
+    assert any(file == str(f) for file, _ in audited), f
+print('Batch',state['batch'],'next IDs',state['next_ids'], 'counts',state['counts'])

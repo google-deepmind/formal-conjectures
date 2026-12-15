@@ -1,0 +1,32 @@
+{
+  "file": "batches/001/LadderBound.lean",
+  "targets": [
+    "LadderBound.checked",
+    "LadderBound.sparseArithmetic",
+    "LadderBound.transfer"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "one source and the named declarations, not the project or statement fidelity",
+  "sha256": "a70916d02bc3bc79125f26574158218e115c63d0096a9372c033b09c4af0a744",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'LadderBound.checked' does not depend on any axioms\n'LadderBound.sparseArithmetic' depends on axioms: [propext, Quot.sound]\n'LadderBound.transfer' depends on axioms: [propext, Quot.sound]\nLadderBound.checked : LadderBound.allCases = true\n'LadderBound.checked' does not depend on any axioms\nLadderBound.sparseArithmetic : ∀ (n m : Nat),\n  n ≤ 72 → 4 * m < n → m ^ 15 * LadderBound.den n ^ 4 ≤ n ^ 6 * LadderBound.bound n m\n'LadderBound.sparseArithmetic' depends on axioms: [propext, Quot.sound]\nLadderBound.transfer : ∀ (n m T : Nat),\n  n ≤ 72 → 4 * m < n → n * LadderBound.bound n m ≤ T * LadderBound.den n ^ 4 → m ^ 15 ≤ T * n ^ 5\n'LadderBound.transfer' depends on axioms: [propext, Quot.sound]\n\n",
+  "axioms": {
+    "LadderBound.checked": [],
+    "LadderBound.sparseArithmetic": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LadderBound.transfer": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

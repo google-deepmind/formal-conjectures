@@ -21,4 +21,5 @@ c++ -std=c++17 -O3 -Wall -Wextra -pedantic Research/Knuth/exact.cpp -o "$tmpdir/
 "$tmpdir/stable"
 c++ -std=c++17 -O3 -Wall -Wextra -pedantic Research/work-wall/small.cpp -o "$tmpdir/small"
 "$tmpdir/small"
+(cd batches/001 && python3 ulam.py && python3 plane.py && python3 ladder.py)
 echo "All finite replays completed."

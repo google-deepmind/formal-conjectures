@@ -4,6 +4,8 @@ The following rows have an argument or counterexample. These results include rep
 
 | Row | Verification | Argument |
 |---:|---|---|
+| [006](catalog/GreensOpenProblems/006.md) | external-positive | [Two deductions from OpenAI’s progression results give the logarithmic saving. The external proof was not rebuilt here.](batches/001/006.md) |
+| [009](catalog/GreensOpenProblems/009.md) | external-negative | [Cinna Davis’s project reports examples below every fixed power. The local Lean proof checks a conditional deduction at exponent 100.](batches/001/009.md) |
 | [158](catalog/Mathoverflow/158.md) | written-negative | [Reconstruction of Peter Lim’s planar counterexample.](Research/work-group/MathOverflow235893.md) |
 | [209](catalog/Other/209.md) | lean-negative | [Finite magma of order 377 reported by lukasimons. The universal implication fails. Checked in standalone Lean.](Research/work-algebra/proof/README.md) |
 | [259](catalog/Paper/259.md) | external-positive | [Han Wu’s external proof of the minimum. The target was compared and the result checked locally through size four.](Research/Knuth/README.md) |
@@ -33,6 +35,6 @@ The following rows have an argument or counterexample. These results include rep
 
 [Cases by collection](Research/Cases.md) covers compact group actions, rational power series, explicit unforced flows, mutually unbiased bases and code dimensions. [Graph enumeration](Research/work-wall/Small.md) gives exact finite checks for 14 statements, with additional parameter ranges for the quartile estimates. [The triangle count argument](Research/work-wall/WOW384b.md) gives an absolute threshold and a separate cut bound. [Stable marriage](Research/Knuth/README.md) and [arithmetic sums](Research/Theta/README.md) distinguish the general external results from the finite checks here.
 
-[Green problems](Research/work-green/README.md) covers rows 001–004 and 021. In particular, the interval case of row 001 has a kernel-checked sharp bound. [Kourovka and MathOverflow](Research/work-group/NOTES.md) covers rows 130–147 and 150–162. The computation for row 155 rules out windows inside a three-by-three square. Rows 160 and 161 have equivalent limits. The general claims in these examples remain unresolved here.
+[Batch 001](batches/001/README.md) covers rows 005–009. [Green problems](Research/work-green/README.md) covers rows 001–004 and 021. In particular, the interval case of row 001 has a kernel-checked sharp bound. [Kourovka and MathOverflow](Research/work-group/NOTES.md) covers rows 130–147 and 150–162. The computation for row 155 rules out windows inside a three-by-three square. Rows 160 and 161 have equivalent limits. The general claims in these examples remain unresolved here.
 
 See the [independent review](Research/work-referee/README.md) and [all 825 records](index.csv) for the exact statements.

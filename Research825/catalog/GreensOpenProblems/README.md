@@ -8,11 +8,11 @@
 | [002](002.md) | `Green4.green_4` | partial |
 | [003](003.md) | `Green5.green_5` | partial |
 | [004](004.md) | `Green5.green_5.variants.sl_two` | partial |
-| [005](005.md) | `Green7.green_7.variants.positive_density` | pending |
-| [006](006.md) | `Green9.green_9_ii` | pending |
-| [007](007.md) | `Green9.green_9_iii` | pending |
-| [008](008.md) | `Green12.green_12` | pending |
-| [009](009.md) | `Green13.green_13` | pending |
+| [005](005.md) | `Green7.green_7.variants.positive_density` | partial |
+| [006](006.md) | `Green9.green_9_ii` | external-positive |
+| [007](007.md) | `Green9.green_9_iii` | partial |
+| [008](008.md) | `Green12.green_12` | partial |
+| [009](009.md) | `Green13.green_13` | external-negative |
 | [010](010.md) | `Green13.green_13.variants.some_exponent` | pending |
 | [011](011.md) | `Green13.green_13.variants.symmetricColouringConjecture` | pending |
 | [012](012.md) | `Green14.green_14_variant_2r2` | pending |

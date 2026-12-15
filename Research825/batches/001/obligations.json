@@ -1,0 +1,56 @@
+{
+  "goal": "green12",
+  "nodes": [
+    {
+      "id": "two",
+      "uses": [],
+      "claim": "The two-label union yields T/N ≥ L.",
+      "status": "written",
+      "evidence": "008.md, first count",
+      "audit": "Inclusion-exclusion, discrete convexity and direct small-group comparison in ladder.py."
+    },
+    {
+      "id": "bonus",
+      "uses": [],
+      "claim": "Three labels with multiplicities (3,1,1) and at least three labels opposite contribute at least D after normalization.",
+      "status": "written",
+      "evidence": "008.md, disjoint family",
+      "audit": "Adjacent and separated supports counted separately. Weighted logarithmic mean checked against the exact triple marginals."
+    },
+    {
+      "id": "numeric",
+      "uses": [],
+      "claim": "The scaled lower bound implies the target for 4m < N ≤ 72.",
+      "status": "written",
+      "evidence": "LadderBound.lean and ../../checks/LadderBound.json",
+      "audit": "The checked transfer assumes the numerical lower bound on T. The source hash is checked by check_index.py."
+    },
+    {
+      "id": "sparse",
+      "uses": [
+        "two",
+        "bonus",
+        "numeric"
+      ],
+      "claim": "The sparse range through order 72 follows.",
+      "status": "written",
+      "evidence": "008.md, verification and limits",
+      "audit": "Positive denominators, exact natural differences and empty set handled separately."
+    },
+    {
+      "id": "remaining",
+      "uses": [],
+      "claim": "Establish the inequality outside the proven range, or give a counterexample. The lower estimate is inconclusive at (73,18).",
+      "status": "open"
+    },
+    {
+      "id": "green12",
+      "uses": [
+        "sparse",
+        "remaining"
+      ],
+      "claim": "For every finite abelian G and A, TN^5 ≥ m^15.",
+      "status": "conditional"
+    }
+  ]
+}

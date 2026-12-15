@@ -1,0 +1,30 @@
+{
+  "file": "batches/001/RuzsaTransfer.lean",
+  "targets": [
+    "RuzsaTransfer.incompatible",
+    "RuzsaTransfer.exponent100"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "one source and the named declarations, not the project or statement fidelity",
+  "sha256": "32387283f70d7fd1e2eb757374d29bb40dc67aef2f88cdf358bc0128ea5cff3f",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'RuzsaTransfer.incompatible' depends on axioms: [propext, Quot.sound]\n'RuzsaTransfer.exponent100' depends on axioms: [propext, Quot.sound]\n@RuzsaTransfer.incompatible : ∀ {W : Nat → Type} (size count : (n : Nat) → W n → Nat)\n  (uniform : (n : Nat) → W n → Nat → Prop) {b : Nat},\n  RuzsaTransfer.Upper size count uniform b → ¬RuzsaTransfer.Lower size count uniform b\n'RuzsaTransfer.incompatible' depends on axioms: [propext, Quot.sound]\n@RuzsaTransfer.exponent100 : ∀ {W : Nat → Type} (size count : (n : Nat) → W n → Nat)\n  (uniform : (n : Nat) → W n → Nat → Prop),\n  RuzsaTransfer.Upper size count uniform 100 → ¬RuzsaTransfer.Lower size count uniform 100\n'RuzsaTransfer.exponent100' depends on axioms: [propext, Quot.sound]\n\n",
+  "axioms": {
+    "RuzsaTransfer.incompatible": [
+      "Quot.sound",
+      "propext"
+    ],
+    "RuzsaTransfer.exponent100": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

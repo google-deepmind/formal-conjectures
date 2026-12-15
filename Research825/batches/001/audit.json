@@ -1,0 +1,19 @@
+{
+  "goal": "green12",
+  "root_record_complete": false,
+  "next_obligations": [
+    {
+      "id": "remaining",
+      "claim": "Establish the inequality outside the proven range, or give a counterexample. The lower estimate is inconclusive at (73,18).",
+      "reason": "open",
+      "dependent_records": 1
+    }
+  ],
+  "blocking_inputs": {
+    "green12": [
+      "remaining"
+    ]
+  },
+  "unused": [],
+  "scope": "Bookkeeping only. Verify mathematical implications, hashes, compiler output and the original statement independently."
+}

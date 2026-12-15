@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 15 December 2026
 
-**24 proposed answers** comprise 12 affirmative answers and 12 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 67 statements have partial results or first-pass notes. The remaining 734 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**26 proposed answers** comprise 13 affirmative answers and 13 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 70 statements have partial results or first-pass notes. The remaining 729 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 001 · Green 7, 9, 12 and 13](batches/001/README.md) contains five records, two external answers and three partial results. The [queue](batches/state.json) tracks the next five IDs. [DeepMind PR 10592](https://github.com/google-deepmind/formal-conjectures/pull/10592) proposes the reference for Green 13.
 - [209 · Finite magma](Research/work-algebra/proof/README.md) gives a separate Lean certificate for the order-377 example of lukasimons. The [Lean 4.35.0 submission branch](https://github.com/AItoBit/Formal-Conjectures-825/tree/fa808f5afb89ff3f586fc25fbef218e385816383) passed the [full mechanical preflight](https://github.com/AItoBit/Formal-Conjectures-825/actions/runs/49497794195). The [report excerpt](checks/palomar209.json) records acceptance by Lean, con-ron and NanoDa. A preflight does not create a registry entry.
 - [775 · Group languages](Research/VisiblyPushdown/README.md) includes a complete standalone formal proof by a common suffix and a finite automaton. The same file passed Lean 4.16.0 and 4.35.0.
 - [683 · Triangle counts](Research/work-wall/WOW384b.md) proves the bound when there are at least 46 distinct counts. [All 28 graph entries](catalog/WrittenOnTheWallII/README.md) have a proof, example or partial check.
@@ -21,7 +22,7 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 
 | Collection | Statements | With notes or results | Pending |
 |---|---:|---:|---:|
-| [Green's Open Problems](catalog/GreensOpenProblems/README.md) | 127 | 5 | 122 |
+| [Green's Open Problems](catalog/GreensOpenProblems/README.md) | 127 | 10 | 117 |
 | [Hilbert Problems](catalog/HilbertProblems/README.md) | 2 | 2 | 0 |
 | [Kourovka Notebook](catalog/Kourovka/README.md) | 18 | 18 | 0 |
 | [LittProblems](catalog/LittProblems/README.md) | 2 | 2 | 0 |
@@ -33,7 +34,7 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [Wikipedia](catalog/Wikipedia/README.md) | 365 | 1 | 364 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 9 | 122 |
-| **Total** | **825** | **91** | **734** |
+| **Total** | **825** | **96** | **729** |
 
 ## Reproduce
 
@@ -55,7 +56,7 @@ The main standalone project uses only Lean 4.16.0 and its bundled libraries. The
 - **specialized-negative** gives a Lean counterexample at fixed parameters and a written reduction from the source question.
 - **written-positive** and **written-negative** indicate written mathematical arguments. Some components are separately verified.
 - **finite-negative** uses exhaustive finite computation with a proof explaining the search.
-- **external-negative** uses a theorem from the literature and a local proof of the deduction.
+- **external-negative** uses a result reported by an external source and a local deduction. See each note for the review and verification status.
 - **first-pass** and **partial** record reductions, tests, special cases or obstacles. **pending** means no conclusion has been established in this project.
 
 The [independent report](Research/work-referee/README.md) examines eleven of the cases. The bibliography and PR cross-check are selective. No systematic full-text review of 100 papers has been completed. The upstream tags and numerical IDs should be kept separate when comparing with a later export.
