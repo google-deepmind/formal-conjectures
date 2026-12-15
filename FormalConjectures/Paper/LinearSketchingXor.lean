@@ -34,9 +34,11 @@ turnstile streaming algorithms can be converted into linear sketches, and Hossei
 Yaroslavtsev proved an analogous reduction over $\mathbb{F}_2$ for sufficiently long update
 streams. For the one-shot two-party problem over $\mathbb{F}_2$, Kannan, Mossel, Sanyal, and
 Yaroslavtsev studied $\mathbb{F}_2$-linear sketching extensively, and Yaroslavtsev posed
-Open Problem 78 on the Sublinear Algorithms open problem list (`sublinear.info/78`): is
-$R^{\mathbb{F}_2}_{\mathrm{lin}, 1/3}(f)$ bounded by a polynomial in $R^\to_{1/3}(f^\oplus)$
-for every total Boolean function $f : \mathbb{F}_2^n \to \{0, 1\}$?
+Open Problem 78 on the Sublinear Algorithms open problem list (`sublinear.info/78`, see also
+Kannan–Mossel–Sanyal–Yaroslavtsev, CCC 2018, Conjecture 3): is
+$R^{\mathbb{F}_2}_{\mathrm{lin}, 1/3}(f) = \tilde{\Theta}\bigl(R^\to_{1/3}(f^\oplus)\bigr)$,
+i.e., are the two complexities equivalent up to polylogarithmic factors for every total Boolean
+function $f : \mathbb{F}_2^n \to \{0, 1\}$?
 
 *References:*
 
@@ -172,15 +174,21 @@ theorem linSketchComplexity_zero_dim (f : (Fin 0 → ZMod 2) → Bool) :
   Nat.eq_zero_of_le_zero (linSketchComplexity_le_dim f)
 
 /-- Open Problem 78 on the Sublinear Algorithms open problem list (Yaroslavtsev 2017;
-Kannan–Mossel–Sanyal–Yaroslavtsev, CCC 2018): is randomized $\mathbb{F}_2$-linear sketching
-polynomially optimal for all total Boolean XOR functions? That is, do there exist constants
-$C, k \in \mathbb{N}$ such that every dimension $n \in \mathbb{N}$ and every total Boolean
-function $f : \mathbb{F}_2^n \to \{0, 1\}$ satisfy
-$$R^{\mathbb{F}_2}_{\mathrm{lin}, 1/3}(f) \le C \bigl(R^\to_{1/3}(f^\oplus) + 1\bigr)^k?$$ -/
+Kannan–Mossel–Sanyal–Yaroslavtsev, CCC 2018, Conjecture 3): is randomized $\mathbb{F}_2$-linear
+sketching optimal up to polylogarithmic factors for all total Boolean XOR functions? Combined with
+`sketchComplexity_le_linSketchComplexity`, this asks whether there exist constants $C > 0$ and
+$k \in \mathbb{N}$ such that every dimension $n \in \mathbb{N}$ and every total Boolean function
+$f : \mathbb{F}_2^n \to \{0, 1\}$ satisfy
+$$R^{\mathbb{F}_2}_{\mathrm{lin}, 1/3}(f) \le
+  C \cdot R^\to_{1/3}(f^\oplus) \cdot \bigl(\log(R^\to_{1/3}(f^\oplus) + 2)\bigr)^k.$$
+The shift $+ 2$ inside the logarithm ensures $\log(r + 2) > 1$ for all $r \ge 1$; when
+$R^\to_{1/3}(f^\oplus) = 0$, the function $f$ must be constant, so
+$R^{\mathbb{F}_2}_{\mathrm{lin}, 1/3}(f) = 0$ as well. -/
 @[category research open, question, AMS 68]
 theorem linear_sketching_optimal_for_xor :
-    ∃ C k : ℕ, ∀ (n : ℕ) (f : (Fin n → ZMod 2) → Bool),
-      LinSketchComplexity f ≤ C * (SketchComplexity f + 1) ^ k := by
+    ∃ (C : ℝ) (k : ℕ), 0 < C ∧ ∀ (n : ℕ) (f : (Fin n → ZMod 2) → Bool),
+      (LinSketchComplexity f : ℝ) ≤
+        C * (SketchComplexity f : ℝ) * (Real.log ((SketchComplexity f : ℝ) + 2)) ^ k := by
   sorry
 
 end LinearSketchingXor
