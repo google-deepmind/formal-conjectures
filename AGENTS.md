@@ -18,17 +18,22 @@ Use these detailed guides when the task needs them:
 - [PROOFS.md](PROOFS.md) for proofs and `formal_proof` claims
 - [STATEMENTS.md](STATEMENTS.md) for adding and reviewing statements
 
-Do not disable the Palomar entry linter (`linter.style.formal_proof_palomar`) for a proof
-without a Palomar entry. For a `research solved` problem with `formal_proof` links, at least
-one must point to a [Palomar](https://palomar-registry.org/) entry. Changing `research open`
-to `research solved` does not require a `formal_proof` attribute or a Palomar entry, though a
-Palomar entry is preferred when a formal proof is available. Cite the solution in the theorem
-docstring. If a Palomar entry is pending, open an issue (or update an existing one) linking to
-the pending submission. Wait until the entry is accepted before opening a status-change PR,
-to avoid redundant PRs. If adding a `formal_proof` link and no entry exists, submit one first
-and wait for acceptance. When a statement already has a GitHub `formal_proof` link, do not
-replace it. Add the Palomar `formal_proof` link in addition, and remove any
-`set_option linter.style.formal_proof_palomar false in` that is no longer needed.
+Do not disable the Palomar entry linter (`linter.style.formal_proof_palomar`) for a new link.
+For a `research solved` problem with `formal_proof` links, at least one must point to a
+[Palomar](https://palomar-registry.org/) entry; a conditional Palomar link does not satisfy
+this for an unconditional `formal_proof`. Changing `research open` to `research solved` does
+not require a `formal_proof` attribute or a Palomar entry, though a Palomar entry is preferred
+when a formal proof is available. Cite the solution in the theorem docstring. If a Palomar
+entry is pending, open an issue (or update an existing one) linking to the pending submission.
+Wait until the entry is accepted before opening a status-change PR, to avoid redundant PRs. If
+adding a `formal_proof` link and no entry exists, submit one first and wait for acceptance.
+Existing proofs without a Palomar entry can disable this check for one declaration with
+`set_option linter.style.formal_proof_palomar false in` before its docstring. Once a
+declaration has a matching Palomar entry link, sibling non-Palomar `formal_proof` links on
+the same declaration are accepted without disabling the linter. When a statement already has
+a GitHub `formal_proof` link, do not replace it. Add the Palomar `formal_proof` link in
+addition, and remove any `set_option linter.style.formal_proof_palomar false in` once a
+matching Palomar link makes it redundant.
 
 ## Start with existing code
 

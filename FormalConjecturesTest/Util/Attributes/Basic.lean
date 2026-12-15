@@ -533,6 +533,85 @@ error: At least one `formal_proof` annotation on a `research solved` problem mus
 open PalomarOpenAttrTest in
 attribute [formal_proof using lean4 at "https://github.com/example/proof"] target
 
+-- Declarations inside `mutual` blocks are checked after all sibling attributes are applied.
+/--
+error: At least one `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+mutual
+  @[category research solved, formal_proof using lean4 at "https://github.com/example/proof"]
+  theorem mutual_solved_without_palomar : True := by
+    sorry
+
+  @[category research solved,
+    formal_proof using lean4 at "https://github.com/example/proof",
+    formal_proof using lean4 at
+      "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-05-000002"]
+  theorem mutual_solved_with_github_and_palomar : True := by
+    sorry
+end
+
+/--
+error: At least one `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+mutual
+  @[category research solved, formal_proof using lean4 at "https://github.com/example/proof"]
+  private theorem mutual_private_solved_without_palomar : True := by
+    sorry
+end
+
+#guard_msgs in
+set_option linter.style.formal_proof_palomar false in
+mutual
+  @[category research solved, formal_proof using lean4 at "https://github.com/example/proof"]
+  theorem mutual_solved_with_opt_out : True := by
+    sorry
+end
+
+-- Named `instance` declarations (whose identifier is wrapped in an optional syntax node) are checked.
+namespace PalomarInstanceTest
+class PropTag (n : ℕ) : Prop where
+
+/--
+error: At least one `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+@[category research solved, formal_proof using lean4 at "https://github.com/example/proof"]
+instance named_without_palomar : PropTag 0 := by
+  sorry
+
+#guard_msgs in
+@[category research solved,
+  formal_proof using lean4 at "https://github.com/example/proof",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-05-000002"]
+instance named_with_github_and_palomar : PropTag 1 := by
+  sorry
+
+/--
+error: At least one `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+@[category research solved, formal_proof using lean4 at "https://github.com/example/proof"]
+instance (priority := low) named_priority_without_palomar : PropTag 2 := by
+  sorry
+
+/--
+error: At least one `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+@[category research solved, formal_proof using lean4 at "https://github.com/example/proof"]
+local instance named_local_without_palomar : PropTag 3 := by
+  sorry
+
+#guard_msgs in
+set_option linter.style.formal_proof_palomar false in
+@[category research solved, formal_proof using lean4 at "https://github.com/example/proof"]
+instance named_with_opt_out : PropTag 4 := by
+  sorry
+end PalomarInstanceTest
+
 -- Check URL boundaries without relying on the registry being reachable.
 run_meta do
   let invalidLinks := [
