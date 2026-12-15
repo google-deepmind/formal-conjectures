@@ -180,4 +180,30 @@ we state that. The strict inequalities fail for small $n$: for example $f_2(3) =
 theorem erdos_651.variants.antitone {k : ℕ} (hk : 2 ≤ k) (n : ℕ) : f (k + 1) n ≤ f k n := by
   sorry
 
+/--
+Every integer $N$ such that any $N$ points in general position in $\mathbb{R}^5$ contain $9$
+points in convex position satisfies $N \ge 13$ (and hence $f_5(9) \ge 13$ together with
+`nonempty_cardSet`). The linked proof exhibits an explicit $12$-point general-position set in
+$\mathbb{R}^5$ containing no $9$ points in convex position.
+-/
+@[category research solved, AMS 5 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000096&version=1"]
+theorem erdos_651.variants.lower_bound_five_nine :
+    ∀ N ∈ cardSet 5 9, 13 ≤ N := by
+  sorry
+
+/--
+Every integer $N$ such that any $N$ points in general position in $\mathbb{R}^4$ contain $8$
+points in convex position satisfies $N \ge 13$ (and hence $f_4(8) \ge 13$ together with
+`nonempty_cardSet`). The linked proof exhibits an explicit $12$-point general-position set in
+$\mathbb{R}^4$ containing no $8$ points in convex position.
+-/
+@[category research solved, AMS 5 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000096&version=1"]
+theorem erdos_651.variants.lower_bound_four_eight :
+    ∀ N ∈ cardSet 4 8, 13 ≤ N := by
+  sorry
+
 end Erdos651
