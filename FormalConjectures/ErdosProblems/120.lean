@@ -51,7 +51,9 @@ theorem erdos_120 : ∀ A : Set ℝ, A.Infinite → Erdos120For A := by
 /--
 Steinhaus [St20] has proved Erdős 120 to be false whenever $A$ is a finite set.
 -/
-@[category research solved, AMS 5 28]
+@[category research solved, AMS 5 28,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000053"]
 theorem erdos_120.variants.finite_set {A : Set ℝ} (h : A.Finite) : ¬ Erdos120For A := by
   sorry
 

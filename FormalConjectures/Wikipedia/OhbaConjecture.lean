@@ -55,7 +55,8 @@ noncomputable def choiceNumber (G : SimpleGraph V) : ℕ :=
 Every graph $G$ with at most $2\chi(G) + 1$ vertices is *chromatic-choosable*: it is
 $\chi(G)$-choosable, so its choice number equals its chromatic number.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000042"]
 theorem ohba_conjecture :
     ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
       (Fintype.card V : ℕ∞) ≤ 2 * G.chromaticNumber + 1 →

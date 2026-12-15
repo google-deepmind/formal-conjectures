@@ -99,7 +99,9 @@ This is the higher-dimensional Erdős-Szekeres theorem. For $n \leq k + 1$ one c
 For larger $n$ it follows from Ramsey's theorem, which gives $f_k(n) \leq R_{k+2}(k+3, n)$, see
 [PoZa22, Section 1].
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000088"]
 theorem nonempty_cardSet {k : ℕ} (hk : 2 ≤ k) (n : ℕ) : (cardSet k n).Nonempty := by
   sorry
 
@@ -172,7 +174,9 @@ lift them back. This projection argument is due to Valtr [Va96]; see [PoZa22, Se
 The site states that $f_2(n) > f_3(n) > \cdots$. [PoZa22] gives only the non-strict inequality, so
 we state that. The strict inequalities fail for small $n$: for example $f_2(3) = f_3(3) = 3$.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000088"]
 theorem erdos_651.variants.antitone {k : ℕ} (hk : 2 ≤ k) (n : ℕ) : f (k + 1) n ≤ f k n := by
   sorry
 
