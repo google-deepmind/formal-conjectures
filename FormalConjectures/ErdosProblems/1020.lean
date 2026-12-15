@@ -123,7 +123,7 @@ theorem erdos_1020.variants.lower_bound (r n k : ℕ) (hr : 0 < r) (hk : 0 < k)
         · intro e heM g hgM heg
           exact hdisj heM hgM heg
       have hle := Finset.card_le_card hunion
-      rw [hcardU, hS] at hle
+      rw [hcardU, hS, mul_comm k r] at hle
       have : 0 < r * k := Nat.mul_pos hr hk
       omega
   · -- All `r`-subsets meeting a fixed `(k - 1)`-set.
@@ -163,10 +163,11 @@ theorem erdos_1020.variants.lower_bound (r n k : ℕ) (hr : 0 < r) (hk : 0 < k)
       rw [hnot, Finset.card_powersetCard, Finset.card_powersetCard] at hsplit
       simp only [Finset.card_univ, Fintype.card_fin] at hsplit
       have hsdiff : (Finset.univ \ T).card = n - k + 1 := by
-        rw [Finset.card_sdiff_of_subset (Finset.subset_univ T), Finset.card_univ,
-          Fintype.card_fin, hT]
+        have h1 : (Finset.univ \ T).card = n - (k - 1) := by
+          rw [Finset.card_sdiff_of_subset (Finset.subset_univ T), Finset.card_univ,
+            Fintype.card_fin, hT]
         omega
-      rw [hsdiff] at hsplit
+      rw [hsdiff, ← hHdef] at hsplit
       omega
     rw [← hcard]
     apply card_le_f (Finset.filter_subset _ _)
@@ -208,7 +209,7 @@ upper bound is not asserted here.
 theorem erdos_1020.variants.lower_bound_25_8_3 : 591261 ≤ f 25 8 3 := by
   have h := erdos_1020.variants.lower_bound 8 25 3 (by norm_num) (by norm_num)
     (by norm_num)
-  have hmax : max ((8 * 3 - 1).choose 8) (25.choose 8 - (25 - 3 + 1).choose 8)
+  have hmax : max ((8 * 3 - 1).choose 8) ((25).choose 8 - (25 - 3 + 1).choose 8)
       = 591261 := by decide
   omega
 
