@@ -1,0 +1,25 @@
+ℹ [2/9] Replayed CornerTransfer
+info: ./././batches/005/CornerTransfer.lean:34:0: 'CornerTransfer.density' depends on axioms: [propext, Quot.sound]
+info: ./././batches/005/CornerTransfer.lean:35:0: 'CornerTransfer.pullback' does not depend on any axioms
+info: ./././batches/005/CornerTransfer.lean:36:0: 'CornerTransfer.transfer' depends on axioms: [propext, Quot.sound]
+ℹ [4/9] Replayed RadoTransfer
+info: ./././batches/005/RadoTransfer.lean:198:0: 'RadoTransfer.prime_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././batches/005/RadoTransfer.lean:199:0: 'RadoTransfer.cofinal_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././batches/005/RadoTransfer.lean:200:0: 'RadoTransfer.prime_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././batches/005/RadoTransfer.lean:201:0: 'RadoTransfer.finite_bound' depends on axioms: [propext, Quot.sound]
+info: ./././batches/005/RadoTransfer.lean:202:0: 'RadoTransfer.finite_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././batches/005/RadoTransfer.lean:203:0: 'RadoTransfer.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././batches/005/RadoTransfer.lean:204:0: 'RadoTransfer.finite_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././batches/005/RadoTransfer.lean:205:0: 'RadoTransfer.transfer' depends on axioms: [propext, Quot.sound]
+info: ./././batches/005/RadoTransfer.lean:206:0: 'RadoTransfer.mask_bound' depends on axioms: [propext]
+info: ./././batches/005/RadoTransfer.lean:207:0: 'RadoTransfer.clear_large' depends on axioms: [propext]
+info: ./././batches/005/RadoTransfer.lean:208:0: 'RadoTransfer.eventually_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././batches/005/RadoTransfer.lean:209:0: 'RadoTransfer.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6/9] Replayed SumShift
+info: ./././batches/005/SumShift.lean:34:0: 'SumShift.identities' depends on axioms: [propext, Quot.sound]
+info: ./././batches/005/SumShift.lean:35:0: 'SumShift.divisorLift' depends on axioms: [propext, Quot.sound]
+info: ./././batches/005/SumShift.lean:36:0: 'SumShift.closed' depends on axioms: [propext, Quot.sound]
+ℹ [8/9] Built Area
+info: ./././batches/006/Area.lean:20:0: 'Area.imbalance' depends on axioms: [propext, Quot.sound]
+info: ./././batches/006/Area.lean:21:0: 'Area.loss' depends on axioms: [propext, Quot.sound]
+Build completed successfully.

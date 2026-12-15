@@ -29,7 +29,7 @@
 | [717](717.md) | `Arxiv.1903.07334.circulant_butson_conjecture` | pending |
 | [718](718.md) | `Arxiv.1907.12482.every_ryser_design_type_one` | pending |
 | [719](719.md) | `Arxiv.2106.03214.StabilizerRank.superpolynomial_stabilizer_rank` | pending |
-| [720](720.md) | `Arxiv.2107.12475.CollatzLike` | pending |
+| [720](720.md) | `Arxiv.2107.12475.CollatzLike` | partial |
 | [721](721.md) | `Arxiv.2110.04263.multiplicative_persistence_conjecture` | pending |
 | [722](722.md) | `NowhereDenseSpectralSet.exists_nowhereDense_spectralSet` | pending |
 | [723](723.md) | `SpectralSetProduct.isSpectral_right_of_product_of_convexBody` | pending |

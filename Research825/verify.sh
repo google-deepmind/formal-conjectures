@@ -47,4 +47,6 @@ python3 batches/004/zhao.py
 python3 batches/004/ternary.py
 c++ -std=c++17 -O3 -Wall -Wextra -pedantic batches/004/slices.cpp -o "$tmpdir/slices"
 "$tmpdir/slices"
+(cd batches/005 && python3 corners.py && python3 rado.py && python3 dyadic.py && python3 states.py && python3 sumshift.py)
+(cd batches/006 && python3 compress.py && python3 area.py && python3 threshold.py && python3 roth.py && python3 cubes.py)
 echo "Requested finite replays completed."

@@ -1,0 +1,86 @@
+{
+  "file": "batches/005/RadoTransfer.lean",
+  "targets": [
+    "RadoTransfer.prime_factor",
+    "RadoTransfer.cofinal_primes",
+    "RadoTransfer.prime_obstruction",
+    "RadoTransfer.finite_bound",
+    "RadoTransfer.finite_choice",
+    "RadoTransfer.compact",
+    "RadoTransfer.finite_box",
+    "RadoTransfer.transfer",
+    "RadoTransfer.mask_bound",
+    "RadoTransfer.clear_large",
+    "RadoTransfer.eventually_forced",
+    "RadoTransfer.obstruction"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "eb26595b8efa5168860ba1561fbd9648a3b27a50f978182003cec48fbc2c7fd8",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'RadoTransfer.prime_factor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RadoTransfer.cofinal_primes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RadoTransfer.prime_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RadoTransfer.finite_bound' depends on axioms: [propext, Quot.sound]\n'RadoTransfer.finite_choice' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RadoTransfer.compact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RadoTransfer.finite_box' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RadoTransfer.transfer' depends on axioms: [propext, Quot.sound]\n'RadoTransfer.mask_bound' depends on axioms: [propext]\n'RadoTransfer.clear_large' depends on axioms: [propext]\n'RadoTransfer.eventually_forced' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RadoTransfer.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\nRadoTransfer.prime_factor (n : Nat) (hn : 1 < n) : ∃ p, RadoTransfer.Prime p ∧ p ∣ n\n'RadoTransfer.prime_factor' depends on axioms: [propext, Classical.choice, Quot.sound]\nRadoTransfer.cofinal_primes (b : Nat) : ∃ p, b < p ∧ RadoTransfer.Prime p\n'RadoTransfer.cofinal_primes' depends on axioms: [propext, Classical.choice, Quot.sound]\nRadoTransfer.prime_obstruction {k : Nat} (hk : 0 < k)\n  (hu : ∀ (r : Nat), ∃ a, RadoTransfer.Clear a ∧ RadoTransfer.Forces a r) :\n  ¬∃ f,\n      ∀ (j p : Nat),\n        0 < j →\n          RadoTransfer.Prime p →\n            ∀ (a : Fin j → Int),\n              RadoTransfer.ClearMod a p →\n                ∃ c,\n                  ∀ (x : Fin j → RadoTransfer.Rep p),\n                    RadoTransfer.Mono c x → ¬↑p ∣ RadoTransfer.dot a fun i => (x i).val\n'RadoTransfer.prime_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\nRadoTransfer.finite_bound {k : Nat} (P : Fin k → Nat → Prop) (h : ∀ (i : Fin k), ∃ n, ∀ (m : Nat), n ≤ m → P i m) :\n  ∃ n, ∀ (m : Nat), n ≤ m → ∀ (i : Fin k), P i m\n'RadoTransfer.finite_bound' depends on axioms: [propext, Quot.sound]\nRadoTransfer.finite_choice {r : Nat} {P : Nat → Prop} (hp : RadoTransfer.Often P) (c : Nat → Fin r) :\n  ∃ i, RadoTransfer.Often fun m => P m ∧ c m = i\n'RadoTransfer.finite_choice' depends on axioms: [propext, Classical.choice, Quot.sound]\nRadoTransfer.compact {r : Nat} (c : Nat → Nat → Fin r) :\n  ∃ d, ∀ (n : Nat), RadoTransfer.Often fun m => ∀ (i : Nat), i < n → c m i = d i\n'RadoTransfer.compact' depends on axioms: [propext, Classical.choice, Quot.sound]\nRadoTransfer.finite_box {k r : Nat} {a : Fin k → Int} (h : RadoTransfer.Forces a r) : ∃ n, RadoTransfer.Box a r n\n'RadoTransfer.finite_box' depends on axioms: [propext, Classical.choice, Quot.sound]\nRadoTransfer.transfer {k r p : Nat} {a : Fin k → Int} {n : Nat} (h : RadoTransfer.Box a r n) (hp : 1 < p) (hn : n < p) :\n  RadoTransfer.ModForces a r p\n'RadoTransfer.transfer' depends on axioms: [propext, Quot.sound]\nRadoTransfer.mask_bound {k : Nat} (a : Fin k → Int) (x : Fin k → Nat) (hx : ∀ (i : Fin k), x i ≤ 1) :\n  (RadoTransfer.dot a x).natAbs ≤ RadoTransfer.weight a\n'RadoTransfer.mask_bound' depends on axioms: [propext]\nRadoTransfer.clear_large {k p : Nat} {a : Fin k → Int} (ha : RadoTransfer.Clear a) (hp : RadoTransfer.weight a < p) :\n  RadoTransfer.ClearMod a p\n'RadoTransfer.clear_large' depends on axioms: [propext]\nRadoTransfer.eventually_forced {k r : Nat} {a : Fin k → Int} (ha : RadoTransfer.Clear a)\n  (hf : RadoTransfer.Forces a r) : ∃ b, ∀ (p : Nat), b < p → RadoTransfer.ClearMod a p ∧ RadoTransfer.ModForces a r p\n'RadoTransfer.eventually_forced' depends on axioms: [propext, Classical.choice, Quot.sound]\nRadoTransfer.obstruction {k : Nat} (hk : 0 < k) (hu : ∀ (r : Nat), ∃ a, RadoTransfer.Clear a ∧ RadoTransfer.Forces a r)\n  (q : Nat → Prop) (hq : ∀ (b : Nat), ∃ p, b < p ∧ q p) :\n  ¬∃ f,\n      ∀ (j p : Nat),\n        0 < j →\n          q p →\n            ∀ (a : Fin j → Int),\n              RadoTransfer.ClearMod a p →\n                ∃ c,\n                  ∀ (x : Fin j → RadoTransfer.Rep p),\n                    RadoTransfer.Mono c x → ¬↑p ∣ RadoTransfer.dot a fun i => (x i).val\n'RadoTransfer.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "RadoTransfer.prime_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadoTransfer.cofinal_primes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadoTransfer.prime_obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadoTransfer.finite_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RadoTransfer.finite_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadoTransfer.compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadoTransfer.finite_box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadoTransfer.transfer": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RadoTransfer.mask_bound": [
+      "propext"
+    ],
+    "RadoTransfer.clear_large": [
+      "propext"
+    ],
+    "RadoTransfer.eventually_forced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadoTransfer.obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

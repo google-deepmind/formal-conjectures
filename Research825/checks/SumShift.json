@@ -1,0 +1,35 @@
+{
+  "file": "batches/005/SumShift.lean",
+  "targets": [
+    "SumShift.identities",
+    "SumShift.divisorLift",
+    "SumShift.closed"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "05c4b175f1bf703d7050633f746e48cb5181703a271cf6934de8a2e9ec2165f9",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'SumShift.identities' depends on axioms: [propext, Quot.sound]\n'SumShift.divisorLift' depends on axioms: [propext, Quot.sound]\n'SumShift.closed' depends on axioms: [propext, Quot.sound]\nSumShift.identities (c s q u n : Nat) :\n  c * n + c * s * q * s * u = c * (n + q * (s * s) * u) ∧ c * n * (c * s * q * s * u) = c * s * (c * s) * q * u * n\n'SumShift.identities' depends on axioms: [propext, Quot.sound]\nSumShift.divisorLift (a b U L R w z t : Nat) (hu : U = a * w) (hs : U = b * z) (hr : R = U * U * U * L * L * t) :\n  R = b * (L * a) * (L * a) * (z * w * w * t)\n'SumShift.divisorLift' depends on axioms: [propext, Quot.sound]\nSumShift.closed (j : Nat) : SumShift.exponent j + 3 = 4 * 2 ^ j\n'SumShift.closed' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "SumShift.identities": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SumShift.divisorLift": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SumShift.closed": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

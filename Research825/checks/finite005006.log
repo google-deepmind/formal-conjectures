@@ -1,0 +1,60 @@
+Green18 |A|, naive, BMZ, W 3 1 0 72
+Green18 |A|, naive, BMZ, W 3 0 1 54
+Green18 |A|, naive, BMZ, W 209 503 501 12816
+Green18 |A|, naive, BMZ, W 359 2360 2387 48942
+Green18 |A|, naive, BMZ, W 515 6884 6901 133182
+Toy row 390624 51196 876600 876607
+Two colours first forced at 15. Reduction checked for all moduli 16..200.
+F7, row (1,2,3): 30 ordered solutions, minimum palette 6
+Dyadic constraints 2336
+vertices 40 palette 5 calls 20081 compatible True
+vertices 48 palette 5 calls 110963 compatible False
+7-smooth numbers 99 ordered triples 586
+C1 assignments 1 threshold 8 weights (0, 0, 0, 0) witness (2, 1, 8)
+C2 assignments 16 threshold 9 weights (1, 0, 0, 0) witness (4, 1, 9)
+C3 assignments 81 threshold 98 weights (1, 2, 1, 0) witness (98, 2, 63)
+C4 assignments 256 threshold 112 weights (1, 0, 2, 0) witness (112, 1, 63)
+C5 assignments 625 threshold 448 weights (1, 4, 3, 3) witness (448, 3, 245)
+C2xC2 assignments 256 threshold 9 weights (1, 0, 0, 0) witness (4, 1, 9)
+Green 22 least two-colour threshold 54
+Divisor support 8631 signed gap tests 24
+Cyclic model A, B, unshifted agreement, squared distance 173546/728271 1576493/6554439 56617/242757 14955874/58989951
+Green 24 0 0 () 1
+Green 24 1 0 (0,) 1
+Green 24 2 0 (0, 1) 1
+Green 24 3 1 (0, 1, 3) 3
+Green 24 4 2 (0, 1, 2, 3) 19
+Green 24 5 4 (0, 1, 2, 3, 4) 282
+Green 24 6 7 (0, 1, 2, 3, 4, 6) 6913
+q, profiles, balanced, ties 2 24 12 12
+q, profiles, balanced, ties 3 124 34 28
+q, profiles, balanced, ties 4 624 96 28
+q, profiles, balanced, ties 6 15624 792 84
+q, profiles, balanced, ties 9 19683 19683 3
+q, profiles, balanced, ties 12 4096 4096 2
+First failing k, N=1..40: 1 2 3 4 5 6 7 8 9 10 6 6 7 7 8 8 9 9 10 10 11 11 12 12 13 13 14 14 15 15 15 16 16 17 17 18 18 19 19 20
+Green 25 1 r3 1 partitions 1 minima [0]
+Green 25 2 r3 2 partitions 2 minima [1, 0]
+Green 25 3 r3 2 partitions 5 minima [3, 1, 0]
+Green 25 4 r3 3 partitions 15 minima [5, 1, 1, 0]
+Green 25 5 r3 4 partitions 52 minima [7, 3, 1, 1, 0]
+Green 25 6 r3 4 partitions 203 minima [9, 4, 1, 1, 1, 0]
+Green 25 7 r3 4 partitions 877 minima [11, 5, 3, 1, 1, 1, 0]
+Green 25 8 r3 4 partitions 4140 minima [13, 6, 4, 1, 1, 1, 1, 0]
+Green 25 9 r3 5 partitions 21147 minima [15, 7, 5, 3, 1, 1, 1, 1, 0]
+Green 25 10 r3 5 partitions 115975 minima [17, 8, 5, 4, 1, 1, 1, 1, 1, 0]
+F_3^4 projective bases, exceptional pairs 63180 3
+F_2^2 deletion profiles checked 7
+F_3^2 deletion profiles checked 40
+F_5^2 deletion profiles checked 1666
+F_7^2 deletion profiles checked 71184
+F_3^2 hole with p-1 bases (0, 2)
+F_5^2 hole with p-1 bases (0, 4)
+F_7^2 hole with p-1 bases (0, 6)
+F_11^2 hole with p-1 bases (0, 10)
+F_13^2 hole with p-1 bases (0, 12)
+F_17^2 hole with p-1 bases (0, 16)
+F_19^2 hole with p-1 bases (0, 18)
+F_23^2 hole with p-1 bases (0, 22)
+F_29^2 hole with p-1 bases (0, 28)
+F_31^2 hole with p-1 bases (0, 30)

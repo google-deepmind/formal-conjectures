@@ -1,0 +1,24 @@
+Checked 825 rows in 477 pinned blobs.
+identical module 806
+open in changed module 17
+solved in changed module 2
+ID	declaration	category	line	current_blob
+3	Green5.green_5	open	56	835ce2ca73409f9a19569acacf84e67e8a991ea9
+4	Green5.green_5.variants.sl_two	open	84	835ce2ca73409f9a19569acacf84e67e8a991ea9
+36	Green27.green_27.equivalent	open	70	42217202ba8d46844184899d86d16ff64917f172
+37	Green27.green_27.upper	open	95	42217202ba8d46844184899d86d16ff64917f172
+79	Green55.green_55	solved	67	6aa81f53f307f395ecb09ca1ff1dadef228387dd
+156	Mathoverflow210811.mathoverflow_210811	open	124	5efc915ff2bcd93bd9a72983dc45d9eb0ba9b6dd
+157	Mathoverflow210811.kriesell_conjecture	open	133	5efc915ff2bcd93bd9a72983dc45d9eb0ba9b6dd
+163	WeierstrassCurve.Affine.NumberField.weakBSD	open	158	c185df31dcf4a8583e1f2ddf04314d5a26370ebc
+164	WeierstrassCurve.Affine.NumberField.strongBSD	open	163	c185df31dcf4a8583e1f2ddf04314d5a26370ebc
+165	WeierstrassCurve.Affine.Rat.weakBSD	open	181	c185df31dcf4a8583e1f2ddf04314d5a26370ebc
+166	WeierstrassCurve.Affine.Rat.strongBSD	open	186	c185df31dcf4a8583e1f2ddf04314d5a26370ebc
+209	EquationalTheories_677_255.Finite.Equation677_implies_Equation255	open	72	3713c41c78e08c56ef9d561258972318be9fb575
+616	SternPrime.stern_primes_finite	open	90	d7a31ad2975391b60915e4fca2ff6d341873554b
+617	SternPrime.isSternPrime_iff	open	98	d7a31ad2975391b60915e4fca2ff6d341873554b
+750	Arxiv.«2501.03234».conjecture_1_1	open	65	b1bc5547e7bb00024d0be66f5142fab3bc287a40
+751	Arxiv.«2501.03234».conjecture_4_1	open	72	b1bc5547e7bb00024d0be66f5142fab3bc287a40
+752	Arxiv.«2501.03234».conjecture_4_2	open	79	b1bc5547e7bb00024d0be66f5142fab3bc287a40
+753	Arxiv.«2501.03234».conjecture_4_3	open	86	b1bc5547e7bb00024d0be66f5142fab3bc287a40
+754	Arxiv.«2501.03234».conjecture_4_4	solved	95	b1bc5547e7bb00024d0be66f5142fab3bc287a40

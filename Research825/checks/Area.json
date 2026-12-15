@@ -1,0 +1,30 @@
+{
+  "file": "batches/006/Area.lean",
+  "targets": [
+    "Area.imbalance",
+    "Area.loss"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "d35f7dc201131264c0a8c1c274ce602e3b91ed3fa6e8c5111869d4ed02aa7485",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Area.imbalance' depends on axioms: [propext, Quot.sound]\n'Area.loss' depends on axioms: [propext, Quot.sound]\nArea.imbalance (a b c : Nat) (hab : 2 * a ≤ 5 * b) (hac : 2 * a ≤ 5 * c) (hba : 2 * b ≤ 5 * a) (hbc : 2 * b ≤ 5 * c) :\n  3 * (a - (2 * b + 3 * c) + (2 * b - (a + 3 * c))) ≤ a + 2 * b - 3 * c\n'Area.imbalance' depends on axioms: [propext, Quot.sound]\nArea.loss (D E : Nat) (h : 3 * E ≤ D) : 8 * (D * D) ≤ 9 * (D * D - E * E)\n'Area.loss' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Area.imbalance": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Area.loss": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

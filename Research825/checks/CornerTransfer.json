@@ -1,0 +1,32 @@
+{
+  "file": "batches/005/CornerTransfer.lean",
+  "targets": [
+    "CornerTransfer.density",
+    "CornerTransfer.pullback",
+    "CornerTransfer.transfer"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "4a87f4fc1c9fc3c9e77dc50904694f7055fe6fc555548caf995a80ef03916a6c",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'CornerTransfer.density' depends on axioms: [propext, Quot.sound]\n'CornerTransfer.pullback' does not depend on any axioms\n'CornerTransfer.transfer' depends on axioms: [propext, Quot.sound]\nCornerTransfer.density (n a h v c d : Nat) (horizontal : a * d ≤ h) (vertical : a * d ≤ v)\n  (incidence : h + v ≤ c + a * (n + 1)) (e : Nat) (gap : n + 1 + e ≤ 2 * d) : a * e ≤ c\n'CornerTransfer.density' depends on axioms: [propext, Quot.sound]\nCornerTransfer.pullback {M G : Type} [Add M] [Mul G] (f : M → G) (add : ∀ (a b : M), f (a + b) = f a * f b)\n  (assoc : ∀ (a b c : G), a * b * c = a * (b * c)) (A : G → G → Prop) (x y : G) (i j d : M)\n  (corner : A (f i * x) (f j * y) ∧ A (f (d + i) * x) (f j * y) ∧ A (f i * x) (f (d + j) * y)) :\n  A (f i * x) (f j * y) ∧ A (f d * (f i * x)) (f j * y) ∧ A (f i * x) (f d * (f j * y))\n'CornerTransfer.pullback' does not depend on any axioms\nCornerTransfer.transfer (n m c a : Nat) (count : a ≤ m * m * m * (c + n * n)) (room : 2 * (m * m * m * (n * n)) ≤ a) :\n  a ≤ 2 * (m * m * m * c)\n'CornerTransfer.transfer' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "CornerTransfer.density": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CornerTransfer.pullback": [],
+    "CornerTransfer.transfer": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
