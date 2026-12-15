@@ -54,7 +54,8 @@ abbrev IsMills (A : ℝ) : Prop := ∀ (n : ℕ+), Prime ⌊A ^ (3 ^ (n : ℕ))�
 **Mills' theorem** (Mills, 1947).
 There is a real number $A > 1$ such that $\lfloor A^{3^n}\rfloor$ is prime.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000032"]
 theorem exists' : ∃ A > 1, IsMills A := by
   sorry
 
@@ -67,7 +68,8 @@ abbrev IsMinMills (A : ℝ) : Prop := IsLeast {x | x > 1 ∧ IsMills x} A
 **Mills' constant.**
 There is a *least* Mills number.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000032"]
 theorem exists_least : ∃ A, IsMinMills A := by
   sorry
 
@@ -83,7 +85,8 @@ theorem irrational {A} (hA : IsMinMills A) :
 **Mills' constant lower bound** (Caldwell–Cheng, 2005): assuming the Riemann hypothesis,
 Mills' constant begins at $1.3063778838\ldots$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000045"]
 theorem lower_bound_of_RH (hRH : RiemannHypothesis) {A} (hA : IsMinMills A) :
     A ∈ Set.Ioo (1.3063778838 : ℝ) 1.3063778839 := by
   sorry

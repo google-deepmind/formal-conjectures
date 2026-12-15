@@ -33,6 +33,13 @@ namespace Erdos881
 We interpret "additive basis of order `k`" as an asymptotic additive basis of order `k`,
 using the predicate `Set.IsAsymptoticAddBasisOfOrder` from additive combinatorics.
 
+Note that `Set.IsAsymptoticAddBasisOfOrder A k` requires every sufficiently large natural number
+to be a sum of *exactly* $k$ elements of $A$ (with repetition allowed), whereas
+[erdosproblems.com/definitions](https://www.erdosproblems.com/definitions) defines an additive
+basis of order $k$ as representing every sufficiently large integer as a sum of *at most* $k$
+elements of $A$. The two conventions coincide whenever $0 \in A$, but differ in general when
+$0 \notin A$.
+
 A *minimal* additive basis of order `k` is a set `A` such that
 * `A` is an asymptotic additive basis of order `k`, and
 * for every infinite subset `B ⊆ A`, the complement `A \ B` is *not*
