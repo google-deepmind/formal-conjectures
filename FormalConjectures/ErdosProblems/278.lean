@@ -22,11 +22,28 @@ public import FormalConjecturesUtil
 
 *Reference:* [erdosproblems.com/278](https://www.erdosproblems.com/278)
 
-This file formalizes the settled minimum-density question. The maximum-density question
+This file states the settled minimum-density question. The maximum-density question
 remains open and is not included here.
+
+See the standalone Lean proof:
+<https://github.com/AItoBit/erdos278-palomar/blob/64243d09d74a91c470567346fb9f09afe1c8c508/Solution.lean>.
 -/
 
 @[expose] public section
+
+namespace CongruenceCovering
+
+variable {ι : Type*} [Fintype ι]
+
+/-- `x` is covered by the system of congruences `x ≡ a i (mod n i)`. -/
+def Covered (n : ι → ℕ) (a : ι → ℤ) (x : ℤ) : Prop := ∃ i, x ≡ a i [ZMOD n i]
+
+open Classical in
+/-- A set `s ⊆ ℕ` has natural density `δ`. -/
+def HasNatDensity (s : Set ℕ) (δ : ℝ) : Prop :=
+  Tendsto (fun N : ℕ => (((Finset.range N).filter (· ∈ s)).card : ℝ) / N) atTop (𝓝 δ)
+
+end CongruenceCovering
 
 namespace Erdos278
 
@@ -45,6 +62,6 @@ theorem erdos_278_min (n : ι → ℕ) (hn : ∀ i, 0 < n i) :
       (∀ c : ℤ, δ (fun _ => c) = δ 0) ∧
       δ 0 = ∑ t ∈ (Finset.univ : Finset ι).powerset.filter (·.Nonempty),
         (-1 : ℝ) ^ (t.card + 1) / ((t.lcm n : ℕ) : ℝ) := by
-  exact rogers_min_density n hn
+  sorry
 
 end Erdos278
