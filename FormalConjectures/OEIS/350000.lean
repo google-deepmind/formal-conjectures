@@ -131,8 +131,7 @@ def sides (segs : Set (Set ℂ)) (R : Set ℂ) : Set (Set ℂ) :=
 def IsHarmlessCell (segs : Set (Set ℂ)) (R : Set ℂ) : Prop :=
   IsCell segs R ∧ ((sides segs R).encard = 3 ∨ (sides segs R).encard = 5)
 
-/-- The cell containing the origin, present as a shrinking regular n-gon when
-`n` is odd. -/
+/-- The cell containing the origin, present as a shrinking regular $n$-gon when $n$ is odd. -/
 def IsCentralCell (segs : Set (Set ℂ)) (R : Set ℂ) : Prop :=
   IsCell segs R ∧ 0 ∈ R
 
