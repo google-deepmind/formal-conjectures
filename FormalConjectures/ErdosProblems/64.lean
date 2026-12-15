@@ -71,6 +71,31 @@ theorem erdos_64.variants.minDegree_ge_four_ediam_le_three :
             k ≥ 2 ∧ c.IsCycle ∧ c.length = 2^k := by
   sorry
 
+/--
+The case of minimum degree at least $3$ and diameter at most $3$: every such finite graph contains
+a cycle of length $4$ or $8$. This strictly generalizes both Carr's theorem for diameter $2$ [Ca25]
+and Temeller's theorem for minimum degree at least $4$ [Te26].
+-/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000055"]
+theorem erdos_64.variants.minDegree_ge_three_ediam_le_three_four_or_eight :
+    ∀ (V : Type*) (G : SimpleGraph V) [Fintype V] [DecidableRel G.Adj],
+        G.minDegree ≥ 3 → G.ediam ≤ 3 → ∃ (v : V) (c : G.Walk v v),
+            c.IsCycle ∧ (c.length = 4 ∨ c.length = 8) := by
+  sorry
+
+/--
+Consequently `erdos_64` holds for all finite graphs with minimum degree at least $3$ and diameter
+at most $3$.
+-/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000055"]
+theorem erdos_64.variants.minDegree_ge_three_ediam_le_three :
+    ∀ (V : Type*) (G : SimpleGraph V) [Fintype V] [DecidableRel G.Adj],
+        G.minDegree ≥ 3 → G.ediam ≤ 3 → ∃ (k : ℕ) (v : V) (c : G.Walk v v),
+            k ≥ 2 ∧ c.IsCycle ∧ c.length = 2^k := by
+  sorry
+
 -- TODO(firsching): add more context
 
 end Erdos64
