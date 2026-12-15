@@ -33,6 +33,8 @@ See the standalone Lean proof:
 
 namespace CongruenceCovering
 
+open Filter Topology
+
 variable {ι : Type*} [Fintype ι]
 
 /-- `x` is covered by the system of congruences `x ≡ a i (mod n i)`. -/
