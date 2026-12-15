@@ -68,6 +68,128 @@ noncomputable def subfamilyTransversalBound (k q a : ℕ) : ℕ∞ :=
     (∀ E : Finset (Finset V), (↑E : Set _) ⊆ F → E.card ≤ q →
       (E : Set (Finset V)).HasFiniteTransversal a) → F.HasFiniteTransversal b), (b : ℕ∞)
 
+/-- A `k`-uniform family satisfying the `q`-subfamily `a`-transversal condition without any
+transversal of size strictly less than `b` witnesses `b ≤ subfamilyTransversalBound k q a`. -/
+theorem le_subfamilyTransversalBound_of_witness {k q a b : ℕ}
+    (V : Type) (F : Set (Finset V))
+    (hu : ∀ e ∈ F, e.card = k)
+    (hl : ∀ E : Finset (Finset V), (↑E : Set _) ⊆ F → E.card ≤ q →
+      (E : Set (Finset V)).HasFiniteTransversal a)
+    (hno : ∀ b' < b, ¬ F.HasFiniteTransversal b') :
+    (b : ℕ∞) ≤ subfamilyTransversalBound k q a := by
+  refine le_iInf₂ fun b' hb' ↦ ?_
+  by_contra hlt
+  have hlt' : b' < b := by
+    exact_mod_cast lt_of_not_ge hlt
+  exact hno b' hlt' (hb' V F hu hl)
+
+/-- Strengthening the local subfamily threshold from `q₁` to `q₂ ≥ q₁` shrinks the class of
+admissible hypergraphs, so `subfamilyTransversalBound` is antitone in `q`. -/
+theorem subfamilyTransversalBound_anti_q {k q₁ q₂ a : ℕ} (hq : q₁ ≤ q₂) :
+    subfamilyTransversalBound k q₂ a ≤ subfamilyTransversalBound k q₁ a := by
+  refine le_iInf₂ fun b hb ↦ iInf₂_le b fun V F hu hl ↦ ?_
+  exact hb V F hu fun E hEF hEq ↦ hl E hEF (hEq.trans hq)
+
+section MonotonicityInUniformity
+
+private def inlEmb (V W : Type) : V ↪ V ⊕ W :=
+  ⟨Sum.inl, Sum.inl_injective⟩
+
+open scoped Classical in
+private noncomputable def liftEdge {V : Type} {n : ℕ} (e : Finset V) (i : Fin n) :
+    Finset (V ⊕ Fin n) :=
+  insert (Sum.inr i : V ⊕ Fin n) (e.map (inlEmb V (Fin n)))
+
+private noncomputable def projLeft {V : Type} {n : ℕ} (S : Finset (V ⊕ Fin n)) : Finset V :=
+  S.preimage Sum.inl Sum.inl_injective.injOn
+
+private theorem card_liftEdge {V : Type} {n : ℕ} (e : Finset V) (i : Fin n) :
+    (liftEdge e i).card = e.card + 1 := by
+  classical
+  simp only [liftEdge]
+  have hnot : (Sum.inr i : V ⊕ Fin n) ∉ e.map (inlEmb V (Fin n)) := by simp [inlEmb]
+  rw [Finset.card_insert_of_notMem hnot, Finset.card_map]
+
+private theorem projLeft_liftEdge {V : Type} {n : ℕ} (e : Finset V) (i : Fin n) :
+    projLeft (liftEdge e i) = e := by
+  classical
+  ext v
+  simp [projLeft, liftEdge, inlEmb]
+
+private theorem card_projLeft_le {V : Type} {n : ℕ} (S : Finset (V ⊕ Fin n)) :
+    (projLeft S).card ≤ S.card := by
+  classical
+  have hmap : (projLeft S).map (inlEmb V (Fin n)) ⊆ S := by
+    intro x hx
+    simp only [Finset.mem_map, projLeft, Finset.mem_preimage, inlEmb,
+      Function.Embedding.coeFn_mk] at hx
+    rcases hx with ⟨v, hv, rfl⟩
+    exact hv
+  simpa using Finset.card_le_card hmap
+
+/-- One-step monotonicity of `subfamilyTransversalBound` in the uniformity `k`, proved by
+adjoining `b + 1` auxiliary vertices on `V ⊕ Fin (b + 1)`. -/
+theorem subfamilyTransversalBound_le_succ (k q a : ℕ) :
+    subfamilyTransversalBound k q a ≤ subfamilyTransversalBound (k + 1) q a := by
+  refine le_iInf₂ fun b hb ↦ iInf₂_le b fun V F hu hl ↦ ?_
+  classical
+  let F' : Set (Finset (V ⊕ Fin (b + 1))) :=
+    {e' | ∃ e ∈ F, ∃ i : Fin (b + 1), e' = liftEdge e i}
+  have hu' : ∀ e' ∈ F', e'.card = k + 1 := by
+    rintro e' ⟨e, heF, i, rfl⟩
+    rw [card_liftEdge, hu e heF]
+  have hl' : ∀ E' : Finset (Finset (V ⊕ Fin (b + 1))),
+      (↑E' : Set _) ⊆ F' → E'.card ≤ q →
+      (E' : Set (Finset (V ⊕ Fin (b + 1)))).HasFiniteTransversal a := by
+    intro E' hE'F' hE'q
+    let E : Finset (Finset V) := E'.image projLeft
+    have hEF : (↑E : Set (Finset V)) ⊆ F := by
+      intro e he
+      simp only [E, Finset.coe_image, Set.mem_image, Finset.mem_coe] at he
+      rcases he with ⟨e', he'E', rfl⟩
+      rcases hE'F' he'E' with ⟨e₀, he₀F, i, rfl⟩
+      simpa [projLeft_liftEdge] using he₀F
+    obtain ⟨S, hSa, hShit⟩ := hl E hEF (Finset.card_image_le.trans hE'q)
+    refine ⟨S.map (inlEmb V (Fin (b + 1))), by simpa using hSa, fun e' he'E' ↦ ?_⟩
+    obtain ⟨v, hvS, hvproj⟩ := hShit (projLeft e') (Finset.mem_image_of_mem projLeft he'E')
+    exact ⟨Sum.inl v, Finset.mem_map_of_mem _ hvS, by simpa [projLeft] using hvproj⟩
+  obtain ⟨T', hT'b, hT'hit⟩ := hb (V ⊕ Fin (b + 1)) F' hu' hl'
+  let R : Finset (Fin (b + 1)) := T'.preimage Sum.inr Sum.inr_injective.injOn
+  have hRcard : R.card < (Finset.univ : Finset (Fin (b + 1))).card := by
+    have hRmap : R.map ⟨Sum.inr, Sum.inr_injective⟩ ⊆ T' := by
+      intro x hx
+      simp only [Finset.mem_map, R, Finset.mem_preimage, Function.Embedding.coeFn_mk] at hx
+      rcases hx with ⟨i, hi, rfl⟩
+      exact hi
+    have hle : R.card ≤ T'.card := by simpa using Finset.card_le_card hRmap
+    simp only [Finset.card_univ, Fintype.card_fin]
+    omega
+  have hne : ((Finset.univ : Finset (Fin (b + 1))) \ R).Nonempty := by
+    by_contra hemp
+    rw [Finset.not_nonempty_iff_eq_empty, Finset.sdiff_eq_empty_iff_subset] at hemp
+    exact (not_le_of_gt hRcard) (Finset.card_le_card hemp)
+  obtain ⟨i₀, hi₀⟩ := hne
+  have hi₀_not : (Sum.inr i₀ : V ⊕ Fin (b + 1)) ∉ T' := by
+    simpa [R] using hi₀
+  refine ⟨projLeft T', (card_projLeft_le T').trans hT'b, fun e heF ↦ ?_⟩
+  obtain ⟨x, hxT', hxe'⟩ := hT'hit (liftEdge e i₀) ⟨e, heF, i₀, rfl⟩
+  rcases x with v | j
+  · refine ⟨v, by simpa [projLeft] using hxT', ?_⟩
+    simpa [liftEdge, inlEmb] using hxe'
+  · simp only [liftEdge, Finset.mem_insert, Sum.inr.injEq, Finset.mem_map, inlEmb,
+      Function.Embedding.coeFn_mk, reduceCtorEq, and_false, exists_false, or_false] at hxe'
+    subst hxe'
+    exact (hi₀_not hxT').elim
+
+/-- `subfamilyTransversalBound` is monotone in the uniformity `k`. -/
+theorem subfamilyTransversalBound_mono_k {k₁ k₂ q a : ℕ} (hk : k₁ ≤ k₂) :
+    subfamilyTransversalBound k₁ q a ≤ subfamilyTransversalBound k₂ q a := by
+  induction hk with
+  | refl => exact le_rfl
+  | @step m _ ih => exact ih.trans (subfamilyTransversalBound_le_succ m q a)
+
+end MonotonicityInUniformity
+
 /-- Least number of edges in an intersecting `r`-uniform family with transversal size `r`.
 Infinity records a missing witness. -/
 noncomputable def minIntersectingEdges (r : ℕ) : ℕ∞ :=
