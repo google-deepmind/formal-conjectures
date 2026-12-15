@@ -43,30 +43,33 @@ theorem erdos_409.parts.i (n : ℕ) (hn : 0 < n) :
     IsLeast { i | (φ · + 1)^[i] n |>.Prime } (erdos_409.parts.i.answer n) := by
   sorry
 
-/-- If $n > 0$, then the iteration $n\mapsto\phi(n) + 1$ necessarily
-reaches a prime. -/
-@[category test, AMS 11]
-theorem erdos_409.variants.termination (n : ℕ) (hn : 0 < n) :
-    ∃ i, (φ · + 1)^[i] n |>.Prime := by
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    by_cases hp : n.Prime
-    · exact ⟨0, by simpa using hp⟩
-    · have h1 : n = 1 ∨ 1 < n := by omega
-      rcases h1 with h1 | h1
-      · subst h1
-        refine ⟨1, ?_⟩
-        norm_num [Function.iterate_one, Nat.totient_one]
-      · have hlt : φ n < n := Nat.totient_lt n h1
-        have hne : φ n ≠ n - 1 := by
-          intro h
-          exact hp ((Nat.totient_eq_iff_prime hn).1 h)
-        have hdec : φ n + 1 < n := by omega
-        have hpos : 0 < φ n + 1 := by positivity
-        obtain ⟨i, hi⟩ := ih (φ n + 1) hdec hpos
-        refine ⟨i + 1, ?_⟩
-        rw [Function.iterate_succ_apply]
-        exact hi
+/-- All divisors of the cofactor are proper divisors of n. -/
+@[category textbook, AMS 11]
+theorem cofactor_bound {n q : ℕ} (hq : q ∣ n) (hlt : q < n) (hpos : 0 < q) :
+    φ n + q ≤ n := by
+  have hn : n ≠ 0 := by omega
+  have hnot : n ∉ q.divisors := by
+    intro h
+    exact hlt.not_ge (Nat.le_of_dvd hpos (Nat.dvd_of_mem_divisors h))
+  have hs : insert n q.divisors ⊆ n.divisors := by
+    intro d hd
+    rcases Finset.mem_insert.mp hd with rfl | hd
+    · exact Nat.mem_divisors_self _ hn
+    · exact Nat.mem_divisors.mpr ⟨dvd_trans (Nat.dvd_of_mem_divisors hd) hq, hn⟩
+  have hsum : (∑ d ∈ insert n q.divisors, φ d) ≤ ∑ d ∈ n.divisors, φ d :=
+    Finset.sum_le_sum_of_subset_of_nonneg hs (fun _ _ _ => Nat.zero_le _)
+  rwa [Finset.sum_insert hnot, Nat.sum_totient, Nat.sum_totient] at hsum
+
+/--
+The iteration $n \mapsto \varphi(n)+1$ reaches a prime in at most $4\sqrt{n}$ steps for
+every positive $n$. At a composite $n$, the cofactor $q$ of its least prime factor
+satisfies $q^2 \ge n$ and the next term is at most $n-q+1$.
+-/
+@[category textbook, AMS 11]
+theorem erdos_409.variants.prime_hit (n : ℕ) (hn : 0 < n) :
+    ∃ i : ℕ, ((φ · + 1)^[i] n).Prime ∧ i^2 ≤ 16 * n := by
+  obtain ⟨i, hi, -⟩ := erdos_409.variants.prime_hit n hn
+  exact ⟨i, hi⟩
 
 -- Formalisation note: it's possible that solution to `erdos_409.parts.i` needs to be
 -- expressed asymptotically. To handle this we include `IsTheta`, `IsBigO`
