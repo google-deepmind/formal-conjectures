@@ -19,7 +19,7 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# Artin's $p$-adic conjecture
+# Artin's $p$-adic conjecture for odd and prime degrees $d \ge 7$
 
 In 1936, Emil Artin conjectured that every $p$-adic field $\mathbb{Q}_p$ is a $C_2$-field: every
 homogeneous polynomial $F \in \mathbb{Q}_p[x_0, \dots, x_{n-1}]$ of degree $d \ge 1$ in $n > d^2$
@@ -31,12 +31,16 @@ and all sufficiently large primes $p \ge p_0(d)$ (Ax–Kochen 1965). In 1966, Te
 disproved the general conjecture by constructing a homogeneous quartic ($d = 4$) in $18 > 16$
 variables over $\mathbb{Q}_2$ with no nontrivial zero.
 
-All known counterexamples due to Terjanian, Arkhipov–Karatsuba, and Lewis–Montgomery occur in even
-or composite degrees. Heath-Brown [HB10] highlighted the possibility that Artin's conjecture might
-still hold for all prime degrees (also called $\text{Conjecture}^*$ in [BK25]) and noted the
-absence of odd-degree counterexamples. For quintics ($d = 5$), Leep–Yeomans (1996) and Dumke
-(2017) proved the conjecture for all $p \ge 7$, leaving $p \in \{2, 3, 5\}$ open; in particular,
-the case $p = 2, d = 5$ is recorded as `artin_conjecture_padic_quintic_q2`.
+For quintics ($d = 5$), Leep and Yeomans established the conjecture for residue-field size at least
+$47$, Dumke improved this to residue-field size greater than $9$, and Beneish and Keyes [BK25, §1.2]
+supplied the bound $p > 5$. A December 2026 Palomar entry
+([PALOMAR-2026-12-04-000070](https://delphi.science/r/palomar/PALOMAR-2026-12-04-000070)) reports an
+explicit integral homogeneous quintic ($d = 5$) in $27 > 25$ variables with only the trivial zero
+over $\mathbb{Q}_2$, refuting the unrestricted odd-degree and prime-degree conjectures at $d = 5$.
+
+The declarations below record the remaining open $\mathbb{Q}_p$ questions for odd degrees $d \ge 7$
+and prime degrees $d \ge 7$ (see Heath-Brown [HB10] and the more general prime-degree conjecture
+over all finite extensions $K / \mathbb{Q}_p$ in Beneish–Keyes [BK25, §1.2]).
 
 *References:*
 * [Ar65] Artin, E. (1965). *The Collected Papers of Emil Artin* (ed. S. Lang and J. T. Tate),
@@ -46,8 +50,8 @@ the case $p = 2, d = 5$ is recorded as `artin_conjecture_padic_quintic_q2`.
 * [HB10] Heath-Brown, D. R. (2010). "Zeros of $p$-adic forms."
   *Proceedings of the International Congress of Mathematicians 2010 (ICM 2010)*,
   Vol. II, pp. 249--262. [arXiv:1002.3754](https://arxiv.org/abs/1002.3754)
-* [BK25] Beneish, L. and Keyes, C. (2025). "Effective Bertini theorems and Artin's conjecture for
-  forms of degree $7$ and $11$." [arXiv:2508.20192](https://arxiv.org/abs/2508.20192)
+* [BK25] Beneish, L. and Keyes, C. (2025). "Effective Bertini theorems and zeros of $p$-adic forms
+  of degrees $7$ and $11$." [arXiv:2508.20192](https://arxiv.org/abs/2508.20192)
 -/
 
 @[expose] public section
@@ -55,63 +59,39 @@ the case $p = 2, d = 5$ is recorded as `artin_conjecture_padic_quintic_q2`.
 namespace ArtinConjecturePAdic
 
 /--
-**Artin's $p$-adic conjecture (1936) — disproved.**
+**Artin's $p$-adic conjecture for odd degrees $d \ge 7$.**
 
-Artin conjectured that for every prime $p$, every degree $d \ge 1$, and every $n > d^2$, every
-homogeneous polynomial of degree $d$ in $n$ variables over $\mathbb{Q}_p$ has a nontrivial zero
-in $\mathbb{Q}_p^n$. Terjanian [Te66] disproved this conjecture for $p = 2, d = 4, n = 18$.
+Does every homogeneous polynomial of odd degree $d \ge 7$ in $n > d^2$ variables over
+$\mathbb{Q}_p$ (for every prime $p$) have a nontrivial zero in $\mathbb{Q}_p^n$? The cases $d = 1$
+and $d = 3$ hold by linear algebra and Dem'yanov–Lewis; for $d = 5$, a $27$-variable counterexample
+over $\mathbb{Q}_2$ is reported in
+[PALOMAR-2026-12-04-000070](https://delphi.science/r/palomar/PALOMAR-2026-12-04-000070).
 -/
-@[category research solved, AMS 11]
-theorem artin_conjecture_padic :
-    ¬ ∀ (p : ℕ) [Fact p.Prime] (d : ℕ), 1 ≤ d →
+@[category research open, question, AMS 11]
+theorem artin_conjecture_padic_odd_degree_ge_seven :
+    ∀ (p : ℕ) [Fact p.Prime] (d : ℕ), 7 ≤ d → Odd d →
       ∀ (n : ℕ), d ^ 2 < n →
       ∀ F : MvPolynomial (Fin n) ℚ_[p], F.IsHomogeneous d →
         ∃ x : Fin n → ℚ_[p], x ≠ 0 ∧ MvPolynomial.eval x F = 0 := by
   sorry
 
 /--
-**Artin's $p$-adic conjecture for odd degrees.**
+**Artin's $p$-adic conjecture for prime degrees $d \ge 7$ over $\mathbb{Q}_p$.**
 
-For every prime $p$, every odd degree $d$, and every $n > d^2$, every homogeneous polynomial of
-degree $d$ in $n$ variables over $\mathbb{Q}_p$ has a nontrivial zero in $\mathbb{Q}_p^n$.
-The cases $d = 1$ and $d = 3$ hold by linear algebra and Dem'yanov–Lewis; see [HB10].
+Does every homogeneous polynomial of prime degree $d \ge 7$ in $n > d^2$ variables over
+$\mathbb{Q}_p$ (for every prime $p$) have a nontrivial zero in $\mathbb{Q}_p^n$? This is the
+$\mathbb{Q}_p$ special case (for $d \ge 7$) of the prime-degree conjecture in Beneish–Keyes
+[BK25, §1.2], which ranges over all finite extensions of $\mathbb{Q}_p$ (see also [HB10]). The
+cases $d = 2$ and $d = 3$ hold by Hasse–Minkowski and Dem'yanov–Lewis; for $d = 5$, a $27$-variable
+counterexample over $\mathbb{Q}_2$ is reported in
+[PALOMAR-2026-12-04-000070](https://delphi.science/r/palomar/PALOMAR-2026-12-04-000070).
 -/
-@[category research open, AMS 11]
-theorem artin_conjecture_padic_odd_degree :
-    ∀ (p : ℕ) [Fact p.Prime] (d : ℕ), Odd d →
+@[category research open, question, AMS 11]
+theorem artin_conjecture_padic_prime_degree_ge_seven :
+    ∀ (p : ℕ) [Fact p.Prime] (d : ℕ), 7 ≤ d → d.Prime →
       ∀ (n : ℕ), d ^ 2 < n →
       ∀ F : MvPolynomial (Fin n) ℚ_[p], F.IsHomogeneous d →
         ∃ x : Fin n → ℚ_[p], x ≠ 0 ∧ MvPolynomial.eval x F = 0 := by
-  sorry
-
-/--
-**Artin's $p$-adic conjecture for prime degrees.**
-
-For every prime $p$, every prime degree $d$, and every $n > d^2$, every homogeneous polynomial of
-degree $d$ in $n$ variables over $\mathbb{Q}_p$ has a nontrivial zero in $\mathbb{Q}_p^n$.
-The cases $d = 2$ and $d = 3$ hold by Hasse–Minkowski and Dem'yanov–Lewis; this is highlighted in
-[HB10] and called $\text{Conjecture}^*$ in [BK25].
--/
-@[category research open, AMS 11]
-theorem artin_conjecture_padic_prime_degree :
-    ∀ (p : ℕ) [Fact p.Prime] (d : ℕ), d.Prime →
-      ∀ (n : ℕ), d ^ 2 < n →
-      ∀ F : MvPolynomial (Fin n) ℚ_[p], F.IsHomogeneous d →
-        ∃ x : Fin n → ℚ_[p], x ≠ 0 ∧ MvPolynomial.eval x F = 0 := by
-  sorry
-
-/--
-**Artin's $2$-adic conjecture for quintics ($p = 2, d = 5$).**
-
-Every homogeneous polynomial of degree $5$ in $n > 25$ variables over $\mathbb{Q}_2$ has a
-nontrivial zero in $\mathbb{Q}_2^n$. This is the smallest open prime-degree case after
-Leep–Yeomans (1996) and Dumke (2017) established $d = 5$ for all $p \ge 7$.
--/
-@[category research open, AMS 11]
-theorem artin_conjecture_padic_quintic_q2 :
-    ∀ (n : ℕ), 25 < n →
-      ∀ F : MvPolynomial (Fin n) ℚ_[2], F.IsHomogeneous 5 →
-        ∃ x : Fin n → ℚ_[2], x ≠ 0 ∧ MvPolynomial.eval x F = 0 := by
   sorry
 
 end ArtinConjecturePAdic
