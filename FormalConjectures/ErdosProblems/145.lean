@@ -57,7 +57,8 @@ Erdős [Er51] proved this for all $0\leq \alpha\leq 2$.
 [Er51] Erdös, P., Some problems and results in elementary number theory.
   Publ. Math. Debrecen (1951), 103-109.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem erdos_145.variants.le_two {α : ℝ} (hα : α ∈ Set.Icc 0 2) :
     ∃ β : ℝ,
       atTop.Tendsto (fun x : ℝ ↦ 1 / x * ∑ n ∈ A x, (s (n + 1) - s n : ℝ) ^ α) (𝓝 β) := by
