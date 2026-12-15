@@ -68,6 +68,37 @@ satisfies $q^2 \ge n$ and the next term is at most $n-q+1$.
 @[category textbook, AMS 11]
 theorem erdos_409.variants.prime_hit (n : ℕ) (hn : 0 < n) :
     ∃ i : ℕ, ((φ · + 1)^[i] n).Prime ∧ i^2 ≤ 16 * n := by
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    by_cases hp : n.Prime
+    · exact ⟨0, hp, by simp⟩
+    by_cases h1 : n = 1
+    · subst n
+      exact ⟨1, by norm_num [Function.iterate_one, Nat.totient_one], by decide⟩
+    let q := n / n.minFac
+    have hq : n.minFac ≤ q := Nat.minFac_le_div hn hp
+    have hfac : n.minFac * q = n := Nat.mul_div_cancel' (Nat.minFac_dvd n)
+    have hmin : 2 ≤ n.minFac := (Nat.minFac_prime h1).two_le
+    have h2 : 2 ≤ q := hmin.trans hq
+    have hlt : q < n := by nlinarith
+    have hsq : n ≤ q^2 := by nlinarith
+    have hd := cofactor_bound (show q ∣ n from ⟨n.minFac, by rw [mul_comm, hfac]⟩)
+      hlt (by omega)
+    obtain ⟨i, hi, hbound⟩ := ih (φ n + 1) (by omega) (by omega)
+    have hiq : i < 4*q := by
+      by_contra! h
+      nlinarith [mul_self_le_mul_self (Nat.zero_le _) h]
+    refine ⟨i + 1, ?_, ?_⟩
+    · rw [Function.iterate_succ_apply]
+      exact hi
+    · rw [show (i + 1)^2 = i^2 + 2*i + 1 by ring]
+      omega
+
+/-- If $n > 0$, then the iteration $n\mapsto\phi(n) + 1$ necessarily
+reaches a prime. -/
+@[category test, AMS 11]
+theorem erdos_409.variants.termination (n : ℕ) (hn : 0 < n) :
+    ∃ i, (φ · + 1)^[i] n |>.Prime := by
   obtain ⟨i, hi, -⟩ := erdos_409.variants.prime_hit n hn
   exact ⟨i, hi⟩
 
