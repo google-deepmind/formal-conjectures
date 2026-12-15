@@ -26,6 +26,7 @@ public import FormalConjecturesUtil
   approximate parametrizations*. Bull. Lond. Math. Soc. (2021), 695-709.
 - [Ko14] Konyagin, S. V., *Double exponential lower bound for the number of representations of
   unity by Egyptian fractions*. Math. Notes (2014), 277-281.
+- [OAI26] OpenAI, [*Short Egyptian fractions*](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Short-Egyptian-fractions-September-25-2026) (2026).
 - [OEIS A006585](https://oeis.org/A006585)
 -/
 
@@ -169,13 +170,20 @@ def erdos_148.answer : ℕ → ℝ := sorry
 Let $F(k)$ be the number of solutions to
 $$ 1= \frac{1}{n_1}+\cdots+\frac{1}{n_k},$$
 where $1\leq n_1<\cdots<n_k$ are distinct integers. Find good estimates for $F(k)$.
+
+OpenAI [OAI26] proved $\log\log F(k)=\Theta(k)$, improving the lower bound quoted below.
+See [`counting_double_log_order`](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/EgyptianFractions/Main.lean#L120-L129).
+The [expansions](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/EgyptianFractions/Defs.lean#L24-L32)
+are strictly increasing tuples of positive denominators. Sorting a finite set and taking the
+range of a tuple are inverse operations, so the counts agree. This still leaves open the
+order of $F(k)$ up to multiplicative constants.
 -/
 @[category research open, question value, AMS 11]
 theorem erdos_148 : (fun k ↦ (F k : ℝ)) =Θ[atTop] erdos_148.answer := by
   sorry
 
 /--
-The current best bounds known are
+The classical bounds formalised below are
 $$2^{c^{\frac{k}{\log k}}}\leq F(k) \leq c_0^{(\frac{1}{5}+o(1))2^k},$$
 where $c>0$ is some absolute constant and $c_0=1.5979102\ldots$ is the square of the 'Vardi
 constant' $1.26408\cdots$. The lower bound is due to Konyagin [Ko14] and the upper bound to
@@ -196,7 +204,7 @@ theorem erdos_148.variants.lower_bound :
   sorry
 
 /--
-The current best bounds known are
+The classical bounds formalised below are
 $$2^{c^{\frac{k}{\log k}}}\leq F(k) \leq c_0^{(\frac{1}{5}+o(1))2^k},$$
 where $c>0$ is some absolute constant and $c_0=1.5979102\ldots$ is the square of the 'Vardi
 constant' $1.26408\cdots$. The lower bound is due to Konyagin [Ko14] and the upper bound to
