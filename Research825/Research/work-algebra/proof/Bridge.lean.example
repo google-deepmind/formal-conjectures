@@ -1,0 +1,16 @@
+-- Integration example only. Compile this file in a checkout of Formal Conjectures
+-- after rebuilding the witness under that checkout's pinned Lean version.
+import FormalConjectures.Other.EquationalTheories_677_255
+import Witness
+
+namespace EquationalTheories_677_255
+
+theorem finite_counterexample_377 :
+    ¬ ∀ (G : Type) (_ : Magma G), Finite G → Equation677 G → Equation255 G := by
+  intro h
+  letI : Magma (Fin 377) := ⟨E677.op⟩
+  exact E677.not255 (h (Fin 377) inferInstance inferInstance E677.eq677)
+
+#print axioms finite_counterexample_377
+
+end EquationalTheories_677_255

@@ -1,0 +1,31 @@
+{
+  "file": "Research/Family402/Counting.lean",
+  "targets": [
+    "Family402.obstruction",
+    "Family402.attainment"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "one source and the named declarations, not the project or statement fidelity",
+  "sha256": "59335551dbb498644af2da80d026e61cc08a01e24ca47e84f4a604af32f880be",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Family402.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Family402.attainment' depends on axioms: [propext, Quot.sound]\nFamily402.obstruction : ∀ (r : Nat),\n  0 < r →\n    ∀ (h k : Bool) (xs ys : List Family402.Pair) (e : Nat),\n      xs.length = r →\n        ys.length = r →\n          (∀ (p : Family402.Pair), p ∈ xs → Family402.supported h p) →\n            (∀ (p : Family402.Pair), p ∈ ys → Family402.supported k p) →\n              0 < e →\n                let count :=\n                  h.toNat + (List.map Family402.cost xs).sum + k.toNat + (List.map Family402.cost ys).sum + e;\n                2 * r + 3 ≤ count ∧ 4 < count\n'Family402.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\nFamily402.attainment : ∀ (r : Nat),\n  let xs := List.replicate r (true, false);\n  (∀ (p : Bool × Bool), p ∈ xs → Family402.supported true p) ∧\n    1 + (List.map Family402.cost xs).sum + 1 + (List.map Family402.cost xs).sum + 1 = 2 * r + 3\n'Family402.attainment' depends on axioms: [propext, Quot.sound]\n\n",
+  "axioms": {
+    "Family402.obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Family402.attainment": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

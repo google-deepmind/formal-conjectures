@@ -1,0 +1,3 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+'Idempotent475.of_triple' does not depend on any axioms
+0d8a7ee2ddc79e0c3a330150b2b078c1ece6596528b1401e5da8f3c4792d9df6  Idempotent475.lean

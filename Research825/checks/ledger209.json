@@ -1,0 +1,8 @@
+{
+  "goal": "r",
+  "root_record_complete": true,
+  "next_obligations": [],
+  "blocking_inputs": {},
+  "unused": [],
+  "scope": "Bookkeeping only. Verify mathematical implications, hashes, compiler output and the original statement independently."
+}

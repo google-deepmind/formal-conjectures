@@ -1,0 +1,35 @@
+{
+  "goal": "r",
+  "nodes": [
+    {
+      "id": "e",
+      "name": "E677.eq677",
+      "claim": "All 142129 ordered pairs satisfy E677.",
+      "uses": [],
+      "file": "Research/work-algebra/proof/Witness.lean",
+      "report": "checks/209.json",
+      "status": "lean"
+    },
+    {
+      "id": "f",
+      "name": "E677.not255",
+      "claim": "E255 fails on the same operation.",
+      "uses": [],
+      "file": "Research/work-algebra/proof/Witness.lean",
+      "report": "checks/209.json",
+      "status": "lean"
+    },
+    {
+      "id": "r",
+      "name": "E677.refutation",
+      "claim": "The implication quantified over all finite cardinalities is false.",
+      "uses": [
+        "e",
+        "f"
+      ],
+      "file": "Research/work-algebra/proof/Witness.lean",
+      "report": "checks/209.json",
+      "status": "lean"
+    }
+  ]
+}

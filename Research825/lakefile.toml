@@ -1,0 +1,32 @@
+name = "formal-conjectures-825"
+version = "0.1.0"
+defaultTargets = ["E677Certificate", "GreenSearch", "Box765", "Idempotent475", "Counting", "Block", "Eleven"]
+
+[[lean_lib]]
+name = "E677Certificate"
+srcDir = "Research/work-algebra/proof"
+roots = ["Audit", "Witness", "Blocks", "Chain", "Basics", "Table"]
+
+[[lean_lib]]
+name = "GreenSearch"
+srcDir = "Research/work-green"
+
+[[lean_lib]]
+name = "Box765"
+srcDir = "Research/work-finite"
+
+[[lean_lib]]
+name = "Idempotent475"
+srcDir = "Research/work-kaplansky"
+
+[[lean_lib]]
+name = "Counting"
+srcDir = "Research/Family402"
+
+[[lean_lib]]
+name = "Block"
+srcDir = "Research/work-wall"
+
+[[lean_lib]]
+name = "Eleven"
+srcDir = "Research/work-wall"

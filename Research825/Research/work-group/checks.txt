@@ -1,0 +1,4 @@
+147 · n in [1,10000] with p(n) dividing n! [1, 2, 3, 7, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21, 24, 28, 32, 33, 39]
+154 · complexity(2^k) for k=1..13 [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26]
+160 / 161 · parity identity to 2000 counts 142 141
+155 · all nonempty 3x3 patterns with no-return witnesses, by number of external cells {0: 393, 1: 97, 2: 21}

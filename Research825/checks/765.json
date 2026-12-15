@@ -1,0 +1,25 @@
+{
+  "file": "Research/work-finite/Box765.lean",
+  "targets": [
+    "Box765.refutation_fin"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "one source and the named declarations, not the project or statement fidelity",
+  "sha256": "45c04472a670391dc581a2a4f5d07b2ae144ecc01e60a04c2e6caee3a06c4ce1",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Box765.refutation' depends on axioms: [propext, Quot.sound]\n'Box765.refutation_fin' depends on axioms: [propext, Quot.sound]\nBox765.refutation_fin : ¬∃ d, Box765.optimizer d ∧ ∀ (e : Box765.T), Box765.optimizer e → e = d\n'Box765.refutation_fin' depends on axioms: [propext, Quot.sound]\n\n",
+  "axioms": {
+    "Box765.refutation_fin": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

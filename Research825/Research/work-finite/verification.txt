@@ -1,0 +1,12 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+'Box765.refutation' depends on axioms: [propext, Quot.sound]
+'Box765.refutation_fin' depends on axioms: [propext, Quot.sound]
+Python 3.12.16
+volume 3232819590, triples 2028, minimum 6644911, minimizers [(1183, 1617, 1690), (1274, 1365, 1859)]
+volume 136541609120, triples 5106, minimum 81424988, minimizers [(3838, 5656, 6290), (4040, 4921, 6868)]
+No independent dominating set of size <= 15. CacheInfo(hits=2587, misses=4232, maxsize=None, currsize=4232)
+Independent dominating set [0, 2, 4, 6, 8, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 47]
+i(G) = 16. The maximal matching gives saturation number <= 15.
+45c04472a670391dc581a2a4f5d07b2ae144ecc01e60a04c2e6caee3a06c4ce1  Box765.lean
+11b3d07a7c3ea4924e6d12c5532c6add40697a050c08404a6b8a2ba7d3b97f62  check_boxes.py
+5337f3e2c697d66c7b673b1d64d3e5369238715176230526b966d378aae27a82  graph757.py

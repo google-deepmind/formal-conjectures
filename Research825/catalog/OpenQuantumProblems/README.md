@@ -1,0 +1,38 @@
+# OpenQuantumProblems
+
+[Project](../../README.md) · [All records](../../index.csv)
+
+| ID | Declaration | Local status |
+|---:|---|---|
+| [172](172.md) | `OpenQuantumProblem13.mutuallyUnbiasedBases_dim6` | pending |
+| [173](173.md) | `OpenQuantumProblem13.mutuallyUnbiasedBases_dim10` | pending |
+| [174](174.md) | `OpenQuantumProblem13.mutuallyUnbiasedBases_dim12` | pending |
+| [175](175.md) | `OpenQuantumProblem13.mutuallyUnbiasedBases_dim14` | pending |
+| [176](176.md) | `OpenQuantumProblem13.mutuallyUnbiasedBases_dim15` | pending |
+| [177](177.md) | `OpenQuantumProblem13.mutuallyUnbiasedBases` | pending |
+| [178](178.md) | `OpenQuantumProblem14.tough_error_models` | pending |
+| [179](179.md) | `OpenQuantumProblem15.separability_from_spectrum` | pending |
+| [180](180.md) | `OpenQuantumProblem23.hasSICPOVM_56` | pending |
+| [181](181.md) | `OpenQuantumProblem23.hasSICPOVM_58` | pending |
+| [182](182.md) | `OpenQuantumProblem23.hasSICPOVM_59` | pending |
+| [183](183.md) | `OpenQuantumProblem23.hasSICPOVM_60` | pending |
+| [184](184.md) | `OpenQuantumProblem23.hasSICPOVM_64` | pending |
+| [185](185.md) | `OpenQuantumProblem23.hasSICPOVM_68` | pending |
+| [186](186.md) | `OpenQuantumProblem23.hasSICPOVM_69` | pending |
+| [187](187.md) | `OpenQuantumProblem23.hasSICPOVM_70` | pending |
+| [188](188.md) | `OpenQuantumProblem23.hasSICPOVM_71` | pending |
+| [189](189.md) | `OpenQuantumProblem23.hasSICPOVM_72` | pending |
+| [190](190.md) | `OpenQuantumProblem23.hasSICPOVM_75` | pending |
+| [191](191.md) | `OpenQuantumProblem23.sicPOVMs` | pending |
+| [192](192.md) | `OpenQuantumProblem35.ame_8_4_open` | pending |
+| [193](193.md) | `OpenQuantumProblem35.ame_8_6_open` | pending |
+| [194](194.md) | `OpenQuantumProblem35.ame_8_10_open` | pending |
+| [195](195.md) | `OpenQuantumProblem35.ame_10_6_open` | pending |
+| [196](196.md) | `OpenQuantumProblem35.ame_10_10_open` | pending |
+| [197](197.md) | `OpenQuantumProblem35.ame_11_3_open` | pending |
+| [198](198.md) | `OpenQuantumProblem35.ame_11_6_open` | pending |
+| [199](199.md) | `OpenQuantumProblem35.ame_12_6_open` | pending |
+| [200](200.md) | `OpenQuantumProblem35.ame_12_10_open` | pending |
+| [201](201.md) | `OpenQuantumProblem35.oqp_35` | pending |
+| [202](202.md) | `OpenQuantumProblem38.ppt_squared_conjecture.variants.dim_four` | pending |
+| [203](203.md) | `OpenQuantumProblem40.refined_bmv.parts.lower` | pending |

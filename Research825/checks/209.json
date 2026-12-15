@@ -1,0 +1,28 @@
+{
+  "file": "Research/work-algebra/proof/Witness.lean",
+  "targets": [
+    "E677.refutation",
+    "E677.counterexample",
+    "E677.eq677",
+    "E677.not255"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "one source and the named declarations, not the project or statement fidelity",
+  "sha256": "c2e102b4f46ca47e37bffafdde46c898b08f9b4bdd76e08cd6cc3ba700f44c29",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'E677.allChecked' does not depend on any axioms\n'E677.eq677' does not depend on any axioms\n'E677.counterexample' does not depend on any axioms\n'E677.refutation' does not depend on any axioms\nE677.refutation : ¬∀ (n : Nat) (f : Fin n → Fin n → Fin n),\n    (∀ (x y : Fin n), x = f y (f x (f (f y x) y))) → ∀ (x : Fin n), x = f (f (f x x) x) x\n'E677.refutation' does not depend on any axioms\nE677.counterexample : ∃ f, (∀ (x y : Fin 377), x = f y (f x (f (f y x) y))) ∧ ¬∀ (x : Fin 377), x = f (f (f x x) x) x\n'E677.counterexample' does not depend on any axioms\nE677.eq677 : ∀ (x y : Fin 377), x = E677.op y (E677.op x (E677.op (E677.op y x) y))\n'E677.eq677' does not depend on any axioms\nE677.not255 : ¬∀ (x : Fin 377), x = E677.op (E677.op (E677.op x x) x) x\n'E677.not255' does not depend on any axioms\n\n",
+  "axioms": {
+    "E677.refutation": [],
+    "E677.counterexample": [],
+    "E677.eq677": [],
+    "E677.not255": []
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

@@ -1,0 +1,12 @@
+Python 3.12.16
+Rulers in [1,47] 30
+[1,45] 2 rulers, 0 disjoint pairs
+[1,46] 12 rulers, 1 disjoint pairs
+Example ((2, 3, 7, 14, 27, 29, 37, 43, 46), (1, 4, 10, 18, 20, 33, 40, 44, 45))
+[1,47] without 2 13 rulers, 0 disjoint pairs
+14.2.0
+2 rulers and 0 pairs
+12 rulers and 1 pairs
+13 rulers and 0 pairs
+a32328714e0a05a880dc99b10c5e5c44ce3aa9efab88cb95ad989423ffa08bae  crosscheck.cpp
+068263d3fe948a94fc3b3b852f81b451fae37ded7690cb2af7bea1db58b5220f  golomb707.py

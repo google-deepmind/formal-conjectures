@@ -1,0 +1,42 @@
+# Kourovka and MathOverflow · research checkpoint
+
+The row numbers refer to the order in the 825-entry input. The [Kourovka](https://github.com/google-deepmind/formal-conjectures/tree/91804c04e56b45f7b1a8c398737b9df77a3118d8/FormalConjectures/Kourovka) and [MathOverflow](https://github.com/google-deepmind/formal-conjectures/tree/91804c04e56b45f7b1a8c398737b9df77a3118d8/FormalConjectures/Mathoverflow) directories fix the source definitions. This is a first pass. The sole full written refutation in this batch is [158](MathOverflow235893.md), adapted from Peter Lim. No Lean compilation is claimed.
+
+Run `python3 checks.py` from this directory and compare the output to [checks.txt](checks.txt). All four tests use integer operations. The tests impose explicit finite bounds.
+
+## 155 · Exclusion of every window contained in a 3 × 3 square
+
+Suppose a nonempty live set lies in a window contained in such a square. By translation take the square to be {0,1,2}². Start with precisely the given live set in that square, including dead cells wherever the pattern gives no prescription. There are 511 nonempty choices. For each, the program tries adding zero, one or two live cells on the surrounding 5 × 5 border and leaves all remaining cells dead. These initial boards respect every prescription in the window. It tests a **stronger** failure condition than non-recurrence in the given window, namely that the original live cells are never all simultaneously alive at a positive time.
+
+A tick is evaluated on the whole infinite lattice. Cells outside the union of the eight-neighbor sets of the current live cells have count zero, so none can be alive next. For each candidate board the program demands that the stronger condition hold at every positive tick through the first repeated full board. Determinism then proves the same condition forever. A time cap of 36 ticks serves only to reject inconclusive trials. If no witness is found, the program raises an error. Empty, one-cell and two-cell exteriors certify respectively 393, 97 and 21 live sets. Translation invariance completes this finite exclusion. Larger windows remain unresolved.
+
+## 160 and 161 · Exact equivalence of the two limits
+
+Let A(n) count prime-valued partial sums of the first k primes for 1 ≤ k ≤ n, and B(m) count those with k = 2j for 1 ≤ j ≤ m. The first prime is 2. Each later term is odd, so every odd-indexed sum with index at least 3 is even and greater than 2. Hence A(n) = 1 + B(⌊n/2⌋) for every n ≥ 1. Substituting n = 2m into A(n) ∼ n/(2 log n) gives B(m) ∼ m/log m, since log(2m)/log m tends to one and m/log m diverges. Conversely, put m = ⌊n/2⌋. Then 2m/n and log m/log n tend to one, so the second estimate implies the first. The common analytic assertion remains unresolved. The program checks the counting identity for 1 ≤ n ≤ 2,000.
+
+## Other partial results and precise obstacles
+
+| Entry | First pass |
+| --- | --- |
+| 130–131 | Any defining formula must be invariant under all order automorphisms of the subgroup lattice. For a finite lattice this is also sufficient. Existentially enumerate every element, assert distinctness, exhaustiveness by a universal quantifier and the full order diagram, and require the free variable to equal one of the designated elements. The resulting formula picks exactly the union of their automorphism orbits. This gives a uniform formula for finitely many finite lattice types when their designated sets agree under every lattice isomorphism, by disjunction. The infinite case remains. |
+| 132 | If the two normal Engel subgroups commute elementwise, their product is a quotient of the direct product and hence Engel. For each pair, the larger of the two factors' vanishing indices suffices. Without elementwise commutation this argument loses the homomorphism. |
+| 133 | A compact example is the circle group, whose proper closed subgroups are finite by lifting to closed subgroups of the real line. A classification without compactness is missing. |
+| 134 | No finite example can exist. The action on cosets of the cyclic subgroup would be transitive and every element would fix a coset. The average fixed point count in a transitive finite action is one by double counting. The identity fixes more than one, a contradiction. Infinite finite-presentation cases remain. |
+| 135–136 | The two assertions coincide by the complex group-algebra decomposition into full matrix algebras with sizes given by irreducible degrees including multiplicities. This does not decide solvability. |
+| 137 | Equality holds for nilpotent finite groups by the direct product decomposition into Sylow subgroups and coordinatewise conjugacy. General case unresolved. |
+| 138 | Suslin's higher-rank case cited by the source does not cover rank two. No proof obtained. |
+| 139–140 | Part (b) implies (a) by repeating any two chosen conjugators. Taking all conjugates always has trivial intersection, since the core is normal solvable. Repeatedly intersect with one conjugate strictly reducing the current intersection. This takes at most ⌊log₂ of the subgroup order⌋ additional conjugates. Thus subgroup orders below 128 and 32 suffice for (a) and (b), respectively. |
+| 141 | Source records alternating groups and PSL(2,q). The general commutator theorem lacks the coprime-order constraint. |
+| 142 | A subgroup of order a or b suffices via the corresponding transversal. This covers groups with all subgroup orders dividing the group order realized. It leaves the general factorization question. |
+| 143 | The solved solvable variant in the source does not imply the unrestricted assertion. |
+| 144–145 | The group of affine maps x ↦ ux + b over the seven-element field with u in {1,2,4} has order 21. Its nonidentity translations form two conjugacy classes of size three. For each u ≠ 1 translations conjugate all seven choices of b to one another. Together with the identity this gives five classes and deficiency 16. Direct product with a cyclic group of odd order d gives t = 5d in 144 and m = d in 145. The latter family is far from exhaustive. [Ferudun, 2026](https://eulersolve.org/papers/kou-20-52/) reports more general partial results. |
+| 146 | The prime-order cyclic case corresponds to kernels of nonzero linear forms on the mod-p abelianization. Elementary integral Nielsen moves induce elementary row operations modulo p, transitive on nonzero linear forms in rank at least two by elimination. Nonabelian simple groups require a different argument. |
+| 147 | Euler's pentagonal recurrence and exact successive factorials verify the claim from 40 through 10,000 inclusive. The cutoff 39 is attained. |
+| 150 | For rational x = a/b in reduced form, 2ˣ a positive integer implies a ≥ 0, and raising to b shows that b divides a by the exponent of two in the integer's prime factorization. Hence b = 1. Irrational x remains. |
+| 151 | A polynomial depending on a single rational linear combination of the inputs fails injectivity on its fibers. General multivariate polynomials remain unresolved. |
+| 152–153 | The sum of areas is one by telescoping. An exact covering forces a packing, since each closed rectangle is the closure of its interior, any overhang has positive area, and any interior overlap has positive area. A packing forces coverage only up to a null set by this argument. |
+| 154 | Exact complexity through exponent 13 by minimizing over the last operation. Multiplication by one cannot end an optimal expression with output greater than one. The decomposition into additions and proper factorizations is therefore exhaustive. |
+| 156–157 | The finite toughness definition in the repository excludes complete graphs, so single-vertex and complete-graph examples cannot refute it. The known failures for some t greater than one do not settle either statement. |
+| 158 | See the separate written counterexample. |
+| 159 | Monicity and nonnegativity force all coefficients of each factor to be at most one by multiplying against the other's leading term. Strip powers of x. The remaining constant terms multiply to one, so both equal one. This proves the claim when either stripped factor has degree at most one. That factor then has integer coefficients, and division by a monic integer polynomial gives an integer quotient. Higher-degree factors remain. |
+| 162 | The real algebraic numbers form a field closed under real roots of the indicated monic trinomials by transitivity of algebraicity. Thus the defined infimum is contained in the real algebraic numbers. The opposite inclusion remains. |

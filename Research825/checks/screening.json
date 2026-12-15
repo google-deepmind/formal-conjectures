@@ -1,0 +1,21 @@
+{
+  "unique_valid_records": 5,
+  "cumulative_counts": {
+    "discovered": 5,
+    "screened": 5,
+    "full_text_reviewed": 0,
+    "used_in_proof": 0
+  },
+  "arxiv_cumulative_counts": {
+    "discovered": 5,
+    "screened": 5,
+    "full_text_reviewed": 0,
+    "used_in_proof": 0
+  },
+  "minimum_reviewed": 100,
+  "quota_scope": "all_unique_papers",
+  "remaining_to_minimum": 100,
+  "literature_complete": false,
+  "errors": [],
+  "qualification": "Recorded evidence only; actual reading, relevance, and theorem truth require review."
+}

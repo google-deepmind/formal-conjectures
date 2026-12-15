@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+unset PYTHONOPTIMIZE
+export PYTHONDONTWRITEBYTECODE=1
+tmpdir=$(mktemp -d)
+trap 'rm -rf "$tmpdir"' EXIT
+lean --version
+lake build
+(cd Research/work-algebra/proof && sha256sum -c SHA256SUMS && python3 recheck.py)
+(cd Research/work-green && python3 small_cases.py > "$tmpdir/green" && cmp witnesses.json "$tmpdir/green")
+(cd Research/work-group && python3 checks.py > "$tmpdir/group" && cmp checks.txt "$tmpdir/group")
+(cd Research/work-wall && python3 verify.py && python3 Eleven.py && python3 diameter.py)
+(cd Research/work-finite && python3 check_boxes.py && python3 graph757.py)
+(cd Research/work-referee && python3 verify.py && python3 verify757.py)
+(cd Research/work-golomb && python3 golomb707.py &&
+  c++ -std=c++17 -O3 -Wall -Wextra -pedantic crosscheck.cpp -o "$tmpdir/check707" && "$tmpdir/check707")
+echo "All finite replays completed."

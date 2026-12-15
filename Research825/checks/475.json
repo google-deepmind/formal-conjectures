@@ -1,0 +1,22 @@
+{
+  "file": "Research/work-kaplansky/Idempotent475.lean",
+  "targets": [
+    "Idempotent475.of_triple"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "one source and the named declarations, not the project or statement fidelity",
+  "sha256": "0d8a7ee2ddc79e0c3a330150b2b078c1ece6596528b1401e5da8f3c4792d9df6",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Idempotent475.of_triple' does not depend on any axioms\n@Idempotent475.of_triple : ∀ {R : Type u_1} [inst : Mul R] [inst_1 : OfNat R 0] [inst_2 : OfNat R 1],\n  (∀ (x y z : R), x * y * z = x * (y * z)) →\n    (∀ (x : R), 1 * x = x) →\n      (∀ (x : R), x * 1 = x) →\n        (∀ (x : R), x * 0 = 0) →\n          (∀ (x : R), 0 * x = 0) → ∀ (a b c : R), a * b = 1 → a * c = 0 → c ≠ 0 → ∃ e, e * e = e ∧ e ≠ 0 ∧ e ≠ 1\n'Idempotent475.of_triple' does not depend on any axioms\n\n",
+  "axioms": {
+    "Idempotent475.of_triple": []
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

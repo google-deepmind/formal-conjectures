@@ -1,0 +1,76 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+ℹ [4/20] Replayed Chain
+info: ./././Research/work-algebra/proof/Chain.lean:51:0: 'E677.appendChecked' does not depend on any axioms
+info: ./././Research/work-algebra/proof/Chain.lean:52:0: 'E677.finish' does not depend on any axioms
+info: ./././Research/work-algebra/proof/Chain.lean:53:0: 'E677.not255' does not depend on any axioms
+ℹ [6/20] Replayed Witness
+info: ./././Research/work-algebra/proof/Witness.lean:76:0: 'E677.allChecked' does not depend on any axioms
+info: ./././Research/work-algebra/proof/Witness.lean:77:0: 'E677.eq677' does not depend on any axioms
+info: ./././Research/work-algebra/proof/Witness.lean:78:0: 'E677.counterexample' does not depend on any axioms
+info: ./././Research/work-algebra/proof/Witness.lean:79:0: 'E677.refutation' does not depend on any axioms
+ℹ [9/20] Replayed GreenSearch
+info: ./././Research/work-green/GreenSearch.lean:202:0: 'GreenSearch.integer_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././Research/work-green/GreenSearch.lean:203:0: 'GreenSearch.upper_part_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././Research/work-green/GreenSearch.lean:204:0: 'GreenSearch.product_free_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././Research/work-green/GreenSearch.lean:205:0: 'GreenSearch.solution_free_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././Research/work-green/GreenSearch.lean:206:0: 'GreenSearch.interval_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././Research/work-green/GreenSearch.lean:276:0: 'GreenSearch.interval_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [11/20] Replayed Box765
+info: ./././Research/work-finite/Box765.lean:119:0: 'Box765.refutation' depends on axioms: [propext, Quot.sound]
+info: ./././Research/work-finite/Box765.lean:120:0: 'Box765.refutation_fin' depends on axioms: [propext, Quot.sound]
+ℹ [13/20] Replayed Idempotent475
+info: ./././Research/work-kaplansky/Idempotent475.lean:32:0: 'Idempotent475.of_triple' does not depend on any axioms
+ℹ [15/20] Replayed Counting
+info: ./././Research/Family402/Counting.lean:80:0: 'Family402.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././Research/Family402/Counting.lean:81:0: 'Family402.attainment' depends on axioms: [propext, Quot.sound]
+ℹ [17/20] Replayed Block
+info: ./././Research/work-wall/Block.lean:40:0: 'WallBlock.lower' does not depend on any axioms
+info: ./././Research/work-wall/Block.lean:41:0: 'WallBlock.sharp' does not depend on any axioms
+info: ./././Research/work-wall/Block.lean:42:0: 'WallBlock.joint' depends on axioms: [propext, Quot.sound]
+ℹ [19/20] Replayed Eleven
+info: ./././Research/work-wall/Eleven.lean:35:0: 'Eleven.lower685' does not depend on any axioms
+info: ./././Research/work-wall/Eleven.lean:36:0: 'Eleven.upper685' does not depend on any axioms
+info: ./././Research/work-wall/Eleven.lean:62:0: 'Eleven.lower690' does not depend on any axioms
+info: ./././Research/work-wall/Eleven.lean:63:0: 'Eleven.upper690' does not depend on any axioms
+Build completed successfully.
+Audit.lean: OK
+Basics.lean: OK
+Blocks.lean: OK
+Chain.lean: OK
+Table.lean: OK
+Witness.lean: OK
+lean-toolchain: OK
+verify.sh: OK
+generate.py: OK
+Bridge.lean.example: OK
+E677 checks: 142129. E255 failures: 275. SHA-256: b19ebe34159e7744809ed4812fae52d0c69adffff3d00c03bfadd7839092e148
+402 [9, 9, 10, 10, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3] [4, 5, 6, 7] [2, 3] 2 (0, 1) 5 (0, 1, 2, 4, 6) 5 > 4
+392e [2, 3, 3, 2, 3, 3, 3, 3, 3, 2, 3, 3, 2, 3, 3, 3, 3, 3, 3, 1] [19] [5, 7, 8, 14, 16, 17] 9 0 11 (0, 1, 2, 3, 4, 9, 10, 13, 16, 17, 19) 11 > 10
+392f 43 vertices {2: 8, 3: 30, 6: 1, 1: 4} lower bound 24 > 23
+395a 34 vertices {2: 4, 3: 14, 17: 1, 1: 15} lower bound 25 > 24
+392e, 392f, 395a shared graph: 69 vertices, lower bound 50 > 49
+685 J??FFfwt{__ degrees [1, 1, 3, 3, 4, 4, 5, 5, 6, 6, 8] edges 23 minimum 6 example [0, 1, 2, 3, 4, 5]
+690 JoZfnjtrwC? degrees [1, 3, 3, 6, 7, 7, 7, 7, 7, 7, 7] edges 31 minimum 5 example [0, 1, 2, 3, 10]
+local independence [2, 3, 3, 2, 2, 2, 4, 3, 3, 3, 1] m 1 wp 4
+4 {'connected': 38, '434d sharp': 16, '434e sharp': 12}
+5 {'connected': 728, '434d sharp': 211, '434e sharp': 120}
+6 {'connected': 26704, '434d sharp': 4646, '434e sharp': 3210}
+volume 3232819590, triples 2028, minimum 6644911, minimizers [(1183, 1617, 1690), (1274, 1365, 1859)]
+volume 136541609120, triples 5106, minimum 81424988, minimizers [(3838, 5656, 6290), (4040, 4921, 6868)]
+No independent dominating set of size <= 15. CacheInfo(hits=2587, misses=4232, maxsize=None, currsize=4232)
+Independent dominating set [0, 2, 4, 6, 8, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 47]
+i(G) = 16. The maximal matching gives saturation number <= 15.
+volume 3232819590, 2028 sorted boxes, minimum half-area 6644911, [(1183, 1617, 1690), (1274, 1365, 1859)]
+volume 136541609120, 5106 sorted boxes, minimum half-area 81424988, [(3838, 5656, 6290), (4040, 4921, 6868)]
+WOW 402, 16 vertices, 35 edges, 2-domination 5 > RHS 4
+WOW 392e, each block requires 5, plus the pendant vertex, total 11
+Histogram by cardinality [(16, 127630), (17, 260552), (18, 81097), (19, 4658), (20, 2)]
+Rulers in [1,47] 30
+[1,45] 2 rulers, 0 disjoint pairs
+[1,46] 12 rulers, 1 disjoint pairs
+Example ((2, 3, 7, 14, 27, 29, 37, 43, 46), (1, 4, 10, 18, 20, 33, 40, 44, 45))
+[1,47] without 2 13 rulers, 0 disjoint pairs
+2 rulers and 0 pairs
+12 rulers and 1 pairs
+13 rulers and 0 pairs
+All finite replays completed.

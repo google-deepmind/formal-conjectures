@@ -1,0 +1,28 @@
+{
+  "file": "Research/work-wall/Eleven.lean",
+  "targets": [
+    "Eleven.lower685",
+    "Eleven.upper685",
+    "Eleven.lower690",
+    "Eleven.upper690"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "one source and the named declarations, not the project or statement fidelity",
+  "sha256": "5782bc1362408eed79c2701a6b1e2da56dc8805825c773eb8d568b0805325bad",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Eleven.lower685' does not depend on any axioms\n'Eleven.upper685' does not depend on any axioms\n'Eleven.lower690' does not depend on any axioms\n'Eleven.upper690' does not depend on any axioms\nEleven.lower685 : ∀ (a b c d e f g h i j k : Bool),\n  Eleven.ok685 a b c d e f g h i j k = true → 6 ≤ Eleven.size a b c d e f g h i j k\n'Eleven.lower685' does not depend on any axioms\nEleven.upper685 : Eleven.ok685 true true true true true true false false false false false = true ∧\n  Eleven.size true true true true true true false false false false false = 6\n'Eleven.upper685' does not depend on any axioms\nEleven.lower690 : ∀ (a b c d e f g h i j k : Bool),\n  Eleven.ok690 a b c d e f g h i j k = true → 5 ≤ Eleven.size a b c d e f g h i j k\n'Eleven.lower690' does not depend on any axioms\nEleven.upper690 : Eleven.ok690 true true true true false false false false false false true = true ∧\n  Eleven.size true true true true false false false false false false true = 5\n'Eleven.upper690' does not depend on any axioms\n\n",
+  "axioms": {
+    "Eleven.lower685": [],
+    "Eleven.upper685": [],
+    "Eleven.lower690": [],
+    "Eleven.upper690": []
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

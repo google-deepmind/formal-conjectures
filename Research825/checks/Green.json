@@ -1,0 +1,38 @@
+{
+  "file": "Research/work-green/GreenSearch.lean",
+  "targets": [
+    "GreenSearch.interval_exact",
+    "GreenSearch.solution_free_optimum",
+    "GreenSearch.product_free_optimum"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "one source and the named declarations, not the project or statement fidelity",
+  "sha256": "657f081f5670a23ad3f8988fe9df34d94916b471fdfff41142d101abac83fb84",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'GreenSearch.integer_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GreenSearch.upper_part_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GreenSearch.product_free_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GreenSearch.solution_free_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GreenSearch.interval_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GreenSearch.interval_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\nGreenSearch.interval_exact : ∀ (n : Nat),\n  0 < n →\n    (GreenSearch.best (GreenSearch.avoids (GreenSearch.segment 1 n)) [] (GreenSearch.segment 1 n)).length = n / 2 + 1\n'GreenSearch.interval_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\nGreenSearch.solution_free_optimum : ∀ (n : Nat),\n  GreenSearch.Optimal GreenSearch.SolutionFree (List.range' 1 n)\n    (GreenSearch.best GreenSearch.solTest [] (List.range' 1 n))\n'GreenSearch.solution_free_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]\n@GreenSearch.product_free_optimum : ∀ {α : Type} [inst : DecidableEq α] (mul : α → α → α) (u : List α),\n  GreenSearch.Optimal (GreenSearch.ProductFree mul) u (GreenSearch.best (GreenSearch.prodTest mul) [] u)\n'GreenSearch.product_free_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]\n\n",
+  "axioms": {
+    "GreenSearch.interval_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GreenSearch.solution_free_optimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GreenSearch.product_free_optimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

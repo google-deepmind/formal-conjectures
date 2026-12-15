@@ -1,0 +1,29 @@
+{
+  "file": "Research/work-wall/Block.lean",
+  "targets": [
+    "WallBlock.lower",
+    "WallBlock.sharp",
+    "WallBlock.joint"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "one source and the named declarations, not the project or statement fidelity",
+  "sha256": "1f9c9dcd04b83e9edbc9470e930c6ad9bdeb01936b3df0cff72203da06c02ea3",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'WallBlock.lower' does not depend on any axioms\n'WallBlock.sharp' does not depend on any axioms\n'WallBlock.joint' depends on axioms: [propext, Quot.sound]\nWallBlock.lower : ∀ (a b c d e f g h i : Bool),\n  WallBlock.feasible a b c d e f g h i = true → 5 ≤ WallBlock.weight a b c d e f g h i\n'WallBlock.lower' does not depend on any axioms\nWallBlock.sharp : WallBlock.feasible true true false false true false false true true = true ∧\n  WallBlock.weight true true false false true false false true true = 5\n'WallBlock.sharp' does not depend on any axioms\nWallBlock.joint : ∀ (a b c d m upper : Nat),\n  5 ≤ a → 5 ≤ b → 5 ≤ c → 5 ≤ d → m ≤ 3 + 4 * 4 → upper ≤ m + 30 → upper < 30 + a + b + c + d\n'WallBlock.joint' depends on axioms: [propext, Quot.sound]\n\n",
+  "axioms": {
+    "WallBlock.lower": [],
+    "WallBlock.sharp": [],
+    "WallBlock.joint": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
