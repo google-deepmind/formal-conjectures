@@ -23,6 +23,19 @@ c++ -std=c++17 -O3 -Wall -Wextra -pedantic Research/work-wall/small.cpp -o "$tmp
 "$tmpdir/small"
 (cd batches/001 && python3 ulam.py && python3 plane.py && python3 ladder.py)
 (cd batches/002 && python3 green13.py && python3 board.py && python3 waerden.py)
+python3 batches/003/verify.py > "$tmpdir/words"
+cmp checks/words003.log "$tmpdir/words"
+cat "$tmpdir/words"
+python3 batches/003/verify.py --seeds > "$tmpdir/seeds"
+c++ -std=c++17 -O3 -Wall -Wextra -pedantic batches/003/repair.cpp -o "$tmpdir/repair"
+"$tmpdir/repair" 6 4 < "$tmpdir/seeds" > "$tmpdir/repair64"
+cmp checks/repair64.log "$tmpdir/repair64"
+cat "$tmpdir/repair64"
+if [ "${FULL_REPAIR:-0}" = 1 ]; then
+  "$tmpdir/repair" 8 6 < "$tmpdir/seeds" > "$tmpdir/repair86"
+  cmp checks/repair86.log "$tmpdir/repair86"
+  cat "$tmpdir/repair86"
+fi
 if [ "${FULL_DENSITY:-0}" = 1 ]; then
   c++ -std=c++17 -O3 -Wall -Wextra -pedantic batches/002/threshold.cpp -o "$tmpdir/threshold"
   "$tmpdir/threshold" > "$tmpdir/threshold.log"

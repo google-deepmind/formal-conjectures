@@ -6,4 +6,6 @@ Software from that project is distributed under [Apache 2.0](LICENSE). Other pro
 
 [Batch 002](batches/002/012.md) includes Kenta Kitamura’s [colouring.g14](https://github.com/KitaKen1/green14-explicit-coloring/blob/0c1d9ca6cc4da74bc2b6ad93273d4fd62e084af2/verification/full-sweep/colouring.g14) under [Apache 2.0](LICENSE), encoded in Base64 without changes to the decoded bytes. The two shorter words are numerical data from Ahmed, Kullmann and Snevily, [Appendix A.1](https://arxiv.org/pdf/1102.5433#page=32).
 
+[Batch 003](batches/003/README.md) uses five partitions from Ahmed, Kullmann and Snevily, [Appendix A.1, pp. 32–33](https://arxiv.org/pdf/1102.5433#page=32), transcribed as run lengths and bit masks.
+
 The separate notes identify the sources of numerical witnesses and published results. In particular, the order-377 multiplication data is credited to [lukasimons](https://github.com/teorth/equational_theories/issues/1538). No authorship of prior results is claimed. This is an independent research project.

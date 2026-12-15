@@ -1,0 +1,25 @@
+23 length 515 red 59 palindrome False APs 66049 5773
+  left 3 5 first (start, step) 1 116
+  left 23 1 first (start, step) 1 23
+  right 3 5 first (start, step) 454 31
+  right 23 1 first (start, step) 10 23
+24 length 592 red 64 palindrome True APs 87320 7325
+  left 3 1 first (start, step) 1 261
+  left 24 1 first (start, step) 1 23
+  right 3 1 first (start, step) 71 261
+  right 24 1 first (start, step) 64 23
+25 length 655 red 74 palindrome False APs 106929 8613
+  left 3 6 first (start, step) 1 20
+  left 25 4 first (start, step) 1 6
+  right 3 3 first (start, step) 434 111
+  right 25 1 first (start, step) 176 20
+26 length 726 red 78 palindrome False APs 131406 10179
+  left 3 1 first (start, step) 1 333
+  left 26 1 first (start, step) 1 29
+  right 3 8 first (start, step) 675 26
+  right 26 1 first (start, step) 702 1
+27 length 769 red 79 palindrome False APs 147456 10991
+  left 3 1 first (start, step) 1 333
+  left 27 1 first (start, step) 1 2
+  right 3 1 first (start, step) 114 328
+  right 27 1 first (start, step) 198 22

@@ -1,0 +1,11 @@
+Brute-force comparisons passed: 24480
+23 end slots 2 budget 8 nodes 10417160 triple-free 315563 excluded
+23 inside slots 514 budget 6 nodes 23762924 triple-free 721427 excluded
+24 end slots 2 budget 8 nodes 44458847 triple-free 1328655 excluded
+24 inside slots 591 budget 6 nodes 125708559 triple-free 3854492 excluded
+25 end slots 2 budget 8 nodes 18811572 triple-free 502801 excluded
+25 inside slots 654 budget 6 nodes 79965003 triple-free 2348183 excluded
+26 end slots 2 budget 8 nodes 40336710 triple-free 1022415 excluded
+26 inside slots 725 budget 6 nodes 124760114 triple-free 3404172 excluded
+27 end slots 2 budget 8 nodes 48612922 triple-free 1214824 excluded
+27 inside slots 768 budget 6 nodes 148009773 triple-free 3977809 excluded

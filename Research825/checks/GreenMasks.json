@@ -1,0 +1,112 @@
+{
+  "file": "batches/003/GreenMasks.lean",
+  "targets": [
+    "GreenMasks.cert23",
+    "GreenMasks.cert24",
+    "GreenMasks.cert25",
+    "GreenMasks.cert26",
+    "GreenMasks.cert27",
+    "GreenMasks.witness23",
+    "GreenMasks.witness24",
+    "GreenMasks.witness25",
+    "GreenMasks.witness26",
+    "GreenMasks.witness27",
+    "GreenMasks.lower23",
+    "GreenMasks.lower24",
+    "GreenMasks.lower25",
+    "GreenMasks.lower26",
+    "GreenMasks.lower27",
+    "GreenMasks.forcedMirror",
+    "GreenMasks.sharedOrbit"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "one source and the named declarations, not the project or statement fidelity",
+  "sha256": "9e8e910008f4cda73368659e94579191600d5fe8b5ae26287d3c4811704f6c66",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'GreenMasks.cert23' depends on axioms: [propext]\n'GreenMasks.witness23' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GreenMasks.lower23' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GreenMasks.cert24' depends on axioms: [propext]\n'GreenMasks.witness24' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GreenMasks.lower24' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GreenMasks.cert25' depends on axioms: [propext]\n'GreenMasks.witness25' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GreenMasks.lower25' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GreenMasks.cert26' depends on axioms: [propext]\n'GreenMasks.witness26' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GreenMasks.lower26' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GreenMasks.cert27' depends on axioms: [propext]\n'GreenMasks.witness27' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GreenMasks.lower27' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GreenMasks.forcedMirror' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GreenMasks.sharedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]\nGreenMasks.cert23 : MixedMasks.valid GreenMasks.red23 515 22 = true\n'GreenMasks.cert23' depends on axioms: [propext]\nGreenMasks.cert24 : MixedMasks.valid GreenMasks.red24 592 23 = true\n'GreenMasks.cert24' depends on axioms: [propext]\nGreenMasks.cert25 : MixedMasks.valid GreenMasks.red25 655 24 = true\n'GreenMasks.cert25' depends on axioms: [propext]\nGreenMasks.cert26 : MixedMasks.valid GreenMasks.red26 726 25 = true\n'GreenMasks.cert26' depends on axioms: [propext]\nGreenMasks.cert27 : MixedMasks.valid GreenMasks.red27 769 26 = true\n'GreenMasks.cert27' depends on axioms: [propext]\nGreenMasks.witness23 : MixedMasks.Good 515 23 GreenMasks.red23.testBit\n'GreenMasks.witness23' depends on axioms: [propext, Classical.choice, Quot.sound]\nGreenMasks.witness24 : MixedMasks.Good 592 24 GreenMasks.red24.testBit\n'GreenMasks.witness24' depends on axioms: [propext, Classical.choice, Quot.sound]\nGreenMasks.witness25 : MixedMasks.Good 655 25 GreenMasks.red25.testBit\n'GreenMasks.witness25' depends on axioms: [propext, Classical.choice, Quot.sound]\nGreenMasks.witness26 : MixedMasks.Good 726 26 GreenMasks.red26.testBit\n'GreenMasks.witness26' depends on axioms: [propext, Classical.choice, Quot.sound]\nGreenMasks.witness27 : MixedMasks.Good 769 27 GreenMasks.red27.testBit\n'GreenMasks.witness27' depends on axioms: [propext, Classical.choice, Quot.sound]\n@GreenMasks.lower23 : ∀ {m : Nat}, MixedMasks.Forces m 23 → 516 ≤ m\n'GreenMasks.lower23' depends on axioms: [propext, Classical.choice, Quot.sound]\n@GreenMasks.lower24 : ∀ {m : Nat}, MixedMasks.Forces m 24 → 593 ≤ m\n'GreenMasks.lower24' depends on axioms: [propext, Classical.choice, Quot.sound]\n@GreenMasks.lower25 : ∀ {m : Nat}, MixedMasks.Forces m 25 → 656 ≤ m\n'GreenMasks.lower25' depends on axioms: [propext, Classical.choice, Quot.sound]\n@GreenMasks.lower26 : ∀ {m : Nat}, MixedMasks.Forces m 26 → 727 ≤ m\n'GreenMasks.lower26' depends on axioms: [propext, Classical.choice, Quot.sound]\n@GreenMasks.lower27 : ∀ {m : Nat}, MixedMasks.Forces m 27 → 770 ≤ m\n'GreenMasks.lower27' depends on axioms: [propext, Classical.choice, Quot.sound]\n@GreenMasks.forcedMirror : ∀ {n r : Nat} {c : Nat → Bool},\n  GreenMasks.PalForces n r →\n    MixedMasks.Good n r c →\n      MixedMasks.Run (fun i => c i || c (n - 1 - i)) n 2 true ∧\n        MixedMasks.Run (fun i => c i && c (n - 1 - i)) n (r - 1) false\n'GreenMasks.forcedMirror' depends on axioms: [propext, Classical.choice, Quot.sound]\n@GreenMasks.sharedOrbit : ∀ {n r : Nat} {c : Nat → Bool},\n  GreenMasks.PalForces n r →\n    MixedMasks.Good n r c →\n      ∃ a d,\n        0 < d ∧\n          a + 2 * d < n ∧\n            (∀ (i : Nat), i ≤ 2 → (c (a + i * d) || c (n - 1 - (a + i * d))) = true) ∧\n              ∃ i,\n                i ≤ 2 ∧\n                  c (a + i * d) = false ∧\n                    c (n - 1 - (a + i * d)) = true ∧\n                      (GreenMasks.Touch c n r (a + i * d) ∨ GreenMasks.Touch c n r (n - 1 - (a + i * d)))\n'GreenMasks.sharedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]\n\n",
+  "axioms": {
+    "GreenMasks.cert23": [
+      "propext"
+    ],
+    "GreenMasks.cert24": [
+      "propext"
+    ],
+    "GreenMasks.cert25": [
+      "propext"
+    ],
+    "GreenMasks.cert26": [
+      "propext"
+    ],
+    "GreenMasks.cert27": [
+      "propext"
+    ],
+    "GreenMasks.witness23": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GreenMasks.witness24": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GreenMasks.witness25": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GreenMasks.witness26": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GreenMasks.witness27": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GreenMasks.lower23": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GreenMasks.lower24": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GreenMasks.lower25": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GreenMasks.lower26": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GreenMasks.lower27": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GreenMasks.forcedMirror": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GreenMasks.sharedOrbit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

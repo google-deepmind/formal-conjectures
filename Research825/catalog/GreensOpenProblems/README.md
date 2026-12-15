@@ -18,11 +18,11 @@
 | [012](012.md) | `Green14.green_14_variant_2r2` | external-positive |
 | [013](013.md) | `Green14.W_3_21_eq` | external-positive |
 | [014](014.md) | `Green14.W_3_22_eq` | partial |
-| [015](015.md) | `Green14.W_3_23_eq` | pending |
-| [016](016.md) | `Green14.W_3_24_eq` | pending |
-| [017](017.md) | `Green14.W_3_25_eq` | pending |
-| [018](018.md) | `Green14.W_3_26_eq` | pending |
-| [019](019.md) | `Green14.W_3_27_eq` | pending |
+| [015](015.md) | `Green14.W_3_23_eq` | partial |
+| [016](016.md) | `Green14.W_3_24_eq` | partial |
+| [017](017.md) | `Green14.W_3_25_eq` | partial |
+| [018](018.md) | `Green14.W_3_26_eq` | partial |
+| [019](019.md) | `Green14.W_3_27_eq` | partial |
 | [020](020.md) | `Green14.W_3_28_eq` | pending |
 | [021](021.md) | `Green16.green_16` | partial |
 | [022](022.md) | `Green16.zhao_question` | pending |
