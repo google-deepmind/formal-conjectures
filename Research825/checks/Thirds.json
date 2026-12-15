@@ -1,0 +1,54 @@
+{
+  "file": "batches/012/Thirds.lean",
+  "targets": [
+    "Thirds.interior",
+    "Thirds.residue_sum",
+    "Thirds.no_middle",
+    "Thirds.upper",
+    "Thirds.lower",
+    "Thirds.grid_iff"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "5f66fbcce69be67465fed61c7811da50b5609ef01a2786a978c38c684049a7b5",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Thirds.interior' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Thirds.residue_sum' depends on axioms: [propext, Quot.sound]\n'Thirds.no_middle' depends on axioms: [propext, Quot.sound]\n'Thirds.upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Thirds.lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Thirds.grid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\nThirds.interior {p w a : Int} (hp : 0 < p) : ¬Thirds.Near p w a ↔ w < a % p ∧ a % p < p - w\n'Thirds.interior' depends on axioms: [propext, Classical.choice, Quot.sound]\nThirds.residue_sum {p a b c : Int} (h : p ∣ a + b + c) : p ∣ a % p + b % p + c % p\n'Thirds.residue_sum' depends on axioms: [propext, Quot.sound]\nThirds.no_middle {p x : Int} (hp : 0 < p) (h : p ∣ x) : x ≤ p ∨ 2 * p ≤ x\n'Thirds.no_middle' depends on axioms: [propext, Quot.sound]\nThirds.upper {p w : Int} (hp : 0 < p) (hw : p / 3 ≤ w) : Thirds.Covers p w\n'Thirds.upper' depends on axioms: [propext, Classical.choice, Quot.sound]\nThirds.lower {p w : Int} (hp : 0 < p) (hw : w < p / 3) : ¬Thirds.Covers p w\n'Thirds.lower' depends on axioms: [propext, Classical.choice, Quot.sound]\nThirds.grid_iff {p w : Int} (hp : 0 < p) : Thirds.Covers p w ↔ p / 3 ≤ w\n'Thirds.grid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Thirds.interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Thirds.residue_sum": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Thirds.no_middle": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Thirds.upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Thirds.lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Thirds.grid_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

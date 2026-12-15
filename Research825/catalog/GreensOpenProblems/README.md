@@ -64,11 +64,11 @@
 | [058](058.md) | `Green40.green_40` | partial |
 | [059](059.md) | `Green40.green_40.f_eq_one_for_all` | partial |
 | [060](060.md) | `Green40.green_40.variants.arbitrary_subsets` | partial |
-| [061](061.md) | `Green40.green_40.variants.all_n` | pending |
-| [062](062.md) | `Green41.green_41` | pending |
-| [063](063.md) | `Green41.green_41.variants.double_exponential_bound` | pending |
-| [064](064.md) | `Green41.green_41.variants.polynomial_bound` | pending |
-| [065](065.md) | `Green43.green_43` | pending |
+| [061](061.md) | `Green40.green_40.variants.all_n` | partial |
+| [062](062.md) | `Green41.green_41` | written-positive |
+| [063](063.md) | `Green41.green_41.variants.double_exponential_bound` | external-positive |
+| [064](064.md) | `Green41.green_41.variants.polynomial_bound` | external-positive |
+| [065](065.md) | `Green43.green_43` | partial |
 | [066](066.md) | `Green43.green_43.variants.alon_peres` | pending |
 | [067](067.md) | `Green43.green_43.variants.range_N051_N052` | pending |
 | [068](068.md) | `Green43.green_43.variants.range_N051_N052_linear` | pending |

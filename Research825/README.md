@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 15 December 2026
 
-**41 proposed answers** comprise 23 affirmative answers and 18 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 107 statements have partial results or first-pass notes. The remaining 677 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**44 proposed answers** comprise 26 affirmative answers and 18 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 109 statements have partial results or first-pass notes. The remaining 672 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 012 · Green 40, 41 and 43](batches/012/README.md) gives a pyjama decision procedure, two external bounds and partial results on covering codes and sieves.
 - [Batch 011 · Green 39–40](batches/011/README.md) records five partial results on random translates and binary covering codes, with six Lean multiplicity checks.
 - [Batch 010 · Green 37–39](batches/010/README.md) gives two finite formulas for progression covers, seven Lean lemmas and partial results on arithmetic Kakeya, cycle codes and translates.
 - [Batch 009 · Green 32, 33, 36 and 37](batches/009/README.md) records two external negative answers, an exact progression-cover algorithm and partial results on dilates and cyclic bases.
@@ -34,7 +35,7 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 
 | Collection | Statements | With notes or results | Pending |
 |---|---:|---:|---:|
-| [Green's Open Problems](catalog/GreensOpenProblems/README.md) | 127 | 61 | 66 |
+| [Green's Open Problems](catalog/GreensOpenProblems/README.md) | 127 | 66 | 61 |
 | [Hilbert Problems](catalog/HilbertProblems/README.md) | 2 | 2 | 0 |
 | [Kourovka Notebook](catalog/Kourovka/README.md) | 18 | 18 | 0 |
 | [LittProblems](catalog/LittProblems/README.md) | 2 | 2 | 0 |
@@ -46,7 +47,7 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [Wikipedia](catalog/Wikipedia/README.md) | 365 | 1 | 364 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **148** | **677** |
+| **Total** | **825** | **153** | **672** |
 
 ## Reproduce
 
