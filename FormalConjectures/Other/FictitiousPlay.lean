@@ -34,7 +34,7 @@ Econ-11 itself does not impose either restriction.
 
 @[expose] public section
 
-open Filter
+open Convexity Filter
 
 namespace FictitiousPlay
 
@@ -47,45 +47,45 @@ abbrev Pure (m : Fin n → ℕ+) := (i : Fin n) → Fin (m i)
 abbrev Payoff (m : Fin n → ℕ+) := Fin n → Pure m → ℝ
 
 /-- A profile of independent mixed strategies, including boundary points. -/
-abbrev Profile (m : Fin n → ℕ+) := (i : Fin n) → stdSimplex ℝ (Fin (m i))
+abbrev Profile (m : Fin n → ℕ+) := (i : Fin n) → StdSimplex ℝ (Fin (m i))
 
 variable {m : Fin n → ℕ+}
 
 /-- The multilinear extension of the payoff array. -/
 noncomputable def expected (u : Payoff m) (x : Profile m) (i : Fin n) : ℝ :=
-  ∑ a : Pure m, u i a * ∏ j, (x j).val (a j)
+  ∑ a : Pure m, u i a * ∏ j, (x j).weights (a j)
 
 /-- No player can profit by switching to another mixed strategy. -/
 def IsNash (u : Payoff m) (x : Profile m) : Prop :=
-  ∀ (i : Fin n) (y : stdSimplex ℝ (Fin (m i))),
+  ∀ (i : Fin n) (y : StdSimplex ℝ (Fin (m i))),
     expected u (Function.update x i y) i ≤ expected u x i
 
 /-- The payoff to player $i$ from playing $b$ against the other players' marginals. -/
 noncomputable def purePayoff (u : Payoff m) (x : Profile m) (i : Fin n) (b : Fin (m i)) : ℝ :=
-  expected u (Function.update x i ⟨Pi.single b 1, single_mem_stdSimplex ℝ b⟩) i
+  expected u (Function.update x i (StdSimplex.single b)) i
 
 /-- Index $k$ represents time $t=k+1$. The initial profile has weight one. At each step
 all players best respond to the same profile, and each can choose any maximizer. -/
 def IsPath (u : Payoff m) (x : ℕ → Profile m) : Prop :=
   ∀ k : ℕ, ∃ a : Pure m, ∀ i : Fin n,
     (∀ b, purePayoff u (x k) i b ≤ purePayoff u (x k) i (a i)) ∧
-    ∀ b, (x (k + 1) i).val b =
-      (((k : ℝ) + 1) * (x k i).val b + if b = a i then 1 else 0) / (k + 2 : ℝ)
+    ∀ b, (x (k + 1) i).weights b =
+      (((k : ℝ) + 1) * (x k i).weights b + if b = a i then 1 else 0) / (k + 2 : ℝ)
 
 /-- Every legal path eventually lies within each positive Euclidean distance of the Nash set.
 The nearby equilibrium may vary with time. Each path has its own convergence time. -/
 def UniversallyConvergent (u : Payoff m) : Prop :=
   ∀ x : ℕ → Profile m, IsPath u x → ∀ ε : ℝ, 0 < ε →
     ∀ᶠ k in atTop, ∃ z : Profile m, IsNash u z ∧
-      Real.sqrt (∑ i, ∑ b, ((x k i).val b - (z i).val b) ^ 2) < ε
+      Real.sqrt (∑ i, ∑ b, ((x k i).weights b - (z i).weights b) ^ 2) < ε
 
 /-- A constant pure profile gives a legal path when all payoffs vanish. -/
 @[category test, AMS 91]
 theorem zero_path (a : Pure m) :
-    IsPath (0 : Payoff m) (fun _ i ↦ ⟨Pi.single (a i) 1, single_mem_stdSimplex ℝ (a i)⟩) := by
+    IsPath (0 : Payoff m) (fun _ i ↦ StdSimplex.single (a i)) := by
   intro k
   refine ⟨a, fun i ↦ ⟨by simp [purePayoff, expected], fun b ↦ ?_⟩⟩
-  simp only [Pi.single_apply]
+  simp only [StdSimplex.weights_single, Finsupp.single_eq_pi_single, Pi.single_apply]
   split
   · rw [eq_div_iff (by positivity)]
     ring
