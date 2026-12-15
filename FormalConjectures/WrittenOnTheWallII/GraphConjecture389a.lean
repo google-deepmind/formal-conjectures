@@ -66,7 +66,9 @@ $k = \max(1, \lfloor n/4 \rfloor)$.
 This variant is false. A counterexample is the connected graph on $11$ vertices with graph6 code
 `J??FFfwt{__` and degree sequence $1, 1, 3, 3, 4, 4, 5, 5, 6, 6, 8$. Here $k = 2$, $q = d_2 = 1$,
 $|A_2| = 2$ and the largest degree multiplicity is $2$, so the right-hand side is
-$2 \cdot (1 + 2) - 1 = 5$, while $\gamma_2 = 6$. Found by Juan Oliver.
+$2 \cdot (1 + 2) - 1 = 5$, while $\gamma_2 = 6$. Found by Juan Oliver. A separate exhaustive
+search found no counterexample on at most $10$ vertices; see
+[issue #10188](https://github.com/google-deepmind/formal-conjectures/issues/10188).
 -/
 @[category research solved, AMS 5,
   formal_proof using lean4 at
