@@ -18,7 +18,12 @@ import contextlib
 import io
 import unittest
 
-from check_erdos_status import issues_to_close, problem_status, yaml_status_to_category
+from check_erdos_status import (
+    issues_to_close,
+    problem_status,
+    scan_lean_content,
+    yaml_status_to_category,
+)
 
 
 def issue(number, problem, repo="solved", site="formally solved"):
@@ -176,6 +181,56 @@ class IssuesToCloseTest(unittest.TestCase):
         issues = [issue(1, "71"), issue(2, "209"), issue(3, "353")]
         self.assertEqual(
             issues_to_close(issues, still_open={"209"}, known={"71", "209"}), [1])
+
+
+class ScanLeanContentTest(unittest.TestCase):
+    def test_multiline_attribute_and_formal_proof(self):
+        content = (
+            "@[category research solved,\n"
+            '  formal_proof using lean4 at "https://example.com/1",\n'
+            "  AMS 5 11]\n"
+            "theorem erdos_1 (n : Nat) : True := by sorry\n"
+        )
+        self.assertEqual(scan_lean_content(content, "1"), "formally solved")
+
+    def test_inline_comment_after_attribute(self):
+        content = (
+            "@[category research solved, AMS 5] -- TODO(someone): verify\n"
+            "theorem erdos_228 : True := by sorry\n"
+        )
+        self.assertEqual(scan_lean_content(content, "228"), "solved")
+
+    def test_lemma_without_underscore(self):
+        content = (
+            "@[category research open, AMS 5]\n"
+            "lemma erdos170 : True := by sorry\n"
+        )
+        self.assertEqual(scan_lean_content(content, "170"), "open")
+
+    def test_category_not_first_and_stacked_attributes(self):
+        content = (
+            "@[AMS 11,\n"
+            "  category research open]\n"
+            '@[formal_proof using lean4 at "https://example.com/99"]\n'
+            "noncomputable theorem erdos_99.parts.i : True := by sorry\n"
+        )
+        self.assertEqual(scan_lean_content(content, "99"), "open")
+
+    def test_ignores_variants_only_and_other_problem_numbers(self):
+        content = (
+            "@[category research open, AMS 5]\n"
+            "theorem erdos_42.variants.weak : True := by sorry\n"
+            "@[category research solved, AMS 5]\n"
+            "theorem erdos_43 : True := by sorry\n"
+        )
+        self.assertIsNone(scan_lean_content(content, "42"))
+
+    def test_does_not_confuse_erdos_1_with_erdos_10(self):
+        content = (
+            "@[category research solved, AMS 5]\n"
+            "theorem erdos_10 : True := by sorry\n"
+        )
+        self.assertIsNone(scan_lean_content(content, "1"))
 
 
 if __name__ == "__main__":

@@ -29,14 +29,19 @@ ERDOS_DIR = os.path.join(
     "ErdosProblems",
 )
 
-# Matches the category annotation line immediately before any erdos theorem.
-# Captures the category and the problem number.
+# Matches one or more @[...] attribute blocks (possibly multiline or followed by
+# an inline comment) immediately before an erdos theorem/lemma declaration.
 # Note: 'formally solved' is no longer a valid category value.
-CATEGORY_THEN_THEOREM = re.compile(
-    r"@\[category research (open|solved).*\]\s*\n"
-    r"theorem erdos_(\d+)([\w.]*)\s",
+ATTR_THEN_DECL = re.compile(
+    r'((?:@\[(?:"[^"\\]*(?:\\.[^"\\]*)*"|[^\]"])*\]'
+    r"(?:[ \t]*--[^\n]*)?\s+)+)"
+    r"(?:(?:private|protected|noncomputable)\s+)*"
+    r"(?:theorem|lemma)\s+erdos_?(\d+)([\w.']*)(?=[\s:(])",
     re.MULTILINE,
 )
+
+# Extracts the research category status from inside an attribute block.
+RESEARCH_CATEGORY = re.compile(r"\bcategory\s+research\s+(open|solved)\b")
 
 # Matches the formal_proof attribute (may appear on the same line as category or separate).
 # Captures the proof kind.
@@ -131,15 +136,53 @@ def is_variant(suffix):
     return ".variants." in suffix
 
 
-def scan_lean_files():
-    """Return dict mapping problem number (str) -> 'open', 'solved', or 'formally solved'.
+def scan_lean_content(content, file_number):
+    """Classify a single Lean file's problem content as 'open', 'solved', 'formally solved', or None.
 
     For multi-part problems (no single `erdos_{N}` theorem), collects all
-    non-variant theorems. The problem is 'open' if any part is open,
+    non-variant declarations. The problem is 'open' if any part is open,
     'formally solved' if all parts are formally solved, and 'solved' otherwise.
 
     A problem is 'formally solved' if its category is 'solved' and it has a
     @[formal_proof ...] attribute.
+    """
+    has_formal_proof = bool(FORMAL_PROOF_ATTR.search(content))
+
+    main_categories = []
+    has_exact_main = False
+    exact_main_cat = None
+    for m in ATTR_THEN_DECL.finditer(content):
+        if m.group(2) != file_number:
+            continue
+        cat_match = RESEARCH_CATEGORY.search(m.group(1))
+        if not cat_match:
+            continue
+        suffix = m.group(3)  # e.g. "", "_cycles", ".parts.i", ".variants.foo"
+        cat = lean_category(cat_match.group(1))
+        if cat == "solved" and has_formal_proof:
+            cat = "formally solved"
+        if suffix == "":
+            # Exact match: `erdos_{N}` or `erdos{N}` with no suffix
+            has_exact_main = True
+            exact_main_cat = cat
+        elif not is_variant(suffix):
+            main_categories.append(cat)
+
+    if has_exact_main:
+        return exact_main_cat
+    if main_categories:
+        if "open" in main_categories:
+            return "open"
+        if all(c == "formally solved" for c in main_categories):
+            return "formally solved"
+        return "solved"
+    return None
+
+
+def scan_lean_files():
+    """Return dict mapping problem number (str) -> 'open', 'solved', or 'formally solved'.
+
+    Scans numeric `.lean` files in `ERDOS_DIR` via `scan_lean_content`.
     """
     result = {}
     for fname in os.listdir(ERDOS_DIR):
@@ -152,39 +195,9 @@ def scan_lean_files():
         with open(filepath) as f:
             content = f.read()
 
-        # Check if file has any formal_proof attribute
-        has_formal_proof = bool(FORMAL_PROOF_ATTR.search(content))
-
-        # Collect all non-variant theorem categories for this problem number
-        main_categories = []
-        has_exact_main = False
-        exact_main_cat = None
-        for m in CATEGORY_THEN_THEOREM.finditer(content):
-            if m.group(2) != file_number:
-                continue
-            suffix = m.group(3)  # e.g. "", "_cycles", ".parts.i", ".variants.foo"
-            cat = lean_category(m.group(1))
-            # Upgrade to 'formally solved' if formal_proof attribute is present
-            if cat == "solved" and has_formal_proof:
-                cat = "formally solved"
-            if suffix == "" or suffix == ":":
-                # Exact match: `erdos_{N}` with no suffix
-                has_exact_main = True
-                exact_main_cat = cat
-            elif not is_variant(suffix):
-                main_categories.append(cat)
-
-        if has_exact_main:
-            # Single main theorem exists — use its category directly
-            result[file_number] = exact_main_cat
-        elif main_categories:
-            # Multi-part problem: open if any part is open
-            if "open" in main_categories:
-                result[file_number] = "open"
-            elif all(c == "formally solved" for c in main_categories):
-                result[file_number] = "formally solved"
-            else:
-                result[file_number] = "solved"
+        status = scan_lean_content(content, file_number)
+        if status is not None:
+            result[file_number] = status
 
     return result
 
