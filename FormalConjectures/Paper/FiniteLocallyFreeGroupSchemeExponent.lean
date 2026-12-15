@@ -162,7 +162,8 @@ theorem killed_by_rank :
 Over a field the answer is affirmative: a finite group scheme of rank $n$ over a field is killed
 by $n$. This is [SGA 3], Exp. VIIA, Prop. 8.5.
 -/
-@[category research solved, AMS 14 16]
+@[category research solved, AMS 14 16, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000040&version=2"]
 theorem killed_by_rank.variants.field (n : ℕ+) (k : Type*) [Field k] (A : Type*) [CommRing A]
     [HopfAlgebra k A] [Module.Finite k A] (hn : Module.finrank k A = (n : ℕ)) :
     IsKilledBy k A n := by
@@ -173,7 +174,8 @@ Over a reduced base ring the answer is affirmative: every finite locally free gr
 rank $n$ over a reduced commutative ring is killed by $n$. This is [SGA 3], Exp. VIIA, Cor. 8.5.2,
 deduced there from the case of a field.
 -/
-@[category research solved, AMS 14 16]
+@[category research solved, AMS 14 16, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000040&version=2"]
 theorem killed_by_rank.variants.reduced_base (n : ℕ+) (R : Type*) [CommRing R] [IsReduced R]
     (A : Type*) [CommRing A] [HopfAlgebra R A] [Module.Finite R A] [Module.Projective R A]
     (hn : Module.rankAtStalk (R := R) A = fun _ ↦ (n : ℕ)) :
@@ -185,7 +187,8 @@ Deligne's theorem: a finite locally free *commutative* group scheme of rank $n$ 
 commutative ring is killed by $n$. Commutativity of the group scheme is cocommutativity of its
 coordinate Hopf algebra. See [SGA 3], Exp. VIIA, Rem. 8.5.3 and [TO70], p. 4.
 -/
-@[category research solved, AMS 14 16]
+@[category research solved, AMS 14 16, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000040&version=2"]
 theorem killed_by_rank.variants.commutative (n : ℕ+) (R : Type*) [CommRing R] (A : Type*)
     [CommRing A] [HopfAlgebra R A] [Coalgebra.IsCocomm R A] [Module.Finite R A]
     [Module.Projective R A]
@@ -209,6 +212,70 @@ multiples of the least one, so minimality for $\le$ agrees with minimality for d
 theorem optimal_exponent :
     ∀ n, sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} n m} : Set ℕ) = optimal_exponent.answer
       n := by
+  sorry
+
+/--
+For every rank $n \ge 1$, there exists a positive integer $k$ such that $n^k$ is a universal
+killing exponent in rank $n$.
+-/
+@[category research solved, AMS 14 16, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000040&version=2"]
+theorem optimal_exponent.variants.exists_power (n : ℕ+) :
+    ∃ k : ℕ+, IsUniversalKillingExponent.{0, 0} n (n ^ (k : ℕ)) := by
+  sorry
+
+/--
+In every rank $n \ge 1$, the least universal killing exponent is nonzero.
+-/
+@[category research solved, AMS 14 16, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000040&version=2"]
+theorem optimal_exponent.variants.ne_zero (n : ℕ+) :
+    sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} n m} : Set ℕ) ≠ 0 := by
+  sorry
+
+/--
+A prime $p$ divides the least universal killing exponent in rank $n$ if and only if $p \mid n$.
+-/
+@[category research solved, AMS 14 16, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000040&version=2"]
+theorem optimal_exponent.variants.prime_dvd_iff (n : ℕ+) (p : ℕ) (hp : p.Prime) :
+    p ∣ sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} n m} : Set ℕ) ↔ p ∣ (n : ℕ) := by
+  sorry
+
+/--
+In rank $1$, the least universal killing exponent is $1$.
+-/
+@[category research solved, AMS 14 16, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000040&version=2"]
+theorem optimal_exponent.variants.one :
+    sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} 1 m} : Set ℕ) = 1 := by
+  sorry
+
+/--
+In rank $2$, the least universal killing exponent is $2$.
+-/
+@[category research solved, AMS 14 16, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000040&version=2"]
+theorem optimal_exponent.variants.two :
+    sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} 2 m} : Set ℕ) = 2 := by
+  sorry
+
+/--
+In rank $3$, the least universal killing exponent is $3$.
+-/
+@[category research solved, AMS 14 16, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000040&version=2"]
+theorem optimal_exponent.variants.three :
+    sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} 3 m} : Set ℕ) = 3 := by
+  sorry
+
+/--
+In rank $4$, the least universal killing exponent is $8$.
+-/
+@[category research solved, AMS 14 16, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000040&version=2"]
+theorem optimal_exponent.variants.four :
+    sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} 4 m} : Set ℕ) = 8 := by
   sorry
 
 end FiniteLocallyFreeGroupSchemeExponent
