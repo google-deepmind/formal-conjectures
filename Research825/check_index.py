@@ -34,7 +34,20 @@ for f in sorted(Path('checks').glob('*.json')):
     for name in d['targets']:
         assert set(d['axioms'][name]) <= {'propext','Quot.sound','Classical.choice'}
         n+=1
-assert n==18
+assert n==24
 for f in Path("Research").rglob("*.lean"):
     assert not re.search(r'\b(sorry|axiom|admit|native_decide|unsafe|sorryAx)\b',f.read_text()), f
 print(n,"declarations covered by named reports. Source hashes match.")
+
+# Selected preflight evidence for the separate submission branch.
+report=json.loads(Path("checks/palomar209.json").read_text())
+assert report["status"]=="pass" and not report["errors"]
+assert report["comparator"]["theorem_names"]==["E677.finite_countermodel"]
+assert {x["name"] for x in report["kernel_attempts"]}=={"con-ron","nanoda"}
+assert all(x["status"]=="accepted" and x["exit_code"]==0 for x in report["kernel_attempts"])
+assert report["source"]["commit"]=="fa808f5afb89ff3f586fc25fbef218e385816383"
+print("Recorded 209 preflight passes. Registration is separate.")
+counts = Counter(r["status"] for r in rows)
+assert sum(n for k,n in counts.items() if k.endswith("-positive"))==12
+assert sum(n for k,n in counts.items() if k.endswith("-negative"))==12
+assert counts['pending']==734 and counts['first-pass']+counts['partial']==67

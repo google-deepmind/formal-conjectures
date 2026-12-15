@@ -1,6 +1,6 @@
 name = "formal-conjectures-825"
 version = "0.1.0"
-defaultTargets = ["E677Certificate", "GreenSearch", "Box765", "Idempotent475", "Counting", "Block", "Eleven"]
+defaultTargets = ["E677Certificate", "GreenSearch", "Box765", "Idempotent475", "Counting", "Block", "Eleven", "Residuals", "Idempotent"]
 
 [[lean_lib]]
 name = "E677Certificate"
@@ -30,3 +30,11 @@ srcDir = "Research/work-wall"
 [[lean_lib]]
 name = "Eleven"
 srcDir = "Research/work-wall"
+
+[[lean_lib]]
+name = "Residuals"
+srcDir = "Research/VisiblyPushdown"
+
+[[lean_lib]]
+name = "Idempotent"
+srcDir = "Research/work-kaplansky"

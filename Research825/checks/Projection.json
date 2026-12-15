@@ -1,0 +1,22 @@
+{
+  "file": "Research/work-kaplansky/Idempotent.lean",
+  "targets": [
+    "OAI.KaplanskyCounterexample.projection_of_split_surjection"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "one source and the named declarations, not the project or statement fidelity",
+  "sha256": "5d8e8e14b805fd865fc5f0ff72b2ea88d11b932aa746a4de7fbd963f1dc53118",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "@OAI.KaplanskyCounterexample.projection_of_split_surjection : ∀ {R : Type u_1} [inst : Mul R] [inst_1 : OfNat R 0]\n  [inst_2 : OfNat R 1],\n  (∀ (x y z : R), x * y * z = x * (y * z)) →\n    (∀ (x : R), 1 * x = x) →\n      (∀ (x : R), x * 1 = x) →\n        (∀ (x : R), x * 0 = 0) →\n          (∀ (x : R), 0 * x = 0) →\n            ∀ (a b c : R),\n              a * b = 1 →\n                a * c = 0 →\n                  c ≠ 0 →\n                    let e := b * a;\n                    e * e = e ∧\n                      e ≠ 0 ∧ e ≠ 1 ∧ (∀ (x : R), e * x = 0 ↔ a * x = 0) ∧ ∀ (x : R), e * x = x ↔ ∃ y, b * y = x\n'OAI.KaplanskyCounterexample.projection_of_split_surjection' does not depend on any axioms\n\n",
+  "axioms": {
+    "OAI.KaplanskyCounterexample.projection_of_split_surjection": []
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

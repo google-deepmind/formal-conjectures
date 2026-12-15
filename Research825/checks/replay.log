@@ -1,37 +1,40 @@
 Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
-ℹ [4/20] Replayed Chain
+ℹ [4/24] Replayed Chain
 info: ./././Research/work-algebra/proof/Chain.lean:51:0: 'E677.appendChecked' does not depend on any axioms
 info: ./././Research/work-algebra/proof/Chain.lean:52:0: 'E677.finish' does not depend on any axioms
 info: ./././Research/work-algebra/proof/Chain.lean:53:0: 'E677.not255' does not depend on any axioms
-ℹ [6/20] Replayed Witness
+ℹ [6/24] Replayed Witness
 info: ./././Research/work-algebra/proof/Witness.lean:76:0: 'E677.allChecked' does not depend on any axioms
 info: ./././Research/work-algebra/proof/Witness.lean:77:0: 'E677.eq677' does not depend on any axioms
 info: ./././Research/work-algebra/proof/Witness.lean:78:0: 'E677.counterexample' does not depend on any axioms
 info: ./././Research/work-algebra/proof/Witness.lean:79:0: 'E677.refutation' does not depend on any axioms
-ℹ [9/20] Replayed GreenSearch
+ℹ [9/24] Replayed GreenSearch
 info: ./././Research/work-green/GreenSearch.lean:202:0: 'GreenSearch.integer_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././Research/work-green/GreenSearch.lean:203:0: 'GreenSearch.upper_part_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././Research/work-green/GreenSearch.lean:204:0: 'GreenSearch.product_free_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././Research/work-green/GreenSearch.lean:205:0: 'GreenSearch.solution_free_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././Research/work-green/GreenSearch.lean:206:0: 'GreenSearch.interval_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././Research/work-green/GreenSearch.lean:276:0: 'GreenSearch.interval_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [11/20] Replayed Box765
+ℹ [11/24] Replayed Box765
 info: ./././Research/work-finite/Box765.lean:119:0: 'Box765.refutation' depends on axioms: [propext, Quot.sound]
 info: ./././Research/work-finite/Box765.lean:120:0: 'Box765.refutation_fin' depends on axioms: [propext, Quot.sound]
-ℹ [13/20] Replayed Idempotent475
+ℹ [13/24] Replayed Idempotent475
 info: ./././Research/work-kaplansky/Idempotent475.lean:32:0: 'Idempotent475.of_triple' does not depend on any axioms
-ℹ [15/20] Replayed Counting
+ℹ [15/24] Replayed Counting
 info: ./././Research/Family402/Counting.lean:80:0: 'Family402.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././Research/Family402/Counting.lean:81:0: 'Family402.attainment' depends on axioms: [propext, Quot.sound]
-ℹ [17/20] Replayed Block
+ℹ [17/24] Replayed Block
 info: ./././Research/work-wall/Block.lean:40:0: 'WallBlock.lower' does not depend on any axioms
 info: ./././Research/work-wall/Block.lean:41:0: 'WallBlock.sharp' does not depend on any axioms
 info: ./././Research/work-wall/Block.lean:42:0: 'WallBlock.joint' depends on axioms: [propext, Quot.sound]
-ℹ [19/20] Replayed Eleven
+ℹ [19/24] Replayed Eleven
 info: ./././Research/work-wall/Eleven.lean:35:0: 'Eleven.lower685' does not depend on any axioms
 info: ./././Research/work-wall/Eleven.lean:36:0: 'Eleven.upper685' does not depend on any axioms
 info: ./././Research/work-wall/Eleven.lean:62:0: 'Eleven.lower690' does not depend on any axioms
 info: ./././Research/work-wall/Eleven.lean:63:0: 'Eleven.upper690' does not depend on any axioms
+ℹ [21/24] Replayed Residuals
+info: ./././Research/VisiblyPushdown/Residuals.lean:329:0: 'Residuals.Machine.group_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././Research/VisiblyPushdown/Residuals.lean:362:0: 'Residuals.Machine.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully.
 Audit.lean: OK
 Basics.lean: OK
@@ -55,6 +58,25 @@ local independence [2, 3, 3, 2, 2, 2, 4, 3, 3, 3, 1] m 1 wp 4
 4 {'connected': 38, '434d sharp': 16, '434e sharp': 12}
 5 {'connected': 728, '434d sharp': 211, '434e sharp': 120}
 6 {'connected': 26704, '434d sharp': 4646, '434e sharp': 3210}
+T = 40 k = 24 lower bound 144401465/7583964
+T = 42 k = 25 lower bound 3114932975/154120096
+T = 44 k = 27 lower bound 1037043/48544
+T = 46 k = 28 lower bound 275140028/12198197
+T = 47 k = 29 lower bound 282321612/12198197
+T = 48 k = 29 lower bound 111691387727/4703481255
+T = 49 k = 30 lower bound 32633985604/1339779509
+T = 50 k = 31 lower bound 300933773356/12058015581
+T = 51 k = 31 lower bound 15766041349/617148728
+T = 52 k = 32 lower bound 2656029748/101504725
+T = 53 k = 33 lower bound 2717802021/101504725
+T = 54 k = 34 lower bound 830746166044/30349912775
+T = 55 k = 34 lower bound 31364900142/1120937545
+T = 56 k = 35 lower bound 38467084847/1345125054
+T = 57 k = 36 lower bound 27707852076/948485615
+T = 58 k = 37 lower bound 552498630947/18528556200
+T = 59 k = 37 lower bound 9403630919/308809270
+T = 60 k = 38 lower bound 3617966767659/116421094790
+Triangle-count bound holds for T = 40, 42, 44 and every T >= 46.
 volume 3232819590, triples 2028, minimum 6644911, minimizers [(1183, 1617, 1690), (1274, 1365, 1859)]
 volume 136541609120, triples 5106, minimum 81424988, minimizers [(3838, 5656, 6290), (4040, 4921, 6868)]
 No independent dominating set of size <= 15. CacheInfo(hits=2587, misses=4232, maxsize=None, currsize=4232)
@@ -73,4 +95,20 @@ Example ((2, 3, 7, 14, 27, 29, 37, 43, 46), (1, 4, 10, 18, 20, 33, 40, 44, 45))
 2 rulers and 0 pairs
 12 rulers and 1 pairs
 13 rulers and 0 pairs
+Inclusive limit 20000, direct checks 54
+750 tests 2261 smallest positive gap 2 at 3 last exception before cutoff inclusive 0
+751 tests 2259 smallest positive gap 3 at 7 last exception before cutoff inclusive 5
+752 tests 2211 smallest positive gap 10 at 293 last exception before cutoff inclusive 233
+753 tests 1818 smallest positive gap 105 at 4139 last exception before cutoff inclusive 3119
+n = 1, normalized profiles 1, completions 1, min 1/1 (1 profiles), max 1/1 (1 profiles)
+n = 2, normalized profiles 2, completions 4, min 5/2 (2 profiles), max 5/2 (2 profiles)
+n = 3, normalized profiles 21, completions 216, min 13/3 (5 profiles), max 53/12 (1 profiles)
+n = 4, normalized profiles 2600, completions 331776, min 77/12 (23 profiles), max 4319/648 (1 profiles)
+2 vertices, 1 degree-ordered graphs, 1 labelled
+3 vertices, 2 degree-ordered graphs, 4 labelled
+4 vertices, 9 degree-ordered graphs, 38 labelled
+5 vertices, 61 degree-ordered graphs, 728 labelled
+6 vertices, 787 degree-ordered graphs, 26704 labelled
+7 vertices, 15384 degree-ordered graphs, 1866256 labelled
+8 vertices, 580950 degree-ordered graphs, 251548592 labelled
 All finite replays completed.

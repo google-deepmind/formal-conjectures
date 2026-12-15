@@ -6,7 +6,9 @@ The following rows have an argument or counterexample. These results include rep
 |---:|---|---|
 | [158](catalog/Mathoverflow/158.md) | written-negative | [Reconstruction of Peter Lim’s planar counterexample.](Research/work-group/MathOverflow235893.md) |
 | [209](catalog/Other/209.md) | lean-negative | [Finite magma of order 377 reported by lukasimons. The universal implication fails. Checked in standalone Lean.](Research/work-algebra/proof/README.md) |
+| [259](catalog/Paper/259.md) | external-positive | [Han Wu’s external proof of the minimum. The target was compared and the result checked locally through size four.](Research/Knuth/README.md) |
 | [475](catalog/Wikipedia/475.md) | external-negative | [The 2026 preprint supplies the group algebra. Lean verifies the deduction of a nontrivial idempotent from the stated triple.](Research/work-kaplansky/README.md) |
+| [668](catalog/WrittenOnTheWallII/668.md) | written-positive | [Induced trees and radius. Written reconstruction of the argument in JimmyHungX’s PR 8494.](Research/work-wall/WOW84.md) |
 | [669](catalog/WrittenOnTheWallII/669.md) | written-positive | [Compare the incidence graph of a maximum independent set with its complement in the vertex set.](Research/work-wall/WOW111.md) |
 | [671](catalog/WrittenOnTheWallII/671.md) | written-positive | [Written proof of the indicated graph inequality. See also the independent audit.](Research/work-wall/Proofs.md) |
 | [672](catalog/WrittenOnTheWallII/672.md) | written-positive | [Written proof of the indicated graph inequality. See also the independent audit.](Research/work-wall/Proofs.md) |
@@ -22,10 +24,14 @@ The following rows have an argument or counterexample. These results include rep
 | [693](catalog/WrittenOnTheWallII/693.md) | written-positive | [Adaptation of Ryan Bethencourt’s peripheral packing argument.](Research/work-wall/WOW434d.md) |
 | [694](catalog/WrittenOnTheWallII/694.md) | written-positive | [The complementary degeneracy bound follows by a clique argument and a spanning-tree radius estimate.](Research/work-wall/WOW434e.md) |
 | [707](catalog/Arxiv/707.md) | finite-negative | [Two independent exhaustive implementations refute the claim using nine-mark rulers.](Research/work-golomb/README.md) |
+| [754](catalog/Arxiv/754.md) | external-positive | [Mira Leung’s external development gives eventual growth. We traced the final inequality without rebuilding the external proof.](Research/Theta/README.md) |
 | [757](catalog/Arxiv/757.md) | finite-negative | [Two finite algorithms verify the known 48-vertex counterexample.](Research/work-finite/README.md) |
 | [765](catalog/Arxiv/765.md) | specialized-negative | [Lean checks two distinct minimizing boxes at a single volume in dimension three. The translation to the general statement is written.](Research/work-finite/README.md) |
+| [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Cases by collection](Research/Cases.md) covers compact group actions, rational power series, explicit unforced flows, mutually unbiased bases and code dimensions. [Graph enumeration](Research/work-wall/Small.md) gives exact finite checks for 14 statements, with additional parameter ranges for the quartile estimates. [The triangle count argument](Research/work-wall/WOW384b.md) gives an absolute threshold and a separate cut bound. [Stable marriage](Research/Knuth/README.md) and [arithmetic sums](Research/Theta/README.md) distinguish the general external results from the finite checks here.
 
 [Green problems](Research/work-green/README.md) covers rows 001–004 and 021. In particular, the interval case of row 001 has a kernel-checked sharp bound. [Kourovka and MathOverflow](Research/work-group/NOTES.md) covers rows 130–147 and 150–162. The computation for row 155 rules out windows inside a three-by-three square. Rows 160 and 161 have equivalent limits. The general claims in these examples remain unresolved here.
 

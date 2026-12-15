@@ -1,4 +1,4 @@
-"""Independent, labeled, connected-graph tests for WOW 434d, 434e and 111."""
+"""Independent, labeled, connected-graph tests for WOW 84, 111, 384b, 434d and 434e."""
 from itertools import combinations
 from collections import Counter
 def check(n):
@@ -52,6 +52,19 @@ def check(n):
             d=max(d,len(bits[s])-1-max((g[i]&s).bit_count() for i in bits[s]))
         assert max(e,c)+ind <= d+2
         delta=min(x.bit_count() for x in g)
+        # A tree is connected and has exactly order minus one edges.
+        def induced_tree(s):
+            if sum((g[i]&s).bit_count() for i in bits[s])!=2*(len(bits[s])-1):
+                return False
+            t=s & -s
+            while t!=(q:=extend(t)&s):
+                t=q
+            return t==s
+        assert any(len(bits[s])*delta >= 2*min(ev) and induced_tree(s)
+                   for s in range(V,0,-1))
+        triangle_counts={sum((g[j]&v).bit_count() for j in bits[v])//2 for v in g}
+        assert any(2*len(bits[s])>=len(triangle_counts) and
+                   all((g[i]&~s).bit_count()>=2 for i in bits[s]) for s in range(V,0,-1))
         nbrs=0
         for i,z in enumerate(g):
             if z.bit_count()==delta: nbrs |= V & ~z & ~(1<<i)

@@ -1,14 +1,14 @@
 {
-  "unique_valid_records": 5,
+  "unique_valid_records": 7,
   "cumulative_counts": {
-    "discovered": 5,
-    "screened": 5,
+    "discovered": 7,
+    "screened": 7,
     "full_text_reviewed": 0,
     "used_in_proof": 0
   },
   "arxiv_cumulative_counts": {
-    "discovered": 5,
-    "screened": 5,
+    "discovered": 7,
+    "screened": 7,
     "full_text_reviewed": 0,
     "used_in_proof": 0
   },

@@ -43,9 +43,9 @@
 | [256](256.md) | `KaplanskyUInvariant.u_invariant_values.variants.odd` | pending |
 | [257](257.md) | `KaplanskyUInvariant.u_invariant_values.variants.thirteen` | pending |
 | [258](258.md) | `KaplanskyUInvariant.u_invariant_values.variants.fifteen` | pending |
-| [259](259.md) | `KnuthStableMarriage.minimum_proposals` | pending |
-| [260](260.md) | `KnuthStableMarriage.maximum_proposals` | pending |
-| [261](261.md) | `KnuthStableMarriage.cyclic_maximizers` | pending |
+| [259](259.md) | `KnuthStableMarriage.minimum_proposals` | external-positive |
+| [260](260.md) | `KnuthStableMarriage.maximum_proposals` | partial |
+| [261](261.md) | `KnuthStableMarriage.cyclic_maximizers` | partial |
 | [262](262.md) | `KotzigConjecture.kotzig_conjecture` | pending |
 | [263](263.md) | `Kurepa.kurepa_conjecture` | pending |
 | [264](264.md) | `Kurepa.kurepa_conjecture.variants.prime` | pending |

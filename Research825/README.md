@@ -6,25 +6,34 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 15 December 2026
 
-Twenty entries have a proposed mathematical answer in this notebook. Eight are affirmative and twelve are negative. These include previously known answers. Another 35 have partial results or first-pass notes, and 770 remain pending. The 20 answers have varying levels of verification. No entry is presented as newly certified in the upstream Mathlib build.
+**24 proposed answers** comprise 12 affirmative answers and 12 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 67 statements have partial results or first-pass notes. The remaining 734 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+
+- [209 · Finite magma](Research/work-algebra/proof/README.md) gives a separate Lean certificate for the order-377 example of lukasimons. The [Lean 4.35.0 submission branch](https://github.com/AItoBit/Formal-Conjectures-825/tree/fa808f5afb89ff3f586fc25fbef218e385816383) passed the [full mechanical preflight](https://github.com/AItoBit/Formal-Conjectures-825/actions/runs/49497794195). The [report excerpt](checks/palomar209.json) records acceptance by Lean, con-ron and NanoDa. A preflight does not create a registry entry.
+- [775 · Group languages](Research/VisiblyPushdown/README.md) includes a complete standalone formal proof by a common suffix and a finite automaton. The same file passed Lean 4.16.0 and 4.35.0.
+- [683 · Triangle counts](Research/work-wall/WOW384b.md) proves the bound when there are at least 46 distinct counts. [All 28 graph entries](catalog/WrittenOnTheWallII/README.md) have a proof, example or partial check.
+- [Knuth's question](Research/Knuth/README.md) includes all priority profiles through size four. [The arithmetic sum](Research/Theta/README.md) includes all eligible primes through 20,000.
+
+## Repositories
+
+The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirrored in dedicated research branches of the [Formal Conjectures fork](https://github.com/AItoBit/formal-conjectures/tree/research-825/Research825) and the [math fork](https://github.com/AItoBit/math/tree/research-825/Research825). [DeepMind PR 10579](https://github.com/google-deepmind/formal-conjectures/pull/10579) documents sources for the finite case. The [OpenAI-related branch](https://github.com/AItoBit/math/tree/direct-finiteness-197) contains a separate projection lemma and documentation. These links do not indicate acceptance upstream.
 
 ## Collections
 
 | Collection | Statements | With notes or results | Pending |
 |---|---:|---:|---:|
 | [Green's Open Problems](catalog/GreensOpenProblems/README.md) | 127 | 5 | 122 |
-| [Hilbert Problems](catalog/HilbertProblems/README.md) | 2 | 0 | 2 |
+| [Hilbert Problems](catalog/HilbertProblems/README.md) | 2 | 2 | 0 |
 | [Kourovka Notebook](catalog/Kourovka/README.md) | 18 | 18 | 0 |
-| [LittProblems](catalog/LittProblems/README.md) | 2 | 0 | 2 |
+| [LittProblems](catalog/LittProblems/README.md) | 2 | 2 | 0 |
 | [MathOverflow](catalog/Mathoverflow/README.md) | 13 | 13 | 0 |
-| [Millennium Prize Problems](catalog/Millennium/README.md) | 9 | 0 | 9 |
-| [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 0 | 32 |
+| [Millennium Prize Problems](catalog/Millennium/README.md) | 9 | 2 | 7 |
+| [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 7 | 25 |
 | [Other](catalog/Other/README.md) | 16 | 1 | 15 |
-| [Papers](catalog/Paper/README.md) | 82 | 0 | 82 |
+| [Papers](catalog/Paper/README.md) | 82 | 3 | 79 |
 | [Wikipedia](catalog/Wikipedia/README.md) | 365 | 1 | 364 |
-| [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 14 | 14 |
-| [arXiv](catalog/Arxiv/README.md) | 131 | 3 | 128 |
-| **Total** | **825** | **55** | **770** |
+| [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
+| [arXiv](catalog/Arxiv/README.md) | 131 | 9 | 122 |
+| **Total** | **825** | **91** | **734** |
 
 ## Reproduce
 
@@ -36,10 +45,12 @@ python3 check_index.py
 sh verify.sh
 ```
 
-The standalone project uses only Lean 4.16.0 and its bundled libraries. The table certificate for entry 209 takes several minutes on a clean build. The scripts use the Python standard library, a C++ compiler, sha256sum and POSIX shell tools. Keep Python assertions enabled. [Named audit reports](checks/) record axiom dependencies and source digests. The Lean files in the build contain no proof placeholders or added axioms. The upstream project uses Lean 4.34.1 with Mathlib. It was not built here. The optional example connecting the finite magma to the upstream namespace is outside this build.
+The main standalone project uses only Lean 4.16.0 and its bundled libraries. The table certificate for entry 209 takes several minutes on a clean build. The scripts use the Python standard library, a C++ compiler, sha256sum and POSIX shell tools. Keep Python assertions enabled. [Named audit reports](checks/) record axiom dependencies and source digests. The Lean files in the build contain no proof placeholders or added axioms. The upstream project uses Lean 4.34.1 with Mathlib. It was not built here. The optional example connecting the finite magma to the upstream namespace is outside this build.
 
 ## Reading the index
 
+- **lean-positive** means a proof in standalone Lean with separately defined structures. The correspondence to the upstream representation is explained in the notes.
+- **external-positive** identifies a separate proof with a matching target that has not been rebuilt here.
 - **lean-negative** gives a kernel-checked counterexample to the universal finite-cardinality formulation.
 - **specialized-negative** gives a Lean counterexample at fixed parameters and a written reduction from the source question.
 - **written-positive** and **written-negative** indicate written mathematical arguments. Some components are separately verified.

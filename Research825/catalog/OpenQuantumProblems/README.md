@@ -4,13 +4,13 @@
 
 | ID | Declaration | Local status |
 |---:|---|---|
-| [172](172.md) | `OpenQuantumProblem13.mutuallyUnbiasedBases_dim6` | pending |
-| [173](173.md) | `OpenQuantumProblem13.mutuallyUnbiasedBases_dim10` | pending |
-| [174](174.md) | `OpenQuantumProblem13.mutuallyUnbiasedBases_dim12` | pending |
-| [175](175.md) | `OpenQuantumProblem13.mutuallyUnbiasedBases_dim14` | pending |
-| [176](176.md) | `OpenQuantumProblem13.mutuallyUnbiasedBases_dim15` | pending |
-| [177](177.md) | `OpenQuantumProblem13.mutuallyUnbiasedBases` | pending |
-| [178](178.md) | `OpenQuantumProblem14.tough_error_models` | pending |
+| [172](172.md) | `OpenQuantumProblem13.mutuallyUnbiasedBases_dim6` | partial |
+| [173](173.md) | `OpenQuantumProblem13.mutuallyUnbiasedBases_dim10` | partial |
+| [174](174.md) | `OpenQuantumProblem13.mutuallyUnbiasedBases_dim12` | partial |
+| [175](175.md) | `OpenQuantumProblem13.mutuallyUnbiasedBases_dim14` | partial |
+| [176](176.md) | `OpenQuantumProblem13.mutuallyUnbiasedBases_dim15` | partial |
+| [177](177.md) | `OpenQuantumProblem13.mutuallyUnbiasedBases` | partial |
+| [178](178.md) | `OpenQuantumProblem14.tough_error_models` | partial |
 | [179](179.md) | `OpenQuantumProblem15.separability_from_spectrum` | pending |
 | [180](180.md) | `OpenQuantumProblem23.hasSICPOVM_56` | pending |
 | [181](181.md) | `OpenQuantumProblem23.hasSICPOVM_58` | pending |

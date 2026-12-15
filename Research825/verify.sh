@@ -10,9 +10,15 @@ lake build
 (cd Research/work-algebra/proof && sha256sum -c SHA256SUMS && python3 recheck.py)
 (cd Research/work-green && python3 small_cases.py > "$tmpdir/green" && cmp witnesses.json "$tmpdir/green")
 (cd Research/work-group && python3 checks.py > "$tmpdir/group" && cmp checks.txt "$tmpdir/group")
-(cd Research/work-wall && python3 verify.py && python3 Eleven.py && python3 diameter.py)
+(cd Research/work-wall && python3 verify.py && python3 Eleven.py && python3 diameter.py && python3 triangle_bound.py)
 (cd Research/work-finite && python3 check_boxes.py && python3 graph757.py)
 (cd Research/work-referee && python3 verify.py && python3 verify757.py)
 (cd Research/work-golomb && python3 golomb707.py &&
   c++ -std=c++17 -O3 -Wall -Wextra -pedantic crosscheck.cpp -o "$tmpdir/check707" && "$tmpdir/check707")
+c++ -std=c++17 -O3 -Wall -Wextra -pedantic Research/Theta/theta.cpp -o "$tmpdir/theta"
+"$tmpdir/theta"
+c++ -std=c++17 -O3 -Wall -Wextra -pedantic Research/Knuth/exact.cpp -o "$tmpdir/stable"
+"$tmpdir/stable"
+c++ -std=c++17 -O3 -Wall -Wextra -pedantic Research/work-wall/small.cpp -o "$tmpdir/small"
+"$tmpdir/small"
 echo "All finite replays completed."

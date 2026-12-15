@@ -1,0 +1,5 @@
+⚠ [2/5] Built Challenge (819ms)
+warning: Challenge.lean:13:15: declaration uses `sorry`
+✔ [4/5] Built Solution (261s)
+Build completed successfully (5 jobs).
+'E677.finite_countermodel' does not depend on any axioms

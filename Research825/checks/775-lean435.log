@@ -1,0 +1,2 @@
+'Residuals.Machine.group_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residuals.Machine.signed' depends on axioms: [propext, Classical.choice, Quot.sound]

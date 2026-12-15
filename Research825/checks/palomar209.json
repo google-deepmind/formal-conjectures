@@ -1,0 +1,86 @@
+{
+  "source": {
+    "bytes": 381624,
+    "commit": "fa808f5afb89ff3f586fc25fbef218e385816383",
+    "repository": "AItoBit/Formal-Conjectures-825",
+    "repository_url": "https://github.com/AItoBit/Formal-Conjectures-825",
+    "tree_url": "https://github.com/AItoBit/Formal-Conjectures-825/tree/fa808f5afb89ff3f586fc25fbef218e385816383"
+  },
+  "status": "pass",
+  "workflow_url": "https://github.com/AItoBit/Formal-Conjectures-825/actions/runs/49497794195",
+  "checked_at": "2026-12-15T08:34:36Z",
+  "pipeline_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "challenge": {
+    "bytes": 637,
+    "canonical_olean_sha256": "0793eecd481921a00e4435e26dc0929e616cecc443b48d7a5809f29f67aa675f",
+    "dependencies": [],
+    "direct_imports": [],
+    "lines": 17,
+    "module": "Challenge",
+    "path": "Challenge.lean",
+    "sha256": "b1058db8d8b90003f4ae96cd7f241ab2f13849cbd5b71709359484f223738175",
+    "transitive_source_count": 1,
+    "trust_level": "high",
+    "untrusted_sources": []
+  },
+  "solution": {
+    "module": "Solution",
+    "path": "Solution.lean",
+    "sha256": "3494604f1b0a954063c0c17a7d369dd9ebf4fb801d97af8fff3693f3697c246e"
+  },
+  "comparator": {
+    "challenge_module": "Challenge",
+    "definition_names": [],
+    "path": "comparator.json",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "sha256": "def87c6b0c007e44ac43ad3c57f8d9f96603e1ed68b132f4d7059abdff95df95",
+    "solution_module": "Solution",
+    "theorem_names": [
+      "E677.finite_countermodel"
+    ]
+  },
+  "comparator_log_tail": "Running Lean default kernel on solution\nLean default kernel accepts the solution\nYour solution is okay!",
+  "kernel_attempts": [
+    {
+      "argv": [
+        "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+        "--jobs=2",
+        "--verified"
+      ],
+      "budget_seconds": 3600,
+      "detail": "con-ron: accepted 603 declarations (--verified)",
+      "exit_code": 0,
+      "name": "con-ron",
+      "reason": "complete",
+      "status": "accepted"
+    },
+    {
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+      ],
+      "budget_seconds": 1800,
+      "detail": "",
+      "exit_code": 0,
+      "name": "nanoda",
+      "reason": "complete",
+      "status": "accepted"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "source_requirements": {
+    "files_checked": 2,
+    "header_parser": "lean --deps-json",
+    "maximum_lines": 10000,
+    "module_required": true,
+    "schema_version": 1
+  },
+  "scope": "Selected fields from the mechanical preflight report, before registry intake or review.",
+  "artifact": "https://github.com/AItoBit/Formal-Conjectures-825/actions/runs/49497794195/artifacts/16858063418",
+  "artifact_zip_sha256": "6edfc8d239cf91e3f3c9505773009a6c987ae1f60a424b88741da62e01b63ee8"
+}

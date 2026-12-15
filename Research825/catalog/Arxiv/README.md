@@ -59,11 +59,11 @@
 | [747](747.md) | `Arxiv.2412.12041.supernatural_primes` | pending |
 | [748](748.md) | `Arxiv.2412.12041.supernatural_primes_infinite` | pending |
 | [749](749.md) | `Arxiv.2412.12041.supernatural_primes_knuth_factorial` | pending |
-| [750](750.md) | `Arxiv.2501.03234.conjecture_1_1` | pending |
-| [751](751.md) | `Arxiv.2501.03234.conjecture_4_1` | pending |
-| [752](752.md) | `Arxiv.2501.03234.conjecture_4_2` | pending |
-| [753](753.md) | `Arxiv.2501.03234.conjecture_4_3` | pending |
-| [754](754.md) | `Arxiv.2501.03234.conjecture_4_4` | pending |
+| [750](750.md) | `Arxiv.2501.03234.conjecture_1_1` | partial |
+| [751](751.md) | `Arxiv.2501.03234.conjecture_4_1` | partial |
+| [752](752.md) | `Arxiv.2501.03234.conjecture_4_2` | partial |
+| [753](753.md) | `Arxiv.2501.03234.conjecture_4_3` | partial |
+| [754](754.md) | `Arxiv.2501.03234.conjecture_4_4` | external-positive |
 | [755](755.md) | `Margulis.conjecture_1_1` | pending |
 | [756](756.md) | `Arxiv.2505.12941.frame_stewart` | pending |
 | [757](757.md) | `Arxiv.2507.17780.tx_graffiti_conjecture_3` | finite-negative |
@@ -84,7 +84,7 @@
 | [772](772.md) | `Arxiv.2603.22010.bollobas_meir` | pending |
 | [773](773.md) | `Arxiv.2603.22010.bollobas_meir_three` | pending |
 | [774](774.md) | `Arxiv.2604.17847.exists_prime_rankOfApparition_dvd_pisanoPeriod` | pending |
-| [775](775.md) | `Arxiv.2604.22375.isRegular_preimage_of_isVPL` | pending |
+| [775](775.md) | `Arxiv.2604.22375.isRegular_preimage_of_isVPL` | lean-positive |
 | [776](776.md) | `Arxiv.2605.02731.dean_conjecture` | pending |
 | [777](777.md) | `Arxiv.2605.02731.dean_conjecture.variants.five` | pending |
 | [778](778.md) | `Arxiv.2605.14229.lm_diameter_attains_gap_bound` | pending |

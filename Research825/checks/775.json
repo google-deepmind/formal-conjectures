@@ -1,0 +1,49 @@
+{
+  "file": "Research/VisiblyPushdown/Residuals.lean",
+  "targets": [
+    "Residuals.Machine.signed",
+    "Residuals.Machine.group_preimage",
+    "Residuals.Machine.regular",
+    "Residuals.finite_batches",
+    "Residuals.dfa"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "one source and the named declarations, not the project or statement fidelity",
+  "sha256": "d764f64201f3d3dab529d366003d57673feeb013a9d99b83ec7d1fb36623f761",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Residuals.Machine.group_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Residuals.Machine.signed' depends on axioms: [propext, Classical.choice, Quot.sound]\n@Residuals.Machine.signed : ∀ {Q : Type u_2} {B : Type u_3} {X : Type u_1} {G : Type u_4} [inst : Mul G]\n  [inst_1 : OfNat G 1],\n  (∀ (x y z : G), x * y * z = x * (y * z)) →\n    (∀ (x : G), 1 * x = x) →\n      ∀ (val : X → G) (inverse : G → G),\n        (∀ (x : G), x * inverse x = 1) →\n          (∀ (x : G), inverse x * x = 1) →\n            ∀ (V : Residuals.Machine (X × Bool) Q B) (S : G → Prop) (qs : List Q),\n              (∀ (q : Q), q ∈ qs) →\n                (∀ (w : Residuals.Word (X × Bool)), V.L w ↔ S (Residuals.Machine.product val inverse w)) →\n                  Residuals.Recognized fun w => S (Residuals.Machine.product val inverse w)\n'Residuals.Machine.signed' depends on axioms: [propext, Classical.choice, Quot.sound]\n@Residuals.Machine.group_preimage : ∀ {A : Type u_1} {Q : Type u_2} {B : Type u_3} (M : Residuals.Machine A Q B)\n  {G : Type u_4} [inst : Mul G] [inst_1 : OfNat G 1],\n  (∀ (x y z : G), x * y * z = x * (y * z)) →\n    (∀ (x : G), 1 * x = x) →\n      ∀ (ev : A → G) (inv : A → A),\n        (∀ (a : A), ev a * ev (inv a) = 1) →\n          ∀ (π : Residuals.Word A → G),\n            (∀ (u v : Residuals.Word A), π (u ++ v) = π u * π v) →\n              (∀ (a : A) (v : List A), π (a :: v) = ev a * π v) →\n                ∀ (S : G → Prop) (qs : List Q),\n                  (∀ (q : Q), q ∈ qs) →\n                    (∀ (w : Residuals.Word A), M.L w ↔ S (π w)) → Residuals.Recognized fun w => S (π w)\n'Residuals.Machine.group_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]\n@Residuals.Machine.regular : ∀ {A : Type u_1} {Q : Type u_2} {B : Type u_3} (M : Residuals.Machine A Q B) (qs : List Q),\n  (∀ (q : Q), q ∈ qs) →\n    (∀ (a : A), ∃ b, ∀ (u v : Residuals.Word A), M.L (u ++ a :: b :: v) ↔ M.L (u ++ v)) → Residuals.Recognized M.L\n'Residuals.Machine.regular' depends on axioms: [propext, Classical.choice, Quot.sound]\n@Residuals.finite_batches : ∀ {A : Type u_1} (L : Residuals.Lang A) (book : List (Residuals.Lang A)),\n  (∀ (xs : List (Residuals.Word A)),\n      ∃ f,\n        (∀ (u : Residuals.Word A), u ∈ xs → f u ∈ book) ∧\n          ∀ (u v : Residuals.Word A), f u = f v → Residuals.after L u = Residuals.after L v) →\n    Residuals.Recognized L\n'Residuals.finite_batches' depends on axioms: [propext, Classical.choice, Quot.sound]\n@Residuals.dfa : ∀ {A : Type u_1} (L : Residuals.Lang A) (xs : List (Residuals.Word A)),\n  (∀ (u : Residuals.Word A), ∃ v, v ∈ xs ∧ Residuals.after L u = Residuals.after L v) → Residuals.Recognized L\n'Residuals.dfa' depends on axioms: [propext, Quot.sound]\n\n",
+  "axioms": {
+    "Residuals.Machine.signed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Residuals.Machine.group_preimage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Residuals.Machine.regular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Residuals.finite_batches": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Residuals.dfa": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
