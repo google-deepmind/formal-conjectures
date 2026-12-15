@@ -67,7 +67,8 @@ theorem not_isCyclic_identical_two : ¬ IsCyclic (fun _ ↦ Equiv.refl (Fin 2)) 
 Knuth asks whether the expected number of proposals is always at least $(n+1)H_n-n$.
 The lower bound is attained when all women have the same ranking of men.
 -/
-@[category research open, question, AMS 5 60 91]
+@[category research solved, question, AMS 5 60 91, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000077&version=1"]
 theorem minimum_proposals (n : ℕ) (hn : 1 ≤ n) (Q : Priorities n) :
     (n + 1 : ℝ) * (harmonic n : ℝ) - n ≤ expectedProposals Q := by
   sorry
