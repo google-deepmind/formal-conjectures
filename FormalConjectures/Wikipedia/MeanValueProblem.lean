@@ -38,6 +38,18 @@ The conjecture has been proven for:
   roots, or if all its nonzero roots have the same norm.
   [Critical points and values of complex polynomials](https://doi.org/10.1016/0885-064X(89)90019-8)
   by *David Tischler*
+
+The conjecture is false, and `K = 4` is the best constant:
+* `K = 1` fails:
+  [Smale's mean value conjecture (K = 1): disproof](https://github.com/tadamcz/mean-value-problem)
+  by *Tom Adamczewski*, a Lean proof found by GPT-6 Astra; see also
+  [From boundary geometry to counterexamples in Smale's mean value problem](https://arxiv.org/abs/2610.36158)
+  by *Tom Adamczewski and Matthew J. Colbrook*, and
+  [Smale's mean value constant and admissible univalent Blaschke pairs](https://arxiv.org/abs/2610.21472)
+  by *Aneesh Jatar and Tuen Wai Ng*, who show that every `K ≤ 1.1018` fails.
+* every `K < 4` fails:
+  [Smale's mean value constant (1981) equals 4](https://arxiv.org/abs/2611.17373)
+  by *Dave Goel*
 -/
 
 @[expose] public section
@@ -47,9 +59,13 @@ namespace MeanValueProblem
 /--
 Given a complex polynomial $p$ of degree $d ≥ 2$ and a complex number $z$
 there is a critical point $c$ of $p$, such that $|p(z)-p(c)|/|z-c| ≤ |p'(z)|$.
+
+This is false (Adamczewski, with a Lean proof); it also follows from
+`mean_value_problem_leq_4_sharp`.
 -/
-@[category research open, AMS 12]
-lemma mean_value_problem (p : Polynomial ℂ) (hp : 2 ≤ p.degree) (z : ℂ) :
+@[category research solved, AMS 12, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-12-000015&version=1"]
+lemma mean_value_problem : ¬ ∀ p : Polynomial ℂ, 2 ≤ p.degree → ∀ z : ℂ,
     ∃ c : ℂ, p.derivative.eval c = 0 ∧
       ‖p.eval z - p.eval c‖ / ‖z - c‖ ≤ ‖p.derivative.eval z‖ := by
   sorry
@@ -63,6 +79,19 @@ there a critical point $c$ of $p$, such that $|p(z)-p(c)|/|z-c| ≤ 4|p'(z)|$.
 lemma mean_value_problem_leq_4 (p : Polynomial ℂ) (hp : 2 ≤ p.degree) (z : ℂ) :
     ∃ c : ℂ, p.derivative.eval c = 0 ∧
       ‖p.eval z - p.eval c‖ / ‖z - c‖ ≤ 4 *‖p.derivative.eval z‖ := by
+  sorry
+
+/--
+The constant $4$ in `mean_value_problem_leq_4` is best possible: for every $K < 4$ there are a
+complex polynomial $p$ of degree $d ≥ 2$ and a complex number $z$ such that
+$|p(z)-p(c)|/|z-c| > K |p'(z)|$ for every critical point $c$ of $p$.
+-/
+@[category research solved, AMS 12, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-12-000015&version=1"]
+lemma mean_value_problem_leq_4_sharp (K : ℝ) (hK : K < 4) :
+    ¬ ∀ p : Polynomial ℂ, 2 ≤ p.degree → ∀ z : ℂ,
+      ∃ c : ℂ, p.derivative.eval c = 0 ∧
+        ‖p.eval z - p.eval c‖ / ‖z - c‖ ≤ K * ‖p.derivative.eval z‖ := by
   sorry
 
 /--
