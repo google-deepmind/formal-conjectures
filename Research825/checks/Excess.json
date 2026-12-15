@@ -1,0 +1,51 @@
+{
+  "file": "batches/011/Excess.lean",
+  "targets": [
+    "Excess.length_sums",
+    "Excess.total_step",
+    "Excess.total_counts",
+    "Excess.bounds",
+    "Excess.budget",
+    "Excess.near_tiling"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "5d1ed620ca48f1b25708a7bd9bf14cdf0070f04346d68d8874ff27f0eea0ee79",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Excess.length_sums' depends on axioms: [propext]\n'Excess.total_step' depends on axioms: [propext, Quot.sound]\n'Excess.total_counts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Excess.bounds' depends on axioms: [propext, Quot.sound]\n'Excess.budget' depends on axioms: [propext, Quot.sound]\n'Excess.near_tiling' depends on axioms: [propext, Classical.choice, Quot.sound]\nExcess.length_sums (p : Nat) (A T : List Nat) : (Excess.sums p A T).length = A.length * T.length\n'Excess.length_sums' depends on axioms: [propext]\nExcess.total_step (L S : List Nat) (x : Nat) (hd : L.Nodup) (hx : x ∈ L) :\n  (List.map (fun y => List.count y (x :: S)) L).sum = (List.map (fun y => List.count y S) L).sum + 1\n'Excess.total_step' depends on axioms: [propext, Quot.sound]\nExcess.total_counts (p : Nat) (S : List Nat) (hs : ∀ (x : Nat), x ∈ S → x < p) : (Excess.counts p S).sum = S.length\n'Excess.total_counts' depends on axioms: [propext, Classical.choice, Quot.sound]\nExcess.bounds (R : List Nat) (M : Nat) (hr : ∀ (n : Nat), n ∈ R → 0 < n ∧ n ≤ M) :\n  2 * R.length ≤ R.sum + Excess.singles R ∧ Excess.collisions R + M * R.length ≤ M * R.sum\n'Excess.bounds' depends on axioms: [propext, Quot.sound]\nExcess.budget (k : Nat) : 101 * k / 100 = k + k / 100\n'Excess.budget' depends on axioms: [propext, Quot.sound]\nExcess.near_tiling {p : Nat} (hp : 0 < p) (A T : List Nat) (hsize : A.length * A.length ≤ p)\n  (ht : T.length ≤ A.length + A.length / 100) (hc : ∀ (x : Nat), x < p → x ∈ Excess.sums p A T) (M : Nat)\n  (hm : ∀ (x : Nat), x < p → List.count x (Excess.sums p A T) ≤ M) :\n  let R := Excess.counts p (Excess.sums p A T);\n  2 * p ≤ A.length * T.length + Excess.singles R ∧ 99 * p ≤ 100 * Excess.singles R ∧ 100 * Excess.collisions R ≤ M * p\n'Excess.near_tiling' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Excess.length_sums": [
+      "propext"
+    ],
+    "Excess.total_step": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Excess.total_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Excess.bounds": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Excess.budget": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Excess.near_tiling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

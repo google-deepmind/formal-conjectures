@@ -59,11 +59,11 @@
 | [053](053.md) | `Green37.green_37_lower_bound` | partial |
 | [054](054.md) | `Green38.green_38.upper` | partial |
 | [055](055.md) | `Green39.green_39` | partial |
-| [056](056.md) | `Green39.green_39.variant_101` | pending |
-| [057](057.md) | `Green39.green_39.variant_theta` | pending |
-| [058](058.md) | `Green40.green_40` | pending |
-| [059](059.md) | `Green40.green_40.f_eq_one_for_all` | pending |
-| [060](060.md) | `Green40.green_40.variants.arbitrary_subsets` | pending |
+| [056](056.md) | `Green39.green_39.variant_101` | partial |
+| [057](057.md) | `Green39.green_39.variant_theta` | partial |
+| [058](058.md) | `Green40.green_40` | partial |
+| [059](059.md) | `Green40.green_40.f_eq_one_for_all` | partial |
+| [060](060.md) | `Green40.green_40.variants.arbitrary_subsets` | partial |
 | [061](061.md) | `Green40.green_40.variants.all_n` | pending |
 | [062](062.md) | `Green41.green_41` | pending |
 | [063](063.md) | `Green41.green_41.variants.double_exponential_bound` | pending |
