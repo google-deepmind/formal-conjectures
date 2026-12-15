@@ -36,7 +36,9 @@ public import FormalConjecturesUtil
 * [Sc98] Schrijver, A. (1998). "Counting $1$-factors in regular bipartite graphs." *J. Combin.
   Theory Ser. B* 72(1), pp. 122--135.
 * [ACDD25] Abdi, A., Cornuéjols, G., Dadush, D. and Dalirrooyfard, M. (2025). "Lower bounds for
-  cube-ideal set-systems." [arXiv:2505.14497](https://arxiv.org/abs/2505.14497)
+  cube-ideal set-systems." *Proc. Lond. Math. Soc.*,
+  [doi:10.1112/plms.70199](https://doi.org/10.1112/plms.70199),
+  [arXiv:2505.14497](https://arxiv.org/abs/2505.14497)
 -/
 
 @[expose] public section
@@ -100,11 +102,14 @@ theorem lovasz_plummer_conjecture_8_1_8 :
 /--
 **$(r - 2)$-edge-connected variant of Lovász–Plummer Conjecture 8.1.8 for $r \ge 4$.**
 
-For a fixed integer $r \ge 4$, there exist constants $c_1 > 1$ and $c_2 > 0$ such that every
-finite simple $r$-regular, $(r - 2)$-edge-connected, matching-covered graph $G$ on $n$ vertices
-has at least $c_2\, c_1^n$ perfect matchings. Note that $(r - 2)$-edge-connectivity is the sharp
-edge-connectivity threshold below $r$-graphs, since every $(r - 1)$-edge-connected $r$-regular
-graph is automatically an $r$-graph by odd-cut parity.
+This is a restriction of Conjecture 8.1.8 [LP86] introduced here. For a fixed integer $r \ge 4$,
+there exist constants $c_1 > 1$ and $c_2 > 0$ such that every finite simple $r$-regular,
+$(r - 2)$-edge-connected, matching-covered graph $G$ on $n$ vertices has at least $c_2\, c_1^n$
+perfect matchings. Here $(r - 2)$-edge-connectivity is the sharp threshold below $r$-graphs for
+matching-covered graphs: `IsMatchingCovered` ensures that $G$ has even order, so every odd vertex
+subset is proper, and then $(r - 1)$-edge-connectivity together with $r$-regularity forces every
+odd cut to have size at least $r$ by parity (without even order, e.g. $K_5$ is $4$-regular and
+$4$-edge-connected, yet its full vertex set is odd and has an empty edge cut).
 -/
 @[category research open, AMS 5]
 theorem lovasz_plummer_conjecture_8_1_8.variants.edge_connected (r : ℕ) (hr : 4 ≤ r) :
@@ -117,9 +122,9 @@ theorem lovasz_plummer_conjecture_8_1_8.variants.edge_connected (r : ℕ) (hr : 
 /--
 **Brick variant of Lovász–Plummer Conjecture 8.1.8 for $r \ge 5$.**
 
-For a fixed integer $r \ge 5$, there exist constants $c_1 > 1$ and $c_2 > 0$ such that every
-finite simple $r$-regular brick ($3$-connected bicritical graph) $G$ on $n$ vertices has at
-least $c_2\, c_1^n$ perfect matchings.
+This is a restriction of Conjecture 8.1.8 [LP86] introduced here. For a fixed integer $r \ge 5$,
+there exist constants $c_1 > 1$ and $c_2 > 0$ such that every finite simple $r$-regular brick
+($3$-connected bicritical graph) $G$ on $n$ vertices has at least $c_2\, c_1^n$ perfect matchings.
 -/
 @[category research open, AMS 5]
 theorem lovasz_plummer_conjecture_8_1_8.variants.brick (r : ℕ) (hr : 5 ≤ r) :
@@ -144,13 +149,14 @@ theorem lovasz_plummer_conjecture_8_1_8.variants.brick_threshold
   sorry
 
 /--
-**$r$-graph growth conjecture (Part 2 of Lovász–Plummer Conjecture 8.1.8).**
+**Growth conjecture of Lovász–Plummer Conjecture 8.1.8 restricted to $r$-graphs.**
 
 There exist functions $c_1, c_2 : \mathbb{N} \to \mathbb{R}$ with $c_1(r) > 1$ and $c_2(r) > 0$
 for all $r \ge 3$ and $c_1(r) \to \infty$ as $r \to \infty$, such that every finite simple
 $r$-graph $G$ on $n$ vertices has at least $c_2(r)\, c_1(r)^n$ perfect matchings.
-Fixed-$r$ exponential bounds ($c_1(r) > 1$, with $c_1(r) \to 1^+$) were proved for all
-$r$-graphs by Abdi, Cornuéjols, Dadush, and Dalirrooyfard [ACDD25].
+Fixed-$r$ exponential bounds ($c_1(r) > 1$) were proved for $r = 3$ by Esperet, Kardoš, King,
+Král', and Norine [EKKKN11] and for $r \ge 4$ by Abdi, Cornuéjols, Dadush, and Dalirrooyfard
+[ACDD25, Corollary 6.6].
 -/
 @[category research open, AMS 5]
 theorem lovasz_plummer_conjecture_8_1_8.variants.r_graph :
@@ -160,19 +166,6 @@ theorem lovasz_plummer_conjecture_8_1_8.variants.r_graph :
         ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
           IsRGraph G r →
           c₂ r * c₁ r ^ Fintype.card V ≤ (perfectMatchingCount G : ℝ) := by
-  sorry
-
-/--
-**The cubic case ($r = 3$), proved by Esperet, Kardoš, King, Král', and Norine [EKKKN11].**
-
-Every finite simple $3$-regular matching-covered graph $G$ on $n$ vertices has at least
-$2^{n / 3656}$ perfect matchings.
--/
-@[category research solved, AMS 5]
-theorem lovasz_plummer_conjecture_8_1_8.variants.cubic
-    {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
-    (hreg : G.IsRegularOfDegree 3) (hmc : IsMatchingCovered G) :
-    (2 : ℝ) ^ ((Fintype.card V : ℝ) / 3656) ≤ (perfectMatchingCount G : ℝ) := by
   sorry
 
 end LovaszPlummerMatchingTheory
