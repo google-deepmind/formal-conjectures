@@ -84,6 +84,61 @@ def MyNormalType : Type := Nat
 #guard_msgs in
 theorem MyTheoremWithSorry : 1 = 1 := by sorry
 
--- The unknown of a value question is the one allowed placeholder definition.
+elab "#check_pending_answers" : command => StubLinter.checkPendingAnswers
+
+/--
+warning: Placeholder definitions (e.g., `def foo : Type := sorry`) are not allowed.
+
+Note: This linter can be disabled with `set_option linter.style.stubs false`
+-/
+#guard_msgs(warning) in
+def answer : Nat := sorry
+
+-- The unknown of a value question is allowed when paired with a `@[question value]` theorem.
 #guard_msgs in
 def some_value_question.answer : Nat := sorry
+
+/-- What is the value of `some_value_question.answer`? -/
+@[category research open, question value]
+theorem some_value_question : some_value_question.answer = 0 := by
+  sorry
+
+#guard_msgs in
+#check_pending_answers
+
+-- An orphan `.answer` stub without a `@[question value]` theorem should be flagged.
+#guard_msgs in
+def orphan.answer : Nat := sorry
+
+/--
+warning: Placeholder definitions ending in `.answer` are only allowed for `@[question value]` theorems.
+
+Note: This linter can be disabled with `set_option linter.style.stubs false`
+-/
+#guard_msgs(warning) in
+#check_pending_answers
+
+-- A `.answer` stub whose theorem is not tagged `@[question value]` should also be flagged.
+#guard_msgs in
+def not_a_question.answer : Nat := sorry
+
+/-- A theorem without `@[question value]` should not exempt `.answer`. -/
+@[category research open]
+theorem not_a_question : not_a_question.answer = 0 := by
+  sorry
+
+/--
+warning: Placeholder definitions ending in `.answer` are only allowed for `@[question value]` theorems.
+
+Note: This linter can be disabled with `set_option linter.style.stubs false`
+-/
+#guard_msgs(warning) in
+#check_pending_answers
+
+-- Disabling the linter suppresses the `.answer` check too.
+set_option linter.style.stubs false in
+#guard_msgs in
+def disabled_stub.answer : Nat := sorry
+
+#guard_msgs in
+#check_pending_answers
