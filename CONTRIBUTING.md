@@ -269,14 +269,15 @@ to a Palomar entry at `https://palomar-registry.org/entry.html?id=...`. The lint
 URL's shape, not whether the entry exists. Violations are errors. This also applies to conditional
 formal proofs, and a conditional Palomar link does not satisfy it for an unconditional
 `formal_proof`. Once a declaration has a matching Palomar entry link, sibling non-Palomar
-`formal_proof` links on the same declaration are accepted without disabling the linter. Existing proofs without a
-Palomar entry can disable this check for one declaration with
-`set_option linter.style.formal_proof_palomar false in` before its docstring. The other formal
-proof checks remain enabled.
+`formal_proof` links on the same declaration are accepted without disabling the linter. Do not
+disable this check for a new link. Existing proofs without a Palomar entry can disable this
+check for one declaration with `set_option linter.style.formal_proof_palomar false in` before
+its docstring. The other formal proof checks remain enabled.
 
 Do not replace an existing GitHub `formal_proof` link with a Palomar link. Add the Palomar
-`formal_proof` attribute in addition to it. Once both are present, remove any
-`set_option linter.style.formal_proof_palomar false in` that was only there for the GitHub link.
+`formal_proof` attribute in addition to it. Once a matching Palomar link makes it redundant,
+remove any `set_option linter.style.formal_proof_palomar false in` that was only there for the
+GitHub link.
 
 ```lean
 @[category research solved, AMS 11, formal_proof using lean4 at

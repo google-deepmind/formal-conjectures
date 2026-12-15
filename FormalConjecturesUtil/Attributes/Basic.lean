@@ -619,20 +619,30 @@ private partial def withCommandIn (cmd : Command.CommandElab) : Command.CommandE
   else
     cmd stx
 
-/-- Checks that a `research solved` declaration touched by `category` or `formal_proof` includes
-at least one Palomar entry link whenever it has any `formal_proof` annotation.
+/-- Returns the `declId` syntax of a declaration body, including named `instance` declarations
+whose identifier Lean wraps in an optional syntax node, or `none` if unnamed. -/
+private def extractDeclId? (declBody : Syntax) : Option Syntax :=
+  if declBody.getNumArgs >= 2 && declBody[1].isOfKind ``Parser.Command.declId then
+    some declBody[1]
+  else if declBody.isOfKind ``Parser.Command.instance && declBody.getNumArgs >= 4 then
+    declBody[3].getOptional?.filter (·.isOfKind ``Parser.Command.declId)
+  else
+    none
 
-Runs after the command elaborates so sibling non-Palomar links are allowed alongside a Palomar
-link regardless of attribute order. Violations are logged as hard errors. -/
-def formalProofPalomarLinter : Command.Linter where
-  run := withCommandIn fun stx => do
+/-- Checks a single command (recursing into `mutual ... end` blocks) after unwrapping `... in`
+prefixes so per-member `set_option` and `open` prefixes stay scoped to that member. -/
+private partial def checkCommand : Command.CommandElab :=
+  withCommandIn fun stx => do
+    if stx.isOfKind ``Parser.Command.mutual && stx.getNumArgs >= 2 then
+      for member in stx[1].getArgs do
+        checkCommand member
+      return
     unless linter.style.formal_proof_palomar.get (← getOptions) do return
-    if stx.getNumArgs >= 2 && stx[0].isOfKind ``Parser.Command.declModifiers &&
-        stx[1].getNumArgs >= 2 && stx[1][1].isOfKind ``Parser.Command.declId then
+    if stx.getNumArgs >= 2 && stx[0].isOfKind ``Parser.Command.declModifiers then
+      let some declId := extractDeclId? stx[1] | return
       let attrsOpt := stx[0][1]
       if attrsOpt.isNone then return
       unless attrsOpt[0][1].getSepArgs.any isPalomarRelevantAttr do return
-      let declId := stx[1][1]
       let (shortName, _) := Elab.expandDeclIdCore declId
       let declName ←
         if (`_root_).isPrefixOf shortName then
@@ -664,6 +674,15 @@ def formalProofPalomarLinter : Command.Linter where
         unless seen.contains declName do
           seen := seen.insert declName
           checkDeclPalomarLinks id declName
+
+/-- Checks that a `research solved` declaration touched by `category` or `formal_proof` includes
+at least one Palomar entry link whenever it has any `formal_proof` annotation, covering named
+`instance` declarations, `mutual` block members, and `attribute` commands.
+
+Runs after the command elaborates so sibling non-Palomar links are allowed alongside a Palomar
+link regardless of attribute order. Violations are logged as hard errors. -/
+def formalProofPalomarLinter : Command.Linter where
+  run := checkCommand
 
 initialize do
   Command.addLinter formalProofPalomarLinter
