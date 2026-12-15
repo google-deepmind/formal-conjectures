@@ -61,6 +61,20 @@ theorem kuperberg_quadrilateral (K : Set Plane) (hK : Convex ℝ K) (hc : IsComp
   sorry
 
 /--
+**Explicit upper bound for Kuperberg's quadrilateral conjecture**: every convex body $K$ in the
+plane is contained in a quadrilateral of area at most $\frac{141}{100} \cdot |K|$, improving the
+bound $(1 - 2.6 \cdot 10^{-7}) \sqrt{2}$ of Fodor and Grundbacher.
+-/
+@[category research solved, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000045&version=1"]
+theorem kuperberg_quadrilateral.variants.upper_bound (K : Set Plane) (hK : Convex ℝ K)
+    (hc : IsCompact K) (hi : (interior K).Nonempty) :
+    ∃ q : Fin 4 → Plane, K ⊆ convexHull ℝ (Set.range q) ∧
+      volume (convexHull ℝ (Set.range q)) ≤ ENNReal.ofReal (141 / 100) * volume K := by
+  sorry
+
+/--
 **The chord conjecture** (the inequality part of Conjecture 2.2): a convex polygon $P$, given by its
 set $S$ of vertices in convex position, is contained in a quadrilateral $Q$ of area at most
 $3 / \sqrt{5} \cdot |P|$ whose sides are parallel to sides or diagonals of $P$. Here $Q$ is an
