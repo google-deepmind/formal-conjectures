@@ -49,33 +49,31 @@ than the finite density condition in Danzer's original problem.
 
 namespace DeadFly
 
-/-- The Euclidean plane. -/
-abbrev Plane := EuclideanSpace ℝ (Fin 2)
+open scoped EuclideanGeometry
 
-/-- The set `S` meets every convex region of area one. -/
-def MeetsEveryConvexRegion (S : Set Plane) : Prop :=
-  ∀ C : Set Plane,
+/-- The set $S$ meets every convex region of area $1$. -/
+def MeetsEveryConvexRegion (S : Set ℝ²) : Prop :=
+  ∀ C : Set ℝ²,
     Convex ℝ C ∧ MeasureTheory.volume C = 1 → (S ∩ C).Nonempty
 
-/-- The set `S` contains pairs of distinct points at arbitrarily small distances.
+/-- The set $S$ contains pairs of distinct points at arbitrarily small distances.
 
-Every entourage contains a pair of distinct points of `S`.
+Every entourage contains a pair of distinct points of $S$.
 
 Equivalent metric formulation:
-
-    ∀ ε : ℝ, ε > 0 → ∃ x ∈ S, ∃ y ∈ S, x ≠ y ∧ dist x y < ε
+$$\forall \varepsilon > 0,\ \exists x, y \in S,\ x \neq y \land d(x, y) < \varepsilon.$$
 -/
-def ArbitrarilyClosePoints (S : Set Plane) : Prop :=
+def ArbitrarilyClosePoints (S : Set ℝ²) : Prop :=
   Filter.Frequently
-    (fun p : Plane × Plane =>
+    (fun p : ℝ² × ℝ² =>
       p.1 ∈ S ∧ p.2 ∈ S ∧ p.1 ≠ p.2)
-    (uniformity Plane)
+    (uniformity ℝ²)
 
 /-- If a set of points in the plane contains one point in each convex region of area $1$, then
 must it have pairs of points at arbitrarily small distances? -/
 @[category research open, question, AMS 52]
 lemma dead_fly_problem :
-    ∀ S : Set Plane, MeetsEveryConvexRegion S → ArbitrarilyClosePoints S := by
+    ∀ S : Set ℝ², MeetsEveryConvexRegion S → ArbitrarilyClosePoints S := by
   sorry
 
 end DeadFly
