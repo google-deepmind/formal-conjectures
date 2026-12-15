@@ -1,0 +1,33 @@
+Green32 log: 885 bounds, prime 5575186299632655783924718324955370005463041
+Green32 log: positive probability above 2^-203 before discarding c=0
+Green32 log: p,n,L,maximum gap,multiplier 65537 110 59093 9158 4579
+Green33 projected modulus and profile count 3 2
+Green33 projected modulus and profile count 9 3
+Green33 projected modulus and profile count 27 1
+Green33 projected modulus and profile count 81 0
+Green33 small exception 2 3 (0, 1)
+Green33 small exception 3 5 (0, 1, 2)
+Green33 small exception 4 9 (0, 1, 3, 4)
+Green33 small exception 5 13 (0, 1, 2, 6, 9)
+Green33 small exception 6 19 (0, 1, 3, 12, 14, 15)
+order, normalized tests, passing, best minimum 2 36 1 1
+order, normalized tests, passing, best minimum 3 784 4 1
+order, normalized tests, passing, best minimum 4 14400 45 2
+order, normalized tests, passing, best minimum 5 246016 128 2
+n, ceiling on minimum at order n^2 2 3
+n, ceiling on minimum at order n^2 3 7
+n, ceiling on minimum at order n^2 4 11
+n, ceiling on minimum at order n^2 8 40
+n, ceiling on minimum at order n^2 16 138
+n, ceiling on minimum at order n^2 27 350
+Green37 N, minima k=2..5 1 [2, 3, 4, 5]
+Green37 N, minima k=2..5 2 [3, 4, 6, 7]
+Green37 N, minima k=2..5 3 [3, 5, 7, 9]
+Green37 N, minima k=2..5 4 [4, 6, 9, 10]
+Green37 N, minima k=2..5 5 [4, 7, 10, 12]
+Green37 N, L, increment, offsets 1 1 1 [0]
+Green37 N, L, increment, offsets 2 2 3 [0, 1]
+Green37 N, L, increment, offsets 3 6 12 [0, 1, 3, 5, 7, 9]
+Green37 N, L, increment, offsets 4 12 29 [0, 1, 3, 5, 9, 10, 14, 16, 18, 19, 23, 25]
+Green37 N, L, increment, offsets 5 60 176 [0, 1, 3, 6, 9, 11, 15, 17, 20, 22, 27, 29, 31, 33, 38, 41, 43, 45, 50, 53, 56, 57, 61, 64, 69, 71, 73, 75, 80, 82, 87, 89, 91, 93, 96, 99, 103, 105, 108, 111, 116, 117, 119, 122, 127, 129, 131, 133, 138, 140, 143, 145, 149, 151, 156, 159, 161, 163, 168, 171]
+Green37 N, L, increment, offsets 6 60 198 [0, 1, 3, 6, 9, 12, 17, 19, 22, 25, 30, 33, 36, 37, 43, 46, 49, 51, 57, 58, 62, 64, 69, 71, 77, 78, 82, 85, 90, 93, 99, 100, 102, 105, 108, 111, 116, 118, 121, 124, 129, 132, 135, 136, 142, 145, 148, 150, 156, 157, 161, 163, 168, 170, 176, 177, 181, 184, 189, 192]

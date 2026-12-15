@@ -1,0 +1,8 @@
+import APMinimum
+#eval (0, 4, APMinimum.answer 0 4)
+#eval (4, 0, APMinimum.answer 4 0)
+#eval (1, 1, APMinimum.answer 1 1)
+#eval (1, 2, APMinimum.answer 1 2)
+#eval (1, 3, APMinimum.answer 1 3)
+#eval (2, 1, APMinimum.answer 2 1)
+#eval (2, 2, APMinimum.answer 2 2)

@@ -1,0 +1,59 @@
+{
+  "file": "batches/009/APMinimum.lean",
+  "targets": [
+    "APMinimum.bound",
+    "APMinimum.preserve",
+    "APMinimum.compressed",
+    "APMinimum.included",
+    "APMinimum.optimal",
+    "APMinimum.clean_spec",
+    "APMinimum.minimum"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "c6c1439bffeafb2770131ce7a7cc373dedcdfd8c2afa3c2a515ccf07996be943",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'APMinimum.bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'APMinimum.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]\n'APMinimum.compressed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'APMinimum.included' depends on axioms: [propext, Quot.sound]\n'APMinimum.optimal' depends on axioms: [propext, Quot.sound]\n'APMinimum.clean_spec' depends on axioms: [propext, Quot.sound]\n'APMinimum.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]\nAPMinimum.bound (A : List Nat) (N x : Nat) : APMinimum.compress A N x ≤ A.length * N\n'APMinimum.bound' depends on axioms: [propext, Classical.choice, Quot.sound]\nAPMinimum.preserve (A : List Nat) (N a d : Nat) (ha : a ∈ A) (hd : d ≤ N) :\n  APMinimum.compress A N (a + d) = APMinimum.compress A N a + d\n'APMinimum.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]\nAPMinimum.compressed {A : List Nat} {N k : Nat} (hc : APMinimum.Covers N k A) :\n  APMinimum.Covers N k (List.map (APMinimum.compress A N) A)\n'APMinimum.compressed' depends on axioms: [propext, Classical.choice, Quot.sound]\nAPMinimum.included {b n : Nat} (A : List Nat) (len : A.length ≤ n) (small : ∀ (a : Nat), a ∈ A → a ≤ b) :\n  A ∈ APMinimum.candidates b n\n'APMinimum.included' depends on axioms: [propext, Quot.sound]\nAPMinimum.optimal {N k : Nat} {base : List Nat} (hb : APMinimum.Covers N k base) (xs : List (List Nat)) :\n  APMinimum.Covers N k (APMinimum.best N k base xs) ∧\n    (APMinimum.best N k base xs).length ≤ base.length ∧\n      ∀ (x : List Nat), x ∈ xs → APMinimum.Covers N k x → (APMinimum.best N k base xs).length ≤ x.length\n'APMinimum.optimal' depends on axioms: [propext, Quot.sound]\nAPMinimum.clean_spec (A : List Nat) :\n  (APMinimum.clean A).Nodup ∧ (APMinimum.clean A).length ≤ A.length ∧ ∀ (x : Nat), x ∈ APMinimum.clean A ↔ x ∈ A\n'APMinimum.clean_spec' depends on axioms: [propext, Quot.sound]\nAPMinimum.minimum (N k : Nat) :\n  (∃ A, A.Nodup ∧ A.length = APMinimum.answer N k ∧ APMinimum.Covers N k A) ∧\n    ∀ (A : List Nat), APMinimum.Covers N k A → APMinimum.answer N k ≤ A.length\n'APMinimum.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "APMinimum.bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "APMinimum.preserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "APMinimum.compressed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "APMinimum.included": [
+      "propext",
+      "Quot.sound"
+    ],
+    "APMinimum.optimal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "APMinimum.clean_spec": [
+      "propext",
+      "Quot.sound"
+    ],
+    "APMinimum.minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

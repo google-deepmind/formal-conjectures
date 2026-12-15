@@ -49,11 +49,11 @@
 | [043](043.md) | `Green31.green_31.variants.abelian` | partial |
 | [044](044.md) | `Green31.green_31.variants.sidon_01n` | partial |
 | [045](045.md) | `Green32.green_32` | partial |
-| [046](046.md) | `Green32.green_32.variants.log_regime` | pending |
-| [047](047.md) | `Green33.green_33` | pending |
-| [048](048.md) | `Green36.green_36` | pending |
-| [049](049.md) | `Green36.green_36.variants.cks05` | pending |
-| [050](050.md) | `Green37.green_37` | pending |
+| [046](046.md) | `Green32.green_32.variants.log_regime` | partial |
+| [047](047.md) | `Green33.green_33` | partial |
+| [048](048.md) | `Green36.green_36` | external-negative |
+| [049](049.md) | `Green36.green_36.variants.cks05` | external-negative |
+| [050](050.md) | `Green37.green_37` | written-positive |
 | [051](051.md) | `Green37.green_37_asymptotic` | pending |
 | [052](052.md) | `Green37.green_37_theta` | pending |
 | [053](053.md) | `Green37.green_37_lower_bound` | pending |

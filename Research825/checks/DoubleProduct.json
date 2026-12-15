@@ -1,0 +1,26 @@
+{
+  "file": "batches/009/DoubleProduct.lean",
+  "targets": [
+    "DoubleProduct.flip",
+    "DoubleProduct.obstruction"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "86fa80cdf37536d057d6e767c6b4bdc2e2209f853f5873e556730138d839d977",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'DoubleProduct.flip' does not depend on any axioms\n'DoubleProduct.obstruction' depends on axioms: [propext]\nDoubleProduct.flip {I H : Type} {A B : I → Type} [Add H] [Neg H] (a : (i : I) → A i → H) (b : (i : I) → B i → H)\n  (move : ∀ (x y u v : H), x + -y = u + -v ↔ x + v = u + y) :\n  DoubleProduct.Green a b ↔ DoubleProduct.Cks a fun i y => -b i y\n'DoubleProduct.flip' does not depend on any axioms\nDoubleProduct.obstruction (n m h : Nat) (hn : 1 < n) (cksu : n ^ 8 * m ^ 9 ≤ h ^ 12) (size : n ^ 31 ≤ m ^ 16)\n  (ambient : h ^ 16 ≤ n ^ 33) : False\n'DoubleProduct.obstruction' depends on axioms: [propext]\n",
+  "axioms": {
+    "DoubleProduct.flip": [],
+    "DoubleProduct.obstruction": [
+      "propext"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
