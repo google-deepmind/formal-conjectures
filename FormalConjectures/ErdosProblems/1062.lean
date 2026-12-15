@@ -43,11 +43,10 @@ noncomputable def f (n : ℕ) : ℕ :=
 
 -- TODO: Add erdos_1062.parts.i: How large can $f(n)$ be?
 
-set_option linter.style.formal_proof_palomar false in
 /-- Erdős asked whether the limiting density `f n / n` exists and, if so, whether it is
 irrational. -/
 @[category research solved, question, AMS 11,
-  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/b5f689741f556d956a9b4a018fdee4c1b2f5a935/erdos-1062"]
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000004&version=1"]
 theorem erdos_1062.parts.ii :
     ∃ l, Tendsto (fun n => (f n : ℝ) / n) atTop (𝓝 l) ∧ Irrational l := by
   sorry
