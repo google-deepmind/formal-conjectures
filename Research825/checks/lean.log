@@ -1,44 +1,60 @@
-ℹ [4/28] Replayed Chain
+ℹ [4/38] Replayed Chain
 info: ./././Research/work-algebra/proof/Chain.lean:51:0: 'E677.appendChecked' does not depend on any axioms
 info: ./././Research/work-algebra/proof/Chain.lean:52:0: 'E677.finish' does not depend on any axioms
 info: ./././Research/work-algebra/proof/Chain.lean:53:0: 'E677.not255' does not depend on any axioms
-ℹ [6/28] Replayed Witness
+ℹ [6/38] Replayed Witness
 info: ./././Research/work-algebra/proof/Witness.lean:76:0: 'E677.allChecked' does not depend on any axioms
 info: ./././Research/work-algebra/proof/Witness.lean:77:0: 'E677.eq677' does not depend on any axioms
 info: ./././Research/work-algebra/proof/Witness.lean:78:0: 'E677.counterexample' does not depend on any axioms
 info: ./././Research/work-algebra/proof/Witness.lean:79:0: 'E677.refutation' does not depend on any axioms
-ℹ [9/28] Replayed GreenSearch
+ℹ [9/38] Replayed RedTransfer
+info: ./././batches/002/RedTransfer.lean:31:0: 'RedTransfer.transfer' depends on axioms: [propext, Quot.sound]
+info: ./././batches/002/RedTransfer.lean:32:0: 'RedTransfer.fixedBoard' depends on axioms: [propext, Quot.sound]
+ℹ [11/38] Replayed Cyclic22
+info: ./././batches/002/Cyclic22.lean:79:0: 'Cyclic22.cyclic' does not depend on any axioms
+info: ./././batches/002/Cyclic22.lean:80:0: 'Cyclic22.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [13/38] Replayed RuzsaTransfer
+info: ./././batches/001/RuzsaTransfer.lean:48:0: 'RuzsaTransfer.incompatible' depends on axioms: [propext, Quot.sound]
+info: ./././batches/001/RuzsaTransfer.lean:49:0: 'RuzsaTransfer.exponent100' depends on axioms: [propext, Quot.sound]
+ℹ [14/38] Replayed GreenTransfer
+info: ./././batches/002/GreenTransfer.lean:60:0: 'GreenTransfer.noExponent' depends on axioms: [propext, Quot.sound]
+info: ./././batches/002/GreenTransfer.lean:61:0: 'GreenTransfer.finitePalette' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [16/38] Replayed MixedMasks
+info: ./././batches/002/MixedMasks.lean:91:0: 'MixedMasks.cert21' depends on axioms: [propext]
+info: ./././batches/002/MixedMasks.lean:92:0: 'MixedMasks.cert22' depends on axioms: [propext]
+info: ./././batches/002/MixedMasks.lean:93:0: 'MixedMasks.lower21' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././batches/002/MixedMasks.lean:94:0: 'MixedMasks.lower22' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18/38] Replayed GreenSearch
 info: ./././Research/work-green/GreenSearch.lean:202:0: 'GreenSearch.integer_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././Research/work-green/GreenSearch.lean:203:0: 'GreenSearch.upper_part_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././Research/work-green/GreenSearch.lean:204:0: 'GreenSearch.product_free_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././Research/work-green/GreenSearch.lean:205:0: 'GreenSearch.solution_free_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././Research/work-green/GreenSearch.lean:206:0: 'GreenSearch.interval_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././Research/work-green/GreenSearch.lean:276:0: 'GreenSearch.interval_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [11/28] Replayed Box765
+ℹ [20/38] Replayed Box765
 info: ./././Research/work-finite/Box765.lean:119:0: 'Box765.refutation' depends on axioms: [propext, Quot.sound]
 info: ./././Research/work-finite/Box765.lean:120:0: 'Box765.refutation_fin' depends on axioms: [propext, Quot.sound]
-ℹ [13/28] Replayed Idempotent475
+ℹ [22/38] Replayed Idempotent475
 info: ./././Research/work-kaplansky/Idempotent475.lean:32:0: 'Idempotent475.of_triple' does not depend on any axioms
-ℹ [15/28] Replayed Counting
+ℹ [24/38] Replayed Counting
 info: ./././Research/Family402/Counting.lean:80:0: 'Family402.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././Research/Family402/Counting.lean:81:0: 'Family402.attainment' depends on axioms: [propext, Quot.sound]
-ℹ [17/28] Replayed Block
+ℹ [26/38] Replayed Block
 info: ./././Research/work-wall/Block.lean:40:0: 'WallBlock.lower' does not depend on any axioms
 info: ./././Research/work-wall/Block.lean:41:0: 'WallBlock.sharp' does not depend on any axioms
 info: ./././Research/work-wall/Block.lean:42:0: 'WallBlock.joint' depends on axioms: [propext, Quot.sound]
-ℹ [19/28] Replayed Eleven
+ℹ [28/38] Replayed Eleven
 info: ./././Research/work-wall/Eleven.lean:35:0: 'Eleven.lower685' does not depend on any axioms
 info: ./././Research/work-wall/Eleven.lean:36:0: 'Eleven.upper685' does not depend on any axioms
 info: ./././Research/work-wall/Eleven.lean:62:0: 'Eleven.lower690' does not depend on any axioms
 info: ./././Research/work-wall/Eleven.lean:63:0: 'Eleven.upper690' does not depend on any axioms
-ℹ [21/28] Replayed Residuals
+ℹ [30/38] Replayed Residuals
 info: ./././Research/VisiblyPushdown/Residuals.lean:329:0: 'Residuals.Machine.group_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././Research/VisiblyPushdown/Residuals.lean:362:0: 'Residuals.Machine.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [25/28] Built RuzsaTransfer
-info: ./././batches/001/RuzsaTransfer.lean:48:0: 'RuzsaTransfer.incompatible' depends on axioms: [propext, Quot.sound]
-info: ./././batches/001/RuzsaTransfer.lean:49:0: 'RuzsaTransfer.exponent100' depends on axioms: [propext, Quot.sound]
-ℹ [27/28] Built LadderBound
+ℹ [35/38] Replayed LadderBound
 info: ./././batches/001/LadderBound.lean:54:0: 'LadderBound.checked' does not depend on any axioms
 info: ./././batches/001/LadderBound.lean:55:0: 'LadderBound.sparseArithmetic' depends on axioms: [propext, Quot.sound]
 info: ./././batches/001/LadderBound.lean:56:0: 'LadderBound.transfer' depends on axioms: [propext, Quot.sound]
+ℹ [37/38] Built RedDensity
+info: ./././batches/002/RedDensity.lean:49:0: 'RedDensity.total' depends on axioms: [propext, Quot.sound]
 Build completed successfully.

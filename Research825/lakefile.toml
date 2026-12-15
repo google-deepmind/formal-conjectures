@@ -1,6 +1,6 @@
 name = "formal-conjectures-825"
 version = "0.1.0"
-defaultTargets = ["E677Certificate", "GreenSearch", "Box765", "Idempotent475", "Counting", "Block", "Eleven", "Residuals", "Idempotent", "RuzsaTransfer", "LadderBound"]
+defaultTargets = ["E677Certificate", "RedTransfer", "Cyclic22", "GreenTransfer", "RedDensity", "MixedMasks", "GreenSearch", "Box765", "Idempotent475", "Counting", "Block", "Eleven", "Residuals", "Idempotent", "RuzsaTransfer", "LadderBound"]
 
 [[lean_lib]]
 name = "E677Certificate"
@@ -46,3 +46,23 @@ srcDir = "batches/001"
 [[lean_lib]]
 name = "LadderBound"
 srcDir = "batches/001"
+
+[[lean_lib]]
+name = "MixedMasks"
+srcDir = "batches/002"
+
+[[lean_lib]]
+name = "GreenTransfer"
+srcDir = "batches/002"
+
+[[lean_lib]]
+name = "Cyclic22"
+srcDir = "batches/002"
+
+[[lean_lib]]
+name = "RedTransfer"
+srcDir = "batches/002"
+
+[[lean_lib]]
+name = "RedDensity"
+srcDir = "batches/002"

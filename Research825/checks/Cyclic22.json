@@ -1,0 +1,39 @@
+{
+  "file": "batches/002/Cyclic22.lean",
+  "targets": [
+    "Cyclic22.cyclic",
+    "Cyclic22.base_separation",
+    "Cyclic22.digits_separate",
+    "Cyclic22.interval"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "one source and the named declarations, not the project or statement fidelity",
+  "sha256": "d956c9268d2b1bff93551872c49cc8cc887b4ce124df24c8d7b9c4b2ec7682fc",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Cyclic22.cyclic' does not depend on any axioms\n'Cyclic22.interval' depends on axioms: [propext, Classical.choice, Quot.sound]\nCyclic22.cyclic : ((List.range 22).all fun x => (List.range 21).all fun i => Cyclic22.check x (i + 1)) = true\n'Cyclic22.cyclic' does not depend on any axioms\nCyclic22.base_separation : ∀ (x d : Nat),\n  Cyclic22.base x = Cyclic22.base (x + 3 * d) → Cyclic22.base (x + d) = Cyclic22.base (x + 2 * d) → d % 22 = 0\n'Cyclic22.base_separation' depends on axioms: [propext, Quot.sound]\nCyclic22.digits_separate : ∀ (s x d : Nat),\n  0 < d →\n    d < 22 ^ s →\n      ¬(Cyclic22.digits s x = Cyclic22.digits s (x + 3 * d) ∧ Cyclic22.digits s (x + d) = Cyclic22.digits s (x + 2 * d))\n'Cyclic22.digits_separate' depends on axioms: [propext, Classical.choice, Quot.sound]\nCyclic22.interval : ∀ (s N : Nat),\n  N ≤ 22 ^ s → ∃ χ, ∀ (n d : Nat), 1 ≤ n → 1 ≤ d → n + 3 * d ≤ N → ¬(χ n = χ (n + 3 * d) ∧ χ (n + d) = χ (n + 2 * d))\n'Cyclic22.interval' depends on axioms: [propext, Classical.choice, Quot.sound]\n\n",
+  "axioms": {
+    "Cyclic22.cyclic": [],
+    "Cyclic22.base_separation": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Cyclic22.digits_separate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Cyclic22.interval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

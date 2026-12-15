@@ -6,6 +6,10 @@ The following rows have an argument or counterexample. These results include rep
 |---:|---|---|
 | [006](catalog/GreensOpenProblems/006.md) | external-positive | [Two deductions from OpenAI’s progression results give the logarithmic saving. The external proof was not rebuilt here.](batches/001/006.md) |
 | [009](catalog/GreensOpenProblems/009.md) | external-negative | [Cinna Davis’s project reports examples below every fixed power. The local Lean proof checks a conditional deduction at exponent 100.](batches/001/009.md) |
+| [010](catalog/GreensOpenProblems/010.md) | external-negative | [Cinna Davis’s construction beats each fixed real exponent. Lean checks the discrete implication for an unbounded family.](batches/002/010.md) |
+| [011](catalog/GreensOpenProblems/011.md) | external-positive | [Davis’s external coloring theorem implies subpolynomial growth. A separate Lean construction gives a fixed-power bound.](batches/002/011.md) |
+| [012](catalog/GreensOpenProblems/012.md) | external-positive | [Kitamura’s external explicit coloring. Local checks cover red triples and selected blue differences on the fixed board.](batches/002/012.md) |
+| [013](catalog/GreensOpenProblems/013.md) | external-positive | [Nahmias reports W(3,21) = 416. The lower bound passed Lean here. The upper bound relies on external SAT checks.](batches/002/013.md) |
 | [158](catalog/Mathoverflow/158.md) | written-negative | [Reconstruction of Peter Lim’s planar counterexample.](Research/work-group/MathOverflow235893.md) |
 | [209](catalog/Other/209.md) | lean-negative | [Finite magma of order 377 reported by lukasimons. The universal implication fails. Checked in standalone Lean.](Research/work-algebra/proof/README.md) |
 | [259](catalog/Paper/259.md) | external-positive | [Han Wu’s external proof of the minimum. The target was compared and the result checked locally through size four.](Research/Knuth/README.md) |
@@ -35,6 +39,6 @@ The following rows have an argument or counterexample. These results include rep
 
 [Cases by collection](Research/Cases.md) covers compact group actions, rational power series, explicit unforced flows, mutually unbiased bases and code dimensions. [Graph enumeration](Research/work-wall/Small.md) gives exact finite checks for 14 statements, with additional parameter ranges for the quartile estimates. [The triangle count argument](Research/work-wall/WOW384b.md) gives an absolute threshold and a separate cut bound. [Stable marriage](Research/Knuth/README.md) and [arithmetic sums](Research/Theta/README.md) distinguish the general external results from the finite checks here.
 
-[Batch 001](batches/001/README.md) covers rows 005–009. [Green problems](Research/work-green/README.md) covers rows 001–004 and 021. In particular, the interval case of row 001 has a kernel-checked sharp bound. [Kourovka and MathOverflow](Research/work-group/NOTES.md) covers rows 130–147 and 150–162. The computation for row 155 rules out windows inside a three-by-three square. Rows 160 and 161 have equivalent limits. The general claims in these examples remain unresolved here.
+[Batch 002](batches/002/README.md) covers rows 010–014. [Batch 001](batches/001/README.md) covers rows 005–009. [Green problems](Research/work-green/README.md) covers rows 001–004 and 021. In particular, the interval case of row 001 has a kernel-checked sharp bound. [Kourovka and MathOverflow](Research/work-group/NOTES.md) covers rows 130–147 and 150–162. The computation for row 155 rules out windows inside a three-by-three square. Rows 160 and 161 have equivalent limits. The general claims in these examples remain unresolved here.
 
 See the [independent review](Research/work-referee/README.md) and [all 825 records](index.csv) for the exact statements.

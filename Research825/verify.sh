@@ -22,4 +22,11 @@ c++ -std=c++17 -O3 -Wall -Wextra -pedantic Research/Knuth/exact.cpp -o "$tmpdir/
 c++ -std=c++17 -O3 -Wall -Wextra -pedantic Research/work-wall/small.cpp -o "$tmpdir/small"
 "$tmpdir/small"
 (cd batches/001 && python3 ulam.py && python3 plane.py && python3 ladder.py)
-echo "All finite replays completed."
+(cd batches/002 && python3 green13.py && python3 board.py && python3 waerden.py)
+if [ "${FULL_DENSITY:-0}" = 1 ]; then
+  c++ -std=c++17 -O3 -Wall -Wextra -pedantic batches/002/threshold.cpp -o "$tmpdir/threshold"
+  "$tmpdir/threshold" > "$tmpdir/threshold.log"
+  cmp checks/threshold.log "$tmpdir/threshold.log"
+  tail -n 2 "$tmpdir/threshold.log"
+fi
+echo "Requested finite replays completed."

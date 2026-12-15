@@ -1,0 +1,73 @@
+{
+  "file": "batches/002/MixedMasks.lean",
+  "targets": [
+    "MixedMasks.starts_of_run",
+    "MixedMasks.exclude",
+    "MixedMasks.sound",
+    "MixedMasks.cert21",
+    "MixedMasks.cert22",
+    "MixedMasks.witness21",
+    "MixedMasks.witness22",
+    "MixedMasks.lower",
+    "MixedMasks.lower21",
+    "MixedMasks.lower22"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "one source and the named declarations, not the project or statement fidelity",
+  "sha256": "95bc5b1bd91af1e3103900ef8fa9aaeb67be7e87af352d190278a09fbdab4d25",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'MixedMasks.cert21' depends on axioms: [propext]\n'MixedMasks.cert22' depends on axioms: [propext]\n'MixedMasks.lower21' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MixedMasks.lower22' depends on axioms: [propext, Classical.choice, Quot.sound]\n@MixedMasks.starts_of_run : ∀ {mask d a : Nat} (k : Nat),\n  (∀ (i : Nat), i ≤ k → mask.testBit (a + i * d) = true) → (MixedMasks.starts mask d k).testBit a = true\n'MixedMasks.starts_of_run' depends on axioms: [propext, Quot.sound]\n@MixedMasks.exclude : ∀ {mask n k : Nat},\n  0 < k → MixedMasks.check mask n k = true → ¬MixedMasks.Run mask.testBit n k true\n'MixedMasks.exclude' depends on axioms: [propext, Quot.sound]\n@MixedMasks.sound : ∀ {red n k : Nat}, 0 < k → MixedMasks.valid red n k = true → MixedMasks.Good n (k + 1) red.testBit\n'MixedMasks.sound' depends on axioms: [propext, Classical.choice, Quot.sound]\nMixedMasks.cert21 : MixedMasks.valid MixedMasks.red21 415 20 = true\n'MixedMasks.cert21' depends on axioms: [propext]\nMixedMasks.cert22 : MixedMasks.valid MixedMasks.red22 463 21 = true\n'MixedMasks.cert22' depends on axioms: [propext]\nMixedMasks.witness21 : MixedMasks.Good 415 21 MixedMasks.red21.testBit\n'MixedMasks.witness21' depends on axioms: [propext, Classical.choice, Quot.sound]\nMixedMasks.witness22 : MixedMasks.Good 463 22 MixedMasks.red22.testBit\n'MixedMasks.witness22' depends on axioms: [propext, Classical.choice, Quot.sound]\n@MixedMasks.lower : ∀ {n r : Nat} {c : Nat → Bool},\n  MixedMasks.Good n r c → ∀ {m : Nat}, MixedMasks.Forces m r → n + 1 ≤ m\n'MixedMasks.lower' depends on axioms: [propext, Quot.sound]\n@MixedMasks.lower21 : ∀ {m : Nat}, MixedMasks.Forces m 21 → 416 ≤ m\n'MixedMasks.lower21' depends on axioms: [propext, Classical.choice, Quot.sound]\n@MixedMasks.lower22 : ∀ {m : Nat}, MixedMasks.Forces m 22 → 464 ≤ m\n'MixedMasks.lower22' depends on axioms: [propext, Classical.choice, Quot.sound]\n\n",
+  "axioms": {
+    "MixedMasks.starts_of_run": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MixedMasks.exclude": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MixedMasks.sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MixedMasks.cert21": [
+      "propext"
+    ],
+    "MixedMasks.cert22": [
+      "propext"
+    ],
+    "MixedMasks.witness21": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MixedMasks.witness22": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MixedMasks.lower": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MixedMasks.lower21": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MixedMasks.lower22": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

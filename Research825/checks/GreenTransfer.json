@@ -1,0 +1,33 @@
+{
+  "file": "batches/002/GreenTransfer.lean",
+  "targets": [
+    "GreenTransfer.weaker",
+    "GreenTransfer.noExponent",
+    "GreenTransfer.finitePalette"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "one source and the named declarations, not the project or statement fidelity",
+  "sha256": "1017c19d9ecae579672d4127a66df0b976168a519edeac42048b5b109d1ce613",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'GreenTransfer.noExponent' depends on axioms: [propext, Quot.sound]\n'GreenTransfer.finitePalette' depends on axioms: [propext, Classical.choice, Quot.sound]\n@GreenTransfer.weaker : ∀ {W : Nat → Type} (size count : (n : Nat) → W n → Nat) (uniform : (n : Nat) → W n → Nat → Prop)\n  {b m : Nat}, RuzsaTransfer.Lower size count uniform b → b ≤ m → RuzsaTransfer.Lower size count uniform m\n'GreenTransfer.weaker' does not depend on any axioms\n@GreenTransfer.noExponent : ∀ {W : Nat → Type} (size count : (n : Nat) → W n → Nat)\n  (uniform : (n : Nat) → W n → Nat → Prop),\n  (∀ (b : Nat), ∃ m, m ≥ b ∧ RuzsaTransfer.Upper size count uniform m) → ¬∃ b, RuzsaTransfer.Lower size count uniform b\n'GreenTransfer.noExponent' depends on axioms: [propext, Quot.sound]\n@GreenTransfer.finitePalette : ∀ {N K : Nat},\n  1 ≤ N →\n    ∀ (χ : Int → Nat),\n      (∀ (x : Int), 1 ≤ x → x ≤ ↑N → χ x < K) →\n        GreenTransfer.UniquePair N χ →\n          ∃ c, ∀ (n d : Nat), 1 ≤ n → 1 ≤ d → n + 3 * d ≤ N → ¬(c n = c (n + 3 * d) ∧ c (n + d) = c (n + 2 * d))\n'GreenTransfer.finitePalette' depends on axioms: [propext, Classical.choice, Quot.sound]\n\n",
+  "axioms": {
+    "GreenTransfer.weaker": [],
+    "GreenTransfer.noExponent": [
+      "Quot.sound",
+      "propext"
+    ],
+    "GreenTransfer.finitePalette": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

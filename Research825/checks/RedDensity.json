@@ -1,0 +1,44 @@
+{
+  "file": "batches/002/RedDensity.lean",
+  "targets": [
+    "RedDensity.split",
+    "RedDensity.liftRun",
+    "RedDensity.restrict",
+    "RedDensity.join",
+    "RedDensity.total"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "one source and the named declarations, not the project or statement fidelity",
+  "sha256": "b4b046d1f27f338f853550dd2ffd3cacade1bcb4a4366f90230a4490797aa361",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'RedDensity.total' depends on axioms: [propext, Quot.sound]\nRedDensity.split : ∀ (c : Nat → Bool) (x y : Nat),\n  RedDensity.reds c (x + y) = RedDensity.reds c x + RedDensity.reds (RedDensity.shift c x) y\n'RedDensity.split' depends on axioms: [propext]\n@RedDensity.liftRun : ∀ {c : Nat → Bool} {x m n k : Nat} {b : Bool},\n  x + m ≤ n → MixedMasks.Run (RedDensity.shift c x) m k b → MixedMasks.Run c n k b\n'RedDensity.liftRun' depends on axioms: [propext, Quot.sound]\n@RedDensity.restrict : ∀ {c : Nat → Bool} {x m n r : Nat},\n  x + m ≤ n → MixedMasks.Good n r c → MixedMasks.Good m r (RedDensity.shift c x)\n'RedDensity.restrict' depends on axioms: [propext, Quot.sound]\n@RedDensity.join : ∀ {r m n a b : Nat},\n  RedDensity.WindowBound r m a → RedDensity.WindowBound r n b → RedDensity.WindowBound r (m + n) (a + b)\n'RedDensity.join' depends on axioms: [propext, Quot.sound]\nRedDensity.total : RedDensity.WindowBound 22 232 16 → RedDensity.WindowBound 22 464 32\n'RedDensity.total' depends on axioms: [propext, Quot.sound]\n\n",
+  "axioms": {
+    "RedDensity.split": [
+      "propext"
+    ],
+    "RedDensity.liftRun": [
+      "Quot.sound",
+      "propext"
+    ],
+    "RedDensity.restrict": [
+      "Quot.sound",
+      "propext"
+    ],
+    "RedDensity.join": [
+      "Quot.sound",
+      "propext"
+    ],
+    "RedDensity.total": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

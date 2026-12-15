@@ -13,11 +13,11 @@
 | [007](007.md) | `Green9.green_9_iii` | partial |
 | [008](008.md) | `Green12.green_12` | partial |
 | [009](009.md) | `Green13.green_13` | external-negative |
-| [010](010.md) | `Green13.green_13.variants.some_exponent` | pending |
-| [011](011.md) | `Green13.green_13.variants.symmetricColouringConjecture` | pending |
-| [012](012.md) | `Green14.green_14_variant_2r2` | pending |
-| [013](013.md) | `Green14.W_3_21_eq` | pending |
-| [014](014.md) | `Green14.W_3_22_eq` | pending |
+| [010](010.md) | `Green13.green_13.variants.some_exponent` | external-negative |
+| [011](011.md) | `Green13.green_13.variants.symmetricColouringConjecture` | external-positive |
+| [012](012.md) | `Green14.green_14_variant_2r2` | external-positive |
+| [013](013.md) | `Green14.W_3_21_eq` | external-positive |
+| [014](014.md) | `Green14.W_3_22_eq` | partial |
 | [015](015.md) | `Green14.W_3_23_eq` | pending |
 | [016](016.md) | `Green14.W_3_24_eq` | pending |
 | [017](017.md) | `Green14.W_3_25_eq` | pending |

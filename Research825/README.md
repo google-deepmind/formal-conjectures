@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 15 December 2026
 
-**26 proposed answers** comprise 13 affirmative answers and 13 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 70 statements have partial results or first-pass notes. The remaining 729 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**30 proposed answers** comprise 16 affirmative answers and 14 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 71 statements have partial results or first-pass notes. The remaining 724 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 002 · Green 13 and 14](batches/002/README.md) records four external answers. [Row 014](batches/002/014.md) gives a Lean lower bound and finite restrictions on any counterexample at length 464.
 - [Batch 001 · Green 7, 9, 12 and 13](batches/001/README.md) contains five records, two external answers and three partial results. The [queue](batches/state.json) tracks the next five IDs. [DeepMind PR 10592](https://github.com/google-deepmind/formal-conjectures/pull/10592) proposes the reference for Green 13.
 - [209 · Finite magma](Research/work-algebra/proof/README.md) gives a separate Lean certificate for the order-377 example of lukasimons. The [Lean 4.35.0 submission branch](https://github.com/AItoBit/Formal-Conjectures-825/tree/fa808f5afb89ff3f586fc25fbef218e385816383) passed the [full mechanical preflight](https://github.com/AItoBit/Formal-Conjectures-825/actions/runs/49497794195). The [report excerpt](checks/palomar209.json) records acceptance by Lean, con-ron and NanoDa. A preflight does not create a registry entry.
 - [775 · Group languages](Research/VisiblyPushdown/README.md) includes a complete standalone formal proof by a common suffix and a finite automaton. The same file passed Lean 4.16.0 and 4.35.0.
@@ -22,7 +23,7 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 
 | Collection | Statements | With notes or results | Pending |
 |---|---:|---:|---:|
-| [Green's Open Problems](catalog/GreensOpenProblems/README.md) | 127 | 10 | 117 |
+| [Green's Open Problems](catalog/GreensOpenProblems/README.md) | 127 | 15 | 112 |
 | [Hilbert Problems](catalog/HilbertProblems/README.md) | 2 | 2 | 0 |
 | [Kourovka Notebook](catalog/Kourovka/README.md) | 18 | 18 | 0 |
 | [LittProblems](catalog/LittProblems/README.md) | 2 | 2 | 0 |
@@ -34,7 +35,7 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [Wikipedia](catalog/Wikipedia/README.md) | 365 | 1 | 364 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 9 | 122 |
-| **Total** | **825** | **96** | **729** |
+| **Total** | **825** | **101** | **724** |
 
 ## Reproduce
 

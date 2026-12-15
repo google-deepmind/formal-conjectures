@@ -1,0 +1,30 @@
+{
+  "file": "batches/002/RedTransfer.lean",
+  "targets": [
+    "RedTransfer.transfer",
+    "RedTransfer.fixedBoard"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "one source and the named declarations, not the project or statement fidelity",
+  "sha256": "1d287a4230816650a7621ce08a312ee225ed84dd3d5b3f138951aa6642e55027",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'RedTransfer.transfer' depends on axioms: [propext, Quot.sound]\n'RedTransfer.fixedBoard' depends on axioms: [propext, Quot.sound]\n@RedTransfer.transfer : ∀ {X S : Type} (mem : X → S → Prop) (ap : S → Nat → Prop) (r : Nat) (red : X → Bool),\n  RedTransfer.NoBadSet mem ap r red ↔ RedTransfer.NoBadColouring mem ap r (RedTransfer.colour red)\n'RedTransfer.transfer' depends on axioms: [propext, Quot.sound]\n@RedTransfer.fixedBoard : ∀ {X S : Type} (mem : X → S → Prop) (ap : S → Nat → Prop) (red : X → Bool),\n  RedTransfer.NoBadSet mem ap 177147 red → RedTransfer.NoBadColouring mem ap 177147 (RedTransfer.colour red)\n'RedTransfer.fixedBoard' depends on axioms: [propext, Quot.sound]\n\n",
+  "axioms": {
+    "RedTransfer.transfer": [
+      "Quot.sound",
+      "propext"
+    ],
+    "RedTransfer.fixedBoard": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
