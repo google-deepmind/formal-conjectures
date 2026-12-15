@@ -85,7 +85,8 @@ Erdős and Selfridge proved $h(n)>(3-o(1))n$.
 [ErPo80, (19), p. 159] states this as $\limsup h(n)/n \geq 3$, that is, it holds for infinitely
 many $n$. We state that form.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000013"]
 theorem erdos_860.variants.erdos_selfridge_lower :
     ∀ ε > (0 : ℝ), ∃ᶠ n : ℕ in atTop, (3 - ε) * n ≤ (h n : ℝ) := by
   sorry
