@@ -134,13 +134,18 @@ theorem erdos_74 : ¬ ∀ f : ℕ → ℕ, Tendsto f atTop atTop →
     ∀ n, G.maxSubgraphEdgeDistToBipartite n ≤ f n) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Is there a graph of infinite chromatic number such that every finite subgraph on $n$
 vertices can be made bipartite by deleting at most $\sqrt{n}$ edges?
+
+The answer is no. The proof by `preternatural-tocsin` shows that this deletion bound
+implies finite chromatic number.
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://github.com/lefttosolve2/open-math-agents/blob/d397841e12c3628322f4ff86b167f853e61d3182/proofs/Erdos74.erdos_74.variants.sqrt.lean#L2393"]
 theorem erdos_74.variants.sqrt :
-    ∃ (V : Type u) (G : SimpleGraph V), G.chromaticNumber = ⊤ ∧
+    ¬ ∃ (V : Type u) (G : SimpleGraph V), G.chromaticNumber = ⊤ ∧
     ∀ n, G.maxSubgraphEdgeDistToBipartite n ≤ (n : ℝ).sqrt := by
   sorry
 
