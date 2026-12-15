@@ -20,7 +20,18 @@ public import FormalConjecturesUtil
 /-!
 # Lonely runner conjecture
 
-*Reference:* [Wikipedia](https://en.wikipedia.org/wiki/Lonely_runner_conjecture)
+*References:*
+- [Wikipedia](https://en.wikipedia.org/wiki/Lonely_runner_conjecture)
+- T. Tao, *Some remarks on the lonely runner conjecture*, Contrib. Discrete Math. 13 (2018), 1–31.
+- V. Bonfioli, *The lonely runner conjecture for eight and nine runners: a kernel-checked proof*,
+  https://github.com/ElVec1o/lonely-runner-eight-and-nine-runners,
+  doi:10.5281/zenodo.24359604 (2026) (formalizing Rosenfeld, arXiv:2509.14111 and arXiv:2512.01912,
+  and Trakulthongchai, arXiv:2511.22427).
+- Y. Zhang, *Tight instances of the lonely runner conjecture: one-entry modifications and the
+  growth of speeds*, arXiv:2608.13599 (2026).
+- D. H. Silver, *Unconditional computer-assisted proofs and Lean 4 verification of the lonely
+  runner conjecture up to 18 runners*, https://github.com/silverdavi/lonely-runner,
+  doi:10.5281/zenodo.24641893 (2026).
 -/
 
 @[expose] public section
@@ -77,6 +88,90 @@ theorem lonely_runner_conjecture.variants.tao_2017 :
           ((1 : ℝ) / (2 * (n : ℝ))
             + c * Real.log (n : ℝ) /
                 ((n : ℝ) ^ 2 * (Real.log (Real.log (n : ℝ))) ^ 2))) := by
+  sorry
+
+/-
+## Solved finite runner counts and general-n families
+-/
+
+/--
+**Up to five runners (`n ≤ 4` nonzero speeds; Betke–Wills 1972, Cusick 1973, Bienia et al. 1998).**
+Proved unconditionally in Lean 4 (`SmallLRC.lean`, `LRC4.lean`; doi:10.5281/zenodo.24641893).
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000046"]
+theorem lonely_runner_conjecture.variants.up_to_five_runners (n : ℕ) (hn : 1 ≤ n) (hle : n ≤ 4) :
+    deltaGap n ≥ 1 / ((n : ℝ) + 1) := by
+  sorry
+
+/--
+**Up to eighteen runners (`n ≤ 17` nonzero speeds; Silver 2026, doi:10.5281/zenodo.24641893).**
+Unconditional Lean 4 proofs cover `1 ≤ n ≤ 7` in `silverdavi/lonely-runner` (`SmallLRC.lean`,
+`LRC4.lean`–`LRC7.lean`) and `n = 7, 8` (eight and nine runners) in Bonfioli's formalization
+(`ElVec1o/lonely-runner-eight-and-nine-runners`, doi:10.5281/zenodo.24359604, formalizing
+Rosenfeld arXiv:2509.14111, Trakulthongchai arXiv:2511.22427, and Rosenfeld arXiv:2512.01912).
+In `silverdavi/lonely-runner`, cases `8 ≤ n ≤ 17` are proved by a computer-assisted prime sieve
+with forced divisors $D_{16} = 882{,}161{,}280$ and $D_{17} = 1{,}764{,}322{,}560$ and open
+prime-gate certificates; the Lean 4 master theorems for `8 ≤ n ≤ 17` take those externally checked
+certificates and geometry-of-numbers inputs as hypotheses.
+-/
+@[category research solved, AMS 5 11]
+theorem lonely_runner_conjecture.variants.up_to_eighteen_runners
+    (n : ℕ) (hn : 1 ≤ n) (hle : n ≤ 17) :
+    deltaGap n ≥ 1 / ((n : ℝ) + 1) := by
+  sorry
+
+/--
+**Prime-reflection bounded-speed theorem (Silver 2026, `BoundedLRC.lean`).**
+Whenever $q$ is prime with $3n + 4 \le 2q$ and $q \le 2n + 1$, every $n$-tuple of distinct
+velocities in $\{1, \dots, q - 1\}$ satisfies `deltaTuple v ≥ 1 / (n + 1)`. Combined with prime-gap
+bounds, this proves the lonely runner conjecture whenever all speeds are at most $1.9 n$.
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000046"]
+theorem lonely_runner_conjecture.variants.prime_reflection {n q : ℕ} (hq : q.Prime)
+    (hq_lo : 3 * n + 4 ≤ 2 * q) (hq_hi : q ≤ 2 * n + 1)
+    (v : Fin n ↪ ℤ) (hv : ∀ i, 1 ≤ v i ∧ v i ≤ (q : ℤ) - 1) :
+    deltaTuple v ≥ 1 / ((n : ℝ) + 1) := by
+  sorry
+
+/--
+**Bounded speeds `max v ≤ 1.9 n` (Silver 2026, doi:10.5281/zenodo.24641893).**
+Every $n$-tuple ($n \ge 1$) of distinct positive integer velocities bounded by $1.9 n$ satisfies
+`deltaTuple v ≥ 1 / (n + 1)`.
+-/
+@[category research solved, AMS 5 11]
+theorem lonely_runner_conjecture.variants.bounded_one_point_nine {n : ℕ} (hn : 1 ≤ n)
+    (v : Fin n ↪ ℤ) (hpos : ∀ i, 0 < v i)
+    (hbound : ∀ i, (v i : ℝ) ≤ (19 / 10 : ℝ) * (n : ℝ)) :
+    deltaTuple v ≥ 1 / ((n : ℝ) + 1) := by
+  sorry
+
+/--
+**Resolution of Zhang's Question 8.4 (arXiv:2608.13599; Silver 2026, `DeletionLRC.lean`).**
+Does deleting speed $r \in \{1, \dots, n - 1\}$ from $\{1, \dots, n\}$ strictly raise the maximum
+loneliness above $1 / n$ for every $n \ge 3$? Answered affirmatively and proved unconditionally in
+Lean 4.
+-/
+@[category research solved, question, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000046"]
+theorem lonely_runner_conjecture.variants.zhang_question_8_4 :
+    ∀ n r : ℕ, 3 ≤ n → 1 ≤ r → r ≤ n - 1 →
+      ∃ t : AddCircle (1 : ℝ), ∀ i ∈ (Finset.Icc 1 n).erase r,
+        (1 : ℝ) / (n : ℝ) < dist ((i : ℤ) • t : AddCircle (1 : ℝ)) 0 := by
+  sorry
+
+/--
+**Arbitrary two-entry modifications of `{1, ..., n}` (Silver 2026, doi:10.5281/zenodo.24641893).**
+Every $n$-element set of positive integer velocities sharing at least $n - 2$ elements with
+$\{1, \dots, n\}$ satisfies the lonely runner conjecture.
+-/
+@[category research solved, AMS 5 11]
+theorem lonely_runner_conjecture.variants.two_entry_modifications {n : ℕ}
+    (s : Finset ℕ) (hcard : s.card = n) (hpos : ∀ v ∈ s, 0 < v)
+    (hinter : n - 2 ≤ (s ∩ Finset.Icc 1 n).card) :
+    ∃ t : AddCircle (1 : ℝ), ∀ v ∈ s,
+      1 / ((n : ℝ) + 1) ≤ dist ((v : ℤ) • t : AddCircle (1 : ℝ)) 0 := by
   sorry
 
 end LonelyRunnerConjecture

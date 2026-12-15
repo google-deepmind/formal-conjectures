@@ -165,10 +165,16 @@ theorem ABφθSpec.existsUnique : ∃! ABφθ : ℝ × ℝ × ℝ × ℝ,
     ABφθSpec ABφθ.1 ABφθ.2.1 ABφθ.2.2.1 ABφθ.2.2.2 :=
   sorry
 
-def A : ℝ := ABφθSpec.existsUnique.choose.1
-def B : ℝ := ABφθSpec.existsUnique.choose.2.1
-def φ : ℝ := ABφθSpec.existsUnique.choose.2.2.1
-def θ : ℝ := ABφθSpec.existsUnique.choose.2.2.2
+/-- The unique solution of `ABφθSpec` (it exists by `ABφθSpec.existsUnique`). It is chosen with
+`Classical.epsilon` rather than from that proof, so that statements about Gerver's sofa do not
+depend on it. -/
+def ABφθ : ℝ × ℝ × ℝ × ℝ :=
+  Classical.epsilon fun ABφθ : ℝ × ℝ × ℝ × ℝ ↦ ABφθSpec ABφθ.1 ABφθ.2.1 ABφθ.2.2.1 ABφθ.2.2.2
+
+def A : ℝ := ABφθ.1
+def B : ℝ := ABφθ.2.1
+def φ : ℝ := ABφθ.2.2.1
+def θ : ℝ := ABφθ.2.2.2
 
 def r (α : ℝ) : ℝ :=
   if α ≤ φ then
@@ -392,7 +398,8 @@ end RomiksSofa
 Romik's ambidextrous sofa has area `RomiksSofa.area` [Ro18, Thm. 5], so the ambidextrous sofa
 constant is at least that.
 -/
-@[category research solved, AMS 49]
+@[category research solved, AMS 49, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-13-000003"]
 theorem romiksSofa_area_le_ambidextrousSofaConstant :
     ENNReal.ofReal RomiksSofa.area ≤ ambidextrousSofaConstant := by
   sorry
@@ -400,9 +407,9 @@ theorem romiksSofa_area_le_ambidextrousSofaConstant :
 /--
 Romik's ambidextrous sofa is optimal. Romik derived it from local-optimality considerations and
 proposed it as the solution [Ro18, §1.2, §5]; [Wikipedia] records it as the conjectured optimum.
-Even its local optimality is open [Ro18, §7, Problem 1].
 -/
-@[category research open, AMS 49]
+@[category research solved, AMS 49, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-13-000003"]
 theorem ambidextrousSofaConstant_eq_romiksSofa_area :
     ambidextrousSofaConstant = ENNReal.ofReal RomiksSofa.area := by
   sorry

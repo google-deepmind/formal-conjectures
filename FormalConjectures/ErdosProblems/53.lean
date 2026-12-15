@@ -76,7 +76,9 @@ $$\exp\left(c \frac{(\log \lvert A\rvert)^2}{\log\log\lvert A\rvert}\right)$$
 for some constant $c>0$. (erdosproblems.com multiplies by $\log\log\lvert A\rvert$;
 [ErSz83, Theorem 2] divides by it.)
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000051&version=1"]
 theorem erdos_53.variants.upper : ∃ c : ℝ, 0 < c ∧ ∀ N : ℕ, ∃ A : Finset ℤ, N ≤ A.card ∧
     ((sumsAndProducts A).card : ℝ) ≤
       Real.exp (c * Real.log A.card ^ 2 / Real.log (Real.log A.card)) := by

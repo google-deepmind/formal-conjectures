@@ -74,10 +74,13 @@ def HasNUnitDistanceProperty (n : ℕ) (A : Finset ℝ²) : Prop :=
 
 /--
 Does every convex polygon have a vertex with no other 4 vertices equidistant from it?
+
+The answer is no. For all large $n$ there is a convex polygon with $n$ vertices such that every
+vertex has $\gg \log\log n$ vertices at distance $1$. See the reference above.
 -/
-@[category research open, question, AMS 52]
+@[category research solved, question, AMS 52]
 theorem erdos_97 :
-    ∀ A : Finset ℝ², A.Nonempty → ConvexIndep A → ¬HasNEquidistantProperty 4 A := by
+    ¬ ∀ A : Finset ℝ², A.Nonempty → ConvexIndep A → ¬HasNEquidistantProperty 4 A := by
   sorry
 
 /--
@@ -89,28 +92,23 @@ Danzer's construction is explained in [Er87b].
 [Er46b] Erdős, P., _On sets of distances of $n$ points_. Amer. Math. Monthly (1946), 248-250.
 [Er87b] Erdős, P., _Some combinatorial and metric problems in geometry_. Intuitive geometry (Siófok, 1985), 167-177.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000088"]
 theorem erdos_97.variants.three_equidistant :
     ∃ A : Finset ℝ², A.Nonempty ∧ ConvexIndep A ∧ HasNEquidistantProperty 3 A := by
-  let A₁ : ℝ² := !₂[(-√3), -1]
-  let A₂ : ℝ² := !₂[(√3), -1]
-  let A₃ : ℝ² := !₂[0, 2]
-  let B₁ : ℝ² := !₂[(-8991 / 10927 * √3), -26503 / 10927]
-  let B₂ : ℝ² := !₂[(17747 / 10927 * √3), -235 / 10927]
-  let B₃ : ℝ² := !₂[(-8756 / 10927 * √3), 26738 / 10927]
-  let C₁ : ℝ² := !₂[(-10753 / 18529 * √3), -44665 / 18529]
-  let C₂ : ℝ² := !₂[(27709 / 18529 * √3), 6203 / 18529]
-  let C₃ : ℝ² := !₂[(-16956 / 18529 * √3), 38462 / 18529]
-  use {A₁, A₂, A₃, B₁, B₂, B₃, C₁, C₂, C₃}
   sorry
 
 /--
 Erdős also conjectured that there is a $k$ for which every convex polygon has a vertex
 with no other $k$ vertices equidistant from it.
+
+This is false by the same result. For every $k$ there is a convex polygon in which every vertex
+has at least $k$ vertices at distance $1$.
 -/
-@[category research open, question, AMS 52]
+@[category research solved, question, AMS 52]
 theorem erdos_97.variants.k_equidistant :
-    ∃ k : ℕ, ∀ A : Finset ℝ², A.Nonempty → ConvexIndep A → ¬HasNEquidistantProperty k A := by
+    ¬ ∃ k : ℕ, ∀ A : Finset ℝ², A.Nonempty → ConvexIndep A → ¬HasNEquidistantProperty k A := by
   sorry
 
 /--

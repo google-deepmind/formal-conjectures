@@ -83,7 +83,8 @@ theorem green_21 : ∃ B : ℕ → ℕ, ∀ (k : ℕ) (a : Fin k → ℤ),
 The answer was shown to be affirmative for $k = 3$ by Fox and Kleitman [FoKl06], who showed that
 $c(a_1, a_2, a_3) \leq 24$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000031&version=1"]
 theorem green_21.variants.fox_kleitman (a : Fin 3 → ℤ) (ha : ¬ RadoCondition a) :
     minColours a ≤ 24 := by
   sorry
@@ -147,11 +148,12 @@ $a_1x_1 + \cdots + a_kx_k = 0$ satisfy $x_i \equiv 0 \pmod{2^{r-d}}$ for all $i 
 Milićević remarks that, if true, this would imply the Rado boundedness conjecture by a
 compactness argument.
 -/
-@[category research open, AMS 5 11]
-theorem green_21.variants.milicevic : ∀ k : ℕ, ∃ K : ℕ, ∀ r : ℕ, 0 < r →
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000030&version=1"]
+theorem green_21.variants.milicevic : ¬ (∀ k : ℕ, ∃ K : ℕ, ∀ r : ℕ, 0 < r →
     ∀ a : Fin k → ZMod (2 ^ r), ∃ col : ZMod (2 ^ r) → Fin K,
       ∀ x : Fin k → ZMod (2 ^ r), (∀ i j, col (x i) = col (x j)) →
-        ∑ i, a i * x i = 0 → ∀ i, 2 ^ (r - maxDepth a) ∣ (x i).val := by
+        ∑ i, a i * x i = 0 → ∀ i, 2 ^ (r - maxDepth a) ∣ (x i).val) := by
   sorry
 
 /--

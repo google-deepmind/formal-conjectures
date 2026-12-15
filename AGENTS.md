@@ -3,6 +3,13 @@
 Formal Conjectures states open mathematical problems in Lean 4. It is a statement
 repository, not a proof repository: almost every problem is `sorry`.
 
+**Do not add solved problems from arXiv (`FormalConjectures/Arxiv`), the OEIS
+(`FormalConjectures/OEIS`), or MathOverflow (`FormalConjectures/Mathoverflow`). New
+additions of solved problems from these sources are out of scope, even if they were settled
+recently; add only open problems.** Solved statements belong here only as variants alongside
+an open conjecture in the same file, as part of a dedicated problem list, or when updating
+an existing `research open` entry after it is solved.
+
 [CONTRIBUTING.md](CONTRIBUTING.md) is the reference for conventions, folders, and attributes.
 Also follow any `README.md` in the directory that you change.
 
@@ -10,6 +17,12 @@ Use these detailed guides when the task needs them:
 
 - [PROOFS.md](PROOFS.md) for proofs and `formal_proof` claims
 - [STATEMENTS.md](STATEMENTS.md) for adding and reviewing statements
+
+Do not disable the Palomar entry linter (`linter.style.formal_proof_palomar`) for a new link.
+For a `research solved` problem, link `formal_proof` to a [Palomar](https://palomar-registry.org/)
+entry. If no entry exists, create one first, then link to it. When a statement already has a
+GitHub `formal_proof` link, do not replace it. Add the Palomar `formal_proof` link in addition,
+and keep the declaration's existing `set_option linter.style.formal_proof_palomar false in`.
 
 ## Start with existing code
 

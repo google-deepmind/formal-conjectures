@@ -27,6 +27,8 @@ public import FormalConjecturesUtil
 - [On the Likely Number of Solutions for the Stable Marriage Problem](https://doi.org/10.1017/S0963548308009607)
   by *Craig Lennon and Boris Pittel*, *Combinatorics, Probability and Computing* 18 (2009),
   371–421.
+- B. Cowgill, *The Lennon–Pittel conjecture on random stable matchings*.
+  [Lean proof](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-07-000001&version=3).
 
 Let $S_n$ be the number of stable matchings under uniformly random complete strict preferences.
 -/
@@ -48,8 +50,10 @@ theorem uniform_profile_univ (n : ℕ) :
 The [Lennon–Pittel conjecture](https://doi.org/10.1017/S0963548308009607) states that for every
 positive nonincreasing sequence $\varepsilon_n \to 0$, the probability that the number $S_n$ of
 stable matchings is at least $\varepsilon_n \mathbb{E}[S_n]$ tends to one.
+Bo Cowgill proved this conjecture in Lean.
 -/
-@[category research open, AMS 5 60]
+@[category research solved, AMS 5 60, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-07-000001&version=3"]
 theorem lennon_pittel_conjecture
     (ε : ℕ → ℝ) (hε_pos : ∀ n, 0 < ε n) (hε_antitone : Antitone ε)
     (hε_tendsto : Tendsto ε atTop (𝓝 0)) :

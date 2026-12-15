@@ -258,7 +258,8 @@ theorem theorem1 (G : SimpleGraph α) (h_conn: G.Connected) [DecidableRel G.Adj]
 
 /-- **Lemma 3.** For every `n` there exists a bipartite graph with
 `8 n` vertices, minimum degree `n + 1`, and `f = 3`. -/
-@[category API, AMS 5]
+@[category API, AMS 5,
+  formal_proof using lean4 at "https://github.com/YuguangTong/formal-conjectures-proofs/blob/0ea96476d6b7b49e7ab593c0e15c58025f3882b6/FormalConjecturesProofs/DegreeSeqTriangleFree/Lemma3.lean#L40"]
 lemma lemma3 (n : ℕ) (hn : 0 < n) :
     ∃ (G : SimpleGraph (Fin (8 * n))) (_ : DecidableRel G.Adj),
       G.IsBipartite ∧ G.minDegree = n + 1 ∧ degreeSequenceMultiplicity G = 3 := by

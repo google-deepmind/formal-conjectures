@@ -79,6 +79,10 @@ coefficient domains (e.g. `ℂ`, `ℝ`, `ℤ`, and restricted integer weights).
 * [Ki26b] [A solver-free Lean 4 proof that the monochromatic quantum graph equation system has no
   solution for $N = 10$ and $D = 8$ over integral domains](https://github.com/KitaKen1/monochromatic-quantum-graph-n10-d8-lean/tree/a9309005c7a27a2615f8e7eebef7a1db017809ab),
   commit `a9309005`.
+
+* [Ra26] [A Lean 4 proof that the monochromatic quantum graph equation system has no solution over
+  $\mathbb{C}$ for every even $N \geq 6$ and every $D \geq 3$](https://github.com/rrajasek95/krenn-conjecture/tree/56f495ae11cf4729e6173477cb25afff7342c8cf),
+  commit `56f495ae`.
 -/
 
 @[expose] public section
@@ -203,6 +207,33 @@ def EqSystemN {α : Type} [Semiring α] (N D : Nat) (W : WeightsN N D α) : Prop
   ∀ ι : V N → Fin D,
     pmSumN N D W ι =
       (if allEqual ι then (1 : α) else (0 : α))
+
+/-- Restricting the colours along `g` and applying a ring homomorphism `f` to the weights commutes
+with the perfect-matching sum. -/
+@[category API, AMS 5 14 81]
+theorem pmSumListAux_map {α β : Type} [Semiring α] [Semiring β] (f : α →+* β) {N D D' : Nat}
+    (g : Fin D → Fin D') (W : WeightsN N D' α) (ι : V N → Fin D) (n : Nat) (L : List (V N)) :
+    pmSumListAux (fun e => f (W ⟨e.u, e.v, g e.i, g e.j⟩)) ι n L =
+      f (pmSumListAux W (g ∘ ι) n L) := by
+  induction n using Nat.twoStepInduction generalizing L with
+  | zero => simp [pmSumListAux]
+  | one => simp [pmSumListAux]
+  | more n ih _ =>
+    rcases L with _ | ⟨v, _ | ⟨u, vs⟩⟩
+    · simp [pmSumListAux]
+    · simp [pmSumListAux]
+    · simp only [pmSumListAux, ih, map_list_sum, List.map_map, mkEdge, Function.comp_def, map_mul]
+
+/-- A solution of the equation system stays a solution after restricting the colours along an
+injective map and applying a ring homomorphism to the weights. -/
+@[category API, AMS 5 14 81]
+theorem EqSystemN.map {α β : Type} [Semiring α] [Semiring β] (f : α →+* β) {N D D' : Nat}
+    {g : Fin D → Fin D'} (hg : g.Injective) {W : WeightsN N D' α} (hW : EqSystemN N D' W) :
+    EqSystemN N D (fun e => f (W ⟨e.u, e.v, g e.i, g e.j⟩)) := by
+  intro ι
+  have h : allEqual (g ∘ ι) ↔ allEqual ι := by simp [allEqual, allEqualList, hg.eq_iff]
+  rw [pmSumN, pmSumList, pmSumListAux_map, ← pmSumList, ← pmSumN, hW (g ∘ ι)]
+  by_cases hι : allEqual ι <;> simp [hι, h]
 
 /-
 # Witnesses & theorems (sanity checks)
@@ -336,7 +367,7 @@ end N6_D2
 # Known obstruction for nonnegative real weights (Bogdanov)
 
 Informal proof ("Bogdanov's lemma"): see
-[MathOverflow answer](https://mathoverflow.net/a/311021/531914).
+[MathOverflow answer](https://mathoverflow.net/questions/267002/graphs-with-only-disjoint-perfect-matchings/267013#267013).
 
 We record it as `research solved` statements over `ℝ≥0`, without formalizing the proof here.
 -/
@@ -346,7 +377,50 @@ We record it as `research solved` statements over `ℝ≥0`, without formalizing
 theorem eqSystem4_no_solution_nnreal_ge4 :
     ∀ D : Nat, D ≥ 4 →
       ¬ ∃ W : WeightsN 4 D ℝ≥0, EqSystemN 4 D W := by
-  sorry
+  rintro D hD ⟨W, hW⟩
+  have hpm4 (ι : V 4 → Fin D) :
+      pmSumN 4 D W ι =
+        W (mkEdge 0 1 (ι 0) (ι 1)) * W (mkEdge 2 3 (ι 2) (ι 3)) +
+        W (mkEdge 0 2 (ι 0) (ι 2)) * W (mkEdge 1 3 (ι 1) (ι 3)) +
+        W (mkEdge 0 3 (ι 0) (ι 3)) * W (mkEdge 1 2 (ι 1) (ι 2)) := by
+    simp [pmSumN, pmSumList, pmSumListAux, vertices, add_assoc]
+  have hM : ∀ c : Fin D, ∃ k : Fin 3,
+      match k with
+      | 0 => W (mkEdge 0 1 c c) * W (mkEdge 2 3 c c) ≠ 0
+      | 1 => W (mkEdge 0 2 c c) * W (mkEdge 1 3 c c) ≠ 0
+      | 2 => W (mkEdge 0 3 c c) * W (mkEdge 1 2 c c) ≠ 0 := by
+    intro c
+    have hc := hW (fun _ => c)
+    rw [hpm4] at hc
+    simp only [allEqual, allEqualList, vertices, List.map, List.isChain_cons_cons,
+      List.isChain_singleton, and_self, ↓reduceIte] at hc
+    by_contra h; push Not at h
+    have h0 := h 0; have h1 := h 1; have h2 := h 2
+    dsimp only at h0 h1 h2
+    push Not at h0 h1 h2
+    rw [h0, h1, h2, add_zero, add_zero] at hc
+    exact zero_ne_one hc
+  choose f hf using hM
+  obtain ⟨c1, c2, hne, hfeq⟩ : ∃ c1 c2 : Fin D, c1 ≠ c2 ∧ f c1 = f c2 :=
+    Fintype.exists_ne_map_eq_of_card_lt f (by simp; omega)
+  have hkill (ι : V 4 → Fin D) (hι : ¬ allEqual ι) :
+      W (mkEdge 0 1 (ι 0) (ι 1)) * W (mkEdge 2 3 (ι 2) (ι 3)) = 0 ∧
+      W (mkEdge 0 2 (ι 0) (ι 2)) * W (mkEdge 1 3 (ι 1) (ι 3)) = 0 ∧
+      W (mkEdge 0 3 (ι 0) (ι 3)) * W (mkEdge 1 2 (ι 1) (ι 2)) = 0 := by
+    have hz := hW ι
+    rw [hpm4, if_neg hι] at hz
+    simp only [add_eq_zero] at hz
+    exact ⟨hz.1.1, hz.1.2, hz.2⟩
+  have h1 := hf c1; have h2 := hf c2; rw [← hfeq] at h2
+  rcases hk : f c1 with ⟨k, hklt⟩
+  rw [hk] at h1 h2
+  interval_cases k
+  · exact absurd ((hkill ![c1, c1, c2, c2] (by simp [allEqual, allEqualList, vertices, hne])).1)
+      (mul_ne_zero (left_ne_zero_of_mul h1) (right_ne_zero_of_mul h2))
+  · exact absurd ((hkill ![c1, c2, c1, c2] (by simp [allEqual, allEqualList, vertices, hne])).2.1)
+      (mul_ne_zero (left_ne_zero_of_mul h1) (right_ne_zero_of_mul h2))
+  · exact absurd ((hkill ![c1, c2, c2, c1] (by simp [allEqual, allEqualList, vertices, hne])).2.2)
+      (mul_ne_zero (left_ne_zero_of_mul h1) (right_ne_zero_of_mul h2))
 
 /-- Bogdanov: for all even $N \geq 6$ and $D \geq 3$, no solution exists over $\mathbb{R}_{\geq 0}$. -/
 @[category research solved, AMS 5 14 81]
@@ -459,19 +533,36 @@ theorem eqSystem6_no_solution_d6 :
   sorry
 
 /-- For $N = 6$ and all $D \geq 3$, does there exist no solution to the monochromatic quantum graph
-equation system over $\mathbb{C}$? -/
-@[category research open, question, AMS 5 14 81]
+equation system over $\mathbb{C}$?
+
+This follows from `eqSystem6_no_solution_d3`: a solution with $D \geq 3$ colours restricts to a
+solution with $3$ colours. -/
+@[category research solved, question, AMS 5 14 81]
 theorem eqSystem6_no_solution_ge3 :
     ∀ D : Nat, D ≥ 3 →
       ¬ ∃ W : WeightsN 6 D ℂ, EqSystemN 6 D W := by
+  rintro D hD ⟨W, hW⟩
+  exact eqSystem6_no_solution_d3 ⟨_, hW.map (.id ℂ) (Fin.castLE_injective hD)⟩
+
+/-- For all even $N \geq 6$ and $D \geq 3$, does there exist no solution to the monochromatic
+quantum graph equation system over $\mathbb{C}$?
+
+This is the Krenn–Gu conjecture for arbitrary complex weights. A formal proof is given in [Ra26]. -/
+@[category research solved, question, AMS 5 14 81, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000065"]
+theorem eqSystem_no_solution_ge6_ge3 :
+    ∀ N D : Nat, N ≥ 6 → Even N → D ≥ 3 →
+      ¬ ∃ W : WeightsN N D ℂ, EqSystemN N D W := by
   sorry
 
 /-- For $N = 8$ and $D = 3$, does there exist no solution to the monochromatic quantum graph
-equation system over $\mathbb{C}$? -/
-@[category research open, question, AMS 5 14 81]
+equation system over $\mathbb{C}$?
+
+This is a special case of `eqSystem_no_solution_ge6_ge3`. -/
+@[category research solved, question, AMS 5 14 81]
 theorem eqSystem8_no_solution_d3 :
-    ¬ ∃ W : WeightsN 8 3 ℂ, EqSystemN 8 3 W := by
-  sorry
+    ¬ ∃ W : WeightsN 8 3 ℂ, EqSystemN 8 3 W :=
+  eqSystem_no_solution_ge6_ge3 8 3 (by norm_num) (by decide) (by norm_num)
 
 set_option linter.style.formal_proof_palomar false in
 /-- For $N = 8$ and $D = 10$, does there exist no solution to the monochromatic quantum graph
@@ -486,39 +577,49 @@ theorem eqSystem8_no_solution_d10 :
   sorry
 
 /-- For $N = 10$ and $D = 3$, does there exist no solution to the monochromatic quantum graph
-equation system over $\mathbb{C}$? -/
-@[category research open, question, AMS 5 14 81]
+equation system over $\mathbb{C}$?
+
+This is a special case of `eqSystem_no_solution_ge6_ge3`. -/
+@[category research solved, question, AMS 5 14 81]
 theorem eqSystem10_no_solution_d3 :
-    ¬ ∃ W : WeightsN 10 3 ℂ, EqSystemN 10 3 W := by
-  sorry
+    ¬ ∃ W : WeightsN 10 3 ℂ, EqSystemN 10 3 W :=
+  eqSystem_no_solution_ge6_ge3 10 3 (by norm_num) (by decide) (by norm_num)
 
 /-- For $N = 10$ and $D = 4$, does there exist no solution to the monochromatic quantum graph
-equation system over $\mathbb{C}$? -/
-@[category research open, question, AMS 5 14 81]
+equation system over $\mathbb{C}$?
+
+This is a special case of `eqSystem_no_solution_ge6_ge3`. -/
+@[category research solved, question, AMS 5 14 81]
 theorem eqSystem10_no_solution_d4 :
-    ¬ ∃ W : WeightsN 10 4 ℂ, EqSystemN 10 4 W := by
-  sorry
+    ¬ ∃ W : WeightsN 10 4 ℂ, EqSystemN 10 4 W :=
+  eqSystem_no_solution_ge6_ge3 10 4 (by norm_num) (by decide) (by norm_num)
 
 /-- For $N = 10$ and $D = 5$, does there exist no solution to the monochromatic quantum graph
-equation system over $\mathbb{C}$? -/
-@[category research open, question, AMS 5 14 81]
+equation system over $\mathbb{C}$?
+
+This is a special case of `eqSystem_no_solution_ge6_ge3`. -/
+@[category research solved, question, AMS 5 14 81]
 theorem eqSystem10_no_solution_d5 :
-    ¬ ∃ W : WeightsN 10 5 ℂ, EqSystemN 10 5 W := by
-  sorry
+    ¬ ∃ W : WeightsN 10 5 ℂ, EqSystemN 10 5 W :=
+  eqSystem_no_solution_ge6_ge3 10 5 (by norm_num) (by decide) (by norm_num)
 
 /-- For $N = 10$ and $D = 6$, does there exist no solution to the monochromatic quantum graph
-equation system over $\mathbb{C}$? -/
-@[category research open, question, AMS 5 14 81]
+equation system over $\mathbb{C}$?
+
+This is a special case of `eqSystem_no_solution_ge6_ge3`. -/
+@[category research solved, question, AMS 5 14 81]
 theorem eqSystem10_no_solution_d6 :
-    ¬ ∃ W : WeightsN 10 6 ℂ, EqSystemN 10 6 W := by
-  sorry
+    ¬ ∃ W : WeightsN 10 6 ℂ, EqSystemN 10 6 W :=
+  eqSystem_no_solution_ge6_ge3 10 6 (by norm_num) (by decide) (by norm_num)
 
 /-- For $N = 10$ and $D = 7$, does there exist no solution to the monochromatic quantum graph
-equation system over $\mathbb{C}$? -/
-@[category research open, question, AMS 5 14 81]
+equation system over $\mathbb{C}$?
+
+This is a special case of `eqSystem_no_solution_ge6_ge3`. -/
+@[category research solved, question, AMS 5 14 81]
 theorem eqSystem10_no_solution_d7 :
-    ¬ ∃ W : WeightsN 10 7 ℂ, EqSystemN 10 7 W := by
-  sorry
+    ¬ ∃ W : WeightsN 10 7 ℂ, EqSystemN 10 7 W :=
+  eqSystem_no_solution_ge6_ge3 10 7 (by norm_num) (by decide) (by norm_num)
 
 set_option linter.style.formal_proof_palomar false in
 /-- For $N = 10$ and $D = 8$, does there exist no solution to the monochromatic quantum graph
@@ -556,35 +657,33 @@ theorem eqSystem10_no_solution_d10 :
   sorry
 
 /-- For $N = 12$ and $D = 3$, does there exist no solution to the monochromatic quantum graph
-equation system over $\mathbb{C}$? -/
-@[category research open, question, AMS 5 14 81]
+equation system over $\mathbb{C}$?
+
+This is a special case of `eqSystem_no_solution_ge6_ge3`. -/
+@[category research solved, question, AMS 5 14 81]
 theorem eqSystem12_no_solution_d3 :
-    ¬ ∃ W : WeightsN 12 3 ℂ, EqSystemN 12 3 W := by
-  sorry
+    ¬ ∃ W : WeightsN 12 3 ℂ, EqSystemN 12 3 W :=
+  eqSystem_no_solution_ge6_ge3 12 3 (by norm_num) (by decide) (by norm_num)
 
 /-- For $N = 14$ and $D = 3$, does there exist no solution to the monochromatic quantum graph
-equation system over $\mathbb{C}$? -/
-@[category research open, question, AMS 5 14 81]
+equation system over $\mathbb{C}$?
+
+This is a special case of `eqSystem_no_solution_ge6_ge3`. -/
+@[category research solved, question, AMS 5 14 81]
 theorem eqSystem14_no_solution_d3 :
-    ¬ ∃ W : WeightsN 14 3 ℂ, EqSystemN 14 3 W := by
-  sorry
+    ¬ ∃ W : WeightsN 14 3 ℂ, EqSystemN 14 3 W :=
+  eqSystem_no_solution_ge6_ge3 14 3 (by norm_num) (by decide) (by norm_num)
 
 /-- For $N = 16$ and $D = 3$, does there exist no solution to the monochromatic quantum graph
-equation system over $\mathbb{C}$? -/
-@[category research open, question, AMS 5 14 81]
+equation system over $\mathbb{C}$?
+
+This is a special case of `eqSystem_no_solution_ge6_ge3`. -/
+@[category research solved, question, AMS 5 14 81]
 theorem eqSystem16_no_solution_d3 :
-    ¬ ∃ W : WeightsN 16 3 ℂ, EqSystemN 16 3 W := by
-  sorry
+    ¬ ∃ W : WeightsN 16 3 ℂ, EqSystemN 16 3 W :=
+  eqSystem_no_solution_ge6_ge3 16 3 (by norm_num) (by decide) (by norm_num)
 
 
-
-/-- For all even $N \geq 6$ and $D \geq 3$, does there exist no solution to the monochromatic
-quantum graph equation system over $\mathbb{C}$? -/
-@[category research open, question, AMS 5 14 81]
-theorem eqSystem_no_solution_ge6_ge3 :
-    ∀ N D : Nat, N ≥ 6 → Even N → D ≥ 3 →
-      ¬ ∃ W : WeightsN N D ℂ, EqSystemN N D W := by
-  sorry
 
 /- ## Open conjectures over ℝ -/
 
@@ -604,11 +703,14 @@ theorem eqSystem4_no_solution_ge4_real :
   sorry
 
 /-- For $N = 6$ and $D = 3$, does there exist no solution to the monochromatic quantum graph
-equation system over $\mathbb{R}$? -/
-@[category research open, question, AMS 5 14 81]
+equation system over $\mathbb{R}$?
+
+This follows from `eqSystem6_no_solution_d3`: a real solution is a complex solution. -/
+@[category research solved, question, AMS 5 14 81]
 theorem eqSystem6_no_solution_d3_real :
     ¬ ∃ W : WeightsN 6 3 ℝ, EqSystemN 6 3 W := by
-  sorry
+  rintro ⟨W, hW⟩
+  exact eqSystem6_no_solution_d3 ⟨_, hW.map Complex.ofRealHom Function.injective_id⟩
 
 set_option linter.style.formal_proof_palomar false in
 /-- For $N = 6$ and $D = 5$, does there exist no solution to the monochromatic quantum graph
@@ -622,36 +724,49 @@ theorem eqSystem6_no_solution_d5_real :
   sorry
 
 /-- For $N = 6$ and all $D \geq 3$, does there exist no solution to the monochromatic quantum graph
-equation system over $\mathbb{R}$? -/
-@[category research open, question, AMS 5 14 81]
+equation system over $\mathbb{R}$?
+
+This follows from `eqSystem6_no_solution_ge3`: a real solution is a complex solution. -/
+@[category research solved, question, AMS 5 14 81]
 theorem eqSystem6_no_solution_ge3_real :
     ∀ D : Nat, D ≥ 3 →
       ¬ ∃ W : WeightsN 6 D ℝ, EqSystemN 6 D W := by
-  sorry
+  rintro D hD ⟨W, hW⟩
+  exact eqSystem6_no_solution_ge3 D hD ⟨_, hW.map Complex.ofRealHom Function.injective_id⟩
 
 /-- For $N = 8$ and $D = 3$, does there exist no solution to the monochromatic quantum graph
-equation system over $\mathbb{R}$? -/
-@[category research open, question, AMS 5 14 81]
+equation system over $\mathbb{R}$?
+
+This follows from `eqSystem8_no_solution_d3`: a real solution is a complex solution. -/
+@[category research solved, question, AMS 5 14 81]
 theorem eqSystem8_no_solution_d3_real :
     ¬ ∃ W : WeightsN 8 3 ℝ, EqSystemN 8 3 W := by
-  sorry
+  rintro ⟨W, hW⟩
+  exact eqSystem8_no_solution_d3 ⟨_, hW.map Complex.ofRealHom Function.injective_id⟩
 
 
 
 /-- For $N = 10$ and $D = 3$, does there exist no solution to the monochromatic quantum graph
-equation system over $\mathbb{R}$? -/
-@[category research open, question, AMS 5 14 81]
+equation system over $\mathbb{R}$?
+
+This follows from `eqSystem10_no_solution_d3`: a real solution is a complex solution. -/
+@[category research solved, question, AMS 5 14 81]
 theorem eqSystem10_no_solution_d3_real :
     ¬ ∃ W : WeightsN 10 3 ℝ, EqSystemN 10 3 W := by
-  sorry
+  rintro ⟨W, hW⟩
+  exact eqSystem10_no_solution_d3 ⟨_, hW.map Complex.ofRealHom Function.injective_id⟩
 
 /-- For all even $N \geq 6$ and $D \geq 3$, does there exist no solution to the monochromatic
-quantum graph equation system over $\mathbb{R}$? -/
-@[category research open, question, AMS 5 14 81]
+quantum graph equation system over $\mathbb{R}$?
+
+This follows from `eqSystem_no_solution_ge6_ge3`: a real solution is a complex solution. -/
+@[category research solved, question, AMS 5 14 81]
 theorem eqSystem_no_solution_ge6_ge3_real :
     ∀ N D : Nat, N ≥ 6 → Even N → D ≥ 3 →
       ¬ ∃ W : WeightsN N D ℝ, EqSystemN N D W := by
-  sorry
+  rintro N D hN heven hD ⟨W, hW⟩
+  exact eqSystem_no_solution_ge6_ge3 N D hN heven hD
+    ⟨_, hW.map Complex.ofRealHom Function.injective_id⟩
 
 /- ## Open conjectures over ℤ -/
 

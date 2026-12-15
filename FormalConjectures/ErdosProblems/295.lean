@@ -33,7 +33,9 @@ namespace Erdos295
 Helper lemma: for each $N$, there exists $k$ and $n_1 < ... < n_k$ such that
 $N ≤ n_1 < ⋯ < n_k$ with $\frac 1 {n_1} + ... + \frac 1 {n_k} = 1$.
 -/
-@[category textbook, AMS 5 11]
+@[category textbook, AMS 5 11,
+  formal_proof using lean4 at
+    "https://github.com/aimer-qz/erdos-406-lean4-certified/blob/0fcaacaf4d1c1a6d726cfb287b4ee78f4e07060c/Erdos295.lean#L96"]
 lemma exists_k (N : ℕ) : ∃ (k : ℕ) (n : Fin k → ℕ),
     (∀ i, N ≤ n i) ∧ StrictMono n ∧ ∑ i, (1 / n i : ℝ) = 1 := by
   sorry
