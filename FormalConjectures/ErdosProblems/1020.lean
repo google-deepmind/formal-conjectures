@@ -168,10 +168,14 @@ theorem erdos_1020.variants.lower_bound (r n k : ℕ) (hr : 0 < r) (hk : 0 < k)
           rw [Finset.card_sdiff_of_subset (Finset.subset_univ T), Finset.card_univ,
             Fintype.card_fin, hT]
         rw [h1]
+        rcases Nat.exists_eq_succ_of_ne_zero hk.ne' with ⟨m, rfl⟩
+        simp only [Nat.add_sub_cancel]
         omega
       rw [hsdiff, ← hHdef] at hsplit
       have hchoose : (n - k + 1).choose r ≤ n.choose r :=
-        Nat.choose_le_choose r (by omega)
+        Nat.choose_le_choose r (by
+          rcases Nat.exists_eq_succ_of_ne_zero hk.ne' with ⟨m, rfl⟩
+          omega)
       omega
     rw [← hcard]
     apply card_le_f (Finset.filter_subset _ _)
