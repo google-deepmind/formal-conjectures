@@ -37,15 +37,12 @@ by *Hyunjun Yi, Karam Gill, Rayoon Kim, Bryan Bu*
 
 namespace Arxiv.«2610.40694»
 
-/-- The distance from a real number to the nearest integer. -/
-noncomputable def distNearestInt (x : ℝ) : ℝ := |x - round x|
-
 /--
 The maximal loneliness $\mathrm{ML}(V) = \sup_t \min_{v \in V} \lVert v t \rVert$ of a finite
 set $V$ of positive integer speeds.
 -/
 noncomputable def maxLoneliness (V : Finset ℕ) : ℝ :=
-  ⨆ t : ℝ, ⨅ v : V, distNearestInt ((v : ℝ) * t)
+  ⨆ t : ℝ, ⨅ v : V, distToNearestInt ((v : ℝ) * t)
 
 /--
 **Conjecture 1.20.** Let $n \ge 4$. Every set of $n$ positive integers with
