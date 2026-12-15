@@ -44,4 +44,18 @@ theorem krzyz_conjecture {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f (Metric.
     ‖iteratedDeriv n f 0‖ / n.factorial ≤ 2 / Real.exp 1 := by
   sorry
 
+/-- **Uniform upper bound for Krzyż's conjecture.** Every zero-free holomorphic function on the
+unit disc bounded in modulus by one has all Taylor coefficients of positive order strictly bounded
+in modulus by $\frac{85084}{100000}$ (accompanying
+[hexagon:2612.00913v1](https://hexagonmath.org/2612.00913v1)). -/
+@[category research solved, AMS 30,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000074&version=2"]
+theorem krzyz_conjecture.variants.uniform_bound {f : ℂ → ℂ}
+    (hf : DifferentiableOn ℂ f (Metric.ball 0 1))
+    (hbound : ∀ z ∈ Metric.ball (0 : ℂ) 1, ‖f z‖ ≤ 1)
+    (hne : ∀ z ∈ Metric.ball (0 : ℂ) 1, f z ≠ 0) {n : ℕ} (hn : 1 ≤ n) :
+    ‖iteratedDeriv n f 0‖ / n.factorial < (85084 : ℝ) / 100000 := by
+  sorry
+
 end Arxiv.«2611.00397»
