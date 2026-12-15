@@ -1,6 +1,6 @@
 name = "formal-conjectures-825"
 version = "0.1.0"
-defaultTargets = ["DoubleProduct", "APMinimum", "SidonLift", "SidonCut", "Mirror", "Area", "SumShift", "CornerTransfer", "RadoTransfer", "ZhaoTrits", "PairLift", "OddLines", "Mask28", "GreenMasks", "E677Certificate", "RedTransfer", "Cyclic22", "GreenTransfer", "RedDensity", "MixedMasks", "GreenSearch", "Box765", "Idempotent475", "Counting", "Block", "Eleven", "Residuals", "Idempotent", "RuzsaTransfer", "LadderBound"]
+defaultTargets = ["APBlocks", "DoubleProduct", "APMinimum", "SidonLift", "SidonCut", "Mirror", "Area", "SumShift", "CornerTransfer", "RadoTransfer", "ZhaoTrits", "PairLift", "OddLines", "Mask28", "GreenMasks", "E677Certificate", "RedTransfer", "Cyclic22", "GreenTransfer", "RedDensity", "MixedMasks", "GreenSearch", "Box765", "Idempotent475", "Counting", "Block", "Eleven", "Residuals", "Idempotent", "RuzsaTransfer", "LadderBound"]
 
 [[lean_lib]]
 name = "E677Certificate"
@@ -122,3 +122,7 @@ srcDir = "batches/009"
 [[lean_lib]]
 name = "APMinimum"
 srcDir = "batches/009"
+
+[[lean_lib]]
+name = "APBlocks"
+srcDir = "batches/010"

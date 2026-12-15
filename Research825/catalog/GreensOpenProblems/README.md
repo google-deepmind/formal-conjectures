@@ -54,11 +54,11 @@
 | [048](048.md) | `Green36.green_36` | external-negative |
 | [049](049.md) | `Green36.green_36.variants.cks05` | external-negative |
 | [050](050.md) | `Green37.green_37` | written-positive |
-| [051](051.md) | `Green37.green_37_asymptotic` | pending |
-| [052](052.md) | `Green37.green_37_theta` | pending |
-| [053](053.md) | `Green37.green_37_lower_bound` | pending |
-| [054](054.md) | `Green38.green_38.upper` | pending |
-| [055](055.md) | `Green39.green_39` | pending |
+| [051](051.md) | `Green37.green_37_asymptotic` | written-positive |
+| [052](052.md) | `Green37.green_37_theta` | written-positive |
+| [053](053.md) | `Green37.green_37_lower_bound` | partial |
+| [054](054.md) | `Green38.green_38.upper` | partial |
+| [055](055.md) | `Green39.green_39` | partial |
 | [056](056.md) | `Green39.green_39.variant_101` | pending |
 | [057](057.md) | `Green39.green_39.variant_theta` | pending |
 | [058](058.md) | `Green40.green_40` | pending |

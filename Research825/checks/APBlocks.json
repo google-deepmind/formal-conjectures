@@ -1,0 +1,58 @@
+{
+  "file": "batches/010/APBlocks.lean",
+  "targets": [
+    "APMinimum.power_bound",
+    "APMinimum.mono_steps",
+    "APMinimum.digit",
+    "APMinimum.digit_length",
+    "APMinimum.digit_cover",
+    "APMinimum.digit_bound",
+    "APMinimum.dyadic"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "f7357d046007e6f53a355866fdaddba64870bad498a88c5ef257e054220e4709",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'APMinimum.power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'APMinimum.mono_steps' depends on axioms: [propext, Classical.choice, Quot.sound]\n'APMinimum.digit' depends on axioms: [propext, Quot.sound]\n'APMinimum.digit_length' depends on axioms: [propext]\n'APMinimum.digit_cover' depends on axioms: [propext, Quot.sound]\n'APMinimum.digit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'APMinimum.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]\nAPMinimum.power_bound {M : Nat} (hM : 0 < M) (k r : Nat) :\n  APMinimum.answer ((M + 1) ^ r - 1) k ≤ APMinimum.answer M k ^ r\n'APMinimum.power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\nAPMinimum.mono_steps {M N : Nat} (h : M ≤ N) (k : Nat) : APMinimum.answer M k ≤ APMinimum.answer N k\n'APMinimum.mono_steps' depends on axioms: [propext, Classical.choice, Quot.sound]\nAPMinimum.digit {M k : Nat} {A : List Nat} (hc : APMinimum.Covers M k A) (hM : 0 < M) (hk : k ≠ 0) {d : Nat}\n  (hd : d ≤ M) : ∃ a, a ∈ A ∧ ∀ (i : Nat), i ∈ List.range k → a + i * d ∈ A\n'APMinimum.digit' depends on axioms: [propext, Quot.sound]\nAPMinimum.digit_length (b : Nat) (A B : List Nat) : (APMinimum.digitSet b A B).length = A.length * B.length\n'APMinimum.digit_length' depends on axioms: [propext]\nAPMinimum.digit_cover {M N k : Nat} {A B : List Nat} (hM : 0 < M) (hN : 0 < N) (hA : APMinimum.Covers M k A)\n  (hB : APMinimum.Covers N k B) : APMinimum.Covers ((M + 1) * (N + 1) - 1) k (APMinimum.digitSet (M + 1) A B)\n'APMinimum.digit_cover' depends on axioms: [propext, Quot.sound]\nAPMinimum.digit_bound {M N : Nat} (hM : 0 < M) (hN : 0 < N) (k : Nat) :\n  APMinimum.answer ((M + 1) * (N + 1) - 1) k ≤ APMinimum.answer M k * APMinimum.answer N k\n'APMinimum.digit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\nAPMinimum.dyadic {M : Nat} (hM : 0 < M) (k : Nat) : APMinimum.answer (2 * M + 1) k ≤ k * APMinimum.answer M k\n'APMinimum.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "APMinimum.power_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "APMinimum.mono_steps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "APMinimum.digit": [
+      "propext",
+      "Quot.sound"
+    ],
+    "APMinimum.digit_length": [
+      "propext"
+    ],
+    "APMinimum.digit_cover": [
+      "propext",
+      "Quot.sound"
+    ],
+    "APMinimum.digit_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "APMinimum.dyadic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
