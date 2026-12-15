@@ -73,6 +73,32 @@ class BuildOutputProcessorTest(unittest.TestCase):
         self.assertEqual(len(summary["warnings"]), 1)
         self.assertIn("warning: Module1.lean:5:0: unused variable", summary["warnings"][0]["messages"])
 
+    def test_guillemet_module_file_info(self):
+        output = io.StringIO()
+        with patch("sys.stdout", output):
+            self.processor.process_line(
+                "⚠ [1/3] Built FormalConjectures.ErdosProblems.«361»\n"
+            )
+            self.processor.process_line("warning: dummy\n")
+            self.processor.process_line(
+                "✖ [2/3] Building FormalConjectures.Arxiv.«2309.09788».VanDamHaemersConjecture\n"
+            )
+            self.processor.process_line("error: dummy\n")
+            self.processor.process_line("ℹ [3/3] Building batteries:extraDep\n")
+            self.processor.process_line("info: dummy\n")
+            self.processor.finalize()
+
+        summary = self.processor.get_summary()
+        self.assertEqual(
+            summary["warnings"][0]["file_info"]["file"],
+            "FormalConjectures/ErdosProblems/361.lean",
+        )
+        self.assertEqual(
+            summary["errors"][0]["file_info"]["file"],
+            "FormalConjectures/Arxiv/2309.09788/VanDamHaemersConjecture.lean",
+        )
+        self.assertIsNone(summary["infos"][0]["file_info"]["file"])
+
 
 if __name__ == "__main__":
     unittest.main()
