@@ -1,0 +1,72 @@
+{
+  "file": "batches/047/Zeros47.lean",
+  "targets": [
+    "Zeros47.splitTotal",
+    "Zeros47.splitRows",
+    "Zeros47.splitSimple",
+    "Zeros47.repeatedBound",
+    "Zeros47.lineBounds",
+    "Zeros47.losses",
+    "Zeros47.sharpBounds",
+    "Zeros47.smaller",
+    "Zeros47.distinctIff",
+    "Zeros47.lineIff"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "cd2316b629ce430961c502ffa8a430aaa793e91344e3ecc0ad08a95542371493",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Zeros47.splitTotal' depends on axioms: [propext, Quot.sound]\n'Zeros47.splitRows' depends on axioms: [propext, Quot.sound]\n'Zeros47.splitSimple' depends on axioms: [propext, Quot.sound]\n'Zeros47.repeatedBound' depends on axioms: [propext, Quot.sound]\n'Zeros47.lineBounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Zeros47.losses' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Zeros47.sharpBounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Zeros47.smaller' does not depend on any axioms\n'Zeros47.distinctIff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Zeros47.lineIff' depends on axioms: [propext, Classical.choice, Quot.sound]\nZeros47.splitTotal (w : Zeros47.Window) : Zeros47.total w = List.length w + Zeros47.excess w\n'Zeros47.splitTotal' depends on axioms: [propext, Quot.sound]\nZeros47.splitRows (w : Zeros47.Window) : List.length w = Zeros47.allSimple w + Zeros47.repeated w\n'Zeros47.splitRows' depends on axioms: [propext, Quot.sound]\nZeros47.splitSimple (w : Zeros47.Window) : Zeros47.allSimple w = Zeros47.onSimple w + Zeros47.offSimple w\n'Zeros47.splitSimple' depends on axioms: [propext, Quot.sound]\nZeros47.repeatedBound (w : Zeros47.Window) : Zeros47.repeated w ≤ Zeros47.excess w\n'Zeros47.repeatedBound' depends on axioms: [propext, Quot.sound]\nZeros47.lineBounds (w : Zeros47.Window) :\n  Zeros47.offSimple w ≤ Zeros47.offMass w ∧ Zeros47.offMass w + Zeros47.onSimple w ≤ Zeros47.total w\n'Zeros47.lineBounds' depends on axioms: [propext, Classical.choice, Quot.sound]\nZeros47.losses (w : Zeros47.Window) :\n  Zeros47.distinctLoss w = Zeros47.excess w ∧\n    Zeros47.simpleLoss w = Zeros47.excess w + Zeros47.repeated w ∧\n      Zeros47.lineLoss w = Zeros47.excess w + Zeros47.repeated w + Zeros47.offSimple w\n'Zeros47.losses' depends on axioms: [propext, Classical.choice, Quot.sound]\nZeros47.sharpBounds (w : Zeros47.Window) :\n  Zeros47.distinctLoss w ≤ Zeros47.simpleLoss w ∧\n    Zeros47.simpleLoss w ≤ 2 * Zeros47.distinctLoss w ∧\n      Zeros47.simpleLoss w ≤ Zeros47.lineLoss w ∧\n        Zeros47.offMass w ≤ Zeros47.lineLoss w ∧ Zeros47.lineLoss w ≤ Zeros47.offMass w + 2 * Zeros47.distinctLoss w\n'Zeros47.sharpBounds' depends on axioms: [propext, Classical.choice, Quot.sound]\nZeros47.smaller {α : Type} (high : Nat → α → Prop) (W : α → Zeros47.Window) {f g : Zeros47.Window → Nat}\n  (h : ∀ (w : Zeros47.Window), f w ≤ g w) (hg : Zeros47.Small high W g) : Zeros47.Small high W f\n'Zeros47.smaller' does not depend on any axioms\nZeros47.distinctIff {α : Type} (high : Nat → α → Prop) (W : α → Zeros47.Window) :\n  Zeros47.Small high W Zeros47.distinctLoss ↔ Zeros47.Small high W Zeros47.simpleLoss\n'Zeros47.distinctIff' depends on axioms: [propext, Classical.choice, Quot.sound]\nZeros47.lineIff {α : Type} (high : Nat → α → Prop) (W : α → Zeros47.Window)\n  (nested : ∀ (i j : Nat), i ≤ j → ∀ (t : α), high j t → high i t) :\n  Zeros47.Small high W Zeros47.lineLoss ↔\n    Zeros47.Small high W Zeros47.distinctLoss ∧ Zeros47.Small high W Zeros47.offMass\n'Zeros47.lineIff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Zeros47.splitTotal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Zeros47.splitRows": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Zeros47.splitSimple": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Zeros47.repeatedBound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Zeros47.lineBounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeros47.losses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeros47.sharpBounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeros47.smaller": [],
+    "Zeros47.distinctIff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Zeros47.lineIff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

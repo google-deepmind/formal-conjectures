@@ -69,11 +69,11 @@
 | [282](282.md) | `ReedOmegaDeltaChi.reed_omega_delta_chi_conjecture` | partial |
 | [283](283.md) | `ReedOmegaDeltaChi.reed_omega_delta_chi_conjecture_for_finite_graphs` | partial |
 | [284](284.md) | `RiemannZetaMoments.moment_isEquiv` | partial |
-| [285](285.md) | `RiemannZetaMoments.moment_isEquiv₃` | pending |
-| [286](286.md) | `RiemannZetaMoments.moment_isEquiv₄` | pending |
-| [287](287.md) | `RiemannZetaMoments.moment_isEquivₖ` | pending |
-| [288](288.md) | `riemannZeta.simple_prop_one_hundred` | pending |
-| [289](289.md) | `riemannZeta.distinct_prop_one_hundred` | pending |
+| [285](285.md) | `RiemannZetaMoments.moment_isEquiv₃` | partial |
+| [286](286.md) | `RiemannZetaMoments.moment_isEquiv₄` | partial |
+| [287](287.md) | `RiemannZetaMoments.moment_isEquivₖ` | partial |
+| [288](288.md) | `riemannZeta.simple_prop_one_hundred` | partial |
+| [289](289.md) | `riemannZeta.distinct_prop_one_hundred` | partial |
 | [290](290.md) | `DirichletCharacter.simple_prop_lt` | pending |
 | [291](291.md) | `DirichletCharacter.simple_prop_one_hundred` | pending |
 | [292](292.md) | `DirichletCharacter.distinct_prop_lt` | pending |
