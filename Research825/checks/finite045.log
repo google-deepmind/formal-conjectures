@@ -1,0 +1,15 @@
+81 quaternion inputs, 1445 grid points, 11560 quartic checks
+full Jacobian rank at 27 points
+degree at most 1 syzygy dimension 3
+degree at most 2 syzygy dimension 23
+ranks 27 36 terms 160
+SHA256 of comma-separated coefficients f9f595b5dededfd4ded5f9c3bebe359556f6c5a86d6a4350e82548be80baf827
+277 X, histogram 250000 [('squareful', 11281), (1, 28649), (2, 15532), (3, 1680)]
+277 seed and later full hit (7, (47, 95, 143)) (13, (83, 167, 251))
+277 finite local product through 31 1574640/1937221
+formulas, satisfiable, distinct truth tables 256 95 16
+guarded pairs, matching guards, tagged pairs 4096 112 194560
+distinct pairs in SAT collapsed by the reduction 584
+279 rows in each fiber, total projections [64, 64, 64, 64, 64, 64, 64, 64] 288
+279 robust two-attempt tables 15 of 64
+279 larger fiber, distinct, size, projections, minimum pattern count with repeats 7701 1073741824 630 14976

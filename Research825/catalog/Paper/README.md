@@ -59,11 +59,11 @@
 | [272](272.md) | `ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture` | external-positive |
 | [273](273.md) | `PartitionParity.parkin_shanks` | partial |
 | [274](274.md) | `PartitionParity.ono.polynomial` | partial |
-| [275](275.md) | `PfisterPythagorasNumber.pfister_problem` | pending |
-| [276](276.md) | `PfisterPythagorasNumber.pfister_problem.variants.eq_two_pow` | pending |
-| [277](277.md) | `PrimeTuplesConjecture.prime_tuples_conjecture` | pending |
-| [278](278.md) | `PudlakFiniteDomain.sat_no_p_optimal_proof_system` | pending |
-| [279](279.md) | `PudlakFiniteDomain.tfnp_no_complete_problem` | pending |
+| [275](275.md) | `PfisterPythagorasNumber.pfister_problem` | partial |
+| [276](276.md) | `PfisterPythagorasNumber.pfister_problem.variants.eq_two_pow` | partial |
+| [277](277.md) | `PrimeTuplesConjecture.prime_tuples_conjecture` | partial |
+| [278](278.md) | `PudlakFiniteDomain.sat_no_p_optimal_proof_system` | partial |
+| [279](279.md) | `PudlakFiniteDomain.tfnp_no_complete_problem` | partial |
 | [280](280.md) | `PudlakFiniteDomain.up_no_complete_language` | pending |
 | [281](281.md) | `PudlakFiniteDomain.np_inter_conp_no_complete_language` | pending |
 | [282](282.md) | `ReedOmegaDeltaChi.reed_omega_delta_chi_conjecture` | pending |

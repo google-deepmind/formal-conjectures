@@ -1,0 +1,59 @@
+{
+  "file": "batches/045/Search45.lean",
+  "targets": [
+    "Search45.included",
+    "Search45.finiteEscape",
+    "Search45.trans",
+    "Search45.guarded",
+    "Search45.first",
+    "Search45.second",
+    "Search45.least",
+    "Search45.joinLaw",
+    "Search45.strict"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "31ac0de2217ac655f100185bd84d3e02947646d864e3a35d92d5b5d504b46aa3",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Search45.included' depends on axioms: [propext, Quot.sound]\n'Search45.finiteEscape' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Search45.trans' does not depend on any axioms\n'Search45.guarded' depends on axioms: [propext]\n'Search45.first' depends on axioms: [propext]\n'Search45.second' depends on axioms: [propext]\n'Search45.least' depends on axioms: [propext]\n'Search45.joinLaw' depends on axioms: [propext]\n'Search45.strict' depends on axioms: [propext, Classical.choice, Quot.sound]\nSearch45.included {M : Search45.Model} {S T : Search45.Problem M} {xs : List (Search45.Problem M)}\n  (h : Search45.Red S T ∨ ∃ P, P ∈ xs ∧ Search45.Red S P) : Search45.Red S (Search45.aggregate T xs)\n'Search45.included' depends on axioms: [propext, Quot.sound]\nSearch45.finiteEscape (M : Search45.Model) :\n  (¬∃ T, ∀ (S : Search45.Problem M), Search45.Red S T) ↔\n    ∀ (T : Search45.Problem M) (xs : List (Search45.Problem M)),\n      ∃ S, ¬Search45.Red S T ∧ ∀ (P : Search45.Problem M), P ∈ xs → ¬Search45.Red S P\n'Search45.finiteEscape' depends on axioms: [propext, Classical.choice, Quot.sound]\nSearch45.trans {M : Search45.Model} {S T U : Search45.Problem M} (h : Search45.Red S T) (k : Search45.Red T U) :\n  Search45.Red S U\n'Search45.trans' does not depend on any axioms\nSearch45.guarded {M : Search45.Model} (P : Search45.Problem M) (x y : Search45.Bits) :\n  Search45.checkLen P.R P.p (x, y) = true ↔ Search45.Good P x y\n'Search45.guarded' depends on axioms: [propext]\nSearch45.first {M : Search45.Model} (P Q : Search45.Problem M) : Search45.Red P (Search45.SumProblem P Q)\n'Search45.first' depends on axioms: [propext]\nSearch45.second {M : Search45.Model} (P Q : Search45.Problem M) : Search45.Red Q (Search45.SumProblem P Q)\n'Search45.second' depends on axioms: [propext]\nSearch45.least {M : Search45.Model} {S T U : Search45.Problem M} (h : Search45.Red S U) (k : Search45.Red T U) :\n  Search45.Red (Search45.SumProblem S T) U\n'Search45.least' depends on axioms: [propext]\nSearch45.joinLaw {M : Search45.Model} {S T U : Search45.Problem M} :\n  Search45.Red (Search45.SumProblem S T) U ↔ Search45.Red S U ∧ Search45.Red T U\n'Search45.joinLaw' depends on axioms: [propext]\nSearch45.strict (M : Search45.Model) :\n  (¬∃ T, ∀ (S : Search45.Problem M), Search45.Red S T) ↔\n    ∀ (T : Search45.Problem M),\n      ∃ S, Search45.Red T (Search45.SumProblem T S) ∧ ¬Search45.Red (Search45.SumProblem T S) T\n'Search45.strict' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Search45.included": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Search45.finiteEscape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Search45.trans": [],
+    "Search45.guarded": [
+      "propext"
+    ],
+    "Search45.first": [
+      "propext"
+    ],
+    "Search45.second": [
+      "propext"
+    ],
+    "Search45.least": [
+      "propext"
+    ],
+    "Search45.joinLaw": [
+      "propext"
+    ],
+    "Search45.strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
