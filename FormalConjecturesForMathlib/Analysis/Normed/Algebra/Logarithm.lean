@@ -114,7 +114,7 @@ noncomputable irreducible_def log (x : 𝔸) : 𝔸 :=
 /-- The junk value when `𝔸` can't be equipped with a `ℚ`-algebra structure. -/
 @[simp]
 theorem log_of_isEmpty_algebra_rat [IsEmpty (Algebra ℚ 𝔸)] (x : 𝔸) : log x = 0 := by
-  rw [log, dif_neg (not_nonempty_iff.mpr ‹_›)]
+  rw [log, dite_eq_right (not_nonempty_iff.mpr ‹_›)]
 
 theorem logSeries_apply_eq (x : 𝔸) (n : ℕ) :
     (logSeries 𝕂 𝔸 n fun _ => x) = ((-1) ^ (n + 1) / n : 𝕂) • x ^ n := by simp [logSeries]
@@ -146,7 +146,7 @@ theorem logSeries_eq_logSeries_rat [Algebra ℚ 𝔸] (n : ℕ) :
 variable (𝕂) in
 theorem log_eq_logSeries_sum [CharZero 𝕂] : log = fun x : 𝔸 ↦ (logSeries 𝕂 𝔸).sum (x - 1) := by
   ext x
-  rw [log, dif_pos ⟨RestrictScalars.algebra ℚ 𝕂 𝔸⟩, ← @logSeries_sum_eq_rat (𝕂 := 𝕂)]
+  rw [log, dite_eq_left ⟨RestrictScalars.algebra ℚ 𝕂 𝔸⟩, ← @logSeries_sum_eq_rat (𝕂 := 𝕂)]
 
 variable (𝕂) in
 theorem log_eq_tsum [CharZero 𝕂] :

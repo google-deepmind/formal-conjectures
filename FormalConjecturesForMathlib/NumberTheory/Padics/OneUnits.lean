@@ -109,7 +109,7 @@ theorem norm_pow_sub_pow_le {x y : K} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) 
   rw [← (Commute.all x y).geom_sum₂_mul n, norm_mul]
   refine mul_le_of_le_one_left (norm_nonneg _)
     (IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i _ ↦ ?_)
-  simpa using mul_le_one₀ (pow_le_one₀ (norm_nonneg _) hx) (by positivity)
+  simpa using (mul_le_of_le_one_left (by positivity) (pow_le_one₀ (norm_nonneg _) hx)).trans
     (pow_le_one₀ (norm_nonneg _) hy)
 
 theorem norm_pow_sub_one_le {x : K} (hx : ‖x‖ ≤ 1) (n : ℕ) : ‖x ^ n - 1‖ ≤ ‖x - 1‖ := by
