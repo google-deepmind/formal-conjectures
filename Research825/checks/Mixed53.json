@@ -1,0 +1,94 @@
+{
+  "file": "batches/053/Mixed53.lean",
+  "targets": [
+    "Mixed53.powOdd",
+    "Mixed53.geomOdd",
+    "Mixed53.geomTwo",
+    "Mixed53.splitOdd",
+    "Mixed53.square",
+    "Mixed53.structureOfPair",
+    "Mixed53.inert5",
+    "Mixed53.inert7",
+    "Mixed53.shares",
+    "Mixed53.sharedFive",
+    "Mixed53.sharedSeven",
+    "Mixed53.inert13",
+    "Mixed53.sharedThirteen",
+    "Mixed53.geomLower",
+    "Mixed53.exclude"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "958e3af2252357035da44d86081e02cda7b4d86a4e4c68140c20f6aadc85336b",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Mixed53.powOdd' depends on axioms: [propext]\n'Mixed53.geomOdd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Mixed53.geomTwo' depends on axioms: [propext, Quot.sound]\n'Mixed53.splitOdd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Mixed53.square' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Mixed53.structureOfPair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Mixed53.inert5' does not depend on any axioms\n'Mixed53.inert7' does not depend on any axioms\n'Mixed53.shares' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Mixed53.sharedFive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Mixed53.sharedSeven' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Mixed53.inert13' does not depend on any axioms\n'Mixed53.sharedThirteen' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Mixed53.geomLower' depends on axioms: [propext, Quot.sound]\n'Mixed53.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]\nMixed53.powOdd (p k : Nat) (hp : p % 2 = 1) : p ^ k % 2 = 1\n'Mixed53.powOdd' depends on axioms: [propext]\nMixed53.geomOdd (p k : Nat) (hp : p % 2 = 1) : Mixed53.geom p k % 2 = 1 ↔ k % 2 = 0\n'Mixed53.geomOdd' depends on axioms: [propext, Classical.choice, Quot.sound]\nMixed53.geomTwo (k : Nat) : Mixed53.geom 2 k + 1 = 2 ^ k * 2\n'Mixed53.geomTwo' depends on axioms: [propext, Quot.sound]\nMixed53.splitOdd {x y : Nat} (h : x * y % 2 = 1) : x % 2 = 1 ∧ y % 2 = 1\n'Mixed53.splitOdd' depends on axioms: [propext, Classical.choice, Quot.sound]\nMixed53.square {s : List (Nat × Nat)} (h : Mixed53.AllOdd s) (odd : Mixed53.factorSum s % 2 = 1) :\n  ∃ u, Mixed53.value s = u * u\n'Mixed53.square' depends on axioms: [propext, Classical.choice, Quot.sound]\nMixed53.structureOfPair {k : Nat} {s t : List (Nat × Nat)} (h : Mixed53.Pair k s t) :\n  ∃ u v, Mixed53.value s = u * u ∧ Mixed53.value t = v * v ∧ Mixed53.geom 2 k ∣ u * u + 2 * (v * v)\n'Mixed53.structureOfPair' depends on axioms: [propext, Classical.choice, Quot.sound]\nMixed53.inert5 : Mixed53.inert 5\n'Mixed53.inert5' does not depend on any axioms\nMixed53.inert7 : Mixed53.inert 7\n'Mixed53.inert7' does not depend on any axioms\nMixed53.shares {k : Nat} {s t : List (Nat × Nat)} {d : Nat} (hd : 0 < d) (hi : Mixed53.inert d)\n  (hm : d ∣ Mixed53.geom 2 k) (h : Mixed53.Pair k s t) : d ∣ Mixed53.value s ∧ d ∣ Mixed53.value t\n'Mixed53.shares' depends on axioms: [propext, Classical.choice, Quot.sound]\nMixed53.sharedFive {s t : List (Nat × Nat)} (j : Nat) (h : Mixed53.Pair (4 * j + 3) s t) :\n  5 ∣ Mixed53.value s ∧ 5 ∣ Mixed53.value t\n'Mixed53.sharedFive' depends on axioms: [propext, Classical.choice, Quot.sound]\nMixed53.sharedSeven {s t : List (Nat × Nat)} (j : Nat) (h : Mixed53.Pair (3 * j + 2) s t) :\n  7 ∣ Mixed53.value s ∧ 7 ∣ Mixed53.value t\n'Mixed53.sharedSeven' depends on axioms: [propext, Classical.choice, Quot.sound]\nMixed53.inert13 : Mixed53.inert 13\n'Mixed53.inert13' does not depend on any axioms\nMixed53.sharedThirteen {s t : List (Nat × Nat)} (j : Nat) (h : Mixed53.Pair (12 * j + 11) s t) :\n  13 ∣ Mixed53.value s ∧ 13 ∣ Mixed53.value t\n'Mixed53.sharedThirteen' depends on axioms: [propext, Classical.choice, Quot.sound]\nMixed53.geomLower (n : Nat) : 31 * 2 ^ (n + 4) ≤ 16 * Mixed53.geom 2 (n + 4)\n'Mixed53.geomLower' depends on axioms: [propext, Quot.sound]\nMixed53.exclude {s t : List (Nat × Nat)} (j : Nat) (h : Mixed53.Pair (12 * j + 11) s t) (hs : Mixed53.Bound s)\n  (ht : Mixed53.Bound t) : False\n'Mixed53.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Mixed53.powOdd": [
+      "propext"
+    ],
+    "Mixed53.geomOdd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Mixed53.geomTwo": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Mixed53.splitOdd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Mixed53.square": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Mixed53.structureOfPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Mixed53.inert5": [],
+    "Mixed53.inert7": [],
+    "Mixed53.shares": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Mixed53.sharedFive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Mixed53.sharedSeven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Mixed53.inert13": [],
+    "Mixed53.sharedThirteen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Mixed53.geomLower": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Mixed53.exclude": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

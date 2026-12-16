@@ -1,0 +1,18 @@
+minimum lower bound 55733660245634994287145123087667909584450117828748168984740395403774677370847431373350120513477369182068733846 in (3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 41, 43, 47, 59, 67, 71, 73) out (37, 53, 61, 79)
+pairs 13 coprime 0
+316 (a,n) through n=11 [(1, 2), (3, 4), (6, 7), (1, 8)]
+316 Thabit primes tested, surviving classes, period 98 37211 720720
+316 all composite at a=10 mod 339738588 above 10, divisors [37, 6143, 18874367]
+12 [5, 7, 13]
+Moduli 1
+Exponents a from 1 to 9999 excluded 833
+318 positive multiplication certificates 4 6
+318 m, (targets,survivors) at m+1 and m+2 1 (1, 0) (2, 0)
+318 m, (targets,survivors) at m+1 and m+2 2 (1, 0) (3, 1)
+318 m, (targets,survivors) at m+1 and m+2 3 (1, 0) (4, 2)
+318 m, (targets,survivors) at m+1 and m+2 4 (1, 0) (5, 3)
+318 m, (targets,survivors) at m+1 and m+2 5 (1, 0) (6, 4)
+318 m, (targets,survivors) at m+1 and m+2 6 (1, 0) (7, 5)
+318 m, (targets,survivors) at m+1 and m+2 7 (1, 0) (8, 6)
+319 shell range, certified primes 70500000000001 70500000008192 16384
+319 maximum offsets, witness SHA256 [623, 1188] 49872fbdb1cb426d815265954127faf74fd020cac9b9a4e17c07a85953bf18ff

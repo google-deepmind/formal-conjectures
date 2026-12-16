@@ -17,11 +17,11 @@
 | [312](312.md) | `AlgebraicNormality.irrational_algebraic_normal_in_some_base` | partial |
 | [313](313.md) | `AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two` | partial |
 | [314](314.md) | `AlspachConjecture.alspach_conjecture.variants.oberwolfach` | partial |
-| [315](315.md) | `AmicableNumbers.relatively_prime_amicable` | pending |
-| [316](316.md) | `AmicableNumbers.infinitely_many_amicable` | pending |
-| [317](317.md) | `AmicableNumbers.opposite_parity_amicable` | pending |
-| [318](318.md) | `AndrewsCurtis.andrews_curtis_conjecture` | pending |
-| [319](319.md) | `Andrica.andrica_conjecture` | pending |
+| [315](315.md) | `AmicableNumbers.relatively_prime_amicable` | partial |
+| [316](316.md) | `AmicableNumbers.infinitely_many_amicable` | partial |
+| [317](317.md) | `AmicableNumbers.opposite_parity_amicable` | partial |
+| [318](318.md) | `AndrewsCurtis.andrews_curtis_conjecture` | partial |
+| [319](319.md) | `Andrica.andrica_conjecture` | partial |
 | [320](320.md) | `Andrica.andrica_conjecture.large_n` | pending |
 | [321](321.md) | `ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i` | pending |
 | [322](322.md) | `ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.ii` | pending |
