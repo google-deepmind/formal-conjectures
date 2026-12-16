@@ -1,0 +1,88 @@
+{
+  "file": "batches/062/Loop62.lean",
+  "targets": [
+    "Loop62.largerDrops",
+    "Loop62.smallerRises",
+    "Loop62.zeroRun",
+    "Loop62.residueRange",
+    "Loop62.oddThree",
+    "Loop62.strict",
+    "Loop62.upper",
+    "Loop62.residueUpper",
+    "Loop62.returnIff",
+    "Loop62.exactReturn",
+    "Loop62.candidate",
+    "Loop62.quotientBound",
+    "Loop62.cycleBound"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "38b8d335e80673bef6a8be8d4f116d5d4b11ef3828986581efbd3796c8e6056c",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Loop62.largerDrops' depends on axioms: [propext, Quot.sound]\n'Loop62.smallerRises' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Loop62.zeroRun' does not depend on any axioms\n'Loop62.residueRange' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Loop62.oddThree' depends on axioms: [propext]\n'Loop62.strict' depends on axioms: [propext, Quot.sound]\n'Loop62.upper' depends on axioms: [propext, Quot.sound]\n'Loop62.residueUpper' depends on axioms: [propext, Quot.sound]\n'Loop62.returnIff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Loop62.exactReturn' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Loop62.candidate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Loop62.quotientBound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Loop62.cycleBound' depends on axioms: [propext, Classical.choice, Quot.sound]\nLoop62.largerDrops {x q k : Nat} (hk : 0 < k) (hx : 0 < x) (h : Orbit61.run Orbit61.T k x = x) (hq : 0 < q) :\n  Orbit61.run Orbit61.T k (x + 2 ^ k * q) < x + 2 ^ k * q\n'Loop62.largerDrops' depends on axioms: [propext, Quot.sound]\nLoop62.smallerRises {x q k : Nat} (hk : 0 < k) (hx : 0 < x + 2 ^ k * q)\n  (h : Orbit61.run Orbit61.T k (x + 2 ^ k * q) = x + 2 ^ k * q) (hq : 0 < q) : x < Orbit61.run Orbit61.T k x\n'Loop62.smallerRises' depends on axioms: [propext, Classical.choice, Quot.sound]\nLoop62.zeroRun (k : Nat) : Orbit61.run Orbit61.T k 0 = 0\n'Loop62.zeroRun' does not depend on any axioms\nLoop62.residueRange {x k : Nat} (hk : 0 < k) (hx : 0 < x) (h : Orbit61.run Orbit61.T k x = x) :\n  0 < x % 2 ^ k ∧ x % 2 ^ k < 3 ^ Orbit61.odds k x\n'Loop62.residueRange' depends on axioms: [propext, Classical.choice, Quot.sound]\nLoop62.oddThree (s : Nat) : 3 ^ s % 2 = 1\n'Loop62.oddThree' depends on axioms: [propext]\nLoop62.strict {x k : Nat} (hk : 0 < k) (hx : 0 < x) (h : Orbit61.run Orbit61.T k x = x) : 3 ^ Orbit61.odds k x < 2 ^ k\n'Loop62.strict' depends on axioms: [propext, Quot.sound]\nLoop62.upper (k x d : Nat) (h : x < d * 2 ^ k) : Orbit61.run Orbit61.T k x < d * 3 ^ Orbit61.odds k x\n'Loop62.upper' depends on axioms: [propext, Quot.sound]\nLoop62.residueUpper {r k : Nat} (h : r < 2 ^ k) : Orbit61.run Orbit61.T k r < 3 ^ Orbit61.odds k r\n'Loop62.residueUpper' depends on axioms: [propext, Quot.sound]\nLoop62.returnIff {r q k : Nat} (hs : 3 ^ Orbit61.odds k r < 2 ^ k) :\n  Orbit61.run Orbit61.T k (r + 2 ^ k * q) = r + 2 ^ k * q ↔\n    Orbit61.run Orbit61.T k r = r + (2 ^ k - 3 ^ Orbit61.odds k r) * q\n'Loop62.returnIff' depends on axioms: [propext, Classical.choice, Quot.sound]\nLoop62.exactReturn {r q k : Nat} (hk : 0 < k) (hx : 0 < r + 2 ^ k * q) :\n  Orbit61.run Orbit61.T k (r + 2 ^ k * q) = r + 2 ^ k * q ↔\n    3 ^ Orbit61.odds k r < 2 ^ k ∧ Orbit61.run Orbit61.T k r = r + (2 ^ k - 3 ^ Orbit61.odds k r) * q\n'Loop62.exactReturn' depends on axioms: [propext, Classical.choice, Quot.sound]\nLoop62.candidate {r q k : Nat} (hk : 0 < k) (hx : 0 < r + 2 ^ k * q)\n  (h : Orbit61.run Orbit61.T k (r + 2 ^ k * q) = r + 2 ^ k * q) :\n  (Orbit61.run Orbit61.T k r - r) / (2 ^ k - 3 ^ Orbit61.odds k r) = q\n'Loop62.candidate' depends on axioms: [propext, Classical.choice, Quot.sound]\nLoop62.quotientBound {r q k : Nat} (hk : 0 < k) (hx : 0 < r + 2 ^ k * q) (hr : r < 2 ^ k)\n  (h : Orbit61.run Orbit61.T k (r + 2 ^ k * q) = r + 2 ^ k * q) :\n  r + (2 ^ k - 3 ^ Orbit61.odds k r) * q < 3 ^ Orbit61.odds k r\n'Loop62.quotientBound' depends on axioms: [propext, Classical.choice, Quot.sound]\nLoop62.cycleBound {x k : Nat} (hk : 0 < k) (hx : 0 < x) (h : Orbit61.run Orbit61.T k x = x) :\n  x % 2 ^ k + (2 ^ k - 3 ^ Orbit61.odds k x) * (x / 2 ^ k) < 3 ^ Orbit61.odds k x\n'Loop62.cycleBound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Loop62.largerDrops": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Loop62.smallerRises": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Loop62.zeroRun": [],
+    "Loop62.residueRange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Loop62.oddThree": [
+      "propext"
+    ],
+    "Loop62.strict": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Loop62.upper": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Loop62.residueUpper": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Loop62.returnIff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Loop62.exactReturn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Loop62.candidate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Loop62.quotientBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Loop62.cycleBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

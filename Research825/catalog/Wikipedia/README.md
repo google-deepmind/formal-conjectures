@@ -62,11 +62,11 @@
 | [357](357.md) | `CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture` | partial |
 | [358](358.md) | `CohenLenstraHeuristics.cohen_lenstra_real_quadratic_p_sylow_conjecture` | partial |
 | [359](359.md) | `CollatzConjecture.collatz_conjecture` | partial |
-| [360](360.md) | `CollatzConjecture.not_isMCycle_101` | pending |
-| [361](361.md) | `CollatzConjecture.no_nontrivial_collatz_cycles` | pending |
-| [362](362.md) | `ColossallyAbundantNumber.alaoglu_erdos_colossally_abundant_prime_ratio_conjecture` | pending |
-| [363](363.md) | `ColossallyAbundantNumber.alaoglu_erdos_prime_powers_rational_conjecture` | pending |
-| [364](364.md) | `ComplexityTheory.NP_ne_coNP` | pending |
+| [360](360.md) | `CollatzConjecture.not_isMCycle_101` | partial |
+| [361](361.md) | `CollatzConjecture.no_nontrivial_collatz_cycles` | partial |
+| [362](362.md) | `ColossallyAbundantNumber.alaoglu_erdos_colossally_abundant_prime_ratio_conjecture` | external-positive |
+| [363](363.md) | `ColossallyAbundantNumber.alaoglu_erdos_prime_powers_rational_conjecture` | external-positive |
+| [364](364.md) | `ComplexityTheory.NP_ne_coNP` | partial |
 | [365](365.md) | `ComplexityTheory.P_eq_BPP` | pending |
 | [366](366.md) | `CongruentNumber.Tunnell_odd_converse` | pending |
 | [367](367.md) | `CongruentNumber.Tunnell_even_converse` | pending |
