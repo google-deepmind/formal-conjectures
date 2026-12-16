@@ -1,0 +1,9 @@
+290: min-denominator c = 37/55 H < 2025300330485774227/3011595853216023972 Phi4 > 34811342118643932140673765/51736955049765526604052857
+290: 60 synthetic blocks, 30 failures of the dyadic inference
+291 patterns / max order / nonempty positive definite 243 14 7
+291 mixed signature (4, 3, 1)
+292: 16384 interpolation nodes, 32768 profiles, 8192 failures of 2Nd >= N+Ns
+293 exact grid models x scales 3645
+293 simple cluster h=100 deficit, parity 1881/100 99/5
+294 blocked [(0, 12), (1, 12), (0, 10), (2, 10), (3, 10), (4, 10), (1, 6), (5, 6)] [2, 3, 4, 9] (1, 3, 0, 0, 0, 1)
+294 [('blocked', 4), ('cores', 153), ('guaranteed', 15790), ('short successes', 5439)]

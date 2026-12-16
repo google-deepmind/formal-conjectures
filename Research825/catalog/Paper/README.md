@@ -74,11 +74,11 @@
 | [287](287.md) | `RiemannZetaMoments.moment_isEquivₖ` | partial |
 | [288](288.md) | `riemannZeta.simple_prop_one_hundred` | partial |
 | [289](289.md) | `riemannZeta.distinct_prop_one_hundred` | partial |
-| [290](290.md) | `DirichletCharacter.simple_prop_lt` | pending |
-| [291](291.md) | `DirichletCharacter.simple_prop_one_hundred` | pending |
-| [292](292.md) | `DirichletCharacter.distinct_prop_lt` | pending |
-| [293](293.md) | `DirichletCharacter.distinct_prop_one_hundred` | pending |
-| [294](294.md) | `RingelConjecture.ringel_conjecture` | pending |
+| [290](290.md) | `DirichletCharacter.simple_prop_lt` | external-positive |
+| [291](291.md) | `DirichletCharacter.simple_prop_one_hundred` | partial |
+| [292](292.md) | `DirichletCharacter.distinct_prop_lt` | external-positive |
+| [293](293.md) | `DirichletCharacter.distinct_prop_one_hundred` | partial |
+| [294](294.md) | `RingelConjecture.ringel_conjecture` | partial |
 | [295](295.md) | `SerreUniformity.serre_uniformity` | pending |
 | [296](296.md) | `SerreUniformity.serre_uniformity.variants.bound_37` | pending |
 | [297](297.md) | `UnitaryOrbitAmplification.unitary_orbit_amplification` | pending |

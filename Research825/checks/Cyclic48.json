@@ -1,0 +1,75 @@
+{
+  "file": "batches/048/Cyclic48.lean",
+  "targets": [
+    "Cyclic48.rotLeft",
+    "Cyclic48.rotRight",
+    "Cyclic48.align",
+    "Cyclic48.commute",
+    "Cyclic48.invariant",
+    "Cyclic48.gapPositive",
+    "Cyclic48.origin",
+    "Cyclic48.embeds",
+    "Cyclic48.disjointIff",
+    "Cyclic48.coverIff",
+    "Cyclic48.decomposition"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "83f5c06525943fa280b3a95938138c3f015aaed5fffd78b5e06883a05c8242d9",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Cyclic48.rotLeft' depends on axioms: [propext, Quot.sound]\n'Cyclic48.rotRight' depends on axioms: [propext, Quot.sound]\n'Cyclic48.align' depends on axioms: [propext, Quot.sound]\n'Cyclic48.commute' depends on axioms: [propext, Quot.sound]\n'Cyclic48.invariant' depends on axioms: [propext, Quot.sound]\n'Cyclic48.gapPositive' depends on axioms: [propext, Quot.sound]\n'Cyclic48.origin' depends on axioms: [propext, Quot.sound]\n'Cyclic48.embeds' depends on axioms: [propext, Quot.sound]\n'Cyclic48.disjointIff' depends on axioms: [propext, Quot.sound]\n'Cyclic48.coverIff' depends on axioms: [propext, Quot.sound]\n'Cyclic48.decomposition' depends on axioms: [propext, Quot.sound]\nCyclic48.rotLeft {q : Nat} (i x y : Fin q) (e : Cyclic48.rot i x = Cyclic48.rot i y) : x = y\n'Cyclic48.rotLeft' depends on axioms: [propext, Quot.sound]\nCyclic48.rotRight {q : Nat} (i j x : Fin q) (e : Cyclic48.rot i x = Cyclic48.rot j x) : i = j\n'Cyclic48.rotRight' depends on axioms: [propext, Quot.sound]\nCyclic48.align {q : Nat} (x y : Fin q) : Cyclic48.rot (Cyclic48.gap x y) x = y\n'Cyclic48.align' depends on axioms: [propext, Quot.sound]\nCyclic48.commute {q : Nat} (i j x : Fin q) : Cyclic48.rot i (Cyclic48.rot j x) = Cyclic48.rot j (Cyclic48.rot i x)\n'Cyclic48.commute' depends on axioms: [propext, Quot.sound]\nCyclic48.invariant {q : Nat} (i x y : Fin q) : Cyclic48.gap (Cyclic48.rot i x) (Cyclic48.rot i y) = Cyclic48.gap x y\n'Cyclic48.invariant' depends on axioms: [propext, Quot.sound]\nCyclic48.gapPositive {q : Nat} (x y : Fin q) (h : x ≠ y) : 0 < ↑(Cyclic48.gap x y)\n'Cyclic48.gapPositive' depends on axioms: [propext, Quot.sound]\nCyclic48.origin {q : Nat} (d : Fin q) : Cyclic48.gap ⟨0, ⋯⟩ d = d\n'Cyclic48.origin' depends on axioms: [propext, Quot.sound]\nCyclic48.embeds {q : Nat} {V : Type} {f : V → Fin q} (hf : Cyclic48.OneToOne f) (i : Fin q) :\n  Cyclic48.OneToOne (Cyclic48.moved f i)\n'Cyclic48.embeds' depends on axioms: [propext, Quot.sound]\nCyclic48.disjointIff {q : Nat} {V : Type} {E : V → V → Prop} {f : V → Fin q} (hf : Cyclic48.OneToOne f) :\n  Cyclic48.Apart E (Cyclic48.moved f) ↔ Cyclic48.UniqueGaps E f\n'Cyclic48.disjointIff' depends on axioms: [propext, Quot.sound]\nCyclic48.coverIff {q : Nat} {V : Type} {E : V → V → Prop} {f : V → Fin q} :\n  Cyclic48.Covers E (Cyclic48.moved f) ↔ Cyclic48.FullGaps E f\n'Cyclic48.coverIff' depends on axioms: [propext, Quot.sound]\nCyclic48.decomposition {V : Type} {E : V → V → Prop} {n : Nat} {base : V → Fin (2 * n + 1)}\n  (hf : Cyclic48.OneToOne base) (hu : Cyclic48.UniqueGaps E base) (hc : Cyclic48.FullGaps E base) :\n  ∃ g, (∀ (i : Fin (2 * n + 1)), Cyclic48.OneToOne (g i)) ∧ Cyclic48.Apart E g ∧ Cyclic48.Covers E g\n'Cyclic48.decomposition' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Cyclic48.rotLeft": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cyclic48.rotRight": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cyclic48.align": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cyclic48.commute": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cyclic48.invariant": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cyclic48.gapPositive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cyclic48.origin": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cyclic48.embeds": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cyclic48.disjointIff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cyclic48.coverIff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cyclic48.decomposition": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
