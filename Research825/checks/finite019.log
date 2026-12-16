@@ -1,0 +1,33 @@
+097 exact determinant identities 4495
+097 cyclic sizes tested 120
+097 integer partitions checked 215307
+097 block sizes, ordered rich pairs, n squared (101, 101, 49) 22056 63001
+097 block sizes, ordered rich pairs, n squared (1001, 1001, 499) 2245506 6255001
+097 block sizes, ordered rich pairs, n squared (10001, 10001, 4999) 224955006 625050001
+098 points, triple lines, ordered pairs, maximum line 25 72 432 3
+098 points, triple lines, ordered pairs, maximum line 61 450 2700 3
+098 points, triple lines, ordered pairs, maximum line 101 1250 7500 3
+098 points, triple lines, ordered pairs, maximum line 81 296 4088 9
+098 points, triple lines, ordered pairs, maximum line 144 898 12944 12
+098 perturbed 5x3 grid: all ten-sets, cubic ten-sets, marked incidences 3003 1438 504
+099 n, blocked, visible cliques sizes 3, 5, 6, 8 7 5 14 0 0 0
+099 n, blocked, visible cliques sizes 3, 5, 6, 8 11 13 74 26 4 0
+099 n, blocked, visible cliques sizes 3, 5, 6, 8 21 50 620 2098 2114 732
+099 n, blocked, visible cliques sizes 3, 5, 6, 8 41 200 4990 92230 252166 951952
+099 n, blocked, visible cliques sizes 3, 5, 6, 8 81 800 39980 3381090 20886406 451782586
+099 derivative sign checks 13485
+rational bounds passed
+1 8 6
+2 16 10
+3 24 16
+4 32 20
+5 40 26
+6 48 30
+7 56 36
+8 64 40
+9 72 46
+10 80 50
+11 88 56
+12 96 60
+101 p, nonsingular conics, ordered cancellations after 1 to 4 projections 5 3100 [485000, 16800, 600, 0]
+101 p, nonsingular conics, ordered cancellations after 1 to 4 projections 7 16758 [7649586, 146412, 2646, 0]

@@ -100,11 +100,11 @@
 | [094](094.md) | `Green68.green_68.variants.f_four_little_o` | partial |
 | [095](095.md) | `Green68.green_68.variants.f_four_polynomial` | partial |
 | [096](096.md) | `Green68.green_68.variants.blocking_set` | partial |
-| [097](097.md) | `Green69.green_69` | pending |
-| [098](098.md) | `Green69.green_69.variants.elekes_szabo` | pending |
-| [099](099.md) | `Green70.green_70` | pending |
-| [100](100.md) | `Green72.NoKInLine` | pending |
-| [101](101.md) | `Green72.green_72` | pending |
+| [097](097.md) | `Green69.green_69` | external-positive |
+| [098](098.md) | `Green69.green_69.variants.elekes_szabo` | external-positive |
+| [099](099.md) | `Green70.green_70` | external-positive |
+| [100](100.md) | `Green72.NoKInLine` | partial |
+| [101](101.md) | `Green72.green_72` | partial |
 | [102](102.md) | `Green72.green_72.variants.eventually` | pending |
 | [103](103.md) | `Green73.green_73` | pending |
 | [104](104.md) | `Green74.green_74` | pending |

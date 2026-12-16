@@ -1,0 +1,54 @@
+{
+  "file": "batches/019/Transfer19.lean",
+  "targets": [
+    "Transfer19.union",
+    "Transfer19.avoid",
+    "Transfer19.six",
+    "Transfer19.packing",
+    "Transfer19.threshold",
+    "Transfer19.transfer"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "df1bee784f3cf328794a81d9318d7aaae5f75afecc9a00419f10f0a3635efa0c",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Transfer19.union' depends on axioms: [propext, Quot.sound]\n'Transfer19.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Transfer19.six' depends on axioms: [propext, Quot.sound]\n'Transfer19.packing' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Transfer19.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Transfer19.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]\nTransfer19.union {α : Type} [DecidableEq α] (x : α) (S : List α) (R : List (List α)) :\n  Transfer19.count (x :: S) R ≤ Transfer19.count [x] R + Transfer19.count S R\n'Transfer19.union' depends on axioms: [propext, Quot.sound]\nTransfer19.avoid {α : Type} [DecidableEq α] (R : List (List α)) (n : Nat)\n  (degree : ∀ (x : α), 2 * Transfer19.count [x] R ≤ n) (S : List α) (many : S.length * n < 2 * R.length) :\n  ∃ r, r ∈ R ∧ Transfer19.meets S r = false\n'Transfer19.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]\nTransfer19.six {α : Type} (R : List (List α)) (large : ∀ (r : List α), r ∈ R → 3 ≤ r.length) :\n  6 * R.length ≤ Transfer19.ordered R\n'Transfer19.six' depends on axioms: [propext, Quot.sound]\nTransfer19.packing {α : Type} [DecidableEq α] (A : Transfer19.Data α) (dense : 7 * A.n < 2 * A.rows.length) (q : List α)\n  (hq : q ∈ A.rows) (four : 4 ≤ q.length) : A.cubic 10\n'Transfer19.packing' depends on axioms: [propext, Classical.choice, Quot.sound]\nTransfer19.threshold (n m D : Nat) (size : 7 * D < 2 * n) (density : n * n ≤ D * m) : 7 * n < 2 * m\n'Transfer19.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]\nTransfer19.transfer {α : Type} [DecidableEq α] (family : Transfer19.Data α → Prop) (h : Transfer19.GreenThree α family)\n  (D : Nat) (pos : 0 < D) :\n  ∃ n₀, ∀ (A : Transfer19.Data α), family A → n₀ < A.n → A.n * A.n ≤ D * A.rows.length → A.cubic 10\n'Transfer19.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Transfer19.union": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Transfer19.avoid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Transfer19.six": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Transfer19.packing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Transfer19.threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Transfer19.transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
