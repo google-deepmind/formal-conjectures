@@ -13,11 +13,11 @@
 | [178](178.md) | `OpenQuantumProblem14.tough_error_models` | partial |
 | [179](179.md) | `OpenQuantumProblem15.separability_from_spectrum` | partial |
 | [180](180.md) | `OpenQuantumProblem23.hasSICPOVM_56` | external-positive |
-| [181](181.md) | `OpenQuantumProblem23.hasSICPOVM_58` | pending |
-| [182](182.md) | `OpenQuantumProblem23.hasSICPOVM_59` | pending |
-| [183](183.md) | `OpenQuantumProblem23.hasSICPOVM_60` | pending |
-| [184](184.md) | `OpenQuantumProblem23.hasSICPOVM_64` | pending |
-| [185](185.md) | `OpenQuantumProblem23.hasSICPOVM_68` | pending |
+| [181](181.md) | `OpenQuantumProblem23.hasSICPOVM_58` | external-positive |
+| [182](182.md) | `OpenQuantumProblem23.hasSICPOVM_59` | external-positive |
+| [183](183.md) | `OpenQuantumProblem23.hasSICPOVM_60` | external-positive |
+| [184](184.md) | `OpenQuantumProblem23.hasSICPOVM_64` | external-positive |
+| [185](185.md) | `OpenQuantumProblem23.hasSICPOVM_68` | external-positive |
 | [186](186.md) | `OpenQuantumProblem23.hasSICPOVM_69` | pending |
 | [187](187.md) | `OpenQuantumProblem23.hasSICPOVM_70` | pending |
 | [188](188.md) | `OpenQuantumProblem23.hasSICPOVM_71` | pending |

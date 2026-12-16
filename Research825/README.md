@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 16 December 2026
 
-**61 proposed answers** comprise 41 affirmative answers and 20 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 162 statements have partial results or first-pass notes. The remaining 602 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**66 proposed answers** comprise 46 affirmative answers and 20 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 162 statements have partial results or first-pass notes. The remaining 597 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 027 · SICs and sparse coordinates](batches/027/README.md) tests simultaneous row saturation and the variance of column intersections.
 - [Batch 026 · Spheres, complexity, zeta and quantum states](batches/026/README.md) compares two external results and tests three partial reductions.
 - [Batch 025 · Green 100 and BSD](batches/025/README.md) examines the Higman group and four Birch and Swinnerton-Dyer statements.
 - [Batch 024 · Green 97–100](batches/024/README.md) studies ordinary and toroidal queens, a degree adjustment and a soficity obstruction.
@@ -56,13 +57,13 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [LittProblems](catalog/LittProblems/README.md) | 2 | 2 | 0 |
 | [MathOverflow](catalog/Mathoverflow/README.md) | 13 | 13 | 0 |
 | [Millennium Prize Problems](catalog/Millennium/README.md) | 9 | 9 | 0 |
-| [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 9 | 23 |
+| [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 14 | 18 |
 | [Other](catalog/Other/README.md) | 16 | 1 | 15 |
 | [Papers](catalog/Paper/README.md) | 82 | 3 | 79 |
 | [Wikipedia](catalog/Wikipedia/README.md) | 365 | 1 | 364 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **223** | **602** |
+| **Total** | **825** | **228** | **597** |
 
 ## Reproduce
 

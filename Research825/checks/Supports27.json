@@ -1,0 +1,35 @@
+{
+  "file": "batches/027/Supports27.lean",
+  "targets": [
+    "Supports27.upper",
+    "Supports27.extremal",
+    "Supports27.parity58"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "ff99f566974e253b775b546e1f8047398eaf78accdb2ee20aed791688f84cbfa",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Supports27.upper' depends on axioms: [propext]\n'Supports27.extremal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Supports27.parity58' depends on axioms: [propext, Quot.sound]\nSupports27.upper (b : Nat) (xs : List Nat) (h : ∀ (x : Nat), x ∈ xs → x ≤ b) :\n  Supports27.energy xs ≤ b * Supports27.mass xs\n'Supports27.upper' depends on axioms: [propext]\nSupports27.extremal (b : Nat) (xs : List Nat) (h : ∀ (x : Nat), x ∈ xs → x ≤ b)\n  (e : Supports27.energy xs = b * Supports27.mass xs) (x : Nat) : x ∈ xs → x = 0 ∨ x = b\n'Supports27.extremal' depends on axioms: [propext, Classical.choice, Quot.sound]\nSupports27.parity58 (m : Nat) (h : 4 * m = 58 * 59) : False\n'Supports27.parity58' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Supports27.upper": [
+      "propext"
+    ],
+    "Supports27.extremal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Supports27.parity58": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

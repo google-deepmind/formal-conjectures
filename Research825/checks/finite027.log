@@ -1,0 +1,9 @@
+58 1711 two saturated rows impossible, required 1711/2
+59 1770 885 prime bases [3, 5, 59] rows 59 nonempty columns 3481 weight 30
+60 1830 915 prime bases [3, 5, 61] rows 59 nonempty columns 3599 weight 30
+64 2080 1040 prime bases [2, 5, 13] rows 63 nonempty columns 4095 weight 32
+68 2346 1173 prime bases [3, 17, 23] rows 67 nonempty columns 4623 weight 34
+59 59 [29, 30] 61/4 59/16
+60 61 [30] 27435/1799 11940750/3236401
+64 13 [6, 19, 32] 33264/2047 16506880/4190209
+68 23 [11, 34] 39865/2311 22373802/5340721
