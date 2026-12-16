@@ -134,14 +134,34 @@ theorem kourovka_1_20.variants.uniform_simple :
     IsUniformlyNormalLatticeDefinable (fun G _ ↦ IsSimpleGroup G) :=
   ⟨endpointFormula, fun G _ _ ↦ definesNormal_of_simple G⟩
 
+/-- If the same formula defines normality in two groups, any order isomorphism between
+their subgroup lattices preserves and reflects normality. -/
+@[category API, AMS 20]
+theorem normal_iff_of_definesNormal {G K : Type*} [Group G] [Group K]
+    {φ : Language.order.Formula (Fin 1)} (hG : DefinesNormal φ G) (hK : DefinesNormal φ K)
+    (e : Subgroup G ≃o Subgroup K) (H : Subgroup G) : (e H).Normal ↔ H.Normal := by
+  let := Language.orderStructure (Subgroup G)
+  let := Language.orderStructure (Subgroup K)
+  let _ : Language.order.OrderedStructure (Subgroup G) := ⟨fun _ ↦ Iff.rfl⟩
+  let _ : Language.order.OrderedStructure (Subgroup K) := ⟨fun _ ↦ Iff.rfl⟩
+  let v : Fin 1 → Subgroup G := fun _ ↦ H
+  exact (hK (e ∘ v)).symm.trans ((StrongHomClass.realize_formula e φ).trans (hG v))
+
+/-- In a uniformly definable class, an order isomorphism between the subgroup lattices
+of any two members preserves and reflects normality. -/
+@[category API, AMS 20]
+theorem normal_iff_of_uniformlyNormalLatticeDefinable {C : (G : Type) → [Group G] → Prop}
+    (hC : IsUniformlyNormalLatticeDefinable C) {G K : Type} [Group G] [Group K]
+    (hG : C G) (hK : C K) (e : Subgroup G ≃o Subgroup K) (H : Subgroup G) :
+    (e H).Normal ↔ H.Normal := by
+  obtain ⟨φ, hφ⟩ := hC
+  exact normal_iff_of_definesNormal (hφ G hG) (hφ K hK) e H
+
 @[category API, AMS 20]
 theorem normal_iff_of_orderIso {G : Type*} [Group G] (h : IsNormalLatticeDefinable G)
     (e : Subgroup G ≃o Subgroup G) (H : Subgroup G) : (e H).Normal ↔ H.Normal := by
-  let := Language.orderStructure (Subgroup G)
-  let _ : Language.order.OrderedStructure (Subgroup G) := ⟨fun _ ↦ Iff.rfl⟩
   obtain ⟨φ, hφ⟩ := (definable_iff_exists_formula G).1 h
-  let v : Fin 1 → Subgroup G := fun _ ↦ H
-  exact (hφ (e ∘ v)).symm.trans ((StrongHomClass.realize_formula e φ).trans (hφ v))
+  exact normal_iff_of_definesNormal hφ hφ e H
 
 /-- In a bounded poset of height two any two interior elements can be exchanged. -/
 private noncomputable def swapInterior {L : Type*} [PartialOrder L] [BoundedOrder L]
