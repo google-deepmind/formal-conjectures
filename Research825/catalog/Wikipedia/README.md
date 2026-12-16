@@ -82,11 +82,11 @@
 | [377](377.md) | `DescartesNumber.descartes_number_unique` | partial |
 | [378](378.md) | `DeterminantalConjecture.determinantal_conjecture` | partial |
 | [379](379.md) | `BabaiSeressConjectures.babai_seress_conjecture_alternating` | partial |
-| [380](380.md) | `BabaiSeressConjectures.babai_seress_conjecture` | pending |
-| [381](381.md) | `Dickson.dickson_conjecture` | pending |
-| [382](382.md) | `Dickson.generalized_twin_primes` | pending |
-| [383](383.md) | `Dickson.infinite_safe_primes` | pending |
-| [384](384.md) | `Dickson.infinite_cousin_primes` | pending |
+| [380](380.md) | `BabaiSeressConjectures.babai_seress_conjecture` | partial |
+| [381](381.md) | `Dickson.dickson_conjecture` | partial |
+| [382](382.md) | `Dickson.generalized_twin_primes` | partial |
+| [383](383.md) | `Dickson.infinite_safe_primes` | partial |
+| [384](384.md) | `Dickson.infinite_cousin_primes` | partial |
 | [385](385.md) | `Dickson.infinite_sexy_primes` | pending |
 | [386](386.md) | `DiophantineTuple.hasUniqueExtension_of_forall` | pending |
 | [387](387.md) | `DiophantineTuple.rational_7_tuple` | pending |

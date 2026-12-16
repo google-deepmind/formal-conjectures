@@ -1,0 +1,90 @@
+{
+  "file": "batches/066/Pair66.lean",
+  "targets": [
+    "Pair66.manyGap",
+    "Pair66.odd",
+    "Pair66.modSix",
+    "Pair66.gapMid",
+    "Pair66.gapPattern",
+    "Pair66.gapTwo",
+    "Pair66.cousinForm",
+    "Pair66.safeForm",
+    "Pair66.disjoint",
+    "Pair66.consecutive",
+    "Pair66.manyNext",
+    "Pair66.manyCousin",
+    "Pair66.manySafe"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "7fe98d76bea37617865e033ac6f95e0a2009dd1e4c54652cd485ede15d6d9cb0",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Pair66.manyGap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Pair66.odd' depends on axioms: [propext, Quot.sound]\n'Pair66.modSix' depends on axioms: [propext, Quot.sound]\n'Pair66.gapMid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Pair66.gapPattern' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Pair66.gapTwo' does not depend on any axioms\n'Pair66.cousinForm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Pair66.safeForm' depends on axioms: [propext, Quot.sound]\n'Pair66.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Pair66.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Pair66.manyNext' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Pair66.manyCousin' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Pair66.manySafe' depends on axioms: [propext, Quot.sound]\nPair66.manyGap {k : Nat} :\n  Pair66.Many (Pair66.Gap k) ↔\n    (k % 3 ≠ 1 ∧ Pair66.Many fun t => Pair66.Gap k (6 * t + 1)) ∨\n      k % 3 ≠ 2 ∧ Pair66.Many fun t => Pair66.Gap k (6 * t + 5)\n'Pair66.manyGap' depends on axioms: [propext, Classical.choice, Quot.sound]\nPair66.odd {p : Nat} (h : Pair66.Prime p) (a : 2 < p) : p % 2 = 1\n'Pair66.odd' depends on axioms: [propext, Quot.sound]\nPair66.modSix {p : Nat} (h : Pair66.Prime p) (a : 3 < p) : p % 6 = 1 ∨ p % 6 = 5\n'Pair66.modSix' depends on axioms: [propext, Quot.sound]\nPair66.gapMid {p k : Nat} (h : Pair66.Gap k p) (a : 3 < p) (b : k % 3 ≠ 0) : (p + k) % 3 = 0\n'Pair66.gapMid' depends on axioms: [propext, Classical.choice, Quot.sound]\nPair66.gapPattern {p k : Nat} (h : Pair66.Gap k p) (a : 3 < p) :\n  k % 3 = 0 ∧ p % 6 = (p + 2 * k) % 6 ∨\n    k % 3 = 1 ∧ p % 6 = 5 ∧ (p + 2 * k) % 6 = 1 ∨ k % 3 = 2 ∧ p % 6 = 1 ∧ (p + 2 * k) % 6 = 5\n'Pair66.gapPattern' depends on axioms: [propext, Classical.choice, Quot.sound]\nPair66.gapTwo (p : Nat) : Pair66.Gap 2 p ↔ Pair66.Cousin p\n'Pair66.gapTwo' does not depend on any axioms\nPair66.cousinForm {p : Nat} (h : Pair66.Cousin p) (a : 3 < p) : ∃ t, p = 6 * t + 1 ∧ p + 4 = 6 * t + 5\n'Pair66.cousinForm' depends on axioms: [propext, Classical.choice, Quot.sound]\nPair66.safeForm {p : Nat} (h : Pair66.Safe p) (a : 3 < p) : ∃ t, p = 6 * t + 5 ∧ 2 * p + 1 = 12 * t + 11\n'Pair66.safeForm' depends on axioms: [propext, Quot.sound]\nPair66.disjoint {p : Nat} (h : Pair66.Cousin p) (h' : Pair66.Safe p) : p = 3\n'Pair66.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]\nPair66.consecutive {p : Nat} (h : Pair66.Cousin p) (a : 3 < p) : Pair66.Next p (p + 4)\n'Pair66.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]\nPair66.manyNext : Pair66.Many Pair66.Cousin ↔ Pair66.Many fun p => Pair66.Next p (p + 4)\n'Pair66.manyNext' depends on axioms: [propext, Classical.choice, Quot.sound]\nPair66.manyCousin : Pair66.Many Pair66.Cousin ↔ Pair66.Many fun t => Pair66.Prime (6 * t + 1) ∧ Pair66.Prime (6 * t + 5)\n'Pair66.manyCousin' depends on axioms: [propext, Classical.choice, Quot.sound]\nPair66.manySafe : Pair66.Many Pair66.Safe ↔ Pair66.Many fun t => Pair66.Prime (6 * t + 5) ∧ Pair66.Prime (12 * t + 11)\n'Pair66.manySafe' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Pair66.manyGap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Pair66.odd": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Pair66.modSix": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Pair66.gapMid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Pair66.gapPattern": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Pair66.gapTwo": [],
+    "Pair66.cousinForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Pair66.safeForm": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Pair66.disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Pair66.consecutive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Pair66.manyNext": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Pair66.manyCousin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Pair66.manySafe": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

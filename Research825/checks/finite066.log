@@ -1,0 +1,35 @@
+trees with targets, fixed root 3 12 6
+trees with targets, fixed root 4 128 10
+trees with targets, fixed root 5 2000 14
+trees with targets, fixed root 6 41472 18
+cycle d, size, diameter, max constructed cost 3 168 8 24
+distance histogram [(0, 1), (1, 3), (2, 6), (3, 12), (4, 21), (5, 36), (6, 57), (7, 26), (8, 6)]
+cycle d, size, diameter, max constructed cost 4 20160 17 61
+distance histogram [(0, 1), (1, 4), (2, 10), (3, 24), (4, 54), (5, 116), (6, 238), (7, 468), (8, 918), (9, 1712), (10, 2858), (11, 3952), (12, 4431), (13, 3361), (14, 1499), (15, 444), (16, 68), (17, 2)]
+parabolic |H|, |HgH|, |A^3| 576 10368 11200
+parabolic |A^4|, |A^5| 17856 20160
+forbidden roots {2: [0], 3: [0, 1], 5: [0, 1, 2], 7: [0, 3, 4], 11: [0, 3, 5, 10], 13: [0, 6, 8, 9], 17: [0, 5, 8]}
+W, allowed 510510 7056
+only prime at 0 n 510803 values [510803, 1021607, 1532411, 2554009]
+anchor, with squarefree product, all prime 2886 2778 134
+only prime at 1 n 510599 values [510599, 1021199, 1531799, 2552989]
+anchor, with squarefree product, all prime 2811 2710 134
+only prime at 2 n 510539 values [510539, 1021079, 1531619, 2552689]
+anchor, with squarefree product, all prime 2633 2536 134
+only prime at 3 n 510593 values [510593, 1021187, 1531781, 2552959]
+anchor, with squarefree product, all prime 2625 2535 134
+50 1 152 (3, 5, 7, 37, 41, 43, 23, 17, 13, 31, 47, 29, 19, 11)
+38 1 109 (3, 5, 13, 19, 29, 31, 37, 17, 7, 11, 23)
+50 3 102 (5, 7, 37, 41, 43, 23, 17, 13, 31, 47, 29, 19, 11)
+50 15 82 (7, 37, 41, 43, 23, 17, 13, 31, 47, 29, 19, 11)
+50 105 71 (37, 41, 43, 23, 17, 13, 31, 47, 29, 19, 11)
+50 307444891294245705 50 ()
+counts 2265 minimum (2595, 1931) maximum (9529, 1155)
+best common minimum, multiplier (8471, 105)
+383 odd primes, pairs, index 4, index >4, direct group checks 78497 7745 6968 63784 15
+largest composite ratio 992268/993683 (993683, 1987367, 492999425388, 493702455403)
+384 X, D, prime starts, hits, higher powers, floor(100 total/small) 64 4 13 6 0 169
+384 X, D, prime starts, hits, higher powers, floor(100 total/small) 512 8 75 15 0 93
+384 X, D, prime starts, hits, higher powers, floor(100 total/small) 4096 16 464 64 1 83
+384 X, D, prime starts, hits, higher powers, floor(100 total/small) 32768 32 3030 359 0 89
+384 X, D, prime starts, hits, higher powers, floor(100 total/small) 262144 64 20390 2071 0 94
