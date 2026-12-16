@@ -92,11 +92,11 @@
 | [387](387.md) | `DiophantineTuple.rational_7_tuple` | partial |
 | [388](388.md) | `DirichletDivisorProblem.dirichlet_divisor_problem` | partial |
 | [389](389.md) | `PolyTime.isPolyTime_discreteLogDecision` | partial |
-| [390](390.md) | `ElliottHalberstamConjecture.elliott_halberstam` | pending |
-| [391](391.md) | `EllipticCurveRank.RatEllipticCurve.half_rank_zero_and_half_rank_one` | pending |
-| [392](392.md) | `EllipticCurveRank.RatEllipticCurve.goldfeld_conjecture` | pending |
-| [393](393.md) | `EllipticCurveRank.RatEllipticCurve.goldfeld_conjecture.variants.squarefree` | pending |
-| [394](394.md) | `EllipticCurveRank.RatEllipticCurve.unbounded_rank_conjecture` | pending |
+| [390](390.md) | `ElliottHalberstamConjecture.elliott_halberstam` | partial |
+| [391](391.md) | `EllipticCurveRank.RatEllipticCurve.half_rank_zero_and_half_rank_one` | partial |
+| [392](392.md) | `EllipticCurveRank.RatEllipticCurve.goldfeld_conjecture` | external-positive |
+| [393](393.md) | `EllipticCurveRank.RatEllipticCurve.goldfeld_conjecture.variants.squarefree` | external-positive |
+| [394](394.md) | `EllipticCurveRank.RatEllipticCurve.unbounded_rank_conjecture` | partial |
 | [395](395.md) | `EllipticCurveRank.RatEllipticCurve.finite_twentyone_lt_finrank` | pending |
 | [396](396.md) | `EllipticCurveRank.RatEllipticCurve.rank_height_count_asymptotic` | pending |
 | [397](397.md) | `EllipticCurveRank.RatEllipticCurve.twentyone_le_rank_height_count_asymptotic` | pending |

@@ -1,0 +1,55 @@
+{
+  "file": "batches/068/Scale68.lean",
+  "targets": [
+    "Scale68.telescope",
+    "Scale68.tail",
+    "Scale68.headBound",
+    "Scale68.transfer",
+    "Scale68.both",
+    "Scale68.lower",
+    "Scale68.normalize"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "90602325fd9d1c8397e0788c3557eef559c5fd6292f06a9aa6ac77abf062639d",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Scale68.telescope' depends on axioms: [propext, Quot.sound]\n'Scale68.tail' depends on axioms: [propext, Quot.sound]\n'Scale68.headBound' depends on axioms: [propext, Quot.sound]\n'Scale68.transfer' depends on axioms: [propext, Quot.sound]\n'Scale68.both' depends on axioms: [propext, Quot.sound]\n'Scale68.lower' depends on axioms: [propext, Quot.sound]\n'Scale68.normalize' depends on axioms: [propext, Quot.sound]\nScale68.telescope (H k : Nat) (hk : 0 < k) : H / ((k + 1) * (k + 1)) + H / (k + 1) ≤ H / k\n'Scale68.telescope' depends on axioms: [propext, Quot.sound]\nScale68.tail {E : Nat → Nat} {H M : Nat} (hE : ∀ (X : Nat), E X ≤ 2 * X) (hM : 0 < M) (n : Nat) :\n  Scale68.mass E H (M + n) + 2 * (H / (M + n)) ≤ Scale68.mass E H M + 2 * (H / M)\n'Scale68.tail' depends on axioms: [propext, Quot.sound]\nScale68.headBound {E : Nat → Nat} {H M q N : Nat} (h : ∀ (X : Nat), N ≤ X → q * E X ≤ X) (hH : N * (M * M) ≤ H)\n  (k : Nat) (hk : k ≤ M) : q * Scale68.mass E H k ≤ k * H\n'Scale68.headBound' depends on axioms: [propext, Quot.sound]\nScale68.transfer {E F : Nat → Nat} (hE : ∀ (X : Nat), E X ≤ 2 * X) (hF : ∀ (H : Nat), F H ≤ Scale68.mass E H H)\n  (hs : Scale68.Small E) : Scale68.Small F\n'Scale68.transfer' depends on axioms: [propext, Quot.sound]\nScale68.both {E F : Nat → Nat} (hE : ∀ (X : Nat), E X ≤ 2 * X) (hF : ∀ (X : Nat), F X ≤ 2 * X)\n  (h : ∀ (H : Nat), F H ≤ Scale68.mass E H H) (j : ∀ (H : Nat), E H ≤ Scale68.mass F H H) :\n  Scale68.Small E ↔ Scale68.Small F\n'Scale68.both' depends on axioms: [propext, Quot.sound]\nScale68.lower {H : Nat} (S : Nat → Nat)\n  (hu : ∀ (H : Nat), 2 * H + Scale68.signed H ≤ S H + Scale68.mass Scale68.signed H H) (hh : 2 ≤ H) : H ≤ 2 * S H\n'Scale68.lower' depends on axioms: [propext, Quot.sound]\nScale68.normalize {E : Nat → Nat} (S : Nat → Nat) (hu : ∀ (H : Nat), S H ≤ 2 * H)\n  (hl : ∀ (H : Nat), 2 ≤ H → H ≤ 2 * S H) : Scale68.Relative E S ↔ Scale68.Small E\n'Scale68.normalize' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Scale68.telescope": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Scale68.tail": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Scale68.headBound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Scale68.transfer": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Scale68.both": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Scale68.lower": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Scale68.normalize": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
