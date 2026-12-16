@@ -74,33 +74,4 @@ theorem erdos_666.variants.upper_bound :
         ε * n * 2 ^ (n - 1 : ℕ) ≤ (H.edgeSet.ncard : ℝ) → (cycleGraph 6 ⊑ H) := by
   sorry
 
-/--
-Conder's lower bound: for every $n \ge 1$, there exists a $C_6$-free subgraph of $Q_n$ with at
-least $\frac{1}{3} n 2^{n-1}$ edges, improving the $\frac{1}{4}$ edge-density lower bound of
-[Ch92] and [BDT93] and disproving `erdos_666`.
--/
-@[category research solved, AMS 5,
-  formal_proof using lean4 at
-    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000010&version=1"]
-theorem erdos_666.variants.conder_lower_bound (n : ℕ) (hn : 1 ≤ n) :
-    ∃ H : SimpleGraph (Fin n → Bool), H ≤ hypercube n ∧
-      (1 : ℝ) / 3 * n * 2 ^ (n - 1 : ℕ) ≤ (H.edgeSet.ncard : ℝ) ∧ ¬ (cycleGraph 6 ⊑ H) := by
-  sorry
-
-/--
-For every $\epsilon > \frac{566231}{2097152}$ (note that
-$\frac{566231}{2097152} < \frac{27}{100} = 0.27 < \frac{1}{3}$), if $n$ is sufficiently large,
-every subgraph of $Q_n$ with at least $\epsilon n 2^{n-1}$ edges contains a $C_{10}$. Together with
-`erdos_666.variants.conder_lower_bound`, this strictly separates the asymptotic hypercube edge
-Turán densities of $C_{10}$ and $C_6$.
--/
-@[category research solved, AMS 5,
-  formal_proof using lean4 at
-    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000010&version=1"]
-theorem erdos_666.variants.c10_upper_bound :
-    ∀ ε : ℝ, (566231 : ℝ) / 2097152 < ε →
-      ∀ᶠ n : ℕ in atTop, ∀ H : SimpleGraph (Fin n → Bool), H ≤ hypercube n →
-        ε * n * 2 ^ (n - 1 : ℕ) ≤ (H.edgeSet.ncard : ℝ) → (cycleGraph 10 ⊑ H) := by
-  sorry
-
 end Erdos666
