@@ -1,0 +1,69 @@
+{
+  "file": "batches/043/Jump43.lean",
+  "targets": [
+    "Jump43.dividesFactorial",
+    "Jump43.noProper",
+    "Jump43.firstRise",
+    "Jump43.pos",
+    "Jump43.gpos",
+    "Jump43.splitF",
+    "Jump43.splitL",
+    "Jump43.reduced",
+    "Jump43.removeFactor",
+    "Jump43.exactJump",
+    "Jump43.powers",
+    "Jump43.saturation"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "0c1bd227f8b77c4367a880c9f51b0045121f2107be728a7b16dc8959b726fd87",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Jump43.dividesFactorial' depends on axioms: [propext, Quot.sound]\n'Jump43.noProper' depends on axioms: [propext, Quot.sound]\n'Jump43.firstRise' depends on axioms: [propext, Quot.sound]\n'Jump43.pos' does not depend on any axioms\n'Jump43.gpos' depends on axioms: [propext]\n'Jump43.splitF' depends on axioms: [propext]\n'Jump43.splitL' depends on axioms: [propext]\n'Jump43.reduced' depends on axioms: [propext]\n'Jump43.removeFactor' depends on axioms: [propext]\n'Jump43.exactJump' depends on axioms: [propext]\n'Jump43.powers' depends on axioms: [propext]\n'Jump43.saturation' depends on axioms: [propext]\nJump43.dividesFactorial {d n : Nat} (hd : 0 < d) (hn : d ≤ n) : d ∣ Jump43.fac n\n'Jump43.dividesFactorial' depends on axioms: [propext, Quot.sound]\nJump43.noProper {n d : Nat} (hn : 4 ≤ n) (hg : Jump43.g n = 2) (hd : d ∣ Jump43.J n) : d = 1 ∨ d = n + 1\n'Jump43.noProper' depends on axioms: [propext, Quot.sound]\nJump43.firstRise {n : Nat} (hn : 4 ≤ n) (hg : Jump43.g n = 2) (hr : Jump43.g (n + 1) ≠ 2) :\n  Jump43.g (n + 1) = 2 * (n + 1) ∧ n + 1 ∣ Jump43.left (n + 1) ∧ ∀ (d : Nat), d ∣ n + 1 → d = 1 ∨ d = n + 1\n'Jump43.firstRise' depends on axioms: [propext, Quot.sound]\nJump43.pos (n : Nat) : 0 < Jump43.fac n\n'Jump43.pos' does not depend on any axioms\nJump43.gpos (n : Nat) : 0 < Jump43.g n\n'Jump43.gpos' depends on axioms: [propext]\nJump43.splitF (n : Nat) : Jump43.g n * Jump43.a n = Jump43.fac n\n'Jump43.splitF' depends on axioms: [propext]\nJump43.splitL (n : Nat) : Jump43.g n * Jump43.b n = Jump43.left (n + 1)\n'Jump43.splitL' depends on axioms: [propext]\nJump43.reduced (n : Nat) : (Jump43.a n).gcd (Jump43.b n) = 1\n'Jump43.reduced' depends on axioms: [propext]\nJump43.removeFactor {r s : Nat} (h : s.gcd r = 1) (k : Nat) : (k * s).gcd r = k.gcd r\n'Jump43.removeFactor' depends on axioms: [propext]\nJump43.exactJump (n : Nat) : Jump43.g (n + 1) = Jump43.g n * Jump43.J n\n'Jump43.exactJump' depends on axioms: [propext]\nJump43.powers (p e n : Nat) : p ^ e ∣ Jump43.g (n + 1) / Jump43.g n ↔ p ^ e ∣ n + 1 ∧ p ^ e ∣ Jump43.b n\n'Jump43.powers' depends on axioms: [propext]\nJump43.saturation {d n : Nat} (hd : d ∣ Jump43.J n) (e : Nat) (he : d ^ e ∣ Jump43.fac n) : d ^ e ∣ Jump43.g n\n'Jump43.saturation' depends on axioms: [propext]\n",
+  "axioms": {
+    "Jump43.dividesFactorial": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Jump43.noProper": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Jump43.firstRise": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Jump43.pos": [],
+    "Jump43.gpos": [
+      "propext"
+    ],
+    "Jump43.splitF": [
+      "propext"
+    ],
+    "Jump43.splitL": [
+      "propext"
+    ],
+    "Jump43.reduced": [
+      "propext"
+    ],
+    "Jump43.removeFactor": [
+      "propext"
+    ],
+    "Jump43.exactJump": [
+      "propext"
+    ],
+    "Jump43.powers": [
+      "propext"
+    ],
+    "Jump43.saturation": [
+      "propext"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

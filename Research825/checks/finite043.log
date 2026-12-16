@@ -1,0 +1,65 @@
+265 primes, candidate shifts, survivors, first nonnegative c 6541 200001 20225 [0, 8, 72, 120, 176, 236, 260, 308]
+265 n, distinct final gcds, frequency of two 3 4 2
+265 n, distinct final gcds, frequency of two 4 8 4
+265 n, distinct final gcds, frequency of two 5 16 16
+265 n, distinct final gcds, frequency of two 6 30 96
+265 n, distinct final gcds, frequency of two 7 60 576
+265 n, distinct final gcds, frequency of two 8 96 4608
+265 n, distinct final gcds, frequency of two 9 160 41472
+265 cutoff, weights, integer upper bound 5 3 114295
+265 cutoff, weights, integer upper bound 17 8 87496
+265 cutoff, weights, integer upper bound 53 22 71330
+265 cutoff, weights, integer upper bound 113 48 64413
+5 2 6 2 2
+7 2 22 2 8
+7 3 8 5 4
+11 2 342 14 22
+11 3 56 11 11
+13 2 1366 18 26
+13 3 118 18 11
+13 4 66 23 0
+17 2 21846 26 64
+17 3 630 38 15
+17 4 358 38 7
+19 2 87382 38 88
+19 3 1464 54 14
+19 4 818 50 25
+19 8 856 53 0
+total and no untouched 115338 297
+(0, 0) [(12, 3240), (20, 194040)]
+(0, 1) [(12, 4590), (20, 224010)]
+(1, 0) [(5, 810), (17, 57960), (21, 165566)]
+1 18 0 8000 47544
+Reduced fixed squares Counter({3: 50, 15: 6})
+268 orbit, duplexes, connected, 3-connected partition, near supports 60 1539 1536 True 18432
+268 orbit, duplexes, connected, 3-connected partition, near supports 180 611 608 True 19296
+268 orbit, duplexes, connected, 3-connected partition, near supports 120 621 612 True 19044
+268 orbit, duplexes, connected, 3-connected partition, near supports 1080 257 252 True 19348
+268 orbit, duplexes, connected, 3-connected partition, near supports 20 567 540 True 18792
+268 orbit, duplexes, connected, 3-connected partition, near supports 540 239 220 True 19200
+268 orbit, duplexes, connected, 3-connected partition, near supports 360 315 300 True 19188
+268 orbit, duplexes, connected, 3-connected partition, near supports 36 315 300 True 19200
+268 orbit, duplexes, connected, 3-connected partition, near supports 360 315 300 True 19188
+268 orbit, duplexes, connected, 3-connected partition, near supports 1080 263 252 True 19272
+268 orbit, duplexes, connected, 3-connected partition, near supports 540 307 300 True 19272
+268 orbit, duplexes, connected, 3-connected partition, near supports 360 315 300 True 19188
+268 orbit, duplexes, connected, 3-connected partition, near supports 36 315 300 True 19200
+268 orbit, duplexes, connected, 3-connected partition, near supports 540 307 300 True 19272
+268 orbit, duplexes, connected, 3-connected partition, near supports 1080 257 252 True 19348
+268 orbit, duplexes, connected, 3-connected partition, near supports 1080 254 250 True 19392
+268 orbit, duplexes, connected, 3-connected partition, near supports 120 621 612 True 19044
+268 orbit, duplexes, connected, 3-connected partition, near supports 1080 257 252 True 19348
+268 orbit, duplexes, connected, 3-connected partition, near supports 120 621 612 True 19044
+268 orbit, duplexes, connected, 3-connected partition, near supports 540 307 300 True 19272
+268 orbit, duplexes, connected, 3-connected partition, near supports 36 315 300 True 19200
+268 orbit, duplexes, connected, 3-connected partition, near supports 40 594 594 True 19440
+268 near histogram [(18432, 60), (18792, 20), (19044, 360), (19188, 1080), (19200, 648), (19272, 2700), (19296, 180), (19348, 3240), (19392, 1080), (19440, 40)]
+268 reps / histogram 22 [(220, 540), (250, 1080), (252, 4320), (300, 2808), (540, 20), (594, 40), (608, 180), (612, 360), (1536, 60)]
+verified two orthogonal product squares of order 12
+b, a, tables, min cost, minimizers 3 3 55 0 1
+b, a, tables, min cost, minimizers 3 4 120 2 6
+b, a, tables, min cost, minimizers 3 5 231 2 6
+b, a, tables, min cost, minimizers 4 3 2008 3 12
+b, a, tables, min cost, minimizers 4 5 40176 3 12
+b, a, tables, min cost, minimizers 5 2 6210 6 40
+b, a, tables, min cost, minimizers 5 3 153040 6 40

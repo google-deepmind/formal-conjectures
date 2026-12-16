@@ -49,11 +49,11 @@
 | [262](262.md) | `KotzigConjecture.kotzig_conjecture` | partial |
 | [263](263.md) | `Kurepa.kurepa_conjecture` | partial |
 | [264](264.md) | `Kurepa.kurepa_conjecture.variants.prime` | partial |
-| [265](265.md) | `Kurepa.kurepa_conjecture.variants.gcd` | pending |
-| [266](266.md) | `LatinSquare.oddOrderLatinSquareTransversal` | pending |
-| [267](267.md) | `LatinSquare.latinSquareOrder11Transversal` | pending |
-| [268](268.md) | `LatinSquare.latinSquareNearTransversal` | pending |
-| [269](269.md) | `LatinSquare.molsExistenceProblem` | pending |
+| [265](265.md) | `Kurepa.kurepa_conjecture.variants.gcd` | partial |
+| [266](266.md) | `LatinSquare.oddOrderLatinSquareTransversal` | partial |
+| [267](267.md) | `LatinSquare.latinSquareOrder11Transversal` | partial |
+| [268](268.md) | `LatinSquare.latinSquareNearTransversal` | partial |
+| [269](269.md) | `LatinSquare.molsExistenceProblem` | partial |
 | [270](270.md) | `LatinSquare.molsOrder12` | pending |
 | [271](271.md) | `LatinTableau.SimpleGraph.LatinTableauConjecture` | pending |
 | [272](272.md) | `ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture` | pending |
