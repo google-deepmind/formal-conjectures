@@ -1,0 +1,19 @@
+# 339 · How large a finite graph must a search test?
+
+[Catalog](../../catalog/Wikipedia/339.md) · [Research](339.md) · [Lean file](Bound57.lean)
+
+Let X be a nontrivial bounded subset of Euclidean four-space with diameter D. For $n\ge0$ put $t_n=D/2^{n+1}$ and $R_n(x,y)$ iff $d(x,y)\ge D-t_n$. A five-set cover of smaller diameters exists exactly when some n admits a cover by five sets containing no pair in $R_n$. Indeed a strict cover has a positive minimum diameter slack among its five pieces, so choose $t_n$ smaller than this slack. Conversely each piece avoiding $R_n$ has diameter at most $D-t_n<D$, even when its supremum is not attained. One can intersect all covering sets with X. Empty pieces have diameter zero.
+
+## Finite reduction with explicit slack
+
+Choose one point of X from each occupied cell after translating X into $[0,D]^4$ by coordinate infima and cutting each axis into $2^{n+4}$ equal subintervals, assigning endpoints consistently. There are at most $2^{4n+16}$ representatives. Snapping to a representative moves a point at most $2D/2^{n+4}=t_n/4$. Join representatives in relation $R_n$. A proper five-colouring pulls back to a cover avoiding $R_{n+1}$, since a pair at distance at least $D-t_n/2$ snaps to distance at least $D-t_n$. Conversely a cover avoiding $R_n$ restricts to a proper colouring of this graph.
+
+Thus a given X fails the cover assertion exactly when **every** graph in this sequence fails five-colourability. A single failed graph cannot certify failure. At n = 0, for instance, take the eight points $\pm e_i$ for the four standard coordinate vectors. The threshold is one and the graph is complete. Yet the four opposite pairs form a matching of diameter edges, so separating positive from negative vectors gives two sets of diameter $\sqrt2<2$.
+
+## Uniform version, written argument
+
+After scaling to diameter one and taking closures, the full conjecture is equivalent to the existence of a single n for which every diameter-one set of at most $2^{4n+16}+2$ points admits such a colouring at level n. Sufficiency follows by adjoining two diameter endpoints to the finite representatives of the compact closure and then restricting. For necessity, suppose for each n a finite witness to failure exists. Translate each into the unit cube. Pass to a subsequence along which occupied cells stabilize at each dyadic resolution by diagonal extraction. Sets with identical occupancy at mesh $2^{-j}$ have Hausdorff distance at most $2^{1-j}$. Thus the subsequence is Hausdorff Cauchy with a compact nonempty limit X. Explicitly take the intersection of closures of tail unions. Compactness gives a point in the intersection, and the Cauchy bound passes to the limit in both directions by taking subsequential limits of nearest points. Diameters differ by at most twice the Hausdorff distance, so X has diameter one. A strict cover of X with maximum diameter $1-\eta$ would pull back by nearest points to a colouring with same-colour distances at most $1-\eta/2$ on all sufficiently late witnesses. This contradicts their failure as $t_n\to0$. The argument supplies no effective value of n.
+
+## Formal boundary
+
+The eight named results in Lean 4.16.0 with Std compiled with only standard dependencies. They include cover assignment, restriction, pullback, both quantifier directions given a family of finite maps satisfying the transfer inequality, and an integer perturbation calculation. The construction of geometric nets, hyperspace argument and bridge to Mathlib extended diameters are written only. For finite lattice experiments `integerCriterion` separately proves the precise test when d is an integer score, for example squared distance with positive maximum D. Here same-colour scores have the uniform bound $D-1$ exactly when the maximum-score edges are properly coloured. This integer gap does not provide a uniform relative slack across different configurations.

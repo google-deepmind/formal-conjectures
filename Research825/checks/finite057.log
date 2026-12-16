@@ -1,0 +1,25 @@
+335 vertices trees leaf-triples branch-points 2 1 0 0
+335 vertices trees leaf-triples branch-points 3 3 0 0
+335 vertices trees leaf-triples branch-points 4 16 4 4
+335 vertices trees leaf-triples branch-points 5 125 80 65
+335 vertices trees leaf-triples branch-points 6 1296 1620 1026
+335 vertices trees leaf-triples branch-points 7 16807 35840 17857
+336 scaled gamma ratio floor at 10^12 543258965342
+336 ratio, tail, cubic bound, strict margin 103/100 0 2200/4671 50507/116775000
+336 ratio, tail, cubic bound, strict margin 51/50 7/200 50482819/112104000 265653271/896832000000
+337 moments 1768
+337 n, p, critical, gap, radial exponent 4 4/3 1/2 0 -1
+337 n, p, critical, gap, radial exponent 4 4/3 1/2 1/16 -13/12
+337 n, p, critical, gap, radial exponent 4 4/3 1/2 1/1024 -769/768
+337 n, p, critical, gap, radial exponent 6 4/3 1 0 -1
+337 n, p, critical, gap, radial exponent 6 4/3 1 1/16 -13/12
+337 n, p, critical, gap, radial exponent 6 4/3 1 1/1024 -769/768
+337 n, p, critical, gap, radial exponent 8 4/3 3/2 0 -1
+337 n, p, critical, gap, radial exponent 8 4/3 3/2 1/16 -13/12
+337 n, p, critical, gap, radial exponent 8 4/3 3/2 1/1024 -769/768
+337 n, p, critical, gap, radial exponent 10 4/3 2 0 -1
+337 n, p, critical, gap, radial exponent 10 4/3 2 1/16 -13/12
+337 n, p, critical, gap, radial exponent 10 4/3 2 1/1024 -769/768
+338 dyadic partition, distinct exponents, strict tests 4096 2856 8568
+339 support patterns [(0, 1, 1, Fraction(1, 16)), (0, 1, 2, Fraction(1, 6)), (0, 1, 3, Fraction(3, 8)), (0, 2, 1, Fraction(1, 6)), (0, 2, 2, Fraction(4, 9)), (0, 3, 1, Fraction(3, 8)), (1, 1, 1, Fraction(1, 9)), (1, 1, 2, Fraction(1, 3)), (1, 2, 1, Fraction(1, 3)), (2, 1, 1, Fraction(1, 4))]
+339 critical pairs 15 rotation union bound 15/16

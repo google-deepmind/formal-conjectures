@@ -37,11 +37,11 @@
 | [332](332.md) | `BergeFulkersonConjecture.berge_fulkerson_conjecture.variants.fan_raspaud` | partial |
 | [333](333.md) | `BetrothedNumbers.same_parity_betrothed` | partial |
 | [334](334.md) | `BetrothedNumbers.infinitely_many_betrothed` | partial |
-| [335](335.md) | `BingBorsuk.bing_borsuk_conjecture` | pending |
-| [336](336.md) | `Bloch.landauConstant_exact_value` | pending |
-| [337](337.md) | `BochnerRiesz.bochner_riesz_conjecture` | pending |
-| [338](338.md) | `BochnerRiesz.bochner_riesz_conjecture₃` | pending |
-| [339](339.md) | `Borsuk.borsuk_conjecture.four` | pending |
+| [335](335.md) | `BingBorsuk.bing_borsuk_conjecture` | partial |
+| [336](336.md) | `Bloch.landauConstant_exact_value` | partial |
+| [337](337.md) | `BochnerRiesz.bochner_riesz_conjecture` | external-positive |
+| [338](338.md) | `BochnerRiesz.bochner_riesz_conjecture₃` | external-positive |
+| [339](339.md) | `Borsuk.borsuk_conjecture.four` | partial |
 | [340](340.md) | `BrauerKBConjecture.brauer_kB_conjecture` | pending |
 | [341](341.md) | `BrennanConjecture.brennan_universalSpectrumBounded` | pending |
 | [342](342.md) | `Brocard.brocard_conjecture` | pending |

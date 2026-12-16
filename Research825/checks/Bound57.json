@@ -1,0 +1,53 @@
+{
+  "file": "batches/057/Bound57.lean",
+  "targets": [
+    "Bound57.assignments",
+    "Bound57.pull",
+    "Bound57.restrict",
+    "Bound57.lift",
+    "Bound57.atSomeScale",
+    "Bound57.obstruction",
+    "Bound57.threshold",
+    "Bound57.integerCriterion"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "aa4de7f3964d21296fd4b54b773816e58d74617d5550d6c387e8a8d7d1be4a6d",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Bound57.assignments' depends on axioms: [Classical.choice]\n'Bound57.pull' does not depend on any axioms\n'Bound57.restrict' depends on axioms: [Classical.choice]\n'Bound57.lift' depends on axioms: [Classical.choice]\n'Bound57.atSomeScale' depends on axioms: [Classical.choice]\n'Bound57.obstruction' depends on axioms: [propext, Classical.choice]\n'Bound57.threshold' depends on axioms: [propext, Quot.sound]\n'Bound57.integerCriterion' depends on axioms: [propext, Quot.sound]\nBound57.assignments {X : Type} {k : Nat} {R : X → X → Prop} : Bound57.Cover k R ↔ Bound57.Colours k R\n'Bound57.assignments' depends on axioms: [Classical.choice]\nBound57.pull {X Y : Type} {k : Nat} {R : X → X → Prop} {S : Y → Y → Prop} (j : X → Y)\n  (step : ∀ (x y : X), R x y → S (j x) (j y)) (h : Bound57.Colours k S) : Bound57.Colours k R\n'Bound57.pull' does not depend on any axioms\nBound57.restrict {X : Type} {k : Nat} {R : Nat → X → X → Prop} (A : Bound57.Nets X R) (n : Nat)\n  (h : Bound57.Cover k (R n)) : Bound57.Colours k (Bound57.graph A n)\n'Bound57.restrict' depends on axioms: [Classical.choice]\nBound57.lift {X : Type} {k : Nat} {R : Nat → X → X → Prop} (A : Bound57.Nets X R) (n : Nat)\n  (h : Bound57.Colours k (Bound57.graph A n)) : Bound57.Cover k (R (n + 1))\n'Bound57.lift' depends on axioms: [Classical.choice]\nBound57.atSomeScale {X : Type} {k : Nat} {R : Nat → X → X → Prop} (A : Bound57.Nets X R) :\n  (∃ n, Bound57.Cover k (R n)) ↔ ∃ n, Bound57.Colours k (Bound57.graph A n)\n'Bound57.atSomeScale' depends on axioms: [Classical.choice]\nBound57.obstruction {X : Type} {k : Nat} {R : Nat → X → X → Prop} (A : Bound57.Nets X R) :\n  (¬∃ n, Bound57.Cover k (R n)) ↔ ∀ (n : Nat), ¬Bound57.Colours k (Bound57.graph A n)\n'Bound57.obstruction' depends on axioms: [propext, Classical.choice]\nBound57.threshold {d r e D t : Nat} (perturb : d ≤ r + 2 * e) (fine : 2 * e ≤ t) (far : D ≤ d + t) : D ≤ r + 2 * t\n'Bound57.threshold' depends on axioms: [propext, Quot.sound]\nBound57.integerCriterion {X : Type} {k : Nat} {d : X → X → Nat} {D : Nat} (hD : 0 < D) :\n  Bound57.Small k D d ↔ Bound57.Colours k fun x y => D ≤ d x y\n'Bound57.integerCriterion' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Bound57.assignments": [
+      "Classical.choice"
+    ],
+    "Bound57.pull": [],
+    "Bound57.restrict": [
+      "Classical.choice"
+    ],
+    "Bound57.lift": [
+      "Classical.choice"
+    ],
+    "Bound57.atSomeScale": [
+      "Classical.choice"
+    ],
+    "Bound57.obstruction": [
+      "propext",
+      "Classical.choice"
+    ],
+    "Bound57.threshold": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Bound57.integerCriterion": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
