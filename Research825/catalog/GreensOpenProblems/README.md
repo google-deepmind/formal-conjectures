@@ -120,11 +120,11 @@
 | [114](114.md) | `Green84.green_84.variants.littlewood` | external-positive |
 | [115](115.md) | `Green86.green_86` | partial |
 | [116](116.md) | `Green87.green_87.decreasing` | partial |
-| [117](117.md) | `Green87.green_87.asymptotic` | pending |
-| [118](118.md) | `Green88.green_88` | pending |
-| [119](119.md) | `Green92.green_92` | pending |
-| [120](120.md) | `Green96.green_96` | pending |
-| [121](121.md) | `Green96.green_96.variants.finite_union_independent` | pending |
+| [117](117.md) | `Green87.green_87.asymptotic` | partial |
+| [118](118.md) | `Green88.green_88` | external-positive |
+| [119](119.md) | `Green92.green_92` | partial |
+| [120](120.md) | `Green96.green_96` | partial |
+| [121](121.md) | `Green96.green_96.variants.finite_union_independent` | partial |
 | [122](122.md) | `Green97.green_97` | pending |
 | [123](123.md) | `Green97.green_97.variants.alpha` | pending |
 | [124](124.md) | `Green97.green_97.variants.toroidal` | pending |

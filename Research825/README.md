@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 16 December 2026
 
-**58 proposed answers** comprise 38 affirmative answers and 20 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 145 statements have partial results or first-pass notes. The remaining 622 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**59 proposed answers** comprise 39 affirmative answers and 20 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 149 statements have partial results or first-pass notes. The remaining 617 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 023 · Green 87–96](batches/023/README.md) studies invariant sets, comparable triples, traces and two Sidon problems.
 - [Batch 022 · Green 78–87](batches/022/README.md) covers rotation fibres, cosine zeros, ultraflat signs, arc load and invariant sets.
 - [Batch 021 · Green 75–76](batches/021/README.md) covers line imbalance and a conditional sampling bound for weak rectangle nets.
 - [Batch 020 · Green 72–74](batches/020/README.md) treats grid extensions, coplanar pentagons and five-point avoidance through dimension 200 for the exponent test.
@@ -46,7 +47,7 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 
 | Collection | Statements | With notes or results | Pending |
 |---|---:|---:|---:|
-| [Green's Open Problems](catalog/GreensOpenProblems/README.md) | 127 | 116 | 11 |
+| [Green's Open Problems](catalog/GreensOpenProblems/README.md) | 127 | 121 | 6 |
 | [Hilbert Problems](catalog/HilbertProblems/README.md) | 2 | 2 | 0 |
 | [Kourovka Notebook](catalog/Kourovka/README.md) | 18 | 18 | 0 |
 | [LittProblems](catalog/LittProblems/README.md) | 2 | 2 | 0 |
@@ -58,7 +59,7 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [Wikipedia](catalog/Wikipedia/README.md) | 365 | 1 | 364 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **203** | **622** |
+| **Total** | **825** | **208** | **617** |
 
 ## Reproduce
 

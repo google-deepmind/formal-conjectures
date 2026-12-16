@@ -1,0 +1,22 @@
+117 derivative bound 16000000/15872984127 small divisors checked 200 tail scales 99
+118 side, maximum, tensor size, witness 0 0 0 []
+118 side, maximum, tensor size, witness 1 1 1 [(0, 0, 0)]
+118 side, maximum, tensor size, witness 2 2 4 [(1, 1, 1), (1, 0, 0)]
+118 side, maximum, tensor size, witness 3 5 25 [(2, 2, 2), (2, 1, 0), (1, 0, 2), (0, 2, 1), (0, 0, 0)]
+118 side, maximum, tensor size, witness 4 8 64 [(3, 3, 3), (3, 2, 1), (2, 3, 2), (2, 2, 0), (1, 1, 3), (1, 0, 2), (0, 1, 1), (0, 0, 0)]
+118 side, maximum, tensor size, witness 5 11 121 [(4, 4, 4), (4, 3, 2), (3, 2, 4), (3, 1, 2), (2, 3, 1), (2, 1, 0), (2, 4, 3), (1, 2, 3), (1, 0, 2), (0, 2, 1), (0, 0, 0)]
+119 n,m, prior loss numerator/denominator, worst decoder loss numerator/denominator 2 6 2302 18432 388 4096
+119 n,m, prior loss numerator/denominator, worst decoder loss numerator/denominator 3 9 677616560 6207569920 11179668 134217728
+119 n,m, prior loss numerator/denominator, worst decoder loss numerator/denominator 4 12 7648220494438571 68574341201133568 27397670223589 281474976710656
+120 k, leading and next mixed moments at m=128 1 1/2 765/131072
+120 k, leading and next mixed moments at m=128 2 127/512 48387/8388608
+120 k, leading and next mixed moments at m=128 3 8001/65536 10121265/2147483648
+120 k, leading and next mixed moments at m=128 4 1000125/16777216 945118125/274877906944
+120 k, leading and next mixed moments at m=128 5 31003875/1073741824 163421425125/70368744177664
+120 k, leading and next mixed moments at m=128 6 3813476625/274877906944 3336792046875/2251799813685248
+120 all 24 enumeration checks passed
+121 families, largest greedy color count 1023 6
+121 sparse input size, colors 12 3
+121 sparse input size, colors 24 3
+121 sparse input size, colors 36 3
+121 sparse input size, colors 48 3

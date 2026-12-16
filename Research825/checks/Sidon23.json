@@ -1,0 +1,56 @@
+{
+  "file": "batches/023/Sidon23.lean",
+  "targets": [
+    "Sidon23.load_append",
+    "Sidon23.bound",
+    "Sidon23.singled",
+    "Sidon23.residue",
+    "Sidon23.separate",
+    "Sidon23.erase_sum",
+    "Sidon23.peel"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "703b1fe4477d51acb8671bb4fcc50a5fc6d386b5de8b52c803286d81a63841ab",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Sidon23.load_append' depends on axioms: [propext, Quot.sound]\n'Sidon23.bound' depends on axioms: [propext, Quot.sound]\n'Sidon23.singled' depends on axioms: [propext, Quot.sound]\n'Sidon23.residue' depends on axioms: [propext, Quot.sound]\n'Sidon23.separate' depends on axioms: [propext, Quot.sound]\n'Sidon23.erase_sum' depends on axioms: [propext, Quot.sound]\n'Sidon23.peel' depends on axioms: [propext, Classical.choice, Quot.sound]\nSidon23.load_append (r : Int → Int) (S T : List Int) : Sidon23.load r (S ++ T) = Sidon23.load r S + Sidon23.load r T\n'Sidon23.load_append' depends on axioms: [propext, Quot.sound]\nSidon23.bound (r : Int → Int) (S : List Int) : (Sidon23.value r S).natAbs ≤ Sidon23.load r S\n'Sidon23.bound' depends on axioms: [propext, Quot.sound]\nSidon23.singled (r : Int → Int) (S : List Int) (x : Int) (hx : x ∈ S) :\n  2 * (r x).natAbs ≤ Sidon23.load r S + (Sidon23.value r S).natAbs\n'Sidon23.singled' depends on axioms: [propext, Quot.sound]\nSidon23.residue (r : Int → Int) (d : Int) (S : List Int) (h : ∀ (x : Int), x ∈ S → d ∣ x - r x) :\n  d ∣ S.sum - Sidon23.value r S\n'Sidon23.residue' depends on axioms: [propext, Quot.sound]\nSidon23.separate (S T : List Int) (d : Int) (r : Int → Int) (x : Int) (hx : x ∈ S ++ T)\n  (hr : ∀ (y : Int), y ∈ S ++ T → d ∣ y - r y) (hs : Sidon23.load r (S ++ T) < 2 * (r x).natAbs)\n  (hd : 2 * (r x).natAbs ≤ d.natAbs) : S.sum ≠ T.sum\n'Sidon23.separate' depends on axioms: [propext, Quot.sound]\nSidon23.erase_sum (S : List Int) (x : Int) (h : x ∈ S) : S.sum = x + (S.erase x).sum\n'Sidon23.erase_sum' depends on axioms: [propext, Quot.sound]\nSidon23.peel {A : Int → Prop} (hp : Sidon23.Peels A) : Sidon23.Independent A\n'Sidon23.peel' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Sidon23.load_append": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Sidon23.bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Sidon23.singled": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Sidon23.residue": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Sidon23.separate": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Sidon23.erase_sum": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Sidon23.peel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
