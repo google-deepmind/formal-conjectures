@@ -28,11 +28,11 @@
 | [193](193.md) | `OpenQuantumProblem35.ame_8_6_open` | partial |
 | [194](194.md) | `OpenQuantumProblem35.ame_8_10_open` | partial |
 | [195](195.md) | `OpenQuantumProblem35.ame_10_6_open` | partial |
-| [196](196.md) | `OpenQuantumProblem35.ame_10_10_open` | pending |
-| [197](197.md) | `OpenQuantumProblem35.ame_11_3_open` | pending |
-| [198](198.md) | `OpenQuantumProblem35.ame_11_6_open` | pending |
-| [199](199.md) | `OpenQuantumProblem35.ame_12_6_open` | pending |
-| [200](200.md) | `OpenQuantumProblem35.ame_12_10_open` | pending |
+| [196](196.md) | `OpenQuantumProblem35.ame_10_10_open` | partial |
+| [197](197.md) | `OpenQuantumProblem35.ame_11_3_open` | partial |
+| [198](198.md) | `OpenQuantumProblem35.ame_11_6_open` | partial |
+| [199](199.md) | `OpenQuantumProblem35.ame_12_6_open` | partial |
+| [200](200.md) | `OpenQuantumProblem35.ame_12_10_open` | partial |
 | [201](201.md) | `OpenQuantumProblem35.oqp_35` | pending |
 | [202](202.md) | `OpenQuantumProblem38.ppt_squared_conjecture.variants.dim_four` | pending |
 | [203](203.md) | `OpenQuantumProblem40.refined_bmv.parts.lower` | pending |

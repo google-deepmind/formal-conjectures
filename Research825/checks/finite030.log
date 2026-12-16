@@ -1,0 +1,30 @@
+swap 8 8 [1, -8, 28, -56, 70, -56, 28, -8, 1] test -13/8 budget 128 mass floor 13/1024
+swap 10 8 [1, -6, 13, -8, -14, 28, -14, -8, 13, -6, 1] test -3/8 budget 56 mass floor 3/448
+swap 12 8 [1, -4, 2, 12, -17, -8, 28, -8, -17, 12, 2, -4, 1] test -3/16 budget 58 mass floor 3/928
+swap 12 12 [1, -12, 66, -220, 495, -792, 924, -792, 495, -220, 66, -12, 1] test -83/16 budget 2048 mass floor 83/32768
+parent quinary distances and determinants (0, 0, 1, 2, 2) [0, 60, 70, 60, 62]
+197 weight enumerator [(0, 1), (5, 132), (6, 132), (8, 330), (9, 110), (11, 24)]
+197 degree, rank, size 4 89 90
+197 degree, rank, size 5 126 126
+197 degree, rank, size 6 141 141
+197 degree, rank, size 7 126 126
+197 degree, rank, size 8 90 90
+197 degree, rank, size 9 50 50
+197 degree, rank, size 10 21 21
+197 degree, rank, size 11 6 6
+197 degree, rank, size 12 1 1
+197 dimension, vectors checked, nowhere-zero 10 59049 0
+197 surviving characters, mixed rank, third rank, quadratic rank 25 704 694 10
+binary dual coefficients [160, -712, 928, 264, -1536, 1008, 0, 0, 0, 0, 0, -9]
+binary boundary Pauli tests 1 to 5 ['0', '0', '0', '0', '3/14']
+ternary leakage required at binary boundary 20/81
+six-level direct even shadows ['7049/648', '3605/648', '5515/1944', '2815/1944', '1435/1944', '245/648']
+199 purity coefficients ['52/27', '76/81', '32/81', '4/27', '10/243', '2/243']
+199 mean normalized excess at least 5/39424
+199 triples and minimum squared norm 2145 1
+199 cut orbits, graphs 44 729
+199 minimum excess, failures, distances 1..6, nullities (516, 114, (0, 0, 1, 0, 1, 1), [(0, 348), (1, 109), (2, 5)])
+199 fewest failed cuts (1216, 106, (1, 1, 1, 2, 2, 1), [(0, 356), (1, 40), (2, 66)])
+199 graphs attaining purity bound 0
+purity, dimensions, repeated mass: 5/64 299 344 1/192
+maximum clique across 24 representatives: [(13, 12), (16, 12)]

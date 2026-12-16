@@ -1,0 +1,50 @@
+{
+  "file": "batches/030/Weights30.lean",
+  "targets": [
+    "Weights30.certificate10",
+    "Weights30.certificate11",
+    "Weights30.certificate12",
+    "Weights30.mean10",
+    "Weights30.mean11",
+    "Weights30.mean12"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "8d7e6ac35b4fbbb7514e286825356d4fa380a0debf6c2c47e7b7306cb7a739f6",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Weights30.certificate10' depends on axioms: [propext, Quot.sound]\n'Weights30.certificate11' depends on axioms: [propext, Quot.sound]\n'Weights30.certificate12' depends on axioms: [propext, Quot.sound]\n'Weights30.mean10' depends on axioms: [propext, Quot.sound]\n'Weights30.mean11' depends on axioms: [propext, Quot.sound]\n'Weights30.mean12' depends on axioms: [propext, Quot.sound]\nWeights30.certificate10 (x : Weights30.Levels) :\n  2 * ((Weights30.levels10 x).e - 384 * x.z) =\n    Weights30.swap10 (Weights30.levels10 x) + 3 * Weights30.all10 (Weights30.levels10 x) + 384 * x.a + 128 * x.b +\n      48 * x.c\n'Weights30.certificate10' depends on axioms: [propext, Quot.sound]\nWeights30.certificate11 (x : Weights30.Levels) :\n  5 * ((Weights30.levels11 x).e - 528 * x.z) =\n    Weights30.swap11 (Weights30.levels11 x) + 1260 * x.a + 444 * x.b + 156 * x.c + 22 * x.d\n'Weights30.certificate11' depends on axioms: [propext, Quot.sound]\nWeights30.certificate12 (x : Weights30.Levels) :\n  15 * ((Weights30.levels12 x).f - 1320 * x.z) =\n    Weights30.swap12 (Weights30.levels12 x) + 10560 * x.a + 3720 * x.b + 1512 * x.c + 296 * x.d + 20 * x.e\n'Weights30.certificate12' depends on axioms: [propext, Quot.sound]\nWeights30.mean10 (x : Weights30.Levels) (h : Weights30.Positive x) (s : 0 ≤ Weights30.swap10 (Weights30.levels10 x))\n  (t : 0 ≤ Weights30.all10 (Weights30.levels10 x)) : 32 * 252 * x.z ≤ 21 * (Weights30.levels10 x).e\n'Weights30.mean10' depends on axioms: [propext, Quot.sound]\nWeights30.mean11 (x : Weights30.Levels) (h : Weights30.Positive x) (s : 0 ≤ Weights30.swap11 (Weights30.levels11 x)) :\n  8 * 462 * x.z ≤ 7 * (Weights30.levels11 x).e\n'Weights30.mean11' depends on axioms: [propext, Quot.sound]\nWeights30.mean12 (x : Weights30.Levels) (h : Weights30.Positive x) (s : 0 ≤ Weights30.swap12 (Weights30.levels12 x)) :\n  10 * 924 * x.z ≤ 7 * (Weights30.levels12 x).f\n'Weights30.mean12' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Weights30.certificate10": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Weights30.certificate11": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Weights30.certificate12": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Weights30.mean10": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Weights30.mean11": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Weights30.mean12": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
