@@ -1,0 +1,17 @@
+232 lines, max variation, maximizers 78125 24 2
+233 radius, flat slice, tube, full ball 1 11 13 13
+233 radius, flat slice, tube, full ball 2 61 83 85
+233 radius, flat slice, tube, full ball 3 231 353 377
+233 radius, flat slice, tube, full ball 7 7183 14489 19825
+233 radius, flat slice, tube, full ball 10 36365 81091 134245
+234 radius, largest non-well-pair mean gap 4 3859/2520
+234 radius, largest non-well-pair mean gap 8 619453/471240
+234 radius, largest non-well-pair mean gap 16 8989333/7674480
+234 radius, largest non-well-pair mean gap 32 4138303889/3798194400
+234 radius, largest non-well-pair mean gap 64 442985050657/423584441280
+234 radius, largest non-well-pair mean gap 128 17216255669611/16826454170240
+235 signed matrices, strict successes 39366 6566
+235 collision-free padded inputs for k=1 6696
+236 arity, partitions, minimum adaptive depths (100 impossible) 2 7 [(0, 941), (1, 3326), (2, 4820), (3, 288), (100, 23392)]
+236 arity, partitions, minimum adaptive depths (100 impossible) 3 13 [(0, 941), (1, 12806), (2, 15404), (3, 1568), (100, 2048)]
+236 arity, partitions, minimum adaptive depths (100 impossible) 4 14 [(0, 941), (1, 31826)]

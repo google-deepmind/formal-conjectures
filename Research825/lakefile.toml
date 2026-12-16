@@ -1,6 +1,6 @@
 name = "formal-conjectures-825"
 version = "0.1.0"
-defaultTargets = ["Level36", "Game35", "Grid34", "Decimal33", "Counts32", "Parity31", "Weights30", "Cuts29", "Phases28", "Supports27", "Gram26", "Twists25", "Torus24", "Sidon23", "Cycles22", "Net21", "Plane20", "Transfer19", "Pencil18", "Steps17", "SmoothTransfer", "Digits", "Batch14", "Green44List", "Incidence", "PrimeWitness", "Thirds", "Excess", "APBlocks", "DoubleProduct", "APMinimum", "SidonLift", "SidonCut", "Mirror", "Area", "SumShift", "CornerTransfer", "RadoTransfer", "ZhaoTrits", "PairLift", "OddLines", "Mask28", "GreenMasks", "E677Certificate", "RedTransfer", "Cyclic22", "GreenTransfer", "RedDensity", "MixedMasks", "GreenSearch", "Box765", "Idempotent475", "Counting", "Block", "Eleven", "Residuals", "Idempotent", "RuzsaTransfer", "LadderBound"]
+defaultTargets = ["Pair37", "Level36", "Game35", "Grid34", "Decimal33", "Counts32", "Parity31", "Weights30", "Cuts29", "Phases28", "Supports27", "Gram26", "Twists25", "Torus24", "Sidon23", "Cycles22", "Net21", "Plane20", "Transfer19", "Pencil18", "Steps17", "SmoothTransfer", "Digits", "Batch14", "Green44List", "Incidence", "PrimeWitness", "Thirds", "Excess", "APBlocks", "DoubleProduct", "APMinimum", "SidonLift", "SidonCut", "Mirror", "Area", "SumShift", "CornerTransfer", "RadoTransfer", "ZhaoTrits", "PairLift", "OddLines", "Mask28", "GreenMasks", "E677Certificate", "RedTransfer", "Cyclic22", "GreenTransfer", "RedDensity", "MixedMasks", "GreenSearch", "Box765", "Idempotent475", "Counting", "Block", "Eleven", "Residuals", "Idempotent", "RuzsaTransfer", "LadderBound"]
 
 [[lean_lib]]
 name = "E677Certificate"
@@ -242,3 +242,7 @@ srcDir = "batches/035"
 [[lean_lib]]
 name = "Level36"
 srcDir = "batches/036"
+
+[[lean_lib]]
+name = "Pair37"
+srcDir = "batches/037"

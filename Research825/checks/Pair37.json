@@ -1,0 +1,53 @@
+{
+  "file": "batches/037/Pair37.lean",
+  "targets": [
+    "Pair37.decode",
+    "Pair37.size",
+    "Pair37.flipTwice",
+    "Pair37.exchange",
+    "Pair37.paired",
+    "Pair37.embed",
+    "Pair37.oneToOne",
+    "Pair37.normalize",
+    "Pair37.equivalence"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "43fcad088c7a457fa5f960a208b340198bb8df656f7d955598d16f8b915d2b44",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Pair37.decode' depends on axioms: [propext]\n'Pair37.size' depends on axioms: [propext, Quot.sound]\n'Pair37.flipTwice' does not depend on any axioms\n'Pair37.exchange' does not depend on any axioms\n'Pair37.paired' does not depend on any axioms\n'Pair37.embed' depends on axioms: [propext]\n'Pair37.oneToOne' depends on axioms: [propext]\n'Pair37.normalize' depends on axioms: [propext, Quot.sound]\n'Pair37.equivalence' depends on axioms: [propext, Quot.sound]\nPair37.decode (x y : Pair37.Word) : Pair37.payload (Pair37.code x y) = x ∧ Pair37.result (Pair37.code x y) = y\n'Pair37.decode' depends on axioms: [propext]\nPair37.size (x y : Pair37.Word) : List.length (Pair37.code x y) = 2 * List.length x + List.length y + 1\n'Pair37.size' depends on axioms: [propext, Quot.sound]\nPair37.flipTwice (x : Pair37.Word) : Pair37.flip (Pair37.flip x) = x\n'Pair37.flipTwice' does not depend on any axioms\nPair37.exchange (A B : Pair37.Lang) (x : Pair37.Word) : Pair37.side A B (Pair37.flip x) = Pair37.side B A x\n'Pair37.exchange' does not depend on any axioms\nPair37.paired {C : Pair37.ClassOf} {D E : Pair37.Lang} (hc : ∀ (F G : Pair37.Lang), C F → C G → C (Pair37.side F G))\n  (h : Pair37.Pair C D E) : Pair37.Pair C (Pair37.side D E) (Pair37.side E D)\n'Pair37.paired' does not depend on any axioms\nPair37.embed {A B D E : Pair37.Lang} {f : Pair37.Word → Pair37.Word} (h : Pair37.Sends A B D E f) :\n  Pair37.Sends A B (Pair37.side D E) (Pair37.side E D) (Pair37.send f)\n'Pair37.embed' depends on axioms: [propext]\nPair37.oneToOne (f : Pair37.Word → Pair37.Word) (x y : Pair37.Word) (h : Pair37.send f x = Pair37.send f y) : x = y\n'Pair37.oneToOne' depends on axioms: [propext]\nPair37.normalize {C : Pair37.ClassOf} {T : Pair37.Cost} {D E : Pair37.Lang}\n  (hc : ∀ (F G : Pair37.Lang), C F → C G → C (Pair37.side F G))\n  (ht : ∀ (f : Pair37.Word → Pair37.Word), T f → T (Pair37.send f)) (h : Pair37.Complete C T D E) :\n  Pair37.Normal C T (Pair37.side D E) (Pair37.side E D)\n'Pair37.normalize' depends on axioms: [propext, Quot.sound]\nPair37.equivalence {C : Pair37.ClassOf} {T : Pair37.Cost} (hc : ∀ (F G : Pair37.Lang), C F → C G → C (Pair37.side F G))\n  (ht : ∀ (f : Pair37.Word → Pair37.Word), T f → T (Pair37.send f)) :\n  (∃ D E, Pair37.Complete C T D E) ↔ ∃ D E, Pair37.Normal C T D E\n'Pair37.equivalence' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Pair37.decode": [
+      "propext"
+    ],
+    "Pair37.size": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Pair37.flipTwice": [],
+    "Pair37.exchange": [],
+    "Pair37.paired": [],
+    "Pair37.embed": [
+      "propext"
+    ],
+    "Pair37.oneToOne": [
+      "propext"
+    ],
+    "Pair37.normalize": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Pair37.equivalence": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

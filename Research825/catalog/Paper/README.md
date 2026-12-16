@@ -16,11 +16,11 @@
 | [229](229.md) | `DeGiorgi.DeGiorgi_le_eight` | partial |
 | [230](230.md) | `DeGiorgi.DeGiorgi_four` | external-positive |
 | [231](231.md) | `DeGiorgi.DeGiorgi_five` | partial |
-| [232](232.md) | `DeGiorgi.DeGiorgi_six` | pending |
-| [233](233.md) | `DeGiorgi.DeGiorgi_seven` | pending |
-| [234](234.md) | `DeGiorgi.DeGiorgi_eight` | pending |
-| [235](235.md) | `DisjointNPPairs.no_complete_disjoint_NP_pair` | pending |
-| [236](236.md) | `DisjointNPPairs.no_complete_disjoint_coNP_pair` | pending |
+| [232](232.md) | `DeGiorgi.DeGiorgi_six` | partial |
+| [233](233.md) | `DeGiorgi.DeGiorgi_seven` | partial |
+| [234](234.md) | `DeGiorgi.DeGiorgi_eight` | partial |
+| [235](235.md) | `DisjointNPPairs.no_complete_disjoint_NP_pair` | partial |
+| [236](236.md) | `DisjointNPPairs.no_complete_disjoint_coNP_pair` | partial |
 | [237](237.md) | `DubnerConjecture.dubner_conjecture` | pending |
 | [238](238.md) | `EisenbudGreenHarris.eisenbud_green_harris` | pending |
 | [239](239.md) | `Gebendorfer.EnergyIndependence.uniform_gap` | pending |
