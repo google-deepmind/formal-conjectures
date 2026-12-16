@@ -131,7 +131,9 @@ This was proved by Graf von Bothmer, Labs, Schicho, and van de Woestijne.
 
 Reference: [The Casas-Alvero conjecture for infinitely many degrees](https://arxiv.org/pdf/math/0605090)
 -/
-@[category research solved, AMS 12]
+@[category research solved, AMS 12,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000085"]
 theorem casas_alvero.prime_power (p k : ℕ) (hp : p.Prime) (hd : P.natDegree = p^k)
     (hP' : HasCasasAlveroProp P) : ∃ α : K, P = (X - C α) ^ P.natDegree := by
   sorry
@@ -142,13 +144,16 @@ This was proved by Graf von Bothmer, Labs, Schicho, and van de Woestijne.
 
 Reference: [The Casas-Alvero conjecture for infinitely many degrees](https://arxiv.org/pdf/math/0605090)
 -/
-@[category research solved, AMS 12]
+@[category research solved, AMS 12,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000085"]
 theorem casas_alvero.double_prime_power (p k : ℕ) (hp : p.Prime) (hd : P.natDegree = 2 * p^k)
     (hP' : HasCasasAlveroProp P) : ∃ α : K, P = (X - C α) ^ P.natDegree := by
   sorry
 
 end conjecture
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The Casas-Alvero conjecture fails in positive characteristic `p` for polynomials of degree `p + 1`.
 This was shown by Graf von Bothmer, Labs, Schicho, and van de Woestijne.
@@ -157,7 +162,9 @@ Reference: [The Casas-Alvero conjecture for infinitely many degrees](https://arx
 
 Formal proof linked here provided by AlphaProof.
 -/
-@[category research solved, AMS 12, formal_proof using formal_conjectures at "https://github.com/mzhorvath1/formal-conjectures/blob/4f2343508f2c157f35abb7be4814bd550280ce81/FormalConjectures/Paper/CasasAlvero.lean#163"]
+@[category research solved, AMS 12, formal_proof using formal_conjectures at "https://github.com/mzhorvath1/formal-conjectures/blob/4f2343508f2c157f35abb7be4814bd550280ce81/FormalConjectures/Paper/CasasAlvero.lean#163",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000002"]
 theorem casas_alvero.positive_char_counterexample {p : ℕ} (hp : p.Prime) :
     ∃ (K : Type*) (_ : Field K) (_ : CharP K p),
       let P := X ^ (p + 1) - X ^ p

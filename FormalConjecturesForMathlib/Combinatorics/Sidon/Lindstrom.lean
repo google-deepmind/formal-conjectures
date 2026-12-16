@@ -186,11 +186,11 @@ theorem IsSidon.lindstrom_count {A : Finset ℕ} (hS : IsSidon (A : Set ℕ)) {N
   let f := A.orderEmbOfFin rfl
   let a : ℕ → ℕ := fun i ↦ if h : i < #A then f ⟨i, h⟩ else 0
   have hmem : ∀ i < #A, a i ∈ A := fun i hi ↦ by
-    rw [show a i = f ⟨i, hi⟩ from dif_pos hi]
+    rw [show a i = f ⟨i, hi⟩ from dite_eq_left hi]
     exact A.orderEmbOfFin_mem rfl ⟨i, hi⟩
   refine hS.lindstrom_count_of_enum hmem (fun i j hij hj ↦ ?_) (fun i hi ↦ ?_) (fun i hi ↦ ?_) hmk
   · have hi : i < #A := hij.trans hj
-    rw [show a i = f ⟨i, hi⟩ from dif_pos hi, show a j = f ⟨j, hj⟩ from dif_pos hj]
+    rw [show a i = f ⟨i, hi⟩ from dite_eq_left hi, show a j = f ⟨j, hj⟩ from dite_eq_left hj]
     exact f.strictMono (Fin.mk_lt_mk.2 hij)
   · exact (mem_Icc.1 (hA (hmem i hi))).1
   · exact (mem_Icc.1 (hA (hmem i hi))).2
