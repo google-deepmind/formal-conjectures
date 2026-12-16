@@ -1,0 +1,32 @@
+242 words / onto / onto nonsplit 8188 142 16
+242 six-vertex automorphisms [(0, 1, 2, 3, 4, 5), (1, 2, 3, 0, 5, 4), (2, 3, 0, 1, 4, 5), (3, 0, 1, 2, 5, 4)]
+243 nodes by terms left, largest tested primes, integral ordered last slots [0, 317, 35, 10, 5, 3, 2, 1, 1, 1, 1] [0, 0, 1913, 67, 37, 29, 19, 17, 11, 7, 5] 0
+243 relaxed test only, modulus 120 [239, 17, 601, 1201, 1321, 1801, 2161, 2281, 2521, 3001, 3121, 3361, 4201, 4441, 4561, 4801, 200881, 222841]
+244 primorial cutoff, min total terms by tail, last prime 2 3 5
+244 primorial cutoff, min total terms by tail, last prime 3 15 53
+244 primorial cutoff, min total terms by tail, last prime 5 57 277
+244 primorial cutoff, min total terms by tail, last prime 7 141 827
+244 primorial cutoff, min total terms by tail, last prime 11 253 1621
+244 primorial cutoff, min total terms by tail, last prime 13 425 2999
+244 primorial cutoff, min total terms by tail, last prime 19 978 7759
+244 primorial cutoff, min total terms by tail, last prime 29 1867 16111
+244 primorial cutoff, min total terms by tail, last prime 37 3170 29269
+244 primorial cutoff, min total terms by tail, last prime 47 6138 61057
+244 primorial cutoff, min total terms by tail, last prime 71 14296 155509
+244 primorial cutoff, min total terms by tail, last prime 97 28057 325889
+244 primorial cutoff, min total terms by tail, last prime 113 49117 600631
+244 verified ordered two-step completions 28
+244 admissible Jacobi sign tests 78412
+0 203 [20, 36, 44, 56, 71, 80, 95, 104, 116, 119]
+-1 271 [18, 24, 30, 34, 48, 54, 60, 70, 78, 84]
+checked pairs x primes 40970
+3 {4: 2732, 6: 1821, 12: 304, 18: 201, 36: 34, 54: 23} pass 3079
+5 {6: 3279, 10: 1311, 30: 130, 50: 52} pass 3422
+7 {8: 3513, 14: 1003, 56: 72} pass 3606
+11 {12: 3723, 22: 678} pass 3793
+13 {14: 3782, 26: 581} pass 3831
+periods (M3, M4, M5) number of balanced functions
+1 (2, 2, 1) 10080
+1 (5, 4, 3) 1920
+2 (2, 2, 2) 840
+8 (8, 8, 8) 30

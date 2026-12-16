@@ -26,11 +26,11 @@
 | [239](239.md) | `Gebendorfer.EnergyIndependence.uniform_gap` | partial |
 | [240](240.md) | `FiniteLocallyFreeGroupSchemeExponent.optimal_exponent` | external-positive |
 | [241](241.md) | `FusibleNumber.conj_7_1` | partial |
-| [242](242.md) | `GaifmanConjecture.gaifman_conjecture` | pending |
-| [243](243.md) | `GiugaSequences.problem3_odd_primes` | pending |
-| [244](244.md) | `GiugaSequences.problem9` | pending |
-| [245](245.md) | `AlgebraicGeometry.Scheme.harthshorne_conjecture` | pending |
-| [246](246.md) | `Homogeneous.homogeneousSpace_exists_inj_tendsto` | pending |
+| [242](242.md) | `GaifmanConjecture.gaifman_conjecture` | partial |
+| [243](243.md) | `GiugaSequences.problem3_odd_primes` | partial |
+| [244](244.md) | `GiugaSequences.problem9` | partial |
+| [245](245.md) | `AlgebraicGeometry.Scheme.harthshorne_conjecture` | partial |
+| [246](246.md) | `Homogeneous.homogeneousSpace_exists_inj_tendsto` | partial |
 | [247](247.md) | `Homogeneous.homogeneousSpace_exists_surjective` | pending |
 | [248](248.md) | `Homogeneous.firstCountableTopology_of_countablyMonolithicSpace` | pending |
 | [249](249.md) | `Homogeneous.countablyMonolithicSpace_card_lt` | pending |

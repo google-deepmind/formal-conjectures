@@ -1,0 +1,54 @@
+{
+  "file": "batches/039/Giuga39.lean",
+  "targets": [
+    "Giuga39.addLarge",
+    "Giuga39.grow",
+    "Giuga39.close",
+    "Giuga39.doubleClose",
+    "Giuga39.adjacent",
+    "Giuga39.good",
+    "Giuga39.four"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "9d01431aa2591cde605ef57fa44b9c5d527fec8cfac70d681b2aabab58ed5aaf",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Giuga39.addLarge' depends on axioms: [propext]\n'Giuga39.grow' depends on axioms: [propext, Quot.sound]\n'Giuga39.close' depends on axioms: [propext, Quot.sound]\n'Giuga39.doubleClose' depends on axioms: [propext, Quot.sound]\n'Giuga39.adjacent' depends on axioms: [propext, Quot.sound]\n'Giuga39.good' depends on axioms: [propext, Quot.sound]\n'Giuga39.four' depends on axioms: [propext, Quot.sound]\nGiuga39.addLarge {s : List Nat} (v : Giuga39.Valid s) {t : Nat} (ht : 1 < t) (b : ∀ (x : Nat), x ∈ s → x < t) :\n  Giuga39.Valid (t :: s)\n'Giuga39.addLarge' depends on axioms: [propext]\nGiuga39.grow {s : List Nat} (h : Giuga39.Seed s) :\n  Giuga39.Seed ((Giuga39.prod s + 1) :: s) ∧ Giuga39.prod s < Giuga39.prod ((Giuga39.prod s + 1) :: s)\n'Giuga39.grow' depends on axioms: [propext, Quot.sound]\nGiuga39.close {s : List Nat} (h : Giuga39.Seed s) : Giuga39.Giuga ((Giuga39.prod s - 1) :: s)\n'Giuga39.close' depends on axioms: [propext, Quot.sound]\nGiuga39.doubleClose {s : List Nat} (h : Giuga39.Seed s) (t u : Nat) (gt : Giuga39.prod s < t) (tu : t < u)\n  (eq : u * (t - Giuga39.prod s) + 1 = t * Giuga39.prod s) : Giuga39.Giuga (u :: t :: s)\n'Giuga39.doubleClose' depends on axioms: [propext, Quot.sound]\nGiuga39.adjacent {s : List Nat} (h : Giuga39.Seed s) :\n  Giuga39.Giuga ((2 * Giuga39.prod s + 1) :: (2 * Giuga39.prod s - 1) :: s)\n'Giuga39.adjacent' depends on axioms: [propext, Quot.sound]\nGiuga39.good (k : Nat) : Giuga39.Seed (Giuga39.chain k) ∧ k + 6 ≤ Giuga39.prod (Giuga39.chain k)\n'Giuga39.good' depends on axioms: [propext, Quot.sound]\nGiuga39.four (k : Nat) :\n  let p := Giuga39.prod (Giuga39.chain k);\n  k + 6 ≤ p ∧\n    Giuga39.Covered (p - 1) ∧ Giuga39.Covered (p + 1) ∧ Giuga39.Covered (2 * p - 1) ∧ Giuga39.Covered (2 * p + 1)\n'Giuga39.four' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Giuga39.addLarge": [
+      "propext"
+    ],
+    "Giuga39.grow": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Giuga39.close": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Giuga39.doubleClose": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Giuga39.adjacent": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Giuga39.good": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Giuga39.four": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
