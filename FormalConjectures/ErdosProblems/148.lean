@@ -173,10 +173,7 @@ where $1\leq n_1<\cdots<n_k$ are distinct integers. Find good estimates for $F(k
 
 OpenAI [OAI26] proved $\log\log F(k)=\Theta(k)$, improving the lower bound quoted below.
 See [`counting_double_log_order`](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/EgyptianFractions/Main.lean#L120-L129).
-The [expansions](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/EgyptianFractions/Defs.lean#L24-L32)
-are strictly increasing tuples of positive denominators. Sorting a finite set and taking the
-range of a tuple are inverse operations, so the counts agree. This still leaves open the
-order of $F(k)$ up to multiplicative constants.
+The order of $F(k)$ up to multiplicative constants remains open.
 -/
 @[category research open, question value, AMS 11]
 theorem erdos_148 : (fun k ↦ (F k : ℝ)) =Θ[atTop] erdos_148.answer := by
