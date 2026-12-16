@@ -1,0 +1,55 @@
+{
+  "file": "batches/018/Pencil18.lean",
+  "targets": [
+    "Pencil18.hits_le",
+    "Pencil18.secant",
+    "Pencil18.capped",
+    "Pencil18.plane_bound",
+    "Pencil18.moment",
+    "Pencil18.slack",
+    "Pencil18.centered"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "fb2ca4d9bc7872751fad666688ed3763499ea8063ca8037364ee283c1c06d826",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Pencil18.hits_le' depends on axioms: [propext, Quot.sound]\n'Pencil18.secant' depends on axioms: [propext, Quot.sound]\n'Pencil18.capped' depends on axioms: [propext, Quot.sound]\n'Pencil18.plane_bound' depends on axioms: [propext, Quot.sound]\n'Pencil18.moment' depends on axioms: [propext, Quot.sound]\n'Pencil18.slack' depends on axioms: [propext, Quot.sound]\n'Pencil18.centered' depends on axioms: [propext, Quot.sound]\nPencil18.hits_le (R : List Nat) : Pencil18.hits R ≤ R.sum\n'Pencil18.hits_le' depends on axioms: [propext, Quot.sound]\nPencil18.secant {x K : Nat} (hx : 1 ≤ x) (hk : x ≤ K) : x * x + K ≤ (K + 1) * x\n'Pencil18.secant' depends on axioms: [propext, Quot.sound]\nPencil18.capped (R : List Nat) (K : Nat) (h : ∀ (x : Nat), x ∈ R → x ≤ K) :\n  Pencil18.squares R + K * Pencil18.hits R ≤ (K + 1) * R.sum\n'Pencil18.capped' depends on axioms: [propext, Quot.sound]\nPencil18.plane_bound (R : List Nat) (m p t K : Nat) (miss : m ≤ Pencil18.hits R) (cap : ∀ (x : Nat), x ∈ R → x ≤ K)\n  (first : R.sum = (p + 1) * t) (second : Pencil18.squares R = t * (t + p)) : K * m + t * (t - 1) ≤ K * ((p + 1) * t)\n'Pencil18.plane_bound' depends on axioms: [propext, Quot.sound]\nPencil18.moment (p t : Nat) :\n  (p + 1) * t * ((p + 1) * t) + p * t * (p * p + p + 1) + (p * p + p + 1) * t =\n    (p + 1) * t * (p * p + p + 1) + p * t * t + (p * p + p + 1) * (t * t)\n'Pencil18.moment' depends on axioms: [propext, Quot.sound]\nPencil18.slack (p t v : Nat) (hv : v = p * p + p + 1) : (p + 1) * t * (v - (p + 1) * t) ≤ p * t * (v - t)\n'Pencil18.slack' depends on axioms: [propext, Quot.sound]\nPencil18.centered (R : List Nat) (m p t v : Nat) (hv : v = p * p + p + 1) (miss : m ≤ Pencil18.hits R)\n  (first : R.sum = (p + 1) * t) : m * (v - (p + 1) * t) ^ 2 ≤ (v - m) * (p * t * (v - t))\n'Pencil18.centered' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Pencil18.hits_le": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Pencil18.secant": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Pencil18.capped": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Pencil18.plane_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Pencil18.moment": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Pencil18.slack": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Pencil18.centered": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

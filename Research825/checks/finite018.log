@@ -1,0 +1,33 @@
+092 p, tested involutions, largest transporter intersection 5 20 2
+096 p, avoiding lines, min/max through off-curve points 5 10 2 3
+092 p, tested involutions, largest transporter intersection 7 42 2
+096 p, avoiding lines, min/max through off-curve points 7 21 3 4
+092 p, tested involutions, largest transporter intersection 11 110 2
+096 p, avoiding lines, min/max through off-curve points 11 55 5 6
+092 p, tested involutions, largest transporter intersection 17 272 2
+096 p, avoiding lines, min/max through off-curve points 17 136 8 9
+092 p, tested involutions, largest transporter intersection 23 506 2
+096 p, avoiding lines, min/max through off-curve points 23 253 11 12
+092 p, tested involutions, largest transporter intersection 31 930 2
+096 p, avoiding lines, min/max through off-curve points 31 465 15 16
+093 p, k, size, maximum collinear, least vanishing degree 251 2 83 2 3
+093 p, k, size, maximum collinear, least vanishing degree 251 3 62 3 4
+093 p, k, size, maximum collinear, least vanishing degree 251 4 166 4 6
+093 p, k, size, maximum collinear, least vanishing degree 251 5 144 5 7
+093 p, k, size, maximum collinear, least vanishing degree 251 6 249 6 9
+093 p, k, size, maximum collinear, least vanishing degree 251 7 226 7 10
+093 p, k, size, maximum collinear, least vanishing degree 251 8 332 7 12
+093 p, k, size, maximum collinear, least vanishing degree 251 9 309 8 13
+094/095 p, scalar, holes, critical gaps, ordinary gaps, ordinary with both sides essential, singular layers 5 1 6 6 27 2 2 0
+094/095 p, scalar, holes, critical gaps, ordinary gaps, ordinary with both sides essential, singular layers 5 3 6 6 14 6 6 1
+094/095 p, scalar, holes, critical gaps, ordinary gaps, ordinary with both sides essential, singular layers 7 1 12 12 80 5 5 0
+094/095 p, scalar, holes, critical gaps, ordinary gaps, ordinary with both sides essential, singular layers 7 3 12 12 72 3 3 1
+094/095 p, scalar, holes, critical gaps, ordinary gaps, ordinary with both sides essential, singular layers 11 1 31 31 333 3 3 0
+094/095 p, scalar, holes, critical gaps, ordinary gaps, ordinary with both sides essential, singular layers 11 3 31 31 424 1 1 1
+094/095 p, scalar, holes, critical gaps, ordinary gaps, ordinary with both sides essential, singular layers 13 1 43 43 550 2 2 0
+094/095 p, scalar, holes, critical gaps, ordinary gaps, ordinary with both sides essential, singular layers 13 3 43 43 700 3 3 1
+094/095 p, scalar, holes, critical gaps, ordinary gaps, ordinary with both sides essential, singular layers 17 1 75 75 1230 2 2 0
+094/095 p, scalar, holes, critical gaps, ordinary gaps, ordinary with both sides essential, singular layers 17 3 75 75 1624 1 1 1
+094/095 p, scalar, holes, critical gaps, ordinary gaps, ordinary with both sides essential, singular layers 11 1 38 1 342 1 1 0
+094/095 p, scalar, holes, critical gaps, ordinary gaps, ordinary with both sides essential, singular layers 13 1 54 1 594 1 1 0
+094/095 p, scalar, holes, critical gaps, ordinary gaps, ordinary with both sides essential, singular layers 17 1 92 2 1380 1 1 0

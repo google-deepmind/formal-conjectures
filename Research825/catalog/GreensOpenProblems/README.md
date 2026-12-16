@@ -95,11 +95,11 @@
 | [089](089.md) | `Green66.green_66` | partial |
 | [090](090.md) | `Green67.green_67` | partial |
 | [091](091.md) | `Green67.green_67.variants.small_prime_linear` | partial |
-| [092](092.md) | `Green68.green_68` | pending |
-| [093](093.md) | `Green68.green_68.variants.bounded_intersection` | pending |
-| [094](094.md) | `Green68.green_68.variants.f_four_little_o` | pending |
-| [095](095.md) | `Green68.green_68.variants.f_four_polynomial` | pending |
-| [096](096.md) | `Green68.green_68.variants.blocking_set` | pending |
+| [092](092.md) | `Green68.green_68` | partial |
+| [093](093.md) | `Green68.green_68.variants.bounded_intersection` | partial |
+| [094](094.md) | `Green68.green_68.variants.f_four_little_o` | partial |
+| [095](095.md) | `Green68.green_68.variants.f_four_polynomial` | partial |
+| [096](096.md) | `Green68.green_68.variants.blocking_set` | partial |
 | [097](097.md) | `Green69.green_69` | pending |
 | [098](098.md) | `Green69.green_69.variants.elekes_szabo` | pending |
 | [099](099.md) | `Green70.green_70` | pending |
