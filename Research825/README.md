@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 16 December 2026
 
-**72 proposed answers** comprise 52 affirmative answers and 20 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 171 statements have partial results or first-pass notes. The remaining 582 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**72 proposed answers** comprise 52 affirmative answers and 20 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 176 statements have partial results or first-pass notes. The remaining 577 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 031 · Quantum problems and Beaver recurrences](batches/031/README.md) tests three quantum problems and two restrictions on inductive invariants.
 - [Batch 030 · Five AME tests](batches/030/README.md) excludes ternary Golay support with arbitrary phases and constrains coupled constructions.
 - [Batch 029 · SIC multiplicities and AME supports](batches/029/README.md) combines frame moments, conditional projections, shadow bounds and local error spaces.
 - [Batch 028 · SIC triple phases](batches/028/README.md) bounds the number of triples with phase outside the cube roots of unity.
@@ -60,13 +61,13 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [LittProblems](catalog/LittProblems/README.md) | 2 | 2 | 0 |
 | [MathOverflow](catalog/Mathoverflow/README.md) | 13 | 13 | 0 |
 | [Millennium Prize Problems](catalog/Millennium/README.md) | 9 | 9 | 0 |
-| [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 29 | 3 |
-| [Other](catalog/Other/README.md) | 16 | 1 | 15 |
+| [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 32 | 0 |
+| [Other](catalog/Other/README.md) | 16 | 3 | 13 |
 | [Papers](catalog/Paper/README.md) | 82 | 3 | 79 |
 | [Wikipedia](catalog/Wikipedia/README.md) | 365 | 1 | 364 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **243** | **582** |
+| **Total** | **825** | **248** | **577** |
 
 ## Reproduce
 
@@ -78,7 +79,7 @@ python3 check_index.py
 sh verify.sh
 ```
 
-The main standalone project uses only Lean 4.16.0 and its bundled libraries. The table certificate for entry 209 takes several minutes on a clean build. The scripts use the Python standard library, a C++ compiler, sha256sum and POSIX shell tools. Keep Python assertions enabled. [Named audit reports](checks/) record axiom dependencies and source digests. The Lean files in the build contain no proof placeholders or added axioms. The upstream project uses Lean 4.34.1 with Mathlib. It was not built here. The optional example connecting the finite magma to the upstream namespace is outside this build.
+The main standalone project uses only Lean 4.16.0 and its bundled libraries. The table certificate for entry 209 takes several minutes on a clean build. The scripts use the Python standard library, SymPy (tested with 1.14.0 for batch 031), a C++ compiler, sha256sum and POSIX shell tools. Keep Python assertions enabled. [Named audit reports](checks/) record axiom dependencies and source digests. The Lean files in the build contain no proof placeholders or added axioms. The upstream project uses Lean 4.34.1 with Mathlib. It was not built here. The optional example connecting the finite magma to the upstream namespace is outside this build.
 
 ## Reading the index
 

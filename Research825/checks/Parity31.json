@@ -1,0 +1,70 @@
+{
+  "file": "batches/031/Parity31.lean",
+  "targets": [
+    "Parity31.transfer",
+    "Parity31.shift",
+    "Parity31.oddFactor",
+    "Parity31.digit",
+    "Parity31.cylinder",
+    "Parity31.lift",
+    "Parity31.realizes",
+    "Parity31.score_eq",
+    "Parity31.extension",
+    "Parity31.obstruction"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "dc5e06ace128cfba2db156459b84beefdfd57dad81daa03362b0b7205ae14ff8",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Parity31.transfer' depends on axioms: [propext]\n'Parity31.shift' depends on axioms: [propext]\n'Parity31.oddFactor' depends on axioms: [propext, Quot.sound]\n'Parity31.digit' depends on axioms: [propext, Quot.sound]\n'Parity31.cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Parity31.lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Parity31.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Parity31.score_eq' does not depend on any axioms\n'Parity31.extension' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Parity31.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\nParity31.transfer (a : Nat → Nat) (b : Nat → Int) (a_ini : a 0 = 8) (a_rec : ∀ (n : Nat), a (n + 1) = 3 * a n / 2)\n  (b_ini : b 0 = 0) (b_rec : ∀ (n : Nat), b (n + 1) = if a n % 2 = 0 then b n + 2 else b n - 1) (k : Nat) :\n  a k = Parity31.orbit 8 k ∧ b k = Parity31.score 8 k\n'Parity31.transfer' depends on axioms: [propext]\nParity31.shift (x k q : Nat) : Parity31.orbit (x + 2 ^ k * q) k = Parity31.orbit x k + 3 ^ k * q\n'Parity31.shift' depends on axioms: [propext]\nParity31.oddFactor (k q : Nat) : 3 ^ k * q % 2 = q % 2\n'Parity31.oddFactor' depends on axioms: [propext, Quot.sound]\nParity31.digit (x k : Nat) : Parity31.orbit x k % 2 = (Parity31.orbit (x % 2 ^ k) k % 2 + x / 2 ^ k % 2) % 2\n'Parity31.digit' depends on axioms: [propext, Quot.sound]\nParity31.cylinder (x y k : Nat) : Parity31.bits x k = Parity31.bits y k ↔ x % 2 ^ k = y % 2 ^ k\n'Parity31.cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]\nParity31.lift (x k : Nat) (b : Bool) : ∃ y, y ≤ x + 2 ^ k ∧ Parity31.bits y (k + 1) = b :: Parity31.bits x k\n'Parity31.lift' depends on axioms: [propext, Classical.choice, Quot.sound]\nParity31.realizes (w : List Bool) : ∃ x, x < 2 ^ w.length ∧ Parity31.bits x w.length = w\n'Parity31.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]\nParity31.score_eq (x y k : Nat) (h : Parity31.bits x k = Parity31.bits y k) : Parity31.score x k = Parity31.score y k\n'Parity31.score_eq' does not depend on any axioms\nParity31.extension (x k t : Nat) :\n  ∃ y, Parity31.bits y k = Parity31.bits x k ∧ Parity31.score y (k + t) = Parity31.score x k - ↑t\n'Parity31.extension' depends on axioms: [propext, Classical.choice, Quot.sound]\nParity31.obstruction (k : Nat) : ∃ y, y % 2 ^ k = 8 % 2 ^ k ∧ Parity31.score y (3 * k + 1) < 0\n'Parity31.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Parity31.transfer": [
+      "propext"
+    ],
+    "Parity31.shift": [
+      "propext"
+    ],
+    "Parity31.oddFactor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Parity31.digit": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Parity31.cylinder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Parity31.lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Parity31.realizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Parity31.score_eq": [],
+    "Parity31.extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Parity31.obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

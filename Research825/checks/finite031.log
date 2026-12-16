@@ -1,0 +1,19 @@
+201 dyadic GHZ potential 2 0 parameters (8, 1377, 96093750)
+201 dyadic GHZ potential 3 0 parameters (16, 7225, 79956054687500)
+201 dyadic GHZ potential 4 24 parameters (32, 210177, 31176023185253143310546875)
+201 two-word potential histogram 2 [(Fraction(0, 1), 2), (Fraction(4, 1), 4)]
+201 two-word potential histogram 3 [(Fraction(0, 1), 4), (Fraction(2, 1), 12), (Fraction(6, 1), 12)]
+201 two-word potential histogram 4 [(Fraction(24, 1), 40), (Fraction(40, 1), 48), (Fraction(72, 1), 32)]
+{2/3: 6, 0: 10}
+{2/3: 6, 0: 10}
+{8/3: 1, 4/3: 10, 0: 5}
+{4/3: 10, 0: 5, 8/3: 1}
+column slack diagonal Matrix([[4852/1827, 103/117, 91184/23751, 10839/2639]]) output trace 120
+[1, 1, 3, 3] 4 7 negative paths 6272 negative groups 0 gap 2153398912/33
+[1, 2, 3, 4] 10000 5 negative paths 320 negative groups 16 gap 405303917007049420/63
+204 index, bit lengths, residues mod 1000003 50000 10915 10913 755522 244701
+204 modular tests 128 13353756090997411579403749204440236542538872688049072000
+204 constructed start, prefix, final run 2923777 4771010 LRLRLRLLL 3
+204 constructed diagonal 18025663
+205 pumped t, start credit, first negative step 739 7 14
+205 steps, balance, bit length, low 64 bits 1048576 522584 613381 0x9c5bb05febeedb78

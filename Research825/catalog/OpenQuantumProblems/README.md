@@ -33,6 +33,6 @@
 | [198](198.md) | `OpenQuantumProblem35.ame_11_6_open` | partial |
 | [199](199.md) | `OpenQuantumProblem35.ame_12_6_open` | partial |
 | [200](200.md) | `OpenQuantumProblem35.ame_12_10_open` | partial |
-| [201](201.md) | `OpenQuantumProblem35.oqp_35` | pending |
-| [202](202.md) | `OpenQuantumProblem38.ppt_squared_conjecture.variants.dim_four` | pending |
-| [203](203.md) | `OpenQuantumProblem40.refined_bmv.parts.lower` | pending |
+| [201](201.md) | `OpenQuantumProblem35.oqp_35` | partial |
+| [202](202.md) | `OpenQuantumProblem38.ppt_squared_conjecture.variants.dim_four` | partial |
+| [203](203.md) | `OpenQuantumProblem40.refined_bmv.parts.lower` | partial |

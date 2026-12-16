@@ -4,8 +4,8 @@
 
 | ID | Declaration | Local status |
 |---:|---|---|
-| [204](204.md) | `BeaverMathOlympiad.beaver_math_olympiad_problem_1` | pending |
-| [205](205.md) | `BeaverMathOlympiad.beaver_math_olympiad_problem_2_antihydra` | pending |
+| [204](204.md) | `BeaverMathOlympiad.beaver_math_olympiad_problem_1` | partial |
+| [205](205.md) | `BeaverMathOlympiad.beaver_math_olympiad_problem_2_antihydra` | partial |
 | [206](206.md) | `BeaverMathOlympiad.beaver_math_olympiad_problem_2_antihydra.variants.set` | pending |
 | [207](207.md) | `BeaverMathOlympiad.beaver_math_olympiad_problem_5` | pending |
 | [208](208.md) | `BeaverMathOlympiad.beaver_math_olympiad_problem_8` | pending |
