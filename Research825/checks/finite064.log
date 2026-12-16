@@ -1,0 +1,24 @@
+actual j, starts, max 8 43 14
+actual j, starts, max 16 5709 64
+actual j, starts, max 21 140336 138
+actual total 295893
+model j, k, h/j^2, max ordinary gap 64 8 2 430
+model j, k, h/j^2, max ordinary gap 144 12 16/3 1124
+model j, k, h/j^2, max ordinary gap 256 16 16 2230
+model j, k, h/j^2, max ordinary gap 400 20 256/5 3748
+model j, k, h/j^2, max ordinary gap 1024 32 2048 10962
+1 removed, inserted, long gaps, resulting count 396 42 11 81671
+9/8 removed, inserted, long gaps, resulting count 443 42 11 81624
+372 verified primes, gap interiors, records in prefix, checked gaps from n=4 683 52924 22 664574
+372 largest tested ratio and final ratio in billionths 1693182318746371 (920638588, 920638589) 101412319996363309069 (873682998, 873682999) floor(log²) 2122
+H,s,d,matched order,starts,empty,min 49 14 8 4 40087 419 0
+floor ppb: binomial empty, model lower, observed lower 12715739 12509596 10362967
+H,s,d,matched order,starts,empty,min 98 26 14 8 40087 11 0
+floor ppb: binomial empty, model lower, observed lower 301641 299725 273643
+H,s,d,matched order,starts,empty,min 196 52 28 18 40087 0 3
+floor ppb: binomial empty, model lower, observed lower 90 90 -1
+n, intervals, residuals, M, weighted 3 3 2 20 775
+n, intervals, residuals, M, weighted 4 6 4 168 319107
+n, intervals, residuals, M, weighted 5 20 13 7581 42122976711
+n, intervals, residuals, M, weighted 6 168 101 7828354 514962659509602564387
+n, intervals, residuals, M, weighted 7 7581 3938 2414682040998 46150950907834530969441228618910503339591

@@ -72,11 +72,11 @@
 | [367](367.md) | `CongruentNumber.Tunnell_even_converse` | partial |
 | [368](368.md) | `Conjecture_1_3_to_2_3.conjecture_1_3_to_2_3` | partial |
 | [369](369.md) | `Conway99Graph.conway99Graph` | partial |
-| [370](370.md) | `CramerConjecture.cramer_conjecture` | pending |
-| [371](371.md) | `CramerConjecture.cramer_conjecture.variants.limsup_eq_one` | pending |
-| [372](372.md) | `CramerConjecture.cramer_conjecture.variants.strict_bound` | pending |
-| [373](373.md) | `CramerConjecture.cramer_conjecture.variants.granville` | pending |
-| [374](374.md) | `DedekindNumber.M_eq` | pending |
+| [370](370.md) | `CramerConjecture.cramer_conjecture` | partial |
+| [371](371.md) | `CramerConjecture.cramer_conjecture.variants.limsup_eq_one` | partial |
+| [372](372.md) | `CramerConjecture.cramer_conjecture.variants.strict_bound` | partial |
+| [373](373.md) | `CramerConjecture.cramer_conjecture.variants.granville` | partial |
+| [374](374.md) | `DedekindNumber.M_eq` | partial |
 | [375](375.md) | `DedekindNumber.Dedekind_10` | pending |
 | [376](376.md) | `DensityHypothesis.density_hypothesis_zeta_zeros` | pending |
 | [377](377.md) | `DescartesNumber.descartes_number_unique` | pending |

@@ -1,0 +1,98 @@
+{
+  "file": "batches/064/Tail64.lean",
+  "targets": [
+    "Tail64.recordGranville",
+    "Tail64.upperRecord",
+    "Tail64.recordBigO",
+    "Tail64.recordLimit",
+    "Tail64.leader",
+    "Tail64.fixedStart",
+    "Tail64.barrier",
+    "Tail64.globalLeader",
+    "Tail64.oftenRecord",
+    "Tail64.notOften",
+    "Tail64.laterRecord",
+    "Tail64.conflict",
+    "Tail64.boundedOfLimit",
+    "Tail64.boundedOfStrict",
+    "Tail64.conflictLimit",
+    "Tail64.conflictStrict",
+    "Tail64.recordStrict"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "e731dd6ee1fdddd7984a9146621c9ac1cfde4a7bbb4ada2ff047e15ad9dcc27c",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Tail64.recordGranville' depends on axioms: [propext, Quot.sound]\n'Tail64.upperRecord' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Tail64.recordBigO' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Tail64.recordLimit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Tail64.leader' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Tail64.fixedStart' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Tail64.barrier' depends on axioms: [propext, Quot.sound]\n'Tail64.globalLeader' depends on axioms: [propext, Quot.sound]\n'Tail64.oftenRecord' depends on axioms: [propext, Quot.sound]\n'Tail64.notOften' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Tail64.laterRecord' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Tail64.conflict' does not depend on any axioms\n'Tail64.boundedOfLimit' does not depend on any axioms\n'Tail64.boundedOfStrict' does not depend on any axioms\n'Tail64.conflictLimit' does not depend on any axioms\n'Tail64.conflictStrict' does not depend on any axioms\n'Tail64.recordStrict' depends on axioms: [propext, Classical.choice, Quot.sound]\nTail64.recordGranville {g : Tail64.Seq} {A : Type} [LT A] [LE A] {r : Nat → A} {G : A} (u : Tail64.Unbounded g)\n  (h : ∀ (a : A), Tail64.Transfer g fun n => a ≤ r n) :\n  Tail64.Granville r G ↔ ∀ (b : A), b < G → Tail64.Often fun n => Tail64.Record g 0 n ∧ b ≤ r n\n'Tail64.recordGranville' depends on axioms: [propext, Quot.sound]\nTail64.upperRecord {g : Tail64.Seq} {A : Type} [LE A] {r : Nat → A} (u : Tail64.Unbounded g) (a : A)\n  (h : Tail64.Transfer g fun n => ¬r n ≤ a) :\n  (Tail64.Later fun i => r i ≤ a) ↔ Tail64.Later fun i => Tail64.Record g 0 i → r i ≤ a\n'Tail64.upperRecord' depends on axioms: [propext, Classical.choice, Quot.sound]\nTail64.recordBigO {g : Tail64.Seq} {A : Type} [LE A] {r : Nat → A} (u : Tail64.Unbounded g)\n  (h : ∀ (a : A), Tail64.Transfer g fun n => ¬r n ≤ a) :\n  Tail64.Bounded r ↔ ∃ a, Tail64.Later fun i => Tail64.Record g 0 i → r i ≤ a\n'Tail64.recordBigO' depends on axioms: [propext, Classical.choice, Quot.sound]\nTail64.recordLimit {g : Tail64.Seq} {A : Type} [LT A] [LE A] {r : Nat → A} {one : A} (u : Tail64.Unbounded g)\n  (h : ∀ (a : A), Tail64.Transfer g fun n => ¬r n ≤ a) (l : ∀ (a : A), Tail64.Transfer g fun n => a ≤ r n) :\n  Tail64.LimsupOne r one ↔\n    (∀ (a : A), one < a → Tail64.Later fun i => Tail64.Record g 0 i → r i ≤ a) ∧\n      ∀ (b : A), b < one → Tail64.Often fun i => Tail64.Record g 0 i ∧ b ≤ r i\n'Tail64.recordLimit' depends on axioms: [propext, Classical.choice, Quot.sound]\nTail64.leader {b n : Nat} (g : Tail64.Seq) (h : b ≤ n) : ∃ i, b ≤ i ∧ i ≤ n ∧ Tail64.Record g b i ∧ g n ≤ g i\n'Tail64.leader' depends on axioms: [propext, Classical.choice, Quot.sound]\nTail64.fixedStart {g : Tail64.Seq} {P : Tail64.PredN} (h : Tail64.Transfer g P) (b : Nat) :\n  (∀ (n : Nat), b ≤ n → ¬P n) ↔ ∀ (n : Nat), b ≤ n → Tail64.Record g b n → ¬P n\n'Tail64.fixedStart' depends on axioms: [propext, Classical.choice, Quot.sound]\nTail64.barrier {g : Tail64.Seq} (u : Tail64.Unbounded g) (N : Nat) : ∃ j, ∀ (i : Nat), i < N → g i < g j\n'Tail64.barrier' depends on axioms: [propext, Quot.sound]\nTail64.globalLeader (g : Tail64.Seq) (n : Nat) : ∃ i, i ≤ n ∧ Tail64.Record g 0 i ∧ ∀ (j : Nat), j ≤ n → g j ≤ g i\n'Tail64.globalLeader' depends on axioms: [propext, Quot.sound]\nTail64.oftenRecord {g : Tail64.Seq} {P : Tail64.PredN} (u : Tail64.Unbounded g) (h : Tail64.Transfer g P) :\n  Tail64.Often P ↔ Tail64.Often fun n => Tail64.Record g 0 n ∧ P n\n'Tail64.oftenRecord' depends on axioms: [propext, Quot.sound]\nTail64.notOften {P : Tail64.PredN} : ¬Tail64.Often P ↔ Tail64.Later fun n => ¬P n\n'Tail64.notOften' depends on axioms: [propext, Classical.choice, Quot.sound]\nTail64.laterRecord {g : Tail64.Seq} {P : Tail64.PredN} (u : Tail64.Unbounded g) (h : Tail64.Transfer g P) :\n  (Tail64.Later fun i => ¬P i) ↔ Tail64.Later fun i => Tail64.Record g 0 i → ¬P i\n'Tail64.laterRecord' depends on axioms: [propext, Classical.choice, Quot.sound]\nTail64.conflict {P Q : Tail64.PredN} (e : Tail64.Later P) (f : Tail64.Often Q) (h : ∀ (i : Nat), P i → Q i → False) :\n  False\n'Tail64.conflict' does not depend on any axioms\nTail64.boundedOfLimit {A : Type} [LT A] [LE A] {r : Nat → A} {one : A} (h : Tail64.LimsupOne r one) {a : A}\n  (ha : one < a) : Tail64.Bounded r\n'Tail64.boundedOfLimit' does not depend on any axioms\nTail64.boundedOfStrict {A : Type} [LT A] [LE A] {r : Nat → A} {one : A} (h : Tail64.Strict r one)\n  (weak : ∀ (x : A), x < one → x ≤ one) : Tail64.Bounded r\n'Tail64.boundedOfStrict' does not depend on any axioms\nTail64.conflictLimit {A : Type} [LT A] [LE A] {r : Nat → A} {one G : A} (h : Tail64.LimsupOne r one)\n  (f : Tail64.Granville r G) {a b : A} (ha : one < a) (hb : b < G) (hab : a < b)\n  (sep : ∀ (x : A), a < b → x ≤ a → b ≤ x → False) : False\n'Tail64.conflictLimit' does not depend on any axioms\nTail64.conflictStrict {A : Type} [LT A] [LE A] {r : Nat → A} {one G : A} (h : Tail64.Strict r one)\n  (f : Tail64.Granville r G) (lt : one < G) (sep : ∀ (x : A), x < one → one ≤ x → False) : False\n'Tail64.conflictStrict' does not depend on any axioms\nTail64.recordStrict {g : Tail64.Seq} {A : Type} [LT A] {r : Nat → A} {one : A}\n  (h : Tail64.Transfer g fun n => ¬r n < one) :\n  Tail64.Strict r one ↔ ∀ (i : Nat), 4 ≤ i → Tail64.Record g 4 i → r i < one\n'Tail64.recordStrict' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Tail64.recordGranville": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Tail64.upperRecord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tail64.recordBigO": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tail64.recordLimit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tail64.leader": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tail64.fixedStart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tail64.barrier": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Tail64.globalLeader": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Tail64.oftenRecord": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Tail64.notOften": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tail64.laterRecord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tail64.conflict": [],
+    "Tail64.boundedOfLimit": [],
+    "Tail64.boundedOfStrict": [],
+    "Tail64.conflictLimit": [],
+    "Tail64.conflictStrict": [],
+    "Tail64.recordStrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
