@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 16 December 2026
 
-**88 proposed answers** comprise 66 affirmative answers and 22 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 260 statements have partial results or first-pass notes. The remaining 477 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**88 proposed answers** comprise 66 affirmative answers and 22 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 265 statements have partial results or first-pass notes. The remaining 472 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 052 · Cyclicity, normality, almost perfect numbers and Oberwolfach](batches/052/README.md) tests a degree-seven obstruction, two normality criteria, divisor bounds and cycle lifts.
 - [Batch 051 · Agoh–Giuga, Agrawal and Albert cyclicity](batches/051/README.md) tests two prime characterizations and reduces cyclicity to characteristic zero.
 - [Batch 050 · Countable chain condition, zeta values and abc](batches/050/README.md) records three external abc answers, a topological obstruction and exact finite searches.
 - [Batch 049 · Serre uniformity, matrix orbits and weak bases](batches/049/README.md) transfers one external result, bounds spectral displacement and tests compactness obstructions.
@@ -84,10 +85,10 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 32 | 0 |
 | [Other](catalog/Other/README.md) | 16 | 16 | 0 |
 | [Papers](catalog/Paper/README.md) | 82 | 82 | 0 |
-| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 9 | 356 |
+| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 14 | 351 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **348** | **477** |
+| **Total** | **825** | **353** | **472** |
 
 ## Reproduce
 

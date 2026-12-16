@@ -1,0 +1,71 @@
+{
+  "file": "batches/052/Divisor52.lean",
+  "targets": [
+    "Divisor52.shift",
+    "Divisor52.positive",
+    "Divisor52.tall",
+    "Divisor52.twoGeom",
+    "Divisor52.size",
+    "Divisor52.powerSize",
+    "Divisor52.split",
+    "Divisor52.quotient",
+    "Divisor52.cofactor",
+    "Divisor52.noSingle"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "2af9a8b88db04e11f2e99571b56c5f9a5dbb1dcdb0dc0aae59935bd2877314b1",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Divisor52.shift' depends on axioms: [propext, Quot.sound]\n'Divisor52.positive' depends on axioms: [propext, Quot.sound]\n'Divisor52.tall' does not depend on any axioms\n'Divisor52.twoGeom' depends on axioms: [propext, Quot.sound]\n'Divisor52.size' depends on axioms: [propext, Quot.sound]\n'Divisor52.powerSize' depends on axioms: [propext, Quot.sound]\n'Divisor52.split' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Divisor52.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Divisor52.cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Divisor52.noSingle' depends on axioms: [propext, Classical.choice, Quot.sound]\nDivisor52.shift (p k : Nat) : Divisor52.geom p (k + 1) = p * Divisor52.geom p k + 1\n'Divisor52.shift' depends on axioms: [propext, Quot.sound]\nDivisor52.positive (p k : Nat) : 0 < Divisor52.geom p k\n'Divisor52.positive' depends on axioms: [propext, Quot.sound]\nDivisor52.tall (p k : Nat) (hp : 0 < p) : p ≤ p ^ (k + 1)\n'Divisor52.tall' does not depend on any axioms\nDivisor52.twoGeom (a : Nat) : Divisor52.geom 2 a + 1 = 2 ^ (a + 1)\n'Divisor52.twoGeom' depends on axioms: [propext, Quot.sound]\nDivisor52.size {a p k m U : Nat} (h : Divisor52.LocalEq a p k m U) (hu : m ≤ U) : Divisor52.geom 2 a < p\n'Divisor52.size' depends on axioms: [propext, Quot.sound]\nDivisor52.powerSize {a p k m U : Nat} (h : Divisor52.LocalEq a p k m U) (hu : m ≤ U) (odd : p % 2 = 1) : 2 ^ (a + 1) < p\n'Divisor52.powerSize' depends on axioms: [propext, Quot.sound]\nDivisor52.split {a p k m U : Nat} (h : Divisor52.LocalEq a p k m U) :\n  ∃ w,\n    Divisor52.geom p (k + 1) * w = 2 ^ (a + 1) * m * Divisor52.geom p k + 1 ∧\n      w + Divisor52.geom 2 a * U = 2 ^ (a + 1) * m\n'Divisor52.split' depends on axioms: [propext, Classical.choice, Quot.sound]\nDivisor52.quotient {a p k m U : Nat} (h : Divisor52.LocalEq a p k m U) (odd : p % 2 = 1) :\n  ∃ y,\n    y % 2 = 1 ∧\n      2 ^ (a + 1) * m = p + Divisor52.geom p (k + 1) * y ∧\n        Divisor52.geom p k * y + 1 + Divisor52.geom 2 a * U = 2 ^ (a + 1) * m\n'Divisor52.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]\nDivisor52.cofactor {a p k m U : Nat} (h : Divisor52.LocalEq a p k m U) (hu : m ≤ U) (odd : p % 2 = 1) :\n  Divisor52.geom p k < m ∧ p + Divisor52.geom p (k + 1) ≤ 2 ^ (a + 1) * m\n'Divisor52.cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]\nDivisor52.noSingle (a p k : Nat) (odd : p % 2 = 1) : ¬Divisor52.LocalEq a p k 1 1\n'Divisor52.noSingle' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Divisor52.shift": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Divisor52.positive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Divisor52.tall": [],
+    "Divisor52.twoGeom": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Divisor52.size": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Divisor52.powerSize": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Divisor52.split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Divisor52.quotient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Divisor52.cofactor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Divisor52.noSingle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

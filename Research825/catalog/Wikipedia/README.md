@@ -12,11 +12,11 @@
 | [307](307.md) | `AgrawalConjecture.agrawal_conjecture` | partial |
 | [308](308.md) | `AgrawalConjecture.agrawal_conjecture.variants.popovych` | partial |
 | [309](309.md) | `AlbertCyclicityProblem.albert_cyclicity_problem` | partial |
-| [310](310.md) | `AlbertCyclicityProblem.albert_cyclicity_problem.variants.char_zero` | pending |
-| [311](311.md) | `AlgebraicNormality.irrational_algebraic_absolutely_normal` | pending |
-| [312](312.md) | `AlgebraicNormality.irrational_algebraic_normal_in_some_base` | pending |
-| [313](313.md) | `AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two` | pending |
-| [314](314.md) | `AlspachConjecture.alspach_conjecture.variants.oberwolfach` | pending |
+| [310](310.md) | `AlbertCyclicityProblem.albert_cyclicity_problem.variants.char_zero` | partial |
+| [311](311.md) | `AlgebraicNormality.irrational_algebraic_absolutely_normal` | partial |
+| [312](312.md) | `AlgebraicNormality.irrational_algebraic_normal_in_some_base` | partial |
+| [313](313.md) | `AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two` | partial |
+| [314](314.md) | `AlspachConjecture.alspach_conjecture.variants.oberwolfach` | partial |
 | [315](315.md) | `AmicableNumbers.relatively_prime_amicable` | pending |
 | [316](316.md) | `AmicableNumbers.infinitely_many_amicable` | pending |
 | [317](317.md) | `AmicableNumbers.opposite_parity_amicable` | pending |
