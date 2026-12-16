@@ -11,8 +11,8 @@
 | [176](176.md) | `OpenQuantumProblem13.mutuallyUnbiasedBases_dim15` | partial |
 | [177](177.md) | `OpenQuantumProblem13.mutuallyUnbiasedBases` | partial |
 | [178](178.md) | `OpenQuantumProblem14.tough_error_models` | partial |
-| [179](179.md) | `OpenQuantumProblem15.separability_from_spectrum` | pending |
-| [180](180.md) | `OpenQuantumProblem23.hasSICPOVM_56` | pending |
+| [179](179.md) | `OpenQuantumProblem15.separability_from_spectrum` | partial |
+| [180](180.md) | `OpenQuantumProblem23.hasSICPOVM_56` | external-positive |
 | [181](181.md) | `OpenQuantumProblem23.hasSICPOVM_58` | pending |
 | [182](182.md) | `OpenQuantumProblem23.hasSICPOVM_59` | pending |
 | [183](183.md) | `OpenQuantumProblem23.hasSICPOVM_60` | pending |

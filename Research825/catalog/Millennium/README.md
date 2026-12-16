@@ -10,6 +10,6 @@
 | [166](166.md) | `WeierstrassCurve.Affine.Rat.strongBSD` | partial |
 | [167](167.md) | `NavierStokes.navier_stokes_existence_and_smoothness_R3` | partial |
 | [168](168.md) | `NavierStokes.navier_stokes_existence_and_smoothness_periodic` | partial |
-| [169](169.md) | `PoincareConjecture.poincare_conjecture.variants.smooth_other_cases` | pending |
-| [170](170.md) | `ComplexityTheory.P_ne_NP` | pending |
-| [171](171.md) | `ERH.extended_riemann_hypothesis` | pending |
+| [169](169.md) | `PoincareConjecture.poincare_conjecture.variants.smooth_other_cases` | partial |
+| [170](170.md) | `ComplexityTheory.P_ne_NP` | partial |
+| [171](171.md) | `ERH.extended_riemann_hypothesis` | external-positive |

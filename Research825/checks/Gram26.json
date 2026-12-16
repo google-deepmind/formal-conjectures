@@ -1,0 +1,71 @@
+{
+  "file": "batches/026/Gram26.lean",
+  "targets": [
+    "Gram26.row_sums",
+    "Gram26.reconstruct",
+    "Gram26.unique",
+    "Gram26.squares",
+    "Gram26.divide",
+    "Gram26.scale",
+    "Gram26.descent",
+    "Gram26.norm_product",
+    "Gram26.twist",
+    "Gram26.triangle"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "8143ca14ab4ef25943889c4426082028c8c5ea4aba66329b8987c033d8398f65",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Gram26.row_sums' depends on axioms: [propext, Quot.sound]\n'Gram26.reconstruct' depends on axioms: [propext, Quot.sound]\n'Gram26.unique' depends on axioms: [propext, Quot.sound]\n'Gram26.squares' depends on axioms: [propext, Quot.sound]\n'Gram26.divide' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Gram26.scale' depends on axioms: [propext]\n'Gram26.descent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Gram26.norm_product' depends on axioms: [propext, Quot.sound]\n'Gram26.twist' depends on axioms: [propext]\n'Gram26.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]\nGram26.row_sums (x : Nat → Int) (n : Nat) :\n  Gram26.total (Gram26.gram x) n = 56 * Gram26.total x n + ↑n * Gram26.total x 3136\n'Gram26.row_sums' depends on axioms: [propext, Quot.sound]\nGram26.reconstruct (x : Nat → Int) (i : Nat) : 3192 * Gram26.gram x i - Gram26.total (Gram26.gram x) 3136 = 178752 * x i\n'Gram26.reconstruct' depends on axioms: [propext, Quot.sound]\nGram26.unique (x y : Nat → Int) (h : ∀ (i : Nat), i < 3136 → Gram26.gram x i = Gram26.gram y i) (i : Nat) :\n  i < 3136 → x i = y i\n'Gram26.unique' depends on axioms: [propext, Quot.sound]\nGram26.squares (x : Int) : x * x % 3 = 0 ∧ x % 3 = 0 ∨ x * x % 3 = 1\n'Gram26.squares' depends on axioms: [propext, Quot.sound]\nGram26.divide (x y : Int) (h : 19 * (x * x + y * y) % 3 = 0) : 3 ∣ x ∧ 3 ∣ y\n'Gram26.divide' depends on axioms: [propext, Classical.choice, Quot.sound]\nGram26.scale (x : Int) : 3 * x * (3 * x) = 9 * (x * x)\n'Gram26.scale' depends on axioms: [propext]\nGram26.descent (n : Nat) (x y z : Int) (hn : z.natAbs = n) (e : 57 * (x * x + y * y) = z * z) : z = 0\n'Gram26.descent' depends on axioms: [propext, Classical.choice, Quot.sound]\nGram26.norm_product (u v : Int × Int) : Gram26.norm (Gram26.product u v) = Gram26.norm u * Gram26.norm v\n'Gram26.norm_product' depends on axioms: [propext, Quot.sound]\nGram26.twist (u : Int × Int) : Gram26.norm (57 * u.fst, 57 * u.snd) = 57 * (57 * Gram26.norm u)\n'Gram26.twist' depends on axioms: [propext]\nGram26.triangle (u v w : Int × Int) (a b c : Int) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)\n  (e : 57 * Gram26.norm u = a * b) (f : 57 * Gram26.norm v = b * c) (g : 57 * Gram26.norm w = c * a) : False\n'Gram26.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Gram26.row_sums": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Gram26.reconstruct": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Gram26.unique": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Gram26.squares": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Gram26.divide": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gram26.scale": [
+      "propext"
+    ],
+    "Gram26.descent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gram26.norm_product": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Gram26.twist": [
+      "propext"
+    ],
+    "Gram26.triangle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
