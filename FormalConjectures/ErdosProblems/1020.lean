@@ -137,7 +137,7 @@ theorem erdos_1020.variants.lower_bound (r n k : ℕ) (hr : 0 < r) (hk : 0 < k)
     obtain ⟨T, -, hT⟩ := Finset.exists_subset_card_eq (n := k - 1) (s := (Finset.univ : Finset (Fin n)))
       (by simpa using hk1)
     set H := Finset.univ.powersetCard r |>.filter (fun e => (e ∩ T).Nonempty) with hHdef
-    have hcard : H.card = n.choose r - (n - k + 1).choose r := by
+    have hcard : n.choose r - (n - k + 1).choose r ≤ H.card := by
       have hsplit := Finset.card_filter_add_card_filter_not
         (s := Finset.univ.powersetCard r) (p := fun e => (e ∩ T).Nonempty)
       have hnot : (Finset.univ.powersetCard r).filter
@@ -163,21 +163,14 @@ theorem erdos_1020.variants.lower_bound (r n k : ℕ) (hr : 0 < r) (hk : 0 < k)
           exact this hx.2
       rw [hnot, Finset.card_powersetCard, Finset.card_powersetCard] at hsplit
       simp only [Finset.card_univ, Fintype.card_fin] at hsplit
-      have hsdiff : (Finset.univ \ T).card = n - k + 1 := by
-        have h1 : (Finset.univ \ T).card = n - (k - 1) := by
-          rw [Finset.card_sdiff_of_subset (Finset.subset_univ T), Finset.card_univ,
-            Fintype.card_fin, hT]
-        rw [h1]
-        rcases Nat.exists_eq_succ_of_ne_zero hk.ne' with ⟨m, rfl⟩
-        simp only [Nat.add_sub_cancel]
-        omega
+      have hsdiff : (Finset.univ \ T).card = n - (k - 1) := by
+        rw [Finset.card_sdiff_of_subset (Finset.subset_univ T), Finset.card_univ,
+          Fintype.card_fin, hT]
       rw [hsdiff, ← hHdef] at hsplit
-      have hchoose : (n - k + 1).choose r ≤ n.choose r :=
-        Nat.choose_le_choose r (by
-          rcases Nat.exists_eq_succ_of_ne_zero hk.ne' with ⟨m, rfl⟩
-          omega)
+      have hchoose : (n - (k - 1)).choose r ≤ (n - k + 1).choose r :=
+        Nat.choose_le_choose r (by omega)
       omega
-    rw [← hcard]
+    refine le_trans hcard ?_
     apply card_le_f (Finset.filter_subset _ _)
     rintro ⟨M, hM, hMk, hdisj⟩
     -- Each edge of a matching meets `T`, and disjoint edges meet it in distinct points.
