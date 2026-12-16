@@ -24,6 +24,8 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/1111](https://www.erdosproblems.com/1111)
 - [ElEr85] El-Zahar, M. and Erdős, P., *On the existence of two non-neighboring subgraphs in a
   graph*. Combinatorica 5 (1985), 295-300.
+- [LiMe26] Liu, C. and Meng, B., *A disproof of the El-Zahar–Erdős conjecture*.
+  [arXiv:2611.24735](https://arxiv.org/abs/2611.24735)
 - [NSS24] Nguyen, T., Scott, A. and Seymour, P., *On a problem of El-Zahar and Erdős*.
   J. Combin. Theory Ser. B 165 (2024), 211-222. [arXiv:2303.13449](https://arxiv.org/abs/2303.13449)
 - [Wa80b] Wagon, S., *A bound on the chromatic number of graphs without certain induced
@@ -56,15 +58,19 @@ there are anticomplete sets $A,B$ with $\chi(A)\geq \chi(B)\geq c$.
 El-Zahar and Erdős [ElEr85] pose this as a question. Here $\chi(A)$ is the chromatic number of
 the induced subgraph $G[A]$. Swapping $A$ and $B$, the conclusion says that both $\chi(A)$ and
 $\chi(B)$ are at least $c$.
+
+Liu and Meng [LiMe26] answered the question negatively, even for triangle-free graphs of
+arbitrarily large girth. The [Lean formalization](https://github.com/tokengr1nder/Erdos1111/blob/326ab9ea0594146bf470437eff01ef0959742175/Submission/Official.lean#L35-L48)
+covers the weaker case $t=4$ and $c=7$, which suffices for the negative answer.
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5]
 theorem erdos_1111 :
-    ∀ t c : ℕ, 1 ≤ t → 1 ≤ c → ∃ d : ℕ, 1 ≤ d ∧
+    ¬(∀ t c : ℕ, 1 ≤ t → 1 ≤ c → ∃ d : ℕ, 1 ≤ d ∧
       ∀ (V : Type*) [Finite V] (G : SimpleGraph V),
         (d : ℕ∞) ≤ G.chromaticNumber → G.CliqueFree t →
           ∃ A B : Set V, Anticomplete G A B ∧
             (c : ℕ∞) ≤ (G.induce A).chromaticNumber ∧
-            (c : ℕ∞) ≤ (G.induce B).chromaticNumber := by
+            (c : ℕ∞) ≤ (G.induce B).chromaticNumber) := by
   sorry
 
 /--
