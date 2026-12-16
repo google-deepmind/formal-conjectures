@@ -22,11 +22,11 @@
 | [317](317.md) | `AmicableNumbers.opposite_parity_amicable` | partial |
 | [318](318.md) | `AndrewsCurtis.andrews_curtis_conjecture` | partial |
 | [319](319.md) | `Andrica.andrica_conjecture` | partial |
-| [320](320.md) | `Andrica.andrica_conjecture.large_n` | pending |
-| [321](321.md) | `ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i` | pending |
-| [322](322.md) | `ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.ii` | pending |
-| [323](323.md) | `ArtinPrimitiveRootsConjecture.artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one` | pending |
-| [324](324.md) | `ArtinPrimitiveRootsConjecture.artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one` | pending |
+| [320](320.md) | `Andrica.andrica_conjecture.large_n` | partial |
+| [321](321.md) | `ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i` | external-positive |
+| [322](322.md) | `ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.ii` | external-positive |
+| [323](323.md) | `ArtinPrimitiveRootsConjecture.artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one` | external-positive |
+| [324](324.md) | `ArtinPrimitiveRootsConjecture.artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one` | external-positive |
 | [325](325.md) | `BalancedPrimes.balanced_primes` | pending |
 | [326](326.md) | `BalancedPrimes.balanced_primes_order` | pending |
 | [327](327.md) | `BatemanHornConjecture.bateman_horn_conjecture` | pending |

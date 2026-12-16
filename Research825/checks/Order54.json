@@ -1,0 +1,71 @@
+{
+  "file": "batches/054/Order54.lean",
+  "targets": [
+    "Order54.antitone",
+    "Order54.sameSupport",
+    "Order54.unique",
+    "Order54.cancelOrder",
+    "Order54.orderPower",
+    "Order54.zeroBranch",
+    "Order54.baseFull",
+    "Order54.fullPower",
+    "Order54.coprimeProduct",
+    "Order54.intersect",
+    "Order54.repeated"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "720531fbe7bfb8402d4a43452344bba9b337ddec966432ec9f3d5a5a3c936268",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Order54.antitone' depends on axioms: [propext, Quot.sound]\n'Order54.sameSupport' depends on axioms: [propext, Quot.sound]\n'Order54.unique' depends on axioms: [propext]\n'Order54.cancelOrder' depends on axioms: [propext]\n'Order54.orderPower' depends on axioms: [propext]\n'Order54.zeroBranch' depends on axioms: [propext, Quot.sound]\n'Order54.baseFull' depends on axioms: [propext, Quot.sound]\n'Order54.fullPower' depends on axioms: [propext, Quot.sound]\n'Order54.coprimeProduct' depends on axioms: [propext]\n'Order54.intersect' depends on axioms: [propext, Quot.sound]\n'Order54.repeated' depends on axioms: [propext, Quot.sound]\nOrder54.antitone {b p m n : Nat} (hp : 1 < p) (hm : 0 < m) (hn : 0 < n) (hf : Order54.Fermat b p) (div : m ∣ n)\n  (h : Order54.Full (b ^ n) p) : Order54.Full (b ^ m) p\n'Order54.antitone' depends on axioms: [propext, Quot.sound]\nOrder54.sameSupport {b p m n : Nat} (hp : 1 < p) (hm : 0 < m) (hn : 0 < n) (hf : Order54.Fermat b p) {i j : Nat}\n  (u : m ∣ n ^ (i + 1)) (v : n ∣ m ^ (j + 1)) : Order54.Full (b ^ m) p ↔ Order54.Full (b ^ n) p\n'Order54.sameSupport' depends on axioms: [propext, Quot.sound]\nOrder54.unique {b p d n : Nat} (h : Order54.Exact b p d) (k : Order54.Exact b p n) : d = n\n'Order54.unique' depends on axioms: [propext]\nOrder54.cancelOrder {d m n : Nat} (hd : 0 < d) : d ∣ m * n ↔ d / d.gcd m ∣ n\n'Order54.cancelOrder' depends on axioms: [propext]\nOrder54.orderPower {b p d : Nat} (h : Order54.Exact b p d) (hd : 0 < d) (m : Nat) :\n  Order54.Exact (b ^ m) p (d / d.gcd m)\n'Order54.orderPower' depends on axioms: [propext]\nOrder54.zeroBranch {b p m : Nat} (h : p ∣ b) (hm : 0 < m) : b ^ m % p = 0\n'Order54.zeroBranch' depends on axioms: [propext, Quot.sound]\nOrder54.baseFull {b p m : Nat} (hp : 1 < p) (hm : 0 < m) (hf : Order54.Fermat b p) (h : Order54.Full (b ^ m) p) :\n  Order54.Full b p\n'Order54.baseFull' depends on axioms: [propext, Quot.sound]\nOrder54.fullPower {b p m : Nat} (hp : 1 < p) (hm : 0 < m) (hf : Order54.Fermat b p) :\n  Order54.Full (b ^ m) p ↔ Order54.Full b p ∧ (p - 1).gcd m = 1\n'Order54.fullPower' depends on axioms: [propext, Quot.sound]\nOrder54.coprimeProduct {d m n : Nat} : d.gcd (m * n) = 1 ↔ d.gcd m = 1 ∧ d.gcd n = 1\n'Order54.coprimeProduct' depends on axioms: [propext]\nOrder54.intersect {b p m n : Nat} (hp : 1 < p) (hm : 0 < m) (hn : 0 < n) (hf : Order54.Fermat b p) :\n  Order54.Full (b ^ (m * n)) p ↔ Order54.Full (b ^ m) p ∧ Order54.Full (b ^ n) p\n'Order54.intersect' depends on axioms: [propext, Quot.sound]\nOrder54.repeated {b p m : Nat} (hp : 1 < p) (hm : 0 < m) (hf : Order54.Fermat b p) (t : Nat) :\n  Order54.Full (b ^ m ^ (t + 1)) p ↔ Order54.Full (b ^ m) p\n'Order54.repeated' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Order54.antitone": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Order54.sameSupport": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Order54.unique": [
+      "propext"
+    ],
+    "Order54.cancelOrder": [
+      "propext"
+    ],
+    "Order54.orderPower": [
+      "propext"
+    ],
+    "Order54.zeroBranch": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Order54.baseFull": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Order54.fullPower": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Order54.coprimeProduct": [
+      "propext"
+    ],
+    "Order54.intersect": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Order54.repeated": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
