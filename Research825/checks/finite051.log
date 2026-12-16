@@ -1,0 +1,16 @@
+305: direct Bernoulli test 2..401
+compatible nonempty subsets 784655
+G=1 millionths 515974 519435
+squarefree G millionths 860932 860951
+odd composites, G=1, G squarefree below 10^6: [421502, 180304, 351987]
+lift checks 12 primes, selected primes 2619 37238
+k through 1000000: D-compatible 5054 refined 60
+first (962206652800, 157) worst certified upper numerator and k (999968393097, 363247) scale 1000000000000
+307 after root count, after norm test, passes 2265976 90 [(11, 3), (1093, 2), (1093, 4), (3511, 2), (3511, 4)]
+307 local lifting checks, positives 1948 1
+308 split pairs covered, extra pairs, examples 913 97 [(13, 3), (17, 4), (31, 5), (31, 6), (37, 6), (43, 6)]
+308 exponent tests, direct cross-checks, local escapes 394380 1408 0
+p 5 numerator terms 6 central terms 6
+p 7 numerator terms 8 central terms 8
+p 11 numerator terms 12 central terms 12
+p 13 numerator terms 14 central terms 14

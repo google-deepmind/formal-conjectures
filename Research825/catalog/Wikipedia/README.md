@@ -7,11 +7,11 @@
 | [302](302.md) | `ABC.abc` | external-positive |
 | [303](303.md) | `ABC.abc.variants.lt_constant_mul` | external-positive |
 | [304](304.md) | `ABC.abc.variants.quality` | external-positive |
-| [305](305.md) | `AgohGiuga.agoh_giuga` | pending |
-| [306](306.md) | `AgohGiuga.agoh_giuga.variants.giuga` | pending |
-| [307](307.md) | `AgrawalConjecture.agrawal_conjecture` | pending |
-| [308](308.md) | `AgrawalConjecture.agrawal_conjecture.variants.popovych` | pending |
-| [309](309.md) | `AlbertCyclicityProblem.albert_cyclicity_problem` | pending |
+| [305](305.md) | `AgohGiuga.agoh_giuga` | partial |
+| [306](306.md) | `AgohGiuga.agoh_giuga.variants.giuga` | partial |
+| [307](307.md) | `AgrawalConjecture.agrawal_conjecture` | partial |
+| [308](308.md) | `AgrawalConjecture.agrawal_conjecture.variants.popovych` | partial |
+| [309](309.md) | `AlbertCyclicityProblem.albert_cyclicity_problem` | partial |
 | [310](310.md) | `AlbertCyclicityProblem.albert_cyclicity_problem.variants.char_zero` | pending |
 | [311](311.md) | `AlgebraicNormality.irrational_algebraic_absolutely_normal` | pending |
 | [312](312.md) | `AlgebraicNormality.irrational_algebraic_normal_in_some_base` | pending |

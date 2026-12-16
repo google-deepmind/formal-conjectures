@@ -1,0 +1,62 @@
+{
+  "file": "batches/051/Congruence51.lean",
+  "targets": [
+    "Congruence51.below",
+    "Congruence51.leading",
+    "Congruence51.adjacent",
+    "Congruence51.noWrap",
+    "Congruence51.impulse",
+    "Congruence51.difference",
+    "Congruence51.once",
+    "Congruence51.obstruction"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "fef51e4d0a37a49cd9379bf2531dd4c2bb41f6c4747f715b59f7eedd887b1b4c",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Congruence51.below' depends on axioms: [propext, Quot.sound]\n'Congruence51.leading' depends on axioms: [propext, Quot.sound]\n'Congruence51.adjacent' depends on axioms: [propext, Quot.sound]\n'Congruence51.noWrap' depends on axioms: [propext, Quot.sound]\n'Congruence51.impulse' depends on axioms: [propext, Quot.sound]\n'Congruence51.difference' depends on axioms: [propext, Quot.sound]\n'Congruence51.once' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Congruence51.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\nCongruence51.below {w : Nat → Int} {t m s : Nat} (h : ∀ (j : Nat), j < t → w j = 0) (e : s + m < t) :\n  Congruence51.coeff w m s = 0\n'Congruence51.below' depends on axioms: [propext, Quot.sound]\nCongruence51.leading {w : Nat → Int} {t m s : Nat} (h : ∀ (j : Nat), j < t → w j = 0) (ht : w t = 1) (e : s + m = t) :\n  Congruence51.coeff w m s = 1\n'Congruence51.leading' depends on axioms: [propext, Quot.sound]\nCongruence51.adjacent {w : Nat → Int} {t m s : Nat} (h : ∀ (j : Nat), j < t → w j = 0) (ht : w t = 1)\n  (hu : w (t + 1) = 0) (e : s + m = t + 1) : Congruence51.coeff w m s = -↑m\n'Congruence51.adjacent' depends on axioms: [propext, Quot.sound]\nCongruence51.noWrap {r m p : Nat} (hm : 1 < m) (hr : m ≤ r) (pass : Congruence51.Pass p r m) : ↑p ∣ ↑m\n'Congruence51.noWrap' depends on axioms: [propext, Quot.sound]\nCongruence51.impulse {w : Nat → Int} {m : Nat} (hz : w 0 = 1) (h : ∀ (j : Nat), 0 < j → w j = 0) :\n  Congruence51.coeff w (2 * m + 1) 0 = -1\n'Congruence51.impulse' depends on axioms: [propext, Quot.sound]\nCongruence51.difference {w : Nat → Int} (v : Nat → Int) (m s : Nat) :\n  Congruence51.coeff (fun j => w j - v j) m s = Congruence51.coeff w m s - Congruence51.coeff v m s\n'Congruence51.difference' depends on axioms: [propext, Quot.sound]\nCongruence51.once {r m p : Nat} (hr : 1 < r) (hm : m = r + 1) (odd : ∃ k, m = 2 * k + 1)\n  (pass : Congruence51.Pass p r m) : ↑p ∣ ↑m\n'Congruence51.once' depends on axioms: [propext, Classical.choice, Quot.sound]\nCongruence51.obstruction {r m p : Nat} (hm : 1 < m) (_hr : 0 < r) (cop : ¬↑p ∣ ↑m) (pass : Congruence51.Pass p r m) :\n  r < m ∧ ((∃ k, m = 2 * k + 1) → r + 1 < m)\n'Congruence51.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Congruence51.below": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Congruence51.leading": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Congruence51.adjacent": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Congruence51.noWrap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Congruence51.impulse": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Congruence51.difference": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Congruence51.once": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Congruence51.obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
