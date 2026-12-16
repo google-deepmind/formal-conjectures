@@ -26,6 +26,7 @@ public import FormalConjecturesUtil
 @[expose] public section
 
 open Configuration
+open scoped LinearAlgebra.Projectivization
 
 namespace Erdos723
 
@@ -45,7 +46,29 @@ These always exist if $n$ is a prime power.
 theorem erdos_723.variants.prime_power_is_projplane_order :
     ∀ n, IsPrimePow n → ∃ (P L : Type) (_ : Membership P L) (_ : Fintype P) (_ : Fintype L)
       (pp : ProjectivePlane P L), pp.order = n := by
-  sorry
+  intro n hn
+  obtain ⟨p, k, hp, hk, rfl⟩ := (isPrimePow_nat_iff n).mp hn
+  have : Fact p.Prime := ⟨hp⟩
+  classical
+  -- the Desarguesian plane `PG(2, 𝔽_{p^k})`, built in Mathlib on `ℙ K (Fin 3 → K)`
+  let K := GaloisField p k
+  let V := ℙ K (Fin 3 → K)
+  let : Fintype V := Fintype.ofFinite V
+  refine ⟨V, V, inferInstance, inferInstance, inferInstance, inferInstance, ?_⟩
+  have hV : Fintype.card V = (p ^ k) ^ 2 + p ^ k + 1 := by
+    rw [← Nat.card_eq_fintype_card,
+      Projectivization.card_of_finrank K (Fin 3 → K) (n := 3) (by simp),
+      GaloisField.card p k hk.ne']
+    simp [Finset.sum_range_succ]
+    ring
+  have h := (ProjectivePlane.card_points V V).symm.trans hV
+  set m := ProjectivePlane.order V V
+  rcases lt_trichotomy m (p ^ k) with hlt | heq | hgt
+  · have := Nat.pow_lt_pow_left hlt (two_ne_zero)
+    omega
+  · exact heq
+  · have := Nat.pow_lt_pow_left hgt (two_ne_zero)
+    omega
 
 /--
 This conjecture has been proved for $n \leq 11$.
