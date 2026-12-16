@@ -38,7 +38,16 @@ some $d \equiv 1 \pmod{m}$ with $1 < d < \exp (m ^ \alpha)$ exists. -/
 @[category research solved, AMS 11]
 theorem density_exists (m : ℕ) (α : ℝ) : ∃ δ, HasDensity
     {n : ℕ | ∃ d, d ≡ 1 [MOD m] ∧ (d : ℝ) ∈ Set.Ioo 1 (exp (m ^ α)) ∧ d ∣ n} δ := by
-  sorry
+  classical
+  let B := exp ((m : ℝ) ^ α)
+  let period := (⌈B⌉₊).factorial
+  let P (n : ℕ) := ∃ d : ℕ, d ≡ 1 [MOD m] ∧ (d : ℝ) ∈ Ioo 1 B ∧ d ∣ n
+  have hperiodic (n : ℕ) : P (n + period) ↔ P n := by
+    refine exists_congr fun d => and_congr_right fun _ => and_congr_right fun hd => ?_
+    have hdvd : d ∣ period := Nat.dvd_factorial
+      (by exact_mod_cast zero_lt_one.trans hd.1) (Nat.lt_ceil.mpr hd.2).le
+    exact (Nat.dvd_add_iff_left hdvd).symm
+  exact ⟨_, Nat.hasDensity_of_periodic (Nat.factorial_pos _) hperiodic⟩
 
 /-- For each $m$ and $\alpha$, $\delta (m, \alpha)$ is the density of the set of integers which are
 divisible by some $d \equiv 1 \pmod{m}$ with $1 < d < exp (m ^ \alpha)$.
@@ -58,10 +67,56 @@ theorem hasDensity_δ (m : ℕ) (α : ℝ) : HasDensity
 /-- $\delta < \frac{m ^ \alpha + 1}{m}$. This shows that
 $lim_{m\rightarrow\infty} \delta (m, \alpha) = 0$ for $\alpha < 1$.
 At $m = 0$, both sides are 0, so the strict bound requires $m > 0$.
-#TODO: prove this theorem. -/
+-/
+
 @[category research solved, AMS 11]
 theorem erdos_697.variants.delta_lt (m : ℕ) (α : ℝ) (hm : 0 < m) : δ m α < (m ^ α + 1) / m := by
-  sorry
+  classical
+  let B := exp ((m : ℝ) ^ α)
+  let top := ⌈B⌉₊
+  let D : Finset ℕ := (Finset.range top).filter
+    (fun d => d ≡ 1 [MOD m] ∧ (d : ℝ) ∈ Ioo 1 B)
+  have hDmem : ∀ d ∈ D, d ≡ 1 [MOD m] ∧ (d : ℝ) ∈ Ioo 1 B :=
+    fun d hd => (Finset.mem_filter.mp hd).2
+  have hDpos : ∀ d ∈ D, 0 < d := by
+    intro d hd
+    exact_mod_cast lt_trans zero_lt_one (hDmem d hd).2.1
+  have hset : {n : ℕ | ∃ d : ℕ, d ≡ 1 [MOD m] ∧ (d : ℝ) ∈ Ioo 1 B ∧ d ∣ n} =
+      {n : ℕ | ∃ d ∈ D, d ∣ n} := by
+    ext n
+    constructor
+    · rintro ⟨d, hmod, hB, hdvd⟩
+      exact ⟨d, Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (Nat.lt_ceil.mpr hB.2), hmod, hB⟩, hdvd⟩
+    · rintro ⟨d, hd, hdvd⟩
+      exact ⟨d, (hDmem d hd).1, (hDmem d hd).2, hdvd⟩
+  have hδle : δ m α ≤ ∑ d ∈ D, (1 : ℝ) / d := by
+    apply Nat.hasDensity_le_sum_inv_div hDpos
+    simpa only [hset, B] using hasDensity_δ m α
+  have hB1 : 1 ≤ B := Real.one_le_exp (by positivity)
+  by_cases hD : D = ∅
+  · have hsum0 : (∑ d ∈ D, (1 : ℝ) / d) = 0 := by simp [hD]
+    calc
+      δ m α ≤ ∑ d ∈ D, (1 : ℝ) / d := hδle
+      _ = 0 := hsum0
+      _ < ((m : ℝ) ^ α + 1) / m := by positivity
+  · have hDne : D.Nonempty := Finset.nonempty_iff_ne_empty.mpr hD
+    have hκle : ∀ d ∈ D, (d - 1) / m ≤ ⌊B⌋₊ := by
+      intro d hd
+      have hdB : (d : ℝ) < B := (hDmem d hd).2.2
+      have hle : (((d - 1) / m : ℕ) : ℝ) ≤ (d : ℝ) := by
+        exact_mod_cast (Nat.div_le_self (d - 1) m).trans (Nat.sub_le d 1)
+      exact Nat.le_floor (hle.trans hdB.le)
+    have hsumlt := Nat.sum_inv_lt_harmonic_div hm hDne
+      (fun d hd => (hDmem d hd).1)
+      (fun d hd => by exact_mod_cast (hDmem d hd).2.1) hκle
+    have hharm : (harmonic ⌊B⌋₊ : ℝ) ≤ 1 + (m : ℝ) ^ α := by
+      simpa [B, Real.log_exp] using harmonic_floor_le_one_add_log B hB1
+    calc
+      δ m α ≤ ∑ d ∈ D, (1 : ℝ) / d := hδle
+      _ < (harmonic ⌊B⌋₊ : ℝ) / m := hsumlt
+      _ ≤ (1 + (m : ℝ) ^ α) / m :=
+        div_le_div_of_nonneg_right hharm (by positivity)
+      _ = ((m : ℝ) ^ α + 1) / m := by ring
 
 /-- Let $\beta = \frac{1}{\log 2}$. Then $lim_{m\rightarrow\infty} \delta (m, \alpha) = 0$ if
 $\alpha < \beta$. This is proved in [Ha92]. -/

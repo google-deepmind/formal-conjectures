@@ -16,6 +16,12 @@ limitations under the License.
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.NumberTheory.Harmonic.Bounds
+public import Mathlib.Algebra.Order.Floor.Semifield
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Data.Int.CardIntervalMod
+public import Mathlib.Data.Nat.Count
+public import Mathlib.Order.Interval.Set.Nat
 public import FormalConjecturesForMathlib.Algebra.Order.Group.Pointwise.Interval
 public import FormalConjecturesForMathlib.Data.Set.Interval
 public import FormalConjecturesForMathlib.Order.Interval.Finset.Basic
@@ -228,6 +234,179 @@ lemma hasDensity_zero_of_finite_of_infinite {T A : Set ℕ} (hT : T.Finite) (hA 
 theorem infinite_of_hasDensity_pos {S : Set ℕ} {α : ℝ} (h : S.HasDensity α) (hα : α ≠ 0) :
     S.Infinite :=
   mt hasDensity_zero_of_finite fun h' => hα (tendsto_nhds_unique h h')
+
+/-- A set of natural numbers whose indicator is periodic with period `p` has natural density
+`(Nat.count P p) / p`, where `Nat.count P p` counts the `n < p` with `P n`. -/
+theorem hasDensity_of_periodic {P : ℕ → Prop} [DecidablePred P] {p : ℕ} (hp : 0 < p)
+    (hP : ∀ n, P (n + p) ↔ P n) :
+    {n | P n}.HasDensity ((Nat.count P p : ℝ) / p) := by
+  classical
+  let count := Nat.count P
+  have step n : count (n + p) = count n + count p := by
+    simp [count, Nat.count_add', hP]
+  have blocks (q r) : count (q * p + r) = q * count p + count r := by
+    induction q with
+    | zero => simp
+    | succ q ih =>
+      rw [Nat.succ_mul, add_right_comm, step, ih, Nat.succ_mul]
+      ac_rfl
+  have decompose (n) : count n = n / p * count p + count (n % p) := by
+    simpa [Nat.div_add_mod, mul_comm] using blocks (n / p) (n % p)
+  have full := (tendsto_nat_floor_mul_div_atTop (a := (p : ℝ)⁻¹) (by positivity)).comp
+    tendsto_natCast_atTop_atTop
+  simp only [Function.comp_def, ← div_eq_inv_mul, Nat.floor_div_eq_div] at full
+  have rest := squeeze_zero (f := fun n => (count (n % p) : ℝ) / n)
+    (fun _ => by positivity) (fun n => by gcongr; exact Nat.count_le P)
+    (tendsto_mod_div_atTop_nhds_zero_nat hp)
+  have card (n) : ({k | P k} ∩ Iio n).ncard = count n := by
+    unfold count
+    rw [Nat.count_eq_card_filter_range, ← ncard_coe_finset]
+    congr 1
+    ext k
+    simp [and_comm]
+  have lim := (full.mul_const (count p : ℝ)).add rest
+  rw [add_zero] at lim
+  have lim' : Tendsto (fun n =>
+      ((n / p : ℕ) : ℝ) / n * (count p : ℝ) + (count (n % p) : ℝ) / n) atTop
+      (𝓝 ((count p : ℝ) / p)) := by
+    simpa [div_eq_inv_mul, mul_comm, mul_left_comm, mul_assoc] using lim
+  rw [HasDensity]
+  refine lim'.congr fun n => ?_
+  simp only [partialDensity, inter_univ, univ_inter, ncard_Iio_nat, card]
+  rw [decompose n]
+  push_cast
+  ring
+
+/-- The density of a finite union of sets of multiples is at most the sum of
+the reciprocal divisors. The union is periodic with period `∏ d ∈ D, d`, and
+counting one period by the union bound gives the estimate. -/
+theorem hasDensity_le_sum_inv_div {D : Finset ℕ} (hDpos : ∀ d ∈ D, 0 < d) {a : ℝ}
+    (ha : {n : ℕ | ∃ d ∈ D, d ∣ n}.HasDensity a) :
+    a ≤ ∑ d ∈ D, (1 : ℝ) / d := by
+  classical
+  let period := D.prod id
+  have hperiodpos : 0 < period :=
+    Finset.prod_pos fun d hd => hDpos d hd
+  have hdvd : ∀ d ∈ D, d ∣ period := fun d hd => Finset.dvd_prod_of_mem id hd
+  have hperiodic : ∀ n : ℕ, (∃ d ∈ D, d ∣ n + period) ↔ ∃ d ∈ D, d ∣ n := by
+    intro n
+    constructor <;> rintro ⟨d, hd, h⟩
+    · exact ⟨d, hd, ((Nat.dvd_add_iff_left (hdvd d hd)).symm).mp h⟩
+    · exact ⟨d, hd, ((Nat.dvd_add_iff_left (hdvd d hd)).symm).mpr h⟩
+  have hformula : {n | ∃ d ∈ D, d ∣ n}.HasDensity ((Nat.count _ period : ℝ) / period) :=
+    Nat.hasDensity_of_periodic hperiodpos hperiodic
+  have haeq : a = (Nat.count (fun n => ∃ d ∈ D, d ∣ n) period : ℝ) / period :=
+    (tendsto_nhds_unique hformula ha).symm
+  have hcount_le : Nat.count (fun n => ∃ d ∈ D, d ∣ n) period ≤ ∑ d ∈ D, period / d := by
+    rw [Nat.count_eq_card_filter_range]
+    calc
+      ((Finset.range period).filter fun n => ∃ d ∈ D, d ∣ n).card ≤
+          (D.biUnion fun d => (Finset.range period).filter fun n => d ∣ n).card := by
+        apply Finset.card_le_card
+        intro n hn
+        rcases Finset.mem_filter.mp hn with ⟨hn, d, hd, hdvd⟩
+        exact Finset.mem_biUnion.mpr
+          ⟨d, hd, Finset.mem_filter.mpr ⟨hn, hdvd⟩⟩
+      _ ≤ ∑ d ∈ D, ((Finset.range period).filter fun n => d ∣ n).card :=
+        Finset.card_biUnion_le
+      _ = ∑ d ∈ D, period / d := by
+        apply Finset.sum_congr rfl
+        intro d hd
+        calc
+          ((Finset.range period).filter fun n => d ∣ n).card =
+              ((Finset.range period).filter fun n => n ≡ 0 [MOD d]).card := by
+            simp only [Nat.modEq_zero_iff_dvd]
+          _ = Nat.count (fun n : ℕ => n ≡ 0 [MOD d]) period :=
+            (Nat.count_eq_card_filter_range (fun n : ℕ => n ≡ 0 [MOD d]) period).symm
+          _ = period / d := by
+            rw [Nat.count_modEq_card period (hDpos d hd) 0]
+            simp [Nat.mod_eq_zero_of_dvd (hdvd d hd)]
+  rw [haeq]
+  have hcountR : (Nat.count (fun n => ∃ d ∈ D, d ∣ n) period : ℝ) ≤
+      (∑ d ∈ D, period / d : ℕ) := by
+    exact_mod_cast hcount_le
+  calc
+    (Nat.count (fun n => ∃ d ∈ D, d ∣ n) period : ℝ) / period ≤
+        ((∑ d ∈ D, period / d : ℕ) : ℝ) / period :=
+      div_le_div_of_nonneg_right hcountR (Nat.cast_nonneg _)
+    _ = ∑ d ∈ D, (1 : ℝ) / d := by
+      rw [Nat.cast_sum, Finset.sum_div]
+      apply Finset.sum_congr rfl
+      intro d hd
+      rw [Nat.cast_div (hdvd d hd)]
+      have hperiodpos' : (period : ℝ) ≠ 0 :=
+        (Nat.cast_ne_zero).mpr (Nat.ne_of_gt hperiodpos)
+      field_simp [hperiodpos']
+      exact (Nat.cast_ne_zero).mpr (Nat.ne_of_gt (hDpos d hd))
+
+/-- If a nonempty finset of integers `> 1` lies in the residue class `1`
+modulo `m`, and the quotients `(d - 1) / m` are at most `K`, then the sum of
+reciprocal divisors is strictly less than `harmonic K / m`. Writing
+`d = κ * m + 1` sends each term to one indexed by `κ ∈ [1, K]`. -/
+theorem sum_inv_lt_harmonic_div {D : Finset ℕ} {m K : ℕ} (hm : 0 < m)
+    (hDne : D.Nonempty) (hmod : ∀ d ∈ D, d ≡ 1 [MOD m])
+    (hgt : ∀ d ∈ D, 1 < d) (hκle : ∀ d ∈ D, (d - 1) / m ≤ K) :
+    (∑ d ∈ D, (1 : ℝ) / d) < (harmonic K : ℝ) / m := by
+  let κ : ℕ → ℕ := fun d => (d - 1) / m
+  have hrep : ∀ d ∈ D, d = κ d * m + 1 := by
+    intro d hd
+    have h1 : 1 ≤ d := (hgt d hd).le
+    have hdiv : m ∣ d - 1 := (Nat.modEq_iff_dvd' h1).mp (hmod d hd).symm
+    calc
+      d = (d - 1) + 1 := (Nat.sub_add_cancel h1).symm
+      _ = κ d * m + 1 := by rw [Nat.div_mul_cancel hdiv]
+  have hκpos : ∀ d ∈ D, 0 < κ d := by
+    intro d hd
+    by_contra h
+    have hz : κ d = 0 := by omega
+    have h1 := hrep d hd
+    rw [hz] at h1
+    simp at h1
+    have hgt' := hgt d hd
+    omega
+  have hinj : Set.InjOn κ D := by
+    intro a ha b hb hab
+    calc
+      a = κ a * m + 1 := hrep a ha
+      _ = κ b * m + 1 := by rw [hab]
+      _ = b := (hrep b hb).symm
+  have hterm : ∀ d ∈ D, (1 : ℝ) / d < 1 / ((κ d : ℝ) * m) := by
+    intro d hd
+    have hrepR : (d : ℝ) = (κ d : ℝ) * m + 1 := by exact_mod_cast hrep d hd
+    have hκ : 0 < (κ d : ℝ) := by exact_mod_cast hκpos d hd
+    have hmR : 0 < (m : ℝ) := by exact_mod_cast hm
+    have hdR : 0 < (d : ℝ) := by exact_mod_cast (hgt d hd).trans' (by norm_num)
+    rw [div_lt_div_iff₀ hdR (mul_pos hκ hmR)]
+    nlinarith
+  have hmap : D.image κ ⊆ Finset.Icc 1 K := by
+    intro k hk
+    rcases Finset.mem_image.mp hk with ⟨d, hd, rfl⟩
+    simp only [Finset.mem_Icc]
+    exact ⟨Nat.succ_le_of_lt (hκpos d hd), hκle d hd⟩
+  have hsumEq :
+      (∑ k ∈ Finset.Icc 1 K, (1 : ℝ) / ((k : ℝ) * m)) = (harmonic K : ℝ) / m := by
+    have hh : (harmonic K : ℝ) = ∑ k ∈ Finset.Icc 1 K, (k : ℝ)⁻¹ := by
+      rw [harmonic_eq_sum_Icc]
+      simp only [Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast]
+    calc
+      _ = ∑ k ∈ Finset.Icc 1 K, (k : ℝ)⁻¹ * (m : ℝ)⁻¹ := by
+        apply Finset.sum_congr rfl
+        intro k _
+        simp [one_div, mul_comm]
+      _ = (∑ k ∈ Finset.Icc 1 K, (k : ℝ)⁻¹) * (m : ℝ)⁻¹ := by rw [Finset.sum_mul]
+      _ = (harmonic K : ℝ) / m := by rw [hh, div_eq_mul_inv]
+  have hmap_le :
+      (∑ d ∈ D, (1 : ℝ) / ((κ d : ℝ) * m)) ≤ (harmonic K : ℝ) / m := by
+    calc
+      _ = ∑ k ∈ D.image κ, (1 : ℝ) / ((k : ℝ) * m) := by
+        symm
+        exact Finset.sum_image hinj
+      _ ≤ ∑ k ∈ Finset.Icc 1 K, (1 : ℝ) / ((k : ℝ) * m) := by
+        apply Finset.sum_le_sum_of_subset_of_nonneg hmap
+        intro k _ _
+        positivity
+      _ = (harmonic K : ℝ) / m := hsumEq
+  exact (Finset.sum_lt_sum_of_nonempty hDne hterm).trans_le hmap_le
 
 end Nat
 
