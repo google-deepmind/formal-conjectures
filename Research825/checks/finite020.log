@@ -1,0 +1,44 @@
+102 extension length, necessary final-block candidates 1 1
+102 extension length, necessary final-block candidates 2 4
+102 extension length, necessary final-block candidates 3 9
+102 extension length, necessary final-block candidates 4 5
+102 extension length, necessary final-block candidates 5 1
+102 extension length, necessary final-block candidates 6 0
+102 initial side, reachable counts by extension depth 2 [1, 1]
+102 initial side, reachable counts by extension depth 3 [2]
+102 initial side, reachable counts by extension depth 4 [11, 2]
+102 initial side, reachable counts by extension depth 5 [32, 5]
+102 initial side, reachable counts by extension depth 6 [50]
+102 initial side, reachable counts by extension depth 7 [132, 2]
+102 minimum total removals for sides 2 to 7, successive costs 11 [1, 3, 1, 3, 3]
+102 minimizing path by row [[[0, 1], [0, 1]], [[0, 1], [0, 2], [1, 2]], [[0, 2], [2, 3], [0, 1], [1, 3]], [[0, 2], [2, 3], [0, 1], [1, 4], [3, 4]], [[2, 3], [3, 5], [0, 1], [1, 4], [4, 5], [0, 2]], [[2, 3], [5, 6], [0, 1], [1, 4], [4, 6], [0, 5], [2, 3]]]
+103 prime, one-map threshold, Laurent tests 5 4 81
+103 prime, triangular assignments tested 5 5
+103 prime, one-map threshold, Laurent tests 7 6 162
+103 prime, triangular assignments tested 7 25
+103 prime, one-map threshold, Laurent tests 11 10 324
+103 prime, triangular assignments tested 11 625
+103 prime, one-map threshold, Laurent tests 13 12 405
+103 prime, one-map threshold, Laurent tests 17 16 567
+103 prime, one-map threshold, Laurent tests 19 18 648
+103 prime, one-map threshold, Laurent tests 23 22 810
+103 prime, one-map threshold, Laurent tests 29 28 1053
+103 prime, one-map threshold, Laurent tests 31 30 1134
+104 d=3, N, optimum, five-sets 3 12 792
+104 d=3, N, optimum, five-sets 4 16 4368
+104 d=3, N, optimum, five-sets 5 20 15504
+104 d=3, N, optimum, five-sets 6 24 42504
+104 d=3, N, admissible five-sets 2 56
+104 d=3, N, admissible five-sets 3 78456
+3 (1, 0, 0, 0, 2) 6 20 0
+5 (1, 0, 0, 0, 4) 20 740 100
+7 (1, 0, 0, 0, 3) 42 5900 1395
+11 (1, 0, 0, 0, 2) 110 79412 34102
+106 index, ordered form pairs 1 0
+106 index, ordered form pairs 2 48
+106 index, ordered form pairs 3 168
+106 index, ordered form pairs 4 426
+106 index, ordered form pairs 5 720
+106 d, upper bound at sample multiplier 2^((d-17)/4) 20 85/1536
+106 d, upper bound at sample multiplier 2^((d-17)/4) 100 485/9728
+106 d, upper bound at sample multiplier 2^((d-17)/4) 200 985/19968

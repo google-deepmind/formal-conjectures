@@ -105,11 +105,11 @@
 | [099](099.md) | `Green70.green_70` | external-positive |
 | [100](100.md) | `Green72.NoKInLine` | partial |
 | [101](101.md) | `Green72.green_72` | partial |
-| [102](102.md) | `Green72.green_72.variants.eventually` | pending |
-| [103](103.md) | `Green73.green_73` | pending |
-| [104](104.md) | `Green74.green_74` | pending |
-| [105](105.md) | `Green74.green_74.variants.order` | pending |
-| [106](106.md) | `Green74.green_74.variants.large` | pending |
+| [102](102.md) | `Green72.green_72.variants.eventually` | partial |
+| [103](103.md) | `Green73.green_73` | external-positive |
+| [104](104.md) | `Green74.green_74` | partial |
+| [105](105.md) | `Green74.green_74.variants.order` | partial |
+| [106](106.md) | `Green74.green_74.variants.large` | partial |
 | [107](107.md) | `Green75.green_75` | pending |
 | [108](108.md) | `Green75.green_75.variants.exists_constant` | pending |
 | [109](109.md) | `Green76.green_76` | pending |

@@ -1,0 +1,54 @@
+{
+  "file": "batches/020/Plane20.lean",
+  "targets": [
+    "Plane20.gain",
+    "Plane20.balance",
+    "Plane20.saved",
+    "Plane20.mandatory",
+    "Plane20.recurse",
+    "Plane20.alteration"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "27452b769d6b712323f65a12f087caf10cf6b32339622777fb8a97e3d1e4b3fd",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Plane20.gain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Plane20.balance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Plane20.saved' depends on axioms: [propext, Quot.sound]\n'Plane20.mandatory' depends on axioms: [propext, Quot.sound]\n'Plane20.recurse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Plane20.alteration' depends on axioms: [propext, Classical.choice, Quot.sound]\nPlane20.gain {α : Type} [DecidableEq α] (q : Nat) (e : List α) (x : α) (h : x ∈ e) (l : e.length ≤ 5) :\n  Plane20.weight q (e.erase x) = Plane20.weight q e * q\n'Plane20.gain' depends on axioms: [propext, Classical.choice, Quot.sound]\nPlane20.balance {α : Type} [DecidableEq α] (q : Nat) (x : α) (E : List (List α)) (h : Plane20.Valid E) :\n  Plane20.total q (Plane20.useAt x E) + Plane20.total q (Plane20.clearAt x E) * q =\n    Plane20.total q E * q + Plane20.total q (Plane20.clearAt x E)\n'Plane20.balance' depends on axioms: [propext, Classical.choice, Quot.sound]\nPlane20.saved {α : Type} [DecidableEq α] (q : Nat) (x : α) (E : List (List α)) :\n  Plane20.total q (Plane20.clearAt x E) ≤ Plane20.total q E\n'Plane20.saved' depends on axioms: [propext, Quot.sound]\nPlane20.mandatory {α : Type} [DecidableEq α] (q : Nat) (x : α) (E : List (List α)) (e : List α) (he : e ∈ E)\n  (hx : x ∈ e) (single : e.length = 1) : Plane20.total q (Plane20.clearAt x E) + q ^ 4 ≤ Plane20.total q E\n'Plane20.mandatory' depends on axioms: [propext, Quot.sound]\nPlane20.recurse {α : Type} [DecidableEq α] (q : Nat) (L : List α) (nd : L.Nodup) (E : List (List α))\n  (h : Plane20.Valid E) : ∃ S, S.Sublist L ∧ Plane20.Avoid E S ∧ L.length * q ^ 4 ≤ S.length * q ^ 5 + Plane20.total q E\n'Plane20.recurse' depends on axioms: [propext, Classical.choice, Quot.sound]\nPlane20.alteration {α : Type} [DecidableEq α] (q : Nat) (L : List α) (nd : L.Nodup) (E : List (List α))\n  (h : ∀ (e : List α), e ∈ E → e.Nodup ∧ e.length = 5) :\n  ∃ S, S.Sublist L ∧ Plane20.Avoid E S ∧ L.length * q ^ 4 ≤ S.length * q ^ 5 + E.length\n'Plane20.alteration' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Plane20.gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Plane20.balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Plane20.saved": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Plane20.mandatory": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Plane20.recurse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Plane20.alteration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
