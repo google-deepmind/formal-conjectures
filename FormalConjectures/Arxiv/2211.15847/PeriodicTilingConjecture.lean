@@ -97,57 +97,6 @@ theorem tiles_iff_sum_eq_one (F : Finset G) (A : Set G) :
     have hx := hu x ⟨x.2, hy.symm ▸ y.2⟩
     exact Prod.ext (Subtype.ext hx) (Subtype.ext (by simpa only [hx] using hy.symm))
 
-open scoped Classical in
-/-- If $F$ tiles the integers with translation set $A$, another finite set tiles with $A$
-exactly when it has the same size and covers each point of one interval of length
-$\max F - \min F$ exactly once. -/
-@[category API, AMS 5 52]
-theorem Tiles.iff_card_and_window {F : Finset ℤ} {A : Set ℤ} (h : Tiles F A)
-    (hF : F.Nonempty) (K : Finset ℤ) (s : ℤ) :
-    Tiles K A ↔ K.card = F.card ∧ ∀ i ∈ Set.Ico s (s + (F.max' hF - F.min' hF)),
-      (∑ b ∈ K, if i - b ∈ A then 1 else 0 : ℕ) = 1 := by
-  let c (i : ℤ) : ℕ := ∑ b ∈ K, if i - b ∈ A then 1 else 0
-  have mass (t : ℤ) : ∑ a ∈ F, c (t - a) = K.card := by
-    unfold c
-    rw [Finset.sum_comm]
-    trans ∑ _b ∈ K, (1 : ℕ)
-    · refine Finset.sum_congr rfl fun b _ => ?_
-      simp_rw [sub_right_comm t _ b]
-      exact (tiles_iff_sum_eq_one F A).mp h (t - b)
-    simp
-  rw [tiles_iff_sum_eq_one]
-  constructor
-  · intro hk
-    change ∀ i, c i = 1 at hk
-    exact ⟨by simpa [hk] using (mass 0).symm, fun i _ => hk i⟩
-  rintro ⟨hc, hw⟩ i
-  change c i = 1
-  -- Twice the distance to the midpoint decreases when we solve for an endpoint.
-  induction i using WellFounded.induction
-      (measure fun i : ℤ => (2 * (i - s) - (F.max' hF - F.min' hF) + 1).natAbs).wf with
-  | h i ih =>
-    by_cases hi : i ∈ Set.Ico s (s + (F.max' hF - F.min' hF))
-    · exact hw i hi
-    rw [Set.mem_Ico] at hi
-    let a := if i < s then F.max' hF else F.min' hF
-    have ha : a ∈ F := by
-      unfold a
-      split
-      · exact F.max'_mem hF
-      · exact F.min'_mem hF
-    have rest : ∑ b ∈ F.erase a, c (i + a - b) = ∑ _b ∈ F.erase a, 1 := by
-      refine Finset.sum_congr rfl fun b hb => ih _ ?_
-      obtain ⟨hne, hb⟩ := Finset.mem_erase.mp hb
-      have hmin := F.min'_le b hb
-      have hmax := F.le_max' b hb
-      change Int.natAbs _ < Int.natAbs _
-      unfold a at *
-      split at * <;> omega
-    have eq := (mass (i + a)).trans hc
-    rw [← Finset.sum_erase_add _ _ ha, rest, add_sub_cancel_right] at eq
-    exact Nat.add_left_cancel (eq.trans (by simpa using (Finset.card_erase_add_one ha).symm :
-      F.card = (∑ _b ∈ F.erase a, 1) + 1))
-
 end Lattice
 
 section Euclidean
