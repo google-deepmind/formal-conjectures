@@ -1,0 +1,16 @@
+237 centers, last missing center sum, last even covered 5330 4206 600002
+237 minimum ordered count and first index above threshold (2, 1641)
+237 supported integer vectors 16807
+238 degree-eight rank, lex shadow, extra cubic ranks 3003 12 [(15, 74), (16, 852), (17, 4410), (18, 8877), (19, 13622), (20, 69320)]
+239 binary blocks through 4 by 4 [('constant', 20), ('matching type', 62), ('spectral', 96), ('unequal', 70332)]
+239 size, inconsistent labeled closures 2 3
+239 size, inconsistent labeled closures 3 12
+239 size, inconsistent labeled closures 4 48
+239 size, inconsistent labeled closures 5 240
+239 size, inconsistent labeled closures 6 1440
+240 S5 prime, Sylow order, conjugates 2 8 15
+240 S5 prime, Sylow order, conjugates 3 3 10
+240 S5 prime, Sylow order, conjugates 5 5 6
+240 conditional arithmetic [(1, 1), (2, 2), (3, 3), (4, 8), (6, 6), (9, 27), (12, 24), (18, 54), (36, 216)]
+241 grid exponent, tested, canonical witnesses 17 131072 10927
+241 first quarter above two, grid exponent, tested, positive 14 4096 3947

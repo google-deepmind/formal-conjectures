@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 16 December 2026
 
-**77 proposed answers** comprise 56 affirmative answers and 21 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 201 statements have partial results or first-pass notes. The remaining 547 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**78 proposed answers** comprise 57 affirmative answers and 21 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 205 statements have partial results or first-pass notes. The remaining 542 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 038 · Twin centers, ideals, graph energy, group schemes and fusible numbers](batches/038/README.md) studies four partial results and one external algorithmic answer.
 - [Batch 037 · Directional limits and disjoint pairs](batches/037/README.md) tests higher-dimensional rigidity, error amplification and binary covers.
 - [Batch 036 · Finite groups, lattice triangles and De Giorgi](batches/036/README.md) compares two external answers and proves three partial reductions.
 - [Batch 035 · Five problems from papers](batches/035/README.md) covers graph packing, burning, cardinality, Casas–Alvero and Catch-Up.
@@ -69,11 +70,11 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [Millennium Prize Problems](catalog/Millennium/README.md) | 9 | 9 | 0 |
 | [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 32 | 0 |
 | [Other](catalog/Other/README.md) | 16 | 16 | 0 |
-| [Papers](catalog/Paper/README.md) | 82 | 20 | 62 |
+| [Papers](catalog/Paper/README.md) | 82 | 25 | 57 |
 | [Wikipedia](catalog/Wikipedia/README.md) | 365 | 1 | 364 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **278** | **547** |
+| **Total** | **825** | **283** | **542** |
 
 ## Reproduce
 

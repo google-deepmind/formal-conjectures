@@ -21,11 +21,11 @@
 | [234](234.md) | `DeGiorgi.DeGiorgi_eight` | partial |
 | [235](235.md) | `DisjointNPPairs.no_complete_disjoint_NP_pair` | partial |
 | [236](236.md) | `DisjointNPPairs.no_complete_disjoint_coNP_pair` | partial |
-| [237](237.md) | `DubnerConjecture.dubner_conjecture` | pending |
-| [238](238.md) | `EisenbudGreenHarris.eisenbud_green_harris` | pending |
-| [239](239.md) | `Gebendorfer.EnergyIndependence.uniform_gap` | pending |
-| [240](240.md) | `FiniteLocallyFreeGroupSchemeExponent.optimal_exponent` | pending |
-| [241](241.md) | `FusibleNumber.conj_7_1` | pending |
+| [237](237.md) | `DubnerConjecture.dubner_conjecture` | partial |
+| [238](238.md) | `EisenbudGreenHarris.eisenbud_green_harris` | partial |
+| [239](239.md) | `Gebendorfer.EnergyIndependence.uniform_gap` | partial |
+| [240](240.md) | `FiniteLocallyFreeGroupSchemeExponent.optimal_exponent` | external-positive |
+| [241](241.md) | `FusibleNumber.conj_7_1` | partial |
 | [242](242.md) | `GaifmanConjecture.gaifman_conjecture` | pending |
 | [243](243.md) | `GiugaSequences.problem3_odd_primes` | pending |
 | [244](244.md) | `GiugaSequences.problem9` | pending |

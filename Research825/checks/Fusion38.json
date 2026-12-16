@@ -1,0 +1,66 @@
+{
+  "file": "batches/038/Fusion38.lean",
+  "targets": [
+    "Fusion38.pos",
+    "Fusion38.twice",
+    "Fusion38.half",
+    "Fusion38.jump",
+    "Fusion38.splitGap",
+    "Fusion38.step",
+    "Fusion38.shape",
+    "Fusion38.ladder",
+    "Fusion38.origin"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "13cf8a3f0b60d1b1fde6a7011725beed10b635b74ebbd841e7c8e5764520571e",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Fusion38.pos' does not depend on any axioms\n'Fusion38.twice' does not depend on any axioms\n'Fusion38.half' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fusion38.jump' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fusion38.splitGap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fusion38.step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fusion38.shape' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fusion38.ladder' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fusion38.origin' depends on axioms: [propext, Classical.choice, Quot.sound]\nFusion38.pos {x : Nat} (h : Fusion38.P x) : 0 < x\n'Fusion38.pos' does not depend on any axioms\nFusion38.twice {x : Nat} (h : Fusion38.P x) : Fusion38.P (2 * x)\n'Fusion38.twice' does not depend on any axioms\nFusion38.half {x : Nat} (h : Fusion38.P (2 * x)) : Fusion38.P x\n'Fusion38.half' depends on axioms: [propext, Classical.choice, Quot.sound]\nFusion38.jump {x y : Nat} (h : Fusion38.P x) (g : Fusion38.P y) (l : x < y) : 2 * x ≤ y\n'Fusion38.jump' depends on axioms: [propext, Classical.choice, Quot.sound]\nFusion38.splitGap {D q : Nat} (e : D % 2 = 0) (h : Fusion38.P (3 * D - 2 * q)) (l : D ≤ q) (u : 2 * q < 3 * D) :\n  ∃ g t, Fusion38.P g ∧ Fusion38.P t ∧ t ≤ g ∧ 2 * g ≤ D ∧ 2 * q + g + t = 3 * D\n'Fusion38.splitGap' depends on axioms: [propext, Classical.choice, Quot.sound]\nFusion38.step {D a b q : Nat} (p : Fusion38.P D) (e : D % 2 = 0) (ab : a ≤ b) (near : b < a + D)\n  (eq : 2 * q = a + b + D) (sa : Fusion38.S D a) (sb : Fusion38.S D b) : Fusion38.S D q\n'Fusion38.step' depends on axioms: [propext, Classical.choice, Quot.sound]\nFusion38.shape {D q : Nat} (p : Fusion38.P D) (e : D % 2 = 0) (f : Fusion38.F D q) : Fusion38.S D q\n'Fusion38.shape' depends on axioms: [propext, Classical.choice, Quot.sound]\nFusion38.ladder {D : Nat} (p : Fusion38.P D) (x : Nat) (l : x < D) (h : Fusion38.P (D - x)) : Fusion38.F D x\n'Fusion38.ladder' depends on axioms: [propext, Classical.choice, Quot.sound]\nFusion38.origin {D q t : Nat} (p : Fusion38.P D) (e : D % 2 = 0) (pt : Fusion38.P t) (m : 2 * t ≤ D)\n  (f : Fusion38.F D q) (l : 3 * D ≤ 2 * q + 2 * t) (u : 2 * q + t < 3 * D) : Fusion38.F D (2 * q + t - 2 * D)\n'Fusion38.origin' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Fusion38.pos": [],
+    "Fusion38.twice": [],
+    "Fusion38.half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Fusion38.jump": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Fusion38.splitGap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Fusion38.step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Fusion38.shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Fusion38.ladder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Fusion38.origin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
