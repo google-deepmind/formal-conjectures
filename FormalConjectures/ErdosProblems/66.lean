@@ -43,7 +43,6 @@ theorem erdos_66 : ∃ (A : Set ℕ) (c : ℝ), c ≠ 0 ∧
     Tendsto (fun n ↦ (sumRep A n : ℝ) / Real.log n) atTop (𝓝 c) := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Erdős [Er80] asked whether there is a set $A\subseteq\mathbb{N}$ such that
 $$\lim_{n\to\infty}\frac{1_A\ast 1_A(n)}{\log n}=1.$$
@@ -53,7 +52,7 @@ additional conditions that $A$ is infinite and contains only positive integers.
 See [the archived proof](https://doi.org/10.5281/zenodo.25121854).
 -/
 @[category research solved, question, AMS 11, formal_proof using lean4 at
-  "https://github.com/F1Justin/MathLab/blob/ca827f257368c80c404b1eeae616ad51a79a193f/papers/editions/erdos-66-limit/lean/FormalConjectures/ErdosProblems/66.lean#L44-L49"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000045"]
 theorem erdos_66.variants.limit_one :
     ∃ A : Set ℕ, Tendsto (fun n ↦ (sumRep A n : ℝ) / Real.log n) atTop (𝓝 1) := by
   sorry
