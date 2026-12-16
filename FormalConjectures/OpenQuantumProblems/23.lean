@@ -269,14 +269,70 @@ lemma qubitSICFamily_normalized (i : Fin 4) :
       omega_norm, omega2_norm, abs_of_pos sqrt2_pos, abs_of_pos sqrt3_pos]
   all_goals (try (field_simp; linarith [h2, h3]))
 
+@[category API, AMS 15 47 81]
+private lemma omega_sq_add_omega_add_one : ω ^ 2 + ω + 1 = 0 := by
+  have h3 : Real.sqrt 3 * Real.sqrt 3 = 3 := Real.mul_self_sqrt (by norm_num)
+  have hre : ω.re = -(1 / 2 : ℝ) := by simp [ω]; ring
+  have him : ω.im = Real.sqrt 3 / 2 := by simp [ω]
+  exact Complex.ext
+    (by simp [sq, Complex.mul_re, hre, him]; nlinarith)
+    (by simp [sq, Complex.mul_im, hre, him]; ring)
+
+@[category API, AMS 15 47 81]
+private lemma omega_conj : (starRingEnd ℂ) ω = ω ^ 2 := by
+  have h3 : Real.sqrt 3 * Real.sqrt 3 = 3 := Real.mul_self_sqrt (by norm_num)
+  have hre : ω.re = -(1 / 2 : ℝ) := by simp [ω]; ring
+  have him : ω.im = Real.sqrt 3 / 2 := by simp [ω]
+  exact Complex.ext
+    (by simp [sq, Complex.mul_re, hre, him]; nlinarith)
+    (by simp [sq, Complex.mul_im, hre, him]; ring)
+
+@[category API, AMS 15 47 81]
+private lemma omega_cube : ω ^ 3 = 1 := by
+  linear_combination (ω - 1) * omega_sq_add_omega_add_one
+
+@[category API, AMS 15 47 81]
+private lemma omega_normSq : Complex.normSq ω = 1 := by
+  have h3 : Real.sqrt 3 * Real.sqrt 3 = 3 := Real.mul_self_sqrt (by norm_num)
+  have hre : ω.re = -(1 / 2 : ℝ) := by simp [ω]; ring
+  have him : ω.im = Real.sqrt 3 / 2 := by simp [ω]
+  rw [Complex.normSq_apply, hre, him]; nlinarith
+
 /-- The tetrahedral qubit SIC family has the correct constant pairwise overlap. -/
 @[category test, AMS 15 47 81]
 lemma qubitSICFamily_pairwise :
-    HasConstantOverlapSq (sicOverlapSq 2) qubitSICFamily := by sorry
+    HasConstantOverlapSq (sicOverlapSq 2) qubitSICFamily := by
+  have h3 : Real.sqrt 3 * Real.sqrt 3 = 3 := Real.mul_self_sqrt (by norm_num)
+  have ha : (tetraA : ℂ) ^ 2 = (1 / 3 : ℂ) := by
+    rw [tetraA, ← Complex.ofReal_pow, Real.sq_sqrt (by norm_num)]; norm_num
+  have hb : (tetraB : ℂ) ^ 2 = (2 / 3 : ℂ) := by
+    rw [tetraB, ← Complex.ofReal_pow, Real.sq_sqrt (by norm_num)]; norm_num
+  have ha_ns : tetraA * tetraA = 1 / 3 := Real.mul_self_sqrt (by norm_num)
+  have h_ns1 : Complex.normSq ((1 / 3 : ℂ) + (2 / 3 : ℂ) * ω) = 1 / 3 := by
+    have hre : ((1 / 3 : ℂ) + (2 / 3 : ℂ) * ω).re = 0 := by simp [ω]; ring
+    have him : ((1 / 3 : ℂ) + (2 / 3 : ℂ) * ω).im = Real.sqrt 3 / 3 := by simp [ω]
+    rw [Complex.normSq_apply, hre, him]; nlinarith
+  have h_ns2 : Complex.normSq ((1 / 3 : ℂ) + (2 / 3 : ℂ) * ω ^ 2) = 1 / 3 := by
+    have h : (starRingEnd ℂ) ((1 / 3 : ℂ) + (2 / 3 : ℂ) * ω) =
+        (1 / 3 : ℂ) + (2 / 3 : ℂ) * ω ^ 2 := by
+      simp [omega_conj, map_div₀, map_ofNat]
+    rw [← h, Complex.normSq_conj, h_ns1]
+  have hw4 : ω ^ 4 = ω := by linear_combination ω * omega_cube
+  have hw5 : ω ^ 5 = ω ^ 2 := by linear_combination ω ^ 2 * omega_cube
+  intro i j hij
+  rw [sicOverlapSq_two]
+  fin_cases i <;> fin_cases j <;> try exact absurd rfl hij
+  all_goals
+    simp [overlapSq, qubitSICFamily, vec2, mkStateVector, Fin.sum_univ_two, omega_conj, ha_ns]
+  all_goals
+    ring_nf
+    simp only [ha, hb, hw4, hw5]
+    first | exact h_ns1 | exact h_ns2
 
 /-- Dimension $2$ admits a SIC-POVM, witnessed by the tetrahedral qubit SIC. -/
 @[category test, AMS 15 47 81]
-theorem hasSICPOVM_two : HasSICPOVM 2 := by sorry
+theorem hasSICPOVM_two : HasSICPOVM 2 :=
+  ⟨qubitSICFamily, qubitSICFamily_normalized, qubitSICFamily_pairwise⟩
 
 /-- Every vector in the Hesse qutrit SIC family is normalized. -/
 @[category test, AMS 15 47 81]
@@ -294,11 +350,60 @@ lemma hesseFamily_normalized (i : Fin 9) :
 /-- The Hesse qutrit SIC family has the correct constant pairwise overlap. -/
 @[category test, AMS 15 47 81]
 lemma hesseFamily_pairwise :
-    HasConstantOverlapSq (sicOverlapSq 3) hesseFamily := by sorry
+    HasConstantOverlapSq (sicOverlapSq 3) hesseFamily := by
+  have hs_real : hesseS * hesseS = 1 / 2 := Real.mul_self_sqrt (by norm_num)
+  have hs2 : (hesseS : ℂ) ^ 2 = (1 / 2 : ℂ) := by
+    rw [hesseS, ← Complex.ofReal_pow, Real.sq_sqrt (by norm_num)]; norm_num
+  have hns_half : Complex.normSq (1 / 2 : ℂ) = 1 / 4 := by
+    rw [show (1 / 2 : ℂ) = ((1 / 2 : ℝ) : ℂ) by norm_num, Complex.normSq_ofReal]; norm_num
+  have h_1w : Complex.normSq (1 + ω) = 1 := by
+    rw [show (1 : ℂ) + ω = -ω ^ 2 by linear_combination omega_sq_add_omega_add_one,
+      Complex.normSq_neg, map_pow, omega_normSq, one_pow]
+  have h_1w2 : Complex.normSq (1 + ω ^ 2) = 1 := by
+    rw [show (1 : ℂ) + ω ^ 2 = -ω by linear_combination omega_sq_add_omega_add_one,
+      Complex.normSq_neg, omega_normSq]
+  have hw4 : ω ^ 4 = ω := by linear_combination ω * omega_cube
+  have hw5 : ω ^ 5 = ω ^ 2 := by linear_combination ω ^ 2 * omega_cube
+  have h_same : ∀ a b : Fin 3, a ≠ b →
+      Complex.normSq (1 + (starRingEnd ℂ) ω ^ (a : ℕ) * ω ^ (b : ℕ)) = 1 := by
+    intro a b hab
+    fin_cases a <;> fin_cases b <;> try exact absurd rfl hab
+    all_goals
+      simp only [omega_conj, pow_zero, pow_one, one_mul, mul_one]
+      ring_nf
+      try simp only [hw4, hw5]
+      first | exact h_1w | exact h_1w2
+  have h_val : ∀ (q r : Fin 3),
+      hesseFamily ⟨3 * q.val + r.val, by omega⟩ =
+        match q with
+        | 0 => vec3 0 (hesseS : ℂ) (-((hesseS : ℂ) * ω ^ (r : ℕ)))
+        | 1 => vec3 (-((hesseS : ℂ) * ω ^ (r : ℕ))) 0 (hesseS : ℂ)
+        | 2 => vec3 (hesseS : ℂ) (-((hesseS : ℂ) * ω ^ (r : ℕ))) 0 := by
+    intro q r
+    fin_cases q <;> fin_cases r <;> simp [hesseFamily]
+  intro i j hij
+  rw [sicOverlapSq_three]
+  have hdecomp : ∀ x : Fin 9, ∃ q r : Fin 3, x = ⟨3 * q.val + r.val, by omega⟩ := fun x =>
+    ⟨⟨x.val / 3, by omega⟩, ⟨x.val % 3, by omega⟩, Fin.ext (by dsimp; omega)⟩
+  obtain ⟨q₁, r₁, hi⟩ := hdecomp i
+  obtain ⟨q₂, r₂, hj⟩ := hdecomp j
+  rw [hi, hj, h_val q₁ r₁, h_val q₂ r₂]
+  have hqr : q₁ = q₂ → r₁ ≠ r₂ := fun hq hr =>
+    hij (by rw [hi, hj]; exact Fin.ext (by simp [hq, hr]))
+  fin_cases q₁ <;> fin_cases q₂
+  all_goals first
+    | (simp [overlapSq, vec3, mkStateVector, Fin.sum_univ_three, hs_real, omega_normSq]
+       norm_num; done)
+    | (have hr := hqr rfl
+       simp [overlapSq, vec3, mkStateVector, Fin.sum_univ_three]
+       trans Complex.normSq ((1 / 2 : ℂ) * (1 + (starRingEnd ℂ) ω ^ (r₁ : ℕ) * ω ^ (r₂ : ℕ)))
+       · congr 1; linear_combination (1 + (starRingEnd ℂ) ω ^ (r₁ : ℕ) * ω ^ (r₂ : ℕ)) * hs2
+       · rw [map_mul, hns_half, h_same r₁ r₂ hr]; norm_num)
 
 /-- Dimension $3$ admits a SIC-POVM, witnessed by the Hesse qutrit SIC. -/
 @[category test, AMS 15 47 81]
-theorem hasSICPOVM_three : HasSICPOVM 3 := by sorry
+theorem hasSICPOVM_three : HasSICPOVM 3 :=
+  ⟨hesseFamily, hesseFamily_normalized, hesseFamily_pairwise⟩
 
 /-- Every vector in the BB84 family is normalized. -/
 @[category test, AMS 15 47 81]
