@@ -86,12 +86,14 @@ theorem sumRep_cubes_taxicab : sumRep cubes 1729 = 4 := by
 
 namespace variants
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Mordell proved $\limsup_{n \to \infty} (1_A \ast 1_A)(n) = \infty$, where $A$ is the set of
 perfect cubes.  Equivalently, the number of representations of $n$ as a sum of two cubes is
 unbounded.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/Erdos829_Mordell_Mathlib/Bridge_Erdos829_Mordell.lean"]
 theorem mordell : limsup (fun n : ℕ => (sumRep cubes n : ℕ∞)) atTop = (⊤ : ℕ∞) := by
   sorry
 
