@@ -1,0 +1,36 @@
+first modes 3872 higher modes with separating ridge 66
+direct (0, 1, 2, 3, 4, 5, 6, 7) 268
+direct (1, 0, 2, 3, 4, 5, 6, 7) 248
+base, optimum, optimal orders, second, surviving permutations -> orbit count
+(214, 214, 1, 200, 262) 2
+(214, 214, 1, 200, 265) 6
+(214, 214, 1, 200, 268) 2
+(232, 232, 1, 218, 286) 1
+(232, 232, 1, 218, 287) 2
+(232, 232, 1, 218, 288) 6
+(232, 232, 1, 218, 289) 2
+(232, 232, 1, 218, 290) 1
+(250, 250, 1, 230, 303) 4
+(250, 250, 1, 236, 311) 2
+(268, 268, 1, 248, 326) 2
+best changed order 248
+254 m n uniform mixed total 2 2 8 2 10
+254 m n uniform mixed total 2 3 18 6 24
+254 m n uniform mixed total 3 2 24 2 26
+254 m n uniform mixed total 2 4 32 14 46
+254 m n uniform mixed total 4 2 64 2 70
+254 m n uniform mixed total 3 3 81 6 93
+254 first sufficient count to refute the common limit 2 3
+254 first sufficient count to refute the common limit 3 6
+254 first sufficient count to refute the common limit 4 12
+254 first sufficient count to refute the common limit 8 321
+254 first sufficient count to refute the common limit 16 234115
+255 ideal generators / expanded terms / max degree / sum 7 89 11 {'': 1}
+255 F81 ternary pairs by size of V1 [((3, True), 9), ((9, False), 432), ((9, True), 504), ((27, True), 5616)]
+255 required coefficient degree at stage 5, p=3 or 5 13 39
+255 required coefficient degree at stage 5, p=3 or 5 15 45
+9 256 128 246
+11 1024 512 1012
+13 4096 2048 4082
+15 16384 8192 16368
+17 65536 32768 65518

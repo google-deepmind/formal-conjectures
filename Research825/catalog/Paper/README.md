@@ -36,11 +36,11 @@
 | [249](249.md) | `Homogeneous.countablyMonolithicSpace_card_lt` | partial |
 | [250](250.md) | `Homogeneous.monolithicSpace_exists_nhds_generated_countable` | external-negative |
 | [251](251.md) | `HotSpots.hot_spots_conjecture` | external-positive |
-| [252](252.md) | `HotSpots.hot_spots_conjecture.variants.strong` | pending |
-| [253](253.md) | `IrvingLeather.irving_leather_pow_two` | pending |
-| [254](254.md) | `IrvingLeather.irving_leather_growth_rate` | pending |
-| [255](255.md) | `KaplanskyUInvariant.u_invariant_values` | pending |
-| [256](256.md) | `KaplanskyUInvariant.u_invariant_values.variants.odd` | pending |
+| [252](252.md) | `HotSpots.hot_spots_conjecture.variants.strong` | external-positive |
+| [253](253.md) | `IrvingLeather.irving_leather_pow_two` | partial |
+| [254](254.md) | `IrvingLeather.irving_leather_growth_rate` | partial |
+| [255](255.md) | `KaplanskyUInvariant.u_invariant_values` | partial |
+| [256](256.md) | `KaplanskyUInvariant.u_invariant_values.variants.odd` | partial |
 | [257](257.md) | `KaplanskyUInvariant.u_invariant_values.variants.thirteen` | pending |
 | [258](258.md) | `KaplanskyUInvariant.u_invariant_values.variants.fifteen` | pending |
 | [259](259.md) | `KnuthStableMarriage.minimum_proposals` | external-positive |

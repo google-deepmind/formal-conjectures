@@ -1,0 +1,40 @@
+{
+  "file": "batches/041/Leather41.lean",
+  "targets": [
+    "Leather41.basic",
+    "Leather41.step",
+    "Leather41.narrow",
+    "Leather41.enclosure"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "7b98914f96621fefd6fe79ae8c7688ab44f12d9368c56042bb9581b8b3b978ec",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Leather41.basic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Leather41.step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Leather41.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Leather41.enclosure' does not depend on any axioms\nLeather41.basic (k : Nat) : 0 < Leather41.a k ∧ 2 * Leather41.a k ^ 2 ≤ Leather41.a (k + 1)\n'Leather41.basic' depends on axioms: [propext, Classical.choice, Quot.sound]\nLeather41.step (k : Nat) : Leather41.a k ^ 2 < Leather41.a (k + 1)\n'Leather41.step' depends on axioms: [propext, Classical.choice, Quot.sound]\nLeather41.narrow (n : Nat) :\n  27320506893 * Leather41.a (10 + n) ^ 2 ≤ 10000000000 * Leather41.a (10 + n + 1) ∧\n    10000000000 * Leather41.a (10 + n + 1) ≤ 27320508076 * Leather41.a (10 + n) ^ 2\n'Leather41.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]\nLeather41.enclosure :\n  228014207208 ^ 1024 * 10000000000 < 100000000000 ^ 1024 * (27320506893 * Leather41.a 10) ∧\n    100000000000 ^ 1024 * (27320508076 * Leather41.a 10) < 228014207219 ^ 1024 * 10000000000\n'Leather41.enclosure' does not depend on any axioms\n",
+  "axioms": {
+    "Leather41.basic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Leather41.step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Leather41.narrow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Leather41.enclosure": []
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
