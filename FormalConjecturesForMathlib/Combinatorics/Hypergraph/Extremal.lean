@@ -190,6 +190,228 @@ theorem subfamilyTransversalBound_mono_k {k₁ k₂ q a : ℕ} (hk : k₁ ≤ k�
 
 end MonotonicityInUniformity
 
+section SubfamilyTransversalBounds
+
+/-- Greedy maximal-matching bound: when `a < q`, no `k`-uniform family whose subfamilies of at
+most `q` edges admit `a`-transversals can contain `a + 1` pairwise disjoint edges, so it admits
+a global transversal of size at most `a * k`. -/
+theorem subfamilyTransversalBound_le_mul {k q a : ℕ} (haq : a < q) :
+    subfamilyTransversalBound k q a ≤ ((a * k : ℕ) : ℕ∞) := by
+  classical
+  refine iInf_le_of_le (a * k) (iInf_le_of_le ?_ le_rfl)
+  induction a generalizing q with
+  | zero =>
+    intro V F _ hl
+    refine ⟨∅, by simp, fun e heF ↦ ?_⟩
+    obtain ⟨S, hS0, hhit⟩ := hl {e} (by simpa using heF) (by simp; omega)
+    obtain ⟨x, hxS, _⟩ := hhit e (Finset.mem_singleton_self e)
+    rw [Finset.card_eq_zero.mp (Nat.eq_zero_of_le_zero hS0)] at hxS
+    exact (Finset.notMem_empty x hxS).elim
+  | succ a ih =>
+    intro V F hu hl
+    by_cases hF : F.Nonempty
+    · obtain ⟨e₀, he₀⟩ := hF
+      let F' : Set (Finset V) := {e ∈ F | Disjoint e₀ e}
+      have hl' : ∀ E' : Finset (Finset V), (↑E' : Set _) ⊆ F' → E'.card ≤ q - 1 →
+          (E' : Set (Finset V)).HasFiniteTransversal a := by
+        intro E' hE' hcard
+        have hsub : (↑(insert e₀ E') : Set (Finset V)) ⊆ F := by
+          intro e he
+          simp only [Finset.coe_insert, Set.mem_insert_iff, Finset.mem_coe] at he
+          rcases he with rfl | he'
+          · exact he₀
+          · exact (hE' he').1
+        have hcard' : (insert e₀ E').card ≤ q := (Finset.card_insert_le e₀ E').trans (by omega)
+        obtain ⟨S, hSa, hhit⟩ := hl (insert e₀ E') hsub hcard'
+        obtain ⟨x₀, hx₀S, hx₀e₀⟩ := hhit e₀ (Finset.mem_insert_self e₀ E')
+        have herase : (S.erase x₀).card ≤ a := by
+          have := Finset.card_erase_lt_of_mem hx₀S
+          omega
+        refine ⟨S.erase x₀, herase, fun e heE' ↦ ?_⟩
+        obtain ⟨x, hxS, hxe⟩ := hhit e (Finset.mem_insert_of_mem heE')
+        have hne : x ≠ x₀ := fun h ↦
+          Finset.disjoint_left.mp (hE' heE').2 hx₀e₀ (h ▸ hxe)
+        exact ⟨x, Finset.mem_erase.mpr ⟨hne, hxS⟩, hxe⟩
+      obtain ⟨T', hT', hT'hit⟩ := ih (q := q - 1) (by omega) V F' (fun e he ↦ hu e he.1) hl'
+      refine ⟨e₀ ∪ T', (Finset.card_union_le e₀ T').trans ?_, fun e heF ↦ ?_⟩
+      · rw [hu e₀ he₀]
+        have : k + a * k = (a + 1) * k := by ring
+        omega
+      · by_cases hdisj : Disjoint e₀ e
+        · obtain ⟨x, hxT', hxe⟩ := hT'hit e ⟨heF, hdisj⟩
+          exact ⟨x, Finset.mem_union_right e₀ hxT', hxe⟩
+        · obtain ⟨x, hxe₀, hxe⟩ := Finset.not_disjoint_iff.mp hdisj
+          exact ⟨x, Finset.mem_union_left T' hxe₀, hxe⟩
+    · exact ⟨∅, by simp, fun e he ↦ (hF ⟨e, he⟩).elim⟩
+
+/-- For `k + 2 ≤ q`, if every subfamily of at most `q` edges of a `k`-uniform hypergraph admits a
+`2`-transversal, then the whole hypergraph admits a `(k + 1)`-transversal: otherwise two disjoint
+edges `A₁, A₂` together with one edge avoiding `insert y A₁` for each `y ∈ A₂` form at most
+`k + 2` edges without a `2`-transversal. -/
+theorem subfamilyTransversalBound_le_add_one {k q : ℕ} (hq : k + 2 ≤ q) :
+    subfamilyTransversalBound k q 2 ≤ ((k + 1 : ℕ) : ℕ∞) := by
+  classical
+  refine iInf_le_of_le (k + 1) (iInf_le_of_le ?_ le_rfl)
+  intro V F hu hl
+  by_contra hno
+  have hmiss {S : Finset V} (hS : S.card ≤ k + 1) : ∃ e ∈ F, Disjoint S e := by
+    by_contra! hall
+    exact hno ⟨S, hS, fun e he ↦ Finset.not_disjoint_iff.mp (hall e he)⟩
+  obtain ⟨A₁, h₁, _⟩ := hmiss (S := ∅) (by simp)
+  obtain ⟨A₂, h₂, hd₁₂⟩ := hmiss (S := A₁) (by rw [hu A₁ h₁]; omega)
+  have hB (y : V) : ∃ e ∈ F, Disjoint (insert y A₁) e :=
+    hmiss ((Finset.card_insert_le y A₁).trans (by rw [hu A₁ h₁]))
+  choose B hBF hBdisj using hB
+  let E : Finset (Finset V) := insert A₁ (insert A₂ (A₂.image B))
+  have hEF : (↑E : Set (Finset V)) ⊆ F := by
+    intro e he
+    simp only [E, Finset.coe_insert, Finset.coe_image, Set.mem_insert_iff, Set.mem_image,
+      Finset.mem_coe] at he
+    rcases he with rfl | rfl | ⟨y, _, rfl⟩
+    · exact h₁
+    · exact h₂
+    · exact hBF y
+  have hEcard : E.card ≤ q := by
+    have h1 : E.card ≤ (A₂.image B).card + 1 + 1 := by
+      dsimp only [E]
+      exact (Finset.card_insert_le _ _).trans (Nat.add_le_add_right (Finset.card_insert_le _ _) 1)
+    have h2 : (A₂.image B).card ≤ k := Finset.card_image_le.trans (by rw [hu A₂ h₂])
+    omega
+  obtain ⟨S, hScard, hhit⟩ := hl E hEF hEcard
+  obtain ⟨u, huS, huA₁⟩ := hhit A₁ (by simp [E])
+  obtain ⟨y, hyS, hyA₂⟩ := hhit A₂ (by simp [E])
+  have hne : u ≠ y := fun h ↦ Finset.disjoint_left.mp hd₁₂ huA₁ (h.symm ▸ hyA₂)
+  have hSeq : S = {u, y} := by
+    refine (Finset.eq_of_subset_of_card_le ?_ (by simpa [hne] using hScard)).symm
+    intro z hz
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+    rcases hz with rfl | rfl <;> assumption
+  obtain ⟨z, hzS, hzBy⟩ := hhit (B y)
+    (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_image_of_mem B hyA₂)))
+  rw [hSeq] at hzS
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hzS
+  rcases hzS with rfl | rfl
+  · exact Finset.disjoint_left.mp (hBdisj y) (Finset.mem_insert_of_mem huA₁) hzBy
+  · exact Finset.disjoint_left.mp (hBdisj z) (Finset.mem_insert_self z A₁) hzBy
+
+/-- If every subfamily of at most `q` edges of the complete `k`-uniform hypergraph on `Fin n`
+(`k ≤ n`) admits an `a`-transversal, then `n - k + 1 ≤ subfamilyTransversalBound k q a`. -/
+theorem le_subfamilyTransversalBound_of_completeUniform {n k q a : ℕ} (hkn : k ≤ n)
+    (hl : ∀ E : Finset (Finset (Fin n)), (∀ e ∈ E, e.card = k) → E.card ≤ q →
+      (E : Set (Finset (Fin n))).HasFiniteTransversal a) :
+    ((n - k + 1 : ℕ) : ℕ∞) ≤ subfamilyTransversalBound k q a := by
+  refine le_subfamilyTransversalBound_of_witness (Fin n) {e | e.card = k}
+    (fun _ he ↦ he) (fun E hEF hEq ↦ hl E (fun e he ↦ hEF he) hEq) ?_
+  rintro b' hb' ⟨S, hSb', hhit⟩
+  have h1 := Finset.card_sdiff_add_card_eq_card (Finset.subset_univ S)
+  have h2 : (Finset.univ : Finset (Fin n)).card = n := by simp
+  obtain ⟨e, he_sub, he_card⟩ :=
+    Finset.exists_subset_card_eq (s := (Finset.univ : Finset (Fin n)) \ S) (n := k) (by omega)
+  obtain ⟨v, hvS, hve⟩ := hhit e he_card
+  exact (Finset.mem_sdiff.mp (he_sub hve)).2 hvS
+
+/-- If `q < n.choose k` (`k ≤ n`), every subfamily of at most `q` edges of the complete `k`-uniform
+hypergraph on `Fin n` omits at least one `k`-set `e₀`, whose complement `univ \ e₀` is an
+`(n - k)`-transversal; hence `n - k + 1 ≤ subfamilyTransversalBound k q (n - k)`. -/
+theorem le_subfamilyTransversalBound_of_lt_choose {n k q : ℕ}
+    (hkn : k ≤ n) (hq : q < n.choose k) :
+    ((n - k + 1 : ℕ) : ℕ∞) ≤ subfamilyTransversalBound k q (n - k) := by
+  refine le_subfamilyTransversalBound_of_completeUniform hkn fun E hu hEq ↦ ?_
+  let P := (Finset.univ : Finset (Fin n)).powersetCard k
+  have hEP : E ⊆ P := fun e he ↦ Finset.mem_powersetCard.mpr ⟨Finset.subset_univ e, hu e he⟩
+  have hlt : E.card < P.card := by
+    have hP : P.card = n.choose k := by simp [P]
+    omega
+  have hne : (P \ E).Nonempty := by
+    by_contra hemp
+    rw [Finset.not_nonempty_iff_eq_empty, Finset.sdiff_eq_empty_iff_subset] at hemp
+    exact (not_le_of_gt hlt) (Finset.card_le_card hemp)
+  obtain ⟨e₀, he₀⟩ := hne
+  have he₀_card : e₀.card = k := (Finset.mem_powersetCard.mp (Finset.mem_sdiff.mp he₀).1).2
+  have he₀_not : e₀ ∉ E := (Finset.mem_sdiff.mp he₀).2
+  have hScard : ((Finset.univ : Finset (Fin n)) \ e₀).card ≤ n - k := by
+    have h1 := Finset.card_sdiff_add_card_eq_card (Finset.subset_univ e₀)
+    have h2 : (Finset.univ : Finset (Fin n)).card = n := by simp
+    omega
+  refine ⟨(Finset.univ : Finset (Fin n)) \ e₀, hScard, fun e heE ↦ ?_⟩
+  by_contra! hmiss
+  have hsub : e ⊆ e₀ := by
+    intro v hve
+    by_contra hv0
+    exact hmiss v (Finset.mem_sdiff.mpr ⟨Finset.mem_univ v, hv0⟩) hve
+  have hEq' : e = e₀ := Finset.eq_of_subset_of_card_le hsub (by rw [he₀_card, hu e heE])
+  exact he₀_not (hEq' ▸ heE)
+
+/-- On fewer than `3 * k` vertices (`1 ≤ k`), every family of at most three `k`-element sets
+admits a `2`-transversal, since three nonempty sets without a `2`-transversal are pairwise
+disjoint. -/
+theorem hasFiniteTransversal_two_of_card_le_three {V : Type*} [Fintype V] {k : ℕ}
+    (hk : 1 ≤ k) (hV : Fintype.card V < 3 * k) {E : Finset (Finset V)}
+    (hu : ∀ e ∈ E, e.card = k) (hE : E.card ≤ 3) :
+    (E : Set (Finset V)).HasFiniteTransversal 2 := by
+  classical
+  by_contra hno
+  have hEne : E.Nonempty := by
+    by_contra hemp
+    rw [Finset.not_nonempty_iff_eq_empty] at hemp
+    subst hemp
+    exact hno ⟨∅, by simp, by simp⟩
+  obtain ⟨e₁, he₁⟩ := hEne
+  have hpos₁ : 0 < e₁.card := by have : e₁.card = k := hu e₁ he₁; omega
+  obtain ⟨x₁, hx₁⟩ := Finset.card_pos.mp hpos₁
+  have ⟨e₂, he₂, hx₁e₂⟩ : ∃ e ∈ E, x₁ ∉ e := by
+    by_contra! hall
+    exact hno ⟨{x₁}, by simp, fun e he ↦ ⟨x₁, by simp, hall e he⟩⟩
+  have hpos₂ : 0 < e₂.card := by have : e₂.card = k := hu e₂ he₂; omega
+  obtain ⟨x₂, hx₂⟩ := Finset.card_pos.mp hpos₂
+  have ⟨e₃, he₃, hx₁e₃, hx₂e₃⟩ : ∃ e ∈ E, x₁ ∉ e ∧ x₂ ∉ e := by
+    by_contra! hall
+    refine hno ⟨{x₁, x₂}, Finset.card_le_two, fun e he ↦ ?_⟩
+    by_cases hx : x₁ ∈ e
+    · exact ⟨x₁, by simp, hx⟩
+    · exact ⟨x₂, by simp, hall e he hx⟩
+  have he₁₂ : e₁ ≠ e₂ := fun h ↦ hx₁e₂ (h ▸ hx₁)
+  have he₁₃ : e₁ ≠ e₃ := fun h ↦ hx₁e₃ (h ▸ hx₁)
+  have he₂₃ : e₂ ≠ e₃ := fun h ↦ hx₂e₃ (h ▸ hx₂)
+  have hEeq : E = {e₁, e₂, e₃} := by
+    refine (Finset.eq_of_subset_of_card_le ?_ ?_).symm
+    · intro e he
+      simp only [Finset.mem_insert, Finset.mem_singleton] at he
+      rcases he with rfl | rfl | rfl; exact he₁; exact he₂; exact he₃
+    · simpa [he₁₂, he₁₃, he₂₃] using hE
+  have hdisj {a b c : Finset V} (hc : c ∈ E)
+      (hcov : ∀ e ∈ E, e = a ∨ e = b ∨ e = c) : Disjoint a b := by
+    by_contra hnd
+    obtain ⟨u, hua, hub⟩ := Finset.not_disjoint_iff.mp hnd
+    have hposc : 0 < c.card := by have : c.card = k := hu c hc; omega
+    obtain ⟨w, hwc⟩ := Finset.card_pos.mp hposc
+    refine hno ⟨{u, w}, Finset.card_le_two, fun e he ↦ ?_⟩
+    rcases hcov e he with rfl | rfl | rfl
+    · exact ⟨u, by simp, hua⟩
+    · exact ⟨u, by simp, hub⟩
+    · exact ⟨w, by simp, hwc⟩
+  have hd₁₂ : Disjoint e₁ e₂ := hdisj he₃ fun e he ↦ by simpa [hEeq] using he
+  have hd₁₃ : Disjoint e₁ e₃ := hdisj he₂ fun e he ↦ by
+    rw [hEeq] at he; simp only [Finset.mem_insert, Finset.mem_singleton] at he
+    rcases he with rfl | rfl | rfl
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inr rfl)
+    · exact Or.inr (Or.inl rfl)
+  have hd₂₃ : Disjoint e₂ e₃ := hdisj he₁ fun e he ↦ by
+    rw [hEeq] at he; simp only [Finset.mem_insert, Finset.mem_singleton] at he
+    rcases he with rfl | rfl | rfl
+    · exact Or.inr (Or.inr rfl)
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inl rfl)
+  have hcard : ((e₁ ∪ e₂) ∪ e₃).card = 3 * k := by
+    rw [Finset.card_union_of_disjoint (Finset.disjoint_union_left.mpr ⟨hd₁₃, hd₂₃⟩),
+      Finset.card_union_of_disjoint hd₁₂, hu e₁ he₁, hu e₂ he₂, hu e₃ he₃]
+    omega
+  have hle : ((e₁ ∪ e₂) ∪ e₃).card ≤ Fintype.card V := Finset.card_le_univ _
+  omega
+
+end SubfamilyTransversalBounds
+
 /-- Least number of edges in an intersecting `r`-uniform family with transversal size `r`.
 Infinity records a missing witness. -/
 noncomputable def minIntersectingEdges (r : ℕ) : ℕ∞ :=
