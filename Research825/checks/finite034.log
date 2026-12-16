@@ -1,0 +1,18 @@
+217 verified z^2-2=w and 44 unit square corrections modulo w^32
+217 predicted dimension, transferred index, largest ruled-out tensor degree 4 16 8
+217 predicted dimension, transferred index, largest ruled-out tensor degree 5 32 16
+217 predicted dimension, transferred index, largest ruled-out tensor degree 6 64 32
+217 predicted dimension, transferred index, largest ruled-out tensor degree 7 128 64
+217 predicted dimension, transferred index, largest ruled-out tensor degree 8 256 128
+217 predicted dimension, transferred index, largest ruled-out tensor degree 9 512 256
+217 predicted dimension, transferred index, largest ruled-out tensor degree 10 1024 512
+217 predicted dimension, transferred index, largest ruled-out tensor degree 11 2048 1024
+217 predicted dimension, transferred index, largest ruled-out tensor degree 12 4096 2048
+218 exact margin patterns 8 candidate triangles 1005 optimal triangles 6
+219 dimension parameter, masks, strict comparisons 1 4 16
+219 dimension parameter, masks, strict comparisons 2 16 1024
+219 dimension parameter, masks, strict comparisons 3 256 1048576
+220 table counts, socle in degree one, rank-one detector 1 [(0, False, 28), (1, False, 28), (2, True, 7)]
+220 table counts, socle in degree one, rank-one detector 2 [(0, False, 2688), (0, True, 924), (1, False, 42), (1, True, 252)]
+220 zero composites, passing first test, passing both 14361 108 0
+221 presentations by (Ext1 to ring nonzero, Ext1 to module nonzero) [((False, False), 19), ((False, True), 1572), ((True, True), 2505)]

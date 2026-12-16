@@ -4,8 +4,8 @@
 
 | ID | Declaration | Local status |
 |---:|---|---|
-| [220](220.md) | `AuslanderReiten.auslander_reiten.variants.commutative` | pending |
-| [221](221.md) | `AuslanderReiten.auslander_reiten.variants.local_free` | pending |
+| [220](220.md) | `AuslanderReiten.auslander_reiten.variants.commutative` | partial |
+| [221](221.md) | `AuslanderReiten.auslander_reiten.variants.local_free` | partial |
 | [222](222.md) | `BollobasEldridgeCatlinConjecture.bollobas_eldridge_catlin_conjecture` | pending |
 | [223](223.md) | `BurningNumberConjecture.burning_number_conjecture` | pending |
 | [224](224.md) | `CardinalityLindelof.HasGδSingletons.lindelof_card` | pending |

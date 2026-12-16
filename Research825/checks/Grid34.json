@@ -1,0 +1,58 @@
+{
+  "file": "batches/034/Grid34.lean",
+  "targets": [
+    "Grid34.allEdges",
+    "Grid34.flipParity",
+    "Grid34.reverseParity",
+    "Grid34.positive",
+    "Grid34.reflectCone",
+    "Grid34.incompatible",
+    "Grid34.evenIndependent",
+    "Grid34.noMissingEdge",
+    "Grid34.twoCopies"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "bd6b92cb9bc517bb802efaa194e64e55e38ef2ded44025126cf0d3cf827c03b3",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Grid34.allEdges' depends on axioms: [propext, Quot.sound]\n'Grid34.flipParity' depends on axioms: [propext, Quot.sound]\n'Grid34.reverseParity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Grid34.positive' does not depend on any axioms\n'Grid34.reflectCone' does not depend on any axioms\n'Grid34.incompatible' depends on axioms: [propext, Quot.sound]\n'Grid34.evenIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Grid34.noMissingEdge' depends on axioms: [propext, Quot.sound]\n'Grid34.twoCopies' does not depend on any axioms\nGrid34.allEdges {n : Nat} {V : Type} [Zero V] [Add V] {R : V → V → Prop} (e : Fin n → Bool → V) (d : Bool → V)\n  (f : Grid34.Faces e d R) (b : Fin n → Bool) : ¬Grid34.Cone R (fun v => ∃ i, e i (b i) = v) 0\n'Grid34.allEdges' depends on axioms: [propext, Quot.sound]\nGrid34.flipParity {n : Nat} (b : Fin n → Bool) (i : Fin n) : Grid34.parity (Grid34.flip b i) = !Grid34.parity b\n'Grid34.flipParity' depends on axioms: [propext, Quot.sound]\nGrid34.reverseParity {n : Nat} (b : Fin n → Bool) :\n  (Grid34.parity fun i => !b i) = (Grid34.parity b ^^ decide (n % 2 = 1))\n'Grid34.reverseParity' depends on axioms: [propext, Classical.choice, Quot.sound]\nGrid34.positive {V : Type} [Zero V] [Add V] {R : V → V → Prop} {A P : V → Prop} (c : Grid34.Cut R P)\n  (h : ∀ (x : V), A x → P x) {v : V} (hv : Grid34.Cone R A v) : P v\n'Grid34.positive' does not depend on any axioms\nGrid34.reflectCone {V : Type} [Zero V] [Neg V] [Add V] {R : V → V → Prop} {A B : V → Prop} (r : Grid34.Reflects R)\n  (h : ∀ (x : V), A x → B (-x)) {v : V} (hv : Grid34.Cone R A v) : Grid34.Cone R B (-v)\n'Grid34.reflectCone' does not depend on any axioms\nGrid34.incompatible {n : Nat} {V : Type} [Zero V] [Add V] {R : V → V → Prop} (e : Fin n → Bool → V) (d : Bool → V)\n  (f : Grid34.Faces e d R) {b : Fin n → Bool} {t : Bool} (dep : Grid34.Cone R (Grid34.gen e d b t) 0) :\n  Grid34.parity b ≠ t\n'Grid34.incompatible' depends on axioms: [propext, Quot.sound]\nGrid34.evenIndependent {n : Nat} {V : Type} [Zero V] [Neg V] [Add V] {R : V → V → Prop} (e : Fin n → Bool → V)\n  (d : Bool → V) (even : n % 2 = 0) (f : Grid34.Faces e d R) (r : Grid34.Reflects R)\n  (he : ∀ (i : Fin n) (t : Bool), -e i t = e i !t) (hd : ∀ (t : Bool), -d t = d !t) (b : Fin n → Bool) (t : Bool) :\n  ¬Grid34.Cone R (Grid34.gen e d b t) 0\n'Grid34.evenIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]\nGrid34.noMissingEdge {n : Nat} {V : Type} [Zero V] [Add V] {R : V → V → Prop} (e : Fin n → Bool → V) (d : Bool → V)\n  (f : Grid34.Faces e d R) (b : Fin n → Bool) (t : Bool) (j : Fin n) :\n  ¬Grid34.Cone R (fun v => (∃ i, i ≠ j ∧ e i (b i) = v) ∨ d t = v) 0\n'Grid34.noMissingEdge' depends on axioms: [propext, Quot.sound]\nGrid34.twoCopies {n : Nat} {V : Type} [Zero V] [Add V] {R : V → V → Prop} (e : Fin n → Bool → V) (d : Bool → V) [Sub V]\n  (w : (Fin n → Bool) → Bool → V) (C : V → Prop)\n  (shatter : ∀ (b : Fin n → Bool) (t : Bool), C (w b t) ↔ Grid34.parity b ≠ t)\n  (sep :\n    ∀ (b : Fin n → Bool) (t : Bool),\n      ¬C (w b t) → ∃ P, Grid34.Cut R P ∧ ∀ (a : Fin n → Bool) (s : Bool), C (w a s) → P (w b t - w a s))\n  (edge : ∀ (b : Fin n → Bool) (t : Bool) (i : Fin n), w b t - w (Grid34.flip b i) t = e i (b i))\n  (shift : ∀ (b : Fin n → Bool) (t : Bool), (w b t - w b !t) = d t) : Grid34.Faces e d R\n'Grid34.twoCopies' does not depend on any axioms\n",
+  "axioms": {
+    "Grid34.allEdges": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Grid34.flipParity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Grid34.reverseParity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Grid34.positive": [],
+    "Grid34.reflectCone": [],
+    "Grid34.incompatible": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Grid34.evenIndependent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Grid34.noMissingEdge": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Grid34.twoCopies": []
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
