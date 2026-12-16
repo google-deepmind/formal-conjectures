@@ -23,8 +23,8 @@ public import Mathlib.NumberTheory.LSeries.ZetaZeros
 # Counting Analytic Zeros with Multiplicity
 
 This file defines `Complex.zeroCountOn`, counting zeros of `f : ℂ → ℂ` in a subset `S : Set ℂ`
-weighted by `analyticOrderNatAt`, together with basic vanishing and finiteness lemmas for
-`riemannZeta`.
+weighted by `analyticOrderNatAt`, together with basic vanishing, monotonicity, and finiteness
+lemmas for `riemannZeta`.
 -/
 
 @[expose] public section
@@ -60,6 +60,18 @@ theorem zeroCountOn_sep_eq_zero (f : ℂ → ℂ) (S : Set ℂ) :
   refine finsum_mem_inter_support_eq' _ _ _ fun s hs => ⟨And.left, fun hsS => ⟨hsS, ?_⟩⟩
   by_contra hnz
   exact Function.mem_support.mp hs (analyticOrderNatAt_eq_zero_of_ne_zero hnz)
+
+theorem zeroCountOn_mono {f : ℂ → ℂ} {S T : Set ℂ} (hST : S ⊆ T)
+    (hfin : {s ∈ T | f s = 0}.Finite) : zeroCountOn f S ≤ zeroCountOn f T := by
+  classical
+  have hS : {s ∈ S | f s = 0}.Finite := hfin.subset fun s hs => ⟨hST hs.1, hs.2⟩
+  rw [← zeroCountOn_sep_eq_zero f S, ← zeroCountOn_sep_eq_zero f T]
+  unfold zeroCountOn
+  rw [finsum_mem_eq_finite_toFinset_sum _ hS, finsum_mem_eq_finite_toFinset_sum _ hfin]
+  refine Finset.sum_le_sum_of_subset ?_
+  intro s hs
+  rw [Set.Finite.mem_toFinset] at hs ⊢
+  exact ⟨hST hs.1, hs.2⟩
 
 end Complex
 
