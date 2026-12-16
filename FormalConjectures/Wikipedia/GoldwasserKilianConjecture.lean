@@ -22,16 +22,20 @@ public import FormalConjecturesUtil
 
 The Goldwasser--Kilian elliptic curve primality proving (ECPP) algorithm picks random elliptic
 curves over $\mathbb{Z}/N\mathbb{Z}$ and needs the group order to be a small factor times a large
-prime. The Wikipedia article on elliptic curve primality states a conjecture about primes in
-short intervals under which the algorithm is fast on every input.
+prime. Their Conjecture 1, on primes in short intervals, implies that the algorithm terminates
+in expected polynomial time on every prime input.
 
 * If there are constants $c_1, c_2 > 0$ with
   $\pi(x + \sqrt{x}) - \pi(x) \ge c_2 \sqrt{x} / \log^{c_1} x$ for large $x$, then the algorithm
-  terminates in expected polynomial time for every input.
+  terminates in expected polynomial time on every prime input.
 
 *References:*
 - [Wikipedia: Elliptic curve primality](https://en.wikipedia.org/wiki/Elliptic_curve_primality),
   section "Complexity and running times".
+- S. Goldwasser and J. Kilian, *Primality testing using elliptic curves*, J. ACM **46** (1999),
+  no. 4, 450–472, https://doi.org/10.1145/320211.320213.
+  The results first appeared in *Proceedings of the 18th Annual ACM Symposium on Theory of
+  Computing* (STOC 1986), ACM, New York, pp. 316–329.
 -/
 
 @[expose] public section
