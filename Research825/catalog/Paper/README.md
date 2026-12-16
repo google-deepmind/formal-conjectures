@@ -64,11 +64,11 @@
 | [277](277.md) | `PrimeTuplesConjecture.prime_tuples_conjecture` | partial |
 | [278](278.md) | `PudlakFiniteDomain.sat_no_p_optimal_proof_system` | partial |
 | [279](279.md) | `PudlakFiniteDomain.tfnp_no_complete_problem` | partial |
-| [280](280.md) | `PudlakFiniteDomain.up_no_complete_language` | pending |
-| [281](281.md) | `PudlakFiniteDomain.np_inter_conp_no_complete_language` | pending |
-| [282](282.md) | `ReedOmegaDeltaChi.reed_omega_delta_chi_conjecture` | pending |
-| [283](283.md) | `ReedOmegaDeltaChi.reed_omega_delta_chi_conjecture_for_finite_graphs` | pending |
-| [284](284.md) | `RiemannZetaMoments.moment_isEquiv` | pending |
+| [280](280.md) | `PudlakFiniteDomain.up_no_complete_language` | partial |
+| [281](281.md) | `PudlakFiniteDomain.np_inter_conp_no_complete_language` | partial |
+| [282](282.md) | `ReedOmegaDeltaChi.reed_omega_delta_chi_conjecture` | partial |
+| [283](283.md) | `ReedOmegaDeltaChi.reed_omega_delta_chi_conjecture_for_finite_graphs` | partial |
+| [284](284.md) | `RiemannZetaMoments.moment_isEquiv` | partial |
 | [285](285.md) | `RiemannZetaMoments.moment_isEquiv₃` | pending |
 | [286](286.md) | `RiemannZetaMoments.moment_isEquiv₄` | pending |
 | [287](287.md) | `RiemannZetaMoments.moment_isEquivₖ` | pending |

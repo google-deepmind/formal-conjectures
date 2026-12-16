@@ -1,0 +1,37 @@
+N, optimum, minimizing orientations 1 1 1
+N, optimum, minimizing orientations 2 2 2
+N, optimum, minimizing orientations 3 2 2
+N, optimum, minimizing orientations 4 3 32
+N, optimum, minimizing orientations 5 3 24
+N, optimum, minimizing orientations 6 4 5184
+N, q, accepted, extra 1 1 1 0
+N, q, accepted, extra 2 2 2 0
+N, q, accepted, extra 3 2 6 3
+N, q, accepted, extra 4 3 8 4
+N, q, accepted, extra 5 3 20 15
+N, q, accepted, extra 6 4 24 18
+N, q, accepted, extra 7 4 56 49
+N, q, accepted, extra 8 5 64 56
+N, q, accepted, extra 9 5 144 135
+N, q, accepted, extra 10 6 160 150
+N, q, accepted, extra 11 6 352 341
+N, q, accepted, extra 12 7 384 372
+table/budget pairs 46422
+four strings Counter({'valid': 648, 'bad': 330, 'balanced': 70})
+eight strings Counter({'bad': 2088338, 'valid': 1026912, 'balanced': 12870})
+error sets corrected 43745 four flips can tie
+masks 32767 min cut 6 max corrected excess 4/15 interface tests 81
+small critical order arithmetic cases 79400
+283 choices / histogram (omega,k) 2704 [((4, 7), 361), ((5, 8), 2343)]
+284 n,a,b and enclosure scaled by 10^6 32 10 22 382023 1241986
+284 n,a,b and enclosure scaled by 10^6 128 48 80 477214 996866
+284 n,a,b and enclosure scaled by 10^6 512 221 291 566742 844110
+284 n,a,b and enclosure scaled by 10^6 2048 946 1102 620198 773350
+284 exact polynomial and integral checks 1856
+284 probes, residual upper millionths, floor log2 amplification 2 230770 3
+284 probes, residual upper millionths, floor log2 amplification 4 87599 10
+284 probes, residual upper millionths, floor log2 amplification 8 16478 33
+284 probes, residual upper millionths, floor log2 amplification 16 641 125
+284 probes, residual upper millionths, floor log2 amplification 32 1 501
+278 independent SAT masks, false/true 161 95
+282 proper prefixes versus whole odd cycles 5

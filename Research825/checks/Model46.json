@@ -1,0 +1,68 @@
+{
+  "file": "batches/046/Model46.lean",
+  "targets": [
+    "Model46.reed",
+    "Model46.pigeon",
+    "Model46.split",
+    "Model46.bound",
+    "Model46.keep",
+    "Model46.nested",
+    "Model46.diagonal",
+    "Model46.compact"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "0c6dd9cf5967847bb1ca477a8bdfd53a7fc46cf484db9e36705a29c88f4173ca",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Model46.reed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Model46.pigeon' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Model46.split' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Model46.bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Model46.keep' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Model46.nested' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Model46.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Model46.compact' depends on axioms: [propext, Classical.choice, Quot.sound]\nModel46.reed {V I : Type} (adj : V → V → Prop) (part : V → I) (idx : V → Nat)\n  (same : ∀ (x y : V), adj x y → part x = part y) (w d : Nat)\n  (finitePlan :\n    ∀ (i : I) (n : Nat),\n      ∃ a b m,\n        a ≤ w ∧\n          b ≤ d ∧\n            2 * m ≤ a + b + 2 ∧\n              ∃ f,\n                (∀ (x : Nat), x < n → f x < m) ∧\n                  ∀ (x y : V), adj x y → part x = i → idx x < n → idx y < n → f (idx x) ≠ f (idx y)) :\n  ∃ k, 2 * k ≤ w + d + 2 ∧ ∃ c, (∀ (x : V), c x < k) ∧ ∀ (x y : V), adj x y → c x ≠ c y\n'Model46.reed' depends on axioms: [propext, Classical.choice, Quot.sound]\nModel46.pigeon {P : Nat → Prop} (hp : Model46.Often P) {f : Nat → Nat} (k : Nat) (hf : ∀ (n : Nat), P n → f n < k) :\n  ∃ c, c < k ∧ Model46.Often fun n => P n ∧ f n = c\n'Model46.pigeon' depends on axioms: [propext, Classical.choice, Quot.sound]\nModel46.split {k : Nat} {F : Nat → Nat → Nat} (h : ∀ (n x : Nat), F n x < k) (s : Model46.Stage) (x : Nat) :\n  ∃ c, c < k ∧ Model46.Often fun n => s.live n ∧ F n x = c\n'Model46.split' depends on axioms: [propext, Classical.choice, Quot.sound]\nModel46.bound {k : Nat} {F : Nat → Nat → Nat} (h : ∀ (n x : Nat), F n x < k) (x : Nat) : Model46.color h x < k\n'Model46.bound' depends on axioms: [propext, Classical.choice, Quot.sound]\nModel46.keep {k : Nat} {F : Nat → Nat → Nat} (h : ∀ (n x : Nat), F n x < k) {x n : Nat}\n  (a : (Model46.stage h (x + 1)).live n) : (Model46.stage h x).live n ∧ F n x = Model46.color h x\n'Model46.keep' depends on axioms: [propext, Classical.choice, Quot.sound]\nModel46.nested {k : Nat} {F : Nat → Nat → Nat} (h : ∀ (n x : Nat), F n x < k) {i j n : Nat} (a : i ≤ j) :\n  (Model46.stage h j).live n → (Model46.stage h i).live n\n'Model46.nested' depends on axioms: [propext, Classical.choice, Quot.sound]\nModel46.diagonal {k : Nat} {F : Nat → Nat → Nat} (h : ∀ (n x : Nat), F n x < k) (x y : Nat) :\n  ∃ n, x < n ∧ y < n ∧ F n x = Model46.color h x ∧ F n y = Model46.color h y\n'Model46.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]\nModel46.compact {k : Nat} {V I : Type} (adj : V → V → Prop) (part : V → I) (idx : V → Nat)\n  (same : ∀ (x y : V), adj x y → part x = part y)\n  (localPlan :\n    ∀ (i : I) (n : Nat),\n      ∃ f, (∀ (x : Nat), f x < k) ∧ ∀ (x y : V), adj x y → part x = i → idx x < n → idx y < n → f (idx x) ≠ f (idx y)) :\n  ∃ c, (∀ (x : V), c x < k) ∧ ∀ (x y : V), adj x y → c x ≠ c y\n'Model46.compact' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Model46.reed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Model46.pigeon": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Model46.split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Model46.bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Model46.keep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Model46.nested": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Model46.diagonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Model46.compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
