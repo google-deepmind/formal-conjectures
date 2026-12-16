@@ -34,6 +34,9 @@ public import FormalConjecturesUtil
   [arXiv:2207.07800](https://arxiv.org/abs/2207.07800) (2022).
 - [CHO25] Carter, D., Hunter, Z. and O'Bryant, K., *On the diameter of finite Sidon sets*.
   Acta Math. Hungar. 175 (2025), 108-126.
+- [COT26] Carter, D., O'Bryant, K. and Tao, T., *On the diameter and distribution of Sidon
+  sets*. [arXiv:2610.36207](https://arxiv.org/abs/2610.36207) (2026).
+- [Tao's optimization constant 5a](https://teorth.github.io/optimizationproblems/constants/5a.html)
 
 See also [Ben Green's Open Problem 31](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf)
 (formalised in `FormalConjectures/GreensOpenProblems/31.lean`).
@@ -51,6 +54,30 @@ noncomputable abbrev h (N : ℕ) : ℕ := Finset.maxSidonSubsetCard (Finset.Icc 
 
 open Filter
 open scoped Asymptotics Pointwise
+
+/-- **Tao's optimization constant 5a / Sidon set constant**: the smallest constant `C` such that
+the largest Sidon subset of `{1, …, N}` has cardinality `√N + (C + o(1)) N ^ (1/4)`, that is,
+the limit superior of `(h N - √N) / N ^ (1/4)`. -/
+@[optimization_constant "5a"]
+noncomputable def sidonConstant : ℝ :=
+  limsup (fun N : ℕ => ((h N : ℝ) - (N : ℝ).sqrt) / (N : ℝ) ^ (4⁻¹ : ℝ)) atTop
+
+/-- A lower bound: Singer's construction [Si38] gives `C5a ≥ 0`. -/
+@[category research solved, AMS 11]
+theorem sidonConstant_lower_bound : 0 ≤ sidonConstant := by
+  sorry
+
+/-- An upper bound: Carter–O'Bryant–Tao [COT26] give `C5a ≤ 0.94304`. -/
+@[category research solved, AMS 11]
+theorem sidonConstant_upper_bound : sidonConstant ≤ 0.94304 := by
+  sorry
+
+def sidonConstant_eq.answer : ℝ := sorry
+
+/-- What is the exact value of the Sidon set constant? -/
+@[category research open, question value, AMS 11]
+theorem sidonConstant_eq : sidonConstant = sidonConstant_eq.answer := by
+  sorry
 
 /--
 Is it true that, for every $\varepsilon > 0$, $h(N) = \sqrt N + O_{\varepsilon}(N^\varepsilon)$
@@ -113,7 +140,7 @@ theorem erdos_30.variants.obryant :
 
 /--
 Carter, Hunter and O'Bryant [CHO25] proved $h(N) \le N^{1/2} + 0.98183 N^{1/4} + O(1)$.
-This is the current record upper bound.
+This was the record upper bound until the improvement of [COT26].
 -/
 @[category research solved, AMS 11]
 theorem erdos_30.variants.carter_hunter_obryant :
