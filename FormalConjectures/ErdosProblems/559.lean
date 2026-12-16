@@ -92,7 +92,8 @@ theorem erdos_559.variants.tikhomirov :
 
 open scoped Classical in
 /-- Friedman and Pippenger [FrPi87] proved the linear bound when $G$ is a tree. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000040"]
 theorem erdos_559.variants.trees (d : ℕ) :
     ∃ C : ℝ, ∀ (V : Type) [Fintype V] (G : SimpleGraph V),
       G.IsTree → G.maxDegree ≤ d → (sizeRamsey G G : ℝ) ≤ C * Fintype.card V := by
