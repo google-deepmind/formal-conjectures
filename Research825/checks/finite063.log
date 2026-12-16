@@ -1,0 +1,29 @@
+365 samples, support, max bias numerator over 16384 16384 2289 1920
+bent-gate mean numerator over N, sample numerator over q², L1 numerator over N 49280 12296 8436864
+sampler trap numerators (-60958, 16384, 3989710)
+small transcript traps 6885
+squarefree, matches by class [(1, 1656), (3, 1658), (5, 1664), (7, 1663)] [(1, 278), (3, 176), (5, 1664), (7, 1663)]
+first nonempty matches [(41, 16, 32), (65, 16, 32), (137, 16, 32), (145, 16, 32), (161, 32, 64), (219, 24, 48), (257, 32, 64), (265, 16, 32)]
+distinct witnesses 1001 in range 12 by class [(1, 250), (3, 250), (5, 250), (7, 251)]
+direct area hits 446 nonempty 210 first misses [23, 29, 37, 47, 53, 61, 71, 77]
+elliptic rescue 23 41496/3485 80155/20748 905141617/72306780
+m mod 8, total, equal 1 5062 724
+m mod 8, total, equal 3 5063 5063
+m mod 8, total, equal 5 5070 595
+pass mod 16, mod 32 2605 1291
+false positive n,C,D,h 1738 0 32 16
+m mod 8, total, equal 7 5072 5072
+family [2730, 26970]
+certified distinct 10 mod 16 103 first 138 (Fraction(24, 5), Fraction(115, 2), Fraction(577, 10))
+2 {'nonchain': 1, 'minima': 1, 'equal_downsets': 1, 'any_robust_pair': 1} first failure of stronger claim None
+3 {'nonchain': 6, 'minima': 5, 'equal_downsets': 6, 'any_robust_pair': 6} first failure of stronger claim None
+4 {'nonchain': 39, 'minima': 25, 'equal_downsets': 35, 'any_robust_pair': 39} first failure of stronger claim None
+5 {'nonchain': 356, 'minima': 178, 'equal_downsets': 262, 'any_robust_pair': 306} first failure of stronger claim ((0, 0, 0, 1, 2), (False, False, 30, [(0, 1, 15), (0, 2, 20), (1, 2, 20), (2, 3, 20), (2, 4, 20), (3, 4, 15)], False))
+6 {'nonchain': 4823, 'minima': 2064, 'equal_downsets': 3115, 'any_robust_pair': 3894} first failure of stronger claim ((0, 0, 0, 0, 3, 5), (False, False, 96, [(0, 1, 54), (0, 2, 54), (1, 2, 48), (1, 3, 61), (2, 3, 61), (4, 5, 48)], False))
+369 shared 0 matchings 6040 fixed-point histogram 176214841 176214840 88107426 29369120 7342335 1468368 244860 34848 4455 440 66 0 1
+369 shared 1 matchings 3264 fixed-point histogram 145510740 148180660 75425301 25586720 6508005 1323720 224490 32448 4230 420 65 0 1
+369 shared 2 matchings 900 fixed-point histogram 120695300 124907840 64619540 22281440 5760825 1191056 205380 30144 4010 400 64 0 1
+369 shared 3 matchings 160 fixed-point histogram 100511168 105541104 55415868 19399200 5093700 1069764 187501 27936 3795 380 63 0 1
+369 shared 4 matchings 30 fixed-point histogram 84004368 89382272 47575296 16890112 4499768 959232 170824 25824 3585 360 62 0 1
+369 shared 6 matchings 1 fixed-point histogram 59245120 64527360 35189952 12812800 3505200 768000 140960 21888 3180 320 60 0 1
+369 forbidden normalized choices 412155170039 out of 4979221632000

@@ -67,11 +67,11 @@
 | [362](362.md) | `ColossallyAbundantNumber.alaoglu_erdos_colossally_abundant_prime_ratio_conjecture` | external-positive |
 | [363](363.md) | `ColossallyAbundantNumber.alaoglu_erdos_prime_powers_rational_conjecture` | external-positive |
 | [364](364.md) | `ComplexityTheory.NP_ne_coNP` | partial |
-| [365](365.md) | `ComplexityTheory.P_eq_BPP` | pending |
-| [366](366.md) | `CongruentNumber.Tunnell_odd_converse` | pending |
-| [367](367.md) | `CongruentNumber.Tunnell_even_converse` | pending |
-| [368](368.md) | `Conjecture_1_3_to_2_3.conjecture_1_3_to_2_3` | pending |
-| [369](369.md) | `Conway99Graph.conway99Graph` | pending |
+| [365](365.md) | `ComplexityTheory.P_eq_BPP` | partial |
+| [366](366.md) | `CongruentNumber.Tunnell_odd_converse` | partial |
+| [367](367.md) | `CongruentNumber.Tunnell_even_converse` | partial |
+| [368](368.md) | `Conjecture_1_3_to_2_3.conjecture_1_3_to_2_3` | partial |
+| [369](369.md) | `Conway99Graph.conway99Graph` | partial |
 | [370](370.md) | `CramerConjecture.cramer_conjecture` | pending |
 | [371](371.md) | `CramerConjecture.cramer_conjecture.variants.limsup_eq_one` | pending |
 | [372](372.md) | `CramerConjecture.cramer_conjecture.variants.strict_bound` | pending |

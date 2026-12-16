@@ -1,0 +1,84 @@
+{
+  "file": "batches/063/Local63.lean",
+  "targets": [
+    "Local63.fourWalks",
+    "Local63.profile",
+    "Local63.plus",
+    "Local63.times",
+    "Local63.constant",
+    "Local63.swap",
+    "Local63.reversible",
+    "Local63.score",
+    "Local63.regular",
+    "Local63.row",
+    "Local63.degreeSquare",
+    "Local63.degree",
+    "Local63.threeWalks"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "7bacb834a4ca793fba92ee8f3653141e22bf523a63945e4ce85838abed217dcf",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Local63.fourWalks' depends on axioms: [propext, Quot.sound]\n'Local63.profile' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Local63.plus' depends on axioms: [propext, Quot.sound]\n'Local63.times' depends on axioms: [propext]\n'Local63.constant' depends on axioms: [propext]\n'Local63.swap' depends on axioms: [propext, Quot.sound]\n'Local63.reversible' depends on axioms: [propext, Quot.sound]\n'Local63.score' depends on axioms: [propext, Quot.sound]\n'Local63.regular' depends on axioms: [propext, Quot.sound]\n'Local63.row' depends on axioms: [propext, Quot.sound]\n'Local63.degreeSquare' depends on axioms: [propext, Quot.sound]\n'Local63.degree' depends on axioms: [propext, Quot.sound]\n'Local63.threeWalks' depends on axioms: [propext, Quot.sound]\nLocal63.fourWalks {V : Type} (G : Local63.Model V) (x y : V) :\n  Local63.four G x y + Local63.walks G x y = 392 + 12 * Local63.meet G x y\n'Local63.fourWalks' depends on axioms: [propext, Quot.sound]\nLocal63.profile {V : Type} (G : Local63.Model V) (x y : V) (h : G.D x y = 0) :\n  G.A x y = 0 ∧ Local63.walks G x y = 26 ∧ Local63.four G x y = 390 ∨\n    G.A x y = 1 ∧ Local63.walks G x y = 39 ∧ Local63.four G x y = 365\n'Local63.profile' depends on axioms: [propext, Classical.choice, Quot.sound]\nLocal63.plus {V : Type} (xs : List V) (f g : V → Nat) :\n  (Local63.sum xs fun x => f x + g x) = Local63.sum xs f + Local63.sum xs g\n'Local63.plus' depends on axioms: [propext, Quot.sound]\nLocal63.times {V : Type} (xs : List V) (c : Nat) (f : V → Nat) :\n  (Local63.sum xs fun x => c * f x) = c * Local63.sum xs f\n'Local63.times' depends on axioms: [propext]\nLocal63.constant {V : Type} (xs : List V) (c : Nat) : (Local63.sum xs fun x => c) = c * xs.length\n'Local63.constant' depends on axioms: [propext]\nLocal63.swap {V : Type} (xs ys : List V) (f : V → V → Nat) :\n  (Local63.sum xs fun x => Local63.sum ys (f x)) = Local63.sum ys fun y => Local63.sum xs fun x => f x y\n'Local63.swap' depends on axioms: [propext, Quot.sound]\nLocal63.reversible {V : Type} (G : Local63.Model V) (x y : V) : Local63.walks G x y = Local63.walks G y x\n'Local63.reversible' depends on axioms: [propext, Quot.sound]\nLocal63.score {V : Type} (G : Local63.Model V) (x y : V) :\n  Local63.walks G x y + Local63.meet G x y + 2 * G.A x y = 2 * Local63.deg G x + Local63.deg G y * G.A x y\n'Local63.score' depends on axioms: [propext, Quot.sound]\nLocal63.regular {V : Type} (G : Local63.Model V) (x y : V) : Local63.deg G x = Local63.deg G y\n'Local63.regular' depends on axioms: [propext, Quot.sound]\nLocal63.row {V : Type} (G : Local63.Model V) (x : V) :\n  Local63.sum G.vs (Local63.meet G x) = Local63.deg G x * Local63.deg G x\n'Local63.row' depends on axioms: [propext, Quot.sound]\nLocal63.degreeSquare {V : Type} (G : Local63.Model V) (x : V) : Local63.deg G x * Local63.deg G x = 196\n'Local63.degreeSquare' depends on axioms: [propext, Quot.sound]\nLocal63.degree {V : Type} (G : Local63.Model V) (x : V) : Local63.deg G x = 14\n'Local63.degree' depends on axioms: [propext, Quot.sound]\nLocal63.threeWalks {V : Type} (G : Local63.Model V) (x y : V) :\n  Local63.walks G x y + Local63.meet G x y = 28 + 12 * G.A x y\n'Local63.threeWalks' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Local63.fourWalks": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Local63.profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Local63.plus": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Local63.times": [
+      "propext"
+    ],
+    "Local63.constant": [
+      "propext"
+    ],
+    "Local63.swap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Local63.reversible": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Local63.score": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Local63.regular": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Local63.row": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Local63.degreeSquare": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Local63.degree": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Local63.threeWalks": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
