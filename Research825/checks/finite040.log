@@ -1,0 +1,13 @@
+247 patch, distinct words by count of local records (0,) [(3, 5796)]
+247 patch, distinct words by count of local records (0, 1) [(4, 252), (5, 1704), (6, 2976), (7, 576), (8, 288)]
+247 patch, distinct words by count of local records (0, 1, 3) [(4, 36), (5, 48), (6, 504), (7, 2712), (8, 2496)]
+247 patch, distinct words by count of local records (0, 4) [(3, 228), (4, 1248), (5, 2304), (6, 1440), (7, 576)]
+13 3 {3: 48, 4: 18}
+19 4 {2: 144, 3: 492, 4: 180}
+23 4 {3: 440, 4: 880, 5: 220}
+29 5 {2: 560, 3: 8960, 4: 10150, 5: 805}
+16 [(3, 10764), (4, 16692)]
+250 cube words, legal codes 32768 16
+250 subsets checked for traces 65536
+250 bounded-prefix flips 64
+directions 7864 missed by diagonal perturbations 7862 diagonal degeneracies among mixed candidates 2

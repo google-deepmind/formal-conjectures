@@ -82,4 +82,5 @@ sh batches/036/replay.sh
 sh batches/037/replay.sh
 sh batches/038/replay.sh
 sh batches/039/replay.sh
+sh batches/040/replay.sh
 echo "Requested finite replays completed."

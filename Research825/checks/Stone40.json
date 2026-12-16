@@ -1,0 +1,68 @@
+{
+  "file": "batches/040/Stone40.lean",
+  "targets": [
+    "Stone40.select",
+    "Stone40.principal",
+    "Stone40.liftHit",
+    "Stone40.decideSide",
+    "Stone40.intersect",
+    "Stone40.finiteHit",
+    "Stone40.onto",
+    "Stone40.separate",
+    "Stone40.clopen"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "a0c74f9877f934fb1af34bce020042098d8b533ee65ee128e6ea42e4533764f3",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Stone40.select' depends on axioms: [Classical.choice]\n'Stone40.principal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Stone40.liftHit' does not depend on any axioms\n'Stone40.decideSide' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Stone40.intersect' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Stone40.finiteHit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Stone40.onto' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Stone40.separate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Stone40.clopen' depends on axioms: [propext, Classical.choice, Quot.sound]\nStone40.select {X I : Type} {T : Stone40.Space X} (a : I → Stone40.Pred X) (ne : ∀ (i : I), ∃ z, a i z)\n  (disj : ∀ (p : Stone40.Pred I) (z : X), T.cl (Stone40.pieces a p) z → ¬T.cl (Stone40.pieces a fun i => ¬p i) z) :\n  ∃ f, (∀ (i : I), a i (f i)) ∧ Stone40.Apart T f\n'Stone40.select' depends on axioms: [Classical.choice]\nStone40.principal {X I : Type} {T : Stone40.Space X} {r : I → X} (sep : Stone40.Apart T r) (i : I) :\n  ∃ x, x.val = r i ∧ ∀ (p : Stone40.Pred I), (Stone40.code sep x).mem p ↔ p i\n'Stone40.principal' depends on axioms: [propext, Classical.choice, Quot.sound]\nStone40.liftHit {X I : Type} {T : Stone40.Space X} {r : I → X} {p q : Stone40.Pred I} (h : ∀ (i : I), p i → q i) {x : X}\n  (hx : T.cl (Stone40.hit r p) x) : T.cl (Stone40.hit r q) x\n'Stone40.liftHit' does not depend on any axioms\nStone40.decideSide {X I : Type} {T : Stone40.Space X} {r : I → X} (sep : Stone40.Apart T r) (x : Stone40.Core T r)\n  (p : Stone40.Pred I) : T.cl (Stone40.hit r fun i => ¬p i) x.val ↔ ¬T.cl (Stone40.hit r p) x.val\n'Stone40.decideSide' depends on axioms: [propext, Classical.choice, Quot.sound]\nStone40.intersect {X I : Type} {T : Stone40.Space X} {r : I → X} (sep : Stone40.Apart T r) (x : Stone40.Core T r)\n  {p q : Stone40.Pred I} (hp : T.cl (Stone40.hit r p) x.val) (hq : T.cl (Stone40.hit r q) x.val) :\n  T.cl (Stone40.hit r fun i => p i ∧ q i) x.val\n'Stone40.intersect' depends on axioms: [propext, Classical.choice, Quot.sound]\nStone40.finiteHit {I : Type} (u : Stone40.Ultra I) (l : List { p // u.mem p }) :\n  ∃ i, ∀ (j : { p // u.mem p }), j ∈ l → j.val i\n'Stone40.finiteHit' depends on axioms: [propext, Classical.choice, Quot.sound]\nStone40.onto {X I : Type} {T : Stone40.Space X} {r : I → X} (sep : Stone40.Apart T r) (u : Stone40.Ultra I) :\n  ∃ x, Stone40.code sep x = u\n'Stone40.onto' depends on axioms: [propext, Classical.choice, Quot.sound]\nStone40.separate {X I : Type} {T : Stone40.Space X} {r : I → X} (sep : Stone40.Apart T r) (x y : Stone40.Core T r)\n  (e : Stone40.code sep x = Stone40.code sep y) : x = y\n'Stone40.separate' depends on axioms: [propext, Classical.choice, Quot.sound]\nStone40.clopen {X I : Type} {T : Stone40.Space X} {r : I → X} (sep : Stone40.Apart T r) (p : Stone40.Pred I) :\n  ∃ a b,\n    (∀ (z : X), T.cl a z → a z) ∧\n      (∀ (z : X), T.cl b z → b z) ∧\n        ∀ (x : Stone40.Core T r), ((Stone40.code sep x).mem p ↔ a x.val) ∧ (¬(Stone40.code sep x).mem p ↔ b x.val)\n'Stone40.clopen' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Stone40.select": [
+      "Classical.choice"
+    ],
+    "Stone40.principal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stone40.liftHit": [],
+    "Stone40.decideSide": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stone40.intersect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stone40.finiteHit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stone40.onto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stone40.separate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stone40.clopen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

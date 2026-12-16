@@ -1,0 +1,46 @@
+{
+  "file": "batches/040/Paths40.lean",
+  "targets": [
+    "Paths40.restrictCode",
+    "Paths40.common",
+    "Paths40.isPath",
+    "Paths40.recover",
+    "Paths40.restore",
+    "Paths40.indistinguishable",
+    "Paths40.tracePair"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "3fc06f5cd2dd45aa008b8a0bd784093cc2dcd568f14b141c1e3018e018e0116c",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Paths40.restrictCode' does not depend on any axioms\n'Paths40.common' does not depend on any axioms\n'Paths40.isPath' does not depend on any axioms\n'Paths40.recover' depends on axioms: [propext, Quot.sound]\n'Paths40.restore' depends on axioms: [propext, Quot.sound]\n'Paths40.indistinguishable' depends on axioms: [propext]\n'Paths40.tracePair' depends on axioms: [propext, Classical.choice, Quot.sound]\nPaths40.restrictCode {I : Type} {o : Paths40.OrderData I} {A : I → Prop} {s t : Paths40.Node o} (ht : Paths40.code A t)\n  (h : Paths40.pref s t) : Paths40.code A s\n'Paths40.restrictCode' does not depend on any axioms\nPaths40.common {I : Type} {o : Paths40.OrderData I} {A : I → Prop} {s t : Paths40.Node o} (hs : Paths40.code A s)\n  (ht : Paths40.code A t) (h : o.le s.top t.top) : Paths40.pref s t\n'Paths40.common' does not depend on any axioms\nPaths40.isPath {I : Type} (o : Paths40.OrderData I) (A : I → Prop) : Paths40.path (Paths40.code A)\n'Paths40.isPath' does not depend on any axioms\nPaths40.recover {I : Type} (o : Paths40.OrderData I) (A : I → Prop) : Paths40.joinPath (Paths40.code A) = A\n'Paths40.recover' depends on axioms: [propext, Quot.sound]\nPaths40.restore {I : Type} {o : Paths40.OrderData I} {C : Paths40.Node o → Prop} (hc : Paths40.path C) :\n  Paths40.code (Paths40.joinPath C) = C\n'Paths40.restore' depends on axioms: [propext, Quot.sound]\nPaths40.indistinguishable {I : Type} {o : Paths40.OrderData I} (cof : ∀ (f : Nat → I), ∃ b, ∀ (n : Nat), ¬o.le b (f n))\n  (A : I → Prop) (tests : Nat → Paths40.Node o) :\n  ∃ B, B ≠ A ∧ ∀ (n : Nat), Paths40.code A (tests n) ↔ Paths40.code B (tests n)\n'Paths40.indistinguishable' depends on axioms: [propext]\nPaths40.tracePair {I : Type} {o : Paths40.OrderData I} {D : Type}\n  (least : ∀ (p : I → Prop), (∃ i, p i) → ∃ i, p i ∧ ∀ (j : I), p j → o.le i j) (F : D → I → Prop) (s : Paths40.Node o)\n  (d : D) (hd : Paths40.code (F d) s) :\n  ∃ e,\n    ∀ (y : D),\n      Paths40.code (F y) s ↔ ∀ (t : Paths40.Node o), Paths40.code (F d) t → Paths40.code (F e) t → Paths40.code (F y) t\n'Paths40.tracePair' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Paths40.restrictCode": [],
+    "Paths40.common": [],
+    "Paths40.isPath": [],
+    "Paths40.recover": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Paths40.restore": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Paths40.indistinguishable": [
+      "propext"
+    ],
+    "Paths40.tracePair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

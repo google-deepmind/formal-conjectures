@@ -31,11 +31,11 @@
 | [244](244.md) | `GiugaSequences.problem9` | partial |
 | [245](245.md) | `AlgebraicGeometry.Scheme.harthshorne_conjecture` | partial |
 | [246](246.md) | `Homogeneous.homogeneousSpace_exists_inj_tendsto` | partial |
-| [247](247.md) | `Homogeneous.homogeneousSpace_exists_surjective` | pending |
-| [248](248.md) | `Homogeneous.firstCountableTopology_of_countablyMonolithicSpace` | pending |
-| [249](249.md) | `Homogeneous.countablyMonolithicSpace_card_lt` | pending |
-| [250](250.md) | `Homogeneous.monolithicSpace_exists_nhds_generated_countable` | pending |
-| [251](251.md) | `HotSpots.hot_spots_conjecture` | pending |
+| [247](247.md) | `Homogeneous.homogeneousSpace_exists_surjective` | partial |
+| [248](248.md) | `Homogeneous.firstCountableTopology_of_countablyMonolithicSpace` | partial |
+| [249](249.md) | `Homogeneous.countablyMonolithicSpace_card_lt` | partial |
+| [250](250.md) | `Homogeneous.monolithicSpace_exists_nhds_generated_countable` | external-negative |
+| [251](251.md) | `HotSpots.hot_spots_conjecture` | external-positive |
 | [252](252.md) | `HotSpots.hot_spots_conjecture.variants.strong` | pending |
 | [253](253.md) | `IrvingLeather.irving_leather_pow_two` | pending |
 | [254](254.md) | `IrvingLeather.irving_leather_growth_rate` | pending |
