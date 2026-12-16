@@ -1,0 +1,88 @@
+{
+  "file": "batches/014/Batch14.lean",
+  "targets": [
+    "Batch14.size_le",
+    "Batch14.canon_of_hits",
+    "Batch14.star",
+    "Batch14.blocked",
+    "Batch14.intersecting",
+    "Batch14.col_step",
+    "Batch14.row_total",
+    "Batch14.packing",
+    "Batch14.density",
+    "Batch14.overlap",
+    "Batch14.fiber",
+    "Batch14.mask_bound"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "39ca37be613f993bb3ec2e02abe8673e9b20dc1574cb1b646d08e2ac8f224ad2",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Batch14.size_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Batch14.canon_of_hits' depends on axioms: [propext, Quot.sound]\n'Batch14.star' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Batch14.blocked' depends on axioms: [propext, Quot.sound]\n'Batch14.intersecting' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Batch14.col_step' depends on axioms: [propext, Quot.sound]\n'Batch14.row_total' depends on axioms: [propext, Quot.sound]\n'Batch14.packing' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Batch14.density' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Batch14.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Batch14.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Batch14.mask_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\nBatch14.size_le {α : Type} [DecidableEq α] (l s : List α) (nd : l.Nodup) (sub : ∀ (i : α), i ∈ l → i ∈ s) :\n  l.length ≤ s.length\n'Batch14.size_le' depends on axioms: [propext, Classical.choice, Quot.sound]\nBatch14.canon_of_hits (e : Batch14.Edge) (x y : Nat) (he : e.fst < e.snd) (hx : Batch14.hits e x)\n  (hy : Batch14.hits e y) (hne : y ≠ x) : e = Batch14.canon x y\n'Batch14.canon_of_hits' depends on axioms: [propext, Quot.sound]\nBatch14.star (E : List Batch14.Edge) (x : Nat) (nd : E.Nodup)\n  (valid : ∀ (e : Batch14.Edge), e ∈ E → e.fst < e.snd ∧ e.snd < 12) (hx : x < 12)\n  (all : ∀ (e : Batch14.Edge), e ∈ E → Batch14.hits e x) : E.length ≤ 11\n'Batch14.star' depends on axioms: [propext, Classical.choice, Quot.sound]\nBatch14.blocked (e f : Batch14.Edge) (x : Nat) (he : e.fst < e.snd) (hx : Batch14.hits e x) (hf : ¬Batch14.hits f x)\n  (hm : Batch14.meets e f) : e = Batch14.canon x f.fst ∨ e = Batch14.canon x f.snd\n'Batch14.blocked' depends on axioms: [propext, Quot.sound]\nBatch14.intersecting (E : List Batch14.Edge) (nd : E.Nodup)\n  (valid : ∀ (e : Batch14.Edge), e ∈ E → e.fst < e.snd ∧ e.snd < 12)\n  (meet : ∀ (e : Batch14.Edge), e ∈ E → ∀ (f : Batch14.Edge), f ∈ E → Batch14.meets e f) : E.length ≤ 11\n'Batch14.intersecting' depends on axioms: [propext, Classical.choice, Quot.sound]\nBatch14.col_step {I X : Type} (rows : List I) (x : X) (cols : List X) (p : I → X → Bool) :\n  Batch14.total rows (x :: cols) p = List.countP (fun i => p i x) rows + Batch14.total rows cols p\n'Batch14.col_step' depends on axioms: [propext, Quot.sound]\nBatch14.row_total {I X : Type} (rows : List I) (cols : List X) (p : I → X → Bool) (a : Nat)\n  (h : ∀ (i : I), i ∈ rows → List.countP (p i) cols = a) : Batch14.total rows cols p = rows.length * a\n'Batch14.row_total' depends on axioms: [propext, Quot.sound]\nBatch14.packing {I X : Type} (rows : List I) (cols : List X) (p : I → X → Bool)\n  (h : ∀ (x : X), x ∈ cols → Batch14.LocalPairs (List.countP (fun i => p i x) rows)) :\n  Batch14.total rows cols p ≤ 12 * cols.length\n'Batch14.packing' depends on axioms: [propext, Classical.choice, Quot.sound]\nBatch14.density {I X : Type} (rows : List I) (cols : List X) (p : I → X → Bool) (a : Nat) (size : rows.length = 2048)\n  (hrow : ∀ (i : I), i ∈ rows → List.countP (p i) cols = a)\n  (hcol : ∀ (x : X), x ∈ cols → Batch14.LocalPairs (List.countP (fun i => p i x) rows)) : 512 * a ≤ 3 * cols.length\n'Batch14.density' depends on axioms: [propext, Classical.choice, Quot.sound]\nBatch14.overlap {I : Type} (bits : I → Nat → Bool) (r u v : I) (e f g : Batch14.Edge) (hu : Batch14.Diff bits r u e)\n  (hv : Batch14.Diff bits r v f) (hw : Batch14.Diff bits u v g) : Batch14.meets e f\n'Batch14.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]\nBatch14.fiber {I : Type} (bits : I → Nat → Bool) (l : List I) (nd : l.Nodup)\n  (diff : ∀ (u : I), u ∈ l → ∀ (v : I), v ∈ l → u ≠ v → ∃ e, Batch14.Diff bits u v e) : Batch14.LocalPairs l.length\n'Batch14.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]\nBatch14.mask_bound {I X : Type} (rows : List I) (cols : List X) (p : I → X → Bool) (bits : I → Nat → Bool) (a : Nat)\n  (size : rows.length = 2048) (nd : rows.Nodup) (hrow : ∀ (i : I), i ∈ rows → List.countP (p i) cols = a)\n  (hd :\n    ∀ (x : X),\n      x ∈ cols →\n        ∀ (u : I),\n          u ∈ rows → ∀ (v : I), v ∈ rows → u ≠ v → p u x = true → p v x = true → ∃ e, Batch14.Diff bits u v e) :\n  512 * a ≤ 3 * cols.length\n'Batch14.mask_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Batch14.size_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Batch14.canon_of_hits": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Batch14.star": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Batch14.blocked": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Batch14.intersecting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Batch14.col_step": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Batch14.row_total": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Batch14.packing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Batch14.density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Batch14.overlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Batch14.fiber": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Batch14.mask_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

@@ -1,6 +1,6 @@
 name = "formal-conjectures-825"
 version = "0.1.0"
-defaultTargets = ["Green44List", "Incidence", "PrimeWitness", "Thirds", "Excess", "APBlocks", "DoubleProduct", "APMinimum", "SidonLift", "SidonCut", "Mirror", "Area", "SumShift", "CornerTransfer", "RadoTransfer", "ZhaoTrits", "PairLift", "OddLines", "Mask28", "GreenMasks", "E677Certificate", "RedTransfer", "Cyclic22", "GreenTransfer", "RedDensity", "MixedMasks", "GreenSearch", "Box765", "Idempotent475", "Counting", "Block", "Eleven", "Residuals", "Idempotent", "RuzsaTransfer", "LadderBound"]
+defaultTargets = ["SmoothTransfer", "Digits", "Batch14", "Green44List", "Incidence", "PrimeWitness", "Thirds", "Excess", "APBlocks", "DoubleProduct", "APMinimum", "SidonLift", "SidonCut", "Mirror", "Area", "SumShift", "CornerTransfer", "RadoTransfer", "ZhaoTrits", "PairLift", "OddLines", "Mask28", "GreenMasks", "E677Certificate", "RedTransfer", "Cyclic22", "GreenTransfer", "RedDensity", "MixedMasks", "GreenSearch", "Box765", "Idempotent475", "Counting", "Block", "Eleven", "Residuals", "Idempotent", "RuzsaTransfer", "LadderBound"]
 
 [[lean_lib]]
 name = "E677Certificate"
@@ -150,3 +150,15 @@ srcDir = "batches/013"
 [[lean_lib]]
 name = "Green44List"
 srcDir = "batches/013"
+
+[[lean_lib]]
+name = "Batch14"
+srcDir = "batches/014"
+
+[[lean_lib]]
+name = "Digits"
+srcDir = "batches/015"
+
+[[lean_lib]]
+name = "SmoothTransfer"
+srcDir = "batches/016"

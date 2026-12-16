@@ -1,0 +1,126 @@
+{
+  "goal": "written080",
+  "nodes": [
+    {
+      "id": "Digits.density",
+      "claim": "Digits.density",
+      "uses": [],
+      "status": "lean",
+      "report": "checks/Digits.json",
+      "file": "batches/015/Digits.lean",
+      "name": "Digits.density"
+    },
+    {
+      "id": "Digits.small",
+      "claim": "Digits.small",
+      "uses": [],
+      "status": "lean",
+      "report": "checks/Digits.json",
+      "file": "batches/015/Digits.lean",
+      "name": "Digits.small"
+    },
+    {
+      "id": "Digits.add_val",
+      "claim": "Digits.add_val",
+      "uses": [],
+      "status": "lean",
+      "report": "checks/Digits.json",
+      "file": "batches/015/Digits.lean",
+      "name": "Digits.add_val"
+    },
+    {
+      "id": "Digits.no_wrap",
+      "claim": "Digits.no_wrap",
+      "uses": [],
+      "status": "lean",
+      "report": "checks/Digits.json",
+      "file": "batches/015/Digits.lean",
+      "name": "Digits.no_wrap"
+    },
+    {
+      "id": "Digits.split_sum",
+      "claim": "Digits.split_sum",
+      "uses": [],
+      "status": "lean",
+      "report": "checks/Digits.json",
+      "file": "batches/015/Digits.lean",
+      "name": "Digits.split_sum"
+    },
+    {
+      "id": "Digits.unique",
+      "claim": "Digits.unique",
+      "uses": [],
+      "status": "lean",
+      "report": "checks/Digits.json",
+      "file": "batches/015/Digits.lean",
+      "name": "Digits.unique"
+    },
+    {
+      "id": "Digits.weighted",
+      "claim": "Digits.weighted",
+      "uses": [],
+      "status": "lean",
+      "report": "checks/Digits.json",
+      "file": "batches/015/Digits.lean",
+      "name": "Digits.weighted"
+    },
+    {
+      "id": "Digits.cube",
+      "claim": "Digits.cube",
+      "uses": [],
+      "status": "lean",
+      "report": "checks/Digits.json",
+      "file": "batches/015/Digits.lean",
+      "name": "Digits.cube"
+    },
+    {
+      "id": "norm",
+      "claim": "U3 at least 9^(-m)",
+      "uses": [
+        "Digits.density",
+        "Digits.small",
+        "Digits.add_val",
+        "Digits.no_wrap",
+        "Digits.split_sum",
+        "Digits.unique",
+        "Digits.weighted",
+        "Digits.cube"
+      ],
+      "status": "written",
+      "evidence": "batches/015/080.md, A phase supported on a box",
+      "audit": "Cube cancellation and Jensen with normalized averages."
+    },
+    {
+      "id": "rank",
+      "claim": "Correlation at most p^(-m/2)",
+      "uses": [
+        "Digits.unique"
+      ],
+      "status": "written",
+      "evidence": "batches/015/080.md, All quadratic competitors",
+      "audit": "Orthogonality, rank and pivot count checked including mixed terms."
+    },
+    {
+      "id": "second",
+      "claim": "Correlation at most p^(-m/4)",
+      "uses": [
+        "Digits.unique"
+      ],
+      "status": "written",
+      "evidence": "batches/015/080.md, A second correlation proof",
+      "audit": "Cauchy in y and a uniform bound on the collision fibres."
+    },
+    {
+      "id": "written080",
+      "claim": "No exponent works uniformly over primes at s=2",
+      "uses": [
+        "norm",
+        "rank",
+        "second"
+      ],
+      "status": "written",
+      "evidence": "batches/015/080.md, Quantifier check",
+      "audit": "The choice of p follows C. The dimension follows the prefactor c. Two alternative bounds recorded."
+    }
+  ]
+}

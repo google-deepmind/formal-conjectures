@@ -1,0 +1,61 @@
+{
+  "file": "batches/015/Digits.lean",
+  "targets": [
+    "Digits.density",
+    "Digits.small",
+    "Digits.add_val",
+    "Digits.no_wrap",
+    "Digits.split_sum",
+    "Digits.unique",
+    "Digits.weighted",
+    "Digits.cube"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "ef29e06c3643ad36528139033cffc41a1dae8ee5b205e168c0e30534cb350d1f",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Digits.density' depends on axioms: [propext, Quot.sound]\n'Digits.small' depends on axioms: [propext, Quot.sound]\n'Digits.add_val' depends on axioms: [propext, Quot.sound]\n'Digits.no_wrap' depends on axioms: [propext, Quot.sound]\n'Digits.split_sum' depends on axioms: [propext, Quot.sound]\n'Digits.unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Digits.weighted' depends on axioms: [propext, Quot.sound]\n'Digits.cube' depends on axioms: [propext, Quot.sound]\nDigits.density {p L : Nat} (hL : 2 ≤ L) (hp : p < (L + 1) * (L + 1)) : p < 9 * (Digits.width L * Digits.width L)\n'Digits.density' depends on axioms: [propext, Quot.sound]\nDigits.small {L : Nat} (x y : Nat) (hx : x < Digits.width L) (hy : y < Digits.width L) : x + y < L\n'Digits.small' depends on axioms: [propext, Quot.sound]\nDigits.add_val {L : Nat} (a b : Digits.Pair L) : Digits.val a + Digits.val b = L * (a.hi + b.hi) + (a.lo + b.lo)\n'Digits.add_val' depends on axioms: [propext, Quot.sound]\nDigits.no_wrap {p L : Nat} (hp : L * L ≤ p) (a b : Digits.Pair L) : Digits.val a + Digits.val b < p\n'Digits.no_wrap' depends on axioms: [propext, Quot.sound]\nDigits.split_sum {p L : Nat} (hp : L * L ≤ p) (a b c d : Digits.Pair L)\n  (h : (Digits.val a + Digits.val b) % p = (Digits.val c + Digits.val d) % p) :\n  a.hi + b.hi = c.hi + d.hi ∧ a.lo + b.lo = c.lo + d.lo\n'Digits.split_sum' depends on axioms: [propext, Quot.sound]\nDigits.unique {p L : Nat} (hp : L * L ≤ p) (a b : Digits.Pair L) (h : Digits.val a % p = Digits.val b % p) : a = b\n'Digits.unique' depends on axioms: [propext, Classical.choice, Quot.sound]\nDigits.weighted {p L : Nat} (hp : L * L ≤ p) {a b c d : Digits.Pair L} (h : Digits.Face p a b c d) (r : Nat) :\n  a.hi * r + d.hi * r = b.hi * r + c.hi * r\n'Digits.weighted' depends on axioms: [propext, Quot.sound]\nDigits.cube {p L : Nat} (hp : L * L ≤ p) (x : Fin 8 → Digits.Pair L) (h0 : Digits.Face p (x 0) (x 1) (x 2) (x 3))\n  (h4 : Digits.Face p (x 4) (x 5) (x 6) (x 7)) (h1 : Digits.Face p (x 1) (x 3) (x 5) (x 7))\n  (h2 : Digits.Face p (x 2) (x 3) (x 6) (x 7)) (y r s t : Nat) :\n  (x 0).hi * y + (x 3).hi * (y + r + s) + (x 5).hi * (y + r + t) + (x 6).hi * (y + s + t) =\n    (x 1).hi * (y + r) + (x 2).hi * (y + s) + (x 4).hi * (y + t) + (x 7).hi * (y + r + s + t)\n'Digits.cube' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Digits.density": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Digits.small": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Digits.add_val": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Digits.no_wrap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Digits.split_sum": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Digits.unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Digits.weighted": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Digits.cube": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

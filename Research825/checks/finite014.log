@@ -1,0 +1,25 @@
+071 N, raw cap, best (cap, cutoff, min left, tail capacity) 100 1 (1, 1, 100, 194)
+071 N, raw cap, best (cap, cutoff, min left, tail capacity) 500 2 (1, 2, 250, 441)
+071 N, raw cap, best (cap, cutoff, min left, tail capacity) 5000 2 (1, 3, 1666, 3081)
+071 N, raw cap, best (cap, cutoff, min left, tail capacity) 100000 2 (1, 5, 26666, 53273)
+071 N, raw cap, best (cap, cutoff, min left, tail capacity) 1000000 2 (2, 1, 1000000, 2932204)
+073 I lower, Mg upper, Q lower (scaled by 10^8) 35934480 456469609 14744522
+072 x, Y(x) 11 13
+072 x, Y(x) 13 21
+072 x, Y(x) 17 25
+072 x, Y(x) 19 33
+072 x, Y(x) 23 39
+072 x, Y(x) 29 45
+072 x, Y(x) 31 57
+072 profiles, trap (x,y,shift,size,plain,rainbow) 50400 (23, 29, 30, 7, 2, 1)
+074 quadratic omission tests 660
+074 primes in (10000,12000], inert, forced outliers 209 105 100
+074 toy stage N, frozen primes, bases 30 25 27
+074 toy stage N, frozen primes, bases 100 79 72
+074 toy stage N, frozen primes, bases 300 211 139
+075 ball n, r, log-size floor lower bound, numerator surplus 1000000 1000 11401 84807
+075 conditional parity tests 2002
+075 radius-one ball n, tenfold size, maximal affine dimension 11 2047 10
+075 radius-one ball n, tenfold size, maximal affine dimension 12 4083 10
+075 radius-one ball n, tenfold size, maximal affine dimension 15 30827 10
+075 nonempty downsets, dimension five 7580

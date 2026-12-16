@@ -1,0 +1,21 @@
+076 dimension, # distinct hole sets, guaranteed dimensions by size 0 1 [0, 0]
+076 dimension, # distinct hole sets, guaranteed dimensions by size 1 2 [0, 0, 1]
+076 dimension, # distinct hole sets, guaranteed dimensions by size 2 5 [0, 0, 1, 2, 2]
+076 dimension, # distinct hole sets, guaranteed dimensions by size 3 23 [0, 0, 1, 2, 2, 3, 3, 3, 3]
+076 dimension, # distinct hole sets, guaranteed dimensions by size 4 880 [0, 0, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4]
+077 graph label fibre checks 6561
+077 normalized complements in dimension 4, K, covers 1 1
+077 normalized complements in dimension 4, K, covers 2 6561
+077 normalized complements in dimension 4, K, covers 3 14641
+078 dimension, colours, exact covering radius, codimension obstruction 1 2 0 1
+078 dimension, colours, exact covering radius, codimension obstruction 4 8 1 2
+078 dimension, colours, exact covering radius, codimension obstruction 16 32 6 4
+080/081 s, p, |S|, U^(2^k) 2 5 1 1/625
+080/081 s, p, |S|, U^(2^k) 2 11 4 64/14641
+080/081 s, p, |S|, U^(2^k) 2 29 9 1089/707281
+080 p, (A,B,b) covered, rank 0/1/2 maxima 5 1953125 [1, 1, 1]
+080/081 s, p, |S|, U^(2^k) 3 5 1 1/3125
+081 p, two-coordinate differenced upper bound 5 81/625
+080 p, (A,B,b) covered, rank 0/1/2 maxima 11 2357947691 [4, 8, 16]
+080/081 s, p, |S|, U^(2^k) 3 11 4 100/161051
+081 p, two-coordinate differenced upper bound 11 961/14641

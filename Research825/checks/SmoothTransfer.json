@@ -1,0 +1,34 @@
+{
+  "file": "batches/016/SmoothTransfer.lean",
+  "targets": [
+    "SmoothTransfer.small",
+    "SmoothTransfer.transfer",
+    "SmoothTransfer.reverse"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "fc430e31850269789bc1fc40d4b4665bcc499eb4bd680f94f33bba1dc4c3d806",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'SmoothTransfer.small' depends on axioms: [propext]\n'SmoothTransfer.transfer' depends on axioms: [propext, Quot.sound]\n'SmoothTransfer.reverse' depends on axioms: [propext, Quot.sound]\nSmoothTransfer.small (P : Nat → Prop) (a y : Nat) (ha : 0 < a) (h : a ≤ y) : SmoothTransfer.Smooth P y a\n'SmoothTransfer.small' depends on axioms: [propext]\nSmoothTransfer.transfer (P : Nat → Prop) (B : Nat → Nat) (mono : ∀ (i j : Nat), i ≤ j → B i ≤ B j)\n  (large : ∀ (t : Nat), ∃ u, ∀ (N : Nat), u ≤ N → t ≤ B N) (ext : SmoothTransfer.Pointwise P B) :\n  SmoothTransfer.Uniform P B\n'SmoothTransfer.transfer' depends on axioms: [propext, Quot.sound]\nSmoothTransfer.reverse (P : Nat → Prop) (B : Nat → Nat) (prime : ∀ (p a b : Nat), P p → p ∣ a * b → p ∣ a ∨ p ∣ b)\n  (unif : SmoothTransfer.Uniform P B) : SmoothTransfer.Pointwise P B\n'SmoothTransfer.reverse' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "SmoothTransfer.small": [
+      "propext"
+    ],
+    "SmoothTransfer.transfer": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SmoothTransfer.reverse": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

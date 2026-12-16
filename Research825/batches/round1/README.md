@@ -1,0 +1,11 @@
+# Audit of the remaining first-round batches
+
+[Ordered groups](queue.csv) · [Current state](../state.json) · [Current index](../../index.csv)
+
+The [batch 013 baseline](https://github.com/AItoBit/Formal-Conjectures-825/tree/99334678e2fc6cc6ebe299bda7ac8fd7bd497b39) left 735 distinct local IDs for this round. There were 667 pending and 68 earlier partial or first-pass records still due for a visit. This gives **147 groups of five**, batches 014 through 160. The snapshot is fixed. Follow the live state for the next group, especially if other work has settled an ID.
+
+The audit compared all 825 Lean signature excerpts character for character at their pinned line offsets, checked the git blob identities, and recorded a SHA-256 for each queued signature. It identified 53 value questions. For 479 queued statements the signature contains a name matching a preceding local definition, abbreviation, structure or inductive type. These are lexical matches. Imported names, namespace resolution and implicit parameters need a separate check. Same-module links let a researcher reuse definitions while tracking the different claims independently.
+
+On 16 December 2026 the public GitHub search sampled 708 distinct pull requests across 12 directory queries. Each query matched a quoted directory path in the body, sorted by most recently updated, with at most 100 results per directory. The [snapshot](leads.json) records the queries, result counts and candidate numbers. A hit requires the literal module path or a qualified inventory name at least 12 characters long in the body. There are leads for 255 queued IDs. A hit can concern another declaration in that module. A miss cannot establish novelty. The scan does not use or modify any private review queue.
+
+Run `python3 batches/round1/audit.py PATH_TO_SOURCE` from the project root using the extracted [pinned source](https://github.com/google-deepmind/formal-conjectures/tree/91804c04e56b45f7b1a8c398737b9df77a3118d8). This regenerates the ordering and checks the CSV against the saved search leads, [baseline labels](baseline.csv) and [round history](start.json). No queue changes occur. A source comparison is not a mathematical review. Per-ID work and its limitations belong in the numbered batches.
