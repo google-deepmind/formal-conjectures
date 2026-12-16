@@ -6,11 +6,11 @@
 |---:|---|---|
 | [220](220.md) | `AuslanderReiten.auslander_reiten.variants.commutative` | partial |
 | [221](221.md) | `AuslanderReiten.auslander_reiten.variants.local_free` | partial |
-| [222](222.md) | `BollobasEldridgeCatlinConjecture.bollobas_eldridge_catlin_conjecture` | pending |
-| [223](223.md) | `BurningNumberConjecture.burning_number_conjecture` | pending |
-| [224](224.md) | `CardinalityLindelof.HasGδSingletons.lindelof_card` | pending |
-| [225](225.md) | `CasasAlvero.casas_alvero_conjecture` | pending |
-| [226](226.md) | `CatchUp.value_of_even_mul_succ_self_div_two` | pending |
+| [222](222.md) | `BollobasEldridgeCatlinConjecture.bollobas_eldridge_catlin_conjecture` | partial |
+| [223](223.md) | `BurningNumberConjecture.burning_number_conjecture` | partial |
+| [224](224.md) | `CardinalityLindelof.HasGδSingletons.lindelof_card` | partial |
+| [225](225.md) | `CasasAlvero.casas_alvero_conjecture` | partial |
+| [226](226.md) | `CatchUp.value_of_even_mul_succ_self_div_two` | partial |
 | [227](227.md) | `ConjugacyClassSizes.conjClassSizes_iff_sym_three` | pending |
 | [228](228.md) | `CubicalGridTriangles.normalized_count_has_limit` | pending |
 | [229](229.md) | `DeGiorgi.DeGiorgi_le_eight` | pending |

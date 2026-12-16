@@ -1,0 +1,58 @@
+{
+  "file": "batches/035/Game35.lean",
+  "targets": [
+    "Game35.strictBoundary",
+    "Game35.reduce",
+    "Game35.sumErase",
+    "Game35.reach",
+    "Game35.topBand",
+    "Game35.flatDraw",
+    "Game35.exactDraw",
+    "Game35.beyond"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "0536f4b8fb49c9096e49869c9bd845ce35fc824860409622a8fe459543c6d958",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Game35.strictBoundary' does not depend on any axioms\n'Game35.reduce' depends on axioms: [propext, Quot.sound]\n'Game35.sumErase' depends on axioms: [propext, Quot.sound]\n'Game35.reach' depends on axioms: [propext, Quot.sound]\n'Game35.topBand' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Game35.flatDraw' depends on axioms: [propext]\n'Game35.exactDraw' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Game35.beyond' depends on axioms: [propext, Quot.sound]\nGame35.strictBoundary : Game35.gap 2 [2, 3] 2 = 0 ∧ Game35.gap 3 [1, 2, 3] 3 = 2 ∧ Game35.gap 2 [1, 2] 1 = 1\n'Game35.strictBoundary' does not depend on any axioms\nGame35.reduce (n : Nat) (s : List Nat) (a b : Nat) (first : Bool) (h : a ≤ b) (hf : first = true → a = b) :\n  Game35.full n s a b first = Game35.gap n s (b - a)\n'Game35.reduce' depends on axioms: [propext, Quot.sound]\nGame35.sumErase {s : List Nat} {x : Nat} (h : x ∈ s) : s.sum = x + (s.erase x).sum\n'Game35.sumErase' depends on axioms: [propext, Quot.sound]\nGame35.reach {s : List Nat} {x : Nat} {f : Nat → Nat} (hx : x ∈ s) (h : f x = 2) : Game35.best s f = 2\n'Game35.reach' depends on axioms: [propext, Quot.sound]\nGame35.topBand (n : Nat) (s : List Nat) (d m : Nat) (nd : s.Nodup) (hn : s.length ≤ n) (hm : m ∈ s) (lo : s.sum < d + m)\n  (hi : d < s.sum) : Game35.gap n s d = 2\n'Game35.topBand' depends on axioms: [propext, Classical.choice, Quot.sound]\nGame35.flatDraw (s : List Nat) (ne : s ≠ []) (f : Nat → Nat) (all : ∀ (x : Nat), x ∈ s → f x = 1) : Game35.best s f = 1\n'Game35.flatDraw' depends on axioms: [propext]\nGame35.exactDraw (n : Nat) (s : List Nat) (hn : s.length ≤ n) : Game35.gap n s s.sum = 1\n'Game35.exactDraw' depends on axioms: [propext, Classical.choice, Quot.sound]\nGame35.beyond (n : Nat) (s : List Nat) (d : Nat) (h : s.sum < d) : Game35.gap n s d = 0\n'Game35.beyond' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Game35.strictBoundary": [],
+    "Game35.reduce": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Game35.sumErase": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Game35.reach": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Game35.topBand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Game35.flatDraw": [
+      "propext"
+    ],
+    "Game35.exactDraw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Game35.beyond": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
