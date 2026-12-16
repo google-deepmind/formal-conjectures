@@ -23,8 +23,8 @@ public import FormalConjecturesUtil
 A Mersenne number is $M_n = 2^n - 1$. If $M_n$ is prime then $n$ is prime, so the interesting
 exponents are primes. It is not known whether infinitely many $M_p$ with $p$ prime are composite.
 This would follow from widely believed conjectures, for example from the infinitude of Sophie
-Germain primes congruent to $3 \pmod 4$: for such a prime $p$, the prime $2p + 1$ divides $M_p$
-and $M_p$ is composite.
+Germain primes $p > 3$ congruent to $3 \pmod 4$: for such a prime, the prime $2p + 1$ divides
+$M_p$ and $M_p$ is composite.
 
 The file `Wikipedia/Mersenne.lean` states that there are infinitely many Mersenne primes. This
 file states the separate question about composite values; both statements may be true.
