@@ -1,0 +1,22 @@
+345 bound, pair count, survivors after 4/8/12/16/20/22/26/30/34 moduli 25000 1875075000 [488911216, 39051123, 2018615, 73521, 2721, 487, 17, 0, 0]
+345 strict lower bound on oriented start 131885550209
+346 reduced-class experiment 8 364 256 0 2 4
+346 reduced-class experiment 16 4487 2048 0 5 7
+346 reduced-class experiment 32 57978 16384 0 4 12
+346 cubic prefix, final forced divisor, digits of shift 128 1811 402
+347 states, target assignments by halt symbol, labelled, orbits 1 [0, 0] 0 0
+347 states, target assignments by halt symbol, labelled, orbits 2 [4, 7] 348 174
+347 states, target assignments by halt symbol, labelled, orbits 3 [188, 250] 345360 86340
+347 states, target assignments by halt symbol, labelled, orbits 4 [15084, 18372] 490650048 40887504
+347 states, target assignments by halt symbol, labelled, orbits 5 [1963800, 2288832] 1059721182720 22077524640
+347 states, target assignments by halt symbol, labelled, orbits 6 [379995480, 431156400] 3320908296837120 13837117903488
+348 exception 3 (0, 0, 1, 2, 3, 2) 8260118345344 [(2, 7), (17, 1), (27653, 1), (137273, 1)] [27653]
+348 exception 3 (0, 0, 3, 2, 1, 2) 8260118345344 [(2, 7), (17, 1), (27653, 1), (137273, 1)] [27653]
+348 223 37 [('dc', 68), ('norm', 21), ('orbits', 700), ('psd', 36)]
+349 N, k, smaller, larger, total 64 11 0 2047 2048
+349 N, k, smaller, larger, total 64 13 5188 3003 8192
+349 N, k, smaller, larger, total 64 9 124 387 512
+349 N, k, smaller, larger, total 64 13 8191 0 8192
+349 simultaneous factorial support 100 18
+349 simultaneous factorial support 1000 123
+349 simultaneous factorial support 10000 958

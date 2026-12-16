@@ -47,11 +47,11 @@
 | [342](342.md) | `Brocard.brocard_conjecture` | partial |
 | [343](343.md) | `Brocard.brocard_conjecture.large_n` | partial |
 | [344](344.md) | `Buchi.buchi_problem` | partial |
-| [345](345.md) | `Buchi.buchi_problem_M5` | pending |
-| [346](346.md) | `Bunyakovsky.bunyakovsky_conjecture` | pending |
-| [347](347.md) | `BusyBeaver.BB_6` | pending |
-| [348](348.md) | `ButsonHadamardMatrix.butson_hadamard_fourth_roots_conjecture` | pending |
-| [349](349.md) | `CarmichaelTotient.charmichaelTotient` | pending |
+| [345](345.md) | `Buchi.buchi_problem_M5` | partial |
+| [346](346.md) | `Bunyakovsky.bunyakovsky_conjecture` | partial |
+| [347](347.md) | `BusyBeaver.BB_6` | partial |
+| [348](348.md) | `ButsonHadamardMatrix.butson_hadamard_fourth_roots_conjecture` | partial |
+| [349](349.md) | `CarmichaelTotient.charmichaelTotient` | partial |
 | [350](350.md) | `Catalan.pillais_conjecture` | pending |
 | [351](351.md) | `LebesgueNagell.lebesgue_nagell` | pending |
 | [352](352.md) | `CernyConjecture.cerny_conjecture` | pending |

@@ -1,0 +1,49 @@
+{
+  "file": "batches/059/Five59.lean",
+  "targets": [
+    "Five59.combine",
+    "Five59.remEq",
+    "Five59.table",
+    "Five59.small",
+    "Five59.upgrade",
+    "Five59.big"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "c46a92d63634cbe184e24ccb0dd2515552686a447c3176b61fcc9653e1d1737c",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Five59.combine' depends on axioms: [propext]\n'Five59.remEq' depends on axioms: [propext, Quot.sound]\n'Five59.table' depends on axioms: [propext, Quot.sound]\n'Five59.small' depends on axioms: [propext, Quot.sound]\n'Five59.upgrade' depends on axioms: [propext, Quot.sound]\n'Five59.big' depends on axioms: [propext, Quot.sound]\nFive59.combine (a i j k l : Int) (hi : a = 9 * i) (hj : a = 25 * j) (hk : a = 7 * k) (hl : a = 64 * l) :\n  a = 100800 * (-11 * i + 18 * j + k + 23 * l)\n'Five59.combine' depends on axioms: [propext]\nFive59.remEq (m : Nat) (h : 0 < m) (x : Int) : ↑↑(Five59.rem m h x) = x % ↑m\n'Five59.remEq' depends on axioms: [propext, Quot.sound]\nFive59.table (m : Nat) (h : 0 < m) {x a : Int} (r : Step58.Run 5 x a) :\n  Five59.Test m (Five59.rem m h x) (Five59.rem m h a)\n'Five59.table' depends on axioms: [propext, Quot.sound]\nFive59.small {x a : Int} (r : Step58.Run 5 x a) : a % 3 = 0 ∧ a % 5 = 0 ∧ a % 7 = 0 ∧ a % 8 = 0\n'Five59.small' depends on axioms: [propext, Quot.sound]\nFive59.upgrade (m : Nat) (k D z : Int) (hm : 0 < m) (hk : 0 < k) (hle : k ≤ 5) (hd : k ∣ ↑m) (hd' : D ∣ ↑m)\n  (h : ∀ (i j : Fin m), ↑↑i % k = z → Five59.delta i j % D = 0 → Five59.delta i j % ↑m = 0) {x a : Int}\n  (r : Step58.Run 5 x a) (ha : a % D = 0) (hz : 0 ≤ z) (hz' : z < k) : a % ↑m = 0\n'Five59.upgrade' depends on axioms: [propext, Quot.sound]\nFive59.big {x a : Int} (r : Step58.Run 5 x a) : a % 100800 = 0\n'Five59.big' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Five59.combine": [
+      "propext"
+    ],
+    "Five59.remEq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Five59.table": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Five59.small": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Five59.upgrade": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Five59.big": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
