@@ -1,0 +1,55 @@
+{
+  "file": "batches/067/Lift67.lean",
+  "targets": [
+    "Lift67.oneSquare",
+    "Lift67.productSquare",
+    "Lift67.regular",
+    "Lift67.sqrtOrder",
+    "Lift67.median",
+    "Lift67.criterion",
+    "Lift67.reduction"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "a3c7c5166889b37ed278662f8d6f82a11aded7930f29827174fa8d073934d8f4",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Lift67.oneSquare' depends on axioms: [propext, Quot.sound]\n'Lift67.productSquare' depends on axioms: [propext, Quot.sound]\n'Lift67.regular' depends on axioms: [propext, Quot.sound]\n'Lift67.sqrtOrder' depends on axioms: [propext, Quot.sound]\n'Lift67.median' depends on axioms: [propext, Quot.sound]\n'Lift67.criterion' depends on axioms: [propext, Quot.sound]\n'Lift67.reduction' depends on axioms: [propext, Quot.sound]\nLift67.oneSquare {a b c r s t : Nat} (hr : r * r = a * b + 1) (hs : s * s = a * c + 1) (ht : t * t = b * c + 1) :\n  a * Lift67.high a b c r s t + 1 = (a * t + r * s) * (a * t + r * s)\n'Lift67.oneSquare' depends on axioms: [propext, Quot.sound]\nLift67.productSquare {a b c r s t : Nat} (hr : r * r = a * b + 1) (hs : s * s = a * c + 1) (ht : t * t = b * c + 1) :\n  r * s * t * (r * s * t) = (a * b + 1) * (a * c + 1) * (b * c + 1)\n'Lift67.productSquare' depends on axioms: [propext, Quot.sound]\nLift67.regular {a b c r s t : Nat} (ha : 0 < a) (hb : 0 < b) (hr : r * r = a * b + 1) (hs : s * s = a * c + 1)\n  (ht : t * t = b * c + 1) : Lift67.Joins a b c (Lift67.high a b c r s t)\n'Lift67.regular' depends on axioms: [propext, Quot.sound]\nLift67.sqrtOrder {x y : Nat} (h : x * x ≤ y * y) : x ≤ y\n'Lift67.sqrtOrder' depends on axioms: [propext, Quot.sound]\nLift67.median {a b c r s t : Nat} (bc : b ≤ c) (hr : r * r = a * b + 1) (hs : s * s = a * c + 1)\n  (ht : t * t = b * c + 1) : a * b * c + b ≤ r * s * t\n'Lift67.median' depends on axioms: [propext, Quot.sound]\nLift67.criterion {a b c r s t d : Nat} (ab : a ≤ b) (bc : b ≤ c) (cd : c < d) (hr : r * r = a * b + 1)\n  (hs : s * s = a * c + 1) (ht : t * t = b * c + 1) :\n  d = Lift67.high a b c r s t ↔\n    Lift67.delta a b c d * Lift67.delta a b c d = 4 * ((a * b + 1) * (a * c + 1) * (b * c + 1))\n'Lift67.criterion' depends on axioms: [propext, Quot.sound]\nLift67.reduction {a b c r s t : Nat} (ab : a ≤ b) (bc : b ≤ c) (hr : r * r = a * b + 1) (hs : s * s = a * c + 1)\n  (ht : t * t = b * c + 1) :\n  (∀ (d : Nat), Lift67.Joins a b c d → d = Lift67.high a b c r s t) ↔\n    ∀ (d : Nat),\n      Lift67.Joins a b c d → Lift67.delta a b c d * Lift67.delta a b c d = 4 * ((a * b + 1) * (a * c + 1) * (b * c + 1))\n'Lift67.reduction' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Lift67.oneSquare": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Lift67.productSquare": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Lift67.regular": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Lift67.sqrtOrder": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Lift67.median": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Lift67.criterion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Lift67.reduction": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

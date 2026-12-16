@@ -87,11 +87,11 @@
 | [382](382.md) | `Dickson.generalized_twin_primes` | partial |
 | [383](383.md) | `Dickson.infinite_safe_primes` | partial |
 | [384](384.md) | `Dickson.infinite_cousin_primes` | partial |
-| [385](385.md) | `Dickson.infinite_sexy_primes` | pending |
-| [386](386.md) | `DiophantineTuple.hasUniqueExtension_of_forall` | pending |
-| [387](387.md) | `DiophantineTuple.rational_7_tuple` | pending |
-| [388](388.md) | `DirichletDivisorProblem.dirichlet_divisor_problem` | pending |
-| [389](389.md) | `PolyTime.isPolyTime_discreteLogDecision` | pending |
+| [385](385.md) | `Dickson.infinite_sexy_primes` | partial |
+| [386](386.md) | `DiophantineTuple.hasUniqueExtension_of_forall` | partial |
+| [387](387.md) | `DiophantineTuple.rational_7_tuple` | partial |
+| [388](388.md) | `DirichletDivisorProblem.dirichlet_divisor_problem` | partial |
+| [389](389.md) | `PolyTime.isPolyTime_discreteLogDecision` | partial |
 | [390](390.md) | `ElliottHalberstamConjecture.elliott_halberstam` | pending |
 | [391](391.md) | `EllipticCurveRank.RatEllipticCurve.half_rank_zero_and_half_rank_one` | pending |
 | [392](392.md) | `EllipticCurveRank.RatEllipticCurve.goldfeld_conjecture` | pending |

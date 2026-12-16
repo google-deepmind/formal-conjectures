@@ -1,0 +1,16 @@
+8 1572 173 4792 218 430 {2: 1073479763, 1: 1073479837}
+12 1143 107 3486 242 460 {2: 61917102323, 1: 61917102743}
+16 883 73 2780 239 493 {2: 1099511366543, 1: 1099511367197}
+24 662 46 2085 261 515 {1: 63403380703427, 2: 63403380703577}
+d cutoff, first r out, max b, max c 10000000000000000000000 1843 110888 111555
+pairs, seeds, iterates, regular larger extensions 17580 33917 139903 17580
+387 hypotenuse bound, raw pairs, survivors, clique counts 1..5 50000 126715240 10538 [15920, 8540, 128, 0, 0]
+example -1 1 50160/58081 -35880/72361 -14280/22201
+387 triangle squareclass product trivial, regular Counter({(True, True): 128})
+covariance checks 8400
+K 16 max |2S| in [a,a+1), a = 10 window energy in [b/1000,(b+1)/1000), b = 3412
+K 32 max |2S| in [a,a+1), a = 17 window energy in [b/1000,(b+1)/1000), b = 5176
+K 64 max |2S| in [a,a+1), a = 29 window energy in [b/1000,(b+1)/1000), b = 7227
+K 128 max |2S| in [a,a+1), a = 50 window energy in [b/1000,(b+1)/1000), b = 9154
+K 256 max |2S| in [a,a+1), a = 78 window energy in [b/1000,(b+1)/1000), b = 10441
+389 [('inside', 5775), ('invalid', 30599), ('no', 382692), ('outside', 4050), ('yes', 356033)]
