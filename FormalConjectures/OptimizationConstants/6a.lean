@@ -35,6 +35,8 @@ public import FormalConjecturesUtil
   [arXiv:2212.00658](https://arxiv.org/abs/2212.00658)
 - [L2023] Liu, J., *Improving the lower bound for the union-closed sets conjecture via
   conditionally IID coupling*. [arXiv:2306.08824](https://arxiv.org/abs/2306.08824)
+- [CS2026] Costa, M. and Sadhu, S., *An improved lower bound for the union-closed sets conjecture*.
+  [arXiv:2610.02295](https://arxiv.org/abs/2610.02295)
 -/
 
 @[expose] public section
@@ -83,9 +85,11 @@ theorem c6a_lower_bound_intermediate : 0.38234 ≤ C6a := by
 theorem c6a_lower_bound : 0.38271 ≤ C6a := by
   sorry
 
-/-- Can the best known lower bound $0.38271$ of [L2023] be improved? -/
-@[category research open, question, AMS 5]
-theorem c6a_lower_bound_improved : 0.38272 < C6a := by
-  sorry
+/-- The lower bound $0.38271$ of [L2023] can be improved to $6201 / 16201 \approx 0.382754 > 0.38272$
+via a mixed independent / conditionally i.i.d. cubic coupling $K(u, v) = uv + u^2(1-u)v^2(1-v)$
+(cf. also [CS2026]). -/
+@[category research solved, question, AMS 5]
+theorem c6a_lower_bound_improved : 0.38272 < C6a :=
+  UnionClosedEntropy.c6a_gt_038272
 
 end Constant6a
