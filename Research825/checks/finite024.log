@@ -1,0 +1,32 @@
+122 n, Q, modulus, positive aliases, full tail 5 10 1 110 110
+122 n, Q, modulus, positive aliases, full tail 6 4 3 174 496
+122 n, Q, modulus, positive aliases, full tail 7 40 3 1550 4168
+122 n, Q, modulus, positive aliases, full tail 8 92 6 5852 14160
+122 n, Q, modulus, positive aliases, full tail 9 352 6 63606 170780
+row, diagonal, dual, log error, gap 1.1988476859530926e-06 6.922808414939351e-07 1.9440010225998425 4.7569220920036004e-21 1.0001005189346739e-11
+123 rational comparisons passed
+124 n, labelled, group, orbit sizes 5 10 800 [10]
+124 n, labelled, group, orbit sizes 7 28 2352 [28]
+124 n, labelled, group, orbit sizes 11 88 9680 [88]
+124 n, labelled, group, orbit sizes 13 4524 16224 [104, 1352, 2028, 1014, 26]
+124 symmetric CRT boards at 35 21952
+125 seed mod-4 counts [(1, 829), (2, 243), (3, 975)]
+125 D, d, t, variables 1 107 105 11235
+125 D, d, t, variables 5 739 103 408807
+125 D, d, t, variables 25 3355443299 91268059 8930098216188760041
+126 d, min defect, number of minimizing cycles 3 2 2
+126 d, min defect, number of minimizing cycles 5 4 16
+126 d, min defect, number of minimizing cycles 7 3 36
+126 d, min defect, number of minimizing cycles 9 5 288
+126 n, fourth roots, min recurrence errors 3 4 2
+126 n, fourth roots, min recurrence errors 5 56 2
+126 n, fourth roots, min recurrence errors 7 1072 3
+126 n, fourth roots, min recurrence errors 9 33616 3
+126 n, errors, modulus, best prediction misses 81 5 3 52
+126 n, errors, modulus, best prediction misses 81 5 9 65
+126 n, errors, modulus, best prediction misses 243 6 3 160
+126 n, errors, modulus, best prediction misses 243 6 9 209
+126 n, errors, modulus, best prediction misses 729 7 3 484
+126 n, errors, modulus, best prediction misses 729 7 9 641
+126 n, errors, modulus, best prediction misses 2187 8 3 1456
+126 n, errors, modulus, best prediction misses 2187 8 9 1937

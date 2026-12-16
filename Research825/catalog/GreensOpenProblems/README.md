@@ -125,9 +125,9 @@
 | [119](119.md) | `Green92.green_92` | partial |
 | [120](120.md) | `Green96.green_96` | partial |
 | [121](121.md) | `Green96.green_96.variants.finite_union_independent` | partial |
-| [122](122.md) | `Green97.green_97` | pending |
-| [123](123.md) | `Green97.green_97.variants.alpha` | pending |
-| [124](124.md) | `Green97.green_97.variants.toroidal` | pending |
-| [125](125.md) | `Green98.green_98.variants.order` | pending |
-| [126](126.md) | `Green100.green_100.variants.higman_isSofic` | pending |
+| [122](122.md) | `Green97.green_97` | partial |
+| [123](123.md) | `Green97.green_97.variants.alpha` | partial |
+| [124](124.md) | `Green97.green_97.variants.toroidal` | partial |
+| [125](125.md) | `Green98.green_98.variants.order` | partial |
+| [126](126.md) | `Green100.green_100.variants.higman_isSofic` | partial |
 | [127](127.md) | `Green100.green_100.variants.higman_isHyperlinear` | pending |

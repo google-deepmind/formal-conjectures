@@ -1,0 +1,54 @@
+{
+  "file": "batches/024/Torus24.lean",
+  "targets": [
+    "Torus24.capacity",
+    "Torus24.reaches",
+    "Torus24.lift",
+    "Torus24.fibre",
+    "Torus24.base",
+    "Torus24.factor"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "e605cfd2b52894e69c7ad8895638930e4c15e30a3e7682bcacdbb3492b71ee9e",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Torus24.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Torus24.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Torus24.lift' depends on axioms: [propext, Quot.sound]\n'Torus24.fibre' depends on axioms: [propext, Quot.sound]\n'Torus24.base' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Torus24.factor' depends on axioms: [propext, Classical.choice, Quot.sound]\nTorus24.capacity (f : Nat → Nat) (k : Nat) (B : List Nat) (hi : ∀ (i j : Nat), i < k → j < k → f i = f j → i = j)\n  (hB : ∀ (i : Nat), i < k → f i ∈ B) : k ≤ B.length\n'Torus24.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]\nTorus24.reaches {n : Nat} {f : Nat → Int} (hn : 0 < n) (h : Torus24.Distinct n f) (t : Int) : ∃ i, i < n ∧ ↑n ∣ f i - t\n'Torus24.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]\nTorus24.lift {m n : Nat} (hm : 0 < m) (g : Nat → Int) (f : Nat → Nat → Int) (low : Torus24.Distinct m g)\n  (high : ∀ (i : Nat), i < m → Torus24.Distinct n (f i)) : Torus24.Blocks m n fun i a => g i + ↑m * f i a\n'Torus24.lift' depends on axioms: [propext, Quot.sound]\nTorus24.fibre {m n : Nat} (g : Nat → Int) (f : Nat → Nat → Int) (h : Torus24.Blocks m n fun i a => g i + ↑m * f i a)\n  (i : Nat) (hi : i < m) : Torus24.Distinct n (f i)\n'Torus24.fibre' depends on axioms: [propext, Quot.sound]\nTorus24.base {m n : Nat} (hn : 0 < n) (g : Nat → Int) (f : Nat → Nat → Int)\n  (h : Torus24.Blocks m n fun i a => g i + ↑m * f i a) : Torus24.Distinct m g\n'Torus24.base' depends on axioms: [propext, Classical.choice, Quot.sound]\nTorus24.factor {m n : Nat} (hm : 0 < m) (hn : 0 < n) (p : Nat → Int) (q : Nat → Nat → Int) :\n  Torus24.board m n p q ↔ Torus24.torus m p ∧ ∀ (i : Nat), i < m → Torus24.torus n (q i)\n'Torus24.factor' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Torus24.capacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Torus24.reaches": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Torus24.lift": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Torus24.fibre": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Torus24.base": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Torus24.factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
