@@ -51,8 +51,10 @@ theorem erdos_873 : ∀ᵉ (a : ℕ → ℕ) (ε > (0 : ℝ)), 0 < a 0 → Stric
 The paper states (2), (3), and then conjectures an all-X strengthening of (3).
 -/
 
+set_option linter.style.formal_proof_palomar false in
 /-- The upper bound (2). -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/Erdos873_TripleUpper/Bridge_Erdos873_TripleUpper.lean"]
 theorem erdos_873.variants.triple_upper_bound :
     ∃ C : ℝ, 0 < C ∧
       ∀ (a : ℕ → ℕ), 0 < a 0 → StrictMono a →
