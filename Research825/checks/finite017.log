@@ -1,0 +1,47 @@
+087 upper endpoint, odd primes, odd Omega(p-1), squarefree odd, squarefree even 100000 9591 4730 1785 1813
+087 upper endpoint, odd primes, odd Omega(p-1), squarefree odd, squarefree even 200000 8392 4243 1615 1545
+087 upper endpoint, odd primes, odd Omega(p-1), squarefree odd, squarefree even 300000 8013 3997 1469 1539
+087 upper endpoint, odd primes, odd Omega(p-1), squarefree odd, squarefree even 400000 7863 3965 1503 1442
+087 upper endpoint, odd primes, odd Omega(p-1), squarefree odd, squarefree even 500000 7678 3868 1461 1429
+087 upper endpoint, odd primes, odd Omega(p-1), squarefree odd, squarefree even 600000 7560 3823 1459 1361
+087 upper endpoint, odd primes, odd Omega(p-1), squarefree odd, squarefree even 700000 7445 3646 1378 1399
+087 upper endpoint, odd primes, odd Omega(p-1), squarefree odd, squarefree even 800000 7408 3760 1408 1374
+087 upper endpoint, odd primes, odd Omega(p-1), squarefree odd, squarefree even 900000 7323 3680 1399 1328
+087 upper endpoint, odd primes, odd Omega(p-1), squarefree odd, squarefree even 1000000 7224 3616 1365 1324
+087 logarithmic exponent upper bound 107/4
+087 toy even and odd supports 9464 9464
+088 exhaustive (N,A,M,q) cases 48884
+088 M, s(M) [(8, 4), (16, 7), (24, 10), (32, 10), (40, 12), (48, 14), (56, 15), (64, 16)]
+088 N, size, steps, guaranteed multiplicity, qualifying roots 1600 1200 2 59 38
+088 N, size, steps, guaranteed multiplicity, qualifying roots 102400 76800 4 4235 307
+088 N, size, steps, guaranteed multiplicity, qualifying roots 1048576 786432 29 38609 988
+089 right endpoint cutoff, positive sums, failing gaps in upper half, widest (length,end) 1000000 216341 69445 (35, 685576)
+089 right endpoint cutoff, positive sums, failing gaps in upper half, widest (length,end) 10000000 1985459 364069 (50, 9565594)
+089 R,Q,J, covered tenths, total tenths, integrated hits in tenths 4096 64 16 294344 2621440 315392
+089 R,Q,J, covered tenths, total tenths, integrated hits in tenths 262144 512 64 283018794 1342177280 317275154
+089 R,Q,J, covered tenths, total tenths, integrated hits in tenths 16777216 4096 256 256100993882 687194767360 322323873792
+089 J,T,D,theta numerator and denominator, near pairs, cap 16 8 2 0 1 200 524
+089 J,T,D,theta numerator and denominator, near pairs, cap 16 8 2 1 2 198 524
+089 J,T,D,theta numerator and denominator, near pairs, cap 16 8 2 37 71 198 524
+089 J,T,D,theta numerator and denominator, near pairs, cap 64 16 4 0 1 1842 4780
+089 J,T,D,theta numerator and denominator, near pairs, cap 64 16 4 1 2 1818 4780
+089 J,T,D,theta numerator and denominator, near pairs, cap 64 16 4 37 71 1814 4780
+089 J,T,D,theta numerator and denominator, near pairs, cap 256 32 8 0 1 15568 44688
+089 J,T,D,theta numerator and denominator, near pairs, cap 256 32 8 1 2 15476 44688
+089 J,T,D,theta numerator and denominator, near pairs, cap 256 32 8 37 71 15410 44688
+090 e, missing strict three-square targets 1 0
+090 e, missing strict three-square targets 2 8
+090 e, missing strict three-square targets 3 0
+090 e, missing strict three-square targets 4 0
+090 pairs, asymptotic orbit obstructions 1044 272
+091 p,k,e=1 sizes, sufficient inequalities 3 2 [5, 15, 27] 18
+091 p,k,e=1 sizes, sufficient inequalities 5 3 [25, 265, 625] 17
+091 p,k,e=1 sizes, sufficient inequalities 5 4 [7, 28, 84, 210, 450, 845, 1415, 2105, 2765, 3125] 27
+091 p,k,e=1 sizes, sufficient inequalities 7 4 [25, 301, 2233, 9352, 15967, 16807] 27
+091 p, affine worst length 3 3
+091 p, affine worst length 5 10
+091 p, affine worst length 7 21
+091 p, C, last excluded e by affine zero counting, target degree 101 1 50 5000
+091 p, C, last excluded e by affine zero counting, target degree 101 2 25 2500
+091 p, C, last excluded e by affine zero counting, target degree 101 3 16 1600
+091 p, C, last excluded e by affine zero counting, target degree 101 7 7 700

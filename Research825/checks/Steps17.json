@@ -1,0 +1,69 @@
+{
+  "file": "batches/017/Steps17.lean",
+  "targets": [
+    "Steps17.tangent",
+    "Steps17.minimum",
+    "Steps17.parts",
+    "Steps17.charge",
+    "Steps17.supersaturation",
+    "Steps17.square_spec",
+    "Steps17.square_cap",
+    "Steps17.aggregate",
+    "Steps17.transfer"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "3b10e404b59d0640e560a4463b0cceedbaea7bee77fdbc83dd3c60223f045336",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Steps17.tangent' depends on axioms: [propext, Quot.sound]\n'Steps17.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Steps17.parts' depends on axioms: [propext, Quot.sound]\n'Steps17.charge' depends on axioms: [propext, Quot.sound]\n'Steps17.supersaturation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Steps17.square_spec' depends on axioms: [propext, Quot.sound]\n'Steps17.square_cap' depends on axioms: [propext, Quot.sound]\n'Steps17.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Steps17.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]\nSteps17.tangent (t d : Nat) : (2 * t + 1) * d ≤ d * d + t * (t + 1)\n'Steps17.tangent' depends on axioms: [propext, Quot.sound]\nSteps17.minimum {α : Type} (f : α → Nat) (L : List α) (ne : L ≠ []) : ∃ a, a ∈ L ∧ ∀ (b : α), b ∈ L → f a ≤ f b\n'Steps17.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]\nSteps17.parts {α : Type} (p : α → Bool) (L : List α) :\n  (List.filter p L).length + (List.filter (fun a => !p a) L).length = L.length\n'Steps17.parts' depends on axioms: [propext, Quot.sound]\nSteps17.charge {α : Type} (f g : α → Nat) (p : α → Bool) (d : Nat) (L : List α) (lo : ∀ (a : α), a ∈ L → d ≤ f a)\n  (mono : ∀ (a : α), g a ≤ f a) :\n  d * (List.filter p L).length + (List.map g (List.filter (fun a => !p a) L)).sum ≤ (List.map f L).sum\n'Steps17.charge' depends on axioms: [propext, Quot.sound]\nSteps17.supersaturation {α : Type} (R : α → α → Bool) (t D : Nat) (L : List α) (h : Steps17.Cap R L D) :\n  (2 * t + 1) * L.length ≤ Steps17.cost R L + D * (t * (t + 1))\n'Steps17.supersaturation' depends on axioms: [propext, Classical.choice, Quot.sound]\nSteps17.square_spec (x y : Nat) : Steps17.square x y = true ↔ ∃ r, x = y + r * r ∨ y = x + r * r\n'Steps17.square_spec' depends on axioms: [propext, Quot.sound]\nSteps17.square_cap {M D : Nat} (h : Steps17.IndependentBound M D) (L : List Nat) (inside : ∀ (a : Nat), a ∈ L → a < M) :\n  Steps17.Cap Steps17.square L D\n'Steps17.square_cap' depends on axioms: [propext, Quot.sound]\nSteps17.aggregate {M D : Nat} (h : Steps17.IndependentBound M D) (t : Nat) (rows : List (List Nat))\n  (inside : ∀ (L : List Nat), L ∈ rows → ∀ (a : Nat), a ∈ L → a < M) :\n  (2 * t + 1) * (List.map List.length rows).sum ≤\n    (List.map (Steps17.cost Steps17.square) rows).sum + rows.length * (D * (t * (t + 1)))\n'Steps17.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]\nSteps17.transfer {M D : Nat} (h : Steps17.IndependentBound M D) (t : Nat) (rows : List (List Nat))\n  (inside : ∀ (L : List Nat), L ∈ rows → ∀ (a : Nat), a ∈ L → a < M) (m E T : Nat)\n  (count : (List.map List.length rows).sum = M * m)\n  (upper : (List.map (Steps17.cost Steps17.square) rows).sum ≤ M * m + 2 * M * E) (num : rows.length ≤ T) :\n  2 * t * (M * m) ≤ 2 * M * E + T * (D * (t * (t + 1)))\n'Steps17.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Steps17.tangent": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Steps17.minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Steps17.parts": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Steps17.charge": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Steps17.supersaturation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Steps17.square_spec": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Steps17.square_cap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Steps17.aggregate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Steps17.transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

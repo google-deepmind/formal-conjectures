@@ -90,11 +90,11 @@
 | [084](084.md) | `Green60.green_60` | partial |
 | [085](085.md) | `Green61.green_61` | partial |
 | [086](086.md) | `Green62.green_62` | partial |
-| [087](087.md) | `Green64.green_64.variants.p_sub_one` | pending |
-| [088](088.md) | `Green65.green_65` | pending |
-| [089](089.md) | `Green66.green_66` | pending |
-| [090](090.md) | `Green67.green_67` | pending |
-| [091](091.md) | `Green67.green_67.variants.small_prime_linear` | pending |
+| [087](087.md) | `Green64.green_64.variants.p_sub_one` | external-positive |
+| [088](088.md) | `Green65.green_65` | external-positive |
+| [089](089.md) | `Green66.green_66` | partial |
+| [090](090.md) | `Green67.green_67` | partial |
+| [091](091.md) | `Green67.green_67.variants.small_prime_linear` | partial |
 | [092](092.md) | `Green68.green_68` | pending |
 | [093](093.md) | `Green68.green_68.variants.bounded_intersection` | pending |
 | [094](094.md) | `Green68.green_68.variants.f_four_little_o` | pending |
