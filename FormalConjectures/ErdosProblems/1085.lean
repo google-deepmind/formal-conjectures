@@ -49,7 +49,9 @@ theorem erdos_1085.variants.lower_d2 :
   sorry
 
 /-- Spencer, Szemerédi, and Trotter showed $f_2(n) = O(n^{4/3})$. -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000013&version=1"]
 theorem erdos_1085.variants.upper_d2 : (fun n ↦ (f 2 n : ℝ)) =O[atTop] (fun n ↦ (n : ℝ) ^ (4/3 : ℝ)) := by
   sorry
 
