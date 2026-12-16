@@ -86,6 +86,7 @@ private lemma card_le_f {n r k : ℕ} {H : Finset (Finset (Fin n))}
   simp [hH, hno]
 
 /-- The construction supported on a set of $rk - 1$ vertices. -/
+@[category API, AMS 5]
 private lemma clique_lower_bound {r n k : ℕ} (hr : 0 < r) (hk : 0 < k)
     (hrk : r * k - 1 ≤ n) : (r * k - 1).choose r ≤ f n r k := by
   obtain ⟨S, -, hS⟩ := Finset.exists_subset_card_eq (n := r * k - 1) (s := (Finset.univ : Finset (Fin n)))
@@ -121,6 +122,7 @@ private lemma clique_lower_bound {r n k : ℕ} (hr : 0 < r) (hk : 0 < k)
     omega
 
 /-- Count the edges meeting a fixed set of $k - 1$ vertices. -/
+@[category API, AMS 5]
 private lemma meeting_family_card {r n k : ℕ} {T : Finset (Fin n)} (hT : T.card = k - 1) :
     n.choose r - (n - k + 1).choose r ≤
       ((Finset.univ.powersetCard r).filter (fun e => (e ∩ T).Nonempty)).card := by
@@ -159,6 +161,7 @@ private lemma meeting_family_card {r n k : ℕ} {T : Finset (Fin n)} (hT : T.car
   omega
 
 /-- Disjoint edges meeting a fixed set must use distinct vertices of that set. -/
+@[category API, AMS 5]
 private lemma meeting_family_matching_free {r n k : ℕ} {T : Finset (Fin n)}
     (hT : T.card = k - 1) (hk : 0 < k) :
     ¬ ((Finset.univ.powersetCard r).filter (fun e => (e ∩ T).Nonempty)).HasHypergraphMatching k := by
