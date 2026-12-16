@@ -43,9 +43,9 @@ $1\leq i\leq n$, then $$\max_{x\in [-1,1]}\lvert P(x)\rvert >C.$$
 
 Yang [Ya26, Theorem 2.1] proved this, including repeated nodes, by taking $\rho=0$.
 -/
-@[category research solved, AMS 26 41]
+@[category research solved, question, AMS 26 41, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000011"]
 theorem erdos_1133 :
-    answer(True) ↔
     ∀ C > (0 : ℝ), ∃ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       ∀ x : Fin n → Icc (-1 : ℝ) 1,
         ∃ y : Fin n → Icc (-1 : ℝ) 1,
@@ -63,7 +63,8 @@ polynomial $P$ of degree $n$ such that $\lvert P(x_i)\rvert\leq 1$ for $1\leq i\
 $\max_{x\in [-1,1]}\lvert P(x)\rvert>C$. The robust interpolation statement above also implies
 this result. Erdős in [Er67] could not prove the robust statement even for $m=n$.
 -/
-@[category research solved, AMS 26 41]
+@[category research solved, AMS 26 41, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000011"]
 theorem erdos_1133.variants.weaker :
     ∀ C > (0 : ℝ), ∃ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       let m := ⌊(1 + ε) * (n : ℝ)⌋₊;

@@ -46,14 +46,16 @@ noncomputable def max013AffineTranslates (n : ℕ) : ℕ :=
       k = ((A ×ˢ A).filter (fun (x, y) ↦ x ≠ y ∧ x + 3 * (y - x) ∈ A)).card
   }
 
+def green_24.answer : ℕ → ℕ := sorry
+
 /--
 If $A$ is a set of $n$ integers, what is the maximum number of affine translates of the set
 $\lbrace 0,1,3 \rbrace$ that $A$ can contain?
 
 Conjectured in [Aa19] p.579: $\left(\frac{1}{3} + o(1)\right) n^2$.
 -/
-@[category research open, AMS 5 11]
-theorem green_24 : ∀ n, max013AffineTranslates n = (answer(sorry) : ℕ → ℕ) n := by
+@[category research open, question value, AMS 5 11]
+theorem green_24 : ∀ n, max013AffineTranslates n = green_24.answer n := by
   sorry
 
 /-  A collection of associated bounds and conjectured values. -/
@@ -76,12 +78,16 @@ noncomputable def gamma : ℝ :=
   limsup (fun n : ℕ => (max013AffineTranslates n : ℝ) / ((n : ℝ)^2)) atTop
 
 /-- Asymptotic upper bound (1.2) in [Aa19]. Named after Hardy and Littlewood [HaL28]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000085"]
 theorem upper_HL : gamma ≤ 3/4 := by
   sorry
 
 /-- Asymptotic lower bound (1.2) in [Aa19]. Named after Hardy and Littlewood [HaL28]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000085"]
 theorem lower_HL : gamma ≥ 1/12 := by
   sorry
 
