@@ -31,7 +31,10 @@ human-verified in two arXiv papers:
   (2026), giving $u(n) \ge n^{1.014114}/C$ for infinitely many $n$;
 * N. Alon, T. F. Bloom, W. T. Gowers, D. Litt, W. Sawin, A. Shankar, J. Tsimerman, V. Wang and
   M. Matchett Wood, [*Remarks on the disproof of the unit distance conjecture*](https://arxiv.org/abs/2605.20695)
-  (2026), giving the qualitative form $u(n) \ge n^{1+\varepsilon}$ for some $\varepsilon > 0$.
+  (2026), giving the qualitative form $u(n) \ge n^{1+\varepsilon}$ for some $\varepsilon > 0$;
+* J. Spencer, E. Szemerédi and W. T. Trotter, *Unit distances in the Euclidean plane*,
+  Graph Theory and Combinatorics (1984), 293–303;
+* [Tao's optimization constant 84a](https://teorth.github.io/optimizationproblems/constants/84a.html).
 
 This file records the main statement (`erdos_90`), the two constructive disproof variants, the
 logical implications between them, and the load-bearing reductions of Sawin's proof
@@ -71,6 +74,29 @@ This function is often denoted as $u(n)$ in combinatorics.
 noncomputable def maxUnitDistances (n : ℕ) : ℕ :=
   sSup (unitDistanceCounts n)
 
+/-- **Tao's optimization constant 84a / Erdős unit distance exponent**: the limit superior of
+`log u(n) / log n`, where `u(n)` is the maximum number of unit distances among `n` points. -/
+@[optimization_constant "84a"]
+noncomputable def unitDistanceExponent : ℝ :=
+  limsup (fun n : ℕ => Real.log (maxUnitDistances n : ℝ) / Real.log (n : ℝ)) atTop
+
+/-- A lower bound: Sawin's explicit construction gives `C84 ≥ 1.014114`. -/
+@[category research solved, AMS 52]
+theorem unitDistanceExponent_lower_bound : 1.014114 ≤ unitDistanceExponent := by
+  sorry
+
+/-- An upper bound: the Spencer–Szemerédi–Trotter bound gives `C84 ≤ 4 / 3`. -/
+@[category research solved, AMS 52]
+theorem unitDistanceExponent_upper_bound : unitDistanceExponent ≤ 4 / 3 := by
+  sorry
+
+def unitDistanceExponent_eq.answer : ℝ := sorry
+
+/-- What is the exact value of the unit distance exponent? -/
+@[category research open, question value, AMS 52]
+theorem unitDistanceExponent_eq :
+    unitDistanceExponent = unitDistanceExponent_eq.answer := by
+  sorry
 
 /--
 Does every set of $n$ distinct points in $\mathbb{R}^2$ contain at most
