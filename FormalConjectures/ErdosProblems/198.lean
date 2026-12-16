@@ -32,6 +32,7 @@ open Function Set Nat
 
 namespace Erdos198
 
+set_option linter.style.formal_proof_palomar false in
 /-- Let $V$ be a vector space over the rationals and let $k$ be a fixed
 positive integer. Then there is a set $X_k \subseteq V$ such that $X_k$ meets
 every infinite arithmetic progression in $V$ but $X_k$ intersects every
@@ -39,7 +40,8 @@ $k$-element arithmetic progression in at most two points.
 
 At the end of [Ba75] the author claims that by "slightly modifying the method of [his proof]", one
 can prove this. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/5a3666e884a501841409358918e95edb4d94abdd/proofs/Erdos198_Baumgartner/Bridge_Erdos198_Baumgartner.lean"]
 lemma baumgartner_strong (V : Type*) [AddCommGroup V] [Module ℚ V] (k : ℕ) :
     ∃ X : Set V,
       (∀ Y, Y.IsAPOfLength ⊤ → (X ∩ Y).Nonempty) ∧
