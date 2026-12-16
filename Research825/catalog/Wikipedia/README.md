@@ -57,11 +57,11 @@
 | [352](352.md) | `CernyConjecture.cerny_conjecture` | partial |
 | [353](353.md) | `ChebyshevBias.rubinstein_sarnak_unconditional_chebyshev_bias` | partial |
 | [354](354.md) | `ChebyshevBias.rubinstein_sarnak_unconditional_chebyshev_bias.variants.general_modulus` | partial |
-| [355](355.md) | `ChowlaLiouvilleConjecture.chowla_liouville_conjecture` | pending |
-| [356](356.md) | `ClassNumberProblem.class_number_problem` | pending |
-| [357](357.md) | `CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture` | pending |
-| [358](358.md) | `CohenLenstraHeuristics.cohen_lenstra_real_quadratic_p_sylow_conjecture` | pending |
-| [359](359.md) | `CollatzConjecture.collatz_conjecture` | pending |
+| [355](355.md) | `ChowlaLiouvilleConjecture.chowla_liouville_conjecture` | partial |
+| [356](356.md) | `ClassNumberProblem.class_number_problem` | partial |
+| [357](357.md) | `CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture` | partial |
+| [358](358.md) | `CohenLenstraHeuristics.cohen_lenstra_real_quadratic_p_sylow_conjecture` | partial |
+| [359](359.md) | `CollatzConjecture.collatz_conjecture` | partial |
 | [360](360.md) | `CollatzConjecture.not_isMCycle_101` | pending |
 | [361](361.md) | `CollatzConjecture.no_nontrivial_collatz_cycles` | pending |
 | [362](362.md) | `ColossallyAbundantNumber.alaoglu_erdos_colossally_abundant_prime_ratio_conjecture` | pending |

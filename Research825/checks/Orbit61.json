@@ -1,0 +1,91 @@
+{
+  "file": "batches/061/Orbit61.lean",
+  "targets": [
+    "Orbit61.oneSlope",
+    "Orbit61.lower",
+    "Orbit61.autoSlope",
+    "Orbit61.liftDrop",
+    "Orbit61.append",
+    "Orbit61.shortcut",
+    "Orbit61.simulated",
+    "Orbit61.tracking",
+    "Orbit61.scaledStep",
+    "Orbit61.affine",
+    "Orbit61.ordinaryAffine",
+    "Orbit61.cylinder",
+    "Orbit61.staysPositive",
+    "Orbit61.descent",
+    "Orbit61.class27"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "514f46150e82289b92388c90d04930abf8fa2d3f72862c9b765534d416f88633",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Orbit61.oneSlope' depends on axioms: [propext, Quot.sound]\n'Orbit61.lower' depends on axioms: [propext, Quot.sound]\n'Orbit61.autoSlope' depends on axioms: [propext, Quot.sound]\n'Orbit61.liftDrop' depends on axioms: [propext, Quot.sound]\n'Orbit61.append' does not depend on any axioms\n'Orbit61.shortcut' depends on axioms: [propext]\n'Orbit61.simulated' depends on axioms: [propext, Quot.sound]\n'Orbit61.tracking' depends on axioms: [propext, Quot.sound]\n'Orbit61.scaledStep' depends on axioms: [propext, Quot.sound]\n'Orbit61.affine' depends on axioms: [propext, Quot.sound]\n'Orbit61.ordinaryAffine' depends on axioms: [propext, Quot.sound]\n'Orbit61.cylinder' depends on axioms: [propext, Quot.sound]\n'Orbit61.staysPositive' depends on axioms: [propext, Quot.sound]\n'Orbit61.descent' depends on axioms: [propext, Quot.sound]\n'Orbit61.class27' depends on axioms: [propext, Quot.sound]\nOrbit61.oneSlope (x : Nat) : 3 ^ (x % 2) * x ≤ 2 * Orbit61.T x\n'Orbit61.oneSlope' depends on axioms: [propext, Quot.sound]\nOrbit61.lower (k x : Nat) : 3 ^ Orbit61.odds k x * x ≤ 2 ^ k * Orbit61.run Orbit61.T k x\n'Orbit61.lower' depends on axioms: [propext, Quot.sound]\nOrbit61.autoSlope {k x : Nat} (h : Orbit61.run Orbit61.T k x < x) : 3 ^ Orbit61.odds k x < 2 ^ k\n'Orbit61.autoSlope' depends on axioms: [propext, Quot.sound]\nOrbit61.liftDrop {k x : Nat} (h : Orbit61.run Orbit61.T k x < x) (q : Nat) :\n  Orbit61.run Orbit61.C (k + Orbit61.odds k x) (x + 2 ^ k * q) < x + 2 ^ k * q\n'Orbit61.liftDrop' depends on axioms: [propext, Quot.sound]\nOrbit61.append (f : Nat → Nat) (k l x : Nat) : Orbit61.run f (k + l) x = Orbit61.run f l (Orbit61.run f k x)\n'Orbit61.append' does not depend on any axioms\nOrbit61.shortcut (x : Nat) : Orbit61.T x = if x % 2 = 0 then x / 2 else (3 * x + 1) / 2\n'Orbit61.shortcut' depends on axioms: [propext]\nOrbit61.simulated (x : Nat) : Orbit61.run Orbit61.C (1 + x % 2) x = Orbit61.T x\n'Orbit61.simulated' depends on axioms: [propext, Quot.sound]\nOrbit61.tracking (k x : Nat) : Orbit61.run Orbit61.C (k + Orbit61.odds k x) x = Orbit61.run Orbit61.T k x\n'Orbit61.tracking' depends on axioms: [propext, Quot.sound]\nOrbit61.scaledStep (x k q : Nat) : Orbit61.T (x + 2 ^ (k + 1) * q) = Orbit61.T x + 2 ^ k * (3 ^ (x % 2) * q)\n'Orbit61.scaledStep' depends on axioms: [propext, Quot.sound]\nOrbit61.affine (k x q : Nat) :\n  Orbit61.odds k (x + 2 ^ k * q) = Orbit61.odds k x ∧\n    Orbit61.run Orbit61.T k (x + 2 ^ k * q) = Orbit61.run Orbit61.T k x + 3 ^ Orbit61.odds k x * q\n'Orbit61.affine' depends on axioms: [propext, Quot.sound]\nOrbit61.ordinaryAffine (k x q : Nat) :\n  Orbit61.run Orbit61.C (k + Orbit61.odds k x) (x + 2 ^ k * q) = Orbit61.run Orbit61.T k x + 3 ^ Orbit61.odds k x * q\n'Orbit61.ordinaryAffine' depends on axioms: [propext, Quot.sound]\nOrbit61.cylinder {k x : Nat} (drop : Orbit61.run Orbit61.T k x < x) (slope : 3 ^ Orbit61.odds k x ≤ 2 ^ k) (q : Nat) :\n  Orbit61.run Orbit61.C (k + Orbit61.odds k x) (x + 2 ^ k * q) < x + 2 ^ k * q\n'Orbit61.cylinder' depends on axioms: [propext, Quot.sound]\nOrbit61.staysPositive (k x : Nat) (h : 0 < x) : 0 < Orbit61.run Orbit61.C k x\n'Orbit61.staysPositive' depends on axioms: [propext, Quot.sound]\nOrbit61.descent :\n  (∀ (x : Nat), 0 < x → ∃ k, Orbit61.run Orbit61.C k x = 1) ↔ ∀ (x : Nat), 1 < x → ∃ k, Orbit61.run Orbit61.C k x < x\n'Orbit61.descent' depends on axioms: [propext, Quot.sound]\nOrbit61.class27 (q : Nat) : Orbit61.run Orbit61.C 96 (27 + 2 ^ 59 * q) = 23 + 3 ^ 37 * q\n'Orbit61.class27' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Orbit61.oneSlope": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Orbit61.lower": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Orbit61.autoSlope": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Orbit61.liftDrop": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Orbit61.append": [],
+    "Orbit61.shortcut": [
+      "propext"
+    ],
+    "Orbit61.simulated": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Orbit61.tracking": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Orbit61.scaledStep": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Orbit61.affine": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Orbit61.ordinaryAffine": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Orbit61.cylinder": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Orbit61.staysPositive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Orbit61.descent": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Orbit61.class27": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
