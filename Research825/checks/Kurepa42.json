@@ -1,0 +1,78 @@
+{
+  "file": "batches/042/Kurepa42.lean",
+  "targets": [
+    "Kurepa42.chain",
+    "Kurepa42.self",
+    "Kurepa42.stabilize",
+    "Kurepa42.four",
+    "Kurepa42.transport",
+    "Kurepa42.projection",
+    "Kurepa42.persists",
+    "Kurepa42.jump",
+    "Kurepa42.prefixTest",
+    "Kurepa42.endpoint",
+    "Kurepa42.first2048",
+    "Kurepa42.sieve",
+    "Kurepa42.excluded"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "d2256938a494d728b1adcd92a4a201799bbd8d0b84f66401503c655c9ce613b7",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Kurepa42.chain' depends on axioms: [propext]\n'Kurepa42.self' depends on axioms: [propext, Quot.sound]\n'Kurepa42.stabilize' depends on axioms: [propext]\n'Kurepa42.four' depends on axioms: [propext, Quot.sound]\n'Kurepa42.transport' depends on axioms: [propext]\n'Kurepa42.projection' depends on axioms: [propext]\n'Kurepa42.persists' depends on axioms: [propext]\n'Kurepa42.jump' depends on axioms: [propext]\n'Kurepa42.prefixTest' depends on axioms: [propext, Quot.sound]\n'Kurepa42.endpoint' depends on axioms: [propext]\n'Kurepa42.first2048' depends on axioms: [propext, Quot.sound]\n'Kurepa42.sieve' depends on axioms: [propext, Quot.sound]\n'Kurepa42.excluded' depends on axioms: [propext, Quot.sound]\nKurepa42.chain {m n : Nat} (h : m ≤ n) : Kurepa42.fac m ∣ Kurepa42.fac n\n'Kurepa42.chain' depends on axioms: [propext]\nKurepa42.self {m : Nat} (h : 0 < m) : m ∣ Kurepa42.fac m\n'Kurepa42.self' depends on axioms: [propext, Quot.sound]\nKurepa42.stabilize {d m n : Nat} (hd : d ∣ Kurepa42.fac m) (h : m ≤ n) : Kurepa42.left n % d = Kurepa42.left m % d\n'Kurepa42.stabilize' depends on axioms: [propext]\nKurepa42.four {n : Nat} (h : 4 ≤ n) : Kurepa42.left n % 4 = 2\n'Kurepa42.four' depends on axioms: [propext, Quot.sound]\nKurepa42.transport {d m n : Nat} (hd : d ∣ Kurepa42.fac m) (h : m ≤ n) : d ∣ Kurepa42.left n ↔ d ∣ Kurepa42.left m\n'Kurepa42.transport' depends on axioms: [propext]\nKurepa42.projection {m n : Nat} (h : m ≤ n) : (Kurepa42.fac m).gcd (Kurepa42.left n) = Kurepa42.g m\n'Kurepa42.projection' depends on axioms: [propext]\nKurepa42.persists {m n : Nat} (h : m ≤ n) : Kurepa42.g m ∣ Kurepa42.g n\n'Kurepa42.persists' depends on axioms: [propext]\nKurepa42.jump (n : Nat) : Kurepa42.g (n + 1) ∣ (n + 1) * Kurepa42.g n\n'Kurepa42.jump' depends on axioms: [propext]\nKurepa42.prefixTest {m n : Nat} (h : m ≤ n) (hm : 2 < m) (hn : Kurepa42.g n = 2) :\n  Kurepa42.g m = 2 ∧ Kurepa42.left m % m ≠ 0\n'Kurepa42.prefixTest' depends on axioms: [propext, Quot.sound]\nKurepa42.endpoint : Kurepa42.g 2048 = 2\n'Kurepa42.endpoint' depends on axioms: [propext]\nKurepa42.first2048 (n : Nat) (hn : 2 < n) (h : n ≤ 2048) : Kurepa42.g n = 2 ∧ Kurepa42.left n % n ≠ 0\n'Kurepa42.first2048' depends on axioms: [propext, Quot.sound]\nKurepa42.sieve {n N d : Nat} (hn : 2 < n) (hN : Kurepa42.g N = 2) (hd : 2 < d) (hfac : d ∣ Kurepa42.fac N)\n  (hnm : d ∣ n) : Kurepa42.left n % n ≠ 0\n'Kurepa42.sieve' depends on axioms: [propext, Quot.sound]\nKurepa42.excluded {n : Nat} (hn : 2 < n) (h : 2 < n.gcd (Kurepa42.fac 2048)) : Kurepa42.left n % n ≠ 0\n'Kurepa42.excluded' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Kurepa42.chain": [
+      "propext"
+    ],
+    "Kurepa42.self": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kurepa42.stabilize": [
+      "propext"
+    ],
+    "Kurepa42.four": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kurepa42.transport": [
+      "propext"
+    ],
+    "Kurepa42.projection": [
+      "propext"
+    ],
+    "Kurepa42.persists": [
+      "propext"
+    ],
+    "Kurepa42.jump": [
+      "propext"
+    ],
+    "Kurepa42.prefixTest": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kurepa42.endpoint": [
+      "propext"
+    ],
+    "Kurepa42.first2048": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kurepa42.sieve": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Kurepa42.excluded": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

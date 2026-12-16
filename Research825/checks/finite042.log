@@ -1,0 +1,26 @@
+257 distance histogram None None [1, 16, 128, 688, 2816, 9424, 27008, 68464, 143539, 228160, 262544, 214720, 88076, 2816, 176]
+257 distance histogram 0 0 [32, 512, 3840, 17920, 58240, 139776, 256256, 366080, 205920]
+257 distance histogram 1 2 [8, 128, 928, 4224, 14144, 38272, 88800, 183680, 270024, 260352, 145344, 37632, 5040]
+257 excluded Fourier patterns 31465
+[((False, False, 2), 1080), ((False, False, 4), 4740), ((False, False, 8), 4760), ((False, False, 16), 1230), ((False, True, 1), 6148), ((False, True, 2), 2700), ((True, False, 4), 6835), ((True, False, 8), 11185), ((True, False, 16), 12300), ((True, False, 32), 8071)]
+Normalized supports 279936
+first blocked [(10, 0), (10, 1), (10, 2), (0, 7), (2, 6), (2, 5), (2, 4), (2, 3)] 10 2 1
+first tight [(10, 0), (10, 1), (10, 2), (0, 7), (2, 6), (2, 5), (2, 4), (2, 3)] 10 2 1
+Counter({'guaranteed': 13114, 'odd extras': 3191, 'cores': 2055, 'blocked': 2, 'blocked at equality': 2, 'rescues': 2})
+odd primes tested 563
+D zeros [5, 557, 607]
+E zeros [107]
+W zeros [5, 13, 563]
+3 L D E W full and scalar-only residues (4, 1, 1, 1, 64, 73)
+5 L D E W full and scalar-only residues (34, 0, 2, 0, 314, 314)
+557 L D E W full and scalar-only residues (61794553469, 0, 321, 96, 78096059695, 67727538115)
+607 L D E W full and scalar-only residues (1439968810, 0, 187, 394, 96939548925, 87546310119)
+scalar-only cube failures 560
+scalar-only fourth-power successes [5]
+gcd checks 32768
+0 0 []
+34 61 [5]
+64 98 [5, 25, 125]
+314 57 [5, 25, 125, 625]
+264 resultants, maximum, first three 169 2850281210110945211709928415077840600814912866734000974760310463332495870541926135651630104171694651322552663149665775803056492649741506398205168932617913993129880097428159481558944899072 [((2, 2), 2), ((2, 3), 4), ((2, 4), 10)]
+264 primes, roots, short triples, sample 782 1562 9 [(11, 2, 4, 4), (11, 6, 4, 3), (11, 10, 3, 4), (37, 28, 8, 12), (41, 32, 8, 5), (103, 84, 12, 6), (103, 96, 6, 9), (163, 155, 7, 5), (389, 141, 9, 4)]
