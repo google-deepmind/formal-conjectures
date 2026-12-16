@@ -36,9 +36,6 @@ Vapnik–Chervonenkis (VC) dimension $d$ has a scheme of size $O(d)$.
   https://mwarmuth.bitbucket.io/pubs/open/P1.pdf
 - [MY16] S. Moran, A. Yehudayoff, *Sample compression schemes for VC classes*, Journal of the ACM 63
   (2016), Article 21, https://arxiv.org/abs/1503.06960
-- [Ca26] Y. Cai, V. Gupta, Y. Jiang, C. Liaw, A. Mehta, S. Moran, G. Velegkas, D. Wang,
-  M. K. Warmuth, *Near-Quadratic Sample Compression for All VC Classes*, 2026,
-  https://arxiv.org/abs/2611.25011
 -/
 
 @[expose] public section
@@ -126,11 +123,12 @@ theorem hasSampleCompression_singletons :
     · simpa using hx
 
 /--
-**The sample compression conjecture** [FW95]: there is a constant $K$ such that every concept class
-of VC dimension at most $d$ has a sample compression scheme that keeps at most $K d$ labelled
-examples and uses no side information. Warmuth [Wa03] offered 600 US dollars for a proof or a disproof.
+**The sample compression conjecture** [FW95, §9.1]: does there exist a constant $K$ such that every
+concept class of VC dimension at most $d$ has a sample compression scheme that keeps at most $K d$
+labelled examples and uses no side information? Warmuth [Wa03] offered 600 US dollars for a proof
+or a disproof.
 -/
-@[category research open, AMS 5 68]
+@[category research open, question, AMS 5 68]
 theorem sample_compression_conjecture :
     ∃ K : ℕ, ∀ (α : Type*) (𝒞 : Set (Set α)) (d : ℕ), HasVCDimAtMost 𝒞 d →
       HasSampleCompression 𝒞 (K * d) 0 := by
@@ -165,18 +163,6 @@ compression scheme of size $2^{O(d)}$, counting both labelled examples and bits.
 theorem sample_compression_conjecture.variants.exponential :
     ∃ K : ℕ, ∀ (α : Type*) (𝒞 : Set (Set α)) (d : ℕ), HasVCDimAtMost 𝒞 d →
       HasSampleCompression 𝒞 (2 ^ (K * d)) (2 ^ (K * d)) := by
-  sorry
-
-/--
-A polynomial bound [Ca26]: every concept class of VC dimension at most $d$ has a sample compression
-scheme that keeps $O(d^2 \log^2 d)$ labelled examples and $O(d \log^2 d)$ bits. Here $\log d$ means
-$\log_2 \max(d, 2)$.
--/
-@[category research solved, AMS 5 68]
-theorem sample_compression_conjecture.variants.polynomial :
-    ∃ K : ℝ, ∀ (α : Type*) (𝒞 : Set (Set α)) (d : ℕ), HasVCDimAtMost 𝒞 d →
-      ∃ k b : ℕ, k ≤ K * d ^ 2 * Real.logb 2 (max d 2) ^ 2 ∧
-        b ≤ K * d * Real.logb 2 (max d 2) ^ 2 ∧ HasSampleCompression 𝒞 k b := by
   sorry
 
 end SampleCompression
