@@ -21,13 +21,8 @@ public import FormalConjecturesUtil
 # Lemoine's conjectures and variants
 
 *References:*
-- [Wikipedia](https://en.wikipedia.org/wiki/Lemoine%27s_conjecture)
-- [Ki85] J. O. Kiltinen and P. B. Young, *Goldbach, Lemoine, and a Know/Don't Know Problem*,
-  Math. Mag. **58** (1985), 195–203.
-- [Ho93] L. Hodges, *A lesser-known Goldbach conjecture*, Math. Mag. **66** (1993), 45–47.
-- [Ch73] J. R. Chen, *On the representation of a larger even integer as the sum of a prime and the
-  product of at most two primes*, Sci. Sinica **16** (1973), 157–176.
-- [HR74] H. Halberstam and H.-E. Richert, *Sieve Methods*, Academic Press, 1974, Ch. 11.
+- [Wikipedia](https://en.wikipedia.org/wiki/%C3%89mile_Lemoine#Lemoine's_conjecture_and_extensions)
+- [Ki85] Kiltinen, J. and Young P. (1985). Goldbach, Lemoine, and a Know/Don't Know Problem.
 - [Su08] Z.-W. Sun, *On sums of primes and triangular numbers*, J. Comb. Number Theory **1**
   (2009), 65–76 (arXiv:0803.3737).
 -/
@@ -42,15 +37,6 @@ def OddPrime (n : ℕ) : Prop :=
 /-- `IsLemoineSum n` holds when `n = p + 2q` for some prime numbers `p` and `q`. -/
 def IsLemoineSum (n : ℕ) : Prop :=
   ∃ (p q : ℕ), p.Prime ∧ q.Prime ∧ p + 2 * q = n
-
-/-- `IsSemiprime m` holds when `m` is the product of two prime numbers (counted with
-multiplicity). -/
-def IsSemiprime (m : ℕ) : Prop :=
-  ∃ q₁ q₂ : ℕ, q₁.Prime ∧ q₂.Prime ∧ m = q₁ * q₂
-
-/-- `IsAlmostPrime2 m` ($P_2$) holds when `m` is either prime or a semiprime. -/
-def IsAlmostPrime2 (m : ℕ) : Prop :=
-  m.Prime ∨ IsSemiprime m
 
 /--
 For all odd integers $n ≥ 7$ there are prime numbers $p,q$ such that $n = p+2q$.
@@ -114,11 +100,11 @@ theorem not_isLemoineSum_exists_small_prime_dvd {n : ℕ} (h : ¬ IsLemoineSum n
     Nat.minFac_sq_le_self (by omega) hm⟩
 
 /-- Cube-root zero-three-prime collapse: every integer `m ≥ 2` strictly below the cube of its least
-prime factor (`m < m.minFac ^ 3`) is an almost-prime $P_2$ (`IsAlmostPrime2 m`), i.e., either prime
-or an exact two-prime semiprime. -/
+prime factor (`m < m.minFac ^ 3`) satisfies `Nat.IsAtMostAlmostPrime 2 m` ($P_2$), i.e., is either
+prime or a `Nat.IsSemiprime`. -/
 @[category API, AMS 11]
-theorem isAlmostPrime2_of_lt_minFac_cube {m : ℕ} (hm : 2 ≤ m) (hcube : m < m.minFac ^ 3) :
-    IsAlmostPrime2 m := by
+theorem isAtMostAlmostPrime_two_of_lt_minFac_cube {m : ℕ} (hm : 2 ≤ m) (hcube : m < m.minFac ^ 3) :
+    m.Prime ∨ m.IsSemiprime := by
   by_cases hmp : m.Prime
   · exact Or.inl hmp
   · right
@@ -148,37 +134,28 @@ theorem isAlmostPrime2_of_lt_minFac_cube {m : ℕ} (hm : 2 ≤ m) (hcube : m < m
           _ ≤ q₁ * q₂ := Nat.mul_le_mul_left q₁ hq₁_sq_le_q₂
           _ = m := hmul
       omega
-    exact ⟨q₁, q₂, hq₁, hq₂, hmul.symm⟩
+    rw [← hmul]
+    exact Nat.Prime.mul_isAlmostPrime_two hq₁ hq₂
 
 /-- If `n` is not a Lemoine sum, then every prime shift `q` (`2 * q + 2 ≤ n`) whose complement
 `n - 2 * q` lies above the cube-root roughness threshold (`n - 2 * q < (n - 2 * q).minFac ^ 3`)
-forces `n - 2 * q` to be an exact two-prime semiprime. -/
+forces `n - 2 * q` to satisfy `Nat.IsSemiprime`. -/
 @[category API, AMS 11]
 theorem not_isLemoineSum_isSemiprime_of_lt_minFac_cube {n : ℕ} (h : ¬ IsLemoineSum n)
     {q : ℕ} (hq : q.Prime) (hq_lt : 2 * q + 2 ≤ n)
     (hcube : n - 2 * q < (n - 2 * q).minFac ^ 3) :
-    IsSemiprime (n - 2 * q) := by
+    (n - 2 * q).IsSemiprime := by
   have hm : ¬ (n - 2 * q).Prime := fun hp => h ⟨n - 2 * q, q, hp, hq, by omega⟩
-  rcases isAlmostPrime2_of_lt_minFac_cube (by omega) hcube with hp | hsemi
+  rcases isAtMostAlmostPrime_two_of_lt_minFac_cube (by omega) hcube with hp | hsemi
   · exact (hm hp).elim
   · exact hsemi
 
-/-- **Chen's linear almost-prime theorem for Lemoine representations (1973):** Every sufficiently
-large odd integer can be written as $p + 2m$, where $p$ is prime and $m$ is an almost-prime $P_2$
-(`IsAlmostPrime2 m`), and likewise as $m + 2q$ with $q$ prime and `IsAlmostPrime2 m`. -/
-@[category research solved, AMS 11]
-theorem chen_lemoine_almost_prime2 :
-    ∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n → Odd n →
-      (∃ p m : ℕ, p.Prime ∧ IsAlmostPrime2 m ∧ p + 2 * m = n) ∧
-      (∃ m q : ℕ, IsAlmostPrime2 m ∧ q.Prime ∧ m + 2 * q = n) := by
-  sorry
-
 /-- **Zhi-Wei Sun's prime-plus-pronic conjecture (2008):** Every odd integer $n > 3$ can be written
-as $p + m(m + 1)$ for some prime $p$ and some natural number $m$ (equivalently, $p + 2 T_m$ where
-$T_m = m(m + 1)/2$ is a triangular number). -/
+as $p + m(m + 1)$ for some prime $p$ and some positive integer $m$ (equivalently, $p + 2 T_m$ where
+$T_m = m(m + 1)/2 > 0$ is a positive triangular number). -/
 @[category research open, AMS 11]
 theorem sun_prime_add_pronic_conjecture (n : ℕ) (hn : 3 < n) (odd : Odd n) :
-    ∃ p m : ℕ, p.Prime ∧ p + m * (m + 1) = n := by
+    ∃ p m : ℕ, p.Prime ∧ 0 < m ∧ p + m * (m + 1) = n := by
   sorry
 
 end Lemoine
