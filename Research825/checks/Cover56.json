@@ -1,0 +1,76 @@
+{
+  "file": "batches/056/Cover56.lean",
+  "targets": [
+    "Cover56.bit",
+    "Cover56.total",
+    "Cover56.drop",
+    "Cover56.ceiling",
+    "Cover56.extend",
+    "Cover56.exact",
+    "Cover56.forced",
+    "Cover56.noTriple",
+    "Cover56.fan",
+    "Cover56.tripleBound",
+    "Cover56.badStars"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "178eb1e4f1b51882d66820cf8cc9537c63deb24d67058a2158763987b519c9d3",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Cover56.bit' depends on axioms: [propext, Quot.sound]\n'Cover56.total' depends on axioms: [propext, Quot.sound]\n'Cover56.drop' depends on axioms: [propext, Quot.sound]\n'Cover56.ceiling' depends on axioms: [propext, Quot.sound]\n'Cover56.extend' depends on axioms: [propext, Quot.sound]\n'Cover56.exact' depends on axioms: [propext, Quot.sound]\n'Cover56.forced' depends on axioms: [propext, Quot.sound]\n'Cover56.noTriple' depends on axioms: [propext, Quot.sound]\n'Cover56.fan' depends on axioms: [propext, Quot.sound]\n'Cover56.tripleBound' depends on axioms: [propext, Quot.sound]\n'Cover56.badStars' depends on axioms: [propext, Classical.choice, Quot.sound]\nCover56.bit {V E : Type} {s : Cover56.Stars V E} {x : Cover56.Mark E} (h : Cover56.Perfect s x) (e : E) : x e ≤ 1\n'Cover56.bit' depends on axioms: [propext, Quot.sound]\nCover56.total {V E : Type} {s : Cover56.Stars V E} (F : Cover56.Five s) (v : V) :\n  Cover56.score F (s.a v) + Cover56.score F (s.b v) + Cover56.score F (s.c v) = 5\n'Cover56.total' depends on axioms: [propext, Quot.sound]\nCover56.drop {V E : Type} {s : Cover56.Stars V E} {F : Cover56.Five s} {x : Cover56.Mark E} (d : Cover56.Double F x) :\n  Cover56.Covers F\n'Cover56.drop' depends on axioms: [propext, Quot.sound]\nCover56.ceiling {V E : Type} {s : Cover56.Stars V E} {F : Cover56.Five s} {x : Cover56.Mark E} (d : Cover56.Double F x)\n  (e : E) : Cover56.score F e ≤ 2\n'Cover56.ceiling' depends on axioms: [propext, Quot.sound]\nCover56.extend {V E : Type} {s : Cover56.Stars V E} {F : Cover56.Five s} (h : ∀ (e : E), Cover56.score F e ≤ 2) :\n  Cover56.Double F (Cover56.completion F)\n'Cover56.extend' depends on axioms: [propext, Quot.sound]\nCover56.exact {V E : Type} {s : Cover56.Stars V E} {F : Cover56.Five s} :\n  (∃ x, Cover56.Double F x) ↔ ∀ (e : E), Cover56.score F e ≤ 2\n'Cover56.exact' depends on axioms: [propext, Quot.sound]\nCover56.forced {V E : Type} {s : Cover56.Stars V E} {F : Cover56.Five s} {x : Cover56.Mark E} (d : Cover56.Double F x) :\n  x = Cover56.completion F\n'Cover56.forced' depends on axioms: [propext, Quot.sound]\nCover56.noTriple {V E : Type} {s : Cover56.Stars V E} {F : Cover56.Five s} (h : ∀ (e : E), Cover56.score F e ≤ 2)\n  (e : E) : ¬(F.f e = 1 ∧ F.g e = 1 ∧ F.h e = 1)\n'Cover56.noTriple' depends on axioms: [propext, Quot.sound]\nCover56.fan {V E : Type} {s : Cover56.Stars V E} {F : Cover56.Five s} {x : Cover56.Mark E} (d : Cover56.Double F x)\n  (e : E) : ¬(F.f e = 1 ∧ F.g e = 1 ∧ F.h e = 1)\n'Cover56.fan' depends on axioms: [propext, Quot.sound]\nCover56.tripleBound {V E : Type} {s : Cover56.Stars V E} {F : Cover56.Five s} (h : Cover56.Covers F) (e : E) :\n  Cover56.score F e ≤ 3\n'Cover56.tripleBound' depends on axioms: [propext, Quot.sound]\nCover56.badStars {V E : Type} {s : Cover56.Stars V E} {F : Cover56.Five s} (h : Cover56.Covers F) (v : V) :\n  Cover56.score F (s.a v) = 3 ↔ Cover56.score F (s.b v) = 1 ∧ Cover56.score F (s.c v) = 1\n'Cover56.badStars' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Cover56.bit": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cover56.total": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cover56.drop": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cover56.ceiling": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cover56.extend": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cover56.exact": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cover56.forced": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cover56.noTriple": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cover56.fan": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cover56.tripleBound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cover56.badStars": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

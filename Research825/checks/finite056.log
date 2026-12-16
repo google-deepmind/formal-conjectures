@@ -1,0 +1,34 @@
+330 length port-words fibres 3 90 [(1, 90)]
+330 length port-words fibres 4 795 [(1, 180), (2, 360), (3, 240), (6, 15)]
+330 Petersen 720
+330 length port-words fibres 5 6570 [(1, 6570)]
+330 length port-words fibres 6 40395 [(1, 31500), (2, 7920), (3, 960), (6, 15)]
+330 length port-words fibres 7 269010 [(1, 269010)]
+330 length port-words fibres 8 1617195 [(1, 1525140), (2, 88920), (3, 3120), (6, 15)]
+330 length port-words fibres 16 2820679702635 [(1, 2820034526580), (2, 644913720), (3, 262320), (6, 15)]
+330 length port-words fibres 30 221073917661822610909515 [(1, 221073914573456777402220), (2, 3088365259551120), (3, 573956160), (6, 15)]
+331 vertices, triple histogram 4 {0: 90, 2: 60}
+331 splice vertices, ordered covers 8 1380
+331 splice vertices, ordered covers 14 6240
+331 vertices, triple histogram 10 {0: 720}
+331 splice vertices, ordered covers 14 6240
+331 splice vertices, ordered covers 20 34560
+332 a,b,vertices,PM count,min hits,FR witness 3 3 18 16 1 0 1 9
+332 a,b,vertices,PM count,min hits,FR witness 3 5 22 43 1 0 3 24
+332 a,b,vertices,PM count,min hits,FR witness 3 7 26 109 1 0 8 61
+332 a,b,vertices,PM count,min hits,FR witness 3 9 30 280 1 0 21 157
+332 a,b,vertices,PM count,min hits,FR witness 3 11 34 727 1 0 55 408
+332 a,b,vertices,PM count,min hits,FR witness 5 5 26 116 1 0 1 59
+332 a,b,vertices,PM count,min hits,FR witness 5 7 30 295 1 0 1 151
+332 a,b,vertices,PM count,min hits,FR witness 5 9 34 759 1 0 1 384
+332 a,b,vertices,PM count,min hits,FR witness 7 7 34 752 1 0 1 376
+333 1000000 21 [('even', 998408), ('odd', 500000), ('square even', 11), ('square odd', 13)]
+2 1 0 []
+3 7 4 []
+4 63 6 []
+5 221 12 []
+6 1711 24 []
+7 8452 72 [(140, 195)]
+8 121727 448 [(48, 75)]
+9 2293473 16128 [(1050, 1925)]
+334 terminal 5 [(48, 75), (140, 195), (1050, 1925), (1575, 1648), (2024, 2295)]

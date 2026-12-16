@@ -32,11 +32,11 @@
 | [327](327.md) | `BatemanHornConjecture.bateman_horn_conjecture` | partial |
 | [328](328.md) | `BealConjecture.beal_conjecture` | external-positive |
 | [329](329.md) | `BeckFiala.beck_fiala_conjecture` | external-positive |
-| [330](330.md) | `BergeFulkersonConjecture.berge_fulkerson_conjecture` | pending |
-| [331](331.md) | `BergeFulkersonConjecture.berge_fulkerson_conjecture.variants.berge` | pending |
-| [332](332.md) | `BergeFulkersonConjecture.berge_fulkerson_conjecture.variants.fan_raspaud` | pending |
-| [333](333.md) | `BetrothedNumbers.same_parity_betrothed` | pending |
-| [334](334.md) | `BetrothedNumbers.infinitely_many_betrothed` | pending |
+| [330](330.md) | `BergeFulkersonConjecture.berge_fulkerson_conjecture` | partial |
+| [331](331.md) | `BergeFulkersonConjecture.berge_fulkerson_conjecture.variants.berge` | partial |
+| [332](332.md) | `BergeFulkersonConjecture.berge_fulkerson_conjecture.variants.fan_raspaud` | partial |
+| [333](333.md) | `BetrothedNumbers.same_parity_betrothed` | partial |
+| [334](334.md) | `BetrothedNumbers.infinitely_many_betrothed` | partial |
 | [335](335.md) | `BingBorsuk.bing_borsuk_conjecture` | pending |
 | [336](336.md) | `Bloch.landauConstant_exact_value` | pending |
 | [337](337.md) | `BochnerRiesz.bochner_riesz_conjecture` | pending |
