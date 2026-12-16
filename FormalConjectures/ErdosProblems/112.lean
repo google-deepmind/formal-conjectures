@@ -72,6 +72,44 @@ noncomputable def ramsey3 (a b c : ℕ) : ℕ :=
     (s.card = a ∧ IsMono col 0 s) ∨ (s.card = b ∧ IsMono col 1 s) ∨
       (s.card = c ∧ IsMono col 2 s)}
 
+/-- If $3^{a+b+c} \le N$, then $N$ satisfies the condition that defines $R(a,b,c)$. -/
+@[category API, AMS 5]
+theorem exists_isMono_of_three_pow_le {a b c N : ℕ} (hN : 3 ^ (a + b + c) ≤ N)
+    (col : Sym2 (Fin N) → Fin 3) : ∃ s : Finset (Fin N),
+      (s.card = a ∧ IsMono col 0 s) ∨ (s.card = b ∧ IsMono col 1 s) ∨
+        (s.card = c ∧ IsMono col 2 s) := by
+  obtain ⟨i, s, -, hs, hm⟩ := Combinatorics.exists_monochromatic_of_three_pow_le_card col
+    ![a, b, c] Finset.univ (by simpa using hN)
+  fin_cases i
+  · exact ⟨s, .inl ⟨hs, hm⟩⟩
+  · exact ⟨s, .inr (.inl ⟨hs, hm⟩)⟩
+  · exact ⟨s, .inr (.inr ⟨hs, hm⟩)⟩
+
+/-- If $N$ satisfies the condition that defines $R(n,m,m)$, then every directed graph on $N$
+vertices contains an independent set of size $n$ or a transitive tournament of size $m$.
+The proof colours a pair `0` if it has no arc, `1` if it has the arc from its smaller to its
+larger vertex, and `2` otherwise. -/
+@[category API, AMS 5]
+theorem erdosRadoProperty_of_forall_exists_isMono {n m N : ℕ}
+    (h : ∀ col : Sym2 (Fin N) → Fin 3, ∃ s : Finset (Fin N),
+      (s.card = n ∧ IsMono col 0 s) ∨ (s.card = m ∧ IsMono col 1 s) ∨
+        (s.card = m ∧ IsMono col 2 s)) :
+    ErdosRadoProperty n m N := by
+  intro G
+  obtain ⟨s, ⟨hc, hm⟩ | ⟨hc, hm⟩ | ⟨hc, hm⟩⟩ := h G.orderColouring
+  · exact .inl ⟨s, hc, Digraph.isIndepSet_of_orderColouring_eq_zero hm⟩
+  · obtain ⟨l, hl, hl'⟩ := Digraph.exists_list_of_orderColouring_eq_one hm
+    exact .inr ⟨l, hl.trans hc, hl'⟩
+  · obtain ⟨l, hl, hl'⟩ := Digraph.exists_list_of_orderColouring_eq_two hm
+    exact .inr ⟨l, hl.trans hc, hl'⟩
+
+/-- Every directed graph on $3^{n+2m}$ vertices contains an independent set of size $n$ or a
+transitive tournament of size $m$. -/
+@[category API, AMS 5]
+theorem erdosRadoProperty_three_pow (n m : ℕ) : ErdosRadoProperty n m (3 ^ (n + 2 * m)) :=
+  erdosRadoProperty_of_forall_exists_isMono
+    (exists_isMono_of_three_pow_le (by rw [two_mul, add_assoc]))
+
 def erdos_112.answer : ℕ → ℕ → ℕ := sorry
 
 /--
@@ -100,16 +138,24 @@ theorem erdos_112.variants.larson_mitchell (n : ℕ) : dirRamsey n 3 ≤ n ^ 2 :
 /-- Hunter observed the lower bound $R(n,m) \leq k(n,m)$. -/
 @[category research solved, AMS 5]
 theorem erdos_112.variants.ramsey_le (n m : ℕ) : SimpleGraph.classicalRamsey n m ≤ dirRamsey n m := by
-  sorry
+  refine Nat.sInf_le fun C ↦ ?_
+  have h : ErdosRadoProperty n m (dirRamsey n m) :=
+    Nat.sInf_mem (s := {N | ErdosRadoProperty n m N}) ⟨_, erdosRadoProperty_three_pow n m⟩
+  rcases h ⟨Cᶜ.Adj⟩ with ⟨s, hs, hind⟩ | ⟨l, hl, hnd, hpw⟩
+  · exact .inl (C.completeGraph_isContained_of_isIndepSet_mk_compl hs hind)
+  · exact .inr (Cᶜ.completeGraph_isContained_of_pairwise hl hnd hpw)
 
 /-- Hunter observed the upper bound $k(n,m) \leq R(n,m,m)$. -/
 @[category research solved, AMS 5]
 theorem erdos_112.variants.le_ramsey3 (n m : ℕ) : dirRamsey n m ≤ ramsey3 n m m := by
-  sorry
+  exact Nat.sInf_le (erdosRadoProperty_of_forall_exists_isMono
+    (Nat.sInf_mem (s := {N | ∀ col : Sym2 (Fin N) → Fin 3, ∃ s : Finset (Fin N),
+      (s.card = n ∧ IsMono col 0 s) ∨ (s.card = m ∧ IsMono col 1 s) ∨
+        (s.card = m ∧ IsMono col 2 s)}) ⟨_, exists_isMono_of_three_pow_le le_rfl⟩))
 
 /-- Hunter's bound $k(n,m) \leq R(n,m,m)$ gives $k(n,m) \leq 3^{n+2m}$. -/
 @[category research solved, AMS 5]
 theorem erdos_112.variants.le_three_pow (n m : ℕ) : dirRamsey n m ≤ 3 ^ (n + 2 * m) := by
-  sorry
+  exact Nat.sInf_le (erdosRadoProperty_three_pow n m)
 
 end Erdos112
