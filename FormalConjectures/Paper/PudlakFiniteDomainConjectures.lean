@@ -198,7 +198,8 @@ theorem tfnp_no_complete_problem.variants.NP_ne_coNP
 The map sending `π` to itself when `π ∈ L` and to a fixed element of `L` otherwise is then
 polynomial-time, and every proof system `Q` for `L` is p-simulated by it via `Q` itself.
 -/
-@[category textbook, AMS 3 68]
+@[category textbook, AMS 3 68, formal_proof using lean4 at
+  "https://github.com/mcmorrod-web/lean-complexity-theory/blob/a363f2a8a22cd6c554d1ba90d0cb723b3b5c752f/LeanComplexity/PudlakProofSystemOptimal.lean#L641"]
 theorem sat_no_p_optimal_proof_system.variants.exists_of_P_eq_NP (h : P = NP)
     (L : DecisionProblem) (hL : IsCompleteFor NP L) (hne : ∃ y, L y = true) :
     ∃ P : List Bool → List Bool, IsPOptimalProofSystem L P := by
