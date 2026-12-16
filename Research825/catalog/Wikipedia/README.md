@@ -42,11 +42,11 @@
 | [337](337.md) | `BochnerRiesz.bochner_riesz_conjecture` | external-positive |
 | [338](338.md) | `BochnerRiesz.bochner_riesz_conjecture₃` | external-positive |
 | [339](339.md) | `Borsuk.borsuk_conjecture.four` | partial |
-| [340](340.md) | `BrauerKBConjecture.brauer_kB_conjecture` | pending |
-| [341](341.md) | `BrennanConjecture.brennan_universalSpectrumBounded` | pending |
-| [342](342.md) | `Brocard.brocard_conjecture` | pending |
-| [343](343.md) | `Brocard.brocard_conjecture.large_n` | pending |
-| [344](344.md) | `Buchi.buchi_problem` | pending |
+| [340](340.md) | `BrauerKBConjecture.brauer_kB_conjecture` | partial |
+| [341](341.md) | `BrennanConjecture.brennan_universalSpectrumBounded` | external-positive |
+| [342](342.md) | `Brocard.brocard_conjecture` | partial |
+| [343](343.md) | `Brocard.brocard_conjecture.large_n` | partial |
+| [344](344.md) | `Buchi.buchi_problem` | partial |
 | [345](345.md) | `Buchi.buchi_problem_M5` | pending |
 | [346](346.md) | `Bunyakovsky.bunyakovsky_conjecture` | pending |
 | [347](347.md) | `BusyBeaver.BB_6` | pending |

@@ -1,0 +1,39 @@
+340 n nonsingleton raw normalized pair improved 3 2 2 2 2 0
+340 n nonsingleton raw normalized pair improved 4 2 2 2 2 0
+340 n nonsingleton raw normalized pair improved 5 5 5 5 5 0
+340 principal 6 2 10 16 16 10 10
+340 obstruction [(6,), (5, 1), (4, 1, 1), (3, 3), (3, 2, 1), (3, 1, 1, 1), (2, 2, 2), (2, 1, 1, 1, 1), (1, 1, 1, 1, 1, 1)] [1, -1, 1, -1, 1, 1, -1, -1, 1] -3
+340 principal 6 3 9 9 18 18 18
+340 n nonsingleton raw normalized pair improved 6 3 2 2 2 0
+340 n nonsingleton raw normalized pair improved 7 8 7 7 7 0
+340 principal 8 2 20 128 384 84 84
+340 principal 8 3 9 9 18 18 18
+340 n nonsingleton raw normalized pair improved 8 9 6 7 7 0
+340 n nonsingleton raw normalized pair improved 9 12 10 12 12 0
+340 n nonsingleton raw normalized pair improved 10 11 6 7 7 0
+340 n nonsingleton raw normalized pair improved 11 19 13 16 16 0
+340 n nonsingleton raw normalized pair improved 12 23 17 17 17 0
+340 principal 13 2 65 1024 33792 10809 10537
+340 principal 13 3 51 243 972 588 588
+340 n nonsingleton raw normalized pair improved 13 31 23 25 25 1
+341 exact numerator certificates, rational evaluations 32 128
+341 numerator at k=8 [1, 49, 441, 1225, 1225, 441, 49, 1]
+342 endpoints, count, total pairs, max second offset with p 3 19997 2261 280412 (2355, 15907)
+342 exceptions [(3, [3], [11, 13, 17, 19]), (7, [3], [53, 59, 61, 67]), (23, [], [541, 547, 557, 563]), (61, [75], [3727, 3733, 3739, 3761]), (127, [135], [16139, 16141, 16183, 16187])]
+342 offset digest e602e295e229f2cec5f661d4bd90bc2276dc0473eaac9641081e38d6817133da
+342 central composite example 270269 13
+343 first failure at prime square: p,pi(p^2),E,floor(pi*) 347 11335 138 11482
+343 (112) failure count / total 493 564
+343 X, cells, tiles, damaged poor, damaged weight, actual violations 128 22 120 75 16 0
+343 X, cells, tiles, damaged poor, damaged weight, actual violations 256 42 252 160 46 0
+343 X, cells, tiles, damaged poor, damaged weight, actual violations 512 74 500 285 84 0
+343 X, cells, tiles, damaged poor, damaged weight, actual violations 1024 136 1008 563 140 0
+343 X, cells, tiles, damaged poor, damaged weight, actual violations 2048 254 2040 1093 320 0
+344 x up to 1000000 counts for M=2 through 5 [3012693, 3198, 26, 0]
+344 least x, b, roots (246, 60480, 6, 23, 32, 39)
+344 M, degree, minimum g0, minimum x 4 2 5 60
+344 M, degree, minimum g0, minimum x 5 2 5 60
+344 M, degree, minimum g0, minimum x 12 10 3126 19550004
+344 M, degree, minimum g0, minimum x 22 20 9765626 190734921875004
+344 M, degree, minimum g0, minimum x 32 30 30517578126 1862645149414062500004
+344 M, degree, minimum g0, minimum x 52 50 298023223876953126 177635683940025048255920410156250004

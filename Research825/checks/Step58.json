@@ -1,0 +1,74 @@
+{
+  "file": "batches/058/Step58.lean",
+  "targets": [
+    "Step58.oddGap",
+    "Step58.firstGap",
+    "Step58.flip",
+    "Step58.sqMono",
+    "Step58.increment",
+    "Step58.step",
+    "Step58.negative",
+    "Step58.missesZero",
+    "Step58.orient",
+    "Step58.gap",
+    "Step58.concave"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "5739a43d6ab9ac636c52edbd176edf43676a8fd685371cb51ff6e966b9c03a63",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Step58.oddGap' depends on axioms: [propext, Quot.sound]\n'Step58.firstGap' depends on axioms: [propext, Quot.sound]\n'Step58.flip' depends on axioms: [propext]\n'Step58.sqMono' depends on axioms: [propext, Quot.sound]\n'Step58.increment' depends on axioms: [propext, Quot.sound]\n'Step58.step' depends on axioms: [propext, Quot.sound]\n'Step58.negative' depends on axioms: [propext, Quot.sound]\n'Step58.missesZero' depends on axioms: [propext, Quot.sound]\n'Step58.orient' depends on axioms: [propext, Quot.sound]\n'Step58.gap' depends on axioms: [propext, Quot.sound]\n'Step58.concave' depends on axioms: [propext, Quot.sound]\nStep58.oddGap {a t u v : Int} (h : Step58.Root t a u) (k : Step58.Root (t + 1) a v) : (v - u) % 2 = 1\n'Step58.oddGap' depends on axioms: [propext, Quot.sound]\nStep58.firstGap {a t u v : Int} {n : Nat} (ht : 0 ≤ t) (ha : a < 0) (h : Step58.Root t a u)\n  (k : Step58.Root (t + 1) a v) (r : Step58.Run (n + 2) t a) : 2 * ↑n + 3 ≤ v - u\n'Step58.firstGap' depends on axioms: [propext, Quot.sound]\nStep58.flip {a t u : Int} (h : Step58.Root t a u) : Step58.Root (-t) a u\n'Step58.flip' depends on axioms: [propext]\nStep58.sqMono {u v : Int} (hu : 0 ≤ u) (h : u ≤ v) : u * u ≤ v * v\n'Step58.sqMono' depends on axioms: [propext, Quot.sound]\nStep58.increment (t : Int) : (t + 1) * (t + 1) = t * t + t + t + 1\n'Step58.increment' depends on axioms: [propext, Quot.sound]\nStep58.step {a t u v : Int} (ht : 0 ≤ t) (h : Step58.Root t a u) (k : Step58.Root (t + 1) a v) :\n  u + 1 ≤ v ∧ u ≤ t ∧ a ≤ 0\n'Step58.step' depends on axioms: [propext, Quot.sound]\nStep58.negative {x a : Int} {M : Nat} (hm : 2 ≤ M) (ha : a ≠ 0) (r : Step58.Run M x a) : a < 0\n'Step58.negative' depends on axioms: [propext, Quot.sound]\nStep58.missesZero {x a : Int} {M n : Nat} (ha : a < 0) (r : Step58.Run M x a) (hn : n < M) : x + ↑n ≠ 0\n'Step58.missesZero' depends on axioms: [propext, Quot.sound]\nStep58.orient {x a : Int} {M : Nat} (hm : 2 ≤ M) (ha : a ≠ 0) (r : Step58.Run M x a) :\n  ∃ z, 0 < z ∧ (z = x ∨ z = -(x + ↑(M - 1))) ∧ Step58.Run M z a\n'Step58.orient' depends on axioms: [propext, Quot.sound]\nStep58.gap {a t u v : Int} (ht : 0 ≤ t) (ha : a < 0) (h : Step58.Root t a u) (k : Step58.Root (t + 1) a v) : u + 2 ≤ v\n'Step58.gap' depends on axioms: [propext, Quot.sound]\nStep58.concave {a t u v w : Int} (ht : 0 ≤ t) (ha : a < 0) (h : Step58.Root t a u) (k : Step58.Root (t + 1) a v)\n  (l : Step58.Root (t + 1 + 1) a w) : w - v < v - u\n'Step58.concave' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Step58.oddGap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Step58.firstGap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Step58.flip": [
+      "propext"
+    ],
+    "Step58.sqMono": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Step58.increment": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Step58.step": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Step58.negative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Step58.missesZero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Step58.orient": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Step58.gap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Step58.concave": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
