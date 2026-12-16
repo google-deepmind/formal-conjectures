@@ -133,7 +133,11 @@ theorem erdos_112.variants.erdos_rado (n m : ℕ) (hn : 2 ≤ n) :
 /-- Larson and Mitchell [LaMi97] proved $k(n,3) \leq n^2$; see also [IRW21]. -/
 @[category research solved, AMS 5]
 theorem erdos_112.variants.larson_mitchell (n : ℕ) : dirRamsey n 3 ≤ n ^ 2 := by
-  sorry
+  refine Nat.sInf_le fun G ↦ ?_
+  obtain ⟨s, -, hs, hi⟩ | h :=
+    G.exists_isIndepSet_or_exists_list_of_sq_le_card n Finset.univ (by simp)
+  · exact .inl ⟨s, hs, hi⟩
+  · exact .inr h
 
 /-- Hunter observed the lower bound $R(n,m) \leq k(n,m)$. -/
 @[category research solved, AMS 5]
