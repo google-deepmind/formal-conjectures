@@ -1,0 +1,26 @@
+300 (packing, deletion cost) histogram [((0, 0), 6125), ((1, 1), 34716), ((1, 2), 21216), ((2, 2), 2754), ((2, 3), 725)]
+weight 5 terms [(5,), (2, 3)] height 100000000000000000000000000000000000000000000000000000000000000000000 squared margin bits 26
+weight 6 terms [(3, 3), (2, 2, 2)] height 100000000000000000000000000000000000000000000000000000000000000000000 squared margin bits 27
+weight 7 terms [(7,), (2, 5), (2, 2, 3)] height 100000000000000000000000000000000000000000000 squared margin bits 24
+weight 9 terms [(9,), (2, 7), (2, 2, 5), (2, 2, 2, 3), (3, 3, 3)] height 10000000000000000000000000 squared margin bits 21
+X,Y,numbers,pairs 100000000 3593 103134 1231715
+1 4374 4375 210
+343 59049 59392 1218
+2 6436341 6436343 15042
+121 48234375 48234496 53130
+ordered hits 8
+strict endpoints and direct comparison through 2000 passed
+303: hits and sum c 456 18407904
+303: eps 0 certified leading lines [(343, 59049, 59392, 1218)]
+303: eps 61/128 certified leading lines [(343, 59049, 59392, 1218), (1, 4374, 4375, 210)]
+303: eps 31/64 certified leading lines [(1, 4374, 4375, 210), (343, 59049, 59392, 1218)]
+303: eps 83/128 certified leading lines [(1, 4374, 4375, 210), (1, 1, 2, 2)]
+303: eps 21/32 certified leading lines [(1, 1, 2, 2), (1, 4374, 4375, 210)]
+303: 13 valuations checked
+304 unordered hits and exact equal (c,R) through 4000 71 [(3773, 2310, 128, 648)]
+304 certified distinct quality levels at epsilon 1/ 10 4
+304 certified distinct quality levels at epsilon 1/ 100 45
+304 certified distinct quality levels at epsilon 1/ 1000 441
+304 four-prime levels through 2D 10 7
+304 four-prime levels through 2D 100 76
+304 four-prime levels through 2D 1000 724

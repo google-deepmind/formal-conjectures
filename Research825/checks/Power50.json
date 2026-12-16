@@ -1,0 +1,67 @@
+{
+  "file": "batches/050/Power50.lean",
+  "targets": [
+    "Power50.inside",
+    "Power50.finiteBound",
+    "Power50.absorb",
+    "Power50.cutoff",
+    "Power50.finiteToBound",
+    "Power50.boundToClosed",
+    "Power50.closedToFinite",
+    "Power50.equiv",
+    "Power50.boundary"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "52c40a2b6e26014e02153b32301a48f3499fb0f8c7fbfd03363be9fe400b40f8",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Power50.inside' depends on axioms: [propext, Quot.sound]\n'Power50.finiteBound' depends on axioms: [propext, Quot.sound]\n'Power50.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Power50.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Power50.finiteToBound' depends on axioms: [propext, Quot.sound]\n'Power50.boundToClosed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Power50.closedToFinite' does not depend on any axioms\n'Power50.equiv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Power50.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]\nPower50.inside {t : Power50.Triple} {H : Nat} (add : t.fst + t.snd.fst = Power50.height t)\n  (bound : Power50.height t < H) : t ∈ Power50.box H\n'Power50.inside' depends on axioms: [propext, Quot.sound]\nPower50.finiteBound (l : List Power50.Triple) : ∃ H, ∀ (t : Power50.Triple), t ∈ l → Power50.height t < H\n'Power50.finiteBound' depends on axioms: [propext, Quot.sound]\nPower50.absorb {p q c r M : Nat} (exceptional : r ^ (q + p) ≤ c ^ q) (half : c ^ (2 * q) < M * r ^ (2 * q + p)) :\n  r ^ p < M\n'Power50.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]\nPower50.cutoff {p q c r M : Nat} (hp : 0 < p) (hq : 0 < q) (exceptional : r ^ (q + p) ≤ c ^ q)\n  (half : c ^ (2 * q) < M * r ^ (2 * q + p)) : c < M ^ 2\n'Power50.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]\nPower50.finiteToBound (D : Power50.Data) {p q : Nat} (fin : Power50.FiniteAt D p q) : Power50.BoundedAt D p q\n'Power50.finiteToBound' depends on axioms: [propext, Quot.sound]\nPower50.boundToClosed (D : Power50.Data) {p q : Nat} (hp : 0 < p) (hq : 0 < q) (bound : Power50.BoundedAt D p (2 * q)) :\n  Power50.ClosedAt D p q\n'Power50.boundToClosed' depends on axioms: [propext, Classical.choice, Quot.sound]\nPower50.closedToFinite (D : Power50.Data) {p q : Nat} (h : Power50.ClosedAt D p q) : Power50.FiniteAt D p q\n'Power50.closedToFinite' does not depend on any axioms\nPower50.equiv (D : Power50.Data) : Power50.Every (Power50.FiniteAt D) ↔ Power50.Every (Power50.BoundedAt D)\n'Power50.equiv' depends on axioms: [propext, Classical.choice, Quot.sound]\nPower50.boundary (D : Power50.Data) : Power50.Every (Power50.FiniteAt D) ↔ Power50.Every (Power50.ClosedAt D)\n'Power50.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Power50.inside": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Power50.finiteBound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Power50.absorb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Power50.cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Power50.finiteToBound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Power50.boundToClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Power50.closedToFinite": [],
+    "Power50.equiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Power50.boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

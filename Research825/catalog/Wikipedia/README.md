@@ -4,9 +4,9 @@
 
 | ID | Declaration | Local status |
 |---:|---|---|
-| [302](302.md) | `ABC.abc` | pending |
-| [303](303.md) | `ABC.abc.variants.lt_constant_mul` | pending |
-| [304](304.md) | `ABC.abc.variants.quality` | pending |
+| [302](302.md) | `ABC.abc` | external-positive |
+| [303](303.md) | `ABC.abc.variants.lt_constant_mul` | external-positive |
+| [304](304.md) | `ABC.abc.variants.quality` | external-positive |
 | [305](305.md) | `AgohGiuga.agoh_giuga` | pending |
 | [306](306.md) | `AgohGiuga.agoh_giuga.variants.giuga` | pending |
 | [307](307.md) | `AgrawalConjecture.agrawal_conjecture` | pending |

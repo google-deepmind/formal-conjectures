@@ -84,5 +84,5 @@
 | [297](297.md) | `UnitaryOrbitAmplification.unitary_orbit_amplification` | partial |
 | [298](298.md) | `WeaklyFirstCountable.existsWeaklyFirstCountableCompactBig` | partial |
 | [299](299.md) | `WeaklyFirstCountable.existsWeaklyFirstCountableCompactNotFirstCountable` | partial |
-| [300](300.md) | `WeaklyFirstCountable.cardinalMk_le_continuum_of_weaklyFirstCountable_of_countableSouslinNumber` | pending |
-| [301](301.md) | `ZagierMZV.zagier_conjecture` | pending |
+| [300](300.md) | `WeaklyFirstCountable.cardinalMk_le_continuum_of_weaklyFirstCountable_of_countableSouslinNumber` | partial |
+| [301](301.md) | `ZagierMZV.zagier_conjecture` | partial |
