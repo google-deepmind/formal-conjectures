@@ -105,7 +105,7 @@ $f(m)\leq 2\lceil \sqrt{m}\rceil$ for all $m$.
 theorem erdos_650.variants.erdos_selfridge (m : ℕ) : f (m ^ 2) ≤ 2 * m := by
   sorry
 
-/-- A matching of (r) distinct labels to distinct multiples in an open window of width (w). -/
+/-- A matching of $r$ distinct labels to distinct multiples in an open window of width $w$. -/
 def WindowMatching (A : Finset ℕ) (r w : ℕ) (x : ℝ) : Prop :=
   ∃ a b : Fin r → ℕ, Function.Injective a ∧ Function.Injective b ∧
     (∀ i, a i ∈ A) ∧ (∀ i, (b i : ℝ) ∈ Set.Ioo x (x + (w : ℝ))) ∧
@@ -199,7 +199,7 @@ theorem f_eq_sSup_finite_starts (m : ℕ) :
 
 /-- Only the first start and starts at a multiple of a label need to be tested. -/
 @[category API, AMS 5 11]
-theorem windowMatching_real_iff_eventStarts (A : Finset ℕ) (r w : ℕ)
+theorem windowMatching_real_iff_event_starts (A : Finset ℕ) (r w : ℕ)
     (hA : ∀ a ∈ A, 0 < a) :
     (∀ x : ℝ, 1 ≤ x → WindowMatching A r w x) ↔
       ∀ x : ℕ, x ∈ Finset.Icc 1 (A.lcm id) →
