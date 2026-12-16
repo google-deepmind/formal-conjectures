@@ -1,0 +1,80 @@
+{
+  "file": "batches/025/Twists25.lean",
+  "targets": [
+    "Twists25.total_add",
+    "Twists25.impulse",
+    "Twists25.orthogonal",
+    "Twists25.symmetric",
+    "Twists25.trivial",
+    "Twists25.negative",
+    "Twists25.add",
+    "Twists25.even",
+    "Twists25.odd",
+    "Twists25.subtract",
+    "Twists25.inversion",
+    "Twists25.trace"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "80e8b2752f870d6ff70bc1c71617f20e25a3f8dc73ab0a6f464943f4fa56ff02",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Twists25.total_add' depends on axioms: [propext, Quot.sound]\n'Twists25.impulse' depends on axioms: [propext, Quot.sound]\n'Twists25.orthogonal' depends on axioms: [propext, Quot.sound]\n'Twists25.symmetric' depends on axioms: [propext, Quot.sound]\n'Twists25.trivial' depends on axioms: [propext, Quot.sound]\n'Twists25.negative' depends on axioms: [propext, Quot.sound]\n'Twists25.add' depends on axioms: [propext, Quot.sound]\n'Twists25.even' depends on axioms: [propext, Quot.sound]\n'Twists25.odd' depends on axioms: [propext, Quot.sound]\n'Twists25.subtract' depends on axioms: [propext, Quot.sound]\n'Twists25.inversion' depends on axioms: [propext, Quot.sound]\n'Twists25.trace' depends on axioms: [propext, Quot.sound]\nTwists25.total_add {n : Nat} (a b : Twists25.Word n → Int) :\n  (Twists25.total fun x => a x + b x) = Twists25.total a + Twists25.total b\n'Twists25.total_add' depends on axioms: [propext, Quot.sound]\nTwists25.impulse {n : Nat} (a : Twists25.Word n) : Twists25.transform (Twists25.delta a) = Twists25.chi a\n'Twists25.impulse' depends on axioms: [propext, Quot.sound]\nTwists25.orthogonal {n : Nat} (a b : Twists25.Word n) :\n  (Twists25.total fun x => Twists25.chi a x * Twists25.chi x b) = if a = b then 2 ^ n else 0\n'Twists25.orthogonal' depends on axioms: [propext, Quot.sound]\nTwists25.symmetric {n : Nat} (x y : Twists25.Word n) : Twists25.chi x y = Twists25.chi y x\n'Twists25.symmetric' depends on axioms: [propext, Quot.sound]\nTwists25.trivial {n : Nat} (x : Twists25.Word n) : Twists25.chi x (Twists25.identityWord n) = 1\n'Twists25.trivial' depends on axioms: [propext, Quot.sound]\nTwists25.negative {n : Nat} (f : Twists25.Word n → Int) : (Twists25.total fun x => -f x) = -Twists25.total f\n'Twists25.negative' depends on axioms: [propext, Quot.sound]\nTwists25.add {n : Nat} (f g : Twists25.Word n → Int) :\n  (Twists25.transform fun x => f x + g x) = fun y => Twists25.transform f y + Twists25.transform g y\n'Twists25.add' depends on axioms: [propext, Quot.sound]\nTwists25.even {n : Nat} (f : Twists25.Word (n + 1) → Int) (y : Twists25.Word n) :\n  Twists25.transform f (Twists25.Word.bit false y) =\n    Twists25.transform (fun x => f (Twists25.Word.bit false x)) y +\n      Twists25.transform (fun x => f (Twists25.Word.bit true x)) y\n'Twists25.even' depends on axioms: [propext, Quot.sound]\nTwists25.odd {n : Nat} (f : Twists25.Word (n + 1) → Int) (y : Twists25.Word n) :\n  Twists25.transform f (Twists25.Word.bit true y) =\n    Twists25.transform (fun x => f (Twists25.Word.bit false x)) y -\n      Twists25.transform (fun x => f (Twists25.Word.bit true x)) y\n'Twists25.odd' depends on axioms: [propext, Quot.sound]\nTwists25.subtract {n : Nat} (f g : Twists25.Word n → Int) :\n  (Twists25.transform fun x => f x - g x) = fun y => Twists25.transform f y - Twists25.transform g y\n'Twists25.subtract' depends on axioms: [propext, Quot.sound]\nTwists25.inversion {n : Nat} (f : Twists25.Word n → Int) (y : Twists25.Word n) :\n  Twists25.transform (Twists25.transform f) y = 2 ^ n * f y\n'Twists25.inversion' depends on axioms: [propext, Quot.sound]\nTwists25.trace {n : Nat} (m : Twists25.Word n → Int) : Twists25.transform m (Twists25.identityWord n) = Twists25.total m\n'Twists25.trace' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Twists25.total_add": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Twists25.impulse": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Twists25.orthogonal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Twists25.symmetric": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Twists25.trivial": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Twists25.negative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Twists25.add": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Twists25.even": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Twists25.odd": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Twists25.subtract": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Twists25.inversion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Twists25.trace": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

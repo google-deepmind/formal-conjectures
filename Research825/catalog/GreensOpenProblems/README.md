@@ -130,4 +130,4 @@
 | [124](124.md) | `Green97.green_97.variants.toroidal` | partial |
 | [125](125.md) | `Green98.green_98.variants.order` | partial |
 | [126](126.md) | `Green100.green_100.variants.higman_isSofic` | partial |
-| [127](127.md) | `Green100.green_100.variants.higman_isHyperlinear` | pending |
+| [127](127.md) | `Green100.green_100.variants.higman_isHyperlinear` | partial |
