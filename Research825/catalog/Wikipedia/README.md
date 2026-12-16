@@ -102,11 +102,11 @@
 | [397](397.md) | `EllipticCurveRank.RatEllipticCurve.twentyone_le_rank_height_count_asymptotic` | partial |
 | [398](398.md) | `EllipticCurveRank.RatEllipticCurve.exists_rank_ge_thirtytwo` | written-positive |
 | [399](399.md) | `EllipticCurveRank.WeierstrassCurve.rank_claudeAlpogeHowell31` | external-positive |
-| [400](400.md) | `EllipticCurveRank.WeierstrassCurve.rank_ranksunbounded30` | pending |
-| [401](401.md) | `EllipticCurveRank.WeierstrassCurve.rank_elkiesKlagsbrun29` | pending |
-| [402](402.md) | `EllipticCurveRank.WeierstrassCurve.rank_elkies28` | pending |
-| [403](403.md) | `EllipticDivisibilitySequence.einsiedler_everest_ward_finite_primes` | pending |
-| [404](404.md) | `Emirp.infinitude_question` | pending |
+| [400](400.md) | `EllipticCurveRank.WeierstrassCurve.rank_ranksunbounded30` | external-positive |
+| [401](401.md) | `EllipticCurveRank.WeierstrassCurve.rank_elkiesKlagsbrun29` | external-positive |
+| [402](402.md) | `EllipticCurveRank.WeierstrassCurve.rank_elkies28` | external-positive |
+| [403](403.md) | `EllipticDivisibilitySequence.einsiedler_everest_ward_finite_primes` | partial |
+| [404](404.md) | `Emirp.infinitude_question` | partial |
 | [405](405.md) | `ErdosMoser.erdos_moser_conjecture` | pending |
 | [406](406.md) | `ErdosUlamProblem.erdos_ulam_problem` | pending |
 | [407](407.md) | `EswarathasanLevineConjecture.eswarathasan_levine_harmonic_conjecture` | pending |

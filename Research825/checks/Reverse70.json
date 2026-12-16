@@ -1,0 +1,58 @@
+{
+  "file": "batches/070/Reverse70.lean",
+  "targets": [
+    "Reverse70.snoc",
+    "Reverse70.alternating",
+    "Reverse70.mirror",
+    "Reverse70.positive",
+    "Reverse70.ends",
+    "Reverse70.lift",
+    "Reverse70.sharpen"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "8983ddd41f74b2e8945ca57d3951dd70db73d70b22d9498a886b64d7b3e12c1d",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Reverse70.snoc' depends on axioms: [propext]\n'Reverse70.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Reverse70.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Reverse70.positive' depends on axioms: [propext, Quot.sound]\n'Reverse70.ends' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Reverse70.lift' depends on axioms: [propext, Quot.sound]\n'Reverse70.sharpen' depends on axioms: [propext, Classical.choice, Quot.sound]\nReverse70.snoc (ds : List Nat) (d : Nat) : Reverse70.value (ds ++ [d]) = Reverse70.value ds + 10 ^ ds.length * d\n'Reverse70.snoc' depends on axioms: [propext]\nReverse70.alternating (k d : Nat) : (k % 2 = 0 → 10 ^ k * d % 99 = d % 99) ∧ (k % 2 = 1 → 10 ^ k * d % 99 = 10 * d % 99)\n'Reverse70.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]\nReverse70.mirror (ds : List Nat) :\n  (ds.length % 2 = 1 → Reverse70.value ds.reverse % 99 = Reverse70.value ds % 99) ∧\n    (ds.length % 2 = 0 → Reverse70.value ds.reverse % 99 = 10 * Reverse70.value ds % 99)\n'Reverse70.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]\nReverse70.positive (ds : List Nat) (v : Nat) (hv : 0 < v) : 0 < Reverse70.value (ds ++ [v])\n'Reverse70.positive' depends on axioms: [propext, Quot.sound]\nReverse70.ends (u v : Nat) (ds : List Nat) (hu : u < 10) (hv : 0 < v)\n  (h : Reverse70.Prime (Reverse70.value (u :: (ds ++ [v])))) :\n  10 ≤ Reverse70.value (u :: (ds ++ [v])) ∧ (u = 1 ∨ u = 3 ∨ u = 7 ∨ u = 9)\n'Reverse70.ends' depends on axioms: [propext, Classical.choice, Quot.sound]\nReverse70.lift (p q : Nat) (u : p % 2 = q % 2) (v : p % 99 = q % 99) : p % 198 = q % 198\n'Reverse70.lift' depends on axioms: [propext, Quot.sound]\nReverse70.sharpen (ds : List Nat) (h : Reverse70.Pair ds) (hp : 10 ≤ Reverse70.value ds)\n  (hr : 10 ≤ Reverse70.value ds.reverse) :\n  (ds.length % 2 = 1 → Reverse70.value ds.reverse % 198 = Reverse70.value ds % 198) ∧\n    (ds.length % 2 = 0 → Reverse70.value ds.reverse % 198 = 109 * Reverse70.value ds % 198)\n'Reverse70.sharpen' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Reverse70.snoc": [
+      "propext"
+    ],
+    "Reverse70.alternating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Reverse70.mirror": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Reverse70.positive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Reverse70.ends": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Reverse70.lift": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Reverse70.sharpen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
