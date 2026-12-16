@@ -1,0 +1,40 @@
+{
+  "file": "batches/028/Phases28.lean",
+  "targets": [
+    "Phases28.obstruction",
+    "Phases28.primeTest",
+    "Phases28.deficit",
+    "Phases28.tripleCount"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "f2e2efb0ecaee9e78f849ec967806b1124ec5391cccd405322210f3c9bdc27d9",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Phases28.obstruction' depends on axioms: [propext, Quot.sound]\n'Phases28.primeTest' depends on axioms: [propext, Quot.sound]\n'Phases28.deficit' depends on axioms: [propext, Quot.sound]\n'Phases28.tripleCount' depends on axioms: [propext, Quot.sound]\nPhases28.obstruction (d : Nat) (h : 4 ≤ d) : 4 < (d - 2) * (d - 2) * (d + 1)\n'Phases28.obstruction' depends on axioms: [propext, Quot.sound]\nPhases28.primeTest (d p : Nat) (h : 2 ≤ p) (e : p ∣ d + 1) (f : p ∣ d * d) : False\n'Phases28.primeTest' depends on axioms: [propext, Quot.sound]\nPhases28.deficit (a b : Int) : 8 * (a * b - (2 * a * a - b * b)) + (4 * a - b) * (4 * a - b) = 9 * b * b\n'Phases28.deficit' depends on axioms: [propext, Quot.sound]\nPhases28.tripleCount (N B T : Nat) (h : N * (N - 1) * B ≤ 6 * T) : (N * (N - 1) * B + 5) / 6 ≤ T\n'Phases28.tripleCount' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Phases28.obstruction": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Phases28.primeTest": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Phases28.deficit": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Phases28.tripleCount": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

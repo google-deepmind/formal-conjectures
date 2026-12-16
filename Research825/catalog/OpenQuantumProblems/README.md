@@ -18,11 +18,11 @@
 | [183](183.md) | `OpenQuantumProblem23.hasSICPOVM_60` | external-positive |
 | [184](184.md) | `OpenQuantumProblem23.hasSICPOVM_64` | external-positive |
 | [185](185.md) | `OpenQuantumProblem23.hasSICPOVM_68` | external-positive |
-| [186](186.md) | `OpenQuantumProblem23.hasSICPOVM_69` | pending |
-| [187](187.md) | `OpenQuantumProblem23.hasSICPOVM_70` | pending |
-| [188](188.md) | `OpenQuantumProblem23.hasSICPOVM_71` | pending |
-| [189](189.md) | `OpenQuantumProblem23.hasSICPOVM_72` | pending |
-| [190](190.md) | `OpenQuantumProblem23.hasSICPOVM_75` | pending |
+| [186](186.md) | `OpenQuantumProblem23.hasSICPOVM_69` | external-positive |
+| [187](187.md) | `OpenQuantumProblem23.hasSICPOVM_70` | external-positive |
+| [188](188.md) | `OpenQuantumProblem23.hasSICPOVM_71` | external-positive |
+| [189](189.md) | `OpenQuantumProblem23.hasSICPOVM_72` | external-positive |
+| [190](190.md) | `OpenQuantumProblem23.hasSICPOVM_75` | external-positive |
 | [191](191.md) | `OpenQuantumProblem23.sicPOVMs` | pending |
 | [192](192.md) | `OpenQuantumProblem35.ame_8_4_open` | pending |
 | [193](193.md) | `OpenQuantumProblem35.ame_8_6_open` | pending |
