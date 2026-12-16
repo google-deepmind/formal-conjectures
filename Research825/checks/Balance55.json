@@ -1,0 +1,65 @@
+{
+  "file": "batches/055/Balance55.lean",
+  "targets": [
+    "Balance55.samplePrimes",
+    "Balance55.sampleTwo",
+    "Balance55.sampleOne",
+    "Balance55.shiftDist",
+    "Balance55.weightStep",
+    "Balance55.distances",
+    "Balance55.accounting",
+    "Balance55.balanceIff",
+    "Balance55.nextIff",
+    "Balance55.allIff"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "0fc824c7863d9eb9a8147cbafa3b8a448701d38891190bd4b8870222fc0d31d1",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Balance55.samplePrimes' does not depend on any axioms\n'Balance55.sampleTwo' does not depend on any axioms\n'Balance55.sampleOne' does not depend on any axioms\n'Balance55.shiftDist' depends on axioms: [propext]\n'Balance55.weightStep' depends on axioms: [propext, Quot.sound]\n'Balance55.distances' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Balance55.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Balance55.balanceIff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Balance55.nextIff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Balance55.allIff' depends on axioms: [propext, Classical.choice, Quot.sound]\nBalance55.samplePrimes :\n  List.filter Balance55.primeTest (List.map (fun i => 71 + i) (List.range 19)) = [71, 73, 79, 83, 89]\n'Balance55.samplePrimes' does not depend on any axioms\nBalance55.sampleTwo : Balance55.balanced 79 Balance55.sampleLeft Balance55.sampleRight 2\n'Balance55.sampleTwo' does not depend on any axioms\nBalance55.sampleOne : ¬Balance55.balanced 79 Balance55.sampleLeft Balance55.sampleRight 1\n'Balance55.sampleOne' does not depend on any axioms\nBalance55.shiftDist (g : Balance55.Seq) (k : Nat) :\n  Balance55.dist g (k + 1) = g 0 + Balance55.dist (Balance55.shift g) k\n'Balance55.shiftDist' depends on axioms: [propext]\nBalance55.weightStep (g : Balance55.Seq) (k : Nat) :\n  Balance55.weight g (k + 1) = Balance55.weight g k + Balance55.dist g (k + 1)\n'Balance55.weightStep' depends on axioms: [propext, Quot.sound]\nBalance55.distances {c k K : Nat} {L R u v : Balance55.Seq} (w : Balance55.Window c L R u v K) (h : k ≤ K) :\n  L k + Balance55.dist u k = c ∧ c + Balance55.dist v k = R k\n'Balance55.distances' depends on axioms: [propext, Classical.choice, Quot.sound]\nBalance55.accounting {c k K : Nat} {L R u v : Balance55.Seq} (w : Balance55.Window c L R u v K) (h : k ≤ K) :\n  Balance55.shellSum L R k + Balance55.weight u k = 2 * k * c + Balance55.weight v k\n'Balance55.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]\nBalance55.balanceIff {c k K : Nat} {L R u v : Balance55.Seq} (w : Balance55.Window c L R u v K) (h : k ≤ K) :\n  Balance55.balanced c L R k ↔ Balance55.weight u k = Balance55.weight v k\n'Balance55.balanceIff' depends on axioms: [propext, Classical.choice, Quot.sound]\nBalance55.nextIff {c k : Nat} {L R : Balance55.Seq} (h : Balance55.balanced c L R k) :\n  Balance55.balanced c L R (k + 1) ↔ L (k + 1) + R (k + 1) = 2 * c\n'Balance55.nextIff' depends on axioms: [propext, Classical.choice, Quot.sound]\nBalance55.allIff {c K : Nat} {L R u v : Balance55.Seq} (w : Balance55.Window c L R u v K) :\n  (∀ (k : Nat), k ≤ K → Balance55.balanced c L R k) ↔ ∀ (i : Nat), i < K → u i = v i\n'Balance55.allIff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Balance55.samplePrimes": [],
+    "Balance55.sampleTwo": [],
+    "Balance55.sampleOne": [],
+    "Balance55.shiftDist": [
+      "propext"
+    ],
+    "Balance55.weightStep": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Balance55.distances": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Balance55.accounting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Balance55.balanceIff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Balance55.nextIff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Balance55.allIff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

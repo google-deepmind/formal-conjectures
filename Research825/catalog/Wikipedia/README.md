@@ -27,11 +27,11 @@
 | [322](322.md) | `ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.ii` | external-positive |
 | [323](323.md) | `ArtinPrimitiveRootsConjecture.artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one` | external-positive |
 | [324](324.md) | `ArtinPrimitiveRootsConjecture.artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one` | external-positive |
-| [325](325.md) | `BalancedPrimes.balanced_primes` | pending |
-| [326](326.md) | `BalancedPrimes.balanced_primes_order` | pending |
-| [327](327.md) | `BatemanHornConjecture.bateman_horn_conjecture` | pending |
-| [328](328.md) | `BealConjecture.beal_conjecture` | pending |
-| [329](329.md) | `BeckFiala.beck_fiala_conjecture` | pending |
+| [325](325.md) | `BalancedPrimes.balanced_primes` | partial |
+| [326](326.md) | `BalancedPrimes.balanced_primes_order` | partial |
+| [327](327.md) | `BatemanHornConjecture.bateman_horn_conjecture` | partial |
+| [328](328.md) | `BealConjecture.beal_conjecture` | external-positive |
+| [329](329.md) | `BeckFiala.beck_fiala_conjecture` | external-positive |
 | [330](330.md) | `BergeFulkersonConjecture.berge_fulkerson_conjecture` | pending |
 | [331](331.md) | `BergeFulkersonConjecture.berge_fulkerson_conjecture.variants.berge` | pending |
 | [332](332.md) | `BergeFulkersonConjecture.berge_fulkerson_conjecture.variants.fan_raspaud` | pending |
