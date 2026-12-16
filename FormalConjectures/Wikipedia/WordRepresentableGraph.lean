@@ -23,15 +23,22 @@ public import FormalConjecturesUtil
 Letters $x$ and $y$ alternate in a word $w$ if deleting all other letters from $w$ leaves
 $xyxy\cdots$ or $yxyx\cdots$. A graph $G$ is $k$-representable if there is a word $w$ over its
 vertices that contains each vertex exactly $k$ times, such that distinct vertices $x$ and $y$
-are adjacent exactly when they alternate in $w$. A graph is word-representable if it is
-$k$-representable for some $k$. Its representation number is the least such $k$.
+are adjacent exactly when they alternate in $w$. The multiplicity $k$ is positive. A graph is
+word-representable if it is $k$-representable for some $k$. Its representation number is the
+least such $k$.
 
-The crown graph $H_{n,n}$ with an extra vertex adjacent to all others has $2n + 1$ vertices and
-representation number $n$ [KP08]. This is the largest known representation number relative to the
-number of vertices. Every non-complete word-representable graph on $n$ vertices is
-$2(n - \kappa)$-representable, where $\kappa$ is its clique number [HKP16]. A computer search
-found no connected graph on at most $9$ vertices whose representation number exceeds
-$\lfloor n/2 \rfloor$ [AGKZ19]. Every bipartite graph on $N \ge 9$ vertices has representation
+For $n \ge 2$, the crown graph $H_{n,n}$ with an extra vertex adjacent to all others has
+$2n + 1$ vertices and representation number $n$ [KP08]. (For $n = 1$ this graph is the path
+$P_3$, whose representation number is $2$.) Among graphs in the range of the question below,
+this is the largest known representation number relative to the number of vertices. Every
+non-complete word-representable graph on $n$ vertices is $2(n - \kappa)$-representable, where
+$\kappa$ is its clique number [HKP16]. A computer search found no connected graph on $n$
+vertices with $4 \le n \le 9$ whose representation number exceeds $\lfloor n/2 \rfloor$
+[AGKZ19]. Exhaustive computations reported in
+[issue #10173](https://github.com/google-deepmind/formal-conjectures/issues/10173#issuecomment-7745762318)
+extended this to $n = 11$: of the 1,006,700,565 connected graphs on 11 vertices, the largest
+representation number is 5, attained only by the crown graph $H_{5,5}$ plus an apex.
+Every bipartite graph on $N \ge 9$ vertices has representation
 number at most $\lceil N/4 \rceil$ [CD26].
 
 *References:*
@@ -54,11 +61,12 @@ namespace WordRepresentableGraph
 
 variable {V : Type*} [DecidableEq V]
 
-/-- `G` is `k`-representable: some word contains each vertex exactly `k` times, and two distinct
-vertices are adjacent exactly when they alternate in the word, that is, when the subword formed by
-their copies has no two equal consecutive letters. -/
+/-- `G` is `k`-representable, for a positive multiplicity `k`: some word contains each vertex
+exactly `k` times, and two distinct vertices are adjacent exactly when they alternate in the
+word, that is, when the subword formed by their copies has no two equal consecutive letters.
+The positivity requirement excludes the degenerate empty word at `k = 0`. -/
 def IsKRepresentable (G : SimpleGraph V) (k : ℕ) : Prop :=
-  ∃ w : List V, (∀ v, w.count v = k) ∧
+  ∃ w : List V, 0 < k ∧ (∀ v, w.count v = k) ∧
     ∀ x y, x ≠ y → (G.Adj x y ↔ (w.filter fun z ↦ z = x ∨ z = y).IsChain (· ≠ ·))
 
 /-- `G` is word-representable if it is `k`-representable for some `k`. -/
@@ -69,7 +77,7 @@ def IsWordRepresentable (G : SimpleGraph V) : Prop :=
 $0\,1\,3\,0\,2\,3\,1\,2$ [Ki17]. -/
 @[category test, AMS 5 68]
 theorem isKRepresentable_cycleGraph_four : IsKRepresentable (SimpleGraph.cycleGraph 4) 2 := by
-  refine ⟨[0, 1, 3, 0, 2, 3, 1, 2], by decide, ?_⟩
+  refine ⟨[0, 1, 3, 0, 2, 3, 1, 2], by norm_num, by decide, ?_⟩
   decide
 
 /--
