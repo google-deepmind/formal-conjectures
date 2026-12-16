@@ -1,0 +1,77 @@
+{
+  "file": "batches/013/PrimeBlocks.lean",
+  "targets": [
+    "PrimeBlocks.forbidden_nodup",
+    "PrimeBlocks.forbidden_mem",
+    "PrimeBlocks.remaining_nodup",
+    "PrimeBlocks.remaining_mem",
+    "PrimeBlocks.mark_injective",
+    "PrimeBlocks.mark_small",
+    "PrimeBlocks.mark_survives",
+    "PrimeBlocks.size_mono",
+    "PrimeBlocks.survivor_bound",
+    "PrimeBlocks.sieve_failure"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "211d5a32a6504c9a1c53f1bb95403341c80437543a65f5dca3f49d3a172ca893",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'PrimeBlocks.forbidden_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimeBlocks.forbidden_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimeBlocks.remaining_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimeBlocks.remaining_mem' depends on axioms: [propext, Quot.sound]\n'PrimeBlocks.mark_injective' depends on axioms: [propext, Quot.sound]\n'PrimeBlocks.mark_small' depends on axioms: [propext, Quot.sound]\n'PrimeBlocks.mark_survives' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimeBlocks.size_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimeBlocks.survivor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimeBlocks.sieve_failure' depends on axioms: [propext, Classical.choice, Quot.sound]\nPrimeBlocks.forbidden_nodup (p : Nat) : (PrimeBlocks.forbidden p).Nodup\n'PrimeBlocks.forbidden_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]\nPrimeBlocks.forbidden_mem (p x : Nat) : x ∈ PrimeBlocks.forbidden p ↔ (p + 1) / 2 ≤ x ∧ x < p\n'PrimeBlocks.forbidden_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\nPrimeBlocks.remaining_nodup (p : Fin 1000 → Nat) : (PrimeBlocks.remaining p).Nodup\n'PrimeBlocks.remaining_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]\nPrimeBlocks.remaining_mem (p : Fin 1000 → Nat) (x : Nat) :\n  x ∈ PrimeBlocks.remaining p ↔ 1 ≤ x ∧ x ≤ 420000 ∧ ∀ (i : Fin 1000), ¬x % p i ∈ PrimeBlocks.forbidden (p i)\n'PrimeBlocks.remaining_mem' depends on axioms: [propext, Quot.sound]\nPrimeBlocks.mark_injective {s t : Nat} (h : PrimeBlocks.mark s = PrimeBlocks.mark t) : s = t\n'PrimeBlocks.mark_injective' depends on axioms: [propext, Quot.sound]\nPrimeBlocks.mark_small {p t : Nat} (hp : 100000 < p ∧ p < 112000) (ht : t < 56000) : PrimeBlocks.mark t % p < 50000\n'PrimeBlocks.mark_small' depends on axioms: [propext, Quot.sound]\nPrimeBlocks.mark_survives (p : Fin 1000 → Nat) (hp : ∀ (i : Fin 1000), 100000 < p i ∧ p i < 112000) {t : Nat}\n  (ht : t < 56000) : PrimeBlocks.mark t ∈ PrimeBlocks.remaining p\n'PrimeBlocks.mark_survives' depends on axioms: [propext, Classical.choice, Quot.sound]\nPrimeBlocks.size_mono {l r : List Nat} (hn : l.Nodup) (hs : ∀ (x : Nat), x ∈ l → x ∈ r) : l.length ≤ r.length\n'PrimeBlocks.size_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\nPrimeBlocks.survivor_bound (p : Fin 1000 → Nat) (hp : ∀ (i : Fin 1000), 100000 < p i ∧ p i < 112000) :\n  56000 ≤ (PrimeBlocks.remaining p).length\n'PrimeBlocks.survivor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\nPrimeBlocks.sieve_failure (p : Fin 1000 → Nat) (hp : ∀ (i : Fin 1000), 100000 < p i ∧ p i < 112000) :\n  p 999 ^ 10 < 420000 ^ 9 ∧\n    (∀ (i : Fin 1000), (PrimeBlocks.forbidden (p i)).length = p i / 2) ∧ 420000 < 10 * (PrimeBlocks.remaining p).length\n'PrimeBlocks.sieve_failure' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "PrimeBlocks.forbidden_nodup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeBlocks.forbidden_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeBlocks.remaining_nodup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeBlocks.remaining_mem": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PrimeBlocks.mark_injective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PrimeBlocks.mark_small": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PrimeBlocks.mark_survives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeBlocks.size_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeBlocks.survivor_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeBlocks.sieve_failure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

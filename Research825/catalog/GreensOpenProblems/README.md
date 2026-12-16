@@ -69,11 +69,11 @@
 | [063](063.md) | `Green41.green_41.variants.double_exponential_bound` | external-positive |
 | [064](064.md) | `Green41.green_41.variants.polynomial_bound` | external-positive |
 | [065](065.md) | `Green43.green_43` | partial |
-| [066](066.md) | `Green43.green_43.variants.alon_peres` | pending |
-| [067](067.md) | `Green43.green_43.variants.range_N051_N052` | pending |
-| [068](068.md) | `Green43.green_43.variants.range_N051_N052_linear` | pending |
-| [069](069.md) | `Green43.green_43.variants.general_exponent` | pending |
-| [070](070.md) | `Green44.green_44` | pending |
+| [066](066.md) | `Green43.green_43.variants.alon_peres` | partial |
+| [067](067.md) | `Green43.green_43.variants.range_N051_N052` | partial |
+| [068](068.md) | `Green43.green_43.variants.range_N051_N052_linear` | partial |
+| [069](069.md) | `Green43.green_43.variants.general_exponent` | partial |
+| [070](070.md) | `Green44.green_44` | external-negative |
 | [071](071.md) | `Green45.green_45` | pending |
 | [072](072.md) | `Green46.green_46.improve_lower` | pending |
 | [073](073.md) | `Green46.green_46.improve_upper_conjectured` | pending |

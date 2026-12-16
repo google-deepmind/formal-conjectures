@@ -1,0 +1,53 @@
+{
+  "file": "batches/013/PrimeWitness.lean",
+  "targets": [
+    "PrimeWitness.divides_fac",
+    "PrimeWitness.cert_prime",
+    "PrimeWitness.sound",
+    "PrimeWitness.valid",
+    "PrimeWitness.size",
+    "PrimeWitness.bounds",
+    "PrimeWitness.increasing"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "aa21602ad5d2c60f8ae4eff5b47202e407a6ed7553f05f9180f3e08e7cd08feb",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'PrimeWitness.divides_fac' depends on axioms: [propext, Quot.sound]\n'PrimeWitness.cert_prime' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimeWitness.sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimeWitness.valid' does not depend on any axioms\n'PrimeWitness.size' does not depend on any axioms\n'PrimeWitness.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimeWitness.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]\nPrimeWitness.divides_fac {d n : Nat} (hd : 0 < d) (hle : d ≤ n) : d ∣ PrimeWitness.fac n\n'PrimeWitness.divides_fac' depends on axioms: [propext, Quot.sound]\nPrimeWitness.cert_prime {p u : Nat} (lo : 100000 < p) (hi : p < 112000) (inv : PrimeWitness.fac 334 * u % p = 1) :\n  PrimeWitness.Prime p\n'PrimeWitness.cert_prime' depends on axioms: [propext, Classical.choice, Quot.sound]\nPrimeWitness.sound {l : List (Nat × Nat)} {a : Nat} (ha : 100000 ≤ a) (hc : PrimeWitness.check a l = true) :\n  List.Pairwise (fun x1 x2 => x1 < x2) (List.map Prod.fst l) ∧\n    ∀ (p : Nat), p ∈ List.map Prod.fst l → a < p ∧ p < 112000 ∧ PrimeWitness.Prime p\n'PrimeWitness.sound' depends on axioms: [propext, Classical.choice, Quot.sound]\nPrimeWitness.valid : PrimeWitness.check 100000 PrimeWitness.data = true\n'PrimeWitness.valid' does not depend on any axioms\nPrimeWitness.size : (List.map Prod.fst PrimeWitness.data).length = 1000\n'PrimeWitness.size' does not depend on any axioms\nPrimeWitness.bounds (i : Fin 1000) :\n  100000 < PrimeWitness.primes i ∧ PrimeWitness.primes i < 112000 ∧ PrimeWitness.Prime (PrimeWitness.primes i)\n'PrimeWitness.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\nPrimeWitness.increasing (i j : Fin 1000) (h : i < j) : PrimeWitness.primes i < PrimeWitness.primes j\n'PrimeWitness.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "PrimeWitness.divides_fac": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PrimeWitness.cert_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeWitness.sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeWitness.valid": [],
+    "PrimeWitness.size": [],
+    "PrimeWitness.bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeWitness.increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

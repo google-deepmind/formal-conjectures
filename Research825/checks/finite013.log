@@ -1,0 +1,33 @@
+066 p L orbits worst best-gap witness max-bad 5 3 1 2 (0, 1) 2
+066 p L orbits worst best-gap witness max-bad 7 3 2 3 (0, 1, 3) 6
+066 p L orbits worst best-gap witness max-bad 11 4 6 3 (0, 1, 2, 4, 5) 4
+066 p L orbits worst best-gap witness max-bad 13 4 14 3 (0, 1, 2, 3, 5, 6) 8
+066 p L orbits worst best-gap witness max-bad 17 5 95 3 (0, 1, 2, 3, 4, 6, 7, 8) 8
+066 p L orbits worst best-gap witness max-bad 19 5 280 4 (0, 1, 2, 3, 5, 7, 12, 13, 15) 12
+066 p L orbits worst best-gap witness max-bad 23 5 2694 5 (0, 1, 2, 3, 5, 7, 8, 11, 12, 15, 17) 22
+066 p L sum of excess overlaps 17 3 8
+066 p L sum of excess overlaps 43 5 32
+066 p L sum of excess overlaps 101 8 98
+066 p L sum of excess overlaps 251 12 242
+066 p L sum of excess overlaps 509 16 450
+066 p L sum of excess overlaps 1009 23 968
+067 N, primes, assignments, algebraic minimum, zero choice, multiplicity bound 30000 4 9 595 599 150
+067 nonzero witness residues [(193, 112), (197, 14)]
+067 N, primes, assignments, algebraic minimum, zero choice, multiplicity bound 100000 7 27 1839 1850 463
+067 nonzero witness residues [(373, 104), (389, 274), (397, 334)]
+067 N, primes, assignments, algebraic minimum, zero choice, multiplicity bound 500000 18 2187 10415 10491 2623
+067 nonzero witness residues [(809, 318), (821, 295), (829, 246), (853, 333), (857, 650), (877, 726), (881, 494)]
+067 N, primes, assignments, algebraic minimum, zero choice, multiplicity bound 1000000 25 1594323 20082 20257 5065
+067 nonzero witness residues [(1153, 1013), (1181, 243), (1193, 186), (1201, 49), (1213, 495), (1217, 1139), (1229, 632), (1237, 546), (1249, 585), (1277, 1164), (1289, 810), (1297, 36), (1301, 1250)]
+068 N, primes, two-choice selections, min, max, single-choice mean 10000 1 2 88 89 10000/113
+068 N, primes, two-choice selections, min, max, single-choice mean 30000 4 16 594 599 951756270000/1596463769
+068 N, primes, two-choice selections, min, max, single-choice mean 100000 7 128 1833 1845 2025275907092056100000/1101659633899205489
+068 N, primes, two-choice selections, min, max, single-choice mean 200000 8 256 2936 2947 21540079626945478070200000/7323482402964451243151
+068 toy interval, assignments, exact expectation 100 2431 51100/2431
+069 exact endpoint matches, early misses 9963 27
+069 exact minima comparisons 168
+069 lower-edge exception N, naive M, corrected M 26 11 12
+069 rational projections, scale, timespan, distinct primes 7 30 151 13
+070 large witness, prime count, endpoint, guaranteed survivors 1000 111697 56000
+070 first two-block sweep, pmax N width count shift prior peak (15227, 44397, 2220, 1000, 6653, 999)
+070 direct, protected size, actual survivors 4440 4440

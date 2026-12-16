@@ -1,0 +1,32 @@
+{
+  "file": "batches/013/Green44List.lean",
+  "targets": [
+    "Green44List.refute",
+    "Green44List.counterexample"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "349fa8ad236bbce5be45afe2666006ed76d9b125d3aab332dc9075cc58de4f06",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Green44List.refute' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Green44List.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]\nGreen44List.refute (p : Fin 1000 → Nat) (hp : ∀ (i : Fin 1000), 100000 < p i ∧ p i < 112000)\n  (pr : ∀ (i : Fin 1000), PrimeWitness.Prime (p i)) (inc : ∀ (i j : Fin 1000), i < j → p i < p j) : ¬Green44List.Claim\n'Green44List.refute' depends on axioms: [propext, Classical.choice, Quot.sound]\nGreen44List.counterexample : ¬Green44List.Claim\n'Green44List.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Green44List.refute": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Green44List.counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

@@ -1,0 +1,60 @@
+{
+  "file": "batches/013/Incidence.lean",
+  "targets": [
+    "Incidence.tangent",
+    "Incidence.discrete",
+    "Incidence.decompose",
+    "Incidence.cross",
+    "Incidence.row",
+    "Incidence.cauchy",
+    "Incidence.union_bound",
+    "Incidence.linear"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "fa2330c6472eb6561a6035d7308a25240a047b7ea7e2715835781e666b107142",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Incidence.tangent' depends on axioms: [propext, Quot.sound]\n'Incidence.discrete' depends on axioms: [propext, Quot.sound]\n'Incidence.decompose' depends on axioms: [propext, Quot.sound]\n'Incidence.cross' depends on axioms: [propext, Quot.sound]\n'Incidence.row' depends on axioms: [propext, Quot.sound]\n'Incidence.cauchy' depends on axioms: [propext, Quot.sound]\n'Incidence.union_bound' depends on axioms: [propext, Quot.sound]\n'Incidence.linear' depends on axioms: [propext, Quot.sound]\nIncidence.tangent (x t : Nat) : t * x + t * x ≤ x * (x - 1) + t * (t + 1)\n'Incidence.tangent' depends on axioms: [propext, Quot.sound]\nIncidence.discrete (R : List Nat) (t : Nat) :\n  t * R.sum + t * R.sum ≤ Incidence.pairs R + t * (t + 1) * Incidence.support R\n'Incidence.discrete' depends on axioms: [propext, Quot.sound]\nIncidence.decompose (R : List Nat) : Incidence.squares R = R.sum + Incidence.pairs R\n'Incidence.decompose' depends on axioms: [propext, Quot.sound]\nIncidence.cross (x y : Nat) : x * y + y * x ≤ x * x + y * y\n'Incidence.cross' depends on axioms: [propext, Quot.sound]\nIncidence.row (x : Nat) (R : List Nat) : x * R.sum + R.sum * x ≤ Incidence.support R * (x * x) + Incidence.squares R\n'Incidence.row' depends on axioms: [propext, Quot.sound]\nIncidence.cauchy (R : List Nat) : R.sum * R.sum ≤ Incidence.support R * Incidence.squares R\n'Incidence.cauchy' depends on axioms: [propext, Quot.sound]\nIncidence.union_bound (R : List Nat) : R.sum * R.sum ≤ Incidence.support R * (R.sum + Incidence.pairs R)\n'Incidence.union_bound' depends on axioms: [propext, Quot.sound]\nIncidence.linear (R : List Nat) (N q C : Nat) (hl : N ≤ q * R.sum) (hu : R.sum ≤ N) (hc : Incidence.pairs R ≤ C * N) :\n  N ≤ q * q * (C + 1) * Incidence.support R\n'Incidence.linear' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Incidence.tangent": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Incidence.discrete": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Incidence.decompose": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Incidence.cross": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Incidence.row": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Incidence.cauchy": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Incidence.union_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Incidence.linear": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

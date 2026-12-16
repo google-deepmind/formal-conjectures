@@ -4,10 +4,11 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 **Start with [results](RESULTS.md), [the index of all 825 declarations](index.csv), or [the verification log](checks/replay.log).** The index distinguishes proofs on paper, finite computations, standalone Lean checks, implications depending on external work and pending questions. A link to a pull request is a lead for review. It does not attest to correctness or acceptance.
 
-## Progress on 15 December 2026
+## Progress on 16 December 2026
 
-**44 proposed answers** comprise 26 affirmative answers and 18 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 109 statements have partial results or first-pass notes. The remaining 672 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**45 proposed answers** comprise 26 affirmative answers and 19 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 113 statements have partial results or first-pass notes. The remaining 667 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 013 · Green 43 and 44](batches/013/README.md) gives four partial results on dilations and residue unions and a standalone Lean counterexample to Green 44.
 - [Batch 012 · Green 40, 41 and 43](batches/012/README.md) gives a pyjama decision procedure, two external bounds and partial results on covering codes and sieves.
 - [Batch 011 · Green 39–40](batches/011/README.md) records five partial results on random translates and binary covering codes, with six Lean multiplicity checks.
 - [Batch 010 · Green 37–39](batches/010/README.md) gives two finite formulas for progression covers, seven Lean lemmas and partial results on arithmetic Kakeya, cycle codes and translates.
@@ -35,7 +36,7 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 
 | Collection | Statements | With notes or results | Pending |
 |---|---:|---:|---:|
-| [Green's Open Problems](catalog/GreensOpenProblems/README.md) | 127 | 66 | 61 |
+| [Green's Open Problems](catalog/GreensOpenProblems/README.md) | 127 | 71 | 56 |
 | [Hilbert Problems](catalog/HilbertProblems/README.md) | 2 | 2 | 0 |
 | [Kourovka Notebook](catalog/Kourovka/README.md) | 18 | 18 | 0 |
 | [LittProblems](catalog/LittProblems/README.md) | 2 | 2 | 0 |
@@ -47,7 +48,7 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [Wikipedia](catalog/Wikipedia/README.md) | 365 | 1 | 364 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **153** | **672** |
+| **Total** | **825** | **158** | **667** |
 
 ## Reproduce
 
