@@ -119,12 +119,18 @@ theorem erdos_542.variants.chen (n : ℕ) (hn : 172509 < n) (A : Finset ℕ) (hA
     ∑ a ∈ A, (1 : ℝ) / a < 1 / 3 + 1 / 4 + 1 / 5 + 1 / 7 + 1 / 11 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 In [Er73] Erdős further speculates that in fact
 $$\sum_{a\in A}\frac{1}{a}\leq 1+o(1),$$
 where the $o(1)$ term $\to 0$ as $n\to \infty$.
+
+The answer is yes, with the effective upper bound
+$1 + (3/2) / (\log \log n)^{13/10}$ for all $n \ge 16$ (and constant $1/100$ for all
+$n \ge \lceil \exp(1.015 \times 10^9) \rceil$).
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://github.com/shubhamphal/erdos-542/blob/b4d78c8b14967298d5bcaed2d634adc83eb909cb/Erdos542.lean#L61"]
 theorem erdos_542.variants.one_add_little_o :
     ∃ o : ℕ → ℝ, Tendsto o atTop (nhds 0) ∧
       ∀ (n : ℕ) (A : Finset ℕ), IsLcmFree n A → ∑ a ∈ A, (1 : ℝ) / a ≤ 1 + o n := by
