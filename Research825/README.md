@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 16 December 2026
 
-**75 proposed answers** comprise 54 affirmative answers and 21 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 193 statements have partial results or first-pass notes. The remaining 557 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**77 proposed answers** comprise 56 affirmative answers and 21 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 196 statements have partial results or first-pass notes. The remaining 552 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 036 · Finite groups, lattice triangles and De Giorgi](batches/036/README.md) compares two external answers and proves three partial reductions.
 - [Batch 035 · Five problems from papers](batches/035/README.md) covers graph packing, burning, cardinality, Casas–Alvero and Catch-Up.
 - [Batch 034 · Symbol length, convex grids and Auslander–Reiten](batches/034/README.md) covers the degree-two conjecture, convex shattering and two Ext questions.
 - [Batch 033 · Rule 30, decimal primes and symbol length](batches/033/README.md) examines center bias, composite blocks and three Milnor K-theory questions.
@@ -67,11 +68,11 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [Millennium Prize Problems](catalog/Millennium/README.md) | 9 | 9 | 0 |
 | [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 32 | 0 |
 | [Other](catalog/Other/README.md) | 16 | 16 | 0 |
-| [Papers](catalog/Paper/README.md) | 82 | 10 | 72 |
+| [Papers](catalog/Paper/README.md) | 82 | 15 | 67 |
 | [Wikipedia](catalog/Wikipedia/README.md) | 365 | 1 | 364 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **268** | **557** |
+| **Total** | **825** | **273** | **552** |
 
 ## Reproduce
 

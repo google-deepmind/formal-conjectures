@@ -1,0 +1,46 @@
+{
+  "file": "batches/036/Level36.lean",
+  "targets": [
+    "Level36.orderInjective",
+    "Level36.transverse",
+    "Level36.profileInjective",
+    "Level36.sameFromProfile",
+    "Level36.atRange",
+    "Level36.parallel",
+    "Level36.commonDirection",
+    "Level36.recover",
+    "Level36.parameterize"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "327bf881f782f87b9ba80a8c48d0951d5b026070e4f69fb81f9415a08c1c7540",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Level36.orderInjective' does not depend on any axioms\n'Level36.transverse' does not depend on any axioms\n'Level36.profileInjective' does not depend on any axioms\n'Level36.sameFromProfile' does not depend on any axioms\n'Level36.atRange' does not depend on any axioms\n'Level36.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Level36.commonDirection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Level36.recover' does not depend on any axioms\n'Level36.parameterize' does not depend on any axioms\nLevel36.orderInjective {Y S : Type} [LT S] [LT Y] (tri : ∀ (a b : S), a < b ∨ a = b ∨ b < a) (irr : ∀ (y : Y), ¬y < y)\n  (f : S → Y) (inc : ∀ (a b : S), a < b → f a < f b) (a b : S) : f a = f b → a = b\n'Level36.orderInjective' does not depend on any axioms\nLevel36.transverse {X Y S T : Type} (q : X → S) (u : X → Y) (F : S → Y) (rep : ∀ (x : X), u x = F (q x)) (line : T → X)\n  (a b : T) (sep : u (line a) ≠ u (line b)) : q (line a) ≠ q (line b)\n'Level36.transverse' does not depend on any axioms\nLevel36.profileInjective {X Y S T : Type} (q : X → S) (u : X → Y) (F : S → Y) (rep : ∀ (x : X), u x = F (q x))\n  (line : T → X) (onto : ∀ (s : S), ∃ t, q (line t) = s) (inj : ∀ (t r : T), u (line t) = u (line r) → t = r)\n  (a b : S) : F a = F b → a = b\n'Level36.profileInjective' does not depend on any axioms\nLevel36.sameFromProfile {X Y S : Type} (q : X → S) (u : X → Y) (F : S → Y) (rep : ∀ (x : X), u x = F (q x))\n  (inj : ∀ (a b : S), F a = F b → a = b) : Level36.SameFibres q u\n'Level36.sameFromProfile' does not depend on any axioms\nLevel36.atRange {X Y S I : Type} (q : I → X → S) (u : X → Y) (i : I) (same : Level36.SameFibres (q i) u) :\n  Level36.Levels q u\n'Level36.atRange' does not depend on any axioms\nLevel36.parallel {X Y S I : Type} (q : I → X → S) (cross : Level36.Cross q) (u : X → Y) {i j : I} {c d : S} {a b : Y}\n  (ne : a ≠ b) (ha : ∀ (x : X), u x = a ↔ q i x = c) (hb : ∀ (x : X), u x = b ↔ q j x = d) : i = j\n'Level36.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]\nLevel36.commonDirection {X Y S I : Type} (q : I → X → S) (cross : Level36.Cross q) (u : X → Y) (base : X) :\n  Level36.Levels q u ↔ ∃ i, Level36.SameFibres (q i) u\n'Level36.commonDirection' depends on axioms: [propext, Classical.choice, Quot.sound]\nLevel36.recover {X Y S : Type} (q : X → S) (u : X → Y) (same : Level36.SameFibres q u) (sectionMap : S → X)\n  (sec : ∀ (s : S), q (sectionMap s) = s) :\n  (∀ (x : X), u x = u (sectionMap (q x))) ∧ ∀ (a b : S), u (sectionMap a) = u (sectionMap b) → a = b\n'Level36.recover' does not depend on any axioms\nLevel36.parameterize {X Y S T : Type} (q : X → S) (u : X → Y) (same : Level36.SameFibres q u) (tail : X → T)\n  (chart : S → T → X) (coord : ∀ (s : S) (z : T), q (chart s z) = s) (right : ∀ (s : S) (z : T), tail (chart s z) = z)\n  (left : ∀ (x : X), chart (q x) (tail x) = x) (x : X) :\n  (∀ (z : T), u (chart (q x) z) = u x ∧ tail (chart (q x) z) = z) ∧ ∀ (w : X), u w = u x → chart (q x) (tail w) = w\n'Level36.parameterize' does not depend on any axioms\n",
+  "axioms": {
+    "Level36.orderInjective": [],
+    "Level36.transverse": [],
+    "Level36.profileInjective": [],
+    "Level36.sameFromProfile": [],
+    "Level36.atRange": [],
+    "Level36.parallel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Level36.commonDirection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Level36.recover": [],
+    "Level36.parameterize": []
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

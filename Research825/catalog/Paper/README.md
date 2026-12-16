@@ -11,11 +11,11 @@
 | [224](224.md) | `CardinalityLindelof.HasGδSingletons.lindelof_card` | partial |
 | [225](225.md) | `CasasAlvero.casas_alvero_conjecture` | partial |
 | [226](226.md) | `CatchUp.value_of_even_mul_succ_self_div_two` | partial |
-| [227](227.md) | `ConjugacyClassSizes.conjClassSizes_iff_sym_three` | pending |
-| [228](228.md) | `CubicalGridTriangles.normalized_count_has_limit` | pending |
-| [229](229.md) | `DeGiorgi.DeGiorgi_le_eight` | pending |
-| [230](230.md) | `DeGiorgi.DeGiorgi_four` | pending |
-| [231](231.md) | `DeGiorgi.DeGiorgi_five` | pending |
+| [227](227.md) | `ConjugacyClassSizes.conjClassSizes_iff_sym_three` | external-positive |
+| [228](228.md) | `CubicalGridTriangles.normalized_count_has_limit` | partial |
+| [229](229.md) | `DeGiorgi.DeGiorgi_le_eight` | partial |
+| [230](230.md) | `DeGiorgi.DeGiorgi_four` | external-positive |
+| [231](231.md) | `DeGiorgi.DeGiorgi_five` | partial |
 | [232](232.md) | `DeGiorgi.DeGiorgi_six` | pending |
 | [233](233.md) | `DeGiorgi.DeGiorgi_seven` | pending |
 | [234](234.md) | `DeGiorgi.DeGiorgi_eight` | pending |

@@ -1,0 +1,13 @@
+227 n, selected, mass, capacity, corners 8 6 25/72 1/3 [(1, 2), (2, 1)]
+227 n, selected, mass, capacity, corners 9 10 37/144 37/144 [(1, 3), (2, 2), (3, 1), (5, 0)]
+227 n, selected, mass, capacity, corners 10 24 11921/20736 13/24 [(0, 2), (3, 1), (4, 0)]
+227 n, selected, mass, capacity, corners 11 27 10007/20736 31/72 [(0, 3), (1, 2), (3, 1), (4, 0)]
+227 n, selected, mass, capacity, corners 12 39 14185/27648 65/144 [(0, 3), (1, 2), (2, 1), (5, 0)]
+228 forbidden counts at 3, 5, 7 [54, 1000, 6174]
+228 n=10, total, square part greater than 1, 2, 4, 8, 16, 32 91630 [54102, 37090, 24916, 15548, 8690, 4181]
+229 power, 64-shell minimum 0 1/64
+229 power, 64-shell minimum 1 131362987122535807501262400/623171679694215690971693339
+229 power, 64-shell minimum 2 25413727004476294175336659010085214676345183380992000/41409901935572392721815151397221689468404267553321859
+229 discrete competitors 5824
+230 Hessians, trace zero, constant squared slope among trace zero 15625 2375 1
+231 rational Young tests and alternating scales 50225 50
