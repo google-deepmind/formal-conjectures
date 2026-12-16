@@ -27,7 +27,7 @@ public import FormalConjecturesUtil
   (December 2026, not yet refereed),
   [preprint](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf).
   Its [Lean development](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/GCD.lean)
-  states and proves `beal_conjecture` with the statement given here.
+  states and claims to prove `beal_conjecture` with the statement given here.
 -/
 
 @[expose] public section
