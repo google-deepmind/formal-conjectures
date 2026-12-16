@@ -94,7 +94,8 @@ $$f_k(N) \ll \frac{\log N}{\log\log N}.$$
 
 The implied constant depends on $k$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000054"]
 theorem erdos_856.variants.erdos_upper (k : ℕ) (hk : 3 ≤ k) :
     ∃ C > (0 : ℝ), ∀ᶠ N : ℕ in atTop, f k N ≤ C * (Real.log N / Real.log (Real.log N)) := by
   sorry

@@ -108,7 +108,8 @@ minimum degree $\gg n^{1/3}$.
 We state this as in [Ma15, Problem 5.1]: there are $4$-critical graphs on $n$ vertices with minimum
 degree at least $c n^{1/3}$ for infinitely many $n$, for a fixed constant $c > 0$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000011"]
 theorem erdos_1032.variants.simonovits_toft :
     ∃ c : ℝ, 0 < c ∧ ∃ᶠ n : ℕ in atTop,
       ∃ G : SimpleGraph (Fin n),
