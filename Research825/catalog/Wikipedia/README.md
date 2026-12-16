@@ -77,11 +77,11 @@
 | [372](372.md) | `CramerConjecture.cramer_conjecture.variants.strict_bound` | partial |
 | [373](373.md) | `CramerConjecture.cramer_conjecture.variants.granville` | partial |
 | [374](374.md) | `DedekindNumber.M_eq` | partial |
-| [375](375.md) | `DedekindNumber.Dedekind_10` | pending |
-| [376](376.md) | `DensityHypothesis.density_hypothesis_zeta_zeros` | pending |
-| [377](377.md) | `DescartesNumber.descartes_number_unique` | pending |
-| [378](378.md) | `DeterminantalConjecture.determinantal_conjecture` | pending |
-| [379](379.md) | `BabaiSeressConjectures.babai_seress_conjecture_alternating` | pending |
+| [375](375.md) | `DedekindNumber.Dedekind_10` | partial |
+| [376](376.md) | `DensityHypothesis.density_hypothesis_zeta_zeros` | external-positive |
+| [377](377.md) | `DescartesNumber.descartes_number_unique` | partial |
+| [378](378.md) | `DeterminantalConjecture.determinantal_conjecture` | partial |
+| [379](379.md) | `BabaiSeressConjectures.babai_seress_conjecture_alternating` | partial |
 | [380](380.md) | `BabaiSeressConjectures.babai_seress_conjecture` | pending |
 | [381](381.md) | `Dickson.dickson_conjecture` | pending |
 | [382](382.md) | `Dickson.generalized_twin_primes` | pending |

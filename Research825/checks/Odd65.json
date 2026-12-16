@@ -1,0 +1,78 @@
+{
+  "file": "batches/065/Odd65.lean",
+  "targets": [
+    "Odd65.deficient",
+    "Odd65.product",
+    "Odd65.split",
+    "Odd65.consecutive",
+    "Odd65.deficiencyGcd",
+    "Odd65.quotient",
+    "Odd65.equationIff",
+    "Odd65.squareGcd",
+    "Odd65.saturation",
+    "Odd65.filter",
+    "Odd65.telescope",
+    "Odd65.finalFactor"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "9e24135818d533d51c4e7b17a0ec2d4a720bacfa2e905a7afa62318cfb9904e4",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Odd65.deficient' depends on axioms: [propext, Quot.sound]\n'Odd65.product' depends on axioms: [propext, Quot.sound]\n'Odd65.split' depends on axioms: [propext, Quot.sound]\n'Odd65.consecutive' depends on axioms: [propext, Quot.sound]\n'Odd65.deficiencyGcd' depends on axioms: [propext, Quot.sound]\n'Odd65.quotient' depends on axioms: [propext, Quot.sound]\n'Odd65.equationIff' depends on axioms: [propext, Quot.sound]\n'Odd65.squareGcd' depends on axioms: [propext]\n'Odd65.saturation' depends on axioms: [propext]\n'Odd65.filter' depends on axioms: [propext, Quot.sound]\n'Odd65.telescope' depends on axioms: [propext, Quot.sound]\n'Odd65.finalFactor' depends on axioms: [propext, Quot.sound]\nOdd65.deficient {m s w : Nat} (hs : 0 < s) (h : Odd65.Eqn m s w) : s < 2 * m\n'Odd65.deficient' depends on axioms: [propext, Quot.sound]\nOdd65.product {m s w : Nat} (hs : 0 < s) (h : Odd65.Eqn m s w) : (2 * m - s) * w = s\n'Odd65.product' depends on axioms: [propext, Quot.sound]\nOdd65.split {m s w q : Nat} (hs : 0 < s) (h : Odd65.Eqn m s w) (hw : w + 1 = 2 * q) : (2 * m - s) * q = m\n'Odd65.split' depends on axioms: [propext, Quot.sound]\nOdd65.consecutive {w q : Nat} (hw : w + 1 = 2 * q) : q.gcd w = 1\n'Odd65.consecutive' depends on axioms: [propext, Quot.sound]\nOdd65.deficiencyGcd {m s w : Nat} (hs : 0 < s) (h : Odd65.Eqn m s w) (hw : w % 2 = 1) : m.gcd s = 2 * m - s\n'Odd65.deficiencyGcd' depends on axioms: [propext, Quot.sound]\nOdd65.quotient {m s w : Nat} (hs : 0 < s) (h : Odd65.Eqn m s w) (hw : w % 2 = 1) : s / m.gcd s = w\n'Odd65.quotient' depends on axioms: [propext, Quot.sound]\nOdd65.equationIff {m s w : Nat} (hs : 0 < s) (hw : w % 2 = 1) : Odd65.Eqn m s w ↔ s + m.gcd s = 2 * m ∧ s / m.gcd s = w\n'Odd65.equationIff' depends on axioms: [propext, Quot.sound]\nOdd65.squareGcd (m s : Nat) : (m * m).gcd s = m.gcd s * (m * (m / m.gcd s)).gcd (s / m.gcd s)\n'Odd65.squareGcd' depends on axioms: [propext]\nOdd65.saturation {m : Nat} (hm : 0 < m) (s : Nat) : (m * m).gcd s = m.gcd s ↔ m.gcd (s / m.gcd s) = 1\n'Odd65.saturation' depends on axioms: [propext]\nOdd65.filter {m s : Nat} (hs : 0 < s) (hm : 0 < m) (Comp : Nat → Prop) :\n  (∃ w, Comp w ∧ w % 2 = 1 ∧ m.gcd w = 1 ∧ Odd65.Eqn m s w) ↔\n    s + m.gcd s = 2 * m ∧ (m * m).gcd s = m.gcd s ∧ Comp (s / m.gcd s)\n'Odd65.filter' depends on axioms: [propext, Quot.sound]\nOdd65.telescope (p t : Nat) : p * Odd65.geom p t + 1 = p * p ^ t + Odd65.geom p t\n'Odd65.telescope' depends on axioms: [propext, Quot.sound]\nOdd65.finalFactor {p t M S d : Nat} (h : d + S * Odd65.geom p t = 2 * M * p ^ t) :\n  p * d + 2 * M * p ^ t + S * (p * p ^ t) = d + 2 * M * (p * p ^ t) + S\n'Odd65.finalFactor' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Odd65.deficient": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Odd65.product": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Odd65.split": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Odd65.consecutive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Odd65.deficiencyGcd": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Odd65.quotient": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Odd65.equationIff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Odd65.squareGcd": [
+      "propext"
+    ],
+    "Odd65.saturation": [
+      "propext"
+    ],
+    "Odd65.filter": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Odd65.telescope": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Odd65.finalFactor": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

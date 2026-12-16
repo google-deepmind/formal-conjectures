@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 16 December 2026
 
-**100 proposed answers** comprise 78 affirmative answers and 22 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 313 statements have partial results or first-pass notes. The remaining 412 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**101 proposed answers** comprise 79 affirmative answers and 22 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 317 statements have partial results or first-pass notes. The remaining 407 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 065 · Dedekind residues, zeta zeros, Descartes numbers, determinants and diameters](batches/065/README.md) uses external RH at 376 and gives four partial results.
 - [Batch 064 · Prime-gap records and Dedekind numbers](batches/064/README.md) separates four prime-gap statements and counts weighted monotone functions.
 - [Batch 063 · Randomized computation, Tunnell, linear extensions and Conway](batches/063/README.md) tests a restricted sampler, constructs rational triangles and derives local graph constraints.
 - [Batch 062 · Collatz cycles, Alaoglu–Erdős and NP complements](batches/062/README.md) records two external deductions and tests a conditional exclusion for 101 minima.
@@ -97,10 +98,10 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 32 | 0 |
 | [Other](catalog/Other/README.md) | 16 | 16 | 0 |
 | [Papers](catalog/Paper/README.md) | 82 | 82 | 0 |
-| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 74 | 291 |
+| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 79 | 286 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **413** | **412** |
+| **Total** | **825** | **418** | **407** |
 
 ## Reproduce
 
