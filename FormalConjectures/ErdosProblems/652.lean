@@ -85,7 +85,55 @@ theorem erdos_652.variants.product :
       ∀ p ∈ points, ∀ q ∈ points, p ≠ q →
         c * points.card ≤
           (distinctDistancesFrom points p : ℝ) * distinctDistancesFrom points q := by
-  sorry
+  classical
+  refine ⟨1 / 4, by norm_num, fun points p hp q hq hpq => ?_⟩
+  let S := (points.erase p).erase q
+  let Dp := (points.erase p).image (dist · p)
+  let Dq := (points.erase q).image (dist · q)
+  have hdist (x y : ℝ²) : dist x y ^ 2 = (x 0 - y 0) ^ 2 + (x 1 - y 1) ^ 2 := by
+    rw [dist_eq_norm, EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_two]; rfl
+  let v := q - p
+  let N : ℝ := v 0 ^ 2 + v 1 ^ 2
+  let dot (x : ℝ²) : ℝ := (x 0 - p 0) * v 0 + (x 1 - p 1) * v 1
+  let perp (x : ℝ²) : ℝ := -(x 0 - p 0) * v 1 + (x 1 - p 1) * v 0
+  have hN : N ≠ 0 := by simpa [N, v, hdist] using pow_ne_zero 2 (dist_ne_zero.mpr hpq.symm)
+  have hfiber (r : ℝ × ℝ) : (S.filter fun x => (dist x p, dist x q) = r).card ≤ 2 := by
+    let F := S.filter fun x => (dist x p, dist x q) = r
+    have hproj {x : ℝ²} (hx : x ∈ F) :
+        2 * dot x = r.1 ^ 2 - r.2 ^ 2 + N ∧ dot x ^ 2 + perp x ^ 2 = r.1 ^ 2 * N := by
+      rw [← (Finset.mem_filter.mp hx).2]
+      simp only [dot, perp, N, v, PiLp.sub_apply, hdist]; constructor <;> ring
+    have hinj {x y : ℝ²} (hd : dot x = dot y) (ht : perp x = perp y) : x = y := by
+      ext i; fin_cases i <;> apply sub_eq_zero.mp ∘ (mul_eq_zero.mp · |>.resolve_right hN)
+      · change (x 0 - y 0) * N = 0; linear_combination v 0 * hd - v 1 * ht
+      · change (x 1 - y 1) * N = 0; linear_combination v 1 * hd + v 0 * ht
+    rcases F.eq_empty_or_nonempty with h | ⟨x₀, hx₀⟩
+    · simp [F, h]
+    obtain ⟨dx₀, tx₀⟩ := hproj hx₀
+    calc F.card = (F.image perp).card := (Finset.card_image_of_injOn fun x hx y hy hxy =>
+          hinj (by linarith [(hproj hx).1, (hproj hy).1]) hxy).symm
+      _ ≤ ({perp x₀, -perp x₀} : Finset ℝ).card := Finset.card_le_card fun _ ht => by
+          rcases Finset.mem_image.mp ht with ⟨x, hx, rfl⟩
+          obtain ⟨dx, tx⟩ := hproj hx
+          have hsq : perp x ^ 2 = perp x₀ ^ 2 := by
+            linear_combination tx - tx₀ - (dot x + dot x₀) / 2 * (dx - dx₀)
+          simpa using sq_eq_sq_iff_eq_or_eq_neg.mp hsq
+      _ ≤ 2 := Finset.card_le_two
+  have hmap x (hx : x ∈ S) : (dist x p, dist x q) ∈ Dp ×ˢ Dq := by
+    simp only [S, Dp, Dq, Finset.mem_erase, Finset.mem_product, Finset.mem_image] at hx ⊢
+    exact ⟨⟨x, hx.2, rfl⟩, ⟨x, ⟨hx.1, hx.2.2⟩, rfl⟩⟩
+  have hcount := Finset.card_le_mul_card_image_of_maps_to hmap 2 fun r _ => hfiber r
+  have hqp := Finset.mem_erase.mpr ⟨hpq.symm, hq⟩
+  have hsize : S.card + 2 = points.card := by
+    rw [← Finset.card_erase_add_one hp, ← Finset.card_erase_add_one hqp]
+  have hpos : 0 < Dp.card * Dq.card := Nat.mul_pos
+    (Finset.card_pos.mpr ⟨_, Finset.mem_image_of_mem _ hqp⟩)
+    (Finset.card_pos.mpr ⟨_, Finset.mem_image_of_mem _ (Finset.mem_erase.mpr ⟨hpq, hp⟩)⟩)
+  have hbound : points.card ≤ 4 * (Dp.card * Dq.card) := by
+    rw [Finset.card_product] at hcount; omega
+  have hreal : (points.card : ℝ) ≤ 4 * (Dp.card * Dq.card : ℝ) := by exact_mod_cast hbound
+  simp only [distinctDistancesFrom]
+  convert (by linarith : (1 / 4 : ℝ) * points.card ≤ Dp.card * Dq.card) using 2 <;> congr!
 
 /-- Elekes proved that for every $k$ and $n$ sufficiently large there exists some set of
 $n$ points with $R(x_k)\ll_k n^{1/2}$. -/
