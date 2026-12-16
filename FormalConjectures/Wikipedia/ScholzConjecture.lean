@@ -27,6 +27,9 @@ public import FormalConjecturesUtil
   chain is true for infinitely many integers with $\ell(2n) = \ell(n)$." _arXiv:2210.13812_ (2022).
   Also available as [ePrint 2023/020](https://eprint.iacr.org/2023/020).
 - [OEIS A003313](https://oeis.org/A003313)
+- [Knu97] Donald E. Knuth. _The Art of Computer Programming_, vol. 2, section 4.6.3.
+  Addison-Wesley, 3rd edition, 1997.
+- [Bra39] Alfred Brauer. "On addition chains." _Bull. Amer. Math. Soc._ 45 (1939), 736-739.
 -/
 
 @[expose] public section
@@ -34,6 +37,8 @@ public import FormalConjecturesUtil
 namespace ScholzConjecture
 
 local notation "ℓ(" n ")" => additionChainLength n
+
+local notation "ν(" n ")" => List.count true (Nat.bits n)
 
 /--
 The Scholz conjecture, also known as the Scholz-Brauer conjecture, asserts that
@@ -45,7 +50,34 @@ theorem scholz_conjecture :
     ∀ (n : ℕ), 0 < n → ℓ(2 ^ n - 1) ≤ n - 1 + ℓ(n) := by
   sorry
 
--- TODO(eyang07): add solved variants. See Wikipedia reference.
+/--
+The Scholz conjecture holds for every $n$ for which the binary method is optimal, that is,
+whenever $\ell(n) = \lambda(n) + \nu(n) - 1$, where $\lambda(n) = \lfloor \log_2 n \rfloor$ and
+$\nu(n)$ is the number of ones in the binary expansion of $n$.
+
+This is a special case of Brauer's theorem [Bra39], which settles the conjecture for every $n$
+satisfying $\ell^*(n) = \ell(n)$: the binary chain is a star chain, so every binary-optimal
+exponent is a Brauer number.
+-/
+@[category research solved, AMS 11 68]
+theorem scholz_conjecture.variants.binary_optimal (n : ℕ) (hn : 0 < n)
+    (h : ℓ(n) + 1 = Nat.log 2 n + ν(n)) :
+    ℓ(2 ^ n - 1) ≤ n - 1 + ℓ(n) := by
+  sorry
+
+/--
+The Scholz conjecture holds for every $n$ whose binary expansion has at most three ones.
+
+For such $n$ the binary method is optimal [Knu97, §4.6.3], so `binary_optimal` applies. Three is
+the natural limit of this argument: Knuth's small-step bound gives
+$\ell(n) \ge \lambda(n) + \lceil \log_2 \nu(n) \rceil$, and $\lceil \log_2 \nu \rceil = \nu - 1$
+only for $\nu \le 3$. For $\nu(n) = 4$ the binary method is not always optimal, the smallest
+example being $n = 15$, where $\ell(15) = 5 < \lambda(15) + 3$.
+-/
+@[category research solved, AMS 11 68]
+theorem scholz_conjecture.variants.nu_le_three (n : ℕ) (hn : 0 < n) (h : ν(n) ≤ 3) :
+    ℓ(2 ^ n - 1) ≤ n - 1 + ℓ(n) := by
+  sorry
 
 /-- `7` is the first value where the doubling bound is not sharp: it gives `ℓ(7) ≥ 3`, and no
 four-entry chain ends at `7`. Every entry of such a chain lies strictly between `1` and `7`, so
