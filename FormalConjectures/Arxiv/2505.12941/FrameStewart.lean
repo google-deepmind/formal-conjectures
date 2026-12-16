@@ -27,6 +27,13 @@ the fewest moves among all legal transfers.
 
 * Abhiram Menon, *On the Optimal General Solution to the Multi-Peg Tower of Hanoi*,
   [arXiv:2505.12941](https://arxiv.org/abs/2505.12941), §2, Definitions 1 and 2 and equation (1).
+* B. M. Stewart, *Advanced problem 3918*, Amer. Math. Monthly **46** (1939), 363–364; solutions by
+  J. S. Frame, *ibid.* **48** (1941), 216–217, and B. M. Stewart, *ibid.* **48** (1941), 217–219.
+  The editorial note on p. 219 observes that both proofs assume the algorithm is optimal, which is
+  exactly the conjecture below.
+* Thierry Bousch, *La quatrième tour de Hanoï*, Bull. Belg. Math. Soc. Simon Stevin **21** (2014),
+  895–912, [doi:10.36045/bbms/1420071861](https://doi.org/10.36045/bbms/1420071861), settles the
+  case $p = 4$.
 -/
 
 @[expose] public section
@@ -111,6 +118,29 @@ recurrence gives the minimum length of a legal transfer between distinct pegs. -
 @[category research open, AMS 5]
 theorem frame_stewart (p n : ℕ) (hp : 3 ≤ p) (hn : 1 ≤ n) (s t : Fin p) (hst : s ≠ t) :
     IsLeast (transferLengths n s t) (frameStewart p n) := by
+  sorry
+
+/-- **Frame–Stewart conjecture, three pegs.** For $p = 3$ the recurrence value is the classical
+$2^n - 1$, and it is optimal. -/
+@[category research solved, AMS 5]
+theorem frame_stewart.variants.three_pegs (n : ℕ) (s t : Fin 3) (hst : s ≠ t) :
+    IsLeast (transferLengths n s t) (frameStewart 3 n) := by
+  sorry
+
+/-- **The Frame–Stewart value is attained.** For every number of pegs the algorithm behind the
+recurrence is legal, so only the matching lower bound is open. -/
+@[category research solved, AMS 5]
+theorem frame_stewart.variants.mem (p n : ℕ) (hp : 3 ≤ p) (s t : Fin p) (hst : s ≠ t) :
+    frameStewart p n ∈ transferLengths n s t := by
+  sorry
+
+/-- **What is left of the conjecture.** Since the Frame–Stewart value is attained, the
+conjecture is equivalent to its lower bound: that no legal transfer is shorter. -/
+@[category research solved, AMS 5]
+theorem frame_stewart.variants.iff_lower_bound (p n : ℕ) (hp : 3 ≤ p) (s t : Fin p)
+    (hst : s ≠ t) :
+    IsLeast (transferLengths n s t) (frameStewart p n)
+      ↔ ∀ m ∈ transferLengths n s t, frameStewart p n ≤ m := by
   sorry
 
 end Arxiv.«2505.12941»
