@@ -44,6 +44,9 @@ recorded in the `formal_proof` attributes below.
   arXiv:2609.11189](https://arxiv.org/abs/2609.11189)
 - [S. R. Karingula and S. Lovett, *An elementary proof of the Komlós conjecture*,
   arXiv:2609.20979](https://arxiv.org/abs/2609.20979)
+- D. Kunisky, *The discrepancy of unsatisfiable matrices and a lower bound for the Komlós
+  conjecture constant*, SIAM J. Discrete Math. **37** (2023), 586–603.
+- [Tao's optimization constant 24a](https://teorth.github.io/optimizationproblems/constants/24a.html)
 -/
 
 @[expose] public section
@@ -104,5 +107,32 @@ theorem komlos_conjecture.variants.zero_vectors (m : ℕ) (v : Fin 0 → Fin m �
     ∃ ε : Fin 0 → ℝ, (∀ i, ε i = 1 ∨ ε i = -1) ∧
       ∀ j, |∑ i, ε i * v i j| ≤ 1 :=
   ⟨Fin.elim0, fun i => i.elim0, by simp⟩
+
+/-- **Tao's optimization constant 24a / Komlós discrepancy constant**: the smallest constant `K`
+such that every square matrix whose columns have Euclidean norm at most `1` admits signs making
+every coordinate of the signed column sum at most `K` in absolute value. -/
+@[optimization_constant "24a"]
+noncomputable def komlosConstant : ℝ :=
+  sInf {K : ℝ | 0 < K ∧ ∀ (n : ℕ) (v : Fin n → Fin n → ℝ),
+    (∀ i, ∑ j, (v i j) ^ 2 ≤ 1) →
+    ∃ ε : Fin n → ℝ, (∀ i, ε i = 1 ∨ ε i = -1) ∧
+      ∀ j, |∑ i, ε i * v i j| ≤ K}
+
+/-- A lower bound of Kunisky [Kun2023]: `1 + √2 ≤ C24`. -/
+@[category research solved, AMS 5]
+theorem komlosConstant_lower_bound : 1 + Real.sqrt 2 ≤ komlosConstant := by
+  sorry
+
+/-- An upper bound of Karingula–Lovett [KL2026], with a Lean check: `C24 ≤ 36`. -/
+@[category research solved, AMS 5]
+theorem komlosConstant_upper_bound : komlosConstant ≤ 36 := by
+  sorry
+
+def komlosConstant_eq.answer : ℝ := sorry
+
+/-- What is the exact value of the Komlós discrepancy constant? -/
+@[category research open, question value, AMS 5]
+theorem komlosConstant_eq : komlosConstant = komlosConstant_eq.answer := by
+  sorry
 
 end KomlosConjecture
