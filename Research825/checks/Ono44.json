@@ -1,0 +1,49 @@
+{
+  "file": "batches/044/Ono44.lean",
+  "targets": [
+    "Ono44.restricted",
+    "Ono44.product",
+    "Ono44.difference",
+    "Ono44.clearDenominator",
+    "Ono44.advance",
+    "Ono44.along",
+    "Ono44.reduce"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "6986c195efadea3552a032cba2068dc1b5fcdda71818c639134386f98e0e2424",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Ono44.restricted' depends on axioms: [propext, Quot.sound]\n'Ono44.product' depends on axioms: [propext, Quot.sound]\n'Ono44.difference' depends on axioms: [propext, Quot.sound]\n'Ono44.clearDenominator' depends on axioms: [propext, Quot.sound]\n'Ono44.advance' does not depend on any axioms\n'Ono44.along' does not depend on any axioms\n'Ono44.reduce' depends on axioms: [propext, Quot.sound]\nOno44.restricted (p : Nat → Prop) {q : Nat} (hq : 0 < q)\n  (base :\n    ∀ (f : Nat → Int),\n      Ono44.Grows f →\n        (∀ (n : Nat), 0 < f n) →\n          (∃ Q, Ono44.Integral Q ∧ ∀ (n : Nat), f n = f 0 + ↑q * Q n) → Ono44.Often fun n => p (f n).toNat)\n  {g : Nat → Int} {D : Nat} (hd : 0 < D) (hg : Ono44.Integral fun n => ↑D * g n) (hp : Ono44.Grows g) {k : Nat}\n  (hk : 0 < k) (r : Nat) : Ono44.Often fun n => p (g (r + k * n)).toNat\n'Ono44.restricted' depends on axioms: [propext, Quot.sound]\nOno44.product (a b d u v : Int) : (a + d * u) * (b + d * v) = a * b + d * (u * (b + d * v) + a * v)\n'Ono44.product' depends on axioms: [propext, Quot.sound]\nOno44.difference {P : Nat → Int} (h : Ono44.Integral P) (D k r : Nat) :\n  ∃ Q, Ono44.Integral Q ∧ ∀ (n : Nat), P (Ono44.affine D k r n) = P r + ↑D * Q n\n'Ono44.difference' depends on axioms: [propext, Quot.sound]\nOno44.clearDenominator {g : Nat → Int} {D : Nat} (hd : 0 < D) (hg : Ono44.Integral fun n => ↑D * g n) (k r : Nat) :\n  Ono44.Integral fun n => g (Ono44.affine D k r n)\n'Ono44.clearDenominator' depends on axioms: [propext, Quot.sound]\nOno44.advance {D k : Nat} (hd : 0 < D) (hk : 0 < k) (r n : Nat) : n ≤ Ono44.affine D k r n\n'Ono44.advance' does not depend on any axioms\nOno44.along {D k : Nat} (hd : 0 < D) (hk : 0 < k) (r : Nat) {g : Nat → Int} (h : Ono44.Grows g) :\n  Ono44.Grows fun n => g (Ono44.affine D k r n)\n'Ono44.along' does not depend on any axioms\nOno44.reduce (p : Nat → Prop)\n  (base : ∀ (f : Nat → Int), Ono44.Integral f → Ono44.Grows f → Ono44.Often fun n => p (f n).toNat) {g : Nat → Int}\n  {D : Nat} (hd : 0 < D) (hg : Ono44.Integral fun n => ↑D * g n) (hp : Ono44.Grows g) {k : Nat} (hk : 0 < k) (r : Nat) :\n  Ono44.Often fun n => p (g (r + k * n)).toNat\n'Ono44.reduce' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Ono44.restricted": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ono44.product": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ono44.difference": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ono44.clearDenominator": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ono44.advance": [],
+    "Ono44.along": [],
+    "Ono44.reduce": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

@@ -54,11 +54,11 @@
 | [267](267.md) | `LatinSquare.latinSquareOrder11Transversal` | partial |
 | [268](268.md) | `LatinSquare.latinSquareNearTransversal` | partial |
 | [269](269.md) | `LatinSquare.molsExistenceProblem` | partial |
-| [270](270.md) | `LatinSquare.molsOrder12` | pending |
-| [271](271.md) | `LatinTableau.SimpleGraph.LatinTableauConjecture` | pending |
-| [272](272.md) | `ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture` | pending |
-| [273](273.md) | `PartitionParity.parkin_shanks` | pending |
-| [274](274.md) | `PartitionParity.ono.polynomial` | pending |
+| [270](270.md) | `LatinSquare.molsOrder12` | partial |
+| [271](271.md) | `LatinTableau.SimpleGraph.LatinTableauConjecture` | partial |
+| [272](272.md) | `ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture` | external-positive |
+| [273](273.md) | `PartitionParity.parkin_shanks` | partial |
+| [274](274.md) | `PartitionParity.ono.polynomial` | partial |
 | [275](275.md) | `PfisterPythagorasNumber.pfister_problem` | pending |
 | [276](276.md) | `PfisterPythagorasNumber.pfister_problem.variants.eq_two_pow` | pending |
 | [277](277.md) | `PrimeTuplesConjecture.prime_tuples_conjecture` | pending |

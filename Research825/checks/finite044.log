@@ -1,0 +1,27 @@
+minimum free types 6 selected equality by error count [(0, 3), (2, 9), (3, 6)]
+double discrepancies excluded by selected errors [((2, 2), 36), ((2, 3), 36), ((3, 2), 36), ((3, 3), 36)]
+extensions 490
+iterated [27, 26, 13, 12, 6, 5, 1, 1, 1]
+short by one 2 3 4 4 20 18
+short by one 4 2 3 6 30 28
+5 861 4174 170
+10 13400 155965 1440
+15 66836 1462878 4935
+20 209450 7434198 11780
+273 N, odd, even-minus-odd, prime positions, pentagonal shifts 1048576 523881 814 197051 591
+273 shifts, odd-filter count, isolated primes (0,) 523881 197051
+273 shifts, odd-filter count, isolated primes (0, 1) 524154 317477
+273 shifts, odd-filter count, isolated primes (0, 1, 3) 523442 380871
+273 shifts, odd-filter count, isolated primes (0, 2, 7, 13) 523954 383651
+273 shifts, odd-filter count, isolated primes (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11) 523843 159184
+273 window and energy 8 8392912
+273 window and energy 64 68172136
+273 window and energy 512 567198836
+274 D, largest m, first changed indices for T=6,...,120 23 739 [1, 7, 13, 1, 1, 1, 1, 1, 1, 1, 5, 5, 5, 5, 1, 1, 7, 7, 7, 5]
+274 D, largest m, first changed indices for T=6,...,120 47 517 [7, 1, 5, 1, 1, 5, 1, 1, 5, 13, 11, 5, 5, 1, 5, 5, 1, 1, 1, 5]
+274 D, largest m, first changed indices for T=6,...,120 71 420 [17, 11, 5, 1, 1, 7, 1, 1, 1, 7, 1, 1, 1, 1, 7, 1, 1, 1, 1, 5]
+274 D, largest m, first changed indices for T=6,...,120 95 363 [7, 1, 1, 1, 1, 5, 7, 1, 1, 7, 1, 5, 7, 1, 7, 1, 1, 1, 5, 5]
+274 D, largest m, first changed indices for T=6,...,120 119 325 [1, 1, 5, 1, 7, 5, 1, 1, 1, 7, 5, 5, 5, 1, 13, 1, 5, 5, 1, 1]
+274 D, largest m, first changed indices for T=6,...,120 143 296 [1, 1, 1, 5, 7, 5, 1, 5, 5, 7, 5, 1, 1, 1, 1, 1, 5, 5, 1, 1]
+274 D, largest m, first changed indices for T=6,...,120 167 274 [1, 1, 1, 1, 11, 1, 1, 13, 1, 5, 11, 1, 1, 1, 1, 1, 5, 13, 1, 5]
+274 D, largest m, first changed indices for T=6,...,120 191 256 [1, 5, 17, 1, 23, 1, 5, 5, 7, 13, 1, 1, 11, 1, 1, 5, 7, 5, 1, 1]
