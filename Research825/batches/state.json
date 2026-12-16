@@ -1,7 +1,7 @@
 {
   "source_sha256": "191e2ec8d30671c6046e8eba6a548c466b283ce718906d326906c50682ecfd80",
   "batch_size": 5,
-  "batch": 31,
+  "batch": 32,
   "round": 1,
   "completed_in_round": [
     5,
@@ -158,26 +158,31 @@
     202,
     203,
     204,
-    205
-  ],
-  "next_ids": [
+    205,
     206,
     207,
     208,
     210,
     211
   ],
+  "next_ids": [
+    212,
+    213,
+    214,
+    215,
+    216
+  ],
   "last_ids": [
-    201,
-    202,
-    203,
-    204,
-    205
+    206,
+    207,
+    208,
+    210,
+    211
   ],
   "counts": {
     "positive": 52,
     "negative": 20,
-    "partial_or_first_pass": 176,
-    "pending": 577
+    "partial_or_first_pass": 181,
+    "pending": 572
   }
 }

@@ -1,0 +1,84 @@
+{
+  "file": "batches/032/Counts32.lean",
+  "targets": [
+    "Counts32.faithful",
+    "Counts32.next",
+    "Counts32.partition",
+    "Counts32.balanceStep",
+    "Counts32.exactBalance",
+    "Counts32.pointwise",
+    "Counts32.indexed",
+    "Counts32.sparse",
+    "Counts32.cancelThree",
+    "Counts32.oddShift",
+    "Counts32.exhaust",
+    "Counts32.runs"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "58a0a1c782ff842208fcd93aec4bb5e71529f2393831cfbcabb2b31c0c5a14cc",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Counts32.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Counts32.next' depends on axioms: [propext, Quot.sound]\n'Counts32.partition' depends on axioms: [propext, Quot.sound]\n'Counts32.balanceStep' depends on axioms: [propext, Quot.sound]\n'Counts32.exactBalance' depends on axioms: [propext, Quot.sound]\n'Counts32.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Counts32.indexed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Counts32.sparse' depends on axioms: [propext, Quot.sound]\n'Counts32.cancelThree' depends on axioms: [propext, Quot.sound]\n'Counts32.oddShift' depends on axioms: [propext, Quot.sound]\n'Counts32.exhaust' depends on axioms: [propext, Quot.sound]\n'Counts32.runs' depends on axioms: [propext, Classical.choice, Quot.sound]\nCounts32.faithful (a : Nat → Nat) (r n : Nat) :\n  (Counts32.positions a r n).Nodup ∧ ∀ (i : Nat), i ∈ Counts32.positions a r n ↔ i < n ∧ a i % 2 = r\n'Counts32.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]\nCounts32.next (a : Nat → Nat) (r n : Nat) :\n  Counts32.count a r (n + 1) = Counts32.count a r n + if a n % 2 = r then 1 else 0\n'Counts32.next' depends on axioms: [propext, Quot.sound]\nCounts32.partition (a : Nat → Nat) (n : Nat) : Counts32.count a 0 n + Counts32.count a 1 n = n\n'Counts32.partition' depends on axioms: [propext, Quot.sound]\nCounts32.balanceStep (a : Nat → Nat) : Counts32.Step a (Counts32.balance a)\n'Counts32.balanceStep' depends on axioms: [propext, Quot.sound]\nCounts32.exactBalance (a : Nat → Nat) (b : Nat → Int) (b0 : b 0 = 0) (bs : Counts32.Step a b) (n : Nat) :\n  b n = Counts32.balance a n\n'Counts32.exactBalance' depends on axioms: [propext, Quot.sound]\nCounts32.pointwise (a : Nat → Nat) (b : Nat → Int) (b0 : b 0 = 0) (bs : Counts32.Step a b) (n : Nat) :\n  0 ≤ b n ↔ Counts32.count a 1 n ≤ 2 * Counts32.count a 0 n\n'Counts32.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]\nCounts32.indexed :\n  (∀ (a : Nat → Nat) (b : Nat → Int),\n      a 0 = 8 → (∀ (n : Nat), a (n + 1) = 3 * a n / 2) → b 0 = 0 → Counts32.Step a b → ∀ (n : Nat), 0 ≤ b n) ↔\n    ∀ (a : Nat → Nat),\n      a 0 = 8 → (∀ (n : Nat), a (n + 1) = 3 * a n / 2) → ∀ (n : Nat), Counts32.count a 1 n ≤ 2 * Counts32.count a 0 n\n'Counts32.indexed' depends on axioms: [propext, Classical.choice, Quot.sound]\nCounts32.sparse (a : Nat → Nat) :\n  (∀ (n : Nat), Counts32.count a 1 n ≤ 2 * Counts32.count a 0 n) ↔ ∀ (k : Nat), k < Counts32.count a 0 (3 * k + 1)\n'Counts32.sparse' depends on axioms: [propext, Quot.sound]\nCounts32.cancelThree (n x : Nat) : 2 ^ n ∣ 3 * x ↔ 2 ^ n ∣ x\n'Counts32.cancelThree' depends on axioms: [propext, Quot.sound]\nCounts32.oddShift (x k : Nat) (h : x % 2 ≠ 0) : 2 ^ (k + 1) ∣ x - 1 ↔ 2 ^ k ∣ 3 * x / 2 - 1\n'Counts32.oddShift' depends on axioms: [propext, Quot.sound]\nCounts32.exhaust (a : Nat → Nat) (b : Nat → Int) (ar : ∀ (n : Nat), a (n + 1) = 3 * a n / 2) (bs : Counts32.Step a b)\n  (k n : Nat) (pos : 0 < a n) (h : 2 ^ k ∣ a n - 1) : b (n + k) = b n - ↑k\n'Counts32.exhaust' depends on axioms: [propext, Quot.sound]\nCounts32.runs (a : Nat → Nat) (b : Nat → Int) (a0 : a 0 = 8) (ar : ∀ (n : Nat), a (n + 1) = 3 * a n / 2) (b0 : b 0 = 0)\n  (bs : Counts32.Step a b) :\n  (∀ (n : Nat), Counts32.count a 1 n ≤ 2 * Counts32.count a 0 n) ↔\n    ∀ (m : Nat), a m % 2 = 0 → 0 ≤ b m → ¬2 ^ ((b m).toNat + 3) ∣ a (m + 1) - 1\n'Counts32.runs' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Counts32.faithful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Counts32.next": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Counts32.partition": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Counts32.balanceStep": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Counts32.exactBalance": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Counts32.pointwise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Counts32.indexed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Counts32.sparse": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Counts32.cancelThree": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Counts32.oddShift": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Counts32.exhaust": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Counts32.runs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

@@ -1,0 +1,44 @@
+206 prefix, credit, losses among 65536 lifts 0 0 39881
+206 prefix, credit, losses among 65536 lifts 1 2 14226
+206 prefix, credit, losses among 65536 lifts 3 6 1541
+206 prefix, credit, losses among 65536 lifts 5 7 720
+206 prefix, credit, losses among 65536 lifts 8 10 76
+206 prefix, credit, losses among 65536 lifts 13 11 40
+206 prefix, credit, losses among 65536 lifts 20 16 0
+206 prefix, credit, losses among 65536 lifts 50 25 0
+206 prefix, credit, losses among 65536 lifts 100 53 0
+206 lift coefficient, first loss 5809578974064562 154
+207 depth, surviving residues, peak 10 2048 2048
+207 depth, surviving residues, peak 15 65536 65536
+207 depth, surviving residues, peak 20 30187 131072
+207 depth, surviving residues, peak 25 4000 131072
+207 depth, surviving residues, peak 30 524 131072
+207 depth, surviving residues, peak 35 73 131072
+207 depth, surviving residues, peak 40 8 131072
+207 depth, surviving residues, peak 44 0 131072
+207 direct steps, first unchecked level, b mod 1000003 320 132 181832
+208 after 1000000 transitions 1052438 3280848 a=-1 at [463, 41233]
+208 cycles excluded 55 max period 16 max elimination rounds 4
+128 6
+010203121323 Counter({6: 34, 8: 24, 5: 20, 7: 15, 4: 14, 3: 10, 0: 1})
+010203123213 Counter({7: 27, 6: 26, 5: 24, 8: 21, 4: 12, 3: 10, 0: 1})
+010203212313 Counter({6: 32, 8: 21, 5: 20, 7: 15, 4: 10, 3: 10, 0: 1})
+010213031232 Counter({6: 29, 5: 24, 7: 23, 8: 21, 4: 14, 3: 10, 0: 1})
+010213123032 Counter({6: 31, 7: 30, 5: 18, 8: 18, 4: 12, 3: 10, 0: 1})
+010213203123 Counter({7: 27, 6: 26, 5: 24, 4: 20, 8: 19, 3: 10, 0: 1})
+210 classes 4 reroutings per tested tour 10
+210 classes 5 reroutings per tested tour 28
+210 classes 6 reroutings per tested tour 60
+210 classes 7 reroutings per tested tour 110
+210 classes 8 reroutings per tested tour 182
+210 classes 9 reroutings per tested tour 280
+210 classes 10 reroutings per tested tour 408
+210 classes 11 reroutings per tested tour 570
+210 classes 12 reroutings per tested tour 770
+210 classes 13 reroutings per tested tour 1012
+210 5 classes, surviving prefixes by length [(1, 1), (2, 2), (3, 4), (4, 11), (5, 29), (6, 85), (7, 203), (8, 410), (9, 514), (10, 604), (11, 330), (12, 119)]
+210 6 classes, surviving prefixes by length [(0, 2255), (1, 1), (2, 2), (3, 4), (4, 11), (5, 30), (6, 100), (7, 328), (8, 1111), (9, 3286), (10, 8478), (11, 17270), (12, 29905), (13, 38424), (14, 37867), (15, 21720), (16, 9091), (17, 2895), (18, 2291), (19, 5), (20, 5)]
+211 01 6432 1287 9124734898080297880435241881670717347665 133
+211 001 3574 447 70850313436087453213489046734451831588468460952600 166
+211 011 4611 852 1012998835508408942965631124650637708987962378585101642354359431557 220
+211 prefix length, minimum N+p 65536 65518
