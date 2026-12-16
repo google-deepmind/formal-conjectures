@@ -148,24 +148,6 @@ by $\sqrt{3}/4 + 0.0153$. -/
 theorem blochConstant_lower_bound_wikstrom : Real.sqrt 3 / 4 + 0.0153 ≤ blochConstant := by
   sorry
 
-/-- Certified multi-radius lower bound on the Bloch constant:
-$B \ge \frac{44841271}{100000000} = 0.44841271$, strictly exceeding Wikström's bound
-$\frac{\sqrt{3}}{4} + 0.0153$ in [Wi2026]. -/
-@[category research solved, AMS 30, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000041&version=1"]
-theorem blochConstant_lower_bound.variants.certified_rational :
-    (44841271 : ℝ) / 100000000 ≤ blochConstant := by
-  sorry
-
-/-- Radical form of the certified lower bound on the Bloch constant:
-$B \ge \frac{\sqrt{3}}{4} + 0.0154$, implied by
-`blochConstant_lower_bound.variants.certified_rational`. -/
-@[category research solved, AMS 30, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000041&version=1"]
-theorem blochConstant_lower_bound.variants.improved :
-    Real.sqrt 3 / 4 + 0.0154 ≤ blochConstant := by
-  sorry
-
 /-- It is proved in [AG37] that the Bloch constant is bounded above by
 $\frac{1}{\sqrt{1 + \sqrt{3}}}\frac{\Gamma(1/3) \Gamma(11/12)}{\Gamma(1/4)}$. -/
 @[category research solved, AMS 30]
