@@ -1,6 +1,6 @@
 # Batch 037 · Directional limits and disjoint pairs
 
-16 December 2026 · [Previous](../036/README.md) · [Queue](../state.json) · [Submission register through 034](../034/Review.md)
+16 December 2026 · [Previous](../036/README.md) · [Queue](../state.json) · [Submission register through 037](Review.md)
 
 Five partial results. The two source blobs match the frozen inventory. The first three notes use the [transfer audit](../036/Transfer.md). The last two use distinct promise classes and share a [conditional Lean reduction](Pair37.md). Neither complexity conjecture is settled. No separation of P and NP is claimed.
 
