@@ -197,4 +197,44 @@ theorem f_eq_sSup_finite_starts (m : ℕ) :
       (fun a ha => (Finset.mem_Icc.1 (hA ha)).1)).2 (h N A hA hcard)
     simpa only [WindowMatching, Nat.cast_mul, Nat.cast_ofNat] using hreal
 
+/-- Only the first start and starts at a multiple of a label need to be tested. -/
+@[category API, AMS 5 11]
+theorem windowMatching_real_iff_eventStarts (A : Finset ℕ) (r w : ℕ)
+    (hA : ∀ a ∈ A, 0 < a) :
+    (∀ x : ℝ, 1 ≤ x → WindowMatching A r w x) ↔
+      ∀ x : ℕ, x ∈ Finset.Icc 1 (A.lcm id) →
+        (x = 1 ∨ ∃ a ∈ A, a ∣ x) → WindowMatching A r w (x : ℝ) := by
+  classical
+  rw [windowMatching_real_iff_lcm A r w hA]
+  refine ⟨fun h x hx _ => h x hx, ?_⟩
+  intro h x hx
+  have hx' := Finset.mem_Icc.1 hx
+  let S := insert 1 ((Finset.Icc 1 x).filter fun j => ∃ a ∈ A, a ∣ j)
+  have hS : S.Nonempty := ⟨1, Finset.mem_insert_self _ _⟩
+  let y := S.max' hS
+  have hy := Finset.mem_insert.1 (Finset.max'_mem S hS)
+  have hyx : 1 ≤ y ∧ y ≤ x := by
+    rcases hy with hy | hy
+    · exact ⟨hy.ge, hy.le.trans hx'.1⟩
+    · exact Finset.mem_Icc.1 (Finset.mem_filter.1 hy).1
+  have hyEvent : y = 1 ∨ ∃ a ∈ A, a ∣ y := by
+    rcases hy with he | he
+    · exact Or.inl he
+    · have hh := Finset.mem_filter.1 he
+      exact Or.inr hh.2
+  obtain ⟨a, b, ha, hb, haA, hby, hab⟩ :=
+    h y (Finset.mem_Icc.2 ⟨hyx.1, hyx.2.trans hx'.2⟩) hyEvent
+  refine ⟨a, b, ha, hb, haA, ?_, hab⟩
+  intro i
+  have hi := hby i
+  change (y : ℝ) < (b i : ℝ) ∧ (b i : ℝ) < (y : ℝ) + (w : ℝ) at hi
+  have hybi : y < b i := by exact_mod_cast hi.1
+  have hxbi : x < b i := by
+    by_contra! hc
+    have hm : b i ∈ S := Finset.mem_insert_of_mem
+      (Finset.mem_filter.2 ⟨Finset.mem_Icc.2 ⟨hyx.1.trans hybi.le, hc⟩, a i, haA i, hab i⟩)
+    exact (not_le_of_gt hybi) (Finset.le_max' S _ hm)
+  refine ⟨by exact_mod_cast hxbi, hi.2.trans_le ?_⟩
+  exact add_le_add_left (show (y : ℝ) ≤ (x : ℝ) by exact_mod_cast hyx.2) _
+
 end Erdos650
