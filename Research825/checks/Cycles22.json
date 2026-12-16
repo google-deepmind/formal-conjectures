@@ -1,0 +1,70 @@
+{
+  "file": "batches/022/Cycles22.lean",
+  "targets": [
+    "Cycles22.spec",
+    "Cycles22.zero",
+    "Cycles22.gap_le",
+    "Cycles22.gap_spec",
+    "Cycles22.threshold",
+    "Cycles22.loss",
+    "Cycles22.gain",
+    "Cycles22.tail",
+    "Cycles22.difference"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "6863dad52ca071b264856184b0aa307e717bcf90a143ad8cdd145e1c960ddab2",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Cycles22.spec' depends on axioms: [propext, Quot.sound]\n'Cycles22.zero' depends on axioms: [propext, Quot.sound]\n'Cycles22.gap_le' depends on axioms: [propext, Quot.sound]\n'Cycles22.gap_spec' depends on axioms: [propext, Quot.sound]\n'Cycles22.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Cycles22.loss' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Cycles22.gain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Cycles22.tail' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Cycles22.difference' depends on axioms: [propext, Classical.choice, Quot.sound]\nCycles22.spec (L : List Nat) (t : Nat) : Cycles22.hits L t = true ↔ ∃ U, U.Sublist L ∧ U.sum = t\n'Cycles22.spec' depends on axioms: [propext, Quot.sound]\nCycles22.zero (L : List Nat) : Cycles22.hits L 0 = true\n'Cycles22.zero' depends on axioms: [propext, Quot.sound]\nCycles22.gap_le (L : List Nat) (k : Nat) : Cycles22.gap L k ≤ k\n'Cycles22.gap_le' depends on axioms: [propext, Quot.sound]\nCycles22.gap_spec (L : List Nat) (k : Nat) : Cycles22.gap L k = 0 ↔ Cycles22.hits L k = true\n'Cycles22.gap_spec' depends on axioms: [propext, Quot.sound]\nCycles22.threshold (L : List Nat) (m k : Nat) : Cycles22.hits (Cycles22.units L m) k = true ↔ Cycles22.gap L k ≤ m\n'Cycles22.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]\nCycles22.loss (L : List Nat) (m k : Nat) :\n  Cycles22.hits (Cycles22.units L m) k = true ∧ Cycles22.hits (Cycles22.units L m) (k + 1) ≠ true ↔\n    Cycles22.hits L (k + 1) ≠ true ∧ m = Cycles22.gap L k\n'Cycles22.loss' depends on axioms: [propext, Classical.choice, Quot.sound]\nCycles22.gain (L : List Nat) (m k : Nat) :\n  Cycles22.hits (Cycles22.units L m) k ≠ true ∧ Cycles22.hits (Cycles22.units L m) (k + 1) = true ↔\n    Cycles22.hits L (k + 1) = true ∧ m < Cycles22.gap L k\n'Cycles22.gain' depends on axioms: [propext, Classical.choice, Quot.sound]\nCycles22.tail (L : List Nat) (w : Nat → Int) (k M : Nat) :\n  Cycles22.mass L w k M = Cycles22.partialSum w M - Cycles22.partialSum w (min M (Cycles22.gap L k))\n'Cycles22.tail' depends on axioms: [propext, Classical.choice, Quot.sound]\nCycles22.difference (L : List Nat) (w : Nat → Int) (k M : Nat) (h : k < M) :\n  Cycles22.mass L w k M - Cycles22.mass L w (k + 1) M =\n    if Cycles22.hits L (k + 1) = true then -Cycles22.partialSum w (Cycles22.gap L k) else w (Cycles22.gap L k)\n'Cycles22.difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Cycles22.spec": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cycles22.zero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cycles22.gap_le": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cycles22.gap_spec": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cycles22.threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cycles22.loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cycles22.gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cycles22.tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cycles22.difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
