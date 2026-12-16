@@ -1,0 +1,55 @@
+{
+  "file": "batches/021/Net21.lean",
+  "targets": [
+    "Net21.ceil_step",
+    "Net21.interval",
+    "Net21.budget",
+    "Net21.size",
+    "Net21.missed",
+    "Net21.hit"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "9537e57dc31ed2d658edbe1e1be65480d9444cb6adf27dac52d971271961fa66",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Net21.ceil_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Net21.interval' depends on axioms: [propext, Quot.sound]\n'Net21.budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Net21.size' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Net21.missed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Net21.hit' depends on axioms: [propext, Classical.choice, Quot.sound]\nNet21.ceil_step (k W w : Nat) (hk : 0 < k) (hw : 0 < w) (hW : 0 < W) :\n  (Net21.step k W w - 1) * W < k * w ∧ k * w ≤ Net21.step k W w * W\n'Net21.ceil_step' depends on axioms: [propext, Classical.choice, Quot.sound]\nNet21.interval {α β : Type} (H : β → α → Prop) (Q : Nat) (c : Net21.Chain α β) (hc : Net21.Regular H Q c) (r : β)\n  (t : Nat) (pos : 0 < t) (rich : t ≤ c.count r) : ∃ x, x ∈ Net21.marks c t ∧ H r x\n'Net21.interval' depends on axioms: [propext, Quot.sound]\nNet21.budget {α β : Type} (H : β → α → Prop) (Q : Nat) (c : Net21.Chain α β) (hc : Net21.Regular H Q c) (k W : Nat)\n  (hk : 0 < k) (hW : 0 < W) : Q * k * (Net21.marks c (Net21.step k W c.weight)).length ≤ W * c.weight\n'Net21.budget' depends on axioms: [propext, Classical.choice, Quot.sound]\nNet21.size {α β : Type} (H : β → α → Prop) (Q : Nat) (L : List (Net21.Chain α β))\n  (ok : ∀ (c : Net21.Chain α β), c ∈ L → Net21.Regular H Q c) (k W : Nat) (hk : 0 < k) (hW : 0 < W) :\n  Q * k * (Net21.net L k W).length ≤ W * Net21.mass L\n'Net21.size' depends on axioms: [propext, Classical.choice, Quot.sound]\nNet21.missed {α β : Type} (H : β → α → Prop) (Q : Nat) (L : List (Net21.Chain α β))\n  (ok : ∀ (c : Net21.Chain α β), c ∈ L → Net21.Regular H Q c) (k W : Nat) (hk : 0 < k) (hW : 0 < W) (r : β)\n  (none : ∀ (x : α), x ∈ Net21.net L k W → ¬H r x) : Net21.total L r * W + L.length ≤ k * Net21.mass L\n'Net21.missed' depends on axioms: [propext, Classical.choice, Quot.sound]\nNet21.hit {α β : Type} (H : β → α → Prop) (Q : Nat) (L : List (Net21.Chain α β))\n  (ok : ∀ (c : Net21.Chain α β), c ∈ L → Net21.Regular H Q c) (k : Nat) (hk : 0 < k) (hW : 0 < Net21.mass L) :\n  Q * k * (Net21.net L k (Net21.mass L)).length ≤ Net21.mass L * Net21.mass L ∧\n    ∀ (r : β), k ≤ Net21.total L r → ∃ x, x ∈ Net21.net L k (Net21.mass L) ∧ H r x\n'Net21.hit' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Net21.ceil_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Net21.interval": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Net21.budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Net21.size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Net21.missed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Net21.hit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

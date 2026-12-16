@@ -110,11 +110,11 @@
 | [104](104.md) | `Green74.green_74` | partial |
 | [105](105.md) | `Green74.green_74.variants.order` | partial |
 | [106](106.md) | `Green74.green_74.variants.large` | partial |
-| [107](107.md) | `Green75.green_75` | pending |
-| [108](108.md) | `Green75.green_75.variants.exists_constant` | pending |
-| [109](109.md) | `Green76.green_76` | pending |
-| [110](110.md) | `Green76.green_76.variants.exists_constant` | pending |
-| [111](111.md) | `Green76.green_76.variants.weak_net` | pending |
+| [107](107.md) | `Green75.green_75` | partial |
+| [108](108.md) | `Green75.green_75.variants.exists_constant` | partial |
+| [109](109.md) | `Green76.green_76` | external-positive |
+| [110](110.md) | `Green76.green_76.variants.exists_constant` | external-positive |
+| [111](111.md) | `Green76.green_76.variants.weak_net` | external-positive |
 | [112](112.md) | `Green78.green_78.variants.strong_breuillard_green` | pending |
 | [113](113.md) | `Green82.green_82` | pending |
 | [114](114.md) | `Green84.green_84.variants.littlewood` | pending |

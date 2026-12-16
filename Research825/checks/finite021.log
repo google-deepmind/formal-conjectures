@@ -1,0 +1,25 @@
+4083 1
+tests, strict reductions: 1350 47
+n, core, old min, new min: (41, 3, 0, 0)
+n, core, old min, new min: (42, 4, 0, 0)
+n, core, old min, new min: (43, 5, 1, 1)
+Both bounds certified. Grouped miss identity checked through k=7.
+All 6561 labeled quadruples on the 3x3 grid passed, including ties.
+Threshold 2 needs exactly 3 hits. Witness ((0, 0), (1, 2), (3, 3))
+upper bound on probability base 0.00034682118932754825
+threshold, n, exceptions 2 2 0
+threshold, n, exceptions 2 3 0
+threshold, n, exceptions 2 4 0
+threshold, n, exceptions 2 5 80
+threshold, n, exceptions 2 6 96
+threshold, n, exceptions 2 7 4736
+threshold, n, exceptions 3 2 0
+threshold, n, exceptions 3 3 0
+threshold, n, exceptions 3 4 0
+threshold, n, exceptions 3 5 0
+threshold, n, exceptions 3 6 0
+threshold, n, exceptions 3 7 0
+111 four-point sets on 3x3 checked 126
+111 copies, fractional, integral 1 3 4
+111 copies, fractional, integral 2 6 8
+111 copies, fractional, integral 3 9 12
