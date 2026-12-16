@@ -1,9 +1,14 @@
 Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
-ℹ [2/109] Replayed Supports27
+ℹ [2/111] Replayed Phases28
+info: ./././batches/028/Phases28.lean:34:0: 'Phases28.obstruction' depends on axioms: [propext, Quot.sound]
+info: ./././batches/028/Phases28.lean:35:0: 'Phases28.primeTest' depends on axioms: [propext, Quot.sound]
+info: ./././batches/028/Phases28.lean:36:0: 'Phases28.deficit' depends on axioms: [propext, Quot.sound]
+info: ./././batches/028/Phases28.lean:37:0: 'Phases28.tripleCount' depends on axioms: [propext, Quot.sound]
+ℹ [4/111] Replayed Supports27
 info: ./././batches/027/Supports27.lean:47:0: 'Supports27.upper' depends on axioms: [propext]
 info: ./././batches/027/Supports27.lean:48:0: 'Supports27.extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/027/Supports27.lean:49:0: 'Supports27.parity58' depends on axioms: [propext, Quot.sound]
-ℹ [4/109] Replayed Gram26
+ℹ [6/111] Replayed Gram26
 info: ./././batches/026/Gram26.lean:106:0: 'Gram26.row_sums' depends on axioms: [propext, Quot.sound]
 info: ./././batches/026/Gram26.lean:107:0: 'Gram26.reconstruct' depends on axioms: [propext, Quot.sound]
 info: ./././batches/026/Gram26.lean:108:0: 'Gram26.unique' depends on axioms: [propext, Quot.sound]
@@ -14,7 +19,7 @@ info: ./././batches/026/Gram26.lean:112:0: 'Gram26.descent' depends on axioms: [
 info: ./././batches/026/Gram26.lean:113:0: 'Gram26.norm_product' depends on axioms: [propext, Quot.sound]
 info: ./././batches/026/Gram26.lean:114:0: 'Gram26.twist' depends on axioms: [propext]
 info: ./././batches/026/Gram26.lean:115:0: 'Gram26.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [6/109] Replayed Twists25
+ℹ [8/111] Replayed Twists25
 info: ./././batches/025/Twists25.lean:134:0: 'Twists25.total_add' depends on axioms: [propext, Quot.sound]
 info: ./././batches/025/Twists25.lean:135:0: 'Twists25.impulse' depends on axioms: [propext, Quot.sound]
 info: ./././batches/025/Twists25.lean:136:0: 'Twists25.orthogonal' depends on axioms: [propext, Quot.sound]
@@ -27,14 +32,14 @@ info: ./././batches/025/Twists25.lean:142:0: 'Twists25.odd' depends on axioms: [
 info: ./././batches/025/Twists25.lean:143:0: 'Twists25.subtract' depends on axioms: [propext, Quot.sound]
 info: ./././batches/025/Twists25.lean:144:0: 'Twists25.inversion' depends on axioms: [propext, Quot.sound]
 info: ./././batches/025/Twists25.lean:145:0: 'Twists25.trace' depends on axioms: [propext, Quot.sound]
-ℹ [8/109] Replayed Torus24
+ℹ [10/111] Replayed Torus24
 info: ./././batches/024/Torus24.lean:127:0: 'Torus24.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/024/Torus24.lean:128:0: 'Torus24.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/024/Torus24.lean:129:0: 'Torus24.lift' depends on axioms: [propext, Quot.sound]
 info: ./././batches/024/Torus24.lean:130:0: 'Torus24.fibre' depends on axioms: [propext, Quot.sound]
 info: ./././batches/024/Torus24.lean:131:0: 'Torus24.base' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/024/Torus24.lean:132:0: 'Torus24.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [10/109] Replayed Sidon23
+ℹ [12/111] Replayed Sidon23
 info: ./././batches/023/Sidon23.lean:131:0: 'Sidon23.load_append' depends on axioms: [propext, Quot.sound]
 info: ./././batches/023/Sidon23.lean:132:0: 'Sidon23.bound' depends on axioms: [propext, Quot.sound]
 info: ./././batches/023/Sidon23.lean:133:0: 'Sidon23.singled' depends on axioms: [propext, Quot.sound]
@@ -42,7 +47,7 @@ info: ./././batches/023/Sidon23.lean:134:0: 'Sidon23.residue' depends on axioms:
 info: ./././batches/023/Sidon23.lean:135:0: 'Sidon23.separate' depends on axioms: [propext, Quot.sound]
 info: ./././batches/023/Sidon23.lean:136:0: 'Sidon23.erase_sum' depends on axioms: [propext, Quot.sound]
 info: ./././batches/023/Sidon23.lean:137:0: 'Sidon23.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [12/109] Replayed Cycles22
+ℹ [14/111] Replayed Cycles22
 info: ./././batches/022/Cycles22.lean:101:0: 'Cycles22.spec' depends on axioms: [propext, Quot.sound]
 info: ./././batches/022/Cycles22.lean:102:0: 'Cycles22.zero' depends on axioms: [propext, Quot.sound]
 info: ./././batches/022/Cycles22.lean:103:0: 'Cycles22.gap_le' depends on axioms: [propext, Quot.sound]
@@ -52,28 +57,28 @@ info: ./././batches/022/Cycles22.lean:106:0: 'Cycles22.loss' depends on axioms: 
 info: ./././batches/022/Cycles22.lean:107:0: 'Cycles22.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/022/Cycles22.lean:108:0: 'Cycles22.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/022/Cycles22.lean:109:0: 'Cycles22.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [14/109] Replayed Net21
+ℹ [16/111] Replayed Net21
 info: ./././batches/021/Net21.lean:121:0: 'Net21.ceil_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/021/Net21.lean:122:0: 'Net21.interval' depends on axioms: [propext, Quot.sound]
 info: ./././batches/021/Net21.lean:123:0: 'Net21.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/021/Net21.lean:124:0: 'Net21.size' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/021/Net21.lean:125:0: 'Net21.missed' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/021/Net21.lean:126:0: 'Net21.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [16/109] Replayed Plane20
+ℹ [18/111] Replayed Plane20
 info: ./././batches/020/Plane20.lean:147:0: 'Plane20.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/020/Plane20.lean:148:0: 'Plane20.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/020/Plane20.lean:149:0: 'Plane20.saved' depends on axioms: [propext, Quot.sound]
 info: ./././batches/020/Plane20.lean:150:0: 'Plane20.mandatory' depends on axioms: [propext, Quot.sound]
 info: ./././batches/020/Plane20.lean:151:0: 'Plane20.recurse' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/020/Plane20.lean:152:0: 'Plane20.alteration' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [18/109] Replayed Transfer19
+ℹ [20/111] Replayed Transfer19
 info: ./././batches/019/Transfer19.lean:120:0: 'Transfer19.union' depends on axioms: [propext, Quot.sound]
 info: ./././batches/019/Transfer19.lean:121:0: 'Transfer19.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/019/Transfer19.lean:122:0: 'Transfer19.six' depends on axioms: [propext, Quot.sound]
 info: ./././batches/019/Transfer19.lean:123:0: 'Transfer19.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/019/Transfer19.lean:124:0: 'Transfer19.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/019/Transfer19.lean:125:0: 'Transfer19.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [20/109] Replayed Pencil18
+ℹ [22/111] Replayed Pencil18
 info: ./././batches/018/Pencil18.lean:85:0: 'Pencil18.hits_le' depends on axioms: [propext, Quot.sound]
 info: ./././batches/018/Pencil18.lean:86:0: 'Pencil18.secant' depends on axioms: [propext, Quot.sound]
 info: ./././batches/018/Pencil18.lean:87:0: 'Pencil18.capped' depends on axioms: [propext, Quot.sound]
@@ -81,7 +86,7 @@ info: ./././batches/018/Pencil18.lean:88:0: 'Pencil18.plane_bound' depends on ax
 info: ./././batches/018/Pencil18.lean:89:0: 'Pencil18.moment' depends on axioms: [propext, Quot.sound]
 info: ./././batches/018/Pencil18.lean:90:0: 'Pencil18.slack' depends on axioms: [propext, Quot.sound]
 info: ./././batches/018/Pencil18.lean:91:0: 'Pencil18.centered' depends on axioms: [propext, Quot.sound]
-ℹ [22/109] Replayed Steps17
+ℹ [24/111] Replayed Steps17
 info: ./././batches/017/Steps17.lean:174:0: 'Steps17.tangent' depends on axioms: [propext, Quot.sound]
 info: ./././batches/017/Steps17.lean:175:0: 'Steps17.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/017/Steps17.lean:176:0: 'Steps17.parts' depends on axioms: [propext, Quot.sound]
@@ -91,11 +96,11 @@ info: ./././batches/017/Steps17.lean:179:0: 'Steps17.square_spec' depends on axi
 info: ./././batches/017/Steps17.lean:180:0: 'Steps17.square_cap' depends on axioms: [propext, Quot.sound]
 info: ./././batches/017/Steps17.lean:181:0: 'Steps17.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/017/Steps17.lean:182:0: 'Steps17.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [24/109] Replayed SmoothTransfer
+ℹ [26/111] Replayed SmoothTransfer
 info: ./././batches/016/SmoothTransfer.lean:53:0: 'SmoothTransfer.small' depends on axioms: [propext]
 info: ./././batches/016/SmoothTransfer.lean:54:0: 'SmoothTransfer.transfer' depends on axioms: [propext, Quot.sound]
 info: ./././batches/016/SmoothTransfer.lean:55:0: 'SmoothTransfer.reverse' depends on axioms: [propext, Quot.sound]
-ℹ [26/109] Replayed Digits
+ℹ [28/111] Replayed Digits
 info: ./././batches/015/Digits.lean:95:0: 'Digits.density' depends on axioms: [propext, Quot.sound]
 info: ./././batches/015/Digits.lean:96:0: 'Digits.small' depends on axioms: [propext, Quot.sound]
 info: ./././batches/015/Digits.lean:97:0: 'Digits.add_val' depends on axioms: [propext, Quot.sound]
@@ -104,7 +109,7 @@ info: ./././batches/015/Digits.lean:99:0: 'Digits.split_sum' depends on axioms: 
 info: ./././batches/015/Digits.lean:100:0: 'Digits.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/015/Digits.lean:101:0: 'Digits.weighted' depends on axioms: [propext, Quot.sound]
 info: ./././batches/015/Digits.lean:102:0: 'Digits.cube' depends on axioms: [propext, Quot.sound]
-ℹ [28/109] Replayed Batch14
+ℹ [30/111] Replayed Batch14
 info: ./././batches/014/Batch14.lean:231:0: 'Batch14.size_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/014/Batch14.lean:232:0: 'Batch14.canon_of_hits' depends on axioms: [propext, Quot.sound]
 info: ./././batches/014/Batch14.lean:233:0: 'Batch14.star' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -117,7 +122,7 @@ info: ./././batches/014/Batch14.lean:239:0: 'Batch14.density' depends on axioms:
 info: ./././batches/014/Batch14.lean:240:0: 'Batch14.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/014/Batch14.lean:241:0: 'Batch14.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/014/Batch14.lean:242:0: 'Batch14.mask_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [30/109] Replayed PrimeBlocks
+ℹ [32/111] Replayed PrimeBlocks
 info: ./././batches/013/PrimeBlocks.lean:105:0: 'PrimeBlocks.forbidden_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/013/PrimeBlocks.lean:106:0: 'PrimeBlocks.forbidden_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/013/PrimeBlocks.lean:107:0: 'PrimeBlocks.remaining_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -128,7 +133,7 @@ info: ./././batches/013/PrimeBlocks.lean:111:0: 'PrimeBlocks.mark_survives' depe
 info: ./././batches/013/PrimeBlocks.lean:112:0: 'PrimeBlocks.size_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/013/PrimeBlocks.lean:113:0: 'PrimeBlocks.survivor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/013/PrimeBlocks.lean:114:0: 'PrimeBlocks.sieve_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [31/109] Replayed PrimeWitness
+ℹ [33/111] Replayed PrimeWitness
 info: ./././batches/013/PrimeWitness.lean:1133:0: 'PrimeWitness.divides_fac' depends on axioms: [propext, Quot.sound]
 info: ./././batches/013/PrimeWitness.lean:1134:0: 'PrimeWitness.cert_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/013/PrimeWitness.lean:1135:0: 'PrimeWitness.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -136,10 +141,10 @@ info: ./././batches/013/PrimeWitness.lean:1136:0: 'PrimeWitness.valid' does not 
 info: ./././batches/013/PrimeWitness.lean:1137:0: 'PrimeWitness.size' does not depend on any axioms
 info: ./././batches/013/PrimeWitness.lean:1138:0: 'PrimeWitness.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/013/PrimeWitness.lean:1139:0: 'PrimeWitness.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [32/109] Replayed Green44List
+ℹ [34/111] Replayed Green44List
 info: ./././batches/013/Green44List.lean:35:0: 'Green44List.refute' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/013/Green44List.lean:36:0: 'Green44List.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [34/109] Replayed Incidence
+ℹ [36/111] Replayed Incidence
 info: ./././batches/013/Incidence.lean:112:0: 'Incidence.tangent' depends on axioms: [propext, Quot.sound]
 info: ./././batches/013/Incidence.lean:113:0: 'Incidence.discrete' depends on axioms: [propext, Quot.sound]
 info: ./././batches/013/Incidence.lean:114:0: 'Incidence.decompose' depends on axioms: [propext, Quot.sound]
@@ -148,21 +153,21 @@ info: ./././batches/013/Incidence.lean:116:0: 'Incidence.row' depends on axioms:
 info: ./././batches/013/Incidence.lean:117:0: 'Incidence.cauchy' depends on axioms: [propext, Quot.sound]
 info: ./././batches/013/Incidence.lean:118:0: 'Incidence.union_bound' depends on axioms: [propext, Quot.sound]
 info: ./././batches/013/Incidence.lean:119:0: 'Incidence.linear' depends on axioms: [propext, Quot.sound]
-ℹ [37/109] Replayed Thirds
+ℹ [39/111] Replayed Thirds
 info: ./././batches/012/Thirds.lean:95:0: 'Thirds.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/012/Thirds.lean:96:0: 'Thirds.residue_sum' depends on axioms: [propext, Quot.sound]
 info: ./././batches/012/Thirds.lean:97:0: 'Thirds.no_middle' depends on axioms: [propext, Quot.sound]
 info: ./././batches/012/Thirds.lean:98:0: 'Thirds.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/012/Thirds.lean:99:0: 'Thirds.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/012/Thirds.lean:100:0: 'Thirds.grid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [39/109] Replayed Excess
+ℹ [41/111] Replayed Excess
 info: ./././batches/011/Excess.lean:122:0: 'Excess.length_sums' depends on axioms: [propext]
 info: ./././batches/011/Excess.lean:123:0: 'Excess.total_step' depends on axioms: [propext, Quot.sound]
 info: ./././batches/011/Excess.lean:124:0: 'Excess.total_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/011/Excess.lean:125:0: 'Excess.bounds' depends on axioms: [propext, Quot.sound]
 info: ./././batches/011/Excess.lean:126:0: 'Excess.budget' depends on axioms: [propext, Quot.sound]
 info: ./././batches/011/Excess.lean:127:0: 'Excess.near_tiling' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [41/109] Replayed APMinimum
+ℹ [43/111] Replayed APMinimum
 info: ./././batches/009/APMinimum.lean:176:0: 'APMinimum.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/009/APMinimum.lean:177:0: 'APMinimum.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/009/APMinimum.lean:178:0: 'APMinimum.compressed' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -170,7 +175,7 @@ info: ./././batches/009/APMinimum.lean:179:0: 'APMinimum.included' depends on ax
 info: ./././batches/009/APMinimum.lean:180:0: 'APMinimum.optimal' depends on axioms: [propext, Quot.sound]
 info: ./././batches/009/APMinimum.lean:181:0: 'APMinimum.clean_spec' depends on axioms: [propext, Quot.sound]
 info: ./././batches/009/APMinimum.lean:182:0: 'APMinimum.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [42/109] Replayed APBlocks
+ℹ [44/111] Replayed APBlocks
 info: ./././batches/010/APBlocks.lean:106:0: 'APMinimum.power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/010/APBlocks.lean:107:0: 'APMinimum.mono_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/010/APBlocks.lean:108:0: 'APMinimum.digit' depends on axioms: [propext, Quot.sound]
@@ -178,32 +183,32 @@ info: ./././batches/010/APBlocks.lean:109:0: 'APMinimum.digit_length' depends on
 info: ./././batches/010/APBlocks.lean:110:0: 'APMinimum.digit_cover' depends on axioms: [propext, Quot.sound]
 info: ./././batches/010/APBlocks.lean:111:0: 'APMinimum.digit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/010/APBlocks.lean:112:0: 'APMinimum.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [44/109] Replayed DoubleProduct
+ℹ [46/111] Replayed DoubleProduct
 info: ./././batches/009/DoubleProduct.lean:54:0: 'DoubleProduct.flip' does not depend on any axioms
 info: ./././batches/009/DoubleProduct.lean:55:0: 'DoubleProduct.obstruction' depends on axioms: [propext]
-ℹ [47/109] Replayed SidonLift
+ℹ [49/111] Replayed SidonLift
 info: ./././batches/008/SidonLift.lean:51:0: 'SidonLift.distinct' does not depend on any axioms
 info: ./././batches/008/SidonLift.lean:52:0: 'SidonLift.pairSum' does not depend on any axioms
 info: ./././batches/008/SidonLift.lean:53:0: 'SidonLift.lift' does not depend on any axioms
-ℹ [49/109] Replayed SidonCut
+ℹ [51/111] Replayed SidonCut
 info: ./././batches/007/SidonCut.lean:53:0: 'SidonCut.difference' depends on axioms: [propext, Quot.sound]
 info: ./././batches/007/SidonCut.lean:54:0: 'SidonCut.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [51/109] Replayed Mirror
+ℹ [53/111] Replayed Mirror
 info: ./././batches/007/Mirror.lean:87:0: 'Mirror.boundary' does not depend on any axioms
 info: ./././batches/007/Mirror.lean:88:0: 'Mirror.peel' depends on axioms: [propext, Quot.sound]
 info: ./././batches/007/Mirror.lean:89:0: 'Mirror.mirroredPrefix' depends on axioms: [propext, Quot.sound]
-ℹ [53/109] Replayed Area
+ℹ [55/111] Replayed Area
 info: ./././batches/006/Area.lean:20:0: 'Area.imbalance' depends on axioms: [propext, Quot.sound]
 info: ./././batches/006/Area.lean:21:0: 'Area.loss' depends on axioms: [propext, Quot.sound]
-ℹ [55/109] Replayed SumShift
+ℹ [57/111] Replayed SumShift
 info: ./././batches/005/SumShift.lean:34:0: 'SumShift.identities' depends on axioms: [propext, Quot.sound]
 info: ./././batches/005/SumShift.lean:35:0: 'SumShift.divisorLift' depends on axioms: [propext, Quot.sound]
 info: ./././batches/005/SumShift.lean:36:0: 'SumShift.closed' depends on axioms: [propext, Quot.sound]
-ℹ [57/109] Replayed CornerTransfer
+ℹ [59/111] Replayed CornerTransfer
 info: ./././batches/005/CornerTransfer.lean:34:0: 'CornerTransfer.density' depends on axioms: [propext, Quot.sound]
 info: ./././batches/005/CornerTransfer.lean:35:0: 'CornerTransfer.pullback' does not depend on any axioms
 info: ./././batches/005/CornerTransfer.lean:36:0: 'CornerTransfer.transfer' depends on axioms: [propext, Quot.sound]
-ℹ [59/109] Replayed RadoTransfer
+ℹ [61/111] Replayed RadoTransfer
 info: ./././batches/005/RadoTransfer.lean:198:0: 'RadoTransfer.prime_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/005/RadoTransfer.lean:199:0: 'RadoTransfer.cofinal_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/005/RadoTransfer.lean:200:0: 'RadoTransfer.prime_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -216,27 +221,27 @@ info: ./././batches/005/RadoTransfer.lean:206:0: 'RadoTransfer.mask_bound' depen
 info: ./././batches/005/RadoTransfer.lean:207:0: 'RadoTransfer.clear_large' depends on axioms: [propext]
 info: ./././batches/005/RadoTransfer.lean:208:0: 'RadoTransfer.eventually_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/005/RadoTransfer.lean:209:0: 'RadoTransfer.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [61/109] Replayed ZhaoTrits
+ℹ [63/111] Replayed ZhaoTrits
 info: ./././batches/004/ZhaoTrits.lean:59:0: 'ZhaoTrits.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/004/ZhaoTrits.lean:60:0: 'ZhaoTrits.zhao' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [63/109] Replayed PairLift
+ℹ [65/111] Replayed PairLift
 info: ./././batches/004/PairLift.lean:42:0: 'PairLift.step' does not depend on any axioms
 info: ./././batches/004/PairLift.lean:43:0: 'PairLift.zero' depends on axioms: [propext]
 info: ./././batches/004/PairLift.lean:44:0: 'PairLift.lift' depends on axioms: [propext, Quot.sound]
-ℹ [65/109] Replayed OddLines
+ℹ [67/111] Replayed OddLines
 info: ./././batches/004/OddLines.lean:85:0: 'OddLines.checked' does not depend on any axioms
 info: ./././batches/004/OddLines.lean:86:0: 'OddLines.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [67/109] Replayed MixedMasks
+ℹ [69/111] Replayed MixedMasks
 info: ./././batches/002/MixedMasks.lean:91:0: 'MixedMasks.cert21' depends on axioms: [propext]
 info: ./././batches/002/MixedMasks.lean:92:0: 'MixedMasks.cert22' depends on axioms: [propext]
 info: ./././batches/002/MixedMasks.lean:93:0: 'MixedMasks.lower21' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/002/MixedMasks.lean:94:0: 'MixedMasks.lower22' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [68/109] Replayed Mask28
+ℹ [70/111] Replayed Mask28
 info: ./././batches/004/Mask28.lean:16:0: 'Mask28.cert28' depends on axioms: [propext]
 info: ./././batches/004/Mask28.lean:17:0: 'Mask28.witness28' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/004/Mask28.lean:18:0: 'Mask28.lower28' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/004/Mask28.lean:52:0: 'Mask28.breakShift' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [70/109] Replayed GreenMasks
+ℹ [72/111] Replayed GreenMasks
 info: ./././batches/003/GreenMasks.lean:18:0: 'GreenMasks.cert23' depends on axioms: [propext]
 info: ./././batches/003/GreenMasks.lean:19:0: 'GreenMasks.witness23' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/003/GreenMasks.lean:20:0: 'GreenMasks.lower23' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -254,65 +259,65 @@ info: ./././batches/003/GreenMasks.lean:67:0: 'GreenMasks.witness27' depends on 
 info: ./././batches/003/GreenMasks.lean:68:0: 'GreenMasks.lower27' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/003/GreenMasks.lean:106:0: 'GreenMasks.forcedMirror' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././batches/003/GreenMasks.lean:170:0: 'GreenMasks.sharedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [74/109] Replayed RedTransfer
+ℹ [76/111] Replayed Chain
+info: ./././Research/work-algebra/proof/Chain.lean:51:0: 'E677.appendChecked' does not depend on any axioms
+info: ./././Research/work-algebra/proof/Chain.lean:52:0: 'E677.finish' does not depend on any axioms
+info: ./././Research/work-algebra/proof/Chain.lean:53:0: 'E677.not255' does not depend on any axioms
+ℹ [78/111] Replayed Witness
+info: ./././Research/work-algebra/proof/Witness.lean:76:0: 'E677.allChecked' does not depend on any axioms
+info: ./././Research/work-algebra/proof/Witness.lean:77:0: 'E677.eq677' does not depend on any axioms
+info: ./././Research/work-algebra/proof/Witness.lean:78:0: 'E677.counterexample' does not depend on any axioms
+info: ./././Research/work-algebra/proof/Witness.lean:79:0: 'E677.refutation' does not depend on any axioms
+ℹ [81/111] Replayed RedTransfer
 info: ./././batches/002/RedTransfer.lean:31:0: 'RedTransfer.transfer' depends on axioms: [propext, Quot.sound]
 info: ./././batches/002/RedTransfer.lean:32:0: 'RedTransfer.fixedBoard' depends on axioms: [propext, Quot.sound]
-ℹ [76/109] Replayed Cyclic22
+ℹ [83/111] Replayed Cyclic22
 info: ./././batches/002/Cyclic22.lean:79:0: 'Cyclic22.cyclic' does not depend on any axioms
 info: ./././batches/002/Cyclic22.lean:80:0: 'Cyclic22.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [78/109] Replayed RuzsaTransfer
+ℹ [85/111] Replayed RuzsaTransfer
 info: ./././batches/001/RuzsaTransfer.lean:48:0: 'RuzsaTransfer.incompatible' depends on axioms: [propext, Quot.sound]
 info: ./././batches/001/RuzsaTransfer.lean:49:0: 'RuzsaTransfer.exponent100' depends on axioms: [propext, Quot.sound]
-ℹ [79/109] Replayed GreenTransfer
+ℹ [86/111] Replayed GreenTransfer
 info: ./././batches/002/GreenTransfer.lean:60:0: 'GreenTransfer.noExponent' depends on axioms: [propext, Quot.sound]
 info: ./././batches/002/GreenTransfer.lean:61:0: 'GreenTransfer.finitePalette' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [81/109] Replayed RedDensity
+ℹ [88/111] Replayed RedDensity
 info: ./././batches/002/RedDensity.lean:49:0: 'RedDensity.total' depends on axioms: [propext, Quot.sound]
-ℹ [84/109] Replayed GreenSearch
+ℹ [91/111] Replayed GreenSearch
 info: ./././Research/work-green/GreenSearch.lean:202:0: 'GreenSearch.integer_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././Research/work-green/GreenSearch.lean:203:0: 'GreenSearch.upper_part_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././Research/work-green/GreenSearch.lean:204:0: 'GreenSearch.product_free_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././Research/work-green/GreenSearch.lean:205:0: 'GreenSearch.solution_free_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././Research/work-green/GreenSearch.lean:206:0: 'GreenSearch.interval_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././Research/work-green/GreenSearch.lean:276:0: 'GreenSearch.interval_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [86/109] Replayed Box765
+ℹ [93/111] Replayed Box765
 info: ./././Research/work-finite/Box765.lean:119:0: 'Box765.refutation' depends on axioms: [propext, Quot.sound]
 info: ./././Research/work-finite/Box765.lean:120:0: 'Box765.refutation_fin' depends on axioms: [propext, Quot.sound]
-ℹ [88/109] Replayed Idempotent475
+ℹ [95/111] Replayed Idempotent475
 info: ./././Research/work-kaplansky/Idempotent475.lean:32:0: 'Idempotent475.of_triple' does not depend on any axioms
-ℹ [90/109] Replayed Counting
+ℹ [97/111] Replayed Counting
 info: ./././Research/Family402/Counting.lean:80:0: 'Family402.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././Research/Family402/Counting.lean:81:0: 'Family402.attainment' depends on axioms: [propext, Quot.sound]
-ℹ [92/109] Replayed Block
+ℹ [99/111] Replayed Block
 info: ./././Research/work-wall/Block.lean:40:0: 'WallBlock.lower' does not depend on any axioms
 info: ./././Research/work-wall/Block.lean:41:0: 'WallBlock.sharp' does not depend on any axioms
 info: ./././Research/work-wall/Block.lean:42:0: 'WallBlock.joint' depends on axioms: [propext, Quot.sound]
-ℹ [94/109] Replayed Eleven
+ℹ [101/111] Replayed Eleven
 info: ./././Research/work-wall/Eleven.lean:35:0: 'Eleven.lower685' does not depend on any axioms
 info: ./././Research/work-wall/Eleven.lean:36:0: 'Eleven.upper685' does not depend on any axioms
 info: ./././Research/work-wall/Eleven.lean:62:0: 'Eleven.lower690' does not depend on any axioms
 info: ./././Research/work-wall/Eleven.lean:63:0: 'Eleven.upper690' does not depend on any axioms
-ℹ [96/109] Replayed Residuals
+ℹ [103/111] Replayed Residuals
 info: ./././Research/VisiblyPushdown/Residuals.lean:329:0: 'Residuals.Machine.group_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ./././Research/VisiblyPushdown/Residuals.lean:362:0: 'Residuals.Machine.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [101/109] Replayed LadderBound
+ℹ [108/111] Replayed LadderBound
 info: ./././batches/001/LadderBound.lean:54:0: 'LadderBound.checked' does not depend on any axioms
 info: ./././batches/001/LadderBound.lean:55:0: 'LadderBound.sparseArithmetic' depends on axioms: [propext, Quot.sound]
 info: ./././batches/001/LadderBound.lean:56:0: 'LadderBound.transfer' depends on axioms: [propext, Quot.sound]
-ℹ [103/109] Replayed Chain
-info: ./././Research/work-algebra/proof/Chain.lean:51:0: 'E677.appendChecked' does not depend on any axioms
-info: ./././Research/work-algebra/proof/Chain.lean:52:0: 'E677.finish' does not depend on any axioms
-info: ./././Research/work-algebra/proof/Chain.lean:53:0: 'E677.not255' does not depend on any axioms
-ℹ [105/109] Replayed Witness
-info: ./././Research/work-algebra/proof/Witness.lean:76:0: 'E677.allChecked' does not depend on any axioms
-info: ./././Research/work-algebra/proof/Witness.lean:77:0: 'E677.eq677' does not depend on any axioms
-info: ./././Research/work-algebra/proof/Witness.lean:78:0: 'E677.counterexample' does not depend on any axioms
-info: ./././Research/work-algebra/proof/Witness.lean:79:0: 'E677.refutation' does not depend on any axioms
-ℹ [108/109] Built Phases28
-info: ./././batches/028/Phases28.lean:34:0: 'Phases28.obstruction' depends on axioms: [propext, Quot.sound]
-info: ./././batches/028/Phases28.lean:35:0: 'Phases28.primeTest' depends on axioms: [propext, Quot.sound]
-info: ./././batches/028/Phases28.lean:36:0: 'Phases28.deficit' depends on axioms: [propext, Quot.sound]
-info: ./././batches/028/Phases28.lean:37:0: 'Phases28.tripleCount' depends on axioms: [propext, Quot.sound]
+ℹ [110/111] Built Cuts29
+info: ./././batches/029/Cuts29.lean:62:0: 'Cuts29.partition' depends on axioms: [propext, Quot.sound]
+info: ./././batches/029/Cuts29.lean:63:0: 'Cuts29.restrictCut' depends on axioms: [propext]
+info: ./././batches/029/Cuts29.lean:64:0: 'Cuts29.tree' depends on axioms: [propext, Quot.sound]
+info: ./././batches/029/Cuts29.lean:65:0: 'Cuts29.support' depends on axioms: [propext, Quot.sound]
 Build completed successfully.
 Audit.lean: OK
 Basics.lean: OK
@@ -1353,4 +1358,45 @@ row, diagonal, dual, log error, gap 1.1988476859530926e-06 6.922808414939351e-07
 71 5041 342792 523 2214612120 8 24
 72 5184 357700 534 2391311808 73 292
 75 5625 405004 568 2994780000 76 76
+191 3 count 7 max multiplicity bound 3
+191 4 count 14 max multiplicity bound 6
+191 5 count 23 max multiplicity bound 10
+191 6 count 34 max multiplicity bound 14
+191 7 count 47 max multiplicity bound 20
+191 8 count 62 max multiplicity bound 27
+191 9 count 79 max multiplicity bound 34
+191 10 count 98 max multiplicity bound 43
+191 56 count 3134 max multiplicity bound 1220
+191 75 count 5623 max multiplicity bound 2150
+191 100 count 9998 max multiplicity bound 3761
+191 1000 count 999998 max multiplicity bound 347288
+191 10000 count 99999998 max multiplicity bound 33776959
+192 quartic optimum over four distinct grid roots (Fraction(7, 2560), (0, 1, 3, 4))
+192 triple packing numbers [2, 4, 8]
+192 possible counts of double and triple agreements [(3, 4), (6, 3), (9, 2), (12, 1), (15, 0)]
+192 distance shells at eight triples [1, 0, 0, 8, 30, 192, 32, 216, 33]
+192 no local support for one exceptional row
+residual 1 surviving profiles 0
+residual 2 surviving profiles 0
+residual 3 surviving profiles 0
+residual 4 surviving profiles 0
+residual 5 surviving profiles 0
+residual 6 surviving profiles 0
+residual 7 surviving profiles 0
+residual 8 surviving profiles 1
+residual 9 surviving profiles 0
+residual 10 surviving profiles 6
+A5 [168, 49, 4, -6, -4] A6 [-84, -56, -11, 8, 6] slack [266, 101, 22, 0] mean purity factor >= 6/5
+circulant minimum 8/5 distance masks [9, 11, 12, 14]
+194 enumerator bound and relaxation point 48
+194 feasible rank lists before sphere test [(1, 2, 3, 3, 3, 4), (1, 3, 3, 3, 3, 3), (2, 2, 2, 2, 4, 4), (2, 2, 2, 3, 3, 4), (2, 2, 3, 3, 3, 3)]
+194 quinary cut determinant histogram [0, 12, 20, 22, 16]
+195 dual, retained enumerator, logical multiplicities 45900 [(0, 1), (6, 90), (8, 135), (10, 30)] [(1, 1), (10, 9), (36, 6)]
+195 ordered triples by number of unique directed differences [(4, 1872), (6, 2496), (12, 11232)]
+residual k, coefficients, penalties, tmax, gap 4 [-84, -56, -11, 8, 6] [266, 101, 22, 0] 12 20
+residual k, coefficients, penalties, tmax, gap 5 [-720, -348, -96, 9, 24, 10] [1608, 656, 201, 36, 0] 24 40
+nine-qubit exact-support sums and first shadow [1, 0, 0, 0, 0, 1, 1, 3, 19, 22] -1152
+nonminimal gap after one conditioning 4 36
+nonminimal gap after one conditioning 5 72
+195 sliced support bound 9504
 Requested finite replays completed.

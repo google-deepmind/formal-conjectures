@@ -1,0 +1,39 @@
+{
+  "file": "batches/029/Cuts29.lean",
+  "targets": [
+    "Cuts29.partition",
+    "Cuts29.restrictCut",
+    "Cuts29.tree",
+    "Cuts29.support"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "c312377f10a37cb8c13a89bf449bea6ad2aebcd670983efdd95ef18b668ae2ff",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Cuts29.partition' depends on axioms: [propext, Quot.sound]\n'Cuts29.restrictCut' depends on axioms: [propext]\n'Cuts29.tree' depends on axioms: [propext, Quot.sound]\n'Cuts29.support' depends on axioms: [propext, Quot.sound]\nCuts29.partition {X : Type} (p : X → Bool) (L : List X) :\n  (List.filter p L).length + (List.filter (fun x => !p x) L).length = L.length\n'Cuts29.partition' depends on axioms: [propext, Quot.sound]\nCuts29.restrictCut {X I D : Type} (entry : X → I → D) (k : Nat) (L : List X) (h : Cuts29.NoSingleton entry (k + 1) L)\n  (i : I) (p : D → Bool) : Cuts29.NoSingleton entry k (List.filter (fun z => p (entry z i)) L)\n'Cuts29.restrictCut' depends on axioms: [propext]\nCuts29.tree {X I D : Type} (entry : X → I → D) [DecidableEq D] (dist : ∀ (x y : X), x ≠ y → ∃ i, entry x i ≠ entry y i)\n  (k : Nat) (L : List X) (h : Cuts29.NoSingleton entry k L) (x : X) (hx : x ∈ L) : 2 ^ (k + 1) ≤ L.length\n'Cuts29.tree' depends on axioms: [propext, Quot.sound]\nCuts29.support (k t f m u : Nat) (gap : 2 ^ (k + 1) ≤ f) (mass : u + t = m) (large : 2 * t ≤ f) : m + 2 ^ k ≤ u + f\n'Cuts29.support' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": {
+    "Cuts29.partition": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cuts29.restrictCut": [
+      "propext"
+    ],
+    "Cuts29.tree": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Cuts29.support": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}
