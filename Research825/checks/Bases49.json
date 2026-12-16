@@ -1,0 +1,66 @@
+{
+  "file": "batches/049/Bases49.lean",
+  "targets": [
+    "Bases49.avoid",
+    "Bases49.tails",
+    "Bases49.stepIff",
+    "Bases49.firstFrechet",
+    "Bases49.firstIff",
+    "Bases49.stable",
+    "Bases49.fanIff",
+    "Bases49.noSelection"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "08b5e9d72d6debe043e09e5c5b4cda8f85b5e55fb17d36254cf66fb80a0ad297",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Bases49.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bases49.tails' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bases49.stepIff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bases49.firstFrechet' depends on axioms: [Classical.choice]\n'Bases49.firstIff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bases49.stable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bases49.fanIff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bases49.noSelection' depends on axioms: [propext, Classical.choice, Quot.sound]\nBases49.avoid {X : Type} (b : Bases49.Basis X) (h : Bases49.Hausdorff b) (y : X) (s : Nat → X) (n : Nat) :\n  ∃ i, ∀ (k : Nat), k < n → y ≠ s k → ¬b.V y i (s k)\n'Bases49.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]\nBases49.tails {X : Type} (b : Bases49.Basis X) (h : Bases49.Hausdorff b) {s : Nat → X} {x : X} (hs : Bases49.Conv b s x)\n  (m : Nat) : ∃ n, ∀ (k : Nat), n ≤ k → b.V x m (s k)\n'Bases49.tails' depends on axioms: [propext, Classical.choice, Quot.sound]\nBases49.stepIff {X : Type} (b : Bases49.Basis X) (h : Bases49.Hausdorff b) (A : X → Prop) (x : X) :\n  Bases49.Step b A x ↔ ∀ (n : Nat), ∃ y, A y ∧ b.V x n y\n'Bases49.stepIff' depends on axioms: [propext, Classical.choice, Quot.sound]\nBases49.firstFrechet {X : Type} (b : Bases49.Basis X) (h : Bases49.First b) : Bases49.Frechet b\n'Bases49.firstFrechet' depends on axioms: [Classical.choice]\nBases49.firstIff {X : Type} (b : Bases49.Basis X) (h : Bases49.Hausdorff b) : Bases49.First b ↔ Bases49.Frechet b\n'Bases49.firstIff' depends on axioms: [propext, Classical.choice, Quot.sound]\nBases49.stable {X : Type} (b : Bases49.Basis X) (h : Bases49.Hausdorff b) (A : X → Prop)\n  (idempotent : ∀ (x : X), Bases49.Step b (Bases49.Step b A) x → Bases49.Step b A x) (x : X) :\n  Bases49.Close b A x → Bases49.Step b A x\n'Bases49.stable' depends on axioms: [propext, Classical.choice, Quot.sound]\nBases49.fanIff {X : Type} (b : Bases49.Basis X) (h : Bases49.Hausdorff b) : Bases49.Fan b ↔ ¬Bases49.First b\n'Bases49.fanIff' depends on axioms: [propext, Classical.choice, Quot.sound]\nBases49.noSelection {X : Type} (b : Bases49.Basis X) (h : Bases49.Hausdorff b) {x : X} {m : Nat} {z : Nat → Nat → X}\n  (outside : ∀ (i j : Nat), ¬b.V x m (z i j)) (a d : Nat → Nat) : ¬Bases49.Conv b (fun n => z (a n) (d n)) x\n'Bases49.noSelection' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Bases49.avoid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bases49.tails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bases49.stepIff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bases49.firstFrechet": [
+      "Classical.choice"
+    ],
+    "Bases49.firstIff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bases49.stable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bases49.fanIff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bases49.noSelection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

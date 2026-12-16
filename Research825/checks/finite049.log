@@ -1,0 +1,46 @@
+295: primitive reduced forms 1155521 discriminants 20000
+295: 13 CM table entries checked on integral models
+295: p 2 additive automorphisms 6
+295: p 3 additive automorphisms 48
+295: p 5 additive automorphisms 480
+295: p 7 additive automorphisms 2016
+d 1 local (r, failures) [(7, 3), (23, 3), (31, 5), (47, 5), (71, 7), (79, 7), (103, 7), (127, 7), (151, 9), (167, 11), (191, 13), (199, 11), (223, 9), (239, 15), (263, 13), (271, 13), (311, 19), (359, 19), (367, 11), (383, 17)]
+uncovered CRT fraction 502420492680029898975/140488609724049086155607548092031502641063 two hits among 1..10000 10000
+one-hit uncovered fraction 1682740516909827375/140488609724049086155607548092031502641063 one hit among 1..10000 10000
+d -1 local (r, failures) [(7, 1), (23, 3), (31, 3), (47, 5), (71, 7), (79, 5), (103, 5), (127, 5), (151, 7), (167, 11), (191, 13), (199, 9), (223, 7), (239, 15), (263, 13), (271, 11), (311, 19), (359, 19), (367, 9), (383, 17)]
+uncovered CRT fraction 14798680728213256875/140488609724049086155607548092031502641063 two hits among 1..10000 10000
+one-hit uncovered fraction 42026486436309375/140488609724049086155607548092031502641063 one hit among 1..10000 10000
+d 5 local (r, failures) [(31, 5), (71, 7), (79, 7), (151, 9), (191, 13), (199, 11), (239, 15), (271, 13), (311, 19), (359, 19)]
+uncovered CRT fraction 3112678215465/7216598674461268322441 two hits among 1..10000 10000
+one-hit uncovered fraction 22196599425/7216598674461268322441 one hit among 1..10000 10000
+d -5 local (r, failures) [(31, 3), (71, 7), (79, 5), (151, 7), (191, 13), (199, 9), (239, 15), (271, 11), (311, 19), (359, 19)]
+uncovered CRT fraction 827167680045/7216598674461268322441 two hits among 1..10000 10000
+one-hit uncovered fraction 5122292175/7216598674461268322441 one hit among 1..10000 10000
+j = -9317 has 10 witnesses
+d 15 local (r, failures) [(71, 7), (191, 13), (239, 15), (311, 19), (359, 19)]
+uncovered CRT fraction 35494679/361863229271 two hits among 1..10000 9999
+one-hit uncovered fraction 492765/361863229271 one hit among 1..10000 10000
+d -15 local (r, failures) [(71, 7), (191, 13), (239, 15), (311, 19), (359, 19)]
+uncovered CRT fraction 35494679/361863229271 two hits among 1..10000 10000
+one-hit uncovered fraction 492765/361863229271 one hit among 1..10000 10000
+d 35 local (r, failures) [(31, 5), (199, 11), (271, 13), (311, 19)]
+uncovered CRT fraction 794797/519929489 two hits among 1..10000 9987
+one-hit uncovered fraction 13585/519929489 one hit among 1..10000 10000
+d -35 local (r, failures) [(31, 3), (199, 9), (271, 11), (311, 19)]
+uncovered CRT fraction 397545/519929489 two hits among 1..10000 9998
+one-hit uncovered fraction 5643/519929489 one hit among 1..10000 9999
+d 105 local (r, failures) [(311, 19)]
+uncovered CRT fraction 1 two hits among 1..10000 0
+one-hit uncovered fraction 19/311 one hit among 1..10000 9390
+d -105 local (r, failures) [(311, 19)]
+uncovered CRT fraction 1 two hits among 1..10000 0
+one-hit uncovered fraction 19/311 one hit among 1..10000 9388
+independent coefficient / point-count comparisons 3572
+297 optimal scalar loss between 0.16093499 and 0.160935
+297 rational PSD tests 15150
+297 exact witness: squared matching and orbit distances = 450/225
+298 posets, subset tests, strict cases 219 56064 12544
+298 truncated covers neither, sound only, coverage only, both [73328, 73621, 101984, 34891]
+3 required hits, minimum 2 witness (0, 31)
+Rejected 169911 normalized families of size 6
+4 required hits, minimum 7 witness (0, 1, 2, 15, 23, 27, 28)

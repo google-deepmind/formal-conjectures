@@ -79,10 +79,10 @@
 | [292](292.md) | `DirichletCharacter.distinct_prop_lt` | external-positive |
 | [293](293.md) | `DirichletCharacter.distinct_prop_one_hundred` | partial |
 | [294](294.md) | `RingelConjecture.ringel_conjecture` | partial |
-| [295](295.md) | `SerreUniformity.serre_uniformity` | pending |
-| [296](296.md) | `SerreUniformity.serre_uniformity.variants.bound_37` | pending |
-| [297](297.md) | `UnitaryOrbitAmplification.unitary_orbit_amplification` | pending |
-| [298](298.md) | `WeaklyFirstCountable.existsWeaklyFirstCountableCompactBig` | pending |
-| [299](299.md) | `WeaklyFirstCountable.existsWeaklyFirstCountableCompactNotFirstCountable` | pending |
+| [295](295.md) | `SerreUniformity.serre_uniformity` | external-positive |
+| [296](296.md) | `SerreUniformity.serre_uniformity.variants.bound_37` | partial |
+| [297](297.md) | `UnitaryOrbitAmplification.unitary_orbit_amplification` | partial |
+| [298](298.md) | `WeaklyFirstCountable.existsWeaklyFirstCountableCompactBig` | partial |
+| [299](299.md) | `WeaklyFirstCountable.existsWeaklyFirstCountableCompactNotFirstCountable` | partial |
 | [300](300.md) | `WeaklyFirstCountable.cardinalMk_le_continuum_of_weaklyFirstCountable_of_countableSouslinNumber` | pending |
 | [301](301.md) | `ZagierMZV.zagier_conjecture` | pending |
