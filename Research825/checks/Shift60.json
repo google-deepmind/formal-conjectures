@@ -1,0 +1,99 @@
+{
+  "file": "batches/060/Shift60.lean",
+  "targets": [
+    "Shift60.powLower",
+    "Shift60.noSquare",
+    "Shift60.lowHeight",
+    "Shift60.squareNN",
+    "Shift60.sq",
+    "Shift60.nextPow",
+    "Shift60.oddMinus",
+    "Shift60.veryNegative",
+    "Shift60.repr24",
+    "Shift60.modPow",
+    "Shift60.oddCube",
+    "Shift60.classes",
+    "Shift60.unitRoot",
+    "Shift60.nonpositive",
+    "Shift60.splitPower",
+    "Shift60.positive"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "34f3a76f252d8efa2cba62bcd24e5feeabb85468107d5d5bb318fc1547b488cc",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Shift60.powLower' depends on axioms: [propext, Quot.sound]\n'Shift60.noSquare' depends on axioms: [propext, Quot.sound]\n'Shift60.lowHeight' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Shift60.squareNN' depends on axioms: [propext, Quot.sound]\n'Shift60.sq' does not depend on any axioms\n'Shift60.nextPow' depends on axioms: [propext]\n'Shift60.oddMinus' depends on axioms: [propext, Quot.sound]\n'Shift60.veryNegative' depends on axioms: [propext, Quot.sound]\n'Shift60.repr24' depends on axioms: [propext, Quot.sound]\n'Shift60.modPow' depends on axioms: [propext]\n'Shift60.oddCube' depends on axioms: [propext, Quot.sound]\n'Shift60.classes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Shift60.unitRoot' depends on axioms: [propext, Quot.sound]\n'Shift60.nonpositive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Shift60.splitPower' depends on axioms: [propext, Quot.sound]\n'Shift60.positive' depends on axioms: [propext, Classical.choice, Quot.sound]\nShift60.powLower {u v : Int} (hu : 1 ≤ u) (hv : u ≤ v) {k l : Nat} (h : k ≤ l) : 1 ≤ u ^ k ∧ u ^ k ≤ v ^ l\n'Shift60.powLower' depends on axioms: [propext, Quot.sound]\nShift60.noSquare {x : Int} {m : Nat} (hm : 0 < m) (t : Int) (test : ∀ (i : Fin m), ↑↑i * ↑↑i % ↑m ≠ t % ↑m) : x ^ 2 ≠ t\n'Shift60.noSquare' depends on axioms: [propext, Quot.sound]\nShift60.lowHeight {x y : Int} {n : Nat} (e : x ^ 2 - 2 = y ^ (2 * n + 3)) (h : 0 < y) (hp : 17 ≤ 2 * n + 3)\n  (ht : x ^ 2 < 2 ^ 74) : False\n'Shift60.lowHeight' depends on axioms: [propext, Classical.choice, Quot.sound]\nShift60.squareNN (x : Int) : 0 ≤ x * x\n'Shift60.squareNN' depends on axioms: [propext, Quot.sound]\nShift60.sq (x : Int) : x ^ 2 = x * x\n'Shift60.sq' does not depend on any axioms\nShift60.nextPow (y : Int) (n : Nat) : y ^ (n + 2) = y ^ n * (y * y)\n'Shift60.nextPow' depends on axioms: [propext]\nShift60.oddMinus (n : Nat) : (-1) ^ (2 * n + 1) = -1\n'Shift60.oddMinus' depends on axioms: [propext, Quot.sound]\nShift60.veryNegative {y : Int} (hy : y ≤ -2) (n : Nat) : y ^ (2 * n + 3) ≤ -8\n'Shift60.veryNegative' depends on axioms: [propext, Quot.sound]\nShift60.repr24 (x : Int) : ↑↑(Shift60.res x) = x % 24\n'Shift60.repr24' depends on axioms: [propext, Quot.sound]\nShift60.modPow (y : Int) (n : Nat) : y ^ n % 24 = (y % 24) ^ n % 24\n'Shift60.modPow' depends on axioms: [propext]\nShift60.oddCube (y : Int) (n : Nat) : y ^ (2 * n + 3) % 24 = y ^ 3 % 24\n'Shift60.oddCube' depends on axioms: [propext, Quot.sound]\nShift60.classes {x y : Int} {n : Nat} (e : x ^ 2 - 2 = y ^ (2 * n + 3)) : x % 2 = 1 ∧ (y % 24 = 7 ∨ y % 24 = 23)\n'Shift60.classes' depends on axioms: [propext, Classical.choice, Quot.sound]\nShift60.unitRoot {x : Int} (h : x ^ 2 = 1) : x = 1 ∨ x = -1\n'Shift60.unitRoot' depends on axioms: [propext, Quot.sound]\nShift60.nonpositive {x y : Int} {n : Nat} (h : y ≤ 0) : x ^ 2 - 2 = y ^ (2 * n + 3) ↔ (x = 1 ∨ x = -1) ∧ y = -1\n'Shift60.nonpositive' depends on axioms: [propext, Classical.choice, Quot.sound]\nShift60.splitPower (y : Int) (n : Nat) : ∃ z, y ^ (2 * n + 1) = y + (y * y - 1) * z\n'Shift60.splitPower' depends on axioms: [propext, Quot.sound]\nShift60.positive {x y : Int} {n : Nat} (e : x ^ 2 - 2 = y ^ (2 * n + 3)) (h : 0 < y) :\n  7 ≤ y ∧ ∃ z, x ^ 2 - y - 2 = (y * y - 1) * z ∧ x ^ 2 - 1 = (y + 1) * (1 + (y - 1) * z) ∧ (1 + (y - 1) * z) % 2 = 1\n'Shift60.positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Shift60.powLower": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Shift60.noSquare": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Shift60.lowHeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Shift60.squareNN": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Shift60.sq": [],
+    "Shift60.nextPow": [
+      "propext"
+    ],
+    "Shift60.oddMinus": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Shift60.veryNegative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Shift60.repr24": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Shift60.modPow": [
+      "propext"
+    ],
+    "Shift60.oddCube": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Shift60.classes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Shift60.unitRoot": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Shift60.nonpositive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Shift60.splitPower": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Shift60.positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

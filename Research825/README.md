@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 16 December 2026
 
-**97 proposed answers** comprise 75 affirmative answers and 22 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 291 statements have partial results or first-pass notes. The remaining 437 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**98 proposed answers** comprise 76 affirmative answers and 22 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 295 statements have partial results or first-pass notes. The remaining 432 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 060 · Pillai, Lebesgue–Nagell, Černý and prime races](batches/060/README.md) records the external Pillai proof and a formal low-height exclusion.
 - [Batch 059 · Five squares, prime values, Busy Beaver, Butson and totients](batches/059/README.md) proves a divisibility restriction and tests five necessary or sufficient conditions.
 - [Batch 058 · Brauer, Brennan, Brocard and Büchi](batches/058/README.md) records the external Brennan bound and tests four other statements.
 - [Batch 057 · Homogeneity, Landau, Bochner–Riesz and Borsuk](batches/057/README.md) tests dimension and radius obstructions and records two external multiplier estimates.
@@ -92,10 +93,10 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 32 | 0 |
 | [Other](catalog/Other/README.md) | 16 | 16 | 0 |
 | [Papers](catalog/Paper/README.md) | 82 | 82 | 0 |
-| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 49 | 316 |
+| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 54 | 311 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **388** | **437** |
+| **Total** | **825** | **393** | **432** |
 
 ## Reproduce
 

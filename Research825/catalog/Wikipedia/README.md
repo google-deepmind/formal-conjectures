@@ -52,11 +52,11 @@
 | [347](347.md) | `BusyBeaver.BB_6` | partial |
 | [348](348.md) | `ButsonHadamardMatrix.butson_hadamard_fourth_roots_conjecture` | partial |
 | [349](349.md) | `CarmichaelTotient.charmichaelTotient` | partial |
-| [350](350.md) | `Catalan.pillais_conjecture` | pending |
-| [351](351.md) | `LebesgueNagell.lebesgue_nagell` | pending |
-| [352](352.md) | `CernyConjecture.cerny_conjecture` | pending |
-| [353](353.md) | `ChebyshevBias.rubinstein_sarnak_unconditional_chebyshev_bias` | pending |
-| [354](354.md) | `ChebyshevBias.rubinstein_sarnak_unconditional_chebyshev_bias.variants.general_modulus` | pending |
+| [350](350.md) | `Catalan.pillais_conjecture` | external-positive |
+| [351](351.md) | `LebesgueNagell.lebesgue_nagell` | partial |
+| [352](352.md) | `CernyConjecture.cerny_conjecture` | partial |
+| [353](353.md) | `ChebyshevBias.rubinstein_sarnak_unconditional_chebyshev_bias` | partial |
+| [354](354.md) | `ChebyshevBias.rubinstein_sarnak_unconditional_chebyshev_bias.variants.general_modulus` | partial |
 | [355](355.md) | `ChowlaLiouvilleConjecture.chowla_liouville_conjecture` | pending |
 | [356](356.md) | `ClassNumberProblem.class_number_problem` | pending |
 | [357](357.md) | `CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture` | pending |

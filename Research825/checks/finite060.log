@@ -1,0 +1,18 @@
+envelopes, included, g>1, w>R, excluded 10800 3694 2724 1002 2422
+strict envelope improvements 493
+largest (H,a,b,c,x,y,m,n) (98304, 6, 3, 21, 4, 181, 2, 7)
+351 log2 ceiling, first exponent, largest y, cases, mod8, isqrt 68 3 6658042 6671449 833929 3213
+351 log2 ceiling, first exponent, largest y, cases, mod8, isqrt 205 17 4266 6957 862 6
+{'non-SC': 1735, 'SC-sync': 1390, 'BFS-within': 1390, 'jump-within': 1390, 'baseline-within': 1300}
+max (certificate, distance, level sum, weights, b) (13, 4, 14, (1, 1, 1, 1, 1), (1, 2, 4, 4, 0))
+C 3 (4, 5, 5, (2, 2, 1))
+C 4 (9, 11, 11, (2, 2, 2, 1))
+C 5 (16, 19, 19, (2, 2, 2, 2, 1))
+C 6 (25, 29, 29, (2, 2, 2, 2, 2, 1))
+C 7 (36, 41, 41, (2, 2, 2, 2, 2, 2, 1))
+C 8 (49, 55, 55, (2, 2, 2, 2, 2, 2, 2, 1))
+C 9 (64, 71, 71, (2, 2, 2, 2, 2, 2, 2, 2, 1))
+353 W upper rounded up at 10^9, V upper, lead liminf lower 157213921 23121/25600 25600/48721
+353 first loss, lower, upper scaled by 10^9 at 1000000 26861 893876632 893876634
+354 canonical triples q=3..200 253530
+354 toy model, lead lower bound, tilted mean, loss lower bound 40/69 -1/15 73616400/1863555979
