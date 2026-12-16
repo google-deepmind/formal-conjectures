@@ -1,0 +1,63 @@
+{
+  "file": "batches/069/Basis69.lean",
+  "targets": [
+    "Basis69.certificate",
+    "Basis69.dotZero",
+    "Basis69.dotXor",
+    "Basis69.dotUnit",
+    "Basis69.annihilate",
+    "Basis69.independent",
+    "Basis69.evenCoefficients",
+    "Basis69.descent"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "f8f5630c4a96086f6fc40897ea0c6bfe93336e84a9f12539b777d9dfb16c82df",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Basis69.certificate' depends on axioms: [propext]\n'Basis69.dotZero' depends on axioms: [propext, Quot.sound]\n'Basis69.dotXor' depends on axioms: [propext, Quot.sound]\n'Basis69.dotUnit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Basis69.annihilate' depends on axioms: [propext, Quot.sound]\n'Basis69.independent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Basis69.evenCoefficients' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Basis69.descent' depends on axioms: [propext, Classical.choice, Quot.sound]\nBasis69.certificate :\n  List.map (Basis69.combine Basis69.rows) Basis69.inverse = List.map (fun i => 2 ^ i) (List.range 32)\n'Basis69.certificate' depends on axioms: [propext]\nBasis69.dotZero (c k : Nat) : Basis69.dot c k 0 = false\n'Basis69.dotZero' depends on axioms: [propext, Quot.sound]\nBasis69.dotXor (c k x y : Nat) : Basis69.dot c k (x ^^^ y) = (Basis69.dot c k x ^^ Basis69.dot c k y)\n'Basis69.dotXor' depends on axioms: [propext, Quot.sound]\nBasis69.dotUnit (c k i : Nat) : Basis69.dot c k (2 ^ i) = if i < k then c.testBit i else false\n'Basis69.dotUnit' depends on axioms: [propext, Classical.choice, Quot.sound]\nBasis69.annihilate (c k : Nat) (rs : List Nat) (h : ∀ (r : Nat), r ∈ rs → Basis69.dot c k r = false) (m : Nat) :\n  Basis69.dot c k (Basis69.combine rs m) = false\n'Basis69.annihilate' depends on axioms: [propext, Quot.sound]\nBasis69.independent (c : Nat) (hc : c < 2 ^ 32) (h : ∀ (r : Nat), r ∈ Basis69.rows → Basis69.dot c 32 r = false) : c = 0\n'Basis69.independent' depends on axioms: [propext, Classical.choice, Quot.sound]\nBasis69.evenCoefficients {x : Fin 32 → Int} (h : Basis69.Detected x) (i : Fin 32) : x i % 2 = 0\n'Basis69.evenCoefficients' depends on axioms: [propext, Classical.choice, Quot.sound]\nBasis69.descent (R : (Fin 32 → Int) → Prop) (test : ∀ (x : Fin 32 → Int), R x → Basis69.Detected x)\n  (halve : ∀ (x : Fin 32 → Int), R x → (∀ (i : Fin 32), x i % 2 = 0) → R fun i => x i / 2) (x : Fin 32 → Int) (hx : R x)\n  (i : Fin 32) : x i = 0\n'Basis69.descent' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Basis69.certificate": [
+      "propext"
+    ],
+    "Basis69.dotZero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Basis69.dotXor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Basis69.dotUnit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Basis69.annihilate": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Basis69.independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Basis69.evenCoefficients": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Basis69.descent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

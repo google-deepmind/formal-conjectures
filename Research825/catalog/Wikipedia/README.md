@@ -97,11 +97,11 @@
 | [392](392.md) | `EllipticCurveRank.RatEllipticCurve.goldfeld_conjecture` | external-positive |
 | [393](393.md) | `EllipticCurveRank.RatEllipticCurve.goldfeld_conjecture.variants.squarefree` | external-positive |
 | [394](394.md) | `EllipticCurveRank.RatEllipticCurve.unbounded_rank_conjecture` | partial |
-| [395](395.md) | `EllipticCurveRank.RatEllipticCurve.finite_twentyone_lt_finrank` | pending |
-| [396](396.md) | `EllipticCurveRank.RatEllipticCurve.rank_height_count_asymptotic` | pending |
-| [397](397.md) | `EllipticCurveRank.RatEllipticCurve.twentyone_le_rank_height_count_asymptotic` | pending |
-| [398](398.md) | `EllipticCurveRank.RatEllipticCurve.exists_rank_ge_thirtytwo` | pending |
-| [399](399.md) | `EllipticCurveRank.WeierstrassCurve.rank_claudeAlpogeHowell31` | pending |
+| [395](395.md) | `EllipticCurveRank.RatEllipticCurve.finite_twentyone_lt_finrank` | partial |
+| [396](396.md) | `EllipticCurveRank.RatEllipticCurve.rank_height_count_asymptotic` | partial |
+| [397](397.md) | `EllipticCurveRank.RatEllipticCurve.twentyone_le_rank_height_count_asymptotic` | partial |
+| [398](398.md) | `EllipticCurveRank.RatEllipticCurve.exists_rank_ge_thirtytwo` | written-positive |
+| [399](399.md) | `EllipticCurveRank.WeierstrassCurve.rank_claudeAlpogeHowell31` | external-positive |
 | [400](400.md) | `EllipticCurveRank.WeierstrassCurve.rank_ranksunbounded30` | pending |
 | [401](401.md) | `EllipticCurveRank.WeierstrassCurve.rank_elkiesKlagsbrun29` | pending |
 | [402](402.md) | `EllipticCurveRank.WeierstrassCurve.rank_elkies28` | pending |
