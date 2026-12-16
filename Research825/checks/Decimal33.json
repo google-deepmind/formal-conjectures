@@ -1,0 +1,68 @@
+{
+  "file": "batches/033/Decimal33.lean",
+  "targets": [
+    "Decimal33.dropWidth",
+    "Decimal33.reduce",
+    "Decimal33.growth",
+    "Decimal33.obstruction",
+    "Decimal33.forced",
+    "Decimal33.alternate",
+    "Decimal33.triple",
+    "Decimal33.blocks",
+    "Decimal33.lateComposite"
+  ],
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--stdin"
+  ],
+  "scope": "One standalone source and named declarations only",
+  "sha256": "b75d6e4033f97d93fc0c921ebdcb0060e3aa6f08540e08418026b7fec1db637e",
+  "version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "exit_code": 0,
+  "diagnostics": "'Decimal33.dropWidth' depends on axioms: [propext, Quot.sound]\n'Decimal33.reduce' depends on axioms: [propext, Quot.sound]\n'Decimal33.growth' depends on axioms: [propext, Quot.sound]\n'Decimal33.obstruction' depends on axioms: [propext, Quot.sound]\n'Decimal33.forced' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Decimal33.alternate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Decimal33.triple' depends on axioms: [propext, Quot.sound]\n'Decimal33.blocks' depends on axioms: [propext, Quot.sound]\n'Decimal33.lateComposite' depends on axioms: [propext, Classical.choice, Quot.sound]\nDecimal33.dropWidth (x w : Nat) : x * 10 ^ w % 3 = x % 3\n'Decimal33.dropWidth' depends on axioms: [propext, Quot.sound]\nDecimal33.reduce {a p d : Nat → Nat} (hs : Decimal33.Step a p d) (n : Nat) :\n  a (n + 1) % 3 = (a n % 3 + p (n + 1) % 3) % 3\n'Decimal33.reduce' depends on axioms: [propext, Quot.sound]\nDecimal33.growth {a p d : Nat → Nat} (hs : Decimal33.Step a p d) (h0 : a 0 = 2) (hp : ∀ (i : Nat), 2 ≤ p (i + 1))\n  (n : Nat) : 2 + 2 * n ≤ a n\n'Decimal33.growth' depends on axioms: [propext, Quot.sound]\nDecimal33.obstruction {a p d : Nat → Nat} (hs : Decimal33.Step a p d) (h0 : a 0 = 2) (hp : ∀ (i : Nat), 2 ≤ p (i + 1))\n  (n : Nat) (hn : 0 < n) (h : a n % 3 = 0) : Decimal33.Composite (a n)\n'Decimal33.obstruction' depends on axioms: [propext, Quot.sound]\nDecimal33.forced {a p d : Nat → Nat} (hs : Decimal33.Step a p d) (n : Nat) (u : a n % 3 ≠ 0) (v : a (n + 1) % 3 ≠ 0)\n  (w : p (n + 1) % 3 ≠ 0) : p (n + 1) % 3 = a n % 3 ∧ a (n + 1) % 3 = 3 - a n % 3\n'Decimal33.forced' depends on axioms: [propext, Classical.choice, Quot.sound]\nDecimal33.alternate {a p d : Nat → Nat} (hs : Decimal33.Step a p d) (n : Nat) (u : a n % 3 ≠ 0) (v : a (n + 1) % 3 ≠ 0)\n  (w : a (n + 2) % 3 ≠ 0) (r : p (n + 1) % 3 ≠ 0) (s : p (n + 2) % 3 ≠ 0) : p (n + 1) % 3 + p (n + 2) % 3 = 3\n'Decimal33.alternate' depends on axioms: [propext, Classical.choice, Quot.sound]\nDecimal33.triple {a p d : Nat → Nat} (hs : Decimal33.Step a p d) (n r : Nat) (nr : r ≠ 0) (e : p (n + 1) % 3 = r)\n  (f : p (n + 2) % 3 = r) (g : p (n + 3) % 3 = r) :\n  a (n + 3) % 3 = a n % 3 ∧ Decimal33.hit (a (n + 1)) + Decimal33.hit (a (n + 2)) + Decimal33.hit (a (n + 3)) = 1\n'Decimal33.triple' depends on axioms: [propext, Quot.sound]\nDecimal33.blocks {a p d : Nat → Nat} (hs : Decimal33.Step a p d) (n k r : Nat) (nr : r ≠ 0)\n  (h : ∀ (j : Nat), j < 3 * k → p (n + j + 1) % 3 = r) : a (n + 3 * k) % 3 = a n % 3 ∧ Decimal33.hits a n (3 * k) = k\n'Decimal33.blocks' depends on axioms: [propext, Quot.sound]\nDecimal33.lateComposite {a p d : Nat → Nat} (hs : Decimal33.Step a p d) (h0 : a 0 = 2) (hp : ∀ (i : Nat), 2 ≤ p (i + 1))\n  (pairs : ∀ (N : Nat), ∃ n, N < n ∧ p (n + 1) % 3 = p (n + 2) % 3 ∧ p (n + 1) % 3 ≠ 0) (N : Nat) :\n  ∃ i, N < i ∧ Decimal33.Composite (a i)\n'Decimal33.lateComposite' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": {
+    "Decimal33.dropWidth": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Decimal33.reduce": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Decimal33.growth": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Decimal33.obstruction": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Decimal33.forced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Decimal33.alternate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Decimal33.triple": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Decimal33.blocks": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Decimal33.lateComposite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": {},
+  "status": "named-check-passed"
+}

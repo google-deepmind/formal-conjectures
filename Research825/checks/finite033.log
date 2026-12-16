@@ -1,0 +1,19 @@
+212 prefix N, black, discrepancy 65536 32877 218
+212 width, classes, ceil(R millionths) 2 3 1000207
+212 width, classes, ceil(R millionths) 4 7 1003265
+212 width, classes, ceil(R millionths) 6 16 1031996
+212 width, classes, ceil(R millionths) 8 35 1278984
+212 width, classes, ceil(R millionths) 10 71 3251016
+213 certified prime indices below 127 [0, 1, 3] Fermat survivor at 127
+213 modulo 420, classes starting four composites, minimum count 168 58
+213 sieving through 97, survivors, longest certified composite block 23590 27
+213 CRT odd part, initial residue, increment 1154511896094640083 1032117466918665347 494790812611988608
+214 exact expansion and hyperplane bound for d=3..24 passed
+214 m, n, uniform lower bound 5 3 4
+214 m, n, uniform lower bound 9 7 6
+214 m, n, uniform lower bound 11 3 19
+214 m, n, uniform lower bound 17 4 144
+214 m, n, uniform lower bound 25 6 7088
+215 cubic clearing budgets [(1, 1), (2, 5), (3, 5), (5, 21), (8, 85), (17, 341), (100, 6845), (1024, 1398101)]
+215 nonzero elements with balanced rational lifts 502
+216 coordinate classes modulo 6 by exact length [(0, 1), (1, 9395), (2, 37260)]
