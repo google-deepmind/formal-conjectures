@@ -89,7 +89,8 @@ theorem hasNonInnerAut_klein_four :
 
 /-- **Gaschütz's Theorem** (1966): Every non-abelian finite $p$-group $G$ admits a non-inner
 automorphism whose order in $\operatorname{Aut}(G)$ is a power of $p$. -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000028"]
 theorem gaschutz_non_inner_p_power_automorphism
     (p : ℕ) (hp : p.Prime) (G : Type*) [Group G] [Finite G]
     (hG : IsPGroup p G) (hnonab : ¬ ∀ a b : G, a * b = b * a) :
@@ -99,7 +100,8 @@ theorem gaschutz_non_inner_p_power_automorphism
 /-- **Gaschütz's Outer Automorphism Corollary** (1966): Every finite $p$-group $G$ of cardinality
 $|G| > p$ admits a non-inner automorphism. Stated from Gaschütz (1966), combining the non-abelian
 theorem above with elementary automorphisms on abelian $p$-groups of order exceeding $p$. -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000028"]
 theorem gaschutz_hasNonInnerAut_of_card_gt_prime
     (p : ℕ) (hp : p.Prime) (G : Type*) [Group G] [Finite G]
     (hG : IsPGroup p G) (hcard : p < Nat.card G) :
