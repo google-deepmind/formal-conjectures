@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
 
 /-!
 # Rational distance problem
@@ -27,19 +28,21 @@ asked by user [Yuan Yang](https://mathoverflow.net/users/177957/yuan-yang)
 by *Richard K. Guy*
 -/
 
+@[expose] public section
+
 namespace RationalDistanceProblem
 
 open EuclideanGeometry
 
-def UnitSquareCorners : Fin 4 → ℝ²  :=
-  ![![0, 0], ![1, 0], ![1, 1], ![0, 1]]
+def UnitSquareCorners : Fin 4 → ℝ² :=
+  ![!₂[0, 0], !₂[1, 0], !₂[1, 1], !₂[0, 1]]
 
-/-
+/--
 Does there exist a point in the plane at rational distance from all four vertices of the unit square?
 -/
-@[category research open, AMS 11 51]
+@[category research open, question, AMS 11 51]
 theorem rational_distance_problem :
-    answer(sorry) ↔ ∃ P : ℝ² , ∀ i, ¬ Irrational (dist P (UnitSquareCorners i)) := by
+    ∃ P : ℝ² , ∀ i, ¬ Irrational (dist P (UnitSquareCorners i)) := by
   sorry
 
 end RationalDistanceProblem

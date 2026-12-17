@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
 
 /-!
 # Juggler conjecture
@@ -22,7 +23,9 @@ import FormalConjectures.Util.ProblemImports
 *Reference:* [Wikipedia](https://en.wikipedia.org/wiki/Juggler_sequence)
 -/
 
-namespace JugglerConjecture 
+@[expose] public section
+
+namespace JugglerConjecture
 
 /--
 Consider the following operation on the natural numbers:
@@ -47,7 +50,5 @@ theorem juggler_conjecture (n : ℕ) (hn : n > 0) : ∃ m, jugglerStep^[m] n = 1
 theorem jugglerStep_36 : jugglerStep 36 = 6 := by
   unfold jugglerStep
   norm_num [←Real.sqrt_eq_rpow]
-  decide
 
-end JugglerConjecture 
-
+end JugglerConjecture

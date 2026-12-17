@@ -13,14 +13,17 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
 
 /-!
 # Fermat-Catalan conjecture
 
 *Reference:* [Wikipedia](https://en.wikipedia.org/wiki/Fermat-Catalan_conjecture)
 -/
+
+@[expose] public section
 
 open scoped Function
 
@@ -41,7 +44,7 @@ def FermatCatalanSet' : Set (Fin 6 → ℕ) :=
 def FermatCatalanSet : Set (ℕ × ℕ × ℕ) :=
     (fun f => ((f 0) ^ (f 3), (f 1) ^ (f 4), (f 2) ^ (f 5))) '' FermatCatalanSet'
 
-/--The proposition that the Fermat-Catalan Conjecture is true.-/
+/-- The proposition that the Fermat-Catalan Conjecture is true. -/
 def fermatCatalanConjecture : Prop :=
   FermatCatalanSet.Finite
 

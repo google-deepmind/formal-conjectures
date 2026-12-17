@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 390
@@ -25,6 +26,8 @@ import FormalConjectures.Util.ProblemImports
     questions." Congr. Numer. 34 (1982): 243-257.
  -
 -/
+
+@[expose] public section
 
 open scoped Nat
 open Filter Asymptotics Real
@@ -38,13 +41,15 @@ noncomputable def f (n : ℕ) : ℕ := sInf {m : ℕ | ∃ k, ∃ f : ℕ → �
 
 /-- `f n - 2 * n = θ (n / log n)`. This is proved in [EGS82]. -/
 @[category research solved, AMS 11]
-theorem erdos_390_theta : (fun n => f n - 2 * n : ℕ → ℝ) =Θ[atTop] (fun n => n / log (n : ℝ)) := by
+theorem erdos_390.variants.theta :
+    (fun n => f n - 2 * n : ℕ → ℝ) =Θ[atTop] (fun n => n / log (n : ℝ)) := by
   sorry
 
 /-- Does there exists a constant `c` such that `f n - 2 * n ~ c * (n / log n)`? -/
-@[category research open, AMS 11]
-theorem erdos_390_equivalent : answer(sorry) ↔ ∃ c,
-    (fun n => f n - 2 * n : ℕ → ℝ) ~[atTop] (fun n => c * n / log (n : ℝ)) := by
+@[category research open, question, AMS 11]
+theorem erdos_390 :
+    ∃ c,
+      (fun n => f n - 2 * n : ℕ → ℝ) ~[atTop] (fun n => c * n / log (n : ℝ)) := by
   sorry
 
 end Erdos390

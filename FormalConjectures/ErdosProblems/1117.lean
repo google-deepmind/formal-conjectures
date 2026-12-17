@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjectures.Util.ProblemImports
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 1117
@@ -28,6 +30,8 @@ import FormalConjectures.Util.ProblemImports
   240--243.
 -/
 
+@[expose] public section
+
 open Filter
 
 namespace Erdos1117
@@ -37,28 +41,28 @@ Let $f(z)$ be an entire function which is not a monomial. Let $\nu(r)$ count the
 $\lvert z\rvert=r$ such that $\lvert f(z)\rvert=\max_{\lvert z\rvert=r}\lvert f(z)\rvert$. (This is
 a finite quantity if $f$ is not a monomial.)
 
-Is it possible for\[\limsup \nu(r)=\infty?\]
+Is it possible for$$\limsup \nu(r)=\infty?$$
 
 This is Problem 2.16 in [Ha74], where it is attributed to Erdős.
 The answer to the first question is yes, as shown by Herzog and Piranian [HePi68].
 -/
-@[category research solved, AMS 32]
+@[category research solved, question, AMS 30]
 theorem erdos_1117.part.a :
-    answer(True) ↔ ∃ f : ℂ → ℂ, Differentiable ℂ f ∧
+    ∃ f : ℂ → ℂ, Differentiable ℂ f ∧
     (¬ ∃ (c : ℂ) (n : ℕ), ∀ z, f z = c * z ^ n) ∧
     ∀ N : ℕ, ∃ᶠ r : ℝ in atTop,
       {z | ‖z‖ = r ∧ ‖f z‖ = sSup ((norm ∘ f) '' Metric.sphere 0 r)}.ncard ≥ N := by
   sorry
 
 /--
-Is it possible for\[\liminf \nu(r)=\infty?\]
+Is it possible for$$\liminf \nu(r)=\infty?$$
 
 The second question is still open, although an 'approximate' affirmative answer is given by
 Glücksam and Pardo-Simón [GlPa24].
 -/
-@[category research open, AMS 32]
+@[category research open, question, AMS 30]
 theorem erdos_1117.part.b :
-    answer(sorry) ↔ ∃ f : ℂ → ℂ, Differentiable ℂ f ∧
+    ∃ f : ℂ → ℂ, Differentiable ℂ f ∧
     (¬ ∃ (c : ℂ) (n : ℕ), ∀ z, f z = c * z ^ n) ∧
     Tendsto (fun r : ℝ ↦ {z | ‖z‖ = r ∧ ‖f z‖ = sSup ((norm ∘ f) '' Metric.sphere 0 r)}.ncard)
       atTop atTop := by

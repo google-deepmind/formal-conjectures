@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
+meta import FormalConjecturesForMathlib.Combinatorics.Basic
 
 /-!
 # Erdős Problem 340
@@ -22,68 +24,46 @@ import FormalConjectures.Util.ProblemImports
 *Reference:* [erdosproblems.com/340](https://www.erdosproblems.com/340)
 -/
 
+@[expose] public section
+
 open Filter Finset
 open scoped Real Pointwise
 
 namespace Erdos340
 
-/-- Given a finite Sidon set `A` and a lower bound `m`, `go` finds the smallest number `m' ≥ m`
-such that `A ∪ {m'}` is Sidon. If `A` is empty then this returns the value `m`. Note that
-the lower bound is required to avoid `0` being a contender in some cases. -/
-private def greedySidon.go (A : Finset ℕ) (hA : IsSidon A) (m : ℕ) :
-    {m' : ℕ // m' ≥ m ∧ m' ∉ A ∧ IsSidon (A ∪ {m'})} :=
-  if h : A.Nonempty then
-    ⟨Nat.find (hA.exists_insert_ge h m), Nat.find_spec (hA.exists_insert_ge h m)⟩
-  else ⟨m, by simp_all [IsSidon]⟩
-
 @[category test, AMS 5]
 theorem greedySidon_go_singleton_two : (greedySidon.go {1} (by simp [IsSidon]) 2).val = 2 := by
-  decide
+  norm_num [greedySidon, greedySidon.aux, greedySidon.go, Nat.find_eq_iff, IsSidon]
+  lia
 
 @[category test, AMS 5]
 theorem greedySidon_go_pair_three : (greedySidon.go {1, 2} (by simp [IsSidon]) 3).val = 4 := by
-  decide
-
-/-- Main search loop for generating the greedy Sidon sequence. The return value for step `n` is the
-finite set of numbers generated so far, a proof that it is Sidon, and the greatest element of
-the finite set at that point. This is initialised at `{1}`, then `greedySidon.go` is
-called iteratively using the lower bound `max + 1` to find the next smallest Sidon preserving
-number. -/
-private def greedySidon.aux (n : ℕ) : ({A : Finset ℕ // IsSidon A} × ℕ) :=
-  match n with
-  | 0 => (⟨{1}, by simp [IsSidon]⟩, 1)
-  | k + 1 =>
-    let (A, s) := greedySidon.aux k
-    let s := if h : A.1.Nonempty then A.1.max' h + 1 else s
-    let s' := greedySidon.go A.1 A.2 s
-    (⟨A ∪ {s'.1}, s'.2.2.2⟩, s')
-
-/-- `greedySidon` is the sequence obtained by the initial set $\{1\}$ and iteratively obtaining
-then next smallest integer that preserves the Sidon property of the set. This gives the
-sequence `1, 2, 4, 8, 13, 21, 31, ...`. -/
-def greedySidon (n : ℕ) : ℕ := greedySidon.aux n |>.2
+  norm_num [greedySidon, greedySidon.aux, greedySidon.go, Nat.find_eq_iff, IsSidon]
+  lia
 
 @[category test, AMS 5]
 theorem greedySidon_zero : greedySidon 0 = 1 := rfl
 
 @[category test, AMS 5]
 theorem greedySidon_one : greedySidon 1 = 2 := by
-  decide
+  simp [greedySidon, greedySidon.aux, greedySidon.go]
+  norm_num [Nat.find_eq_iff, IsSidon]
+  lia
 
 @[category test, AMS 5]
 theorem greedySidon_two : greedySidon 2 = 4 := by
-  decide
+  decide +native
 
 @[category test, AMS 5]
 theorem greedySidon_three : greedySidon 3 = 8 := by
-  decide
+  decide +native
 @[category test, AMS 5]
 theorem greedySidon_four : greedySidon 4 = 13 := by
-  decide
+  decide +native
 
 @[category test, AMS 5]
 theorem greedySidon_five : greedySidon 5 = 21 := by
-  decide
+  decide +native
 
 @[category test, AMS 5]
 theorem greedySidon_ten : greedySidon 10 = 97 := by
@@ -102,23 +82,22 @@ theorem erdos_340 (ε : ℝ) (hε : ε > 0) :
       fun n : ℕ ↦ ((Set.range greedySidon ∩ Set.Icc 1 n).ncard : ℝ) := by
   sorry
 
+def erdos_340.variants.isTheta.answer : ℕ → ℝ := sorry
+
 /--
-Let $A = \{1, 2, 4, 8, 13, 21, 31, 45, 66, 81, 97, \ldots\}$ be the greedy Sidon sequence:
-we begin with $1$ and iteratively include the next smallest integer that preserves the
-Sidon property (i.e. there are no non-trivial solutions to $a + b = c + d$). What is the
-order of growth of $A$? Is it true that $|A \cap \{1, \ldots, N\}| \gg N^{1/2 - \varepsilon}$
-for all $\varepsilon > 0$ and large $N$?
+What is the order of growth of $A$?
+Here we ask for the order of the counting function $|A \cap \{1, \ldots, N\}|$.
 -/
-@[category research open, AMS 5]
-theorem erdos_340.variants.isTheta (ε : ℝ) (hε : ε > 0) :
+@[category research open, question value, AMS 5]
+theorem erdos_340.variants.isTheta :
     (fun n : ℕ ↦ ((Set.range greedySidon ∩ Set.Icc 1 n).ncard : ℝ)) =Θ[atTop]
-      (answer(sorry) : ℕ → ℝ) := by
+      erdos_340.variants.isTheta.answer := by
   sorry
 
 /--
 It is trivial that this sequence grows at least like $\gg N^{1/3}$.
 -/
-@[category undergraduate, AMS 5]
+@[category textbook, AMS 5]
 theorem erdos_340.variants.third (ε : ℝ) (hε : ε > 0) :
     (fun n : ℕ ↦ (n : ℝ) ^ ((1 : ℝ) / 3)) =O[atTop]
       fun n : ℕ ↦ ((Set.range greedySidon ∩ Set.Icc 1 n).ncard : ℝ) := by
@@ -146,15 +125,43 @@ theory. Monographies de L'Enseignement Mathematique (1980).
 @[category research solved, AMS 5]
 theorem erdos_340.variants._22_mem_sub :
     22 ∈ Set.range greedySidon - Set.range greedySidon := by
-  sorry
+  have h : (22 : ℕ) = greedySidon 14 - greedySidon 13 := by decide +native
+  rw [h]
+  exact Set.sub_mem_sub (Set.mem_range_self 14) (Set.mem_range_self 13)
 
 /--
 The smallest integer which is unknown to be in $A - A$ is $33$.
  -/
-@[category research open, AMS 5]
-theorem erdos_340.variants._33_mem_sub : answer(sorry) ↔
+@[category research open, question, AMS 5]
+theorem erdos_340.variants._33_mem_sub :
     33 ∈ Set.range greedySidon - Set.range greedySidon := by
   sorry
+
+/--
+It may be true that all or almost all integers are in $A - A$.
+This is the version with all integers.
+-/
+@[category research open, question, AMS 5]
+theorem erdos_340.variants.all_mem_sub :
+    ∀ z : ℤ, ∃ i j : ℕ, (greedySidon i : ℤ) - greedySidon j = z := by
+  sorry
+
+/-- The integer difference set is symmetric, so it suffices to check natural numbers. -/
+@[category test, AMS 5]
+theorem all_mem_sub_iff :
+    type_of% erdos_340.variants.all_mem_sub ↔
+      ∀ n : ℕ, n ∈ Set.range greedySidon - Set.range greedySidon := by
+  constructor
+  · intro h n
+    obtain ⟨i, j, hij⟩ := h n
+    exact Set.mem_sub.mpr ⟨_, Set.mem_range_self i, _, Set.mem_range_self j, by omega⟩
+  · intro h z
+    by_cases hz : z = 0
+    · exact ⟨0, 0, by simp [hz]⟩
+    obtain ⟨_, ⟨i, rfl⟩, _, ⟨j, rfl⟩, hij⟩ := Set.mem_sub.mp (h z.natAbs)
+    rcases lt_or_gt_of_ne hz with hneg | hpos
+    · exact ⟨j, i, by omega⟩
+    · exact ⟨i, j, by omega⟩
 
 -- Formalisation note: there is some slight ambiguity in the meaning of
 -- "almost all" so we provide two variants for "all but finitely many"
@@ -163,16 +170,16 @@ theorem erdos_340.variants._33_mem_sub : answer(sorry) ↔
 /--
 It may be true that all or almost all integers are in $A - A$.
 -/
-@[category research open, AMS 5]
-theorem erdos_340.variants.cofinite_sub : answer(sorry) ↔
+@[category research open, question, AMS 5]
+theorem erdos_340.variants.cofinite_sub :
     ∀ᶠ n in cofinite, n ∈ Set.range greedySidon - Set.range greedySidon := by
   sorry
 
 /--
 It may be true that all or almost all integers are in $A - A$.
 -/
-@[category research open, AMS 5]
-theorem erdos_340.variants.co_density_zero_sub : answer(sorry) ↔
+@[category research open, question, AMS 5]
+theorem erdos_340.variants.co_density_zero_sub :
     ∃ S : Set ℕ, S.HasDensity 0 ∧ ∀ n ∈ Sᶜ, n ∈ Set.range greedySidon - Set.range greedySidon := by
   sorry
 

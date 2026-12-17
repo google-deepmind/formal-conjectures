@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 1061
@@ -24,8 +25,10 @@ import FormalConjectures.Util.ProblemImports
  - [Gu04] Guy, Richard K., _Unsolved problems in number theory_. (2004), Problem B15.
 -/
 
+@[expose] public section
+
 open Filter Asymptotics
-open scoped ArithmeticFunction
+open scoped ArithmeticFunction.sigma
 
 namespace Erdos1061
 
@@ -42,8 +45,8 @@ noncomputable abbrev S (x : ℝ) : ℝ :=
 How many (ordered) solutions are there to `σ(a) + σ(b) = σ(a + b)` with `a + b ≤ x`?
 Is it true that this number is asymptotic to `c * x` for some constant `c > 0`?
 -/
-@[category research open, AMS 11]
-theorem erdos_1061 : answer(sorry) ↔ ∃ c : ℝ, 0 < c ∧ S ~[atTop] (fun x : ℝ ↦ c * x) := by
+@[category research open, question, AMS 11]
+theorem erdos_1061 : ∃ c : ℝ, 0 < c ∧ S ~[atTop] (fun x : ℝ ↦ c * x) := by
   sorry
 
 end Erdos1061

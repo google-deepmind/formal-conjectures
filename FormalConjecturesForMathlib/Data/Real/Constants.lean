@@ -13,9 +13,12 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+
+@[expose] public section
 
 /-! # Standard real valued constants
 
@@ -27,10 +30,10 @@ open Real
 
 /--
 **Gompertz constant**
-$$\delta = -e * \int_1^∞ e^{-t}/t dt \approx 0.59634$$
+$$\delta = e \int_1^\infty \frac{e^{-t}}{t}\,dt \approx 0.59634$$
 -/
 noncomputable def gompertzConstant : ℝ :=
-  -exp 1 * ∫ (t:ℝ) in Set.Ioi 1, exp (-t) / t
+  exp 1 * ∫ (t:ℝ) in Set.Ioi 1, exp (-t) / t
 
 /--
 **Catalan's constant**

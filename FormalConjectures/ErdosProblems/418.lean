@@ -13,31 +13,48 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 418
 
-*Reference:* [erdosproblems.com/418](https://www.erdosproblems.com/418)
-
-Reviewed by @b-mehta on 2025-05-27
+*References:*
+- [erdosproblems.com/418](https://www.erdosproblems.com/418)
+- [Wikipedia: Noncototient](https://en.wikipedia.org/wiki/Noncototient)
+- [BaLu05] Banks, William D. and Luca, Florian, Nonaliquots and {R}obbins numbers. Colloq. Math.
+  (2005), 27--32.
+- [BrSc95] Browkin, J. and Schinzel, A., On integers not of the form {$n-\phi(n)$}. Colloq. Math.
+  (1995), 55-58.
+- [ChZh11] Chen, Yong-Gao and Zhao, Qing-Qing, Nonaliquot numbers. Publ. Math. Debrecen (2011),
+  439--442.
+- [Er73b] Erdős, P., \"Über die Zahlen der Form $\sigma (n)-n$ und $n-\phi(n)$. Elem. Math.
+  (1973), 83-86.
+- [Gu04] Guy, Richard K., Unsolved problems in number theory. (2004), xviii+437.
+- [PoPo16] Pollack, Paul and Pomerance, Carl, Some problems of Erdős on the sum-of-divisors
+  function. Trans. Amer. Math. Soc. Ser. B (2016), 1-26.
 -/
 
-open scoped ArithmeticFunction
+@[expose] public section
 
 namespace Erdos418
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Are there infinitely many integers not of the form $n - \phi(n)$?
 
-This is true, as shown by Browkin and Schinzel [BrSc95].
+Asked by Erdős and Sierpiński. Numbers not of the form we call non-cototients.
 
-[BrSc95] Browkin, J. and Schinzel, A., _On integers not of the form {$n-\phi(n)$}_.
-Colloq. Math. (1995), 55-58.
+Browkin and Schinzel [BrSc95] provided an affirmative answer to this question, proving that any
+integer of the shape $2^{k}\cdot 509203$ for $k\geq 1$ is a non-cototient.
+
+This is discussed in problem B36 of Guy's collection [Gu04].
+
+This was formalized in Lean by Alexeev using Aristotle.
 -/
-@[category research solved, AMS 11]
-theorem erdos_418 : answer(True) ↔ { (n - n.totient : ℕ) | n }ᶜ.Infinite := by
+@[category research solved, question, AMS 11, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/main/src/v4.24.0/ErdosProblems/Erdos418.lean"]
+theorem erdos_418 : { (n - n.totient : ℕ) | n }ᶜ.Infinite := by
   sorry
 
 /--
@@ -70,36 +87,56 @@ theorem erdos_418.variants.conditional
   rwa [Nat.coprime_primes hp hq]
 
 /--
-Erdős has shown that a positive density set of integers cannot be written as
-$\sigma(n) - n$.
+The **Odd Noncototient Conjecture**: every non-cototient is even. Equivalently, every odd natural
+number is of the form $n - \phi(n)$ for some $n$.
 
-[Er73b] Erdős, P., _Über die Zahlen der Form $\sigma (n)-n$ und $n-\phi(n)$_. Elem. Math. (1973), 83-86.
+This is the unconditional form of `erdos_418.variants.conditional`, which derives the odd case from a
+strengthening of the Goldbach conjecture. See [Wikipedia: Noncototient].
 -/
-@[category research solved, AMS 11]
-theorem erdos_418.variants.sigma :
-    ∃ (S : Set ℕ) (hS : S.HasPosDensity),
-      S ⊆ { (σ 1 n - n : ℕ) | n }ᶜ := by
+@[category research open, AMS 11]
+theorem erdos_418.variants.odd_noncototient :
+    { (n - n.totient : ℕ) | n }ᶜ ⊆ { k | Even k } := by
   sorry
 
 /--
-A solution to erdos_418 was shown by Browkin and Schinzel [BrSc95] by
-showing that any integer of the form $2^(k + 1)\cdot 509203$ is not of the
-form $n - \phi(n)$.
+A sanity check for the definition: $7$ is a cototient, since $7 = 15 - \phi(15)$ and $\phi(15) = 8$.
+In particular $7$ is not a non-cototient.
+-/
+@[category test, AMS 11]
+theorem erdos_418.variants.seven_mem_cototient :
+    7 ∈ { (n - n.totient : ℕ) | n } :=
+  ⟨15, by decide⟩
 
-[BrSc95] Browkin, J. and Schinzel, A., _On integers not of the form {$n-\phi(n)$}_. Colloq. Math. (1995), 55-58.
+/--
+Erdős [Er73b] has shown that a positive density set of natural numbers cannot be written as
+$\sigma(n)-n$ (numbers not of this form are called nonaliquot, or sometimes untouchable).
+
+Here "positive density" means positive lower density: Banks and Luca [BaLu05] proved that the
+set of nonaliquots has lower density at least $1/48$, Chen and Zhao [ChZh11] improved this to
+$0.06$, and it is not known whether the natural density of the nonaliquots exists (Pollack and
+Pomerance [PoPo16] give a heuristic predicting its value).
 -/
 @[category research solved, AMS 11]
+theorem erdos_418.variants.sigma :
+    0 < {n : ℕ | n.IsUntouchable}.lowerDensity := by
+  sorry
+
+/--
+A solution to erdos_418 was shown by Browkin and Schinzel [BrSc95] by showing that any integer of
+the form $2^(k + 1)\cdot 509203$ is not of the form $n - \phi(n)$.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000071"]
 theorem erdos_418.variants.soln :
     { 2 ^ (k + 1) * 509203 | k } ⊆ { (n - n.totient : ℕ) | n }ᶜ := by
   sorry
 
 /--
-It seems to be open whether there is a positive density set of integers
-not of the form $n - \phi(n)$.
+It is open whether the set of non-cototients has positive (lower) density.
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem erdos_418.variants.density :
-    answer(sorry) ↔ ∃ (S : Set ℕ) (hS : S.HasPosDensity), S ⊆ { (n - n.totient : ℕ) | n }ᶜ := by
+    0 < { (n - n.totient : ℕ) | n }ᶜ.lowerDensity := by
   sorry
 
 end Erdos418

@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 4
@@ -22,12 +23,14 @@ import FormalConjectures.Util.ProblemImports
 *Reference:* [erdosproblems.com/4](https://www.erdosproblems.com/4)
 -/
 
+@[expose] public section
+
 open Real
 
 namespace Erdos4
 
 def Erdos4For (C : ℝ) : Prop :=
-  {n : ℕ | (n + 1).nth Nat.Prime  - n.nth Nat.Prime >
+  {n : ℕ | (n + 1).nth Nat.Prime - n.nth Nat.Prime >
     C * log (log n) * log (log (log (log n))) / (log (log (log n))) ^ 2 * log n}.Infinite
 
 /--
@@ -36,11 +39,14 @@ $$
   p_{n + 1} - p_n > C \frac{\log\log n\log\log\log\log n}{(\log\log\log n) ^ 2}\log n
 $$
 -/
-@[category research solved, AMS 11]
-theorem erdos_4 : answer(True) ↔ (∀ C > 0, Erdos4For C) := by
+@[category research solved, question, AMS 11]
+theorem erdos_4 : (∀ C > 0, Erdos4For C) := by
   sorry
 
-@[category research solved, AMS 11]
+/-- Rankin's theorem: there exists a positive constant $C$ such that `Erdos4For C` holds. -/
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000058"]
 theorem erdos_4.variants.rankin :
     ∃ C > 0, Erdos4For C := by
   sorry

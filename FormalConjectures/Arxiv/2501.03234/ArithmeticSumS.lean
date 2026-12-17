@@ -13,15 +13,19 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjectures.Util.ProblemImports
+module
+
+public import FormalConjecturesUtil
 
 /-!
-# Conjectures 1.1, 4.1, 4.2, 4.3 and 4.4
+# An Arithmetic Sum Associated with the Classical Theta Function
 
 *Reference:* [arxiv/2501.03234](https://arxiv.org/abs/2501.03234)
-**Theorems and Conjectures on an Arithmetic Sum Associated with the Classical Theta Function θ3**
+**An Arithmetic Sum Associated with the Classical Theta Function**
 by *Bruce C. Berndt, Raghavendra N. Bhat, Jeffrey L. Meyer, Likun Xie, Alexandru Zaharescu*
 -/
+
+@[expose] public section
 
 namespace Arxiv.«2501.03234»
 
@@ -43,7 +47,7 @@ $$S(k) := \sum_{h=1}^{k-1}S'(h, k)$$
 def S (k : ℕ) : ℤ := ∑ h ∈ Finset.Ico 1 k, S' h k
 
 /--
-Note that in Table 1 in  https://arxiv.org/abs/2501.03234v1, there seems to be an error:
+Note that in Table 1 in https://arxiv.org/abs/2501.03234v1, there seems to be an error:
 11 appears twice. The first 10 values of $S$.
 -/
 @[category test, AMS 11]
@@ -86,7 +90,8 @@ theorem conjecture_4_3 (k : ℕ) (hprim : k.Prime) (hodd : Odd k) (hgt : k > 311
 **Conjecture 4.4**: Given a natural number $n ∈ ℕ$, for all large enough odd prime $k$ (depending on $n$),
 $nk < S(k)$.
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000021&version=1"]
 theorem conjecture_4_4 (n : ℕ) : ∀ᶠ (k : ℕ) in Filter.atTop, k.Prime → Odd k → n * k < S k := by
   sorry
 

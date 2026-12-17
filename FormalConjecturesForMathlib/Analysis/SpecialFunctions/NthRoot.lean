@@ -13,8 +13,12 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 /-!
 # nth root operations
@@ -32,11 +36,11 @@ noncomputable def nthRoot (n : ℕ) (r : ℝ) : ℝ :=
   if Even n then r ^ (n⁻¹ : ℝ) else SignType.sign r ^ n * abs r ^ (n⁻¹ : ℝ)
 
 theorem nthRoot_of_even {n : ℕ} (hn : Even n) (r : ℝ) : nthRoot n r = r ^ (n⁻¹ : ℝ) :=
-  if_pos hn
+  ite_eq_left hn
 
 theorem nthRoot_of_odd {n : ℕ} (hn : Odd n) (r : ℝ) :
     nthRoot n r = SignType.sign r ^ n * abs r ^ (n⁻¹ : ℝ) :=
-  if_neg <| Nat.not_even_iff_odd.mpr hn
+  ite_eq_right <| Nat.not_even_iff_odd.mpr hn
 
 theorem nthRoot_of_odd_of_nonpos {n : ℕ} (hn : Odd n) {r : ℝ} (hr : r ≤ 0) :
     nthRoot n r = (-1) ^ n * (-r) ^ (n⁻¹ : ℝ) := by
