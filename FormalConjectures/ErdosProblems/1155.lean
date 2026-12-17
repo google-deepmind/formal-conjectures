@@ -33,9 +33,10 @@ A problem of Bollobás and Erdős [Bo98, p.231][Va99, 3.61].
 
 Bohman, Frieze, and Lubetzky [BFL15] proved that $f(n) = n^{3/2 + o(1)}$ a.s.
 
-[Bo98] Bollobás, B., _Modern Graph Theory_, Graduate Texts in Mathematics 184, Springer (1998).
+[Bo98] Bollobás, B., *To prove and conjecture: Paul Erdős and his mathematics*.
+Amer. Math. Monthly (1998), 209–237.
 
-[Va99] Vu, V. H. (1999), 3.61.
+[Va99] Various, *Some of Paul’s favorite problems*. Conference booklet (1999), Problem 3.61.
 
 [Gr97] Grable, D. A., _On random greedy triangle packing_, Electronic Journal of
 Combinatorics 4 (1997), Research Paper 11.
@@ -65,6 +66,43 @@ noncomputable def triangleRemovalAverage {n : ℕ} (payoff : ℕ → ℝ) :
         (G.deleteEdges (t.offDiag.image Sym2.mk.uncurry))) / triangles.card
     else payoff G.edgeFinset.card
 
+/-- Averaging a constant payoff preserves that constant. -/
+@[category API, AMS 60]
+theorem triangleRemovalAverage_const {n : ℕ} (c : ℝ) (fuel : ℕ)
+    (G : SimpleGraph (Fin n)) : triangleRemovalAverage (fun _ ↦ c) fuel G = c := by
+  classical
+  induction fuel generalizing G with
+  | zero => rfl
+  | succ fuel ih =>
+    simp only [triangleRemovalAverage]
+    split_ifs with h
+    · simp [ih, ne_of_gt (Nat.cast_pos.mpr h.card_pos : (0 : ℝ) < (G.cliqueFinset 3).card)]
+    · rfl
+
+open scoped Classical in
+/-- A triangle-free graph is already terminal, so further steps do not change its payoff. -/
+@[category API, AMS 5 60]
+theorem triangleRemovalAverage_of_cliqueFree {n : ℕ} (payoff : ℕ → ℝ) (fuel : ℕ)
+    (G : SimpleGraph (Fin n)) (hG : G.CliqueFree 3) :
+    triangleRemovalAverage payoff fuel G = payoff G.edgeFinset.card := by
+  classical
+  cases fuel <;> simp [triangleRemovalAverage, hG.cliqueFinset]
+
+/-- Increasing a terminal payoff increases its average. -/
+@[category API, AMS 60]
+theorem triangleRemovalAverage_mono {n : ℕ} {p q : ℕ → ℝ} (hpq : ∀ k, p k ≤ q k)
+    (fuel : ℕ) (G : SimpleGraph (Fin n)) :
+    triangleRemovalAverage p fuel G ≤ triangleRemovalAverage q fuel G := by
+  classical
+  induction fuel generalizing G with
+  | zero => exact hpq _
+  | succ fuel ih =>
+    simp only [triangleRemovalAverage]
+    split_ifs
+    · exact div_le_div_of_nonneg_right (Finset.sum_le_sum fun _ _ ↦ ih _)
+        (Nat.cast_nonneg _)
+    · exact hpq _
+
 /-- The probability of a terminal edge-count event. The initial edge count bounds the
 number of removal steps, so this fuel runs the process until it is triangle-free. -/
 noncomputable def triangleRemovalEdgeProb (n : ℕ) (P : ℕ → Prop) : ℝ :=
@@ -75,6 +113,26 @@ noncomputable def triangleRemovalEdgeProb (n : ℕ) (P : ℕ → Prop) : ℝ :=
 noncomputable def triangleRemovalExpectedEdges (n : ℕ) : ℝ :=
   triangleRemovalAverage (n := n) (fun k ↦ k) (n.choose 2) ⊤
 
+/-- Every terminal event has probability between zero and one. -/
+@[category API, AMS 60]
+theorem triangleRemovalEdgeProb_mem_Icc (n : ℕ) (P : ℕ → Prop) :
+    triangleRemovalEdgeProb n P ∈ Set.Icc (0 : ℝ) 1 := by
+  classical
+  constructor
+  · simpa [triangleRemovalEdgeProb, triangleRemovalAverage_const] using
+      triangleRemovalAverage_mono (fun k ↦ by split_ifs <;> norm_num :
+        ∀ k, (0 : ℝ) ≤ if P k then 1 else 0) (n.choose 2) (⊤ : SimpleGraph (Fin n))
+  · simpa [triangleRemovalEdgeProb, triangleRemovalAverage_const] using
+      triangleRemovalAverage_mono (fun k ↦ by split_ifs <;> norm_num :
+        ∀ k, (if P k then (1 : ℝ) else 0) ≤ 1) (n.choose 2) (⊤ : SimpleGraph (Fin n))
+
+/-- The full terminal sample space has probability one. -/
+@[category API, AMS 60]
+theorem triangleRemovalEdgeProb_true (n : ℕ) :
+    triangleRemovalEdgeProb n (fun _ ↦ True) = 1 := by
+  classical
+  simp [triangleRemovalEdgeProb, triangleRemovalAverage_const]
+
 /--
 Erdős Problem #1155, Part 1 [Bo98, p.231]:
 
@@ -82,7 +140,7 @@ $\mathbb{E}[f(n)] \asymp n^{3/2}$, i.e., there exist constants $c_1, c_2 > 0$ su
 sufficiently large $n$, $c_1 \cdot n^{3/2} \leq \mathbb{E}[f(n)] \leq c_2 \cdot n^{3/2}$.
 -/
 @[category research open, question, AMS 5 60]
-theorem erdos_1155 :
+theorem erdos_1155.parts.i :
     ∃ c₁ c₂ : ℝ, 0 < c₁ ∧ 0 < c₂ ∧
       ∃ N₀ : ℕ, ∀ n : ℕ, n ≥ N₀ →
         c₁ * (n : ℝ) ^ ((3 : ℝ) / 2) ≤ triangleRemovalExpectedEdges n ∧
@@ -96,7 +154,7 @@ $f(n) \ll n^{3/2}$ almost surely, i.e., there exists $C > 0$ such that with
 probability tending to $1$, $f(n) \leq C \cdot n^{3/2}$.
 -/
 @[category research open, question, AMS 5 60]
-theorem erdos_1155.variants.almost_sure :
+theorem erdos_1155.parts.ii :
     ∃ C : ℝ, 0 < C ∧
       Tendsto (fun n : ℕ =>
         triangleRemovalEdgeProb n (fun k => (k : ℝ) ≤ C * (n : ℝ) ^ ((3 : ℝ) / 2)))

@@ -27,7 +27,9 @@ Let $G$ be a random graph on $n$ vertices, in which every edge is included
 independently with probability $1/2$ (the Erdős–Rényi model $G(n, 1/2)$).
 
 Bollobás [Bo88] proved that $\chi(G) \sim n / (2 \log_2 n)$ with high probability.
-Shamir and Spencer [ShSp87] proved concentration within $o(\sqrt{n})$.
+Shamir and Spencer [ShSp87] proved concentration bounds. Scott [Sc17] gives a proof of
+Alon’s sharper result: concentration in windows of width $\omega(n)$ whenever
+$\omega(n)\log n/\sqrt{n}\to\infty$.
 Heckel and Riordan [HeRi23] proved non-concentration in intervals of width $n^c$,
 for $c<1/2$, along infinitely many values of $n$.
 
@@ -49,7 +51,7 @@ arXiv:0806.0178 (2017).
 [ShSp87] Shamir, E. and Spencer, J., _Sharp concentration of the chromatic number on random
 graphs $G_{n,p}$_. Combinatorica (1987), 121–129.
 
-[Va99] Vu, V. H. (1999), 3.64.
+[Va99] Various, *Some of Paul’s favorite problems*. Conference booklet (1999), Problem 3.64.
 -/
 
 @[expose] public section
@@ -70,6 +72,23 @@ noncomputable def chromaticNumberProb (n : ℕ) (P : ℕ → Prop) : ℝ :=
   ((Finset.univ.filter fun G : SimpleGraph (Fin n) ↦ P G.chromaticNumber.toNat).card : ℝ) /
     Fintype.card (SimpleGraph (Fin n))
 
+/-- Uniform graph probabilities lie between zero and one. -/
+@[category API, AMS 60]
+theorem chromaticNumberProb_mem_Icc (n : ℕ) (P : ℕ → Prop) :
+    chromaticNumberProb n P ∈ Set.Icc (0 : ℝ) 1 := by
+  classical
+  constructor
+  · unfold chromaticNumberProb; positivity
+  · exact div_le_one_of_le₀ (by exact_mod_cast (Finset.card_filter_le
+      (Finset.univ : Finset (SimpleGraph (Fin n))) (fun G ↦ P G.chromaticNumber.toNat)))
+      (Nat.cast_nonneg _)
+
+/-- The full graph sample space has probability one, including at $n=0$. -/
+@[category API, AMS 60]
+theorem chromaticNumberProb_true (n : ℕ) : chromaticNumberProb n (fun _ ↦ True) = 1 := by
+  classical
+  simp [chromaticNumberProb, Fintype.card_ne_zero]
+
 /--
 Erdős Problem 1156, Part 1 [AlSp92]:
 
@@ -79,7 +98,7 @@ there is a set $S$ of at most $C$ natural numbers with
 $\mathbb{P}(\chi(G) \in S) \geq 1 - \varepsilon$.
 -/
 @[category research open, question, AMS 5 60]
-theorem erdos_1156 :
+theorem erdos_1156.parts.i :
     ∃ C : ℕ, ∀ ε : ℝ, 0 < ε →
       ∀ᶠ n in atTop,
         ∃ S : Finset ℕ, S.card ≤ C ∧
@@ -98,7 +117,7 @@ That is, the chromatic number cannot be concentrated in any interval of width
 $2\omega(n)$ with probability $\geq 1/2$.
 -/
 @[category research open, question, AMS 5 60]
-theorem erdos_1156.variants.anticoncentration :
+theorem erdos_1156.parts.ii :
     ∃ ω : ℕ → ℝ, Tendsto ω atTop atTop ∧
       ∀ f : ℕ → ℝ, ∀ᶠ n in atTop,
         chromaticNumberProb n (fun k => |(k : ℝ) - f n| < ω n) < 1 / 2 := by

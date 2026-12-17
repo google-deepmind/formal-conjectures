@@ -90,7 +90,7 @@ Duminil-Copin and Hammond [DuHa13] proved $d_2(n) = o(n)$. It is conjectured
 that $d_2(n) \sim D \cdot n^{3/4}$.
 -/
 @[category research open, question, AMS 5 60]
-theorem erdos_529 :
+theorem erdos_529.parts.i :
     Tendsto (fun n : ℕ => expectedSAWDist n 2 / (n : ℝ) ^ ((1 : ℝ) / 2))
       atTop atTop := by
   sorry
@@ -106,7 +106,7 @@ $d_3(n) \sim n^{\nu}$ where $\nu \approx 0.59$ and
 $d_4(n) \sim D \cdot (\log n)^{1/8} \cdot n^{1/2}$.
 -/
 @[category research open, question, AMS 5 60]
-theorem erdos_529.variants.part2 :
+theorem erdos_529.parts.ii :
     ∀ k : ℕ, k ≥ 3 →
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ n in atTop,
       expectedSAWDist n k ≤ C * (n : ℝ) ^ ((1 : ℝ) / 2) := by
