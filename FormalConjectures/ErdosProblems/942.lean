@@ -47,7 +47,9 @@ theorem erdos_942 : ∃ c > 0, ∃ (o : ℕ → ℝ), o =o[atTop] (1 : ℕ → �
 /--
 It is not hard to prove that $\limsup h(n) = \infty$.
 -/
-@[category textbook, AMS 11]
+@[category textbook, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/l4rp7/formal-conjectures-proofs/blob/7ce23bfe969184cdfa58c0f9e5a9d5b761263d98/proofs/erdos/Erdos_942.lean#L51"]
 theorem erdos_942.variants.limsup :
     atTop.limsup (((fun (n : ℕ) ↦ (n : ℕ∞)) ∘ erdos_942.h)) = ⊤ := by
   sorry
