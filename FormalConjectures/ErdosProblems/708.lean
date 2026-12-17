@@ -26,6 +26,8 @@ public import FormalConjecturesUtil
   Wettbewerbs_. Mat. Lapok (1959), 39-48.
 - [Er92c] Erdős, P., _Some of my forgotten problems in number theory_. Hardy-Ramanujan J.
   (1992), 34-50.
+- [Tr26] Tripodo, J., *Erdős Problem 708: the unrestricted factor-two bound*.
+  [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000021&version=1).
 -/
 
 @[expose] public section
@@ -82,17 +84,21 @@ $B\subseteq I$ with $\lvert B\rvert \leq g(n)$ such that
 $$\prod_{a\in A} a \mid \prod_{b\in B} b.$$
 Is it true that
 $$g(n) \leq (2+o(1))n?$$
+
+The answer is yes: Tripodo [Tr26] proved the stronger bound $g(n) \le 2n$.
 -/
-@[category research open, AMS 11, question]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000021&version=1"]
 theorem erdos_708.parts.i : ∀ g : ℕ → ℕ, IsMinCoveringSize g →
     ∃ E : ℕ → ℝ, E =o[atTop] (fun _ => (1 : ℝ)) ∧
       ∀ n, (g n : ℝ) ≤ (2 + E n) * n := by
   sorry
 
 /--
-Or perhaps even $g(n)\leq 2n$?
+Or perhaps even $g(n)\leq 2n$? Tripodo [Tr26] proved this unrestricted bound.
 -/
-@[category research open, AMS 11, question]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000021&version=1"]
 theorem erdos_708.parts.ii : ∀ g : ℕ → ℕ, IsMinCoveringSize g →
     ∀ n, g n ≤ 2 * n := by
   sorry

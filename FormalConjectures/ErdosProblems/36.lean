@@ -22,7 +22,7 @@ public import FormalConjecturesUtil
 
 *References:*
  - [erdosproblems.com/36](https://www.erdosproblems.com/36)
- - [Wikipedial: Minimum overlap problem](https://en.wikipedia.org/wiki/Minimum_overlap_problem)
+ - [Wikipedia: Minimum overlap problem](https://en.wikipedia.org/wiki/Minimum_overlap_problem)
 -/
 
 @[expose] public section
