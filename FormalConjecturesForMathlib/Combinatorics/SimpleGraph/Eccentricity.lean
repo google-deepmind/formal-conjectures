@@ -16,13 +16,12 @@ limitations under the License.
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Diam
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance
 
 @[expose] public section
 
 namespace SimpleGraph
-open Classical
 
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
