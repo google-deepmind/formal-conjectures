@@ -33,8 +33,8 @@ open Filter Topology
 Let $2 \leq a_0 < a_1 < \cdots$ be integers such that $\sum \frac{1}{a_n}$ and
 $\sum \frac{1}{a_n - 1}$ are both rational. Is it necessary that $a_n^{1/2^n} \to 1$?
 -/
-@[category research open, AMS 11]
-theorem erdos_265 : answer(sorry) ↔
+@[category research open, question, AMS 11]
+theorem erdos_265 :
     ∀ a : ℕ → ℕ, StrictMono a → 2 ≤ a 0 →
       (∃ q : ℚ, HasSum (fun n ↦ (1 : ℝ) / a n) q) →
       (∃ r : ℚ, HasSum (fun n ↦ (1 : ℝ) / (a n - 1)) r) →
