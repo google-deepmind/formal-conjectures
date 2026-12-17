@@ -22,14 +22,14 @@ public import Mathlib
 /-!
 # The Import Linter
 
-This file implements a linter that enforces import conventions in `FormalConjectures`:
+This file enforces import conventions in `FormalConjectures` and `FormalConjecturesFrontier`.
+The first four rules apply to both libraries:
 
-1. **Disallow direct `Mathlib` and `FormalConjecturesForMathlib` imports**: Problem files in
-   `FormalConjectures` must not import `Mathlib`, `Mathlib.*`, `FormalConjecturesForMathlib`,
-   or any `FormalConjecturesForMathlib.*` module directly. They should use
-   `import FormalConjecturesUtil` instead.
-2. **Require `FormalConjecturesUtil`**: Problem files in `FormalConjectures` must
-   import `FormalConjecturesUtil`.
+1. **Disallow direct `Mathlib` and `FormalConjecturesForMathlib` imports**: Problem files must not
+   import `Mathlib`, `Mathlib.*`, `FormalConjecturesForMathlib`, or any
+   `FormalConjecturesForMathlib.*` module directly. They should use `import FormalConjecturesUtil`
+   instead.
+2. **Require `FormalConjecturesUtil`**: Problem files must import `FormalConjecturesUtil`.
 
 3. **Keep `meta import`s narrow**: A `meta import` does not bring any declarations into scope;
    it only loads the compiled code of the imported module (and of its transitive imports), which
@@ -37,12 +37,12 @@ This file implements a linter that enforces import conventions in `FormalConject
    exempt from the first rule, but they must name the module defining the evaluated declaration:
    `meta import FormalConjecturesUtil`, `meta import FormalConjecturesForMathlib` and
    `meta import Mathlib` load the compiled code of the whole library and are disallowed.
-4. **Require modules**: Problem files in `FormalConjectures` must be modules, and they must import
+4. **Require modules**: Problem files must be modules, and they must import
    `FormalConjecturesUtil` with `public import`. In a module, a plain `import` is private, so the
    statements of public declarations cannot use it.
-5. **Use standard dependencies**: Imports must come from Mathlib's dependency libraries or
-   the three core FC libraries, directly and transitively. Mathlib's libraries are discovered
-   when this module is compiled and stored in the environment.
+5. **Use standard dependencies in core files**: Imports in `FormalConjectures` must come from
+   Mathlib's dependency libraries or the three core FC libraries, directly and transitively.
+   Mathlib's libraries are discovered when this module is compiled and stored in the environment.
 -/
 
 public meta section
@@ -133,12 +133,13 @@ def headerToImportRefs (header : TSyntax ``Parser.Module.header) : Array ImportR
 /--
 Checks a parsed header against the Formal Conjectures import rules. `meta` imports are exempt
 from the rules on direct `Mathlib` and `FormalConjecturesForMathlib` imports.
+Only core problem files are restricted to standard dependencies.
 -/
-def checkImports (header : HeaderSyntax) (isFormalConjecturesModule : Bool := true)
+def checkImports (header : HeaderSyntax) (moduleRoot : Name := `FormalConjectures)
     (firstCmdStx : Syntax := .missing) (importedModules : Array Name := #[]) :
     CommandElabM Unit := do
   let imports := headerToImportRefs header
-  if isFormalConjecturesModule then
+  if moduleRoot == `FormalConjectures then
     checkStandardImports (imports.map (·.getIdent.raw)) importedModules firstCmdStx
   for imp in imports do
     let modName := imp.module
@@ -151,49 +152,41 @@ def checkImports (header : HeaderSyntax) (isFormalConjecturesModule : Bool := tr
       continue
     if modName == `Mathlib || modName.getRoot == `Mathlib then
       Linter.logLintIf linter.style.imports imp.getIdent
-        m!"Direct imports from 'Mathlib' (such as '{modName}') are disallowed in 'FormalConjectures'. \
+        m!"Direct imports from 'Mathlib' (such as '{modName}') are disallowed in '{moduleRoot}'. \
            Use 'import FormalConjecturesUtil' instead."
     if modName == `FormalConjecturesForMathlib || modName.getRoot == `FormalConjecturesForMathlib then
       Linter.logLintIf linter.style.imports imp.getIdent
-        m!"Direct imports from 'FormalConjecturesForMathlib' (such as '{modName}') are disallowed in 'FormalConjectures'. \
+        m!"Direct imports from 'FormalConjecturesForMathlib' (such as '{modName}') are disallowed in '{moduleRoot}'. \
            Use 'import FormalConjecturesUtil' instead."
 
-  if isFormalConjecturesModule then
-    let targetStx := imports[0]?.map (·.getIdent.raw) |>.getD firstCmdStx
-    unless header.isModule do
-      Linter.logLintIf linter.style.imports targetStx
-        "Files in 'FormalConjectures' must be modules. Add 'module' before the imports, use \
-         'public import FormalConjecturesUtil', and add '@[expose] public section' after the \
-         module docstring."
-    match imports.find? fun imp ↦ !imp.isMeta && imp.module == `FormalConjecturesUtil with
-    | none =>
-      Linter.logLintIf linter.style.imports targetStx
-        "Files in 'FormalConjectures' must import 'FormalConjecturesUtil'."
-    | some util =>
-      if !util.isExported then
-        Linter.logLintIf linter.style.imports util.getIdent
-          "Use 'public import FormalConjecturesUtil'. In a module, a plain 'import' is private, \
-           so the statements of public declarations cannot use it."
+  let targetStx := imports[0]?.map (·.getIdent.raw) |>.getD firstCmdStx
+  unless header.isModule do
+    Linter.logLintIf linter.style.imports targetStx
+      m!"Files in '{moduleRoot}' must be modules. Add 'module' before the imports, use \
+       'public import FormalConjecturesUtil', and add '@[expose] public section' after the \
+       module docstring."
+  match imports.find? fun imp ↦ !imp.isMeta && imp.module == `FormalConjecturesUtil with
+  | none =>
+    Linter.logLintIf linter.style.imports targetStx
+      m!"Files in '{moduleRoot}' must import 'FormalConjecturesUtil'."
+  | some util =>
+    if !util.isExported then
+      Linter.logLintIf linter.style.imports util.getIdent
+        "Use 'public import FormalConjecturesUtil'. In a module, a plain 'import' is private, \
+         so the statements of public declarations cannot use it."
 
 /-- Files whose header has already been checked by this linter. -/
 private initialize checkedFiles : IO.Ref (Std.HashSet String) ← IO.mkRef {}
 
-/-- The import linter ensures that:
-- Files in `FormalConjectures` do not import `Mathlib`, `Mathlib.*`, `FormalConjecturesForMathlib`, or `FormalConjecturesForMathlib.*` directly.
-- Files in `FormalConjectures` import `FormalConjecturesUtil`.
-- Files in `FormalConjectures` do not `meta import` a whole library (`FormalConjecturesUtil`,
-  `FormalConjecturesForMathlib` or `Mathlib`).
-- Files in `FormalConjectures` are modules that `public import FormalConjecturesUtil`.
-- Files in `FormalConjectures` use only standard libraries and core FC libraries, directly
-  and transitively.
--/
+/-- Checks import conventions in both problem libraries. Only `FormalConjectures` is restricted
+to standard dependencies. Generated `All.lean` files are exempt from shared header checks. -/
 def importLinter : Linter where run := withSetOptionIn fun stx ↦ do
   if stx.getKind == ``Lean.Parser.Command.moduleDoc then return
   unless getLinterValue linter.style.imports (← getLinterOptions) do return
   if (← get).messages.hasErrors then return
   let fileName ← getFileName
   let mainModule ← getMainModule
-  unless mainModule.getRoot == `FormalConjectures do return
+  unless mainModule.getRoot ∈ [`FormalConjectures, `FormalConjecturesFrontier] do return
   let checked ← checkedFiles.get
   if checked.contains fileName then return
   checkedFiles.modify (·.insert fileName)
@@ -202,17 +195,21 @@ def importLinter : Linter where run := withSetOptionIn fun stx ↦ do
   let (headerStx, _) ← Parser.parseHeader { inputString := fm.source, fileName := fileName, fileMap := fm }
   let importedModules := (← getEnv).header.moduleNames
   if fileName.endsWith "All.lean" then
-    checkStandardImports ((headerToImportRefs headerStx).map (·.getIdent.raw)) importedModules stx
+    if mainModule.getRoot == `FormalConjectures then
+      checkStandardImports ((headerToImportRefs headerStx).map (·.getIdent.raw)) importedModules stx
   else
-    checkImports headerStx (isFormalConjecturesModule := true) stx importedModules
+    checkImports headerStx mainModule.getRoot stx importedModules
 
 initialize addLinter importLinter
 
-/-- A command to test import validation on a simulated header string. -/
-elab "#check_imports " headerStr:str : command => do
-  let s := headerStr.getString
-  let fm : FileMap := { source := s, positions := #[0] }
-  let (headerStx, _) ← Parser.parseHeader { inputString := s, fileName := "test.lean", fileMap := fm }
-  checkImports headerStx (isFormalConjecturesModule := true) headerStr
+/-- Tests a simulated header in the given library (default: `FormalConjectures`). -/
+syntax "#check_imports " str (" in " ident)? : command
+
+elab_rules : command
+  | `(#check_imports $headerStr:str $[in $moduleRoot:ident]?) => do
+    let s := headerStr.getString
+    let fm : FileMap := { source := s, positions := #[0] }
+    let (headerStx, _) ← Parser.parseHeader { inputString := s, fileName := "test.lean", fileMap := fm }
+    checkImports headerStx (moduleRoot.map (·.getId) |>.getD `FormalConjectures) headerStr
 
 end ImportLinter

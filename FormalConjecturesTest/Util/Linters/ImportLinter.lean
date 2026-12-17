@@ -256,3 +256,32 @@ Note: This linter can be disabled with `set_option linter.style.imports false`
 run_cmd do
   checkStandardImports #[Lean.mkIdent `FormalConjecturesUtil]
     (importedModules := #[`Mathlib, `AnotherLibrary.Basic])
+
+-- Frontier accepts external dependencies while retaining the shared header conventions.
+#guard_msgs in
+#check_imports "module\npublic import FormalConjecturesUtil\npublic import TauCeti.Data.Sym.Basic"
+  in FormalConjecturesFrontier
+
+/--
+warning: Files in 'FormalConjecturesFrontier' must be modules. Add 'module' before the imports, use 'public import FormalConjecturesUtil', and add '@[expose] public section' after the module docstring.
+
+Note: This linter can be disabled with `set_option linter.style.imports false`
+-/
+#guard_msgs in
+#check_imports "import FormalConjecturesUtil\nimport TauCeti" in FormalConjecturesFrontier
+
+/--
+warning: Use 'public import FormalConjecturesUtil'. In a module, a plain 'import' is private, so the statements of public declarations cannot use it.
+
+Note: This linter can be disabled with `set_option linter.style.imports false`
+-/
+#guard_msgs in
+#check_imports "module\nimport FormalConjecturesUtil\nimport TauCeti" in FormalConjecturesFrontier
+
+/--
+warning: Files in 'FormalConjecturesFrontier' must import 'FormalConjecturesUtil'.
+
+Note: This linter can be disabled with `set_option linter.style.imports false`
+-/
+#guard_msgs in
+#check_imports "module\npublic import TauCeti" in FormalConjecturesFrontier
