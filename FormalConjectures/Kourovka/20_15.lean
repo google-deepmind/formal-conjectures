@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+public import Mathlib.GroupTheory.ResiduallyFinite
 
 /-!
 # Conjecture 20.15
@@ -27,13 +28,6 @@ by G.M.Bergman
 namespace Kourovka.«20.15»
 -- define the residually finite group G
 
-
-/--
-A group $G$ is residually finite if for every element $g$ that is not the identity in $G$ there is a homomorphism $\phi$ from $G$ to a finite group, such that $\phi(g) ≠ 1$.
--/
-class ResiduallyFinite (G : Type*) extends Group G where
-  fin_sep_one (g : G) : g ≠ 1 → ∃ F : FiniteGrp.{u_1}, ∃ (φ : G →* F), φ g ≠ 1
-
 /--
 Let $\kappa$ be an infinite cardinal. If residually finite group $G$ is embeddable in the full permutation group of a set of cardinality $\kappa$, must it be embeddable in the direct product of $\kappa$ finite groups?
 
@@ -42,7 +36,7 @@ The converse is true: any such direct product is residually finite and embeddabl
 See (G.M. Bergman, Indag. Math., 18 (2007), 349-403)
 -/
 @[category research open, question, AMS 20]
-theorem kourovka_20_15 : ∀ (G : Type*) (s : Type), [Group G] → Infinite s → ResiduallyFinite G
+theorem kourovka_20_15 : ∀ (G : Type*) (s : Type), [Group G] → Infinite s → Group.ResiduallyFinite G
     → (∃ f : G →* Equiv.Perm s, Function.Injective f) →
     ∃ H : s → FiniteGrp, ∃ ψ : G →* Π ι, H ι, Function.Injective ψ := by sorry
 
