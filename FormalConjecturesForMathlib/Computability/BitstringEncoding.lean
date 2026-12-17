@@ -212,6 +212,21 @@ instance [BitstringEncoding α] : BitstringEncoding (List α) where
     rw [undelimitBlocks_flatten_delimit (l.map bitEncode)]
     exact mapM_bitDecode_map_bitEncode l
 
+/-- Encoding a bitstring uses one self-delimiting three-bit block per bit. -/
+@[simp] theorem length_bitEncode_bitstring (x : List Bool) :
+    (bitEncode x).length = 3 * x.length := by
+  induction x with
+  | nil => rfl
+  | cons b x ih =>
+    exact congrArg (fun n : ℕ => n + 3) ih
+
+/-- The exact size of the verifier input formed by an instance and its certificate. -/
+theorem length_bitEncode_prod_bitstring (x w : List Bool) :
+    (bitEncode (x, w)).length = 6 * x.length + 3 * w.length + 1 := by
+  change (delimit (bitEncode x) ++ bitEncode w).length = _
+  rw [List.length_append, length_delimit, length_bitEncode_bitstring, length_bitEncode_bitstring]
+  omega
+
 /-- The linear order on `α` that compares encodings lexicographically.
 
 This is not an instance, since `α` may already carry a different order. -/
