@@ -67,7 +67,8 @@ theorem erdos_969.variants.prime_number_theorem :
   sorry
 
 /-- Evelyn and Linfoot proved $E(x)=\Omega(x^{1/4})$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000036"]
 theorem erdos_969.variants.evelyn_linfoot :
     ¬(fun x => |squarefreeCountingError x|) =o[atTop]
       (fun x : ℕ => (x : ℝ) ^ (1 / 4 : ℝ)) := by

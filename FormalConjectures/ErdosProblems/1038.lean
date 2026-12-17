@@ -26,6 +26,8 @@ public import FormalConjecturesUtil
   (https://terrytao.wordpress.com/wp-content/uploads/2025/12/erdos-1038-1.pdf)
  - [EHP58] Erdős, P., Herzog, F., Piranian, G. Metric properties of polynomials.
   J. Analyse Math. 6 (1958), 125--148.
+ - [Palomar] [PALOMAR-2026-12-05-000054](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000054&version=1),
+  *A Certified Lower Bound of 229/125 = 1.832 for Erdős Problem #1038* (2026).
 
 -/
 
@@ -66,9 +68,21 @@ theorem erdos_1038.variants.inf_upperBound : ⨅ f : {f : Polynomial ℝ // f.Mo
   sorry
 
 /-- The infimum of `|{x ∈ ℝ : |f x| < 1}|` over all nonconstant monic polynomials `f` such that
-all of its roots are real and contained in `[-1,1]` is `≥ 2 ^ (4 / 3) - 1`. -/
-@[category research solved, AMS 28]
+all of its roots are real and contained in `[-1,1]` is `≥ 2 ^ (4 / 3) - 1`. Proved in [Tao25], and
+strengthened to `≥ 229 / 125 = 1.832` in [Palomar]. -/
+@[category research solved, AMS 28, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000054&version=1"]
 theorem erdos_1038.variants.inf_lowerBound : 2 ^ (4 / 3 : ℝ) - 1 ≤
+    ⨅ f : {f : Polynomial ℝ // f.Monic ∧ f ≠ 1 ∧
+    (f.roots.filter fun x => x ∈ Set.Icc (-1 : ℝ) 1).card = f.natDegree},
+    volume {x | |f.1.eval x| < 1} := by
+  sorry
+
+/-- Quantitative lower bound `229 / 125 = 1.832` for the infimum of `|{x ∈ ℝ : |f x| < 1}|` over
+all admissible monic polynomials `f`, proved and formally verified in [Palomar]. -/
+@[category research solved, AMS 28, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000054&version=1"]
+theorem erdos_1038.variants.inf_lowerBound_229_125 : ((229 : ℝ≥0∞) / 125) ≤
     ⨅ f : {f : Polynomial ℝ // f.Monic ∧ f ≠ 1 ∧
     (f.roots.filter fun x => x ∈ Set.Icc (-1 : ℝ) 1).card = f.natDegree},
     volume {x | |f.1.eval x| < 1} := by

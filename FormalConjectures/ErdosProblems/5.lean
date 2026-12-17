@@ -99,7 +99,9 @@ theorem erdos_5.variants.limit_point_set : limitPointSet = Ici 0 := by
 /--
 $\infty\in S$ by Westzynthius' result [We31] on large prime gaps.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000058"]
 theorem erdos_5.variants.westzynthius :
     ∃ n : ℕ → ℕ, StrictMono n ∧ Tendsto (fun i => normalizedGap (n i)) atTop atTop := by
   sorry

@@ -146,6 +146,19 @@ theorem IsMaxRank.le_prod {ds : List ℕ} {r : ℕ} (hr : IsMaxRank ds r) : r �
   obtain ⟨T, hT⟩ := hr.1
   exact hT ▸ Holor.cprank_upper_bound T
 
+/-- The maximal CP rank is at most the product of all dimensions except the last, by slicing. -/
+@[category API, AMS 15]
+theorem IsMaxRank.le_dropLast_prod {ds : List ℕ} {r : ℕ} (hr : IsMaxRank ds r) :
+    r ≤ ds.dropLast.prod := by
+  obtain ⟨T, hT⟩ := hr.1
+  exact hT ▸ Holor.cprank_le_dropLast_prod T
+
+/-- Slicing in the first two modes gives at most $m_1m_2$ rank-one summands. -/
+@[category API, AMS 15]
+theorem cprank_le_mul_first_two (m₁ m₂ m₃ : ℕ) (T : Holor ℂ [m₁, m₂, m₃]) :
+    T.cprank ≤ m₁ * m₂ := by
+  simpa using Holor.cprank_le_dropLast_prod T
+
 /-- There is at most one generic rank. -/
 @[category API, AMS 15]
 theorem IsGenericRank.unique {ds : List ℕ} {r r' : ℕ} (hr : IsGenericRank ds r)
@@ -326,7 +339,9 @@ theorem isMaxRank_three_three_five : IsMaxRank [3, 3, 5] isMaxRank_three_three_f
   sorry
 
 /-- The maximal rank is at most twice the generic rank [BT15, Theorem 1]. -/
-@[category research solved, AMS 14 15]
+@[category research solved, AMS 14 15,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000053"]
 theorem isMaxRank_le_two_mul_isGenericRank {ds : List ℕ} {r R : ℕ} (hr : IsGenericRank ds r)
     (hR : IsMaxRank ds R) : R ≤ 2 * r := by
   sorry
