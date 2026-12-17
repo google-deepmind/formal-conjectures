@@ -13,142 +13,76 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 521
 
-Let $(\varepsilon_k)_{k \geq 0}$ be independently uniformly chosen from $\{-1, 1\}$,
-and let $R_n$ count the number of real roots of $f_n(z) = \sum_{k=0}^{n} \varepsilon_k z^k$.
-Is it true that, almost surely, $\lim_{n \to \infty} R_n / \log n = 2/\pi$?
-
-Erdős and Offord [EO56] showed that the expected number of real roots is
-$(2/\pi + o(1)) \log n$. This conjecture, posed by Erdős [Er61, p.252], asks whether
-the convergence holds almost surely. Do [Do24] proved the partial result that for
-roots restricted to $[-1, 1]$, the limit $R_n[-1,1] / \log n \to 1/\pi$ holds
-almost surely.
-
-Note: Erdős's original formulation [Er61, p.252] is ambiguous about whether
-the coefficients are from $\{-1, 1\}$ or $\{0, 1\}$. For $\{0, 1\}$ coefficients,
-the expected constant is $1/\pi$ rather than $2/\pi$. This formalization uses
-$\{-1, 1\}$ (Rademacher), which is the standard modern interpretation.
-
-## References
-
-[EO56] Erdős, P., Offord, A. C., _On the number of real roots of a random algebraic
-equation_. Proc. London Math. Soc. (3) **6** (1956), 139–160.
-
-[Er61] Erdős, P., _Some unsolved problems_. Magyar Tud. Akad. Mat. Kutató Int. Közl.
-**6** (1961), 221–254.
-
-[Do24] Do, Y., _A strong law of large numbers for real roots of random polynomials_.
-arXiv:2403.06353 (2024).
-
 *Reference:* [erdosproblems.com/521](https://www.erdosproblems.com/521)
 -/
 
-open MeasureTheory ProbabilityTheory Polynomial Filter Finset
-
-open scoped BigOperators
+@[expose] public section
 
 namespace Erdos521
 
-/-- The polynomial with prescribed $\pm 1$ coefficients:
-$f_n(z) = \sum_{k=0}^{n} \varepsilon(k) \cdot z^k$. -/
-noncomputable def signPoly (ε : ℕ → ℝ) (n : ℕ) : Polynomial ℝ :=
-  ∑ k ∈ range (n + 1), C (ε k) * X ^ k
+open MeasureTheory Filter Polynomial
+open scoped Topology
 
-/-- The number of distinct real roots of a real polynomial. -/
-noncomputable def numRealRoots (p : Polynomial ℝ) : ℕ :=
-  Set.ncard {x : ℝ | p.IsRoot x}
+/-- `true` encodes the sign `+1`, `false` the sign `-1`. -/
+def sign (b : Bool) : ℝ := if b then 1 else -1
 
-/-- A random variable is Rademacher distributed: it takes values in $\{-1, 1\}$
-with equal probability (each with probability $1/2$ on a probability space). -/
-def IsRademacher {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (X : Ω → ℝ) : Prop :=
-  (∀ ω, X ω = 1 ∨ X ω = -1) ∧
-  μ {ω | X ω = 1} = μ {ω | X ω = -1}
+/-- One fair coin: the uniform probability measure on `Bool`. -/
+noncomputable def fairCoin : Measure Bool :=
+  (2 : ENNReal)⁻¹ • (Measure.dirac true + Measure.dirac false)
 
+/-- `fairCoin` gives each of the two signs mass `1/2`. Together with
+`fairCoin_isProbabilityMeasure` this pins the definition down, so a proof stating the
+same problem with a `Bernoulli(1/2)` measure is stating the same thing. -/
+@[category API, AMS 60]
+theorem fairCoin_apply (b : Bool) : fairCoin {b} = 2⁻¹ := by
+  cases b <;> simp [fairCoin]
+
+/-- `fairCoin` is a probability measure. -/
+@[category API, AMS 60]
+theorem fairCoin_isProbabilityMeasure : IsProbabilityMeasure fairCoin := by
+  constructor
+  simp [fairCoin]
+  rw [ENNReal.inv_two_add_inv_two]
+
+/-- The law of an infinite sequence of independent fair coins `(ε_k)_{k ≥ 0}`,
+each uniform on `{-1, +1}`. -/
+noncomputable def rademacherMeasure : Measure (ℕ → Bool) :=
+  Measure.infinitePi (fun _ : ℕ ↦ fairCoin)
+
+/-- The degree-`n` Littlewood polynomial `f_n(z) = ∑_{0 ≤ k ≤ n} ε_k z^k`. -/
+noncomputable def littlewoodPolynomial (ω : ℕ → Bool) (n : ℕ) : ℝ[X] :=
+  ∑ k ∈ Finset.range (n + 1), Polynomial.monomial k (sign (ω k))
+
+/-- `R_n`: the number of distinct real roots of `f_n`. -/
+noncomputable def realRootCount (ω : ℕ → Bool) (n : ℕ) : ℕ :=
+  Set.ncard ((littlewoodPolynomial ω n).rootSet ℝ)
+
+/-- The assertion asked about in Problem 521: almost surely `R_n / log n → 2/π`. -/
+def Claim : Prop :=
+  ∀ᵐ ω ∂rademacherMeasure,
+    Tendsto (fun n : ℕ ↦ (realRootCount ω n : ℝ) / Real.log (n : ℝ))
+      atTop (𝓝 ((2 : ℝ) / Real.pi))
+
+set_option linter.style.formal_proof_palomar false in
 /--
-Erdős Problem 521 [Er61, p.252]:
-Let $(\varepsilon_k)_{k \geq 0}$ be independently uniformly chosen at random from $\{-1, 1\}$.
-If $R_n$ counts the number of real roots of $f_n(z) = \sum_{k=0}^{n} \varepsilon_k z^k$,
-then, almost surely, $\lim_{n \to \infty} R_n / \log n = 2/\pi$.
+Let $(\epsilon_k)_{k\geq 0}$ be independently uniformly chosen at random from
+$\{-1,1\}$. If $R_n$ counts the number of real roots of
+$f_n(z)=\sum_{0\leq k\leq n}\epsilon_k z^k$ then is it true that, almost surely,
+$$\lim_{n\to \infty}\frac{R_n}{\log n}=\frac{2}{\pi}?$$
 
-Erdős and Offord [EO56] showed that the expected number of real roots is
-$(2/\pi + o(1)) \log n$. This conjecture asks whether the convergence holds
-almost surely.
+The answer is no: this almost-sure limit fails. This result was obtained first by others, who
+deserve the credit for the problem; the link is to an independent machine-checked proof by
+Star Fleet Math.
 -/
-@[category research open, AMS 12 60]
-theorem erdos_521 : answer(sorry) ↔
-    ∀ {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
-      {ε : ℕ → Ω → ℝ},
-    (∀ k, IsRademacher μ (ε k)) →
-    iIndepFun ε μ →
-    ∀ᵐ ω ∂μ, Tendsto
-      (fun n => (numRealRoots (signPoly (fun k => ε k ω) n) : ℝ) / Real.log (n : ℝ))
-      atTop (nhds (2 / Real.pi)) := by
-  sorry
-
-/-- The number of distinct real roots of a real polynomial in a given interval $[a, b]$. -/
-noncomputable def numRealRootsIn (p : Polynomial ℝ) (a b : ℝ) : ℕ :=
-  Set.ncard {x : ℝ | p.IsRoot x ∧ a ≤ x ∧ x ≤ b}
-
-/--
-Do's partial result [Do24]: For random $\pm 1$ polynomials, the number of real roots
-in $[-1, 1]$ satisfies $R_n[-1,1] / \log n \to 1/\pi$ almost surely.
-This is a partial result towards Erdős Problem 521, resolving the conjecture
-for roots restricted to $[-1, 1]$.
--/
-@[category research solved, AMS 12 60]
-theorem erdos_521.variants.do_restricted_roots :
-    ∀ {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
-      {ε : ℕ → Ω → ℝ},
-    (∀ k, IsRademacher μ (ε k)) →
-    iIndepFun ε μ →
-    ∀ᵐ ω ∂μ, Tendsto
-      (fun n => (numRealRootsIn (signPoly (fun k => ε k ω) n) (-1) 1 : ℝ) / Real.log (n : ℝ))
-      atTop (nhds (1 / Real.pi)) := by
-  sorry
-
-/--
-Erdős–Offord expectation result [EO56]: The expected number of real roots of a
-random degree $n$ polynomial with $\pm 1$ coefficients satisfies
-$\mathbb{E}[R_n] / \log n \to 2/\pi$.
-This is the convergence in expectation that motivates the almost sure conjecture
-(Erdős Problem 521).
--/
-@[category research solved, AMS 12 60]
-theorem erdos_521.variants.erdos_offord_expectation :
-    ∀ {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
-      {ε : ℕ → Ω → ℝ},
-    (∀ k, IsRademacher μ (ε k)) →
-    iIndepFun ε μ →
-    Tendsto
-      (fun n => (∫ ω, (numRealRoots (signPoly (fun k => ε k ω) n) : ℝ) ∂μ) / Real.log (n : ℝ))
-      atTop (nhds (2 / Real.pi)) := by
-  sorry
-
-/-- A random variable is Bernoulli(1/2) distributed: it takes values in $\{0, 1\}$
-with equal probability. -/
-def IsBernoulliHalf {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (X : Ω → ℝ) : Prop :=
-  (∀ ω, X ω = 0 ∨ X ω = 1) ∧
-  μ {ω | X ω = 0} = μ {ω | X ω = 1}
-
-/--
-$\{0, 1\}$ coefficient variant: Erdős's original formulation [Er61, p.252] may have
-intended coefficients from $\{0, 1\}$ instead of $\{-1, 1\}$. For $\{0, 1\}$ coefficients,
-the expected constant is $1/\pi$ rather than $2/\pi$.
--/
-@[category research open, AMS 12 60]
-theorem erdos_521.variants.zero_one_coefficients : answer(sorry) ↔
-    ∀ {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
-      {ε : ℕ → Ω → ℝ},
-    (∀ k, IsBernoulliHalf μ (ε k)) →
-    iIndepFun ε μ →
-    ∀ᵐ ω ∂μ, Tendsto
-      (fun n => (numRealRoots (signPoly (fun k => ε k ω) n) : ℝ) / Real.log (n : ℝ))
-      atTop (nhds (1 / Real.pi)) := by
+@[category research solved, question, AMS 11 60, formal_proof using lean4 at "https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-521/Research/LateFourthFinal.lean"]
+theorem erdos_521 : ¬ Claim := by
   sorry
 
 end Erdos521

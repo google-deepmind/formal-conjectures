@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjectures.Util.ProblemImports
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 529
@@ -43,7 +45,9 @@ behaviour_, Comm. Math. Phys. **147** (1992), 101–136.
 Comm. Math. Phys. **324** (2013), 401–423.
 -/
 
-open BigOperators Filter Classical
+@[expose] public section
+
+open BigOperators Filter
 
 namespace Erdos529
 
@@ -66,6 +70,7 @@ noncomputable def euclidDistFromOrigin {k : ℕ} (x : Fin k → ℤ) : ℝ :=
 random self-avoiding walk of $n$ steps in $\mathbb{Z}^k$.
 $$d_k(n) = \frac{1}{|\mathrm{SAW}(n,k)|} \cdot \sum_{w \in \mathrm{SAW}(n,k)} \|w(n)\|_2$$ -/
 noncomputable def expectedSAWDist (n k : ℕ) : ℝ :=
+  open scoped Classical in
   if h : (selfAvoidingWalks n k).Finite then
     (h.toFinset.sum (fun w => euclidDistFromOrigin (w ⟨n, by omega⟩))) /
     (h.toFinset.card : ℝ)
@@ -84,8 +89,8 @@ faster than $\sqrt{n}$?
 Duminil-Copin and Hammond [DuHa13] proved $d_2(n) = o(n)$. It is conjectured
 that $d_2(n) \sim D \cdot n^{3/4}$.
 -/
-@[category research open, AMS 5 60]
-theorem erdos_529 : answer(sorry) ↔
+@[category research open, question, AMS 5 60]
+theorem erdos_529 :
     Tendsto (fun n : ℕ => expectedSAWDist n 2 / (n : ℝ) ^ ((1 : ℝ) / 2))
       atTop atTop := by
   sorry
@@ -100,8 +105,8 @@ that this is false for $k = 3$ and $k = 4$: the conjectured behavior is
 $d_3(n) \sim n^{\nu}$ where $\nu \approx 0.59$ and
 $d_4(n) \sim D \cdot (\log n)^{1/8} \cdot n^{1/2}$.
 -/
-@[category research open, AMS 5 60]
-theorem erdos_529.variants.part2 : answer(sorry) ↔
+@[category research open, question, AMS 5 60]
+theorem erdos_529.variants.part2 :
     ∀ k : ℕ, k ≥ 3 →
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ n in atTop,
       expectedSAWDist n k ≤ C * (n : ℝ) ^ ((1 : ℝ) / 2) := by

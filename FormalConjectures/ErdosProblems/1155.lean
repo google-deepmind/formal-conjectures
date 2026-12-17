@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjectures.Util.ProblemImports
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 1155
@@ -42,23 +44,36 @@ Combinatorics 4 (1997), Research Paper 11.
 Advances in Mathematics 280 (2015), 379--438.
 -/
 
+@[expose] public section
+
 open SimpleGraph Filter
 
 open scoped Topology
 
 namespace Erdos1155
 
-/-- The triangle removal process on $K_n$: starting from the complete graph on $n$
-    vertices, repeatedly choose a uniformly random triangle and remove all three
-    of its edges, until the graph is triangle-free.
+open scoped Classical in
+/-- Expected terminal payoff for uniform triangle removal from `G`, with at most `fuel`
+steps. At each step all three edges of a uniformly chosen triangle are removed. -/
+noncomputable def triangleRemovalAverage {n : ℕ} (payoff : ℕ → ℝ) :
+    ℕ → SimpleGraph (Fin n) → ℝ
+  | 0, G => payoff G.edgeFinset.card
+  | fuel + 1, G =>
+    let triangles := G.cliqueFinset 3
+    if triangles.Nonempty then
+      (∑ t ∈ triangles, triangleRemovalAverage payoff fuel
+        (G.deleteEdges (t.offDiag.image Sym2.mk.uncurry))) / triangles.card
+    else payoff G.edgeFinset.card
 
-    `triangleRemovalExpectedEdges n` is $\mathbb{E}[f(n)]$, the expected number of edges
-    remaining when the process terminates. -/
-opaque triangleRemovalExpectedEdges (n : ℕ) : ℝ
+/-- The probability of a terminal edge-count event. The initial edge count bounds the
+number of removal steps, so this fuel runs the process until it is triangle-free. -/
+noncomputable def triangleRemovalEdgeProb (n : ℕ) (P : ℕ → Prop) : ℝ :=
+  open scoped Classical in
+  triangleRemovalAverage (n := n) (fun k ↦ if P k then 1 else 0) (n.choose 2) ⊤
 
-/-- The probability that the number of edges remaining after the triangle
-    removal process on $K_n$ satisfies a given predicate $P$. -/
-opaque triangleRemovalEdgeProb (n : ℕ) (P : ℕ → Prop) : ℝ
+/-- The expected number of edges remaining after triangle removal from $K_n$. -/
+noncomputable def triangleRemovalExpectedEdges (n : ℕ) : ℝ :=
+  triangleRemovalAverage (n := n) (fun k ↦ k) (n.choose 2) ⊤
 
 /--
 Erdős Problem #1155, Part 1 [Bo98, p.231]:
@@ -66,8 +81,8 @@ Erdős Problem #1155, Part 1 [Bo98, p.231]:
 $\mathbb{E}[f(n)] \asymp n^{3/2}$, i.e., there exist constants $c_1, c_2 > 0$ such that for all
 sufficiently large $n$, $c_1 \cdot n^{3/2} \leq \mathbb{E}[f(n)] \leq c_2 \cdot n^{3/2}$.
 -/
-@[category research open, AMS 5 60]
-theorem erdos_1155 : answer(sorry) ↔
+@[category research open, question, AMS 5 60]
+theorem erdos_1155 :
     ∃ c₁ c₂ : ℝ, 0 < c₁ ∧ 0 < c₂ ∧
       ∃ N₀ : ℕ, ∀ n : ℕ, n ≥ N₀ →
         c₁ * (n : ℝ) ^ ((3 : ℝ) / 2) ≤ triangleRemovalExpectedEdges n ∧
@@ -80,8 +95,8 @@ Erdős Problem #1155, Part 2 [Bo98, p.231]:
 $f(n) \ll n^{3/2}$ almost surely, i.e., there exists $C > 0$ such that with
 probability tending to $1$, $f(n) \leq C \cdot n^{3/2}$.
 -/
-@[category research open, AMS 5 60]
-theorem erdos_1155.variants.almost_sure : answer(sorry) ↔
+@[category research open, question, AMS 5 60]
+theorem erdos_1155.variants.almost_sure :
     ∃ C : ℝ, 0 < C ∧
       Tendsto (fun n : ℕ =>
         triangleRemovalEdgeProb n (fun k => (k : ℝ) ≤ C * (n : ℝ) ^ ((3 : ℝ) / 2)))
@@ -93,10 +108,10 @@ Erdős Problem #1155, Variant (Bohman–Frieze–Lubetzky [BFL15]):
 
 $f(n) = n^{3/2 + o(1)}$ almost surely, i.e., for every $\varepsilon > 0$, the probability that
 $n^{3/2 - \varepsilon} \leq f(n) \leq n^{3/2 + \varepsilon}$ tends to $1$ as $n \to \infty$.
-This strengthens Part 2 by providing a matching almost-sure lower bound.
+This gives the exponent $3/2$ but does not establish the constant-factor upper bound in Part 2.
 -/
 @[category research solved, AMS 5 60]
-theorem erdos_1155.variants.bfl15 : answer(sorry) ↔
+theorem erdos_1155.variants.bfl15 :
     ∀ ε : ℝ, 0 < ε →
       Tendsto (fun n : ℕ =>
         triangleRemovalEdgeProb n (fun k =>

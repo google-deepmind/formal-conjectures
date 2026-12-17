@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjectures.Util.ProblemImports
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 1156
@@ -26,7 +28,8 @@ independently with probability $1/2$ (the Erdős–Rényi model $G(n, 1/2)$).
 
 Bollobás [Bo88] proved that $\chi(G) \sim n / (2 \log_2 n)$ with high probability.
 Shamir and Spencer [ShSp87] proved concentration within $o(\sqrt{n})$.
-Heckel and Riordan [HeRi23] proved concentration cannot be within $n^c$ for $c < 1/2$.
+Heckel and Riordan [HeRi23] proved non-concentration in intervals of width $n^c$,
+for $c<1/2$, along infinitely many values of $n$.
 
 [AlSp92] Alon, N. and Spencer, J., _The Probabilistic Method_, Wiley, 1992.
 
@@ -49,6 +52,8 @@ graphs $G_{n,p}$_. Combinatorica (1987), 121–129.
 [Va99] Vu, V. H. (1999), 3.64.
 -/
 
+@[expose] public section
+
 open Filter
 
 open scoped Topology
@@ -60,7 +65,10 @@ $G(n, 1/2)$ on $n$ vertices satisfies predicate $P$. Here $G(n, 1/2)$ is the
 Erdős–Rényi model where each edge is included independently with
 probability $1/2$, equivalently the uniform distribution over all simple
 graphs on $n$ labelled vertices. -/
-opaque chromaticNumberProb (n : ℕ) (P : ℕ → Prop) : ℝ
+noncomputable def chromaticNumberProb (n : ℕ) (P : ℕ → Prop) : ℝ :=
+  open scoped Classical in
+  ((Finset.univ.filter fun G : SimpleGraph (Fin n) ↦ P G.chromaticNumber.toNat).card : ℝ) /
+    Fintype.card (SimpleGraph (Fin n))
 
 /--
 Erdős Problem 1156, Part 1 [AlSp92]:
@@ -70,7 +78,7 @@ on at most $C$ values. That is, for every $\varepsilon > 0$ and all sufficiently
 there is a set $S$ of at most $C$ natural numbers with
 $\mathbb{P}(\chi(G) \in S) \geq 1 - \varepsilon$.
 -/
-@[category research open, AMS 5 60]
+@[category research open, question, AMS 5 60]
 theorem erdos_1156 :
     ∃ C : ℕ, ∀ ε : ℝ, 0 < ε →
       ∀ᶠ n in atTop,
@@ -89,7 +97,7 @@ $$
 That is, the chromatic number cannot be concentrated in any interval of width
 $2\omega(n)$ with probability $\geq 1/2$.
 -/
-@[category research open, AMS 5 60]
+@[category research open, question, AMS 5 60]
 theorem erdos_1156.variants.anticoncentration :
     ∃ ω : ℕ → ℝ, Tendsto ω atTop atTop ∧
       ∀ f : ℕ → ℝ, ∀ᶠ n in atTop,
