@@ -232,111 +232,28 @@ lemma num_visible_next_nonzero (H : List ℕ) (hH : H ≠ []):
 -/
 @[category API, AMS 11]
 theorem a_zero_iff (n : ℕ) : a n = 0 ↔ n = 0 := by
-  constructor
-  · intros
-    by_contra hn_nonzero
-    /- `H` is the list of all `a(k)` for `k < n` -/
-    let H := prev_a_list n
-    have H_length : H.length = n := by exact prev_a_list_length n
-    have : H.length > 0 := by omega
-    have hH : H ≠ [] := by exact List.ne_nil_of_length_pos this
-
-    /- `v(h)` is the number of buildings visible from height `h` at position `n` -/
-    let v := fun h => (num_visible_next H h)
-    have v_n_bounded : v n ≤ n := by
-      rw [<- H_length]
-      exact num_visible_next_bounded H H.length
-    let range_0_n := Finset.Icc 0 n
-
-    /- fil is the set of heights such that `v(h) ≤ h` -/
-    let fil := range_0_n.filter fun h => v h ≤ h
-    have fil_nonempty : fil.Nonempty := by
-      use n
-      apply Finset.mem_filter.2
-      constructor
-      · apply Finset.mem_Icc.2
-        omega
-      · exact v_n_bounded
-
-    /- `h` is the smallest height such that `v(h) ≤ h` -/
-    let h := fil.min' fil_nonempty
-    have h_nonzero : h ≠ 0 := by
-      intro h0
-      have : 0 ∈ fil := by rw [<- h0]; apply Finset.min'_mem
-      have : v 0 ≤ 0 := (Finset.mem_filter.1 this).2
-      have : (v 0 ≠ 0) := num_visible_next_nonzero H hH 0
-      omega
-
-    /- `n` satisfies the same property `v(n) ≤ n`, therefore `h ≤ n` -/
-    have h_le_n : h ≤ n := by
-      have : h ∈ fil := by apply Finset.min'_mem
-      have : h ∈ range_0_n := by exact Finset.mem_of_mem_filter h this
-      have : h ≤ n := by exact (Finset.mem_Icc.1 this).2
-      omega
-
-    /- We show that `h ≤ v(h - 1) ≤ v(h) ≤ h` hence `v(h) = h` -/
-    have vhh : v h = h := by
-      have vh1_gte : v (h - 1) ≥ h := by
-        by_contra hyp
-        push Not at hyp
-        have h1_fil: (h - 1) ∈ fil := by
-          apply Finset.mem_filter.2
-          constructor
-          · apply Finset.mem_Icc.2
-            constructor <;> omega
-          · omega
-        have : h ≤ h - 1 := by
-          apply Finset.min'_le
-          exact h1_fil
-        omega
-      apply le_antisymm
-      · have : h ∈ fil := by apply Finset.min'_mem
-        exact (Finset.mem_filter.1 this).2
-      · apply le_trans vh1_gte
-        apply num_visible_next_mono
-        omega
-
-    /- This height `h` satisfies the defining property of `a(n)` -/
-    have : a n = v h := by
-      simp only [a, v, num_visible_by_height, List.length_map, List.length_finRange]
-      rw [dif_pos]
-      · simp only [Finset.filter_map, Finset.inf'_map]
-        /- We show the smallest `0 ≤ k ≤ n` satisfying `k = v(k)` is equal to `v(h)` -/
-        show ({k ∈ Finset.Icc 0 n | k = v k}.inf' _ id) = v h
-        simp only [v]
-        rw [<- Finset.min'_eq_inf']
-        /- `v` is defined in terms of min' so this form is more convenient for us -/
-        show ({k ∈ Finset.Icc 0 n | k = v k}.min' _) = num_visible_next H h
-        have hyp_h : h = num_visible_next H h := by nth_rw 1 [<- vhh]
-
-        /- We have everything we need to show the minimum such `k` must be `h = v(h)` -/
-        apply le_antisymm
-        · apply Finset.min'_le
-          rw [<- hyp_h]
-          simp only [Finset.mem_filter, Finset.mem_Icc, zero_le, true_and]
-          constructor <;> omega
-        · apply Finset.le_min'
-          intro l
-          simp only [Finset.mem_filter, Finset.mem_Icc, zero_le, true_and]
-          intro ⟨hln, hvll⟩
-          rw [<- hyp_h]
-          simp only [h, fil, range_0_n]
-          apply Finset.min'_le
-          simp only [Finset.mem_filter, Finset.mem_Icc, zero_le, true_and]
-          exact ⟨hln, le_of_eq hvll.symm⟩
-      · /- We must show that this set is nonempty,
-        which is easy since we have already shown it contains `h`. -/
-        simp only [Finset.filter_map, Finset.map_nonempty]
-        show ({k ∈ Finset.Icc 0 n | k = v k}).Nonempty
-        use h
-        simp only [Finset.mem_filter, Finset.mem_Icc, zero_le, true_and]
-        exact ⟨h_le_n, vhh.symm⟩
-
-    /- We have now shown that `0 = a(n) = v(h) = h ≠ 0` -/
-    apply h_nonzero
-    omega
-  · show n = 0 → a n = 0
-    intro rfl; simp only [a]
+  by_cases hn : n = 0
+  · simp [hn, a]
+  let H := prev_a_list n
+  let v := num_visible_next H
+  have hbound := num_visible_next_bounded H H.length
+  have hex : ∃ h, v h ≤ h := ⟨H.length, hbound⟩
+  let h := Nat.find hex
+  have hle : v h ≤ h := Nat.find_spec hex
+  -- By monotonicity, v h is itself admissible, so minimality gives h ≤ v h.
+  have hfix : h = v h := (Nat.find_min' hex (num_visible_next_mono H hle)).antisymm hle
+  rw [a.eq_2 n hn]
+  simp only [hn, iff_false, num_visible_by_height, Finset.filter_map]
+  rw [dif_pos]
+  · apply ne_of_gt
+    rw [Finset.inf'_map, Finset.lt_inf'_iff]
+    intro k hk
+    have hk' : k = v k := (Finset.mem_filter.mp hk).2
+    have hH : H ≠ [] := prev_nonempty_pos (by omega)
+    exact Nat.pos_of_ne_zero (hk'.trans_ne (num_visible_next_nonzero H hH k))
+  · rw [Finset.map_nonempty]
+    exact ⟨h, Finset.mem_filter.mpr
+      ⟨Finset.mem_Icc.mpr ⟨Nat.zero_le _, Nat.find_min' hex hbound⟩, hfix⟩⟩
 
 @[category test, AMS 11]
 theorem a_0 : a 0 = 0 := by simp only [a]
