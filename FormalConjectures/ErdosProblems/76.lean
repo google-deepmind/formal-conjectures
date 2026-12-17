@@ -66,10 +66,10 @@ many edge-disjoint monochromatic triangles?
 Conjectured by Erdős, Faudree, and Ordman. The answer is yes, proved by Gruslys and Letzter
 [GrLe20].
 -/
-@[category research solved, AMS 5,
+@[category research solved, question, AMS 5,
   formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos76.lean#L58"]
 theorem erdos_76 :
-    answer(True) ↔
+
       ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ c : Sym2 (Fin n) → Bool,
         ∃ T : Finset (Finset (Fin n)), IsEdgeDisjointMonoTriangles c T ∧
           (1 - ε) * (n : ℝ) ^ 2 / 12 ≤ (T.card : ℝ) := by
@@ -192,9 +192,9 @@ In [Er97d] Erdős also asks for a lower bound for the count of edge-disjoint mon
 triangles in a single colour (the colour chosen to maximise this quantity), and speculates that
 the answer is $\geq cn^2$ for some constant $c > 1/24$.
 -/
-@[category research open, AMS 5]
+@[category research open, question, AMS 5]
 theorem erdos_76.variants.single_colour :
-    answer(sorry) ↔
+
       ∃ C : ℝ, 1 / 24 < C ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ c : Sym2 (Fin n) → Bool,
         ∃ col : Bool, ∃ T : Finset (Finset (Fin n)), IsEdgeDisjointMonoTriangles c T ∧
           (∀ t ∈ T, ∀ a ∈ t, ∀ b ∈ t, a ≠ b → c s(a, b) = col) ∧

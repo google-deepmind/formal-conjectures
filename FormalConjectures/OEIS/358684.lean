@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+meta import Mathlib.NumberTheory.Fermat
 
 /-!
 # Factor bounds for Fermat numbers
@@ -131,7 +132,7 @@ theorem a_5 : a 5 = 23 := by
 
 @[category test, AMS 11]
 theorem a_6 : a 6 = 46 := by
-  sorry --this was previously proven using `native_decide`
+  decide +native
 
 @[category test, AMS 11]
 theorem a_7 : a 7 = 73 := by
@@ -155,6 +156,7 @@ theorem oeis_358684_conjecture_0 (n : ℕ) :
   · rw [Nat.log2_eq_log_two]
     apply Nat.le_log_of_pow_le (by decide)
     refine le_trans ?_ <| sub_le _ 1
+    rw [← Nat.factorization_def _ Nat.prime_two]
     apply Nat.ordProj_le 2
     exact Nat.sub_ne_zero_of_lt (Nat.minFac_prime (by norm_num)).one_lt
   · rw [Nat.log2_eq_log_two]

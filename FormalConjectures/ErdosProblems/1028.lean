@@ -47,6 +47,7 @@ noncomputable def H (n : ℕ) : ℕ :=
   sInf {m | ∃ f : ℕ → ℕ → ℤ, (∀ x y, f x y = 1 ∨ f x y = -1) ∧
     ∀ X ⊆ Finset.Icc 1 n, imbalance f X ≤ (m : ℤ)}
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let
 $$H(n)=\min_f \max_{X\subseteq \{1,\ldots,n\}} \left\lvert \sum_{x<y\in X} f(x,y)\right\rvert,$$
@@ -65,7 +66,9 @@ theorem erdos_1028 :
 /-- Erdős [Er63d] proved
 $$\frac{n}{4}\leq H(n) \ll n^{3/2}.$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000055"]
 theorem erdos_1028.variants.lower_bound :
     ∀ᶠ n : ℕ in atTop, (n : ℝ) / 4 ≤ (H n : ℝ) := by
   sorry
@@ -73,13 +76,17 @@ theorem erdos_1028.variants.lower_bound :
 /-- Erdős [Er63d] proved
 $$\frac{n}{4}\leq H(n) \ll n^{3/2}.$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000055"]
 theorem erdos_1028.variants.upper_bound :
     (fun n => (H n : ℝ)) ≪ (fun n : ℕ => (n : ℝ) ^ (3 / 2 : ℝ)) := by
   sorry
 
 /-- Erdős and Spencer [ErSp71] proved that $H(n)\gg n^{3/2}$. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000055"]
 theorem erdos_1028.variants.erdos_spencer :
     (fun n : ℕ => (n : ℝ) ^ (3 / 2 : ℝ)) ≪ (fun n => (H n : ℝ)) := by
   sorry

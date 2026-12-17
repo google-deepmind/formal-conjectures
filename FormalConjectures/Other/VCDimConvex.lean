@@ -38,24 +38,28 @@ namespace VCDimConvex
 /-  ### What's known in the literature -/
 
 /-- Every convex set in $\mathbb R^2$ has VC dimension at most 3. -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000134"]
 lemma hasAddVCDimAtMost_three_of_convex_r2 {C : Set ℝ²} (hC : Convex ℝ C) : HasAddVCDimAtMost C 3 :=
   sorry
 
 /-- There exists a set in $\mathbb R^3$ shattering an infinite set. -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000134"]
 lemma exists_infinite_convex_r3_shatters :
     ∃ A C : Set ℝ³, A.Infinite ∧ Convex ℝ C ∧ Shatters {t +ᵥ C | t : ℝ³} A := sorry
 
 /-  ### What's not in the literature -/
 
 /-- There exists a set of infinite $\mathrm{VC}_n$ dimension in $\mathbb R^{n + 2}$. -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000134"]
 lemma exists_convex_rn_add_two_vc_n_forall_not_hasAddVCNDimAtMost (n : ℕ) :
     ∃ C : Set (Fin (n + 2) → ℝ), Convex ℝ C ∧ ∀ d, ¬ HasAddVCNDimAtMost C n d := sorry
 
 /-  ### Conjectures -/
 
+set_option linter.style.formal_proof_palomar false in
 /-- Not every convex set in $\mathbb R^3$ has
 $\mathrm{VC}_2$ dimension at most 1. -/
 @[category research solved, AMS 5 52,
@@ -66,21 +70,41 @@ lemma hasAddVCNDimAtMost_two_one_of_convex_r3 :
       HasAddVCNDimAtMost C 2 1 := sorry
 
 /-- Every convex set in $\mathbb R^3$ has $\mathrm{VC}_2$ dimension at most 2. -/
-@[category research open, AMS 5 52]
+@[category research solved, AMS 5 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000053"]
 lemma hasAddVCNDimAtMost_two_two_of_convex_r3 {C : Set ℝ³} (hC : Convex ℝ C) :
-    HasAddVCNDimAtMost C 2 2 := sorry
+    HasAddVCNDimAtMost C 2 2 := by
+  sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- For every $n \ge 1$ there exists some $d$ such that every convex set in $\mathbb R^{n + 1}$ has
-$\mathrm{VC}_n$ dimension at most $d$. -/
-@[category research open, AMS 5 52]
+$\mathrm{VC}_n$ dimension at most $d$.
+
+This holds with the explicit bound $d = 2^{8(n + 2)^n} - 1$; see
+[Kitamura's Lean formalization](https://github.com/KitaKen1/vcdim-convex-finite-bound).
+-/
+@[category research solved, AMS 5 52,
+  formal_proof using lean4 at
+    "https://github.com/KitaKen1/vcdim-convex-finite-bound/blob/9d7685c7c7c8c8e82f47d59da5495a8d5374db99/lean/VCDimConvexBoundFC.lean#L14-L17"]
 lemma exists_hasAddVCNDimAtMost_n_of_convex_rn_add_one (n : ℕ) (hn : 1 ≤ n) :
     ∃ d : ℕ, ∀ C : Set (Fin (n + 1) → ℝ), Convex ℝ C → HasAddVCNDimAtMost C n d := sorry
 
+/-- For every $n \ge 1$ there exists some $d$ such that every convex set in $\mathbb R^{n + 1}$ has
+$\mathrm{VC}_n$ dimension at most $d$.
+
+The bound can be taken to be $d = c^n$ for some constant $c \ge 2$ independent of $n$.
+-/
+@[category research open, AMS 5 52]
+lemma exists_exponential_bound_hasAddVCNDimAtMost_n_of_convex_rn_add_one :
+    ∃ c : ℕ, 2 ≤ c ∧ ∀ (n : ℕ) (hn : 1 ≤ n),
+      ∀ C : Set (Fin (n + 1) → ℝ), Convex ℝ C → HasAddVCNDimAtMost C n (c ^ n) := sorry
+
 /-- Is it true that, for all $n$, every convex set in $\mathbb R^{n + 1}$ has
 $\mathrm{VC}_n$ dimension at most 3? -/
-@[category research open, AMS 5 52]
+@[category research open, question, AMS 5 52]
 lemma hasAddVCNDimAtMost_n_two_of_convex_rn_add_one :
-    answer(sorry) ↔ ∀ ⦃n : ℕ⦄, n ≠ 0 → ∀ ⦃C : Set (EuclideanSpace ℝ (Fin (n + 1)))⦄,
+    ∀ ⦃n : ℕ⦄, n ≠ 0 → ∀ ⦃C : Set (EuclideanSpace ℝ (Fin (n + 1)))⦄,
       Convex ℝ C → HasAddVCNDimAtMost C n 3 := by
   sorry
 

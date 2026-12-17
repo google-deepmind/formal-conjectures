@@ -63,6 +63,7 @@ $[(N/2)^{1/2},(2N)^{1/2}]$.
 def erdosConstruction (N : ℕ) : Finset ℕ :=
   (Finset.Icc 1 N).filter fun a ↦ 2 * a ^ 2 ≤ N ∨ (2 ∣ a ∧ a ^ 2 ≤ 2 * N)
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $N\geq 1$. What is the size of the largest $A\subset \{1,\ldots,N\}$ such that $[a,b]\leq N$
 for all $a,b\in A$, where $[a,b]$ is the least common multiple of $a$ and $b$?
@@ -79,41 +80,46 @@ O\left(\left(\frac{N}{\log N}\right)^{1/2}\log\log N\right).$$
 
 In [ChDa07] the same authors prove that, infinitely often, Erdős' construction is not optimal: if
 $B$ is that construction and $A$ is such that $\lvert A\rvert=g(N)$ then, for infinitely many
-$N$, $\lvert A\rvert\geq \lvert B\rvert+t$, where $t\geq 0$ is defined such that the $t$-fold
-iterated logarithm of $N$ is in $[0,1)$.
+$N$, $\lvert A\rvert\geq \lvert B\rvert+t-2$, where $t\geq 0$ is defined such that the $t$-fold
+iterated logarithm of $N$ is in $[0,1)$. (erdosproblems.com omits the $-2$; [ChDa07] proves
+the bound with it.)
 
 This is discussed in problems B26 and E2 of Guy's collection [Gu04].
 -/
-@[category research solved, AMS 11, formal_proof using lean4 at
+@[category research solved, question, AMS 11, formal_proof using lean4 at
   "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos441.lean#L453"]
-theorem erdos_441 : answer(False) ↔
-    ∀ N : ℕ, 1 ≤ N → g N = (erdosConstruction N).card := by
+theorem erdos_441 :
+    ¬ ∀ N : ℕ, 1 ≤ N → g N = (erdosConstruction N).card := by
   sorry
 
 /--
 Chen and Dai [ChDa07] proved that, infinitely often, Erdős' construction is not optimal: for
-infinitely many $N$, $g(N) \geq \lvert B\rvert+t$, where $B$ is the construction and $t\geq 0$ is
-such that the $t$-fold iterated logarithm of $N$ is in $[0,1)$.
+infinitely many $N$, $g(N) \geq \lvert B\rvert+t-2$, where $B$ is the construction and $t\geq 0$
+is such that the $t$-fold iterated logarithm of $N$ is in $[0,1)$. (erdosproblems.com omits the
+$-2$; [ChDa07] proves the bound with it.)
 -/
 @[category research solved, AMS 11]
 theorem erdos_441.variants.chen_dai_infinitely_often :
-    ∃ᶠ N : ℕ in atTop, (erdosConstruction N).card + Real.iteratedLog N ≤ g N := by
+    ∃ᶠ N : ℕ in atTop, (erdosConstruction N).card + Real.iteratedLog N ≤ g N + 2 := by
   sorry
 
 /-- Erdős' construction proves that $g(N) \geq \left(\tfrac{9}{8}N\right)^{1/2}+O(1)$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_441.variants.lower_bound :
     ∃ C : ℝ, ∀ N : ℕ, √(9 / 8 * N) - C ≤ g N := by
   sorry
 
 /-- Erdős [Er51b] proved $g(N) \leq (4N)^{1/2}+O(1)$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_441.variants.erdos_upper_bound :
     ∃ C : ℝ, ∀ N : ℕ, (g N : ℝ) ≤ √(4 * N) + C := by
   sorry
 
 /-- Chen [Ch98] established the asymptotic $g(N) \sim \left(\tfrac{9}{8}N\right)^{1/2}$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_441.variants.chen :
     (fun N : ℕ ↦ (g N : ℝ)) ~[atTop] fun N ↦ √(9 / 8 * N) := by
   sorry
@@ -123,7 +129,8 @@ Chen and Dai [DaCh06] proved that
 $g(N)\leq \left(\tfrac{9}{8}N\right)^{1/2}+
 O\left(\left(\frac{N}{\log N}\right)^{1/2}\log\log N\right)$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_441.variants.chen_dai_upper_bound :
     (fun N : ℕ ↦ (g N : ℝ) - √(9 / 8 * N)) =O[atTop]
       fun N ↦ √(N / Real.log N) * Real.log (Real.log N) := by

@@ -74,39 +74,55 @@ macro "eval_a" : tactic => `(tactic| (
 /-- Value of the sequence `a` at 0. -/
 @[category test, AMS 11]
 theorem a_0 : a 0 = 0 := by
-  rw [a, if_pos rfl]
+  rw [a, ite_eq_left rfl]
 
 /-- Value of the sequence `a` at 1. -/
 @[category test, AMS 11]
 theorem a_1 : a 1 = 5 := by
-  rw [a, if_neg (by decide)]
+  rw [a, ite_eq_right (by decide)]
   eval_a
 
 /-- Value of the sequence `a` at 2. -/
 @[category test, AMS 11]
 theorem a_2 : a 2 = 15 := by
-  rw [a, if_neg (by decide)]
+  rw [a, ite_eq_right (by decide)]
   eval_a
 
 /-- Value of the sequence `a` at 3. -/
 @[category test, AMS 11]
 theorem a_3 : a 3 = 36 := by
-  rw [a, if_neg (by decide)]
+  rw [a, ite_eq_right (by decide)]
   eval_a
 
 /-- Value of the sequence `a` at 4. -/
 @[category test, AMS 11]
 theorem a_4 : a 4 = 67 := by
-  rw [a, if_neg (by decide)]
+  rw [a, ite_eq_right (by decide)]
   eval_a
 
 /--
 Terms are squares at only(?) three values of $n = 3, 6, 4072$:
 corresponding terms are 6^2, 13^2, and 15735^2.
+
+Disproved: for $n = 111008771$, with $p_n = 2274652151$ and $p_{2n} = 4711447171$,
+$a(n) = 387024194082134596 = 622112686^2$. This is the only further square for $0 < n < 3 \cdot 10^8$.
+See [a105720-counterexample](https://github.com/David-glitc/a105720-counterexample), which
+reduces this statement in Lean to the computed value of $a(111008771)$. Two programs compute
+the sum, and SymPy independently checks the endpoint primes and their indices.
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11]
 theorem conjecture :
-    ∀ n : ℕ, 0 < n → (IsSquare (a n) ↔ (n = 3 ∨ n = 6 ∨ n = 4072)) := by
+    ¬ ∀ n : ℕ, 0 < n → (IsSquare (a n) ↔ (n = 3 ∨ n = 6 ∨ n = 4072)) := by
+  sorry
+
+/--
+Are there infinitely many $n$ such that $a(n)$ is a square?
+Heuristically $a(n) \approx 1.5 n^2 \log n$, so the expected number of squares up to $N$ grows like
+$\sqrt{\log N}$.
+-/
+@[category research open, question, AMS 11]
+theorem conjecture.variants.infinitely_many_squares :
+    Set.Infinite {n : ℕ | IsSquare (a n)} := by
   sorry
 
 end OeisA105720

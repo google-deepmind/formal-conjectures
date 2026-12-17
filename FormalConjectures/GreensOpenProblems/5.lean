@@ -40,6 +40,8 @@ local notation "SL₂" p => SL(2, ZMod p)
 
 namespace Green5
 
+def green_5.answer : ℝ := sorry
+
 /--
 Which finite groups have the smallest biggest product-free sets?
 
@@ -50,12 +52,12 @@ is empty.) Kedlaya [Ke97] showed that $\alpha = 11/14$ is admissible, and Green 
 exponent may well be sharp; the candidate extremal family is the Ree groups ${}^2G_2(q)$,
 $q = 3^{2m+1}$.
 -/
-@[category research open, AMS 5 20]
+@[category research open, question value, AMS 5 20]
 theorem green_5 :
     IsLUB {α : ℝ | ∃ c > (0 : ℝ), ∀ (G : Type) [Group G] [Fintype G], Nontrivial G →
       ∃ S : Finset G, IsProductFree (S : Set G) ∧
         c * (Fintype.card G : ℝ) ^ α ≤ (S.card : ℝ)}
-      answer(sorry) := by
+      green_5.answer := by
   sorry
 
 /--
@@ -72,13 +74,15 @@ theorem green_5.variants.kedlaya :
 
 -- TODO(theebayuser): implement Ree groups variant (candidate sharp example for `green_5`)
 
+def green_5.variants.sl_two.answer (p : ℕ) : Finset SL(2, ZMod p) := sorry
+
 /--
 A good model problem would be to determine the largest product-free subsets of
 $\mathrm{SL}_2(\mathbb{F}_p)$.
 -/
-@[category research open, AMS 5 20]
+@[category research open, question value, AMS 5 20]
 theorem green_5.variants.sl_two (p : ℕ) [Fact p.Prime] :
-    let S : Finset (SL₂ p) := answer(sorry)
+    let S : Finset (SL₂ p) := (green_5.variants.sl_two.answer p)
     MaximalFor (IsProductFree (M := SL₂ p)) Set.ncard (S : Set (SL₂ p)) := by
   sorry
 
@@ -86,7 +90,8 @@ theorem green_5.variants.sl_two (p : ℕ) [Fact p.Prime] :
 For the largest product-free subsets of $\mathrm{SL}_2(\mathbb{F}_p)$ of order $n$, the
 best-known upper bound is $O(n^{8/9})$, due to Gowers [Go08].
 -/
-@[category research solved, AMS 5 20]
+@[category research solved, AMS 5 20, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem green_5.variants.gowers_sl_two :
     ∃ C > (0 : ℝ), ∀ (p : ℕ) [Fact p.Prime], ∀ S : Finset (SL₂ p),
       IsProductFree (S : Set (SL₂ p)) →
