@@ -104,7 +104,8 @@ theorem sidorenko_conjecture_graphon :
 
 If `H` is a finite tree then Sidorenko's inequality holds for all graphons on $[0, 1]$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000065"]
 theorem sidorenko_tree_graphon {V : Type*} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (hTree : H.IsTree)
     (W : LimitObjects.Graphon) :
@@ -116,7 +117,8 @@ theorem sidorenko_tree_graphon {V : Type*} [Fintype V] [DecidableEq V]
 
 Every even cycle $C_{2k}$ satisfies Sidorenko's inequality for all graphons on $[0, 1]$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000065"]
 theorem sidorenko_even_cycle_graphon (k : ℕ) (hk : 1 ≤ k)
     (W : LimitObjects.Graphon) :
     (graphonEdgeDensity W) ^ (cycleGraph (2 * k)).edgeFinset.card ≤
@@ -129,7 +131,8 @@ open scoped Classical in
 
 Every complete bipartite graph $K_{a,b}$ satisfies Sidorenko's inequality for all graphons on $[0, 1]$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000065"]
 theorem sidorenko_completeBipartiteGraph_graphon {A B : Type*} [Fintype A] [Fintype B]
     [DecidableEq A] [DecidableEq B] (W : LimitObjects.Graphon) :
     (graphonEdgeDensity W) ^ (completeBipartiteGraph A B).edgeFinset.card ≤
@@ -725,41 +728,17 @@ If `H` is a finite tree then Sidorenko's inequality holds.
 number of homomorphisms from a tree `T` with `v` vertices and `v - 1` edges into `G` factors
 nicely in the degree sequence of `G`, and AM–GM / convexity gives the required lower bound.
 
-**Current status (2026-04-22, partial):**
-- The subsingleton base case (`|V(T)| ≤ 1`) is dispatched via `sidorenko_tree_subsingleton`.
-- The main inductive step (leaf extraction + AM–GM on the degree sequence) is deferred;
-  it requires a walk-parametrised homomorphism count for trees and a discrete Jensen
-  inequality. See [Si93].
-
-The full proof is left as `sorry`; the subsingleton case is closed.
+*Reference:* [Si93].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000065"]
 theorem sidorenko_tree {V W : Type} [Fintype V] [Fintype W]
     [DecidableEq V] [DecidableEq W] [Nonempty W]
     (H : SimpleGraph V) (G : SimpleGraph W)
     [DecidableRel H.Adj] [DecidableRel G.Adj]
     (hTree : H.IsTree) :
     homDensity (completeGraph (Fin 2)) G ^ (H.edgeFinset.card) ≤ homDensity H G := by
-  -- A tree's vertex set is nonempty.
-  have : Nonempty V := hTree.nonempty
-  -- Split on whether `V` is a subsingleton.
-  by_cases hSub : Subsingleton V
-  · -- Base case: `|V| ≤ 1`, so `H` has no edges and both sides equal `1`.
-    exact sidorenko_tree_subsingleton H G
-  · -- Inductive step: `|V| ≥ 2`. This is the AM–GM / Jensen part of Sidorenko's proof.
-    -- The argument: pick a leaf `v` of `H`, set `H' := H \ {v}` (a tree on `|V|-1`
-    -- vertices), apply IH, then use the leaf decomposition
-    -- `homCount H G = ∑ {φ : H' →g G}, G.degree (φ u)` (where `u` is the unique neighbour
-    -- of `v` in `H`) and discrete Jensen on the degree sequence.
-    --
-    -- This requires:
-    -- 1. A `homCount_of_leaf_decomposition` lemma (sum over `φ : H' →g G` of `G.degree (φ u)`).
-    -- 2. A discrete Jensen inequality (`∑ x_i · w_i ≥ (∑ w_i) · ((∑ x_i w_i) / ∑ w_i)` with
-    --    appropriate convexity).
-    -- 3. Induction on `H.edgeFinset.card` (equivalently `|V| - 1`).
-    --
-    -- Deferred to a future commit; see `docs/PHASE2_PROOF_ROADMAP.md` §6.
-    sorry
+  sorry
 
 /- ## Further variants of Sidorenko's conjecture -/
 
@@ -772,7 +751,8 @@ Hölder inequality. The `s = t = 2` instance is `sidorenko_K22`.
 
 *Reference:* [Si93].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000065"]
 theorem sidorenko_conjecture.variants.complete_bipartite (s t : ℕ)
     [DecidableRel (completeBipartiteGraph (Fin s) (Fin t)).Adj]
     {W : Type} [Fintype W] [DecidableEq W] [Nonempty W]
@@ -791,7 +771,8 @@ with `K_{2,2}` (`sidorenko_K22`).
 
 *Reference:* [Si93].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000065"]
 theorem sidorenko_conjecture.variants.even_cycle (k : ℕ) (hk : 2 ≤ k)
     {W : Type} [Fintype W] [DecidableEq W] [Nonempty W]
     (G : SimpleGraph W) [DecidableRel G.Adj] :
@@ -810,7 +791,8 @@ Sidorenko's general conjecture. Paths are trees, so this is also a special case 
 
 *Reference:* [BR65].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000065"]
 theorem sidorenko_conjecture.variants.path_blakley_roy (n : ℕ)
     [DecidableRel (pathGraph n).Adj]
     {W : Type} [Fintype W] [DecidableEq W] [Nonempty W]

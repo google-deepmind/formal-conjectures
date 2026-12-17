@@ -48,7 +48,9 @@ theorem green_82 : green_82.answer = minZeros := by
   sorry
 
 /-- Lower bound: every set has at least $(\log \log n)^{1-o(1)}$ zeros. -/
-@[category research solved, AMS 11 42]
+@[category research solved, AMS 11 42,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000098&version=1"]
 theorem green_82_lower_bound :
     ∃ o : ℕ → ℝ, o =o[atTop] (fun _ ↦ (1 : ℝ)) ∧
       ∀ᶠ n in atTop, ∀ A : Finset ℤ, A.card = n →

@@ -59,7 +59,9 @@ For every $n$ and every family of $n$ subsets $S_1, \dots, S_n$ of $\{1, \dots, 
 there is a colouring $\chi : \{1, \dots, n\} \to \{-1, +1\}$ such that
 $\left|\sum_{j \in S_i} \chi(j)\right| \le 6\sqrt{n}$ for every $i$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000042"]
 theorem six_standard_deviations :
     ∀ (n : ℕ) (S : Fin n → Finset (Fin n)),
       ∃ χ : Fin n → ℝ, (∀ j, χ j = 1 ∨ χ j = -1) ∧

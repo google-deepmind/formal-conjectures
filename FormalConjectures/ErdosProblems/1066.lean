@@ -89,7 +89,8 @@ theorem erdos_1066 :
 Such graphs are always planar. Pollack [Po85] noted that the Four colour theorem implies
 $g(n)\geq n/4$, since the graph is planar.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000001"]
 theorem erdos_1066.variants.pollack (n : ℕ) : (n : ℝ) / 4 ≤ (g n : ℝ) := by
   sorry
 
@@ -97,7 +98,8 @@ theorem erdos_1066.variants.pollack (n : ℕ) : (n : ℝ) / 4 ≤ (g n : ℝ) :=
 This lower bound has been improved to $\frac{9}{35}n$ by Csizmadia [Cs98] and then
 $\frac{8}{31}n$ by Swanepoel [Sw02].
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000001"]
 theorem erdos_1066.variants.swanepoel (n : ℕ) : (8 / 31 : ℝ) * n ≤ (g n : ℝ) := by
   sorry
 
@@ -122,9 +124,11 @@ $g_d(n) \gg n/d$ in general?
 
 We read this with a constant independent of $d$ and $n$.
 -/
-@[category research open, question, AMS 52]
+@[category research solved, question, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000001&version=1"]
 theorem erdos_1066.variants.higher_dim :
-    ∃ c > (0 : ℝ), ∀ d n : ℕ, 1 ≤ d → c * n / d ≤ (gDim d n : ℝ) := by
+    ¬ ∃ c > (0 : ℝ), ∀ d n : ℕ, 1 ≤ d → c * n / d ≤ (gDim d n : ℝ) := by
   sorry
 
 end Erdos1066
