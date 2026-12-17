@@ -45,13 +45,13 @@ def IsSumTwoSq (n : ℕ) : Prop := ∃ a b : ℕ, n = a ^ 2 + b ^ 2
 noncomputable def sumTwoSq (k : ℕ) : ℕ := Nat.nth IsSumTwoSq k
 
 /-- An explicit version of the Bambah–Chowla upper bound:
-`n_{k+1} - n_k ≤ 2 + (64 (n_k + 1))^{1/4}`. -/
+$n_{k+1} - n_k \le 2 + (64(n_k + 1))^{1/4}$. -/
 @[category research solved, AMS 11]
 theorem sumTwoSq_gap_le (k : ℕ) :
     ((sumTwoSq (k + 1) : ℝ) - sumTwoSq k) ≤ 2 + (64 * ((sumTwoSq k : ℝ) + 1)) ^ (1 / 4 : ℝ) := by
   sorry
 
-/-- **Bambah–Chowla** (1947): `n_{k+1} - n_k ≪ n_k^{1/4}`. -/
+/-- **Bambah–Chowla** (1947): $n_{k+1} - n_k \ll n_k^{1/4}$. -/
 @[category research solved, AMS 11]
 theorem sumTwoSq_gap_isBigO :
     (fun k => ((sumTwoSq (k + 1) : ℝ) - sumTwoSq k)) =O[atTop]
@@ -64,7 +64,7 @@ theorem sumTwoSq_gap_unbounded (L : ℕ) : ∃ k, L ≤ sumTwoSq (k + 1) - sumTw
   sorry
 
 /-- Richards' logarithmic lower bound: for every real $c < 1/4$, there are arbitrarily large
-indices $k$ at which the gap is at least $c \\log n_k$. -/
+indices $k$ at which the gap is at least $c \log n_k$. -/
 @[category research solved, AMS 11]
 theorem richards_lower_bound :
     ∀ c : ℝ, c < 1 / 4 →

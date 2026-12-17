@@ -74,15 +74,17 @@ theorem exists_three_consecutive_primes_in_ap : ∃ (s : Set ℕ), s.IsAPAndPrim
 /--
 Let $k≥3$. Are there $k$ consecutive primes in arithmetic progression?
 -/
-@[category research open, AMS 5 11]
-theorem erdos_141 : answer(sorry) ↔
+@[category research open, question, AMS 5 11]
+theorem erdos_141 :
     ∀ k ≥ 3, ∃ (s : Set ℕ), s.IsAPAndPrimeProgressionOfLength k := by
   sorry
 
 /--
 The existence of such progressions has been verified for $k≤10$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000077"]
 theorem erdos_141.variants.first_cases :
     (∀ k ≥ 3, k ≤ 10 → ∃ (s : Set ℕ), s.IsAPAndPrimeProgressionOfLength k) := by
   sorry
@@ -90,8 +92,8 @@ theorem erdos_141.variants.first_cases :
 /--
 Are there $11$ consecutive primes in arithmetic progression?
 -/
-@[category research open, AMS 5 11]
-theorem erdos_141.variants.eleven : answer(sorry) ↔
+@[category research open, question, AMS 5 11]
+theorem erdos_141.variants.eleven :
     ∃ (s : Set ℕ), s.IsAPAndPrimeProgressionOfLength 11 := by
   sorry
 
@@ -104,16 +106,16 @@ def consecutivePrimeArithmeticProgressions (k : ℕ) : Set (Set ℕ) :=
 /--
 It is open, even for $k=3$, whether there are infinitely many such progressions.
 -/
-@[category research open, AMS 5 11]
-theorem erdos_141.variants.infinite_three : answer(sorry) ↔
+@[category research open, question, AMS 5 11]
+theorem erdos_141.variants.infinite_three :
     (consecutivePrimeArithmeticProgressions 3).Infinite := by
   sorry
 
 /--
 Fix a $k \geq 3$. Is it true that there are infinitely many arithmetic prime progressions of length $k$?
 -/
-@[category research open, AMS 5 11]
-theorem erdos_141.variants.infinite_general_case : answer(sorry) ↔
+@[category research open, question, AMS 5 11]
+theorem erdos_141.variants.infinite_general_case :
     ∀ k ≥ 3, (consecutivePrimeArithmeticProgressions k).Infinite := by
   sorry
 
