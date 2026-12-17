@@ -95,7 +95,8 @@ theorem erdos_123 : ∀ a > 1, ∀ b > 1, ∀ c > 1, PairwiseCoprime a b c →
 /--
 Erdős and Lewin [ErLe96] proved this conjecture when $a = 3$, $b = 5$, and $c = 7$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_123.variants.erdos_lewin_3_5_7 :
     IsDComplete (↑(powers 3) * ↑(powers 5) * ↑(powers 7)) := by sorry
 

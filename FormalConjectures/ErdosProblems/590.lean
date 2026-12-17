@@ -48,7 +48,8 @@ theorem erdos_590 : OrdinalCardinalRamsey (ω ^ ω) (ω ^ ω) 3 := by
 Specker [Sp57] proved that when $α=ω^2$ any red/blue
 colouring of the edges of $K_α$ there is either a red $K_α$ or a blue $K_3$.
 -/
-@[category research solved, AMS 3]
+@[category research solved, AMS 3, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem erdos_590.variants.two : OrdinalCardinalRamsey (ω ^ 2) (ω ^ 2) 3 := by
   sorry
 
@@ -56,7 +57,8 @@ theorem erdos_590.variants.two : OrdinalCardinalRamsey (ω ^ 2) (ω ^ 2) 3 := by
 Specker [Sp57] proved that when $α=ω^n$ for $3≤ n < \omega$ then it is not the case that any
 red/blue colouring of the edges of $K_α$ there is either a red $K_α$ or a blue $K_3$.
 -/
-@[category research solved, AMS 3]
+@[category research solved, AMS 3, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem erdos_590.variants.ge_three_false {n : ℕ} (h : 3 ≤ n) :
     ¬ OrdinalCardinalRamsey (ω ^ n) (ω ^ n) 3 := by
   sorry

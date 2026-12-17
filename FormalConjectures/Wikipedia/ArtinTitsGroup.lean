@@ -128,7 +128,8 @@ theorem spherical_torsion_free {B : Type} [Finite B] (M : CoxeterMatrix B)
 /-- **Right-Angled Torsion-Freeness**: When $B$ is finite and off-diagonal Coxeter entries satisfy
 $m_{ij} \in \{2, \infty\}$ (`M i j = 2 ∨ M i j = 0`), the Artin–Tits group $A(M)$ is torsion-free
 (see Charney 2007). -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000060"]
 theorem right_angled_torsion_free {B : Type} [Finite B] (M : CoxeterMatrix B)
     (hra : ∀ i j : B, i ≠ j → M i j = 2 ∨ M i j = 0) :
     Monoid.IsTorsionFree (ofMatrix M) := by

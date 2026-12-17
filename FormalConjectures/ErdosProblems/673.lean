@@ -124,7 +124,7 @@ theorem erdos_673.variants.tao (n m : ℕ) (hn : 0 < n) (hm : 1 < m) (hmn : m �
     obtain ⟨φ, hφ⟩ : ∃ φ : ℕ → Fin (n.divisors.card - 1),
         ∀ d ∈ (n / m).divisors, (φ d : ℕ) = Nat.count (· ∣ n) d :=
       ⟨fun d => if h : Nat.count (· ∣ n) d < n.divisors.card - 1 then ⟨Nat.count (· ∣ n) d, h⟩
-        else ⟨0, hK⟩, fun d hd => by simp only [dif_pos (key d hd).2.1]⟩
+        else ⟨0, hK⟩, fun d hd => by simp only [dite_eq_left (key d hd).2.1]⟩
     have hinj : Set.InjOn φ ((n / m).divisors : Set ℕ) := fun d hd d' hd' h => by
       have h' := congrArg Fin.val h
       rw [hφ d hd, hφ d' hd'] at h'

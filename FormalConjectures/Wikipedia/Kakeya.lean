@@ -64,6 +64,29 @@ theorem kakeya_set_conjecture (n : ℕ) (hn : n > 0) :
   sorry
 
 
+/-- In dimension one a Kakeya set has full Hausdorff dimension because it contains a
+nondegenerate segment. -/
+@[category textbook, AMS 42]
+theorem kakeya_1d : KakeyaSetConjectureDim 1 := by
+  intro S hS
+  rw [Nat.cast_one]
+  let v : EuclideanSpace ℝ (Fin 1) := EuclideanSpace.single 0 1
+  have hv : ‖v‖ = 1 := by simp [v, EuclideanSpace.single, PiLp.norm_single]
+  obtain ⟨a, ha⟩ := hS v hv
+  have hva : a ≠ a + v := by
+    intro he
+    have hzero : v = 0 := by
+      apply add_left_cancel (a := a)
+      simpa only [add_zero] using he.symm
+    simp [hzero] at hv
+  have hu : dimH (Set.univ : Set (EuclideanSpace ℝ (Fin 1))) = 1 := by
+    rw [Real.dimH_univ_eq_finrank]
+    simp
+  refine le_antisymm (hu ▸ dimH_mono (Set.subset_univ S)) ?_
+  rw [affineSegment_eq_segment] at ha
+  simpa only [Real.dimH_segment hva] using dimH_mono ha
+
+
 /--
 The two-dimensional case, proved by Davies [Da71].
 

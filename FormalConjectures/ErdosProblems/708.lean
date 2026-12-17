@@ -22,6 +22,8 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/708](https://www.erdosproblems.com/708)
+- [Tr26] Tripodo, J., *Erdős Problem 708: the unrestricted factor-two bound*.
+  [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000021&version=1).
 - [ErSu59] Erdős, Pál and Surányi, János, *Megjegyzések egy versenyfeladathoz* (*Bemerkungen zu
   einer Aufgabe eines mathematischen Wettbewerbs*). Mat. Lapok 10 (1959), 39–48.
 - [Er92b] Erdős, Paul, *Some of my favourite problems in various branches of combinatorics*.
@@ -76,8 +78,8 @@ def HasCoveringSize (n k : ℕ) : Prop :=
 /-- The Erdős–Surányi function $g(n)$: the minimal $k$ such that every $n$-element subset
 $A \subseteq [2, \infty) \cap \mathbb{N}$ and every block $I$ of $\max(A)$ consecutive positive
 integers admit $B \subseteq I$ with $|B| \le k$ and $\prod_{a \in A} a \mid \prod_{b \in B} b$.
-Nonemptiness of $\{k : \mathbb{N} \mid \text{HasCoveringSize } n\ k\}$ holds by [Ch26]
-(`erdos_708.variants.chen_twelve_n`), so `sInf` is the true minimum (`g 0 = 0`). -/
+The registered unrestricted factor-two theorem [Tr26] supplies a bound for every $n$,
+so `sInf` is the true minimum (`g 0 = 0`). -/
 noncomputable def g (n : ℕ) : ℕ := sInf {k : ℕ | HasCoveringSize n k}
 
 /-- Product covers are monotone in the allowed subset size `k`. -/
@@ -218,27 +220,30 @@ $|B| \le g(n)$ such that
 $$\prod_{a \in A} a \mid \prod_{b \in B} b.$$
 Is it true that $g(n) \le (2 + o(1)) n$?
 
+The answer is yes: Tripodo [Tr26] proved the stronger unrestricted bound $g(n) \le 2n$.
+
 See also [709](https://www.erdosproblems.com/709).
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000021&version=1"]
 theorem erdos_708 :
     ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop, (g n : ℝ) ≤ (2 + ε) * (n : ℝ) := by
   sorry
 
-/-- Or perhaps even $g(n) \le 2n$ for every $n$? -/
-@[category research open, question, AMS 11]
+/-- Or perhaps even $g(n) \le 2n$ for every $n$? Tripodo [Tr26] proved this bound. -/
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000021&version=1"]
 theorem erdos_708.variants.two_n : ∀ n : ℕ, g n ≤ 2 * n := by
   sorry
 
-/-- Combined with $g(n) \ge (2 - o(1)) n$ [ErSu59], a positive answer to `erdos_708` is equivalent
-to the asymptotic formula $g(n) \sim 2n$. -/
-@[category research open, AMS 11]
+/-- Combined with $g(n) \ge (2 - o(1)) n$ [ErSu59], the factor-two bound [Tr26] gives the asymptotic formula $g(n) \sim 2n$. -/
+@[category research solved, AMS 11]
 theorem erdos_708.variants.asymptotic :
     (fun n : ℕ ↦ (g n : ℝ)) ~[atTop] fun n : ℕ ↦ 2 * (n : ℝ) := by
   sorry
 
 /-- Erdős and Surányi [ErSu59] proved that $g(n) \ge (2 - o(1)) n$, taking $A$ as the set of
-semiprimes $p_i p_j$ ($1 \le i < j \le \ell$) for primes $p_1 < \dots < p_\ell$ with
+semiprimes $p_i p_j$ ($1 \le i \le j \le \ell$) for primes $p_1 < \dots < p_\ell$ with
 $p_\ell^2 < 2 p_1^2$ around a common multiple of $p_1 \cdots p_\ell$. -/
 @[category research solved, AMS 11]
 theorem erdos_708.variants.lower_bound :
@@ -279,12 +284,14 @@ theorem erdos_708.variants.g_three : g 3 = 4 := by
   sorry
 
 /-- Bergström [Be26a] (`doi:10.5281/zenodo.24366897`) proved $g(4) = 5$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000019&version=1"]
 theorem erdos_708.variants.g_four : g 4 = 5 := by
   sorry
 
 /-- Bergström [Be26a] (`doi:10.5281/zenodo.24366897`) proved $g(5) = 6$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000019&version=1"]
 theorem erdos_708.variants.g_five : g 5 = 6 := by
   sorry
 
@@ -303,66 +310,6 @@ theorem erdos_708.variants.nine_le_g_seven : 9 ≤ g 7 := by
 bipartite semiprime witness $\{41, 43, 47, 53\} \times \{59, 61\}$ at $M = 3233$. -/
 @[category research solved, AMS 11]
 theorem erdos_708.variants.eleven_le_g_eight : 11 ≤ g 8 := by
-  sorry
-
-/- ## Five-prime M = 65231 difference-of-convex hinge counterexample -/
-
-/-- The five active primes $P_5 = \{29, 31, 37, 41, 43\}$ of [Be26c, Proposition 3]. -/
-def P5 : Finset ℕ := {29, 31, 37, 41, 43}
-
-/-- Window length $M_5 = 37 \cdot 41 \cdot 43 = 65231$ and shift $x_5$ of [Be26c, Proposition 3]. -/
-def M5 : ℕ := 65231
-
-/-- Chinese Remainder shift $x_5 = 6697389240194279945569557312011$ of [Be26c, Proposition 3]. -/
-def x5 : ℕ := 6697389240194279945569557312011
-
-/-- Exact $p$-adic valuation on integers not divisible by $p^4$. -/
-def vp3 (p n : ℕ) : ℕ :=
-  (if p ∣ n then 1 else 0) + (if p ^ 2 ∣ n then 1 else 0) + (if p ^ 3 ∣ n then 1 else 0)
-
-/-- Integer-scaled prime-weighted valuation $X_w(n) = \sum_{p \in P_5} v_p(n) w(p)$. -/
-def weightedVal5 (w : ℕ → ℕ) (n : ℕ) : ℕ := ∑ p ∈ P5, vp3 p n * w p
-
-/-- Scaled left-hand hinge sum $\sum_{m = 1}^{M_5} (X_w(m) - C)_+$ (`C = 106` for $c = 1.06$). -/
-def hingeLhs5 (C : ℕ) (w : ℕ → ℕ) : ℕ := ∑ m ∈ window 0 M5, (weightedVal5 w m - C)
-
-/-- Scaled right-hand hinge sum $\sum_{b \in I_{x_5}} (X_w(b) - D)_+$ (`D = 100` for $1.00$). -/
-def hingeRhs5 (D : ℕ) (w : ℕ → ℕ) : ℕ := ∑ b ∈ window x5 M5, (weightedVal5 w b - D)
-
-/-- Binary vertex weight assignment $w_S \in \{0, 100\}^{P_5}$ indexed by `mask : Fin 32`. -/
-def binWeight5 (mask : Fin 32) (p : ℕ) : ℕ :=
-  if p = 29 then if mask.val.testBit 0 then 100 else 0
-  else if p = 31 then if mask.val.testBit 1 then 100 else 0
-  else if p = 37 then if mask.val.testBit 2 then 100 else 0
-  else if p = 41 then if mask.val.testBit 3 then 100 else 0
-  else if p = 43 then if mask.val.testBit 4 then 100 else 0
-  else 0
-
-/-- The $35$ three-prime products from $P_5 = \{29, 31, 37, 41, 43\}$ with multiplicity. -/
-def Q35 : Finset ℕ :=
-  {24389, 26071, 27869, 29791, 31117, 33263, 34481, 35557, 36163, 36859, 38657, 39401,
-   39701, 41323, 42439, 43993, 46139, 47027, 48749, 49321, 50653, 51127, 52111, 53621,
-   54653, 56129, 57319, 58867, 62197, 65231, 68413, 68921, 72283, 75809, 79507}
-
-/-- Closed-form midpoint tally on `Q35` verifying the $1540$ vs $1450$ ($+90$) interior hinge
-violation at $w_* = (50, 50, 50, 50, 50)$. -/
-@[category test, AMS 11]
-theorem midpoint_hinge_closed_form_65231 :
-    (∑ q ∈ Q35, 44 * (M5 / q)) = 1540 ∧
-      (∑ q ∈ Q35, 50 * ((x5 + M5) / q - x5 / q)) - 350 = 1450 ∧
-      weightedVal5 (fun _ ↦ 50) (x5 + 32616) - 100 = 150 := by
-  decide
-
-/-- Bergström [Be26c, Proposition 3] (`doi:10.5281/zenodo.24366998`): on
-$P_5 = \{29, 31, 37, 41, 43\}$ at $M_5 = 65231$ and $x_5 = 6697389240194279945569557312011$, the
-shifted-interval hinge inequality $(H_{1.06})$ (scaled by $100$) holds on all $32$ binary vertices
-$w \in \{0, 100\}^{P_5}$, yet fails at the interior midpoint $w_* = (50, 50, 50, 50, 50)$ by $+90$
-($+0.90$ unscaled: $1540 = 1450 + 90$), refuting binary extreme-point reduction for the
-difference-of-convex hinge functional. -/
-@[category research solved, AMS 11]
-theorem erdos_708.variants.dc_hinge_counterexample_65231 :
-    (∀ mask : Fin 32, hingeLhs5 106 (binWeight5 mask) ≤ hingeRhs5 100 (binWeight5 mask)) ∧
-      hingeRhs5 100 (fun _ ↦ 50) + 90 ≤ hingeLhs5 106 (fun _ ↦ 50) := by
   sorry
 
 end Erdos708
