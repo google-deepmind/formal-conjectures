@@ -31,6 +31,8 @@ public import FormalConjecturesUtil
   [doi:10.1007/s00454-005-1177-z](https://doi.org/10.1007/s00454-005-1177-z)
 - [PoWo10] Pór, A. and Wood, D. R., *On visibility and blockers*. J. Comput. Geom. 1 (2010),
   29-40. [arXiv:0912.1150](https://arxiv.org/abs/0912.1150)
+- [Sa26] Sarkar, S. (Neel), *The Big-Line-Big-Clique Conjecture is True*.
+  [arXiv:2612.20478](https://arxiv.org/abs/2612.20478) (2026).
 -/
 
 @[expose] public section
@@ -76,6 +78,9 @@ This question was first raised by Kára, Pór and Wood [KPW05]. It is called the
 conjecture [PoWo10, Conjecture 1]. We read "mutually visible" as "pairwise visible". The cases
 $k \leq 3$ are trivial: a set with no three collinear points has all pairs visible. For the
 cases $\ell \leq 5$, see `green_70.variants.five_visible`.
+
+The preprint [Sa26, Corollary 1.2] reports an affirmative answer for $k, \ell \geq 2$, with
+the roles of $k$ and $\ell$ interchanged.
 -/
 @[category research open, question, AMS 5 52]
 theorem green_70 :

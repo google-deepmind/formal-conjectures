@@ -93,7 +93,36 @@ difference between odd numbers is even and cannot divide the odd larger endpoint
 -/
 @[category research solved, AMS 5 11]
 theorem erdos_635.variants.t_eq_one (N : ℕ) : maxCard 1 N = (N + 1) / 2 := by
-  sorry
+  classical
+  refine le_antisymm (Finset.sup_le fun A hA => ?_) ?_
+  · -- `A` has no two consecutive elements, so `a ↦ (a + 1) / 2` is injective on it.
+    obtain ⟨hA, h⟩ := Finset.mem_filter.mp hA
+    have hA := Finset.mem_powerset.mp hA
+    calc A.card = (A.image fun a => (a + 1) / 2).card := by
+          refine (Finset.card_image_of_injOn fun a ha b hb hab => ?_).symm
+          by_contra hne
+          rcases lt_or_gt_of_ne hne with hlt | hlt
+          · exact h a ha b hb (by omega) (by rw [show b - a = 1 by omega]; simp)
+          · exact h b hb a ha (by omega) (by rw [show a - b = 1 by omega]; simp)
+      _ ≤ (Finset.Icc 1 ((N + 1) / 2)).card := by
+          refine Finset.card_le_card fun x hx => ?_
+          obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hx
+          have := Finset.mem_Icc.mp (hA ha)
+          simp only [Finset.mem_Icc]; omega
+      _ = (N + 1) / 2 := by simp
+  · -- The odd numbers: an even difference never divides an odd number.
+    have hinj : Function.Injective fun k : ℕ => 2 * k + 1 := fun a b h => by simpa using h
+    calc (N + 1) / 2 = ((Finset.range ((N + 1) / 2)).image fun k => 2 * k + 1).card := by
+          rw [Finset.card_image_of_injective _ hinj, Finset.card_range]
+      _ ≤ maxCard 1 N := by
+          refine card_le_maxCard (fun x hx => ?_) ?_
+          · obtain ⟨k, hk, rfl⟩ := Finset.mem_image.mp hx
+            simp only [Finset.mem_range] at hk; simp only [Finset.mem_Icc]; omega
+          · simp only [IsAdmissible, Finset.mem_image]
+            rintro _ ⟨i, -, rfl⟩ _ ⟨j, -, rfl⟩ h hd
+            rw [show 2 * j + 1 - (2 * i + 1) = 2 * (j - i) by omega] at hd
+            have := (dvd_mul_right 2 (j - i)).trans hd
+            omega
 
 /--
 Erdős observes that when $t=2$ there exists such an $A$ with
