@@ -27,6 +27,10 @@ public import FormalConjecturesUtil
   pp. 373--380.
 * [Ha99] Haxell, P. E. (1999). "Packing and covering triangles in graphs." *Discrete Math.*
   195, pp. 251--254.
+* [Wa26] Wang, S. (2026). "A Bound Below 2.8 for Tuza's Conjecture."
+  [arXiv:2609.13831](https://arxiv.org/abs/2609.13831).
+* [Ka26] Kandasamy, A. (2026). "Tuza's Conjecture for Graphs of Maximum Degree at Most 10."
+  [arXiv:2610.15269](https://arxiv.org/abs/2610.15269).
 -/
 
 @[expose] public section
@@ -87,6 +91,28 @@ Haxell (1999): every finite graph satisfies $\tau(G) \le (66/23)\nu(G)$.
 @[category research solved, AMS 5]
 theorem tuza_conjecture.variants.haxell {V : Type} [Fintype V] (G : SimpleGraph V) :
     (triangleCoverNumber G : ℝ) ≤ 66 / 23 * trianglePackingNumber G := by
+  sorry
+
+/--
+Wang (2026): every finite simple graph satisfies $\tau(G) \le (165/59)\nu(G)$.
+
+*Reference:* [Wa26].
+-/
+@[category research solved, AMS 5]
+theorem tuza_conjecture.variants.wang {V : Type} [Fintype V] (G : SimpleGraph V) :
+    (triangleCoverNumber G : ℝ) ≤ 165 / 59 * trianglePackingNumber G := by
+  sorry
+
+/--
+Kandasamy (2026): every finite simple graph with maximum degree at most $10$ satisfies
+$\tau(G) \le 2\nu(G)$.
+
+*Reference:* [Ka26].
+-/
+@[category research solved, AMS 5]
+theorem tuza_conjecture.variants.maxDegree_le_ten {V : Type} [Fintype V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hΔ : G.maxDegree ≤ 10) :
+    triangleCoverNumber G ≤ 2 * trianglePackingNumber G := by
   sorry
 
 /--

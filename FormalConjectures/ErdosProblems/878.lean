@@ -86,7 +86,9 @@ theorem erdos_878.parts.ii :
 
 /-- Is it true that, for all $x$, $\max_{n\le x}f(n)=\max_{n\le x}F(n)$?
 Barreto noted that this is false at $x=210$. -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000050"]
 theorem erdos_878.parts.iii_all :
     ¬ ∀ x : ℕ, maxUpTo f x = maxUpTo F x := by
   sorry

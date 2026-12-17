@@ -144,7 +144,9 @@ abbrev PromislowGroup : Type :=
 The Promislow group is torsion-free.
 -/
 @[category API, AMS 20,
-  formal_proof using lean4 at "https://github.com/YuguangTong/formal-conjectures-proofs/blob/0e1c5c5e59fd3a3a17b27e802a59d9578468fb1c/FormalConjecturesProofs/Kaplansky/PromislowTorsionFree.lean#L44"]
+  formal_proof using lean4 at "https://github.com/YuguangTong/formal-conjectures-proofs/blob/0e1c5c5e59fd3a3a17b27e802a59d9578468fb1c/FormalConjecturesProofs/Kaplansky/PromislowTorsionFree.lean#L44",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000045"]
 lemma promislow_group_is_torsionfree :
     Monoid.IsTorsionFree PromislowGroup := by
   sorry
@@ -152,7 +154,9 @@ lemma promislow_group_is_torsionfree :
 /--
 If $P$ is the Promislow group, then the group ring $\mathbb{F}_p[P]$ has a non-trivial unit.
 -/
-@[category research solved, AMS 16 20]
+@[category research solved, AMS 16 20,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000045"]
 theorem UnitConjecture.counterexamples.i (p : ℕ) [hp : Fact p.Prime] :
     ∃ (u : (MonoidAlgebra (ZMod p) PromislowGroup)ˣ), ¬IsTrivialUnit u.val := by
   sorry
@@ -160,7 +164,9 @@ theorem UnitConjecture.counterexamples.i (p : ℕ) [hp : Fact p.Prime] :
 /--
 If $P$ is the Promislow group, then the group ring $\mathbb{C}[P]$ has a non-trivial unit.
 -/
-@[category research solved, AMS 16 20]
+@[category research solved, AMS 16 20,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000045"]
 theorem UnitConjecture.counterexamples.ii :
     ∃ (u : (MonoidAlgebra ℂ PromislowGroup)ˣ), ¬IsTrivialUnit u.val := by
   sorry
@@ -223,7 +229,8 @@ theorem direct_finiteness_conjecture.variants.char_two :
 /--
 Kaplansky proved the conjecture for fields of characteristic zero [Ka69].
 -/
-@[category research solved, AMS 16 20]
+@[category research solved, AMS 16 20, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000016&version=1"]
 theorem direct_finiteness_conjecture.variants.char_zero (K : Type*) [Field K] [CharZero K]
     (G : Type*) [Group G] : IsDedekindFiniteMonoid (MonoidAlgebra K G) := by
   sorry
