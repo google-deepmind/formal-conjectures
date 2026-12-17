@@ -147,11 +147,9 @@ variable {S} in
 /--
 A splitting of a vector bundle `𝓕` is a non-trivial direct sum decomposition of `𝓕`.
 
-The direct sum is taken in `S.Modules`, whose coproducts come from Mathlib, rather than in
-`S.VectorBundles`, whose finite coproducts are only provided by the `sorry` above. This keeps
-the statements below independent of that `sorry`; the two notions agree because the inclusion
-of vector bundles into modules is fully faithful and a finite direct sum of vector bundles is a
-vector bundle.
+The direct sum is taken in `S.Modules`. The inclusion of vector bundles into modules is
+fully faithful, and finite coproducts of vector bundles exist by
+`hasFiniteCoproductsVectorBundles`.
 -/
 structure VectorBundles.Splitting (𝓕 : S.VectorBundles) (ι : Type) [Fintype ι] [Nonempty ι] where
   components : ι → S.VectorBundles

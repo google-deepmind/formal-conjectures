@@ -90,7 +90,8 @@ theorem green_5.variants.sl_two (p : ℕ) [Fact p.Prime] :
 For the largest product-free subsets of $\mathrm{SL}_2(\mathbb{F}_p)$ of order $n$, the
 best-known upper bound is $O(n^{8/9})$, due to Gowers [Go08].
 -/
-@[category research solved, AMS 5 20]
+@[category research solved, AMS 5 20, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem green_5.variants.gowers_sl_two :
     ∃ C > (0 : ℝ), ∀ (p : ℕ) [Fact p.Prime], ∀ S : Finset (SL₂ p),
       IsProductFree (S : Set (SL₂ p)) →
