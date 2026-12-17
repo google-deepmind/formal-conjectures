@@ -126,4 +126,50 @@ theorem erdos_257.variants.summable_reciprocal_support
     Irrational (∑' n : A, 1 / ((b : ℝ) ^ (n : ℕ) - 1)) := by
   sorry
 
+/--
+Let $A \subseteq \mathbb{N}_{\ge 1}$ be infinite and invariant under multiplication
+by primes $p \equiv 1 \pmod D$ not dividing the element. Then
+$\sum_{n \in A} 1/(2^n - 1)$ is irrational. This covers divergent-reciprocal
+supports, complementing the summable-support variant above.
+
+Formalised in E. Jongsma, *Divergent-Reciprocal Multiplicative Supports,
+Binary Quadratic Norm Forms, Parity-Flip Criteria, and General-Base Smooth
+Divisible Gaps for Erdős Problem #257*, Palomar Registry, Dec. 16, 2026.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000035&version=1"]
+theorem erdos_257.variants.prime_mod_one_invariant (D : ℕ) (hD : 1 ≤ D) (A : Set ℕ)
+    (hAsub : A ⊆ Set.Ici 1) (hAinf : A.Infinite)
+    (hinv : ∀ p, p.Prime → p ≡ 1 [MOD D] → ∀ a, ¬ p ∣ a → (a ∈ A ↔ p * a ∈ A)) :
+    Irrational (∑' n : A, (1 : ℝ) / ((2 : ℝ) ^ (n : ℕ) - 1)) := by
+  sorry
+
+/--
+Let $A \subseteq \mathbb{N}_{\ge 1}$ be infinite and eventually periodic.
+Then $\sum_{n \in A} 1/(2^n - 1)$ is irrational.
+
+Formalised in E. Jongsma, Palomar Registry, Dec. 16, 2026 (see above).
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000035&version=1"]
+theorem erdos_257.variants.eventually_periodic (D N₀ : ℕ) (hD : 1 ≤ D) (A : Set ℕ)
+    (hAsub : A ⊆ Set.Ici 1) (hAinf : A.Infinite)
+    (hper : ∀ a, N₀ ≤ a → (a ∈ A ↔ a + D ∈ A)) :
+    Irrational (∑' n : A, (1 : ℝ) / ((2 : ℝ) ^ (n : ℕ) - 1)) := by
+  sorry
+
+/--
+Let $A \subseteq \mathbb{N}_{\ge 1}$ be infinite with the cofinite prime
+parity-flip property. Then $\sum_{n \in A} 1/(2^n - 1)$ is irrational.
+
+Formalised in E. Jongsma, Palomar Registry, Dec. 16, 2026 (see above).
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000035&version=1"]
+theorem erdos_257.variants.cofinite_prime_parity_flip (A : Set ℕ)
+    (hAsub : A ⊆ Set.Ici 1) (hAinf : A.Infinite) (N₀ : ℕ)
+    (hflip : ∀ p, Nat.Prime p → N₀ ≤ p → ∀ a, ¬ p ∣ a → (a ∈ A ↔ p * a ∉ A)) :
+    Irrational (∑' n : A, (1 : ℝ) / ((2 : ℝ) ^ (n : ℕ) - 1)) := by
+  sorry
+
 end Erdos257
