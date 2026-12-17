@@ -232,6 +232,22 @@ class ScanLeanContentTest(unittest.TestCase):
         )
         self.assertIsNone(scan_lean_content(content, "1"))
 
+    def test_ignores_comments_between_and_inside_attributes(self):
+        content = (
+            "@[simp] -- Previously category research open\n"
+            "@[category research solved, AMS 5]\n"
+            "theorem erdos_42 : True := by trivial\n"
+        )
+        self.assertEqual(scan_lean_content(content, "42"), "solved")
+
+        multiline = (
+            "@[simp, -- category research open\n"
+            "  category research solved,\n"
+            '  formal_proof using lean4 at "https://example.com/category research open"]\n'
+            "theorem erdos_43 : True := by trivial\n"
+        )
+        self.assertEqual(scan_lean_content(multiline, "43"), "formally solved")
+
 
 if __name__ == "__main__":
     unittest.main()

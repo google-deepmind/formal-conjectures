@@ -40,8 +40,17 @@ ATTR_THEN_DECL = re.compile(
     re.MULTILINE,
 )
 
-# Extracts the research category status from inside an attribute block.
-RESEARCH_CATEGORY = re.compile(r"\bcategory\s+research\s+(open|solved)\b")
+# Matches a single @[...] attribute block (allowing multiline content and strings).
+ATTR_BLOCK = re.compile(r'@\[((?:"[^"\\]*(?:\\.[^"\\]*)*"|[^\]"])*)\]')
+
+# Strips quoted strings and Lean comments before scanning attribute entries.
+STRINGS_AND_COMMENTS = re.compile(
+    r'"[^"\\]*(?:\\.[^"\\]*)*"|--[^\n]*|/-.*?-/',
+    re.DOTALL,
+)
+
+# Matches an actual `category research (open|solved)` attribute entry.
+RESEARCH_CATEGORY = re.compile(r"\s*category\s+research\s+(open|solved)\s*")
 
 # Matches the formal_proof attribute (may appear on the same line as category or separate).
 # Captures the proof kind.
@@ -136,6 +145,17 @@ def is_variant(suffix):
     return ".variants." in suffix
 
 
+def extract_research_category(attr_header):
+    """Extract 'open' or 'solved' from actual @[...] entries in an attribute header."""
+    for block in ATTR_BLOCK.finditer(attr_header):
+        cleaned = STRINGS_AND_COMMENTS.sub("", block.group(1))
+        for entry in cleaned.split(","):
+            cat_match = RESEARCH_CATEGORY.fullmatch(entry)
+            if cat_match:
+                return lean_category(cat_match.group(1))
+    return None
+
+
 def scan_lean_content(content, file_number):
     """Classify a single Lean file's problem content as 'open', 'solved', 'formally solved', or None.
 
@@ -154,11 +174,10 @@ def scan_lean_content(content, file_number):
     for m in ATTR_THEN_DECL.finditer(content):
         if m.group(2) != file_number:
             continue
-        cat_match = RESEARCH_CATEGORY.search(m.group(1))
-        if not cat_match:
+        cat = extract_research_category(m.group(1))
+        if cat is None:
             continue
         suffix = m.group(3)  # e.g. "", "_cycles", ".parts.i", ".variants.foo"
-        cat = lean_category(cat_match.group(1))
         if cat == "solved" and has_formal_proof:
             cat = "formally solved"
         if suffix == "":
