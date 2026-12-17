@@ -80,25 +80,24 @@ theorem erdos_644.variants.r_eq_three (k : ℕ) (hk : 1 ≤ k) :
 
 /--
 Erdős, Fon-Der-Flaass, Kostochka, and Tuza [EFKT92] proved that
-$f(k, 4) = \lfloor \frac{3}{2}k \rfloor$ for all $k \geq 2$.
+$f(k, 4) = \lceil \frac{3}{2}k \rceil$ for all $k \geq 2$.
 -/
 @[category research solved, AMS 5]
 theorem erdos_644.variants.r_eq_four (k : ℕ) (hk : 2 ≤ k) :
-    Hypergraph.subfamilyTransversalBound k 4 2 = ((3 * k / 2 : ℕ) : ℕ∞) := by
+    Hypergraph.subfamilyTransversalBound k 4 2 = (((3 * k + 1) / 2 : ℕ) : ℕ∞) := by
   sorry
 
 /--
 Erdős, Fon-Der-Flaass, Kostochka, and Tuza [EFKT92] proved that
-$f(k, 5) = \lfloor \frac{5}{4}k \rfloor$ for all $k \geq 3$.
+$f(k, 5) = \lceil \frac{5}{4}k \rceil$ for all $k \geq 3$.
 -/
 @[category research solved, AMS 5]
 theorem erdos_644.variants.r_eq_five (k : ℕ) (hk : 3 ≤ k) :
-    Hypergraph.subfamilyTransversalBound k 5 2 = ((5 * k / 4 : ℕ) : ℕ∞) := by
+    Hypergraph.subfamilyTransversalBound k 5 2 = (((5 * k + 3) / 4 : ℕ) : ℕ∞) := by
   sorry
 
 /--
-At the boundary $k = 2$, $f(2, 5) = 3 > \lfloor \frac{5 \cdot 2}{4} \rfloor = 2$, showing that
-the hypothesis $k \geq 3$ in `erdos_644.variants.r_eq_five` is sharp.
+At $k = 2$, $f(2, 5) = 3$, matching the ceiling formula $\lceil \frac{5 \cdot 2}{4} \rceil = 3$.
 -/
 @[category test, AMS 5]
 theorem erdos_644.variants.two_five :
