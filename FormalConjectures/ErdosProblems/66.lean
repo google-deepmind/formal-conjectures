@@ -46,8 +46,13 @@ theorem erdos_66 : ∃ (A : Set ℕ) (c : ℝ), c ≠ 0 ∧
 /--
 Erdős [Er80] asked whether there is a set $A\subseteq\mathbb{N}$ such that
 $$\lim_{n\to\infty}\frac{1_A\ast 1_A(n)}{\log n}=1.$$
+
+The answer is yes. Take $c=1$ in Chengyi Fang's `prescribed_sumRep` and forget the
+additional conditions that $A$ is infinite and contains only positive integers.
+See [the archived proof](https://doi.org/10.5281/zenodo.25121854).
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000045"]
 theorem erdos_66.variants.limit_one :
     ∃ A : Set ℕ, Tendsto (fun n ↦ (sumRep A n : ℝ) / Real.log n) atTop (𝓝 1) := by
   sorry
