@@ -115,7 +115,8 @@ theorem erdos_934.variants.h_two :
 /--
 Cambie, Cames van Batenburg, de Joannis de Verclos, and Kang [CCJK22, Theorem 2] proved that $h_3(3)=23$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000001&version=1"]
 theorem erdos_934.variants.h_three_three : h 3 3 = 23 := by
   sorry
 

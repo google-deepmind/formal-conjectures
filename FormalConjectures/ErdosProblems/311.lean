@@ -63,7 +63,7 @@ with denominator dividing $[1, \ldots, N]$, so $\delta(N) \geq 1/[1,\ldots,N]$.
 -/
 @[category textbook, AMS 11]
 theorem delta_ge_inv_lcm (N : ℕ) : 1 / (((Icc 1 N).lcm id : ℕ) : ℝ) ≤ delta N := by
-  sorry
+  exact one_div_lcm_le_delta N
 
 /-- Since $[1, \ldots, N] = e^{(1+o(1))N}$, the trivial bound gives $\delta(N) \ge e^{-(1+o(1))N}$. -/
 @[category textbook, AMS 11]

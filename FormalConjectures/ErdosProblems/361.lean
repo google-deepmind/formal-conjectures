@@ -57,7 +57,7 @@ its subset $\{1, 3\}$ sums to $4$.
 -/
 @[category test, AMS 11]
 theorem maxSubsetSumAvoidingCard_three_four : maxSubsetSumAvoidingCard 3 4 = 2 := by
-  native_decide
+  decide
 
 def erdos_361.answer (c : ℝ) : ℕ → ℕ := sorry
 

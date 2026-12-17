@@ -67,7 +67,8 @@ word of length at most $\left(\frac{7}{48} + \frac{2 \cdot 15625}{1597536}\right
 where the $o(n^3)$ term is uniform over all alphabets. This is the best known upper bound
 towards the Černý conjecture.
 -/
-@[category research solved, AMS 68]
+@[category research solved, AMS 68, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000042"]
 theorem shitov_upper_bound :
     ∃ f : ℝ → ℝ, f =o[atTop] (fun n : ℝ => n ^ 3) ∧
     ∀ {α : Type*} {σ : Type*} [Fintype σ] (M : DFA α σ) (hM : M.IsSynchronizing) ,
