@@ -45,8 +45,17 @@ $$L_s(G) + b(G) \ge \Delta(G^2) + 2\operatorname{rad}(G^2),$$
 where $L_s(G)$ is the maximum number of leaves of a spanning tree, $b(G)$ is the order of a
 largest induced bipartite subgraph, and $G^2$ is the square of $G$: two vertices are adjacent
 in $G^2$ when their distance in $G$ is $1$ or $2$.
+
+A Lean 4 proof of this statement exists, checked against formal-conjectures
+commit e7cc25ef; a link to it will be added through the `formal_proof` attribute
+once it is registered in the format required by this repository.
+
+**Provenance.** An earlier candidate proof is recorded, not reviewed, in the WOWII register
+(Mattia Calzavara, 26 November 2026); B. Ardıç posted a proof as a preprint
+(doi:10.5281/zenodo.24696228, 30 November 2026).
+The work was assisted by AI models.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5]
 theorem conjecture183 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected) :
     ((graphSquare G).maxDegree : ℝ) + 2 * (graphSquare G).radius.toNat ≤ Ls G + b G := by
   sorry
