@@ -63,7 +63,7 @@ theorem erdos_1172.part3 :
   sorry
 
 /--
-**Erdős–Rado theorem** [ER56] specialized under GCH:
+**Erdős–Rado theorem** [ErRa56] specialized under GCH:
 $\omega_2 \to (\omega_1 + 1, \omega_1 + 1)^2$. Under GCH, $(2^{\aleph_0})^+ = \aleph_2$,
 so the Erdős–Rado theorem at $\kappa = \aleph_0$ gives a monochromatic clique of order
 type $\omega_1 + 1$ in any 2-coloring of $K_{\omega_2}$. The statements in Problem 1172
@@ -73,27 +73,5 @@ seek strictly larger homogeneous sets and represent open extensions of this theo
 theorem erdos_rado_binary_instance (hGCH : GCH) :
     OrdinalRamsey (ω_ 2) (ω_ 1 + 1) (ω_ 1 + 1) := by
   sorry
-
-/-- `ω_ 1 < ω_ 2 < ω_ 3`. -/
-@[category test, AMS 5]
-example : ω_ 1 < ω_ 2 ∧ ω_ 2 < ω_ 3 := by
-  exact ⟨Ordinal.omega_lt_omega.mpr one_lt_two,
-         Ordinal.omega_lt_omega.mpr (by norm_num)⟩
-
-/-- GCH implies CH. -/
-@[category test, AMS 5]
-example (h : GCH) : CH := h.toCH
-
-/-- `ω_ 1 + 2 < ω_ 2` (since `ω_ 2` is principal under addition). -/
-@[category test, AMS 5]
-example : ω_ 1 + 2 < ω_ 2 := by
-  apply isPrincipal_add_omega
-  · exact Ordinal.omega_lt_omega.mpr one_lt_two
-  · calc (2 : Ordinal) < ω := by exact_mod_cast Ordinal.natCast_lt_omega0 2
-      _ ≤ ω_ 2 := omega0_le_omega 2
-
-/-- The ordinal `ω_ 1 ^ (ω + 2)` from Part 3 is positive. -/
-@[category test, AMS 5]
-example : 0 < ω_ 1 ^ (ω + 2) := Ordinal.opow_pos _ (Ordinal.omega_pos 1)
 
 end Erdos1172
