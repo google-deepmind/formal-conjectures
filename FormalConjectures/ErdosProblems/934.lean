@@ -115,7 +115,8 @@ theorem erdos_934.variants.h_two :
 /--
 Cambie, Cames van Batenburg, de Joannis de Verclos, and Kang [CCJK22, Theorem 2] proved that $h_3(3)=23$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000001&version=1"]
 theorem erdos_934.variants.h_three_three : h 3 3 = 23 := by
   sorry
 
@@ -146,7 +147,8 @@ if", while [CCJK22, Conjecture 1] says "if"). Kumar, Mohar and Pragada [KMP26, L
 refute the inequality: the odd graph $KG(7,3)$ has $35$ vertices, is $4$-regular, has $70$ edges
 and any two of its edges are at distance less than $3$, so $h_3(4)\geq 71 > 54$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000042"]
 theorem erdos_934.variants.kmp_h_three_four : 71 ≤ h 3 4 := by
   sorry
 
@@ -154,7 +156,8 @@ theorem erdos_934.variants.kmp_h_three_four : 71 ≤ h 3 4 := by
 The inequality $h_3(d) \leq d^3-d^2+d+2$ conjectured in [CCJK22] is false [KMP26, Conjecture 1.9
 and Lemma 3.1]. Here the inequality is stated as `h 3 d + d ^ 2 ≤ d ^ 3 + d + 2`.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000042&version=2"]
 theorem erdos_934.variants.ccjk_conjecture_false :
     ¬ ∀ d : ℕ, h 3 d + d ^ 2 ≤ d ^ 3 + d + 2 := by
   sorry

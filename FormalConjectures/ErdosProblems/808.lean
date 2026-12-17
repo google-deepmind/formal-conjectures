@@ -120,7 +120,8 @@ The conjecture already fails for positive integers: the set of integers construc
 [ARS20, Theorem 3] consists of positive integers. This is `erdos_808` with the extra hypothesis
 `∀ v, 0 < a v`, so it implies `erdos_808`.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000047"]
 theorem erdos_808.variants.positive :
     ¬ ∀ c : ℝ, 0 < c → ∀ ε : ℝ, 0 < ε →
       ∃ n₀ : ℕ, ∀ (V : Type) [Fintype V] (a : V ↪ ℕ), (∀ v, 0 < a v) →

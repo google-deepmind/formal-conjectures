@@ -38,6 +38,10 @@ public import FormalConjecturesUtil
 - [Re2008] Rettinger, R. ["Bloch's constant is computable."](https://jucs.org/jucs_14_6/blochs_constant_is_computable/jucs_14_06_0896_0907_rettinger.pdf)
   Journal of Universal Computer Science 14 (2008), 896–907. In particular, a schlicht disk is the
   image of a subdomain under a biholomorphic restriction.
+- [Wi2026] Wikström, F., *An improved lower bound for Bloch's constant*,
+  [arXiv:2608.17660](https://arxiv.org/abs/2608.17660) (2026).
+- [Zh2026] Zhang, T., *The Bloch constant is strictly smaller than the Ahlfors–Grunsky value*,
+  [arXiv:2610.16808](https://arxiv.org/abs/2610.16808) (2026).
 -/
 
 @[expose] public section
@@ -136,6 +140,12 @@ $\sqrt{3}/4 + 2 \times 10^{-4}$ -/
 theorem blochConstant_lower_bound : Real.sqrt 3 / 4 + 2 * 10 ^ (-4 : ℤ) ≤ blochConstant := by
   sorry
 
+/-- It is proved by Wikström in [Wi2026] (Theorem 1.1) that the Bloch constant is bounded below
+by $\sqrt{3}/4 + 0.0153$. -/
+@[category research solved, AMS 30]
+theorem blochConstant_lower_bound_wikstrom : Real.sqrt 3 / 4 + 0.0153 ≤ blochConstant := by
+  sorry
+
 /-- It is proved in [AG37] that the Bloch constant is bounded above by
 $\frac{1}{\sqrt{1 + \sqrt{3}}}\frac{\Gamma(1/3) \Gamma(11/12)}{\Gamma(1/4)}$. -/
 @[category research solved, AMS 30]
@@ -144,11 +154,21 @@ theorem blochConstant_upper_bound :
     (Real.Gamma (1 / 4) * Real.sqrt (1 + Real.sqrt 3)) := by
   sorry
 
-/-- Ahlfors and Grunsky also conjectured in [AG37] that this upper bound is the precise value of the
-Bloch constant. -/
-@[category research open, AMS 30]
+/-- It is proved by Zhang in [Zh2026] (Theorem 1.3; see also Proposition 8.4) that the Bloch
+constant satisfies $B < A_{\mathrm{AG}} - 1.3 \times 10^{-9}$, where $A_{\mathrm{AG}}$ is the
+Ahlfors–Grunsky upper bound. -/
+@[category research solved, AMS 30]
+theorem blochConstant_upper_bound_zhang :
+    blochConstant < Real.Gamma (1 / 3) * Real.Gamma (11 / 12) /
+    (Real.Gamma (1 / 4) * Real.sqrt (1 + Real.sqrt 3)) - 1.3 * 10 ^ (-9 : ℤ) := by
+  sorry
+
+/-- Ahlfors and Grunsky conjectured in [AG37] that this upper bound is the precise value of the
+Bloch constant. Zhang disproved this conjecture in [Zh2026] (Corollary 1.2), showing that the
+Bloch constant is strictly smaller than the Ahlfors–Grunsky value. -/
+@[category research solved, AMS 30]
 theorem blochConstant_exact_value :
-    blochConstant = Real.Gamma (1 / 3) * Real.Gamma (11 / 12) /
+    blochConstant ≠ Real.Gamma (1 / 3) * Real.Gamma (11 / 12) /
     (Real.Gamma (1 / 4) * Real.sqrt (1 + Real.sqrt 3)) := by
   sorry
 

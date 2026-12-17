@@ -15,35 +15,94 @@
 name: Welcome Pull Requests
 
 on:
+  # Runs on the default branch without checking out PR code or downloading
+  # artifacts; only queries PR metadata via the REST API to post a static message.
   # zizmor: ignore[dangerous-triggers]
-  pull_request_target:
-    types: [opened]
+  workflow_run:
+    workflows: ["Check Copyright Header"]
+    types: [completed]
 
-permissions:
-  contents: read
-  pull-requests: write
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.head_repository.full_name || github.run_id }}-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
 
 jobs:
   welcome:
     name: Post welcome comment
-    if: >-
-      github.event.pull_request.author_association == 'FIRST_TIME_CONTRIBUTOR' ||
-      github.event.pull_request.author_association == 'FIRST_TIMER'
+    if: github.event.workflow_run.event == 'pull_request'
+    # Post the welcome guidance comment on first-time contributor PRs.
+    permissions:
+      pull-requests: write
     runs-on: ubuntu-latest
     steps:
-    - name: Post polite guidance comment
-      uses: marocchino/sticky-pull-request-comment@0ea0beb66eb9baf113663a64ec522f60e49231c0 # v3.0.4
-      with:
-        header: Welcome Pull Request
-        message: |
-          👋 *This is an automated welcome message.* 🤖
-          Thanks for the contributions!
+      - name: Find first-time contributor pull request
+        id: pr
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            const wf = context.payload.workflow_run;
+            const headOwner = wf.head_repository?.owner?.login;
+            const headBranch = wf.head_branch;
+            let pr = null;
 
-          A few friendly reminders while the review gets started:
+            if (headOwner && headBranch) {
+              const { data: pulls } = await github.rest.pulls.list({
+                ...context.repo,
+                state: 'open',
+                head: `${headOwner}:${headBranch}`,
+                per_page: 100,
+              });
+              const matching = pulls.filter(
+                p => p.head.repo?.owner?.login === headOwner && p.head.ref === headBranch
+              );
+              pr = matching.find(p => p.head.sha === wf.head_sha) ?? matching[0] ?? null;
+            }
 
-          - Please take a look at the [style guidelines](https://github.com/${{ github.repository }}/blob/${{ github.event.repository.default_branch }}/CONTRIBUTING.md#style-guidelines),
-            especially the conventions for references, categories, AMS tags, and the `question` attribute.
-          - You can manage some PR labels by leaving a comment with `+label-name` or `-label-name`; for example, `+awaiting-author` or `-awaiting-author`.
-          - This repository is mainly for formalised _statements_. Proofs longer than about 25-50 lines are usually out of scope; longer proofs are welcome to be included/linked via the `formal_proof` mechanism.
+            if (!pr && wf.pull_requests?.length) {
+              const { data } = await github.rest.pulls.get({
+                ...context.repo,
+                pull_number: wf.pull_requests[0].number,
+              });
+              if (data.state === 'open') {
+                pr = data;
+              }
+            }
 
-          Thanks again for helping improve Formal Conjectures.
+            if (!pr) {
+              core.info('No open pull request found for this workflow run.');
+              return;
+            }
+
+            if (
+              pr.author_association !== 'FIRST_TIME_CONTRIBUTOR' &&
+              pr.author_association !== 'FIRST_TIMER'
+            ) {
+              core.info(
+                `Skipping PR #${pr.number} (author_association: ${pr.author_association}).`
+              );
+              return;
+            }
+
+            core.setOutput('pr_number', String(pr.number));
+
+      - name: Post polite guidance comment
+        if: steps.pr.outputs.pr_number != ''
+        uses: marocchino/sticky-pull-request-comment@0ea0beb66eb9baf113663a64ec522f60e49231c0 # v3.0.4
+        with:
+          number_force: ${{ steps.pr.outputs.pr_number }}
+          only_create: "true"
+          header: Welcome Pull Request
+          message: |
+            👋 *This is an automated welcome message.* 🤖
+            Thanks for the contributions!
+
+            A few friendly reminders while the review gets started:
+
+            - Please take a look at the [style guidelines](https://github.com/${{ github.repository }}/blob/${{ github.event.repository.default_branch }}/CONTRIBUTING.md#style-guidelines),
+              especially the conventions for references, categories, AMS tags, and the `question` attribute.
+            - You can manage some PR labels by leaving a comment with `+label-name` or `-label-name`; for example, `+awaiting-author` or `-awaiting-author`.
+            - This repository is mainly for formalised _statements_. Proofs longer than about 25-50 lines are usually out of scope; longer proofs are welcome to be included/linked via the `formal_proof` mechanism.
+
+            Thanks again for helping improve Formal Conjectures.

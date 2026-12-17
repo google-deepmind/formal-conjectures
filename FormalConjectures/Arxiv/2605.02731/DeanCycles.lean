@@ -66,7 +66,8 @@ theorem dean_conjecture.variants.five :
 /--
 The case $k = 3$, proved by Chen and Saito [ChSa94].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000072&version=1"]
 theorem dean_conjecture.variants.three {V : Type} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (hG : 3 ≤ G.minDegree) :
     ∃ m ∈ G.cycleLengths, 3 ∣ m := by
