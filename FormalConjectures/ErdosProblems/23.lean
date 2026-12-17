@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 23
@@ -26,6 +27,8 @@ import FormalConjecturesUtil
 * [McKay, Extremal graphs for bipartization of triangle-free graphs](https://users.cecs.anu.edu.au/~bdm/data/graphs.html)
 -/
 
+@[expose] public section
+
 open SimpleGraph BigOperators
 
 namespace Erdos23
@@ -35,7 +38,9 @@ open scoped Classical in
 Every triangle-free graph on $5$ vertices can be made bipartite by removing at most $1$ edge.
 This is the $n = 1$ case of Erdős Problem 23.
 -/
-@[category test, AMS 5]
+@[category test, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/YuguangTong/formal-conjectures-proofs/blob/c6e4b131d584b2ea3cf4d2a8510c80ccc1cbacda/FormalConjecturesProofs/Erdos23/SmallCases.lean#L32"]
 theorem erdos_23.variants.n1 :
     ∀ (G : SimpleGraph (Fin 5)), G.CliqueFree 3 → ∃ (H : SimpleGraph (Fin 5)),
         H ≤ G ∧ H.IsBipartite ∧ (G.edgeFinset \ H.edgeFinset).card ≤ 1 := by
@@ -44,13 +49,25 @@ theorem erdos_23.variants.n1 :
 open scoped Classical in
 /--
 There exists a triangle-free graph on $5$ vertices such that at least $1$ edge must be removed
-to make it bipartite. This shows the bound in `erdos_23_n1` is tight.
+to make it bipartite. This shows the bound in `erdos_23.variants.n1` is tight.
 -/
 @[category test, AMS 5]
 theorem erdos_23.variants.n1_tight :
     ∃ (G : SimpleGraph (Fin 5)), G.CliqueFree 3 ∧ ∀ (H : SimpleGraph (Fin 5)),
         H ≤ G → H.IsBipartite → 1 ≤ (G.edgeFinset \ H.edgeFinset).card := by
-  sorry
+  -- The `5`-cycle is triangle-free, and a bipartite subgraph missing no edge would be the
+  -- `5`-cycle itself, which has chromatic number `3`.
+  refine ⟨cycleGraph 5, by unfold CliqueFree; decide +kernel, fun H hHG hH => ?_⟩
+  by_contra hcon
+  have h0 := Finset.card_eq_zero.1 (Nat.lt_one_iff.1 (not_le.1 hcon))
+  have hsub := Finset.sdiff_eq_empty_iff_subset.1 h0
+  rw [Finset.subset_iff] at hsub
+  simp only [mem_edgeFinset] at hsub
+  have hGH : cycleGraph 5 ≤ H := edgeSet_subset_edgeSet.1 fun _ he => hsub he
+  obtain rfl : H = cycleGraph 5 := le_antisymm hHG hGH
+  have h2 := hH.chromaticNumber_le
+  rw [chromaticNumber_cycleGraph_of_odd 5 (by norm_num) (by decide)] at h2
+  exact absurd h2 (by decide)
 
 open scoped Classical in
 /--
@@ -93,7 +110,9 @@ open scoped Classical in
 The blow-up of $C_5$ shows that the bound $n^2$ in Erdős Problem 23 is tight:
 any bipartite subgraph must omit at least $n^2$ edges.
 -/
-@[category test, AMS 5]
+@[category test, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/YuguangTong/formal-conjectures-proofs/blob/c6e4b131d584b2ea3cf4d2a8510c80ccc1cbacda/FormalConjecturesProofs/Erdos23/SmallCases.lean#L100"]
 theorem blowupC5_tight (n : ℕ) (_hn : 0 < n) (H : SimpleGraph (ZMod 5 × Fin n))
     (hH : H ≤ blowupC5 n) (hBip : H.IsBipartite) :
     n ^ 2 ≤ ((blowupC5 n).edgeFinset \ H.edgeFinset).card := by
@@ -103,8 +122,8 @@ open scoped Classical in
 /--
 Can every triangle-free graph on $5n$ vertices be made bipartite by deleting at most $n^2$ edges?
 -/
-@[category research open, AMS 5]
-theorem erdos_23 : answer(sorry) ↔
+@[category research open, question, AMS 5]
+theorem erdos_23 :
     ∀ (n : ℕ) (V : Type) [Fintype V], Fintype.card V = 5 * n →
       ∀ (G : SimpleGraph V), G.CliqueFree 3 →
         ∃ (H : SimpleGraph V),

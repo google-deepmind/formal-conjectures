@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Open Quantum Problem 13: Mutually unbiased bases
@@ -69,7 +70,10 @@ $k$ is the maximum number of mutually unbiased orthonormal bases in dimension $d
 - the open theorem `mutuallyUnbiasedBases` expresses the full problem for all $d \ge 2$;
 - the open theorem `mutuallyUnbiasedBases_dim6` expresses the especially important case
   $d = 6$;
-- the solved theorem `mutuallyUnbiasedBases_dim2` proves the qubit case $\mu(2) = 3$.
+- the solved theorem `mutuallyUnbiasedBases_dim2` proves the qubit case $\mu(2) = 3$;
+- the solved theorems `mutuallyUnbiasedBases_dim6_bounds` and
+  `mutuallyUnbiasedBases_dim6_bounds.variants.upper_five` record the bounds
+  $3 \le \mu(6) \le 7$ and $\mu(6) \le 5$.
 
 ## References
 
@@ -108,16 +112,28 @@ $k$ is the maximum number of mutually unbiased orthonormal bases in dimension $d
   *Mutually unbiased bases in dimension six: The four most distant bases*,
   Phys. Rev. A 83, 062303 (2011),
   arXiv:1103.1025.
+- [OAI26a] OpenAI,
+  *Exact Fourier certificates for complex Hadamard matrices of order six*.
+  OpenAI Math Release preprint (2026).
+  https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Exact-Fourier-certificates-for-complex-Hadamard-matrices-of-order-six-September-24-2026/Exact-Fourier-certificates-for-complex-Hadamard-matrices-of-order-six-September-24-2026.pdf
+- [OAI26b] OpenAI,
+  *The maximum number of mutually unbiased bases in dimension six*.
+  OpenAI Math Release preprint (2026).
+  https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-maximum-number-of-mutually-unbiased-bases-in-dimension-six-September-24-2026/The-maximum-number-of-mutually-unbiased-bases-in-dimension-six-September-24-2026.pdf
 
 ## Remark on the status of $d = 6$
 
 The dimension-six case is not known to be solved. At present, the best-known general picture is:
-- $3 \le \mu(6) \le 7$,
-- complete sets of $7$ MUBs are not known,
+- $3 \le \mu(6) \le 5$, where the upper bound was proved by an internal OpenAI model in
+  September 2026 [OAI26a] with a formal Lean proof,
+- a companion preprint [OAI26b] claims $\mu(6) = 3$ by a computer-assisted argument that is not
+  formalised,
 - and several analytic and numerical works give strong evidence that one cannot go beyond $3$.
 
 This is why the theorem `mutuallyUnbiasedBases_dim6` is marked as an open research statement.
 -/
+
+@[expose] public section
 noncomputable section
 namespace OpenQuantumProblem13
 
@@ -173,6 +189,43 @@ theorem hasMUBs_zero (d : ℕ) : HasMUBs d 0 := by
 @[category test, AMS 5 15 81 94]
 theorem hasMUBs_one (d : ℕ) : HasMUBs d 1 := by
   exact ⟨fun _ => 1, fun {i j} hij => absurd (Subsingleton.elim i j) hij⟩
+
+open scoped Kronecker in
+/-- The product basis of two unitary bases, indexed in the product dimension. -/
+def tensorBasis {d e : ℕ} (U : UMat d) (V : UMat e) : UMat (d * e) :=
+  ⟨(U.val ⊗ₖ V.val).submatrix finProdFinEquiv.symm finProdFinEquiv.symm, by
+    have h := Matrix.kronecker_mem_unitary U.property V.property
+    change _ ∈ Matrix.unitaryGroup _ _ at h
+    rw [Matrix.mem_unitaryGroup_iff'] at h ⊢
+    rw [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_submatrix, Matrix.submatrix_mul_equiv]
+    simpa only [Matrix.star_eq_conjTranspose, Matrix.submatrix_one_equiv] using
+        congrArg (fun M => M.submatrix finProdFinEquiv.symm finProdFinEquiv.symm) h⟩
+
+open scoped Kronecker in
+/-- Tensoring two unbiased pairs gives an unbiased pair in the product dimension. -/
+@[category API, AMS 5 15 81 94]
+lemma IsUnbiased.tensorBasis {d e : ℕ} {U U' : UMat d} {V V' : UMat e}
+    (hU : IsUnbiased U U') (hV : IsUnbiased V V') :
+    IsUnbiased (tensorBasis U V) (tensorBasis U' V') := by
+  intro i j
+  let f := (finProdFinEquiv : Fin d × Fin e ≃ Fin (d * e)).symm
+  change ‖(star ((U.val ⊗ₖ V.val).submatrix f f) *
+      (U'.val ⊗ₖ V'.val).submatrix f f) i j‖ ^ 2 = (↑(d * e) : ℝ)⁻¹
+  rw [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_submatrix, Matrix.submatrix_mul_equiv,
+    Matrix.conjTranspose_kronecker, ← Matrix.mul_kronecker_mul]
+  simp only [Matrix.submatrix_apply, Matrix.kroneckerMap_apply, norm_mul, mul_pow, Nat.cast_mul,
+    mul_inv_rev]
+  rw [← Matrix.star_eq_conjTranspose, ← Matrix.star_eq_conjTranspose]
+  exact (congrArg₂ (· * ·) (hU _ _) (hV _ _)).trans (mul_comm _ _)
+
+/-- Equally large mutually unbiased families in two dimensions give a family of the
+same size in the product dimension. -/
+@[category API, AMS 5 15 81 94]
+theorem HasMUBs.mul {d e k : ℕ} (hd : HasMUBs d k) (he : HasMUBs e k) :
+    HasMUBs (d * e) k := by
+  obtain ⟨B, hB⟩ := hd
+  obtain ⟨C, hC⟩ := he
+  exact ⟨fun i => tensorBasis (B i) (C i), fun {i j} hij => (hB hij).tensorBasis (hC hij)⟩
 
 namespace Qubit
 
@@ -510,6 +563,7 @@ end Qubit
 theorem mutuallyUnbiasedBases_dim2 : IsMaxMUBCount 2 3 := by
   simpa using Qubit.qubit_maximal
 
+set_option linter.style.formal_proof_palomar false in
 /-- Known general bounds in dimension $6$: the maximal number of mutually unbiased bases
 satisfies $3 \le \mu(6) \le 7$. -/
 @[category research solved, AMS 5 15 81 94,
@@ -518,48 +572,71 @@ theorem mutuallyUnbiasedBases_dim6_bounds :
     HasMUBs 6 3 ∧ ∀ m : ℕ, HasMUBs 6 m → m ≤ 7 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
+/-- The upper bound $\mu(6) \le 5$: every family of mutually unbiased bases in $\mathbb{C}^6$
+has at most five members. This was proved by an internal OpenAI model in September 2026
+[OAI26a]; see the linked Lean proof. That proof represents each basis as an `OrthonormalBasis`
+of `EuclideanSpace ℂ (Fin 6)`, which corresponds to the columns of a unitary matrix here. -/
+@[category research solved, AMS 5 15 81 94, formal_proof using lean4 at
+  "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Analysis/MutuallyUnbiased/Main.lean#L22"]
+theorem mutuallyUnbiasedBases_dim6_bounds.variants.upper_five :
+    ∀ m : ℕ, HasMUBs 6 m → m ≤ 5 := by
+  sorry
+
 /- ## Open problems -/
+
+def mutuallyUnbiasedBases_dim6.answer : ℕ := sorry
 
 /-- Special case in dimension $6$: determine the maximal number of mutually unbiased
 orthonormal bases in $\mathbb{C}^6$. -/
-@[category research open, AMS 5 15 81 94]
+@[category research open, question value, AMS 5 15 81 94]
 theorem mutuallyUnbiasedBases_dim6 :
-    IsMaxMUBCount 6 (answer(sorry)) := by
+    IsMaxMUBCount 6 (mutuallyUnbiasedBases_dim6.answer) := by
   sorry
+
+def mutuallyUnbiasedBases_dim10.answer : ℕ := sorry
 
 /-- Special case in dimension $10$ (not a prime power): determine the maximal number of
 mutually unbiased orthonormal bases in $\mathbb{C}^{10}$. -/
-@[category research open, AMS 5 15 81 94]
+@[category research open, question value, AMS 5 15 81 94]
 theorem mutuallyUnbiasedBases_dim10 :
-    IsMaxMUBCount 10 (answer(sorry)) := by
+    IsMaxMUBCount 10 (mutuallyUnbiasedBases_dim10.answer) := by
   sorry
+
+def mutuallyUnbiasedBases_dim12.answer : ℕ := sorry
 
 /-- Special case in dimension $12$ (not a prime power): determine the maximal number of
 mutually unbiased orthonormal bases in $\mathbb{C}^{12}$. -/
-@[category research open, AMS 5 15 81 94]
+@[category research open, question value, AMS 5 15 81 94]
 theorem mutuallyUnbiasedBases_dim12 :
-    IsMaxMUBCount 12 (answer(sorry)) := by
+    IsMaxMUBCount 12 (mutuallyUnbiasedBases_dim12.answer) := by
   sorry
+
+def mutuallyUnbiasedBases_dim14.answer : ℕ := sorry
 
 /-- Special case in dimension $14$ (not a prime power): determine the maximal number of
 mutually unbiased orthonormal bases in $\mathbb{C}^{14}$. -/
-@[category research open, AMS 5 15 81 94]
+@[category research open, question value, AMS 5 15 81 94]
 theorem mutuallyUnbiasedBases_dim14 :
-    IsMaxMUBCount 14 (answer(sorry)) := by
+    IsMaxMUBCount 14 (mutuallyUnbiasedBases_dim14.answer) := by
   sorry
+
+def mutuallyUnbiasedBases_dim15.answer : ℕ := sorry
 
 /-- Special case in dimension $15$ (not a prime power): determine the maximal number of
 mutually unbiased orthonormal bases in $\mathbb{C}^{15}$. -/
-@[category research open, AMS 5 15 81 94]
+@[category research open, question value, AMS 5 15 81 94]
 theorem mutuallyUnbiasedBases_dim15 :
-    IsMaxMUBCount 15 (answer(sorry)) := by
+    IsMaxMUBCount 15 (mutuallyUnbiasedBases_dim15.answer) := by
   sorry
+
+def mutuallyUnbiasedBases.answer : ℕ → ℕ := sorry
 
 /-- Open Quantum Problem 13: determine the maximal number of mutually unbiased orthonormal
 bases in $\mathbb{C}^d$ for $d \ge 2$. -/
-@[category research open, AMS 5 15 81 94]
+@[category research open, question value, AMS 5 15 81 94]
 theorem mutuallyUnbiasedBases (d : ℕ) (hd : 2 ≤ d) :
-    IsMaxMUBCount d ((answer(sorry) : ℕ → ℕ) d) := by
+    IsMaxMUBCount d (mutuallyUnbiasedBases.answer d) := by
   sorry
 
 end OpenQuantumProblem13

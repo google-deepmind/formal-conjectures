@@ -13,13 +13,17 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 1064
 
 *Reference:* [erdosproblems.com/1064](https://www.erdosproblems.com/1064)
 -/
+
+@[expose] public section
 
 open Nat Filter Topology
 
@@ -32,7 +36,8 @@ Reference: [LuPo02] Luca, Florian and Pomerance, Carl, On some problems of {M}\p
 os concerning the arithmetical functions {$\phi$} and
 {$\sigma$}. Colloq. Math.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem erdos_1064 : {n | φ n > φ (n - φ n)}.HasDensity 1 := by
   sorry
 
@@ -79,7 +84,8 @@ Reference:
 os concerning the arithmetical functions {$\phi$} and
 {$\sigma$}. Colloq. Math. (2002), 111--130.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem erdos_1064.variants.general_function (f : ℕ → ℕ)
     (hf : (fun n ↦ (f n : ℝ)) =o[atTop] (fun n ↦ (n : ℝ))) :
     {n : ℕ | φ (n - φ n) + f n < φ n}.HasDensity 1 := by

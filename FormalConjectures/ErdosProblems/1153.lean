@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 1153
@@ -28,6 +30,8 @@ import FormalConjecturesUtil
 - [Ya26] Yang, E., *A Lean formalisation of Erdős problem 1153* (2026).
   [GitHub](https://github.com/ethn-y/erdos-1153-lean).
 -/
+
+@[expose] public section
 
 namespace Erdos1153
 
@@ -66,10 +70,10 @@ $$
 This was resolved by Tao [Ta26b], who proved the stronger lower bound
 $\max_{x\in[a,b]}\lambda(x)\geq \frac{2}{\pi}\log n-O(1)$.
 -/
-@[category research solved, AMS 41,
+@[category research solved, question, AMS 41,
   formal_proof using lean4 at
     "https://github.com/ethn-y/erdos-1153-lean/blob/03bd3e064c0b95e8e7d335fa0f3e3de0713ca777/Erdos1153/Main.lean#L34"]
-theorem erdos_1153 : answer(True) ↔
+theorem erdos_1153 :
     ∀ a b : ℝ,
       -1 ≤ a → a < b → b ≤ 1 →
       ∀ ε : ℝ, 0 < ε →

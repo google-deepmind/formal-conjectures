@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Smallest number $k$ such that $kn + 1$ is prime
@@ -22,6 +23,8 @@ import FormalConjecturesUtil
 *References:*
 - [A34693](https://oeis.org/A34693)
 -/
+
+@[expose] public section
 
 namespace OeisA34693
 
@@ -72,7 +75,7 @@ theorem exists_k_best_possible : ∃ n > (0 : ℕ), ∀ (k : ℕ),
   refine ⟨19, by norm_num, ?_⟩
   have hy : Real.nthRoot 100 ((19 : ℕ) : ℝ) = (19 : ℝ) ^ (((100 : ℕ) : ℝ))⁻¹ := by
     simp only [Real.nthRoot]
-    rw [if_pos (by decide : Even 100)]
+    rw [ite_eq_left (by decide : Even 100)]
     norm_num
   have h100 : (Real.nthRoot 100 ((19 : ℕ) : ℝ)) ^ (100 : ℕ) = 19 := by
     rw [hy]; exact Real.rpow_inv_natCast_pow (by norm_num) (by norm_num)

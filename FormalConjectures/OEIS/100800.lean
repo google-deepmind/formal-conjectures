@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Conjectures associated with A100800
@@ -26,6 +27,8 @@ exists.
 *References:*
 - [A100800](https://oeis.org/A100800)
 -/
+
+@[expose] public section
 
 namespace OeisA100800
 
@@ -60,7 +63,7 @@ noncomputable def a (n : ℕ) : ℕ :=
 lemma a_of_dvd {n : ℕ} (h : n ∣ f n) : a n = f n := by
   have hex : ∃ k, n ∣ f^[k + 1] n := ⟨0, by simpa using h⟩
   have hfind : Nat.find hex = 0 := (Nat.find_eq_zero hex).2 (by simpa using h)
-  rw [a, dif_pos hex, hfind]
+  rw [a, dite_eq_left hex, hfind]
   simp
 
 /-- Term theorems verifying the first few values of the sequence against the official OEIS b-file -/

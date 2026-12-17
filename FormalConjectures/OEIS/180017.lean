@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Difference of digit sums in base 3 and base 2
@@ -24,6 +25,8 @@ $$a(n) = \sum \mathrm{digits}_3(n) - \sum \mathrm{digits}_2(n).$$
 
 *References:*
 - [A180017](https://oeis.org/A180017)-/
+
+@[expose] public section
 
 namespace OeisA180017
 
@@ -48,8 +51,12 @@ theorem a_4 : a 4 = 1 := by norm_num [a]
 
 /--
 "This sequence is positive on average, since 1/log(3) > 1/log(4). Do all integers appear
-infinitely often?" - Charles R Greathouse IV, Feb 07 2013-/
-@[category research open, AMS 11]
+infinitely often?" - Charles R Greathouse IV, Feb 07 2013.
+
+The answer is yes: every integer `z` occurs infinitely often as `s_3(n) - s_2(n)`.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000004&version=1"]
 theorem conjecture (z : ℤ) : Set.Infinite {n : ℕ | a n = z} := by
   sorry
 

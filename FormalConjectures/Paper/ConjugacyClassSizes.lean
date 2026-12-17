@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # The $S_3$-conjecture (conjugacy classes of distinct sizes)
@@ -35,9 +36,13 @@ A finite group in which distinct conjugacy classes have distinct cardinalities i
 *anti-homogeneous* group (or *ah-group*). The symmetric group $S_3$ is an ah-group: its three
 conjugacy classes have sizes $1$, $2$, and $3$. Markel's **$S_3$-conjecture** (1973) asserts that,
 up to isomorphism, $S_3$ is the only nontrivial finite ah-group. The conjecture has been proved
-for all solvable groups (independently by Zhang and by Knörr–Lempken–Thielcke), but the general
-non-solvable case remains open.
+for all solvable groups (independently by Zhang and by Knörr–Lempken–Thielcke).
+
+Marco Damele's preprint [A proof of Markel's S3 conjecture](https://arxiv.org/abs/2612.05453)
+claims a proof for all finite groups (Theorem 1).
 -/
+
+@[expose] public section
 
 namespace ConjugacyClassSizes
 
@@ -126,7 +131,7 @@ theorem hasDistinctConjClassSizes_perm_fin_three :
 /--
 **Markel's $S_3$-conjecture** (1973): any nontrivial finite ah-group is isomorphic to $S_3$.
 
-The conjecture is open in general; it is known to be true for solvable groups.
+The solvable case is known. Damele's preprint claims the general case.
 -/
 @[category research open, AMS 20]
 theorem conjClassSizes_iff_sym_three
