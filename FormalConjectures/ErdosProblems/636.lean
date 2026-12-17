@@ -85,7 +85,8 @@ number of edges. For example, the random graph $G(n, 1/2)$ has this property wit
 probability. This is the remark following Theorem 1.1 in [KwSu21], where it is proved in sketch
 form by a concentration inequality and a union bound; see also [AlKo09, Section 4].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000071"]
 theorem erdos_636.variants.best_possible :
     ∃ C > (0 : ℝ), ∃ K : ℝ, ∀ᶠ n : ℕ in atTop, ∃ G : SimpleGraph (Fin n),
       (G.cliqueNum : ℝ) < C * Real.log n ∧ (G.indepNum : ℝ) < C * Real.log n ∧

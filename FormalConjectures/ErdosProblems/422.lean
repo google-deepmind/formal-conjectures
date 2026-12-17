@@ -114,7 +114,7 @@ theorem IsHofstadterQ.not_eventuallyConst {f : ℕ+ → ℕ+} (hf : IsHofstadter
   have key (k : ℕ+) (hk : (k : ℕ) ≤ c + 1) : f (N + c + 2 - k) = c := hN _ <| by
     have hlt : k < N + c + 2 := by
       rw [← PNat.coe_lt_coe]; push_cast; omega
-    rw [← PNat.coe_le_coe, PNat.sub_coe, if_pos hlt]
+    rw [← PNat.coe_le_coe, PNat.sub_coe, ite_eq_left hlt]
     push_cast; omega
   have hn : f (N + c + 2) = c := hN _ <| by
     rw [← PNat.coe_le_coe]; push_cast; omega

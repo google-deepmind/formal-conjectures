@@ -73,7 +73,9 @@ theorem erdos_627 :
 Erdős [Er67c] proved that
 $$f(n) \asymp \frac{n}{(\log_2 n)^2}.$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000052"]
 theorem erdos_627.variants.theta :
     (fun n : ℕ ↦ maxChromaticCliqueRatio n) =Θ[atTop]
       (fun n : ℕ ↦ (n : ℝ) / Real.logb 2 n ^ 2) := by
@@ -83,7 +85,9 @@ theorem erdos_627.variants.theta :
 Erdős [Er67c] proved the lower bound
 $$f(n) \geq \left(\frac{1}{4} + o(1)\right) \frac{n}{(\log_2 n)^2}.$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000052"]
 theorem erdos_627.variants.lower :
     ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       (1 / 4 - ε) * ((n : ℝ) / Real.logb 2 n ^ 2) ≤ maxChromaticCliqueRatio n := by
@@ -95,7 +99,9 @@ $$f(n) \leq (4 + o(1)) \frac{n}{(\log_2 n)^2}.$$
 Erdős states the constant as $1$, but Araujo, Filipe, and Miyazaki [AFM25] note that his method
 gives $4$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000052"]
 theorem erdos_627.variants.upper :
     ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       maxChromaticCliqueRatio n ≤ (4 + ε) * ((n : ℝ) / Real.logb 2 n ^ 2) := by
@@ -105,7 +111,9 @@ theorem erdos_627.variants.upper :
 Consequently, if the limit in `Erdos627.erdos_627` exists, it lies in $[1/4, 4]$ [Er67c]
 (with the correction of the upper constant from $1$ to $4$ noted in [AFM25]).
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000052"]
 theorem erdos_627.variants.limit_bounds :
     ∀ L : ℝ, Tendsto (fun n : ℕ ↦ maxChromaticCliqueRatio n / ((n : ℝ) / Real.logb 2 n ^ 2))
       atTop (𝓝 L) → 1 / 4 ≤ L ∧ L ≤ 4 := by
