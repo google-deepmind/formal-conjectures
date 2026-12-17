@@ -95,7 +95,8 @@ theorem erdos_860.variants.erdos_selfridge_lower :
 /--
 Ruzsa proved $h(n)/n\to \infty$, as reported in [Er92c, p. 36].
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem erdos_860.variants.ruzsa :
     Tendsto (fun n : ℕ ↦ (h n : ℝ) / n) atTop atTop := by
   sorry
