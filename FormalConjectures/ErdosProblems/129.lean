@@ -62,7 +62,7 @@ Erdős–Gyárfás Conjecture (Problem 129) [Er97b]:
 For every $r \geq 2$, does there exist a constant $C = C(r) > 1$ such that
 $R(n; 3, r) < C^{\sqrt{n}}$ for all sufficiently large integers $n$?
 
-The conjecture is **disproved** (`answer(False)`): as observed by Antonio Girao,
+The conjecture is **disproved**: as observed by Antonio Girao,
 a probabilistic coloring of $K_N$ (each edge independently uniformly at random
 in $r$ colors) shows $R(n; 3, 2) \geq C^n$ for some $C > 1$, which grows faster
 than $C^{\sqrt{n}}$, contradicting the conjectured upper bound.
@@ -89,7 +89,7 @@ theorem erdos_129_lower_bound :
 
 /--
 Generalized Erdős–Gyárfás conjecture [Er97b]: for all $r, k \geq 2$,
-there exist constants $C_1, C_2 > 1$ (depending only on $r$) such that
+there exist constants $C_1, C_2 > 1$ (depending on $r$ and $k$) such that
 $C_1^{n^{1/(k-1)}} < R(n; k, r) < C_2^{n^{1/(k-1)}}$ for all sufficiently large $n$.
 The same $r=2$, $k=3$ counterexample disproves this generalized upper bound.
 -/

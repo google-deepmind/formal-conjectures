@@ -112,18 +112,9 @@ theorem erdos_112.variants.le_ramsey3 (n m : ℕ) : dirRamsey n m ≤ ramsey3 n 
 theorem erdos_112.variants.le_three_pow (n m : ℕ) : dirRamsey n m ≤ 3 ^ (n + 2 * m) := by
   sorry
 
-def erdos_112.variants.k_3_3.answer : ℕ := sorry
-
-def erdos_112.variants.k_3_4.answer : ℕ := sorry
-
-/-- Determine $k(3,3)$. -/
-@[category research open, question value, AMS 5]
-theorem erdos_112.variants.k_3_3 : dirRamsey 3 3 = erdos_112.variants.k_3_3.answer := by
-  sorry
-
-/-- Determine $k(3,4)$. -/
-@[category research open, question value, AMS 5]
-theorem erdos_112.variants.k_3_4 : dirRamsey 3 4 = erdos_112.variants.k_3_4.answer := by
+/-- Bermond proved $k(3,3)=9$; see the introduction of [IRW21]. -/
+@[category research solved, AMS 5]
+theorem erdos_112.variants.k_3_3 : dirRamsey 3 3 = 9 := by
   sorry
 
 /-- The least number of vertices forcing an independent $n$-set or a directed path
