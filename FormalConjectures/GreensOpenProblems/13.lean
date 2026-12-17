@@ -30,6 +30,8 @@ public import FormalConjecturesUtil
 - [ShDo26] Shi, Ruizhe, and Yiqi Dong. "An improved upper bound for colorings without
   symmetrically colored $k$-term arithmetic progressions." (2026).
   [arXiv:2607.20752](https://arxiv.org/abs/2607.20752)
+- [Da26] Davis, Cinna. [Ruzsa's question on progressions in uniform
+  sets](https://itsdavis.com/solved-conjectures/results/ruzsa-uniform-progressions/) (2026).
 -/
 
 @[expose] public section
@@ -76,6 +78,8 @@ $\gg \alpha^{100} N^2$ 4-term arithmetic progressions?
 At most $4N$ pairs $(n, d)$ have $d = 0$, $2d = 0$ or $3d = 0$ in $\mathbb{Z}/N\mathbb{Z}$, so
 counting these degenerate progressions does not change the answer.
 The answer is no for every exponent below $5$ (`green_13.variants.shi_dong`).
+
+[Da26] reports a construction for every fixed exponent without independent mathematical review.
 -/
 @[category research open, question, AMS 5 11]
 theorem green_13 : ManyFourAPs 100 := by
