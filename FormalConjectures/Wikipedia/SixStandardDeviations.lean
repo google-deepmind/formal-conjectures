@@ -59,13 +59,16 @@ For every $n$ and every family of $n$ subsets $S_1, \dots, S_n$ of $\{1, \dots, 
 there is a colouring $\chi : \{1, \dots, n\} \to \{-1, +1\}$ such that
 $\left|\sum_{j \in S_i} \chi(j)\right| \le 6\sqrt{n}$ for every $i$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000042"]
 theorem six_standard_deviations :
     ∀ (n : ℕ) (S : Fin n → Finset (Fin n)),
       ∃ χ : Fin n → ℝ, (∀ j, χ j = 1 ∨ χ j = -1) ∧
         ∀ i, |∑ j ∈ S i, χ j| ≤ 6 * Real.sqrt n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **The random colouring bound**
 
@@ -85,6 +88,24 @@ theorem six_standard_deviations.variants.random_bound :
     ∃ K : ℝ, 0 < K ∧ ∀ (n : ℕ) (S : Fin n → Finset (Fin n)),
       ∃ χ : Fin n → ℝ, (∀ j, χ j = 1 ∨ χ j = -1) ∧
         ∀ i, |∑ j ∈ S i, χ j| ≤ K * Real.sqrt (n * Real.log (n + 2)) := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/--
+**A universal discrepancy bound**
+
+There is a positive universal constant $K$ such that every family of $n$ subsets
+of the `n` points has a colouring with discrepancy at most $K\sqrt{n}$ in every
+row. This qualitative form has the optimal order of growth, but it does not assert
+the constant $6$ in Spencer's theorem.
+-/
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/Lemmy00/spencer-universal-bound-lean/blob/e8d83c0a99f7c1be5a04aa155164bc477d2c6df3/Spencer/UniversalBound.lean#L15"]
+theorem six_standard_deviations.variants.universal_bound :
+    ∃ K : ℝ, 0 < K ∧ ∀ (n : ℕ) (S : Fin n → Finset (Fin n)),
+      ∃ χ : Fin n → ℝ, (∀ j, χ j = 1 ∨ χ j = -1) ∧
+        ∀ i, |∑ j ∈ S i, χ j| ≤ K * Real.sqrt n := by
   sorry
 
 /--

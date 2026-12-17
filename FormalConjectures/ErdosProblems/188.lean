@@ -40,12 +40,14 @@ def s := { k : ℕ | ∃ blue : Set ℂ,
   (Set.univ \ blue).Pairwise (fun c₁ c₂ => dist c₁ c₂ ≠ 1) ∧
     ¬ (∃ᵉ (bs ⊆ blue) (z) (d), ‖d‖ = 1 ∧ bs.IsAPOfLengthWith k z d) }
 
+def erdos_188.answer : ℕ := sorry
+
 /--
 What is the smallest $k$ such that $\mathbb{R}^2$ can be red/blue coloured with no pair of red
 points unit distance apart, and no $k$-term arithmetic progression of blue points with distance 1?
 -/
-@[category research open, AMS 5]
-theorem erdos_188 : IsLeast s answer(sorry) := by
+@[category research open, question value, AMS 5]
+theorem erdos_188 : IsLeast s erdos_188.answer := by
   sorry
 
 /--
@@ -55,7 +57,8 @@ It has been shown that there is a large $M$ so that it is possible to partition 
 two sets $A$ and $B$ so that $A$ contains no pair of points with distance 1 and $B$ contains no A.P.
 of length $M$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 theorem erdos_188.variants.nonempty : s.Nonempty := by
   sorry
 
@@ -65,7 +68,8 @@ Old and new problems and results in combinatorial number theory by Erdős & Grah
 How small can $M$ be made? The only estimate currently known is that $M \le 10000000$ (more or less).
 In the other direction, it has just been shown by R. Juhász [Ju (79)] that we must have $M \ge 5$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 theorem erdos_188.variants.estimate : (∀ k, k ∈ s → 5 ≤ k) ∧ (∃ k ∈ s, k ≤ 10000000) := by
   sorry
 
