@@ -30,6 +30,8 @@ public import FormalConjecturesUtil
 - [Er90] Erdős, P., Some of my favourite unsolved problems. (1990)
 - [Er97d] Erdős, P., Some recent problems and results in graph theory. (1997)
 - [Er97f] Erdős, P., Some unsolved problems. (1997)
+- [Pl26] Plasma AI, Lean proof that $h_G(n)/n \to \infty$ for every graph that is not
+  countably colourable. [plasma-ai/erdos-111](https://github.com/plasma-ai/erdos-111) (2026).
 
 See also Erdős Problem [74].
 
@@ -78,8 +80,12 @@ If $G$ is a graph with chromatic number $\aleph_1$, is it true that $h_G(n)/n \t
 Formally: for every graph $G$ (on a type $V$) with chromatic cardinal $\aleph_1$, the ratio
 $h_G(n)/n$ tends to infinity: for every constant $C$, all sufficiently large $n$ satisfy
 $h_G(n) > C \cdot n$.
+
+The answer is yes [Pl26]: if every finite subgraph on $m$ vertices can be made bipartite by
+deleting at most $Cm$ edges, then $G$ is countably colourable.
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-19-000007"]
 theorem erdos_111 :
     ∀ (V : Type) (G : SimpleGraph V), G.chromaticCardinal = ℵ_ 1 →
       Filter.Tendsto (fun n : ℕ => (hG G n : ℝ) / n) Filter.atTop Filter.atTop := by
@@ -99,10 +105,10 @@ become bipartite.
 
 This is a *strictly weaker* statement than the headline `erdos_111`, which asks for
 $h_G(n)/n \to \infty$ (i.e., $h_G(n)$ grows *super-linearly* — the constant `c` could be
-taken arbitrarily large for a fixed graph $G$). Whether the linear lower bound can be
-improved to super-linear remains the open question.
+taken arbitrarily large for a fixed graph $G$). The super-linear bound was proved in [Pl26].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-19-000007"]
 theorem erdos_111.variants.lower_bound :
     ∀ (V : Type) (G : SimpleGraph V), G.chromaticCardinal = ℵ_ 1 →
       ∃ c : ℝ, 0 < c ∧
@@ -114,7 +120,8 @@ theorem erdos_111.variants.lower_bound :
 chromatic number $\aleph_1$ such that $h_G(n) \ll n^{3/2}$, i.e., there is a constant $C > 0$
 with $h_G(n) \leq C \cdot n^{3/2}$ for all $n$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000058"]
 theorem erdos_111.variants.upper_bound_existence :
     ∃ (V : Type) (G : SimpleGraph V), G.chromaticCardinal = ℵ_ 1 ∧
       (fun n : ℕ => (hG G n : ℝ)) =O[atTop] (fun n : ℕ => (n : ℝ) ^ (3 / 2 : ℝ)) := by
@@ -124,8 +131,14 @@ theorem erdos_111.variants.upper_bound_existence :
 Erdős conjectured [Er81] that for every $\varepsilon > 0$ there is a graph $G$ with
 $\chi(G) = \aleph_1$ such that $h_G(n) \ll n^{1+\varepsilon}$.
 The graph is chosen after $\varepsilon$.
+
+Proved in ZFC by Tanner Clary, with AI assistance, by establishing
+$h_{\mathrm{Sh}_k(L)}(n) \le (2k - 1) n^{1 + 1/k}$ for every linear order $L$ and $k \ge 1$ via a
+weighted inductive 2-coloring, and constructing a tree-of-colorings graph over $\mathrm{Sh}_k$ of
+chromatic cardinal $\aleph_1$ that embeds injectively as a subgraph of $\mathrm{Sh}_k(\widetilde{L})$.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000058"]
 theorem erdos_111.variants.erdos_conjecture :
     ∀ ε : ℝ, 0 < ε → ∃ (V : Type) (G : SimpleGraph V),
       G.chromaticCardinal = ℵ_ 1 ∧

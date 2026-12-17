@@ -58,7 +58,8 @@ In fact, in both [Ko16] and [SWCol] a single 2-coloring of ℝ is constructed su
 $k ≥ 2$ and every uncountable $A ⊆ ℝ$ the sums of $k$ distinct elements of $A$ are not
 monochromatic.
 -/
-@[category research solved, question, AMS 3 5]
+@[category research solved, question, AMS 3 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000047"]
 theorem erdos_965.variants.generalization :
     ¬ ∀ f : ℝ → Fin 2, ∃ k ≥ 2, ∃ A : Set ℝ, ¬ A.Countable ∧ ∀ s t : Finset ℝ,
       ↑s ⊆ A → ↑t ⊆ A → s.card = k → t.card = k → f (s.sum id) = f (t.sum id) := by

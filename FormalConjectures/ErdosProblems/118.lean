@@ -70,7 +70,9 @@ Larson [La00] gave the concrete counterexample $\alpha = \omega^{\omega^2}$, for
 $\alpha \to (\alpha, 3)^2$ holds yet $\alpha \not\to (\alpha, 5)^2$. See Chapter 2.9 of
 [HST10] for further background.
 -/
-@[category research solved, question, AMS 3]
+@[category research solved, question, AMS 3,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000051"]
 theorem erdos_118 :
     ¬ ∀ α : Ordinal.{0}, OrdinalRamsey α α 3 →
       ∀ n : ℕ, 3 ≤ n → OrdinalRamsey α α n := by
@@ -86,7 +88,9 @@ $\omega^{\omega^2} \to (\omega^{\omega^2}, 3)^2$, yet
 $\omega^{\omega^2} \not\to (\omega^{\omega^2}, 5)^2$ [La00], so the answer to the
 Erdős–Hajnal question is negative already at $n = 5$.
 -/
-@[category research solved, AMS 3]
+@[category research solved, AMS 3,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000051"]
 theorem larson : OrdinalRamsey (ω ^ ω ^ (2 : Ordinal)) (ω ^ ω ^ (2 : Ordinal)) 3 ∧
     ¬ OrdinalRamsey (ω ^ ω ^ (2 : Ordinal)) (ω ^ ω ^ (2 : Ordinal)) 5 := by
   sorry

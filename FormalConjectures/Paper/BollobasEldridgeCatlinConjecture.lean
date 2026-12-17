@@ -31,6 +31,12 @@ public import FormalConjecturesUtil
   *J. London Math. Soc.* 48, pp. 39--51.
 * [CSS03] Csaba, B., Shokoufandeh, A. and Szemerédi, E. (2003). "Proof of a conjecture of
   Bollobás and Eldridge for graphs of maximum degree three." *Combinatorica* 23, pp. 35--72.
+
+For sufficiently large $n$, [Lin and Yang](https://arxiv.org/abs/2612.05794) and
+[Kim and Liu](https://arxiv.org/abs/2612.10346) prove the conjecture when one maximum degree
+has a fixed upper bound. Kim and Liu also prove packing for arbitrary maximum degrees when
+$(\Delta_1+1)(\Delta_2+1) \le (1-\varepsilon)n$ for fixed $0 < \varepsilon < 1$ and sufficiently
+large $n$ (Theorems 1.2 and 1.3).
 -/
 
 @[expose] public section
@@ -66,7 +72,8 @@ If $2\Delta_1\Delta_2 < n$ then $G_1$ and $G_2$ pack.
 
 *Reference:* [SS78].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-14-000010"]
 theorem bollobas_eldridge_catlin_conjecture.variants.sauer_spencer
     {V : Type} [Fintype V] [DecidableEq V] (G₁ G₂ : SimpleGraph V)
     [DecidableRel G₁.Adj] [DecidableRel G₂.Adj]

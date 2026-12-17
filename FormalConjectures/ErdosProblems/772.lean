@@ -74,7 +74,8 @@ theorem erdos_772.parts.ii :
   sorry
 
 /-- Alon and Erdős [AlEr85] proved that $H_k(n) \gg_k n^{2/3}$. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem erdos_772.variants.alon_erdos (k : ℕ) (hk : 1 ≤ k) :
     ∃ c > 0, ∀ᶠ n : ℕ in atTop, c * (n : ℝ) ^ (2 / 3 : ℝ) ≤ H k n := by
   sorry
@@ -86,7 +87,8 @@ Erdős has at most two unordered representations of each sum, hence at most four
 while $k\leq 2$ forces $A$ itself to be Sidon and so $H_k(n)=n$. For $k=3$ the only collisions
 are $a+b=2c$, so the Sidon subsets of $A$ are its $3$-term-progression-free subsets, which have
 size $n^{1-o(1)}$, and the bound fails there too. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem erdos_772.variants.upper_bound :
     ∃ C : ℝ, ∀ k ≥ 4, ∀ᶠ n : ℕ in atTop,
       (H k n : ℝ) ≤ C * (n : ℝ) ^ (2 / 3 : ℝ) := by
