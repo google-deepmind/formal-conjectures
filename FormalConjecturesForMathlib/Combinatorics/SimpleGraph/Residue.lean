@@ -21,7 +21,6 @@ public import Mathlib.Data.Finset.Sort
 @[expose] public section
 
 namespace SimpleGraph
-open Classical
 
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
@@ -74,7 +73,6 @@ termination_by l => l.length
 decreasing_by
   simp_wf
   rw [havelHakimiStep_length_cons]
-  omega
 
 /--
 Computes the residue of a graph `G`, i.e. the number of zeros remaining after iteratively

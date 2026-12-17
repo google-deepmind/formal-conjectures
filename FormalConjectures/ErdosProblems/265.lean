@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 265
@@ -25,22 +27,12 @@ Let $1 \leq a_1 < a_2 < \cdots$ be an increasing sequence of integers. How fast 
 $a_n \to \infty$ grow if $\sum \frac{1}{a_n}$ and $\sum \frac{1}{a_n - 1}$ are both
 rational?
 
-Two points of care in this formalisation.
-
-*The literal statement admits $a_1 = 1$*, which makes $a_1 - 1 = 0$ and the second
-series ill-defined. We therefore require $2 \leq a_0$; combined with `StrictMono` this
-gives $2 \leq a_n$ for all $n$. Cantor's example correspondingly begins at $n = 3$.
-This ambiguity has been reported upstream at
-[teorth/erdosproblems#359](https://github.com/teorth/erdosproblems/issues/359).
-
-*The growth condition is deliberately not stated as* $1 < \limsup a_n^{1/2^n}$ over
-$\mathbb{R}$. `Filter.limsup` unfolds to `sInf {b | ∀ᶠ n, f n ≤ b}`, and
-`Real.sInf_empty : sInf ∅ = 0`, so an unbounded sequence yields the junk value $0$ and
-the inequality would evaluate to `False` precisely for the fastest-growing sequences —
-inverting the intended meaning. We use the equivalent existential form with `∃ᶠ`
-(frequently): $\limsup > 1$ is an infinitely-often condition, so `∀ᶠ` would encode the
-strictly stronger $\liminf > 1$.
+We require $a_0 \ge 2$ so that both denominator sequences are positive. The growth
+question uses an infinitely-often lower bound, which also handles unbounded growth
+without relying on a real-valued `limsup`.
 -/
+
+@[expose] public section
 
 open Filter
 
@@ -55,8 +47,8 @@ $\sum \frac{1}{a_n}$ and $\sum \frac{1}{a_n - 1}$ converge to rational numbers.
 def IsRationalPairSequence (a : ℕ → ℕ) : Prop :=
   StrictMono a ∧
     2 ≤ a 0 ∧
-    (∃ q : ℚ, ∑' n, (1 : ℝ) / (a n : ℝ) = q) ∧
-    (∃ q : ℚ, ∑' n, (1 : ℝ) / ((a n : ℝ) - 1) = q)
+    (∃ q : ℚ, HasSum (fun n ↦ (1 : ℝ) / (a n : ℝ)) (q : ℝ)) ∧
+    (∃ q : ℚ, HasSum (fun n ↦ (1 : ℝ) / ((a n : ℝ) - 1)) (q : ℝ))
 
 /--
 $2 \leq a_0$ together with `StrictMono` already forces $2 \leq a_n$ everywhere, so
@@ -89,8 +81,8 @@ def GrowthExceedsOne (a : ℕ → ℕ) : Prop :=
 **Erdős Problem 265.** The precise question that remains open is whether the growth
 exponent can exceed $1$.
 -/
-@[category research open, AMS 11]
-theorem erdos_265 : answer(sorry) ↔
+@[category research open, question, AMS 11]
+theorem erdos_265 :
     ∃ a : ℕ → ℕ, IsRationalPairSequence a ∧ GrowthExceedsOne a := by
   sorry
 
@@ -108,12 +100,15 @@ the naive `limsup` formulation does.
 theorem achievableRates_bddAbove : BddAbove AchievableRates := by
   sorry
 
+noncomputable def erdos_265.variants.sup_rate.answer : ℝ := sorry
+
 /--
 Companion supremum formulation of "how fast can it grow", for the reading of the problem
 that asks for the extremal rate rather than for a yes/no decision.
 -/
 @[category research open, AMS 11]
-theorem erdos_265.variants.sup_rate : sSup AchievableRates = answer(sorry) := by
+theorem erdos_265.variants.sup_rate :
+    sSup AchievableRates = erdos_265.variants.sup_rate.answer := by
   sorry
 
 /--

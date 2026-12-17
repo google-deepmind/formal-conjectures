@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 1095
@@ -33,6 +34,8 @@ import FormalConjecturesUtil
   for the {E}rdős-{S}elfridge function. (2020), 371--385.
 -/
 
+@[expose] public section
+
 open Nat hiding log
 open Real Filter
 open scoped Asymptotics Topology
@@ -44,7 +47,30 @@ Let $g(k)>k+1$ be the smallest $n$ such that all prime factors of $\binom{n}{k}$
 -/
 noncomputable def g (k : ℕ) : ℕ := sInf {m | k + 1 < m ∧ k < (m.choose k).minFac}
 
--- TODO: Add erdos_1095.
+def erdos_1095.answer : ℕ → ℝ := by sorry
+
+/--
+Let $g(k)>k+1$ be the smallest $n$ such that all prime factors of $\binom{n}{k}$ are $>k$.
+Estimate $g(k)$.
+-/
+@[category research open, question value, AMS 11]
+theorem erdos_1095 :
+    (fun k ↦ (g k : ℝ)) =Θ[atTop] erdos_1095.answer := by
+  sorry
+
+/-- Ecklund, Erdős, and Selfridge [EES74] conjectured that
+$\limsup_{k\to\infty} g(k+1)/g(k)=\infty$. -/
+@[category research open, AMS 11]
+theorem erdos_1095.variants.ratio_limsup :
+    ∀ M : ℝ, ∃ᶠ k in atTop, M < (g (k + 1) : ℝ) / g k := by
+  sorry
+
+/-- Ecklund, Erdős, and Selfridge [EES74] conjectured that
+$\liminf_{k\to\infty} g(k+1)/g(k)=0$. -/
+@[category research open, AMS 11]
+theorem erdos_1095.variants.ratio_liminf :
+    ∀ ε > (0 : ℝ), ∃ᶠ k in atTop, (g (k + 1) : ℝ) / g k < ε := by
+  sorry
 
 /-- The current record is $g(k) \gg \exp(c(\log k)^2)$ for some $c>0$, due to Konyagin [Ko99b]. --/
 @[category research solved, AMS 11]
@@ -53,9 +79,9 @@ theorem erdos_1095.variants.lower_solved :
   sorry
 
 /--
-Ecklund, Erdős, and Selfridge [EES74] conjectured $g(k)\leq \exp((1+o(1))k)$.
+Ecklund, Erdős, and Selfridge [EES74] proved $g(k)\leq \exp((1+o(1))k)$.
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11]
 theorem erdos_1095.variants.upper_conjecture :
     ∃ f : ℕ → ℝ, Tendsto f atTop (𝓝 0) ∧ ∀ᶠ k in atTop, g k ≤ exp (k * (1 + f k)) := by
   sorry
@@ -72,7 +98,8 @@ theorem erdos_1095.variants.lower_conjecture : ∃ c > 0, ∀ᶠ k in atTop, g k
 Sorenson, Sorenson, and Webster [SSWE20] give heuristic evidence that $\log g(k) \asymp \frac{k}{\log k}$.
 -/
 @[category research open, AMS 11]
-theorem erdos_1095.variants.log_equivalent : (fun k ↦ log (g k)) ~[atTop] (fun k ↦ k / log k) := by
+theorem erdos_1095.variants.log_equivalent :
+    (fun k ↦ log (g k)) =Θ[atTop] (fun k ↦ (k : ℝ) / log k) := by
   sorry
 
 end Erdos1095
