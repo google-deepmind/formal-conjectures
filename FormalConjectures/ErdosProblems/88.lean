@@ -39,6 +39,7 @@ open Filter
 
 namespace Erdos88
 
+set_option linter.style.formal_proof_palomar false in
 /--
 For any $\epsilon>0$ there exists $\delta=\delta(\epsilon)>0$ such that if $G$ is a graph on $n$
 vertices with no independent set or clique of size $\geq \epsilon\log n$ then $G$ contains an
@@ -62,7 +63,8 @@ Erdős and McKay proved the statement of `erdos_88` with $\delta n^2$ replaced b
 $\delta (\log n)^2$. Since $(\log n)^2 \leq n^2$, this weaker bound also follows from
 `erdos_88`.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000071"]
 theorem erdos_88.variants.erdos_mckay :
     ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ), ∀ n : ℕ, ∀ G : SimpleGraph (Fin n),
       (G.cliqueNum : ℝ) < ε * Real.log n → (G.indepNum : ℝ) < ε * Real.log n →

@@ -149,20 +149,24 @@ theorem u_invariant_values.variants.kaplansky_conjecture :
 
 /-- The $u$-invariant is never $3$ [Kaplansky1953, Theorem 2]; see also
 [Lam2005, Proposition XI.6.8] and [EKM2008, Corollary 36.4]. -/
-@[category research solved, AMS 11 12]
+@[category research solved, AMS 11 12, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem u_invariant_values.variants.not_three : ¬ IsUInvariant 3 := by
   sorry
 
 /-- The $u$-invariant is never $5$ [Lam2005, Proposition XI.6.8], [EKM2008, Corollary 36.4]. -/
-@[category research solved, AMS 11 12]
+@[category research solved, AMS 11 12, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem u_invariant_values.variants.not_five : ¬ IsUInvariant 5 := by
   sorry
 
 /-- The $u$-invariant is never $7$ [Lam2005, Proposition XI.6.8], [EKM2008, Corollary 36.4]. -/
-@[category research solved, AMS 11 12]
+@[category research solved, AMS 11 12, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem u_invariant_values.variants.not_seven : ¬ IsUInvariant 7 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Every power of $2$ is a $u$-invariant [Kaplansky1953, p. 202]: Theorem 3 of [Kaplansky1953]
 gives $u(F((t))) = 2u(F)$, so $u(\mathbb{C}((t_1)) \cdots ((t_k))) = 2^k$; see also

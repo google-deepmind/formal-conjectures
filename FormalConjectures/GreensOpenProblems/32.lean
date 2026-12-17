@@ -88,7 +88,8 @@ theorem green_32 :
   sorry
 
 /-- [Sh20, Theorem 1] implies a gap of at least $\lfloor 2p/|A| - 2 \rfloor$. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000017"]
 theorem green_32.variants.sh20_general :
     ∀ (p : ℕ), p.Prime → -- Theorem 1 is for any prime p, not just asymptotically
       ∀ A : Finset (ZMod p), 1 < A.card →
@@ -102,7 +103,8 @@ Note: More precisely [Sh20, Theorem 1] implies a gap of at least $\lfloor 2p/|A|
 For a set $A$ of size $\lfloor \sqrt{p} \rfloor$, this guarantees a gap of at least
 $\lfloor 2\sqrt{p} \rfloor - 2$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
 theorem green_32.variants.sh20_sqrt :
     ∀ᶠ p in atTop, p.Prime →
       ∀ A : Finset (ZMod p), A.card = ⌊Real.sqrt p⌋₊ →
@@ -116,6 +118,7 @@ theorem green_32.variants.szemeredi_regime :
       HasLargeGapDilate ω := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 In the regime $\omega(p) \le c \log p$, this is basically Dirichlet's lower bound for the size of
 Bohr sets [Gr24].
@@ -156,7 +159,8 @@ Tom Sanders' finite field variant [Gr24].
 If $N = 2^n$ and $A$ is a subset of size $\lfloor \sqrt{N} \rfloor$, then $A^c$ contains a coset of
 size at least $100\sqrt{N}$ for sufficiently large $n$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
 theorem green_32.variants.finite_field :
     ∀ᶠ n in atTop,
       ∀ A : Finset (𝔽₂ n), A.card = ⌊Real.sqrt (2^n : ℝ)⌋₊ →

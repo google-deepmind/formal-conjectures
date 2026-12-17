@@ -44,6 +44,7 @@ def IsCancellative (k A : Type*) [Field k]
     [CommRing B] [Algebra k B] [Algebra.FiniteType k B], Nonempty (A[X] ≃ₐ[k] B[X]) →
     Nonempty (A ≃ₐ[k] B)
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The **Zariski Cancellation Problem**: is every polynomial ring over a field `k` of characteristic
 `0` cancellative?
@@ -59,6 +60,7 @@ theorem zariski_cancellation_problem :
       IsCancellative k (MvPolynomial ι k) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The polynomial ring in four variables over $\mathbb{C}$ is not cancellative: there is a finitely
 generated $\mathbb{C}$-domain $A$ of Krull dimension $4$ with
@@ -82,7 +84,8 @@ theorem zariski_cancellation_problem.variants.dim_one
 /--
 The two variable polynomial ring `k[X]` is cancellative in any characteristic
 -/
-@[category research solved, AMS 13 14]
+@[category research solved, AMS 13 14, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000065&version=1"]
 theorem zariski_cancellation_problem.variants.dim_two {k : Type*} [Field k] :
     IsCancellative k (MvPolynomial (Fin 2) k) := by
   sorry

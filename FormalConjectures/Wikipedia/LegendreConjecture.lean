@@ -39,6 +39,7 @@ theorem legendre_conjecture :
     ∀ n ≥ 1, ∃ p ∈ Set.Ioo (n ^ 2) ((n + 1) ^ 2), Nat.Prime p := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 If there exists a constant `c > 0` such that
 `(n + 1).nth Nat.Prime - n.nth Nat.Prime < (n.nth Nat.Prime) ^ (1 / 2 - c)` for all large `n`,
@@ -54,10 +55,14 @@ theorem bounded_gap_legendre
   sorry
 
 /--
-Ferreira proved that the conjecture is true for sufficiently large n.
+Legendre's conjecture holds for all sufficiently large $n$: there is at least one prime between
+$n^2$ and $(n + 1)^2$.
+
+Ferreira claimed this in arXiv:2307.08725v4, but Proposition 2.18 fails at $\lambda = 1/2$, so
+the asymptotic statement remains open.
 -/
-@[category research solved, AMS 11]
-theorem legendre_conjecture.ferreira_large_n :
+@[category research open, AMS 11]
+theorem legendre_conjecture.large_n :
     ∀ᶠ n in atTop, ∃ p ∈ Set.Ioo (n ^ 2) ((n + 1) ^ 2), Nat.Prime p := by
   sorry
 

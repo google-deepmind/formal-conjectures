@@ -12,6 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# Note: `labeler.yml` and `welcome_pull_request.yml` trigger via `workflow_run`
+# on this exact workflow name; update them too if you rename it.
 name: 'Check Copyright Header'
 
 on:
@@ -29,6 +31,8 @@ jobs:
     steps:
     - name: Check out repository code
       uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      with:
+        persist-credentials: false
 
     - name: Run copyright check script
       uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8

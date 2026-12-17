@@ -46,6 +46,8 @@ This was solved by Erdős, Hickerson, and Pach [EHP89], who proved that one can 
 $f(n) \gg \log^* n$ (where $\log^*$ is the iterated logarithm function). This was improved by
 Swanepoel and Valtr [SwVa04] to $f(n) \gg \sqrt{\log n}$.
 
+In [SwVa04], $D$ denotes diameter, so the sphere defining `u D n` has radius $D/2$.
+
 See also [90](https://www.erdosproblems.com/90).
 -/
 @[category research solved, question, AMS 52, formal_proof using lean4 at
@@ -57,11 +59,11 @@ theorem erdos_605 : ∃ f : ℕ → ℝ, Tendsto f atTop atTop ∧ ∀ n : ℕ,
 
 /--
 For $D>1$ and $n\geq 2$, `u D n` is the maximum number of pairs of points at distance $1$ among
-$n$ points on the sphere of radius $D$ in $\mathbb{R}^3$.
+$n$ points on the sphere of diameter $D$ in $\mathbb{R}^3$.
 -/
 noncomputable def u (D : ℝ) (n : ℕ) : ℕ :=
   sSup {m | ∃ P : Finset ℝ³,
-    P.card = n ∧ (P : Set ℝ³) ⊆ sphere 0 D ∧ distanceMultiplicity P 1 = m}
+    P.card = n ∧ (P : Set ℝ³) ⊆ sphere 0 (D / 2) ∧ distanceMultiplicity P 1 = m}
 
 /-- Erdős, Hickerson, and Pach [EHP89] proved that $u_{\sqrt{2}}(n)\asymp n^{4/3}$. -/
 @[category research solved, AMS 52]

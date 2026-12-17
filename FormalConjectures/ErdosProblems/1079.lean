@@ -51,7 +51,9 @@ The number of edges in the neighbourhood of $v$ is the number of edges of $G$ bo
 endpoints are adjacent to $v$. Graphs on a single vertex are excluded, since there every degree
 is $0$.
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000084"]
 theorem erdos_1079 : ∀ r : ℕ, 4 ≤ r → ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 2 ≤ n →
     ∀ G : SimpleGraph (Fin n), extremalNumber n (completeGraph (Fin r)) ≤ G.edgeSet.ncard →
       ∃ v : Fin n, c * n ≤ G.degree v ∧
@@ -59,6 +61,7 @@ theorem erdos_1079 : ∀ r : ℕ, 4 ≤ r → ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ
           {e ∈ G.edgeSet | ∀ x ∈ e, G.Adj v x}.ncard := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Bondy's strengthening [Bo83b]: if $G$ has more than $\mathrm{ex}(n;K_r)$ edges then some vertex
 $v$ of maximum degree has $d(v) \geq n/2$ and its neighbourhood contains more than

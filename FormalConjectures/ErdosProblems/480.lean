@@ -29,6 +29,7 @@ namespace Erdos480
 
 open Filter
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $x_1,x_2,\ldots\in [0,1]$ be an infinite sequence.
 Is it true that
@@ -47,7 +48,8 @@ where
 $$c=1+\sum_{k\geq 1}\frac{1}{F_{2k}}=2.5353705\cdots$$
 and $F_m$ is the $m$th Fibonacci number.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem erdos_480.variants.chung_graham :
     let c : ℝ := 1 + ∑' (k : ℕ+), (1 : ℝ) / (2*k : ℕ).fib
     ∀ (x : ℕ → ℝ), (∀ n, x n ∈ Set.Icc 0 1) →
@@ -57,7 +59,8 @@ theorem erdos_480.variants.chung_graham :
 /--
 They also prove that this constant is best possible.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem erdos_480.variants.chung_graham_best_possible :
     let c : ℝ := 1 + ∑' (k : ℕ+), (1 : ℝ) / (2*k : ℕ).fib
     ∀ ε > (0 : ℝ), ¬ (∀ (x : ℕ → ℝ), (∀ n, x n ∈ Set.Icc 0 1) →

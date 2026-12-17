@@ -41,6 +41,7 @@ def SparseImpliesPropertyB (t : ℕ) (c : ℝ) : Prop :=
     (∀ X : Finset ℕ, X.Nonempty → ((F.hypergraphInduce X).card : ℝ) < c * (X.card : ℝ)) →
     F.HasPropertyB
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Is there a constant $c_t$, where $c_t\to \infty$ as $t\to \infty$, such that if $\mathcal{F}$
 is a finite family of finite sets, all of size at least $t$, and for every set $X$ there are
@@ -67,7 +68,8 @@ constructs, for any $r\geq 2$, a triangle-free $2$-degenerate $r$-uniform hyperg
 chromatic number $3$. A similar counterexample was found independently by KoishiChan in the
 comments.
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem erdos_1022.variants.lt_two :
     ∀ (t : ℕ) (c : ℝ), SparseImpliesPropertyB t c → c < 2 := by
   sorry
@@ -76,7 +78,9 @@ theorem erdos_1022.variants.lt_two :
 Erdős originally conjectured, in this language, that $c_2=1$, which he reports in [Er71] was
 proved by Lovász.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000071"]
 theorem erdos_1022.variants.lovasz :
     IsGreatest {c : ℝ | SparseImpliesPropertyB 2 c} 1 := by
   sorry

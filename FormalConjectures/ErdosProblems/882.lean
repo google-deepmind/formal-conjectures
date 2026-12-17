@@ -60,7 +60,9 @@ and Sárközy [ELRSS99] (see `erdos_882.variants.lower_bound`), while
 [Erdős Problem 1](https://www.erdosproblems.com/1) gives
 $\lvert A\rvert \leq \log_2 n + \tfrac{1}{2}\log_2\log n + O(1)$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000051"]
 theorem erdos_882 :
     Filter.Tendsto (fun n : ℕ => (maxAntichainCard n : ℝ) / Real.logb 2 n)
       Filter.atTop (nhds 1) := by
@@ -95,6 +97,7 @@ theorem card_A (m : ℕ) : (A m).card = m := by
   have h' : 2 ^ i = 2 ^ j := by omega
   exact Nat.pow_right_injective le_rfl h'
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős, Lev, Rauzy, Sándor and Sárközy [ELRSS99] proved that
 $\lvert A\rvert > \log_2 n - 1$ is achievable, taking
@@ -113,6 +116,7 @@ $S_1, S_2$; it transfers to subsets of `A m` via the injectivity of $i \mapsto 2
 theorem erdos_882.variants.lower_bound (m : ℕ) : IsSubsetSumAntichain (A m) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The lower bound of [ELRSS99] in quantitative form: for every $n \geq 1$ there is a subset-sum
 antichain $A \subseteq \{1, \ldots, n\}$ with $\lvert A\rvert > \log_2 n - 1$, namely $A_m$
@@ -132,12 +136,13 @@ theorem erdos_882.variants.lower_bound_explicit (n : ℕ) (hn : 0 < n) :
     Real.logb 2 n - 1 < (maxAntichainCard n : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Sándor's construction (reported without reference in [Er98]) is claimed to achieve
 $\lvert A\rvert = (1-o(1))\log_2 n$ with $A = \{2^i + m 2^m : 0 \leq i < m\}$ and
 $n = 2^{m-1} + m 2^m$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using other_system at "https://github.com/karlesmarin/formalizations/blob/1aa7ad1ccadb6c7ba2378e3ee595fdd798f0f1b4/Isabelle/AFP/Sandor_Subset_Sum_Antichain/Sandor_Antichain.thy#L250"]
 theorem erdos_882.variants.sandor (m : ℕ) (hm : 1 ≤ m) :
     IsSubsetSumAntichain ((Finset.range m).image (fun i => 2 ^ i + m * 2 ^ m)) := by
   sorry
@@ -145,7 +150,9 @@ theorem erdos_882.variants.sandor (m : ℕ) (hm : 1 ≤ m) :
 /--
 The greedy algorithm shows that $\lvert A\rvert \geq (1-o(1))\log_3 n$ is possible.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000051"]
 theorem erdos_882.variants.greedy :
     ∀ᶠ n : ℕ in Filter.atTop, (Real.logb 3 n - 1 : ℝ) ≤ (maxAntichainCard n : ℝ) := by
   sorry

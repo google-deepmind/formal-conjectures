@@ -75,7 +75,8 @@ if $n=L_kn'+1$, then all integers in $[n,n+p_1\cdots p_k-1)$ have at most $k$ pr
 The statement is conditional on Dickson's conjecture, formalised as
 `Dickson.dickson_conjecture`.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000061"]
 theorem erdos_891.variants.weisenberg (k : ℕ) (hk : k ≥ 2)
     (hdickson : type_of% Dickson.dickson_conjecture) :
     ∃ᶠ n in atTop,

@@ -33,6 +33,7 @@ open Polynomial Set
 
 namespace Erdos477
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Is there a polynomial $f:\mathbb{Z}\to \mathbb{Z}$ of degree at least $2$ and a set
 $A\subset \mathbb{Z}$ such that for any $n\in \mathbb{Z}$ there is exactly one $a\in A$ and
@@ -57,7 +58,9 @@ There is no such $A$ for the polynomial $f(x) = X^2$.
 
 This is shown in [Sek59].
 -/
-@[category research solved, AMS 12]
+@[category research solved, AMS 12,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000051"]
 theorem erdos_477.variants.S_sq :
     letI f := X ^ 2
     ∀ A : Set ℤ, ∃ z, ¬ ∃! a ∈ A ×ˢ (Set.range f.eval), z = a.1 + a.2 := by
@@ -68,7 +71,9 @@ There is no such $A$ for any polynomial $f(x) = aX^2 + bX + c$, if $a | b$
 with $a \ne 0$ and $b \ne 0$.
 This was found be AlphaProof for the specific instance $X^2 - X + 1$ and then generalised.
  -/
-@[category research solved, AMS 12]
+@[category research solved, AMS 12,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000051"]
 theorem erdos_477.variants.degree_two_dvd_condition_b_ne_zero {a b c : ℤ} (ha : a ≠ 0) (hb : b ≠ 0)
     (hab : a ∣ b) :
     let f := a • X ^ 2 + b • X + C c
@@ -84,6 +89,7 @@ theorem erdos_477.variants.X_pow_three :
     ∀ A : Set ℤ, ∃ z, ¬ ∃! a ∈ A ×ˢ (Set.range f.eval), z = a.1 + a.2 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Sekanina [Sek59] asked whether there is no such $A$ for $X^k$, for every $k \ge 2$.
 This is false: a complement exists for every even $k \ge 6$. The linked formal proof gives the

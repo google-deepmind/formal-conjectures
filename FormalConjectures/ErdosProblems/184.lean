@@ -50,6 +50,7 @@ def IsCycleOrEdge {U : Type*} [Fintype U] (H : SimpleGraph U) : Prop :=
   (H.Connected ∧ H.IsRegularOfDegree 2) ∨ H.edgeFinset.card = 1
 
 open scoped Classical in
+set_option linter.style.formal_proof_palomar false in
 /--
 Any graph on $n$ vertices can be decomposed into $O(n)$ many edge-disjoint cycles and edges.
 
@@ -72,7 +73,8 @@ open scoped Classical in
 /--
 Erdős and Gallai [EGP66] proved that $O(n \log n)$ many cycles and edges suffices.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem erdos_184.variants.n_log_n :
     ∃ f : ℕ → ℝ,
       (f =O[atTop] fun n : ℕ ↦ (n : ℝ) * Real.log (n : ℝ)) ∧
@@ -84,6 +86,7 @@ theorem erdos_184.variants.n_log_n :
   sorry
 
 open scoped Classical in
+set_option linter.style.formal_proof_palomar false in
 /--
 The graph $K_{3,n-3}$ shows that at least $(1+c)n$ many cycles and edges are required, for some
 constant $c>0$.

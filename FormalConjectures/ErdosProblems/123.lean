@@ -70,6 +70,7 @@ Requires all three input values to be pairwise coprime to each other.
 -/
 def PairwiseCoprime (a b c : ℕ) : Prop := Pairwise (Nat.Coprime.onFun ![a, b, c])
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $a, b, c$ be three integers which are pairwise coprime. Is every large integer
 the sum of distinct integers of the form $a^k b^l c^m$ ($k, l, m ≥ 0$), none of which
@@ -94,7 +95,8 @@ theorem erdos_123 : ∀ a > 1, ∀ b > 1, ∀ c > 1, PairwiseCoprime a b c →
 /--
 Erdős and Lewin [ErLe96] proved this conjecture when $a = 3$, $b = 5$, and $c = 7$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_123.variants.erdos_lewin_3_5_7 :
     IsDComplete (↑(powers 3) * ↑(powers 5) * ↑(powers 7)) := by sorry
 
@@ -108,7 +110,13 @@ problem, but it was quickly proven by Jansen and others using a simple inductive
   inductive hypothesis to $n - 3^k$ (which is even).
 -/
 @[category research solved, AMS 11]
-theorem erdos_123.variants.powers_2_3 : IsDComplete (↑(powers 2) * ↑(powers 3)) := by sorry
+theorem erdos_123.variants.powers_2_3 : IsDComplete (↑(powers 2) * ↑(powers 3)) := by
+  refine Filter.Eventually.of_forall fun n => ?_
+  obtain ⟨s, hs, hanti, hsum⟩ := Nat.exists_antichain_powers_two_three n
+  refine ⟨s, fun x hx => ?_, hanti, hsum⟩
+  obtain ⟨a, b, rfl⟩ := hs x hx
+  exact Set.mem_mul.2 ⟨2 ^ a, Submonoid.pow_mem _ (Submonoid.mem_powers 2) a,
+    3 ^ b, Submonoid.pow_mem _ (Submonoid.mem_powers 3) b, rfl⟩
 
 /--
 In [Er92b] Erdős makes the stronger conjecture (for $a=2$, $b=3$, and $c=5$) that, for any

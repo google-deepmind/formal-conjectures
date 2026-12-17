@@ -212,8 +212,14 @@ theorem maximalLength_le (n : ℕ) : F n ≤ n ^ 2 := by
       | succ n =>
         exact (hn (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le _)))).elim
 
-/-- Moreover, whenever $n$ is a perfect square we have $F(n) \geq n^{3/2}$. -/
-@[category research solved, AMS 5]
+/--
+Whenever $n$ is a perfect square we have $F(n) \geq n^{3/2}$.
+
+This is the lower bound in [GoLo21, Proposition 1.4]. The linked Lean proof by Wentao Li
+formalizes that construction. An earlier Lean proof is in `weiyangzen/awesome_theorems`.
+-/
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-13-000015"]
 theorem maximalLength_ge_of_isSquare {n : ℕ} (h : IsSquare n) :
     n.sqrt ^ 3 ≤ F n := by
   sorry
@@ -287,6 +293,17 @@ theorem maximalLength_pow_eventually {n : ℕ} {e : ℝ} (hn : 1 < n) (h : F n =
     {b : ℝ} (hb : b < e) :
     ∀ᶠ m : ℕ in Filter.atTop, (m : ℝ) ^ b ≤ F m := by
   sorry
+
+/-- The strong upper bound in Conjecture 1.8 is equivalent to a natural-number inequality. -/
+@[category API, AMS 5]
+theorem maximalLength_le_sqrt_cube_iff (n : ℕ) :
+    (F n : ℝ) ≤ Real.sqrt n ^ 3 ↔ F n ^ 2 ≤ n ^ 3 := by
+  have hsq : (Real.sqrt n ^ 3)^2 = (n : ℝ)^3 := by
+    rw [← pow_mul, Nat.mul_comm 3 2, pow_mul, Real.sq_sqrt (Nat.cast_nonneg n)]
+  calc
+    (F n : ℝ) ≤ Real.sqrt n ^ 3 ↔ (F n : ℝ)^2 ≤ (Real.sqrt n ^ 3)^2 :=
+      (sq_le_sq₀ (Nat.cast_nonneg (F n)) (pow_nonneg (Real.sqrt_nonneg _) _)).symm
+    _ ↔ F n ^ 2 ≤ n ^ 3 := by rw [hsq]; exact_mod_cast Iff.rfl
 
 /-- $F(n) \leq n^{3/2}$. -/
 @[category research open, AMS 5]

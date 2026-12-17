@@ -42,6 +42,7 @@ def sublevelSet (f : ℂ[X]) (c : ℝ) : Set ℂ := {z : ℂ | ‖f.eval z‖ �
 /-- The strict sublevel set $\{ z: \lvert f(z)\rvert< c\}$ of a polynomial $f\in\mathbb{C}[x]$. -/
 def strictSublevelSet (f : ℂ[X]) (c : ℝ) : Set ℂ := {z : ℂ | ‖f.eval z‖ < c}
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $f\in \mathbb{C}[x]$ be a monic polynomial with $m$ distinct roots, and let $c>0$ be a
 constant small enough such that $\{ z: \lvert f(z)\rvert\leq c\}$ has $m$ distinct connected
@@ -72,7 +73,8 @@ and $f(z)=z^k(z-a)$ where $a$ is sufficiently close to $(1+\frac{1}{k})k^{\frac{
 $\{ z: \lvert f(z)\rvert\leq 1\}$ has two components, and the component which contains $0$ is
 not convex.
 -/
-@[category research solved, AMS 30 52]
+@[category research solved, AMS 30 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_1047.variants.pommerenke :
     ∀ᶠ k : ℕ in Filter.atTop, ∃ δ : ℝ, 0 < δ ∧ ∀ a : ℝ,
       (1 + 1 / (k : ℝ)) * (k : ℝ) ^ ((1 : ℝ) / ((k : ℝ) + 1)) < a →
@@ -86,7 +88,8 @@ Goodman [Go66] proved that one of the three components of
 $$\{ z: \lvert (z^2+1)(z-2)^2\rvert < 5^{3/2}/4\}$$
 is not convex.
 -/
-@[category research solved, AMS 30 52]
+@[category research solved, AMS 30 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_1047.variants.goodman :
     (Set.connectedComponents (strictSublevelSet ((X ^ 2 + 1) * (X - C 2) ^ 2)
         ((5 : ℝ) ^ ((3 : ℝ) / 2) / 4))).ncard = 3 ∧
@@ -97,7 +100,8 @@ theorem erdos_1047.variants.goodman :
 /--
 Goodman [Go66] constructed an example with simple roots, of degree $4$.
 -/
-@[category research solved, AMS 30 52]
+@[category research solved, AMS 30 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000054"]
 theorem erdos_1047.variants.goodman_simple_roots :
     ∃ (f : ℂ[X]) (c : ℝ), f.Monic ∧ f.natDegree = 4 ∧ (f.rootSet ℂ).ncard = 4 ∧ 0 < c ∧
       (Set.connectedComponents (sublevelSet f c)).ncard = 4 ∧
@@ -107,7 +111,8 @@ theorem erdos_1047.variants.goodman_simple_roots :
 /--
 The referee of the paper [Go66] also gave the example of $\lvert z(z^5-1)\rvert< 5\cdot 6^{-6/5}$.
 -/
-@[category research solved, AMS 30 52]
+@[category research solved, AMS 30 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_1047.variants.referee :
     (Set.connectedComponents (strictSublevelSet (X * (X ^ 5 - 1))
         (5 * (6 : ℝ) ^ (-(6 : ℝ) / 5)))).ncard = 6 ∧
@@ -118,6 +123,7 @@ theorem erdos_1047.variants.referee :
 def erdos_1047.variants.max_non_convex_components.answer (n : ℕ) : ℕ :=
   if n ≤ 1 then 0 else if n = 2 then 1 else if n = 3 then 2 else n
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Goodman raises the question of the maximum number of non-convex components of
 $\{ z: \lvert f(z)\rvert < c\}$ that are possible as a function of the degree of $f$, where

@@ -47,7 +47,7 @@ An internal OpenAI model [APSSV26] has given an elementary argument which shows
 $f(n) \ll (\log n)^2$. This statement gives the nonoptimal constant $514$.
 The existence formulation avoids defining the minimum for small inputs. -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/AItoBit/erdos-684-elementary-bounds/blob/a59cf65171b19dc7785b767d3b88ad8ef754f3eb/Solution.lean"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-18-000007"]
 theorem erdos_684.upper_bound :
     ∀ᶠ n : ℕ in atTop, ∃ k ≤ n,
       (k : ℝ) ≤ 514 * (log (n : ℝ)) ^ 2 ∧ n ^ 2 < smallPrimePart n k := by
@@ -58,7 +58,7 @@ large $n$ such that $f(n) \geq (1/2-o(1))\log n$. The following weaker form has 
 $1/8$: for arbitrarily large $n>1$, the small-prime part equals one for every
 $k \leq (\log n)/8$. -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/AItoBit/erdos-684-elementary-bounds/blob/a59cf65171b19dc7785b767d3b88ad8ef754f3eb/Erdos684/Lower.lean"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-18-000007"]
 theorem erdos_684.lower_bound :
     ∃ᶠ n : ℕ in atTop, 1 < n ∧
       ∀ k : ℕ, (k : ℝ) ≤ log (n : ℝ) / 8 → smallPrimePart n k = 1 := by

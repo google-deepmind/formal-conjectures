@@ -268,12 +268,12 @@ lemma bezierBernstein_one (n : ℕ) (α : ℝ) (f : ℝ → ℝ)
   have htail (k : ℕ) : (bernsteinTail n k).eval 1 = if k ≤ n then 1 else 0 := by
     simp only [bernsteinTail, Polynomial.eval_finsetSum, bernsteinPolynomial.eval_at_1]
     by_cases hk : k ≤ n
-    · rw [if_pos hk, Finset.sum_eq_single n]
+    · rw [ite_eq_left hk, Finset.sum_eq_single n]
       · simp
       · intro j hj hjn
         simp [hjn]
       · simp [hk]
-    · rw [if_neg hk]
+    · rw [ite_eq_right hk]
       apply Finset.sum_eq_zero
       intro j hj
       simp only [Finset.mem_Icc] at hj
@@ -457,6 +457,7 @@ theorem voronovskaja_theorem.bernstein_operators
 noncomputable def voronovskaja_theorem.bezier_bernstein_operators.answer : ℝ → (ℝ → ℝ) → ℝ → ℝ :=
   fun a g y => bezierBias a * Real.sqrt (y * (1 - y)) * iteratedDerivWithin 1 g I y
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Voronovskaja-type formula for Bézier--Bernstein operators with shape parameter
 $\alpha > 0$, $\alpha \neq 1$.

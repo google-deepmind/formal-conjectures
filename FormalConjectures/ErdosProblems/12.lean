@@ -49,6 +49,7 @@ theorem isGood_example :
 open Erdos12
 
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $A$ be an infinite set such that there are no distinct $a,b,c \in A$
 such that $a \mid (b+c)$ and $b,c > a$. Is there such an $A$ with
@@ -63,6 +64,7 @@ theorem erdos_12.parts.i : ∃ (A : Set ℕ), IsGood A ∧
       (fun N => (A ∩ Icc 1 N).ncard / (N : ℝ).sqrt) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $A$ be an infinite set such that there are no distinct $a,b,c \in A$
 such that $a \mid (b+c)$ and $b,c > a$. Does there exist some absolute constant $c > 0$
@@ -91,7 +93,8 @@ Erdős and Sárközy proved that such an $A$ must have density 0.
 [ErSa70] Erd\H os, P. and Sárk\"ozi, A., On the divisibility properties of sequences of integers.
     Proc. London Math. Soc. (3) (1970), 97-101
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_12.variants.erdos_sarkozy_density_0 (A : Set ℕ) (hA : IsGood A) : A.HasDensity 0 := by
   sorry
 
@@ -100,7 +103,8 @@ Given any function $f(x)\to \infty$ as $x\to \infty$ there exists a set $A$ with
 that there are no distinct $a,b,c \in A$ such that $a \mid (b+c)$ and $b,c > a$, such that there are
 infinitely many $N$ such that $$\lvert A\cap\{1,\ldots,N\}\rvert > \frac{N}{f(N)}.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_12.variants.erdos_sarkozy (f : ℕ → ℕ) (hf : atTop.Tendsto f atTop) :
     ∃ A, IsGood A ∧ {N : ℕ | (N : ℝ) / f N < (A ∩ Icc 1 N).ncard}.Infinite := by
   sorry
@@ -111,7 +115,8 @@ $a \mid (b+c)$ and $b,c > a$ and such that
 $$\liminf \frac{\lvert A\cap\{1,\ldots,N\}\rvert}{N^{1/2}}\log N > 0$$
 is given by the set of $p^2$, where $p\equiv 3\pmod{4}$ is prime.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_12.variants.example (A : Set ℕ)
     (hA : A = {p ^ 2 | (p : ℕ) (_ : p.Prime) (_ : p ≡ 3 [MOD 4])}) :
     IsGood A ∧ 0 < atTop.liminf (fun (N : ℕ) ↦ (A ∩ Icc 1 N).ncard * (N : ℝ).log / √N) := by

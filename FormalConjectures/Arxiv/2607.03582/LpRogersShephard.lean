@@ -71,7 +71,9 @@ centre of symmetry containing the origin and $p > 1$,
 $$|K \oplus_p -K| \leq \left(\frac{2\Gamma(1+1/q)^2}{\Gamma(1+2/q)} + 2\right)|K|,$$
 where $q$ is the Hölder conjugate of $p$.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000011"]
 theorem volume_lpSum_le (K : Set ℝ²) (hK : Convex ℝ K) (hKc : IsCompact K)
     (hKi : (interior K).Nonempty) (hsym : HasCentreOfSymmetry K) (h0 : (0 : ℝ²) ∈ K)
     (p q : ℝ) (hp : 1 < p) (hq : 1 / p + 1 / q = 1) :
@@ -88,6 +90,7 @@ theorem volume_lpSum_eq_of_isParallelogramAtOrigin (K : Set ℝ²)
     volume (lpSum p K (-K)) = ENNReal.ofReal (rsConstant q) * volume K := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Conjecture 5 (Fradelizi-Manui-Meyer-Ndiaye, 2026).** Among planar convex bodies with a
 centre of symmetry containing the origin, for $p > 1$, equality in Corollary 29 holds only for

@@ -42,7 +42,8 @@ and conjectured that $R(T)=(4.2+o(1))k$.
 
 This problem is #15 in Ramsey Theory in the graphs problem collection.
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000061"]
 theorem erdos_549 :
     ¬ ∀ (k : ℕ) (hk : 2 ≤ k) (T : SimpleGraph (Fin k ⊕ Fin (2 * k))),
       T.IsTree →

@@ -48,6 +48,7 @@ def Condition (p : ℚ[X]) : Prop :=
   1 = ∑ i ∈ Finset.Icc 1 (Fin.last k), (1 : ℚ) / (n i) ∧
   (m : ℚ) = ∑ i ∈ Finset.Icc 1 (Fin.last k), p.eval (n i : ℚ)
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $p\colon \mathbb{Z} \rightarrow \mathbb{Z}$ be a polynomial (with rational coefficients,
 taking integer values at all integers) whose leading coefficient is positive and such that there
@@ -66,6 +67,7 @@ This was formalized in Lean by Ammanamanchi using Opus 4.6 and GPT 5.5 Pro.
 theorem erdos_283 : ∀ p : ℚ[X], Condition p := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Graham [Gr63] has proved this when $p(x)=x$.
 -/
@@ -108,7 +110,8 @@ theorem erdos_283.variants.cassels :
 /--
 Burr has proved this if $p(x)=x^k$ with $k\geq 1$ and if we allow $n_i=n_j$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000048"]
 theorem erdos_283.variants.burr :
   ∀ (k : ℕ), k ≥ 1 →
     ∀ᶠ (m : ℕ) in atTop,
@@ -133,7 +136,8 @@ van Doorn [vD25] has investigated the question of what 'sufficiently large' mean
 van Doorn has also proved the original conjecture for many linear and quadratic polynomials.
 For example, if $p(x) = x + b$ with $1 \leq b \leq 5000$, then the conjecture is true.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000048"]
 theorem erdos_283.variants.van_doorn_linear :
   ∀ b : ℤ, 1 ≤ b → b ≤ 5000 → Condition (X + C (b : ℚ)) := by
   sorry

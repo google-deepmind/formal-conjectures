@@ -42,6 +42,7 @@ open Filter
 
 namespace Erdos191
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $C>0$ be arbitrary. Is it true that, if $n$ is sufficiently large depending on $C$, then in
 any $2$-colouring of $\binom{\{2,\ldots,n\}}{2}$ there exists some $X\subseteq \{2,\ldots,n\}$
@@ -101,7 +102,9 @@ if we consider $3$-colourings: there is a constant $C$ such that for every $n$ s
 of $\binom{\{2,\ldots,n\}}{2}$ has $\sum_{x\in X}\frac{1}{\log x} < C$ for every monochromatic
 $X$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000055"]
 theorem erdos_191.variants.three_colours : ∃ C : ℝ, ∀ n : ℕ,
     ∃ c : Sym2 (Finset.Icc 2 n) → Fin 3, ∀ X : Finset (Finset.Icc 2 n),
       (∃ i : Fin 3, ∀ x ∈ X, ∀ y ∈ X, x ≠ y → c s(x, y) = i) →

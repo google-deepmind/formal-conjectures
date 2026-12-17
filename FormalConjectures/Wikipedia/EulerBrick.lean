@@ -92,6 +92,7 @@ the polynomial of the first Cuboid polynomial is irreducible. -/
 def CuboidOne : Prop := ∀ ⦃a b : ℤ⦄, gcd a b = 1 → 0 < a → 0 < b → a ≠ b → CuboidOneFor a b
 
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The first Cuboid conjecture
 
@@ -101,7 +102,9 @@ An (independent) informal solution can be found here:
 *Reference:* [arxiv/2510.11768](https://arxiv.org/abs/2510.11768) **Irreducibility of the Cuboid Polynomial P_{a,u}(t) via a Rank-Zero Elliptic Curve** by *Valery Asiryan*
 -/
 @[category research solved, AMS 12, formal_proof using formal_conjectures at
-"https://github.com/google-deepmind/formal-conjectures/blob/34c93bbad127a9a5354b9d53478d338eb65edb88/FormalConjectures/Wikipedia/EulerBrick.lean#L1804"]
+"https://github.com/google-deepmind/formal-conjectures/blob/34c93bbad127a9a5354b9d53478d338eb65edb88/FormalConjectures/Wikipedia/EulerBrick.lean#L1804",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-20-000005"]
 theorem cuboidOne : CuboidOne := by
   sorry
 

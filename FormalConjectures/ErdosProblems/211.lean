@@ -75,7 +75,9 @@ open scoped Classical in
 /-- There are arbitrarily large configurations with no four collinear points and
 $\sim n^2/6$ three-point lines, constructed by Burr, Grünbaum, and Sloane [BGS74]
 and Füredi and Palásti [FuPa84]. The index need not equal the number of points. -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000054"]
 theorem erdos_211.variants.sharpness :
   ∃ s : ℕ → Finset ℝ²,
     Tendsto (fun i => (s i).card) atTop atTop ∧
@@ -257,6 +259,7 @@ theorem quadratic_of_erdos_211 (h : MainBound) : QuadraticBound := by
   push_cast at hb
   nlinarith
 
+set_option linter.style.formal_proof_palomar false in
 /-- Let $1\leq k<n$. Given $n$ points in $\mathbb{R}^2$, at most $n-k$ on any line,
 there are $\gg kn$ many lines which contain at least two points.
 Solved by Beck [Be83] and Szemerédi and Trotter [SzTr83]. -/
