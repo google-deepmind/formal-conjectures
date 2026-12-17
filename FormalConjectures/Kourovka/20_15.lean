@@ -16,7 +16,6 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
-public import Mathlib.GroupTheory.ResiduallyFinite
 
 /-!
 # Conjecture 20.15
@@ -36,7 +35,7 @@ The converse is true: any such direct product is residually finite and embeddabl
 See (G.M. Bergman, Indag. Math., 18 (2007), 349-403)
 -/
 @[category research open, question, AMS 20]
-theorem kourovka_20_15 : ∀ (G : Type*) (s : Type), [Group G] → Infinite s → Group.ResiduallyFinite G
+theorem kourovka_20_15 : ∀ (G : Type*) (s : Type*), [Group G] → Infinite s → Group.ResiduallyFinite G
     → (∃ f : G →* Equiv.Perm s, Function.Injective f) →
     ∃ H : s → FiniteGrp, ∃ ψ : G →* Π ι, H ι, Function.Injective ψ := by sorry
 
