@@ -49,9 +49,14 @@ Does this imply that
 $$
 \liminf \frac{|A \cap [1,x]|}{x} = 0?
 $$
+
+The answer is yes: Koukoulopoulos, Lamzouri and Lichtman proved that every such $A$ satisfies
+$\sum_{x \in A,\, x < n} \frac{1}{x} = o(\log n)$
+([arXiv:2502.09539](https://arxiv.org/abs/2502.09539), Theorem 1), and this implies
+$\liminf \frac{|A \cap [1,x]|}{x} = 0$ by partial summation.
 -/
-@[category research open, AMS 11]
-theorem erdos_143.parts.i : answer(sorry) ↔ ∀ (A : Set ℝ), WellSeparatedSet A →
+@[category research solved, question, AMS 11]
+theorem erdos_143.parts.i : ∀ (A : Set ℝ), WellSeparatedSet A →
     liminf (fun x => (A ∩ (Set.Icc 1 x)).ncard / x) atTop = 0 := by
   sorry
 
@@ -74,8 +79,8 @@ $$
 
 This was proved by Koukoulopoulos, Lamzouri, and Lichtman [KLL25].
 -/
-@[category research solved, AMS 11]
-theorem erdos_143.parts.iii : answer(True) ↔ ∀ (A : Set ℝ), WellSeparatedSet A →
+@[category research solved, question, AMS 11]
+theorem erdos_143.parts.iii : ∀ (A : Set ℝ), WellSeparatedSet A →
     (fun n : ℕ ↦ ∑ᶠ x ∈ A ∩ Set.Iio (n : ℝ), 1 / x) =o[atTop] (fun n : ℕ ↦ Real.log n) := by
   sorry
 
@@ -91,8 +96,8 @@ $$
 
 The variable $x$ on the right-hand side is read as $n$.
 -/
-@[category research open, AMS 11]
-theorem erdos_143.variants.behrend_bound : answer(sorry) ↔ ∀ (A : Set ℝ), WellSeparatedSet A →
+@[category research open, question, AMS 11]
+theorem erdos_143.variants.behrend_bound : ∀ (A : Set ℝ), WellSeparatedSet A →
     (fun n : ℕ ↦ ∑ᶠ x ∈ A ∩ Set.Iio (n : ℝ), 1 / x) =O[atTop]
       (fun n : ℕ ↦ Real.log n / Real.sqrt (Real.log (Real.log n))) := by
   sorry

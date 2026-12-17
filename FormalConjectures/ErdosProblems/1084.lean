@@ -48,6 +48,7 @@ noncomputable def f (d n : ℕ) : ℕ :=
 
 -- TODO: Add erdos_1084.
 
+set_option linter.style.formal_proof_palomar false in
 /-- It is easy to check that $f_1(n) = n - 1$. -/
 @[category research solved, AMS 52, formal_proof using formal_conjectures at "https://github.com/Sanexxxx777/formal-conjectures/blob/9e4f3845be122a8fa3190d38543ebdd0a6f25605/FormalConjectures/ErdosProblems/1084.lean#L232"]
 theorem erdos_1084.variants.upper_d1 : f 1 n = n - 1 := by
@@ -59,7 +60,8 @@ theorem erdos_1084.variants.easy_upper_d2 (hn : n ≠ 0) : f 2 n < 3 * n := by
   sorry
 
 /-- Erdős showed that there is some constant $c > 0$ such that $f_2(n) < 3n - c n^{1/2}$. -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000011"]
 theorem erdos_1084.variants.upper_d2 : ∃ c > (0 : ℝ), ∀ n > 0, f 2 n < 3 * n - c * sqrt n := by
   sorry
 
