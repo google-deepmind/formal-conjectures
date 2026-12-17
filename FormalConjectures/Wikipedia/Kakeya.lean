@@ -13,14 +13,17 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
 
 /-!
 # Kakeya problem
 
 *Reference:* [Wikipedia](https://en.wikipedia.org/wiki/Kakeya_set)
 -/
+
+@[expose] public section
 
 open AffineMap MeasureTheory Metric
 
@@ -61,6 +64,29 @@ theorem kakeya_set_conjecture (n : ℕ) (hn : n > 0) :
   sorry
 
 
+/-- In dimension one a Kakeya set has full Hausdorff dimension because it contains a
+nondegenerate segment. -/
+@[category textbook, AMS 42]
+theorem kakeya_1d : KakeyaSetConjectureDim 1 := by
+  intro S hS
+  rw [Nat.cast_one]
+  let v : EuclideanSpace ℝ (Fin 1) := EuclideanSpace.single 0 1
+  have hv : ‖v‖ = 1 := by simp [v, EuclideanSpace.single, PiLp.norm_single]
+  obtain ⟨a, ha⟩ := hS v hv
+  have hva : a ≠ a + v := by
+    intro he
+    have hzero : v = 0 := by
+      apply add_left_cancel (a := a)
+      simpa only [add_zero] using he.symm
+    simp [hzero] at hv
+  have hu : dimH (Set.univ : Set (EuclideanSpace ℝ (Fin 1))) = 1 := by
+    rw [Real.dimH_univ_eq_finrank]
+    simp
+  refine le_antisymm (hu ▸ dimH_mono (Set.subset_univ S)) ?_
+  rw [affineSegment_eq_segment] at ha
+  simpa only [Real.dimH_segment hva] using dimH_mono ha
+
+
 /--
 The two-dimensional case, proved by Davies [Da71].
 
@@ -94,12 +120,16 @@ The finite field Kakeya conjecture asserts that any Kakeya set in `𝔽_qⁿ` ha
 least `c_n · qⁿ` for some constant `c_n` depending only on `n`.
 This was first proved by Dvir [Dv08]. The best known bound to date, due to Bukh and Chao [BuCh21],
 establishes that any Kakeya set in `𝔽_qⁿ` has size at least `qⁿ / (2 - 1/q)^(n - 1)`.
+The dimension is positive, as in `kakeya_set_conjecture`; for `n = 0` the empty set is a Kakeya
+set and the bound would read `1 ≤ 0`.
 
 [Dv08] Dvir, Z., _On the size of Kakeya sets in finite fields_. Journal of the American Mathematical Society 22 (2009), no. 4, 1093–1097.
 [BuCh21] Bukh, B. and Chao, T.-W., _Sharp density bounds on the finite field Kakeya problem_. Discrete Analysis 26 (2021), 9 pp.
 -/
-@[category research solved, AMS 52]
-theorem kakeya_finite {F : Type*} [Field F] [Fintype F] {n : ℕ}
+@[category research solved, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000035&version=1"]
+theorem kakeya_finite {F : Type*} [Field F] [Fintype F] {n : ℕ} (hn : 0 < n)
     (K : Finset (Fin n → F)) (hK : IsKakeyaFinite K) :
     card F ^ n / (2 - 1 / card F : ℚ) ^ (n - 1) ≤ K.card := by
   sorry

@@ -14,14 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjectures.Util.ProblemImports
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.Topology.ClusterPt
-import Mathlib.Topology.ContinuousMap.Basic
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 1151
@@ -42,6 +37,8 @@ finite real cluster values of this scalar sequence.
 The empty-set case, divergence-to-infinity assertions, and other possible interpretations of
 the original Erdős problem are not formalised by this theorem.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -80,7 +77,7 @@ Nonempty fixed-point scalar version of Erdős Problem 1151.
 This is not stated as a full formalisation of every reading of the original problem.  It is the
 closed, nonempty, finite-cluster-value theorem for a fixed evaluation point `x0`.
 -/
-@[category research solved, AMS 41 30, formal_proof using lean4 at
+@[category research solved, AMS 30 41, formal_proof using lean4 at
   "https://github.com/AllenGrahamHart/FormalConjectures-Bench/blob/c5ecf630e05c25e25c9d65d9e2065139b86ece7a/formalizations/erdos1151/Erdos1151Formalization/Main.lean#L251"]
 theorem erdos_1151_nonempty_fixed_point_scalar
     {x0 : ℝ} (hx0 : x0 ∈ SpaceI)
