@@ -29,8 +29,8 @@ least such $k$.
 
 For $n \ge 2$, the crown graph $H_{n,n}$ with an extra vertex adjacent to all others has
 $2n + 1$ vertices and representation number $n$ [KP08]. (For $n = 1$ this graph is the path
-$P_3$, whose representation number is $2$.) Among graphs in the range of the question below,
-this is the largest known representation number relative to the number of vertices. Every
+$P_3$, whose representation number is $2$.) Thus, on its odd orders $N \ge 5$, this
+crown-plus-apex family attains $\lfloor N/2 \rfloor$. Every
 non-complete word-representable graph on $n$ vertices is $2(n - \kappa)$-representable, where
 $\kappa$ is its clique number [HKP16]. A computer search found no connected graph on $n$
 vertices with $4 \le n \le 9$ whose representation number exceeds $\lfloor n/2 \rfloor$
