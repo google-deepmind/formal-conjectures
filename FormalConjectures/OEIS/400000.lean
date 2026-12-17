@@ -104,7 +104,7 @@ def num_visible_by_height (H : List ℕ) :=
 /--
   The primary defining sequence `a`. Note we define it with the placeholder value of $0$ for now,
   in case the next term does not exist. The sequence does indeed continue forever, i.e.
-  $a(0) = 0 → n = 0$, as we will prove later.
+  $a(n) = 0 ↔ n = 0$, which is proved below.
 -/
 def a : ℕ -> ℕ
   | 0 => 0
@@ -215,7 +215,7 @@ lemma num_visible_zero_iff (H : List ℕ) (n : ℕ) (Hl : H.length > n := by sim
     simp only [Finset.card_eq_zero, Finset.filter_eq_empty_iff, Finset.mem_attach, Bool.not_eq_true,
       forall_const, Subtype.forall, Nat.Ico_zero_eq_range, Finset.mem_range]
     intro a b
-    omega -- No buildings precede building 0.
+    omega -- No buildings precede building $0$.
 
 @[category API, AMS 11]
 lemma num_visible_next_nonzero (H : List ℕ) (hH : H ≠ []):
@@ -228,7 +228,7 @@ lemma num_visible_next_nonzero (H : List ℕ) (hH : H ≠ []):
     exact List.eq_nil_iff_length_eq_zero.2 hyp
 
 /--
-  The sequence does indeed go on forever, so the placeholder value of 0 is never used.
+  The sequence does indeed go on forever, so the placeholder value of $0$ is never used.
 -/
 @[category API, AMS 11]
 theorem a_zero_iff (n : ℕ) : a n = 0 ↔ n = 0 := by
@@ -278,7 +278,10 @@ theorem a_16 : a 16 = 1 := by native_decide
 
 
 /--
-Conjecture: $\limsup_{n → ∞} (\sum_{k=1..n} a(k))/n ≤ 3$
+Conjecture: The average value of the sequence is no larger than $3$.
+More precisely, $\limsup_{n → ∞} (\sum_{k=1..n} a(k))/n ≤ 3$.
+
+An equivalent conjecture appears in the literature:
 $a(n)$ is the backward degree of node n in the natural visibility graph of the sequence itself
 (Lacasa et al., 2008), with collinear points counted as visible: each new term is the least
 value equal to the number of earlier terms it is connected to.
