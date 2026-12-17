@@ -46,99 +46,110 @@ def IsHadamard' {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) : Prop :=
     M.transpose * M = ↑n
 
 /--
-Both definitions are equivalent.
+**Hadamard's determinant inequality** for matrices with entries bounded by $1$ in absolute value:
+if $|M_{ij}| \le 1$ for all $i, j$, then $|\det M| \le n^{n/2}$.
+-/
+@[category API, AMS 15]
+theorem abs_det_le_of_abs_le_one (n : ℕ) (M : Matrix (Fin n) (Fin n) ℝ)
+    (hM : ∀ i j, |M i j| ≤ 1) : |M.det| ≤ n ^ ((n : ℝ) / 2) := by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · simp
+  · have hn' : (0 : ℝ) < n := Nat.cast_pos.mpr hn
+    have hH := Matrix.isHermitian_conjTranspose_mul_self M
+    have he_nonneg := Matrix.eigenvalues_conjTranspose_mul_self_nonneg M
+    have hw_sum : ∑ _ : Fin n, (n : ℝ)⁻¹ = 1 := by simp [mul_inv_cancel₀ hn'.ne']
+    have hsq : ∀ k i : Fin n, M k i * M k i ≤ 1 := fun k i => by nlinarith [abs_le.mp (hM k i)]
+    have htrace_le : ∑ i, hH.eigenvalues i ≤ (n : ℝ) * n := by
+      rw [show ∑ i, hH.eigenvalues i = ∑ i : Fin n, ∑ k : Fin n, M k i * M k i by
+        simpa [Matrix.trace, Matrix.mul_apply] using hH.trace_eq_sum_eigenvalues.symm]
+      simpa using Finset.sum_le_sum (s := Finset.univ) fun i _ =>
+        Finset.sum_le_sum (s := Finset.univ) fun k _ => hsq k i
+    have harith_le : ∑ i : Fin n, (n : ℝ)⁻¹ * hH.eigenvalues i ≤ n := by
+      rw [← Finset.mul_sum]
+      exact (mul_le_mul_of_nonneg_left htrace_le (inv_nonneg.mpr hn'.le)).trans_eq
+        (inv_mul_cancel_left₀ hn'.ne' _)
+    have hprod : ∏ i, hH.eigenvalues i = M.det ^ 2 := by
+      simpa [Matrix.det_mul, Matrix.det_conjTranspose, star_trivial, ← sq] using
+        hH.det_eq_prod_eigenvalues.symm
+    have hgeom_le : (M.det ^ 2) ^ (n : ℝ)⁻¹ ≤ n := by
+      rw [← hprod, ← Real.finsetProd_rpow _ _ (fun i _ => he_nonneg i)]
+      exact (Real.geom_mean_le_arith_mean_weighted Finset.univ (fun _ => (n : ℝ)⁻¹)
+        hH.eigenvalues (fun _ _ => inv_nonneg.mpr hn'.le) hw_sum (fun j _ => he_nonneg j)).trans
+        harith_le
+    have hpow := Real.rpow_le_rpow (z := (n : ℝ) / 2)
+      (Real.rpow_nonneg (sq_nonneg M.det) _) hgeom_le (by positivity)
+    have hexp : (n : ℝ)⁻¹ * ((n : ℝ) / 2) = 1 / 2 := by field_simp
+    rwa [← Real.rpow_mul (sq_nonneg M.det), hexp, ← Real.sqrt_eq_rpow, Real.sqrt_sq_eq_abs] at hpow
 
-TODO(firsching): complete and golf the proof
+/--
+Equality case of Hadamard's determinant inequality on $[-1, 1]^{n \times n}$: a real $n \times n$
+matrix satisfies $M^T M = n \cdot 1$ with $\pm 1$-entries if and only if $|M_{ij}| \le 1$ for all
+$i, j$ and $|\det M| = n^{n/2}$.
+-/
+@[category API, AMS 15]
+theorem isHadamard'_iff_abs_le_one_and_det_eq (n : ℕ) (M : Matrix (Fin n) (Fin n) ℝ) :
+    IsHadamard' M ↔ (∀ i j, |M i j| ≤ 1) ∧ |M.det| = n ^ ((n : ℝ) / 2) := by
+  refine ⟨fun ⟨hM, h⟩ => ⟨fun i j => ?_, ?_⟩, fun ⟨hM, h⟩ => ?_⟩
+  · rcases (by simpa using hM i j : M i j = 1 ∨ M i j = -1) with h1 | h1 <;> simp [h1]
+  · have hdet : M.det ^ 2 = (n : ℝ) ^ n := by
+      simpa [Matrix.det_mul, Matrix.det_transpose, ← Matrix.diagonal_natCast (α := ℝ) n, sq] using
+        congrArg Matrix.det h
+    rw [← Real.sqrt_sq_eq_abs, hdet, Real.sqrt_eq_rpow, ← Real.rpow_natCast,
+      ← Real.rpow_mul (Nat.cast_nonneg n), mul_one_div]
+  · rcases Nat.eq_zero_or_pos n with rfl | hn
+    · exact ⟨fun i => i.elim0, Subsingleton.elim _ _⟩
+    · have hn' : (0 : ℝ) < n := Nat.cast_pos.mpr hn
+      have hH := Matrix.isHermitian_conjTranspose_mul_self M
+      have he_nonneg := Matrix.eigenvalues_conjTranspose_mul_self_nonneg M
+      have hw_sum : ∑ _ : Fin n, (n : ℝ)⁻¹ = 1 := by simp [mul_inv_cancel₀ hn'.ne']
+      have hsq : ∀ k i : Fin n, M k i * M k i ≤ 1 := fun k i => by nlinarith [abs_le.mp (hM k i)]
+      have htrace_le : ∑ i, hH.eigenvalues i ≤ (n : ℝ) * n := by
+        rw [show ∑ i, hH.eigenvalues i = ∑ i : Fin n, ∑ k : Fin n, M k i * M k i by
+          simpa [Matrix.trace, Matrix.mul_apply] using hH.trace_eq_sum_eigenvalues.symm]
+        simpa using Finset.sum_le_sum (s := Finset.univ) fun i _ =>
+          Finset.sum_le_sum (s := Finset.univ) fun k _ => hsq k i
+      have harith_le : ∑ i : Fin n, (n : ℝ)⁻¹ * hH.eigenvalues i ≤ n := by
+        rw [← Finset.mul_sum]
+        exact (mul_le_mul_of_nonneg_left htrace_le (inv_nonneg.mpr hn'.le)).trans_eq
+          (inv_mul_cancel_left₀ hn'.ne' _)
+      have hprod : ∏ i, hH.eigenvalues i = (n : ℝ) ^ n := by
+        have hdp := hH.det_eq_prod_eigenvalues.symm
+        rw [Matrix.det_mul, Matrix.det_conjTranspose, star_trivial, ← sq, ← sq_abs, h,
+          ← Real.rpow_natCast, ← Real.rpow_mul hn'.le,
+          show (n : ℝ) / 2 * (2 : ℕ) = (n : ℝ) by norm_num, Real.rpow_natCast] at hdp
+        simpa using hdp
+      have hgeom : ∏ i : Fin n, hH.eigenvalues i ^ (n : ℝ)⁻¹ = n := by
+        rw [Real.finsetProd_rpow _ _ (fun i _ => he_nonneg i), hprod, ← Real.rpow_natCast,
+          ← Real.rpow_mul hn'.le, mul_inv_cancel₀ hn'.ne', Real.rpow_one]
+      have harith : ∑ i : Fin n, (n : ℝ)⁻¹ * hH.eigenvalues i = n :=
+        le_antisymm harith_le (hgeom.symm.trans_le (Real.geom_mean_le_arith_mean_weighted
+          Finset.univ (fun _ => (n : ℝ)⁻¹) hH.eigenvalues (fun _ _ => inv_nonneg.mpr hn'.le) hw_sum
+          (fun j _ => he_nonneg j)))
+      have he_eq : ∀ i, hH.eigenvalues i = n := fun i =>
+        ((Real.geom_mean_eq_arith_mean_weighted_iff_of_pos' Finset.univ (fun _ => (n : ℝ)⁻¹)
+          hH.eigenvalues (fun _ _ => inv_pos.mpr hn') hw_sum
+          (fun j _ => he_nonneg j)).mp (hgeom.trans harith.symm) i (Finset.mem_univ i)).trans harith
+      have hspec := hH.spectral_theorem
+      rw [show RCLike.ofReal ∘ hH.eigenvalues = fun _ => (n : ℝ) from funext he_eq,
+        Matrix.diagonal_natCast, map_natCast] at hspec
+      have hMM : M.transpose * M = ↑n := by simpa using hspec
+      refine ⟨fun k j => ?_, hMM⟩
+      have hdiag_j : ∑ i : Fin n, M i j * M i j = ∑ _i : Fin n, (1 : ℝ) := by
+        simpa [Matrix.mul_apply, ← Matrix.diagonal_natCast (α := ℝ) n] using
+          congrFun (congrFun hMM j) j
+      have hkj :=
+        (Finset.sum_eq_sum_iff_of_le (fun i _ => hsq i j)).mp hdiag_j k (Finset.mem_univ k)
+      rcases mul_self_eq_one_iff.mp hkj with h1 | h1 <;> simp [h1]
+
+/--
+Both definitions are equivalent.
 -/
 @[category test, AMS 15]
-theorem isHadamard_equiv_isHadamard' (n : ℕ) (M : Matrix (Fin n) (Fin n) ℝ) : IsHadamard' M ↔ IsHadamard M := by
-  simp [IsHadamard, IsHadamard']
-  intro h
-  let N := M.transpose * M
-  constructor
-  · intro h
-    have h_det : (M.transpose * M).det = n^((n : ℝ)) := by
-      have : Matrix.diagonal (fun x : Fin n => (n : ℝ)) = (n : Matrix (Fin n) (Fin n) ℝ) := by
-        rfl
-      rw [h, ← this]
-      norm_num
-    simp only [Matrix.det_mul, Matrix.det_transpose] at h_det
-    rw [← Real.sqrt_mul_self_eq_abs M.det, h_det]
-    have : √(↑n ^ (n : ℝ)) = (↑n ^ (n : ℝ)) ^ ((1 : ℝ)/2) := by
-      rw [Real.rpow_div_two_eq_sqrt]
-      · simp only [Real.rpow_natCast, Real.rpow_one]
-      · simp only [Real.rpow_natCast, Nat.cast_nonneg, pow_nonneg]
-    rw [this]
-    simp
-    refine ((fun {x y z} hx hy hz ↦ (Real.eq_rpow_inv hx hy hz).mpr) ?_ ?_ ?_ ?_).symm
-    · exact Real.rpow_nonneg (Nat.cast_nonneg' n) _
-    · simp only [Nat.cast_nonneg, pow_nonneg]
-    · norm_num
-    · rw [← Real.rpow_mul <| Nat.cast_nonneg' n]
-      norm_num
-  · intro hdet
-    rcases Nat.eq_zero_or_pos n with rfl | hn_pos
-    · exact Subsingleton.elim _ _
-    have hn : (0 : ℝ) < n := Nat.cast_pos.mpr hn_pos
-    have hN_eq : N = M.conjTranspose * M := by
-      simp [N, Matrix.conjTranspose_eq_transpose_of_trivial]
-    have hN : N.IsHermitian := hN_eq ▸ Matrix.isHermitian_conjTranspose_mul_self M
-    have hN_psd : N.PosSemidef := hN_eq ▸ Matrix.posSemidef_conjTranspose_mul_self M
-    have h_eig_nonneg : ∀ i, 0 ≤ hN.eigenvalues i :=
-      (hN.posSemidef_iff_eigenvalues_nonneg).mp hN_psd
-    have h_diag : ∀ i, N i i = (n : ℝ) := by
-      intro i
-      simp only [N, Matrix.mul_apply, Matrix.transpose_apply]
-      have hsq : ∀ k : Fin n, M k i * M k i = 1 := fun k => by
-        rcases h k i with hk | hk <;> simp [hk]
-      simp [hsq]
-    have h_sum : ∑ i : Fin n, hN.eigenvalues i = (n : ℝ) * n := by
-      have ht : N.trace = ∑ i : Fin n, hN.eigenvalues i := by
-        simpa using hN.trace_eq_sum_eigenvalues
-      rw [← ht, Matrix.trace]
-      simp [h_diag]
-    have h_prod : ∏ i : Fin n, hN.eigenvalues i = (n : ℝ) ^ n := by
-      have hd : N.det = ∏ i : Fin n, hN.eigenvalues i := by
-        simpa using hN.det_eq_prod_eigenvalues
-      rw [← hd]
-      simp only [N, Matrix.det_mul, Matrix.det_transpose]
-      have hsq : M.det * M.det = |M.det| ^ 2 := by rw [sq_abs, sq]
-      rw [hsq, hdet, ← Real.rpow_natCast ((n : ℝ) ^ ((n : ℝ) / 2)) 2,
-        ← Real.rpow_mul (Nat.cast_nonneg n)]
-      have h2 : (n : ℝ) / 2 * (2 : ℕ) = (n : ℝ) := by push_cast; ring
-      rw [h2, Real.rpow_natCast]
-    have h_eig_pos : ∀ i, 0 < hN.eigenvalues i := by
-      intro i
-      refine lt_of_le_of_ne (h_eig_nonneg i) (fun h0 => ?_)
-      have hprod0 : ∏ j : Fin n, hN.eigenvalues j = 0 :=
-        Finset.prod_eq_zero (Finset.mem_univ i) h0.symm
-      rw [h_prod] at hprod0
-      exact (pow_pos hn n).ne' hprod0
-    have h_eig_eq : ∀ i, hN.eigenvalues i = (n : ℝ) := by
-      have hsum : ∑ i : Fin n,
-          (hN.eigenvalues i / n - 1 - Real.log (hN.eigenvalues i / n)) = 0 := by
-        have hlog_sum : ∑ i : Fin n, Real.log (hN.eigenvalues i / n) = 0 := by
-          rw [← Real.log_prod (fun i _ => (div_pos (h_eig_pos i) hn).ne'),
-            Finset.prod_div_distrib, h_prod, Finset.prod_const, Finset.card_univ,
-            Fintype.card_fin, div_self (pow_pos hn n).ne', Real.log_one]
-        rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib, ← Finset.sum_div, h_sum,
-          Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one,
-          mul_div_cancel_left₀ _ hn.ne', sub_self, hlog_sum, sub_zero]
-      have hzero := (Finset.sum_eq_zero_iff_of_nonneg fun i _ =>
-        sub_nonneg.mpr (Real.log_le_sub_one_of_pos (div_pos (h_eig_pos i) hn))).mp hsum
-      intro i
-      have hi : Real.log (hN.eigenvalues i / n) = hN.eigenvalues i / n - 1 :=
-        (sub_eq_zero.mp (hzero i (Finset.mem_univ i))).symm
-      by_contra hne
-      have hne1 : hN.eigenvalues i / n ≠ 1 := fun h1 => hne ((div_eq_one_iff_eq hn.ne').mp h1)
-      exact (Real.log_lt_sub_one_of_pos (div_pos (h_eig_pos i) hn) hne1).ne hi
-    have hspec := hN.spectral_theorem
-    have hdiag_eq : Matrix.diagonal (RCLike.ofReal ∘ hN.eigenvalues) =
-        (n : ℝ) • (1 : Matrix (Fin n) (Fin n) ℝ) := by
-      ext i j
-      simp [Matrix.diagonal, Matrix.one_apply, h_eig_eq]
-    rw [hdiag_eq, map_smul, map_one] at hspec
-    simpa [N, Nat.cast_smul_eq_nsmul, nsmul_eq_mul] using hspec
+theorem isHadamard_equiv_isHadamard' (n : ℕ) (M : Matrix (Fin n) (Fin n) ℝ) :
+    IsHadamard' M ↔ IsHadamard M :=
+  ⟨fun h => ⟨h.1, ((isHadamard'_iff_abs_le_one_and_det_eq n M).mp h).2⟩, fun ⟨hM, hdet⟩ =>
+    (isHadamard'_iff_abs_le_one_and_det_eq n M).mpr ⟨fun i j => by
+      rcases (by simpa using hM i j : M i j = 1 ∨ M i j = -1) with h | h <;> simp [h], hdet⟩⟩
 
 /- Note: the conjecture was originally formulated by
 Hadamard as a question: "For which values of $n=4k$ does
