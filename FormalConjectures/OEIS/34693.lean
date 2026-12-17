@@ -91,12 +91,15 @@ theorem exists_k_best_possible : ∃ n > (0 : ℕ), ∀ (k : ℕ),
   have hk10' : k < 10 := by exact_mod_cast hk10
   interval_cases k <;> norm_num
 
-/-- Conjecture: $a(n) = O(\log(n)\log(\log(n)))$. -/
+/-- Ordowski's conjecture: $a(n) = O(\log(n)\log(\log(n)))$.
+An external Lean formalization gives a [refutation](https://github.com/AItoBit/formal-conjectures/blob/8fdab98dc4d029b5aff9037d9cd1978e91b245f5/OEISCompanion/Batch04/Greathouse.lean#L333-L340),
+using OpenAI's long-prime-gap covering results. -/
 @[category research open, AMS 11]
 theorem a_isBigO : (fun n ↦ (a n : ℝ)) =O[atTop] (fun n ↦ Real.log n * Real.log (Real.log n)) := by
   sorry
 
-/-- Counter-conjecture to `a_isBigO`: $a(n) / (\log n \log \log n)$ is unbounded. -/
+/-- Greathouse's counter-conjecture to `a_isBigO`: $a(n) / (\log n \log \log n)$ is unbounded.
+The same external [Lean formalization](https://github.com/AItoBit/formal-conjectures/blob/8fdab98dc4d029b5aff9037d9cd1978e91b245f5/OEISCompanion/Batch04/Greathouse.lean#L333-L340) proves this statement. -/
 @[category research open, AMS 11]
 theorem a_unbounded : ¬BddAbove (Set.range fun n ↦ a n / (Real.log n * Real.log (Real.log n))) := by
   sorry
