@@ -159,8 +159,10 @@ theorem erdos_263.variants.doubly_exponential_all_but_countable :
   sorry
 
 /--
-For every real $c$, the harmonic perturbation
-$b_n = \lfloor 2^{2^n} (1 + c/(n+1)) \rfloor$ has irrational reciprocal sum.
+For every real $c$ and positive integers $b_n$ with
+$b_n = \lfloor 2^{2^n} (1 + c/(n+1)) \rfloor$ for all sufficiently large $n$,
+the reciprocal sum is irrational. The eventual qualification also covers
+negative $c$ with arbitrary positive initial terms.
 
 Formalised in E. Jongsma, *Harmonic, Sub-Harmonic, Logarithmic, and
 Curvature-Band Irrationality Criteria for Erdős Problem #263*,
@@ -176,8 +178,9 @@ theorem erdos_263.variants.harmonic_floor_all_real (b : ℕ → ℕ) (hpos : ∀
 
 /--
 For every real $c$, a logarithmic perturbation of $2^{2^n}$ at scale
-$c / \log_2(n+2)$, with exponentially small relative error, has irrational
-reciprocal sum.
+$c/(\lfloor\log_2(n+2)\rfloor+1)$, with exponentially small relative error,
+has irrational reciprocal sum. The floor and the added 1 give the constant
+plateaus used by the logarithmic criterion.
 
 Formalised in E. Jongsma, Palomar Registry, Dec. 12, 2026 (see above).
 -/
