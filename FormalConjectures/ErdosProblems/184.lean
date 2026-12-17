@@ -70,10 +70,12 @@ theorem erdos_184 :
   sorry
 
 open scoped Classical in
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős and Gallai [EGP66] proved that $O(n \log n)$ many cycles and edges suffices.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos184_CycleDecomposition/Bridge_Erdos184_Variants.lean#L411-L418"]
 theorem erdos_184.variants.n_log_n :
     ∃ f : ℕ → ℝ,
       (f =O[atTop] fun n : ℕ ↦ (n : ℝ) * Real.log (n : ℝ)) ∧
@@ -115,11 +117,13 @@ theorem erdos_184.variants.covering :
   sorry
 
 open scoped Classical in
+set_option linter.style.formal_proof_palomar false in
 /--
 Before [OAI26a], the best bound was due to Bucić and Montgomery [BM22], who prove that
 $O(n\log^* n)$ many cycles and edges suffice, where $\log^*$ is the iterated logarithm function.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos184_CycleDecomposition/Bridge_Erdos184_Variants.lean#L435-L442"]
 theorem erdos_184.variants.bucic_montgomery :
     ∃ f : ℕ → ℝ,
       (f =O[atTop] fun n : ℕ ↦ (n : ℝ) * (Real.iteratedLog (n : ℝ) : ℝ)) ∧
@@ -131,11 +135,13 @@ theorem erdos_184.variants.bucic_montgomery :
   sorry
 
 open scoped Classical in
+set_option linter.style.formal_proof_palomar false in
 /--
 Conlon, Fox, and Sudakov [CFS14] proved that $O_\epsilon(n)$ cycles and edges suffice if $G$ has
 minimum degree at least $\epsilon n$, for any $\epsilon>0$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos184_CycleDecomposition/Bridge_Erdos184_Variants.lean#L456-L464"]
 theorem erdos_184.variants.conlon_fox_sudakov :
     ∀ ε > 0, ∃ f : ℕ → ℝ,
       (f =O[atTop] fun n : ℕ ↦ (n : ℝ)) ∧
