@@ -88,7 +88,7 @@ noncomputable def coord {s d : ℕ} (b : Fin s → EuclideanSpace ℝ (Fin d))
 
 /-- The field criterion of [OAI26, Theorem 1.1]. Only the spatial block of the matrix
 is constrained by multiplication of the tensor factors. -/
-def holds {s d : ℕ} (b : Fin s → EuclideanSpace ℝ (Fin d)) : Prop :=
+def Holds {s d : ℕ} (b : Fin s → EuclideanSpace ℝ (Fin d)) : Prop :=
   let F := ↥(fieldOf b)
   ∃ P : Matrix (Option (Fin d)) (Option (Fin d)) (F ⊗[ℚ] F),
     (∀ i : Fin s, ∑ α, ∑ β,
@@ -104,7 +104,7 @@ def erdos_174.answer (n : ℕ) : Set (Set (EuclideanSpace ℝ (Fin n))) :=
   {A | ∃ s : ℕ, ∃ e : Fin s ≃ A, s = 0 ∨ s = 1 ∨
     ∃ d : ℕ, 1 ≤ d ∧ ∃ b : Fin s → EuclideanSpace ℝ (Fin d),
       Function.Injective b ∧ Congruent (fun i => (e i).val) b ∧
-      affineSpan ℝ (Set.range b) = ⊤ ∧ TensorCriterion.holds b}
+      affineSpan ℝ (Set.range b) = ⊤ ∧ TensorCriterion.Holds b}
 
 /--
 A finite set $A\subset \mathbb{R}^n$ is called Ramsey if, for any $k\geq 1$, there exists some
