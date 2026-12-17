@@ -179,7 +179,7 @@ A “normal modal logic” L is any `Set Formula` such that:
                                         (Closed under Uniform Substitution)
 -/
 structure NormalModalLogic : Type where
-  /-- `thms` is the set of formulas proveable in the logic. -/
+  /-- `thms` is the set of formulas provable in the logic. -/
   thms : Set Formula
   /-- `extK` means that if `K ⊢ φ`, then `φ ∈ thms`. That is, the logic extends system K. -/
   extK : ∀ {φ}, KProof ∅ φ → φ ∈ thms
@@ -225,6 +225,7 @@ def KT : NormalModalLogic := by
     simpa using h.subst σ
 
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Boxdot Conjecture: every normal modal logic that faithfully interprets KT
 by the boxdot translation is included in KT.
