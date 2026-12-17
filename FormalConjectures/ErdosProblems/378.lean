@@ -54,15 +54,6 @@ theorem erdos_378 : ∀ r : ℕ, ∃ d : ℝ, 0 < d ∧
       Tendsto (fun N : ℕ => (countUpTo r N : ℝ) / N) atTop (𝓝 d) := by
   sorry
 
-/--
-For every $r$, the set of $n$ with at least $r$ squarefree binomial coefficients
-$\binom{n}{k}$, $1\leq k<n$, has positive lower density. This follows from [GrRa96].
--/
-@[category research solved, AMS 11]
-theorem erdos_378.variants.lower_density_pos (r : ℕ) :
-    ∃ c : ℝ, 0 < c ∧ ∀ᶠ N : ℕ in atTop, c * N ≤ (countUpTo r N : ℝ) := by
-  sorry
-
 /-- Any existing density is positive, by the positive lower density bound. -/
 @[category API, AMS 11]
 theorem density_pos_of_tendsto (r : ℕ) (d : ℝ)
