@@ -177,8 +177,8 @@ theorem hadwiger_conjecture.variants.two
     split <;> exact Set.singleton_nonempty _
   · intro i
     by_cases hi : i = 0
-    · rw [if_pos hi]; exact (isMinorModel_singleton G).connected u
-    · rw [if_neg hi]; exact (isMinorModel_singleton G).connected v
+    · rw [ite_eq_left hi]; exact (isMinorModel_singleton G).connected u
+    · rw [ite_eq_right hi]; exact (isMinorModel_singleton G).connected v
   · intro i j hij
     fin_cases i <;> fin_cases j <;> simp at hij ⊢
     · exact G.ne_of_adj huv
