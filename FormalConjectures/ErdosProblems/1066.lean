@@ -124,9 +124,11 @@ $g_d(n) \gg n/d$ in general?
 
 We read this with a constant independent of $d$ and $n$.
 -/
-@[category research open, question, AMS 52]
+@[category research solved, question, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000001&version=1"]
 theorem erdos_1066.variants.higher_dim :
-    ∃ c > (0 : ℝ), ∀ d n : ℕ, 1 ≤ d → c * n / d ≤ (gDim d n : ℝ) := by
+    ¬ ∃ c > (0 : ℝ), ∀ d n : ℕ, 1 ≤ d → c * n / d ≤ (gDim d n : ℝ) := by
   sorry
 
 end Erdos1066
