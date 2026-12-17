@@ -13,11 +13,12 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
-import FormalConjectures.ErdosProblems.«470»
+public import FormalConjecturesUtil
+public import FormalConjectures.ErdosProblems.«470»
 
-/-
+/-!
 # Existence of Odd Weird Numbers
 
 *References:*
@@ -25,3 +26,4 @@ import FormalConjectures.ErdosProblems.«470»
 - [A006037] (https://oeis.org/A006037)
 -/
 
+@[expose] public section

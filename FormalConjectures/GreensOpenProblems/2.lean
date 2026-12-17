@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
 
 /-!
 # Ben Green's Open Problem 2
@@ -32,6 +33,8 @@ References:
   sum-free sets via large Sidon sets. Colloq. Math., 86(2):171–176, 2000.
   doi:10.4064/cm-86-2-171-176.
 -/
+
+@[expose] public section
 
 open Filter
 open scoped Topology
@@ -51,8 +54,8 @@ def maxRestrictedSumAvoidingSubsetSize (A : Finset ℤ) : ℕ :=
 Let $A \subset \mathbf{Z}$ be a set of $n$ integers. Is there a set $S \subset A$ of size
 $(\log n)^{100}$ such that the restricted sumset$S \hat{+} S$ is disjoint from $A$?
 -/
-@[category research open, AMS 11]
-theorem green_2 : answer(sorry) ↔
+@[category research open, question, AMS 11]
+theorem green_2 :
     ∀ᶠ n : ℕ in atTop, ∀ A : Finset ℤ, A.card = n →
       (maxRestrictedSumAvoidingSubsetSize A : ℝ) ≥ (Real.log n) ^ 100 := by
   sorry
@@ -69,7 +72,8 @@ theorem green_2_lower_bound_sanders :
 /--
 From [Er65] it is known that $M(A) \le \frac{1}{3}|A| + O(1)$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000137"]
 theorem green_2_upper_bound_erdos :
     ∃ C : ℝ, ∀ᶠ n in atTop, ∃ A : Finset ℤ, A.card = n ∧
       (maxRestrictedSumAvoidingSubsetSize A : ℝ) ≤ A.card / 3 + C := by
@@ -83,7 +87,8 @@ Choi [Er65, p190], and [BSS00].
 /--
 From [Ch71] it is known that $M(A) \le |A|^{2/5 + o(1)}$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000137"]
 theorem green_2_upper_bound_choi :
     ∃ (o : ℕ → ℝ) (_ : Tendsto o atTop (𝓝 0)), ∀ᶠ n in atTop, ∃ A : Finset ℤ, A.card = n ∧
       (maxRestrictedSumAvoidingSubsetSize A : ℝ) ≤ A.card ^ (2 / 5 + o A.card) := by
@@ -92,7 +97,8 @@ theorem green_2_upper_bound_choi :
 /--
 From [Ru05] the best-known upper bound is $|S| \lt e^{C \sqrt{\log |A|}}$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000137"]
 theorem green_2_upper_bound_ruzsa :
     ∃ C > (0 : ℝ), ∀ᶠ n in atTop, ∃ A : Finset ℤ, A.card = n ∧
       (maxRestrictedSumAvoidingSubsetSize A : ℝ) < Real.exp (C * Real.sqrt (Real.log A.card)) := by

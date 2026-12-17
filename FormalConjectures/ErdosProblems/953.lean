@@ -14,11 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjectures.Util.ProblemImports
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.Topology.MetricSpace.Basic
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 953
@@ -34,6 +32,8 @@ order-of-growth resolution: for the closed-ball extremal function `M` below, `M 
 
 The matching lower bound, using Sárközy's construction, is not formalised here.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -68,7 +68,7 @@ This theorem is deliberately stated only as the new upper estimate for `M(R)`.  
 with Sárközy's lower-bound construction, it gives the informal asymptotic conclusion
 `M(R) = R^{1/2 + o(1)}`, but that lower-bound argument is not part of this formal proof.
 -/
-@[category research solved, AMS 52 28, formal_proof using lean4 at
+@[category research solved, AMS 28 52, formal_proof using lean4 at
   "https://github.com/AllenGrahamHart/FormalConjectures-Bench/blob/92c12e34d75a0300be6591d812923f2ae3f82b10/formalizations/erdos953/Erdos953Formalization/Main.lean#L82"]
 theorem erdos_953_upper_bound :
     ∃ C : ℝ, 0 < C ∧ ∀ R : ℝ, 1 ≤ R → M R ≤ C * Real.sqrt R := by

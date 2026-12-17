@@ -13,20 +13,34 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 364
 
 *Reference:* [erdosproblems.com/364](https://www.erdosproblems.com/364)
+
+*Claimed proof:*
+- [OAI26] OpenAI, *The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions*,
+  OpenAI Math Release preprint (December 2026, not yet refereed),
+  [preprint](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf).
+  Theorem 1.1 states that if $n - d$, $n$, $n + d$ are powerful with $n > d > 0$, then $d \ge 3$.
+  The case $d = 1$ is `erdos_364`. There is no Lean proof.
 -/
+
+@[expose] public section
 
 open Nat
 
 namespace Erdos364
 
-/-- There is no consecutive triple of powerful numbers. -/
+/--
+There is no consecutive triple of powerful numbers.
+
+OpenAI has announced a proof [OAI26] (preprint, not yet refereed).
+-/
 @[category research open, AMS 11]
 theorem erdos_364 :
     ¬ ∃ (n : ℕ), Powerful n ∧ Powerful (n + 1) ∧ Powerful (n + 2) := by
