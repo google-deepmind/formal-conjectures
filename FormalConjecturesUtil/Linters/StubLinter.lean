@@ -83,23 +83,23 @@ def resolveDeclName (mods : TSyntax ``Lean.Parser.Command.declModifiers)
   let env ← getEnv
   return if modifiers.isPrivate then mkPrivateName env declName else declName
 
-/-- Pending `.answer` definitions containing `sorry`, keyed by source file name,
-to be verified against `ProblemAttributes.questionExt` at end of input. -/
-private initialize pendingAnswers :
-    IO.Ref (Std.HashMap String (Array (Name × Syntax))) ← IO.mkRef {}
+/-- Pending `.answer` definitions containing `sorry` in the current module,
+stored in the environment so they follow command snapshots and are verified
+against `ProblemAttributes.questionExt` at end of input. -/
+private initialize pendingAnswersExt : EnvExtension (Array (Name × Syntax)) ←
+  registerEnvExtension (pure #[])
 
-/-- Checks all recorded `.answer` stubs for the current file against `@[question value]`
-theorems and clears the pending list. -/
+/-- Checks all recorded `.answer` stubs for the current module against `@[question value]`
+theorems. Uses `Lean.Linter.logLint` because `checkDecl` already filtered entries using
+each declaration's own `linter.style.stubs` option. -/
 def checkPendingAnswers : CommandElabM Unit := do
-  let fileName ← getFileName
-  let entries := (← pendingAnswers.get).getD fileName #[]
+  let entries := pendingAnswersExt.getState (← getEnv)
   if entries.isEmpty then return
-  pendingAnswers.modify (·.erase fileName)
   let qMap := ProblemAttributes.questionExt.getState (← getEnv)
   for (declName, declStx) in entries do
     let thmName := declName.getPrefix
     if qMap[thmName]? != some ProblemAttributes.QuestionKind.value then
-      logLintIf linter.style.stubs declStx
+      Lean.Linter.logLint linter.style.stubs declStx
         "Placeholder definitions ending in `.answer` are only allowed for `@[question value]` theorems."
 
 /-- Checks a declaration command for stubs, placeholder definitions, and axioms. -/
@@ -123,9 +123,7 @@ def checkDecl (stx : Syntax) : CommandElabM Unit := do
         | some declId =>
           if getLinterValue linter.style.stubs (← getLinterOptions) then
             let declName ← resolveDeclName mods declId
-            let fileName ← getFileName
-            pendingAnswers.modify fun m =>
-              m.alter fileName (fun arr => some ((arr.getD #[]).push (declName, declId)))
+            modifyEnv fun env => pendingAnswersExt.modifyState env (·.push (declName, declId))
         | none =>
           logLintIf linter.style.stubs stx
             "Placeholder definitions (e.g., `def foo : Type := sorry`) are not allowed."

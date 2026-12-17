@@ -84,8 +84,6 @@ def MyNormalType : Type := Nat
 #guard_msgs in
 theorem MyTheoremWithSorry : 1 = 1 := by sorry
 
-elab "#check_pending_answers" : command => StubLinter.checkPendingAnswers
-
 /--
 warning: Placeholder definitions (e.g., `def foo : Type := sorry`) are not allowed.
 
@@ -104,9 +102,10 @@ theorem some_value_question : some_value_question.answer = 0 := by
   sorry
 
 #guard_msgs in
-#check_pending_answers
+run_cmd
+  StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom .none ""])
 
--- An orphan `.answer` stub without a `@[question value]` theorem should be flagged.
+-- An orphan `.answer` stub without a `@[question value]` theorem should be flagged at end of input.
 #guard_msgs in
 def orphan.answer : Nat := sorry
 
@@ -116,7 +115,13 @@ warning: Placeholder definitions ending in `.answer` are only allowed for `@[que
 Note: This linter can be disabled with `set_option linter.style.stubs false`
 -/
 #guard_msgs(warning) in
-#check_pending_answers
+run_cmd
+  StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom .none ""])
+
+/-- Pair `orphan.answer` so subsequent end-of-input checks stay clean. -/
+@[category research open, question value]
+theorem orphan : orphan.answer = 0 := by
+  sorry
 
 -- A `.answer` stub whose theorem is not tagged `@[question value]` should also be flagged.
 #guard_msgs in
@@ -133,7 +138,10 @@ warning: Placeholder definitions ending in `.answer` are only allowed for `@[que
 Note: This linter can be disabled with `set_option linter.style.stubs false`
 -/
 #guard_msgs(warning) in
-#check_pending_answers
+run_cmd
+  StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom .none ""])
+
+attribute [question value] not_a_question
 
 -- Disabling the linter suppresses the `.answer` check too.
 set_option linter.style.stubs false in
@@ -141,4 +149,26 @@ set_option linter.style.stubs false in
 def disabled_stub.answer : Nat := sorry
 
 #guard_msgs in
-#check_pending_answers
+run_cmd
+  StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom .none ""])
+
+-- Turning the linter off globally while opting in on a single declaration still reports at end of input.
+set_option linter.style.stubs false
+
+#guard_msgs in
+set_option linter.style.stubs true in
+def scoped_orphan.answer : Nat := by sorry
+
+/--
+warning: Placeholder definitions ending in `.answer` are only allowed for `@[question value]` theorems.
+
+Note: This linter can be disabled with `set_option linter.style.stubs false`
+-/
+#guard_msgs(warning) in
+run_cmd
+  StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom .none ""])
+
+/-- Pair `scoped_orphan.answer` so the file's real end-of-input check stays clean. -/
+@[category research open, question value]
+theorem scoped_orphan : scoped_orphan.answer = 0 := by
+  sorry
