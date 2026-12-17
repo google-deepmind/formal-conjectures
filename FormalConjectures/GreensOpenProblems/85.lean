@@ -56,11 +56,13 @@ theorem green_85 :
       c * α ^ 2 ≤ |x₁ - x₂| * |y₁ - y₂|) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 From [Gr24] "It is quite easy to show using Cauchy-Schwarz that there must be such a rectangle with
 area $\gg \alpha^2 (\log 1/\alpha)^{-1}$."
 -/
-@[category research solved, AMS 28 52]
+@[category research solved, AMS 28 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Green85_Loose/Bridge_Green85_Loose.lean#L150"]
 theorem green_85_loose :
     ∃ c > 0, ∀ᶠ α in 𝓝[>] 0,
     ∀ A : Set (ℝ × ℝ),
