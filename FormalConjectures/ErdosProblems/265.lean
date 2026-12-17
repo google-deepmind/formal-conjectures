@@ -106,7 +106,7 @@ noncomputable def erdos_265.variants.sup_rate.answer : ℝ := sorry
 Companion supremum formulation of "how fast can it grow", for the reading of the problem
 that asks for the extremal rate rather than for a yes/no decision.
 -/
-@[category research open, AMS 11]
+@[category research open, question value, AMS 11]
 theorem erdos_265.variants.sup_rate :
     sSup AchievableRates = erdos_265.variants.sup_rate.answer := by
   sorry
