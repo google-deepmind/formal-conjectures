@@ -1,0 +1,56 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+module
+
+public import FormalConjecturesUtil
+
+/-!
+# Written on the Wall II - Conjecture 62
+
+*Reference:*
+[E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+
+The register (checked 11 December 2026) lists this conjecture as closed by a counterexample.
+-/
+
+@[expose] public section
+
+namespace WrittenOnTheWallII.GraphConjecture62
+
+open SimpleGraph
+
+open scoped Classical in
+/--
+WOWII [Conjecture 62](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+claims that for a simple connected graph $G$,
+$$f(G) \ge \gamma(G) + \lambda_{\max}(G) - 1,$$
+where $f(G)$ is the order of a largest induced forest, $\gamma(G)$ is the domination number, and
+$\lambda_{\max}(G)$ is the largest $\lambda(v)$, where $\lambda(v)$ is the independence number of
+the subgraph induced by the neighbours of $v$.
+
+The claim is false. Take the vertices $0, \dots, 8$ and the edges $03, 04, 06, 07, 15, 16, 17, 18,
+25, 26, 27, 28, 34, 36, 38, 47, 48$. Here $f = 5$, $\gamma = 3$ and $\lambda_{\max} = 4$, so the
+right side is $6$.
+-/
+@[category research solved, AMS 5]
+theorem conjecture62 :
+    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
+      G.Connected →
+      (G.dominationNumber + Finset.univ.sup (fun v => indepNeighborsCard G v) : ℤ) - 1 ≤
+        G.largestInducedForestSize := by
+  sorry
+
+end WrittenOnTheWallII.GraphConjecture62

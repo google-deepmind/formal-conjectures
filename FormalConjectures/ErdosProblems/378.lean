@@ -22,11 +22,13 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/378](https://www.erdosproblems.com/378)
+- [GrRa96] Granville, A. and Ramaré, O., *Explicit bounds on exponential sums and the scarcity
+  of squarefree binomial coefficients*. Mathematika (1996), 73–107.
 -/
 
 @[expose] public section
 
-open Filter Topology MeasureTheory SimpleGraph
+
 
 namespace Erdos378
 

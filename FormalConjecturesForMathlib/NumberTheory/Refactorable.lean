@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import Mathlib.NumberTheory.Divisors
+import Mathlib.NumberTheory.ArithmeticFunction.Misc
 
 @[expose] public section
 
@@ -54,5 +55,21 @@ theorem isRefactorable_two : IsRefactorable 2 := by
 
 theorem IsRefactorable.pos {n : ℕ} (h : n.IsRefactorable) : 0 < n :=
   h.1
+
+/-- For every prime $p$, $p^{p - 1}$ is refactorable, since $\tau(p^{p - 1}) = p \mid p^{p - 1}$. -/
+theorem isRefactorable_prime_pow_pred {p : ℕ} (hp : p.Prime) :
+    (p ^ (p - 1)).IsRefactorable := by
+  have hp2 : 2 ≤ p := hp.two_le
+  refine ⟨Nat.one_le_pow _ _ hp.pos, ?_⟩
+  rw [Nat.divisors_prime_pow hp, Finset.card_map, Finset.card_range, Nat.sub_add_cancel (by omega)]
+  exact dvd_pow_self p (by omega)
+
+/-- The product of two coprime refactorable integers is refactorable, by multiplicativity of the
+divisor count function. -/
+theorem IsRefactorable.mul_of_coprime {a b : ℕ} (ha : a.IsRefactorable) (hb : b.IsRefactorable)
+    (hcop : a.Coprime b) : (a * b).IsRefactorable := by
+  refine ⟨Nat.mul_pos ha.1 hb.1, ?_⟩
+  rw [hcop.card_divisors_mul]
+  exact mul_dvd_mul ha.2 hb.2
 
 end Nat

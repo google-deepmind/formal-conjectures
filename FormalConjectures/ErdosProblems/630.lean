@@ -22,11 +22,13 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/630](https://www.erdosproblems.com/630)
+- [AlTa92] Alon, N. and Tarsi, M., *Colorings and orientations of graphs*.
+  Combinatorica (1992), 125–134.
 -/
 
 @[expose] public section
 
-open Filter Topology MeasureTheory SimpleGraph
+
 
 namespace Erdos630
 

@@ -211,7 +211,9 @@ distinct locations has at most $(2-1)^2 = 1$ critical point.
 
 *Reference:* [arXiv:2607.27197](https://arxiv.org/abs/2607.27197)
 -/
-@[category textbook, AMS 31 78]
+@[category textbook, AMS 31 78,
+  formal_proof using lean4 at
+    "https://github.com/l4rp7/formal-conjectures-proofs/blob/7ce23bfe969184cdfa58c0f9e5a9d5b761263d98/proofs/arxiv/2607.27197_MaxwellConjecture.lean#L325"]
 theorem maxwell_conjecture.variants.two_charges (q : Fin 2 → ℝ)
     (a : Fin 2 → EuclideanSpace ℝ (Fin 3)) (ha : Function.Injective a) (hq : ∀ j, q j ≠ 0) :
     (equilibria q a).encard ≤ 1 := by
@@ -225,7 +227,8 @@ them.
 *Reference:* [Maxwell's conjecture on three point charges with equal magnitudes](https://doi.org/10.1016/j.physd.2015.07.007)
 by *Ya-Lun Tsai*
 -/
-@[category research solved, AMS 31 78]
+@[category research solved, AMS 31 78, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000045&version=1"]
 theorem maxwell_conjecture.variants.three_equal_magnitudes (q : Fin 3 → ℝ)
     (a : Fin 3 → EuclideanSpace ℝ (Fin 3)) (ha : Function.Injective a) (hq : ∀ j, q j ≠ 0)
     (hq' : ∀ i j, |q i| = |q j|)

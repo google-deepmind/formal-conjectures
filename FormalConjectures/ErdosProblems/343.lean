@@ -22,11 +22,14 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/343](https://www.erdosproblems.com/343)
+- [SzVu06] Szemerédi, E. and Vu, V., *Long arithmetic progressions in sumsets:
+  thresholds and bounds*. J. Amer. Math. Soc. (2006), 119–169.
+  [Theorem 6.3](https://arxiv.org/pdf/math/0507539).
 -/
 
 @[expose] public section
 
-open Filter Topology MeasureTheory SimpleGraph
+open Filter
 
 namespace Erdos343
 
@@ -38,12 +41,17 @@ def intervalCount (A : ℕ → ℕ) (N : ℕ) : ℕ :=
 def subsetSums (A : ℕ → ℕ) : Set ℕ :=
   {s | ∃ B : ℕ →₀ ℕ, (∀ n, B n ≤ A n) ∧ s = ∑ n ∈ B.support, B n * n}
 
-/-- A multiset with at least linear growth of its counting function has an infinite
-arithmetic progression among its finite subsums. Proved by Szemerédi and Vu [SzVu06]. -/
-@[category research solved, question, AMS 11]
-theorem erdos_343 (A : ℕ → ℕ)
-    (hA : ∃ c : ℝ, 0 < c ∧ ∀ N : ℕ, 0 < N → c * N ≤ intervalCount A N) :
-    ∃ a d : ℕ, 0 < d ∧ ∀ k : ℕ, a + k * d ∈ subsetSums A := by
+/--
+Szemerédi and Vu [SzVu06, Theorem 6.3] proved that there is a universal constant $C>0$
+such that every multiset of positive integers with counting function at least $CN$
+for all sufficiently large $N$ has an infinite arithmetic progression among its finite subsums.
+The constant is chosen before the multiset.
+-/
+@[category research solved, AMS 11]
+theorem erdos_343 :
+    ∃ C : ℝ, 0 < C ∧ ∀ A : ℕ → ℕ,
+      (∀ᶠ N : ℕ in Filter.atTop, C * N ≤ intervalCount A N) →
+        ∃ a d : ℕ, 0 < d ∧ ∀ k : ℕ, a + k * d ∈ subsetSums A := by
   sorry
 
 end Erdos343

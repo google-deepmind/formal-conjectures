@@ -22,11 +22,13 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/381](https://www.erdosproblems.com/381)
+- [Ni71] Nicolas, J.-L., *Répartition des nombres hautement composés de Ramanujan*.
+  Canadian J. Math. (1971), 116–130.
 -/
 
 @[expose] public section
 
-open Filter Topology MeasureTheory SimpleGraph
+open Filter
 
 namespace Erdos381
 

@@ -30,6 +30,9 @@ public import FormalConjecturesUtil
 * [HS14] Hägglund, J. and Steffen, E. (2014). "Petersen-colorings and some families of
   snarks." *Ars Math. Contemp.* 7, pp. 161--173.
 * [Zh97] Zhang, C.-Q. (1997). *Integer flows and cycle covers of graphs.* Marcel Dekker.
+* [GJMMMU26] Goedgebeur, J., Jooken, J., Máčajová, E., Mattiolo, D., Mazzuoccolo, G., and
+  Ulyanov, N. (2026). "Disproving the Petersen Coloring Conjecture: Theoretical Analysis and an
+  Infinite Family of Counterexamples." arXiv:2608.10028.
 -/
 
 @[expose] public section
@@ -52,18 +55,22 @@ def IsPetersenColoring (G : SimpleGraph V) [DecidableRel G.Adj]
       Set.InjOn φ (G.incidenceFinset v : Set (Sym2 V))
 
 /--
-**The Petersen colouring conjecture (Jaeger 1988).**
+**Disproof of the Petersen colouring conjecture (Jaeger 1988).**
 
-Every bridgeless cubic graph has a Petersen colouring: an edge colouring by the edges of the
-Petersen graph such that the three edges at each vertex are mapped onto the three edges at
-some vertex of the Petersen graph. Jaeger showed that this conjecture implies both the
-Berge–Fulkerson conjecture and the cycle double cover conjecture.
+Jaeger conjectured that every bridgeless cubic graph has a Petersen colouring: an edge colouring
+by the edges of the Petersen graph such that the three edges at each vertex are mapped onto the
+three edges at some vertex of the Petersen graph. Jaeger showed that this conjecture would imply
+both the Berge–Fulkerson conjecture and the cycle double cover conjecture.
+
+The conjecture is **false**, disproved in 2026 by Goedgebeur, Jooken, Máčajová, Mattiolo,
+Mazzuoccolo, and Ulyanov [GJMMMU26] via an explicit `52`-vertex bridgeless cubic counterexample.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000061&version=1"]
 theorem petersen_coloring_conjecture :
-    ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
+    ¬ (∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
       (∀ v, G.degree v = 3) → G.IsBridgeless →
-      ∃ φ : Sym2 V → Sym2 PetersenVertex, IsPetersenColoring G φ := by
+      ∃ φ : Sym2 V → Sym2 PetersenVertex, IsPetersenColoring G φ) := by
   sorry
 
 /--
@@ -75,7 +82,9 @@ graph has a Petersen colouring iff it has a normal `5`-edge-colouring.
 
 *Reference:* [Ja88].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000052"]
 theorem petersen_coloring_conjecture.variants.normal_five_edge_coloring
     {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (hcubic : ∀ v, G.degree v = 3) :

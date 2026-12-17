@@ -64,7 +64,8 @@ This seems to be closely related to, but distinct from, [744](https://www.erdosp
 Tang notes in the comments that Rödl [Ro82] constructed, for any $\epsilon>0$ and $k$, a graph
 with chromatic number $\geq k$ such that every graph on $m$ vertices is bipartite after deleting at
 most $\epsilon m$ edges. -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
 theorem f_asymptotic_2 :
     ¬ ∃ g : ℕ → ℕ, IsAdmissible 2 g ∧
       (fun n : ℕ => (n : ℝ)) =O[atTop] (fun n : ℕ => (g n : ℝ)) := by
@@ -72,7 +73,8 @@ theorem f_asymptotic_2 :
 
 /-- More generally, is $f_r(n)\gg_r n$ for every $r \geq 2$? Disproved by Rödl, who showed
 $f_r(n) = o(n)$ for all fixed $r \geq 2$. -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
 theorem f_asymptotic_general :
     ¬ ∀ r : ℕ, 2 ≤ r → ∃ g : ℕ → ℕ, IsAdmissible r g ∧
       (fun n : ℕ => (n : ℝ)) =O[atTop] (fun n : ℕ => (g n : ℝ)) := by
