@@ -45,8 +45,16 @@ where $L_s(G)$ is the maximum number of leaves of a spanning tree, $b(G)$ is the
 largest induced bipartite subgraph, $G^2$ is the square of $G$, $B(G^2)$ is the set of vertices
 of maximum eccentricity in $G^2$, and $\Delta(B(G^2))$ is the largest degree in $G^2$ of a vertex
 of $B(G^2)$.
+
+A Lean 4 proof of this statement exists, checked against formal-conjectures
+commit e7cc25ef; a link to it will be added through the `formal_proof` attribute
+once it is registered in the format required by this repository.
+
+**Provenance.** An earlier candidate proof is recorded, not reviewed, in the WOWII register
+(Mark Claf, 4 December 2026).
+The work was assisted by AI models.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5]
 theorem conjecture182 {α : Type*} [Fintype α] [DecidableEq α] [Nontrivial α]
     (G : SimpleGraph α) [DecidableRel G.Adj] (hG : G.Connected) :
     let H := graphSquare G
