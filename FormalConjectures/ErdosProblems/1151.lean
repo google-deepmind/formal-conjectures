@@ -62,6 +62,7 @@ def thetaNode (n k : ℕ) : ℝ :=
 def xNode (n k : ℕ) : ℝ :=
   Real.cos (thetaNode n k)
 
+@[category API, AMS 41]
 lemma xNode_mem_spaceI (n k : ℕ) : xNode n k ∈ SpaceI :=
   Real.cos_mem_Icc _
 
