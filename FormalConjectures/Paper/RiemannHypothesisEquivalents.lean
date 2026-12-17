@@ -184,8 +184,10 @@ theorem weil_positivity_criterion :
         ∑' p : Nat.Primes, weilNonArchimedean p (g ⋆ fun x ↦ g (-x)) ≤ 0 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- The statement that the Weil criterion holds. -/
-@[category research solved, AMS 11 46]
+@[category research solved, AMS 11 46, formal_proof using lean4 at
+  "https://github.com/QuantQJ/weil-gaussian-lean/blob/6f8f7baab576970e04736d4f544ca718626fb926/unconditional/Unconditional.lean#L58"]
 theorem weil_positivity_criterion_rhs {g : C_c(ℝ, ℝ)} (hg : ContDiff ℝ ∞ g)
     (h : IsTestFunction g) :
     weilArchimedean (g ⋆ fun x ↦ g (-x)) +
