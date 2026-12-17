@@ -71,7 +71,9 @@ theorem erdos_83 (n : ℕ) (F : Finset (Finset (Fin (4 * n)))) (hF : ∀ A ∈ F
 The bound in [erdős_83](https://www.erdosproblems.com/83) is attained by the family of all
 subsets of $[4n]$ of size $2n$ containing at least $n+1$ elements from $[2n]$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000071"]
 theorem erdos_83.variants.extremal (n : ℕ) :
     ∃ F : Finset (Finset (Fin (4 * n))), (∀ A ∈ F, A.card = 2 * n) ∧
       (∀ A ∈ F, ∀ B ∈ F, 2 ≤ (A ∩ B).card) ∧

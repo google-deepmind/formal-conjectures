@@ -25,6 +25,8 @@ public import FormalConjecturesUtil
 * [ErGr80] Erdős, P. and Graham, R. L. (1980). Old and New Problems and Results in Combinatorial Number
 Theory. Monographies de L'Enseignement Mathématique, 28. Université de Genève. (See the
 sections on Egyptian fractions or practical numbers).
+* [Er81h] Erdős, P., *Some problems and results on additive and multiplicative number theory*.
+  Analytic number theory (Philadelphia, Pa., 1980) (1981), 171–182.
 * [Vo85] Vose, Michael D., Egyptian fractions. Bull. London Math. Soc. (1985), 21-24.
 -/
 
@@ -229,6 +231,8 @@ Are there infinitely many practical numbers $m$ such that $h(m) < (\log \log m)^
 
 More precisely: does there exist a constant $C > 0$ such that for infinitely many
 practical numbers $m$, we have $h(m) < (\log \log m)^C$?
+
+Erdős [Er81h] offered \$250 for a proof or disproof of this question.
 -/
 @[category research open, question, AMS 11]
 theorem erdos_18a :
@@ -249,13 +253,41 @@ theorem erdos_18b :
 /--
 **Conjecture 3.**
 Or perhaps even $h(n!) < (\log n)^{O(1)}$?
-
-Erdős offered \$250 for a proof or disproof.
 -/
 @[category research open, question, AMS 11]
 theorem erdos_18c :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop, (practicalH n.factorial : ℝ) < (log n) ^ C := by
   sorry
+
+/-- The polylogarithmic bound on $h(n!)$ implies the subpolynomial bound. -/
+@[category test, AMS 11]
+theorem erdos_18b_of_erdos_18c (h : type_of% erdos_18c) : type_of% erdos_18b := by
+  obtain ⟨C, _, hC⟩ := h
+  intro ε hε
+  filter_upwards [hC, (isLittleO_log_rpow_rpow_atTop C hε).natCast_atTop.bound one_pos]
+    with n hn hlog
+  apply hn.trans_le
+  refine (le_abs_self _).trans ?_
+  simpa only [one_mul, Real.norm_eq_abs,
+    abs_of_nonneg (Real.rpow_nonneg (Nat.cast_nonneg n) ε)] using hlog
+
+/-- Factorials witness the first conjecture under the third, since eventually $e^n<n!$. -/
+@[category test, AMS 11]
+theorem erdos_18a_of_erdos_18c (h : type_of% erdos_18c) : type_of% erdos_18a := by
+  obtain ⟨C, hC, hbound⟩ := h
+  refine ⟨C, hC, frequently_atTop.mpr fun N ↦ ?_⟩
+  have hexp := (Real.summable_pow_div_factorial (exp 1)).tendsto_atTop_zero
+  obtain ⟨n, hn, hn₁, hfact, hb⟩ := ((eventually_ge_atTop N).and
+    ((eventually_ge_atTop 1).and ((hexp.eventually (gt_mem_nhds one_pos)).and hbound))).exists
+  have hn' : 1 ≤ (n : ℝ) := by exact_mod_cast hn₁
+  have he : exp n < (n.factorial : ℝ) := by
+    have hp : (0 : ℝ) < n.factorial := by exact_mod_cast n.factorial_pos
+    simpa only [← Real.exp_nat_mul, mul_one] using (div_lt_one hp).mp hfact
+  refine ⟨n.factorial, hn.trans n.self_le_factorial, factorial_isPractical n, hb.trans_le ?_⟩
+  have hlog : (n : ℝ) < log n.factorial :=
+    (Real.lt_log_iff_exp_lt ((Real.exp_pos _).trans he)).mpr he
+  exact Real.rpow_le_rpow (log_nonneg hn')
+    (Real.log_le_log (zero_lt_one.trans_le hn') hlog.le) hC.le
 
 set_option linter.style.formal_proof_palomar false in
 /--

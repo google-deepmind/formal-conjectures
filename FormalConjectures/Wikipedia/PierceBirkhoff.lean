@@ -104,7 +104,9 @@ theorem pierce_birkhoff_conjecture :
 The Pierce-Birkhoff conjecture holds for `n = 1`.
 This was proved by Louis Mahé.
 -/
-@[category research solved, AMS 13]
+@[category research solved, AMS 13,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000085"]
 theorem pierce_birkhoff_conjecture_dim_one (f : ℝ → ℝ)
     (hf : IsPiecewisePolynomial f) :
     ∃ (ι κ : Type) (g : ι → κ → Polynomial ℝ), Finite ι ∧ Finite κ ∧
