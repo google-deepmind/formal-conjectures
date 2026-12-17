@@ -75,9 +75,10 @@ bound is minimal up to constant factors.
 theorem erdos_177 : {h : ℕ → ℝ | IsAdmissible h} = erdos_177.answer := by
   sorry
 
-/-- Cantor, Erdős, Schreiber and Straus [Er66]: $h(d) \ll d!$ is possible. -/
-@[category research solved, AMS 5 11,
-  formal_proof using lean4 at "https://github.com/AItoBit/erdos-177-lean/blob/05d2a07add0fbe41840ffe16e9590532324832e7/Erdos177.lean#L281"]
+/-- Cantor, Erdős, Schreiber and Straus [Er66]: $h(d) \ll d!$ is possible.
+
+See the [external Lean proof](https://github.com/AItoBit/erdos-177-lean/blob/05d2a07add0fbe41840ffe16e9590532324832e7/Erdos177.lean#L281). -/
+@[category research solved, AMS 5 11]
 theorem erdos_177.variants.factorial :
     ∃ h, IsAdmissible h ∧ h =O[atTop] (fun d : ℕ => (d.factorial : ℝ)) := by
   sorry
@@ -96,9 +97,10 @@ theorem erdos_177.variants.roth (h : ℕ → ℝ) (hh : IsAdmissible h) :
     (fun D : ℕ => Real.sqrt D) =O[atTop] runningMax h := by
   sorry
 
-/-- By van der Waerden's theorem, no admissible $h$ is bounded. -/
-@[category research solved, AMS 5 11,
-  formal_proof using lean4 at "https://github.com/AItoBit/erdos-177-lean/blob/05d2a07add0fbe41840ffe16e9590532324832e7/Erdos177.lean#L324"]
+/-- By van der Waerden's theorem, no admissible $h$ is bounded.
+
+See the [external Lean proof](https://github.com/AItoBit/erdos-177-lean/blob/05d2a07add0fbe41840ffe16e9590532324832e7/Erdos177.lean#L324). -/
+@[category research solved, AMS 5 11]
 theorem erdos_177.variants.not_bounded (h : ℕ → ℝ) (hh : IsAdmissible h) :
     ¬ ∃ C : ℝ, ∀ d ≥ 1, h d ≤ C := by
   sorry
