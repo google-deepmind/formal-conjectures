@@ -205,10 +205,14 @@ theorem HadamardConjecture.variants.first_cases : 668 ≤ hadamardConstant := by
   sorry
 
 /--
-The smallest order for which no Hadamard matrix is presently known is $668 = 4 * 167$.
-Is `hadamardConstant` larger than $668$?
+There exists a Hadamard matrix of order $668 = 4 * 167$, so `hadamardConstant` is larger
+than $668$.
+
+See the [order-668 construction](https://x.com/__alpoge__/status/2087504785952182273)
+by Levent Alpöge et al. (2026).
 -/
-@[category research open, AMS 15]
+@[category research solved, AMS 15, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-17-000002&version=1"]
 theorem HadamardConjecture.variants.«167» : 668 < hadamardConstant := by
   sorry
 

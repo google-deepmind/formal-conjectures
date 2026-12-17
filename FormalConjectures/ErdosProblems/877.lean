@@ -79,14 +79,16 @@ theorem erdos_877.variants.luczak_schoen :
   sorry
 
 /-- Cameron and Erdős [CaEr90] proved that $f_m(n)>2^{n/4}$. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem erdos_877.variants.cameron_erdos :
     ∀ᶠ n : ℕ in atTop, (2 : ℝ) ^ ((n : ℝ) / 4) < fm n := by
   sorry
 
 /-- Balogh, Liu, Sharifzadeh, and Treglown [BLST15] proved that
 $f_m(n)=2^{(\frac{1}{4}+o(1))n}$. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem erdos_877.variants.balogh_liu_sharifzadeh_treglown :
     Tendsto (fun n : ℕ ↦ logb 2 (fm n) / n) atTop (nhds (1 / 4)) := by
   sorry

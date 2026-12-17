@@ -68,7 +68,8 @@ constructs, for any $r\geq 2$, a triangle-free $2$-degenerate $r$-uniform hyperg
 chromatic number $3$. A similar counterexample was found independently by KoishiChan in the
 comments.
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem erdos_1022.variants.lt_two :
     ∀ (t : ℕ) (c : ℝ), SparseImpliesPropertyB t c → c < 2 := by
   sorry

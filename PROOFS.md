@@ -34,7 +34,10 @@ proved, inspect its axioms:
 
 For a `research solved` problem, use a [Palomar](https://palomar-registry.org/) entry.
 If no entry exists, create one first, then link to it. Do not disable the Palomar entry
-linter with `set_option linter.style.formal_proof_palomar false`.
+linter with `set_option linter.style.formal_proof_palomar false` for a new link. When a
+statement already has a GitHub `formal_proof` link, do not replace it. Add the Palomar
+`formal_proof` link in addition, and keep the declaration's existing
+`set_option linter.style.formal_proof_palomar false in`.
 
 For a `formal_proof` link:
 
