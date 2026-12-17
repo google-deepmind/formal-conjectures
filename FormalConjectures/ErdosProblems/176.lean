@@ -32,10 +32,10 @@ The two cubic forcing bounds below are verified in the linked Palomar entry by a
 argument. The first implies the exponential bound for $N(k,2)$ when $k\ge2$ (the $k=1$ case is
 impossible).
 
-The linear-threshold question has a negative answer as stated: at $c=1$, the discrepancy
-condition is equivalent to finding a monochromatic progression. Thus $N(k,k)$ is the
-two-colour van der Waerden number, which has a
-[superexponential lower bound](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Quantitative-Superexponential-Bounds-for-van-der-Waerden-Numbers-September-23-2026/paper.pdf).
+At $c=1$, the linear-threshold question is the exponential-bound question for the
+two-colour van der Waerden numbers. A recent
+[preprint](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Quantitative-Superexponential-Bounds-for-van-der-Waerden-Numbers-September-23-2026/paper.pdf)
+claims a superexponential lower bound; the question below retains its historical open status.
 
 For the exact square-root threshold, Bo Cowgill observed that taking
 $c=\sqrt{1-1/(2k)}$ in the second bound gives $m=4k$. The squared integer discrepancy is then
@@ -59,23 +59,20 @@ def APProp (k : ℕ) (ℓ : ℝ) (N : ℕ) : Prop :=
     ∃ a d : ℕ, 0 < d ∧ 1 ≤ a ∧ a + (k - 1) * d ≤ N ∧
       ℓ ≤ |((∑ i ∈ Finset.range k, f (a + i * d) : ℤ) : ℝ)|
 
-/-- `N(k, ℓ)`: the least `N` with `APProp k ℓ N` (by convention `0` if no such `N` exists). -/
-noncomputable def erdosN (k : ℕ) (ℓ : ℝ) : ℕ := sInf {N | APProp k ℓ N}
-
 /-! ### The original questions -/
 
-/-- Is it true that for every $c > 0$ there is $C > 1$ with $N(k, ck) \le C^k$ for all $k$?
-
-For $c > 1$ no $N$ exists, so `erdosN` is `0` and the bound holds trivially. -/
+/-- Is there an exponential forcing bound for every linear threshold $ck$, with
+$0<c\le1$? The restriction excludes thresholds greater than the length of the progression. -/
 @[category research open, AMS 5 11, question]
 theorem erdos_176 :
-    ∀ c : ℝ, 0 < c → ∃ C : ℝ, 1 < C ∧ ∀ k : ℕ, 1 ≤ k → (erdosN k (c * k) : ℝ) ≤ C ^ k := by
+    ∀ c : ℝ, 0 < c → c ≤ 1 → ∃ C : ℕ, 1 < C ∧
+      ∀ k : ℕ, 1 ≤ k → APProp k (c * k) (C ^ k) := by
   sorry
 
 /-- Is there $C > 1$ with $N(k, \sqrt{k}) \le C^k$ for all $k \ge 1$? -/
-@[category research open, AMS 5 11, question]
+@[category research solved, AMS 5 11, question]
 theorem erdos_176.variants.sqrt :
-    ∃ C : ℝ, 1 < C ∧ ∀ k : ℕ, 1 ≤ k → (erdosN k (√(k:ℝ)) : ℝ) ≤ C ^ k := by
+    ∃ C : ℕ, 1 < C ∧ ∀ k : ℕ, 1 ≤ k → APProp k (√(k:ℝ)) (C ^ k) := by
   sorry
 
 /-! ### Cubic bounds -/

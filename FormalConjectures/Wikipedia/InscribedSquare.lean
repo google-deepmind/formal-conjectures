@@ -53,9 +53,9 @@ structure IsRectangle (a b c d : ℝ²) (ratio : ℝ) : Prop where
 **Inscribed square problem**
 Does every Jordan curve admit an inscribed square?
 -/
-@[category research open, AMS 51]
+@[category research open, question, AMS 51]
 theorem inscribed_square_problem :
-    answer(sorry) ↔ ∀ (γ : Circle → ℝ²) (hγ : IsEmbedding γ),
+    ∀ (γ : Circle → ℝ²) (hγ : IsEmbedding γ),
       ∃ t₁ t₂ t₃ t₄, IsRectangle (γ t₁) (γ t₂) (γ t₃) (γ t₄) 1 := by
   sorry
 
@@ -63,16 +63,17 @@ theorem inscribed_square_problem :
 **Inscribed rectangle problem**
 Does every Jordan curve admit inscribed rectangles of any given aspect ratio?
 -/
-@[category research open, AMS 51]
+@[category research open, question, AMS 51]
 theorem inscribed_rectangle_problem :
-    answer(sorry) ↔ ∀ (γ : Circle → ℝ²) (hγ : IsEmbedding γ) (r : ℝ) (hr : r > 0),
+    ∀ (γ : Circle → ℝ²) (hγ : IsEmbedding γ) (r : ℝ) (hr : r > 0),
       ∃ t₁ t₂ t₃ t₄, IsRectangle (γ t₁) (γ t₂) (γ t₃) (γ t₄) r := by
   sorry
 
 /--
 It is known that every Jordan curve admits at least one inscribed rectangle.
 -/
-@[category research solved, AMS 51]
+@[category research solved, AMS 51, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000086"]
 theorem exists_inscribed_rectangle (γ : Circle → ℝ²) (hγ : IsEmbedding γ) :
     ∃ t₁ t₂ t₃ t₄ r, IsRectangle (γ t₁) (γ t₂) (γ t₃) (γ t₄) r := by
   sorry
@@ -93,7 +94,8 @@ It is also known that every $C^2$ Jordan curve admits an inscribed square.
 Here a $C^2$ Jordan curve is a $C^2$ embedding of the circle into the plane, i.e. a $C^2$
 simple closed curve with nowhere vanishing velocity.
 -/
-@[category research solved, AMS 51]
+@[category research solved, AMS 51, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000038&version=1"]
 theorem exists_inscribed_square_of_C2 (γ : Circle → ℝ²)
     (hγ : IsSmoothEmbedding (𝓡 1) (𝓡 2) 2 γ) :
     ∃ t₁ t₂ t₃ t₄, IsRectangle (γ t₁) (γ t₂) (γ t₃) (γ t₄) 1 := by

@@ -229,9 +229,9 @@ theorem M_eq_M' : M  = M' := by
   ext n
   exact Fintype.card_congr (equivMonotoneSperner n)
 
-/-- A closed formula for the Dedekind numbers as found by Kisielewicz (1998):
+/-- A closed formula for the Dedekind numbers as found by Kisielewicz (1988):
 $$
-  M(n) = \sum_{k=0}^{2^{2^n}}\prod_{j = 1}^{2 ^ n - 1}\prod_{i = 0}^{j - 1} \left(
+  M(n) = \sum_{k=0}^{2^{2^n} - 1}\prod_{j = 1}^{2 ^ n - 1}\prod_{i = 0}^{j - 1} \left(
     1 - b_i^kb_j^k \prod_{m = 0}^{\log_2 i} (1 - b_m^i + b_m^ib_m^j)\right),
 $$,
 where $b_i^k$ is the $i$-th bit of $k$. -/
@@ -249,28 +249,33 @@ def kisielewiczFormula (n : ℕ) : ℕ :=
 
 /-- Kisielewicz (1988) proved the following arithmetic formula for the Dedekind numbers:
 $$
-  M(n) = \sum_{k=0}^{2^{2^n}}\prod_{j = 1}^{2 ^ n - 1}\prod_{i = 0}^{j - 1} \left(
+  M(n) = \sum_{k=0}^{2^{2^n} - 1}\prod_{j = 1}^{2 ^ n - 1}\prod_{i = 0}^{j - 1} \left(
     1 - b_i^kb_j^k \prod_{m = 0}^{\log_2 i} (1 - b_m^i + b_m^ib_m^j)\right),
 $$
 where $b_i^k$ is the $i$-th bit of $k$. However, this formula is not computationally
 efficient for large $n$.
 -/
-@[category research solved, AMS 5 6]
+@[category research solved, AMS 5 6, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-24-000019"]
 theorem M_eq_kisielewiczFormula : M = kisielewiczFormula := by
   sorry
+
+def M_eq.answer : ℕ → ℕ := sorry
 
 /--
   No closed-form expression that allows efficient computation of Dedekind numbers is
   currently known.
 -/
-@[category research open, AMS 5 6]
-theorem M_eq : M = answer(sorry) := by
+@[category research open, question value, AMS 5 6]
+theorem M_eq : M = M_eq.answer := by
   sorry
+
+def Dedekind_10.answer : ℕ := sorry
 
 /--
   In particular, the Dedekind number for `n = 10` is currently unknown.
 -/
-@[category research open, AMS 5 6]
-theorem Dedekind_10 : M 10 = answer(sorry) := by sorry
+@[category research open, question value, AMS 5 6]
+theorem Dedekind_10 : M 10 = Dedekind_10.answer := by sorry
 
 end DedekindNumber

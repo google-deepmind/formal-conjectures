@@ -46,6 +46,7 @@ noncomputable def eps (m : ℕ) : ℝ :=
     (∀ n ∈ S, ∀ n' ∈ S, n ≠ n' → ¬ ∃ x : ℤ, x ≡ a n [ZMOD n] ∧ x ≡ a n' [ZMOD n']) ∧
     (∑ n ∈ S, (n : ℝ)⁻¹) = s}
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let
 $$\epsilon_m=\max \sum \frac{1}{n_i}$$
@@ -67,7 +68,8 @@ theorem erdos_1190 : ∀ ε : ℝ, 0 < ε → ∀ᶠ m : ℕ in atTop,
 Erdős [Er80] seems to credit Mirsky and Newman with the result that $\epsilon_m<1$, but gives no
 reference.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000024"]
 theorem erdos_1190.variants.lt_one (m : ℕ) (hm : 1 ≤ m) (S : Finset ℕ) (a : ℕ → ℤ)
     (hS : ∀ n ∈ S, m < n)
     (hdisj : ∀ n ∈ S, ∀ n' ∈ S, n ≠ n' → ¬ ∃ x : ℤ, x ≡ a n [ZMOD n] ∧ x ≡ a n' [ZMOD n']) :
@@ -77,7 +79,8 @@ theorem erdos_1190.variants.lt_one (m : ℕ) (hm : 1 ≤ m) (S : Finset ℕ) (a 
 /--
 He could not even decide whether $\epsilon_m\to 0$ as $m\to \infty$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_1190.variants.tendsto_zero : Tendsto eps atTop (𝓝 0) := by
   sorry
 
@@ -86,7 +89,8 @@ The work of de la Bretèche, Ford, and Vandehey [BFV13] implies
 $$L(m)^{-1+o(1)}< \epsilon_m < L(m)^{-\sqrt{3}/2+o(1)},$$
 where $L(m)=\exp(\sqrt{\log m\log\log m})$. The lower bound is implicit in their construction.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_1190.variants.lower_bound : ∀ ε : ℝ, 0 < ε → ∀ᶠ m : ℕ in atTop,
     scaleL m ^ (-1 - ε : ℝ) < eps m := by
   sorry
@@ -97,7 +101,8 @@ $$L(m)^{-1+o(1)}< \epsilon_m < L(m)^{-\sqrt{3}/2+o(1)},$$
 where $L(m)=\exp(\sqrt{\log m\log\log m})$. The upper bound follows immediately from their upper
 bound as reported in [202] and partial summation.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_1190.variants.upper_bound : ∀ ε : ℝ, 0 < ε → ∀ᶠ m : ℕ in atTop,
     eps m < scaleL m ^ (-(sqrt 3 / 2) + ε : ℝ) := by
   sorry
