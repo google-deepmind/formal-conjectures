@@ -95,7 +95,8 @@ largest possible girth, so the inequality above holds only up to $1$. The statem
 consequence of his theorem, not the theorem itself: for every $\varepsilon > 0$ and all
 sufficiently large $n$, $g_k(n) \geq \left(\frac{1}{4\log k} - \varepsilon\right)\log n$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
 theorem erdos_626.variants.kostochka :
     ∀ k : ℕ, 4 ≤ k → ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       (1 / (4 * Real.log k) - ε) * Real.log n ≤ (g k n : ℝ) := by
@@ -106,7 +107,8 @@ Erdős [Er59b] proved that for $k \geq 4$
 $$g_k(n) \leq \frac{2}{\log(k-2)}\log n + 1.$$
 We state it for all sufficiently large $n$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000004"]
 theorem erdos_626.variants.erdos_upper :
     ∀ k : ℕ, 4 ≤ k → ∀ᶠ n : ℕ in atTop,
       (g k n : ℝ) ≤ 2 * Real.log n / Real.log ((k : ℝ) - 2) + 1 := by
@@ -132,7 +134,8 @@ The existence of the limit is open, so we state the lower bound for the lower li
 an absolute constant $c > 0$ such that for every $m \geq 1$ and $\varepsilon > 0$, eventually
 $h^{(m)}(n) \geq n^{c/m - \varepsilon}$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
 theorem erdos_626.variants.h_lower :
     ∃ c > (0 : ℝ), ∀ m : ℕ, 1 ≤ m → ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       (n : ℝ) ^ (c / (m : ℝ) - ε) ≤ (h m n : ℝ) := by
@@ -144,7 +147,8 @@ $$\lim_{n\to\infty}\frac{\log h^{(m)}(n)}{\log n} \leq \frac{2}{m+1}.$$
 The existence of the limit is open, so we state the bound for the upper limit: for every
 $\varepsilon > 0$, eventually $h^{(m)}(n) \leq n^{2/(m+1) + \varepsilon}$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
 theorem erdos_626.variants.h_upper_odd :
     ∀ m : ℕ, Odd m → ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       (h m n : ℝ) ≤ (n : ℝ) ^ (2 / ((m : ℝ) + 1) + ε) := by

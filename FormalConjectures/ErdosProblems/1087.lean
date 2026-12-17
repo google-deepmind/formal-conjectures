@@ -83,7 +83,8 @@ $$n^3\log n \ll f(n) \ll n^{7/2}.$$
 
 This is the lower bound.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000064"]
 theorem erdos_1087.variants.lower :
     (fun n : ℕ ↦ (n : ℝ) ^ 3 * Real.log n) =O[atTop] fun n : ℕ ↦ (f n : ℝ) := by
   sorry
@@ -94,7 +95,8 @@ $$n^3\log n \ll f(n) \ll n^{7/2}.$$
 
 This is the upper bound.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000064"]
 theorem erdos_1087.variants.upper :
     (fun n : ℕ ↦ (f n : ℝ)) =O[atTop] fun n : ℕ ↦ (n : ℝ) ^ (7 / 2 : ℝ) := by
   sorry

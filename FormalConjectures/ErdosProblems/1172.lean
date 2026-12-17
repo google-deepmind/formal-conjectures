@@ -20,7 +20,13 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 1172
 
-*Reference:* [erdosproblems.com/1172](https://www.erdosproblems.com/1172)
+*References:*
+- [erdosproblems.com/1172](https://www.erdosproblems.com/1172)
+- [ErRa56] Erdős, P. and Rado, R., *A partition calculus in set theory*.
+  Bull. Amer. Math. Soc. (1956), 427–489.
+
+This file states the three partition questions under GCH. The fourth question asks for
+consistency with GCH and is not included here.
 -/
 
 @[expose] public section
@@ -54,16 +60,6 @@ $\omega_2 \to (\omega_1^{\omega+2} + 2, \omega_1 + 2)^2$.
 @[category research open, question, AMS 5]
 theorem erdos_1172.part3 :
     GCH → OrdinalRamsey (ω_ 2) (ω_ 1 ^ (ω + 2) + 2) (ω_ 1 + 2) := by
-  sorry
-
-/--
-**Erdős–Hajnal Problem 1172, Part 4.** Is
-$\omega_2 \to (\omega_1 + \omega)^2_2$ consistent with GCH?
-
--/
-@[category research open, question, AMS 5]
-theorem erdos_1172.part4 :
-    (GCH ∧ OrdinalRamsey (ω_ 2) (ω_ 1 + ω) (ω_ 1 + ω)) := by
   sorry
 
 /--

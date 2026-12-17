@@ -38,8 +38,6 @@ public import FormalConjecturesUtil
 
 @[expose] public section
 
-open scoped ArithmeticFunction.sigma
-
 namespace Erdos418
 
 set_option linter.style.formal_proof_palomar false in
@@ -120,14 +118,15 @@ Pomerance [PoPo16] give a heuristic predicting its value).
 -/
 @[category research solved, AMS 11]
 theorem erdos_418.variants.sigma :
-    0 < { (σ 1 n - n : ℕ) | n }ᶜ.lowerDensity := by
+    0 < {n : ℕ | n.IsUntouchable}.lowerDensity := by
   sorry
 
 /--
 A solution to erdos_418 was shown by Browkin and Schinzel [BrSc95] by showing that any integer of
 the form $2^(k + 1)\cdot 509203$ is not of the form $n - \phi(n)$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000071"]
 theorem erdos_418.variants.soln :
     { 2 ^ (k + 1) * 509203 | k } ⊆ { (n - n.totient : ℕ) | n }ᶜ := by
   sorry

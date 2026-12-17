@@ -27,6 +27,43 @@ public import FormalConjecturesUtil
 
 namespace Erdos288
 
+/-- Ordered families of $k$ nonempty intervals whose reciprocal sums add to
+a positive integer. This uses exactly the predicate of the $k$-interval variant. -/
+def integralFamilies (k : ℕ) : Set (Fin k → ℕ+ × ℕ+) :=
+  {I | ∀ j, (I j).1 ≤ (I j).2 ∧
+    ∃ n : ℕ+, (∑ j : Fin k, ∑ m ∈ Set.Icc (I j).1 (I j).2, (m⁻¹ : ℚ)) = n}
+
+/-- Padding with the singleton interval $[1,1]$ adds one to the sum. Deleting
+the first interval then recovers the original ordered family. -/
+@[category API, AMS 11]
+theorem finite_of_succ {k : ℕ} (hk : 0 < k) (h : (integralFamilies (k + 1)).Finite) :
+    (integralFamilies k).Finite := by
+  apply (h.image (fun (J : Fin (k+1) → ℕ+ × ℕ+) (i : Fin k) ↦ J i.succ)).subset
+  intro I hI
+  obtain ⟨n, hn⟩ := (hI ⟨0, hk⟩).2
+  refine ⟨Fin.cons (α := fun _ ↦ ℕ+ × ℕ+) (1, 1) I, ?_, ?_⟩
+  · intro j
+    constructor
+    · cases j using Fin.cases with
+      | zero => simp
+      | succ i => simpa using (hI i).1
+    · refine ⟨1 + n, ?_⟩
+      simpa [Fin.sum_univ_succ] using hn
+  · funext i
+    simp
+
+/-- Finiteness for some number of intervals greater than two is equivalent
+to finiteness for three intervals. -/
+@[category API, AMS 11]
+theorem exists_gt_two_iff_three :
+    (∃ k > 2, (integralFamilies k).Finite) ↔ (integralFamilies 3).Finite := by
+  refine ⟨?_, fun h ↦ ⟨3, by decide, h⟩⟩
+  rintro ⟨k, hk, h⟩
+  change 3 ≤ k at hk
+  induction k, hk using Nat.le_induction with
+  | base => exact h
+  | succ k hk ih => exact ih (finite_of_succ (by omega) h)
+
 /--
 Is it true that there are only finitely many pairs of intervals $I_1$, $I_2$ such that
 $$
@@ -34,9 +71,7 @@ $$
 $$
 -/
 @[category research open, question, AMS 11]
-theorem erdos_288 : Set.Finite { I : Fin 2 → ℕ+ × ℕ+ |
-    ∀ j, (I j).1 ≤ (I j).2 ∧
-      ∃ n : ℕ+, (∑ j : Fin 2, ∑ nⱼ ∈ Set.Icc (I j).1 (I j).2, (nⱼ⁻¹ : ℚ)) = n } := by
+theorem erdos_288 : (integralFamilies 2).Finite := by
   sorry
 
 /--
@@ -51,19 +86,16 @@ theorem erdos_288.variants.i2_card_eq_1 : Set.Finite { (I, n₂) : (ℕ+ × ℕ+
 It is perhaps true with two intervals replaced by any $k$ intervals.
 -/
 @[category research open, question, AMS 11]
-theorem erdos_288.variants.k_intervals : ∀ k, Set.Finite { I : Fin k → ℕ+ × ℕ+ |
-    ∀ j, (I j).1 ≤ (I j).2 ∧
-      ∃ n : ℕ+, (∑ j : Fin k, ∑ nⱼ ∈ Set.Icc (I j).1 (I j).2, (nⱼ⁻¹ : ℚ)) = n } := by
+theorem erdos_288.variants.k_intervals : ∀ k, (integralFamilies k).Finite := by
   sorry
 
 /--
-Is it true for any $k > 2$ that only finitely many $k$ intervals satisfy this condition?
+Is there some $k > 2$ for which only finitely many ordered families of $k$ intervals
+satisfy this condition? By `exists_gt_two_iff_three`, this is equivalent to the case $k=3$.
 -/
 @[category research open, question, AMS 11]
 theorem erdos_288.variants.exists_k_gt_2 :
-    ∃ k > 2, Set.Finite { I : Fin k → ℕ+ × ℕ+ |
-      ∀ j, (I j).1 ≤ (I j).2 ∧
-        ∃ n : ℕ+, (∑ j : Fin k, ∑ nⱼ ∈ Set.Icc (I j).1 (I j).2, (nⱼ⁻¹ : ℚ)) = n } := by
+    ∃ k > 2, (integralFamilies k).Finite := by
   sorry
 
 end Erdos288
