@@ -269,6 +269,40 @@ structure NavierStokesExistenceAndSmoothnessPeriodic
   /-- The pressure is 1-periodic in space for all times $t \ge 0$ (Clay errata). -/
   isOnePeriodic_pressure : ∀ t ≥ 0, IsOnePeriodic (p · t)
 
+/-- In the absence of forcing, a constant velocity and constant pressure give a global
+smooth periodic solution with constant initial velocity. -/
+@[category API, AMS 35]
+theorem NavierStokesExistenceAndSmoothnessPeriodic.const_solution
+    (nu : ℝ) (c : ℝ^n) (p₀ : ℝ) :
+    NavierStokesExistenceAndSmoothnessPeriodic nu (fun _ => c) 0
+      (fun _ _ => c) (fun _ _ => p₀) where
+  navier_stokes x t _ := by
+    simp [gradient_fun_const]
+  div_free x _ _ := divergence_const c x
+  initial_condition _ := rfl
+  velocity_smooth := contDiff_const.contDiffOn
+  pressure_smooth := contDiff_const.contDiffOn
+  isOnePeriodic_velocity _ _ _ _ := rfl
+  isOnePeriodic_pressure _ _ _ _ := rfl
+
+/-- Adding a smooth function of time to the pressure does not change a periodic
+Navier–Stokes solution. -/
+@[category API, AMS 35]
+theorem NavierStokesExistenceAndSmoothnessPeriodic.add_pressure_of_time
+    {nu : ℝ} {u₀ : ℝ^n → ℝ^n} {f v : ℝ^n → ℝ → ℝ^n} {p : ℝ^n → ℝ → ℝ}
+    (h : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f v p)
+    (q : ℝ → ℝ) (hq : ContDiff ℝ ∞ q) :
+    NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f v (fun x t => p x t + q t) where
+  navier_stokes x t ht := by
+    simpa only [gradient, fderiv_add_const] using h.navier_stokes x t ht
+  div_free := h.div_free
+  initial_condition := h.initial_condition
+  velocity_smooth := h.velocity_smooth
+  pressure_smooth := h.pressure_smooth.add (hq.comp contDiff_snd).contDiffOn
+  isOnePeriodic_velocity := h.isOnePeriodic_velocity
+  isOnePeriodic_pressure t ht x i :=
+    congrArg (· + q t) (h.isOnePeriodic_pressure t ht x i)
+
 /-- (A) Existence and smoothness of (unforced) Navier–Stokes solutions on ℝ³. -/
 @[category research open, AMS 35]
 theorem navier_stokes_existence_and_smoothness_R3 (nu : ℝ) (hnu : nu > 0)

@@ -47,6 +47,27 @@ theorem erdos_663 : ∀ k ≥ 2, ∃ error : ℕ → ℝ,
         (q : ℝ) < (1 + error n) * Real.log n := by
   sorry
 
+/--
+The stronger conjecture is that $q(n,k(n))<(1+o(1))\log n$ whenever
+$k(n)=o(\log n)$ and $k(n)\geq 2$ for all sufficiently large $n$.
+-/
+@[category research open, AMS 11]
+theorem erdos_663.variants.growing_k :
+    ∀ k : ℕ → ℕ, (∀ᶠ n in atTop, 2 ≤ k n) →
+      (fun n ↦ (k n : ℝ)) =o[atTop] (fun n ↦ Real.log n) →
+        ∃ error : ℕ → ℝ, error =o[atTop] (fun _ ↦ (1 : ℝ)) ∧ ∀ᶠ n in atTop,
+          let P : ℕ := ∏ i ∈ Finset.Icc 1 (k n), (n + i)
+          ∃ q : ℕ, q.Prime ∧ ¬ q ∣ P ∧ (∀ p : ℕ, p.Prime → ¬ p ∣ P → q ≤ p) ∧
+            (q : ℝ) < (1 + error n) * Real.log n := by
+  sorry
+
+/-- The varying parameter question includes every constant choice of $k\geq 2$. -/
+@[category test, AMS 11]
+theorem erdos_663_of_growing_k (h : type_of% erdos_663.variants.growing_k) :
+    type_of% erdos_663 := by
+  intro k hk
+  exact h (fun _ ↦ k) (Eventually.of_forall fun _ ↦ hk) Real.isLittleO_const_log_atTop.natCast_atTop
+
 -- TODO: Formalize the easy bound $q(n,k) < (1+o(1))k\log n$ recorded in the source.
 
 end Erdos663

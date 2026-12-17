@@ -68,7 +68,9 @@ nonempty $G$, Gyárfás's argument gives $\chi(G) \le (n-1)^{\omega(G) - 1}$.
 
 *Reference:* [Gy87].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000052"]
 theorem gyarfas_sumner_conjecture.variants.path (n : ℕ) :
     ∃ f : ℕ → ℕ, IsChiBoundedBy (pathGraph n) f := by
   sorry

@@ -84,7 +84,8 @@ existentially: there is such an $F$ for which $n$ components occur for infinitel
 `erdos_1042.variants.chebyshev_segment`. The universal reading, for every such $F$, is
 `erdos_1042.variants.universal`.
 -/
-@[category research solved, question, AMS 30]
+@[category research solved, question, AMS 30,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000073&version=1"]
 theorem erdos_1042.parts.i :
     ∃ F : Set ℂ, IsClosed F ∧ transfiniteDiameter F = 1 ∧
       (∀ c : ℂ, ¬ F ⊆ Metric.closedBall c 1) ∧
@@ -98,7 +99,8 @@ monic Chebyshev polynomial $f_n(z)=2T_n(z/2)$ has all its roots in $F$ and all i
 values equal to $\pm 2$, so $\{\lvert f_n\rvert<1\}$ has exactly $n$ components, for every
 $n\ge 1$.
 -/
-@[category research solved, AMS 30]
+@[category research solved, AMS 30,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000073&version=1"]
 theorem erdos_1042.variants.chebyshev_segment (F : Set ℂ)
     (hF : F = Complex.ofReal '' Set.Icc (-2 : ℝ) 2) :
     IsClosed F ∧ transfiniteDiameter F = 1 ∧ (∀ c : ℂ, ¬ F ⊆ Metric.closedBall c 1) ∧
@@ -152,7 +154,8 @@ This is [GhRa24, Theorem 2.1(c)]: if the logarithmic capacity of the compact con
 at most $1/4$ then $\{\lvert f\rvert<1\}$ is connected for every monic $f$ with all roots in $K$.
 We take the degree $n\ge 1$ (for $n=0$ the set is empty) and, as in [GhRa24], positive capacity.
 -/
-@[category research solved, AMS 30]
+@[category research solved, AMS 30,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000073&version=1"]
 theorem erdos_1042.variants.connected_le_quarter (F : Set ℂ) (hF : IsClosed F)
     (hconn : IsConnected F) (h₀ : 0 < transfiniteDiameter F) (hd : transfiniteDiameter F ≤ 1 / 4)
     (n : ℕ) (hn : 1 ≤ n) (f : ℂ[X]) (hf : MonicWithRootsIn F n f) :

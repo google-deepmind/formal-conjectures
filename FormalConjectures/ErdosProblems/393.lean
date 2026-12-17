@@ -42,6 +42,14 @@ open scoped Nat
 
 namespace Erdos393
 
+/-- Distinct factors of `n!` with exact positive diameter `m`.
+Both endpoints are used. Interior integers may be omitted. Positivity of every
+factor follows from the nonzero factorial product. -/
+def HasWidth (n m : ℕ) : Prop :=
+  1 ≤ m ∧ ∃ a : ℕ, ∃ s : Finset ℕ, s ⊆ Finset.Icc a (a + m) ∧
+    a ∈ s ∧ a + m ∈ s ∧ s.prod id = n.factorial
+
+
 /--
 `f n` is $f(n)$, the minimal $m \geq 1$ such that $n! = a_1 \cdots a_t$ with
 $a_1 < \cdots < a_t = a_1 + m$. The factors are recorded as a finite set
@@ -169,5 +177,264 @@ erdosproblems.com, this implies that $f(n) \to \infty$, conditional on the $abc$
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-02-000011"]
 theorem erdos_393.variants.luca (habc : type_of% ABC.abc) : Tendsto f atTop atTop := by
   sorry
+
+/-- There are infinitely many factorials with minimum positive width one. -/
+def WidthOneInfinitude : Prop := Set.Infinite {n : ℕ | 2 ≤ n ∧ f n = 1}
+
+/-- The minimum width tends to infinity. -/
+def EscapesToInfinity : Prop := Tendsto f atTop atTop
+
+/-- Every selected factor divides the factorial. -/
+@[category API, AMS 11]
+theorem factor_dvd {n : ℕ} {s : Finset ℕ} (hp : s.prod id = n.factorial)
+    {x : ℕ} (hx : x ∈ s) : x ∣ n.factorial := by
+  rw [← hp]
+  exact Finset.dvd_prod_of_mem id hx
+
+/-- The factorial product rules out a zero factor. -/
+@[category API, AMS 11]
+theorem factor_pos {n : ℕ} {s : Finset ℕ} (hp : s.prod id = n.factorial)
+    {x : ℕ} (hx : x ∈ s) : 0 < x := by
+  have hd := factor_dvd hp hx
+  have hn := Nat.factorial_ne_zero n
+  by_contra h
+  have hx0 : x = 0 := by omega
+  subst x
+  exact hn (by simpa using hd)
+
+/-- A factorization exists on the intended domain. -/
+@[category API, AMS 11]
+theorem hasWidth_exists (n : ℕ) (hn : 2 ≤ n) : ∃ m, HasWidth n m := by
+  have hp : (Finset.Ico 1 (n + 1)).prod id = n.factorial :=
+    Finset.prod_Ico_id_eq_factorial n
+  refine ⟨n - 1, by omega, 1, Finset.Ico 1 (n + 1), ?_, ?_, ?_, hp⟩
+  · intro i hi
+    obtain ⟨h1, h2⟩ := Finset.mem_Ico.1 hi
+    exact Finset.mem_Icc.2 ⟨h1, by omega⟩
+  · exact Finset.mem_Ico.2 ⟨le_rfl, by omega⟩
+  · exact Finset.mem_Ico.2 ⟨by omega, by omega⟩
+
+
+
+/-- An admissible diameter bounds the minimum. -/
+@[category API, AMS 11]
+theorem f_le_of_hasWidth {n m : ℕ} (hm : HasWidth n m) : f n ≤ m :=
+  Nat.sInf_le hm
+
+/-- The infimum is attained, so it is a genuine admissible minimum. -/
+@[category API, AMS 11]
+theorem f_hasWidth (n : ℕ) (hn : 2 ≤ n) : HasWidth n (f n) := by
+  exact Nat.sInf_mem (hasWidth_exists n hn)
+
+/-- The factorization `2! = 1 * 2` has diameter one. -/
+@[category test, AMS 11]
+theorem f_two : f 2 = 1 :=
+  le_antisymm (Nat.sInf_le ⟨by omega, 1, {1, 2}, by decide,
+    by decide, by decide, by decide⟩) (one_le_f 2 (by omega))
+
+
+
+
+
+
+
+/-- A factorial equal to one cannot use two distinct endpoints. -/
+@[category API, AMS 11]
+theorem not_hasWidth_of_factorial_eq_one {n : ℕ} (hn : n.factorial = 1) (m : ℕ) :
+    ¬ HasWidth n m := by
+  rintro ⟨hm, a, s, _, ha, hb, hp⟩
+  have hd1 := factor_dvd hp ha
+  have hd2 := factor_dvd hp hb
+  rw [hn] at hd1 hd2
+  have h1 := Nat.eq_one_of_dvd_one hd1
+  have h2 := Nat.eq_one_of_dvd_one hd2
+  omega
+
+/-- The specified total extension has value zero at `0`. -/
+@[category test, AMS 11]
+theorem f_zero : f 0 = 0 := by
+  refine Nat.sInf_eq_zero.2 (Or.inr (Set.eq_empty_of_forall_notMem ?_))
+  intro m hm
+  exact not_hasWidth_of_factorial_eq_one (n := 0) (by norm_num) m hm
+
+
+
+/-- Width one is equivalent to a product of two consecutive positive integers. -/
+@[category API, AMS 11]
+theorem hasWidth_one_iff {n : ℕ} :
+    HasWidth n 1 ↔ ∃ a : ℕ, 0 < a ∧ n.factorial = a * (a + 1) := by
+  constructor
+  · rintro ⟨_, a, s, hs, ha, hb, hp⟩
+    have heq : s = {a, a + 1} := by
+      ext x
+      constructor
+      · intro hx
+        obtain ⟨hlo, hhi⟩ := Finset.mem_Icc.mp (hs hx)
+        simp only [Finset.mem_insert, Finset.mem_singleton]
+        omega
+      · intro hx
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+        rcases hx with hx | hx
+        · simpa [hx] using ha
+        · simpa [hx] using hb
+    have hprod : n.factorial = a * (a + 1) := by
+      rw [heq, Finset.prod_pair (by omega)] at hp
+      exact hp.symm
+    refine ⟨a, ?_, hprod⟩
+    by_contra h
+    have ha0 : a = 0 := by omega
+    have hz := Nat.factorial_ne_zero n
+    simp [ha0] at hprod
+    exact hz hprod
+  · rintro ⟨a, _, hp⟩
+    refine ⟨by omega, a, {a, a + 1}, ?_, by simp, by simp, ?_⟩
+    · intro x hx
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+      rcases hx with rfl | rfl <;> simp
+    · rw [Finset.prod_pair (by omega)]
+      exact hp.symm
+
+
+/-- On the intended domain, $f(n)=1$ exactly when $n!$ is a consecutive-factor product. -/
+@[category API, AMS 11]
+theorem f_eq_one_iff {n : ℕ} (hn : 2 ≤ n) :
+    f n = 1 ↔ ∃ a : ℕ, 0 < a ∧ n.factorial = a * (a + 1) := by
+  rw [← hasWidth_one_iff]
+  constructor
+  · intro h
+    simpa [h] using f_hasWidth n hn
+  · intro h
+    have hlo := one_le_f n hn
+    have hhi := f_le_of_hasWidth h
+    omega
+
+/-- The width-one infinitude question is equivalent to infinitely many consecutive-factor factorials. -/
+@[category API, AMS 11]
+theorem widthOneInfinitude_arithmetic_iff : WidthOneInfinitude ↔
+    Set.Infinite {n : ℕ | 2 ≤ n ∧ ∃ a : ℕ, 0 < a ∧ n.factorial = a * (a + 1)} := by
+  unfold WidthOneInfinitude
+  have hsets : {n : ℕ | 2 ≤ n ∧ f n = 1} =
+      {n : ℕ | 2 ≤ n ∧ ∃ a : ℕ, 0 < a ∧ n.factorial = a * (a + 1)} := by
+    ext n
+    constructor
+    · rintro ⟨hn, hf⟩
+      exact ⟨hn, (f_eq_one_iff hn).mp hf⟩
+    · rintro ⟨hn, hp⟩
+      exact ⟨hn, (f_eq_one_iff hn).mpr hp⟩
+  rw [hsets]
+
+/-- Two successive consecutive-factor products give an elementary exclusion certificate. -/
+@[category API, AMS 11]
+theorem not_consecutive_of_between {N k : ℕ}
+    (hlo : k * (k + 1) < N) (hhi : N < (k + 1) * (k + 2)) :
+    ¬ ∃ a : ℕ, 0 < a ∧ N = a * (a + 1) := by
+  rintro ⟨a, _, hp⟩
+  by_cases ha : a ≤ k
+  · have hm := Nat.mul_le_mul ha (Nat.add_le_add_right ha 1)
+    omega
+  · have ha' : k + 1 ≤ a := by omega
+    have hm : (k + 1) * (k + 2) ≤ a * (a + 1) := by
+      simpa [Nat.add_assoc] using Nat.mul_le_mul ha' (Nat.add_le_add_right ha' 1)
+    omega
+
+/-- The factors $4,6$ give $f(4)=2$; no consecutive-factor representation exists. -/
+@[category test, AMS 11]
+theorem f_four : f 4 = 2 := by
+  have hw : HasWidth 4 2 := by
+    refine ⟨by decide, 4, {4, 6}, by decide, by decide, by decide, ?_⟩
+    norm_num [Finset.prod_insert, Finset.prod_singleton]
+  have hlo := one_le_f 4 (by decide)
+  have hhi := f_le_of_hasWidth hw
+  have hne : f 4 ≠ 1 := by
+    intro h
+    exact not_consecutive_of_between (k := 4) (by norm_num) (by norm_num)
+      ((f_eq_one_iff (by decide)).mp h)
+  omega
+
+/-- The factors $4,5,6$ give $f(5)=2$; no consecutive-factor representation exists. -/
+@[category test, AMS 11]
+theorem f_five : f 5 = 2 := by
+  have hw : HasWidth 5 2 := by
+    refine ⟨by decide, 4, {4, 5, 6}, by decide, by decide, by decide, ?_⟩
+    norm_num [Finset.prod_insert, Finset.prod_singleton]
+  have hlo := one_le_f 5 (by decide)
+  have hhi := f_le_of_hasWidth hw
+  have hne : f 5 ≠ 1 := by
+    intro h
+    exact not_consecutive_of_between (k := 10) (by norm_num) (by norm_num)
+      ((f_eq_one_iff (by decide)).mp h)
+  omega
+
+/-- The factors $8,9,10$ give $f(6)=2$; no consecutive-factor representation exists. -/
+@[category test, AMS 11]
+theorem f_six : f 6 = 2 := by
+  have hw : HasWidth 6 2 := by
+    refine ⟨by decide, 8, {8, 9, 10}, by decide, by decide, by decide, ?_⟩
+    norm_num [Finset.prod_insert, Finset.prod_singleton]
+  have hlo := one_le_f 6 (by decide)
+  have hhi := f_le_of_hasWidth hw
+  have hne : f 6 ≠ 1 := by
+    intro h
+    exact not_consecutive_of_between (k := 26) (by norm_num) (by norm_num)
+      ((f_eq_one_iff (by decide)).mp h)
+  omega
+
+/-- The factors $70,72$ give $f(7)=2$; no consecutive-factor representation exists. -/
+@[category test, AMS 11]
+theorem f_seven : f 7 = 2 := by
+  have hw : HasWidth 7 2 := by
+    refine ⟨by decide, 70, {70, 72}, by decide, by decide, by decide, ?_⟩
+    norm_num [Finset.prod_insert, Finset.prod_singleton]
+  have hlo := one_le_f 7 (by decide)
+  have hhi := f_le_of_hasWidth hw
+  have hne : f 7 ≠ 1 := by
+    intro h
+    exact not_consecutive_of_between (k := 70) (by norm_num) (by norm_num)
+      ((f_eq_one_iff (by decide)).mp h)
+  omega
+
+/-- Escape to infinity would force every fixed-width fibre to be finite. -/
+@[category API, AMS 11]
+theorem escapes_implies_finite_fibre (h : EscapesToInfinity) (m : ℕ) :
+    Set.Finite {n : ℕ | f n = m} := by
+  obtain ⟨N, hN⟩ := (tendsto_atTop_atTop.mp h) (m + 1)
+  apply (Set.finite_lt_nat N).subset
+  intro n hn
+  change n < N
+  by_contra hge
+  have hb := hN n (by omega)
+  change f n = m at hn
+  omega
+
+/-- An affirmative escape-to-infinity result would give a negative answer
+to the width-one infinitude question. -/
+@[category API, AMS 11]
+theorem escapes_implies_not_widthOneInfinitude (h : EscapesToInfinity) :
+    ¬ WidthOneInfinitude := by
+  intro hi
+  exact hi ((escapes_implies_finite_fibre h 1).subset (fun _ hn => hn.2))
+
+/-- Brocard--Ramanujan solutions give diameter-two factorizations.
+Thus proving escape to infinity also controls this neighboring open problem. -/
+@[category API, AMS 11]
+theorem brocard_implies_width_two {n b : ℕ} (hb : 2 ≤ b)
+    (heq : n.factorial + 1 = b ^ 2) : HasWidth n 2 := by
+  have hbase : b - 1 + 2 = b + 1 := by omega
+  have hprod : (b - 1) * (b + 1) = n.factorial := by
+    have hsub : b - 1 + 1 = b := by omega
+    nlinarith
+  refine ⟨by omega, b - 1, {b - 1, b + 1}, ?_, by simp, ?_, ?_⟩
+  · intro x hx
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+    rcases hx with rfl | rfl <;> simp [hbase] <;> omega
+  · simp [hbase]
+  · rw [Finset.prod_pair (by omega)]
+    exact hprod
+
+/-- Every Brocard--Ramanujan solution gives the upper bound two. -/
+@[category API, AMS 11]
+theorem brocard_implies_f_le_two {n b : ℕ} (hb : 2 ≤ b)
+    (heq : n.factorial + 1 = b ^ 2) : f n ≤ 2 :=
+  f_le_of_hasWidth (brocard_implies_width_two hb heq)
 
 end Erdos393

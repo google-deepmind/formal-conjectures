@@ -89,7 +89,9 @@ theorem erdos_186.variants.pham_zakharov :
   sorry
 
 /-- The lower bound $N^{1/4}\ll F(N)$ is due to Bosznay [Bo89]. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000051"]
 theorem erdos_186.variants.bosznay :
     ∃ c : ℝ, 0 < c ∧ ∀ᶠ N : ℕ in atTop, c * (N : ℝ) ^ ((1 : ℝ) / 4) ≤ F N := by
   sorry

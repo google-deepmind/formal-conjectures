@@ -51,15 +51,41 @@ noncomputable def a (n : ℕ) : ℚ :=
 
 @[category test, AMS 5 11]
 theorem a_0 : a 0 = 1 := by
-  sorry
+  have h0 : MvPowerSeries.constantCoeff (logSeries 2 3) = 0 := by
+    change PowerSeries.constantCoeff (logSeries 2 3) = 0
+    simp [logSeries]
+  rw [a, coeff_zero_eq_constantCoeff_apply]
+  change MvPowerSeries.constantCoeff (subst (logSeries 2 3) (exp ℚ)) = 1
+  rw [constantCoeff_subst (HasSubst.of_constantCoeff_zero h0),
+    finsum_eq_single (0 : ℕ)
+      (f := fun d => (coeff d) (exp ℚ) • MvPowerSeries.constantCoeff (logSeries 2 3 ^ d))]
+  · simp
+  · intro d hd
+    simp [h0, hd]
+
+@[category API, AMS 5 11]
+private lemma coeff_subst_exp_eq_sum {L : ℚ⟦X⟧} (h0 : constantCoeff L = 0) (n : ℕ) :
+    coeff n (subst L (exp ℚ)) =
+      ∑ d ∈ Finset.range (n + 1), (1 / (d.factorial : ℚ)) * coeff n (L ^ d) := by
+  rw [coeff_subst' (.of_constantCoeff_zero' h0),
+    finsum_eq_sum_of_support_subset (s := Finset.range (n + 1)) _ fun d hd ↦ ?_]
+  · simp [coeff_exp]
+  · by_contra h
+    refine hd ?_
+    dsimp only
+    rw [coeff_of_lt_order n ((Nat.cast_lt.2 (by simpa using h)).trans_le
+      (le_order_pow_of_constantCoeff_eq_zero d h0)), smul_zero]
 
 @[category test, AMS 5 11]
 theorem a_1 : a 1 = 2 := by
-  sorry
+  rw [a, coeff_subst_exp_eq_sum (by simp [logSeries])]
+  simp [Finset.sum_range_succ, logSeries]
 
 @[category test, AMS 5 11]
 theorem a_2 : a 2 = 130 := by
-  sorry
+  rw [a, coeff_subst_exp_eq_sum (by simp [logSeries])]
+  simp [Finset.sum_range_succ, pow_succ, coeff_mul, Finset.Nat.antidiagonal_succ, logSeries]
+  norm_num
 
 /--
 "Conjecture: given q and m are nonnegative integers, then exp( Sum_{n>=1} q^(n^m)*x^n/n ) is a
