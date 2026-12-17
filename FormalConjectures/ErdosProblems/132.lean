@@ -106,14 +106,11 @@ and the long diagonal is the only distance of multiplicity at most $4$.
 theorem erdos_132.variants.four_points :
     ∃ P : Finset ℝ², P.card = 4 ∧ (lowMultiplicityDistances P).ncard < 2 := by
   classical
-  -- Two equilateral triangles of side `2` sharing the side from `(0, 0)` to `(2, 0)`.
   let p : Fin 4 → ℝ² := ![!₂[0, 0], !₂[2, 0], !₂[1, √3], !₂[1, -√3]]
-  -- Every pair is at distance `2`, except the two apexes, at distance `2 √3`.
   have hd : ∀ i j, i ≠ j → dist (p i) (p j) =
       if ({i, j} : Finset (Fin 4)) = {2, 3} then 2 * √3 else 2 := by
     intro i j hij
-    have h4 : √4 = 2 := by
-      rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+    have h4 : √4 = 2 := by norm_num
     fin_cases i <;> fin_cases j <;>
       simp_all +decide [p, EuclideanSpace.dist_eq, Fin.sum_univ_two, Real.dist_eq]
     all_goals first
@@ -130,38 +127,31 @@ theorem erdos_132.variants.four_points :
   have hP : P.card = 4 := by rw [Finset.card_image_of_injective _ hp]; rfl
   have hoff : P.offDiag = Finset.univ.offDiag.image (Prod.map p p) := by
     ext ⟨a, b⟩
-    simp only [P, Finset.mem_offDiag, Finset.mem_image, Finset.mem_univ, true_and, Prod.exists,
-      Prod.map, Prod.mk.injEq]
-    constructor
-    · rintro ⟨⟨i, rfl⟩, ⟨j, rfl⟩, h⟩
-      exact ⟨i, j, fun hij => h (hij ▸ rfl), rfl, rfl⟩
-    · rintro ⟨i, j, hij, rfl, rfl⟩
-      exact ⟨⟨i, rfl⟩, ⟨j, rfl⟩, fun h => hij (hp h)⟩
-  -- The multiplicity of `d` is computed on the index pairs.
-  have hmult : ∀ d, distanceMultiplicity P d =
-      (Finset.univ.offDiag.filter fun q : Fin 4 × Fin 4 =>
-        (if ({q.1, q.2} : Finset (Fin 4)) = {2, 3} then 2 * √3 else 2) = d).card / 2 := by
-    intro d
+    simp [P, Prod.exists, Prod.map]
+    grind only [hp.eq_iff]
+  refine ⟨P, hP, ?_⟩
+  suffices hsub : lowMultiplicityDistances P ⊆ {2 * √3} by
+    exact lt_of_le_of_lt (Set.ncard_le_ncard hsub) (by simp)
+  rintro d ⟨hpos, hle⟩
+  by_contra hne
+  -- Excluding the long diagonal leaves ten ordered pairs, all at distance 2.
+  have hmult : distanceMultiplicity P d = if 2 = d then 5 else 0 := by
     rw [distanceMultiplicity, hoff, Finset.filter_image,
       Finset.card_image_of_injective _ (hp.prodMap hp)]
-    congr 2
-    refine Finset.filter_congr fun q hq => ?_
-    rw [Prod.map_fst, Prod.map_snd, hd q.1 q.2 (Finset.mem_offDiag.mp hq).2.2]
-  have h2 : 2 * √3 ≠ 2 := by nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)]
-  have hsub : lowMultiplicityDistances P ⊆ {2 * √3} := by
-    rintro d ⟨hpos, hle⟩
-    rw [hmult] at hpos hle
-    by_contra hne
-    by_cases hd2 : d = 2
-    · subst hd2
-      simp only [ite_eq_right_iff, h2, imp_false, hP] at hle
-      revert hle; decide
-    · rw [Finset.filter_false_of_mem fun q _ => by split_ifs <;> tauto] at hpos
-      simp at hpos
-  refine ⟨P, hP, ?_⟩
-  calc (lowMultiplicityDistances P).ncard ≤ ({2 * √3} : Set ℝ).ncard :=
-        Set.ncard_le_ncard hsub (Set.finite_singleton _)
-    _ < 2 := by simp
+    have hdist : ∀ q ∈ (Finset.univ : Finset (Fin 4)).offDiag,
+        dist (p q.1) (p q.2) = d ↔ ({q.1, q.2} : Finset (Fin 4)) ≠ {2, 3} ∧ 2 = d := by
+      intro q hq
+      rw [hd q.1 q.2 (Finset.mem_offDiag.mp hq).2.2]
+      split_ifs <;> tauto
+    simp only [Prod.map_fst, Prod.map_snd]
+    rw [Finset.filter_congr hdist]
+    split_ifs with h
+    · simp only [h, and_true]
+      decide
+    · simp [h]
+  rw [hmult] at hpos hle
+  rw [hP] at hle
+  split_ifs at hpos hle <;> omega
 
 /--
 Erdős and Fishburn [ErFi95] proved that there are at least two distances occurring at least
