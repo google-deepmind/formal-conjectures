@@ -65,8 +65,8 @@ $\operatorname{rad}(n(n+1)\cdots(n+\ell)) \gg n^{\ell-\varepsilon}$ together wit
 $Q_2(N)\operatorname{rad}(N)^2 \leq N^2$ (de Weger and van de Woestijne, 1999, Prop. 3.3).
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000057"]
-theorem erdos_935.parts.i_of_abc (habc : type_of% ABC.abc) :
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000057&version=1"]
+theorem erdos_935.variants.parts_i_of_abc (habc : type_of% ABC.abc) :
     ∀ ε : ℝ, 0 < ε → ∀ ℓ : ℕ, 1 ≤ ℓ → ∀ᶠ n : ℕ in atTop,
       ((Erdos367.B 2 (∏ m ∈ Finset.Icc n (n + ℓ), m) : ℕ) : ℝ) < (n : ℝ) ^ (2 + ε) := by
   sorry
@@ -112,8 +112,8 @@ $Q_2(n(n+1)\cdots(n+\ell)) / n^{\ell+1} \to 0$. Conditional on `ABC.abc`; it fol
 first part, as the entry's proof records.
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000057"]
-theorem erdos_935.parts.iii_of_abc (habc : type_of% ABC.abc) :
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000057&version=1"]
+theorem erdos_935.variants.parts_iii_of_abc (habc : type_of% ABC.abc) :
     ∀ ℓ : ℕ, 2 ≤ ℓ → Tendsto
       (fun n : ℕ ↦ ((Erdos367.B 2 (∏ m ∈ Finset.Icc n (n + ℓ), m) : ℕ) : ℝ) / (n : ℝ) ^ (ℓ + 1))
       atTop (nhds 0) := by
