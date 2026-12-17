@@ -28,7 +28,7 @@ by *Ulrik Enstad, Jordy Timo van Velthoven*
 
 **OpenConjecture ID:** 440 ([OpenConjecture](https://github.com/davisrbr/conjectures-arxiv))
 
-For $A, P \in \mathrm{GL}(d, \mathbb{R})$ and $\psi \in L^2(\mathbb{R}^d)$, the wavelet system
+For $A, P \in \mathrm{GL}(d, \mathbb{R})$ and $\psi \in L^2(\mathbb{R}^d, \mathbb{C})$, the wavelet system
 associated to the dilation matrix $A$, translation matrix $P$, and mother wavelet $\psi$ is
 $$\bigl\{|\det(A)|^{-j/2}\,\psi(A^{-j} \cdot - Pk)\bigr\}_{j \in \mathbb{Z},\; k \in \mathbb{Z}^d}. \tag{1.1}$$
 Bownik [Conj. 1 in Bo17; OP 3.3 in Bo20] and Speegle [Sp03] conjectured that whenever this
@@ -72,42 +72,38 @@ for $j \in \mathbb{Z}$ and $k \in \mathbb{Z}^d$. The factor $|\det A|^{-j/2}$ wi
 inverse dilation $A^{-j}$ gives an $L^2$-isometric family: $\|\psi_{j,k}\|_2 = \|\psi\|_2$. -/
 noncomputable def waveletFun
     (A P : GL (Fin d) ℝ)
-    (ψ : EuclideanSpace ℝ (Fin d) → ℝ)
-    (j : ℤ) (k : Fin d → ℤ) : EuclideanSpace ℝ (Fin d) → ℝ :=
+    (ψ : EuclideanSpace ℝ (Fin d) → ℂ)
+    (j : ℤ) (k : Fin d → ℤ) : EuclideanSpace ℝ (Fin d) → ℂ :=
   fun x =>
-    |(A.val.det : ℝ)| ^ (-(j : ℝ) / 2) *
+    |(A.val.det : ℝ)| ^ (-(j : ℝ) / 2) •
       ψ (toEuclideanLin (A ^ (-j) : GL (Fin d) ℝ).val x -
          toEuclideanLin P.val (WithLp.toLp 2 (fun i => (k i : ℝ))))
 
 /-- **Calderón sum formula for Parseval wavelet frames** (Conjecture 1.1 of [2602.10766],
 citing Bownik [Conj. 1 in Bo17; OP 3.3 in Bo20] and Speegle [Sp03]).
 
-Let $A, P \in \mathrm{GL}(d, \mathbb{R})$ and $\psi \in L^2(\mathbb{R}^d)$.
+Let $A, P \in \mathrm{GL}(d, \mathbb{R})$ and $\psi \in L^2(\mathbb{R}^d, \mathbb{C})$.
 If the wavelet system $\{|\det(A)|^{-j/2}\,\psi(A^{-j} \cdot - Pk)\}_{j \in \mathbb{Z}, k \in \mathbb{Z}^d}$
-is a Parseval frame for $L^2(\mathbb{R}^d)$ — that is, for all square-integrable $f$,
-$$\sum_{j \in \mathbb{Z},\, k \in \mathbb{Z}^d}
-  \Bigl(\int f(x)\,\psi_{j,k}(x)\,\mathrm{d}x\Bigr)^2 = \int |f(x)|^2\,\mathrm{d}x,$$
-then the Calderón sum formula holds: for almost every $\xi \in \mathbb{R}^d$,
+is a Parseval frame for $L^2(\mathbb{R}^d, \mathbb{C})$ — formally, `IsParsevalFrame` holds for the
+induced family in $L^2$ — then the Calderón sum formula holds for almost every $\xi \in \mathbb{R}^d$:
 $$\sum_{j \in \mathbb{Z}} \bigl|\widehat{\psi}\bigl((A^t)^j\xi\bigr)\bigr|^2 = |\det(P)|.$$
 
-Here $\hat\psi$ is the $L^2$ Plancherel extension of the Fourier transform, applied to the
-`Lp`-representative of $\psi$ via `MeasureTheory.MemLp.toLp` and `MeasureTheory.Lp.fourierTransformₗᵢ`.
+Here $\hat\psi$ is the $L^2$ Plancherel extension of the Fourier transform (`𝓕` applied to the
+`Lp`-representative of $\psi$ via `MemLp.toLp`, using `MeasureTheory.Lp.fourierTransformₗᵢ`).
 The convention matches the paper, so the constant $|\det P|$ is unmodified. -/
 @[category research open, AMS 42]
 theorem calderon_sum_formula
     (A P : GL (Fin d) ℝ)
-    (ψ : EuclideanSpace ℝ (Fin d) → ℝ)
+    (ψ : EuclideanSpace ℝ (Fin d) → ℂ)
     (hψ : MemLp ψ 2 volume)
-    -- Parseval frame condition at the integral level:
-    -- for all square-integrable f, ∑_{j,k} (∫ f · ψ_{j,k})² = ∫ f²
-    (hframe : ∀ (f : EuclideanSpace ℝ (Fin d) → ℝ), MemLp f 2 volume →
-        ∑' (jk : ℤ × (Fin d → ℤ)),
-          (∫ x, f x * waveletFun A P ψ jk.1 jk.2 x ∂volume) ^ 2 =
-        ∫ x, f x ^ 2 ∂volume) :
-    -- Calderón sum formula holds for a.e. ξ:
+    (hwav : ∀ j : ℤ, ∀ k : Fin d → ℤ,
+        MemLp (waveletFun A P ψ j k) 2 volume)
+    (hframe : IsParsevalFrame (𝕜 := ℂ)
+        (fun jk : ℤ × (Fin d → ℤ) =>
+          MemLp.toLp (waveletFun A P ψ jk.1 jk.2) (hwav jk.1 jk.2))) :
     ∀ᵐ ξ : EuclideanSpace ℝ (Fin d) ∂volume,
       ∑' j : ℤ,
-        ‖(𝓕 (MemLp.toLp (fun x => (ψ x : ℂ)) hψ.ofReal))
+        ‖(𝓕 (MemLp.toLp ψ hψ))
             (toEuclideanLin (A ^ j : GL (Fin d) ℝ).val.transpose ξ)‖ ^ 2 =
         |(P.val.det : ℝ)| := by
   sorry
