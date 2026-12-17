@@ -39,7 +39,8 @@ namespace Green15
 Does there exist a Lipschitz function $f : \mathbb{N} \to \mathbb{Z}$ whose graph
 $\Gamma = \{(n, f(n)) : n \in \mathbb{N}\} \subseteq \mathbb{Z}^2$ is free of 3-term progressions?
 -/
-@[category research open, question, AMS 5 11]
+@[category research solved, question, AMS 5 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000070&version=1"]
 theorem green_15 :
     ∃ K : ℝ≥0, ∃ f : ℕ → ℤ, LipschitzWith K f ∧
       IsAPOfLengthFree {((n, f n) : ℤ × ℤ) | (n : ℕ)} 3 := by

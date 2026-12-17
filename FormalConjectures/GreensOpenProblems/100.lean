@@ -185,13 +185,17 @@ theorem green_100.variants.operator_norm :
 Every sofic group is hyperlinear [Pe08, Theorem 3.3], a result of Elek and Szabó. The converse is
 not known [Gr24].
 -/
-@[category research solved, AMS 20 46]
+@[category research solved, AMS 20 46,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000054"]
 theorem green_100.variants.sofic_isHyperlinear (G : Type*) [Group G] (hG : IsSofic G) :
     IsHyperlinear G := by
   sorry
 
 /-- Every residually finite group is sofic [Pe08, Example 4.2]. -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000054"]
 theorem green_100.variants.residuallyFinite_isSofic (G : Type*) [Group G]
     [Group.ResiduallyFinite G] : IsSofic G := by
   sorry

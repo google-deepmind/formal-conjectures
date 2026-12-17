@@ -145,11 +145,15 @@ instance : HasFiniteCoproducts S.VectorBundles :=
 
 variable {S} in
 /--
-A splitting of a vector bundle `𝓕` is a non-trivial direct sum decomposition of `𝓕`
+A splitting of a vector bundle `𝓕` is a non-trivial direct sum decomposition of `𝓕`.
+
+The direct sum is taken in `S.Modules`. The inclusion of vector bundles into modules is
+fully faithful, and finite coproducts of vector bundles exist by
+`hasFiniteCoproductsVectorBundles`.
 -/
 structure VectorBundles.Splitting (𝓕 : S.VectorBundles) (ι : Type) [Fintype ι] [Nonempty ι] where
   components : ι → S.VectorBundles
-  iso : 𝓕 ≅ ∐ components
+  iso : 𝓕.carrier ≅ ∐ fun i ↦ (components i).carrier
   non_trivial : ∀ i, IsEmpty (components i ≅ 𝓕)
 
 instance {S : Scheme} (𝓕 : S.VectorBundles) (ι : Type) [Fintype ι] [Nonempty ι] :

@@ -94,10 +94,20 @@ theorem problem_4_1 :
 
 /-- **Problem 4.2.** Let $\Omega \subset \mathbb{R}$ be a finite union of three or more
     intervals. If $\Omega$ weakly tiles its complement, must it also tile its complement
-    properly? -/
-@[category research open, question, AMS 42 46]
+    properly?
+
+The answer is negative. In a project initiated by Pietro Bogani, Codex (GPT-6.2 Astra)
+generated a counterexample consisting of sixty strictly separated open unit intervals.
+The Lean proof constructs a weak tiling measure and rules out proper tilings with
+arbitrary real translations. It adapts measure-theoretic code from Kenta Kitamura's
+formalization of Problem 4.3.
+
+[Paper and proof](https://github.com/pietrobogani/solved-conjectures/tree/f96d7c6719f856284ad7bd7c1bd72df1f64bcf31/results/weak-tiling-4-2)
+-/
+@[category research solved, question, AMS 42 46,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000042"]
 theorem problem_4_2 :
-    ∀ (n : ℕ) (_ : 3 ≤ n) (Ω : Set ℝ)
+    ¬ ∀ (n : ℕ) (_ : 3 ≤ n) (Ω : Set ℝ)
       (_ : IsUnionOfNIntervals n Ω) (ν : Measure ℝ) (_ : IsWeakTilingMeasure Ω ν),
       ∃ T : Set ℝ, IsProperTiling Ω T := by
   sorry

@@ -102,7 +102,9 @@ An (independent) informal solution can be found here:
 *Reference:* [arxiv/2510.11768](https://arxiv.org/abs/2510.11768) **Irreducibility of the Cuboid Polynomial P_{a,u}(t) via a Rank-Zero Elliptic Curve** by *Valery Asiryan*
 -/
 @[category research solved, AMS 12, formal_proof using formal_conjectures at
-"https://github.com/google-deepmind/formal-conjectures/blob/34c93bbad127a9a5354b9d53478d338eb65edb88/FormalConjectures/Wikipedia/EulerBrick.lean#L1804"]
+"https://github.com/google-deepmind/formal-conjectures/blob/34c93bbad127a9a5354b9d53478d338eb65edb88/FormalConjectures/Wikipedia/EulerBrick.lean#L1804",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-20-000005"]
 theorem cuboidOne : CuboidOne := by
   sorry
 
@@ -148,7 +150,8 @@ theorem cuboidThree : CuboidThree := by
 
 /-- In [Sh12], Ruslan notes that a perfect Euler brick does not exist
 if all three Cuboid conjectures hold. -/
-@[category research solved, AMS 12]
+@[category research solved, AMS 12, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000047"]
 theorem cuboid_perfect_euler_brick (h₁ : CuboidOne) (h₂ : CuboidTwo) (h₃ : CuboidThree) :
     ¬ ∃ a b c : ℕ+, IsPerfectCuboid a b c := by
   sorry
