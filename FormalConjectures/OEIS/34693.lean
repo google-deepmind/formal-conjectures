@@ -13,16 +13,18 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
-# Smallest number k such that kn + 1 is prime
+# Smallest number $k$ such that $kn + 1$ is prime
 
-Smallest number $k$ such that $kn + 1$ is prime.
-
-*Reference:* [A34693](https://oeis.org/A34693)
+*References:*
+- [A34693](https://oeis.org/A34693)
 -/
+
+@[expose] public section
 
 namespace OeisA34693
 
@@ -32,8 +34,7 @@ open Filter
 noncomputable def a (n : ℕ) : ℕ := Nat.nth (fun k ↦ (k * n + 1).Prime) 0
 
 @[category test, AMS 11]
-theorem a_0 : a 0 = 0 := by
-  simpa [a] using Nat.nth_eq_zero.2 <| .inr ⟨by convert Set.finite_empty; aesop, by aesop⟩
+theorem a_0 : a 0 = 0 := by simp [a]
 
 @[category test, AMS 11]
 theorem a_1 : a 1 = 1 := by
@@ -74,7 +75,7 @@ theorem exists_k_best_possible : ∃ n > (0 : ℕ), ∀ (k : ℕ),
   refine ⟨19, by norm_num, ?_⟩
   have hy : Real.nthRoot 100 ((19 : ℕ) : ℝ) = (19 : ℝ) ^ (((100 : ℕ) : ℝ))⁻¹ := by
     simp only [Real.nthRoot]
-    rw [if_pos (by decide : Even 100)]
+    rw [ite_eq_left (by decide : Even 100)]
     norm_num
   have h100 : (Real.nthRoot 100 ((19 : ℕ) : ℝ)) ^ (100 : ℕ) = 19 := by
     rw [hy]; exact Real.rpow_inv_natCast_pow (by norm_num) (by norm_num)
