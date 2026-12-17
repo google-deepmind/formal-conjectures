@@ -138,14 +138,16 @@ theorem a_4 : a 4 = 1 := by
     split <;> [omega; rfl]
   rw [ha4, h_least.csInf_eq]
 
+def conjecture1.answer : Option ℕ := sorry
+
 open scoped Classical in
 /--
 What is the smallest integer $m > 1$ such that $a(10^m)$ is nonzero?
 - _Farideh Firoozbakht_, Jan 07 2015
 -/
-@[category research open, AMS 11]
+@[category research open, question value, AMS 11]
 theorem conjecture1 :
-    answer(sorry) =
+    conjecture1.answer =
       if h : ∃ m, 1 < m ∧ a (10 ^ m) ≠ 0 then
         some (sInf {m | 1 < m ∧ a (10 ^ m) ≠ 0})
       else
@@ -156,10 +158,19 @@ theorem conjecture1 :
 /--
 Conjecture: If $n$ is not of the form $10^m$ then $a(n)$ is nonzero.
 - _Farideh Firoozbakht_, Jan 07 2015
+
+This is false: e.g. for $n = 104040$ (and also $n = 750760$), which is not a power of $10$,
+every candidate $p_r = 10 n \sum_{i=0}^{r-1} 10^{6i} + 1$ satisfies
+$999999 \cdot p_r = (1020 \cdot 10^{3r} - 201)(1020 \cdot 10^{3r} + 201)$ and is therefore
+composite for all $r \geq 1$, so $a(104040) = 0$.
 -/
-@[category research open, AMS 11]
-theorem conjecture2 (n : ℕ) (hn : 0 < n) (h : ∀ m : ℕ, n ≠ 10 ^ m) : a n ≠ 0 := by
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000028"]
+theorem conjecture2 :
+    ¬ ∀ (n : ℕ), 0 < n → (∀ m : ℕ, n ≠ 10 ^ m) → a n ≠ 0 := by
   sorry
+
+def conjecture3.answer : Option ℕ := sorry
 
 open scoped Classical in
 /--
@@ -167,9 +178,9 @@ What is the smallest odd prime $p$ such that $(10^{p^2}-1)/(10^p-1)$ is a prime 
 (and $a(10^{p-1})$ could be nonzero)?
 - _Farideh Firoozbakht_, Jan 07 2015
 -/
-@[category research open, AMS 11]
+@[category research open, question value, AMS 11]
 theorem conjecture3 :
-    answer(sorry) =
+    conjecture3.answer =
       if h : ∃ p, p.Prime ∧ 2 < p ∧ ((10 ^ (p ^ 2) - 1) / (10 ^ p - 1)).Prime then
         some (sInf {p | p.Prime ∧ 2 < p ∧ ((10 ^ (p ^ 2) - 1) / (10 ^ p - 1)).Prime})
       else

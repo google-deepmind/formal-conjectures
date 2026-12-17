@@ -61,9 +61,9 @@ This has been resolved by Draganić, Keevash, and Müyesser [DKM25], who prove t
 asymptotically tight result that there are at least $(\tfrac{1}{2}+o(1))2^{2n}$
 subsets which are spanned by a cycle.
 -/
-@[category research solved, AMS 5, formal_proof using lean4 at
+@[category research solved, question, AMS 5, formal_proof using lean4 at
 "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos622.lean#L56"]
-theorem erdos_622 : answer(True) ↔
+theorem erdos_622 :
     ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in Filter.atTop,
       ∀ G : SimpleGraph (Fin (2 * n)), G.IsRegularOfDegree (n + 1) →
         c * (2 : ℝ) ^ (2 * n) ≤ (cycleSpannedSubsets G).card := by
