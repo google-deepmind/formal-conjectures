@@ -13,54 +13,56 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 87
 
 *References:*
 - [erdosproblems.com/87](https://www.erdosproblems.com/87)
-- [Er95] Erdős, P., _Some of my favourite problems in number theory, combinatorics, and
-  geometry_. Resenhas (1995), 165–186.
-- [FaMc93] Faudree, R. J. and McKay, B., _A conjecture of Erdős and the Ramsey number r(W)_,
-  J. Combin. Math. Combin. Comput. **13** (1993), 23–31.
+- [Er95] Erdős, Paul, Some of my favourite problems in number theory, combinatorics, and geometry.
+  Resenhas (1995), 165-186.
 -/
 
-open SimpleGraph
+@[expose] public section
+
+open Filter
 
 namespace Erdos87
 
 /--
-**Erdős Problem 87** — Weak form (open). [Er95, p. 14]
+Let $0 < \epsilon < 1$. Is it true that, if $k$ is sufficiently large, then
+$$R(G) > (1-\epsilon)^k R(k)$$
+for every graph $G$ with chromatic number $\chi(G)=k$?
 
-Let $\varepsilon > 0$. Is it true that, if $k$ is sufficiently large, then
-$$R(G) > (1 - \varepsilon)^k \cdot R(k)$$
-for every graph $G$ with chromatic number $\chi(G) = k$?
+The restriction $\epsilon < 1$ excludes negative bases in $(1-\epsilon)^k$.
+
+This problem is #12 in Ramsey Theory in the graphs problem collection.
 -/
-@[category research open, AMS 5]
-theorem erdos_87 : answer(sorry) ↔
-    ∀ ε : ℝ, 0 < ε → ε < 1 →
-    ∃ K : ℕ, ∀ k : ℕ, K ≤ k →
-    ∀ {V : Type*} [Fintype V] (G : SimpleGraph V),
-      G.chromaticNumber = k →
-      (diagRamseyNumber k : ℝ) * (1 - ε) ^ k < (ramseyNumber G : ℝ) := by
+@[category research open, question, AMS 5]
+theorem erdos_87.parts.i :
+    ∀ ε > (0 : ℝ), ε < 1 → ∀ᶠ k : ℕ in atTop,
+      ∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.chromaticNumber = (k : ℕ∞) →
+        (SimpleGraph.diagonalGraphRamsey G : ℝ) >
+          (1 - ε) ^ k * (SimpleGraph.diagonalRamsey k : ℝ) := by
   sorry
 
 /--
-**Erdős Problem 87** — Strong form (open). [Er95, p. 14]
+Even stronger, is there some $c > 0$ such that, for all large $k$,
+$$R(G) > c R(k)$$
+for every graph $G$ with chromatic number $\chi(G)=k$?
 
-Is there some $c > 0$ such that, for all large $k$,
-$$R(G) > c \cdot R(k)$$
-for every graph $G$ with chromatic number $\chi(G) = k$?
+This problem is #13 in Ramsey Theory in the graphs problem collection.
 -/
-@[category research open, AMS 5]
-theorem erdos_87.variants.strong : answer(sorry) ↔
-    ∃ c : ℝ, 0 < c ∧
-    ∃ K : ℕ, ∀ k : ℕ, K ≤ k →
-    ∀ {V : Type*} [Fintype V] (G : SimpleGraph V),
-      G.chromaticNumber = k →
-      c * (diagRamseyNumber k : ℝ) < (ramseyNumber G : ℝ) := by
+@[category research open, question, AMS 5]
+theorem erdos_87.parts.ii :
+    ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+      ∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.chromaticNumber = (k : ℕ∞) →
+        (SimpleGraph.diagonalGraphRamsey G : ℝ) > c * (SimpleGraph.diagonalRamsey k : ℝ) := by
   sorry
+
+-- TODO: Add variants of the problem.
 
 end Erdos87

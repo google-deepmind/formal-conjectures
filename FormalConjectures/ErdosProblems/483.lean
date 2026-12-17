@@ -13,62 +13,57 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 483
 
-See also Problem [183](https://www.erdosproblems.com/183).
-OEIS: [A030126](https://oeis.org/A030126).
-
 *References:*
 - [erdosproblems.com/483](https://www.erdosproblems.com/483)
-- [Er61] Erdős, P., _Some unsolved problems_. Magyar Tud. Akad. Mat. Kutató Int. Közl. 6 (1961),
-  221–254.
-- [Er65] Erdős, P., _Extremal problems in number theory_. Proc. Sympos. Pure Math. 8 (1965),
-  181–189.
-- [ACPPRT21] Ageron, R., Casteras, P., Pellerin, T., Portella, Y., Rimmel, A., Tomasik, J.,
-  _New lower bounds for Schur and weak Schur numbers_. arXiv:2112.03175 (2021).
-- [Wh73] Whitehead, E. G., Jr., _The Ramsey number N(3,3,3,3;2)_. Discrete Mathematics (1973),
-  389–396.
-- [He17] Heule, M., _Schur Number Five_. arXiv:1711.08076 (2017).
+- [Er61] Erdős, Paul, *Some unsolved problems*. Magyar Tud. Akad. Mat. Kutató Int. Közl.
+  (1961), 221-254, p.233, Problem 20.
 -/
+
+@[expose] public section
 
 namespace Erdos483
 
-/-- A coloring $f : \mathbb{N} \to \text{Fin}\ k$ has a *monochromatic Schur triple* in
-$\{1, \ldots, N\}$ if there exist $a, b \geq 1$ with $a + b \leq N$ and
-$f(a) = f(b) = f(a + b)$. -/
-def HasMonochromaticSchurTriple (k N : ℕ) (f : ℕ → Fin k) : Prop :=
-  ∃ a b : ℕ, 1 ≤ a ∧ 1 ≤ b ∧ a + b ≤ N ∧ f a = f b ∧ f b = f (a + b)
+/-- A monochromatic solution to $a+b=c$ in $\{1,\ldots,N\}$.
+Index $i$ represents $i+1$, and equal summands are allowed. -/
+def HasTriple {k N : ℕ} (χ : Fin N → Fin k) : Prop :=
+  ∃ a b c : Fin N, (a.val + 1) + (b.val + 1) = c.val + 1 ∧
+    χ a = χ b ∧ χ b = χ c
+
+/-- Every colouring of $\{1,\ldots,N\}$ with at most $k$ colours has a Schur triple. -/
+def Forces (k N : ℕ) : Prop := ∀ χ : Fin N → Fin k, HasTriple χ
+
+/-- The first one-colour forcing interval is $\{1,2\}$, using $1+1=2$. -/
+@[category test, AMS 5 11]
+theorem forces_one_two : Forces 1 2 := by
+  unfold Forces HasTriple
+  decide
+
+/-- The interval $\{1\}$ has no Schur triple. -/
+@[category test, AMS 5 11]
+theorem not_forces_one_one : ¬ Forces 1 1 := by
+  unfold Forces HasTriple
+  decide
 
 /--
-Erdős Problem 483 [Er61, p.233] [Er65, p.188]:
+Let $f(k)$ be the minimal $N$ such that if $\{1,\ldots,N\}$ is $k$-coloured then
+there is a monochromatic solution to $a+b=c$. Estimate $f(k)$. In particular, is it true
+that $f(k) < c^k$ for some constant $c>0$?
 
-Let $f(k)$ be the minimal $N$ such that if $\{1, \ldots, N\}$ is $k$-coloured then there is a
-monochromatic solution to $a + b = c$. The values $f(k)$ are known as Schur numbers.
-
-Estimate $f(k)$. In particular, is it true that $f(k) < c^k$ for some constant $c > 0$?
-
-The best-known bounds for large $k$ are
-$$
-  380^{k/5} - O(1) \leq f(k) \leq \lfloor (e - 1/24)\, k! \rfloor - 1.
-$$
-The known values are $f(1) = 2$, $f(2) = 5$, $f(3) = 14$, $f(4) = 45$, $f(5) = 161$
-(OEIS A030126).
-
-We formalize the conjecture: there exists $c > 0$ such that for all $k \geq 1$,
-every $k$-coloring of $\{1, \ldots, N\}$ with $N \geq c^k$ has a monochromatic Schur triple.
-Equivalently, the Schur number $f(k)$ grows at most exponentially in $k$.
+The exponential bound is stated directly: for every positive number of colours, there is
+a forcing interval of length strictly below $c^k$. This is equivalent to the bound on the
+least forcing threshold and avoids choosing a default value for that threshold.
 -/
-@[category research open, AMS 5]
-theorem erdos_483 : answer(sorry) ↔
-    ∃ c : ℝ, 0 < c ∧
-      ∀ k : ℕ, 1 ≤ k →
-        ∀ N : ℕ, c ^ k ≤ (N : ℝ) →
-          ∀ f : ℕ → Fin k,
-            HasMonochromaticSchurTriple k N f := by
+@[category research open, question, AMS 5 11]
+theorem erdos_483 :
+    ∃ C : ℝ, 0 < C ∧ ∀ k : ℕ, 0 < k →
+      ∃ N : ℕ, (N : ℝ) < C ^ k ∧ Forces k N := by
   sorry
 
 end Erdos483

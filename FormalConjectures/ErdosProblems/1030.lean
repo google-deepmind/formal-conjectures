@@ -13,46 +13,44 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 1030
 
-See also problems [544](https://www.erdosproblems.com/544) and
-[1014](https://www.erdosproblems.com/1014).
-
-OEIS: [A000791](https://oeis.org/A000791), [A059442](https://oeis.org/A059442).
-
 *References:*
 - [erdosproblems.com/1030](https://www.erdosproblems.com/1030)
-- [Er93] Erdős, P., _Some of my favorite solved and unsolved problems in graph theory_.
-  Quaestiones Math. (1993), 333–350.
-- [BEFS89] Burr, S.A., Erdős, P., Faudree, R.J., and Schelp, R.H.,
-  _On the difference between consecutive Ramsey numbers_. Utilitas Math. (1989), 115–118.
+- [BEFS89] Burr, S. and Erdős, P. and Faudree, R. J. and Schelp, R. H., On the difference between
+  consecutive Ramsey numbers. Utilitas Math. (1989), 115-118.
 -/
 
-open Filter SimpleGraph
+@[expose] public section
 
-open scoped Topology
+open Filter
 
 namespace Erdos1030
 
 /--
-Erdős Problem 1030 [Er93, p. 339]:
+Let $R(k,l)$ be the usual Ramsey number: the smallest $n$ such that if the edges of $K_n$ are
+coloured red and blue then there exists either a red $K_k$ or a blue $K_l$.
 
-There exists $c > 0$ such that
-$$
-  \lim_{k \to \infty} \frac{R(k+1, k)}{R(k, k)} > 1 + c.
-$$
+Prove the existence of some $c>0$ such that
+$$\lim_{k\to \infty}\frac{R(k+1,k)}{R(k,k)}> 1+c.$$
+
+A problem of Erdős and Sós.
 -/
 @[category research open, AMS 5]
 theorem erdos_1030 :
-    ∃ c L : ℝ, c > 0 ∧ L > 1 + c ∧
-      Tendsto (fun k : ℕ =>
-        (graphRamseyNumber (k + 1) k : ℝ) / (graphRamseyNumber k k : ℝ))
-        atTop (nhds L) := by
+    ∃ c > (0 : ℝ), ∃ L : ℝ,
+      Tendsto (fun k : ℕ ↦
+        (SimpleGraph.classicalRamsey (k + 1) k : ℝ) /
+          (SimpleGraph.classicalRamsey k k : ℝ)) atTop (nhds L) ∧
+      L > 1 + c := by
   sorry
+
+-- TODO: Add variants of the problem.
 
 /--
 Erdős Problem 1030 — eventually-larger variant [Er93, p. 339]:
@@ -65,7 +63,7 @@ is itself open since the limit need not exist.
 theorem erdos_1030.variants.eventually :
     ∃ c : ℝ, c > 0 ∧
     ∀ᶠ k : ℕ in atTop,
-      (graphRamseyNumber (k + 1) k : ℝ) / (graphRamseyNumber k k : ℝ) ≥ 1 + c := by
+      (SimpleGraph.classicalRamsey (k + 1) k : ℝ) / (SimpleGraph.classicalRamsey k k : ℝ) ≥ 1 + c := by
   sorry
 
 /--
@@ -79,7 +77,7 @@ Erdős and Sós could not even prove this weaker statement.
 theorem erdos_1030.variants.weak :
     ∃ c : ℝ, c > 1 ∧
     ∀ᶠ k : ℕ in atTop,
-      (graphRamseyNumber (k + 1) k : ℝ) - (graphRamseyNumber k k : ℝ) > (k : ℝ) ^ c := by
+      (SimpleGraph.classicalRamsey (k + 1) k : ℝ) - (SimpleGraph.classicalRamsey k k : ℝ) > (k : ℝ) ^ c := by
   sorry
 
 /--
@@ -88,7 +86,7 @@ Trivial bound: $R(k+1, k) - R(k, k) \geq k - 2$ for all $k \geq 2$.
 @[category research solved, AMS 5]
 theorem erdos_1030.variants.trivial_bound :
     ∀ k : ℕ, 2 ≤ k →
-      (k : ℤ) - 2 ≤ (graphRamseyNumber (k + 1) k : ℤ) - (graphRamseyNumber k k : ℤ) := by
+      (k : ℤ) - 2 ≤ (SimpleGraph.classicalRamsey (k + 1) k : ℤ) - (SimpleGraph.classicalRamsey k k : ℤ) := by
   sorry
 
 /--
@@ -98,7 +96,8 @@ all sufficiently large $k$.
 @[category research solved, AMS 5]
 theorem erdos_1030.variants.burr_erdos_faudree_schelp :
     ∀ᶠ k : ℕ in atTop,
-      (2 * (k : ℤ) - 5) ≤ (graphRamseyNumber (k + 1) k : ℤ) - (graphRamseyNumber k k : ℤ) := by
+      (2 * (k : ℤ) - 5) ≤ (SimpleGraph.classicalRamsey (k + 1) k : ℤ) - (SimpleGraph.classicalRamsey k k : ℤ) := by
   sorry
+
 
 end Erdos1030

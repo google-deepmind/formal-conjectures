@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
 
 /-!
 # Ramsey numbers
@@ -40,28 +41,70 @@ $2$-subsets, as `Combinatorics.hypergraphRamsey 2 n` (see `FormalConjecturesForM
 - [MathWorld: Ramsey Number](https://mathworld.wolfram.com/RamseyNumber.html)
 -/
 
-open SimpleGraph
+@[expose] public section
 
 namespace RamseyNumbers
 
+/--
+`IsGraphRamsey n k l` means that for every simple graph `G` on `n` vertices, either
+- `G` contains a clique of size `k`, or
+- the complement graph `Gᶜ` contains a clique of size `l` (equivalently, `G` contains an
+  independent set of size `l`).
+-/
+def IsGraphRamsey (n k l : ℕ) : Prop :=
+  ∀ G : SimpleGraph (Fin n), ¬ (G.CliqueFree k ∧ (Gᶜ).CliqueFree l)
+
+/-- Monotonicity in the number of vertices. -/
+@[category API, AMS 5]
+theorem IsGraphRamsey.succ (n k l : ℕ) :
+    IsGraphRamsey n k l → IsGraphRamsey (n + 1) k l := by
+  intro h G
+  -- Restrict to the induced subgraph on the first `n` vertices.
+  let H : SimpleGraph (Fin n) := G.comap (Fin.castSuccEmb : Fin n ↪ Fin (n + 1))
+  have emb : H ↪g G := SimpleGraph.Embedding.comap (Fin.castSuccEmb : Fin n ↪ Fin (n + 1)) G
+  have embc : (Hᶜ) ↪g (Gᶜ) := (SimpleGraph.Embedding.complEquiv (G := H) (H := G)).toFun emb
+  rintro ⟨hG, hGc⟩
+  have hH : H.CliqueFree k := SimpleGraph.CliqueFree.comap emb.isContained hG
+  have hHc : (Hᶜ).CliqueFree l := SimpleGraph.CliqueFree.comap embc.isContained hGc
+  exact (h H) ⟨hH, hHc⟩
+
+/-- Symmetry in the clique / independent set sizes. -/
+@[category API, AMS 5]
+theorem IsGraphRamsey.symm (n k l : ℕ) :
+    IsGraphRamsey n k l ↔ IsGraphRamsey n l k := by
+  constructor <;> intro h G
+  · simpa [IsGraphRamsey, and_comm, and_left_comm, and_assoc] using h (Gᶜ)
+  · simpa [IsGraphRamsey, and_comm, and_left_comm, and_assoc] using h (Gᶜ)
+
+/-- The shared Ramsey number agrees with the clique-free formulation. -/
+@[category API, AMS 5]
+theorem classicalRamsey_eq_sInf (k l : ℕ) :
+    SimpleGraph.classicalRamsey k l = sInf {n : ℕ | IsGraphRamsey n k l} := by
+  classical
+  simp only [SimpleGraph.classicalRamsey, SimpleGraph.graphRamsey,
+    IsGraphRamsey, not_and_or, SimpleGraph.not_cliqueFree_iff_top_isContained]
+
 -- Notation used in the literature.
-notation "R(" k ", " l ")" => SimpleGraph.graphRamseyNumber k l
+local notation "R(" k ", " l ")" => SimpleGraph.classicalRamsey k l
+
+def ramsey_number_five_five.answer : ℕ := sorry
 
 /--
 The open problem: determine the Ramsey number $R(5,5)$.
 
 It is known that $43 \le R(5,5) \le 46$.
 -/
-@[category research open, AMS 5]
+@[category research open, question value, AMS 5]
 theorem ramsey_number_five_five :
-    R(5, 5) = answer(sorry) := by
+    R(5, 5) = ramsey_number_five_five.answer := by
   sorry
 
 /--
 Lower bound $43 \le R(5,5)$, equivalently: there exists a graph on $42$ vertices with no
 $5$-clique and no independent set of size $5$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-14-000020"]
 theorem ramsey_number_five_five_lower_bound :
     ∃ G : SimpleGraph (Fin 42), G.CliqueFree 5 ∧ (Gᶜ).CliqueFree 5 := by
   sorry
@@ -75,20 +118,86 @@ theorem ramsey_number_five_five_upper_bound :
     IsGraphRamsey 46 5 5 := by
   sorry
 
+/- ## Other small Ramsey numbers
+
+Besides $R(5,5)$, several small Ramsey numbers are known exactly, while others (such as $R(6,6)$)
+remain open. The values below are collected in the dynamic survey [Rad] (see also
+[OEIS A212954]): the exact diagonal value $R(4,4) = 18$, the exact off-diagonal values $R(3,k)$
+for $3 \le k \le 9$, and $R(4,5) = 25$. -/
+
+/-- $R(3,3) = 6$. -/
+@[category research solved, AMS 5]
+theorem ramsey_number_three_three : R(3, 3) = 6 := by
+  sorry
+
+/-- $R(3,4) = 9$. -/
+@[category research solved, AMS 5]
+theorem ramsey_number_three_four : R(3, 4) = 9 := by
+  sorry
+
+/-- $R(3,5) = 14$. -/
+@[category research solved, AMS 5]
+theorem ramsey_number_three_five : R(3, 5) = 14 := by
+  sorry
+
+/-- $R(3,6) = 18$. -/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
+theorem ramsey_number_three_six : R(3, 6) = 18 := by
+  sorry
+
+/-- $R(3,7) = 23$. -/
+@[category research solved, AMS 5]
+theorem ramsey_number_three_seven : R(3, 7) = 23 := by
+  sorry
+
+/-- $R(3,8) = 28$. -/
+@[category research solved, AMS 5]
+theorem ramsey_number_three_eight : R(3, 8) = 28 := by
+  sorry
+
+/-- $R(3,9) = 36$ (Grinstead–Roberts). -/
+@[category research solved, AMS 5]
+theorem ramsey_number_three_nine : R(3, 9) = 36 := by
+  sorry
+
+/-- The diagonal Ramsey number $R(4,4) = 18$. -/
+@[category research solved, AMS 5]
+theorem ramsey_number_four_four : R(4, 4) = 18 := by
+  sorry
+
+/-- $R(4,5) = 25$ (McKay–Radziszowski). -/
+@[category research solved, AMS 5]
+theorem ramsey_number_four_five : R(4, 5) = 25 := by
+  sorry
+
+def ramsey_number_six_six.answer : ℕ := sorry
+
 /--
-Is $R(5,5) \geq 44$? The current best lower bound is $43$; improving it to $44$
-is an open problem.
+The diagonal Ramsey number $R(6,6)$ is unknown. The best known bounds recorded in [Rad] are
+$102 \le R(6,6) \le 165$.
 -/
-@[category research open, AMS 5]
-theorem ramsey_number_five_five_strict_lower : answer(sorry) ↔ 43 < R(5, 5) := by
+@[category research open, question value, AMS 5]
+theorem ramsey_number_six_six : R(6, 6) = ramsey_number_six_six.answer := by
   sorry
 
 /--
-Is $R(5,5) \leq 45$? The current best upper bound is $46$; improving it to $45$
-is an open problem.
+Lower bound $102 \le R(6,6)$, equivalently: there exists a graph on $101$ vertices with no
+$6$-clique and no independent set of size $6$.
 -/
-@[category research open, AMS 5]
-theorem ramsey_number_five_five_strict_upper : answer(sorry) ↔ R(5, 5) < 46 := by
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
+theorem ramsey_number_six_six_lower_bound :
+    ∃ G : SimpleGraph (Fin 101), G.CliqueFree 6 ∧ (Gᶜ).CliqueFree 6 := by
+  sorry
+
+/--
+Upper bound $R(6,6) \le 165$, i.e. every graph on $165$ vertices contains a $6$-clique or an
+independent set of size $6$.
+-/
+@[category research solved, AMS 5]
+theorem ramsey_number_six_six_upper_bound :
+    IsGraphRamsey 165 6 6 := by
   sorry
 
 end RamseyNumbers

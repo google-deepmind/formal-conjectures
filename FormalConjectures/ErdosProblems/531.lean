@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjectures.Util.ProblemImports
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 531
@@ -29,6 +31,8 @@ import FormalConjectures.Util.ProblemImports
 _An improved lower bound for Folkman's theorem_. Bulletin of the London Mathematical
 Society **49** (2017), 745–747.
 -/
+
+@[expose] public section
 
 open Filter Finset
 

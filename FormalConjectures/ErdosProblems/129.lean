@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjectures.Util.ProblemImports
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 129
@@ -24,6 +26,8 @@ import FormalConjectures.Util.ProblemImports
 - [Er97b] Erdős, P., *Some old and new problems in various branches of combinatorics*.
   Discrete Math. (1997), 227–231.
 -/
+
+@[expose] public section
 
 open Filter
 
@@ -55,31 +59,31 @@ noncomputable def multicolorRamseyNum (n k r : ℕ) : ℕ :=
 
 /--
 Erdős–Gyárfás Conjecture (Problem 129) [Er97b]:
-For every $r \geq 1$, does there exist a constant $C = C(r) > 1$ such that
-$R(n; 3, r) < C^{\sqrt{n}}$ for all positive integers $n$?
+For every $r \geq 2$, does there exist a constant $C = C(r) > 1$ such that
+$R(n; 3, r) < C^{\sqrt{n}}$ for all sufficiently large integers $n$?
 
 The conjecture is **disproved** (`answer(False)`): as observed by Antonio Girao,
 a probabilistic coloring of $K_N$ (each edge independently uniformly at random
 in $r$ colors) shows $R(n; 3, 2) \geq C^n$ for some $C > 1$, which grows faster
 than $C^{\sqrt{n}}$, contradicting the conjectured upper bound.
 -/
-@[category research solved, AMS 5]
-theorem erdos_129 : answer(False) ↔
-    ∀ r : ℕ, 1 ≤ r →
+@[category research solved, question, AMS 5]
+theorem erdos_129 : ¬
+    ∀ r : ℕ, 2 ≤ r →
       ∃ C : ℝ, 1 < C ∧
-        ∀ n : ℕ, (multicolorRamseyNum n 3 r : ℝ) < C ^ Real.sqrt (n : ℝ) := by
+        ∀ᶠ n : ℕ in atTop, (multicolorRamseyNum n 3 r : ℝ) < C ^ Real.sqrt (n : ℝ) := by
   sorry
 
 /--
-Lower bound proved by Erdős and Gyárfás [Er97b]: for every $r \geq 1$,
+Lower bound proved by Erdős and Gyárfás [Er97b]: for every $r \geq 2$,
 there exists a constant $C = C(r) > 1$ such that $R(n; 3, r) > C^{\sqrt{n}}$
-for all positive integers $n$.
+for all sufficiently large integers $n$.
 -/
 @[category research solved, AMS 5]
 theorem erdos_129_lower_bound :
-    ∀ r : ℕ, 1 ≤ r →
+    ∀ r : ℕ, 2 ≤ r →
       ∃ C : ℝ, 1 < C ∧
-        ∀ n : ℕ, 1 ≤ n →
+        ∀ᶠ n : ℕ in atTop,
           C ^ Real.sqrt (n : ℝ) < (multicolorRamseyNum n 3 r : ℝ) := by
   sorry
 
@@ -87,11 +91,10 @@ theorem erdos_129_lower_bound :
 Generalized Erdős–Gyárfás conjecture [Er97b]: for all $r, k \geq 2$,
 there exist constants $C_1, C_2 > 1$ (depending only on $r$) such that
 $C_1^{n^{1/(k-1)}} < R(n; k, r) < C_2^{n^{1/(k-1)}}$ for all sufficiently large $n$.
-The status of this generalized conjecture is unclear given the issues with
-the $k = 3$ upper bound.
+The same $r=2$, $k=3$ counterexample disproves this generalized upper bound.
 -/
-@[category research open, AMS 5]
-theorem erdos_129_general_bounds :
+@[category research solved, question, AMS 5]
+theorem erdos_129_general_bounds : ¬
     ∀ r : ℕ, 2 ≤ r → ∀ k : ℕ, 2 ≤ k →
       ∃ C₁ C₂ : ℝ, 1 < C₁ ∧ 1 < C₂ ∧
         ∀ᶠ n : ℕ in Filter.atTop,

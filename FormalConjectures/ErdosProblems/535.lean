@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 535
@@ -28,6 +29,8 @@ import FormalConjectures.Util.ProblemImports
 - [Er73] P. Erdős, _Problems and results on combinatorial number theory_, in
   *A Survey of Combinatorial Theory*, North-Holland, 1973.
 -/
+
+@[expose] public section
 
 open ArithmeticFunction
 open Filter Real
@@ -86,14 +89,16 @@ theorem erdos_535.variants.first_open_case : ∃ c > (0 : ℝ),
   sorry
 
 /-- Erdős [Er64] proved that $f_r(N) \leq N^{3/4+o(1)}$ for all $r \geq 3$. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_535.variants.erdos_upper_bound {r : ℕ} (hr : 3 ≤ r) :
     ∀ ε > (0 : ℝ), ∀ᶠ (N : ℕ) in atTop,
       (f r N : ℝ) ≤ (N : ℝ) ^ ((3 : ℝ) / 4 + ε) := by
   sorry
 
 /-- Erdős [Er64] proved that $f_3(N) > N^{c/\log\log N}$ for some constant $c > 0$. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_535.variants.lower_bound : ∃ c > (0 : ℝ),
     ∀ᶠ (N : ℕ) in atTop,
       (N : ℝ) ^ (c / log (log (N : ℝ))) ≤ (f 3 N : ℝ) := by
@@ -101,7 +106,8 @@ theorem erdos_535.variants.lower_bound : ∃ c > (0 : ℝ),
 
 /-- Abbott and Hanson [AbHa70] improved Erdős's upper bound to $f_r(N) \leq N^{1/2+o(1)}$
 for all $r \geq 3$. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_535.variants.abbott_hanson {r : ℕ} (hr : 3 ≤ r) :
     ∀ ε > (0 : ℝ), ∀ᶠ (N : ℕ) in atTop,
       (f r N : ℝ) ≤ (N : ℝ) ^ ((1 : ℝ) / 2 + ε) := by
@@ -126,7 +132,8 @@ theorem erdos_535.variants.sunflower_strong {r : ℕ} (hr : 3 ≤ r) :
 For the stronger $Ω(n)=k$ variant above, the Erdős–Rado method gives the weaker
 bound $c_r^k \cdot k!$; see Erdős [Er73].
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_535.variants.sunflower_erdos_rado {r : ℕ} (hr : 3 ≤ r) :
     ∃ c_r > (0 : ℝ),
       ∀ k : ℕ, ∀ A : Finset ℕ,

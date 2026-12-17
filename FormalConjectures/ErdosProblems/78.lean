@@ -13,98 +13,154 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 78
 
-See also OEIS sequence [A059442](https://oeis.org/A059442) and related problems
-[77](https://www.erdosproblems.com/77), [1029](https://www.erdosproblems.com/1029).
-
 *References:*
 - [erdosproblems.com/78](https://www.erdosproblems.com/78)
-- [Er69b] Erdős, P., _Problems and results in chromatic graph theory_.
-  Proof Techniques in Graph Theory (Proc. Second Ann Arbor Graph Theory Conf., 1968) (1969), 27–35.
-- [Er71] Erdős, P., _Some unsolved problems in graph theory and combinatorial analysis_.
-  Combinatorial Mathematics and its Applications (Proc. Conf., Oxford, 1969) (1971), 97–109.
-- [Er88] Erdős, P., _Problems and results in combinatorial analysis and graph theory_.
-  Discrete Math. (1988), 81–92.
-- [Er93] Erdős, P., _Some of my favorite solved and unsolved problems in graph theory_.
-  Quaestiones Math. (1993), 333–350.
-- [Er95] Erdős, P., _Some of my favourite problems in number theory, combinatorics, and
-  geometry_. Resenhas (1995), 165–186.
-- [Er97c] Erdős, P., _Some of my favorite problems and results_.
-  The mathematics of Paul Erdős, I (1997), 47–67.
-- [Va99] Various authors, _Some of Paul's favorite problems_. Booklet produced for the
-  conference "Paul Erdős and his mathematics", Budapest (1999).
-- [Co15] Cohen, G., _Two-source dispersers for polylogarithmic entropy and improved Ramsey
-  graphs_. Electronic Colloquium on Computational Complexity (2015).
-- [Li23b] Li, X., _Two source extractors for asymptotically optimal entropy, and (many) more_.
+- [Co15] Cohen, Gil, *Two-source dispersers for polylogarithmic entropy and improved Ramsey
+  graphs*. arXiv:1506.04428 (2015).
+- [Er47] Erdős, P., *Some remarks on the theory of graphs*. Bull. Amer. Math. Soc. (1947),
+  292-294.
+- [Er71] Erdős, P., *Some unsolved problems in graph theory and combinatorial analysis*.
+  Combinatorial Mathematics and its Applications (Proc. Conf., Oxford, 1969) (1971), 97-109.
+- [Er88] Erdős, P, Problems and results in combinatorial analysis and graph theory. Discrete Math.
+  (1988), 81-92.
+- [Er93] Erdős, Paul, Some of my favorite solved and unsolved problems in graph theory. Quaestiones
+  Math. (1993), 333-350.
+- [Er95] Erdős, Paul, *Some of my favourite problems in number theory, combinatorics, and
+  geometry*. Resenhas (1995), 165-186.
+- [Er97c] Erdős, Paul, *Some of my favorite problems and results*. The mathematics of Paul
+  Erdős, I (1997), 47-67.
+- [Li23b] Li, Xin, *Two source extractors for asymptotically optimal entropy, and (many) more*.
   arXiv:2303.06802 (2023).
+- [Va99] Various, *Some of Paul's favorite problems*. Booklet produced for the conference "Paul
+  Erdős and his mathematics", Budapest, July 1999 (1999).
 -/
 
-open SimpleGraph
+@[expose] public section
+
+open Filter Real ComplexityTheory
 
 namespace Erdos78
 
 /--
-Erdős Problem 78 (Open, \$100 prize):
+The graph on `Fin n` described by an adjacency oracle `adj`. Two distinct vertices `u` and `v`
+are adjacent if `adj (1ⁿ, u, v)` or `adj (1ⁿ, v, u)` is `true`.
 
-Let $R(k)$ be the Ramsey number for $K_k$, the minimal $n$ such that every
-2-colouring of the edges of $K_n$ contains a monochromatic copy of $K_k$.
-Give a constructive proof that $R(k) > C^k$ for some constant $C > 1$.
-
-Erdős gave a simple probabilistic (non-constructive) proof that
-$R(k) \gg k \cdot 2^{k/2}$. This problem asks for an explicit/constructive
-lower bound that is still exponential in $k$.
-
-Equivalently, this asks for an explicit construction of a graph on $n$
-vertices which does not contain any clique or independent set of size
-$\geq c \cdot \log(n)$ for some constant $c > 0$.
-
-We formalize the core mathematical content: there exists $C > 1$ such that
-for all $k \geq 2$, there exists a graph on at least $C^k$ vertices with no
-clique or independent set of size $k$ (an independent set of size $k$ in $G$
-is equivalent to a clique of size $k$ in the complement $G^c$, by
-`SimpleGraph.isClique_compl`). The "constructive" requirement pertains
-to the nature of the proof, not the formal statement itself.
+The number of vertices is given in unary, as the list `List.replicate n true`. So if `adj` is
+computable in polynomial time, then the whole graph on `n` vertices is computable in time
+polynomial in `n`. This is the notion of a *weakly explicit* family of graphs; compare
+`stronglyExplicitGraph`.
 -/
-@[category research open, AMS 5]
+def explicitGraph (adj : List Bool × ℕ × ℕ → Bool) (n : ℕ) : SimpleGraph (Fin n) :=
+  SimpleGraph.fromRel fun u v ↦ adj (List.replicate n true, u, v)
+
+/--
+The graph on `Fin n` described by an adjacency oracle `adj` which receives `n` in binary. Two
+distinct vertices `u` and `v` are adjacent if `adj (n, u, v)` or `adj (n, v, u)` is `true`.
+
+If `adj` is computable in polynomial time, then each adjacency query is answered in time
+polynomial in $\log n$. This is the notion of a *strongly explicit* family of graphs, which is
+what "explicit Ramsey graph" usually means in the literature (e.g. [Co15], [Li23b]). Compare
+`explicitGraph`, where only time polynomial in $n$ is allowed.
+-/
+def stronglyExplicitGraph (adj : ℕ × ℕ × ℕ → Bool) (n : ℕ) : SimpleGraph (Fin n) :=
+  SimpleGraph.fromRel fun u v ↦ adj (n, u, v)
+
+/--
+The graph `G` has no clique and no independent set with `m` vertices.
+-/
+def NoHomogeneousSet {V : Type*} (G : SimpleGraph V) (m : ℕ) : Prop :=
+  G.CliqueFree m ∧ Gᶜ.CliqueFree m
+
+/--
+Let $R(k)$ be the Ramsey number for $K_k$. Give a constructive proof that $R(k) > C^k$ for some
+constant $C > 1$.
+
+Equivalently, give an explicit construction of graphs on $n$ vertices which contain no clique
+and no independent set of size $\geq c \log n$, for some constant $c > 0$.
+
+We formalise "explicit" as: the adjacency relation of the graph on $n$ vertices is decided by a
+single algorithm that runs in time polynomial in $n$ (see `explicitGraph`). This is the weakest
+reasonable notion ("weakly explicit"); even this is open. The strongly explicit version, with time
+polynomial in $\log n$, is `erdos_78.variants.strongly_explicit`.
+
+This problem is #4 in Ramsey Theory in the graphs problem collection.
+-/
+@[category research open, AMS 5 68]
 theorem erdos_78 :
-    ∃ C : ℝ, C > 1 ∧ ∀ k : ℕ, k ≥ 2 →
-      ∃ n : ℕ, (C ^ k : ℝ) ≤ ↑n ∧
-        ∃ G : SimpleGraph (Fin n),
-          G.CliqueFree k ∧ Gᶜ.CliqueFree k := by
+    ∃ c > (0 : ℝ), ∃ adj : List Bool × ℕ × ℕ → Bool, IsPolyTime adj ∧
+      ∀ᶠ n in atTop, NoHomogeneousSet (explicitGraph adj n) ⌈c * log n⌉₊ := by
   sorry
 
 /--
-Erdős Problem 78 — $o(\sqrt{n})$ variant [Er69b]:
-
-Erdős also asked for an explicit construction of a graph on $n$ vertices
-with no clique or independent set of size $o(\sqrt{n})$. This is weaker
-than the full exponential lower bound. The website notes this is now known.
+Erdős [Er47] gave a simple probabilistic, non-constructive proof that $R(k) > C^k$ for some
+constant $C > 1$. In fact $R(k) > 2^{k/2}$ for all $k \geq 3$.
 -/
-@[category research solved, AMS 5]
-theorem erdos_78_variant_sqrt :
-    ∃ (f : ℕ → ℕ), (∀ n, f n < n) ∧
-      Filter.Tendsto (fun n => (f n : ℝ) / n ^ (1/2 : ℝ)) Filter.atTop (nhds 0) ∧
-      ∀ n, ∃ G : SimpleGraph (Fin n), G.CliqueFree (f n) ∧ Gᶜ.CliqueFree (f n) := by
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
+theorem erdos_78.variants.nonconstructive :
+    ∃ C > (1 : ℝ), ∀ᶠ k in atTop, C ^ k < (SimpleGraph.diagonalRamsey k : ℝ) := by
   sorry
 
 /--
-Erdős Problem 78 — logarithmic formulation:
-
-Equivalently, there exists a constant $c > 0$ such that for all $n \geq 2$,
-there is a graph on $n$ vertices with no clique or independent set of size
-$\geq c \cdot \log(n)$. This is logically equivalent to `erdos_78` but
-phrased in the "construct a graph on $n$ vertices" framing.
+Erdős also asked for an explicit construction of graphs on $n$ vertices whose largest clique and
+independent set have size $o(n^{1/2})$. Such constructions are now known; see [Co15] for the
+history.
 -/
-@[category research open, AMS 5]
-theorem erdos_78_log :
-    ∃ c : ℝ, c > 0 ∧ ∀ n : ℕ, n ≥ 2 →
-      ∃ G : SimpleGraph (Fin n),
-        G.CliqueFree ⌈c * Real.log n⌉₊ ∧ Gᶜ.CliqueFree ⌈c * Real.log n⌉₊ := by
+@[category research solved, AMS 5 68]
+theorem erdos_78.variants.little_o_sqrt :
+    ∃ f : ℕ → ℝ, f =o[atTop] (fun n ↦ √(n : ℝ)) ∧
+      ∃ adj : List Bool × ℕ × ℕ → Bool, IsPolyTime adj ∧
+        ∀ᶠ n in atTop, NoHomogeneousSet (explicitGraph adj n) ⌈f n⌉₊ := by
+  sorry
+
+/--
+Cohen [Co15] constructed explicit graphs on $n$ vertices with no clique and no independent set
+of size $2^{(\log \log n)^C}$, for some constant $C > 0$.
+-/
+@[category research solved, AMS 5 68]
+theorem erdos_78.variants.cohen :
+    ∃ C > (0 : ℝ), ∃ adj : List Bool × ℕ × ℕ → Bool, IsPolyTime adj ∧
+      ∀ᶠ n in atTop,
+        NoHomogeneousSet (explicitGraph adj n) ⌈(2 : ℝ) ^ (log (log n)) ^ C⌉₊ := by
+  sorry
+
+/--
+Li [Li23b] improved this to explicit graphs on $n$ vertices with no clique and no independent set
+of size $(\log n)^C$, for some constant $C > 0$.
+-/
+@[category research solved, AMS 5 68]
+theorem erdos_78.variants.li :
+    ∃ C > (0 : ℝ), ∃ adj : List Bool × ℕ × ℕ → Bool, IsPolyTime adj ∧
+      ∀ᶠ n in atTop, NoHomogeneousSet (explicitGraph adj n) ⌈(log n) ^ C⌉₊ := by
+  sorry
+
+/--
+The strongly explicit version of `erdos_78`: an explicit family of graphs on $n$ vertices with no
+clique and no independent set of size $\geq c \log n$, where each adjacency query is answered in
+time polynomial in $\log n$ (see `stronglyExplicitGraph`).
+-/
+@[category research open, AMS 5 68]
+theorem erdos_78.variants.strongly_explicit :
+    ∃ c > (0 : ℝ), ∃ adj : ℕ × ℕ × ℕ → Bool, IsPolyTime adj ∧
+      ∀ᶠ n in atTop, NoHomogeneousSet (stronglyExplicitGraph adj n) ⌈c * log n⌉₊ := by
+  sorry
+
+/--
+The construction of Li [Li23b] is strongly explicit: there are graphs on $n$ vertices with no
+clique and no independent set of size $(\log n)^C$, for some constant $C > 0$, whose adjacency
+queries are answered in time polynomial in $\log n$.
+-/
+@[category research solved, AMS 5 68]
+theorem erdos_78.variants.li_strongly_explicit :
+    ∃ C > (0 : ℝ), ∃ adj : ℕ × ℕ × ℕ → Bool, IsPolyTime adj ∧
+      ∀ᶠ n in atTop, NoHomogeneousSet (stronglyExplicitGraph adj n) ⌈(log n) ^ C⌉₊ := by
   sorry
 
 end Erdos78

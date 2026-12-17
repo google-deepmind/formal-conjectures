@@ -15,82 +15,124 @@ limitations under the License.
 -/
 module
 
-public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Copy
-public import Mathlib.Data.Nat.Lattice
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Set.Card
+public import Mathlib.Order.Lattice.Nat
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring
 
 @[expose] public section
 
 /-!
-# Graph Ramsey Numbers
+# Ramsey-type properties of graph pairs
 
-This file defines the classical 2-color graph Ramsey number `R(k, l)`, the diagonal graph
-Ramsey number `R(H)` for a given graph `H`, and the diagonal Ramsey number `R(k)`.
+The Erdős–Hajnal "exceptional pair" trio of predicates:
+
+- `HasFiniteRamseyProperty G₁ G₂` — for every `n ≥ 1` there is a `G₁`-free graph `H` such
+  that every `n`-edge-colouring of `H` contains a monochromatic `G₂`.
+- `HasCountableRamseyEscape G₁ G₂` — every `G₁`-free graph `H` admits a countable
+  edge-colouring with every colour class `G₂`-free.
+- `IsErdosHajnalExceptional G₁ G₂` — the conjunction of both.
+
+These were introduced for Erdős Problem 596 but are reusable for Problem 595 and other
+Ramsey-type questions; we factor them out per mo271's review.
+
+It also defines the two-colour graph Ramsey number `graphRamsey G H`, the `k`-colour Ramsey
+number `multicolourRamsey G k` of a single graph `G`, and the notion of a **Ramsey size
+linear** graph `IsRamseySizeLinear G` of Erdős, Faudree, Rousseau and Schelp.
+
+## References
+
+* Erdős, Faudree, Rousseau and Schelp, *Ramsey size linear graphs*,
+  Combin. Probab. Comput. 2 (1993), 389–399.
 -/
 
 namespace SimpleGraph
 
-/--
-`IsGraphRamsey n k l` means that for every simple graph `G` on `n` vertices, either
-- `G` contains a clique of size `k`, or
-- the complement graph `Gᶜ` contains a clique of size `l` (equivalently, `G` contains an
-  independent set of size `l`).
--/
-def IsGraphRamsey (n k l : ℕ) : Prop :=
-  ∀ G : SimpleGraph (Fin n), ¬ (G.CliqueFree k ∧ (Gᶜ).CliqueFree l)
+/-- The **finite Ramsey property** for the pair $(G_1, G_2)$: for every $n \geq 1$, there
+exists a $G_1$-free graph `H` on some vertex type in `Type` (universe 0) such that every
+`n`-edge-colouring of `H` contains a monochromatic copy of `G_2`. -/
+def HasFiniteRamseyProperty {U₁ U₂ : Type*}
+    (G₁ : SimpleGraph U₁) (G₂ : SimpleGraph U₂) : Prop :=
+  ∀ n : ℕ, 1 ≤ n →
+  ∃ (V : Type) (H : SimpleGraph V),
+    G₁.Free H ∧
+    ∀ (c : Fin n → SimpleGraph V), H.IsEdgeColouring c →
+      ∃ i, G₂ ⊑ c i
 
-/-- Monotonicity in the number of vertices. -/
-theorem IsGraphRamsey.succ (n k l : ℕ) :
-    IsGraphRamsey n k l → IsGraphRamsey (n + 1) k l := by
-  intro h G
-  -- Restrict to the induced subgraph on the first `n` vertices.
-  let H : SimpleGraph (Fin n) := G.comap (Fin.castSuccEmb : Fin n ↪ Fin (n + 1))
-  have emb : H ↪g G := SimpleGraph.Embedding.comap (Fin.castSuccEmb : Fin n ↪ Fin (n + 1)) G
-  have embc : (Hᶜ) ↪g (Gᶜ) := (SimpleGraph.Embedding.complEquiv (G := H) (H := G)).toFun emb
-  rintro ⟨hG, hGc⟩
-  have hH : H.CliqueFree k := SimpleGraph.CliqueFree.comap (f := emb) (n := k) hG
-  have hHc : (Hᶜ).CliqueFree l := SimpleGraph.CliqueFree.comap (f := embc) (n := l) hGc
-  exact (h H) ⟨hH, hHc⟩
+/-- The **countable Ramsey escape property** for the pair $(G_1, G_2)$: every $G_1$-free
+graph `H` on a `Type`-valued vertex type has a countable edge-colouring in which every
+colour class is $G_2$-free. -/
+def HasCountableRamseyEscape {U₁ U₂ : Type*}
+    (G₁ : SimpleGraph U₁) (G₂ : SimpleGraph U₂) : Prop :=
+  ∀ (W : Type) (H : SimpleGraph W),
+    G₁.Free H →
+    ∃ (d : ℕ → SimpleGraph W),
+      H.IsEdgeColouring d ∧ ∀ j, G₂.Free (d j)
 
-/-- Symmetry in the clique / independent set sizes. -/
-theorem IsGraphRamsey.symm (n k l : ℕ) :
-    IsGraphRamsey n k l ↔ IsGraphRamsey n l k := by
-  constructor <;> intro h G
-  · simpa [IsGraphRamsey, and_comm, and_left_comm, and_assoc] using h (Gᶜ)
-  · simpa [IsGraphRamsey, and_comm, and_left_comm, and_assoc] using h (Gᶜ)
+/-- A pair $(G_1, G_2)$ is **Erdős–Hajnal exceptional** if it has both the finite Ramsey
+property and the countable Ramsey escape property. -/
+def IsErdosHajnalExceptional {U₁ U₂ : Type*}
+    (G₁ : SimpleGraph U₁) (G₂ : SimpleGraph U₂) : Prop :=
+  HasFiniteRamseyProperty G₁ G₂ ∧ HasCountableRamseyEscape G₁ G₂
 
 /--
-The (graph) Ramsey number `R(k, l)` is the least natural number `n` such that
-`IsGraphRamsey n k l` holds.
+The two-color Ramsey number `graphRamsey G H` is the minimum number of vertices `n`
+such that every 2-coloring of the edges of the complete graph on `n` vertices contains
+a copy of `G` in the first color or a copy of `H` in the second color.
+
+A 2-coloring of the complete graph on `Fin n` is represented by a graph `C` (the edges of the
+first color) and its complement `Cᶜ` (the edges of the second color).
 -/
-noncomputable def graphRamseyNumber (k l : ℕ) : ℕ :=
-  sInf {n : ℕ | IsGraphRamsey n k l}
+noncomputable def graphRamsey {α β : Type*} [Fintype α] [Fintype β]
+    (G : SimpleGraph α) (H : SimpleGraph β) : ℕ :=
+  sInf { n : ℕ | ∀ (C : SimpleGraph (Fin n)), G.IsContained C ∨ H.IsContained Cᶜ }
 
-/-- The diagonal graph Ramsey number `R(H)`: the minimum `N` such that every simple
-graph `G` on `N` vertices either contains a copy of `H` as a subgraph or its
-complement contains a copy of `H`. -/
-noncomputable def ramseyNumber {U : Type*} (H : SimpleGraph U) : ℕ :=
-  sInf {N : ℕ | ∀ (G : SimpleGraph (Fin N)),
-    H.IsContained G ∨ H.IsContained Gᶜ}
+/-- The diagonal graph Ramsey number `R(G, G)`. -/
+noncomputable def diagonalGraphRamsey {α : Type*} [Fintype α] (G : SimpleGraph α) : ℕ :=
+  graphRamsey G G
 
-/-- The classical diagonal Ramsey number `R(k) := R(K_k, K_k)`. -/
-noncomputable def diagRamseyNumber (k : ℕ) : ℕ :=
-  ramseyNumber (⊤ : SimpleGraph (Fin k))
+/-- The classical two-color Ramsey number `R(k, l) = R(K_k, K_l)`. -/
+noncomputable def classicalRamsey (k l : ℕ) : ℕ :=
+  graphRamsey (completeGraph (Fin k)) (completeGraph (Fin l))
 
-/-- The two Ramsey number definitions agree on the diagonal:
-`graphRamseyNumber k k = diagRamseyNumber k`. -/
-theorem graphRamseyNumber_self_eq_diagRamseyNumber (k : ℕ) :
-    graphRamseyNumber k k = diagRamseyNumber k := by
-  sorry
+/-- The diagonal classical Ramsey number `R(k) = R(K_k, K_k)`. -/
+noncomputable def diagonalRamsey (k : ℕ) : ℕ :=
+  classicalRamsey k k
 
-/-- `IsGraphRamsey n 2 l` holds iff `l ≤ n`: any graph on `n ≥ l` vertices
-either has an edge (2-clique) or is edgeless (complement contains `l`-clique). -/
-theorem isGraphRamsey_two_iff {n l : ℕ} :
-    IsGraphRamsey n 2 l ↔ l ≤ n := by
-  sorry
+/--
+The `k`-colour Ramsey number of a graph `G`: the least `N` such that every `k`-colouring of
+the edges of the complete graph on `Fin N` (an edge-colouring `c : Fin k → SimpleGraph (Fin N)`
+of `⊤`) contains a monochromatic copy of `G`, i.e. `G ⊑ c i` for some colour `i`.
+-/
+noncomputable def multicolourRamsey {V : Type*} (G : SimpleGraph V) (k : ℕ) : ℕ :=
+  sInf {N : ℕ | ∀ c : Fin k → SimpleGraph (Fin N),
+    (⊤ : SimpleGraph (Fin N)).IsEdgeColouring c → ∃ i, G ⊑ c i}
 
-/-- `R(2, l) = l` for all `l`. -/
-theorem graphRamseyNumber_two (l : ℕ) : graphRamseyNumber 2 l = l := by
-  sorry
+/--
+A graph `G` is **Ramsey size linear** if there exists a constant `c > 0` such that
+for all graphs `H` with `m` edges and no isolated vertices, the Ramsey number satisfies
+`R(G, H) ≤ c · m`.
+
+Note that this is about the (vertex) Ramsey number `graphRamsey G H`, not the size Ramsey
+number `sizeRamsey G H`.
+-/
+def IsRamseySizeLinear {α : Type*} [Fintype α] (G : SimpleGraph α) : Prop :=
+  ∃ c > (0 : ℝ), ∀ (n : ℕ) (H : SimpleGraph (Fin n)) [DecidableRel H.Adj],
+    (∀ v, 0 < H.degree v) →
+    (graphRamsey G H : ℝ) ≤ c * H.edgeSet.ncard
+
+/--
+The `k`-colour Ramsey number `multicolourGraphRamsey k G` is the minimum number of vertices `n`
+such that every `k`-colouring of the edges of the complete graph on `n` vertices contains a
+monochromatic copy of `G`.
+
+A `k`-colouring of the edges of the complete graph on `Fin n` is a `TopEdgeLabeling (Fin n) (Fin k)`,
+and `C.labelGraph i` is the graph formed by the edges of colour `i`. For `k = 2` this agrees with
+`diagonalGraphRamsey`.
+-/
+noncomputable def multicolourGraphRamsey {α : Type*} [Fintype α] (k : ℕ) (G : SimpleGraph α) : ℕ :=
+  sInf {n : ℕ | ∀ C : TopEdgeLabeling (Fin n) (Fin k), ∃ i, G.IsContained (C.labelGraph i)}
 
 end SimpleGraph

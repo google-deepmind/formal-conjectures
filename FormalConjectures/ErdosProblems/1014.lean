@@ -13,64 +13,58 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 1014
 
-See also problems [544](https://www.erdosproblems.com/544) and
-[1030](https://www.erdosproblems.com/1030).
-
 *References:*
 - [erdosproblems.com/1014](https://www.erdosproblems.com/1014)
-- [Er71] Erdős, P., _Some unsolved problems in graph theory and combinatorial analysis_.
-  Combinatorial Mathematics and its Applications (Proc. Conf., Oxford, 1969) (1971), 97–109.
+- [Er71] Erdős, P., Some unsolved problems in graph theory and combinatorial analysis. Combinatorial
+  Mathematics and its Applications (Proc. Conf., Oxford, 1969) (1971), 97-109.
+- [OpenAI26] *On the ratio of $R(k,\ell)$ and $R(k,\ell+1)$*, proof due to an internal model at
+  OpenAI (2026).
+  https://cdn.openai.com/pdf/6dc7175d-d9e7-4b8d-96b8-48fe5798cd5b/Ramsey.pdf
 -/
 
-open Filter SimpleGraph
+@[expose] public section
+
+open Filter
 
 open scoped Topology
 
 namespace Erdos1014
 
-/--
-Erdős Problem 1014 [Er71, p.99]:
+local notation "R(" k ", " l ")" => SimpleGraph.classicalRamsey k l
 
-For fixed $k \geq 3$,
-$$\lim_{l \to \infty} R(k, l+1) / R(k, l) = 1,$$
-where $R(k, l)$ is the Ramsey number.
+set_option linter.style.formal_proof_palomar false in
+/--
+Let $R(k,l)$ be the Ramsey number, so the minimal $n$ such that every graph on at least $n$
+vertices contains either a $K_k$ or an independent set on $l$ vertices.
+
+Prove, for fixed $k\geq 3$, that
+$$\lim_{l\to \infty}\frac{R(k,l+1)}{R(k,l)}=1.$$
+
+This has been
+[solved](https://cdn.openai.com/pdf/6dc7175d-d9e7-4b8d-96b8-48fe5798cd5b/Ramsey.pdf)
+by an internal model at OpenAI.
 -/
-@[category research open, AMS 5]
-theorem erdos_1014 (k : ℕ) (hk : k ≥ 3) :
-    Tendsto (fun l : ℕ =>
-      (graphRamseyNumber k (l + 1) : ℝ) / (graphRamseyNumber k l : ℝ))
-      atTop (nhds 1) := by
+@[category research solved, AMS 5, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos1014.lean"]
+theorem erdos_1014 : ∀ k : ℕ, 3 ≤ k →
+    Tendsto (fun l : ℕ ↦ (R(k, l + 1) : ℝ) / (R(k, l) : ℝ)) atTop (𝓝 1) := by
   sorry
 
 /--
-The $k = 3$ case of Erdős Problem 1014 [Er71]:
-
-$$\lim_{l \to \infty} R(3, l+1) / R(3, l) = 1.$$
-
-This is already open.
+That proof in fact shows that
+$$R(k,l+1)\leq (1+O(l^{-c/k^2}))R(k,l)$$
+for some constant $c>0$.
 -/
-@[category research open, AMS 5]
-theorem erdos_1014.variants.k_eq_3 :
-    Tendsto (fun l : ℕ =>
-      (graphRamseyNumber 3 (l + 1) : ℝ) / (graphRamseyNumber 3 l : ℝ))
-      atTop (nhds 1) := by
-  sorry
-
-/--
-The $k = 2$ case of Erdős Problem 1014: $R(2, l+1) / R(2, l) \to 1$, since
-$R(2, l) = l$ for all $l$.
--/
-@[category undergraduate, AMS 5]
-theorem erdos_1014.variants.k_eq_2 :
-    Tendsto (fun l : ℕ =>
-      (graphRamseyNumber 2 (l + 1) : ℝ) / (graphRamseyNumber 2 l : ℝ))
-      atTop (nhds 1) := by
+@[category research solved, AMS 5]
+theorem erdos_1014.variants.upper_bound :
+    ∃ c : ℝ, 0 < c ∧ ∀ k : ℕ, 3 ≤ k → ∃ C : ℝ, ∀ᶠ l : ℕ in atTop,
+      (R(k, l + 1) : ℝ) ≤ (1 + C * (l : ℝ) ^ (-c / (k : ℝ) ^ 2)) * (R(k, l) : ℝ) := by
   sorry
 
 end Erdos1014
