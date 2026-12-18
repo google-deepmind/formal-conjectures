@@ -42,7 +42,8 @@ set), $G^c$ is the complement of $G$, $\mathrm{SW}(H)$ is the Szekeres–Wilf nu
 minimum degree of a subgraph of $H$), $B$ is the set of vertices of maximum eccentricity, $N[B]$ is
 the closed neighbourhood of $B$, and $c(H)$ is the number of connected components of $H$.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000038"]
 theorem conjecture434d (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
     (hn : 3 < Fintype.card α) :
     let B := maxEccentricityVertices G
