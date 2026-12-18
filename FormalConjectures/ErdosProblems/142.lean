@@ -79,4 +79,60 @@ theorem erdos_142.variants.three : (fun N => (r 3 N : ℝ)) ~[atTop] erdos_142.v
     := by
   sorry
 
+def erdos_142.variants.elementary.answer (k : ℕ) : Real.ExpLogExpr := sorry
+
+/--
+Proposed refinement of [Erdős Problem #142](https://www.erdosproblems.com/latex/142):
+prove an elementary exponential-logarithmic asymptotic formula for $r_k(N)$ ($k \ge 3$),
+imposing the additional condition relative to the original problem that the answer be
+represented by an eventually well-defined syntactic expression in `Real.ExpLogExpr`
+(ruling out both self-referential lookup functions such as $f_k(N) = r_k(N)$ and
+oscillatory negative-base evaluations of `Real.rpow`).
+-/
+@[category research open, question value, AMS 11]
+theorem erdos_142.variants.elementary (k : ℕ) (hk : 3 ≤ k) :
+    (erdos_142.variants.elementary.answer k).EventuallyWellDefined ∧
+      (fun N => (r k N : ℝ)) ~[atTop]
+        (fun N => (erdos_142.variants.elementary.answer k).eval (N : ℝ)) := by
+  sorry
+
+def erdos_142.variants.elementary_isTheta.answer (k : ℕ) : Real.ExpLogExpr := sorry
+
+/--
+Proposed refinement of [Erdős Problem #142](https://www.erdosproblems.com/latex/142):
+determine the order of magnitude of $r_k(N)$ ($k \ge 3$) via an eventually well-defined
+elementary exponential-logarithmic expression in `Real.ExpLogExpr` (an extra syntactic
+condition relative to the original problem).
+-/
+@[category research open, question value, AMS 11]
+theorem erdos_142.variants.elementary_isTheta (k : ℕ) (hk : 3 ≤ k) :
+    (erdos_142.variants.elementary_isTheta.answer k).EventuallyWellDefined ∧
+      (fun N => (r k N : ℝ)) =Θ[atTop]
+        (fun N => (erdos_142.variants.elementary_isTheta.answer k).eval (N : ℝ)) := by
+  sorry
+
+def erdos_142.variants.three_elementary.answer : Real.ExpLogExpr := sorry
+
+/--
+Proposed refinement of [Erdős Problem #142](https://www.erdosproblems.com/latex/142):
+prove an elementary exponential-logarithmic asymptotic formula for $r_3(N)$ via an
+eventually well-defined expression in `Real.ExpLogExpr` (an extra syntactic condition
+relative to the original problem).
+-/
+@[category research open, question value, AMS 11]
+theorem erdos_142.variants.three_elementary :
+    erdos_142.variants.three_elementary.answer.EventuallyWellDefined ∧
+      (fun N => (r 3 N : ℝ)) ~[atTop]
+        (fun N => erdos_142.variants.three_elementary.answer.eval (N : ℝ)) := by
+  sorry
+
+/--
+Sanity test: the Behrend shape $N \exp(-c (\log N)^{1/2})$ is expressible in `Real.ExpLogExpr`.
+-/
+@[category test, AMS 11]
+theorem erdos_142.test_behrend_expressible (c : ℚ) (N : ℕ) :
+    (Real.ExpLogExpr.subexpTemplate c (1 / 2)).eval (N : ℝ) =
+      (N : ℝ) * Real.exp (-(c : ℝ) * (Real.log (N : ℝ)) ^ ((1 / 2 : ℚ) : ℝ)) := by
+  simp
+
 end Erdos142
