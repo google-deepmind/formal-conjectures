@@ -86,4 +86,21 @@ theorem conjecture (R : ℕ) (hR : 5 < R) (hrec : IsDifferenceRecord R) :
     IsGreaterTwinPrime R := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
+/--
+A local form of the mechanism of Shevelev [arXiv:0911.5478](https://arxiv.org/abs/0911.5478), who
+derives the conjecture from the unproved observation that the last stretch before each main
+increment contains no other increment. Let $n_0 \ge 1$ be an index with $a(n_0) = n_0 + 1 + u$,
+$u$ odd, $u \ge 5$ and $n_0 < u + 4$, and let $n_1$ be the first index after $n_0$ with
+$d(n_1) > 1$. If $(n_1 - n_0)^2 > 4(u + 2)$, then $d(n_1) = u + 2$, $n_1 = u + 4$, and $d(n_1)$
+is the greater of a pair of twin primes.-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/QuantQJ/a166944-lean/blob/de95a7f29f70a3fe4a5621f39541a43427faecd6/FormalConjecturesVariant.lean#L59"]
+theorem conjecture.variants.twin_of_gap {n₀ n₁ u : ℕ} (h₀ : 1 ≤ n₀)
+    (hval : a n₀ = n₀ + 1 + u) (hodd : Odd u) (hu : 5 ≤ u) (hroom : n₀ < u + 4)
+    (hlt : n₀ < n₁) (hflat : ∀ m, n₀ < m → m < n₁ → d m = 1) (hjump : 1 < d n₁)
+    (hgap : 4 * (u + 2) < (n₁ - n₀) ^ 2) :
+    d n₁ = u + 2 ∧ n₁ = u + 4 ∧ IsGreaterTwinPrime (d n₁) := by
+  sorry
+
 end OeisA166944
