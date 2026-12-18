@@ -60,19 +60,16 @@ theorem le_runningMax (h : ℕ → ℝ) {d D : ℕ} (hd : 1 ≤ d) (hdD : d ≤ 
   rw [runningMax, dite_eq_left (hd.trans hdD)]
   exact le_sup' h (mem_Icc.mpr ⟨hd, hdD⟩)
 
-/-- The admissible discrepancy bounds, to be characterized. -/
-def erdos_177.answer : Set (ℕ → ℝ) := sorry
-
 /--
-Determine the possible bounds $h(d)$ for which there is a function
-$f : \mathbb{N} \to \{-1,1\}$ whose sum on every finite arithmetic progression
-of common difference $d \ge 1$ has absolute value at most $h(d)$.
+Can the discrepancy of a sign sequence on every finite arithmetic progression
+with common difference $d$ be bounded by $O(\sqrt d)$?
 
-The answer describes the admissible bounds. It does not assume that one admissible
-bound is minimal up to constant factors.
+This asks whether the square-root endpoint is attainable, not whether $1/2$
+is the infimum of achievable exponents.
 -/
-@[category research open, question value, AMS 5 11]
-theorem erdos_177 : {h : ℕ → ℝ | IsAdmissible h} = erdos_177.answer := by
+@[category research open, question, AMS 5 11]
+theorem erdos_177 : answer(sorry) ↔
+    ∃ h, IsAdmissible h ∧ h =O[atTop] (fun d : ℕ => Real.sqrt d) := by
   sorry
 
 /-- Cantor, Erdős, Schreiber and Straus [Er66]: $h(d) \ll d!$ is possible.
