@@ -30,7 +30,7 @@ players have a winning strategy.
 Gadouleau and Georgiou proved $\mathrm{HG}(K_{n,n}) \le n + 1$, which is tight for $n = 1, 2$.
 He, Ido and Przybocki proved $\mathrm{HG}(K_{3,3}) = 3$ and conjectured
 $\mathrm{HG}(K_{n,n}) \le n$ for all $n \ge 3$. Ranđelović proved the conjecture for all
-sufficiently large $n$.
+sufficiently large $n$. The case $n = 4$, $\mathrm{HG}(K_{4,4}) = 4$, has a Lean proof [K44].
 
 *References:*
 * [HIP20] [arxiv/2010.13249](https://arxiv.org/abs/2010.13249)
@@ -42,6 +42,8 @@ sufficiently large $n$.
 * [Ra26] [arxiv/2611.38352](https://arxiv.org/abs/2611.38352)
   **Sublinear Bounds for Hat Guessing Numbers on Bipartite Graphs and Directed Blow-ups**
   by *Žarko Ranđelović*
+* [K44] [recurshawn/hat-guessing-k44](https://github.com/recurshawn/hat-guessing-k44/tree/983c3dede09825dd64d6f421896d148e02f6583c),
+  a Lean 4 proof that $\mathrm{HG}(K_{4,4}) = 4$. The upper bound relies on `native_decide`.
 -/
 
 @[expose] public section
@@ -85,6 +87,14 @@ $\mathrm{HG}(K_{n,n}) \le (1 + o(1)) n / \log \log n$. -/
 @[category research solved, AMS 5 91]
 theorem hatGuessingNumber_completeBipartiteGraph_le_of_large :
     ∃ N, ∀ n ≥ N, hatGuessingNumber (completeBipartiteGraph (Fin n) (Fin n)) ≤ n := by
+  sorry
+
+/-- The case $n = 4$ of the conjecture, with equality: $\mathrm{HG}(K_{4,4}) = 4$ [K44]. The
+winning strategy with $4$ colours is checked by the kernel; the bound $\le 4$ relies on four
+`native_decide` checks, so there is no Palomar entry yet. -/
+@[category research solved, AMS 5 91]
+theorem hatGuessingNumber_completeBipartiteGraph_four :
+    hatGuessingNumber (completeBipartiteGraph (Fin 4) (Fin 4)) = 4 := by
   sorry
 
 end Arxiv.«2010.13249»
