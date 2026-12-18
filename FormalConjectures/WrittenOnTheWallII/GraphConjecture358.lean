@@ -1,0 +1,62 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+module
+
+public import FormalConjecturesUtil
+
+/-!
+# Written on the Wall II - Conjecture 358
+
+*Reference:*
+[E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+
+The register (checked 11 December 2026) lists this conjecture as closed by a counterexample.
+-/
+
+@[expose] public section
+
+namespace WrittenOnTheWallII.GraphConjecture358
+
+open SimpleGraph
+
+open scoped Classical in
+/--
+WOWII [Conjecture 358](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+claims that for a tree $T$ on $n > 2$ vertices,
+$$\gamma_t(T) \ge \frac{1}{2} \mathrm{ecc}(C) + \mathrm{isolates}(\langle S \rangle),$$
+where $\gamma_t(T)$ is the total domination number, $C$ is the center, $\mathrm{ecc}(C)$ is the
+largest distance from a vertex outside $C$ to $C$, $S$ is the set of support vertices (the vertices
+adjacent to a leaf), and $\mathrm{isolates}(\langle S \rangle)$ is the number of vertices of $S$
+with no neighbour in $S$.
+
+The claim is false. Take the path $x_1 \dots x_{15}$ and add a leaf at each of $x_4$, $x_7$, $x_9$
+and $x_{12}$ ($19$ vertices). Here $\gamma_t = 9$, the center is $\{x_8\}$, and
+$\mathrm{ecc}(C) = 7$.
+The support vertices $x_2, x_4, x_7, x_9, x_{12}, x_{14}$ are pairwise non-adjacent, so the
+right side is $7/2 + 6 = 19/2$.
+-/
+@[category research solved, AMS 5]
+theorem conjecture358 :
+    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
+      G.IsTree → 2 < Fintype.card α →
+      let C := Finset.univ.filter fun v => v ∈ G.center
+      let eccC := (Finset.univ.filter fun v => v ∉ C).sup fun v =>
+        sInf {d | ∃ x ∈ C, G.dist x v = d}
+      let S := Finset.univ.filter fun v => ∃ u, G.Adj v u ∧ G.degree u = 1
+      (eccC : ℝ) / 2 + (S.filter fun v => ∀ u ∈ S, ¬ G.Adj v u).card ≤ G.totalDominationNumber := by
+  sorry
+
+end WrittenOnTheWallII.GraphConjecture358
