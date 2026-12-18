@@ -88,7 +88,8 @@ theorem a_4 : a 4 = 12 := by
   have small : ∀ k : ℕ, k < 12 → 0 < k → v k = v 0 → v (1 + k) ≠ v 1 := by decide +kernel
   exact le_of_not_gt fun hlt => small k hlt hk (by simpa using h 0) (by simpa using h 1)
 
-@[category test, AMS 11]
+@[category test, AMS 11, formal_proof using lean4 at
+  "https://github.com/ahrazzle/formal-conjectures/blob/245b73d7683c87fba16ecc23ca29d9ec069e91c7/FormalConjectures/OEIS/54767.lean"]
 theorem a_5 : a 5 = 781 := by
   sorry
 
