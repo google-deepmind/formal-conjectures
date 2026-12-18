@@ -52,11 +52,6 @@ of `G` contains a nonempty zero-sum subset. -/
 noncomputable def olsonConstant (G : Type*) [AddCommGroup G] : ℕ :=
   sInf {k : ℕ | ∀ A : Finset G, A.card = k → ¬ IsZeroSumFree A}
 
-/-- The set $\mathcal{E} = \{25 s (s + 1) / 2 : s \ge 1, s \equiv 1, 2 \pmod{4}\}$ of exceptional
-orders. -/
-def exceptionalOrders : Set ℕ :=
-  {m | ∃ s : ℕ, 1 ≤ s ∧ (s % 4 = 1 ∨ s % 4 = 2) ∧ m = 25 * (s * (s + 1) / 2)}
-
 /--
 Erdős conjectured that every subset of a finite abelian group $G$ with at least $\sqrt{2|G|}$
 elements contains a nonempty zero-sum subset.
@@ -76,9 +71,5 @@ theorem subocz_conjecture :
     ∀ (G : Type) [AddCommGroup G] [Fintype G],
       olsonConstant G ≤ olsonConstant (ZMod (Fintype.card G)) := by
   sorry
-
-/-- The threshold $k_0 = \lceil \sqrt{2n}\rceil$. -/
-noncomputable def threshold (n : ℕ) : ℕ :=
-  ⌈Real.sqrt (2 * n)⌉₊
 
 end Arxiv.«2612.03591»
