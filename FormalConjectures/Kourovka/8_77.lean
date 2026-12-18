@@ -35,11 +35,12 @@ Such graphs are known for $k=5$ and $k=10$, their automorphism groups are primit
 groups of rank 3.
 
 A strongly regular graph has finitely many vertices, so it is enough to look at graphs on
-`Fin n`. The examples for $k=5$ and $k=10$ are the Clebsch graph and the Gewirtz graph.
+`Fin n`. Mathlib's `SimpleGraph.IsSRGWith` also holds for the empty graph with any $k$, so $n > 0$
+is required. The examples for $k=5$ and $k=10$ are the Clebsch graph and the Gewirtz graph.
 -/
 @[category research open, question, AMS 5]
 theorem kourovka_8_77 :
-    ∃ (n k : ℕ) (G : SimpleGraph (Fin n)) (_ : DecidableRel G.Adj), 10 < k ∧
+    ∃ (n k : ℕ) (G : SimpleGraph (Fin n)) (_ : DecidableRel G.Adj), 0 < n ∧ 10 < k ∧
       G.IsSRGWith n k 0 2 := by
   sorry
 
