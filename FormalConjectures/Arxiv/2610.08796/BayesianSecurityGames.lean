@@ -32,6 +32,8 @@ these marginals can be converted in polynomial time to a sparse mixture of legal
 *References:*
 - Vincent Conitzer, *Computing Bayes–Nash equilibrium in simple security games*,
   [§1](https://arxiv.org/pdf/2610.08796#page=1).
+- Shiva Kintali, *A polynomial time algorithm for computing exact equilibria in Bayesian simple
+  security games*, [Theorem 1.1](https://shivakintali.github.io/papers/SecurityGames.pdf#page=2).
 - Joshua Letchford and Vincent Conitzer, *Solving Security Games on Graphs via Marginal
   Probabilities*. [Paper](https://cdn.aaai.org/ojs/8688/8688-13-12216-1-2-20201228.pdf).
 -/
@@ -107,9 +109,16 @@ def IsBayesNash (g : GameInput) (e : EquilibriumOutput) : Prop :=
 
 end GameInput
 
-/-- Can one deterministic polynomial-time algorithm compute an exact Bayes–Nash equilibrium
-for every Bayesian simple security game? -/
-@[category research open, question, AMS 68 91]
+/--
+Can one deterministic polynomial-time algorithm compute an exact Bayes–Nash equilibrium
+for every Bayesian simple security game?
+
+Kintali's Theorem 1.1 answers yes for explicitly listed rational inputs. The algorithm returns
+a rational defender lottery and conditional attack probabilities for every type. Summing the
+lottery probabilities over allocations that cover each target gives the coverage marginals
+used here.
+-/
+@[category research solved, question, AMS 68 91]
 theorem exists_isPolyTime_bayesNash :
     ∃ solve : GameInput → EquilibriumOutput,
       IsPolyTime solve ∧ ∀ (g : GameInput), g.Valid → g.IsBayesNash (solve g) := by
