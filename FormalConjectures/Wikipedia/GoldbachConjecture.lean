@@ -51,13 +51,13 @@ as $m \to \infty$.
 -/
 @[category research open, AMS 11]
 theorem extendedGoldbach :
-    (fun m : ℕ =>
+    Asymptotics.IsEquivalent Filter.atTop
+      (fun m : ℕ =>
         (((Finset.Icc 2 (2 * m)).filter fun p => p.Prime ∧ (2 * m - p).Prime).card : ℝ))
-      ~[Filter.atTop]
-    (fun m : ℕ =>
-      2 * twinPrimeConstant *
-        (∏ p ∈ m.primeFactors.filter (fun p : ℕ => 2 < p), ((p : ℝ) - 1) / ((p : ℝ) - 2)) *
-        (2 * m : ℝ) / (Real.log (2 * m : ℝ)) ^ 2) := by
+      (fun m : ℕ =>
+        2 * twinPrimeConstant *
+          (∏ p ∈ m.primeFactors.filter (fun p : ℕ => 2 < p), ((p : ℝ) - 1) / ((p : ℝ) - 2)) *
+          (2 * m : ℝ) / (Real.log (2 * m : ℝ)) ^ 2) := by
   sorry
 
 end GoldbachConjecture
