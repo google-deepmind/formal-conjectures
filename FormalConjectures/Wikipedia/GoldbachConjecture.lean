@@ -32,9 +32,32 @@ namespace GoldbachConjecture
 /--
 Can every even integer greater than 2 be written as the sum of two primes?
 -/
-@[category research open, question, AMS 11]
+@[category research open, AMS 11]
 theorem goldbach :
     ∀ n : ℕ, 2 < n → Even n → ∃ p q, Prime p ∧ Prime q ∧ n = p + q := by
+  sorry
+
+/--
+The twin prime constant $C_2 = \prod_{p > 2} (1 - 1/(p - 1)^2)$.
+-/
+noncomputable def twinPrimeConstant : ℝ :=
+  ∏' p : ℕ, if p.Prime ∧ 2 < p then 1 - 1 / ((p : ℝ) - 1) ^ 2 else 1
+
+/--
+**The extended Goldbach conjecture** (Hardy and Littlewood 1923, Conjecture A): the number of
+ordered pairs of primes with $p + q = 2m$ is asymptotic to
+$2 C_2 \prod_{p \mid m,\ p > 2} \frac{p - 1}{p - 2} \cdot \frac{2m}{(\log(2m))^2}$
+as $m \to \infty$.
+-/
+@[category research open, AMS 11]
+theorem extendedGoldbach :
+    (fun m : ℕ =>
+        (((Finset.Icc 2 (2 * m)).filter fun p => p.Prime ∧ (2 * m - p).Prime).card : ℝ))
+      ~[Filter.atTop]
+    (fun m : ℕ =>
+      2 * twinPrimeConstant *
+        (∏ p ∈ m.primeFactors.filter (fun p : ℕ => 2 < p), ((p : ℝ) - 1) / ((p : ℝ) - 2)) *
+        (2 * m : ℝ) / (Real.log (2 * m : ℝ)) ^ 2) := by
   sorry
 
 end GoldbachConjecture
