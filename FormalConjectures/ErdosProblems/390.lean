@@ -39,14 +39,20 @@ integers greater than n, the largest of which is `f n`. -/
 noncomputable def f (n : ℕ) : ℕ := sInf {m : ℕ | ∃ k, ∃ f : ℕ → ℕ, StrictMono f ∧
   n < f 0 ∧ f (k - 1) = m ∧ ∏ i < k, f i = n !}
 
+set_option linter.style.formal_proof_palomar false in
 /-- `f n - 2 * n = θ (n / log n)`. This is proved in [EGS82]. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/miraleung/formal-conjectures-proofs/blob/61b7ac19cb58ad14364a0a8b0454f5fdb9ced2c1/erdos-390/Solution.lean"]
 theorem erdos_390.variants.theta :
     (fun n => f n - 2 * n : ℕ → ℝ) =Θ[atTop] (fun n => n / log (n : ℝ)) := by
   sorry
 
-/-- Does there exists a constant `c` such that `f n - 2 * n ~ c * (n / log n)`? -/
-@[category research open, question, AMS 11]
+set_option linter.style.formal_proof_palomar false in
+/-- Does there exist a constant `c` such that `f n - 2 * n ~ c * (n / log n)`?
+
+The answer is yes, with `c = 4029639598 / 25970038185`. -/
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://github.com/miraleung/formal-conjectures-proofs/blob/61b7ac19cb58ad14364a0a8b0454f5fdb9ced2c1/erdos-390/Solution.lean"]
 theorem erdos_390 :
     ∃ c,
       (fun n => f n - 2 * n : ℕ → ℝ) ~[atTop] (fun n => c * n / log (n : ℝ)) := by
