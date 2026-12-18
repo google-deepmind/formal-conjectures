@@ -248,6 +248,28 @@ class ScanLeanContentTest(unittest.TestCase):
         )
         self.assertEqual(scan_lean_content(multiline, "43"), "formally solved")
 
+    def test_ignores_attribute_and_bracket_syntax_in_comments(self):
+        inter_attr = (
+            "@[simp] -- Previously @[category research open]\n"
+            "@[category research solved, AMS 5]\n"
+            "theorem erdos_42 : True := by trivial\n"
+        )
+        self.assertEqual(scan_lean_content(inter_attr, "42"), "solved")
+
+        closing_bracket_in_comment = (
+            "@[category research solved, -- closing ]\n"
+            "  AMS 5]\n"
+            "theorem erdos_42 : True := by trivial\n"
+        )
+        self.assertEqual(scan_lean_content(closing_bracket_in_comment, "42"), "solved")
+
+        nested_block = (
+            "/- outer /- @[category research open] -/ [still comment] -/\n"
+            '@[category research solved, formal_proof using lean4 at "https://example.com/--]"]\n'
+            "theorem erdos_44 : True := by trivial\n"
+        )
+        self.assertEqual(scan_lean_content(nested_block, "44"), "formally solved")
+
 
 if __name__ == "__main__":
     unittest.main()

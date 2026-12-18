@@ -29,12 +29,11 @@ ERDOS_DIR = os.path.join(
     "ErdosProblems",
 )
 
-# Matches one or more @[...] attribute blocks (possibly multiline or followed by
-# an inline comment) immediately before an erdos theorem/lemma declaration.
+# Matches one or more @[...] attribute blocks (possibly multiline) immediately
+# before an erdos theorem/lemma declaration, after comments are stripped.
 # Note: 'formally solved' is no longer a valid category value.
 ATTR_THEN_DECL = re.compile(
-    r'((?:@\[(?:"[^"\\]*(?:\\.[^"\\]*)*"|[^\]"])*\]'
-    r"(?:[ \t]*--[^\n]*)?\s+)+)"
+    r'((?:@\[(?:"[^"\\]*(?:\\.[^"\\]*)*"|[^\]"])*\]\s+)+)'
     r"(?:(?:private|protected|noncomputable)\s+)*"
     r"(?:theorem|lemma)\s+erdos_?(\d+)([\w.']*)(?=[\s:(])",
     re.MULTILINE,
@@ -43,11 +42,8 @@ ATTR_THEN_DECL = re.compile(
 # Matches a single @[...] attribute block (allowing multiline content and strings).
 ATTR_BLOCK = re.compile(r'@\[((?:"[^"\\]*(?:\\.[^"\\]*)*"|[^\]"])*)\]')
 
-# Strips quoted strings and Lean comments before scanning attribute entries.
-STRINGS_AND_COMMENTS = re.compile(
-    r'"[^"\\]*(?:\\.[^"\\]*)*"|--[^\n]*|/-.*?-/',
-    re.DOTALL,
-)
+# Strips quoted strings before scanning attribute entries.
+QUOTED_STRING = re.compile(r'"[^"\\]*(?:\\.[^"\\]*)*"', re.DOTALL)
 
 # Matches an actual `category research (open|solved)` attribute entry.
 RESEARCH_CATEGORY = re.compile(r"\s*category\s+research\s+(open|solved)\s*")
@@ -145,10 +141,57 @@ def is_variant(suffix):
     return ".variants." in suffix
 
 
+def strip_lean_comments(content):
+    """Replace Lean line and block comments with whitespace while preserving strings."""
+    out = []
+    i = 0
+    n = len(content)
+    while i < n:
+        if content[i] == '"':
+            j = i + 1
+            while j < n:
+                if content[j] == "\\":
+                    j += 2
+                elif content[j] == '"':
+                    j += 1
+                    break
+                else:
+                    j += 1
+            out.append(content[i:j])
+            i = j
+        elif content.startswith("--", i):
+            j = content.find("\n", i + 2)
+            out.append(" ")
+            if j == -1:
+                break
+            out.append("\n")
+            i = j + 1
+        elif content.startswith("/-", i):
+            depth = 1
+            i += 2
+            has_newline = False
+            while i < n and depth > 0:
+                if content.startswith("/-", i):
+                    depth += 1
+                    i += 2
+                elif content.startswith("-/", i):
+                    depth -= 1
+                    i += 2
+                else:
+                    if content[i] == "\n":
+                        has_newline = True
+                    i += 1
+            out.append("\n" if has_newline else " ")
+        else:
+            out.append(content[i])
+            i += 1
+    return "".join(out)
+
+
 def extract_research_category(attr_header):
     """Extract 'open' or 'solved' from actual @[...] entries in an attribute header."""
     for block in ATTR_BLOCK.finditer(attr_header):
-        cleaned = STRINGS_AND_COMMENTS.sub("", block.group(1))
+        cleaned = QUOTED_STRING.sub("", block.group(1))
         for entry in cleaned.split(","):
             cat_match = RESEARCH_CATEGORY.fullmatch(entry)
             if cat_match:
@@ -166,12 +209,13 @@ def scan_lean_content(content, file_number):
     A problem is 'formally solved' if its category is 'solved' and it has a
     @[formal_proof ...] attribute.
     """
-    has_formal_proof = bool(FORMAL_PROOF_ATTR.search(content))
+    stripped = strip_lean_comments(content)
+    has_formal_proof = bool(FORMAL_PROOF_ATTR.search(stripped))
 
     main_categories = []
     has_exact_main = False
     exact_main_cat = None
-    for m in ATTR_THEN_DECL.finditer(content):
+    for m in ATTR_THEN_DECL.finditer(stripped):
         if m.group(2) != file_number:
             continue
         cat = extract_research_category(m.group(1))
