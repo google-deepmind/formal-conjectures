@@ -97,6 +97,59 @@ theorem implies_riemannHypothesis :
   aesop (add simp [DirichletCharacter.isPrimitive_one_level_one, trivialZeros,
     RiemannHypothesis, riemannZeta_one_ne_zero])
 
+/-- The **Generalized Riemann Hypothesis for all Dirichlet characters**, in the critical strip:
+for every Dirichlet character $\chi$, primitive or not, every zero of $L(\chi, s)$ with
+$0 < \operatorname{Re}(s) < 1$ has real part $\frac{1}{2}$.
+
+This is the form in which the Lean proof linked from `generalized_riemann_hypothesis` states
+GRH (`LFunction_eq_zero_re` in
+[`src/Main.lean`](https://github.com/leanprover-community/riemann-hypothesis/blob/d27f71347abceb76cd37dc8a5fccbe556ec2be90/src/Main.lean#L51)).
+It follows from `generalized_riemann_hypothesis` (see `variants.strip_of_primitive`). For an
+imprimitive $\chi$ the restriction to the strip cannot be dropped (see `variants.not_primitive`). -/
+@[category research solved, AMS 11]
+theorem generalized_riemann_hypothesis.variants.strip (q : ℕ) [NeZero q]
+    (χ : DirichletCharacter ℂ q) (s : ℂ) (hs₀ : 0 < s.re) (hs₁ : s.re < 1)
+    (hs : χ.LFunction s = 0) : s.re = 1 / 2 := by
+  sorry
+
+/-- GRH for primitive characters gives GRH in the critical strip for all characters. A Dirichlet
+$L$-function differs from that of its primitive character by Euler factors
+$1 - \chi'(p) p^{-s}$, which do not vanish for $\operatorname{Re}(s) > 0$, and the trivial zeros
+are not in the strip. -/
+@[category test, AMS 11]
+theorem generalized_riemann_hypothesis.variants.strip_of_primitive
+    (h : type_of% generalized_riemann_hypothesis) :
+    type_of% generalized_riemann_hypothesis.variants.strip := by
+  intro q _ χ s hs₀ hs₁ hs
+  have : NeZero χ.conductor := ⟨χ.conductor_ne_zero⟩
+  have hs1 : s ≠ 1 := by rintro rfl; simp at hs₁
+  refine h _ _ χ.primitiveCharacter_isPrimitive s
+    (DirichletCharacter.LFunction_primitiveCharacter_eq_zero hs hs₀ hs1) ?_
+  rintro ⟨m, hm, rfl⟩
+  have hm0 : m ≤ 0 := by
+    unfold trivialZeros at hm
+    split_ifs at hm <;> obtain ⟨n, rfl⟩ := hm <;> omega
+  rw [Complex.intCast_re] at hs₀
+  exact absurd hs₀ (not_lt.mpr (by exact_mod_cast hm0))
+
+/-- The hypothesis that $\chi$ is primitive cannot be dropped from
+`generalized_riemann_hypothesis`. For the trivial character $\chi$ mod $2$,
+$L(\chi, s) = (1 - 2^{-s}) \zeta(s)$ vanishes at $s = 2 \pi i / \log 2$. This zero is not in
+`trivialZeros χ` and has real part $0$. -/
+@[category test, AMS 11]
+theorem generalized_riemann_hypothesis.variants.not_primitive :
+    ∃ (χ : DirichletCharacter ℂ 2) (s : ℂ), χ.LFunction s = 0 ∧
+      s ∉ Int.cast '' trivialZeros χ ∧ s.re ≠ 1 / 2 := by
+  have hre : (2 * Real.pi * Complex.I / Real.log 2).re = 0 := by
+    rw [Complex.div_ofReal_re]; simp
+  refine ⟨1, _, DirichletCharacter.LFunction_one_two_eq_zero, ?_, by rw [hre]; norm_num⟩
+  rintro ⟨m, -, hm⟩
+  have him := congrArg Complex.im hm
+  rw [Complex.intCast_im, Complex.div_ofReal_im] at him
+  have h2 : 0 < 2 * Real.pi / Real.log 2 := div_pos (by positivity) (Real.log_pos one_lt_two)
+  norm_num at him
+  linarith
+
 end GRH
 
 namespace ERH
