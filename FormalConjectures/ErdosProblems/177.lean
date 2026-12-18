@@ -68,7 +68,7 @@ This asks whether the square-root endpoint is attainable, not whether $1/2$
 is the infimum of achievable exponents.
 -/
 @[category research open, question, AMS 5 11]
-theorem erdos_177 : answer(sorry) ↔
+theorem erdos_177 :
     ∃ h, IsAdmissible h ∧ h =O[atTop] (fun d : ℕ => Real.sqrt d) := by
   sorry
 
