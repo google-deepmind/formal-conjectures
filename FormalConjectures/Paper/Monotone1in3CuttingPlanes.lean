@@ -20,17 +20,15 @@ public import FormalConjecturesUtil
 /-!
 # Cutting Planes Immunity Barriers for Expanding Monotone 1-in-3 SAT
 
-This file formalises sharp local and global Gomory–Chvátal Cutting Planes immunity conjectures
+This file formalises sharp local Gomory–Chvátal Cutting Planes immunity conjectures
 for high-girth expanding Monotone 1-in-3 SAT formulas ($x_a + x_b + x_c = 1$).
 
 In *Its Map*, constructive Rainbow 3-Coloring proves arbitrary-rank Cutting Planes immunity
 at the uniform fractional point $x^* = \mathbf{1}/3$ for every duplicate-free, distinct-variable,
 Berge-2-cycle-free ($g_{\mathrm{hyp}} \ge 3$) formula with all-subsets vertex expansion
-$|V(S')| \ge \frac{9}{5}|S'|$. The three open problems below ask:
+$|V(S')| \ge \frac{9}{5}|S'|$. The two open problems below ask:
 1. Whether the sharp expansion threshold drops to $\beta > \frac{7}{4}$ for $g_{\mathrm{hyp}} \ge 3$.
 2. Whether the sharp expansion threshold drops to $\beta > \frac{5}{3}$ for $g_{\mathrm{hyp}} \ge 4$.
-3. Whether local $(r, \frac{9}{5})$-vertex expansion lifts to a global $\Omega(r)$ Chvátal rank
-   lower bound against Cutting Planes refutations (`Global Rank-R D2(b)`).
 
 *References:*
 * W. Cook, C. R. Coullard, and G. Turán, "On the complexity of cutting-plane proofs,"
@@ -49,7 +47,7 @@ namespace Monotone1in3CuttingPlanes
 abbrev Formula1in3 := List (ℕ × ℕ × ℕ)
 
 /-- Variable membership in a 1-in-3 clause triple `(a, b, c)`. -/
-def inClause (v : ℕ) (cl : ℕ × ℕ × ℕ) : Prop :=
+def InClause (v : ℕ) (cl : ℕ × ℕ × ℕ) : Prop :=
   v = cl.1 ∨ v = cl.2.1 ∨ v = cl.2.2
 
 /-- All three variables in a clause are pairwise distinct. -/
@@ -63,7 +61,7 @@ def AllDistinctVars (F : Formula1in3) : Prop :=
 /-- No Berge 2-cycle ($g_{\mathrm{hyp}} \ge 3$): no two distinct clauses share two variables. -/
 def NoBerge2Cycle (F : Formula1in3) : Prop :=
   ∀ c₁ ∈ F, ∀ c₂ ∈ F, ∀ u v : ℕ,
-    u ≠ v → inClause u c₁ → inClause v c₁ → inClause u c₂ → inClause v c₂ → c₁ = c₂
+    u ≠ v → InClause u c₁ → InClause v c₁ → InClause u c₂ → InClause v c₂ → c₁ = c₂
 
 /-- No Berge 3-cycle ($g_{\mathrm{hyp}} \ge 4$): no three distinct clauses form a 3-cycle
 through three distinct vertices. -/
@@ -71,9 +69,9 @@ def NoBerge3Cycle (F : Formula1in3) : Prop :=
   ∀ c₁ ∈ F, ∀ c₂ ∈ F, ∀ c₃ ∈ F, ∀ u v w : ℕ,
     u ≠ v → v ≠ w → w ≠ u →
     c₁ ≠ c₂ → c₂ ≠ c₃ → c₃ ≠ c₁ →
-    inClause u c₁ → inClause v c₁ →
-    inClause v c₂ → inClause w c₂ →
-    inClause w c₃ → inClause u c₃ → False
+    InClause u c₁ → InClause v c₁ →
+    InClause v c₂ → InClause w c₂ →
+    InClause w c₃ → InClause u c₃ → False
 
 /-- The finite set of variables occurring in a formula `F`. -/
 def formulaVars (F : Formula1in3) : Finset ℕ :=
@@ -161,7 +159,7 @@ theorem cycle3_witness_valid :
   · intro c₁ hc₁ c₂ hc₂ u v huv hu₁ hv₁ hu₂ hv₂
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hc₁ hc₂
     rcases hc₁ with rfl | rfl | rfl <;> rcases hc₂ with rfl | rfl | rfl <;>
-      simp [inClause] at hu₁ hv₁ hu₂ hv₂ <;> first | rfl | omega
+      simp [InClause] at hu₁ hv₁ hu₂ hv₂ <;> first | rfl | omega
 
 /-- Sanity check: the degenerate single-clause formula `[(0, 0, 0)]` admits a rank-1
 Cutting Planes refutation `0 ≤ -1` via divisor-3 Gomory–Chvátal rounding. -/
@@ -217,39 +215,6 @@ theorem cp_immunity_g4_sharp {S : Formula1in3} {n : ℕ}
       5 * S'.length < 3 * (formulaVars S').card)
     {ineq : IntLinearIneq} (hDer : CPDerivable S n ineq) :
     evalOneThirdScaled ineq.coeffs ≤ 3 * ineq.rhs := by
-  sorry
-
-/--
-**Global Iterated Rank-$R$ Cutting Planes Immunity (proposed formalization of D2(b)):**
-This theorem is a proposed deterministic formalization of Open Obstruction 1 (`Global Iterated
-Rank-$R$ D2(b)`) from §6 of *Its Map*.
-
-There exists a universal constant $d > 0$ such that for every duplicate-free, distinct-variable
-Monotone 1-in-3 SAT formula $F$ with hypergraph girth $g_{\mathrm{hyp}}(F) \ge 4$ and local
-$(r, \frac{9}{5})$-vertex expansion (every nonempty subformula $S' \subseteq F$ with
-$|S'| \le r$ satisfies $9 |S'| \le 5 |V(S')|$), no Gomory–Chvátal Cutting Planes derivation
-of Chvátal rank $R$ with $d \cdot R \le r$ can refute $F$ (derive $0 \le -1$).
-
-*Relation to the $\Omega(n)$ bound in §6 of Its Map:* §6 states the target global rank bound
-as $R = \Omega(n)$ on high-girth expanding $n$-variable formulas near the critical density
-$\alpha_c \approx 0.6263$. Parameterizing the statement by the local expansion radius $r$
-separates the deterministic Cutting Planes rank lower bound ($R = \Omega(r)$) from the
-probabilistic/combinatorial hypothesis that a formula family on $n$ variables achieves linear
-local $(r, \frac{9}{5})$-vertex expansion with $r = \Theta(n)$ (under which $d \cdot R \le r$
-recovers $R = \Omega(n)$).
--/
-@[category research open, AMS 5 68]
-theorem global_rank_cp_immunity :
-    ∃ d : ℕ, 0 < d ∧
-      ∀ (F : Formula1in3) (n r R : ℕ),
-        F.Nodup →
-        AllDistinctVars F →
-        NoBerge2Cycle F →
-        NoBerge3Cycle F →
-        (∀ S' : Formula1in3, S'.Nodup → (∀ cl ∈ S', cl ∈ F) → S' ≠ [] → S'.length ≤ r →
-          9 * S'.length ≤ 5 * (formulaVars S').card) →
-        d * R ≤ r →
-        ¬ CPDerivableRank F n R ⟨[], -1⟩ := by
   sorry
 
 end Monotone1in3CuttingPlanes
