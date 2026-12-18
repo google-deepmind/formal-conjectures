@@ -25,11 +25,19 @@ public import Mathlib.Data.Nat.Pairing
 # Elementary exponential-logarithmic expressions
 
 This file defines `Real.ExpLogExpr`, a syntactic AST for univariate elementary
-exponential-logarithmic (Hardy-field) expressions built from rational constants,
-a single real variable `x`, field operations (`+`, `-`, `*`, `/`), `Real.exp`,
-`Real.log`, and `Real.rpow`, together with its semantic evaluation
-`Real.ExpLogExpr.eval : Real.ExpLogExpr → ℝ → ℝ` and a constructive proof that
+exponential-logarithmic expressions built from rational constants, a single real
+variable `x`, field operations (`+`, `-`, `*`, `/`), `Real.exp`, `Real.log`, and
+`Real.rpow`, together with its total semantic evaluation
+`Real.ExpLogExpr.eval : Real.ExpLogExpr → ℝ → ℝ`, a non-oscillatory domain predicate
+`Real.ExpLogExpr.EventuallyWellDefined`, and a constructive proof that
 `Real.ExpLogExpr` is countable.
+
+Note on total evaluation: Mathlib's `Real.rpow` is total on `ℝ × ℝ`, and for negative
+bases `a < 0` it evaluates via `Real.rpow_def_of_neg` with a factor `Real.cos (π * b)`
+(so e.g. `(.rpow (.rat (-1)) .var).eval x = Real.cos (π * x)` oscillates even on `ℕ`).
+To obtain genuine non-oscillatory real Hardy-field semantics, use `EventuallyWellDefined`,
+which requires every `.log` argument and `.rpow` base to be strictly positive (and every
+`.div` denominator nonzero) for all sufficiently large real inputs.
 
 Restricting the unknown answer in asymptotic value questions (such as Erdős Problem 142)
 to `Real.ExpLogExpr` prevents self-referential trivializations of the form `f := r_k`
@@ -65,6 +73,26 @@ noncomputable def eval : ExpLogExpr → ℝ → ℝ
   | .exp a, x     => Real.exp (a.eval x)
   | .log a, x     => Real.log (a.eval x)
   | .rpow a b, x  => (a.eval x) ^ (b.eval x)
+
+/-- Pointwise real-domain well-definedness of `e : ExpLogExpr` at `x : ℝ`:
+every `.log` argument and `.rpow` base is strictly positive and every `.div` denominator
+is nonzero at `x`. This excludes oscillatory negative-base evaluations of `Real.rpow`. -/
+def WellDefinedAt : ExpLogExpr → ℝ → Prop
+  | .rat _, _    => True
+  | .var, _      => True
+  | .add a b, x  => a.WellDefinedAt x ∧ b.WellDefinedAt x
+  | .sub a b, x  => a.WellDefinedAt x ∧ b.WellDefinedAt x
+  | .mul a b, x  => a.WellDefinedAt x ∧ b.WellDefinedAt x
+  | .div a b, x  => a.WellDefinedAt x ∧ b.WellDefinedAt x ∧ b.eval x ≠ 0
+  | .exp a, x    => a.WellDefinedAt x
+  | .log a, x    => a.WellDefinedAt x ∧ 0 < a.eval x
+  | .rpow a b, x => a.WellDefinedAt x ∧ b.WellDefinedAt x ∧ 0 < a.eval x
+
+/-- Eventual real-domain well-definedness (positive `.log` arguments and `.rpow` bases
+and nonzero `.div` denominators for all sufficiently large `x : ℝ`), matching classical
+non-oscillatory Hardy-field semantics. -/
+def EventuallyWellDefined (e : ExpLogExpr) : Prop :=
+  ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x → e.WellDefinedAt x
 
 /-- Subexponential template $x \exp(-c (\log x)^\alpha)$ as an `ExpLogExpr`. -/
 def subexpTemplate (c α : ℚ) : ExpLogExpr :=

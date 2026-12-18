@@ -82,47 +82,48 @@ theorem erdos_142.variants.three : (fun N => (r 3 N : ℝ)) ~[atTop] erdos_142.v
 def erdos_142.variants.elementary.answer (k : ℕ) : Real.ExpLogExpr := sorry
 
 /--
-Prove an elementary exponential-logarithmic asymptotic formula for $r_k(N)$ ($k \ge 3$),
-where the asymptotic formula is restricted to a syntactic expression in `Real.ExpLogExpr`
-(ruling out self-referential definitions such as $f_k(N) = r_k(N)$).
+Proposed refinement of [Erdős Problem #142](https://www.erdosproblems.com/latex/142):
+prove an elementary exponential-logarithmic asymptotic formula for $r_k(N)$ ($k \ge 3$),
+imposing the additional condition relative to the original problem that the answer be
+represented by an eventually well-defined syntactic expression in `Real.ExpLogExpr`
+(ruling out both self-referential lookup functions such as $f_k(N) = r_k(N)$ and
+oscillatory negative-base evaluations of `Real.rpow`).
 -/
 @[category research open, question value, AMS 11]
 theorem erdos_142.variants.elementary (k : ℕ) (hk : 3 ≤ k) :
-    (fun N => (r k N : ℝ)) ~[atTop]
-      (fun N => (erdos_142.variants.elementary.answer k).eval (N : ℝ)) := by
+    (erdos_142.variants.elementary.answer k).EventuallyWellDefined ∧
+      (fun N => (r k N : ℝ)) ~[atTop]
+        (fun N => (erdos_142.variants.elementary.answer k).eval (N : ℝ)) := by
   sorry
 
 def erdos_142.variants.elementary_isTheta.answer (k : ℕ) : Real.ExpLogExpr := sorry
 
 /--
-Determine the order of magnitude of $r_k(N)$ ($k \ge 3$) via an elementary
-exponential-logarithmic expression in `Real.ExpLogExpr`.
+Proposed refinement of [Erdős Problem #142](https://www.erdosproblems.com/latex/142):
+determine the order of magnitude of $r_k(N)$ ($k \ge 3$) via an eventually well-defined
+elementary exponential-logarithmic expression in `Real.ExpLogExpr` (an extra syntactic
+condition relative to the original problem).
 -/
 @[category research open, question value, AMS 11]
 theorem erdos_142.variants.elementary_isTheta (k : ℕ) (hk : 3 ≤ k) :
-    (fun N => (r k N : ℝ)) =Θ[atTop]
-      (fun N => (erdos_142.variants.elementary_isTheta.answer k).eval (N : ℝ)) := by
+    (erdos_142.variants.elementary_isTheta.answer k).EventuallyWellDefined ∧
+      (fun N => (r k N : ℝ)) =Θ[atTop]
+        (fun N => (erdos_142.variants.elementary_isTheta.answer k).eval (N : ℝ)) := by
   sorry
 
 def erdos_142.variants.three_elementary.answer : Real.ExpLogExpr := sorry
 
 /--
-Prove an elementary exponential-logarithmic asymptotic formula for $r_3(N)$
-in `Real.ExpLogExpr`.
+Proposed refinement of [Erdős Problem #142](https://www.erdosproblems.com/latex/142):
+prove an elementary exponential-logarithmic asymptotic formula for $r_3(N)$ via an
+eventually well-defined expression in `Real.ExpLogExpr` (an extra syntactic condition
+relative to the original problem).
 -/
 @[category research open, question value, AMS 11]
 theorem erdos_142.variants.three_elementary :
-    (fun N => (r 3 N : ℝ)) ~[atTop]
-      (fun N => erdos_142.variants.three_elementary.answer.eval (N : ℝ)) := by
-  sorry
-
-/--
-Show that $r_k(N) = o_{k, A}(N / (\log N)^A)$ for every $k \ge 3$ and every $A \in \mathbb{N}$
-(super-polylogarithmic decay beyond the $o(N / \log N)$ threshold).
--/
-@[category research open, AMS 11]
-theorem erdos_142.variants.polylog (k : ℕ) (hk : 3 ≤ k) (A : ℕ) :
-    (fun N => (r k N : ℝ)) =o[atTop] (fun N : ℕ => (N : ℝ) / ((N : ℝ).log) ^ A) := by
+    erdos_142.variants.three_elementary.answer.EventuallyWellDefined ∧
+      (fun N => (r 3 N : ℝ)) ~[atTop]
+        (fun N => erdos_142.variants.three_elementary.answer.eval (N : ℝ)) := by
   sorry
 
 /--
