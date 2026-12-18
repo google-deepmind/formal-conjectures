@@ -199,6 +199,73 @@ theorem erdos117H_two : erdos117H 2 = 1 := by
   rcases hm Unit htriv with ⟨C, hC, hCcard⟩
   exact le_trans (one_le_card_of_isAbelianCover hC) hCcard
 
+/-- For a positive candidate $m$, the infimum in `erdos117H` is $m$ exactly when $m$ is
+the least universal cover bound. It suffices to test sets of size $n+1$. Positivity rules out
+the empty set of bounds, whose infimum in $\mathbb{N}$ is zero. -/
+@[category API, AMS 20]
+theorem erdos117H_eq_iff_isLeast {n m : ℕ} (hm : 0 < m) :
+    erdos117H n = m ↔ IsLeast {k : ℕ | ∀ (G : Type) [Group G],
+      (∀ s : Finset G, s.card = n + 1 → ∃ x ∈ s, ∃ y ∈ s, x ≠ y ∧ Commute x y) →
+        HasAbelianCoverOfCardLe G k} m := by
+  let S := {k : ℕ | ∀ (G : Type) [Group G],
+    HasNoPairwiseNoncommutingGt G n → HasAbelianCoverOfCardLe G k}
+  have hs : {k : ℕ | ∀ (G : Type) [Group G],
+      (∀ s : Finset G, s.card = n + 1 → ∃ x ∈ s, ∃ y ∈ s, x ≠ y ∧ Commute x y) →
+        HasAbelianCoverOfCardLe G k} = S := by
+    ext k
+    constructor
+    · intro f G inst h
+      apply f G
+      intro s hcard
+      exact h s (by omega)
+    · intro f G inst h
+      apply f G
+      intro s hcard
+      obtain ⟨t, sub, ht⟩ := Finset.exists_subset_card_eq (show n + 1 ≤ s.card from hcard)
+      obtain ⟨x, hx, y, hy, ne, eq⟩ := h t ht
+      exact ⟨x, sub hx, y, sub hy, ne, eq⟩
+  rw [hs]
+  change sInf S = m ↔ IsLeast S m
+  constructor
+  · intro h
+    have hne : S.Nonempty := by
+      by_contra he
+      rw [Set.not_nonempty_iff_eq_empty.mp he, Nat.sInf_empty] at h
+      exact (Nat.ne_of_gt hm) h.symm
+    rw [← h]
+    exact ⟨Nat.sInf_mem hne, fun _ hk => Nat.sInf_le hk⟩
+  · intro h
+    exact le_antisymm (Nat.sInf_le h.1) (le_csInf ⟨m, h.1⟩ fun _ hk => h.2 hk)
+
+/-- The single formula for all positive $n$ in [Le26] is equivalent to the two exact
+ranges below, using the proved base cases $h(1)=h(2)=1$. -/
+@[category API, AMS 20]
+theorem erdos117H_profile_iff :
+    (∀ n : ℕ, 1 ≤ n → erdos117H n =
+      if n ≤ 2 then 1 else if n ≤ 6 then n else if n ≤ 8 then 10 else 1 + 2 ^ ((n - 1) / 2)) ↔
+    ((∀ n : ℕ, 3 ≤ n → n ≤ 6 → erdos117H n = n) ∧ erdos117H 7 = 10 ∧ erdos117H 8 = 10) ∧
+      (∀ n : ℕ, 9 ≤ n → erdos117H n = 2 ^ ((n - 1) / 2) + 1) := by
+  constructor
+  · intro h
+    refine ⟨⟨?_, ?_, ?_⟩, ?_⟩
+    · intro n h3 h6
+      rw [h n (by omega), if_neg (show ¬ n ≤ 2 by omega), if_pos h6]
+    · exact h 7 (by decide)
+    · exact h 8 (by decide)
+    · intro n hn
+      rw [h n (by omega), if_neg (show ¬ n ≤ 2 by omega), if_neg (show ¬ n ≤ 6 by omega),
+        if_neg (show ¬ n ≤ 8 by omega), Nat.add_comm 1]
+  · rintro ⟨⟨hs, h7, h8⟩, hl⟩ n hn
+    split_ifs with h2 h6 h8'
+    · obtain rfl | rfl : n = 1 ∨ n = 2 := by omega
+      · exact erdos117H_one
+      · exact erdos117H_two
+    · exact hs n (by omega) h6
+    · obtain rfl | rfl : n = 7 ∨ n = 8 := by omega
+      · exact h7
+      · exact h8
+    · rw [hl n (by omega), Nat.add_comm 1]
+
 /--
 Let `h(n)` be minimal such that any group `G` in which every subset of size strictly greater than
 `n` contains two distinct commuting elements can be covered by at most `h(n)` abelian subgroups.
