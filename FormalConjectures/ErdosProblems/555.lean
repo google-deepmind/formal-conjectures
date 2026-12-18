@@ -21,7 +21,10 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 555
 
-*Reference:* [erdosproblems.com/555](https://www.erdosproblems.com/555)
+*References:*
+- [erdosproblems.com/555](https://www.erdosproblems.com/555)
+- [ChGr75] Chung, F. R. K. and Graham, R. L., *On multicolor Ramsey numbers for complete bipartite
+  graphs*. Journal of Combinatorial Theory, Series B **18** (1975), 164-169.
 -/
 
 @[expose] public section
@@ -65,6 +68,17 @@ monochromatic copy of $G$. Determine $R_k(C_{2n})$.
 -/
 @[category research open, question value, AMS 5]
 theorem erdos_555 : EvenCycleRamseyFunction erdos_555.answer := by
+  sorry
+
+/--
+Chung and Graham [ChGr75, Corollary 1]: $R_k(C_4) \le k^2 + k + 1$ for $k \ge 2$. That is, for
+every $m \ge k^2 + k + 1$, every $k$-colouring of the edges of $K_m$ contains a monochromatic
+$C_4$. The problem page states the bound for all $k$, but it fails for $k = 1$, since
+$R_1(C_4) = 4$.
+-/
+@[category research solved, AMS 5]
+theorem erdos_555.variants.chung_graham (k : ℕ) (hk : 2 ≤ k) (m : ℕ) (hm : k ^ 2 + k + 1 ≤ m)
+    (χ : EdgeColoring m k) : ContainsMonochromaticCopy (EvenCycleAdj 2) χ := by
   sorry
 
 end Erdos555
