@@ -42,7 +42,8 @@ set), $G^c$ is the complement of $G$, $\mathrm{SW}(H)$ is the Szekeres–Wilf nu
 minimum degree of a subgraph of $H$), $C$ is the center of $G$, and $\operatorname{ecc}(C)$ is the
 largest distance from a vertex to $C$.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000024"]
 theorem conjecture434e (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
     (hn : 3 < Fintype.card α) :
     (G.indepDominationNumber : ℤ) ≤ Gᶜ.szekeresWilfNumber - ecc G G.center + 2 := by
