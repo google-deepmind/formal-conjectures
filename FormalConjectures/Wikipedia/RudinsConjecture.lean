@@ -111,13 +111,15 @@ theorem rudins_conjecture_strong (N : ℕ) (hN : 6 ≤ N) : Q N 24 1 = Qmax N :=
   sorry
 
 /--
-The strongest form of Rudin's conjecture also asserts *uniqueness*: for $N \ge 6$, any non-trivial
-arithmetic progression attaining the maximum $Q(N)$ has common difference $24$. (Its initial term
-is then forced by $\gcd(24, a) = 1$; the progression $24n + 1$ is the canonical representative.)
+The super-strong form of Rudin's conjecture (González-Jiménez and Xarles, 2014) asserts
+*uniqueness* at the jump indices $N \ge 8$ where $24(N - 1) + 1$ is a perfect square (i.e.
+$N - 1 = k(3k - 1)/2$ is a generalized pentagonal number): the only non-trivial arithmetic
+progression attaining $Q(N)$ is $24n + 1$. Uniqueness fails at other $N$: e.g. $120n + 49$ also
+attains $Q(6) = 4$, and $8n + 1$ also attains $Q(7) = 4$.
 -/
 @[category research open, AMS 11]
-theorem rudins_conjecture_unique (N : ℕ) (hN : 6 ≤ N) (q a : ℕ)
-    (hqa : IsNontrivial q a) (hmax : Q N q a = Qmax N) : q = 24 := by
+theorem rudins_conjecture_unique (N : ℕ) (hN : 8 ≤ N) (hjump : IsSquare (24 * (N - 1) + 1))
+    (q a : ℕ) (hqa : IsNontrivial q a) (hmax : Q N q a = Qmax N) : q = 24 ∧ a = 1 := by
   sorry
 
 end RudinsConjecture
