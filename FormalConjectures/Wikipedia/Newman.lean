@@ -21,8 +21,6 @@ public import FormalConjecturesUtil
 # Newman's Conjecture
 
 *References:*
-References for Newman's Conjecture, Erdős' conjecture related to problem 1106 and the Erdős–Ivić
-conjecture.
 - [Wikipedia](https://en.wikipedia.org/wiki/Newman%27s_conjecture)
 - [MathWorld](https://mathworld.wolfram.com/NewmansConjecture.html)
 - [arXiv:0008140](https://arxiv.org/abs/math/0008140)
