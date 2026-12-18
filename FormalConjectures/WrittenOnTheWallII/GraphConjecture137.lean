@@ -23,8 +23,9 @@ public import FormalConjecturesUtil
 *Reference:*
 [E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
 
-The register (checked 9 December 2026) lists this conjecture as open, with a proof submitted on 24
-November 2026 that has not been reviewed.
+The register (checked 9 December 2026) listed this conjecture as open, with an unreviewed proof
+submitted on 24 November 2026. An independent, self-contained Lean 4.36.0 proof via Seinsche's
+cograph complement theorem is archived at https://doi.org/10.5281/zenodo.25135518.
 -/
 
 @[expose] public section
@@ -45,7 +46,8 @@ $p(\overline{G})$ is the path covering number of the complement of $G$.
 
 The statement assumes $n \ge 2$: for the one-vertex graph both sides are $1$ and $4$.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://doi.org/10.5281/zenodo.25135518"]
 theorem conjecture137 [Nontrivial α] (G : SimpleGraph α) (h : G.Connected) :
     (4 : ℝ) / Gᶜ.pathCoverNumber ≤ G.path := by
   sorry
