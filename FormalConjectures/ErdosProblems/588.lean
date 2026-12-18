@@ -66,7 +66,8 @@ The case $k = 4$ is Erdős Problem 101. The restriction $k \geq 4$ is needed: se
 
 The bound is proved in Lean for every fixed $k \geq 4$ in [To26].
 -/
-@[category research solved, question, AMS 52]
+@[category research solved, question, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000143"]
 theorem erdos_588 :
     ∀ k : ℕ, 4 ≤ k →
       (fun n : ℕ ↦ (numLinesWithPointsMax k n : ℝ)) =o[atTop] (fun n : ℕ ↦ (n : ℝ) ^ 2) := by
