@@ -45,4 +45,9 @@ theorem six_is_one_two_perfect : Nat.IsPerfectFor 6 1 2 := by
 theorem twoFivePerfect : ¬ ∃ n, Nat.IsPerfectFor n 2 5 := by
   sorry
 
+/-- Are there odd superperfect numbers, that is, odd $n$ with $\sigma(\sigma(n)) = 2n$? -/
+@[category research open, question, AMS 11]
+theorem exists_odd_superperfect : ∃ n, Odd n ∧ Nat.IsPerfectFor n 2 2 := by
+  sorry
+
 end Superperfect
