@@ -43,8 +43,8 @@ $\mathrm{modemin}(G)$ is the smallest most frequent degree.
 
 The claim is false. Take a vertex $r$ with three branches: a path $r a b c$ where $c$ carries three
 leaves, a path $r x y$ where $y$ carries a leaf and a pendant path of length $2$, and a path of
-length $3$ ($15$ vertices, a tree). Here $\gamma_t = 6$, while $\mathrm{ecc}(B) = 7$ and the most
-frequent degree is $1$, so the right side is $7$.
+length $3$ ($15$ vertices, a tree). Here $\gamma_t = 6$ and $\mathrm{ecc}(B) = 7$. The degrees $1$
+and $2$ both occur $6$ times, so the smallest most frequent degree is $1$ and the right side is $7$.
 -/
 @[category research solved, AMS 5]
 theorem conjecture234 :
