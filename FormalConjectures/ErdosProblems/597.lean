@@ -53,15 +53,17 @@ def OrdinalGraphRamsey {W : Type*} (α β : Ordinal.{0}) (G : SimpleGraph W) : P
     (∃ f : W → α.ToType, Function.Injective f ∧
       ∀ a b, G.Adj a b → blue.Adj (f a) (f b))
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Erdős Problem 597** [Er87]. Let $G$ be a graph on at most $\aleph_1$
 vertices which contains no $K_4$ and no $K_{\aleph_0,\aleph_0}$ (the complete bipartite
 graph with $\aleph_0$ vertices in each class). Is it true that
 $$\omega_1^2 \to (\omega_1 \omega, G)^2?$$
 -/
-@[category research open, question, AMS 3 5]
+@[category research solved, question, AMS 3 5,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/e9d5fe02a609187db84fd7e2d27c0199b09d4fd0/erdos-597"]
 theorem erdos_597 :
-    ∀ (W : Type) (G : SimpleGraph W), #W ≤ ℵ_ 1 → G.CliqueFree 4 →
+    ¬ ∀ (W : Type) (G : SimpleGraph W), #W ≤ ℵ_ 1 → G.CliqueFree 4 →
       (¬ ∃ A B : Set W, Disjoint A B ∧ A.Infinite ∧ B.Infinite ∧
         ∀ a ∈ A, ∀ b ∈ B, G.Adj a b) →
       OrdinalGraphRamsey ((ω_ 1) ^ (2 : ℕ)) ((ω_ 1) * ω) G := by
