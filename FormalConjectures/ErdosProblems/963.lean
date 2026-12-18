@@ -64,7 +64,7 @@ theorem f_le {n m : ℕ} (A : Finset ℝ) (hA : A.card = n)
   obtain ⟨B, hBA, hkB, hB⟩ := hk A hA
   exact hkB.trans (h B hBA hB)
 
-def erdos_963.parts.i.answer : ℕ → ℝ := sorry
+noncomputable def erdos_963.parts.i.answer : ℕ → ℝ := fun n ↦ Real.logb 2 n
 
 /--
 Let $f(n)$ be the maximal $k$ such that in any set $A\subset \mathbb{R}$ of size $n$ there is a
@@ -77,7 +77,8 @@ equivalence $f(n)\sim$ `answer n`. The order of magnitude $\log n$ is easy (see
 `erdos_963.variants.greedy` and the example $a_i=i$ in [Er65, p. 188]), so the question is the
 constant.
 -/
-@[category research open, question value, AMS 5 11]
+@[category research solved, question value, AMS 5 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000061"]
 theorem erdos_963.parts.i :
     (fun n : ℕ ↦ (f n : ℝ)) ~[atTop] erdos_963.parts.i.answer := by
   sorry
@@ -190,6 +191,51 @@ with at least $\lfloor\log_2 \lvert A\rvert\rfloor$ elements.
 theorem erdos_963.variants.positive :
     ∀ A : Finset ℝ, (∀ a ∈ A, 0 < a) →
       ∃ B ⊆ A, Nat.log 2 A.card ≤ B.card ∧ AddDissociated (B : Set ℝ) := by
+  sorry
+
+/-- For every fixed $m$, the bound $f(n)\geq \lfloor\log_2 n\rfloor + m$ holds for all
+sufficiently large $n$. -/
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000061"]
+theorem erdos_963.variants.plus (m : ℕ) :
+    ∀ᶠ n : ℕ in atTop, Nat.log 2 n + m ≤ f n := by
+  sorry
+
+/-- The bound $f(n)\geq \lfloor\log_2 n\rfloor$ holds whenever
+$\lfloor\log_2 n\rfloor\geq 2^{163}+3$. -/
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000061"]
+theorem erdos_963.variants.floor {n : ℕ} (hn : 2 ^ 163 + 3 ≤ Nat.log 2 n) :
+    Nat.log 2 n ≤ f n := by
+  sorry
+
+/-- With $L=\log_2 n$ and $J=\log_2 L$, for every $\varepsilon>0$ and all sufficiently large $n$,
+$L+(1/3-\varepsilon)J\leq f(n)\leq L+(1/2+\varepsilon)J$. -/
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000061"]
+theorem erdos_963.variants.second (ε : ℝ) (hε : 0 < ε) :
+    ∀ᶠ n : ℕ in atTop,
+      let L := Real.logb 2 n
+      let J := Real.logb 2 L
+      L + (1 / 3 - ε) * J ≤ (f n : ℝ) ∧
+        (f n : ℝ) ≤ L + (1 / 2 + ε) * J := by
+  sorry
+
+/-- With $L=\log_2 n$ and $J=\log_2 L$, if $\lfloor\log_2 n\rfloor\geq 2^{164}$ then
+$L+J/3-4\log_2 J-60\leq f(n)\leq L+J/2+4$. -/
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000061"]
+theorem erdos_963.variants.f_bounds {n : ℕ} (hn : 2 ^ 164 ≤ Nat.log 2 n) :
+    let L := Real.logb 2 n
+    let J := Real.logb 2 L
+    L + J / 3 - 4 * Real.logb 2 J - 60 ≤ (f n : ℝ) ∧
+      (f n : ℝ) ≤ L + J / 2 + 4 := by
+  sorry
+
+/-- For every $n$, $f(n)\geq \lfloor\log_2 n\rfloor - 3$. -/
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000061"]
+theorem erdos_963.variants.within_three (n : ℕ) : Nat.log 2 n ≤ f n + 3 := by
   sorry
 
 end Erdos963
