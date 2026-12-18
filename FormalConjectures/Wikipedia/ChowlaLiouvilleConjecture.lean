@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+public import FormalConjectures.Millennium.RiemannHypothesis
 
 /-!
 # Chowla's Conjecture on Correlations of the Liouville Function
@@ -29,8 +30,15 @@ correlation conjecture formalized here: for every $k \ge 1$ and any injective tu
 shifts $h_1, \dots, h_k$, the Cesàro average $\frac{1}{N} \sum_{n=1}^N \prod_{i=1}^k \lambda(n +
 h_i)$ tends to $0$ as $N \to \infty$. Wikipedia's *Nilsequence* article mentions Chowla's conjecture
 qualitatively via its nilsequence equivalence without giving the correlation formula; the statements
-below follow [Ch65], Matomäki–Radziwiłł–Tao [MRT15], and Tao [Ta16]. Unweighted $k$-point
-correlations remain open for every $k \ge 2$.
+below follow [Ch65], Matomäki–Radziwiłł–Tao [MRT15], and Tao [Ta16].
+
+Vojdanovski [Vo26] proved the linear-shift conjecture for every fixed positive order.
+The proof registered with Palomar assumes the generalized Riemann hypothesis for Dirichlet
+$L$-functions. For every primitive Dirichlet character $\chi$, each nontrivial zero of
+$L(s,\chi)$ has real part $1/2$.
+Lean Pool [discharges this hypothesis](https://github.com/LeanPool/lean-pool/blob/9504d6adfaeb62ecc14af523c53a188f58b55bd3/LeanPool/OrdinaryChowla/Correlations.lean#L25-L31)
+and proves the [unconditional result](https://github.com/LeanPool/lean-pool/blob/9504d6adfaeb62ecc14af523c53a188f58b55bd3/LeanPool/OrdinaryChowla/Main.lean#L47-L58)
+in the indexed form below.
 
 *References:*
 - [Ch65] S. Chowla, *The Riemann Hypothesis and Hilbert's Tenth Problem*, Gordon and Breach,
@@ -41,6 +49,8 @@ correlations remain open for every $k \ge 2$.
   correlations*, Forum Math. Pi **4** (2016), e8, 1–36.
 - [La09] E. Landau, *Handbuch der Lehre von der Verteilung der Primzahlen*, Vol. 2, Teubner,
   Leipzig, 1909, §157.
+- [Vo26] Vlado Vojdanovski, [*Ordinary Chowla correlations of all orders*](https://hexagonmath.org/2612.02033v2),
+  Theorem 1, 2026.
 - [Wikipedia: Nilsequence](https://en.wikipedia.org/wiki/Nilsequence#Equivalent_form_for_averaged_Chowla_and_Sarnak_conjectures)
 -/
 
@@ -53,7 +63,10 @@ namespace ChowlaLiouvilleConjecture
 tends to $0$ as $N \to \infty$. This linear-shift correlation is the special case
 $f(x) = \prod_{i < k} (x + h_i)$ of Chowla's polynomial conjecture [Ch65]. The hypothesis `1 ≤ k`
 excludes the empty product $1$, and injectivity excludes repeated factors $\lambda(n + h)^2 = 1$. -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11,
+  conditional formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000089&version=1"
+    assuming GRH.generalized_riemann_hypothesis]
 theorem chowla_liouville_conjecture (k : ℕ) (hk : 1 ≤ k) (h : Fin k → ℕ)
     (hh : Function.Injective h) :
     Filter.Tendsto
