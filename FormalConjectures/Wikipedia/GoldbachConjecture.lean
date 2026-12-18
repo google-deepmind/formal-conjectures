@@ -53,4 +53,39 @@ theorem ternaryGoldbach (n : ℕ) (hn : 5 < n) (hn_odd : Odd n) :
     ∃ p q r, Nat.Prime p ∧ Nat.Prime q ∧ Nat.Prime r ∧ n = p + q + r := by
   sorry
 
+/-- The binary conjecture implies the ternary one by removing the prime 3.
+The least admissible odd input is 7, leaving the even number 4. -/
+@[category test, AMS 11]
+theorem ternaryGoldbach_of_goldbach
+    (h : ∀ n : ℕ, 2 < n → Even n → ∃ p q, Prime p ∧ Prime q ∧ n = p + q)
+    (n : ℕ) (hn : 5 < n) (hn_odd : Odd n) :
+    ∃ p q r, Nat.Prime p ∧ Nat.Prime q ∧ Nat.Prime r ∧ n = p + q + r := by
+  obtain ⟨k, hk⟩ := hn_odd
+  obtain ⟨p, q, hp, hq, he⟩ := h (n - 3) (by omega) ⟨k - 1, by omega⟩
+  exact ⟨p, q, 3, Nat.prime_iff.mpr hp, Nat.prime_iff.mpr hq, by decide, by omega⟩
+
+/-- The ternary statement gives the at-most-three-primes formulation for every
+odd natural number greater than one. The exceptional inputs 3 and 5 are prime. -/
+@[category test, AMS 11]
+theorem atMostThreePrimes_of_ternaryGoldbach
+    (h : ∀ n : ℕ, 5 < n → Odd n →
+      ∃ p q r, Nat.Prime p ∧ Nat.Prime q ∧ Nat.Prime r ∧ n = p + q + r)
+    (n : ℕ) (hn : 1 < n) (hn_odd : Odd n) :
+    ∃ s : Multiset ℕ, s.card ≤ 3 ∧ (∀ p ∈ s, Nat.Prime p) ∧ s.sum = n := by
+  by_cases h5 : 5 < n
+  · obtain ⟨p, q, r, hp, hq, hr, he⟩ := h n h5 hn_odd
+    refine ⟨Multiset.cons p (Multiset.cons q ({r} : Multiset ℕ)), by simp, ?_, ?_⟩
+    · intro x hx
+      simp only [Multiset.mem_cons, Multiset.mem_singleton] at hx
+      rcases hx with rfl | rfl | rfl
+      · exact hp
+      · exact hq
+      · exact hr
+    · simpa [add_assoc] using he.symm
+  · obtain ⟨k, hk⟩ := hn_odd
+    have hp : Nat.Prime n := by
+      have : n = 3 ∨ n = 5 := by omega
+      rcases this with rfl | rfl <;> decide
+    exact ⟨{n}, by simp, by simpa using hp, by simp⟩
+
 end TernaryGoldbachConjecture
