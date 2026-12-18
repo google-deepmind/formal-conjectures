@@ -44,6 +44,8 @@ public import FormalConjectures.GreensOpenProblems.«46»
 - [OAI26a] OpenAI, *A quadratic bound for Jacobsthal's function*. OpenAI Math Release preprint
   (2026).
   https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf
+- [Ban26] Rahil Banthia, *A logarithmic gain for unrestricted prime coverings* (2026).
+  https://github.com/anotb/erdos-687-log-gain/releases/tag/v0.2.1
 -/
 
 @[expose] public section
@@ -197,6 +199,15 @@ Iwaniec's upper bound for Jacobsthal's function [Iw78] gives $Y(x) \ll x^2$.
 @[category research solved, AMS 11]
 theorem erdos_687.variants.iwaniec :
     (fun x : ℕ ↦ (Y x : ℝ)) =O[atTop] (fun x : ℕ ↦ (x : ℝ) ^ 2) := by
+  sorry
+
+/-- Banthia [Ban26] proved $Y(x) \ll x^2 / (\log x)^{2+1/8}$ by combining a survivor
+estimate with an upper bound for the contribution of each additional prime. -/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000091"]
+theorem erdos_687.variants.logarithmic_gain :
+    (fun x : ℕ ↦ (Y x : ℝ)) =O[atTop]
+      (fun x : ℕ ↦ (x : ℝ) ^ 2 / (Real.log x) ^ (2 + (1 / 8 : ℝ))) := by
   sorry
 
 /--

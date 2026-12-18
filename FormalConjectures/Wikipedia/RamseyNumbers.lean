@@ -141,7 +141,8 @@ theorem ramsey_number_three_five : R(3, 5) = 14 := by
   sorry
 
 /-- $R(3,6) = 18$. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
 theorem ramsey_number_three_six : R(3, 6) = 18 := by
   sorry
 
@@ -184,7 +185,8 @@ theorem ramsey_number_six_six : R(6, 6) = ramsey_number_six_six.answer := by
 Lower bound $102 \le R(6,6)$, equivalently: there exists a graph on $101$ vertices with no
 $6$-clique and no independent set of size $6$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
 theorem ramsey_number_six_six_lower_bound :
     ∃ G : SimpleGraph (Fin 101), G.CliqueFree 6 ∧ (Gᶜ).CliqueFree 6 := by
   sorry

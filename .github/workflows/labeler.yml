@@ -1,12 +1,85 @@
+# Copyright 2026 The Formal Conjectures Authors.
+
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+
+#     https://www.apache.org/licenses/LICENSE-2.0
+
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 name: "Pull Request Labeler"
+
 on:
-- pull_request_target
+  # Runs on the default branch without checking out PR code or downloading
+  # artifacts; only queries PR metadata via the REST API to label fork PRs.
+  # zizmor: ignore[dangerous-triggers]
+  workflow_run:
+    workflows: ["Check Copyright Header"]
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.head_repository.full_name || github.run_id }}-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: true
 
 jobs:
   labeler:
+    name: Label pull request
+    if: github.event.workflow_run.event == 'pull_request'
+    # Read `.github/labeler.yml` from the default branch and apply PR labels.
     permissions:
       contents: read
       pull-requests: write
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/labeler@b8dd2d9be0f68b860e7dae5dae7d772984eacd6d # v6
+      - name: Find associated pull request
+        id: pr
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            const wf = context.payload.workflow_run;
+            const headOwner = wf.head_repository?.owner?.login;
+            const headBranch = wf.head_branch;
+            let pr = null;
+
+            if (headOwner && headBranch) {
+              const { data: pulls } = await github.rest.pulls.list({
+                ...context.repo,
+                state: 'open',
+                head: `${headOwner}:${headBranch}`,
+                per_page: 100,
+              });
+              const matching = pulls.filter(
+                p => p.head.repo?.owner?.login === headOwner && p.head.ref === headBranch
+              );
+              pr = matching.find(p => p.head.sha === wf.head_sha) ?? matching[0] ?? null;
+            }
+
+            if (!pr && wf.pull_requests?.length) {
+              const { data } = await github.rest.pulls.get({
+                ...context.repo,
+                pull_number: wf.pull_requests[0].number,
+              });
+              if (data.state === 'open') {
+                pr = data;
+              }
+            }
+
+            if (!pr) {
+              core.info('No open pull request found for this workflow run.');
+              return;
+            }
+
+            core.setOutput('pr_number', String(pr.number));
+
+      - name: Apply labels
+        if: steps.pr.outputs.pr_number != ''
+        uses: actions/labeler@b8dd2d9be0f68b860e7dae5dae7d772984eacd6d # v6
+        with:
+          pr-number: ${{ steps.pr.outputs.pr_number }}
