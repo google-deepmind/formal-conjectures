@@ -174,9 +174,11 @@ and every integer base $b\ge 2$.
 Source: W. Cook, *Reciprocal Mersenne Subseries*, Theorem 1 and its
 hereditary consequence:
 https://github.com/wcook04/plectis-erdos/blob/6917e15ec4abc2623512254da93221e446eeb707/docs/papers/full-text/erdos257-mersenne-reasoning-surface.md
+
+[Lean adapter](https://github.com/wcook04/plectis-erdos-lean/blob/d1fe386ff1d6f6ca49bbad2e8a309fea2b58cb85/verification/FC257WeightedSupportCurrent/FC6528Solutions.lean#L23-L34)
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/wcook04/plectis-erdos-lean/blob/d1fe386ff1d6f6ca49bbad2e8a309fea2b58cb85/verification/FC257WeightedSupportCurrent/FC6528Solutions.lean#L23-L34"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-25-000009&version=1"]
 theorem erdos_257.variants.finite_prime_weighted_support :
     (∀ (b : ℕ) (A : Set ℕ), 2 ≤ b → 0 ∉ A → A.Infinite →
       erdos_257.variants.finitePrimeWeighted b A →
@@ -230,9 +232,12 @@ $$
 $$
 is irrational. These sufficient support classes do not settle arbitrary infinite support.
 The classical digit-block method is due to Erdős; the mixed cover formulation is
-formalized in Cook's source, with priority unadjudicated. -/
+formalized in Cook's source, with priority unadjudicated.
+
+[Lean adapter](https://github.com/wcook04/plectis-erdos-lean/blob/d1fe386ff1d6f6ca49bbad2e8a309fea2b58cb85/verification/FC257WeightedSupportCurrent/FC6528Solutions.lean#L69-L82)
+-/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/wcook04/plectis-erdos-lean/blob/d1fe386ff1d6f6ca49bbad2e8a309fea2b58cb85/verification/FC257WeightedSupportCurrent/FC6528Solutions.lean#L69-L82"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-25-000009&version=1"]
 theorem erdos_257.variants.arbitrary_weight_mixed_support
     (E V : Set ℕ) (hE0 : 0 ∉ E) (hE : erdos_257.variants.finitePrimeWeighted 2 E)
     (D : LogBudgetCover V) :
