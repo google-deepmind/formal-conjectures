@@ -160,7 +160,8 @@ theorem erdos_257.variants.eventually_periodic (D N₀ : ℕ) (hD : 1 ≤ D) (A 
 
 /--
 Let $A \subseteq \mathbb{N}_{\ge 1}$ be infinite with the cofinite prime
-parity-flip property. Then $\sum_{n \in A} 1/(2^n - 1)$ is irrational.
+parity-flip property: for some $N_0$, every prime $p \ge N_0$ and every $a$ with
+$p \nmid a$ satisfy $a \in A \iff pa \notin A$. Then $\sum_{n \in A} 1/(2^n - 1)$ is irrational.
 
 Formalised in E. Jongsma, Palomar Registry, Dec. 16, 2026 (see above).
 -/
@@ -168,7 +169,7 @@ Formalised in E. Jongsma, Palomar Registry, Dec. 16, 2026 (see above).
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000035&version=1"]
 theorem erdos_257.variants.cofinite_prime_parity_flip (A : Set ℕ)
     (hAsub : A ⊆ Set.Ici 1) (hAinf : A.Infinite) (N₀ : ℕ)
-    (hflip : ∀ p, Nat.Prime p → N₀ ≤ p → ∀ a, ¬ p ∣ a → (a ∈ A ↔ p * a ∉ A)) :
+    (hflip : ∀ p, p.Prime → N₀ ≤ p → ∀ a, ¬ p ∣ a → (a ∈ A ↔ p * a ∉ A)) :
     Irrational (∑' n : A, (1 : ℝ) / ((2 : ℝ) ^ (n : ℕ) - 1)) := by
   sorry
 
