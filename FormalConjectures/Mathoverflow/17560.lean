@@ -39,7 +39,8 @@ theorem mathoverflow_17560 {x : ℝ} (hx : ∃ m : ℕ, (2 : ℝ) ^ x = m) (hx' 
 /--
 If for each natural number $n$ the number $n^x$ is an integer then $x$ must also be an integer.
 -/
-@[category textbook, AMS 11 13]
+@[category textbook, AMS 11 13, formal_proof using lean4 at
+  "https://github.com/ToolsEnabled-Inc/formal-conjectures/blob/9a3f51f99a23aa0ff8bfd6d96c944d47a65352cf/HaloProofs/mathoverflow17560_all_nats.lean#L96"]
 theorem mathoverflow_17560.variants.all_nats {x : ℝ} (hx : ∀ n : ℕ, ∃ m : ℕ, (n : ℝ) ^ x = m) :
     ∃ m : ℕ, x = m := by
   sorry

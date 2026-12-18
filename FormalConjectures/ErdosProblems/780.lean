@@ -57,7 +57,8 @@ size $kr-1$ and $t-1$ sets $X_2,\ldots,X_{t}$ of size $k-1$, a colouring without
 disjoint edges is given colouring all subsets of $X_1$ in colour $1$ and assigning an edge with
 colour $2\leq i\leq t$ if $i$ is minimal such that $X_i$ intersects the edge.
 -/
-@[category textbook, AMS 5]
+@[category textbook, AMS 5, formal_proof using lean4 at
+  "https://github.com/ToolsEnabled-Inc/formal-conjectures/blob/9a3f51f99a23aa0ff8bfd6d96c944d47a65352cf/HaloProofs/erdos780_sharp.lean#L8"]
 theorem erdos_780.variants.sharp (k r t : ℕ) (hk : 1 ≤ k) (hr : 1 ≤ r) (ht : 1 ≤ t) :
     ∃ c : {e : Finset (Fin (k * r - 1 + (t - 1) * (k - 1))) // e.card = r} → Fin t,
       ¬ ∃ (i : Fin t) (e : Fin k → {e : Finset (Fin (k * r - 1 + (t - 1) * (k - 1))) //

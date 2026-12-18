@@ -87,7 +87,8 @@ theorem not_isProthPrime_of_isSierpinskiNumber {k : ℕ} (hk : k.IsSierpinskiNum
 $k < 2^n$) is prime precisely when some residue $a \in \mathbb{Z}/N\mathbb{Z}$ satisfies
 $a^{(N - 1) / 2} = -1$.
 -/
-@[category textbook, AMS 11]
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/ToolsEnabled-Inc/formal-conjectures/blob/9a3f51f99a23aa0ff8bfd6d96c944d47a65352cf/HaloProofs/proth_primality_criterion.lean#L12"]
 theorem proth_primality_criterion (N : ℕ) (hN : IsProthNumber N) :
     N.Prime ↔ ∃ a : ZMod N, a ^ ((N - 1) / 2) = -1 := by
   sorry
