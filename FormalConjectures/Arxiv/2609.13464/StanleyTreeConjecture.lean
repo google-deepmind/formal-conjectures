@@ -58,10 +58,12 @@ noncomputable def chromaticSymmetricCoeff {V : Type*} [Fintype V] (G : SimpleGra
 then they are isomorphic.
 -/
 @[category research open, question, AMS 5]
-theorem stanley_tree_conjecture {V W : Type*} [Fintype V] [Fintype W]
-    (T₁ : SimpleGraph V) (T₂ : SimpleGraph W) (h₁ : T₁.IsTree) (h₂ : T₂.IsTree)
-    (h : ∀ m : ℕ →₀ ℕ, chromaticSymmetricCoeff T₁ m = chromaticSymmetricCoeff T₂ m) :
-    Nonempty (T₁ ≃g T₂) := by
+theorem stanley_tree_conjecture :
+    ∀ {V W : Type} [Fintype V] [Fintype W]
+      (T₁ : SimpleGraph V) (T₂ : SimpleGraph W),
+      T₁.IsTree → T₂.IsTree →
+      (∀ m : ℕ →₀ ℕ, chromaticSymmetricCoeff T₁ m = chromaticSymmetricCoeff T₂ m) →
+      Nonempty (T₁ ≃g T₂) := by
   sorry
 
 end Arxiv.«2609.13464»
