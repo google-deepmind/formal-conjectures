@@ -72,6 +72,29 @@ theorem beal_conjecture.variants.seventeen_seventeen_five {A B C : ℕ} :
   sorry
 
 /--
+Solved variants of the Beal conjecture for 21 exponent triples $(p, p, q)$: for each listed pair of
+primes $(p, q)$, if $A, B, C$ are positive integers with $A^p + B^p = C^q$, then $A, B, C$ have a
+common divisor greater than $1$.
+
+The formal proof also excludes every primitive integer solution of $a^p + b^p = c^q$ with
+$abc \ne 0$ for these pairs. Partial or conditional results were known for some of them:
+Billerey–Chen–Dieulefait–Freitas [arXiv:2205.15861, arXiv:2308.07062] and Dahmen–Siksek
+[arXiv:1309.4030] for $(7, 7, q)$ and $(11, 11, q)$, Chen–Koutsianas [arXiv:2210.02316, Thm 1.1]
+for $(p, p, 5)$, and Best–Dahmen–Freitas [arXiv:2510.12092, preprint] for $(13, 13, q)$. No earlier
+result was found for $(17, 17, 7)$, $(17, 17, 11)$, $(17, 17, 13)$, $(23, 23, 7)$, $(23, 23, 11)$,
+$(29, 29, 7)$, $(41, 41, 7)$, $(47, 47, 13)$ and $(197, 197, 7)$. The unrefereed preprints of
+Mihăilescu [arXiv:2509.18275] and Zhou [arXiv:2510.05448v1] claim broader results covering them.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000140"]
+theorem beal_conjecture.variants.twenty_one_signatures {A B C p q : ℕ}
+    (hpq : (p, q) ∈ ([(7, 11), (7, 23), (7, 29), (7, 43), (7, 71), (7, 197), (11, 5), (11, 7),
+      (11, 13), (13, 7), (13, 11), (17, 7), (17, 11), (17, 13), (23, 7), (23, 11), (29, 7), (41, 7),
+      (47, 13), (151, 5), (197, 7)] : List (ℕ × ℕ))) :
+    A ≠ 0 → B ≠ 0 → C ≠ 0 → A ^ p + B ^ p = C ^ q → 1 < Finset.gcd {A, B, C} id := by
+  sorry
+
+/--
 The Beal Conjecture implies Fermat's last theorem
 -/
 @[category textbook, AMS 11]
