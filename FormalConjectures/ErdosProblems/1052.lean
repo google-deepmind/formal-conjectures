@@ -24,6 +24,10 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/1052](https://www.erdosproblems.com/1052)
 - [SuWa66] Subbarao, M. V. and Warren, L. J., *Unitary perfect numbers*.
   Canad. Math. Bull. 9 (1966), 147–153.
+- [SCNW72] Subbarao, M. V., Cook, T. J., Newberry, R. S. and Weber, J. M.,
+  *On unitary perfect numbers*. Delta 3 (1972), no. 1, 22–26.
+- [Wa87] Wall, C. R., *On the largest odd component of a unitary perfect number*.
+  Fibonacci Quart. 25 (1987), 312–316.
 -/
 
 @[expose] public section
@@ -65,6 +69,18 @@ $v_2(n) \le 2$, proving that $6$, $60$, and $90$ are the only such unitary perfe
     "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000058&version=1"]
 theorem erdos_1052.variants.subbarao_warren (n : ℕ) :
     (IsUnitaryPerfect n ∧ n.factorization 2 ≤ 2) ↔ n ∈ ({6, 60, 90} : Set ℕ) := by
+  sorry
+
+/--
+Subbarao, Cook, Newberry and Weber [SCNW72] showed that every unitary perfect number $2^a m$ with
+$m$ odd, other than $6$, $60$, $90$ and $87360$, has $a \ge 11$ (as reported by Wall [Wa87]).
+In particular, $6$, $60$, $90$ and $87360 = 2^6 \cdot 3 \cdot 5 \cdot 7 \cdot 13$ are the only
+unitary perfect numbers $n$ with $v_2(n) \le 6$. This extends the case $v_2(n) \le 2$ of
+Subbarao and Warren [SuWa66] above.
+-/
+@[category research solved, AMS 11]
+theorem erdos_1052.variants.v2_le_six (n : ℕ) :
+    (IsUnitaryPerfect n ∧ n.factorization 2 ≤ 6) ↔ n ∈ ({6, 60, 90, 87360} : Set ℕ) := by
   sorry
 
 @[category test, AMS 11]
