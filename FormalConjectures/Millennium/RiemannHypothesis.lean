@@ -38,6 +38,7 @@ number fields.
 - [Wikipedia: Dedekind zeta function](https://en.wikipedia.org/wiki/Dedekind_zeta_function)
 - J. Neukirch, *Algebraic Number Theory*, Springer (Grundlehren 322), 1999, Chapter VII, §5.
 - D. A. Marcus, *Number Fields*, Springer (GTM 81), 1977, Chapter VII.
+- L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., Springer (GTM 83), 1997, Theorem 4.3.
 -/
 
 @[expose] public section
@@ -124,5 +125,35 @@ $\frac{1}{2}$. -/
 theorem extended_riemann_hypothesis (K : Type*) [Field K] [NumberField K] :
     ExtendedRiemannHypothesis K := by
   sorry
+
+/-- The Riemann zeta function is a Dedekind zeta function of `ℚ`. In particular
+`IsDedekindZeta ℚ` can be satisfied, so `ExtendedRiemannHypothesis ℚ` is not vacuous. -/
+@[category test, AMS 11]
+theorem isDedekindZeta_riemannZeta : IsDedekindZeta ℚ riemannZeta :=
+  ⟨fun _ hs ↦ (differentiableAt_riemannZeta hs).differentiableWithinAt,
+    fun _ hs ↦ (dedekindZeta_rat hs).symm⟩
+
+/-- The **Extended Riemann Hypothesis for $\mathbb{Q}$** is the Riemann Hypothesis: the Dedekind
+zeta function of $\mathbb{Q}$ is the Riemann zeta function, and its zeros outside the critical
+strip are the trivial zeros or lie in $\operatorname{Re} s \ge 1$, where there are none. -/
+@[category test, AMS 11]
+theorem extended_riemann_hypothesis.variants.rat_iff_riemannHypothesis :
+    ExtendedRiemannHypothesis ℚ ↔ RiemannHypothesis := by
+  constructor
+  · intro h s hz htriv hs1
+    rcases le_or_gt s.re 0 with h0 | h0
+    · exact absurd (riemannZeta_trivial_of_re_nonpos hz h0) htriv
+    rcases lt_or_ge s.re 1 with h1 | h1
+    · exact h riemannZeta isDedekindZeta_riemannZeta s h0 h1 hz
+    · exact absurd hz (riemannZeta_ne_zero_of_one_le_re h1)
+  · intro h Z hZ s h0 h1 hz
+    have hs1 : s ≠ 1 := by rintro rfl; simp at h1
+    rw [eqOn_compl_one_of_eqOn_re_gt_one hZ.1 isDedekindZeta_riemannZeta.1
+      (fun t ht ↦ (hZ.2 t ht).trans (isDedekindZeta_riemannZeta.2 t ht).symm) hs1] at hz
+    refine h s hz ?_ hs1
+    rintro ⟨n, rfl⟩
+    have : (-2 * ((n : ℂ) + 1)).re = -2 * ((n : ℝ) + 1) := by simp
+    rw [this] at h0
+    linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
 
 end ERH
