@@ -38,7 +38,7 @@ The answer is no: $m = 16384$ ($16m = 262144$) is impossible. See the linked Lea
 -/
 @[category research solved, question, AMS 20,
   formal_proof using lean4 at
-    "https://github.com/SohaibAli9/math-research/tree/db7207fe9d02aa9e2645b3f93f984348a1389b9f"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000152"]
 theorem kourovka_20_52 :
     ¬ ∀ m > 0, ∃ (G : Type) (_ : Group G), Finite G ∧ (∃ a b : G, a * b ≠ b * a) ∧
       Odd (Nat.card G) ∧ Nat.card G = Nat.card (ConjClasses G) + 16 * m := by
@@ -50,7 +50,7 @@ satisfies $|G| - k(G) = 262144$.
 -/
 @[category research solved, AMS 20,
   formal_proof using lean4 at
-    "https://github.com/SohaibAli9/math-research/tree/db7207fe9d02aa9e2645b3f93f984348a1389b9f"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000152"]
 theorem kourovka_20_52.variants.no_odd_group_diff_262144 :
     ∀ (G : Type) (_ : Group G), Finite G → Odd (Nat.card G) →
       Nat.card G ≠ Nat.card (ConjClasses G) + 262144 := by
