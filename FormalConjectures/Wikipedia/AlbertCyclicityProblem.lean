@@ -99,7 +99,39 @@ theorem degree_two_isCyclicDivisionAlgebra
     [Algebra.IsCentral K D] [FiniteDimensional K D]
     (hdim : Module.finrank K D = 4) :
     IsCyclicDivisionAlgebra K D := by
-  sorry
+  have hne : (⊥ : Subalgebra K D) ≠ ⊤ := by
+    simp [Subalgebra.bot_eq_top_iff_finrank_eq_one, hdim]
+  obtain ⟨x, hx, hsep⟩ := JacobsonNoether.exists_separable_and_not_isCentral' hne
+  let L := Algebra.adjoin K ({x} : Set D)
+  let := fieldOfFiniteDimensional K L
+  have hxL : x ∈ L := Algebra.self_mem_adjoin_singleton K x
+  have hlt : Module.finrank K L < 4 := by
+    rw [← hdim, ← L.finrank_toSubmodule]
+    apply Submodule.finrank_lt
+    intro h
+    apply hx
+    refine Algebra.IsCentral.out (K := K) (Subalgebra.mem_center_iff.mpr fun y => ?_)
+    have hy : y ∈ L := by rw [Algebra.toSubmodule_eq_top.mp h]; trivial
+    exact (Algebra.commute_of_mem_adjoin_self hy).symm
+  have hd : Module.finrank K L = 2 := by
+    have hdvd := Module.finrank_dvd_finrank_right K L D
+    rw [hdim] at hdvd
+    have h1 : Module.finrank K L ≠ 1 := fun h =>
+      hx ((Subalgebra.eq_bot_of_finrank_one h) ▸ hxL)
+    interval_cases Module.finrank K L <;> simp_all
+  have : Algebra.IsQuadraticExtension K L := ⟨hd⟩
+  have : Algebra.IsSeparable K L := by
+    apply (separableClosure.eq_top_iff K L).mp
+    refine ((IntermediateField.isSimpleOrder_of_finrank_prime K L
+      (hd.symm ▸ Nat.prime_two)).eq_bot_or_eq_top _).resolve_left ?_
+    intro h
+    have hm : (⟨x, hxL⟩ : L) ∈ separableClosure K L :=
+      (isSeparable_map_iff L.val Subtype.val_injective).mp hsep
+    rw [h, IntermediateField.mem_bot] at hm
+    obtain ⟨k, hk⟩ := hm
+    exact hx ⟨k, congrArg Subtype.val hk⟩
+  exact ⟨L, inferInstance, inferInstance, inferInstance, ⟨L.val⟩, inferInstance, inferInstance,
+    by simp [hd, hdim]⟩
 
 /-- **Wedderburn–Albert degree-$3$ theorem**: every central division $K$-algebra of degree $3$
 ($\dim_K D = 9$) is cyclic (proved by Wedderburn [We21] for $\operatorname{char} K \neq 3$ and
