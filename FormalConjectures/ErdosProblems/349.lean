@@ -121,32 +121,61 @@ theorem alpha_le_one_not_isGoodPair (t α : ℝ) (ht : 0 < t) (hα0 : 0 < α) (h
 a finite set $E$ of exponents with $k = \sum_{i \in E} 2^i$. Proved by strong induction:
 subtract the largest power $2^m \le k$, recurse on the remainder. A textbook-level building
 block for `one_two_isGoodPair` below; it says nothing about `IsGoodPair` itself. -/
-@[category textbook, AMS 11,
-  formal_proof using formal_conjectures at
-  "https://github.com/cepadugato/formal-conjectures/blob/19e39e33be27d46713a423263d38312fe40c9e78/FormalConjectures/ErdosProblems/349.lean#L319"]
+@[category textbook, AMS 11]
 theorem exists_finsetSum_two_pow (k : ℕ) :
     ∃ E : Finset ℕ, k = ∑ i ∈ E, 2 ^ i := by
-  sorry
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+    rcases eq_or_ne k 0 with rfl | hk
+    · exact ⟨∅, by simp⟩
+    obtain ⟨E, hE⟩ := ih (k / 2) (Nat.div_lt_self (Nat.pos_of_ne_zero hk) one_lt_two)
+    have hsum : ∑ i ∈ E.image (· + 1), 2 ^ i = 2 * (k / 2) := by
+      rw [Finset.sum_image (fun x _ y _ h => by omega), hE, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    by_cases hodd : Odd k
+    · obtain ⟨r, hr⟩ := hodd
+      refine ⟨insert 0 (E.image (· + 1)), ?_⟩
+      rw [Finset.sum_insert (by simp), hsum]
+      simp only [pow_zero]
+      show k = 1 + 2 * (k / 2)
+      omega
+    · have heven : Even k := Nat.not_odd_iff_even.mp hodd
+      obtain ⟨r, hr⟩ := heven
+      exact ⟨E.image (· + 1), by rw [hsum]; show k = 2 * (k / 2); omega⟩
 
-set_option linter.style.formal_proof_palomar false in
 /-- **The pair $(1, 2)$ is good.** The powers of two $\lfloor 1\cdot 2^n\rfloor = 2^n$ form an
 additively complete set: every $k \ge 1$ is a finite sum of distinct powers of two. -/
-@[category research solved, AMS 11,
-  formal_proof using formal_conjectures at
-  "https://github.com/cepadugato/formal-conjectures/blob/19e39e33be27d46713a423263d38312fe40c9e78/FormalConjectures/ErdosProblems/349.lean"]
+@[category research solved, AMS 11]
 theorem one_two_isGoodPair : IsGoodPair 1 2 := by
-  sorry
+  rw [IsGoodPair, IsAddComplete, Filter.eventually_atTop]
+  refine ⟨0, fun k hk => ?_⟩
+  obtain ⟨E, hE⟩ := exists_finsetSum_two_pow k.toNat
+  refine ⟨E.image (fun i => (2 ^ i : ℤ)), ?_, ?_⟩
+  · intro x hx
+    obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hx
+    refine ⟨i, ?_⟩
+    show ⌊(1 : ℝ) * 2 ^ i⌋ = (2 ^ i : ℤ)
+    have hreal : (1 : ℝ) * 2 ^ i = ((2 ^ i : ℕ) : ℝ) := by push_cast; ring
+    rw [hreal, Int.floor_natCast]
+    norm_cast
+  · rw [Finset.sum_image (fun x _ y _ h => by
+        exact Nat.pow_right_injective (le_refl 2) (by exact_mod_cast h))]
+    have hcast : (∑ i ∈ E, (2 ^ i : ℤ)) = ((∑ i ∈ E, 2 ^ i : ℕ) : ℤ) := by push_cast; rfl
+    rw [hcast, ← hE, Int.toNat_of_nonneg hk]
 
-set_option linter.style.formal_proof_palomar false in
 /-- **The dyadic fiber at $\alpha = 2$.** For every $k$, the pair $(1/2^k, 2)$ is good: the
 sequence $\lfloor 2^n / 2^k\rfloor$ is additively complete because at index $n = m + k$ it equals
 the exact power $2^m$, so its range contains all powers of two, which already form an additively
 complete set. Uses monotonicity `IsAddComplete.mono`. -/
-@[category research solved, AMS 11,
-  formal_proof using formal_conjectures at
-  "https://github.com/cepadugato/formal-conjectures/blob/19e39e33be27d46713a423263d38312fe40c9e78/FormalConjectures/ErdosProblems/349.lean"]
+@[category research solved, AMS 11]
 theorem dyadic_two_isGoodPair (k : ℕ) : IsGoodPair (1 / 2 ^ k) 2 := by
-  sorry
+  refine IsAddComplete.mono ?_ one_two_isGoodPair
+  rintro _ ⟨m, rfl⟩
+  refine ⟨m + k, ?_⟩
+  show ⌊1 / 2 ^ k * 2 ^ (m + k)⌋ = ⌊1 * 2 ^ m⌋
+  congr 1
+  rw [pow_add]
+  field_simp
 
 set_option linter.style.formal_proof_palomar false in
 /-- **Integer leading coefficient $t \ge 2$ blocks completeness.** For every integer base
@@ -174,7 +203,6 @@ theorem integer_isGoodPair_iff (t α : ℤ) (ht : 1 ≤ t) (hα : 1 ≤ α) :
     IsGoodPair (t : ℝ) (α : ℝ) ↔ t = 1 ∧ α = 2 := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- **The pair $(3/2, 2)$ is NOT good.** The negative companion of `dyadic_two_isGoodPair`:
 while every dyadic coefficient $1/2^k$ gives a good pair at $\alpha = 2$, the non-dyadic rational
 $t = 3/2$ does not. The sequence $\lfloor (3/2)\cdot 2^n\rfloor = 1, 3, 6, 12, 24, \ldots$ is not
@@ -183,10 +211,45 @@ $3$ (namely $\lfloor (3/2)\cdot 2^{n+1}\rfloor = 3\cdot 2^n$), so every subset s
 $\equiv 0$ or $1 \pmod 3$; the infinitely many integers $\equiv 2 \pmod 3$ are never reached.
 A partial result on Erdős Problem 349 in the same divisibility family as
 `int_coeff_ge_two_not_isGoodPair` (here the modulus is $3$). -/
-@[category research solved, AMS 11,
-  formal_proof using formal_conjectures at
-  "https://github.com/cepadugato/formal-conjectures/blob/erdos-349-three-halves-fiber-proof/FormalConjectures/ErdosProblems/349.lean"]
+@[category research solved, AMS 11]
 theorem three_halves_two_not_isGoodPair : ¬ IsGoodPair (3 / 2) 2 := by
-  sorry
+  intro h
+  obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp h
+  obtain ⟨B, hB, hsum⟩ := hN (3 * (N.natAbs + 1) + 2) (by omega)
+  have key : ∀ b ∈ B, b % 3 = 0 ∨ b = 1 := by
+    intro b hb
+    obtain ⟨n, hn⟩ := hB hb
+    rw [← hn]
+    cases n with
+    | zero => exact Or.inr (by norm_num)
+    | succ n =>
+      refine Or.inl ?_
+      have heq : ⌊(3 / 2 : ℝ) * 2 ^ (n + 1)⌋ = 3 * 2 ^ n := by
+        have hreal : (3 / 2 : ℝ) * 2 ^ (n + 1) = ((3 * 2 ^ n : ℕ) : ℝ) := by
+          rw [pow_succ]
+          push_cast
+          ring
+        rw [hreal]
+        exact_mod_cast Int.floor_natCast (3 * 2 ^ n)
+      show ⌊(3 / 2 : ℝ) * 2 ^ (n + 1)⌋ % 3 = 0
+      rw [heq]
+      omega
+  have hmod : (∑ b ∈ B, b) % 3 ≠ 2 := by
+    by_cases h1 : (1 : ℤ) ∈ B
+    · rw [← Finset.add_sum_erase B (fun b => b) h1]
+      have hdvd : (3 : ℤ) ∣ ∑ b ∈ B.erase 1, b := by
+        refine Finset.dvd_sum fun b hb => ?_
+        rcases key b (Finset.mem_of_mem_erase hb) with h0 | h1'
+        · exact Int.dvd_of_emod_eq_zero h0
+        · exact absurd h1' (Finset.ne_of_mem_erase hb)
+      omega
+    · have hdvd : (3 : ℤ) ∣ ∑ b ∈ B, b := by
+        refine Finset.dvd_sum fun b hb => ?_
+        rcases key b hb with h0 | h1'
+        · exact Int.dvd_of_emod_eq_zero h0
+        · exact absurd (h1' ▸ hb) h1
+      omega
+  rw [← hsum] at hmod
+  exact hmod (by omega)
 
 end Erdos349
