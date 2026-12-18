@@ -205,8 +205,7 @@ class BuildOutputProcessor:
         if ':' in target:
             file_path = None
         else:
-            # Single regex replacement: dots → slashes, then append .lean
-            file_path = re.sub(r'\.', '/', target) + '.lean'
+            file_path = self.module_to_path(target)
 
         return {
             'current': int(match.group(1)),
@@ -214,6 +213,26 @@ class BuildOutputProcessor:
             'target': target,
             'file': file_path,
         }
+
+    @staticmethod
+    def module_to_path(target: str) -> str:
+        """Convert a Lean module target to a `.lean` path, stripping `«...»` quoting
+        and keeping dots inside guillemets (e.g. arXiv IDs) intact."""
+        parts = []
+        current = []
+        depth = 0
+        for ch in target:
+            if ch == '«':
+                depth += 1
+            elif ch == '»':
+                depth = max(0, depth - 1)
+            elif ch == '.' and depth == 0:
+                parts.append(''.join(current))
+                current = []
+            else:
+                current.append(ch)
+        parts.append(''.join(current))
+        return '/'.join(parts) + '.lean'
 
     def process_line(self, line: str):
         """Process one output line with a simple state machine and stream output.
