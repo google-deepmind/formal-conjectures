@@ -27,6 +27,7 @@ public import FormalConjecturesUtil
 - [Er97e] Erdős, Paul, Some of my favourite unsolved problems. Math. Japon. (1997), 527-537.
 - [ErFi95] Erdős, Paul and Fishburn, Peter C., Multiplicities of interpoint distances in finite planar sets. Discrete Appl. Math. (1995), 141--147.
 - [HoPa34] Hopf, H. and Pannwitz, E., Aufgabe 167. Jber. Deutsch. Math. Verein. (1934), 114.
+- J. Shi, [Rare Distances in Finite Planar Point Sets and Erdős Problem #132](https://github.com/shijc25/erdos-132/blob/v1.0.0/paper/main.pdf) (2026).
 -/
 
 @[expose] public section
@@ -63,7 +64,7 @@ Note: we restrict to $n \geq 5$ following [Er84c]; the statement is false for $n
 witnessed by two equilateral triangles of the same side-length glued together (see
 `erdos_132.variants.four_points`).
 -/
-@[category research open, question, AMS 52]
+@[category research solved, question, AMS 52, formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000044&version=1"]
 theorem erdos_132.parts.i : ∀ P : Finset ℝ², 5 ≤ P.card →
     2 ≤ (lowMultiplicityDistances P).ncard := by
   sorry
@@ -72,7 +73,7 @@ theorem erdos_132.parts.i : ∀ P : Finset ℝ², 5 ≤ P.card →
 Must the number of such distances (occurring at least once but between at most $n$ pairs of
 points) $\to \infty$ as $n\to \infty$?
 -/
-@[category research open, question, AMS 52]
+@[category research solved, question, AMS 52, formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000044&version=1"]
 theorem erdos_132.parts.ii :
     Tendsto minLowMultiplicityDistances atTop atTop := by
   sorry
@@ -92,7 +93,7 @@ By [HoPa34] the diameter always occurs at least once but at most $n$ times, so
 besides the diameter, some other distance occurring at least once but between at most $n$
 pairs of points.
 -/
-@[category research open, question, AMS 52]
+@[category research solved, question, AMS 52, formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000044&version=1"]
 theorem erdos_132.variants.second_distance : ∀ P : Finset ℝ², 5 ≤ P.card →
     ∃ d ∈ lowMultiplicityDistances P, d ≠ Metric.diam (P : Set ℝ²) := by
   sorry
