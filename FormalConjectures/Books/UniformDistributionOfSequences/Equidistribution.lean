@@ -82,6 +82,7 @@ theorem isEquidistributedModuloOne_three_halves_pow :
     IsEquidistributedModuloOne (fun n => (3 / 2 : ℝ)^n) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- It is not true that for every transcendental number `x` the sequence `x * (3 / 2) ^ n` is
 equidistributed modulo `1`. The sequence `(3 / 2) ^ n` is lacunary, so by the theorem of
 Pollington [Pol79] and de Mathan [Mat80] the set of real numbers `x` for which `x * (3 / 2) ^ n`
@@ -91,16 +92,19 @@ transcendental numbers. Alternatively, an elementary nested-interval constructio
 `j`, which already rules out equidistribution for uncountably many, hence some transcendental,
 `x`. By Koksma's metric theorem (Kuipers–Niederreiter, Chapter 1, Section 4), the sequence
 `x * (3 / 2) ^ n` is equidistributed modulo `1` for almost all `x`. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Equidistribution_ThreeHalves/Bridge_Equidistribution_ThreeHalves.lean#L388"]
 theorem isEquidistributedModuloOne_transcendental_three_halves_pow :
     ¬ ∀ x : ℝ, Transcendental ℚ x →
       IsEquidistributedModuloOne (fun n ↦ x * (3 / 2 : ℝ) ^ n) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The sequence `(3/2)^n` has infinitely many accumulation points modulo `1`.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Equidistribution_ThreeHalves/Bridge_Equidistribution_ThreeHalves.lean#L249"]
 theorem isAccumulationPoint_three_halves_pow_infinite :
     {x | IsAccumulationPoint x (fun n => Int.fract <| (3 / 2 : ℝ)^n)}.Infinite := by
   sorry
