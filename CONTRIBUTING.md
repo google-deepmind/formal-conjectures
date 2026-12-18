@@ -82,10 +82,16 @@ This project follows
 
 5. **Mark a problem as solved.** If you become aware that a problem currently
    tagged `@[category research open]` has been solved, update its tag to
-   `@[category research solved]` and add a `@[formal_proof using <kind> at
-   "<url>"]` attribute pointing to the proof (formal or informal). See
-   [The `@[formal_proof]` attribute](#the-formal_proof-attribute) for the
-   accepted `<kind>` values.
+   `@[category research solved]` and cite the solution in its docstring.
+   This status change does not require a `formal_proof` attribute or a Palomar
+   entry. A Palomar entry is preferred when a formal proof is available;
+   the registry requirement applies only to `formal_proof` links, as described
+   [below](#the-formal_proof-attribute). Do not use `formal_proof` for an
+   informal solution.
+
+   If a Palomar entry for the problem is pending, open an issue (or update an
+   existing one) linking to the pending submission. Wait until the entry is
+   accepted before opening a status-change PR, to avoid redundant PRs.
 
 6. **Fix misformalisations.** PRs fixing incorrect formal statements and issues
    flagging problems are especially appreciated.
@@ -265,8 +271,11 @@ Use `@[formal_proof using <kind> at "link"]` where `<kind>` is one of:
   etc.).
 
 For a `research solved` problem, new `formal_proof` links must point to a Palomar entry at
-`https://palomar-registry.org/entry.html?id=...`. The attribute checks the URL's
-shape, not whether the entry exists. This also applies to conditional formal proofs.
+`https://palomar-registry.org/entry.html?id=...`. This requirement applies only to
+`formal_proof` links; the `research solved` category alone does not require an entry.
+If no entry exists, submit one and wait for it to be accepted before adding the link.
+The attribute checks the URL's shape, not whether the entry exists. This also applies to
+conditional formal proofs.
 Existing proofs without a Palomar entry can disable this check for one declaration
 with `set_option linter.style.formal_proof_palomar false in` before its docstring.
 The other formal proof checks remain enabled.
