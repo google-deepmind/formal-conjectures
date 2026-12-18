@@ -36,13 +36,14 @@ variable {d : ℤ} [Fact <| Squarefree d] [Fact <| d ≠ 1]
 
 /-- The discriminant of `ℚ[√d]` for `d ≥ 2` squarefree congruent to 1 mod 4 is `d`. -/
 @[category textbook, AMS 11, simp]
-lemma discr_rat_of_modEq_one (hd₄ : d ≡ 1 [ZMOD 4]) : discr (QuadraticAlgebra ℚ d 0) = d := by
+lemma discr_rat_of_modEq_one (hd₄ : d ≡ 1 [ZMOD 4]) :
+    NumberField.discr (QuadraticAlgebra ℚ d 0) = d := by
   sorry
 
 /-- The discriminant of `ℚ[√d]` for `d ≥ 2` squarefree not congruent to 1 mod 4 is `4 * d`. -/
 @[category textbook, AMS 11, simp]
 lemma discr_rat_of_not_modEq_one (hd₄ : ¬ d ≡ 1 [ZMOD 4]) :
-    discr (QuadraticAlgebra ℚ d 0) = 4 * d := by
+    NumberField.discr (QuadraticAlgebra ℚ d 0) = 4 * d := by
   sorry
 
 end QuadraticAlgebra
@@ -64,7 +65,11 @@ algebra `QuadraticAlgebra K a b` for some `a b : K`. -/
 lemma isQuadraticExtension_iff_exists_quadraticAlgebra :
     IsQuadraticExtension K L ↔ ∃ a b, Nonempty (L ≃ₐ[K] QuadraticAlgebra K a b) where
   mp _ := exists_quadraticAlgebra_of_isQuadraticExtension ..
-  mpr := by rintro ⟨a, b, ⟨e⟩⟩; sorry
+  mpr := by
+    rintro ⟨a, b, ⟨e⟩⟩
+    have : Module.Free K L := Module.Free.of_equiv e.symm.toLinearEquiv
+    refine { finrank_eq_two' := ?_ }
+    rw [e.toLinearEquiv.finrank_eq, QuadraticAlgebra.finrank_eq_two]
 
 end Algebra
 
@@ -86,7 +91,11 @@ lemma isQuadraticExtension_iff_exists_quadraticAlgebra :
     IsQuadraticExtension ℚ K ↔
       ∃ d ≠ (1 : ℤ), Squarefree d ∧ Nonempty (K ≃+* QuadraticAlgebra ℚ d 0) where
   mp _ := exists_quadraticAlgebra_of_isQuadraticExtension _
-  mpr := by rintro ⟨d, hd₁, hd, ⟨e⟩⟩; sorry
+  mpr := by
+    rintro ⟨d, hd₁, hd, ⟨e⟩⟩
+    have : Module.Free ℚ K := Module.Free.of_equiv e.toRatAlgEquiv.symm.toLinearEquiv
+    refine { finrank_eq_two' := ?_ }
+    rw [e.toRatAlgEquiv.toLinearEquiv.finrank_eq, QuadraticAlgebra.finrank_eq_two]
 
 /-- An integer `D` is a fundamental discriminant iff it is the discriminant of the explicit
 quadratic field `QuadraticAlgebra ℚ d 0` for some squarefree `d : ℤ` not equal to 1. -/

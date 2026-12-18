@@ -113,7 +113,9 @@ below $1$, then Problem 10.61 holds at $\alpha$.
 in this degree-two case.
 -/
 @[category research solved, AMS 11 37, formal_proof using lean4 at
-  "https://github.com/rwst/Pisot-Cantor-61/blob/a464f1cd3c8d14229a2f1d7881773987446d0df0/BB61/Criterion.lean#L230"]
+  "https://github.com/rwst/Pisot-Cantor-61/blob/a464f1cd3c8d14229a2f1d7881773987446d0df0/BB61/Criterion.lean#L230",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-31-000013"]
 theorem problem_10_61.variants.covering_criterion {a b : ℤ} {α : ℝ}
     (hroot : α ^ 2 = a * α + b) (hα : 1 < α) (hβ : (a : ℝ) - α ≠ 0)
     (hconj : |(a : ℝ) - α| < 1) (hA : routeAExponent α |(a : ℝ) - α| < 1) :
@@ -129,7 +131,9 @@ The criterion therefore never reaches the slice $2 < \alpha \le 4$, and says not
 a quadratic $\alpha$ with $A(\alpha) \ge 1$.
 -/
 @[category research solved, AMS 11 37, formal_proof using lean4 at
-  "https://github.com/rwst/Pisot-Cantor-61/blob/a464f1cd3c8d14229a2f1d7881773987446d0df0/BB61/RouteANormalForm.lean#L283"]
+  "https://github.com/rwst/Pisot-Cantor-61/blob/a464f1cd3c8d14229a2f1d7881773987446d0df0/BB61/RouteANormalForm.lean#L283",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-31-000013"]
 theorem problem_10_61.variants.covering_criterion_range {a b : ℤ} {α : ℝ}
     (hroot : α ^ 2 = a * α + b) (hα : 1 < α) (hconj : |(a : ℝ) - α| < 1) (hb : b ≠ 0) :
     routeAExponent α |(a : ℝ) - α| < 1 ↔
@@ -144,7 +148,9 @@ $J \subseteq (0, 1)$, the same for every $\xi \in C(\alpha)$ and every $n \ge 0$
 $\{\xi \alpha^n\}$ misses.
 -/
 @[category research solved, AMS 11 37, formal_proof using lean4 at
-  "https://github.com/rwst/Pisot-Cantor-61/blob/a464f1cd3c8d14229a2f1d7881773987446d0df0/BB61/RouteA.lean#L163"]
+  "https://github.com/rwst/Pisot-Cantor-61/blob/a464f1cd3c8d14229a2f1d7881773987446d0df0/BB61/RouteA.lean#L163",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-31-000013"]
 theorem problem_10_61.variants.two_add_sqrt_five :
     ∃ x r : ℝ, 0 < r ∧ Set.Ioo (x - r) (x + r) ⊆ Set.Ioo 0 1 ∧
       ∀ ξ ∈ pisotCantorSet (2 + Real.sqrt 5), ∀ n : ℕ,
@@ -158,7 +164,9 @@ confinement-gap certificate in exact $\mathbb{Z}[\sqrt 3]$ arithmetic. This $\al
 in the slice $2 < \alpha \le 4$, which the covering criterion does not reach.
 -/
 @[category research solved, AMS 11 37, formal_proof using lean4 at
-  "https://github.com/rwst/Pisot-Cantor-61/blob/a464f1cd3c8d14229a2f1d7881773987446d0df0/BB61/GapSqrtThree.lean#L298"]
+  "https://github.com/rwst/Pisot-Cantor-61/blob/a464f1cd3c8d14229a2f1d7881773987446d0df0/BB61/GapSqrtThree.lean#L298",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-31-000013"]
 theorem problem_10_61.variants.two_add_sqrt_three :
     ∀ ξ ∈ pisotCantorSet (2 + Real.sqrt 3),
       ¬ IsEquidistributedModuloOne fun n : ℕ => ξ * (2 + Real.sqrt 3) ^ (n + 1) := by
@@ -182,7 +190,7 @@ theorem one_mem_pisotCantorSet {α : ℝ} (hα : 1 < α) : 1 ∈ pisotCantorSet 
   refine ⟨fun _ => true, ?_⟩
   have hsum : ∑' k : ℕ, (if (fun _ : ℕ => true) k then (1 : ℝ) else 0) * α⁻¹ ^ (k + 1)
       = α⁻¹ * (1 - α⁻¹)⁻¹ := by
-    simp only [if_true, one_mul, pow_succ']
+    simp only [ite_true, one_mul, pow_succ']
     rw [tsum_mul_left, tsum_geometric_of_lt_one (by positivity) hinv]
   rw [cantorPoint, hsum]
   have h1 : α - 1 ≠ 0 := sub_ne_zero.mpr (ne_of_gt hα)

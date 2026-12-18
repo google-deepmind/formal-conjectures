@@ -390,7 +390,7 @@ theorem mutualInfo_dictator (p : ℝ) :
     unfold entropy binEntropyBits
     rw [Fintype.sum_prod_type, Fintype.sum_bool, sum_cube_one, sum_cube_one]
     simp only [jm]
-    simp only [if_true, if_false, Bool.true_eq_false, Bool.false_eq_true]
+    simp only [ite_true, ite_false, Bool.true_eq_false, Bool.false_eq_true]
     rw [Real.binEntropy_eq_negMulLog_add_negMulLog_one_sub, negMulLog_div_two, negMulLog_div_two]
     field_simp
     ring

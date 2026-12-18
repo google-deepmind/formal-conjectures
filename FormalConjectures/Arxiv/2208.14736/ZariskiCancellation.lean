@@ -84,7 +84,8 @@ theorem zariski_cancellation_problem.variants.dim_one
 /--
 The two variable polynomial ring `k[X]` is cancellative in any characteristic
 -/
-@[category research solved, AMS 13 14]
+@[category research solved, AMS 13 14, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000065&version=1"]
 theorem zariski_cancellation_problem.variants.dim_two {k : Type*} [Field k] :
     IsCancellative k (MvPolynomial (Fin 2) k) := by
   sorry
