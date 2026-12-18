@@ -198,14 +198,16 @@ lemma isConnectedMap_symm_of_E1 (f : ℝ^1 ≃ ℝ^1) (hf : IsConnectedMap f) : 
   exact isConnectedMap_comp (isConnectedMap_comp h1 hg_symm_conn) h2
 
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Assume for $n>1$, $f:\mathbb{R}^n\to\mathbb{R}^n$ is a bijection, where $\mathbb{R}^n$ is equipped
 with the standard topology. Does the connectedness of (the induced power set map) $f$ imply
 that of $f^{-1}$?
 -/
-@[category research open, question, AMS 26 54]
+@[category research solved, question, AMS 26 54,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/e9d5fe02a609187db84fd7e2d27c0199b09d4fd0/mo-235893"]
 theorem mathoverflow_235893 :
-    ∀ n > 1, ∀ (f : ℝ^n ≃ ℝ^n), IsConnectedMap f → IsConnectedMap f.symm := by
+    ¬ (∀ n > 1, ∀ (f : ℝ^n ≃ ℝ^n), IsConnectedMap f → IsConnectedMap f.symm) := by
   sorry
 
 /--
