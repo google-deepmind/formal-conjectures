@@ -69,10 +69,12 @@ theorem mahler_conjecture.variants.consequence (H : 1 / 2 < Ω (3 / 2)) :
       (Filter.Eventually.of_forall fun n ↦ Int.fract_nonneg _)
   linarith
 
+set_option linter.style.formal_proof_palomar false in
 /-- Flatto, Lagarias and Pollington proved that for all rational `p/q > 1` in lowest terms with
 `q ≥ 2`, we have `Ω(p/q) ≥ 1/p`: for every `θ > 0`, the limit points of `{θ (p/q)^n}` are not
 contained in any interval of length less than `1/p`. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/04beaac19d26e8081edb51dcddf804e3e27bcd08/proofs/Mahler32_FLP/Bridge_Mahler32_FLP.lean"]
 theorem mahler_conjecture.variants.flatto_lagarias_pollington (p q : ℕ) (hq : 1 < q)
     (hpq : p.Coprime q) (hpq' : q < p) : 1 / p ≤ Ω (p / q) := by
   sorry
