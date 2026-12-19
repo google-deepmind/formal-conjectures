@@ -48,6 +48,7 @@ The claim is false: Mattia Calzavara gave counterexamples. The smallest one in t
 one-bridge family has 17 vertices, with $L_s + b = 19$ and right side $19 + 1/64$. The preprint
 does not determine the smallest counterexample overall.
 -/
+set_option linter.style.formal_proof_palomar false in
 @[category research solved, AMS 5, formal_proof using lean4 at
   "https://github.com/shaivsaga/formal-conjectures-proofs/blob/d50b61d12aae32173f996c9bf6cafcbbeae4b4bd/proofs/WrittenOnTheWallII/GraphConjecture184/Solution.lean",
   formal_proof using lean4 at
