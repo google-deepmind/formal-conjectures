@@ -53,7 +53,8 @@ This is true. This appears to have first been shown by Klarner [Kl82], with a ge
 given by Kolpakov and Talambutsa [KoTa22]. Essentially the same proof was found independently by
 Barreto in the comment section.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_481 {r : ℕ} (a b : Fin r → ℕ) (ha : ∀ i, 0 < a i)
     (hab : 1 < ∑ i, (1 : ℝ) / a i) :
     ∃ k, ¬ ((T a b)^[k] [1]).Nodup := by

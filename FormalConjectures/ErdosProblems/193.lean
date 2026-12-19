@@ -73,7 +73,8 @@ theorem erdos_193 :
 /--
 [GeRa79] showed that the answer is yes for $\mathbb{Z}^2$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000071"]
 theorem erdos_193_z2 :
     ∀ S : Set (Fin 2 → ℤ), S.Finite →
       ∀ a : ℕ → Fin 2 → ℤ, IsSWalk S a → (range a).Infinite →
