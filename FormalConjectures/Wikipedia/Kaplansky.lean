@@ -87,6 +87,7 @@ section CharZero
 universe u v
 
 omit hG in
+set_option linter.style.formal_proof_palomar false in
 /--
 The idempotent conjecture over every commutative domain $R$ of characteristic zero, as stated
 in the Lean proof of [OAI26b]: if every element of finite order in $G$ is the identity,
@@ -95,7 +96,8 @@ then $R[G]$ has no idempotents other than $0$ and $1$.
 OpenAI's Lean theorem states more: the Bass trace of an idempotent matrix over $\mathbb{C}[G]$ is
 its augmentation rank.
 -/
-@[category research solved, AMS 16 20]
+@[category research solved, AMS 16 20, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/KaplanskyCharZeroIdempotent/Bridge_KaplanskyCharZeroIdempotent.lean#L42-L46"]
 theorem idempotent_conjecture.variants.charZero :
     ∀ (G : Type u) [Group G], (∀ g : G, IsOfFinOrder g → g = 1) →
       ∀ (R : Type v) [CommRing R] [IsDomain R] [CharZero R] (e : MonoidAlgebra R G),
