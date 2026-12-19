@@ -64,7 +64,8 @@ of arbitrarily large girth. The [Lean formalization](https://github.com/tokengr1
 of their [paper](https://arxiv.org/abs/2611.24735) covers the weaker case $t=4$ and $c=7$,
 which suffices for the negative answer.
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000086"]
 theorem erdos_1111 :
     ¬(∀ t c : ℕ, 1 ≤ t → 1 ≤ c → ∃ d : ℕ, 1 ≤ d ∧
       ∀ (V : Type*) [Finite V] (G : SimpleGraph V),
