@@ -60,7 +60,27 @@ theorem c6a_eq_half : C6a = 1 / 2 := by
 finite set, every element belongs to exactly half of the sets. -/
 @[category research solved, AMS 5]
 theorem c6a_upper_bound : C6a ≤ 1 / 2 := by
-  sorry
+  apply csSup_le
+  · refine ⟨0, fun A _ _ ↦ ⟨0, by simp⟩⟩
+  · intro c hc
+    let A : Finset (Finset ℕ) := {∅, {0}}
+    have hne : A ≠ {∅} := by decide
+    have huc : ∀ᵉ (X ∈ A) (Y ∈ A), X ∪ Y ∈ A := by decide
+    obtain ⟨i, hi⟩ := hc A hne huc
+    have hA : (#A : ℝ) = 2 := by
+      have : #A = 2 := by decide
+      exact_mod_cast this
+    have hfilt : #{x ∈ A | i ∈ x} ≤ 1 := by
+      have hsub : {x ∈ A | i ∈ x} ⊆ ({{0}} : Finset (Finset ℕ)) := by
+        intro x hx
+        simp only [mem_filter, mem_insert, mem_singleton, A] at hx ⊢
+        rcases hx.1 with rfl | rfl
+        · simp at hx
+        · rfl
+      exact (card_le_card hsub).trans (by simp)
+    have hfiltR : (#{x ∈ A | i ∈ x} : ℝ) ≤ 1 := by exact_mod_cast hfilt
+    rw [hA] at hi
+    linarith
 
 /-- Can the best known upper bound $1/2$ be improved? -/
 @[category research open, question, AMS 5]
