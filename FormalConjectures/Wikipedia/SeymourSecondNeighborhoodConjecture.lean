@@ -75,7 +75,8 @@ Every tournament has a vertex whose second out-neighbourhood is at least as larg
 
 *References:* [DL95], [Fi96], [HT00].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000157"]
 theorem seymour_second_neighborhood_conjecture.variants.tournament
     {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] (D : Digraph V) [DecidableRel D.Adj]
     (hD : D.IsTournament) :
