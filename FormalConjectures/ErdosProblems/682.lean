@@ -70,8 +70,6 @@ $$2183+30030d\textrm{ and }2201+30030d$$
 are both prime, and then they must necessarily be consecutive primes. These give a counterexample
 since $30030=2\cdot 3 \cdot 5\cdot 7\cdot 11\cdot 13$ and every integer in $[2184,2200]$ is
 divisible by at least one of these primes.
-
-This was formalized in Lean by Codex and GPT-5.6 Sol.
 -/
 @[category textbook, AMS 11]
 theorem erdos_682.variants.dickson_counterexample (d : ℕ) (h₁ : (2183 + 30030 * d).Prime)
