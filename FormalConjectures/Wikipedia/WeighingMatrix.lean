@@ -98,12 +98,13 @@ theorem weighing_matrix_conjecture (m w : ℕ) (hm : 1 ≤ m) (hw : w ≤ 4 * m)
     ∃ W, IsWeighingMatrix (n := 4 * m) w W := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Asymptotic existence of weighing matrices** (Eades [Ea76]; Geramita–Seberry [GS79], Thm. 7.17):
 for every fixed weight $w$, a weighing matrix $W(4m, w)$ exists for all sufficiently large multiples
 $4m$.
 -/
-@[category research solved, AMS 5 15]
+@[category research solved, AMS 5 15, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/WeighingMatrix_Asymptotic/Bridge_WeighingMatrix_Asymptotic.lean"]
 theorem weighing_matrix_conjecture.variants.asymptotic (w : ℕ) :
     ∀ᶠ m in Filter.atTop, ∃ W, IsWeighingMatrix (n := 4 * m) w W := by
   sorry
