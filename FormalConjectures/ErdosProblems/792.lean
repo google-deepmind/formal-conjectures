@@ -119,7 +119,9 @@ theorem erdos_792 :
 Alon and Kleitman [AlKl90, Proposition 1.1] improved the lower bound to $(n+1)/3$.
 Here we restrict to sets of $n \geq 3$ positive integers, to match Bourgain's bound below.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000051"]
 theorem erdos_792.variants.alon_kleitman (A : Finset ℤ)
     (h_positive : ∀ a ∈ A, 0 < a) (h_card : 3 ≤ A.card) :
     ∃ B ⊆ A, IsSumFree (B : Set ℤ) ∧ A.card + 1 ≤ 3 * B.card := by

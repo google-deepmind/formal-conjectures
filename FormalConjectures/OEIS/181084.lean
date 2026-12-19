@@ -50,8 +50,16 @@ noncomputable def a (m : ℕ) : ℚ :=
 
 @[category test, AMS 11]
 theorem a_0 : a 0 = 1 := by
-  rw [a, hannaExp, coeff_subst_exp (by simp [hannaLog])]
-  simp
+  have h0 : MvPowerSeries.constantCoeff
+      (hannaLog fun n k => if k ≤ n then (n.choose k : ℤ) ^ (n + k + 1) else 0) = 0 := by
+    change constantCoeff _ = 0
+    simp [hannaLog, ← coeff_zero_eq_constantCoeff_apply]
+  rw [a, hannaExp, coeff_zero_eq_constantCoeff_apply]
+  change MvPowerSeries.constantCoeff _ = 1
+  rw [constantCoeff_subst (HasSubst.of_constantCoeff_zero h0), finsum_eq_single _ (0 : ℕ)]
+  · simp
+  · intro d hd
+    simp [map_pow, h0, zero_pow hd]
 
 @[category test, AMS 11]
 theorem a_1 : a 1 = 1 := by
@@ -61,23 +69,31 @@ theorem a_1 : a 1 = 1 := by
 @[category test, AMS 11]
 theorem a_2 : a 2 = 2 := by
   rw [a, hannaExp, coeff_subst_exp (by simp [hannaLog])]
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, pow_succ, pow_zero, one_mul,
-    coeff_mul, Finset.Nat.sum_antidiagonal_succ, Finset.Nat.antidiagonal_zero, Finset.sum_singleton]
-  norm_num [hannaLog, Finset.sum_Icc_succ_top, Nat.factorial]
+  simp [Finset.sum_range_succ, pow_succ, coeff_mul, Finset.Nat.antidiagonal_succ, hannaLog,
+    Finset.sum_Icc_succ_top]
+  norm_num
 
 @[category test, AMS 11]
 theorem a_3 : a 3 = 10 := by
   rw [a, hannaExp, coeff_subst_exp (by simp [hannaLog])]
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, pow_succ, pow_zero, one_mul,
-    coeff_mul, Finset.Nat.sum_antidiagonal_succ, Finset.Nat.antidiagonal_zero, Finset.sum_singleton]
-  norm_num [hannaLog, Finset.sum_Icc_succ_top, Nat.factorial]
+  simp [Finset.sum_range_succ, pow_succ, coeff_mul, Finset.Nat.antidiagonal_succ, hannaLog,
+    Finset.sum_Icc_succ_top]
+  norm_num
 
 @[category test, AMS 11]
 theorem a_4 : a 4 = 92 := by
-  rw [a, hannaExp, coeff_subst_exp (by simp [hannaLog])]
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, pow_succ, pow_zero, one_mul,
-    coeff_mul, Finset.Nat.sum_antidiagonal_succ, Finset.Nat.antidiagonal_zero, Finset.sum_singleton]
-  norm_num [hannaLog, Finset.sum_Icc_succ_top, Nat.factorial]
+  rw [a, hannaExp]
+  set L := hannaLog fun n k => if k ≤ n then (n.choose k : ℤ) ^ (n + k + 1) else 0
+  have h0 : constantCoeff L = 0 := by simp [L, hannaLog]
+  have hc0 : coeff 0 L = 0 := by simp [L, hannaLog]
+  have hc1 : coeff 1 L = 1 := by simp [L, hannaLog]
+  have hc2 : coeff 2 L = 3 / 2 := by simp [L, hannaLog, Finset.sum_Icc_succ_top]; norm_num
+  have hc3 : coeff 3 L = 25 / 3 := by simp [L, hannaLog, Finset.sum_Icc_succ_top]; norm_num
+  have hc4 : coeff 4 L = 327 / 4 := by simp [L, hannaLog, Finset.sum_Icc_succ_top]; norm_num
+  rw [coeff_subst_exp h0]
+  simp [Finset.sum_range_succ, pow_succ, coeff_mul, Finset.Nat.antidiagonal_succ,
+    hc0, hc1, hc2, hc3, hc4]
+  norm_num
 
 /--
 "Conjecture: this sequence consists entirely of integers."

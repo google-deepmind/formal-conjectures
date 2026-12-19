@@ -58,7 +58,9 @@ Erdős [Er87b] describes this as a conjecture of himself, Croft, and Purdy. It w
 Szemerédi and Trotter [SzTr83]. We take $k \geq 2$, since for $k \leq 1$ there are infinitely
 many $k$-rich lines.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000017"]
 theorem erdos_1069 :
     ∃ C : ℝ, 0 < C ∧ ∀ (n k : ℕ) (s : Finset ℝ²), s.card = n → 2 ≤ k →
       (k : ℝ) ≤ Real.sqrt n →

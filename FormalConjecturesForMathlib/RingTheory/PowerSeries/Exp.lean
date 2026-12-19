@@ -48,6 +48,6 @@ theorem coeff_subst_exp {L : ℚ⟦X⟧} (hL : constantCoeff L = 0) (m : ℕ) :
     rw [Finset.coe_range, Set.mem_Iio]
     by_contra h
     apply hd
-    rw [mul_pow, coeff_X_pow_mul', if_neg (by omega), smul_zero]
+    rw [mul_pow, coeff_X_pow_mul', ite_eq_right (by omega), smul_zero]
 
 end PowerSeries

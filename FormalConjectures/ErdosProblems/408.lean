@@ -150,7 +150,9 @@ These are Theorems I and III of [Pi29]; Pillai's function $R(n)$ is the least $r
 $\phi_r(n) = 1$, which is $f(n)$. The lower bound is attained at $n = 2 \cdot 3^k$, and
 $f(2^k) = k$ (`Erdos408.f_two_pow`), so the upper bound cannot be replaced by $f(n) < \log_2 n$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000050"]
 theorem erdos_408.variants.pillai (n : ℕ) (hn : 2 ≤ n) :
     ⌊(Real.log n - Real.log 2) / Real.log 3⌋₊ + 1 ≤ f n ∧
       f n ≤ ⌊Real.log n / Real.log 2⌋₊ + 1 := by

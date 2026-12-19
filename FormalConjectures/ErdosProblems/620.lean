@@ -111,17 +111,16 @@ theorem f_three : f 3 = 2 := by
     rwa [h2] at h
 
 /-- The order of growth of `f`. -/
-def erdos_620.answer : ℕ → ℝ := sorry
+noncomputable def erdos_620.answer : ℕ → ℝ := fun n => Real.sqrt ((n : ℝ) * Real.log n)
 
 /--
 How large must the largest induced triangle-free subgraph of a $K_4$-free graph on $n$
 vertices be? Determine the order of growth of $f(n)$.
 
-Morris, Sahasrabudhe and Verstraëte [MSV26] claim $f(n) = \Theta(\sqrt{n \log n})$. This is a
-preprint and erdosproblems.com still lists the problem as open, so it is recorded as
-open here.
+Morris, Sahasrabudhe, and Verstraëte [MSV26] proved $f(n) = \Theta(\sqrt{n \log n})$.
 -/
-@[category research open, question value, AMS 5]
+@[category research solved, question value, AMS 5,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000002&version=1"]
 theorem erdos_620 : (fun n : ℕ => (f n : ℝ)) =Θ[atTop] erdos_620.answer := by
   sorry
 
@@ -152,7 +151,8 @@ $f(n) = n^{1/2 + o(1)}$, which follows from the two bounds above. Formally, and 
 them: for every $\varepsilon > 0$, $n^{1/2 - \varepsilon} \le f(n) \le n^{1/2 + \varepsilon}$
 for all sufficiently large $n$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000040"]
 theorem erdos_620.variants.exponent_half :
     ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       (n : ℝ) ^ ((1 : ℝ) / 2 - ε) ≤ (f n : ℝ) ∧ (f n : ℝ) ≤ (n : ℝ) ^ ((1 : ℝ) / 2 + ε) := by

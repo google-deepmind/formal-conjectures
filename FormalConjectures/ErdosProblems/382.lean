@@ -70,7 +70,7 @@ theorem lt_two_mul_of_largestPrimeRepeated {u v : ℕ} (h : LargestPrimeRepeated
     lt_of_lt_of_le hq.one_lt (Nat.le_of_dvd (Nat.pos_of_ne_zero hP0) hqP)
   -- The largest prime factor `p` satisfies `q ≤ p`, so `v < 2 * p`.
   set p := Nat.maxPrimeFac (∏ m ∈ Finset.Icc u v, m)
-  have hp : p.Prime := Nat.prime_maxPrimeFac_of_one_lt _ hP1
+  have hp : p.Prime := Nat.prime_maxPrimeFac_of_one_lt hP1
   have hpq : q ≤ p := Nat.le_maxPrimeFac hP0 hq hqP
   have hv2 : v < 2 * p := by omega
   -- Hence `p` is the only multiple of `p` in `[u, v]`.
