@@ -45,7 +45,7 @@ noncomputable def expSum (F : ℝ → ℝ) (T N : ℝ) (a b : ℕ) : ℂ :=
 $$\left|F^{(p+1)}(u) - \frac{d^p}{du^p} u^{-\sigma}\right| \le \delta.$$
 -/
 def IsApproxModelPhase (F : ℝ → ℝ) (σ : ℝ) (P : ℕ) (δ : ℝ) : Prop :=
-  ContDiffOn ℝ ⊤ F (Icc 1 2) ∧
+  ContDiffOn ℝ (⊤ : ℕ∞) F (Icc 1 2) ∧
     ∀ p ≤ P, ∀ u ∈ Icc (1 : ℝ) 2,
       |iteratedDerivWithin (p + 1) F (Icc 1 2) u -
         iteratedDerivWithin p (fun v : ℝ => v ^ (-σ)) (Icc 1 2) u| ≤ δ
