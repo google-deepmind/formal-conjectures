@@ -183,6 +183,7 @@ public import FormalConjecturesForMathlib.Economics.LotteryUtility
 public import FormalConjecturesForMathlib.Economics.PlanarScreening
 public import FormalConjecturesForMathlib.FieldTheory.MilnorKTheory
 public import FormalConjecturesForMathlib.FieldTheory.MvRatFunc.Defs
+public import FormalConjecturesForMathlib.Geometry.«CAT(0)»
 public import FormalConjecturesForMathlib.Geometry.Euclidean
 public import FormalConjecturesForMathlib.Geometry.Group.Hyperbolic
 public import FormalConjecturesForMathlib.Geometry.Manifold.LieGroupPresentation
