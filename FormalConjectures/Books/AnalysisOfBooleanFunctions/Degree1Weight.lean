@@ -1,5 +1,5 @@
 /-
-Copyright 2025 The Formal Conjectures Authors.
+Copyright 2026 The Formal Conjectures Authors.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -16,35 +16,91 @@ limitations under the License.
 
 module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
-# Degree-1 Fourier Weight Conjecture
+# Degree-1 Fourier weight of linear threshold functions
 
-Author: Alexey Milovanov
+*Reference:*
+- [O'D14] R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press (2014),
+  Conjecture 5.3. [doi:10.1017/CBO9781139814782](https://doi.org/10.1017/CBO9781139814782)
 
-This file states the Degree-1 Fourier Weight Conjecture (Conjecture 5.3)
-from Ryan O'Donnell's "Analysis of Boolean Functions" (2014).
-
-*Reference:* R. O'Donnell, [Analysis of Boolean Functions](https://doi.org/10.1017/CBO9781139814782) (2014), Conjecture 5.3.
-
-The conjecture asserts that for any Linear Threshold Function (LTF),
-the Fourier weight at degree at most 1 is at least $2/\pi$.
-This lower bound is asymptotically tight and is achieved by the
-Majority function as $n \to \infty$.
+We identify $\{-1, 1\}^n$ with $\mathbb{F}_2^n$, a bit $b$ standing for $(-1)^b$. The bound
+$\mathbf{W}^{\le 1}[f] \ge 1/2$ for every linear threshold function $f$ is [O'D14, Theorem 5.2].
+Majority functions show that $2/\pi$ would be best possible [O'D14, Exercise 2.22].
 -/
 
-open Finset BooleanAnalysis
+@[expose] public section
+
+open scoped BigOperators
 
 namespace Books.AnalysisOfBooleanFunctions
 
-/-- English version: "If `f : 𝔽₂ⁿ → {-1, 1}` is a linear threshold function,
-then its Fourier weight at degree at most 1 is at least `2/π`." -/
+variable {n : ℕ}
+
+/--
+The Fourier coefficient of $f : \mathbb{F}_2^n \to \mathbb{R}$ on $S \subseteq [n]$,
+$$\hat{f}(S) = \mathbb{E}_x\Big[f(x) \prod_{i \in S} (-1)^{x_i}\Big],$$
+for $x$ uniform on $\mathbb{F}_2^n$.
+-/
+noncomputable def fourierCoeff (f : 𝔽₂ n → ℝ) (S : Finset (Fin n)) : ℝ :=
+  𝔼 x, f x * ∏ i ∈ S, (-1) ^ (x i).val
+
+/--
+The Fourier weight of $f$ at degrees at most $k$,
+$\mathbf{W}^{\le k}[f] = \sum_{|S| \le k} \hat{f}(S)^2$.
+-/
+noncomputable def fourierWeightLE (k : ℕ) (f : 𝔽₂ n → ℝ) : ℝ :=
+  ∑ S : Finset (Fin n) with S.card ≤ k, fourierCoeff f S ^ 2
+
+/--
+$f$ is a linear threshold function: $f(x) = \operatorname{sgn}(a_0 + \sum_i a_i (-1)^{x_i})$ for
+some $a_0, a_1, \dots, a_n \in \mathbb{R}$, where $\operatorname{sgn}(t) = 1$ for $t \ge 0$ and
+$\operatorname{sgn}(t) = -1$ for $t < 0$.
+-/
+def IsLTF (f : 𝔽₂ n → ℝ) : Prop :=
+  ∃ (a₀ : ℝ) (a : Fin n → ℝ), ∀ x, f x = if 0 ≤ a₀ + ∑ i, a i * (-1) ^ (x i).val then 1 else -1
+
+/--
+Every linear threshold function $f : \{-1, 1\}^n \to \{-1, 1\}$ satisfies
+$\mathbf{W}^{\le 1}[f] \ge 2/\pi$.
+-/
 @[category research open, AMS 42 68]
-theorem degree_1_weight_conjecture (n : ℕ) (f : BooleanFunction n)
-    (hf_bool : IsBooleanValued f)
-    (h_ltf : IsLTF f) :
-    𝐖_≤ f 1 ≥ 2 / Real.pi := by
+theorem degree_1_weight_conjecture (f : 𝔽₂ n → ℝ) (hf : IsLTF f) :
+    2 / Real.pi ≤ fourierWeightLE 1 f := by
   sorry
+
+/-- The constant function $1$ is a linear threshold function. -/
+@[category test, AMS 42 68]
+theorem isLTF_one : IsLTF fun _ : 𝔽₂ n ↦ (1 : ℝ) :=
+  ⟨1, 0, by simp⟩
+
+/--
+The constant function $1$ has $\hat{1}(\emptyset) = 1$ and $\hat{1}(S) = 0$ for $S \ne \emptyset$,
+so $\mathbf{W}^{\le 1}[1] = 1$.
+-/
+@[category test, AMS 42 68]
+theorem fourierWeightLE_one_one : fourierWeightLE 1 (fun _ : 𝔽₂ n ↦ (1 : ℝ)) = 1 := by
+  have hS (S : Finset (Fin n)) : fourierCoeff (fun _ ↦ 1) S = if S = ∅ then 1 else 0 := by
+    split_ifs with hS
+    · simp [fourierCoeff, hS]
+    obtain ⟨i, hi⟩ := Finset.nonempty_iff_ne_empty.2 hS
+    -- Flipping the bit `i` changes the sign of the character.
+    have hflip (x : 𝔽₂ n) : ∏ j ∈ S, (-1 : ℝ) ^ ((x + Pi.single i 1 : 𝔽₂ n) j).val =
+        -∏ j ∈ S, (-1 : ℝ) ^ (x j).val := by
+      have hrest : ∏ j ∈ S.erase i, (-1 : ℝ) ^ ((x + Pi.single i 1 : 𝔽₂ n) j).val =
+          ∏ j ∈ S.erase i, (-1 : ℝ) ^ (x j).val :=
+        Finset.prod_congr rfl fun j hj ↦ by simp [Finset.ne_of_mem_erase hj]
+      rw [← Finset.mul_prod_erase S _ hi, ← Finset.mul_prod_erase S _ hi, hrest, Pi.add_apply,
+        Pi.single_eq_same]
+      rcases (by decide : ∀ b : ZMod 2, b = 0 ∨ b = 1) (x i) with h | h <;>
+        simp [h, show (1 : ZMod 2).val = 1 from rfl, show ((1 : ZMod 2) + 1).val = 0 from rfl]
+    have h := Fintype.expect_equiv (Equiv.addRight (Pi.single i 1))
+      (fun x : 𝔽₂ n ↦ ∏ j ∈ S, (-1 : ℝ) ^ ((x + Pi.single i 1 : 𝔽₂ n) j).val)
+      (fun x ↦ ∏ j ∈ S, (-1 : ℝ) ^ (x j).val) fun _ ↦ rfl
+    simp only [hflip, Finset.expect_neg_distrib] at h
+    simp only [fourierCoeff, one_mul]
+    linarith
+  simp [fourierWeightLE, hS, Finset.sum_ite_eq']
 
 end Books.AnalysisOfBooleanFunctions
