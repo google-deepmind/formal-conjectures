@@ -247,7 +247,7 @@ even order has a 2-partition and every latin square of odd order has a
 
 /-
 TODO(rao107): Conjecture 8.6 in [Wa2011]:
-For all even $n > 4$ there exists a latin square of ordern $n$ which has no transversal but does
+For all even $n > 4$ there exists a latin square of order $n$ which has no transversal but does
 contain a 3-plex.
 -/
 
