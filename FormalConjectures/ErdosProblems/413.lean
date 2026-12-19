@@ -80,7 +80,38 @@ theorem erdos_413.variants.bigOmega :
 @[category research solved, AMS 11]
 theorem erdos_413.variants.bigOmega_largest_barrier_lt_100k :
     IsGreatest {n : ℕ | n < 10 ^ 5 ∧ IsBarrier (fun m => Ω m) n} 99840 := by
-  sorry
+  constructor
+  · refine ⟨by decide, fun m hm => ?_⟩
+    change (m : ℝ) + (Ω m : ℝ) ≤ ((99840 : ℕ) : ℝ)
+    rw [← Nat.cast_add, Nat.cast_le]
+    -- Since 2 ^ 17 > 99840, only the last 15 predecessors need a direct check.
+    by_cases hs : m ≤ 99824
+    · by_cases hz : m = 0
+      · simp [hz]
+      have hp : 2 ^ (Ω m) ≤ m := by
+        rw [cardFactors_apply]
+        calc
+          _ ≤ m.primeFactorsList.prod := List.pow_card_le_prod _ _ fun _ h =>
+            (Nat.prime_of_mem_primeFactorsList h).two_le
+          _ = m := Nat.prod_primeFactorsList hz
+      by_contra! h
+      have : 2 ^ 17 ≤ m :=
+        (Nat.pow_le_pow_right (by decide : 0 < 2) (show 17 ≤ Ω m by omega)).trans hp
+      omega
+    · have tail : ∀ i : Fin 15, 99825 + i.val + Ω (99825 + i.val) ≤ 99840 := by decide +kernel
+      obtain ⟨i, rfl⟩ : ∃ i : Fin 15, m = 99825 + i.val := ⟨⟨m - 99825, by omega⟩, by dsimp; omega⟩
+      exact tail i
+  · rintro n ⟨hn, hb⟩
+    by_contra! h
+    -- Each larger candidate fails at one of the preceding 12 integers.
+    have witnesses : ∀ i : Fin 159, ∃ j : Fin 12,
+        j.val + 1 < Ω (99841 + i.val - (j.val + 1)) := by decide +kernel
+    obtain ⟨i, rfl⟩ : ∃ i : Fin 159, n = 99841 + i.val := ⟨⟨n - 99841, by omega⟩, by dsimp; omega⟩
+    obtain ⟨j, hj⟩ := witnesses i
+    have hle := hb (99841 + i.val - (j.val + 1)) (by omega)
+    dsimp only at hle
+    rw [← Nat.cast_add, Nat.cast_le] at hle
+    omega
 
 /-- Does there exist some $\epsilon > 0$ such that there are infinitely many
 $\epsilon$-barriers for $\omega$? Lau [La26, Theorem 1.3] gives a positive answer. -/
