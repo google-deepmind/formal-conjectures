@@ -53,23 +53,27 @@ theorem elliott_halberstam (θ : ℝ) (hθ : θ < 1) (A : ℝ) (hA : 0 < A) :
       ∑ q ∈ Finset.Icc 1 ⌊(x : ℝ) ^ θ⌋₊, E x q ≤ C * x / Real.log x ^ A := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The Bombieri–Vinogradov theorem: the Elliott–Halberstam conjecture holds for every
 $\theta < 1/2$. This result may be regarded as an averaged form of the generalized
 Riemann hypothesis.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/ElliottHalberstam_BV_FG/Bridge_ElliottHalberstam.lean#L193"]
 theorem elliott_halberstam.variants.bombieri_vinogradov (θ : ℝ) (hθ : θ < 1 / 2) (A : ℝ)
     (hA : 0 < A) :
     ∃ C > (0 : ℝ), ∀ x : ℕ, 2 < x →
       ∑ q ∈ Finset.Icc 1 ⌊(x : ℝ) ^ θ⌋₊, E x q ≤ C * x / Real.log x ^ A := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The Elliott–Halberstam conjecture fails at the endpoint $\theta = 1$, as shown by
 Friedlander and Granville [FG89].
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/ElliottHalberstam_BV_FG/Bridge_ElliottHalberstam.lean#L342"]
 theorem elliott_halberstam.variants.friedlander_granville :
     ¬ ∀ A : ℝ, 0 < A → ∃ C > (0 : ℝ), ∀ x : ℕ, 2 < x →
       ∑ q ∈ Finset.Icc 1 x, E x q ≤ C * x / Real.log x ^ A := by
