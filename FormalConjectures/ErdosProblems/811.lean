@@ -69,7 +69,8 @@ theorem erdos_811 (k : ℕ) (H : SimpleGraph (Fin k)) :
 Clemen and Wagner [ClWa23]: for every $k \ge 1$ there is a balanced $6$-colouring of $K_{13^k}$
 with no rainbow $K_4$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000293"]
 theorem erdos_811.variants.clemen_wagner (k : ℕ) (hk : 1 ≤ k) :
     ∃ C : TopEdgeLabeling (Fin (13 ^ k)) (Fin 6), IsBalanced C ∧
       ∀ f : (⊤ : SimpleGraph (Fin 4)).Copy ⊤, ¬ IsRainbow f.toHom C := by
@@ -77,7 +78,8 @@ theorem erdos_811.variants.clemen_wagner (k : ℕ) (hk : 1 ≤ k) :
 
 /-- Erdős suggested that every graph might have the rainbow property. This is false: by
 [ClWa23], $K_4$ does not have it. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000293"]
 theorem erdos_811.variants.k4 : ¬ HasRainbowProperty (⊤ : SimpleGraph (Fin 4)) := by
   sorry
 
