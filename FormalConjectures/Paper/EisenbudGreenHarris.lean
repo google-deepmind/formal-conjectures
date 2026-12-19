@@ -117,7 +117,8 @@ theorem eisenbud_green_harris.variants.macaulay (I : Ideal (MvPolynomial (Fin n)
 **The Clements-Lindström theorem** [CL69]: the conjecture holds for an ideal that already
 contains the pure powers $x_1^{d_1}, \dots, x_c^{d_c}$.
 -/
-@[category research solved, AMS 13]
+@[category research solved, AMS 13, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000175"]
 theorem eisenbud_green_harris.variants.clements_lindstrom {c : ℕ} (hc : c ≤ n) (d : Fin c → ℕ)
     (hd : Monotone d) (I : Ideal (MvPolynomial (Fin n) k))
     (hI : I.IsHomogeneous (homogeneousSubmodule (Fin n) k)) (hIp : purePowersIdeal hc d ≤ I) :
