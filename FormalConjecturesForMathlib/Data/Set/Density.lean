@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Data.Int.CardIntervalMod
 public import FormalConjecturesForMathlib.Algebra.Order.Group.Pointwise.Interval
 public import FormalConjecturesForMathlib.Data.Set.Interval
 public import FormalConjecturesForMathlib.Order.Interval.Finset.Basic
@@ -228,6 +229,82 @@ lemma hasDensity_zero_of_finite_of_infinite {T A : Set ℕ} (hT : T.Finite) (hA 
 theorem infinite_of_hasDensity_pos {S : Set ℕ} {α : ℝ} (h : S.HasDensity α) (hα : α ≠ 0) :
     S.Infinite :=
   mt hasDensity_zero_of_finite fun h' => hα (tendsto_nhds_unique h h')
+
+open scoped Finset in
+/-- A set of natural numbers with period `p` has natural density `(S ∩ Iio p).ncard / p`. -/
+theorem hasDensity_of_periodic {S : Set ℕ} {p : ℕ} (hp : 0 < p) (hS : ∀ n, n + p ∈ S ↔ n ∈ S) :
+    S.HasDensity ((S ∩ Iio p).ncard / p) := by
+  classical
+  have hmod (n : ℕ) : n % p ∈ S ↔ n ∈ S :=
+    iff_of_eq (Function.Periodic.map_mod_nat (f := (· ∈ S)) (fun n ↦ propext (hS n)) n)
+  have hcoe (N : ℕ) : (S ∩ Iio N).ncard = #{n ∈ Finset.range N | n ∈ S} := by
+    rw [← ncard_coe_finset]
+    congr 1
+    ext k
+    simp [and_comm]
+  -- Count the members of `S` below `N` by their residue modulo `p`.
+  have hsum (N : ℕ) : #{n ∈ Finset.range N | n ∈ S}
+      = ∑ r ∈ Finset.range p with r ∈ S, #{n ∈ Finset.range N | n % p = r} := by
+    have hmaps : (({n ∈ Finset.range N | n ∈ S} : Finset ℕ) : Set ℕ).MapsTo (· % p)
+        ({r ∈ Finset.range p | r ∈ S} : Finset ℕ) := fun n hn ↦ by
+      rw [Finset.mem_coe, Finset.mem_filter] at hn ⊢
+      exact ⟨Finset.mem_range.mpr (mod_lt n hp), (hmod n).mpr hn.2⟩
+    rw [Finset.card_eq_sum_card_fiberwise hmaps]
+    refine Finset.sum_congr rfl fun r hr ↦ ?_
+    congr 1
+    ext n
+    simp only [Finset.mem_filter, Finset.mem_range]
+    exact ⟨fun ⟨⟨hn, _⟩, hnr⟩ ↦ ⟨hn, hnr⟩,
+      fun ⟨hn, hnr⟩ ↦ ⟨⟨hn, (hmod n).mp (hnr ▸ (Finset.mem_filter.mp hr).2)⟩, hnr⟩⟩
+  -- Each residue class has `N / p` or `N / p + 1` members below `N`.
+  have hclass (N r : ℕ) (hr : r < p) : N / p ≤ #{n ∈ Finset.range N | n % p = r} ∧
+      #{n ∈ Finset.range N | n % p = r} ≤ N / p + 1 := by
+    have h : #{n ∈ Finset.range N | n % p = r} = N / p + if r % p < N % p then 1 else 0 := by
+      rw [← count_modEq_card N hp r, count_eq_card_filter_range]
+      congr 1
+      ext n
+      simp [ModEq, mod_eq_of_lt hr]
+    rw [h]
+    split_ifs <;> omega
+  have hlow (N : ℕ) : #{r ∈ Finset.range p | r ∈ S} * (N / p) ≤ #{n ∈ Finset.range N | n ∈ S} := by
+    rw [hsum N]
+    exact (smul_eq_mul _ _).symm.trans_le (Finset.card_nsmul_le_sum _ _ (N / p) fun r hr ↦
+      (hclass N r (Finset.mem_range.mp (Finset.mem_filter.mp hr).1)).1)
+  have hhigh (N : ℕ) :
+      #{n ∈ Finset.range N | n ∈ S} ≤ #{r ∈ Finset.range p | r ∈ S} * (N / p + 1) := by
+    rw [hsum N]
+    exact (Finset.sum_le_card_nsmul _ _ (N / p + 1) fun r hr ↦
+      (hclass N r (Finset.mem_range.mp (Finset.mem_filter.mp hr).1)).2).trans_eq (smul_eq_mul _ _)
+  have hp' : (0 : ℝ) < p := by exact_mod_cast hp
+  rw [HasDensity, hcoe p]
+  set c : ℝ := ((#{r ∈ Finset.range p | r ∈ S} : ℕ) : ℝ) with hc
+  have hlim (s : ℝ) : Tendsto (fun N : ℕ ↦ c / p + s * (c / N)) atTop (𝓝 (c / p)) := by
+    simpa using tendsto_const_nhds.add ((tendsto_const_div_atTop_nhds_zero_nat c).const_mul s)
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' (hlim (-1)) (hlim 1) ?_ ?_
+  · filter_upwards [eventually_gt_atTop 0] with N hN
+    have hN' : (0 : ℝ) < N := by exact_mod_cast hN
+    have h1 : (N : ℝ) ≤ p * ((N / p : ℕ) + 1) := by exact_mod_cast (lt_mul_div_succ N hp).le
+    have h2 : c * (N / p : ℕ) ≤ #{n ∈ Finset.range N | n ∈ S} := by
+      rw [hc]
+      exact_mod_cast hlow N
+    have h3 : c * N - p * c ≤ #{n ∈ Finset.range N | n ∈ S} * p := by
+      nlinarith [mul_le_mul_of_nonneg_left h1 (cast_nonneg (α := ℝ) #{r ∈ Finset.range p | r ∈ S}),
+        mul_le_mul_of_nonneg_left h2 hp'.le]
+    rw [partialDensity, inter_univ, univ_inter, ncard_Iio, hcoe N, neg_one_mul,
+      ← sub_eq_add_neg, div_sub_div _ _ hp'.ne' hN'.ne', div_le_div_iff₀ (by positivity) hN']
+    nlinarith [mul_le_mul_of_nonneg_right h3 hN'.le]
+  · filter_upwards [eventually_gt_atTop 0] with N hN
+    have hN' : (0 : ℝ) < N := by exact_mod_cast hN
+    have h1 : (p : ℝ) * (N / p : ℕ) ≤ N := by exact_mod_cast mul_div_le N p
+    have h2 : (#{n ∈ Finset.range N | n ∈ S} : ℝ) ≤ c * ((N / p : ℕ) + 1) := by
+      rw [hc]
+      exact_mod_cast hhigh N
+    have h3 : (#{n ∈ Finset.range N | n ∈ S} : ℝ) * p ≤ c * N + p * c := by
+      nlinarith [mul_le_mul_of_nonneg_left h1 (cast_nonneg (α := ℝ) #{r ∈ Finset.range p | r ∈ S}),
+        mul_le_mul_of_nonneg_left h2 hp'.le]
+    rw [partialDensity, inter_univ, univ_inter, ncard_Iio, hcoe N, one_mul,
+      div_add_div _ _ hp'.ne' hN'.ne', div_le_div_iff₀ hN' (by positivity)]
+    nlinarith [mul_le_mul_of_nonneg_right h3 hN'.le]
 
 end Nat
 
