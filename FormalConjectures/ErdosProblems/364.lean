@@ -50,9 +50,18 @@ theorem erdos_364 :
 Erdős [Er76d] conjectured a stronger statement: if $n_k$ is the $k$th powerful number,
 then $n_{k+2} - n_k > n_k^c$ for some constant $c > 0$.
 
+This was proved in Lean independently by Evan Sinclair Smith
+([solved-conjectures v1.0.0](https://github.com/evnsnclr/solved-conjectures/releases/tag/v1.0.0),
+13 December 2026), by Hieu Le and by Sigurd Høystad. The proofs by Hieu Le and Sigurd Høystad
+are registered on Palomar and linked below.
+
 [Er76d] Erdős, P., Problems and results on number theoretic properties of consecutive integers and related questions. Proceedings of the Fifth Manitoba Conference on Numerical Mathematics (Univ. Manitoba, Winnipeg, Man., 1975) (1976), 25-44.
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000094&version=1",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000084&version=1"]
 theorem erdos_364.variants.strong :
     ∃ (c : ℝ) (h : c > 0), ∀ (k : ℕ),
     Nat.nth Powerful (k + 2) - Nat.nth Powerful k > (Nat.nth Powerful k : ℝ) ^ c := by
