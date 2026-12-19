@@ -81,7 +81,7 @@ The linked proof is not Fan's. It proves the stronger bound
 `erdos_1033.variants.lower_4574_3125`, which implies this one.
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000012"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000012&version=2"]
 theorem erdos_1033.variants.fan (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
     (hG : n ^ 2 < 4 * #G.edgeFinset) :
     ∃ t, G.IsNClique 3 t ∧ 21 * n ≤ 16 * ∑ v ∈ t, G.degree v := by
@@ -114,7 +114,7 @@ over all maps from a 7-element set to the vertex set, which leaves no error term
 possible constant is not known.
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000012"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000012&version=2"]
 theorem erdos_1033.variants.lower_4574_3125 (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
     (hG : n ^ 2 < 4 * #G.edgeFinset) :
     ∃ t, G.IsNClique 3 t ∧ 4574 * n < 3125 * ∑ v ∈ t, G.degree v := by
