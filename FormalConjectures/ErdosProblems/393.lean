@@ -121,11 +121,12 @@ Let $f(n)$ denote the minimal $m\geq 1$ such that
 $$n! = a_1\cdots a_t$$
 with $a_1<\cdots <a_t=a_1+m$. What is the behaviour of $f(n)$?
 
-We formalise the question as: does $f(n) \to \infty$? A result of Luca [Lu02] implies a positive
-answer, conditional on the $abc$ conjecture (see `Erdos393.erdos_393.variants.luca`). OpenAI has
-announced a proof of the $abc$ conjecture [OAI26] (preprint, not yet refereed).
+We formalise the question as: does $f(n) \to \infty$? The answer is yes. A result of Luca [Lu02]
+shows that this follows from the $abc$ conjecture (see `Erdos393.erdos_393.variants.luca`). The
+linked Lean proof combines that implication with OpenAI's Lean proof of `ABC.abc` [OAI26].
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000042"]
 theorem erdos_393 : Tendsto f atTop atTop := by
   sorry
 
@@ -134,12 +135,13 @@ Erdős and Graham [ErGr80, p. 76] write that they do not even know whether $f(n)
 many $n$, that is, whether a factorial is the product of two consecutive integers infinitely
 often.
 
-By Luca [Lu02], the $abc$ conjecture implies that $x(x + 1) = n!$ has only finitely many
-solutions, so the answer would be no given the $abc$ proof announced in [OAI26].
+The answer is no. By Luca [Lu02], the $abc$ conjecture implies that $x(x + 1) = n!$ has only
+finitely many solutions. The linked Lean proof uses OpenAI's Lean proof of `ABC.abc` [OAI26].
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000042"]
 theorem erdos_393.variants.infinitely_often_one :
-    {n : ℕ | f n = 1}.Infinite := by
+    ¬ {n : ℕ | f n = 1}.Infinite := by
   sorry
 
 /--
