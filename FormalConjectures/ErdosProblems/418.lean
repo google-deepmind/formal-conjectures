@@ -116,7 +116,8 @@ set of nonaliquots has lower density at least $1/48$, Chen and Zhao [ChZh11] imp
 $0.06$, and it is not known whether the natural density of the nonaliquots exists (Pollack and
 Pomerance [PoPo16] give a heuristic predicting its value).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000013"]
 theorem erdos_418.variants.sigma :
     0 < {n : ℕ | n.IsUntouchable}.lowerDensity := by
   sorry

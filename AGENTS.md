@@ -19,9 +19,15 @@ Use these detailed guides when the task needs them:
 - [STATEMENTS.md](STATEMENTS.md) for adding and reviewing statements
 
 Do not disable the Palomar entry linter (`linter.style.formal_proof_palomar`) for a new link.
-For a `research solved` problem, link `formal_proof` to a [Palomar](https://palomar-registry.org/)
-entry. If no entry exists, create one first, then link to it. When a statement already has a
-GitHub `formal_proof` link, do not replace it. Add the Palomar `formal_proof` link in addition,
+For a `research solved` problem, new `formal_proof` links must point to a
+[Palomar](https://palomar-registry.org/) entry. Changing `research open` to `research solved`
+does not require a `formal_proof` attribute or a Palomar entry, though a Palomar entry is
+preferred when a formal proof is available. Cite the solution in the theorem docstring.
+If a Palomar entry is pending, open an issue (or update an existing one) linking to the
+pending submission. Wait until the entry is accepted before opening a status-change PR,
+to avoid redundant PRs. If adding a `formal_proof` link and no entry exists, submit one first
+and wait for acceptance. When a statement already has a GitHub `formal_proof` link, do not
+replace it. Add the Palomar `formal_proof` link in addition,
 and keep the declaration's existing `set_option linter.style.formal_proof_palomar false in`.
 
 ## Start with existing code
