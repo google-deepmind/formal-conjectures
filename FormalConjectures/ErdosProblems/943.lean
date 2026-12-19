@@ -20,7 +20,14 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 943
 
-*Reference:* [erdosproblems.com/943](https://www.erdosproblems.com/943)
+*References:*
+- [erdosproblems.com/943](https://www.erdosproblems.com/943)
+- [Er76d] Erdős, P., *Problems and results on number theoretic properties of consecutive integers
+  and related questions*. Proceedings of the Fifth Manitoba Conference on Numerical Mathematics
+  (Univ. Manitoba, Winnipeg, Man., 1975) (1976), 25-44.
+  [PDF](https://users.renyi.hu/~p_erdos/1976-39.pdf)
+- [vR26] van Rijn, R., *Erdős Problem 943 and the Asymptotics of Square-Full Triples*.
+  [Hexagon 2612.02061v1](https://hexagonmath.org/2612.02061v1) (2026).
 -/
 
 @[expose] public section
@@ -30,9 +37,16 @@ open AdditiveCombinatorics Nat Filter
 namespace Erdos943
 
 /--
-Let $A$ be the set of powerful numbers. Is is true that $1_A\ast 1_A(n)=n^{o(1)}$ for every $n$?
+Let $A$ be the set of powerful numbers (if $p\mid n$ then $p^2\mid n$). Is it true that
+$1_A\ast 1_A(n)=n^{o(1)}$ for every $n$?
+
+Here $n^{o(1)}$ denotes an upper bound, as in [Er76d, p. 34].
+
+The answer is yes by [vR26, Theorem 1.1]. The Lean proof also accounts for the two possible
+representations involving zero.
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000012"]
 theorem erdos_943 :
     ∃ (o : ℕ → ℝ), o =o[atTop] (1 : ℕ → ℝ) ∧ ∀ᶠ n in atTop, (sumRep Powerful n) ≤ (n : ℝ)^(o n) := by
   sorry
