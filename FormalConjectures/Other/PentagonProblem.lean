@@ -21,8 +21,10 @@ public import FormalConjecturesUtil
 # Nešetřil's pentagon problem
 
 Nešetřil asked whether every cubic graph of sufficiently large girth has a homomorphism to the
-$5$-cycle $C_5$ [Ne99]. The analogous statement holds for $C_3$ by Brooks' theorem and fails for
-every odd cycle of length at least $7$ [Ha05], so $C_5$ is the only open case [DS11].
+$5$-cycle $C_5$ [Ne99]. Brooks' theorem gives a positive answer for $C_3$. Hatami [Ha05] proved
+that there are cubic graphs of arbitrarily large girth with no homomorphism to $C_7$. These
+graphs also admit no homomorphism to $C_n$ for any odd $n \ge 7$, since $C_n$ maps to $C_7$.
+Thus $C_5$ is the only open case among odd cycles [DS11].
 
 *References:*
 * [Open Problem Garden](https://www.openproblemgarden.org/op/pentagon_problem)
@@ -50,15 +52,6 @@ $g$ has a homomorphism to the $5$-cycle $C_5$ [Ne99]?
 theorem pentagon_problem :
     ∃ g : ℕ, ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
       G.IsRegularOfDegree 3 → (g : ℕ∞) ≤ G.egirth → Nonempty (G →g cycleGraph 5) := by
-  sorry
-
-/-- For every odd $n \ge 7$ there are cubic graphs of arbitrarily large girth with no
-homomorphism to $C_n$. Hatami proved this for $n = 7$ [Ha05], which implies it for every larger
-odd $n$ because $C_n$ has a homomorphism to $C_7$. -/
-@[category research solved, AMS 5]
-theorem pentagon_problem.variants.odd_cycle (n : ℕ) (hn : Odd n) (h7 : 7 ≤ n) :
-    ¬ ∃ g : ℕ, ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
-      G.IsRegularOfDegree 3 → (g : ℕ∞) ≤ G.egirth → Nonempty (G →g cycleGraph n) := by
   sorry
 
 /-- By Brooks' theorem, every cubic graph of girth at least $4$ is $3$-colourable, that is, it
