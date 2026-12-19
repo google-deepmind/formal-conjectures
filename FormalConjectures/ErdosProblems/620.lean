@@ -135,13 +135,15 @@ theorem erdos_620.variants.lower_shearer :
       (fun n : ℕ => (f n : ℝ)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The best known upper bound from Mubayi and Verstraëte [MuVe24]:
 $f(n) \ll n^{1/2} \log n$.
 This improves Wolfovitz's $f(n) \ll n^{1/2} (\log n)^{120}$ [Wo13], which in turn improved
 Bollobás and Hind's $f(n) \ll n^{7/10 + o(1)}$ [BoHi91].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos620_Upper/Bridge_Erdos620_Upper.lean#L61"]
 theorem erdos_620.variants.upper_mubayi_verstraete :
     (fun n : ℕ => (f n : ℝ)) ≪ (fun n : ℕ => Real.sqrt n * Real.log n) := by
   sorry
