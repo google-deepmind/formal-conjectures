@@ -106,7 +106,8 @@ lemma IsSimiliCuttable.ne_zero (hT : IsSimiliCuttable n T) : n ≠ 0 := by
 
 /-- Every triangle is simili-cuttable into any number of similar triangles, except 0, 2, 3, 5.
 This is proved in [So09]. -/
-@[category research solved, AMS 5 51]
+@[category research solved, AMS 5 51,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000077&version=1"]
 lemma IsSimiliCuttable.of_ne_zero_two_three_five (hn₀ : n ≠ 0) (hn₂ : n ≠ 2) (hn₃ : n ≠ 3)
     (hn₅ : n ≠ 5) : IsSimiliCuttable n T := sorry
 
