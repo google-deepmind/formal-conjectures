@@ -40,4 +40,16 @@ theorem erdos_1073 :
     ∃ (o : ℕ → ℝ), o =o[atTop] (1 : ℕ → ℝ) ∧ ∀ x, A x ≤ x ^ (o x) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
+/--
+An unconditional upper bound of the form $A(x) \ll x / \log x$. This is far from the
+conjectured $x^{o(1)}$, but it improves the bound $O(x / \sqrt{\log x \log\log x})$ from
+Jain's preprint [aixiv.online/abs/2612.04324](https://aixiv.online/abs/2612.04324).
+-/
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/nulltakt/papers/blob/13956b84bc48764f120dd39446f49937e7371d37/erdos-1073/FactorialDivisors.lean#L505"]
+theorem erdos_1073.variants.upper_x_div_log :
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ x : ℕ in atTop, A x ≤ C * x / Real.log x := by
+  sorry
+
 end Erdos1073
