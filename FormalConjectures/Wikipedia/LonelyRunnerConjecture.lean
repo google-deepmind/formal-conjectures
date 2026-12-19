@@ -23,12 +23,16 @@ public import FormalConjecturesUtil
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Lonely_runner_conjecture)
 - T. Tao, *Some remarks on the lonely runner conjecture*, Contrib. Discrete Math. 13 (2018), 1–31.
+- V. Bonfioli, *Lonely runner covering*, https://github.com/ElVec1o/lonely-runner-covering,
+  doi:10.5281/zenodo.23435305 (v1.0.0, 2026) and doi:10.5281/zenodo.24088074 (v1.1.0, 2026).
 - V. Bonfioli, *The lonely runner conjecture for eight and nine runners: a kernel-checked proof*,
   https://github.com/ElVec1o/lonely-runner-eight-and-nine-runners,
   doi:10.5281/zenodo.24359604 (2026) (formalizing Rosenfeld, arXiv:2509.14111 and arXiv:2512.01912,
   and Trakulthongchai, arXiv:2511.22427).
 - Y. Zhang, *Tight instances of the lonely runner conjecture: one-entry modifications and the
   growth of speeds*, arXiv:2608.13599 (2026).
+- D. H. Silver, *Subproblems, machinery, barriers, and new bounds across the lonely runner
+  conjecture*, https://github.com/silverdavi/lonely-runner, doi:10.5281/zenodo.25305946 (2026).
 - D. H. Silver, *Unconditional computer-assisted proofs and Lean 4 verification of the lonely
   runner conjecture up to 18 runners*, https://github.com/silverdavi/lonely-runner,
   doi:10.5281/zenodo.24641893 (2026).
@@ -123,7 +127,9 @@ theorem lonely_runner_conjecture.variants.up_to_eighteen_runners
   sorry
 
 /--
-**Prime-reflection bounded-speed theorem (Silver 2026, `BoundedLRC.lean`).**
+**Prime-reflection bounded-speed theorem (Silver 2026, `BoundedLRC.lean`; special case `q = 2n + 1`
+previously formalized in Lean 4 by Bonfioli 2026, doi:10.5281/zenodo.23435305, with a verified
+`[1, 2n]` table for `2 ≤ n ≤ 126` in doi:10.5281/zenodo.24088074).**
 Whenever $q$ is prime with $3n + 4 \le 2q$ and $q \le 2n + 1$, every $n$-tuple of distinct
 velocities in $\{1, \dots, q - 1\}$ satisfies `deltaTuple v ≥ 1 / (n + 1)`. Combined with prime-gap
 bounds, this proves the lonely runner conjecture whenever all speeds are at most $1.9 n$.
@@ -171,6 +177,121 @@ $\{1, \dots, n\}$ satisfies the lonely runner conjecture.
 theorem lonely_runner_conjecture.variants.two_entry_modifications {n : ℕ}
     (s : Finset ℕ) (hcard : s.card = n) (hpos : ∀ v ∈ s, 0 < v)
     (hinter : n - 2 ≤ (s ∩ Finset.Icc 1 n).card) :
+    ∃ t : AddCircle (1 : ℝ), ∀ v ∈ s,
+      1 / ((n : ℝ) + 1) ≤ dist ((v : ℤ) • t : AddCircle (1 : ℝ)) 0 := by
+  sorry
+
+/--
+**Universal lower bound above `1 / (2n)` for every `n ≥ 2` (Silver 2026, Theorem 4.1(2),
+doi:10.5281/zenodo.25305946).**
+For every $n \ge 2$, the gap of loneliness satisfies $\delta_n \ge \frac{257}{500\,n} = \frac{0.514}{n}$
+(computer-assisted exact-rational proof; the $\frac{101}{200\,n} = \frac{0.505}{n}$ deductive core
+is verified in Lean 4).
+-/
+@[category research solved, AMS 11]
+theorem lonely_runner_conjecture.variants.gap_above_half_over_n {n : ℕ} (hn : 2 ≤ n) :
+    deltaGap n ≥ 257 / (500 * (n : ℝ)) := by
+  sorry
+
+/--
+**Crossing the `2n` speed barrier when `2n + 3` is prime (Silver 2026,
+doi:10.5281/zenodo.25305946).**
+Whenever $n \ge 1$ and $2n + 3$ is prime, every $n$-tuple of distinct integer velocities in
+$\{1, \dots, 2n + 2\}$ satisfies `deltaTuple v ≥ 1 / (n + 1)`.
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000153"]
+theorem lonely_runner_conjecture.variants.crossing_two_n_add_two {n : ℕ} (hn : 1 ≤ n)
+    (hp : (2 * n + 3).Prime) (v : Fin n ↪ ℤ)
+    (hv : ∀ i, 1 ≤ v i ∧ v i ≤ 2 * (n : ℤ) + 2) :
+    deltaTuple v ≥ 1 / ((n : ℝ) + 1) := by
+  sorry
+
+/--
+**Punctured triple-width box `[1, 3n + 2] \ {2n + 3}` when `2n + 3` is prime (Silver 2026,
+doi:10.5281/zenodo.25305946).**
+Whenever $n \ge 1$ and $2n + 3$ is prime, every $n$-tuple of distinct integer velocities in
+$\{1, \dots, 3n + 2\} \setminus \{2n + 3\}$ satisfies `deltaTuple v ≥ 1 / (n + 1)`.
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000153"]
+theorem lonely_runner_conjecture.variants.punctured_triple_box {n : ℕ} (hn : 1 ≤ n)
+    (hp : (2 * n + 3).Prime) (v : Fin n ↪ ℤ)
+    (hv : ∀ i, 1 ≤ v i ∧ v i ≤ 3 * (n : ℤ) + 2 ∧ v i ≠ 2 * (n : ℤ) + 3) :
+    deltaTuple v ≥ 1 / ((n : ℝ) + 1) := by
+  sorry
+
+/--
+**Prime-offset bounded-speed window (Silver 2026, doi:10.5281/zenodo.25305946).**
+Whenever $1 \le c \le (n + 1) / 3$ and $2(n + 1) + c$ is prime, every $n$-tuple of distinct
+integer velocities in $\{1, \dots, 2(n + 1) - 2c + 2\}$ satisfies `deltaTuple v ≥ 1 / (n + 1)`.
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000153"]
+theorem lonely_runner_conjecture.variants.prime_offset {n c : ℕ} (hc1 : 1 ≤ c)
+    (hc3 : 3 * c ≤ n + 1) (hp : (2 * (n + 1) + c).Prime) (v : Fin n ↪ ℤ)
+    (hv : ∀ i, 1 ≤ v i ∧ v i ≤ 2 * (n : ℤ) + 4 - 2 * (c : ℤ)) :
+    deltaTuple v ≥ 1 / ((n : ℝ) + 1) := by
+  sorry
+
+/--
+**Bounded speeds up to `2n - 20 - (2n + 1) / (25 log² n)` (Silver 2026, Theorem 5.1(1),
+doi:10.5281/zenodo.25305946).**
+For every $n \ge 21$ (the smallest $n$ for which the upper bound is at least $n$, so an $n$-tuple
+of distinct positive integer speeds exists below the bound), every $n$-tuple of distinct positive
+integer velocities bounded by $2n - 20 - \frac{2n + 1}{25 (\log n)^2}$ satisfies
+`deltaTuple v ≥ 1 / (n + 1)`.
+-/
+@[category research solved, AMS 5 11]
+theorem lonely_runner_conjecture.variants.bounded_two_n_sub_log {n : ℕ} (hn : 21 ≤ n)
+    (v : Fin n ↪ ℤ) (hpos : ∀ i, 0 < v i)
+    (hbound : ∀ i, (v i : ℝ) ≤
+      2 * (n : ℝ) - 20 - (2 * (n : ℝ) + 1) / (25 * (Real.log (n : ℝ)) ^ 2)) :
+    deltaTuple v ≥ 1 / ((n : ℝ) + 1) := by
+  sorry
+
+/--
+**Up to seven unbounded modifications of `{1, ..., n}` (Silver 2026, Theorem 6.1(2),
+doi:10.5281/zenodo.25305946).**
+Every $n$-element set of positive integer velocities sharing at least $n - 7$ elements with
+$\{1, \dots, n\}$ satisfies the lonely runner conjecture (computer-assisted branch-and-bound and
+prime-band tail sieve).
+-/
+@[category research solved, AMS 5 11]
+theorem lonely_runner_conjecture.variants.seven_entry_modifications {n : ℕ}
+    (s : Finset ℕ) (hcard : s.card = n) (hpos : ∀ v ∈ s, 0 < v)
+    (hinter : n - 7 ≤ (s ∩ Finset.Icc 1 n).card) :
+    ∃ t : AddCircle (1 : ℝ), ∀ v ∈ s,
+      1 / ((n : ℝ) + 1) ≤ dist ((v : ℤ) • t : AddCircle (1 : ℝ)) 0 := by
+  sorry
+
+open scoped Pointwise in
+/--
+**Small-sumset velocities `|s + s| ≤ 3n - 3` (Silver 2026, Theorem 7.1(1),
+doi:10.5281/zenodo.25305946).**
+For every $n \ge 2$, every $n$-element set $s$ of positive integer velocities whose pairwise sumset
+$s + s$ has size at most $3n - 3$ satisfies the lonely runner conjecture.
+-/
+@[category research solved, AMS 5 11]
+theorem lonely_runner_conjecture.variants.small_sumset {n : ℕ} (hn : 2 ≤ n)
+    (s : Finset ℕ) (hcard : s.card = n) (hpos : ∀ v ∈ s, 0 < v)
+    (hsumset : (s + s).card ≤ 3 * n - 3) :
+    ∃ t : AddCircle (1 : ℝ), ∀ v ∈ s,
+      1 / ((n : ℝ) + 1) ≤ dist ((v : ℤ) • t : AddCircle (1 : ℝ)) 0 := by
+  sorry
+
+/--
+**Speed sets covered by at most nine contiguous doubling chains (Silver 2026, Theorem 7.1(2),
+doi:10.5281/zenodo.25305946).**
+Every $n$-element set of positive integer velocities expressible as the union of at most nine
+contiguous doubling chains $\{a \cdot 2^j : 0 \le j < L\}$ satisfies the lonely runner conjecture
+(computer-assisted missing-difference density proof).
+-/
+@[category research solved, AMS 5 11]
+theorem lonely_runner_conjecture.variants.nine_doubling_chains {n : ℕ}
+    (s : Finset ℕ) (hcard : s.card = n) (hpos : ∀ v ∈ s, 0 < v)
+    (chains : Finset (ℕ × ℕ)) (hchains : chains.card ≤ 9)
+    (hcover : s = chains.biUnion fun p => (Finset.range p.2).image fun j => p.1 * 2 ^ j) :
     ∃ t : AddCircle (1 : ℝ), ∀ v ∈ s,
       1 / ((n : ℝ) + 1) ≤ dist ((v : ℤ) • t : AddCircle (1 : ℝ)) 0 := by
   sorry
