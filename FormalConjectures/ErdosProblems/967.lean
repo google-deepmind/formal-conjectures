@@ -57,12 +57,14 @@ theorem erdos_967 :
       ∀ t : ℝ, 1 + (∑' k, summand t (a k)) ≠ 0 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Yip [Yi25] has proved that this is not always true - in fact, for any real $t\neq 0$, there
 exists a sequence of integers $1<a_1<\cdots$ such that $\sum \frac{1}{a_i}<\infty$ and
 $1+\sum_{k}\frac{1}{a_k^{1+it}}=0$.
 -/
-@[category research solved, AMS 11 30]
+@[category research solved, AMS 11 30,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/Erdos967_Yip/Bridge_Erdos967_Yip.lean"]
 theorem erdos_967.variants.yip (t : ℝ) (ht : t ≠ 0) :
     ∃ a : ℕ → ℕ, StrictMono a ∧ 1 < a 0 ∧ Summable (fun k : ℕ => 1 / (a k : ℝ)) ∧
       (1 + (∑' k, summand t (a k)) = 0) := by
