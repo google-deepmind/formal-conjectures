@@ -48,11 +48,11 @@ abbrev S : Set (ℕ × List ℕ) :=
 Show that the equation `n!=a_1!a_2!···a_k!`, with `n−1 > a_1 ≥ a_2 ≥ ··· ≥ a_k`, has
 only finitely many solutions.
 
-This follows from the $abc$ conjecture [Lu07] (see `erdos_373.variants.of_abc`). OpenAI has
-announced a proof of the $abc$ conjecture with a Lean development of `ABC.abc` [OAI26] (preprint,
-not yet refereed).
+This follows from the $abc$ conjecture [Lu07] (see `erdos_373.variants.of_abc`). The linked Lean
+proof combines that implication with OpenAI's Lean proof of `ABC.abc` [OAI26].
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000022"]
 theorem erdos_373 : S.Finite := by
   sorry
 
