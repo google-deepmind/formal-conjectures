@@ -105,7 +105,8 @@ theorem eisenbud_green_harris {c : ℕ} (hc : c ≤ n) (d : Fin c → ℕ) (hd :
 This is the case $c = 0$ of `eisenbud_green_harris`, where the ideal of pure powers is zero
 (`MvPolynomial.purePowersIdeal_zero`).
 -/
-@[category research solved, AMS 13]
+@[category research solved, AMS 13, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000157"]
 theorem eisenbud_green_harris.variants.macaulay (I : Ideal (MvPolynomial (Fin n) k))
     (hI : I.IsHomogeneous (homogeneousSubmodule (Fin n) k)) :
     ∃ L : Ideal (MvPolynomial (Fin n) k), IsLexIdeal L ∧
