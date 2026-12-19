@@ -54,7 +54,9 @@ For every finite tree $T$ the class of $T$-free graphs (graphs with no induced s
 isomorphic to $T$) is $\chi$-bounded: there is a function $f$ such that every $T$-free graph
 $G$ satisfies $\chi(G) \le f(\omega(G))$.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000053"]
 theorem gyarfas_sumner_conjecture :
     ∀ {W : Type} [Fintype W] [DecidableEq W] (T : SimpleGraph W) [DecidableRel T.Adj],
       T.IsTree → ∃ f : ℕ → ℕ, IsChiBoundedBy T f := by
