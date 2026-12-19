@@ -65,7 +65,9 @@ For $n \ge 3$, $SL_n(\mathbb{Z}[x, 1/x]) = E_n(\mathbb{Z}[x, 1/x])$. This is a t
 Suslin [Su77], as stated in the introduction of [Kn08].
 -/
 @[category research solved, AMS 19 20, formal_proof using lean4 at
-  "https://github.com/shaivsaga/formal-conjectures-proofs/blob/d50b61d12aae32173f996c9bf6cafcbbeae4b4bd/proofs/Kourovka/Kourovka16_22/Solution.lean"]
+  "https://github.com/shaivsaga/formal-conjectures-proofs/blob/d50b61d12aae32173f996c9bf6cafcbbeae4b4bd/proofs/Kourovka/Kourovka16_22/Solution.lean",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000147&version=1"]
 theorem kourovka_16_22.variants.suslin :
     ∀ n : ℕ, 3 ≤ n → E n (LaurentPolynomial ℤ) = ⊤ := by
   sorry
