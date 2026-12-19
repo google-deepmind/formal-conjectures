@@ -27,6 +27,9 @@ public import FormalConjecturesUtil
 - [Sh16] P. Shiu, The denominators of harmonic numbers. arXiv:1607.02863 (2016).
 - [WuYa22] Wu, Bing-Ling and Yan, Xiao-Hui, On the denominators of harmonic numbers. {IV}. C. R.
   Math. Acad. Sci. Paris (2022), 53--57.
+- [OAI26] OpenAI, OpenAI Math Release (December 2026), Lean theorem
+  `OAI.NumberTheory.Transcendence.MixedTate.algebraicIndependent_pi_primeLogs`, not yet refereed.
+  [NumericalPeriods.lean](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/MixedTate/NumericalPeriods.lean)
 -/
 
 @[expose] public section
@@ -116,6 +119,10 @@ theorem erdos_291.variants.shiu_heuristic_density_zero :
 Wu and Yan [WuYa22] have proved, conditional on $\frac{1}{\log p}$ being linearly independent
 over $\mathbb{Q}$ for any finite collection of primes $p$ (itself a consequence of Schanuel's
 conjecture), that the set of $n$ for which $(a_n,L_n)>1$ has upper density $1$.
+
+OpenAI [OAI26] claims a proof that $\pi$ and the numbers $\log p$, $p$ prime, are algebraically
+independent over $\overline{\mathbb{Q}}$, which implies the hypothesis `h_indep`. This would make
+the conclusion unconditional.
 -/
 @[category research solved, AMS 11]
 theorem erdos_291.variants.wu_yan
