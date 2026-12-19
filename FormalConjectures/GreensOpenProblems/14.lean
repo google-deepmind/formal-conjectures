@@ -74,6 +74,7 @@ both sets are nonempty by van der Waerden's theorem, so $W(3, r) \le W(k, r)$. P
 growth for one $k \ge 4$ would therefore force polynomial growth for $k = 3$, contradicting
 `green_14_polynomial_k_eq_3` [Gr21, p.3].
 -/
+set_option linter.style.formal_proof_palomar false in
 @[category research solved, question, AMS 5 11, formal_proof using lean4 at
   "https://github.com/shaivsaga/formal-conjectures-proofs/blob/d50b61d12aae32173f996c9bf6cafcbbeae4b4bd/proofs/GreensOpenProblems/Green14HunterVDW/Solution.lean",
   formal_proof using lean4 at
@@ -83,6 +84,7 @@ theorem green_14_polynomial :
   sorry
 
 /-- We know $W(3, r)$ does not have polynomial growth in $r$ [Gr21, p.3]. -/
+set_option linter.style.formal_proof_palomar false in
 @[category research solved, AMS 5 11, formal_proof using lean4 at
   "https://github.com/shaivsaga/formal-conjectures-proofs/blob/d50b61d12aae32173f996c9bf6cafcbbeae4b4bd/proofs/GreensOpenProblems/Green14HunterVDW/Solution.lean",
   formal_proof using lean4 at
@@ -96,6 +98,7 @@ Is $W(3, r) \ll r^2$?
 
 [Gr21] proves a superpolynomial lower bound $W(3, r) \gg \exp(c(\log r)^{4/3-o(1)})$.
 -/
+set_option linter.style.formal_proof_palomar false in
 @[category research solved, question, AMS 5 11, formal_proof using lean4 at
   "https://github.com/shaivsaga/formal-conjectures-proofs/blob/d50b61d12aae32173f996c9bf6cafcbbeae4b4bd/proofs/GreensOpenProblems/Green14HunterVDW/Solution.lean",
   formal_proof using lean4 at
@@ -105,6 +108,7 @@ theorem green_14_quadratic :
   sorry
 
 /-- [Gr21] proved a lower bound of shape $W(3, r) \gg \exp(c(\log r)^{4/3-o(1)})$. -/
+set_option linter.style.formal_proof_palomar false in
 @[category research solved, question, AMS 5 11, formal_proof using lean4 at
   "https://github.com/shaivsaga/formal-conjectures-proofs/blob/d50b61d12aae32173f996c9bf6cafcbbeae4b4bd/proofs/GreensOpenProblems/Green14HunterVDW/Solution.lean",
   formal_proof using lean4 at
@@ -115,6 +119,7 @@ theorem green_14_lower_bound_green :
   sorry
 
 /-- [Hu22] improved this to $W(3, r) \gg \exp(c(\log r)^{2-o(1)})$. -/
+set_option linter.style.formal_proof_palomar false in
 @[category research solved, question, AMS 5 11, formal_proof using lean4 at
   "https://github.com/shaivsaga/formal-conjectures-proofs/blob/d50b61d12aae32173f996c9bf6cafcbbeae4b4bd/proofs/GreensOpenProblems/Green14HunterVDW/Solution.lean",
   formal_proof using lean4 at
@@ -125,6 +130,7 @@ theorem green_14_lower_bound_hunter :
   sorry
 
 /-- [BLR08] proved $W(3, r) \gg r^{2 - 1/\log \log r}$. -/
+set_option linter.style.formal_proof_palomar false in
 @[category research solved, question, AMS 5 11, formal_proof using lean4 at
   "https://github.com/shaivsaga/formal-conjectures-proofs/blob/d50b61d12aae32173f996c9bf6cafcbbeae4b4bd/proofs/GreensOpenProblems/Green14HunterVDW/Solution.lean",
   formal_proof using lean4 at
@@ -134,6 +140,7 @@ theorem green_14_lower_bound_brown_landman_robertson :
   sorry
 
 /-- [LiSh10] proved $W(3, r) \gg (r / \log r)^2$. -/
+set_option linter.style.formal_proof_palomar false in
 @[category research solved, question, AMS 5 11, formal_proof using lean4 at
   "https://github.com/shaivsaga/formal-conjectures-proofs/blob/d50b61d12aae32173f996c9bf6cafcbbeae4b4bd/proofs/GreensOpenProblems/Green14HunterVDW/Solution.lean",
   formal_proof using lean4 at
