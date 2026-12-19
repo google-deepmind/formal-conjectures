@@ -35,7 +35,6 @@ namespace WrittenOnTheWallII.GraphConjecture184
 open SimpleGraph
 
 open scoped Classical in
-set_option linter.style.formal_proof_palomar false in
 /--
 WOWII [Conjecture 184](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
 claims that for a simple connected graph $G$ on at least two vertices,
@@ -50,8 +49,6 @@ one-bridge family has 17 vertices, with $L_s + b = 19$ and right side $19 + 1/64
 does not determine the smallest counterexample overall.
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://github.com/shaivsaga/formal-conjectures-proofs/blob/d50b61d12aae32173f996c9bf6cafcbbeae4b4bd/proofs/WrittenOnTheWallII/GraphConjecture184/Solution.lean",
-  formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000147&version=1"]
 theorem conjecture184 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
