@@ -32,9 +32,19 @@ proved, inspect its axioms:
 `sorryAx` means that the theorem is not proved. Native evaluation can add axioms such as
 `Lean.ofReduceBool` or `Lean.trustCompiler`; report them when they are relevant.
 
-For a `research solved` problem, use a [Palomar](https://palomar-registry.org/) entry.
-If no entry exists, create one first, then link to it. Do not disable the Palomar entry
-linter with `set_option linter.style.formal_proof_palomar false` for a new link. When a
+For a new `formal_proof` link on a `research solved` problem, use a
+[Palomar](https://palomar-registry.org/) entry. If no entry exists, submit one first and
+wait for acceptance before adding the link. A change from `research open` to `research solved`
+does not require a `formal_proof` attribute or a Palomar entry, though a Palomar entry is
+preferred when a formal proof is available. Cite informal solutions in the theorem docstring,
+not with `formal_proof`.
+
+If a Palomar entry is pending, open an issue (or update an existing one) linking to the pending
+submission. Wait until the entry is accepted before opening a status-change PR, to avoid
+redundant PRs.
+
+Do not disable the Palomar entry linter with
+`set_option linter.style.formal_proof_palomar false` for a new link. When a
 statement already has a GitHub `formal_proof` link, do not replace it. Add the Palomar
 `formal_proof` link in addition, and keep the declaration's existing
 `set_option linter.style.formal_proof_palomar false in`.
