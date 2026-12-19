@@ -33,12 +33,6 @@ qualitatively via its nilsequence equivalence without giving the correlation for
 below follow [Ch65], Matomäki–Radziwiłł–Tao [MRT15], and Tao [Ta16].
 
 Vojdanovski [Vo26] proved the linear-shift conjecture for every fixed positive order.
-The proof registered with Palomar assumes the generalized Riemann hypothesis for Dirichlet
-$L$-functions. For every primitive Dirichlet character $\chi$, each nontrivial zero of
-$L(s,\chi)$ has real part $1/2$.
-Lean Pool [discharges this hypothesis](https://github.com/LeanPool/lean-pool/blob/9504d6adfaeb62ecc14af523c53a188f58b55bd3/LeanPool/OrdinaryChowla/Correlations.lean#L25-L31)
-and proves the [unconditional result](https://github.com/LeanPool/lean-pool/blob/9504d6adfaeb62ecc14af523c53a188f58b55bd3/LeanPool/OrdinaryChowla/Main.lean#L47-L58)
-in the indexed form below.
 
 *References:*
 - [Ch65] S. Chowla, *The Riemann Hypothesis and Hilbert's Tenth Problem*, Gordon and Breach,
@@ -62,7 +56,15 @@ namespace ChowlaLiouvilleConjecture
 `h : Fin k → ℕ`, the Cesàro average $\frac{1}{N} \sum_{n=1}^N \prod_{i < k} \lambda(n + h_i)$
 tends to $0$ as $N \to \infty$. This linear-shift correlation is the special case
 $f(x) = \prod_{i < k} (x + h_i)$ of Chowla's polynomial conjecture [Ch65]. The hypothesis `1 ≤ k`
-excludes the empty product $1$, and injectivity excludes repeated factors $\lambda(n + h)^2 = 1$. -/
+excludes the empty product $1$, and injectivity excludes repeated factors $\lambda(n + h)^2 = 1$.
+
+This follows from Vojdanovski [Vo26, Theorem 1] with $a_i = 1$, $b_i = h_i$ and $c(n) = 1$.
+Lean Pool gives an [unconditional proof of this indexed statement](https://github.com/LeanPool/lean-pool/blob/9504d6adfaeb62ecc14af523c53a188f58b55bd3/LeanPool/OrdinaryChowla/Main.lean#L47-L58).
+
+The version registered with Palomar assumes Dirichlet GRH, which places every nontrivial zero
+of a primitive Dirichlet $L$-function on the line $\operatorname{Re}(s) = 1/2$.
+Lean Pool [derives both prime estimates](https://github.com/LeanPool/lean-pool/blob/9504d6adfaeb62ecc14af523c53a188f58b55bd3/LeanPool/OrdinaryChowla/Correlations.lean#L18-L31)
+from its [nonvanishing theorem to the right of that line](https://github.com/LeanPool/lean-pool/blob/9504d6adfaeb62ecc14af523c53a188f58b55bd3/LeanPool/GeneralizedRiemannHypothesis/Main.lean#L24-L25). -/
 @[category research solved, AMS 11,
   conditional formal_proof using lean4 at
     "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000089&version=1"
