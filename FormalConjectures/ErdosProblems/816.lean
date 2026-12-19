@@ -69,7 +69,8 @@ Chen and Ma [ChMa25] proved that, provided $n\geq 600$, all graphs with $2n+1$ v
 least $n^2+n$ edges contain two vertices of the same degree joined by a path of length $3$, except
 $K_{n,n+1}$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000047"]
 theorem erdos_816.variants.chen_ma : ∀ n : ℕ, 600 ≤ n →
     ∀ G : SimpleGraph (Fin (2 * n + 1)), n ^ 2 + n ≤ G.edgeFinset.card →
       ¬ Nonempty (G ≃g completeBipartiteGraph (Fin n) (Fin (n + 1))) →

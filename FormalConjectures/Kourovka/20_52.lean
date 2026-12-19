@@ -50,4 +50,18 @@ theorem kourovka_20_52.variants.burnside :
       (16 : ℤ) ∣ Nat.card G - Nat.card (ConjClasses G) := by
   sorry
 
+/--
+A partial answer to Problem 20.52: for every $r \ge 0$ there is a finite non-abelian group $G$
+of odd order with $|G| - k(G) = 16 \cdot 2^{3^r - 1}$. One can take $G = N \rtimes C_3$, where
+$N = \mathbb{Z}[\omega] / (\beta)$ is a quotient of the Eisenstein integers with
+$|N| = 3(2^{3^r} + 1)$ and a generator of $C_3$ acts by multiplication by $\omega$.
+-/
+@[category research solved, AMS 20,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000062"]
+theorem kourovka_20_52.variants.two_pow_three_pow :
+    ∀ r : ℕ, ∃ (G : Type) (_ : Group G), Finite G ∧ (∃ a b : G, a * b ≠ b * a) ∧
+      Odd (Nat.card G) ∧ Nat.card G = Nat.card (ConjClasses G) + 16 * 2 ^ (3 ^ r - 1) := by
+  sorry
+
 end Kourovka.«20.52»

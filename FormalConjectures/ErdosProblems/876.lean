@@ -89,9 +89,11 @@ The gap question is discussed by Erdős in [Er98]. We state the second question.
 $a_{n+1}-a_n<n$ is required for all large $n$, because it fails for $n=1$. The first question is
 vaguer and is not formalised.
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000003&version=1"]
 theorem erdos_876.parts.i :
-    ∃ A : Set ℕ, A.Infinite ∧ IsSubsetSumFree A ∧ ∀ᶠ n : ℕ in atTop, gap A n < n := by
+    ¬ ∃ A : Set ℕ, A.Infinite ∧ IsSubsetSumFree A ∧ ∀ᶠ n : ℕ in atTop, gap A n < n := by
   sorry
 
 def erdos_876.parts.ii.answer : ℝ := sorry
@@ -112,7 +114,8 @@ theorem erdos_876.parts.ii : maxRecipSum = erdos_876.parts.ii.answer := by
 Erdős [Er62c, Theorem I] proved that a sum-free set has density zero (restated as
 [DEM99, Theorem 1]).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 theorem erdos_876.variants.density_zero (A : Set ℕ) (hA : A.Infinite) (hs : IsSubsetSumFree A) :
     A.HasDensity 0 := by
   sorry
@@ -122,7 +125,8 @@ Erdős [Er62c, Theorem II] proved that $\sum_{a\in A}1/a$ converges and is $<103
 infinite sum-free set $A$; see also [Er75b, p. 302] and [DEM99, p. 49]. The later paper
 [Er77c, p. 52] states the bound as $100$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 theorem erdos_876.variants.recip_sum_lt (A : Set ℕ) (hA : A.Infinite) (hs : IsSubsetSumFree A) :
     ∃ s : ℝ, s < 103 ∧ HasSum (fun a : A ↦ (1 : ℝ) / (a : ℕ)) s := by
   sorry
@@ -132,7 +136,8 @@ Let $R$ be the supremum of $\sum_j 1/n_j$ over sum-free sequences $\{n_j\}$. Lev
 [LeOS77] proved $R<4$ (and $R>2.035$), and Abbott [Ab87] improved the lower bound to $R>2.064$,
 as reported in [DEM99, p. 50].
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 theorem erdos_876.variants.recip_sum_bounds : 2.064 < maxRecipSum ∧ maxRecipSum < 4 := by
   sorry
 
@@ -140,7 +145,8 @@ theorem erdos_876.variants.recip_sum_bounds : 2.064 < maxRecipSum ∧ maxRecipSu
 Deshouillers, Erdős and Melfi [DEM99, Theorem 3] constructed an infinite sum-free set with
 $a_{n+1}/a_n\to 1$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 theorem erdos_876.variants.dem_ratio :
     ∃ A : Set ℕ, A.Infinite ∧ IsSubsetSumFree A ∧
       Tendsto (fun k : ℕ ↦ (Nat.nth (· ∈ A) (k + 1) : ℝ) / (Nat.nth (· ∈ A) k : ℝ))
@@ -152,7 +158,8 @@ Deshouillers, Erdős and Melfi [DEM99, Theorem 4] proved that for every $\delta>
 infinite sum-free set with $a_n\sim n^{3+\delta}$; we state the consequence $a_n\ll n^{3+\delta}$.
 The site writes $a_n\sim n^{3+o(1)}$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 theorem erdos_876.variants.dem_polynomial (δ : ℝ) (hδ : 0 < δ) :
     ∃ A : Set ℕ, A.Infinite ∧ IsSubsetSumFree A ∧
       ∃ C : ℝ, ∀ k : ℕ, (Nat.nth (· ∈ A) k : ℝ) ≤ C * ((k : ℝ) + 1) ^ (3 + δ) := by

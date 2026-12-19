@@ -92,7 +92,7 @@ theorem erdos_685.variants.trivial_lower_bound :
           p ^ (n.choose k).factorization p :=
         Nat.prod_primeFactors_pow_factorization (Nat.choose_ne_zero hkn.le)
       _ ≤ ∏ _p ∈ (n.choose k).primeFactors, n :=
-        Finset.prod_le_prod' fun _ _ => Nat.pow_factorization_choose_le (by omega)
+        Finset.prod_le_prod fun _ _ => Nat.pow_factorization_choose_le (by omega)
       _ = n ^ (ω (n.choose k)) := by simp [hc]
   have hp : 0 < Real.log (n : ℝ) := Real.log_pos (by exact_mod_cast hn)
   apply (div_le_iff₀ hp).mpr

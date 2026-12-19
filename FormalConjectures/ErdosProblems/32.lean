@@ -25,6 +25,8 @@ public import FormalConjecturesUtil
 * [Erd54] Erdős, Paul, Some results on additive number theory. Proc. Amer. Math. Soc. (1954),
  847-853.
 * [Guy04] Guy, Richard K., Unsolved problems in number theory. (2004), xviii+437
+* [Ra26] Radomskii, Artyom, A lower bound for additive complements to the primes.
+  arXiv:2610.14127 (2026).
 * [Ru98c] Ruzsa, Imre Z., On the additive completion of primes. Acta Arith. (1998), 269-275.
 -/
 
@@ -80,13 +82,15 @@ theorem erdos_32 : ∃ A : Set ℕ,
 open scoped Classical in
 /--
 Can the bound $O(\log N)$ be achieved for an additive complement to the primes? [Guy04] writes
-that Erdős offered \$50 for the solution.
+that Erdős offered \$50 for the solution. The answer is no, disproved by Artyom Radomskii
+[Ra26].
 -/
-@[category research open, question, AMS 11]
-theorem erdos_32.variants.log_bound : ∃ A : Set ℕ,
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000062&version=1"]
+theorem erdos_32.variants.log_bound : ¬ (∃ A : Set ℕ,
     IsAdditiveComplementToPrimes A ∧
     (fun N => (((Finset.Icc 1 N).filter (· ∈ A)).card : ℝ)) =O[atTop]
-      fun N => Real.log N := by
+      fun N => Real.log N) := by
   sorry
 
 open scoped Classical in

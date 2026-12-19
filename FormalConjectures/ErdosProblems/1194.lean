@@ -29,6 +29,8 @@ public import FormalConjecturesUtil
 - [Le04] Lev, Vsevolod F., *Reconstructing integer sets from their representation functions*.
   Electron. J. Combin. 11 (2004), Research Paper 78, 6 pp.
   [Link](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v11i1r78)
+- [CiNa08] Cilleruelo, Javier and Nathanson, Melvyn B., *Perfect difference sets constructed from
+  Sidon sets*. Combinatorica 28 (2008), 401-414. [arXiv](https://arxiv.org/abs/math/0609244)
 -/
 
 @[expose] public section
@@ -129,6 +131,27 @@ $n+1$, which gives $a_n\ll n^3$.
 theorem erdos_1194.variants.greedy_upper_bound :
     ∃ A : Set ℕ, IsPerfectDifferenceSetInt A ∧ ∃ C : ℝ, ∀ n : ℕ, 0 < n →
       ∀ a, IsLargerElement A n a → (a : ℝ) ≤ C * (n : ℝ) ^ 3 := by
+  sorry
+
+/--
+There is a perfect difference set with $a_n\ll n^3/\log n$.
+
+This improves the bound $a_n\ll n^3$ of the greedy construction by a factor $\log n$. In
+particular $a_n=o(n^3)$. This answers Problem 1 of Cilleruelo and Nathanson [CiNa08]: "Does there
+exist a perfect difference set such that $t_n=o(n^3)$?", where $t_n=a_n-n$ is the smaller element
+of the representation of $n$.
+
+The statement is for $n\geq 2$, because $\log 1=0$.
+
+The proof is AI-generated and formally verified in Lean. The written proof and the Lean sources are
+in [schulzee/erdos1194-upper-bound](https://github.com/schulzee/erdos1194-upper-bound). The written
+proof is not peer reviewed.
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000073"]
+theorem erdos_1194.variants.upper_bound_log :
+    ∃ A : Set ℕ, IsPerfectDifferenceSetInt A ∧ ∃ C : ℝ, ∀ n : ℕ, 2 ≤ n →
+      ∀ a, IsLargerElement A n a → (a : ℝ) ≤ C * (n : ℝ) ^ 3 / Real.log n := by
   sorry
 
 /--
