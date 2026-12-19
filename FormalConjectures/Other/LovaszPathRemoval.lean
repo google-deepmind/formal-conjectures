@@ -22,10 +22,15 @@ public import FormalConjecturesUtil
 
 Lovász conjectured that there is a function $f$ such that any two vertices of an
 $f(k)$-connected graph $G$ are joined by an induced path $P$ for which $G - V(P)$ is
-$k$-connected [Lo75], [Th83]. The cases $k = 1$ and $k = 2$ are known, with $f(1) = 3$ and
-$f(2) = 5$ [Kr01], [CGY03]; the existence of $f(k)$ is open for every $k \ge 3$ [QY24], [LN26].
-Kawarabayashi, Lee, Reed and Wollan proved the weaker version in which only the edges of $P$
-are deleted, with $f(k) = O(k^4)$ [KLRW08].
+$k$-connected [Lo75], [Th83]. For $k = 1$, Tutte's theorem on peripheral cycles [Tu63, (2.3)]
+shows that $3$-connectivity suffices [Kr, part (a)]. For $k = 2$, Kriesell [Kr01] proved that
+$5$-connectivity suffices. Chen, Gould and Yu [CGY03, Theorem 8] proved the latter result
+without requiring $P$ to be induced. The existence of $f(k)$ is open for every $k \ge 3$
+[QY24], [LN26].
+
+Kawarabayashi, Lee, Reed and Wollan [KLRW08, Theorem 1.3] proved the edge version. For some
+$f(k) = O(k^4)$, any two vertices of an $f(k)$-connected graph $G$ are joined by an induced
+path $P$ such that $G - E(P)$ is $k$-connected.
 
 Kriesell distinguishes the versions with and without the requirement that $P$ be induced; the
 induced version implies the other, and whether they are equivalent is open [Kr].
@@ -77,36 +82,6 @@ theorem lovasz_path_removal.variants.not_induced :
     ∃ f : ℕ → ℕ, ∀ (k : ℕ) (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V),
       IsKConnected G (f k) → ∀ x y : V, ∃ P : G.Walk x y,
         P.IsPath ∧ IsKConnected (G.induce {v | v ∉ P.support}) k := by
-  sorry
-
-/-- The case $k = 1$: in a $3$-connected graph any two vertices are joined by an induced path
-whose removal leaves the graph connected. This follows from work of Tutte [Tu63]; see [Kr, part (a)]
-and [Kr01]. -/
-@[category research solved, AMS 5]
-theorem lovasz_path_removal.variants.one (V : Type) [Fintype V] [DecidableEq V]
-    (G : SimpleGraph V) (hG : IsKConnected G 3) (x y : V) :
-    ∃ P : G.Walk x y, P.IsPath ∧ P.toSubgraph.IsInduced ∧
-      IsKConnected (G.induce {v | v ∉ P.support}) 1 := by
-  sorry
-
-/-- The case $k = 2$: in a $5$-connected graph any two vertices are joined by an induced path
-whose removal leaves the graph $2$-connected [Kr01]. The version without "induced" is
-[CGY03, Theorem 8]. -/
-@[category research solved, AMS 5]
-theorem lovasz_path_removal.variants.two (V : Type) [Fintype V] [DecidableEq V]
-    (G : SimpleGraph V) (hG : IsKConnected G 5) (x y : V) :
-    ∃ P : G.Walk x y, P.IsPath ∧ P.toSubgraph.IsInduced ∧
-      IsKConnected (G.induce {v | v ∉ P.support}) 2 := by
-  sorry
-
-/-- **The edge version.** There is a function $f$ such that any two vertices $x, y$ of an
-$f(k)$-connected graph $G$ are joined by an induced path $P$ for which $G - E(P)$ is
-$k$-connected; one can take $f(k) = O(k^4)$ [KLRW08]. This was conjectured by Kriesell. -/
-@[category research solved, AMS 5]
-theorem lovasz_path_removal.variants.edge_removal :
-    ∃ f : ℕ → ℕ, ∀ (k : ℕ) (V : Type) [Fintype V] (G : SimpleGraph V),
-      IsKConnected G (f k) → ∀ x y : V, ∃ P : G.Walk x y,
-        P.IsPath ∧ P.toSubgraph.IsInduced ∧ IsKConnected (G.deleteEdges P.edgeSet) k := by
   sorry
 
 end LovaszPathRemoval
