@@ -28,12 +28,14 @@ Mafuta (2-connected hBcfree graphs with $\delta \ge L_s/2$ are Hamiltonian) and 
 graphs with $\delta > (L_s + 1)/2$ are Hamiltonian).
 
 Proved unconditionally by Xiqiu Yan and Youming Liu (v2 proof and complete 0-`sorry` Lean 4
-formalization across 363 modules using only standard axioms `[propext, Classical.choice, Quot.sound]`:
+formalization across 363 modules using only standard axioms
+`[propext, Classical.choice, Quot.sound]`:
 [10.5281/zenodo.25337507](https://doi.org/10.5281/zenodo.25337507), superseding v1
 [10.5281/zenodo.25140112](https://doi.org/10.5281/zenodo.25140112)).
-The v2 proof retires the flawed v1 non-1-tough shortcut and all external `nauty-geng` searches, handles
-the $s \le 2$ branch directly from $L_s \le 3$ (the $\delta=1,\sigma=2$ double-triangle-plus-pendant
-graph has $L_s=5$ and violates $(L_s+1)/2 \le \sigma$), and closes all $s \ge 3$ cases inside Lean 4.
+The v2 proof retires the flawed v1 non-1-tough shortcut and all external `nauty-geng` searches,
+handles the $s \le 2$ branch directly from $L_s \le 3$ (the $\delta = 1, \sigma = 2$
+double-triangle-plus-pendant graph has $L_s = 5$ and violates $(L_s + 1)/2 \le \sigma$), and
+closes all $s \ge 3$ cases inside Lean 4.
 -/
 
 @[expose] public section
@@ -52,10 +54,12 @@ $$\frac{L_s(G) + 1}{2} \le \sigma(G),$$
 then $G$ has a Hamiltonian path. Here $L_s(G)$ is the largest number of leaves of a spanning tree
 of $G$ and $\sigma(G)$ is the second smallest degree.
 
-Proved unconditionally (case split on $\sigma(G) \le 2$, $\delta(G) \ge \sigma(G)$, and $\delta(G) < \sigma(G)$
-for $\sigma(G) \in \{3,\dots,10\}$ and $\sigma(G) \ge 11$).
+Proved unconditionally by Xiqiu Yan and Youming Liu (case split on $\sigma(G) \le 2$,
+$\delta(G) \ge \sigma(G)$, and $\delta(G) < \sigma(G)$ for $\sigma(G) \in \{3, \dots, 10\}$ and
+$\sigma(G) \ge 11$).
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000242&version=1"]
 theorem conjecture190 [Nontrivial α] (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
     (hG : (G.Ls + 1) / 2 ≤ G.secondSmallestDegree) :
     ∃ a b : α, ∃ p : G.Walk a b, p.IsHamiltonian := by
