@@ -70,6 +70,7 @@ theorem erdos_1141.variants.pollack_1_3 (ε A : ℝ) (hε : 0 < ε) (hA : 0 < A)
       Real.log m ^ A ≤ ((residuePrimesUpTo m χ ε).card : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Mertens' third theorem** [Me1874], in the weakened form the linked proof assumes: the product
 over the primes up to $n$ of $1 - 1/p$ is at least $1/(3\log n)$.
@@ -77,7 +78,8 @@ over the primes up to $n$ of $1 - 1/p$ is at least $1/(3\log n)$.
 The true asymptotic is $e^{-\gamma}/\log n$, and $e^{-\gamma} > 1/3$, so this bound is weaker than
 the theorem and is what the deduction needs.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos1141_MertensThird/Bridge_Erdos1141_MertensThird.lean#L355"]
 theorem erdos_1141.variants.mertens_third (n : ℕ) (hn : 3 ≤ n) :
     1 / (3 * Real.log n) ≤ ∏ p ∈ (Finset.range (n + 1)).filter Nat.Prime, (1 - 1 / (p : ℝ)) := by
   sorry
