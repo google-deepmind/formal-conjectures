@@ -39,12 +39,14 @@ vertices with $4 \le n \le 11$ whose representation number exceeds $\lfloor n/2 
 $n = 10$ and $n = 11$. For $n = 10$
 ([comment](https://github.com/google-deepmind/formal-conjectures/issues/10173#issuecomment-7717135795)),
 of the 11,716,571 connected graphs, the maximum representation number is $4$ (attained by $117$
-graphs; counts recorded in OEIS A319490). For $n = 11$
+graphs; full distribution recorded in the comments of [OEIS A319490](https://oeis.org/A319490)).
+For $n = 11$
 ([comment](https://github.com/google-deepmind/formal-conjectures/issues/10173#issuecomment-7745762318)),
 of the 1,006,700,565 connected graphs, the maximum is $5$, uniquely attained by the crown graph
 $H_{5,5}$ plus an apex; these results were verified via explicit uniform words, the CaDiCaL SAT
 solver for all 34,152 graphs with representation number at least $4$, and consistency with
-OEIS A319489. Every bipartite graph on $N \ge 9$ vertices has representation number at most
+[OEIS A319489](https://oeis.org/A319489). Every bipartite graph on $N \ge 9$ vertices has
+representation number at most
 $\lceil N/4 \rceil$ [CD26].
 
 *References:*
