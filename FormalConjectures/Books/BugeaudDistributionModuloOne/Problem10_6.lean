@@ -87,19 +87,23 @@ theorem pollington_de_mathan (m : ℕ → ℕ) (hm : ∀ n, 0 < m n) (hlac : IsL
     dimH {ξ : ℝ | ¬ Dense (Set.range fun n => (↑(ξ * m n) : AddCircle (1 : ℝ)))} = 1 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- **Furstenberg's theorem** [Fur67] (the $\times 2, \times 3$ case). For every irrational
 number $\xi$, the two-parameter family $(\{\xi \, 2^m 3^n\})_{m, n \ge 1}$ is dense modulo
 one. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/FurstenbergTwoThree_PaperLib/Bridge_FurstenbergTwoThree.lean#L53"]
 theorem furstenberg_two_three (ξ : ℝ) (hξ : Irrational ξ) :
     Dense {x : AddCircle (1 : ℝ) |
       ∃ m n : ℕ, 0 < m ∧ 0 < n ∧ x = ↑(ξ * (2 ^ m * 3 ^ n : ℕ))} := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- **Boshernitzan's theorem** [Bos94]. Given a real sublacunary sequence $r$, the set of
 real numbers $\xi$ for which $(\{\xi r_n\})_{n \ge 1}$ is *not* dense modulo one has
 Hausdorff dimension zero. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/79911accaf3a98b6934b81b7b5e46935d1d57955/proofs/Bugeaud06_Boshernitzan/Bridge_Bugeaud06_Boshernitzan.lean"]
 theorem boshernitzan (r : ℕ → ℝ) (hr : ∀ n, 0 < r n) (hunb : ¬ BddAbove (Set.range r))
     (hsub : Tendsto (fun n => r (n + 1) / r n) atTop (nhds 1)) :
     dimH {ξ : ℝ | ¬ Dense (Set.range fun n => (↑(ξ * r n) : AddCircle (1 : ℝ)))} = 0 := by
