@@ -133,7 +133,8 @@ theorem erdos_983.variants.le_primeCounting {k n : ℕ} (hk : Nat.primeCounting 
 Erdős and Straus [Er70b, p. 139, (14)] proved
 $$f(\pi(n)+1,n)\leq 2\pi(n^{1/2})+1.$$
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000114"]
 theorem erdos_983.variants.upper_bound (n : ℕ) :
     f (Nat.primeCounting n + 1) n ≤ 2 * Nat.primeCounting (Nat.sqrt n) + 1 := by
   sorry

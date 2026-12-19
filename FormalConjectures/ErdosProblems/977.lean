@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+public import FormalConjectures.Wikipedia.ABC
 
 /-!
 # Erdős Problem 977
@@ -79,6 +80,16 @@ conjecture.
 -/
 @[category research open, question, AMS 11]
 theorem erdos_977.variants.factorial :
+    Tendsto (fun n : ℕ ↦ (Nat.maxPrimeFac (n.factorial + 1) : ℝ) / n) atTop atTop := by
+  sorry
+
+/--
+Murty and Wong [MuWo02] proved that the $abc$ conjecture (`ABC.abc`) implies
+$P(n!+1)/n\to\infty$; in fact $P(n!+1)>(1+o(1))n\log n$.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000033"]
+theorem erdos_977.variants.factorial_of_abc (habc : type_of% ABC.abc) :
     Tendsto (fun n : ℕ ↦ (Nat.maxPrimeFac (n.factorial + 1) : ℝ) / n) atTop atTop := by
   sorry
 
