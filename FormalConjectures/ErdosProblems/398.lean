@@ -36,7 +36,7 @@ namespace Erdos398
 /--
 **Brocard's Problem**
 Are the only solutions to
-\[n!=x^2-1\]
+$n! + 1 = m^2$
 when $n=4,5,7$?
 
 Tariolle [Ta26] proved this in Lean 4.
