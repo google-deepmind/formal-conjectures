@@ -184,7 +184,7 @@ theorem erdos_602.variants.countable_index :
     · exact hne hgt hj.symm
   have hx (n : ℕ) (e : n / 2 = i) : x n ∈ A i := e ▸ hmem n (used n)
   apply (show (0 : Fin 2) ≠ 1 by decide)
-  simpa only [if_pos he, if_neg ho] using
+  simpa only [ite_eq_left he, ite_eq_right ho] using
     h _ (hx (2 * i) (by omega)) _ (hx (2 * i + 1) (by omega))
 
 /--
