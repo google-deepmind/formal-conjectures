@@ -57,9 +57,10 @@ theorem erdos_100.variants.strong :
       diam (A : Set ℝ²) ≥ n - 1 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- From [Kanold]: diameter $\geq n^{3/4}$.
 TODO: find reference -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos100_GuthKatz_PaperLib/Bridge_Erdos100_GuthKatz.lean"]
 theorem erdos_100.variants.kanold :
     ∃ C > (0 : ℝ), ∀ᶠ n in atTop, ∀ A : Finset ℝ²,
       A.card = n →
@@ -67,8 +68,9 @@ theorem erdos_100.variants.kanold :
       diam (A : Set ℝ²) ≥ (n : ℝ) ^ (3 / 4 : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- From [GuKa15]: diameter $\gg n / \log n$. -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos100_GuthKatz_PaperLib/Bridge_Erdos100_GuthKatz.lean"]
 theorem erdos_100.variants.guth_katz :
     ∃ C > (0 : ℝ), ∀ᶠ n in atTop, ∀ A : Finset ℝ²,
       A.card = n →
