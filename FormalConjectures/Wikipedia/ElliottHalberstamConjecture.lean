@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Elliott–Halberstam conjecture
@@ -27,13 +28,9 @@ import FormalConjecturesUtil
   primes I*, Ann. of Math. (2) 129 (1989), no. 2, 363–382.
 -/
 
-namespace ElliottHalberstamConjecture
+@[expose] public section
 
-/--
-$\pi(x; q, a)$: the number of primes $p \le x$ with $p \equiv a \pmod q$.
--/
-def primesInAPCount (x q : ℕ) (a : ZMod q) : ℕ :=
-  ((Finset.range (x + 1)).filter fun p : ℕ => p.Prime ∧ (p : ZMod q) = a).card
+namespace ElliottHalberstamConjecture
 
 /--
 The error term
@@ -42,7 +39,7 @@ measuring the deviation of the primes in the arithmetic progressions modulo $q$ 
 uniform distribution among the $\varphi(q)$ coprime residue classes.
 -/
 noncomputable def E (x q : ℕ) : ℝ :=
-  ⨆ a : (ZMod q)ˣ, |(primesInAPCount x q a : ℝ) - (x.primeCounting : ℝ) / (q.totient : ℝ)|
+  ⨆ a : (ZMod q)ˣ, |(x.primeCountingMod q a : ℝ) - (x.primeCounting : ℝ) / (q.totient : ℝ)|
 
 /--
 The Elliott–Halberstam conjecture: for every $\theta < 1$ and $A > 0$ there exists a

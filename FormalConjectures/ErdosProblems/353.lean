@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 353
@@ -31,12 +32,15 @@ import FormalConjecturesUtil
   measure*. arXiv:2501.01914 (2025).
 -/
 
+@[expose] public section
+
 open Affine EuclideanGeometry MeasureTheory
 
 open scoped Real
 
 namespace Erdos353
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $A\subseteq \mathbb{R}^2$ be a measurable set with infinite measure. Must $A$ contain the
 vertices of an isosceles trapezoid of area $1$? What about an isosceles triangle, or a
@@ -50,14 +54,15 @@ This statement formalizes the leading question, for isosceles trapezoids; the re
 configurations are given as variants below. The area of a polygon is taken to be the Lebesgue
 measure of the convex hull of its vertices.
 -/
-@[category research solved, AMS 28 51]
-theorem erdos_353 : answer(True) ↔
+@[category research solved, question, AMS 28 51, formal_proof using lean4 at "https://github.com/Jayyhk/erdos-lean/blob/110d489ed5c07e5b216453e092e9113127c98c9a/problems/353/Erdos353.lean"]
+theorem erdos_353 :
     ∀ A : Set ℝ², MeasurableSet A → volume A = ⊤ →
       ∃ a ∈ A, ∃ b ∈ A, ∃ c ∈ A, ∃ d ∈ A,
         IsIsoscelesTrapezoid a b c d ∧
         volume (convexHull ℝ {a, b, c, d}) = 1 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Every measurable $A\subseteq \mathbb{R}^2$ with infinite measure contains the vertices of an
 isosceles triangle of area $1$.
@@ -69,7 +74,7 @@ triangle, all of area $1$.
 Note the area condition forces `a`, `b`, `c` to be affinely independent, so no separate
 non-degeneracy hypothesis is needed.
 -/
-@[category research solved, AMS 28 51]
+@[category research solved, AMS 28 51, formal_proof using lean4 at "https://github.com/Jayyhk/erdos-lean/blob/110d489ed5c07e5b216453e092e9113127c98c9a/problems/353/Erdos353.lean"]
 theorem erdos_353.variants.isosceles_triangle :
     ∀ A : Set ℝ², MeasurableSet A → volume A = ⊤ →
       ∃ a ∈ A, ∃ b ∈ A, ∃ c ∈ A,
@@ -77,6 +82,7 @@ theorem erdos_353.variants.isosceles_triangle :
         volume (convexHull ℝ {a, b, c}) = 1 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Every measurable $A\subseteq \mathbb{R}^2$ with infinite measure contains the vertices of a
 right-angled triangle of area $1$.
@@ -88,7 +94,7 @@ triangle, all of area $1$.
 Note the area condition forces `a`, `b`, `c` to be affinely independent, so no separate
 non-degeneracy hypothesis is needed.
 -/
-@[category research solved, AMS 28 51]
+@[category research solved, AMS 28 51, formal_proof using lean4 at "https://github.com/Jayyhk/erdos-lean/blob/110d489ed5c07e5b216453e092e9113127c98c9a/problems/353/Erdos353.lean"]
 theorem erdos_353.variants.right_angled_triangle :
     ∀ A : Set ℝ², MeasurableSet A → volume A = ⊤ →
       ∃ a ∈ A, ∃ b ∈ A, ∃ c ∈ A,
@@ -96,6 +102,7 @@ theorem erdos_353.variants.right_angled_triangle :
         volume (convexHull ℝ {a, b, c}) = 1 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Every measurable $A\subseteq \mathbb{R}^2$ with infinite measure contains the vertices of a
 cyclic quadrilateral of area $1$.
@@ -105,19 +112,20 @@ is, every set with infinite measure contains four distinct points on a circle su
 quadrilateral determined by these four points has area $1$. The quadrilateral determined by
 four distinct concyclic points is their convex hull.
 -/
-@[category research solved, AMS 28 51]
+@[category research solved, AMS 28 51, formal_proof using lean4 at "https://github.com/Jayyhk/erdos-lean/blob/110d489ed5c07e5b216453e092e9113127c98c9a/problems/353/Erdos353.lean"]
 theorem erdos_353.variants.cyclic_quadrilateral :
     ∀ A : Set ℝ², MeasurableSet A → volume A = ⊤ →
       ∃ Q : Set ℝ², Q ⊆ A ∧ Q.ncard = 4 ∧ Cospherical Q ∧
         volume (convexHull ℝ Q) = 1 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The answer is negative for convex polygons with congruent sides: Kovač and Predojević
 [KoPr24] prove that there exists a set of infinite measure such that every convex polygon
 with congruent sides and all vertices in the set has area $<1$.
 -/
-@[category research solved, AMS 28 51]
+@[category research solved, AMS 28 51, formal_proof using lean4 at "https://github.com/Jayyhk/erdos-lean/blob/110d489ed5c07e5b216453e092e9113127c98c9a/problems/353/Erdos353.lean"]
 theorem erdos_353.variants.congruent_sides :
     ∃ A : Set ℝ², MeasurableSet A ∧ volume A = ⊤ ∧
       ∀ (n : ℕ) (v : Fin (n + 3) → ℝ²),

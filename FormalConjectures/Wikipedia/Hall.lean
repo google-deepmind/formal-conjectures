@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Hall's conjecture
@@ -26,6 +27,8 @@ $|y^2 - x^3| > C \sqrt{|x|}$.
 - [Wikipedia](https://en.wikipedia.org/wiki/Hall%27s_conjecture)
 - L. Danilov, *The Diophantine equation $x^3 - y^2 = k$ and Hall's conjecture*, Mathematical notes of the Academy of Sciences of the USSR 32 (1982): 617-618
 -/
+
+@[expose] public section
 
 open Real
 
@@ -70,7 +73,8 @@ Danilov proved that one cannot replace the exponent $1/2$ with larger number.
 In other words, for any $\delta > 0$, there is no positive constant $C$ such that
 $|y^2 - x^3| > C |x| ^ {1/2 + \delta}$ for all integers $x, y$ with $y^2 \ne x^3$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000154"]
 theorem danilov (δ : ℝ) (h : δ > 0) : ¬ HallConjectureExp (2⁻¹ + δ) := by sorry
 
 /--

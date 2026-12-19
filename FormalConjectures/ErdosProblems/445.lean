@@ -13,9 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
+public import FormalConjecturesUtil
 
-import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 445
@@ -26,6 +27,8 @@ import FormalConjecturesUtil
   (2000), 380--384.
 - [MathOverflow](https://mathoverflow.net/questions/69509/small-residue-classes-with-small-reciprocal)
 -/
+
+@[expose] public section
 
 open Filter
 
@@ -46,16 +49,17 @@ $n\geq 0$, there exist $a,b\in(n,n+p^c)$ such that $ab\equiv 1\pmod{p}$?
 
 This is discussed in this MathOverflow question [MathOverflow].
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem erdos_445 :
-    answer(sorry) ↔ ∀ c : ℝ, c > 1 / 2 →
+    ∀ c : ℝ, c > 1 / 2 →
       ∀ᶠ p : ℕ in atTop, p.Prime → ∀ n : ℕ, Erdos445Prop c p n := by
   sorry
 
 /--
 Heilbronn (unpublished) proved this for $c$ sufficiently close to $1$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000040"]
 theorem erdos_445.variants.heilbronn :
     ∃ c₀ < 1, ∀ c : ℝ, c > c₀ →
       ∀ᶠ p : ℕ in atTop, p.Prime → ∀ n : ℕ, Erdos445Prop c p n := by
@@ -74,7 +78,7 @@ theorem erdos_445.variants.heath_brown :
 $2 \cdot 3 = 6 \equiv 1 \pmod{5}$. -/
 @[category test, AMS 11]
 theorem erdos_445.test.small_example : Erdos445Prop 1 5 1 := by
-  refine ⟨2, 3, by omega, ?_, by omega, ?_, by native_decide⟩
+  refine ⟨2, 3, by omega, ?_, by omega, ?_, by decide⟩
   all_goals simp only [Real.rpow_one]; norm_num
 
 end Erdos445

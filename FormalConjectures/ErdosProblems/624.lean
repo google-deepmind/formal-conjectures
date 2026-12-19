@@ -13,7 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 624
@@ -21,6 +23,8 @@ import FormalConjecturesUtil
 *Reference:* [erdosproblems.com/624](https://www.erdosproblems.com/624)
 
 -/
+
+@[expose] public section
 namespace Erdos624
 
 open Filter Finset
@@ -51,10 +55,15 @@ Let $X$ be a finite set of size $n$ and $H(n)$ be such that there is a function
 $f:\{A : A\subseteq X\}\to X$ so that for every $Y\subseteq X$ with $\lvert Y\rvert \geq H(n)$
 we have $\left\{ f(A) : A\subseteq Y\right\}=X$.
 Prove that $H(n)-\log_2 n \to \infty$.
+
+This is false (Howe, Huffman, Kohlmeyer, and Kruer, 2026): $H(n) - \log_2 n = O(1)$
+(the linked formal proof establishes $H(2^{8k}) \le 8k + 31$ for all $k \ge 30$).
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000016&version=1"]
 theorem erdos_624 :
-    atTop.Tendsto (fun n : ℕ => H n - Real.logb 2 (n : ℝ)) atTop := by
+    ¬ atTop.Tendsto (fun n : ℕ => H n - Real.logb 2 (n : ℝ)) atTop := by
   sorry
 
 end Erdos624

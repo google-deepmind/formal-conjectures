@@ -24,7 +24,7 @@ public import Mathlib.Order.CompletePartialOrder
 namespace SimpleGraph
 variable {V : Type*} {G : SimpleGraph V}
 
-open Classical Finset List
+open Finset List
 
 @[inherit_doc] scoped notation "α(" G ")" => indepNum G
 
@@ -44,5 +44,39 @@ with unbounded clique size is `∞` rather than 0.
 noncomputable
 def ecliqueNum {V : Type} (G : SimpleGraph V) : ℕ∞ := ⨆ (s : Finset V) (_ : G.IsClique s), #s
 
+/-- The set of sizes of the cliques (maximal complete subgraphs) of `G`. -/
+def cliqueSizes {V : Type} (G : SimpleGraph V) : Set ℕ :=
+  { k | ∃ S : Finset V, Maximal (fun T : Finset V => G.IsClique (T : Set V)) S ∧ S.card = k }
+
+/-- `s` is a maximal clique of `G` with at least two vertices. -/
+def IsBigMaximalClique (G : SimpleGraph V) (s : Finset V) : Prop :=
+  Maximal (fun t : Finset V ↦ G.IsClique (t : Set V)) s ∧ 2 ≤ s.card
+
+/-- `T` meets every maximal clique of `G` with at least two vertices. -/
+def IsCliqueTransversal (G : SimpleGraph V) (T : Finset V) : Prop :=
+  ∀ s, G.IsBigMaximalClique s → ∃ v ∈ s, v ∈ T
+
+/-- The clique transversal number $\tau(G)$: the minimal number of vertices that meet every
+maximal clique of `G` with at least two vertices, so isolated vertices are not counted. -/
+noncomputable def cliqueTransversalNumber (G : SimpleGraph V) : ℕ :=
+  sInf {k | ∃ T : Finset V, G.IsCliqueTransversal T ∧ T.card = k}
+
+open scoped Classical in
+/-- The triangles of `G` containing the edge `uv`, that is, the `3`-cliques of `G` whose vertex
+set contains both endpoints of `uv`. -/
+noncomputable def trianglesContaining {α : Type*} [Fintype α] (G : SimpleGraph α)
+    (uv : Sym2 α) : Finset (Finset α) :=
+  (G.cliqueFinset 3).filter (fun t ↦ uv.toFinset ⊆ t)
+
+
+/-- `T` is a family of edge-disjoint triangles in `G`: every member is a triangle of `G`, and
+two distinct members share at most one vertex. -/
+def IsTrianglePacking [DecidableEq V] (G : SimpleGraph V) (T : Finset (Finset V)) : Prop :=
+  (∀ t ∈ T, G.IsNClique 3 t) ∧ (T : Set (Finset V)).Pairwise (fun s t ↦ (s ∩ t).card ≤ 1)
+
+/-- `G` can be made triangle-free by deleting at most `m` of its edges. -/
+def CanBeMadeTriangleFree (G : SimpleGraph V) (m : ℕ) : Prop :=
+  ∃ S : Finset (Sym2 V), (S : Set (Sym2 V)) ⊆ G.edgeSet ∧ S.card ≤ m ∧
+    (G.deleteEdges (S : Set (Sym2 V))).CliqueFree 3
 
 end SimpleGraph
