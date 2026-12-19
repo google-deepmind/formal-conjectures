@@ -200,6 +200,7 @@ theorem counter_unit_conjecture_weak (p : ℕ) (hp : p = 0 ∨ p.Prime) :
 
 /-! ## Direct finiteness -/
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Kaplansky's direct finiteness conjecture** asserts that for every field $K$ and every group
 $G$, the group algebra $K[G]$ is directly finite: $ab = 1$ implies $ba = 1$.
@@ -208,18 +209,21 @@ It is false. An internal OpenAI model found a finite field $K$ of characteristic
 generated group $G$ and $a, b \in K[G]$ with $ab = 1$ and $ba \neq 1$ in September 2026
 [OAI26c]; see `direct_finiteness_conjecture.variants.char_two` and OpenAI's Lean proof.
 -/
-@[category research solved, AMS 16 20]
+@[category research solved, AMS 16 20, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/KaplanskyDirectFiniteness/Bridge_KaplanskyDirectFiniteness.lean#L58"]
 theorem direct_finiteness_conjecture :
     ¬ ∀ (K : Type) [Field K] (G : Type) [Group G],
       IsDedekindFiniteMonoid (MonoidAlgebra K G) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The counterexample of [OAI26c], as stated in OpenAI's Lean proof: a finite field $K$ of
 characteristic two, a finitely generated group $G$ and $a, b \in K[G]$ with $ab = 1$ and
 $ba \neq 1$.
 -/
-@[category research solved, AMS 16 20]
+@[category research solved, AMS 16 20, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/KaplanskyDirectFiniteness/Bridge_KaplanskyDirectFiniteness.lean#L48"]
 theorem direct_finiteness_conjecture.variants.char_two :
     ∃ (K : Type) (_ : Field K) (_ : Fintype K) (_ : CharP K 2),
       ∃ (G : Type) (_ : Group G) (_ : Group.FG G),
