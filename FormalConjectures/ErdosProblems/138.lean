@@ -52,13 +52,15 @@ monochromatic arithmetic progression of length `k`.
 def monoAP_guarantee_set (r k : ℕ) : Set ℕ :=
   { N | ∀ coloring : Finset.Icc 1 N → Fin r, ContainsMonoAPofLength coloring k}
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Asserts that for any number of colors `r` and any progression length `k`, there
 always exists some number `N` large enough to guarantee a monochromatic arithmetic progression.
 In other words, the set `monoAP_guarantee_set` is non-empty. This is the fundamental existence
 result that allows for the definition of the van der Waerden numbers.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos138_VDW_PaperLib/Bridge_Erdos138_VDW.lean#L55"]
 theorem monoAP_guarantee_set_nonempty (r k) : (monoAP_guarantee_set r k).Nonempty := by
   sorry
 
