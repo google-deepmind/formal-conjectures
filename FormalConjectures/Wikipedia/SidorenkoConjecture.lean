@@ -226,7 +226,8 @@ The $(2,3,4)$-spider tree satisfies the Tournament Anti-Sidorenko Trees Conjectu
 *Reference:*
 * [ArXiv 2605.14138](https://arxiv.org/abs/2605.14138)
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000096"]
 theorem tournament_anti_sidorenko_spider234 {V : Type*} [Fintype V] [DecidableEq V]
     (T : SimpleGraph V) [DecidableRel T.Adj] (hSpider : IsSpider234 T) :
     ∃ (D : Digraph V),
