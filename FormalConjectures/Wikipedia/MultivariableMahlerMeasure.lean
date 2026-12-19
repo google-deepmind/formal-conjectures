@@ -120,7 +120,8 @@ theorem lawton_multivariable_mahler_measure_limit {n : ℕ} (P : MvPolynomial (F
 
 /-- **Smyth's Linear Mahler Formula** (1981): $1 + X_0 + X_1 + X_2$ has logarithmic measure
 $\frac{7}{2\pi^2} \zeta(3)$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000184"]
 theorem smyth_three_variable_linear_mahler_measure :
     logMahlerMeasure
         (1 + MvPolynomial.X 0 + MvPolynomial.X 1 + MvPolynomial.X 2 : MvPolynomial (Fin 3) ℂ) =
