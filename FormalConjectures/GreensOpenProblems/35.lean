@@ -137,14 +137,15 @@ theorem c_inf_lower_young : (c 2) ^ 2 ≤ c ∞ := by
   have key (g : ℝ → ℝ) (hg : Integrable g) (hg1 : eLpNorm g 1 = 1) :
       eLpNorm g 2 ^ 2 ≤ eLpNorm g ⊤ := by
     have h2 := eLpNorm_nnreal_pow_eq_lintegral (f := g) (μ := volume) (p := 2) two_ne_zero
+      hg.aestronglyMeasurable
     norm_num at h2
     have hle : ∫⁻ x, ‖g x‖ₑ ^ 2 ≤ ∫⁻ x, eLpNorm g ⊤ * ‖g x‖ₑ := by
       refine lintegral_mono_ae ?_
       filter_upwards [enorm_ae_le_eLpNormEssSup g volume] with x hx
-      rw [sq, eLpNorm_exponent_top]
+      rw [sq, eLpNorm_exponent_top hg.aestronglyMeasurable]
       gcongr
-    rw [lintegral_const_mul'' _ hg.aemeasurable.enorm, ← eLpNorm_one_eq_lintegral_enorm, hg1,
-      mul_one] at hle
+    rw [lintegral_const_mul'' _ hg.aemeasurable.enorm,
+      ← eLpNorm_one_eq_lintegral_enorm hg.aestronglyMeasurable, hg1, mul_one] at hle
     exact_mod_cast h2.trans_le hle
   refine le_sInf ?_
   rintro _ ⟨f, hf, rfl⟩
@@ -155,7 +156,8 @@ theorem c_inf_lower_young : (c 2) ^ 2 ≤ c ∞ := by
     simp only [convolution_def, ContinuousLinearMap.lsmul_apply, smul_eq_mul]
     exact integral_nonneg fun t => mul_nonneg (hnn _) (hnn _)
   have hg1 : eLpNorm (f ⋆ f) 1 = 1 := by
-    rw [eLpNorm_one_eq_lintegral_enorm, ← ofReal_integral_norm_eq_lintegral_enorm hgint]
+    rw [eLpNorm_one_eq_lintegral_enorm hgint.aestronglyMeasurable,
+      ← ofReal_integral_norm_eq_lintegral_enorm hgint]
     simp_rw [Real.norm_of_nonneg (hgnn _)]
     rw [integral_convolution _ hint hint, h1]
     simp

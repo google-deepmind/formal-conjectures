@@ -131,13 +131,15 @@ theorem green_27.variants.upper_be23 :
   sorry
 
 /-- Previous best-known lower bound $\log p \ll m(p)$ from [St76]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem green_27.variants.previous_lower :
   (fun p ↦ Real.log (p : ℝ)) =O[primesAtTop] m := by
   sorry
 
 /-- Previous best-known upper bound $m(p) \ll \sqrt{p}$ from [Be23]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem green_27.variants.previous_upper :
   m =O[primesAtTop] (fun p ↦ Real.sqrt (p : ℝ)) := by
   sorry

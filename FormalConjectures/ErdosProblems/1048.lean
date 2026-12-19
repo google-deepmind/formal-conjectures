@@ -64,7 +64,8 @@ Pommerenke [Po61] proved the answer is no for $r>1$, showing that if $f(z)=z^n-r
 $\{ z: \lvert f(z)\rvert \leq 1\}$ has $n$ connected components, all with diameter
 $\to 0$ as $n\to \infty$.
 -/
-@[category research solved, AMS 30]
+@[category research solved, AMS 30, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_1048.variants.pommerenke_ncard_components (r : ℝ) (hr : 1 < r) (n : ℕ) (hn : 1 ≤ n)
     (f : ℂ[X]) (hf : f = (X : ℂ[X]) ^ n - C ((r : ℂ) ^ n)) :
     {C : Set ℂ | ∃ z ∈ levelSet f, C = connectedComponentIn (levelSet f) z}.ncard = n := by
@@ -75,7 +76,8 @@ Pommerenke [Po61] proved the answer is no for $r>1$, showing that if $f(z)=z^n-r
 $\{ z: \lvert f(z)\rvert \leq 1\}$ has $n$ connected components, all with diameter
 $\to 0$ as $n\to \infty$.
 -/
-@[category research solved, AMS 30]
+@[category research solved, AMS 30, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_1048.variants.pommerenke_diam_tendsto_zero (r : ℝ) (hr : 1 < r) (ε : ℝ)
     (hε : 0 < ε) :
     ∀ᶠ n : ℕ in Filter.atTop, ∀ f : ℂ[X], f = (X : ℂ[X]) ^ n - C ((r : ℂ) ^ n) →
@@ -98,7 +100,8 @@ theorem erdos_1048.variants.r_le_one (r : ℝ) (hr₀ : 0 < r) (hr₁ : r ≤ 1)
 If $0\leq r\leq 1/2$ then the component which contains $0$ must have diameter $\geq 2$, which
 $f(z)=z^n$ shows is best possible.
 -/
-@[category research solved, AMS 30]
+@[category research solved, AMS 30, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_1048.variants.diam_ge_two (r : ℝ) (hr₀ : 0 ≤ r) (hr₁ : r ≤ 1 / 2) (f : ℂ[X])
     (hmonic : f.Monic) (hdeg : f.degree ≥ 1) (hroots : ∀ z ∈ f.roots, ‖z‖ ≤ r) :
     2 ≤ Metric.ediam (connectedComponentIn (levelSet f) 0) := by
@@ -108,7 +111,8 @@ theorem erdos_1048.variants.diam_ge_two (r : ℝ) (hr₀ : 0 ≤ r) (hr₁ : r �
 If $0\leq r\leq 1/2$ then the component which contains $0$ must have diameter $\geq 2$, which
 $f(z)=z^n$ shows is best possible.
 -/
-@[category research solved, AMS 30]
+@[category research solved, AMS 30, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_1048.variants.diam_ge_two_is_best (n : ℕ) (hn : 1 ≤ n) :
     Metric.ediam (connectedComponentIn (levelSet ((X : ℂ[X]) ^ n)) 0) = 2 := by
   sorry

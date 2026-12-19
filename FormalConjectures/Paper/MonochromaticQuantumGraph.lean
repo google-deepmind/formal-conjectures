@@ -408,7 +408,7 @@ theorem eqSystem4_no_solution_nnreal_ge4 :
       W (mkEdge 0 2 (ι 0) (ι 2)) * W (mkEdge 1 3 (ι 1) (ι 3)) = 0 ∧
       W (mkEdge 0 3 (ι 0) (ι 3)) * W (mkEdge 1 2 (ι 1) (ι 2)) = 0 := by
     have hz := hW ι
-    rw [hpm4, if_neg hι] at hz
+    rw [hpm4, ite_eq_right hι] at hz
     simp only [add_eq_zero] at hz
     exact ⟨hz.1.1, hz.1.2, hz.2⟩
   have h1 := hf c1; have h2 := hf c2; rw [← hfeq] at h2

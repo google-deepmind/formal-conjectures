@@ -45,7 +45,8 @@ theorem kourovka_20_49 :
 Any finite soluble group contains a $2$-generated subgroup with the same exponent.
 The notebook records this case as known. It gives no reference for it.
 -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000017"]
 theorem kourovka_20_49.variants.solvable :
     ∀ (G : Type) (_ : Group G), Finite G → Group.IsSolvable G →
       ∃ a b : G, Monoid.exponent (Subgroup.closure {a, b}) = Monoid.exponent G := by
