@@ -32,6 +32,8 @@ public import FormalConjecturesUtil
 - D. H. Silver, *Unconditional computer-assisted proofs and Lean 4 verification of the lonely
   runner conjecture up to 18 runners*, https://github.com/silverdavi/lonely-runner,
   doi:10.5281/zenodo.24641893 (2026).
+- D. H. Silver, *The lonely runner conjecture holds for up to twenty runners*,
+  https://github.com/silverdavi/lonely-runner, doi:10.5281/zenodo.25420817 (2026).
 -/
 
 @[expose] public section
@@ -119,6 +121,36 @@ certificates and geometry-of-numbers inputs as hypotheses.
 @[category research solved, AMS 5 11]
 theorem lonely_runner_conjecture.variants.up_to_eighteen_runners
     (n : ℕ) (hn : 1 ≤ n) (hle : n ≤ 17) :
+    deltaGap n ≥ 1 / ((n : ℝ) + 1) := by
+  sorry
+
+/--
+**Up to ten runners (`n ≤ 9` nonzero speeds; Rosenfeld 2026 for `n = 7, 8`, Trakulthongchai 2026
+for `n = 8, 9`).**
+Proved unconditionally in the Lean 4 kernel across `1 ≤ n ≤ 9` (`LRC89`,
+doi:10.5281/zenodo.25420817), with `n = 7, 8` also independently formalized in Lean 4 by Bonfioli
+(`ElVec1o/lonely-runner-eight-and-nine-runners`, doi:10.5281/zenodo.24359604).
+-/
+@[category research solved, AMS 5 11]
+theorem lonely_runner_conjecture.variants.up_to_ten_runners
+    (n : ℕ) (hn : 1 ≤ n) (hle : n ≤ 9) :
+    deltaGap n ≥ 1 / ((n : ℝ) + 1) := by
+  sorry
+
+/--
+**Up to twenty runners (`n ≤ 19` nonzero speeds; Silver 2026, doi:10.5281/zenodo.25420817).**
+Cases `1 ≤ n ≤ 9` (up to ten runners) are proved unconditionally in the Lean 4 kernel (`LRC89`;
+with `n = 7, 8` also independently proved in Lean 4 by Bonfioli, doi:10.5281/zenodo.24359604).
+Cases `10 ≤ n ≤ 19` (eleven through twenty runners) are proved by a computer-assisted unified
+$\mathrm{lcm}$ reduction across $678$ certified prime divisibility gates ($586$ gates for
+$10 \le n \le 18$ and $92$ gates for $n = 19$) and $2{,}852$ rational leaf-floor bounds; the Lean 4
+deductive modules (`Uniform.lean`, `Priced.lean`, `Retained.lean`) verify the $\mathrm{lcm}$
+induction, integer sieve comparisons, and all $925$ floor-pair contradictions taking those
+externally checked geometric and prime-gate certificates as hypotheses.
+-/
+@[category research solved, AMS 5 11]
+theorem lonely_runner_conjecture.variants.up_to_twenty_runners
+    (n : ℕ) (hn : 1 ≤ n) (hle : n ≤ 19) :
     deltaGap n ≥ 1 / ((n : ℝ) + 1) := by
   sorry
 
