@@ -31,6 +31,12 @@ winning strategy.
 The paper shows $\mathrm{HG}_P(K_n) = 2n - 1$ for $n \ge 2$. For $K_n - e$, the complete graph minus
 an edge, it shows that $\mathrm{HG}_P$ is $2n - 3$ or $2n - 2$, and asks which.
 
+This problem is solved: $\mathrm{HG}_P(K_n - e) = 2n - 2$ for every $n \ge 3$. A complete Lean
+proof of the statement below is in
+[lean-proofs/hat-guessing](https://github.com/TomaszHoogendijk/lean-proofs/tree/8eeaf343c1e22f9caa0dbb8af83230982ceef493/hat-guessing).
+It has been submitted to the Palomar registry; the `formal_proof` link will be added
+once it is registered.
+
 *Reference:* [arxiv/2603.04909](https://arxiv.org/abs/2603.04909)
 **Hat guessing with proper colorings**
 by *Sam Adriaensen, Peter Bentley, Anurag Bishnoi, Wouter Cames van Batenburg, Michael Kreiger,
@@ -60,12 +66,12 @@ vertices are adjacent unless their labels add up to $1$. -/
 def completeGraphMinusEdge (n : ℕ) : SimpleGraph (Fin n) :=
   SimpleGraph.fromRel fun a b => a.val + b.val ≠ 1
 
-/-- The unknown value. The paper shows that it is $2n - 3$ or $2n - 2$. -/
-def properHatGuessingNumber_completeGraphMinusEdge.answer : ℕ → ℕ := sorry
+/-- The answer is $2n - 2$. The paper shows that it is $2n - 3$ or $2n - 2$. -/
+def properHatGuessingNumber_completeGraphMinusEdge.answer : ℕ → ℕ := fun n => 2 * n - 2
 
 /-- **Problem 7.4.** What is the proper hat guessing number of $K_n - e$, the complete graph minus
 an edge? The paper shows that it is either $2n - 3$ or $2n - 2$. -/
-@[category research open, question value, AMS 5 91]
+@[category research solved, question value, AMS 5 91]
 theorem properHatGuessingNumber_completeGraphMinusEdge {n : ℕ} (hn : 3 ≤ n) :
     properHatGuessingNumber (completeGraphMinusEdge n) =
       properHatGuessingNumber_completeGraphMinusEdge.answer n := by
