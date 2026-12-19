@@ -115,20 +115,26 @@ holds for every irrational real number. -/
 @[category textbook, AMS 11]
 theorem c7a_lower_bound : 2 ≤ C7a := two_le_irrationalityExponent irrational_pi
 
+set_option linter.style.formal_proof_palomar false in
 /-- The first known upper bound, proved by Mahler in [M1953]. This was the first proof that
 $C_{7a}$ is finite, or equivalently that $\pi$ is not a Liouville number. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Constant7a_PiUpperBounds/Bridge_Constant7a_PiUpperBounds.lean#L79"]
 theorem c7a_le_42 : C7a ≤ 42 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- An intermediate upper bound proved by Rhin and Viola in [RV1993]. It follows from an effective
 irrationality measure for $\zeta(2) = \pi^2 / 6$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Constant7a_PiUpperBounds/Bridge_Constant7a_PiUpperBounds.lean#L83"]
 theorem c7a_lt_14_797075 : C7a < 14.797075 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- The best upper bound before [OAI2026], proved by Zeilberger and Zudilin in [ZZ2020]. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Constant7a_PiUpperBounds/Bridge_Constant7a_PiUpperBounds.lean#L90"]
 theorem c7a_upper_bound : C7a < 7.103205334138 := by
   sorry
 
