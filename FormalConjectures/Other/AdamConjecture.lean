@@ -34,10 +34,11 @@ public import FormalConjecturesUtil
 * [Th23] Thomassen, C. (2023). "Ádám's conjecture." *J. Combin. Theory Ser. B* 161,
   pp. 15--20. [doi:10.1016/j.jctb.2023.01.005](https://doi.org/10.1016/j.jctb.2023.01.005)
 
-Ádám conjectured that every directed graph with at least one directed cycle has an arc whose
-reversal decreases the number of directed cycles. The conjecture is false when parallel arcs are
-allowed [Th87], and Thomassen [Th23] also disproved it for oriented graphs. The restriction to
-tournaments [BR79], [BG09] remains open.
+Ádám [Ad64] conjectured that every directed graph with a directed cycle has an arc whose
+reversal decreases the number of directed cycles. Thomassen's first counterexamples [Th87]
+used parallel arcs. He later constructed infinitely many strongly $2$-connected oriented graphs
+in which reversing any arc preserves or increases the number of directed cycles
+[Th23, Theorem 1]. The restriction to tournaments [BR79], [BG09] remains open.
 -/
 
 @[expose] public section
@@ -45,10 +46,6 @@ tournaments [BR79], [BG09] remains open.
 namespace AdamConjecture
 
 variable {V : Type*}
-
-/-- A digraph is an **oriented graph** if it has no loops and no pair of opposite arcs. -/
-def IsOriented (G : Digraph V) : Prop :=
-  (∀ v, ¬ G.Adj v v) ∧ ∀ u v, G.Adj u v → ¬ G.Adj v u
 
 /-- The digraph obtained from `G` by reversing the arc `u → v`: the arc `u → v` is removed, the
 arc `v → u` is added, and every other arc is unchanged. -/
@@ -129,24 +126,6 @@ theorem numDirectedCycles_reverseArc_directedTriangle :
   rw [numDirectedCycles, Set.ncard_eq_zero, Set.eq_empty_iff_forall_notMem]
   rintro σ ⟨⟨x, hx, -⟩, hσ⟩
   exact key σ ⟨x, hx⟩ hσ
-
-/--
-**Ádám's conjecture for oriented graphs — disproved.**
-
-Ádám [Ad64] conjectured that every directed graph with at least one directed cycle has an arc
-whose reversal decreases the number of directed cycles. Here the conjecture is stated for oriented
-graphs, where reversing an arc gives an oriented graph again.
-
-This is **false**: Thomassen [Th23, Theorem 1] constructed infinitely many strongly
-$2$-connected oriented graphs in which no arc reversal decreases the number of directed cycles.
-Earlier counterexamples [Th87] used parallel arcs, which `Digraph` cannot represent.
--/
-@[category research solved, AMS 5]
-theorem adam_conjecture : ¬
-    ∀ {V : Type} [Fintype V] (G : Digraph V),
-      IsOriented G → 0 < numDirectedCycles G →
-        ∃ u v, G.Adj u v ∧ numDirectedCycles (reverseArc G u v) < numDirectedCycles G := by
-  sorry
 
 /--
 **Ádám's conjecture for tournaments.**
