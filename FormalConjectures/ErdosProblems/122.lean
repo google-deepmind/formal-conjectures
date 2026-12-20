@@ -28,8 +28,8 @@ public import FormalConjecturesUtil
 - [EPS97] Erdős, P., Pomerance, C. and Sárközy, A., *On locally repeated values of certain
   arithmetic functions, IV*. Ramanujan J. 1 (1997), 227-241.
   [Theorem 1](https://math.dartmouth.edu/~carlp/PDF/paper112.pdf#page=2).
-- [Ho26] Hornung, V., *Lean proofs of two historical clustering results for divisor and
-  distinct prime counts* (2026).
+- [Ho26] Hornung, V., *Erdős Problem 122 · Lean proofs of clustering for
+  n + τ(n) and n + ω(n)*. Zenodo (2026).
   [DOI 10.5281/zenodo.25455737](https://doi.org/10.5281/zenodo.25455737) ·
   [Proof and verification](https://github.com/muhuuh/erdos-122-lean) ·
   [Original submission](https://github.com/lefttosolve2/open-math-agents/pull/257151).
@@ -41,7 +41,8 @@ open Filter
 
 namespace Erdos122
 
-/-- Count positive inputs $n$ such that $n+f(n)$ belongs to the open interval $(u,u+h)$. -/
+/-- Count positive inputs $n$ such that $n+f(n)$ belongs to the open interval $(u,u+h)$.
+Distinct inputs count separately even if their outputs coincide. -/
 noncomputable def count (f : ℕ → ℕ) (u : ℕ) (h : ℝ) : ℕ :=
   {n : ℕ | 0 < n ∧ (u : ℝ) < ((n + f n : ℕ) : ℝ) ∧ ((n + f n : ℕ) : ℝ) < (u : ℝ) + h}.ncard
 
