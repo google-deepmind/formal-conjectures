@@ -41,6 +41,19 @@ public import FormalConjecturesUtil
   (1987), 153--164.
 * [Wa26] Wang, Xinjun, Non-existence of Collatz $m$-cycles for $m \le 95$. Zenodo (2026).
   [DOI](https://doi.org/10.5281/zenodo.21017296)
+* [Ma26] Mazur, Lech, Explicit positive-density Collatz convergence in logarithmic time.
+  Manuscript, version 2.1 (2026).
+  [PDF](https://proofatlas.ai/papers/positive-density-log-time-collatz/Mazur_Explicit_Positive_Density_Collatz_Convergence_in_Logarithmic_Time_v2.pdf)
+* [Sh26] Shaik, Idris Ali, Positive density of Collatz convergence at every rate above
+  $3/\log(4/3)$. Preprint (2026). [DOI](https://doi.org/10.5281/zenodo.22871622)
+* [Lau26] Lau, Kenny, Explicit positive lower density for the Collatz Conjecture.
+  Preprint (2026). [hexagon:2610.00249](https://hexagonmath.org/2610.00249)
+* [Da26] Davis, Cinna, Quantitative refinements of explicit positive lower density for Collatz
+  convergence. Notes (2026).
+  [GitHub](https://github.com/1337isnot1337/collatz/blob/4cb67ce4ef9c614cda1f5d560f67f852877a957f/research/lau-density-constants.md)
+* [Ban26] Banthia, Rahil, Explicit positive density for Collatz convergence at
+  $1/2^{2^{2^{116}}}$. Lean formalization (2026).
+  [GitHub](https://github.com/anotb/collatz-density-116)
 -/
 
 @[expose] public section
@@ -86,6 +99,57 @@ theorem two_pow_71_lt_iterate
   by_contra! h
   obtain ⟨s, hs⟩ := hB n hn (h 0)
   exact h1 s hs
+
+open Finset in
+/--
+For $c \ge 0$, `HasLogTimeDensity c` says that for every $N$, at least $\lfloor cN \rfloor$ of
+the $n < N$ reach $1$ within $\lfloor 10.46 \log n \rfloor$ steps of `collatzStep`. Since $0$
+never reaches $1$, only positive $n$ are counted.
+-/
+def HasLogTimeDensity (c : ℚ) : Prop :=
+  ∀ N : ℕ, ⌊c * N⌋₊ ≤
+    #{n ∈ range N | ∃ m ≤ ⌊(10.46 : ℝ) * Real.log (n : ℕ)⌋₊, collatzStep^[m] n = 1}
+
+/-- `HasLogTimeDensity 1` fails, since $0$ never reaches $1$. -/
+@[category test, AMS 11 37]
+theorem not_hasLogTimeDensity_one : ¬ HasLogTimeDensity 1 := by
+  intro h
+  have h0 (m : ℕ) : collatzStep^[m] 0 = 0 := Function.iterate_fixed (by decide) m
+  simpa [h0, Finset.filter_singleton] using h 1
+
+/--
+Mazur (2026) [Ma26]: a positive proportion of the positive integers reach $1$ in
+logarithmically many steps. There is a $c > 0$ such that for every $N$, at least
+$\lfloor cN \rfloor$ of the $n < N$ reach $1$ within $\lfloor 10.46 \log n \rfloor$ steps of
+`collatzStep`. Mazur gives an explicit $c$ and an explicit threshold $N_0$ and proves the bound
+for $N \ge N_0$; a smaller $c$ makes it hold for every $N$. Shaik (2026) [Sh26] proved positive
+lower density for every rate above $3/\log(4/3) \approx 10.428$.
+-/
+@[category research solved, AMS 11 37,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-15-000013"]
+theorem exists_pos_hasLogTimeDensity : ∃ c > 0, HasLogTimeDensity c := by
+  sorry
+
+/--
+Lau (2026) [Lau26, Corollary 1.2] proved the bound for every $N$ with
+$c = 1/2^{2^{2^{163}}}$. Lau counts odd $n$ and also bounds the number of accelerated steps;
+this is the ordinary-step consequence.
+-/
+@[category research solved, AMS 11 37,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000043"]
+theorem hasLogTimeDensity_163 : HasLogTimeDensity (1 / 2 ^ 2 ^ 2 ^ 163) := by
+  sorry
+
+/--
+Banthia (2026) [Ban26] raised the constant in `hasLogTimeDensity_163` to
+$1/2^{2^{2^{116}}}$, with a Lean proof. Lau's argument is run at fixed binary time, which lowers
+its 3-adic conductor, and the one-step seed is replaced by the multi-step seed of
+Davis (2026) [Da26, §7].
+-/
+@[category research solved, AMS 11 37,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000043"]
+theorem hasLogTimeDensity_116 : HasLogTimeDensity (1 / 2 ^ 2 ^ 2 ^ 116) := by
+  sorry
 
 /--
 The shortcut Collatz map $T(n)$, sending even $n$ to $n / 2$ and odd $n$ to $(3n + 1) / 2$.

@@ -54,7 +54,7 @@ theorem a_eq_of_least {n k : ℕ} (hk : Nat.Composite k ∧ primeSumCount k = n)
   classical
   have hex : ∃ j, Nat.Composite j ∧ primeSumCount j = n := ⟨k, hk⟩
   have hfind : Nat.find hex = k := (Nat.find_eq_iff hex).mpr ⟨hk, hmin⟩
-  simp only [a, dif_pos hex, hfind]
+  simp only [a, dite_eq_left hex, hfind]
 
 @[category test, AMS 11]
 theorem a_1 : a 1 = 4 := by

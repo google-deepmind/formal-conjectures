@@ -81,7 +81,8 @@ $$\mathrm{ex}(n;\{C_4,C_5\})=(n/2)^{3/2}+O(n).$$
 
 The source writes an equality; only the upper bound is stated here.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000003&version=1"]
 theorem erdos_573.variants.c4_c5 :
     ∃ C : ℝ, ∀ᶠ n : ℕ in atTop,
       (cycleExtremalNumber {4, 5} n : ℝ) ≤ ((n : ℝ) / 2) ^ (3 / 2 : ℝ) + C * n := by

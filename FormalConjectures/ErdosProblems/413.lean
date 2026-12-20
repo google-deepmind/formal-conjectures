@@ -91,7 +91,7 @@ theorem erdos_413.variants.bigOmega_largest_barrier_lt_100k :
       have hp : 2 ^ (Ω m) ≤ m := by
         rw [cardFactors_apply]
         calc
-          _ ≤ m.primeFactorsList.prod := List.pow_card_le_prod _ _ fun _ h =>
+          _ ≤ m.primeFactorsList.prod := List.pow_length_le_prod _ _ fun _ h =>
             (Nat.prime_of_mem_primeFactorsList h).two_le
           _ = m := Nat.prod_primeFactorsList hz
       by_contra! h
