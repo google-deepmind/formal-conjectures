@@ -103,7 +103,7 @@ theorem some_value_question : some_value_question.answer = 0 := by
 
 #guard_msgs in
 run_cmd
-  StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom .none ""])
+  StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom ""])
 
 -- An orphan `.answer` stub without a `@[question value]` theorem should be flagged at end of input.
 #guard_msgs in
@@ -116,7 +116,7 @@ Note: This linter can be disabled with `set_option linter.style.stubs false`
 -/
 #guard_msgs(warning) in
 run_cmd
-  StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom .none ""])
+  StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom ""])
 
 /-- Pair `orphan.answer` so subsequent end-of-input checks stay clean. -/
 @[category research open, question value]
@@ -139,7 +139,7 @@ Note: This linter can be disabled with `set_option linter.style.stubs false`
 -/
 #guard_msgs(warning) in
 run_cmd
-  StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom .none ""])
+  StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom ""])
 
 attribute [question value] not_a_question
 
@@ -150,7 +150,7 @@ def disabled_stub.answer : Nat := sorry
 
 #guard_msgs in
 run_cmd
-  StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom .none ""])
+  StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom ""])
 
 -- Turning the linter off globally while opting in on a single declaration still reports at end of input.
 set_option linter.style.stubs false
@@ -166,7 +166,7 @@ Note: This linter can be disabled with `set_option linter.style.stubs false`
 -/
 #guard_msgs(warning) in
 run_cmd
-  StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom .none ""])
+  StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom ""])
 
 /-- Pair `scoped_orphan.answer` so the file's real end-of-input check stays clean. -/
 @[category research open, question value]
