@@ -125,7 +125,8 @@ theorem cube_hamiltonian_arc_decomposition {m : ℕ} [NeZero m] (hm : Odd m) (hm
 
 /-- The case `m = 2` is impossible: the cube digraph on `(ZMod 2)³` does not have a
 Hamiltonian arc decomposition [Aub82]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000154"]
 theorem cube_hamiltonian_arc_decomposition_impossible_m2 :
     ¬ HasHamiltonianArcDecomposition 2 := by
   sorry
@@ -133,7 +134,9 @@ theorem cube_hamiltonian_arc_decomposition_impossible_m2 :
 /-- For even `m > 2`, the cube digraph on `(ZMod m)³` has a Hamiltonian arc decomposition.
 Knuth records this as settled in the final section of [Knu26], by [Ho26] with the proof in
 [GPT26] for even `m ≥ 8`, and by [AM26] for the even case generally. -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000139"]
 theorem cube_hamiltonian_arc_decomposition_even :
     ∀ m : ℕ, ∀ _ : NeZero m, ∀ _ : Even m, ∀ _ : 2 < m,
       HasHamiltonianArcDecomposition m := by

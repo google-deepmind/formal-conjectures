@@ -164,7 +164,9 @@ counts ordered pairs, so it equals twice `unitDistNum U`.
 
 This pure geometry-of-numbers reduction is the elementary heart of the disproof.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000138&version=1"]
 theorem sawin_lattice_reduction
     (d : ℕ) (hd : 1 ≤ d) (R : ℝ) (hR : 1 < R)
     (Λ : Submodule ℤ (EuclideanSpace ℝ (Fin (2*d))))
