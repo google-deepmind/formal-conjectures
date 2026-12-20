@@ -26,7 +26,8 @@ the book. Regular spaces are taken to be $T_3$. Question 9 explicitly varies sep
 
 B. Tsaban, [A solution of the D-space Problem](https://arxiv.org/abs/2609.08039),
 Theorem 1.1 and §5, gives a counterexample under CH to Questions 1, 2, 4 and 6, and
-an example under CH for Question 3. We state the underlying questions without CH.
+an example under CH for Question 3; v4 (§§2–3) eliminates CH for Question 1 (`problem_336`),
+giving a ZFC counterexample. We state the remaining underlying questions without CH.
 The independence result with a prescribed cardinality $\aleph_1$ does not establish
 independence of the unrestricted questions.
 -/
@@ -53,10 +54,13 @@ theorem isDSpace_of_compact (X : Type*) [TopologicalSpace X] [T1Space X] [Compac
     (fun x _ ↦ (h x).1.mem_nhds (h x).2)
   exact ⟨D, D.finite_toSet.isClosed, D.finite_toSet.isDiscrete, univ_subset_iff.mp hD⟩
 
-/-- Question 1. Is every regular Lindelöf space a $D$-space? -/
-@[category research open, question, AMS 3 54]
+set_option linter.style.formal_proof_palomar false in
+/-- Question 1. Is every regular Lindelöf space a $D$-space?
+Disproved in ZFC (B. Tsaban, [arXiv:2609.08039](https://arxiv.org/abs/2609.08039) v4, §§2–3). -/
+@[category research solved, AMS 3 54, formal_proof using lean4 at
+  "https://github.com/miraleung/formal-conjectures-proofs/blob/11e3a4538aab9c19f0102da373ae1a6153d2a709/open-problems-topology-ii-ch13-p336/Solution.lean"]
 theorem problem_336 :
-    ∀ (X : Type*) (_ : TopologicalSpace X), T3Space X → LindelofSpace X → IsDSpace X := by
+    ¬ ∀ (X : Type*) (_ : TopologicalSpace X), T3Space X → LindelofSpace X → IsDSpace X := by
   sorry
 
 /-- Question 1, hereditary variant. Is every regular hereditarily Lindelöf space a $D$-space? -/
