@@ -42,7 +42,8 @@ def removeEvery (d : ℕ) (l : List ℕ) : List ℕ :=
   l.zipIdx.filterMap fun p => if (p.2 + 1) % d = 0 then none else some p.1
 
 /-- Run the lucky sieve on the odd numbers below `2 * n`: for at most `n` rounds, use the
-`k`-th surviving number as the step size (the sieve stops once the step exceeds the list). -/
+`k`-th surviving number as the step size.  The loop stops when `l[k]? = none` (or when
+`1 < d` fails), not when the step exceeds the list length. -/
 def luckyList (n : ℕ) : List ℕ :=
   let rec go (fuel : ℕ) (l : List ℕ) (k : ℕ) : List ℕ :=
     match fuel with
@@ -53,30 +54,49 @@ def luckyList (n : ℕ) : List ℕ :=
         | none => l
   go n ((List.range (2 * n + 1)).filter (fun x => x % 2 = 1)) 1
 
-/-- The `n`-th lucky prime, computed by sieving the odd numbers below `4 * (n + 1) ^ 2 + 4`. -/
-def a (n : ℕ) : ℕ :=
-  ((luckyList (4 * (n + 1) ^ 2 + 4)).filter Nat.Prime)[n]?.getD 0
+/-- The `n`-th lucky prime: the `n`-th natural number `p` such that `p` is prime and
+`p ∈ luckyList (p + 1)`. -/
+noncomputable def a (n : ℕ) : ℕ := Nat.nth (fun p => p.Prime ∧ p ∈ luckyList (p + 1)) n
 
 @[category test, AMS 11]
-theorem a_0 : a 0 = 3 := by native_decide
+theorem a_0 : a 0 = 3 := by
+  have hc : Nat.count (fun p : ℕ => p.Prime ∧ p ∈ luckyList (p + 1)) 3 = 0 := by decide
+  rw [← hc]
+  exact Nat.nth_count (by decide)
 
 @[category test, AMS 11]
-theorem a_1 : a 1 = 7 := by native_decide
+theorem a_1 : a 1 = 7 := by
+  have hc : Nat.count (fun p : ℕ => p.Prime ∧ p ∈ luckyList (p + 1)) 7 = 1 := by decide
+  rw [← hc]
+  exact Nat.nth_count (by decide)
 
 @[category test, AMS 11]
-theorem a_2 : a 2 = 13 := by native_decide
+theorem a_2 : a 2 = 13 := by
+  have hc : Nat.count (fun p : ℕ => p.Prime ∧ p ∈ luckyList (p + 1)) 13 = 2 := by decide
+  rw [← hc]
+  exact Nat.nth_count (by decide)
 
 @[category test, AMS 11]
-theorem a_3 : a 3 = 31 := by native_decide
+theorem a_3 : a 3 = 31 := by
+  have hc : Nat.count (fun p : ℕ => p.Prime ∧ p ∈ luckyList (p + 1)) 31 = 3 := by decide
+  rw [← hc]
+  exact Nat.nth_count (by decide)
 
 @[category test, AMS 11]
-theorem a_4 : a 4 = 37 := by native_decide
+theorem a_4 : a 4 = 37 := by
+  have hc : Nat.count (fun p : ℕ => p.Prime ∧ p ∈ luckyList (p + 1)) 37 = 4 := by decide
+  rw [← hc]
+  exact Nat.nth_count (by decide)
 
 @[category test, AMS 11]
-theorem a_5 : a 5 = 43 := by native_decide
+theorem a_5 : a 5 = 43 := by
+  have hc : Nat.count (fun p : ℕ => p.Prime ∧ p ∈ luckyList (p + 1)) 43 = 5 := by decide
+  rw [← hc]
+  exact Nat.nth_count (by decide)
 
 /--
-"Conjecture: This sequence is infinite."
+"Conjecture: This sequence is infinite." (Ahmad J. Masad, 2020)
+
 - [A031157]
 -/
 @[category research open, AMS 11]
