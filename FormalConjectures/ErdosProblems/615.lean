@@ -49,6 +49,7 @@ open Filter SimpleGraph
 namespace Erdos615
 
 open scoped Classical in
+set_option linter.style.formal_proof_palomar false in
 /--
 Does there exist some constant $c > 0$ such that for all sufficiently large $n$, if $G$ is a
 graph with $n$ vertices and at least $(1/8 - c)n^2$ edges then $G$ must contain either a $K_4$
@@ -91,7 +92,8 @@ $\mathrm{rt}(n; 4, ne^{-f(n)}) = o(n^2)$; that is, for every $\epsilon > 0$ and 
 sufficiently large $n$, every $K_4$-free graph on $n$ vertices with independence number at
 most $ne^{-f(n)}$ has at most $\epsilon n^2$ edges.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000040"]
 theorem erdos_615.variants.sudakov (f : ℕ → ℝ)
     (hf : Tendsto (fun n : ℕ => f n / Real.sqrt (Real.log n)) atTop atTop)
     (ε : ℝ) (hε : 0 < ε) :

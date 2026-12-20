@@ -27,6 +27,7 @@ public import FormalConjecturesUtil
 
 namespace Erdos267
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $F_1=F_2=1$ and $F_{n+1} = F_n + F_{n-1}$ be the Fibonacci sequence.
 Let $n_1 < n_2 < \dots$ be an infinite sequence with $\frac{n_{k+1}}{n_k} \ge c > 1$. Must
@@ -48,6 +49,7 @@ theorem erdos_267.variants.generalisation_ratio_limit_to_infinity : ∀ (n : ℕ
     Irrational (∑' k, 1 / (Nat.fib <| n k)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Good [Go74] and Bicknell and Hoggatt [BiHo76] have shown that $\sum_n \frac 1 {F_{2^n}}$ is irrational.
 
@@ -68,7 +70,8 @@ The sum $\sum_n \frac 1 {F_{n}}$ itself was proved to be irrational by André-Je
 
 Ref: André-Jeannin, Richard, _Irrationalité de la somme des inverses de certaines suites récurrentes_.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000040"]
 theorem erdos_267.variants.fibonacci_inverse_sum :
     Irrational <| ∑' k, 1 / (Nat.fib k) := by
   sorry
