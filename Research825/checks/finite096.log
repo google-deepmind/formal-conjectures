@@ -1,0 +1,28 @@
+531 certified prefix digits, bracket width in guard units 100004 20
+531 k,n,distinct,max multiplicity,ordered collisions 1 10 7 3 18
+531 k,n,distinct,max multiplicity,ordered collisions 2 100 69 4 176
+531 k,n,distinct,max multiplicity,ordered collisions 3 1000 634 5 1990
+531 k,n,distinct,max multiplicity,ordered collisions 4 10000 6367 6 19818
+531 k,n,distinct,max multiplicity,ordered collisions 5 100000 63279 8 199944
+531 sparse edit n,zero run,guaranteed collisions 100 50 2401
+531 sparse edit n,zero run,guaranteed collisions 1000 333 109561
+531 sparse edit n,zero run,guaranteed collisions 10000 2500 6235009
+531 sparse edit n,zero run,guaranteed collisions 100000 20000 399840016
+531 sparse edit n,zero run,guaranteed collisions 1000000 166666 27775888921
+531 modular count 10 44
+531 modular count 100 444
+531 modular count 1000 4970
+532 h, x bits 2 4
+532 h, x bits 10 24
+532 h, x bits 100 363
+532 h, x bits 1000 4139
+532 h, x bits 2000 8396
+532 left filtered trial division through 4000
+533 misses, first ten, last, maximal (least t,x) 119 [3, 8, 9, 11, 12, 18, 19, 22, 23, 30] 4884 (65, 4692)
+534 omitted cells recovered []
+534 omitted cells recovered [3, 6, 197, 198, 199, 6000]
+halves tested 8190
+minima x >= 2048 [(117, 2158), (116, 2058)]
+control Y,h,exceptions,affected,total 64 8 2 4 57
+control Y,h,exceptions,affected,total 512 22 3 45 491
+control Y,h,exceptions,affected,total 2048 45 3 135 2004

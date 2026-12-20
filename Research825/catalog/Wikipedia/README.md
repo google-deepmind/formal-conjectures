@@ -233,11 +233,11 @@
 | [528](528.md) | `NiemenmaaConjecture.niemenmaa_conjecture` | partial |
 | [529](529.md) | `NiemenmaaConjecture.abelian_inner_mapping_class_gt_three` | partial |
 | [530](530.md) | `NonInnerAutomorphism.berkovich_non_inner_automorphism_order_p` | external-positive |
-| [531](531.md) | `NormalNumber.pi_normal_base_ten` | pending |
-| [532](532.md) | `Oppermann.oppermann_conjecture.parts.i` | pending |
-| [533](533.md) | `Oppermann.oppermann_conjecture.parts.ii` | pending |
-| [534](534.md) | `Oppermann.oppermann_conjecture` | pending |
-| [535](535.md) | `Oppermann.oppermann_conjecture.large_x` | pending |
+| [531](531.md) | `NormalNumber.pi_normal_base_ten` | partial |
+| [532](532.md) | `Oppermann.oppermann_conjecture.parts.i` | partial |
+| [533](533.md) | `Oppermann.oppermann_conjecture.parts.ii` | partial |
+| [534](534.md) | `Oppermann.oppermann_conjecture` | partial |
+| [535](535.md) | `Oppermann.oppermann_conjecture.large_x` | partial |
 | [536](536.md) | `PalindromicPrime.infinitude_question` | pending |
 | [537](537.md) | `PebblingNumberConjecture.pebbling_number_conjecture` | pending |
 | [538](538.md) | `PellNumbers.infinite_pellNumber_primes` | pending |

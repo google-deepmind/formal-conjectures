@@ -137,6 +137,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 096](batches/096/README.md) · A collision criterion for decimal normality, a short-window obstruction near squares and a bound on exceptional windows. All five targets remain open here.
+
 [Batch 095](batches/095/README.md) · Four partial advances and one external affirmative answer reported in preprints for 530.
 
 [Batch 094](batches/094/README.md) · Five partial results, including a one-sided reduction under RH and a sharp dilation certificate for one polygonal worm.
