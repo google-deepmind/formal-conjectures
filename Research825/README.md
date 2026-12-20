@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 20 December 2026
 
-**127 proposed answers** comprise 100 affirmative answers and 27 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 385 statements have partial results or first-pass notes. The remaining 313 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**127 proposed answers** comprise 100 affirmative answers and 27 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 390 statements have partial results or first-pass notes. The remaining 308 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 085 · Keith numbers, class numbers, power sums and prime gaps](batches/085/README.md) Five partial results. A paper counting argument implies that the reciprocal series of Keith numbers converges in every fixed base. Infinitude in base ten remains unresolved.
 - [Batch 084 · Euler's constant through Kakeya](batches/084/README.md) Fang and Bell refute the two-sided Jacobson statement. The released OpenAI Kakeya result covers n ≥ 2. Three questions remain partial, including a computer-assisted period bound of 176,251 for nontrivial Juggler cycles.
 - [Batch 083 · Five irrationality questions](batches/083/README.md) Five affirmative consequences of external work by OpenAI. A joint argument gives algebraic independence assuming the released Schanuel bound.
 - [Batch 082 · Partial batch reconciliation](batches/082/README.md) Four earlier reviews reconciled. The deferred ID remains unreviewed and this batch does not count as complete.
@@ -117,10 +118,10 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 32 | 0 |
 | [Other](catalog/Other/README.md) | 16 | 16 | 0 |
 | [Papers](catalog/Paper/README.md) | 82 | 82 | 0 |
-| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 173 | 192 |
+| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 178 | 187 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **512** | **313** |
+| **Total** | **825** | **517** | **308** |
 
 ## Reproduce
 

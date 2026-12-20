@@ -178,11 +178,11 @@
 | [473](473.md) | `JugglerConjecture.juggler_conjecture` | partial |
 | [474](474.md) | `Kakeya.kakeya_set_conjecture` | external-positive |
 | [475](475.md) | `Kaplansky.idempotent_conjecture` | external-negative |
-| [476](476.md) | `KeithNumber.keith_numbers_infinite` | pending |
-| [477](477.md) | `KummerVandiver.kummer_vandiver` | pending |
-| [478](478.md) | `LanderParkinSelfridge.lander_parkin_selfridge` | pending |
-| [479](479.md) | `LanderParkinSelfridge.lander_parkin_selfridge.variants.five_three` | pending |
-| [480](480.md) | `LegendreConjecture.legendre_conjecture` | pending |
+| [476](476.md) | `KeithNumber.keith_numbers_infinite` | partial |
+| [477](477.md) | `KummerVandiver.kummer_vandiver` | partial |
+| [478](478.md) | `LanderParkinSelfridge.lander_parkin_selfridge` | partial |
+| [479](479.md) | `LanderParkinSelfridge.lander_parkin_selfridge.variants.five_three` | partial |
+| [480](480.md) | `LegendreConjecture.legendre_conjecture` | partial |
 | [481](481.md) | `LegendreConjecture.legendre_conjecture.large_n` | pending |
 | [482](482.md) | `LehmerMahlerMeasureProblem.lehmer_mahler_measure_problem` | pending |
 | [483](483.md) | `LehmerMahlerMeasureProblem.lehmer_mahler_measure_problem.variants.best` | pending |
