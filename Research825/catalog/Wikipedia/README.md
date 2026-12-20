@@ -193,11 +193,11 @@
 | [488](488.md) | `LinearArboricityConjecture.linear_arboricity_conjecture` | partial |
 | [489](489.md) | `LinearArboricityConjecture.linear_arboricity_conjecture.variants.regular` | partial |
 | [490](490.md) | `LinearizationConjecture.linearization_conjecture` | external-negative |
-| [491](491.md) | `LittlewoodConjecture.littlewood_conjecture` | pending |
-| [492](492.md) | `LittlewoodConjecture.padic_littlewood_conjecture` | pending |
-| [493](493.md) | `LocalUniformization.local_uniformization` | pending |
-| [494](494.md) | `LogRankConjecture.log_rank_conjecture` | pending |
-| [495](495.md) | `LonelyRunnerConjecture.lonely_runner_conjecture` | pending |
+| [491](491.md) | `LittlewoodConjecture.littlewood_conjecture` | partial |
+| [492](492.md) | `LittlewoodConjecture.padic_littlewood_conjecture` | partial |
+| [493](493.md) | `LocalUniformization.local_uniformization` | partial |
+| [494](494.md) | `LogRankConjecture.log_rank_conjecture` | partial |
+| [495](495.md) | `LonelyRunnerConjecture.lonely_runner_conjecture` | partial |
 | [496](496.md) | `LovaszConjecture.lovasz_conjecture` | pending |
 | [497](497.md) | `LovaszPlummerConjecture.sheehan_conjecture` | pending |
 | [498](498.md) | `LychrelNumbers.no_lychrel_numbers_base10` | pending |
