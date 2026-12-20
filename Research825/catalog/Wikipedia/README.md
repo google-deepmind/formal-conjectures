@@ -258,11 +258,11 @@
 | [553](553.md) | `PrimorialPrime.infinitely_many_primorial_primes.variants.composite_kummer` | partial |
 | [554](554.md) | `PropertyBNumber.erdos_lovasz_conjecture` | partial |
 | [555](555.md) | `ProthPrime.infinitely_many_proth_primes` | partial |
-| [556](556.md) | `ProthPrime.infinitely_many_proth_primes_multiplier_three` | pending |
-| [557](557.md) | `QuasiperfectNumbers.exists_quasiperfect` | pending |
-| [558](558.md) | `RamanujanTau.lehmer_ramanujan_tau` | pending |
-| [559](559.md) | `RamseyNumbers.ramsey_number_five_five` | pending |
-| [560](560.md) | `RamseyNumbers.ramsey_number_six_six` | pending |
+| [556](556.md) | `ProthPrime.infinitely_many_proth_primes_multiplier_three` | partial |
+| [557](557.md) | `QuasiperfectNumbers.exists_quasiperfect` | partial |
+| [558](558.md) | `RamanujanTau.lehmer_ramanujan_tau` | partial |
+| [559](559.md) | `RamseyNumbers.ramsey_number_five_five` | partial |
+| [560](560.md) | `RamseyNumbers.ramsey_number_six_six` | partial |
 | [561](561.md) | `RationalDistanceProblem.rational_distance_problem` | pending |
 | [562](562.md) | `ReconstructionConjecture.reconstruction_conjecture` | pending |
 | [563](563.md) | `ReconstructionConjecture.edge_reconstruction_conjecture` | pending |
