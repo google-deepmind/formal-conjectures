@@ -42,6 +42,22 @@ theorem erdos_647 : ∃ n > 24, ⨆ m : Fin n, m + σ 0 m ≤ n + 2 := by
 theorem erdos_647.variants.twenty_four : ⨆ m : Fin 24, (m : ℕ) + σ 0 m ≤ 26 := by
   exact ciSup_le <| by decide
 
+/-- At $n=360$ the quotients $(n-d)/d$ for $d=12,6,4,2$ are all prime.
+Nevertheless $m=352$ gives $m+\tau(m)=364>362$. -/
+@[category test, AMS 11]
+theorem prime_quotients_not_sufficient :
+    ((360 - 12) / 12 : ℕ).Prime ∧ ((360 - 6) / 6 : ℕ).Prime ∧
+      ((360 - 4) / 4 : ℕ).Prime ∧ ((360 - 2) / 2 : ℕ).Prime ∧
+      ¬ (⨆ m : Fin 360, (m : ℕ) + σ 0 m) ≤ 362 := by
+  refine ⟨by decide, by decide, by decide, by decide, ?_⟩
+  intro h
+  have hle : ∀ m : ℕ, m < 360 → m + m.divisors.card ≤ 362 := fun m hm ↦ by
+    simpa [ArithmeticFunction.sigma_zero_apply] using
+      (le_ciSup (Finite.bddAbove_range _) (⟨m, hm⟩ : Fin 360)).trans h
+  have hcard : (352 : ℕ).divisors.card = 12 := by decide
+  have := hle 352 (by decide)
+  omega
+
 /-- Erdős says 'it is extremely doubtful' that there are infinitely many such $n$, and in
 fact suggests that
 $$
