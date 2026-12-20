@@ -7,8 +7,10 @@ open Gilbreath
 
 theorem step (k : ℕ) (h : d k 0 = 1) :
     d (k+1) 0 = 1 ↔ d k 1 = 0 ∨ d k 1 = 2 := by
+  have aux (a : ℕ) : Int.natAbs ((a : ℤ) - 1) = 1 ↔ a = 0 ∨ a = 2 := by
+    constructor <;> intro ha <;> omega
   simp only [d, h]
-  omega
+  exact aux (d k 1)
 
 theorem front :
     (∀ k : ℕ+, d k 0 = 1) ↔ ∀ k : ℕ, 0 < k → d k 1 = 0 ∨ d k 1 = 2 := by

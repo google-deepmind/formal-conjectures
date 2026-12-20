@@ -123,6 +123,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 078](batches/078/README.md) · Five partial results including a nested rational family for Goodman and a square-base exclusion for repunit collisions.
+
 [Batch 077](batches/077/README.md) · Five partial results, including a common-fiber criterion and a finite Gilbreath certificate.
 
 [Batch 076](batches/076/README.md) · One external affirmative with a Lean transfer. Four partial results include a conditional restriction at primorials and characteristic-free Hilbert series examples.

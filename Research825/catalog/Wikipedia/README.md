@@ -142,11 +142,11 @@
 | [437](437.md) | `GaussCircleProblem.error_isBigO` | partial |
 | [438](438.md) | `Gilbreath.gilbreath_conjecture` | partial |
 | [439](439.md) | `GoldbachConjecture.goldbach` | partial |
-| [440](440.md) | `GoodmanConjecture.goodman_conjecture` | pending |
-| [441](441.md) | `Goormaghtigh.goormaghtigh_conjecture` | pending |
-| [442](442.md) | `GracefulLabeling.graceful_tree_conjecture` | pending |
-| [443](443.md) | `GraphIsomorphism.isPolyTime_graphIsomorphic` | pending |
-| [444](444.md) | `Grimm.grimm_conjecture` | pending |
+| [440](440.md) | `GoodmanConjecture.goodman_conjecture` | partial |
+| [441](441.md) | `Goormaghtigh.goormaghtigh_conjecture` | partial |
+| [442](442.md) | `GracefulLabeling.graceful_tree_conjecture` | partial |
+| [443](443.md) | `GraphIsomorphism.isPolyTime_graphIsomorphic` | partial |
+| [444](444.md) | `Grimm.grimm_conjecture` | partial |
 | [445](445.md) | `Grimm.grimm_conjecture_weak` | pending |
 | [446](446.md) | `GyarfasSumnerConjecture.gyarfas_sumner_conjecture` | pending |
 | [447](447.md) | `Hadamard.HadamardConjecture` | pending |
