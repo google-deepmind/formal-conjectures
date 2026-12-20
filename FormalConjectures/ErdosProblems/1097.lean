@@ -135,11 +135,11 @@ theorem erdos_1097.variants.lower_bound : ∃ c > (0 : ℝ), ∀ᶠ n in Filter.
     _ ≤ ((CommonDifferencesThreeTermAP A).ncard : ℝ) := by
         exact_mod_cast Set.ncard_le_ncard hD_sub h_finite
 
-/-- The set of differences $x - y$ over the edges `(x, y)` of a finite integer graph. -/
+/-- The set of differences $x - y$ over the edges $(x, y)$ of a finite integer graph. -/
 def GraphDifferences (G : Finset (ℤ × ℤ)) : Finset ℤ :=
   G.image fun e => e.1 - e.2
 
-/-- The set of sums $x + y$ over the edges `(x, y)` of a finite integer graph. -/
+/-- The set of sums $x + y$ over the edges $(x, y)$ of a finite integer graph. -/
 def GraphSums (G : Finset (ℤ × ℤ)) : Finset ℤ :=
   G.image fun e => e.1 + e.2
 
