@@ -75,7 +75,7 @@ This was formalized in Lean by Codex.
 theorem erdos_841.variants.selfridge_large_prime (n : ℕ) (hn : 1 < n)
     (h : √(2 * n) + 1 < (n.maxPrimeFac : ℝ)) : t n = n.maxPrimeFac := by
   obtain ⟨a, ha⟩ := Nat.maxPrimeFac_dvd (n := n)
-  have hp := Nat.prime_maxPrimeFac_of_one_lt n hn
+  have hp := Nat.prime_maxPrimeFac_of_one_lt hn
   generalize n.maxPrimeFac = p at *
   have ha₀ : 0 < a := Nat.pos_of_ne_zero (by rintro rfl; simp [ha] at hn)
   have hap : 2 * a + 1 < p := (Nat.mul_lt_mul_left hp.pos).mp (by

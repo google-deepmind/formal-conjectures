@@ -86,8 +86,6 @@ namespace WeierstrassCurve.Affine
 
 open Projective HasseWeil _root_.NumberField
 
-attribute [local instance] EllipticCurveRank.mordell_weil
-
 namespace NumberField
 
 variable {K : Type*} [Field K] [NumberField K] [DecidableEq K] (E : Affine K)
@@ -105,16 +103,23 @@ def WeakBSD : Prop :=
 
 /-- The *BSD quotient* of [DD2010], the leading coefficient predicted by BSD over a number field,
 using the non-normalised regulator and dividing by the square root of the absolute field
-discriminant. -/
-noncomputable def bsdQuotient [E.IsElliptic] : ℝ :=
+discriminant.
+
+The regulator uses the finite generation of the Mordell–Weil group. We take
+`Module.Finite ℤ E.Point` as an instance argument so the definition can be used
+independently of `EllipticCurveRank.mordell_weil`. -/
+noncomputable def bsdQuotient [E.IsElliptic] [Module.Finite ℤ E.Point] : ℝ :=
   E.period * Point.regulator E * Nat.card E.tateShafarevich * E.toProjective.tamagawaProduct /
       (|(discr K : ℝ)|.sqrt * (Nat.card <| AddCommGroup.torsion E.Point) ^ 2 : ℝ)
 
 /-- The **strong Birch and Swinnerton-Dyer conjecture** over a number field `K`: for every elliptic
 curve `E` over `K`, a meromorphic continuation of its L-series has order `rk E(K)` at `s = 1`, the
 Tate--Shafarevich group is finite, and the leading coefficient of its L-series is
-`L⁽ʳ⁾(E, 1) / r! = Ω(E)·Reg(E)·|Sha(E)|·∏ᵥcᵥ / √|Δ(K)|·|E(K)ₜₒᵣₛ|²`. See [DD2010], Conjecture 2.1. -/
-def StrongBSD [E.IsElliptic] : Prop := ∃ L : ℂ → ℂ,
+`L⁽ʳ⁾(E, 1) / r! = Ω(E)·Reg(E)·|Sha(E)|·∏ᵥcᵥ / √|Δ(K)|·|E(K)ₜₒᵣₛ|²`. See [DD2010], Conjecture 2.1.
+
+The Mordell–Weil theorem gives the finite-generation instance required by
+`bsdQuotient`. -/
+def StrongBSD [E.IsElliptic] [Module.Finite ℤ E.Point] : Prop := ∃ L : ℂ → ℂ,
   HasMeromorphicContinuation E L ∧ meromorphicOrderAt L 1 = Module.finrank ℤ E.Point ∧
     Finite E.tateShafarevich ∧ meromorphicTrailingCoeffAt L 1 = bsdQuotient E
 
@@ -155,13 +160,14 @@ theorem weakBSD [E.IsElliptic] : WeakBSD E := by
 
 /-- The **strong Birch and Swinnerton-Dyer conjecture** ([DD2010], Conjecture 2.1). -/
 @[category research open, AMS 11 14]
-theorem strongBSD [E.IsElliptic] : StrongBSD E := by
+theorem strongBSD [E.IsElliptic] [Module.Finite ℤ E.Point] : StrongBSD E := by
   sorry
 
 /-- Strong BSD implies weak BSD, since the meromorphic continuation witnessing the strong conjecture
 already has the predicted order at `s = 1`. -/
 @[category API, AMS 11 14]
-theorem StrongBSD.weakBSD [E.IsElliptic] (h : StrongBSD E) : WeakBSD E :=
+theorem StrongBSD.weakBSD [E.IsElliptic] [Module.Finite ℤ E.Point] (h : StrongBSD E) :
+    WeakBSD E :=
   ⟨h.choose, h.choose_spec.left, h.choose_spec.right.left⟩
 
 end NumberField
@@ -177,7 +183,7 @@ theorem weakBSD : NumberField.WeakBSD E := by
 
 /-- The **strong Birch and Swinnerton-Dyer conjecture** over `ℚ`. -/
 @[category research open, AMS 11 14]
-theorem strongBSD : NumberField.StrongBSD E := by
+theorem strongBSD [Module.Finite ℤ E.Point] : NumberField.StrongBSD E := by
   sorry
 
 end Rat

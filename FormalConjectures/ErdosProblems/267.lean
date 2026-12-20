@@ -70,7 +70,8 @@ The sum $\sum_n \frac 1 {F_{n}}$ itself was proved to be irrational by André-Je
 
 Ref: André-Jeannin, Richard, _Irrationalité de la somme des inverses de certaines suites récurrentes_.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000040"]
 theorem erdos_267.variants.fibonacci_inverse_sum :
     Irrational <| ∑' k, 1 / (Nat.fib k) := by
   sorry

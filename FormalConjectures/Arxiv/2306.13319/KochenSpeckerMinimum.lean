@@ -91,7 +91,7 @@ theorem axis_dot (i j : Fin 3) : axis i ⬝ᵥ axis j = if i = j then 1 else 0 :
   by_cases h : i = j
   · subst j
     simp
-  · rw [Pi.single_eq_of_ne h, if_neg h]
+  · rw [Pi.single_eq_of_ne h, ite_eq_right h]
 
 @[category test, AMS 5 81]
 theorem axis_orthogonal (i j : Fin 3) : axis i ⬝ᵥ axis j = 0 ↔ i ≠ j := by

@@ -102,7 +102,8 @@ theorem noether_problem.variants.three {K L ι : Type}
 /--
 The Noether problem has a positive solution for groups permuting four indeterminates.
 -/
-@[category research solved, AMS 12 14]
+@[category research solved, AMS 12 14, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000184"]
 theorem noether_problem.variants.four {K L ι : Type}
     [Field K] [Field L] [Fintype ι] [Algebra K L]
     [IsRationalExtension K L ι] (hι : Fintype.card ι = 4) :

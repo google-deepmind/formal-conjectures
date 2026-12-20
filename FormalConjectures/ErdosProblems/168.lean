@@ -21,6 +21,11 @@ public import FormalConjecturesUtil
 # Erdős Problem 168
 
 *Reference:* [erdosproblems.com/168](https://www.erdosproblems.com/168)
+
+* [GSW77] Graham, R. L., Spencer, J. H. and Witsenhausen, H. S., On extremal density
+  theorems for linear forms (1977).
+* [LLY26] Li, J., Li, S. and Yang, X., An exact formula for the density of sets without
+  $\{n,2n,3n\}$, [arXiv:2612.11149](https://arxiv.org/abs/2612.11149) (2026).
 -/
 
 @[expose] public section
@@ -89,7 +94,18 @@ lemma F_eq_card (N : ℕ) (S : Finset ℕ) (hS : S ⊆ Finset.Icc 1 N) (hS' : No
 
 def erdos_168.parts.i.answer : ℝ := sorry
 
-/-- What is the limit $F(N)/N$ as $N \to \infty$? -/
+/--
+What is the limit $F(N)/N$ as $N \to \infty$?
+
+Writing each positive integer as $u2^a3^b$ with $\gcd(u,6)=1$ splits the problem into
+independent components. For the increasing sequence of $3$-smooth numbers $d_j$, let
+$f(j)$ be the largest size of a non-ternary subset of the first $j$ terms, with $f(0)=0$.
+The series of [GSW77] for the limit is $\frac13\sum_{j\ge 1}(f(j)-f(j-1))/d_j$.
+
+[LLY26, Theorems 1.1 and 1.2] give an explicit evaluation of the component optima
+via corrected colour counts on the exponent lattice, yielding $0.80096575500655\ldots$.
+The irrationality question in part (ii) remains open.
+-/
 @[category research open, question value, AMS 11]
 theorem erdos_168.parts.i :
     Filter.Tendsto (fun N => (F N / N : ℝ)) Filter.atTop (𝓝 erdos_168.parts.i.answer) := by
