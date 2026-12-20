@@ -107,7 +107,8 @@ Erdős and Nešetřil and Bermond, Bond, Paoli, and Peyrat [BBPP83] independentl
 $h_2(d) \leq \tfrac{5}{4}d^2+1$, with equality for even $d$. This was proved by Chung, Gyárfás,
 Tuza, and Trotter [CGTT90].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000020&version=1"]
 theorem erdos_934.variants.h_two :
     (∀ d : ℕ, 4 * h 2 d ≤ 5 * d ^ 2 + 4) ∧
       ∀ d : ℕ, Even d → 4 * h 2 d = 5 * d ^ 2 + 4 := by
