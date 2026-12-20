@@ -254,7 +254,9 @@ $$\Bigl|\sum_{2 \le m < x} (-1)^{\pi(m)}\Bigr| \le x \varphi(x)$$
 for all large $x$, then the series of `erdos_15` converges. This is a general form of the
 reduction to the bound (3.1) in [Ta23].
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000186"]
 theorem erdos_15.variants.of_parity_bound (φ : ℕ → ℝ) (hφ : Antitone φ) (hφ0 : ∀ m, 0 ≤ φ m)
     (hsum : Summable fun m : ℕ => φ m / (m * Real.log m))
     (hE : ∀ᶠ x : ℕ in atTop,
@@ -269,7 +271,9 @@ $$\sum_{2 \le m < x} (-1)^{\pi(m)} = O\Bigl(\frac{x}{(\log\log x)^{1+\delta}}\Bi
 for some $\delta > 0$, then the series of `erdos_15` converges. This is the reduction of
 [Ta23, Section 3] to the bound (3.1) there, which is the case $\delta = 0.1$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000186"]
 theorem erdos_15.variants.of_parity_bound_loglog (C δ : ℝ) (hδ : 0 < δ)
     (hE : ∀ᶠ x : ℕ in atTop, |∑ m ∈ Ico 2 x, (-1 : ℝ) ^ m.primeCounting| ≤
       C * x / Real.log (Real.log x) ^ (1 + δ)) :
