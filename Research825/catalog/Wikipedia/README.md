@@ -278,11 +278,11 @@
 | [573](573.md) | `RotaBasisConjecture.rota_basis_conjecture.variants.vector_space` | partial |
 | [574](574.md) | `RowlandSequence.rowland_generates_all_odd_primes` | partial |
 | [575](575.md) | `RudinsConjecture.rudins_conjecture` | external-positive |
-| [576](576.md) | `RudinsConjecture.rudins_conjecture_strong` | pending |
-| [577](577.md) | `RudinsConjecture.rudins_conjecture_unique` | pending |
-| [578](578.md) | `Schanuel.schanuel_conjecture` | pending |
-| [579](579.md) | `Schinzel.schinzel_conjecture` | pending |
-| [580](580.md) | `ScholzConjecture.scholz_conjecture` | pending |
+| [576](576.md) | `RudinsConjecture.rudins_conjecture_strong` | partial |
+| [577](577.md) | `RudinsConjecture.rudins_conjecture_unique` | lean-negative |
+| [578](578.md) | `Schanuel.schanuel_conjecture` | external-positive |
+| [579](579.md) | `Schinzel.schinzel_conjecture` | partial |
+| [580](580.md) | `ScholzConjecture.scholz_conjecture` | external-negative |
 | [581](581.md) | `SelfAvoidingWalk.self_avoiding_walk_closed_form` | pending |
 | [582](582.md) | `SelfAvoidingWalk.connectiveConstant_integerLattice` | pending |
 | [583](583.md) | `SelfAvoidingWalk.saw_critical_exponent` | pending |

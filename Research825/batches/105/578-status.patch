@@ -1,0 +1,13 @@
+--- a/FormalConjectures/Wikipedia/Schanuel.lean
++++ b/FormalConjectures/Wikipedia/Schanuel.lean
+@@ -35,6 +35,9 @@
+ $\mathbb{Q}$, the field extension $\mathbb{Q}(z_1, ..., z_n, e^{z_1}, ..., e^{z_n})$
+ has transcendence degree at least $n$ over $\mathbb{Q}$.
++
++See OpenAI, [Schanuel's conjecture](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026),
++and the [Lean proof](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel.lean).
+ -/
+-@[category research open, AMS 11 33]
++@[category research solved, AMS 11 33]
+ theorem schanuel_conjecture (n : ℕ) (z : Fin n → ℂ) (h : LinearIndependent ℚ z) :
+     n ≤ Algebra.trdeg ℚ (adjoin ℚ (Set.range z ∪ Set.range (cexp ∘ z))) := by

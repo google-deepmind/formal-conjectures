@@ -1,0 +1,18 @@
+576 first roots 79852 events 9108163 ties for k>=5 with other steps [] 0
+577 6 120 49 [0, 1, 2, 4]
+577 7 8 1 [0, 1, 3, 6]
+577 9 120 1 [0, 1, 3, 7, 8]
+578 singular with collision, invertible without 7875 11808
+579 endpoint certificates (91, 183, 8373) (92, 185, 8557)
+579 power 1 hits below 100 [40, 82]
+579 power 2 hits below 100 []
+579 power 3 hits below 100 [58]
+579 common prefix 30 powers (2, 3, 4) shift digits 219
+580 q,v,tagged incidents,K,necessary exception budget 2 7 336 63 0
+580 q,v,tagged incidents,K,necessary exception budget 3 13 4212 260 2
+580 q,v,tagged incidents,K,necessary exception budget 5 31 116250 1674 10
+580 q,v,tagged incidents,K,necessary exception budget 7 57 1094856 5928 31
+580 q,v,tagged incidents,K,necessary exception budget 11 133 23367036 33516 137
+580 q,v,tagged incidents,K,necessary exception budget 13 183 73173282 64050 233
+580 q,v,tagged incidents,K,necessary exception budget 17 307 461537046 182358 542
+580 q,v,tagged incidents,K,necessary exception budget 19 381 993046020 281940 768

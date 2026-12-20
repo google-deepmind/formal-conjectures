@@ -1,0 +1,17 @@
+--- a/FormalConjectures/Wikipedia/ScholzConjecture.lean
++++ b/FormalConjectures/Wikipedia/ScholzConjecture.lean
+@@ -40,8 +40,12 @@
+ for every positive integer $n$, the addition-chain length of $2^n - 1$ is at most
+ $n - 1 + \ell(n)$.
++
++Qiyuan (Alex) Gu gives a counterexample in
++[A counterexample to the Scholz conjecture on addition chains](https://hexagonmath.org/pdf/2612.02444v1),
++Theorem 1.2. See also the [Lean development](https://github.com/fireflySentinel-experiments/wp-open-math-problem-llm-experiment/tree/400d6934f8a3b71d0b8cd8f4d62c8e46788cbdd0/scholz-conjecture/lean).
+ -/
+-@[category research open, question, AMS 11 68]
++@[category research solved, question, AMS 11 68]
+ theorem scholz_conjecture :
+-    ∀ (n : ℕ), 0 < n → ℓ(2 ^ n - 1) ≤ n - 1 + ℓ(n) := by
++    ¬ ∀ (n : ℕ), 0 < n → ℓ(2 ^ n - 1) ≤ n - 1 + ℓ(n) := by
+   sorry
+ 
