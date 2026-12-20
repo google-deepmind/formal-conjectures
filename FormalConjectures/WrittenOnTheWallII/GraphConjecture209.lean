@@ -69,7 +69,6 @@ independence number attains the maximum. -/
 noncomputable def lambdaMaxFreq (G : SimpleGraph α) : ℕ :=
   (Finset.univ.filter fun v => indepNeighborsCard G v = lambdaMax G).card
 
-set_option linter.style.formal_proof_palomar false in
 /--
 WOWII [Conjecture 209](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
 
@@ -84,7 +83,7 @@ This conjecture is false. The counterexample family in the module docstring
 satisfies the premise and has no Hamiltonian path.
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://github.com/infinityscroll/formal-conjectures/blob/5780128350a91f732ca1cacc439d59d25976206e/FormalConjectures/WrittenOnTheWallII/GraphConjecture209Counterexample.lean"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000082&version=1"]
 theorem conjecture209 : ¬
     ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α]
       (G : SimpleGraph α) [DecidableRel G.Adj] (_h : G.Connected),
