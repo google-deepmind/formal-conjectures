@@ -18,7 +18,12 @@ import contextlib
 import io
 import unittest
 
-from check_erdos_status import issues_to_close, problem_status, yaml_status_to_category
+from check_erdos_status import (
+    categorised_declarations,
+    issues_to_close,
+    problem_status,
+    yaml_status_to_category,
+)
 
 
 def issue(number, problem, repo="solved", site="formally solved"):
@@ -176,6 +181,93 @@ class IssuesToCloseTest(unittest.TestCase):
         issues = [issue(1, "71"), issue(2, "209"), issue(3, "353")]
         self.assertEqual(
             issues_to_close(issues, still_open={"209"}, known={"71", "209"}), [1])
+
+
+class CategorisedDeclarationsTest(unittest.TestCase):
+    """The declaration scan that the status check reads a file with.
+
+    A miss here is silent: the problem is simply never compared with
+    erdosproblems.com, so nothing reports that it was skipped.
+    """
+
+    def test_reads_a_one_line_attribute(self):
+        self.assertEqual(
+            categorised_declarations(
+                "@[category research open, AMS 11]\ntheorem erdos_71 : True := by\n  sorry\n"),
+            [("open", "71", "")])
+
+    def test_reads_an_attribute_split_over_lines(self):
+        # A `formal_proof` link wraps the block, as in Erdős 1 and 58. The single-line
+        # pattern this replaced read neither, so neither problem was ever compared.
+        self.assertEqual(
+            categorised_declarations(
+                '@[category research solved, AMS 5 11, formal_proof using lean4 at\n'
+                '  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-05-000002"]\n'
+                'theorem erdos_1 : True := by\n  sorry\n'),
+            [("solved", "1", "")])
+
+    def test_reads_an_attribute_followed_by_a_line_comment(self):
+        # Erdős 228 carries a trailing `-- TODO` after the attribute.
+        self.assertEqual(
+            categorised_declarations(
+                "@[category research solved, AMS 12] -- TODO: retag\n"
+                "theorem erdos_228 : True := by\n  sorry\n"),
+            [("solved", "228", "")])
+
+    def test_reads_a_lemma(self):
+        # Erdős 124 states its parts as `lemma`s.
+        self.assertEqual(
+            categorised_declarations(
+                "@[category research solved, AMS 11]\nlemma erdos_124 : True := by\n  sorry\n"),
+            [("solved", "124", "")])
+
+    def test_reads_the_suffix_of_a_part(self):
+        self.assertEqual(
+            categorised_declarations(
+                "@[category research open, AMS 11]\ntheorem erdos_143.parts.ii : True := by\n"
+                "  sorry\n"),
+            [("open", "143", ".parts.ii")])
+
+    def test_ignores_prose_about_the_attribute(self):
+        # A docstring may quote the attribute while explaining a category; reading it as
+        # one would attribute a statement to a declaration that does not exist.
+        self.assertEqual(
+            categorised_declarations(
+                '/-- Tagged `@[category research open, AMS 11]` until it was solved. -/\n'
+                "theorem erdos_71 : True := by\n  rfl\n"),
+            [])
+
+    def test_ignores_an_attribute_in_a_string(self):
+        self.assertEqual(
+            categorised_declarations(
+                'def quoted : String := "@[category research open, AMS 11]"\n'
+                "theorem erdos_71 : True := by\n  rfl\n"),
+            [])
+
+    def test_ignores_a_comment_between_attribute_and_declaration(self):
+        # The declaration is still the one the attribute annotates.
+        self.assertEqual(
+            categorised_declarations(
+                "@[category research open, AMS 11]\n-- stated below\n"
+                "/- for the reference -/\ntheorem erdos_71 : True := by\n  sorry\n"),
+            [("open", "71", "")])
+
+    def test_ignores_a_nested_comment(self):
+        # Lean block comments nest, so a naive `-*/` search ends the comment too early.
+        self.assertEqual(
+            categorised_declarations(
+                "/- outer /- inner -/ still a comment @[category research open] -/\n"
+                "theorem erdos_71 : True := by\n  rfl\n"),
+            [])
+
+    def test_reports_every_declaration_in_the_file(self):
+        self.assertEqual(
+            categorised_declarations(
+                "@[category research open, AMS 11]\ntheorem erdos_71.parts.i : True := by\n"
+                "  sorry\n"
+                "@[category research solved, AMS 11]\ntheorem erdos_71.parts.ii : True := by\n"
+                "  sorry\n"),
+            [("open", "71", ".parts.i"), ("solved", "71", ".parts.ii")])
 
 
 if __name__ == "__main__":

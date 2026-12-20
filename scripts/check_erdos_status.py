@@ -29,14 +29,12 @@ ERDOS_DIR = os.path.join(
     "ErdosProblems",
 )
 
-# Matches the category annotation line immediately before any erdos theorem.
-# Captures the category and the problem number.
-# Note: 'formally solved' is no longer a valid category value.
-CATEGORY_THEN_THEOREM = re.compile(
-    r"@\[category research (open|solved).*\]\s*\n"
-    r"theorem erdos_(\d+)([\w.]*)\s",
-    re.MULTILINE,
-)
+# A `@[category research ...]` attribute block, read up to its matching `]`. The block may wrap
+# over several lines, which is what a `formal_proof` link does, and it may hold other attributes.
+CATEGORY_ATTRIBUTE = re.compile(r"\bcategory\s+research\s+(open|solved)\b")
+
+# The declaration an attribute block annotates. `lemma` is as acceptable as `theorem`.
+ERDOS_DECLARATION = re.compile(r"(?:theorem|lemma)\s+erdos_(\d+)([\w.'«»]*)")
 
 # Matches the formal_proof attribute (may appear on the same line as category or separate).
 # Captures the proof kind.
@@ -131,6 +129,114 @@ def is_variant(suffix):
     return ".variants." in suffix
 
 
+def skip_string(source, pos):
+    """The position after the string literal that starts at `pos`, which is a double quote."""
+    pos += 1
+    while pos < len(source):
+        if source[pos] == "\\":
+            pos += 2
+        elif source[pos] == '"':
+            return pos + 1
+        else:
+            pos += 1
+    return len(source)
+
+
+def skip_block_comment(source, pos):
+    """The position after the `/- -/` comment that starts at `pos`. Lean comments nest."""
+    depth = 1
+    pos += 2
+    while pos < len(source) and depth:
+        if source.startswith("/-", pos):
+            depth += 1
+            pos += 2
+        elif source.startswith("-/", pos):
+            depth -= 1
+            pos += 2
+        else:
+            pos += 1
+    return pos
+
+
+def skip_trivia(source, pos):
+    """The position of the first token after `pos` that is neither whitespace nor a comment."""
+    while pos < len(source):
+        if source[pos].isspace():
+            pos += 1
+        elif source.startswith("--", pos):
+            newline = source.find("\n", pos)
+            pos = len(source) if newline < 0 else newline + 1
+        elif source.startswith("/-", pos):
+            pos = skip_block_comment(source, pos)
+        else:
+            break
+    return pos
+
+
+def attribute_end(source, pos):
+    """The position of the `]` that closes the `@[...]` block starting at `pos`, or -1."""
+    depth = 0
+    while pos < len(source):
+        char = source[pos]
+        if char == '"':
+            pos = skip_string(source, pos)
+            continue
+        if char == "[":
+            depth += 1
+        elif char == "]":
+            depth -= 1
+            if depth == 0:
+                return pos
+        pos += 1
+    return -1
+
+
+def categorised_declarations(source):
+    """The `@[category research ...]` declarations in a Lean file.
+
+    Each is a `(category, number, suffix)` triple.
+
+    The attribute block and the declaration need not be adjacent on one line. A `formal_proof`
+    link wraps the block over several lines, a `-- TODO` may follow it, and a problem may be
+    stated as a `lemma`, so a single-line pattern read 750 of the 1105 problem files and left
+    the rest invisible to the status check, including Erdős 1 and 58 (multi-line attributes),
+    228 (trailing comment) and 124 (`lemma`).
+    """
+    found = []
+    pos = 0
+    while pos < len(source):
+        if source.startswith("--", pos):
+            newline = source.find("\n", pos)
+            pos = len(source) if newline < 0 else newline + 1
+        elif source.startswith("/-", pos):
+            # Docstrings and ordinary comments cannot annotate anything, and prose about the
+            # attribute (a docstring explaining a category, say) must not be read as one.
+            pos = skip_block_comment(source, pos)
+        elif source[pos] == '"':
+            pos = skip_string(source, pos)
+        elif source.startswith("@[", pos):
+            end = attribute_end(source, pos)
+            if end < 0:
+                break
+            category = CATEGORY_ATTRIBUTE.search(source, pos, end)
+            if category:
+                # Several attribute blocks may precede one declaration.
+                start = skip_trivia(source, end + 1)
+                while source.startswith("@[", start):
+                    next_end = attribute_end(source, start)
+                    if next_end < 0:
+                        break
+                    start = skip_trivia(source, next_end + 1)
+                declaration = ERDOS_DECLARATION.match(source, start)
+                if declaration:
+                    found.append((category.group(1), declaration.group(1),
+                                  declaration.group(2)))
+            pos = end + 1
+        else:
+            pos += 1
+    return found
+
+
 def scan_lean_files():
     """Return dict mapping problem number (str) -> 'open', 'solved', or 'formally solved'.
 
@@ -159,15 +265,14 @@ def scan_lean_files():
         main_categories = []
         has_exact_main = False
         exact_main_cat = None
-        for m in CATEGORY_THEN_THEOREM.finditer(content):
-            if m.group(2) != file_number:
+        for cat, number, suffix in categorised_declarations(content):
+            if number != file_number:
                 continue
-            suffix = m.group(3)  # e.g. "", "_cycles", ".parts.i", ".variants.foo"
-            cat = lean_category(m.group(1))
+            cat = lean_category(cat)
             # Upgrade to 'formally solved' if formal_proof attribute is present
             if cat == "solved" and has_formal_proof:
                 cat = "formally solved"
-            if suffix == "" or suffix == ":":
+            if suffix == "":
                 # Exact match: `erdos_{N}` with no suffix
                 has_exact_main = True
                 exact_main_cat = cat
