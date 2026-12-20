@@ -295,7 +295,7 @@ theorem erdos_602.variants.two_sets :
     have hge2 : 1 < Set.ncard (A 0 ∩ A 1) := by
       have hpos : 0 < Set.ncard (A 0 ∩ A 1) := by
         rw [Set.ncard_pos hFin]
-        exact Set.nonempty_iff_ne_empty.mpr hEmpty
+        exact Set.ne_empty_iff_nonempty.mp hEmpty
       omega
     -- Get two distinct elements x, y in the intersection.
     obtain ⟨x, hxI, y, hyI, hxy⟩ := (Set.one_lt_ncard hFin).mp hge2
@@ -371,14 +371,14 @@ example :
     · exact ⟨(Set.countable_univ).mono (Set.subset_univ _), odds_infinite⟩
   · intro i j hij
     fin_cases i <;> fin_cases j
-    all_goals first | exact absurd rfl hij | skip
+    all_goals try exact absurd rfl hij
     · show ({n : ℕ | Even n} ∩ {n | Odd n}).Finite
       rw [evens_inter_odds_empty]; exact Set.finite_empty
     · show ({n : ℕ | Odd n} ∩ {n | Even n}).Finite
       rw [Set.inter_comm, evens_inter_odds_empty]; exact Set.finite_empty
   · intro i j hij
     fin_cases i <;> fin_cases j
-    all_goals first | exact absurd rfl hij | skip
+    all_goals try exact absurd rfl hij
     · show Set.ncard ({n : ℕ | Even n} ∩ {n | Odd n}) ≠ 1
       rw [evens_inter_odds_empty, Set.ncard_empty]; decide
     · show Set.ncard ({n : ℕ | Odd n} ∩ {n | Even n}) ≠ 1

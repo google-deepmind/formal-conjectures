@@ -31,7 +31,7 @@ public import FormalConjecturesUtil
 @[expose] public section
 
 open Affine
-open scoped Congruent EuclideanGeometry Similar
+open scoped EuclideanGeometry Similar
 
 namespace Erdos633
 variable {n : ℕ} {T : Triangle ℝ ℝ²}
@@ -40,7 +40,7 @@ variable (n T) in
 /-- A triangle is `n`-cuttable if it can be decomposed into `n` congruent triangles. -/
 def IsCuttable : Prop :=
   ∃ Ts : Fin n → Triangle ℝ ℝ²,
-    (∀ i j, (Ts i).points ≅ (Ts j).points) ∧
+    (∀ i j, Congruent (Ts i).points (Ts j).points) ∧
       Pairwise (fun i j ↦ Disjoint (Ts i).interior (Ts j).interior) ∧
       ⋃ i, (Ts i).closedInterior = T.closedInterior
 

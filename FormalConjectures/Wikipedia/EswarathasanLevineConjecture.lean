@@ -86,9 +86,9 @@ theorem harmonicNumDivisibleSet_two_empty : harmonicNumDivisibleSet 2 = ∅ := b
     Nat.not_coprime_of_dvd_of_dvd (by norm_num) h2 h (harmonic n).reduced
   -- The 2-adic valuation of `H_n` is `-⌊log₂ n⌋ ≤ 0`; an even numerator would make it `≥ 1`.
   have hval := padicValRat_two_harmonic n
-  rw [padicValRat_def, padicValNat.eq_zero_of_not_dvd hden] at hval
+  rw [padicValRat_def, multiplicity_eq_zero_of_not_dvd hden] at hval
   have h1 : 1 ≤ padicValInt 2 (harmonic n).num :=
-    one_le_padicValNat_of_dvd (Int.natAbs_ne_zero.mpr hnum) h2
+    one_le_multiplicity_of_dvd (Int.natAbs_ne_zero.mpr hnum) h2
   omega
 
 /-- Eswarathasan–Levine inclusion theorem (1991): every prime $p \ge 5$ satisfies

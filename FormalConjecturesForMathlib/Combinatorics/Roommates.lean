@@ -81,7 +81,7 @@ theorem isAcceptable_emptyMatching {α : Type*} (G : SimpleGraph α) :
 @[simp] theorem isKBlockingPair_one {α : Type*} (G : SimpleGraph α)
     (rank : α → α → ℕ) (μ : Matching α) (i j : α) :
     IsKBlockingPair G rank 1 μ i j ↔ IsBlockingPair G rank μ i j := by
-  simp [IsKBlockingPair, IsBlockingPair, Nat.add_one_le_iff]
+  simp [IsKBlockingPair, IsBlockingPair]
 
 /-- One-stability is ordinary stability. -/
 @[simp] theorem isKStable_one {α : Type*} (G : SimpleGraph α)
