@@ -301,6 +301,10 @@ over the number.
 
 ## Statements using dependencies beyond Mathlib
 
+Prefer a simple statement using Mathlib in `FormalConjectures/` when it expresses the
+source faithfully. Use Frontier when an external library provides substantial definitions
+or theory needed for the statement.
+
 Put statements that use dependencies beyond Mathlib in `FormalConjecturesFrontier/`, following
 its [README](FormalConjecturesFrontier/README.md). This is a separate Lake library
 with the same statement attributes and linters as `FormalConjectures`.
