@@ -33,6 +33,8 @@ public import FormalConjecturesUtil
 * [Hu00] Huck, A. (2000). "Reducible configurations for the cycle double cover conjecture."
   *Discrete Appl. Math.* 99, pp. 71--90.
 * [Zh97] Zhang, C.-Q. (1997). *Integer flows and cycle covers of graphs.* Marcel Dekker.
+* [OAI26] OpenAI (2026). [A proof of the cycle double cover conjecture](https://cdn.openai.com/pdf/04d1d1e4-bc75-476a-97cf-49055cd98d31/cdc_proof.pdf)
+  (preprint), with a [Lean formalization](https://github.com/openai/cdc-lean/tree/577e9d9ea326d520f80672ee69b830bf1d513df5).
 
 A minimal counterexample would be a snark of girth at least $7$ [Go85], improved to $12$
 [Hu00]. These bounds concern minimal counterexamples only and are not stated here as
@@ -58,8 +60,13 @@ def IsCycleDoubleCover (G : SimpleGraph V) [DecidableRel G.Adj] (C : Multiset (C
 
 Every finite bridgeless graph has a family of cycles such that every edge lies on exactly two
 of them.
+
+A proof was announced in July 2026 [OAI26]. Its Lean theorem
+[`CDCLean.cycleDoubleCover_of_bridgeless`](https://github.com/openai/cdc-lean/blob/577e9d9ea326d520f80672ee69b830bf1d513df5/CDCLean/Main.lean#L58) is stated for finite loopless multigraphs with the
+project's own `FiniteGraph` and `CycleDoubleCover` definitions, not for the definitions in this
+file.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5]
 theorem cycle_double_cover_conjecture :
     ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
       G.IsBridgeless → ∃ C : Multiset (Cycle G), IsCycleDoubleCover G C := by
