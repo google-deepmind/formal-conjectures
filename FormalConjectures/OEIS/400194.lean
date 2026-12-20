@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+public import FormalConjectures.OEIS.DenseList
 
 /-!
 # Maximum number of terms in a 2-dense sublist of divisors of $n$
@@ -81,9 +82,8 @@ Solved by Claude (Anthropic) prompted by otoinobuo. If $d$ and $2d$ divide $n$, 
 in the same 2-dense sublist. So each sublist is a union of sets $\{o, 2o, \dots, 2^{\nu_2(n)} o\}$
 with $o$ odd.
 -/
-@[category research solved, AMS 11,
-  formal_proof using lean4 at "https://github.com/otoi-lab/oeis-lean-proofs/blob/14f275b8b370bcf76213de10bb3f8fda84a6461e/OeisProofs/FC/A400194.lean#L26-L27"]
-theorem conjecture (n : ℕ) (hn : 0 < n) : a n = (padicValNat 2 n + 1) * b n := by
-  sorry
+@[category research solved, AMS 11]
+theorem conjecture (n : ℕ) (hn : 0 < n) : a n = (padicValNat 2 n + 1) * b n :=
+  OeisProofs.DenseList.maxLength_eq hn
 
 end OeisA400194

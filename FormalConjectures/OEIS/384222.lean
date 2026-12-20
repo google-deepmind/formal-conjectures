@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+public import FormalConjectures.OEIS.DenseList
 
 /-!
 # Lengths of the 2-dense sublists of divisors of $n$
@@ -77,11 +78,13 @@ of divisors of $n$.
 Solved by Claude (Anthropic) prompted by otoinobuo. The map $d \mapsto n/d$ reverses the list
 of divisors and preserves the ratio of consecutive divisors.
 -/
-@[category research solved, AMS 11,
-  formal_proof using lean4 at "https://github.com/otoi-lab/oeis-lean-proofs/blob/14f275b8b370bcf76213de10bb3f8fda84a6461e/OeisProofs/FC/A384222.lean#L26-L31"]
+@[category research solved, AMS 11]
 theorem conjecture_1 (n : ℕ) (hn : 0 < n) :
     (∀ k ∈ row n, 0 < k) ∧ (row n).sum = n.divisors.card ∧ (row n).reverse = row n := by
-  sorry
+  refine ⟨?_, OeisProofs.DenseList.lengths_sum hn, OeisProofs.DenseList.lengths_reverse hn⟩
+  intro k hk
+  obtain ⟨g, hg, rfl⟩ := List.mem_map.mp hk
+  exact List.length_pos_iff.mpr (List.ne_nil_of_mem_splitBy hg)
 
 set_option linter.style.formal_proof_palomar false in
 /--
@@ -94,10 +97,10 @@ Solved by Claude (Anthropic) prompted by otoinobuo. If $d$ and $2d$ divide $n$, 
 in the same 2-dense sublist. So each sublist is a union of sets $\{o, 2o, \dots, 2^{\nu_2(n)} o\}$
 with $o$ odd.
 -/
-@[category research solved, AMS 11,
-  formal_proof using lean4 at "https://github.com/otoi-lab/oeis-lean-proofs/blob/14f275b8b370bcf76213de10bb3f8fda84a6461e/OeisProofs/FC/A384222.lean#L33-L36"]
+@[category research solved, AMS 11]
 theorem conjecture_formula (n : ℕ) (hn : 0 < n) :
     row n = (oddRow n).map ((padicValNat 2 n + 1) * ·) := by
-  sorry
+  rw [row, oddRow, List.map_map]
+  exact List.map_congr_left fun g hg => OeisProofs.DenseList.length_eq hn hg
 
 end OeisA384222
