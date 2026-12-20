@@ -187,8 +187,11 @@ Deligne's theorem: a finite locally free *commutative* group scheme of rank $n$ 
 commutative ring is killed by $n$. Commutativity of the group scheme is cocommutativity of its
 coordinate Hopf algebra. See [SGA 3], Exp. VIIA, Rem. 8.5.3 and [TO70], p. 4.
 -/
-@[category research solved, AMS 14 16, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000040&version=2"]
+@[category research solved, AMS 14 16,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000040&version=2",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000291"]
 theorem killed_by_rank.variants.commutative (n : ℕ+) (R : Type*) [CommRing R] (A : Type*)
     [CommRing A] [HopfAlgebra R A] [Coalgebra.IsCocomm R A] [Module.Finite R A]
     [Module.Projective R A]
