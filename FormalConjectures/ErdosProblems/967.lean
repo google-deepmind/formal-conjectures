@@ -24,8 +24,8 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/967](https://www.erdosproblems.com/967)
 - [ErIn64] Erdős, P. and Ingham, A. E., *Arithmetical Tauberian theorems*. Acta Arith. (1964),
   341-356.
-- [Ho26] Hornung, V., *Erdős Problem 967 · Complete Lean proof of the finite case and a separate
-  proof for {2, 3, 5}*. Zenodo (2026).
+- [Ho26] Hornung, V., *Erdős Problem 967 · Lean proofs that finite Erdős–Ingham sums
+  never vanish on Re(s) = 1*. Zenodo (2026).
   [DOI 10.5281/zenodo.25443950](https://doi.org/10.5281/zenodo.25443950) ·
   [Proof and verification](https://github.com/muhuuh/erdos-967-lean).
 - [Yi25] Yip, F., *On a problem of Erdős and Ingham*. arXiv:2512.16528 (2025).
