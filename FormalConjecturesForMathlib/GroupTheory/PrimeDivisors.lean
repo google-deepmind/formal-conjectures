@@ -53,10 +53,12 @@ theorem numPrimeDivisors_of_subsingleton [Subsingleton G] : numPrimeDivisors G =
 theorem largestPrimeDivisor_of_subsingleton [Subsingleton G] : largestPrimeDivisor G = 1 := by
   simp [largestPrimeDivisor]
 
+omit [Group G] in
 @[simp]
 theorem numPrimeDivisors_of_infinite [Infinite G] : numPrimeDivisors G = 0 := by
   simp [numPrimeDivisors]
 
+omit [Group G] in
 @[simp]
 theorem largestPrimeDivisor_of_infinite [Infinite G] : largestPrimeDivisor G = 0 := by
   simp [largestPrimeDivisor]
