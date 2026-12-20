@@ -117,11 +117,11 @@
 | [412](412.md) | `EulerBrick.four_dim_euler_brick_existence` | partial |
 | [413](413.md) | `EulerBrick.n_dim_euler_brick_existence` | partial |
 | [414](414.md) | `EulerBrick.cuboidTwo` | external-positive |
-| [415](415.md) | `EulerBrick.cuboidThree` | pending |
-| [416](416.md) | `EulerSumOfPowers.eulers_sum_of_powers_conjecture` | pending |
-| [417](417.md) | `Exponentials.four_exponentials_conjecture` | pending |
-| [418](418.md) | `Exponentials.two_pow_three_pow_transcendental` | pending |
-| [419](419.md) | `FactorialPrime.infinitely_many_factorial_primes` | pending |
+| [415](415.md) | `EulerBrick.cuboidThree` | partial |
+| [416](416.md) | `EulerSumOfPowers.eulers_sum_of_powers_conjecture` | partial |
+| [417](417.md) | `Exponentials.four_exponentials_conjecture` | external-positive |
+| [418](418.md) | `Exponentials.two_pow_three_pow_transcendental` | external-positive |
+| [419](419.md) | `FactorialPrime.infinitely_many_factorial_primes` | partial |
 | [420](420.md) | `FeitThompsonPrimeConjecture.feit_thompson_primes` | pending |
 | [421](421.md) | `Fermat.fermat_number_are_composite` | pending |
 | [422](422.md) | `Fermat.infinite_fermat_primes` | pending |

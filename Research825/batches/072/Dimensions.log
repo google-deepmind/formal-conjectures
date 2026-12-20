@@ -1,0 +1,4 @@
+2026-12-20T10:18:47.8244441Z Build completed successfully (9217 jobs).
+2026-12-20T10:18:52.0264795Z 'Batch072.restrictSides' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-20T10:18:52.0265318Z 'Batch072.unbounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-20T10:18:52.0265822Z 'Batch072.four_required' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+rank-three substitution checks 500
+rank-two coefficient checks 6561
+signed exponent checks 6561
+input SHA256 d66a164acaff7b58e97836fa7cb6d02870098f2484bf035907aaf163c98e8e50
+input SHA256 f01415dd34043a16786f521e1b64ef07e53da4642596f76b13901cec002f9609
+input SHA256 7149d752bf4303ea49b77968bc008b5e89f30bfc1e2f8fa47eb35c48579f67b5
+matched four_exponentials_conjecture
+matched two_pow_three_pow_transcendental

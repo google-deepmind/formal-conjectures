@@ -1,5 +1,7 @@
 import FormalConjectures.Wikipedia.EulerBrick
 
+/-! Restriction of Euler hyperbricks along coordinate inclusions. -/
+
 namespace Batch072
 
 open EulerBrick
@@ -11,7 +13,10 @@ theorem restrictSides {m n : ℕ} (h : m ≤ n) (hn : HasBrick n) : HasBrick m :
   let f : Fin m → Fin n := fun i => ⟨i.val, Nat.lt_of_lt_of_le i.isLt h⟩
   refine ⟨fun i => s (f i), ?_⟩
   intro i j hij
-  have hd : f i ≠ f j := fun e => hij (Fin.ext (congrArg Fin.val e))
+  have hd : f i ≠ f j := by
+    intro e
+    have hv : (f i).val = (f j).val := congrArg (fun x : Fin n => x.val) e
+    exact hij (Fin.ext hv)
   exact hs hd
 
 theorem unbounded_iff :
