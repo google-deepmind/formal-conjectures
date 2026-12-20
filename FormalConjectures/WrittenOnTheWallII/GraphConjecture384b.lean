@@ -40,8 +40,11 @@ $$\gamma_2(G) \le \left\lfloor n - \frac{|T|}{2} \right\rfloor,$$
 where $\gamma_2(G)$ is the 2-domination number (the minimum size of a set $D$ such that every
 vertex outside $D$ has at least two neighbours in $D$) and
 $T$ is the set of numbers $k$ such that some vertex lies in exactly $k$ triangles.
+
+See the [proof and references](https://github.com/rose-and-code/rose-burn-token/blob/main/problems/wowii/384b/ref.md)
+for the general statement and related bounds.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5]
 theorem conjecture384b (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
     (hn : 2 < Fintype.card α) :
     let T := Finset.univ.image (numTrianglesAtVertex G)
