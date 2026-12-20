@@ -1,0 +1,17 @@
+521 matching weighted moment prefixes through length 20
+521 multisets for bin estimate 4368
+522 interval and multiplicity cases 924
+522 Fourier budgets 200
+522 moving-gap checks 2650
+523 lattice side, test orbits, optimum, mask, window, best lift 3 12 6 95 37 24
+523 lattice side, test orbits, optimum, mask, window, best lift 4 20 8 4223 52 24
+524 support rows 128 hull 14 scale^2 and area floors in 1e-9 1046659712 257826028
+524 matching upper and lower area 207211987439263819087252400581056534940041860404661549922386522592154800393/803689171834535598348396983863118000531187753649378697385774572800000000000
+524 inverse-scale rotation and offset 76160630397782699620848787/80634502254063800539129005 -450858138700164783965500/1791877827868084456425089 0 0
+524 reflected clearance floor in millionths 12029 certified perturbation 69/20000
+525 2 gap bracket in 1e-18 units 28594861069449161 28594861069449170
+525 4 gap bracket in 1e-18 units 2004928259189181 2004928259189190
+525 8 gap bracket in 1e-18 units 16648698664736 16648698664744
+525 16 gap bracket in 1e-18 units 2706992189 2706992198
+525 24 gap bracket in 1e-18 units 668418 668427
+525 32 gap bracket in 1e-18 units 196 205

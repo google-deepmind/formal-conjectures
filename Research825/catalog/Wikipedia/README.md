@@ -223,11 +223,11 @@
 | [518](518.md) | `Mersenne.squarefree_mersenne_of_prime` | partial |
 | [519](519.md) | `MeynielConjecture.meyniel_conjecture` | partial |
 | [520](520.md) | `MinimalPrime.base_seventeen_f19_family_minimal_prime_question` | partial |
-| [521](521.md) | `MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture` | pending |
-| [522](522.md) | `MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture.variants.general_interval` | pending |
-| [523](523.md) | `MoserWorm.mosers_worm_problem` | pending |
-| [524](524.md) | `MoserWorm.convex_mosers_worm_problem` | pending |
-| [525](525.md) | `MultivariableMahlerMeasure.boyd_mahler_measure_set_closed_conjecture` | pending |
+| [521](521.md) | `MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture` | partial |
+| [522](522.md) | `MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture.variants.general_interval` | partial |
+| [523](523.md) | `MoserWorm.mosers_worm_problem` | partial |
+| [524](524.md) | `MoserWorm.convex_mosers_worm_problem` | partial |
+| [525](525.md) | `MultivariableMahlerMeasure.boyd_mahler_measure_set_closed_conjecture` | partial |
 | [526](526.md) | `MultivariableMahlerMeasure.boyd_mahler_measure_strict_hierarchy_conjecture` | pending |
 | [527](527.md) | `NakaiConjecture.nakai_conjecture` | pending |
 | [528](528.md) | `NiemenmaaConjecture.niemenmaa_conjecture` | pending |

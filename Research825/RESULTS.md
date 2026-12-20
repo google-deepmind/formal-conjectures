@@ -136,6 +136,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 094](batches/094/README.md) · Five partial results, including a one-sided reduction under RH and a sharp dilation certificate for one polygonal worm.
+
 [Batch 093](batches/093/README.md) · Five partial results, including a weighted obstruction for base 17.
 
 [Batch 092](batches/092/README.md) · External negative answer for 512 verified in Lean, with four partial results.

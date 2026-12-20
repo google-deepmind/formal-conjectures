@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 20 December 2026
 
-**129 proposed answers** comprise 100 affirmative answers and 29 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 428 statements have partial results or first-pass notes. The remaining 268 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**129 proposed answers** comprise 100 affirmative answers and 29 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 433 statements have partial results or first-pass notes. The remaining 263 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 094 · Pair correlation, worm covers and Mahler measures](batches/094/README.md) Five partial results, including a one-sided reduction under RH and a sharp dilation certificate for one polygonal worm.
 - [Batch 093 · Mersenne counts, pursuit games and minimal primes](batches/093/README.md) Five partial results, including a weighted obstruction for base 17.
 - [Batch 092 · Prime gap records, Smale's mean value problem and Mersenne primes](batches/092/README.md) External negative answer for 512 verified in Lean, with four partial results.
 - [Batch 091 · Hyperbolicity, boundary area, Markov triples and maximal gaps](batches/091/README.md) Five partial results including explicit area bounds and a continued-fraction algorithm for recovering Markov triples from the maximum.
@@ -126,10 +127,10 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 32 | 0 |
 | [Other](catalog/Other/README.md) | 16 | 16 | 0 |
 | [Papers](catalog/Paper/README.md) | 82 | 82 | 0 |
-| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 218 | 147 |
+| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 223 | 142 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **557** | **268** |
+| **Total** | **825** | **562** | **263** |
 
 ## Reproduce
 
