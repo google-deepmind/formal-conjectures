@@ -293,11 +293,11 @@
 | [588](588.md) | `Selfridge.selfridge_seq_conjecture` | partial |
 | [589](589.md) | `SerreMultiplicityConjectures.intersectionMultiplicity_pos` | external-positive |
 | [590](590.md) | `SerreMultiplicityConjectures.intersectionMultiplicity_pos_quotient` | external-positive |
-| [591](591.md) | `SeymourSecondNeighborhoodConjecture.seymour_second_neighborhood_conjecture` | pending |
-| [592](592.md) | `ShubSmaleTauConjecture.shub_smale_tau_conjecture` | pending |
-| [593](593.md) | `SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture` | pending |
-| [594](594.md) | `SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture_tournamenton` | pending |
-| [595](595.md) | `SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture` | pending |
+| [591](591.md) | `SeymourSecondNeighborhoodConjecture.seymour_second_neighborhood_conjecture` | external-positive |
+| [592](592.md) | `ShubSmaleTauConjecture.shub_smale_tau_conjecture` | partial |
+| [593](593.md) | `SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture` | partial |
+| [594](594.md) | `SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture_tournamenton` | partial |
+| [595](595.md) | `SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture` | partial |
 | [596](596.md) | `SierpinskiNumber.selfridge_conjecture` | pending |
 | [597](597.md) | `SierpinskiNumber.prime_sierpinski_problem` | pending |
 | [598](598.md) | `SierpinskiNumber.extended_sierpinski_problem` | pending |
