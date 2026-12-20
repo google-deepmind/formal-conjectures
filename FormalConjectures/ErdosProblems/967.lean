@@ -24,6 +24,10 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/967](https://www.erdosproblems.com/967)
 - [ErIn64] Erdős, P. and Ingham, A. E., *Arithmetical Tauberian theorems*. Acta Arith. (1964),
   341-356.
+- [Ho26] Hornung, V., *Erdős Problem 967 · Complete Lean proof of the finite case and a separate
+  proof for {2, 3, 5}*. Zenodo (2026).
+  [DOI 10.5281/zenodo.25443950](https://doi.org/10.5281/zenodo.25443950) ·
+  [Proof and verification](https://github.com/muhuuh/erdos-967-lean).
 - [Yi25] Yip, F., *On a problem of Erdős and Ingham*. arXiv:2512.16528 (2025).
 -/
 
@@ -69,9 +73,12 @@ theorem erdos_967.variants.yip (t : ℝ) (ht : t ≠ 0) :
   sorry
 
 /--
-It remains open whether this is true for every finite sequence of integers.
+Is this true for every finite sequence of integers?
+
+Hornung [Ho26] proves nonvanishing for every finite set of integers greater than one,
+settling [Yi25, Conjecture 3.1] using Schanuel’s theorem.
 -/
-@[category research open, question, AMS 11 30]
+@[category research solved, question, AMS 11 30]
 theorem erdos_967.variants.finite :
     ∀ A : Finset ℕ, (∀ n ∈ A, 1 < n) → ∀ t : ℝ, 1 + (∑ n ∈ A, summand t n) ≠ 0 := by
   sorry
@@ -79,8 +86,11 @@ theorem erdos_967.variants.finite :
 /--
 A question of Erdős and Ingham [ErIn64]. The simplest case they could not decide this question
 for was the finite sequence $\{2,3,5\}$.
+
+Hornung [Ho26] gives a separate proof of nonvanishing for $\{2,3,5\}$,
+answering [Yi25, Question 3.2].
 -/
-@[category research open, question, AMS 11 30]
+@[category research solved, question, AMS 11 30]
 theorem erdos_967.variants.two_three_five :
     ∀ t : ℝ, 1 + (∑ n ∈ ({2, 3, 5} : Finset ℕ), summand t n) ≠ 0 := by
   sorry
