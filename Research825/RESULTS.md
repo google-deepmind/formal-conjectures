@@ -100,6 +100,9 @@ The following rows have an argument or counterexample. These results include rep
 | [429](catalog/Wikipedia/429.md) | external-negative | [OpenAI Theorem 1.2 directly excludes the universal upper-interval claim.](batches/075/429.md) |
 | [431](catalog/Wikipedia/431.md) | external-positive | [OpenAI Flint Hills theorem plus the double-angle identity. Lean transfer checked.](batches/076/431.md) |
 | [446](catalog/Wikipedia/446.md) | external-positive | [Hodor, Illingworth, Micek and Steiner have an external proof of the complete statement.](batches/079/446.md) |
+| [461](catalog/Wikipedia/461.md) | external-negative | [External Hilbert-space disproof. Lean verifies the abstract transfer.](batches/082/461.md) |
+| [463](catalog/Wikipedia/463.md) | external-positive | [OpenAI supplies the exact algebraic independence statement.](batches/082/463.md) |
+| [464](catalog/Wikipedia/464.md) | external-positive | [Irrationality of the sum via the externally proved independence.](batches/082/464.md) |
 | [475](catalog/Wikipedia/475.md) | external-negative | [The 2026 preprint supplies the group algebra. Lean verifies the deduction of a nontrivial idempotent from the stated triple.](Research/work-kaplansky/README.md) |
 | [668](catalog/WrittenOnTheWallII/668.md) | written-positive | [Induced trees and radius. Written reconstruction of the argument in JimmyHungX’s PR 8494.](Research/work-wall/WOW84.md) |
 | [669](catalog/WrittenOnTheWallII/669.md) | written-positive | [Compare the incidence graph of a maximum independent set with its complement in the vertex set.](Research/work-wall/WOW111.md) |
@@ -124,7 +127,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
-[Batch 082 in progress](batches/082/README.md) · Four provisional reviews. Counts remain through 081. [Follow-up for 456](batches/081/addendum/README.md).
+[Batch 082](batches/082/README.md) · Four earlier reviews reconciled. The deferred ID remains unreviewed and this batch does not count as complete.
+
 
 [Batch 081](batches/081/README.md) · Five partial results. Lean verifies that the two universal hyperperfect conjectures are incompatible and that universal existence implies infinitude. Two geometric arguments give sufficient conditions for inscribed squares and rectangles.
 

@@ -163,10 +163,10 @@
 | [458](458.md) | `InscribedSquare.inscribed_square_problem` | partial |
 | [459](459.md) | `InscribedSquare.inscribed_rectangle_problem` | partial |
 | [460](460.md) | `PolyTime.isPolyTime_primeFactorsList` | pending |
-| [461](461.md) | `InvariantSubspaceProblem.Invariant_subspace_problem` | pending |
-| [462](462.md) | `InverseGalois.inverse_galois_problem` | pending |
-| [463](463.md) | `Irrational.algebraicIndependent_e_pi` | pending |
-| [464](464.md) | `Irrational.irrational_e_plus_pi` | pending |
+| [461](461.md) | `InvariantSubspaceProblem.Invariant_subspace_problem` | external-negative |
+| [462](462.md) | `InverseGalois.inverse_galois_problem` | partial |
+| [463](463.md) | `Irrational.algebraicIndependent_e_pi` | external-positive |
+| [464](464.md) | `Irrational.irrational_e_plus_pi` | external-positive |
 | [465](465.md) | `Irrational.irrational_e_times_pi` | pending |
 | [466](466.md) | `Irrational.irrational_e_to_e` | pending |
 | [467](467.md) | `Irrational.irrational_pi_to_e` | pending |

@@ -43,11 +43,11 @@ def advance(rows, old, ids):
     done = old['completed_in_round'] + ids
     assert len(set(done)) == len(done)
     round_number = old['round']
-    nxt = next_ids(rows, done, old['batch_size'])
+    nxt = next_ids(rows, done + old.get('deferred_ids', []), old['batch_size'])
     if not nxt:
         round_number += 1
         done = []
-        nxt = next_ids(rows, done, old['batch_size'])
+        nxt = next_ids(rows, done + old.get('deferred_ids', []), old['batch_size'])
     return dict(old, batch=num, last_ids=ids, round=round_number,
                 completed_in_round=done, next_ids=nxt, counts=counts(rows))
 
@@ -57,7 +57,8 @@ def validate(rows, state):
     assert state['counts'] == counts(rows)
     done = state['completed_in_round']
     assert len(done) == len(set(done)) and all(1 <= i <= len(rows) for i in done)
-    assert state['next_ids'] == next_ids(rows, done, state['batch_size'])
+    assert not set(done).intersection(state.get('deferred_ids', []))
+    assert state['next_ids'] == next_ids(rows, done + state.get('deferred_ids', []), state['batch_size'])
     for i in state['last_ids']:
         assert (ROOT/'batches'/f"{state['batch']:03d}"/f'{i:03d}.md').is_file()
 
