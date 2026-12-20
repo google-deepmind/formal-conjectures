@@ -1,0 +1,11 @@
+--- a/FormalConjectures/Wikipedia/RudinsConjecture.lean
++++ b/FormalConjectures/Wikipedia/RudinsConjecture.lean
+@@ -98,4 +98,7 @@
+ $$Q(N) = O(\sqrt{N}).$$
++
++See A. Kravatskiy, [the reduction to abc](https://arxiv.org/abs/2611.37753) and his
++[Lean proof using OpenAI's abc theorem](https://github.com/alexlegeartis/RudinConjecture/blob/4c3aa6ce801a5231ba69d5d736a063bc595c3a76/lean/integration/Unconditional.lean).
+ -/
+-@[category research open, AMS 11]
++@[category research solved, AMS 11]
+ theorem rudins_conjecture :

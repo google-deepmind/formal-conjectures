@@ -1,0 +1,17 @@
+571 degree <=4 height <= 10000000000000000000000000000000000000000 minimum squared projection floor 191668361192036451722269598129679392955102773474757518516224132910951339153046593936
+572 sharp changed-row family checked n=3..10
+572 rank four, one rank unit lost, 0 of 96 one-row attempts, two rows suffice
+573 n,t,failed,total 2 2 2 3
+573 n,t,failed,total 3 2 16 28
+573 n,t,failed,total 3 3 12 28
+573 n,t,failed,total 4 2 384 840
+573 n,t,failed,total 4 3 272 840
+573 n,t,failed,total 4 4 224 840
+573 odd field, failed by support 2 and 3, total 3 [81, 54] 234
+573 odd field, failed by support 2 and 3, total 5 [625, 375] 3875
+573 odd field, failed by support 2 and 3, total 7 [2401, 1372] 26068
+574 indices through 2000000 events 81 distinct 31 first missing prime 31
+574 later hit 3891771 31
+574 auxiliary seven-event extremizers 196 first (843, [3, 5, 3, 23, 3, 5, 3])
+575 moduli 1..1000, reduced square-residue starts at N=101 94096 maximal ratio moduli [24]
+575 step <= N^2 or <=11 odd prime divisors, constants checked for N >=250000

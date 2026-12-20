@@ -273,11 +273,11 @@
 | [568](568.md) | `RiemannZetaValues.irrational_nine` | external-positive |
 | [569](569.md) | `RiemannZetaValues.irrational_eleven` | external-positive |
 | [570](570.md) | `RiemannZetaValues.irrational_odd` | external-positive |
-| [571](571.md) | `RiemannZetaValues.transcendental_three` | pending |
-| [572](572.md) | `RotaBasisConjecture.rota_basis_conjecture` | pending |
-| [573](573.md) | `RotaBasisConjecture.rota_basis_conjecture.variants.vector_space` | pending |
-| [574](574.md) | `RowlandSequence.rowland_generates_all_odd_primes` | pending |
-| [575](575.md) | `RudinsConjecture.rudins_conjecture` | pending |
+| [571](571.md) | `RiemannZetaValues.transcendental_three` | external-positive |
+| [572](572.md) | `RotaBasisConjecture.rota_basis_conjecture` | partial |
+| [573](573.md) | `RotaBasisConjecture.rota_basis_conjecture.variants.vector_space` | partial |
+| [574](574.md) | `RowlandSequence.rowland_generates_all_odd_primes` | partial |
+| [575](575.md) | `RudinsConjecture.rudins_conjecture` | external-positive |
 | [576](576.md) | `RudinsConjecture.rudins_conjecture_strong` | pending |
 | [577](577.md) | `RudinsConjecture.rudins_conjecture_unique` | pending |
 | [578](578.md) | `Schanuel.schanuel_conjecture` | pending |

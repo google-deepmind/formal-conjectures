@@ -122,6 +122,8 @@ The following rows have an argument or counterexample. These results include rep
 | [568](catalog/Wikipedia/568.md) | external-positive | [OpenAI proves irrationality at nine. Separate obstruction for eta approximants.](batches/103/568.md) |
 | [569](catalog/Wikipedia/569.md) | external-positive | [OpenAI proves irrationality at eleven. Separate weight-twelve test.](batches/103/569.md) |
 | [570](catalog/Wikipedia/570.md) | external-positive | [OpenAI covers all indices 2n+1 with n ≥ 1. Independent height constraint.](batches/103/570.md) |
+| [571](catalog/Wikipedia/571.md) | external-positive | [OpenAI transcendence theorem. Separate degree-four exclusion through height 10^40.](batches/104/571.md) |
+| [575](catalog/Wikipedia/575.md) | external-positive | [Kravatskiy via OpenAI abc. Independent step-size restriction.](batches/104/575.md) |
 | [668](catalog/WrittenOnTheWallII/668.md) | written-positive | [Induced trees and radius. Written reconstruction of the argument in JimmyHungX’s PR 8494.](Research/work-wall/WOW84.md) |
 | [669](catalog/WrittenOnTheWallII/669.md) | written-positive | [Compare the incidence graph of a maximum independent set with its complement in the vertex set.](Research/work-wall/WOW111.md) |
 | [671](catalog/WrittenOnTheWallII/671.md) | written-positive | [Written proof of the indicated graph inequality. See also the independent audit.](Research/work-wall/Proofs.md) |
@@ -144,6 +146,8 @@ The following rows have an argument or counterexample. These results include rep
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 104](batches/104/README.md) · Two external affirmative answers and three partial results.
 
 [Batch 103](batches/103/README.md) · Five externally sourced affirmative answers and a separate update for ID 301.
 
