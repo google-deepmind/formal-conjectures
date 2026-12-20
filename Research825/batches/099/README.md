@@ -26,6 +26,6 @@ External negative answer for 546 and four partial results on prime patterns.
 2026-12-20T19:22:55.3514242Z 'Batch099.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-[Exact replay](replay.sh) with Python 3 and assertions enabled produced [identical output twice](../../checks/finite099.log). [Header audit](headers.log) uses [source_check.py](source_check.py) on upstream 91804c04e56b45f7b1a8c398737b9df77a3118d8 and eba4bb653e77d345ced35adab1a25d20ca460701. No external dependency graph was independently rebuilt.
+[Exact replay](replay.sh) with Python 3 and assertions enabled produced [identical output twice](../../checks/finite099.log). [Header audit](headers.log) uses [source_check.py](source_check.py) on upstream 91804c04e56b45f7b1a8c398737b9df77a3118d8 and eba4bb653e77d345ced35adab1a25d20ca460701. For 546 the external PCP dependencies were rebuilt as described above. The checks used cached Mathlib dependencies.
 
 Prepared with OpenAI ChatGPT. No upstream submission or edit. [Register](decisions.csv) retains earlier review dates and evidence hashes unless explicitly revisited. Coverage is selective.

@@ -139,6 +139,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 100](batches/100/README.md) · Five partial results including a sign decomposition and a bound on passing bases for semiprime Euclid numbers.
+
 [Batch 099](batches/099/README.md) · External negative answer for 546 and four partial results on prime patterns.
 
 [Batch 098](batches/098/README.md) · Five partial results including a local covering theorem and a sharp witness bound on a restricted domain.

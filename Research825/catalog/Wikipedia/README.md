@@ -253,11 +253,11 @@
 | [548](548.md) | `PrimeTriplets.prime_triplets` | partial |
 | [549](549.md) | `PrimorialPrime.infinitely_many_primorial_primes` | partial |
 | [550](550.md) | `PrimorialPrime.infinitely_many_primorial_primes.variants.kummer` | partial |
-| [551](551.md) | `PrimorialPrime.infinitely_many_primorial_primes.variants.composite` | pending |
-| [552](552.md) | `PrimorialPrime.infinitely_many_primorial_primes.variants.composite_euclid` | pending |
-| [553](553.md) | `PrimorialPrime.infinitely_many_primorial_primes.variants.composite_kummer` | pending |
-| [554](554.md) | `PropertyBNumber.erdos_lovasz_conjecture` | pending |
-| [555](555.md) | `ProthPrime.infinitely_many_proth_primes` | pending |
+| [551](551.md) | `PrimorialPrime.infinitely_many_primorial_primes.variants.composite` | partial |
+| [552](552.md) | `PrimorialPrime.infinitely_many_primorial_primes.variants.composite_euclid` | partial |
+| [553](553.md) | `PrimorialPrime.infinitely_many_primorial_primes.variants.composite_kummer` | partial |
+| [554](554.md) | `PropertyBNumber.erdos_lovasz_conjecture` | partial |
+| [555](555.md) | `ProthPrime.infinitely_many_proth_primes` | partial |
 | [556](556.md) | `ProthPrime.infinitely_many_proth_primes_multiplier_three` | pending |
 | [557](557.md) | `QuasiperfectNumbers.exists_quasiperfect` | pending |
 | [558](558.md) | `RamanujanTau.lehmer_ramanujan_tau` | pending |
