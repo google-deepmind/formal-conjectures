@@ -153,6 +153,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 109](batches/109/README.md) · Five partial results including a period obstruction and a conditional interval exclusion.
+
 [Batch 108](batches/108/README.md) · One external affirmative result and four partial results.
 
 [Batch 107](batches/107/README.md) · Two external affirmative answers at manuscript level and three partial results.

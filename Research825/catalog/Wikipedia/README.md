@@ -298,11 +298,11 @@
 | [593](593.md) | `SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture` | partial |
 | [594](594.md) | `SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture_tournamenton` | partial |
 | [595](595.md) | `SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture` | partial |
-| [596](596.md) | `SierpinskiNumber.selfridge_conjecture` | pending |
-| [597](597.md) | `SierpinskiNumber.prime_sierpinski_problem` | pending |
-| [598](598.md) | `SierpinskiNumber.extended_sierpinski_problem` | pending |
-| [599](599.md) | `Singmaster.singmaster` | pending |
-| [600](600.md) | `SkewesNumber.skewes_number` | pending |
+| [596](596.md) | `SierpinskiNumber.selfridge_conjecture` | partial |
+| [597](597.md) | `SierpinskiNumber.prime_sierpinski_problem` | partial |
+| [598](598.md) | `SierpinskiNumber.extended_sierpinski_problem` | partial |
+| [599](599.md) | `Singmaster.singmaster` | partial |
+| [600](600.md) | `SkewesNumber.skewes_number` | partial |
 | [601](601.md) | `SkewesNumber.skewes_number.variants.no_crossover_below_known_region` | pending |
 | [602](602.md) | `SmallCohenMacaulayModules.exists_isSmallCohenMacaulay` | pending |
 | [603](603.md) | `SmithNumber.infinite_smith_brothers` | pending |
