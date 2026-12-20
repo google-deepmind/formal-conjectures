@@ -103,6 +103,11 @@ The following rows have an argument or counterexample. These results include rep
 | [461](catalog/Wikipedia/461.md) | external-negative | [External Hilbert-space disproof. Lean verifies the abstract transfer.](batches/082/461.md) |
 | [463](catalog/Wikipedia/463.md) | external-positive | [OpenAI supplies the exact algebraic independence statement.](batches/082/463.md) |
 | [464](catalog/Wikipedia/464.md) | external-positive | [Irrationality of the sum via the externally proved independence.](batches/082/464.md) |
+| [465](catalog/Wikipedia/465.md) | external-positive | [The product eπ is transcendental by independence of e and π.](batches/083/465.md) |
+| [466](catalog/Wikipedia/466.md) | external-positive | [The released power theorem gives transcendence of e raised to e.](batches/083/466.md) |
+| [467](catalog/Wikipedia/467.md) | external-positive | [The five-constant corollary includes π raised to e.](batches/083/467.md) |
+| [468](catalog/Wikipedia/468.md) | external-positive | [A rank-three application gives transcendence of π raised to π.](batches/083/468.md) |
+| [469](catalog/Wikipedia/469.md) | external-positive | [The natural logarithm of π cannot be rational under independence of e and π.](batches/083/469.md) |
 | [475](catalog/Wikipedia/475.md) | external-negative | [The 2026 preprint supplies the group algebra. Lean verifies the deduction of a nontrivial idempotent from the stated triple.](Research/work-kaplansky/README.md) |
 | [668](catalog/WrittenOnTheWallII/668.md) | written-positive | [Induced trees and radius. Written reconstruction of the argument in JimmyHungX’s PR 8494.](Research/work-wall/WOW84.md) |
 | [669](catalog/WrittenOnTheWallII/669.md) | written-positive | [Compare the incidence graph of a maximum independent set with its complement in the vertex set.](Research/work-wall/WOW111.md) |
@@ -126,6 +131,8 @@ The following rows have an argument or counterexample. These results include rep
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 083](batches/083/README.md) · Five affirmative consequences of external work by OpenAI. A joint argument gives algebraic independence assuming the released Schanuel bound.
 
 [Batch 082](batches/082/README.md) · Four earlier reviews reconciled. The deferred ID remains unreviewed and this batch does not count as complete.
 

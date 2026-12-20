@@ -167,11 +167,11 @@
 | [462](462.md) | `InverseGalois.inverse_galois_problem` | partial |
 | [463](463.md) | `Irrational.algebraicIndependent_e_pi` | external-positive |
 | [464](464.md) | `Irrational.irrational_e_plus_pi` | external-positive |
-| [465](465.md) | `Irrational.irrational_e_times_pi` | pending |
-| [466](466.md) | `Irrational.irrational_e_to_e` | pending |
-| [467](467.md) | `Irrational.irrational_pi_to_e` | pending |
-| [468](468.md) | `Irrational.irrational_pi_to_pi` | pending |
-| [469](469.md) | `Irrational.irrational_ln_pi` | pending |
+| [465](465.md) | `Irrational.irrational_e_times_pi` | external-positive |
+| [466](466.md) | `Irrational.irrational_e_to_e` | external-positive |
+| [467](467.md) | `Irrational.irrational_pi_to_e` | external-positive |
+| [468](468.md) | `Irrational.irrational_pi_to_pi` | external-positive |
+| [469](469.md) | `Irrational.irrational_ln_pi` | external-positive |
 | [470](470.md) | `Irrational.irrational_eulerMascheroniConstant` | pending |
 | [471](471.md) | `JacobianConjecture.jacobian_conjecture_two_variables` | pending |
 | [472](472.md) | `Jacobson.jacobson_conjecture` | pending |
