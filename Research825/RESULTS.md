@@ -92,6 +92,7 @@ The following rows have an argument or counterexample. These results include rep
 | [401](catalog/Wikipedia/401.md) | external-positive | [Twenty-nine independent points and the external arithmetic upper bound via Dedekind ERH.](batches/070/401.md) |
 | [402](catalog/Wikipedia/402.md) | external-positive | [Klagsbrun–Sherman–Weigandt with external ERH. Intermediate factor-base size differs in local tests.](batches/070/402.md) |
 | [406](catalog/Wikipedia/406.md) | external-negative | [Desai Corollary 1.3, dependent on the announced strong Bombieri–Lang proof.](batches/071/406.md) |
+| [414](catalog/Wikipedia/414.md) | external-positive | [Asiryan v2 Theorem 1 reports irreducibility. Independent checks cover 39894 pairs and selected appendix identities.](batches/072/414.md) |
 | [475](catalog/Wikipedia/475.md) | external-negative | [The 2026 preprint supplies the group algebra. Lean verifies the deduction of a nontrivial idempotent from the stated triple.](Research/work-kaplansky/README.md) |
 | [668](catalog/WrittenOnTheWallII/668.md) | written-positive | [Induced trees and radius. Written reconstruction of the argument in JimmyHungX’s PR 8494.](Research/work-wall/WOW84.md) |
 | [669](catalog/WrittenOnTheWallII/669.md) | written-positive | [Compare the incidence graph of a maximum independent set with its complement in the vertex set.](Research/work-wall/WOW111.md) |
@@ -115,6 +116,8 @@ The following rows have an argument or counterexample. These results include rep
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 072](batches/072/README.md) · Checked a shortest-edge bound, prime-square columns and a quintic sieve. ID 414 has an external proof claim.
 
 [Batch 071](batches/071/README.md) · Desai gives an external negative answer for 406. The remaining four questions have partial results.
 

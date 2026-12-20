@@ -112,11 +112,11 @@
 | [407](407.md) | `EswarathasanLevineConjecture.eswarathasan_levine_harmonic_conjecture` | partial |
 | [408](408.md) | `EswarathasanLevineConjecture.eswarathasan_levine_harmonic_primes_infinite` | partial |
 | [409](409.md) | `EuclidNumbers.infinite_prime_euclid_numbers` | partial |
-| [410](410.md) | `EuclidNumbers.euclid_numbers_are_square_free` | pending |
-| [411](411.md) | `EulerBrick.perfect_euler_brick_existence` | pending |
-| [412](412.md) | `EulerBrick.four_dim_euler_brick_existence` | pending |
-| [413](413.md) | `EulerBrick.n_dim_euler_brick_existence` | pending |
-| [414](414.md) | `EulerBrick.cuboidTwo` | pending |
+| [410](410.md) | `EuclidNumbers.euclid_numbers_are_square_free` | partial |
+| [411](411.md) | `EulerBrick.perfect_euler_brick_existence` | partial |
+| [412](412.md) | `EulerBrick.four_dim_euler_brick_existence` | partial |
+| [413](413.md) | `EulerBrick.n_dim_euler_brick_existence` | partial |
+| [414](414.md) | `EulerBrick.cuboidTwo` | external-positive |
 | [415](415.md) | `EulerBrick.cuboidThree` | pending |
 | [416](416.md) | `EulerSumOfPowers.eulers_sum_of_powers_conjecture` | pending |
 | [417](417.md) | `Exponentials.four_exponentials_conjecture` | pending |

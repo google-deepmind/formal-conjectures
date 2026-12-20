@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 20 December 2026
 
-**109 proposed answers** comprise 86 affirmative answers and 23 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 339 statements have partial results or first-pass notes. The remaining 377 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**110 proposed answers** comprise 87 affirmative answers and 23 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 343 statements have partial results or first-pass notes. The remaining 372 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 072 · Square factors and cuboid constraints](batches/072/README.md) Checked a shortest-edge bound, prime-square columns and a quintic sieve. ID 414 has an external proof claim.
 - [Batch 071 · Powers, distances and harmonic numerators](batches/071/README.md) Desai gives an external negative answer for 406. The remaining four questions have partial results.
 - [Batch 070 · Exact rank, divisibility and emirps](batches/070/README.md) tests three arithmetic rank deductions, two sequences on 37a1 and a decimal reversal sieve.
 - [Batch 069 · High ranks and local independence certificates](batches/069/README.md) checks the rank-32 witness and studies exact rank on ICARM 302.
@@ -104,10 +105,10 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 32 | 0 |
 | [Other](catalog/Other/README.md) | 16 | 16 | 0 |
 | [Papers](catalog/Paper/README.md) | 82 | 82 | 0 |
-| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 109 | 256 |
+| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 114 | 251 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **448** | **377** |
+| **Total** | **825** | **453** | **372** |
 
 ## Reproduce
 

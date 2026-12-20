@@ -1,0 +1,17 @@
+prime columns, residues, simple hits 5133 13171278 671
+all squarefree through n=15
+unit-square pairs 3 []
+unit-square pairs 5 [(1, 4)]
+unit-square pairs 11 [(1, 3), (1, 4), (3, 9), (4, 5), (5, 9)]
+probes, triangles, primitive, ordered near hits, first 425409 406 34 28 (748, 1989, 4080, 6336)
+n, necessary minimum side 3 16
+n, necessary minimum side 4 46
+n, necessary minimum side 5 182
+n, necessary minimum side 8 6225
+n, necessary minimum side 10 66548
+n, necessary minimum side 20 7219485352
+n, necessary minimum side 50 4834321204280760061213582
+primes, residual proportion 53 461252750630993841988/57911883379865492018802453
+39894 0 []
+Asiryan Appendix A: curve transformation, local residues, root map, two remainder equations and six lifts checked
+six differential checks and inverse primitive truncations passed
