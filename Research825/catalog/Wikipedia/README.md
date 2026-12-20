@@ -137,11 +137,11 @@
 | [432](432.md) | `FortuneConjecture.fortune_conjecture` | partial |
 | [433](433.md) | `FrobergConjecture.froberg_conjecture` | partial |
 | [434](434.md) | `FrobergConjecture.froberg_conjecture.variants.infinite_field` | partial |
-| [435](435.md) | `Fuglede.FugledeConjecture.variants.dim_1` | pending |
-| [436](436.md) | `GapConjecture.gap_conjecture` | pending |
-| [437](437.md) | `GaussCircleProblem.error_isBigO` | pending |
-| [438](438.md) | `Gilbreath.gilbreath_conjecture` | pending |
-| [439](439.md) | `GoldbachConjecture.goldbach` | pending |
+| [435](435.md) | `Fuglede.FugledeConjecture.variants.dim_1` | partial |
+| [436](436.md) | `GapConjecture.gap_conjecture` | partial |
+| [437](437.md) | `GaussCircleProblem.error_isBigO` | partial |
+| [438](438.md) | `Gilbreath.gilbreath_conjecture` | partial |
+| [439](439.md) | `GoldbachConjecture.goldbach` | partial |
 | [440](440.md) | `GoodmanConjecture.goodman_conjecture` | pending |
 | [441](441.md) | `Goormaghtigh.goormaghtigh_conjecture` | pending |
 | [442](442.md) | `GracefulLabeling.graceful_tree_conjecture` | pending |

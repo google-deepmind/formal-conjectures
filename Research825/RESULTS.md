@@ -123,6 +123,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 077](batches/077/README.md) · Five partial results, including a common-fiber criterion and a finite Gilbreath certificate.
+
 [Batch 076](batches/076/README.md) · One external affirmative with a Lean transfer. Four partial results include a conditional restriction at primorials and characteristic-free Hilbert series examples.
 
 [Batch 075](batches/075/README.md) · Three external answers across two mathematical results. Both Fibonacci targets remain partial.
