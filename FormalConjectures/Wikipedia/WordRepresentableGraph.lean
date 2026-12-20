@@ -73,6 +73,18 @@ def IsKRepresentable (G : SimpleGraph V) (k : ℕ) : Prop :=
 def IsWordRepresentable (G : SimpleGraph V) : Prop :=
   ∃ k, IsKRepresentable G k
 
+/-- Even on an empty vertex type the empty word cannot witness multiplicity zero. -/
+@[category test, AMS 5 68]
+theorem not_isKRepresentable_zero (G : SimpleGraph V) : ¬ IsKRepresentable G 0 := by
+  rintro ⟨_, hk, _⟩
+  exact (Nat.lt_irrefl 0) hk
+
+/-- The empty graph on no vertices admits the empty word at every positive multiplicity. -/
+@[category test, AMS 5 68]
+theorem isKRepresentable_of_isEmpty [IsEmpty V] (G : SimpleGraph V) {k : ℕ} (hk : 0 < k) :
+    IsKRepresentable G k :=
+  ⟨[], hk, fun v => isEmptyElim v, fun x => isEmptyElim x⟩
+
 /-- Sanity check: the $4$-cycle $0 - 1 - 2 - 3 - 0$ is represented by the word
 $0\,1\,3\,0\,2\,3\,1\,2$ [Ki17]. -/
 @[category test, AMS 5 68]
