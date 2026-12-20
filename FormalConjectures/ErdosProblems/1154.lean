@@ -69,12 +69,14 @@ theorem erdos_1154.variants.group {a : ℝ≥0∞} (ha : a ∈ Icc 0 1) :
     ∃ R : AddSubgroup ℝ, dimH (R : Set ℝ) = a := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 If a subring is analytic, then it is either equal to $\mathbb{R}$ or its Hausdorff dimension is
 equal to $0$. This is proved in [EdMi03], superseding the earlier result of [EdMi01] that a real
 closed analytic subfield of $\mathbb{R}$ has Hausdorff dimension $0$ or $1$.
 -/
-@[category research solved, AMS 28]
+@[category research solved, AMS 28, formal_proof using lean4 at
+  "https://github.com/miraleung/formal-conjectures-proofs/blob/40038d9145432f27fe1a45f792481bf473ad6da2/erdos-1154-analytic-ring/Solution.lean"]
 theorem erdos_1154.variants.analytic_ring {R : Subring ℝ} (hR : AnalyticSet (R : Set ℝ)) :
     R = ⊤ ∨ dimH (R : Set ℝ) = 0 := by
   sorry
