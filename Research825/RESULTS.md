@@ -139,6 +139,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 102](batches/102/README.md) · Five partial results including a denominator-free exclusion and two reconstruction criteria.
+
 [Batch 101](batches/101/README.md) · Five partial results including 15-edit and 20-edit lower bounds for restricted Ramsey searches.
 
 [Batch 100](batches/100/README.md) · Five partial results including a sign decomposition and a bound on passing bases for semiprime Euclid numbers.

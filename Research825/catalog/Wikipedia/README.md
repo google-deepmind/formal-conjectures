@@ -263,11 +263,11 @@
 | [558](558.md) | `RamanujanTau.lehmer_ramanujan_tau` | partial |
 | [559](559.md) | `RamseyNumbers.ramsey_number_five_five` | partial |
 | [560](560.md) | `RamseyNumbers.ramsey_number_six_six` | partial |
-| [561](561.md) | `RationalDistanceProblem.rational_distance_problem` | pending |
-| [562](562.md) | `ReconstructionConjecture.reconstruction_conjecture` | pending |
-| [563](563.md) | `ReconstructionConjecture.edge_reconstruction_conjecture` | pending |
-| [564](564.md) | `RegularPrimes.regularprime_conjecture` | pending |
-| [565](565.md) | `RepunitPrime.infinitely_many_repunit_primes` | pending |
+| [561](561.md) | `RationalDistanceProblem.rational_distance_problem` | partial |
+| [562](562.md) | `ReconstructionConjecture.reconstruction_conjecture` | partial |
+| [563](563.md) | `ReconstructionConjecture.edge_reconstruction_conjecture` | partial |
+| [564](564.md) | `RegularPrimes.regularprime_conjecture` | partial |
+| [565](565.md) | `RepunitPrime.infinitely_many_repunit_primes` | partial |
 | [566](566.md) | `AlgebraicGeometry.resolution_of_singularities` | pending |
 | [567](567.md) | `RiemannZetaValues.irrational_seven` | pending |
 | [568](568.md) | `RiemannZetaValues.irrational_nine` | pending |
