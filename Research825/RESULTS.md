@@ -150,6 +150,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 106](batches/106/README.md) · Five partial results including a dimension polynomial, a finite character sum and three amplitude tests.
+
 [Batch 105](batches/105/README.md) · One refuted formulation, two externally answered questions and two partial results.
 
 [Batch 104](batches/104/README.md) · Two external affirmative answers and three partial results.

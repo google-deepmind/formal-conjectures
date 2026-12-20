@@ -283,11 +283,11 @@
 | [578](578.md) | `Schanuel.schanuel_conjecture` | external-positive |
 | [579](579.md) | `Schinzel.schinzel_conjecture` | partial |
 | [580](580.md) | `ScholzConjecture.scholz_conjecture` | external-negative |
-| [581](581.md) | `SelfAvoidingWalk.self_avoiding_walk_closed_form` | pending |
-| [582](582.md) | `SelfAvoidingWalk.connectiveConstant_integerLattice` | pending |
-| [583](583.md) | `SelfAvoidingWalk.saw_critical_exponent` | pending |
-| [584](584.md) | `SelfAvoidingWalk.saw_critical_exponent_dim_four` | pending |
-| [585](585.md) | `SelfAvoidingWalk.saw_universality` | pending |
+| [581](581.md) | `SelfAvoidingWalk.self_avoiding_walk_closed_form` | partial |
+| [582](582.md) | `SelfAvoidingWalk.connectiveConstant_integerLattice` | partial |
+| [583](583.md) | `SelfAvoidingWalk.saw_critical_exponent` | partial |
+| [584](584.md) | `SelfAvoidingWalk.saw_critical_exponent_dim_four` | partial |
+| [585](585.md) | `SelfAvoidingWalk.saw_universality` | partial |
 | [586](586.md) | `SelfAvoidingWalk.cN_two_eighty` | pending |
 | [587](587.md) | `Selfridge.selfridge_conjecture` | pending |
 | [588](588.md) | `Selfridge.selfridge_seq_conjecture` | pending |

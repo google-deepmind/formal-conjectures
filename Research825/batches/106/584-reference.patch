@@ -1,0 +1,7 @@
+--- a/FormalConjectures/Wikipedia/SelfAvoidingWalk.lean
++++ b/FormalConjectures/Wikipedia/SelfAvoidingWalk.lean
+@@ -49,3 +49,3 @@
+ - [OEIS A001412](https://oeis.org/A001412) — SAWs on the simple cubic lattice $\mathbb{Z}^3$
+-- [OEIS A001413](https://oeis.org/A001413) — SAWs on the four-dimensional hypercubic lattice $\mathbb{Z}^4$
++- [OEIS A010575](https://oeis.org/A010575) — SAWs on the four-dimensional hypercubic lattice $\mathbb{Z}^4$
+ -/
