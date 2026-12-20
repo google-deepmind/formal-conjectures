@@ -76,7 +76,8 @@ every $m \ge k^2 + k + 1$, every $k$-colouring of the edges of $K_m$ contains a 
 $C_4$. The problem page states the bound for all $k$, but it fails for $k = 1$, since
 $R_1(C_4) = 4$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000142&version=1"]
 theorem erdos_555.variants.chung_graham (k : ℕ) (hk : 2 ≤ k) (m : ℕ) (hm : k ^ 2 + k + 1 ≤ m)
     (χ : EdgeColoring m k) : ContainsMonochromaticCopy (EvenCycleAdj 2) χ := by
   sorry
