@@ -1,0 +1,16 @@
+455 sieve limit and odd-index hits 500000 [(3, 325), (11, 10693), (19, 51301), (31, 214273), (35, 306181)]
+455 prime pairs with exponents through 12, odd-index hits 432432 11
+1 6 6
+2 21 11
+3 325 109
+4 1950625 487657
+omega=1 nodes=1 largest_odd_tested=0 no witness
+omega=2 nodes=10 largest_odd_tested=35 no witness
+omega=3 nodes=387 largest_odd_tested=1295 no witness
+omega=4 nodes=57001 largest_odd_tested=13426693 no witness
+457 through 1000000 total 30 rough/smooth/square/linear [23, 4, 0, 3]
+prime pair construction t=1..100000 2821 53983531673943301
+49 exact sieve weight checks passed
+458 offsets checked 2401
+458 configurations by count of nonsingular witness cells [(33, 8), (41, 14), (45, 24), (49, 6), (53, 24), (57, 54), (61, 44), (65, 24), (69, 28), (73, 16), (77, 8), (81, 6)]
+459 ratios, surviving labelled rotations 91 [(2, 77), (4, 14)]

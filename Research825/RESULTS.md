@@ -124,6 +124,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 081](batches/081/README.md) · Five partial results. Lean verifies that the two universal hyperperfect conjectures are incompatible and that universal existence implies infinitude. Two geometric arguments give sufficient conditions for inscribed squares and rectangles.
+
 [Batch 080](batches/080/README.md) · Five partial results. A fixed dense prime pattern is excluded up to 2·10²⁷⁸. Two Lean lemmas compare the continuation predicates.
 
 [Batch 079](batches/079/README.md) · One external affirmative for Gyárfás–Sumner. Four partial results include a cycle blow-up proof for the two Hajós thresholds and a near-square bound for Hall.

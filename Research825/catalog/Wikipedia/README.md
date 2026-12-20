@@ -157,11 +157,11 @@
 | [452](452.md) | `HardyLittlewood.second_hardy_littlewood_conjecture` | partial |
 | [453](453.md) | `HasseWeil.exists_hasMeromorphicContinuation` | partial |
 | [454](454.md) | `HasseWeil.exists_hasAnalyticContinuation` | partial |
-| [455](455.md) | `HyperperfectNumber.mccranie_odd_hyperperfect_conjecture` | pending |
-| [456](456.md) | `HyperperfectNumber.minoli_bear_hyperperfect_conjecture` | pending |
-| [457](457.md) | `HyperperfectNumber.infinitely_many_hyperperfect_numbers` | pending |
-| [458](458.md) | `InscribedSquare.inscribed_square_problem` | pending |
-| [459](459.md) | `InscribedSquare.inscribed_rectangle_problem` | pending |
+| [455](455.md) | `HyperperfectNumber.mccranie_odd_hyperperfect_conjecture` | partial |
+| [456](456.md) | `HyperperfectNumber.minoli_bear_hyperperfect_conjecture` | partial |
+| [457](457.md) | `HyperperfectNumber.infinitely_many_hyperperfect_numbers` | partial |
+| [458](458.md) | `InscribedSquare.inscribed_square_problem` | partial |
+| [459](459.md) | `InscribedSquare.inscribed_rectangle_problem` | partial |
 | [460](460.md) | `PolyTime.isPolyTime_primeFactorsList` | pending |
 | [461](461.md) | `InvariantSubspaceProblem.Invariant_subspace_problem` | pending |
 | [462](462.md) | `InverseGalois.inverse_galois_problem` | pending |
