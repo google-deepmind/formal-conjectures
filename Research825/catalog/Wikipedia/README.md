@@ -303,11 +303,11 @@
 | [598](598.md) | `SierpinskiNumber.extended_sierpinski_problem` | partial |
 | [599](599.md) | `Singmaster.singmaster` | partial |
 | [600](600.md) | `SkewesNumber.skewes_number` | partial |
-| [601](601.md) | `SkewesNumber.skewes_number.variants.no_crossover_below_known_region` | pending |
-| [602](602.md) | `SmallCohenMacaulayModules.exists_isSmallCohenMacaulay` | pending |
-| [603](603.md) | `SmithNumber.infinite_smith_brothers` | pending |
-| [604](604.md) | `SnakeInBox.snake_dim_nine` | pending |
-| [605](605.md) | `SolitaryNumber.is_ten_solitary` | pending |
+| [601](601.md) | `SkewesNumber.skewes_number.variants.no_crossover_below_known_region` | partial |
+| [602](602.md) | `SmallCohenMacaulayModules.exists_isSmallCohenMacaulay` | external-negative |
+| [603](603.md) | `SmithNumber.infinite_smith_brothers` | partial |
+| [604](604.md) | `SnakeInBox.snake_dim_nine` | partial |
+| [605](605.md) | `SolitaryNumber.is_ten_solitary` | partial |
 | [606](606.md) | `SolitaryNumber.infinite_club_exists` | pending |
 | [607](607.md) | `SparseRuler.wichmann_conjecture` | pending |
 | [608](608.md) | `SquarePacking.least_eleven_square_packing_in_square` | pending |

@@ -4,10 +4,11 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 **Start with [results](RESULTS.md), [the index of all 825 declarations](index.csv), or [the verification log](checks/replay.log).** The index distinguishes proofs on paper, finite computations, standalone Lean checks, implications depending on external work and pending questions. A link to a pull request is a lead for review. It does not attest to correctness or acceptance.
 
-## Progress on 20 December 2026
+## Progress on 21 December 2026
 
-**146 proposed answers** comprise 113 affirmative answers and 33 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 491 statements have partial results or first-pass notes. The remaining 188 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**147 proposed answers** comprise 113 affirmative answers and 34 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 495 statements have partial results or first-pass notes. The remaining 183 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 110 · Skewes, small modules, Smith pairs, snakes and friends](batches/110/README.md) One external negative manuscript and four partial results.
 - [Batch 109 · Sierpiński numbers, Singmaster and Skewes](batches/109/README.md) Five partial results including a period obstruction and a conditional interval exclusion.
 - [Batch 108 · Neighborhoods, integer roots, tournaments and unit fractions](batches/108/README.md) One external affirmative result and four partial results.
 - [Batch 107 · Walks, Selfridge and Serre](batches/107/README.md) Two external affirmative answers at manuscript level and three partial results.
@@ -142,10 +143,10 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 32 | 0 |
 | [Other](catalog/Other/README.md) | 16 | 16 | 0 |
 | [Papers](catalog/Paper/README.md) | 82 | 82 | 0 |
-| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 298 | 67 |
+| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 303 | 62 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **637** | **188** |
+| **Total** | **825** | **642** | **183** |
 
 ## Reproduce
 

@@ -130,6 +130,7 @@ The following rows have an argument or counterexample. These results include rep
 | [589](catalog/Wikipedia/589.md) | external-positive | [OpenAI positivity theorem and a quantitative filtration reduction.](batches/107/589.md) |
 | [590](catalog/Wikipedia/590.md) | external-positive | [OpenAI and Linquan Ma on prime quotients. Ramified tangency checks.](batches/107/590.md) |
 | [591](catalog/Wikipedia/591.md) | external-positive | [OpenAI and a later saturation proof. Written reconstruction.](batches/108/591.md) |
+| [602](catalog/Wikipedia/602.md) | external-negative | [OpenAI dimension-three counterexample at manuscript level.](batches/110/602.md) |
 | [668](catalog/WrittenOnTheWallII/668.md) | written-positive | [Induced trees and radius. Written reconstruction of the argument in JimmyHungX’s PR 8494.](Research/work-wall/WOW84.md) |
 | [669](catalog/WrittenOnTheWallII/669.md) | written-positive | [Compare the incidence graph of a maximum independent set with its complement in the vertex set.](Research/work-wall/WOW111.md) |
 | [671](catalog/WrittenOnTheWallII/671.md) | written-positive | [Written proof of the indicated graph inequality. See also the independent audit.](Research/work-wall/Proofs.md) |
@@ -152,6 +153,8 @@ The following rows have an argument or counterexample. These results include rep
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 110](batches/110/README.md) · One external negative manuscript and four partial results.
 
 [Batch 109](batches/109/README.md) · Five partial results including a period obstruction and a conditional interval exclusion.
 
