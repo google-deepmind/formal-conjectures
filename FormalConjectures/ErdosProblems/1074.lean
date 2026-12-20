@@ -130,7 +130,7 @@ theorem erdos_1074.variants.PillaiPrimes_init :
   sorry
 
 /-- Regarding the first question, Hardy and Subbarao computed all EHS numbers up to $2^{10}$, and
-write "...if this trend conditions we expect [the limit] to be around 0.5, if it exists. The
+write "...if this trend continues we expect [the limit] to be around 0.5, if it exists. The
 frequency with which the EHS numbers occur - most often in long sequences of consecutive integers -
 makes us believe that their asymptotic density exists and is unity. Erdős, though initially
 hesitant, later agreed with this view." That is, the conjecture is that $S$ has density $1$. -/
