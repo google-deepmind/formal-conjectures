@@ -51,6 +51,7 @@ noncomputable def minNewEdges {V : Type*} (r : ℕ) (G : SimpleGraph V) : ℕ :=
   sInf {k | ∃ H : SimpleGraph V,
     G ≤ H ∧ H.CliqueFree 3 ∧ H.ediam ≤ r ∧ (H \ G).edgeSet.ncard = k}
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Erdős Problem 619** [EGR98, Er99]: For a triangle-free graph $G$ let $h_r(G)$ be the
 smallest number of edges that need to be added to $G$ so that it has diameter $r$ (while
@@ -114,7 +115,8 @@ Erdős, Gyárfás and Ruszinkó [EGR98]: there is a constant $c > 0$ such that f
 $n$ there exist connected triangle-free graphs $G$ on $n$ vertices with
 $h_3(G) \geq n - c$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000040"]
 theorem erdos_619.variants.h_three_lower :
     ∃ c > (0 : ℝ), ∀ n : ℕ, 0 < n →
       ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V),

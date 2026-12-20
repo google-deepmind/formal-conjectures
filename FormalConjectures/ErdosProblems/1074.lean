@@ -100,6 +100,7 @@ theorem erdos_1074.variants.mem_pillaiPrimes : 23 ∈ PillaiPrimes := by
   norm_num
   exact ⟨14, by decide⟩
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős, Hardy, and Subbarao proved that $S$ is infinite.
 
@@ -110,6 +111,7 @@ Formal proof linked here provided by AlphaProof.
 theorem erdos_1074.variants.EHSNumbers_infinite : EHSNumbers.Infinite := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Erdős, Hardy, and Subbarao proved that $P$ is infinite. -/
 @[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/anatoliiohorodnyk/lean-fc-proofs/blob/5da9642575b26c2c816a49bcb56b33fed5456619/Proofs/T_Erdos1074_erdos_1074_variants_PillaiPrimes_infinite.lean#L178"]
 theorem erdos_1074.variants.PillaiPrimes_infinite : PillaiPrimes.Infinite := by
@@ -128,7 +130,7 @@ theorem erdos_1074.variants.PillaiPrimes_init :
   sorry
 
 /-- Regarding the first question, Hardy and Subbarao computed all EHS numbers up to $2^{10}$, and
-write "...if this trend conditions we expect [the limit] to be around 0.5, if it exists. The
+write "...if this trend continues we expect [the limit] to be around 0.5, if it exists. The
 frequency with which the EHS numbers occur - most often in long sequences of consecutive integers -
 makes us believe that their asymptotic density exists and is unity. Erdős, though initially
 hesitant, later agreed with this view." That is, the conjecture is that $S$ has density $1$. -/

@@ -32,6 +32,7 @@ public import FormalConjecturesUtil
 
 namespace Erdos1009
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Is it true that, for every $c>0$, there exists $f(c)$ such that every graph on $n$ vertices with
 at least $\lfloor n^2/4\rfloor+k$ edges, where $k<c n$, contains at least $k-f(c)$ many edge
@@ -62,7 +63,8 @@ Sauer gave an example of a graph on $n$ vertices with $\lfloor n^2/4\rfloor+2n-6
 which contains only $2n-7$ many edge disjoint triangles: if $n=2r+4$ then $G$ is the complete
 tripartite graph on $[r]\times [r]\times [4]$, with a $K_4$ on the $[4]$ vertices also.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000106"]
 theorem erdos_1009.variants.sauer : ∀ r : ℕ, 1 ≤ r → ∃ G : SimpleGraph (Fin (2 * r + 4)),
     G.edgeSet.ncard = (2 * r + 4) ^ 2 / 4 + 2 * (2 * r + 4) - 6 ∧
       ∀ T : Finset (Finset (Fin (2 * r + 4))), (∀ t ∈ T, G.IsNClique 3 t) →

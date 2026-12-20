@@ -53,7 +53,8 @@ See p. 139, above Problem 5:
 [EHP58] Erdős, P. and Herzog, F. and Piranian, G., _Metric properties of polynomials_.
   J. Analyse Math. (1958), 125-148.
 -/
-@[category research solved, AMS 32]
+@[category research solved, AMS 32, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 theorem exists_connected_component_contains_two_roots :
     ∃ C, C ⊆ {z | ‖f.eval z‖ < 1} ∧ IsConnected C ∧
       2 ≤ (f.roots.filter (· ∈ C)).card := by
@@ -61,6 +62,7 @@ theorem exists_connected_component_contains_two_roots :
 
 end ComponentLemma
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let
 $$ f(z) = \prod_{i=1}^{n} (z - z_i) \in \mathbb{C}[x] $$

@@ -48,6 +48,7 @@ Let $g(n)$ count the number of $m$ such that $\phi(m)=n$.
 noncomputable def g (n : ℕ) : ℕ :=
   { m : ℕ | totient m = n }.ncard
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Is it true that, for every $\epsilon>0$, there exist infinitely many $n$ such that
 $g(n) > n^{1-\epsilon}$?
@@ -63,7 +64,9 @@ theorem erdos_821 :
 /--
 Pillai proved that $\limsup g(n)=\infty$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000050"]
 theorem erdos_821.variants.pillai :
     atTop.limsup (fun n : ℕ ↦ (g n : EReal)) = ⊤ := by
   sorry

@@ -54,11 +54,14 @@ theorem erdos_887.parts.ii : ∃ K, ∀ C > (0 : ℝ), ∀ᶠ n in atTop,
 A question of Erdős and Rosenfeld, who proved that there are infinitely many $n$ with (at least)
 $4$ divisors in $(n^{\frac{1}{2}}, n^{\frac{1}{2}} + cn^{\frac{1}{4}})$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000050"]
 theorem erdos_887.variants.rosenfeld_infinite : ∃ C > (0 : ℝ),
     Infinite {n : ℕ | 4 ≤ #{ d ∈ Ioo ⌊√n⌋₊ ⌈√n + C * n^((1 : ℝ) / 4)⌉₊ | d ∣ n }} := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős and Rosenfeld ask whether $4$ is the best possible $K$ for the infinitude of $n$
 with (at least) $K$ divisors in $(n^{\frac{1}{2}}, n^{\frac{1}{2}} + C n^{\frac{1}{4}})$, for some
