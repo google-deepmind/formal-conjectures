@@ -37,23 +37,20 @@ then (p^q - 1)/(p-1) is indeed prime. Thus the conjecture concerns only the conv
 This is an open problem in computational number theory.
 -/
 
-@[expose] public section
+public section
 
 namespace AgrawalConjecture
 
 /-!
-## Agrawal's Conjecture Statement
+/-- Agrawal's Conjecture Statement
 
 The conjecture states that if p and q are primes with q > p, and (p^q - 1)/(p-1) is prime,
 then p must be of the form q^k + 1 for some k ≥ 1.
 
 This is an open problem in computational number theory.
 -/
-
-@[research open] theorem agrawal_conjecture (p q : ℕ) (hp : Nat.Prime p) (hq : Nat.Prime q)
+@[research open category := ComplexityTheory.AgrawalConjecture.AMS 11 08] public theorem agrawal_conjecture (p q : ℕ) (hp : Nat.Prime p) (hq : Nat.Prime q)
     (hqp : q > p) (hprime : Nat.Prime ((p^q - 1) / (p - 1))) :
     ∃ k : ℕ, k ≥ 1 ∧ p = q^k + 1 := by sorry
 
 end AgrawalConjecture
-
-@[expose] public end section
