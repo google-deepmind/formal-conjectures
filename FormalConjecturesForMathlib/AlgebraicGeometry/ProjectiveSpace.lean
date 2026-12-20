@@ -19,6 +19,15 @@ public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Scheme
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
+/-!
+# Projective space over a scheme
+
+Construct projective space by base change from the projective spectrum of a
+polynomial ring over $\mathbb Z$.
+
+*Reference:* [Stacks Project, Projective space](https://stacks.math.columbia.edu/tag/01ND).
+-/
+
 @[expose] public section
 
 -- The contents of this file will be in mathlib as of #26061
@@ -39,7 +48,7 @@ The projective space over a scheme `S`, with homogeneous coordinates indexed by 
 noncomputable def ProjectiveSpace : Scheme.{max u v} :=
   pullback (terminal.from S) (terminal.from (Proj ℤ[n].{u, v}))
 
-/-- `ℙ(n; S)` is the affine `S` indexed by `n` -/
+/-- `ℙ(n; S)` is the projective space over `S` with coordinates indexed by `n` -/
 scoped [AlgebraicGeometry] notation "ℙ("n"; "S")" => ProjectiveSpace n S
 
 /-- The structural morphism from projective space to its base scheme. -/
