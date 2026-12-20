@@ -127,6 +127,8 @@ The following rows have an argument or counterexample. These results include rep
 | [577](catalog/Wikipedia/577.md) | lean-negative | [A maximizer of step other than 24 exists at length six.](batches/105/577.md) |
 | [578](catalog/Wikipedia/578.md) | external-positive | [OpenAI proves complex Schanuel with independent external checks.](batches/105/578.md) |
 | [580](catalog/Wikipedia/580.md) | external-negative | [Qiyuan Gu reports a counterexample and supplies Lean sources.](batches/105/580.md) |
+| [589](catalog/Wikipedia/589.md) | external-positive | [OpenAI positivity theorem and a quantitative filtration reduction.](batches/107/589.md) |
+| [590](catalog/Wikipedia/590.md) | external-positive | [OpenAI and Linquan Ma on prime quotients. Ramified tangency checks.](batches/107/590.md) |
 | [668](catalog/WrittenOnTheWallII/668.md) | written-positive | [Induced trees and radius. Written reconstruction of the argument in JimmyHungX’s PR 8494.](Research/work-wall/WOW84.md) |
 | [669](catalog/WrittenOnTheWallII/669.md) | written-positive | [Compare the incidence graph of a maximum independent set with its complement in the vertex set.](Research/work-wall/WOW111.md) |
 | [671](catalog/WrittenOnTheWallII/671.md) | written-positive | [Written proof of the indicated graph inequality. See also the independent audit.](Research/work-wall/Proofs.md) |
@@ -149,6 +151,8 @@ The following rows have an argument or counterexample. These results include rep
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 107](batches/107/README.md) · Two external affirmative answers at manuscript level and three partial results.
 
 [Batch 106](batches/106/README.md) · Five partial results including a dimension polynomial, a finite character sum and three amplitude tests.
 

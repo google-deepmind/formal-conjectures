@@ -288,11 +288,11 @@
 | [583](583.md) | `SelfAvoidingWalk.saw_critical_exponent` | partial |
 | [584](584.md) | `SelfAvoidingWalk.saw_critical_exponent_dim_four` | partial |
 | [585](585.md) | `SelfAvoidingWalk.saw_universality` | partial |
-| [586](586.md) | `SelfAvoidingWalk.cN_two_eighty` | pending |
-| [587](587.md) | `Selfridge.selfridge_conjecture` | pending |
-| [588](588.md) | `Selfridge.selfridge_seq_conjecture` | pending |
-| [589](589.md) | `SerreMultiplicityConjectures.intersectionMultiplicity_pos` | pending |
-| [590](590.md) | `SerreMultiplicityConjectures.intersectionMultiplicity_pos_quotient` | pending |
+| [586](586.md) | `SelfAvoidingWalk.cN_two_eighty` | partial |
+| [587](587.md) | `Selfridge.selfridge_conjecture` | partial |
+| [588](588.md) | `Selfridge.selfridge_seq_conjecture` | partial |
+| [589](589.md) | `SerreMultiplicityConjectures.intersectionMultiplicity_pos` | external-positive |
+| [590](590.md) | `SerreMultiplicityConjectures.intersectionMultiplicity_pos_quotient` | external-positive |
 | [591](591.md) | `SeymourSecondNeighborhoodConjecture.seymour_second_neighborhood_conjecture` | pending |
 | [592](592.md) | `ShubSmaleTauConjecture.shub_smale_tau_conjecture` | pending |
 | [593](593.md) | `SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture` | pending |
