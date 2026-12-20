@@ -55,6 +55,15 @@ lake exe cache get
 lake build
 ```
 
+### Documentation build
+
+The documentation build temporarily uses
+[`scripts/deduplicate_literate_docstrings.py`](./scripts/deduplicate_literate_docstrings.py)
+to remove identical duplicate declaration docstrings emitted by Verso for `to_additive`
+declarations. These duplicates cause HTML rendering to fail with duplicate search IDs.
+Remove this script and its workflow step once the pinned Verso version includes a fix
+and renders these declarations correctly without the workaround.
+
 ### Directory structure
 
 The directory structure is organised by the type of sources of the conjectures.
