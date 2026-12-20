@@ -61,7 +61,7 @@ theorem isPerfectPower_iff_factorization_gcd (n : ℕ) :
         apply Finset.dvd_gcd
         intro b _
         show m ∣ (m • k.factorization) b
-        simp only [Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul]
+        simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
         exact dvd_mul_right m _
       -- The gcd is positive because k has at least one prime factor with positive exponent
       have hp_in_support : p ∈ k.factorization.support := by
@@ -70,7 +70,7 @@ theorem isPerfectPower_iff_factorization_gcd (n : ℕ) :
       have h_gcd_pos : 0 < k.primeFactors.gcd (m • k.factorization) := by
         have h1 := Finset.gcd_dvd (f := (m • k.factorization)) hp
         have h_eq : (m • k.factorization) p = m * k.factorization p := by
-          simp only [Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul]
+          simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
         rw [h_eq] at h1
         have h_val_pos : 0 < m * k.factorization p := Nat.mul_pos (Nat.pos_of_ne_zero hm_pos) hp_exp_pos
         exact Nat.pos_of_dvd_of_pos h1 h_val_pos
