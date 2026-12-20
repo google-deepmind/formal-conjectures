@@ -198,11 +198,11 @@
 | [493](493.md) | `LocalUniformization.local_uniformization` | partial |
 | [494](494.md) | `LogRankConjecture.log_rank_conjecture` | partial |
 | [495](495.md) | `LonelyRunnerConjecture.lonely_runner_conjecture` | partial |
-| [496](496.md) | `LovaszConjecture.lovasz_conjecture` | pending |
-| [497](497.md) | `LovaszPlummerConjecture.sheehan_conjecture` | pending |
-| [498](498.md) | `LychrelNumbers.no_lychrel_numbers_base10` | pending |
-| [499](499.md) | `LychrelNumbers.isLychrel10_196` | pending |
-| [500](500.md) | `MagicSquares.exists_magic_square_squares` | pending |
+| [496](496.md) | `LovaszConjecture.lovasz_conjecture` | partial |
+| [497](497.md) | `LovaszPlummerConjecture.sheehan_conjecture` | partial |
+| [498](498.md) | `LychrelNumbers.no_lychrel_numbers_base10` | partial |
+| [499](499.md) | `LychrelNumbers.isLychrel10_196` | partial |
+| [500](500.md) | `MagicSquares.exists_magic_square_squares` | partial |
 | [501](501.md) | `MagicSquares.exists_semi_magic_square_cubes` | pending |
 | [502](502.md) | `Mahler32.mahler_conjecture` | pending |
 | [503](503.md) | `Mandelbrot.MLC` | pending |

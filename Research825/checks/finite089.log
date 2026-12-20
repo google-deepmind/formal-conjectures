@@ -1,0 +1,13 @@
+496 cyclic step sets 8177 full three-orbit lifts 8030 special pair size 60, cube size 64
+497 5 [0, 0, 0, 1]
+497 6 [0, 0, 0, 4]
+497 7 [0, 0, 0, 30]
+497 8 [0, 0, 8, 240]
+497 9 [0, 0, 57, 2259]
+497 10 [0, 0, 902, 22785]
+497 missed [0, 6, 14, 9, 12, 4, 10, 11, 13, 7, 8, 5, 2, 3, 15, 1]
+498 criterion checked 1..99999, five families through horizons 1..100
+498 guarded windows 3200 [(0, 0), (0, 1), (1, 0), (1, 1)]
+499 two-step overflows 1..99999 25
+499 checked through index 3000, digits 1268 growth 1265 outer sum five 82
+500 centers with >=4 offsets, eligible pairs, difference hits, sum hits [20806, 347561, 0, 0]

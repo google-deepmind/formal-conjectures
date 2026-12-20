@@ -135,6 +135,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 089](batches/089/README.md) · Five partial results including a delay estimate and a prime-power obstruction for the center of a magic square.
+
 [Batch 088](batches/088/README.md) · Five partial results. A strict five-eighths row threshold limits the number of distinct columns to rank plus two. For p = 3, the capped Littlewood constant at M = 28 is 3892/29525.
 
 [Batch 087](batches/087/README.md) · Four partial results and an external negative answer. OpenAI's cancellation theorem yields a nonlinearizable action for every dimension at least five.
