@@ -108,6 +108,8 @@ The following rows have an argument or counterexample. These results include rep
 | [467](catalog/Wikipedia/467.md) | external-positive | [The five-constant corollary includes π raised to e.](batches/083/467.md) |
 | [468](catalog/Wikipedia/468.md) | external-positive | [A rank-three application gives transcendence of π raised to π.](batches/083/468.md) |
 | [469](catalog/Wikipedia/469.md) | external-positive | [The natural logarithm of π cannot be rational under independence of e and π.](batches/083/469.md) |
+| [472](catalog/Wikipedia/472.md) | external-negative | [Fang and Bell give a two-sided Noetherian counterexample.](batches/084/472.md) |
+| [474](catalog/Wikipedia/474.md) | external-positive | [OpenAI covers n ≥ 2 and the existing dimension-one theorem completes the transfer.](batches/084/474.md) |
 | [475](catalog/Wikipedia/475.md) | external-negative | [The 2026 preprint supplies the group algebra. Lean verifies the deduction of a nontrivial idempotent from the stated triple.](Research/work-kaplansky/README.md) |
 | [668](catalog/WrittenOnTheWallII/668.md) | written-positive | [Induced trees and radius. Written reconstruction of the argument in JimmyHungX’s PR 8494.](Research/work-wall/WOW84.md) |
 | [669](catalog/WrittenOnTheWallII/669.md) | written-positive | [Compare the incidence graph of a maximum independent set with its complement in the vertex set.](Research/work-wall/WOW111.md) |
@@ -131,6 +133,8 @@ The following rows have an argument or counterexample. These results include rep
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 084](batches/084/README.md) · Fang and Bell refute the two-sided Jacobson statement. The released OpenAI Kakeya result covers n ≥ 2. Three questions remain partial, including a computer-assisted period bound of 176,251 for nontrivial Juggler cycles.
 
 [Batch 083](batches/083/README.md) · Five affirmative consequences of external work by OpenAI. A joint argument gives algebraic independence assuming the released Schanuel bound.
 

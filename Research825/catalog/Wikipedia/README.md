@@ -172,11 +172,11 @@
 | [467](467.md) | `Irrational.irrational_pi_to_e` | external-positive |
 | [468](468.md) | `Irrational.irrational_pi_to_pi` | external-positive |
 | [469](469.md) | `Irrational.irrational_ln_pi` | external-positive |
-| [470](470.md) | `Irrational.irrational_eulerMascheroniConstant` | pending |
-| [471](471.md) | `JacobianConjecture.jacobian_conjecture_two_variables` | pending |
-| [472](472.md) | `Jacobson.jacobson_conjecture` | pending |
-| [473](473.md) | `JugglerConjecture.juggler_conjecture` | pending |
-| [474](474.md) | `Kakeya.kakeya_set_conjecture` | pending |
+| [470](470.md) | `Irrational.irrational_eulerMascheroniConstant` | partial |
+| [471](471.md) | `JacobianConjecture.jacobian_conjecture_two_variables` | partial |
+| [472](472.md) | `Jacobson.jacobson_conjecture` | external-negative |
+| [473](473.md) | `JugglerConjecture.juggler_conjecture` | partial |
+| [474](474.md) | `Kakeya.kakeya_set_conjecture` | external-positive |
 | [475](475.md) | `Kaplansky.idempotent_conjecture` | external-negative |
 | [476](476.md) | `KeithNumber.keith_numbers_infinite` | pending |
 | [477](477.md) | `KummerVandiver.kummer_vandiver` | pending |

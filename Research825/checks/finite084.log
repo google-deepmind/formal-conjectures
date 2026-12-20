@@ -1,0 +1,24 @@
+470 2 floor of 10^6 * distance 155397 jump bits 3
+470 4 floor of 10^6 * distance 73411 jump bits 7
+470 8 floor of 10^6 * distance 138841 jump bits 10
+470 16 floor of 10^6 * distance 125992 jump bits 28
+470 32 floor of 10^6 * distance 6527 jump bits 43
+470 64 floor of 10^6 * distance 301717 jump bits 94
+470 128 floor of 10^6 * distance 299923 jump bits 180
+470 256 floor of 10^6 * distance 178614 jump bits 380
+470 512 floor of 10^6 * distance 273354 jump bits 737
+470 denominators excluded through 10^400
+471: degrees 25 34 mod 101 gcd degree 0
+471: degrees 25 34 mod 103 gcd degree 0
+471: degrees 25 34 mod 107 gcd degree 0
+472 triples, ring and radical sizes counted with multiplicity 14 1480 370
+473 N=5000000 maximum first drop 259 at 2693413
+473 first inconclusive length 50508 odd 31867
+474 exact affine comparisons 88488
+474 n 2 nonzero cost profiles 7775 equality 1
+474 n 3 nonzero cost profiles 7775 equality 1
+474 n 4 nonzero cost profiles 7775 equality 1
+474 n 5 nonzero cost profiles 7775 equality 1
+474 n 6 nonzero cost profiles 7775 equality 1
+474 n 7 nonzero cost profiles 7775 equality 1
+474 n 8 nonzero cost profiles 7775 equality 1
