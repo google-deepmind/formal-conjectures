@@ -80,10 +80,10 @@ theorem diagonal_sums_can_differ :
       omega
   refine ⟨fun n => if n ∈ A then 1 else 0, A, Set.infinite_range_of_injective hs.injective, ?_, ?_⟩
   · rintro _ ⟨i, rfl⟩
-    apply if_pos
+    apply ite_eq_left
     exact ⟨i + 1, by simp [pow_succ, mul_two]⟩
   · rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩ hne
-    apply if_neg
+    apply ite_eq_right
     rcases lt_trichotomy i j with h | rfl | h
     · exact sep i j h
     · exact (hne rfl).elim
