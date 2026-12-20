@@ -62,7 +62,7 @@ def allocationFiber (X : Set Plane) (u : Plane → ℝ) (q : Plane) : Set Plane 
   {x ∈ closure X | gradientWithin u (closure X) x = q}
 
 /-- The allocation fiber containing the type $x$ in the closed domain. -/
-def leaf (X : Set Plane) (u : Plane → ℝ) (x : Plane) : Set Plane :=
+noncomputable def leaf (X : Set Plane) (u : Plane → ℝ) (x : Plane) : Set Plane :=
   allocationFiber X u (gradientWithin u (closure X) x)
 
 /-- The customization region $\Omega_2$ consists of types in the closed domain that are the
