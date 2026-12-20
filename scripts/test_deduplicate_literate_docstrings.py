@@ -1,4 +1,10 @@
-"""Regression checks for repeated docstrings from `to_additive` declarations."""
+"""Regression checks for the temporary Verso duplicate-docstring workaround.
+
+The pinned exporter repeats docstrings for `to_additive` declarations, causing
+HTML rendering to fail with duplicate search IDs. Remove these tests together
+with `deduplicate_literate_docstrings.py` and its workflow step once the pinned
+Verso version renders these declarations correctly without the workaround.
+"""
 
 from copy import deepcopy
 from pathlib import Path

@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Remove repeated declaration docstrings emitted by the pinned Verso exporter."""
+"""Remove repeated declaration docstrings emitted by the pinned Verso exporter.
+
+This is a temporary workaround for duplicate docstrings from `to_additive`
+declarations, which cause HTML rendering to fail with duplicate search IDs.
+Remove this script, its regression tests, and its workflow step once the pinned
+Verso version renders these declarations correctly without the workaround.
+"""
 
 import argparse
 import json
