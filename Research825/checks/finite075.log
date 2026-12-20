@@ -1,0 +1,11 @@
+425: cutoff, power values, tall values, ordered hits 100000000 10491 616 10
+425: up to exchange [(1, 8, 9), (32, 49, 81), (128, 4913, 5041), (169, 343, 512), (243, 14641, 14884)]
+426 proved by trial division and proper divisors through 93 [3, 4, 5, 7, 11, 13, 17, 23, 29, 43, 47, 83]
+427 automatic Fibonacci congruences 300 base-two composite witnesses 282
+427 no inference of primality from remaining indices [7, 11, 13, 17, 23, 29, 43, 47, 83, 131, 137, 359, 431, 433, 449, 509, 569, 571]
+428/429 fence detector passed positive and negative controls
+428/429 S 1 1 subgroups {'intervals': 1, 'partition_checks': 1}
+428/429 S 2 2 subgroups {'intervals': 3, 'nontrivial_core': 1, 'partition_checks': 3}
+428/429 S 3 6 subgroups {'intervals': 15, 'nontrivial_core': 6, 'partition_checks': 15}
+428/429 S 4 30 subgroups {'intervals': 150, 'nontrivial_core': 66, 'partition_checks': 132}
+428/429 S 5 156 subgroups {'intervals': 1245, 'nontrivial_core': 459, 'partition_checks': 913}

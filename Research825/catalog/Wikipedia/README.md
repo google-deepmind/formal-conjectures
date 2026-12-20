@@ -127,11 +127,11 @@
 | [422](422.md) | `Fermat.infinite_fermat_primes` | partial |
 | [423](423.md) | `Fermat.infinite_fermat_composite` | partial |
 | [424](424.md) | `Fermat.exists_fermat_not_squarefree` | partial |
-| [425](425.md) | `FermatCatalanConjecture.fermat_catalan` | pending |
-| [426](426.md) | `FibonacciPrimes.fib_primes_infinite` | pending |
-| [427](427.md) | `FibonacciPrimes.fib_primes_infinite.variant` | pending |
-| [428](428.md) | `FiniteLatticeRepresentationProblem.finite_lattice_representation_problem` | pending |
-| [429](429.md) | `FiniteLatticeRepresentationProblem.finite_lattice_representation_problem.variants.upper_interval` | pending |
+| [425](425.md) | `FermatCatalanConjecture.fermat_catalan` | external-positive |
+| [426](426.md) | `FibonacciPrimes.fib_primes_infinite` | partial |
+| [427](427.md) | `FibonacciPrimes.fib_primes_infinite.variant` | partial |
+| [428](428.md) | `FiniteLatticeRepresentationProblem.finite_lattice_representation_problem` | external-negative |
+| [429](429.md) | `FiniteLatticeRepresentationProblem.finite_lattice_representation_problem.variants.upper_interval` | external-negative |
 | [430](430.md) | `Firoozbakht.firoozbakht_conjecture` | pending |
 | [431](431.md) | `FlintCooksonHills.cookson_hills_series_converges` | pending |
 | [432](432.md) | `FortuneConjecture.fortune_conjecture` | pending |

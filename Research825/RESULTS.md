@@ -95,6 +95,9 @@ The following rows have an argument or counterexample. These results include rep
 | [414](catalog/Wikipedia/414.md) | external-positive | [Asiryan v2 Theorem 1 reports irreducibility. Independent checks cover 39894 pairs and selected appendix identities.](batches/072/414.md) |
 | [417](catalog/Wikipedia/417.md) | external-positive | [OpenAI four exponentials theorem, independently checked by Sutherland.](batches/073/417.md) |
 | [418](catalog/Wikipedia/418.md) | external-positive | [OpenAI real-power corollary, also deduced from 417 by multiplicative independence.](batches/073/418.md) |
+| [425](catalog/Wikipedia/425.md) | external-positive | [OpenAI abc and Prizmic’s Fermat–Catalan application. Endpoint reduction at ε = 1/41.](batches/075/425.md) |
+| [428](catalog/Wikipedia/428.md) | external-negative | [OpenAI subgroup obstruction transferred to arbitrary closed intervals.](batches/075/428.md) |
+| [429](catalog/Wikipedia/429.md) | external-negative | [OpenAI Theorem 1.2 directly excludes the universal upper-interval claim.](batches/075/429.md) |
 | [475](catalog/Wikipedia/475.md) | external-negative | [The 2026 preprint supplies the group algebra. Lean verifies the deduction of a nontrivial idempotent from the stated triple.](Research/work-kaplansky/README.md) |
 | [668](catalog/WrittenOnTheWallII/668.md) | written-positive | [Induced trees and radius. Written reconstruction of the argument in JimmyHungX’s PR 8494.](Research/work-wall/WOW84.md) |
 | [669](catalog/WrittenOnTheWallII/669.md) | written-positive | [Compare the incidence graph of a maximum independent set with its complement in the vertex set.](Research/work-wall/WOW111.md) |
@@ -118,6 +121,8 @@ The following rows have an argument or counterexample. These results include rep
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 075](batches/075/README.md) · Three external answers across two mathematical results. Both Fibonacci targets remain partial.
 
 [Batch 074](batches/074/README.md) · A lift obstruction, a conditional exponent bound, two counting criteria and a square-divisor test. All five targets remain open here.
 
