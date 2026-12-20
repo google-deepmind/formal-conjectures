@@ -28,6 +28,8 @@ public import FormalConjecturesUtil
 
 open Cardinal Ordinal SimpleGraph
 
+universe u
+
 namespace Erdos1171
 
 /--
@@ -60,9 +62,37 @@ a witness for the `k`-color version yields one for any `j ≤ k`.
 -/
 @[category API, AMS 5]
 theorem mono_k {j k : ℕ} (hjk : j ≤ k)
-    (hk : OrdinalMultiColorRamsey (ω_ 1 ^ 2) (ω_ 1 * ω) 3 k) :
-    OrdinalMultiColorRamsey (ω_ 1 ^ 2) (ω_ 1 * ω) 3 j := by
-  sorry
+    (hk : OrdinalMultiColorRamsey.{u} (ω_ 1 ^ 2) (ω_ 1 * ω) 3 k) :
+    OrdinalMultiColorRamsey.{u} (ω_ 1 ^ 2) (ω_ 1 * ω) 3 j := by
+  intro col
+  let f : Fin (j + 1) → Fin (k + 1) := Fin.castLE (Nat.succ_le_succ hjk)
+  rcases hk (fun p => f (col p)) with ⟨A, hA, htype⟩ | ⟨i, A, hA, hcard⟩
+  · refine Or.inl ⟨A, fun x hx y hy hxy => ?_, htype⟩
+    have h1 := hA x hx y hy hxy
+    have h0 : f 0 = 0 := by simp [f]
+    exact Fin.castLE_injective _ (h1.trans h0.symm)
+  · have hne : ∃ x ∈ A, ∃ y ∈ A, x ≠ y := by
+      by_contra h
+      push Not at h
+      have hsub : A.Subsingleton := fun x hx y hy => h x hx y hy
+      have hle : #A ≤ 1 := Cardinal.mk_le_one_iff_set_subsingleton.mpr hsub
+      rw [hcard] at hle
+      norm_num at hle
+    obtain ⟨x₀, hx₀, y₀, hy₀, hxy₀⟩ := hne
+    have hkey := hA x₀ hx₀ y₀ hy₀ hxy₀
+    have hval : (col (s(x₀, y₀))).val = i.val + 1 := by
+      have hv := congrArg Fin.val hkey
+      simpa [f] using hv
+    have hlt : i.val < j := by
+      have := (col (s(x₀, y₀))).isLt
+      omega
+    refine Or.inr ⟨⟨i.val, hlt⟩, A, fun x hx y hy hxy => ?_, hcard⟩
+    have hx' := hA x hx y hy hxy
+    have hv := congrArg Fin.val hx'
+    simp [f] at hv
+    ext
+    simp
+    omega
 
 /- **Baumgartner under MA (currently deferred)** [Ba89b]: assuming a form of Martin's
 Axiom, the binary partition relation `ω₁·ω → (ω₁·ω, 3)²` holds. We omit the Lean
