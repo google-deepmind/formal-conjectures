@@ -238,11 +238,11 @@
 | [533](533.md) | `Oppermann.oppermann_conjecture.parts.ii` | partial |
 | [534](534.md) | `Oppermann.oppermann_conjecture` | partial |
 | [535](535.md) | `Oppermann.oppermann_conjecture.large_x` | partial |
-| [536](536.md) | `PalindromicPrime.infinitude_question` | pending |
-| [537](537.md) | `PebblingNumberConjecture.pebbling_number_conjecture` | pending |
-| [538](538.md) | `PellNumbers.infinite_pellNumber_primes` | pending |
-| [539](539.md) | `PerfectNumbers.infinitely_many_perfect` | pending |
-| [540](540.md) | `PerfectNumbers.infinitely_many_even_perfect` | pending |
+| [536](536.md) | `PalindromicPrime.infinitude_question` | partial |
+| [537](537.md) | `PebblingNumberConjecture.pebbling_number_conjecture` | external-negative |
+| [538](538.md) | `PellNumbers.infinite_pellNumber_primes` | partial |
+| [539](539.md) | `PerfectNumbers.infinitely_many_perfect` | partial |
+| [540](540.md) | `PerfectNumbers.infinitely_many_even_perfect` | partial |
 | [541](541.md) | `PerfectNumbers.odd_perfect_number_conjecture` | pending |
 | [542](542.md) | `PierpontPrime.infinitely_many_pierpont_primes` | pending |
 | [543](543.md) | `PollocksConjecture.pollock_tetrahedral` | pending |

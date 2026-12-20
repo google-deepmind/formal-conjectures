@@ -114,6 +114,7 @@ The following rows have an argument or counterexample. These results include rep
 | [490](catalog/Wikipedia/490.md) | external-negative | [OpenAI's affine cylinder gives counterexamples in all dimensions at least five.](batches/087/490.md) |
 | [512](catalog/Wikipedia/512.md) | external-negative | [GPT-6 Astra's constant-one disproof independently replayed and transferred in Lean.](batches/092/512.md) |
 | [530](catalog/Wikipedia/530.md) | external-positive | [Kızmaz and Xu report affirmative answers in preprints, without full independent replay here.](batches/095/530.md) |
+| [537](catalog/Wikipedia/537.md) | external-negative | [Appozai disproof independently replayed via Wildberger in Lean. Gu gives a different construction.](batches/097/537.md) |
 | [668](catalog/WrittenOnTheWallII/668.md) | written-positive | [Induced trees and radius. Written reconstruction of the argument in JimmyHungX’s PR 8494.](Research/work-wall/WOW84.md) |
 | [669](catalog/WrittenOnTheWallII/669.md) | written-positive | [Compare the incidence graph of a maximum independent set with its complement in the vertex set.](Research/work-wall/WOW111.md) |
 | [671](catalog/WrittenOnTheWallII/671.md) | written-positive | [Written proof of the indicated graph inequality. See also the independent audit.](Research/work-wall/Proofs.md) |
@@ -136,6 +137,8 @@ The following rows have an argument or counterexample. These results include rep
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 097](batches/097/README.md) · External negative answer for 537 and four partial results. A separate parameter calculation for the edge construction remains conditional.
 
 [Batch 096](batches/096/README.md) · A collision criterion for decimal normality, a short-window obstruction near squares and a bound on exceptional windows. All five targets remain open here.
 

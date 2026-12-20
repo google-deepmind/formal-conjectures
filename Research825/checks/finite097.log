@@ -1,0 +1,56 @@
+536 length, units, largest scaled error 5 241 1173
+536 prefix length, survivors through 199, guaranteed after any ten 1 92 110
+536 prefix length, survivors through 199, guaranteed after any ten 3 103 115
+536 prefix length, survivors through 199, guaranteed after any ten 6 97 118
+536 prefix length, survivors through 199, guaranteed after any ten 37 119 121
+536 length, units, largest scaled error 7 2423 10101
+536 prefix length, survivors through 199, guaranteed after any ten 1 1101 1192
+536 prefix length, survivors through 199, guaranteed after any ten 3 1073 1174
+536 prefix length, survivors through 199, guaranteed after any ten 6 1086 1137
+536 prefix length, survivors through 199, guaranteed after any ten 37 1054 1166
+536 length, units, largest scaled error 9 24241 80092
+536 prefix length, survivors through 199, guaranteed after any ten 1 10531 11875
+536 prefix length, survivors through 199, guaranteed after any ten 3 10778 11903
+536 prefix length, survivors through 199, guaranteed after any ten 6 11015 11734
+536 prefix length, survivors through 199, guaranteed after any ten 37 10421 11857
+536 one-digit center composite construction, symbolic prefix length 948143111799335760
+y,n,L,D 50000 5050000000 20200100100 40400200200
+lemma 5.2 minimum margin above 3y 25867600
+N < 2^ 10100050036
+538 prime index, F, witnesses 3 1 []
+538 prime index, F, witnesses 5 1 []
+538 prime index, F, witnesses 11 5 [(5, 2)]
+538 prime index, F, witnesses 13 5 [(5, 2)]
+538 prime index, F, witnesses 29 6727 [(7, 3), (31, 2)]
+538 prime index, F, witnesses 41 1318296 [(2, 23), (3, 2), (7, 2), (19, 2), (59, 2)]
+538 prime index, F, witnesses 53 65918153 [(7, 3), (79, 2), (199, 2), (599, 2)]
+538 prime index, F, witnesses 59 1311933175 [(5, 3), (7, 2), (29, 2), (31, 2), (269, 2)]
+538 prime index, F, witnesses 89 1068452946272424 [(2, 37), (3, 3), (23, 2), (31, 2), (41, 2), (43, 2), (199, 2), (5741, 2)]
+538 prime index, F, witnesses 97 25933964462572320 [(2, 19), (3, 2), (5, 2), (7, 2), (11, 2), (239, 2), (577, 2), (1153, 2), (1471, 2)]
+538 prime index, F, witnesses 101 22827562577843021 [(29, 2), (41, 2), (103, 2), (409, 2), (15607, 2), (29201, 2)]
+538 prime index, F, witnesses 167 50104745677711296814978741005 [(3, 3), (5, 2), (7, 2), (11, 2), (13, 2), (83, 2), (113, 2), (239, 2), (337, 2), (4663, 2), (45697, 2), (75937, 2)]
+538 prime index, F, witnesses 181 36835877679907735655650877802475 [(5, 2), (7, 2), (29, 2), (31, 2), (41, 2), (79, 2), (197, 2), (199, 2), (239, 2), (269, 2), (599, 2), (6481, 2), (238321, 2)]
+538 prime index, F, witnesses 191 11335960599992337552265854012605760 [(2, 31), (3, 2), (5, 2), (7, 2), (17, 2), (41, 2), (97, 2), (193, 2), (577, 2), (761, 2), (1153, 2), (9311, 2), (13729, 2), (665857, 2)]
+538 hits [2, 3, 5, 11, 13, 29, 41, 53, 59, 89, 97, 101, 167, 181, 191] rejected 80 small F [3, 5, 11, 13, 29, 41, 53, 59, 89, 97, 101, 167, 181, 191]
+539 k, solutions, states 1 [] {'prime': 1}
+539 k, solutions, states 2 [] {'prime': 2}
+539 k, solutions, states 3 [] {'prime': 15, 'exponent': 8, 'base': 8}
+539 k, solutions, states 4 [] {'prime': 1190, 'exponent': 724, 'base': 2758}
+540 p,k,v2(sigma(N)) 3 3 3
+540 p,k,v2(sigma(N)) 5 4 5
+540 p,k,v2(sigma(N)) 7 6 7
+540 p,k,v2(sigma(N)) 11 10 4
+540 p,k,v2(sigma(N)) 13 11 13
+540 p,k,v2(sigma(N)) 17 15 17
+540 p,k,v2(sigma(N)) 19 17 19
+540 p,k,v2(sigma(N)) 23 21 5
+540 p,k,v2(sigma(N)) 29 27 6
+540 p,k,v2(sigma(N)) 31 29 31
+540 p,k,v2(sigma(N)) 37 34 6
+540 p,k,v2(sigma(N)) 41 38 4
+540 p,k,v2(sigma(N)) 43 40 10
+540 p,k,v2(sigma(N)) 47 44 6
+540 p,k,v2(sigma(N)) 53 50 5
+540 p,k,v2(sigma(N)) 59 56 5
+540 p,k,v2(sigma(N)) 61 58 61
+540 even perfect exponents through 61 [2, 3, 5, 7, 13, 17, 19, 31, 61]

@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 20 December 2026
 
-**130 proposed answers** comprise 101 affirmative answers and 29 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 442 statements have partial results or first-pass notes. The remaining 253 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**131 proposed answers** comprise 101 affirmative answers and 30 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 446 statements have partial results or first-pass notes. The remaining 248 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 097 · Palindromic and Pell primes, graph pebbling and perfect numbers](batches/097/README.md) External negative answer for 537 and four partial results. A separate parameter calculation for the edge construction remains conditional.
 - [Batch 096 · Digits of π and primes near squares](batches/096/README.md) A collision criterion for decimal normality, a short-window obstruction near squares and a bound on exceptional windows. All five targets remain open here.
 - [Batch 095 · Mahler measures, differential operators, loops and p-groups](batches/095/README.md) Four partial advances and one external affirmative answer reported in preprints for 530.
 - [Batch 094 · Pair correlation, worm covers and Mahler measures](batches/094/README.md) Five partial results, including a one-sided reduction under RH and a sharp dilation certificate for one polygonal worm.
@@ -129,10 +130,10 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 32 | 0 |
 | [Other](catalog/Other/README.md) | 16 | 16 | 0 |
 | [Papers](catalog/Paper/README.md) | 82 | 82 | 0 |
-| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 233 | 132 |
+| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 238 | 127 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **572** | **253** |
+| **Total** | **825** | **577** | **248** |
 
 ## Reproduce
 

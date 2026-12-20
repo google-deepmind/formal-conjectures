@@ -1,0 +1,12 @@
+2026-12-20T18:24:37.0036972Z   ref: 952f7f06e4f2cf7b19f1e1f8e8947ba80430d05e
+2026-12-20T18:24:37.2887444Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 952f7f06e4f2cf7b19f1e1f8e8947ba80430d05e
+2026-12-20T18:24:37.4957994Z 952f7f06e4f2cf7b19f1e1f8e8947ba80430d05e
+2026-12-20T18:24:37.5063687Z [command]/usr/bin/git checkout --progress --force 952f7f06e4f2cf7b19f1e1f8e8947ba80430d05e
+2026-12-20T18:24:37.5233690Z 952f7f06e4f2cf7b19f1e1f8e8947ba80430d05e
+2026-12-20T18:26:12.7023838Z ✔ [2476/2478] Built Solution (867ms)
+2026-12-20T18:26:14.5192168Z 'PebblingNumberConjecture.pebbling_number_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-20T18:26:14.5193454Z 'PebblingNumberConjecture.bipartite_square_unbounded_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-20T18:26:14.5194583Z 'PebblingNumberConjecture.appozai_2026_bipartite_square_theorem' depends on axioms: [propext,
+2026-12-20T18:26:14.5196366Z  Classical.choice,
+2026-12-20T18:26:14.5196999Z  Quot.sound]
+2026-12-20T18:26:14.5197756Z 'PebblingNumberConjecture.pebblingNumber_mem_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+Matching declaration def PebbleDistribution
+Matching declaration def NumberOfPebbles [Fintype V] :
+Matching declaration def IsPebblingMove
+Matching declaration inductive PebblePath {α : Type}
+Matching declaration def ExistsPebblePath {α : Type}
+Matching declaration def IsReachable
+Matching declaration noncomputable def PebblingNumber [Fintype V]
+Matched negation of the universal closure. Least excess coefficient = 4718592.
