@@ -159,7 +159,8 @@ theorem woodall_conjecture.variants.source_sink_connected {V : Type} [Fintype V]
 every directed cut in at least two arcs such that $S$ does not contain two disjoint dijoins
 [Sc80]; see also [CEKSS16]. Schrijver's example has no parallel arcs after subdividing each arc
 and putting both halves of each arc of $S$ into the new set. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000154"]
 theorem woodall_conjecture.variants.edmonds_giles_false :
     ∃ (V : Type) (_ : Fintype V) (G : Digraph V) (S : Set (V × V)),
       (∀ e ∈ S, G.Adj e.1 e.2) ∧ (∀ X, IsDicutShore G X → 2 ≤ (S ∩ outArcs G X).ncard) ∧
