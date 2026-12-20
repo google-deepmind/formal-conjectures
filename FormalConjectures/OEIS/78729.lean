@@ -73,6 +73,18 @@ theorem a_3 : a 3 = 2 := by
     decide +native
   · exact (h ⟨2, by decide +native⟩).elim
 
+/-- At length four, the product plus one is a square and hence never prime. -/
+@[category test, AMS 11]
+theorem a_4 : a 4 = 0 := by
+  rw [a]
+  split_ifs with h <;> try rfl
+  obtain ⟨k, _, hk⟩ := h
+  have hs : (∏ i ∈ Finset.range 4, (k + i + 1)) + 1 = (k ^ 2 + 5 * k + 5) ^ 2 := by
+    simp only [Finset.prod_range_succ, Finset.prod_range_zero]
+    ring
+  rw [hs] at hk
+  exact (Nat.Prime.not_prime_pow (by decide : 2 ≤ 2) hk).elim
+
 /-- Value of the sequence `a` at 5. -/
 @[category test, AMS 11]
 theorem a_5 : a 5 = 2 := by

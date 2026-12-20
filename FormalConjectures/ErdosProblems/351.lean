@@ -47,6 +47,7 @@ def IsStronglyComplete {α : Type*} [Semiring α] (A : Set α) : Prop :=
 /-- The predicate that the rational polynomial `P` has a complete image. -/
 def HasCompleteImage (P : ℚ[X]) : Prop := IsStronglyComplete (imageSet P)
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $p(x) \in \mathbb{Q}[x]$ be a non-constant rational polynomial with positive leading
 coefficient. Is it true that $$A=\{ p(n)+1/n : n \in \mathbb{N}\}$$ is strongly complete,
@@ -65,7 +66,8 @@ is strongly complete, in the sense that, for any finite set $B$,
 $$\left\{\sum_{a \in X} a : X \subseteq A \setminus B, X \textrm{ is finite}\right\}$$
 contains all sufficiently large integers.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
 protected theorem erdos_351.variants.X : HasCompleteImage X := by
   sorry
 
@@ -74,7 +76,8 @@ $$A=\{ p(n)+1/n : n \in \mathbb{N}\}$$
 is strongly complete, in the sense that, for any finite set $B$,
 $$\left\{\sum_{a \in X} a : X \subseteq A \setminus B, X \textrm{ is finite}\right\}$$
 contains all sufficiently large integers. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
 theorem erdos_351.variants.X_sq : HasCompleteImage (X ^ 2) := by
   sorry
 

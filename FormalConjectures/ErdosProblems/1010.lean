@@ -37,6 +37,7 @@ open SimpleGraph
 namespace Erdos1010
 
 open scoped Classical in
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $t<\lfloor n/2\rfloor$. Does every graph on $n$ vertices with $\lfloor n^2/4\rfloor+t$ edges
 contain at least $t\lfloor n/2\rfloor$ triangles?
@@ -60,7 +61,9 @@ open scoped Classical in
 Rademacher proved that every graph on $n$ vertices with $\lfloor n^2/4\rfloor+1$ edges contains at
 least $\lfloor n/2\rfloor$ triangles.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000084"]
 theorem erdos_1010.variants.rademacher : ∀ n : ℕ, ∀ G : SimpleGraph (Fin n),
     G.edgeFinset.card = n ^ 2 / 4 + 1 → n / 2 ≤ (G.cliqueFinset 3).card := by
   sorry
@@ -70,7 +73,8 @@ open scoped Classical in
 Erdős [Er62d] proved that every graph on $n$ vertices with $\lfloor n^2/4\rfloor+t$ edges contains
 at least $t\lfloor n/2\rfloor$ triangles, for all $t<cn$, for some constant $c>0$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 theorem erdos_1010.variants.erdos : ∃ c : ℝ, 0 < c ∧ ∀ n t : ℕ, t < c * n →
     ∀ G : SimpleGraph (Fin n), G.edgeFinset.card = n ^ 2 / 4 + t →
       t * (n / 2) ≤ (G.cliqueFinset 3).card := by

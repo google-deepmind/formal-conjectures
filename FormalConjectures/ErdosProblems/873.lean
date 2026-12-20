@@ -52,7 +52,8 @@ The paper states (2), (3), and then conjectures an all-X strengthening of (3).
 -/
 
 /-- The upper bound (2). -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_873.variants.triple_upper_bound :
     ∃ C : ℝ, 0 < C ∧
       ∀ (a : ℕ → ℕ), 0 < a 0 → StrictMono a →
@@ -62,7 +63,8 @@ theorem erdos_873.variants.triple_upper_bound :
   sorry
 
 /-- The infinitely-often lower bound (3). -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_873.variants.triple_lower_bound_infinitely_often :
     ∃ (a : ℕ → ℕ) (c : ℝ),
       0 < a 0 ∧ StrictMono a ∧ 0 < c ∧
@@ -70,6 +72,7 @@ theorem erdos_873.variants.triple_lower_bound_infinitely_often :
           (c * X ^ (1 / 3 : ℝ) * Real.log X).toEReal ≤ (F a X 3 : EReal) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- There may be a sequence for which the lower bound in (3) holds for every $X$, that is, for
 all sufficiently large $X$ rather than only for infinitely many $X$. (Asking it for every
 $X > 0$ fails trivially: the lcm of three distinct positive integers is at least $4$, so

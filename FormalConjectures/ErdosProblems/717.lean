@@ -106,6 +106,7 @@ theorem one_le_cliqueSubdivisionNumber {V : Type*} [Fintype V] [Nonempty V]
     (G : SimpleGraph V) : 1 ≤ cliqueSubdivisionNumber G :=
   le_cliqueSubdivisionNumber (containsCliqueSubdivision_one G (Classical.choice inferInstance))
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $G$ be a graph on $n$ vertices with chromatic number $\chi(G)$ and let $\sigma(G)$ be the
 maximal $k$ such that $G$ contains a subdivision of $K_k$. Is it true that
@@ -132,7 +133,8 @@ $$\chi(G) \gg \frac{n^{1/2}}{\log n}\sigma(G).$$
 As in [ErFa81, p. 141], "almost all" means all but $o(2^{\binom{n}{2}})$ labelled graphs on $n$
 vertices.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000047"]
 theorem erdos_717.variants.erdos_fajtlowicz :
     ∃ C : ℝ, 0 < C ∧
       Tendsto (fun n : ℕ =>
