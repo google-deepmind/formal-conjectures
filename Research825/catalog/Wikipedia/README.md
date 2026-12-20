@@ -318,11 +318,11 @@
 | [613](613.md) | `PolyTime.isPolyTime_squareRootSumTwoSided` | partial |
 | [614](614.md) | `StableFieldConjecture.stable_field_conjecture` | partial |
 | [615](615.md) | `SteinerSystems.large_steiner_systems` | partial |
-| [616](616.md) | `SternPrime.stern_primes_finite` | pending |
-| [617](617.md) | `SternPrime.isSternPrime_iff` | pending |
-| [618](618.md) | `SumnerUniversalTournamentConjecture.sumner_conjecture` | pending |
-| [619](619.md) | `SumOfThreeCubes.isSumOfThreeCubes_iff_mod_9` | pending |
-| [620](620.md) | `Superperfect.twoFivePerfect` | pending |
+| [616](616.md) | `SternPrime.stern_primes_finite` | partial |
+| [617](617.md) | `SternPrime.isSternPrime_iff` | partial |
+| [618](618.md) | `SumnerUniversalTournamentConjecture.sumner_conjecture` | external-positive |
+| [619](619.md) | `SumOfThreeCubes.isSumOfThreeCubes_iff_mod_9` | partial |
+| [620](620.md) | `Superperfect.twoFivePerfect` | partial |
 | [621](621.md) | `TarskiExponentialFunctionProblem.tarski_exponential_function_problem` | pending |
 | [622](622.md) | `Taxicab.taxicab_for_5_2_2` | pending |
 | [623](623.md) | `Taxicab.taxicab_for_5_2_n` | pending |

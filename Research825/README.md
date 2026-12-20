@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 21 December 2026
 
-**150 proposed answers** comprise 116 affirmative answers and 34 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 502 statements have partial results or first-pass notes. The remaining 173 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**151 proposed answers** comprise 117 affirmative answers and 34 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 506 statements have partial results or first-pass notes. The remaining 168 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 113 · Stern witnesses, tournaments and divisor sums](batches/113/README.md) A reported external Lean proof for Sumner's conjecture, obstructions to short Stern searches, local solubility for three cubes and two exclusions for (2,5)-perfect numbers.
 - [Batch 112 · Circle packing, radical comparisons, stable fields and Steiner systems](batches/112/README.md) One external packing value and four partial results.
 - [Batch 111 · Friendly numbers, sparse rulers and packing](batches/111/README.md) Two external exact values for squares and three partial results.
 - [Batch 110 · Skewes, small modules, Smith pairs, snakes and friends](batches/110/README.md) One external negative manuscript and four partial results.
@@ -145,10 +146,10 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 32 | 0 |
 | [Other](catalog/Other/README.md) | 16 | 16 | 0 |
 | [Papers](catalog/Paper/README.md) | 82 | 82 | 0 |
-| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 313 | 52 |
+| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 318 | 47 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **652** | **173** |
+| **Total** | **825** | **657** | **168** |
 
 ## Reproduce
 
