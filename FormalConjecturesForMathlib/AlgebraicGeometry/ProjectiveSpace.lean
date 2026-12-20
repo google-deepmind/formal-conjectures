@@ -41,3 +41,8 @@ noncomputable def ProjectiveSpace : Scheme.{max u v} :=
 
 /-- `ℙ(n; S)` is the affine `S` indexed by `n` -/
 scoped [AlgebraicGeometry] notation "ℙ("n"; "S")" => ProjectiveSpace n S
+
+/-- The structural morphism from projective space to its base scheme. -/
+noncomputable def AlgebraicGeometry.ProjectiveSpace.toBase : ℙ(n; S) ⟶ S := by
+  unfold ProjectiveSpace
+  exact pullback.fst _ _
