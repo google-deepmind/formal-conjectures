@@ -1,0 +1,12 @@
+482 2 eligible, single2, pair2, singlePool, pairPool [0, 0, 0, 0, 0] example None
+482 4 eligible, single2, pair2, singlePool, pairPool [2, 0, 2, 2, 2] example None
+482 6 eligible, single2, pair2, singlePool, pairPool [12, 0, 10, 6, 10] example (-1, -1, 0)
+482 8 eligible, single2, pair2, singlePool, pairPool [38, 0, 24, 18, 34] example (-1, -1, -1, 0)
+482 10 eligible, single2, pair2, singlePool, pairPool [130, 0, 56, 38, 92] example (-1, -1, -1, 1, 1)
+uncertified 2 0 []
+uncertified 4 0 []
+uncertified 6 0 []
+uncertified 8 0 []
+uncertified 10 2 [(-1, 0, 1, -1, 1), (1, 0, -1, -1, -1)]
+minimum signed test (-1, 0, 1, -1, 1) -13481789
+minimum signed test (1, 0, -1, -1, -1) -13481789

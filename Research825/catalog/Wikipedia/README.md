@@ -183,11 +183,11 @@
 | [478](478.md) | `LanderParkinSelfridge.lander_parkin_selfridge` | partial |
 | [479](479.md) | `LanderParkinSelfridge.lander_parkin_selfridge.variants.five_three` | partial |
 | [480](480.md) | `LegendreConjecture.legendre_conjecture` | partial |
-| [481](481.md) | `LegendreConjecture.legendre_conjecture.large_n` | pending |
-| [482](482.md) | `LehmerMahlerMeasureProblem.lehmer_mahler_measure_problem` | pending |
-| [483](483.md) | `LehmerMahlerMeasureProblem.lehmer_mahler_measure_problem.variants.best` | pending |
-| [484](484.md) | `LehmerTotient.lehmer_totient` | pending |
-| [485](485.md) | `LeinsterGroup.infinitely_many_leinster_groups` | pending |
+| [481](481.md) | `LegendreConjecture.legendre_conjecture.large_n` | partial |
+| [482](482.md) | `LehmerMahlerMeasureProblem.lehmer_mahler_measure_problem` | partial |
+| [483](483.md) | `LehmerMahlerMeasureProblem.lehmer_mahler_measure_problem.variants.best` | partial |
+| [484](484.md) | `LehmerTotient.lehmer_totient` | partial |
+| [485](485.md) | `LeinsterGroup.infinitely_many_leinster_groups` | partial |
 | [486](486.md) | `Lemoine.lemoine_conjecture` | pending |
 | [487](487.md) | `Lemoine.lemoine_conjecture_extension` | pending |
 | [488](488.md) | `LinearArboricityConjecture.linear_arboricity_conjecture` | pending |

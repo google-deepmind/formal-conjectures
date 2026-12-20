@@ -134,6 +134,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 086](batches/086/README.md) · Five partial results. The combined resultant and sign tests put all 182 eligible small polynomials above 7/6. The affine group family has exactly two possible orders.
+
 [Batch 085](batches/085/README.md) · Five partial results. A paper counting argument implies that the reciprocal series of Keith numbers converges in every fixed base. Infinitude in base ten remains unresolved.
 
 [Batch 084](batches/084/README.md) · Fang and Bell refute the two-sided Jacobson statement. The released OpenAI Kakeya result covers n ≥ 2. Three questions remain partial, including a computer-assisted period bound of 176,251 for nontrivial Juggler cycles.
