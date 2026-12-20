@@ -228,11 +228,11 @@
 | [523](523.md) | `MoserWorm.mosers_worm_problem` | partial |
 | [524](524.md) | `MoserWorm.convex_mosers_worm_problem` | partial |
 | [525](525.md) | `MultivariableMahlerMeasure.boyd_mahler_measure_set_closed_conjecture` | partial |
-| [526](526.md) | `MultivariableMahlerMeasure.boyd_mahler_measure_strict_hierarchy_conjecture` | pending |
-| [527](527.md) | `NakaiConjecture.nakai_conjecture` | pending |
-| [528](528.md) | `NiemenmaaConjecture.niemenmaa_conjecture` | pending |
-| [529](529.md) | `NiemenmaaConjecture.abelian_inner_mapping_class_gt_three` | pending |
-| [530](530.md) | `NonInnerAutomorphism.berkovich_non_inner_automorphism_order_p` | pending |
+| [526](526.md) | `MultivariableMahlerMeasure.boyd_mahler_measure_strict_hierarchy_conjecture` | partial |
+| [527](527.md) | `NakaiConjecture.nakai_conjecture` | partial |
+| [528](528.md) | `NiemenmaaConjecture.niemenmaa_conjecture` | partial |
+| [529](529.md) | `NiemenmaaConjecture.abelian_inner_mapping_class_gt_three` | partial |
+| [530](530.md) | `NonInnerAutomorphism.berkovich_non_inner_automorphism_order_p` | external-positive |
 | [531](531.md) | `NormalNumber.pi_normal_base_ten` | pending |
 | [532](532.md) | `Oppermann.oppermann_conjecture.parts.i` | pending |
 | [533](533.md) | `Oppermann.oppermann_conjecture.parts.ii` | pending |

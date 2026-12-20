@@ -1,0 +1,34 @@
+526 dimension, radix, shortest length, first contribution denominator bits 2 1 2 5
+526 dimension, radix, shortest length, first contribution denominator bits 2 2 3 7
+526 dimension, radix, shortest length, first contribution denominator bits 2 3 4 10
+526 dimension, radix, shortest length, first contribution denominator bits 3 1 3 9
+526 dimension, radix, shortest length, first contribution denominator bits 3 2 7 20
+526 dimension, radix, shortest length, first contribution denominator bits 3 3 13 37
+526 dimension, radix, shortest length, first contribution denominator bits 4 1 4 12
+526 dimension, radix, shortest length, first contribution denominator bits 4 2 15 45
+526 dimension, radix, shortest length, first contribution denominator bits 4 3 40 127
+526 dimension, radix, shortest length, first contribution denominator bits 5 1 5 18
+526 dimension, radix, shortest length, first contribution denominator bits 5 2 31 104
+526 dimension, radix, shortest length, first contribution denominator bits 5 3 121 416
+526 dimension, radix, shortest length, first contribution denominator bits 6 1 6 23
+526 dimension, radix, shortest length, first contribution denominator bits 6 2 63 230
+526 dimension, radix, shortest length, first contribution denominator bits 6 3 364 1340
+526 checked 729 maps
+527 escape operators and input monomials 2044 1280736
+527 order-raising composition checks 30891
+528 order, table count, (inner order,center order):count 1 1 [((1, 1), 1)]
+528 order, table count, (inner order,center order):count 2 1 [((1, 1), 1)]
+528 order, table count, (inner order,center order):count 3 1 [((1, 1), 1)]
+528 order, table count, (inner order,center order):count 4 4 [((1, 1), 4)]
+528 order, table count, (inner order,center order):count 5 56 [((1, 1), 6), ((24, 1), 50)]
+528 order, table count, (inner order,center order):count 6 9408 [((1, 1), 60), ((4, 4), 180), ((6, 1), 180), ((12, 2), 240), ((60, 1), 36), ((120, 1), 8712)]
+529 t, generators, rows, rank, detects no residual defect 0 120 2934 36 True
+529 t, generators, rows, rank, detects no residual defect 2 120 2934 36 True
+530 p, E rank, Q order, group size, action 3 3 3 81 (1, 2, 0)
+530 p, E rank, Q order, group size, action 2 4 4 64 (1, 2, 3, 0)
+530 p, E rank, Q order, group size, action 2 3 2 16 (1, 0, 2)
+530 p, E rank, Q order, group size, action 2 4 2 32 (1, 0, 3, 2)
+530 p, E rank, Q order, group size, action 2 2 4 16 (1, 0)
+530 D8 automorphisms, noninner, outer involutions, outer order four with inner square 8 4 2 2
+530 nonsplit group size and generator lifts 16 8
+530 nonsplit group size and generator lifts 243 81
