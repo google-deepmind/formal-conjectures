@@ -63,7 +63,9 @@ theorem erdos_285 :
 /--
 It is trivial that $f(k)\geq (1 + o(1)) \frac{e}{e - 1}k$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000002"]
 theorem erdos_285.variants.lb (f : ℕ → ℕ)
     (S : Set ℕ)
     (hS : S = {k | ∃ (n : Fin k.succ → ℕ), StrictMono n ∧ 0 ∉ Set.range n ∧

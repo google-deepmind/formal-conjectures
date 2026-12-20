@@ -66,7 +66,8 @@ is strongly complete, in the sense that, for any finite set $B$,
 $$\left\{\sum_{a \in X} a : X \subseteq A \setminus B, X \textrm{ is finite}\right\}$$
 contains all sufficiently large integers.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
 protected theorem erdos_351.variants.X : HasCompleteImage X := by
   sorry
 
@@ -75,7 +76,8 @@ $$A=\{ p(n)+1/n : n \in \mathbb{N}\}$$
 is strongly complete, in the sense that, for any finite set $B$,
 $$\left\{\sum_{a \in X} a : X \subseteq A \setminus B, X \textrm{ is finite}\right\}$$
 contains all sufficiently large integers. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
 theorem erdos_351.variants.X_sq : HasCompleteImage (X ^ 2) := by
   sorry
 

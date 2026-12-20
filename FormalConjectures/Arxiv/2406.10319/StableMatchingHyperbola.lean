@@ -58,8 +58,12 @@ formulation. For each fixed $0<\delta<1$, compare probabilities at distance at l
 $\delta\min(p_*(n),1-p_*(n))$ from the threshold. The relative margin keeps both comparison
 ranges nonempty. On the upper range, the event holds with high probability uniformly at every
 positive tolerance. On the lower range, it fails with high probability uniformly at one positive
-tolerance for each $\delta$. -/
-@[category research open, AMS 5 60]
+tolerance for each $\delta$.
+
+This formulation has a Lean proof, linked below. A written proof of the same formulation was
+posted earlier by Yi Yu ([Zenodo](https://zenodo.org/records/24889417)). -/
+@[category research solved, AMS 5 60, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000033"]
 theorem pittel_hyperbola_threshold :
     ∃ pStar : ℕ → Set.Ioo (0 : ℝ) 1,
       let d (n : ℕ) := min (pStar n : ℝ) (1 - (pStar n : ℝ))

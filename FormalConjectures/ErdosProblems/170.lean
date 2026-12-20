@@ -70,7 +70,8 @@ noncomputable abbrev upper_bound := √3
 /-- The existence of the limit has been proved by Erdős and Gál [ErGa48].
 The lower bound has been proven by Leech [Le56], who refined an argument of Rédei and Rényi.
 The upper bound is due to Wichmann [Wi63]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 lemma erdos170.existing_bounds :
   ∃ x ∈ Set.Icc lower_bound upper_bound,
     Filter.Tendsto (fun N => F N / √N) Filter.atTop (𝓝 x) := by sorry

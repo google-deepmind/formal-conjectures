@@ -54,18 +54,61 @@ def Erdos261InfiniteRepresentation (x : ℚ) (a : ℕ → ℕ) : Prop :=
 $$\frac{n}{2^n} = \sum_{n < k \le n + m} \frac{k}{2^k}.$$
 
 This construction is due to Borwein and Loring [BoLo90]. -/
-@[category textbook, AMS 11, formal_proof using lean4 at "https://github.com/linrock/math-proofs/blob/b53791ff6294b4b90e3653970367f127a52fd16e/erdos-261/Solution.lean#L73"]
-theorem erdos_261.variants.borwein_loring (m : ℕ) (hm : 0 < m) :
+@[category textbook, AMS 11]
+theorem erdos_261.variants.borwein_loring (m : ℕ) (_hm : 0 < m) :
     let n := 2 ^ (m + 1) - m - 2
     n / (2 ^ n : ℚ) = ∑ k ∈ Finset.Ioc n (n + m), k / (2 ^ k : ℚ) := by
-  sorry
+  intro n
+  have hsum (b : ℕ) (hb : n ≤ b) :
+      (∑ k ∈ Finset.Ioc n b, (k : ℚ) / 2 ^ k) =
+        ((n : ℚ) + 2) / 2 ^ n - ((b : ℚ) + 2) / 2 ^ b := by
+    induction b, hb using Nat.le_induction with
+    | base => simp
+    | succ b hb ih =>
+      rw [Finset.sum_Ioc_succ_top hb, ih]
+      simp only [Nat.cast_add, Nat.cast_one, pow_succ]
+      field_simp
+      ring
+  have hn : n + m + 2 = 2 ^ (m + 1) := by
+    have : m + 1 < 2 ^ (m + 1) := Nat.lt_two_pow_self
+    dsimp only [n]
+    omega
+  have hq : (↑(n + m) : ℚ) + 2 = 2 ^ (m + 1) := by exact_mod_cast hn
+  rw [hsum _ (Nat.le_add_right n m), hq, pow_add (2 : ℚ) n m, pow_succ (2 : ℚ) m]
+  field_simp
+  ring
 
 /-- The Borwein--Loring construction gives the required property when $m \ge 2$. This lower
 bound ensures that the representation contains at least two terms. -/
-@[category textbook, AMS 11, formal_proof using lean4 at "https://github.com/linrock/math-proofs/blob/b53791ff6294b4b90e3653970367f127a52fd16e/erdos-261/Solution.lean#L78"]
+@[category textbook, AMS 11]
 theorem erdos_261.variants.borwein_loring_property (m : ℕ) (hm : 2 ≤ m) :
     Erdos261Prop (2 ^ (m + 1) - m - 2) := by
-  sorry
+  let n : ℕ := 2 ^ (m + 1) - m - 2
+  refine ⟨m, hm, fun i => n + i.val + 1, ?_, ?_, ?_⟩
+  · intro i j h
+    exact Fin.ext (Nat.add_left_cancel (Nat.succ.inj h))
+  · intro _
+    exact Nat.succ_pos _
+  · have hn : n + m + 2 = 2 ^ (m + 1) := by
+      have := Nat.lt_two_pow_self (n := m + 1)
+      dsimp only [n]
+      omega
+    let f (k : ℕ) : ℚ := ((k : ℚ) + 2) / 2 ^ k
+    calc
+      (n : ℚ) / 2 ^ n = f n - f (n + m) := by
+        have h : (n : ℚ) + m + 2 = (2 : ℚ) ^ (m + 1) := by exact_mod_cast hn
+        simp only [f, Nat.cast_add, h, pow_add, pow_one]
+        field_simp
+        ring
+      _ = ∑ k ∈ Finset.range m, (f (n + k) - f (n + k + 1)) :=
+        (Finset.sum_range_sub' (fun k => f (n + k)) m).symm
+      _ = _ := by
+        rw [← Fin.sum_univ_eq_sum_range]
+        apply Finset.sum_congr rfl
+        intro i _
+        simp only [f, Nat.cast_add, Nat.cast_one, pow_succ]
+        field_simp
+        ring
 
 set_option linter.style.formal_proof_palomar false in
 /-- Are there infinitely many positive integers $n$ such that there exist some $t \ge 2$ and
@@ -73,14 +116,18 @@ distinct integers $a_1, \ldots, a_t \ge 1$ satisfying
 $$\frac{n}{2^n} = \sum_{1 \le k \le t} \frac{a_k}{2^{a_k}}?$$
 
 In [Er88c], Erdős notes that Cusick had a simple proof that infinitely many such $n$ exist. -/
-@[category research solved, question, AMS 11, formal_proof using lean4 at "https://github.com/anatoliiohorodnyk/lean-fc-proofs/blob/5da9642575b26c2c816a49bcb56b33fed5456619/Proofs/T_Erdos261_erdos_261_parts_i.lean#L102"]
+@[category research solved, question, AMS 11, formal_proof using lean4 at "https://github.com/anatoliiohorodnyk/lean-fc-proofs/blob/5da9642575b26c2c816a49bcb56b33fed5456619/Proofs/T_Erdos261_erdos_261_parts_i.lean#L102",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-11-000016"]
 theorem erdos_261.parts.i : {n : ℕ | 0 < n ∧ Erdos261Prop n}.Infinite := by
   sorry
 
 set_option linter.style.formal_proof_palomar false in
 /-- Tengely, Ulas, and Zygadlo [TUZ20] verified that every positive integer $n \le 10000$ has
 the required property. -/
-@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/linrock/math-proofs/blob/b53791ff6294b4b90e3653970367f127a52fd16e/erdos-261/Solution.lean#L85"]
+@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/linrock/math-proofs/blob/b53791ff6294b4b90e3653970367f127a52fd16e/erdos-261/Solution.lean#L85",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-11-000016"]
 theorem erdos_261.variants.le_10000 {n : ℕ} (hn_pos : 0 < n) (hn : n ≤ 10000) :
     Erdos261Prop n := by
   sorry

@@ -98,11 +98,12 @@ theorem erdos_394.variants.hall_bound :
 /--
 Erdős and Hall conjecture that the sum is $o(x^2/(\log x)^c)$ for any $c<\log 2$.
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000005&version=1"]
 theorem erdos_394.variants.hall_conjecture :
-    ∀ c < Real.log 2, (fun x ↦ ∑ n ∈ Icc 1 ⌊x⌋₊,
+    ¬ (∀ c < Real.log 2, (fun x ↦ ∑ n ∈ Icc 1 ⌊x⌋₊,
     (t 2 n : ℝ)) =o[atTop]
-    (fun x ↦ x ^ 2 / (Real.log x) ^ c) := by
+    (fun x ↦ x ^ 2 / (Real.log x) ^ c)) := by
   sorry
 
 /--
