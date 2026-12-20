@@ -16,7 +16,7 @@ limitations under the License.
 
 import Mathlib
 
-open Filter Topology SimpleGraph Classical
+open Filter Topology SimpleGraph
 
 namespace Erdos574
 
@@ -31,6 +31,7 @@ def HasCyc (ℓ : ℕ) (G : SimpleGraph V) : Prop :=
 def CycFree (F : Set ℕ) (G : SimpleGraph V) : Prop :=
   ∀ ℓ ∈ F, 3 ≤ ℓ → ¬ HasCyc ℓ G
 
+open Classical in
 noncomputable def ex (n : ℕ) (F : Set ℕ) : ℕ :=
   sSup {m : ℕ | ∃ G : SimpleGraph (Fin n), CycFree F G ∧ Fintype.card G.edgeSet = m}
 
@@ -40,12 +41,14 @@ end Definitions
 
 section TuranProperties
 
+open Classical in
 lemma ex_bddAbove (n : ℕ) (F : Set ℕ) :
     BddAbove {m : ℕ | ∃ G : SimpleGraph (Fin n), CycFree F G ∧ Fintype.card G.edgeSet = m} := by
   refine ⟨Fintype.card (Sym2 (Fin n)), ?_⟩
   rintro m ⟨G, _, rfl⟩
   exact Fintype.card_subtype_le _
 
+open Classical in
 lemma le_ex {n : ℕ} {F : Set ℕ} {G : SimpleGraph (Fin n)} (hG : CycFree F G) :
     Fintype.card G.edgeSet ≤ ex n F :=
   le_csSup (ex_bddAbove n F) ⟨G, hG, rfl⟩
