@@ -20,10 +20,7 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 212
 
-*References:*
-- [erdosproblems.com/212](https://www.erdosproblems.com/212)
-- [De26] A. Desai, *On Rational Distance Sets in Euclidean Space (Erdos Problem 212)*,
-  [arXiv:2612.20755](https://arxiv.org/abs/2612.20755).
+*Reference:* [erdosproblems.com/212](https://www.erdosproblems.com/212)
 -/
 
 @[expose] public section
@@ -33,9 +30,6 @@ namespace Erdos212
 /--
 Is there a dense subset of ℝ^2 such that all pairwise distances
 are rational?
-
-In a preprint, Desai [De26, Corollary 1.3] reports a negative answer using OpenAI's
-announced proof of the strong Bombieri–Lang conjecture.
 -/
 @[category research open, question, AMS 52]
 theorem erdos_212 :
