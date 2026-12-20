@@ -282,7 +282,7 @@ theorem erdos_18a_of_erdos_18c (h : type_of% erdos_18c) : type_of% erdos_18a := 
   have hn' : 1 ≤ (n : ℝ) := by exact_mod_cast hn₁
   have he : exp n < (n.factorial : ℝ) := by
     have hp : (0 : ℝ) < n.factorial := by exact_mod_cast n.factorial_pos
-    simpa only [← Real.exp_nat_mul, mul_one] using (div_lt_one hp).mp hfact
+    simpa only [← Real.exp_natCast_mul, mul_one] using (div_lt_one hp).mp hfact
   refine ⟨n.factorial, hn.trans n.self_le_factorial, factorial_isPractical n, hb.trans_le ?_⟩
   have hlog : (n : ℝ) < log n.factorial :=
     (Real.lt_log_iff_exp_lt ((Real.exp_pos _).trans he)).mpr he
