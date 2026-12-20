@@ -89,8 +89,8 @@ This problem asks whether any Sidon set can be extended to achieve a density
 arbitrarily close to the optimal density for Sidon sets.
 -/
 @[category research open, question, AMS 5 11]
-theorem erdos_44 : ∀ᵉ (N ≥ (1 : ℕ)) (A ⊆ Finset.Icc 1 N), IsSidon (A : Set ℕ) →
-    ∀ᵉ (ε > (0 : ℝ)), ∃ᵉ (M > N) (B ⊆ Finset.Icc (N + 1) M),
+theorem erdos_44 : ∀ N ≥ (1 : ℕ), ∀ A ⊆ Finset.Icc 1 N, IsSidon (A : Set ℕ) →
+    ∀ ε > (0 : ℝ), ∃ M > N, ∃ B ⊆ Finset.Icc (N + 1) M,
       IsSidon (A ∪ B : Set ℕ) ∧ (1 - ε) * Real.sqrt M ≤ (A ∪ B).card := by
   sorry
 
@@ -103,8 +103,8 @@ this gives Sidon sets of size $(1 - o(1))M^{1/2}$ in $\{1, \ldots, M\}$ for ever
 [erdosproblems.com/30](https://www.erdosproblems.com/30).
 -/
 @[category research solved, question, AMS 5 11]
-theorem erdos_44.variants.empty_start : ∀ᵉ (ε > (0 : ℝ)), ∀ᶠ (M : ℕ) in Filter.atTop,
-    ∃ᵉ (A ⊆ Finset.Icc 1 M), IsSidon (A : Set ℕ) ∧ (1 - ε) * Real.sqrt M ≤ A.card := by
+theorem erdos_44.variants.empty_start : ∀ ε > (0 : ℝ), ∀ᶠ (M : ℕ) in Filter.atTop,
+    ∃ A ⊆ Finset.Icc 1 M, IsSidon (A : Set ℕ) ∧ (1 - ε) * Real.sqrt M ≤ A.card := by
   sorry
 
 /-  ## Related results and examples -/
@@ -127,7 +127,7 @@ For any `N`, there exists a Sidon set of size at least `√N/2`.
 -/
 @[category textbook, AMS 5 11]
 theorem sidon_set_lower_bound (N : ℕ) (hN : 1 ≤ N) :
-    ∃ᵉ (A ⊆ Finset.Icc 1 N), IsSidon (A : Set ℕ) ∧ Real.sqrt N / 2 ≤ A.card := by
+    ∃ A ⊆ Finset.Icc 1 N, IsSidon (A : Set ℕ) ∧ Real.sqrt N / 2 ≤ A.card := by
   sorry
 
 /--
@@ -138,7 +138,7 @@ stated here as $N \le |A|^3$. See Section 1 of [arXiv:2103.15850](https://arxiv.
   formal_proof using lean4 at
     "https://github.com/aimer-qz/erdos-406-lean4-certified/blob/0fcaacaf4d1c1a6d726cfb287b4ee78f4e07060c/Erdos44Greedy.lean#L182"]
 theorem greedy_sidon_construction (N : ℕ) (hN : 1 ≤ N) :
-    ∃ᵉ (A ⊆ Finset.Icc 1 N), IsSidon (A : Set ℕ) ∧ N ≤ A.card ^ 3 := by
+    ∃ A ⊆ Finset.Icc 1 N, IsSidon (A : Set ℕ) ∧ N ≤ A.card ^ 3 := by
   sorry
 
 end Erdos44

@@ -49,6 +49,11 @@ definition in the `FormalConjecturesForMathlib/` file that defines it.
 Problem files normally import only `FormalConjecturesUtil`.
 `FormalConjecturesForMathlib/` files import only the required Mathlib modules.
 
+Prefer a simple statement using Mathlib in `FormalConjectures/` when it expresses the
+source faithfully. Use `FormalConjecturesFrontier/` when a dependency beyond Mathlib
+provides substantial definitions or theory needed for the statement. Follow its
+[README](FormalConjecturesFrontier/README.md).
+
 ## State the source faithfully
 
 Read the cited source. Make the Lean statement, its docstring, and the source agree. Check the
