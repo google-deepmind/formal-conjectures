@@ -119,6 +119,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 074](batches/074/README.md) · A lift obstruction, a conditional exponent bound, two counting criteria and a square-divisor test. All five targets remain open here.
+
 [Batch 073](batches/073/README.md) · OpenAI supplies both exponentials proofs. The third cuboid, sixth powers and factorial primes have partial results.
 
 [Batch 072](batches/072/README.md) · Checked a shortest-edge bound, prime-square columns and a quintic sieve. ID 414 has an external proof claim.

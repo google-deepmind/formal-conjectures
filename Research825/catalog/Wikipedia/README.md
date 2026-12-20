@@ -122,11 +122,11 @@
 | [417](417.md) | `Exponentials.four_exponentials_conjecture` | external-positive |
 | [418](418.md) | `Exponentials.two_pow_three_pow_transcendental` | external-positive |
 | [419](419.md) | `FactorialPrime.infinitely_many_factorial_primes` | partial |
-| [420](420.md) | `FeitThompsonPrimeConjecture.feit_thompson_primes` | pending |
-| [421](421.md) | `Fermat.fermat_number_are_composite` | pending |
-| [422](422.md) | `Fermat.infinite_fermat_primes` | pending |
-| [423](423.md) | `Fermat.infinite_fermat_composite` | pending |
-| [424](424.md) | `Fermat.exists_fermat_not_squarefree` | pending |
+| [420](420.md) | `FeitThompsonPrimeConjecture.feit_thompson_primes` | partial |
+| [421](421.md) | `Fermat.fermat_number_are_composite` | partial |
+| [422](422.md) | `Fermat.infinite_fermat_primes` | partial |
+| [423](423.md) | `Fermat.infinite_fermat_composite` | partial |
+| [424](424.md) | `Fermat.exists_fermat_not_squarefree` | partial |
 | [425](425.md) | `FermatCatalanConjecture.fermat_catalan` | pending |
 | [426](426.md) | `FibonacciPrimes.fib_primes_infinite` | pending |
 | [427](427.md) | `FibonacciPrimes.fib_primes_infinite.variant` | pending |
