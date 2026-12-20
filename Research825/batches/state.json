@@ -429,5 +429,20 @@
     "negative": 25,
     "partial_or_first_pass": 381,
     "pending": 327
+  },
+  "in_progress": {
+    "batch": 82,
+    "report": "batches/082/README.md",
+    "unreviewed_ids": [
+      460
+    ],
+    "provisional_ids": [
+      461,
+      462,
+      463,
+      464
+    ],
+    "register": "batches/082/provisional.csv",
+    "queue_advanced": false
   }
 }

@@ -1,0 +1,6 @@
+id,review_date,status,source_blob,evidence,sha256,decision
+460,2026-12-20,pending,bf5715b9e6b668e75e42a321be18cb7d1332fabb,batches/082/README.md,cee629b3f628a83307ffdccc7ab699191767a021cbefb3fa95d58a5fec4782d0,unreviewed
+461,2026-12-20,external-negative,608832e2e62eafaea873f89afbeaa782c365db81,batches/082/461.md,a773c4e123a209d5efda975fab666d8a15db7d31fb439005606575a542c54c3f,third-party PR 9344 open
+462,2026-12-20,partial,26bae8dc46172743c73d286955876691d89e78cc,batches/082/462.md,a189580456b12d5987e2f52671cb11ab700263c2e42ecadba828ab7e9061ee94,only a special case
+463,2026-12-20,external-positive,8e1e1d4d268b91024477de9f7a7bca0880124509,batches/082/463.md,4e4cc3cf20b5af24e7c2c608f9479462621c81759eb8bd2e49c75822b126c9b2,issue 10691 and fork proposal
+464,2026-12-20,external-positive,8e1e1d4d268b91024477de9f7a7bca0880124509,batches/082/464.md,0ef23c2d26edc07aaa7e8237512fb9eb1fc80edf3df71cb2f6ddc791bcb03162,same fork proposal as 463
