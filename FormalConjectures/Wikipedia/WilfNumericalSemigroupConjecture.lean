@@ -108,6 +108,29 @@ theorem wilf_conjecture_embedding_dim_le_three {S : AddSubmonoid ℕ} (hS : IsNu
     conductor S ≤ embeddingDim S * sporadicCount S := by
   sorry
 
+/-- **Wilf's inequality for embedding dimension four**: Every numerical semigroup
+$S \le \mathbb{N}$ with $e(S) = 4$ satisfies $c(S) \le e(S) \cdot n(S)$. The linked Lean 4 proof
+shows $c(S) \le 4 \cdot n(S)$ whenever at most four natural numbers generate $S$. -/
+@[category research solved, AMS 11 20,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000023&version=1"]
+theorem wilf_conjecture_embedding_dim_eq_four {S : AddSubmonoid ℕ} (hS : IsNumericalSemigroup S)
+    (he : embeddingDim S = 4) :
+    conductor S ≤ embeddingDim S * sporadicCount S := by
+  sorry
+
+/-- **Wilf's inequality for embedding dimension at most five**: Every numerical semigroup
+$S \le \mathbb{N}$ with $e(S) \le 5$ satisfies $c(S) \le e(S) \cdot n(S)$. The linked Lean 4 proof
+shows $c(S) \le |A| \cdot n(S)$ for every set $A$ of at most five natural numbers that
+generates $S$. -/
+@[category research solved, AMS 11 20,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000327&version=1"]
+theorem wilf_conjecture_embedding_dim_le_five {S : AddSubmonoid ℕ} (hS : IsNumericalSemigroup S)
+    (he : embeddingDim S ≤ 5) :
+    conductor S ≤ embeddingDim S * sporadicCount S := by
+  sorry
+
 /--
 **Strict asymptotic Wilf density gap**: for every embedding dimension $e \ge 3$, there exist
 $\delta > 0$ and a conductor cutoff $C \in \mathbb{N}$ such that every numerical semigroup
