@@ -135,6 +135,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 090](batches/090/README.md) · Five partial results, including a parity refinement of a spread bound and a quantitative odd-degree radial cutoff.
+
 [Batch 089](batches/089/README.md) · Five partial results including a delay estimate and a prime-power obstruction for the center of a magic square.
 
 [Batch 088](batches/088/README.md) · Five partial results. A strict five-eighths row threshold limits the number of distinct columns to rank plus two. For p = 3, the capped Littlewood constant at M = 28 is 3892/29525.

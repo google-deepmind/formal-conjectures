@@ -203,11 +203,11 @@
 | [498](498.md) | `LychrelNumbers.no_lychrel_numbers_base10` | partial |
 | [499](499.md) | `LychrelNumbers.isLychrel10_196` | partial |
 | [500](500.md) | `MagicSquares.exists_magic_square_squares` | partial |
-| [501](501.md) | `MagicSquares.exists_semi_magic_square_cubes` | pending |
-| [502](502.md) | `Mahler32.mahler_conjecture` | pending |
-| [503](503.md) | `Mandelbrot.MLC` | pending |
-| [504](504.md) | `Mandelbrot.MLC_general_exponent` | pending |
-| [505](505.md) | `Mandelbrot.density_of_hyperbolicity` | pending |
+| [501](501.md) | `MagicSquares.exists_semi_magic_square_cubes` | partial |
+| [502](502.md) | `Mahler32.mahler_conjecture` | partial |
+| [503](503.md) | `Mandelbrot.MLC` | partial |
+| [504](504.md) | `Mandelbrot.MLC_general_exponent` | partial |
+| [505](505.md) | `Mandelbrot.density_of_hyperbolicity` | partial |
 | [506](506.md) | `Mandelbrot.density_of_hyperbolicity_general_exponent` | pending |
 | [507](507.md) | `Mandelbrot.volume_frontier_mandelbrotSet_eq_zero` | pending |
 | [508](508.md) | `Mandelbrot.volume_frontier_multibrotSet_eq_zero` | pending |

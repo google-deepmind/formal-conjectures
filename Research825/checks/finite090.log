@@ -1,0 +1,30 @@
+501 primitive mod 8 roots by (weight, det/4 mod 4) [((0, 0), 25728), ((0, 1), 26496), ((0, 2), 22464), ((0, 3), 26496), ((1, 0), 15288), ((1, 2), 17856), ((2, 0), 14388), ((3, 0), 1620), ((4, 0), 1216)]
+501 bound 1000 triple differences 119 offset pairs 143 hits 0
+502 8 10240 4
+502 12 3216 53
+502 16 1018 53
+502 first distance bins [(1, 3654), (2, 15162), (3, 41281)]
+502 20 322 53
+502 first distance bins [(1, 72), (2, 404), (3, 1562)]
+502 24 107 53
+502 first distance bins [(2, 5), (3, 57), (4, 126)]
+502 unrestricted seeds 32 [(6, 3), (7, 31), (8, 108)]
+502 unrestricted seeds 128 [(43, 1), (44, 3), (45, 10)]
+502 unrestricted seeds 512 [(216, 4), (217, 7), (218, 2)]
+503 n,l,k 4 4 1 pixel counts 1116 3676 tests 31954 unjoined 0
+503 n,l,k 5 4 1 pixel counts 3676 12596 tests 303006 unjoined 0
+504 exponent 3 cutoff in 2427/2048 4855/4096
+504 exponent 5 cutoff in 671/512 5369/4096
+504 exponent 7 cutoff in 5731/4096 1433/1024
+504 exponent 9 cutoff in 3001/2048 6003/4096
+504 exponent 11 cutoff in 6213/4096 3107/2048
+504 exponent 13 cutoff in 6383/4096 399/256
+504 exponent 15 cutoff in 6523/4096 1631/1024
+504 exponent 17 cutoff in 6641/4096 3321/2048
+504 exponent 19 cutoff in 6741/4096 3371/2048
+504 exponent 21 cutoff in 1707/1024 6829/4096
+505 opposite signs for 498 dyadic brackets, periods 3 to 500
+505 exact period 2 degree 1 real 1
+505 exact period 3 degree 3 real 1
+505 exact period 5 degree 15 real 3
+505 exact period 7 degree 63 real 9
