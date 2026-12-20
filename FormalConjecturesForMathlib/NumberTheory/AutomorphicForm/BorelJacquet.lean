@@ -199,9 +199,13 @@ protected lemma IsZFinite.const_smul [Module k M] [IsScalarTower k Z M] {m : M}
 /-- An element on which `Z` acts through a `k`-algebra character is `Z`-finite: the kernel of
 the character is an ideal of finite codimension annihilating it. -/
 lemma IsZFinite.of_forall_smul_eq_algHom_smul [Module k M] (χ : Z →ₐ[k] k) {m : M}
-    (h : ∀ z, z • m = χ z • m) : IsZFinite k Z m :=
-  ⟨RingHom.ker χ, FiniteDimensional.of_injective (Ideal.kerLiftAlg χ).toLinearMap
-    (Ideal.kerLiftAlg_injective χ), fun z hz => by rw [h z, RingHom.mem_ker.mp hz, zero_smul]⟩
+    (h : ∀ z, z • m = χ z • m) : IsZFinite k Z m := by
+  refine ⟨RingHom.ker χ.toRingHom, ?_, ?_⟩
+  · exact FiniteDimensional.of_injective (Ideal.kerLiftAlg χ).toLinearMap
+      (Ideal.kerLiftAlg_injective χ)
+  · intro z hz
+    have hz' : χ z = 0 := RingHom.mem_ker.mp hz
+    rw [h z, hz', zero_smul]
 
 /-- A constant family with `Z`-finite value is `Z`-finite, with the same ideal. -/
 protected lemma IsZFinite.pi_const {ι : Type*} {m₀ : M} (h : IsZFinite k Z m₀) :
