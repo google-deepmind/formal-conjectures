@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # The cycle double cover conjecture (Szekeres 1973, Seymour 1979)
@@ -29,8 +30,16 @@ import FormalConjecturesUtil
   Graphs*, North-Holland Math. Stud. 115, pp. 1--12.
 * [Go85] Goddyn, L. (1985). "A girth requirement for the double cycle cover conjecture." In
   *Cycles in Graphs*, North-Holland Math. Stud. 115, pp. 13--26.
+* [Hu00] Huck, A. (2000). "Reducible configurations for the cycle double cover conjecture."
+  *Discrete Appl. Math.* 99, pp. 71--90.
 * [Zh97] Zhang, C.-Q. (1997). *Integer flows and cycle covers of graphs.* Marcel Dekker.
+
+A minimal counterexample would be a snark of girth at least $7$ [Go85], improved to $12$
+[Hu00]. These bounds concern minimal counterexamples only and are not stated here as
+theorems about all cubic graphs of small girth.
 -/
+
+@[expose] public section
 
 open SimpleGraph
 
@@ -71,20 +80,6 @@ theorem cycle_double_cover_conjecture.variants.cubic_reduction :
         ∃ C : Multiset (Cycle G), IsCycleDoubleCover G C) →
     ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
       G.IsBridgeless → ∃ C : Multiset (Cycle G), IsCycleDoubleCover G C := by
-  sorry
-
-/--
-**A minimal counterexample would be a snark of girth at least 12 (Goddyn 1985; Huck 2000).**
-
-Every bridgeless cubic graph of girth at most $11$ has a cycle double cover.
-
-*Reference:* [Go85].
--/
-@[category research solved, AMS 5]
-theorem cycle_double_cover_conjecture.variants.girth_le_eleven
-    {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
-    (hcubic : ∀ v, G.degree v = 3) (hbridgeless : G.IsBridgeless) (hgirth : G.girth ≤ 11) :
-    ∃ C : Multiset (Cycle G), IsCycleDoubleCover G C := by
   sorry
 
 /--
