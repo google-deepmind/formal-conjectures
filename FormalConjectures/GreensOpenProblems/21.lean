@@ -105,6 +105,28 @@ theorem green_21.variants.fox_kleitman_sharp :
   sorry
 
 /--
+Every homogeneous three-variable equation $a_1 x_1 + a_2 x_2 + a_3 x_3 = 0$ failing Rado's
+condition satisfies $c(a_1, a_2, a_3) \leq 12$, halving the $24$-colour bound of [FoKl06] in
+`green_21.variants.fox_kleitman`.
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000044&version=1"]
+theorem green_21.variants.twelve_colours (a : Fin 3 → ℤ) (ha : ¬ RadoCondition a) :
+    minColours a ≤ 12 := by
+  sorry
+
+/--
+The equation $x_1 + 14 x_2 - 2 x_3 = 0$ fails Rado's condition and satisfies
+$c(1, 14, -2) \geq 5$. Together with `green_21.variants.twelve_colours`, this narrows the
+sharp constant `green_21.variants.fox_kleitman_sharp.answer` to $[5, 12]$.
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000044&version=1"]
+theorem green_21.variants.lower_bound_five :
+    ¬ RadoCondition ![(1 : ℤ), 14, -2] ∧ 5 ≤ minColours ![(1 : ℤ), 14, -2] := by
+  sorry
+
+/--
 A question [FoKl06, Conjecture 5] of Fox and Kleitman, which they call a 'modular analogue' of
 Rado's Boundedness Conjecture. Let $k > 0$, let $p$ be a prime, and suppose that
 $a_1, \dots, a_k$ are integers with $\sum_{i \in I} a_i \equiv 0 \pmod p$ only when

@@ -125,7 +125,8 @@ theorem cramer_conjecture.variants.granville (c : ℝ)
 
 /-- **Cramér's Conditional Prime Gap Bound** [Cr36]: under `RiemannHypothesis`,
 $p_{n+1} - p_n = O(\sqrt{p_n} \log p_n)$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000052"]
 theorem cramer_conjecture.variants.conditional_rh (hRH : RiemannHypothesis) :
     (fun n : ℕ => (primeGap n : ℝ)) =O[Filter.atTop]
       (fun n : ℕ => Real.sqrt (Nat.nth Nat.Prime n) * Real.log (Nat.nth Nat.Prime n)) := by

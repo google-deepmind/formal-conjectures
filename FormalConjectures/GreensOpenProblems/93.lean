@@ -168,7 +168,8 @@ def ZeroOneRootFieldsRH : Prop :=
 number fields $\mathbb{Q}(a)$ with $a$ a root of a polynomial with coefficients in $\{0, 1\}$
 (`ZeroOneRootFieldsRH`). Then $p_n \to 1$ [BrVa19, Theorem 1].
 -/
-@[category research solved, AMS 11 12 60]
+@[category research solved, AMS 11 12 60, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000048"]
 theorem green_93.variants.breuillard_varju :
     ZeroOneRootFieldsRH → Tendsto (fun n : ℕ ↦ irreducibleProb 1 n) atTop (𝓝 1) := by
   sorry

@@ -188,7 +188,8 @@ open scoped Classical in
 Proven case of TAS Trees Conjecture: any tree containing exactly one vertex of even degree
 possesses an orientation satisfying the Tournament Anti-Sidorenko inequality $t_{\vec{T}}(G) \le 2^{-e(T)}$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000175"]
 theorem tournament_anti_sidorenko_single_even_degree_tree {V : Type*} [Fintype V] [DecidableEq V]
     (T : SimpleGraph V) [DecidableRel T.Adj] (hTree : T.IsTree)
     (hEven : (Finset.univ.filter (fun v => Even (T.degree v))).card = 1) :
@@ -225,7 +226,8 @@ The $(2,3,4)$-spider tree satisfies the Tournament Anti-Sidorenko Trees Conjectu
 *Reference:*
 * [ArXiv 2605.14138](https://arxiv.org/abs/2605.14138)
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000096"]
 theorem tournament_anti_sidorenko_spider234 {V : Type*} [Fintype V] [DecidableEq V]
     (T : SimpleGraph V) [DecidableRel T.Adj] (hSpider : IsSpider234 T) :
     ∃ (D : Digraph V),
