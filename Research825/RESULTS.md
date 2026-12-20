@@ -136,6 +136,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 093](batches/093/README.md) · Five partial results, including a weighted obstruction for base 17.
+
 [Batch 092](batches/092/README.md) · External negative answer for 512 verified in Lean, with four partial results.
 
 [Batch 091](batches/091/README.md) · Five partial results including explicit area bounds and a continued-fraction algorithm for recovering Markov triples from the maximum.

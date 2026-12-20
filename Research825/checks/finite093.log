@@ -1,0 +1,36 @@
+516 n, C(2^n), A(n), denominator for normalized A 1 0 0 1
+516 n, C(2^n), A(n), denominator for normalized A 2 2 2 3
+516 n, C(2^n), A(n), denominator for normalized A 3 4 6 6
+516 n, C(2^n), A(n), denominator for normalized A 4 5 11 10
+516 n, C(2^n), A(n), denominator for normalized A 5 8 19 15
+516 n, C(2^n), A(n), denominator for normalized A 6 9 28 21
+516 n, C(2^n), A(n), denominator for normalized A 7 12 40 28
+516 n, C(2^n), A(n), denominator for normalized A 8 12 52 36
+516 n, C(2^n), A(n), denominator for normalized A 9 12 64 45
+516 n, C(2^n), A(n), denominator for normalized A 10 14 78 55
+516 n, C(2^n), A(n), denominator for normalized A 11 15 93 66
+516 n, C(2^n), A(n), denominator for normalized A 12 18 111 78
+517 predecessor 2 depth 12 last normalized digit 2
+517 predecessor 3 depth 12 last normalized digit 6
+517 predecessor 7 depth 12 last normalized digit 40
+517 predecessor 127 depth 12 last normalized digit 56608199464614149307786267063344876585
+517 predecessor 11 depth 12 last normalized digit 1675
+517 predecessor 13 depth 12 last normalized digit 1923
+517 shifted prime seed 13, prime successor 8191, composite next term
+518 small Wieferich primes and orders [(1093, 364), (3511, 1755)]
+518 squarefree through exponent 61
+518 cofactor filter, candidates and modular survivors 1257472 9
+519 q,k,deleted,minimum point degree,vertices 5 3 0 5 40
+519 q,k,deleted,minimum point degree,vertices 5 3 2 4 38
+519 q,k,deleted,minimum point degree,vertices 7 3 0 7 70
+519 q,k,deleted,minimum point degree,vertices 7 3 12 4 58
+519 q,k,deleted,minimum point degree,vertices 11 4 0 11 165
+519 q,k,deleted,minimum point degree,vertices 11 4 42 6 123
+519 q,k,deleted,minimum point degree,vertices 13 6 0 13 247
+519 q,k,deleted,minimum point degree,vertices 13 6 42 8 205
+520 classes 357 core survivors 2016 per 25740
+520 lower density in millionths 37826
+520 additional classes needed 114
+520 sublists checked through k=12
+520 refined lower millionths 44127 max cost 2/7293 extra classes 161
+520 dual ratio lower millionths 175293671 necessary primes 176

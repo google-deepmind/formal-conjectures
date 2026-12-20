@@ -218,11 +218,11 @@
 | [513](513.md) | `Mersenne.new_mersenne_conjecture` | partial |
 | [514](514.md) | `Mersenne.new_mersenne_conjecture.variants.prime` | partial |
 | [515](515.md) | `Mersenne.infinitely_many_mersenne_primes` | partial |
-| [516](516.md) | `Mersenne.lenstra_pomerance_wagstaff_conjecture` | pending |
-| [517](517.md) | `Mersenne.catalans_mersenne_conjecture` | pending |
-| [518](518.md) | `Mersenne.squarefree_mersenne_of_prime` | pending |
-| [519](519.md) | `MeynielConjecture.meyniel_conjecture` | pending |
-| [520](520.md) | `MinimalPrime.base_seventeen_f19_family_minimal_prime_question` | pending |
+| [516](516.md) | `Mersenne.lenstra_pomerance_wagstaff_conjecture` | partial |
+| [517](517.md) | `Mersenne.catalans_mersenne_conjecture` | partial |
+| [518](518.md) | `Mersenne.squarefree_mersenne_of_prime` | partial |
+| [519](519.md) | `MeynielConjecture.meyniel_conjecture` | partial |
+| [520](520.md) | `MinimalPrime.base_seventeen_f19_family_minimal_prime_question` | partial |
 | [521](521.md) | `MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture` | pending |
 | [522](522.md) | `MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture.variants.general_interval` | pending |
 | [523](523.md) | `MoserWorm.mosers_worm_problem` | pending |
