@@ -107,11 +107,11 @@
 | [402](402.md) | `EllipticCurveRank.WeierstrassCurve.rank_elkies28` | external-positive |
 | [403](403.md) | `EllipticDivisibilitySequence.einsiedler_everest_ward_finite_primes` | partial |
 | [404](404.md) | `Emirp.infinitude_question` | partial |
-| [405](405.md) | `ErdosMoser.erdos_moser_conjecture` | pending |
-| [406](406.md) | `ErdosUlamProblem.erdos_ulam_problem` | pending |
-| [407](407.md) | `EswarathasanLevineConjecture.eswarathasan_levine_harmonic_conjecture` | pending |
-| [408](408.md) | `EswarathasanLevineConjecture.eswarathasan_levine_harmonic_primes_infinite` | pending |
-| [409](409.md) | `EuclidNumbers.infinite_prime_euclid_numbers` | pending |
+| [405](405.md) | `ErdosMoser.erdos_moser_conjecture` | partial |
+| [406](406.md) | `ErdosUlamProblem.erdos_ulam_problem` | external-negative |
+| [407](407.md) | `EswarathasanLevineConjecture.eswarathasan_levine_harmonic_conjecture` | partial |
+| [408](408.md) | `EswarathasanLevineConjecture.eswarathasan_levine_harmonic_primes_infinite` | partial |
+| [409](409.md) | `EuclidNumbers.infinite_prime_euclid_numbers` | partial |
 | [410](410.md) | `EuclidNumbers.euclid_numbers_are_square_free` | pending |
 | [411](411.md) | `EulerBrick.perfect_euler_brick_existence` | pending |
 | [412](412.md) | `EulerBrick.four_dim_euler_brick_existence` | pending |
