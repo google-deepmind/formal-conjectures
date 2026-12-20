@@ -30,6 +30,7 @@ public import FormalConjecturesUtil
   [Theorem 1](https://math.dartmouth.edu/~carlp/PDF/paper112.pdf#page=2).
 - [Ho26] Hornung, V., *Lean proofs of two historical clustering results for divisor and
   distinct prime counts* (2026).
+  [DOI 10.5281/zenodo.25455737](https://doi.org/10.5281/zenodo.25455737) ·
   [Proof and verification](https://github.com/muhuuh/erdos-122-lean) ·
   [Original submission](https://github.com/lefttosolve2/open-math-agents/pull/257151).
 -/
