@@ -115,6 +115,7 @@ The following rows have an argument or counterexample. These results include rep
 | [512](catalog/Wikipedia/512.md) | external-negative | [GPT-6 Astra's constant-one disproof independently replayed and transferred in Lean.](batches/092/512.md) |
 | [530](catalog/Wikipedia/530.md) | external-positive | [Kızmaz and Xu report affirmative answers in preprints, without full independent replay here.](batches/095/530.md) |
 | [537](catalog/Wikipedia/537.md) | external-negative | [Appozai disproof independently replayed via Wildberger in Lean. Gu gives a different construction.](batches/097/537.md) |
+| [546](catalog/Wikipedia/546.md) | external-negative | [Halava and Salo disprove decidability for exactly four pairs.](batches/099/546.md) |
 | [668](catalog/WrittenOnTheWallII/668.md) | written-positive | [Induced trees and radius. Written reconstruction of the argument in JimmyHungX’s PR 8494.](Research/work-wall/WOW84.md) |
 | [669](catalog/WrittenOnTheWallII/669.md) | written-positive | [Compare the incidence graph of a maximum independent set with its complement in the vertex set.](Research/work-wall/WOW111.md) |
 | [671](catalog/WrittenOnTheWallII/671.md) | written-positive | [Written proof of the indicated graph inequality. See also the independent audit.](Research/work-wall/Proofs.md) |
@@ -137,6 +138,8 @@ The following rows have an argument or counterexample. These results include rep
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 099](batches/099/README.md) · External negative answer for 546 and four partial results on prime patterns.
 
 [Batch 098](batches/098/README.md) · Five partial results including a local covering theorem and a sharp witness bound on a restricted domain.
 

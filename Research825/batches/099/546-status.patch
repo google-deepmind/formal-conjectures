@@ -1,0 +1,12 @@
+--- a/FormalConjectures/Wikipedia/PostCorrespondenceProblem.lean
++++ b/FormalConjectures/Wikipedia/PostCorrespondenceProblem.lean
+@@ -164,3 +164,6 @@
+-/-- Is the Post correspondence problem for $4$ pairs of words decidable? -/
+-@[category research open, question, AMS 3 68]
+-theorem pcp_four_decidable : ComputablePred (HasFixedSizePCPSolution 4) := by
++/-- Is the Post correspondence problem for $4$ pairs of words decidable?
++
++No. Halava and Salo, [The Post Correspondence Problem with Four Pairs](https://arxiv.org/abs/2612.09469),
++Theorem 1, prove undecidability even for four distinct pairs of nonempty binary words. -/
++@[category research solved, question, AMS 3 68]
++theorem pcp_four_decidable : ¬ ComputablePred (HasFixedSizePCPSolution 4) := by

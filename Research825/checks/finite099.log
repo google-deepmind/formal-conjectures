@@ -1,0 +1,38 @@
+546 explicit shortest matches q=2 10922
+546 q=3 inputs with and without base-length witness 198 94
+547 lifts tested 2300
+547 seed 2 exponent 97, x digits 61 gcd with seed norm 1
+547 through 10000 negative sign, primes, false positives 2483 840 1643
+547 first composite squarefree negative sign (72, [5, 17, 61])
+548 starts by pattern and twin starts 1393 1444 8169
+548 pattern, counts Omega 3..7 (0, 2, 6) [1389, 5183, 7265, 5038, 2015]
+548 isolated-class exterior offsets and modulus bits 44 2514
+548 pattern, counts Omega 3..7 (0, 4, 6) [1439, 5097, 7236, 5161, 1954]
+548 isolated-class exterior offsets and modulus bits 44 2514
+549 index,sign,idempotents 2 -1 2
+549 index,sign,idempotents 2 1 2
+549 index,sign,idempotents 3 -1 2
+549 index,sign,idempotents 3 1 2
+549 index,sign,idempotents 4 -1 4
+549 index,sign,idempotents 4 1 2
+549 index,sign,idempotents 5 -1 2
+549 index,sign,idempotents 5 1 2
+549 index,sign,idempotents 6 -1 2
+549 index,sign,idempotents 6 1 4
+549 index,sign,idempotents 7 -1 4
+549 index,sign,idempotents 7 1 8
+549 index,sign,idempotents 8 -1 8
+549 index,sign,idempotents 8 1 4
+549 index,sign,idempotents 9 -1 8
+549 index,sign,idempotents 9 1 4
+549 index,sign,idempotents 10 -1 4
+549 index,sign,idempotents 10 1 8
+550 last prime, witness t in prime order 3 [2, 1]
+550 last prime, witness t in prime order 5 [5, 1, 2]
+550 last prime, witness t in prime order 11 [2, 1, 2, 2, 2]
+550 last prime, witness t in prime order 13 [3, 1, 2, 2, 3, 2]
+550 last prime, witness t in prime order 41 [3, 1, 2, 5, 2, 2, 2, 3, 2, 2, 2, 2, 2]
+550 last prime, witness t in prime order 89 [3, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+550 last prime, witness t in prime order 317 [3, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+550 last prime, witness t in prime order 337 [3, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+550 prime indices through 150 [2, 3, 5, 6, 13, 24, 66, 68]

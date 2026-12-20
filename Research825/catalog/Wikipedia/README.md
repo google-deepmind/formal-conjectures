@@ -248,11 +248,11 @@
 | [543](543.md) | `PollocksConjecture.pollock_tetrahedral` | partial |
 | [544](544.md) | `PollocksConjecture.pollock_tetrahedral.salzer_levine` | partial |
 | [545](545.md) | `PostCorrespondenceProblem.pcp_three_decidable` | partial |
-| [546](546.md) | `PostCorrespondenceProblem.pcp_four_decidable` | pending |
-| [547](547.md) | `PrimesAndPerfectSquares.infinite_prime_sq_add_one` | pending |
-| [548](548.md) | `PrimeTriplets.prime_triplets` | pending |
-| [549](549.md) | `PrimorialPrime.infinitely_many_primorial_primes` | pending |
-| [550](550.md) | `PrimorialPrime.infinitely_many_primorial_primes.variants.kummer` | pending |
+| [546](546.md) | `PostCorrespondenceProblem.pcp_four_decidable` | external-negative |
+| [547](547.md) | `PrimesAndPerfectSquares.infinite_prime_sq_add_one` | partial |
+| [548](548.md) | `PrimeTriplets.prime_triplets` | partial |
+| [549](549.md) | `PrimorialPrime.infinitely_many_primorial_primes` | partial |
+| [550](550.md) | `PrimorialPrime.infinitely_many_primorial_primes.variants.kummer` | partial |
 | [551](551.md) | `PrimorialPrime.infinitely_many_primorial_primes.variants.composite` | pending |
 | [552](552.md) | `PrimorialPrime.infinitely_many_primorial_primes.variants.composite_euclid` | pending |
 | [553](553.md) | `PrimorialPrime.infinitely_many_primorial_primes.variants.composite_kummer` | pending |
