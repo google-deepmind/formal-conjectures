@@ -82,8 +82,11 @@ theorem a_4 : a 4 = 8 := by rw [a_of_dvd (by norm_num [f, sumDigits])]; norm_num
 @[category test, AMS 11]
 theorem a_5 : a 5 = 10 := by rw [a_of_dvd (by norm_num [f, sumDigits])]; norm_num [f, sumDigits]
 
-/-- A100800 Conjecture: No term is zero. -/
-@[category research open, AMS 11]
+/-- A100800 Conjecture: No term with positive index is zero.
+
+Proved by waspflannel using decimal blocks and residues modulo 9; see the
+[proof](https://github.com/lefttosolve2/open-math-agents/blob/80923aae55844ff7b63c78eaec6ea74f63ca0f70/proofs/OeisA100800.conjecture.lean). -/
+@[category research solved, AMS 11]
 theorem conjecture : ∀ (n : ℕ), n ≠ 0 → a n ≠ 0 := by
   sorry
 
