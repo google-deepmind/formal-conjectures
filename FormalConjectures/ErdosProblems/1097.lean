@@ -187,8 +187,8 @@ theorem erdos_1097.variants.graph_to_ap (G : Finset (ℤ × ℤ)) :
     have he' := pos e (Finset.mem_product.mp hq).1
     cases b <;> cases c <;> simp [F] at he ⊢ <;> omega
   have sub : ↑(S.image F) ⊆ CommonDifferencesThreeTermAP A := by
-    intro z hz
-    obtain ⟨⟨d, b⟩, hp, rfl⟩ := Finset.mem_image.mp hz
+    intro z hmem
+    obtain ⟨⟨d, b⟩, hp, rfl⟩ := Finset.mem_image.mp hmem
     have hd : d ∈ D := (Finset.mem_product.mp hp).1
     have hpos := pos d hd
     obtain ⟨e, he, hed⟩ := Finset.mem_image.mp hd
@@ -247,7 +247,8 @@ theorem erdos_1097.variants.ap_to_graph (A : Finset ℤ) (hA : A.Nonempty) :
     rw [← Set.ncard_insert_of_notMem h0 (finite_commonDifferencesThreeTermAP A),
       ← Set.ncard_coe_finset]
     refine Set.ncard_le_ncard_of_injOn (fun d : ℤ => -2 * d) ?_
-      (by intro a _ b _ hab; omega) (Finset.finite_toSet _)
+      (fun _ _ _ _ hab => mul_left_cancel₀ (by decide : (-2 : ℤ) ≠ 0) hab)
+      (Finset.finite_toSet _)
     intro d hd
     rw [Set.mem_insert_iff] at hd
     rcases hd with rfl | ⟨-, a, ha, b, hb, c, hc, hab, hbc⟩
