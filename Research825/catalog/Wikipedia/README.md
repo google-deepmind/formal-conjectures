@@ -188,11 +188,11 @@
 | [483](483.md) | `LehmerMahlerMeasureProblem.lehmer_mahler_measure_problem.variants.best` | partial |
 | [484](484.md) | `LehmerTotient.lehmer_totient` | partial |
 | [485](485.md) | `LeinsterGroup.infinitely_many_leinster_groups` | partial |
-| [486](486.md) | `Lemoine.lemoine_conjecture` | pending |
-| [487](487.md) | `Lemoine.lemoine_conjecture_extension` | pending |
-| [488](488.md) | `LinearArboricityConjecture.linear_arboricity_conjecture` | pending |
-| [489](489.md) | `LinearArboricityConjecture.linear_arboricity_conjecture.variants.regular` | pending |
-| [490](490.md) | `LinearizationConjecture.linearization_conjecture` | pending |
+| [486](486.md) | `Lemoine.lemoine_conjecture` | partial |
+| [487](487.md) | `Lemoine.lemoine_conjecture_extension` | partial |
+| [488](488.md) | `LinearArboricityConjecture.linear_arboricity_conjecture` | partial |
+| [489](489.md) | `LinearArboricityConjecture.linear_arboricity_conjecture.variants.regular` | partial |
+| [490](490.md) | `LinearizationConjecture.linearization_conjecture` | external-negative |
 | [491](491.md) | `LittlewoodConjecture.littlewood_conjecture` | pending |
 | [492](492.md) | `LittlewoodConjecture.padic_littlewood_conjecture` | pending |
 | [493](493.md) | `LocalUniformization.local_uniformization` | pending |

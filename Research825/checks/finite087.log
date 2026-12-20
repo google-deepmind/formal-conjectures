@@ -1,0 +1,21 @@
+486 x, threshold, n, p, q 11 6 2655 2633 11
+486 x, threshold, n, p, q 13 6 41925 41911 7
+486 x, threshold, n, p, q 17 22 608401 608339 31
+486 x, threshold, n, p, q 19 28 14015431 14015213 109
+486 x, threshold, n, p, q 23 46 224894281 224894147 67
+486 x, threshold, n, p, q 29 78 10386874291 10386874097 97
+486 x, threshold, n, p, q 31 78 210947364421 210947362607 907
+486 x, covered threshold, modulus bits 100 200 121
+486 x, covered threshold, modulus bits 1000 2000 1380
+486 x, covered threshold, modulus bits 10000 20000 14277
+486 scanned, maximum minimum, last attaining n, separate p and q minima 49997 163 97939 173 163
+487 odd n through 19999 full 9996 largest first q (233, 7247, 6781, 1571783, 13763, 13, 5)
+487 fixed misses 307 last [18829, 18913, 19103, 19263, 19417]
+487 local tables 12678
+488 old vertices 5 colors 2 [('blocked', 240), ('repaired', 240), ('tested', 148815), ('triples', 240)]
+488 old vertices 4 colors 3 [('tested', 45150)]
+488 old edges changed 1 extensible 0
+488 old edges changed 2 extensible 12
+489 products, edges 893 885935
+489 iterated vertices, degree, edges, colors 4950 19 47025 10
+490 eight cylinder identities over ZZ passed

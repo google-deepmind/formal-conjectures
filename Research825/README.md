@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 20 December 2026
 
-**127 proposed answers** comprise 100 affirmative answers and 27 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 395 statements have partial results or first-pass notes. The remaining 303 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**128 proposed answers** comprise 100 affirmative answers and 28 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 399 statements have partial results or first-pass notes. The remaining 298 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 087 · Lemoine, linear forests and torus actions](batches/087/README.md) Four partial results and an external negative answer. OpenAI's cancellation theorem yields a nonlinearizable action for every dimension at least five.
 - [Batch 086 · Prime gaps, Mahler measure, totients and normal subgroups](batches/086/README.md) Five partial results. The combined resultant and sign tests put all 182 eligible small polynomials above 7/6. The affine group family has exactly two possible orders.
 - [Batch 085 · Keith numbers, class numbers, power sums and prime gaps](batches/085/README.md) Five partial results. A paper counting argument implies that the reciprocal series of Keith numbers converges in every fixed base. Infinitude in base ten remains unresolved.
 - [Batch 084 · Euler's constant through Kakeya](batches/084/README.md) Fang and Bell refute the two-sided Jacobson statement. The released OpenAI Kakeya result covers n ≥ 2. Three questions remain partial, including a computer-assisted period bound of 176,251 for nontrivial Juggler cycles.
@@ -119,10 +120,10 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 32 | 0 |
 | [Other](catalog/Other/README.md) | 16 | 16 | 0 |
 | [Papers](catalog/Paper/README.md) | 82 | 82 | 0 |
-| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 183 | 182 |
+| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 188 | 177 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **522** | **303** |
+| **Total** | **825** | **527** | **298** |
 
 ## Reproduce
 

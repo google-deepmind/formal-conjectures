@@ -111,6 +111,7 @@ The following rows have an argument or counterexample. These results include rep
 | [472](catalog/Wikipedia/472.md) | external-negative | [Fang and Bell give a two-sided Noetherian counterexample.](batches/084/472.md) |
 | [474](catalog/Wikipedia/474.md) | external-positive | [OpenAI covers n ≥ 2 and the existing dimension-one theorem completes the transfer.](batches/084/474.md) |
 | [475](catalog/Wikipedia/475.md) | external-negative | [The 2026 preprint supplies the group algebra. Lean verifies the deduction of a nontrivial idempotent from the stated triple.](Research/work-kaplansky/README.md) |
+| [490](catalog/Wikipedia/490.md) | external-negative | [OpenAI's affine cylinder gives counterexamples in all dimensions at least five.](batches/087/490.md) |
 | [668](catalog/WrittenOnTheWallII/668.md) | written-positive | [Induced trees and radius. Written reconstruction of the argument in JimmyHungX’s PR 8494.](Research/work-wall/WOW84.md) |
 | [669](catalog/WrittenOnTheWallII/669.md) | written-positive | [Compare the incidence graph of a maximum independent set with its complement in the vertex set.](Research/work-wall/WOW111.md) |
 | [671](catalog/WrittenOnTheWallII/671.md) | written-positive | [Written proof of the indicated graph inequality. See also the independent audit.](Research/work-wall/Proofs.md) |
@@ -133,6 +134,8 @@ The following rows have an argument or counterexample. These results include rep
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 087](batches/087/README.md) · Four partial results and an external negative answer. OpenAI's cancellation theorem yields a nonlinearizable action for every dimension at least five.
 
 [Batch 086](batches/086/README.md) · Five partial results. The combined resultant and sign tests put all 182 eligible small polynomials above 7/6. The affine group family has exactly two possible orders.
 
