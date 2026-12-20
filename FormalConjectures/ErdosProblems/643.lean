@@ -34,6 +34,8 @@ public import FormalConjecturesUtil
   and [Lean formalization](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-23-000012&version=1).
 - [Zh26] Zhang, Leilei, *Extremal 3-uniform hypergraphs without generalized 4-cycles*.
   [arXiv:2610.34038](https://arxiv.org/abs/2610.34038) (2026), Theorem 1.4.
+- [Ov26] Ovul, Tuna, *Distinct unions of disjoint pairs, for all n at once* (2026).
+  [Manuscript and Lean proof](https://github.com/tunaovul/erdos643-uniform).
 -/
 
 @[expose] public section
@@ -96,6 +98,15 @@ The forcing threshold is one larger. The linked Lean proof is Liu's. -/
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-23-000012&version=1"]
 theorem erdos_643.variants.exact_t_ge_four :
     ∀ t : ℕ, 4 ≤ t → ∀ᶠ n : ℕ in atTop,
+      Hypergraph.extremalNumber n t (fun H ↦ ¬ H.HasRepeatedDisjointUnion) =
+        (n - 1).choose (t - 1) + (n - 1) / t := by
+  sorry
+
+/-- The formula in `erdos_643.variants.exact_t_ge_four` holds for every $n\geq 2t+1$, with no
+"sufficiently large" [Ov26]. For $t=3$ it fails for infinitely many $n$ [Zh26]. -/
+@[category research solved, AMS 5]
+theorem erdos_643.variants.exact_t_ge_four_all_n :
+    ∀ t : ℕ, 4 ≤ t → ∀ n : ℕ, 2 * t + 1 ≤ n →
       Hypergraph.extremalNumber n t (fun H ↦ ¬ H.HasRepeatedDisjointUnion) =
         (n - 1).choose (t - 1) + (n - 1) / t := by
   sorry
