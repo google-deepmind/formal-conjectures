@@ -323,11 +323,11 @@
 | [618](618.md) | `SumnerUniversalTournamentConjecture.sumner_conjecture` | external-positive |
 | [619](619.md) | `SumOfThreeCubes.isSumOfThreeCubes_iff_mod_9` | partial |
 | [620](620.md) | `Superperfect.twoFivePerfect` | partial |
-| [621](621.md) | `TarskiExponentialFunctionProblem.tarski_exponential_function_problem` | pending |
-| [622](622.md) | `Taxicab.taxicab_for_5_2_2` | pending |
-| [623](623.md) | `Taxicab.taxicab_for_5_2_n` | pending |
-| [624](624.md) | `ThabitNumber.infinitely_many_thabit_primes` | pending |
-| [625](625.md) | `ThabitNumber.exists_thabit_amicable_exponent_gt_seven` | pending |
+| [621](621.md) | `TarskiExponentialFunctionProblem.tarski_exponential_function_problem` | external-positive |
+| [622](622.md) | `Taxicab.taxicab_for_5_2_2` | partial |
+| [623](623.md) | `Taxicab.taxicab_for_5_2_n` | partial |
+| [624](624.md) | `ThabitNumber.infinitely_many_thabit_primes` | partial |
+| [625](625.md) | `ThabitNumber.exists_thabit_amicable_exponent_gt_seven` | partial |
 | [626](626.md) | `TightClosure.isWeaklyFRegular_localization` | pending |
 | [627](627.md) | `Toronto.DiscreteTopology.of_t2_of_torontoSpace` | pending |
 | [628](628.md) | `TotalColoringConjecture.total_coloring_conjecture` | pending |

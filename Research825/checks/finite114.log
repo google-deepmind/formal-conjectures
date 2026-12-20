@@ -1,0 +1,17 @@
+621 accepted 4595 including degenerate 755 full rank test alone overaccepts 10464
+622 2001000 fifth-power sums distinct, cubic control 1729
+622 6858 primitive factor splits
+623 63 represented targets through 200000 after 16069 tests
+623 r 0 pair candidates 0 Sperner upper bound 1
+623 r 1 pair candidates 0 Sperner upper bound 1
+623 r 2 pair candidates 0 Sperner upper bound 2
+623 r 3 pair candidates 3 Sperner upper bound 3
+623 r 4 pair candidates 30 Sperner upper bound 6
+623 r 5 pair candidates 195 Sperner upper bound 10
+623 r 6 pair candidates 1050 Sperner upper bound 20
+623 r 7 pair candidates 5103 Sperner upper bound 35
+623 r 8 pair candidates 23310 Sperner upper bound 70
+624 prime indices [0, 1, 2, 3, 4, 6, 7, 11, 18, 34, 38, 43, 55, 64, 76, 94, 103, 143, 206, 216, 306, 324, 391, 458, 470, 827, 1274] small exclusions 1590 Fermat exclusions 432
+625 Fermat fallback [391, 4204] exclusion counts [6732, 1246, 160, 39]
+625 4202 odd primes avoided at n of bit length 10036
+625 first preservation step 1615033908022622181948 prime powers 4
