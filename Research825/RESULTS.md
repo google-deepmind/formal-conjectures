@@ -133,6 +133,7 @@ The following rows have an argument or counterexample. These results include rep
 | [602](catalog/Wikipedia/602.md) | external-negative | [OpenAI dimension-three counterexample at manuscript level.](batches/110/602.md) |
 | [608](catalog/Wikipedia/608.md) | external-positive | [Exact Trump endpoint and external global optimality result.](batches/111/608.md) |
 | [609](catalog/Wikipedia/609.md) | external-positive | [Degree-18 Bidwell endpoint from external verification.](batches/111/609.md) |
+| [611](catalog/Wikipedia/611.md) | external-positive | [Pirl radius from nor's proof and exact feasibility check.](batches/112/611.md) |
 | [668](catalog/WrittenOnTheWallII/668.md) | written-positive | [Induced trees and radius. Written reconstruction of the argument in JimmyHungX’s PR 8494.](Research/work-wall/WOW84.md) |
 | [669](catalog/WrittenOnTheWallII/669.md) | written-positive | [Compare the incidence graph of a maximum independent set with its complement in the vertex set.](Research/work-wall/WOW111.md) |
 | [671](catalog/WrittenOnTheWallII/671.md) | written-positive | [Written proof of the indicated graph inequality. See also the independent audit.](Research/work-wall/Proofs.md) |
@@ -155,6 +156,8 @@ The following rows have an argument or counterexample. These results include rep
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 112](batches/112/README.md) · One external packing value and four partial results.
 
 [Batch 111](batches/111/README.md) · Two external exact values for squares and three partial results.
 

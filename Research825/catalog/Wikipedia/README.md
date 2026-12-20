@@ -313,11 +313,11 @@
 | [608](608.md) | `SquarePacking.least_eleven_square_packing_in_square` | external-positive |
 | [609](609.md) | `SquarePacking.least_seventeen_square_packing_in_square` | external-positive |
 | [610](610.md) | `SquarePacking.least_twenty_one_circle_packing_in_square` | partial |
-| [611](611.md) | `SquarePacking.least_fifteen_circle_packing_in_circle` | pending |
-| [612](612.md) | `PolyTime.isPolyTime_squareRootSum` | pending |
-| [613](613.md) | `PolyTime.isPolyTime_squareRootSumTwoSided` | pending |
-| [614](614.md) | `StableFieldConjecture.stable_field_conjecture` | pending |
-| [615](615.md) | `SteinerSystems.large_steiner_systems` | pending |
+| [611](611.md) | `SquarePacking.least_fifteen_circle_packing_in_circle` | external-positive |
+| [612](612.md) | `PolyTime.isPolyTime_squareRootSum` | partial |
+| [613](613.md) | `PolyTime.isPolyTime_squareRootSumTwoSided` | partial |
+| [614](614.md) | `StableFieldConjecture.stable_field_conjecture` | partial |
+| [615](615.md) | `SteinerSystems.large_steiner_systems` | partial |
 | [616](616.md) | `SternPrime.stern_primes_finite` | pending |
 | [617](617.md) | `SternPrime.isSternPrime_iff` | pending |
 | [618](618.md) | `SumnerUniversalTournamentConjecture.sumner_conjecture` | pending |
