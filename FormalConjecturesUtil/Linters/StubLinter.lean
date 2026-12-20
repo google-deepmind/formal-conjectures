@@ -49,9 +49,9 @@ def hasSorry (stx : Syntax) : Bool :=
                    s.getId.eraseMacroScopes == `sorry || s.getId.eraseMacroScopes == `sorryAx))
   ) != none
 
-/-- Returns the `declId` syntax node if `decl` is named `<theorem>.answer`
-(ending in `.answer` with a non-anonymous prefix after stripping `_root_`). -/
-def answerDeclId? (decl : Syntax) : Option Syntax :=
+/-- Whether a declaration is named `<theorem>.answer` (ending in `.answer` with a non-anonymous
+prefix after stripping `_root_`). -/
+def isAnswerDef (decl : Syntax) : Bool :=
   match decl.find? (·.isOfKind ``Lean.Parser.Command.declId) with
   | some declId =>
     let (shortName, _) := Lean.Elab.expandDeclIdCore declId
@@ -60,52 +60,32 @@ def answerDeclId? (decl : Syntax) : Option Syntax :=
         shortName.replacePrefix `_root_ .anonymous
       else
         shortName
-    if cleanShort.getString! == "answer" && !cleanShort.getPrefix.isAnonymous then
-      some declId
-    else
-      none
-  | none => none
+    cleanShort.getString! == "answer" && !cleanShort.getPrefix.isAnonymous
+  | none => false
 
-/-- Whether a definition is named `<theorem>.answer`. -/
-def isAnswerDef (decl : Syntax) : Bool :=
-  (answerDeclId? decl).isSome
-
-/-- Resolves the full environment name of a declaration from its modifiers and `declId`. -/
-def resolveDeclName (mods : TSyntax ``Lean.Parser.Command.declModifiers)
-    (declId : Syntax) : CommandElabM Name := do
-  let modifiers ← elabModifiers mods
-  let (shortName, _) := Lean.Elab.expandDeclIdCore declId
-  let declName ←
-    if (`_root_).isPrefixOf shortName then
-      pure <| shortName.replacePrefix `_root_ .anonymous
-    else
-      pure <| (← getCurrNamespace) ++ shortName
+/-- Checks all `.answer` placeholder definitions declared in the current module against
+`@[question value]` theorems at end of input. Reads `env.constants.map₂` directly because Lean
+runs linters under `withoutModifyingEnv`, so `EnvExtension` updates from `checkDecl` do not
+persist across commands. -/
+def checkPendingAnswers (eoiStx : Syntax) : CommandElabM Unit := do
   let env ← getEnv
-  return if modifiers.isPrivate then mkPrivateName env declName else declName
-
-/-- Pending `.answer` definitions containing `sorry` in the current module,
-stored in the environment so they follow command snapshots and are verified
-against `ProblemAttributes.questionExt` at end of input. -/
-private initialize pendingAnswersExt : EnvExtension (Array (Name × Syntax)) ←
-  registerEnvExtension (pure #[])
-
-/-- Checks all recorded `.answer` stubs for the current module against `@[question value]`
-theorems. Uses `Lean.Linter.logLint` because `checkDecl` already filtered entries using
-each declaration's own `linter.style.stubs` option. -/
-def checkPendingAnswers : CommandElabM Unit := do
-  let entries := pendingAnswersExt.getState (← getEnv)
-  if entries.isEmpty then return
-  let qMap := ProblemAttributes.questionExt.getState (← getEnv)
-  for (declName, declStx) in entries do
-    let thmName := declName.getPrefix
-    if qMap[thmName]? != some ProblemAttributes.QuestionKind.value then
-      Lean.Linter.logLint linter.style.stubs declStx
-        "Placeholder definitions ending in `.answer` are only allowed for `@[question value]` theorems."
+  let qMap := ProblemAttributes.questionExt.getState env
+  for (declName, cinfo) in env.constants.map₂.toList do
+    let cleanName := privateToUserName declName
+    if cleanName.getString! == "answer" && !cleanName.getPrefix.isAnonymous then
+      let isSorryDef :=
+        match cinfo with
+        | .defnInfo info => info.value.hasSorry
+        | _ => false
+      if isSorryDef then
+        let thmName := declName.getPrefix
+        if qMap[thmName]? != some ProblemAttributes.QuestionKind.value then
+          logLintIf linter.style.stubs eoiStx
+            "Placeholder definitions ending in `.answer` are only allowed for `@[question value]` theorems."
 
 /-- Checks a declaration command for stubs, placeholder definitions, and axioms. -/
 def checkDecl (stx : Syntax) : CommandElabM Unit := do
   if stx.getKind == ``Lean.Parser.Command.declaration then
-    let mods : TSyntax ``Lean.Parser.Command.declModifiers := ⟨stx[0]⟩
     let decl := stx[1]
     let kind := decl.getKind
     if kind == ``Lean.Parser.Command.opaque then
@@ -118,21 +98,15 @@ def checkDecl (stx : Syntax) : CommandElabM Unit := do
             kind == ``Lean.Parser.Command.abbrev ||
             kind == ``Lean.Parser.Command.instance ||
             kind == ``Lean.Parser.Command.structure then
-      if hasSorry decl then
-        match answerDeclId? decl with
-        | some declId =>
-          if getLinterValue linter.style.stubs (← getLinterOptions) then
-            let declName ← resolveDeclName mods declId
-            modifyEnv fun env => pendingAnswersExt.modifyState env (·.push (declName, declId))
-        | none =>
-          logLintIf linter.style.stubs stx
-            "Placeholder definitions (e.g., `def foo : Type := sorry`) are not allowed."
+      if hasSorry decl && !isAnswerDef decl then
+        logLintIf linter.style.stubs stx
+          "Placeholder definitions (e.g., `def foo : Type := sorry`) are not allowed."
 
 /-- The stub linter checks that no `opaque`, `axiom`, or `def ... := sorry` definitions are present. -/
 def stubLinter : Linter where
   run := withSetOptionIn fun stx => do
     if stx.isOfKind ``Lean.Parser.Command.eoi then
-      checkPendingAnswers
+      checkPendingAnswers stx
     else if stx.getKind == ``Lean.Parser.Command.mutual then
       for arg in stx[1].getArgs do
         checkDecl arg

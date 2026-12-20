@@ -143,32 +143,16 @@ run_cmd
 
 attribute [question value] not_a_question
 
--- Disabling the linter suppresses the `.answer` check too.
-set_option linter.style.stubs false in
+-- Disabling the linter at end of input suppresses the `.answer` check.
 #guard_msgs in
 def disabled_stub.answer : Nat := sorry
 
+set_option linter.style.stubs false in
 #guard_msgs in
 run_cmd
   StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom ""])
 
--- Turning the linter off globally while opting in on a single declaration still reports at end of input.
-set_option linter.style.stubs false
-
-#guard_msgs in
-set_option linter.style.stubs true in
-def scoped_orphan.answer : Nat := by sorry
-
-/--
-warning: Placeholder definitions ending in `.answer` are only allowed for `@[question value]` theorems.
-
-Note: This linter can be disabled with `set_option linter.style.stubs false`
--/
-#guard_msgs(warning) in
-run_cmd
-  StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom ""])
-
-/-- Pair `scoped_orphan.answer` so the file's real end-of-input check stays clean. -/
+/-- Pair `disabled_stub.answer` so the file's real end-of-input check stays clean. -/
 @[category research open, question value]
-theorem scoped_orphan : scoped_orphan.answer = 0 := by
+theorem disabled_stub : disabled_stub.answer = 0 := by
   sorry
