@@ -152,11 +152,11 @@
 | [447](447.md) | `Hadamard.HadamardConjecture` | partial |
 | [448](448.md) | `HajosConjecture.hajos_conjecture.variants.five_six` | partial |
 | [449](449.md) | `Hall.hall_conjecture` | partial |
-| [450](450.md) | `Hall.weak_hall_conjecture` | pending |
-| [451](451.md) | `HardyLittlewood.first_hardy_littlewood_conjecture` | pending |
-| [452](452.md) | `HardyLittlewood.second_hardy_littlewood_conjecture` | pending |
-| [453](453.md) | `HasseWeil.exists_hasMeromorphicContinuation` | pending |
-| [454](454.md) | `HasseWeil.exists_hasAnalyticContinuation` | pending |
+| [450](450.md) | `Hall.weak_hall_conjecture` | partial |
+| [451](451.md) | `HardyLittlewood.first_hardy_littlewood_conjecture` | partial |
+| [452](452.md) | `HardyLittlewood.second_hardy_littlewood_conjecture` | partial |
+| [453](453.md) | `HasseWeil.exists_hasMeromorphicContinuation` | partial |
+| [454](454.md) | `HasseWeil.exists_hasAnalyticContinuation` | partial |
 | [455](455.md) | `HyperperfectNumber.mccranie_odd_hyperperfect_conjecture` | pending |
 | [456](456.md) | `HyperperfectNumber.minoli_bear_hyperperfect_conjecture` | pending |
 | [457](457.md) | `HyperperfectNumber.infinitely_many_hyperperfect_numbers` | pending |

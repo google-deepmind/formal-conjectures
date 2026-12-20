@@ -124,6 +124,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 080](batches/080/README.md) · Five partial results. A fixed dense prime pattern is excluded up to 2·10²⁷⁸. Two Lean lemmas compare the continuation predicates.
+
 [Batch 079](batches/079/README.md) · One external affirmative for Gyárfás–Sumner. Four partial results include a cycle blow-up proof for the two Hajós thresholds and a near-square bound for Hall.
 
 [Batch 078](batches/078/README.md) · Five partial results including a nested rational family for Goodman and a square-base exclusion for repunit collisions.

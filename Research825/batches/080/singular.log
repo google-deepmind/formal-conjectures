@@ -1,0 +1,4 @@
+singular r, cutoff, floor log10 endpoints 2150 18876 1923 1923
+singular exponent upper 28
+singular strict powers of ten 1910 1924
+singular main term for every integer N >= 3 exceeds 10^2240
