@@ -1,0 +1,22 @@
+541 m, b, c, gcd(ab,c), 2a-c 9 121 133 1 29
+541 m, b, c, gcd(ab,c), 2a-c 104855 13884144561 24239887659 9 -2250745609
+541 m, b, c, gcd(ab,c), 2a-c 376095 253358202409 283708970469 9 -814072419
+541 m, b, c, gcd(ab,c), 2a-c 623615 485512123369 667242077121 19 110549259329
+541 m, b, c, gcd(ab,c), 2a-c 787127 686781810729 1277531039421 259749 -38393211163
+541 checked odd m, survivors 499999 []
+542 square hits, axes, interior, last by size 484 6 478 (108, 119)
+542 ray start, period, forced prime divisors 7949 109634763116392113600 [193, 439, 643, 2179, 4057, 4483]
+543 pairs, missed by paired four, unrestricted four 5771 5770 4117 241
+543 least uniform maximum single index through 2000000 5 last witness before closure 1767
+543 least uniform maximum single index through 2000000 2 last witness before closure 2538
+544 modulus, distinct values 32768 32768
+544 modulus, distinct values 59049 59049
+544 modulus, distinct values 15625 9375
+544 modulus, distinct values 16807 12005
+544 modulus, distinct values 14641 9317
+544 modulus, distinct values 28561 19773
+544 maximum obstruction candidate 343867 127 7016
+545 all triples modulo tile permutation 20825 [('no', 8536), ('outside_unknown', 2942), ('outside_yes_by_bound', 758), ('yes', 8589)]
+545 sharp family through L=100, two-anchor witness and domain checks passed
+545 mixed-sign obstruction verified at L=2..100
+545 three-anchor regression passed

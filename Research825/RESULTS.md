@@ -138,6 +138,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 098](batches/098/README.md) · Five partial results including a local covering theorem and a sharp witness bound on a restricted domain.
+
 [Batch 097](batches/097/README.md) · External negative answer for 537 and four partial results. A separate parameter calculation for the edge construction remains conditional.
 
 [Batch 096](batches/096/README.md) · A collision criterion for decimal normality, a short-window obstruction near squares and a bound on exceptional windows. All five targets remain open here.

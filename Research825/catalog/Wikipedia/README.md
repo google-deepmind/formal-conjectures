@@ -243,11 +243,11 @@
 | [538](538.md) | `PellNumbers.infinite_pellNumber_primes` | partial |
 | [539](539.md) | `PerfectNumbers.infinitely_many_perfect` | partial |
 | [540](540.md) | `PerfectNumbers.infinitely_many_even_perfect` | partial |
-| [541](541.md) | `PerfectNumbers.odd_perfect_number_conjecture` | pending |
-| [542](542.md) | `PierpontPrime.infinitely_many_pierpont_primes` | pending |
-| [543](543.md) | `PollocksConjecture.pollock_tetrahedral` | pending |
-| [544](544.md) | `PollocksConjecture.pollock_tetrahedral.salzer_levine` | pending |
-| [545](545.md) | `PostCorrespondenceProblem.pcp_three_decidable` | pending |
+| [541](541.md) | `PerfectNumbers.odd_perfect_number_conjecture` | partial |
+| [542](542.md) | `PierpontPrime.infinitely_many_pierpont_primes` | partial |
+| [543](543.md) | `PollocksConjecture.pollock_tetrahedral` | partial |
+| [544](544.md) | `PollocksConjecture.pollock_tetrahedral.salzer_levine` | partial |
+| [545](545.md) | `PostCorrespondenceProblem.pcp_three_decidable` | partial |
 | [546](546.md) | `PostCorrespondenceProblem.pcp_four_decidable` | pending |
 | [547](547.md) | `PrimesAndPerfectSquares.infinite_prime_sq_add_one` | pending |
 | [548](548.md) | `PrimeTriplets.prime_triplets` | pending |
