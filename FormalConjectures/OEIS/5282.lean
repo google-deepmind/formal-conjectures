@@ -16,68 +16,60 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+meta import FormalConjecturesForMathlib.Combinatorics.Basic
 
 /-!
 # Mian–Chowla sequence
 
-The Mian–Chowla sequence is the greedy Sidon sequence: $a(1) = 1$, and $a(n)$ is the smallest
+The Mian–Chowla sequence is the greedy Sidon sequence (`greedySidon` from
+`FormalConjecturesForMathlib.Combinatorics.Basic`): $a(1) = 1$, and $a(n)$ is the smallest
 integer larger than $a(n-1)$ such that the pairwise sums $a(i) + a(j)$ with $1 \le i \le j \le n$
 are all distinct.
 
 We index the sequence from $0$, so that $a(0) = 1$ is the first term; the OEIS entry lists its
-terms starting at $n = 1$.
+terms starting at $n = 1$.  This is a different question from Erdős Problem 340
+(`FormalConjectures/ErdosProblems/340.lean`), which asks about the order of growth of the
+counting function.
 
 *References:*
 - [A005282](https://oeis.org/A005282)
+- [Erdős Problem 340](../ErdosProblems/340.lean)
 -/
 
 @[expose] public section
 
+open Finset
+
 namespace OeisA5282
 
-/-- The unordered pairwise sums of a list: the sum of the entries at positions `i ≤ j`. -/
-def sumList (l : List ℕ) : List ℕ :=
-  l.zipIdx.flatMap fun p => (l.drop p.2).map fun y => p.1 + y
-
-/-- A candidate extension of `l`: a positive number larger than every element of `l` that keeps
-the pairwise sums distinct. -/
-def goodExt (l : List ℕ) (m : ℕ) : Bool :=
-  decide (0 < m) && l.all (fun x => decide (x < m)) &&
-    decide ((sumList (l ++ [m])).Nodup)
-
-/-- The smallest extension of `l`, searching up to a generous bound. -/
-def nextTerm (l : List ℕ) : ℕ :=
-  ((List.range (2 * (l.foldr max 0) ^ 3 + 100)).filter fun m => goodExt l m).headD 0
-
-/-- The first `n` terms of the Mian–Chowla sequence. -/
-def prefixes : ℕ → List ℕ
-  | 0 => []
-  | n + 1 => let l := prefixes n; l ++ [nextTerm l]
-
-/-- The Mian–Chowla sequence, indexed from `0`. -/
-def a (n : ℕ) : ℕ := ((prefixes (n + 1))[n]?).getD 0
+/-- The Mian–Chowla sequence is the greedy Sidon sequence, indexed from `0`. -/
+abbrev a (n : ℕ) : ℕ := greedySidon n
 
 @[category test, AMS 11]
-theorem a_0 : a 0 = 1 := by native_decide
+theorem a_0 : a 0 = 1 := rfl
 
 @[category test, AMS 11]
-theorem a_1 : a 1 = 2 := by native_decide
+theorem a_1 : a 1 = 2 := by
+  simp [a, greedySidon, greedySidon.aux, greedySidon.go]
+  norm_num [Nat.find_eq_iff, IsSidon]
+  lia
 
 @[category test, AMS 11]
-theorem a_2 : a 2 = 4 := by native_decide
+theorem a_2 : a 2 = 4 := by decide +native
 
 @[category test, AMS 11]
-theorem a_3 : a 3 = 8 := by native_decide
+theorem a_3 : a 3 = 8 := by decide +native
 
 @[category test, AMS 11]
-theorem a_4 : a 4 = 13 := by native_decide
+theorem a_4 : a 4 = 13 := by decide +native
 
 @[category test, AMS 11]
-theorem a_5 : a 5 = 21 := by native_decide
+theorem a_5 : a 5 = 21 := by decide +native
 
 /--
-"Conjecture: a(n) ~ n^3 / log(n)^2."
-- [A005282]
+Conjecture (Thomas Ordowski, 2014): $a(n) \sim n^3 / \log(n)^2$.
+
+- [A005282](https://oeis.org/A005282)
 -/
 @[category research open, AMS 11]
 theorem conjecture :
