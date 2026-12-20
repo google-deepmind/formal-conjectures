@@ -99,6 +99,7 @@ The following rows have an argument or counterexample. These results include rep
 | [428](catalog/Wikipedia/428.md) | external-negative | [OpenAI subgroup obstruction transferred to arbitrary closed intervals.](batches/075/428.md) |
 | [429](catalog/Wikipedia/429.md) | external-negative | [OpenAI Theorem 1.2 directly excludes the universal upper-interval claim.](batches/075/429.md) |
 | [431](catalog/Wikipedia/431.md) | external-positive | [OpenAI Flint Hills theorem plus the double-angle identity. Lean transfer checked.](batches/076/431.md) |
+| [446](catalog/Wikipedia/446.md) | external-positive | [Hodor, Illingworth, Micek and Steiner have an external proof of the complete statement.](batches/079/446.md) |
 | [475](catalog/Wikipedia/475.md) | external-negative | [The 2026 preprint supplies the group algebra. Lean verifies the deduction of a nontrivial idempotent from the stated triple.](Research/work-kaplansky/README.md) |
 | [668](catalog/WrittenOnTheWallII/668.md) | written-positive | [Induced trees and radius. Written reconstruction of the argument in JimmyHungX’s PR 8494.](Research/work-wall/WOW84.md) |
 | [669](catalog/WrittenOnTheWallII/669.md) | written-positive | [Compare the incidence graph of a maximum independent set with its complement in the vertex set.](Research/work-wall/WOW111.md) |
@@ -122,6 +123,8 @@ The following rows have an argument or counterexample. These results include rep
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 079](batches/079/README.md) · One external affirmative for Gyárfás–Sumner. Four partial results include a cycle blow-up proof for the two Hajós thresholds and a near-square bound for Hall.
 
 [Batch 078](batches/078/README.md) · Five partial results including a nested rational family for Goodman and a square-base exclusion for repunit collisions.
 

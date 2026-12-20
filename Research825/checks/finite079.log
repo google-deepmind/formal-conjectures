@@ -1,0 +1,24 @@
+445 {'both walks positive': 3, 'smooth ends': 243, 'tested': 1698559, 'tight': 140} maximum length 85
+445 examples {'tight': (24, 5, [2, 3, 5, 7, 13]), 'both walks positive': (24, 4, [0, 1, 1, 0], 2)}
+445 factorial divisibility and noncomposite control passed
+446 induced subgraphs 2048 full clique and chromatic numbers 2 4
+446 no induced K1,6 or one-arm subdivision of K1,5
+447 empty and cyclic 12 controls passed
+447 multiplier orbits [1, 431, 431] absolute sums [(1, 4), (861, 2), (863, 2)]
+447 unordered profiles 42 including a unit [(1, 3, 29, 51), (1, 9, 11, 57), (1, 9, 39, 43), (1, 11, 27, 51), (1, 15, 25, 51), (1, 29, 33, 39)]
+447 scalar quaternion completions 42
+448 k, cycle length, labelled path models 5 5 16
+448 k, cycle length, labelled path models 5 7 29
+448 k, cycle length, labelled path models 5 9 46
+448 k, cycle length, labelled path models 5 11 67
+448 k, cycle length, labelled path models 5 13 92
+448 k, cycle length, labelled path models 5 15 121
+448 k, cycle length, labelled path models 6 5 40
+448 k, cycle length, labelled path models 6 7 91
+448 k, cycle length, labelled path models 6 9 174
+448 k, cycle length, labelled path models 6 11 297
+448 k, cycle length, labelled path models 6 13 468
+448 k, cycle length, labelled path models 6 15 695
+449 candidates, in window, zero q, best (x, signed gap) 1998000 164290 14 (5234, 17)
+449 Elkies example in window 0
+449 exact center hits in the window 198

@@ -147,11 +147,11 @@
 | [442](442.md) | `GracefulLabeling.graceful_tree_conjecture` | partial |
 | [443](443.md) | `GraphIsomorphism.isPolyTime_graphIsomorphic` | partial |
 | [444](444.md) | `Grimm.grimm_conjecture` | partial |
-| [445](445.md) | `Grimm.grimm_conjecture_weak` | pending |
-| [446](446.md) | `GyarfasSumnerConjecture.gyarfas_sumner_conjecture` | pending |
-| [447](447.md) | `Hadamard.HadamardConjecture` | pending |
-| [448](448.md) | `HajosConjecture.hajos_conjecture.variants.five_six` | pending |
-| [449](449.md) | `Hall.hall_conjecture` | pending |
+| [445](445.md) | `Grimm.grimm_conjecture_weak` | partial |
+| [446](446.md) | `GyarfasSumnerConjecture.gyarfas_sumner_conjecture` | external-positive |
+| [447](447.md) | `Hadamard.HadamardConjecture` | partial |
+| [448](448.md) | `HajosConjecture.hajos_conjecture.variants.five_six` | partial |
+| [449](449.md) | `Hall.hall_conjecture` | partial |
 | [450](450.md) | `Hall.weak_hall_conjecture` | pending |
 | [451](451.md) | `HardyLittlewood.first_hardy_littlewood_conjecture` | pending |
 | [452](452.md) | `HardyLittlewood.second_hardy_littlewood_conjecture` | pending |
