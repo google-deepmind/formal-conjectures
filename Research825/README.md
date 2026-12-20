@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 20 December 2026
 
-**128 proposed answers** comprise 100 affirmative answers and 28 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 419 statements have partial results or first-pass notes. The remaining 278 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**129 proposed answers** comprise 100 affirmative answers and 29 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 423 statements have partial results or first-pass notes. The remaining 273 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 092 · Prime gap records, Smale's mean value problem and Mersenne primes](batches/092/README.md) External negative answer for 512 verified in Lean, with four partial results.
 - [Batch 091 · Hyperbolicity, boundary area, Markov triples and maximal gaps](batches/091/README.md) Five partial results including explicit area bounds and a continued-fraction algorithm for recovering Markov triples from the maximum.
 - [Batch 090 · Semimagic cubes, Mahler and complex dynamics](batches/090/README.md) Five partial results, including a parity refinement of a spread bound and a quantitative odd-degree radial cutoff.
 - [Batch 089 · Hamiltonian paths and cycles, reverse-and-add and square entries](batches/089/README.md) Five partial results including a delay estimate and a prime-power obstruction for the center of a magic square.
@@ -124,10 +125,10 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 32 | 0 |
 | [Other](catalog/Other/README.md) | 16 | 16 | 0 |
 | [Papers](catalog/Paper/README.md) | 82 | 82 | 0 |
-| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 208 | 157 |
+| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 213 | 152 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **547** | **278** |
+| **Total** | **825** | **552** | **273** |
 
 ## Reproduce
 

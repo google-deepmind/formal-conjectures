@@ -112,6 +112,7 @@ The following rows have an argument or counterexample. These results include rep
 | [474](catalog/Wikipedia/474.md) | external-positive | [OpenAI covers n ≥ 2 and the existing dimension-one theorem completes the transfer.](batches/084/474.md) |
 | [475](catalog/Wikipedia/475.md) | external-negative | [The 2026 preprint supplies the group algebra. Lean verifies the deduction of a nontrivial idempotent from the stated triple.](Research/work-kaplansky/README.md) |
 | [490](catalog/Wikipedia/490.md) | external-negative | [OpenAI's affine cylinder gives counterexamples in all dimensions at least five.](batches/087/490.md) |
+| [512](catalog/Wikipedia/512.md) | external-negative | [GPT-6 Astra's constant-one disproof independently replayed and transferred in Lean.](batches/092/512.md) |
 | [668](catalog/WrittenOnTheWallII/668.md) | written-positive | [Induced trees and radius. Written reconstruction of the argument in JimmyHungX’s PR 8494.](Research/work-wall/WOW84.md) |
 | [669](catalog/WrittenOnTheWallII/669.md) | written-positive | [Compare the incidence graph of a maximum independent set with its complement in the vertex set.](Research/work-wall/WOW111.md) |
 | [671](catalog/WrittenOnTheWallII/671.md) | written-positive | [Written proof of the indicated graph inequality. See also the independent audit.](Research/work-wall/Proofs.md) |
@@ -134,6 +135,8 @@ The following rows have an argument or counterexample. These results include rep
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 092](batches/092/README.md) · External negative answer for 512 verified in Lean, with four partial results.
 
 [Batch 091](batches/091/README.md) · Five partial results including explicit area bounds and a continued-fraction algorithm for recovering Markov triples from the maximum.
 

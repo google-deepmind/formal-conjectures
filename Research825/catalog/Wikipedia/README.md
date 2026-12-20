@@ -213,11 +213,11 @@
 | [508](508.md) | `Mandelbrot.volume_frontier_multibrotSet_eq_zero` | partial |
 | [509](509.md) | `MarkovNumbers.markov_unicity_conjecture` | partial |
 | [510](510.md) | `MaximalPrimeGap.shanks_maximal_prime_gap_conjecture` | partial |
-| [511](511.md) | `MaximalPrimeGap.shanks_maximal_prime_gap_conjecture.variants.record_indices` | pending |
-| [512](512.md) | `MeanValueProblem.mean_value_problem` | pending |
-| [513](513.md) | `Mersenne.new_mersenne_conjecture` | pending |
-| [514](514.md) | `Mersenne.new_mersenne_conjecture.variants.prime` | pending |
-| [515](515.md) | `Mersenne.infinitely_many_mersenne_primes` | pending |
+| [511](511.md) | `MaximalPrimeGap.shanks_maximal_prime_gap_conjecture.variants.record_indices` | partial |
+| [512](512.md) | `MeanValueProblem.mean_value_problem` | external-negative |
+| [513](513.md) | `Mersenne.new_mersenne_conjecture` | partial |
+| [514](514.md) | `Mersenne.new_mersenne_conjecture.variants.prime` | partial |
+| [515](515.md) | `Mersenne.infinitely_many_mersenne_primes` | partial |
 | [516](516.md) | `Mersenne.lenstra_pomerance_wagstaff_conjecture` | pending |
 | [517](517.md) | `Mersenne.catalans_mersenne_conjecture` | pending |
 | [518](518.md) | `Mersenne.squarefree_mersenne_of_prime` | pending |
