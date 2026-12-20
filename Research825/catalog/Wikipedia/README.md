@@ -308,11 +308,11 @@
 | [603](603.md) | `SmithNumber.infinite_smith_brothers` | partial |
 | [604](604.md) | `SnakeInBox.snake_dim_nine` | partial |
 | [605](605.md) | `SolitaryNumber.is_ten_solitary` | partial |
-| [606](606.md) | `SolitaryNumber.infinite_club_exists` | pending |
-| [607](607.md) | `SparseRuler.wichmann_conjecture` | pending |
-| [608](608.md) | `SquarePacking.least_eleven_square_packing_in_square` | pending |
-| [609](609.md) | `SquarePacking.least_seventeen_square_packing_in_square` | pending |
-| [610](610.md) | `SquarePacking.least_twenty_one_circle_packing_in_square` | pending |
+| [606](606.md) | `SolitaryNumber.infinite_club_exists` | partial |
+| [607](607.md) | `SparseRuler.wichmann_conjecture` | partial |
+| [608](608.md) | `SquarePacking.least_eleven_square_packing_in_square` | external-positive |
+| [609](609.md) | `SquarePacking.least_seventeen_square_packing_in_square` | external-positive |
+| [610](610.md) | `SquarePacking.least_twenty_one_circle_packing_in_square` | partial |
 | [611](611.md) | `SquarePacking.least_fifteen_circle_packing_in_circle` | pending |
 | [612](612.md) | `PolyTime.isPolyTime_squareRootSum` | pending |
 | [613](613.md) | `PolyTime.isPolyTime_squareRootSumTwoSided` | pending |
