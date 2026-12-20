@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 20 December 2026
 
-**115 proposed answers** comprise 90 affirmative answers and 25 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 353 statements have partial results or first-pass notes. The remaining 357 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**116 proposed answers** comprise 91 affirmative answers and 25 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 357 statements have partial results or first-pass notes. The remaining 352 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 076 · Prime gaps, Cookson Hills and Fröberg witnesses](batches/076/README.md) One external affirmative with a Lean transfer. Four partial results include a conditional restriction at primorials and characteristic-free Hilbert series examples.
 - [Batch 075 · Fermat–Catalan, Fibonacci primes and subgroup intervals](batches/075/README.md) Three external answers across two mathematical results. Both Fibonacci targets remain partial.
 - [Batch 074 · Feit–Thompson and Fermat numbers](batches/074/README.md) A lift obstruction, a conditional exponent bound, two counting criteria and a square-divisor test. All five targets remain open here.
 - [Batch 073 · Two external proofs and three arithmetic tests](batches/073/README.md) OpenAI supplies both exponentials proofs. The third cuboid, sixth powers and factorial primes have partial results.
@@ -108,10 +109,10 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 32 | 0 |
 | [Other](catalog/Other/README.md) | 16 | 16 | 0 |
 | [Papers](catalog/Paper/README.md) | 82 | 82 | 0 |
-| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 129 | 236 |
+| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 134 | 231 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **468** | **357** |
+| **Total** | **825** | **473** | **352** |
 
 ## Reproduce
 

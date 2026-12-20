@@ -132,11 +132,11 @@
 | [427](427.md) | `FibonacciPrimes.fib_primes_infinite.variant` | partial |
 | [428](428.md) | `FiniteLatticeRepresentationProblem.finite_lattice_representation_problem` | external-negative |
 | [429](429.md) | `FiniteLatticeRepresentationProblem.finite_lattice_representation_problem.variants.upper_interval` | external-negative |
-| [430](430.md) | `Firoozbakht.firoozbakht_conjecture` | pending |
-| [431](431.md) | `FlintCooksonHills.cookson_hills_series_converges` | pending |
-| [432](432.md) | `FortuneConjecture.fortune_conjecture` | pending |
-| [433](433.md) | `FrobergConjecture.froberg_conjecture` | pending |
-| [434](434.md) | `FrobergConjecture.froberg_conjecture.variants.infinite_field` | pending |
+| [430](430.md) | `Firoozbakht.firoozbakht_conjecture` | partial |
+| [431](431.md) | `FlintCooksonHills.cookson_hills_series_converges` | external-positive |
+| [432](432.md) | `FortuneConjecture.fortune_conjecture` | partial |
+| [433](433.md) | `FrobergConjecture.froberg_conjecture` | partial |
+| [434](434.md) | `FrobergConjecture.froberg_conjecture.variants.infinite_field` | partial |
 | [435](435.md) | `Fuglede.FugledeConjecture.variants.dim_1` | pending |
 | [436](436.md) | `GapConjecture.gap_conjecture` | pending |
 | [437](437.md) | `GaussCircleProblem.error_isBigO` | pending |

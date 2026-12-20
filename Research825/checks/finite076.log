@@ -1,0 +1,14 @@
+430: pairs 148932 last [1999979, 1999993] needed direct powers [(2, 3, 5), (4, 7, 11)]
+430: smallest rational certificate ratio for p>=1000, numerator/denominator/k/p/r (1812212242, 1404999918, 217, 1327, 1361)
+431 Flint terms 10000 floor(10^20 * partial sum) 3031451083301389551269
+431 Cookson terms 10000 floor(10^20 * partial sum) 4299489813593799257973
+431 even Flint terms 10000 floor(10^20 * partial sum) 229091903027974650288
+432: exact initial offsets [3, 5, 7, 13, 23, 17, 19, 23, 37, 61, 67] small log bounds 224
+432: first perturbed failure, Q,k,m,Qk+m 2 44 9 97
+432: first perturbed failure, Q,k,m,Qk+m 6 221 35 1361
+432: first perturbed failure, Q,k,m,Qk+m 30 2018 49 60589
+433 n,s,blocks,permutation size,first zero: 13 2 13 78 11
+433 n,s,blocks,permutation size,first zero: 22 3 77 1540 19
+434 n,classes,basis size,profiles: 9 4 84 8
+434 n,classes,basis size,profiles: 27 13 2925 17
+434 n=8: 24-row and 28-column minors 1 -1
