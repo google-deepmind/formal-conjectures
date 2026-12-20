@@ -119,10 +119,11 @@ theorem conjecture_2 (n : ℕ) (hn : 2 ≤ n) :
 Conjecture: The polynomials $s_n(x) = \sum_{k=0}^n (k+1) x^k$ for
 $n \ge 1$ are all irreducible over the field of rational numbers.
 
-Proved by TheSil for the reciprocal polynomials; see the [proof](https://github.com/TheSil/mse_3218248/tree/b33e63c1b58c0df0404cef5d32dd28a914e98023) and the
-[coefficient-reversal verification](https://github.com/AItoBit/OEIS-enunciados-abiertos/blob/main/research/2026-12-20-a217785-external-proof.md).
+TheSil has a [Lean proof for the reciprocal polynomials](https://github.com/TheSil/mse_3218248/tree/b33e63c1b58c0df0404cef5d32dd28a914e98023).
+A separate [Lean replay](https://github.com/AItoBit/OEIS-enunciados-abiertos/actions/runs/50607999605)
+checks the coefficient-reversal argument for this statement.
 -/
-@[category research solved, AMS 11 12]
+@[category research open, AMS 11 12]
 theorem conjecture_3 (n : ℕ) (hn : 1 ≤ n) :
     Irreducible (Polynomial.map (Int.castRingHom ℚ) (polyS n)) := by
   sorry
