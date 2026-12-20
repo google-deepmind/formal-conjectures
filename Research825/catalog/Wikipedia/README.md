@@ -268,11 +268,11 @@
 | [563](563.md) | `ReconstructionConjecture.edge_reconstruction_conjecture` | partial |
 | [564](564.md) | `RegularPrimes.regularprime_conjecture` | partial |
 | [565](565.md) | `RepunitPrime.infinitely_many_repunit_primes` | partial |
-| [566](566.md) | `AlgebraicGeometry.resolution_of_singularities` | pending |
-| [567](567.md) | `RiemannZetaValues.irrational_seven` | pending |
-| [568](568.md) | `RiemannZetaValues.irrational_nine` | pending |
-| [569](569.md) | `RiemannZetaValues.irrational_eleven` | pending |
-| [570](570.md) | `RiemannZetaValues.irrational_odd` | pending |
+| [566](566.md) | `AlgebraicGeometry.resolution_of_singularities` | external-positive |
+| [567](567.md) | `RiemannZetaValues.irrational_seven` | external-positive |
+| [568](568.md) | `RiemannZetaValues.irrational_nine` | external-positive |
+| [569](569.md) | `RiemannZetaValues.irrational_eleven` | external-positive |
+| [570](570.md) | `RiemannZetaValues.irrational_odd` | external-positive |
 | [571](571.md) | `RiemannZetaValues.transcendental_three` | pending |
 | [572](572.md) | `RotaBasisConjecture.rota_basis_conjecture` | pending |
 | [573](573.md) | `RotaBasisConjecture.rota_basis_conjecture.variants.vector_space` | pending |

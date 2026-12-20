@@ -1,0 +1,30 @@
+--- a/FormalConjectures/Wikipedia/ResolutionOfSingularities.lean
++++ b/FormalConjectures/Wikipedia/ResolutionOfSingularities.lean
+@@ -25,3 +25,3 @@
+ over a field of characteristic zero admits one. In positive characteristic this is known over a
+-perfect field in dimension at most three, and is open from dimension four on. Perfectness of $k$
++perfect field in all dimensions by the anonymous Lean development [Anon26]. Perfectness of $k$
+ cannot be dropped from the statement in this form: over an imperfect field it fails already in
+@@ -32,2 +32,4 @@
+ * [Wikipedia](https://en.wikipedia.org/wiki/Resolution_of_singularities)
++* [Anon26] Anonymous, [Resolutions](https://www.math.ias.edu/~bhatt/resolutions/),
++  Lean sources posted by B. Bhatt and J. Kollár on 6 December 2026.
+ * [Hir1964] H. Hironaka, Resolution of singularities of an algebraic variety over a field of
+@@ -100,6 +102,8 @@
+ 
+-This is open from dimension four on; see [Hau2010]. Perfectness of $k$ is needed for the
++See [Anon26], theorem `Desingularization.resolutionOverPerfectField`, and the
++[comparison with this statement](https://github.com/CBirkbeck/resolutionOfSingularities/blob/35194a3ea0eb25d45fab281b61c0c5dab68ecfb7/Verification/FormalConjecturesResolution.lean).
++Perfectness of $k$ is needed for the
+ conclusion as stated; see `exists_not_hasResolution_of_not_perfectField`.
+ -/
+-@[category research open, AMS 14]
++@[category research solved, AMS 14]
+ theorem resolution_of_singularities (k : Type u) [Field k] [PerfectField k] (p : ℕ)
+@@ -129,4 +133,4 @@
+ Noetherian quasi-excellent scheme of dimension at most three in any characteristic. That theorem
+-gives an everywhere regular source, which over a perfect field is the same as a smooth one. The
+-problem is open in positive characteristic from dimension four on.
++gives an everywhere regular source, which over a perfect field is the same as a smooth one. See
++[Anon26] for the higher-dimensional result over perfect fields.
+ -/

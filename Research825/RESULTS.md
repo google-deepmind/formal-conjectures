@@ -68,6 +68,7 @@ The following rows have an argument or counterexample. These results include rep
 | [290](catalog/Paper/290.md) | external-positive | [Ursin project, strict simple proportion with rational witness 37/55. External Lean build not replayed.](batches/048/290.md) |
 | [292](catalog/Paper/292.md) | external-positive | [Ursin project, strict distinct proportion for primitive characters. External Lean build not replayed.](batches/048/292.md) |
 | [295](catalog/Paper/295.md) | external-positive | [Alpöge–Anonymous–Claude uniform bound, externally checked by Sutherland. Written transfer to the catalog.](batches/049/295.md) |
+| [301](catalog/Paper/301.md) | external-positive | [OpenAI solution for all weights and external Comparator report.](batches/103/301.md) |
 | [302](catalog/Wikipedia/302.md) | external-positive | [OpenAI ClassicalABC finiteness theorem. Independent external check by Sutherland.](batches/050/302.md) |
 | [303](catalog/Wikipedia/303.md) | external-positive | [OpenAI ClassicalABC strict multiplier theorem. Independent external check by Sutherland.](batches/050/303.md) |
 | [304](catalog/Wikipedia/304.md) | external-positive | [OpenAI ClassicalABC quality theorem. Independent external check by Sutherland.](batches/050/304.md) |
@@ -116,6 +117,11 @@ The following rows have an argument or counterexample. These results include rep
 | [530](catalog/Wikipedia/530.md) | external-positive | [Kızmaz and Xu report affirmative answers in preprints, without full independent replay here.](batches/095/530.md) |
 | [537](catalog/Wikipedia/537.md) | external-negative | [Appozai disproof independently replayed via Wildberger in Lean. Gu gives a different construction.](batches/097/537.md) |
 | [546](catalog/Wikipedia/546.md) | external-negative | [Halava and Salo disprove decidability for exactly four pairs.](batches/099/546.md) |
+| [566](catalog/Wikipedia/566.md) | external-positive | [Anonymous Lean development and matching adapter for perfect fields.](batches/103/566.md) |
+| [567](catalog/Wikipedia/567.md) | external-positive | [OpenAI proves irrationality at seven. Independent finite denominator exclusion.](batches/103/567.md) |
+| [568](catalog/Wikipedia/568.md) | external-positive | [OpenAI proves irrationality at nine. Separate obstruction for eta approximants.](batches/103/568.md) |
+| [569](catalog/Wikipedia/569.md) | external-positive | [OpenAI proves irrationality at eleven. Separate weight-twelve test.](batches/103/569.md) |
+| [570](catalog/Wikipedia/570.md) | external-positive | [OpenAI covers all indices 2n+1 with n ≥ 1. Independent height constraint.](batches/103/570.md) |
 | [668](catalog/WrittenOnTheWallII/668.md) | written-positive | [Induced trees and radius. Written reconstruction of the argument in JimmyHungX’s PR 8494.](Research/work-wall/WOW84.md) |
 | [669](catalog/WrittenOnTheWallII/669.md) | written-positive | [Compare the incidence graph of a maximum independent set with its complement in the vertex set.](Research/work-wall/WOW111.md) |
 | [671](catalog/WrittenOnTheWallII/671.md) | written-positive | [Written proof of the indicated graph inequality. See also the independent audit.](Research/work-wall/Proofs.md) |
@@ -138,6 +144,8 @@ The following rows have an argument or counterexample. These results include rep
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 103](batches/103/README.md) · Five externally sourced affirmative answers and a separate update for ID 301.
 
 [Batch 102](batches/102/README.md) · Five partial results including a denominator-free exclusion and two reconstruction criteria.
 

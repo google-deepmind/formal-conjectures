@@ -1,0 +1,29 @@
+566 p, singular chart points, smooth z-chart points, blowups 2 4 8 2
+566 p, singular chart points, smooth z-chart points, blowups 3 12 48 2
+566 p, singular chart points, smooth z-chart points, blowups 5 30 480 3
+566 p, singular chart points, smooth z-chart points, blowups 7 56 2016 4
+566 p, singular chart points, smooth z-chart points, blowups 11 132 13200 6
+566 p, singular chart points, smooth z-chart points, blowups 13 182 26208 7
+567 m, convergents read, denominator digit counts 1024 272 145 145
+567 m, convergents read, denominator digit counts 8192 2320 1200 1201
+567 m, denominator bits 8 76
+567 m, denominator bits 16 153
+567 m, denominator bits 32 362
+567 m, denominator bits 64 694
+567 m, denominator bits 128 1410
+567 m, denominator bits 256 2796
+567 m, denominator bits 512 5711
+568 25 16 1 535 0 451 461
+568 25 16 1 536 0 454 463
+568 50 32 2 1072 0 932 940
+568 50 32 2 1075 0 936 944
+568 100 64 3 2155 0 1902 1910
+568 100 64 3 2164 0 1913 1920
+568 200 128 8 4307 67 3832 3839
+568 200 128 8 4305 69 3831 3838
+568 400 256 12 8817 0 7896 7903
+568 400 256 12 8818 0 7899 7906
+568 800 512 20 17656 0 15846 15853
+568 800 512 20 17669 0 15860 15867
+569 constant 1453/425675250 common floor scaled by 10^60 1000494188604119464558702282526469936468606435758208617119141
+570 244 odd exponents, 24400 exclusions for numerator excesses 1..100

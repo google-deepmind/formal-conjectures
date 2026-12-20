@@ -1,0 +1,38 @@
+--- a/FormalConjectures/Wikipedia/RiemannZetaValues.lean
++++ b/FormalConjectures/Wikipedia/RiemannZetaValues.lean
+@@ -48,4 +48,7 @@
+ $\zeta(7)$ is irrational.
++
++See OpenAI, [Algebraic independence of odd zeta values](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026),
++Theorem 1.1, and the [Lean proof](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/MixedTate/RiemannZetaValues.lean).
+ -/
+-@[category research open, AMS 11 33]
++@[category research solved, AMS 11 33]
+ theorem irrational_seven : ∃ x, Irrational x ∧ riemannZeta 7 = x := by
+@@ -55,4 +58,7 @@
+ $\zeta(9)$ is irrational.
++
++See OpenAI, [Algebraic independence of odd zeta values](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026),
++Theorem 1.1, and the [Lean proof](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/MixedTate/RiemannZetaValues.lean).
+ -/
+-@[category research open, AMS 11 33]
++@[category research solved, AMS 11 33]
+ theorem irrational_nine : ∃ x, Irrational x ∧ riemannZeta 9 = x := by
+@@ -62,4 +68,7 @@
+ $\zeta(11)$ is irrational.
++
++See OpenAI, [Algebraic independence of odd zeta values](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026),
++Theorem 1.1, and the [Lean proof](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/MixedTate/RiemannZetaValues.lean).
+ -/
+-@[category research open, AMS 11 33]
++@[category research solved, AMS 11 33]
+ theorem irrational_eleven : ∃ x, Irrational x ∧ riemannZeta 11 = x := by
+@@ -69,4 +78,7 @@
+ $\zeta(2n + 1)$ is irrational for any $n\in\mathbb{N}^{+}$.
++
++See OpenAI, [Algebraic independence of odd zeta values](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026),
++Theorem 1.1, and the [Lean proof](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/MixedTate/RiemannZetaValues.lean).
+ -/
+-@[category research open, AMS 11 33]
++@[category research solved, AMS 11 33]
+ theorem irrational_odd (n : ℕ) (hn : 0 < n) :
