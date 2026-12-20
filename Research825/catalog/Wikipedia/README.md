@@ -208,11 +208,11 @@
 | [503](503.md) | `Mandelbrot.MLC` | partial |
 | [504](504.md) | `Mandelbrot.MLC_general_exponent` | partial |
 | [505](505.md) | `Mandelbrot.density_of_hyperbolicity` | partial |
-| [506](506.md) | `Mandelbrot.density_of_hyperbolicity_general_exponent` | pending |
-| [507](507.md) | `Mandelbrot.volume_frontier_mandelbrotSet_eq_zero` | pending |
-| [508](508.md) | `Mandelbrot.volume_frontier_multibrotSet_eq_zero` | pending |
-| [509](509.md) | `MarkovNumbers.markov_unicity_conjecture` | pending |
-| [510](510.md) | `MaximalPrimeGap.shanks_maximal_prime_gap_conjecture` | pending |
+| [506](506.md) | `Mandelbrot.density_of_hyperbolicity_general_exponent` | partial |
+| [507](507.md) | `Mandelbrot.volume_frontier_mandelbrotSet_eq_zero` | partial |
+| [508](508.md) | `Mandelbrot.volume_frontier_multibrotSet_eq_zero` | partial |
+| [509](509.md) | `MarkovNumbers.markov_unicity_conjecture` | partial |
+| [510](510.md) | `MaximalPrimeGap.shanks_maximal_prime_gap_conjecture` | partial |
 | [511](511.md) | `MaximalPrimeGap.shanks_maximal_prime_gap_conjecture.variants.record_indices` | pending |
 | [512](512.md) | `MeanValueProblem.mean_value_problem` | pending |
 | [513](513.md) | `Mersenne.new_mersenne_conjecture` | pending |

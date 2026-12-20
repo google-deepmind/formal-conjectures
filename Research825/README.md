@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 20 December 2026
 
-**128 proposed answers** comprise 100 affirmative answers and 28 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 414 statements have partial results or first-pass notes. The remaining 283 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**128 proposed answers** comprise 100 affirmative answers and 28 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 419 statements have partial results or first-pass notes. The remaining 278 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 091 · Hyperbolicity, boundary area, Markov triples and maximal gaps](batches/091/README.md) Five partial results including explicit area bounds and a continued-fraction algorithm for recovering Markov triples from the maximum.
 - [Batch 090 · Semimagic cubes, Mahler and complex dynamics](batches/090/README.md) Five partial results, including a parity refinement of a spread bound and a quantitative odd-degree radial cutoff.
 - [Batch 089 · Hamiltonian paths and cycles, reverse-and-add and square entries](batches/089/README.md) Five partial results including a delay estimate and a prime-power obstruction for the center of a magic square.
 - [Batch 088 · Littlewood, local uniformization, log-rank and lonely runners](batches/088/README.md) Five partial results. A strict five-eighths row threshold limits the number of distinct columns to rank plus two. For p = 3, the capped Littlewood constant at M = 28 is 3892/29525.
@@ -123,10 +124,10 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 32 | 0 |
 | [Other](catalog/Other/README.md) | 16 | 16 | 0 |
 | [Papers](catalog/Paper/README.md) | 82 | 82 | 0 |
-| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 203 | 162 |
+| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 208 | 157 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **542** | **283** |
+| **Total** | **825** | **547** | **278** |
 
 ## Reproduce
 

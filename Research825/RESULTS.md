@@ -135,6 +135,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 091](batches/091/README.md) · Five partial results including explicit area bounds and a continued-fraction algorithm for recovering Markov triples from the maximum.
+
 [Batch 090](batches/090/README.md) · Five partial results, including a parity refinement of a spread bound and a quantitative odd-degree radial cutoff.
 
 [Batch 089](batches/089/README.md) · Five partial results including a delay estimate and a prime-power obstruction for the center of a magic square.

@@ -1,0 +1,35 @@
+506 degree 2 exact center counts through period 6 [1, 1, 3, 6, 15, 27]
+506 degree 3 exact center counts through period 6 [1, 2, 8, 24, 80, 232]
+506 degree 4 exact center counts through period 6 [1, 3, 15, 60, 255, 1005]
+506 degree 5 exact center counts through period 6 [1, 4, 24, 120, 624, 3096]
+506 degree 6 exact center counts through period 6 [1, 5, 35, 210, 1295, 7735]
+506 degree 7 exact center counts through period 6 [1, 6, 48, 336, 2400, 16752]
+506 degree 8 exact center counts through period 6 [1, 7, 63, 504, 4095, 32697]
+506 degree 9 exact center counts through period 6 [1, 8, 80, 720, 6560, 58960]
+506 degree 10 exact center counts through period 6 [1, 9, 99, 990, 9999, 99891]
+506 degree 11 exact center counts through period 6 [1, 10, 120, 1320, 14640, 160920]
+507 exterior upper units pi/10^8 60330604 60330605
+507 period three lower units pi/10^8 1799765 1799766
+507 boundary upper units pi/10^8 14780838 14780839
+508 3 upper millionths of pi 549765
+508 4 upper millionths of pi 491827
+508 5 upper millionths of pi 446704
+508 8 upper millionths of pi 355367
+508 12 upper millionths of pi 284091
+508 16 upper millionths of pi 239065
+508 32 upper millionths of pi 151368
+508 64 upper millionths of pi 91335
+508 100 upper millionths of pi 64677
+508 256 upper millionths of pi 30123
+508 512 upper millionths of pi 16762
+508 1000 upper millionths of pi 9424
+508 2048 upper millionths of pi 5075
+509 sorted triples 328 nonexceptional 326
+509 empty unions 0 no alternate first entry after filtering 106
+509 alternative queries before/after 13720 7170 worst (83, 679891637638612258)
+509 surviving residues 0
+510 completed gaps through 10000000 records 22 last (4652353, 154)
+510 H 25 scaled normalized log product in 1482484 1482485 units of 1e-6
+510 H 64 scaled normalized log product in 1427318 1427319 units of 1e-6
+510 H 100 scaled normalized log product in 1375006 1375007 units of 1e-6
+510 H 144 scaled normalized log product in 1323845 1323846 units of 1e-6
