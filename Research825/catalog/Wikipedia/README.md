@@ -343,11 +343,11 @@
 | [638](638.md) | `Transcendental.pi_pow_pi_pow_pi_pow_pi_not_integer` | external-positive |
 | [639](639.md) | `Transcendental.rlog_pi_transcendental` | external-positive |
 | [640](640.md) | `Transcendental.rlog_rlog_two_transcendental` | external-positive |
-| [641](641.md) | `Transcendental.sin_exp_transcendental` | pending |
-| [642](642.md) | `Transcendental.transcendental_catalanConstant` | pending |
-| [643](643.md) | `Transcendental.transcendental_gompertzConstant` | pending |
-| [644](644.md) | `Transcendental.transcendental_gamma_one_div` | pending |
-| [645](645.md) | `TuzaConjecture.tuza_conjecture` | pending |
+| [641](641.md) | `Transcendental.sin_exp_transcendental` | external-positive |
+| [642](642.md) | `Transcendental.transcendental_catalanConstant` | external-positive |
+| [643](643.md) | `Transcendental.transcendental_gompertzConstant` | partial |
+| [644](644.md) | `Transcendental.transcendental_gamma_one_div` | external-positive |
+| [645](645.md) | `TuzaConjecture.tuza_conjecture` | partial |
 | [646](646.md) | `TwinPrimes.twin_primes` | pending |
 | [647](647.md) | `UnionClosed.union_closed` | pending |
 | [648](648.md) | `UnionClosed.union_closed.variants.cardinality_even_of_union_closed_tight` | pending |

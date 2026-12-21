@@ -149,6 +149,9 @@ The following rows have an argument or counterexample. These results include rep
 | [638](catalog/Wikipedia/638.md) | external-positive | [Integer exclusion from transcendence, with a precise limit on the prefix test.](batches/117/638.md) |
 | [639](catalog/Wikipedia/639.md) | external-positive | [Independence of π and its logarithm.](batches/117/639.md) |
 | [640](catalog/Wikipedia/640.md) | external-positive | [Two-generator deduction for log(log 2).](batches/117/640.md) |
+| [641](catalog/Wikipedia/641.md) | external-positive | [Deduction from complex Schanuel for sin(e), with a Lean transfer lemma.](batches/118/641.md) |
+| [642](catalog/Wikipedia/642.md) | external-positive | [Catalan as the first positive even beta value in recent preprints.](batches/118/642.md) |
+| [644](catalog/Wikipedia/644.md) | external-positive | [Li Xiang's singleton criterion plus the separate half argument.](batches/118/644.md) |
 | [668](catalog/WrittenOnTheWallII/668.md) | written-positive | [Induced trees and radius. Written reconstruction of the argument in JimmyHungX’s PR 8494.](Research/work-wall/WOW84.md) |
 | [669](catalog/WrittenOnTheWallII/669.md) | written-positive | [Compare the incidence graph of a maximum independent set with its complement in the vertex set.](Research/work-wall/WOW111.md) |
 | [671](catalog/WrittenOnTheWallII/671.md) | written-positive | [Written proof of the indicated graph inequality. See also the independent audit.](Research/work-wall/Proofs.md) |
@@ -171,6 +174,8 @@ The following rows have an argument or counterexample. These results include rep
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 118](batches/118/README.md) · Three reported external positive answers and two partial results. The latter include an exact denominator exclusion for Euler–Gompertz and a sufficient packing criterion for Tuza.
 
 [Batch 117](batches/117/README.md) · External Schanuel consequences for four tower-related statements and log(log 2), with independent rational enclosures.
 
