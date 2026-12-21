@@ -41,8 +41,9 @@ where $\gamma_2(G)$ is the 2-domination number (the minimum size of a set $D$ su
 vertex outside $D$ has at least two neighbours in $D$) and
 $T$ is the set of numbers $k$ such that some vertex lies in exactly $k$ triangles.
 
-See the [proof and references](https://github.com/rose-and-code/rose-burn-token/blob/main/problems/wowii/384b/ref.md)
-for the general statement and related bounds.
+A complete Lean 4 proof was given in
+[shuo44345-hub/wowii-384b-proof](https://github.com/shuo44345-hub/wowii-384b-proof/tree/26bed06175449a587d8eba338254d859a3f31b8c)
+(Apache-2.0, commit `26bed061`).
 -/
 @[category research solved, AMS 5]
 theorem conjecture384b (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
