@@ -13,21 +13,23 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjectures.OEIS.«7918»
-import FormalConjectures.OEIS.«167918»
-import FormalConjectures.OEIS.«182126»
+import FormalConjectures.OEIS.«234246»
+import FormalConjectures.OEIS.«236998»
+import FormalConjectures.OEIS.«223086»
+import FormalConjectures.OEIS.«113213»
 
 /-! Verify the dependencies of the OEIS tests and API lemmas. -/
 
-#print axioms OeisA7918.a_spec
-#print axioms OeisA7918.isApOfNPrimes.a_le_start
-#print axioms OeisA7918.a_eq_sInf_iff
-#print axioms OeisA7918.all_lengths_iff_prime_lengths
+#print axioms OeisA234246.a_pos_iff
 
-#print axioms OeisA167918.S_strictMono
-#print axioms OeisA167918.a_ne_zero_iff
-#print axioms OeisA167918.S_a_eq_double_iff
+#print axioms OeisA236998.a_pos_iff
+#print axioms OeisA236998.totient_product_add_one_iff
+#print axioms OeisA236998.conjecture_2_iff_a234246_conjecture_5
 
-#print axioms OeisA182126.a_eq_gap_product_iff
-#print axioms OeisA182126.prime_values_le_61
-#print axioms OeisA182126.prime_values_of_gap_identity
+#print axioms OeisA223086.step_injective
+#print axioms OeisA223086.injective_iff_no_return
+#print axioms OeisA223086.injective_iff_tendsto
+
+#print axioms OeisA113213.isLeast_a
+#print axioms OeisA113213.pair_iff_sum
+#print axioms OeisA113213.conjecture_iff_bounded_pair
