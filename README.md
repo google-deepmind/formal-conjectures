@@ -69,7 +69,8 @@ There are three special directories:
     mathlib's directory structure.
 
 -   `FormalConjecturesFrontier` allows statements to use dependencies beyond Mathlib,
-    including [Tau Ceti](https://github.com/TauCetiProject/TauCeti). To propose a new
+    including [Tau Ceti](https://github.com/TauCetiProject/TauCeti) and
+    [Cslib](https://github.com/leanprover/cslib). To propose a new
     dependency, open a GitHub issue or start a Zulip thread to discuss it; see its
     [README](./FormalConjecturesFrontier/README.md).
 

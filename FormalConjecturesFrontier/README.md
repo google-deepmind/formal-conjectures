@@ -1,8 +1,9 @@
 # Formal Conjectures Frontier
 
 This library allows conjecture statements to use dependencies beyond Mathlib.
-Tau Ceti is currently available. Follow the source folders, statement conventions,
-and attributes described in [CONTRIBUTING.md](../CONTRIBUTING.md).
+[Tau Ceti](https://github.com/TauCetiProject/TauCeti) and
+[Cslib](https://github.com/leanprover/cslib) are available. Follow the source folders,
+statement conventions, and attributes described in [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 Prefer a simple statement using Mathlib in `FormalConjectures/` when it expresses the
 source faithfully. Use Frontier when an external library provides substantial definitions
