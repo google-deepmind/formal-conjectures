@@ -175,6 +175,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 120](batches/120/README.md) · Five partial results including simultaneous local prescriptions in varying quadratic fields and an orbit construction at order 172.
+
 [Batch 119](batches/119/README.md) · Five partial results including a three-prime obstruction and the distinction between the cardinal and perfect-set formulations of Vaught.
 
 [Batch 118](batches/118/README.md) · Three reported external positive answers and two partial results. The latter include an exact denominator exclusion for Euler–Gompertz and a sufficient packing criterion for Tuza.

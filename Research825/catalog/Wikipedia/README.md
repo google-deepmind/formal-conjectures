@@ -353,11 +353,11 @@
 | [648](648.md) | `UnionClosed.union_closed.variants.cardinality_even_of_union_closed_tight` | partial |
 | [649](649.md) | `UntouchableNumber.unique_odd_untouchable_conjecture` | partial |
 | [650](650.md) | `VaughtConjecture.vaught_conjecture` | partial |
-| [651](651.md) | `VizingConjecture.vizing_conjecture` | pending |
-| [652](652.md) | `WallSunSun.exists_isWallSunSunPrime` | pending |
-| [653](653.md) | `WallSunSun.infinite_isWallSunSunPrime` | pending |
-| [654](654.md) | `WallSunSun.infinite_isWallSunSunPrime_of_disc_eq` | pending |
-| [655](655.md) | `WeighingMatrix.weighing_matrix_conjecture` | pending |
+| [651](651.md) | `VizingConjecture.vizing_conjecture` | partial |
+| [652](652.md) | `WallSunSun.exists_isWallSunSunPrime` | partial |
+| [653](653.md) | `WallSunSun.infinite_isWallSunSunPrime` | partial |
+| [654](654.md) | `WallSunSun.infinite_isWallSunSunPrime_of_disc_eq` | partial |
+| [655](655.md) | `WeighingMatrix.weighing_matrix_conjecture` | partial |
 | [656](656.md) | `WhiteheadGroup.whitehead_group_vanishing_conjecture` | pending |
 | [657](657.md) | `WieferichMirimanoffPrime.exists_isWieferichPrime_and_isMirimanoffPrime` | pending |
 | [658](658.md) | `WieferichMirimanoffPrime.isMirimanoffPrime_iff` | pending |
