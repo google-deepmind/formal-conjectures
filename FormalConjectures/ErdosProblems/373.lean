@@ -25,6 +25,11 @@ public import FormalConjectures.Wikipedia.ABC
 - [erdosproblems.com/373](https://www.erdosproblems.com/373)
 - [Lu07] Luca, Florian, *On factorials which are products of factorials*. Math. Proc. Cambridge
   Philos. Soc. 143 (2007), no. 3, 533-542.
+- [Xia26] Chufeng Xiao, *Hickerson's conjecture and products of consecutive composite integers*
+  (2026).
+  https://github.com/xiaocf0610/hickerson-lean/blob/a9c206a974697f5e3aa4887ba75e8eedebfbb32a/paper/hickerson.pdf
+- [Ban26] Rahil Banthia, *Hickerson's conjecture and powers of factorials* (2026).
+  https://github.com/anotb/power-factorials/blob/0c18f3fc71e73e2b027c76bc0ba819a902fa8b38/paper/factorials.pdf
 -/
 
 @[expose] public section
@@ -89,10 +94,14 @@ theorem erdos_373.variants.of_abc (habc : type_of% ABC.abc) : S.Finite := by
   sorry
 
 /--
-Hickerson conjectured the largest solution the equation `n!=a_1!a_2!···a_k!`, with
-`n−1 > a_1 ≥ a_2 ≥ ··· ≥ a_k`, is `16!=14!5!2!`.
+Hickerson conjectured that the largest $n$ satisfying $n! = a_1! \cdots a_k!$ with
+$n-1 > a_1 \ge \cdots \ge a_k > 1$ is $16$, attained by $16! = 14!\,5!\,2!$.
+
+Chufeng Xiao [Xia26] proved the complete list of solutions. Rahil Banthia [Ban26] gave
+an independent Lean proof.
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000040&version=1"]
 theorem erdos_373.variants.maximal_solution :
     (16, [14, 5, 2]) ∈ S ∧ ∀ s ∈ S, s.fst ≤ 16 := by
   sorry
