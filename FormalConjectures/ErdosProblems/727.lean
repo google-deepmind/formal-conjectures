@@ -20,7 +20,14 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 727
 
-*Reference:* [erdosproblems.com/727](https://www.erdosproblems.com/727)
+*References:*
+- [erdosproblems.com/727](https://www.erdosproblems.com/727)
+- [Lan26] Johan Land, *A carry-counting approach to the k = 3 case of Erdős Problem 727* (2026).
+  https://github.com/beetree/math_erdos_727/tree/2c0f2bbbbba46f82011a232233bd0c852c197439
+- [Dai26] Tianyue Dai, *On the factorial divisibility problem of Erdős, Graham, Ruzsa and Straus*
+  (2026). https://github.com/Timony2008/erdos-727/tree/a5c2dfbca4469cabffe22538d72760ff7800abdf
+- [Ban26] Rahil Banthia, *Runs of central binomial coefficients with the same prime divisors*
+  (2026). https://github.com/anotb/central-binomial-runs/releases/tag/v1.0.0
 -/
 
 @[expose] public section
@@ -31,21 +38,26 @@ namespace Erdos727
 
 /--
 Let $k ≥ 2$. Does $((n+k)!)^2∣(2n)!$ hold for infinitely many $n$?
+
+Tianyue Dai [Dai26] proved this for every $k ≥ 2$. Rahil Banthia [Ban26] showed that
+the set of such $n$ has positive lower density in every arithmetic progression.
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000124&version=1"]
 theorem erdos_727 : ∀ k ≥ 2,
     Set.Infinite {n : ℕ | (Nat.factorial (n + k)) ^ 2 ∣ Nat.factorial (2 * n)} := by
   sorry
 
 /--
-It is open even for $k = 2$.
 Let $k = 2$. Does $((n+k)!)^2∣(2n)!$ hold for infinitely many n?
+
+Johan Land [Lan26] proved the case $k = 3$, which also implies this case.
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11]
 theorem erdos_727.variants.k_2 :
     letI k := 2
     Set.Infinite {n : ℕ | (Nat.factorial (n + k)) ^ 2 ∣ Nat.factorial (2 * n)} := by
-  sorry
+  exact erdos_727 2 le_rfl
 
 /--
 Balakran proved this holds for $k = 1$.
