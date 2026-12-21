@@ -13,7 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Suffix-prefix avoidance bound
@@ -30,6 +32,8 @@ $$|A| \cdot |B| \leq \frac{q^{2n}}{en}.$$
 - [An isoperimetric inequality for word overlap](https://arxiv.org/abs/2602.20143)
   by *Dmitrii Zakharov* (2026)
 -/
+
+@[expose] public section
 
 open Finset Real
 
@@ -68,7 +72,8 @@ Then $|A| \cdot |B|$ is at most $\frac{q^{2n}}{en}$.
 This problem is from *Maximal sets of strings with no prefix-suffix overlap* and was proved in
 *An isoperimetric inequality for word overlap*.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000157"]
 theorem suffix_prefix_avoidance_bound
     (A B : Finset (Fin n → Fin q))
     (hq : 0 < q) (hn : 0 < n)
@@ -76,6 +81,7 @@ theorem suffix_prefix_avoidance_bound
     (A.card : ℝ) * B.card ≤ (q : ℝ) ^ (2 * n) / (exp 1 * n) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 $A$ and $B$ are sets of words of length $n$ over alphabet with $q \geq 1$ letters.
 No suffix of a word in $A$ coincides with a prefix of a word in $B$.

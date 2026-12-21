@@ -14,76 +14,58 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
-# Written on the Wall conjecture 284
+# Written on the Wall, conjecture 284
+
+This is conjecture 284 in Fajtlowicz's list of Graffiti conjectures [WOW, p. 79].
+We follow [AH14, Conjecture 7.16] in making the order and connectivity assumptions explicit.
 
 *References:*
-- [Distance Spectra of Graphs: A Survey](https://doi.org/10.1016/j.laa.2014.06.010),
-  by *Mustapha Aouchiche and Pierre Hansen*, Linear Algebra and its Applications 458 (2014),
-  Conjecture 7.16.
-- [Moore Graphs of Diameter Two and the Failure of WOW-284](https://github.com/SamPetkov/wow284),
-  by *Samuil Petkov*.
-
-The survey attributes the conjecture to Siemion Fajtlowicz's 1998
-*Written on the Wall* report.
+* [WOW] S. Fajtlowicz, *Written on the Wall*, pp. 77, 79.
+[284](https://independencenumber.wordpress.com/wp-content/uploads/2012/08/wow-july2004.pdf#page=79)
+* [AH14] M. Aouchiche and P. Hansen, *Distance spectra of graphs: A survey*,
+  [Linear Algebra Appl. 458 (2014), 301–386](https://doi.org/10.1016/j.laa.2014.06.010).
+* [Pet26] S. Petkov, *Counterexamples, Spectral Obstructions, and Deletion Stability
+  for WOW-284*, [arXiv:2607.27452](https://arxiv.org/abs/2607.27452).
 -/
+
+@[expose] public section
 
 namespace WOW284
 
-open scoped BigOperators
+variable {V : Type*}
 
-noncomputable section
+open scoped Classical in
+/-- The dual degree of `v` is the mean of the degrees of its neighbors [WOW, p. 77].
+For an isolated vertex this expression gives zero. -/
+noncomputable def dualDegree [Fintype V] (G : SimpleGraph V) (v : V) : ℝ :=
+  (∑ u ∈ G.neighborFinset v, (G.degree u : ℝ)) / G.degree v
 
-/-- The degree of a vertex in a finite graph. -/
-def vertexDegree {α : Type*} [Fintype α] (G : SimpleGraph α) (v : α) : ℕ :=
-  letI : Fintype ↑(G.neighborSet v) := Fintype.ofFinite _
-  G.degree v
-
-/-- The average degree of the neighbors of a vertex. -/
-def dualDegree {α : Type*} [Fintype α] (G : SimpleGraph α) (v : α) : ℝ :=
-  letI : Fintype ↑(G.neighborSet v) := Fintype.ofFinite _
-  (∑ u ∈ G.neighborFinset v, (vertexDegree G u : ℝ)) / vertexDegree G v
-
-/-- The minimum dual degree of a nonempty finite graph. -/
-def minimumDualDegree {α : Type*} [Fintype α] [Nonempty α] (G : SimpleGraph α) : ℝ :=
-  Finset.univ.inf' Finset.univ_nonempty (dualDegree G)
-
-/-- The real distance matrix of a finite graph. -/
-def distanceMatrix {α : Type*} (G : SimpleGraph α) : Matrix α α ℝ :=
-  fun u v ↦ G.dist u v
-
-/-- The real distance matrix is Hermitian. -/
+/-- Symmetry of graph distance makes the real distance matrix Hermitian. -/
 @[category API, AMS 5]
-lemma distanceMatrix_isHermitian {α : Type*} (G : SimpleGraph α) :
-    (distanceMatrix G).IsHermitian := by
+lemma distanceMatrix_isHermitian (G : SimpleGraph V) :
+    (Matrix.of fun u v ↦ (G.dist u v : ℝ)).IsHermitian := by
   apply Matrix.IsHermitian.ext
   intro u v
-  simp [distanceMatrix, SimpleGraph.dist_comm]
+  simp [SimpleGraph.dist_comm]
 
-/-- The least eigenvalue of the real distance matrix of a nonempty finite graph. -/
-def leastDistanceEigenvalue {α : Type*} [Fintype α] [DecidableEq α] [Nonempty α]
-    (G : SimpleGraph α) : ℝ :=
-  Finset.univ.inf' Finset.univ_nonempty (distanceMatrix_isHermitian G).eigenvalues
+/-- **WOW-284** asserted that in any connected graph on at least three vertices of
+girth at least five, the minimum dual degree is at most the negative of the least
+eigenvalue of the distance matrix `D` [AH14, Conjecture 7.16]. We express the latter
+quantity as the largest eigenvalue of `-D`.
 
-/--
-WOW-284 asserted that every connected graph on at least three vertices with girth at least five
-has minimum dual degree at most the negative of its least distance eigenvalue. It is false: the
-50-vertex Hoffman--Singleton graph is a counterexample.
-
-See Conjecture 7.16 of
-[Aouchiche--Hansen](https://doi.org/10.1016/j.laa.2014.06.010).
--/
-@[category research solved, AMS 5,
-  formal_proof using lean4 at
-    "https://github.com/SamPetkov/wow284/tree/08ae20d27792d5f5c2a2587d51b5e2256c1ae06a/lean"]
+The Hoffman–Singleton graph has 50 vertices, girth five and degree seven at every
+vertex. Its least distance eigenvalue is `-4`, so the proposed bound would read
+`7 ≤ 4` [Pet26]. -/
+@[category research solved, AMS 5]
 theorem wow_284 :
-    ¬ ∀ (α : Type*) [Fintype α] [DecidableEq α] [Nonempty α] (G : SimpleGraph α),
-        3 ≤ Fintype.card α → G.Connected → 5 ≤ G.egirth →
-          minimumDualDegree G ≤ -leastDistanceEigenvalue G := by
+    ¬ ∀ (V : Type*) [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V),
+        3 ≤ Fintype.card V → G.Connected → 5 ≤ G.egirth →
+          (⨅ v, dualDegree G v) ≤ (distanceMatrix_isHermitian G).neg.maxEigenvalue := by
   sorry
-
-end
 
 end WOW284

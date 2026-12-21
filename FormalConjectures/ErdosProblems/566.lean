@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 566
@@ -22,8 +23,13 @@ import FormalConjecturesUtil
 *References*:
 - [erdosproblems.com/566](https://www.erdosproblems.com/566)
 - [EFRS93] Erdős, Faudree, Rousseau and Schelp, _Ramsey size linear graphs_.
-Combin. Probab. Comput. (1993), 389-399.
+  Combin. Probab. Comput. (1993), 389-399.
+- [HHKK26] Howe, W., Huffman, G., Kohlmeyer, J., and Kruer, L.,
+  _A locally sparse graph with superlinear Ramsey growth_,
+  [hexagon:2611.00786v1](https://hexagonmath.org/2611.00786v1) (2026).
 -/
+
+@[expose] public section
 
 namespace Erdos566
 
@@ -31,22 +37,20 @@ open SimpleGraph
 
 /--
 Let $G$ be such that any subgraph on $k$ vertices has at most $2k-3$ edges.
-Is it true that, if $H$ has $m$ edges and no isolated vertices, then $\hat{r}(G,H) \ll m$?
+Is it true that, if $H$ has $m$ edges and no isolated vertices, then $R(G,H) \ll m$?
 
 In other words: if $G$ is sparse (every induced subgraph on $k$ vertices has $≤ 2k-3$ edges),
 is $G$ Ramsey size linear?
+
+Disproved by Howe, Huffman, Kohlmeyer, and Kruer [HHKK26].
 -/
-@[category research open, AMS 5]
-theorem erdos_566 : answer(sorry) ↔
-    ∀ (p : ℕ) (G : SimpleGraph (Fin p)),
-      -- G is sparse: every induced subgraph on k ≥ 2 vertices has ≤ 2k - 3 edges
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000004&version=1"]
+theorem erdos_566 :
+    ¬ ∀ (p : ℕ) (G : SimpleGraph (Fin p)),
       (∀ S : Finset (Fin p), 2 ≤ S.card → (G.induce S).edgeSet.ncard ≤ 2 * S.card - 3) →
-      -- Then G is Ramsey size linear
-      ∃ c > (0 : ℝ), ∀ (n : ℕ) (H : SimpleGraph (Fin n)) [DecidableRel H.Adj],
-        -- H has no isolated vertices
-        (∀ v, 0 < H.degree v) →
-        -- r̂(G,H) ≤ c · m
-        (sizeRamsey G H : ℝ) ≤ c * H.edgeSet.ncard := by
+      G.IsRamseySizeLinear := by
   sorry
 
 end Erdos566

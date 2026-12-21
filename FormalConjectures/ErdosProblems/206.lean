@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 206
@@ -33,6 +34,8 @@ import FormalConjecturesUtil
 - [Ko24b] Kovač, V., *On eventually greedy best underapproximations by Egyptian fractions*.
   arXiv:2406.07218 (2024).
 -/
+
+@[expose] public section
 
 open MeasureTheory
 
@@ -75,13 +78,14 @@ def EventuallyGreedy (x : ℝ) : Prop :=
     ∃ n₀ : ℕ, ∀ n ≥ n₀,
       IsBestNTerm (Finset.image m (Finset.range n)) n x
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $x>0$ be a real number. For any $n\geq 1$ let
-\[R_n(x) = \sum_{i=1}^n\frac{1}{m_i}<x\]
+$$R_n(x) = \sum_{i=1}^n\frac{1}{m_i}<x$$
 be the maximal sum of $n$ distinct unit fractions which is $<x$.
 
 Is it true that, for almost all $x$, for sufficiently large $n$, we have
-\[R_{n+1}(x)=R_n(x)+\frac{1}{m},\]
+$$R_{n+1}(x)=R_n(x)+\frac{1}{m},$$
 where $m$ is minimal such that $m$ does not appear in $R_n(x)$ and the right-hand side is
 $<x$? (That is, are the best underapproximations eventually always constructed in a 'greedy'
 fashion?)
@@ -90,9 +94,9 @@ Kovač [Ko24b] has proved that this is false - in fact as false as possible: the
 $x\in (0,\infty)$ for which the best underapproximations are eventually 'greedy' has Lebesgue
 measure zero.
 -/
-@[category research solved, AMS 11]
-theorem erdos_206 : answer(False) ↔
-    ∀ᵐ x ∂(volume.restrict (Set.Ioi (0 : ℝ))), EventuallyGreedy x := by
+@[category research solved, question, AMS 11, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/68da20b96673899166e94638f5a7fffeb7231d35/src/latest/ErdosProblems/Erdos206.lean"]
+theorem erdos_206 :
+    ¬ ∀ᵐ x ∂(volume.restrict (Set.Ioi (0 : ℝ))), EventuallyGreedy x := by
   sorry
 
 end Erdos206

@@ -15,9 +15,10 @@ limitations under the License.
 -/
 module
 
-public import Mathlib.Algebra.GCDMonoid.Finset
-public import Mathlib.Algebra.GCDMonoid.Nat
-public import Mathlib.Data.Nat.Factorization.Defs
+public meta import Mathlib.Algebra.GCDMonoid.Finset
+public meta import Mathlib.Algebra.GCDMonoid.Nat
+public meta import Mathlib.Data.Nat.Factorization.Defs
+
 import Mathlib.Tactic
 
 @[expose] public section
@@ -96,7 +97,7 @@ theorem isPerfectPower_iff_factorization_gcd (n : ℕ) :
         Nat.div_pos (Nat.le_of_dvd hp_pos h_div) hg_pos
       have h_ge_p : k ≥ f p := by
         rw [hk_def]
-        exact Finset.single_le_prod' (f := f)
+        exact Finset.single_le_prod (f := f)
           (fun q hq => Nat.one_le_pow _ _ (Prime.one_le (prime_of_mem_primeFactors hq))) hp
       have h_ge_2 : f p ≥ 2 := by
         show p ^ (n.factorization p / g) ≥ 2
@@ -113,7 +114,7 @@ theorem isPerfectPower_iff_factorization_gcd (n : ℕ) :
         simp only [f, ← pow_mul]
       rw [h_eq]
       have hn_ne_zero : n ≠ 0 := Nat.ne_of_gt (Nat.lt_of_succ_lt hn)
-      conv_rhs => rw [← Nat.factorization_prod_pow_eq_self hn_ne_zero]
+      conv_rhs => rw [← Nat.prod_factorization_pow_eq_self hn_ne_zero]
       congr 1
       ext p
       by_cases hp : p ∈ n.primeFactors

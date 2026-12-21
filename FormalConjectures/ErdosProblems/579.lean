@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 579
@@ -25,7 +26,9 @@ import FormalConjecturesUtil
   type problems*, Combinatorica **3** (1983), 69–81.
 -/
 
-open Classical Filter SimpleGraph
+@[expose] public section
+
+open Filter SimpleGraph
 
 namespace Erdos579
 
@@ -34,6 +37,7 @@ size $2$. -/
 abbrev octahedron : SimpleGraph (Σ _ : Fin 3, Fin 2) :=
   completeMultipartiteGraph (fun _ : Fin 3 => Fin 2)
 
+open scoped Classical in
 /--
 Let $\delta > 0$. If $n$ is sufficiently large and $G$ is a graph on $n$ vertices with no
 $K_{2,2,2}$ (the octahedron) and at least $\delta n^2$ edges, must $G$ contain an independent
@@ -47,14 +51,15 @@ Here $K_{2,2,2}$ is the complete tripartite graph with all parts of size $2$, en
 `completeMultipartiteGraph (fun _ : Fin 3 => Fin 2)`; "contains no $K_{2,2,2}$" is expressed
 via `SimpleGraph.Free`.
 -/
-@[category research open, AMS 5]
-theorem erdos_579 : answer(sorry) ↔
+@[category research open, question, AMS 5]
+theorem erdos_579 :
     ∀ δ : ℝ, 0 < δ → ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,
       ∀ G : SimpleGraph (Fin n), octahedron.Free G →
         δ * (n : ℝ) ^ 2 ≤ G.edgeFinset.card →
           c * n ≤ (G.indepNum : ℝ) := by
   sorry
 
+open scoped Classical in
 /--
 The partial result of Erdős, Hajnal, Sós, and Szemerédi [EHSS83]: the statement of
 `erdos_579` holds whenever the edge-density coefficient exceeds $1/8$. That is, for every
@@ -62,7 +67,8 @@ $\delta > 1/8$ there is a $c > 0$ such that for all sufficiently large $n$, ever
 $K_{2,2,2}$-free graph $G$ on $n$ vertices with at least $\delta n^2$ edges has an independent
 set of size at least $c n$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000040"]
 theorem erdos_579.variants.ehss_large_delta (δ : ℝ) (hδ : 1 / 8 < δ) :
     ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,
       ∀ G : SimpleGraph (Fin n), octahedron.Free G →
