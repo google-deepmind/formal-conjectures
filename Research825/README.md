@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 21 December 2026
 
-**160 proposed answers** comprise 125 affirmative answers and 35 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 512 statements have partial results or first-pass notes. The remaining 153 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**165 proposed answers** comprise 130 affirmative answers and 35 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 512 statements have partial results or first-pass notes. The remaining 148 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 117 · Right-associated π towers and logarithms](batches/117/README.md) External Schanuel consequences for four tower-related statements and log(log 2), with independent rational enclosures.
 - [Batch 116 · Five powers from one independent tuple](batches/116/README.md) External Schanuel consequences for five real powers, including a direct external Lean result for exp(e).
 - [Batch 115 · Localization, Toronto spaces, total colouring and transcendence](batches/115/README.md) One external negative answer for weak F-regularity, two external affirmative answers from a joint independence theorem, and partial topology and colouring results.
 - [Batch 114 · Tarski, taxicab minima and Thabit primes](batches/114/README.md) An external answer to Tarski's question, a threshold equivalence and primitive multiplicity bounds for fifth powers, and obstructions to fixed-prime arguments for Thabit numbers.
@@ -149,10 +150,10 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 32 | 0 |
 | [Other](catalog/Other/README.md) | 16 | 16 | 0 |
 | [Papers](catalog/Paper/README.md) | 82 | 82 | 0 |
-| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 333 | 32 |
+| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 338 | 27 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **672** | **153** |
+| **Total** | **825** | **677** | **148** |
 
 ## Reproduce
 

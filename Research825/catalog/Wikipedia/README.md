@@ -338,11 +338,11 @@
 | [633](633.md) | `Transcendental.pi_pow_exp_transcendental` | external-positive |
 | [634](634.md) | `Transcendental.pi_pow_sqrt_two_transcendental` | external-positive |
 | [635](635.md) | `Transcendental.pi_pow_pi_transcendental` | external-positive |
-| [636](636.md) | `Transcendental.pi_pow_pi_pow_pi_transcendental` | pending |
-| [637](637.md) | `Transcendental.pi_pow_pi_pow_pi_pow_pi_transcendental` | pending |
-| [638](638.md) | `Transcendental.pi_pow_pi_pow_pi_pow_pi_not_integer` | pending |
-| [639](639.md) | `Transcendental.rlog_pi_transcendental` | pending |
-| [640](640.md) | `Transcendental.rlog_rlog_two_transcendental` | pending |
+| [636](636.md) | `Transcendental.pi_pow_pi_pow_pi_transcendental` | external-positive |
+| [637](637.md) | `Transcendental.pi_pow_pi_pow_pi_pow_pi_transcendental` | external-positive |
+| [638](638.md) | `Transcendental.pi_pow_pi_pow_pi_pow_pi_not_integer` | external-positive |
+| [639](639.md) | `Transcendental.rlog_pi_transcendental` | external-positive |
+| [640](640.md) | `Transcendental.rlog_rlog_two_transcendental` | external-positive |
 | [641](641.md) | `Transcendental.sin_exp_transcendental` | pending |
 | [642](642.md) | `Transcendental.transcendental_catalanConstant` | pending |
 | [643](643.md) | `Transcendental.transcendental_gompertzConstant` | pending |

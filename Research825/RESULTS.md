@@ -144,6 +144,11 @@ The following rows have an argument or counterexample. These results include rep
 | [633](catalog/Wikipedia/633.md) | external-positive | [OpenAI Corollary 1.2 includes π^e.](batches/116/633.md) |
 | [634](catalog/Wikipedia/634.md) | external-positive | [Three-dimensional deduction for π^√2.](batches/116/634.md) |
 | [635](catalog/Wikipedia/635.md) | external-positive | [Independent triple containing π^π.](batches/116/635.md) |
+| [636](catalog/Wikipedia/636.md) | external-positive | [Third tower level and rational exclusion through denominator 10²².](batches/117/636.md) |
+| [637](catalog/Wikipedia/637.md) | external-positive | [Fourth tower level and digit count.](batches/117/637.md) |
+| [638](catalog/Wikipedia/638.md) | external-positive | [Integer exclusion from transcendence, with a precise limit on the prefix test.](batches/117/638.md) |
+| [639](catalog/Wikipedia/639.md) | external-positive | [Independence of π and its logarithm.](batches/117/639.md) |
+| [640](catalog/Wikipedia/640.md) | external-positive | [Two-generator deduction for log(log 2).](batches/117/640.md) |
 | [668](catalog/WrittenOnTheWallII/668.md) | written-positive | [Induced trees and radius. Written reconstruction of the argument in JimmyHungX’s PR 8494.](Research/work-wall/WOW84.md) |
 | [669](catalog/WrittenOnTheWallII/669.md) | written-positive | [Compare the incidence graph of a maximum independent set with its complement in the vertex set.](Research/work-wall/WOW111.md) |
 | [671](catalog/WrittenOnTheWallII/671.md) | written-positive | [Written proof of the indicated graph inequality. See also the independent audit.](Research/work-wall/Proofs.md) |
@@ -166,6 +171,8 @@ The following rows have an argument or counterexample. These results include rep
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 117](batches/117/README.md) · External Schanuel consequences for four tower-related statements and log(log 2), with independent rational enclosures.
 
 [Batch 116](batches/116/README.md) · External Schanuel consequences for five real powers, including a direct external Lean result for exp(e).
 
