@@ -28,6 +28,11 @@ weak.linter.style.stubs = true
 weak.linter.style.openClassical = true
 
 [[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers"
+rev = "7f25530861ff70bbdf0eaaf1e2710275dd63c378"
+
+[[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
 rev = "v4.37.0-rc2"

@@ -17,12 +17,14 @@ module
 
 public import FormalConjecturesUtil
 public import TauCeti
+public import PaperLib
 
 /-!
 # Standard imports for Formal Conjectures Frontier
 
 This library contains problem statements that may use dependencies beyond Mathlib,
-including [Tau Ceti](https://github.com/TauCetiProject/TauCeti).
-Problem files also import the specific
-`TauCeti.*` modules they need.
+including [Tau Ceti](https://github.com/TauCetiProject/TauCeti) and
+[PaperLib](https://github.com/google-deepmind/formal-papers).
+PaperLib's root module is empty. Problem files also import the specific
+`TauCeti.*` and `PaperLib.*` modules they need.
 -/
