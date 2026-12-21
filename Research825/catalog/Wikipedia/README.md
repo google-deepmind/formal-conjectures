@@ -358,11 +358,11 @@
 | [653](653.md) | `WallSunSun.infinite_isWallSunSunPrime` | partial |
 | [654](654.md) | `WallSunSun.infinite_isWallSunSunPrime_of_disc_eq` | partial |
 | [655](655.md) | `WeighingMatrix.weighing_matrix_conjecture` | partial |
-| [656](656.md) | `WhiteheadGroup.whitehead_group_vanishing_conjecture` | pending |
-| [657](657.md) | `WieferichMirimanoffPrime.exists_isWieferichPrime_and_isMirimanoffPrime` | pending |
-| [658](658.md) | `WieferichMirimanoffPrime.isMirimanoffPrime_iff` | pending |
-| [659](659.md) | `WieferichPrime.infinite_isWieferichPrime` | pending |
-| [660](660.md) | `WieferichPrime.isWieferichPrime_iff` | pending |
+| [656](656.md) | `WhiteheadGroup.whitehead_group_vanishing_conjecture` | partial |
+| [657](657.md) | `WieferichMirimanoffPrime.exists_isWieferichPrime_and_isMirimanoffPrime` | partial |
+| [658](658.md) | `WieferichMirimanoffPrime.isMirimanoffPrime_iff` | partial |
+| [659](659.md) | `WieferichPrime.infinite_isWieferichPrime` | partial |
+| [660](660.md) | `WieferichPrime.isWieferichPrime_iff` | partial |
 | [661](661.md) | `WieferichPrime.infinite_isWieferichPrimeBase` | pending |
 | [662](662.md) | `WieferichPrime.exists_isWieferichPrimeBase_47` | pending |
 | [663](663.md) | `WilfNumericalSemigroupConjecture.wilf_numerical_semigroup_conjecture` | pending |

@@ -1,0 +1,18 @@
+656 unimodular augmentations 128 [('explicit inverse', 46208), ('two terms', 793600)]
+656 C5 negative control (1, -1, 1, 0, 0) (0, 1, 1, 0, -1)
+657 348511 primes above 3 through five million [1093, 3511] [11, 1006003]
+1093 0 312
+3511 0 7
+11 5 0
+1006003 58405 0
+four separated orbits above 73 through 10000
+no adjacent hit for p<=1000, per million under CRT, actual prefix 929283 929272
+orbit determinants [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 17, 19, 23, 25, 26, 28, 33, 35, 63, 73, 80]
+658 11 second digit 4
+658 1006003 second digit 708560
+659 1334025 [(0, 701631), (1, 495222), (2, 123724), (3, 12968), (4, 480)]
+primes through 1000, floor million times probability of zero hits 209791
+prefix 1000000 [(0, 209886), (1, 342722), (2, 263589), (3, 126814), (4, 42807), (5, 11401), (6, 2320), (7, 387), (8, 65), (9, 6), (10, 2), (167, 1)]
+659 joint CRT support 25 of 1334025 no overlap 1279575
+660 1093 second digit 487 binomial digit 974
+660 3511 second digit 51 binomial digit 102

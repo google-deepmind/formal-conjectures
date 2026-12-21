@@ -1,7 +1,7 @@
 {
   "source_sha256": "191e2ec8d30671c6046e8eba6a548c466b283ce718906d326906c50682ecfd80",
   "batch_size": 5,
-  "batch": 120,
+  "batch": 121,
   "round": 1,
   "completed_in_round": [
     5,
@@ -602,27 +602,32 @@
     652,
     653,
     654,
-    655
-  ],
-  "next_ids": [
+    655,
     656,
     657,
     658,
     659,
     660
   ],
+  "next_ids": [
+    661,
+    662,
+    663,
+    664,
+    665
+  ],
   "last_ids": [
-    651,
-    652,
-    653,
-    654,
-    655
+    656,
+    657,
+    658,
+    659,
+    660
   ],
   "counts": {
     "positive": 133,
     "negative": 35,
-    "partial_or_first_pass": 524,
-    "pending": 133
+    "partial_or_first_pass": 529,
+    "pending": 128
   },
   "deferred_ids": [
     460
@@ -639,5 +644,13 @@
         464
       ]
     }
+  },
+  "pending_mirror": {
+    "repo": "AItoBit/formal-conjectures",
+    "target": "research-825",
+    "source": "staging-825-batch-121",
+    "batch": 121,
+    "base": "30fbb7ad042c1cc9f3f83eda3808bbe53d0a56b7",
+    "check_before_sync": "https://github.com/google-deepmind/formal-conjectures/pull/11001"
   }
 }

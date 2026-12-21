@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 21 December 2026
 
-**168 proposed answers** comprise 133 affirmative answers and 35 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 524 statements have partial results or first-pass notes. The remaining 133 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**168 proposed answers** comprise 133 affirmative answers and 35 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 529 statements have partial results or first-pass notes. The remaining 128 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 121 · Whitehead groups, Wieferich and Mirimanoff primes](batches/121/README.md) Five partial results including a support criterion and joint limit laws for counts at adjacent bases.
 - [Batch 120 · Vizing, Lucas traces and weighing matrices](batches/120/README.md) Five partial results including simultaneous local prescriptions in varying quadratic fields and an orbit construction at order 172.
 - [Batch 119 · Twin primes, union closure, aliquot sums and Vaught](batches/119/README.md) Five partial results including a three-prime obstruction and the distinction between the cardinal and perfect-set formulations of Vaught.
 - [Batch 118 · Sine, Catalan, Euler–Gompertz, gamma and Tuza](batches/118/README.md) Three reported external positive answers and two partial results. The latter include an exact denominator exclusion for Euler–Gompertz and a sufficient packing criterion for Tuza.
@@ -153,10 +154,10 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 32 | 0 |
 | [Other](catalog/Other/README.md) | 16 | 16 | 0 |
 | [Papers](catalog/Paper/README.md) | 82 | 82 | 0 |
-| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 353 | 12 |
+| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 358 | 7 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **692** | **133** |
+| **Total** | **825** | **697** | **128** |
 
 ## Reproduce
 
