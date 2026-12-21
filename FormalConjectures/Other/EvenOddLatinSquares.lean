@@ -139,7 +139,8 @@ theorem alon_tarsi.variants.const_diag_prime (p : ℕ) (hp : p.Prime) :
 
 /-- **Square-root cancellation.** $|ELS(n) - OLS(n)| \le L(n)^{1/2 + o(1)}$, where $L(n)$ is the
 number of latin squares of order $n$ [Al17]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000015"]
 theorem alon_tarsi.variants.square_root_cancellation (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ n : ℕ in Filter.atTop, |(numEven n : ℝ) - numOdd n| ≤
       (Fintype.card (LatinSquare n) : ℝ) ^ ((1 : ℝ) / 2 + ε) := by
