@@ -22,8 +22,8 @@ public import FormalConjecturesUtil
 
 One of the problems on Hilbert's list of 1900.
 
-Hilbert asks whether the power $\alpha^\beta$ is transcendental for an algebraic base $\alpha$ and
-an algebraic irrational exponent $\beta$. He names $2^{\sqrt{2}}$ and $e^{\pi} = i^{-2i}$ as
+Hilbert asks whether the power $\alpha^\beta$ is transcendental for an algebraic base
+$\alpha \neq 0, 1$ and an algebraic irrational exponent $\beta$. He names $2^{\sqrt{2}}$ and $e^{\pi} = i^{-2i}$ as
 examples.
 
 The problem was solved independently by Aleksandr Gelfond and Theodor Schneider in 1934.
@@ -44,12 +44,12 @@ Hilbert's seventh problem, also known as the Gelfond–Schneider theorem: If $a$
 $a \neq 0, 1$ and if $b$ is algebraic and irrational, then every value of the complex power $a^b$
 is transcendental.
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, AMS 11]
 theorem hilbert_7th_problem
   (a b : ℂ)
   (ha : IsAlgebraic ℚ a) (ha0 : a ≠ 0) (ha1 : a ≠ 1)
   (hb : IsAlgebraic ℚ b) (hb' : ∀ q : ℚ, (q : ℂ) ≠ b) :
-  ∀ z ∈ {z : ℂ | ∃ w : ℂ, Complex.exp w = a ∧ z = Complex.exp (b * w)}, Transcendental ℚ z := by
+  ∀ w : ℂ, Complex.exp w = a → Transcendental ℚ (Complex.exp (b * w)) := by
   sorry
 
 /--
