@@ -1,0 +1,17 @@
+name: Check box 765
+on:
+  push:
+    branches: [fc-765-box-certificate]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+      - run: lake build FormalConjecturesUtil && lake env lean FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean
