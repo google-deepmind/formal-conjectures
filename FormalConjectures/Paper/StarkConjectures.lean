@@ -36,7 +36,10 @@ open StarkHilbert12
 
 universe u
 
-/-- **Rank-1 Abelian Stark Conjecture** over an arbitrary number field $K$. -/
+/-- **Rank-1 Abelian Stark Conjecture** over an arbitrary number field $K$.
+    The absolute-value conditions are those of Tate IV.2.1: for $|S| \ge 3$ the
+    unit has absolute value $1$ away from $v_0$, and for $S = \{v_0, v_1\}$ its
+    absolute value is constant on the places over $v_1$. -/
 @[category research open, AMS 11]
 theorem abelian_stark_rank1 (K : Type u) [Field K] [NumberField K] :
     ∀ (L : Type u) [Field L] [Algebra K L] [NumberField L]
@@ -61,10 +64,23 @@ theorem abelian_stark_rank1 (K : Type u) [Field K] [NumberField K] :
         (∃ (E : Type u) (_ : Field E) (_ : Algebra L E) (_ : Algebra K E)
           (_ : IsScalarTower K L E) (_ : IsGalois K E),
           (∀ g h : E ≃ₐ[K] E, g.trans h = h.trans g) ∧
-          (∃ root : E, root ^ wL = algebraMap L E (ε : L))) := by
+          (∃ root : E, root ^ wL = algebraMap L E (ε : L))) ∧
+        -- Tate IV.2.1. When |S| >= 3 the unit has absolute value 1 at every
+        -- place of L not lying over v0, including the infinite places. When
+        -- S = {v0, v1} its absolute value is constant over the places above v1.
+        (3 ≤ S.card → ∀ w' : Place L, ¬ PlaceLiesOver w' v₀ →
+          placeAbs w' (ε : L) = 1) ∧
+        (S.card = 2 → ∀ v₁ : Place K, v₁ ∈ S → v₁ ≠ v₀ →
+          ∀ w' w'' : Place L, PlaceLiesOver w' v₁ → PlaceLiesOver w'' v₁ →
+            placeAbs w' (ε : L) = placeAbs w'' (ε : L)) := by
   sorry
 
-/-- **Rubin–Stark Conjecture** (arbitrary rank $r \ge 0$) over an arbitrary number field $K$. -/
+/-- **Rubin–Stark Conjecture** (arbitrary rank $r \ge 0$) over an arbitrary
+    number field $K$. The exterior algebra is taken over $\mathbb Z$; the
+    integral lattice of the rational exterior power over $\mathbb Z[G]$ is
+    modeled by integrality of the $\mathbb Z[G]$-dual contractions after
+    clearing denominators. `RubinBPrimeSupport` adds the character-summand
+    support and uniqueness conditions of Rubin's Conjecture B'. -/
 @[category research open, AMS 11]
 theorem rubin_stark (K : Type u) [Field K] [NumberField K] :
     ∀ (L : Type u) [Field L] [Algebra K L] [NumberField L]
@@ -91,7 +107,8 @@ theorem rubin_stark (K : Type u) [Field K] [NumberField K] :
             (denom : ℤ) ∣ rubinDualEval U ψ g ε_r) ∧
           (∀ χ : Gal(L/K) →* ℂˣ,
             (Nat.factorial r : ℂ) * ((denom : ℂ)⁻¹ * rubinRegulator w U.carrier ε_r χ) =
-              iteratedDeriv r (LData_ST.eval χ) 0) := by
+              iteratedDeriv r (LData_ST.eval χ) 0) ∧
+          RubinBPrimeSupport K L S T U LData_ST w ε_r := by
   sorry
 
 end StarkConjectures

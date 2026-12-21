@@ -186,6 +186,8 @@ structure RubinModifiedLFunctionData (K L : Type u) [Field K] [Field L] [Algebra
     [NumberField K] [NumberField L] (S T : Finset (Place K)) where
   eval : (Gal(L/K) →* ℂˣ) → ℂ → ℂ
   entire : ∀ χ, AnalyticOnNhd ℂ (eval χ) Set.univ
+  order_at_zero : (Gal(L/K) →* ℂˣ) → ℕ
+  leading_coeff : (Gal(L/K) →* ℂˣ) → ℂ
   euler_product_ST : ∀ (χ : Gal(L/K) →* ℂˣ) (s : ℂ), 1 < s.re →
     ∃ (frobS : {p : IsDedekindDomain.HeightOneSpectrum (𝓞 K) // Place.finite p ∉ S} → Gal(L/K))
       (frobT : IsDedekindDomain.HeightOneSpectrum (𝓞 K) → Gal(L/K))
@@ -370,6 +372,29 @@ noncomputable def rubinDualEval {K L : Type u} [Field K] [Field L] [Algebra K L]
   ExteriorAlgebra.liftAlternating
     (fun k => if hk : k = r then hk ▸ rubinDualAlt U ψ g else 0)
     (ε_r : ExteriorAlgebra ℤ (Additive U.carrier))
+
+/-- The support condition in Rubin's Conjecture B' for an element of the
+    $r$-th exterior power of $U_{L,S,T}$. The rational exterior power over
+    $\mathbb Z[G]$ and its integral lattice are modeled here through the
+    $\mathbb Z[G]$-dual contractions `rubinDualEval`: integrality after clearing a
+    denominator is the lattice condition, and the character summands are cut out
+    by the order of vanishing in `LData`. The element projects to zero on summands
+    of order larger than $r$, its order-$r$ components are the leading terms, and
+    it is unique in the lattice on that support. -/
+structure RubinBPrimeSupport (K L : Type u) [Field K] [Field L] [Algebra K L]
+    [NumberField K] [NumberField L] {r : ℕ} (S T : Finset (Place K))
+    (U : STUnits K L S T) (LData : RubinModifiedLFunctionData K L S T)
+    (w : Fin r → Place L) (ε : ⋀[ℤ]^r (Additive U.carrier)) : Prop where
+  vanish_higher : ∀ χ : Gal(L/K) →* ℂˣ, r < LData.order_at_zero χ →
+    rubinRegulator w U.carrier ε χ = 0
+  leading_on_support : ∀ χ : Gal(L/K) →* ℂˣ, LData.order_at_zero χ = r →
+    (Nat.factorial r : ℂ) * rubinRegulator w U.carrier ε χ = LData.leading_coeff χ
+  unique_in_lattice : ∀ ε' : ⋀[ℤ]^r (Additive U.carrier),
+    (∀ χ : Gal(L/K) →* ℂˣ, r < LData.order_at_zero χ →
+      rubinRegulator w U.carrier ε' χ = 0) →
+    (∀ χ : Gal(L/K) →* ℂˣ, LData.order_at_zero χ = r →
+      rubinRegulator w U.carrier ε' χ = rubinRegulator w U.carrier ε χ) →
+    ε' = ε
 
 /-- Generator package for explicit class field theory / Hilbert's 12th problem. -/
 structure ExplicitCFTPackage (K : Type u) [Field K] [NumberField K]
