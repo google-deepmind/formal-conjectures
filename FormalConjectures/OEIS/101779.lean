@@ -64,6 +64,43 @@ theorem a_3 : a 3 = 3 := IsLeast.csInf_eq <| by decide
 @[category test, AMS 11]
 theorem a_4 : a 4 = 5 := IsLeast.csInf_eq <| by decide
 
+@[category test, AMS 11]
+theorem a_5 : a 5 = 5 := IsLeast.csInf_eq <| by decide
+
+/-- The linear forms in A101779 have no fixed prime divisor. At $k=p-1$ each
+value is congruent to $-1$ modulo $p$. -/
+@[category API, AMS 11]
+lemma admissible (n p : ℕ) (hp : p.Prime) :
+    ∃ k : ℕ, ¬ p ∣ ∏ i : Fin n, ((i.val + 1) * k + i.val) := by
+  refine ⟨p - 1, ?_⟩
+  intro h
+  obtain ⟨i, _, hi⟩ := (hp.prime.dvd_finsetProd_iff _).mp h
+  have hd : p ∣ (i.val + 1) * (p - 1) + i.val + 1 := by
+    rw [show (i.val + 1) * (p - 1) + i.val + 1 = (i.val + 1) * (p - 1 + 1) by ring,
+      Nat.sub_add_cancel hp.pos]
+    exact dvd_mul_left _ _
+  exact hp.ne_one (Nat.eq_one_of_dvd_one (by simpa using Nat.dvd_sub hd hi))
+
+/-- The prime tuples conjecture implies existence of a starting value for every length.
+See `PrimeTuplesConjecture.prime_tuples_conjecture`. -/
+@[category test, AMS 11]
+theorem conjecture_of_prime_tuples
+    (h : ∀ {m : ℕ}, 2 ≤ m → ∀ (u : Fin m → ℕ+) (v : Fin m → ℕ),
+      (∀ p : ℕ, p.Prime → ∃ k : ℕ, ¬ p ∣ ∏ i, (u i * k + v i)) →
+      Set.Infinite {k : ℕ | ∀ i, (u i * k + v i).Prime}) :
+    ∀ n : ℕ, 1 ≤ n → ∃ k : ℕ, Ak n k := by
+  intro n hn
+  by_cases hn' : 2 ≤ n
+  · obtain ⟨k, hk⟩ := (h hn' (fun i ↦ ⟨i.val + 1, Nat.succ_pos _⟩)
+      (fun i ↦ i.val) (admissible n)).nonempty
+    refine ⟨k, ?_⟩
+    intro i hi hin
+    have hki : ((i - 1 + 1) * k + (i - 1)).Prime := hk ⟨i - 1, by omega⟩
+    rwa [Nat.sub_add_cancel hi] at hki
+  · have : n = 1 := by omega
+    subst n
+    exact ⟨2, by decide⟩
+
 /--
 It is conjectured k always exists.
 -/
