@@ -75,7 +75,12 @@ theorem conjecture :
       Nat.gcd (Int.gcd a b) c.natAbs = 1 ∧
       IsWeightedTribonacci a b c x ∧
       ∀ n, ¬ (x n).natAbs.Prime := by
-  exact ⟨1, 1, -1, fun _ ↦ 4, by decide, fun _ ↦ by decide, fun _ ↦ by decide⟩
+  refine ⟨1, 1, -1, fun _ ↦ 4, by decide, ?_, ?_⟩
+  · intro _
+    rfl
+  · intro _
+    change ¬ (4 : ℕ).Prime
+    decide
 
 /--
 Is there a non-constant $(a, b, c)$ weighted tribonacci sequence with $a, b, c$ relatively
