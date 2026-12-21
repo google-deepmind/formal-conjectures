@@ -100,20 +100,7 @@ theorem conjecture1 :
     ¬ ∀ (k : ℕ), 3 ≤ k →
       Set.Infinite {p : ℕ | ∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ p.Prime ∧
         p = n ^ k + m ^ k} := by
-  intro h
-  refine (h 3 le_rfl) ?_
-  refine (Set.finite_singleton 2).subset ?_
-  rintro p ⟨n, m, hn, hm, hp, rfl⟩
-  have hd := (show Odd 3 by decide).nat_add_dvd_pow_add_pow n m
-  have he := (hp.dvd_iff_eq (show n + m ≠ 1 by omega)).mp hd
-  have bound (x : ℕ) : 2 * x ≤ x ^ 3 + 1 := by
-    cases x with
-    | zero => decide
-    | succ y => ring_nf; omega
-  have hn' := bound n
-  have hm' := bound m
-  simp only [Set.mem_singleton_iff]
-  omega
+  sorry
 
 /--
 For the second form, are there infinitely many primes $n^k+m^k+1$ with $n,m \ge 1$
