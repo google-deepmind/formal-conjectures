@@ -101,6 +101,30 @@ theorem conjecture_of_prime_tuples
     subst n
     exact ⟨2, by decide⟩
 
+/-- A witness for length $n$ must be at least $n$. Otherwise the term at
+$i = k+1$ would be $k(k+2)$. -/
+@[category API, AMS 11]
+lemma Ak.le {n k : ℕ} (h : Ak n k) : n ≤ k := by
+  by_contra! hlt
+  have hk : k.Prime := by simpa using h 1 le_rfl (by omega)
+  have hc := h (k + 1) (by omega) hlt
+  rw [Nat.add_sub_cancel, show (k + 1) * k + k = k * (k + 2) by ring] at hc
+  exact Nat.not_prime_mul hk.ne_one (by omega) hc
+
+/-- A101779 implies infinitude of Sophie Germain primes, the assertion
+`Dickson.infinite_safe_primes`. -/
+@[category test, AMS 11]
+theorem infinite_safe_primes_of_conjecture (h : ∀ n : ℕ, 1 ≤ n → ∃ k : ℕ, Ak n k) :
+    Set.Infinite {k : ℕ | k.Prime ∧ (2 * k + 1).Prime} := by
+  apply Set.infinite_of_not_bddAbove
+  rintro ⟨b, hb⟩
+  obtain ⟨k, hk⟩ := h (b + 2) (by omega)
+  have h₁ : k.Prime := by simpa using hk 1 le_rfl (by omega)
+  have h₂ : (2 * k + 1).Prime := hk 2 (by omega) (by omega)
+  have hkb : k ≤ b := hb (show k ∈ {k : ℕ | k.Prime ∧ (2 * k + 1).Prime} from ⟨h₁, h₂⟩)
+  have := hk.le
+  omega
+
 /--
 It is conjectured k always exists.
 -/
