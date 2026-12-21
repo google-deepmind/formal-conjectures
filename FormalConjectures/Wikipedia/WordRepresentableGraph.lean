@@ -92,12 +92,16 @@ private def altList (a b : V) : ℕ → List V
   | 0 => []
   | n + 1 => a :: b :: altList a b n
 
+omit [DecidableEq V] in
+@[category API, AMS 5 68]
 private lemma altList_add (a b : V) (k m : ℕ) :
     altList a b k ++ altList a b m = altList a b (k + m) := by
   induction k with
   | zero => simp [altList]
   | succ k ih => simp [altList, ih, Nat.succ_add]
 
+omit [DecidableEq V] in
+@[category API, AMS 5 68]
 private lemma altList_isChain {a b : V} (hab : a ≠ b) :
     ∀ k, (altList a b k).IsChain (· ≠ ·)
   | 0 => by simp [altList]
@@ -106,18 +110,23 @@ private lemma altList_isChain {a b : V} (hab : a ≠ b) :
       have ih := altList_isChain hab (k + 1)
       simpa [altList, hab, hab.symm] using ih
 
+omit [DecidableEq V] in
+@[category API, AMS 5 68]
 private lemma mem_altList_succ {a b : V} (k : ℕ) :
     a ∈ altList a b (k + 1) ∧ b ∈ altList a b (k + 1) := by
   simp [altList]
 
+@[category API, AMS 5 68]
 private lemma altList_dedup {a b : V} (hab : a ≠ b) :
     ∀ k, (altList a b (k + 1)).dedup = [a, b]
   | 0 => by simp [altList, hab]
   | k + 1 => by
       have ih := altList_dedup hab k
       obtain ⟨ha, hb⟩ := mem_altList_succ (a := a) (b := b) k
-      simp [altList, ha, hb, ih]
+      change (a :: b :: altList a b (k + 1)).dedup = [a, b]
+      rw [List.dedup_cons_of_mem (List.mem_cons_of_mem b ha), List.dedup_cons_of_mem hb, ih]
 
+@[category API, AMS 5 68]
 private lemma eq_altList_of_isChain_count {x y : V} (hxy : x ≠ y) :
     ∀ (k : ℕ) (l : List V),
       (∀ z ∈ l, z = x ∨ z = y) →
@@ -137,29 +146,28 @@ private lemma eq_altList_of_isChain_count {x y : V} (hxy : x ≠ y) :
       | nil => simp at hx
       | cons a t =>
           have ha : a = x := by simpa using hhead (by simp)
-          subst ha
+          subst a
           cases t with
           | nil =>
-              simp [hxy.symm] at hy
+              simp [hxy] at hy
           | cons b rest =>
               have hb_ne : x ≠ b := (List.isChain_cons_cons.mp hchain).1
               have hb : b = y := by
                 rcases hmem b (by simp) with rfl | rfl
                 · exact (hb_ne rfl).elim
                 · rfl
-              subst hb
-              have hrest_chain : rest.IsChain (· ≠ ·) :=
-                (List.isChain_cons_cons.mp hchain).2 |> fun h ↦
-                  by
-                    cases rest with
-                    | nil => simp
-                    | cons c r => exact (List.isChain_cons_cons.mp h).2
+              subst b
+              have hrest_chain : rest.IsChain (· ≠ ·) := by
+                have hsub : (y :: rest).IsChain (· ≠ ·) := (List.isChain_cons_cons.mp hchain).2
+                cases rest with
+                | nil => simp
+                | cons c r => exact (List.isChain_cons_cons.mp hsub).2
               have hrest_mem : ∀ z ∈ rest, z = x ∨ z = y :=
                 fun z hz ↦ hmem z (by simp [hz])
               have hrest_x : rest.count x = k := by
-                simpa [hxy.symm] using hx
+                simpa [List.count_cons, hxy.symm] using hx
               have hrest_y : rest.count y = k := by
-                simpa [hxy] using hy
+                simpa [List.count_cons, hxy] using hy
               have hrest_head : ∀ h : rest ≠ [], rest.head h = x := by
                 intro h
                 cases rest with
@@ -175,6 +183,7 @@ private lemma eq_altList_of_isChain_count {x y : V} (hxy : x ≠ y) :
                 hrest_mem hrest_chain hrest_x hrest_y hrest_head
               simp [altList, ih]
 
+@[category API, AMS 5 68]
 private lemma dedup_filter (l : List V) (p : V → Bool) :
     (l.filter p).dedup = l.dedup.filter p := by
   induction l with
