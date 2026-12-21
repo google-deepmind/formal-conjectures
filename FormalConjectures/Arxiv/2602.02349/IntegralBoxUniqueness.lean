@@ -131,6 +131,8 @@ theorem small_half_surface_areas :
       halfSurfaceArea (n := 2) ![1, 1, 1, 2] = 7 := by
   decide +kernel
 
+set_option maxHeartbeats 8000000 in
+set_option maxRecDepth 20000 in
 /--
 Is the sorted tuple of edge lengths of a minimum-surface integral box unique for every
 positive volume and every dimension at least two? Rotgé and Tenenbaum write:
@@ -143,6 +145,53 @@ Both have half-surface area $6644911$. See [Section 1](https://certxiv.org/abs/c
 @[category research solved, question, AMS 11 52]
 theorem minimum_surface_box_unique :
     ¬ ∀ n : ℕ, 1 ≤ n → ∀ k : ℕ, 2 ≤ k → ∃! d : SideTuple n k, IsMinimizer d := by
-  sorry
+  intro h
+  obtain ⟨d, _, uniq⟩ := h 3232819590 (by decide) 3 (by decide)
+  have bound (e : SideTuple 3232819590 3) (he : IsAdmissible e) :
+      6644911 ≤ halfSurfaceArea e := by
+    let a := (e 0).val
+    let b := (e 1).val
+    let c := (e 2).val
+    have hab : a ≤ b := he.2.1 (show (0 : Fin 3) ≤ 1 by decide)
+    have hbc : b ≤ c := he.2.1 (show (1 : Fin 3) ≤ 2 by decide)
+    have vol : a * (b * c) = 3232819590 := by
+      simpa only [Fin.prod_univ_three, mul_assoc] using he.2.2
+    have area : halfSurfaceArea e = b*c + a*c + a*b := by
+      have h0 : Finset.univ.erase (0 : Fin 3) = {1, 2} := by decide
+      have h1 : Finset.univ.erase (1 : Fin 3) = {0, 2} := by decide
+      have h2 : Finset.univ.erase (2 : Fin 3) = {0, 1} := by decide
+      simp [halfSurfaceArea, Fin.sum_univ_three, h0, h1, h2, a, b, c]
+    rw [area]
+    by_contra small
+    have bb := Nat.mul_le_mul_left b hbc
+    have hb : b < 2600 := by
+      by_contra! hn
+      have := Nat.mul_le_mul hn hn
+      omega
+    have ha : 480 ≤ a := by
+      by_contra! hn
+      have := Nat.mul_le_mul hn.le (show b*c ≤ 6644911 by omega)
+      omega
+    have scan : ((List.range 2600).all fun x =>
+        if 480 ≤ x ∧ 3232819590 % x = 0 then (List.range 2600).all fun y =>
+          if x ≤ y ∧ (3232819590 / x) % y = 0 then
+            decide (6644911 ≤ x*y + x*(3232819590 / x / y) + 3232819590 / x)
+          else true
+        else true) = true := by decide +kernel
+    have s := List.all_eq_true.mp scan a (List.mem_range.mpr (by omega))
+    have da : 3232819590 % a = 0 := Nat.mod_eq_zero_of_dvd ⟨b*c, vol.symm⟩
+    rw [ite_eq_left ⟨ha, da⟩] at s
+    have t := List.all_eq_true.mp s b (List.mem_range.mpr hb)
+    have db : (b*c) % b = 0 := Nat.mod_eq_zero_of_dvd ⟨c, rfl⟩
+    rw [← vol, Nat.mul_div_cancel_left _ (by omega : 0 < a), ite_eq_left ⟨hab, db⟩,
+      Nat.mul_div_cancel_left _ (by omega : 0 < b)] at t
+    have := of_decide_eq_true t
+    omega
+  have eq (e : SideTuple 3232819590 3) (he : IsAdmissible e ∧ halfSurfaceArea e = 6644911) :
+      e = d := uniq e ⟨he.1, fun f hf => he.2.le.trans (bound f hf)⟩
+  have diff := (eq ![1183, 1617, 1690] (by decide +kernel)).trans
+    (eq ![1274, 1365, 1859] (by decide +kernel)).symm
+  have bad : (1183 : ℕ) = 1274 := congrArg (fun e : SideTuple 3232819590 3 => (e 0).val) diff
+  omega
 
 end Arxiv.«2602.02349»
