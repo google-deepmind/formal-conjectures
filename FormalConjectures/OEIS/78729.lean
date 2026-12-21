@@ -50,8 +50,8 @@ theorem a_1 : a 1 = 1 := by
   dsimp [a]
   split_ifs with h
   · rw [Nat.find_eq_iff]
-    decide
-  · exact (h ⟨1, by decide⟩).elim
+    decide +kernel
+  · exact (h ⟨1, by decide +kernel⟩).elim
 
 /-- Value of the sequence `a` at 2. -/
 @[category test, AMS 11]
@@ -60,8 +60,8 @@ theorem a_2 : a 2 = 1 := by
   dsimp [a]
   split_ifs with h
   · rw [Nat.find_eq_iff]
-    decide
-  · exact (h ⟨1, by decide⟩).elim
+    decide +kernel
+  · exact (h ⟨1, by decide +kernel⟩).elim
 
 /-- Value of the sequence `a` at 3. -/
 @[category test, AMS 11]
@@ -70,8 +70,8 @@ theorem a_3 : a 3 = 2 := by
   dsimp [a]
   split_ifs with h
   · rw [Nat.find_eq_iff]
-    decide
-  · exact (h ⟨2, by decide⟩).elim
+    decide +kernel
+  · exact (h ⟨2, by decide +kernel⟩).elim
 
 /-- At length four, the product plus one is a square and hence never prime. -/
 @[category test, AMS 11]
@@ -92,8 +92,8 @@ theorem a_5 : a 5 = 2 := by
   dsimp [a]
   split_ifs with h
   · rw [Nat.find_eq_iff]
-    decide
-  · exact (h ⟨2, by decide⟩).elim
+    decide +kernel
+  · exact (h ⟨2, by decide +kernel⟩).elim
 
 /-- Value of the sequence `a` at 6. -/
 @[category test, AMS 11]
@@ -102,8 +102,8 @@ theorem a_6 : a 6 = 2 := by
   dsimp [a]
   split_ifs with h
   · rw [Nat.find_eq_iff]
-    decide
-  · exact (h ⟨2, by decide⟩).elim
+    decide +kernel
+  · exact (h ⟨2, by decide +kernel⟩).elim
 
 /--
 $(k+1)(k+2)(k+3)(k+4) + 1 = (k^2 + 5k + 5)^2$, which is never prime. Hence $a(4) = 0$.

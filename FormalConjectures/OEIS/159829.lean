@@ -104,7 +104,9 @@ theorem conjecture1 :
   have hd := (show Odd 3 by decide).nat_add_dvd_pow_add_pow n m
   have he := (hp.dvd_iff_eq (show n + m ≠ 1 by omega)).mp hd
   have bound (x : ℕ) : 2 * x ≤ x ^ 3 + 1 := by
-    cases x <;> nlinarith
+    cases x with
+    | zero => decide
+    | succ y => ring_nf; omega
   have hn' := bound n
   have hm' := bound m
   simp only [Set.mem_singleton_iff]
