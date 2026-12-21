@@ -118,10 +118,11 @@ theorem alpha_le_one_not_isGoodPair (t α : ℝ) (ht : 0 < t) (hα0 : 0 < α) (h
   sorry
 
 /-- **Binary expansion.** Every natural number $k$ is a sum of distinct powers of two: there is
-a finite set $E$ of exponents with $k = \sum_{i \in E} 2^i$. Proved by strong induction:
-subtract the largest power $2^m \le k$, recurse on the remainder. A textbook-level building
-block for `one_two_isGoodPair` below; it says nothing about `IsGoodPair` itself. -/
-@[category textbook, AMS 11]
+a finite set $E$ of exponents with $k = \sum_{i \in E} 2^i$. For $k > 0$, expand $\lfloor k/2\rfloor$
+by strong induction, shift every exponent up by one and insert $0$ if $k$ is odd. -/
+@[category textbook, AMS 11,
+  formal_proof using formal_conjectures at
+  "https://github.com/cepadugato/formal-conjectures/blob/19e39e33be27d46713a423263d38312fe40c9e78/FormalConjectures/ErdosProblems/349.lean#L319"]
 theorem exists_finsetSum_two_pow (k : ℕ) :
     ∃ E : Finset ℕ, k = ∑ i ∈ E, 2 ^ i := by
   induction k using Nat.strong_induction_on with
@@ -143,9 +144,12 @@ theorem exists_finsetSum_two_pow (k : ℕ) :
       obtain ⟨r, hr⟩ := heven
       exact ⟨E.image (· + 1), by rw [hsum]; show k = 2 * (k / 2); omega⟩
 
+set_option linter.style.formal_proof_palomar false in
 /-- **The pair $(1, 2)$ is good.** The powers of two $\lfloor 1\cdot 2^n\rfloor = 2^n$ form an
 additively complete set: every $k \ge 1$ is a finite sum of distinct powers of two. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using formal_conjectures at
+  "https://github.com/cepadugato/formal-conjectures/blob/19e39e33be27d46713a423263d38312fe40c9e78/FormalConjectures/ErdosProblems/349.lean"]
 theorem one_two_isGoodPair : IsGoodPair 1 2 := by
   rw [IsGoodPair, IsAddComplete, Filter.eventually_atTop]
   refine ⟨0, fun k hk => ?_⟩
@@ -163,11 +167,14 @@ theorem one_two_isGoodPair : IsGoodPair 1 2 := by
     have hcast : (∑ i ∈ E, (2 ^ i : ℤ)) = ((∑ i ∈ E, 2 ^ i : ℕ) : ℤ) := by push_cast; rfl
     rw [hcast, ← hE, Int.toNat_of_nonneg hk]
 
+set_option linter.style.formal_proof_palomar false in
 /-- **The dyadic fiber at $\alpha = 2$.** For every $k$, the pair $(1/2^k, 2)$ is good: the
 sequence $\lfloor 2^n / 2^k\rfloor$ is additively complete because at index $n = m + k$ it equals
 the exact power $2^m$, so its range contains all powers of two, which already form an additively
 complete set. Uses monotonicity `IsAddComplete.mono`. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using formal_conjectures at
+  "https://github.com/cepadugato/formal-conjectures/blob/19e39e33be27d46713a423263d38312fe40c9e78/FormalConjectures/ErdosProblems/349.lean"]
 theorem dyadic_two_isGoodPair (k : ℕ) : IsGoodPair (1 / 2 ^ k) 2 := by
   refine IsAddComplete.mono ?_ one_two_isGoodPair
   rintro _ ⟨m, rfl⟩
@@ -203,15 +210,18 @@ theorem integer_isGoodPair_iff (t α : ℤ) (ht : 1 ≤ t) (hα : 1 ≤ α) :
     IsGoodPair (t : ℝ) (α : ℝ) ↔ t = 1 ∧ α = 2 := by
   sorry
 
-/-- **The pair $(3/2, 2)$ is NOT good.** The negative companion of `dyadic_two_isGoodPair`:
-while every dyadic coefficient $1/2^k$ gives a good pair at $\alpha = 2$, the non-dyadic rational
-$t = 3/2$ does not. The sequence $\lfloor (3/2)\cdot 2^n\rfloor = 1, 3, 6, 12, 24, \ldots$ is not
+set_option linter.style.formal_proof_palomar false in
+/-- The dyadic rational $3/2$ lies outside the family $1/2^k$ of good coefficients at
+$\alpha = 2$. The pair $(3/2, 2)$ is not good. The sequence
+$\lfloor (3/2)\cdot 2^n\rfloor = 1, 3, 6, 12, 24, \ldots$ is not
 additively complete because every term but the first $\lfloor 3/2\rfloor = 1$ is a multiple of
 $3$ (namely $\lfloor (3/2)\cdot 2^{n+1}\rfloor = 3\cdot 2^n$), so every subset sum is
 $\equiv 0$ or $1 \pmod 3$; the infinitely many integers $\equiv 2 \pmod 3$ are never reached.
 A partial result on Erdős Problem 349 in the same divisibility family as
 `int_coeff_ge_two_not_isGoodPair` (here the modulus is $3$). -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using formal_conjectures at
+  "https://github.com/cepadugato/formal-conjectures/blob/erdos-349-three-halves-fiber-proof/FormalConjectures/ErdosProblems/349.lean"]
 theorem three_halves_two_not_isGoodPair : ¬ IsGoodPair (3 / 2) 2 := by
   intro h
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp h
