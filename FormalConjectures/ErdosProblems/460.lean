@@ -161,7 +161,4 @@ theorem selected_six : selected true 6 = {1, 5} := by decide
 @[category test, AMS 11]
 theorem selected_six_variant : selected false 6 = {1, 2, 3, 5} := by decide
 
-#print axioms mem_greedyPrefix_of_rough
-#print axioms roughSum_eq
-
 end Erdos460
