@@ -40,20 +40,21 @@ is yet to be independently verified. Haagerup's candidate lies in between these 
 By zero padding, the square matrix formulation used in this file immediately generalizes to a
 rectangular matrix formulation.
 The inequality is normalized for matrices where the factor after the constant on the right hand
-side is one, captured by the matrix property (see `HasMatrixProperty`).
-[Tao's optimization constant 10b] asks for `m` and `n` to be positive integers.
+side is one, captured by the matrix property (see `hasMatrixProperty`).
+[Tao's optimization constant 10b](https://teorth.github.io/optimizationproblems/constants/10b.html) asks for `m` and `n` to be positive integers.
 However, them being zero leads to trivial cases, so allowing `m n : ℕ` is an equivalent
 formulation, which is used here for simplicity.
 
 ## References
 
 - [GFL26] Guo, S., Fang, E. X., Lu, J. An Improved Lower Bound for the Complex Grothendieck
-  Constant (2026) arXiv:2609.07000 [math.FA]
+  Constant (2026), [arXiv:2609.07000](https://arxiv.org/abs/2609.07000)
 - [Gro53] A. Grothendieck, Résumé de la théorie métrique des produits tensoriels topologiques,
-  Bol. Soc. Mat. São Paulo 8 (1953), 1-79.
+  Bol. Soc. Mat. São Paulo 8 (1956), 1-79.
 - [Haa87] U. Haagerup, A new upper bound for the complex Grothendieck constant,
   Israel J. Math. 60 (1987), 199–224.
-- [HJM26] S. Heilman and C. Jones and G. Malavolta, Sharper Bounds for the Complex Grothendieck Constant, arXiv:2609.25462 [math.FA].
+- [HJM26] S. Heilman and C. Jones and G. Malavolta, Sharper Bounds for the Complex Grothendieck
+  Constant (2026), [arXiv:2609.25462](https://arxiv.org/abs/2609.25462).
 - [Pis12] G. Pisier, Grothendieck’s theorem, past and present,
   Bull. Amer. Math. Soc. 49 (2012), 237-323.
 -/
@@ -66,7 +67,8 @@ open Complex Matrix
 open scoped InnerProductSpace
 
 /--
-The matrix property that normalizes the Grothendieck inequality. It expresses that the infinity norm of `A` is lesser or equal to one.
+The matrix property that normalizes the Grothendieck inequality. It expresses that the ℓ^∞ → ℓ^1
+bilinear norm of `A` is lesser or equal to one.
 
 Let `m ∈ ℕ` and `A` be a complex `m × m` matrix. Then it has the matrix property iff for all
 complex numbers `s 1,...,s m` and `t 1,...,t m` satisfying `|s i|, |t j|≤ 1` it holds
@@ -158,20 +160,21 @@ theorem c10b_eq : C10b = c10b_eq.answer := by
   sorry
 
 /--
-Haagerups "sensible candidate" conjectured as complex Grothendieck Constant in [Haa87], defined as
-`1/(∫_0^(π/2) (cos^2 θ)/√(1+sin^2 θ) dθ) ≈ 1.40458`
+Haagerup's "sensible candidate" conjectured as complex Grothendieck Constant in [Haa87], defined as
+$ 1/(∫_0^(π/2) (cos^2 θ)/√(1+sin^2 θ) dθ) ≈ 1.40458 $
 -/
-noncomputable def haagerup_c10b_candidate : ℝ :=
+noncomputable def haagerupC10bCandidate : ℝ :=
   (∫ θ in (0:ℝ)..(Real.pi / 2),
     Real.cos θ ^ 2 / √(1 + Real.sin θ ^ 2))⁻¹
 
 /--
-The conjecture that the complex Grothendieck Constant equals `1/(∫_0^(π/2) (cos^2 θ)/√(1+sin^2 θ) dθ) ≈ 1.40458`.
+The conjecture that the complex Grothendieck Constant equals
+`1/(∫_0^(π/2) (cos^2 θ)/√(1+sin^2 θ) dθ) ≈ 1.40458`.
 
 This was proposed as "sensible candidate" by Haagerup in [Haa87].
 -/
 @[category research open, AMS 42 46 47]
-theorem c10b_eq_haagerup : C10b = haagerup_c10b_candidate := by
+theorem c10b_eq_haagerup : C10b = haagerupC10bCandidate := by
   sorry
 
 end Constant10b
