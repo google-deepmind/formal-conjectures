@@ -48,6 +48,7 @@ $0 < p - q\alpha < \frac{1}{\pi}\arctan(1 / (25 q))$ [Wi26].
 - [Wi26] T. Wildberger,
   [skolem-spec-bridge: Six-checker 69-digit minimality certificate, exact arctan threshold equivalence, and critical positivity master classification](https://github.com/TWildberger/skolem-spec-bridge/tree/178b083f386047133ec2a094373cc069c3bf68ac),
   2026.
+- [Palomar proof](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000092)
 -/
 
 @[expose] public section
@@ -104,7 +105,8 @@ theorem order6_unit_kick_ultimate_positivity :
 The sequence `order6UnitKickSeq` is not nonnegative for all $n \in \mathbb{N}$; its least negative
 index is the $69$-digit $149$-th continued-fraction convergent denominator $q_{149}$ of
 $\alpha = \frac{1}{4} + \frac{\arctan(1/7)}{\pi}$ [Wi26]. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000092"]
 theorem not_forall_nonneg_order6_unit_kick :
     ¬ (∀ n : ℕ, 0 ≤ order6UnitKickSeq n) := by
   sorry
