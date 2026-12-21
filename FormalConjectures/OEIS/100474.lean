@@ -140,6 +140,33 @@ theorem a_5 : a 5 = 58546472 := by
   rw [nth_prime_nine, nth_prime_ten, nth_prime_eleven, nth_prime_twelve, nth_prime_thirteen]
   rfl
 
+@[category test, AMS 11]
+theorem a_6 : a 6 = 42588477041 := by
+  change (Finset.Ico 14 20).prod (Nat.nth Nat.Prime) - a 5 = 42588477041
+  rw [a_5]
+  iterate 6 rw [Finset.prod_Ico_succ_top (by decide)]
+  simp only [Finset.Ico_self, Finset.prod_empty, one_mul]
+  rw [show Nat.nth Nat.Prime 14 = 47 from Nat.nth_count (by decide : Nat.Prime 47),
+      show Nat.nth Nat.Prime 15 = 53 from Nat.nth_count (by decide : Nat.Prime 53),
+      show Nat.nth Nat.Prime 16 = 59 from Nat.nth_count (by decide : Nat.Prime 59),
+      show Nat.nth Nat.Prime 17 = 61 from Nat.nth_count (by decide : Nat.Prime 61),
+      show Nat.nth Nat.Prime 18 = 67 from Nat.nth_count (by decide : Nat.Prime 67),
+      show Nat.nth Nat.Prime 19 = 71 from Nat.nth_count (by decide : Nat.Prime 71)]
+  rfl
+
+/-- The first four terms after $a(2)$ are composite. -/
+@[category test, AMS 11]
+theorem not_prime_of_le_six (n : ℕ) (hl : 2 < n) (hu : n ≤ 6) : ¬ (a n).Prime := by
+  interval_cases n
+  · rw [a_3]
+    decide
+  · rw [a_4]
+    exact Nat.not_prime_mul (by decide : 19 ≠ 1) (by decide : 5063 ≠ 1)
+  · rw [a_5]
+    exact Nat.not_prime_mul (by decide : 2 ≠ 1) (by decide : 29273236 ≠ 1)
+  · rw [a_6]
+    exact Nat.not_prime_mul (by decide : 11 ≠ 1) (by decide : 3871679731 ≠ 1)
+
 /--
 After $a(2) = 5$, is there another prime?
 -/
