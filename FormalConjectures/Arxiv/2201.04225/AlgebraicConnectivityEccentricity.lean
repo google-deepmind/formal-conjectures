@@ -37,7 +37,7 @@ open scoped Classical in
 /--
 The algebraic connectivity $\lambda_2(G)$ of a graph: the second smallest Laplacian eigenvalue,
 written as the smallest Rayleigh quotient $x^T L x / x^T x$ of the Laplacian $L$ over nonzero
-vectors $x$ orthogonal to the all-ones vector (the kernel of the Laplacian).
+vectors $x$ orthogonal to the all-ones vector (which lies in the kernel of the Laplacian).
 Here $x^T L x = \sum_{uv \in E} (x_u - x_v)^2$ is the sum over unordered edges, so the double sum
 over ordered adjacent pairs is halved.
 -/
