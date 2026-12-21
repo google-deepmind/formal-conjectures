@@ -136,23 +136,20 @@ theorem a_even (n : ℕ) : a (2 * n) = - c (2 * n + 1) :=
 theorem a_odd (n : ℕ) : a (2 * n + 1) = d (2 * n + 1) :=
   (pair_relations n).2.1
 
-set_option linter.style.formal_proof_palomar false in
 /--
 **Conjecture from Creighton Dement (A100434)**:
 Let the auxiliary sequences c, d, e, f, g, b be defined as specified.
 Then for all $n \ge 0$, $c(n) + d(n) = b(n)$.
 
 Two-step induction on $k$ proves the identities at $2k$ and $2k+1$ together.
-The linked proof is by chy4pro.
+See also [chy4pro's Lean formalization](https://github.com/chy4pro/formal-conjectures/blob/32f88077a444b83741f1db6734390eebd3678ecf/FormalConjectures/OEIS/100434.lean#L287).
 -/
-@[category research solved, AMS 11, formal_proof using formal_conjectures at
-"https://github.com/chy4pro/formal-conjectures/blob/32f88077a444b83741f1db6734390eebd3678ecf/FormalConjectures/OEIS/100434.lean#L287"]
+@[category research solved, AMS 11]
 theorem conjecture1 (n : ℕ) : c n + d n = b n := by
   obtain ⟨k, rfl | rfl⟩ := Nat.even_or_odd' n
   · simpa [b] using (pair_relations k).2.2.1
   · simpa [b, Nat.add_mod] using (pair_relations k).2.2.2.1
 
-set_option linter.style.formal_proof_palomar false in
 /--
 **Conjecture from Creighton Dement (A100434)**:
 Let the auxiliary sequences c, d, e, f, g, b be defined as specified.
@@ -160,32 +157,29 @@ Then for all $n \ge 0$, $e(n) + f(n) = b(n)$.
 
 The two identities for $c+d$ express the two terms of $d$ as a sum and a difference
 of terms of $c$. Both are even, so dividing by $2$ is exact.
-The linked proof is by chy4pro.
+See also [chy4pro's Lean formalization](https://github.com/chy4pro/formal-conjectures/blob/32f88077a444b83741f1db6734390eebd3678ecf/FormalConjectures/OEIS/100434.lean#L306).
 -/
-@[category research solved, AMS 11, formal_proof using formal_conjectures at
-"https://github.com/chy4pro/formal-conjectures/blob/32f88077a444b83741f1db6734390eebd3678ecf/FormalConjectures/OEIS/100434.lean#L306"]
+@[category research solved, AMS 11]
 theorem conjecture2 (n : ℕ) : e n + f n = b n := by
   obtain ⟨k, hk⟩ := Nat.even_or_odd' n
   have h := pair_relations k
   rcases hk with rfl | rfl
-  · simp only [e, f, b, if_pos (show 2 * k % 2 = 0 by omega),
+  · simp only [e, f, b, ite_eq_left (show 2 * k % 2 = 0 by omega),
       show 2 * k / 2 = k by omega]
     omega
-  · simp only [e, f, b, if_neg (show (2 * k + 1) % 2 ≠ 0 by omega),
+  · simp only [e, f, b, ite_eq_right (show (2 * k + 1) % 2 ≠ 0 by omega),
       Nat.add_sub_cancel, show (2 * k + 1) / 2 = k by omega]
     omega
 
-set_option linter.style.formal_proof_palomar false in
 /--
 **Conjecture from Creighton Dement (A100434)**:
 Let the auxiliary sequences c, d, e, f, g, b be defined as specified.
 Then for all $n \ge 0$, $g(n) + a(n) = b(n)$.
 
 Use the parity formulas for $a$ and the odd case of $c+d=b$.
-The linked proof is by chy4pro.
+See also [chy4pro's Lean formalization](https://github.com/chy4pro/formal-conjectures/blob/32f88077a444b83741f1db6734390eebd3678ecf/FormalConjectures/OEIS/100434.lean#L335).
 -/
-@[category research solved, AMS 11, formal_proof using formal_conjectures at
-"https://github.com/chy4pro/formal-conjectures/blob/32f88077a444b83741f1db6734390eebd3678ecf/FormalConjectures/OEIS/100434.lean#L335"]
+@[category research solved, AMS 11]
 theorem conjecture3 (n : ℕ) : g n + a n = b n := by
   obtain ⟨k, rfl | rfl⟩ := Nat.even_or_odd' n
   · simp [g, b, a_even]

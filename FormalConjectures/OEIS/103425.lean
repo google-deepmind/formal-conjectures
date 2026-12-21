@@ -58,18 +58,15 @@ theorem a_4 : a 4 = 41 := by decide
 def IsWeightedTribonacci (a b c : ℤ) (x : ℕ → ℤ) : Prop :=
   ∀ n, x (n + 3) = a * x (n + 2) + b * x (n + 1) + c * x n
 
-set_option linter.style.formal_proof_palomar false in
 /--
 The current sequence contains primes, including $3, 5, 41, 21523361$.
 Is there an $(a, b, c)$ weighted tribonacci sequence with $a, b, c$ relatively prime
 which is prime-free?
 
 Yes: take $(a, b, c) = (1, 1, -1)$ and the constant sequence $x(n) = 4$.
-The linked Lean proof is by Kenta Kitamura.
+See also [Kenta Kitamura's Lean formalization](https://github.com/KitaKen1/oeis-a103425-prime-free/blob/b04b155/lean/OeisA103425FC.lean#L13-L35).
 -/
-@[category research solved, question, AMS 11,
-  formal_proof using lean4 at
-    "https://github.com/KitaKen1/oeis-a103425-prime-free/blob/b04b155/lean/OeisA103425FC.lean#L13-L35"]
+@[category research solved, question, AMS 11]
 theorem conjecture :
     ∃ (a b c : ℤ) (x : ℕ → ℤ),
       Nat.gcd (Int.gcd a b) c.natAbs = 1 ∧
