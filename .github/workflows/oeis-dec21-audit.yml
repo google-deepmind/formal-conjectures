@@ -1,0 +1,33 @@
+name: Check OEIS Lean proofs
+on:
+  push:
+    branches: ['checks/oeis-dec21-audit']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+        with:
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Check Lean modules and inspect their axiom dependencies
+        run: |
+          set -euo pipefail
+          lake env lean --version
+          git -C .lake/packages/mathlib rev-parse HEAD
+          mapfile -t targets < <(awk '/^import / {print $2}' Audit.lean)
+          for t in "${targets[@]}"; do f="$(echo "$t" | tr . / | sed 's/[«»]//g')"; sha256sum "$f.lean"; done
+          lake --wfail build "${targets[@]}"
+          lake env lean Audit.lean | tee report.txt
+          if grep -E 'sorryAx|ofReduceBool|trustCompiler' report.txt; then exit 1; fi
