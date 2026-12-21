@@ -59,7 +59,16 @@ theorem a_4 : a 4 = 4 := by
 /-- Value of the sequence `a` at 5. -/
 @[category test, AMS 11]
 theorem a_5 : a 5 = 1 := by
-  decide +kernel
+  have h : (Icc 3125 3150).filter Nat.Prime = {3137} := by
+    ext p
+    simp only [mem_filter, mem_Icc, mem_singleton]
+    constructor
+    · rintro ⟨⟨hl, hu⟩, hp⟩
+      interval_cases p <;> norm_num at hp ⊢
+    · rintro rfl
+      norm_num
+  change ((Icc 3125 3150).filter Nat.Prime).card = 1
+  rw [h, card_singleton]
 
 /--
 Question: for any $n > 0$, is there at least one prime $p$ such that $n^n \le p \le n^n + n^2$?
