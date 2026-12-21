@@ -54,15 +54,69 @@ without Property B. -/
 noncomputable def propertyBNumber (n : ℕ) : ℕ :=
   sInf (counterexampleSizes n)
 
+/-- With no edges there is nothing to colour, so every counterexample has an edge. -/
+@[category API, AMS 5]
+theorem ne_zero_of_mem_counterexampleSizes {n m : ℕ} (h : m ∈ counterexampleSizes n) :
+    m ≠ 0 := by
+  rintro rfl
+  obtain ⟨v, A, -, hA⟩ := h
+  exact hA ⟨0, by simp⟩
+
 /-- The first Property B number is `m(1) = 1`. -/
 @[category research solved, AMS 5]
 theorem propertyBNumber_one : propertyBNumber 1 = 1 := by
-  sorry
+  have h : 1 ∈ counterexampleSizes 1 :=
+    ⟨1, fun _ => {0}, fun _ => rfl, by unfold Finset.HasPropertyB; decide⟩
+  exact le_antisymm (Nat.sInf_le h)
+    (Nat.one_le_iff_ne_zero.mpr (ne_zero_of_mem_counterexampleSizes (Nat.sInf_mem ⟨1, h⟩)))
+
+/-- Two edges with at least two vertices each can always be properly `2`-coloured: colour one
+vertex of each edge (a common one, if there is one) with `1` and everything else with `0`. -/
+@[category API, AMS 5]
+theorem hasPropertyB_of_subset_pair {α : Type*} [DecidableEq α] {F : Finset (Finset α)}
+    {e₁ e₂ : Finset α} (hF : F ⊆ {e₁, e₂}) (h₁ : 1 < e₁.card) (h₂ : 1 < e₂.card) :
+    F.HasPropertyB := by
+  obtain ⟨z₁, hz₁, z₂, hz₂, hz⟩ : ∃ z₁ ∈ e₁, ∃ z₂ ∈ e₂, z₁ = z₂ ∨ Disjoint e₁ e₂ := by
+    by_cases h : Disjoint e₁ e₂
+    · obtain ⟨z₁, hz₁⟩ := Finset.card_pos.mp (by omega : 0 < e₁.card)
+      obtain ⟨z₂, hz₂⟩ := Finset.card_pos.mp (by omega : 0 < e₂.card)
+      exact ⟨z₁, hz₁, z₂, hz₂, .inr h⟩
+    · obtain ⟨z, hz, hz'⟩ := Finset.not_disjoint_iff.mp h
+      exact ⟨z, hz, z, hz', .inl rfl⟩
+  refine ⟨fun x => if x = z₁ ∨ x = z₂ then 1 else 0, fun e he => ?_⟩
+  rcases Finset.mem_insert.mp (hF he) with rfl | he
+  · obtain ⟨w, hw, hwz⟩ := Finset.exists_mem_ne h₁ z₁
+    refine ⟨z₁, hz₁, w, hw, ?_⟩
+    have : w ≠ z₂ := by
+      rintro rfl
+      rcases hz with rfl | hd
+      · exact hwz rfl
+      · exact Finset.disjoint_left.mp hd hw hz₂
+    simp [hwz, this]
+  · rw [Finset.mem_singleton.mp he]
+    obtain ⟨w, hw, hwz⟩ := Finset.exists_mem_ne h₂ z₂
+    refine ⟨z₂, hz₂, w, hw, ?_⟩
+    have : w ≠ z₁ := by
+      rintro rfl
+      rcases hz with rfl | hd
+      · exact hwz rfl
+      · exact Finset.disjoint_left.mp hd hz₁ hw
+    simp [hwz, this]
 
 /-- The second Property B number is `m(2) = 3`. -/
 @[category research solved, AMS 5]
 theorem propertyBNumber_two : propertyBNumber 2 = 3 := by
-  sorry
+  have h : 3 ∈ counterexampleSizes 2 :=
+    ⟨3, ![{0, 1}, {0, 2}, {1, 2}], by decide, by unfold Finset.HasPropertyB; decide⟩
+  refine le_antisymm (Nat.sInf_le h) (le_csInf ⟨3, h⟩ fun m ⟨v, A, hc, hB⟩ => ?_)
+  by_contra hm
+  have hm0 := ne_zero_of_mem_counterexampleSizes ⟨v, A, hc, hB⟩
+  refine hB (hasPropertyB_of_subset_pair (e₁ := A ⟨0, by omega⟩) (e₂ := A ⟨m - 1, by omega⟩)
+    (fun e he => ?_) (by rw [hc]; norm_num) (by rw [hc]; norm_num))
+  obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp he
+  rcases (by omega : i.val = 0 ∨ i.val = m - 1) with h | h
+  · simp [show i = ⟨0, by omega⟩ from Fin.ext h]
+  · simp [show i = ⟨m - 1, by omega⟩ from Fin.ext h]
 
 /-- The third Property B number is `m(3) = 7`. -/
 @[category research solved, AMS 5]

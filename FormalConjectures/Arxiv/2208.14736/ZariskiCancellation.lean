@@ -93,7 +93,8 @@ theorem zariski_cancellation_problem.variants.dim_two {k : Type*} [Field k] :
 /--
 The positive characteristic case of the Zariski Cancellation Problem is false in dimension `3`
 -/
-@[category research solved, AMS 13 14]
+@[category research solved, AMS 13 14, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000184"]
 theorem zariski_cancellation_problem.variants.false_pos_card
     (p : ℕ) [hp : Fact p.Prime] {ι : Type*} [Fintype ι] (hι : Fintype.card ι = 3) :
     ¬ IsCancellative (ZMod p) (MvPolynomial ι (ZMod p)) := by

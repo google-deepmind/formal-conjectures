@@ -84,7 +84,8 @@ theorem volume_lpSum_le (K : Set ℝ²) (hK : Convex ℝ K) (hKc : IsCompact K)
 Parallelograms with a vertex at the origin attain the bound, which is the sharpness half of
 Corollary 29.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000013"]
 theorem volume_lpSum_eq_of_isParallelogramAtOrigin (K : Set ℝ²)
     (hpar : IsParallelogramAtOrigin K) (p q : ℝ) (hp : 1 < p) (hq : 1 / p + 1 / q = 1) :
     volume (lpSum p K (-K)) = ENNReal.ofReal (rsConstant q) * volume K := by
