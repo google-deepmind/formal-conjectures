@@ -77,11 +77,38 @@ theorem erdos_1216.variants.stearns (n : ℕ) (hn : 1 ≤ n) :
     Nat.log2 n + 1 ≤ f n := by
   sorry
 
+/-- Erdős and Moser [ErMo64] proved the upper bound
+$f(n) \leq 2 \lfloor \log_2 n \rfloor + 1$, and note that $f(7) = 3$. -/
+@[category research solved, AMS 5]
+theorem erdos_1216.variants.erdos_moser_upper (n : ℕ) (hn : 1 ≤ n) :
+    f n ≤ 2 * Nat.log2 n + 1 := by
+  sorry
+
+/-- Erdős and Moser [ErMo64] note that $f(7) = 3$: no tournament on $7$ vertices forces a
+transitive subtournament on $4$ vertices. -/
+@[category research solved, AMS 5]
+theorem erdos_1216.variants.f_seven : f 7 = 3 := by
+  sorry
+
 /-- Reid and Parker [RePa70] proved the lower bound
 $f(n) \geq \lfloor \log_2 n + 4 - \log_2 7 \rfloor$ for all $n \geq 14$. -/
 @[category research solved, AMS 5]
 theorem erdos_1216.variants.reid_parker (n : ℕ) (hn : 14 ≤ n) :
     Nat.floor (Real.logb 2 n + 4 - Real.logb 2 7) ≤ f n := by
+  sorry
+
+/-- Sanchez-Flores [Sa94] improved the bound to
+$f(n) \geq \lfloor \log_2 n - \log_2 55 \rfloor + 7$ for all $n \geq 55$. -/
+@[category research solved, AMS 5]
+theorem erdos_1216.variants.sanchez_flores_94 (n : ℕ) (hn : 55 ≤ n) :
+    Nat.floor (Real.logb 2 n - Real.logb 2 55) + 7 ≤ f n := by
+  sorry
+
+/-- Sanchez-Flores [Sa98b] improved the bound to
+$f(n) \geq \lfloor \log_2 n - \log_2 54 \rfloor + 7$ for all $n \geq 32$. -/
+@[category research solved, AMS 5]
+theorem erdos_1216.variants.sanchez_flores_98 (n : ℕ) (hn : 32 ≤ n) :
+    Nat.floor (Real.logb 2 n - Real.logb 2 54) + 7 ≤ f n := by
   sorry
 
 end Erdos1216
