@@ -30,7 +30,8 @@ as RFC 9380). Burgess (1957) proved unconditionally that
 $n(p) \ll_\varepsilon p^{1/(4\sqrt{e}) + \varepsilon}$, and Ankeny (1952) proved under GRH that
 $n(p) = O((\log p)^2)$. Unconditionally, Vinogradov's conjecture that
 $n(p) = O_\varepsilon(p^\varepsilon)$ for every $\varepsilon > 0$ remains open (without assuming
-unverified claims of GRH).
+unverified claims of GRH). Tao states the conjecture explicitly as $n(p) \ll p^\varepsilon$ for
+every fixed $\varepsilon > 0$ [Ta15, Conjecture 1.1]. Here $n(p)$ is `Nat.leastNonresidue 2 p`.
 
 *References:*
 - [Wikipedia: Quadratic residue](https://en.wikipedia.org/wiki/Quadratic_residue)
@@ -39,6 +40,9 @@ unverified claims of GRH).
   Mathematika **4** (1957), 106–112.
 - [An52] Ankeny, N. C., *The least quadratic non residue*,
   Ann. of Math. (2) **55** (1952), 65–72.
+- [Ta15] Tao, T., *The Elliott–Halberstam conjecture implies the Vinogradov least quadratic
+  nonresidue conjecture*, Algebra & Number Theory **9** (2015), no. 4, 1005–1034.
+  [arXiv:1410.7073](https://arxiv.org/abs/1410.7073).
 - [OEIS A053760](https://oeis.org/A053760)
 -/
 
@@ -48,31 +52,13 @@ open Filter
 
 namespace LeastQuadraticNonresidue
 
-/-- The least positive quadratic nonresidue modulo $p$: the smallest $a > 0$ which is not a square
-in $\mathbb{Z}/p\mathbb{Z}$. -/
-noncomputable def leastQuadNonresidue (p : ℕ) : ℕ :=
-  sInf {a : ℕ | 0 < a ∧ ¬ IsSquare (a : ZMod p)}
-
-/-- $2$ is the least quadratic nonresidue modulo $3$. -/
-@[category test, AMS 11]
-theorem leastQuadNonresidue_three : leastQuadNonresidue 3 = 2 := by
-  have h2 : 2 ∈ {a : ℕ | 0 < a ∧ ¬ IsSquare (a : ZMod 3)} := by
-    refine ⟨by decide, ?_⟩
-    rintro ⟨x, hx⟩
-    fin_cases x <;> contradiction
-  refine le_antisymm (Nat.sInf_le h2) (le_csInf ⟨2, h2⟩ ?_)
-  rintro a ⟨ha, hnsq⟩
-  by_contra! h
-  have h1 : a = 1 := by omega
-  subst h1
-  exact hnsq ⟨1, by decide⟩
-
 /-- **Vinogradov's least quadratic nonresidue conjecture**: for every $\varepsilon > 0$, the least
-positive quadratic nonresidue $n(p)$ modulo an odd prime $p$ satisfies $n(p) < p^\varepsilon$ for
-all sufficiently large primes $p$. -/
+positive quadratic nonresidue $n(p)$ modulo an odd prime $p$, given by `Nat.leastNonresidue 2 p`,
+satisfies $n(p) < p^\varepsilon$ for all sufficiently large primes $p$. Tao states the conjecture
+as $n(p) \ll p^\varepsilon$ for every fixed $\varepsilon > 0$ [Ta15, Conjecture 1.1]. -/
 @[category research open, AMS 11]
 theorem leastQuadNonresidue_lt_rpow (ε : ℝ) (hε : 0 < ε) :
-    ∀ᶠ p in atTop, p.Prime → p ≠ 2 → (leastQuadNonresidue p : ℝ) < (p : ℝ) ^ ε := by
+    ∀ᶠ p in atTop, p.Prime → p ≠ 2 → (Nat.leastNonresidue 2 p : ℝ) < (p : ℝ) ^ ε := by
   sorry
 
 end LeastQuadraticNonresidue
