@@ -116,7 +116,15 @@ lemma pair_relations (k : ℕ) :
     rw [show 2 * (k + 2) = 2 * k + 4 by omega,
       show 2 * k + 4 + 1 = 2 * k + 1 + 4 by omega]
     simp only [a, c, d]
-    omega
+    simp only [Nat.add_assoc, Nat.reduceAdd] at ih₁ ⊢
+    obtain ⟨ha₀, hb₀, hc₀, hd₀, he₀⟩ := ih₀
+    obtain ⟨ha₁, hb₁, hc₁, hd₁, he₁⟩ := ih₁
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩
+    · omega
+    · omega
+    · omega
+    · omega
+    · omega
 
 /-- For all $n \ge 0$, we have $a(2n) = -c(2n+1)$. -/
 @[category textbook, AMS 11]
