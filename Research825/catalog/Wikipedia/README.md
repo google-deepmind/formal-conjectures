@@ -348,11 +348,11 @@
 | [643](643.md) | `Transcendental.transcendental_gompertzConstant` | partial |
 | [644](644.md) | `Transcendental.transcendental_gamma_one_div` | external-positive |
 | [645](645.md) | `TuzaConjecture.tuza_conjecture` | partial |
-| [646](646.md) | `TwinPrimes.twin_primes` | pending |
-| [647](647.md) | `UnionClosed.union_closed` | pending |
-| [648](648.md) | `UnionClosed.union_closed.variants.cardinality_even_of_union_closed_tight` | pending |
-| [649](649.md) | `UntouchableNumber.unique_odd_untouchable_conjecture` | pending |
-| [650](650.md) | `VaughtConjecture.vaught_conjecture` | pending |
+| [646](646.md) | `TwinPrimes.twin_primes` | partial |
+| [647](647.md) | `UnionClosed.union_closed` | partial |
+| [648](648.md) | `UnionClosed.union_closed.variants.cardinality_even_of_union_closed_tight` | partial |
+| [649](649.md) | `UntouchableNumber.unique_odd_untouchable_conjecture` | partial |
+| [650](650.md) | `VaughtConjecture.vaught_conjecture` | partial |
 | [651](651.md) | `VizingConjecture.vizing_conjecture` | pending |
 | [652](652.md) | `WallSunSun.exists_isWallSunSunPrime` | pending |
 | [653](653.md) | `WallSunSun.infinite_isWallSunSunPrime` | pending |

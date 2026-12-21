@@ -1,0 +1,40 @@
+646 32 2 2 1 0
+646 64 3 1 0 -2
+646 128 7 3 1 -4
+646 256 7 7 1 0
+646 512 12 10 1 -2
+646 1024 26 13 2 -13
+646 2048 45 26 2 -19
+646 4096 70 37 2 -33
+646 8192 113 76 3 -37
+646 16384 215 125 3 -90
+646 32768 355 240 5 -115
+646 65536 666 410 5 -256
+646 131072 1153 736 5 -417
+646 262144 2071 1284 8 -787
+646 524288 3785 2356 12 -1429
+646 1048576 6965 4211 14 -2754
+local 3 5 23
+local 5 7 47
+local 7 11 251
+local 11 13 167
+local 13 17 389
+local 17 19 359
+local 19 23 941
+local 23 29 839
+local 29 31 1889
+local 31 37 1367
+647 trace surplus [(-1, 6), (0, 17), (1, 15), (2, 12), (3, 18), (4, 15), (5, 6), (6, 1)]
+647 example size 34 gaps (-2, -2, -2, 8, 8, 8)
+648 [('closed', 4959), (('tight', 2), 15), ('pair instances', 60), (('tight', 4), 25), (('tight', 8), 10), (('tight', 16), 1)]
+649 distinct semiprime test 1000001 max least p 523 first m 503223
+649 cube, square times prime, squarefree, union 168 87703 377649 388337
+649 prime midpoint 41536 three-prime hits 27108 first misses [11, 15, 23, 27, 35, 39, 47, 59, 63, 75]
+649 independent divisor sieve 31622 matches through 1001
+649 progression obstruction count 2387 first [39, 207, 291, 459, 711, 795]
+649 progression with even witness 3 remaining 2384
+650 size 1 labelled 4 isomorphism classes 4
+650 size 2 labelled 64 isomorphism classes 32
+650 size 3 labelled 1296 isomorphism classes 228
+650 size 4 labelled 32768 isomorphism classes 1504
+650 size 5 labelled 1000000 isomorphism classes 9580
