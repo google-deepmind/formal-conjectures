@@ -95,4 +95,23 @@ theorem erdos_169.variants.uniform_tail :
         (∀ n ∈ A, N ≤ n) → reciprocalSum A < ENNReal.ofReal ε := by
   sorry
 
+/--
+Gerver [Ge77] proved that $f(k)\geq (1-o(1))k\log k$ as $k\to\infty$.
+-/
+@[category research solved, AMS 5 11]
+theorem erdos_169.lower_bound :
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ k : ℕ in atTop,
+      ENNReal.ofReal ((1 - ε) * (k : ℝ) * Real.log k) ≤ f k := by
+  sorry
+
+/--
+Can the lower bound $f(k)\geq \frac{1}{2}\log W(k)$ be improved to
+$f(k)\geq c\log W(k)$ for some fixed $c>1/2$ and all sufficiently large $k$?
+-/
+@[category research open, question, AMS 5 11]
+theorem erdos_169.variants.improve_half :
+    ∃ c : ℝ, 1 / 2 < c ∧ ∀ᶠ k : ℕ in atTop,
+      ENNReal.ofReal (c * Real.log (Erdos138.W k)) ≤ f k := by
+  sorry
+
 end Erdos169
