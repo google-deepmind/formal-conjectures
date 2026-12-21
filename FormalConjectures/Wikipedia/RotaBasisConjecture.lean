@@ -90,7 +90,8 @@ theorem rota_basis_conjecture.variants.vector_space {K V : Type*} [Field K] [Add
   sorry
 
 /-- Rota's basis conjecture holds for matroids of rank at most $3$ [Cha95]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000060"]
 theorem rota_basis_conjecture.variants.rank_le_three {α : Type*} (M : Matroid α) (n : ℕ)
     (hn : n ≤ 3) (hr : M.eRank = n) (B : Fin n → Set α) (hB : ∀ i, M.IsBase (B i))
     (hdisj : Pairwise (Disjoint on B)) :
