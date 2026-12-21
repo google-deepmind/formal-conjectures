@@ -152,10 +152,10 @@ Conjecture 2: 1, 6 and 16 appear only once and 3 appears twice in the sequence,
 i.e., $a(1) = 1$, $a(2) = 6$, $a(4) = a(5) = 3$, and $a(8) = 16$.
 - _Ya-Ping Lu_, May 04 2024
 
-Formalized in Lean 4 by SatoriYoukai, with AI assistance.
+See [Nikzad, Frinkle and Bagherzadeh, Corollary 3.13 and Theorem 3.15](https://hexagonmath.org/pdf/2611.00033v1#page=48).
+See also the [Lean proof of this statement](https://github.com/SatoriYoukai/collatz-step-differences-lean4/blob/21953d1f99163a2fb8eaa0d782f147aff1416a4e/CollatzUnconditional/Conjecture2Unconditional.lean#L51-L53).
 -/
-@[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/SatoriYoukai/collatz-step-differences-lean4/blob/21953d1f99163a2fb8eaa0d782f147aff1416a4e/CollatzUnconditional/Conjecture2Unconditional.lean#L51-L53"]
+@[category research solved, AMS 11]
 theorem conjecture2 :
     indices 1 = {1} ∧
     indices 6 = {2} ∧
