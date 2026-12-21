@@ -192,10 +192,10 @@ private lemma dedup_filter (l : List V) (p : V → Bool) :
       by_cases hp : p a
       · by_cases hm : a ∈ t
         · have hm' : a ∈ t.filter p := List.mem_filter.mpr ⟨hm, hp⟩
-          simp [List.filter_cons, hp, hm, hm', ih]
+          simp [hp, hm, hm', ih]
         · have hm' : a ∉ t.filter p := fun h ↦ hm (List.mem_filter.mp h).1
-          simp [List.filter_cons, hp, hm, hm', ih]
-      · by_cases hm : a ∈ t <;> simp [List.filter_cons, hp, hm, ih]
+          simp [hp, hm, hm', ih]
+      · by_cases hm : a ∈ t <;> simp [hp, hm, ih]
 
 /-- Extending a `k`-representing word by prepending its `dedup` (order of last appearance)
 yields a `(k + 1)`-representing word [KP08]. -/
@@ -212,6 +212,15 @@ theorem IsKRepresentable.succ {G : SimpleGraph V} {k : ℕ}
     let p : V → Bool := fun z ↦ decide (z = x ∨ z = y)
     have hfilt : (w.dedup ++ w).filter p = (w.filter p).dedup ++ w.filter p := by
       rw [List.filter_append, dedup_filter]
+    have hcount_filter : ∀ (l : List V) (a : V), p a = true → (l.filter p).count a = l.count a := by
+      intro l a hpa
+      induction l with
+      | nil => rfl
+      | cons b t ih =>
+          by_cases hpb : p b = true
+          · simp [hpb, ih]
+          · have hba : b ≠ a := fun heq ↦ hpb (heq ▸ hpa)
+            simp [hpb, ih, hba]
     change G.Adj x y ↔ ((w.dedup ++ w).filter p).IsChain (· ≠ ·)
     rw [hfilt, hrep x y hxy]
     constructor
@@ -221,30 +230,28 @@ theorem IsKRepresentable.succ {G : SimpleGraph V} {k : ℕ}
         intro z hz
         simpa [p] using (List.mem_filter.mp hz).2
       have hcx : (w.filter p).count x = m + 1 := by
-        rw [List.count_filter_of_pos (by simp [p]), hw x]
+        rw [hcount_filter w x (by simp [p]), hw x]
       have hcy : (w.filter p).count y = m + 1 := by
-        rw [List.count_filter_of_pos (by simp [p]), hw y]
+        rw [hcount_filter w y (by simp [p]), hw y]
       have hne : w.filter p ≠ [] := by
         intro hnil
         rw [hnil] at hcx
         simp at hcx
-      cases hhd : (w.filter p).head hne with
-      | _ =>
-          rcases hmem _ (List.head_mem hne) with hx_eq | hy_eq
-          · have heq := eq_altList_of_isChain_count hxy (m + 1) (w.filter p)
-              hmem hchain hcx hcy (fun _ ↦ hx_eq)
-            rw [heq, altList_dedup hxy m]
-            have : [x, y] = altList x y 1 := rfl
-            rw [this, altList_add]
-            exact altList_isChain hxy _
-          · have hmem' : ∀ z ∈ w.filter p, z = y ∨ z = x :=
-              fun z hz ↦ (hmem z hz).symm
-            have heq := eq_altList_of_isChain_count hxy.symm (m + 1) (w.filter p)
-              hmem' hchain hcy hcx (fun _ ↦ hy_eq)
-            rw [heq, altList_dedup hxy.symm m]
-            have : [y, x] = altList y x 1 := rfl
-            rw [this, altList_add]
-            exact altList_isChain hxy.symm _
+      rcases hmem _ (List.head_mem hne) with hx_eq | hy_eq
+      · have heq := eq_altList_of_isChain_count hxy (m + 1) (w.filter p)
+          hmem hchain hcx hcy (fun _ ↦ hx_eq)
+        rw [heq, altList_dedup hxy m]
+        have : [x, y] = altList x y 1 := rfl
+        rw [this, altList_add]
+        exact altList_isChain hxy _
+      · have hmem' : ∀ z ∈ w.filter p, z = y ∨ z = x :=
+          fun z hz ↦ (hmem z hz).symm
+        have heq := eq_altList_of_isChain_count hxy.symm (m + 1) (w.filter p)
+          hmem' hchain hcy hcx (fun _ ↦ hy_eq)
+        rw [heq, altList_dedup hxy.symm m]
+        have : [y, x] = altList y x 1 := rfl
+        rw [this, altList_add]
+        exact altList_isChain hxy.symm _
     · intro hchain
       exact (List.isChain_append.mp hchain).2.1
 
@@ -272,8 +279,8 @@ theorem IsKRepresentable.comap {W : Type*} [DecidableEq W]
         exact hv.choose_spec
     · intro hfu
       have hv : ∃ u', f u' = v := ⟨u, hfu⟩
-      rw [dif_pos hv]
-      exact congrArg some (hf (hv.choose_spec.trans hfu.symm))
+      simp only [hv, dite_true, Option.some.injEq]
+      exact hf (hv.choose_spec.trans hfu.symm)
   refine ⟨w.filterMap g, hk, ?_, ?_⟩
   · intro u
     have hcount : ∀ l : List V, (l.filterMap g).count u = l.count (f u) := by
@@ -286,13 +293,10 @@ theorem IsKRepresentable.comap {W : Type*} [DecidableEq W]
               have hne : a ≠ f u := fun heq ↦ by
                 have := (hg_some (v := a) (u := u)).mpr heq.symm
                 simp [hga] at this
-              simp [List.filterMap_cons, hga, ih, hne]
+              simp [hga, ih, hne]
           | some b =>
               have hfb : f b = a := hg_some.mp hga
-              have heq_iff : b = u ↔ a = f u := by
-                rw [← hfb]
-                exact ⟨fun h ↦ h ▸ rfl, fun h ↦ hf h⟩
-              simp [List.filterMap_cons, hga, ih, heq_iff]
+              simp [hga, ih, ← hfb, hf.eq_iff]
     rw [hcount w, hw (f u)]
   · intro x y hxy
     have hfxy : f x ≠ f y := fun h ↦ hxy (hf h)
@@ -311,17 +315,15 @@ theorem IsKRepresentable.comap {W : Type*} [DecidableEq W]
               have hne_y : a ≠ f y := fun heq ↦ by
                 have := (hg_some (v := a) (u := y)).mpr heq.symm
                 simp [hga] at this
-              simp [List.filterMap_cons, hga, hne_x, hne_y, ih]
+              simp [hga, hne_x, hne_y, ih]
           | some b =>
               have hfb : f b = a := hg_some.mp hga
-              have hiff : (b = x ∨ b = y) ↔ (a = f x ∨ a = f y) := by
-                rw [← hfb]
-                exact or_congr ⟨fun h ↦ h ▸ rfl, fun h ↦ hf h⟩ ⟨fun h ↦ h ▸ rfl, fun h ↦ hf h⟩
               by_cases hb : b = x ∨ b = y
-              · have ha : a = f x ∨ a = f y := hiff.mp hb
-                simp [List.filterMap_cons, hga, hb, ha, hfb, ih]
-              · have ha : ¬(a = f x ∨ a = f y) := fun h ↦ hb (hiff.mpr h)
-                simp [List.filterMap_cons, hga, hb, ha, ih]
+              · rcases hb with rfl | rfl <;> simp [hga, ← hfb, ih]
+              · have ha : ¬(a = f x ∨ a = f y) := fun h ↦ hb <| by
+                  rcases h with h | h <;> [left; right] <;> exact hf (hfb.trans h)
+                push_neg at hb ha
+                simp [hga, hb.1, hb.2, ha.1, ha.2, ih]
     have hchain_map : ∀ l : List W, (l.map f).IsChain (· ≠ ·) ↔ l.IsChain (· ≠ ·) := by
       intro l
       induction l with
@@ -330,7 +332,8 @@ theorem IsKRepresentable.comap {W : Type*} [DecidableEq W]
           cases t with
           | nil => simp
           | cons b r =>
-              simp [List.isChain_cons_cons, hf.ne_iff, ih]
+              have ih' : (f b :: r.map f).IsChain (· ≠ ·) ↔ (b :: r).IsChain (· ≠ ·) := ih
+              simp only [List.map_cons, List.isChain_cons_cons, hf.ne_iff, ih']
     rw [SimpleGraph.comap_adj, hrep (f x) (f y) hfxy, ← hmap w, hchain_map]
 
 /-- Any induced subgraph of a `k`-representable graph is `k`-representable. -/
@@ -352,20 +355,21 @@ theorem IsKRepresentable.eq_top_of_one {G : SimpleGraph V} (h : IsKRepresentable
 /-- Every finite complete graph is $1$-representable. -/
 @[category API, AMS 5 68]
 theorem isKRepresentable_top [Fintype V] : IsKRepresentable (⊤ : SimpleGraph V) 1 := by
+  have hnd : (Finset.univ : Finset V).toList.Nodup := Finset.nodup_toList _
   refine ⟨Finset.univ.toList, Nat.zero_lt_one, ?_, ?_⟩
   · intro v
-    exact List.count_eq_one_of_mem (Finset.nodup_toList _)
-      (Finset.mem_toList.mpr (Finset.mem_univ v))
+    exact List.count_eq_one_of_mem hnd (Finset.mem_toList.mpr (Finset.mem_univ v))
   · intro x y hxy
     simp only [SimpleGraph.top_adj, hxy, true_iff]
-    exact ((Finset.nodup_toList (Finset.univ : Finset V)).filter _).isChain
+    exact (hnd.filter _).isChain
 
 /-- Sanity check: the path graph $P_3$ ($0 - 1 - 2$) is $2$-represented by
 $1\,0\,2\,1\,2\,0$ (middle vertex $1$). -/
 @[category test, AMS 5 68]
 theorem isKRepresentable_pathGraph_three : IsKRepresentable (SimpleGraph.pathGraph 3) 2 := by
   refine ⟨[1, 0, 2, 1, 2, 0], by norm_num, by decide, ?_⟩
-  decide
+  intro x y hxy
+  fin_cases x <;> fin_cases y <;> simp_all [SimpleGraph.pathGraph_adj]
 
 /-- Sanity check: the path graph $P_3$ is not $1$-representable, because every
 $1$-representable graph is complete. -/
@@ -377,7 +381,7 @@ theorem not_isKRepresentable_pathGraph_three_one :
   have hadj : (SimpleGraph.pathGraph 3).Adj 0 2 := by
     rw [htop]
     simp
-  exact absurd hadj (by decide)
+  exact absurd hadj (by simp [SimpleGraph.pathGraph_adj])
 
 /--
 Are there graphs on $n$ vertices whose representation requires more than $\lfloor n/2 \rfloor$
