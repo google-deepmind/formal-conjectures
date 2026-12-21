@@ -135,10 +135,14 @@ theorem small_half_surface_areas :
 Is the sorted tuple of edge lengths of a minimum-surface integral box unique for every
 positive volume and every dimension at least two? Rotgé and Tenenbaum write:
 "We leave this question open for the time being" after discussing uniqueness of $(P_{n,k})$.
+
+The answer is negative. Robert Smith found two distinct sorted minimizers of volume
+$3232819590$ in dimension three, $(1183,1617,1690)$ and $(1274,1365,1859)$.
+Both have half-surface area $6644911$. See [Section 1](https://certxiv.org/abs/certxiv:2612.00057).
 -/
-@[category research open, question, AMS 11 52]
+@[category research solved, question, AMS 11 52]
 theorem minimum_surface_box_unique :
-    ∀ n : ℕ, 1 ≤ n → ∀ k : ℕ, 2 ≤ k → ∃! d : SideTuple n k, IsMinimizer d := by
+    ¬ ∀ n : ℕ, 1 ≤ n → ∀ k : ℕ, 2 ≤ k → ∃! d : SideTuple n k, IsMinimizer d := by
   sorry
 
 end Arxiv.«2602.02349»
