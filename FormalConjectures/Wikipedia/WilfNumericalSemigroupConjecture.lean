@@ -131,6 +131,18 @@ theorem wilf_conjecture_embedding_dim_le_five {S : AddSubmonoid ℕ} (hS : IsNum
     conductor S ≤ embeddingDim S * sporadicCount S := by
   sorry
 
+/-- **Wilf's inequality for embedding dimension at most six**: Every numerical semigroup
+$S \le \mathbb{N}$ with $e(S) \le 6$ satisfies $c(S) \le e(S) \cdot n(S)$. The linked Lean 4 proof
+shows $c(S) \le |A| \cdot n(S)$ for every set $A$ of at most six natural numbers that
+generates $S$. -/
+@[category research solved, AMS 11 20,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000152&version=1"]
+theorem wilf_conjecture_embedding_dim_le_six {S : AddSubmonoid ℕ} (hS : IsNumericalSemigroup S)
+    (he : embeddingDim S ≤ 6) :
+    conductor S ≤ embeddingDim S * sporadicCount S := by
+  sorry
+
 /--
 **Strict asymptotic Wilf density gap**: for every embedding dimension $e \ge 3$, there exist
 $\delta > 0$ and a conductor cutoff $C \in \mathbb{N}$ such that every numerical semigroup
