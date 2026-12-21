@@ -20,14 +20,14 @@ public import FormalConjecturesUtil
 /-!
 # Modularity conjecture
 
-The **Modularity conjecture** (also known as the Shimura-Taniyama-Weil conjecture) states that
-every rational elliptic curve is modular, meaning that it can be
-associated with a modular form. We state the `a_p` version of the conjecture, which relates the
-coefficients of the modular form to the number of points on the elliptic curve over finite fields.
+The **Modularity conjecture** states that every elliptic curve $E$ over $\mathbb{Q}$ has
+the same $L$-series as a normalised cuspidal eigenform of weight $2$ on $\Gamma_0(N)$
+for some positive integer $N$.
 
-We use `E.LFunction p` for the arithmetic coefficient, which is defined using local minimal
-Weierstrass equations. Since the conductor of the elliptic curve is not defined here, we compare
-the prime coefficients away from the unspecified modular level `N`.
+We compare coefficients at every positive index. Mathlib defines `E.LFunction` by an Euler
+product using local minimal Weierstrass equations, including at primes of bad reduction.
+The classical theorem gives a newform of level equal to the conductor of $E$. Here we leave
+the level existential.
 
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Modularity_theorem)
@@ -87,10 +87,11 @@ def IsNormalisedEigenform {N : ℕ} {k : ℤ} (f : CuspForm (Gamma0 N) k) : Prop
     a_[p ^ r]f = a_[p]f * a_[p ^ (r - 1)]f - p ^ (k - 1) * a_[p ^ (r - 2)]f) ∧
   ∀ (p r : ℕ), p.Prime → 2 ≤ r → (N : ZMod p) = 0 → a_[p ^ r]f = (a_[p]f) ^ r
 
-/-- See theorem 8.8.1 of [diamondshurman2005]. -/
+/-- The Fourier coefficients of a normalised eigenform agree with the Dirichlet coefficients
+of $L(E,s)$ for all $n \ge 1$. See Theorem 8.8.1 of [diamondshurman2005]. -/
 def modularityConjecture (E : WeierstrassCurve ℚ) [E.IsElliptic] : Prop :=
   ∃ (N : ℕ+) (f : CuspForm (Gamma0 N) 2), IsNormalisedEigenform f ∧
-    ∀ (p : ℕ), p.Prime → (N : ZMod p) ≠ 0 → a_[p]f = E.LFunction p
+    ∀ n : ℕ, 0 < n → a_[n]f = E.LFunction n
 
 /--
 The Modularity Theorem (formerly Shimura-Taniyama-Weil conjecture): every elliptic curve
