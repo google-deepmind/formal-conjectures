@@ -106,7 +106,8 @@ theorem mem_greedyPrefix_of_rough (includeZero : Bool) {n a t : ℕ}
     induction u with
     | zero =>
       intro b hb
-      cases includeZero <;> simp [greedyPrefix] at hb <;> omega
+      cases includeZero <;> simp [greedyPrefix] at hb
+      omega
     | succ u ih =>
       intro b hb
       simp only [greedyPrefix] at hb
@@ -159,5 +160,8 @@ theorem selected_six : selected true 6 = {1, 5} := by decide
 /-- Omitting the zero test also selects $2$ and $3$ at $n=6$. -/
 @[category test, AMS 11]
 theorem selected_six_variant : selected false 6 = {1, 2, 3, 5} := by decide
+
+#print axioms mem_greedyPrefix_of_rough
+#print axioms roughSum_eq
 
 end Erdos460
