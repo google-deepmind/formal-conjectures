@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+
 /-!
 # Conjecture 12.63
 
@@ -38,7 +39,7 @@ group has infinitely many orbits on quadruples.
 
 We state the conjectured answer. Triples are read as ordered triples `Fin 3 → Ω`.
 -/
-@[category research open, question, AMS 20]
+@[category research open, AMS 20]
 theorem kourovka_12_63 :
     ∀ (Ω : Type), Infinite Ω → ∀ G : Subgroup (Equiv.Perm Ω), Group.IsSolvable G →
       Infinite (MulAction.orbitRel.Quotient G (Fin 3 → Ω)) := by
