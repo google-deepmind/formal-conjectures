@@ -82,11 +82,6 @@ theorem a_4 : a 4 = 8 := by rw [a_of_dvd (by norm_num [f, sumDigits])]; norm_num
 @[category test, AMS 11]
 theorem a_5 : a 5 = 10 := by rw [a_of_dvd (by norm_num [f, sumDigits])]; norm_num [f, sumDigits]
 
-/-- A100800 Conjecture: No term is zero. -/
-@[category research open, AMS 11]
-theorem conjecture : ∀ (n : ℕ), n ≠ 0 → a n ≠ 0 := by
-  sorry
-
 /-- The first input for which $f(n)$ is not a multiple of $n$.
 The fourteenth iterate is the first multiple of $10$. -/
 @[category test, AMS 11]
@@ -97,5 +92,10 @@ theorem a_10 : a 10 = 130 := by
     exact ⟨by decide +kernel, by decide +kernel⟩
   rw [a, dite_eq_left hex, hfind]
   decide +kernel
+
+/-- A100800 Conjecture: No term is zero. -/
+@[category research open, AMS 11]
+theorem conjecture : ∀ (n : ℕ), n ≠ 0 → a n ≠ 0 := by
+  sorry
 
 end OeisA100800
