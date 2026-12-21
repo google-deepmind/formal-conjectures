@@ -73,10 +73,12 @@ theorem zariski_cancellation_problem.variants.false_complex_four :
     ¬ IsCancellative ℂ (MvPolynomial (Fin 4) ℂ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The single variable polynomial ring `k[X]` is cancellative in any characteristic
 -/
-@[category research solved, AMS 13 14]
+@[category research solved, AMS 13 14, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/ZariskiCancellation_DimOne/Bridge_ZariskiCancellation_DimOne.lean#L1872"]
 theorem zariski_cancellation_problem.variants.dim_one
     {k : Type*} [Field k] : IsCancellative k k[X] := by
   sorry
