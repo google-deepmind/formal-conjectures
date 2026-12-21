@@ -15,5 +15,4 @@ to discuss it.
 
 PaperLib provides the shared library from GDM's Formal Papers repository. Its root
 module is empty; import the specific `PaperLib.*` modules needed by a statement.
-The pinned revision requires Lean, Mathlib, and Tau Ceti 4.37.0. Using these modules
-requires upgrading this project from Lean 4.34.1.
+The pinned revision uses Lean, Mathlib, and Tau Ceti 4.37.0.
