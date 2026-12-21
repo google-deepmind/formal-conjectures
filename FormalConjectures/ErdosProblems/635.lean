@@ -136,4 +136,32 @@ theorem erdos_635.variants.logarithmic_lower_bound :
         (N : ℝ) / 2 + c * Real.log N ≤ A.card := by
   sorry
 
+/-- Rigidity of Erdős's construction for $t=2$: if all odds are retained,
+every additional element must be a power of two. Moreover, consecutive
+powers of two cannot both be added. -/
+@[category research solved, AMS 5 11]
+theorem erdos_635.variants.all_odds {N : ℕ} {A : Finset ℕ}
+    (hA : A ⊆ Icc 1 N) (h : IsAdmissible 2 A)
+    (ho : ∀ a ∈ Icc 1 N, Odd a → a ∈ A) :
+    (∀ b ∈ A, Even b → ∃ k : ℕ, b = 2 ^ k) ∧
+      ∀ b ∈ A, Even b → 2 * b ∉ A := by
+  constructor
+  · intro b hb he
+    obtain ⟨hl, hu⟩ := mem_Icc.mp (hA hb)
+    obtain ⟨k, m, hm, heq⟩ := Nat.exists_eq_two_pow_mul_odd (show b ≠ 0 by omega)
+    by_cases h1 : m = 1
+    · exact ⟨k, by simpa [h1] using heq⟩
+    -- The odd part m divides b, so the odd predecessor b - m is forbidden.
+    have hd : m ∣ b := ⟨2 ^ k, heq.trans (Nat.mul_comm _ _)⟩
+    have hle := Nat.le_of_dvd hl hd
+    rw [Nat.odd_iff] at hm
+    rw [Nat.even_iff] at he
+    have ha := ho (b - m) (mem_Icc.mpr ⟨by omega, by omega⟩) (Nat.odd_iff.mpr (by omega))
+    apply (h _ ha _ hb (by omega) ?_).elim
+    rwa [show b - (b - m) = m by omega]
+  · intro b hb he h2
+    have := (mem_Icc.mp (hA hb)).1
+    rw [Nat.even_iff] at he
+    exact h _ hb _ h2 (by omega) (by rw [show 2 * b - b = b by omega]; exact dvd_mul_left _ _)
+
 end Erdos635
