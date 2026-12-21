@@ -45,28 +45,28 @@ noncomputable def a (n : ℕ) : ℕ :=
 theorem a_1 : a 1 = 0 := by
   change ((Ioo (Nat.nth Nat.Prime 0) (Nat.nth Nat.Prime 1)).filter IsPrimePow).card = 0
   rw [Nat.nth_prime_zero_eq_two, Nat.nth_prime_one_eq_three]
-  decide +native
+  decide
 
 /-- Value of the sequence `a` at 2. -/
 @[category test, AMS 11]
 theorem a_2 : a 2 = 1 := by
   change ((Ioo (Nat.nth Nat.Prime 1) (Nat.nth Nat.Prime 2)).filter IsPrimePow).card = 1
   rw [Nat.nth_prime_one_eq_three, Nat.nth_prime_two_eq_five]
-  decide +native
+  decide
 
 /-- Value of the sequence `a` at 3. -/
 @[category test, AMS 11]
 theorem a_3 : a 3 = 0 := by
   change ((Ioo (Nat.nth Nat.Prime 2) (Nat.nth Nat.Prime 3)).filter IsPrimePow).card = 0
   rw [Nat.nth_prime_two_eq_five, Nat.nth_prime_three_eq_seven]
-  decide +native
+  decide
 
 /-- Value of the sequence `a` at 4. -/
 @[category test, AMS 11]
 theorem a_4 : a 4 = 2 := by
   change ((Ioo (Nat.nth Nat.Prime 3) (Nat.nth Nat.Prime 4)).filter IsPrimePow).card = 2
   rw [Nat.nth_prime_three_eq_seven, Nat.nth_prime_four_eq_eleven]
-  decide +native
+  decide
 
 /--
 It is conjectured that $a(n) \le 2$ for all $n$.-/

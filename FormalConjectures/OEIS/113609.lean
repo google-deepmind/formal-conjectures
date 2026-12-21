@@ -48,19 +48,19 @@ def a (n : ℕ) : ℕ :=
     IsOeisPrimePower q ∧ IsOeisPrimePower (q + 2) ∧ q ≥ 1
 
 @[category test, AMS 11]
-theorem a_1 : a 1 = 1 := by native_decide
+theorem a_1 : a 1 = 1 := by decide
 
 @[category test, AMS 11]
-theorem a_2 : a 2 = 2 := by native_decide
+theorem a_2 : a 2 = 2 := by decide
 
 @[category test, AMS 11]
-theorem a_3 : a 3 = 3 := by native_decide
+theorem a_3 : a 3 = 3 := by decide
 
 @[category test, AMS 11]
-theorem a_4 : a 4 = 3 := by native_decide
+theorem a_4 : a 4 = 3 := by decide
 
 @[category test, AMS 11]
-theorem a_5 : a 5 = 4 := by native_decide
+theorem a_5 : a 5 = 4 := by decide
 
 /--
 (25,27) is the smallest pair of prime powers (q,q+2) such that both q and q+2 are not primes,
