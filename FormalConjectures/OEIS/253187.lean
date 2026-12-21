@@ -64,6 +64,42 @@ theorem a_3 : a 3 = 2 := by decide +kernel
 @[category test, AMS 11]
 theorem a_4 : a 4 = 1 := by decide +kernel
 
+/-- The square test detects precisely the generalized decagonal numbers, including
+those arising from negative indices. -/
+@[category API, AMS 11]
+theorem countGeneralizedDecagonalIndex_pos_iff (r : ℕ) :
+    0 < countGeneralizedDecagonalIndex r ↔ ∃ z : ℤ, generalizedPolygonalNumber 10 z = r := by
+  have key (z : ℤ) :
+      16 * (generalizedPolygonalNumber 10 z : ℤ) + 9 = (8 * z - 3) ^ 2 := by
+    change 16 * (((8 * z ^ 2 - 6 * z) / 2).toNat : ℤ) + 9 = _
+    have := Int.natAbs_le_self_sq z
+    rw [Int.toNat_of_nonneg (by omega),
+      show (8 * z ^ 2 - 6 * z) / 2 = 4 * z ^ 2 - 3 * z by omega]
+    ring
+  have hite (p : Prop) [Decidable p] : (0 : ℕ) < (if p then 1 else 0) ↔ p := by
+    by_cases h : p <;> simp [h]
+  rw [countGeneralizedDecagonalIndex, hite]
+  constructor
+  · intro h
+    let t := Nat.sqrt (16 * r + 9)
+    have ht : t ^ 2 = 16 * r + 9 := (sq t).trans h
+    have residues : ∀ i : ℕ, i < 16 → i ^ 2 % 16 = 9 → i % 8 = 3 ∨ i % 8 = 5 := by decide
+    have hr := residues (t % 16) (Nat.mod_lt _ (by decide)) (by
+      rw [← Nat.pow_mod, ht]
+      omega)
+    rw [Nat.mod_mod_of_dvd t (by decide : 8 ∣ 16)] at hr
+    obtain ⟨z, hz⟩ : ∃ z : ℤ, (8 * z - 3) ^ 2 = (t : ℤ) ^ 2 := by
+      rcases hr with h3 | h5
+      · exact ⟨-((t : ℤ) / 8), by rw [show 8 * -((t : ℤ) / 8) - 3 = -(t : ℤ) by omega, neg_sq]⟩
+      · exact ⟨(t : ℤ) / 8 + 1, by rw [show 8 * ((t : ℤ) / 8 + 1) - 3 = t by omega]⟩
+    rw [← key z, show (t : ℤ) ^ 2 = 16 * (r : ℤ) + 9 by exact_mod_cast ht] at hz
+    exact ⟨z, by omega⟩
+  · rintro ⟨z, rfl⟩
+    have hs : 16 * generalizedPolygonalNumber 10 z + 9 = (8 * z - 3).natAbs ^ 2 := by
+      zify
+      rw [Int.natAbs_sq, key]
+    rw [hs, Nat.sqrt_eq', sq]
+
 /-- The set of pairs $(k, m)$ appearing in Sun's universal sum conjecture. -/
 def cPairs : Set (ℕ × ℕ) :=
   {(5, 7), (5, 9), (5, 13), (6, 5), (6, 7), (7, 5)}

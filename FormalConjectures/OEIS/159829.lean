@@ -90,7 +90,7 @@ theorem a_4 : a 4 = some 2 := by
 - _Ulrich Krug_, 2009
 
 For the first form, the answer is no. For $k = 3$, the only possible prime is $2$.
-See [Kenta Kitamura's proof for all odd $k \ge 3$](https://github.com/KitaKen1/oeis-a159829-conjecture1-counterexample/blob/6632e626baa7f28ad14045aa7408a84178ec128d/lean/A159829Conjecture1FC.lean#L52-L61).
+See [Kenta Kitamura's proof for all odd $k \ge 3$](https://github.com/KitaKen1/oeis-a159829-conjecture1-counterexample/blob/6632e626baa7f28ad14045aa7408a84178ec128d/lean/A159829Conjecture1FC.lean#L15-L61).
 -/
 @[category research solved, question, AMS 11]
 theorem conjecture1 :
