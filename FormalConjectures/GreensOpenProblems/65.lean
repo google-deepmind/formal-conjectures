@@ -71,18 +71,16 @@ theorem not_forall_of_isNonzeroSquare :
   simp at hdn
   exact hn hdn
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Is there $c > 0$ such that every sufficiently large subset $A \subseteq [N]$ of size at least
 $N^{1-c}$ has a difference that is a nonzero square?
 
-The answer is yes, by [OAI26]. The linked Lean theorem gives $c, C$ with $c > 0$ such that every
+The answer is yes. By [OAI26], there are $c, C$ with $c > 0$ such that every
 square-difference-free $A \subseteq [N]$ has $|A| \le C N^{1-c}$. Taking
 $c' = \min(c/2, 1/2)$, for large $N$ we have $C N^{1-c} < N^{1-c'}$, so any $A \subseteq [N]$
 with $|A| \ge N^{1-c'}$ has a difference that is a nonzero square.
 -/
-@[category research solved, question, AMS 5 11,
-  formal_proof using lean4 at "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/SquareDifference/Main.lean#L83-L91"]
+@[category research solved, question, AMS 5 11]
 theorem green_65 :
     LargeDifferencePattern IsNonzeroSquare := by
   sorry
