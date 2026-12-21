@@ -118,8 +118,9 @@ theorem alpha_le_one_not_isGoodPair (t α : ℝ) (ht : 0 < t) (hα0 : 0 < α) (h
   sorry
 
 /-- **Binary expansion.** Every natural number $k$ is a sum of distinct powers of two: there is
-a finite set $E$ of exponents with $k = \sum_{i \in E} 2^i$. For $k > 0$, expand $\lfloor k/2\rfloor$
-by strong induction, shift every exponent up by one and insert $0$ if $k$ is odd. -/
+a finite set $E$ of exponents with $k = \sum_{i \in E} 2^i$. Proved by strong induction:
+subtract the largest power $2^m \le k$, recurse on the remainder. A textbook-level building
+block for `one_two_isGoodPair` below; it says nothing about `IsGoodPair` itself. -/
 @[category textbook, AMS 11,
   formal_proof using formal_conjectures at
   "https://github.com/cepadugato/formal-conjectures/blob/19e39e33be27d46713a423263d38312fe40c9e78/FormalConjectures/ErdosProblems/349.lean#L319"]
