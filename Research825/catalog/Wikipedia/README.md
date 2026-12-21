@@ -333,11 +333,11 @@
 | [628](628.md) | `TotalColoringConjecture.total_coloring_conjecture` | partial |
 | [629](629.md) | `Transcendental.exp_add_pi_transcendental` | external-positive |
 | [630](630.md) | `Transcendental.exp_mul_pi_transcendental` | external-positive |
-| [631](631.md) | `Transcendental.exp_pow_pi_sq_transcendental` | pending |
-| [632](632.md) | `Transcendental.exp_exp_transcendental` | pending |
-| [633](633.md) | `Transcendental.pi_pow_exp_transcendental` | pending |
-| [634](634.md) | `Transcendental.pi_pow_sqrt_two_transcendental` | pending |
-| [635](635.md) | `Transcendental.pi_pow_pi_transcendental` | pending |
+| [631](631.md) | `Transcendental.exp_pow_pi_sq_transcendental` | external-positive |
+| [632](632.md) | `Transcendental.exp_exp_transcendental` | external-positive |
+| [633](633.md) | `Transcendental.pi_pow_exp_transcendental` | external-positive |
+| [634](634.md) | `Transcendental.pi_pow_sqrt_two_transcendental` | external-positive |
+| [635](635.md) | `Transcendental.pi_pow_pi_transcendental` | external-positive |
 | [636](636.md) | `Transcendental.pi_pow_pi_pow_pi_transcendental` | pending |
 | [637](637.md) | `Transcendental.pi_pow_pi_pow_pi_pow_pi_transcendental` | pending |
 | [638](638.md) | `Transcendental.pi_pow_pi_pow_pi_pow_pi_not_integer` | pending |

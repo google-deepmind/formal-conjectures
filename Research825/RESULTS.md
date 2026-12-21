@@ -139,6 +139,11 @@ The following rows have an argument or counterexample. These results include rep
 | [626](catalog/Wikipedia/626.md) | external-negative | [External localization counterexample by Kobayashi and AI coauthors.](batches/115/626.md) |
 | [629](catalog/Wikipedia/629.md) | external-positive | [OpenAI joint independence gives transcendence of the sum.](batches/115/629.md) |
 | [630](catalog/Wikipedia/630.md) | external-positive | [OpenAI joint independence gives transcendence of the product.](batches/115/630.md) |
+| [631](catalog/Wikipedia/631.md) | external-positive | [Two-dimensional deduction for exp(π²).](batches/116/631.md) |
+| [632](catalog/Wikipedia/632.md) | external-positive | [OpenAI direct theorem for exp(e), with external comparison.](batches/116/632.md) |
+| [633](catalog/Wikipedia/633.md) | external-positive | [OpenAI Corollary 1.2 includes π^e.](batches/116/633.md) |
+| [634](catalog/Wikipedia/634.md) | external-positive | [Three-dimensional deduction for π^√2.](batches/116/634.md) |
+| [635](catalog/Wikipedia/635.md) | external-positive | [Independent triple containing π^π.](batches/116/635.md) |
 | [668](catalog/WrittenOnTheWallII/668.md) | written-positive | [Induced trees and radius. Written reconstruction of the argument in JimmyHungX’s PR 8494.](Research/work-wall/WOW84.md) |
 | [669](catalog/WrittenOnTheWallII/669.md) | written-positive | [Compare the incidence graph of a maximum independent set with its complement in the vertex set.](Research/work-wall/WOW111.md) |
 | [671](catalog/WrittenOnTheWallII/671.md) | written-positive | [Written proof of the indicated graph inequality. See also the independent audit.](Research/work-wall/Proofs.md) |
@@ -161,6 +166,8 @@ The following rows have an argument or counterexample. These results include rep
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 116](batches/116/README.md) · External Schanuel consequences for five real powers, including a direct external Lean result for exp(e).
 
 [Batch 115](batches/115/README.md) · One external negative answer for weak F-regularity, two external affirmative answers from a joint independence theorem, and partial topology and colouring results.
 

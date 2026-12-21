@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 21 December 2026
 
-**155 proposed answers** comprise 120 affirmative answers and 35 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 512 statements have partial results or first-pass notes. The remaining 158 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**160 proposed answers** comprise 125 affirmative answers and 35 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 512 statements have partial results or first-pass notes. The remaining 153 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 116 · Five powers from one independent tuple](batches/116/README.md) External Schanuel consequences for five real powers, including a direct external Lean result for exp(e).
 - [Batch 115 · Localization, Toronto spaces, total colouring and transcendence](batches/115/README.md) One external negative answer for weak F-regularity, two external affirmative answers from a joint independence theorem, and partial topology and colouring results.
 - [Batch 114 · Tarski, taxicab minima and Thabit primes](batches/114/README.md) An external answer to Tarski's question, a threshold equivalence and primitive multiplicity bounds for fifth powers, and obstructions to fixed-prime arguments for Thabit numbers.
 - [Batch 113 · Stern witnesses, tournaments and divisor sums](batches/113/README.md) A reported external Lean proof for Sumner's conjecture, obstructions to short Stern searches, local solubility for three cubes and two exclusions for (2,5)-perfect numbers.
@@ -148,10 +149,10 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 32 | 0 |
 | [Other](catalog/Other/README.md) | 16 | 16 | 0 |
 | [Papers](catalog/Paper/README.md) | 82 | 82 | 0 |
-| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 328 | 37 |
+| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 333 | 32 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
 | [arXiv](catalog/Arxiv/README.md) | 131 | 10 | 121 |
-| **Total** | **825** | **667** | **158** |
+| **Total** | **825** | **672** | **153** |
 
 ## Reproduce
 
