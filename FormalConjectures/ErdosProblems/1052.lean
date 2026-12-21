@@ -24,10 +24,12 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/1052](https://www.erdosproblems.com/1052)
 - [SuWa66] Subbarao, M. V. and Warren, L. J., *Unitary perfect numbers*.
   Canad. Math. Bull. 9 (1966), 147–153.
+- [Su70] Subbarao, M. V.,
+  [*Are there an infinity of unitary perfect numbers?*](https://www.math.ualberta.ca/~subbarao/documents/1970Infinity.pdf)
+  Amer. Math. Monthly 77 (1970), 389–390.
 - [SCNW72] Subbarao, M. V., Cook, T. J., Newberry, R. S. and Weber, J. M.,
-  *On unitary perfect numbers*. Delta 3 (1972), no. 1, 22–26.
-- [Wa87] Wall, C. R., *On the largest odd component of a unitary perfect number*.
-  Fibonacci Quart. 25 (1987), 312–316.
+  [*On unitary perfect numbers*](https://www.math.ualberta.ca/~subbarao/documents/Subbarao_Cook_Newberry_Weber1972.pdf).
+  Delta 3 (1972), no. 1, 22–26.
 -/
 
 @[expose] public section
@@ -72,11 +74,11 @@ theorem erdos_1052.variants.subbarao_warren (n : ℕ) :
   sorry
 
 /--
-Subbarao, Cook, Newberry and Weber [SCNW72] showed that every unitary perfect number $2^a m$ with
-$m$ odd, other than $6$, $60$, $90$ and $87360$, has $a \ge 11$ (as reported by Wall [Wa87]).
-In particular, $6$, $60$, $90$ and $87360 = 2^6 \cdot 3 \cdot 5 \cdot 7 \cdot 13$ are the only
-unitary perfect numbers $n$ with $v_2(n) \le 6$. This extends the case $v_2(n) \le 2$ of
-Subbarao and Warren [SuWa66] above.
+Subbarao and Warren [SuWa66] proved that $6$, $60$, $90$ and
+$87360 = 2^6 \cdot 3 \cdot 5 \cdot 7 \cdot 13$ are the only unitary perfect numbers $n$ with
+$v_2(n) \le 6$. Their result is stated in full in [SCNW72, Theorem 1], where parts (2), (3), (5)
+and (7) are the cases needed here, and in [Su70, Theorem A]. Subbarao, Cook, Newberry and Weber
+[SCNW72, Theorem 2] also excluded $v_2(n) = 8, 9, 10$.
 -/
 @[category research solved, AMS 11]
 theorem erdos_1052.variants.v2_le_six (n : ℕ) :
