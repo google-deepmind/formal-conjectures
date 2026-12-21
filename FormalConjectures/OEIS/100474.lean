@@ -159,7 +159,7 @@ theorem a_6 : a 6 = 42588477041 := by
 theorem not_prime_of_le_six (n : ℕ) (hl : 2 < n) (hu : n ≤ 6) : ¬ (a n).Prime := by
   interval_cases n
   · rw [a_3]
-    decide
+    exact Nat.not_prime_mul (by decide : 2 ≠ 1) (by decide : 190 ≠ 1)
   · rw [a_4]
     exact Nat.not_prime_mul (by decide : 19 ≠ 1) (by decide : 5063 ≠ 1)
   · rw [a_5]
