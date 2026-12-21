@@ -136,6 +136,8 @@ for help and discussion.
 
 ### Folder
 
+Use `FormalConjecturesExperimental/` to propose conjectures you find interesting.
+
 Each top-level directory under `FormalConjectures/` corresponds to where the
 conjecture was sourced from. Place your file in the directory that matches the
 source you cite:
