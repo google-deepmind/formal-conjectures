@@ -141,4 +141,24 @@ theorem minimum_surface_box_unique :
     ∀ n : ℕ, 1 ≤ n → ∀ k : ℕ, 2 ≤ k → ∃! d : SideTuple n k, IsMinimizer d := by
   sorry
 
+/-- Robert Smith's two boxes reduce nonuniqueness to a lower bound at one volume. -/
+@[category test, AMS 11 52]
+theorem nonunique_of_surface_bound
+    (bound : ∀ e : SideTuple 3232819590 3, IsAdmissible e → 6644911 ≤ halfSurfaceArea e) :
+    ¬ ∃! d : SideTuple 3232819590 3, IsMinimizer d := by
+  let a : SideTuple 3232819590 3 := ![1183, 1617, 1690]
+  let b : SideTuple 3232819590 3 := ![1274, 1365, 1859]
+  have ha : IsAdmissible a ∧ halfSurfaceArea a = 6644911 := by
+    unfold a
+    decide +kernel
+  have hb : IsAdmissible b ∧ halfSurfaceArea b = 6644911 := by
+    unfold b
+    decide +kernel
+  rintro ⟨d, _, uniq⟩
+  have ad := uniq a ⟨ha.1, fun e he => le_trans ha.2.le (bound e he)⟩
+  have bd := uniq b ⟨hb.1, fun e he => le_trans hb.2.le (bound e he)⟩
+  have h : (1183 : ℕ) = 1274 :=
+    congrArg (fun t : SideTuple 3232819590 3 => (t 0).val) (ad.trans bd.symm)
+  exact (by decide : (1183 : ℕ) ≠ 1274) h
+
 end Arxiv.«2602.02349»
