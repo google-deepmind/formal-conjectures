@@ -39,7 +39,8 @@ has no proper colouring with finitely many colours. By the de Bruijn–Erdős th
 follow from the triangle-free case of the Gyárfás–Sumner conjecture
 (see `GyarfasSumnerConjecture.gyarfas_sumner_conjecture`).
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000233"]
 theorem erdos_738 : ∀ {V : Type} (G : SimpleGraph V), G.chromaticNumber = ⊤ → G.CliqueFree 3 →
     ∀ {W : Type} [Fintype W] (T : SimpleGraph W), T.IsTree → T.IsIndContained G := by
   sorry
