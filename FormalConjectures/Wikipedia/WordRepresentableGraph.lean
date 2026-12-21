@@ -32,14 +32,22 @@ $2n + 1$ vertices and representation number $n$ [KP08]. (For $n = 1$ this graph 
 $P_3$, whose representation number is $2$.) Thus, on its odd orders $N \ge 5$, this
 crown-plus-apex family attains $\lfloor N/2 \rfloor$. Every
 non-complete word-representable graph on $n$ vertices is $2(n - \kappa)$-representable, where
-$\kappa$ is its clique number [HKP16]. A computer search found no connected graph on $n$
-vertices with $4 \le n \le 9$ whose representation number exceeds $\lfloor n/2 \rfloor$
-[AGKZ19]. Exhaustive computations reported in
-[issue #10173](https://github.com/google-deepmind/formal-conjectures/issues/10173#issuecomment-7745762318)
-extended this to $n = 11$: of the 1,006,700,565 connected graphs on 11 vertices, the largest
-representation number is 5, attained only by the crown graph $H_{5,5}$ plus an apex.
-Every bipartite graph on $N \ge 9$ vertices has representation
-number at most $\lceil N/4 \rceil$ [CD26].
+$\kappa$ is its clique number [HKP16]. Exhaustive searches found no connected graph on $n$
+vertices with $4 \le n \le 11$ whose representation number exceeds $\lfloor n/2 \rfloor$:
+[AGKZ19] settled $4 \le n \le 9$, and computations reported in
+[issue #10173](https://github.com/google-deepmind/formal-conjectures/issues/10173) extended this to
+$n = 10$ and $n = 11$. For $n = 10$
+([comment](https://github.com/google-deepmind/formal-conjectures/issues/10173#issuecomment-7717135795)),
+of the 11,716,571 connected graphs, the maximum representation number is $4$ (attained by $117$
+graphs; full distribution recorded in the comments of [OEIS A319490](https://oeis.org/A319490)).
+For $n = 11$
+([comment](https://github.com/google-deepmind/formal-conjectures/issues/10173#issuecomment-7745762318)),
+of the 1,006,700,565 connected graphs, the maximum is $5$, uniquely attained by the crown graph
+$H_{5,5}$ plus an apex; these results were verified via explicit uniform words, the CaDiCaL SAT
+solver for all 34,152 graphs with representation number at least $4$, and consistency with
+[OEIS A319489](https://oeis.org/A319489). Every bipartite graph on $N \ge 9$ vertices has
+representation number at most
+$\lceil N/4 \rceil$ [CD26].
 
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Word-representable_graph)
