@@ -138,8 +138,9 @@ def scan_lean_files():
     non-variant theorems. The problem is 'open' if any part is open,
     'formally solved' if all parts are formally solved, and 'solved' otherwise.
 
-    A problem is 'formally solved' if its category is 'solved' and it has a
-    @[formal_proof ...] attribute.
+    A theorem is 'formally solved' if its category is 'solved' and its own attributes
+    include `formal_proof`. A link on another theorem in the file, such as a variant,
+    does not count.
     """
     result = {}
     for fname in os.listdir(ERDOS_DIR):
@@ -152,9 +153,6 @@ def scan_lean_files():
         with open(filepath) as f:
             content = f.read()
 
-        # Check if file has any formal_proof attribute
-        has_formal_proof = bool(FORMAL_PROOF_ATTR.search(content))
-
         # Collect all non-variant theorem categories for this problem number
         main_categories = []
         has_exact_main = False
@@ -164,8 +162,9 @@ def scan_lean_files():
                 continue
             suffix = m.group(3)  # e.g. "", "_cycles", ".parts.i", ".variants.foo"
             cat = lean_category(m.group(1))
-            # Upgrade to 'formally solved' if formal_proof attribute is present
-            if cat == "solved" and has_formal_proof:
+            # Upgrade to 'formally solved' if this theorem has a formal_proof attribute.
+            # The match spans only the theorem's attributes and name.
+            if cat == "solved" and FORMAL_PROOF_ATTR.search(m.group(0)):
                 cat = "formally solved"
             if suffix == "" or suffix == ":":
                 # Exact match: `erdos_{N}` with no suffix

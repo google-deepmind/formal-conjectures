@@ -16,8 +16,12 @@
 
 import contextlib
 import io
+import os
+import tempfile
 import unittest
+from unittest import mock
 
+import check_erdos_status
 from check_erdos_status import issues_to_close, problem_status, yaml_status_to_category
 
 
@@ -176,6 +180,49 @@ class IssuesToCloseTest(unittest.TestCase):
         issues = [issue(1, "71"), issue(2, "209"), issue(3, "353")]
         self.assertEqual(
             issues_to_close(issues, still_open={"209"}, known={"71", "209"}), [1])
+
+
+LINK = 'formal_proof using lean4 at "https://example.com/proof"'
+
+
+def theorem(name, category="solved", link=False):
+    """A Lean theorem with a category attribute and, if `link`, a `formal_proof` link."""
+    attributes = f"category research {category}, AMS 5" + (f", {LINK}" if link else "")
+    return f"@[{attributes}]\ntheorem {name} : True := by\n  sorry\n"
+
+
+class ScanLeanFilesTest(unittest.TestCase):
+
+    def scan(self, *theorems):
+        """The status the script reads for problem 71 from a file with these theorems."""
+        with tempfile.TemporaryDirectory() as directory:
+            with open(os.path.join(directory, "71.lean"), "w") as f:
+                f.write("\n".join(theorems))
+            with mock.patch.object(check_erdos_status, "ERDOS_DIR", directory):
+                return check_erdos_status.scan_lean_files()["71"]
+
+    def test_a_link_on_the_main_theorem_counts(self):
+        self.assertEqual(self.scan(theorem("erdos_71", link=True)), "formally solved")
+
+    def test_a_link_on_a_variant_does_not_count_for_the_main_theorem(self):
+        # Erdős 1015 has this shape: only its variants have a `formal_proof` link.
+        self.assertEqual(
+            self.scan(theorem("erdos_71"), theorem("erdos_71.variants.weak", link=True)),
+            "solved")
+
+    def test_a_link_on_one_part_does_not_count_for_the_others(self):
+        self.assertEqual(
+            self.scan(theorem("erdos_71.parts.i", link=True), theorem("erdos_71.parts.ii")),
+            "solved")
+
+    def test_links_on_every_part_count(self):
+        self.assertEqual(
+            self.scan(theorem("erdos_71.parts.i", link=True),
+                      theorem("erdos_71.parts.ii", link=True)),
+            "formally solved")
+
+    def test_a_link_does_not_upgrade_an_open_theorem(self):
+        self.assertEqual(self.scan(theorem("erdos_71", "open", link=True)), "open")
 
 
 if __name__ == "__main__":
