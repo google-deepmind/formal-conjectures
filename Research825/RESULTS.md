@@ -136,6 +136,9 @@ The following rows have an argument or counterexample. These results include rep
 | [611](catalog/Wikipedia/611.md) | external-positive | [Pirl radius from nor's proof and exact feasibility check.](batches/112/611.md) |
 | [618](catalog/Wikipedia/618.md) | external-positive | [External Lean solution reported by rafajero, pending independent review.](batches/113/618.md) |
 | [621](catalog/Wikipedia/621.md) | external-positive | [Tarski decidability via OpenAI Corollary 1.4 and Macintyre–Wilkie.](batches/114/621.md) |
+| [626](catalog/Wikipedia/626.md) | external-negative | [External localization counterexample by Kobayashi and AI coauthors.](batches/115/626.md) |
+| [629](catalog/Wikipedia/629.md) | external-positive | [OpenAI joint independence gives transcendence of the sum.](batches/115/629.md) |
+| [630](catalog/Wikipedia/630.md) | external-positive | [OpenAI joint independence gives transcendence of the product.](batches/115/630.md) |
 | [668](catalog/WrittenOnTheWallII/668.md) | written-positive | [Induced trees and radius. Written reconstruction of the argument in JimmyHungX’s PR 8494.](Research/work-wall/WOW84.md) |
 | [669](catalog/WrittenOnTheWallII/669.md) | written-positive | [Compare the incidence graph of a maximum independent set with its complement in the vertex set.](Research/work-wall/WOW111.md) |
 | [671](catalog/WrittenOnTheWallII/671.md) | written-positive | [Written proof of the indicated graph inequality. See also the independent audit.](Research/work-wall/Proofs.md) |
@@ -158,6 +161,8 @@ The following rows have an argument or counterexample. These results include rep
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 115](batches/115/README.md) · One external negative answer for weak F-regularity, two external affirmative answers from a joint independence theorem, and partial topology and colouring results.
 
 [Batch 114](batches/114/README.md) · An external answer to Tarski's question, a threshold equivalence and primitive multiplicity bounds for fifth powers, and obstructions to fixed-prime arguments for Thabit numbers.
 

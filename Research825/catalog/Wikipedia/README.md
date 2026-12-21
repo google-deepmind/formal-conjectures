@@ -328,11 +328,11 @@
 | [623](623.md) | `Taxicab.taxicab_for_5_2_n` | partial |
 | [624](624.md) | `ThabitNumber.infinitely_many_thabit_primes` | partial |
 | [625](625.md) | `ThabitNumber.exists_thabit_amicable_exponent_gt_seven` | partial |
-| [626](626.md) | `TightClosure.isWeaklyFRegular_localization` | pending |
-| [627](627.md) | `Toronto.DiscreteTopology.of_t2_of_torontoSpace` | pending |
-| [628](628.md) | `TotalColoringConjecture.total_coloring_conjecture` | pending |
-| [629](629.md) | `Transcendental.exp_add_pi_transcendental` | pending |
-| [630](630.md) | `Transcendental.exp_mul_pi_transcendental` | pending |
+| [626](626.md) | `TightClosure.isWeaklyFRegular_localization` | external-negative |
+| [627](627.md) | `Toronto.DiscreteTopology.of_t2_of_torontoSpace` | partial |
+| [628](628.md) | `TotalColoringConjecture.total_coloring_conjecture` | partial |
+| [629](629.md) | `Transcendental.exp_add_pi_transcendental` | external-positive |
+| [630](630.md) | `Transcendental.exp_mul_pi_transcendental` | external-positive |
 | [631](631.md) | `Transcendental.exp_pow_pi_sq_transcendental` | pending |
 | [632](632.md) | `Transcendental.exp_exp_transcendental` | pending |
 | [633](633.md) | `Transcendental.pi_pow_exp_transcendental` | pending |
