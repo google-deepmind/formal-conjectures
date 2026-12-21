@@ -65,8 +65,9 @@ Is there an $(a, b, c)$ weighted tribonacci sequence with $a, b, c$ relatively p
 which is prime-free?
 
 Yes: take $(a, b, c) = (1, 1, -1)$ and the constant sequence $x(n) = 4$.
-See also [Kenta Kitamura's Lean formalization](https://github.com/KitaKen1/oeis-a103425-prime-free/blob/b04b155/lean/OeisA103425FC.lean#L13-L35).
+The linked Lean proof is by Kenta Kitamura.
 -/
+
 @[category research solved, question, AMS 11,
   formal_proof using lean4 at
     "https://github.com/KitaKen1/oeis-a103425-prime-free/blob/b04b155/lean/OeisA103425FC.lean#L13-L35"]
@@ -75,12 +76,7 @@ theorem conjecture :
       Nat.gcd (Int.gcd a b) c.natAbs = 1 ∧
       IsWeightedTribonacci a b c x ∧
       ∀ n, ¬ (x n).natAbs.Prime := by
-  refine ⟨1, 1, -1, fun _ ↦ 4, by decide, ?_, ?_⟩
-  · intro _
-    rfl
-  · intro _
-    change ¬ (4 : ℕ).Prime
-    decide
+  sorry
 
 /--
 Is there a non-constant $(a, b, c)$ weighted tribonacci sequence with $a, b, c$ relatively
