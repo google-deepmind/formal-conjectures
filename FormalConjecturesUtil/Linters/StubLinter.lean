@@ -17,6 +17,7 @@ module
 
 public import FormalConjecturesUtil.Attributes.Basic
 public import Mathlib.Tactic.Linter.Header
+public meta import Lean.Elab.Declaration
 
 /-! # The Stub Linter
 
@@ -63,24 +64,71 @@ def isAnswerDef (decl : Syntax) : Bool :=
     cleanShort.getString! == "answer" && !cleanShort.getPrefix.isAnonymous
   | none => false
 
+/-- Records each `.answer` placeholder definition's declaration-local `linter.style.stubs`
+setting in the environment. Updated from a `command_elab` wrapper rather than a `Linter` so
+entries follow command snapshots and survive `withoutModifyingEnv` in `runLintersAsync`. -/
+private initialize answerStubOptionExt : EnvExtension (NameMap Bool) ←
+  registerEnvExtension (pure {})
+
+/-- Whether `cinfo` is a definition whose value contains `sorry`. -/
+def isSorryDef (cinfo : ConstantInfo) : Bool :=
+  match cinfo with
+  | .defnInfo info => info.value.hasSorry
+  | _ => false
+
+/-- Wraps `Lean.Elab.Command.elabDeclaration` to record the declaration-local
+`linter.style.stubs` setting for `.answer` placeholder definitions in `answerStubOptionExt`. -/
+@[command_elab Lean.Parser.Command.declaration, incremental]
+def elabDeclarationTrackAnswerStubs : CommandElab := fun stx => do
+  let decl := stx[1]
+  let kind := decl.getKind
+  let isTracked :=
+    (kind == ``Lean.Parser.Command.definition ||
+     kind == ``Lean.Parser.Command.abbrev ||
+     kind == ``Lean.Parser.Command.instance ||
+     kind == ``Lean.Parser.Command.structure) &&
+    isAnswerDef decl
+  if !isTracked then
+    Lean.Elab.Command.elabDeclaration stx
+    return
+  let enabled := getLinterValue linter.style.stubs (← getLinterOptions)
+  let ns ← getCurrNamespace
+  withoutCommandIncrementality true <| Lean.Elab.Command.elabDeclaration stx
+  let some declId := decl.find? (·.isOfKind ``Lean.Parser.Command.declId) | return
+  let (shortName, _) := Lean.Elab.expandDeclIdCore declId
+  let baseName :=
+    if (`_root_).isPrefixOf shortName then
+      shortName.replacePrefix `_root_ .anonymous
+    else
+      ns ++ shortName
+  let env ← getEnv
+  let privName := mkPrivateName env baseName
+  let targetName? :=
+    if env.constants.map₂.contains baseName then
+      some baseName
+    else if env.constants.map₂.contains privName then
+      some privName
+    else
+      none
+  if let some declName := targetName? then
+    if (env.constants.map₂.find? declName).any isSorryDef then
+      modifyEnv fun env => answerStubOptionExt.modifyState env (·.insert declName enabled)
+
 /-- Checks all `.answer` placeholder definitions declared in the current module against
-`@[question value]` theorems at end of input. Reads `env.constants.map₂` directly because Lean
-runs linters under `withoutModifyingEnv`, so `EnvExtension` updates from `checkDecl` do not
-persist across commands. -/
+`@[question value]` theorems at end of input, honoring each declaration's recorded
+`linter.style.stubs` setting. -/
 def checkPendingAnswers (eoiStx : Syntax) : CommandElabM Unit := do
   let env ← getEnv
   let qMap := ProblemAttributes.questionExt.getState env
+  let optMap := answerStubOptionExt.getState env
+  let defaultEnabled := getLinterValue linter.style.stubs (← getLinterOptions)
   for (declName, cinfo) in env.constants.map₂.toList do
     let cleanName := privateToUserName declName
-    if cleanName.getString! == "answer" && !cleanName.getPrefix.isAnonymous then
-      let isSorryDef :=
-        match cinfo with
-        | .defnInfo info => info.value.hasSorry
-        | _ => false
-      if isSorryDef then
+    if cleanName.getString! == "answer" && !cleanName.getPrefix.isAnonymous && isSorryDef cinfo then
+      if optMap[declName]?.getD defaultEnabled then
         let thmName := declName.getPrefix
         if qMap[thmName]? != some ProblemAttributes.QuestionKind.value then
-          logLintIf linter.style.stubs eoiStx
+          Lean.Linter.logLint linter.style.stubs eoiStx
             "Placeholder definitions ending in `.answer` are only allowed for `@[question value]` theorems."
 
 /-- Checks a declaration command for stubs, placeholder definitions, and axioms. -/
