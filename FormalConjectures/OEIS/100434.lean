@@ -148,9 +148,7 @@ See also [chy4pro's Lean formalization](https://github.com/chy4pro/formal-conjec
 @[category research solved, AMS 11, formal_proof using formal_conjectures at
 "https://github.com/chy4pro/formal-conjectures/blob/32f88077a444b83741f1db6734390eebd3678ecf/FormalConjectures/OEIS/100434.lean#L287"]
 theorem conjecture1 (n : ℕ) : c n + d n = b n := by
-  obtain ⟨k, rfl | rfl⟩ := Nat.even_or_odd' n
-  · simpa [b] using (pair_relations k).2.2.1
-  · simpa [b, Nat.add_mod] using (pair_relations k).2.2.2.1
+  sorry
 
 set_option linter.style.formal_proof_palomar false in
 /--
@@ -165,15 +163,7 @@ See also [chy4pro's Lean formalization](https://github.com/chy4pro/formal-conjec
 @[category research solved, AMS 11, formal_proof using formal_conjectures at
 "https://github.com/chy4pro/formal-conjectures/blob/32f88077a444b83741f1db6734390eebd3678ecf/FormalConjectures/OEIS/100434.lean#L306"]
 theorem conjecture2 (n : ℕ) : e n + f n = b n := by
-  obtain ⟨k, hk⟩ := Nat.even_or_odd' n
-  have h := pair_relations k
-  rcases hk with rfl | rfl
-  · simp only [e, f, b, ite_eq_left (show 2 * k % 2 = 0 by omega),
-      show 2 * k / 2 = k by omega]
-    omega
-  · simp only [e, f, b, ite_eq_right (show (2 * k + 1) % 2 ≠ 0 by omega),
-      Nat.add_sub_cancel, show (2 * k + 1) / 2 = k by omega]
-    omega
+  sorry
 
 set_option linter.style.formal_proof_palomar false in
 /--
@@ -187,9 +177,6 @@ See also [chy4pro's Lean formalization](https://github.com/chy4pro/formal-conjec
 @[category research solved, AMS 11, formal_proof using formal_conjectures at
 "https://github.com/chy4pro/formal-conjectures/blob/32f88077a444b83741f1db6734390eebd3678ecf/FormalConjectures/OEIS/100434.lean#L335"]
 theorem conjecture3 (n : ℕ) : g n + a n = b n := by
-  obtain ⟨k, rfl | rfl⟩ := Nat.even_or_odd' n
-  · simp [g, b, a_even]
-  · rw [← conjecture1, a_odd]
-    simp [g, Nat.add_mod]
+  sorry
 
 end OeisA100434
