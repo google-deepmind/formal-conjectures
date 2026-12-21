@@ -32,6 +32,11 @@ name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
 rev = "v4.35.0"
 
+[[require]]
+name = "cslib"
+git = "https://github.com/leanprover/cslib"
+rev = "v4.34.1"
+
 # Keep Mathlib last so its transitive dependency versions take precedence.
 [[require]]
 name = "mathlib"
