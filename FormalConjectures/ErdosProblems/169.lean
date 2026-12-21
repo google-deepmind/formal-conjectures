@@ -17,6 +17,7 @@ module
 
 public import FormalConjecturesUtil
 public import FormalConjectures.ErdosProblems.«138»
+public import FormalConjectures.ErdosProblems.«3»
 
 /-!
 # Erdős Problem 169
@@ -68,7 +69,10 @@ For every $k \geq 3$, the extremal reciprocal sum $f(k)$ is finite.
 By Gerver [Ge77], finiteness for all these lengths is equivalent to Erdős Problem 3,
 which has been solved.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  conditional formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000016&version=1"
+    assuming Erdos3.erdos_3]
 theorem erdos_169.variants.finite_extremal_sums :
     ∀ k : ℕ, 3 ≤ k → f k < ⊤ := by
   sorry
@@ -81,7 +85,10 @@ are sufficiently large, uniformly over the set. The cutoff also handles the empt
 The answer is yes. By the separated-block argument of Gerver [Ge77], this follows
 from the affirmative solution of Erdős Problem 3.
 -/
-@[category research solved, question, AMS 5 11]
+@[category research solved, question, AMS 5 11,
+  conditional formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000016&version=1"
+    assuming Erdos3.erdos_3]
 theorem erdos_169.variants.uniform_tail :
     ∀ k : ℕ, 3 ≤ k → ∀ ε : ℝ, 0 < ε →
       ∃ N : ℕ, ∀ A : Set ℕ, 0 ∉ A → A.IsAPOfLengthFree k →

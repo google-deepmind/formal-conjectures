@@ -236,7 +236,8 @@ theorem isMaxGuaranteedCodeDim_one_two : IsMaxGuaranteedCodeDim 1 2 1 := by
 $e$-dimensional error model has no correcting code of larger dimension. For $e \le n$, take the
 span of $e$ orthogonal projections of rank about $n/e$ that sum to the identity. For $e > n$, take
 an error model containing the $n$ rank-one projections onto the basis vectors. -/
-@[category research solved, AMS 15 81 94]
+@[category research solved, AMS 15 81 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000157"]
 theorem tough_error_models.variants.upper_bound (e n : ℕ) (he : 1 ≤ e) (hen : e ≤ n ^ 2) :
     ∃ E : Submodule ℂ (Op n), Module.finrank ℂ E = e ∧
       ∀ C : Submodule ℂ (Hilb n), CorrectsErrors C E →

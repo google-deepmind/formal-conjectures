@@ -248,18 +248,95 @@ theorem saw_universality :
           atTop (𝓝 1)) := by
   sorry
 
+/-- Self-avoiding walks of length one are the edges at the base vertex. -/
+@[category API, AMS 5]
+theorem numSAWFrom_one {V : Type*} (G : SimpleGraph V) (v : V) :
+    numSAWFrom G v 1 = (G.neighborSet v).ncard := by
+  refine Set.ncard_congr (fun p _ => p.1) ?_ ?_ ?_
+  · rintro ⟨u, p⟩ ⟨-, hp⟩
+    exact p.adj_of_length_eq_one hp
+  · rintro ⟨u, p⟩ ⟨u', q⟩ ⟨-, hp⟩ ⟨-, hq⟩ (rfl : u = u')
+    obtain _ | ⟨h, _ | _⟩ := p <;> obtain _ | ⟨h', _ | _⟩ := q <;> simp_all
+  · exact fun u h => ⟨⟨u, h.toWalk⟩, ⟨h.isPath_toWalk, rfl⟩, rfl⟩
+
+/-- Self-avoiding walks of length two are pairs of consecutive edges that do not return to the
+base vertex. -/
+@[category API, AMS 5]
+theorem numSAWFrom_two {V : Type*} (G : SimpleGraph V) (v : V) :
+    numSAWFrom G v 2 = {x : V × V | G.Adj v x.1 ∧ G.Adj x.1 x.2 ∧ x.2 ≠ v}.ncard := by
+  refine Set.ncard_congr (fun p _ => (p.2.getVert 1, p.1)) ?_ ?_ ?_
+  · rintro ⟨u, _ | ⟨h, _ | ⟨h', _ | _⟩⟩⟩ ⟨hp, hl⟩ <;>
+      simp_all [SimpleGraph.Walk.isPath_def]
+    grind
+  · rintro ⟨u, p⟩ ⟨u', q⟩ ⟨-, hp⟩ ⟨-, hq⟩ h
+    obtain ⟨h1, rfl : u = u'⟩ := Prod.ext_iff.mp h
+    obtain _ | ⟨_, _ | ⟨_, _ | _⟩⟩ := p <;>
+      obtain _ | ⟨_, _ | ⟨_, _ | _⟩⟩ := q <;> simp_all
+    subst_vars; rfl
+  · rintro ⟨u, w⟩ ⟨h, h', hw⟩
+    refine ⟨⟨w, .cons h (.cons h' .nil)⟩, ⟨?_, rfl⟩, rfl⟩
+    simp [SimpleGraph.Walk.isPath_def, h.ne, h'.ne, hw.symm]
+
+/-- Two points of $\mathbb{Z}^d$ are adjacent when they differ by a unit in one coordinate. -/
+@[category API, AMS 5]
+theorem integerLattice_adj {d : ℕ} {a b : Fin d → ℤ} :
+    (integerLattice d).Adj a b ↔ ∃ (i : Fin d) (s : ℤˣ), b = a + Pi.single i (s : ℤ) := by
+  constructor
+  · rintro ⟨i, hj, hi⟩
+    obtain ⟨s, hs⟩ := Int.isUnit_iff_abs_eq.mpr (by rwa [abs_sub_comm] : |b i - a i| = 1)
+    refine ⟨i, s, funext fun j => ?_⟩
+    by_cases hji : j = i
+    · subst hji; simp [hs]
+    · simp [hji, hj j hji]
+  · rintro ⟨i, s, rfl⟩
+    refine ⟨i, fun j hj => by simp [hj], ?_⟩
+    simpa using Int.isUnit_iff_abs_eq.mp s.isUnit
+
+/-- Unit steps along distinct coordinates or with distinct signs are distinct. -/
+@[category API, AMS 5]
+theorem single_units_injective (d : ℕ) :
+    Function.Injective fun p : Fin d × ℤˣ => (Pi.single p.1 (p.2 : ℤ) : Fin d → ℤ) := by
+  rintro ⟨i, s⟩ ⟨j, t⟩ h
+  have hij : i = j := by
+    by_contra hij
+    simpa [hij] using congrFun h i
+  subst hij
+  exact Prod.ext rfl (Units.ext (by simpa using congrFun h i))
+
 /-- In $\mathbb{Z}^d$ (with $d \ge 1$), there are exactly $2d$ SAWs of length $1$ from the
 origin: each of the $d$ coordinates contributes a $\pm 1$ step. -/
 @[category test, AMS 5]
 theorem cN_one (d : ℕ) (hd : 0 < d) : cN d 1 = 2 * d := by
-  sorry
+  have _ := hd
+  have : (integerLattice d).neighborSet 0 =
+      Set.range fun p : Fin d × ℤˣ => (Pi.single p.1 (p.2 : ℤ) : Fin d → ℤ) := by
+    ext b; simp [integerLattice_adj, eq_comm]
+  rw [cN, numSAWFrom_one, this, Set.ncard_range_of_injective (single_units_injective d)]
+  simp [mul_comm]
 
 /-- $c_2(\mathbb{Z}^2) = 12$: on the square lattice there are exactly twelve SAWs of length
 two (four first steps, each followed by three second steps that avoid the backtrack).
 See [OEIS A001411](https://oeis.org/A001411). -/
 @[category test, AMS 5]
 theorem cN_two_dim_two : cN 2 2 = 12 := by
-  sorry
+  set e : Fin 2 × ℤˣ → Fin 2 → ℤ := fun p => Pi.single p.1 (p.2 : ℤ) with he
+  have hS : {x : (Fin 2 → ℤ) × (Fin 2 → ℤ) |
+      (integerLattice 2).Adj 0 x.1 ∧ (integerLattice 2).Adj x.1 x.2 ∧ x.2 ≠ 0} =
+      (fun q : (Fin 2 × ℤˣ) × (Fin 2 × ℤˣ) => (e q.1, e q.1 + e q.2)) ''
+        {q | e q.1 + e q.2 ≠ 0} := by
+    ext ⟨a, b⟩
+    simp only [Set.mem_ofPred_eq, integerLattice_adj, Set.mem_image, Prod.mk.injEq,
+      Prod.exists, zero_add, he]
+    aesop
+  have hinj : Function.Injective
+      fun q : (Fin 2 × ℤˣ) × (Fin 2 × ℤˣ) => (e q.1, e q.1 + e q.2) := by
+    rintro ⟨p, q⟩ ⟨p', q'⟩ h
+    obtain ⟨h1, h2⟩ := Prod.ext_iff.mp h
+    have hp := single_units_injective 2 h1
+    subst hp
+    exact Prod.ext rfl (single_units_injective 2 (add_left_cancel h2))
+  rw [cN, numSAWFrom_two, hS, Set.ncard_image_of_injective _ hinj, Set.ncard_eq_toFinset_card']
+  decide
 
 /--
 On the hexagonal lattice every vertex has degree $3$, so there are exactly $3$ self-avoiding walks
@@ -267,7 +344,13 @@ of length $1$ from the origin.
 -/
 @[category test, AMS 5]
 theorem cHex_one : cHex 1 = 3 := by
-  sorry
+  have : hexagonalLattice.neighborSet (0, 0) = {(1, 0), (-1, 0), (0, 1)} := by
+    ext ⟨x, y⟩
+    simp only [SimpleGraph.mem_neighborSet, hexagonalLattice, Set.mem_insert_iff,
+      Set.mem_singleton_iff, Prod.mk.injEq, Int.even_iff, abs_eq zero_le_one]
+    omega
+  rw [cHex, numSAWFrom_one, this]
+  simp [Set.ncard_insert_of_notMem, Set.ncard_singleton]
 
 def cN_two_eighty.answer : ℕ := sorry
 

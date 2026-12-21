@@ -63,7 +63,8 @@ theorem jacobson_conjecture_of_comm_ring (R : Type u) [CommRing R] [IsNoetherian
 /-- Originally, on page 200 of [Ja1956], Jacobson asked if the Jacobson conjecture holds for all right
 Noetherian rings. However in [He1965] Herstein constructs a right Noetherian ring for which the
 Jacobson conjecture does not hold. -/
-@[category research solved, question, AMS 16]
+@[category research solved, question, AMS 16, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000156"]
 theorem jacobson_conjecture_of_right_noetherian :
     ¬ ∀ (R : Type) [Ring R] [IsRightNoetherianRing R], JacobsonConjectureFor R := by
   sorry
