@@ -69,4 +69,19 @@ theorem erdos_439.variants.pow (k : ℕ) (hk : 1 ≤ k) :
       ∃ z : ℕ, x + y = z ^ k := by
   sorry
 
+/-- The three-colour case of [ESS89], with a uniform bound on both summands.
+The four vertices below form a clique in the square-sum graph. -/
+@[category research solved, AMS 5 11]
+theorem erdos_439.variants.three_colours (c : ℕ → Fin 3) :
+    ∃ x y : ℕ, 0 < x ∧ x < y ∧ y ≤ 6722 ∧ c x = c y ∧ IsSquare (x + y) := by
+  have h : c 2 = c 167 ∨ c 2 = c 674 ∨ c 2 = c 6722 ∨
+      c 167 = c 674 ∨ c 167 = c 6722 ∨ c 674 = c 6722 := by omega
+  rcases h with h | h | h | h | h | h
+  · exact ⟨2, 167, by decide, by decide, by decide, h, 13, rfl⟩
+  · exact ⟨2, 674, by decide, by decide, by decide, h, 26, rfl⟩
+  · exact ⟨2, 6722, by decide, by decide, by decide, h, 82, rfl⟩
+  · exact ⟨167, 674, by decide, by decide, by decide, h, 29, rfl⟩
+  · exact ⟨167, 6722, by decide, by decide, by decide, h, 83, rfl⟩
+  · exact ⟨674, 6722, by decide, by decide, by decide, h, 86, rfl⟩
+
 end Erdos439
