@@ -94,10 +94,10 @@ theorem a_abs_eq_fib (n : ℕ) : ∃ m : ℕ, Int.natAbs (a n) = Nat.fib m := by
   have hn : n = 5 * k ∨ n = 5 * k + 1 ∨ n = 5 * k + 2 ∨ n = 5 * k + 3 ∨ n = 5 * k + 4 := by
     omega
   rcases hn with rfl | rfl | rfl | rfl | rfl
-  · exact ⟨5 * k, by simp [h₀, hs]⟩
-  · exact ⟨5 * k + 1, by simp [h₁, hs]⟩
-  · exact ⟨5 * k + 1, by simp [h₂, hs]⟩
+  · exact ⟨5 * k, by simp [h₀, Int.natAbs_mul, hs]⟩
+  · exact ⟨5 * k + 1, by simp [h₁, Int.natAbs_mul, hs]⟩
+  · exact ⟨5 * k + 1, by simp [h₂, Int.natAbs_mul, hs]⟩
   · exact ⟨0, by rw [h₃]; rfl⟩
-  · exact ⟨5 * k + 3, by simp [h₄, hs]⟩
+  · exact ⟨5 * k + 3, by simp [h₄, Int.natAbs_mul, hs]⟩
 
 end OeisA103311
