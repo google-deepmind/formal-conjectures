@@ -67,7 +67,6 @@ which is prime-free?
 Yes: take $(a, b, c) = (1, 1, -1)$ and the constant sequence $x(n) = 4$.
 The linked Lean proof is by Kenta Kitamura.
 -/
-
 @[category research solved, question, AMS 11,
   formal_proof using lean4 at
     "https://github.com/KitaKen1/oeis-a103425-prime-free/blob/b04b155/lean/OeisA103425FC.lean#L13-L35"]
@@ -76,7 +75,7 @@ theorem conjecture :
       Nat.gcd (Int.gcd a b) c.natAbs = 1 ∧
       IsWeightedTribonacci a b c x ∧
       ∀ n, ¬ (x n).natAbs.Prime := by
-  sorry
+  exact ⟨1, 1, -1, fun _ ↦ 4, by decide, fun _ ↦ by decide, fun _ ↦ by decide⟩
 
 /--
 Is there a non-constant $(a, b, c)$ weighted tribonacci sequence with $a, b, c$ relatively
