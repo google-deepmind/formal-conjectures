@@ -30,6 +30,10 @@ public import FormalConjecturesUtil
   https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf
 - [Ban26] Rahil Banthia, *A logarithmic gain for unrestricted prime coverings* (2026).
   https://github.com/anotb/erdos-687-log-gain/releases/tag/v0.2.1
+- [Vos26] Aleksei Voskresenskii, *Unconditional Separation for Relaxed Prime Coverings,
+  an Improved Logarithmic-Power Bound for Jacobsthal's Function, and Correlated-Sieve
+  Normalization for Large Prime Gaps* (2026).
+  [doi:10.5281/zenodo.25460632](https://doi.org/10.5281/zenodo.25460632)
 -/
 
 @[expose] public section
@@ -82,6 +86,17 @@ The bound $$h(k) \ll \frac{k^2}{(\log k)^{1/8}}$$ proved in [Ban26].
 theorem erdos_970.variants.logarithmic_gain :
     (fun k : ℕ ↦ (jacobsthalFunction k : ℝ)) =O[Filter.atTop]
       (fun k : ℕ ↦ (k : ℝ) ^ 2 / (Real.log k) ^ (1 / 8 : ℝ)) := by
+  sorry
+
+/--
+The improved bound $$h(k) \ll \frac{k^2}{(\log k)^{10/69}}$$ proved in [Vos26].
+-/
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000035&version=1"]
+theorem erdos_970.variants.logarithmic_gain_ten_sixty_ninths :
+    (fun k : ℕ ↦ (jacobsthalFunction k : ℝ)) =O[Filter.atTop]
+      (fun k : ℕ ↦ (k : ℝ) ^ 2 / (Real.log k) ^ (10 / 69 : ℝ)) := by
   sorry
 
 end Erdos970

@@ -46,6 +46,10 @@ public import FormalConjectures.GreensOpenProblems.«46»
   https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf
 - [Ban26] Rahil Banthia, *A logarithmic gain for unrestricted prime coverings* (2026).
   https://github.com/anotb/erdos-687-log-gain/releases/tag/v0.2.1
+- [Vos26] Aleksei Voskresenskii, *Unconditional Separation for Relaxed Prime Coverings,
+  an Improved Logarithmic-Power Bound for Jacobsthal's Function, and Correlated-Sieve
+  Normalization for Large Prime Gaps* (2026).
+  [doi:10.5281/zenodo.25460632](https://doi.org/10.5281/zenodo.25460632)
 -/
 
 @[expose] public section
@@ -208,6 +212,17 @@ estimate with an upper bound for the contribution of each additional prime. -/
 theorem erdos_687.variants.logarithmic_gain :
     (fun x : ℕ ↦ (Y x : ℝ)) =O[atTop]
       (fun x : ℕ ↦ (x : ℝ) ^ 2 / (Real.log x) ^ (2 + (1 / 8 : ℝ))) := by
+  sorry
+
+/-- Voskresenskii [Vos26] improved the exponent in [Ban26] to
+$Y(x) \ll x^2 / (\log x)^{2+10/69}$ via closed-form scalar tail masses and a shifted
+six-node Buchstab sieve bound. -/
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000035&version=1"]
+theorem erdos_687.variants.logarithmic_gain_ten_sixty_ninths :
+    (fun x : ℕ ↦ (Y x : ℝ)) =O[atTop]
+      (fun x : ℕ ↦ (x : ℝ) ^ 2 / (Real.log x) ^ (2 + (10 / 69 : ℝ))) := by
   sorry
 
 /--
