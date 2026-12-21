@@ -97,7 +97,7 @@ theorem countGeneralizedDecagonalIndex_pos_iff (r : ℕ) :
   · rintro ⟨z, rfl⟩
     have hs : 16 * generalizedPolygonalNumber 10 z + 9 = (8 * z - 3).natAbs ^ 2 := by
       zify
-      rw [Int.natAbs_sq, key]
+      rw [sq_abs, key]
     rw [hs, Nat.sqrt_eq', sq]
 
 /-- The set of pairs $(k, m)$ appearing in Sun's universal sum conjecture. -/
