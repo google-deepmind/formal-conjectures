@@ -107,7 +107,8 @@ For each integer $m > 2$, all sufficiently large integers $n$ can be expressed i
 $p_{m+1}(x_1) + p_{m+2}(x_2) + p_{m+3}(x_3)$ with $x_1, x_2, x_3$ in $\mathbb{N}$.
 
 False for $m=33$, with arbitrarily large exceptions. See cjchaffin's
-[proof](https://github.com/lefttosolve2/open-math-agents/blob/80923aae55844ff7b63c78eaec6ea74f63ca0f70/proofs/OeisA160324.conjecture5.lean) of the Kohlmeyer–Kruer obstruction.
+[Lean proof](https://github.com/lefttosolve2/open-math-agents/blob/d284b6d10ccb4ae1e49baa32119a88b9f80e2dfb/proofs/OeisA160324.conjecture5.lean)
+of the Kohlmeyer–Kruer obstruction, in the revision checked by Left to Solve.
 -/
 @[category research solved, AMS 11]
 theorem conjecture5 :
