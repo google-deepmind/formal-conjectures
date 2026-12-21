@@ -64,7 +64,8 @@ theorem a_5 : a 5 = 1 := by
     simp only [mem_filter, mem_Icc, mem_singleton]
     constructor
     · rintro ⟨⟨hl, hu⟩, hp⟩
-      interval_cases p <;> norm_num at hp ⊢
+      revert hp
+      interval_cases p <;> norm_num
     · rintro rfl
       norm_num
   change ((Icc 3125 3150).filter Nat.Prime).card = 1
