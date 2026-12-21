@@ -58,8 +58,9 @@ vertices receive distinct colours. Does every planar graph $G$ have $\chi_L(G)\l
 The answer is yes: Thomassen [Th94] proved that $\chi_L(G)\leq 5$ if $G$ is planar.
 -/
 @[category research solved, question, AMS 5]
-theorem erdos_631.parts.i (n : ℕ) (G : SimpleGraph (Fin n)) (hG : HasPlanarDrawing G) :
-    G.listChromaticNumber ≤ 5 := by
+theorem erdos_631.parts.i :
+    ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (hG : HasPlanarDrawing G),
+      G.listChromaticNumber ≤ 5 := by
   sorry
 
 /--
