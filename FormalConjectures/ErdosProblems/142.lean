@@ -28,8 +28,6 @@ public import FormalConjecturesUtil
   [arXiv:2302.05537](https://arxiv.org/abs/2302.05537) (2023).
 - [BS23] T. F. Bloom and O. Sisask, *An improvement to the Kelley-Meka bounds on three-term
   arithmetic progressions*, [arXiv:2309.02353](https://arxiv.org/abs/2309.02353) (2023).
-- [Le23] J. Leng, *Efficient Equidistribution of Nilsequences*,
-  [arXiv:2312.10772](https://arxiv.org/abs/2312.10772) (2023).
 - [Ra26] R. Raghavan, *Improved Bounds for 3-Progressions*,
   [arXiv:2603.27045](https://arxiv.org/abs/2603.27045) (2026).
 -/
@@ -79,8 +77,7 @@ theorem erdos_142.variants.isTheta (k : ℕ) :
 /--
 The $k = 3$ case of `erdos_142.variants.lower`: $r_3(N) = o(N / \log N)$ as $N \to \infty$
 (first proved by Bloom and Sisask [BS20] and sharpened to quasi-polynomial bounds in [KM23],
-[BS23], [Ra26]; the $k = 4$ logarithmic threshold is also known via [Le23], while $k \ge 5$
-remains open).
+[BS23], [Ra26]).
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000128&version=1"]
