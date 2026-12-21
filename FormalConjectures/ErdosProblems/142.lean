@@ -28,7 +28,7 @@ public import FormalConjecturesUtil
   [arXiv:2302.05537](https://arxiv.org/abs/2302.05537) (2023).
 - [BS23] T. F. Bloom and O. Sisask, *An improvement to the Kelley-Meka bounds on three-term
   arithmetic progressions*, [arXiv:2309.02353](https://arxiv.org/abs/2309.02353) (2023).
-- [Ra26] R. Raghavan, *Improved Bounds for 3-Progressions*,
+- [Rag26] R. Raghavan, *Improved Bounds for 3-Progressions*,
   [arXiv:2603.27045](https://arxiv.org/abs/2603.27045) (2026).
 -/
 
@@ -77,7 +77,7 @@ theorem erdos_142.variants.isTheta (k : ℕ) :
 /--
 The $k = 3$ case of `erdos_142.variants.lower`: $r_3(N) = o(N / \log N)$ as $N \to \infty$
 (first proved by Bloom and Sisask [BS20] and sharpened to quasi-polynomial bounds in [KM23],
-[BS23], [Ra26]).
+[BS23], [Rag26]).
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000128&version=1"]
@@ -86,33 +86,12 @@ theorem erdos_142.variants.lower_three :
   sorry
 
 /--
-Explicit quasi-polynomial upper bound with exponent $\gamma = 1/9$ for $3$-AP-free subsets
-(Kelley–Meka / Bloom–Sisask framework [KM23], [BS23]): for all $N \ge 2$ with $r_3(N) > 0$,
-$\log N \le 10^{40} (1 + \log((2N + 1) / r_3(N)))^9$.
--/
-@[category research solved, AMS 11, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000128&version=1"]
-theorem erdos_142.variants.kelley_meka_nine (N : ℕ) (hn : 2 ≤ N) (hr : 0 < r 3 N) :
-    Real.log N ≤ 10 ^ 40 * (1 + Real.log (((2 * N + 1 : ℕ) : ℝ) / r 3 N)) ^ 9 := by
-  sorry
-
-/--
-Quasi-polynomial upper bound with exponent $\gamma = 1/8$ for $3$-AP-free subsets ([KM23],
-[BS23], [Ra26]): there exists $C > 0$ such that for all $N \ge 2$ with $r_3(N) > 0$,
-$\log N \le C (1 + \log((2N + 1) / r_3(N)))^8$.
--/
-@[category research solved, AMS 11, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000128&version=1"]
-theorem erdos_142.variants.kelley_meka_eight :
-    ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ), 2 ≤ N → 0 < r 3 N →
-      Real.log N ≤ C * (1 + Real.log (((2 * N + 1 : ℕ) : ℝ) / r 3 N)) ^ 8 := by
-  sorry
-
-/--
-Quasi-polynomial upper bound with exponent $\gamma = 1/7$ for $3$-AP-free subsets (within the
-Kelley–Meka / Bloom–Sisask framework [KM23], [BS23] with iterative re-sifting inspired by [Ra26]):
+Quasi-polynomial upper bound with exponent $\gamma = 1/7$ for $3$-AP-free subsets of
+$\{1, \dots, N\}$ (strictly sharpening the $\gamma = 1/9$ bound of [BS23] over $\mathbb{Z}$
+within the [KM23]/[BS23] framework via iterative re-sifting inspired by [Rag26]):
 there exists $C > 0$ such that for all $N \ge 2$ with $r_3(N) > 0$,
-$\log N \le C (1 + \log((2N + 1) / r_3(N)))^7$.
+$\log N \le C (1 + \log((2N + 1) / r_3(N)))^7$
+(equivalently, $r_3(N) \ll N \exp(-c (\log N)^{1/7})$ for some $c > 0$).
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000128&version=1"]
