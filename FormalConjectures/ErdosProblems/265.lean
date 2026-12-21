@@ -91,7 +91,8 @@ theorem erdos_265.variants.super_exponential :
 
 /-- Kovač and Tao [KoTa24] proved that such a sequence can grow doubly exponentially:
 $a_n^{1/\beta^n}\to\infty$ for some $\beta>1$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000012"]
 theorem erdos_265.variants.kovac_tao :
     ∃ β : ℝ, 1 < β ∧ ∃ a : ℕ → ℕ, IsRationalPairSequence a ∧
       Tendsto (fun n : ℕ ↦ (a n : ℝ) ^ (1 / (β ^ n))) atTop atTop := by
