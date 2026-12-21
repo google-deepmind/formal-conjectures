@@ -85,6 +85,7 @@ theorem a_4 : a 4 = some 2 := by
   have h_ex : ∃ m : ℕ, 1 ≤ m ∧ (4 ^ 3 + m ^ 3 + 1).Prime := ⟨2, h.1⟩
   rw [a, ite_eq_left h_ex, h.csInf_eq]
 
+set_option linter.style.formal_proof_palomar false in
 /--
 "Exponent $k>2$: Are there infinitely many primes of the forms $n^k+m^k$ and $n^k+m^k+1^k$?"
 - _Ulrich Krug_, 2009
@@ -92,7 +93,9 @@ theorem a_4 : a 4 = some 2 := by
 For the first form, the answer is no. For $k = 3$, the only possible prime is $2$.
 See [Kenta Kitamura's proof for all odd $k \ge 3$](https://github.com/KitaKen1/oeis-a159829-conjecture1-counterexample/blob/6632e626baa7f28ad14045aa7408a84178ec128d/lean/A159829Conjecture1FC.lean#L15-L61).
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/KitaKen1/oeis-a159829-conjecture1-counterexample/blob/6632e626baa7f28ad14045aa7408a84178ec128d/lean/A159829Conjecture1FC.lean#L52-L61"]
 theorem conjecture1 :
     ¬ ∀ (k : ℕ), 3 ≤ k →
       Set.Infinite {p : ℕ | ∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ p.Prime ∧
