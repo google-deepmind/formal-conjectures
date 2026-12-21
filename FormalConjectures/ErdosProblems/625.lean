@@ -29,7 +29,7 @@ public import FormalConjecturesUtil
 - [He24c] A. Heckel, *The difference between the chromatic and the cochromatic number of a
   random graph* (2024), [arXiv:2409.17614](https://arxiv.org/abs/2409.17614).
 - [Pe26] S. Petkov, *A Full-Sequence Quantitative Gap Between the Chromatic and Cochromatic
-  Numbers of a Random Graph* (2026), [arXiv:2608.30604](https://arxiv.org/abs/2608.30604).
+  Numbers of a Random Graph* (2026), [arXiv:2608.30604v3](https://arxiv.org/abs/2608.30604v3).
 -/
 
 @[expose] public section
@@ -78,6 +78,25 @@ theorem erdos_625.variants.quantitative :
             n / (Real.log n) ^ 3 ≤
           (G.chromaticNumber.toNat : ℝ) - G.cochromaticNumber.toNat})
       atTop (𝓝 1) := by
+  sorry
+
+open MeasureTheory
+
+/--
+For $G_n \sim G(n,1/2)$, Petkov [Pe26, v3] determines the leading constant in the gap.
+After multiplication by $(\log_2 n)^3/n$, the gap converges to $1/4$ almost surely and
+in $L^p$ for every finite $p \ge 1$. The graphs may be coupled arbitrarily across $n$.
+-/
+@[category research solved, AMS 5 60]
+theorem erdos_625.variants.asymptotic {Ω : Type*} [MeasurableSpace Ω]
+    (P : Measure Ω) [IsProbabilityMeasure P] (G : ∀ n : ℕ, Ω → SimpleGraph (Fin n))
+    (h : ∀ n, 2 ≤ n → Measure.map (G n) P = binomialRandom (Fin n) ⟨1 / 2, by norm_num⟩) :
+    let Y : ℕ → Ω → ℝ := fun n ω ↦ (Real.logb 2 (n : ℝ)) ^ 3 / (n : ℝ) *
+      (((G n ω).chromaticNumber.toNat : ℝ) - (G n ω).cochromaticNumber.toNat)
+    (∀ᵐ ω ∂P, Tendsto (fun n ↦ Y n ω) atTop (𝓝 (1 / 4 : ℝ))) ∧
+    ∀ p : ℝ, 1 ≤ p →
+      (∀ n ≥ 2, Integrable (fun ω ↦ |Y n ω - 1 / 4| ^ p) P) ∧
+      Tendsto (fun n ↦ ∫ ω, |Y n ω - 1 / 4| ^ p ∂P) atTop (𝓝 0) := by
   sorry
 
 end Erdos625
