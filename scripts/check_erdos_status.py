@@ -34,7 +34,9 @@ ERDOS_DIR = os.path.join(
 CATEGORY_ATTRIBUTE = re.compile(r"\bcategory\s+research\s+(open|solved)\b")
 
 # The declaration an attribute block annotates. `lemma` is as acceptable as `theorem`.
-ERDOS_DECLARATION = re.compile(r"(?:theorem|lemma)\s+erdos_(\d+)([\w.'«»]*)")
+# Some files spell the name `erdosN` without the underscore (`erdos124`, `erdos170`), which is
+# the name a Lean file may still declare, so both spellings are read.
+ERDOS_DECLARATION = re.compile(r"(?:theorem|lemma)\s+erdos_?(\d+)([\w.'«»]*)")
 
 # Matches the formal_proof attribute (may appear on the same line as category or separate).
 # Captures the proof kind.
@@ -173,10 +175,41 @@ def skip_trivia(source, pos):
     return pos
 
 
+def strip_comments(text):
+    """`text` with every comment replaced by a space. Strings are kept as they are."""
+    out = []
+    pos = 0
+    while pos < len(text):
+        if text.startswith("--", pos):
+            newline = text.find("\n", pos)
+            pos = len(text) if newline < 0 else newline
+            out.append(" ")
+        elif text.startswith("/-", pos):
+            pos = skip_block_comment(text, pos)
+            out.append(" ")
+        elif text[pos] == '"':
+            end = skip_string(text, pos)
+            out.append(text[pos:end])
+            pos = end
+        else:
+            out.append(text[pos])
+            pos += 1
+    return "".join(out)
+
+
 def attribute_end(source, pos):
-    """The position of the `]` that closes the `@[...]` block starting at `pos`, or -1."""
+    """The position of the `]` that closes the `@[...]` block starting at `pos`, or -1.
+
+    A comment inside the block is skipped, so a `]` in it is not the closing bracket."""
     depth = 0
     while pos < len(source):
+        if source.startswith("/-", pos):
+            pos = skip_block_comment(source, pos)
+            continue
+        if source.startswith("--", pos):
+            newline = source.find("\n", pos)
+            pos = len(source) if newline < 0 else newline + 1
+            continue
         char = source[pos]
         if char == '"':
             pos = skip_string(source, pos)
@@ -218,7 +251,7 @@ def categorised_declarations(source):
             end = attribute_end(source, pos)
             if end < 0:
                 break
-            category = CATEGORY_ATTRIBUTE.search(source, pos, end)
+            category = CATEGORY_ATTRIBUTE.search(strip_comments(source[pos:end]))
             if category:
                 # Several attribute blocks may precede one declaration.
                 start = skip_trivia(source, end + 1)

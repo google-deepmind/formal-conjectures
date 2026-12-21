@@ -269,6 +269,45 @@ class CategorisedDeclarationsTest(unittest.TestCase):
                 "  sorry\n"),
             [("open", "71", ".parts.i"), ("solved", "71", ".parts.ii")])
 
+    def test_reads_the_spelling_without_an_underscore(self):
+        # Erdős 124 and 170 name their parts `erdos124` and `erdos170`, without the
+        # underscore, and both files were missed while only `erdos_N` was read.
+        self.assertEqual(
+            categorised_declarations(
+                "@[category research solved, AMS 11]\nlemma erdos124.zero : True := by\n"
+                "  sorry\n"
+                "@[category research solved, AMS 11]\nlemma erdos124.ne_zero : True := by\n"
+                "  sorry\n"
+                "@[category research open, question value, AMS 5 11]\n"
+                "lemma erdos170 : True := by\n  sorry\n"),
+            [("solved", "124", ".zero"), ("solved", "124", ".ne_zero"),
+             ("open", "170", "")])
+
+    def test_skips_a_comment_holding_a_closing_bracket(self):
+        # A `]` inside a comment is not the end of the attribute block, so the block still
+        # closes after `AMS 11` and the declaration is read.
+        self.assertEqual(
+            categorised_declarations(
+                "@[category research open, /- ] -/ AMS 11]\ntheorem erdos_71 : True := by\n"
+                "  sorry\n"),
+            [("open", "71", "")])
+
+    def test_skips_a_comment_holding_a_category(self):
+        # The category inside the comment is not the category attribute. Reading it reported
+        # `open` for a statement the annotation marks `solved`.
+        self.assertEqual(
+            categorised_declarations(
+                "@[AMS 11, /- category research open -/ category research solved]\n"
+                "theorem erdos_71 : True := by\n  sorry\n"),
+            [("solved", "71", "")])
+
+    def test_skips_a_line_comment_inside_the_attribute(self):
+        self.assertEqual(
+            categorised_declarations(
+                "@[category research open, -- not solved yet\n  AMS 11]\n"
+                "theorem erdos_71 : True := by\n  sorry\n"),
+            [("open", "71", "")])
+
 
 if __name__ == "__main__":
     unittest.main()
