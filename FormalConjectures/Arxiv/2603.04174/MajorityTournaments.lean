@@ -65,7 +65,8 @@ noncomputable def growthExponent (k : ℕ) : ℝ :=
 
 /-- **Conjecture 1.4 (disproved).** The product $k r_k$ is unbounded over positive integers $k$.
 See [Han Wu's proof](https://github.com/mimaowang/random-majority-tournaments/blob/a60f3119790e12a4952d01145cf551c996bdb3c3/Proof.lean). -/
-@[category research solved, AMS 5 60]
+@[category research solved, AMS 5 60, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000044&version=1"]
 theorem growthExponent_isBigO :
     ¬ (∃ C : ℝ, ∀ k : ℕ, 1 ≤ k → growthExponent k ≤ C / k) := by
   sorry
