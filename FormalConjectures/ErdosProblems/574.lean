@@ -58,7 +58,8 @@ $$\mathrm{ex}(n; \{C_{2k-1}, C_{2k}\}) = (1 + o(1)) \left(\frac{n}{2}\right)^{1 
 
 Asked by Erdős and Simonovits [ErSi82]. The answer is negative; counterexamples for $k = 3$
 (and $k = 5$) were given by Lazebnik, Ustimenko, and Woldar, and an alternative construction
-for $k = 3$ was given by Füredi, Naor, and Verstraëte [FNV06]. Formalized in https://github.com/rexhaxyz/erdos-574-lean4
+for $k = 3$ was given by Füredi, Naor, and Verstraëte [FNV06]. Formalized in
+[rexhaxyz/erdos-574-lean4](https://github.com/rexhaxyz/erdos-574-lean4).
 -/
 @[category research solved, question, AMS 5]
 theorem erdos_574 :
