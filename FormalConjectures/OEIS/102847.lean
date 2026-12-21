@@ -62,13 +62,29 @@ theorem not_prime_a_5 : ¬ (a 5).Prime := by
   rw [heq]
   exact Nat.not_prime_mul (by decide) (by decide)
 
+@[category test, AMS 11]
+theorem a_7 : a 7 = 2747521283470239265968814548542043 := by rfl
+
+@[category test, AMS 11]
+theorem a_8 : a 8 = 7548873203121950871924356140057489033996373873303512592376938613851 := by rfl
+
+/-- The factorizations in the corrected OEIS comment. -/
+@[category test, AMS 11]
+theorem factorizations :
+    a 6 = 19 * 43 * 59 * 313 * 6091 * 570379 ∧
+    a 7 = 3 * 353 * 609933336530249 * 4253659619248673 ∧
+    a 8 = 41 * 811 ^ 2 * 106693969 * 317171188688357726699 * 8272236925540996054440172449761 := by
+  rw [a_6, a_7, a_8]
+  decide
+
 def conjecture.answer : ℕ := sorry
 
 /--
 Prime for $a(1) = 3$, $a(2) = 11$, $a(4) = 15131$; semiprime for $a(3) = 123 = 3 * 41$,
 $a(5) = 228947163 = 3 * 76315721$.
-$a(6)$, added by Jonathan Vos Post, has 4 prime factors.
-$a(7) = 41 * 811^2 * 106693969 * 317171188688357726699 * 8272236925540996054440172449761$.
+$a(6) = 19 \cdot 43 \cdot 59 \cdot 313 \cdot 6091 \cdot 570379$ has six distinct prime factors.
+$a(7) = 3 \cdot 353 \cdot 609933336530249 \cdot 4253659619248673$.
+The product previously given for $a(7)$ equals $a(8)$, as corrected by Albert Bereti in OEIS.
 When is the next prime in the sequence?
 -/
 @[category research open, question value, AMS 11]
