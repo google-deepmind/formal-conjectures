@@ -27,6 +27,8 @@ public import FormalConjecturesUtil
   chain is true for infinitely many integers with $\ell(2n) = \ell(n)$." _arXiv:2210.13812_ (2022).
   Also available as [ePrint 2023/020](https://eprint.iacr.org/2023/020).
 - [OEIS A003313](https://oeis.org/A003313)
+- [Gu26](https://hexagonmath.org/2612.02444) Q. Gu. "A counterexample to the Scholz conjecture on
+  addition chains." _Hexagon 2612.02444_ (2026).
 -/
 
 @[expose] public section
@@ -38,11 +40,12 @@ local notation "ℓ(" n ")" => additionChainLength n
 /--
 The Scholz conjecture, also known as the Scholz-Brauer conjecture, asserts that
 for every positive integer $n$, the addition-chain length of $2^n - 1$ is at most
-$n - 1 + \ell(n)$.
+$n - 1 + \ell(n)$. It is false: [Gu26] gives a counterexample.
 -/
-@[category research open, question, AMS 11 68]
+@[category research solved, question, AMS 11 68, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000134"]
 theorem scholz_conjecture :
-    ∀ (n : ℕ), 0 < n → ℓ(2 ^ n - 1) ≤ n - 1 + ℓ(n) := by
+    ¬ ∀ (n : ℕ), 0 < n → ℓ(2 ^ n - 1) ≤ n - 1 + ℓ(n) := by
   sorry
 
 -- TODO(eyang07): add solved variants. See Wikipedia reference.
