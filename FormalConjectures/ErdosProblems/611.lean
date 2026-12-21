@@ -62,14 +62,15 @@ $\tau(G)$ is `SimpleGraph.cliqueTransversalNumber`, which (as in Erdős Problem 
 maximal cliques on one vertex; this makes no difference here, since for large $n$ every maximal
 clique has at least $cn \geq 2$ vertices.
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000234"]
 theorem erdos_611.parts.i :
-    ∀ c > (0 : ℝ), ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop, ∀ G : SimpleGraph (Fin n),
+    ¬ ∀ c > (0 : ℝ), ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop, ∀ G : SimpleGraph (Fin n),
       AllMaximalCliquesAtLeast G (c * (n : ℝ)) →
         (G.cliqueTransversalNumber : ℝ) ≤ ε * (n : ℝ) := by
   sorry
 
-def erdos_611.parts.ii.answer : ℝ → ℕ → ℝ := sorry
+def erdos_611.parts.ii.answer : ℝ → ℕ → ℝ := fun _ n ↦ (n : ℝ)
 
 /--
 For $0 < c < 1$, estimate the minimal $k_c(n)$ such that if every maximal clique in a graph $G$
@@ -78,8 +79,11 @@ on $n$ vertices has at least $k_c(n)$ vertices then $\tau(G) < (1 - c)n$.
 We require $c < 1$: for $c \geq 1$ the bound $\tau(G) < (1 - c)n \leq 0$ is impossible, so
 $k_c(n)$ is degenerate. Erdős, Gallai, and Tuza [EGT92] proved a lower bound of the form
 $k_c(n) \geq n^{c'/\log\log n}$ for some $c' > 0$ (as reported on erdosproblems.com).
+Cinna Davis proved that the answer to part (i) is negative and that $k_c(n) = \Theta_c(n)$
+for every $0 < c < 1$; both parts are formalized in Lean 4.
 -/
-@[category research open, question value, AMS 5]
+@[category research solved, question value, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000234"]
 theorem erdos_611.parts.ii :
     ∀ c : ℝ, 0 < c → c < 1 →
       (fun n ↦ (cliqueThreshold c n : ℝ)) =Θ[atTop] erdos_611.parts.ii.answer c := by
