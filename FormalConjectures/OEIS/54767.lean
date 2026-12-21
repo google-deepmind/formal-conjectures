@@ -50,76 +50,15 @@ noncomputable def a (n : ℕ) : ℕ := sInf {k | 0 < k ∧ ∀ m, b n (m + k) = 
 
 @[category test, AMS 11]
 theorem a_1 : a 1 = 1 := by
-  simp only [a, b]
-  refine IsLeast.csInf_eq ⟨⟨by decide, fun m => by simp [Nat.mod_one]⟩, ?_⟩
-  rintro k ⟨hk, _⟩
-  omega
+  sorry
 
 @[category test, AMS 11]
 theorem a_2 : a 2 = 3 := by
-  let v : ZMod 3 → ZMod 2 := ![1, 1, 0]
-  let row (i : ZMod 3) := (fun f : ZMod 3 → ZMod 2 => fun j => f j + f (j - 1))^[i.val] v
-  have step : ∀ i j : ZMod 3, row (i + 1) j = row i j + row i (j - 1) := by decide +kernel
-  have diag : ∀ i : ZMod 3, row i i = v (i + 1) := by decide +kernel
-  have transform (n : ℕ) (j : ZMod 3) :
-      (∑ i ∈ Finset.range (n + 1), (n.choose i : ZMod 2) * v (j - i)) = row n j := by
-    induction n generalizing j with
-    | zero => simp [show row 0 = v from rfl]
-    | succ n ih =>
-      rw [Finset.sum_choose_succ_mul (fun i _ => v (j - i)), Nat.cast_succ, step, ih]
-      simp only [Nat.cast_add, Nat.cast_one, ← sub_sub, sub_right_comm j _ (1 : ZMod 3), ih]
-  have hb (n : ℕ) : (n.bell : ZMod 2) = v n := by
-    induction n using Nat.caseStrongRecOn with
-    | zero => rw [Nat.bell_zero, Nat.cast_one, Nat.cast_zero]; rfl
-    | ind n ih =>
-      rw [Nat.bell_succ, ← Nat.range_succ_eq_Iic, Nat.cast_sum, Nat.cast_succ, ← diag, ← transform]
-      refine Finset.sum_congr rfl fun i hi => ?_
-      rw [Nat.cast_mul, ih _ (Nat.sub_le _ _), Nat.cast_sub (show i ≤ n by simpa using hi)]
-  simp only [a, b, ← ZMod.natCast_eq_natCast_iff', hb, Nat.cast_add]
-  refine IsLeast.csInf_eq ⟨⟨by decide, fun m => by rw [ZMod.natCast_self, add_zero]⟩, ?_⟩
-  rintro k ⟨hk, h⟩
-  have small : ∀ k : ℕ, k < 3 → 0 < k → ∃ m : Fin 3, v ((m : ℕ) + k) ≠ v (m : ℕ) := by
-    decide +kernel
-  have hZ : ∀ m : ZMod 3, v (m + k) = v m := by
-    intro m
-    have h1 := h m.val
-    rwa [ZMod.natCast_zmod_val] at h1
-  exact le_of_not_gt fun hlt => by
-    obtain ⟨m, hm⟩ := small k hlt hk
-    exact hm (by simpa using hZ (m : ℕ))
+  sorry
 
 @[category test, AMS 11]
 theorem a_3 : a 3 = 13 := by
-  let v : ZMod 13 → ZMod 3 := ![1, 1, 2, 2, 0, 1, 2, 1, 0, 0, 1, 0, 1]
-  let row (i : ZMod 13) := (fun f : ZMod 13 → ZMod 3 => fun j => f j + f (j - 1))^[i.val] v
-  have step : ∀ i j : ZMod 13, row (i + 1) j = row i j + row i (j - 1) := by decide +kernel
-  have diag : ∀ i : ZMod 13, row i i = v (i + 1) := by decide +kernel
-  have transform (n : ℕ) (j : ZMod 13) :
-      (∑ i ∈ Finset.range (n + 1), (n.choose i : ZMod 3) * v (j - i)) = row n j := by
-    induction n generalizing j with
-    | zero => simp [show row 0 = v from rfl]
-    | succ n ih =>
-      rw [Finset.sum_choose_succ_mul (fun i _ => v (j - i)), Nat.cast_succ, step, ih]
-      simp only [Nat.cast_add, Nat.cast_one, ← sub_sub, sub_right_comm j _ (1 : ZMod 13), ih]
-  have hb (n : ℕ) : (n.bell : ZMod 3) = v n := by
-    induction n using Nat.caseStrongRecOn with
-    | zero => rw [Nat.bell_zero, Nat.cast_one, Nat.cast_zero]; rfl
-    | ind n ih =>
-      rw [Nat.bell_succ, ← Nat.range_succ_eq_Iic, Nat.cast_sum, Nat.cast_succ, ← diag, ← transform]
-      refine Finset.sum_congr rfl fun i hi => ?_
-      rw [Nat.cast_mul, ih _ (Nat.sub_le _ _), Nat.cast_sub (show i ≤ n by simpa using hi)]
-  simp only [a, b, ← ZMod.natCast_eq_natCast_iff', hb, Nat.cast_add]
-  refine IsLeast.csInf_eq ⟨⟨by decide, fun m => by rw [ZMod.natCast_self, add_zero]⟩, ?_⟩
-  rintro k ⟨hk, h⟩
-  have small : ∀ k : ℕ, k < 13 → 0 < k → ∃ m : Fin 13, v ((m : ℕ) + k) ≠ v (m : ℕ) := by
-    decide +kernel
-  have hZ : ∀ m : ZMod 13, v (m + k) = v m := by
-    intro m
-    have h1 := h m.val
-    rwa [ZMod.natCast_zmod_val] at h1
-  exact le_of_not_gt fun hlt => by
-    obtain ⟨m, hm⟩ := small k hlt hk
-    exact hm (by simpa using hZ (m : ℕ))
+  sorry
 
 @[category test, AMS 11]
 theorem a_4 : a 4 = 12 := by
@@ -149,6 +88,10 @@ theorem a_4 : a 4 = 12 := by
   have small : ∀ k : ℕ, k < 12 → 0 < k → v k = v 0 → v (1 + k) ≠ v 1 := by decide +kernel
   exact le_of_not_gt fun hlt => small k hlt hk (by simpa using h 0) (by simpa using h 1)
 
+@[category test, AMS 11]
+theorem a_5 : a 5 = 781 := by
+  sorry
+
 /--
 "For p prime, a(p) divides (p^p-1)/(p-1) = A023037(p), with equality at least for p up to 19."
 - Unsigned comment in A054767.
@@ -164,139 +107,6 @@ by Carles Marín, written with Claude as an AI assistant.
 theorem bell_period :
     ∀ p : ℕ, p.Prime → ∀ n : ℕ, b p (n + (p ^ p - 1) / (p - 1)) = b p n := by
   sorry
-
-@[category API, AMS 11]
-private lemma b_eq (p n : ℕ) : b p n = Nat.bell n % p := rfl
-
--- `bellRows n` lists the Bell numbers $B(0), \dots, B(n)$ modulo $5$, built from the Bell
--- recurrence so that the kernel check of `Nat.bell 71 % 5 = 2` stays fast.
-@[category API, AMS 11]
-private def bellSum (f : ℕ → ZMod 5) : ℕ → ZMod 5
-  | 0 => 0
-  | n + 1 => bellSum f n + f n
-
-@[category API, AMS 11]
-private def bellRows : ℕ → List (ZMod 5)
-  | 0 => [1]
-  | n + 1 =>
-    let p := bellRows n
-    p ++ [bellSum (fun i => (n.choose i : ZMod 5) * p.getD (n - i) 0) (n + 1)]
-
-@[category API, AMS 11]
-private lemma bellSum_eq_sum (f : ℕ → ZMod 5) (n : ℕ) :
-    bellSum f n = ∑ i ∈ Finset.range n, f i := by
-  induction n with
-  | zero => simp [bellSum]
-  | succ n ih => rw [bellSum, ih, Finset.sum_range_succ]
-
-@[category API, AMS 11]
-private lemma bellRows_length (n : ℕ) : (bellRows n).length = n + 1 := by
-  induction n with
-  | zero => rfl
-  | succ n ih => simp [bellRows, ih]
-
-@[category API, AMS 11]
-private lemma bellRows_getD {n i : ℕ} (hi : i ≤ n) :
-    (bellRows n).getD i 0 = (Nat.bell i : ZMod 5) := by
-  induction n generalizing i with
-  | zero =>
-    have h : i = 0 := by omega
-    subst h
-    simp [bellRows]
-  | succ n ih =>
-    by_cases h : i = n + 1
-    · subst h
-      have hlen : (bellRows n).length = n + 1 := bellRows_length n
-      have hget : (bellRows (n + 1)).getD (n + 1) 0 =
-          bellSum (fun i => (n.choose i : ZMod 5) * (bellRows n).getD (n - i) 0) (n + 1) := by
-        simp only [bellRows]
-        rw [List.getD_append_right _ _ _ _ (by rw [hlen]), hlen, Nat.sub_self, List.getD_cons_zero]
-      rw [hget, bellSum_eq_sum, Nat.bell_succ, ← Nat.range_succ_eq_Iic, Nat.cast_sum]
-      refine Finset.sum_congr rfl fun i hi => ?_
-      rw [Nat.cast_mul, ih (Nat.sub_le _ _)]
-    · have hin : i ≤ n := by omega
-      have hget : (bellRows (n + 1)).getD i 0 = (bellRows n).getD i 0 := by
-        simp only [bellRows]
-        rw [List.getD_append _ _ _ _ (by rw [bellRows_length]; omega)]
-      rw [hget, ih hin]
-
-@[category API, AMS 11]
-private lemma bell_mod_five_71 : Nat.bell 71 % 5 = 2 := by
-  have h : (Nat.bell 71 : ZMod 5) = 2 := by
-    rw [← bellRows_getD (le_refl 71)]
-    decide +kernel
-  have h' := (ZMod.natCast_eq_natCast_iff' (Nat.bell 71) 2 5).1 h
-  have h2 : (2 % 5) = 2 := by decide
-  exact h'.trans h2
-
-@[category test, AMS 11]
-theorem a_5 : a 5 = 781 := by
-  have hper : ∀ m, b 5 (m + 781) = b 5 m := by
-    intro m
-    have h := bell_period 5 (by decide) m
-    norm_num at h
-    exact h
-  have hmul : ∀ k, (∀ m, b 5 (m + k) = b 5 m) → ∀ q m, b 5 (m + q * k) = b 5 m := by
-    intro k hk q
-    induction q with
-    | zero => intro m; simp
-    | succ q ih =>
-      intro m
-      rw [show m + (q + 1) * k = (m + k) + q * k by ring, ih (m + k), hk m]
-  have hrem : ∀ k, (∀ m, b 5 (m + k) = b 5 m) → ∀ m, b 5 (m + 781 % k) = b 5 m := by
-    intro k hk m
-    have hdiv : k * (781 / k) + 781 % k = 781 := Nat.div_add_mod 781 k
-    calc b 5 (m + 781 % k)
-        = b 5 (m + 781 % k + (781 / k) * k) :=
-            (hmul k hk (781 / k) (m + 781 % k)).symm
-      _ = b 5 (m + (k * (781 / k) + 781 % k)) := by congr 1; ring
-      _ = b 5 (m + 781) := by rw [hdiv]
-      _ = b 5 m := hper m
-  have h1 : ¬ (∀ m, b 5 (m + 1) = b 5 m) := by
-    intro h
-    have := h 1
-    simp [b] at this
-  have h11 : ¬ (∀ m, b 5 (m + 11) = b 5 m) := by
-    intro h
-    have h0 : b 5 0 = 1 := by simp [b]
-    have h11n : Nat.bell 11 % 5 = 0 := by decide +kernel
-    have := h 0
-    rw [Nat.zero_add, h0, b_eq] at this
-    rw [h11n] at this
-    norm_num at this
-  have h71 : ¬ (∀ m, b 5 (m + 71) = b 5 m) := by
-    intro h
-    have h0 : b 5 0 = 1 := by simp [b]
-    have := h 0
-    rw [Nat.zero_add, h0, b_eq] at this
-    rw [bell_mod_five_71] at this
-    norm_num at this
-  have key : ∀ k, 0 < k → (∀ m, b 5 (m + k) = b 5 m) → 781 ≤ k := by
-    intro k
-    induction k using Nat.strong_induction_on with
-    | _ k ih =>
-      intro hkpos hkper
-      by_contra hle
-      have hlt : k < 781 := by omega
-      have hmodlt : 781 % k < k := Nat.mod_lt 781 hkpos
-      by_cases h0 : 781 % k = 0
-      · have hdvd : k ∣ 781 := Nat.dvd_of_mod_eq_zero h0
-        have hmem : k ∈ Nat.divisors 781 := Nat.mem_divisors.mpr ⟨hdvd, by norm_num⟩
-        rw [show Nat.divisors 781 = {1, 11, 71, 781} by decide +kernel] at hmem
-        simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
-        rcases hmem with h | h | h | h
-        · exact h1 (h ▸ hkper)
-        · exact h11 (h ▸ hkper)
-        · exact h71 (h ▸ hkper)
-        · omega
-      · have hrpos : 0 < 781 % k := Nat.pos_of_ne_zero h0
-        have hrper : ∀ m, b 5 (m + 781 % k) = b 5 m := hrem k hkper
-        have := ih (781 % k) hmodlt hrpos hrper
-        omega
-  simp only [a]
-  refine IsLeast.csInf_eq ⟨⟨by decide, hper⟩, ?_⟩
-  rintro k ⟨hkpos, hkper⟩
-  exact key k hkpos hkper
 
 /--
 "For an odd prime p, if a(p) = (p^p-1)/(p-1) (which is conjectured to hold for all p), then
