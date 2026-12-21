@@ -94,8 +94,10 @@ theorem a_eq_gap_product_iff (n : ℕ) (hn : 0 < n) :
     dsimp only [b, c]
     push_cast [Nat.cast_sub h₁.le, Nat.cast_sub h₂.le]
     exact ⟨(prime (n + 2) : ℤ) - prime n - prime (n + 1), by ring⟩
-  rw [a, if_neg hn.ne', h.eq]
-  exact ⟨fun he => he ▸ Nat.mod_lt (b * c) (by omega : 0 < prime (n + 2)), Nat.mod_eq_of_lt⟩
+  unfold Nat.ModEq at h
+  rw [a, ite_eq_right hn.ne', h]
+  refine ⟨fun he => ?_, Nat.mod_eq_of_lt⟩
+  exact he.symm.trans_lt (Nat.mod_lt _ (by omega : 0 < prime (n + 2)))
 
 /-- Check the prime values through the last exceptional index of the gap identity. -/
 @[category test, AMS 11]
@@ -111,10 +113,10 @@ theorem prime_values_le_61 (n : ℕ) (hn : 0 < n) (hle : n ≤ 61) :
   have h (i : Fin 63) : Nat.nth Nat.Prime i.val = p i :=
     (congrArg (Nat.nth Nat.Prime) (hp i).2.symm).trans (Nat.nth_count (hp i).1)
   have ht : ∀ i : Fin 61,
-      let r := p ⟨i.val, by omega⟩ * p ⟨i.val + 1, by omega⟩ % p ⟨i.val + 2, by omega⟩
+      let r := p i.castSucc.castSucc * p i.succ.castSucc % p i.succ.succ
       r.Prime → r ∈ ([2, 7, 11, 13, 29] : List ℕ) := by decide +kernel
   obtain ⟨i, rfl⟩ : ∃ i : Fin 61, n = i.val + 1 := ⟨⟨n - 1, by omega⟩, by dsimp; omega⟩
-  rw [a, if_neg hn.ne']
+  rw [a, ite_eq_right hn.ne']
   have he (j : ℕ) (hj : j < 63) : prime (j + 1) = p ⟨j, hj⟩ := h ⟨j, hj⟩
   rw [he i.val (by omega), he (i.val + 1) (by omega), he (i.val + 2) (by omega)]
   exact ht i
@@ -167,9 +169,9 @@ theorem conjecture2 (n : ℕ) (hn : 61 < n) :
 Are 2, 7, 11, 13, 29 the only primes in this sequence?
 - _Hugo Pfoertner_, Sep 22 2025
 -/
-@[category research open, AMS 11]
-theorem conjecture3 (n : ℕ) (hn : 0 < n) :
-    (a n).Prime ↔ a n ∈ ([2, 7, 11, 13, 29] : List ℕ) := by
+@[category research open, question, AMS 11]
+theorem conjecture3 :
+    ∀ n : ℕ, 0 < n → ((a n).Prime ↔ a n ∈ ([2, 7, 11, 13, 29] : List ℕ)) := by
   sorry
 
 end OeisA182126

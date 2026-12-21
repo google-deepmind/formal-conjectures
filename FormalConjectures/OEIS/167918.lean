@@ -195,12 +195,13 @@ theorem a_4 : a 4 = 7 := by
     unfold a; split <;> [omega; rfl]
   rw [ha4, h_least.csInf_eq]
 
-/-- Consecutive prime sums are strictly increasing on the positive indices. -/
+/-- The consecutive prime sums increase strictly even at the extra index zero. -/
 @[category API, AMS 11]
-theorem S_lt {n k : ℕ} (hn : 0 < n) (hk : n < k) : S n < S k := by
+theorem S_strictMono : StrictMono S := by
+  intro i j hij
   have mono := Nat.nth_strictMono Nat.infinite_setOfPred_prime
-  exact Nat.add_lt_add (mono (by omega : n - 1 < k - 1))
-    (mono (by omega : n + 1 - 1 < k + 1 - 1))
+  exact add_lt_add_of_le_of_lt (mono.monotone (by omega : i - 1 ≤ j - 1))
+    (mono (by omega : i + 1 - 1 < j + 1 - 1))
 
 /-- The zero default distinguishes exactly the indices with no later multiple. -/
 @[category API, AMS 11]
@@ -208,50 +209,31 @@ theorem a_ne_zero_iff (n : ℕ) (hn : 0 < n) :
     a n ≠ 0 ↔ ∃ k > n, S n ∣ S k := by
   let s := {k : ℕ | k > n ∧ S n ∣ S k}
   change a n ≠ 0 ↔ s.Nonempty
-  have he : a n = sInf s := if_neg hn.ne'
-  rw [he]
-  constructor
-  · intro h
-    by_contra hempty
-    exact h (by rw [Set.not_nonempty_iff_eq_empty.mp hempty, Nat.sInf_empty])
-  · intro h
-    exact (hn.trans (Nat.sInf_mem h).1).ne'
+  rw [a, ite_eq_right hn.ne']
+  exact ⟨fun h => Nat.nonempty_of_pos_sInf (Nat.pos_of_ne_zero h),
+    fun h => (hn.trans (Nat.sInf_mem h).1).ne'⟩
 
 /-- A later double is necessarily the first later multiple. This removes the
 minimality condition from the second question of A167918. -/
 @[category API, AMS 11]
 theorem S_a_eq_double_iff (n : ℕ) (hn : 0 < n) :
     S (a n) = 2 * S n ↔ ∃ k > n, S k = 2 * S n := by
-  let s := {k : ℕ | k > n ∧ S n ∣ S k}
-  have he : a n = sInf s := if_neg hn.ne'
   constructor
   · intro h
-    have ha : a n ≠ 0 := by
-      intro hz
-      have h₀ : S 0 = 4 := by simp [S, P]
-      have h₁ : 5 ≤ S n := by
-        rw [← S_1]
-        rcases (show 1 ≤ n from hn).eq_or_lt with h' | h'
-        · exact (congrArg S h').le
-        · exact (S_lt (by decide) h').le
-      rw [hz, h₀] at h
-      omega
-    have hs : s.Nonempty := (a_ne_zero_iff n hn).mp ha
-    exact ⟨a n, he.symm ▸ (Nat.sInf_mem hs).1, h⟩
+    have := S_strictMono hn
+    exact ⟨a n, S_strictMono.lt_iff_lt.mp (by omega), h⟩
   · rintro ⟨k, hk, h⟩
-    have hmem : k ∈ s := ⟨hk, by rw [h]; exact dvd_mul_left _ _⟩
-    have hleast : IsLeast s k := by
-      refine ⟨hmem, ?_⟩
+    have hleast : IsLeast {j : ℕ | j > n ∧ S n ∣ S j} k := by
+      refine ⟨⟨hk, by rw [h]; exact dvd_mul_left _ _⟩, ?_⟩
       rintro j ⟨hj, m, hm⟩
-      have h₁ := S_lt hn hj
+      have h₁ := S_strictMono hj
       have h₂ : 2 ≤ m := by
         by_contra! hlt
         interval_cases m <;> simp at hm <;> omega
-      by_contra! hlt
-      have h₃ := S_lt (hn.trans hj) hlt
-      rw [hm, h, mul_comm 2] at h₃
-      exact (Nat.not_lt_of_ge (Nat.mul_le_mul_left _ h₂)) h₃
-    rwa [he, hleast.csInf_eq]
+      apply S_strictMono.le_iff_le.mp
+      rw [hm, h, mul_comm 2]
+      exact Nat.mul_le_mul_left _ h₂
+    rwa [a, ite_eq_right hn.ne', hleast.csInf_eq]
 
 /--
 Conjecture: the sequence is infinite, that is, for every $n \geq 1$ there is some $k > n$

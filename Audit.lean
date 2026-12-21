@@ -17,11 +17,14 @@ import FormalConjectures.OEIS.«7918»
 import FormalConjectures.OEIS.«167918»
 import FormalConjectures.OEIS.«182126»
 
-#print axioms OeisA7918.isApOfNPrimes.le_start
+/-! Verify the dependencies of the OEIS tests and API lemmas. -/
+
+#print axioms OeisA7918.a_spec
+#print axioms OeisA7918.isApOfNPrimes.a_le_start
 #print axioms OeisA7918.a_eq_sInf_iff
 #print axioms OeisA7918.all_lengths_iff_prime_lengths
 
-#print axioms OeisA167918.S_lt
+#print axioms OeisA167918.S_strictMono
 #print axioms OeisA167918.a_ne_zero_iff
 #print axioms OeisA167918.S_a_eq_double_iff
 
