@@ -249,12 +249,13 @@ theorem erdos117H_profile_iff :
   · intro h
     refine ⟨⟨?_, ?_, ?_⟩, ?_⟩
     · intro n h3 h6
-      rw [h n (by omega), if_neg (show ¬ n ≤ 2 by omega), if_pos h6]
+      rw [h n (by omega), ite_eq_right (show ¬ n ≤ 2 by omega), ite_eq_left h6]
     · exact h 7 (by decide)
     · exact h 8 (by decide)
     · intro n hn
-      rw [h n (by omega), if_neg (show ¬ n ≤ 2 by omega), if_neg (show ¬ n ≤ 6 by omega),
-        if_neg (show ¬ n ≤ 8 by omega), Nat.add_comm 1]
+      rw [h n (by omega), ite_eq_right (show ¬ n ≤ 2 by omega),
+        ite_eq_right (show ¬ n ≤ 6 by omega),
+        ite_eq_right (show ¬ n ≤ 8 by omega), Nat.add_comm 1]
   · rintro ⟨⟨hs, h7, h8⟩, hl⟩ n hn
     split_ifs with h2 h6 h8'
     · obtain rfl | rfl : n = 1 ∨ n = 2 := by omega
