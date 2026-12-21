@@ -43,15 +43,15 @@ def edgeThreshold (n k : ℕ) : ℕ :=
   (n - k - 1).choose 2 + (k + 2).choose 2 + 1
 
 /--
-Let $k \ge 0$ and let $f(k)$ be minimal such that every graph on
-$n \ge 2k + 2 + f(k)$ vertices with at least
-$\binom{n - k - 1}{2} + \binom{k + 2}{2} + 1$ edges contains a cycle on
-$n - k$ vertices. Erdős [Er62e] proved that $f(k)$ exists; Ore [Or61] proved
-$f(0) = 1$ and Bondy [Bo71b] proved $f(1) = 1$.
+Let $k \ge 0$ and let $f(k)$ be minimal such that every graph on $n \ge f(k)$
+vertices with at least $\binom{n - k - 1}{2} + \binom{k + 2}{2} + 1$ edges
+contains a cycle on $n - k$ vertices. Erdős [Er62e] proved that $f(k)$ exists;
+Ore [Or61] proved $f(0) = 1$ and Bondy [Bo71b] proved $f(1) = 1$ (for positive
+vertex-count thresholds).
 
-Woodall [Wo72] resolved the problem for all $k \ge 0$ by proving that for
-every $n \ge 2k + 3$ (showing $f(k) \le 1$, with sharpness at $n \ge 2k + 3$),
-this edge threshold forces pancyclicity across all lengths $3 \le l \le n - k$.
+Woodall [Wo72] proved that for every $k \ge 0$ and every $n \ge 2k + 3$, this
+edge threshold forces cycles of all lengths $3 \le l \le n - k$, directly
+giving $f(k) \le 2k + 3$ under this convention.
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000115"]
@@ -63,10 +63,13 @@ theorem erdos_1012.variants.woodall_pancyclic :
   sorry
 
 /--
-For every $k \ge 0$ and every $n \ge 1$, every simple graph on $n$ vertices
-with at least $\binom{n - k - 1}{2} + \binom{k + 2}{2} + 1$ edges contains a
-cycle of length $n - k$ (vacuously for $n \le k + 2$, by $k' = n - k - 3$
-symmetry of `edgeThreshold` for $k + 3 \le n \le 2k + 2$, and by Woodall
+Let $k \ge 0$ and let $f(k)$ be minimal among positive vertex-count thresholds
+such that every simple graph on $n \ge f(k)$ vertices with at least
+$\binom{n - k - 1}{2} + \binom{k + 2}{2} + 1$ edges contains a cycle on $n - k$
+vertices. This theorem establishes $f(k) = 1$ for all $k \ge 0$: the edge
+threshold forces an $(n - k)$-cycle for every $n \ge 1$ (vacuously for
+$1 \le n \le k + 2$, by $k' = n - k - 3$ symmetry of `edgeThreshold` together
+with Woodall [Wo72] for $k + 3 \le n \le 2k + 2$, and directly by Woodall
 [Wo72] for $n \ge 2k + 3$).
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
