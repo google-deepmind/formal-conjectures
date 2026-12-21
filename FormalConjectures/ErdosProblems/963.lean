@@ -72,10 +72,9 @@ subset $B\subseteq A$ of size $\lvert B\rvert\geq k$ which is dissociated that i
 $\sum_{b\in S}b$ are distinct for all $S\subseteq B$. Estimate $f(n)$ - in particular, is it true
 that $f(n)\geq \lfloor \log_2 n\rfloor$?
 
-This is the first part, a problem of Erdős [Er65, p. 188]. We read "estimate" as an asymptotic
-equivalence $f(n)\sim$ `answer n`. The order of magnitude $\log n$ is easy (see
-`erdos_963.variants.greedy` and the example $a_i=i$ in [Er65, p. 188]), so the question is the
-constant.
+This is the first part, a problem of Erdős [Er65, p. 188]. Reading "estimate" as an asymptotic
+equivalence, the solution is $f(n)\sim\log_2 n$. The exact lower bound for all $n\geq 1$ is the
+separate question in `erdos_963.parts.ii`.
 -/
 @[category research solved, question value, AMS 5 11,
   formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000061"]
@@ -201,14 +200,6 @@ theorem erdos_963.variants.plus (m : ℕ) :
     ∀ᶠ n : ℕ in atTop, Nat.log 2 n + m ≤ f n := by
   sorry
 
-/-- The bound $f(n)\geq \lfloor\log_2 n\rfloor$ holds whenever
-$\lfloor\log_2 n\rfloor\geq 2^{163}+3$. -/
-@[category research solved, AMS 5 11,
-  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000061"]
-theorem erdos_963.variants.floor {n : ℕ} (hn : 2 ^ 163 + 3 ≤ Nat.log 2 n) :
-    Nat.log 2 n ≤ f n := by
-  sorry
-
 /-- With $L=\log_2 n$ and $J=\log_2 L$, for every $\varepsilon>0$ and all sufficiently large $n$,
 $L+(1/3-\varepsilon)J\leq f(n)\leq L+(1/2+\varepsilon)J$. -/
 @[category research solved, AMS 5 11,
@@ -219,17 +210,6 @@ theorem erdos_963.variants.second (ε : ℝ) (hε : 0 < ε) :
       let J := Real.logb 2 L
       L + (1 / 3 - ε) * J ≤ (f n : ℝ) ∧
         (f n : ℝ) ≤ L + (1 / 2 + ε) * J := by
-  sorry
-
-/-- With $L=\log_2 n$ and $J=\log_2 L$, if $\lfloor\log_2 n\rfloor\geq 2^{164}$ then
-$L+J/3-4\log_2 J-60\leq f(n)\leq L+J/2+4$. -/
-@[category research solved, AMS 5 11,
-  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000061"]
-theorem erdos_963.variants.f_bounds {n : ℕ} (hn : 2 ^ 164 ≤ Nat.log 2 n) :
-    let L := Real.logb 2 n
-    let J := Real.logb 2 L
-    L + J / 3 - 4 * Real.logb 2 J - 60 ≤ (f n : ℝ) ∧
-      (f n : ℝ) ≤ L + J / 2 + 4 := by
   sorry
 
 /-- For every $n$, $f(n)\geq \lfloor\log_2 n\rfloor - 3$. -/
