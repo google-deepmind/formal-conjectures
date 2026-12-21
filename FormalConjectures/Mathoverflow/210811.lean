@@ -138,7 +138,8 @@ theorem kriesell_conjecture (V : Type) [Fintype V] (G : SimpleGraph V) [Decidabl
 Katona, Soltész and Varga [KSV18, Theorem 1.7] proved that every minimally $1$-tough graph on
 $n$ vertices has a vertex of degree at most $\frac{n}{3} + 1$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem kriesell_conjecture.variants.katona_soltesz_varga (V : Type) [Fintype V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (hG : IsMinimallyTough G 1) :
     ∃ v, (G.degree v : ℝ) ≤ (Fintype.card V : ℝ) / 3 + 1 := by
@@ -176,7 +177,8 @@ $t$-tough graph has a vertex of degree $\lceil 2t \rceil$, for every $t > 0$. Zh
 $\left(1 + \frac{1}{2k - 1}\right)$-tough graph, while $\lceil 2t \rceil = 3$ for
 $1 < t \leq 3/2$. See also [Ha25].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem generalized_kriesell_conjecture_false :
     ¬ ∀ t : ℝ, 0 < t → ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
       IsMinimallyTough G t → ∃ v, G.degree v = ⌈2 * t⌉₊ := by
