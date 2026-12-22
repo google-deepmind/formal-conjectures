@@ -274,7 +274,8 @@ theorem unitary_orbit_amplification.variants.three_spectral_values {n k : ℕ} (
 
 /-- Marcoux and Zhang, Theorem 5.3. Finite repetition preserves the orbit distance of
 two normal matrices of order two. -/
-@[category research solved, AMS 15 47]
+@[category research solved, AMS 15 47, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000291"]
 theorem unitary_orbit_amplification.variants.order_two (k : ℕ) (hk : 0 < k)
     (A B : Mat (Fin 2)) (hA : IsStarNormal A) (hB : IsStarNormal B) :
     orbitDist (amplify k A) (amplify k B) = orbitDist A B := by
@@ -302,7 +303,8 @@ theorem unitary_orbit_amplification.variants.selfAdjoint {n k : ℕ} (hn : 0 < n
 
 /-- Marcoux and Zhang, Theorem 5.1. Some pairs of complex matrices have strictly closer
 unitary orbits after a finite repetition. -/
-@[category research solved, AMS 15 47]
+@[category research solved, AMS 15 47, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000291"]
 theorem unitary_orbit_amplification.variants.strict_decrease :
     ∃ n > 0, ∃ k > 0, ∃ A B : Mat (Fin n),
       orbitDist (amplify k A) (amplify k B) < orbitDist A B := by
