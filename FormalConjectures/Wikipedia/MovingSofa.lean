@@ -66,15 +66,15 @@ structure IsMovingSofa (s : Set ℝ²) (m : I → E(2)) : Prop where
   final : m 1 '' s ⊆ verticalHallway
 
 /-- The unit square. -/
-def unitSquare : Set ℝ² := parallelepiped (EuclideanSpace.basisFun (Fin 2) ℝ)
+def unitSquare : Set ℝ² := parallelepiped ℝ (EuclideanSpace.basisFun (Fin 2) ℝ)
 
 /-- Coordinates of points in the unit square lie in `[0,1]`. -/
 @[category API, AMS 49]
 private lemma mem_Icc_of_mem_unitSquare {p : ℝ²} (hp : p ∈ unitSquare) (i : Fin 2) :
     p i ∈ Set.Icc (0:ℝ) 1 := by
   have h := parallelepiped_basis_eq (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis
-  rw [unitSquare, show parallelepiped ⇑(EuclideanSpace.basisFun (Fin 2) ℝ) =
-    parallelepiped (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis by
+  rw [unitSquare, show parallelepiped ℝ ⇑(EuclideanSpace.basisFun (Fin 2) ℝ) =
+    parallelepiped ℝ (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis by
       rw [OrthonormalBasis.coe_toBasis], h] at hp
   simpa using hp i
 
