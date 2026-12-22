@@ -6,7 +6,7 @@ packagesDir = "../.lake/packages"
 [[require]]
 name = "verso"
 git = "https://github.com/mo271/verso.git"
-rev = "5ce19c4a239e2d0ed4153399bd17957cffff0535"
+rev = "ce28ea238a5dcf1581fb9225cac87c3dc6aed05c"
 
 [[require]]
 name = "formal_conjectures"

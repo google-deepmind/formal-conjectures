@@ -248,7 +248,8 @@ For $n \geq 3$, the maximum number of diameter pairs among $n$ points in the pla
 is $n$. This result is attributed to Erdős in [Sw07, §1.2]. The restriction excludes
 $n = 2$, where there is only one pair.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000326"]
 theorem erdos_223.variants.planar :
     ∀ n : ℕ, 3 ≤ n → extremal 2 n = n := by
   sorry

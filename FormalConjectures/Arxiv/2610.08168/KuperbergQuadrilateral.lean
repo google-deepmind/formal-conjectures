@@ -23,8 +23,8 @@ public import FormalConjecturesUtil
 
 Kuperberg conjectured in 1983 that every convex body $K$ in the plane is contained in a
 quadrilateral of area at most $3 / \sqrt{5} \cdot |K|$. The extremal bodies are the affine-regular
-pentagons. The best known upper bound for the constant is the explicit
-$(1 - 2.6 \cdot 10^{-7}) \sqrt{2}$ of Fodor and Grundbacher.
+pentagons. Fodor and Grundbacher obtained the explicit upper bound
+$(1 - 2.6 \cdot 10^{-7}) \sqrt{2}$.
 
 The paper proposes a stronger statement of a polygonal nature, the *chord conjecture*: every
 convex polygon $P$ is contained in a quadrilateral of area at most $3 / \sqrt{5} \cdot |P|$ whose
