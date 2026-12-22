@@ -87,7 +87,8 @@ theorem erdos_112 : dirRamsey = erdos_112.answer := by
 Erdős and Rado [ErRa67] proved
 $$k(n,m) \leq \frac{2^{m-1}(n-1)^m+n-2}{2n-3}.$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000257"]
 theorem erdos_112.variants.erdos_rado (n m : ℕ) (hn : 2 ≤ n) :
     (dirRamsey n m : ℝ) ≤ (2 ^ (m - 1) * ((n : ℝ) - 1) ^ m + n - 2) / (2 * n - 3) := by
   sorry
