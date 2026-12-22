@@ -81,10 +81,13 @@ theorem erdos_436.parts.i : ∀ k ≥ 2, Λ k 2 < ⊤ := by
 /--
 Is $\Lambda(k, 3)$ finite for all odd $k$?
 
-Lehmer, Lehmer, Mills and Selfridge [LLMS62] proved $\Lambda(3, 3) = 23532$. The question is open
-for odd $k \geq 5$.
+Lehmer, Lehmer, Mills and Selfridge [LLMS62] proved $\Lambda(3, 3) = 23532$.
+
+The answer is yes: Russell gave a Lean proof, registered as
+[PALOMAR-2026-12-21-000112](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000112).
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000112"]
 theorem erdos_436.parts.ii : ∀ k ≥ 3, Odd k → Λ k 3 < ⊤ := by
   sorry
 
