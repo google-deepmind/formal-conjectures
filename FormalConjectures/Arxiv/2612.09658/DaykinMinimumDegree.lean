@@ -49,11 +49,6 @@ def IsWiseUnion {n : ℕ} (r : ℕ) (ℱ : Finset (Finset (Fin n))) : Prop :=
 def IsCovering {n : ℕ} (ℱ : Finset (Finset (Fin n))) : Prop :=
   ∀ x, ∃ F ∈ ℱ, x ∈ F
 
-/-- The degree of a point `x` in $\mathcal{F}$: the number of members of $\mathcal{F}$ that contain
-`x`. -/
-def degree {n : ℕ} (ℱ : Finset (Finset (Fin n))) (x : Fin n) : ℕ :=
-  (ℱ.filter (x ∈ ·)).card
-
 /--
 Daykin's conjecture: if $r \ge 3$, $n \ge r + 1$, and $\mathcal{F}$ is a covering $r$-wise union
 family of subsets of an $n$-element set, then some point lies in at most $2^{n - r - 1}$ members of
@@ -62,7 +57,7 @@ $\mathcal{F}$.
 @[category research open, AMS 5]
 theorem daykin_minimum_degree (r n : ℕ) (hr : 3 ≤ r) (hn : r + 1 ≤ n)
     (ℱ : Finset (Finset (Fin n))) (hcov : IsCovering ℱ) (hunion : IsWiseUnion r ℱ) :
-    ∃ x, degree ℱ x ≤ 2 ^ (n - r - 1) := by
+    ∃ x, ℱ.hypergraphDegree x ≤ 2 ^ (n - r - 1) := by
   sorry
 
 /--
@@ -71,7 +66,7 @@ The case $r = 3$ of Daykin's conjecture, the only case that remains open.
 @[category research open, AMS 5]
 theorem daykin_minimum_degree.variants.three (n : ℕ) (hn : 4 ≤ n)
     (ℱ : Finset (Finset (Fin n))) (hcov : IsCovering ℱ) (hunion : IsWiseUnion 3 ℱ) :
-    ∃ x, degree ℱ x ≤ 2 ^ (n - 4) := by
+    ∃ x, ℱ.hypergraphDegree x ≤ 2 ^ (n - 4) := by
   sorry
 
 end Arxiv.«2612.09658»
