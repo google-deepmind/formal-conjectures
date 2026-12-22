@@ -60,12 +60,16 @@ vertices are adjacent unless their labels add up to $1$. -/
 def completeGraphMinusEdge (n : ℕ) : SimpleGraph (Fin n) :=
   SimpleGraph.fromRel fun a b => a.val + b.val ≠ 1
 
-/-- The unknown value. The paper shows that it is $2n - 3$ or $2n - 2$. -/
-def properHatGuessingNumber_completeGraphMinusEdge.answer : ℕ → ℕ := sorry
+/-- The exact proper hat guessing number of $K_n - e$ for $n \ge 3$ is $2n - 2$. -/
+def properHatGuessingNumber_completeGraphMinusEdge.answer : ℕ → ℕ := fun n => 2 * n - 2
 
+set_option linter.style.formal_proof_palomar false in
 /-- **Problem 7.4.** What is the proper hat guessing number of $K_n - e$, the complete graph minus
-an edge? The paper shows that it is either $2n - 3$ or $2n - 2$. -/
-@[category research open, question value, AMS 5 91]
+an edge? The paper shows that it is either $2n - 3$ or $2n - 2$. It equals $2n - 2$ for every
+$n \ge 3$. -/
+@[category research solved, question value, AMS 5 91,
+  formal_proof using lean4 at
+    "https://github.com/patators-commits/proper-hat-guessing-complete-minus-edge/blob/6cec7043ba715446e7029b5f9c48af4f5fcba5d3/Solution.lean#L25-L27"]
 theorem properHatGuessingNumber_completeGraphMinusEdge {n : ℕ} (hn : 3 ≤ n) :
     properHatGuessingNumber (completeGraphMinusEdge n) =
       properHatGuessingNumber_completeGraphMinusEdge.answer n := by
