@@ -34,7 +34,6 @@ $\mathsf{VP}_K \neq \mathsf{VNP}_K$ remains conjectured over every field $K$.
 
 *References:*
 - [Wikipedia: VP vs. VNP problem](https://en.wikipedia.org/wiki/VP_vs._VNP_problem)
-- [Wikipedia: List of unsolved problems in computer science](https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_computer_science)
 - Leslie G. Valiant, *Completeness classes in algebra*, STOC 1979, pp. 249–261.
 - Peter Bürgisser, *Completeness and Reduction in Algebraic Complexity Theory*,
   Springer, 2000, Chapter 2.
@@ -99,7 +98,7 @@ theorem VP_subset_VNP (K : Type*) [Field K] : VP K ⊆ VNP K :=
 
 /--
 The determinant polynomial family belongs to $\mathsf{VP}_K$ over every field $K$
-(Strassen 1973; Berkowitz 1984; Mahajan–Vinay 1997).
+(Berkowitz 1984; Mahajan–Vinay 1997; over infinite fields, Strassen 1973).
 -/
 @[category textbook, AMS 13 68]
 theorem determinantFamily_mem_VP (K : Type*) [Field K] :

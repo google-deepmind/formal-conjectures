@@ -15,7 +15,6 @@ limitations under the License.
 -/
 module
 
-public import Mathlib.Algebra.MvPolynomial.Monad
 public import Mathlib.Algebra.MvPolynomial.Variables
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
@@ -115,7 +114,7 @@ theorem evalGate_map {σ R A B : Type*} [Semiring A] [Semiring B] (φ : A →+* 
     (v : σ → A) (c : R → A) (C : ArithmeticCircuit σ R) (k : ℕ) (hk : k < C.numGates) :
     φ (C.evalGate v c k hk) = C.evalGate (φ ∘ v) (φ ∘ c) k hk := by
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     rw [evalGate_eq, evalGate_eq]
     cases hg : C.gates ⟨k, hk⟩ with
     | input x => rfl
@@ -244,7 +243,8 @@ def VNP (K : Type*) [Field K] : AlgebraicComplexityClass K :=
       (∀ n, v n ≤ p.eval n) ∧
       (∀ n, m n ≤ p.eval n) ∧
       (∀ n, (g n).vars ⊆ Finset.range (v n + m n)) ∧
-      ∀ n, f n = ∑ e : Fin (m n) → Bool, MvPolynomial.bind₁ (vnpSubst (v n) (m n) e) (g n) }
+      ∀ n, f n = ∑ e : Fin (m n) → Bool,
+        MvPolynomial.aeval (vnpSubst (K := K) (v n) (m n) e) (g n) }
 
 private lemma mem_vars_X {K : Type*} [CommSemiring K] {i x : ℕ}
     (hx : x ∈ (MvPolynomial.X i : MvPolynomial ℕ K).vars) : x = i := by
@@ -279,34 +279,34 @@ private lemma totalDegree_vnpSubst_le_one {K : Type*} [CommSemiring K] (v m : �
   · simp
 
 /-- Applying `vnpSubst v m e` maps any polynomial into $K[X_0, \dots, X_{v-1}]$. -/
-theorem vars_bind₁_vnpSubst_subset {K : Type*} [CommSemiring K] (v m : ℕ) (e : Fin m → Bool)
+theorem vars_aeval_vnpSubst_subset {K : Type*} [CommSemiring K] (v m : ℕ) (e : Fin m → Bool)
     (q : MvPolynomial ℕ K) :
-    (MvPolynomial.bind₁ (vnpSubst v m e) q).vars ⊆ Finset.range v := by
+    (MvPolynomial.aeval (vnpSubst (K := K) v m e) q).vars ⊆ Finset.range v := by
   induction q using MvPolynomial.induction_on with
   | C a => simp
   | add p q hp hq =>
     rw [map_add]
     exact (MvPolynomial.vars_add_subset _ _).trans (Finset.union_subset hp hq)
   | mul_X p i hp =>
-    rw [map_mul, MvPolynomial.bind₁_X_right]
+    rw [map_mul, MvPolynomial.aeval_X]
     exact (MvPolynomial.vars_mul _ _).trans (Finset.union_subset hp (vars_vnpSubst_subset v m e i))
 
 /-- Applying `vnpSubst v m e` never increases total degree. -/
-theorem totalDegree_bind₁_vnpSubst_le {K : Type*} [CommSemiring K] (v m : ℕ) (e : Fin m → Bool)
+theorem totalDegree_aeval_vnpSubst_le {K : Type*} [CommSemiring K] (v m : ℕ) (e : Fin m → Bool)
     (q : MvPolynomial ℕ K) :
-    (MvPolynomial.bind₁ (vnpSubst v m e) q).totalDegree ≤ q.totalDegree := by
+    (MvPolynomial.aeval (vnpSubst (K := K) v m e) q).totalDegree ≤ q.totalDegree := by
   conv_lhs => rw [MvPolynomial.as_sum q, map_sum]
   refine MvPolynomial.totalDegree_finsetSum_le fun d hd => ?_
-  rw [MvPolynomial.bind₁_monomial]
+  rw [MvPolynomial.aeval_monomial, MvPolynomial.algebraMap_eq, Finsupp.prod]
   have hmul :
-      (MvPolynomial.C (MvPolynomial.coeff d q) *
+      (MvPolynomial.C (q.coeff d) *
         ∏ i ∈ d.support, vnpSubst (K := K) v m e i ^ d i).totalDegree ≤
       (∏ i ∈ d.support, vnpSubst (K := K) v m e i ^ d i).totalDegree := by
-    calc (MvPolynomial.C (MvPolynomial.coeff d q) *
+    calc (MvPolynomial.C (q.coeff d) *
             ∏ i ∈ d.support, vnpSubst (K := K) v m e i ^ d i).totalDegree
-        ≤ (MvPolynomial.C (MvPolynomial.coeff d q) : MvPolynomial ℕ K).totalDegree +
+        ≤ (MvPolynomial.C (q.coeff d) : MvPolynomial ℕ K).totalDegree +
             (∏ i ∈ d.support, vnpSubst (K := K) v m e i ^ d i).totalDegree :=
-          MvPolynomial.totalDegree_mul (MvPolynomial.C (MvPolynomial.coeff d q)) _
+          MvPolynomial.totalDegree_mul (MvPolynomial.C (q.coeff d)) _
       _ = (∏ i ∈ d.support, vnpSubst (K := K) v m e i ^ d i).totalDegree := by simp
   refine hmul.trans ?_
   refine (MvPolynomial.totalDegree_finsetProd _ _).trans ?_
@@ -334,11 +334,11 @@ theorem vnp_subset_isPFamily {K : Type*} [Field K] {f : PolynomialFamily K} (hf 
   · rw [hfg n]
     refine (MvPolynomial.vars_sum_subset _ _).trans ?_
     refine Finset.biUnion_subset.mpr fun e _ => ?_
-    refine (vars_bind₁_vnpSubst_subset (v n) (m n) e (g n)).trans ?_
+    refine (vars_aeval_vnpSubst_subset (v n) (m n) e (g n)).trans ?_
     exact Finset.range_mono ((hv n).trans (by simp [Polynomial.eval_add]))
   · rw [hfg n]
     refine MvPolynomial.totalDegree_finsetSum_le fun e _ => ?_
-    exact (totalDegree_bind₁_vnpSubst_le (v n) (m n) e (g n)).trans
+    exact (totalDegree_aeval_vnpSubst_le (v n) (m n) e (g n)).trans
       ((hq n).2.trans (by simp [Polynomial.eval_add]))
 
 /-- Every polynomial family in $\mathsf{VP}_K$ belongs to $\mathsf{VNP}_K$. -/
@@ -348,7 +348,7 @@ theorem mem_VNP_of_mem_VP {K : Type*} [Field K] {f : PolynomialFamily K} (hf : f
   refine ⟨fun n => p.eval n, fun _ => 0, p, f, hf, fun _ => le_rfl, fun _ => Nat.zero_le _,
     fun n => by simpa using (hp n).1, fun n => ?_⟩
   rw [Fintype.sum_unique]
-  have hid : MvPolynomial.bind₁ (vnpSubst (K := K) (p.eval n) 0 default) (f n) =
+  have hid : MvPolynomial.aeval (vnpSubst (K := K) (p.eval n) 0 default) (f n) =
       (AlgHom.id K (MvPolynomial ℕ K)) (f n) := by
     refine MvPolynomial.hom_congr_vars ?_ ?_ rfl
     · ext r
