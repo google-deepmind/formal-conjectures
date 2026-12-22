@@ -70,9 +70,7 @@ $$
 This was resolved by Tao [Ta26b], who proved the stronger lower bound
 $\max_{x\in[a,b]}\lambda(x)\geq \frac{2}{\pi}\log n-O(1)$.
 -/
-@[category research solved, question, AMS 41,
-  formal_proof using lean4 at
-    "https://github.com/ethn-y/erdos-1153-lean/blob/03bd3e064c0b95e8e7d335fa0f3e3de0713ca777/Erdos1153/Main.lean#L34"]
+@[category research solved, question, AMS 41]
 theorem erdos_1153 :
     ∀ a b : ℝ,
       -1 ≤ a → a < b → b ≤ 1 →
