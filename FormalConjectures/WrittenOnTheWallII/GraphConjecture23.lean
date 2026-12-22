@@ -41,7 +41,8 @@ between distinct vertices of `M` ([definition 26 in the catalog](https://www.uhd
 The [catalog's counterexample](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/ceconj23.jpg)
 has `b(G) = 19`, `α(G) = 15`, and `dist_avg(M) = 10`, giving a proposed lower bound of $20$.
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000155"]
 theorem conjecture23 :
   ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α]
     (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected),

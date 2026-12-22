@@ -110,6 +110,27 @@ lemma iteratedHarmonic_one (j : ℕ) : iteratedHarmonic j 1 = 1 := by
   rw [iteratedHarmonic]
   simp [iteratedHarmonicDenom_one]
 
+/-- The second denominator increases by one at each iteration. -/
+@[category API, AMS 11]
+lemma iteratedHarmonicDenom_two (j : ℕ) :
+    iteratedHarmonicDenom j 2 = (j : ℚ) + 1 := by
+  induction j with
+  | zero => simp [iteratedHarmonicDenom]
+  | succ j ih =>
+    have hI : Finset.Icc 1 2 = ({1, 2} : Finset ℕ) := by decide
+    rw [iteratedHarmonicDenom, hI, Finset.sum_pair (by decide : (1 : ℕ) ≠ 2),
+      iteratedHarmonicDenom_one, ih]
+    have h : (j : ℚ) + 1 ≠ 0 := by positivity
+    rw [div_one, mul_add, mul_one, mul_one_div, div_self h, Nat.cast_succ]
+
+/-- The value at $2$ is $1 + 1/(j+1)$, including the auxiliary order $0$. -/
+@[category API, AMS 11]
+lemma iteratedHarmonic_two (j : ℕ) :
+    iteratedHarmonic j 2 = 1 + 1 / ((j : ℚ) + 1) := by
+  have hI : Finset.Icc 1 2 = ({1, 2} : Finset ℕ) := by decide
+  rw [iteratedHarmonic, hI, Finset.sum_pair (by decide : (1 : ℕ) ≠ 2),
+    iteratedHarmonicDenom_one, iteratedHarmonicDenom_two, div_one]
+
 /--
 **Conjecture** (Ash, Ash, Ash and Plaza): for every $j \ge 2$,
 the only $j$th iterated harmonic number that is an integer is $h_j(1) = 1$.

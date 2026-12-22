@@ -69,7 +69,8 @@ theorem, which is the case $G = K_n$.
 This is **false**: Huang and Sudakov [HS12] constructed graphs with
 $\chi(G) \ge c \operatorname{bp}(G)^{6/5}$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000175"]
 theorem alon_saks_seymour_conjecture : ¬
     ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),
       G.chromaticNumber ≤ bicliquePartitionNumber G + 1 := by
@@ -98,7 +99,8 @@ and $\chi(G) \ge c\,k^{6/5}$.
 
 *Reference:* [HS12].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000175"]
 theorem alon_saks_seymour_conjecture.variants.huang_sudakov :
     ∃ c : ℝ, 0 < c ∧ ∀ k : ℕ, ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
       (G : SimpleGraph V), bicliquePartitionNumber G ≤ k ∧

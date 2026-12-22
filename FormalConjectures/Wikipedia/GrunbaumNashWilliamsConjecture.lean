@@ -73,7 +73,7 @@ theorem grunbaum_nash_williams_conjecture [Fintype V] [DecidableEq V] (G : Simpl
     (hG : G.IsKConnected 4) (hT : IsToroidal G) : G.IsHamiltonian := by
   sorry
 
-/-- A subgraph of a toroidal graph is toroidal. -/
+/-- A spanning subgraph of a toroidal graph is toroidal. -/
 @[category API, AMS 5]
 theorem IsToroidal.mono {G H : SimpleGraph V} (h : G ≤ H) (hH : IsToroidal H) :
     IsToroidal G := by
