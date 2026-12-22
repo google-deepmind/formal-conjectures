@@ -104,7 +104,8 @@ theorem erdos_643.variants.exact_t_ge_four :
 
 /-- The formula in `erdos_643.variants.exact_t_ge_four` holds for every $n\geq 2t+1$, with no
 "sufficiently large" [Ov26]. For $t=3$ it fails for infinitely many $n$ [Zh26]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000035&version=1"]
 theorem erdos_643.variants.exact_t_ge_four_all_n :
     ∀ t : ℕ, 4 ≤ t → ∀ n : ℕ, 2 * t + 1 ≤ n →
       Hypergraph.extremalNumber n t (fun H ↦ ¬ H.HasRepeatedDisjointUnion) =
