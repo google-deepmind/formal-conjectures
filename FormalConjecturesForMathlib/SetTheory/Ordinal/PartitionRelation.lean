@@ -159,3 +159,27 @@ theorem ordinalMultiColorRamsey_one_iff_ordinalCardinalRamsey
       have hne0 : col s(x, y) ≠ 0 := fun h0 => hadj.2 ⟨hne, h0⟩
       have key : ∀ c : Fin 2, c ≠ 0 → c = 1 := by decide
       rw [key _ hne0, Fin.succ_zero_eq_one]
+
+/-! ### Graph targets -/
+
+/-- The graph-target ordinal partition relation `α → (β, G)²`: for every red/blue colouring of the
+edges of the complete graph on `α`, either there is a red clique of order type `β`, or there is a
+blue copy of the graph `G`, that is, an injective map sending the edges of `G` to blue edges.
+
+This generalises `OrdinalCardinalRamsey`, replacing the blue clique of cardinality `c`, a blue copy
+of `K_c`, by a blue copy of an arbitrary graph `G`. -/
+def OrdinalGraphRamsey {W : Type*} (α β : Ordinal.{0}) (G : SimpleGraph W) : Prop :=
+  ∀ red blue : SimpleGraph α.ToType, IsCompl red blue →
+    (∃ s, red.IsClique s ∧ typeLT s = β) ∨
+    (∃ f : W → α.ToType, Function.Injective f ∧
+      ∀ a b, G.Adj a b → blue.Adj (f a) (f b))
+
+/-- A target graph with fewer edges makes the relation stronger: if every edge of `G'` is an edge
+of `G`, then a blue copy of `G` is also a blue copy of `G'`. -/
+theorem OrdinalGraphRamsey.mono {W : Type*} {α β : Ordinal.{0}} {G G' : SimpleGraph W}
+    (hG'G : ∀ a b, G'.Adj a b → G.Adj a b) (h : OrdinalGraphRamsey α β G) :
+    OrdinalGraphRamsey α β G' := by
+  intro red blue hcompl
+  rcases h red blue hcompl with hred | ⟨f, hf, hblue⟩
+  · exact Or.inl hred
+  · exact Or.inr ⟨f, hf, fun a b hab => hblue a b (hG'G a b hab)⟩
