@@ -260,7 +260,9 @@ $\mathbb{R}^3$ is $2n-2$. This was proved independently by Grünbaum, Heppes, an
 Straszewicz; see [Sw07, §1.2]. The restriction excludes the smaller sets, for
 which the formula exceeds the number of unordered pairs.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000088"]
 theorem erdos_223.variants.spatial :
     ∀ n : ℕ, 4 ≤ n → extremal 3 n = 2 * n - 2 := by
   sorry
@@ -270,7 +272,9 @@ For each fixed $d \geq 4$, writing $p = \lfloor d/2 \rfloor$, the maximum number
 of diameter pairs satisfies $M_d(n) = \frac{p-1}{2p}n^2 + o(n^2)$ as $n \to \infty$.
 Erdős proved this asymptotic formula; see [Sw07, §1.2].
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000088"]
 theorem erdos_223.variants.asymptotic :
     ∀ d : ℕ, 4 ≤ d →
       Filter.Tendsto (fun n : ℕ => (extremal d n : ℝ) / (n : ℝ) ^ 2)
