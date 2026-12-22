@@ -41,7 +41,9 @@ $$\lvert \mathcal{F}'\rvert \leq \lvert \{ A\in \mathcal{F} : x\in A\}\rvert.$$
 Chang, Liu and Liu proved this [CLL26].
 -/
 @[category research solved, question, AMS 5, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-17-000004"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-17-000004",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000050&version=1"]
 theorem erdos_701 : ∀ {X : Type} [Nonempty X] [Fintype X],
     ∀ (F : Set (Set X)), IsLowerSet F →
       ∃ x : X, ∀ᵉ (F' ⊆ F),
