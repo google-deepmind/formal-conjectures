@@ -64,11 +64,25 @@ Erdős proved (see for example [HaRo66]) that if $A$ is an infinite Sidon set th
 $$\liminf_{x\to \infty} \frac{\lvert A\cap [1,x]\rvert}{x^{1/2}}(\log x)^{1/2}\leq c$$
 for some constant $c>0$. See also `erdos_158.variants.isSidon'`.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000017"]
 theorem erdos_1191.variants.liminf_le {A : Set ℕ} (hAinf : A.Infinite) (hAsid : IsSidon A) :
     ∃ c > (0 : ℝ), liminf (fun x : ℕ ↦ ENNReal.ofReal
       ((A ∩ .Icc 1 x).ncard / (x : ℝ) ^ (1 / 2 : ℝ) * log x ^ (1 / 2 : ℝ))) atTop ≤
         ENNReal.ofReal c := by
+  sorry
+
+/--
+O'Bryant proved (arXiv:2606.28651) the explicit upper bound $2 / \sqrt{\log 2}$ on the scaled
+lower density of infinite Sidon sets.
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000017"]
+theorem erdos_1191.variants.liminf_le_two_div_sqrt_log_two {A : Set ℕ}
+    (hAinf : A.Infinite) (hAsid : IsSidon A) :
+    liminf (fun x : ℕ ↦ ENNReal.ofReal
+      ((A ∩ .Icc 1 x).ncard / (x : ℝ) ^ (1 / 2 : ℝ) * log x ^ (1 / 2 : ℝ))) atTop ≤
+        ENNReal.ofReal (2 / Real.sqrt (Real.log 2)) := by
   sorry
 
 end Erdos1191

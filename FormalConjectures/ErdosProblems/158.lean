@@ -94,4 +94,15 @@ theorem erdos_158.variants.isSidon {A : Set ℕ} (hAinf : A.Infinite) (hAsid : I
     simpa [Function.comp_def] using (tendsto_rpow_atTop (by linarith : 0 < 1 / (2 : ℝ))).comp
       (Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop)
 
+/-- O'Bryant's explicit $2 / \sqrt{\log 2}$ upper bound on the scaled lower density of infinite
+Sidon sets in `Erdos158` normalization. -/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000017"]
+theorem erdos_158.variants.isSidon_two_div_sqrt_log_two {A : Set ℕ}
+    (hAinf : A.Infinite) (hAsid : IsSidon A) :
+    liminf (fun N : ℕ ↦ ENNReal.ofReal
+      ((A ∩ .Iio N).ncard * (N : ℝ) ^ (- 1 / 2 : ℝ) * log N ^ (1 / 2 : ℝ))) atTop ≤
+        ENNReal.ofReal (2 / Real.sqrt (Real.log 2)) := by
+  sorry
+
 end Erdos158
