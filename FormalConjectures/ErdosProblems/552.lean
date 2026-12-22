@@ -87,7 +87,8 @@ $n \ge 2$. He states the bound as $n + \sqrt{n - 1} + 2$. This is the same bound
 $R(C_4, S_n)$ is an integer and $\lfloor \sqrt{n - 1} \rfloor + 1 = \lceil \sqrt{n} \rceil$ for
 $n \ge 1$. The bound fails for $n = 1$, since $R(C_4, S_1) = 4$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000119&version=1"]
 theorem erdos_552.variants.parsons_upper (n : ℕ) (hn : 2 ≤ n) :
     SimpleGraph.graphRamsey (SimpleGraph.cycleGraph 4)
         (completeBipartiteGraph (Fin 1) (Fin n)) ≤ n + ⌈Real.sqrt n⌉₊ + 1 := by
@@ -97,7 +98,8 @@ theorem erdos_552.variants.parsons_upper (n : ℕ) (hn : 2 ≤ n) :
 Parsons and Lawrence [Pa75, Theorem 2] proved that $R(C_4, S_{q^2}) = q^2 + q + 1$ for every
 prime power $q$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000119&version=1"]
 theorem erdos_552.variants.parsons_prime_power_sq (q : ℕ) (hq : IsPrimePow q) :
     SimpleGraph.graphRamsey (SimpleGraph.cycleGraph 4)
         (completeBipartiteGraph (Fin 1) (Fin (q ^ 2))) = q ^ 2 + q + 1 := by
