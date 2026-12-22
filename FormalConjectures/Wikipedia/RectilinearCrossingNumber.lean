@@ -203,7 +203,7 @@ theorem triangleWithInterior_nontrilinear : NonTrilinear (triangleWithInterior :
     rcases hz with rfl | rfl | rfl | rfl <;>
     first
     | exact absurd rfl hxy | exact absurd rfl hyz | exact absurd rfl hxz
-    | (apply not_collinear_of_cross; simp [pt]; try norm_num)
+    | (apply not_collinear_of_cross; simp [pt]; first | done | norm_num)
 
 
 /-- The interior point `(1, 1)` is the barycentre of the triangle. -/
@@ -384,7 +384,7 @@ theorem triangleWithTwoInterior_nontrilinear :
     rcases hz with rfl | rfl | rfl | rfl | rfl <;>
     first
     | exact absurd rfl hxy | exact absurd rfl hyz | exact absurd rfl hxz
-    | (apply not_collinear_of_cross; simp [pt]; try norm_num)
+    | (apply not_collinear_of_cross; simp [pt]; first | done | norm_num)
 
 
 /-- A four-element subset of a five-element set is the set with one element erased. -/
