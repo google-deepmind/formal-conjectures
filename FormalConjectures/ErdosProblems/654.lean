@@ -59,8 +59,12 @@ theorem erdos_654.parts.i :
 /--
 Let $f(n)$ be as in `erdos_654.parts.i`. Is it true that $f(n) > (\frac{1}{3}+c)n$ for some
 constant $c>0$ and all large $n$?
+
+Yes. The [Solved Conjectures project](https://github.com/1337isnot1337/solved-conjectures/pull/968)
+proved the stronger bound for the average over all pins, allowing arbitrary collinearities.
 -/
-@[category research open, question, AMS 52]
+@[category research solved, question, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000013&version=1"]
 theorem erdos_654.parts.ii :
     ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, ∀ A : Finset ℝ², #A = n → NoFourConcyclic A →
       ∃ x ∈ A, (1 / 3 + c) * (n : ℝ) < (distinctDistancesFrom A x : ℝ) := by
