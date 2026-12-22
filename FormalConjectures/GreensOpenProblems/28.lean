@@ -32,7 +32,8 @@ namespace Green28
 
 /-- True if a PMF on $\mathbb{Z}$ is uniformly distributed on its support. -/
 def IsUniformOnSupport (X : PMF ℤ) : Prop :=
-  ∃ (s : Finset ℤ) (hs : s.Nonempty), X = PMF.uniformOfFinset s hs
+  ∃ (s : Finset ℤ), s.Nonempty ∧
+    ∀ x, X x = if x ∈ s then (s.card : ENNReal)⁻¹ else 0
 
 /--
 The discrete convolution of two PMFs on $\mathbb{Z}$, representing the distribution of the sum of
