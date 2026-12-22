@@ -117,7 +117,8 @@ Wu and Yan [WuYa22] have proved, conditional on $\frac{1}{\log p}$ being linearl
 over $\mathbb{Q}$ for any finite collection of primes $p$ (itself a consequence of Schanuel's
 conjecture), that the set of $n$ for which $(a_n,L_n)>1$ has upper density $1$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000066"]
 theorem erdos_291.variants.wu_yan
     (h_indep : LinearIndependent ℚ (fun p : {p : ℕ // p.Prime} ↦ 1 / Real.log (p : ℝ))) :
     atTop.limsup (fun N : ℕ ↦
