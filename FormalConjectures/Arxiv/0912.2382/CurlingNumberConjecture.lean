@@ -63,8 +63,8 @@ theorem bddAbove_exponents (L : List ℤ) :
 /-- The curling number cannot exceed the length of the sequence, including the empty case. -/
 @[category API, AMS 11]
 theorem k_le_length (L : List ℤ) : k L ≤ L.length := by
-  apply csSup_le (show ∃ r : ℕ, ∃ X Y : List ℤ,
-    Y ≠ [] ∧ L = X ++ (List.replicate r Y).flatten from ⟨0, L, [0], by simp, by simp⟩)
+  apply csSup_le (s := {r : ℕ | ∃ X Y : List ℤ,
+    Y ≠ [] ∧ L = X ++ (List.replicate r Y).flatten}) ⟨0, L, [0], by simp, by simp⟩
   rintro r ⟨X, Y, hY, hL⟩
   exact exponent_le_length hY hL
 

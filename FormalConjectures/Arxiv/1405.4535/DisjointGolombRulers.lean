@@ -63,6 +63,28 @@ theorem member_card {I J : ℕ} {A : Finset ℕ} {R : Finset (Finset ℕ)}
     (h : IsDGRFamily I J A R) {r : Finset ℕ} (hr : r ∈ R) : r.card = J :=
   (h.2.1 r hr).2.1
 
+/-- The $I$ disjoint rulers use exactly $IJ$ distinct marks in the ambient set. -/
+@[category API, AMS 5 11 94]
+theorem IsDGRFamily.mul_le_card {I J : ℕ} {A : Finset ℕ} {R : Finset (Finset ℕ)}
+    (h : IsDGRFamily I J A R) : I * J ≤ A.card := by
+  have hd : (R : Set (Finset ℕ)).PairwiseDisjoint id :=
+    fun r hr s hs hrs => h.2.2 r hr s hs hrs
+  calc
+    I * J = ∑ _r ∈ R, J := by simp [h.1]
+    _ = ∑ r ∈ R, r.card := Finset.sum_congr rfl fun r hr => (member_card h hr).symm
+    _ = (R.biUnion id).card := (Finset.card_biUnion hd).symm
+    _ ≤ A.card := by
+      apply Finset.card_le_card
+      intro a ha
+      obtain ⟨r, hr, har⟩ := Finset.mem_biUnion.mp ha
+      exact (h.2.1 r hr).1 har
+
+/-- Two disjoint three-mark rulers attain the lower bound of six marks. -/
+@[category test, AMS 5 11 94]
+theorem two_three_mark_rulers :
+    IsDGRFamily 2 3 (Finset.Icc 1 6) {{1, 2, 4}, {3, 5, 6}} := by
+  decide
+
 /-- The familiar ruler $\{1,2,5,7\}$ has four distinct marks and unique differences. -/
 @[category test, AMS 5 11 94]
 theorem four_mark_ruler :
