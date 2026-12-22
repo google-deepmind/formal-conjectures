@@ -35,7 +35,9 @@ namespace Erdos697
 
 /-- For each $m$ and $\alpha$, the density of the set of integers which are divisible by
 some $d \equiv 1 \pmod{m}$ with $1 < d < \exp (m ^ \alpha)$ exists. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/ysf/lean-proofs/blob/91892476a309f373229a6058c90970dbb94041e5/LeanProofs/Erdos697DeltaLt.lean#L218"]
 theorem density_exists (m : ℕ) (α : ℝ) : ∃ δ, HasDensity
     {n : ℕ | ∃ d, d ≡ 1 [MOD m] ∧ (d : ℝ) ∈ Set.Ioo 1 (exp (m ^ α)) ∧ d ∣ n} δ := by
   sorry
@@ -59,7 +61,9 @@ theorem hasDensity_δ (m : ℕ) (α : ℝ) : HasDensity
 $lim_{m\rightarrow\infty} \delta (m, \alpha) = 0$ for $\alpha < 1$.
 At $m = 0$, both sides are 0, so the strict bound requires $m > 0$.
 #TODO: prove this theorem. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/ysf/lean-proofs/blob/91892476a309f373229a6058c90970dbb94041e5/LeanProofs/Erdos697DeltaLt.lean#L342"]
 theorem erdos_697.variants.delta_lt (m : ℕ) (α : ℝ) (hm : 0 < m) : δ m α < (m ^ α + 1) / m := by
   sorry
 

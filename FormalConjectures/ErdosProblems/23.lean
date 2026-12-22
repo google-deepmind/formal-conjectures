@@ -90,7 +90,9 @@ There exists a triangle-free graph on $25$ vertices such that at least $25$ edge
 removed to make it bipartite.  The balanced blow-up of $C_5$ with five parts of size $5$
 witnesses this.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ysf/lean-proofs/blob/91892476a309f373229a6058c90970dbb94041e5/LeanProofs/Erdos23N5Tight.lean#L128"]
 theorem erdos_23.variants.n5_tight :
     ∃ (G : SimpleGraph (Fin 25)), G.CliqueFree 3 ∧ ∀ (H : SimpleGraph (Fin 25)),
         H ≤ G → H.IsBipartite → 25 ≤ (G.edgeFinset \ H.edgeFinset).card := by

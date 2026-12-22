@@ -50,7 +50,9 @@ $4\text{-}8$, $4\text{-}9$, $5\text{-}9$, $6\text{-}7$, $6\text{-}8$ and $6\text
 $\alpha = 6$, $\max_v \mathrm{dist}_{\mathrm{even}}(v) = 5$ and
 $\mathrm{dist}_{\mathrm{avg}}(B, V) = 2$, so the right side is $5$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ysf/lean-proofs/blob/91892476a309f373229a6058c90970dbb94041e5/LeanProofs/WOWII107.lean#L189"]
 theorem conjecture107 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α]
       (G : SimpleGraph α) [DecidableRel G.Adj],
