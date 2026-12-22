@@ -45,7 +45,9 @@ $p(\overline{G})$ is the path covering number of the complement of $G$.
 
 The statement assumes $n \ge 2$: for the one-vertex graph both sides are $1$ and $4$.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ysf/lean-proofs/blob/450d1608529b00f832964bff4d8cc83130b4d703/LeanProofs/WOWII137.lean#L323"]
 theorem conjecture137 [Nontrivial α] (G : SimpleGraph α) (h : G.Connected) :
     (4 : ℝ) / Gᶜ.pathCoverNumber ≤ G.path := by
   sorry
