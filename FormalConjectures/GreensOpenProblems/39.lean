@@ -26,8 +26,6 @@ meta import Mathlib.Data.ZMod.Basic
 - [Gr24] [Green, Ben. "100 open problems." (2024).](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.39)
 - [BJR11] Bollobás, Béla, Svante Janson, and Oliver Riordan. "On covering by translates of a set."
   Random Structures & Algorithms 38.1‐2 (2011): 33-67.
-- [CJ26] [Lean disproof of `green_39`](https://conjectures.io/results/4c981fff-af7e-4fc8-bb2e-9fe13fd7f632)
-  (2026).
 - [LTS26] [Lean disproof of `green_39.variant_theta`](https://github.com/lefttosolve2/open-math-agents/blob/84b6f4f40baa9e9b39e53446c6418c48d20d7602/proofs/Green39.green_39.variant_theta.lean)
   (2026).
 -/
@@ -110,8 +108,7 @@ For every fixed $d > 0$, almost no set $A \subset \mathbb{Z}/p\mathbb{Z}$ with
 $|A| = \lfloor \sqrt{p} \rfloor$ covers $\mathbb{Z}/p\mathbb{Z}$ with
 $d \lfloor \sqrt{p} \rfloor$ translates. This answers `green_39` and its variants in the negative.
 
-The statement for every $d$ is proved in Lean as `GI.zc` in [LTS26], a file by jbasdekis7. An
-earlier Lean disproof of the case $d = 100$ is reported at [CJ26].
+The statement for every $d$ is proved in Lean as `GI.zc` in [LTS26], a file by jbasdekis7.
 -/
 @[category research solved, AMS 5 60]
 theorem green_39.variants.tendsto_zero (d : ℕ) (hd : 0 < d) :
