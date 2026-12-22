@@ -32,9 +32,13 @@ namespace Erdos137
 We say that $N$ is powerful if whenever $p\mid N$ we also have $p^2\mid N$.
 
 Let $k\geq 3$. Can the product of any $k$ consecutive positive integers ever be powerful?
+
+The answer is no. For every such product, some prime divides it exactly once.
+See [Xiru An's Lean proof](https://github.com/dawncx0825/jsp-000141-erdos-137/blob/440bfff66c97b0fa8dfd8b6299a359ba4e201a54/Lean/src/UpFinalSolution.lean#L14-L26).
 -/
-@[category research open, question, AMS 11]
-theorem erdos_137 : ∃ k ≥ 3, ∃ n, (∏ x ∈ Finset.Ioc n (n + k), x).Powerful := by
+@[category research solved, question, AMS 11]
+theorem erdos_137 :
+    ¬ ∃ k ≥ 3, ∃ n, (∏ x ∈ Finset.Ioc n (n + k), x).Powerful := by
   sorry
 
 /--
