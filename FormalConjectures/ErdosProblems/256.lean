@@ -73,7 +73,7 @@ theorem prodPoly_ne_zero {n : ℕ} (a : Fin n → ℕ) (ha : ∀ i, 1 ≤ a i) :
   have h0 : a i ≠ 0 := by
     have := ha i
     omega
-  simp [coeff_one, coeff_X_pow, h0.symm] at this
+  simp [coeff_X_pow, h0.symm] at this
 
 @[category API, AMS 11 30]
 theorem pow_X_sub_one_dvd_prodPoly {n : ℕ} (a : Fin n → ℕ) :

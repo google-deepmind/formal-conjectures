@@ -133,9 +133,8 @@ theorem counterexamplePositions_dist_vertices (ε : ℝ) :
       dist (counterexamplePositions ε 1) (counterexamplePositions ε 2) = Real.sqrt 3 ∧
       dist (counterexamplePositions ε 0) (counterexamplePositions ε 2) = Real.sqrt 3 := by
   refine ⟨?_, ?_, ?_⟩ <;>
-  · simp [counterexamplePositions, EuclideanSpace.dist_eq, Fin.sum_univ_three, Real.dist_eq,
+  · norm_num [counterexamplePositions, EuclideanSpace.dist_eq, Fin.sum_univ_three, Real.dist_eq,
       div_pow, Real.sq_sqrt]
-    try norm_num
 
 /-- The last two charges of the counterexample are placed symmetrically about the origin on the
 axis of the triangle, at distance $2|\varepsilon|$ from each other. -/

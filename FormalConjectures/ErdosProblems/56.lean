@@ -150,7 +150,7 @@ Is this the largest such set?  To avoid trivial counterexamples, we must insist 
 least the $k$th prime.
 -/
 @[category research solved, question, AMS 11, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/main/src/v4.24.0/ErdosProblems/Erdos56.lean"]
-theorem erdos_56 : ¬ ∀ᵉ (k > 0) (N ≥ (k-1).nth Nat.Prime),
+theorem erdos_56 : ¬ ∀ k > 0, ∀ N ≥ (k-1).nth Nat.Prime,
     (MaxWeaklyDivisible N k = (FirstPrimesMultiples N k).card) := by
   sorry
 
