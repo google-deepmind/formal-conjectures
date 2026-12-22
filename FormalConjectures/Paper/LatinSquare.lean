@@ -175,7 +175,7 @@ remaining odd $n \geq 3$ are covered by $0 < z_n < n!$, after decreasing $c_1$ a
 -/
 @[category research solved, question, AMS 5]
 theorem numTransversalsZn :
-      ∃ᵉ (c₁ > (0 : ℝ)) (c₂ < (1 : ℝ)) (_ : c₁ < c₂),
+      ∃ c₁ > (0 : ℝ), ∃ c₂ < (1 : ℝ), ∃ _ : c₁ < c₂,
       ∀ n ≥ 3, Odd n →
         (z n : ℝ) ∈ Set.Icc (c₁ ^ n * n.factorial) (c₂ ^ n * n.factorial) := by
   sorry
