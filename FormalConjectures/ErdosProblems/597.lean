@@ -36,24 +36,6 @@ open scoped Cardinal Ordinal
 namespace Erdos597
 
 /--
-The graph-target ordinal partition relation $\alpha \to (\beta, G)^2$: for every red/blue
-colouring of the edges of the complete graph on $\alpha$, either there is a red clique of
-order type $\beta$, or there is a blue copy of the graph $G$ (an injective map sending the
-edges of $G$ to blue edges).
-
-This generalises `OrdinalCardinalRamsey`, replacing the blue clique of cardinality $c$
-(i.e. a blue copy of $K_c$) by a blue copy of an arbitrary graph $G$.
-
-Will be moved to `FormalConjecturesForMathlib/SetTheory/Ordinal/PartitionRelation.lean`
-once the shared home for ordinal partition relations lands (see PR #4195).
--/
-def OrdinalGraphRamsey {W : Type*} (α β : Ordinal.{0}) (G : SimpleGraph W) : Prop :=
-  ∀ red blue : SimpleGraph α.ToType, IsCompl red blue →
-    (∃ s, red.IsClique s ∧ typeLT s = β) ∨
-    (∃ f : W → α.ToType, Function.Injective f ∧
-      ∀ a b, G.Adj a b → blue.Adj (f a) (f b))
-
-/--
 **Erdős Problem 597** [Er87]. Let $G$ be a graph on at most $\aleph_1$
 vertices which contains no $K_4$ and no $K_{\aleph_0,\aleph_0}$ (the complete bipartite
 graph with $\aleph_0$ vertices in each class). Is it true that
