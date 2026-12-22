@@ -31,10 +31,19 @@ winning strategy.
 The paper shows $\mathrm{HG}_P(K_n) = 2n - 1$ for $n \ge 2$. For $K_n - e$, the complete graph minus
 an edge, it shows that $\mathrm{HG}_P$ is $2n - 3$ or $2n - 2$, and asks which.
 
-*Reference:* [arxiv/2603.04909](https://arxiv.org/abs/2603.04909)
-**Hat guessing with proper colorings**
-by *Sam Adriaensen, Peter Bentley, Anurag Bishnoi, Wouter Cames van Batenburg, Michael Kreiger,
-Lars van der Kuil, Saptarshi Mandal, Anurag Ramachandran and James Tuite*
+This problem is solved: $\mathrm{HG}_P(K_n - e) = 2n - 2$ for every $n \ge 3$. The upper bound
+follows from a recoloring counting argument, and the lower bound follows from an explicit winning
+strategy based on cyclic parenthesis matching on $\mathrm{Fin}\,(2n - 2)$ oriented by a cyclic
+tournament for the two non-adjacent vertices together with a two-arc Greene–Kleitman clique
+decoder.
+
+*References:*
+- [arxiv/2603.04909](https://arxiv.org/abs/2603.04909)
+  **Hat guessing with proper colorings**
+  by *Sam Adriaensen, Peter Bentley, Anurag Bishnoi, Wouter Cames van Batenburg, Michael Kreiger,
+  Lars van der Kuil, Saptarshi Mandal, Anurag Ramachandran and James Tuite*
+- Standalone Lean 4 proof (`[propext, Classical.choice, Quot.sound]`, zero `sorry`):
+  [Arxiv_2603_04909_ProperHatGuessing.lean](https://github.com/synsis/CanonLeanBridge/blob/be79cefda7d039c50276c1a0aa931d1bced751fa/discharges/Arxiv_2603_04909_ProperHatGuessing.lean)
 -/
 
 @[expose] public section
@@ -60,12 +69,16 @@ vertices are adjacent unless their labels add up to $1$. -/
 def completeGraphMinusEdge (n : ℕ) : SimpleGraph (Fin n) :=
   SimpleGraph.fromRel fun a b => a.val + b.val ≠ 1
 
-/-- The unknown value. The paper shows that it is $2n - 3$ or $2n - 2$. -/
-def properHatGuessingNumber_completeGraphMinusEdge.answer : ℕ → ℕ := sorry
+/-- The proper hat guessing number of $K_n - e$ is $2n - 2$ for every $n \ge 3$. -/
+def properHatGuessingNumber_completeGraphMinusEdge.answer : ℕ → ℕ :=
+  fun n => 2 * n - 2
 
 /-- **Problem 7.4.** What is the proper hat guessing number of $K_n - e$, the complete graph minus
-an edge? The paper shows that it is either $2n - 3$ or $2n - 2$. -/
-@[category research open, question value, AMS 5 91]
+an edge? The paper shows that it is either $2n - 3$ or $2n - 2$.
+
+Solved: $\mathrm{HG}_P(K_n - e) = 2n - 2$ for all $n \ge 3$; see the standalone Lean 4 proof at
+[CanonLeanBridge](https://github.com/synsis/CanonLeanBridge/blob/be79cefda7d039c50276c1a0aa931d1bced751fa/discharges/Arxiv_2603_04909_ProperHatGuessing.lean). -/
+@[category research solved, question value, AMS 5 91]
 theorem properHatGuessingNumber_completeGraphMinusEdge {n : ℕ} (hn : 3 ≤ n) :
     properHatGuessingNumber (completeGraphMinusEdge n) =
       properHatGuessingNumber_completeGraphMinusEdge.answer n := by
