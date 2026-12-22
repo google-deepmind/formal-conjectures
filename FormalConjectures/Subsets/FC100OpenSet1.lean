@@ -227,6 +227,6 @@ end Subsets.FC100OpenSet1
 
 open Lean Meta ProblemAttributes in
 #eval verifyCategoryCounts Subsets.FC100OpenSet1.problems [
-  ("research open", 72),
-  ("research solved", 28)
+  ("research open", 71),
+  ("research solved", 29)
 ]
