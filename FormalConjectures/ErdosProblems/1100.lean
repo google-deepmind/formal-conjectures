@@ -173,7 +173,9 @@ There is equality $\tau_\perp(n)=\omega(n)$ for infinitely many $n$: Erdős and 
 note equality when $n=p_1\cdots p_k$ and $p_i>p_1\cdots p_{i-1}$ for $2\leq i\leq k$. Such $n$
 exist for every $k$, which we state.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000050"]
 theorem erdos_1100.variants.eq_omega (k : ℕ) :
     ∃ n : ℕ, Squarefree n ∧ ω n = k ∧ tauPerp n = k := by
   sorry
@@ -183,7 +185,8 @@ Erdős and Hall [ErHa78, Theorem 1, p. 480] prove, for all $\epsilon>0$ and suff
 $$\max_{n<x} \tau_\perp(n) > \exp((\log\log x)^{2-\epsilon}).$$
 We write the maximum as: some $n<x$ has $\tau_\perp(n)$ above the bound.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000011"]
 theorem erdos_1100.variants.erdos_hall : ∀ ε : ℝ, 0 < ε → ∀ᶠ x : ℝ in atTop,
     ∃ n : ℕ, (n : ℝ) < x ∧ Real.exp (Real.log (Real.log x) ^ (2 - ε)) < (tauPerp n : ℝ) := by
   sorry
@@ -195,7 +198,8 @@ $$\max_{n\leq x}\tau_\perp(n)\geq \exp\Bigl(\bigl((\log 2)^2+o(1)\bigr)
 We write $o(1)$ as an arbitrarily small $\delta>0$ and the maximum as: some $n\leq x$ has
 $\tau_\perp(n)$ above the bound.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000011"]
 theorem erdos_1100.variants.erdos_tenenbaum_max : ∀ δ : ℝ, 0 < δ → ∀ᶠ x : ℝ in atTop,
     ∃ n : ℕ, (n : ℝ) ≤ x ∧
       Real.exp (((Real.log 2) ^ 2 - δ) * Real.log x / (Real.log (Real.log x)) ^ 2) ≤
@@ -238,7 +242,8 @@ For squarefree $n$ with $\omega(n)=k$ the bound $f(n)\leq 3\tau(n)B_1^{\omega_1(
 $$g(k)\leq 3\left(3\cdot 2^{-2/3}\right)^k,$$
 and $3\cdot 2^{-2/3}=1.88988\ldots<2$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000011"]
 theorem erdos_1100.variants.erdos_tenenbaum_g (k : ℕ) :
     (g k : ℝ) ≤ 3 * (3 / (2 : ℝ) ^ ((2 : ℝ) / 3)) ^ k := by
   sorry

@@ -61,7 +61,8 @@ If $p$ is a prime with $(p/7) = 1$ and $p = x^2 + 7y^2$ with $x, y$ integers, th
 $\sum_{k=0}^{p-1} (-1)^k a(k) \equiv 4x^2 - 2p \pmod{p^2}$.
 - _Zhi-Wei Sun_, Jul 17 2010
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000038&version=1"]
 theorem conjecture1 (p : ℕ) [Fact p.Prime] (hp7 : p ≠ 7)
     (h_leg : letI : Fact (Nat.Prime 7) := ⟨by decide⟩; legendreSym 7 p = 1)
     (x y : ℤ) (h_sq : (p : ℤ) = x ^ 2 + 7 * y ^ 2) :
@@ -84,7 +85,8 @@ theorem conjecture2 (p : ℕ) [Fact p.Prime] (hp7 : p ≠ 7)
 $\sum_{k=0}^{n-1} (42k + 37) (-1)^k a(k) \equiv 0 \pmod n$ for all $n \ge 1$.
 - _Zhi-Wei Sun_, Jul 17 2010
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000039&version=1"]
 theorem conjecture3 (n : ℕ) (hn : 1 ≤ n) :
     (n : ℤ) ∣ ∑ k ∈ Finset.range n, ((42 * (k : ℤ) + 37) * (-1 : ℤ) ^ k * a k) := by
   sorry

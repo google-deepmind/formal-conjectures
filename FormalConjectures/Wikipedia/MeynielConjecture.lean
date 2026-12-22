@@ -137,7 +137,8 @@ as did Frieze, Krivelevich and Loh.
 
 *Reference:* [SS11].
 -/
-@[category research solved, AMS 5 91]
+@[category research solved, AMS 5 91, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000155"]
 theorem meyniel_conjecture.variants.scott_sudakov :
     ∃ f : ℕ → ℝ, Tendsto f atTop (nhds 0) ∧
       ∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.Connected →
@@ -154,7 +155,8 @@ dismantlable graphs.
 
 *Reference:* [NW83].
 -/
-@[category research solved, AMS 5 91]
+@[category research solved, AMS 5 91, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-22-000011&version=1"]
 theorem meyniel_conjecture.variants.tree {V : Type} [Fintype V] [Nonempty V]
     (G : SimpleGraph V) (hc : G.Connected) (ha : G.IsAcyclic) :
     copNumber G = 1 := by

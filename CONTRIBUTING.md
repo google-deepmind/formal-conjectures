@@ -82,10 +82,16 @@ This project follows
 
 5. **Mark a problem as solved.** If you become aware that a problem currently
    tagged `@[category research open]` has been solved, update its tag to
-   `@[category research solved]` and add a `@[formal_proof using <kind> at
-   "<url>"]` attribute pointing to the proof (formal or informal). See
-   [The `@[formal_proof]` attribute](#the-formal_proof-attribute) for the
-   accepted `<kind>` values.
+   `@[category research solved]` and cite the solution in its docstring.
+   This status change does not require a `formal_proof` attribute or a Palomar
+   entry. A Palomar entry is preferred when a formal proof is available;
+   the registry requirement applies only to `formal_proof` links, as described
+   [below](#the-formal_proof-attribute). Do not use `formal_proof` for an
+   informal solution.
+
+   If a Palomar entry for the problem is pending, open an issue (or update an
+   existing one) linking to the pending submission. Wait until the entry is
+   accepted before opening a status-change PR, to avoid redundant PRs.
 
 6. **Fix misformalisations.** PRs fixing incorrect formal statements and issues
    flagging problems are especially appreciated.
@@ -264,12 +270,20 @@ Use `@[formal_proof using <kind> at "link"]` where `<kind>` is one of:
 - `other_system` — formally proved in another formal system (Rocq, Isabelle,
   etc.).
 
-For a `research solved` problem, the link must point to a Palomar entry at
-`https://palomar-registry.org/entry.html?id=...`. The attribute checks the URL's
-shape, not whether the entry exists. This also applies to conditional formal proofs.
+For a `research solved` problem, new `formal_proof` links must point to a Palomar entry at
+`https://palomar-registry.org/entry.html?id=...`. This requirement applies only to
+`formal_proof` links; the `research solved` category alone does not require an entry.
+If no entry exists, submit one and wait for it to be accepted before adding the link.
+The attribute checks the URL's shape, not whether the entry exists. This also applies to
+conditional formal proofs.
 Existing proofs without a Palomar entry can disable this check for one declaration
 with `set_option linter.style.formal_proof_palomar false in` before its docstring.
 The other formal proof checks remain enabled.
+
+Do not replace an existing GitHub `formal_proof` link with a Palomar link. Add the Palomar
+`formal_proof` attribute in addition to it, and keep the declaration's existing
+`set_option linter.style.formal_proof_palomar false in` so the linter accepts the retained
+GitHub link.
 
 ```lean
 @[category research solved, AMS 11, formal_proof using lean4 at
@@ -293,6 +307,24 @@ Every statement must have at least one `AMS` subject tag.
 Within a Lean file, you can use the `#AMS` command to list all the possible
 values. To determine the subject associated to a tag in VS Code, you can hover
 over the number.
+
+## Statements using dependencies beyond Mathlib
+
+Prefer a simple statement using Mathlib in `FormalConjectures/` when it expresses the
+source faithfully. Use Frontier when an external library provides substantial definitions
+or theory needed for the statement.
+
+Put statements that use dependencies beyond Mathlib in `FormalConjecturesFrontier/`, following
+its [README](FormalConjecturesFrontier/README.md). This is a separate Lake library
+with the same statement attributes and linters as `FormalConjectures`.
+
+Tau Ceti is currently available. To propose a new dependency, open a
+[GitHub issue](https://github.com/google-deepmind/formal-conjectures/issues/new) or start a
+thread in the [Formal Conjectures Zulip channel](https://leanprover.zulipchat.com/#narrow/channel/524981-Formal-conjectures)
+to discuss it.
+
+Files in `FormalConjectures/` may import only standard libraries and the core FC
+libraries (`FormalConjectures`, `FormalConjecturesUtil`, and `FormalConjecturesForMathlib`).
 
 ## The `@[question]` attribute
 
