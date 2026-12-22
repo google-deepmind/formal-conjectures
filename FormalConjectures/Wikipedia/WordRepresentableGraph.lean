@@ -217,12 +217,10 @@ theorem IsKRepresentable.succ {G : SimpleGraph V} {k : ℕ}
       induction l with
       | nil => rfl
       | cons b t ih =>
-          rw [List.filter_cons]
           by_cases hpb : p b = true
-          · rw [if_pos hpb, List.count_cons, List.count_cons, ih]
+          · rw [List.filter_cons_of_pos hpb, List.count_cons, List.count_cons, ih]
           · have hba : b ≠ a := fun heq ↦ hpb (heq ▸ hpa)
-            rw [if_neg hpb, List.count_cons, ih]
-            simp [hba]
+            simp [hpb, ih, hba]
     change G.Adj x y ↔ ((w.dedup ++ w).filter p).IsChain (· ≠ ·)
     rw [hfilt, hrep x y hxy]
     constructor
@@ -295,15 +293,28 @@ theorem IsKRepresentable.comap {W : Type*} [DecidableEq W]
               have hne : a ≠ f u := fun heq ↦ by
                 have := (hg_some (v := a) (u := u)).mpr heq.symm
                 simp [hga] at this
-              rw [List.filterMap_cons_none hga, List.count_cons, ih]
-              simp [hne]
+              simp [hga, ih, hne]
           | some b =>
               have hfb : f b = a := hg_some.mp hga
-              rw [List.filterMap_cons_some hga, List.count_cons, List.count_cons, ih, ← hfb]
-              simp [hf.eq_iff]
+              subst hfb
+              simp [hga, List.count_cons, ih, hf.eq_iff]
     rw [hcount w, hw (f u)]
   · intro x y hxy
     have hfxy : f x ≠ f y := fun h ↦ hxy (hf h)
+    have hfilter_or_w : ∀ (l : List W) (u v : W),
+        l.filter (fun z ↦ decide (z = u) || decide (z = v)) =
+          l.filter (fun z ↦ z = u ∨ z = v) := by
+      intro l u v
+      apply List.filter_congr
+      intro z _
+      by_cases hz : z = u <;> by_cases hz' : z = v <;> simp [hz, hz']
+    have hfilter_or_v : ∀ (l : List V) (u v : V),
+        l.filter (fun z ↦ decide (z = u) || decide (z = v)) =
+          l.filter (fun z ↦ z = u ∨ z = v) := by
+      intro l u v
+      apply List.filter_congr
+      intro z _
+      by_cases hz : z = u <;> by_cases hz' : z = v <;> simp [hz, hz']
     have hmap : ∀ l : List V,
         ((l.filterMap g).filter fun z ↦ z = x ∨ z = y).map f =
           l.filter fun z ↦ z = f x ∨ z = f y := by
@@ -319,17 +330,20 @@ theorem IsKRepresentable.comap {W : Type*} [DecidableEq W]
               have hne_y : a ≠ f y := fun heq ↦ by
                 have := (hg_some (v := a) (u := y)).mpr heq.symm
                 simp [hga] at this
-              rw [List.filterMap_cons_none hga, List.filter_cons]
-              simp [hne_x, hne_y, ih]
+              simp [hga, hne_x, hne_y]
+              rw [hfilter_or_w, hfilter_or_v]
+              exact ih
           | some b =>
               have hfb : f b = a := hg_some.mp hga
-              rw [List.filterMap_cons_some hga, List.filter_cons, List.filter_cons]
+              subst hfb
               by_cases hb : b = x ∨ b = y
-              · rcases hb with rfl | rfl <;> simp [← hfb, ih]
-              · have ha : ¬(a = f x ∨ a = f y) := fun h ↦ hb <| by
-                  rcases h with h | h <;> [left; right] <;> exact hf (hfb.trans h)
+              · rcases hb with rfl | rfl <;> simp [hga] <;> rw [hfilter_or_w, hfilter_or_v] <;> exact ih
+              · have ha : ¬(f b = f x ∨ f b = f y) := fun h ↦ hb <| by
+                  rcases h with h | h <;> [left; right] <;> exact hf h
                 push Not at hb ha
-                simp [hb.1, hb.2, ha.1, ha.2, ih]
+                simp [hga, hb.1, hb.2, ha.1, ha.2]
+                rw [hfilter_or_w, hfilter_or_v]
+                exact ih
     have hchain_map : ∀ l : List W, (l.map f).IsChain (· ≠ ·) ↔ l.IsChain (· ≠ ·) := by
       intro l
       induction l with
@@ -366,7 +380,8 @@ theorem isKRepresentable_top [Fintype V] : IsKRepresentable (⊤ : SimpleGraph V
   · intro v
     exact List.count_eq_one_of_mem hnd (Finset.mem_toList.mpr (Finset.mem_univ v))
   · intro x y hxy
-    exact ⟨fun _ ↦ (hnd.filter _).isChain, fun _ ↦ SimpleGraph.top_adj.mpr hxy⟩
+    simp only [SimpleGraph.top_adj]
+    exact ⟨fun _ ↦ (hnd.filter _).isChain, fun _ ↦ hxy⟩
 
 /-- Sanity check: the path graph $P_3$ ($0 - 1 - 2$) is $2$-represented by
 $1\,0\,2\,1\,2\,0$ (middle vertex $1$). -/
