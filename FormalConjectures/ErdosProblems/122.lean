@@ -97,7 +97,8 @@ def Clusters (f : ℕ → ℕ) (F : ℕ → ℝ) : Prop :=
 /-- Erdős [Er97] reports clustering of $n+\omega(n)$, where $\omega$ counts distinct prime
 factors. For every $A,C>0$, arbitrarily large $u$ admit a width $h\ge A\log\log u$ with
 at least $Ch$ inputs. This follows from [EPS97, Theorem 1]. See also [Ho26]. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000106&version=1"]
 theorem erdos_122.variants.omega :
     Clusters (fun n : ℕ => n.primeFactors.card) (fun n : ℕ => Real.log (Real.log n)) := by
   sorry
@@ -105,7 +106,8 @@ theorem erdos_122.variants.omega :
 /-- Erdős [Er97] reports clustering of $n+\tau(n)$, where $\tau$ counts divisors.
 Using the scale chosen in [Ho26], for every $A,C>0$, arbitrarily large $u$ admit a width
 $h\ge A(\log u)^{\log 2}$ with at least $Ch$ inputs. See [Ho26] for a proof. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000106&version=1"]
 theorem erdos_122.variants.tau :
     Clusters (fun n : ℕ => n.divisors.card) (fun n : ℕ => Real.log n ^ Real.log 2) := by
   sorry
