@@ -94,7 +94,43 @@ theorem alon_tarsi (n : ℕ) (hn : Even n) (hpos : 0 < n) : numEven n ≠ numOdd
 rows changes the sign. -/
 @[category textbook, AMS 5]
 theorem alon_tarsi.variants.odd (n : ℕ) (hn : Odd n) (h1 : 1 < n) : numEven n = numOdd n := by
-  sorry
+  let i₀ : Fin n := ⟨0, by omega⟩
+  let i₁ : Fin n := ⟨1, h1⟩
+  have hne : i₀ ≠ i₁ := by simp [i₀, i₁, Fin.ext_iff]
+  let τ : Equiv.Perm (Fin n) := Equiv.swap i₀ i₁
+  have hτ : Equiv.Perm.sign τ = -1 := Equiv.Perm.sign_swap hne
+  let swapRows (L : LatinSquare n) : LatinSquare n :=
+    { mat := fun i j => L.mat (τ i) j
+      row_injective := fun i => L.row_injective (τ i)
+      col_injective := fun j => (L.col_injective j).comp τ.injective }
+  have hinv (L : LatinSquare n) : swapRows (swapRows L) = L := by
+    cases L
+    dsimp only [swapRows]
+    congr 1
+    funext i j
+    simp [τ]
+  have hrow (L : LatinSquare n) (i : Fin n) : rowPerm (swapRows L) i = rowPerm L (τ i) := by
+    ext j; rfl
+  have hcol (L : LatinSquare n) (j : Fin n) : colPerm (swapRows L) j = colPerm L j * τ := by
+    ext i; rfl
+  have hsign (L : LatinSquare n) : sign (swapRows L) = -sign L := by
+    have hr : ∏ i, Equiv.Perm.sign (rowPerm (swapRows L) i) =
+        ∏ i, Equiv.Perm.sign (rowPerm L i) := by
+      simpa [hrow] using Equiv.prod_comp τ (fun i => Equiv.Perm.sign (rowPerm L i))
+    have hc : ∏ j, Equiv.Perm.sign (colPerm (swapRows L) j) =
+        -∏ j, Equiv.Perm.sign (colPerm L j) := by
+      simp only [hcol, map_mul, hτ, Finset.prod_mul_distrib, Finset.prod_const,
+        Finset.card_univ, Fintype.card_fin]
+      ext
+      push_cast
+      rw [hn.neg_one_pow]
+      ring
+    simp [sign, hr, hc]
+  exact Nat.card_congr
+    { toFun := fun ⟨L, hL⟩ => ⟨swapRows L, by rw [hsign, hL]⟩
+      invFun := fun ⟨L, hL⟩ => ⟨swapRows L, by rw [hsign, hL, neg_neg]⟩
+      left_inv := fun ⟨L, _⟩ => Subtype.ext (hinv L)
+      right_inv := fun ⟨L, _⟩ => Subtype.ext (hinv L) }
 
 /-- For an odd prime $p$, $ELS(p + 1) - OLS(p + 1) \equiv (-1)^{(p+1)/2} p^2 \pmod{p^3}$ [Dr97],
 so the conjecture holds for $n = p + 1$. -/
