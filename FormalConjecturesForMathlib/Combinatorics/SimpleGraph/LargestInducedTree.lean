@@ -376,9 +376,9 @@ lemma IsTree.girth_add_one_le_card_of_two_leaves_of_two_adj
   have hxz : x ≠ z := fun hxz => hz (hxz ▸ hxs)
   have hyz : y ≠ z := fun hyz => hz (hyz ▸ hys)
   have hxnot : x ∉ c.support :=
-    hc.isTrail.not_mem_support_of_subsingleton_neighborSet hxz hxz hsubx
+    hc.isTrail.notMem_support_of_subsingleton_neighborSet hxz hxz hsubx
   have hynot : y ∉ c.support :=
-    hc.isTrail.not_mem_support_of_subsingleton_neighborSet hyz hyz hsuby
+    hc.isTrail.notMem_support_of_subsingleton_neighborSet hyz hyz hsuby
   have hqC : ∀ ⦃w : α⦄, w ∈ q.support → w ∈ c.support := by
     intro w hw
     have hwr : w ∈ r.support := by

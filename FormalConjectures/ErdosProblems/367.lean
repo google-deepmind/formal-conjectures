@@ -52,6 +52,22 @@ theorem erdos_367.parts.i : ∀ k : ℕ, 1 ≤ k →
   sorry
 
 /--
+The abc conjecture implies part (i): for every fixed $k \geq 1$,
+$\prod_{n \leq m < n+k} B_2(m) \ll n^{2+o(1)}$. Conditional on `ABC.abc`, by bounding the product by
+$n^{2+\varepsilon}$ for every $\varepsilon > 0$ with the argument of de Weger and van de Woestijne
+(1999, Prop. 3.3) and turning that bound into the $o(1)$ exponent.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000078&version=1"]
+theorem erdos_367.variants.parts_i_of_abc (habc : type_of% ABC.abc) :
+    ∀ k : ℕ, 1 ≤ k →
+    ∃ e : ℕ → ℝ,
+      e =o[atTop] (1 : ℕ → ℝ) ∧
+      ∀ᶠ n in atTop,
+        ((∏ m ∈ .Ico n (n + k), B 2 m : ℕ) : ℝ) ≤ (n : ℝ) ^ (2 + e n) := by
+  sorry
+
+/--
 Or perhaps even $\prod_{n \leq m < n+k} B_2(m) \ll_k n^2$?
 
 van Doorn notes in the comments that this fails for all $k \geq 3$.
