@@ -26,7 +26,7 @@ open ImportLinter
 set_option linter.style.imports true
 
 -- Elaborate a Tau Ceti declaration to check compatibility with the workspace pins.
-example (f : Fin 2 → ℕ) : Sym ℕ 2 := TauCeti.Sym.ofFn f
+example (f : Fin 2 → ℕ) : Sym ℕ 2 := Sym.ofFn f
 
 -- Standard valid import
 #guard_msgs in

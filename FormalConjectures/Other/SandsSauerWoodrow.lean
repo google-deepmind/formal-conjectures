@@ -105,12 +105,65 @@ theorem sands_sauer_woodrow.variants.shen {V : Type} [Fintype V] [Nonempty V] (G
     ∃ v, ∀ w, MonoReachable G c v w := by
   sorry
 
+namespace FourColours
+
+/-! The counterexample of [GR04] as drawn in Figura 2.13 of N. Sánchez Castro's thesis (UAEMex,
+2017), where arc `x → z` has no label and gets the only colour that works. Vertices `u, …, z` are
+`0, …, 5`, colours `1, …, 4` are `0, …, 3`, and each vertex `k` reaches all but `k - 1`. -/
+
+/-- The arcs `(a, b, i)`, meaning `a → b` with colour `i`. -/
+def arcs : List (Fin 6 × Fin 6 × Fin 4) := [(0, 1, 0), (0, 2, 2), (1, 2, 1), (1, 3, 3),
+  (1, 4, 0), (2, 3, 2), (2, 4, 3), (2, 5, 3), (3, 0, 0), (3, 4, 0), (3, 5, 3), (4, 0, 3),
+  (4, 5, 1), (5, 0, 2), (5, 1, 1)]
+
+/-- The witness tournament. -/
+def G : Digraph (Fin 6) where Adj a b := ∃ i, (a, b, i) ∈ arcs
+
+instance : DecidableRel G.Adj := fun a b => inferInstanceAs (Decidable (∃ i, (a, b, i) ∈ arcs))
+
+/-- The colour of the arc between `a` and `b`, in either direction. -/
+def col (a b : Fin 6) : Fin 4 :=
+  (arcs.find? fun e => (e.1, e.2.1) = (a, b) ∨ (e.1, e.2.1) = (b, a)).elim 0 (·.2.2)
+
+/-- Bit `w` of `reach v i` says that `v` reaches `w` along arcs of colour `i`. -/
+def reach : Fin 6 → Fin 4 → Nat := ![![19, 1, 13, 1], ![18, 6, 2, 42], ![4, 4, 12, 53],
+  ![27, 8, 8, 40], ![16, 54, 16, 17], ![32, 38, 45, 32]]
+
+@[category test, AMS 5]
+theorem isTournament : G.IsTournament := by
+  refine ⟨?_, ?_⟩ <;> unfold G <;> decide
+
+@[category test, AMS 5]
+theorem not_hasRainbowTriangle : ¬ HasRainbowTriangle G col := by
+  rintro ⟨x, y, z, -, -, -, h⟩
+  revert x y z h
+  decide
+
+@[category test, AMS 5]
+theorem not_monoReachable_pred (v : Fin 6) : ¬ MonoReachable G col v (v - 1) := by
+  rintro ⟨i, h⟩
+  have self : ∀ (v : Fin 6) i, (reach v i).testBit v := by decide
+  have pred : ∀ (v : Fin 6) i, (reach v i).testBit ↑(v - 1) = false := by decide
+  have closed : ∀ v i (a b : Fin 6), (reach v i).testBit a → G.Adj a b → col a b = i →
+      (reach v i).testBit b := by decide
+  have key : ∀ w, Relation.ReflTransGen (fun a b ↦ G.Adj a b ∧ col a b = i) v w →
+      (reach v i).testBit w := fun w hw => by
+    induction hw with
+    | refl => exact self v i
+    | tail _ hab ih => exact closed v i _ _ ih hab.1 hab.2
+  simpa [pred] using key _ h
+
+end FourColours
+
 /-- The analogue for four colours is false [GR04]. -/
 @[category research solved, AMS 5]
 theorem sands_sauer_woodrow.variants.four_colours :
     ¬ ∀ {V : Type} [Fintype V] [Nonempty V] (G : Digraph V) (c : V → V → Fin 4),
       G.IsTournament → ¬ HasRainbowTriangle G c → ∃ v, ∀ w, MonoReachable G c v w := by
-  sorry
+  intro h
+  obtain ⟨v, hv⟩ := h FourColours.G FourColours.col FourColours.isTournament
+    FourColours.not_hasRainbowTriangle
+  exact FourColours.not_monoReachable_pred v (hv (v - 1))
 
 /-- The answer is yes when every vertex meets arcs of at most two of the three colours [GR05],
 [GS09]. -/
