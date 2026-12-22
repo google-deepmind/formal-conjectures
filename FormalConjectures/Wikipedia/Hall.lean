@@ -79,8 +79,12 @@ theorem danilov (δ : ℝ) (h : δ > 0) : ¬ HallConjectureExp (2⁻¹ + δ) := 
 
 /--
 Weak form of Hall's conjecture: relax the exponent from $1/2$ to $1/2 - \varepsilon$.
+
+The weak form holds: Høystad gave a Lean proof, registered as
+[PALOMAR-2026-12-19-000152](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000152).
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000152"]
 theorem weak_hall_conjecture (ε : ℝ) (hε : ε > 0) : HallConjectureExp (2⁻¹ - ε) := by
   sorry
 
