@@ -35,6 +35,7 @@ $$
 
 *References:*
 - [Peter Kagey, Problem 13](https://peterkagey.com/problems/013/)
+- [Peter Kagey, My favorite sequences: A261865](https://peterkagey.com/blog/2021/05/my-favorite-sequences-a261865/)
 - [OEIS A261865](https://oeis.org/A261865)
 -/
 
@@ -60,7 +61,8 @@ noncomputable def predictedDensity (j : ℕ) : ℝ :=
 
 /--
 For every squarefree $j \geq 2$, the positive indices where $j$ is the least
-successful radicand have the predicted natural density.
+successful radicand have the predicted natural density. The bound $j \geq 2$ is necessary: the
+value $1$ never occurs, but the formula gives $1$ for $j = 1$.
 
 *Proof sketch.*
 1. For $s \geq 2$, a multiple of $\sqrt{s}$ lies in $(n, n + 1)$ if and only if the
