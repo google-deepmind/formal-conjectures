@@ -27,7 +27,8 @@ meta import Mathlib.Data.ZMod.Basic
 - [BJR11] Bollobás, Béla, Svante Janson, and Oliver Riordan. "On covering by translates of a set."
   Random Structures & Algorithms 38.1‐2 (2011): 33-67.
 - [LTS26] [Lean disproof of `green_39.variant_theta`](https://github.com/lefttosolve2/open-math-agents/blob/84b6f4f40baa9e9b39e53446c6418c48d20d7602/proofs/Green39.green_39.variant_theta.lean)
-  (2026).
+  (2026). Written by jbasdekis7 and shortened by Ciphore. Adapted from a proof by Jordan on
+  conjectures.io, with a bridge lemma by alecsphys.
 -/
 
 @[expose] public section
@@ -108,7 +109,7 @@ For every fixed $d > 0$, almost no set $A \subset \mathbb{Z}/p\mathbb{Z}$ with
 $|A| = \lfloor \sqrt{p} \rfloor$ covers $\mathbb{Z}/p\mathbb{Z}$ with
 $d \lfloor \sqrt{p} \rfloor$ translates. This answers `green_39` and its variants in the negative.
 
-The statement for every $d$ is proved in Lean as `GI.zc` in [LTS26], a file by jbasdekis7.
+This is proved in Lean in [LTS26]: apply `GI.zc` to `GC.Fx`, which proves its hypothesis `GI.CF`.
 -/
 @[category research solved, AMS 5 60]
 theorem green_39.variants.tendsto_zero (d : ℕ) (hd : 0 < d) :
