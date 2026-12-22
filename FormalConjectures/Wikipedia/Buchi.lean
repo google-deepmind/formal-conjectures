@@ -37,8 +37,12 @@ def IsBuchi (M : ℕ) : Prop :=
 **Büchi's problem**
 There exists a positive integer $M$ such that, for all integers $x$ and $a$,
 if $(x+n)^2 + a$ is a square for $M$ consecutive values of $n$, then $a = 0$.
+
+The answer is yes: Smith gave a Lean proof, registered as
+[PALOMAR-2026-12-19-000026](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000026).
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000026"]
 theorem buchi_problem :
     ∃ M : ℕ, 1 ≤ M ∧ IsBuchi M := by
   sorry
