@@ -44,7 +44,9 @@ where $L_s(G)$ is the maximum number of leaves of a spanning tree, $f_1(G)$ is t
 vertices of degree one, $R(v)$ is the set of vertices at distance $\operatorname{rad}(G)$ from
 $v$, and $E(R(v))$ is the set of edges with both ends in $R(v)$.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ysf/lean-proofs/blob/2198bb85fa2bc9aa65fcbb65386e79033b191510/LeanProofs/WOWII157.lean#L319"]
 theorem conjecture157 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected) :
     let R (v : α) := Finset.univ.filter fun w => (G.dist v w : ℕ∞) = G.radius
     let maxE := (Finset.univ.filter fun v => G.eccent v = G.radius).sup
