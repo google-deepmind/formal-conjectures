@@ -22,7 +22,8 @@ public import FormalConjecturesUtil
 
 The **Hilbert–Smith conjecture** states that a locally compact topological group acting
 continuously and faithfully on a connected finite-dimensional topological manifold must be a
-Lie group. It remains open in general; Pardon proved it for 3-manifolds in 2013.
+Lie group. Pardon proved it for 3-manifolds in 2013, and Perna gave a
+Lean proof of the general case, see `hilbert_smith_conjecture`.
 An equivalent formulation: no p-adic integer group `ℤ_[p]` can act faithfully on any
 connected finite-dimensional topological manifold.
 
@@ -84,8 +85,13 @@ theorem admitsLieGroupStructure_multiplicative_int :
   admitsLieGroupStructure_of_discreteTopology
 
 /-- **Hilbert–Smith conjecture**: every locally compact topological group acting continuously
-and faithfully on a connected finite-dimensional topological manifold is a Lie group. -/
-@[category research open, AMS 22 57 58]
+and faithfully on a connected finite-dimensional topological manifold is a Lie group.
+
+The conjecture holds: Perna gave a Lean proof, registered as
+[PALOMAR-2026-12-14-000055](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000055).
+-/
+@[category research solved, AMS 22 57 58, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000055"]
 theorem hilbert_smith_conjecture {X : Type*}
     [TopologicalSpace X] [T2Space X] [ConnectedSpace X]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) X]
