@@ -73,6 +73,30 @@ def IsPeriod (A : Set G) (v : G) : Prop :=
 def FullyPeriodic (A : Set G) : Prop :=
   ∃ P : AddSubgroup G, P.FiniteIndex ∧ ∀ v ∈ P, IsPeriod A v
 
+open scoped Classical in
+/-- A lattice tiling has exactly one contributing translate at each point. -/
+@[category API, AMS 5 52]
+theorem tiles_iff_sum_eq_one (F : Finset G) (A : Set G) :
+    Tiles F A ↔ ∀ t : G, (∑ a ∈ F, if t - a ∈ A then 1 else 0 : ℕ) = 1 := by
+  rw [Tiles, Function.bijective_iff_existsUnique]
+  refine forall_congr' fun t => ?_
+  simp only [Finset.sum_boole, Nat.cast_id, Finset.card_eq_one_iff_existsUnique,
+    Finset.mem_filter]
+  constructor
+  · rintro ⟨⟨a, b⟩, hab, hu⟩
+    change (a : G) + b = t at hab
+    refine ⟨a, ⟨a.2, by rw [← hab, add_sub_cancel_left]; exact b.2⟩, ?_⟩
+    rintro x ⟨hx, h⟩
+    exact congrArg (fun p : ↥F × A => (p.1 : G))
+      (hu (⟨x, hx⟩, ⟨t - x, h⟩) (add_sub_cancel _ _))
+  · rintro ⟨a, ⟨ha, h⟩, hu⟩
+    refine ⟨(⟨a, ha⟩, ⟨t - a, h⟩), add_sub_cancel _ _, ?_⟩
+    rintro ⟨x, y⟩ hxy
+    change (x : G) + y = t at hxy
+    have hy : t - x = (y : G) := by rw [← hxy, add_sub_cancel_left]
+    have hx := hu x ⟨x.2, hy.symm ▸ y.2⟩
+    exact Prod.ext (Subtype.ext hx) (Subtype.ext (by simpa only [hx] using hy.symm))
+
 end Lattice
 
 section Euclidean

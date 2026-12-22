@@ -75,7 +75,8 @@ Every tournament has a vertex whose second out-neighbourhood is at least as larg
 
 *References:* [DL95], [Fi96], [HT00].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000157"]
 theorem seymour_second_neighborhood_conjecture.variants.tournament
     {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] (D : Digraph V) [DecidableRel D.Adj]
     (hD : D.IsTournament) :
@@ -89,7 +90,8 @@ The conjecture holds for every oriented graph whose minimum out-degree is at mos
 
 *Reference:* [KL01].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000096"]
 theorem seymour_second_neighborhood_conjecture.variants.min_outdegree_le_six
     {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] (D : Digraph V) [DecidableRel D.Adj]
     (hD : IsOriented D) (hdeg : ∃ v, (outNeighbors D v).card ≤ 6) :
@@ -104,7 +106,8 @@ $\gamma = 0.657\ldots$ is the unique real root of $2x^3 + x^2 - 1 = 0$.
 
 *Reference:* [CSY03].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000096"]
 theorem seymour_second_neighborhood_conjecture.variants.chen_shen_yuster
     {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] (D : Digraph V) [DecidableRel D.Adj]
     (hD : IsOriented D) (γ : ℝ) (hγ : 2 * γ ^ 3 + γ ^ 2 - 1 = 0) (hγ₀ : 0 < γ) :
