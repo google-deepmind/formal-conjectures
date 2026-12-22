@@ -29,8 +29,8 @@ $\gcd(n, k) = 1$.
 
 Chung studies $\gcd B_1(n)$. Xiao et al. proved that the gcd over the whole central band is $p$.
 Chung proves that for odd $n$ and for all sufficiently large $n$, the prime divisors of
-$\gcd B_1(n)$ are $p$ and the prime divisors of $n$. The paper leaves three conjectures open, stated
-below.
+$\gcd B_1(n)$ are $p$ and the prime divisors of $n$. Section 5 poses three conjectures.
+The second has since been refuted.
 
 *Reference:* [arxiv/2612.11603](https://arxiv.org/abs/2612.11603)
 **On the greatest common divisor of central binomial coefficients with coprime lower and upper
@@ -71,13 +71,14 @@ theorem largest_prime_power_gt_soule (n : ℕ) (hn : 2 ≤ n) (q s : ℕ) (hq : 
     soule n < q ^ s := by
   sorry
 
-/--
-For every odd $n > 2$ that is not a prime power, $\gcd B_1(n) = n \cdot p$.
-The paper checks this for all odd $n \le 20000$.
--/
-@[category research open, AMS 11]
-theorem gcdCoprimeBand_odd (n : ℕ) (hn : 2 < n) (hodd : Odd n) (hpp : ¬ IsPrimePow n) :
-    gcdCoprimeBand n = n * distinguishedPrime n := by
+/-- Chung's Conjecture 5.2 fails at $n = 3^{21} + 3^6 + 3$. The trureturing
+[counterexample](https://www.trureturing.org/research/chung-2026-central-binomial-gcd-conjecture-5-2/)
+shows that $9$ divides every binomial coefficient in the coprime band but does not divide
+$n \cdot p$. -/
+@[category research solved, AMS 11]
+theorem gcdCoprimeBand_odd :
+    ¬ ∀ n : ℕ, 2 < n → Odd n → ¬ IsPrimePow n →
+      gcdCoprimeBand n = n * distinguishedPrime n := by
   sorry
 
 /--
