@@ -94,10 +94,15 @@ subgraphs all graphs with chromatic number $4$ with sufficiently large girth.
 We state this for finite graphs $H$. The girth bound $g$ may depend on $G$. Since there are
 finite graphs with chromatic number $4$ and arbitrarily large girth, a positive answer implies
 a positive answer to `erdos_62`.
+
+The answer is no: Brown gave a Lean proof, registered as
+[PALOMAR-2026-12-21-000072](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000072).
 -/
-@[category research open, AMS 3 5, question]
+@[category research solved, AMS 3 5, question,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000072"]
 theorem erdos_62.variants.large_girth :
-    ∀ (V : Type) (G : SimpleGraph V), G.chromaticCardinal = ℵ_ 1 →
+    ¬ ∀ (V : Type) (G : SimpleGraph V), G.chromaticCardinal = ℵ_ 1 →
         ∃ g : ℕ, ∀ (W : Type) [Finite W] (H : SimpleGraph W),
           H.chromaticCardinal = 4 → g ≤ H.girth → H ⊑ G := by
   sorry
