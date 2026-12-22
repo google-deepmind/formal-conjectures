@@ -120,8 +120,8 @@ class CompactSimpleLieGroup (G : Type*) [TopologicalSpace G] [Group G] : Prop ex
       an exponential map generating 1-parameter subgroups that is a genuine local homeomorphism at the origin with
       continuous local inverse $\log$, and an adjoint representation whose infinitesimal generator recovers the Lie bracket. -/
   has_lie_algebra :
-    ∃ (Lie : Type) (_ : LieRing Lie) (_ : LieAlgebra ℝ Lie) (_ : FiniteDimensional ℝ Lie)
-      (_ : NormedAddCommGroup Lie) (_ : NormedSpace ℝ Lie) (_ : ContinuousSMul ℝ Lie)
+    ∃ (Lie : Type) (LR : LieRing Lie) (LA : LieAlgebra ℝ Lie) (_ : FiniteDimensional ℝ Lie)
+      (NAG : NormedAddCommGroup Lie) (_ : NormedSpace ℝ Lie) (_ : ContinuousSMul ℝ Lie)
       (adjoint_action : G → Lie →ₗ[ℝ] Lie)
       (exp : Lie → G) (log : G → Lie),
       1 < Module.finrank ℝ Lie ∧
@@ -132,6 +132,14 @@ class CompactSimpleLieGroup (G : Type*) [TopologicalSpace G] [Group G] : Prop ex
       (∀ (g : G) (X Y : Lie), adjoint_action g ⁅X, Y⁆ = ⁅adjoint_action g X, adjoint_action g Y⁆) ∧
       (∀ (g : G) (X : Lie), exp (adjoint_action g X) = g * exp X * g⁻¹) ∧
       (∀ X Y : Lie, HasDerivAt (fun t : ℝ => adjoint_action (exp (t • X)) Y) ⁅X, Y⁆ 0) ∧
+      -- Coherence of the bundled Lie ring with the bundled normed group: the parent
+      -- additive structures agree, and the bracket is real-bilinear for the normed
+      -- space's scalar multiplication. Automatic for every actual Lie algebra; without
+      -- it the bracket's bilinearity in the carrier's vector-space structure is not
+      -- derivable from the bundled data.
+      (∀ X Y : Lie, LR.toAddCommGroup.add X Y = NAG.toAddCommGroup.add X Y) ∧
+      (∀ (t : ℝ) (X Y : Lie), ⁅X, t • Y⁆ = t • ⁅X, Y⁆) ∧
+      (∀ (t : ℝ) (X Y : Lie), ⁅t • X, Y⁆ = t • ⁅X, Y⁆) ∧
       ∃ (U : Set Lie) (V : Set G),
         IsOpen U ∧ (0 : Lie) ∈ U ∧ IsOpen V ∧ (1 : G) ∈ V ∧
         Set.BijOn exp U V ∧ ContinuousOn log V ∧
@@ -217,7 +225,8 @@ instance (priority := high) sun_isTopologicalGroup (N : ℕ) :
 /-- Standard Lie-theoretic theorem: For every $N \ge 2$, the special unitary group $\mathrm{SU}(N)$
 is a compact, connected, non-abelian simple Lie group with finite center $\mathbb{Z}/N\mathbb{Z}$,
 Lie algebra $\mathfrak{su}(N)$, and trace character of dimension $N \ge 2$. -/
-@[category textbook, AMS 22]
+@[category textbook, AMS 22, formal_proof using lean4 at
+  "https://github.com/umpolungfish/yang-mills-lean4/blob/4c238261d89737540f0b0eedbbdce636e2bb0daf/Judge/DeepMindSUNCompact.lean#L2700-L2713"]
 theorem sun_compactSimpleLieGroup (N : ℕ) [Fact (2 ≤ N)] :
     CompactSimpleLieGroup (SUN N) := by
   sorry
@@ -614,18 +623,17 @@ structure CurvaturePolynomialAlgebra (G : Type*) [TopologicalSpace G] [Group G]
       in `Poly` (Jaffe–Witten §4, p. 6). -/
   inv_contract :
     ∀ (m : ℕ) (T : MultilinearMap ℝ (fun _ : Fin m => Lie) ℝ),
-      (∀ (g : G) (v : Fin m → Lie), T (fun k => adjoint_action g (v k)) = T v) →
       MultilinearMap ℂ (fun _ : Fin m => LiePoly) Poly
   inv_contract_gauge_invariant :
     ∀ (m : ℕ) (T : MultilinearMap ℝ (fun _ : Fin m => Lie) ℝ)
       (hT : ∀ (g : G) (v : Fin m → Lie), T (fun k => adjoint_action g (v k)) = T v)
       (g : G) (Φ : Fin m → LiePoly),
-      inv_contract m T hT (fun k => gauge_action g (Φ k)) = inv_contract m T hT Φ
+      inv_contract m T (fun k => gauge_action g (Φ k)) = inv_contract m T Φ
   inv_contract_ad_invariant :
     ∀ (m : ℕ) (T : MultilinearMap ℝ (fun _ : Fin m => Lie) ℝ)
       (hT : ∀ (g : G) (v : Fin m → Lie), T (fun k => adjoint_action g (v k)) = T v)
       (A : LiePoly) (Φ : Fin m → LiePoly),
-      ∑ k : Fin m, inv_contract m T hT (Function.update Φ k ⁅A, Φ k⁆) = 0
+      ∑ k : Fin m, inv_contract m T (Function.update Φ k ⁅A, Φ k⁆) = 0
 
   /-- Exact classical identification of `F`, `covDeriv`, `⁅·, ·⁆`, `trace_pair`, and `inv_contract`
       with the connection differential-polynomial algebra `CoordPoly` and $(\mathrm{Lie}(G), \mathrm{lie\_inner})$
@@ -634,7 +642,7 @@ structure CurvaturePolynomialAlgebra (G : Type*) [TopologicalSpace G] [Group G]
       2. `covDeriv μ Φ` has coordinate components $\partial_\mu \Phi + [A_\mu, \Phi]$,
       3. `⁅Φ, Ψ⁆` has coordinate components given by the Lie bracket on `Lie`,
       4. `trace_pair Φ Ψ` is the metric contraction $\sum_{i,j} \langle B_i, B_j \rangle_{\mathfrak{g}} \Phi^{B_i} \Psi^{B_j} = \sum_i \Phi^{B_i} \Psi^{B_i}$, and
-      5. `inv_contract m T hT Φ` is the multilinear invariant tensor contraction
+      5. `inv_contract m T Φ` is the multilinear invariant tensor contraction
          $\sum_{i_1, \dots, i_m} T(B_{i_1}, \dots, B_{i_m}) \prod_{k=1}^m \Phi_k^{B_{i_k}}$. -/
   F_and_trace_from_Lie : ∃ (d : ℕ) (B : Fin d → Lie),
     0 < d ∧
@@ -661,7 +669,7 @@ structure CurvaturePolynomialAlgebra (G : Type*) [TopologicalSpace G] [Group G]
     (∀ (m : ℕ) (T : MultilinearMap ℝ (fun _ : Fin m => Lie) ℝ)
        (hT : ∀ (g : G) (v : Fin m → Lie), T (fun k => adjoint_action g (v k)) = T v)
        (Φ : Fin m → LiePoly),
-      poly_to_coord (inv_contract m T hT Φ) =
+      poly_to_coord (inv_contract m T Φ) =
         ∑ idx : Fin m → Fin d,
           ((T (fun k => B (idx k)) : ℝ) : ℂ) • ∏ k : Fin m, lie_comp (Φ k) (B (idx k)))
   trace_pair_dim_le : ∀ X Y : LiePoly,
@@ -672,14 +680,14 @@ structure CurvaturePolynomialAlgebra (G : Type*) [TopologicalSpace G] [Group G]
     ∀ (m : ℕ) (T : MultilinearMap ℝ (fun _ : Fin m => Lie) ℝ)
       (hT : ∀ (g : G) (v : Fin m → Lie), T (fun k => adjoint_action g (v k)) = T v)
       (Φ : Fin m → LiePoly),
-      classicalDim (inv_contract m T hT Φ) ≤ ∑ k : Fin m, classicalDimLie (Φ k)
+      classicalDim (inv_contract m T Φ) ≤ ∑ k : Fin m, classicalDimLie (Φ k)
   inv_contract_F_dim :
     ∀ (m : ℕ) (T : MultilinearMap ℝ (fun _ : Fin m => Lie) ℝ)
       (hT : ∀ (g : G) (v : Fin m → Lie), T (fun k => adjoint_action g (v k)) = T v)
       (μ ν : Fin m → Fin 4),
       (∀ k : Fin m, μ k ≠ ν k) →
-      inv_contract m T hT (fun k => F (μ k) (ν k)) ≠ 0 →
-      classicalDim (inv_contract m T hT (fun k => F (μ k) (ν k))) = 2 * m
+      inv_contract m T (fun k => F (μ k) (ν k)) ≠ 0 →
+      classicalDim (inv_contract m T (fun k => F (μ k) (ν k))) = 2 * m
   /-- The invariant observable algebra `Poly` is generated as a `ℂ`-algebra by the quadratic
       trace pairings `trace_pair` and the higher $\mathrm{Ad}(G)$-invariant multilinear
       contractions `inv_contract` -/
@@ -689,7 +697,7 @@ structure CurvaturePolynomialAlgebra (G : Type*) [TopologicalSpace G] [Group G]
     (∀ (m : ℕ) (T : MultilinearMap ℝ (fun _ : Fin m => Lie) ℝ)
        (hT : ∀ (g : G) (v : Fin m → Lie), T (fun k => adjoint_action g (v k)) = T v)
        (Φ : Fin m → LiePoly),
-       inv_contract m T hT Φ ∈ S) →
+       inv_contract m T Φ ∈ S) →
     (∀ P Q : Poly, P ∈ S → Q ∈ S → P * Q ∈ S) →
     S = ⊤
 
@@ -727,15 +735,15 @@ structure CurvaturePolynomialAlgebra (G : Type*) [TopologicalSpace G] [Group G]
     ∀ (R : Matrix (Fin 4) (Fin 4) ℝ) (m : ℕ) (T : MultilinearMap ℝ (fun _ : Fin m => Lie) ℝ)
       (hT : ∀ (g : G) (v : Fin m → Lie), T (fun k => adjoint_action g (v k)) = T v)
       (Φ : Fin m → LiePoly),
-      transform R (inv_contract m T hT Φ) = inv_contract m T hT (fun k => transformLie R (Φ k))
+      transform R (inv_contract m T Φ) = inv_contract m T (fun k => transformLie R (Φ k))
   transform_dim : ∀ (R : Matrix (Fin 4) (Fin 4) ℝ) (P : Poly),
     classicalDim (transform R P) ≤ classicalDim P
   conj_inv_contract_F :
     ∀ (m : ℕ) (T : MultilinearMap ℝ (fun _ : Fin m => Lie) ℝ)
       (hT : ∀ (g : G) (v : Fin m → Lie), T (fun k => adjoint_action g (v k)) = T v)
       (μ ν : Fin m → Fin 4),
-      conj (inv_contract m T hT (fun k => F (μ k) (ν k))) =
-        inv_contract m T hT (fun k => F (μ k) (ν k))
+      conj (inv_contract m T (fun k => F (μ k) (ν k))) =
+        inv_contract m T (fun k => F (μ k) (ν k))
 
   /-- Distinguished scalar Lagrangian density $\mathrm{Tr}(F_{\mu\nu} F^{\mu\nu})$ of scaling dimension $4$ -/
   tr_F_sq : Poly
@@ -1413,6 +1421,23 @@ structure OsterwalderSchraderYangMills (G : Type*) [TopologicalSpace G] [Group G
             schwinger 1 ![opP_conj] ![scale • x] * schwinger 1 ![opP] ![0]).re)
         (nhdsWithin 0 (Set.Ioi 0))
         (nhds (c_P / (‖x‖ ^ (2 * d))))
+
+  /-- (OS0') Label Nondegeneracy: every nonzero classical curvature polynomial is detected by
+      the Euclidean Schwinger data through some Schwartz test function. This is the faithfulness
+      input of the reconstruction: without it, a record whose correlations vanish identically on
+      the insertion label `.localCurv P` satisfies every other clause while forcing the
+      reconstructed operator `O_P` to be null (its inner products against the dense GNS span are
+      pinned by the Gram identity, and a Hilbert vector with vanishing pairing on a dense set is
+      zero), contradicting `smeared_field_non_trivial`. The smeared 1-point formulation is the
+      usable one: `schwinger` is an arbitrary function, so a nonzero pointwise value can still
+      pair to zero against every Schwartz test function, whereas the smeared 1-point functional
+      is exactly what the reconstructed field pairs against the vacuum
+      (`⟪Ω, O_P(f) Ω⟫ = schwinger_smeared 1 ![.localCurv P] ![f]` along clause [5] with the
+      empty configuration). -/
+  os_label_nondegenerate :
+    ∀ (P : Curv.Poly), P ≠ 0 →
+      ∃ f : SchwartzMap EuclideanSpace4 ℂ,
+        schwinger_smeared 1 ![.localCurv P] ![f] ≠ 0
 
 /-- **Osterwalder–Schrader Reconstruction Theorem** (OS I, 1973; OS II, 1975, pp. 282, 287):
 Any Euclidean Yang–Mills theory `os : OsterwalderSchraderYangMills G Curv` satisfying the
