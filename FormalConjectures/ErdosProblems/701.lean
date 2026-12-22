@@ -44,7 +44,7 @@ Chang, Liu and Liu proved this [CLL26].
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-17-000004"]
 theorem erdos_701 : ∀ {X : Type} [Nonempty X] [Fintype X],
     ∀ (F : Set (Set X)), IsLowerSet F →
-      ∃ x : X, ∀ᵉ (F' ⊆ F),
+      ∃ x : X, ∀ F' ⊆ F,
         F'.Intersecting →
           (#F' ≤ #{ A : Set X | A ∈ F ∧ x ∈ A }) := by
   sorry

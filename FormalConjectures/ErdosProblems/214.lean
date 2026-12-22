@@ -95,7 +95,8 @@ theorem erdos_214.variants.juhasz_twelve_points : ¬ HasRedCopies 12 := by
 /--
 The upper bound was improved further by Csizmadia and Tóth [CsTo94] to $k\leq 7$.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_214.variants.csizmadia_toth : ¬ HasRedCopies 8 := by
   sorry
 
