@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Kagey Problem 13
@@ -32,20 +33,14 @@ $$
 \left(1 - \frac{1}{\sqrt{s}}\right).
 $$
 
-The proof converts the interval-hitting conditions into terminal arcs for a
-finite torus rotation. Rational independence of the reciprocal square roots
-and multidimensional Weyl equidistribution then reduce the density to the Haar
-measure of the corresponding terminal box.
-
 *References:*
 - [Peter Kagey, Problem 13](https://peterkagey.com/problems/013/)
 - [OEIS A261865](https://oeis.org/A261865)
 -/
 
-open Filter
-open scoped BigOperators
+@[expose] public section
 
-namespace OeisA261865
+namespace KageyProblems13
 
 /-- A positive integer multiple of $\sqrt{k}$ lies strictly in $(n, n + 1)$. -/
 def Hits (k n : ℕ) : Prop :=
@@ -66,12 +61,26 @@ noncomputable def predictedDensity (j : ℕ) : ℝ :=
 /--
 For every squarefree $j \geq 2$, the positive indices where $j$ is the least
 successful radicand have the predicted natural density.
+
+*Proof sketch.*
+1. For $s \geq 2$, a multiple of $\sqrt{s}$ lies in $(n, n + 1)$ if and only if the
+   fractional part of $n / \sqrt{s}$ exceeds $1 - 1 / \sqrt{s}$.
+2. The radicand $1$ never succeeds. If $c^2 s$ succeeds at $n$, then so does $s$. So $j$ is the
+   least successful radicand if and only if $j$ succeeds and every squarefree $s$ with
+   $2 \leq s < j$ fails.
+3. The numbers $1$ and $1 / \sqrt{s}$, for squarefree $s$ with $2 \leq s \leq j$, are linearly
+   independent over $\mathbb{Q}$. By Weyl's criterion, the vectors $(n / \sqrt{s})_s$ are
+   equidistributed modulo $1$.
+4. The conditions in step 2 define a box with boundary of measure zero. Its side length is
+   $1 / \sqrt{j}$ in coordinate $j$ and $1 - 1 / \sqrt{s}$ in each coordinate $s < j$. The
+   density is the volume of the box, which is the product of these lengths.
+
+Solved by Dominic Dabish, with a
+[Lean proof](https://github.com/DomTheDeveloper/formal-conjectures/blob/796f5e8919a844d78e8bb683d1974e118aa263ee/FormalConjectures/OEIS/261865FinalAudit.lean).
 -/
-@[category research solved, AMS 11,
-  formal_proof using lean4 at
-    "https://github.com/DomTheDeveloper/formal-conjectures/blob/796f5e8919a844d78e8bb683d1974e118aa263ee/FormalConjectures/OEIS/261865FinalAudit.lean"]
+@[category research solved, AMS 11]
 theorem density_formula (j : ℕ) (hj : 2 ≤ j) (hsq : Squarefree j) :
     {n : ℕ | 0 < n ∧ IsValue n j}.HasDensity (predictedDensity j) := by
   sorry
 
-end OeisA261865
+end KageyProblems13
