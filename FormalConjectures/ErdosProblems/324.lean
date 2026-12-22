@@ -32,8 +32,12 @@ namespace Erdos324
 /--
 Does there exist a polynomial $f(x)\in\mathbb{Z}[x]$ such that all the sums $f(a)+f(b)$ with
 $a < b$ nonnegative integers are distinct?
+
+The answer is yes: Guillabert gave a Lean proof, registered as
+[PALOMAR-2026-12-09-000013](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000013).
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000013"]
 theorem erdos_324 :
     ∃ f : ℤ[X], {(a, b) : ℕ × ℕ | a < b}.InjOn fun (a, b) => f.eval (a : ℤ) + f.eval (b : ℤ) := by
   sorry
