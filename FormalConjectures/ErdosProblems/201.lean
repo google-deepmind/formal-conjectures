@@ -118,7 +118,7 @@ theorem isAPOfLength_triple {a b c : ℤ} (hab : a ≠ b) (h : a + c = b + b) :
     · rintro ⟨i, hi, hz⟩
       have hi' : i < 3 := by exact_mod_cast hi
       interval_cases i <;> simp_all
-      all_goals omega
+      omega
 
 /-- The repository's $3$-term AP-free predicate agrees with Mathlib's `ThreeAPFree`. -/
 @[category API, AMS 5 11]

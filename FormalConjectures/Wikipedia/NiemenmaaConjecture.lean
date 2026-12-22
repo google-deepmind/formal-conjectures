@@ -216,7 +216,8 @@ theorem niemenmaa_finite_nilpotent_inner_mapping
 $\operatorname{Inn}(Q)$ is abelian and whose central nilpotency class is $3$ (class at most $3$,
 not at most $2$). Wikipedia defines "Csörgő type" via class $\ge 3$ citing Csörgő's 2004 preprint;
 finiteness and exact class $3$ come from Csörgő's published construction (2007). -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000291"]
 theorem csorgo_abelian_inner_mapping_class_three :
     ∃ (Q : Type) (_ : Finite Q) (_ : Mul Q) (_ : One Q) (hQ : IsLoop Q),
       (∀ σ τ : loopInnGroup Q hQ, σ * τ = τ * σ) ∧

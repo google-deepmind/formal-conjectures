@@ -116,7 +116,7 @@ theorem valuation_tendsto_iff {p : ℕ} (hp : p.Prime) (u : ℕ → ℕ) :
       ∀ K : ℕ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n → p ^ K ∣ partialSum u n := by
   let : Fact p.Prime := ⟨hp⟩
   rw [tendsto_atTop_atTop]
-  simp only [padicValNat_dvd_iff_le (Nat.ne_of_gt (partialSum_pos u _))]
+  simp only [Nat.padicValNat_def, multiplicity_dvd_iff_le (Nat.ne_of_gt (partialSum_pos u _))]
 
 /-- For every prime $p$, the maximum exponent tends to infinity as the start tends to infinity. -/
 @[category textbook, AMS 11]
