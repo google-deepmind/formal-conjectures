@@ -56,11 +56,11 @@ def IsKNRS {V : Type} [Fintype V] (H : SimpleGraph V) : Prop :=
     ∃ ε : ℝ, 0 < ε ∧ ε ≤ 1 ∧ ∀ n : ℕ, 0 < n → ∀ G : SimpleGraph (Fin n), IsLocallyDense ε p G →
       (1 - η) * p ^ H.edgeSet.ncard ≤ homDensity H G
 
-/--
-The KNRS conjecture: every finite graph is KNRS.
--/
-@[category research open, AMS 5]
-theorem knrs_conjecture {V : Type} [Fintype V] (H : SimpleGraph V) : IsKNRS H := by
+/-- Li and Xu disprove the KNRS conjecture in
+[Theorem A](https://hexagonmath.org/pdf/2612.01621v1). Their counterexample replaces
+the three pairs of opposite edges of $K_4$ by paths of lengths $3$, $4$ and $5$. -/
+@[category research solved, AMS 5]
+theorem knrs_conjecture : ¬ ∀ {V : Type} [Fintype V] (H : SimpleGraph V), IsKNRS H := by
   sorry
 
 end Arxiv.«2612.09732»
