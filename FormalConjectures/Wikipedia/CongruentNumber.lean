@@ -27,6 +27,8 @@ sides $a$, $b$, and hypotenuse $c$ such that the area of the triangle is $\frac{
 - [Wikipedia (Congruent number)](https://en.wikipedia.org/wiki/Congruent_number)
 - [Wikipedia (Tunnell's theorem)](https://en.wikipedia.org/wiki/Tunnell%27s_theorem)
 - [Keith Conrad's note](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/congnumber.pdf)
+- [Ta26] F. Tariolle, _A Lean Proof of Tunnell's Theorem and Its Converse for Congruent Numbers_.
+  [doi:10.5281/zenodo.25519360](https://doi.org/10.5281/zenodo.25519360) (2026).
 -/
 
 @[expose] public section
@@ -90,7 +92,7 @@ If $n$ is a squarefree congruent number, then:
 - If $n$ is odd, then $2 |A_n| = |B_n|$.
 - If $n$ is even, then $2 |C_n| = |D_n|$.
 
-Converse is true under the BSD conjecture.
+The converse follows from weak BSD over $\mathbb{Q}$. It is proved in Lean 4 in [Ta26].
 -/
 
 def A (n : ℕ) : Set (ℤ × ℤ × ℤ) := {(x, y, z) | n = 2 * x ^ 2 + y ^ 2 + 32 * z ^ 2}
@@ -114,14 +116,20 @@ theorem Tunnell_even (n : ℕ) (hsqf : Squarefree n) (heven : Even n) :
 
 /-  Converse of Tunnell's theorem. -/
 
-/-- Tunnell's theorem (sufficient condition assuming BSD) for odd squarefree congruent numbers. -/
-@[category research open, AMS 11]
+/-- Tunnell's theorem (sufficient condition) for odd squarefree congruent numbers.
+
+Tunnell proved this assuming weak BSD. The Lean 4 proof in [Ta26] removes the assumption, using
+OpenAI's proof of weak BSD over $\mathbb{Q}$. -/
+@[category research solved, AMS 11]
 theorem Tunnell_odd_converse (n : ℕ) (hsqf : Squarefree n) (hodd : Odd n) :
     2 * (A n).ncard = (B n).ncard → congruentNumber n := by
   sorry
 
-/-- Tunnell's theorem (sufficient condition assuming BSD) for even squarefree congruent numbers. -/
-@[category research open, AMS 11]
+/-- Tunnell's theorem (sufficient condition) for even squarefree congruent numbers.
+
+Tunnell proved this assuming weak BSD. The Lean 4 proof in [Ta26] removes the assumption, using
+OpenAI's proof of weak BSD over $\mathbb{Q}$. -/
+@[category research solved, AMS 11]
 theorem Tunnell_even_converse (n : ℕ) (hsqf : Squarefree n) (heven : Even n) :
     2 * (C n).ncard = (D n).ncard → congruentNumber n := by
   sorry
