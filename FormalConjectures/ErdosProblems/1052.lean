@@ -80,7 +80,8 @@ $v_2(n) \le 6$. Their result is stated in full in [SCNW72, Theorem 1], where par
 and (7) are the cases needed here, and in [Su70, Theorem A]. Subbarao, Cook, Newberry and Weber
 [SCNW72, Theorem 2] also excluded $v_2(n) = 8, 9, 10$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000118&version=1"]
 theorem erdos_1052.variants.v2_le_six (n : ℕ) :
     (IsUnitaryPerfect n ∧ n.factorization 2 ≤ 6) ↔ n ∈ ({6, 60, 90, 87360} : Set ℕ) := by
   sorry
