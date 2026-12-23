@@ -586,59 +586,52 @@ theorem mutuallyUnbiasedBases_dim6_bounds.variants.upper_five :
     ∀ m : ℕ, HasMUBs 6 m → m ≤ 5 := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- There exist $5$ mutually unbiased bases in $\mathbb{C}^{12}$. -/
 @[category research solved, AMS 5 15 81 94,
   formal_proof using lean4 at
-    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/MubPhase.lean#L203"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000092&version=1"]
 theorem mutuallyUnbiasedBases_dim12_lower : HasMUBs 12 5 := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- There exist $7$ mutually unbiased bases in $\mathbb{C}^{36}$. -/
 @[category research solved, AMS 5 15 81 94,
   formal_proof using lean4 at
-    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/MubPhase.lean#L204"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000092&version=1"]
 theorem mutuallyUnbiasedBases_dim36_lower : HasMUBs 36 7 := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- There exist $6$ mutually unbiased bases in $\mathbb{C}^{48}$. -/
 @[category research solved, AMS 5 15 81 94,
   formal_proof using lean4 at
-    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/MubPhase.lean#L205"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000092&version=1"]
 theorem mutuallyUnbiasedBases_dim48_lower : HasMUBs 48 6 := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- There exist $6$ mutually unbiased bases in $\mathbb{C}^{96}$. -/
 @[category research solved, AMS 5 15 81 94,
   formal_proof using lean4 at
-    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/MubPhase.lean#L206"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000092&version=1"]
 theorem mutuallyUnbiasedBases_dim96_lower : HasMUBs 96 6 := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- There exist $7$ mutually unbiased bases in $\mathbb{C}^{108}$. -/
 @[category research solved, AMS 5 15 81 94,
   formal_proof using lean4 at
-    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/MubPhase.lean#L207"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000092&version=1"]
 theorem mutuallyUnbiasedBases_dim108_lower : HasMUBs 108 7 := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- There exist $6$ mutually unbiased bases in $\mathbb{C}^{192}$. -/
 @[category research solved, AMS 5 15 81 94,
   formal_proof using lean4 at
-    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/MubPhase.lean#L208"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000092&version=1"]
 theorem mutuallyUnbiasedBases_dim192_lower : HasMUBs 192 6 := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- There exist $10$ mutually unbiased bases in $\mathbb{C}^{648}$. -/
 @[category research solved, AMS 5 15 81 94,
   formal_proof using lean4 at
-    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/MubPhase.lean#L209"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000092&version=1"]
 theorem mutuallyUnbiasedBases_dim648_lower : HasMUBs 648 10 := by
   sorry
 
