@@ -255,8 +255,13 @@ This variant bounds the full length in the disc of radius $r$ by $O(M(r)^\epsilo
 for each $\epsilon>0$, on one path. The full length counts repeated visits, as in
 Problem 1115. [Ch26, Theorem 1] bounds the length up to the first hit of the circle.
 The full-disc estimate follows from [Wu85, Theorem B] by applying its weighted
-arc-length estimate to $\log^+ |f|$. -/
-@[category research solved, AMS 30]
+arc-length estimate to $\log^+ |f|$.
+
+The registered theorem `Erdos514.LengthPublication.length_variant` proves the estimate for every
+positive constant on a single path. Taking that constant to be $1$ gives this variant. -/
+@[category research solved, AMS 30,
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000027&version=1"]
 theorem erdos_514.variants.length_bound :
     ∀ f : ℂ → ℂ, Differentiable ℂ f → Transcendental ℂ[X] f →
       ∃ γ : ℝ → ℂ, Erdos1115.IsArcLengthParam γ ∧ IsPathToInfinity γ ∧
