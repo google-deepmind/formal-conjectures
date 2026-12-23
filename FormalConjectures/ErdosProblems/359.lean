@@ -67,7 +67,7 @@ theorem erdos_359.variants.isGoodFor_1_low_values (A : ℕ → ℕ) (hA : IsGood
   have hEq : ∀ k ≤ 7, A k = f k := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       intro hk
       cases k with
       | zero => exact hA.1

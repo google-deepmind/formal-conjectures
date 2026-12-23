@@ -70,7 +70,6 @@ def Claim : Prop :=
     Tendsto (fun n : ℕ ↦ (realRootCount ω n : ℝ) / Real.log (n : ℝ))
       atTop (𝓝 ((2 : ℝ) / Real.pi))
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Let $(\epsilon_k)_{k\geq 0}$ be independently uniformly chosen at random from
 $\{-1,1\}$. If $R_n$ counts the number of real roots of
@@ -82,8 +81,8 @@ deserve the credit for the problem; the link is to an independent machine-checke
 Star Fleet Math.
 -/
 @[category research solved, question, AMS 11 60, formal_proof using lean4 at "https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-521/Research/LateFourthFinal.lean",
-  formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000051&version=1"]
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000036",
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000051&version=1"]
 theorem erdos_521 : ¬ Claim := by
   sorry
 

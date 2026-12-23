@@ -45,8 +45,8 @@ theorem a_1 : a 1 = 1 := by
   dsimp [a]
   split_ifs with h
   · rw [Nat.find_eq_iff]
-    decide +native
-  · exact (h ⟨1, by decide +native⟩).elim
+    decide
+  · exact (h ⟨1, by decide⟩).elim
 
 /-- Value of the sequence `a` at 2. -/
 @[category test, AMS 11]
@@ -55,8 +55,8 @@ theorem a_2 : a 2 = 1 := by
   dsimp [a]
   split_ifs with h
   · rw [Nat.find_eq_iff]
-    decide +native
-  · exact (h ⟨1, by decide +native⟩).elim
+    decide
+  · exact (h ⟨1, by decide⟩).elim
 
 /-- Value of the sequence `a` at 3. -/
 @[category test, AMS 11]
@@ -65,8 +65,8 @@ theorem a_3 : a 3 = 1 := by
   dsimp [a]
   split_ifs with h
   · rw [Nat.find_eq_iff]
-    decide +native
-  · exact (h ⟨1, by decide +native⟩).elim
+    decide
+  · exact (h ⟨1, by decide⟩).elim
 
 /-- Value of the sequence `a` at 4. -/
 @[category test, AMS 11]
@@ -75,8 +75,8 @@ theorem a_4 : a 4 = 2 := by
   dsimp [a]
   split_ifs with h
   · rw [Nat.find_eq_iff]
-    decide +native
-  · exact (h ⟨2, by decide +native⟩).elim
+    decide
+  · exact (h ⟨2, by decide⟩).elim
 
 /-- Value of the sequence `a` at 5. -/
 @[category test, AMS 11]
@@ -85,8 +85,8 @@ theorem a_5 : a 5 = 1 := by
   dsimp [a]
   split_ifs with h
   · rw [Nat.find_eq_iff]
-    decide +native
-  · exact (h ⟨1, by decide +native⟩).elim
+    decide
+  · exact (h ⟨1, by decide⟩).elim
 
 /--
 There is a conjecture that the first zero is $n = 65536 = 2^{16}$ (which is equivalent to
