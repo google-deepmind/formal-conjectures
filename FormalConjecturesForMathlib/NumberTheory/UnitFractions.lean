@@ -33,8 +33,8 @@ This is the prime-power observation in [Erdős problem 292](https://www.erdospro
 namespace EgyptianFraction
 
 private theorem padicNorm_nat_inv {p a : ℕ} [Fact p.Prime] (ha : a ≠ 0) :
-    padicNorm p ((a : ℚ)⁻¹) = (p : ℚ) ^ padicValNat p a := by
-  rw [padicNorm.eq_zpow_of_nonzero (inv_ne_zero (Nat.cast_ne_zero.mpr ha)),
+    padicNorm p ((a : ℚ)⁻¹) = (p : ℚ) ^ multiplicity p a := by
+  rw [padicNorm.eq_zpow_of_ne_zero (inv_ne_zero (Nat.cast_ne_zero.mpr ha)),
     padicValRat.inv, padicValRat.of_nat, neg_neg, zpow_natCast]
 
 /-- A positive prime power is the unique largest p-adic denominator among
@@ -47,7 +47,7 @@ theorem sum_reciprocals_ne_one_of_max_prime_pow {p k : ℕ} (S : Finset ℕ)
   have hpq : 1 < (p : ℚ) := by exact_mod_cast hp.one_lt
   have hpk : 1 < (p : ℚ) ^ k := one_lt_pow₀ hpq (Nat.ne_of_gt hk)
   have hmax : padicNorm p ((1 : ℚ) / (p ^ k : ℕ)) = (p : ℚ) ^ k := by
-    rw [one_div, padicNorm_nat_inv (pow_ne_zero _ hp.ne_zero), padicValNat.prime_pow]
+    rw [one_div, padicNorm_nat_inv (pow_ne_zero _ hp.ne_zero), Nat.multiplicity_prime_pow]
   have hrest : padicNorm p (∑ a ∈ S.erase (p ^ k), (1 : ℚ) / a) < (p : ℚ) ^ k := by
     apply padicNorm.sum_lt' _ (lt_trans (by norm_num) hpk)
     intro a ha
@@ -55,9 +55,9 @@ theorem sum_reciprocals_ne_one_of_max_prime_pow {p k : ℕ} (S : Finset ℕ)
     obtain ⟨ha1, hale⟩ := hS a haS
     have ha0 : a ≠ 0 := by omega
     have halt : a < p ^ k := lt_of_le_of_ne hale hane
-    have hv : padicValNat p a < k := by
+    have hv : multiplicity p a < k := by
       by_contra hv
-      have hd : p ^ k ∣ a := (padicValNat_dvd_iff_le ha0).mpr (by omega)
+      have hd : p ^ k ∣ a := (multiplicity_dvd_iff_le ha0).mpr (by omega)
       exact (not_le_of_gt halt) (Nat.le_of_dvd (by omega) hd)
     rw [one_div, padicNorm_nat_inv ha0]
     exact pow_lt_pow_right₀ hpq hv
