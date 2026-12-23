@@ -27,19 +27,19 @@ can be decomposed into at most $\lfloor (n - 1) / 2 \rfloor$ edge-disjoint cycle
 The conjecture was proposed by György Hajós and first appeared in print in Lovász [Lo68]. The
 bound $\lfloor (n - 1) / 2 \rfloor$ is tight for all odd $n = 2k + 1$, as witnessed by the complete
 graph $K_{2k+1}$, which has $k(2k + 1)$ edges and decomposes into $k$ Hamiltonian cycles (Walecki's
-theorem). Known special cases include planar graphs (Seyffarth [Se92]), projective planar graphs
-(Fan and Xu [FX02]), and graphs on at most $12$ vertices (Granville and Moisiadis [GM87],
-Heinrich and Li [HL98]).
+theorem). Known special cases include graphs of maximum degree at most $4$ (Granville and Moisiadis
+[GM87]), planar graphs (Seyffarth [Se92]), projective planar graphs (Fan and Xu [FX02]), and
+graphs on at most $12$ vertices (Heinrich, Natale and Streicher [HNS17]).
 
 *References:*
 * [Lo68] Lovász, L. (1968). "On covering of graphs." In *Theory of Graphs (Proc. Colloq., Tihany,
   1966)*, Academic Press, pp. 231--236.
-* [GM87] Granville, A. and Moisiadis, A. (1987). "On Hajós' conjecture (a historical perspective)."
-  *Utilitas Math.* 32, pp. 183--187.
+* [GM87] Granville, A. and Moisiadis, A. (1987). "On Hajós' Conjecture."
+  *Congressus Numerantium* 56, pp. 183--187.
 * [Se92] Seyffarth, K. (1992). "Hajós' conjecture and small cycle decompositions of graphs."
   *Discrete Math.* 101, pp. 291--306.
-* [HL98] Heinrich, K. and Li, P. (1998). "Small cycle decompositions of graphs."
-  *J. Graph Theory* 28, pp. 193--205.
+* [HNS17] Heinrich, I., Natale, M. and Streicher, M. (2017). "Hajós' cycle conjecture for small
+  graphs." [arXiv:1705.08724](https://arxiv.org/abs/1705.08724).
 * [FX02] Fan, G. and Xu, B. (2002). "Hajós' conjecture and projective graphs."
   *Discrete Math.* 252, pp. 109--120.
 -/
@@ -56,13 +56,6 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 def IsEulerian (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
   ∀ v : V, Even (G.degree v)
 
-open Classical in
-/-- A multiset of cycles `C` is a **cycle decomposition** of `G` if every edge of `G` lies on
-exactly one cycle in `C`. -/
-def IsCycleDecomposition (G : SimpleGraph V) [DecidableRel G.Adj] (C : Multiset (Cycle G)) :
-    Prop :=
-  ∀ e ∈ G.edgeFinset, (C.filter fun c => e ∈ c.edges).card = 1
-
 /--
 **Hajós's cycle decomposition conjecture (1968).**
 
@@ -75,12 +68,6 @@ theorem hajos_cycle_decomposition_conjecture :
       IsEulerian G →
       ∃ C : Multiset (Cycle G), IsCycleDecomposition G C ∧ C.card ≤ (n - 1) / 2 := by
   sorry
-
-/-- The empty multiset of cycles decomposes an edgeless graph. -/
-@[category API, AMS 5]
-lemma isCycleDecomposition_zero {G : SimpleGraph V} [DecidableRel G.Adj]
-    (h : G.edgeFinset = ∅) : IsCycleDecomposition G 0 :=
-  fun e he => by simp [h] at he
 
 /-- The empty graph on `Fin n` is Eulerian and admits the empty cycle decomposition. -/
 @[category test, AMS 5]
