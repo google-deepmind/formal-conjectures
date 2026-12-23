@@ -53,12 +53,6 @@ namespace StrongEmbeddingConjecture
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
 open Classical in
-/-- A multiset of cycles $C$ is a **cycle double cover** of $G$ if every edge of $G$ lies on
-exactly two of the cycles (counted with multiplicity in $C$). -/
-def IsCycleDoubleCover (G : SimpleGraph V) [DecidableRel G.Adj] (C : Multiset (Cycle G)) : Prop :=
-  ∀ e ∈ G.edgeFinset, (C.filter fun c => e ∈ c.edges).card = 2
-
-open Classical in
 /-- The **link graph** of a vertex $v$ with respect to a family $C$ of cycles: its vertices are
 the edges of $G$ incident with $v$, and two distinct such edges are adjacent when some cycle of
 $C$ contains both of them. -/
@@ -88,12 +82,6 @@ theorem strong_embedding_conjecture (G : SimpleGraph V) [DecidableRel G.Adj]
     (hG : G.IsKConnected 2) :
     ∃ C : Multiset (Cycle G), IsCycleDoubleCover G C ∧ IsLocallyCyclic G C := by
   sorry
-
-/-- The empty family of cycles is a cycle double cover exactly of the graphs with no edges. -/
-@[category API, AMS 5]
-theorem isCycleDoubleCover_zero_iff (G : SimpleGraph V) [DecidableRel G.Adj] :
-    IsCycleDoubleCover G 0 ↔ G.edgeFinset = ∅ := by
-  simp [IsCycleDoubleCover, Finset.eq_empty_iff_forall_notMem]
 
 omit [Fintype V] [DecidableEq V] in
 /-- If every cycle of $C$ contains both distinct edges $e$ and $f$ incident with $v$, and $C$ is

@@ -51,4 +51,16 @@ theorem edgeFinset_eq_empty_of_isBridgeless_of_isAcyclic [Fintype V] (G : Simple
   intro hadj
   exact hbr s(u, v) hadj (G.isAcyclic_iff_forall_isBridge.mp hacyc hadj)
 
+open Classical in
+/-- A multiset of cycles `C` is a **cycle double cover** of `G` if every edge of `G` lies on
+exactly two of the cycles (counted with multiplicity in `C`). -/
+def IsCycleDoubleCover [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (C : Multiset (Cycle G)) : Prop :=
+  ∀ e ∈ G.edgeFinset, (C.filter fun c => e ∈ c.edges).card = 2
+
+/-- The empty family of cycles is a cycle double cover exactly of the graphs with no edges. -/
+theorem isCycleDoubleCover_zero_iff [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] : IsCycleDoubleCover G 0 ↔ G.edgeFinset = ∅ := by
+  simp [IsCycleDoubleCover, Finset.eq_empty_iff_forall_notMem]
+
 end SimpleGraph
