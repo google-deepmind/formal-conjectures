@@ -102,7 +102,3 @@ theorem isIntegralSumGraph_star4 : IsIntegralSumGraph star4 := by
   decide
 
 end IntegralSumTree
-
-#print axioms IntegralSumTree.isIntegralSumGraph_single
-#print axioms IntegralSumTree.isIntegralSumGraph_path3
-#print axioms IntegralSumTree.isIntegralSumGraph_star4
