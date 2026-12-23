@@ -28,19 +28,23 @@ $$f_k(x, y) = (x + y + k \sin(2\pi x),\; y + k \sin(2\pi x)).$$
 By Oseledets' multiplicative ergodic theorem and Pesin's entropy formula, the metric
 (Kolmogorov–Sinai) entropy of $f_k$ with respect to Lebesgue measure on $\mathbb{T}^2$ equals
 the integral of the top Lyapunov exponent
-$$\lambda_+(k, x, y) = \limsup_{n \to \infty} \frac{1}{n} \log \|Df_k^n(x, y)\|,$$
+$$\lambda_+(k, x, y) = \limsup_{n \to \infty} \frac{1}{n} \log \|Df_k^n(x, y)\|_F,$$
 and is therefore strictly positive if and only if the set of points in $[0, 1)^2$ with positive
 upper Lyapunov exponent has positive two-dimensional Lebesgue measure.
 
-Sinai's conjecture asserts that for every coupling parameter $k > 0$, the standard map $f_k$ has
-positive metric entropy (equivalently, positive upper Lyapunov exponent on a set of positive
-Lebesgue measure). For $k = 0$ the map is an integrable shear with zero Lyapunov exponent
-everywhere. The conjecture remains open for general $k > 0$ (an unrefereed September 2026 preprint
-claims positive metric entropy for sufficiently large $k$).
+Sinai's all-parameter conjecture (see [Hu's survey, p. 5](https://users.math.msu.edu/users/hhu/paper/CoexSurv.pdf))
+asserts that for every nonzero coupling parameter $k$ (equivalently $k > 0$, by conjugation under
+$(x, y) \mapsto (x + 1/2, y)$), the standard map $f_k$ has positive metric entropy. For $k = 0$
+the map is an integrable shear with zero Lyapunov exponent everywhere. While recent preprints
+([September 2026](https://github.com/openai/math/tree/main/preprints/Positive-Metric-Entropy-for-the-Standard-Map-at-Large-Parameters-September-23-2026),
+[arXiv:2611.09361](https://arxiv.org/abs/2611.09361)) address the weaker large-parameter
+formulation, the all-parameter conjecture for general $k > 0$ remains open.
 
 *References:*
 - [Sin94] Ya. G. Sinai, *Topics in Ergodic Theory*, Princeton Mathematical Series **44**,
   Princeton University Press, 1994.
+- [Hu] H. Hu, [*Coexistence of regular and chaotic motions*](https://users.math.msu.edu/users/hhu/paper/CoexSurv.pdf),
+  survey, p. 5.
 - [Dua94] P. Duarte, *Plenty of elliptic islands for the standard family of area preserving maps*,
   Ann. Inst. H. Poincaré Anal. Non Linéaire **11** (1994), no. 4, 359–409.
 - [BXY17] A. Blumenthal, J. Xue, and L.-S. Young, *Lyapunov exponents for random perturbations of
@@ -53,6 +57,7 @@ claims positive metric entropy for sufficiently large $k$).
 namespace StandardMapEntropy
 
 open MeasureTheory Matrix
+open scoped Matrix.Norms.Frobenius
 
 /-- The lift of the Chirikov–Taylor standard map with coupling parameter $k \in \mathbb{R}$ to
 $\mathbb{R}^2$:
@@ -72,21 +77,11 @@ noncomputable def cocycle (k x y : ℝ) : ℕ → Matrix (Fin 2) (Fin 2) ℝ
   | 0 => 1
   | n + 1 => standardMapDeriv k ((standardMap k)^[n] (x, y)).1 * cocycle k x y n
 
-/-- The squared Frobenius norm $\|A\|_F^2 = \sum_{i, j} A_{i, j}^2$ of a $2 \times 2$ real
-matrix. -/
-def frobNormSq (A : Matrix (Fin 2) (Fin 2) ℝ) : ℝ :=
-  (A 0 0) ^ 2 + (A 0 1) ^ 2 + (A 1 0) ^ 2 + (A 1 1) ^ 2
-
-/-- The Frobenius norm $\|A\|_F = \sqrt{\sum_{i, j} A_{i, j}^2}$ of a $2 \times 2$ real
-matrix. -/
-noncomputable def frobNorm (A : Matrix (Fin 2) (Fin 2) ℝ) : ℝ :=
-  Real.sqrt (frobNormSq A)
-
 /-- The orbit starting at $(x, y)$ under the standard map $f_k$ has strictly positive upper
 Lyapunov exponent, i.e., $\limsup_{n \to \infty} \frac{1}{n} \log \|D(f_k^n)(x, y)\|_F > 0$. -/
 def HasPositiveLyapunovExponent (k x y : ℝ) : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ 0 < n ∧
-    c ≤ (1 / (n : ℝ)) * Real.log (frobNorm (cocycle k x y n))
+    c ≤ (1 / (n : ℝ)) * Real.log ‖cocycle k x y n‖
 
 /-- The Jacobian matrix $Df_k(x)$ is $1$-periodic in $x$, so it descends cleanly to the
 $2$-torus $\mathbb{T}^2 = (\mathbb{R}/\mathbb{Z})^2$. -/
@@ -110,14 +105,6 @@ theorem det_cocycle (k x y : ℝ) (n : ℕ) : (cocycle k x y n).det = 1 := by
   | zero => simp [cocycle]
   | succ n ih =>
     rw [cocycle, Matrix.det_mul, det_standardMapDeriv, ih, one_mul]
-
-/-- Every matrix $A \in \mathrm{SL}_2(\mathbb{R})$ satisfies $\|A\|_F^2 \ge 2$. -/
-@[category API, AMS 37]
-theorem frobNormSq_ge_two_of_det_eq_one {A : Matrix (Fin 2) (Fin 2) ℝ} (hA : A.det = 1) :
-    2 ≤ frobNormSq A := by
-  rw [Matrix.det_fin_two] at hA
-  unfold frobNormSq
-  nlinarith [sq_nonneg (A 0 0 - A 1 1), sq_nonneg (A 0 1 + A 1 0)]
 
 /-- At zero coupling ($k = 0$), the standard map is the integrable shear $(x, y) \mapsto (x + y, y)$
 whose $n$-step derivative cocycle is $\begin{pmatrix} 1 & n \\ 0 & 1 \end{pmatrix}$. -/
@@ -145,20 +132,21 @@ theorem not_hasPositiveLyapunovExponent_zero (x y : ℝ) :
   have hn_ge1 : (1 : ℝ) ≤ n := by exact_mod_cast (le_trans (le_max_right N 1) hNn)
   have hn_gt : 8 / c ^ 2 < (n : ℝ) :=
     lt_of_lt_of_le hN (by exact_mod_cast le_trans (le_max_left N 1) hNn)
-  have hfn : frobNorm (cocycle 0 x y n) = Real.sqrt (2 + (n : ℝ) ^ 2) := by
-    rw [cocycle_zero_coupling, frobNorm, frobNormSq]
-    norm_num
-    ring_nf
+  have hfn : ‖cocycle 0 x y n‖ = Real.sqrt (2 + (n : ℝ) ^ 2) := by
+    rw [cocycle_zero_coupling, Matrix.frobenius_norm_def, Real.sqrt_eq_rpow]
+    congr 1
+    simp [Fin.sum_univ_two]
+    ring
   have hsq_le : 2 + (n : ℝ) ^ 2 ≤ (2 * (n : ℝ)) ^ 2 := by nlinarith
-  have hfn_le : frobNorm (cocycle 0 x y n) ≤ 2 * (n : ℝ) := by
+  have hfn_le : ‖cocycle 0 x y n‖ ≤ 2 * (n : ℝ) := by
     rw [hfn]
     calc Real.sqrt (2 + (n : ℝ) ^ 2)
         ≤ Real.sqrt ((2 * (n : ℝ)) ^ 2) := Real.sqrt_le_sqrt hsq_le
       _ = 2 * (n : ℝ) := Real.sqrt_sq (by positivity)
-  have hfn_pos : 0 < frobNorm (cocycle 0 x y n) := by
+  have hfn_pos : 0 < ‖cocycle 0 x y n‖ := by
     rw [hfn]; positivity
-  have hlog_le : Real.log (frobNorm (cocycle 0 x y n)) ≤ 2 * Real.sqrt (2 * (n : ℝ)) := by
-    have h1 : Real.log (frobNorm (cocycle 0 x y n)) ≤ Real.log (2 * (n : ℝ)) :=
+  have hlog_le : Real.log ‖cocycle 0 x y n‖ ≤ 2 * Real.sqrt (2 * (n : ℝ)) := by
+    have h1 : Real.log ‖cocycle 0 x y n‖ ≤ Real.log (2 * (n : ℝ)) :=
       Real.log_le_log hfn_pos hfn_le
     have h2 : Real.log (2 * (n : ℝ)) = 2 * Real.log (Real.sqrt (2 * (n : ℝ))) := by
       have hsq : Real.sqrt (2 * (n : ℝ)) ^ 2 = 2 * (n : ℝ) := Real.sq_sqrt (by positivity)
@@ -169,7 +157,7 @@ theorem not_hasPositiveLyapunovExponent_zero (x y : ℝ) :
     linarith
   have hc_le : c ≤ 2 * Real.sqrt (2 * (n : ℝ)) / (n : ℝ) := by
     have hn_pos' : (0 : ℝ) < n := by positivity
-    calc c ≤ (1 / (n : ℝ)) * Real.log (frobNorm (cocycle 0 x y n)) := hle
+    calc c ≤ (1 / (n : ℝ)) * Real.log ‖cocycle 0 x y n‖ := hle
       _ ≤ (1 / (n : ℝ)) * (2 * Real.sqrt (2 * (n : ℝ))) := by
           apply mul_le_mul_of_nonneg_left hlog_le (by positivity)
       _ = 2 * Real.sqrt (2 * (n : ℝ)) / (n : ℝ) := by ring
