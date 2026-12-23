@@ -40,6 +40,9 @@ The **Strong Nine Dragon Tree Conjecture** (Montassier, Ossona de Mendez, Raspau
 strengthens this by asserting that under the same bound $\gamma_f(G) \le k + \frac{d}{k + d + 1}$,
 one of the $k + 1$ forests can be chosen so that every connected component has at most $d$ edges.
 It is known for $d \le 2(k + 1)$ and remains open in general.
+
+The sources state the conjecture for finite loopless multigraphs, which may have parallel edges.
+This file formalizes its specialization to finite simple graphs.
 -/
 
 @[expose] public section
@@ -77,8 +80,9 @@ def IsStrongNDTDecomposition [Fintype V] (G : SimpleGraph V) (k d : ℕ) : Prop 
     ∀ C : F₀.ConnectedComponent, componentEdgeCount F₀ C ≤ d
 
 /--
-**Strong Nine Dragon Tree Conjecture** (Montassier, Ossona de Mendez, Raspaud, and Zhu, 2012):
-For every finite graph $G$ and all positive integers $k, d \ge 1$, if the fractional arboricity
+**Strong Nine Dragon Tree Conjecture** (Montassier, Ossona de Mendez, Raspaud, and Zhu, 2012),
+finite simple-graph case:
+For every finite simple graph $G$ and all positive integers $k, d \ge 1$, if the fractional arboricity
 satisfies $\gamma_f(G) \le k + \frac{d}{k + d + 1}$, then $E(G)$ partitions into $k + 1$ forests
 such that every connected component of one of the forests has at most $d$ edges.
 -/
