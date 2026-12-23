@@ -22,6 +22,8 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/358](https://www.erdosproblems.com/358)
+- [Mo63] Moser, L., *Notes on number theory. III. On the sum of consecutive primes*.
+  Canad. Math. Bull. (1963), 159-161.
 - [Ta26] T. Tao, [Erdős problem 358](https://terrytao.wordpress.com/wp-content/uploads/2026/02/erdos-358-2.pdf) (2026)
 -/
 
@@ -66,6 +68,7 @@ When $A_n = n$, the function $f$ defined above counts the number of odd divisors
 theorem f_id : f id = fun n ↦ #{d ∈ n.divisors | Odd d} := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $A=\{a_1 < \cdots\}$ be an infinite sequence of integers. Let $f(n)$ count the number of
 solutions to $$n=\sum_{u\leq i\leq v}a_i.$$
@@ -73,11 +76,12 @@ Is there such an $A$ for which $f(n)\to \infty$ as $n\to \infty$?
 
 Tao [Ta26] constructed such a sequence with $f(n) \gg \log n$ for all sufficiently large $n$.
 -/
-@[category research solved, AMS 5 11, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/1268917deaaaa0d674f651287027baa26cea9920/src/latest/ErdosProblems/Erdos358.lean#L9111"]
+@[category research solved, question, AMS 5 11, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/1268917deaaaa0d674f651287027baa26cea9920/src/latest/ErdosProblems/Erdos358.lean#L9111"]
 theorem erdos_358.parts.i :
-    answer(True) ↔ ∃ A, StrictMono A ∧ atTop.Tendsto (f A) atTop := by
+    ∃ A, StrictMono A ∧ atTop.Tendsto (f A) atTop := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $A=\{a_1 < \cdots\}$ be an infinite sequence of integers. Let $f(n)$ count the number of
 solutions to $$n=\sum_{u\leq i\leq v}a_i.$$
@@ -85,18 +89,37 @@ Is there an $A$ such that $f(n)\geq 2$ for all large $n$?
 
 This also follows from Tao's construction with $f(n) \gg \log n$ [Ta26].
 -/
-@[category research solved, AMS 5 11, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/1268917deaaaa0d674f651287027baa26cea9920/src/latest/ErdosProblems/Erdos358.lean#L9115"]
+@[category research solved, question, AMS 5 11, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/1268917deaaaa0d674f651287027baa26cea9920/src/latest/ErdosProblems/Erdos358.lean#L9115"]
 theorem erdos_358.parts.ii :
-    answer(True) ↔ ∃ A, StrictMono A ∧ ∀ᶠ n in atTop, 2 ≤ f A n := by
+    ∃ A, StrictMono A ∧ ∀ᶠ n in atTop, 2 ≤ f A n := by
   sorry
 
+/-- The primes indexed from $1$, as required by `intervalRepresentations`.
+The unused value at $0$ makes the sequence strictly increasing on $\mathbb{N}$. -/
+noncomputable def primes : ℕ → ℕ
+  | 0 => 0
+  | i + 1 => Nat.nth Nat.Prime i
+
+/-- The one-based prime sequence is strictly increasing, including the step from $0$ to $2$. -/
+@[category API, AMS 5 11]
+theorem primes_strictMono : StrictMono primes := by
+  apply strictMono_nat_of_lt_succ
+  rintro (_ | i)
+  · simp [primes]
+  · exact Nat.nth_strictMono Nat.infinite_setOfPred_prime (Nat.lt_succ_self i)
+
+/-- The interval $[1,1]$ represents $2$, the first prime. -/
+@[category test, AMS 5 11]
+theorem two_mem_intervalRepresentations : (1, 1) ∈ intervalRepresentations primes 2 := by
+  simp [intervalRepresentations, primes]
+
 /--
-When $A =\{a_1 < \cdots\}$ corresponds to the set of primes, it is conjectured that the
-$\limsup$ of the number of representations $$n=\sum_{u\leq i\leq v}a_i$$ is infinite.
+When $A =\{a_1 < \cdots\}$ corresponds to the set of primes, Erdős and Moser [Mo63] conjectured
+that the $\limsup$ of the number of representations $$n=\sum_{u\leq i\leq v}a_i$$ is infinite.
 -/
 @[category research open, AMS 5 11]
 theorem erdos_358.variants.prime_set :
-    atTop.limsup (fun n ↦ (f (Nat.nth Nat.Prime) n : ℕ∞)) = ⊤ := by
+    atTop.limsup (fun n ↦ (f primes n : ℕ∞)) = ⊤ := by
   sorry
 
 /--
@@ -105,7 +128,7 @@ numbers $n$ that have representations $$n=\sum_{u\leq i\leq v}a_i$$ has positive
 -/
 @[category research open, AMS 5 11]
 theorem erdos_358.variants.prime_set_density_representation :
-    0 < {n : ℕ | intervalRepresentations (Nat.nth Nat.Prime) n |>.Nonempty}.upperDensity := by
+    0 < {n : ℕ | intervalRepresentations primes n |>.Nonempty}.upperDensity := by
   sorry
 
 /--
@@ -167,7 +190,7 @@ This follows from Tao's construction [Ta26], which gives $f(n)\gg\log n$: see
 @[category research solved, AMS 5 11]
 theorem erdos_358.variants.one_le :
     ∃ A, StrictMono A ∧ ∀ᶠ n in atTop, 1 ≤ g A n := by
-  obtain ⟨A, hA, hf⟩ := erdos_358.parts.ii.mp trivial
+  obtain ⟨A, hA, hf⟩ := erdos_358.parts.ii
   refine ⟨A, hA, ?_⟩
   filter_upwards [hf, eventually_gt_atTop 0] with n hn hn₀
   exact one_le_g_of_two_le_f hA hn₀ hn

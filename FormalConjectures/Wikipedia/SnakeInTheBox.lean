@@ -87,7 +87,6 @@ since there only is one induced path and it is of length zero.
 theorem snake_zero_zero : LongestSnakeInTheBox 0 = 0 := by
   simp_rw [LongestSnakeInTheBox, LongestSnakeInGraph, IsSnakeInGraphOfLength, Hypercube]
   convert! csSup_singleton 0
-  ext n
   refine ⟨fun ⟨S, ⟨h_induced, ⟨u, ⟨v, ⟨P, ⟨hPath, hSupport, hLength⟩⟩⟩⟩⟩⟩ ↦ ?_, ?_⟩
   · have hu := Finset.eq_empty_of_isEmpty u
     have hv := Finset.eq_empty_of_isEmpty v
@@ -104,8 +103,7 @@ The longest coil in the $0$-dimensional cube is zero, since it contains no cycle
 theorem coil_zero_zero : LongestCoilInTheBox 0 = 0 := by
   simp_rw [LongestCoilInTheBox, LongestCoilInGraph, IsCoilInGraphOfLength, Hypercube]
   convert! csSup_empty
-  ext n
-  simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_exists, not_and]
+  simp only [Set.mem_eq_mem, Set.mem_empty_iff_false, iff_false, not_exists, not_and]
   intro S _ u P hCycle _ _
   cases P with
   | nil => exact hCycle.ne_nil rfl
@@ -135,18 +133,21 @@ theorem coil_small_dimensions :
     map LongestCoilInTheBox (range 9) = [0, 0, 4, 6, 8, 14, 26, 48, 96] := by
   sorry
 
+def snake_dim_nine.answer : ℕ := sorry
+
 /--
 For dimension $9$, the length of the longest snake in the box is not known.
 This is currently the smallest dimension where this question is open.
 -/
-@[category research open, AMS 5]
-theorem snake_dim_nine : LongestSnakeInTheBox 9 = answer(sorry) := by
+@[category research open, question value, AMS 5]
+theorem snake_dim_nine : LongestSnakeInTheBox 9 = snake_dim_nine.answer := by
   sorry
 
 /--
-The best length found so far for dimension nine is 190.
+The longest snake in dimension nine has length at least 190.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000085"]
 theorem snake_dim_nine_lower_bound : 190 ≤ LongestSnakeInTheBox 9 := by
   sorry
 
@@ -156,7 +157,8 @@ theorem snake_dim_nine_lower_bound : 190 ≤ LongestSnakeInTheBox 9 := by
 For $n \geq 1$, an upper bound on the length of the longest snake in a box is $2^{n-1}$
 (see [DK67, Theorem B]).
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000005"]
 theorem snake_upper_bound (n : ℕ) (hn : 1 ≤ n) : LongestSnakeInTheBox n ≤ 2 ^ (n - 1) := by
   sorry
 

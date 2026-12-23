@@ -22,6 +22,8 @@ public import FormalConjecturesUtil
 
 *References:*
  - [erdosproblems.com/398](https://www.erdosproblems.com/398)
+ - [Ta26] F. Tariolle, _A Lean Proof of the Brocard–Ramanujan Conjecture_.
+   [arXiv:2612.26449](https://arxiv.org/abs/2612.26449) (2026).
  - [Wikipedia: Brocard's problem](https://en.wikipedia.org/wiki/Brocard%27s_problem)
 -/
 
@@ -33,10 +35,15 @@ namespace Erdos398
 
 /--
 **Brocard's Problem**
-Does $n! + 1 = m^2$ have integer solutions other than $n = 4, 5, 7$?
+Are the only solutions to
+$n! + 1 = m^2$
+when $n=4,5,7$?
+
+Tariolle [Ta26] proved this in Lean 4.
 -/
-@[category research open, AMS 11]
-theorem erdos_398 : answer(sorry) ↔ {n | ∃ m, n ! + 1 = m ^ 2} = {4, 5, 7} := by
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000178&version=1"]
+theorem erdos_398 : {n | ∃ m, n ! + 1 = m ^ 2} = {4, 5, 7} := by
   sorry
 
 end Erdos398

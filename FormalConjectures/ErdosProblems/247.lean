@@ -40,8 +40,8 @@ $$
 $$
 transcendental?
 -/
-@[category research open, AMS 11]
-theorem erdos_247 : answer(sorry) ↔ ∀ (n : ℕ → ℕ), (StrictMono n) →
+@[category research open, question, AMS 11]
+theorem erdos_247 : ∀ (n : ℕ → ℕ), (StrictMono n) →
     atTop.limsup (fun k => (n k / k.succ : EReal)) = ⊤ →
     Transcendental ℚ (∑' k, (1 : ℝ) / 2 ^ n k) := by
   sorry
@@ -54,7 +54,8 @@ $\limsup \frac{n_k}{k^t} = \infty$ for all $t\geq 1$.
 _Old and new problems and results in combinatorial number theory_.
 Monographies de L'Enseignement Mathematique (1980).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000013"]
 theorem erdos_247.variants.strong_condition (n : ℕ → ℕ)
     (hn : StrictMono n)
     (h : ∀ t ≥ (1 : ℝ),

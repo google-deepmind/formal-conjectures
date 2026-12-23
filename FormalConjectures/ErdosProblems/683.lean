@@ -50,8 +50,8 @@ most $2k$, so $P(n, k) \ge k^{1+c}$ fails for large $k$. The range $k \le n/2$ i
 (cf. [#961](https://www.erdosproblems.com/961) and the
 [discussion](https://www.erdosproblems.com/forum/discuss/683)).
 -/
-@[category research open, AMS 11]
-theorem erdos_683 : answer(sorry) ↔
+@[category research open, question, AMS 11]
+theorem erdos_683 :
     ∃ c > (0 : ℝ), ∀ n k : ℕ, 0 < k ∧ k ≤ n / 2 →
       (P n k : ℝ) ≥ min (↑(n - k + 1) : ℝ) ((k : ℝ) ^ (1 + c)) := by
   sorry
@@ -59,7 +59,9 @@ theorem erdos_683 : answer(sorry) ↔
 /--
 Sylvester and Schur [Er34] proved that $P(n, k) > k$ for $k \le n/2$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000087"]
 theorem erdos_683.variant.sylvester_schur :
     ∀ n k : ℕ, 0 < k ∧ k ≤ n / 2 → P n k > k := by
   sorry

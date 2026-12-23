@@ -26,6 +26,8 @@ public import FormalConjecturesUtil
   Combinatorica (1981), 25-42.
 - [Er97f] Erdős, Paul, _Some unsolved problems_. Combinatorics, geometry and probability
   (Cambridge, 1993) (1997), 1-10.
+- [Ni26] Nie, Jiaxi, _Block Designs with Large Transversal–Block Intersections_.
+  arXiv:2609.07736 (2026).
 -/
 
 @[expose] public section
@@ -34,6 +36,7 @@ open Filter Real Finset
 
 namespace Erdos664
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $c<1$ be some constant and $A_1,\ldots,A_m\subseteq \{1,\ldots,n\}$ be such that
 $\lvert A_i\rvert >c\sqrt{n}$ for all $i$ and $\lvert A_i\cap A_j\rvert\leq 1$ for all $i\neq j$.
@@ -47,15 +50,16 @@ $\lvert A_i\rvert \geq \tfrac{2}{5}\sqrt{n}$ for all $i$ and $\lvert A_i\cap A_j
 all $i\neq j$, and yet if $B$ has non-empty intersection with all $A_i$ then there exists $A_j$
 such that $\lvert B\cap A_j\rvert \gg \log n$.
 -/
-@[category research solved, AMS 5, formal_proof using lean4 at
+@[category research solved, question, AMS 5, formal_proof using lean4 at
   "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos664.lean#L214"]
-theorem erdos_664 : answer(False) ↔
-    ∀ c : ℝ, 0 < c → c < 1 → ∃ K : ℕ, ∀ (n m : ℕ) (A : Fin m → Finset (Fin n)),
+theorem erdos_664 :
+    ¬ ∀ c : ℝ, 0 < c → c < 1 → ∃ K : ℕ, ∀ (n m : ℕ) (A : Fin m → Finset (Fin n)),
       (∀ i, c * √n < (A i).card) → (∀ i j, i ≠ j → (A i ∩ A j).card ≤ 1) →
         ∃ B : Finset (Fin n), (∀ i, (B ∩ A i).Nonempty) ∧
           ∀ i, (B ∩ A i).card ≤ K := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Alon's counterexample already works for $c=2/5$. -/
 @[category research solved, AMS 5, formal_proof using lean4 at
   "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos664.lean#L214"]
@@ -70,15 +74,15 @@ theorem erdos_664.variants.two_fifths :
 In [Er81] the condition $\lvert A_i\cap A_j\rvert\leq 1$ for all $i\neq j$ is replaced by every
 two points in $\{1,\ldots,n\}$ being contained in exactly one $A_i$, that is,
 $A_1,\ldots,A_m$ is a pairwise balanced block design. The bound $\lvert A_i\rvert>c\sqrt{n}$ is
-kept, only the condition $c<1$ is omitted. This weaker version remains open, although Alon
-conjectures the answer there to also be no.
+kept, only the condition $c<1$ is omitted. The answer is no, disproved by Jiaxi Nie [Ni26].
 -/
-@[category research open, AMS 5]
-theorem erdos_664.variants.block_design : answer(sorry) ↔
-    ∀ c : ℝ, 0 < c → ∃ K : ℕ, ∀ (n m : ℕ) (A : Fin m → Finset (Fin n)),
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000060&version=1"]
+theorem erdos_664.variants.block_design :
+    ¬ (∀ c : ℝ, 0 < c → ∃ K : ℕ, ∀ (n m : ℕ) (A : Fin m → Finset (Fin n)),
       (∀ i, c * √n < (A i).card) → (∀ x y : Fin n, x ≠ y → ∃! i, x ∈ A i ∧ y ∈ A i) →
         ∃ B : Finset (Fin n), (∀ i, (B ∩ A i).Nonempty) ∧
-          ∀ i, (B ∩ A i).card ≤ K := by
+          ∀ i, (B ∩ A i).card ≤ K) := by
   sorry
 
 end Erdos664

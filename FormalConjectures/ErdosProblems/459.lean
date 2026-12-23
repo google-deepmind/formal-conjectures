@@ -38,6 +38,27 @@ composed entirely of primes dividing `u * v`.)
 -/
 noncomputable def f (u : ℕ) : ℕ := sInf {v | u < v ∧ v.primeFactors ⊆ u.primeFactors}
 
+/-- For composite $u$, multiplying by its least prime factor gives an admissible value
+strictly below $u^2$. -/
+@[category API, AMS 11]
+theorem f_lt_sq_of_not_prime {u : ℕ} (hu : 2 ≤ u) (h : ¬ u.Prime) : f u < u ^ 2 := by
+  have hu0 : 0 < u := by omega
+  have hp : 1 < u.minFac := (Nat.minFac_prime (by omega : u ≠ 1)).one_lt
+  calc
+    f u ≤ u * u.minFac := by
+      unfold f
+      apply Nat.sInf_le
+      refine ⟨?_, ?_⟩
+      · simpa using (mul_lt_mul_of_pos_left hp hu0)
+      · intro q hq
+        obtain ⟨hq', hd, _⟩ := Nat.mem_primeFactors.mp hq
+        exact Nat.mem_primeFactors.mpr
+          ⟨hq', (hq'.dvd_mul.mp hd).elim id (fun hqf => hqf.trans (Nat.minFac_dvd u)), hu0.ne'⟩
+    _ < u ^ 2 := by
+      rw [pow_two]
+      exact mul_lt_mul_of_pos_left ((Nat.not_prime_iff_minFac_lt hu).mp h) hu0
+
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $f(u)$ be the largest $v$ such that no $m\in (u,v)$ is composed entirely of primes dividing
 $uv$. Estimate $f(u)$.
@@ -50,6 +71,7 @@ that $f(n) = (1 + o(1))n$ for almost all $n$.
 theorem erdos_459 {u : ℕ} (hu : 2 ≤ u) : u + 2 ≤ f u ∧ f u ≤ u ^ 2 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The upper bound $f u ≤ u ^ 2$ is attained exactly when `u` is prime: $f p = p ^ 2$.
 -/

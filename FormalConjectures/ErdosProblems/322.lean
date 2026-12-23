@@ -45,10 +45,22 @@ def representationCount (k n : ℕ) : ℕ :=
 /--
 Let $k\geq 3$ and $A\subset \mathbb{N}$ be the set of $k$th powers. What is the order of growth of $1_A^{(k)}(n)$, i.e. the number of representations of $n$ as the sum of $k$ many $k$th powers? Does there exist some $c>0$ and infinitely many $n$ such that $$1_A^{(k)}(n) >n^c?$$
 -/
-@[category research open, AMS 11]
-theorem erdos_322 : answer(sorry) ↔
+@[category research open, question, AMS 11]
+theorem erdos_322 :
     ∀ k : ℕ, 3 ≤ k → ∃ c > (0 : ℝ),
       {n : ℕ | (n : ℝ) ^ c < representationCount k n}.Infinite := by
+  sorry
+
+/--
+**Hardy and Littlewood's Hypothesis $K^*$.** For each $k\geq 3$, let $A$ be the set of
+positive $k$th powers. For all $\epsilon>0$ and all $N$,
+$$\sum_{n\leq N} 1_A^{(k)}(n)^2 \ll_{k,\epsilon} N^{1+\epsilon}.$$
+-/
+@[category research open, AMS 11]
+theorem erdos_322.variants.hypothesis_K_star :
+    ∀ k : ℕ, 3 ≤ k → ∀ ε > (0 : ℝ), ∃ C > (0 : ℝ), ∀ N : ℕ,
+      (∑ n ∈ Finset.Icc 1 N, (representationCount k n : ℝ) ^ 2) ≤
+        C * (N : ℝ) ^ (1 + ε) := by
   sorry
 
 end Erdos322

@@ -57,8 +57,8 @@ Leinster groups.
 Formalized via the negation of "Does there exist an n such that all Leinster groups have
 order less than n".
 -/
-@[category research open, AMS 20]
-theorem infinitely_many_leinster_groups : answer(sorry) ↔
+@[category research open, question, AMS 20]
+theorem infinitely_many_leinster_groups :
     ¬∃ n : ℕ, ∀ G : Type, ∀ (_ : Group G) (_ : Fintype G),
       IsLeinster G → Fintype.card G < n := by
   sorry
@@ -82,7 +82,9 @@ to a perfect number.
 
 Reference: Leinster, Tom (2001). "Perfect numbers and groups". Theorem 2.1.
 -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000054"]
 theorem abelian_is_leinster_iff_cyclic_perfect (G : Type*) [CommGroup G] [Fintype G] :
     IsLeinster G ↔ IsCyclic G ∧ Nat.Perfect (Fintype.card G) := by
   sorry
@@ -94,7 +96,9 @@ For example, `S₃ × C₅` (order 30) and `A₅ × C₁₅₁₂₈` are Leinst
 
 Reference: Leinster, Tom (2001). "Perfect numbers and groups".
 -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000054"]
 theorem exists_nonabelian_leinster_group :
     ∃ G : Type, ∃ (_ : Group G) (_ : Fintype G),
       IsLeinster G ∧ ¬ ∀ (a b : G), a * b = b * a := by
@@ -110,7 +114,9 @@ dihedral Leinster groups.
 
 Reference: Leinster, Tom (2001). "Perfect numbers and groups".
 -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000054"]
 theorem dihedral_is_leinster_iff_odd_perfect (n : ℕ) [NeZero n] :
     IsLeinster (DihedralGroup n) ↔ Nat.Perfect n ∧ Odd n := by
   sorry

@@ -91,7 +91,8 @@ transcendental numbers. Alternatively, an elementary nested-interval constructio
 `j`, which already rules out equidistribution for uncountably many, hence some transcendental,
 `x`. By Koksma's metric theorem (Kuipers–Niederreiter, Chapter 1, Section 4), the sequence
 `x * (3 / 2) ^ n` is equidistributed modulo `1` for almost all `x`. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000013"]
 theorem isEquidistributedModuloOne_transcendental_three_halves_pow :
     ¬ ∀ x : ℝ, Transcendental ℚ x →
       IsEquidistributedModuloOne (fun n ↦ x * (3 / 2 : ℝ) ^ n) := by
@@ -100,17 +101,21 @@ theorem isEquidistributedModuloOne_transcendental_three_halves_pow :
 /--
 The sequence `(3/2)^n` has infinitely many accumulation points modulo `1`.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000013"]
 theorem isAccumulationPoint_three_halves_pow_infinite :
     {x | IsAccumulationPoint x (fun n => Int.fract <| (3 / 2 : ℝ)^n)}.Infinite := by
   sorry
 
+def isAccumulationPoint_three_halves_pow.answer : ℝ := sorry
+
 /--
 Find an accumulation point of the sequence `(3/2)^n` modulo `1`.
 -/
-@[category research open, AMS 11]
+@[category research open, question value, AMS 11]
 theorem isAccumulationPoint_three_halves_pow :
-    IsAccumulationPoint answer(sorry) (fun n => Int.fract <| (3 / 2 : ℝ)^n) := by
+    IsAccumulationPoint isAccumulationPoint_three_halves_pow.answer
+      (fun n => Int.fract <| (3 / 2 : ℝ)^n) := by
   sorry
 
 /-- The values of `(3/2)^n` modulo `1` are pairwise distinct: if `(3/2)^n - (3/2)^m` were an

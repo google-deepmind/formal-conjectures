@@ -52,6 +52,7 @@ def sequenceSet : ℕ → Set ℕ
 /-- The set of integers which eventually appear in the sequence, which is the union of all $A_n$. -/
 def generatedSet : Set ℕ := ⋃ n : ℕ, sequenceSet n
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $a_1 = 2$ and $a_2 = 3$ and continue the sequence by appending to $a_1, \ldots, a_n$ all possible
 values of $a_i a_j - 1$ with $i \neq j$.
@@ -67,17 +68,31 @@ density. The linked formal proof (Alexeev and Codex) shows that there is `c > 0`
 `c * x ≤ #{n ∈ [1, x] | n ∈ generatedSet}` for all large `x`, which gives
 `c / 2 ≤ generatedSet.lowerDensity`.
 -/
-@[category research solved, AMS 11, formal_proof using lean4 at
+@[category research solved, question, AMS 11, formal_proof using lean4 at
   "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos424.lean#L6409"]
-theorem erdos_424 : answer(True) ↔ 0 < generatedSet.lowerDensity := by
+theorem erdos_424 : 0 < generatedSet.lowerDensity := by
   sorry
 
 /--
 A literal interpretation of "positive density": the natural density of `generatedSet` exists
 (i.e. the lower and upper density agree) and is positive.
+
+The answer is yes: the density is `2 / 3`, see `erdos_424.variants.density_two_thirds`.
 -/
-@[category research open, AMS 11]
-theorem erdos_424.variants.exact_density : answer(sorry) ↔ generatedSet.HasPosDensity := by
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000051&version=1"]
+theorem erdos_424.variants.exact_density : generatedSet.HasPosDensity := by
+  sorry
+
+/--
+The set of integers which eventually appear has natural density `2 / 3`. No larger value is
+possible, since none of them is congruent to `1` modulo `3`.
+
+The linked formal proof is by Opwis and Claude.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000051&version=1"]
+theorem erdos_424.variants.density_two_thirds : generatedSet.HasDensity (2 / 3) := by
   sorry
 
 -- TODO(firsching): formalize the statements from the additional material

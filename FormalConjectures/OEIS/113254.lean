@@ -18,7 +18,7 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# Square odd-indexed terms in the recurrence $a(n) = 8a(n-1) - 8a(n-2) + 8a(n-3) - a(n-4)$
+# Square odd-indexed terms in the recurrence $a(n) = -4a(n-1) + 256a(n-3) + 4096a(n-4)$
 
 A113254: Corresponds to $m = 8$ in a family of 4th-order linear recurrence sequences.
 
@@ -68,6 +68,7 @@ lemma a_3 : a 3 = 3136 := by rfl
 lemma a_4 : a 4 = -15616 := by rfl
 
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Conjecture: $a(8, 2n+1)$ is a perfect square for all $n$ (see A113249).
 
