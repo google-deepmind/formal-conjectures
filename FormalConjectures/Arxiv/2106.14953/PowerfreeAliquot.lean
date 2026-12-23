@@ -29,9 +29,6 @@ by *Paul Pollack, Akash Singha Roy*
 
 namespace Arxiv.«2106.14953»
 
-/-- A natural number `n` is `k`-free if no integer $m > 1$ has $m^k \mid n$. -/
-def IsKFree (k n : ℕ) : Prop := ∀ m : ℕ, 1 < m → ¬ m ^ k ∣ n
-
 /-- The sum of the proper divisors of `n`. -/
 def aliquot (n : ℕ) : ℕ := ∑ d ∈ n.properDivisors, d
 
@@ -41,7 +38,7 @@ where $s(n)$ is the sum of the proper divisors of $n$. Pollack and Singha Roy pr
 statement for every $k \ge 4$, so the conjecture is open only for $k = 2$ and $k = 3$. -/
 @[category research open, AMS 11]
 theorem powerfree_iff_aliquot_powerfree_of_two_three (k : ℕ) (hk : k = 2 ∨ k = 3) :
-    {n : ℕ | IsKFree k n ↔ IsKFree k (aliquot n)}.HasDensity 1 := by
+    {n : ℕ | Powerfree k n ↔ Powerfree k (aliquot n)}.HasDensity 1 := by
   sorry
 
 end Arxiv.«2106.14953»
