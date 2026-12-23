@@ -125,8 +125,12 @@ additional assumption that no three points are on a line. Let $x_1,\ldots,x_n\in
 no three points on a line and no four points on a circle. Is there some $x_i$ with at least
 $(\frac{1}{3}+c)n$ distinct distances to the other $x_j$, for some constant $c>0$ and all large
 $n$?
+
+Yes. The bound in `erdos_654.parts.ii` holds even when three points are collinear, so the
+same constant and threshold work in general position.
 -/
-@[category research open, question, AMS 52]
+@[category research solved, question, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000013&version=1"]
 theorem erdos_654.variants.general_position :
     ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, ∀ A : Finset ℝ², #A = n → InGeneralPosition A →
       ∃ x ∈ A, (1 / 3 + c) * (n : ℝ) < (distinctDistancesFrom A x : ℝ) := by
