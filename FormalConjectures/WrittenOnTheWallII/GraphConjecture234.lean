@@ -46,7 +46,9 @@ leaves, a path $r x y$ where $y$ carries a leaf and a pendant path of length $2$
 length $3$ ($15$ vertices, a tree). Here $\gamma_t = 6$ and $\mathrm{ecc}(B) = 7$. The degrees $1$
 and $2$ both occur $6$ times, so the smallest most frequent degree is $1$ and the right side is $7$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000122"]
 theorem conjecture234 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected → 2 ≤ Fintype.card α →
