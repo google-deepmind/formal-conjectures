@@ -71,7 +71,56 @@ theorem cantor_example :
       (1 : ℝ) / (n.val.choose 2 : ℝ)) (q : ℝ)) ∧
     (∃ q : ℚ, HasSum (fun n : Set.Ici (3 : ℕ) ↦
       (1 : ℝ) / ((n.val.choose 2 : ℝ) - 1)) (q : ℝ)) := by
-  sorry
+  -- Telescoping: the partial sums of `1/(n+k+1) - 1/(n+k+2)` collapse to `1/(k+1) - 1/(n+k+1)`.
+  have key : ∀ k : ℕ,
+      HasSum (fun n : ℕ ↦ (1 : ℝ) / (n + k + 1) - 1 / (n + k + 2)) (1 / (k + 1)) := by
+    intro k
+    have hnonneg : ∀ i : ℕ, (0 : ℝ) ≤ 1 / (i + k + 1) - 1 / (i + k + 2) := fun i ↦ by
+      rw [sub_nonneg]
+      exact one_div_le_one_div_of_le (by positivity) (by linarith)
+    rw [hasSum_iff_tendsto_nat_of_nonneg hnonneg]
+    have hsum : ∀ n : ℕ, ∑ i ∈ Finset.range n, ((1 : ℝ) / (i + k + 1) - 1 / (i + k + 2)) =
+        1 / (k + 1) - 1 / (n + k + 1) := by
+      intro n
+      induction n with
+      | zero => simp
+      | succ m ih => rw [Finset.sum_range_succ, ih]; push_cast; ring
+    simp only [hsum]
+    have h1 : Tendsto (fun n : ℕ ↦ (1 : ℝ) / (n + k + 1)) atTop (𝓝 0) := by
+      simp only [one_div]
+      exact Tendsto.inv_tendsto_atTop (tendsto_atTop_add_const_right _ 1
+        (tendsto_atTop_add_const_right _ (k : ℝ) tendsto_natCast_atTop_atTop))
+    simpa using tendsto_const_nhds.sub h1
+  -- Reindex a sum over `ℕ` to a sum over the subtype `Set.Ici k`.
+  have reindex : ∀ (k : ℕ) (f : ℕ → ℝ) (c : ℝ), HasSum (fun n : ℕ ↦ f (n + k)) c →
+      HasSum (fun m : Set.Ici k ↦ f m.1) c := by
+    intro k f c h
+    refine (Equiv.hasSum_iff (⟨fun n ↦ ⟨n + k, by simp⟩, fun m ↦ m.1 - k, fun n ↦ by simp,
+      fun m ↦ Subtype.ext (Nat.sub_add_cancel m.2)⟩ : ℕ ≃ Set.Ici k)).mp ?_
+    simpa [Function.comp_def] using h
+  refine ⟨⟨2, ?_⟩, ⟨11 / 9, ?_⟩⟩
+  · -- `1/C(n+2,2) = 2 (1/(n+1) - 1/(n+2))`, one telescope.
+    refine reindex 2 (fun x ↦ (1 : ℝ) / (x.choose 2 : ℝ)) _ ?_
+    convert (key 0).mul_left 2 using 1
+    · funext n
+      rw [Nat.cast_choose_two]
+      push_cast
+      rw [show ((n : ℝ) + 2) - 1 = (n : ℝ) + 1 by ring]
+      field_simp [(by positivity : ((n : ℝ) + 1) ≠ 0), (by positivity : ((n : ℝ) + 2) ≠ 0)]
+      ring
+    · norm_num
+  · -- `1/(C(n+3,2) - 1) = (2/3)(1/(n+1) - 1/(n+4))`, three chained telescopes.
+    refine reindex 3 (fun x ↦ (1 : ℝ) / ((x.choose 2 : ℝ) - 1)) _ ?_
+    convert (((key 0).add (key 1)).add (key 2)).mul_left (2 / 3 : ℝ) using 1
+    · funext n
+      rw [Nat.cast_choose_two]
+      push_cast
+      rw [show ((n : ℝ) + 3) * ((n : ℝ) + 3 - 1) / 2 - 1 = ((n : ℝ) + 1) * ((n : ℝ) + 4) / 2
+        by ring]
+      field_simp [(by positivity : ((n : ℝ) + 1) ≠ 0), (by positivity : ((n : ℝ) + 2) ≠ 0),
+        (by positivity : ((n : ℝ) + 3) ≠ 0), (by positivity : ((n : ℝ) + 4) ≠ 0)]
+      ring
+    · norm_num
 
 /-- It remains open whether one can achieve $\limsup a_n^{1/2^n}>1$.
 The infinitely-often formulation also covers an infinite limsup. -/

@@ -46,7 +46,9 @@ paths of length $3$, so $n = 10$ and $\mathrm{girth}(G) = 6$. Then
 $\gamma_t(G) = 4$, while every vertex has at least $6$ vertices within distance $2$, so
 $\delta(G^2) - 1 = 5$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000053"]
 theorem conjecture275 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α),
       G.Connected → 6 ≤ G.girth →
