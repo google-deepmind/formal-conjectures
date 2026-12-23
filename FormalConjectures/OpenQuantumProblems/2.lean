@@ -171,26 +171,24 @@ def ThreeCopyRatDistillable (d : ℕ) (a : ℚ) : Prop :=
 def cutAverage {d : ℕ} (c : RatTestMatrix d) : ℚ :=
   t0 c - (1 / 6 : ℚ) * (t1 c + t2 c) + (1 / 4 : ℚ) * t3 c
 
-set_option linter.style.formal_proof_palomar false in
 /-- **Three-copy Werner threshold reduction:** for every $d \ge 2$, nonnegativity of the endpoint
 form $q(1/2, c)$ on rational rank-at-most-two matrices implies that rational three-copy
 distillability holds precisely for $a > 1/2$. See [MB26] and [Su26]. -/
 @[category research solved, AMS 15 81,
   formal_proof using lean4 at
-    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/werner-3copy-certify/Werner3CopyCertify.lean#L46"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000089&version=1"]
 theorem threeCopy_threshold_of_endpoint (d : ℕ) (hd : 2 ≤ d)
     (he : ∀ c : RatTestMatrix d, RankAtMostTwo c → 0 ≤ wernerForm (1 / 2) c) (a : ℚ) :
     (1 / 2 : ℚ) < a ↔ ThreeCopyRatDistillable d a := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- **Sharp three-copy Werner lower curve:** for every $d \ge 2$ and $0 \le a \le 1/2$, assuming
 both the endpoint inequality and nonnegativity of `cutAverage` on rank-at-most-two matrices,
 $q(a, c) \ge (1 - 2a)(1 - a)^2 t_0(c)$ for all rank-at-most-two $c$, attained with $t_0(c) = 2$.
 See [MB26] and [Su26]. -/
 @[category research solved, AMS 15 81,
   formal_proof using lean4 at
-    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/werner-3copy-certify/Werner3CopyCertify.lean#L67"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000089&version=1"]
 theorem threeCopy_sharp_curve_of_endpoint_and_cuts (d : ℕ) (hd : 2 ≤ d)
     (he : ∀ c : RatTestMatrix d, RankAtMostTwo c → 0 ≤ wernerForm (1 / 2) c)
     (hcut : ∀ c : RatTestMatrix d, RankAtMostTwo c → 0 ≤ cutAverage c)
