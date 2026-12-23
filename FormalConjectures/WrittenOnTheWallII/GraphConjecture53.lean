@@ -41,7 +41,8 @@ $$f(G) \ge 2 \left\lceil \frac{\mathrm{mode}_{\min}(\overline{G})}{\deg_{\mathrm
 where $f(G)$ is the order of a largest induced forest, $\mathrm{mode}_{\min}(\overline{G})$ is the
 smallest most frequent degree of the complement $\overline{G}$, and $\deg_{\mathrm{avg}}(G)$ is the
 average degree. The right side grows with the mode, so the claim says that some most frequent
-degree of $\overline{G}$ satisfies the bound.
+degree of $\overline{G}$ satisfies the bound. The statement assumes at least two vertices, so that
+$\deg_{\mathrm{avg}}(G) > 0$.
 
 The claim is false. Take the vertices $0, \dots, 9$ and the edges $05, 07, 08, 09, 16,
 18, 28, 39, 49, 57, 59, 68, 79$. Here $f = 7$ and $\deg_{\mathrm{avg}}(G) = 13/5$. The only most
@@ -49,7 +50,8 @@ frequent degree of $\overline{G}$ is $8$, so the right side is $2 \lceil 40/13 \
 -/
 @[category research solved, AMS 5]
 theorem conjecture53 :
-    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
+    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α]
+      (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected →
       let cnt := fun d => (Finset.univ.filter fun v => Gᶜ.degree v = d).card
       let avg := (∑ v, (G.degree v : ℝ)) / Fintype.card α
