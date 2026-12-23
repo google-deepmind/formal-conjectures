@@ -41,7 +41,9 @@ If every weight is zero, use the uniform distribution. -/
 noncomputable def ofWeights {α : Type*} [Fintype α] [Nonempty α]
     (f : α → ℝ≥0) : PMF α := by
   classical
-  exact if h : ∑ a, f a = 0 then PMF.uniformOfFintype α else
+  exact if h : ∑ a, f a = 0 then
+    PMF.normalize (fun _ : α ↦ 1) (by simp [tsum_fintype]) (by simp [tsum_fintype])
+    else
     PMF.normalize (fun a ↦ (f a : ℝ≥0∞))
       (by
         rw [tsum_fintype, ← ENNReal.ofNNReal_finsetSum]
@@ -54,7 +56,7 @@ theorem ofWeights_apply {α : Type*} [Fintype α] [Nonempty α] (f : α → ℝ�
     (hf : ∑ a, f a ≠ 0) (a : α) :
     ofWeights f a = (f a : ℝ≥0∞) / (∑ b, f b : ℝ≥0) := by
   classical
-  simp only [ofWeights, dif_neg hf, PMF.normalize_apply, tsum_fintype,
+  simp only [ofWeights, dite_eq_right hf, PMF.normalize_apply, tsum_fintype,
     ← ENNReal.ofNNReal_finsetSum, div_eq_mul_inv]
 
 /-- Sampling-without-replacement likelihood of a complete ranking. Positive weights give the

@@ -52,7 +52,9 @@ Balakran proved this holds for $k = 1$.
 
 Let $k = 1$. Does $((n+k)!)^2∣(2n)!$ for infinitely many $n$?
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000040&version=1"]
 theorem erdos_727.variants.k_1 :
     letI k := 1
     Set.Infinite {n : ℕ | (n + k)! ^ 2 ∣ (2 * n)!} := by
@@ -62,7 +64,9 @@ theorem erdos_727.variants.k_1 :
 Erdős, Graham, Ruzsa, and Straus observe that the method of Balakran can be further used to prove
 that there are infinitely many $n$ such that $(n+k)!(n+1)!∣(2n)!$
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000040&version=1"]
 theorem erdos_727.variants.k_1_2 (k : ℕ) (hk : 2 ≤ k) :
     Set.Infinite {n : ℕ |
       (Nat.factorial (n + k)) * (Nat.factorial (n + 1)) ∣ Nat.factorial (2 * n)} := by
