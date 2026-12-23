@@ -84,7 +84,9 @@ vertex set can be extended, by adding edges, to a triangle-free graph of diamete
 most $3$. This shows that the infimum defining `minNewEdges r G` ranges over a nonempty
 set for every `3 ≤ r`.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000008&version=1"]
 theorem erdos_619.variants.add_edges_diam_three {V : Type*} [Fintype V]
     (G : SimpleGraph V) (hG : G.Connected) (hG' : G.CliqueFree 3) :
     ∃ H : SimpleGraph V, G ≤ H ∧ H.CliqueFree 3 ∧ H.ediam ≤ 3 := by
@@ -94,7 +96,9 @@ theorem erdos_619.variants.add_edges_diam_three {V : Type*} [Fintype V]
 Erdős, Gyárfás and Ruszinkó [EGR98]: $h_3(G) \leq n$ for every connected triangle-free
 graph $G$ on $n$ vertices.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000008&version=1"]
 theorem erdos_619.variants.h_three_le {V : Type*} [Fintype V]
     (G : SimpleGraph V) (hG : G.Connected) (hG' : G.CliqueFree 3) :
     minNewEdges 3 G ≤ Fintype.card V := by
@@ -115,7 +119,8 @@ Erdős, Gyárfás and Ruszinkó [EGR98]: there is a constant $c > 0$ such that f
 $n$ there exist connected triangle-free graphs $G$ on $n$ vertices with
 $h_3(G) \geq n - c$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000040"]
 theorem erdos_619.variants.h_three_lower :
     ∃ c > (0 : ℝ), ∀ n : ℕ, 0 < n →
       ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V),

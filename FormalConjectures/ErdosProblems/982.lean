@@ -52,4 +52,24 @@ theorem erdos_982.variants.concyclic {n : ℕ} (p : Fin n → ℝ²) (hp : Funct
     { d : ℝ | ∃ j : Fin n, j ≠ i ∧ d = dist (p i) (p j) }.ncard ≥ n / 2 := by
   sorry
 
+/--
+Let $n$ points of the plane lie in the annulus
+$R(1 - \varepsilon) \leq |p - c| \leq R(1 + \varepsilon)$ and be pairwise at distance at
+least $s$. If $8\varepsilon(1 + \varepsilon)R^2 < s^2(1 - \varepsilon)$, then every point has at
+least $\lfloor\frac{n}{2}\rfloor$ different distances to the other points.
+
+This does not require convexity or the assumption $3 \leq n$. The case $\varepsilon = 0$ is the
+concyclic case.
+-/
+@[category research solved, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000056&version=1"]
+theorem erdos_982.variants.near_circle {n : ℕ} (p : Fin n → ℝ²) (c : ℝ²) (R ε s : ℝ)
+    (hR : 0 < R) (hε0 : 0 ≤ ε) (hε1 : ε < 1) (hs0 : 0 ≤ s)
+    (hs : 8 * ε * (1 + ε) * R ^ 2 < s ^ 2 * (1 - ε))
+    (hann : ∀ j, R * (1 - ε) ≤ dist (p j) c ∧ dist (p j) c ≤ R * (1 + ε))
+    (hsep : ∀ j k, j ≠ k → s ≤ dist (p j) (p k)) (i : Fin n) :
+    { d : ℝ | ∃ j : Fin n, j ≠ i ∧ d = dist (p i) (p j) }.ncard ≥ n / 2 := by
+  sorry
+
 end Erdos982
