@@ -90,6 +90,45 @@ theorem erdos_1114.variants.rolle {N : ℕ} {a d : ℝ} (hd : 0 < d) {f : ℝ[X]
       ∃! x : ℝ, x ∈ Set.Ioo (a + d * k) (a + d * (k + 1)) ∧ f.derivative.eval x = 0) ∧
     (∀ x : ℝ, f.derivative.eval x = 0 →
       ∃ k : ℕ, k < N ∧ x ∈ Set.Ioo (a + d * k) (a + d * (k + 1))) := by
-  sorry
+  -- Rolle's theorem gives a zero `c k` of `f'` in each interval.
+  have hex : ∀ k : ℕ, k < N →
+      ∃ c ∈ Set.Ioo (a + d * k) (a + d * (k + 1)), f.derivative.eval c = 0 := by
+    intro k hk
+    have h1 := hroots (k + 1) hk
+    push_cast at h1
+    obtain ⟨c, hc, hc0⟩ := exists_deriv_eq_zero (f := fun x => f.eval x) (by nlinarith)
+      f.continuous.continuousOn ((hroots k hk.le).trans h1.symm)
+    exact ⟨c, hc, by rwa [Polynomial.deriv] at hc0⟩
+  choose! c hc hc0 using hex
+  -- The intervals are pairwise disjoint.
+  have huniq : ∀ j k : ℕ, ∀ x ∈ Set.Ioo (a + d * j) (a + d * (j + 1)),
+      x ∈ Set.Ioo (a + d * k) (a + d * (k + 1)) → j = k := by
+    intro j k x hj hk
+    by_contra hne
+    rcases Nat.lt_or_gt_of_ne hne with h | h
+    · have : (j : ℝ) + 1 ≤ k := by exact_mod_cast h
+      nlinarith [hj.2, hk.1]
+    · have : (k : ℝ) + 1 ≤ j := by exact_mod_cast h
+      nlinarith [hk.2, hj.1]
+  -- `f'` is nonzero of degree at most `N`, so these `N` zeros are all of its zeros.
+  have hf' : f.derivative ≠ 0 := fun h => by
+    have := Polynomial.derivative_eq_zero.mp h
+    omega
+  have hall : (Finset.range N).image c = f.derivative.roots.toFinset := by
+    refine Finset.eq_of_subset_of_card_le (Finset.image_subset_iff.mpr fun k hk => ?_) ?_
+    · simpa [hf'] using hc0 k (Finset.mem_range.mp hk)
+    rw [Finset.card_image_of_injOn (f := c) (s := Finset.range N) fun j hj k hk hjk =>
+      huniq j k _ (hc j (by simpa using hj)) (hjk ▸ hc k (by simpa using hk)), Finset.card_range]
+    have := Polynomial.natDegree_derivative_lt (p := f) (by omega)
+    exact (Multiset.toFinset_card_le _).trans ((Polynomial.card_roots' _).trans (by omega))
+  have hzero : ∀ x : ℝ, f.derivative.eval x = 0 → ∃ k < N, c k = x := fun x hx => by
+    have : x ∈ (Finset.range N).image c := by rw [hall]; simpa [hf'] using hx
+    simpa using this
+  refine ⟨fun k hk => ⟨c k, ⟨hc k hk, hc0 k hk⟩, ?_⟩, fun x hx => ?_⟩
+  · rintro x ⟨hx, hx0⟩
+    obtain ⟨j, hj, rfl⟩ := hzero x hx0
+    rw [huniq j k _ (hc j hj) hx]
+  · obtain ⟨k, hk, rfl⟩ := hzero x hx
+    exact ⟨k, hk, hc k hk⟩
 
 end Erdos1114

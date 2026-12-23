@@ -267,7 +267,7 @@ lemma qubitSICFamily_normalized (i : Fin 4) :
     simp [IsNormalized, qubitSICFamily, vec2, mkStateVector,
       EuclideanSpace.norm_eq, Fin.sum_univ_two, tetraA, tetraB,
       omega_norm, omega2_norm, abs_of_pos sqrt2_pos, abs_of_pos sqrt3_pos]
-  all_goals (try (field_simp; linarith [h2, h3]))
+  all_goals (field_simp; linarith [h2, h3])
 
 /-- The tetrahedral qubit SIC family has the correct constant pairwise overlap. -/
 @[category test, AMS 15 47 81]
@@ -289,7 +289,7 @@ lemma hesseFamily_normalized (i : Fin 9) :
     simp [IsNormalized, hesseFamily, vec3, mkStateVector,
       EuclideanSpace.norm_eq, Fin.sum_univ_three, hesseS,
       omega_norm, omega2_norm, abs_of_pos sqrt2_pos]
-  all_goals (try (field_simp; linarith [h2]))
+  all_goals (field_simp; linarith [h2])
 
 /-- The Hesse qutrit SIC family has the correct constant pairwise overlap. -/
 @[category test, AMS 15 47 81]

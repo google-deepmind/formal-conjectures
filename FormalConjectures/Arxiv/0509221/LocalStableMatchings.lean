@@ -92,7 +92,7 @@ noncomputable def rank {n : ℕ} (p : Profile n) (x y : Fin (n + 5)) : ℕ :=
 theorem rank_neighbor {n : ℕ} (p : Profile n) (x : Fin (n + 5)) (s : Fin 4) :
     rank p x (x + offset n s) = (p x s).val := by
   have h : ∃ t, x + offset n s = x + offset n t := ⟨s, rfl⟩
-  rw [rank, dif_pos h]
+  rw [rank, dite_eq_left h]
   have he : Classical.choose h = s :=
     offset_injective n (add_left_cancel (Classical.choose_spec h).symm)
   rw [he]
@@ -101,7 +101,7 @@ theorem rank_neighbor {n : ℕ} (p : Profile n) (x : Fin (n + 5)) (s : Fin 4) :
 @[category API, AMS 5]
 theorem rank_self {n : ℕ} (p : Profile n) (x : Fin (n + 5)) : rank p x x = 4 := by
   have h : ¬ ∃ s, x = x + offset n s := (ring n).irrefl
-  rw [rank, dif_neg h]
+  rw [rank, dite_eq_right h]
 
 /-- Every neighbor is preferable to being single. -/
 @[category API, AMS 5]
