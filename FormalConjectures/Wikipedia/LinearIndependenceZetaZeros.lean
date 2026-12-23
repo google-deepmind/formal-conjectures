@@ -21,81 +21,78 @@ public import FormalConjecturesUtil
 # The Linear Independence Conjecture for the Zeros of the Riemann Zeta Function
 
 *References:*
-* [W11] M. W. Wong, *A linear independence conjecture and related topics on zeta zeros*,
-  Math. Comput. Modelling **54** (2011), 2335–2340.
-* [H22] A. E. Ho, *An effective Linear Independence Conjecture for the zeros of the Riemann zeta
-  function*, preprint (2022).
-* [RS94] M. Rubinstein and P. Sarnak, *Chebyshev's bias*, Experiment. Math. **3** (1994), 173–197.
+* [RS94] M. Rubinstein and P. Sarnak, *Chebyshev's bias*, Experiment. Math. **3** (1994), 173–197,
+  [pdf](https://personal.math.ubc.ca/~gerg/teaching/592-Fall2018/papers/1994.Rubinstein.pdf).
+* [La23] Y. Lamzouri, *An effective Linear Independence conjecture for the zeros of the Riemann
+  zeta function and applications*, [arXiv:2311.04860](https://arxiv.org/abs/2311.04860).
+* [Mi] M. B. Milinovich, *Report on the Linear Independence Conjecture*,
+  [Oberwolfach Report](https://ems.press/content/serial-article-files/46657?nt=1#page=37).
 
 Write the nontrivial zeros of the Riemann zeta function as $\rho = \beta + i\gamma$. The
 **Linear Independence conjecture** (LI) asserts that the positive ordinates $\gamma > 0$ of the
-nontrivial zeros are linearly independent over the rational numbers $\mathbb{Q}$.
+nontrivial zeros, counted with multiplicity, are linearly independent over $\mathbb{Q}$.
 
-The conjecture is widely used as a hypothesis in analytic number theory. For example, Rubinstein
-and Sarnak's work on Chebyshev's bias [RS94] assumes the Generalized Riemann Hypothesis together
-with LI for the zeros of Dirichlet $L$-functions; Montgomery's pair correlation conjecture is
-consistent with LI. No nontrivial rational linear relation among the ordinates is known, and the
-conjecture remains open.
+Indexing the family by complex nontrivial zeros $\rho$ with $\operatorname{Im} \rho > 0$
+together with multiplicity preserves both simplicity of zeros and the Riemann Hypothesis as
+consequences of LI: a multiple zero or a symmetric pair $\beta + i\gamma$, $1 - \beta + i\gamma$
+($\beta \ne 1/2$) would yield two distinct indices with the same ordinate $\gamma$ and hence a
+nontrivial $\mathbb{Q}$-linear relation $\gamma - \gamma = 0$.
+
+No nontrivial rational linear relation among the ordinates is known, and the conjecture remains
+open.
 -/
 
 @[expose] public section
 
 namespace LinearIndependenceZetaZeros
 
-/-- The set of positive ordinates $\gamma > 0$ of nontrivial zeros $\beta + i\gamma$
-($0 < \beta < 1$) of the Riemann zeta function. -/
-def zetaPositiveOrdinates : Set ℝ :=
-  {γ : ℝ | 0 < γ ∧ ∃ β : ℝ, 0 < β ∧ β < 1 ∧ riemannZeta ((β : ℂ) + (γ : ℂ) * Complex.I) = 0}
+/-- The set of nontrivial zeros $\rho = \beta + i\gamma$ ($0 < \beta < 1$, $\gamma > 0$) of
+the Riemann zeta function in the upper half-plane. -/
+def zetaNontrivialZerosPosIm : Set ℂ :=
+  {ρ : ℂ | 0 < ρ.re ∧ ρ.re < 1 ∧ 0 < ρ.im ∧ riemannZeta ρ = 0}
 
-/-- Every positive ordinate is positive. -/
+/-- The index type of nontrivial zeros of $\zeta$ in the upper half-plane counted with
+multiplicity, where each zero $\rho$ appears `analyticOrderNatAt riemannZeta ρ` times. -/
+abbrev ZetaZeroWithMult : Type :=
+  Σ ρ : zetaNontrivialZerosPosIm, Fin (analyticOrderNatAt riemannZeta ρ.1)
+
+/-- Every nontrivial zero in `zetaNontrivialZerosPosIm` has positive imaginary part. -/
 @[category API, AMS 11]
-theorem pos_of_mem_zetaPositiveOrdinates {γ : ℝ} (hγ : γ ∈ zetaPositiveOrdinates) : 0 < γ :=
-  hγ.1
+theorem im_pos_of_mem_zetaNontrivialZerosPosIm {ρ : ℂ} (hρ : ρ ∈ zetaNontrivialZerosPosIm) :
+    0 < ρ.im :=
+  hρ.2.2.1
 
-/-- A real number $\gamma$ is a positive ordinate iff $\gamma > 0$ and $\beta + i\gamma$ is a
-nontrivial zero of $\zeta$ for some $\beta \in (0, 1)$. -/
-@[category API, AMS 11]
-theorem mem_zetaPositiveOrdinates_iff (γ : ℝ) :
-    γ ∈ zetaPositiveOrdinates ↔
-      0 < γ ∧ ∃ β : ℝ, 0 < β ∧ β < 1 ∧ riemannZeta ((β : ℂ) + (γ : ℂ) * Complex.I) = 0 :=
-  Iff.rfl
-
-/-- Conjugate symmetry: if $\gamma$ is a positive ordinate, witnessed by a zero
-$\beta + i\gamma$, then $\beta - i\gamma$ is also a zero of $\zeta$. -/
+/-- Conjugate symmetry: if $\rho$ is a nontrivial zero of $\zeta$ in the upper half-plane,
+then $\bar{\rho}$ is a nontrivial zero in the lower half-plane. -/
 @[category test, AMS 11]
-theorem neg_im_zero_of_mem {γ : ℝ} (hγ : γ ∈ zetaPositiveOrdinates) :
-    ∃ β : ℝ, 0 < β ∧ β < 1 ∧
-      riemannZeta ((β : ℂ) + ((-γ : ℝ) : ℂ) * Complex.I) = 0 := by
-  obtain ⟨-, β, hβ0, hβ1, hz⟩ := hγ
-  refine ⟨β, hβ0, hβ1, ?_⟩
-  have h := riemannZeta_conj ((β : ℂ) + (γ : ℂ) * Complex.I)
-  rw [hz, map_zero] at h
-  rw [← h]
-  congr 1
-  simp [map_add, map_mul, Complex.conj_I]
+theorem conj_zero_of_mem {ρ : ℂ} (hρ : ρ ∈ zetaNontrivialZerosPosIm) :
+    0 < (starRingEnd ℂ ρ).re ∧ (starRingEnd ℂ ρ).re < 1 ∧
+      (starRingEnd ℂ ρ).im < 0 ∧ riemannZeta (starRingEnd ℂ ρ) = 0 := by
+  obtain ⟨hre0, hre1, him, hz⟩ := hρ
+  refine ⟨by simpa using hre0, by simpa using hre1, by simpa using him, ?_⟩
+  rw [riemannZeta_conj, hz, map_zero]
 
-/-- No positive ordinate is zero (in particular each single ordinate is linearly independent
-over $\mathbb{Q}$). -/
+/-- No element of `zetaNontrivialZerosPosIm` has imaginary part $0$. -/
 @[category test, AMS 11]
-theorem zero_notMem_zetaPositiveOrdinates : (0 : ℝ) ∉ zetaPositiveOrdinates := by
-  intro h
-  exact lt_irrefl (0 : ℝ) h.1
+theorem im_ne_zero_of_mem {ρ : ℂ} (hρ : ρ ∈ zetaNontrivialZerosPosIm) : ρ.im ≠ 0 :=
+  hρ.2.2.1.ne'
 
-/-- If $\gamma$ is a positive ordinate then $q \gamma \ne 0$ for every nonzero rational $q$. -/
+/-- If $\rho$ is a nontrivial zero with $\operatorname{Im} \rho > 0$, then
+$q \operatorname{Im} \rho \ne 0$ for every nonzero rational $q$. -/
 @[category test, AMS 11]
-theorem rat_mul_ne_zero_of_mem {γ : ℝ} (hγ : γ ∈ zetaPositiveOrdinates) {q : ℚ} (hq : q ≠ 0) :
-    (q : ℝ) * γ ≠ 0 :=
-  mul_ne_zero (Rat.cast_ne_zero.mpr hq) hγ.1.ne'
+theorem rat_mul_im_ne_zero_of_mem {ρ : ℂ} (hρ : ρ ∈ zetaNontrivialZerosPosIm) {q : ℚ}
+    (hq : q ≠ 0) : (q : ℝ) * ρ.im ≠ 0 :=
+  mul_ne_zero (Rat.cast_ne_zero.mpr hq) hρ.2.2.1.ne'
 
 /--
-**The Linear Independence Conjecture (LI)** ([W11], [RS94]).
+**The Linear Independence Conjecture (LI)** ([RS94], [La23], [Mi]).
 
-The positive ordinates $\gamma > 0$ of the nontrivial zeros of the Riemann zeta function are
-linearly independent over $\mathbb{Q}$.
+The positive ordinates $\gamma = \operatorname{Im} \rho > 0$ of the nontrivial zeros of the
+Riemann zeta function, counted with multiplicity, are linearly independent over $\mathbb{Q}$.
 -/
 @[category research open, AMS 11]
 theorem linear_independence_conjecture :
-    LinearIndependent ℚ ((↑) : zetaPositiveOrdinates → ℝ) := by
+    LinearIndependent ℚ (fun x : ZetaZeroWithMult => x.1.1.im) := by
   sorry
 
 end LinearIndependenceZetaZeros
