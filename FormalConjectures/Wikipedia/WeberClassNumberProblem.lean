@@ -26,15 +26,14 @@ $\mathbb{Q} = \mathbb{B}_0 \subset \mathbb{B}_1 \subset \mathbb{B}_2 \subset \cd
 The union $\bigcup_n \mathbb{B}_n$ is the cyclotomic $\mathbb{Z}_2$-extension of $\mathbb{Q}$.
 
 **Weber's class number problem** asks whether every $\mathbb{B}_n$ has class number $1$.
-Weber proved this for $n \le 5$ (i.e. up to $\mathbb{B}_5 \subset \mathbb{Q}(\zeta_{128})$),
-and it is now known for $n \le 6$; the general case is open.
+Weber proved this for $n \le 3$, Bauer and Masley proved it for $n = 4$, van der Linden for
+$n = 5$, and Miller for $n = 6$; the general case is open.
 
 *References:*
 - H. Weber, *Theorie der Abel'schen Zahlkörper*, Acta Math. 8 (1886).
 - H. Yoshizaki, *Weber's class number problem and its variants*,
   [arXiv:2211.15201](https://arxiv.org/abs/2211.15201).
 - [Wikipedia, Cyclotomic field](https://en.wikipedia.org/wiki/Cyclotomic_field)
-- [OEIS A055513](https://oeis.org/A055513)
 -/
 
 @[expose] public section
