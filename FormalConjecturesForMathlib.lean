@@ -186,7 +186,9 @@ public import FormalConjecturesForMathlib.FieldTheory.MilnorKTheory
 public import FormalConjecturesForMathlib.FieldTheory.MvRatFunc.Defs
 public import FormalConjecturesForMathlib.Geometry.Euclidean
 public import FormalConjecturesForMathlib.Geometry.Group.Hyperbolic
+public import FormalConjecturesForMathlib.Geometry.Manifold.CoordinateCurvature
 public import FormalConjecturesForMathlib.Geometry.Manifold.LieGroupPresentation
+public import FormalConjecturesForMathlib.Geometry.Manifold.VacuumDevelopment
 public import FormalConjecturesForMathlib.Geometry.Metric
 public import FormalConjecturesForMathlib.Geometry.OrdinaryLines
 public import FormalConjecturesForMathlib.Geometry.«2d»
