@@ -48,6 +48,7 @@ noncomputable def D (a b : ℕ) : ℕ :=
 /-- $D(b)=\max_{1\leq a<b}D(a,b)$. -/
 noncomputable def Dmax (b : ℕ) : ℕ := (Finset.Ico 1 b).sup fun a ↦ D a b
 
+set_option linter.style.formal_proof_palomar false in
 /--
 For integers $1\leq a<b$ let $D(a,b)$ be the minimal value of $n_k$ such that there exist
 integers $1\leq n_1<\cdots <n_k$ with
@@ -71,13 +72,16 @@ theorem erdos_305 : ∃ δ : ℕ → ℝ, Tendsto δ atTop (nhds 0) ∧
   sorry
 
 /-- Bleicher and Erdős [BlEr76] have shown that $D(b)\ll b(\log b)^2$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000071"]
 theorem erdos_305.variants.bleicher_erdos : ∃ C : ℝ, 0 < C ∧
     ∀ᶠ b : ℕ in atTop, (Dmax b : ℝ) ≤ C * b * (log b) ^ 2 := by
   sorry
 
 /-- If $b=p$ is a prime then $D(p) \gg p\log p$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000002"]
 theorem erdos_305.variants.prime_lower_bound : ∃ c : ℝ, 0 < c ∧
     ∀ᶠ p : ℕ in atTop, p.Prime → c * p * log p ≤ Dmax p := by
   sorry

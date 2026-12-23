@@ -32,13 +32,7 @@ open Filter
 
 namespace Erdos1037
 
-/--
-A set `s` of vertices of a graph `G` is *trivial* if the subgraph it induces is empty or
-complete, that is, if `s` is an independent set or a clique of `G`.
--/
-def IsTrivialSet {V : Type*} (G : SimpleGraph V) (s : Set V) : Prop :=
-  G.IsIndepSet s ∨ G.IsClique s
-
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $G$ be a graph on $n$ vertices in which every degree occurs at most twice, and the number of
 distinct degrees is $>(\frac{1}{2}+\epsilon)n$. Must $G$ contain a trivial (empty or complete)
@@ -56,7 +50,7 @@ theorem erdos_1037 :
       (∀ d : ℕ, {v : Fin n | (G.neighborSet v).ncard = d}.ncard ≤ 2) →
       ((1 / 2 + ε) * (n : ℝ) <
         ((Set.range fun v : Fin n => (G.neighborSet v).ncard).ncard : ℝ)) →
-      ∃ s : Set (Fin n), IsTrivialSet G s ∧ (C * Real.log (n : ℝ) < (s.ncard : ℝ)) := by
+      ∃ s : Set (Fin n), G.IsHomogeneous s ∧ (C * Real.log (n : ℝ) < (s.ncard : ℝ)) := by
   sorry
 
 /--
@@ -64,13 +58,15 @@ Cambie, Chan, and Hunter have in the comment section given a simple construction
 $n$ vertices with at least $\frac{3}{4}n$ distinct degrees, every degree appears at most twice,
 and the largest trivial subgraph has size $O(\log n)$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000055"]
 theorem erdos_1037.variants.cambie_chan_hunter :
     ∃ C : ℝ, ∀ᶠ n : ℕ in atTop, ∃ G : SimpleGraph (Fin n),
       (∀ d : ℕ, {v : Fin n | (G.neighborSet v).ncard = d}.ncard ≤ 2) ∧
       (3 / 4 * (n : ℝ) ≤
         ((Set.range fun v : Fin n => (G.neighborSet v).ncard).ncard : ℝ)) ∧
-      ∀ s : Set (Fin n), IsTrivialSet G s → ((s.ncard : ℝ) ≤ C * Real.log (n : ℝ)) := by
+      ∀ s : Set (Fin n), G.IsHomogeneous s → ((s.ncard : ℝ) ≤ C * Real.log (n : ℝ)) := by
   sorry
 
 end Erdos1037

@@ -56,6 +56,7 @@ def IsWellDistributed (x : ℕ → ℝ) : Prop :=
     let count := (Finset.Ioc n (n + k)).filter (fun m ↦ x m ∈ I)
     abs ((count.card : ℝ) - (b - a) * k) < ε * k
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Is it true that, for every $\alpha$, the sequence $\{ \alpha p_n\}$ is not well-distributed,
 if $p_n$ is the sequence of primes?
@@ -72,7 +73,8 @@ theorem erdos_997 :
 Erdős proved that, if $n_k$ is a lacunary sequence, then the sequence $\{ \alpha n_k\}$ is not
 well-distributed for almost all $\alpha$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
 theorem erdos_997.variants.lacunary (n : ℕ → ℕ) (h : IsLacunary n) :
     ∀ᵐ α, ¬ IsWellDistributed (fun k ↦ Int.fract (α * (n k : ℝ))) := by
   sorry
@@ -85,7 +87,8 @@ reconstruct my 'proof' which perhaps never existed."
 
 The existence of such an $\alpha$ was established by Champagne, Le, Liu, and Wooley [CLLW24].
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
 theorem erdos_997.variants.irrational :
     ∃ α : ℝ, Irrational α ∧
       ¬ IsWellDistributed (fun n ↦ Int.fract (α * (n.nth Nat.Prime))) := by

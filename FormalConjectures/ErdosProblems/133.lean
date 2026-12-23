@@ -41,15 +41,42 @@ namespace Erdos133
 open scoped Classical in
 /--
 `f n` is the least possible maximum degree of a triangle-free graph on `n` vertices with
-diameter `2`, i.e. the largest `f` such that every such graph has a vertex of degree `≥ f`.
+diameter `2`. It is zero by convention if there are no such graphs.
 -/
 noncomputable def f (n : ℕ) : ℕ :=
   sInf {d | ∃ G : SimpleGraph (Fin n), G.CliqueFree 3 ∧ G.diam = 2 ∧ ∀ v, G.degree v ≤ d}
 
+open scoped Classical in
+/-- When the class of graphs is nonempty, a degree threshold is guaranteed for every
+graph in the class exactly when it is at most $f(n)$. -/
+@[category test, AMS 5]
+theorem le_f_iff {n k : ℕ} (hn : 0 < n)
+    (hex : ∃ G : SimpleGraph (Fin n), G.CliqueFree 3 ∧ G.diam = 2) :
+    k ≤ f n ↔ ∀ G : SimpleGraph (Fin n), G.CliqueFree 3 → G.diam = 2 →
+      ∃ v, k ≤ G.degree v := by
+  have hmax (G : SimpleGraph (Fin n)) : ∃ v, ∀ w, G.degree w ≤ G.degree v := by
+    obtain ⟨v, _, hv⟩ := Finset.exists_max_image Finset.univ (fun w ↦ G.degree w)
+      ⟨⟨0, hn⟩, Finset.mem_univ _⟩
+    exact ⟨v, fun w ↦ hv w (Finset.mem_univ w)⟩
+  unfold f
+  constructor
+  · intro hk G ht hd
+    obtain ⟨v, hv⟩ := hmax G
+    exact ⟨v, hk.trans (Nat.sInf_le ⟨G, ht, hd, hv⟩)⟩
+  · intro h
+    apply le_csInf
+    · obtain ⟨G, ht, hd⟩ := hex
+      obtain ⟨v, hv⟩ := hmax G
+      exact ⟨G.degree v, G, ht, hd, hv⟩
+    · rintro d ⟨G, ht, hd, hdeg⟩
+      obtain ⟨v, hv⟩ := h G ht hd
+      exact hv.trans (hdeg v)
+
+set_option linter.style.formal_proof_palomar false in
 /--
-Let $f(n)$ be minimal such that every triangle-free graph $G$ with $n$ vertices and diameter
-$2$ contains a vertex with degree $\geq f(n)$. What is the order of growth of $f(n)$? Does
-$f(n)/\sqrt{n}\to \infty$?
+For $n \geq 3$, let $f(n)$ be the largest integer such that every triangle-free graph on $n$
+vertices with diameter $2$ has a vertex of degree at least $f(n)$.
+What is the order of growth of $f(n)$? Does $f(n)/\sqrt{n}\to \infty$?
 
 Asked by Erdős and Pach. The lower bound $f(n)\geq (1-o(1))\sqrt{n}$ follows from the fact that
 a graph with maximum degree $d$ and diameter $2$ has at most $1+d+d(d-1)=d^2+1$ many vertices.
@@ -67,6 +94,7 @@ The precise asymptotics of $f(n)$ are unknown; Alon believes that the truth is $
 theorem erdos_133 : ¬ Tendsto (fun n : ℕ ↦ (f n : ℝ) / √n) atTop atTop := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- The order of growth of $f(n)$ is $\sqrt{n}$. -/
 @[category research solved, AMS 5, formal_proof using lean4 at
   "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos133.lean#L597"]

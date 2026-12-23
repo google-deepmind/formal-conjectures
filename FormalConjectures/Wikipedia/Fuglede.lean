@@ -55,9 +55,11 @@ theorem FugledeConjecture.variants.dim_1 :
 explicit $60$-point subsets of $\mathbb{Z}_{60} \times \mathbb{Z}_{12}$ lifted to finite
 unions of unit squares in $\mathbb{R}^2$. It is not yet published.
 -/
-@[category research open, question, AMS 42 46 47]
+@[category research solved, question, AMS 42 46 47,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000071&version=1"]
 theorem FugledeConjecture.variants.dim_2 :
-    FugledeConjectureFor 2 := by
+    ¬ FugledeConjectureFor 2 := by
   sorry
 
 /--
