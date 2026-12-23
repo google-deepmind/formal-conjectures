@@ -20,7 +20,7 @@ public import FormalConjecturesUtil
 /-!
 # The Isaacs–Navarro Conjecture
 
-In 2002, I. M. Isaacs and G. Navarro [IN02, Conjecture B] proposed a congruence refinement of the
+In 2002, I. M. Isaacs and G. Navarro [IN02, Conjecture A] proposed a congruence refinement of the
 McKay conjecture. Given a finite group $G$, a prime $p$, and an integer $a$ not divisible by $p$,
 let $f(G, p, a)$ denote the number of complex irreducible characters of $G$ whose degree is
 congruent to $a$ or $-a$ modulo $p$. The **Isaacs–Navarro Conjecture** asserts that for any Sylow
@@ -34,32 +34,35 @@ general case for arbitrary finite groups remains open.
 
 *References:*
 - [IN02] I. M. Isaacs and G. Navarro, *New refinements of the McKay conjecture for arbitrary finite
-  groups*, Ann. of Math. (2) **156** (2002), 333–344.
+  groups*, Ann. of Math. (2) **156** (2002), 333–344, Conjecture A (p. 334),
+  [arXiv:math/0411171](https://arxiv.org/pdf/math/0411171#page=2).
 - [Fo03] P. Fong, *The Isaacs–Navarro conjecture for symmetric groups*, J. Algebra **260** (2003),
   154–161.
-- [Na09] R. Nath, *The Navarro conjecture for the alternating groups, $p = 2$*, J. Algebra Appl.
-  **8** (2009), 837–844.
+- [Na09] R. Nath, *The Isaacs–Navarro conjecture for the alternating groups*, J. Algebra **321**
+  (2009), 2630–2648,
+  [ScienceDirect](https://www.sciencedirect.com/science/article/pii/S0021869309000040).
 - [CS26] M. Cabanes and B. Späth, *The McKay conjecture on character degrees*, Ann. of Math. (2)
   **203** (2026), no. 3.
 -/
 
 @[expose] public section
 
+open Representation
+
 namespace IsaacsNavarroConjecture
 
 /-- The set of complex irreducible characters of a group `G` whose degree is congruent
 to `a` or `-a` modulo `p`. -/
 def irrCharsModP (G : Type*) [Group G] (p : ℕ) (a : ZMod p) : Set (G → ℂ) :=
-  {χ : G → ℂ | ∃ (d : ℕ) (ρ : Representation ℂ G (Fin d → ℂ)),
-    Representation.IsIrreducible ρ ∧ χ = ρ.character ∧
-    ((d : ZMod p) = a ∨ (d : ZMod p) = -a)}
+  {χ : G → ℂ | IsIrrCharacter G χ ∧
+    ((charDeg χ : ZMod p) = a ∨ (charDeg χ : ZMod p) = -a)}
 
 /-- The number $f(G, p, a)$ of complex irreducible characters of `G` with degree congruent to
 `a` or `-a` modulo `p`. -/
 noncomputable def numIrrCharsModP (G : Type*) [Group G] (p : ℕ) (a : ZMod p) : ℕ :=
   (irrCharsModP G p a).ncard
 
-/-- **The Isaacs–Navarro Conjecture** (Isaacs–Navarro 2002, Conjecture B):
+/-- **The Isaacs–Navarro Conjecture** (Isaacs–Navarro 2002, Conjecture A):
 For every finite group $G$, every prime $p$, every Sylow $p$-subgroup $P$ of $G$, and every
 nonzero residue $a \in (\mathbb{Z}/p\mathbb{Z})^\times$, the number of complex irreducible
 characters of $G$ whose degree is congruent to $\pm a \pmod p$ equals the corresponding
@@ -81,34 +84,6 @@ theorem numIrrCharsModP_neg (G : Type*) [Group G] (p : ℕ) (a : ZMod p) :
   ext χ
   simp only [Set.mem_ofPred_eq, neg_neg, or_comm]
 
-/-- Pulling back an irreducible representation along a group isomorphism preserves
-irreducibility. -/
-@[category API, AMS 20]
-theorem isIrreducible_comp_mulEquiv {G H : Type*} [Group G] [Group H]
-    {d : ℕ} (e : G ≃* H) (ρ : Representation ℂ G (Fin d → ℂ))
-    (hρ : Representation.IsIrreducible ρ) :
-    Representation.IsIrreducible (ρ.comp e.symm.toMonoidHom) := by
-  have : IsSimpleOrder (Subrepresentation ρ) := hρ
-  have hnt : (⊥ : Subrepresentation (ρ.comp e.symm.toMonoidHom)) ≠ ⊤ := by
-    intro h
-    apply (bot_ne_top : (⊥ : Subrepresentation ρ) ≠ ⊤)
-    ext v
-    exact iff_of_eq (congrArg (fun S : Subrepresentation (ρ.comp e.symm.toMonoidHom) => v ∈ S.toSubmodule) h)
-  have : Nontrivial (Subrepresentation (ρ.comp e.symm.toMonoidHom)) := ⟨⟨⊥, ⊤, hnt⟩⟩
-  refine ⟨fun W => ?_⟩
-  let W' : Subrepresentation ρ :=
-    { toSubmodule := W.toSubmodule
-      apply_mem_toSubmodule := fun g v hv => by
-        have h := W.apply_mem_toSubmodule (e g) hv
-        simpa [MonoidHom.comp_apply] using h }
-  rcases eq_bot_or_eq_top W' with hbot | htop
-  · left
-    ext v
-    exact iff_of_eq (congrArg (fun S : Subrepresentation ρ => v ∈ S.toSubmodule) hbot)
-  · right
-    ext v
-    exact iff_of_eq (congrArg (fun S : Subrepresentation ρ => v ∈ S.toSubmodule) htop)
-
 /-- Isomorphic groups have the same count $f(G, p, a)$. -/
 @[category API, AMS 20]
 theorem numIrrCharsModP_congr {G H : Type*} [Group G] [Group H]
@@ -119,17 +94,21 @@ theorem numIrrCharsModP_congr {G H : Type*} [Group G] [Group H]
   have himg : φ '' irrCharsModP G p a = irrCharsModP H p a := by
     ext ψ
     constructor
-    · rintro ⟨χ, ⟨d, ρ, hρ, rfl, hmod⟩, rfl⟩
-      refine ⟨d, ρ.comp e.symm.toMonoidHom, isIrreducible_comp_mulEquiv e ρ hρ, ?_, hmod⟩
-      ext h
-      simp [φ, Representation.character]
-    · rintro ⟨d, ρ, hρ, rfl, hmod⟩
-      refine ⟨ρ.character ∘ e, ⟨d, ρ.comp e.toMonoidHom,
-        isIrreducible_comp_mulEquiv e.symm ρ hρ, ?_, hmod⟩, ?_⟩
-      · ext g
-        simp [Representation.character]
-      · ext h
-        simp [φ]
+    · rintro ⟨χ, ⟨⟨d, ρ, hρ, rfl⟩, hmod⟩, rfl⟩
+      let ρ' : Representation ℂ H (Fin d → ℂ) := ρ.comp e.symm.toMonoidHom
+      have hch : φ ρ.character = ρ'.character := by
+        ext h; simp [φ, ρ', Representation.character]
+      rw [hch]
+      refine ⟨⟨d, ρ', isIrreducible_comp_mulEquiv e ρ hρ, rfl⟩, ?_⟩
+      simpa [charDeg_character] using hmod
+    · rintro ⟨⟨d, ρ, hρ, rfl⟩, hmod⟩
+      refine ⟨ρ.character ∘ e, ⟨⟨d, ρ.comp e.toMonoidHom,
+        isIrreducible_comp_mulEquiv e.symm ρ hρ, ?_⟩, ?_⟩, ?_⟩
+      · ext g; simp [Representation.character]
+      · have hdeg : charDeg (ρ.character ∘ e) = d := by
+          unfold charDeg; simp [Representation.character]
+        simpa [hdeg, charDeg_character] using hmod
+      · ext h; simp [φ]
   rw [← himg, Set.ncard_image_of_injective _ φ.injective]
 
 /-- The Isaacs–Navarro Conjecture holds whenever the Sylow $p$-subgroup $P$ is normal in $G$. -/
@@ -154,45 +133,7 @@ theorem isaacs_navarro_commGroup
 @[category test, AMS 20]
 theorem trivial_mem_irrCharsModP_one (G : Type*) [Group G] (p : ℕ) :
     (fun _ : G => (1 : ℂ)) ∈ irrCharsModP G p 1 := by
-  refine ⟨1, Representation.trivial ℂ G (Fin 1 → ℂ), ?_, ?_, Or.inl (by simp)⟩
-  · have hnt : (⊥ : Subrepresentation (Representation.trivial ℂ G (Fin 1 → ℂ))) ≠ ⊤ := by
-      intro h
-      have h1 : (fun _ : Fin 1 => (1 : ℂ)) ∈ (⊥ : Submodule ℂ (Fin 1 → ℂ)) := by
-        have := iff_of_eq (congrArg (fun S : Subrepresentation (Representation.trivial ℂ G (Fin 1 → ℂ)) =>
-          (fun _ : Fin 1 => (1 : ℂ)) ∈ S.toSubmodule) h)
-        exact this.mpr trivial
-      have h0 := congrFun ((Submodule.mem_bot ℂ).mp h1) 0
-      exact one_ne_zero h0
-    have : Nontrivial (Subrepresentation (Representation.trivial ℂ G (Fin 1 → ℂ))) := ⟨⟨⊥, ⊤, hnt⟩⟩
-    refine ⟨fun W => ?_⟩
-    by_cases h : W.toSubmodule = ⊥
-    · left
-      ext v
-      exact iff_of_eq (congrArg (fun S : Submodule ℂ (Fin 1 → ℂ) => v ∈ S) h)
-    · right
-      obtain ⟨v, hvW, hv0⟩ : ∃ v ∈ W.toSubmodule, v ≠ 0 := by
-        by_contra h'
-        push Not at h'
-        apply h
-        ext x
-        simp only [Submodule.mem_bot]
-        exact ⟨h' x, fun hx => hx ▸ W.toSubmodule.zero_mem⟩
-      have hv0' : v 0 ≠ 0 := by
-        intro hz
-        apply hv0
-        ext i
-        rw [Fin.eq_zero i]
-        exact hz
-      ext w
-      change w ∈ W.toSubmodule ↔ w ∈ (⊤ : Submodule ℂ (Fin 1 → ℂ))
-      simp only [Submodule.mem_top, iff_true]
-      have hw : w = (w 0 / v 0) • v := by
-        ext i
-        rw [Fin.eq_zero i]
-        simp [div_mul_cancel₀ _ hv0']
-      rw [hw]
-      exact W.toSubmodule.smul_mem (w 0 / v 0) hvW
-  · ext g
-    simp [Representation.character, Representation.trivial]
+  refine ⟨isIrrCharacter_trivial G, Or.inl ?_⟩
+  simp [charDeg]
 
 end IsaacsNavarroConjecture
