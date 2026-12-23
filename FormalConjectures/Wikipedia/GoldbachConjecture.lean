@@ -71,7 +71,7 @@ Can every odd integer greater than 5 be written as the sum of three primes?
 (A prime may be used more than once.)
 
 NB. While Harald Helfgott's solution is not published in a peer-reviewed journal yet,
-his results seem generally accepted.
+his results seem generally accepted. See his [paper](https://arxiv.org/abs/1312.7748).
 -/
 @[category research solved, AMS 11]
 theorem ternaryGoldbach (n : ℕ) (hn : 5 < n) (hn_odd : Odd n) :
@@ -89,6 +89,33 @@ theorem ternaryGoldbach_of_goldbach
   obtain ⟨p, q, hp, hq, he⟩ := h (n - 3) (by omega) ⟨k - 1, by omega⟩
   exact ⟨p, q, 3, Nat.prime_iff.mpr hp, Nat.prime_iff.mpr hq, by decide, by omega⟩
 
+/-- For odd inputs the lower bound is sharp. Three primes have sum at least six,
+so the exceptional inputs $3$ and $5$ in the at-most-three version cannot use three terms. -/
+@[category test, AMS 11]
+theorem ternaryGoldbach_iff_multiset :
+    (∀ n : ℕ, 5 < n → Odd n →
+      ∃ p q r : ℕ, p.Prime ∧ q.Prime ∧ r.Prime ∧ n = p + q + r) ↔
+    ∀ n : ℕ, Odd n → (5 < n ↔
+      ∃ s : Multiset ℕ, s.card = 3 ∧ (∀ p ∈ s, Nat.Prime p) ∧ s.sum = n) := by
+  constructor
+  · intro h n hn_odd
+    constructor
+    · intro h5
+      obtain ⟨p, q, r, hp, hq, hr, he⟩ := h n h5 hn_odd
+      refine ⟨{p, q, r}, by simp, ?_, by simpa [add_assoc] using he.symm⟩
+      intro t ht
+      simp only [Multiset.insert_eq_cons, Multiset.mem_cons, Multiset.mem_singleton] at ht
+      rcases ht with rfl | rfl | rfl <;> assumption
+    · rintro ⟨s, hc, hp, rfl⟩
+      have hmin := Multiset.card_nsmul_le_sum (s := s) (a := 2) fun p h ↦ (hp p h).two_le
+      rw [hc] at hmin
+      exact lt_of_lt_of_le (by decide : 5 < (3 : ℕ) • (2 : ℕ)) hmin
+  · intro h n hn hn_odd
+    obtain ⟨s, hc, hp, hs⟩ := (h n hn_odd).mp hn
+    obtain ⟨p, q, r, rfl⟩ := Multiset.card_eq_three.mp hc
+    exact ⟨p, q, r, hp p (by simp), hp q (by simp), hp r (by simp),
+      by simpa [add_assoc] using hs.symm⟩
+
 /-- The ternary statement gives the at-most-three-primes formulation for every
 odd natural number greater than one. The exceptional inputs 3 and 5 are prime. -/
 @[category test, AMS 11]
@@ -98,15 +125,8 @@ theorem atMostThreePrimes_of_ternaryGoldbach
     (n : ℕ) (hn : 1 < n) (hn_odd : Odd n) :
     ∃ s : Multiset ℕ, s.card ≤ 3 ∧ (∀ p ∈ s, Nat.Prime p) ∧ s.sum = n := by
   by_cases h5 : 5 < n
-  · obtain ⟨p, q, r, hp, hq, hr, he⟩ := h n h5 hn_odd
-    refine ⟨Multiset.cons p (Multiset.cons q ({r} : Multiset ℕ)), by simp, ?_, ?_⟩
-    · intro x hx
-      simp only [Multiset.mem_cons, Multiset.mem_singleton] at hx
-      rcases hx with rfl | rfl | rfl
-      · exact hp
-      · exact hq
-      · exact hr
-    · simpa [add_assoc] using he.symm
+  · obtain ⟨s, hc, hp, hs⟩ := (ternaryGoldbach_iff_multiset.mp h n hn_odd).mp h5
+    exact ⟨s, hc.le, hp, hs⟩
   · obtain ⟨k, hk⟩ := hn_odd
     have hp : Nat.Prime n := by
       have : n = 3 ∨ n = 5 := by omega
