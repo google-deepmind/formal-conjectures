@@ -30,8 +30,9 @@ public import FormalConjecturesUtil
   in a graph." *Acta Math. Acad. Sci. Hungar.* 14, pp. 423–439.
 * [Ab98] Abbasi, S. (1998). *Spanning Subgraphs of Dense Graphs and a Combinatorial Problem
   on Strings.* Ph.D. thesis, Rutgers University.
-* [LSM25] Lang, R. and Sanhueza-Matamala, N. (2025). "A 'deregularized' proof of the
+* [KSS11] I. U. Khan, G. N. Sárközy and E. Szemerédi (2011). "A 'deregularized' proof of the
   El-Zahar conjecture for large graphs."
+  [PDF](https://web.lums.edu.pk/~imdad/pdfs/papers/el-zahar-11-12-20.pdf)
 
 El-Zahar [EZ84] conjectured that every simple graph $G$ on $n = n_1 + \cdots + n_k$
 vertices ($n_i \ge 3$) with minimum degree $\delta(G) \ge \sum_{i=1}^k \lceil n_i / 2 \rceil$
