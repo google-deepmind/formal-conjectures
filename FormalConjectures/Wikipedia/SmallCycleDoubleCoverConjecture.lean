@@ -39,8 +39,8 @@ Known cases include planar $4$-connected graphs (Seyffarth).
   (Montreal, 1987), NATO ASI Ser. C 301, Kluwer, pp. 21--40.
 * [JSZ25] Jooken, J., Seamone, B. and Zamfirescu, C. T. (2025). "Counting small cycle double
   covers." [arXiv:2506.10604](https://arxiv.org/abs/2506.10604).
-* [Ex26] (2026). "A proof of the cycle double cover conjecture by OpenAI: An exposition",
-  Section 9.1. [arXiv:2607.16356](https://arxiv.org/abs/2607.16356).
+* [Ex26] Oum, S. (2026). "A proof of the cycle double cover conjecture by OpenAI: An exposition",
+  Section 9.1. [arXiv:2607.16356v3](https://arxiv.org/html/2607.16356v3).
 -/
 
 @[expose] public section
@@ -50,12 +50,6 @@ open SimpleGraph Finset
 namespace SmallCycleDoubleCoverConjecture
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
-
-open Classical in
-/-- A multiset of cycles `C` is a **cycle double cover** of `G` if every edge of `G` lies on
-exactly two of the cycles (counted with multiplicity in `C`). -/
-def IsCycleDoubleCover (G : SimpleGraph V) [DecidableRel G.Adj] (C : Multiset (Cycle G)) : Prop :=
-  ∀ e ∈ G.edgeFinset, (C.filter fun c => e ∈ c.edges).card = 2
 
 /--
 **Bondy's small cycle double cover conjecture (1990).**
@@ -70,12 +64,6 @@ theorem small_cycle_double_cover_conjecture (n : ℕ) (G : SimpleGraph (Fin n))
     [DecidableRel G.Adj] (hG : G.IsEdgeConnected 2) :
     ∃ C : Multiset (Cycle G), IsCycleDoubleCover G C ∧ C.card ≤ n - 1 := by
   sorry
-
-/-- The empty family of cycles is a cycle double cover exactly of the graphs with no edges. -/
-@[category API, AMS 5]
-theorem isCycleDoubleCover_zero_iff (G : SimpleGraph V) [DecidableRel G.Adj] :
-    IsCycleDoubleCover G 0 ↔ G.edgeFinset = ∅ := by
-  simp [IsCycleDoubleCover, Finset.eq_empty_iff_forall_notMem]
 
 /-- The triangle `0 → 1 → 2 → 0` as a cycle of `K₃`. -/
 @[category API, AMS 5]
