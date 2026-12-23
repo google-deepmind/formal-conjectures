@@ -29,10 +29,9 @@ of Frobenius, this means that $p \mid a_v$.
 Elkies proved in 1987 that every elliptic curve over $\mathbb{Q}$ has infinitely many
 supersingular primes, and in 1989 he extended this to elliptic curves over any number field with
 at least one real embedding. Whether every elliptic curve over a totally imaginary number field
-(equivalently, over an imaginary quadratic field, the smallest open case) has infinitely many
-supersingular primes is still open. For curves with complex multiplication the answer is yes, by
-Deuring's theorem, since half of all primes are supersingular; the open case is that of curves
-without complex multiplication.
+has infinitely many supersingular primes is still open. (The imaginary quadratic fields are an
+important special case.) For curves with complex multiplication the answer is yes, by
+Deuring's theorem; the open case is that of curves without complex multiplication.
 
 *References:*
 - N. D. Elkies, *The existence of infinitely many supersingular primes for every elliptic curve
