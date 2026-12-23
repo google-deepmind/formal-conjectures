@@ -30,8 +30,11 @@ that for every vertex $v$, the vertex-deleted subdigraphs $D - v$ and $E - f(v)$
 *and* $v$ and $f(v)$ have the same out-degree and the same in-degree, then $D$ and $E$ are
 isomorphic.
 
-For undirected graphs the degree condition is automatic, so the new digraph reconstruction
-conjecture implies the reconstruction conjecture. All known counterexamples to the digraph
+Digraphs here are understood in Harary's sense, with arcs joining distinct vertices, so both
+digraphs are assumed to have irreflexive adjacency (Mathlib's `Digraph` otherwise permits
+self-loops). For undirected graphs on at least three vertices the degree condition is automatic, so
+the new digraph reconstruction conjecture implies the reconstruction conjecture.
+All known counterexamples to the digraph
 reconstruction conjecture satisfy it, and no counterexample to it is known.
 
 *References:*
@@ -83,11 +86,12 @@ def DegreeAssociatedHypomorphic (D : Digraph V) (E : Digraph W) : Prop :=
 /--
 **The new digraph reconstruction conjecture** (Ramachandran, 1979).
 
-Any two finite digraphs that are degree associated hypomorphic are isomorphic.
+Any two finite digraphs without self-loops that are degree associated hypomorphic are isomorphic.
 -/
 @[category research open, AMS 5]
 theorem new_digraph_reconstruction_conjecture [Fintype V] [Fintype W]
-    (D : Digraph V) (E : Digraph W) (h : DegreeAssociatedHypomorphic D E) :
+    (D : Digraph V) (E : Digraph W) [Std.Irrefl D.Adj] [Std.Irrefl E.Adj]
+    (h : DegreeAssociatedHypomorphic D E) :
     DigraphIsomorphic D E := by
   sorry
 
