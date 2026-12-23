@@ -29,7 +29,7 @@ knots, satellite knots, and alternating knots, and remains open in general.
 *References:*
 * F. González-Acuña and H. Short, *Knot surgery and primeness*,
   Math. Proc. Cambridge Philos. Soc. **99** (1986), 89–102.
-* R. Kirby, *Problems in low-dimensional topology*, Problem 1.79.
+* R. Kirby, [*Problems in low-dimensional topology*](https://people.brandeis.edu/~ruberman/K2.pdf#page=59), Problem 1.79.
 * L. Moser, *Elementary surgery along a torus knot*, Pacific J. Math. **38** (1971), 737–745.
 -/
 
@@ -128,22 +128,35 @@ noncomputable def circleHomeomorph : S1 ≃ₜ Circle where
 def diskBoundary (p : S1) : D2 :=
   ⟨p.1, le_of_eq p.2⟩
 
-/-- A chart on a compact surface with boundary, with values in the closed half-plane. -/
+/-- A chart on a compact surface with boundary, with relatively open domain in `F` and
+relatively open image in the closed half-plane `{u | 0 ≤ u 0}`. -/
 structure SurfaceChart (F : Set S3) where
   source : Set S3
   source_subset : source ⊆ F
+  source_open : ∃ U : Set S3, IsOpen U ∧ source = U ∩ F
+  target : Set R2
+  target_subset : target ⊆ {u : R2 | 0 ≤ u 0}
+  target_open : ∃ V : Set R2, IsOpen V ∧ target = V ∩ {u : R2 | 0 ≤ u 0}
   toFun : S3 → R2
   invFun : R2 → S3
+  mapsTo_toFun : Set.MapsTo toFun source target
+  mapsTo_invFun : Set.MapsTo invFun target source
   continuous_toFun : ContinuousOn toFun source
-  continuous_invFun : ContinuousOn invFun {u | 0 ≤ u 0}
+  continuous_invFun : ContinuousOn invFun target
   left_inv : ∀ x ∈ source, invFun (toFun x) = x
-  right_inv : ∀ u, 0 ≤ u 0 → u ∈ toFun '' source → toFun (invFun u) = u
+  right_inv : ∀ u ∈ target, toFun (invFun u) = u
 
-/-- A compact embedded surface in the knot exterior whose boundary is the given longitude. -/
+/-- A compact orientable embedded surface in the knot exterior whose boundary is the given
+longitude. -/
 def BoundsSeifertSurface (exterior : Set S3) (longitude : S1 → S3) : Prop :=
   ∃ F : Set S3, IsCompact F ∧ F ⊆ exterior ∧
     ∃ charts : List (SurfaceChart F),
       (∀ x ∈ F, ∃ c ∈ charts, x ∈ c.source) ∧
+        (∀ c ∈ charts, ∀ d ∈ charts,
+          ContDiffOn ℝ (⊤ : WithTop ℕ∞) (d.toFun ∘ c.invFun)
+            (c.target ∩ c.invFun ⁻¹' d.source) ∧
+          ∀ u ∈ c.target, c.invFun u ∈ d.source →
+            0 < (fderiv ℝ (d.toFun ∘ c.invFun) u).det) ∧
         (∀ x ∈ F, (∃ θ, longitude θ = x) ↔
           ∃ c ∈ charts, x ∈ c.source ∧ (c.toFun x) 0 = 0) ∧
           ∀ θ, longitude θ ∈ F
@@ -190,18 +203,19 @@ noncomputable def slopeA (s : Slope) : ℤ :=
 noncomputable def slopeB (s : Slope) : ℤ :=
   Int.gcdA s.p s.q
 
-/-- The torus homeomorphism sending the solid-torus meridian to the slope curve `pμ + qλ`. -/
+/-- The torus homeomorphism in `(longitude, meridian)` coordinates sending the solid-torus
+meridian `(ofCircle 1, z)` to the slope curve `s.p * μ + s.q * λ`. -/
 noncomputable def dehnGluingMap (s : Slope) (x : S1 × S1) : S1 × S1 :=
-  let μ := toCircle x.1
-  let lam := toCircle x.2
-  (ofCircle (μ ^ s.p * lam ^ slopeA s), ofCircle (μ ^ (s.q : ℤ) * lam ^ slopeB s))
+  let lam := toCircle x.1
+  let μ := toCircle x.2
+  (ofCircle (lam ^ slopeB s * μ ^ (s.q : ℤ)), ofCircle (lam ^ slopeA s * μ ^ s.p))
 
-/-- The inverse torus map. -/
+/-- The inverse torus map in `(longitude, meridian)` coordinates. -/
 noncomputable def dehnGluingMapInv (s : Slope) (x : S1 × S1) : S1 × S1 :=
-  let μ := toCircle x.1
-  let lam := toCircle x.2
-  (ofCircle (μ ^ slopeB s * lam ^ (-slopeA s)),
-    ofCircle (μ ^ (-(s.q : ℤ)) * lam ^ s.p))
+  let lam := toCircle x.1
+  let μ := toCircle x.2
+  (ofCircle (lam ^ s.p * μ ^ (-(s.q : ℤ))),
+    ofCircle (lam ^ (-slopeA s) * μ ^ slopeB s))
 
 /-- The solid torus used for Dehn filling. -/
 abbrev SolidTorus := S1 × D2
@@ -239,12 +253,12 @@ def dehnSurgery (K : FramedKnot) (s : Slope) : Type :=
 instance (K : FramedKnot) (s : Slope) : TopologicalSpace (dehnSurgery K s) :=
   inferInstanceAs (TopologicalSpace (Quot (dehnRel K s)))
 
-/-- A closed $3$-manifold is reducible when it contains an embedded $2$-sphere that does not bound
-an embedded closed $3$-ball. -/
+/-- A closed $3$-manifold is reducible when it contains a locally flat (bicollared) embedded
+$2$-sphere that does not bound an embedded closed $3$-ball. -/
 def IsReducible (M : Type*) [TopologicalSpace M] : Prop :=
-  ∃ f : S2 → M, IsEmbedding f ∧
+  ∃ b : S2 × Set.Ioo (-1 : ℝ) 1 → M, IsOpenEmbedding b ∧
     ¬ ∃ g : B3 → M, IsEmbedding g ∧
-      g '' {x : B3 | ‖(x : R3)‖ = 1} = Set.range f
+      g '' {x : B3 | ‖(x : R3)‖ = 1} = Set.range (fun p : S2 => b (p, ⟨0, by norm_num⟩))
 
 /-- An ambient isotopy of `S^3` carrying one knot to another. -/
 def AmbientIsotopic (K L : S1 → S3) : Prop :=
@@ -298,6 +312,14 @@ theorem slope_bezout (s : Slope) : ∃ a b : ℤ, s.p * b - s.q * a = 1 := by
   simp [slopeA, slopeB]
   linarith
 
+/-- Under `dehnGluingMap`, the filling meridian `(ofCircle 1, z)` maps to
+`s.q * λ + s.p * μ` in `(longitude, meridian)` coordinates. -/
+@[category test, AMS 57]
+theorem dehnGluingMap_filling_meridian (s : Slope) (z : S1) :
+    dehnGluingMap s (ofCircle 1, z) =
+      (ofCircle (toCircle z ^ (s.q : ℤ)), ofCircle (toCircle z ^ s.p)) := by
+  simp [dehnGluingMap, toCircle_ofCircle]
+
 /-- The boundary gluing map of a slope is a homeomorphism of the torus. -/
 @[category test, AMS 57]
 noncomputable def dehnGluingMap_homeomorph (s : Slope) : (S1 × S1) ≃ₜ (S1 × S1) where
@@ -312,42 +334,42 @@ noncomputable def dehnGluingMap_homeomorph (s : Slope) : (S1 × S1) ≃ₜ (S1 �
       have hb := Int.gcd_eq_gcd_ab s.p s.q
       simp [slopeA, slopeB]
       linarith
-    rcases x with ⟨μ, lam⟩
+    rcases x with ⟨lam, μ⟩
     apply Prod.ext <;> apply Subtype.ext
-    · -- The first coordinate recovers `μ` from the Bézout identity.
-      simp [dehnGluingMap, dehnGluingMapInv, toCircle_ofCircle]
+    · simp only [dehnGluingMap, dehnGluingMapInv, toCircle_ofCircle]
       have hpow :
-          (toCircle μ ^ s.p * toCircle lam ^ slopeA s) ^ slopeB s *
-            (toCircle μ ^ (s.q : ℤ) * toCircle lam ^ slopeB s) ^ (-slopeA s) =
-            toCircle μ := by
-        simp [mul_zpow, ← zpow_mul, zpow_neg, mul_comm, mul_assoc]
-        rw [← zpow_natCast, ← zpow_mul, ← zpow_neg, ← zpow_add]
-        have h1 : s.p * slopeB s + (-((s.q : ℤ) * slopeA s)) = 1 := by linarith
-        simp [h1]
-      have hgoal := congrArg (fun z => (ofCircle z).1) hpow
-      convert hgoal using 1
-      · simp [zpow_neg, zpow_natCast]
-      · simp [ofCircle_toCircle]
-    · simp [dehnGluingMap, dehnGluingMapInv, toCircle_ofCircle]
-      have hpow :
-          (toCircle μ ^ s.p * toCircle lam ^ slopeA s) ^ (-(s.q : ℤ)) *
-            (toCircle μ ^ (s.q : ℤ) * toCircle lam ^ slopeB s) ^ s.p =
+          (toCircle lam ^ slopeB s * toCircle μ ^ (s.q : ℤ)) ^ s.p *
+            (toCircle lam ^ slopeA s * toCircle μ ^ s.p) ^ (-(s.q : ℤ)) =
             toCircle lam := by
-        apply Circle.ext
-        simp [zpow_natCast, mul_zpow]
-        have hμ : (toCircle μ : ℂ) ≠ 0 := (by intro h; have := congrArg norm h; simp [Circle.norm_coe] at this)
-        have hlam : (toCircle lam : ℂ) ≠ 0 := (by intro h; have := congrArg norm h; simp [Circle.norm_coe] at this)
-        field_simp [hμ, hlam]
-        simp [← zpow_mul, ← zpow_natCast]
-        ring_nf
-        have h2 : slopeA s * (-(s.q : ℤ)) + slopeB s * s.p = 1 := by linarith
-        have hexp : s.p * slopeB s = slopeA s * (s.q : ℤ) + 1 := by linarith
-        rw [mul_zpow, ← zpow_mul, ← zpow_mul, hexp, zpow_add₀ hlam, zpow_one]
-        ring_nf
-      have hgoal := congrArg (fun z => (ofCircle z).1) hpow
-      convert hgoal using 1
-      · simp [zpow_neg, zpow_natCast]
-      · simp [ofCircle_toCircle]
+        rw [mul_zpow, mul_zpow, ← zpow_mul, ← zpow_mul, ← zpow_mul, ← zpow_mul]
+        calc
+          toCircle lam ^ (slopeB s * s.p) * toCircle μ ^ ((s.q : ℤ) * s.p) *
+              (toCircle lam ^ (slopeA s * -(s.q : ℤ)) * toCircle μ ^ (s.p * -(s.q : ℤ)))
+            = (toCircle lam ^ (slopeB s * s.p) * toCircle lam ^ (slopeA s * -(s.q : ℤ))) *
+              (toCircle μ ^ ((s.q : ℤ) * s.p) * toCircle μ ^ (s.p * -(s.q : ℤ))) := mul_mul_mul_comm _ _ _ _
+          _ = toCircle lam ^ (slopeB s * s.p + slopeA s * -(s.q : ℤ)) *
+              toCircle μ ^ ((s.q : ℤ) * s.p + s.p * -(s.q : ℤ)) := by rw [← zpow_add, ← zpow_add]
+          _ = toCircle lam ^ (1 : ℤ) * toCircle μ ^ (0 : ℤ) := by
+              congr 2 <;> linarith
+          _ = toCircle lam := by simp
+      simpa [ofCircle_toCircle] using congrArg (fun z => (ofCircle z).1) hpow
+    · simp only [dehnGluingMap, dehnGluingMapInv, toCircle_ofCircle]
+      have hpow :
+          (toCircle lam ^ slopeB s * toCircle μ ^ (s.q : ℤ)) ^ (-slopeA s) *
+            (toCircle lam ^ slopeA s * toCircle μ ^ s.p) ^ slopeB s =
+            toCircle μ := by
+        rw [mul_zpow, mul_zpow, ← zpow_mul, ← zpow_mul, ← zpow_mul, ← zpow_mul]
+        calc
+          toCircle lam ^ (slopeB s * -slopeA s) * toCircle μ ^ ((s.q : ℤ) * -slopeA s) *
+              (toCircle lam ^ (slopeA s * slopeB s) * toCircle μ ^ (s.p * slopeB s))
+            = (toCircle lam ^ (slopeB s * -slopeA s) * toCircle lam ^ (slopeA s * slopeB s)) *
+              (toCircle μ ^ ((s.q : ℤ) * -slopeA s) * toCircle μ ^ (s.p * slopeB s)) := mul_mul_mul_comm _ _ _ _
+          _ = toCircle lam ^ (slopeB s * -slopeA s + slopeA s * slopeB s) *
+              toCircle μ ^ ((s.q : ℤ) * -slopeA s + s.p * slopeB s) := by rw [← zpow_add, ← zpow_add]
+          _ = toCircle lam ^ (0 : ℤ) * toCircle μ ^ (1 : ℤ) := by
+              congr 2 <;> linarith
+          _ = toCircle μ := by simp
+      simpa [ofCircle_toCircle] using congrArg (fun z => (ofCircle z).1) hpow
   right_inv := by
     intro x
     have hbez : s.p * slopeB s - (s.q : ℤ) * slopeA s = 1 := by
@@ -357,53 +379,42 @@ noncomputable def dehnGluingMap_homeomorph (s : Slope) : (S1 × S1) ≃ₜ (S1 �
       have hb := Int.gcd_eq_gcd_ab s.p s.q
       simp [slopeA, slopeB]
       linarith
-    rcases x with ⟨μ, lam⟩
+    rcases x with ⟨lam, μ⟩
     apply Prod.ext <;> apply Subtype.ext
-    · simp [dehnGluingMap, dehnGluingMapInv, toCircle_ofCircle]
+    · simp only [dehnGluingMap, dehnGluingMapInv, toCircle_ofCircle]
       have hpow :
-          (toCircle μ ^ slopeB s * toCircle lam ^ (-slopeA s)) ^ s.p *
-            (toCircle μ ^ (-(s.q : ℤ)) * toCircle lam ^ s.p) ^ slopeA s =
-            toCircle μ := by
-        apply Circle.ext
-        simp [zpow_natCast, mul_zpow]
-        have hμ : (toCircle μ : ℂ) ≠ 0 := (by intro h; have := congrArg norm h; simp [Circle.norm_coe] at this)
-        have hlam : (toCircle lam : ℂ) ≠ 0 := (by intro h; have := congrArg norm h; simp [Circle.norm_coe] at this)
-        field_simp [hμ, hlam]
-        simp [← zpow_mul, ← zpow_natCast]
-        ring_nf
-        have hexp : slopeB s * s.p = slopeA s * (s.q : ℤ) + 1 := by linarith
-        rw [hexp, zpow_add₀ hμ, zpow_one]
-        ring
-      have hgoal := congrArg (fun z => (ofCircle z).1) hpow
-      convert hgoal using 1
-      · simp [zpow_neg, zpow_natCast]
-      · simp [ofCircle_toCircle]
-    · simp [dehnGluingMap, dehnGluingMapInv, toCircle_ofCircle]
-      have hpow :
-          (toCircle μ ^ slopeB s * toCircle lam ^ (-slopeA s)) ^ (s.q : ℤ) *
-            (toCircle μ ^ (-(s.q : ℤ)) * toCircle lam ^ s.p) ^ slopeB s =
+          (toCircle lam ^ s.p * toCircle μ ^ (-(s.q : ℤ))) ^ slopeB s *
+            (toCircle lam ^ (-slopeA s) * toCircle μ ^ slopeB s) ^ (s.q : ℤ) =
             toCircle lam := by
-        apply Circle.ext
-        simp [zpow_natCast, mul_zpow]
-        have hμ : (toCircle μ : ℂ) ≠ 0 := (by intro h; have := congrArg norm h; simp [Circle.norm_coe] at this)
-        have hlam : (toCircle lam : ℂ) ≠ 0 := (by intro h; have := congrArg norm h; simp [Circle.norm_coe] at this)
-        field_simp [hμ, hlam]
-        simp [← zpow_mul, ← zpow_natCast]
-        ring_nf
-        have hexp : s.p * slopeB s = slopeA s * (s.q : ℤ) + 1 := by linarith
-        rw [mul_zpow, inv_zpow, ← zpow_mul, ← zpow_mul, ← zpow_neg, hexp, zpow_add₀ hlam,
-          zpow_one]
-        have hcancel :
-            (toCircle lam : ℂ) ^ (-(slopeA s * (s.q : ℤ))) *
-              (toCircle lam : ℂ) ^ (slopeA s * (s.q : ℤ)) = 1 := by
-          rw [← zpow_add₀ hlam]
-          simp
-        rw [mul_assoc ((toCircle μ : ℂ) ^ _), ← mul_assoc ((toCircle lam : ℂ) ^ _), hcancel,
-          one_mul]
-      have hgoal := congrArg (fun z => (ofCircle z).1) hpow
-      convert hgoal using 1
-      · simp [zpow_neg, zpow_natCast]
-      · simp [ofCircle_toCircle]
+        rw [mul_zpow, mul_zpow, ← zpow_mul, ← zpow_mul, ← zpow_mul, ← zpow_mul]
+        calc
+          toCircle lam ^ (s.p * slopeB s) * toCircle μ ^ (-(s.q : ℤ) * slopeB s) *
+              (toCircle lam ^ (-slopeA s * (s.q : ℤ)) * toCircle μ ^ (slopeB s * (s.q : ℤ)))
+            = (toCircle lam ^ (s.p * slopeB s) * toCircle lam ^ (-slopeA s * (s.q : ℤ))) *
+              (toCircle μ ^ (-(s.q : ℤ) * slopeB s) * toCircle μ ^ (slopeB s * (s.q : ℤ))) := mul_mul_mul_comm _ _ _ _
+          _ = toCircle lam ^ (s.p * slopeB s + -slopeA s * (s.q : ℤ)) *
+              toCircle μ ^ (-(s.q : ℤ) * slopeB s + slopeB s * (s.q : ℤ)) := by rw [← zpow_add, ← zpow_add]
+          _ = toCircle lam ^ (1 : ℤ) * toCircle μ ^ (0 : ℤ) := by
+              congr 2 <;> linarith
+          _ = toCircle lam := by simp
+      simpa [ofCircle_toCircle] using congrArg (fun z => (ofCircle z).1) hpow
+    · simp only [dehnGluingMap, dehnGluingMapInv, toCircle_ofCircle]
+      have hpow :
+          (toCircle lam ^ s.p * toCircle μ ^ (-(s.q : ℤ))) ^ slopeA s *
+            (toCircle lam ^ (-slopeA s) * toCircle μ ^ slopeB s) ^ s.p =
+            toCircle μ := by
+        rw [mul_zpow, mul_zpow, ← zpow_mul, ← zpow_mul, ← zpow_mul, ← zpow_mul]
+        calc
+          toCircle lam ^ (s.p * slopeA s) * toCircle μ ^ (-(s.q : ℤ) * slopeA s) *
+              (toCircle lam ^ (-slopeA s * s.p) * toCircle μ ^ (slopeB s * s.p))
+            = (toCircle lam ^ (s.p * slopeA s) * toCircle lam ^ (-slopeA s * s.p)) *
+              (toCircle μ ^ (-(s.q : ℤ) * slopeA s) * toCircle μ ^ (slopeB s * s.p)) := mul_mul_mul_comm _ _ _ _
+          _ = toCircle lam ^ (s.p * slopeA s + -slopeA s * s.p) *
+              toCircle μ ^ (-(s.q : ℤ) * slopeA s + slopeB s * s.p) := by rw [← zpow_add, ← zpow_add]
+          _ = toCircle lam ^ (0 : ℤ) * toCircle μ ^ (1 : ℤ) := by
+              congr 2 <;> linarith
+          _ = toCircle μ := by simp
+      simpa [ofCircle_toCircle] using congrArg (fun z => (ofCircle z).1) hpow
   continuous_toFun := by
     refine Continuous.prodMk ?_ ?_ <;>
       exact continuous_ofCircle.comp <|
@@ -439,42 +450,42 @@ theorem ambientIsotopy_symm {K L : S1 → S3} (h : AmbientIsotopic K L) : Ambien
 theorem isReducible_of_homeomorph {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
     (e : M ≃ₜ N) : IsReducible M ↔ IsReducible N := by
   constructor
-  · rintro ⟨f, hf, hball⟩
-    refine ⟨e ∘ f, e.isEmbedding.comp hf, ?_⟩
+  · rintro ⟨b, hb, hball⟩
+    refine ⟨e ∘ b, e.isOpenEmbedding.comp hb, ?_⟩
     rintro ⟨g, hg, hgb⟩
     apply hball
     refine ⟨e.symm ∘ g, e.symm.isEmbedding.comp hg, ?_⟩
     ext x
     constructor
     · rintro ⟨y, hy, rfl⟩
-      have : e (e.symm (g y)) ∈ Set.range (e ∘ f) := by
+      have : e (e.symm (g y)) ∈ Set.range (fun p : S2 => (e ∘ b) (p, ⟨0, by norm_num⟩)) := by
         rw [← hgb]
         exact ⟨y, hy, by simp⟩
       rcases this with ⟨z, hz⟩
       exact ⟨z, e.injective (by simpa using hz)⟩
     · rintro ⟨z, rfl⟩
-      have : e (f z) ∈ g '' {y : B3 | ‖(y : R3)‖ = 1} := by
+      have : e (b (z, ⟨0, by norm_num⟩)) ∈ g '' {y : B3 | ‖(y : R3)‖ = 1} := by
         rw [hgb]
         exact ⟨z, rfl⟩
       rcases this with ⟨y, hy, hgy⟩
       refine ⟨y, hy, ?_⟩
       apply e.injective
       simpa using hgy
-  · rintro ⟨f, hf, hball⟩
-    refine ⟨e.symm ∘ f, e.symm.isEmbedding.comp hf, ?_⟩
+  · rintro ⟨b, hb, hball⟩
+    refine ⟨e.symm ∘ b, e.symm.isOpenEmbedding.comp hb, ?_⟩
     rintro ⟨g, hg, hgb⟩
     apply hball
     refine ⟨e ∘ g, e.isEmbedding.comp hg, ?_⟩
     ext x
     constructor
     · rintro ⟨y, hy, rfl⟩
-      have : e.symm (e (g y)) ∈ Set.range (e.symm ∘ f) := by
+      have : e.symm (e (g y)) ∈ Set.range (fun p : S2 => (e.symm ∘ b) (p, ⟨0, by norm_num⟩)) := by
         rw [← hgb]
         exact ⟨y, hy, by simp⟩
       rcases this with ⟨z, hz⟩
       exact ⟨z, e.symm.injective (by simpa using hz)⟩
     · rintro ⟨z, rfl⟩
-      have : e.symm (f z) ∈ g '' {y : B3 | ‖(y : R3)‖ = 1} := by
+      have : e.symm (b (z, ⟨0, by norm_num⟩)) ∈ g '' {y : B3 | ‖(y : R3)‖ = 1} := by
         rw [hgb]
         exact ⟨z, rfl⟩
       rcases this with ⟨y, hy, hgy⟩
