@@ -32,8 +32,10 @@ injective on $A$, injective on $B$, and the edge labels $f(y) - f(x)$, taken ove
 with $y \in B$ and $x \in A$, are exactly $\{0, 1, 2, \dots, n - 1\}$.
 
 Ringel, Lladó and Serra introduced bigraceful labelings in their approach to Ringel's conjecture
-that $K_{n,n}$ can be decomposed into $n$ copies of any tree with $n$ edges (proved for large $n$
-by Montgomery, Pokrovskiy and Sudakov, and in full by Keevash and Staden). They showed that
+that $K_{n,n}$ can be decomposed into $n$ copies of any tree with $n$ edges. (This bipartite
+decomposition problem is still open; the results of Montgomery, Pokrovskiy and Sudakov and of
+Keevash and Staden settle the different problem of decomposing the complete graph $K_{2n+1}$.)
+They showed that
 lobsters, trees of diameter at most five, spiders with equal-length legs and complete $d$-ary
 trees for odd $d$ are bigraceful, and that every tree becomes bigraceful after adding sufficiently
 many leaves at a suitable vertex. They conjectured that all trees are bigraceful. (The same word
