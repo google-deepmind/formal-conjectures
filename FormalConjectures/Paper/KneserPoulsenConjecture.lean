@@ -21,18 +21,20 @@ public import FormalConjecturesUtil
 /-!
 # The Kneser–Poulsen conjecture
 
-Let $p_1, dots, p_N$ and $q_1, dots, q_N$ be two configurations of $N$ points in $mathbb{R}^d$
-such that $|q_i - q_j| le |p_i - p_j|$ for all $1 le i, j le N$ (a *contraction*).
+Let $p_1, \dots, p_N$ and $q_1, \dots, q_N$ be two configurations of $N$ points in $\mathbb{R}^d$
+such that $|q_i - q_j| \le |p_i - p_j|$ for all $1 \le i, j \le N$ (a *contraction*).
 Independently conjectured by Poulsen [Po54] (for congruent balls) and Kneser [Kn55] (for general
-radii), the Kneser–Poulsen conjecture asserts that for any nonnegative radii $r_1, dots, r_N$,
-$$operatorname{Vol}_d!left(igcup_{i=1}^N overline{B}(q_i, r_i)ight) le
-  operatorname{Vol}_d!left(igcup_{i=1}^N overline{B}(p_i, r_i)ight)$$
+radii), the Kneser–Poulsen conjecture asserts that for any nonnegative radii $r_1, \dots, r_N$,
+$$\operatorname{Vol}_d!\left(\bigcup_{i=1}^N \overline{B}(q_i, r_i)\right) \le
+  \operatorname{Vol}_d!\left(\bigcup_{i=1}^N \overline{B}(p_i, r_i)\right)$$
 and
-$$operatorname{Vol}_d!left(igcap_{i=1}^N overline{B}(q_i, r_i)ight) ge
-  operatorname{Vol}_d!left(igcap_{i=1}^N overline{B}(p_i, r_i)ight).$$
+$$\operatorname{Vol}_d!\left(\bigcap_{i=1}^N \overline{B}(q_i, r_i)\right) \ge
+  \operatorname{Vol}_d!\left(\bigcap_{i=1}^N \overline{B}(p_i, r_i)\right).$$
 
 Bezdek and Connelly [BeCo02] proved both inequalities in the Euclidean plane ($d = 2$).
-The conjecture remains open in all dimensions $d ge 3$, even when all balls have equal radii.
+The conjecture has been considered open in all dimensions $d \ge 3$, even when all balls have
+equal radii. A December 2026 preprint [DKP26] claims both inequalities in every dimension; this
+claim has not yet been independently confirmed.
 
 *References:*
 - [Po54] E. T. Poulsen, *Problem 10*, Math. Scand. 2 (1954), 346.
@@ -41,6 +43,8 @@ The conjecture remains open in all dimensions $d ge 3$, even when all balls have
 - [BeCo02] K. Bezdek and R. Connelly, *Pushing disks apart — the Kneser–Poulsen conjecture in
   the plane*, J. Reine Angew. Math. 553 (2002), 221–236.
   [doi:10.1515/crll.2002.101](https://doi.org/10.1515/crll.2002.101)
+- [DKP26] *On the Kneser–Poulsen conjecture via spherical caps*, preprint, December 2026,
+  [hexagonmath.org/2612.04790v1](https://hexagonmath.org/2612.04790v1)
 -/
 
 @[expose] public section
@@ -55,11 +59,11 @@ def IsContraction {d N : ℕ} (p q : Fin N → EuclideanSpace ℝ (Fin d)) : Pro
   ∀ i j : Fin N, dist (q i) (q j) ≤ dist (p i) (p j)
 
 /--
-**The Kneser–Poulsen conjecture (union form, $d ge 3$).**
+**The Kneser–Poulsen conjecture (union form, $d \ge 3$).**
 
-If $q_1, dots, q_N in mathbb{R}^d$ ($d ge 3$) is a contraction of $p_1, dots, p_N$, then for
-any nonnegative radii $r_1, dots, r_N$, the $d$-dimensional Lebesgue measure of the union of the
-closed balls $overline{B}(q_i, r_i)$ is at most that of the union of $overline{B}(p_i, r_i)$.
+If $q_1, \dots, q_N \in \mathbb{R}^d$ ($d \ge 3$) is a contraction of $p_1, \dots, p_N$, then for
+any nonnegative radii $r_1, \dots, r_N$, the $d$-dimensional Lebesgue measure of the union of the
+closed balls $\overline{B}(q_i, r_i)$ is at most that of the union of $\overline{B}(p_i, r_i)$.
 -/
 @[category research open, AMS 52]
 theorem kneser_poulsen_union (d : ℕ) (hd : 3 ≤ d) (N : ℕ)
@@ -70,12 +74,12 @@ theorem kneser_poulsen_union (d : ℕ) (hd : 3 ≤ d) (N : ℕ)
   sorry
 
 /--
-**The Kneser–Poulsen conjecture (intersection form, $d ge 3$).**
+**The Kneser–Poulsen conjecture (intersection form, $d \ge 3$).**
 
-If $q_1, dots, q_N in mathbb{R}^d$ ($d ge 3$) is a contraction of $p_1, dots, p_N$, then for
-any nonnegative radii $r_1, dots, r_N$, the $d$-dimensional Lebesgue measure of the intersection
-of the closed balls $overline{B}(q_i, r_i)$ is at least that of the intersection of
-$overline{B}(p_i, r_i)$.
+If $q_1, \dots, q_N \in \mathbb{R}^d$ ($d \ge 3$) is a contraction of $p_1, \dots, p_N$, then for
+any nonnegative radii $r_1, \dots, r_N$, the $d$-dimensional Lebesgue measure of the intersection
+of the closed balls $\overline{B}(q_i, r_i)$ is at least that of the intersection of
+$\overline{B}(p_i, r_i)$.
 -/
 @[category research open, AMS 52]
 theorem kneser_poulsen_inter (d : ℕ) (hd : 3 ≤ d) (N : ℕ)
@@ -86,10 +90,10 @@ theorem kneser_poulsen_inter (d : ℕ) (hd : 3 ≤ d) (N : ℕ)
   sorry
 
 /--
-**The Kneser–Poulsen conjecture for congruent balls (union form, $d ge 3$).**
+**The Kneser–Poulsen conjecture for congruent balls (union form, $d \ge 3$).**
 
 Even the special case where all balls share a common radius $r > 0$ (Poulsen's original 1954
-formulation) remains open for all $d ge 3$.
+formulation) has been considered open for all $d \ge 3$.
 -/
 @[category research open, AMS 52]
 theorem kneser_poulsen_union.variants.equal_radii (d : ℕ) (hd : 3 ≤ d) (N : ℕ)
@@ -100,7 +104,7 @@ theorem kneser_poulsen_union.variants.equal_radii (d : ℕ) (hd : 3 ≤ d) (N : 
   sorry
 
 /--
-**The Kneser–Poulsen conjecture for congruent balls (intersection form, $d ge 3$).**
+**The Kneser–Poulsen conjecture for congruent balls (intersection form, $d \ge 3$).**
 -/
 @[category research open, AMS 52]
 theorem kneser_poulsen_inter.variants.equal_radii (d : ℕ) (hd : 3 ≤ d) (N : ℕ)
