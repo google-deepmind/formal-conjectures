@@ -53,6 +53,7 @@ The average $\frac{1}{N}\sum_{k\leq N}\frac{\phi_A(k)}{n_k}$.
 noncomputable def phiAvg (n : ℕ → ℕ) (N : ℕ) : ℝ :=
   (∑ k ∈ Finset.range N, (phiSeq n k : ℝ) / (n k : ℝ)) / (N : ℝ)
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $A=\{n_1<n_2<\cdots\}$ be an infinite sequence of positive integers, and let $\phi_A(k)$
 count the number of $1\leq m\leq n_k$ such that the fraction $\frac{m}{n_k}$ cannot be written
@@ -93,15 +94,15 @@ theorem erdos_1000.variants.totient_le (n : ℕ → ℕ) (hn : StrictMono n) (hn
       · subst h
         have : n k = 1 := by simpa [Nat.coprime_zero_right] using ha2
         simp [this]
-      · simp only [h, if_false]
+      · simp only [h, ite_false]
         rw [Nat.gcd_comm]; exact ha2
     have hpos : 0 < n k := lt_of_le_of_lt (Nat.zero_le a) ha1
     have hmem : 1 ≤ (if a = 0 then n k else a) ∧ (if a = 0 then n k else a) ≤ n k := by
       by_cases h : a = 0
       · subst h
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         omega
-      · rw [if_neg h]
+      · rw [ite_eq_right h]
         omega
     simp only [Finset.mem_Icc]
     refine ⟨hmem, ?_⟩
@@ -126,7 +127,9 @@ $$
 \liminf_{N\to \infty}\frac{1}{N}\sum_{k\leq N}\frac{\phi_A(k)}{n_k}=0.
 $$
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000058"]
 theorem erdos_1000.variants.liminf_eq_zero :
     ∃ n : ℕ → ℕ, StrictMono n ∧ 0 < n 0 ∧
       atTop.liminf (phiAvg n) = 0 := by
@@ -135,7 +138,9 @@ theorem erdos_1000.variants.liminf_eq_zero :
 /--
 Erdős [Er64b] proved that the limit of $\frac{\phi_A(k)}{n_k}$ as $k\to \infty$ cannot be $0$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000058"]
 theorem erdos_1000.variants.not_tendsto_zero (n : ℕ → ℕ) (hn : StrictMono n) (hn0 : 0 < n 0) :
     ¬ Tendsto (fun k : ℕ => (phiSeq n k : ℝ) / (n k : ℝ)) atTop (𝓝 0) := by
   sorry
@@ -144,7 +149,9 @@ theorem erdos_1000.variants.not_tendsto_zero (n : ℕ → ℕ) (hn : StrictMono 
 In fact he proved that if $\liminf \frac{\phi_A(k)}{n_k}=0$ then
 $\limsup \frac{\phi_A(k)}{n_k}=1$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000058"]
 theorem erdos_1000.variants.limsup_eq_one (n : ℕ → ℕ) (hn : StrictMono n) (hn0 : 0 < n 0)
     (h : atTop.liminf (fun k : ℕ => (phiSeq n k : ℝ) / (n k : ℝ)) = 0) :
     atTop.limsup (fun k : ℕ => (phiSeq n k : ℝ) / (n k : ℝ)) = 1 := by

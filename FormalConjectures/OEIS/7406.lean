@@ -36,19 +36,19 @@ def a (n : ℕ) : ℕ :=
   (∑ k ∈ Finset.Icc 1 n, (1 : ℚ) / (k : ℚ) ^ 2).num.natAbs
 
 @[category test, AMS 11]
-theorem a_0 : a 0 = 0 := by decide +native
+theorem a_0 : a 0 = 0 := by decide +kernel
 
 @[category test, AMS 11]
-theorem a_1 : a 1 = 1 := by decide +native
+theorem a_1 : a 1 = 1 := by decide +kernel
 
 @[category test, AMS 11]
-theorem a_2 : a 2 = 5 := by decide +native
+theorem a_2 : a 2 = 5 := by decide +kernel
 
 @[category test, AMS 11]
-theorem a_3 : a 3 = 49 := by decide +native
+theorem a_3 : a 3 = 49 := by decide +kernel
 
 @[category test, AMS 11]
-theorem a_4 : a 4 = 205 := by decide +native
+theorem a_4 : a 4 = 205 := by decide +kernel
 
 /--
 Conjecture: for $n > 3$, $\gcd(n, a(n-1)) = \text{A089026}(n)$.

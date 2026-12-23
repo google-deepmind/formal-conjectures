@@ -47,6 +47,7 @@ open MeasureTheory
 
 namespace Erdos116
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $p(z)=\prod_{i=1}^n (z-z_i)$ for $\lvert z_i\rvert \leq 1$. Is it true that
 $$\lvert\{ z: \lvert p(z)\rvert <1\}\rvert>n^{-O(1)}$$
@@ -76,7 +77,9 @@ The lower bound $\lvert\{ z: \lvert p(z)\rvert <1\}\rvert \gg (\log n)^{-1}$ was
 Krishnapur, Lundberg, and Ramachandran [KLR25]; in particular the answer to the $(\log n)^{-O(1)}$
 form of the question is also yes.
 -/
-@[category research solved, AMS 30]
+@[category research solved, AMS 30,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000007&version=1"]
 theorem erdos_116.variants.log : ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 2 ≤ n →
     ∀ z : Fin n → ℂ, (∀ i, ‖z i‖ ≤ 1) →
       ENNReal.ofReal (c / Real.log n) ≤ volume {w : ℂ | ‖∏ i, (w - z i)‖ < 1} := by

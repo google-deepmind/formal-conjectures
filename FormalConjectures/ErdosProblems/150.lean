@@ -51,6 +51,7 @@ def IsMinimalCut {V : Type*} (G : SimpleGraph V) (T : Set V) : Prop :=
 noncomputable def maxMinimalCuts (n : ℕ) : ℕ :=
   sSup {k | ∃ G : SimpleGraph (Fin n), {T : Set (Fin n) | IsMinimalCut G T}.ncard = k}
 
+set_option linter.style.formal_proof_palomar false in
 /--
 A minimal cut of a graph is a minimal set of vertices whose removal disconnects the graph. Let
 $c(n)$ be the maximum number of minimal cuts a graph on $n$ vertices can have.
@@ -89,7 +90,9 @@ theorem erdos_150.variants.erdos_nesetril :
 Seymour observed that $c(3m+2)\geq 3^m$, as seen by the graph of $m$ independent paths of length
 $4$ joining two vertices.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000148&version=1"]
 theorem erdos_150.variants.seymour (m : ℕ) : 3 ^ m ≤ maxMinimalCuts (3 * m + 2) := by
   sorry
 

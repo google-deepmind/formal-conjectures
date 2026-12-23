@@ -69,11 +69,11 @@ June 25th 2024.
 -/
 @[category research open, question, AMS 5 11 68]
 theorem beaver_math_olympiad_problem_1 :
-    ∀ᵉ (a : ℕ → ℕ) (b : ℕ → ℕ)
-    (a_ini : a 0 = 1)
-    (a_rec : ∀ n, a (n + 1) = if b n ≤ a n then a n - b n else 2 * a n + 1)
-    (b_ini : b 0 = 2)
-    (b_rec : ∀ n, b (n + 1) = if b n ≤ a n then 4 * b n + 2 else b n - a n),
+    ∀ a : ℕ → ℕ, ∀ b : ℕ → ℕ,
+    ∀ a_ini : a 0 = 1,
+    ∀ a_rec : ∀ n, a (n + 1) = if b n ≤ a n then a n - b n else 2 * a n + 1,
+    ∀ b_ini : b 0 = 2,
+    ∀ b_rec : ∀ n, b (n + 1) = if b n ≤ a n then 4 * b n + 2 else b n - a n,
     ∃ i, a i = b i := by
   sorry
 
@@ -118,6 +118,7 @@ theorem beaver_math_olympiad_problem_2_antihydra.variants.set
       2 * ((Finset.Ico 0 n).filter fun x ↦ Even (a x)).card := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 [BMO#3](https://wiki.bbchallenge.org/wiki/Beaver_Math_Olympiad#3._1RB0RB3LA4LA2RA_2LB3RA---3RA4RB_(bbch)_and_1RB1RB3LA4LA2RA_2LB3RA---3RA4RB_(bbch))
 
@@ -147,6 +148,7 @@ theorem beaver_math_olympiad_problem_3
     ¬ (∃ n k, a n = 4 ^ k) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 [BMO#4](https://wiki.bbchallenge.org/wiki/Beaver_Math_Olympiad#4._1RB3RB---1LB0LA_2LA4RA3LA4RB1LB_(bbch))
 
@@ -207,10 +209,10 @@ in [Rocq](https://github.com/ccz181078/busycoq/blob/BB6/verify/1RB0LD_1LC0RA_1RA
 -/
 @[category research open, question, AMS 5 11 68]
 theorem beaver_math_olympiad_problem_5 :
-    ∀ (a b f : ℕ → ℕ), ∀ᵉ (hf : f = fun x ↦ 10 * 2 ^ x - 1)
-    (a_ini : a 0 = 0) (b_ini : b 0 = 5)
-    (a_rec : ∀ n, a (n + 1) = if f (a n) ≤ b n then a n + 1 else a n)
-    (b_rec : ∀ n, b (n+1) = if f (a n) ≤ b n then b n - f (a n) else 3 * b n + a n + 5),
+    ∀ (a b f : ℕ → ℕ), ∀ hf : f = fun x ↦ 10 * 2 ^ x - 1,
+    ∀ a_ini : a 0 = 0, ∀ b_ini : b 0 = 5,
+    ∀ a_rec : ∀ n, a (n + 1) = if f (a n) ≤ b n then a n + 1 else a n,
+    ∀ b_rec : ∀ n, b (n+1) = if f (a n) ≤ b n then b n - f (a n) else 3 * b n + a n + 5,
     ∃ i, b i = f (a i) - 1 := by
   sorry
 
@@ -235,13 +237,13 @@ as a `question`.
 -/
 @[category research open, question, AMS 5 11 68]
 theorem beaver_math_olympiad_problem_8 :
-    ∀ᵉ (a : ℕ → ℤ) (b : ℕ → ℤ)
-    (a_ini : a 0 = 10)
-    (a_rec : ∀ n, a (n + 1) =
-      if b n / 2 < a n then a n - b n / 2 - 3 else 3 * a n + 5)
-    (b_ini : b 0 = 12)
-    (b_rec : ∀ n, b (n + 1) =
-      if b n / 2 < a n then 3 * ((b n + 1) / 2) + 6 else b n - 2 * a n),
+    ∀ a : ℕ → ℤ, ∀ b : ℕ → ℤ,
+    ∀ a_ini : a 0 = 10,
+    ∀ a_rec : ∀ n, a (n + 1) =
+      if b n / 2 < a n then a n - b n / 2 - 3 else 3 * a n + 5,
+    ∀ b_ini : b 0 = 12,
+    ∀ b_rec : ∀ n, b (n + 1) =
+      if b n / 2 < a n then 3 * ((b n + 1) / 2) + 6 else b n - 2 * a n,
     ∃ i, a i = b i / 2 + 1 := by
   sorry
 

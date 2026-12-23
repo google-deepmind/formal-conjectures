@@ -40,6 +40,7 @@ $A_1(N)$, the number of maximal Sidon subsets of $\{1, \dots, N\}$.
 noncomputable def numMaximalSidonSets (N : ℕ) : ℕ :=
   {A : Finset ℕ | A ⊆ Icc 1 N ∧ Set.IsMaximalSidonSetIn (A : Set ℕ) N}.ncard
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $A_1(N)$ be the number of maximal Sidon subsets of $\{1,\ldots,N\}$. Is it true that
 $$A_1(N) < 2^{o(N^{1/2})}?$$
@@ -56,6 +57,7 @@ theorem erdos_862.parts.i :
       (fun N : ℕ => (N : ℝ) ^ (1 / 2 : ℝ)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $A_1(N)$ be the number of maximal Sidon subsets of $\{1,\ldots,N\}$. Is it true that
 $$A_1(N) > 2^{N^c}$$
@@ -80,7 +82,8 @@ Sidon set is contained in a maximal Sidon set, and each maximal Sidon set contai
 $2^{(1+o(1))N^{1/2}}$ Sidon sets, it follows that
 $$A_1(N) \geq 2^{(0.16+o(1))N^{1/2}}.$$
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000047"]
 theorem erdos_862.variants.lower_bound (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ N : ℕ in atTop,
       (2 : ℝ) ^ (((0.16 : ℝ) - ε) * (N : ℝ) ^ (1 / 2 : ℝ)) ≤ (numMaximalSidonSets N : ℝ) := by

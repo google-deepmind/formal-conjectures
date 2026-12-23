@@ -28,6 +28,8 @@ public import FormalConjecturesUtil
 - [Er67c] Erdős, P., *Some remarks on chromatic graphs*. Colloq. Math. (1967), 253-256.
 - [Er69b] Erdős, P., *Problems and results in chromatic graph theory*. Proof Techniques in Graph
   Theory (Proc. Second Ann Arbor Graph Theory Conf., Ann Arbor, Mich., 1968) (1969), 27-35.
+- [My55] Mycielski, J., *Sur le coloriage des graphs*. Colloquium Mathematicum 3 (1955), 161–162.
+  [doi:10.4064/cm-3-2-161-162](https://doi.org/10.4064/cm-3-2-161-162)
 - [Zy52] Zykov, A. A., *On some properties of linear complexes*. Amer. Math. Soc. Translation
   (1952), 33.
 -/
@@ -71,7 +73,9 @@ theorem erdos_627 :
 Erdős [Er67c] proved that
 $$f(n) \asymp \frac{n}{(\log_2 n)^2}.$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000052"]
 theorem erdos_627.variants.theta :
     (fun n : ℕ ↦ maxChromaticCliqueRatio n) =Θ[atTop]
       (fun n : ℕ ↦ (n : ℝ) / Real.logb 2 n ^ 2) := by
@@ -81,7 +85,9 @@ theorem erdos_627.variants.theta :
 Erdős [Er67c] proved the lower bound
 $$f(n) \geq \left(\frac{1}{4} + o(1)\right) \frac{n}{(\log_2 n)^2}.$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000052"]
 theorem erdos_627.variants.lower :
     ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       (1 / 4 - ε) * ((n : ℝ) / Real.logb 2 n ^ 2) ≤ maxChromaticCliqueRatio n := by
@@ -93,7 +99,9 @@ $$f(n) \leq (4 + o(1)) \frac{n}{(\log_2 n)^2}.$$
 Erdős states the constant as $1$, but Araujo, Filipe, and Miyazaki [AFM25] note that his method
 gives $4$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000052"]
 theorem erdos_627.variants.upper :
     ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       maxChromaticCliqueRatio n ≤ (4 + ε) * ((n : ℝ) / Real.logb 2 n ^ 2) := by
@@ -103,7 +111,9 @@ theorem erdos_627.variants.upper :
 Consequently, if the limit in `Erdos627.erdos_627` exists, it lies in $[1/4, 4]$ [Er67c]
 (with the correction of the upper constant from $1$ to $4$ noted in [AFM25]).
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000052"]
 theorem erdos_627.variants.limit_bounds :
     ∀ L : ℝ, Tendsto (fun n : ℕ ↦ maxChromaticCliqueRatio n / ((n : ℝ) / Real.logb 2 n ^ 2))
       atTop (𝓝 L) → 1 / 4 ≤ L ∧ L ≤ 4 := by
@@ -141,12 +151,13 @@ Tutte and Zykov [Zy52] independently proved that for every $k$ there is a graph 
 $\omega(G) = 2$ and $\chi(G) = k$.
 
 We require $k \geq 2$: a graph with $\omega(G) = 2$ has an edge, so $\chi(G) \geq 2$.
+The proof here uses Mycielski's construction [My55].
 -/
 @[category research solved, AMS 5]
 theorem erdos_627.variants.tutte_zykov :
     ∀ k : ℕ, 2 ≤ k → ∃ (n : ℕ) (G : SimpleGraph (Fin n)),
       G.cliqueNum = 2 ∧ G.chromaticNumber = (k : ℕ∞) := by
-  sorry
+  exact exists_cliqueNum_eq_two_chromaticNumber_eq
 
 /--
 Erdős [Er61d] proved that for every (large) $n$ there is a graph on $n$ vertices with

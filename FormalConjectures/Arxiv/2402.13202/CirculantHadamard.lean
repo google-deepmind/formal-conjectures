@@ -50,8 +50,9 @@ theorem orderFourGenerator_isHadamard :
   · ext i j
     fin_cases i <;> fin_cases j <;>
       norm_num [Matrix.mul_apply, Matrix.circulant, orderFourGenerator, Fin.sum_univ_succ,
-        Fin.sub_def, Fin.neg_def, Matrix.ofNat_apply]
+        Fin.sub_def, Fin.neg_def, Matrix.ofNat_apply, Function.swap]
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Every circulant Hadamard matrix has order at most four.
 

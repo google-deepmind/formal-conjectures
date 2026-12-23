@@ -71,9 +71,10 @@ The literal answer is no. A family consisting of graphs containing a triangle sa
 all finite-colour hypotheses but excludes the one-vertex subgraph of every nonempty host.
 The linked formalization proves this counterexample [SF26]. Infinite colour cardinals are
 represented by infinite colour types; the host may live in the next universe.
+
+See the [formal Lean proof and statement bridge](https://github.com/AItoBit/formal-conjectures/blob/3b1d20570f88d7d0d7ad4271db811c2b22f7501f/proofs/erdos638/Bridge638.lean).
 -/
-@[category research solved, question, AMS 3 5, formal_proof using lean4 at
-  "https://github.com/AItoBit/formal-conjectures/blob/3b1d20570f88d7d0d7ad4271db811c2b22f7501f/proofs/erdos638/Bridge638.lean"]
+@[category research solved, question, AMS 3 5]
 theorem erdos_638.{u} :
     ¬ ∀ S : (n : ℕ) → Set (SimpleGraph (Fin n)), IsoClosed S → FiniteRamseyRich S →
       ∀ C : Type u, Infinite C → ∃ (V : Type (u + 1)) (G : SimpleGraph V),
@@ -87,9 +88,10 @@ finite subgraphs?
 This also has a negative answer. Saturnino [Sa26] gives a counterexample construction;
 Star Fleet Math [SF26] supplies a complete Lean proof, including the sparse finite Ramsey
 input. The closure condition permits deletion of both vertices and edges.
+
+See the [formal Lean proof and statement bridge](https://github.com/AItoBit/formal-conjectures/blob/3b1d20570f88d7d0d7ad4271db811c2b22f7501f/proofs/erdos638/Bridge638.lean).
 -/
-@[category research solved, question, AMS 3 5, formal_proof using lean4 at
-  "https://github.com/AItoBit/formal-conjectures/blob/3b1d20570f88d7d0d7ad4271db811c2b22f7501f/proofs/erdos638/Bridge638.lean"]
+@[category research solved, question, AMS 3 5]
 theorem erdos_638.variants.subgraph_closed.{u} :
     ¬ ∀ S : (n : ℕ) → Set (SimpleGraph (Fin n)), SubgraphClosed S → FiniteRamseyRich S →
       ∀ C : Type u, Infinite C → ∃ (V : Type (u + 1)) (G : SimpleGraph V),

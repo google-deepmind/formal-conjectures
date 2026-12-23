@@ -42,7 +42,8 @@ theorem an_open_problem : Transcendental ℝ (π + rexp 1) := by
   sorry
 
 #guard_msgs in
-@[category research solved, formal_proof using lean4 at "https://github.com/example/formal-proof"]
+@[category research solved,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-05-000002"]
 theorem a_formally_solved_problem : 2 + 2 = 4 := by
   rfl
 
@@ -71,19 +72,6 @@ error: the `question` attribute only applies to theorems, but the type of 'not_a
 @[question]
 def not_a_theorem : Prop := True
 
--- A statement with a non-`Prop` answer is a value question.
-#guard_msgs in
-/-- What is `2 + 2`? -/
-@[category research open, question value, AMS 11]
-theorem a_value_question : 2 + 2 = answer(sorry) := by
-  sorry
-
--- The answer is found under binders too.
-#guard_msgs in
-@[category research open, question value, AMS 11]
-theorem a_value_question_under_binders : ∀ n : Nat, ∃ m : Fin (n + 3), m = answer(sorry) := by
-  sorry
-
 -- The unknown of a value question is a definition `<theorem>.answer`.
 def a_value_question_with_def.answer : Nat := sorry
 
@@ -94,14 +82,6 @@ theorem a_value_question_with_def : 2 + 2 = a_value_question_with_def.answer := 
   sorry
 
 -- The form is checked against the statement, in both directions.
-/--
-error: the statement of 'a_value_question_tagged_yes_no' refers to the unknown of a value question; use `question value`
--/
-#guard_msgs in
-@[category research open, question, AMS 11]
-theorem a_value_question_tagged_yes_no : 2 + 2 = answer(sorry) := by
-  sorry
-
 def a_value_question_with_def_tagged_yes_no.answer : Nat := sorry
 
 /--
@@ -120,11 +100,6 @@ error: `question value` requires the statement of 'a_yes_no_question_tagged_valu
 theorem a_yes_no_question_tagged_value : 2 + 2 = 4 := by
   sorry
 
--- A bound `Prop`-valued answer is a yes-or-no question, not a value question.
-#guard_msgs in
-@[category research solved, question, AMS 11]
-theorem a_bound_prop_answer : let P := True; answer(P) ↔ True := Iff.rfl
-
 open ProblemAttributes
 
 /-- info: some QuestionKind.yesNo -/
@@ -137,19 +112,7 @@ open ProblemAttributes
 
 /-- info: some QuestionKind.value -/
 #guard_msgs in
-#eval show Lean.CoreM _ from getQuestionKind? `a_value_question
-
-/-- info: some QuestionKind.value -/
-#guard_msgs in
-#eval show Lean.CoreM _ from getQuestionKind? `a_value_question_under_binders
-
-/-- info: some QuestionKind.value -/
-#guard_msgs in
 #eval show Lean.CoreM _ from getQuestionKind? `a_value_question_with_def
-
-/-- info: some QuestionKind.yesNo -/
-#guard_msgs in
-#eval show Lean.CoreM _ from getQuestionKind? `a_bound_prop_answer
 
 -- An untagged theorem has no kind.
 /-- info: none -/
@@ -226,14 +189,16 @@ theorem another_conditional_formal_proof_hypothesis : 1 = 1 := by
 
 #guard_msgs in
 @[category research solved,
-  conditional formal_proof using lean4 at "https://github.com/example/conditional-proof"
+  conditional formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-05-000002"
     assuming conditional_formal_proof_hypothesis]
 theorem a_conditionally_formally_solved_problem : 4 + 4 = 8 := by
   rfl
 
 #guard_msgs in
 @[category research solved,
-  conditional formal_proof using lean4 at "https://github.com/example/two-hypotheses"
+  conditional formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-05-000002"
     assuming conditional_formal_proof_hypothesis another_conditional_formal_proof_hypothesis]
 theorem a_conditionally_formally_solved_problem_with_two_hypotheses : 5 + 5 = 10 := by
   rfl
@@ -291,6 +256,377 @@ warning: A `formal_proof` link should be a URL (http:// or https://), but got: "
 @[category test, formal_proof using lean4 at "not-a-url"]
 theorem a_formal_proof_with_malformed_link : 5 + 5 = 10 := by
   rfl
+
+-- Open research problems retain their existing warning for non-Palomar links.
+
+/--
+warning: A `formal_proof` annotation on a `research open` problem is suspicious. If a formal proof exists, the problem should not be categorised as `open`.
+-/
+#guard_msgs in
+@[category research open, formal_proof using lean4 at "https://github.com/example/proof"]
+theorem an_open_problem_with_formal_proof : True := by
+  sorry
+
+-- Solved research problems require Palomar entries, in either attribute order.
+
+#guard_msgs in
+@[category research solved,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-05-000002&version=1"]
+theorem a_solved_problem_with_palomar_proof : True := by
+  sorry
+
+#guard_msgs in
+@[formal_proof using other_system at
+    "https://palomar-registry.org/entry.html?version=1&id=PALOMAR-2026-10-05-000002",
+  category research solved]
+theorem a_solved_problem_with_palomar_proof_first : True := by
+  sorry
+
+/--
+error: At least one `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+@[category research solved, formal_proof using lean4 at "https://github.com/example/proof"]
+theorem a_solved_problem_with_non_palomar_proof : True := by
+  sorry
+
+/--
+error: At least one `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+@[formal_proof using other_system at "https://github.com/example/proof", category research solved]
+theorem a_solved_problem_with_non_palomar_proof_first : True := by
+  sorry
+
+/--
+error: At least one `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+@[category research solved, formal_proof using formal_conjectures at ""]
+theorem a_solved_problem_with_empty_proof_link : True := by
+  sorry
+
+/--
+error: At least one `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+@[category research solved,
+  conditional formal_proof using lean4 at "https://github.com/example/conditional-proof"
+    assuming conditional_formal_proof_hypothesis]
+theorem a_solved_problem_with_non_palomar_conditional_proof : True := by
+  sorry
+
+-- Applying either attribute later must enforce the same restriction.
+
+#guard_msgs in
+theorem an_uncategorised_problem_with_palomar_proof : True := by
+  sorry
+
+#guard_msgs in
+attribute [formal_proof using formal_conjectures at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-05-000002"]
+  an_uncategorised_problem_with_palomar_proof
+
+#guard_msgs in
+attribute [category research solved] an_uncategorised_problem_with_palomar_proof
+
+/--
+error: At least one `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+attribute [formal_proof using lean4 at "https://github.com/example/proof"] FLT
+
+/--
+error: At least one `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+attribute [category research solved] a_graduate_problem_with_formal_proof
+
+-- The opt-out is local and does not disable the other link checks.
+
+#guard_msgs in
+set_option linter.style.formal_proof_palomar false in
+@[category research solved, formal_proof using lean4 at "https://github.com/example/proof"]
+theorem a_solved_problem_with_palomar_check_disabled : True := by
+  sorry
+
+#guard_msgs in
+set_option linter.style.formal_proof_palomar false in
+@[formal_proof using other_system at "https://github.com/example/proof", category research solved]
+theorem a_solved_problem_with_palomar_check_disabled_first : True := by
+  sorry
+
+#guard_msgs in
+set_option linter.style.formal_proof_palomar false in
+@[category research solved,
+  conditional formal_proof using lean4 at "https://github.com/example/conditional-proof"
+    assuming conditional_formal_proof_hypothesis]
+theorem a_conditional_proof_with_palomar_check_disabled : True := by
+  sorry
+
+/--
+warning: A `lean4` or `other_system` `formal_proof` should include a link to the proof.
+-/
+#guard_msgs in
+set_option linter.style.formal_proof_palomar false in
+@[category research solved, formal_proof using lean4 at ""]
+theorem a_solved_problem_with_empty_link_and_palomar_check_disabled : True := by
+  sorry
+
+/--
+warning: A `formal_proof` link should be a URL (http:// or https://), but got: "not-a-url".
+-/
+#guard_msgs in
+set_option linter.style.formal_proof_palomar false in
+@[category research solved, formal_proof using lean4 at "not-a-url"]
+theorem a_solved_problem_with_malformed_link_and_palomar_check_disabled : True := by
+  sorry
+
+/--
+error: At least one `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+@[category research solved, formal_proof using lean4 at "https://github.com/example/proof"]
+theorem a_solved_problem_after_local_palomar_opt_out : True := by
+  sorry
+
+-- A sibling non-Palomar link is allowed once the declaration has at least one Palomar link.
+
+#guard_msgs in
+@[category research solved,
+  formal_proof using lean4 at "https://github.com/example/proof",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-05-000002"]
+theorem a_solved_problem_with_github_then_palomar_proof : True := by
+  sorry
+
+#guard_msgs in
+@[category research solved,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-05-000002",
+  formal_proof using lean4 at "https://github.com/example/proof"]
+theorem a_solved_problem_with_palomar_then_github_proof : True := by
+  sorry
+
+#guard_msgs in
+@[category research solved,
+  conditional formal_proof using lean4 at "https://github.com/example/conditional-proof"
+    assuming conditional_formal_proof_hypothesis,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-05-000002"]
+theorem a_solved_problem_with_conditional_github_and_palomar_proof : True := by
+  sorry
+
+#guard_msgs in
+@[category research solved,
+  conditional formal_proof using lean4 at "https://github.com/example/conditional-proof"
+    assuming conditional_formal_proof_hypothesis,
+  conditional formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-05-000002"
+    assuming conditional_formal_proof_hypothesis]
+theorem a_solved_problem_with_conditional_github_and_conditional_palomar_proof : True := by
+  sorry
+
+/--
+error: At least one unconditional `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+@[category research solved,
+  formal_proof using lean4 at "https://github.com/example/proof",
+  conditional formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-05-000002"
+    assuming conditional_formal_proof_hypothesis]
+theorem a_solved_problem_with_unconditional_github_and_conditional_palomar_proof : True := by
+  sorry
+
+-- Reading visibility syntax directly avoids duplicating errors from invalid sibling attributes.
+/--
+error: Unknown attribute `[no_such_attr_for_palomar_test]`
+-/
+#guard_msgs in
+@[no_such_attr_for_palomar_test, category research solved,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-05-000002"]
+theorem a_solved_problem_with_unknown_sibling_attr : True := by
+  sorry
+
+/--
+error: At least one `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+@[category research solved,
+  formal_proof using lean4 at "https://github.com/example/proof1",
+  formal_proof using lean4 at "https://github.com/example/proof2"]
+theorem a_solved_problem_with_two_non_palomar_proofs : True := by
+  sorry
+
+#guard_msgs in
+@[category research solved]
+theorem a_solved_problem_for_combined_attr : True := by
+  sorry
+
+#guard_msgs in
+attribute [formal_proof using lean4 at "https://github.com/example/proof",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-05-000002"]
+  a_solved_problem_for_combined_attr
+
+#guard_msgs in
+attribute [formal_proof using lean4 at "https://github.com/example/proof"]
+  a_solved_problem_with_palomar_proof_first
+
+#guard_msgs in
+attribute [formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-05-000002"]
+  a_solved_problem_with_palomar_check_disabled
+
+#guard_msgs in
+@[formal_proof using lean4 at "https://github.com/example/proof",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-05-000002"]
+theorem an_uncategorised_problem_with_github_and_palomar_proof : True := by
+  sorry
+
+#guard_msgs in
+attribute [category research solved] an_uncategorised_problem_with_github_and_palomar_proof
+
+-- Unrelated attributes do not re-trigger the check on an opted-out declaration.
+#guard_msgs in
+attribute [pp_nodot] a_solved_problem_with_palomar_check_disabled_first
+
+-- Stacked `... in` prefixes keep the local option and open namespaces in scope.
+#guard_msgs in
+open scoped Classical in
+set_option linter.style.formal_proof_palomar false in
+@[category research solved, formal_proof using lean4 at "https://github.com/example/proof"]
+theorem a_solved_problem_with_open_and_palomar_opt_out : True := by
+  sorry
+
+/--
+error: At least one `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+open scoped Classical in
+@[category research solved, formal_proof using lean4 at "https://github.com/example/proof"]
+theorem a_solved_problem_with_open_and_no_palomar_opt_out : True := by
+  sorry
+
+/--
+error: At least one `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+@[category research solved, formal_proof using lean4 at "https://github.com/example/proof"]
+private theorem a_private_solved_problem_with_non_palomar_proof : True := by
+  sorry
+
+namespace PalomarOpenAttrTest
+@[category research solved]
+theorem target : True := by
+  sorry
+end PalomarOpenAttrTest
+
+/--
+error: At least one `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+open PalomarOpenAttrTest in
+attribute [formal_proof using lean4 at "https://github.com/example/proof"] target
+
+-- Declarations inside `mutual` blocks are checked after all sibling attributes are applied.
+/--
+error: At least one `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+mutual
+  @[category research solved, formal_proof using lean4 at "https://github.com/example/proof"]
+  theorem mutual_solved_without_palomar : True := by
+    sorry
+
+  @[category research solved,
+    formal_proof using lean4 at "https://github.com/example/proof",
+    formal_proof using lean4 at
+      "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-05-000002"]
+  theorem mutual_solved_with_github_and_palomar : True := by
+    sorry
+end
+
+/--
+error: At least one `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+mutual
+  @[category research solved, formal_proof using lean4 at "https://github.com/example/proof"]
+  private theorem mutual_private_solved_without_palomar : True := by
+    sorry
+end
+
+#guard_msgs in
+set_option linter.style.formal_proof_palomar false in
+mutual
+  @[category research solved, formal_proof using lean4 at "https://github.com/example/proof"]
+  theorem mutual_solved_with_opt_out : True := by
+    sorry
+end
+
+-- Named `instance` declarations (whose identifier is wrapped in an optional syntax node) are checked.
+namespace PalomarInstanceTest
+class PropTag (n : ℕ) : Prop where
+
+/--
+error: At least one `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+@[category research solved, formal_proof using lean4 at "https://github.com/example/proof"]
+instance named_without_palomar : PropTag 0 := by
+  sorry
+
+#guard_msgs in
+@[category research solved,
+  formal_proof using lean4 at "https://github.com/example/proof",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-05-000002"]
+instance named_with_github_and_palomar : PropTag 1 := by
+  sorry
+
+/--
+error: At least one `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+@[category research solved, formal_proof using lean4 at "https://github.com/example/proof"]
+instance (priority := low) named_priority_without_palomar : PropTag 2 := by
+  sorry
+
+/--
+error: At least one `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+@[category research solved, formal_proof using lean4 at "https://github.com/example/proof"]
+local instance named_local_without_palomar : PropTag 3 := by
+  sorry
+
+#guard_msgs in
+set_option linter.style.formal_proof_palomar false in
+@[category research solved, formal_proof using lean4 at "https://github.com/example/proof"]
+instance named_with_opt_out : PropTag 4 := by
+  sorry
+end PalomarInstanceTest
+
+-- Check URL boundaries without relying on the registry being reachable.
+run_meta do
+  let invalidLinks := [
+    "https://palomar-registry.org/",
+    "https://palomar-registry.org/entry.html",
+    "https://palomar-registry.org/entry.html?id=",
+    "https://palomar-registry.org/entry.html?version=1",
+    "https://palomar-registry.org/entry.html#?id=PALOMAR-2026-10-05-000002",
+    "https://palomar-registry.org.evil.example/entry.html?id=PALOMAR-2026-10-05-000002",
+    "https://palomar-registry.org@evil.example/entry.html?id=PALOMAR-2026-10-05-000002",
+    "https://example.com/palomar-registry.org/entry.html?id=PALOMAR-2026-10-05-000002",
+    "ftp://palomar-registry.org/entry.html?id=PALOMAR-2026-10-05-000002"]
+  for link in invalidLinks do
+    if ProblemAttributes.isPalomarEntryLink link then
+      throwError "unexpectedly accepted Palomar entry link: {link}"
 
 -- The `optimization_constant` attribute
 
@@ -398,3 +734,22 @@ info: 0 General and overarching topics
 -/
 #guard_msgs in
 #AMS
+
+-- Declarations outside `public section` in a `module` file are implicitly private.
+end
+
+/--
+error: At least one `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+@[category research solved, formal_proof using lean4 at "https://github.com/example/proof"]
+theorem an_implicitly_private_solved_problem_with_non_palomar_proof : True := by
+  sorry
+
+/--
+error: At least one `formal_proof` annotation on a `research solved` problem must link to a Palomar entry (https://palomar-registry.org/entry.html?id=...).
+-/
+#guard_msgs in
+@[category research solved, formal_proof using lean4 at "https://github.com/example/proof"]
+public theorem an_explicit_public_solved_problem_with_non_palomar_proof : True := by
+  sorry

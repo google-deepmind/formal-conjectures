@@ -32,6 +32,7 @@ open Filter
 
 namespace Erdos895
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Is it true that, for all sufficiently large $n$, if $G$ is a triangle-free graph on
 $\{1,\ldots,n\}$ then there must exist three independent points $a,b,a+b$?
@@ -46,6 +47,7 @@ theorem erdos_895 :
       ∃ a b c : Set.Icc 1 n, a ≠ b ∧ (a : ℕ) + (b : ℕ) = c ∧ G.IsIndepSet {a, b, c} := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Barber's sharp form of [erdős_895](https://www.erdosproblems.com/895): every triangle-free graph on
 $\{1,\ldots,n\}$ with $n\geq 18$ contains three independent points $a,b,a+b$.
@@ -63,10 +65,14 @@ independent set of the shape
 $$\left\{ \sum_{i\in S}a_i : S\subseteq \{1,\ldots,k\}\right\}$$
 for some $a_1,\ldots,a_k$ (provided $n$ is sufficiently large depending on $k$).
 
-The general question of an independent Hindman set remains open. Here the $a_i$ are taken to be
+Here the $a_i$ are taken to be
 distinct positive integers and $S$ ranges over the nonempty subsets of $\{1,\ldots,k\}$.
+
+The answer is yes: Brown gave a Lean proof, registered as
+[PALOMAR-2026-12-21-000070](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000070).
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000070"]
 theorem erdos_895.variants.hindman :
     ∀ k : ℕ, ∀ᶠ n in atTop, ∀ G : SimpleGraph (Set.Icc 1 n), G.CliqueFree 3 →
       ∃ a : Fin k → ℕ, StrictMono a ∧ ∃ I : Set (Set.Icc 1 n), G.IsIndepSet I ∧

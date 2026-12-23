@@ -111,7 +111,7 @@ genuine content of the conjecture begins at $n = 4$.
 -/
 @[category research open, question, AMS 3]
 theorem erdos_70 :
-    ∀ᵉ (β : Ordinal.{0}) (n : ℕ) (_ : β.card ≤ ℵ₀) (_ : 2 ≤ n),
+    ∀ β : Ordinal.{0}, ∀ n : ℕ, ∀ _ : β.card ≤ ℵ₀, ∀ _ : 2 ≤ n,
       RealCardinalRamsey3 β n := by
   sorry
 
@@ -125,7 +125,8 @@ $2 \le n < \omega$, where $\mathfrak{c}$ is the order type of the real numbers.
 Positive partial answer to Problem 70 with $\beta = \omega + n$ and the blue side
 fixed at $4$ [ErRa56, Theorem 31].
 -/
-@[category research solved, AMS 3]
+@[category research solved, AMS 3, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000043"]
 theorem erdos_rado (n : ℕ) (hn : 2 ≤ n) :
     RealCardinalRamsey3 (ω + n) 4 := by
   sorry
@@ -144,6 +145,7 @@ theorem omega_times_two_four :
     RealCardinalRamsey3 (ω * 2) 4 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Trivial boundary case**: $\mathfrak{c} \to (\omega, 3)^3_2$, stated for the initial
 ordinal $\mathfrak{c}.\mathrm{ord}$ of the cardinality of the continuum.
@@ -175,7 +177,7 @@ making this a self-referential question about $\mathfrak{c}.\mathrm{ord} \to
 -/
 @[category research open, question, AMS 3]
 theorem omega_one :
-    ∀ᵉ (n : ℕ) (_ : 2 ≤ n),
+    ∀ n : ℕ, ∀ _ : 2 ≤ n,
       OrdinalCardinalRamsey3 (𝔠).ord (Cardinal.aleph 1).ord n := by
   sorry
 
