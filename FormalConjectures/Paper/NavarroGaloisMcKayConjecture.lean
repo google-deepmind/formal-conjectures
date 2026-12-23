@@ -22,10 +22,15 @@ public import FormalConjecturesUtil
 
 Let $G$ be a finite group, $p$ a prime, and $P$ a Sylow $p$-subgroup of $G$. Write
 $\operatorname{Irr}_{p'}(G)$ for the irreducible complex characters of $G$ whose degree is not
-divisible by $p$. A field automorphism $\sigma$ of $\mathbb{C}$ lies in $\mathcal{H}_p$ when there
+divisible by $p$. In Navarro's paper, $\mathcal{H}_p$ is defined as a subgroup of $\operatorname{Gal}(\mathbb{Q}(\zeta_{|G|})/\mathbb{Q})$.
+Here we formulate `InHp` as a condition on field automorphisms $\sigma$ of $\mathbb{C}$: there
 is a nonnegative integer $e$ such that $\sigma(\xi) = \xi^{p^e}$ for every root of unity $\xi$ of
-order not divisible by $p$. There is no restriction on the action of $\sigma$ on $p$-power roots of
-unity. Navarro conjectured that every such $\sigma$ fixes equally many characters in
+order not divisible by $p$, with no restriction on $p$-power roots of unity. Although this global
+predicate on $\operatorname{Aut}(\mathbb{C})$ need not be closed under inversion, its restrictions
+to the cyclotomic field $\mathbb{Q}(\zeta_{|G|})$ of conductor $|G|$ are exactly Navarro's
+subgroup $\mathcal{H}_p$ (every element of $\mathcal{H}_p$ extends to $\mathbb{C}$ via the
+specified power of Frobenius on the prime-to-$p$ part and a lift on the $p$-power part).
+Navarro conjectured that every such $\sigma$ fixes equally many characters in
 $\operatorname{Irr}_{p'}(G)$ and in $\operatorname{Irr}_{p'}(N_G(P))$.
 
 The case $p = 2$ was proved by Ruhstorfer and Schaeffer Fry. The ordinary McKay case
@@ -48,10 +53,6 @@ open CategoryTheory
 
 namespace NavarroGaloisMcKayConjecture
 
-/-- Irreducible complex characters of `G`, as characters of simple objects of `FDRep ℂ G`. -/
-def IsIrrCharacter (G : Type) [Group G] (χ : G → ℂ) : Prop :=
-  ∃ V : FDRep ℂ G, Simple V ∧ χ = V.character
-
 /-- The degree of `χ` is a natural number not divisible by `p`. -/
 def HasPPrimeDegree (p : ℕ) {G : Type} [Group G] (χ : G → ℂ) : Prop :=
   ∃ d : ℕ, χ 1 = d ∧ ¬ p ∣ d
@@ -60,8 +61,8 @@ def HasPPrimeDegree (p : ℕ) {G : Type} [Group G] (χ : G → ℂ) : Prop :=
 def IsPPrimeRootOfUnity (p : ℕ) (ξ : ℂ) : Prop :=
   ∃ n : ℕ, 0 < n ∧ ¬ p ∣ n ∧ ξ ^ n = 1
 
-/-- Navarro's group `H_p`: automorphisms that raise every `p'`-root of unity to a fixed
-`p`-power. -/
+/-- Condition on automorphisms of `ℂ` raising every `p'`-root of unity to a fixed `p`-power.
+Its restrictions to the cyclotomic field of conductor `|G|` match Navarro's subgroup `H_p`. -/
 def InHp (p : ℕ) (σ : RingAut ℂ) : Prop :=
   ∃ e : ℕ, ∀ ξ : ℂ, IsPPrimeRootOfUnity p ξ → σ ξ = ξ ^ p ^ e
 
@@ -71,7 +72,7 @@ def IsFixed (σ : RingAut ℂ) {G : Type} (χ : G → ℂ) : Prop :=
 
 /-- The number of `σ`-fixed irreducible characters of `p'`-degree. -/
 noncomputable def fixedPPrimeCount (G : Type) [Group G] (p : ℕ) (σ : RingAut ℂ) : ℕ :=
-  {χ : G → ℂ | IsIrrCharacter G χ ∧ HasPPrimeDegree p χ ∧ IsFixed σ χ}.ncard
+  {χ : G → ℂ | Group.IsIrrCharacter G χ ∧ HasPPrimeDegree p χ ∧ IsFixed σ χ}.ncard
 
 /-- The identity automorphism belongs to `H_p`. -/
 @[category test, AMS 20]
@@ -124,7 +125,7 @@ lemma trivialRep_character (G : Type) [Group G] (g : G) :
 @[category test, AMS 20]
 theorem trivial_character_fixed {G : Type} [Group G] [Fintype G] {p : ℕ} (hp : p.Prime)
     (σ : RingAut ℂ) :
-    IsIrrCharacter G (trivialRep G).character ∧
+    Group.IsIrrCharacter G (trivialRep G).character ∧
       HasPPrimeDegree p (trivialRep G).character ∧
         IsFixed σ (trivialRep G).character := by
   have hsimple : Simple (trivialRep G) := by
