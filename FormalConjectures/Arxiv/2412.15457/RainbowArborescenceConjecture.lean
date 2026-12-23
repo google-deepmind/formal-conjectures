@@ -21,18 +21,18 @@ public import FormalConjecturesUtil
 /-!
 # The rainbow arborescence conjecture
 
-Let $G$ be the disjoint union of $n-1$ spanning arborescences on the same $n$ vertices.
-The rainbow arborescence conjecture asserts that $G$ contains a spanning arborescence that
-uses exactly one arc from each of the given arborescences.
+Let $G$ be the union of $n-1$ color classes $A_1, \dots, A_{n-1}$, each forming a spanning
+arborescence on the same $n$ vertices (parallel arcs of different colors are allowed, as in
+Section 1.1 of [arXiv:2412.15457v2](https://arxiv.org/html/2412.15457v2)). The rainbow
+arborescence conjecture asserts that one can choose one arc from each color class $A_i$ so that
+the chosen arcs form a spanning arborescence.
 
-The conjecture is open. It is known when the underlying undirected graph is a cycle, and the
-fixed-root decision problem is NP-complete.
+The conjecture is open. It is known when the underlying undirected graph is a cycle (Theorem 4.9
+of arXiv:2412.15457v2), and the fixed-root decision problem is NP-complete.
 
 *References:*
-* K. Bérczi, T. Király, Y. Yamaguchi, and Y. Yokoi, *Rainbow Arborescence Conjecture*, 2024.
-  [arXiv:2412.15457](https://arxiv.org/abs/2412.15457)
-* K. Bérczi, T. Király, Y. Yamaguchi, and Y. Yokoi, *The Rainbow Arborescence Problem on
-  Cycles*, 2025. [arXiv:2511.04953](https://arxiv.org/abs/2511.04953)
+* K. Bérczi, T. Király, Y. Yamaguchi, and Y. Yokoi, *Rainbow Arborescence Conjecture*, 2024–2025.
+  [arXiv:2412.15457v2](https://arxiv.org/abs/2412.15457)
 -/
 
 @[expose] public section
@@ -55,16 +55,16 @@ def HasSpanningArborescence (n : ℕ) (A : Finset (Fin n × Fin n)) : Prop :=
   ∃ r : Fin n, IsSpanningArborescence n r A
 
 /--
-**The rainbow arborescence conjecture.**
+**The rainbow arborescence conjecture** (Conjecture 1.1 of [arXiv:2412.15457v2]).
 
-If $A_1,\dots,A_{n-1}$ are pairwise disjoint spanning arborescences on $n$ vertices, then one
-can choose one arc from each so that the chosen arcs form a spanning arborescence.
+If $A_1,\dots,A_{n-1}$ are spanning arborescences on $n$ vertices (possibly sharing oriented
+endpoint pairs across different colors, representing parallel colored arcs), then one can choose
+one arc from each so that the chosen arcs form a spanning arborescence.
 -/
 @[category research open, AMS 5]
 theorem rainbow_arborescence_conjecture {n : ℕ} (hn : 1 ≤ n)
     (A : Fin (n - 1) → Finset (Fin n × Fin n))
-    (hA : ∀ i, HasSpanningArborescence n (A i))
-    (hdisj : Pairwise fun i j => Disjoint (A i) (A j)) :
+    (hA : ∀ i, HasSpanningArborescence n (A i)) :
     ∃ f : Fin (n - 1) → Fin n × Fin n,
       (∀ i, f i ∈ A i) ∧ Function.Injective f ∧
         HasSpanningArborescence n (univ.image f) := by
@@ -142,8 +142,7 @@ theorem spanningArborescence_indeg_nonroot_one {n : ℕ} {r v : Fin n}
 @[category test, AMS 5]
 theorem rainbow_arborescence_one
     (A : Fin (1 - 1) → Finset (Fin 1 × Fin 1))
-    (_hA : ∀ i, HasSpanningArborescence 1 (A i))
-    (_hdisj : Pairwise fun i j => Disjoint (A i) (A j)) :
+    (_hA : ∀ i, HasSpanningArborescence 1 (A i)) :
     ∃ f : Fin (1 - 1) → Fin 1 × Fin 1,
       (∀ i, f i ∈ A i) ∧ Function.Injective f ∧
         HasSpanningArborescence 1 (univ.image f) := by
@@ -166,8 +165,7 @@ theorem rainbow_arborescence_one
 @[category test, AMS 5]
 theorem rainbow_arborescence_two
     (A : Fin (2 - 1) → Finset (Fin 2 × Fin 2))
-    (hA : ∀ i, HasSpanningArborescence 2 (A i))
-    (_hdisj : Pairwise fun i j => Disjoint (A i) (A j)) :
+    (hA : ∀ i, HasSpanningArborescence 2 (A i)) :
     ∃ f : Fin (2 - 1) → Fin 2 × Fin 2,
       (∀ i, f i ∈ A i) ∧ Function.Injective f ∧
         HasSpanningArborescence 2 (univ.image f) := by
@@ -205,5 +203,29 @@ theorem rainbow_arborescence_two
         have : (x, y) ∈ A 0 := hxy
         simpa [he] using this
       simp [f, this]
+
+/-- Two differently colored copies of the same $3$-vertex out-star (parallel arcs of different
+colors) form a valid instance with a rainbow spanning arborescence. -/
+@[category test, AMS 5]
+theorem rainbow_arborescence_parallel_outstars :
+    let S : Finset (Fin 3 × Fin 3) := {(0, 1), (0, 2)}
+    let A : Fin (3 - 1) → Finset (Fin 3 × Fin 3) := fun _ => S
+    (∀ i, HasSpanningArborescence 3 (A i)) ∧
+      ∃ f : Fin (3 - 1) → Fin 3 × Fin 3,
+        (∀ i, f i ∈ A i) ∧ Function.Injective f ∧
+          HasSpanningArborescence 3 (univ.image f) := by
+  intro S A
+  have hS : HasSpanningArborescence 3 S := by
+    refine ⟨0, by decide, by decide, fun v => ?_⟩
+    fin_cases v
+    · exact ReflTransGen.refl
+    · exact ReflTransGen.single (by decide)
+    · exact ReflTransGen.single (by decide)
+  refine ⟨fun _ => hS, ![(0, 1), (0, 2)], ?_, ?_, ?_⟩
+  · intro i; fin_cases i <;> decide
+  · intro i j hij; fin_cases i <;> fin_cases j <;> simp_all
+  · have himg : univ.image ![((0 : Fin 3), (1 : Fin 3)), ((0 : Fin 3), (2 : Fin 3))] = S := by decide
+    rw [himg]
+    exact hS
 
 end RainbowArborescenceConjecture
