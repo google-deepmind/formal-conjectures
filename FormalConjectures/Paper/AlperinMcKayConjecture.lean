@@ -50,80 +50,9 @@ conjecture. The Alperin--McKay conjecture remains open for odd primes.
 
 @[expose] public section
 
+open RepresentationTheory
+
 namespace AlperinMcKayConjecture
-
-/-- Subring of algebraic integers inside $\mathbb{C}$. -/
-def AlgIntRing : Subring ℂ := (integralClosure ℤ ℂ).toSubring
-
-/-- Membership in the localization of the algebraic integers at an ideal. -/
-def InLocalRing (P : Ideal AlgIntRing) (z : ℂ) : Prop :=
-  ∃ a b : AlgIntRing, b ∉ P ∧ z * (b : ℂ) = (a : ℂ)
-
-/-- Membership in the maximal ideal of that localization. -/
-def InLocalMaxIdeal (P : Ideal AlgIntRing) (z : ℂ) : Prop :=
-  ∃ a b : AlgIntRing, a ∈ P ∧ b ∉ P ∧ z * (b : ℂ) = (a : ℂ)
-
-/-- Two local integers are congruent modulo the maximal ideal. -/
-def CongruentMod (P : Ideal AlgIntRing) (z w : ℂ) : Prop :=
-  InLocalRing P z ∧ InLocalRing P w ∧ InLocalMaxIdeal P (z - w)
-
-/-- Irreducible complex characters, as characters of irreducible representations. -/
-def IsIrrCharacter (G : Type) [Group G] [Fintype G] (χ : G → ℂ) : Prop :=
-  ∃ (d : ℕ) (ρ : Representation ℂ G (Fin d → ℂ)),
-    Representation.IsIrreducible ρ ∧ χ = ρ.character
-
-/-- Coefficient at $g$ of the central idempotent of a set of irreducible characters. -/
-noncomputable def blockIdempotentCoeff {G : Type} [Group G] [Fintype G]
-    (B : Finset (G → ℂ)) (g : G) : ℂ :=
-  (Fintype.card G : ℂ)⁻¹ * ∑ χ ∈ B, χ 1 * χ g⁻¹
-
-open Classical in
-/-- Central character value $\omega_\chi(\hat x)$. -/
-noncomputable def centralCharVal {G : Type} [Group G] [Fintype G]
-    (χ : G → ℂ) (x : G) : ℂ :=
-  ((Finset.univ.filter fun g : G => IsConj x g).card : ℂ) * χ x / χ 1
-
-/-- Osima's criterion for a $p$-block. -/
-def IsPBlock {G : Type} [Group G] [Fintype G]
-    (p : ℕ) (P : Ideal AlgIntRing) (B : Finset (G → ℂ)) : Prop :=
-  p.Prime ∧ P.IsMaximal ∧ (p : AlgIntRing) ∈ P ∧ B.Nonempty ∧
-    (∀ χ ∈ B, IsIrrCharacter G χ) ∧
-    (∀ g : G, InLocalRing P (blockIdempotentCoeff B g)) ∧
-    ∀ B' ⊂ B, B'.Nonempty → ∃ g : G, ¬ InLocalRing P (blockIdempotentCoeff B' g)
-
-/-- Brauer's defect-class characterization of a defect group. -/
-def IsDefectGroup {G : Type} [Group G] [Fintype G]
-    (p : ℕ) (P : Ideal AlgIntRing) (B : Finset (G → ℂ)) (D : Subgroup G) : Prop :=
-  IsPGroup p D ∧ ∃ x : G,
-    ¬ InLocalMaxIdeal P (blockIdempotentCoeff B x) ∧
-    (∃ χ ∈ B, ¬ InLocalMaxIdeal P (centralCharVal χ x)) ∧
-    D ≤ Subgroup.centralizer {x} ∧
-    ∀ Q : Subgroup G, IsPGroup p Q → D ≤ Q → Q ≤ Subgroup.centralizer {x} → Q = D
-
-/-- Height zero: $v_p(\chi(1)) = v_p(|G|) - v_p(|D|)$. -/
-def IsHeightZero {G : Type} [Group G] [Fintype G]
-    (p : ℕ) (D : Subgroup G) (χ : G → ℂ) : Prop :=
-  ∃ d : ℕ, χ 1 = d ∧
-    multiplicity p d = multiplicity p (Fintype.card G) - multiplicity p (Nat.card D)
-
-open Classical in
-/-- The height-zero characters in a block. -/
-noncomputable def heightZeroCharacters {G : Type} [Group G] [Fintype G]
-    (p : ℕ) (D : Subgroup G) (B : Finset (G → ℂ)) : Finset (G → ℂ) :=
-  B.filter (IsHeightZero p D)
-
-open Classical in
-/-- The Brauer correspondent of a block in the normalizer of a defect group. -/
-def IsBrauerCorrespondent {G : Type} [Group G] [Fintype G]
-    (p : ℕ) (P : Ideal AlgIntRing) (B : Finset (G → ℂ)) (D : Subgroup G)
-    (b : Finset (Subgroup.normalizer (D : Set G) → ℂ)) : Prop :=
-  let N := Subgroup.normalizer (D : Set G)
-  letI : Fintype N := Fintype.ofFinite N
-  IsPBlock p P b ∧
-    IsDefectGroup p P b (D.subgroupOf N) ∧
-    ∀ n : N,
-      CongruentMod P (blockIdempotentCoeff b n)
-        (if (n : G) ∈ Subgroup.centralizer (D : Set G) then blockIdempotentCoeff B n else 0)
 
 /-- A normal subgroup has normalizer equal to the whole group. -/
 @[category test, AMS 20]
