@@ -26,11 +26,11 @@ if it holds for at least one graph and fails for at least one graph.
 
 A deterministic edge-query decision tree decides $P$ by adaptively querying whether pairs of
 distinct vertices are adjacent. The property $P$ is *evasive* if every such decision tree has
-worst-case query depth at least $inom{n}{2}$.
+worst-case query depth at least $\binom{n}{2}$.
 
-Rosenberg [Ro73] conjectured that every nontrivial monotone graph property requires $Omega(n^2)$
+Rosenberg [Ro73] conjectured that every nontrivial monotone graph property requires $\Omega(n^2)$
 queries; after Aanderaa disproved an earlier directed-graph formulation, Rivest and Vuillemin
-[RV75] proved the $Omega(n^2)$ bound for undirected graphs. The stronger *evasiveness conjecture*
+[RV75] proved the $\Omega(n^2)$ bound for undirected graphs. The stronger *evasiveness conjecture*
 (also known as the Aanderaa–Karp–Rosenberg conjecture), proposed independently by Karp and
 Rosenberg, asserts that every nontrivial monotone graph property on $n$ vertices is evasive.
 Kahn, Saks, and Sturtevant [KSS84] proved the conjecture whenever $n$ is a prime power (and for
@@ -215,7 +215,7 @@ theorem isEvasive_nonempty_graph (n : ℕ) :
 **Aanderaa–Karp–Rosenberg conjecture (Evasiveness conjecture).**
 
 Every nontrivial, monotone, isomorphism-invariant property of simple graphs on $n$ vertices is
-evasive: any deterministic edge-query decision tree deciding it must make at least $inom{n}{2}$
+evasive: any deterministic edge-query decision tree deciding it must make at least $\binom{n}{2}$
 queries in the worst case.
 -/
 @[category research open, AMS 5 68]
