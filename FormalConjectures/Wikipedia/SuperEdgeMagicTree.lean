@@ -114,7 +114,3 @@ theorem hasSuperEdgeMagicTotalLabeling_star4 : HasSuperEdgeMagicTotalLabeling st
     unfold star4 <;> decide
 
 end SuperEdgeMagicTree
-
-#print axioms SuperEdgeMagicTree.hasSuperEdgeMagicTotalLabeling_single
-#print axioms SuperEdgeMagicTree.hasSuperEdgeMagicTotalLabeling_path3
-#print axioms SuperEdgeMagicTree.hasSuperEdgeMagicTotalLabeling_star4
