@@ -22,18 +22,22 @@ public import FormalConjecturesUtil
 # The Zhang–Liu–Wang adjacent vertex distinguishing edge coloring conjecture
 
 A proper edge coloring is *adjacent vertex distinguishing* if any two adjacent vertices are
-incident with different sets of colors. Zhang, Liu, and Wang conjectured that every graph with
-no isolated edge and maximum degree at least $3$ has such a coloring with at most $\Delta + 2$
-colors. The hypothesis $\Delta \ge 3$ excludes $C_5$, which needs $5 = \Delta + 3$ colors.
+incident with different sets of colors. Zhang, Liu, and Wang (2002) originally conjectured that
+every connected graph on at least $6$ vertices (or more generally every graph whose components
+each have at least $6$ vertices) has such a coloring with at most $\Delta + 2$ colors. The
+formulation formalized below—for graphs with no isolated edge and maximum degree $\Delta \ge 3$—is
+Conjecture 1 of Joret and Lochet (2020); the hypothesis $\Delta \ge 3$ excludes $C_5$, which needs
+$5 = \Delta + 3$ colors.
 
-Hatami proved that $\Delta + 300$ colors suffice when $\Delta$ is large. Joret and Lochet later
-improved the additive constant to $19$. The $\Delta + 2$ bound remains open.
+Hatami proved that $\Delta + 300$ colors suffice when $\Delta$ is sufficiently large. Joret and
+Lochet (Theorem 2) improved this bound to $\Delta + 19$, likewise for sufficiently large maximum
+degree $\Delta$. The $\Delta + 2$ bound remains open.
 
 MSC: 05C15.
 
 *References:*
 * Z. Zhang, L. Liu, and J. Wang, *Adjacent strong edge coloring of graphs*,
-  Appl. Math. Lett. **15** (2002), 623–626.
+  [Appl. Math. Lett. **15** (2002), 623–626](https://doi.org/10.1016/S0893-9659(02)80015-5).
 * H. Hatami, *$\Delta + 300$ is a bound on the adjacent vertex distinguishing edge chromatic
   number*, J. Combin. Theory Ser. B **95** (2005), 246–256.
 * G. Joret and W. Lochet, *Progress on the adjacent vertex distinguishing edge colouring
@@ -66,11 +70,6 @@ def colorSet (G : SimpleGraph V) [DecidableRel G.Adj] {α : Type*} [DecidableEq 
 def IsAVDEdgeColoring (G : SimpleGraph V) [DecidableRel G.Adj] {α : Type*} [DecidableEq α]
     (c : G.EdgeLabeling α) : Prop :=
   G.IsProperEdgeColoring c ∧ ∀ u v, G.Adj u v → colorSet G c u ≠ colorSet G c v
-
-/-- `G` has no isolated edge: no edge has both endpoints of degree `1`. -/
-@[category API, AMS 5]
-def NoIsolatedEdge (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
-  ∀ u v, G.Adj u v → 2 ≤ G.degree u ∨ 2 ≤ G.degree v
 
 /--
 **The Zhang–Liu–Wang conjecture (2002).**
