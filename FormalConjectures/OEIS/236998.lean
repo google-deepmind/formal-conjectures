@@ -57,6 +57,61 @@ theorem a_6 : a 6 = 1 := by decide +kernel
 @[category test, AMS 11]
 theorem a_7 : a 7 = 2 := by decide +kernel
 
+/-- The finite sum counts exactly the witnesses below the strict midpoint. -/
+@[category API, AMS 11]
+theorem a_pos_iff (n : ℕ) :
+    0 < a n ↔ ∃ k : ℕ, 0 < k ∧ 2 * k < n ∧ IsSquare (k.totient * (n - k).totient) := by
+  have hpos (p : Prop) [Decidable p] : (0 : ℕ) < (if p then 1 else 0) ↔ p := by
+    by_cases h : p <;> simp [h]
+  simp only [a, Finset.sum_pos_iff_of_nonneg (fun _ _ => Nat.zero_le _), Finset.mem_Icc, hpos]
+  apply exists_congr
+  intro k
+  rw [and_assoc]
+  constructor <;> rintro ⟨hk, hkn, hs⟩ <;> exact ⟨by omega, by omega, hs⟩
+
+/-- For the shifted product, a midpoint would give a square strictly between
+two consecutive squares. Every other witness can be reflected below $n/2$. -/
+@[category API, AMS 11]
+theorem totient_product_add_one_iff (n : ℕ) :
+    (∃ k : ℕ, 0 < k ∧ k < n ∧ IsSquare (k.totient * (n - k).totient + 1)) ↔
+      ∃ k : ℕ, 0 < k ∧ 2 * k < n ∧ IsSquare (k.totient * (n - k).totient + 1) := by
+  constructor
+  · rintro ⟨k, hk, hkn, hs⟩
+    rcases lt_trichotomy (2 * k) n with h | h | h
+    · exact ⟨k, hk, h, hs⟩
+    · exfalso
+      rw [show n - k = k by omega] at hs
+      obtain ⟨r, hr⟩ := hs
+      have hpos := Nat.totient_pos.mpr hk
+      rcases le_or_gt r k.totient with hle | hgt
+      · nlinarith
+      · nlinarith
+    · refine ⟨n - k, by omega, by omega, ?_⟩
+      rwa [show n - (n - k) = k by omega, mul_comm]
+  · rintro ⟨k, hk, hkn, hs⟩
+    exact ⟨k, hk, by omega, hs⟩
+
+/-- Part (ii) of A236998 is equivalent to part (iii) of
+[A234246](https://oeis.org/A234246), including the differing lower bounds. -/
+@[category test, AMS 11]
+theorem conjecture_2_iff_a234246_conjecture_5 :
+    (∀ n : ℕ, 20 < n → ∃ k : ℕ, 0 < k ∧ 2 * k < n ∧
+      IsSquare (k.totient * (n - k).totient + 1)) ↔
+    (∀ n : ℕ, 7 < n → n ≠ 10 → n ≠ 20 → ∃ k : ℕ, 0 < k ∧ k < n ∧
+      IsSquare (k.totient * (n - k).totient + 1)) := by
+  constructor
+  · intro h n hn h10 h20
+    apply (totient_product_add_one_iff n).mpr
+    by_cases hlarge : 20 < n
+    · exact h n hlarge
+    have hsmall : ∀ m : Fin 21, 7 < m.val → m.val ≠ 10 → m.val ≠ 20 →
+        ∃ j : Fin 10, 0 < j.val ∧ 2 * j.val < m.val ∧
+          IsSquare (j.val.totient * (m.val - j.val).totient + 1) := by decide +kernel
+    obtain ⟨j, hj⟩ := hsmall ⟨n, by omega⟩ hn h10 h20
+    exact ⟨j.val, hj⟩
+  · intro h n hn
+    exact (totient_product_add_one_iff n).mp (h n (by omega) (by omega) (by omega))
+
 /--
 Conjecture: (i) $a(n) > 0$ for all $n > 8$.
 -/

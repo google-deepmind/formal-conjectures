@@ -104,31 +104,28 @@ theorem a_equiv_a' (n : ℕ) : a n = a' n := by
     omega
 
 @[category test, AMS 11]
-theorem a_0 : a 0 = 0 := by norm_num [a]; simp [log2_def]
+theorem a_0 : a 0 = 0 := by norm_num [a]
 
 @[category test, AMS 11]
-theorem a_1 : a 1 = 0 := by norm_num [a]; simp [log2_def]
+theorem a_1 : a 1 = 0 := by norm_num [a]
 
 @[category test, AMS 11]
-theorem a_2 : a 2 = 0 := by norm_num [a]; simp [log2_def]
+theorem a_2 : a 2 = 0 := by norm_num [a]
 
 @[category test, AMS 11]
 theorem a_3 : a 3 = 0 := by
   unfold a Nat.fermatNumber
   norm_num
-  decide
 
 @[category test, AMS 11]
 theorem a_4 : a 4 = 0 := by
   unfold a Nat.fermatNumber
   norm_num
-  decide
 
 @[category test, AMS 11]
 theorem a_5 : a 5 = 23 := by
   unfold a Nat.fermatNumber
   norm_num
-  decide
 
 @[category test, AMS 11]
 theorem a_6 : a 6 = 46 := by
@@ -156,6 +153,7 @@ theorem oeis_358684_conjecture_0 (n : ℕ) :
   · rw [Nat.log2_eq_log_two]
     apply Nat.le_log_of_pow_le (by decide)
     refine le_trans ?_ <| sub_le _ 1
+    rw [padicValNat_def, ← Nat.factorization_def _ Nat.prime_two]
     apply Nat.ordProj_le 2
     exact Nat.sub_ne_zero_of_lt (Nat.minFac_prime (by norm_num)).one_lt
   · rw [Nat.log2_eq_log_two]

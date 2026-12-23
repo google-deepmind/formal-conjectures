@@ -64,7 +64,9 @@ theorem erdos_642 :
   sorry
 
 /-- Chen, Erdős, and Staton [CES96] proved $f(n) \ll n^{3/2}$. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000062"]
 theorem erdos_642.variants.upper_bound_n_pow_three_halves :
     (fun n : ℕ => (maxEdges n : ℝ)) =O[atTop] (fun n : ℕ => (n : ℝ) ^ (3 / 2 : ℝ)) := by
   sorry

@@ -156,7 +156,7 @@ theorem mul_lt_decimal_append {x y : ℕ} (hx : 0 < x) (hy : 0 < y) :
 /-- Applying $a$ to a composite integer above one strictly increases its value. -/
 @[category API, AMS 11]
 theorem lt_a_of_not_prime {n : ℕ} (hn : 1 < n) (hprime : ¬n.Prime) : n < a n := by
-  have hp : n.maxPrimeFac.Prime := Nat.prime_maxPrimeFac_of_one_lt n hn
+  have hp : n.maxPrimeFac.Prime := Nat.prime_maxPrimeFac_of_one_lt hn
   have hq : 0 < n / n.maxPrimeFac := Nat.div_pos Nat.maxPrimeFac_le hp.pos
   have hlt := mul_lt_decimal_append hq hp.pos
   rw [Nat.div_mul_cancel Nat.maxPrimeFac_dvd] at hlt
