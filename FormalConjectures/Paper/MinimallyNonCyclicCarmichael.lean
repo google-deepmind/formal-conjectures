@@ -17,7 +17,6 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
-public import FormalConjectures.Wikipedia.AgohGiuga
 
 /-!
 # Minimally non-cyclic Carmichael numbers
@@ -26,11 +25,11 @@ Let $n = p_1 p_2 \cdots p_k$ ($k \ge 3$) be a Carmichael number, and write $p_i 
 The number $n$ is *minimally non-cyclic* if the $d_i$ are pairwise coprime, equivalently if
 $\gcd(p - 1, q - 1) = 2$ for any two distinct prime factors $p, q$ of $n$.
 
-Conjecture 6.1 of the paper below asserts that the only minimally non-cyclic Carmichael numbers
+Conjecture 7.1 of the paper below asserts that the only minimally non-cyclic Carmichael numbers
 are $561 = 3 \cdot 11 \cdot 17$ and $6601 = 7 \cdot 23 \cdot 41$. The paper proves this for
 $k \le 6$; the statement for arbitrary $k$ remains open.
 
-*Reference:* [aiXiv:2612.07860v3](https://aixiv.online/abs/2612.07860)
+*Reference:* [aiXiv:2612.07860v3](https://aixiv.online/html/2612.07860v3)
 **Minimally Non-Cyclic Carmichael Numbers: Complete Classification for $k \le 6$, Parity Locks,
 Polynomial Family No-Go, and Pure-Kernel Lean 4 Verification**
 by *MingKai Su*
@@ -38,7 +37,7 @@ by *MingKai Su*
 
 @[expose] public section
 
-namespace Arxiv.«2612.07860»
+namespace MinimallyNonCyclicCarmichael
 
 /--
 A Carmichael number $n$ is *minimally non-cyclic* if $\gcd(p - 1, q - 1) = 2$ for any two
@@ -50,7 +49,7 @@ def IsMinimallyNonCyclicCarmichael (n : ℕ) : Prop :=
     ∀ p ∈ n.primeFactors, ∀ q ∈ n.primeFactors, p ≠ q → Nat.gcd (p - 1) (q - 1) = 2
 
 /--
-**Conjecture 6.1.** The only minimally non-cyclic Carmichael numbers are $561$ and $6601$.
+**Conjecture 7.1.** The only minimally non-cyclic Carmichael numbers are $561$ and $6601$.
 -/
 @[category research open, AMS 11]
 theorem minimallyNonCyclicCarmichael_iff (n : ℕ) :
@@ -63,16 +62,6 @@ numbers is $\{561, 6601\}$. -/
 theorem minimallyNonCyclicCarmichael_set :
     {n : ℕ | IsMinimallyNonCyclicCarmichael n} = {561, 6601} := by
   sorry
-
-/-- Korselt's criterion for a concrete composite $n$, with the prime divisors of $n$ read off
-from its prime factorization. -/
-@[category API, AMS 11]
-theorem isCarmichael_of_primeFactorsList {n : ℕ} (hn : n.Composite)
-    (hsq : n.primeFactorsList.Nodup)
-    (hdvd : ∀ p ∈ n.primeFactorsList, (p - 1 : ℕ) ∣ (n - 1 : ℕ)) : IsCarmichael n := by
-  refine (AgohGiuga.korselts_criterion n hn).mpr
-    ⟨(Nat.squarefree_iff_nodup_primeFactorsList (by have := hn.1; omega)).mpr hsq, fun p hp hpn => ?_⟩
-  exact hdvd p ((Nat.mem_primeFactorsList (by have := hn.1; omega)).mpr ⟨hp, hpn⟩)
 
 /-- $561 = 3 \cdot 11 \cdot 17$ is a minimally non-cyclic Carmichael number. -/
 @[category test, AMS 11]
@@ -118,4 +107,4 @@ theorem not_isMinimallyNonCyclicCarmichael_1729 :
   have := h.2 7 h7 13 h13 (by norm_num)
   norm_num at this
 
-end Arxiv.«2612.07860»
+end MinimallyNonCyclicCarmichael
