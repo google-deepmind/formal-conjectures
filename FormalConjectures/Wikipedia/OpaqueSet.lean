@@ -87,11 +87,6 @@ theorem IsOpaqueFor.mono_left {S S' K : Set ℝ²} (h : IsOpaqueFor S K) (hS : S
   obtain ⟨x, hxL, hxS⟩ := h L hL hLK
   exact ⟨x, hxL, hS hxS⟩
 
-/-- A segment has length equal to the distance between its endpoints. -/
-@[category test, AMS 52]
-theorem hausdorffMeasure_segment_eq (x y : ℝ²) : μH[1] (segment ℝ x y) = edist x y :=
-  hausdorffMeasure_segment x y
-
 /-- A side of the unit square is the segment from $(0,0)$ to $(1,0)$, which has length one. -/
 @[category test, AMS 52]
 theorem hausdorffMeasure_bottom_side : μH[1] (segment ℝ (!₂[0, 0] : ℝ²) !₂[1, 0]) = 1 := by
@@ -117,30 +112,6 @@ theorem unitSquare_subset_closedBall : unitSquare ⊆ Metric.closedBall (0 : ℝ
   rw [Real.sqrt_le_left (by norm_num)]
   simp only [Fin.sum_univ_two]
   linarith
-
-/-- A preconnected set that meets both a set and its complement meets its frontier. -/
-@[category API, AMS 52]
-theorem IsPreconnected.inter_frontier_nonempty {X : Type*} [TopologicalSpace X] {L s : Set X}
-    (hL : IsPreconnected L) (h1 : (L ∩ s).Nonempty) (h2 : (L ∩ sᶜ).Nonempty) :
-    (L ∩ frontier s).Nonempty := by
-  by_contra hne
-  rw [Set.not_nonempty_iff_eq_empty] at hne
-  have hsub : L ⊆ interior s ∪ interior sᶜ := by
-    intro x hx
-    by_contra hx'
-    have hxf : x ∈ frontier s := by
-      rw [frontier, Set.mem_sdiff]
-      exact ⟨by_contra fun h => hx' (Or.inr (by rwa [interior_compl])), fun h => hx' (Or.inl h)⟩
-    have : x ∈ L ∩ frontier s := ⟨hx, hxf⟩
-    rw [hne] at this
-    exact this
-  have hdisj : Disjoint (interior s) (interior sᶜ) :=
-    Set.disjoint_left.2 fun x hx hx' => (interior_subset hx') (interior_subset hx)
-  rcases hL.subset_or_subset isOpen_interior isOpen_interior hdisj hsub with h | h
-  · obtain ⟨x, hxL, hxs⟩ := h2
-    exact hxs (interior_subset (h hxL))
-  · obtain ⟨x, hxL, hxs⟩ := h1
-    exact (interior_subset (h hxL)) hxs
 
 /-- A straight line is preconnected. -/
 @[category API, AMS 52]
