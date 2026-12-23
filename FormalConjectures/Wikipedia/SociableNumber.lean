@@ -26,14 +26,15 @@ divisors of $n$ except $n$ itself). A positive integer $n$ is a **sociable numbe
 if $k$ is the smallest positive integer with $s^k(n) = n$, where $s^k$ denotes the $k$-fold
 iteration of $s$. Sociable numbers of order $1$ are the perfect numbers, and sociable numbers of
 order $2$ are the amicable numbers. The first sociable sequences of order greater than $2$ were
-found by Poulet in 1918: a cycle of order $5$ starting at $12496$, and a cycle of order $4$
-starting at $1264460$.
+found by Poulet in 1918: a cycle of order $5$ starting at $12496$, and a cycle of order $28$
+starting at $14316$. The order-$4$ cycle starting at $1264460$ was discovered later.
 
 No sociable number of order $3$ is known, and it is an open question whether any exist.
 
 *References:*
 - [Wikipedia, Sociable number](https://en.wikipedia.org/wiki/Sociable_number)
-- [OEIS A122726](https://oeis.org/A122726) (sociable numbers of order 5)
+- [OEIS A122726](https://oeis.org/A122726) (sociable numbers of order greater than 2)
+- [OEIS A072891](https://oeis.org/A072891) (sociable numbers of order 5)
 - P. Poulet, Question 4865, *L'Intermédiaire des Mathématiciens* **25** (1918), 100–101.
 - P. Bratley, F. Lunnon and J. McKay, *Amicable numbers and their distribution*,
   Math. Comp. **24** (1970), 431–432.
