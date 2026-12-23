@@ -26,7 +26,7 @@ $\pi_1 = 3$, $\pi_2 = 31$, $\pi_3 = 314$, and so on, the number $\pi_n$ is a pi 
 prime. Since $\pi = 3.14159265\ldots$, one has $\pi_n = \lfloor \pi \cdot 10^{n-1} \rfloor$.
 
 The known pi primes are $\pi_1 = 3$, $\pi_2 = 31$, $\pi_6 = 314159$, $\pi_{38}$ and
-$\pi_{16208}$ (\`OEIS A005042\`). The next candidates, with $47577$, $78073$ and $613373$ digits,
+$\pi_{16208}$ (`OEIS A005042`). The next candidates, with $47577$, $78073$ and $613373$ digits,
 are only known to be probable primes. A heuristic argument suggests that there are infinitely many
 pi primes, but this is not known.
 
@@ -43,7 +43,7 @@ namespace PiPrime
 
 /--
 The integer $\pi_n$ formed by the first $n$ digits of $\pi$, that is
-$\pi_n = \lfloor \pi \cdot 10^{n-1} \rfloor$. For $n = 0$ this gives $0$.
+$\pi_n = \lfloor \pi \cdot 10^{n-1} \rfloor$. For $n = 0$ this gives $3$, since natural number subtraction truncates $0 - 1$ to $0$.
 -/
 noncomputable def piPrefix (n : ℕ) : ℕ := ⌊Real.pi * 10 ^ (n - 1)⌋₊
 
