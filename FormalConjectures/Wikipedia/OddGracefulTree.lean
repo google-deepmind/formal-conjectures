@@ -90,7 +90,3 @@ theorem isOddGraceful_star4 : IsOddGraceful star4 := by
   refine ⟨![0, 1, 3, 5], by decide, ?_, ?_⟩ <;> unfold star4 <;> decide
 
 end OddGracefulTree
-
-#print axioms OddGracefulTree.isOddGraceful_single
-#print axioms OddGracefulTree.isOddGraceful_path3
-#print axioms OddGracefulTree.isOddGraceful_star4
