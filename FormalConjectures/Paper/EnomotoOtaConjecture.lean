@@ -23,9 +23,11 @@ public import FormalConjecturesUtil
 *References:*
 - [EnOt00] H. Enomoto and K. Ota, *Partitions of a graph into paths with prescribed endvertices
   and lengths*, J. Graph Theory **34** (2000), no. 2, 163–169.
-  [doi:10.1002/1097-0118(200006)34:2<163::AID-JGT5>3.0.CO;2-3](https://doi.org/10.1002/1097-0118(200006)34:2<163::AID-JGT5>3.0.CO;2-3)
+  [doi:10.1002/1097-0118(200006)34:2<163::AID-JGT5>3.0.CO;2-K](https://doi.org/10.1002/1097-0118(200006)34:2<163::AID-JGT5>3.0.CO;2-K)
 - [CHMS14] V. Coll, A. Halperin, C. Magnant, and P. Salehi Nowbandegani,
-  *Enomoto and Ota's conjecture holds for large graphs*, arXiv:1408.0408 (2014).
+  *Enomoto and Ota's conjecture holds for large graphs*, Graphs Combin. **34** (2018), no. 6,
+  1619–1635; arXiv:1408.0408 (2014).
+  [doi:10.1007/s00373-018-1956-y](https://doi.org/10.1007/s00373-018-1956-y),
   [arXiv:1408.0408](https://arxiv.org/abs/1408.0408)
 - [Or60] O. Ore, *Note on Hamilton circuits*, Amer. Math. Monthly **67** (1960), 55.
 -/
@@ -169,53 +171,38 @@ theorem exists_endvertexPathPartition_two_one (G : SimpleGraph (Fin 2)) [Decidab
     (v : Fin 1 → Fin 2) (hore : OreDegreeCondition G 2) :
     ∃ p : (i : Fin 1) → Fin 2 → Fin 2,
       IsEndvertexPathPartition G v (fun _ => 2) (fun _ => by decide) p := by
-  have hadj01 : G.Adj 0 1 := by
+  -- The two vertices of `Fin 2` are distinct and exhaust `Fin 2`.
+  have hne : (0 : Fin 2) ≠ 1 := by decide
+  have hall : ∀ w : Fin 2, w = 0 ∨ w = 1 := by decide
+  -- If they were not adjacent, both would have degree `0`, contradicting the Ore condition.
+  have hadj : G.Adj 0 1 := by
     by_contra hnot
-    have hsum := hore (by decide : (0 : Fin 2) ≠ 1) hnot
-    have hd0 : G.degree 0 = 0 := by
+    have hdeg : ∀ w : Fin 2, G.degree w = 0 := fun w => by
       rw [SimpleGraph.degree, Finset.card_eq_zero, Finset.eq_empty_iff_forall_notMem]
-      intro w hw
-      rw [SimpleGraph.mem_neighborFinset] at hw
-      fin_cases w
-      · exact G.ne_of_adj hw rfl
-      · exact hnot hw
-    have hd1 : G.degree 1 = 0 := by
-      rw [SimpleGraph.degree, Finset.card_eq_zero, Finset.eq_empty_iff_forall_notMem]
-      intro w hw
-      rw [SimpleGraph.mem_neighborFinset] at hw
-      fin_cases w
-      · exact hnot hw.symm
-      · exact G.ne_of_adj hw rfl
+      intro u hu
+      rw [SimpleGraph.mem_neighborFinset] at hu
+      rcases hall w with rfl | rfl <;> rcases hall u with rfl | rfl
+      · exact G.ne_of_adj hu rfl
+      · exact hnot hu
+      · exact hnot hu.symm
+      · exact G.ne_of_adj hu rfl
+    have := hore hne hnot
+    rw [hdeg, hdeg] at this
     omega
-  refine ⟨fun _ j => if j = 0 then v 0 else 1 - v 0, ?_, ?_, ?_⟩
-  · intro i
-    have hi : i = 0 := Subsingleton.elim i 0
-    subst hi
-    rfl
-  · intro i j hj
-    dsimp at hj
-    have hj0 : j = 0 := by omega
-    subst hj0
-    dsimp only
-    generalize hv0 : v 0 = v0
-    fin_cases v0
-    · exact hadj01
-    · exact hadj01.symm
-  · constructor
-    · intro x y hxy
-      rcases x with ⟨ix, jx⟩
-      rcases y with ⟨iy, jy⟩
-      have hix : ix = iy := Subsingleton.elim ix iy
-      subst hix
-      dsimp only at hxy
-      generalize hv0 : v 0 = v0 at hxy
-      fin_cases jx <;> fin_cases jy <;> fin_cases v0 <;> simp_all
-    · intro u
-      by_cases hu : u = v 0
-      · exact ⟨⟨0, 0⟩, hu.symm⟩
-      · refine ⟨⟨0, 1⟩, ?_⟩
-        dsimp only
-        generalize hv0 : v 0 = v0 at hu ⊢
-        fin_cases u <;> fin_cases v0 <;> simp_all
+  -- Send the prescribed start vertex to position `0` and the other vertex to position `1`.
+  refine ⟨fun _ k => if k = 0 then v 0 else v 0 + 1, fun i => ?_, ?_, ?_, ?_⟩
+  · simp [Subsingleton.elim i 0]
+  · intro i k hk
+    obtain rfl : k = 0 := by dsimp at hk; omega
+    rcases hall (v 0) with h | h <;> simp [h, hadj, hadj.symm]
+  · rintro ⟨i, k⟩ ⟨i', k'⟩ h
+    obtain rfl : i = i' := Subsingleton.elim _ _
+    fin_cases k <;> fin_cases k' <;>
+      rcases hall (v 0) with h0 | h0 <;> simp_all
+  · intro u
+    by_cases hu : u = v 0
+    · exact ⟨⟨0, 0⟩, by simp [hu]⟩
+    · refine ⟨⟨0, 1⟩, ?_⟩
+      rcases hall u with h | h <;> rcases hall (v 0) with h0 | h0 <;> simp_all
 
 end EnomotoOtaConjecture
