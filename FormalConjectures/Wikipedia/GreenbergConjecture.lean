@@ -33,8 +33,19 @@ totally real $F$ and every prime $p$; equivalently, the power of $p$ dividing th
 $F_n$ stays bounded as $n \to \infty$.
 
 The conjecture is known for many particular fields and primes, for instance when $p$ does not
-divide the class number of $F$ (then all layers have class number prime to $p$), but it is open in
+divide the class number of $F$, but it is open in
 general.
+
+In this file `cycloLayer p n` is the compositum $F\mathbb{Q}_n$, where $\mathbb{Q}_n$ is the
+unique subfield of degree $p^n$ of the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$.
+If $F$ meets the cyclotomic $\mathbb{Z}_p$-extension of $\mathbb{Q}$ nontrivially, this need
+not be the $n$-th layer $F_n$ of the cyclotomic $\mathbb{Z}_p$-extension of $F$: for instance,
+for $p = 2$ and $F = \mathbb{Q}(\sqrt{2})$, the fields for $n = 0$ and $n = 1$ are both $F$.
+The sequence still exhausts the cyclotomic tower of $F$, up to a finite shift of the index, so
+the power of $p$ in the class numbers is uniformly bounded along it exactly when it is uniformly
+bounded along the layers $F_n$. In particular, Iwasawa's formula
+$\lambda n + \mu p^n + \nu$ applies to the layers $F_n$ of $F$ with the usual indexing,
+in which $[F_n : F] = p^n$.
 
 In this file the layer $F_n$ is realised inside a cyclotomic extension $L$ of $F$ containing a
 primitive $m$-th root of unity, where $m = p^{n+1}$ for odd $p$ and $m = 2^{n+2}$ for $p = 2$:
@@ -68,7 +79,8 @@ noncomputable def primeToPPart (p : ℕ) (F L : Type*) [Field F] [Field L] [Alge
     Subgroup (L ≃ₐ[F] L) :=
   Subgroup.closure {σ : L ≃ₐ[F] L | ¬ p ∣ orderOf σ}
 
-/-- The $n$-th layer of the cyclotomic $\mathbb{Z}_p$-extension of the totally real field $F$,
+/-- The compositum of the totally real field $F$ with the $n$-th layer of the cyclotomic
+$\mathbb{Z}_p$-extension of $\mathbb{Q}$,
 realised inside an extension $L$ of $F$: for $p = 2$ the maximal real subfield of $L$, and for
 odd $p$ the fixed field of the prime-to-$p$ part of $\mathrm{Gal}(L/F)$. In the intended use $L$
 is a cyclotomic extension of $F$ containing a primitive root of unity of order `cycloLevel p n`. -/
