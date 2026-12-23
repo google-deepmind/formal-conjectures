@@ -17,6 +17,7 @@ module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.SetTheory.Cardinal.Finite
 
 @[expose] public section
 
@@ -24,6 +25,12 @@ namespace SimpleGraph
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
 open Finset List
+
+/-- The number of spanning trees of `G`. For a finite connected simple graph `G`, this equals
+the Tutte evaluation $T_G(1, 1)$ (for disconnected finite graphs, $T_G(1, 1)$ counts spanning
+forests). -/
+noncomputable def spanningTrees {V : Type*} (G : SimpleGraph V) : ℕ :=
+  Nat.card { T : G.Subgraph // T.IsSpanning ∧ T.coe.IsTree }
 
 /-- `Ls G` is the maximum number of leaves over all spanning trees of `G`.
 It is defined to be `0` when `G` is not connected. -/
@@ -33,6 +40,5 @@ noncomputable def Ls (G : SimpleGraph α) [DecidableRel G.Adj] : ℝ :=
   letI leaves (T : Subgraph G) := T.verts.toFinset.filter (fun v => T.degree v = 1)
   letI num_leaves (T : Subgraph G) := (leaves T).card
   sSup (Set.image (fun T => (num_leaves T : ℝ)) spanningTrees)
-
 
 end SimpleGraph
