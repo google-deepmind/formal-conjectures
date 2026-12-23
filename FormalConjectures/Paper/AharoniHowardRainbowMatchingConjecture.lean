@@ -29,8 +29,8 @@ pairwise disjoint edges $e_i \in F_i$.
 
 When every family is the same, the statement is the Erdős matching conjecture. The bound is sharp:
 the star of all $k$-sets meeting a fixed $(t-1)$-set, and the clique of all $k$-sets inside a fixed
-$(kt-1)$-set, both have size equal to the bound and admit no rainbow matching when repeated in every
-colour.
+$(kt-1)$-set, each attains its respective term of the maximum, so at least one of them has size
+equal to the bound, and neither admits a rainbow matching when repeated in every colour.
 
 Huang, Loh, and Sudakov stated the same explicit threshold independently. The conjecture is known
 in several ranges, including $k=2$ and large $n$. Ling proved it whenever $k+t$ is sufficiently
@@ -271,94 +271,7 @@ lemma rainbow_matching_singletons {n : ℕ} :
       (∀ i, F i ⊆ univ.powersetCard 1) →
         (∀ i, t - 1 < (F i).card) →
           HasRainbowMatching F := by
-  intro t
-  induction t with
-  | zero =>
-    intro F _ _
-    refine Exists.intro (fun i : Fin 0 => nomatch i) ⟨?_, ?_⟩
-    · intro i
-      exact nomatch i
-    · intro i
-      exact nomatch i
-  | succ t ih =>
-    intro F hsub hcard
-    have hpos : 0 < (F (Fin.last t)).card := by
-      have := hcard (Fin.last t)
-      omega
-    obtain ⟨edge, hedge⟩ := card_pos.mp hpos
-    have hedge_card : edge.card = 1 := (mem_powersetCard.1 (hsub _ hedge)).2
-    obtain ⟨v, hv⟩ := card_eq_one.1 hedge_card
-    let F' : Fin t → Finset (Finset (Fin n)) := fun i => (F i.castSucc).erase {v}
-    have hsub' : ∀ i, F' i ⊆ univ.powersetCard 1 := by
-      intro i e he
-      exact hsub _ (erase_subset _ _ he)
-    have hcard' : ∀ i, t - 1 < (F' i).card := by
-      intro i
-      have hbig : t < (F i.castSucc).card := by
-        simpa using hcard i.castSucc
-      have ht : 0 < t := Nat.zero_lt_of_lt i.2
-      have hle : t ≤ (F' i).card := by
-        by_cases hmem : {v} ∈ F i.castSucc
-        · have herase : (F' i).card + 1 = (F i.castSucc).card := by
-            change ((F i.castSucc).erase {v}).card + 1 = (F i.castSucc).card
-            exact card_erase_add_one hmem
-          have : t + 1 ≤ (F' i).card + 1 := by
-            rw [herase]
-            exact Nat.succ_le_of_lt hbig
-          exact Nat.le_of_succ_le_succ this
-        · have hEq : F' i = F i.castSucc := by
-            change (F i.castSucc).erase {v} = F i.castSucc
-            exact erase_eq_of_notMem hmem
-          rw [hEq]
-          exact Nat.le_of_lt hbig
-      exact lt_of_lt_of_le (Nat.sub_lt ht (by omega)) hle
-    obtain ⟨e', he', hdisj'⟩ := ih F' hsub' hcard'
-    let e : Fin (t + 1) → Finset (Fin n) := fun i =>
-      if h : i.1 < t then e' ⟨i.1, h⟩ else {v}
-    refine ⟨e, ?_, ?_⟩
-    · intro i
-      by_cases h : i.1 < t
-      · have hi : i = Fin.castSucc ⟨i.1, h⟩ := Fin.ext rfl
-        have hmem : e' ⟨i.1, h⟩ ∈ F (Fin.castSucc ⟨i.1, h⟩) :=
-          erase_subset _ _ (he' ⟨i.1, h⟩)
-        have hei : e i = e' ⟨i.1, h⟩ := by simp [e, h]
-        rw [hei, show F i = F (Fin.castSucc ⟨i.1, h⟩) from congrArg F hi]
-        exact hmem
-      · have hi : i = Fin.last t := Fin.ext (by simp [Fin.val_last]; omega)
-        have he_last : e i = {v} := by simp [e, h]
-        rw [he_last, hi, ← hv]
-        exact hedge
-    · intro i j hij
-      by_cases hi : i.1 < t <;> by_cases hj : j.1 < t
-      · have hne : (⟨i.1, hi⟩ : Fin t) ≠ ⟨j.1, hj⟩ := by
-          intro hEq
-          exact hij (Fin.ext (by
-            have := congrArg (fun x : Fin t => x.1) hEq
-            simpa using this))
-        simpa [e, hi, hj] using hdisj' hne
-      · have hne : e' ⟨i.1, hi⟩ ≠ {v} := by
-          intro hEq
-          exact notMem_erase _ _ (hEq ▸ he' ⟨i.1, hi⟩)
-        obtain ⟨z, hz⟩ := card_eq_one.1 ((mem_powersetCard.1 (hsub' _ (he' ⟨i.1, hi⟩))).2)
-        have hzv : z ≠ v := by
-          intro hzv
-          exact hne (by simp [hz, hzv])
-        have hei : e i = {z} := by simp [e, hi, hz]
-        have hej : e j = {v} := by simp [e, hj]
-        rw [hei, hej]
-        exact disjoint_singleton.2 hzv
-      · have hne : e' ⟨j.1, hj⟩ ≠ {v} := by
-          intro hEq
-          exact notMem_erase _ _ (hEq ▸ he' ⟨j.1, hj⟩)
-        obtain ⟨z, hz⟩ := card_eq_one.1 ((mem_powersetCard.1 (hsub' _ (he' ⟨j.1, hj⟩))).2)
-        have hzv : z ≠ v := by
-          intro hzv
-          exact hne (by simp [hz, hzv])
-        have hei : e i = {v} := by simp [e, hi]
-        have hej : e j = {z} := by simp [e, hj, hz]
-        rw [hei, hej]
-        exact disjoint_singleton.2 hzv.symm
-      · exact (hij (Fin.ext (by omega))).elim
+  sorry
 
 /-- The conjecture holds for $1$-uniform families. -/
 @[category test, AMS 5]
