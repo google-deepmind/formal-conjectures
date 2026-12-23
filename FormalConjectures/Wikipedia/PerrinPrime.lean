@@ -26,7 +26,7 @@ $3, 0, 2, 3, 2, 5, 5, 7, 10, 12, 17, 22, 29, 39, 51, 68, 90, 119, 158, 209, 277,
 
 A *Perrin prime* is a Perrin number that is prime. The first few are
 $2, 3, 5, 7, 17, 29, 277, 367, 853, 14197, 43721$, arising at indices
-$2, 3, 4, 5, 6, 7, 10, 12, 20, 21, 24, 34, 38, \dots$. As for the Fibonacci primes, it is not
+$0, 2, 3, 4, 5, 6, 7, 10, 12, 20, 21, 24, 34, 38, \dots$. As for the Fibonacci primes, it is not
 known whether there are infinitely many Perrin primes.
 
 (Perrin primes should not be confused with *Perrin pseudoprimes*, composite numbers $n$ that
@@ -58,7 +58,7 @@ def IsPerrinPrime (p : ℕ) : Prop := p.Prime ∧ ∃ n : ℕ, perrin n = p
 /--
 **Perrin prime problem.** Are there infinitely many Perrin primes?
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem infinite_perrin_primes : {p : ℕ | IsPerrinPrime p}.Infinite := by
   sorry
 
@@ -66,7 +66,7 @@ theorem infinite_perrin_primes : {p : ℕ | IsPerrinPrime p}.Infinite := by
 The Perrin prime problem, phrased in terms of indices: are there infinitely many $n$ such that
 $P(n)$ is prime?
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem infinite_perrin_primes.variant : {n : ℕ | (perrin n).Prime}.Infinite := by
   sorry
 
