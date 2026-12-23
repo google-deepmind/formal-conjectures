@@ -51,6 +51,8 @@ criterion and defect groups via Brauer's defect-class characterization (Isaacs 1
 
 @[expose] public section
 
+open Representation
+
 namespace BrauerKBConjecture
 
 /-- Subring of algebraic integers inside $\mathbb{C}$. -/
@@ -64,12 +66,6 @@ def InLocalRing (P : Ideal AlgIntRing) (z : ℂ) : Prop :=
 /-- Membership $z \in \mathfrak{P} R_{\mathfrak{P}}$ in the maximal ideal of the localized ring. -/
 def InLocalMaxIdeal (P : Ideal AlgIntRing) (z : ℂ) : Prop :=
   ∃ a b : AlgIntRing, a ∈ P ∧ b ∉ P ∧ z * (b : ℂ) = (a : ℂ)
-
-/-- Predicate that $\chi : G \to \mathbb{C}$ is the character of a finite-dimensional irreducible
-complex representation of $G$. -/
-def IsIrrCharacter (G : Type*) [Group G] [Fintype G] (χ : G → ℂ) : Prop :=
-  ∃ (d : ℕ) (ρ : Representation ℂ G (Fin d → ℂ)),
-    Representation.IsIrreducible ρ ∧ χ = ρ.character
 
 open scoped Classical in
 /-- Group-algebra coefficient at $g \in G$ of the central idempotent
@@ -191,7 +187,8 @@ theorem brauer_kB_conjecture {G : Type} [Group G] [Fintype G]
 
 /-- **Brauer–Feit Bound** (1959): For any finite group $G$, prime $p$, $p$-block $B$ of $G$, and
 defect subgroup $D$ of $B$, $|B| \le \frac{1}{4}|D|^2 + 1$. Stated from Brauer and Feit (1959). -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000081&version=1"]
 theorem brauer_feit_quadratic_bound {G : Type} [Group G] [Fintype G]
     (p : ℕ) (P : Ideal AlgIntRing) (B : Finset (G → ℂ)) (D : Subgroup G)
     (hB : IsPBlock p P B) (hD : IsDefectGroup p P B D) :

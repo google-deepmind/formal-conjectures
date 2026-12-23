@@ -33,27 +33,20 @@ equals the number of conjugacy classes of $p$-regular elements of $G$ (elements 
 divisible by $p$), which is the form used here.
 
 The conjecture is known for several families of groups, for instance symmetric groups and groups
-of Lie type in defining characteristic, and it is implied by the Alperin–McKay–Navarro conjecture.
+of Lie type in defining characteristic. In Navarro's survey, Dade's conjecture is discussed as
+encompassing both the McKay conjecture and Alperin's weight conjecture.
 
 *References:*
-- [Wikipedia, Alperin's weight conjecture](https://en.wikipedia.org/wiki/Alperin%27s_weight_conjecture)
+- G. Navarro, *Character Correspondents for Finite Groups*, SIAM Review **68** (2026), Conjecture 7.1,
+  [doi:10.1137/25M1791949](https://doi.org/10.1137/25M1791949).
 - J. L. Alperin, *Weights for finite groups*, Proc. Sympos. Pure Math. **47** (1987), 369–379.
 -/
 
 @[expose] public section
 
+open Representation
+
 namespace AlperinWeightConjecture
-
-/-- Predicate that $\chi : H \to \mathbb{C}$ is the character of a finite-dimensional irreducible
-complex representation of $H$. -/
-def IsIrrCharacter (H : Type*) [Group H] (χ : H → ℂ) : Prop :=
-  ∃ (d : ℕ) (ρ : Representation ℂ H (Fin d → ℂ)),
-    Representation.IsIrreducible ρ ∧ χ = ρ.character
-
-/-- The degree $\chi(1)$ of a complex character, extracted as a natural number via
-`Nat.floor (χ 1).re`. -/
-noncomputable def charDeg {H : Type*} [Group H] (χ : H → ℂ) : ℕ :=
-  Nat.floor (χ 1).re
 
 /-- The quotient $N_G(Q) / Q$ of the normalizer of $Q$ by $Q$. -/
 abbrev normalizerQuotient {G : Type*} [Group G] (Q : Subgroup G) : Type _ :=
