@@ -26,10 +26,11 @@ that $P$ lies to the right of the directed line from $x$ to the point of tangenc
 $P$, for $x$ outside a set of measure zero), and let $T(x)$ be the reflection $2w - x$ of $x$
 through $w$.
 
-It is a famous open question whether there exists a convex polygon whose outer billiard has an
-unbounded orbit. All orbits are bounded when $P$ is a rational polygon (Vivaldi–Shaidenko) or a
-regular polygon, and unbounded orbits exist for certain convex bodies with smooth boundary
-(Dolgopyat–Fayad) and for the Penrose kite, a quasirational quadrilateral (Schwartz, 2007).
+All orbits are bounded when $P$ is a rational polygon (Vivaldi–Shaidenko) or a regular polygon.
+Schwartz (2007) settled the existence question by showing that the outer billiard about the
+Penrose kite, an irrational (but not quasirational) quadrilateral, has unbounded orbits.
+Dolgopyat–Fayad constructed unbounded orbits for the semidisk, which has a straight edge and
+corners.
 
 The conjecture formalized here asserts that for every $n \ge 4$, for
 Lebesgue-almost every convex $n$-gon, the outer billiard has an unbounded orbit. We parametrize
@@ -40,6 +41,8 @@ $n$-gons by $n$-tuples of points of the plane $\mathbb{R}^2$.
 - R. Schwartz, *Unbounded orbits for outer billiards I*, J. Mod. Dyn. **1** (2007), 371–424.
 - F. Vivaldi, A. Shaidenko, *Global stability of a class of discontinuous dual billiards*,
   Comm. Math. Phys. **110** (1987), 625–640.
+- D. Dolgopyat, B. Fayad, *Unbounded orbits for semicircular outer billiard*,
+  Ann. Henri Poincaré **10** (2009), 357–375, https://math.umd.edu/~dolgop/outer13.pdf.
 -/
 
 @[expose] public section
