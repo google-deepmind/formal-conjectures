@@ -43,12 +43,10 @@ namespace SeymourSecondNeighborhoodConjecture
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
 /-- A digraph is an **oriented graph** if it has no loops and no pair of opposite arcs. -/
-def IsOriented (D : Digraph V) : Prop :=
-  (∀ v, ¬ D.Adj v v) ∧ ∀ u v, D.Adj u v → ¬ D.Adj v u
+abbrev IsOriented (D : Digraph V) : Prop := D.IsOriented
 
 /-- The (first) out-neighbourhood `N⁺(v)` of `v`: the vertices `w` with an arc `v → w`. -/
-def outNeighbors (D : Digraph V) [DecidableRel D.Adj] (v : V) : Finset V :=
-  univ.filter fun w => D.Adj v w
+abbrev outNeighbors (D : Digraph V) [DecidableRel D.Adj] (v : V) : Finset V := D.outNeighbors v
 
 /-- The **second out-neighbourhood** `N⁺⁺(v)` of `v`: the vertices at directed distance exactly
 `2` from `v`, i.e. those `w ≠ v` that are not out-neighbours of `v` but are out-neighbours of
@@ -128,7 +126,7 @@ theorem seymour_second_neighborhood_conjecture.variants.sink
     (outNeighbors D v).card ≤ (secondOutNeighbors D v).card := by
   have h : outNeighbors D v = ∅ := by
     ext w
-    simp [outNeighbors, hv w]
+    simp [outNeighbors, Digraph.outNeighbors, hv w]
   rw [h, Finset.card_empty]
   exact Nat.zero_le _
 
