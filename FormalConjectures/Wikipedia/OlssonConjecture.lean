@@ -27,11 +27,14 @@ equals the $p$-part of $|G : D|$. Write $k_0(B)$ for the number of height zero c
 Olsson (1975) conjectured that
 $$k_0(B) \le |D : D'|,$$
 where $D'$ is the commutator subgroup of $D$. The conjecture has been verified for many classes
-of groups and blocks, and it follows from the Alperin–McKay conjecture, but it is open in general.
+of groups and blocks, and it follows from the Alperin–McKay conjecture; in particular, the
+prime-$2$ case follows from Ruhstorfer's 2025 proof of the Alperin–McKay conjecture for $p = 2$.
+The general conjecture remains open.
 
 As in the formalization of Brauer's $k(B)$ conjecture in this repository, $p$-blocks are formalized
 via Osima's idempotent criterion and defect groups via Brauer's defect-class characterization
-(Isaacs 1976, Chapter 15).
+(Isaacs 1976, Chapter 15), using the shared block-theory API in
+`FormalConjecturesForMathlib.RepresentationTheory.PBlock`.
 
 *References:*
 - J. B. Olsson, *On 2-blocks with quaternion and quasidihedral defect groups*, J. Algebra
@@ -39,66 +42,18 @@ via Osima's idempotent criterion and defect groups via Brauer's defect-class cha
 - B. Külshammer, *A remark on conjectures in modular representation theory*, Arch. Math.
   **49** (1987), 396–399.
 - I. M. Isaacs, *Character Theory of Finite Groups*, Academic Press, 1976, Ch. 15.
+- B. Sambale, *A note on Olsson's Conjecture*,
+  [olssoncon.pdf](https://benjaminsambale.github.io/pdfs/olssoncon.pdf).
+- L. Ruhstorfer, *The Alperin–McKay conjecture for the prime $2$*, Ann. of Math. **201** (2025),
+  no. 2, [doi:10.4007/annals.2025.201.2.2](https://annals.math.princeton.edu/2025/201-2/p02).
 - [Wikipedia: Brauer's k(B) conjecture](https://en.wikipedia.org/wiki/Brauer%27s_k%28B%29_conjecture)
 -/
 
 @[expose] public section
 
+open RepresentationTheory
+
 namespace OlssonConjecture
-
-/-- Subring of algebraic integers inside $\mathbb{C}$. -/
-def AlgIntRing : Subring ℂ := (integralClosure ℤ ℂ).toSubring
-
-/-- Membership $z \in R_{\mathfrak{P}}$ in the localization of `AlgIntRing` at an ideal
-$\mathfrak{P}$. -/
-def InLocalRing (P : Ideal AlgIntRing) (z : ℂ) : Prop :=
-  ∃ a b : AlgIntRing, b ∉ P ∧ z * (b : ℂ) = (a : ℂ)
-
-/-- Membership $z \in \mathfrak{P} R_{\mathfrak{P}}$ in the maximal ideal of the localized ring. -/
-def InLocalMaxIdeal (P : Ideal AlgIntRing) (z : ℂ) : Prop :=
-  ∃ a b : AlgIntRing, a ∈ P ∧ b ∉ P ∧ z * (b : ℂ) = (a : ℂ)
-
-/-- Predicate that $\chi : G \to \mathbb{C}$ is the character of a finite-dimensional irreducible
-complex representation of $G$. -/
-def IsIrrCharacter (G : Type*) [Group G] [Fintype G] (χ : G → ℂ) : Prop :=
-  ∃ (d : ℕ) (ρ : Representation ℂ G (Fin d → ℂ)),
-    Representation.IsIrreducible ρ ∧ χ = ρ.character
-
-open scoped Classical in
-/-- Group-algebra coefficient at $g \in G$ of the central idempotent
-$e_B = \sum_{\chi \in B} e_\chi$. -/
-noncomputable def blockIdempotentCoeff {G : Type*} [Group G] [Fintype G]
-    (B : Finset (G → ℂ)) (g : G) : ℂ :=
-  (Fintype.card G : ℂ)⁻¹ * ∑ χ ∈ B, χ 1 * χ g⁻¹
-
-open scoped Classical in
-/-- Central character value $\omega_\chi(\hat{x}) = |\operatorname{cl}_G(x)| \chi(x) / \chi(1)$. -/
-noncomputable def centralCharVal {G : Type*} [Group G] [Fintype G]
-    (χ : G → ℂ) (x : G) : ℂ :=
-  ((Finset.univ.filter (fun g : G => IsConj x g)).card : ℂ) * χ x / χ 1
-
-/-- Osima's characterization (Isaacs 1976, Theorem 15.27) of a $p$-block
-$B \subseteq \operatorname{Irr}(G)$ relative to a maximal ideal $\mathfrak{P}$ of `AlgIntRing`
-containing $p$. -/
-def IsPBlock {G : Type*} [Group G] [Fintype G]
-    (p : ℕ) (P : Ideal AlgIntRing) (B : Finset (G → ℂ)) : Prop :=
-  p.Prime ∧ P.IsMaximal ∧ (p : AlgIntRing) ∈ P ∧ B.Nonempty ∧
-    (∀ χ ∈ B, IsIrrCharacter G χ) ∧
-    (∀ g : G, InLocalRing P (blockIdempotentCoeff B g)) ∧
-    ∀ B' ⊂ B, B'.Nonempty → ∃ g : G, ¬ InLocalRing P (blockIdempotentCoeff B' g)
-
-/-- Brauer's defect-class characterization (Isaacs 1976, Definition 15.35) of a defect subgroup
-$D \le G$ of a $p$-block $B$: $D$ is a Sylow $p$-subgroup of $C_G(x)$ for an element $x \in G$ whose
-conjugacy class is a defect class for $B$. -/
-def IsDefectGroup {G : Type*} [Group G] [Fintype G]
-    (p : ℕ) (P : Ideal AlgIntRing) (B : Finset (G → ℂ)) (D : Subgroup G) : Prop :=
-  IsPGroup p D ∧ ∃ x : G,
-    ¬ InLocalMaxIdeal P (blockIdempotentCoeff B x) ∧
-    (∃ χ ∈ B, ¬ InLocalMaxIdeal P (centralCharVal χ x)) ∧
-    D ≤ Subgroup.centralizer {x} ∧
-    ∀ Q : Subgroup G, IsPGroup p Q → D ≤ Q → Q ≤ Subgroup.centralizer {x} → Q = D
-
-
 
 /-- An irreducible character $\chi$ of $G$ has *height zero* in a $p$-block with defect group $D$
 if the exponent of $p$ in $\chi(1)$ equals the exponent of $p$ in $|G : D|$. -/
@@ -121,52 +76,12 @@ theorem olsson_conjecture {G : Type} [Group G] [Fintype G]
     (heightZeroCharacters p D B).card ≤ (_root_.commutator ↥D).index := by
   sorry
 
-
 /-- The trivial character of the trivial group. -/
 def trivialCharacter : Unit → ℂ := fun _ => (1 : ℂ)
 
 open scoped Classical in
 /-- The unique $p$-block of the trivial group. -/
 noncomputable def trivialBlock : Finset (Unit → ℂ) := {trivialCharacter}
-
-/-- An empty set of characters is never a $p$-block. -/
-@[category test, AMS 20]
-theorem not_isPBlock_empty (p : ℕ) (P : Ideal AlgIntRing) :
-    ¬ IsPBlock p P (∅ : Finset (Unit → ℂ)) := by
-  rintro ⟨_, _, _, hne, _⟩
-  simp at hne
-
-/-- For every prime $p$ there is a maximal ideal of the algebraic integers containing $p$. -/
-@[category API, AMS 20]
-theorem exists_maximal_containing_prime (p : ℕ) (hp : p.Prime) :
-    ∃ P : Ideal AlgIntRing, P.IsMaximal ∧ (p : AlgIntRing) ∈ P := by
-  have hne : Ideal.span {(p : AlgIntRing)} ≠ ⊤ := by
-    rw [Ne, Ideal.span_singleton_eq_top]
-    intro hu
-    obtain ⟨b, hb⟩ := hu.exists_right_inv
-    have hbC : (p : ℂ) * (b : ℂ) = 1 := by
-      have := congrArg (Subring.subtype AlgIntRing) hb
-      simpa using this
-    have hinv : (b : ℂ) = (p : ℂ)⁻¹ := (eq_inv_of_mul_eq_one_right hbC)
-    have hint : IsIntegral ℤ ((p : ℚ)⁻¹) := by
-      have hbint : IsIntegral ℤ (b : ℂ) := b.2
-      rw [hinv] at hbint
-      have : algebraMap ℚ ℂ ((p : ℚ)⁻¹) = (p : ℂ)⁻¹ := by simp
-      rw [← this] at hbint
-      exact isIntegral_algebraMap_iff.mp hbint
-    obtain ⟨n, hn⟩ := IsIntegrallyClosed.isIntegral_iff.mp hint
-    have hp0 : (p : ℚ) ≠ 0 := by exact_mod_cast hp.ne_zero
-    have hq : (n : ℚ) * p = 1 := by
-      rw [eq_intCast] at hn
-      rw [hn, inv_mul_cancel₀ hp0]
-    have hn' : n * p = 1 := by exact_mod_cast hq
-    have hu : IsUnit (p : ℤ) := ⟨⟨(p : ℤ), n, by rw [mul_comm]; exact hn', hn'⟩, rfl⟩
-    have habs := Int.isUnit_iff_natAbs_eq.mp hu
-    simp at habs
-    have := hp.one_lt
-    omega
-  obtain ⟨M, hM, hle⟩ := Ideal.exists_le_maximal _ hne
-  exact ⟨M, hM, hle (Ideal.mem_span_singleton_self _)⟩
 
 /-- The trivial character of the trivial group is irreducible. -/
 @[category test, AMS 20]
@@ -198,39 +113,42 @@ theorem isIrrCharacter_trivialCharacter : IsIrrCharacter Unit trivialCharacter :
   · ext g
     simp [ρ, Representation.character, trivialCharacter]
 
-/-- For every prime $p$, the singleton of the trivial character is a $p$-block of the trivial
-group. -/
+/-- The singleton block of the trivial group is a $p$-block. -/
 @[category test, AMS 20]
-theorem isPBlock_trivialBlock (p : ℕ) (hp : p.Prime) (P : Ideal AlgIntRing) (hP : P.IsMaximal)
-    (hpP : (p : AlgIntRing) ∈ P) : IsPBlock p P trivialBlock := by
-  refine ⟨hp, hP, hpP, ⟨trivialCharacter, Finset.mem_singleton_self _⟩, ?_, ?_, ?_⟩
+theorem isPBlock_trivialBlock (p : ℕ) (hp : p.Prime) (P : Ideal AlgIntRing)
+    (hP : P.IsMaximal) (hpP : (p : AlgIntRing) ∈ P) :
+    IsPBlock p P trivialBlock := by
+  refine ⟨hp, hP, hpP, Finset.singleton_nonempty _, ?_, ?_, ?_⟩
   · intro χ hχ
-    simp [trivialBlock] at hχ
-    rw [show χ = trivialCharacter from hχ]
+    have : χ = trivialCharacter := by simpa [trivialBlock] using hχ
+    rw [this]
     exact isIrrCharacter_trivialCharacter
   · intro g
-    rw [show blockIdempotentCoeff trivialBlock g = 1 by
-      simp [blockIdempotentCoeff, trivialBlock, trivialCharacter]]
-    exact ⟨1, 1, fun h => hP.ne_top (Ideal.eq_top_of_isUnit_mem _ h isUnit_one), by simp⟩
-  · intro B' hB' hne
+    have hcoeff : blockIdempotentCoeff trivialBlock g = 1 := by
+      simp [blockIdempotentCoeff, trivialBlock, trivialCharacter]
+    rw [hcoeff]
+    exact ⟨1, 1, fun h1 => hP.ne_top ((Ideal.eq_top_iff_one P).mpr h1), by simp⟩
+  · intro B' hss hne
     exfalso
-    have := Finset.ssubset_singleton_iff.mp hB'
-    rw [this] at hne
-    simp at hne
+    have hcard : B'.card < trivialBlock.card := Finset.card_lt_card hss
+    have hpos : 0 < B'.card := hne.card_pos
+    rw [trivialBlock, Finset.card_singleton] at hcard
+    omega
 
 /-- The trivial subgroup is a defect group of the unique $p$-block of the trivial group. -/
 @[category test, AMS 20]
 theorem isDefectGroup_trivialBlock (p : ℕ) (P : Ideal AlgIntRing) :
     IsDefectGroup p P trivialBlock (⊥ : Subgroup Unit) := by
-  refine ⟨IsPGroup.of_bot, (), ?_, ?_, bot_le, ?_⟩
-  · rw [show blockIdempotentCoeff trivialBlock () = 1 by
-      simp [blockIdempotentCoeff, trivialBlock, trivialCharacter]]
+  refine ⟨IsPGroup.of_bot, (), ?_, ?_, ?_, ?_⟩
+  · have hcoeff : blockIdempotentCoeff trivialBlock () = 1 := by
+      simp [blockIdempotentCoeff, trivialBlock, trivialCharacter]
+    rw [hcoeff]
     rintro ⟨a, b, ha, hb, hmul⟩
     have hb1 : (b : ℂ) = (a : ℂ) := by simpa using hmul
     have : b = a := Subtype.ext hb1
     subst this
     exact hb ha
-  · refine ⟨trivialCharacter, Finset.mem_singleton_self _, ?_⟩
+  · refine ⟨trivialCharacter, by simp [trivialBlock], ?_⟩
     simp only [centralCharVal, trivialCharacter]
     simp
     rintro ⟨a, b, ha, hb, hmul⟩
@@ -238,6 +156,7 @@ theorem isDefectGroup_trivialBlock (p : ℕ) (P : Ideal AlgIntRing) :
     have : b = a := Subtype.ext hb1
     subst this
     exact hb ha
+  · simp
   · intro Q _ _ _
     exact Subsingleton.elim Q ⊥
 
