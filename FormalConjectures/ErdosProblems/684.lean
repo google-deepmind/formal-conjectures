@@ -40,7 +40,6 @@ def smallPrimePart (n k : ℕ) : ℕ :=
 theorem smallPrimePart_zero (n : ℕ) : smallPrimePart n 0 = 1 := by
   simp [smallPrimePart]
 
-set_option linter.style.formal_proof_palomar false in
 /-- Let $f(n)$ be the smallest $0 \leq k \leq n$ for which the factor of
 $\binom{n}{k}$ supported on primes at most $k$ exceeds $n^2$. Give bounds for $f(n)$.
 
@@ -48,19 +47,18 @@ An internal OpenAI model [APSSV26] has given an elementary argument which shows
 $f(n) \ll (\log n)^2$. This statement gives the nonoptimal constant $514$.
 The existence formulation avoids defining the minimum for small inputs. -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/AItoBit/erdos-684-elementary-bounds/blob/a59cf65171b19dc7785b767d3b88ad8ef754f3eb/Solution.lean"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-18-000007"]
 theorem erdos_684.upper_bound :
     ∀ᶠ n : ℕ in atTop, ∃ k ≤ n,
       (k : ℝ) ≤ 514 * (log (n : ℝ)) ^ 2 ∧ n ^ 2 < smallPrimePart n k := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- The elementary argument of an internal OpenAI model [APSSV26] constructs arbitrarily
 large $n$ such that $f(n) \geq (1/2-o(1))\log n$. The following weaker form has coefficient
 $1/8$: for arbitrarily large $n>1$, the small-prime part equals one for every
 $k \leq (\log n)/8$. -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/AItoBit/erdos-684-elementary-bounds/blob/a59cf65171b19dc7785b767d3b88ad8ef754f3eb/Erdos684/Lower.lean"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-18-000007"]
 theorem erdos_684.lower_bound :
     ∃ᶠ n : ℕ in atTop, 1 < n ∧
       ∀ k : ℕ, (k : ℝ) ≤ log (n : ℝ) / 8 → smallPrimePart n k = 1 := by

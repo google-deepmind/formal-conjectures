@@ -74,13 +74,15 @@ both sets are nonempty by van der Waerden's theorem, so $W(3, r) \le W(k, r)$. P
 growth for one $k \ge 4$ would therefore force polynomial growth for $k = 3$, contradicting
 `green_14_polynomial_k_eq_3` [Gr21, p.3].
 -/
-@[category research solved, question, AMS 5 11]
+@[category research solved, question, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000147&version=1"]
 theorem green_14_polynomial :
     ¬ ∀ k ≥ 4, ∃ d : ℕ, (fun r => (W k r : ℝ)) =O[atTop] fun r => (r : ℝ) ^ d := by
   sorry
 
 /-- We know $W(3, r)$ does not have polynomial growth in $r$ [Gr21, p.3]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000147&version=1"]
 theorem green_14_polynomial_k_eq_3 :
     ¬ ∃ d : ℕ, (fun r => (W 3 r : ℝ)) =O[atTop] fun r => (r : ℝ) ^ d := by
   sorry
@@ -90,33 +92,38 @@ Is $W(3, r) \ll r^2$?
 
 [Gr21] proves a superpolynomial lower bound $W(3, r) \gg \exp(c(\log r)^{4/3-o(1)})$.
 -/
-@[category research solved, question, AMS 5 11]
+@[category research solved, question, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000147&version=1"]
 theorem green_14_quadratic :
     ¬ (fun r => (W 3 r : ℝ)) =O[atTop] fun r => (r : ℝ) ^ 2 := by
   sorry
 
 /-- [Gr21] proved a lower bound of shape $W(3, r) \gg \exp(c(\log r)^{4/3-o(1)})$. -/
-@[category research solved, question, AMS 5 11]
+@[category research solved, question, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000147&version=1"]
 theorem green_14_lower_bound_green :
     ∃ c : ℝ, 0 < c ∧ ∃ (o : ℕ → ℝ) (_ : Tendsto o atTop (𝓝 0)),
     (fun (r : ℕ) => Real.exp (c * (Real.log r)^(4/3 - o r))) =O[atTop] fun r => (W 3 r : ℝ) := by
   sorry
 
 /-- [Hu22] improved this to $W(3, r) \gg \exp(c(\log r)^{2-o(1)})$. -/
-@[category research solved, question, AMS 5 11]
+@[category research solved, question, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000147&version=1"]
 theorem green_14_lower_bound_hunter :
     ∃ c : ℝ, 0 < c ∧ ∃ (o : ℕ → ℝ) (_ : Tendsto o atTop (𝓝 0)),
     (fun (r : ℕ) => Real.exp (c * (Real.log r)^(2 - o r))) =O[atTop] (fun r => (W 3 r : ℝ)) := by
   sorry
 
 /-- [BLR08] proved $W(3, r) \gg r^{2 - 1/\log \log r}$. -/
-@[category research solved, question, AMS 5 11]
+@[category research solved, question, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000147&version=1"]
 theorem green_14_lower_bound_brown_landman_robertson :
     (fun (r : ℕ) => (r : ℝ)^(2 - 1 / Real.log (Real.log r))) =O[atTop] (fun r => (W 3 r : ℝ)) := by
   sorry
 
 /-- [LiSh10] proved $W(3, r) \gg (r / \log r)^2$. -/
-@[category research solved, question, AMS 5 11]
+@[category research solved, question, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000147&version=1"]
 theorem green_14_lower_bound_li_shu :
     (fun (r : ℕ) => ((r : ℝ) / Real.log r)^2) =O[atTop] (fun r => (W 3 r : ℝ)) := by
   sorry
@@ -174,11 +181,13 @@ set_option linter.style.formal_proof_palomar false in
 theorem W_3_5 : W 3 5 = 22 := by sorry
 
 /-- $W(3, 6) = 32$ from [AKS14]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000047&version=1"]
 theorem W_3_6 : W 3 6 = 32 := by sorry
 
 /-- $W(3, 7) = 46$ from [AKS14]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000044&version=1"]
 theorem W_3_7 : W 3 7 = 46 := by sorry
 
 /-- $W(3, 8) = 58$ from [AKS14]. -/
@@ -186,7 +195,8 @@ theorem W_3_7 : W 3 7 = 46 := by sorry
 theorem W_3_8 : W 3 8 = 58 := by sorry
 
 /-- $W(3, 9) = 77$ from [AKS14]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000037&version=1"]
 theorem W_3_9 : W 3 9 = 77 := by sorry
 
 /-- $W(3, 10) = 97$ from [AKS14]. -/
@@ -335,9 +345,12 @@ theorem W_3_31_lower : W 3 31 > 930 := sorry
 @[category research solved, question, AMS 5 11]
 theorem W_3_32_lower : W 3 32 > 1006 := sorry
 
-/-- $W(3, 33) > 1063$ from [AKS14, Table 3], proved by an explicit good partition. -/
-@[category research solved, question, AMS 5 11]
-theorem W_3_33_lower : W 3 33 > 1063 := sorry
+/-- $W(3, 33) > 1083$, proved by an explicit good partition. The bound extends the published
+$w(2;3,33) > 1070$ of Chowdhury, Codel and Heule (TaSSAT, TACAS 2024); see the linked proof
+for full provenance. -/
+@[category research solved, question, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000048&version=1"]
+theorem W_3_33_lower : W 3 33 > 1083 := sorry
 
 /-- $W(3, 34) > 1143$ from [AKS14, Table 3], proved by an explicit good partition. -/
 @[category research solved, question, AMS 5 11]

@@ -82,6 +82,18 @@ See also `IsConvexPolygon`. -/
 def HasConvexNGon (n : ℕ) (P : Set ℝ²) : Prop :=
   ∃ S : Finset ℝ², S.card = n ∧ ↑S ⊆ P ∧ ConvexIndep S
 
+/-- The set `P` contains an empty convex `n`-gon: `n` points of `P` in convex position
+whose convex hull has no point of `P` in its interior. -/
+def HasEmptyConvexNGon (n : ℕ) (P : Set ℝ²) : Prop :=
+  ∃ S : Finset ℝ², S.card = n ∧ ↑S ⊆ P ∧ ConvexIndep (S : Set ℝ²) ∧
+    ∀ p ∈ P, p ∉ interior (convexHull ℝ (S : Set ℝ²))
+
+/-- An empty convex polygon is a convex polygon. -/
+theorem HasEmptyConvexNGon.hasConvexNGon {n : ℕ} {P : Set ℝ²}
+    (h : HasEmptyConvexNGon n P) : HasConvexNGon n P := by
+  obtain ⟨S, hcard, hsub, hconv, _⟩ := h
+  exact ⟨S, hcard, hsub, hconv⟩
+
 /-- The statement that a sequence of points form a counter-clockwise convex polygon. -/
 def IsCcwConvexPolygon (p : Fin n → P) : Prop :=
   ∀ ⦃i j k⦄, i < j → j < k → (∡ (p i) (p j) (p k)).sign = 1

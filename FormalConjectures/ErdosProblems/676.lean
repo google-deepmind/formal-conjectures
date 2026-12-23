@@ -85,7 +85,25 @@ theorem erdos_676 : ∀ᶠ n in atTop,
     ∃ a p b : ℕ, p.Prime ∧ 1 ≤ a ∧ b < p ∧ n = a * p ^ 2 + b := by
   sorry
 
-/- TODO: Formalize the source's additional variants: the quantitative almost-all result, the
-version without primality, the general pair $(A,f)$, and the questions about the minimal $c_n$. -/
+/--
+What if the condition that $p$ is prime is omitted? Selfridge and Wagstaff made a
+'preliminary computer search' and suggested that there are infinitely many $n$ not of this
+form even without the condition that $p$ is prime.
+
+We require $p\geq 2$, since $p=1$ would give $n=n\cdot 1^2+0$ for every positive $n$.
+-/
+@[category research open, AMS 11]
+theorem erdos_676.variants.selfridge_wagstaff :
+    ∃ᶠ n : ℕ in atTop, ¬ ∃ a p b : ℕ, 2 ≤ p ∧ 1 ≤ a ∧ b < p ∧ n = a * p ^ 2 + b := by
+  sorry
+
+/-- The prime-base exception $35$ admits a representation with base $4$. -/
+@[category test, AMS 11]
+theorem representable_35_without_primality :
+    ∃ a p b : ℕ, 2 ≤ p ∧ 1 ≤ a ∧ b < p ∧ 35 = a * p ^ 2 + b := by
+  exact ⟨2, 4, 3, by decide⟩
+
+/- TODO: Formalize the quantitative almost-all result, the general pair $(A,f)$,
+and the questions about the minimal $c_n$. -/
 
 end Erdos676
