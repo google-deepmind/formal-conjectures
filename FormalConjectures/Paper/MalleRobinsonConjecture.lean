@@ -49,6 +49,9 @@ open Polynomial
 
 namespace MalleRobinsonConjecture
 
+open PBlock
+
+
 /-- A section $K/N$ of $D$ is elementary abelian of order $p^r$ when $N \trianglelefteq K \le D$,
 $K/N$ is commutative of exponent dividing $p$, and $|K/N| = p^r$. -/
 def HasElementaryAbelianSection (p : ℕ) (D : Type*) [Group D] (r : ℕ) : Prop :=
@@ -59,171 +62,6 @@ def HasElementaryAbelianSection (p : ℕ) (D : Type*) [Group D] (r : ℕ) : Prop
 elementary abelian section of order $p^r$. The bound $r \le |D|$ keeps the supremum finite. -/
 noncomputable def sectionalPRank (p : ℕ) (D : Type*) [Group D] [Fintype D] : ℕ :=
   sSup { r : ℕ | r ≤ Nat.card D ∧ HasElementaryAbelianSection p D r }
-
-/-- Subring of algebraic integers inside $\mathbb{C}$. -/
-def AlgIntRing : Subring ℂ := (integralClosure ℤ ℂ).toSubring
-
-/-- Membership in the localization of `AlgIntRing` at an ideal. -/
-def InLocalRing (P : Ideal AlgIntRing) (z : ℂ) : Prop :=
-  ∃ a b : AlgIntRing, b ∉ P ∧ z * (b : ℂ) = (a : ℂ)
-
-/-- Membership in the maximal ideal of the localized ring. -/
-def InLocalMaxIdeal (P : Ideal AlgIntRing) (z : ℂ) : Prop :=
-  ∃ a b : AlgIntRing, a ∈ P ∧ b ∉ P ∧ z * (b : ℂ) = (a : ℂ)
-
-/-- The character of a finite-dimensional irreducible complex representation. -/
-def IsIrrCharacter (G : Type*) [Group G] [Fintype G] (χ : G → ℂ) : Prop :=
-  ∃ (d : ℕ) (ρ : Representation ℂ G (Fin d → ℂ)),
-    Representation.IsIrreducible ρ ∧ χ = ρ.character
-
-open scoped Classical in
-/-- Coefficient of the central block idempotent. -/
-noncomputable def blockIdempotentCoeff {G : Type*} [Group G] [Fintype G]
-    (B : Finset (G → ℂ)) (g : G) : ℂ :=
-  (Fintype.card G : ℂ)⁻¹ * ∑ χ ∈ B, χ 1 * χ g⁻¹
-
-open scoped Classical in
-/-- Central character value on a conjugacy class. -/
-noncomputable def centralCharVal {G : Type*} [Group G] [Fintype G]
-    (χ : G → ℂ) (x : G) : ℂ :=
-  ((Finset.univ.filter (fun g : G => IsConj x g)).card : ℂ) * χ x / χ 1
-
-/-- Osima's characterization of a $p$-block. -/
-def IsPBlock {G : Type*} [Group G] [Fintype G]
-    (p : ℕ) (P : Ideal AlgIntRing) (B : Finset (G → ℂ)) : Prop :=
-  p.Prime ∧ P.IsMaximal ∧ (p : AlgIntRing) ∈ P ∧ B.Nonempty ∧
-    (∀ χ ∈ B, IsIrrCharacter G χ) ∧
-    (∀ g : G, InLocalRing P (blockIdempotentCoeff B g)) ∧
-    ∀ B' ⊂ B, B'.Nonempty → ∃ g : G, ¬ InLocalRing P (blockIdempotentCoeff B' g)
-
-/-- Brauer's defect-class characterization of a defect group. -/
-def IsDefectGroup {G : Type*} [Group G] [Fintype G]
-    (p : ℕ) (P : Ideal AlgIntRing) (B : Finset (G → ℂ)) (D : Subgroup G) : Prop :=
-  IsPGroup p D ∧ ∃ x : G,
-    ¬ InLocalMaxIdeal P (blockIdempotentCoeff B x) ∧
-    (∃ χ ∈ B, ¬ InLocalMaxIdeal P (centralCharVal χ x)) ∧
-    D ≤ Subgroup.centralizer {x} ∧
-    ∀ Q : Subgroup G, IsPGroup p Q → D ≤ Q → Q ≤ Subgroup.centralizer {x} → Q = D
-
-/-- An algebraic closure of $\mathbb{F}_p$. -/
-abbrev ModField (p : ℕ) [Fact p.Prime] := AlgebraicClosure (ZMod p)
-
-/-- The residue field of a maximal ideal containing $p$ has characteristic $p$. -/
-@[category API, AMS 20]
-lemma residue_charP (p : ℕ) [Fact p.Prime] (P : Ideal AlgIntRing)
-    (hP : P.IsMaximal) (hpP : (p : AlgIntRing) ∈ P) :
-    CharP (AlgIntRing ⧸ P) p := by
-  refine ⟨fun n => ?_⟩
-  constructor
-  · intro hn
-    have hnP : (n : AlgIntRing) ∈ P := by
-      simpa using (Ideal.Quotient.eq_zero_iff_mem (I := P)).mp hn
-    by_cases hdiv : p ∣ n
-    · exact hdiv
-    · have hcop : Nat.Coprime n p := ((Nat.Prime.coprime_iff_not_dvd Fact.out).2 hdiv).symm
-      obtain ⟨a, b, hab⟩ := hcop.isCoprime
-      have h1 : (1 : AlgIntRing) ∈ P := by
-        have : (a : AlgIntRing) * n + (b : AlgIntRing) * p = 1 := by
-          exact_mod_cast hab
-        rw [← this]
-        exact P.add_mem (P.mul_mem_left _ hnP) (P.mul_mem_left _ hpP)
-      exact (hP.ne_top ((Ideal.eq_top_iff_one P).mpr h1)).elim
-  · intro hdiv
-    obtain ⟨k, rfl⟩ := hdiv
-    have hp0 : ((p : ℕ) : AlgIntRing ⧸ P) = 0 := by
-      simpa using (Ideal.Quotient.eq_zero_iff_mem (I := P)).mpr hpP
-    simp [hp0]
-
-/-- Residue classes of algebraic integers are algebraic over $\mathbb{F}_p$. -/
-@[category API, AMS 20]
-lemma residue_isAlgebraic (p : ℕ) [Fact p.Prime] (P : Ideal AlgIntRing)
-    [CharP (AlgIntRing ⧸ P) p] (x : AlgIntRing ⧸ P) :
-    let : Algebra (ZMod p) (AlgIntRing ⧸ P) := ZMod.algebra _ p
-    IsAlgebraic (ZMod p) x := by
-  let : Algebra (ZMod p) (AlgIntRing ⧸ P) := ZMod.algebra _ p
-  obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
-  have ha : IsIntegral ℤ (a : ℂ) := a.property
-  obtain ⟨f, hfmon, hfeval⟩ := ha
-  refine ⟨f.map (Int.castRingHom (ZMod p)), (hfmon.map _).ne_zero, ?_⟩
-  have hC : eval₂ (algebraMap ℤ ℂ) (a : ℂ) f = 0 := hfeval
-  have hcompC : (algebraMap AlgIntRing ℂ).comp (algebraMap ℤ AlgIntRing) = algebraMap ℤ ℂ := by
-    ext n; simp
-  have hA : eval₂ (algebraMap ℤ AlgIntRing) a f = 0 := by
-    apply Subtype.val_injective
-    change (algebraMap AlgIntRing ℂ) (eval₂ (algebraMap ℤ AlgIntRing) a f) =
-      (algebraMap AlgIntRing ℂ) 0
-    rw [map_zero, ← hC, ← hcompC]
-    exact hom_eval₂ f (algebraMap ℤ AlgIntRing) (algebraMap AlgIntRing ℂ) a
-  have hcompQ : (Ideal.Quotient.mk P).comp (algebraMap ℤ AlgIntRing) =
-      algebraMap ℤ (AlgIntRing ⧸ P) := by
-    ext n; simp
-  have hQ : eval₂ (algebraMap ℤ (AlgIntRing ⧸ P)) (Ideal.Quotient.mk P a) f = 0 := by
-    rw [← hcompQ, ← hom_eval₂, hA, map_zero]
-  have hmap : aeval (Ideal.Quotient.mk P a) (f.map (Int.castRingHom (ZMod p))) =
-      eval₂ (algebraMap ℤ (AlgIntRing ⧸ P)) (Ideal.Quotient.mk P a) f := by
-    rw [aeval_def, eval₂_map]
-    congr 1
-    ext n
-    simp [algebraMap]
-  rw [hmap, hQ]
-
-/-- A chosen embedding of the residue field into an algebraic closure of $\mathbb{F}_p$. -/
-noncomputable def residueHom (p : ℕ) [Fact p.Prime] (P : Ideal AlgIntRing)
-    (hP : P.IsMaximal) (hpP : (p : AlgIntRing) ∈ P) :
-    (AlgIntRing ⧸ P) →+* ModField p := by
-  letI : Field (AlgIntRing ⧸ P) := Ideal.Quotient.field P
-  letI : CharP (AlgIntRing ⧸ P) p := residue_charP p P hP hpP
-  letI : Algebra (ZMod p) (AlgIntRing ⧸ P) := ZMod.algebra _ p
-  letI : Algebra.IsAlgebraic (ZMod p) (AlgIntRing ⧸ P) :=
-    ⟨residue_isAlgebraic p P⟩
-  exact (IsAlgClosed.lift (R := ZMod p) (S := AlgIntRing ⧸ P) (M := ModField p)).toRingHom
-
-/-- Reduction of a local-ring element to characteristic $p$. -/
-noncomputable def reduceLocal (p : ℕ) [Fact p.Prime] (P : Ideal AlgIntRing)
-    (hP : P.IsMaximal) (hpP : (p : AlgIntRing) ∈ P) (z : ℂ) : ModField p :=
-  open scoped Classical in
-  if h : InLocalRing P z then
-    let a := Classical.choose h
-    let b := Classical.choose (Classical.choose_spec h)
-    residueHom p P hP hpP (Ideal.Quotient.mk P a) *
-      (residueHom p P hP hpP (Ideal.Quotient.mk P b))⁻¹
-  else 0
-
-/-- The block idempotent in characteristic $p$. -/
-noncomputable def modularBlockIdempotent {G : Type*} [Group G] [Fintype G]
-    (p : ℕ) [Fact p.Prime] (P : Ideal AlgIntRing)
-    (hP : P.IsMaximal) (hpP : (p : AlgIntRing) ∈ P)
-    (B : Finset (G → ℂ)) : MonoidAlgebra (ModField p) G :=
-  ∑ g : G, MonoidAlgebra.single g (reduceLocal p P hP hpP (blockIdempotentCoeff B g))
-
-/-- A finite-dimensional representation over an algebraic closure of $\mathbb{F}_p$. -/
-abbrev ModRep (p : ℕ) [Fact p.Prime] (G : Type*) [Monoid G] :=
-  Σ d : ℕ, Representation (ModField p) G (Fin d → ModField p)
-
-/-- Isomorphism of modular representations. -/
-def ModRepEquiv {p : ℕ} [Fact p.Prime] {G : Type*} [Group G]
-    (ρ σ : ModRep p G) : Prop :=
-  ∃ _h : ρ.1 = σ.1,
-    ∃ e : (Fin ρ.1 → ModField p) ≃ₗ[ModField p] (Fin σ.1 → ModField p),
-      ∀ (g : G) (v : Fin ρ.1 → ModField p), e (ρ.2 g v) = σ.2 g (e v)
-
-/-- A simple modular representation belonging to the block. -/
-def BelongsToBlock {G : Type*} [Group G] [Fintype G]
-    (p : ℕ) [Fact p.Prime] (P : Ideal AlgIntRing)
-    (hP : P.IsMaximal) (hpP : (p : AlgIntRing) ∈ P)
-    (B : Finset (G → ℂ)) (ρ : ModRep p G) : Prop :=
-  Representation.IsIrreducible ρ.2 ∧
-    ρ.2.asAlgebraHom (modularBlockIdempotent p P hP hpP B) = 1
-
-/-- The number $\ell(B)$ of irreducible Brauer characters in the block. -/
-noncomputable def numBrauerIrr {G : Type*} [Group G] [Fintype G]
-    (p : ℕ) [Fact p.Prime] (P : Ideal AlgIntRing)
-    (hP : P.IsMaximal) (hpP : (p : AlgIntRing) ∈ P)
-    (B : Finset (G → ℂ)) : ℕ :=
-  sInf { n : ℕ | ∃ f : Fin n → ModRep p G,
-    (∀ i, BelongsToBlock p P hP hpP B (f i)) ∧
-    (∀ ρ, BelongsToBlock p P hP hpP B ρ → ∃ i, ModRepEquiv ρ (f i)) ∧
-    ∀ i j, ModRepEquiv (f i) (f j) → i = j }
 
 /-- Subgroups of finite groups are finite. -/
 noncomputable instance {G : Type*} [Group G] [Fintype G] {H : Subgroup G} : Fintype H :=
@@ -411,5 +249,135 @@ theorem malle_robinson_conjecture {G : Type} [Group G] [Fintype G]
     (hB : IsPBlock p P B) (hD : IsDefectGroup p P B D) :
     numBrauerIrr p P hP hpP B ≤ p ^ sectionalPRank p D := by
   sorry
+
+
+/-- For the trivial group `Unit`, the unique $p$-block `{fun _ => 1}` has exactly one
+irreducible Brauer character (`numBrauerIrr = 1`). -/
+@[category test, AMS 20]
+theorem numBrauerIrr_unit (p : ℕ) [Fact p.Prime] (P : Ideal AlgIntRing)
+    (hP : P.IsMaximal) (hpP : (p : AlgIntRing) ∈ P) :
+    numBrauerIrr p P hP hpP ({fun _ : Unit => (1 : ℂ)} : Finset (Unit → ℂ)) = 1 := by
+  let B : Finset (Unit → ℂ) := {fun _ => 1}
+  have hcoeff : blockIdempotentCoeff B () = 1 := by
+    simp [B, blockIdempotentCoeff]
+  have h1mem : InLocalRing P (1 : ℂ) :=
+    ⟨1, 1, fun h => hP.ne_top ((Ideal.eq_top_iff_one P).mpr h), by simp⟩
+  have hred1 : reduceLocal p P hP hpP 1 = 1 := by
+    unfold reduceLocal
+    rw [dite_eq_left h1mem]
+    dsimp only
+    have hspec := Classical.choose_spec (Classical.choose_spec h1mem)
+    have hab : Classical.choose h1mem = Classical.choose (Classical.choose_spec h1mem) :=
+      Subtype.ext (by simpa using hspec.2.symm)
+    have hb0 : residueHom p P hP hpP
+        (Ideal.Quotient.mk P (Classical.choose (Classical.choose_spec h1mem))) ≠ 0 := by
+      let : Field (AlgIntRing ⧸ P) := Ideal.Quotient.field P
+      have hmk : Ideal.Quotient.mk P (Classical.choose (Classical.choose_spec h1mem)) ≠ 0 := by
+        intro h
+        exact hspec.1 ((Ideal.Quotient.eq_zero_iff_mem (I := P)).mp h)
+      exact (RingHom.injective (residueHom p P hP hpP)).ne_iff' (map_zero _) |>.mpr hmk
+    rw [congrArg (fun x => residueHom p P hP hpP (Ideal.Quotient.mk P x)) hab, mul_inv_cancel₀ hb0]
+  have hidem : modularBlockIdempotent p P hP hpP B = 1 := by
+    unfold modularBlockIdempotent
+    rw [Fintype.sum_unique]
+    change MonoidAlgebra.single (1 : Unit)
+      (reduceLocal p P hP hpP (blockIdempotentCoeff B ())) = 1
+    rw [hcoeff, hred1, ← MonoidAlgebra.one_def]
+  let trivRep : ModRep p Unit := ⟨1, Representation.trivial (ModField p) Unit (Fin 1 → ModField p)⟩
+  have htriv_irr : Representation.IsIrreducible trivRep.2 := by
+    have hnt : Nontrivial (Subrepresentation trivRep.2) := by
+      refine ⟨⟨⊥, ⊤, fun h => ?_⟩⟩
+      have hmem : (fun _ : Fin 1 => (1 : ModField p)) ∈ (⊤ : Subrepresentation trivRep.2) :=
+        trivial
+      rw [← h] at hmem
+      have : (1 : ModField p) = 0 := congrFun hmem 0
+      exact one_ne_zero this
+    refine ⟨?_⟩
+    intro W
+    by_cases hW : W = ⊥
+    · exact Or.inl hW
+    · right
+      ext v
+      refine ⟨fun _ => trivial, fun _ => ?_⟩
+      obtain ⟨w, hwW, hw0⟩ : ∃ w ∈ W, w ≠ 0 := by
+        by_contra h
+        push Not at h
+        apply hW
+        ext u
+        exact ⟨fun hu => h u hu, fun hu => (show u = 0 from hu).symm ▸ W.toSubmodule.zero_mem⟩
+
+      have hw0' : w 0 ≠ 0 := by
+        intro h0
+        apply hw0
+        ext i
+        fin_cases i
+        exact h0
+      have hsmul : (v 0 * (w 0)⁻¹) • w = v := by
+        ext i
+        fin_cases i
+        simp [hw0']
+      rw [← hsmul]
+      exact W.toSubmodule.smul_mem _ hwW
+  have htriv_mem : BelongsToBlock p P hP hpP B trivRep :=
+    ⟨htriv_irr, by rw [hidem, map_one]⟩
+  have h1_in : 1 ∈ { n : ℕ | ∃ f : Fin n → ModRep p Unit,
+      (∀ i, BelongsToBlock p P hP hpP B (f i)) ∧
+      (∀ ρ, BelongsToBlock p P hP hpP B ρ → ∃ i, ModRepEquiv ρ (f i)) ∧
+      ∀ i j, ModRepEquiv (f i) (f j) → i = j } := by
+    refine ⟨fun _ => trivRep, fun _ => htriv_mem, ?_, fun i j _ => Subsingleton.elim i j⟩
+    intro ρ hρ
+    refine ⟨0, ?_⟩
+    have : Representation.IsIrreducible ρ.2 := hρ.1
+    have hd1 : ρ.1 = 1 := by
+      have hpos : 0 < ρ.1 := by
+        by_contra h0
+        have hd0 : ρ.1 = 0 := by omega
+        have : Subsingleton (Fin ρ.1 → ModField p) := by rw [hd0]; infer_instance
+        have hsub : Subsingleton (Subrepresentation ρ.2) :=
+          ⟨fun W₁ W₂ => by ext v; simp [Subsingleton.elim v 0]⟩
+        exact not_subsingleton (Subrepresentation ρ.2) hsub
+      by_contra hne1
+      have h2 : 2 ≤ ρ.1 := by omega
+      let e0 : Fin ρ.1 → ModField p := Pi.single ⟨0, hpos⟩ 1
+      let e1 : Fin ρ.1 → ModField p := Pi.single ⟨1, by omega⟩ 1
+      let W : Subrepresentation ρ.2 :=
+        { toSubmodule := Submodule.span (ModField p) {e0}
+          apply_mem_toSubmodule := fun g v hv => by
+            have hg : g = 1 := Subsingleton.elim g 1
+            rw [hg, map_one]
+            exact hv }
+      rcases IsSimpleOrder.eq_bot_or_eq_top W with hbot | htop
+      · have hmem : e0 ∈ W := Submodule.subset_span (Set.mem_singleton e0)
+        rw [hbot] at hmem
+        have : e0 ⟨0, hpos⟩ = 0 := congrFun hmem ⟨0, hpos⟩
+        simp [e0] at this
+      · have hmem : e1 ∈ W.toSubmodule := by rw [htop]; trivial
+        rw [Submodule.mem_span_singleton] at hmem
+        obtain ⟨c, hc⟩ := hmem
+        have : c * e0 ⟨1, by omega⟩ = e1 ⟨1, by omega⟩ := congrFun hc ⟨1, by omega⟩
+        simp [e0, e1] at this
+    have eLin : (Fin ρ.1 → ModField p) ≃ₗ[ModField p] (Fin 1 → ModField p) :=
+      LinearEquiv.funCongrLeft (ModField p) (ModField p) (finCongr hd1.symm)
+    refine ⟨Representation.Equiv.mk eLin fun g => ?_⟩
+    have hg : g = 1 := Subsingleton.elim g 1
+    rw [hg, map_one, map_one]
+    ext v i
+    simp
+  have h0_notin : 0 ∉ { n : ℕ | ∃ f : Fin n → ModRep p Unit,
+      (∀ i, BelongsToBlock p P hP hpP B (f i)) ∧
+      (∀ ρ, BelongsToBlock p P hP hpP B ρ → ∃ i, ModRepEquiv ρ (f i)) ∧
+      ∀ i j, ModRepEquiv (f i) (f j) → i = j } := by
+    rintro ⟨f, _, hsurj, _⟩
+    obtain ⟨i, _⟩ := hsurj trivRep htriv_mem
+    exact Fin.elim0 i
+  apply le_antisymm
+  · exact Nat.sInf_le h1_in
+  · by_contra hlt
+    have hlt' : numBrauerIrr p P hP hpP B < 1 := Nat.lt_of_not_ge hlt
+    have h0 : numBrauerIrr p P hP hpP B = 0 := Nat.lt_one_iff.mp hlt'
+    have hmem0 := Nat.sInf_mem (⟨1, h1_in⟩ : { n : ℕ | _ }.Nonempty)
+    rw [show numBrauerIrr p P hP hpP B = sInf _ from rfl] at h0
+    rw [h0] at hmem0
+    exact h0_notin hmem0
 
 end MalleRobinsonConjecture
