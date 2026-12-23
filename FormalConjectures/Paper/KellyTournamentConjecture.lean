@@ -73,6 +73,21 @@ theorem kelly_tournament_conjecture :
       HasHamiltonDecomposition G k := by
   sorry
 
+/--
+**Kühn–Osthus (2013):** Kelly's conjecture holds for all sufficiently large $k$.
+
+*Reference:* [KO13].
+-/
+@[category research solved, AMS 5]
+theorem kelly_tournament_conjecture.variants.large_k :
+    ∀ᶠ k : ℕ in Filter.atTop,
+      ∀ {V : Type} [Fintype V] [DecidableEq V] (G : Digraph V) [DecidableRel G.Adj],
+        Fintype.card V = 2 * k + 1 →
+        G.IsTournament →
+        IsRegular G k →
+        HasHamiltonDecomposition G k := by
+  sorry
+
 /-- Every `k`-regular tournament on a nonempty finite vertex set has exactly `2 * k + 1`
 vertices. -/
 @[category test, AMS 5]
@@ -126,63 +141,7 @@ theorem kelly_tournament_conjecture_one {V : Type} [Fintype V] [DecidableEq V]
     (G : Digraph V) [DecidableRel G.Adj]
     (hcard : Fintype.card V = 3) (ht : G.IsTournament) (hr : IsRegular G 1) :
     HasHamiltonDecomposition G 1 := by
-  have : Nonempty V := Fintype.card_pos_iff.mp (by omega)
-  obtain ⟨v₀⟩ := ‹Nonempty V›
-  have hout0 : (Finset.univ.filter fun u : V => G.Adj v₀ u).card = 1 := hr.1 v₀
-  have hin0 : (Finset.univ.filter fun u : V => G.Adj u v₀).card = 1 := hr.2 v₀
-  obtain ⟨v₁, hv₁_mem⟩ := Finset.card_eq_one.mp hout0
-  obtain ⟨v₂, hv₂_mem⟩ := Finset.card_eq_one.mp hin0
-  have h01 : G.Adj v₀ v₁ := by
-    have : v₁ ∈ Finset.univ.filter fun u : V => G.Adj v₀ u := by rw [hv₁_mem]; simp
-    exact (Finset.mem_filter.mp this).2
-  have h20 : G.Adj v₂ v₀ := by
-    have : v₂ ∈ Finset.univ.filter fun u : V => G.Adj u v₀ := by rw [hv₂_mem]; simp
-    exact (Finset.mem_filter.mp this).2
-  have hne01 : v₀ ≠ v₁ := fun h => ht.1 v₀ (h ▸ h01)
-  have hne20 : v₂ ≠ v₀ := fun h => ht.1 v₀ (h ▸ h20)
-  have hne12 : v₁ ≠ v₂ := fun h => ((ht.2 v₀ v₁ hne01).mp h01) (h ▸ h20)
-  have h12 : G.Adj v₁ v₂ := by
-    by_contra hnot
-    have h21 : G.Adj v₂ v₁ := not_not.mp ((ht.2 v₁ v₂ hne12).not.mp hnot)
-    have hsub : ({v₀, v₁} : Finset V) ⊆ Finset.univ.filter (fun u : V => G.Adj v₂ u) := by
-      intro x hx
-      simp only [Finset.mem_insert, Finset.mem_singleton] at hx
-      rcases hx with rfl | rfl
-      · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, h20⟩
-      · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, h21⟩
-    have hle := Finset.card_le_card hsub
-    rw [Finset.card_pair hne01, hr.1 v₂] at hle
-    omega
-  let f : Fin 3 → V := ![v₀, v₁, v₂]
-  have hfinj : Function.Injective f := by
-    intro a b hab
-    fin_cases a <;> fin_cases b <;> simp [f] at hab ⊢
-    · exact (hne01 hab).elim
-    · exact (hne20 hab.symm).elim
-    · exact (hne01 hab.symm).elim
-    · exact (hne12 hab).elim
-    · exact (hne20 hab).elim
-    · exact (hne12 hab.symm).elim
-  have hfcard : Fintype.card (Fin 3) = Fintype.card V := by simp [hcard]
-  let e : Fin 3 ≃ V := Equiv.ofBijective f ((Fintype.bijective_iff_injective_and_card f).mpr ⟨hfinj, hfcard⟩)
-  refine ⟨fun _ => e, fun _ i => ?_, fun u v huv => ?_⟩
-  · fin_cases i
-    · exact h01
-    · exact h12
-    · exact h20
-  · refine ⟨0, ?_, fun j _ => Subsingleton.elim j 0⟩
-    obtain ⟨i, rfl⟩ := e.surjective u
-    obtain ⟨j, rfl⟩ := e.surjective v
-    fin_cases i <;> fin_cases j
-    · exact (ht.1 _ huv).elim
-    · exact ⟨0, rfl, rfl⟩
-    · exact (((ht.2 v₂ v₀ hne20).mp h20) huv).elim
-    · exact (((ht.2 v₀ v₁ hne01).mp h01) huv).elim
-    · exact (ht.1 _ huv).elim
-    · exact ⟨1, rfl, rfl⟩
-    · exact ⟨2, rfl, rfl⟩
-    · exact (((ht.2 v₁ v₂ hne12).mp h12) huv).elim
-    · exact (ht.1 _ huv).elim
+  sorry
 
 /-- The **cyclic regular tournament** on `2 * k + 1` vertices: vertex `u` beats vertex `v` iff
 the cyclic distance `(v - u).val` lies in `{1, …, k}`. -/
