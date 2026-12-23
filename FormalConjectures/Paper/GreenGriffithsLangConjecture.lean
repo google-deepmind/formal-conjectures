@@ -20,156 +20,157 @@ public import FormalConjecturesUtil
 /-!
 # The Green–Griffiths–Lang conjecture
 
-Let $X$ be a smooth complex projective variety of general type, so that its Kodaira dimension
-equals $\dim X$. An entire curve in $X$ is a holomorphic map $\mathbb{C} \to X$.
+The Green–Griffiths–Lang conjecture is a fundamental open problem in complex algebraic geometry
+concerning entire holomorphic curves in smooth complex projective varieties of general type.
 
-The weak Green–Griffiths conjecture asserts that every nonconstant entire curve is algebraically
-degenerate: its image lies in a proper Zariski-closed subset, which may depend on the curve.
-The strong Green–Griffiths–Lang conjecture asserts that one proper Zariski-closed subset contains
-the image of every nonconstant entire curve.
+- **Weak Green–Griffiths conjecture:** Every nonconstant entire holomorphic curve
+  $f : \mathbb{C} \to X$ into a smooth complex projective variety $X$ of general type is
+  algebraically degenerate (its image is contained in a proper Zariski-closed subvariety of $X$).
+- **Strong Green–Griffiths–Lang conjecture:** There exists a single proper Zariski-closed
+  subvariety $Y \subsetneq X$ containing the image of every nonconstant entire holomorphic curve
+  $f : \mathbb{C} \to X$.
 
-The conjecture holds for curves of genus at least $2$, by Picard's theorem. For surfaces of
-general type there are partial results of Bogomolov, McQuillan, Paun, and Demailly. A December
-2026 preprint of Guo, Hou, and Xie claims the surface case; the authors note that the argument
-awaits complete human review. In dimension at least $3$ the conjecture remains open in general.
+Here we formalize both conjectures for smooth complex projective hypersurfaces
+$X = V(F) \subset \mathbb{P}^{n+1}(\mathbb{C})$ of degree $d \ge n + 3$. By the adjunction
+formula, the canonical bundle is $K_X \cong \mathcal{O}_X(d - n - 2)$, which is ample precisely
+when $d \ge n + 3$, so these hypersurfaces are smooth complex projective varieties of general type
+(see [De12, Conjecture 4.9 and §9]).
 
 *References:*
 - [GG80] M. Green and P. Griffiths, *Two applications of algebraic geometry to entire holomorphic
-  mappings*, The Chern Symposium 1979, Springer, 1980, 41–74.
+  mappings*, The Chern Symposium 1979 (Berkeley, 1979), Springer, 1980, pp. 41–74.
 - [La86] S. Lang, *Hyperbolic and Diophantine analysis*, Bull. Amer. Math. Soc. **14** (1986),
   159–205.
-- [McQ98] M. McQuillan, *Diophantine approximations and foliations*, Publ. Math. IHÉS **87**
-  (1998), 121–174.
 - [De12] J.-P. Demailly, *Hyperbolic algebraic varieties and holomorphic differential equations*,
   Acta Math. Vietnam. **37** (2012), 441–512.
-- [GHX26] B. Guo, L. Hou and S.-Y. Xie, *Entire curves on surfaces of general type*, 2026.
-  arXiv:2612.24584.
+- [Br17] D. Brotbek, *On the hyperbolicity of general hypersurfaces*, Publ. Math. IHÉS **126**
+  (2017), 1–34.
 -/
 
 @[expose] public section
 
 namespace GreenGriffithsLangConjecture
 
-/-- Data of a smooth complex projective variety, with its Zariski-closed subsets and entire
-curves. -/
-structure ComplexProjectiveVarietyData where
-  /-- The underlying point set. -/
-  Carrier : Type
-  /-- The complex dimension. -/
-  dim : ℕ
-  /-- The Kodaira dimension, with `⊥` standing for $-\infty$. -/
-  kodairaDim : WithBot ℕ
-  kodairaDim_le_dim : kodairaDim ≤ dim
-  /-- The Zariski-closed subsets. -/
-  IsZariskiClosed : Set Carrier → Prop
-  closed_empty : IsZariskiClosed ∅
-  closed_univ : IsZariskiClosed Set.univ
-  closed_union : ∀ s t, IsZariskiClosed s → IsZariskiClosed t → IsZariskiClosed (s ∪ t)
-  closed_finite_union : ∀ S : Finset (Set Carrier),
-    (∀ s ∈ S, IsZariskiClosed s) → IsZariskiClosed (⋃ s ∈ S, s)
-  closed_sInter : ∀ S : Set (Set Carrier),
-    (∀ s ∈ S, IsZariskiClosed s) → IsZariskiClosed (⋂₀ S)
-  closed_singleton : ∀ x, IsZariskiClosed {x}
-  /-- The entire holomorphic curves $\mathbb{C} \to X$. -/
-  IsEntireCurve : (ℂ → Carrier) → Prop
-  entire_const : ∀ x, IsEntireCurve fun _ => x
-  entire_precomp : ∀ f, IsEntireCurve f → ∀ g : ℂ → ℂ,
-    Differentiable ℂ g → IsEntireCurve (f ∘ g)
+/-- A smooth complex projective hypersurface $X = V(F) \subset \mathbb{P}^{n+1}(\mathbb{C})$ of
+degree $d$. -/
+structure SmoothProjectiveHypersurface (n d : ℕ) where
+  /-- The defining homogeneous polynomial $F \in \mathbb{C}[X_0, \dots, X_{n+1}]$. -/
+  poly : MvPolynomial (Fin (n + 2)) ℂ
+  /-- $F$ is homogeneous of degree $d$. -/
+  isHomogeneous : poly.IsHomogeneous d
+  /-- Smoothness (Jacobian criterion): at every nonzero zero of $F$, some partial derivative is
+  nonzero. -/
+  isSmooth : ∀ z : Fin (n + 2) → ℂ, z ≠ 0 → MvPolynomial.eval z poly = 0 →
+    ∃ i : Fin (n + 2), MvPolynomial.eval z (MvPolynomial.pderiv i poly) ≠ 0
 
-/-- A variety is of general type when its Kodaira dimension equals its dimension. -/
-def IsOfGeneralType (X : ComplexProjectiveVarietyData) : Prop :=
-  X.kodairaDim = (X.dim : WithBot ℕ)
+/-- By the adjunction formula $K_X \cong \mathcal{O}_X(d - n - 2)$, a smooth projective
+hypersurface of dimension $n \ge 1$ and degree $d$ in $\mathbb{P}^{n+1}(\mathbb{C})$ is of
+general type when $d \ge n + 3$. -/
+def SmoothProjectiveHypersurface.IsOfGeneralType {n d : ℕ}
+    (_X : SmoothProjectiveHypersurface n d) : Prop :=
+  1 ≤ n ∧ n + 3 ≤ d
 
-/-- A variety is Brody hyperbolic when every entire curve is constant. -/
-def IsBrodyHyperbolic (X : ComplexProjectiveVarietyData) : Prop :=
-  ∀ f, X.IsEntireCurve f → ∀ z₁ z₂, f z₁ = f z₂
+/-- An entire holomorphic curve $f : \mathbb{C} \to X \subset \mathbb{P}^{n+1}(\mathbb{C})$, 
+represented in homogeneous coordinates by a nowhere-vanishing holomorphic lift
+$\tilde{f} : \mathbb{C} \to \mathbb{C}^{n+2} \setminus \{0\}$ landing in $V(F)$. -/
+def SmoothProjectiveHypersurface.IsEntireCurve {n d : ℕ}
+    (X : SmoothProjectiveHypersurface n d) (f : ℂ → Fin (n + 2) → ℂ) : Prop :=
+  (∀ i : Fin (n + 2), Differentiable ℂ (fun z => f z i)) ∧
+  (∀ z : ℂ, f z ≠ 0) ∧
+  (∀ z : ℂ, MvPolynomial.eval (f z) X.poly = 0)
 
-/-- The strong Green–Griffiths–Lang condition: one proper Zariski-closed set contains every
-nonconstant entire curve. -/
-def SatisfiesStrongGGL (X : ComplexProjectiveVarietyData) : Prop :=
-  ∃ Z : Set X.Carrier, X.IsZariskiClosed Z ∧ Z ≠ Set.univ ∧
-    ∀ f, X.IsEntireCurve f → ¬ (∀ z₁ z₂, f z₁ = f z₂) → Set.range f ⊆ Z
+/-- An entire curve in homogeneous coordinates is projectively nonconstant if its image in
+$\mathbb{P}^{n+1}(\mathbb{C})$ is not a single point, i.e., there exist two points whose
+homogeneous coordinate vectors are not scalar multiples of one another. -/
+def IsProjectivelyNonconstant {n : ℕ} (f : ℂ → Fin (n + 2) → ℂ) : Prop :=
+  ∃ z₁ z₂ : ℂ, ∀ c : ℂ, f z₁ ≠ c • f z₂
 
-/-- The weak Green–Griffiths condition: each nonconstant entire curve is algebraically
-degenerate. -/
-def SatisfiesWeakGGL (X : ComplexProjectiveVarietyData) : Prop :=
-  ∀ f, X.IsEntireCurve f → ¬ (∀ z₁ z₂, f z₁ = f z₂) →
-    ∃ Z : Set X.Carrier, X.IsZariskiClosed Z ∧ Z ≠ Set.univ ∧ Set.range f ⊆ Z
+/-- A homogeneous polynomial $G \in \mathbb{C}[X_0, \dots, X_{n+1}]$ cuts out a proper
+Zariski-closed subset of $X = V(F)$ when $G$ does not vanish identically on $X$. -/
+def SmoothProjectiveHypersurface.CutsProperClosedSubset {n d : ℕ}
+    (X : SmoothProjectiveHypersurface n d) (G : MvPolynomial (Fin (n + 2)) ℂ) : Prop :=
+  (∃ m : ℕ, G.IsHomogeneous m) ∧
+  (∃ z : Fin (n + 2) → ℂ, z ≠ 0 ∧ MvPolynomial.eval z X.poly = 0 ∧ MvPolynomial.eval z G ≠ 0)
 
-/-- The strong conjecture implies the weak conjecture. -/
+/-- The image of an entire curve $f : \mathbb{C} \to X$ is contained in the hypersurface section
+$V(G) \cap X$. -/
+def ImageInZeroLocus {n : ℕ} (f : ℂ → Fin (n + 2) → ℂ)
+    (G : MvPolynomial (Fin (n + 2)) ℂ) : Prop :=
+  ∀ z : ℂ, MvPolynomial.eval (f z) G = 0
+
+/-- $X$ satisfies the weak Green–Griffiths conjecture if every projectively nonconstant entire
+curve $\mathbb{C} \to X$ is algebraically degenerate (lies in a proper Zariski-closed subset). -/
+def SatisfiesWeakGGL {n d : ℕ} (X : SmoothProjectiveHypersurface n d) : Prop :=
+  ∀ f : ℂ → Fin (n + 2) → ℂ, X.IsEntireCurve f → IsProjectivelyNonconstant f →
+    ∃ G : MvPolynomial (Fin (n + 2)) ℂ, X.CutsProperClosedSubset G ∧ ImageInZeroLocus f G
+
+/-- $X$ satisfies the strong Green–Griffiths–Lang conjecture if a single proper Zariski-closed
+subset of $X$ contains the image of every projectively nonconstant entire curve
+$\mathbb{C} \to X$. -/
+def SatisfiesStrongGGL {n d : ℕ} (X : SmoothProjectiveHypersurface n d) : Prop :=
+  ∃ G : MvPolynomial (Fin (n + 2)) ℂ, X.CutsProperClosedSubset G ∧
+    ∀ f : ℂ → Fin (n + 2) → ℂ, X.IsEntireCurve f → IsProjectivelyNonconstant f →
+      ImageInZeroLocus f G
+
+/-- The strong Green–Griffiths–Lang property implies the weak property. -/
 @[category test, AMS 14 32]
-theorem strongGGL_implies_weakGGL (X : ComplexProjectiveVarietyData)
+theorem strongGGL_implies_weakGGL {n d : ℕ} (X : SmoothProjectiveHypersurface n d)
     (h : SatisfiesStrongGGL X) : SatisfiesWeakGGL X := by
-  obtain ⟨Z, hZ, hproper, hcontain⟩ := h
+  obtain ⟨G, hG, hcontain⟩ := h
   intro f hf hnonconst
-  exact ⟨Z, hZ, hproper, hcontain f hf hnonconst⟩
+  exact ⟨G, hG, hcontain f hf hnonconst⟩
 
-/-- A nonempty Brody hyperbolic variety satisfies the strong condition, with empty exceptional
-locus. -/
+/-- A constant homogeneous lift is not projectively nonconstant. -/
 @[category test, AMS 14 32]
-theorem brodyHyperbolic_implies_strongGGL (X : ComplexProjectiveVarietyData)
-    [Nonempty X.Carrier] (h : IsBrodyHyperbolic X) : SatisfiesStrongGGL X := by
-  refine ⟨∅, X.closed_empty, ?_, ?_⟩
-  · intro hempty
-    obtain ⟨x⟩ := ‹Nonempty X.Carrier›
-    have : x ∈ (∅ : Set X.Carrier) := by simp [hempty]
-    exact this
-  · intro f hf hnonconst
-    exact (hnonconst (h f hf)).elim
+theorem not_isProjectivelyNonconstant_const {n : ℕ} (v : Fin (n + 2) → ℂ) :
+    ¬ IsProjectivelyNonconstant (fun _ : ℂ => v) := by
+  rintro ⟨_, _, h⟩
+  exact h 1 (by simp)
 
-/-- The image of a constant curve is a singleton, hence a proper Zariski-closed subset whenever
-the variety has at least two points. -/
+/-- The Fermat quintic surface $X_0^5 + X_1^5 + X_2^5 + X_3^5 = 0$ in $\mathbb{P}^3(\mathbb{C})$
+is a smooth complex projective hypersurface of general type ($n = 2$, $d = 5 \ge n + 3$). -/
 @[category test, AMS 14 32]
-theorem constant_curve_is_algebraically_degenerate (X : ComplexProjectiveVarietyData)
-    [Nontrivial X.Carrier] (x : X.Carrier) :
-    X.IsEntireCurve (fun _ => x) ∧
-      X.IsZariskiClosed (Set.range fun _ : ℂ => x) ∧
-      Set.range (fun _ : ℂ => x) ≠ Set.univ ∧
-      Set.range (fun _ : ℂ => x) = {x} := by
-  refine ⟨X.entire_const x, ?_, ?_, Set.range_const⟩
-  · simpa [Set.range_const] using X.closed_singleton x
-  · intro h
-    obtain ⟨y, hy⟩ := exists_ne x
-    have : y ∈ Set.range fun _ : ℂ => x := by simp [h]
-    exact hy (by simpa [Set.range_const] using this)
-
-/-- Under the weak conjecture, a nonconstant entire curve cannot be surjective. -/
-@[category test, AMS 14 32]
-theorem no_nonconstant_curve_surjective_of_weakGGL (X : ComplexProjectiveVarietyData)
-    (h : SatisfiesWeakGGL X) {f : ℂ → X.Carrier} (hf : X.IsEntireCurve f)
-    (hnonconst : ¬ ∀ z₁ z₂, f z₁ = f z₂) :
-    ¬ Function.Surjective f := by
-  intro hsurj
-  obtain ⟨Z, _, hproper, hsub⟩ := h f hf hnonconst
-  exact hproper (Set.eq_univ_of_forall fun x => hsub (hsurj x))
-
-/-- Any proper Zariski-closed set containing an exceptional locus is again an exceptional
-locus. -/
-@[category test, AMS 14 32]
-theorem strongGGL_exceptional_locus_subset (X : ComplexProjectiveVarietyData)
-    {Z Z' : Set X.Carrier} (_hZ : X.IsZariskiClosed Z) (_hproper : Z ≠ Set.univ)
-    (hcontain : ∀ f, X.IsEntireCurve f → ¬ (∀ z₁ z₂, f z₁ = f z₂) → Set.range f ⊆ Z)
-    (hsub : Z ⊆ Z') (hZ' : X.IsZariskiClosed Z') (hproper' : Z' ≠ Set.univ) :
-    SatisfiesStrongGGL X :=
-  ⟨Z', hZ', hproper', fun f hf hnonconst => (hcontain f hf hnonconst).trans hsub⟩
+theorem fermat_quintic_isSmooth_and_generalType :
+    ∃ X : SmoothProjectiveHypersurface 2 5, X.IsOfGeneralType := by
+  let F : MvPolynomial (Fin 4) ℂ := ∑ i : Fin 4, (MvPolynomial.X i) ^ 5
+  have hhom : F.IsHomogeneous 5 := by
+    refine MvPolynomial.IsHomogeneous.sum _ _ _ fun i _ => ?_
+    simpa using (MvPolynomial.isHomogeneous_X ℂ i).pow 5
+  have hsmooth : ∀ z : Fin 4 → ℂ, z ≠ 0 → MvPolynomial.eval z F = 0 →
+      ∃ i : Fin 4, MvPolynomial.eval z (MvPolynomial.pderiv i F) ≠ 0 := by
+    intro z hz _
+    have hex : ∃ i : Fin 4, z i ≠ 0 := by
+      by_contra h
+      push Not at h
+      exact hz (funext h)
+    obtain ⟨i, hi⟩ := hex
+    refine ⟨i, ?_⟩
+    have hp : MvPolynomial.pderiv i F = 5 * (MvPolynomial.X i) ^ 4 := by
+      simp [F, map_sum, MvPolynomial.pderiv_X, Pi.single_apply]
+    rw [hp]
+    simp [hi]
+  exact ⟨⟨F, hhom, hsmooth⟩, ⟨by omega, by omega⟩⟩
 
 /--
-The strong Green–Griffiths–Lang conjecture. If $X$ is a smooth complex projective variety of
-general type, then one proper Zariski-closed subset contains the image of every nonconstant
-entire curve $\mathbb{C} \to X$.
+The strong Green–Griffiths–Lang conjecture for smooth complex projective hypersurfaces of general
+type: if $X = V(F) \subset \mathbb{P}^{n+1}(\mathbb{C})$ is a smooth hypersurface of degree
+$d \ge n + 3$ ($n \ge 1$), then a single proper Zariski-closed subset contains the image of every
+projectively nonconstant entire holomorphic curve $\mathbb{C} \to X$.
 -/
 @[category research open, AMS 14 32]
-theorem green_griffiths_lang_conjecture (X : ComplexProjectiveVarietyData)
-    (_hX : IsOfGeneralType X) : SatisfiesStrongGGL X := by
+theorem green_griffiths_lang_conjecture {n d : ℕ} (X : SmoothProjectiveHypersurface n d)
+    (hX : X.IsOfGeneralType) : SatisfiesStrongGGL X := by
   sorry
 
 /--
-The weak Green–Griffiths conjecture. If $X$ is a smooth complex projective variety of general
-type, then every nonconstant entire curve $\mathbb{C} \to X$ is algebraically degenerate.
+The weak Green–Griffiths conjecture for smooth complex projective hypersurfaces of general type:
+if $X = V(F) \subset \mathbb{P}^{n+1}(\mathbb{C})$ is a smooth hypersurface of degree
+$d \ge n + 3$ ($n \ge 1$), then every projectively nonconstant entire holomorphic curve
+$\mathbb{C} \to X$ is algebraically degenerate.
 -/
 @[category research open, AMS 14 32]
-theorem green_griffiths_weak_conjecture (X : ComplexProjectiveVarietyData)
-    (_hX : IsOfGeneralType X) : SatisfiesWeakGGL X := by
+theorem green_griffiths_weak_conjecture {n d : ℕ} (X : SmoothProjectiveHypersurface n d)
+    (hX : X.IsOfGeneralType) : SatisfiesWeakGGL X := by
   sorry
 
 end GreenGriffithsLangConjecture
