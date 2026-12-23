@@ -30,6 +30,8 @@ public import FormalConjecturesUtil
 
 namespace Erdos569
 
+def erdos_569.answer (k : ℕ) : ℝ := 2 * (k : ℝ) + 1
+
 /--
 Let $k\geq 1$. What is the best possible $c_k$ such that
 $$R(C_{2k+1},H)\leq c_k m$$
@@ -37,16 +39,17 @@ for any graph $H$ on $m$ edges without isolated vertices?
 
 This problem is #34 in Ramsey Theory in the graphs problem collection.
 -/
-@[category research open, AMS 5]
+@[category research solved, question value, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000002&version=1"]
 theorem erdos_569 :
-    let c : ℕ → ℝ := answer(sorry)
     ∀ (k : ℕ) (hk : 1 ≤ k),
       sInf {C : ℝ | 0 < C ∧
         ∀ (m : ℕ) (W : Type) [Fintype W] (H : SimpleGraph W) [DecidableRel H.Adj],
           (∀ v, 0 < H.degree v) →
           H.edgeSet.ncard = m →
           (SimpleGraph.graphRamsey (SimpleGraph.cycleGraph (2 * k + 1)) H : ℝ) ≤ C * m} =
-            c k := by
+            erdos_569.answer k := by
   sorry
 
 end Erdos569

@@ -56,8 +56,8 @@ all lie in $A$?
 
 Note: A is taken as $\alpha$-dense, i.e. $|A| \ge \alpha |G|^2$ [Au16, Question 2]
 -/
-@[category research open, AMS 5 11 20]
-theorem green_18 : answer(sorry) ↔
+@[category research open, question, AMS 5 11 20]
+theorem green_18 :
     ∀ α > 0, ∃ c > 0, ∃ m₀ : ℕ,
       ∀ (G : Type*) [Group G] [Fintype G] [DecidableEq G] (A : Finset (G × G)),
       Fintype.card G ≥ m₀ →
@@ -78,7 +78,9 @@ def numBmzCorners {G : Type*} [Group G] [Fintype G] [DecidableEq G] (A : Finset 
 /--
 [So13] proved this is true for "BMZ corners". Follows from the proof of Theorem 2.1, p.1456-1457.
 -/
-@[category research solved, AMS 5 11 20]
+@[category research solved, AMS 5 11 20,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000024"]
 theorem green_18.bmz_corners : ∀ α > 0, ∃ c > 0, ∃ m₀ : ℕ,
     ∀ (G : Type*) [Group G] [Fintype G] [DecidableEq G] (A : Finset (G × G)),
     Fintype.card G ≥ m₀ →

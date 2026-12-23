@@ -41,8 +41,8 @@ The answer is no. A counterexample recorded at [erdosproblems.com/346] has all s
 at least `6 / 5`, but has subsequences of successive ratios tending to two different limits,
 `(1 + √5) / 2` and `(1 + √5) / 2 + 1 / 4`.
 -/
-@[category research solved, AMS 11]
-theorem erdos_346 : answer(False) ↔ ∀ {A : ℕ → ℕ}, IsLacunary A → IsAddStronglyCompleteNatSeq A →
+@[category research solved, question, AMS 11]
+theorem erdos_346 : ¬ ∀ {A : ℕ → ℕ}, IsLacunary A → IsAddStronglyCompleteNatSeq A →
     (∀ B : Set ℕ, B ⊆ range A → B.Infinite → ¬ IsAddComplete (range A \ B)) →
     Tendsto (fun n => A (n + 1) / (A n : ℝ)) atTop (𝓝 ((1 + √5) / 2)) := by
   sorry
@@ -74,11 +74,11 @@ theorem erdos_346.variants.f_isLacunary : IsLacunary f := by
   unfold f
   by_cases heven : Even k
   · have hodd : ¬ Even (k + 1) := by simp [Nat.even_add_one, heven]
-    rw [if_pos heven, if_neg hodd]
+    rw [ite_eq_left heven, ite_eq_right hodd]
     push_cast [Nat.cast_sub hpos]
     linarith
   · have hodd_plus : Even (k + 1) := by simp [Nat.even_add_one, heven]
-    rw [if_neg heven, if_pos hodd_plus]
+    rw [ite_eq_right heven, ite_eq_left hodd_plus]
     push_cast [Nat.cast_sub hpos1]
     linarith
 
@@ -98,11 +98,11 @@ theorem erdos_346.variants.f_add_two (m : ℕ) (hm : 1 ≤ m) :
   by_cases he : Even m
   · have he1 : ¬ Even (m + 1) := by simp [Nat.even_add_one, he]
     have he2 : Even (m + 2) := by simp [Nat.even_add, he]
-    simp only [f, if_pos he, if_neg he1, if_pos he2]
+    simp only [f, ite_eq_left he, ite_eq_right he1, ite_eq_left he2]
     omega
   · have he1 : Even (m + 1) := by simp [Nat.even_add_one, he]
     have he2 : ¬ Even (m + 2) := by simp [Nat.even_add, he]
-    simp only [f, if_neg he, if_pos he1, if_neg he2]
+    simp only [f, ite_eq_right he, ite_eq_left he1, ite_eq_right he2]
     omega
 
 /-- `f 0 + ⋯ + f (m - 1) = f (m + 1) - [m even]` for `m ≥ 1`; this is [Gr64d, Eq. (1)]. -/
@@ -138,9 +138,9 @@ theorem erdos_346.variants.f_strictMono : StrictMono fun k => f (4 + k) := by
         omega
       have h3 : 3 ≤ Nat.fib (3 + k) :=
         le_trans (by decide : 3 ≤ Nat.fib 4) (Nat.fib_mono h4)
-      simp only [f, if_pos he]
+      simp only [f, ite_eq_left he]
       omega
-    · simp only [f, if_neg he]
+    · simp only [f, ite_eq_right he]
       omega
   rw [show 4 + (k + 1) = 3 + k + 2 by omega, show 4 + k = 3 + k + 1 by omega]
   split_ifs at h <;> omega

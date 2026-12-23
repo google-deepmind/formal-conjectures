@@ -31,9 +31,21 @@ namespace PrimesAndPerfectSquares
 /--
 Are there infinitely many primes $p$ such that $p - 1$ is a perfect square? In other words: Are there infinitely many primes of the form $n^2 + 1$?
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem infinite_prime_sq_add_one :
-    answer(sorry) ↔ {n : ℕ | Prime (n^2 + 1)}.Infinite := by
+    {n : ℕ | Prime (n^2 + 1)}.Infinite := by
+  sorry
+
+/--
+Iwaniec (1978): infinitely many $n$ have $n^2 + 1$ with at most two prime factors, counted
+with multiplicity, i.e. $\Omega(n^2 + 1) \le 2$.
+
+[Iw78] Iwaniec, H., "Almost-primes represented by quadratic polynomials", Invent. Math. 47
+(1978), 171-188.
+-/
+@[category research solved, AMS 11]
+theorem infinite_sq_add_one_almost_prime :
+    {n : ℕ | Nat.IsAtMostAlmostPrime 2 (n ^ 2 + 1)}.Infinite := by
   sorry
 
 end PrimesAndPerfectSquares

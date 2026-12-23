@@ -45,17 +45,17 @@ Proved by Martin [Ma00].
 
 [Ma00] Martin, Greg, _Denser Egyptian fractions_. Acta Arith. (2000), 231-260.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, question, AMS 5 11]
 theorem erdos_285 :
-    answer(True) ↔ ∀ᵉ (f : ℕ → ℕ)
-    (S : Set ℕ)
-    (hS : S = {k | ∃ (n : Fin k.succ → ℕ), StrictMono n ∧ 0 ∉ Set.range n ∧
-      1 = ∑ i, (1 : ℝ) / n i })
-    (h : ∀ k ∈ S,
+    ∀ f : ℕ → ℕ,
+    ∀ S : Set ℕ,
+    ∀ hS : S = {k | ∃ (n : Fin k.succ → ℕ), StrictMono n ∧ 0 ∉ Set.range n ∧
+      1 = ∑ i, (1 : ℝ) / n i },
+    ∀ h : ∀ k ∈ S,
       IsLeast
         { n (Fin.last k) | (n : Fin k.succ → ℕ) (_ : StrictMono n) (_ : 0 ∉ Set.range n)
           (_ : 1 = ∑ i, (1 : ℝ) / n i) }
-        (f k)),
+        (f k),
     ∃ (o : ℕ → ℝ) (_ : o =o[atTop] (1 : ℕ → ℝ)),
       ∀ k ∈ S, f k = (1 + o k) * rexp 1 / (rexp 1 - 1) * (k + 1) := by
   sorry
@@ -63,7 +63,9 @@ theorem erdos_285 :
 /--
 It is trivial that $f(k)\geq (1 + o(1)) \frac{e}{e - 1}k$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000002"]
 theorem erdos_285.variants.lb (f : ℕ → ℕ)
     (S : Set ℕ)
     (hS : S = {k | ∃ (n : Fin k.succ → ℕ), StrictMono n ∧ 0 ∉ Set.range n ∧

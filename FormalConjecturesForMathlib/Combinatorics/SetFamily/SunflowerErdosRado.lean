@@ -119,7 +119,7 @@ theorem union_bound_and_covers {α : Type} (F : Set (Set α)) (n : ℕ) (hn : n 
       have hjsub : j ⊆ ⋃₀ D := Set.subset_sUnion_of_mem hjD
       have hsub2 : S ∩ j ⊆ S ∩ ⋃₀ D := Set.inter_subset_inter_right S hjsub
       rw [hempty] at hsub2
-      exact Set.subset_eq_empty hsub2 rfl
+      exact Set.eq_empty_of_subset hsub2 rfl
     have hins_sub : insert S D ⊆ F := Set.insert_subset hSF hDsub
     have hDsubins : D ⊆ insert S D := Set.subset_insert S D
     have heq := hmax (insert S D) hins_sub hdisj_new hDsubins
@@ -151,12 +151,12 @@ theorem exists_popular_point {α : Type} (F : Set (Set α)) (U : Set α)
   have hgU : ∀ S ∈ F, g S ∈ U := by
     intro S hS
     have h := hcover S hS
-    simp only [hg_def, dif_pos h]
+    simp only [hg_def, dite_eq_left h]
     exact h.choose_spec.2
   have hgS : ∀ S ∈ F, g S ∈ S := by
     intro S hS
     have h := hcover S hS
-    simp only [hg_def, dif_pos h]
+    simp only [hg_def, dite_eq_left h]
     exact h.choose_spec.1
   have hmaps : ∀ S ∈ hFfin.toFinset, g S ∈ hUfin.toFinset := by
     intro S hS

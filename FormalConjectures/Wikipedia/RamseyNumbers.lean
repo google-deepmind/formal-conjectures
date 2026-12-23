@@ -87,21 +87,24 @@ theorem classicalRamsey_eq_sInf (k l : ℕ) :
 -- Notation used in the literature.
 local notation "R(" k ", " l ")" => SimpleGraph.classicalRamsey k l
 
+def ramsey_number_five_five.answer : ℕ := sorry
+
 /--
 The open problem: determine the Ramsey number $R(5,5)$.
 
 It is known that $43 \le R(5,5) \le 46$.
 -/
-@[category research open, AMS 5]
+@[category research open, question value, AMS 5]
 theorem ramsey_number_five_five :
-    R(5, 5) = answer(sorry) := by
+    R(5, 5) = ramsey_number_five_five.answer := by
   sorry
 
 /--
 Lower bound $43 \le R(5,5)$, equivalently: there exists a graph on $42$ vertices with no
 $5$-clique and no independent set of size $5$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-14-000020"]
 theorem ramsey_number_five_five_lower_bound :
     ∃ G : SimpleGraph (Fin 42), G.CliqueFree 5 ∧ (Gᶜ).CliqueFree 5 := by
   sorry
@@ -138,7 +141,8 @@ theorem ramsey_number_three_five : R(3, 5) = 14 := by
   sorry
 
 /-- $R(3,6) = 18$. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
 theorem ramsey_number_three_six : R(3, 6) = 18 := by
   sorry
 
@@ -167,19 +171,22 @@ theorem ramsey_number_four_four : R(4, 4) = 18 := by
 theorem ramsey_number_four_five : R(4, 5) = 25 := by
   sorry
 
+def ramsey_number_six_six.answer : ℕ := sorry
+
 /--
 The diagonal Ramsey number $R(6,6)$ is unknown. The best known bounds recorded in [Rad] are
 $102 \le R(6,6) \le 165$.
 -/
-@[category research open, AMS 5]
-theorem ramsey_number_six_six : R(6, 6) = answer(sorry) := by
+@[category research open, question value, AMS 5]
+theorem ramsey_number_six_six : R(6, 6) = ramsey_number_six_six.answer := by
   sorry
 
 /--
 Lower bound $102 \le R(6,6)$, equivalently: there exists a graph on $101$ vertices with no
 $6$-clique and no independent set of size $6$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
 theorem ramsey_number_six_six_lower_bound :
     ∃ G : SimpleGraph (Fin 101), G.CliqueFree 6 ∧ (Gᶜ).CliqueFree 6 := by
   sorry

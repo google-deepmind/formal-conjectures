@@ -32,7 +32,8 @@ namespace Green28
 
 /-- True if a PMF on $\mathbb{Z}$ is uniformly distributed on its support. -/
 def IsUniformOnSupport (X : PMF ℤ) : Prop :=
-  ∃ (s : Finset ℤ) (hs : s.Nonempty), X = PMF.uniformOfFinset s hs
+  ∃ (s : Finset ℤ), s.Nonempty ∧
+    ∀ x, X x = if x ∈ s then (s.card : ENNReal)⁻¹ else 0
 
 /--
 The discrete convolution of two PMFs on $\mathbb{Z}$, representing the distribution of the sum of
@@ -48,8 +49,8 @@ Suppose that $X, Y$ are two finitely-supported independent random variables taki
 and such that $X + Y$ is uniformly distributed on its range. Are $X$ and $Y$ themselves uniformly
 distributed on their ranges?
 -/
-@[category research open, AMS 60]
-theorem green_28 : answer(sorry) ↔
+@[category research open, question, AMS 60]
+theorem green_28 :
   ∀ (X Y : PMF ℤ), -- marginals, independence is built into indepSum
     X.support.Finite ∧ Y.support.Finite ∧ IsUniformOnSupport (indepSum X Y) →
       IsUniformOnSupport X ∧ IsUniformOnSupport Y := by
