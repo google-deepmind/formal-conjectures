@@ -64,7 +64,9 @@ theorem erdos_688.parts.ii :
 Erdős claims in [Er80] (p. 106) that it is not difficult to prove
 $\epsilon_n \gg \frac{\log\log\log n}{\log\log n}$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000041&version=1"]
 theorem erdos_688.variants.lglglg_over_lglg_is_big_o :
     (fun (n : ℕ) ↦ (log (log (log (n : ℝ)))) / (log (log (n : ℝ))))
       =O[atTop] epsilonFunction := by

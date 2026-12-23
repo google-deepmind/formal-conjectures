@@ -21,12 +21,16 @@ public import FormalConjecturesUtil
 /-!
 # Always-matched workers under switching costs
 
-In §3 of [Stable matchings under relaxed random preferences](https://doi.org/10.1007/s00182-026-01016-x),
-Boris Pittel and Kirill Rudov ask how the expected number of workers matched in every stable
-matching changes with the switching cost. Figure 3(d) of their
-[working paper](https://krudov.com/papers/JMP_Kirill_Rudov.pdf#page=24) measures this fraction in
-finite markets. The question below specifies one extra worker and asks for a fixed fractional drop
-at a vanishing supercritical cost.
+Section 3, second paragraph, of Boris Pittel and Kirill Rudov's
+[Stable matchings under relaxed random preferences](https://doi.org/10.1007/s00182-026-01016-x)
+asks how quickly the expected number of workers matched in every stable matching falls at
+supercritical switching costs. Figure 3(d) of their
+[working paper](https://krudov.com/papers/JMP_Kirill_Rudov.pdf#page=24) reports this
+fraction in finite markets.
+
+The question below proposes an eventual linear deficit with one extra worker. It uses the
+cost from Figure 5 and note 25 of the working paper, as specified in
+[issue #7815](https://github.com/google-deepmind/formal-conjectures/issues/7815).
 -/
 
 @[expose] public section
@@ -45,7 +49,7 @@ def alwaysMatchedEvent (n : ℕ) (ε : ℝ) (j : Fin (n + 1)) : Set (Profile n) 
 theorem measurableSet_alwaysMatchedEvent (n : ℕ) (ε : ℝ) (j : Fin (n + 1)) :
     MeasurableSet (alwaysMatchedEvent n ε j) := by
   apply Measurable.setOf
-  unfold IsStable IsBlockingPair
+  unfold SwitchingCostMatching.IsStable IsBlockingPair
   fun_prop (disch := exact measurable_pi_apply _)
 
 /-- The expected number of workers matched in every stable matching is the sum of the

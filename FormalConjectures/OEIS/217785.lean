@@ -25,6 +25,11 @@ $P_n(s) = \sum_{k=0}^{n-1} (k+1) s^k$ is a prime number.
 
 *References:*
 - [A217785](https://oeis.org/A217785)
+- [Ch26] Y. Chen, *Formalized Results on Written on the Wall II, Erdős Problems 561 and 719,
+  Tree Hitting-Time Asymmetry, and OEIS A217785 in Lean 4*,
+  [yingchen066/lhd-extremal-graphs-lean](https://github.com/yingchen066/lhd-extremal-graphs-lean)
+  (2026), registered as
+  [PALOMAR-2026-12-04-000016](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016).
 -/
 
 @[expose] public section
@@ -51,7 +56,7 @@ theorem a_2 : a 2 = some 3 := by
     by_contra! h
     interval_cases x <;> norm_num [polyP] at hx
   have h_ex : ∃ s : ℕ, 2 < s ∧ Nat.Prime (polyP 2 s) := ⟨3, h.1⟩
-  rw [a, if_pos h_ex, h.csInf_eq]
+  rw [a, ite_eq_left h_ex, h.csInf_eq]
 
 @[category test, AMS 11]
 theorem a_3 : a 3 = some 12 := by
@@ -60,7 +65,7 @@ theorem a_3 : a 3 = some 12 := by
     by_contra! h
     interval_cases x <;> norm_num [polyP] at hx
   have h_ex : ∃ s : ℕ, 3 < s ∧ Nat.Prime (polyP 3 s) := ⟨12, h.1⟩
-  rw [a, if_pos h_ex, h.csInf_eq]
+  rw [a, ite_eq_left h_ex, h.csInf_eq]
 
 @[category test, AMS 11]
 theorem a_4 : a 4 = some 12 := by
@@ -69,7 +74,7 @@ theorem a_4 : a 4 = some 12 := by
     by_contra! h
     interval_cases x <;> norm_num [polyP] at hx
   have h_ex : ∃ s : ℕ, 4 < s ∧ Nat.Prime (polyP 4 s) := ⟨12, h.1⟩
-  rw [a, if_pos h_ex, h.csInf_eq]
+  rw [a, ite_eq_left h_ex, h.csInf_eq]
 
 @[category test, AMS 11]
 theorem a_5 : a 5 = some 9 := by
@@ -78,7 +83,7 @@ theorem a_5 : a 5 = some 9 := by
     by_contra! h
     interval_cases x <;> norm_num [polyP] at hx
   have h_ex : ∃ s : ℕ, 5 < s ∧ Nat.Prime (polyP 5 s) := ⟨9, h.1⟩
-  rw [a, if_pos h_ex, h.csInf_eq]
+  rw [a, ite_eq_left h_ex, h.csInf_eq]
 
 @[category test, AMS 11]
 theorem a_6 : a 6 = some 21 := by
@@ -87,7 +92,7 @@ theorem a_6 : a 6 = some 21 := by
     by_contra! h
     interval_cases x <;> norm_num [polyP] at hx
   have h_ex : ∃ s : ℕ, 6 < s ∧ Nat.Prime (polyP 6 s) := ⟨21, h.1⟩
-  rw [a, if_pos h_ex, h.csInf_eq]
+  rw [a, ite_eq_left h_ex, h.csInf_eq]
 
 /-- The polynomial $s_n(x) = \sum_{k=0}^n (k+1) x^k$ over $\mathbb{Z}[x]$. -/
 noncomputable def polyS (n : ℕ) : Polynomial ℤ :=
@@ -128,6 +133,19 @@ positive integer.
 theorem conjecture_4 (n : ℕ) (hn : 1 ≤ n) :
     (∀ p : ℕ, p.Prime → ¬ Irreducible (Polynomial.map (Int.castRingHom (ZMod p)) (polyS n))) ↔
       ∃ k : ℕ, 0 < k ∧ n = 8 * k * (k + 1) := by
+  sorry
+
+/--
+The backward ("if") direction of `conjecture_4` holds unconditionally: for every integer $k > 0$
+and $n = 8 k (k + 1)$, the polynomial $s_n(x) = \sum_{j=0}^n (j+1) x^j$ is reducible modulo every
+prime $p$ via Frobenius--Stickelberger discriminant duality [Ch26].
+-/
+@[category research solved, AMS 11 12, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
+theorem conjecture_4.variants.if_dir (n : ℕ) (hn : 1 ≤ n) :
+    (∃ k : ℕ, 0 < k ∧ n = 8 * k * (k + 1)) →
+      ∀ p : ℕ, p.Prime →
+        ¬ Irreducible (Polynomial.map (Int.castRingHom (ZMod p)) (polyS n)) := by
   sorry
 
 end OeisA217785
