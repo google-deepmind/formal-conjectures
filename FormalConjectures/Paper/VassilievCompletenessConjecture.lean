@@ -97,17 +97,89 @@ noncomputable instance : DecidableEq Knot := Classical.decEq Knot
 noncomputable def unknotParam (t : ℝ) : R3 :=
   WithLp.toLp 2 ![Real.cos (2 * Real.pi * t), Real.sin (2 * Real.pi * t), 0]
 
-/-- A singular knot with `m` double points, together with its $2^m$ resolutions. -/
+
+/-- The standard cross product in $\mathbb{R}^3$. -/
+noncomputable def crossProduct (u v : R3) : R3 :=
+  WithLp.toLp 2
+    ![u 1 * v 2 - u 2 * v 1, u 2 * v 0 - u 0 * v 2, u 0 * v 1 - u 1 * v 0]
+
+/-- Parameter `t` lies within distance `r` of `c` modulo period `1`. -/
+def NearParam (c r t : ℝ) : Prop :=
+  ∃ k : ℤ, |t - (c + k)| < r
+
+/-- A smooth singular knot with `m` transverse double points and its $2^m$ local positive and
+negative crossing resolutions (following Bar-Natan §1.3 and Chmutov–Duzhin–Mostovoy §§3.1.2, 3.2.1).
+Here `ε i = false` denotes the positive resolution and `ε i = true` denotes the negative
+resolution at the `i`-th double point. -/
 structure SingularKnot (m : ℕ) where
   param : ℝ → R3
   periodic : Function.Periodic param 1
   smooth : ContDiff ℝ (⊤ : WithTop ℕ∞) param
-  /-- Parameter pairs of the double points. -/
+  immersion : ∀ t, deriv param t ≠ 0
+  /-- Ordered parameter pairs $(t_1, t_2) \in [0, 1)^2$ of the `m` transverse double points. -/
   doublePoint : Fin m → ℝ × ℝ
+  doublePoint_mem : ∀ i, 0 ≤ (doublePoint i).1 ∧ (doublePoint i).1 < (doublePoint i).2 ∧
+    (doublePoint i).2 < 1
+  /-- Each double point is an actual self-intersection of the immersion. -/
+  doublePoint_eq : ∀ i, param (doublePoint i).1 = param (doublePoint i).2
+  /-- The two tangent vectors at each double point are linearly independent (transverse). -/
+  doublePoint_transverse : ∀ i,
+    crossProduct (deriv param (doublePoint i).1) (deriv param (doublePoint i).2) ≠ 0
+  /-- Distinct double points have distinct images in $\mathbb{R}^3$ (no triple points). -/
+  doublePoint_disjoint : ∀ i j, i ≠ j → param (doublePoint i).1 ≠ param (doublePoint j).1
+  /-- The listed double points account for all self-intersections of the immersion. -/
+  only_doublePoints : ∀ s t, 0 ≤ s → s < t → t < 1 → param s = param t →
+    ∃ i, (s, t) = doublePoint i
+  /-- Radius of the pairwise disjoint parameter neighborhoods in which resolutions may differ. -/
+  rad : ℝ
+  rad_pos : 0 < rad
+  rad_disjoint : ∀ i j t,
+    (NearParam (doublePoint i).1 rad t → NearParam (doublePoint j).2 rad t → False) ∧
+    (i ≠ j → NearParam (doublePoint i).1 rad t → NearParam (doublePoint j).1 rad t → False) ∧
+    (i ≠ j → NearParam (doublePoint i).2 rad t → NearParam (doublePoint j).2 rad t → False)
+  /-- The $2^m$ local resolutions of the singular knot. -/
   resolution : (Fin m → Bool) → SmoothKnot
-  /-- Away from the double points, every resolution follows the singular knot. -/
-  resolves : ∀ ε t, (∀ i, t ≠ (doublePoint i).1 ∧ t ≠ (doublePoint i).2) →
+  /-- Outside the small neighborhoods of the double points, every resolution agrees with `param`. -/
+  resolves_outside : ∀ ε t,
+    (∀ i, ¬ NearParam (doublePoint i).1 rad t ∧ ¬ NearParam (doublePoint i).2 rad t) →
     (resolution ε).param t = param t
+  /-- Each resolution depends only on the sign `ε i` inside the neighborhood of double point `i`. -/
+  resolves_local : ∀ ε₁ ε₂ i t, ε₁ i = ε₂ i →
+    (NearParam (doublePoint i).1 rad t ∨ NearParam (doublePoint i).2 rad t) →
+    (resolution ε₁).param t = (resolution ε₂).param t
+  /-- Positive (`false`) and negative (`true`) crossing signs determined by the oriented frame
+  $(v_1, v_2, p_1 - p_2)$ at each double point. -/
+  resolves_sign : ∀ ε i,
+    let n := crossProduct (deriv param (doublePoint i).1) (deriv param (doublePoint i).2)
+    let d := (resolution ε).param (doublePoint i).1 - (resolution ε).param (doublePoint i).2
+    if ε i = false then 0 < inner ℝ n d else inner ℝ n d < 0
+
+/-- View a smooth knot as a singular knot with zero double points. -/
+noncomputable def SmoothKnot.toSingularZero (K : SmoothKnot) : SingularKnot 0 where
+  param := K.param
+  periodic := K.periodic
+  smooth := K.smooth
+  immersion := K.immersion
+  doublePoint := Fin.elim0
+  doublePoint_mem := fun i => Fin.elim0 i
+  doublePoint_eq := fun i => Fin.elim0 i
+  doublePoint_transverse := fun i => Fin.elim0 i
+  doublePoint_disjoint := fun i => Fin.elim0 i
+  only_doublePoints := by
+    intro s t hs hst ht heq
+    obtain ⟨k, hk⟩ := K.injective_period s t heq
+    have hk_lt : (k : ℝ) < 0 := by linarith
+    have hk_gt : (-1 : ℝ) < (k : ℝ) := by linarith
+    have hk1 : k < 0 := by exact_mod_cast hk_lt
+    have hk2 : -1 < k := by exact_mod_cast hk_gt
+    omega
+  rad := 1 / 4
+  rad_pos := by norm_num
+  rad_disjoint := fun i => Fin.elim0 i
+  resolution := fun _ => K
+  resolves_outside := fun _ _ _ => rfl
+  resolves_local := fun _ _ i => Fin.elim0 i
+  resolves_sign := fun _ i => Fin.elim0 i
 
 /-- The alternating resolution sum of a singular knot. -/
 noncomputable def vassilievSum {m : ℕ} (S : SingularKnot m) : Knot →₀ ℚ :=
@@ -276,6 +348,54 @@ noncomputable def knotFiltration : SingularKnotFiltration where
             · simp
           all_goals intros; ring
       simp [hsmul y, hy]
+
+/-- Sanity check: the positive and negative resolutions of any $1$-singular knot have distinct
+parametrizations. -/
+@[category test, AMS 57]
+theorem singularKnot_resolutions_ne_param (S : SingularKnot 1) :
+    (S.resolution (fun _ => false)).param ≠ (S.resolution (fun _ => true)).param := by
+  intro heq
+  have hpos := S.resolves_sign (fun _ => false) 0
+  have hneg := S.resolves_sign (fun _ => true) 0
+  simp only [↓reduceIte, Bool.true_eq_false] at hpos hneg
+  rw [heq] at hpos
+  linarith
+
+/-- Sanity check: a genuine crossing change (the difference between the positive and negative
+resolutions of a $1$-singular knot) lies in the first Vassiliev filtration term. -/
+@[category test, AMS 57]
+theorem crossing_change_mem_vassilievFiltration_one (S : SingularKnot 1) :
+    Finsupp.single (Quotient.mk knotSetoid (S.resolution (fun _ => false))) (1 : ℚ) -
+      Finsupp.single (Quotient.mk knotSetoid (S.resolution (fun _ => true))) (1 : ℚ) ∈
+        vassilievFiltration 1 := by
+  have hsum : vassilievSum S =
+      Finsupp.single (Quotient.mk knotSetoid (S.resolution (fun _ => false))) (1 : ℚ) -
+        Finsupp.single (Quotient.mk knotSetoid (S.resolution (fun _ => true))) (1 : ℚ) := by
+    unfold vassilievSum
+    have huniv : (Finset.univ : Finset (Fin 1 → Bool)) =
+        {fun _ => false, fun _ => true} := by
+      ext f
+      simp only [Finset.mem_univ, Finset.mem_insert, Finset.mem_singleton, true_iff]
+      cases hf : f 0
+      · left; funext i; fin_cases i; exact hf
+      · right; funext i; fin_cases i; exact hf
+    have hne : (fun _ : Fin 1 => false) ≠ (fun _ : Fin 1 => true) := by
+      intro h
+      have := congrFun h 0
+      simp at this
+    rw [huniv, Finset.sum_pair hne]
+    simp [sub_eq_add_neg]
+  have hL : enrichedSum (.zero (S.resolution (fun _ => false)).toSingularZero) =
+      Finsupp.single (Quotient.mk knotSetoid (S.resolution (fun _ => false))) (1 : ℚ) := by
+    simp [enrichedSum, vassilievSum, SmoothKnot.toSingularZero]
+  have hR : enrichedSum (.zero (S.resolution (fun _ => true)).toSingularZero) =
+      Finsupp.single (Quotient.mk knotSetoid (S.resolution (fun _ => true))) (1 : ℚ) := by
+    simp [enrichedSum, vassilievSum, SmoothKnot.toSingularZero]
+  rw [← hsum]
+  exact Submodule.subset_span
+    ⟨.succ S (.zero (S.resolution (fun _ => false)).toSingularZero)
+      (.zero (S.resolution (fun _ => true)).toSingularZero),
+      ⟨trivial, trivial, by rw [hsum, hL, hR]⟩, rfl⟩
 
 /-- The linear extension of a knot invariant to the free vector space on knots. -/
 noncomputable def invariantExtension (F : SingularKnotFiltration) (v : F.Knot → ℚ) :
