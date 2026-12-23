@@ -20,14 +20,14 @@ public import FormalConjecturesUtil
 /-!
 # Less-fortunate numbers and Carpenter's conjecture
 
-Let $P_n = p_n\\#$ be the product of the first $n$ primes (the primorial of the $n$-th prime).
+Let $P_n = p_n\#$ be the product of the first $n$ primes (the primorial of the $n$-th prime).
 Reo Fortune conjectured that if $q$ is the smallest prime greater than $P_n + 1$, then $q - P_n$
 is prime; these differences are the *Fortunate numbers*, and Fortune's conjecture is formalized in
 `FormalConjectures.Wikipedia.FortuneConjecture`.
 
 Paul Carpenter proposed a companion sequence: let $q$ be the greatest prime less than $P_n - 1$,
 and call $P_n - q$ the $n$-th *less-fortunate number* (also *lesser fortunate number*). The
-sequence begins $3, 7, 11, 13, 17, 29, 23, 43, \\dots$. Carpenter conjectured that every
+sequence begins $3, 7, 11, 13, 17, 29, 23, 43, \dots$. Carpenter conjectured that every
 less-fortunate number is prime.
 
 *References:*
@@ -42,7 +42,7 @@ namespace LessFortunateNumber
 open Nat
 
 /-- The product $P_{n+2}$ of the first $n + 2$ primes, i.e. the primorial of the $(n+2)$-nd prime.
-The shift by $2$ ensures $P_{n+2} \\ge 6$, so that there is a prime less than $P_{n+2} - 1$. -/
+The shift by $2$ ensures $P_{n+2} \ge 6$, so that there is a prime less than $P_{n+2} - 1$. -/
 noncomputable def primorialShift (n : ℕ) : ℕ := primorial (Nat.nth Nat.Prime (n + 1))
 
 /-- The greatest prime strictly less than $P_{n+2} - 1$. -/
