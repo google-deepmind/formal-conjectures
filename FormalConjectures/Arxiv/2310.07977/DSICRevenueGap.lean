@@ -25,15 +25,26 @@ The value of a bundle is monotone and subadditive and depends only on its items'
 
 ## References
 
+* Y. Cai and M. Zhao, *Simple Mechanisms for Subadditive Buyers via Duality*,
+  [§1 and Informal Theorem 1](https://arxiv.org/abs/1611.06910), pose the simple-mechanism
+  problem and give a logarithmic approximation for general subadditive values over
+  independent items.
+* P. Dütting, T. Kesselheim, and B. Lucier,
+  [An $O(\log\log m)$ Prophet Inequality for Subadditive Combinatorial Auctions](https://arxiv.org/abs/2004.09784),
+  Theorem I.3, improve the DSIC revenue guarantee.
 * Y. Cai, R. Chen, and J. Wu, *Simultaneous Auctions are Approximately Revenue-Optimal for
-  Subadditive Bidders*, [§1](https://arxiv.org/html/2310.07977#S1) and
+  Subadditive Bidders*, [§1, question (*)](https://arxiv.org/html/2310.07977#S1) and
   [Definition 2.1](https://arxiv.org/html/2310.07977#S2). Their constant-factor result uses
-  Bayes–Nash equilibrium. The question here requires dominant-strategy incentives.
+  Bayes–Nash equilibrium.
 * Y. Cai et al., *Nearly Tight $O(\log\log\log m)$ Prophet Inequalities for Subadditive
   Combinatorial Auctions*,
   [Appendix A.2](https://github.com/google-research/google-research/blob/master/cogentic_research_papers/subadditive_prophet_inequalities/Subadditive_Prophet_Inequalities.pdf#page=27).
   Theorem A.4 gives a growing lower bound on the revenue approximation factor for two
   sequential posted-price families.
+
+The question below weakens the simple dominant-strategy mechanism problem to the comparison
+of optimal revenues over all direct randomized DSIC and BIC mechanisms. It specifies
+finite-support item signals, ex-post participation for DSIC and interim participation for BIC.
 -/
 
 @[expose] public section
