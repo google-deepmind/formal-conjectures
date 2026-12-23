@@ -18,39 +18,31 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# Tribonacci primes
+# OEIS A092836: Tribonacci primes
 
 The *Tribonacci sequence* is defined by $T(0) = T(1) = 0$, $T(2) = 1$ and
 $T(n) = T(n-1) + T(n-2) + T(n-3)$ for $n \ge 3$. It begins
 $0, 0, 1, 1, 2, 4, 7, 13, 24, 44, 81, 149, 274, 504, 927, 1705, \dots$
 
-A *Tribonacci prime* is a Tribonacci number that is prime. The first few are
-$2, 7, 13, 149, \dots$, arising at indices $4, 6, 7, 11, 87, 98, 215, 802, 4202, \dots$.
-As for the Fibonacci primes, it is not known whether there are infinitely many Tribonacci
-primes.
+A *Tribonacci prime* is a Tribonacci number that is prime (`OEIS A092836`). The first few are
+$2, 7, 13, 149, \dots$, arising at indices $4, 6, 7, 11, 87, 98, 215, 802, 4202, \dots$
+(`OEIS A092835`). As for the Fibonacci primes, it is not known whether there are infinitely many
+Tribonacci primes.
 
 *References:*
-- [Wolfram MathWorld, Integer Sequence Primes](https://mathworld.wolfram.com/IntegerSequencePrimes.html)
-- [OEIS A000073](https://oeis.org/A000073)
 - [OEIS A092836](https://oeis.org/A092836)
 - [OEIS A092835](https://oeis.org/A092835)
+- [OEIS A000073](https://oeis.org/A000073)
+- [Wolfram MathWorld, Integer Sequence Primes](https://mathworld.wolfram.com/IntegerSequencePrimes.html)
 - T. D. Noe and J. V. Post, *Primes in Fibonacci n-step and Lucas n-step Sequences*,
   J. Integer Seq. 8 (2005), Article 05.4.4
 -/
 
 @[expose] public section
 
-namespace TribonacciPrime
+open Nat
 
-/--
-The Tribonacci sequence: $T(0) = T(1) = 0$, $T(2) = 1$ and
-$T(n+3) = T(n+2) + T(n+1) + T(n)$.
--/
-def tribonacci : ℕ → ℕ
-  | 0 => 0
-  | 1 => 0
-  | 2 => 1
-  | n + 3 => tribonacci (n + 2) + tribonacci (n + 1) + tribonacci n
+namespace OeisA92836
 
 /-- A *Tribonacci prime* is a prime number that is a Tribonacci number. -/
 def IsTribonacciPrime (p : ℕ) : Prop := p.Prime ∧ ∃ n : ℕ, tribonacci n = p
@@ -58,7 +50,7 @@ def IsTribonacciPrime (p : ℕ) : Prop := p.Prime ∧ ∃ n : ℕ, tribonacci n 
 /--
 **Tribonacci prime problem.** Are there infinitely many Tribonacci primes?
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem infinite_tribonacci_primes : {p : ℕ | IsTribonacciPrime p}.Infinite := by
   sorry
 
@@ -66,7 +58,7 @@ theorem infinite_tribonacci_primes : {p : ℕ | IsTribonacciPrime p}.Infinite :=
 The Tribonacci prime problem, phrased in terms of indices: are there infinitely many $n$ such
 that $T(n)$ is prime?
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem infinite_tribonacci_primes.variant : {n : ℕ | (tribonacci n).Prime}.Infinite := by
   sorry
 
@@ -86,49 +78,6 @@ theorem tribonacci_seven : tribonacci 7 = 13 := rfl
 
 @[category test, AMS 11]
 theorem tribonacci_eleven : tribonacci 11 = 149 := rfl
-
-/-! ### Basic properties -/
-
-/-- The Tribonacci sequence is monotone. -/
-@[category API, AMS 11]
-theorem tribonacci_le_tribonacci_succ (n : ℕ) : tribonacci n ≤ tribonacci (n + 1) := by
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 => decide
-    | 1 => decide
-    | 2 => decide
-    | m + 3 =>
-      have h1 : tribonacci (m + 2) ≤ tribonacci (m + 3) := ih (m + 2) (by omega)
-      have h2 : tribonacci (m + 1) ≤ tribonacci (m + 2) := ih (m + 1) (by omega)
-      have h3 : tribonacci m ≤ tribonacci (m + 1) := ih m (by omega)
-      show tribonacci (m + 3) ≤ tribonacci (m + 4)
-      have e1 : tribonacci (m + 3) = tribonacci (m + 2) + tribonacci (m + 1) + tribonacci m := rfl
-      have e2 : tribonacci (m + 4) =
-        tribonacci (m + 3) + tribonacci (m + 2) + tribonacci (m + 1) := rfl
-      omega
-
-/-- The Tribonacci sequence is monotone. -/
-@[category API, AMS 11]
-theorem tribonacci_mono : Monotone tribonacci :=
-  monotone_nat_of_le_succ tribonacci_le_tribonacci_succ
-
-/-- The Tribonacci sequence grows at least linearly: $n \le T(n)$ for $n \ge 6$. -/
-@[category API, AMS 11]
-theorem le_tribonacci {n : ℕ} (hn : 6 ≤ n) : n ≤ tribonacci n := by
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n, hn with
-    | 6, _ => decide
-    | 7, _ => decide
-    | 8, _ => decide
-    | m + 9, _ =>
-      have h1 := ih (m + 8) (by omega) (by omega)
-      have h2 := ih (m + 7) (by omega) (by omega)
-      have h3 := ih (m + 6) (by omega) (by omega)
-      have e : tribonacci (m + 9) =
-        tribonacci (m + 8) + tribonacci (m + 7) + tribonacci (m + 6) := rfl
-      omega
 
 /-! ### Small Tribonacci primes and non-examples -/
 
@@ -196,4 +145,4 @@ theorem indices_infinite_iff_infinite_tribonacci_primes :
     have := tribonacci_mono (not_lt.mp hle)
     omega
 
-end TribonacciPrime
+end OeisA92836
