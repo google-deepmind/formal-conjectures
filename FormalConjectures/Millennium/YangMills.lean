@@ -172,7 +172,7 @@ this statement: `Imscribing.YangMills.BalabanCoreReduction.clayYangMills_canonic
 derives it, with kernel-checked axioms `[propext, Classical.choice, Quot.sound]`,
 from the analytic estimates bundle `MagneticAnalyticInputs`, which is the
 remaining open input of the reduction. -/
-@[category research open, AMS 81 22, formal_proof using lean4 at
+@[category research open, AMS 22 81, formal_proof using lean4 at
   "https://github.com/umpolungfish/yang-mills-lean4/blob/2cf13466d9a9a6ca3119ba06ee76298e8ed73488/Imscribing/YangMills/BalabanCoreReduction.lean#L377"]
 theorem yangMillsExistenceAndMassGap (N : ℕ) (hN : 2 ≤ N) :
     ∃ (Q : WightmanQFT4D) (Δ : ℝ),
