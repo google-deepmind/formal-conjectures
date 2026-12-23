@@ -20,18 +20,18 @@ public import FormalConjecturesUtil
 /-!
 # Malle's conjecture (weak form)
 
-Let $G le S_n$ be a transitive permutation group of degree $n ge 2$. For each $g in G$, the
-*index* of $g$ is $operatorname{ind}(g) = n - c(g)$, where $c(g)$ is the number of cycles
-(including fixed points) of $g$ on ${1, dots, n}$, and Malle's invariant is
-$$a(G) = min_{g in G setminus {1}} operatorname{ind}(g).$$
+Let $G \le S_n$ be a transitive permutation group of degree $n \ge 2$. For each $g \in G$, the
+*index* of $g$ is $\operatorname{ind}(g) = n - c(g)$, where $c(g)$ is the number of cycles
+(including fixed points) of $g$ on ${1, \dots, n}$, and Malle's invariant is
+$$a(G) = \min_{g \in G \setminus {1}} \operatorname{ind}(g).$$
 
-Let $N(mathbb{Q}, G; X)$ denote the number of isomorphism classes of degree-$n$ number fields
-$K/mathbb{Q}$ whose Galois closure $widetilde{K}/mathbb{Q}$ has Galois group permutation-isomorphic
-to $G le S_n$ and whose discriminant satisfies $|operatorname{disc}(K)| le X$.
+Let $N(\mathbb{Q}, G; X)$ denote the number of isomorphism classes of degree-$n$ number fields
+$K/\mathbb{Q}$ whose Galois closure $\widetilde{K}/\mathbb{Q}$ has Galois group permutation-isomorphic
+to $G \le S_n$ and whose discriminant satisfies $|\operatorname{disc}(K)| \le X$.
 
-The **weak form of Malle's conjecture** asserts that for every $arepsilon > 0$ there exist
+The **weak form of Malle's conjecture** asserts that for every $\varepsilon > 0$ there exist
 constants $c_1, c_2 > 0$ such that for all sufficiently large $X$,
-$$c_1 X^{1/a(G)} le N(mathbb{Q}, G; X) le c_2 X^{1/a(G) + arepsilon}.$$
+$$c_1 X^{1/a(G)} \le N(\mathbb{Q}, G; X) \le c_2 X^{1/a(G) + \varepsilon}.$$
 
 *References:*
 * [Wikipedia](https://en.wikipedia.org/wiki/Malle%27s_conjecture)
@@ -47,18 +47,18 @@ open Filter
 
 namespace MalleConjecture
 
-/-- The index of a permutation $g in S_n$, defined as $n - c(g)$ where $c(g)$ is the number of
-orbits (cycles, including fixed points) of $langle g angle$ acting on $mathrm{Fin}, n$. -/
+/-- The index of a permutation $g \in S_n$, defined as $n - c(g)$ where $c(g)$ is the number of
+orbits (cycles, including fixed points) of $\langle g \rangle$ acting on $\mathrm{Fin}, n$. -/
 noncomputable def permIndex {n : ℕ} (g : Equiv.Perm (Fin n)) : ℕ :=
   n - Nat.card (Quotient (MulAction.orbitRel (Subgroup.zpowers g) (Fin n)))
 
-/-- Malle's $a$-invariant of a subgroup $G le S_n$: the minimum index of a non-identity element
+/-- Malle's $a$-invariant of a subgroup $G \le S_n$: the minimum index of a non-identity element
 of $G$. -/
 noncomputable def malleA {n : ℕ} (G : Subgroup (Equiv.Perm (Fin n))) : ℕ :=
   sInf { k : ℕ | ∃ g ∈ G, g ≠ 1 ∧ permIndex g = k }
 
-/-- Two intermediate fields of $overline{mathbb{Q}}/mathbb{Q}$ are equivalent if they are
-isomorphic as $mathbb{Q}$-algebras. -/
+/-- Two intermediate fields of $\overline{\mathbb{Q}}/\mathbb{Q}$ are equivalent if they are
+isomorphic as $\mathbb{Q}$-algebras. -/
 def fieldIsoSetoid : Setoid (IntermediateField ℚ (AlgebraicClosure ℚ)) where
   r K₁ K₂ := Nonempty (K₁ ≃ₐ[ℚ] K₂)
   iseqv :=
@@ -66,10 +66,10 @@ def fieldIsoSetoid : Setoid (IntermediateField ℚ (AlgebraicClosure ℚ)) where
      fun ⟨e⟩ => ⟨e.symm⟩,
      fun ⟨e₁⟩ ⟨e₂⟩ => ⟨e₁.trans e₂⟩⟩
 
-/-- A finite intermediate field $K subseteq overline{mathbb{Q}}$ has Galois group permutation-isomorphic
-to $G le S_n$ if the Galois group of its normal closure $widetilde{K}/mathbb{Q}$, acting by
-post-composition on the $mathbb{Q}$-algebra embeddings $K hookrightarrow widetilde{K}$, is
-permutation-isomorphic to $G$ acting on $mathrm{Fin}, n$. -/
+/-- A finite intermediate field $K \subseteq \overline{\mathbb{Q}}$ has Galois group permutation-isomorphic
+to $G \le S_n$ if the Galois group of its normal closure $\widetilde{K}/\mathbb{Q}$, acting by
+post-composition on the $\mathbb{Q}$-algebra embeddings $K \hookrightarrow \widetilde{K}$, is
+permutation-isomorphic to $G$ acting on $\mathrm{Fin}, n$. -/
 def HasGaloisGroup {n : ℕ} (K : IntermediateField ℚ (AlgebraicClosure ℚ))
     (G : Subgroup (Equiv.Perm (Fin n))) : Prop :=
   let L := IntermediateField.normalClosure ℚ K (AlgebraicClosure ℚ)
@@ -77,9 +77,9 @@ def HasGaloisGroup {n : ℕ} (K : IntermediateField ℚ (AlgebraicClosure ℚ))
     ∀ (σ : L ≃ₐ[ℚ] L) (φ : K →ₐ[ℚ] L),
       e ((σ : L →ₐ[ℚ] L).comp φ) = (ψ σ : Equiv.Perm (Fin n)) (e φ)
 
-/-- The counting function $N(mathbb{Q}, G; X)$: the number of $mathbb{Q}$-isomorphism classes of
-degree-$n$ number fields $K subseteq overline{mathbb{Q}}$ with Galois group permutation-isomorphic
-to $G le S_n$ and $|operatorname{disc}(K)| le X$. -/
+/-- The counting function $N(\mathbb{Q}, G; X)$: the number of $\mathbb{Q}$-isomorphism classes of
+degree-$n$ number fields $K \subseteq \overline{\mathbb{Q}}$ with Galois group permutation-isomorphic
+to $G \le S_n$ and $|\operatorname{disc}(K)| \le X$. -/
 noncomputable def malleCount {n : ℕ} (G : Subgroup (Equiv.Perm (Fin n))) (X : ℝ) : ℕ :=
   Nat.card { c : Quotient fieldIsoSetoid |
     ∃ (K : IntermediateField ℚ (AlgebraicClosure ℚ)) (_ : NumberField K),
@@ -89,9 +89,9 @@ noncomputable def malleCount {n : ℕ} (G : Subgroup (Equiv.Perm (Fin n))) (X : 
       |(NumberField.discr K : ℝ)| ≤ X }
 
 /-- **Weak Malle's Conjecture** (Malle, 2002).
-For every transitive subgroup $G le S_n$ with $n ge 2$ and every $arepsilon > 0$, there exist
+For every transitive subgroup $G \le S_n$ with $n \ge 2$ and every $\varepsilon > 0$, there exist
 constants $c_1, c_2 > 0$ such that for all sufficiently large $X$,
-$$c_1 X^{1/a(G)} le N(mathbb{Q}, G; X) le c_2 X^{1/a(G) + arepsilon}.$$ -/
+$$c_1 X^{1/a(G)} \le N(\mathbb{Q}, G; X) \le c_2 X^{1/a(G) + \varepsilon}.$$ -/
 @[category research open, AMS 11 12]
 theorem weak_malle_conjecture {n : ℕ} (hn : 2 ≤ n)
     (G : Subgroup (Equiv.Perm (Fin n))) [MulAction.IsPretransitive G (Fin n)] :
@@ -195,8 +195,8 @@ theorem permIndex_swap {n : ℕ} {i j : Fin n} (hij : i ≠ j) :
   have hn : 1 ≤ n := by omega
   omega
 
-/-- For every transitive subgroup $G le S_n$ with $n ge 2$, Malle's invariant satisfies
-$1 le a(G)$. -/
+/-- For every transitive subgroup $G \le S_n$ with $n \ge 2$, Malle's invariant satisfies
+$1 \le a(G)$. -/
 @[category test, AMS 11 12]
 theorem one_le_malleA {n : ℕ} (hn : 2 ≤ n)
     (G : Subgroup (Equiv.Perm (Fin n))) [MulAction.IsPretransitive G (Fin n)] :
@@ -215,7 +215,7 @@ theorem one_le_malleA {n : ℕ} (hn : 2 ≤ n)
     rintro k ⟨g, -, hg, rfl⟩
     exact permIndex_pos_of_ne_one hg)
 
-/-- For the full symmetric group $S_n$ ($n ge 2$), Malle's invariant is $a(S_n) = 1$. -/
+/-- For the full symmetric group $S_n$ ($n \ge 2$), Malle's invariant is $a(S_n) = 1$. -/
 @[category test, AMS 11 12]
 theorem malleA_top {n : ℕ} (hn : 2 ≤ n) :
     malleA (⊤ : Subgroup (Equiv.Perm (Fin n))) = 1 := by
