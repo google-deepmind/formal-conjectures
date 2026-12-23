@@ -178,6 +178,7 @@ public import FormalConjecturesForMathlib.Data.Set.Triplewise
 public import FormalConjecturesForMathlib.Data.TreeSet.Card
 public import FormalConjecturesForMathlib.Data.ZMod.Fp
 public import FormalConjecturesForMathlib.Data.ZMod.PerfectDifferenceSet
+public import FormalConjecturesForMathlib.Dynamics.NewtonianGravity
 public import FormalConjecturesForMathlib.Dynamics.SymbolicDynamics.BlockComplexity
 public import FormalConjecturesForMathlib.Economics.AdditiveAuction
 public import FormalConjecturesForMathlib.Economics.LotteryUtility
