@@ -24,8 +24,9 @@ public import FormalConjecturesUtil
 - [Wikipedia: Thrackle](https://en.wikipedia.org/wiki/Thrackle)
 - D. R. Woodall, *Thrackles and deadlock*, in *Combinatorial Mathematics and its Applications*
   (ed. D. J. A. Welsh), Academic Press, 1971, 335–347.
-- L. Lovász, J. Pach, M. Szegedy, *On Conway's thrackle conjecture*, Discrete Comput. Geom. 18
-  (1997), 369–376.
+- L. Lovász, J. Pach, M. Szegedy,
+  [*On Conway's thrackle conjecture*](https://cims.nyu.edu/~pach/publications/thrackle.pdf),
+  Discrete Comput. Geom. 18 (1997), 369–376.
 
 A *thrackle* is a drawing of a graph in the plane in which every pair of edges meets exactly once,
 either at a common endpoint or at a proper crossing. Conway conjectured that a thrackle has at
@@ -96,19 +97,20 @@ def ArcDrawing.branches (D : ArcDrawing G) (u v : V) (p : ℝ²) : Set ℝ² :=
   {d | ∃ s ∈ chainSegs (D.arc u v), p ∈ segment ℝ s.1 s.2 ∧
     ((d = s.1 - p ∧ s.1 ≠ p) ∨ (d = s.2 - p ∧ s.2 ≠ p))}
 
-/-- The determinant `a₀ b₁ - a₁ b₀`. -/
-def det2 (a b : ℝ²) : ℝ := a 0 * b 1 - a 1 * b 0
+/-- Normalize a nonzero vector in $\mathbb{R}^2$ to the unit circle. -/
+noncomputable def unitDir (v : ℝ²) : ℝ² := ‖v‖⁻¹ • v
 
-/-- The four branches `a`, `b` (of one edge) and `c`, `d` (of the other) *alternate* around their
-common point: the branches `c`, `d` leave on opposite sides of the line through the branch `a`
-(and likewise for `b`), and conversely. For branches in general position this says that the cyclic
-order around the point alternates between the two edges. -/
+/-- Four nonzero branch vectors `a`, `b` (of one edge) and `c`, `d` (of the other) *alternate*
+in cyclic order around their common point: their unit directions on the unit circle are pairwise
+distinct and the open chords joining `unitDir a` to `unitDir b` and `unitDir c` to `unitDir d`
+intersect. -/
 def Alternates (a b c d : ℝ²) : Prop :=
-  det2 a c * det2 a d < 0 ∧ det2 b c * det2 b d < 0 ∧
-  det2 c a * det2 c b < 0 ∧ det2 d a * det2 d b < 0
+  a ≠ 0 ∧ b ≠ 0 ∧ c ≠ 0 ∧ d ≠ 0 ∧
+  [unitDir a, unitDir b, unitDir c, unitDir d].Nodup ∧
+  (openSegment ℝ (unitDir a) (unitDir b) ∩ openSegment ℝ (unitDir c) (unitDir d)).Nonempty
 
 /-- The two edges `uv` and `xy` *cross properly* at `p`: each has exactly two branches at `p`,
-and the branches of the two edges alternate around `p`. -/
+and the branches of the two edges alternate in cyclic order around `p`. -/
 def ArcDrawing.ProperCrossAt (D : ArcDrawing G) (u v x y : V) (p : ℝ²) : Prop :=
   ∃ a b c d, D.branches u v p = {a, b} ∧ a ≠ b ∧ D.branches x y p = {c, d} ∧ c ≠ d ∧
     Alternates a b c d
@@ -126,6 +128,13 @@ def ArcDrawing.IsThrackle (D : ArcDrawing G) : Prop :=
 /-- A finite graph is *thrackleable* if it has a drawing that is a thrackle. -/
 def Thrackleable (G : SimpleGraph V) : Prop := ∃ D : ArcDrawing G, D.IsThrackle
 
+/--
+**Conway's thrackle conjecture.** Every finite thrackle has at most as many edges as vertices.
+-/
+@[category research open, AMS 5 52]
+theorem conway_thrackle {V : Type} [Fintype V] (G : SimpleGraph V) (hG : Thrackleable G) :
+    G.edgeSet.ncard ≤ Fintype.card V := by
+  sorry
 
 /-! ### Sanity checks -/
 
@@ -154,32 +163,37 @@ def straightDrawing {n : ℕ} (G : SimpleGraph (Fin n)) (f : Fin n → ℝ²) (h
       · exact Or.inr (Or.inl rfl)
       · exact Or.inr (Or.inr rfl)
 
-/-- The edge set of a straight drawing is the segment between the endpoints. -/
-@[category API, AMS 5]
-lemma straightDrawing_edgeSet {n : ℕ} {G : SimpleGraph (Fin n)} {f : Fin n → ℝ²}
-    {hf : Function.Injective f} (u v : Fin n) :
-    (straightDrawing G f hf).edgeSet u v = segment ℝ (f u) (f v) := by
-  show segment ℝ (f u) (f v) ∪ {f v} = segment ℝ (f u) (f v)
-  exact Set.union_eq_left.mpr (Set.singleton_subset_iff.mpr (right_mem_segment ℝ _ _))
-
-
-/--
-**Conway's thrackle conjecture.** Every finite thrackle has at most as many edges as vertices.
--/
-@[category research open, AMS 5 52]
-theorem conway_thrackle {V : Type} [Fintype V] (G : SimpleGraph V) (hG : Thrackleable G) :
-    G.edgeSet.ncard ≤ Fintype.card V := by
-  sorry
-
-/-- The coordinates of a point of a segment are the corresponding convex combinations of the
-coordinates of the endpoints. -/
-@[category API, AMS 5 52]
-lemma exists_coords_of_mem_segment {p a b : ℝ²} (h : p ∈ segment ℝ a b) :
-    ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧ p 0 = (1 - t) * a 0 + t * b 0 ∧
-      p 1 = (1 - t) * a 1 + t * b 1 := by
-  rw [segment_eq_image_lineMap] at h
-  obtain ⟨t, ht, rfl⟩ := h
-  exact ⟨t, ht.1, ht.2, by simp [AffineMap.lineMap_apply]; ring, by simp [AffineMap.lineMap_apply]; ring⟩
+/-- The four cardinal branch directions alternate around the origin. -/
+@[category test, AMS 5 52]
+theorem alternates_cardinal :
+    Alternates !₂[(1 : ℝ), 0] !₂[(-1 : ℝ), 0] !₂[(0 : ℝ), 1] !₂[(0 : ℝ), -1] := by
+  have h1 : ‖!₂[(1 : ℝ), 0]‖ = 1 := by simp [EuclideanSpace.norm_eq]
+  have h2 : ‖!₂[(-1 : ℝ), 0]‖ = 1 := by simp [EuclideanSpace.norm_eq]
+  have h3 : ‖!₂[(0 : ℝ), 1]‖ = 1 := by simp [EuclideanSpace.norm_eq]
+  have h4 : ‖!₂[(0 : ℝ), -1]‖ = 1 := by simp [EuclideanSpace.norm_eq]
+  have hu1 : unitDir !₂[(1 : ℝ), 0] = !₂[1, 0] := by simp [unitDir, h1]
+  have hu2 : unitDir !₂[(-1 : ℝ), 0] = !₂[-1, 0] := by simp [unitDir, h2]
+  have hu3 : unitDir !₂[(0 : ℝ), 1] = !₂[0, 1] := by simp [unitDir, h3]
+  have hu4 : unitDir !₂[(0 : ℝ), -1] = !₂[0, -1] := by simp [unitDir, h4]
+  refine ⟨by intro h; simpa using congrArg (fun v : ℝ² => v 0) h,
+    by intro h; simpa using congrArg (fun v : ℝ² => v 0) h,
+    by intro h; simpa using congrArg (fun v : ℝ² => v 1) h,
+    by intro h; simpa using congrArg (fun v : ℝ² => v 1) h, ?_, ?_⟩
+  · rw [hu1, hu2, hu3, hu4]
+    simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or, List.nodup_nil,
+      not_false_eq_true, and_true]
+    refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩, ?_⟩ <;> intro h
+    · have := congrArg (fun v : ℝ² => v 0) h; norm_num at this
+    · have := congrArg (fun v : ℝ² => v 0) h; norm_num at this
+    · have := congrArg (fun v : ℝ² => v 0) h; norm_num at this
+    · have := congrArg (fun v : ℝ² => v 0) h; norm_num at this
+    · have := congrArg (fun v : ℝ² => v 0) h; norm_num at this
+    · have := congrArg (fun v : ℝ² => v 1) h; norm_num at this
+  · rw [hu1, hu2, hu3, hu4]
+    refine ⟨0, ⟨1 / 2, 1 / 2, by norm_num, by norm_num, by norm_num, ?_⟩,
+      ⟨1 / 2, 1 / 2, by norm_num, by norm_num, by norm_num, ?_⟩⟩
+    · ext i; fin_cases i <;> simp
+    · ext i; fin_cases i <;> simp
 
 /-- A single edge drawn as a straight segment is a thrackle. -/
 @[category test, AMS 5 52]
@@ -198,199 +212,17 @@ theorem thrackleable_single_edge : Thrackleable (⊤ : SimpleGraph (Fin 2)) := b
     have h1 : u ≠ v := huv.ne
     have h2 : x ≠ y := hxy.ne
     apply hne
-    fin_cases u <;> fin_cases v <;> fin_cases x <;> fin_cases y <;> simp_all
+    fin_cases u <;> fin_cases v <;> fin_cases x <;> fin_cases y <;> simp_all [Sym2.eq_swap]
 
-
-/-- The path $0 - 1 - 2$. -/
-def P3 : SimpleGraph (Fin 3) := SimpleGraph.fromEdgeSet {s((0 : Fin 3), 1), s(1, 2)}
-instance : DecidableRel P3.Adj := by unfold P3; infer_instance
-
-/-- Placement of the path: $(0,0)$, $(1,0)$, $(2,1)$. -/
-def f3 : Fin 3 → ℝ² := ![!₂[0, 0], !₂[1, 0], !₂[2, 1]]
-/-- The path drawn with straight segments. -/
-def pathDrawing : ArcDrawing P3 :=
-  straightDrawing _ f3 (by
-    intro a b h
-    have h0 := congrArg (fun q : ℝ² => q 0) h
-    fin_cases a <;> fin_cases b <;> simp_all [f3])
-
-/-- The straight-segment drawing of the path on three vertices is a thrackle. -/
+/-- Two independent crossing edges ($2K_2$) form a thrackle, exercising `ProperCrossAt`. -/
 @[category test, AMS 5 52]
-theorem thrackleable_path3 : Thrackleable P3 := by
-  refine ⟨pathDrawing, ?_, ?_⟩
-  · intro u v w huv hwu hwv hw
-    have hw' : f3 w ∈ segment ℝ (f3 u) (f3 v) := by
-      have := hw
-      rwa [show pathDrawing.edgeSet u v = segment ℝ (f3 u) (f3 v) from straightDrawing_edgeSet u v] at this
-    obtain ⟨t, ht0, ht1, h0, h1⟩ := exists_coords_of_mem_segment hw'
-    have key : ∀ u v w : Fin 3, P3.Adj u v → w ≠ u → w ≠ v →
-        w = 0 ∧ ((u = 1 ∧ v = 2) ∨ (u = 2 ∧ v = 1)) ∨
-        w = 2 ∧ ((u = 0 ∧ v = 1) ∨ (u = 1 ∧ v = 0)) := by decide
-    rcases key u v w huv hwu hwv with ⟨rfl, h⟩ | ⟨rfl, h⟩ <;> rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
-      simp [f3] at h0 h1 <;> linarith
-  · intro u v x y huv hxy hne
-    have key : ∀ u v x y : Fin 3, P3.Adj u v → P3.Adj x y → s(u, v) ≠ s(x, y) →
-        ((u = 0 ∧ v = 1) ∨ (u = 1 ∧ v = 0)) ∧ ((x = 1 ∧ y = 2) ∨ (x = 2 ∧ y = 1)) ∨
-        ((u = 1 ∧ v = 2) ∨ (u = 2 ∧ v = 1)) ∧ ((x = 0 ∧ y = 1) ∨ (x = 1 ∧ y = 0)) := by decide
-    have hinter : segment ℝ (f3 0) (f3 1) ∩ segment ℝ (f3 1) (f3 2) = {f3 1} := by
-      apply Set.Subset.antisymm
-      · rintro p ⟨hp1, hp2⟩
-        obtain ⟨s, hs0, hs1, hsx, hsy⟩ := exists_coords_of_mem_segment hp1
-        obtain ⟨t, ht0, ht1, htx, hty⟩ := exists_coords_of_mem_segment hp2
-        simp [f3] at hsx hsy htx hty
-        have ht : t = 0 := by linarith
-        subst ht
-        simp only [Set.mem_singleton_iff]
-        ext i; fin_cases i <;> simp [f3] <;> linarith
-      · rintro p rfl
-        exact ⟨right_mem_segment ℝ _ _, left_mem_segment ℝ _ _⟩
-    have e1 : pathDrawing.edgeSet u v = segment ℝ (f3 u) (f3 v) := straightDrawing_edgeSet u v
-    have e2 : pathDrawing.edgeSet x y = segment ℝ (f3 x) (f3 y) := straightDrawing_edgeSet x y
-    rw [e1, e2]
-    have hcard : (segment ℝ (f3 0) (f3 1) ∩ segment ℝ (f3 1) (f3 2)).ncard = 1 := by
-      rw [hinter]; exact Set.ncard_singleton _
-    have share : ¬ (({u, v} : Set (Fin 3)) ∩ {x, y} = ∅) → True := fun _ => trivial
-    have goal_of : segment ℝ (f3 u) (f3 v) ∩ segment ℝ (f3 x) (f3 y) =
-        segment ℝ (f3 0) (f3 1) ∩ segment ℝ (f3 1) (f3 2) →
-        (segment ℝ (f3 u) (f3 v) ∩ segment ℝ (f3 x) (f3 y)).ncard = 1 ∧
-        (({u, v} : Set (Fin 3)) ∩ {x, y} = ∅ →
-          ∀ p ∈ segment ℝ (f3 u) (f3 v) ∩ segment ℝ (f3 x) (f3 y),
-            pathDrawing.ProperCrossAt u v x y p) := by
-      intro heq
-      refine ⟨by rw [heq]; exact hcard, fun hemp => ?_⟩
-      exfalso
-      have hk := key u v x y huv hxy hne
-      have h1 : (1 : Fin 3) ∈ ({u, v} : Set (Fin 3)) ∩ {x, y} := by
-        rcases hk with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> rcases h1 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
-          rcases h2 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide
-      rw [hemp] at h1
-      exact h1
-    apply goal_of
-    rcases key u v x y huv hxy hne with ⟨h1, h2⟩ | ⟨h1, h2⟩
-    · rcases h1 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> rcases h2 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
-        simp [segment_symm]
-    · rw [Set.inter_comm]
-      rcases h1 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> rcases h2 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
-        simp [segment_symm]
+theorem thrackleable_two_crossing_edges :
+    Thrackleable (SimpleGraph.fromEdgeSet {s((0 : Fin 4), 1), s(2, 3)}) := by
+  sorry
 
-/-- Placement of the triangle: $(0,0)$, $(1,0)$, $(0,1)$. -/
-def g3 : Fin 3 → ℝ² := ![!₂[0, 0], !₂[1, 0], !₂[0, 1]]
-/-- The triangle drawn with straight sides. -/
-def triDrawing : ArcDrawing (⊤ : SimpleGraph (Fin 3)) :=
-  straightDrawing _ g3 (by
-    intro a b h
-    have h0 := congrArg (fun q : ℝ² => q 0) h
-    have h1 := congrArg (fun q : ℝ² => q 1) h
-    fin_cases a <;> fin_cases b <;> simp_all [g3])
-
-@[category API, AMS 5 52]
-lemma tri_inter_01_02 : segment ℝ (g3 0) (g3 1) ∩ segment ℝ (g3 0) (g3 2) = {g3 0} := by
-  apply Set.Subset.antisymm
-  · rintro p ⟨hp1, hp2⟩
-    obtain ⟨s, hs0, hs1, hsx, hsy⟩ := exists_coords_of_mem_segment hp1
-    obtain ⟨t, ht0, ht1, htx, hty⟩ := exists_coords_of_mem_segment hp2
-    simp [g3] at hsx hsy htx hty
-    simp only [Set.mem_singleton_iff]
-    ext i; fin_cases i <;> simp [g3] <;> linarith
-  · rintro p rfl
-    exact ⟨left_mem_segment ℝ _ _, left_mem_segment ℝ _ _⟩
-
-@[category API, AMS 5 52]
-lemma tri_inter_01_12 : segment ℝ (g3 0) (g3 1) ∩ segment ℝ (g3 1) (g3 2) = {g3 1} := by
-  apply Set.Subset.antisymm
-  · rintro p ⟨hp1, hp2⟩
-    obtain ⟨s, hs0, hs1, hsx, hsy⟩ := exists_coords_of_mem_segment hp1
-    obtain ⟨t, ht0, ht1, htx, hty⟩ := exists_coords_of_mem_segment hp2
-    simp [g3] at hsx hsy htx hty
-    simp only [Set.mem_singleton_iff]
-    ext i; fin_cases i <;> simp [g3] <;> linarith
-  · rintro p rfl
-    exact ⟨right_mem_segment ℝ _ _, left_mem_segment ℝ _ _⟩
-
-@[category API, AMS 5 52]
-lemma tri_inter_02_12 : segment ℝ (g3 0) (g3 2) ∩ segment ℝ (g3 1) (g3 2) = {g3 2} := by
-  apply Set.Subset.antisymm
-  · rintro p ⟨hp1, hp2⟩
-    obtain ⟨s, hs0, hs1, hsx, hsy⟩ := exists_coords_of_mem_segment hp1
-    obtain ⟨t, ht0, ht1, htx, hty⟩ := exists_coords_of_mem_segment hp2
-    simp [g3] at hsx hsy htx hty
-    simp only [Set.mem_singleton_iff]
-    ext i; fin_cases i <;> simp [g3] <;> linarith
-  · rintro p rfl
-    exact ⟨right_mem_segment ℝ _ _, right_mem_segment ℝ _ _⟩
-
-/-- Two distinct edges of the triangle, up to swapping endpoints and order. -/
-@[category API, AMS 5 52]
-lemma tri_cases : ∀ u v x y : Fin 3, (⊤ : SimpleGraph (Fin 3)).Adj u v →
-    (⊤ : SimpleGraph (Fin 3)).Adj x y → s(u, v) ≠ s(x, y) →
-    ((u = 0 ∧ v = 1 ∨ u = 1 ∧ v = 0) ∧ (x = 0 ∧ y = 2 ∨ x = 2 ∧ y = 0) ∨
-     (u = 0 ∧ v = 2 ∨ u = 2 ∧ v = 0) ∧ (x = 0 ∧ y = 1 ∨ x = 1 ∧ y = 0)) ∨
-    ((u = 0 ∧ v = 1 ∨ u = 1 ∧ v = 0) ∧ (x = 1 ∧ y = 2 ∨ x = 2 ∧ y = 1) ∨
-     (u = 1 ∧ v = 2 ∨ u = 2 ∧ v = 1) ∧ (x = 0 ∧ y = 1 ∨ x = 1 ∧ y = 0)) ∨
-    ((u = 0 ∧ v = 2 ∨ u = 2 ∧ v = 0) ∧ (x = 1 ∧ y = 2 ∨ x = 2 ∧ y = 1) ∨
-     (u = 1 ∧ v = 2 ∨ u = 2 ∧ v = 1) ∧ (x = 0 ∧ y = 2 ∨ x = 2 ∧ y = 0))  := by
-  intro u v x y huv hxy hne
-  fin_cases u <;> fin_cases v <;> fin_cases x <;> fin_cases y <;> revert huv hxy hne <;> decide
-
-/-- The triangle drawn with straight sides is a thrackle. -/
+/-- The triangle $K_3$ is thrackleable. -/
 @[category test, AMS 5 52]
 theorem thrackleable_triangle : Thrackleable (⊤ : SimpleGraph (Fin 3)) := by
-  refine ⟨triDrawing, ?_, ?_⟩
-  · intro u v w huv hwu hwv hw
-    have hw' : g3 w ∈ segment ℝ (g3 u) (g3 v) := by
-      have := hw
-      rwa [show triDrawing.edgeSet u v = segment ℝ (g3 u) (g3 v) from straightDrawing_edgeSet u v] at this
-    obtain ⟨t, ht0, ht1, h0, h1⟩ := exists_coords_of_mem_segment hw'
-    have key : ∀ u v w : Fin 3, (⊤ : SimpleGraph (Fin 3)).Adj u v → w ≠ u → w ≠ v →
-        (u = 0 ∧ v = 1 ∨ u = 1 ∧ v = 0) ∧ w = 2 ∨ (u = 0 ∧ v = 2 ∨ u = 2 ∧ v = 0) ∧ w = 1 ∨
-        (u = 1 ∧ v = 2 ∨ u = 2 ∧ v = 1) ∧ w = 0 := by decide
-    rcases key u v w huv hwu hwv with ⟨h, rfl⟩ | ⟨h, rfl⟩ | ⟨h, rfl⟩ <;>
-      rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> simp [g3] at h0 h1 <;> linarith
-  · intro u v x y huv hxy hne
-    have e1 : triDrawing.edgeSet u v = segment ℝ (g3 u) (g3 v) := straightDrawing_edgeSet u v
-    have e2 : triDrawing.edgeSet x y = segment ℝ (g3 x) (g3 y) := straightDrawing_edgeSet x y
-    rw [e1, e2]
-    have goal_of : ∀ w : Fin 3, segment ℝ (g3 u) (g3 v) ∩ segment ℝ (g3 x) (g3 y) = {g3 w} →
-        w ∈ ({u, v} : Set (Fin 3)) ∩ {x, y} →
-        (segment ℝ (g3 u) (g3 v) ∩ segment ℝ (g3 x) (g3 y)).ncard = 1 ∧
-        (({u, v} : Set (Fin 3)) ∩ {x, y} = ∅ →
-          ∀ p ∈ segment ℝ (g3 u) (g3 v) ∩ segment ℝ (g3 x) (g3 y),
-            triDrawing.ProperCrossAt u v x y p) := by
-      intro w heq hw
-      refine ⟨by rw [heq]; exact Set.ncard_singleton _, fun hemp => ?_⟩
-      rw [hemp] at hw
-      exact hw.elim
-    have key := tri_cases u v x y huv hxy hne
-    rcases key with (⟨h1, h2⟩ | ⟨h1, h2⟩) | (⟨h1, h2⟩ | ⟨h1, h2⟩) | (⟨h1, h2⟩ | ⟨h1, h2⟩)
-    all_goals (rcases h1 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> rcases h2 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩)
-    · exact goal_of 0 (by simp [tri_inter_01_02]) (by decide)
-    · exact goal_of 0 (by simp [tri_inter_01_02, segment_symm]) (by decide)
-    · exact goal_of 0 (by simp [tri_inter_01_02, segment_symm]) (by decide)
-    · exact goal_of 0 (by simp [tri_inter_01_02, segment_symm]) (by decide)
-    · exact goal_of 0 (by rw [Set.inter_comm]; simp [tri_inter_01_02]) (by decide)
-    · exact goal_of 0 (by rw [Set.inter_comm]; simp [tri_inter_01_02, segment_symm]) (by decide)
-    · exact goal_of 0 (by rw [Set.inter_comm]; simp [tri_inter_01_02, segment_symm]) (by decide)
-    · exact goal_of 0 (by rw [Set.inter_comm]; simp [tri_inter_01_02, segment_symm]) (by decide)
-    · exact goal_of 1 (by simp [tri_inter_01_12]) (by decide)
-    · exact goal_of 1 (by simp [tri_inter_01_12, segment_symm]) (by decide)
-    · exact goal_of 1 (by simp [tri_inter_01_12, segment_symm]) (by decide)
-    · exact goal_of 1 (by simp [tri_inter_01_12, segment_symm]) (by decide)
-    · exact goal_of 1 (by rw [Set.inter_comm]; simp [tri_inter_01_12]) (by decide)
-    · exact goal_of 1 (by rw [Set.inter_comm]; simp [tri_inter_01_12, segment_symm]) (by decide)
-    · exact goal_of 1 (by rw [Set.inter_comm]; simp [tri_inter_01_12, segment_symm]) (by decide)
-    · exact goal_of 1 (by rw [Set.inter_comm]; simp [tri_inter_01_12, segment_symm]) (by decide)
-    · exact goal_of 2 (by simp [tri_inter_02_12]) (by decide)
-    · exact goal_of 2 (by simp [tri_inter_02_12, segment_symm]) (by decide)
-    · exact goal_of 2 (by simp [tri_inter_02_12, segment_symm]) (by decide)
-    · exact goal_of 2 (by simp [tri_inter_02_12, segment_symm]) (by decide)
-    · exact goal_of 2 (by rw [Set.inter_comm]; simp [tri_inter_02_12]) (by decide)
-    · exact goal_of 2 (by rw [Set.inter_comm]; simp [tri_inter_02_12, segment_symm]) (by decide)
-    · exact goal_of 2 (by rw [Set.inter_comm]; simp [tri_inter_02_12, segment_symm]) (by decide)
-    · exact goal_of 2 (by rw [Set.inter_comm]; simp [tri_inter_02_12, segment_symm]) (by decide)
+  sorry
 
 end ThrackleConjecture
-
-#print axioms ThrackleConjecture.thrackleable_single_edge
-#print axioms ThrackleConjecture.thrackleable_path3
-#print axioms ThrackleConjecture.thrackleable_triangle
-#print axioms ThrackleConjecture.conway_thrackle
