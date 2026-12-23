@@ -83,4 +83,37 @@ theorem erdos_696 :
       {n : ℕ | (h n : ℝ) > 0 ∧ (H n : ℝ) / (h n : ℝ) > M}.HasDensity 1 := by
   sorry
 
+/-- The $k$-fold natural logarithm of $x$. -/
+noncomputable def iteratedLog : ℕ → ℝ → ℝ
+  | 0, x => x
+  | k + 1, x => Real.log (iteratedLog k x)
+
+/-- The least number of logarithms needed to reach $e$ or below, with default $0$. -/
+noncomputable def logStar (x : ℝ) : ℕ := by
+  classical
+  exact if h : ∃ k : ℕ, iteratedLog k x ≤ Real.exp 1 then Nat.find h else 0
+
+/--
+Estimate $h(n)$ and $H(n)$.
+
+For almost all $n$, the prime and divisor chains have lengths asymptotic to
+$\frac{1}{2}\log_* n$ and $\log_* n$, respectively. Rahil Banthia completed David Turturean's
+formalization and transferred the estimates to the chain definitions above.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000053&version=1"]
+theorem erdos_696.variants.normal_orders :
+    ∀ ε : ℝ, 0 < ε →
+      {n : ℕ | |(h n : ℝ) - (logStar n : ℝ) / 2| ≤ ε * (logStar n : ℝ) ∧
+        |(H n : ℝ) - (logStar n : ℝ)| ≤ ε * (logStar n : ℝ)}.HasDensity 1 := by
+  sorry
+
+/-- The ratio $H(n)/h(n)$ tends to $2$ in natural density, by the same formalization. -/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000053&version=1"]
+theorem erdos_696.variants.ratio_limit :
+    ∀ ε : ℝ, 0 < ε →
+      {n : ℕ | (h n : ℝ) > 0 ∧ |(H n : ℝ) / (h n : ℝ) - 2| < ε}.HasDensity 1 := by
+  sorry
+
 end Erdos696
