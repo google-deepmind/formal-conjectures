@@ -25,6 +25,9 @@ public import FormalConjecturesUtil
   Comm. Pure Appl. Math. **11** (1958), 1–21.
 * [Zil02] B. Zilber, *Exponential sums equations and the Schanuel conjecture*,
   J. London Math. Soc. (2) **65** (2002), 27–44.
+* [DMT14] P. D'Aquino, A. Macintyre and G. Terzo, *From Schanuel's conjecture to Shapiro's
+  conjecture*, Comment. Math. Helv. **89** (2014), 597–627.
+  [doi:10.4171/CMH/328](https://doi.org/10.4171/CMH/328)
 * [DE26] P. D'Aquino and S. Eterović, *Revisiting the conjectures of Shapiro and Schanuel*,
   [arXiv:2611.11404](https://arxiv.org/abs/2611.11404) (2026).
 
@@ -36,8 +39,9 @@ complex exponential sums (where the coefficients $P_i$ are constants).
 
 Shapiro (1958) conjectured that if two nonzero exponential polynomials have infinitely many
 common zeros in $\mathbb{C}$, then they share a common exponential-polynomial factor with
-infinitely many zeros (equivalently, an entire transcendental exponential-polynomial factor).
-Zilber (2002) proved the exponential-sum case conditionally on Schanuel's conjecture, and
+infinitely many zeros.
+D'Aquino, Macintyre and Terzo (2014, Theorem 5.7) proved the exponential-sum case conditionally
+on Schanuel's conjecture, and
 D'Aquino and Eterović (2026) extended this conditional proof to all exponential polynomials
 in $\mathcal{E}_p(\mathbb{C})$. Both forms remain unconditionally open.
 -/
@@ -148,7 +152,7 @@ theorem shapiro_conjecture (f g : ℂ → ℂ) (hf : IsExpPoly f) (hg : IsExpPol
   sorry
 
 /--
-**Shapiro's Conjecture for Exponential Sums** ([Sha58]; [Zil02]).
+**Shapiro's Conjecture for Exponential Sums** ([Sha58]; [DMT14], Theorem 5.7).
 
 If two nonzero complex exponential sums `f, g ∈ ℰ_s(ℂ)` have infinitely many common zeros in
 `ℂ`, then they share a common exponential-sum factor `h ∈ ℰ_s(ℂ)` with infinitely many zeros.
