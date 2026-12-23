@@ -54,12 +54,6 @@ open SimpleGraph
 
 variable {V : Type*} [Fintype V]
 
-/-- The weighted degree of a vertex `v` under an edge weighting `w`: the sum of the weights of
-the edges incident to `v`. -/
-@[category API, AMS 5]
-def weightedDegree (G : SimpleGraph V) [DecidableRel G.Adj] (w : Sym2 V → ℕ) (v : V) : ℕ :=
-  ∑ e ∈ G.incidenceFinset v, w e
-
 /-- An edge weighting `w` of `G` with weights in $\{1, \dots, k\}$ is *irregular* if the
 weighted degrees of all vertices are pairwise distinct. -/
 @[category API, AMS 5]
@@ -67,11 +61,12 @@ def IsIrregularWeighting (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ) (w :
     Prop :=
   (∀ e ∈ G.edgeFinset, 1 ≤ w e ∧ w e ≤ k) ∧ Function.Injective (weightedDegree G w)
 
-/-- The *irregularity strength* $s(G)$: the least $k$ admitting an irregular weighting of the
-edges of $G$ with weights in $\{1, \dots, k\}$. (If no such weighting exists this is $0$.) -/
+/-- The *irregularity strength* $s(G)$: the least positive integer $k$ admitting an irregular
+weighting of the edges of $G$ with weights in $\{1, \dots, k\}$. (If no such weighting exists
+this is $0$.) -/
 @[category API, AMS 5]
 noncomputable def irregularityStrength (G : SimpleGraph V) [DecidableRel G.Adj] : ℕ :=
-  sInf {k | ∃ w : Sym2 V → ℕ, IsIrregularWeighting G k w}
+  sInf {k | 0 < k ∧ ∃ w : Sym2 V → ℕ, IsIrregularWeighting G k w}
 
 /--
 **The Faudree–Lehel conjecture (1987).** There is an absolute constant $C$ such that
@@ -91,11 +86,11 @@ theorem IsIrregularWeighting.mono {G : SimpleGraph V} [DecidableRel G.Adj] {k k'
     IsIrregularWeighting G k' w :=
   ⟨fun e he => ⟨(h.1 e he).1, (h.1 e he).2.trans hk⟩, h.2⟩
 
-/-- If $G$ has an irregular weighting with weights at most $k$, then $s(G) \le k$. -/
+/-- If $G$ has an irregular weighting with positive bound $k$, then $s(G) \le k$. -/
 @[category API, AMS 5]
 theorem irregularityStrength_le {G : SimpleGraph V} [DecidableRel G.Adj] {k : ℕ}
-    {w : Sym2 V → ℕ} (h : IsIrregularWeighting G k w) : irregularityStrength G ≤ k :=
-  Nat.sInf_le ⟨w, h⟩
+    {w : Sym2 V → ℕ} (hk : 0 < k) (h : IsIrregularWeighting G k w) : irregularityStrength G ≤ k :=
+  Nat.sInf_le ⟨hk, w, h⟩
 
 /-- The path $0 - 1 - 2$. -/
 def path3 : SimpleGraph (Fin 3) := SimpleGraph.fromEdgeSet {s(0, 1), s(1, 2)}
@@ -116,7 +111,7 @@ theorem not_injective_weightedDegree_path3 :
 $1, 3, 2$. So $s(P_3) \le 2$. -/
 @[category test, AMS 5]
 theorem irregularityStrength_path3_le_two : irregularityStrength path3 ≤ 2 := by
-  refine irregularityStrength_le (w := Sym2.lift ⟨fun u v => max u.val v.val, fun u v =>
+  refine irregularityStrength_le (by decide) (w := Sym2.lift ⟨fun u v => max u.val v.val, fun u v =>
     max_comm u.val v.val⟩) ⟨?_, ?_⟩ <;> decide
 
 /-- The weighting of the edges of $K_3$ that labels them $1, 2, 3$. -/
@@ -135,23 +130,24 @@ $3, 4, 5$, so $s(K_3) \le 3$. -/
 @[category test, AMS 5]
 theorem irregularityStrength_completeGraph_three_le_three :
     irregularityStrength (⊤ : SimpleGraph (Fin 3)) ≤ 3 :=
-  irregularityStrength_le isIrregularWeighting_weightsK3
+  irregularityStrength_le (by decide) isIrregularWeighting_weightsK3
 
 /-- A triangle has only three edges, so any weighting of $K_3$ with weights in $\{1, 2\}$ gives
-two edges the same weight, and then the common vertex of those two edges and the opposite vertex
-have equal weighted degrees. Hence no such weighting is irregular, and $s(K_3) \ge 3$. -/
+two edges the same weight; the two non-common endpoints of those two edges then receive equal
+weighted degrees, since both also receive the weight of the third edge. Hence no such weighting
+is irregular, and $s(K_3) \ge 3$. -/
 @[category test, AMS 5]
 theorem three_le_irregularityStrength_completeGraph_three :
     3 ≤ irregularityStrength (⊤ : SimpleGraph (Fin 3)) := by
   by_contra hlt
   push Not at hlt
-  obtain ⟨w, hw, hinj⟩ := Nat.sInf_mem (s := {k | ∃ w : Sym2 (Fin 3) → ℕ,
-      IsIrregularWeighting (⊤ : SimpleGraph (Fin 3)) k w}) ⟨3, weightsK3, isIrregularWeighting_weightsK3⟩
+  obtain ⟨_, w, hw, hinj⟩ := Nat.sInf_mem (s := {k | 0 < k ∧ ∃ w : Sym2 (Fin 3) → ℕ,
+      IsIrregularWeighting (⊤ : SimpleGraph (Fin 3)) k w}) ⟨3, by decide, weightsK3, isIrregularWeighting_weightsK3⟩
   have hk : irregularityStrength (⊤ : SimpleGraph (Fin 3)) < 3 := hlt
   have hb : ∀ a b : Fin 3, a ≠ b → 1 ≤ w s(a, b) ∧ w s(a, b) ≤ 2 := by
     intro a b hab
     have := hw _ (by simp [hab] : s(a, b) ∈ (⊤ : SimpleGraph (Fin 3)).edgeFinset)
-    have hk' : sInf {k | ∃ w : Sym2 (Fin 3) → ℕ,
+    have hk' : sInf {k | 0 < k ∧ ∃ w : Sym2 (Fin 3) → ℕ,
         IsIrregularWeighting (⊤ : SimpleGraph (Fin 3)) k w} < 3 := hk
     omega
   have hd : ∀ a b c : Fin 3, a ≠ b → a ≠ c → b ≠ c →
