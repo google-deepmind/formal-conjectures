@@ -29,9 +29,11 @@ The conjecture is proved when the filling is a disk, and for orientable fillings
 remains open for orientable surfaces of genus at least $2$.
 
 *References:*
-* M. Gromov, *Filling Riemannian manifolds*, J. Differential Geom. **18** (1983), 1–147.
-* V. Bangert, C. Croke, S. Ivanov, and M. Katz, *Filling area conjecture and ovalless real
-  hyperelliptic surfaces*, Geom. Funct. Anal. **15** (2005), 577–597.
+* M. Gromov, [*Filling Riemannian manifolds*](https://www.ihes.fr/~gromov/wp/site/wp-content/uploads/2018/08/fillingRiemannianManifolds.pdf#page=13),
+  §2.2, J. Differential Geom. **18** (1983), 1–147.
+* V. Bangert, C. Croke, S. Ivanov, and M. Katz,
+  [*Filling area conjecture and ovalless real hyperelliptic surfaces*](https://arxiv.org/abs/math/0405583),
+  Geom. Funct. Anal. **15** (2005), 577–597.
 -/
 
 @[expose] public section
@@ -78,18 +80,25 @@ noncomputable def intrinsicDist {N : ℕ} (M : Set (EN N)) (x y : EN N) : ℝ≥
 /-- A half-plane chart on a subset of Euclidean space. The boundary is the locus where the first
 coordinate vanishes. -/
 structure HalfPlaneChart (N : ℕ) (M : Set (EN N)) where
-  /-- The chart domain, open in the subspace topology of `M`. -/
+  /-- The chart domain, relatively open in `M`. -/
   source : Set (EN N)
   source_subset : source ⊆ M
+  source_open : ∃ U : Set (EN N), IsOpen U ∧ source = U ∩ M
+  /-- The chart image, relatively open in the closed half-plane `{u | 0 ≤ u 0}`. -/
+  target : Set R2
+  target_subset : target ⊆ {u : R2 | 0 ≤ u 0}
+  target_open : ∃ V : Set R2, IsOpen V ∧ target = V ∩ {u : R2 | 0 ≤ u 0}
   /-- The chart map into the closed half-plane. -/
   toFun : EN N → R2
   /-- The inverse chart. -/
   invFun : R2 → EN N
+  mapsTo_toFun : MapsTo toFun source target
+  mapsTo_invFun : MapsTo invFun target source
   continuous_toFun : ContinuousOn toFun source
-  continuous_invFun : ContinuousOn invFun {u | 0 ≤ u 0}
+  continuous_invFun : ContinuousOn invFun target
   left_inv : ∀ x ∈ source, invFun (toFun x) = x
-  right_inv : ∀ u, 0 ≤ u 0 → u ∈ toFun '' source → toFun (invFun u) = u
-  smooth_invFun : ContDiffOn ℝ (⊤ : WithTop ℕ∞) invFun {u | 0 ≤ u 0}
+  right_inv : ∀ u ∈ target, toFun (invFun u) = u
+  smooth_invFun : ContDiffOn ℝ (⊤ : WithTop ℕ∞) invFun target
 
 /-- The Jacobian determinant of a planar transition map. -/
 noncomputable def transitionDet (τ : R2 → R2) (u : R2) : ℝ :=
@@ -107,12 +116,15 @@ structure IsometricFilling where
   /-- A finite atlas of half-plane charts. -/
   charts : List (HalfPlaneChart N carrier)
   covers : ∀ x ∈ carrier, ∃ c ∈ charts, x ∈ c.source
+  /-- Transition maps are smooth on chart overlaps. -/
+  smooth_transition : ∀ c ∈ charts, ∀ d ∈ charts,
+    ContDiffOn ℝ (⊤ : WithTop ℕ∞) (d.toFun ∘ c.invFun) (c.target ∩ c.invFun ⁻¹' d.source)
   /-- Transition maps have positive Jacobian determinant, so the atlas is oriented. -/
-  oriented : ∀ c ∈ charts, ∀ d ∈ charts, ∀ u,
-    0 ≤ u 0 → c.invFun u ∈ d.source →
+  oriented : ∀ c ∈ charts, ∀ d ∈ charts, ∀ u ∈ c.target,
+    c.invFun u ∈ d.source →
       0 < transitionDet (d.toFun ∘ c.invFun) u
-  /-- Chart inverses are immersions. -/
-  immersion : ∀ c ∈ charts, ∀ u, 0 ≤ u 0 →
+  /-- Chart inverses are immersions on chart targets. -/
+  immersion : ∀ c ∈ charts, ∀ u ∈ c.target,
     Function.Injective (fderiv ℝ c.invFun u)
   /-- The boundary inclusion of the unit circle. -/
   boundary : R2 → EN N
@@ -126,9 +138,9 @@ structure IsometricFilling where
   isometric : ∀ p q, OnCircle p → OnCircle q →
     intrinsicDist carrier (boundary p) (boundary q) = ENNReal.ofReal (circleDist p q)
 
-/-- The two-dimensional Hausdorff area of a filling. -/
+/-- The two-dimensional Euclidean Hausdorff (Riemannian) area of a filling. -/
 noncomputable def fillingArea (F : IsometricFilling) : ℝ≥0∞ :=
-  μH[2] F.carrier
+  μHE[2] F.carrier
 
 /--
 **Gromov's filling area conjecture.**
@@ -455,5 +467,13 @@ theorem flatDisk_not_isometric :
   have h2 : ENNReal.ofReal 2 = 2 := by norm_num
   rw [← h2]
   exact ne_of_lt ((ENNReal.ofReal_lt_ofReal_iff Real.pi_pos).2 hlt)
+
+/-- The upper unit hemisphere in $\mathbb{R}^3$ is an isometric filling of the unit circle. -/
+@[category test, AMS 53]
+theorem exists_isometricFilling_hemisphere :
+    ∃ F : IsometricFilling,
+      ∃ e : EN F.N ≃ₗᵢ[ℝ] EN 3,
+        e '' F.carrier = {p : EN 3 | ‖p‖ = 1 ∧ 0 ≤ p 2} := by
+  sorry
 
 end GromovFillingAreaConjecture
