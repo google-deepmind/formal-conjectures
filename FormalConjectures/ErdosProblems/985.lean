@@ -41,7 +41,7 @@ least prime primitive root modulo $p$ is less than $\sqrt{p} - 2$ for every prim
 Riemann Hypothesis is proved [Al26].
 -/
 @[category research solved, question, AMS 11]
-theorem erdos_985 : ∀ᵉ (p : ℕ) (hp_prime : p.Prime) (hp_nontrivial : p ≠ 2),
+theorem erdos_985 : ∀ p : ℕ, ∀ hp_prime : p.Prime, ∀ hp_nontrivial : p ≠ 2,
     ∃ q, q.Prime ∧ q < p ∧ orderOf (q : ZMod p) = p - 1 := by
   sorry
 

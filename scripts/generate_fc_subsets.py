@@ -90,7 +90,7 @@ def main():
         print(f"Error: {json_path} not found. Run from the repo root.", file=sys.stderr)
         sys.exit(1)
 
-    with open(json_path) as f:
+    with open(json_path, encoding="utf-8") as f:
         data = json.load(f)
 
     problems = data["problems"]
@@ -160,9 +160,9 @@ open Lean Meta ProblemAttributes in
     open_path = os.path.join(out_dir, f"{open_name}.lean")
     solved_path = os.path.join(out_dir, f"{solved_name}.lean")
 
-    with open(open_path, "w") as f:
+    with open(open_path, "w", encoding="utf-8") as f:
         f.write(open_content)
-    with open(solved_path, "w") as f:
+    with open(solved_path, "w", encoding="utf-8") as f:
         f.write(solved_content)
 
     open_modules = len(set(p["module"] for p in open_sample))
