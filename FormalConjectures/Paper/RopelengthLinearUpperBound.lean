@@ -37,18 +37,19 @@ The linear bound remains open.
 
 @[expose] public section
 
-open scoped Real
+open scoped Real ENNReal
 
 namespace RopelengthLinearUpperBound
 
 /-- Ambient Euclidean space. -/
 abbrev R3 := EuclideanSpace ℝ (Fin 3)
 
-/-- A tame knot: a smooth embedded circle in $\mathbb{R}^3$. -/
+/-- A tame knot: a $C^2$ embedded circle in $\mathbb{R}^3$. The $C^2$ regularity ensures that
+every tame knot has positive reach, hence positive thickness. -/
 structure TameKnot where
   param : ℝ → R3
   periodic : Function.Periodic param (2 * π)
-  smooth : ContDiff ℝ 1 param
+  smooth : ContDiff ℝ 2 param
   immersion : ∀ t, deriv param t ≠ 0
   injective_period : ∀ s t, param s = param t → ∃ k : ℤ, s = t + k * (2 * π)
 
@@ -184,9 +185,12 @@ noncomputable def thickness (K : TameKnot) : ℝ :=
 noncomputable def curveRopelength (K : TameKnot) : ℝ :=
   curveLength K / thickness K
 
-/-- Ropelength of a knot is the infimum of curve ropelengths over representatives. -/
-noncomputable def ropelength (K : Knot) : ℝ :=
-  sInf {L | ∃ T : TameKnot, Quotient.mk knotSetoid T = K ∧ curveRopelength T = L}
+/-- Ropelength of a knot is the infimum of curve ropelengths over its representatives of positive
+thickness. It takes values in $\mathbb{R}_{\ge 0} \cup \{\infty\}$, so that the infimum of an
+empty set is $\infty$ rather than the junk value $0$ of the real infimum. -/
+noncomputable def ropelength (K : Knot) : ℝ≥0∞ :=
+  sInf {L : ℝ≥0∞ | ∃ T : TameKnot, Quotient.mk knotSetoid T = K ∧ 0 < thickness T ∧
+    L = ENNReal.ofReal (curveRopelength T)}
 
 /-- Orthogonal projection along a nonzero direction. -/
 noncomputable def project (v : R3) (x : R3) : R3 :=
@@ -227,7 +231,7 @@ $L(K) \le C \cdot \operatorname{Cr}(K)$.
 @[category research open, AMS 57]
 theorem ropelength_linear_upper_bound :
     ∃ C : ℝ, 0 < C ∧ ∀ K : Knot, 1 ≤ crossingNumber K →
-      ropelength K ≤ C * crossingNumber K := by
+      ropelength K ≤ ENNReal.ofReal (C * crossingNumber K) := by
   sorry
 
 /-- Thickness is nonnegative. -/
