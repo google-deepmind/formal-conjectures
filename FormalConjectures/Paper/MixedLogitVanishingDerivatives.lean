@@ -54,4 +54,27 @@ theorem unique_vanishing_order (x : ℝ) (hx : x ∈ Set.Ioo (0 : ℝ) (1 / 2))
     (hnx : Polynomial.aeval x (Polynomial.sigmoidDerivPoly n) = 0) : m = n := by
   sorry
 
+/-- Equivalence with the original analytic form of the conjecture for
+$g_A(c)=e^c/(A+e^c)$, $A>1$. -/
+@[category API, AMS 12 26]
+theorem unique_vanishing_order_iff_analytic :
+    (∀ (x : ℝ), x ∈ Set.Ioo (0 : ℝ) (1 / 2) → ∀ (m n : ℕ), 1 ≤ m → 1 ≤ n →
+      Polynomial.aeval x (Polynomial.sigmoidDerivPoly m) = 0 →
+      Polynomial.aeval x (Polynomial.sigmoidDerivPoly n) = 0 → m = n) ↔
+    (∀ (A : ℝ), 1 < A → ∀ (m n : ℕ), 1 ≤ m → 1 ≤ n →
+      iteratedDeriv m (fun c ↦ Real.exp c / (A + Real.exp c)) 0 = 0 →
+      iteratedDeriv n (fun c ↦ Real.exp c / (A + Real.exp c)) 0 = 0 → m = n) := by
+  constructor
+  · intro h A hA m n hm hn hmx hnx
+    have hA₀ : 0 < A := by linarith
+    apply h _ (Real.one_div_one_add_mem_Ioo hA) m n hm hn
+    · simpa only [Real.iteratedDeriv_exp_div m hA₀] using hmx
+    · simpa only [Real.iteratedDeriv_exp_div n hA₀] using hnx
+  · intro h x hx m n hm hn hmx hnx
+    obtain ⟨A, hA, heq⟩ := Real.exists_one_div_one_add_eq hx
+    have hA₀ : 0 < A := by linarith
+    apply h A hA m n hm hn
+    · rwa [Real.iteratedDeriv_exp_div m hA₀, heq]
+    · rwa [Real.iteratedDeriv_exp_div n hA₀, heq]
+
 end MixedLogitVanishingDerivatives

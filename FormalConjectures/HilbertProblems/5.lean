@@ -142,7 +142,8 @@ Lie group.
 
 The input `ChartedSpace` supplies only a topological atlas. The compatible analytic atlas and
 analytic group operations belong to the output `LieGroupPresentation`. -/
-@[category research solved, AMS 22 57]
+@[category research solved, AMS 22 57, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000081"]
 theorem hilbert_fifth_problem
     [IsTopologicalGroup G] [T2Space G]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) G] :

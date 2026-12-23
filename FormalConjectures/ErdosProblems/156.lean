@@ -44,9 +44,12 @@ noncomputable def minMaximalSidonSet (N : ℕ) : ℕ :=
 /--
 Does there exist a maximal Sidon set $A\subset \{1,\ldots,N\}$ of size $O(N^{1/3})$?
 
-A question of Erdős, Sárközy, and Sós [ESS94].
+A question of Erdős, Sárközy, and Sós [ESS94], answered affirmatively by Howe, Huffman, Kohlmeyer,
+and Kruer ([Theorem 1.1](https://hexagonmath.org/pdf/2611.00767v1#page=1)), who established an
+$O(N^{1/3})$ bound for inclusion-maximal Sidon subsets of $\{1,\ldots,N\}$.
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000019&version=1"]
 theorem erdos_156 :
     (fun N ↦ (minMaximalSidonSet N : ℝ)) =O[atTop] (fun N ↦ (N : ℝ) ^ (1 / 3 : ℝ)) := by
   sorry

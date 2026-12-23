@@ -151,7 +151,8 @@ theorem borsuk_conjecture.four : BorsukConjecture 4 := by
 points can be partitioned into $9$ sets of strictly smaller diameter. Proved by Lassak [La82],
 who showed more generally that $2^{n-1} + 1$ parts suffice in $\mathbb{R}^n$.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000057"]
 theorem borsuk_conjecture.four.nine_parts (s : Set (ℝ^4)) (hs : IsBounded s)
     (hs' : s.Nontrivial) : HasBorsukCover 9 s := by
   sorry
@@ -167,12 +168,24 @@ theorem borsuk_conjecture.four.eight_parts (s : Set (ℝ^4)) (hs : IsBounded s)
     (hs' : s.Nontrivial) : HasBorsukCover 8 s := by
   sorry
 
-/-- **Borsuk's conjecture** holds vacuously in dimension $0$: the space is a single point. -/
-@[category test, AMS 52,
-  formal_proof using formal_conjectures at
-    "https://github.com/mo271/formal-conjectures/blob/07a6d25f07ba0e16a916be14e9830c36cfcb9777/FormalConjectures/Wikipedia/BorsukConjecture.lean#L118"]
-theorem borsuk_conjecture.zero : BorsukConjecture 0 := by
+/--
+**Partial result in dimension $8$**: every bounded subset of $\mathbb{R}^8$ with at least two
+points can be partitioned into $86$ sets of strictly smaller diameter. This improves Lassak's
+bound of $129$ [La82] and Tolmachev's bound of $89$
+([arXiv:2611.16775](https://arxiv.org/abs/2611.16775)); the linked Lean 4 proof (accompanying
+[hexagon:2612.00805v1](https://hexagonmath.org/2612.00805v1)) establishes a uniform
+squared-diameter contraction factor of $\frac{599677}{600000}$.
+-/
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000012&version=1"]
+theorem borsuk_conjecture.eight.eighty_six_parts (s : Set (ℝ^8)) (hs : IsBounded s)
+    (hs' : s.Nontrivial) : HasBorsukCover 86 s := by
   sorry
+
+/-- **Borsuk's conjecture** holds vacuously in dimension $0$: the space is a single point. -/
+@[category test, AMS 52]
+theorem borsuk_conjecture.zero : BorsukConjecture 0 := fun _ _ hs =>
+  (hs.not_subsingleton Set.subsingleton_of_subsingleton).elim
 
 /--
 **Borsuk's conjecture** in dimension $1$: a bounded set of reals with at least two points

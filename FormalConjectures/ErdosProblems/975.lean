@@ -77,7 +77,7 @@ theorem erdos_975.variants.lower_bound (f : ℤ[X]) (hf : Irreducible f) (hfdeg 
 
 -- The constant is only known in terms of Hurwitz class numbers, which are not yet formalized
 -- (see the `TODO` below), so the answer stays a placeholder.
-def erdos_975.variants.quadratic.answer : ℝ := sorry
+def erdos_975.variants.quadratic.answer (f : ℤ[X]) : ℝ := sorry
 
 /--
 When $f$ is an irreducible quadratic polynomial, the question is answered first by Hooley [Ho63].
@@ -89,7 +89,7 @@ TODO: formalize Hurwitz class numbers and the expression of the constant in term
 @[category research solved, question value, AMS 11]
 theorem erdos_975.variants.quadratic (f : ℤ[X]) (hf : Irreducible f)
     (hf_pos : ∀ᶠ n : ℕ in atTop, 1 ≤ f.eval ↑n) (hf_degree : f.degree = 2) (c : ℝ) :
-    c = erdos_975.variants.quadratic.answer → 0 < c ∧ Tendsto
+    c = erdos_975.variants.quadratic.answer f → 0 < c ∧ Tendsto
       (fun x ↦ Erdos975Sum f x / (x * log x)) atTop (𝓝 c) := by
   sorry
 
@@ -97,13 +97,15 @@ theorem erdos_975.variants.quadratic (f : ℤ[X]) (hf : Irreducible f)
 More concrete example for $f(n) = n^2 + 1$, where the asymptote is
 $\sum_{n \le x} \tau(n^2 + 1) \sim \frac{3}{\pi} x \log x + O(x)$. See Tao's blog [T].
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000013"]
 theorem erdos_975.variants.n2_plus_1_strong :
     (fun x ↦ Erdos975Sum (X ^ 2 + 1) x - (3 / π) * x * log x) =O[atTop] id := by
   sorry
 
 /-- Asymptotics for `Erdos975Sum` with $f(X) = X^2 + 1$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000013"]
 theorem erdos_975.variants.n2_plus_1 :
     ∃ c > (0 : ℝ), Tendsto (fun x ↦ Erdos975Sum (X ^ 2 + 1) x / (x * log x)) atTop (𝓝 c) := by
   sorry

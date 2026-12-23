@@ -70,7 +70,7 @@ theorem Invariant_subspace_problem_finite_dimensional [NormedSpace ℂ H] (h : F
     have := hdim
     rw [← Module.finrank_eq_rank] at this
     exact_mod_cast this
-  refine ⟨⟨Submodule.span ℂ {v}, ?_, ?_, Submodule.closed_of_finiteDimensional _, ?_⟩⟩
+  refine ⟨⟨Submodule.span ℂ {v}, ?_, ?_, Submodule.isClosed_of_finiteDimensional _, ?_⟩⟩
   · rw [Ne, Submodule.span_singleton_eq_bot]
     exact hv0
   · intro htop
@@ -89,8 +89,8 @@ theorem Invariant_subspace_problem_finite_dimensional [NormedSpace ℂ H] (h : F
 lemma TopologicalSpace.nontrivial_of_not_separableSpace {H : Type*} [TopologicalSpace H]
     (h : ¬ TopologicalSpace.SeparableSpace H) : Nontrivial H := by
   rw [← not_subsingleton_iff_nontrivial]
-  contrapose! h
-  infer_instance
+  intro hsub
+  exact h inferInstance
 
 /--
 Every bounded linear operator `T : H → H` on a non-separable Hilbert space `H` has a
@@ -147,7 +147,9 @@ non-trivial closed `T`-invariant subspace [Read 1985](https://doi.org/10.1112/bl
 also the first counterexample by Enflo [Enflo 1987](https://doi.org/10.1007%2FBF02392260), submitted
 in 1981. -/
 @[category research solved, AMS 47, formal_proof using lean4 at
-"https://github.com/zblore/fc-read-l1/blob/57ceaa0ecdea86e90d82c1fd241c17e3bdb93e2d/ReadL1/Main.lean#L24-L27"]
+"https://github.com/zblore/fc-read-l1/blob/57ceaa0ecdea86e90d82c1fd241c17e3bdb93e2d/ReadL1/Main.lean#L24-L27",
+  formal_proof using lean4 at
+"https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000030"]
 theorem Invariant_subspace_problem_l1 :
     ∃ (T : (lp (fun (_ : ℕ) => ℂ) 1) →L[ℂ] (lp (fun (_ : ℕ) => ℂ) 1)),
     IsEmpty (ClosedInvariantSubspace T) := by
