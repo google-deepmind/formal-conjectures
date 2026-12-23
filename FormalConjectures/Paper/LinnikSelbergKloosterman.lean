@@ -28,14 +28,23 @@ where $e(z) = e^{2\pi i z}$ and $a\bar{a} \equiv 1 \pmod c$.
 Weil's bound gives $|S(m, n; c)| \le \tau(c) \gcd(m, n, c)^{1/2} c^{1/2}$ for each individual
 modulus $c$, which yields $\sum_{c \le X} S(m, n; c) / c \ll_{m,n,\varepsilon} X^{1/2 + \varepsilon}$.
 **Linnik's conjecture** [Li62] and **Selberg's conjecture** [Se65] predict square-root cancellation
-in the sign changes of $S(m, n; c)$ as $c$ varies: for all nonzero integers $m, n$ and every
-$\varepsilon > 0$,
-$$\sum_{1 \le c \le X} \frac{S(m, n; c)}{c} \ll_{m, n, \varepsilon} X^{\varepsilon},$$
-or equivalently (by partial summation) $\sum_{1 \le c \le X} S(m, n; c) \ll_{m, n, \varepsilon} X^{1 + \varepsilon}$.
+in the sign changes of $S(m, n; c)$ as $c$ varies.
+
+As explained in [ST09, equations (3), (6), and (7)], the original uniform estimate
+$\sum_{c \le X} S(m, n; c) / c \ll_\varepsilon X^\varepsilon$ with an implied constant independent
+of $m, n$ is false (equation (6) in [ST09]). Sarnak and Tsimerman therefore formulate the modified
+uniform **Linnik–Selberg conjecture** ([ST09, equation (7)]): for every $\varepsilon > 0$, there
+exists a constant $A = A(\varepsilon) > 0$ depending only on $\varepsilon$ such that for all
+nonzero integers $m, n$ and all $X \ge 1$,
+$$\left|\sum_{1 \le c \le X} \frac{S(m, n; c)}{c}\right| \le A \cdot (|mn| X)^{\varepsilon},$$
+with the corresponding unweighted variant
+$\left|\sum_{1 \le c \le X} S(m, n; c)\right| \le A \cdot X (|mn| X)^{\varepsilon}$.
+Allowing $A$ to depend on $m$ and $n$ gives the weaker fixed-parameter consequence
+$`linnik_selberg_kloosterman_conjecture.variants.fixed_parameters`.
 
 Using his trace formula, Kuznetsov [Ku80] proved the first nontrivial bound
 $\sum_{c \le X} S(m, n; c) / c \ll_{m, n} X^{1/6} (\log 2X)^{1/3}$, and Sarnak and Tsimerman [ST09]
-made the dependence on $m, n$ explicit. The full $X^{\varepsilon}$ bound remains open.
+made the dependence on $m, n$ explicit. The full conjecture remains open.
 
 *References:*
 - [Li62] Yu. V. Linnik, *Additive problems and eigenvalues of the modular operators*,
@@ -46,8 +55,9 @@ made the dependence on $m, n$ explicit. The full $X^{\varepsilon}$ bound remains
 - [Ku80] N. V. Kuznetsov, *Petersson's conjecture for cusp forms of weight zero and Linnik's
   conjecture. Sums of Kloosterman sums*, Mat. Sb. (N.S.) 111(153) (1980), 334–383
   (English transl. Math. USSR-Sb. 39 (1981), 299–342).
-- [ST09] P. Sarnak and J. Tsimerman, *On Linnik and Selberg's conjecture about sums of Kloosterman
-  sums*, in *Algebra, Arithmetic, and Geometry: In Honor of Yu. I. Manin*, Vol. II, Progr. Math.
+- [ST09] P. Sarnak and J. Tsimerman,
+  [*On Linnik and Selberg's conjecture about sums of Kloosterman sums*](https://web.math.princeton.edu/sarnak/LinnikSelbergApr07.pdf),
+  in *Algebra, Arithmetic, and Geometry: In Honor of Yu. I. Manin*, Vol. II, Progr. Math.
   270, Birkhäuser (2009), 619–635.
 -/
 
@@ -69,27 +79,42 @@ noncomputable def kloostermanSum (m n : ℤ) (c : ℕ) : ℂ :=
           (c : ℂ)))
 
 /--
-**The Linnik–Selberg conjecture** [Li62, Se65]: for any nonzero integers $m, n$ and every
-$\varepsilon > 0$, there exists a constant $A > 0$ such that for all $X \ge 1$,
-$$\left|\sum_{1 \le c \le X} \frac{S(m, n; c)}{c}\right| \le A \cdot X^{\varepsilon}.$$
+**The uniform Linnik–Selberg conjecture** ([ST09, equation (7)]): for every $\varepsilon > 0$,
+there exists a constant $A > 0$ depending only on $\varepsilon$ such that for all nonzero
+integers $m, n$ and all $X \ge 1$,
+$$\left|\sum_{1 \le c \le X} \frac{S(m, n; c)}{c}\right| \le A \cdot (|mn| X)^{\varepsilon}.$$
 -/
 @[category research open, AMS 11]
-theorem linnik_selberg_kloosterman_conjecture (m n : ℤ) (hm : m ≠ 0) (hn : n ≠ 0)
-    (ε : ℝ) (hε : 0 < ε) :
-    ∃ A : ℝ, 0 < A ∧ ∀ X : ℕ, 1 ≤ X →
-      ‖∑ c ∈ Finset.Icc 1 X, kloostermanSum m n c / (c : ℂ)‖ ≤ A * (X : ℝ) ^ ε := by
+theorem linnik_selberg_kloosterman_conjecture (ε : ℝ) (hε : 0 < ε) :
+    ∃ A : ℝ, 0 < A ∧ ∀ (m n : ℤ), m ≠ 0 → n ≠ 0 → ∀ X : ℕ, 1 ≤ X →
+      ‖∑ c ∈ Finset.Icc 1 X, kloostermanSum m n c / (c : ℂ)‖ ≤
+        A * ((|(m * n : ℤ)| : ℝ) * (X : ℝ)) ^ ε := by
   sorry
 
 /--
-Unweighted form of the **Linnik–Selberg conjecture** [Li62, Se65]: for any nonzero integers $m, n$
-and every $\varepsilon > 0$, there exists $A > 0$ such that for all $X \ge 1$,
-$$\left|\sum_{1 \le c \le X} S(m, n; c)\right| \le A \cdot X^{1 + \varepsilon}.$$
+Unweighted form of the uniform **Linnik–Selberg conjecture** ([ST09, equation (7)]): for every
+$\varepsilon > 0$, there exists a constant $A > 0$ depending only on $\varepsilon$ such that for
+all nonzero integers $m, n$ and all $X \ge 1$,
+$$\left|\sum_{1 \le c \le X} S(m, n; c)\right| \le A \cdot X \cdot (|mn| X)^{\varepsilon}.$$
 -/
 @[category research open, AMS 11]
-theorem linnik_selberg_kloosterman_conjecture.variants.unweighted (m n : ℤ)
+theorem linnik_selberg_kloosterman_conjecture.variants.unweighted (ε : ℝ) (hε : 0 < ε) :
+    ∃ A : ℝ, 0 < A ∧ ∀ (m n : ℤ), m ≠ 0 → n ≠ 0 → ∀ X : ℕ, 1 ≤ X →
+      ‖∑ c ∈ Finset.Icc 1 X, kloostermanSum m n c‖ ≤
+        A * (X : ℝ) * ((|(m * n : ℤ)| : ℝ) * (X : ℝ)) ^ ε := by
+  sorry
+
+/--
+Weaker fixed-parameter form of the **Linnik–Selberg conjecture** (allowing $A$ to depend on $m$
+and $n$): for any nonzero integers $m, n$ and every $\varepsilon > 0$, there exists a constant
+$A > 0$ such that for all $X \ge 1$,
+$$\left|\sum_{1 \le c \le X} \frac{S(m, n; c)}{c}\right| \le A \cdot X^{\varepsilon}.$$
+-/
+@[category research open, AMS 11]
+theorem linnik_selberg_kloosterman_conjecture.variants.fixed_parameters (m n : ℤ)
     (hm : m ≠ 0) (hn : n ≠ 0) (ε : ℝ) (hε : 0 < ε) :
     ∃ A : ℝ, 0 < A ∧ ∀ X : ℕ, 1 ≤ X →
-      ‖∑ c ∈ Finset.Icc 1 X, kloostermanSum m n c‖ ≤ A * (X : ℝ) ^ (1 + ε) := by
+      ‖∑ c ∈ Finset.Icc 1 X, kloostermanSum m n c / (c : ℂ)‖ ≤ A * (X : ℝ) ^ ε := by
   sorry
 
 /-- For $c = 1$, $S(m, n; 1) = 1$ for all $m, n \in \mathbb{Z}$. -/
