@@ -162,14 +162,16 @@ theorem step_coin_bound {p : Program} {w : ℕ} {input coins : List Bool} {s t :
     (h : step p w input coins s = .inr t) : t.nextCoin ≤ s.nextCoin + 1 := by
   unfold step at h
   split at h
-  all_goals cases h <;> simp [State.write]
+  all_goals cases h
+  all_goals simp [State.write]
 
 /-- Consumed random bits are never read again. -/
 theorem step_coin_mono {p : Program} {w : ℕ} {input coins : List Bool} {s t : State}
     (h : step p w input coins s = .inr t) : s.nextCoin ≤ t.nextCoin := by
   unfold step at h
   split at h
-  all_goals cases h <;> simp [State.write]
+  all_goals cases h
+  all_goals simp [State.write]
 
 /-- A step can inspect only the next random bit, and no other part of its tape. -/
 theorem step_eq_of_coin_eq (p : Program) (w : ℕ) (input coins coins' : List Bool)
