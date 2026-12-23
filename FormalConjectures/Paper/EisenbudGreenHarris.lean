@@ -59,9 +59,10 @@ ideal of pure powers `MvPolynomial.purePowersIdeal` are defined in
   Amer. Math. Soc. 33 (1996), 295-324.
   [PDF](https://www.ams.org/journals/bull/1996-33-03/S0273-0979-96-00666-0/S0273-0979-96-00666-0.pdf)
 - [CS18] G. Caviglia, A. Sammartano, *On the Lex-plus-powers conjecture*, Adv. Math. 340 (2018),
-  1148-1163. [arXiv:1802.03035](https://arxiv.org/abs/1802.03035), Conjecture 1.1.
+  284-299. [arXiv:1802.03035](https://arxiv.org/abs/1802.03035), Conjecture 1.1.
 - [CDS20] G. Caviglia, A. De Stefani, *The Eisenbud-Green-Harris conjecture for fast-growing
-  degree sequences*, Trans. Amer. Math. Soc. 375 (2022), 2777-2792.
+  degree sequences*, Ann. Sc. Norm. Super. Pisa Cl. Sci., 1753-1762 (published online 2024),
+  [doi:10.2422/2036-2145.202203_025](https://doi.org/10.2422/2036-2145.202203_025).
   [arXiv:2007.15467](https://arxiv.org/abs/2007.15467), Definition 2.1, Conjecture 2.3 and
   Theorem A. The statement formalised below is Conjecture 2.3.
 - [CM08] G. Caviglia, D. Maclagan, *Some cases of the Eisenbud-Green-Harris conjecture*, Math.
@@ -104,7 +105,8 @@ theorem eisenbud_green_harris {c : ℕ} (hc : c ≤ n) (d : Fin c → ℕ) (hd :
 This is the case $c = 0$ of `eisenbud_green_harris`, where the ideal of pure powers is zero
 (`MvPolynomial.purePowersIdeal_zero`).
 -/
-@[category research solved, AMS 13]
+@[category research solved, AMS 13, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000157"]
 theorem eisenbud_green_harris.variants.macaulay (I : Ideal (MvPolynomial (Fin n) k))
     (hI : I.IsHomogeneous (homogeneousSubmodule (Fin n) k)) :
     ∃ L : Ideal (MvPolynomial (Fin n) k), IsLexIdeal L ∧
@@ -115,7 +117,8 @@ theorem eisenbud_green_harris.variants.macaulay (I : Ideal (MvPolynomial (Fin n)
 **The Clements-Lindström theorem** [CL69]: the conjecture holds for an ideal that already
 contains the pure powers $x_1^{d_1}, \dots, x_c^{d_c}$.
 -/
-@[category research solved, AMS 13]
+@[category research solved, AMS 13, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000175"]
 theorem eisenbud_green_harris.variants.clements_lindstrom {c : ℕ} (hc : c ≤ n) (d : Fin c → ℕ)
     (hd : Monotone d) (I : Ideal (MvPolynomial (Fin n) k))
     (hI : I.IsHomogeneous (homogeneousSubmodule (Fin n) k)) (hIp : purePowersIdeal hc d ≤ I) :

@@ -101,7 +101,8 @@ $$f_k(n) \gg_k n^2?$$
 This is the first part. It was proved by Toft [To70]. We read $\gg_k$ as: for each $k$ there is
 $c > 0$ with $f_k(n) \geq cn^2$ for all large $n$.
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 theorem erdos_917.parts.i :
     ∀ k : ℕ, 4 ≤ k → ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop, c * (n : ℝ) ^ 2 ≤ (f k n : ℝ) := by
   sorry
@@ -131,7 +132,8 @@ This is the third part. It has a negative answer: the constructions in
 `erdos_917.variants.lower_construction` disprove it for $k \not\equiv 0 \pmod 3$
 (see `erdos_917.variants.not_asymptotic`).
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 theorem erdos_917.parts.iii :
     ¬ ∀ k : ℕ, 6 ≤ k → (fun n : ℕ ↦ (f k n : ℝ)) ~[atTop] conjecturedValue k := by
   sorry
@@ -146,7 +148,8 @@ $\delta_k = 24/69$ if $k\equiv 2\pmod{3}$.
 [LMY23] state the same bound in the form $(\frac12-\frac{3}{2k-\delta_k'})n^2$ with
 $\delta_k'=0,8/7,44/23$, and credit the constructions to Toft [To70].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 theorem erdos_917.variants.lower_construction (k : ℕ) (hk : 6 ≤ k) :
     ∃ᶠ n : ℕ in atTop,
       1 / 2 * (1 - 1 / (((k / 3 : ℕ) : ℝ) + delta k)) * (n : ℝ) ^ 2 ≤ (f k n : ℝ) := by
@@ -157,7 +160,8 @@ The constructions in `erdos_917.variants.lower_construction` disprove Erdős' co
 $f_k(n) \sim \frac{1}{2}\left(1-\frac{1}{\lfloor k/3\rfloor}\right)n^2$ for $k\not\equiv 0\pmod{3}$,
 $k \geq 6$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 theorem erdos_917.variants.not_asymptotic (k : ℕ) (hk : 6 ≤ k) (h3 : ¬ 3 ∣ k) :
     ¬ (fun n : ℕ ↦ (f k n : ℝ)) ~[atTop] conjecturedValue k := by
   sorry
@@ -179,7 +183,8 @@ as witnessed by taking two disjoint copies of $C_{2n+1}$ and adding all edges be
 
 We take $n \geq 1$, so that $C_{2n+1}$ is a cycle.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000059"]
 theorem erdos_917.variants.dirac (n : ℕ) (hn : 1 ≤ n) :
     4 * n ^ 2 + 8 * n + 3 ≤ f 6 (4 * n + 2) := by
   sorry
@@ -191,7 +196,8 @@ $$f_k(n) \geq \frac{1}{2}\left(1-\frac{1}{k/3}\right)n^2 + n.$$
 
 We take $m \geq 3$, so that the cycle $C_m$ exists.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000059"]
 theorem erdos_917.variants.erdos_three_dvd (k : ℕ) (hk : 3 ≤ k) (h3 : 3 ∣ k) (m : ℕ)
     (hm : Odd m) (hm3 : 3 ≤ m) :
     conjecturedValue k (m * (k / 3)) + ((m * (k / 3) : ℕ) : ℝ) ≤ (f k (m * (k / 3)) : ℝ) := by
@@ -204,7 +210,8 @@ for large $n$.
 
 Here $k \geq 4$, as in [LMY23].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 theorem erdos_917.variants.stiebitz_upper (k : ℕ) (hk : 4 ≤ k) :
     ∀ᶠ n : ℕ in atTop,
       f k n < SimpleGraph.extremalNumber n (SimpleGraph.completeGraph (Fin (k - 1))) := by

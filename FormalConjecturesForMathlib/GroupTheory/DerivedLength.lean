@@ -24,20 +24,20 @@ public import Mathlib.Order.Lattice.Nat
 # Derived length
 
 `Group.derivedLength G` is the length of the derived series of `G`: the least `k` with
-`derivedSeries G k = ⊥`, which exists exactly when `G` is solvable (`Group.IsSolvable`).
+`Subgroup.derivedSeries G k = ⊥`, which exists exactly when `G` is solvable (`Group.IsSolvable`).
 -/
 
 namespace Group
 
 variable (G : Type*) [Group G]
 
-/-- The derived length of `G`: the least `k` with `derivedSeries G k = ⊥`. It is `0` if there is
+/-- The derived length of `G`: the least `k` with `Subgroup.derivedSeries G k = ⊥`. It is `0` if there is
 none, that is, if `G` is not solvable. -/
-noncomputable def derivedLength : ℕ := sInf {k : ℕ | derivedSeries G k = ⊥}
+noncomputable def derivedLength : ℕ := sInf {k : ℕ | Subgroup.derivedSeries G k = ⊥}
 
 
 theorem derivedLength_of_not_isSolvable (h : ¬ IsSolvable G) : derivedLength G = 0 := by
-  have : {k : ℕ | derivedSeries G k = ⊥} = ∅ :=
+  have : {k : ℕ | Subgroup.derivedSeries G k = ⊥} = ∅ :=
     Set.eq_empty_of_forall_notMem fun k hk => h ⟨⟨k, hk⟩⟩
   simp [derivedLength, this]
 
@@ -45,16 +45,16 @@ theorem derivedLength_of_subsingleton [Subsingleton G] : derivedLength G = 0 :=
   Nat.sInf_eq_zero.mpr (Or.inl (by simpa using Subgroup.eq_bot_of_subsingleton ⊤))
 
 example [IsSimpleGroup G] : derivedLength G = 1 ↔ IsMulCommutative G := by
-  rw [←commutator_eq_bot_iff, derivedLength, ←derivedSeries_one]
+  rw [←commutator_eq_bot_iff, derivedLength, ←Subgroup.derivedSeries_one]
   refine ⟨fun hk => ?_, fun hk => ?_⟩
-  · change 1 ∈ {k : ℕ | derivedSeries G k = ⊥}
+  · change 1 ∈ {k : ℕ | Subgroup.derivedSeries G k = ⊥}
     rw [←hk]
     apply Nat.sInf_mem (by grind [Nat.nonempty_of_pos_sInf])
   · apply le_antisymm
     · apply Nat.sInf_le
       grind
     · by_contra! h
-      change 1 ∈ {k : ℕ | derivedSeries G k = ⊥} at hk
-      grind [ Nat.sInf_eq_zero, derivedSeries_zero, top_ne_bot]
+      change 1 ∈ {k : ℕ | Subgroup.derivedSeries G k = ⊥} at hk
+      grind [ Nat.sInf_eq_zero, Subgroup.derivedSeries_zero, top_ne_bot]
 
 end Group

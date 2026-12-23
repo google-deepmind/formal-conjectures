@@ -21,11 +21,14 @@ public import FormalConjecturesUtil
 /-!
 # Expected partner rank under switching costs
 
-In §3 of [Stable matchings under relaxed random preferences](https://doi.org/10.1007/s00182-026-01016-x),
-Boris Pittel and Kirill Rudov ask how a firm's expected partner rank depends on the switching
-cost when the matching is sampled uniformly from the stable set. The question below specifies a
-market with one extra worker and asks whether the expectation over random markets is nondecreasing
-in the cost.
+The penultimate paragraph of §3 of Boris Pittel and Kirill Rudov's
+[Stable matchings under relaxed random preferences](https://doi.org/10.1007/s00182-026-01016-x)
+asks how a firm's expected partner rank depends on the switching cost when the matching is
+chosen uniformly from the stable set.
+
+The question below proposes monotonicity as a particular answer in a market with one extra
+worker. It averages over profiles, and samples a stable matching uniformly within each profile.
+See [issue #7819](https://github.com/google-deepmind/formal-conjectures/issues/7819).
 -/
 
 @[expose] public section

@@ -68,7 +68,9 @@ This is **false**: Shitov [Sh19] constructed finite graphs $G$, $H$ with
 $\chi(G \times H) < \min\{\chi(G), \chi(H)\}$. The inequality $\le$ always holds
 (`chromaticNumber_tensorProd_le_min`); it is the reverse inequality that fails.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000046"]
 theorem hedetniemi_conjecture : ¬
     ∀ {α β : Type} [Fintype α] [Fintype β] (G : SimpleGraph α) (H : SimpleGraph β),
       (tensorProd G H).chromaticNumber = min G.chromaticNumber H.chromaticNumber := by
@@ -96,7 +98,8 @@ $\min\{\chi(G), \chi(H)\} \le 4$.
 
 *Reference:* [ES85].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000055"]
 theorem hedetniemi_conjecture.variants.el_zahar_sauer
     {α β : Type} [Fintype α] [Fintype β] (G : SimpleGraph α) (H : SimpleGraph β)
     (h : min G.chromaticNumber H.chromaticNumber ≤ 4) :
@@ -112,7 +115,9 @@ $\chi(G \times H) = 13$, and Zhu [Zh21] considerably smaller ones.
 
 *References:* [Sh19], [Ta22], [Zh21].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000046"]
 theorem hedetniemi_conjecture.variants.shitov :
     ∃ (α β : Type) (_ : Fintype α) (_ : Fintype β) (G : SimpleGraph α) (H : SimpleGraph β),
       (tensorProd G H).chromaticNumber < min G.chromaticNumber H.chromaticNumber := by
