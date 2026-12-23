@@ -18,20 +18,33 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# Broué's abelian defect group conjecture
+# Broué's abelian defect group conjecture (modular formulation)
 
 Let $k$ be an algebraically closed field of characteristic $p$ and let $b$ be a block idempotent of
 $k[G]$ with defect group $D$. Write $b_D$ for the Brauer correspondent of $b$ in $k[N_G(D)]$.
-Broué conjectured that if $D$ is abelian, then the block algebras $k[G]b$ and $k[N_G(D)]b_D$ are
-derived equivalent.
+The modular formulation of Broué's abelian defect group conjecture asserts that if $D$ is abelian,
+then the block algebras $k[G]b$ and $k[N_G(D)]b_D$ are derived equivalent (i.e., their derived
+categories of modules are equivalent as triangulated categories).
+
+Broué's original question [Bro90, §3 and Question 6.2] was formulated over a complete discrete
+valuation ring $\mathcal{O}$; the modular version over an algebraically closed field $k$ of
+characteristic $p$ stated here is [AKO11, Conjecture 5.48, p. 296]. For finite-dimensional algebras
+over a field, a triangulated equivalence between the unbounded derived categories of all modules
+$D(\mathrm{Mod}\text{-}A) \simeq D(\mathrm{Mod}\text{-}B)$ is equivalent to a triangulated
+equivalence between the bounded derived categories of finitely generated modules
+$D^b(\mathrm{mod}\text{-}A) \simeq D^b(\mathrm{mod}\text{-}B)$ (see [Ric89, Theorem 6.4] and
+[Lin18, Theorem 6.3.5]).
 
 The conjecture is known for cyclic defect groups, for $p$-solvable groups, for symmetric groups,
 and for several families of $2$-blocks, including principal blocks with Klein four defect groups.
 It remains open in general.
 
 *References:*
+- [AKO11] M. Aschbacher, R. Kessar, and B. Oliver, *Fusion Systems in Algebra and Topology*,
+  London Math. Soc. Lecture Note Ser. **391**, Cambridge University Press, 2011, Conjecture 5.48,
+  p. 296. https://www.math.univ-paris13.fr/~bobol/ako.pdf#page=296
 - [Bro90] M. Broué, *Isométries parfaites, types de blocs, catégories dérivées*, Astérisque
-  **181–182** (1990), 61–92.
+  **181–182** (1990), 61–92. https://numdam.org/item/AST_1990__181-182__61_0/
 - [Ric89] J. Rickard, *Morita theory for derived categories*, J. London Math. Soc. **39** (1989),
   436–456.
 - [CR08] J. Chuang and R. Rouquier, *Derived equivalences for symmetric groups and
@@ -145,17 +158,21 @@ noncomputable instance cornerAlgebra {k R : Type} [CommSemiring k] [Ring R] [Alg
     have hx : e * x.1 = x.1 := ((Subsemigroup.mem_corner_iff he).mp x.2).1
     rw [mul_assoc, hx, Algebra.smul_def]
 
-/-- Derived equivalence of two rings, via their unbounded derived categories of modules. -/
+/-- Triangulated derived equivalence of two rings via their unbounded derived categories of modules.
+For finite-dimensional algebras over a field, this is equivalent to a triangulated equivalence
+between the bounded derived categories of finitely generated modules (see [Ric89, Theorem 6.4] and
+[Lin18, Theorem 6.3.5]). -/
 def DerivedEquivalent (A B : Type) [Ring A] [Ring B] : Prop :=
   letI : HasDerivedCategory.{1} (ModuleCat.{0} A) := HasDerivedCategory.standard _
   letI : HasDerivedCategory.{1} (ModuleCat.{0} B) := HasDerivedCategory.standard _
-  Nonempty (DerivedCategory (ModuleCat.{0} A) ≌ DerivedCategory (ModuleCat.{0} B))
+  ∃ (e : DerivedCategory (ModuleCat.{0} A) ≌ DerivedCategory (ModuleCat.{0} B))
+    (_ : e.functor.CommShift ℤ), e.functor.IsTriangulated
 
 /-- Derived equivalence is reflexive. -/
 @[category test, AMS 20]
 theorem derivedEquivalent_refl (A : Type) [Ring A] : DerivedEquivalent A A := by
-  dsimp [DerivedEquivalent]
-  exact ⟨CategoryTheory.Equivalence.refl⟩
+  let _ : HasDerivedCategory.{1} (ModuleCat.{0} A) := HasDerivedCategory.standard _
+  exact ⟨CategoryTheory.Equivalence.refl, inferInstance, inferInstance⟩
 
 /-- A normal subgroup has normalizer equal to the whole group. -/
 @[category test, AMS 20]
@@ -185,7 +202,8 @@ theorem normal_defect_normalizer_eq_top {G : Type} [Group G] [Fintype G]
   Subgroup.normalizer_eq_top (H := D)
 
 /--
-Broué's abelian defect group conjecture. If $D$ is an abelian defect group of a block idempotent
+The modular formulation of Broué's abelian defect group conjecture ([AKO11, Conjecture 5.48]).
+If $D$ is an abelian defect group of a block idempotent
 $b$ of $k[G]$, and $b_D$ is its Brauer correspondent in $k[N_G(D)]$, then the block algebras
 $k[G]b$ and $k[N_G(D)]b_D$ are derived equivalent.
 -/
