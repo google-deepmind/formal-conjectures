@@ -60,6 +60,12 @@ noncomputable def fixationProbability (resident mutant : SimpleGraph V) (r : ℝ
     (S : Finset V) : ℝ≥0∞ :=
   ⨆ t, fixationProbabilityWithin resident mutant r t S
 
+/-- Probability of fixation starting from a single mutant at a uniformly chosen vertex in a
+nonempty population. -/
+noncomputable def uniformFixationProbability (resident mutant : SimpleGraph V) (r : ℝ≥0) :
+    ℝ≥0∞ :=
+  (∑ v, fixationProbability resident mutant r {v}) / Fintype.card V
+
 @[simp] theorem fixationProbabilityWithin_univ (resident mutant : SimpleGraph V) (r : ℝ≥0)
     (t : ℕ) : fixationProbabilityWithin resident mutant r t Finset.univ = 1 := by
   cases t <;> simp [fixationProbabilityWithin]
@@ -109,5 +115,19 @@ theorem fixationProbabilityWithin_le_one (resident mutant : SimpleGraph V) (r : 
 theorem fixationProbability_le_one (resident mutant : SimpleGraph V) (r : ℝ≥0) (S : Finset V) :
     fixationProbability resident mutant r S ≤ 1 :=
   iSup_le fun t ↦ fixationProbabilityWithin_le_one resident mutant r t S
+
+theorem uniformFixationProbability_le_one (resident mutant : SimpleGraph V) (r : ℝ≥0) :
+    uniformFixationProbability resident mutant r ≤ 1 := by
+  unfold uniformFixationProbability
+  apply (ENNReal.div_le_div_right ?_ _).trans ENNReal.div_self_le_one
+  calc
+    _ ≤ ∑ _ : V, (1 : ℝ≥0∞) := Finset.sum_le_sum fun v _ ↦
+      fixationProbability_le_one resident mutant r {v}
+    _ = _ := by simp
+
+@[simp] theorem uniformFixationProbability_unique [Unique V] (resident mutant : SimpleGraph V)
+    (r : ℝ≥0) : uniformFixationProbability resident mutant r = 1 := by
+  simp only [uniformFixationProbability, Finset.singleton_eq_univ, fixationProbability_univ]
+  simp
 
 end MoranProcess
