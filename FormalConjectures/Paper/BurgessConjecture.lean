@@ -27,7 +27,8 @@ non-principal character $\chi \pmod q$, which is nontrivial only for $H \gg q^{1
 D. A. Burgess (1962, 1963) proved that for every integer $r \ge 2$ and $\varepsilon > 0$ (assuming
 $q$ is cube-free or $r \le 3$),
 $$|S_\chi(M, H)| \ll_{r, \varepsilon} H^{1 - 1/r} q^{(r + 1)/(4r^2) + \varepsilon},$$
-yielding nontrivial cancellation down to $H > q^{1/4 + \varepsilon}$.
+yielding nontrivial cancellation down to $H > q^{1/4 + \varepsilon}$ when $q$ is cube-free;
+for arbitrary moduli the bound with $r \le 3$ gives the threshold $H > q^{1/3 + \varepsilon}$.
 
 It is a major open conjecture in analytic number theory (often called *Burgess's conjecture* or
 the *square-root cancellation conjecture for short character sums*) that one in fact has
@@ -44,6 +45,10 @@ Vinogradov's conjecture on the least quadratic non-residue ($n_p \ll_\varepsilon
 - H. Iwaniec and E. Kowalski, *Analytic Number Theory*, Amer. Math. Soc. Colloq. Publ. **53**,
   AMS, Providence, RI, 2004, §12.4.
 - [Wikipedia: Burgess inequality](https://en.wikipedia.org/wiki/Burgess_inequality)
+- [Dob] A. Dobner, *The Burgess Bound*,
+  [notes](https://ajdobner.github.io/notes/Burgess_bound.pdf) (general moduli, p. 1).
+- [Zha] L. Zhao, *Burgess Bound for Character Sums*,
+  [slides](https://web.maths.unsw.edu.au/~leezhao/Presentations/burgess.pdf) (prime moduli, §1).
 -/
 
 @[expose] public section
@@ -84,26 +89,6 @@ theorem charSum_zero {q : ℕ} (χ : DirichletCharacter ℂ q) (M : ℕ) :
     charSum χ M 0 = 0 := by
   simp [charSum]
 
-/-- Every value of a Dirichlet character has norm at most $1$. -/
-@[category API, AMS 11]
-theorem norm_apply_le_one {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (a : ZMod q) :
-    ‖χ a‖ ≤ 1 := by
-  by_cases ha : IsUnit a
-  · rcases ha with ⟨u, rfl⟩
-    have hpow : (χ u) ^ Fintype.card (ZMod q)ˣ = 1 := by
-      rw [← map_pow, ← Units.val_pow_eq_pow_val, pow_card_eq_one, Units.val_one, map_one]
-    have hnorm : ‖χ u‖ ^ Fintype.card (ZMod q)ˣ = 1 := by
-      rw [← norm_pow, hpow, norm_one]
-    have hpos : 0 < Fintype.card (ZMod q)ˣ := Fintype.card_pos
-    have hle : ‖χ u‖ ≤ 1 := by
-      by_contra hgt
-      have hgt : 1 < ‖χ u‖ := lt_of_not_ge hgt
-      have : 1 < ‖χ u‖ ^ Fintype.card (ZMod q)ˣ := one_lt_pow₀ hgt (Nat.ne_of_gt hpos)
-      linarith
-    exact hle
-  · rw [MulChar.map_nonunit χ ha, norm_zero]
-    exact zero_le_one
-
 /-- Trivial triangle-inequality bound: $|S_\chi(M, H)| \le H$. -/
 @[category test, AMS 11]
 theorem norm_charSum_le {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (M H : ℕ) :
@@ -111,7 +96,7 @@ theorem norm_charSum_le {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (M 
   calc
     ‖charSum χ M H‖ ≤ ∑ n ∈ Finset.Ioc M (M + H), ‖χ (n : ZMod q)‖ := norm_sum_le _ _
     _ ≤ ∑ _n ∈ Finset.Ioc M (M + H), (1 : ℝ) :=
-      Finset.sum_le_sum fun n _ => norm_apply_le_one χ (n : ZMod q)
+      Finset.sum_le_sum fun n _ => DirichletCharacter.norm_le_one χ (n : ZMod q)
     _ = H := by simp
 
 /-- Complete-period orthogonality: for any non-principal Dirichlet character $\chi \pmod q$,
