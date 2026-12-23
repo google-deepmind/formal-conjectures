@@ -27,10 +27,10 @@ public import FormalConjecturesUtil
 * [Se74] Seymour, P. D. (1974). "Problem section." In *Combinatorics: Proceedings of the
   British Combinatorial Conference 1973* (T. P. McDonough and V. C. Mavron, eds.),
   London Math. Soc. Lecture Note Ser. 13, Cambridge Univ. Press, pp. 201--202.
-* [KSS98] Komlós, J., Sárközy, G. N., and Szemerédi, E. (1998). "Proof of the Seymour
-  conjecture for large graphs." *Ann. Comb.* 2 (1), pp. 43--60.
-* [CDK11] Chau, P., DeBiasio, L., and Kierstead, H. A. (2011). "Pósa's conjecture for graphs
-  of order at least $2 \times 10^8$." *Random Structures Algorithms* 39 (4), pp. 507--525.
+* [KSS98] [Komlós, J., Sárközy, G. N., and Szemerédi, E. (1998). "Proof of the Seymour
+  conjecture for large graphs."](https://web.cs.wpi.edu/~gsarkozy/Cikkek/10.pdf) *Ann. Comb.* 2 (1), pp. 43--60.
+* [CDK11] [Chau, P., DeBiasio, L., and Kierstead, H. A. (2011). "Pósa's conjecture for graphs
+  of order at least $2 \times 10^8$."](https://arxiv.org/abs/1104.4367) *Random Structures Algorithms* 39 (4), pp. 507--525.
 
 Dirac's theorem (1952) states that every graph on $n \ge 3$ vertices with minimum degree
 $\delta(G) \ge \frac{1}{2} n$ contains a Hamiltonian cycle. Pósa (1962) conjectured that
@@ -92,6 +92,38 @@ Hamiltonian cycle.
 theorem posa_seymour_conjecture.variants.posa :
     ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
       3 ≤ Fintype.card V →
+      (∀ v : V, 2 * Fintype.card V ≤ 3 * G.degree v) →
+      ContainsHamiltonCyclePower G 2 := by
+  sorry
+
+/--
+**Komlós–Sárközy–Szemerédi (1998).** For every fixed integer $k \ge 1$, the Pósa–Seymour
+conjecture holds for all sufficiently large $n$: there is $n_0 = n_0(k)$ such that every finite
+simple graph $G$ on $n \ge n_0$ vertices with $\delta(G) \ge \frac{k}{k+1} n$ contains the
+$k$-th power of a Hamiltonian cycle.
+
+*Reference:* [KSS98](https://web.cs.wpi.edu/~gsarkozy/Cikkek/10.pdf).
+-/
+@[category research solved, AMS 5]
+theorem posa_seymour_conjecture.variants.large_n :
+    ∀ (k : ℕ), 1 ≤ k → ∃ n₀ : ℕ,
+    ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
+      n₀ ≤ Fintype.card V →
+      (∀ v : V, k * Fintype.card V ≤ (k + 1) * G.degree v) →
+      ContainsHamiltonCyclePower G k := by
+  sorry
+
+/--
+**Chau–DeBiasio–Kierstead (2011).** Pósa's conjecture holds for graphs of order at least
+$2 \times 10^8$: every finite simple graph $G$ on $n \ge 2 \times 10^8$ vertices with minimum
+degree $\delta(G) \ge \frac{2}{3} n$ contains the square of a Hamiltonian cycle.
+
+*Reference:* [CDK11](https://arxiv.org/abs/1104.4367).
+-/
+@[category research solved, AMS 5]
+theorem posa_seymour_conjecture.variants.posa_large :
+    ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
+      2 * 10 ^ 8 ≤ Fintype.card V →
       (∀ v : V, 2 * Fintype.card V ≤ 3 * G.degree v) →
       ContainsHamiltonCyclePower G 2 := by
   sorry
