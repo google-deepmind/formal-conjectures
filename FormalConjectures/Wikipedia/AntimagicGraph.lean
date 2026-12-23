@@ -89,7 +89,3 @@ theorem not_isAntimagic_completeGraph_two : ¬ IsAntimagic (⊤ : SimpleGraph (F
   exact absurd this (by decide)
 
 end AntimagicGraph
-
-#print axioms AntimagicGraph.isAntimagic_triangle
-#print axioms AntimagicGraph.isAntimagic_path3
-#print axioms AntimagicGraph.not_isAntimagic_completeGraph_two
