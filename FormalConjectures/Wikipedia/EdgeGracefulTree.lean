@@ -95,7 +95,3 @@ theorem isEdgeGraceful_star5 : IsEdgeGraceful star5 := by
   all_goals decide
 
 end EdgeGracefulTree
-
-#print axioms EdgeGracefulTree.isEdgeGraceful_single
-#print axioms EdgeGracefulTree.isEdgeGraceful_path3
-#print axioms EdgeGracefulTree.isEdgeGraceful_star5
