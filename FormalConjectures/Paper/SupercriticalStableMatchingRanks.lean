@@ -21,11 +21,17 @@ public import FormalConjecturesUtil
 /-!
 # The supercritical log-rank law for stable matchings
 
-In §1 of [Stable matchings under relaxed random preferences](https://doi.org/10.1007/s00182-026-01016-x),
-Boris Pittel and Kirill Rudov ask for rank asymptotics above the critical switching cost.
-Lemma 5 in Appendix C of their [working paper](https://krudov.com/papers/JMP_Kirill_Rudov.pdf#page=43)
-gives a joint formula for the stability and total firm rank of the diagonal matching.
-The question below proposes a conditional rank limit in a balanced market.
+Section 1 of Boris Pittel and Kirill Rudov's
+[Stable matchings under relaxed random preferences](https://doi.org/10.1007/s00182-026-01016-x)
+motivates asymptotic rank questions for relaxed stability.
+Lemma 5 in Appendix C of their
+[working paper](https://krudov.com/papers/JMP_Kirill_Rudov.pdf#page=43)
+gives the joint probability of diagonal stability and the total firm rank.
+
+The question below proposes a conditional log-rank limit in the balanced supercritical regime.
+The explicit distribution and scale parameter are specified in
+[issue #7827](https://github.com/google-deepmind/formal-conjectures/issues/7827), motivated by
+the heuristic logarithmic mass of the sums of transformed diagonal utilities.
 -/
 
 @[expose] public section
@@ -79,7 +85,7 @@ theorem diagonalStableEvent_probability_pos (n : ℕ) {ε : ℝ} (hε : 0 ≤ ε
       0 < (expMeasure 1).real (Ioc a b) := by
     rw [← Iic_sdiff_Iic, measureReal_sdiff (Iic_subset_Iic.2 hab.le) measurableSet_Iic,
       ← cdf_eq_real, ← cdf_eq_real, cdf_expMeasure_eq zero_lt_one, cdf_expMeasure_eq zero_lt_one]
-    simp only [if_pos ha, if_pos (ha.trans hab.le), one_mul]
+    simp only [ite_eq_left ha, ite_eq_left (ha.trans hab.le), one_mul]
     linarith [Real.exp_lt_exp.mpr (neg_lt_neg hab)]
   let intervals (ij : Bool × Fin n × Fin n) : Set ℝ :=
     if ij.1 = true then univ else if ij.2.1 = ij.2.2 then Ioc 2 3 else Ioc 0 1

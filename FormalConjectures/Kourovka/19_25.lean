@@ -47,7 +47,8 @@ both have order $6048$ and totient sum $23984$, but only $G$ is simple.
 In the semidirect product, a generator of $C_6$ acts on $C_7$ by multiplication
 by $3$ modulo $7$.
 -/
-@[category research solved, question, AMS 20]
+@[category research solved, question, AMS 20, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000291"]
 theorem kourovka_19_25 :
     ¬ ∀ (G H : Type) [Group G] [Group H] [Fintype G] [Fintype H],
        Fintype.card G = Fintype.card H →
