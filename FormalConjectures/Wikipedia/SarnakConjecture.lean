@@ -101,19 +101,19 @@ theorem coverEntropy_id_eq_zero (X : Type) [MetricSpace X] [CompactSpace X] [Non
   apply le_antisymm
   · unfold coverEntropy
     refine iSup₂_le fun U hU ↦ ?_
-    obtain ⟨V, hV, hVsymm, hVU⟩ := symm_of_uniformity hU
-    obtain ⟨s, hsfin, hcover⟩ := isCompact_univ.elim_nhds_subcover (fun x ↦ UniformSpace.ball x V)
-      (fun x _ ↦ UniformSpace.ball_mem_nhds x hV)
+    obtain ⟨V, hV, _, hVU⟩ := symm_of_uniformity hU
+    obtain ⟨s, hsfin, hcover⟩ := isCompact_univ.elim_nhds_subcover (fun x ↦ SetRel.ball V x)
+      (fun x _ ↦ SetRel.ball_mem_nhds x hV)
     have hdyn : ∀ n : ℕ, n ≠ 0 → IsDynCoverOf (id : X → X) univ U n (s : Set X) := by
       intro n hn x _
-      have hx : x ∈ ⋃ y ∈ s, UniformSpace.ball y V := hcover (mem_univ x)
+      have hx : x ∈ ⋃ y ∈ s, SetRel.ball V y := hcover (mem_univ x)
       simp only [mem_iUnion] at hx
       obtain ⟨y, hy, hxy⟩ := hx
       refine ⟨y, by simpa using hy, ?_⟩
       show (x, y) ∈ dynEntourage (id : X → X) U n
       rw [dynEntourage_id X U hn]
       apply hVU
-      exact hVsymm.symm _ _ hxy
+      exact hxy
     show coverEntropyEntourage (id : X → X) univ U ≤ 0
     have hb : ∀ᶠ n : ℕ in atTop,
         (coverMincard (id : X → X) (univ : Set X) U n : ENNReal) ≤ (s.card : ENNReal) := by
