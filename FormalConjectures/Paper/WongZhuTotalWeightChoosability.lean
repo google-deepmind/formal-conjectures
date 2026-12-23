@@ -34,7 +34,7 @@ MSC: 05C15.
 
 *References:*
 * T.-L. Wong and X. Zhu, *Total weight choosability of graphs*, J. Graph Theory **66** (2011),
-  198–212.
+  198–212. [doi:10.1002/jgt.20500](https://doi.org/10.1002/jgt.20500)
 * M. Karoński, T. Łuczak, and A. Thomason, *Edge weights and vertex colours*,
   J. Combin. Theory Ser. B **91** (2004), 151–157.
 -/
@@ -49,16 +49,16 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 
 /-- The neighbour sum of `v`: its vertex weight plus the weights of its incident edges. -/
 @[category API, AMS 5]
-def neighbourSum (G : SimpleGraph V) [DecidableRel G.Adj]
+abbrev neighbourSum (G : SimpleGraph V) [DecidableRel G.Adj]
     (fv : V → ℝ) (fe : Sym2 V → ℝ) (v : V) : ℝ :=
-  fv v + ∑ e ∈ G.incidenceFinset v, fe e
+  G.totalWeightSum fv fe v
 
 /-- A total weighting is neighbour-sum distinguishing if adjacent vertices have different
 neighbour sums. -/
 @[category API, AMS 5]
-def IsNeighbourSumDistinguishing (G : SimpleGraph V) [DecidableRel G.Adj]
+abbrev IsNeighbourSumDistinguishing (G : SimpleGraph V) [DecidableRel G.Adj]
     (fv : V → ℝ) (fe : Sym2 V → ℝ) : Prop :=
-  ∀ u v, G.Adj u v → neighbourSum G fv fe u ≠ neighbourSum G fv fe v
+  G.IsNeighbourSumDistinguishing fv fe
 
 /-- `G` is `(k, k')`-choosable if every list assignment of `k` vertex weights and `k'` edge
 weights admits a neighbour-sum distinguishing total weighting from those lists. -/
@@ -72,8 +72,8 @@ def IsTotalWeightChoosable (G : SimpleGraph V) [DecidableRel G.Adj] (k k' : ℕ)
 
 /-- `G` has no isolated edge: no edge has both endpoints of degree `1`. -/
 @[category API, AMS 5]
-def NoIsolatedEdge (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
-  ∀ u v, G.Adj u v → 2 ≤ G.degree u ∨ 2 ≤ G.degree v
+abbrev NoIsolatedEdge (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
+  G.NoIsolatedEdge
 
 /--
 **Wong–Zhu $(1, 3)$-choosability conjecture (2011).**
@@ -143,24 +143,7 @@ theorem isTotalWeightChoosable_two_two_of_edgeless {G : SimpleGraph V} [Decidabl
   isTotalWeightChoosable_mono (by decide) (by decide)
     (isTotalWeightChoosable_one_one_of_edgeless hG)
 
-/-- The two endpoints of `K₂` have the same incident edge. -/
-@[category API, AMS 5]
-lemma completeGraph_two_incidenceFinset (v : Fin 2) :
-    (completeGraph (Fin 2)).incidenceFinset v = {s(0, 1)} := by
-  ext e
-  rw [mem_incidenceFinset, mem_singleton]
-  constructor
-  · intro ⟨he, hv⟩
-    induction e with
-    | h a b =>
-      rw [mem_edgeSet, completeGraph_eq_top, top_adj] at he
-      fin_cases a <;> fin_cases b <;> first | exact absurd rfl he | rfl | exact Sym2.eq_swap
-  · intro he
-    subst he
-    refine ⟨?_, ?_⟩
-    · rw [mem_edgeSet, completeGraph_eq_top, top_adj]
-      decide
-    · fin_cases v <;> simp
+
 
 /-- `K₂` is not `(1, k')`-choosable for any `k'`. -/
 @[category test, AMS 5]
@@ -181,7 +164,7 @@ theorem not_isTotalWeightChoosable_one_completeGraph_two (k' : ℕ) :
     simpa [LV] using hfv 1
   have hsum : neighbourSum (completeGraph (Fin 2)) fv fe 0 =
       neighbourSum (completeGraph (Fin 2)) fv fe 1 := by
-    simp [neighbourSum, completeGraph_two_incidenceFinset, h0, h1]
+    simp [SimpleGraph.totalWeightSum, SimpleGraph.weightedDegree, SimpleGraph.completeGraph_two_incidenceFinset_eq, h0, h1]
   exact hdist 0 1 (by simp [completeGraph_eq_top]) hsum
 
 /-- `K₂` is `(2, 1)`-choosable. -/
@@ -217,9 +200,9 @@ theorem isTotalWeightChoosable_two_one_completeGraph_two :
   · intro u v huv
     fin_cases u <;> fin_cases v
     · simp [completeGraph_eq_top] at huv
-    · simp [neighbourSum, completeGraph_two_incidenceFinset, fv, fe]
+    · simp [SimpleGraph.totalWeightSum, SimpleGraph.weightedDegree, SimpleGraph.completeGraph_two_incidenceFinset_eq, fv, fe]
       exact hbne.symm
-    · simp [neighbourSum, completeGraph_two_incidenceFinset, fv, fe]
+    · simp [SimpleGraph.totalWeightSum, SimpleGraph.weightedDegree, SimpleGraph.completeGraph_two_incidenceFinset_eq, fv, fe]
       exact hbne
     · simp [completeGraph_eq_top] at huv
 
