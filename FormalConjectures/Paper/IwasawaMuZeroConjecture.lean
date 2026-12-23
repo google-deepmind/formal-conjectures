@@ -26,6 +26,11 @@ proved that the exponent of $p$ in $h_n$ has the form $\mu p^n + \lambda n + \nu
 sufficiently large $n$. He conjectured that $\mu = 0$ for every number field and every prime,
 equivalently that this exponent is $O(n)$.
 
+Note that `NumberField.IsCyclotomicZpLayer p n K L` models the composite $K B_n$ with the $n$-th
+rational cyclotomic layer $B_n$ of degree $p^n$, which agrees with the standard relative layers up
+to an initial finite shift when $K \cap \mathbb{Q}_{\mathrm{cyc}} \ne \mathbb{Q}$; this shift
+preserves the $O(n)$ growth assertion.
+
 Ferrero and Washington proved the conjecture when $K/\mathbb{Q}$ is abelian. The general case
 remains open.
 
@@ -34,6 +39,8 @@ remains open.
   Algebraic Geometry and Commutative Algebra, in honor of Y. Akizuki, Kinokuniya, 1973, 1–11.
 - [FW79] B. Ferrero and L. C. Washington, *The Iwasawa invariant $\mu_p$ vanishes for abelian
   number fields*, Ann. of Math. **109** (1979), 377–395.
+- [Sh] R. Sharifi, *Iwasawa Theory*,
+  [Conjecture 3.2.17](https://math.ucla.edu/~sharifi/notes/iwasawa-ch03.html).
 
 *AMS classification:* 11R23, 11R29.
 -/
@@ -43,26 +50,6 @@ remains open.
 open NumberField Polynomial
 
 namespace IwasawaMuZeroConjecture
-
-/-- The cyclotomic conductor whose cyclotomic field contains the `n`-th layer of the cyclotomic
-`Z_p`-extension of `Q`. -/
-def cyclotomicConductor (p n : ℕ) : ℕ :=
-  if p = 2 then 2 ^ (n + 2) else p ^ (n + 1)
-
-/-- A model of the `n`-th layer of the cyclotomic `Z_p`-extension of `Q`. For odd `p` this is the
-unique subfield of degree `p ^ n` in the `p ^ (n + 1)`-st cyclotomic field. For `p = 2` it is the
-maximal real subfield of the `2 ^ (n + 2)`-nd cyclotomic field. -/
-def IsRatCyclotomicZpLayer (p n : ℕ) (F : Type) [Field F] [NumberField F] : Prop :=
-  Module.finrank ℚ F = p ^ n ∧
-    Nonempty (F →ₐ[ℚ] CyclotomicField (cyclotomicConductor p n) ℚ) ∧
-      (p = 2 → NumberField.IsTotallyReal F)
-
-/-- A model of the `n`-th layer of the cyclotomic `Z_p`-extension of a number field `K`. -/
-def IsCyclotomicZpLayer (p n : ℕ) (K L : Type) [Field K] [NumberField K] [Field L]
-    [NumberField L] [Algebra K L] : Prop :=
-  ∃ (F : Type) (_ : Field F) (_ : NumberField F),
-    IsRatCyclotomicZpLayer p n F ∧
-      ∃ _ : Algebra F L, IntermediateField.adjoin K (Set.range (algebraMap F L)) = ⊤
 
 /-- The class number of every number field is positive. -/
 @[category test, AMS 11]
@@ -86,19 +73,6 @@ theorem bounded_valuation_is_bigO {v : ℕ → ℕ} {C : ℕ} (h : ∀ n, v n �
     ∀ n, v n ≤ C * (n + 1) := by
   intro n
   exact (h n).trans (Nat.le_mul_of_pos_right _ (Nat.succ_pos n))
-
-/-- The field `Q` is the zeroth layer of every cyclotomic `Z_p`-extension of `Q`. -/
-@[category test, AMS 11]
-theorem isRatCyclotomicZpLayer_zero {p : ℕ} (hp : p.Prime) :
-    IsRatCyclotomicZpLayer p 0 ℚ := by
-  have : NeZero (cyclotomicConductor p 0) := ⟨by
-    unfold cyclotomicConductor
-    split_ifs with h2
-    · norm_num
-    · exact pow_ne_zero _ hp.ne_zero⟩
-  refine ⟨by simp, ⟨IsScalarTower.toAlgHom ℚ ℚ _⟩, ?_⟩
-  intro _
-  infer_instance
 
 /--
 Iwasawa's $\mu = 0$ conjecture. For every number field `K` and every prime `p`, the exponent of
