@@ -50,19 +50,19 @@ termination_by n => n
 
 /-- Term theorems verifying the first few values of the sequence against the official OEIS b-file -/
 @[category test, AMS 11]
-theorem a_1 : a 1 = 393 := by native_decide
+theorem a_1 : a 1 = 393 := by decide +kernel
 
 @[category test, AMS 11]
-theorem a_2 : a 2 = 528 := by native_decide
+theorem a_2 : a 2 = 528 := by decide +kernel
 
 @[category test, AMS 11]
-theorem a_3 : a 3 = 545 := by native_decide
+theorem a_3 : a 3 = 545 := by decide +kernel
 
 @[category test, AMS 11]
-theorem a_4 : a 4 = 660 := by native_decide
+theorem a_4 : a 4 = 660 := by decide +kernel
 
 @[category test, AMS 11]
-theorem a_5 : a 5 = 682 := by native_decide
+theorem a_5 : a 5 = 682 := by decide +kernel
 
 /-- The transition function for these sequences: $f(n) = n + 1 + S(n)$. -/
 def nextTermFn (n : ℕ) : ℕ :=
