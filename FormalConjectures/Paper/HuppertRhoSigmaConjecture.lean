@@ -30,17 +30,16 @@ In the 1980s, Bertram Huppert conjectured that:
 - For every finite group $G$, $|\rho(G)| \le 3\sigma(G)$.
 
 Both inequalities are best possible in general, and both remain open. For solvable groups,
-Gluck (1985) and later authors established linear bounds; Casolo and Dolfi (2009) proved
-$|\rho(G)| \le 3\sigma(G) + 2$ for solvable groups, while for general finite groups the best
-known linear bounds remain larger than $3\sigma(G)$.
+Gluck (1985) established the first linear bound, Manz and Wolf (1993) proved
+$|\rho(G)| \le 3\sigma(G) + 2$, and Akhlaghi, Dolfi, and Pacifici (2021, Corollary 4.6) improved
+this to $|\rho(G)| \le 3\sigma(G)$, while the stronger solvable conjecture with factor $2$ remains
+open. For general finite groups, the best known linear bounds remain larger than $3\sigma(G)$.
 
 *References:*
 - B. Huppert, *Research in representation theory at Mainz (1984–1990)*, Progr. Math. **95**
   (1991), 17–36.
 - O. Manz and T. R. Wolf, *Representations of Solvable Groups*, London Math. Soc. Lecture Note
   Ser. **185**, Cambridge University Press, 1993.
-- C. Casolo and S. Dolfi, *Products of primes in conjugacy class sizes and irreducible character
-  degrees*, Israel J. Math. **174** (2009), 403–418.
 - Z. Akhlaghi, S. Dolfi, and E. Pacifici, *On Huppert's $\rho$–$\sigma$ conjecture*,
   [arXiv:2103.14316](https://arxiv.org/abs/2103.14316) (2021).
 -/
@@ -49,24 +48,19 @@ known linear bounds remain larger than $3\sigma(G)$.
 
 namespace HuppertRhoSigmaConjecture
 
-/-- The set $\operatorname{cd}(G)$ of degrees of irreducible complex representations of a finite
-group $G$. -/
-def charDegrees (G : Type*) [Group G] [Fintype G] : Set ℕ :=
-  {d : ℕ | ∃ ρ : Representation ℂ G (Fin d → ℂ), Representation.IsIrreducible ρ}
-
 /-- The set $\rho(G)$ of primes dividing some irreducible complex character degree of $G$. -/
-def rhoSet (G : Type*) [Group G] [Fintype G] : Set ℕ :=
-  {p : ℕ | p.Prime ∧ ∃ d ∈ charDegrees G, p ∣ d}
+def rhoSet (G : Type) [Group G] : Set ℕ :=
+  {p : ℕ | p.Prime ∧ ∃ d ∈ Group.characterDegrees G, p ∣ d}
 
 /-- The cardinality $|\rho(G)|$ of the set of primes dividing some irreducible complex character
 degree of $G$. -/
-noncomputable def rho (G : Type*) [Group G] [Fintype G] : ℕ :=
+noncomputable def rho (G : Type) [Group G] : ℕ :=
   (rhoSet G).ncard
 
 /-- The maximum number $\sigma(G)$ of distinct prime divisors of a single irreducible complex
 character degree of $G$. -/
-noncomputable def sigma (G : Type*) [Group G] [Fintype G] : ℕ :=
-  sSup {k : ℕ | ∃ d ∈ charDegrees G, d.primeFactors.card = k}
+noncomputable def sigma (G : Type) [Group G] : ℕ :=
+  sSup {k : ℕ | ∃ d ∈ Group.characterDegrees G, d.primeFactors.card = k}
 
 /-- **Huppert's $\rho$–$\sigma$ Conjecture (solvable groups).**
 For every finite solvable group $G$, $|\rho(G)| \le 2\sigma(G)$. -/
@@ -82,90 +76,69 @@ theorem huppert_rho_sigma_conjecture :
     ∀ (G : Type) [Group G] [Fintype G], rho G ≤ 3 * sigma G := by
   sorry
 
-/-- Every finite group admits the trivial $1$-dimensional irreducible complex representation,
-so $1 \in \operatorname{cd}(G)$. -/
-@[category test, AMS 20]
-theorem one_mem_charDegrees (G : Type*) [Group G] [Fintype G] :
-    1 ∈ charDegrees G := by
-  refine ⟨Representation.trivial ℂ G (Fin 1 → ℂ), ?_⟩
-  rw [Representation.irreducible_iff_isSimpleModule_asModule, isSimpleModule_iff]
-  set ρ := Representation.trivial ℂ G (Fin 1 → ℂ)
-  have hbot_ne_top : (⊥ : Submodule (MonoidAlgebra ℂ G) ρ.asModule) ≠ ⊤ := by
-    intro h
-    have h1 : ρ.asModuleEquiv.symm (fun _ => (1 : ℂ)) ∈
-        (⊥ : Submodule (MonoidAlgebra ℂ G) ρ.asModule) := by
-      rw [h]; trivial
-    rw [Submodule.mem_bot] at h1
-    have h1' : (fun _ : Fin 1 => (1 : ℂ)) = 0 := by
-      simpa using congrArg ρ.asModuleEquiv h1
-    have := congr_fun h1' 0
-    simp at this
-  have : Nontrivial (Submodule (MonoidAlgebra ℂ G) ρ.asModule) := ⟨⟨⊥, ⊤, hbot_ne_top⟩⟩
-  refine ⟨fun p => ?_⟩
-  by_cases hp : p = ⊥
-  · left; exact hp
-  · right
-    rw [eq_top_iff]
-    intro x _
-    obtain ⟨y, hy, hy0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hp
-    have hy0' : ρ.asModuleEquiv y 0 ≠ 0 := by
-      intro h0
-      apply hy0
-      apply ρ.asModuleEquiv.injective
-      ext i
-      fin_cases i
-      simpa using h0
-    have hsmul :
-        (algebraMap ℂ (MonoidAlgebra ℂ G) (ρ.asModuleEquiv x 0 / ρ.asModuleEquiv y 0)) • y = x := by
-      rw [algebraMap_smul]
-      apply ρ.asModuleEquiv.injective
-      ext i
-      fin_cases i
-      simp [div_mul_cancel₀ _ hy0']
-    rw [← hsmul]
-    exact p.smul_mem _ hy
-
-/-- Every irreducible complex representation has positive degree. -/
-@[category test, AMS 20]
-theorem pos_of_mem_charDegrees {G : Type*} [Group G] [Fintype G] {d : ℕ}
-    (hd : d ∈ charDegrees G) : 0 < d := by
-  rcases hd with ⟨ρ, hρ⟩
-  have hsimple : IsSimpleModule (MonoidAlgebra ℂ G) ρ.asModule :=
-    (Representation.irreducible_iff_isSimpleModule_asModule ρ).mp hρ
-  by_contra h
-  have hd0 : d = 0 := by omega
-  subst hd0
-  have hnt : Nontrivial (Submodule (MonoidAlgebra ℂ G) ρ.asModule) := hsimple.toNontrivial
-  have hsub : Subsingleton (Submodule (MonoidAlgebra ℂ G) ρ.asModule) := by
-    refine ⟨fun a b => ?_⟩
-    ext x
-    have hx : x = 0 := by
-      apply ρ.asModuleEquiv.injective
-      ext i
-      exact Fin.elim0 i
-    subst hx
-    simp [a.zero_mem, b.zero_mem]
-  exact false_of_nontrivial_of_subsingleton (Submodule (MonoidAlgebra ℂ G) ρ.asModule)
-
+open CategoryTheory in
 /-- For any finite abelian group $G$, every irreducible complex representation has degree $1$,
 so $\operatorname{cd}(G) = \{1\}$. -/
 @[category test, AMS 20]
-theorem charDegrees_commGroup (G : Type*) [CommGroup G] [Fintype G] :
-    charDegrees G = {1} := by
+theorem charDegrees_commGroup (G : Type) [CommGroup G] [Fintype G] :
+    Group.characterDegrees G = {1} := by
   ext d
   simp only [Set.mem_singleton_iff]
   constructor
-  · rintro ⟨ρ, hρ⟩
-    have : ρ.IsIrreducible := hρ
-    have h1 : Module.finrank ℂ (Fin d → ℂ) = 1 :=
-      Representation.IsIrreducible.finrank_eq_one_of_isMulCommutative (ρ := ρ)
-    simpa [Module.finrank_pi_fintype] using h1
+  · rintro ⟨V, hV, rfl⟩
+    have : Representation.IsIrreducible V.ρ := by
+      have hnt : Nontrivial (Subrepresentation V.ρ) := by
+        refine ⟨⟨⊥, ⊤, fun h => ?_⟩⟩
+        have hsub : Subsingleton V := by
+          refine ⟨fun x y => ?_⟩
+          have hx : x ∈ (⊤ : Subrepresentation V.ρ) := trivial
+          have hy : y ∈ (⊤ : Subrepresentation V.ρ) := trivial
+          rw [← h] at hx hy
+          have hx0 : x = 0 := hx
+          have hy0 : y = 0 := hy
+          rw [hx0, hy0]
+        have hid : (𝟙 V : V ⟶ V) = 0 := by ext x; exact Subsingleton.elim _ _
+        exact (hV.mono_isIso_iff_nonzero (𝟙 V)).mp inferInstance hid
+      refine @IsSimpleOrder.mk _ _ _ hnt (fun W => ?_)
+      let ρW : Representation ℂ G W.toSubmodule :=
+        { toFun := fun g => (V.ρ g).restrict (W.apply_mem_toSubmodule g)
+          map_one' := by ext ⟨x, hx⟩; simp
+          map_mul' := fun g₁ g₂ => by ext ⟨x, hx⟩; simp }
+      let VW : FDRep ℂ G := FDRep.of ρW
+      let inc : VW ⟶ V :=
+        { hom := FGModuleCat.ofHom W.toSubmodule.subtype
+          comm := fun g => by ext ⟨x, hx⟩; rfl }
+      have hmono : Mono inc := by
+        refine ⟨fun {Z} a b hab => ?_⟩
+        ext z
+        have h := congr_arg (fun m : Z ⟶ V => m.hom.hom.hom z) hab
+        exact h
+      by_cases hinc : inc = 0
+      · left
+        ext x
+        change x ∈ W.toSubmodule ↔ x = 0
+        constructor
+        · intro hx
+          exact congr_arg (fun m : VW ⟶ V => m.hom.hom.hom ⟨x, hx⟩) hinc
+        · rintro rfl
+          exact W.toSubmodule.zero_mem
+      · right
+        have hiso : IsIso inc := (hV.mono_isIso_iff_nonzero inc).mpr hinc
+        ext x
+        constructor
+        · intro _; trivial
+        · intro _
+          have hcomp := IsIso.inv_hom_id inc
+          have hx : (((inv inc).hom.hom.hom x : W.toSubmodule) : V) = x :=
+            congr_arg (fun m : V ⟶ V => m.hom.hom.hom x) hcomp
+          exact hx ▸ ((inv inc).hom.hom.hom x).2
+    exact Representation.IsIrreducible.finrank_eq_one_of_isMulCommutative (ρ := V.ρ)
   · rintro rfl
-    exact one_mem_charDegrees G
+    exact Group.one_mem_characterDegrees G
 
 /-- For any finite abelian group $G$, $\rho(G) = 0$ and $\sigma(G) = 0$. -/
 @[category test, AMS 20]
-theorem rho_and_sigma_commGroup (G : Type*) [CommGroup G] [Fintype G] :
+theorem rho_and_sigma_commGroup (G : Type) [CommGroup G] [Fintype G] :
     rho G = 0 ∧ sigma G = 0 := by
   have hcd := charDegrees_commGroup G
   have hrhoSet : rhoSet G = ∅ := by
@@ -174,7 +147,7 @@ theorem rho_and_sigma_commGroup (G : Type*) [CommGroup G] [Fintype G] :
       Set.mem_empty_iff_false, iff_false, not_and]
     intro hp
     exact hp.not_dvd_one
-  have hsigmaSet : {k : ℕ | ∃ d ∈ charDegrees G, d.primeFactors.card = k} = {0} := by
+  have hsigmaSet : {k : ℕ | ∃ d ∈ Group.characterDegrees G, d.primeFactors.card = k} = {0} := by
     ext k
     simp [hcd, eq_comm]
   constructor
@@ -183,7 +156,7 @@ theorem rho_and_sigma_commGroup (G : Type*) [CommGroup G] [Fintype G] :
 
 /-- Huppert's $\rho$–$\sigma$ conjecture holds for every finite abelian group $G$. -/
 @[category test, AMS 20]
-theorem huppert_rho_sigma_commGroup (G : Type*) [CommGroup G] [Fintype G] :
+theorem huppert_rho_sigma_commGroup (G : Type) [CommGroup G] [Fintype G] :
     rho G ≤ 2 * sigma G := by
   obtain ⟨hr, hs⟩ := rho_and_sigma_commGroup G
   simp [hr, hs]
