@@ -29,6 +29,15 @@ orientation $u < v$ on `Fin n`. Lovász, Thomassen, Wu, and Zhang proved that ev
 $6$-edge-connected graph is $\mathbb{Z}_3$-connected. The $5$-edge-connected case remains open
 and implies Tutte's $3$-flow conjecture.
 
+The conjecture is stated for simple graphs. This is no restriction: Conjecture 4 of Jaeger et al.
+is stated for multigraphs, but the multigraph case reduces to the simple-graph case. Replace each
+vertex by a clique of at least six vertices, large enough that the edges incident to a vertex have
+distinct endpoints in its clique. A cut that splits a clique contains at least five clique edges,
+and a cut that respects the cliques corresponds to a cut of the original multigraph, so the
+clique expansion of a $5$-edge-connected multigraph is $5$-edge-connected. Given a flow realizing
+a lifted boundary in the expansion, summing the boundaries over each clique gives a flow realizing
+the required boundary on the original multigraph.
+
 *References:*
 * F. Jaeger, N. Linial, C. Payan, and M. Tarsi, *Group connectivity of graphs — a
   nonhomogeneous analogue of nowhere-zero flow properties*, J. Combin. Theory Ser. B **56**
@@ -42,15 +51,6 @@ and implies Tutte's $3$-flow conjecture.
 open Finset
 
 namespace JaegerLinialPayanTarsiConjecture
-
-/-- The number of edges of `G` with one end in `S` and the other end outside `S`. -/
-def edgeCutCount {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
-    (S : Finset (Fin n)) : ℕ :=
-  ((univ : Finset (Fin n × Fin n)).filter fun p => p.1 ∈ S ∧ p.2 ∉ S ∧ G.Adj p.1 p.2).card
-
-/-- `G` is `k`-edge-connected if every nonempty proper vertex set has at least `k` outgoing edges. -/
-def IsKEdgeConnected {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (k : ℕ) : Prop :=
-  ∀ S : Finset (Fin n), S.Nonempty → S ≠ univ → k ≤ edgeCutCount G S
 
 /-- The boundary of `f` at `v`, using the orientation `u < v` on each edge. -/
 def boundary {n : ℕ} {A : Type*} [AddCommGroup A] (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
@@ -72,7 +72,7 @@ Every $5$-edge-connected finite simple graph is $\mathbb{Z}_3$-connected.
 -/
 @[category research open, AMS 5]
 theorem jaeger_linial_payan_tarsi_conjecture {n : ℕ} (G : SimpleGraph (Fin n))
-    [DecidableRel G.Adj] (_hG : IsKEdgeConnected G 5) :
+    [DecidableRel G.Adj] (_hG : G.IsEdgeConnected 5) :
     IsGroupConnected G (ZMod 3) := by
   sorry
 
