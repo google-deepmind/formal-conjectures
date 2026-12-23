@@ -23,6 +23,9 @@ public import FormalConjecturesUtil
 *References:*
 - [erdosproblems.com/313](https://www.erdosproblems.com/313)
 - [A54377](https://oeis.org/A54377) (Primary pseudoperfect numbers)
+- [Wikipedia, Primary pseudoperfect number](https://en.wikipedia.org/wiki/Primary_pseudoperfect_number)
+- Butske, W., Jaje, L. M. and Mayernik, D. R. (1999). *On the equation $\sum_{p \mid N} 1/p + 1/N = 1$,
+  pseudoperfect numbers, and partially weighted graphs*, Math. Comp. 69, 407–420.
 -/
 
 @[expose] public section
@@ -100,5 +103,13 @@ theorem erdos_313.variants.exists_at_least_eight_primary_pseudoperfect :
       = ((S.card : ℕ) : ℕ∞) := by decide
     _ = (↑S : Set ℕ).encard := (Set.encard_coe_eq_coe_finsetCard S).symm
     _ ≤ Set.encard {n | IsPrimaryPseudoperfect n} := Set.encard_le_encard hS
+
+/--
+**Odd primary pseudoperfect numbers.** Is there an odd primary pseudoperfect number?
+-/
+@[category research open, question, AMS 11]
+theorem erdos_313.variants.exists_odd_primary_pseudoperfect :
+    ∃ N : ℕ, Odd N ∧ IsPrimaryPseudoperfect N := by
+  sorry
 
 end Erdos313
