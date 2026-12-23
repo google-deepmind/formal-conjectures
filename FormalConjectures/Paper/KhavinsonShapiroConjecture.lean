@@ -24,16 +24,19 @@ A bounded domain $\Omega \subset \mathbb{R}^d$ has the polynomial Dirichlet prop
 polynomial agrees on $\partial\Omega$ with a harmonic polynomial. Ellipsoids have this property by
 Fischer's theorem. Khavinson and Shapiro conjectured that no other bounded domains do.
 
-Shao and Zhan posted a preprint in August 2026 claiming the planar case. The conjecture in
-dimensions $d \ge 3$ remains open.
+Shao and Zhan posted a preprint in August 2026 claiming the planar case for bounded domains whose
+boundary is a finite union of pairwise disjoint Jordan curves [SZ26, Theorem 1.1]; this does not
+cover arbitrary bounded planar domains. The conjecture in dimensions $d \ge 3$ remains open.
 
 *References:*
 - [KS92] D. Khavinson and H. S. Shapiro, *Dirichlet's problem when the data is an entire
   function*, Bull. London Math. Soc. **24** (1992), 456–468.
+  [doi:10.1112/blms/24.5.456](https://doi.org/10.1112/blms/24.5.456)
 - [SZ26] F. Shao and W. Zhan, *Proof of the planar Khavinson--Shapiro conjecture*,
-  arXiv:2608.29909, 2026.
+  [arXiv:2608.29909](https://arxiv.org/abs/2608.29909), 2026.
 - [Render] H. Render, *Real Bargmann spaces, Fischer decompositions, and sets of uniqueness for
   polyharmonic functions*, Duke Math. J. **142** (2008), 313–352.
+  [doi:10.1215/00127094-2008-008](https://doi.org/10.1215/00127094-2008-008)
 
 *AMS classification:* 31B05, 35J05.
 -/
