@@ -46,37 +46,6 @@ def IsPrimitiveRootMod (g m : ℕ) : Prop := orderOf (g : ZMod m) = m.totient
 /-- The least positive primitive root modulo `m`. -/
 noncomputable def leastPrimitiveRoot (m : ℕ) : ℕ := sInf {g : ℕ | 0 < g ∧ IsPrimitiveRootMod g m}
 
-/-- If `x ^ n = 1` and `x ^ (n / q) ≠ 1` for every prime `q` dividing `n`, then `x` has order `n`. -/
-@[category textbook, AMS 11]
-private lemma orderOf_eq_of_forall_prime {G : Type*} [Monoid G] {x : G} {n : ℕ} (hn : 0 < n)
-    (h1 : x ^ n = 1) (h2 : ∀ q ∈ n.primeFactors, x ^ (n / q) ≠ 1) : orderOf x = n := by
-  have hdvd : orderOf x ∣ n := orderOf_dvd_iff_pow_eq_one.2 h1
-  by_contra hne
-  have hpos : 0 < orderOf x := Nat.pos_of_ne_zero (by
-    intro h0
-    rw [h0] at hdvd
-    exact hn.ne' (Nat.eq_zero_of_zero_dvd hdvd))
-  have hlt : orderOf x < n := lt_of_le_of_ne (Nat.le_of_dvd hn hdvd) hne
-  have hk : 1 < n / orderOf x := by
-    have h1' := Nat.div_mul_cancel hdvd
-    by_contra hc
-    have : n / orderOf x ≤ 1 := by omega
-    have : n ≤ orderOf x := by nlinarith
-    omega
-  obtain ⟨q, hq, hqk⟩ := Nat.exists_prime_and_dvd hk.ne'
-  have hqn : q ∣ n := hqk.trans (Nat.div_dvd_of_dvd hdvd)
-  have hdo : orderOf x ∣ n / q := by
-    obtain ⟨c, hc⟩ := hqk
-    refine ⟨c, ?_⟩
-    apply Nat.eq_of_mul_eq_mul_left hq.pos
-    rw [Nat.mul_div_cancel' hqn]
-    calc n = n / orderOf x * orderOf x := (Nat.div_mul_cancel hdvd).symm
-      _ = q * c * orderOf x := by rw [hc]
-      _ = q * (orderOf x * c) := by ring
-  exact h2 q (Nat.mem_primeFactors.2 ⟨hq, hqn, hn.ne'⟩)
-    (orderOf_dvd_iff_pow_eq_one.1 hdo)
-
-
 /-- A power is `1` in `ZMod m` exactly when it is congruent to `1` modulo `m`. -/
 @[category textbook, AMS 11]
 private lemma pow_zmod_eq_one_iff_modEq {g m k : ℕ} (hm : m ≠ 0) :
@@ -105,9 +74,8 @@ private lemma isPrimitiveRootMod_iff {g m : ℕ} (hm : 1 < m) :
       have := Nat.le_of_dvd (Nat.div_pos (Nat.le_of_dvd ht hqd) hq'.pos) hd
       omega
   · rintro ⟨h1, h2⟩
-    refine orderOf_eq_of_forall_prime ht ((pow_zmod_eq_one_iff_modEq hm0).2 h1) fun q hq => ?_
-    intro hc
-    exact h2 q hq ((pow_zmod_eq_one_iff_modEq hm0).1 hc)
+    refine orderOf_eq_of_pow_and_pow_div_prime ((pow_zmod_eq_one_iff_modEq hm0).2 h1) fun q hqp hqd hc => ?_
+    exact h2 q (Nat.mem_primeFactors.2 ⟨hqp, hqd, ht.ne'⟩) ((pow_zmod_eq_one_iff_modEq hm0).1 hc)
 
 /-- Any positive primitive root modulo `m` is an upper bound for the least one. -/
 @[category textbook, AMS 11]
@@ -119,7 +87,9 @@ private lemma leastPrimitiveRoot_le {g m : ℕ} (hg : 0 < g) (h : IsPrimitiveRoo
 @[category textbook, AMS 11]
 private lemma leastPrimitiveRoot_spec {m : ℕ} (hex : ∃ g, 0 < g ∧ IsPrimitiveRootMod g m) :
     0 < leastPrimitiveRoot m ∧ IsPrimitiveRootMod (leastPrimitiveRoot m) m :=
-  Nat.sInf_mem hex
+  by
+    obtain ⟨g, hg⟩ := hex
+    exact Nat.sInf_mem ⟨g, show g ∈ {g : ℕ | 0 < g ∧ IsPrimitiveRootMod g m} from hg⟩
 
 /-- If no positive `g < k` is a primitive root modulo `m`, then `k` is a lower bound for the least one. -/
 @[category textbook, AMS 11]
@@ -138,7 +108,7 @@ def IsNonGenerousPrime (p : ℕ) : Prop :=
 **Non-generous primes.** Only three non-generous primes are known: $2$, $40487$ and
 $6692367337$. Are there any others?
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem exists_other_nonGenerousPrime :
     ∃ p : ℕ, IsNonGenerousPrime p ∧ p ∉ ({2, 40487, 6692367337} : Set ℕ) := by
   sorry
@@ -169,7 +139,7 @@ theorem leastPrimitiveRoot_3 : leastPrimitiveRoot 3 = 2 := by
   intro a ha hlt hpa
   rw [isPrimitiveRootMod_iff (by norm_num), ht, hpf] at hpa
   interval_cases a
-  all_goals (revert hpa; decide)
+  revert hpa; decide
 
 /-- The least positive primitive root modulo $4$ is $3$. -/
 @[category test, AMS 11]
@@ -201,7 +171,7 @@ theorem leastPrimitiveRoot_5 : leastPrimitiveRoot 5 = 2 := by
   intro a ha hlt hpa
   rw [isPrimitiveRootMod_iff (by norm_num), ht, hpf] at hpa
   interval_cases a
-  all_goals (revert hpa; decide)
+  revert hpa; decide
 
 /-- The least positive primitive root modulo $7$ is $3$. -/
 @[category test, AMS 11]
@@ -235,7 +205,7 @@ theorem leastPrimitiveRoot_9 : leastPrimitiveRoot 9 = 2 := by
   intro a ha hlt hpa
   rw [isPrimitiveRootMod_iff (by norm_num), ht, hpf] at hpa
   interval_cases a
-  all_goals (revert hpa; decide)
+  revert hpa; decide
 
 /-- The least positive primitive root modulo $25$ is $2$. -/
 @[category test, AMS 11]
@@ -252,7 +222,7 @@ theorem leastPrimitiveRoot_25 : leastPrimitiveRoot 25 = 2 := by
   intro a ha hlt hpa
   rw [isPrimitiveRootMod_iff (by norm_num), ht, hpf] at hpa
   interval_cases a
-  all_goals (revert hpa; decide)
+  revert hpa; decide
 
 /-- The least positive primitive root modulo $49$ is $3$. -/
 @[category test, AMS 11]
