@@ -295,7 +295,7 @@ noncomputable def alexanderPoly {D : Type*} [Fintype D] [DecidableEq D]
       let positive := σ o = u
       let add := fun col z => if j = col then z else 0
       if positive then add iArc 1 + add jArc (-X) + add kArc (X - 1)
-      else add iArc 1 + add jArc (-X) + add kArc (1 - X)
+      else add iArc (-X) + add jArc 1 + add kArc (X - 1)
     if n = 1 then 1
     else
       let A : Matrix (Fin (n - 1)) (Fin (n - 1)) (Polynomial ℤ) :=
@@ -944,7 +944,7 @@ theorem alexanderPoly_trefoil :
     let positive := trefoilSigma o = u
     let add := fun col z => if j = col then z else 0
     if positive then add iArc 1 + add jArc (-X) + add kArc (X - 1)
-    else add iArc 1 + add jArc (-X) + add kArc (1 - X)
+    else add iArc (-X) + add jArc 1 + add kArc (X - 1)
   have hpoly : alexanderPoly h =
       if n = 0 then 1 else if n = 1 then 1 else
         Matrix.det (fun i j : Fin (n - 1) =>
@@ -1200,5 +1200,258 @@ theorem isTrapezoidal_neg {p : Polynomial ℤ} (hp : IsTrapezoidal p) :
   obtain ⟨hp0, L, R, hrest⟩ := hp
   refine ⟨neg_ne_zero.mpr hp0, L, R, ?_⟩
   simpa [natDegree_neg, natTrailingDegree_neg, coeff_neg, abs_neg] using hrest
+
+
+/-- Conjugating a permutation preserves its number of orbits. -/
+@[category API, AMS 57]
+lemma numOrbits_conj {D : Type*} [Fintype D] [DecidableEq D] (g τ : Perm D) :
+    numOrbits (g * τ * g⁻¹) = numOrbits τ := by
+  have hsc : ∀ x y : D, SameCycle (g * τ * g⁻¹) x y ↔ SameCycle τ (g⁻¹ x) (g⁻¹ y) := by
+    intro x y
+    constructor
+    · rintro ⟨k, rfl⟩
+      refine ⟨k, ?_⟩
+      rw [conj_zpow]
+      simp [Perm.mul_apply]
+    · rintro ⟨k, hk⟩
+      refine ⟨k, ?_⟩
+      rw [conj_zpow, Perm.mul_apply, Perm.mul_apply, hk]
+      simp
+  have horb : ∀ d : D, (orbitOf (g * τ * g⁻¹) d).image (fun x => g⁻¹ x) = orbitOf τ (g⁻¹ d) := by
+    intro d
+    ext x
+    rw [Finset.mem_image, mem_orbitOf]
+    constructor
+    · rintro ⟨y, hy, rfl⟩
+      exact (hsc d y).mp (mem_orbitOf.mp hy)
+    · intro hx
+      exact ⟨g x, mem_orbitOf.mpr ((hsc d (g x)).mpr (by simpa using hx)), by simp⟩
+  unfold numOrbits
+  refine Finset.card_bij (fun s _ => s.image (fun x => g⁻¹ x)) ?_ ?_ ?_
+  · intro s hs
+    obtain ⟨d, _, rfl⟩ := Finset.mem_image.mp hs
+    exact Finset.mem_image.mpr ⟨g⁻¹ d, Finset.mem_univ _, (horb d).symm⟩
+  · intro s₁ _ s₂ _ heq
+    ext x
+    have h := Finset.ext_iff.mp heq (g⁻¹ x)
+    simp only [Finset.mem_image, EmbeddingLike.apply_eq_iff_eq, exists_eq_right] at h
+    exact h
+  · intro s hs
+    obtain ⟨d, _, rfl⟩ := Finset.mem_image.mp hs
+    refine ⟨orbitOf (g * τ * g⁻¹) (g d), Finset.mem_image.mpr ⟨g d, Finset.mem_univ _, rfl⟩, ?_⟩
+    simpa using horb (g d)
+
+/-- Inverting a permutation preserves its number of orbits. -/
+@[category API, AMS 57]
+lemma numOrbits_inv {D : Type*} [Fintype D] [DecidableEq D] (τ : Perm D) :
+    numOrbits τ⁻¹ = numOrbits τ := by
+  have horb : ∀ d : D, orbitOf τ⁻¹ d = orbitOf τ d := by
+    intro d
+    ext x
+    simp [mem_orbitOf, Equiv.Perm.sameCycle_inv]
+  unfold numOrbits
+  congr 1
+  ext s
+  simp [horb]
+
+/-- The mirror trefoil diagram, obtained by reversing the cyclic crossing orientation
+`trefoilSigma` to `trefoilSigma⁻¹` so that every crossing is negative. -/
+@[category API, AMS 57]
+lemma mirrorTrefoil_isAlternatingKnotDiagram :
+    IsAlternatingKnotDiagram trefoilAlpha trefoilSigma⁻¹ trefoilIsOver trefoilIsIncoming := by
+  have h := trefoil_isAlternatingKnotDiagram
+  have hsq : trefoilSigma⁻¹ ^ 2 = trefoilSigma ^ 2 := by
+    have h4 : trefoilSigma ^ 4 = 1 := h.sigma_four
+    have h2 : trefoilSigma ^ 2 * trefoilSigma ^ 2 = 1 := by simpa [← pow_add] using h4
+    calc
+      trefoilSigma⁻¹ ^ 2 = (trefoilSigma ^ 2)⁻¹ := inv_pow _ _
+      _ = trefoilSigma ^ 2 := inv_eq_of_mul_eq_one_right h2
+  have hsq_app : ∀ d, trefoilSigma⁻¹ (trefoilSigma⁻¹ d) = trefoilSigma (trefoilSigma d) := by
+    intro d
+    have := Equiv.Perm.congr_fun hsq d
+    simpa [pow_two, Equiv.Perm.mul_apply] using this
+  have hsc : ∀ d x, SameCycle trefoilSigma⁻¹ d x ↔ SameCycle trefoilSigma d x := fun _ _ =>
+    Equiv.Perm.sameCycle_inv
+  have hstep : strandStep trefoilAlpha trefoilSigma⁻¹ trefoilIsIncoming =
+      strandStep trefoilAlpha trefoilSigma trefoilIsIncoming := by
+    funext d; simp only [strandStep]; rw [hsq_app d]
+  refine ⟨h.alpha_sq, h.alpha_free, ?_, ?_, ?_, ?_, ?_, ?_, h.over_edge, h.incoming_edge, ?_,
+    ?_, ?_, ?_⟩
+  · rw [inv_pow, h.sigma_four, inv_one]
+  · intro d
+    refine ⟨fun hd => ?_, ?_⟩
+    · have := congrArg trefoilSigma hd
+      simp at this
+      exact (h.sigma_free d).1 this.symm
+    · rw [hsq_app]; exact (h.sigma_free d).2
+  · have ha : trefoilAlpha⁻¹ = trefoilAlpha :=
+      inv_eq_of_mul_eq_one_right (by simpa [pow_two] using h.alpha_sq)
+    have hconj : (trefoilSigma⁻¹ * trefoilAlpha)⁻¹ =
+        trefoilAlpha * (trefoilSigma * trefoilAlpha) * trefoilAlpha⁻¹ := by
+      rw [mul_inv_rev, inv_inv, ha]
+      have hsqa : trefoilAlpha * trefoilAlpha = 1 := by simpa [pow_two] using h.alpha_sq
+      rw [mul_assoc, mul_assoc, hsqa, mul_one]
+    have horb2 : numOrbits (trefoilSigma⁻¹ * trefoilAlpha) =
+        numOrbits (trefoilSigma * trefoilAlpha) := by
+      rw [← numOrbits_inv (trefoilSigma⁻¹ * trefoilAlpha), hconj, numOrbits_conj]
+    rw [numOrbits_inv, horb2]
+    exact h.planar
+  · rw [hsq]; exact h.knot
+  · intro d; rw [hsq_app]; exact h.over_opposite d
+  · intro d
+    have := h.over_turn (trefoilSigma⁻¹ d)
+    simpa using this.symm
+  · intro d; rw [hsq_app]; exact h.incoming_through d
+  · intro d; simpa [hsc] using h.unique_in_under d
+  · intro d; simpa [hsc] using h.unique_in_over d
+  · intro d; rw [hstep]; exact h.under_ahead d
+
+set_option maxHeartbeats 2000000 in
+/-- Diagram-level negative-crossing test: the mirror trefoil (all crossings negative) has
+Alexander polynomial `±(1 - t + t^2)`. -/
+@[category test, AMS 57]
+theorem alexanderPoly_mirrorTrefoil :
+    alexanderPoly mirrorTrefoil_isAlternatingKnotDiagram = 1 - X + X ^ 2 ∨
+      alexanderPoly mirrorTrefoil_isAlternatingKnotDiagram = -(1 - X + X ^ 2) := by
+  let h := mirrorTrefoil_isAlternatingKnotDiagram
+  let h0 := trefoil_isAlternatingKnotDiagram
+  have hsc : ∀ d x, SameCycle trefoilSigma⁻¹ d x ↔ SameCycle trefoilSigma d x := fun _ _ =>
+    Equiv.Perm.sameCycle_inv
+  let n := numOrbits trefoilSigma⁻¹
+  have hn : n = 3 := by
+    dsimp [n]
+    rw [numOrbits_inv, trefoil_numOrbits]
+  have hsq_app : ∀ d, trefoilSigma⁻¹ (trefoilSigma⁻¹ d) = trefoilSigma (trefoilSigma d) := by
+    intro d
+    have h4 : trefoilSigma ^ 4 = 1 := h0.sigma_four
+    have h2 : trefoilSigma ^ 2 * trefoilSigma ^ 2 = 1 := by simpa [← pow_add] using h4
+    have hsq : trefoilSigma⁻¹ ^ 2 = trefoilSigma ^ 2 := by
+      calc trefoilSigma⁻¹ ^ 2 = (trefoilSigma ^ 2)⁻¹ := inv_pow _ _
+      _ = trefoilSigma ^ 2 := inv_eq_of_mul_eq_one_right h2
+    have := Equiv.Perm.congr_fun hsq d
+    simpa [pow_two, Equiv.Perm.mul_apply] using this
+  have hstep : strandStep trefoilAlpha trefoilSigma⁻¹ trefoilIsIncoming =
+      strandStep trefoilAlpha trefoilSigma trefoilIsIncoming := by
+    funext d; simp only [strandStep]; rw [hsq_app d]
+  have harc : ∀ d, arcEnd h d = trefoilArcEndFun d := by
+    intro d
+    have : arcEnd h d = arcEnd h0 d := by simp [arcEnd, hstep]
+    rw [this, trefoil_arcEnd]
+  have hover : ∀ d, inOverDart h d = inOverDart h0 d := by
+    intro d
+    have hs := inOverDart_spec h d
+    exact (h0.unique_in_over d).unique ⟨(hsc d _).mp hs.1, hs.2.1, hs.2.2⟩ (inOverDart_spec h0 d)
+  have hneg : ∀ u, u = 0 ∨ u = 4 ∨ u = 8 → ¬ (trefoilSigma⁻¹ (inOverDart h u) = u) := by
+    intro u hu heq
+    rw [hover u, trefoil_inOverDart] at heq
+    have h1 : (⟨u.1 / 4 * 4 + 3, by have := u.2; omega⟩ : Fin 12) = trefoilSigma u := by
+      have := congrArg trefoilSigma heq
+      simpa using this
+    rw [trefoilSigma_apply] at h1
+    rcases hu with rfl | rfl | rfl <;> simp [trefoilSigmaFun, Fin.ext_iff] at h1
+  let under := inUnderDarts trefoilIsOver trefoilIsIncoming
+  let eA : under ≃ Fin n := under.equivFinOfCardEq (card_inUnderDarts h)
+  let arcIndex (d : Fin 12) : Fin n := eA ⟨arcEnd h d, arcEnd_mem h d⟩
+  let entry (i j : Fin n) : Polynomial ℤ :=
+    let u := (eA.symm i).1
+    let o := inOverDart h u
+    let iArc := i
+    let jArc := arcIndex (trefoilSigma⁻¹ (trefoilSigma⁻¹ u))
+    let kArc := arcIndex o
+    let positive := trefoilSigma⁻¹ o = u
+    let add := fun col z => if j = col then z else 0
+    if positive then add iArc 1 + add jArc (-X) + add kArc (X - 1)
+    else add iArc (-X) + add jArc 1 + add kArc (X - 1)
+  have hpoly : alexanderPoly h =
+      if n = 0 then 1 else if n = 1 then 1 else
+        Matrix.det (fun i j : Fin (n - 1) =>
+          entry ⟨i.1 + 1, by have := i.2; omega⟩ ⟨j.1 + 1, by have := j.2; omega⟩) := by
+    simp [alexanderPoly, n, under, eA, arcIndex, entry]
+  simp [hpoly, hn]
+  let a : Fin 12 := (eA.symm ⟨0, by omega⟩).1
+  let b : Fin 12 := (eA.symm ⟨1, by omega⟩).1
+  let c : Fin 12 := (eA.symm ⟨2, by omega⟩).1
+  have ha : a = 0 ∨ a = 4 ∨ a = 8 := trefoil_under_cases (eA.symm ⟨0, by omega⟩).2
+  have hb : b = 0 ∨ b = 4 ∨ b = 8 := trefoil_under_cases (eA.symm ⟨1, by omega⟩).2
+  have hc : c = 0 ∨ c = 4 ∨ c = 8 := trefoil_under_cases (eA.symm ⟨2, by omega⟩).2
+  have hne : a ≠ b ∧ a ≠ c ∧ b ≠ c := by
+    refine ⟨?_, ?_, ?_⟩
+    · intro heq; have : (⟨0, by omega⟩ : Fin n) = ⟨1, by omega⟩ := eA.symm.injective (Subtype.ext heq); cases this
+    · intro heq; have : (⟨0, by omega⟩ : Fin n) = ⟨2, by omega⟩ := eA.symm.injective (Subtype.ext heq); cases this
+    · intro heq; have : (⟨1, by omega⟩ : Fin n) = ⟨2, by omega⟩ := eA.symm.injective (Subtype.ext heq); cases this
+  have jArc0 : arcIndex (trefoilSigma⁻¹ (trefoilSigma⁻¹ 0)) = eA ⟨8, by decide⟩ := by
+    apply congrArg eA; apply Subtype.ext; change arcEnd h (trefoilSigma⁻¹ (trefoilSigma⁻¹ 0)) = 8; rw [hsq_app, trefoil_out_under 0 (by decide)]; simp [harc, trefoilArcEndFun]
+  have jArc4 : arcIndex (trefoilSigma⁻¹ (trefoilSigma⁻¹ 4)) = eA ⟨0, by decide⟩ := by
+    apply congrArg eA; apply Subtype.ext; change arcEnd h (trefoilSigma⁻¹ (trefoilSigma⁻¹ 4)) = 0; rw [hsq_app, trefoil_out_under 4 (by decide)]; simp [harc, trefoilArcEndFun]
+  have jArc8 : arcIndex (trefoilSigma⁻¹ (trefoilSigma⁻¹ 8)) = eA ⟨4, by decide⟩ := by
+    apply congrArg eA; apply Subtype.ext; change arcEnd h (trefoilSigma⁻¹ (trefoilSigma⁻¹ 8)) = 4; rw [hsq_app, trefoil_out_under 8 (by decide)]; simp [harc, trefoilArcEndFun]
+  have kArc0 : arcIndex (inOverDart h 0) = eA ⟨4, by decide⟩ := by
+    apply congrArg eA; apply Subtype.ext; simp [hover, trefoil_inOverDart, harc, trefoilArcEndFun]
+  have kArc4 : arcIndex (inOverDart h 4) = eA ⟨8, by decide⟩ := by
+    apply congrArg eA; apply Subtype.ext; simp [hover, trefoil_inOverDart, harc, trefoilArcEndFun]
+  have kArc8 : arcIndex (inOverDart h 8) = eA ⟨0, by decide⟩ := by
+    apply congrArg eA; apply Subtype.ext; simp [hover, trefoil_inOverDart, harc, trefoilArcEndFun]
+  have hnm : n - 1 = 2 := by omega
+  let A : Matrix (Fin 2) (Fin 2) (Polynomial ℤ) := fun i j =>
+    entry ⟨i.1 + 1, by have := i.2; omega⟩ ⟨j.1 + 1, by have := j.2; omega⟩
+  have hdetA : A.det =
+      entry ⟨1, by omega⟩ ⟨1, by omega⟩ * entry ⟨2, by omega⟩ ⟨2, by omega⟩ -
+        entry ⟨1, by omega⟩ ⟨2, by omega⟩ * entry ⟨2, by omega⟩ ⟨1, by omega⟩ := by
+    rw [Matrix.det_fin_two]; simp [A]
+  have hdet :
+      Matrix.det (fun i j : Fin (n - 1) =>
+        entry ⟨i.1 + 1, by have := i.2; omega⟩ ⟨j.1 + 1, by have := j.2; omega⟩) = A.det := by
+    let e : Fin (n - 1) ≃ Fin 2 := finCongr hnm
+    have hA : (fun i j : Fin (n - 1) =>
+        entry ⟨i.1 + 1, by have := i.2; omega⟩ ⟨j.1 + 1, by have := j.2; omega⟩) =
+        A.submatrix e e := by
+      funext i j; simp only [A]; apply congrArg₂ entry <;> apply Fin.ext <;> simp [e]
+    rw [hA, Matrix.det_submatrix_equiv_self]
+  rw [hdet, hdetA]
+  have idx_of {d : Fin 12} {i : Fin n} (hd : d ∈ under)
+      (hi : (eA.symm i).1 = d) : eA ⟨d, hd⟩ = i := by
+    apply eA.symm.injective; apply Subtype.ext; simpa using hi.symm
+  have eval (i j : Fin n) (u : Fin 12) (hu : u = 0 ∨ u = 4 ∨ u = 8)
+      (hiu : (eA.symm i).1 = u) :
+      entry i j =
+        (if j = i then -X else 0) +
+          (if j = arcIndex (trefoilSigma⁻¹ (trefoilSigma⁻¹ u)) then 1 else 0) +
+            (if j = arcIndex (inOverDart h u) then X - 1 else 0) := by
+    dsimp only [entry]
+    rw [hiu]
+    simp only [ite_eq_right_iff]
+    intro hpos
+    exact (hneg u hu hpos).elim
+  rcases ha with ha0 | ha4 | ha8
+  · have hb' : b = 4 ∨ b = 8 := by rcases hb with h1 | h1 | h1 <;> [exact (hne.1 (ha0.trans h1.symm)).elim; exact Or.inl h1; exact Or.inr h1]
+    rcases hb' with hb4 | hb8
+    · have hc8 : c = 8 := by rcases hc with h1 | h1 | h1 <;> [exact (hne.2.1 (ha0.trans h1.symm)).elim; exact (hne.2.2 (hb4.trans h1.symm)).elim; exact h1]
+      have i0 := idx_of (by decide) ha0; have i4 := idx_of (by decide) hb4; have i8 := idx_of (by decide) hc8
+      rw [eval _ _ 4 (by decide) hb4, eval _ _ 8 (by decide) hc8, eval _ _ 4 (by decide) hb4, eval _ _ 8 (by decide) hc8, jArc4, kArc4, jArc8, kArc8, i0, i4, i8]
+      left; simp; ring
+    · have hc4 : c = 4 := by rcases hc with h1 | h1 | h1 <;> [exact (hne.2.1 (ha0.trans h1.symm)).elim; exact h1; exact (hne.2.2 (hb8.trans h1.symm)).elim]
+      have i0 := idx_of (by decide) ha0; have i8 := idx_of (by decide) hb8; have i4 := idx_of (by decide) hc4
+      rw [eval _ _ 8 (by decide) hb8, eval _ _ 4 (by decide) hc4, eval _ _ 8 (by decide) hb8, eval _ _ 4 (by decide) hc4, jArc4, kArc4, jArc8, kArc8, i0, i4, i8]
+      left; simp; ring
+  · have hb' : b = 0 ∨ b = 8 := by rcases hb with h1 | h1 | h1 <;> [exact Or.inl h1; exact (hne.1 (ha4.trans h1.symm)).elim; exact Or.inr h1]
+    rcases hb' with hb0 | hb8
+    · have hc8 : c = 8 := by rcases hc with h1 | h1 | h1 <;> [exact (hne.2.2 (hb0.trans h1.symm)).elim; exact (hne.2.1 (ha4.trans h1.symm)).elim; exact h1]
+      have i4 := idx_of (by decide) ha4; have i0 := idx_of (by decide) hb0; have i8 := idx_of (by decide) hc8
+      rw [eval _ _ 0 (by decide) hb0, eval _ _ 8 (by decide) hc8, eval _ _ 0 (by decide) hb0, eval _ _ 8 (by decide) hc8, jArc0, kArc0, jArc8, kArc8, i0, i4, i8]
+      left; simp; ring
+    · have hc0 : c = 0 := by rcases hc with h1 | h1 | h1 <;> [exact h1; exact (hne.2.1 (ha4.trans h1.symm)).elim; exact (hne.2.2 (hb8.trans h1.symm)).elim]
+      have i4 := idx_of (by decide) ha4; have i8 := idx_of (by decide) hb8; have i0 := idx_of (by decide) hc0
+      rw [eval _ _ 8 (by decide) hb8, eval _ _ 0 (by decide) hc0, eval _ _ 8 (by decide) hb8, eval _ _ 0 (by decide) hc0, jArc0, kArc0, jArc8, kArc8, i0, i4, i8]
+      left; simp; ring
+  · have hb' : b = 0 ∨ b = 4 := by rcases hb with h1 | h1 | h1 <;> [exact Or.inl h1; exact Or.inr h1; exact (hne.1 (ha8.trans h1.symm)).elim]
+    rcases hb' with hb0 | hb4
+    · have hc4 : c = 4 := by rcases hc with h1 | h1 | h1 <;> [exact (hne.2.2 (hb0.trans h1.symm)).elim; exact h1; exact (hne.2.1 (ha8.trans h1.symm)).elim]
+      have i8 := idx_of (by decide) ha8; have i0 := idx_of (by decide) hb0; have i4 := idx_of (by decide) hc4
+      rw [eval _ _ 0 (by decide) hb0, eval _ _ 4 (by decide) hc4, eval _ _ 0 (by decide) hb0, eval _ _ 4 (by decide) hc4, jArc0, kArc0, jArc4, kArc4, i0, i4, i8]
+      left; simp; ring
+    · have hc0 : c = 0 := by rcases hc with h1 | h1 | h1 <;> [exact h1; exact (hne.2.2 (hb4.trans h1.symm)).elim; exact (hne.2.1 (ha8.trans h1.symm)).elim]
+      have i8 := idx_of (by decide) ha8; have i4 := idx_of (by decide) hb4; have i0 := idx_of (by decide) hc0
+      rw [eval _ _ 4 (by decide) hb4, eval _ _ 0 (by decide) hc0, eval _ _ 4 (by decide) hb4, eval _ _ 0 (by decide) hc0, jArc0, kArc0, jArc4, kArc4, i0, i4, i8]
+      left; simp; ring
 
 end FoxTrapezoidalConjecture
