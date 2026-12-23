@@ -93,6 +93,7 @@ public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Ver
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CompleteGraphEdgeCount
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cvetkovic
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CrossingNumber
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cycle
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CycleRank
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Decomposition
