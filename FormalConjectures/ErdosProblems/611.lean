@@ -61,6 +61,11 @@ Here $n$ is the number of vertices, and $o_c(n)$ is uniform over all such graphs
 $\tau(G)$ is `SimpleGraph.cliqueTransversalNumber`, which (as in Erdős Problem 151) ignores
 maximal cliques on one vertex; this makes no difference here, since for large $n$ every maximal
 clique has at least $cn \geq 2$ vertices.
+
+The answer is **no**. For each fixed $0 < c < 1$, Cinna Davis gave a
+[counterexample](https://github.com/1337isnot1337/solved-conjectures/blob/dadaaae8c4a91f953740c790566281c5850c27d4/results/erdos-611-clique-transversals/LINEAR-TRANSVERSALS.md)
+satisfying the clique size condition with $\tau(G) \geq \delta_c n$ for some
+$\delta_c > 0$ and all sufficiently large $n$.
 -/
 @[category research solved, question, AMS 5, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000234"]
@@ -79,8 +84,9 @@ on $n$ vertices has at least $k_c(n)$ vertices then $\tau(G) < (1 - c)n$.
 We require $c < 1$: for $c \geq 1$ the bound $\tau(G) < (1 - c)n \leq 0$ is impossible, so
 $k_c(n)$ is degenerate. Erdős, Gallai, and Tuza [EGT92] proved a lower bound of the form
 $k_c(n) \geq n^{c'/\log\log n}$ for some $c' > 0$ (as reported on erdosproblems.com).
-Cinna Davis proved that the answer to part (i) is negative and that $k_c(n) = \Theta_c(n)$
-for every $0 < c < 1$; both parts are formalized in Lean 4.
+
+[Cinna Davis](https://github.com/1337isnot1337/solved-conjectures/blob/dadaaae8c4a91f953740c790566281c5850c27d4/results/erdos-611-clique-transversals/THRESHOLD.md)
+proved that $k_c(n) = \Theta_c(n)$ for every $0 < c < 1$. Both parts are formalized in Lean 4.
 -/
 @[category research solved, question value, AMS 5, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000234"]
