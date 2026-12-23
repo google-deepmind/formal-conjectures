@@ -38,7 +38,7 @@ variable {n : Type*} [DecidableEq n] {A : Finset (Finset n)}
 namespace UnionClosed
 
 abbrev IsUnionClosed (A : Finset (Finset n)) : Prop :=
-  ∀ᵉ (X ∈ A) (Y ∈ A), X ∪ Y ∈ A
+  ∀ X ∈ A, ∀ Y ∈ A, X ∪ Y ∈ A
 
 @[category API, AMS 5]
 lemma isUnionClosed_univ (n : Type*) [DecidableEq n] [Fintype n] :
@@ -68,7 +68,9 @@ Yu [Yu23] showed that the union-closed sets conjecture holds with a constant of 
 0.38234 instead of 1/2.
 [Yu23] Yu, Lei (2023). "Dimension-free bounds for the union-closed sets conjecture". Entropy. 25 (5): 767.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000025&version=1"]
 theorem union_closed.variants.yu
     [Nonempty n]
     (h_ne_singleton_empty : A ≠ {∅})

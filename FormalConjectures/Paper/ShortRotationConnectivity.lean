@@ -21,10 +21,15 @@ public import FormalConjecturesUtil
 /-!
 # Connectivity by short rotations under switching costs
 
-In §3 of [Stable matchings under relaxed random preferences](https://doi.org/10.1007/s00182-026-01016-x),
-Boris Pittel and Kirill Rudov ask for a probabilistic analogue of classical stable matching
-rotations. The question below specifies a balanced market and asks whether cyclic reassignments
-that move a small fraction of the firms can connect its stable matchings.
+Section 3, fourth paragraph, of Boris Pittel and Kirill Rudov's
+[Stable matchings under relaxed random preferences](https://doi.org/10.1007/s00182-026-01016-x)
+asks for a probabilistic analogue of classical stable matching rotations.
+
+The question below proposes connectivity by cycles moving at most any fixed positive fraction
+of firms per step, with every intermediate matching stable in a balanced market.
+It uses the cost from Figure 5 and note 25 of the
+[working paper](https://krudov.com/papers/JMP_Kirill_Rudov.pdf#page=26), as specified in
+[issue #7823](https://github.com/google-deepmind/formal-conjectures/issues/7823).
 -/
 
 @[expose] public section

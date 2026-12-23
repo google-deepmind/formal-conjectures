@@ -21,12 +21,16 @@ public import FormalConjecturesUtil
 /-!
 # The switching-cost hyperbola question
 
-In §3 of [Stable matchings under relaxed random preferences](https://doi.org/10.1007/s00182-026-01016-x),
-Boris Pittel and Kirill Rudov ask whether the classical hyperbola law extends to matchings with
-switching costs. The precise question below is motivated by Figure 5 and notes 24–26 of their
-[working paper](https://krudov.com/papers/JMP_Kirill_Rudov.pdf#page=25). That experiment minimizes
-the matched workers' average partner rank. Here ties in that objective are broken by minimizing
-the firms' average partner rank.
+The final paragraph of §3 of Boris Pittel and Kirill Rudov's
+[Stable matchings under relaxed random preferences](https://doi.org/10.1007/s00182-026-01016-x)
+asks whether the classical rank-product law extends to matchings with switching costs.
+Figure 5 and notes 24–26 of their
+[working paper](https://krudov.com/papers/JMP_Kirill_Rudov.pdf#page=25) suggest this law in
+simulations at cost $\log n/(6\sqrt n)$, minimizing the matched workers' average rank.
+
+This question proposes convergence in probability for that cost and objective, with ties
+broken by minimizing the firms' average rank. These limit and tie-breaking choices specify
+the open question in [issue #7813](https://github.com/google-deepmind/formal-conjectures/issues/7813).
 -/
 
 @[expose] public section
@@ -76,7 +80,7 @@ theorem measurableSet_goodProfiles (n : ℕ) (δ : ℝ) : MeasurableSet (goodPro
   have hw (m : Matching n) : Measurable fun p ↦ workerRankSum p m :=
     measurable_workerRankSum m
   apply Measurable.setOf
-  simp only [IsOptimal, IsStable, IsBlockingPair]
+  unfold IsOptimal SwitchingCostMatching.IsStable IsBlockingPair
   fun_prop (disch := first | exact measurable_pi_apply _ | exact hf _ | exact hw _)
 
 /-- In a market with $n$ firms and $n+1$ workers and independent rate-one exponential utilities,
