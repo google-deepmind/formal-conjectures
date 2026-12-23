@@ -29,8 +29,9 @@ the conjecture for Hecke eigenforms on arithmetic surfaces. The conjecture remai
 general compact hyperbolic surface.
 
 *References:*
-- [RS94] Z. Rudnick and P. Sarnak, *The behaviour of eigenstates of arithmetic hyperbolic
-  manifolds*, Comm. Math. Phys. **161** (1994), 195–213.
+- [RS94] Z. Rudnick and P. Sarnak,
+  [*The behaviour of eigenstates of arithmetic hyperbolic manifolds*](https://doi.org/10.1007/BF02099418),
+  Comm. Math. Phys. **161** (1994), 195–213.
 - [Shn74] A. I. Shnirelman, *Ergodic properties of eigenfunctions*, Uspekhi Mat. Nauk **29**
   (1974), 181–182.
 - [Col85] Y. Colin de Verdière, *Ergodicité et fonctions propres du laplacien*,
@@ -84,15 +85,21 @@ noncomputable def partialY (f : ℝ × ℝ → ℝ) (p : ℝ × ℝ) : ℝ :=
 noncomputable def hypLaplacian (f : ℝ × ℝ → ℝ) (p : ℝ × ℝ) : ℝ :=
   -p.2 ^ 2 * (partialX (partialX f) p + partialY (partialY f) p)
 
-/-- A cocompact torsion-free Fuchsian group, with a compact fundamental domain of finite
-positive hyperbolic area. -/
+/-- A cocompact torsion-free Fuchsian group, with a measurable fundamental domain whose closure is
+compact inside the upper half-plane and whose $\Gamma$-translates tile the upper half-plane up to
+null sets. -/
 structure CocompactFuchsianGroup where
   /-- The lattice in $\mathrm{SL}(2,\mathbb{R})$. -/
   Γ : Subgroup SL(2, ℝ)
   /-- A fundamental domain in the upper half-plane. -/
   F : Set (ℝ × ℝ)
+  measurable : MeasurableSet F
   subset_upper : F ⊆ upperHalfPlane
+  closure_subset_upper : closure F ⊆ upperHalfPlane
   compact_closure : IsCompact (closure F)
+  ae_covers : ∀ᵐ p ∂hypMeasure, ∃ γ ∈ Γ, p ∈ moebius γ '' F
+  ae_disjoint : Pairwise fun γ₁ γ₂ : Γ =>
+    AEDisjoint hypMeasure (moebius γ₁.1 '' F) (moebius γ₂.1 '' F)
   area_pos : 0 < hypArea F
   area_ne_top : hypMeasure F ≠ ⊤
   free :
@@ -224,9 +231,10 @@ theorem hypArea_rectangle {a b c d : ℝ} (hab : a ≤ b) (hc : 0 < c) (hcd : c 
     exact inv_anti₀ hc hcd
 
 /--
-The Rudnick--Sarnak quantum unique ergodicity conjecture. On a compact hyperbolic surface, the
-$L^2$-masses of a sequence of normalized eigenfunctions with eigenvalues tending to infinity
-become equidistributed with respect to hyperbolic area.
+The Rudnick--Sarnak quantum unique ergodicity conjecture ([RS94, §1]). On a compact hyperbolic
+surface, the $L^2$-masses of a sequence of normalized eigenfunctions with eigenvalues tending to
+infinity become equidistributed with respect to hyperbolic area against every continuous
+$\Gamma$-invariant observable on the upper half-plane.
 -/
 @[category research open, AMS 11 37 58]
 theorem rudnick_sarnak_que_conjecture :
@@ -234,9 +242,9 @@ theorem rudnick_sarnak_que_conjecture :
       ∀ (φ : ℕ → ℝ × ℝ → ℝ) (lam : ℕ → ℝ),
         (∀ n, IsNormalizedEigenfunction G (φ n) (lam n)) →
           Tendsto lam atTop atTop →
-            ∀ a : ℝ × ℝ → ℝ, Continuous a →
+            ∀ a : ℝ × ℝ → ℝ, ContinuousOn a upperHalfPlane →
               (∀ γ ∈ G.Γ, ∀ p ∈ upperHalfPlane, a (moebius γ p) = a p) →
-                (∃ M : ℝ, ∀ p, |a p| ≤ M) →
+                (∃ M : ℝ, ∀ p ∈ upperHalfPlane, |a p| ≤ M) →
                   Tendsto (fun n => ∫ p in G.F, a p * φ n p ^ 2 ∂hypMeasure) atTop
                     (𝓝 ((1 / hypArea G.F) * ∫ p in G.F, a p ∂hypMeasure)) := by
   sorry
