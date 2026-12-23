@@ -20,10 +20,10 @@ public import FormalConjecturesUtil
 /-!
 # The map folding enumeration problem
 
-A rectangular *map* is a sheet of paper divided into an $h \\times w$ grid of cells by horizontal
+A rectangular *map* is a sheet of paper divided into an $h \times w$ grid of cells by horizontal
 and vertical creases. Folding the map flat along all of its creases stacks the cells into a single
 pile. The *map folding enumeration problem* asks how many distinct flat foldings an
-$h \\times w$ map has, where two foldings are distinct when they give different orders of the
+$h \times w$ map has, where two foldings are distinct when they give different orders of the
 labeled cells in the pile.
 
 A folding is encoded by the order of the cells in the stack. Draw each crease segment (hinge)
@@ -33,8 +33,8 @@ column, and vertical hinges lie on one of two further sides according to the par
 The order is a flat folding exactly when no two arcs on the same side have alternating endpoints.
 
 For a single row this is the stamp folding problem (OEIS A000136). For square maps the numbers are
-$1, 8, 1368, 300608, \\dots$ (OEIS A001418). No simple closed formula is known, and it is open
-whether the number of foldings of an $n \\times n$ map can be computed in time polynomial in $n$.
+$1, 8, 1368, 300608, \dots$ (OEIS A001418). No simple closed formula is known, and it is open
+whether the number of foldings of an $n \times n$ map can be computed in time polynomial in $n$.
 
 *References:*
 - [Wikipedia: Map folding](https://en.wikipedia.org/wiki/Map_folding)
@@ -53,7 +53,7 @@ namespace MapFolding
 /-- A cell of an `h × w` grid, given by its row and column. -/
 abbrev Cell (h w : ℕ) := Fin h × Fin w
 
-/-- Two intervals $[\\min(a,b), \\max(a,b)]$ and $[\\min(c,d), \\max(c,d)]$ *alternate* when their
+/-- Two intervals $[\min(a,b), \max(a,b)]$ and $[\min(c,d), \max(c,d)]$ *alternate* when their
 endpoints interleave: `a < c < b < d` or `c < a < d < b` after ordering each pair. -/
 def Alternates (a b c d : ℕ) : Prop :=
   (min a b < min c d ∧ min c d < max a b ∧ max a b < max c d) ∨
@@ -93,7 +93,7 @@ def mapFoldings (h w : ℕ) : ℕ :=
   (Finset.univ.filter fun ρ : Cell h w ≃ Fin (h * w) => IsMapFolding ρ).card
 
 /--
-**The map folding enumeration problem.** How many flat foldings does an $h \\times w$ map have?
+**The map folding enumeration problem.** How many flat foldings does an $h \times w$ map have?
 -/
 @[category research open, question value, AMS 5]
 theorem map_folding_count (h w : ℕ) : mapFoldings h w = map_folding_count.answer h w := by
@@ -101,7 +101,7 @@ theorem map_folding_count (h w : ℕ) : mapFoldings h w = map_folding_count.answ
 
 /--
 **Complexity of counting square map foldings.** Can the number of flat foldings of an
-$n \\times n$ map be computed in time polynomial in $n$?
+$n \times n$ map be computed in time polynomial in $n$?
 
 The input $n$ is given in unary, as a bitstring of length $n$. A subexponential algorithm is known,
 and the count reduces to a single #3SAT instance, but no polynomial-time algorithm is known.
