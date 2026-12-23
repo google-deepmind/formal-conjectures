@@ -18,7 +18,7 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# The singular cardinals hypothesis at $\aleph_\omega$
+# Shelah's bound on $2^{\aleph_\omega}$
 
 A cardinal $\kappa$ is a strong limit if $2^\lambda<\kappa$ for every cardinal $\lambda<\kappa$.
 The question is whether $2^{\aleph_\omega}<\aleph_{\omega_1}$ whenever $\aleph_\omega$ is a strong
@@ -38,20 +38,16 @@ remains open. Relative consistency results from large cardinals do not settle th
 
 open Cardinal Ordinal
 
-namespace SingularCardinalsHypothesisAlephOmega
-
-/-- A cardinal is a strong limit if it is nonzero and closed under powersets. -/
-def IsStrongLimitCardinal (κ : Cardinal) : Prop :=
-  κ.IsStrongLimit
+namespace ShelahAlephOmegaPowerBound
 
 /-- $\aleph_0$ is a strong limit cardinal. -/
 @[category test, AMS 3]
-theorem aleph0_isStrongLimit : IsStrongLimitCardinal ℵ₀ :=
+theorem aleph0_isStrongLimit : Cardinal.IsStrongLimit ℵ₀ :=
   isStrongLimit_aleph0
 
 /-- A strong limit cardinal strictly bounds the powerset of every smaller cardinal. -/
 @[category test, AMS 3]
-theorem strongLimit_two_pow_lt {κ μ : Cardinal} (hκ : IsStrongLimitCardinal κ) (hμ : μ < κ) :
+theorem strongLimit_two_pow_lt {κ μ : Cardinal} (hκ : Cardinal.IsStrongLimit κ) (hμ : μ < κ) :
     2 ^ μ < κ :=
   hκ.isStrongPrelimit hμ
 
@@ -75,8 +71,8 @@ theorem cantor_lt_two_pow (κ : Cardinal) : κ < 2 ^ κ :=
 If $\aleph_\omega$ is a strong limit cardinal, is $2^{\aleph_\omega}<\aleph_{\omega_1}$?
 -/
 @[category research open, question, AMS 3]
-theorem singular_cardinals_hypothesis_aleph_omega :
-    IsStrongLimitCardinal (ℵ_ ω) → (2 : Cardinal) ^ ℵ_ ω < ℵ_ (ω_ 1) := by
+theorem shelah_aleph_omega_power_bound :
+    Cardinal.IsStrongLimit (ℵ_ ω) → (2 : Cardinal) ^ ℵ_ ω < ℵ_ (ω_ 1) := by
   sorry
 
-end SingularCardinalsHypothesisAlephOmega
+end ShelahAlephOmegaPowerBound
