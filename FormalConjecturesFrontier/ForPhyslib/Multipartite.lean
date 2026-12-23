@@ -75,6 +75,12 @@ theorem entropyVector_univ (ρ : MState (∀ i, d i)) : entropyVector ρ Finset.
     simp [e]
   rw [entropyVector, h, Sᵥₙ_relabel]
 
+/-- The entropy of a pure state on the full subsystem is zero. -/
+@[simp, category API, AMS 81 94]
+theorem entropyVector_pure_univ (ψ : Ket (∀ i, d i)) :
+    entropyVector (MState.pure ψ) Finset.univ = 0 := by
+  rw [entropyVector_univ, Sᵥₙ_of_pure_zero]
+
 /-- Every subsystem entropy is nonnegative. -/
 @[category API, AMS 81 94]
 theorem entropyVector_nonneg (ρ : MState (∀ i, d i)) (A : Finset ι) :

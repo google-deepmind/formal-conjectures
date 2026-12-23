@@ -62,17 +62,8 @@ namespace SelfAvoidingWalk
 The integer lattice graph $\mathbb{Z}^d$, whose vertices are points of $\mathbb{Z}^d$ and
 whose edges connect points that differ by $\pm 1$ in exactly one coordinate.
 -/
-def integerLattice (d : ℕ) : SimpleGraph (Fin d → ℤ) where
-  Adj a b := ∃ i : Fin d, (∀ j, j ≠ i → a j = b j) ∧ |a i - b i| = 1
-  symm := by
-    constructor
-    rintro a b ⟨i, hj, hi⟩
-    refine ⟨i, fun j hji => (hj j hji).symm, ?_⟩
-    rw [abs_sub_comm]; exact hi
-  loopless := by
-    constructor
-    rintro a ⟨i, _, hi⟩
-    simp at hi
+abbrev integerLattice (d : ℕ) : SimpleGraph (Fin d → ℤ) :=
+  SimpleGraph.integerLattice d
 
 /--
 The hexagonal (honeycomb) lattice, in its *brick-wall* presentation on $\mathbb{Z}^2$.  The
