@@ -55,10 +55,9 @@ instance (n : ℕ) : Decidable (IsSublime n) :=
 
 /--
 **Odd sublime numbers.** Is there an odd sublime number?
-The formal statement below is the conjectured negative answer: no odd sublime number exists.
 -/
 @[category research open, question, AMS 11]
-theorem odd_sublime_number : ∀ n : ℕ, IsSublime n → Even n := by
+theorem odd_sublime_number : ∃ n : ℕ, IsSublime n ∧ Odd n := by
   sorry
 
 /-- $12$ is sublime: it has $6$ divisors and their sum is $28$, and both are perfect. -/
