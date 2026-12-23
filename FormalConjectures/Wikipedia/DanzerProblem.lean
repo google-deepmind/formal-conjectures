@@ -82,7 +82,7 @@ density in $\mathbb{R}^n$ that meets every convex body of volume $1$?
 
 This is stated as the existence claim; whether it holds is unknown.
 -/
-@[category research open, AMS 52]
+@[category research open, question, AMS 52]
 theorem danzer_problem (n : ℕ) (hn : 2 ≤ n) :
     ∃ D : Set (Space n), HasFiniteDensity D ∧ HasDanzerProperty D := by
   sorry
