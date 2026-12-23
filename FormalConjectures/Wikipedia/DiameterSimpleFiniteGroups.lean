@@ -52,8 +52,8 @@ $g \sim h \iff g^{-1} h \in S$ and automatically symmetrizes it (via disjunction
 reverse relation) and enforces irreflexivity (via $g \neq h$). In particular, this definition
 effectively uses the symmetrization $S \cup S^{-1}$, so it produces a standard undirected
 Cayley graph even when $S$ is not itself symmetric. -/
-def cayleyGraph {G : Type*} [Group G] (S : Set G) : SimpleGraph G :=
-  SimpleGraph.fromRel (fun g h => g⁻¹ * h ∈ S)
+abbrev cayleyGraph {G : Type*} [Group G] (S : Set G) : SimpleGraph G :=
+  Group.cayleyGraph G S
 
 /-- The diameter of a finite group $G$, defined as the maximum diameter of the Cayley graphs
 $\Gamma(G, A)$ over all generating sets $A$ of $G$.
@@ -86,7 +86,7 @@ theorem groupDiam_alternating_three : groupDiam (alternatingGroup (Fin 3)) = 1 :
     intro S hS
     rw [SimpleGraph.eq_top_iff_forall_ne_adj]
     intro u v hne
-    simp only [cayleyGraph, SimpleGraph.fromRel_adj]
+    simp only [cayleyGraph, Group.cayleyGraph, SimpleGraph.fromRel_adj]
     refine ⟨hne, ?_⟩
     -- S must contain a non-identity element
     obtain ⟨y, hy, hy1⟩ : ∃ y ∈ S, y ≠ 1 := by
@@ -124,7 +124,7 @@ theorem groupDiam_perm_two : groupDiam (Equiv.Perm (Fin 2)) = 1 := by
     intro S hS
     rw [SimpleGraph.eq_top_iff_forall_ne_adj]
     intro u v hne
-    simp only [cayleyGraph, SimpleGraph.fromRel_adj]
+    simp only [cayleyGraph, Group.cayleyGraph, SimpleGraph.fromRel_adj]
     refine ⟨hne, ?_⟩
     obtain ⟨y, hy, hy1⟩ : ∃ y ∈ S, y ≠ 1 := by
       by_contra! h
