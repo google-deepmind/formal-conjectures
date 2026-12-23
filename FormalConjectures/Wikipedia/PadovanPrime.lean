@@ -54,7 +54,7 @@ def IsPadovanPrime (p : ℕ) : Prop := p.Prime ∧ ∃ n : ℕ, padovan n = p
 /--
 **Padovan prime problem.** Are there infinitely many Padovan primes?
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem infinite_padovan_primes : {p : ℕ | IsPadovanPrime p}.Infinite := by
   sorry
 
@@ -62,7 +62,7 @@ theorem infinite_padovan_primes : {p : ℕ | IsPadovanPrime p}.Infinite := by
 The Padovan prime problem, phrased in terms of indices: are there infinitely many $n$ such that
 $P(n)$ is prime?
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem infinite_padovan_primes.variant : {n : ℕ | (padovan n).Prime}.Infinite := by
   sorry
 
