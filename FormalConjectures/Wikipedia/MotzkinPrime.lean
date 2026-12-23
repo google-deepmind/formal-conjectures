@@ -55,7 +55,7 @@ def IsMotzkinPrime (p : ℕ) : Prop := p.Prime ∧ ∃ n : ℕ, motzkin n = p
 /--
 **Motzkin prime problem.** Are there infinitely many Motzkin primes?
 -/
-@[category research open, AMS 5 11]
+@[category research open, question, AMS 5 11]
 theorem infinite_motzkin_primes : {p : ℕ | IsMotzkinPrime p}.Infinite := by
   sorry
 
@@ -63,7 +63,7 @@ theorem infinite_motzkin_primes : {p : ℕ | IsMotzkinPrime p}.Infinite := by
 The Motzkin prime problem, phrased in terms of indices: are there infinitely many $n$ such that
 $M_n$ is prime?
 -/
-@[category research open, AMS 5 11]
+@[category research open, question, AMS 5 11]
 theorem infinite_motzkin_primes.variant : {n : ℕ | (motzkin n).Prime}.Infinite := by
   sorry
 
