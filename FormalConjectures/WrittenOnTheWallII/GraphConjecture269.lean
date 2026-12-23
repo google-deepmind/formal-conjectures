@@ -50,7 +50,8 @@ $a_2, q_i$; for $1 \le j \le 40$, a path $b_1 u_j v_j b_2$; and one leaf at each
 $a_2$. The hubs totally dominate, so $\gamma_t \le 4$, while the average distance in the center
 is $3 + 2/13695$, so the right side is $5$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000057"]
 theorem conjecture269 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α] (G : SimpleGraph α),
       G.Connected →
