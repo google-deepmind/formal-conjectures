@@ -52,11 +52,6 @@ namespace WirsingConjecture
 
 open Polynomial
 
-/-- The naive height of an integer polynomial $P \in \mathbb{Z}[X]$ is the maximum absolute value
-of its coefficients. -/
-def polyHeight (P : ℤ[X]) : ℕ :=
-  P.support.sup fun i => (P.coeff i).natAbs
-
 /-- An integer polynomial $P \in \mathbb{Z}[X]$ is the minimal integer polynomial of a real number
 $\alpha \in \mathbb{R}$ if $P$ is irreducible in $\mathbb{Z}[X]$, has positive degree and
 positive leading coefficient, and satisfies $P(\alpha) = 0$. By Gauss's lemma, any such polynomial
@@ -64,56 +59,34 @@ is primitive and uniquely determined by $\alpha$. -/
 def IsMinimalIntPoly (α : ℝ) (P : ℤ[X]) : Prop :=
   Irreducible P ∧ 0 < P.natDegree ∧ 0 < P.leadingCoeff ∧ Polynomial.aeval α P = 0
 
-/-- Every nonzero integer polynomial has positive naive height. -/
-@[category API, AMS 11]
-theorem polyHeight_pos_of_ne_zero {P : ℤ[X]} (hP : P ≠ 0) : 0 < polyHeight P := by
-  have hne : P.support.Nonempty := Polynomial.support_nonempty.mpr hP
-  obtain ⟨i, hi⟩ := hne
-  have hcoeff : P.coeff i ≠ 0 := Polynomial.mem_support_iff.mp hi
-  have hpos : 0 < (P.coeff i).natAbs := Int.natAbs_pos.mpr hcoeff
-  exact lt_of_lt_of_le hpos (Finset.le_sup (f := fun j => (P.coeff j).natAbs) hi)
-
-/-- Any minimal integer polynomial has positive naive height. -/
+/-- The supremum norm of $X - m$ for $m \in \mathbb{Z}$ is $\max(1, |m|)$. -/
 @[category test, AMS 11]
-theorem polyHeight_pos_of_isMinimalIntPoly {α : ℝ} {P : ℤ[X]} (h : IsMinimalIntPoly α P) :
-    0 < polyHeight P :=
-  polyHeight_pos_of_ne_zero h.1.ne_zero
-
-/-- The naive height of $X - m$ for $m \in \mathbb{Z}$ is $\max(1, |m|)$. -/
-@[category test, AMS 11]
-theorem polyHeight_X_sub_C (m : ℤ) : polyHeight (X - C m) = max 1 m.natAbs := by
+theorem supNorm_X_sub_C (m : ℤ) : (X - C m : ℤ[X]).supNorm = max 1 |(m : ℝ)| := by
   have hcoeff : ∀ i : ℕ, (X - C m : ℤ[X]).coeff i =
       (if 1 = i then 1 else 0) - (if i = 0 then m else 0) := by
     intro i
     rw [Polynomial.coeff_sub, Polynomial.coeff_X, Polynomial.coeff_C]
-  have hsub : (X - C m : ℤ[X]).support ⊆ {0, 1} := by
-    intro i hi
-    simp only [Finset.mem_insert, Finset.mem_singleton]
-    by_contra h
-    push Not at h
-    have hc : (X - C m : ℤ[X]).coeff i = 0 := by
-      rw [hcoeff i]
-      simp [h.1, h.2.symm]
-    exact Polynomial.mem_support_iff.mp hi hc
+  have hc0 : (X - C m : ℤ[X]).coeff 0 = -m := by rw [hcoeff 0]; simp
+  have hc1 : (X - C m : ℤ[X]).coeff 1 = 1 := by rw [hcoeff 1]; simp
   apply le_antisymm
-  · refine Finset.sup_le fun i hi => ?_
-    rcases Finset.mem_insert.mp (hsub hi) with rfl | hi'
-    · rw [hcoeff 0]; simp
-    · rcases Finset.mem_singleton.mp hi' with rfl
-      rw [hcoeff 1]; simp
-  · apply max_le
-    · have h1 : (1 : ℕ) ∈ (X - C m : ℤ[X]).support := by
-        rw [Polynomial.mem_support_iff, hcoeff 1]; norm_num
-      have hle := Finset.le_sup (f := fun j => ((X - C m : ℤ[X]).coeff j).natAbs) h1
-      rw [hcoeff 1] at hle
-      simpa [polyHeight] using hle
-    · by_cases hm : m = 0
-      · simp [hm]
-      · have h0 : (0 : ℕ) ∈ (X - C m : ℤ[X]).support := by
-          rw [Polynomial.mem_support_iff, hcoeff 0]; simpa using hm
-        have hle := Finset.le_sup (f := fun j => ((X - C m : ℤ[X]).coeff j).natAbs) h0
-        rw [hcoeff 0] at hle
-        simpa [polyHeight] using hle
+  · obtain ⟨i, hi⟩ := Polynomial.exists_eq_supNorm (X - C m : ℤ[X])
+    rw [hi]
+    rcases i with _ | _ | i
+    · rw [hc0]
+      simp only [Int.norm_eq_abs, Int.cast_neg, abs_neg]
+      exact le_max_right _ _
+    · rw [hc1]
+      simp only [Int.norm_eq_abs, Int.cast_one, abs_one]
+      exact le_max_left _ _
+    · rw [hcoeff (i + 1 + 1)]
+      simp
+  · refine max_le ?_ ?_
+    · have := Polynomial.le_supNorm (X - C m : ℤ[X]) 1
+      rw [hc1] at this
+      simpa using this
+    · have := Polynomial.le_supNorm (X - C m : ℤ[X]) 0
+      rw [hc0] at this
+      simpa [Int.norm_eq_abs] using this
 
 /-- For every integer $m \in \mathbb{Z}$, $X - m$ is the minimal integer polynomial of $m$. -/
 @[category test, AMS 11]
@@ -128,13 +101,13 @@ theorem isMinimalIntPoly_int (m : ℤ) : IsMinimalIntPoly (m : ℝ) (X - C m) :=
   · rw [hmonic.leadingCoeff]; norm_num
   · simp
 
-/-- $X^2 - 2$ is the minimal integer polynomial of $\sqrt{2}$, with degree $2$ and naive height
+/-- $X^2 - 2$ is the minimal integer polynomial of $\sqrt{2}$, with degree $2$ and supremum norm
 $2$. -/
 @[category test, AMS 11]
 theorem isMinimalIntPoly_sqrt_two :
     IsMinimalIntPoly (Real.sqrt 2) (X ^ 2 - C 2) ∧
     (X ^ 2 - C 2 : ℤ[X]).natDegree = 2 ∧
-    polyHeight (X ^ 2 - C 2) = 2 := by
+    (X ^ 2 - C 2 : ℤ[X]).supNorm = 2 := by
   have hmonic : (X ^ 2 - C 2 : ℤ[X]).Monic :=
     Polynomial.monic_X_pow_sub_C (2 : ℤ) (by norm_num)
   have hdeg : (X ^ 2 - C 2 : ℤ[X]).natDegree = 2 :=
@@ -164,25 +137,18 @@ theorem isMinimalIntPoly_sqrt_two :
   · rw [hmonic.leadingCoeff]; norm_num
   · rw [map_sub, map_pow, Polynomial.aeval_X, Polynomial.aeval_C]
     norm_num
-  · have hsub : (X ^ 2 - C 2 : ℤ[X]).support ⊆ {0, 2} := by
-      intro i hi
-      simp only [Finset.mem_insert, Finset.mem_singleton]
-      by_contra h
-      push Not at h
-      have hc : (X ^ 2 - C 2 : ℤ[X]).coeff i = 0 := by
-        rw [hcoeff i]; simp [h.1, h.2]
-      exact Polynomial.mem_support_iff.mp hi hc
+  · have hc0 : (X ^ 2 - C 2 : ℤ[X]).coeff 0 = -2 := by rw [hcoeff 0]; simp
+    have hle : ∀ i : ℕ, ‖(X ^ 2 - C 2 : ℤ[X]).coeff i‖ ≤ 2 := by
+      intro i
+      rw [hcoeff i]
+      split_ifs <;> norm_num [Int.norm_eq_abs]
     apply le_antisymm
-    · refine Finset.sup_le fun i hi => ?_
-      rcases Finset.mem_insert.mp (hsub hi) with rfl | hi'
-      · rw [hcoeff 0]; norm_num
-      · rcases Finset.mem_singleton.mp hi' with rfl
-        rw [hcoeff 2]; norm_num
-    · have h0 : (0 : ℕ) ∈ (X ^ 2 - C 2 : ℤ[X]).support := by
-        rw [Polynomial.mem_support_iff, hcoeff 0]; norm_num
-      have hle := Finset.le_sup (f := fun j => ((X ^ 2 - C 2 : ℤ[X]).coeff j).natAbs) h0
-      rw [hcoeff 0] at hle
-      simpa [polyHeight] using hle
+    · obtain ⟨i, hi⟩ := Polynomial.exists_eq_supNorm (X ^ 2 - C 2 : ℤ[X])
+      rw [hi]
+      exact hle i
+    · have := Polynomial.le_supNorm (X ^ 2 - C 2 : ℤ[X]) 0
+      rw [hc0] at this
+      simpa [Int.norm_eq_abs] using this
 
 /--
 **Wirsing's Conjecture (1961):**
@@ -197,7 +163,7 @@ where $H(\alpha)$ is the naive height of the minimal integer polynomial of $\alp
 theorem wirsing_conjecture {ξ : ℝ} (hξ : Transcendental ℚ ξ) {n : ℕ} (hn : 3 ≤ n)
     {ε : ℝ} (hε : 0 < ε) :
     { α : ℝ | ∃ P : ℤ[X], IsMinimalIntPoly α P ∧ P.natDegree ≤ n ∧
-      |ξ - α| ≤ (polyHeight P : ℝ) ^ (-(n + 1 - ε : ℝ)) }.Infinite := by
+      |ξ - α| ≤ P.supNorm ^ (-(n + 1 - ε : ℝ)) }.Infinite := by
   sorry
 
 end WirsingConjecture
