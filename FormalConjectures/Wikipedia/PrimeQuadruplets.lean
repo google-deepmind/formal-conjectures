@@ -22,8 +22,8 @@ public import FormalConjecturesUtil
 
 *Reference:* [Wikipedia: Prime quadruplet](https://en.wikipedia.org/wiki/Prime_quadruplet)
 
-A *prime quadruplet* is a set of four primes of the form $(p, p + 2, p + 6, p + 8)$. It is an open
-question whether there are infinitely many prime quadruplets. The first Hardy–Littlewood conjecture
+A *prime quadruplet* is a set of four primes of the form $(p, p + 2, p + 6, p + 8)$. It is
+conjectured that there are infinitely many prime quadruplets. The first Hardy–Littlewood conjecture
 (`HardyLittlewood.first_hardy_littlewood_conjecture`) predicts that the number of prime quadruplets
 with $p \le n$ is asymptotically $C \int_2^n dt / (\log t)^4$ for an explicit constant $C > 0$.
 -/
@@ -37,10 +37,10 @@ def IsPrimeQuadruplet (p : ℕ) : Prop :=
   p.Prime ∧ (p + 2).Prime ∧ (p + 6).Prime ∧ (p + 8).Prime
 
 /--
-**Prime quadruplet conjecture.** Are there infinitely many primes $p$ such that
-$p$, $p + 2$, $p + 6$ and $p + 8$ are all prime?
+**Prime quadruplet conjecture.** There are infinitely many primes $p$ such that
+$p$, $p + 2$, $p + 6$ and $p + 8$ are all prime.
 -/
-@[category research open, question, AMS 11]
+@[category research open, AMS 11]
 theorem prime_quadruplets : {p : ℕ | IsPrimeQuadruplet p}.Infinite := by
   sorry
 
