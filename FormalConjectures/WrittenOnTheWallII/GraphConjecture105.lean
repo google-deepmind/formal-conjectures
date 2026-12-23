@@ -49,7 +49,8 @@ $1\text{-}16$ and $1\text{-}17$. This is two adjacent vertices $0, 1$ with five 
 common neighbours. Here $\alpha = 16$, $\mathrm{tree} = 12$ and $\gamma = 2$, so the right side is
 $12 \sqrt{2} - 1 < 16$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000061"]
 theorem conjecture105 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α]
       (G : SimpleGraph α) [DecidableRel G.Adj],

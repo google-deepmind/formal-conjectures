@@ -42,7 +42,8 @@ degree at most $1$), $A(G)$ is the annihilation number, and $\mathrm{res}(G)$ is
 The claim is false. Take a vertex with three pendant paths of length $2$ ($7$ vertices). Here
 $\alpha_2 = 6$, while $A = 4$ and the residue is $3$, so the right side is $5$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000061"]
 theorem conjecture447b :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected → 3 < Fintype.card α →
