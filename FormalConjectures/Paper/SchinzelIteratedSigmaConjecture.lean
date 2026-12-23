@@ -24,10 +24,13 @@ Write $\sigma^{(k)}$ for the $k$-fold iterate of the sum-of-divisors function $\
 and Schinzel asked whether
 $$\liminf_{n \to \infty} \frac{\sigma^{(k)}(n)}{n} < \infty$$
 for every $k \ge 1$. The case $k = 1$ is elementary, and they proved the stronger statement
-$\liminf \sigma^{(2)}(n) / n = 1$. The conjecture remains open for every $k \ge 3$.
+$\liminf \sigma^{(2)}(n) / n = 1$. Maier proved the case $k = 3$ unconditionally [Mai84,
+Theorem 1]. The conjecture remains open for every $k \ge 4$.
 
 *Reference:* [MaSc64] A. Mąkowski and A. Schinzel, *On the functions $\varphi(n)$ and $\sigma(n)$*,
 Colloq. Math. **13** (1964), 95–99.
+[Mai84] H. Maier, *On the third iterates of the $\varphi$- and $\sigma$-functions*,
+Colloq. Math. **49** (1984), 123–130. [doi:10.4064/cm-49-1-123-130](https://doi.org/10.4064/cm-49-1-123-130)
 -/
 
 @[expose] public section
