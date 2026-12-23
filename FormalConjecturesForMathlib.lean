@@ -201,6 +201,7 @@ public import FormalConjecturesForMathlib.GroupTheory.PrimeDivisors
 public import FormalConjecturesForMathlib.GroupTheory.RationalClasses
 public import FormalConjecturesForMathlib.GroupTheory.SubgroupCounts
 public import FormalConjecturesForMathlib.GroupTheory.Torsion
+public import FormalConjecturesForMathlib.GroupTheory.Words
 public import FormalConjecturesForMathlib.InformationTheory.FiniteEntropy
 public import FormalConjecturesForMathlib.Lean.Elab.InfoTree.Util
 public import FormalConjecturesForMathlib.LinearAlgebra.AffineSpace.Simplex.Basic
