@@ -48,8 +48,12 @@ set_option linter.style.formal_proof_palomar false in
 /-- The universal WOWII72 assertion is false. Only the maximum local independence
 number is divided by three; the different reading dividing the whole sum is not used.
 See Gebendorfer, An unbounded deficit in Written on the Wall II Conjecture72 (2026),
-https://github.com/google-deepmind/formal-conjectures/issues/7662. -/
+https://github.com/google-deepmind/formal-conjectures/issues/7662.
+A 17-vertex counterexample, with a Lean proof verified by Palomar, is given in
+C. Rolando, A 17-vertex counterexample to Graffiti conjecture 72 (2026),
+https://doi.org/10.5281/zenodo.24662163. -/
 @[category research solved, AMS 5,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000020",
   formal_proof using lean4 at "https://github.com/RhudeJJJJ/formal-conjectures/blob/83fe1c1cd889d6b0635d8ca56e87072db2644bda/Proofs/WOWII72/Full.lean#L55"]
 theorem conjecture72 : ¬ conjecture72Statement := by
   sorry

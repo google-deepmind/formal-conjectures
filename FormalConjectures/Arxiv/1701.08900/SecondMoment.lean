@@ -41,14 +41,12 @@ namespace Arxiv.«1701.08900»
 
 open StableMarriage.Unbalanced
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Pittel conjectured that if $d_n \ge 1$ and $d_n/n \to 0$, then the second moment of the number
 $S_n$ of stable matchings is $O((\mathbb{E}[S_n])^2)$, with a bound that may depend on the
 sequence $d_n$. Tohid Atashbar refuted the conjecture by taking $d_n=1$ for all $n$.
 -/
-@[category research solved, AMS 5 60 91, formal_proof using lean4 at
-  "https://github.com/lefttosolve2/open-math-agents/blob/4093c8c2eb4234db381283cd2a425ab95bcf1e39/proofs/Arxiv.1701.08900.second_moment_one_extra_worker.lean#L4170-L4178"]
+@[category research solved, AMS 5 60 91]
 theorem second_moment :
     ¬ (∀ (d : ℕ → ℕ), (∀ n, 1 ≤ d n) →
       Tendsto (fun n ↦ (d n : ℝ) / n) atTop (𝓝 0) →
@@ -57,13 +55,12 @@ theorem second_moment :
           C * (expectedNumStableMatchings n (n + d n)) ^ 2) := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 With exactly one more worker than firm, the ratio of the second moment of the number of stable
-matchings to the square of its mean is unbounded along arbitrarily large market sizes.
+matchings to the square of its mean is unbounded along arbitrarily large market sizes, as
+proved by Atashbar in Section 8 of the cited paper.
 -/
-@[category research solved, AMS 5 60 91, formal_proof using lean4 at
-  "https://github.com/lefttosolve2/open-math-agents/blob/4093c8c2eb4234db381283cd2a425ab95bcf1e39/proofs/Arxiv.1701.08900.second_moment_one_extra_worker.lean#L4103-L4167"]
+@[category research solved, AMS 5 60 91]
 theorem second_moment_one_extra_worker :
     ¬ (∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,
       secondMomentNumStableMatchings n (n + 1) ≤

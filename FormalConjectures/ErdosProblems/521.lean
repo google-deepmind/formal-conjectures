@@ -81,7 +81,8 @@ The answer is no: this almost-sure limit fails. This result was obtained first b
 deserve the credit for the problem; the link is to an independent machine-checked proof by
 Star Fleet Math.
 -/
-@[category research solved, question, AMS 11 60, formal_proof using lean4 at "https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-521/Research/LateFourthFinal.lean"]
+@[category research solved, question, AMS 11 60, formal_proof using lean4 at "https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-521/Research/LateFourthFinal.lean",
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000036"]
 theorem erdos_521 : ¬ Claim := by
   sorry
 

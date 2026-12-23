@@ -64,7 +64,8 @@ theorem barker_conjecture (a : List ℤ) (ha : IsBarkerSequence a) : a.length �
   sorry
 
 /-- Every Barker sequence of odd length has length at most $13$ [TS61, SW15]. -/
-@[category research solved, AMS 5 11 94]
+@[category research solved, AMS 5 11 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-19-000015"]
 theorem barker_conjecture.variants.odd (a : List ℤ) (hodd : Odd a.length)
     (ha : IsBarkerSequence a) : a.length ≤ 13 := by
   sorry
