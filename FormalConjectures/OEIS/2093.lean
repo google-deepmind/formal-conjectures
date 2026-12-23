@@ -18,7 +18,7 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# Highly abundant numbers
+# OEIS A002093: Highly abundant numbers
 
 A **highly abundant number** is a positive integer $n$ such that $\sigma(n) > \sigma(m)$ for
 every $m < n$, where $\sigma$ is the sum-of-divisors function: the values of $\sigma$ at highly
@@ -28,9 +28,9 @@ $1, 2, 3, 4, 6, 8, 10, 12, 16, 18, 20, 24, 30, 36, \dots$ (`OEIS A002093`).
 A **practical number** is a positive integer $n$ such that every positive integer $m \le n$ is a
 sum of distinct divisors of $n$ (`OEIS A005153`).
 
-It is conjectured that every highly abundant number greater than $10$ is practical; this has been
-verified for the first $10000$ highly abundant numbers (`OEIS A002093`). The bound $10$ is sharp,
-since $10$ is highly abundant but not practical.
+Jaycob Coleman (October 16, 2013) conjectured in `OEIS A002093` that every highly abundant number
+greater than $10$ is practical. This has been verified for the first $10000$ highly abundant
+numbers; the bound $10$ is sharp, since $10$ is highly abundant but not practical.
 
 *References:*
 - [OEIS A002093](https://oeis.org/A002093)
@@ -41,7 +41,7 @@ since $10$ is highly abundant but not practical.
 
 @[expose] public section
 
-namespace HighlyAbundantNumber
+namespace OeisA2093
 
 open scoped ArithmeticFunction.sigma
 
@@ -91,10 +91,10 @@ instance (n : ℕ) : Decidable (n.IsPractical) :=
     inferInstance
 
 /--
-**Highly abundant numbers and practical numbers** (`OEIS A002093`). Is every highly abundant
-number greater than $10$ a practical number?
+**Coleman's conjecture** ([OEIS A002093](https://oeis.org/A002093), Jaycob Coleman, Oct 16 2013):
+"Conjecture: Every highly abundant number > 10 is practical."
 -/
-@[category research open, question, AMS 11]
+@[category research open, AMS 11]
 theorem highly_abundant_practical (n : ℕ) (hn : 10 < n) (h : IsHighlyAbundant n) :
     n.IsPractical := by
   sorry
@@ -124,4 +124,4 @@ theorem practical_highly_abundant_small :
 theorem not_isHighlyAbundant_five : ¬ IsHighlyAbundant 5 := by
   decide +kernel
 
-end HighlyAbundantNumber
+end OeisA2093
