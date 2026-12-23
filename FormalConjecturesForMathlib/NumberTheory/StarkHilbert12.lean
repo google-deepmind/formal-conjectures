@@ -17,6 +17,7 @@ limitations under the License.
 module
 
 public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Topology.Basic
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.Meromorphic.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -50,7 +51,8 @@ public import Mathlib.RingTheory.DedekindDomain.AdicValuation
 
 namespace StarkHilbert12
 
-open scoped NumberField
+open Filter
+open scoped NumberField Topology
 open NumberField.InfinitePlace
 
 universe u v
@@ -178,16 +180,42 @@ structure AbelianLFunctionData (K L : Type u) [Field K] [Field L] [Algebra K L]
       (∀ p, IsFrobeniusAt K L p.1 (frob p)) ∧
       HasProd (fun p : {p : IsDedekindDomain.HeightOneSpectrum (𝓞 K) // Place.finite p ∉ S} =>
         (1 - (χ (frob p) : ℂ) * (Nat.card (𝓞 K ⧸ p.1.asIdeal) : ℂ) ^ (-s))⁻¹) (eval χ s)
-  order_at_zero : (Gal(L/K) →* ℂˣ) → ℕ
-  leading_coeff : (Gal(L/K) →* ℂˣ) → ℂ
 
-/-- Pinned interface for the $(S, T)$-modified Artin $L$-function $\Theta_{L/K,S,T}(s, \chi)$. -/
+/-- The order of vanishing at $s = 0$ of an entire function, extracted from its
+    analytic germ by `AnalyticAt.exists_eventuallyEq_pow_smul_nonzero_iff`.
+    It is $0$ when the function vanishes on a neighbourhood of $0$. -/
+noncomputable def vanishingOrder (f : ℂ → ℂ) (hf : AnalyticOnNhd ℂ f Set.univ) : ℕ :=
+  open Classical in
+  if h : ∀ᶠ s in 𝓝 (0 : ℂ), f s = 0 then 0
+  else Classical.choose ((hf 0 (Set.mem_univ 0)).exists_eventuallyEq_pow_smul_nonzero_iff.mpr h)
+
+/-- The vanishing order is certified by the analytic germ: when `f` is not
+    identically zero near `0`, `f s = s ^ vanishingOrder f hf * g s` with
+    `g` analytic and `g 0 ≠ 0`. -/
+theorem vanishingOrder_spec (f : ℂ → ℂ) (hf : AnalyticOnNhd ℂ f Set.univ)
+    (hnot : ¬ ∀ᶠ s in 𝓝 (0 : ℂ), f s = 0) :
+    ∃ g : ℂ → ℂ, AnalyticAt ℂ g 0 ∧ g 0 ≠ 0 ∧
+      ∀ᶠ s in 𝓝 (0 : ℂ), f s = s ^ vanishingOrder f hf * g s := by
+  simp only [vanishingOrder, hnot, ↓reduceDIte]
+  rcases Classical.choose_spec
+      ((hf 0 (Set.mem_univ 0)).exists_eventuallyEq_pow_smul_nonzero_iff.mpr hnot) with
+    ⟨g, hg_an, hg_ne, hg_eq⟩
+  refine ⟨g, hg_an, hg_ne, ?_⟩
+  filter_upwards [hg_eq] with s hs
+  simpa using hs
+
+/-- The coefficient of $s^n$ in the Taylor expansion of $f$ at $0$, where
+    $n$ is the vanishing order: $f^{(n)}(0)/n!$. -/
+noncomputable def leadingCoeff (f : ℂ → ℂ) (hf : AnalyticOnNhd ℂ f Set.univ) : ℂ :=
+  iteratedDeriv (vanishingOrder f hf) f 0 / (Nat.factorial (vanishingOrder f hf) : ℂ)
+
+/-- Pinned interface for the $(S, T)$-modified Artin $L$-function $\Theta_{L/K,S,T}(s, \chi)$.
+    The vanishing orders and leading coefficients are derived from `eval` by
+    `rubinOrderAtZero` and `rubinLeadingCoeff`, not supplied as free fields. -/
 structure RubinModifiedLFunctionData (K L : Type u) [Field K] [Field L] [Algebra K L]
     [NumberField K] [NumberField L] (S T : Finset (Place K)) where
   eval : (Gal(L/K) →* ℂˣ) → ℂ → ℂ
   entire : ∀ χ, AnalyticOnNhd ℂ (eval χ) Set.univ
-  order_at_zero : (Gal(L/K) →* ℂˣ) → ℕ
-  leading_coeff : (Gal(L/K) →* ℂˣ) → ℂ
   euler_product_ST : ∀ (χ : Gal(L/K) →* ℂˣ) (s : ℂ), 1 < s.re →
     ∃ (frobS : {p : IsDedekindDomain.HeightOneSpectrum (𝓞 K) // Place.finite p ∉ S} → Gal(L/K))
       (frobT : IsDedekindDomain.HeightOneSpectrum (𝓞 K) → Gal(L/K))
@@ -202,6 +230,20 @@ structure RubinModifiedLFunctionData (K L : Type u) [Field K] [Field L] [Algebra
           | .finite q₀ =>
             1 - (χ (frobT q₀) : ℂ) * (Nat.card (𝓞 K ⧸ q₀.asIdeal) : ℂ) ^ (1 - s)
           | .infinite _ => 1) * L_S_val
+
+/-- The order of vanishing at $s = 0$ of the modified $L$-function for $\chi$,
+    DEFINED from `eval` via the analytic germ. -/
+noncomputable def rubinOrderAtZero {K L : Type u} [Field K] [Field L] [Algebra K L]
+    [NumberField K] [NumberField L] {S T : Finset (Place K)}
+    (D : RubinModifiedLFunctionData K L S T) (χ : Gal(L/K) →* ℂˣ) : ℕ :=
+  vanishingOrder (D.eval χ) (D.entire χ)
+
+/-- The coefficient of $s^n$ at $s = 0$ for $n = $ `rubinOrderAtZero`,
+    DEFINED as $L^{(n)}(0)/n!$ from `eval`. -/
+noncomputable def rubinLeadingCoeff {K L : Type u} [Field K] [Field L] [Algebra K L]
+    [NumberField K] [NumberField L] {S T : Finset (Place K)}
+    (D : RubinModifiedLFunctionData K L S T) (χ : Gal(L/K) →* ℂˣ) : ℂ :=
+  leadingCoeff (D.eval χ) (D.entire χ)
 
 theorem abelianLFunctionData_unique {K L : Type u} [Field K] [Field L] [Algebra K L]
     [NumberField K] [NumberField L] {S : Finset (Place K)}
@@ -373,28 +415,50 @@ noncomputable def rubinDualEval {K L : Type u} [Field K] [Field L] [Algebra K L]
     (fun k => if hk : k = r then hk ▸ rubinDualAlt U ψ g else 0)
     (ε_r : ExteriorAlgebra ℤ (Additive U.carrier))
 
-/-- The support condition in Rubin's Conjecture B' for an element of the
-    $r$-th exterior power of $U_{L,S,T}$. The rational exterior power over
-    $\mathbb Z[G]$ and its integral lattice are modeled here through the
-    $\mathbb Z[G]$-dual contractions `rubinDualEval`: integrality after clearing a
-    denominator is the lattice condition, and the character summands are cut out
-    by the order of vanishing in `LData`. The element projects to zero on summands
-    of order larger than $r$, its order-$r$ components are the leading terms, and
-    it is unique in the lattice on that support. -/
+/-- The character projection $e_\chi = |G|^{-1} \sum_{g \in G} \chi(g)^{-1} g$
+    acting on the rational exterior power over $\mathbb{Z}[G]$, tested in the
+    explicitly equivalent presentation by the $\mathbb{Z}[G]$-dual contractions
+    `rubinDualEval`: $e_\chi \varepsilon = 0$ iff every dual pairing against the
+    projected element vanishes. -/
+def rubinCharProject {K L : Type u} [Field K] [Field L] [Algebra K L]
+    [NumberField K] [NumberField L]
+    {r : ℕ} {S T : Finset (Place K)}
+    (U : STUnits K L S T) (χ : Gal(L/K) →* ℂˣ)
+    (ε : ⋀[ℤ]^r (Additive U.carrier)) : Prop :=
+  ∀ (ψ : Fin r → (Additive U.carrier →+ ℤ)) (g : Gal(L/K)),
+    (∑ σ : Gal(L/K), (χ σ : ℂ)⁻¹ * (rubinDualEval U ψ (σ * g) ε : ℂ)) = 0
+
+/-- The support condition in Rubin's Conjecture B' for the rational element
+    $\varepsilon_r / \mathrm{denom} \in \mathbb{Q} \otimes \bigwedge_{\mathbb{Z}}^r U_{L,S,T}$.
+    The vanishing orders and leading coefficients are derived from `eval` by
+    `rubinOrderAtZero` and `rubinLeadingCoeff`. Higher character summands satisfy
+    $e_\chi \varepsilon_r = 0$ in the rational $\mathbb{Z}[G]$-exterior power;
+    on the order-$r$ support the same rational element is used as in the
+    regulator equation, with leading coefficient $\Theta^{(r)}(0)/r!$.
+    Uniqueness is imposed on rational elements of the $\mathbb{Z}[G]$-lattice
+    with the same character projections. -/
 structure RubinBPrimeSupport (K L : Type u) [Field K] [Field L] [Algebra K L]
     [NumberField K] [NumberField L] {r : ℕ} (S T : Finset (Place K))
     (U : STUnits K L S T) (LData : RubinModifiedLFunctionData K L S T)
-    (w : Fin r → Place L) (ε : ⋀[ℤ]^r (Additive U.carrier)) : Prop where
-  vanish_higher : ∀ χ : Gal(L/K) →* ℂˣ, r < LData.order_at_zero χ →
-    rubinRegulator w U.carrier ε χ = 0
-  leading_on_support : ∀ χ : Gal(L/K) →* ℂˣ, LData.order_at_zero χ = r →
-    (Nat.factorial r : ℂ) * rubinRegulator w U.carrier ε χ = LData.leading_coeff χ
-  unique_in_lattice : ∀ ε' : ⋀[ℤ]^r (Additive U.carrier),
-    (∀ χ : Gal(L/K) →* ℂˣ, r < LData.order_at_zero χ →
-      rubinRegulator w U.carrier ε' χ = 0) →
-    (∀ χ : Gal(L/K) →* ℂˣ, LData.order_at_zero χ = r →
-      rubinRegulator w U.carrier ε' χ = rubinRegulator w U.carrier ε χ) →
-    ε' = ε
+    (w : Fin r → Place L) (denom : ℕ) (ε : ⋀[ℤ]^r (Additive U.carrier)) : Prop where
+  denom_pos : 0 < denom
+  vanish_higher : ∀ χ : Gal(L/K) →* ℂˣ, r < rubinOrderAtZero LData χ →
+    rubinCharProject U χ ε
+  leading_on_support : ∀ χ : Gal(L/K) →* ℂˣ, rubinOrderAtZero LData χ = r →
+    (Nat.factorial r : ℂ) * ((denom : ℂ)⁻¹ * rubinRegulator w U.carrier ε χ) =
+      rubinLeadingCoeff LData χ
+  unique_in_lattice : ∀ (denom' : ℕ) (ε' : ⋀[ℤ]^r (Additive U.carrier)),
+    0 < denom' →
+    (∀ (ψ : Fin r → (Additive U.carrier →+ ℤ)) (g : Gal(L/K)),
+      (denom' : ℤ) ∣ rubinDualEval U ψ g ε') →
+    (∀ χ : Gal(L/K) →* ℂˣ, r < rubinOrderAtZero LData χ →
+      rubinCharProject U χ ε') →
+    (∀ χ : Gal(L/K) →* ℂˣ, rubinOrderAtZero LData χ = r →
+      (Nat.factorial r : ℂ) * ((denom' : ℂ)⁻¹ * rubinRegulator w U.carrier ε' χ) =
+        rubinLeadingCoeff LData χ) →
+    (∀ (ψ : Fin r → (Additive U.carrier →+ ℤ)) (g : Gal(L/K)),
+      (denom : ℂ)⁻¹ * (rubinDualEval U ψ g ε : ℂ) =
+        (denom' : ℂ)⁻¹ * (rubinDualEval U ψ g ε' : ℂ))
 
 /-- Generator package for explicit class field theory / Hilbert's 12th problem. -/
 structure ExplicitCFTPackage (K : Type u) [Field K] [NumberField K]

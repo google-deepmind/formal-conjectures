@@ -79,8 +79,10 @@ theorem abelian_stark_rank1 (K : Type u) [Field K] [NumberField K] :
     number field $K$. The exterior algebra is taken over $\mathbb Z$; the
     integral lattice of the rational exterior power over $\mathbb Z[G]$ is
     modeled by integrality of the $\mathbb Z[G]$-dual contractions after
-    clearing denominators. `RubinBPrimeSupport` adds the character-summand
-    support and uniqueness conditions of Rubin's Conjecture B'. -/
+    clearing the common denominator `denom`, and the same rational element
+    $\varepsilon_r / \mathrm{denom}$ appears in both the regulator equation
+    and `RubinBPrimeSupport`. Vanishing orders and leading coefficients are
+    defined from `LData_ST.eval` by `rubinOrderAtZero` and `rubinLeadingCoeff`. -/
 @[category research open, AMS 11]
 theorem rubin_stark (K : Type u) [Field K] [NumberField K] :
     ∀ (L : Type u) [Field L] [Algebra K L] [NumberField L]
@@ -108,7 +110,7 @@ theorem rubin_stark (K : Type u) [Field K] [NumberField K] :
           (∀ χ : Gal(L/K) →* ℂˣ,
             (Nat.factorial r : ℂ) * ((denom : ℂ)⁻¹ * rubinRegulator w U.carrier ε_r χ) =
               iteratedDeriv r (LData_ST.eval χ) 0) ∧
-          RubinBPrimeSupport K L S T U LData_ST w ε_r := by
+          RubinBPrimeSupport K L S T U LData_ST w denom ε_r := by
   sorry
 
 end StarkConjectures
