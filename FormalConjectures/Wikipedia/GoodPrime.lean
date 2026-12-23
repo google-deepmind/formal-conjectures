@@ -28,13 +28,13 @@ $$p_n^2 > p_{n-i} \cdot p_{n+i} \qquad \text{for all } 1 \le i \le n - 1.$$
 For example, $5 = p_3$ is a good prime because $5^2 = 25 > 3 \cdot 7 = 21$ and
 $25 > 2 \cdot 11 = 22$.
 
-The first good primes are $5, 11, 17, 29, 37, 41, 53, \dots$ (\`OEIS A028388\`). Selfridge
+The first good primes are $5, 11, 17, 29, 37, 41, 53, \dots$ (`OEIS A028388`). Selfridge
 conjectured, and Pomerance proved, that there are infinitely many good primes. Pomerance asked
 whether the good primes have density zero among the primes, and this is still open.
 
-In this file the $n$-th prime is \`Nat.nth Nat.Prime\`, which is $0$-indexed:
-\`Nat.nth Nat.Prime 0 = 2\`. So if $p = p_n$ is the $n$-th prime, its index is
-$k = n - 1 = $ \`Nat.count Nat.Prime p\`, and the condition $1 \le i \le n - 1$ becomes
+In this file the $n$-th prime is `Nat.nth Nat.Prime`, which is $0$-indexed:
+`Nat.nth Nat.Prime 0 = 2`. So if $p = p_n$ is the $n$-th prime, its index is
+$k = n - 1 = $ `Nat.count Nat.Prime p`, and the condition $1 \le i \le n - 1$ becomes
 $1 \le i \le k$.
 
 *References:*
@@ -53,7 +53,7 @@ namespace GoodPrime
 A prime $p = p_n$ is a *good prime* if $p_n^2 > p_{n-i} \cdot p_{n+i}$ for all
 $1 \le i \le n - 1$, where $p_n$ denotes the $n$-th prime.
 
-In $0$-indexed notation, with $k = $ \`Nat.count Nat.Prime p\` the index of $p$, this says that
+In $0$-indexed notation, with $k = $ `Nat.count Nat.Prime p` the index of $p$, this says that
 $p^2 > p_{k-i} \cdot p_{k+i}$ for all $1 \le i \le k$. The condition $5 \le p$ excludes $p = 2$
 and $p = 3$: the condition is vacuous for $2 = p_1$, and $3 = p_2$ fails it since
 $3^2 = 9 < 10 = 2 \cdot 5$.
