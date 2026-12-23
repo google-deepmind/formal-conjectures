@@ -20,12 +20,16 @@ public import FormalConjecturesUtil
 /-!
 # Kimmerle's prime graph question
 
+[The Kourovka Notebook](https://arxiv.org/abs/1401.0300), Problem 20.6.
+
 Let $G$ be a finite group and let $V(\mathbb{Z} G)$ be the group of normalized units of the
 integral group ring. The prime graph question asks whether $G$ and $V(\mathbb{Z} G)$ have the same
 Gruenberg--Kegel graph: distinct primes $p$ and $q$ are adjacent when the group has an element of
 order $pq$.
 
 The inclusion of the prime graph of $G$ into the prime graph of $V(\mathbb{Z} G)$ is elementary.
+The two graphs have the same vertices, since every torsion unit of $\mathbb{Z} G$ has the same
+order as some element of $G$, so only the edges remain to be compared.
 The reverse inclusion is open. The question is Kourovka Notebook Problem 20.6. It reduces to
 almost simple groups. After the first Zassenhaus conjecture was disproved, it remains a central
 question on torsion units of integral group rings.
@@ -33,7 +37,7 @@ question on torsion units of integral group rings.
 *References:*
 - [Kim06] W. Kimmerle, *On the prime graph of the unit group of integral group rings of finite
   groups*, Contemp. Math. **420** (2006), 215–228.
-- [KM] Kourovka Notebook, Problem 20.6.
+- [KM] [Kourovka Notebook, Problem 20.6](https://arxiv.org/abs/1401.0300).
 - [KK17] W. Kimmerle and A. Konovalov, *On the Gruenberg--Kegel graph of integral group rings of
   finite groups*, Internat. J. Algebra Comput. **27** (2017), 619–631.
 - [EM18] F. Eisele and L. Margolis, *A counterexample to the first Zassenhaus conjecture*,
@@ -44,7 +48,7 @@ question on torsion units of integral group rings.
 
 @[expose] public section
 
-namespace KimmerlePrimeGraphQuestion
+namespace Kourovka.«20.6»
 
 /-- The augmentation homomorphism $\mathbb{Z} G \to \mathbb{Z}$, summing coefficients. -/
 noncomputable def augmentation (G : Type*) [Group G] : MonoidAlgebra ℤ G →+* ℤ :=
@@ -189,4 +193,4 @@ theorem kimmerle_prime_graph_question :
       primeGraphAdj (NormalizedUnits G) p q ↔ primeGraphAdj G p q := by
   sorry
 
-end KimmerlePrimeGraphQuestion
+end Kourovka.«20.6»
