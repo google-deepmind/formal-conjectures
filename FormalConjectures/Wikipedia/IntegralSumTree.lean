@@ -25,6 +25,10 @@ public import FormalConjecturesUtil
 - Z. Chen, *Integral sum graphs from identification*, Discrete Math. **181** (1998), 77--90.
 - J. A. Gallian, *A dynamic survey of graph labeling*, Electron. J. Combin., Dynamic Survey DS6
   (29th edition, 2026), Section 7.1.
+- S.-C. Liaw, D. Kuo, G. Chang, *Integral sum numbers of graphs*, Ars Combin. **54** (1999),
+  259–268.
+- S. Muthukkumar and K. Rajendran, *Every tree is an integral sum graph*, Commun. Appl. Nonlinear
+  Anal. **31** (2024), 404–408.
 
 For a finite set $S$ of integers, the *integral sum graph* $G^+(S)$ has vertex set $S$, with two
 distinct vertices $u, v$ adjacent if and only if $u + v \in S$. A graph is an *integral sum graph*
@@ -32,8 +36,18 @@ if it is isomorphic to $G^+(S)$ for some finite set $S$ of integers; equivalentl
 be injectively labelled by integers so that two distinct vertices are adjacent exactly when the
 sum of their labels is again a vertex label.
 
-Chen (1998) conjectured that every tree is an integral sum graph. The conjecture is known for
-several families of trees, but it remains open in general.
+Chen (1998) conjectured that every tree is an integral sum graph. The same conjecture was posed
+by Liaw, Kuo and Chang (Ars Combin. **54** (1999), 259–268). The conjecture is known for several
+families of trees.
+
+*Status.* Muthukkumar and Rajendran, *Every tree is an integral sum graph*, Commun. Appl. Nonlinear
+Anal. **31** (2024), 404–408, claim a proof (Theorem 1), and the 2026 edition of Gallian's survey
+reports the problem as solved by Muthukkumar in 2024. That argument labels the vertices of the
+larger part of the bipartition by $0, 1, 2, \dots$ and the vertices of the smaller part by
+$-1, -2, \dots$. The vertex labelled $0$ is then adjacent to every other vertex, because the sum of
+any label $x$ with $0$ is again the label $x$. The path on four vertices has no such vertex, so this
+labelling cannot work for it. The argument only shows that the sum of the labels of two adjacent
+vertices is again a label, and not the converse. We therefore keep the statement as an open problem.
 -/
 
 @[expose] public section
