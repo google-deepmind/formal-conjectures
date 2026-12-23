@@ -22,10 +22,14 @@ public import FormalConjecturesUtil
 # Kühnel's conjecture on embeddings of $k$-complexes into $2k$-manifolds
 
 Kühnel conjectured a higher-dimensional form of the Heawood inequality: the $k$-skeleton of an
-$n$-simplex embeds into a closed $(k-1)$-connected $2k$-manifold only when the middle Betti number
-is large enough. For $k = 1$ the bound is the Heawood inequality, and for vanishing middle Betti
-number it is the van Kampen–Flores theorem. The conjecture is known in those cases and remains
-open for $k > 1$.
+$n$-simplex embeds into a closed $(k-1)$-connected $2k$-manifold only when the middle
+$mathbb{Z}/2$-Betti number is large enough. For $k = 1$ the bound is the Heawood inequality, and
+for vanishing middle Betti number it is the van Kampen–Flores theorem. The conjecture is known in
+those cases and remains open for $k > 1$.
+
+Note that $mathbb{Z}/2$-coefficients are essential when non-orientable manifolds are allowed: the
+six-vertex triangulation of $\mathbb{R}P^2$ contains the complete graph $K_6$ ($k = 1, n = 5$),
+while $b_1(\mathbb{R}P^2; \mathbb{Q}) = 0$ and $\beta_1(\mathbb{R}P^2; \mathbb{Z}/2) = 1$.
 
 *References:*
 * W. Kühnel, *Manifolds in the skeletons of convex polytopes, tightness, and generalized Heawood
@@ -33,7 +37,7 @@ open for $k > 1$.
 * P. Paták and M. Tancer, *Embeddings of $k$-complexes into $2k$-manifolds*,
   Discrete Comput. Geom. **71** (2024), 960–991.
 * S. Dzhenzher and A. Skopenkov, *A quadratic estimation for the Kühnel conjecture on embeddings*,
-  arXiv:2208.04188, Conjectures 1.3 and 6.3.
+  arXiv:2208.04188, Conjecture 1.3.
 -/
 
 @[expose] public section
@@ -56,7 +60,7 @@ def IsConnectedUpTo (m : ℕ) (X : Type*) [TopologicalSpace X] : Prop :=
   PathConnectedSpace X ∧
     ∀ (j : ℕ), 1 ≤ j → j ≤ m → ∀ x : X, Subsingleton (π_ j X x)
 
-/-- A closed $2k$-manifold, recorded with its middle Betti numbers. -/
+/-- A closed (compact, connected, Hausdorff) $2k$-manifold. -/
 structure Closed2kManifold (k : ℕ) where
   /-- The underlying space. -/
   carrier : Type
@@ -65,10 +69,14 @@ structure Closed2kManifold (k : ℕ) where
   compact : CompactSpace carrier
   charted : ChartedSpace (EuclideanSpace ℝ (Fin (2 * k))) carrier
   connected : PathConnectedSpace carrier
-  /-- The middle $\mathbb{Z}/2$-Betti number $\dim H_k(M;\mathbb{Z}/2)$. -/
-  middleBettiZ2 : ℕ
-  /-- The middle rational Betti number $\dim H_k(M;\mathbb{Q})$. -/
-  middleBettiQ : ℕ
+
+/-- The middle $\mathbb{Z}/2$-Betti number $\dim_{\mathbb{Z}/2} H_k(M; \mathbb{Z}/2)$ of a
+closed $2k$-manifold, defined via singular homology. -/
+noncomputable def middleBettiZ2 {k : ℕ} (M : Closed2kManifold k) : ℕ :=
+  letI := M.topology
+  Module.finrank (ZMod 2)
+    (((AlgebraicTopology.singularHomologyFunctor.{0} (ModuleCat.{0} (ZMod 2)) k).obj
+      (ModuleCat.of (ZMod 2) (ZMod 2))).obj (TopCat.of M.carrier))
 
 /-- The Kühnel numerical bound. -/
 def kuhnelBound (n k β : ℕ) : Prop :=
@@ -95,29 +103,28 @@ def ContainsSkeleton {M : Type*} [TopologicalSpace M] (T : FiniteTriangulation M
 **Kühnel's embedding conjecture.**
 
 If the $k$-skeleton of the $n$-simplex embeds into a closed $(k-1)$-connected $2k$-manifold, then
-$\binom{n-k-1}{k+1} \le \binom{2k+1}{k+1}\beta_k$, where $\beta_k$ is the middle
-$\mathbb{Z}/2$-Betti number.
+$\binom{n-k-1}{k+1} \le \binom{2k+1}{k+1}\beta_k(M; \mathbb{Z}/2)$, where
+$\beta_k(M; \mathbb{Z}/2) = \dim_{\mathbb{Z}/2} H_k(M; \mathbb{Z}/2)$.
 -/
 @[category research open, AMS 5 57]
 theorem kuhnel_embedding_conjecture (k n : ℕ) (hk : 1 ≤ k) (M : Closed2kManifold k) :
     letI := M.topology
     IsConnectedUpTo (k - 1) M.carrier →
       HasTopologicalEmbedding n k M.carrier →
-        kuhnelBound n k M.middleBettiZ2 := by
+        kuhnelBound n k (middleBettiZ2 M) := by
   sorry
 
 /--
-**Kühnel's conjecture for simplicial embeddings.**
+**Kühnel's conjecture for simplicial embeddings (Conjecture B).**
 
 If a finite triangulation of a closed $2k$-manifold contains the $k$-skeleton of the $n$-simplex,
-then $\binom{n-k-1}{k+1} \le \binom{2k+1}{k+1} b_k(M)$, where $b_k$ is the middle rational Betti
-number.
+then $\binom{n-k-1}{k+1} \le \binom{2k+1}{k+1} \beta_k(M; \mathbb{Z}/2)$.
 -/
 @[category research open, AMS 5 57]
 theorem kuhnel_simplicial_embedding_conjecture (k n : ℕ) (hk : 1 ≤ k) (M : Closed2kManifold k) :
     letI := M.topology
     ∀ T : FiniteTriangulation M.carrier, ContainsSkeleton T n k →
-      kuhnelBound n k M.middleBettiQ := by
+      kuhnelBound n k (middleBettiZ2 M) := by
   sorry
 
 /-- If `n ≤ 2k+1`, the Kühnel bound holds for every middle Betti number. -/
