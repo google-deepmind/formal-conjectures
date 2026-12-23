@@ -38,8 +38,8 @@ $$
     x \ge x_0,\ |y| \le K x^{1 - \tau / 2} \right\}.
 $$
 The Saff–Varga Width Conjecture asserts that whenever $0 < \tau < \lambda$, there exists an
-infinite set $M \subseteq \mathbb{N}$ such that no region $S_\theta(\tau; K, x_0)$ is devoid
-of all zeros of the partial sums $\{p_m : m \in M\}$.
+infinite set $M \subseteq \mathbb{N}_{>0}$ of indices with non-identically-zero partial sums
+such that no region $S_\theta(\tau; K, x_0)$ is devoid of all zeros of $\{p_m : m \in M\}$.
 -/
 
 @[expose] public section
@@ -48,7 +48,7 @@ namespace SaffVargaWidthConjecture
 
 /-- The $n$-th Maclaurin partial sum $\sum_{k=0}^{n} \frac{f^{(k)}(0)}{k!} z^k$ of $f$. -/
 noncomputable def maclaurinPartialSum (f : ℂ → ℂ) (n : ℕ) (z : ℂ) : ℂ :=
-  ∑ k ∈ Finset.range (n + 1), (iteratedDeriv k f 0 / (k.factorial : ℂ)) * z ^ k
+  ∑ k ∈ Finset.range (n + 1), Complex.coeff f k * z ^ k
 
 /-- The rotated parabolic region
 $S_\theta(\tau; K, x_0) = e^{i\theta} \{w \in \mathbb{C} : x_0 \le \operatorname{Re} w,\
@@ -69,8 +69,9 @@ def HasOrder (f : ℂ → ℂ) (lam : ℝ) : Prop :=
 /-- **Saff–Varga Width Conjecture.**
 
 Let $f : \mathbb{C} \to \mathbb{C}$ be an entire function of positive finite order $\lambda$, and
-let $0 < \tau < \lambda$. Then there exists an infinite set $M \subseteq \mathbb{N}$ such that
-for every rotation angle $\theta \in \mathbb{R}$ and every $K > 0$, $x_0 > 0$, some partial sum
+let $0 < \tau < \lambda$. Then there exists an infinite set $M \subseteq \mathbb{N}_{>0}$ of
+positive indices such that $p_m$ is not identically zero for every $m \in M$, and for every
+rotation angle $\theta \in \mathbb{R}$ and every $K > 0$, $x_0 > 0$, some partial sum
 $p_m$ ($m \in M$) has a zero in the parabolic region $S_\theta(\tau; K, x_0)$. -/
 @[category research open, AMS 30]
 theorem saff_varga_width_conjecture
@@ -78,6 +79,7 @@ theorem saff_varga_width_conjecture
     (lam : ℝ) (hlam : 0 < lam) (hord : HasOrder f lam)
     (τ : ℝ) (hτ0 : 0 < τ) (hτ : τ < lam) :
     ∃ M : Set ℕ, M.Infinite ∧
+      (∀ m ∈ M, 0 < m ∧ maclaurinPartialSum f m ≠ 0) ∧
       ∀ (θ K x₀ : ℝ), 0 < K → 0 < x₀ →
         ∃ m ∈ M, ∃ z ∈ parabolicRegion θ τ K x₀, maclaurinPartialSum f m z = 0 := by
   sorry
@@ -86,7 +88,7 @@ theorem saff_varga_width_conjecture
 @[category test, AMS 30]
 theorem maclaurinPartialSum_zero (f : ℂ → ℂ) (z : ℂ) :
     maclaurinPartialSum f 0 z = f 0 := by
-  simp [maclaurinPartialSum]
+  simp [maclaurinPartialSum, Complex.coeff]
 
 /-- Sanity check: the $n$-th Maclaurin partial sum of $\exp$ is
 $\sum_{k=0}^{n} \frac{z^k}{k!}$. -/
@@ -94,7 +96,7 @@ $\sum_{k=0}^{n} \frac{z^k}{k!}$. -/
 theorem maclaurinPartialSum_exp (n : ℕ) (z : ℂ) :
     maclaurinPartialSum Complex.exp n z =
       ∑ k ∈ Finset.range (n + 1), z ^ k / (k.factorial : ℂ) := by
-  unfold maclaurinPartialSum
+  unfold maclaurinPartialSum Complex.coeff
   have hderiv : ∀ m : ℕ, iteratedDeriv m Complex.exp = Complex.exp := by
     intro m
     induction m with
