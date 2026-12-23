@@ -44,7 +44,7 @@ by *Hayk Karapetyan and Ruben Hambardzumyan*
 
 @[expose] public section
 
-namespace Arxiv.«2503.22421»
+namespace Arxiv.«2510.00020»
 
 open Polynomial
 
@@ -66,4 +66,4 @@ theorem irreducible_K :
     ∀ (a : ℚ), a ≠ 0 → a ≠ 1 → a ≠ -1 → ∀ n : ℕ, 1 < n → Irreducible (K a n) := by
   sorry
 
-end Arxiv.«2503.22421»
+end Arxiv.«2510.00020»
