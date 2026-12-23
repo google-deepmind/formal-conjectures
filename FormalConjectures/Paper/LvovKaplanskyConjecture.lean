@@ -22,12 +22,12 @@ public import FormalConjecturesUtil
 
 The L'vov–Kaplansky conjecture (I. V. L'vov, *Dniester Notebook*, Problem 1.98, 1973; attributed
 also to I. Kaplansky) asserts that for any multilinear noncommutative polynomial `p` of degree
-`m ≥ 1` over an algebraically closed field `K`, the image of `p` evaluated on the matrix algebra
+`m ≥ 1` over an infinite field `K`, the image of `p` evaluated on the matrix algebra
 `M_n(K)` is a vector subspace of `M_n(K)` — equivalently, one of `{0}`, the scalar matrices
 `K · I_n`, the traceless matrices `sl_n(K)`, or all of `M_n(K)`.
 
-The conjecture is proved for `n = 2` (Kanel-Belov, Malev, and Rowen, 2012) and remains open in
-general for `n ≥ 3`.
+The conjecture is proved for `n = 2` over quadratically closed fields (Kanel-Belov, Malev, and
+Rowen, 2012; see Theorem 1.14 of the SIGMA survey) and remains open in general for `n ≥ 3`.
 
 *References:*
 - I. V. L'vov, *Dniester Notebook: Unsolved Problems in the Theory of Rings and Modules*, 4th ed.,
@@ -67,12 +67,12 @@ def tracelessMatrices (K : Type*) [CommRing K] (n : ℕ) : Set (Matrix (Fin n) (
 /--
 **L'vov–Kaplansky Conjecture** (four-set classification):
 
-For any algebraically closed field `K`, any `n : ℕ`, any `m ≥ 1`, and any multilinear
+For any infinite field `K`, any `n : ℕ`, any `m ≥ 1`, and any multilinear
 noncommutative polynomial `p` of degree `m` over `K`, the image of `p` on `M_n(K)` is one of:
 `{0}`, the scalar matrices `K · I_n`, the traceless matrices `sl_n(K)`, or all of `M_n(K)`.
 -/
 @[category research open, AMS 15 16]
-theorem lvov_kaplansky_conjecture {K : Type*} [Field K] [IsAlgClosed K] {n m : ℕ}
+theorem lvov_kaplansky_conjecture {K : Type*} [Field K] [Infinite K] {n m : ℕ}
     (hm : 1 ≤ m) (c : Equiv.Perm (Fin m) → K) :
     multilinearImage n c = {0} ∨
     multilinearImage n c = scalarMatrices K n ∨
@@ -83,12 +83,12 @@ theorem lvov_kaplansky_conjecture {K : Type*} [Field K] [IsAlgClosed K] {n m : �
 /--
 **L'vov–Kaplansky Conjecture** (vector subspace formulation):
 
-For any algebraically closed field `K`, any `n : ℕ`, any `m ≥ 1`, and any multilinear
+For any infinite field `K`, any `n : ℕ`, any `m ≥ 1`, and any multilinear
 noncommutative polynomial `p` of degree `m` over `K`, the image of `p` on `M_n(K)` is a
 `K`-linear subspace of `M_n(K)`.
 -/
 @[category research open, AMS 15 16]
-theorem lvov_kaplansky_conjecture.variants.is_subspace {K : Type*} [Field K] [IsAlgClosed K]
+theorem lvov_kaplansky_conjecture.variants.is_subspace {K : Type*} [Field K] [Infinite K]
     {n m : ℕ} (hm : 1 ≤ m) (c : Equiv.Perm (Fin m) → K) :
     ∃ V : Submodule K (Matrix (Fin n) (Fin n) K),
       (V : Set (Matrix (Fin n) (Fin n) K)) = multilinearImage n c := by
