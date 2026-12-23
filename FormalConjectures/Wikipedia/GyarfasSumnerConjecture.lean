@@ -83,7 +83,8 @@ specifies a $\chi$-bounded class.
 
 *Reference:* [KP94].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000096"]
 theorem gyarfas_sumner_conjecture.variants.radius_two
     {W : Type} [Fintype W] [DecidableEq W] (T : SimpleGraph W) [DecidableRel T.Adj]
     (hT : T.IsTree) (hrad : ∃ c : W, ∀ w : W, T.dist c w ≤ 2) :

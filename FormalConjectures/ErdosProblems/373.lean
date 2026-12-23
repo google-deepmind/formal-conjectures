@@ -35,14 +35,14 @@ namespace Erdos373
 
 /--
 Let `S` be the set of non-trivial solutions to the equation `n! = a₁! ··· aₖ!`
-such that `a₁ ≥ ... ≥ aₖ` and `n-1 > a₁`.
+such that `n−1 > a₁ ≥ ... ≥ aₖ ≥ 2`. The lower bound excludes padding a solution with factors `1!`.
 -/
 abbrev S : Set (ℕ × List ℕ) :=
   {(n, l) | n ! = (l.map Nat.factorial).prod ∧ l.Pairwise (· ≥ ·)
     ∧ l.headI < (n - 1 : ℕ) ∧ ∀ a ∈ l, 1 < a }
 
 /--
-Show that the equation `n!=a_1!a_2!···a_k!`, with `n−1 > a_1 ≥ a_2 ≥ ··· ≥ a_k`, has
+Show that the equation `n!=a_1!a_2!···a_k!`, with `n−1 > a_1 ≥ a_2 ≥ ··· ≥ a_k ≥ 2`, has
 only finitely many solutions.
 -/
 @[category research open, AMS 11]
@@ -51,7 +51,7 @@ theorem erdos_373 : S.Finite := by
 
 /--
 Show that if `P(n(n+1)) / log n → ∞` where `P(m)` denotes the largest prime factor of `m`, then
-the equation `n!=a_1!a_2!···a_k!`, with `n−1 > a_1 ≥ a_2 ≥ ··· ≥ a_k`, has only
+the equation `n!=a_1!a_2!···a_k!`, with `n−1 > a_1 ≥ a_2 ≥ ··· ≥ a_k ≥ 2`, has only
 finitely many solutions.
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
@@ -70,7 +70,7 @@ theorem erdos_373.variants.of_limit
 /--
 Show that if `P(n(n−1)) > 4 log n` for large enough `n`, where `P(m)` denotes the
 largest prime factor of `m`, then the equation `n!=a_1!a_2!···a_k!`, with
-`n−1 > a_1 ≥ a_2 ≥ ··· ≥ a_k`, has only finitely many solutions.
+`n−1 > a_1 ≥ a_2 ≥ ··· ≥ a_k ≥ 2`, has only finitely many solutions.
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
@@ -81,7 +81,7 @@ theorem erdos_373.variants.of_lower_bound
 
 /--
 Luca [Lu07] proved that the $abc$ conjecture (`ABC.abc`) implies that the equation
-`n!=a_1!a_2!···a_k!`, with `n−1 > a_1 ≥ a_2 ≥ ··· ≥ a_k`, has only finitely many solutions.
+`n!=a_1!a_2!···a_k!`, with `n−1 > a_1 ≥ a_2 ≥ ··· ≥ a_k ≥ 2`, has only finitely many solutions.
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000029"]
@@ -89,8 +89,8 @@ theorem erdos_373.variants.of_abc (habc : type_of% ABC.abc) : S.Finite := by
   sorry
 
 /--
-Hickerson conjectured the largest solution the equation `n!=a_1!a_2!···a_k!`, with
-`n−1 > a_1 ≥ a_2 ≥ ··· ≥ a_k`, is `16!=14!5!2!`.
+Hickerson conjectured that the largest `n` satisfying `n!=a_1!a_2!···a_k!` with
+`n−1 > a_1 ≥ a_2 ≥ ··· ≥ a_k ≥ 2` is `16`, attained by `16!=14!5!2!`.
 -/
 @[category research open, AMS 11]
 theorem erdos_373.variants.maximal_solution :

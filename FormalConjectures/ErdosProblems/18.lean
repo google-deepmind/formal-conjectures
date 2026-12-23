@@ -305,7 +305,8 @@ theorem erdos_18_upper_bound :
 Vose proved the existence of infinitely many practical numbers $m$ such that
 $h(m) \ll (\log m)^{1/2}$. This gives a positive answer to a weaker form of Conjecture 1.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000040"]
 theorem erdos_18_vose :
     ∃ C : ℝ, 0 < C ∧ ∃ᶠ m in atTop, Nat.IsPractical m ∧
       (practicalH m : ℝ) < C * (log m) ^ (1 / 2 : ℝ) := by
