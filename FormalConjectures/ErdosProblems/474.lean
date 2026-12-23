@@ -45,10 +45,13 @@ universe u
 
 Under what set-theoretic assumptions is it true that $2^{\aleph_0} \not\to [\aleph_1]^2_3$,
 equivalently, that $\mathbb{R}^2$ can be 3-colored so that every uncountable
-$A \subseteq \mathbb{R}^2$ has $A^2$ containing a pair of each color?
+$A \subseteq \mathbb{R}$ has $A^2$ containing a pair of each color?
 
-The currently open *specific* form (asked in [Va99, 7.81]) is whether the negative
-relation is consistent assuming $\mathfrak{c} = \aleph_2$.
+Two consistency statements about this relation are known or asked in the literature. Shelah [Sh88]
+proved that the positive relation $2^{\aleph_0} \to [\aleph_1]^2_3$ is consistent (with a very large
+continuum), and [Va99, 7.81] asks whether it is consistent together with $\mathfrak{c} = \aleph_2$.
+Consistency is a statement about models of ZFC and is not expressed by the declarations in this
+file, so neither is stated here.
 -/
 @[category research open, question, AMS 3]
 theorem erdos_474 :
@@ -81,33 +84,6 @@ theorem erdos_under_ch (hCH : 𝔠 = ℵ_ 1) :
     ¬ cardinalBracketRamsey2 (𝔠) (ℵ_ 1) 3 := by
   sorry
 
-/--
-**Shelah [Sh88] consistency.** It is consistent with ZFC (with very large
-$\mathfrak{c}$) that $2^{\aleph_0} \to [\aleph_1]^2_3$ holds.
-
-Stated here as the existence of a witnessing setting: Shelah constructs a forcing
-extension in which the positive bracket partition relation holds. We express this as
-"`cardinalBracketRamsey2 (𝔠) (ℵ_ 1) 3` is consistent" by stating it as a *possible*
-property (not provable nor refutable in ZFC). The Lean-side encoding is the
-mathematical statement, with the consistency aspect documented above.
--/
-@[category research solved, question, AMS 3]
-theorem shelah_consistent : cardinalBracketRamsey2 (𝔠) (ℵ_ 1) 3 := by
-  sorry
-
-/--
-**Specific Vaughan question [Va99, 7.81]** (still open).
-
-Is it consistent with $\mathfrak{c} = \aleph_2$ that $2^{\aleph_0} \not\to [\aleph_1]^2_3$?
-
-This narrows the open question to a specific cardinal arithmetic regime (intermediate
-between Erdős's CH case and Shelah's very-large-$\mathfrak{c}$ case).
--/
-@[category research open, question, AMS 3]
-theorem vaughan_aleph_two :
-    (𝔠 = ℵ_ 2 ∧ ¬ cardinalBracketRamsey2 (𝔠) (ℵ_ 1) 3) := by
-  sorry
-
 end erdos_474.variants
 
 /- ### Sanity checks -/
@@ -119,7 +95,13 @@ theorem cardinalBracketRamsey2_mono_colors {α β : Cardinal.{u}} {r r' : ℕ}
     (hr : 0 < r) (h : cardinalBracketRamsey2 α β r) (hrr' : r ≤ r') :
     cardinalBracketRamsey2 α β r' := by
   intro X hX f hsym
-  sorry
+  obtain ⟨Y, hY, c, hc⟩ := h X hX (fun x y => ⟨min (f x y) (r - 1), by omega⟩)
+    (fun x y => by simp [hsym x y])
+  refine ⟨Y, hY, Fin.castLE hrr' c, fun x hx y hy hne heq => hc x hx y hy hne ?_⟩
+  ext
+  have := c.isLt
+  simp only [heq, Fin.val_castLE]
+  omega
 
 /-- **Monotonicity in the subset size.** If the bracket relation holds for target $\beta$,
 it holds for any $\beta' \le \beta$: smaller target is easier. -/
