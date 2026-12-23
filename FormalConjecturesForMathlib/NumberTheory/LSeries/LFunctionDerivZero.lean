@@ -30,11 +30,22 @@ transform at `1`:
 
 Both results are proved here from Mathlib's completed L-function API
 (`Mathlib/NumberTheory/LSeries/ZMod.lean`).
+
+For `K = ℚ` and a Dirichlet character `χ` of conductor `N`, the abelian Artin
+`L`-function of `χ` is `ZMod.LFunction Φ`, with `Φ : ZMod N → ℂ` the even
+function induced by `χ`. The hypotheses `Φ 0 = 0` and `∑ Φ = 0` are the
+nontriviality and trivial-component cancellation. `completedLFunction_zero_eq`
+cancels the pole of `Gammaℝ` at `s = 0`, and `lfunction_deriv_zero_eq` evaluates
+the Stark derivative `L'(χ, 0) = L(𝓕Φ, 1)/2`, the leading term at `s = 0`
+entering the rank-one Stark formula and Tate IV.2.1, as used by
+`FormalConjectures/Paper/StarkConjectures.lean` (`abelian_stark_rank1`) and
+`FormalConjectures/HilbertProblems/12.lean`
+(`hilbert_12_stark_unit_generation`).
 -/
 
 @[expose] public section
 
-open Filter
+open Filter Complex
 open scoped Topology
 
 namespace ZMod
