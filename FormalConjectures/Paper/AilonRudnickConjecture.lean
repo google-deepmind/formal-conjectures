@@ -24,6 +24,9 @@ public import FormalConjecturesUtil
 * N. Ailon and Z. Rudnick, *Torsion points on curves and common divisors of $a^k-1$ and
   $b^k-1$*, Acta Arith. **113** (2004), no. 1, 31–38.
 * [arXiv:math/0202102](https://arxiv.org/abs/math/0202102)
+* J. Silverman, *Common divisors of $a^n - 1$ and $b^n - 1$*, AMS-MAA Joint Mathematics
+  Meetings, 2005, Abstract 1006-11-361.
+  https://jointmathematicsmeetings.org/meetings/national/jmm-archive/2110_abstracts/1046-11-361.pdf
 
 Ailon and Rudnick study $\gcd(a^k-1,b^k-1)$ for fixed integers $a,b$ as $k$ varies. They observe
 that $\gcd(a-1,b-1)$ always divides $\gcd(a^k-1,b^k-1)$. In Conjecture A they state: if $a$ and
@@ -40,9 +43,51 @@ special case $a=2$, $b=3$ is the infinitude of $\{n\ge 1:\gcd(2^n-1,3^n-1)=1\}$.
 
 namespace AilonRudnickConjecture
 
-/-- Two natural numbers are multiplicatively independent when no positive powers are equal. -/
-def MultiplicativelyIndependent (a b : ℕ) : Prop :=
-  ∀ r s : ℕ, 0 < r → 0 < s → a ^ r ≠ b ^ s
+open Nat (MultiplicativelyIndependent)
+
+/-- For bases $a,b\ge 2$, `Nat.MultiplicativelyIndependent` is equivalent to the condition that
+no positive powers of $a$ and $b$ are equal. -/
+@[category test, AMS 11]
+theorem multiplicativelyIndependent_iff_forall_pow_ne {a b : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) :
+    MultiplicativelyIndependent a b ↔ ∀ r s : ℕ, 0 < r → 0 < s → a ^ r ≠ b ^ s := by
+  have ha1 : (1 : ℝ) < a := by exact_mod_cast ha
+  have hb1 : (1 : ℝ) < b := by exact_mod_cast hb
+  have hla : 0 < Real.log a := Real.log_pos ha1
+  have hlb : 0 < Real.log b := Real.log_pos hb1
+  have ha0 : (0 : ℝ) < a := by positivity
+  have hb0 : (0 : ℝ) < b := by positivity
+  constructor
+  · intro h r s hr hs heq
+    apply h
+    refine ⟨(s : ℚ) / r, ?_⟩
+    have hlog : (r : ℝ) * Real.log a = s * Real.log b := by
+      rw [← Real.log_pow, ← Real.log_pow, ← Nat.cast_pow, ← Nat.cast_pow, heq]
+    have hr' : (r : ℝ) ≠ 0 := by exact_mod_cast hr.ne'
+    push_cast
+    rw [eq_div_iff hlb.ne', div_mul_eq_mul_div, div_eq_iff hr']
+    linarith
+  · rintro h ⟨q, hq⟩
+    have hqpos : 0 < (q : ℝ) := by
+      rw [hq]; exact div_pos hla hlb
+    have hq0 : 0 < q := by exact_mod_cast hqpos
+    have hn : 0 < q.num := Rat.num_pos.2 hq0
+    set r := q.num.toNat with hrdef
+    have hnum : (r : ℤ) = q.num := Int.toNat_of_nonneg hn.le
+    have hrpos : 0 < r := by omega
+    have hqeq : (q : ℝ) = (r : ℝ) / q.den := by
+      rw [Rat.cast_def, ← hnum]; push_cast; ring
+    have h1 : Real.log a * q.den = r * Real.log b := by
+      have h2 : Real.log a = q * Real.log b := by
+        rw [hq]; field_simp
+      have hd : (q.den : ℝ) ≠ 0 := by exact_mod_cast q.den_ne_zero
+      rw [h2, hqeq]; field_simp
+    have hpow : (a : ℝ) ^ q.den = (b : ℝ) ^ r := by
+      apply Real.log_injOn_pos (Set.mem_Ioi.2 (by positivity)) (Set.mem_Ioi.2 (by positivity))
+      rw [Real.log_pow, Real.log_pow]
+      linarith
+    apply h q.den r q.den_pos hrpos
+    have : ((a ^ q.den : ℕ) : ℝ) = ((b ^ r : ℕ) : ℝ) := by push_cast; exact hpow
+    exact_mod_cast this
 
 /-- For $a,b\ge 1$ and $n\ge 1$, one always has
 $\gcd(a-1,b-1)\mid\gcd(a^n-1,b^n-1)$. -/
@@ -99,6 +144,7 @@ theorem gcd_two_pow_four_pow (n : ℕ) (_hn : 0 < n) :
 @[category test, AMS 11]
 theorem not_multiplicativelyIndependent_two_four :
     ¬ MultiplicativelyIndependent 2 4 := by
+  rw [multiplicativelyIndependent_iff_forall_pow_ne (by decide) (by decide)]
   intro h
   exact h 2 1 (by decide) (by decide) (by decide)
 
@@ -132,6 +178,7 @@ theorem two_four_minimal_gcd_set :
 /-- The bases $2$ and $3$ are multiplicatively independent. -/
 @[category test, AMS 11]
 theorem multiplicativelyIndependent_two_three : MultiplicativelyIndependent 2 3 := by
+  rw [multiplicativelyIndependent_iff_forall_pow_ne (by decide) (by decide)]
   intro r s hr _hs heq
   have hEven : Even (2 ^ r) := (Nat.even_pow).2 ⟨even_two, hr.ne'⟩
   have hOdd : Odd (3 ^ s) := Odd.pow (by decide : Odd 3)
