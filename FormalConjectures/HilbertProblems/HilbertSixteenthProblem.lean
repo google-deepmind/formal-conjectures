@@ -33,7 +33,10 @@ bounds for it.
 By the finiteness theorem of Ilyashenko and Écalle, every individual polynomial vector field has
 finitely many limit cycles. The uniform statement is known for $n \le 1$: linear vector fields
 have no limit cycles. For every $n \ge 2$ it is open whether $H(n) < \infty$. It is known that
-$H(2) \ge 4$ and that $H(n)$ grows at least like $n^2 \log n$.
+$H(2) \ge 4$ and that $H(n)$ grows at least like $n^2 \log n$. Recent preprints have claimed
+proofs of uniform finiteness (including an OpenAI September 2026 preprint and a December 2026
+preprint); these claims have not yet been established as accepted proofs, so the problem is
+retained as open.
 
 We represent points of the plane by functions `Fin 2 → ℝ`, and we call a periodic orbit isolated
 if some open neighbourhood of it (in the plane) contains no other periodic orbit.
@@ -43,6 +46,8 @@ if some open neighbourhood of it (in the plane) contains no other periodic orbit
 - [Wikipedia, Hilbert's sixteenth problem](https://en.wikipedia.org/wiki/Hilbert%27s_sixteenth_problem)
 - Yu. Ilyashenko, *Finiteness theorems for limit cycles*, Transl. Math. Monogr. 94, AMS, 1991.
 - [google-deepmind/formal-conjectures issue #1805](https://github.com/google-deepmind/formal-conjectures/issues/1805)
+- [OpenAI preprint (September 2026)](https://github.com/openai/math/tree/main/preprints/uniform-bounds-for-planar-polynomial-limit-cycles-September-24-2026)
+- [December 2026 preprint](https://hexagonmath.org/pdf/2612.02523v1)
 -/
 
 @[expose] public section
@@ -93,7 +98,7 @@ degree at most `n`. Equivalently, the Hilbert number $H(n)$ is finite for every 
 -/
 @[category research open, AMS 34 37]
 theorem hilbert_sixteenth_problem_limit_cycles (n : ℕ) :
-    ∃ H : ℕ, ∀ V : PlanarPolynomialVectorField, V.DegreeLE n → (limitCycles V).ncard ≤ H := by
+    ∃ H : ℕ, ∀ V : PlanarPolynomialVectorField, V.DegreeLE n → (limitCycles V).encard ≤ (H : ℕ∞) := by
   sorry
 
 /-! ### Sanity checks -/
