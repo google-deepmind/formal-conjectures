@@ -32,9 +32,9 @@ modulo $p$.
 namespace Nat
 
 /-- $n_k(p)$: the least positive integer which is not a $k$-th power residue modulo $p$. If every
-integer is a $k$-th power residue (for example if $\gcd(k, p - 1) = 1$) the value is $0$. This
-does not happen for primes $p \equiv 1 \pmod k$ with $k \geq 2$. For $k = 2$, this is the least
-positive quadratic nonresidue modulo $p$. -/
+integer is a $k$-th power residue (for example, for prime $p$, if $\gcd(k, p - 1) = 1$) the value
+is $0$. This does not happen for primes $p \equiv 1 \pmod k$ with $k \geq 2$. For $k = 2$, this is
+the least positive quadratic nonresidue modulo $p$. -/
 noncomputable def leastNonresidue (k p : ℕ) : ℕ :=
   sInf {n : ℕ | 0 < n ∧ ¬ ∃ x : ZMod p, x ^ k = (n : ZMod p)}
 
