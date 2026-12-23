@@ -35,7 +35,9 @@ least $n / 2$ votes in every pairwise comparison) are counted. Both conventions 
 single inequality $n \le 2 \cdot |\{i : x \succ_i y\}|$.
 
 Fishburn, Gehrlein, and Maskin [FGM79] proved both conjectures for several infinite families of
-parameters, including $n = 3$ and $m = 3$ (odd $n$), but both remain open in general.
+parameters, including $n = 3$ and $m = 3$ (odd $n$). Kim and Shin [KS26] claim a proof of both
+conjectures for every odd number of voters. The cases of even $n$ (weak Condorcet winners) remain
+open.
 
 *References:*
 * [Wikipedia](https://en.wikipedia.org/wiki/Kelly%27s_conjectures)
@@ -46,6 +48,8 @@ parameters, including $n = 3$ and $m = 3$ (odd $n$), but both remain open in gen
 * [Ke86] Kelly, J. S. (1986). "Condorcet winner proportions." *Social Choice and Welfare* 3(4),
   pp. 311--314.
 * [Ge06] Gehrlein, W. V. (2006). *Condorcet's Paradox*. Springer, Berlin.
+* [KS26] Kim, S. and Shin, H. (2026). "Kelly's conjectures on Condorcet winner probabilities for
+  odd electorates." [arXiv:2610.29904](https://arxiv.org/abs/2610.29904)
 -/
 
 @[expose] public section
@@ -83,28 +87,71 @@ noncomputable def condorcetProportion (m n : ℕ) : ℝ :=
     (Fintype.card (Profile m n) : ℝ)
 
 /--
-**Kelly's alternative-monotonicity conjecture (1974).**
+**Kelly's alternative-monotonicity conjecture (1974), odd number of voters.**
 
-For every $m \ge 3$ and every $n$ with $n = 3$ or $n \ge 5$, increasing the number of alternatives
-by one strictly decreases the probability that a Condorcet winner exists under impartial culture:
+For every $m \ge 3$ and every odd $n$ with $n = 3$ or $n \ge 5$, increasing the number of
+alternatives by one strictly decreases the probability that a Condorcet winner exists under
+impartial culture:
 $$C(m + 1, n) < C(m, n).$$
+
+Kim and Shin [KS26] claim a proof of this case for every odd $n$.
+
+*References:* [Ke74], [KS26].
 -/
-@[category research open, AMS 5 91]
-theorem kelly_conjecture_alternatives :
-    ∀ m n : ℕ, 3 ≤ m → (n = 3 ∨ 5 ≤ n) →
+@[category research solved, AMS 5 91]
+theorem kelly_conjecture_alternatives.variants.odd :
+    ∀ m n : ℕ, 3 ≤ m → Odd n → (n = 3 ∨ 5 ≤ n) →
       condorcetProportion (m + 1) n < condorcetProportion m n := by
   sorry
 
 /--
-**Kelly's two-voter-monotonicity conjecture (1974).**
+**Kelly's alternative-monotonicity conjecture (1974), even number of voters.**
 
-For every $m \ge 3$ and every $n$ with $n = 1$ or $n \ge 3$, adding two voters strictly decreases
-the probability that a Condorcet winner exists under impartial culture:
-$$C(m, n + 2) < C(m, n).$$
+For every $m \ge 3$ and every even $n \ge 5$, increasing the number of alternatives by one
+strictly decreases the probability that a (weak) Condorcet winner exists under impartial culture:
+$$C(m + 1, n) < C(m, n).$$
+
+This case remains open.
+
+*References:* [Ke74], [FGM79].
 -/
 @[category research open, AMS 5 91]
-theorem kelly_conjecture_voters :
-    ∀ m n : ℕ, 3 ≤ m → (n = 1 ∨ 3 ≤ n) →
+theorem kelly_conjecture_alternatives.variants.even :
+    ∀ m n : ℕ, 3 ≤ m → Even n → 5 ≤ n →
+      condorcetProportion (m + 1) n < condorcetProportion m n := by
+  sorry
+
+/--
+**Kelly's two-voter-monotonicity conjecture (1974), odd number of voters.**
+
+For every $m \ge 3$ and every odd $n \ge 1$, adding two voters strictly decreases the
+probability that a Condorcet winner exists under impartial culture:
+$$C(m, n + 2) < C(m, n).$$
+
+Kim and Shin [KS26] claim a proof of this case for every odd $n$.
+
+*References:* [Ke74], [KS26].
+-/
+@[category research solved, AMS 5 91]
+theorem kelly_conjecture_voters.variants.odd :
+    ∀ m n : ℕ, 3 ≤ m → Odd n →
+      condorcetProportion m (n + 2) < condorcetProportion m n := by
+  sorry
+
+/--
+**Kelly's two-voter-monotonicity conjecture (1974), even number of voters.**
+
+For every $m \ge 3$ and every even $n \ge 3$, adding two voters strictly decreases the
+probability that a (weak) Condorcet winner exists under impartial culture:
+$$C(m, n + 2) < C(m, n).$$
+
+This case remains open.
+
+*References:* [Ke74], [FGM79].
+-/
+@[category research open, AMS 5 91]
+theorem kelly_conjecture_voters.variants.even :
+    ∀ m n : ℕ, 3 ≤ m → Even n → 3 ≤ n →
       condorcetProportion m (n + 2) < condorcetProportion m n := by
   sorry
 
