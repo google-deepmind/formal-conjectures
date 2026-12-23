@@ -33,14 +33,16 @@ is still wide open, and Karhumäki–Ramsey likewise treat the conjecture as ope
   173–188.
 - [Ch79] G. Cherlin, *Groups of small Morley rank*, Ann. Math. Logic **17** (1979), 1–28.
 - [Te26] K. Tent, *From the Cherlin–Zilber conjecture via sharply 2-transitive groups to the
-  Burnside problem*, 2026. arXiv:2606.18207.
+  Burnside problem*, 2026. [arXiv:2606.18207](https://arxiv.org/abs/2606.18207).
 - [KR26] U. Karhumäki and N. Ramsey, *The Borovik–Cherlin conjecture holds in ACF*, 2026.
-  arXiv:2609.02198.
+  [arXiv:2609.02198](https://arxiv.org/abs/2609.02198).
 -/
 
 @[expose] public section
 
 namespace CherlinZilberConjecture
+
+universe u v
 
 open FirstOrder FirstOrder.Language
 
@@ -65,28 +67,50 @@ instance groupStructure (G : Type*) [Group G] : Language.group.Structure G where
     | 2, .mul => v 0 * v 1
   RelMap := fun {_} r => Empty.elim r
 
-/-- A subset of a group is definable in the language of groups, with parameters from the group. -/
-def IsDefinableSubset (G : Type*) [Group G] (s : Set G) : Prop :=
-  (Set.univ : Set G).Definable₁ Language.group s
+/-- A subset of a structure for the language of groups is definable, with parameters from the
+structure. -/
+def IsDefinableSubset (M : Type*) [Language.group.Structure M] (s : Set M) : Prop :=
+  (Set.univ : Set M).Definable₁ Language.group s
 
-/-- Morley rank at least `α`, defined by ordinal recursion. Rank at least `0` means nonempty.
-Rank at least `β + 1` means that the set contains infinitely many pairwise disjoint definable
-subsets of rank at least `β`. Rank at least a limit ordinal means rank at least every smaller
-ordinal. -/
-noncomputable def MorleyRankGe (G : Type*) [Group G] (α : Ordinal) : Set G → Prop :=
+/-- An elementary extension of a group in the language of groups. The carrier may live in any
+universe, so that sufficiently saturated extensions are included. -/
+structure ElementaryExtension (G : Type u) [Group G] where
+  /-- The underlying type of the extension. -/
+  carrier : Type v
+  /-- The interpretation of the language of groups in the extension. -/
+  str : Language.group.Structure carrier
+  /-- The elementary embedding of the group into the extension. -/
+  emb : letI := str; G ↪ₑ[Language.group] carrier
+
+/-- Morley rank at least α, defined by ordinal recursion inside a structure M for the language
+of groups. Rank at least 0 means nonempty. Rank at least β + 1 means that the set contains
+infinitely many pairwise disjoint definable subsets of rank at least β. Rank at least a limit
+ordinal means rank at least every smaller ordinal. -/
+noncomputable def MorleyRankGeIn (M : Type*) [Language.group.Structure M] (α : Ordinal) :
+    Set M → Prop :=
   α.limitRecOn
-    (fun X => IsDefinableSubset G X ∧ X.Nonempty)
+    (fun X => IsDefinableSubset M X ∧ X.Nonempty)
     (fun _β ih X =>
-      IsDefinableSubset G X ∧
-        ∃ Y : ℕ → Set G,
+      IsDefinableSubset M X ∧
+        ∃ Y : ℕ → Set M,
           (∀ i, Y i ⊆ X) ∧
             (Pairwise fun i j => Disjoint (Y i) (Y j)) ∧
               ∀ i, ih (Y i))
-    (fun β _hβ ih X => IsDefinableSubset G X ∧ ∀ γ, (hγ : γ < β) → ih γ hγ X)
+    (fun β _hβ ih X => IsDefinableSubset M X ∧ ∀ γ, (hγ : γ < β) → ih γ hγ X)
 
-/-- A group has finite Morley rank when its universe does not have Morley rank at least `ω`. -/
-noncomputable def HasFiniteMorleyRank (G : Type*) [Group G] : Prop :=
-  ¬ MorleyRankGe G (Ordinal.omega0.{0}) (Set.univ : Set G)
+/-- A group G has Morley rank at least α when the universe of some elementary extension of G has
+rank at least α, computed inside that extension. Quantifying over elementary extensions (rather
+than working in G alone) ensures that the splitting witnesses for the rank are found in
+sufficiently saturated extensions, as in the usual definition of Morley rank. -/
+def MorleyRankGe (G : Type u) [Group G] (α : Ordinal) : Prop :=
+  ∃ E : ElementaryExtension.{u, v} G,
+    letI := E.str
+    MorleyRankGeIn E.carrier α (Set.univ : Set E.carrier)
+
+/-- A group has finite Morley rank when it does not have Morley rank at least ω in any
+elementary extension. -/
+def HasFiniteMorleyRank (G : Type u) [Group G] : Prop :=
+  ¬ MorleyRankGe.{u, v} G (Ordinal.omega0.{0})
 
 /-- The matrix entries of an element of `GL_n(K)`. -/
 def glEntry {n : ℕ} {K : Type*} [Field K] (g : GL (Fin n) K) (i j : Fin n) : K :=
@@ -118,26 +142,56 @@ def IsSimpleAlgebraicGroup {n : ℕ} {K : Type*} [Field K]
 
 /-- Every singleton is definable in the language of groups. -/
 @[category test, AMS 3 20]
-theorem isDefinableSubset_singleton {G : Type*} [Group G] (a : G) :
+theorem isDefinableSubset_singleton {G : Type*} [Language.group.Structure G] (a : G) :
     IsDefinableSubset G {a} :=
   Set.Definable.mono (Set.Definable.singleton (L := Language.group) a) (Set.subset_univ _)
 
 /-- The whole group is definable in the language of groups. -/
 @[category test, AMS 3 20]
-theorem isDefinableSubset_univ {G : Type*} [Group G] :
+theorem isDefinableSubset_univ {G : Type*} [Language.group.Structure G] :
     IsDefinableSubset G (Set.univ : Set G) := by
   refine ⟨⊤, ?_⟩
   ext x
   simp [Formula.Realize]
 
-/-- A finite group does not have Morley rank at least `1`. -/
+/-- An elementary embedding out of a finite group is surjective: if `G = {g₁, …, gₙ}`, the sentence
+`∀ x, x = g₁ ∨ ⋯ ∨ x = gₙ` holds in `G`, hence in every elementary extension of `G`. -/
+@[category API, AMS 3 20]
+lemma ElementaryExtension.emb_surjective_of_finite {G : Type*} [Group G] [Finite G]
+    (E : ElementaryExtension G) : letI := E.str; Function.Surjective E.emb := by
+  let := E.str
+  classical
+  have : Fintype G := Fintype.ofFinite G
+  let e : G ≃ Fin (Fintype.card G) := Fintype.equivFin G
+  -- The formula "x is one of the parameters a₀, …, aₙ₋₁".
+  let φ : Language.group.BoundedFormula (Fin (Fintype.card G)) 1 :=
+    BoundedFormula.iSup fun i => (Term.var (Sum.inr 0)).bdEqual (Term.var (Sum.inl i))
+  -- In G, every element is one of the enumerated elements.
+  have hG : φ.alls.Realize (fun i => e.symm i) := by
+    rw [BoundedFormula.realize_alls]
+    intro xs
+    simp only [φ, BoundedFormula.realize_iSup, BoundedFormula.realize_bdEqual,
+      Term.realize_var, Sum.elim_inr, Sum.elim_inl]
+    exact ⟨e (xs 0), (e.symm_apply_apply (xs 0)).symm⟩
+  have hN := (E.emb.map_formula φ.alls (fun i => e.symm i)).2 hG
+  rw [BoundedFormula.realize_alls] at hN
+  intro y
+  have hy := hN (fun _ => y)
+  simp only [φ, BoundedFormula.realize_iSup, BoundedFormula.realize_bdEqual, Term.realize_var,
+    Sum.elim_inr, Sum.elim_inl] at hy
+  obtain ⟨i, hi⟩ := hy
+  exact ⟨e.symm i, hi.symm⟩
+
+/-- A finite group does not have Morley rank at least 1. -/
 @[category test, AMS 3 20]
 theorem not_morleyRankGe_one_of_finite (G : Type*) [Group G] [Finite G] :
-    ¬ MorleyRankGe G 1 (Set.univ : Set G) := by
-  intro h
-  have h' : MorleyRankGe G (0 + 1) (Set.univ : Set G) := by
-    simpa using h
-  dsimp [MorleyRankGe] at h'
+    ¬ MorleyRankGe G 1 := by
+  rintro ⟨E, hE⟩
+  let := E.str
+  have : Finite E.carrier := Finite.of_surjective _ (E.emb_surjective_of_finite)
+  have h' : MorleyRankGeIn E.carrier (0 + 1) (Set.univ : Set E.carrier) := by
+    simpa using hE
+  dsimp [MorleyRankGeIn] at h'
   rw [Ordinal.limitRecOn_add_one, Ordinal.limitRecOn_zero] at h'
   obtain ⟨_, Y, _, hdisj, hY⟩ := h'
   have hne : ∀ i, (Y i).Nonempty := fun i => (hY i).2
@@ -153,11 +207,13 @@ theorem not_morleyRankGe_one_of_finite (G : Type*) [Group G] [Finite G] :
 theorem hasFiniteMorleyRank_of_finite (G : Type*) [Group G] [Finite G] :
     HasFiniteMorleyRank G := by
   intro hω
+  obtain ⟨E, hE⟩ := hω
+  let := E.str
   have hlim : Order.IsSuccLimit (Ordinal.omega0.{0}) := Ordinal.isSuccLimit_omega0
-  dsimp [MorleyRankGe] at hω
-  rw [Ordinal.limitRecOn_limit _ _ _ _ hlim] at hω
+  dsimp [MorleyRankGeIn] at hE
+  rw [Ordinal.limitRecOn_limit _ _ _ _ hlim] at hE
   have h1 : (1 : Ordinal) < Ordinal.omega0 := Ordinal.one_lt_omega0
-  exact not_morleyRankGe_one_of_finite G (hω.2 1 h1)
+  exact not_morleyRankGe_one_of_finite G ⟨E, hE.2 1 h1⟩
 
 /-- The ambient group `GL_n(K)` is Zariski closed. -/
 @[category test, AMS 3 20]
@@ -173,7 +229,7 @@ a simple algebraic subgroup of `GL_n(K)` for some algebraically closed field `K`
 -/
 @[category research open, AMS 3 20]
 theorem cherlin_zilber_conjecture (G : Type) [Group G] [Infinite G] [IsSimpleGroup G]
-    (_h : HasFiniteMorleyRank G) :
+    (h : HasFiniteMorleyRank G) :
     ∃ (K : Type) (_ : Field K) (_ : IsAlgClosed K) (n : ℕ)
       (H : Subgroup (GL (Fin n) K)),
       IsSimpleAlgebraicGroup H ∧ Nonempty (G ≃* H) := by
