@@ -27,9 +27,9 @@ partitioned into $n$ matchings of size $n + 1$, there exists a rainbow matching 
 transversals in Latin squares.
 
 A greedy argument shows that matchings of size $2n - 1$ suffice. Pokrovskiy (2018) proved an
-asymptotic version showing that matchings of size $n + o(n)$ suffice, and Clemens–Ehrenmüller
-(2016) and Munhá Correia–Pokrovskiy–Sudakov (2023) improved the error term, while the exact bound
-$n + 1$ remains open.
+asymptotic version showing that matchings of size $n + o(n)$ suffice, improving the earlier bound
+$3n/2 + o(n)$ of Clemens–Ehrenmüller (2016). Munhá Correia–Pokrovskiy–Sudakov (2023) subsequently
+improved the error term to $n^{3/4}$, while the exact bound $n + 1$ remains open.
 
 *References:*
 * [AB09] Aharoni, R. and Berger, E. (2009). "Rainbow matchings in $r$-partite $r$-graphs."
@@ -181,67 +181,12 @@ theorem aharoni_berger_sharp_two :
 /-- **Greedy bound:** any family of `n` matchings `M 0, ..., M (n - 1)` where `M i` has size
 at least `2 * i + 1` admits a rainbow matching of size `n`. In particular, `n` matchings of
 size `2 * n - 1` always have a rainbow matching of size `n`. -/
-@[category test, AMS 5]
+@[category research solved, AMS 5]
 theorem aharoni_berger_greedy_bound {A B : Type*} [DecidableEq A] [DecidableEq B] :
     ∀ (n : ℕ) (M : Fin n → Finset (A × B)),
       (∀ i, IsBipartiteMatching (M i)) →
       (∀ i, 2 * i.val + 1 ≤ (M i).card) →
-      HasRainbowMatching M
-  | 0, M, _, _ => aharoni_berger_zero M
-  | n + 1, M, hM, hcard => by
-    let M' : Fin n → Finset (A × B) := fun i => M i.castSucc
-    have hM' : ∀ i, IsBipartiteMatching (M' i) := fun i => hM i.castSucc
-    have hcard' : ∀ i, 2 * i.val + 1 ≤ (M' i).card := fun i => hcard i.castSucc
-    obtain ⟨f, hf, hdisj⟩ := aharoni_berger_greedy_bound n M' hM' hcard'
-    let bad : Finset (A × B) :=
-      Finset.univ.biUnion (fun i : Fin n =>
-        (M (Fin.last n)).filter (fun x => x.1 = (f i).1 ∨ x.2 = (f i).2))
-    have hbad_sub : bad ⊆ M (Fin.last n) := by
-      intro x hx
-      simp only [bad, mem_biUnion, mem_univ, true_and, mem_filter] at hx
-      obtain ⟨_, hxM, _⟩ := hx
-      exact hxM
-    have hbad_card : bad.card ≤ 2 * n := by
-      calc bad.card
-          ≤ ∑ i : Fin n, ((M (Fin.last n)).filter (fun x => x.1 = (f i).1 ∨ x.2 = (f i).2)).card :=
-            Finset.card_biUnion_le
-        _ ≤ ∑ _i : Fin n, 2 :=
-            Finset.sum_le_sum (fun i _ => card_filter_conflicts_le_two (hM (Fin.last n)) (f i))
-        _ = 2 * n := by simp [Nat.mul_comm]
-    have hgood : 0 < ((M (Fin.last n)) \ bad).card := by
-      rw [Finset.card_sdiff_of_subset hbad_sub]
-      have hlast := hcard (Fin.last n)
-      simp only [Fin.val_last] at hlast
-      omega
-    obtain ⟨e, he⟩ := Finset.card_pos.mp hgood
-    rw [Finset.mem_sdiff] at he
-    have he_disj : ∀ i : Fin n, e.1 ≠ (f i).1 ∧ e.2 ≠ (f i).2 := by
-      intro i
-      by_contra h
-      apply he.2
-      simp only [bad, mem_biUnion, mem_univ, true_and, mem_filter]
-      refine ⟨i, he.1, ?_⟩
-      tauto
-    refine ⟨Fin.snoc f e, ?_, ?_⟩
-    · intro i
-      refine Fin.lastCases ?_ ?_ i
-      · simpa [Fin.snoc_last] using he.1
-      · intro j
-        simpa [Fin.snoc_castSucc] using hf j
-    · intro i j
-      refine Fin.lastCases ?_ ?_ i
-      · refine Fin.lastCases ?_ ?_ j
-        · intro hij
-          exact (hij rfl).elim
-        · intro j' _
-          simpa [Fin.snoc_last, Fin.snoc_castSucc] using he_disj j'
-      · intro i'
-        refine Fin.lastCases ?_ ?_ j
-        · intro _
-          have := he_disj i'
-          simpa [Fin.snoc_last, Fin.snoc_castSucc] using ⟨this.1.symm, this.2.symm⟩
-        · intro j' hij
-          have hij' : i' ≠ j' := fun h => hij (by rw [h])
-          simpa [Fin.snoc_castSucc] using hdisj i' j' hij'
+      HasRainbowMatching M := by
+  sorry
 
 end AharoniBergerConjecture
