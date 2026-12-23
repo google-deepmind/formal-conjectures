@@ -30,8 +30,14 @@ implies Donovan's conjecture and remains open in general. It is known for cyclic
 in several restricted families, including recent work on maximal-defect dihedral $2$-blocks.
 
 *References:*
-- [Pui82] L. Puig, *Pointed groups and construction of characters*, Math. Z. **176** (1982),
-  265–292.
+- [CEKL11] D. A. Craven, C. W. Eaton, R. Kessar, and M. Linckelmann, *The structure of blocks
+  with a Klein four defect group*, Math. Z. **268** (2011), 441–476, §1,
+  [PDF](https://web.mat.bham.ac.uk/D.A.Craven/docs/papers/klein40904.pdf).
+- [Pui81] L. Puig, *Pointed groups and construction of characters*, Math. Z. **176** (1981),
+  265–292, [Mathdoc](https://geodesic.mathdoc.fr/item/MZ_1981__176/).
+- [Bro90] M. Broué, *Isométries parfaites, types de blocs, catégories dérivées*, Astérisque
+  **181–182** (1990), 61–92 (dates the announcement of Puig's conjecture to Oberwolfach 1982,
+  see [§6.2, footnote 5](https://webusers.imj-prg.fr/~michel.broue/otta.pdf#page=22)).
 - [Lin18] M. Linckelmann, *The Block Theory of Finite Group Algebras*, Vol. II, Cambridge
   University Press, 2018, Conjecture 6.4.2.
 - [Kul81] B. Külshammer, *On $p$-blocks of $p$-solvable groups*, Comm. Algebra **9** (1981),
@@ -41,6 +47,8 @@ in several restricted families, including recent work on maximal-defect dihedral
 -/
 
 @[expose] public section
+
+open RepresentationTheory
 
 namespace PuigFinitenessConjecture
 
@@ -81,36 +89,6 @@ noncomputable def groupAlgebraInterior (k P : Type) [CommRing k] [Group P] :
         intro x y
         ext
         simp [groupAlgebraUnit, MonoidAlgebra.single_mul_single] }
-
-/-- Conjugation of a group-algebra element by $g$. -/
-noncomputable def conjAlg {k G : Type} [CommRing k] [Group G] (g : G)
-    (x : MonoidAlgebra k G) : MonoidAlgebra k G :=
-  MonoidAlgebra.mapDomain (MulAut.conj g) x
-
-/-- The element is fixed by conjugation by every element of $D$. -/
-def IsFixedBy {k G : Type} [CommRing k] [Group G] (D : Subgroup G)
-    (x : MonoidAlgebra k G) : Prop :=
-  ∀ d ∈ D, conjAlg (k := k) d x = x
-
-open Classical in
-/-- The Brauer image of a group-algebra element, keeping only centralizer coefficients. -/
-noncomputable def brauerImage {k G : Type} [CommRing k] [Group G] [Fintype G]
-    (D : Subgroup G) (x : MonoidAlgebra k G) : MonoidAlgebra k G :=
-  ∑ g ∈ Finset.univ.filter (fun g : G => g ∈ Subgroup.centralizer (D : Set G)),
-    MonoidAlgebra.single g (x.coeff g)
-
-/-- A block idempotent is a nonzero central primitive idempotent. -/
-def IsBlockIdempotent {k G : Type} [Field k] [Group G] (b : MonoidAlgebra k G) : Prop :=
-  b ∈ Subalgebra.center k (MonoidAlgebra k G) ∧ IsIdempotentElem b ∧ b ≠ 0 ∧
-    ∀ e ∈ Subalgebra.center k (MonoidAlgebra k G), IsIdempotentElem e → e * b = e →
-      e = 0 ∨ e = b
-
-/-- A defect group is a maximal $p$-subgroup whose Brauer image of the block idempotent is
-nonzero. -/
-def IsDefectGroupOf {k G : Type} [Field k] [Group G] [Fintype G]
-    (p : ℕ) (b : MonoidAlgebra k G) (D : Subgroup G) : Prop :=
-  IsPGroup p D ∧ IsFixedBy D b ∧ brauerImage D b ≠ 0 ∧
-    ∀ Q : Subgroup G, D < Q → IsPGroup p Q → brauerImage Q b = 0
 
 /-- A source idempotent is a primitive $D$-fixed idempotent of the block with nonzero Brauer
 image. -/
