@@ -56,7 +56,7 @@ def RamseyProperty (n : ℕ) : Prop :=
 /--
 The exact two-colour book Ramsey number R(B₅, B₉) is 29.
 -/
-@[category research solved, AMS 05,
+@[category research solved, AMS 5,
   formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000049&version=1"]
 theorem book_ramsey_5_9_eq_29 :
