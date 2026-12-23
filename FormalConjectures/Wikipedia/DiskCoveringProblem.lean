@@ -42,7 +42,7 @@ open scoped EuclideanGeometry
 namespace DiskCoveringProblem
 
 /-- The closed unit disk in the plane. -/
-def unitDisk : Set ℝ² := Metric.closedBall 0 1
+noncomputable def unitDisk : Set ℝ² := Metric.closedBall 0 1
 
 /-- `n` closed disks of radius `r`, with the given centers, cover the closed unit disk. -/
 def CoversWith (n : ℕ) (r : ℝ) (c : Fin n → ℝ²) : Prop :=
