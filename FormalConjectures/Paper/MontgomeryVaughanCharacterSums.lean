@@ -21,12 +21,14 @@ public import FormalConjecturesUtil
 # Montgomery–Vaughan Conjecture on Dirichlet Character Sums
 
 *References:*
-- H. L. Montgomery and R. C. Vaughan, *Exponential sums with multiplicative coefficients*,
-  Inventiones Mathematicae 43 (1977), 69–82.
-- A. Granville and K. Soundararajan, *Large character sums: pretentious characters and the
-  Pólya–Vinogradov theorem*, Journal of the American Mathematical Society 20 (2007), 357–384.
-- R. E. A. C. Paley, *A theorem on characters*, Journal of the London Mathematical Society
-  s1-7 (1932), 28–32.
+- [MV77] H. L. Montgomery and R. C. Vaughan, *Exponential sums with multiplicative coefficients*,
+  Inventiones Mathematicae **43** (1977), 69–82.
+  [doi:10.1007/BF01390204](https://doi.org/10.1007/BF01390204)
+- [GS07] A. Granville and K. Soundararajan, *Large character sums: pretentious characters and the
+  Pólya–Vinogradov theorem*, Journal of the American Mathematical Society **20** (2007), 357–384.
+  [pdf](https://dms.umontreal.ca/~andrew/PDF/pretentious.pdf#page=2)
+- [Pal32] R. E. A. C. Paley, *A theorem on characters*, Journal of the London Mathematical Society
+  **s1-7** (1932), 28–32.
 
 For a nonprincipal Dirichlet character $\chi$ modulo $q$, the classical Pólya–Vinogradov
 inequality gives
@@ -47,9 +49,10 @@ and it is conjectured to hold unconditionally.
 
 namespace MontgomeryVaughanCharacterSums
 
-/-- The partial sum $\sum_{n=1}^{N} \chi(n)$ of a Dirichlet character $\chi \pmod q$. -/
-def characterSum {q : ℕ} (χ : DirichletCharacter ℂ q) (N : ℕ) : ℂ :=
-  ∑ n ∈ Finset.Icc 1 N, χ (n : ZMod q)
+/-- The partial sum $\sum_{n=1}^{N} \chi(n)$ of a Dirichlet character $\chi \pmod q$,
+reusing `DirichletCharacter.charSum`. -/
+abbrev characterSum {q : ℕ} (χ : DirichletCharacter ℂ q) (N : ℕ) : ℂ :=
+  DirichletCharacter.charSum χ 0 N
 
 /-- **Montgomery–Vaughan Conjecture on Dirichlet Character Sums.**
 
@@ -69,53 +72,26 @@ theorem montgomery_vaughan_character_sum_conjecture :
 /-- Sanity check: the empty character sum ($N = 0$) is $0$. -/
 @[category test, AMS 11]
 theorem characterSum_zero {q : ℕ} (χ : DirichletCharacter ℂ q) :
-    characterSum χ 0 = 0 := by
-  simp [characterSum]
+    characterSum χ 0 = 0 :=
+  DirichletCharacter.charSum_zero χ 0
 
 /-- Sanity check: adding one term extends the character sum by $\chi(N + 1)$. -/
 @[category test, AMS 11]
 theorem characterSum_succ {q : ℕ} (χ : DirichletCharacter ℂ q) (N : ℕ) :
     characterSum χ (N + 1) = characterSum χ N + χ ((N + 1 : ℕ) : ZMod q) := by
-  unfold characterSum
-  rw [show Finset.Icc 1 (N + 1) = insert (N + 1) (Finset.Icc 1 N) by
-    ext x; simp [Finset.mem_Icc]; omega]
-  rw [Finset.sum_insert (by simp)]
-  ring
+  simpa [characterSum] using DirichletCharacter.charSum_succ χ 0 N
 
 /-- Sanity check: trivial bound $\left|\sum_{n=1}^{N} \chi(n)\right| \le N$. -/
 @[category test, AMS 11]
 theorem norm_characterSum_le {q : ℕ} (χ : DirichletCharacter ℂ q) (N : ℕ) :
-    ‖characterSum χ N‖ ≤ N := by
-  calc
-    ‖characterSum χ N‖ ≤ ∑ n ∈ Finset.Icc 1 N, ‖χ (n : ZMod q)‖ := norm_sum_le _ _
-    _ ≤ ∑ _n ∈ Finset.Icc 1 N, (1 : ℝ) :=
-      Finset.sum_le_sum fun n _ => DirichletCharacter.norm_le_one χ (n : ZMod q)
-    _ = N := by simp
+    ‖characterSum χ N‖ ≤ N :=
+  DirichletCharacter.norm_charSum_le χ 0 N
 
 /-- Sanity check: the complete sum over one full period vanishes for any nonprincipal character. -/
 @[category test, AMS 11]
 theorem characterSum_period_eq_zero {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (hχ : χ ≠ 1) :
-    characterSum χ q = 0 := by
-  unfold characterSum
-  have h1 : ∑ n ∈ Finset.Icc 1 q, χ (n : ZMod q) = ∑ n ∈ Finset.range q, χ (n : ZMod q) := by
-    have hq : 0 < q := Nat.pos_of_ne_zero (NeZero.ne q)
-    have hIcc : Finset.Icc 1 q = insert q (Finset.Icc 1 (q - 1)) := by
-      ext x; simp [Finset.mem_Icc]; omega
-    have hRange : Finset.range q = insert 0 (Finset.Icc 1 (q - 1)) := by
-      ext x; simp [Finset.mem_Icc, Finset.mem_range]; omega
-    rw [hIcc, hRange, Finset.sum_insert (by simp; omega), Finset.sum_insert (by simp)]
-    simp
-  rw [h1]
-  have h2 : ∑ n ∈ Finset.range q, χ (n : ZMod q) = ∑ a : ZMod q, χ a := by
-    refine Finset.sum_bij (fun n _ => (n : ZMod q)) (fun _ _ => Finset.mem_univ _) ?_ ?_ (fun _ _ => rfl)
-    · intro a ha b hb hab
-      rw [Finset.mem_range] at ha hb
-      have := congr_arg ZMod.val hab
-      rwa [ZMod.val_natCast_of_lt ha, ZMod.val_natCast_of_lt hb] at this
-    · intro a _
-      exact ⟨a.val, Finset.mem_range.mpr a.val_lt, ZMod.natCast_zmod_val a⟩
-  rw [h2]
-  exact MulChar.sum_eq_zero_of_ne_one hχ
+    characterSum χ q = 0 :=
+  DirichletCharacter.charSum_period_eq_zero χ hχ 0
 
 /-- Sanity check: for every $q \ge 3$, the conjectural scale $\sqrt{q}\,\log(\log q)$ is
 strictly positive. -/
