@@ -39,14 +39,6 @@ namespace VizingIndependenceConjecture
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
-/-- A finite simple graph `G` is **edge-chromatic critical** (also called `Δ`-critical) if it is
-connected, has chromatic index `χ'(G) = Δ(G) + 1` (i.e., is Class 2), and deleting any single
-edge strictly lowers its chromatic index. -/
-def IsEdgeChromaticCritical (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
-  G.Connected ∧
-  G.chromaticIndex = G.maxDegree + 1 ∧
-  ∀ e ∈ G.edgeSet, (G.deleteEdges {e}).chromaticIndex < G.chromaticIndex
-
 /--
 **Vizing's independence number conjecture (1965).**
 
@@ -58,85 +50,8 @@ at most $n / 2$, i.e., $2 \alpha(G) \le |V(G)|$.
 @[category research open, AMS 5]
 theorem vizing_independence_conjecture :
     ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
-      IsEdgeChromaticCritical G → 2 * G.indepNum ≤ Fintype.card V := by
+      G.IsEdgeChromaticCritical → 2 * G.indepNum ≤ Fintype.card V := by
   sorry
-
-omit [DecidableEq V] in
-/-- The edgeless graph is never edge-chromatic critical, since its chromatic index is `0`. -/
-@[category test, AMS 5]
-theorem not_isEdgeChromaticCritical_bot :
-    ¬ IsEdgeChromaticCritical (⊥ : SimpleGraph V) := by
-  rintro ⟨_, hchi, _⟩
-  simp at hchi
-
-/-- In `K₃`, any two edges share a vertex, so every proper edge colouring is injective and
-hence `χ'(K₃) = 3`. -/
-@[category API, AMS 5]
-lemma chromaticIndex_completeGraph_fin_three :
-    (⊤ : SimpleGraph (Fin 3)).chromaticIndex = 3 := by
-  have hcard : (⊤ : SimpleGraph (Fin 3)).edgeFinset.card = 3 := by decide
-  have hle : (⊤ : SimpleGraph (Fin 3)).chromaticIndex ≤ 3 := by
-    rw [← hcard]
-    exact (⊤ : SimpleGraph (Fin 3)).chromaticIndex_le_card_edgeFinset
-  have hge : 3 ≤ (⊤ : SimpleGraph (Fin 3)).chromaticIndex := by
-    have hcol : (⊤ : SimpleGraph (Fin 3)).EdgeColorable 3 := by
-      rw [← hcard]
-      exact (⊤ : SimpleGraph (Fin 3)).edgeColorable_card_edgeFinset
-    refine le_csInf ⟨3, hcol⟩ ?_
-    rintro n ⟨c, hc⟩
-    have hpair : ∀ e1 f1 : Sym2 (Fin 3),
-        ¬ e1.IsDiag → ¬ f1.IsDiag → EdgesAdjacent e1 f1 := by
-      intro e1 f1
-      refine Sym2.inductionOn₂ e1 f1 fun a b c d hab hcd => ?_
-      simp at hab hcd
-      by_cases hac : a = c
-      · exact ⟨a, by simp, by simp [hac]⟩
-      · by_cases had : a = d
-        · exact ⟨a, by simp, by simp [had]⟩
-        · by_cases hbc : b = c
-          · exact ⟨b, by simp, by simp [hbc]⟩
-          · have hbd : b = d := by omega
-            exact ⟨b, by simp, by simp [hbd]⟩
-    have hinj : Function.Injective c := by
-      intro e f hcef
-      by_contra hef
-      exact hc e f hef (hpair e.val f.val ((⊤ : SimpleGraph (Fin 3)).not_isDiag_of_mem_edgeSet e.property)
-        ((⊤ : SimpleGraph (Fin 3)).not_isDiag_of_mem_edgeSet f.property)) hcef
-    have hle_card := Fintype.card_le_of_injective c hinj
-    rw [Fintype.card_fin, ← SimpleGraph.edgeFinset_card, hcard] at hle_card
-    exact hle_card
-  omega
-
-/-- The triangle `K₃` is edge-chromatic critical, showing that `IsEdgeChromaticCritical` is
-non-vacuous. -/
-@[category test, AMS 5]
-theorem isEdgeChromaticCritical_completeGraph_fin_three :
-    IsEdgeChromaticCritical (⊤ : SimpleGraph (Fin 3)) := by
-  refine ⟨?_, ?_, ?_⟩
-  · refine SimpleGraph.Connected.mk fun u v => ?_
-    by_cases h : u = v
-    · subst h; exact SimpleGraph.Reachable.refl u
-    · exact SimpleGraph.Adj.reachable h
-  · have hdeg : (⊤ : SimpleGraph (Fin 3)).maxDegree = 2 := by decide
-    rw [chromaticIndex_completeGraph_fin_three, hdeg]
-  · intro e he
-    rw [chromaticIndex_completeGraph_fin_three]
-    have hsub : ((⊤ : SimpleGraph (Fin 3)).deleteEdges {e}).edgeFinset.card ≤ 2 := by
-      have hlt : ((⊤ : SimpleGraph (Fin 3)).deleteEdges {e}).edgeFinset.card <
-          (⊤ : SimpleGraph (Fin 3)).edgeFinset.card := by
-        refine Finset.card_lt_card ⟨fun x hx => ?_, ?_⟩
-        · rw [SimpleGraph.mem_edgeFinset, SimpleGraph.edgeSet_deleteEdges] at hx
-          exact SimpleGraph.mem_edgeFinset.mpr hx.1
-        · intro hsub
-          have hmem : e ∈ ((⊤ : SimpleGraph (Fin 3)).deleteEdges {e}).edgeFinset :=
-            hsub (SimpleGraph.mem_edgeFinset.mpr he)
-          rw [SimpleGraph.mem_edgeFinset, SimpleGraph.edgeSet_deleteEdges] at hmem
-          exact hmem.2 (Set.mem_singleton e)
-      have hcard : (⊤ : SimpleGraph (Fin 3)).edgeFinset.card = 3 := by decide
-      omega
-    exact lt_of_le_of_lt
-      (((⊤ : SimpleGraph (Fin 3)).deleteEdges {e}).chromaticIndex_le_card_edgeFinset.trans hsub)
-      (by omega)
 
 omit [DecidableEq V] in
 /-- For any complete graph on at least two vertices, `α(Kₙ) = 1`, so `2 * α(Kₙ) ≤ n`. -/
