@@ -77,7 +77,6 @@ theorem a_1 : a 1 = 2 := by
 theorem a_2 : a 2 = 2 := by
   decide
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Exact values of $a(n)$ for $0 \le n \le 8$:
 $a(0) = 1$, $a(1) = 2$, $a(2) = 2$, $a(3) = 4$, $a(4) = 5$, $a(5) = 6$, $a(6) = 8$,
@@ -85,29 +84,27 @@ $a(7) = 9$, and $a(8) = 10$. See [Be06, Section 5], [Su26a], and [Su26b, Theorem
 -/
 @[category research solved, AMS 5 52,
   formal_proof using lean4 at
-    "https://github.com/mariyaholic/lean-fc-proofs/blob/40a4fb03d8a97357a12f656c7347cdfc82db5754/lean/cubic-acute-sets/CubicAcuteSets/ExactBounds.lean#L4147"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000088&version=1"]
 theorem a_8 : a 8 = 10 := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Lower-bound record in dimension $n = 16$: $a(16) \ge 129$, improving on $2^{15 - 8} = 128$.
 See [Su26a] and [Su26b, Table 1].
 -/
 @[category research solved, AMS 5 52,
   formal_proof using lean4 at
-    "https://github.com/mariyaholic/lean-fc-proofs/blob/40a4fb03d8a97357a12f656c7347cdfc82db5754/lean/cubic-acute-sets/CubicAcuteSets/Records.lean#L41"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000088&version=1"]
 theorem a_16_ge : 129 ≤ a 16 := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Lower-bound record in dimension $n = 26$: $a(26) \ge 250$.
 See [Su26b, Table 1].
 -/
 @[category research solved, AMS 5 52,
   formal_proof using lean4 at
-    "https://github.com/mariyaholic/lean-fc-proofs/blob/40a4fb03d8a97357a12f656c7347cdfc82db5754/lean/cubic-acute-sets/CubicAcuteSets/RecordsII.lean#L300"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000088&version=1"]
 theorem a_26_ge : 250 ≤ a 26 := by
   sorry
 
