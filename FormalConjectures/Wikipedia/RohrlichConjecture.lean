@@ -25,28 +25,29 @@ public import FormalConjecturesUtil
   of Chowla and Selberg*, Invent. Math. **45** (1978), 193–211.
 * [La78] S. Lang, *Relations de distributions et exemples classiques*, Séminaire
   Delange–Pisot–Poitou **19** (1977/78), no. 40.
-* [Vi05] R. Vidūnas, *Expressions for values of the gamma function*, Kyushu J. Math. **59** (2005),
-  267–283.
+* [Rivoal] T. Rivoal et al.,
+  [*Algebraic coefficients of power series*](https://rivoal.perso.math.cnrs.fr/articles/algcoef.pdf),
+  Conjecture 1 and Proposition 3.
+* [Vi05] R. Vidūnas, [*Expressions for values of the gamma function*](https://doi.org/10.2206/kyushujm.59.267),
+  Kyushu J. Math. **59** (2005), 267–283.
 
 The functional equations of the Gamma function (the translation formula $\Gamma(x + 1) = x \Gamma(x)$,
 the reflection formula $\Gamma(x) \Gamma(1 - x) = \pi / \sin(\pi x)$ and the Gauss multiplication
 formula) produce many algebraic relations among the values $\Gamma(a)$ at rational arguments $a$.
 Rohrlich's conjecture predicts that these account for all multiplicative relations: a product
-$\Gamma(a_1) \cdots \Gamma(a_r)$ of Gamma values at rational points (not poles) is an algebraic
-multiple of $\pi^{r/2}$ exactly when the fractional-part criterion below, coming from the
-functional equations, holds.
+$\Gamma(a_1) \cdots \Gamma(a_r)$ of Gamma values at rational points (not poles, i.e., not
+nonpositive integers) is an algebraic multiple of $\pi^{r/2}$ exactly when the fractional-part
+criterion below (Conjecture 1 and Proposition 3 of [Rivoal]) holds.
 
 Explicitly, if $D$ is a common denominator of $a_1, \dots, a_r$, the product is an algebraic
 multiple of $\pi^{r/2}$ if and only if
-$$\sum_{i=1}^{r} \{m a_i\} = \frac{r}{2} \qquad \text{for all } 1 \le m \le D - 1
+$$\sum_{i=1}^{r} \{m a_i\} = \frac{r}{2} \qquad \text{for all } 1 \le m \le D
 \text{ with } \gcd(m, D) = 1,$$
-where $\{x\}$ is the fractional part of $x$. The "if" direction follows from the functional
-equations; the "only if" direction is open. The stronger Lang–Rohrlich conjecture describes all
-polynomial relations among these values.
-
-We state the conjecture for arguments that are not integers: if every $a_i$ is a positive integer,
-then $D = 1$, the criterion is vacuous, but $\prod_i \Gamma(a_i)$ is a positive integer, which is
-not an algebraic multiple of $\pi^{r/2}$ for $r \ge 1$.
+where $\{x\}$ is the fractional part of $x$. Quantifying over $1 \le m \le D$ allows mixed lists
+containing positive integers (since for $D > 1$ the endpoint $m = D$ is not coprime to $D$, while
+for $D = 1$ the case $m = 1$ yields $\sum \{a_i\} = 0 \ne r/2$ for $r > 0$). The "if" direction
+follows from the functional equations; the "only if" direction is open. The stronger Lang–Rohrlich
+conjecture describes all polynomial relations among these values.
 -/
 
 @[expose] public section
@@ -70,10 +71,10 @@ of rational numbers. -/
 def commonDenom {r : ℕ} (a : Fin r → ℚ) : ℕ :=
   Finset.univ.lcm fun i => (a i).den
 
-/-- **Rohrlich's fractional-part criterion**: for every $1 \le m \le D - 1$ coprime to the common
+/-- **Rohrlich's fractional-part criterion**: for every $1 \le m \le D$ coprime to the common
 denominator $D$, $\sum_i \{m a_i\} = r / 2$. -/
 def FractionalPartCriterion {r : ℕ} (a : Fin r → ℚ) : Prop :=
-  ∀ m : ℕ, 1 ≤ m → m < commonDenom a → m.Coprime (commonDenom a) →
+  ∀ m : ℕ, 1 ≤ m → m ≤ commonDenom a → m.Coprime (commonDenom a) →
     ∑ i, Int.fract ((m : ℚ) * a i) = (r : ℚ) / 2
 
 /-- The denominator of each argument divides the common denominator. -/
@@ -113,28 +114,40 @@ theorem gamma_one_third_mul_gamma_two_thirds :
 @[category test, AMS 11]
 theorem fractionalPartCriterion_one_third_two_thirds :
     FractionalPartCriterion ![(1 / 3 : ℚ), 2 / 3] := by
-  have h1 : ((1 / 3 : ℚ)).den = 3 := by norm_num
   have h2 : ((2 / 3 : ℚ)).den = 3 := by norm_num
   have hden : commonDenom ![(1 / 3 : ℚ), 2 / 3] = 3 := by
     simp [commonDenom, Fin.univ_succ, h2]
   intro m hm1 hm2 hcop
   rw [hden] at hm2 hcop
-  have hm : m = 1 ∨ m = 2 := by omega
-  rcases hm with rfl | rfl
+  have hm : m = 1 ∨ m = 2 ∨ m = 3 := by omega
+  rcases hm with rfl | rfl | rfl
   · rw [Fin.sum_univ_two]; norm_num
   · rw [Fin.sum_univ_two]; norm_num
+  · exfalso; exact absurd hcop (by decide)
+
+/-- The integer list $(1)$ fails Rohrlich's fractional-part criterion (with $D = 1$, $m = 1$ gives
+$0 \ne 1/2$). -/
+@[category test, AMS 11]
+theorem not_fractionalPartCriterion_one :
+    ¬ FractionalPartCriterion ![(1 : ℚ)] := by
+  intro h
+  have hden : commonDenom ![(1 : ℚ)] = 1 := by
+    simp [commonDenom]
+  have h1 := h 1 le_rfl (by rw [hden]) (by rw [hden]; decide)
+  norm_num at h1
 
 /--
-**Rohrlich's Conjecture** ([Ro78], [La78]; explicit form as quoted in [Vi05]).
+**Rohrlich's Conjecture** ([Ro78], [La78]; explicit form in Conjecture 1 and Proposition 3 of
+[Rivoal]).
 
-Let $a_1, \dots, a_r$ be rational numbers that are not integers, and let $D$ be their common
-denominator. Then the product $\Gamma(a_1) \cdots \Gamma(a_r)$ is an algebraic multiple of
-$\pi^{r/2}$ if and only if for all $m \in \{1, 2, \dots, D - 1\}$ coprime to $D$,
-$\sum_i \{m a_i\} = r/2$.
+Let $a_1, \dots, a_r$ be rational numbers that are not nonpositive integers (poles of $\Gamma$),
+and let $D$ be their common denominator. Then the product $\Gamma(a_1) \cdots \Gamma(a_r)$ is an
+algebraic multiple of $\pi^{r/2}$ if and only if for all $m \in \{1, 2, \dots, D\}$ coprime to
+$D$, $\sum_i \{m a_i\} = r/2$.
 -/
 @[category research open, AMS 11 33]
 theorem rohrlich_conjecture {r : ℕ} (hr : 0 < r) (a : Fin r → ℚ)
-    (hnonint : ∀ i, ∀ n : ℤ, a i ≠ n) :
+    (hno_pole : ∀ i, ∀ n : ℕ, a i ≠ -(n : ℚ)) :
     IsAlgebraicMultiple (gammaProd a) (Real.pi ^ ((r : ℝ) / 2)) ↔
       FractionalPartCriterion a := by
   sorry
