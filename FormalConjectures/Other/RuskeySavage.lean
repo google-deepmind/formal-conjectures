@@ -117,7 +117,8 @@ theorem ruskey_savage.variants.five_directions (n : ℕ) (hn : 2 ≤ n)
 
 /-- Every matching of $Q_n$, $n \ge 2$, extends to a $2$-factor, that is, a spanning subgraph
 in which every vertex has degree $2$ [Fi19]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000018"]
 theorem ruskey_savage.variants.two_factor (n : ℕ) (hn : 2 ≤ n) (M : (hypercube n).Subgraph)
     (hM : M.IsMatching) :
     ∃ F : (hypercube n).Subgraph, F.IsSpanning ∧ (∀ v, (F.neighborSet v).ncard = 2) ∧
