@@ -96,7 +96,7 @@ noncomputable def nu (d : ℕ) : WithTop ℕ :=
   sSup ((fun n : ℕ => (n : WithTop ℕ)) '' {n : ℕ | Admissible d n})
 
 /-- The conjectured answer to the McMullen problem: $\nu(d) = 2d + 1$. -/
-def mcmullen_problem.answer (d : ℕ) : ℕ := 2 * d + 1
+def mcmullen_problem.answer (d : ℕ) : ℕ := sorry
 
 /--
 **The McMullen problem.** Determine the largest number $\nu(d)$ such that any $\nu(d)$ points in
@@ -104,15 +104,15 @@ general position in $\mathbb{R}^d$ can be mapped into convex position by a proje
 transformation.
 -/
 @[category research open, question value, AMS 51 52]
-theorem mcmullen_problem (d : ℕ) (hd : 1 ≤ d) : nu d = mcmullen_problem.answer d := by
+theorem mcmullen_problem (d : ℕ) (hd : 2 ≤ d) : nu d = mcmullen_problem.answer d := by
   sorry
 
 /--
-**McMullen's conjecture.** $\nu(d) = 2d + 1$ for every $d \geq 1$. This is known for
+**McMullen's conjecture.** $\nu(d) = 2d + 1$ for every $d \geq 2$. This is known for
 $d = 2, 3, 4$ [La72, FLS01].
 -/
 @[category research open, AMS 51 52]
-theorem mcmullen_conjecture (d : ℕ) (hd : 1 ≤ d) : nu d = 2 * d + 1 := by
+theorem mcmullen_conjecture (d : ℕ) (hd : 2 ≤ d) : nu d = 2 * d + 1 := by
   sorry
 
 /-! ### Sanity checks -/
