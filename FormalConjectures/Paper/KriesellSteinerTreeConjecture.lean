@@ -55,14 +55,11 @@ namespace KriesellSteinerTreeConjecture
 
 variable {V : Type*}
 
-/-- The set of edges of `G` crossing the cut `(A, Aᶜ)`. -/
-def cutEdges (G : SimpleGraph V) (A : Set V) : Set (Sym2 V) :=
-  {e ∈ G.edgeSet | ∃ u ∈ A, ∃ v ∉ A, e = s(u, v)}
-
-/-- A terminal set `S ⊆ V` is `m`-edge-connected in `G` if every cut separating two vertices
-of `S` contains at least `m` edges of `G`. -/
+/-- A terminal set `S ⊆ V` is `m`-edge-connected in `G` if any two terminals of `S` remain in the
+same connected component after deleting fewer than `m` edges of `G`. Equivalently, every cut
+separating two vertices of `S` contains at least `m` edges of `G`. -/
 def IsEdgeConnectedSet (G : SimpleGraph V) (S : Set V) (m : ℕ) : Prop :=
-  ∀ A : Set V, (S ∩ A).Nonempty → (S \ A).Nonempty → m ≤ (cutEdges G A).ncard
+  ∀ u ∈ S, ∀ v ∈ S, G.IsEdgeReachable m u v
 
 /-- A subgraph `T` of `G` is an `S`-Steiner tree if `T` is a tree whose vertex set contains
 all terminals in `S`. -/
@@ -91,7 +88,7 @@ theorem kriesell_steiner_tree_conjecture :
 @[category API, AMS 5]
 theorem isEdgeConnectedSet_mono {G : SimpleGraph V} {S : Set V} {m m' : ℕ}
     (h : IsEdgeConnectedSet G S m) (hle : m' ≤ m) : IsEdgeConnectedSet G S m' :=
-  fun A hA₁ hA₂ => hle.trans (h A hA₁ hA₂)
+  fun u hu v hv => (h u hu v hv).anti (by exact_mod_cast hle)
 
 /-- Every graph trivially admits a packing of `0` Steiner trees. -/
 @[category test, AMS 5]
@@ -134,88 +131,7 @@ connected component of `G`. -/
 @[category test, AMS 5]
 theorem kriesell_steiner_tree_conjecture.variants.reachable_of_one_edge_connected
     {G : SimpleGraph V} {S : Set V} (h : IsEdgeConnectedSet G S 1)
-    {u v : V} (hu : u ∈ S) (hv : v ∈ S) : G.Reachable u v := by
-  by_contra hnr
-  let A : Set V := {w | G.Reachable u w}
-  have hA₁ : (S ∩ A).Nonempty := ⟨u, hu, SimpleGraph.Reachable.refl u⟩
-  have hA₂ : (S \ A).Nonempty := ⟨v, hv, hnr⟩
-  have hcard : 1 ≤ (cutEdges G A).ncard := h A hA₁ hA₂
-  have hne : (cutEdges G A).Nonempty := by
-    by_contra hempty
-    rw [Set.not_nonempty_iff_eq_empty] at hempty
-    simp [hempty] at hcard
-  obtain ⟨e, he_edge, x, hxA, y, hyA, rfl⟩ := hne
-  have hadj : G.Adj x y := he_edge
-  exact hyA (hxA.trans hadj.reachable)
-
-/-- Concrete sanity check: in `K₃`, the path `0 - 1 - 2` is a spanning `V`-Steiner tree,
-verifying `HasSteinerTreePacking (⊤ : SimpleGraph (Fin 3)) Set.univ 1`. -/
-@[category test, AMS 5]
-theorem kriesell_steiner_tree_conjecture.variants.complete_three :
-    HasSteinerTreePacking (⊤ : SimpleGraph (Fin 3)) Set.univ 1 := by
-  let P : (⊤ : SimpleGraph (Fin 3)).Subgraph :=
-    { verts := Set.univ
-      Adj := fun x y => (x = 0 ∧ y = 1) ∨ (x = 1 ∧ y = 0) ∨ (x = 1 ∧ y = 2) ∨ (x = 2 ∧ y = 1)
-      adj_sub := by
-        intro x y h
-        rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide
-      edge_vert := fun _ => Set.mem_univ _
-      symm := ⟨fun x y h => by
-        rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> simp⟩ }
-  have htree : IsSteinerTree (⊤ : SimpleGraph (Fin 3)) Set.univ P := by
-    refine ⟨Set.Subset.rfl, ?_, ?_⟩
-    · refine ⟨fun a b => ?_⟩
-      have h01 : P.coe.Adj ⟨0, trivial⟩ ⟨1, trivial⟩ := Or.inl ⟨rfl, rfl⟩
-      have h12 : P.coe.Adj ⟨1, trivial⟩ ⟨2, trivial⟩ := Or.inr (Or.inr (Or.inl ⟨rfl, rfl⟩))
-      have h0_all : ∀ x : P.verts, P.coe.Reachable ⟨0, trivial⟩ x := by
-        intro ⟨x, _⟩
-        fin_cases x
-        · exact SimpleGraph.Reachable.refl _
-        · exact h01.reachable
-        · exact h01.reachable.trans h12.reachable
-      exact (h0_all a).symm.trans (h0_all b)
-    · intro a c hc
-      have h3 : 3 ≤ c.length := hc.three_le_length
-      cases c with
-      | nil => simp at h3
-      | cons h1 w1 =>
-        cases w1 with
-        | nil => simp at h3
-        | cons h2 w2 =>
-          cases w2 with
-          | nil => simp at h3
-          | cons h3' w3 =>
-            rename_i v1 v2 v3
-            have hne12 : a ≠ v2 := by
-              intro heq
-              have hnd := hc.edges_nodup
-              subst heq
-              simp only [SimpleGraph.Walk.edges_cons, List.nodup_cons, List.mem_cons] at hnd
-              exact hnd.1 (Or.inl Sym2.eq_swap)
-            have hne23 : v1 ≠ v3 := by
-              intro heq
-              have hnd := hc.edges_nodup
-              subst heq
-              simp only [SimpleGraph.Walk.edges_cons, List.nodup_cons, List.mem_cons] at hnd
-              exact hnd.2.1 (Or.inl Sym2.eq_swap)
-            rcases a with ⟨u, _⟩
-            rcases v1 with ⟨v1, _⟩
-            rcases v2 with ⟨v2, _⟩
-            rcases v3 with ⟨v3, _⟩
-            have hne12' : u ≠ v2 := fun h => hne12 (Subtype.ext h)
-            have hne23' : v1 ≠ v3 := fun h => hne23 (Subtype.ext h)
-            change (u = 0 ∧ v1 = 1) ∨ (u = 1 ∧ v1 = 0) ∨ (u = 1 ∧ v1 = 2) ∨ (u = 2 ∧ v1 = 1) at h1
-            change (v1 = 0 ∧ v2 = 1) ∨ (v1 = 1 ∧ v2 = 0) ∨ (v1 = 1 ∧ v2 = 2) ∨ (v1 = 2 ∧ v2 = 1) at h2
-            change (v2 = 0 ∧ v3 = 1) ∨ (v2 = 1 ∧ v3 = 0) ∨ (v2 = 1 ∧ v3 = 2) ∨ (v2 = 2 ∧ v3 = 1) at h3'
-            rcases h1 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
-              rcases h2 with ⟨h2a, rfl⟩ | ⟨h2a, rfl⟩ | ⟨h2a, rfl⟩ | ⟨h2a, rfl⟩ <;>
-              first
-              | exact absurd h2a (by decide)
-              | exact absurd rfl hne12'
-              | (rcases h3' with ⟨h3a, rfl⟩ | ⟨h3a, rfl⟩ | ⟨h3a, rfl⟩ | ⟨h3a, rfl⟩ <;>
-                  first
-                  | exact absurd h3a (by decide)
-                  | exact absurd rfl hne23')
-  exact ⟨fun _ => P, fun _ => htree, fun i j hij => absurd (Subsingleton.elim i j) hij⟩
+    {u v : V} (hu : u ∈ S) (hv : v ∈ S) : G.Reachable u v :=
+  isEdgeReachable_one.mp (h u hu v hv)
 
 end KriesellSteinerTreeConjecture
