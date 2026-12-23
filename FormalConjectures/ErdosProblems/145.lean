@@ -44,6 +44,11 @@ $$
 \lim_{x\to\infty} \frac{1}{x}\sum_{s_n\leq x}(s_{n+1}-s_n)^\alpha
 $$
 exists?
+
+Yes. Andrew Granville proved this for every $\alpha \geq 0$ assuming the ABC conjecture in
+[*ABC Allows Us to Count Squarefrees* (1998)](https://doi.org/10.1155/S1073792898000592).
+The [ABC theorem of OpenAI and contributors](https://github.com/openai/math)
+discharges this hypothesis, giving an unconditional result.
 -/
 @[category research solved, question, AMS 11, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000067"]
