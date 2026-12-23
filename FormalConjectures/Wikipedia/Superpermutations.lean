@@ -24,13 +24,8 @@ public import FormalConjecturesUtil
 A *superpermutation* on $n$ symbols is a string that contains every permutation of the $n$
 symbols as a contiguous substring (consecutive occurrences may overlap). The shortest
 superpermutations on $n$ symbols have length $1! + 2! + \cdots + n!$ for $1 \le n \le 5$, namely
-$1, 3, 9, 33, 153$, but for $n = 6$ a superpermutation of length $872 < 873$ is known. For
-$n > 5$ the length of a shortest superpermutation is not known.
-
-The best known general bounds are
-$n! + (n-1)! + (n-2)! + n - 3 \le s(n)$ (Anonymous 4chan poster, 2011) and
-$s(n) \le \lceil n!\,(1 + 1/2 + \cdots + 1/(n-3))\rceil + n - 3 + \sum_{k=3}^{n-3} k!$ for
-$n \ge 7$ (Houston, Pantone and Vatter).
+$1, 3, 9, 33, 153$. For $n = 6$ the shortest length is $s(6) = 872$, which is less than
+$873 = 6! + 5! + 4! + 3!$. For $n > 6$ the length of a shortest superpermutation is not known.
 
 *References:*
 - [Wikipedia: Superpermutation](https://en.wikipedia.org/wiki/Superpermutation)
