@@ -69,7 +69,8 @@ theorem ruskey_savage :
 
 /-- Every perfect matching of $Q_n$, $n \ge 2$, extends to a Hamiltonian cycle [Fi07]. This was
 conjectured by Kreweras [Kr96]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000059"]
 theorem ruskey_savage.variants.perfect (n : ℕ) (hn : 2 ≤ n) (M : (hypercube n).Subgraph)
     (hM : M.IsPerfectMatching) :
     ∃ (a : Fin n → Bool) (p : (hypercube n).Walk a a),
@@ -79,7 +80,8 @@ theorem ruskey_savage.variants.perfect (n : ℕ) (hn : 2 ≤ n) (M : (hypercube 
 /-- The strong form of [Fi07]: every perfect matching of the complete graph on the vertices of
 $Q_n$, $n \ge 2$, extends to a Hamiltonian cycle whose other edges are edges of $Q_n$
 (see [FM25, Theorem 2]). -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000059"]
 theorem ruskey_savage.variants.perfect_complete (n : ℕ) (hn : 2 ≤ n)
     (M : (⊤ : SimpleGraph (Fin n → Bool)).Subgraph) (hM : M.IsPerfectMatching) :
     ∃ (a : Fin n → Bool) (p : (⊤ : SimpleGraph (Fin n → Bool)).Walk a a),
