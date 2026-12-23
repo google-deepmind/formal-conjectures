@@ -51,7 +51,7 @@ principle for the associated Rayleigh quotient.
 @[expose] public section
 
 open MeasureTheory Set
-open scoped Real
+open scoped Real ENNReal
 
 namespace KaoLaiOstingConjecture
 
@@ -175,20 +175,27 @@ def HasDimAtLeast (n : ℕ) (V : Set (ℝ × ℝ → ℝ)) : Prop :=
 noncomputable def rayleighSup (g : SmoothMetricT2) (V : Set (ℝ × ℝ → ℝ)) : ℝ :=
   sSup {r | ∃ f ∈ V, l2NormSq g f ≠ 0 ∧ r = rayleigh g f}
 
+/-- The set V is spanned by n linearly independent functions, i.e. it is n-dimensional. -/
+def HasDimExactly (n : ℕ) (V : Set (ℝ × ℝ → ℝ)) : Prop :=
+  ∃ f : Fin n → (ℝ × ℝ → ℝ), (∀ i, f i ∈ V) ∧ AreLinearlyIndependent f ∧
+    ∀ g ∈ V, ∃ c : Fin n → ℝ, g = fun p => ∑ i, c i * f i p
+
 /-- The eigenvalue $\lambda_k$, counted with multiplicity, via the Courant–Fischer min-max
-principle. Subspaces of dimension at least $k+1$ give the same infimum as subspaces of dimension
-exactly $k+1$. -/
+principle: the infimum of the Rayleigh supremum over $(k+1)$-dimensional test subspaces.
+Restricting to finite-dimensional subspaces keeps the Rayleigh quotient bounded above on each
+subspace, so the Rayleigh supremum does not collapse to the junk value $0$. -/
 noncomputable def eigenvalue (g : SmoothMetricT2) (k : ℕ) : ℝ :=
-  sInf {r | ∃ V, IsTestSubspace V ∧ HasDimAtLeast (k + 1) V ∧ r = rayleighSup g V}
+  sInf {r | ∃ V, IsTestSubspace V ∧ HasDimExactly (k + 1) V ∧ r = rayleighSup g V}
 
 /-- The conjectured value $8\pi^2/\sqrt{3}+8\pi(k-1)$. -/
 noncomputable def kaoLaiOstingBound (k : ℕ) : ℝ :=
   8 * π ^ 2 / Real.sqrt 3 + 8 * π * ((k : ℝ) - 1)
 
 /-- The supremum of $\lambda_k(\mathbb{T}^2,g)\,\operatorname{Area}(\mathbb{T}^2,g)$ over smooth
-Riemannian metrics. -/
-noncomputable def normalizedEigenvalueSup (k : ℕ) : ℝ :=
-  sSup {r | ∃ g : SmoothMetricT2, r = eigenvalue g k * area g}
+Riemannian metrics, valued in $\mathbb{R}_{\ge 0} \cup \{\infty\}$ so that an unbounded set of
+values gives $\infty$ rather than the junk value $0$ of the real supremum. -/
+noncomputable def normalizedEigenvalueSup (k : ℕ) : ℝ≥0∞ :=
+  sSup {r : ℝ≥0∞ | ∃ g : SmoothMetricT2, r = ENNReal.ofReal (eigenvalue g k * area g)}
 
 /-- The constant functions on the torus. -/
 def constantFunctions : Set (ℝ × ℝ → ℝ) :=
@@ -407,8 +414,8 @@ lemma l2NormSq_pos_of_ne_zero (g : SmoothMetricT2) {f : ℝ × ℝ → ℝ}
 /-- The Rayleigh supremum of a positive-dimensional test space is nonnegative. -/
 @[category API, AMS 35 58]
 lemma rayleighSup_nonneg (g : SmoothMetricT2) {V : Set (ℝ × ℝ → ℝ)}
-    (hV : IsTestSubspace V) (hdim : HasDimAtLeast 1 V) : 0 ≤ rayleighSup g V := by
-  obtain ⟨f, hfV, hfind⟩ := hdim
+    (hV : IsTestSubspace V) (hdim : HasDimExactly 1 V) : 0 ≤ rayleighSup g V := by
+  obtain ⟨f, hfV, hfind, -⟩ := hdim
   have hfne : f 0 ≠ 0 := by
     intro hzero
     have hsum : (fun p => ∑ i : Fin 1, (1 : ℝ) * f i p) = 0 := by
@@ -489,13 +496,16 @@ theorem eigenvalue_zero (g : SmoothMetricT2) : eigenvalue g 0 = 0 := by
       obtain ⟨c, rfl⟩ := hf
       obtain ⟨d, rfl⟩ := hh
       exact ⟨c + d, by funext p; rfl⟩
-  have hconst_dim : HasDimAtLeast 1 constantFunctions := by
-    refine ⟨fun _ => fun _ => (1 : ℝ), fun _ => ⟨1, rfl⟩, ?_⟩
-    intro c hc i
-    have h0 := congrFun hc (0, 0)
-    simp at h0
-    fin_cases i
-    simpa using h0
+  have hconst_dim : HasDimExactly 1 constantFunctions := by
+    refine ⟨fun _ => fun _ => (1 : ℝ), fun _ => ⟨1, rfl⟩, ?_, ?_⟩
+    · intro c hc i
+      have h0 := congrFun hc (0, 0)
+      simp at h0
+      fin_cases i
+      simpa using h0
+    · intro g hg
+      obtain ⟨c, rfl⟩ := hg
+      exact ⟨fun _ => c, by funext p; simp⟩
   have hray : rayleighSup g constantFunctions = 0 := by
     have hset :
         {r | ∃ f ∈ constantFunctions, l2NormSq g f ≠ 0 ∧ r = rayleigh g f} = {0} := by
@@ -520,9 +530,9 @@ theorem eigenvalue_zero (g : SmoothMetricT2) : eigenvalue g 0 = 0 := by
             simp at this)
         exact this.ne'
     simp [rayleighSup, hset]
-  have hmem : (0 : ℝ) ∈ {r | ∃ V, IsTestSubspace V ∧ HasDimAtLeast 1 V ∧ r = rayleighSup g V} :=
+  have hmem : (0 : ℝ) ∈ {r | ∃ V, IsTestSubspace V ∧ HasDimExactly 1 V ∧ r = rayleighSup g V} :=
     ⟨constantFunctions, hconst_sub, hconst_dim, hray.symm⟩
-  have hbdd : BddBelow {r | ∃ V, IsTestSubspace V ∧ HasDimAtLeast 1 V ∧ r = rayleighSup g V} := by
+  have hbdd : BddBelow {r | ∃ V, IsTestSubspace V ∧ HasDimExactly 1 V ∧ r = rayleighSup g V} := by
     refine ⟨0, ?_⟩
     intro r hr
     obtain ⟨V, hV, hdim, rfl⟩ := hr
@@ -549,7 +559,7 @@ the two-torus equals $8\pi^2/\sqrt{3}+8\pi(k-1)$.
 -/
 @[category research open, AMS 35 58]
 theorem kao_lai_osting_conjecture (k : ℕ) (hk : 3 ≤ k) :
-    normalizedEigenvalueSup k = kaoLaiOstingBound k := by
+    normalizedEigenvalueSup k = ENNReal.ofReal (kaoLaiOstingBound k) := by
   sorry
 
 end KaoLaiOstingConjecture
