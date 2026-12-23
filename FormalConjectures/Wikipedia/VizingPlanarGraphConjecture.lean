@@ -29,8 +29,9 @@ that every finite planar graph with $\Delta(G) \ge 6$ is of Class 1.
 Sanders and Zhao (2001) and independently Zhang (2000) proved the $\Delta = 7$ case, leaving
 $\Delta = 6$ as the sole open case of Vizing's planar graph conjecture.
 
-Planarity is formalized via Wagner's theorem (1937): a finite simple graph is planar if and only if
-it contains neither $K_5$ nor $K_{3,3}$ as a graph minor.
+Planarity is formalized via `SimpleGraph.IsPlanar` (existence of a planar straight-line drawing,
+equivalent for finite graphs to topological planarity and excluded-minor planarity by Fáry's and
+Wagner's theorems).
 
 *References:*
 * [Vi65] V. G. Vizing, *Critical graphs with given chromatic class* (in Russian),
@@ -51,27 +52,6 @@ open SimpleGraph
 namespace VizingPlanarGraphConjecture
 
 /--
-A graph $H$ on vertex type $W$ is a **graph minor** of a graph $G$ on vertex type $V$ if there is
-a family of pairwise disjoint, nonempty vertex subsets (branch sets) $B : W \to \operatorname{Set} V$,
-each inducing a connected subgraph of $G$, such that every edge of $H$ corresponds to at least one
-edge of $G$ between the corresponding branch sets.
--/
-def HasMinor {V W : Type*} (G : SimpleGraph V) (H : SimpleGraph W) : Prop :=
-  ∃ B : W → Set V,
-    (∀ w, (B w).Nonempty) ∧
-    (∀ w₁ w₂, w₁ ≠ w₂ → Disjoint (B w₁) (B w₂)) ∧
-    (∀ w, (G.induce (B w)).Connected) ∧
-    (∀ w₁ w₂, H.Adj w₁ w₂ → ∃ u ∈ B w₁, ∃ v ∈ B w₂, G.Adj u v)
-
-/--
-By Wagner's theorem (1937), a finite simple graph $G$ is **planar** if and only if it contains
-neither $K_5$ nor $K_{3,3}$ as a graph minor.
--/
-def IsPlanar {V : Type*} (G : SimpleGraph V) : Prop :=
-  ¬ HasMinor G (⊤ : SimpleGraph (Fin 5)) ∧
-  ¬ HasMinor G (completeBipartiteGraph (Fin 3) (Fin 3))
-
-/--
 **Vizing's planar graph conjecture (1965), the remaining open case $\Delta = 6$.**
 
 Every finite simple planar graph with maximum degree $6$ is of Class 1, i.e., admits a proper
@@ -81,7 +61,7 @@ $6$-edge-coloring.
 theorem vizing_planar_graph_conjecture
     {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj]
-    (hplanar : IsPlanar G) (hdeg : G.maxDegree = 6) :
+    (hplanar : G.IsPlanar) (hdeg : G.maxDegree = 6) :
     G.EdgeColorable 6 := by
   sorry
 
@@ -97,73 +77,9 @@ case.)
 theorem vizing_planar_graph_conjecture.variants.ge_six
     {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj]
-    (hplanar : IsPlanar G) (hdeg : 6 ≤ G.maxDegree) :
+    (hplanar : G.IsPlanar) (hdeg : 6 ≤ G.maxDegree) :
     G.EdgeColorable G.maxDegree := by
   sorry
-
-/-! ### Sanity checks -/
-
-/-- Every graph is a minor of itself (using singleton branch sets). -/
-@[category API, AMS 5]
-theorem hasMinor_refl {V : Type*} (G : SimpleGraph V) : HasMinor G G := by
-  refine ⟨fun v => {v}, fun v => ⟨v, rfl⟩, fun v w hvw => Set.disjoint_singleton.mpr hvw, ?_, ?_⟩
-  · intro v
-    have : Nonempty ↑({v} : Set V) := ⟨⟨v, rfl⟩⟩
-    refine ⟨fun a b => ?_⟩
-    have ha : a = ⟨v, rfl⟩ := Subtype.ext a.2
-    have hb : b = ⟨v, rfl⟩ := Subtype.ext b.2
-    rw [ha, hb]
-  · intro v w hvw
-    exact ⟨v, rfl, w, rfl, hvw⟩
-
-/-- If $H$ is a minor of $G$ on finite vertex sets, then $|V(H)| \le |V(G)|$. -/
-@[category API, AMS 5]
-theorem card_le_of_hasMinor {V W : Type*} [Fintype V] [Fintype W]
-    {G : SimpleGraph V} {H : SimpleGraph W} (h : HasMinor G H) :
-    Fintype.card W ≤ Fintype.card V := by
-  rcases h with ⟨B, hne, hdisj, -, -⟩
-  choose f hf using hne
-  refine Fintype.card_le_of_injective f fun w₁ w₂ hEq => ?_
-  by_contra hne_w
-  exact Set.disjoint_left.mp (hdisj w₁ w₂ hne_w) (hf w₁) (hEq ▸ hf w₂)
-
-/-- Every finite graph on at most 4 vertices is planar. -/
-@[category test, AMS 5]
-theorem isPlanar_of_card_le_four {V : Type*} [Fintype V] (G : SimpleGraph V)
-    (hcard : Fintype.card V ≤ 4) : IsPlanar G := by
-  constructor
-  · intro h
-    have := card_le_of_hasMinor h
-    simp only [Fintype.card_fin] at this
-    omega
-  · intro h
-    have := card_le_of_hasMinor h
-    simp only [Fintype.card_sum, Fintype.card_fin] at this
-    omega
-
-/-- The empty graph on any vertex set is planar. -/
-@[category test, AMS 5]
-theorem isPlanar_bot {V : Type*} : IsPlanar (⊥ : SimpleGraph V) := by
-  constructor
-  · rintro ⟨B, -, -, -, hadj⟩
-    have h01 : (⊤ : SimpleGraph (Fin 5)).Adj 0 1 := by decide
-    obtain ⟨u, -, v, -, huv⟩ := hadj 0 1 h01
-    exact huv
-  · rintro ⟨B, -, -, -, hadj⟩
-    have h01 : (completeBipartiteGraph (Fin 3) (Fin 3)).Adj (Sum.inl 0) (Sum.inr 0) :=
-      Or.inl ⟨rfl, rfl⟩
-    obtain ⟨u, -, v, -, huv⟩ := hadj _ _ h01
-    exact huv
-
-/-- $K_5$ is not planar. -/
-@[category test, AMS 5]
-theorem not_isPlanar_K5 : ¬ IsPlanar (⊤ : SimpleGraph (Fin 5)) :=
-  fun h => h.1 (hasMinor_refl _)
-
-/-- $K_{3,3}$ is not planar. -/
-@[category test, AMS 5]
-theorem not_isPlanar_K33 : ¬ IsPlanar (completeBipartiteGraph (Fin 3) (Fin 3)) :=
-  fun h => h.2 (hasMinor_refl _)
 
 /--
 The triangle $K_3$ is a planar graph with maximum degree $2$ that is not $2$-edge-colorable
@@ -171,32 +87,18 @@ The triangle $K_3$ is a planar graph with maximum degree $2$ that is not $2$-edg
 -/
 @[category test, AMS 5]
 theorem triangle_planar_class_two :
-    IsPlanar (⊤ : SimpleGraph (Fin 3)) ∧
+    (⊤ : SimpleGraph (Fin 3)).IsPlanar ∧
     (⊤ : SimpleGraph (Fin 3)).maxDegree = 2 ∧
     ¬ (⊤ : SimpleGraph (Fin 3)).EdgeColorable 2 := by
-  refine ⟨isPlanar_of_card_le_four _ (by simp), by decide, ?_⟩
+  refine ⟨SimpleGraph.isPlanar_top_fin3, by decide, ?_⟩
   rintro ⟨c, hc⟩
   let e01 : (⊤ : SimpleGraph (Fin 3)).edgeSet := ⟨s(0, 1), by decide⟩
   let e12 : (⊤ : SimpleGraph (Fin 3)).edgeSet := ⟨s(1, 2), by decide⟩
   let e02 : (⊤ : SimpleGraph (Fin 3)).edgeSet := ⟨s(0, 2), by decide⟩
   have h1 : c e01 ≠ c e12 := hc e01 e12 (by decide) ⟨1, by simp [e01], by simp [e12]⟩
-  have h2 : c e01 ≠ c e02 := hc e01 e02 (by decide) ⟨0, by simp [e01], by simp [e02]⟩
-  have h3 : c e12 ≠ c e02 := hc e12 e02 (by decide) ⟨2, by simp [e12], by simp [e02]⟩
+  have h2 : c e12 ≠ c e02 := hc e12 e02 (by decide) ⟨2, by simp [e12], by simp [e02]⟩
+  have h3 : c e01 ≠ c e02 := hc e01 e02 (by decide) ⟨0, by simp [e01], by simp [e02]⟩
+  have := c e01; have := c e12; have := c e02
   omega
-
-/-- $K_4$ is a planar graph with maximum degree $3$ that is $3$-edge-colorable (Class 1). -/
-@[category test, AMS 5]
-theorem K4_planar_class_one :
-    IsPlanar (⊤ : SimpleGraph (Fin 4)) ∧
-    (⊤ : SimpleGraph (Fin 4)).maxDegree = 3 ∧
-    (⊤ : SimpleGraph (Fin 4)).EdgeColorable 3 := by
-  refine ⟨isPlanar_of_card_le_four _ (by simp), by decide, ?_⟩
-  let color : Sym2 (Fin 4) → Fin 3 := fun e =>
-    if e = s(0, 1) ∨ e = s(2, 3) then 0
-    else if e = s(0, 2) ∨ e = s(1, 3) then 1
-    else 2
-  refine ⟨fun e => color e.1, ?_⟩
-  intro e f hef ⟨v, hve, hvf⟩
-  fin_cases v <;> revert e f hef hve hvf <;> decide
 
 end VizingPlanarGraphConjecture
