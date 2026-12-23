@@ -45,7 +45,10 @@ statement below is recorded as open.
   of localization: absence of quantum diffusion in two dimensions*, Phys. Rev. Lett. 42 (1979),
   673–676.
 - [Si00] B. Simon, *Schrödinger operators in the twenty-first century*, Mathematical Physics 2000,
-  283–288. Problem 2.
+  283–288, Problem 2, [pdf](https://math.caltech.edu/papers/bsimon/r40.pdf).
+- [OAI26] *Pure Point Spectrum for the Two-Dimensional Anderson Model at Every Positive Disorder*,
+  September 23, 2026 preprint (pending independent assessment),
+  [manuscript](https://github.com/openai/math/tree/main/preprints/Pure-Point-Spectrum-for-the-Two-Dimensional-Anderson-Model-at-Every-Positive-Disorder-September-23-2026).
 -/
 
 @[expose] public section
@@ -139,91 +142,30 @@ lemma adjacencyOp_apply (ψ : ℓ2Z2) (x : ℤ × ℤ) :
       ψ (x + (1, 0)) + ψ (x + (-1, 0)) + ψ (x + (0, 1)) + ψ (x + (0, -1)) :=
   rfl
 
-/-- Multiplication by a bounded potential. -/
-noncomputable def potentialFun (V : ℤ × ℤ → ℝ) (ψ : ℓ2Z2) : ℤ × ℤ → ℂ :=
-  fun x => (V x : ℂ) * ψ x
-
-@[category API, AMS 82]
-lemma memℓp_potentialFun (V : ℤ × ℤ → ℝ) (hV : ∃ M, ∀ x, |V x| ≤ M) (ψ : ℓ2Z2) :
-    Memℓp (potentialFun V ψ) 2 := by
-  obtain ⟨M, hM⟩ := hV
-  have hM0 : 0 ≤ max M 0 := le_max_right _ _
-  have hψ := summable_norm_sq ψ
-  have hbound : ∀ x, ‖potentialFun V ψ x‖ ^ (2 : ℝ) ≤ (max M 0) ^ 2 * ‖ψ x‖ ^ (2 : ℝ) := by
-    intro x
-    have hVx : |V x| ≤ max M 0 := (hM x).trans (le_max_left _ _)
-    have : ‖potentialFun V ψ x‖ ≤ max M 0 * ‖ψ x‖ := by
-      simp [potentialFun, Complex.norm_real]
-      exact mul_le_mul_of_nonneg_right hVx (norm_nonneg _)
-    have hpow := Real.rpow_le_rpow (norm_nonneg _) this (by norm_num : (0 : ℝ) ≤ 2)
-    have hrw : (max M 0 * ‖ψ x‖) ^ (2 : ℝ) = (max M 0) ^ 2 * ‖ψ x‖ ^ (2 : ℝ) := by
-      rw [Real.mul_rpow hM0 (norm_nonneg _), Real.rpow_two, Real.rpow_two]
-    exact hpow.trans_eq hrw
-  have hsum : Summable fun x : ℤ × ℤ => ‖potentialFun V ψ x‖ ^ (2 : ℝ) :=
-    Summable.of_nonneg_of_le (fun _ => by positivity) hbound (hψ.mul_left _)
-  refine (memℓp_gen_iff (p := 2) (by norm_num)).2 ?_
-  simpa using hsum
-
-/-- The bounded multiplication operator associated with a bounded potential. -/
-noncomputable def potentialOp (V : ℤ × ℤ → ℝ) (hV : ∃ M, ∀ x, |V x| ≤ M) :
-    ℓ2Z2 →L[ℂ] ℓ2Z2 :=
-  LinearMap.mkContinuous
-    { toFun := fun ψ => ⟨potentialFun V ψ, memℓp_potentialFun V hV ψ⟩
-      map_add' := fun ψ φ => by
-        ext x
-        change potentialFun V (ψ + φ) x = potentialFun V ψ x + potentialFun V φ x
-        simp [potentialFun, mul_add]
-      map_smul' := fun c ψ => by
-        ext x
-        change potentialFun V (c • ψ) x = c * potentialFun V ψ x
-        simp [potentialFun, mul_left_comm] }
-    (max (Classical.choose hV) 0) fun ψ => by
-      let M := max (Classical.choose hV) 0
-      let ψV : ℓ2Z2 := ⟨potentialFun V ψ, memℓp_potentialFun V hV ψ⟩
-      have hM : ∀ x, |V x| ≤ M := fun x =>
-        (Classical.choose_spec hV x).trans (le_max_left _ _)
-      have hM0 : 0 ≤ M := le_max_right _ _
-      have hL := lp.norm_rpow_eq_tsum (p := 2) (by norm_num) ψV
-      have hR := lp.norm_rpow_eq_tsum (p := 2) (by norm_num) ψ
-      have hpoint : ∀ x, ‖ψV x‖ ^ (2 : ℝ) ≤ M ^ 2 * ‖ψ x‖ ^ (2 : ℝ) := by
-        intro x
-        have : ‖potentialFun V ψ x‖ ≤ M * ‖ψ x‖ := by
-          simp [potentialFun, Complex.norm_real]
-          exact mul_le_mul_of_nonneg_right (hM x) (norm_nonneg _)
-        have hpow := Real.rpow_le_rpow (norm_nonneg _) this (by norm_num : (0 : ℝ) ≤ 2)
-        have hrw : (M * ‖ψ x‖) ^ (2 : ℝ) = M ^ 2 * ‖ψ x‖ ^ (2 : ℝ) := by
-          rw [Real.mul_rpow hM0 (norm_nonneg _), Real.rpow_two, Real.rpow_two]
-        exact hpow.trans_eq hrw
-      have hsumL : Summable fun x => ‖ψV x‖ ^ (2 : ℝ) := summable_norm_sq ψV
-      have hsumR : Summable fun x => ‖ψ x‖ ^ (2 : ℝ) := summable_norm_sq ψ
-      have htsum : ∑' x, ‖ψV x‖ ^ (2 : ℝ) ≤ ∑' x, M ^ 2 * ‖ψ x‖ ^ (2 : ℝ) :=
-        hsumL.tsum_le_tsum hpoint (hsumR.mul_left _)
-      have hnorm : ‖ψV‖ ^ (2 : ℝ) ≤ (M * ‖ψ‖) ^ (2 : ℝ) := by
-        have hL' : ‖ψV‖ ^ (2 : ℝ) = ∑' x, ‖ψV x‖ ^ (2 : ℝ) := by simpa using hL
-        have hR' : ‖ψ‖ ^ (2 : ℝ) = ∑' x, ‖ψ x‖ ^ (2 : ℝ) := by simpa using hR
-        rw [hL']
-        have : ∑' x, M ^ (2 : ℝ) * ‖ψ x‖ ^ (2 : ℝ) = M ^ (2 : ℝ) * ‖ψ‖ ^ (2 : ℝ) := by
-          rw [tsum_mul_left, ← hR']
-        rw [Real.mul_rpow hM0 (norm_nonneg _)]
-        exact htsum.trans_eq (by simpa [Real.rpow_two] using this)
-      have := (Real.rpow_le_rpow_iff (norm_nonneg _) (mul_nonneg hM0 (norm_nonneg _))
-        (by norm_num : (0 : ℝ) < 2)).1 hnorm
-      change ‖ψV‖ ≤ M * ‖ψ‖
-      exact this
+/-- Multiplication by a bounded real potential on $\ell^2(\mathbb{Z}^2)$, constructed via
+`lp.mapCLM`. -/
+noncomputable def potentialOp (V : ℤ × ℤ → ℝ) (hV : ∃ M, ∀ x, |V x| ≤ M) : ℓ2Z2 →L[ℂ] ℓ2Z2 :=
+  lp.mapCLM 2 (fun x : ℤ × ℤ => (V x : ℂ) • ContinuousLinearMap.id ℂ ℂ)
+    (le_max_right (Classical.choose hV) 0) fun x => by
+      calc
+        ‖(V x : ℂ) • ContinuousLinearMap.id ℂ ℂ‖ = ‖(V x : ℂ)‖ * ‖ContinuousLinearMap.id ℂ ℂ‖ :=
+          norm_smul _ _
+        _ ≤ |V x| * 1 := by
+          rw [Complex.norm_real, Real.norm_eq_abs]
+          gcongr
+          exact ContinuousLinearMap.norm_id_le
+        _ ≤ max (Classical.choose hV) 0 := by
+          rw [mul_one]
+          exact (Classical.choose_spec hV x).trans (le_max_left _ _)
 
 @[category API, AMS 82]
 lemma potentialOp_apply (V : ℤ × ℤ → ℝ) (hV : ∃ M, ∀ x, |V x| ≤ M) (ψ : ℓ2Z2) (x : ℤ × ℤ) :
     potentialOp V hV ψ x = (V x : ℂ) * ψ x := by
-  simp [potentialOp, potentialFun]
-
+  simp [potentialOp, lp.mapCLM]
 /-- The two-dimensional Anderson Hamiltonian. The potential is clamped to $[-1,1]$, so the
 operator is bounded for every real configuration. -/
 noncomputable def andersonHamiltonian (lam : ℝ) (ω : ℤ × ℤ → ℝ) : ℓ2Z2 →L[ℂ] ℓ2Z2 :=
   adjacencyOp + (lam : ℂ) • potentialOp (clampUnit ω) ⟨1, abs_clampUnit_le ω⟩
-
-/-- A bounded operator has pure point spectrum when its eigenvectors span a dense subspace. -/
-def HasPurePointSpectrum (T : ℓ2Z2 →L[ℂ] ℓ2Z2) : Prop :=
-  (Submodule.span ℂ {ψ : ℓ2Z2 | ∃ E : ℝ, T ψ = (E : ℂ) • ψ}).topologicalClosure = ⊤
 
 /-- The uniform probability measure on $[-1,1]$. -/
 noncomputable def unifUnitMeasure : Measure ℝ :=
@@ -272,35 +214,21 @@ lemma adjacencyOp_norm_le : ‖adjacencyOp‖ ≤ 4 := by
 lemma potentialOp_norm_le (V : ℤ × ℤ → ℝ) (hV : ∃ M, ∀ x, |V x| ≤ M)
     {M : ℝ} (hM0 : 0 ≤ M) (hM : ∀ x, |V x| ≤ M) :
     ‖potentialOp V hV‖ ≤ M := by
-  refine ContinuousLinearMap.opNorm_le_bound _ hM0 ?_
-  intro ψ
-  let ψV : ℓ2Z2 := potentialOp V hV ψ
-  have hL := lp.norm_rpow_eq_tsum (p := 2) (by norm_num) ψV
-  have hR := lp.norm_rpow_eq_tsum (p := 2) (by norm_num) ψ
-  have hpoint : ∀ x, ‖ψV x‖ ^ (2 : ℝ) ≤ M ^ (2 : ℝ) * ‖ψ x‖ ^ (2 : ℝ) := by
-    intro x
-    have hx : ‖ψV x‖ ≤ M * ‖ψ x‖ := by
-      simp [ψV, potentialOp_apply, Complex.norm_real]
-      exact mul_le_mul_of_nonneg_right (hM x) (norm_nonneg _)
-    have hpow := Real.rpow_le_rpow (norm_nonneg _) hx (by norm_num : (0 : ℝ) ≤ 2)
-    have hrw : (M * ‖ψ x‖) ^ (2 : ℝ) = M ^ (2 : ℝ) * ‖ψ x‖ ^ (2 : ℝ) :=
-      Real.mul_rpow hM0 (norm_nonneg _)
-    exact hpow.trans_eq hrw
-  have hsumL := summable_norm_sq ψV
-  have hsumR := summable_norm_sq ψ
-  have htsum : ∑' x, ‖ψV x‖ ^ (2 : ℝ) ≤ ∑' x, M ^ (2 : ℝ) * ‖ψ x‖ ^ (2 : ℝ) :=
-    hsumL.tsum_le_tsum hpoint (by simpa using hsumR.mul_left (M ^ (2 : ℝ)))
-  have hnorm : ‖ψV‖ ^ (2 : ℝ) ≤ (M * ‖ψ‖) ^ (2 : ℝ) := by
-    have hL' : ‖ψV‖ ^ (2 : ℝ) = ∑' x, ‖ψV x‖ ^ (2 : ℝ) := by simpa using hL
-    have hR' : ‖ψ‖ ^ (2 : ℝ) = ∑' x, ‖ψ x‖ ^ (2 : ℝ) := by simpa using hR
-    rw [hL']
-    have hmul : ∑' x, M ^ (2 : ℝ) * ‖ψ x‖ ^ (2 : ℝ) = M ^ (2 : ℝ) * ‖ψ‖ ^ (2 : ℝ) := by
-      rw [tsum_mul_left, ← hR']
-    rw [Real.mul_rpow hM0 (norm_nonneg _)]
-    exact htsum.trans_eq hmul
-  exact (Real.rpow_le_rpow_iff (norm_nonneg _) (mul_nonneg hM0 (norm_nonneg _))
-    (by norm_num : (0 : ℝ) < 2)).1 hnorm
-
+  have hbound : ∀ x : ℤ × ℤ, ‖(V x : ℂ) • ContinuousLinearMap.id ℂ ℂ‖ ≤ M := fun x => by
+    calc
+      ‖(V x : ℂ) • ContinuousLinearMap.id ℂ ℂ‖ = ‖(V x : ℂ)‖ * ‖ContinuousLinearMap.id ℂ ℂ‖ :=
+        norm_smul _ _
+      _ ≤ |V x| * 1 := by
+        rw [Complex.norm_real, Real.norm_eq_abs]
+        gcongr
+        exact ContinuousLinearMap.norm_id_le
+      _ ≤ M := by rw [mul_one]; exact hM x
+  have heq : potentialOp V hV =
+      lp.mapCLM 2 (fun x : ℤ × ℤ => (V x : ℂ) • ContinuousLinearMap.id ℂ ℂ) hM0 hbound := by
+    ext ψ x
+    simp [potentialOp, lp.mapCLM]
+  rw [heq]
+  exact lp.norm_mapCLM_le 2 _ hM0 hbound
 @[category API, AMS 82]
 lemma potentialOp_norm_le_one (ω : ℤ × ℤ → ℝ) :
     ‖potentialOp (clampUnit ω) ⟨1, abs_clampUnit_le ω⟩‖ ≤ 1 :=
@@ -435,7 +363,7 @@ theorem andersonHamiltonian_norm_le (lam : ℝ) (ω : ℤ × ℤ → ℝ) :
 eigenvectors, and that basis is total in $\ell^2(\mathbb{Z}^2)$. -/
 @[category test, AMS 82]
 theorem potentialOp_hasPurePointSpectrum (V : ℤ × ℤ → ℝ) (hV : ∃ M, ∀ x, |V x| ≤ M) :
-    HasPurePointSpectrum (potentialOp V hV) := by
+    ContinuousLinearMap.HasPurePointSpectrum (potentialOp V hV) := by
   have hsub : Set.range basisVec ⊆
       {ψ : ℓ2Z2 | ∃ E : ℝ, potentialOp V hV ψ = (E : ℂ) • ψ} := by
     rintro _ ⟨v, rfl⟩
@@ -455,7 +383,7 @@ from the uniform product measure. This is Simon's Problem 2. -/
 @[category research open, AMS 47 82]
 theorem anderson_localization_2d_conjecture (lam : ℝ) (hlam : 0 < lam) :
     ∀ᵐ ω ∂unifProductMeasure,
-      HasPurePointSpectrum (andersonHamiltonian lam (clampUnit ω)) := by
+      ContinuousLinearMap.HasPurePointSpectrum (andersonHamiltonian lam (clampUnit ω)) := by
   sorry
 
 end AndersonLocalization2D
