@@ -113,4 +113,24 @@ theorem erdos_112.variants.le_ramsey3 (n m : ℕ) : dirRamsey n m ≤ ramsey3 n 
 theorem erdos_112.variants.le_three_pow (n m : ℕ) : dirRamsey n m ≤ 3 ^ (n + 2 * m) := by
   sorry
 
+/-- Bermond proved $k(3,3)=9$; see the introduction of [IRW21]. -/
+@[category research solved, AMS 5]
+theorem erdos_112.variants.k_3_3 : dirRamsey 3 3 = 9 := by
+  sorry
+
+/-- The least number of vertices forcing an independent $n$-set or a directed path
+on $m$ distinct vertices. -/
+noncomputable def dirPathRamsey (n m : ℕ) : ℕ :=
+  sInf {N | ∀ G : Digraph (Fin N),
+    (∃ s : Finset (Fin N), s.card = n ∧ IsIndep G s) ∨
+    ∃ f : Fin m → Fin N, Function.Injective f ∧
+      ∀ i j, j.val = i.val + 1 → G.Adj (f i) (f j)}
+
+/-- Hunter and Steiner observed that the directed-path variant has forcing threshold
+$(n-1)(m-1)+1$. The product alone is the largest avoiding size. -/
+@[category research solved, AMS 5]
+theorem erdos_112.variants.hunter_steiner (n m : ℕ) (hn : 2 ≤ n) (hm : 2 ≤ m) :
+    dirPathRamsey n m = (n - 1) * (m - 1) + 1 := by
+  sorry
+
 end Erdos112

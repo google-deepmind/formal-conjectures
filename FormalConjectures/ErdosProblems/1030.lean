@@ -52,4 +52,52 @@ theorem erdos_1030 :
 
 -- TODO: Add variants of the problem.
 
+/--
+Erdős Problem 1030 — eventually-larger variant [Er93, p. 339]:
+
+There exists $c > 0$ such that eventually (for all sufficiently large $k$),
+$R(k+1, k) / R(k, k) \geq 1 + c$. This is implied by the limit formulation, but
+is itself open since the limit need not exist.
+-/
+@[category research open, AMS 5]
+theorem erdos_1030.variants.eventually :
+    ∃ c : ℝ, c > 0 ∧
+    ∀ᶠ k : ℕ in atTop,
+      (SimpleGraph.classicalRamsey (k + 1) k : ℝ) / (SimpleGraph.classicalRamsey k k : ℝ) ≥ 1 + c := by
+  sorry
+
+/--
+Weaker variant of Erdős Problem 1030 [Er93, p. 339]:
+
+There exists $c > 1$ such that $R(k+1,k) - R(k,k) > k^c$ for all sufficiently large $k$.
+
+Erdős and Sós could not even prove this weaker statement.
+-/
+@[category research open, AMS 5]
+theorem erdos_1030.variants.weak :
+    ∃ c : ℝ, c > 1 ∧
+    ∀ᶠ k : ℕ in atTop,
+      (SimpleGraph.classicalRamsey (k + 1) k : ℝ) - (SimpleGraph.classicalRamsey k k : ℝ) > (k : ℝ) ^ c := by
+  sorry
+
+/--
+Trivial bound: $R(k+1, k) - R(k, k) \geq k - 2$ for all $k \geq 2$.
+-/
+@[category research solved, AMS 5]
+theorem erdos_1030.variants.trivial_bound :
+    ∀ k : ℕ, 2 ≤ k →
+      (k : ℤ) - 2 ≤ (SimpleGraph.classicalRamsey (k + 1) k : ℤ) - (SimpleGraph.classicalRamsey k k : ℤ) := by
+  sorry
+
+/--
+Burr–Erdős–Faudree–Schelp bound [BEFS89]: $R(k+1, k) - R(k, k) \geq 2k - 5$ for
+all sufficiently large $k$.
+-/
+@[category research solved, AMS 5]
+theorem erdos_1030.variants.burr_erdos_faudree_schelp :
+    ∀ᶠ k : ℕ in atTop,
+      (2 * (k : ℤ) - 5) ≤ (SimpleGraph.classicalRamsey (k + 1) k : ℤ) - (SimpleGraph.classicalRamsey k k : ℤ) := by
+  sorry
+
+
 end Erdos1030

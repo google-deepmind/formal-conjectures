@@ -58,4 +58,20 @@ theorem erdos_77 :
 
 -- TODO: Add variants of the problem.
 
+/-- Does the exponential growth rate of the diagonal Ramsey numbers exist? -/
+@[category research open, question, AMS 5]
+theorem erdos_77.variants.limit_exists :
+    ∃ L : ℝ, Filter.Tendsto (fun k : ℕ ↦
+      (SimpleGraph.diagonalRamsey k : ℝ) ^ (1 / (k : ℝ)))
+      Filter.atTop (𝓝 L) := by
+  sorry
+
+/-- Erdős also offered a prize for a proof that the exponential growth rate does not exist. -/
+@[category research open, question, AMS 5]
+theorem erdos_77.variants.limit_does_not_exist :
+    ¬ ∃ L : ℝ, Filter.Tendsto (fun k : ℕ ↦
+      (SimpleGraph.diagonalRamsey k : ℝ) ^ (1 / (k : ℝ)))
+      Filter.atTop (𝓝 L) := by
+  sorry
+
 end Erdos77
