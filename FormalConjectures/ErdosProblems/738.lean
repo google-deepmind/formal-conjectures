@@ -35,9 +35,15 @@ If $G$ has infinite chromatic number and is triangle-free (contains no $K_3$) th
 contain every tree as an induced subgraph?
 
 A conjecture of Gyárfás. The graph $G$ may be infinite; infinite chromatic number means that $G$
-has no proper colouring with finitely many colours. By the de Bruijn–Erdős theorem this would
-follow from the triangle-free case of the Gyárfás–Sumner conjecture
+has no proper colouring with finitely many colours.
+
+The answer is yes by the
+[Gyárfás–Sumner theorem](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000053)
+of Jędrzej Hodor, Freddie Illingworth, Piotr Micek and Raphael Steiner
 (see `GyarfasSumnerConjecture.gyarfas_sumner_conjecture`).
+By de Bruijn–Erdős compactness, $G$ has finite induced subgraphs of arbitrarily large
+chromatic number. These are triangle-free, so for each finite tree $T$ the theorem ensures
+that one of them contains an induced copy of $T$, which is also induced in $G$.
 -/
 @[category research solved, question, AMS 5, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000233"]
