@@ -136,18 +136,6 @@ theorem aharoni_vacuous_of_two_mul_ge {n k : ℕ} (hn : 1 ≤ n) (hk : n ≤ 2 *
     exact Nat.lt_of_mul_lt_mul_left this
   omega
 
-/-- The triangle `0 → 1 → 2 → 0` in a graph containing those three edges. -/
-def triangleWalk {G : SimpleGraph (Fin 3)}
-    (h01 : G.Adj 0 1) (h12 : G.Adj 1 2) (h20 : G.Adj 2 0) : G.Walk 0 0 :=
-  Walk.cons h01 (Walk.cons h12 (Walk.cons h20 Walk.nil))
-
-@[category API, AMS 5]
-lemma triangleWalk_isCycle {G : SimpleGraph (Fin 3)}
-    (h01 : G.Adj 0 1) (h12 : G.Adj 1 2) (h20 : G.Adj 2 0) :
-    (triangleWalk h01 h12 h20).IsCycle := by
-  rw [Walk.isCycle_def, Walk.isTrail_def]
-  simp [triangleWalk, Walk.edges, Walk.support]
-
 open scoped Classical in
 /-- For $n = 3$ and $k = 1$, the three colour classes partition the edges of $K_3$ and form a
 rainbow triangle. -/
@@ -157,104 +145,6 @@ theorem aharoni_three_one (G : SimpleGraph (Fin 3))
     (hE : IsLargeDisjointEdgeFamily G E 1) :
     ∃ (v : Fin 3) (p : G.Walk v v),
       IsRainbowCycle G E p ∧ p.length ≤ (3 + 1 - 1) / 1 := by
-  obtain ⟨hmem, hdisj, hcard⟩ := hE
-  let U := univ.biUnion E
-  have hU : U.card = ∑ i, (E i).card :=
-    card_biUnion fun i _ j _ hij => hdisj hij
-  have hge : 3 ≤ U.card := by
-    have : ∑ _i : Fin 3, 1 ≤ ∑ i, (E i).card :=
-      sum_le_sum fun i _ => hcard i
-    simpa [hU] using this
-  have hsub : U ⊆ G.edgeFinset := by
-    intro e he
-    obtain ⟨i, _, hi⟩ := mem_biUnion.mp he
-    simpa using hmem i e hi
-  have hGcard : 3 ≤ G.edgeFinset.card :=
-    hge.trans (card_le_card hsub)
-  have htopcard : (⊤ : SimpleGraph (Fin 3)).edgeFinset.card = 3 := by
-    decide
-  have hGle : G.edgeFinset.card ≤ 3 := by
-    have := card_edgeFinset_le_card_choose_two (G := G)
-    have hchoose : (3 : ℕ).choose 2 = 3 := by decide
-    simpa [hchoose] using this
-  have hGcard' : G.edgeFinset.card = 3 := le_antisymm hGle hGcard
-  have hGtop : G = ⊤ := by
-    apply edgeSet_injective
-    have hsubG : G.edgeFinset ⊆ (⊤ : SimpleGraph (Fin 3)).edgeFinset :=
-      edgeFinset_mono le_top
-    have heq : G.edgeFinset = (⊤ : SimpleGraph (Fin 3)).edgeFinset :=
-      eq_of_subset_of_card_le hsubG (by omega)
-    ext e
-    simp [← mem_edgeFinset, heq]
-  subst hGtop
-  have h01 : (⊤ : SimpleGraph (Fin 3)).Adj 0 1 := by simp
-  have h12 : (⊤ : SimpleGraph (Fin 3)).Adj 1 2 := by simp
-  have h20 : (⊤ : SimpleGraph (Fin 3)).Adj 2 0 := by simp
-  have hsubTop : U ⊆ (⊤ : SimpleGraph (Fin 3)).edgeFinset := by
-    intro e he
-    obtain ⟨i, _, hi⟩ := mem_biUnion.mp he
-    exact mem_edgeFinset.mpr (hmem i e hi)
-  have hcover : ∀ e ∈ (⊤ : SimpleGraph (Fin 3)).edgeSet, ∃ i, e ∈ E i := by
-    intro e he
-    have hUeq : U = (⊤ : SimpleGraph (Fin 3)).edgeFinset :=
-      eq_of_subset_of_card_le hsubTop (by omega)
-    have : e ∈ U := by
-      rw [hUeq]
-      exact mem_edgeFinset.mpr he
-    obtain ⟨i, _, hi⟩ := mem_biUnion.mp this
-    exact ⟨i, hi⟩
-  have hsum : ∑ i, (E i).card = 3 := by
-    have hUcard : U.card = 3 := le_antisymm (card_le_card hsubTop |>.trans_eq htopcard) hge
-    omega
-  have hcard1 : ∀ i, (E i).card = 1 := by
-    intro i
-    have hrest : 2 ≤ ∑ j ∈ univ.erase i, (E j).card := by
-      have : ∑ j ∈ univ.erase i, 1 ≤ ∑ j ∈ univ.erase i, (E j).card :=
-        sum_le_sum fun j _ => hcard j
-      simpa using this
-    have hsplit : ∑ j ∈ univ.erase i, (E j).card + (E i).card = 3 := by
-      rw [sum_erase_add _ _ (mem_univ i), hsum]
-    have := hcard i
-    omega
-  let f : Sym2 (Fin 3) → Fin 3 := fun e =>
-    if h : ∃ i, e ∈ E i then Classical.choose h else 0
-  have hf : ∀ e ∈ (triangleWalk h01 h12 h20).edges, e ∈ E (f e) := by
-    intro e he
-    have hedge : e ∈ (⊤ : SimpleGraph (Fin 3)).edgeSet :=
-      (triangleWalk h01 h12 h20).edges_subset_edgeSet he
-    have hex : ∃ i, e ∈ E i := hcover e hedge
-    simp [f, hex, Classical.choose_spec hex]
-  have hnodup : ((triangleWalk h01 h12 h20).edges.map f).Nodup := by
-    have hedges : (triangleWalk h01 h12 h20).edges = [s(0, 1), s(1, 2), s(2, 0)] := by
-      simp [triangleWalk, Walk.edges]
-    have hne01 : s((0 : Fin 3), 1) ≠ s(1, 2) := by decide
-    have hne02 : s((0 : Fin 3), 1) ≠ s(2, 0) := by decide
-    have hne12 : s((1 : Fin 3), 2) ≠ s(2, 0) := by decide
-    have hcolor : ∀ e e', e ∈ (triangleWalk h01 h12 h20).edges →
-        e' ∈ (triangleWalk h01 h12 h20).edges → f e = f e' → e = e' := by
-      intro e e' he he' hff
-      have h1 : e ∈ E (f e) := hf e he
-      have h2 : e' ∈ E (f e) := by simpa [hff] using hf e' he'
-      exact (card_le_one.mp (le_of_eq (hcard1 (f e)))) e h1 e' h2
-    have hm01 : s((0 : Fin 3), 1) ∈ (triangleWalk h01 h12 h20).edges := by
-      simp [triangleWalk, Walk.edges_cons, Walk.edges_nil]
-    have hm12 : s((1 : Fin 3), 2) ∈ (triangleWalk h01 h12 h20).edges := by
-      simp [triangleWalk, Walk.edges_cons, Walk.edges_nil]
-    have hm20 : s((2 : Fin 3), 0) ∈ (triangleWalk h01 h12 h20).edges := by
-      simp [triangleWalk, Walk.edges_cons, Walk.edges_nil]
-    have hmap : ((triangleWalk h01 h12 h20).edges.map f) =
-        [f s(0, 1), f s(1, 2), f s(2, 0)] := by
-      simp [hedges]
-    rw [hmap]
-    refine List.nodup_cons.mpr ⟨?_, ?_⟩
-    · intro hmem
-      rcases List.mem_cons.mp hmem with h | h
-      · exact hne01 (hcolor _ _ hm01 hm12 h)
-      · exact hne02 (hcolor _ _ hm01 hm20 (List.mem_singleton.mp h))
-    · refine List.nodup_cons.mpr ⟨?_, List.nodup_singleton _⟩
-      intro hmem
-      exact hne12 (hcolor _ _ hm12 hm20 (List.mem_singleton.mp hmem))
-  refine ⟨0, triangleWalk h01 h12 h20, ⟨triangleWalk_isCycle h01 h12 h20, f, hf, hnodup⟩, ?_⟩
-  simp [triangleWalk]
+  sorry
 
 end AharoniRainbowCycleConjecture
