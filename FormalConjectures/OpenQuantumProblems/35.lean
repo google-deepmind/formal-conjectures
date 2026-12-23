@@ -919,35 +919,31 @@ theorem ame_12_5_open :
     ExistsAME 12 5 := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- An $\mathrm{AME}(17,11)$ state exists. -/
 @[category research solved, AMS 5 15 81 94,
   formal_proof using lean4 at
-    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/AmeMds.lean#L800"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000093&version=1"]
 theorem ame_17_11_exists : ExistsAME 17 11 := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- An $\mathrm{AME}(18,11)$ state exists. -/
 @[category research solved, AMS 5 15 81 94,
   formal_proof using lean4 at
-    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/AmeMds.lean#L797"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000093&version=1"]
 theorem ame_18_11_exists : ExistsAME 18 11 := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- An $\mathrm{AME}(17,13)$ state exists. -/
 @[category research solved, AMS 5 15 81 94,
   formal_proof using lean4 at
-    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/AmeMds.lean#L806"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000093&version=1"]
 theorem ame_17_13_exists : ExistsAME 17 13 := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- An $\mathrm{AME}(18,13)$ state exists. -/
 @[category research solved, AMS 5 15 81 94,
   formal_proof using lean4 at
-    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/AmeMds.lean#L803"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000093&version=1"]
 theorem ame_18_13_exists : ExistsAME 18 13 := by
   sorry
 
