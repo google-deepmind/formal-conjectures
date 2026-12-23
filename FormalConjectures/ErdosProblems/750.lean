@@ -156,7 +156,9 @@ theorem erdos_750 :
 In [Er69b] Erdős conjectures this for $f(m)=\epsilon m$ for any fixed $\epsilon>0$. This follows
 from a result of Erdős, Hajnal, and Szemerédi [EHS82], as described by Sellke in the comments.
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000030"]
 theorem erdos_750.variants.epsilon :
     ∀ (ε : ℝ≥0), ε > 0 →
       ∃ (V : Type*) (G : SimpleGraph V), G.chromaticNumber = ⊤ ∧
@@ -167,7 +169,9 @@ theorem erdos_750.variants.epsilon :
 /--
 In [ErHa67b] Erdős and Hajnal prove this for $f(m)\geq cm$ for all $c>1/4$.
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000030"]
 theorem erdos_750.variants.c_gt_quarter :
     ∀ (c : ℝ≥0), c > 1 / 4 →
       ∃ (V : Type*) (G : SimpleGraph V), G.chromaticNumber = ⊤ ∧
