@@ -37,4 +37,23 @@ def IsAcyclicSet (D : Digraph V) (S : Set V) : Prop :=
 def IsBiclique (D : Digraph V) (B : Finset V) : Prop :=
   ∀ x ∈ B, ∀ y ∈ B, x ≠ y → D.Adj x y
 
+theorem isAcyclicSet_empty (D : Digraph V) : D.IsAcyclicSet ∅ :=
+  fun _ hT ⟨_, hv⟩ => (hT hv).elim
+
+/-- A single vertex induces an acyclic subdigraph exactly when it has no loop. -/
+theorem isAcyclicSet_singleton (D : Digraph V) (v : V) : D.IsAcyclicSet {v} ↔ ¬ D.Adj v v := by
+  refine ⟨fun h => ?_, fun h T hT ⟨u, hu⟩ => ⟨u, hu, fun w hw => ?_⟩⟩
+  · obtain ⟨u, hu, hv⟩ := h {v} (by simp) (by simp)
+    obtain rfl := Finset.mem_singleton.mp hu
+    exact hv u hu
+  · obtain rfl : u = v := hT hu
+    obtain rfl : w = u := hT hw
+    exact h
+
+theorem isBiclique_empty (D : Digraph V) : D.IsBiclique ∅ := by
+  simp [IsBiclique]
+
+theorem isBiclique_singleton (D : Digraph V) (v : V) : D.IsBiclique {v} := by
+  simp [IsBiclique]
+
 end Digraph
