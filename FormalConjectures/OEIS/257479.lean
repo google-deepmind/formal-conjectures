@@ -74,25 +74,23 @@ theorem isKissingConfig_1_2 : IsKissingConfig 1 2 := by
 
 /- ## Certified kissing configuration lower bounds -/
 
-set_option linter.style.formal_proof_palomar false in
 /-- **Dimension 11 kissing configuration ($K(11) \ge 604$):** there exists a kissing configuration
 of $604$ unit vectors in $\mathbb{R}^{11}$ (improving on $593$), verified in exact
 $\mathbb{Z}[\sqrt{2}]$ arithmetic and embedded into `EuclideanSpace ℝ (Fin 11)`.
 See [BK26] and [Su26]. -/
 @[category research solved, AMS 5 52,
   formal_proof using lean4 at
-    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/Kissing.lean#L73"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000096&version=1"]
 theorem kissing_11_ge_604 : IsKissingConfig 11 604 := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- **Dimension 13 rational kissing configuration ($1146 > 1130$):** there exists a kissing
 configuration of $1146$ unit vectors in $\mathbb{R}^{13}$ obtained from the PackingStar
 rational spherical code (improving on the $1130$-point rational code; the best general bound
 in dimension 13 is $1154$). See [Ma26] and [Su26]. -/
 @[category research solved, AMS 5 52,
   formal_proof using lean4 at
-    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/Kissing.lean#L127"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000096&version=1"]
 theorem kissing_13_ge_1146 : IsKissingConfig 13 1146 := by
   sorry
 
