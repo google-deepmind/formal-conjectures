@@ -43,7 +43,7 @@ Riemann Hypothesis is proved [Al26].
 -/
 @[category research solved, question, AMS 11, formal_proof using lean4 at
   "https://github.com/lixiang90/jsp-818-prime-primitive-roots/blob/14d4d3f883461bc11b6251bf23402ddc891e82ad/PrimePrimitiveRoot.lean#L10-L13"]
-theorem erdos_985 : ∀ᵉ (p : ℕ) (hp_prime : p.Prime) (hp_nontrivial : p ≠ 2),
+theorem erdos_985 : ∀ p : ℕ, ∀ hp_prime : p.Prime, ∀ hp_nontrivial : p ≠ 2,
     ∃ q, q.Prime ∧ q < p ∧ orderOf (q : ZMod p) = p - 1 := by
   sorry
 

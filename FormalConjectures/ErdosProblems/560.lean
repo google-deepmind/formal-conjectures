@@ -65,7 +65,9 @@ theorem erdos_560 : erdos_560.answer = (fun n : ℕ ↦ r̂(n)) := by
 The lower bound (which holds for $n\geq 6$) was proved by Erdős and Rousseau [ErRo93]:
 $$\frac{1}{60}n^22^n<\hat{R}(K_{n,n}).$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000084"]
 theorem erdos_560.variants.lower_bound :
     ∀ (n : ℕ), 6 ≤ n → (1 / 60 : ℝ) * (n : ℝ) ^ 2 * 2 ^ n < r̂(n) := by
   sorry
@@ -76,7 +78,9 @@ and Rödl [NeRo78]:
 $$\hat{R}(K_{n,n})<\frac{3}{2}n^32^n.$$
 We require $n\geq 1$ because the strict inequality fails for the empty graph.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000084"]
 theorem erdos_560.variants.upper_bound :
     ∀ (n : ℕ), 1 ≤ n → (r̂(n) : ℝ) < (3 / 2 : ℝ) * (n : ℝ) ^ 3 * 2 ^ n := by
   sorry

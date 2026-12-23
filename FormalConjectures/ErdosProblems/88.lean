@@ -63,7 +63,8 @@ Erdős and McKay proved the statement of `erdos_88` with $\delta n^2$ replaced b
 $\delta (\log n)^2$. Since $(\log n)^2 \leq n^2$, this weaker bound also follows from
 `erdos_88`.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000071"]
 theorem erdos_88.variants.erdos_mckay :
     ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ), ∀ n : ℕ, ∀ G : SimpleGraph (Fin n),
       (G.cliqueNum : ℝ) < ε * Real.log n → (G.indepNum : ℝ) < ε * Real.log n →

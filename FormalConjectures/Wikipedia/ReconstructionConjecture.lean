@@ -100,7 +100,8 @@ theorem reconstruction_conjecture {V W : Type} [Fintype V] [Fintype W]
 Every tree on at least three vertices is determined up to isomorphism by its deck of
 vertex-deleted subgraphs.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000053"]
 theorem reconstruction_conjecture.variants.tree {V W : Type} [Fintype V] [Fintype W]
     (hV : 3 ≤ Fintype.card V) (G : SimpleGraph V) (H : SimpleGraph W)
     (hc : G.Connected) (ha : G.IsAcyclic) (h : Hypomorphic G H) : Nonempty (G ≃g H) := by

@@ -89,7 +89,9 @@ theorem erdos_785 :
 Danzer [Da64] proved that exact additive complements exist (Hanani had earlier conjectured they
 do not exist, as reported in [Er57] and [Er61]).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000059"]
 theorem erdos_785.variants.danzer :
     ∃ A B : Set ℕ, A.Infinite ∧ B.Infinite ∧ 0 ∉ A ∧ 0 ∉ B ∧ IsExactAdditiveComplement A B := by
   sorry
@@ -101,7 +103,8 @@ $$A(x)B(x) - x \ge c \min(A(x), B(x))$$
 for some $c > 0$ and all sufficiently large $x$, follows as a later consequence of Chen and Fang
 [ChFa15, Theorem 0.2] (for instance, taking $M = 2$).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem erdos_785.variants.sarkozy_szemeredi (A B : Set ℕ) (hA : A.Infinite) (hB : B.Infinite)
     (hA₀ : 0 ∉ A) (hB₀ : 0 ∉ B) (h : IsExactAdditiveComplement A B) :
     ∃ c > (0 : ℝ), ∀ᶠ x : ℕ in atTop,
@@ -115,7 +118,8 @@ $$A(x)B(x) - x \ge \min(A(x), B(x))^M$$
 for all sufficiently large $x$. In particular $A(x)B(x)-x\ll A(x)^c$ cannot hold for any constant
 $c>0$ when $A$ is the sparser of the two sets.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem erdos_785.variants.chen_fang (A B : Set ℕ) (hA : A.Infinite) (hB : B.Infinite)
     (hA₀ : 0 ∉ A) (hB₀ : 0 ∉ B) (h : IsExactAdditiveComplement A B) (M : ℝ) (hM : 1 < M) :
     ∀ᶠ x : ℕ in atTop,
@@ -127,7 +131,8 @@ theorem erdos_785.variants.chen_fang (A B : Set ℕ) (hA : A.Infinite) (hB : B.I
 Narkiewicz [Na59] proved that, under the given assumptions (and perhaps swapping $A$ and $B$)
 we must have $A(2x)/A(x)\to 1$ and $B(2x)/B(x)\to 2$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem erdos_785.variants.narkiewicz (A B : Set ℕ) (hA : A.Infinite) (hB : B.Infinite)
     (hA₀ : 0 ∉ A) (hB₀ : 0 ∉ B) (h : IsExactAdditiveComplement A B) :
     (Tendsto (fun x : ℕ => (counting A (2 * x) : ℝ) / (counting A x : ℝ)) atTop (𝓝 1) ∧
@@ -142,7 +147,8 @@ Ruzsa [Ru17] has constructed, for any function $w(x)\to \infty$, such a pair of 
 $$A(x)B(x)-x<w(x)$$
 for infinitely many $x$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem erdos_785.variants.ruzsa_upper_bound (w : ℕ → ℝ) (hw : Tendsto w atTop atTop) :
     ∃ A B : Set ℕ, A.Infinite ∧ B.Infinite ∧ 0 ∉ A ∧ 0 ∉ B ∧ IsExactAdditiveComplement A B ∧
       ∃ᶠ x : ℕ in atTop, (counting A x * counting B x : ℝ) - (x : ℝ) < w x := by
@@ -154,7 +160,8 @@ conditions in the problem, and $A$ is the sparser set with $A(2x)/A(x) \to 1$ (w
 possibly swapping the roles of $A$ and $B$ by Narkiewicz's theorem), then
 $$A(x)B(x)-x > (1-o(1))\frac{a^*(x)}{A(x)}.$$
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem erdos_785.variants.ruzsa_lower_bound (A B : Set ℕ) (hA : A.Infinite) (hB : B.Infinite)
     (hA₀ : 0 ∉ A) (hB₀ : 0 ∉ B) (h : IsExactAdditiveComplement A B)
     (hsmall : Tendsto (fun x : ℕ => (counting A (2 * x) : ℝ) / (counting A x : ℝ)) atTop (𝓝 1)) :
@@ -193,7 +200,9 @@ This is sharp, as Chen and Fang [ChFa11] also proved that there exist such $A$ a
 $$\limsup_{x\to \infty}\frac{A(x)B(x)}{x}=\frac{3}{2}$$
 for which $A(x)B(x)-x=1$ for infinitely many $x$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000059"]
 theorem erdos_785.variants.chen_fang_sharp :
     ∃ A B : Set ℕ, A.Infinite ∧ B.Infinite ∧ 0 ∉ A ∧ 0 ∉ B ∧ IsAdditiveComplement A B ∧
       limsup (fun x : ℕ => ((counting A x * counting B x : ℝ) / (x : ℝ) : EReal)) atTop

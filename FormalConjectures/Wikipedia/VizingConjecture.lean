@@ -61,7 +61,8 @@ up to a factor of $2$.
 
 *Reference:* [ClSu00].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000005"]
 theorem vizing_conjecture.variants.clark_suen
     {α β : Type} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
     (G : SimpleGraph α) (H : SimpleGraph β) :
@@ -77,7 +78,8 @@ $\gamma(G \,\square\, H) \ge \tfrac12\,\gamma(G)\,\gamma(H) +
 
 *Reference:* [SuTa12].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000005"]
 theorem vizing_conjecture.variants.suen_tarr
     {α β : Type} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
     (G : SimpleGraph α) (H : SimpleGraph β) :
