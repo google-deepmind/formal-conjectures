@@ -244,7 +244,7 @@ theorem toSquare_maps :
     fin_cases i <;>
     · simp [projMap, homImage, homogenize, toSquare, pt, Matrix.mulVec, dotProduct,
         Fin.sum_univ_three, Fin.snoc]
-      try norm_num
+      iterate norm_num
 
 @[category test, AMS 51 52]
 theorem image_eq : triangleWithInterior.image (projMap toSquare) = unitSquare := by
@@ -271,7 +271,7 @@ theorem defined : ∀ x ∈ triangleWithInterior, homImage toSquare x (Fin.last 
   simp only [triangleWithInterior, Finset.mem_insert, Finset.mem_singleton] at hx
   rcases hx with rfl | rfl | rfl | rfl <;>
     simp [homImage, homogenize, toSquare, pt, Matrix.mulVec, dotProduct, Fin.sum_univ_three,
-      Fin.snoc] <;> try norm_num
+      Fin.snoc] <;> norm_num
 
 @[category test, AMS 51 52]
 theorem det_ne : toSquare.det ≠ 0 := by
