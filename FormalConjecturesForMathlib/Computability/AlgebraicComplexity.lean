@@ -15,6 +15,7 @@ limitations under the License.
 -/
 module
 
+public import FormalConjecturesForMathlib.Computability.ArithmeticCircuit
 public import Mathlib.Algebra.MvPolynomial.Variables
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
@@ -23,9 +24,10 @@ public import Mathlib.LinearAlgebra.Matrix.Permanent
 /-!
 # Algebraic Complexity Classes
 
-This file defines division-free arithmetic circuits, $p$-families of multivariate polynomials,
-Valiant's algebraic complexity classes $\mathsf{VP}_K$ and $\mathsf{VNP}_K$, and the canonical
-determinant and permanent polynomial families.
+This file defines $p$-families of multivariate polynomials, Valiant's algebraic complexity classes
+$\mathsf{VP}_K$ and $\mathsf{VNP}_K$ (using the shared division-free arithmetic circuit model in
+`FormalConjecturesForMathlib.Computability.ArithmeticCircuit`), and the canonical determinant and
+permanent polynomial families.
 
 *References:*
 - Leslie G. Valiant. *Completeness classes in algebra*. STOC 1979, pp. 249–261.
@@ -40,164 +42,6 @@ determinant and permanent polynomial families.
 @[expose] public section
 
 namespace ComplexityTheory
-
-/- ## Division-free arithmetic circuits -/
-
-namespace ArithmeticCircuit
-
-/-- A single gate at topological index `k` of a division-free arithmetic circuit over `R` with
-input variables indexed by `σ`. Binary addition and multiplication gates refer only to strictly
-earlier gates in `Fin k`, ensuring acyclicity by construction. -/
-inductive Gate (σ R : Type*) (k : ℕ) where
-  /-- An input indeterminate `X v`. -/
-  | input (v : σ)
-  /-- A constant leaf `r ∈ R`. -/
-  | const (r : R)
-  /-- Addition of two strictly earlier gates. -/
-  | add (i j : Fin k)
-  /-- Multiplication of two strictly earlier gates. -/
-  | mul (i j : Fin k)
-
-end ArithmeticCircuit
-
-/-- A division-free arithmetic circuit (straight-line program) over `R` with input variables
-indexed by `σ`. Gates are listed in topological order in `Fin numGates`, with unrestricted fan-out
-and designated output gate `output`. -/
-structure ArithmeticCircuit (σ R : Type*) where
-  /-- Total number of gates (including input and constant leaves). -/
-  numGates : ℕ
-  /-- The gate specification at each topological index `k`. -/
-  gates : (k : Fin numGates) → ArithmeticCircuit.Gate σ R k.val
-  /-- The designated output gate. -/
-  output : Fin numGates
-
-namespace ArithmeticCircuit
-
-/-- Evaluate gate `k` of an arithmetic circuit `C` in a semiring `A`, given a variable assignment
-`v : σ → A` and a constant interpretation `c : R → A`. -/
-def evalGate {σ R A : Type*} [Semiring A] (v : σ → A) (c : R → A)
-    (C : ArithmeticCircuit σ R) (k : ℕ) (hk : k < C.numGates) : A :=
-  match C.gates ⟨k, hk⟩ with
-  | .input x => v x
-  | .const r => c r
-  | .add i j =>
-    evalGate v c C i.val (lt_trans i.isLt hk) + evalGate v c C j.val (lt_trans j.isLt hk)
-  | .mul i j =>
-    evalGate v c C i.val (lt_trans i.isLt hk) * evalGate v c C j.val (lt_trans j.isLt hk)
-termination_by k
-
-/-- Unfolding equation for `ArithmeticCircuit.evalGate`. -/
-theorem evalGate_eq {σ R A : Type*} [Semiring A] (v : σ → A) (c : R → A)
-    (C : ArithmeticCircuit σ R) (k : ℕ) (hk : k < C.numGates) :
-    C.evalGate v c k hk =
-      match C.gates ⟨k, hk⟩ with
-      | .input x => v x
-      | .const r => c r
-      | .add i j =>
-        C.evalGate v c i.val (lt_trans i.isLt hk) + C.evalGate v c j.val (lt_trans j.isLt hk)
-      | .mul i j =>
-        C.evalGate v c i.val (lt_trans i.isLt hk) * C.evalGate v c j.val (lt_trans j.isLt hk) := by
-  conv_lhs => unfold evalGate
-
-/-- Evaluate an arithmetic circuit `C` in a semiring `A`. -/
-def eval {σ R A : Type*} [Semiring A] (v : σ → A) (c : R → A)
-    (C : ArithmeticCircuit σ R) : A :=
-  C.evalGate v c C.output.val C.output.isLt
-
-/-- The formal multivariate polynomial in `MvPolynomial σ R` computed by `C`. -/
-noncomputable def toMvPolynomial {σ R : Type*} [CommSemiring R]
-    (C : ArithmeticCircuit σ R) : MvPolynomial σ R :=
-  C.eval MvPolynomial.X MvPolynomial.C
-
-/-- Circuit gate evaluation commutes with semiring homomorphisms. -/
-theorem evalGate_map {σ R A B : Type*} [Semiring A] [Semiring B] (φ : A →+* B)
-    (v : σ → A) (c : R → A) (C : ArithmeticCircuit σ R) (k : ℕ) (hk : k < C.numGates) :
-    φ (C.evalGate v c k hk) = C.evalGate (φ ∘ v) (φ ∘ c) k hk := by
-  induction k using Nat.strong_induction_on with
-  | ind k ih =>
-    rw [evalGate_eq, evalGate_eq]
-    cases hg : C.gates ⟨k, hk⟩ with
-    | input x => rfl
-    | const r => rfl
-    | add i j =>
-      simp only [map_add, ih i.val i.isLt (lt_trans i.isLt hk),
-        ih j.val j.isLt (lt_trans j.isLt hk)]
-    | mul i j =>
-      simp only [map_mul, ih i.val i.isLt (lt_trans i.isLt hk),
-        ih j.val j.isLt (lt_trans j.isLt hk)]
-
-/-- Circuit evaluation commutes with semiring homomorphisms. -/
-theorem eval_map {σ R A B : Type*} [Semiring A] [Semiring B] (φ : A →+* B)
-    (v : σ → A) (c : R → A) (C : ArithmeticCircuit σ R) :
-    φ (C.eval v c) = C.eval (φ ∘ v) (φ ∘ c) :=
-  C.evalGate_map φ v c C.output.val C.output.isLt
-
-/-- Evaluating the formal polynomial `C.toMvPolynomial` at `v` agrees with evaluating `C` at `v`. -/
-theorem eval_toMvPolynomial {σ R : Type*} [CommSemiring R]
-    (C : ArithmeticCircuit σ R) (v : σ → R) :
-    MvPolynomial.eval v C.toMvPolynomial = C.eval v id := by
-  have hv : (MvPolynomial.eval v ∘ MvPolynomial.X) = v := funext MvPolynomial.eval_X
-  have hc : (MvPolynomial.eval v ∘ MvPolynomial.C) = id := funext MvPolynomial.eval_C
-  rw [toMvPolynomial, C.eval_map (MvPolynomial.eval v), hv, hc]
-
-/-- A 1-gate circuit computing a constant `r : R`. -/
-def const {σ R : Type*} (r : R) : ArithmeticCircuit σ R where
-  numGates := 1
-  gates _ := .const r
-  output := ⟨0, Nat.zero_lt_one⟩
-
-@[simp]
-theorem toMvPolynomial_const {σ R : Type*} [CommSemiring R] (r : R) :
-    (ArithmeticCircuit.const (σ := σ) r).toMvPolynomial = MvPolynomial.C r := by
-  rw [toMvPolynomial, eval, evalGate_eq]
-  rfl
-
-/-- A 1-gate circuit computing an input indeterminate `X x`. -/
-def input {σ R : Type*} (x : σ) : ArithmeticCircuit σ R where
-  numGates := 1
-  gates _ := .input x
-  output := ⟨0, Nat.zero_lt_one⟩
-
-@[simp]
-theorem toMvPolynomial_input {σ R : Type*} [CommSemiring R] (x : σ) :
-    (ArithmeticCircuit.input (R := R) x).toMvPolynomial = MvPolynomial.X x := by
-  rw [toMvPolynomial, eval, evalGate_eq]
-  rfl
-
-/-- Gate `j` of the repeated-squaring circuit: input `0` at `j = 0`, and squaring gate `j - 1`
-for `j > 0`. -/
-def repeatedSquaringGate (R : Type*) : (j : ℕ) → Gate ℕ R j
-  | 0 => .input 0
-  | m + 1 => .mul ⟨m, Nat.lt_succ_self m⟩ ⟨m, Nat.lt_succ_self m⟩
-
-/-- A `(k + 1)`-gate repeated-squaring circuit computing $X_0^{2^k}$, demonstrating gate sharing
-(unrestricted fan-out) and exponential degree growth in linear circuit size. -/
-def repeatedSquaring (R : Type*) (k : ℕ) : ArithmeticCircuit ℕ R where
-  numGates := k + 1
-  gates g := repeatedSquaringGate R g.1
-  output := ⟨k, Nat.lt_succ_self k⟩
-
-theorem evalGate_repeatedSquaring {R : Type*} [CommSemiring R] (k j : ℕ)
-    (hj : j < (repeatedSquaring R k).numGates) :
-    (repeatedSquaring R k).evalGate MvPolynomial.X MvPolynomial.C j hj =
-      (MvPolynomial.X 0 : MvPolynomial ℕ R) ^ (2 ^ j) := by
-  induction j with
-  | zero =>
-    rw [evalGate_eq]
-    change (MvPolynomial.X 0 : MvPolynomial ℕ R) = _
-    simp
-  | succ m ih =>
-    have hm : m < (repeatedSquaring R k).numGates := Nat.lt_of_succ_lt hj
-    rw [evalGate_eq]
-    change (repeatedSquaring R k).evalGate MvPolynomial.X MvPolynomial.C m hm *
-        (repeatedSquaring R k).evalGate MvPolynomial.X MvPolynomial.C m hm = _
-    rw [ih hm, pow_succ, pow_mul, sq]
-
-theorem toMvPolynomial_repeatedSquaring {R : Type*} [CommSemiring R] (k : ℕ) :
-    (repeatedSquaring R k).toMvPolynomial = (MvPolynomial.X 0 : MvPolynomial ℕ R) ^ (2 ^ k) :=
-  evalGate_repeatedSquaring k k (Nat.lt_succ_self k)
-
-end ArithmeticCircuit
 
 /- ## Polynomial families and Valiant's classes VP and VNP -/
 
@@ -219,7 +63,8 @@ computable by division-free arithmetic circuits of polynomially bounded size. -/
 def VP (K : Type*) [Field K] : AlgebraicComplexityClass K :=
   { f | IsPFamily f ∧
     ∃ p : Polynomial ℕ, ∀ n,
-      ∃ C : ArithmeticCircuit ℕ K, C.numGates ≤ p.eval n ∧ C.toMvPolynomial = f n }
+      ∃ c : ArithmeticCircuit.Program ℕ K,
+        c.length ≤ p.eval n ∧ ArithmeticCircuit.polynomial c = some (f n) }
 
 /-- Auxiliary substitution used to define $\mathsf{VNP}_K$: preserves the first `v` variables
 $X_0, \dots, X_{v-1}$, substitutes the Boolean assignment $e \in \{0, 1\}^m$ into
@@ -505,42 +350,14 @@ theorem permanentFamily_eq_determinantFamily_of_two_eq_zero {K : Type*} [CommRin
   | inl h => simp [h]
   | inr h => simp [h, hneg]
 
-/-- Gate specification for the explicit 7-gate circuit computing the $2 \times 2$ permanent. -/
-def permanentTwoGate (K : Type*) : (k : ℕ) → ArithmeticCircuit.Gate ℕ K k
-  | 0 => .input 0
-  | 1 => .input 1
-  | 2 => .input 2
-  | 3 => .input 3
-  | 4 => .mul ⟨0, by decide⟩ ⟨3, by decide⟩
-  | 5 => .mul ⟨1, by decide⟩ ⟨2, by decide⟩
-  | _ + 6 => .add ⟨4, by omega⟩ ⟨5, by omega⟩
-
 /-- An explicit 7-gate arithmetic circuit computing the $2 \times 2$ permanent
 $X_0 X_3 + X_1 X_2$. -/
-def permanentTwoCircuit (K : Type*) : ArithmeticCircuit ℕ K where
-  numGates := 7
-  gates k := permanentTwoGate K k.val
-  output := ⟨6, by decide⟩
+def permanentTwoProgram (K : Type*) : ArithmeticCircuit.Program ℕ K :=
+  [.input 0, .input 1, .input 2, .input 3, .mul 0 3, .mul 1 2, .add 4 5]
 
-theorem toMvPolynomial_permanentTwoCircuit (K : Type*) [CommSemiring K] :
-    (permanentTwoCircuit K).toMvPolynomial = permanentFamily K 2 := by
-  have h0 : 0 < (permanentTwoCircuit K).numGates := by show 0 < 7; decide
-  have h1 : 1 < (permanentTwoCircuit K).numGates := by show 1 < 7; decide
-  have h2 : 2 < (permanentTwoCircuit K).numGates := by show 2 < 7; decide
-  have h3 : 3 < (permanentTwoCircuit K).numGates := by show 3 < 7; decide
-  have h4 : 4 < (permanentTwoCircuit K).numGates := by show 4 < 7; decide
-  have h5 : 5 < (permanentTwoCircuit K).numGates := by show 5 < 7; decide
-  rw [permanentFamily_two, ArithmeticCircuit.toMvPolynomial, ArithmeticCircuit.eval]
-  rw [ArithmeticCircuit.evalGate_eq]
-  change (permanentTwoCircuit K).evalGate MvPolynomial.X MvPolynomial.C 4 h4 +
-      (permanentTwoCircuit K).evalGate MvPolynomial.X MvPolynomial.C 5 h5 = _
-  rw [ArithmeticCircuit.evalGate_eq, ArithmeticCircuit.evalGate_eq]
-  change (permanentTwoCircuit K).evalGate MvPolynomial.X MvPolynomial.C 0 h0 *
-      (permanentTwoCircuit K).evalGate MvPolynomial.X MvPolynomial.C 3 h3 +
-      (permanentTwoCircuit K).evalGate MvPolynomial.X MvPolynomial.C 1 h1 *
-      (permanentTwoCircuit K).evalGate MvPolynomial.X MvPolynomial.C 2 h2 = _
-  rw [ArithmeticCircuit.evalGate_eq, ArithmeticCircuit.evalGate_eq,
-    ArithmeticCircuit.evalGate_eq, ArithmeticCircuit.evalGate_eq]
-  rfl
+theorem polynomial_permanentTwoProgram (K : Type*) [CommRing K] :
+    ArithmeticCircuit.polynomial (permanentTwoProgram K) = some (permanentFamily K 2) := by
+  simp [permanentTwoProgram, permanentFamily_two, ArithmeticCircuit.polynomial,
+    ArithmeticCircuit.run, ArithmeticCircuit.evalFrom, ArithmeticCircuit.Gate.eval]
 
 end ComplexityTheory
