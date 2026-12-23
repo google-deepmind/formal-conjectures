@@ -27,8 +27,10 @@ non-overlapping triangles formed by an arrangement of $k$ lines in the plane.
 A triangle of an arrangement is a bounded triangular region whose three sides lie on three lines
 of the arrangement and whose interior is not crossed by any other line of the arrangement.
 
-Tamura proved $N(k) \leq \lfloor k(k-2)/3 \rfloor$, and Clément and Bader showed that this
-bound cannot be reached when $k \equiv 0, 2 \pmod 6$. The exact value of $N(k)$ is known for
+Tamura proved $N(k) \leq \lfloor k(k-2)/3 \rfloor$ for $k \ge 3$. Clément and Bader proposed
+that this bound cannot be reached when $k \equiv 0, 2 \pmod 6$, but their argument has a gap for
+arrangements with multiple intersection points, so this improvement is still regarded as
+conjectural for unrestricted arrangements. The exact value of $N(k)$ is known for
 $k \leq 13$ and for several larger values, but is open in general.
 
 *References:*
