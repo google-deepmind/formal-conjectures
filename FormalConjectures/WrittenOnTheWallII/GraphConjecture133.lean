@@ -20,8 +20,13 @@ public import FormalConjecturesUtil
 /-!
 # Written on the Wall II - Conjecture 133
 
-*Reference:*
-[E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
+*References:*
+- [DeLaVina] [E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
+- [Ch26] Y. Chen, *Formalized Results on Written on the Wall II, Erdős Problems 561 and 719,
+  Tree Hitting-Time Asymmetry, and OEIS A217785 in Lean 4*,
+  [yingchen066/lhd-extremal-graphs-lean](https://github.com/yingchen066/lhd-extremal-graphs-lean)
+  (2026), registered as
+  [PALOMAR-2026-12-04-000016](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016).
 -/
 
 @[expose] public section
@@ -46,6 +51,68 @@ neighbourhoods, and $cC_4(G)$ is the $C_4$-free characteristic function
 -/
 @[category research open, AMS 5]
 theorem conjecture133 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected) :
+    let rad := G.radius.toNat
+    let hasC4 := ∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
+      G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a
+    let cC4 : ℕ := if hasC4 then 0 else 1
+    (rad : ℝ) + l G ^ cC4 ≤ (path G : ℝ) := by
+  sorry
+
+/--
+The $C_4$-containing ($cC_4(G) = 0$) branch of WOWII Conjecture 133 holds unconditionally for
+every nontrivial finite connected graph $G$ via shortest-walk induced paths [Ch26].
+-/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
+theorem conjecture133.variants.hasC4 (G : SimpleGraph α) [DecidableRel G.Adj]
+    (h : G.Connected)
+    (hC4 : ∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
+      G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a) :
+    let rad := G.radius.toNat
+    let hasC4 := ∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
+      G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a
+    let cC4 : ℕ := if hasC4 then 0 else 1
+    (rad : ℝ) + l G ^ cC4 ≤ (path G : ℝ) := by
+  sorry
+
+/--
+In the $C_4$-free ($cC_4(G) = 1$) branch of WOWII Conjecture 133, the conjectured lower-bound
+term $l(G)$ satisfies the sharp global upper bound
+$n \, l(G)(l(G) - 1) \le n(n - 1) - 2|E(G)|$ (attained on $K_2$, $K_3$, $C_5$, and the Petersen
+graph) [Ch26].
+-/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
+theorem conjecture133.variants.c4Free_sos_bound {β : Type*} [Fintype β] [DecidableEq β]
+    (G : SimpleGraph β) [DecidableRel G.Adj]
+    (h_noC4 : ¬ ∃ a b c d : β, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
+      G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a) :
+    let n : ℝ := Fintype.card β
+    n * l G * (l G - 1) ≤ n * (n - 1) - 2 * (G.edgeFinset.card : ℝ) := by
+  sorry
+
+/--
+WOWII Conjecture 133 holds unconditionally for all nontrivial finite connected graphs of radius at
+most $1$ [Ch26].
+-/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
+theorem conjecture133.variants.radius_le_one (G : SimpleGraph α) [DecidableRel G.Adj]
+    (h : G.Connected) (hrad : G.radius.toNat ≤ 1) :
+    let rad := G.radius.toNat
+    let hasC4 := ∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
+      G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a
+    let cC4 : ℕ := if hasC4 then 0 else 1
+    (rad : ℝ) + l G ^ cC4 ≤ (path G : ℝ) := by
+  sorry
+
+/--
+WOWII Conjecture 133 holds unconditionally for all nontrivial finite trees [Ch26].
+-/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1"]
+theorem conjecture133.variants.isTree (G : SimpleGraph α) [DecidableRel G.Adj]
+    (hT : G.IsTree) :
     let rad := G.radius.toNat
     let hasC4 := ∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
       G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a
