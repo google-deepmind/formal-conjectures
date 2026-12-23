@@ -62,7 +62,8 @@ theorem erdos_977 :
   sorry
 
 /-- Schinzel [Sc62] proved that $P(2^n-1)>2n$ for $n>12$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000057"]
 theorem erdos_977.variants.schinzel :
     ∀ n : ℕ, 12 < n → 2 * n < Nat.maxPrimeFac (2 ^ n - 1) := by
   sorry

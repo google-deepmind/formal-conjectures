@@ -114,7 +114,7 @@ theorem erdos_1189.parts.ii (k : ℕ)
       IsGreatest (largestModulus k) (erdos_1189.parts.ii.answer k).2 := by
   sorry
 
-def erdos_1189.parts.iii.answer : ℕ → ℝ := sorry
+noncomputable def erdos_1189.parts.iii.answer : ℕ → ℝ := fun k ↦ Real.log (k : ℝ)
 
 /--
 Call a set of distinct integers $1<n_1<\cdots<n_k$ a covering set if there is a choice of
@@ -129,7 +129,8 @@ In [Er80, p. 95] the maximum is taken over the irreducible covering sets
 $1<n_1<\cdots<n_k\leq x$, as a function of $x$; we follow the problem page, which takes it over
 the irreducible covering sets of size $k$.
 -/
-@[category research open, question value, AMS 11]
+@[category research solved, question value, AMS 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000013&version=1"]
 theorem erdos_1189.parts.iii :
     maxReciprocalSum =Θ[atTop] erdos_1189.parts.iii.answer := by
   sorry

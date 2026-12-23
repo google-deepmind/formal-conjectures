@@ -101,7 +101,8 @@ theorem erdos_1208.variants.planar_exponent :
 The integer grid gives $F_d(n) \ll n^{1/d}$ for $d \geq 2$
 [erdosproblems.com/1208].
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000057"]
 theorem erdos_1208.upper_bound (d : ℕ) (hd : 2 ≤ d) :
     (fun n => (F d n : ℝ)) =O[atTop] fun n => (n : ℝ) ^ ((1 : ℝ) / (d : ℝ)) := by
   sorry
@@ -132,7 +133,8 @@ theorem erdos_1208.lower_bound (d : ℕ) (hd : 2 ≤ d) :
 /--
 Clemen, Führer and Roche-Newton [CFR26, Theorem 1] proved $F_2(n) \gg n^{1/3}$.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000068"]
 theorem erdos_1208.lower_bound_plane :
     (fun n : ℕ => (n : ℝ) ^ ((1 : ℝ) / 3)) =O[atTop] fun n => (F 2 n : ℝ) := by
   sorry
@@ -141,7 +143,8 @@ theorem erdos_1208.lower_bound_plane :
 The planar grid construction gives
 $F_2(n) \ll n^{1/2} / (\log n)^{1/4}$ [erdosproblems.com/1208].
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000057"]
 theorem erdos_1208.upper_bound_plane :
     (fun n => (F 2 n : ℝ)) =O[atTop]
       fun n => (n : ℝ) ^ ((1 : ℝ) / 2) / (Real.log (n : ℝ)) ^ ((1 : ℝ) / 4) := by
