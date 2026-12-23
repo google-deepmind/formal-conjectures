@@ -18,33 +18,29 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# The Kawaguchi--Silverman conjecture
+# The Kawaguchi–Silverman conjecture for dominant rational self-maps of $\mathbb{P}^N$
 
-Let $X$ be a smooth projective variety over $\overline{\mathbb{Q}}$, and let $f : X \to X$ be a
-surjective morphism. Fix an ample divisor $H$ and a logarithmic Weil height $h_H$. The first
-dynamical degree is
-$$\lambda_1(f) = \lim_{n \to \infty} \deg_H(f^n)^{1/n}.$$
-The arithmetic degree of a point $P$ is
-$$\alpha_f(P) = \lim_{n \to \infty} h_H^+(f^n(P))^{1/n},$$
-where $h_H^+ = \max(1, h_H)$, provided the limit exists. For morphisms the limit exists.
+Let $f : \mathbb{P}^N \dashrightarrow \mathbb{P}^N$ ($N \ge 2$) be a dominant rational self-map
+defined over $\mathbb{Q}$, represented by a coprime tuple of homogeneous polynomials
+$F = (F_0, \dots, F_N) \in \mathbb{Q}[x_0, \dots, x_N]^{N+1}$ of common degree $d \ge 1$.
+The first dynamical degree is
+$$\lambda_1(f) = \lim_{n \to \infty} \deg(f^n)^{1/n},$$
+where $\deg(f^n)$ is the degree of the reduced homogeneous representation of the $n$-th iterate
+$f^n$. For a rational point $P \in \mathbb{P}^N(\mathbb{Q})$ whose forward orbit avoids the
+indeterminacy locus, the arithmetic degree is
+$$\alpha_f(P) = \lim_{n \to \infty} h^+(f^n(P))^{1/n},$$
+where $h$ is the standard logarithmic Weil height on $\mathbb{P}^N(\mathbb{Q})$ and
+$h^+ = \max(1, h)$.
 
-The Kawaguchi--Silverman conjecture asserts that if the forward orbit of $P$ is Zariski dense in
-$X$, then $\alpha_f(P) = \lambda_1(f)$. The original 2016 conjecture also asked that the arithmetic
-degree exist, be an algebraic integer, and take only finitely many values. Lesieutre and Satriano
-disproved the finiteness and algebraicity claims for rational maps. The equality
-$\alpha_f(P) = \lambda_1(f)$ for Zariski-dense orbits remains open, including for surjective
-morphisms. It is known for polarized endomorphisms, for surfaces, and for several further classes.
-Song, Xie and Yang proved it for surjective endomorphisms with $\lambda_1(f) > \lambda_2(f)$.
+The Kawaguchi–Silverman conjecture ([KS16, Conjecture 6(d)]; [Mat26, Conjecture 2.10]) asserts
+that if the forward orbit of $P$ is Zariski dense in $\mathbb{P}^N$, then the arithmetic degree
+$\alpha_f(P)$ exists and equals $\lambda_1(f)$.
 
 *References:*
 - [KS16] S. Kawaguchi and J. H. Silverman, *On the dynamical and arithmetic degrees of rational
-  self-maps of algebraic varieties*, J. Reine Angew. Math. **713** (2016), 21–48.
-- [LS21] J. Lesieutre and M. Satriano, *A rational map with infinitely many points of distinct
-  arithmetic degrees*, Ergodic Theory Dynam. Systems **41** (2021).
-- [SXY25] J. Song, J. Xie and S. Yang, *Arithmetic degrees are cohomological Lyapunov
-  multipliers*, 2025. arXiv:2507.17643.
-- [Mat26] Y. Matsuzawa, *Recent advances on the Kawaguchi--Silverman conjecture*, Simons
-  Symposia, Springer, 2026.
+  self-maps of algebraic varieties*, J. Reine Angew. Math. **713** (2016), 21–48, Conjecture 6(d).
+- [Mat26] Y. Matsuzawa, *Recent advances on the Kawaguchi–Silverman conjecture*, Simons Symposia,
+  Springer, 2026, Definitions 2.3, 2.5 and Conjecture 2.10.
 -/
 
 @[expose] public section
@@ -57,155 +53,124 @@ namespace KawaguchiSilvermanConjecture
 noncomputable def hPlus (h : ℝ) : ℝ :=
   max 1 h
 
-/-- The arithmetic degree of `P` is `α` when $h^+(f^n(P))^{1/n}$ tends to `α`. -/
-def HasArithmeticDegree {X : Type} (h : X → ℝ) (f : X → X) (P : X) (α : ℝ) : Prop :=
-  Tendsto (fun n : ℕ => hPlus (h (f^[n] P)) ^ ((1 : ℝ) / n)) atTop (𝓝 α)
+/-- The arithmetic degree of an orbit sequence `orbit` is `α` when
+$h^+(\mathrm{orbit}(n))^{1/n} \to \alpha$. -/
+def HasArithmeticDegree {X : Type} (h : X → ℝ) (orbit : ℕ → X) (α : ℝ) : Prop :=
+  Tendsto (fun n : ℕ => hPlus (h (orbit n)) ^ ((1 : ℝ) / n)) atTop (𝓝 α)
 
-/-- The first dynamical degree is `δ` when $\deg(f^n)^{1/n}$ tends to `δ`. -/
+/-- The first dynamical degree is `δ` when $\deg(f^n)^{1/n} \to \delta$. -/
 def HasDynamicalDegree (degSeq : ℕ → ℝ) (δ : ℝ) : Prop :=
   Tendsto (fun n : ℕ => degSeq n ^ ((1 : ℝ) / n)) atTop (𝓝 δ)
 
-/-- The forward orbit of `P` is Zariski dense. -/
-def HasZariskiDenseOrbit {X : Type} [TopologicalSpace X] (f : X → X) (P : X) : Prop :=
-  Dense (Set.range fun n : ℕ => f^[n] P)
+/-- A nonzero vector $z \in \mathbb{Z}^{N+1}$ is primitive when the gcd of its entries is $1$. -/
+def IsPrimitiveIntVec {N : ℕ} (z : Fin (N + 1) → ℤ) : Prop :=
+  z ≠ 0 ∧ (Finset.univ.gcd fun i => (z i).natAbs) = 1
 
-/-- Dynamical data of a smooth projective variety over $\overline{\mathbb{Q}}$ with a surjective
-self-morphism, an ample Weil height, and a first dynamical degree. -/
-structure ProjectiveDynamicalSystem where
-  /-- Algebraic points of the variety. -/
-  X : Type
-  /-- The Zariski topology. -/
-  topology : TopologicalSpace X
-  /-- An ample logarithmic Weil height. -/
-  height : X → ℝ
-  /-- A surjective self-morphism. -/
-  map : X → X
-  /-- The degree sequence $\deg_H(f^n)$. -/
-  degreeSeq : ℕ → ℝ
-  /-- The first dynamical degree $\lambda_1(f)$. -/
-  dynamicalDegree : ℝ
-  surjective : Function.Surjective map
-  dynamicalDegree_ge_one : 1 ≤ dynamicalDegree
-  hasDynamicalDegree : HasDynamicalDegree degreeSeq dynamicalDegree
+/-- Standard logarithmic Weil height on nonzero rational homogeneous coordinates
+$v \in \mathbb{Q}^{N+1} \setminus \{0\}$: the logarithm of the $\ell^\infty$-norm of a primitive
+integer scalar multiple of $v$. -/
+noncomputable def projWeilHeight {N : ℕ} (v : Fin (N + 1) → ℚ) : ℝ :=
+  sInf {r : ℝ | ∃ (c : ℚ) (z : Fin (N + 1) → ℤ),
+    c ≠ 0 ∧ IsPrimitiveIntVec z ∧ (∀ i, (z i : ℚ) = c * v i) ∧
+    r = Real.log (Finset.univ.sup' Finset.univ_nonempty fun i => ((z i).natAbs : ℝ))}
 
-/-- A constant at least $1$ has $n$-th roots tending to $1$. -/
+/-- A tuple of homogeneous polynomials in $\mathbb{Q}[x_0, \dots, x_N]$ of common degree `d` is
+reduced (coprime) when its entries share no nonconstant common factor. -/
+def IsReducedHomogeneousTuple {N : ℕ} (d : ℕ)
+    (F : Fin (N + 1) → MvPolynomial (Fin (N + 1)) ℚ) : Prop :=
+  (∀ i, (F i).IsHomogeneous d) ∧
+  (∃ i, F i ≠ 0) ∧
+  (∀ g : MvPolynomial (Fin (N + 1)) ℚ, (∀ i, g ∣ F i) → IsUnit g)
+
+/-- A rational self-map of $\mathbb{P}^N$ over $\mathbb{Q}$ is dominant when no nonzero homogeneous
+polynomial pulls back to zero. -/
+def IsDominantRationalMap {N : ℕ} (F : Fin (N + 1) → MvPolynomial (Fin (N + 1)) ℚ) : Prop :=
+  ∀ (m : ℕ) (g : MvPolynomial (Fin (N + 1)) ℚ),
+    g.IsHomogeneous m → g ≠ 0 → MvPolynomial.bind₁ F g ≠ 0
+
+/-- Raw polynomial composition iterates of a tuple $F = (F_0, \dots, F_N)$. -/
+noncomputable def rawIterate {N : ℕ} (F : Fin (N + 1) → MvPolynomial (Fin (N + 1)) ℚ) :
+    ℕ → (Fin (N + 1) → MvPolynomial (Fin (N + 1)) ℚ)
+  | 0 => fun i => MvPolynomial.X i
+  | n + 1 => fun i => MvPolynomial.bind₁ (rawIterate F n) (F i)
+
+/-- The reduced degree $\deg(f^n)$ of the $n$-th iterate of $F$: the degree of the reduced
+homogeneous tuple obtained after cancelling any common homogeneous factor from `rawIterate F n`. -/
+noncomputable def iterateDegree {N : ℕ} (F : Fin (N + 1) → MvPolynomial (Fin (N + 1)) ℚ) (n : ℕ) :
+    ℕ :=
+  sInf {m : ℕ | ∃ (G : Fin (N + 1) → MvPolynomial (Fin (N + 1)) ℚ)
+    (h : MvPolynomial (Fin (N + 1)) ℚ),
+    h ≠ 0 ∧ IsReducedHomogeneousTuple m G ∧ ∀ i, rawIterate F n i = h * G i}
+
+/-- Coordinatewise forward orbit of a rational homogeneous vector $P \in \mathbb{Q}^{N+1}$ under
+$F$. -/
+noncomputable def rawOrbit {N : ℕ} (F : Fin (N + 1) → MvPolynomial (Fin (N + 1)) ℚ)
+    (P : Fin (N + 1) → ℚ) : ℕ → (Fin (N + 1) → ℚ)
+  | 0 => P
+  | n + 1 => fun i => MvPolynomial.eval (rawOrbit F P n) (F i)
+
+/-- A sequence of projective points in $\mathbb{P}^N(\mathbb{Q})$ is Zariski dense when no nonzero
+homogeneous polynomial over $\mathbb{Q}$ vanishes on all of them. -/
+def IsZariskiDenseOrbit {N : ℕ} (orbit : ℕ → (Fin (N + 1) → ℚ)) : Prop :=
+  ∀ (m : ℕ) (g : MvPolynomial (Fin (N + 1)) ℚ),
+    g.IsHomogeneous m → (∀ n, MvPolynomial.eval (orbit n) g = 0) → g = 0
+
+/-- For any positive constant `c`, $c^{1/n} \to 1$ as $n \to \infty$. -/
 @[category API, AMS 11 37]
 lemma tendsto_const_rpow_inv {c : ℝ} (hc : 0 < c) :
     Tendsto (fun n : ℕ => c ^ ((1 : ℝ) / n)) atTop (𝓝 1) := by
-  have hdiv : Tendsto (fun n : ℕ => (1 : ℝ) / n) atTop (𝓝 0) :=
-    tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop
-  have hlog : Tendsto (fun n : ℕ => Real.log c * ((1 : ℝ) / n)) atTop (𝓝 0) := by
-    simpa using tendsto_const_nhds.mul hdiv
-  have hexp : Tendsto (fun n : ℕ => Real.exp (Real.log c * ((1 : ℝ) / n))) atTop (𝓝 1) := by
-    simpa [Function.comp_def] using (Real.continuous_exp.tendsto 0).comp hlog
-  refine Tendsto.congr' ?_ hexp
-  filter_upwards [eventually_ge_atTop 1] with n hn
-  have hnpos : 0 < (n : ℝ) := by exact_mod_cast hn
-  rw [Real.rpow_def_of_pos hc, div_eq_mul_inv]
+  have h0 : Tendsto (fun n : ℕ => (1 : ℝ) / n) atTop (𝓝 0) :=
+    tendsto_const_div_atTop_nhds_zero_nat 1
+  have hcont : ContinuousAt (fun x : ℝ => c ^ x) 0 :=
+    Real.continuousAt_const_rpow hc.ne'
+  have h := hcont.tendsto.comp h0
+  simpa [Function.comp_def] using h
 
-/-- Truncated heights are at least $1$. -/
+/-- The truncated height is always at least $1$. -/
 @[category test, AMS 11 37]
 theorem hPlus_ge_one (h : ℝ) : 1 ≤ hPlus h :=
-  le_max_left _ _
+  le_max_left 1 h
 
-/-- The identity map has arithmetic degree $1$ at every point. -/
+/-- A constant orbit has arithmetic degree $1$. -/
 @[category test, AMS 11 37]
-theorem hasArithmeticDegree_id {X : Type} (h : X → ℝ) (P : X) :
-    HasArithmeticDegree h id P 1 := by
-  have hc : 0 < hPlus (h P) := lt_of_lt_of_le zero_lt_one (hPlus_ge_one _)
-  simpa [HasArithmeticDegree, Function.iterate_id] using tendsto_const_rpow_inv hc
+theorem hasArithmeticDegree_const {X : Type} (h : X → ℝ) (P : X) :
+    HasArithmeticDegree h (fun _ => P) 1 := by
+  simpa [HasArithmeticDegree] using
+    tendsto_const_rpow_inv (lt_of_lt_of_le zero_lt_one (hPlus_ge_one (h P)))
 
-/-- A preperiodic point has arithmetic degree $1$. -/
-@[category test, AMS 11 37]
-theorem hasArithmeticDegree_preperiodic {X : Type} (h : X → ℝ) (f : X → X) (P : X)
-    (hfin : (Set.range fun n : ℕ => f^[n] P).Finite) :
-    HasArithmeticDegree h f P 1 := by
-  let s : Set ℝ := Set.range fun n : ℕ => hPlus (h (f^[n] P))
-  have hs : s.Finite := by
-    have himage := hfin.image fun Q => hPlus (h Q)
-    convert himage
-    ext x
-    constructor
-    · rintro ⟨n, rfl⟩
-      exact ⟨f^[n] P, ⟨n, rfl⟩, rfl⟩
-    · rintro ⟨Q, ⟨n, rfl⟩, rfl⟩
-      exact ⟨n, rfl⟩
-  let M := sSup s
-  have hM : ∀ n : ℕ, hPlus (h (f^[n] P)) ≤ M := fun n =>
-    le_csSup hs.bddAbove ⟨n, rfl⟩
-  have hM1 : 1 ≤ M := (hPlus_ge_one _).trans (hM 0)
-  have hMpos : 0 < M := lt_of_lt_of_le zero_lt_one hM1
-  have hupper : Tendsto (fun n : ℕ => M ^ ((1 : ℝ) / n)) atTop (𝓝 1) :=
-    tendsto_const_rpow_inv hMpos
-  have hlower : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 1) := tendsto_const_nhds
-  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlower hupper ?_ ?_
-  · filter_upwards [eventually_ge_atTop 1] with n hn
-    have hn0 : 0 ≤ (1 : ℝ) / n := by positivity
-    simpa using Real.rpow_le_rpow (by norm_num) (hPlus_ge_one _) hn0
-  · filter_upwards [eventually_ge_atTop 1] with n hn
-    have hn0 : 0 ≤ (1 : ℝ) / n := by positivity
-    exact Real.rpow_le_rpow (le_trans (by norm_num) (hPlus_ge_one _)) (hM n) hn0
-
-/-- If the height is multiplied by $d \ge 1$ at each step and $h(P) > 0$, the arithmetic degree
-is $d$. This is the polarized case of the conjecture. -/
-@[category test, AMS 11 37]
-theorem hasArithmeticDegree_polarized {X : Type} (h : X → ℝ) (f : X → X) (P : X) {d : ℝ}
-    (hd : 1 ≤ d) (hP : 0 < h P) (hf : ∀ x, h (f x) = d * h x) :
-    HasArithmeticDegree h f P d := by
-  have hd0 : 0 ≤ d := le_trans (by norm_num) hd
-  have hiter : ∀ n : ℕ, h (f^[n] P) = d ^ n * h P := by
-    intro n
-    induction n with
-    | zero => simp
-    | succ n ih =>
-      rw [Function.iterate_succ_apply', hf, ih, pow_succ]
-      ring
-  by_cases hsmall : d = 1 ∧ h P < 1
-  · have hconst : ∀ n : ℕ, hPlus (h (f^[n] P)) = 1 := by
-      intro n
-      have : h (f^[n] P) = h P := by simp [hiter n, hsmall.1]
-      rw [hPlus, this, max_eq_left hsmall.2.le]
-    have hone : HasArithmeticDegree h f P 1 := by
-      simp [HasArithmeticDegree, hconst]
-    simpa [hsmall.1] using hone
-  · have hroot : Tendsto (fun n : ℕ => d * h P ^ ((1 : ℝ) / n)) atTop (𝓝 d) := by
-      simpa using tendsto_const_nhds.mul (tendsto_const_rpow_inv hP)
-    have hge : ∀ᶠ n : ℕ in atTop, 1 ≤ d ^ n * h P := by
-      rcases eq_or_lt_of_le hd with hd1 | hd1
-      · have hP1 : 1 ≤ h P := by
-          contrapose! hsmall
-          exact ⟨hd1.symm, hsmall⟩
-        filter_upwards with n
-        simpa [hd1.symm] using hP1
-      · exact ((tendsto_pow_atTop_atTop_of_one_lt hd1).atTop_mul_const hP).eventually
-          (eventually_ge_atTop 1)
-    refine Tendsto.congr' ?_ hroot
-    filter_upwards [eventually_ge_atTop 1, hge] with n hn hge'
-    have hnpos : (n : ℝ) ≠ 0 := by exact_mod_cast (Nat.succ_le_iff.mp hn).ne'
-    have hplus : hPlus (h (f^[n] P)) = d ^ n * h P := by
-      rw [hPlus, hiter, max_eq_right hge']
-    rw [hplus, Real.mul_rpow (pow_nonneg hd0 n) hP.le, ← Real.rpow_natCast d n,
-      ← Real.rpow_mul hd0, mul_one_div_cancel hnpos, Real.rpow_one]
-
-/-- If $\deg(f^n) = d^n$ with $d \ge 1$, the dynamical degree is $d$. -/
+/-- A pure power degree sequence $d^n$ ($d \ge 1$) has dynamical degree $d$. -/
 @[category test, AMS 11 37]
 theorem hasDynamicalDegree_pow {d : ℝ} (hd : 1 ≤ d) :
-    HasDynamicalDegree (fun n : ℕ => d ^ n) d := by
-  have hd0 : 0 ≤ d := le_trans (by norm_num) hd
-  refine Tendsto.congr' ?_ tendsto_const_nhds
-  filter_upwards [eventually_ge_atTop 1] with n hn
-  have hnpos : (n : ℝ) ≠ 0 := by exact_mod_cast (Nat.succ_le_iff.mp hn).ne'
-  rw [← Real.rpow_natCast d n, ← Real.rpow_mul hd0, mul_one_div_cancel hnpos, Real.rpow_one]
+    HasDynamicalDegree (fun n => d ^ n) d := by
+  have hd0 : 0 ≤ d := le_trans zero_le_one hd
+  have hev : (fun n : ℕ => (d ^ n) ^ ((1 : ℝ) / n)) =ᶠ[atTop] fun _ => d := by
+    filter_upwards [eventually_ge_atTop 1] with n hn
+    have hn0 : (n : ℝ) ≠ 0 := by exact_mod_cast Nat.pos_of_ne_zero (by omega) |>.ne'
+    rw [← Real.rpow_natCast d n, ← Real.rpow_mul hd0]
+    field_simp [hn0]
+    simp
+  exact tendsto_const_nhds.congr' hev.symm
 
 /--
-The Kawaguchi--Silverman conjecture. For a smooth projective variety over $\overline{\mathbb{Q}}$
-and a surjective self-morphism, every point with Zariski-dense forward orbit has arithmetic
-degree equal to the first dynamical degree.
+**The Kawaguchi–Silverman conjecture for dominant rational self-maps of $\mathbb{P}^N$ over
+$\mathbb{Q}$ ([KS16, Conjecture 6(d)]).**
+
+Let $N \ge 2$, and let $F = (F_0, \dots, F_N)$ define a dominant rational self-map
+$f : \mathbb{P}^N \dashrightarrow \mathbb{P}^N$ over $\mathbb{Q}$ of degree $d \ge 1$ with first
+dynamical degree $\lambda_1(f) = \delta$. If $P \in \mathbb{P}^N(\mathbb{Q})$ has a well-defined
+forward orbit (avoiding the indeterminacy locus at every iterate) that is Zariski dense in
+$\mathbb{P}^N$, then the arithmetic degree $\alpha_f(P)$ exists and equals $\delta$.
 -/
 @[category research open, AMS 11 14 37]
-theorem kawaguchi_silverman_conjecture (S : ProjectiveDynamicalSystem) (P : S.X)
-    (hdense : @HasZariskiDenseOrbit S.X S.topology S.map P) :
-    HasArithmeticDegree S.height S.map P S.dynamicalDegree := by
+theorem kawaguchi_silverman_conjecture (N d : ℕ) (hN : 2 ≤ N) (hd : 1 ≤ d)
+    (F : Fin (N + 1) → MvPolynomial (Fin (N + 1)) ℚ)
+    (hred : IsReducedHomogeneousTuple d F)
+    (hdom : IsDominantRationalMap F)
+    (δ : ℝ) (hδ : HasDynamicalDegree (fun n => (iterateDegree F n : ℝ)) δ)
+    (P : Fin (N + 1) → ℚ)
+    (horbit : ∀ n, rawOrbit F P n ≠ 0)
+    (hdense : IsZariskiDenseOrbit (rawOrbit F P)) :
+    HasArithmeticDegree projWeilHeight (rawOrbit F P) δ := by
   sorry
 
 end KawaguchiSilvermanConjecture
