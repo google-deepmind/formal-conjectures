@@ -110,7 +110,8 @@ theorem gaschutz_hasNonInnerAut_of_card_gt_prime
 
 /-- **Abdollahi's Class-$2$ Theorem** (2007): Every non-abelian finite $p$-group $G$ of nilpotency
 class $2$ ($[G, G] \le Z(G)$) admits a non-inner automorphism of exact order $p$. -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000060"]
 theorem abdollahi_class_two_non_inner_order_p
     (p : ℕ) (hp : p.Prime) (G : Type*) [Group G] [Finite G]
     (hG : IsPGroup p G) (hnonab : ¬ ∀ a b : G, a * b = b * a)
