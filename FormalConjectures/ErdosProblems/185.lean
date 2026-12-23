@@ -61,7 +61,9 @@ theorem erdos_185 : (fun n : ℕ => (f3 n : ℝ)) =o[atTop] fun n : ℕ => (3 : 
   sorry
 
 /-- Moser showed that $f_3(n) \gg \frac{3^n}{\sqrt{n}}$. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000053"]
 theorem erdos_185.variants.moser :
     (fun n : ℕ => (3 : ℝ) ^ n / √n) =O[atTop] fun n : ℕ => (f3 n : ℝ) := by
   sorry

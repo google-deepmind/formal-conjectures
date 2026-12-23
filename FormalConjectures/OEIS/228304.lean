@@ -68,7 +68,8 @@ $A(p) \equiv (-1)^{(p-1)/2} \pmod p$.
 
 Proved in [arXiv:2608.11941](https://arxiv.org/abs/2608.11941).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000005"]
 theorem conjecture_1 (p : ℕ) (hp : p.Prime) (hodd : p ≠ 2) :
     let A : Matrix (Fin p) (Fin p) ℤ := fun i j => a (i.val + j.val)
     A.det ≡ (-1 : ℤ) ^ ((p - 1) / 2) [ZMOD p] := by
@@ -80,7 +81,8 @@ $(i,j)$-entry equal to $c(i+j)$ for all $i, j = 0, \dots, p-1$. Then $C(p) \equi
 
 Proved in [arXiv:2608.11941](https://arxiv.org/abs/2608.11941).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000005"]
 theorem conjecture_2 (p : ℕ) (hp : p.Prime) (hodd : p ≠ 2) :
     let C : Matrix (Fin p) (Fin p) ℤ := fun i j => c (i.val + j.val)
     C.det ≡ 1 [ZMOD p] := by

@@ -21,10 +21,16 @@ public import FormalConjecturesUtil
 /-!
 # Approximate lattice closure for stable matchings with switching costs
 
-In §3 of [Stable matchings under relaxed random preferences](https://doi.org/10.1007/s00182-026-01016-x),
-Boris Pittel and Kirill Rudov ask for a probabilistic analogue of the classical lattice of stable
-matchings. The question below uses a balanced market, two uniform draws conditional on the market,
-and a bound on the number of changes needed to repair both pointwise assignments.
+Section 3, third and fourth paragraphs, of Boris Pittel and Kirill Rudov's
+[Stable matchings under relaxed random preferences](https://doi.org/10.1007/s00182-026-01016-x)
+describes the pointwise better-partner operation for classical stable matchings and asks
+for a probabilistic lattice analogue under switching costs.
+
+The question below proposes Hamming repair of the better and worse assignments for two
+independent uniform stable matchings conditional on a balanced market. It uses the cost from
+Figure 5 and note 25 of the [working paper](https://krudov.com/papers/JMP_Kirill_Rudov.pdf#page=26)
+and the fractional repair criterion in
+[issue #7821](https://github.com/google-deepmind/formal-conjectures/issues/7821).
 -/
 
 @[expose] public section
@@ -78,7 +84,7 @@ theorem measurable_conditionalRepairProbability (n : ℕ) (ε δ : ℝ) :
   have hAssignment (M N : PerfectMatching n) (f g : Fin n → Fin n) :
       Measurable (fun (p : Profile n n) i ↦
         if p (false, i, N i) ≤ p (false, i, M i) then f i else g i) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
     exact Measurable.ite (measurableSet_le (measurable_pi_apply _) (measurable_pi_apply _))
       measurable_const measurable_const

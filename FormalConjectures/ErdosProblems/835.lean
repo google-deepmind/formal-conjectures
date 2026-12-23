@@ -52,11 +52,55 @@ colours appear among the $k$-sized subsets of $A$?
 theorem erdos_835 : ∃ k > 2, Property k := by
   sorry
 
+/-- If $|A| = k + 1$, then the vertices of $J(2k, k)$ contained in `A` are strict subsets of `A`,
+there are $k + 1$ of them, and any two of them are adjacent. -/
+@[category API, AMS 5]
+lemma johnson_ssubset_of_card_eq {k : ℕ} {A : Finset (Fin (2 * k))} (hA : #A = k + 1) :
+    (∀ s : {s : Finset (Fin (2 * k)) // #s = k}, s.val ⊆ A → s.val ⊂ A) ∧
+    #({s : {s : Finset (Fin (2 * k)) // #s = k} | s.val ⊂ A} : Finset _) = k + 1 ∧
+    ∀ s t : {s : Finset (Fin (2 * k)) // #s = k}, s.val ⊆ A → t.val ⊆ A → s ≠ t →
+      J(2 * k, k).Adj s t := by
+  have hss (s : {s : Finset (Fin (2 * k)) // #s = k}) (h : s.val ⊆ A) : s.val ⊂ A :=
+    h.ssubset_of_ne (by rintro rfl; linarith [s.2])
+  refine ⟨hss, ?_, fun s t hs ht hst ↦ johnson_adj_iff_ge.2 ⟨hst, ?_⟩⟩
+  · rw [← Nat.choose_succ_self_right, ← hA, ← card_powersetCard]
+    refine card_nbij (·.val) (fun s h ↦ mem_powersetCard.2 ⟨(mem_filter.1 h).2.subset, s.2⟩)
+      (fun _ _ _ _ h ↦ Subtype.ext h) fun s hs ↦ ?_
+    obtain ⟨hsA, hs⟩ := mem_powersetCard.1 hs
+    exact ⟨⟨s, hs⟩, by simpa using hss ⟨s, hs⟩ hsA, rfl⟩
+  · linarith [card_union_add_card_inter s.val t.val, card_le_card (union_subset hs ht), s.2, t.2]
+
+/-- `Property k` says that $J(2k, k)$ has a proper colouring with $k + 1$ colours: the $k$-subsets
+of a $(k+1)$-set are $k + 1$ pairwise adjacent vertices, and two adjacent vertices lie in a common
+$(k+1)$-set. Such a $(k+1)$-set exists when $k > 0$, so the chromatic number is then exactly
+$k + 1$. -/
 @[category test, AMS 5]
 theorem property_iff_chromaticNumber (k : ℕ) (hk : 0 < k) :
     (J(2 * k, k).chromaticNumber = k + 1) ↔
     Property k := by
-  sorry
+  refine ⟨fun h ↦ ?_, fun ⟨c, hc⟩ ↦ le_antisymm ?_ ?_⟩
+  · obtain ⟨C⟩ := (chromaticNumber_le_iff_colorable (n := k + 1)).1 (by rw [h]; rfl)
+    refine ⟨C, fun A hA ↦ eq_univ_of_card _ ?_⟩
+    obtain ⟨-, h1, h2⟩ := johnson_ssubset_of_card_eq hA
+    rw [card_image_of_injOn, h1, Fintype.card_fin]
+    exact fun s hs t ht hst ↦ by_contra fun hne ↦
+      C.valid (h2 s t (mem_filter.1 hs).2.subset (mem_filter.1 ht).2.subset hne) hst
+  · refine (chromaticNumber_le_iff_colorable (n := k + 1)).2 ⟨c, fun {s t} hadj heq ↦ ?_⟩
+    have hA : #(s.val ∪ t.val) = k + 1 := by
+      rw [johnson_adj] at hadj
+      linarith [card_union_add_card_inter s.val t.val, s.2, t.2]
+    obtain ⟨hss, h1, -⟩ := johnson_ssubset_of_card_eq hA
+    have hinj := card_image_iff.1 (by rw [hc _ hA, h1, card_univ, Fintype.card_fin])
+    exact hadj.ne (hinj (by simpa using hss s subset_union_left)
+      (by simpa using hss t subset_union_right) heq)
+  · obtain ⟨A, -, hA⟩ := exists_subset_card_eq (s := (univ : Finset (Fin (2 * k))))
+      (n := k + 1) (by simp; omega)
+    obtain ⟨-, h1, h2⟩ := johnson_ssubset_of_card_eq hA
+    refine le_chromaticNumber_of_pairwise_adj
+      (ι := ({s | s.val ⊂ A} : Finset {s : Finset (Fin (2 * k)) // #s = k}))
+      (by rw [Nat.card_eq_fintype_card, Fintype.card_coe, h1]) Subtype.val fun s t hst ↦
+        h2 _ _ (mem_filter.1 s.2).2.subset (mem_filter.1 t.2).2.subset
+          (Subtype.coe_injective.ne hst)
 
 /--
 Alternative statement of Erdős Problem 835 using the chromatic number of the Johnson graph.
@@ -84,7 +128,9 @@ The smallest case not on this page is $k=9$:
 But that one can be solved as well:
 The chromatic number of $J(18, 9)$ is at least $11$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-01-000008"]
 theorem johnsonGraph_18_9_chromaticNumber : J(18, 9).chromaticNumber > 9 + 1 := by
   sorry
 
@@ -98,7 +144,8 @@ def johnsonBound : ℕ → ℕ → ℕ → ℕ
   | n + 1, d, w + 1 => if 2 * (w + 1) < d then 1 else (n + 1) * johnsonBound n d w / (w + 1)
 
 /-- Johnson's bound for the independence number of the Johnson graph. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-06-000013"]
 lemma indepNum_johnson_le_johnsonBound : α(J(n, k)) ≤ johnsonBound n 4 k := sorry
 
 /-- Johnson's bound for the chromatic number of the Johnson graph. -/
@@ -129,7 +176,9 @@ theorem chromaticNumber_johnson_2k_k_lower_bound_odd (hk : 3 ≤ k) (hk' : k ≤
 /--
 It can be seen that the chromatic number of $J(2k,k)$ is $>k+1$ for all odd $k>2$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-01-000008"]
 theorem johnson_chromaticNumber_odd (k : ℕ) (hk : 2 < k) (h : Odd k) :
     k + 1 < J(2 * k, k).chromaticNumber :=
   sorry
@@ -138,7 +187,9 @@ theorem johnson_chromaticNumber_odd (k : ℕ) (hk : 2 < k) (h : Odd k) :
 Ma and Tang have proved that the chromatic number of $J(2k,k)$ is $>k+1$ for all $k>2$ not of the
 form $p-1$ for prime $p$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-01-000008"]
 theorem johnson_chromaticNumber_composite (k : ℕ) (hk : 2 < k) (h : (k + 1).Composite) :
     k + 1 < J(2 * k, k).chromaticNumber :=
   sorry
