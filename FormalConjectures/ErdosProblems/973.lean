@@ -52,7 +52,9 @@ Wang, Huang and Chen [TWHC26]): the maximum exceeds $e^{-\lambda n}$ for every f
 once $n$ is large, so it decays subexponentially and no such $C$ exists. See
 `erdos_973.variants.luo_yang_zhu` below.
 -/
-@[category research solved, question, AMS 11, formal_proof using lean4 at "https://github.com/linrock/math-proofs/blob/1571a487465fb6a87f92dcc46f1bd71b0846c413/erdos-973/Solution.lean#L47"]
+@[category research solved, question, AMS 11, formal_proof using lean4 at "https://github.com/linrock/math-proofs/blob/1571a487465fb6a87f92dcc46f1bd71b0846c413/erdos-973/Solution.lean#L47",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-20-000008"]
 theorem erdos_973 :
     ¬ ∃ C : ℝ, C > 1 ∧
       ∀ n : ℕ, n ≥ 2 → ∃ z : ℕ → ℂ,
@@ -70,7 +72,9 @@ $\max_{2\leq k\leq n+1}\left\lvert\sum_j z_j^k\right\rvert > e^{-\lambda n}$.
 This is sharper than `erdos_973.variants.tang`, whose bound $(2e)^{-(1+o(1))n}$ pins the rate at
 $\log(2e) = 1 + \log 2$, still exponential decay.
 -/
-@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/linrock/math-proofs/blob/1571a487465fb6a87f92dcc46f1bd71b0846c413/erdos-973/Solution.lean#L53"]
+@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/linrock/math-proofs/blob/1571a487465fb6a87f92dcc46f1bd71b0846c413/erdos-973/Solution.lean#L53",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-20-000008"]
 theorem erdos_973.variants.luo_yang_zhu (lam : ℝ) (hlam : 0 < lam) :
     ∀ᶠ n in atTop, ∀ z : ℕ → ℂ,
       (∀ i ∈ Icc 1 n, 1 ≤ ‖z i‖) →

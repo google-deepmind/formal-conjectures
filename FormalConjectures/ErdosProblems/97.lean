@@ -92,19 +92,11 @@ Danzer's construction is explained in [Er87b].
 [Er46b] Erdős, P., _On sets of distances of $n$ points_. Amer. Math. Monthly (1946), 248-250.
 [Er87b] Erdős, P., _Some combinatorial and metric problems in geometry_. Intuitive geometry (Siófok, 1985), 167-177.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000088"]
 theorem erdos_97.variants.three_equidistant :
     ∃ A : Finset ℝ², A.Nonempty ∧ ConvexIndep A ∧ HasNEquidistantProperty 3 A := by
-  let A₁ : ℝ² := !₂[(-√3), -1]
-  let A₂ : ℝ² := !₂[(√3), -1]
-  let A₃ : ℝ² := !₂[0, 2]
-  let B₁ : ℝ² := !₂[(-8991 / 10927 * √3), -26503 / 10927]
-  let B₂ : ℝ² := !₂[(17747 / 10927 * √3), -235 / 10927]
-  let B₃ : ℝ² := !₂[(-8756 / 10927 * √3), 26738 / 10927]
-  let C₁ : ℝ² := !₂[(-10753 / 18529 * √3), -44665 / 18529]
-  let C₂ : ℝ² := !₂[(27709 / 18529 * √3), 6203 / 18529]
-  let C₃ : ℝ² := !₂[(-16956 / 18529 * √3), 38462 / 18529]
-  use {A₁, A₂, A₃, B₁, B₂, B₃, C₁, C₂, C₃}
   sorry
 
 /--
@@ -125,7 +117,9 @@ every vertex has three vertices equidistant from it (and this distance is the sa
 
 [FiRe92] Fishburn, P. C. and Reeds, J. A., _Unit distances between vertices of a convex polygon_. Comput. Geom. (1992), 81-91.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000048&version=1"]
 theorem erdos_97.variants.three_unit_distance :
     ∃ A : Finset ℝ², A.Nonempty ∧ ConvexIndep A ∧ HasNUnitDistanceProperty 3 A := by
   sorry
