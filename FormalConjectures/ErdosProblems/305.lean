@@ -65,7 +65,9 @@ This was improved by Liu and Sawhney [LiSa24] to
 $$D(b)\ll b(\log b)(\log\log b)^3(\log\log\log b)^{O(1)}.$$
 -/
 @[category research solved, question, AMS 11, formal_proof using lean4 at
-  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos305.lean#L217"]
+  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos305.lean#L217",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000262"]
 theorem erdos_305 : ∃ δ : ℕ → ℝ, Tendsto δ atTop (nhds 0) ∧
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ b : ℕ in atTop,
       (Dmax b : ℝ) ≤ C * b * (log b) ^ (1 + δ b) := by
