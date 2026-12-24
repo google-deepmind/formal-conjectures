@@ -36,10 +36,14 @@ def MaxNotSqSum (N : ℕ) : ℕ :=
     (Finset.Icc 1 N |>.powerset.filter fun A => ∀ S ⊆ A, S ≠ ⊥ →
       ¬ IsSquare (∑ n ∈ S, n)).sup Finset.card
 
+set_option linter.style.formal_proof_palomar false in
 /--
-Nguyen and Vu proved that $|A| \ll N^{1/3} (\log N)^{O(1)}$.
+Nguyen and Vu proved that $|A| \ll N^{1/3} (\log N)^{O(1)}$. A Lean 4 formalisation is
+available at
+[plby/lean-proofs](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos587.lean#L281).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos587.lean#L281"]
 theorem erdos_587.variants.nguyen_vu : ∃ O > 0, ∃ O' > 0,
     ∀ᶠ N in Filter.atTop, (MaxNotSqSum N : ℝ) ≤ O' * Real.nthRoot 3 N * (N : ℝ).log^O := by
   sorry

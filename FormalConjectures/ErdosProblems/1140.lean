@@ -58,12 +58,16 @@ prime. -/
 theorem not_four : ¬ Erdos1140Prop 4 := by
   decide +kernel
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Do there exist infinitely many $n$ such that $n-2x^2$ is prime for all $x$ with $2x^2<n$?
 
-The answer is no: see `erdos_1140.variants.at_most_one_exception`.
+The answer is no: see `erdos_1140.variants.at_most_one_exception`. A Lean 4 formalisation is
+available at
+[plby/lean-proofs](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos1140.lean#L45).
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos1140.lean#L45"]
 theorem erdos_1140 : ¬ {n : ℕ | Erdos1140Prop n}.Infinite := by
   sorry
 
