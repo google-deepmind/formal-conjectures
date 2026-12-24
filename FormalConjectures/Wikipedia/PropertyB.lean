@@ -27,9 +27,26 @@ hypergraph without Property B.
 
 *References:*
 - [Wikipedia: Property B](https://en.wikipedia.org/wiki/Property_B)
+- [Er63] Erdős, Paul. "On a combinatorial problem." Nordisk Mat. Tidskr. 11 (1963), 5-10.
+- [Er64] Erdős, Paul. "On a combinatorial problem. II." Acta Math. Acad. Sci. Hungar. 15 (1964),
+  445-447.
+- [Sc64] Schmidt, Wolfgang M. "Ein kombinatorisches Problem von P. Erdős und A. Hajnal."
+  Acta Math. Acad. Sci. Hungar. 15 (1964), 373-374.
+- [AM64] Abbott, H. L., and L. Moser. "On a combinatorial problem of Erdős and Hajnal."
+  Canad. Math. Bull. 7 (1964), 177-181.
+- [AH69] Abbott, H. L., and D. Hanson. "On a combinatorial problem of Erdős."
+  Canad. Math. Bull. 12 (1969), 823-829.
+- [Se74] Seymour, P. D. "On the two-colouring of hypergraphs." Quart. J. Math. Oxford Ser. (2)
+  25 (1974), 303-311.
 - [EL75] Erdős, Paul, and László Lovász. "Problems and results on 3-chromatic hypergraphs and some
   related questions." Infinite and Finite Sets (1975), 609-627.
   https://www.renyi.hu/~p_erdos/1975-34.pdf
+- [RS00] Radhakrishnan, Jaikumar, and Aravind Srinivasan. "Improved bounds and algorithms for
+  hypergraph 2-coloring." Random Structures Algorithms 16 (2000), 4-32.
+- [Pl09] Pluhár, András. "Greedy colorings of uniform hypergraphs." Random Structures Algorithms
+  35 (2009), 216-221.
+- [CK15] Cherkashin, Danila, and Jakub Kozik. "A note on random greedy coloring of uniform
+  hypergraphs." Random Structures Algorithms 47 (2015), 407-413.
 - [GL24] Grill, Karl, and Daniel Linzmayer. "Improved Lower Bounds for Property B."
   https://arxiv.org/abs/2403.05674
 - [Erdős Problems: Property B](https://mathweb.ucsd.edu/~erdosproblems/erdos/newproblems/PropertyB.html)
@@ -140,6 +157,107 @@ theorem propertyBNumber_five_bounds :
 theorem erdos_lovasz_conjecture :
     (fun n : ℕ ↦ (propertyBNumber n : ℝ)) =Θ[atTop]
       (fun n : ℕ ↦ (n : ℝ) * 2 ^ n) := by
+  sorry
+
+/-- Equivalence with the chromatic-number formulation used in Erdős Problem 901: for every
+$n \ge 2$, the minimum number of edges of a $3$-chromatic $n$-uniform hypergraph equals $m(n)$. -/
+@[category API, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000080"]
+theorem minChromaticEdges_three_eq_propertyBNumber {n : ℕ} (hn : 2 ≤ n) :
+    Hypergraph.minChromaticEdges n 3 = (propertyBNumber n : ℕ∞) := by
+  sorry
+
+/-- Erdős's non-uniform Property B criterion [Er63]: if $\sum_{e \in F} 2^{1 - |e|} < 1$, then $F$
+has Property B. -/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000080"]
+theorem erdos_lovasz_conjecture.variants.erdos_1963_nonuniform {α : Type*} [DecidableEq α]
+    {F : Finset (Finset α)} (hsum : ∑ e ∈ F, (2 : ℝ) ^ (1 - (e.card : ℤ)) < 1) :
+    F.HasPropertyB := by
+  sorry
+
+/-- Erdős's lower bound [Er63]: $2^{n - 1} \le m(n)$ for every $n \ge 1$. -/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000080"]
+theorem erdos_lovasz_conjecture.variants.erdos_1963 {n : ℕ} (hn : 1 ≤ n) :
+    2 ^ (n - 1) ≤ propertyBNumber n := by
+  sorry
+
+/-- Strict monotonicity of the Property B number [Er63]: $m(n) < m(n + 1)$ for every $n \ge 1$. -/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000080"]
+theorem erdos_lovasz_conjecture.variants.strict_mono {n : ℕ} (hn : 1 ≤ n) :
+    propertyBNumber n < propertyBNumber (n + 1) := by
+  sorry
+
+/-- Erdős's asymptotic upper bound [Er64]: for every $\varepsilon > 0$, eventually
+$m(n) \le (1 + \varepsilon) \frac{e \ln 2}{4} n^2 2^n$. -/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000080"]
+theorem erdos_lovasz_conjecture.variants.erdos_1964 :
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
+      (propertyBNumber n : ℝ) ≤
+        (1 + ε) * (Real.exp 1 * Real.log 2 / 4) * (n : ℝ) ^ 2 * (2 : ℝ) ^ n := by
+  sorry
+
+/-- Schmidt's lower bound [Sc64]: $\frac{n}{n + 4} 2^n < m(n)$ for every $n \ge 1$. -/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000080"]
+theorem erdos_lovasz_conjecture.variants.schmidt_1964 {n : ℕ} (hn : 1 ≤ n) :
+    ((n : ℝ) / ((n : ℝ) + 4)) * (2 : ℝ) ^ n < (propertyBNumber n : ℝ) := by
+  sorry
+
+/-- Abbott–Moser product recurrence [AM64]: $m(ab) \le m(a) m(b)^a$ for all $a, b \ge 1$. -/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000080"]
+theorem erdos_lovasz_conjecture.variants.abbott_moser_1964 {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b) :
+    propertyBNumber (a * b) ≤ propertyBNumber a * (propertyBNumber b) ^ a := by
+  sorry
+
+/-- Abbott–Hanson odd recurrence [AH69]: $m(2k + 3) \le (2k + 3) m(2k + 1) + 2^{2k + 2}$. -/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000080"]
+theorem erdos_lovasz_conjecture.variants.abbott_hanson_1969 (k : ℕ) :
+    propertyBNumber (2 * k + 3) ≤
+      (2 * k + 3) * propertyBNumber (2 * k + 1) + 2 ^ (2 * k + 2) := by
+  sorry
+
+/-- Seymour's theorem [Se74]: every minimally non-$2$-colourable finite hypergraph has at least as
+many edges as active vertices, $|V| \le |E|$. -/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000080"]
+theorem erdos_lovasz_conjecture.variants.seymour_1974 {α : Type*} [DecidableEq α]
+    {F : Finset (Finset α)} (hnoB : ¬ F.HasPropertyB)
+    (hmin : ∀ e ∈ F, (F.erase e).HasPropertyB) :
+    (F.biUnion id).card ≤ F.card := by
+  sorry
+
+/-- Erdős–Lovász local Property B criterion [EL75]: if every edge of an $n$-uniform hypergraph
+intersects at most $d$ other edges and $e(d + 1) \le 2^{n - 1}$, then $F$ has Property B. -/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000080"]
+theorem erdos_lovasz_conjecture.variants.erdos_lovasz_1975_local {α : Type*} [DecidableEq α]
+    {n d : ℕ} (hn : 1 ≤ n) {F : Finset (Finset α)} (hunif : ∀ e ∈ F, e.card = n)
+    (hdeg : ∀ e ∈ F, ((F.erase e).filter fun e' => ¬ Disjoint e e').card ≤ d)
+    (hcond : Real.exp 1 * ((d : ℝ) + 1) ≤ (2 : ℝ) ^ (n - 1)) : F.HasPropertyB := by
+  sorry
+
+/-- Pluhár's greedy colouring lower bound [Pl09]: $\frac{1}{2} n^{1/4} 2^n \le m(n)$ for every
+$n \ge 1$. -/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000080"]
+theorem erdos_lovasz_conjecture.variants.pluhar_2009 {n : ℕ} (hn : 1 ≤ n) :
+    (1 / 2 : ℝ) * (n : ℝ) ^ (1 / 4 : ℝ) * (2 : ℝ) ^ n ≤ (propertyBNumber n : ℝ) := by
+  sorry
+
+/-- Asymptotic lower bound of Radhakrishnan–Srinivasan [RS00] and Cherkashin–Kozik [CK15]: for
+every $c < \sqrt{2}$, eventually $c \sqrt{n / \ln n} \cdot 2^{n - 1} < m(n)$. -/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000080"]
+theorem erdos_lovasz_conjecture.variants.radhakrishnan_srinivasan_cherkashin_kozik
+    {c : ℝ} (hc : c < Real.sqrt 2) :
+    ∀ᶠ n : ℕ in atTop,
+      c * Real.sqrt ((n : ℝ) / Real.log n) * (2 : ℝ) ^ (n - 1) < (propertyBNumber n : ℝ) := by
   sorry
 
 end PropertyBNumber
