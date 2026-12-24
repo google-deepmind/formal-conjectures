@@ -50,7 +50,8 @@ edge. Join $h$ and a vertex $k$ to each of seven vertices $m_1, \dots, m_7$, and
 leaves. Here $\mathrm{tree} = 16$, $B = \{p_1, q_1\}$, $\mathrm{dist}_{\mathrm{avg}}(B, V) = 163/26$ and
 $\lambda(k) = 15$, so the right side is $\lfloor 163/78 \rfloor + 15 = 17$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1"]
 theorem conjecture71 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected →

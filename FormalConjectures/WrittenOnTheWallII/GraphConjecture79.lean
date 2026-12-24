@@ -45,7 +45,8 @@ $1\text{-}5$, $1\text{-}8$, $1\text{-}9$, $1\text{-}10$, $2\text{-}6$, $2\text{-
 $4\text{-}8$, $6\text{-}9$, $7\text{-}10$, $8\text{-}9$, $8\text{-}10$, $9\text{-}10$. Here $\mathrm{tree} = 4$ and
 $\mathrm{dist}_{\mathrm{avg}} = 112/55$, so the right side is $\lceil 224/55 \rceil = 5$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1"]
 theorem conjecture79 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected →

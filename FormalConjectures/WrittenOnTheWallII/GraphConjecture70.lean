@@ -48,7 +48,8 @@ $1\text{-}8$, $2\text{-}8$, $3\text{-}9$, $4\text{-}9$, $5\text{-}9$, $6\text{-}
 $1 \le i \le 6$. Here $\mathrm{tree} = 7$, $C = \{3, 4, 5, 6\}$, $\mathrm{dist}_{\mathrm{avg}}(C, V) = 2$ and
 $\lambda(10) = 6$, so the right side is $8$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1"]
 theorem conjecture70 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected →

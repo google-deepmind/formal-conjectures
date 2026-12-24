@@ -45,7 +45,8 @@ The claim is false. Take the vertices $0, \dots, 9$ and the edges $04, 07, 09, 1
 26, 28, 37, 47, 49, 58, 69, 79$. Here $f = 7$, $B = \{1, 3, 5\}$ and
 $\mathrm{dist}_{\mathrm{avg}}(B, V) = 95/27$, so the right side is $\lceil 190/27 \rceil = 8$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1"]
 theorem conjecture42 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected →

@@ -45,7 +45,8 @@ The claim is false. Take a triangle $abc$ with a leaf at each corner, and two mo
 adjacent to $a$, $b$, $c$ and to a ninth vertex ($9$ vertices). Here $\mathrm{tree} = 4$,
 $\lambda_{\max} = 3$ and $\gamma = 4$, so the right side is $5$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1"]
 theorem conjecture69 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected →

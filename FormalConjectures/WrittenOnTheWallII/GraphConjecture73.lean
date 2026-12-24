@@ -47,7 +47,8 @@ $2\text{-}8$, $3\text{-}8$, $4\text{-}9$, $5\text{-}9$, $6\text{-}9$, $7\text{-}
 $i \in \{0, 1, 2, 4, 5, 6\}$. Here $\mathrm{tree} = 7$, $\mathrm{ecc}_{\mathrm{avg}} = 49/11$ and
 $\lambda(10) = 6$, so the right side is $\lfloor 49/22 \rfloor + 6 = 8$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1"]
 theorem conjecture73 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected →

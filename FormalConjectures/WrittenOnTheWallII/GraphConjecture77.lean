@@ -46,7 +46,8 @@ The claim is false: for the bull (a triangle with a leaf at two of its corners, 
 $\mathrm{tree} = 4$, while $\mathrm{dist}_{\mathrm{avg}}(C, V) = 4/3$ and $\mathrm{ecc}(B) = 2$, so
 the right side is $13/3$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1"]
 theorem conjecture77 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected →

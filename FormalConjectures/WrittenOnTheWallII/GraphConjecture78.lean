@@ -46,7 +46,8 @@ The claim is false. Take the vertices $0, \dots, 9$ and the edges $06, 07, 09, 1
 19, 27, 29, 38, 39, 49, 59, 69, 79$. Here $\mathrm{tree} = 7$, $\mathrm{path} = 7$ and
 $\lambda(9) = 6$, so the right side is $\lceil 22/3 \rceil = 8$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1"]
 theorem conjecture78 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected →

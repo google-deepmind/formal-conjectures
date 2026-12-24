@@ -47,8 +47,11 @@ The claim is false. Take the vertices $0, \dots, 7$ and the edges $03, 04, 05, 0
 Here $f = 4$ and the smallest $\mathrm{even}(v)$ is $4$, so the right side is
 $\lceil 17/3 \rceil = 6$. The graph is still a counterexample if $\mathrm{even}(v)$ does not count
 $v$ itself: then the right side is $\lceil 14/3 \rceil = 5$.
+
+The linked Lean proof uses a smaller counterexample, with $7$ vertices.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1"]
 theorem conjecture55 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected →

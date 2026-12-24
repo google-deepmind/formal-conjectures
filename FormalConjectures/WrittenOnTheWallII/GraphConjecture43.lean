@@ -44,7 +44,8 @@ The claim is false. Take the vertices $0, \dots, 9$ and the edges $05, 06, 07, 0
 15, 16, 17, 19, 25, 27, 28, 29, 36, 38, 39, 47, 48, 49$. This graph is bipartite, so $b = 10$.
 Here $f = 6$ and $\mathrm{path} = 6$, so the right side is $\lfloor \sqrt{54} \rfloor = 7$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1"]
 theorem conjecture43 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected →

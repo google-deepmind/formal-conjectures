@@ -44,7 +44,8 @@ The claim is false. Take the vertices $0, \dots, 9$ and the edges $05, 06, 07, 0
 15, 16, 17, 18, 19, 26, 27, 28, 29, 37, 38, 39, 48, 49$. This graph is bipartite, so $b = 10$.
 Here $f = 6$ and $\mathrm{res} = 3$, so the right side is $\lceil 13/2 \rceil = 7$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1"]
 theorem conjecture38 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected →

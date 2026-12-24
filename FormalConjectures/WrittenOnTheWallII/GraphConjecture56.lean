@@ -47,7 +47,8 @@ The claim is false. Take the vertices $0, \dots, 9$ and the edges $02, 04, 06, 0
 $A = \{1, \dots, 8\}$, $\mathrm{dist}_{\max}(A) = 3$ and $\deg_{\mathrm{avg}}(\overline{G}) = 24/5$, so
 the right side is $\lceil \sqrt{87/5} \rceil = 5$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1"]
 theorem conjecture56 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected →

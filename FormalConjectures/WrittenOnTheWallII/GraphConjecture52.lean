@@ -46,7 +46,8 @@ The claim is false. Take the vertices $0, \dots, 8$ and the edges $02, 04, 06, 0
 18, 24, 26, 27, 28, 35, 38, 46, 47, 48, 67, 68, 78$. Here $f = 4$, there are $6$ distinct degrees,
 and $\Delta = 7$, so the right side is $\lceil 9/2 \rceil = 5$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1"]
 theorem conjecture52 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α] (G : SimpleGraph α)
       [DecidableRel G.Adj], G.Connected →

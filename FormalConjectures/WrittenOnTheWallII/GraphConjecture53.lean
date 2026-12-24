@@ -48,7 +48,8 @@ The claim is false. Take the vertices $0, \dots, 9$ and the edges $05, 07, 08, 0
 18, 28, 39, 49, 57, 59, 68, 79$. Here $f = 7$ and $\deg_{\mathrm{avg}}(G) = 13/5$. The only most
 frequent degree of $\overline{G}$ is $8$, so the right side is $2 \lceil 40/13 \rceil = 8$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1"]
 theorem conjecture53 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α]
       (G : SimpleGraph α) [DecidableRel G.Adj],

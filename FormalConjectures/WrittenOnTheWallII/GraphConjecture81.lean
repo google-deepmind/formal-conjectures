@@ -46,7 +46,8 @@ $\mathrm{tree}(K_1) = 1$.
 The claim is false already for $K_2$: $\mathrm{tree}(K_2) = 2$, while $|N(A)| = 2$, so the right
 side is $\lceil \sqrt{2 + 2\sqrt{2}} \rceil = 3$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1"]
 theorem conjecture81 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α] (G : SimpleGraph α)
       [DecidableRel G.Adj], G.Connected →

@@ -46,7 +46,8 @@ $0\text{-}10$, $1\text{-}6$, $1\text{-}8$, $2\text{-}7$, $3\text{-}8$, $4\text{-
 $6\text{-}10$. Here $\mathrm{tree} = 8$, $B = \{3, 5\}$ and $\mathrm{ecc}(B) = 6$, so the right side is
 $2 \lceil 13/3 \rceil = 10$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1"]
 theorem conjecture82 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected →

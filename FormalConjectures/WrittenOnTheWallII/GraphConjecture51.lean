@@ -44,7 +44,8 @@ The claim is false. Take the vertices $0, \dots, 8$ and the edges $03, 05, 07, 0
 35, 37, 38, 46, 48, 57, 58, 78$. Here $f = 5$, the diameter is $4$, and there are $6$ distinct
 degrees, so the right side is $6$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1"]
 theorem conjecture51 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected →

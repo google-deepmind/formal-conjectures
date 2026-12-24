@@ -45,7 +45,8 @@ $1\text{-}7$, $1\text{-}9$, $2\text{-}7$, $2\text{-}10$, $3\text{-}8$, $3\text{-
 $5\text{-}8$, $6\text{-}9$. Here $f = 9$, $\alpha = 7$ and $\mathrm{ecc}_{\mathrm{avg}} = 68/11$, so the right
 side is $7 + \lfloor 34/11 \rfloor = 10$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1"]
 theorem conjecture44 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected →

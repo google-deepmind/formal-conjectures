@@ -45,7 +45,8 @@ The claim is false: for the net (a triangle with a leaf at each corner, $6$ vert
 $\mathrm{tree} = 4$, while $B$ is the three leaves and $\mathrm{dist}_{\mathrm{avg}}(B, V) = 11/5$,
 so the right side is $5$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1"]
 theorem conjecture74 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected →

@@ -46,7 +46,8 @@ $n = 13$ and $\Delta = 7$, so $n \bmod \Delta = 6$. An induced forest has at mos
 the clique, and $1, 0, 7, \dots, 12$ is an induced path, so $f = \mathrm{path} = 8$. The right side
 is $\lfloor 8 - 1 + 2 \rfloor = 9$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1"]
 theorem conjecture46 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α]
       (G : SimpleGraph α) [DecidableRel G.Adj],

@@ -54,7 +54,8 @@ at most $2i$ vertices and the group just after $j$ at most $2(5 - j)$. So the tr
 $2(j - i) + 1 + 2i + 2(5 - j) = 11$ vertices, and the path $0, 6, 1, 8, 2, 12, 3, 17, 4, 21, 5$
 attains $\mathrm{tree} = 11$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1"]
 theorem conjecture75 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α]
       (G : SimpleGraph α) [DecidableRel G.Adj],

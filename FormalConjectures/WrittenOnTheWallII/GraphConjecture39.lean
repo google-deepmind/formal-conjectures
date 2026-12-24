@@ -46,7 +46,8 @@ $r$, $x$ and $a, b, c, d$. Join $\ell$ to $a, b, c$, join $m$ and $x$ to $a, b, 
 to $b, c, d$. Give each of $\ell$, $m$, $r$, $x$ four leaves. Here $f = 21$, $\alpha = 20$ and
 $\mathrm{dist}_{\mathrm{avg}}(B, V) = 212/69$, so the right side is $20 + \lceil 212/207 \rceil = 22$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1"]
 theorem conjecture39 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected →

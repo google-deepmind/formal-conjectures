@@ -45,7 +45,8 @@ The statement assumes at least two vertices, since for $K_1$ the right side is $
 The claim is false: for $K_7$ with a pendant vertex ($8$ vertices), $f = 3$, while the complement
 has degrees $6, 0$ and six times $1$, so the right side is $\lceil 2 + \sqrt{42}/6 \rceil = 4$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1"]
 theorem conjecture49 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α] (G : SimpleGraph α)
       [DecidableRel G.Adj], G.Connected →
