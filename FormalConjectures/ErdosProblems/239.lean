@@ -35,13 +35,18 @@ open scoped Topology
 
 namespace Erdos239
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $f:\mathbb{N}\to \{-1,1\}$ be a multiplicative function. Is it true that
 $$ \lim_{N\to \infty}\frac{1}{N}\sum_{n\leq N}f(n)$$ always exists?
 
 The answer is yes, as proved by Wirsing [Wi67], and generalised by Halász [Ha68].
+
+A Lean 4 formalisation is available at
+[plby/lean-proofs](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos239.lean#L1617).
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos239.lean#L1617"]
 theorem erdos_239 :
     ∀ f : ℕ → ℝ,
     (∀ n ≥ 1, f n = 1 ∨ f n = -1) ∧
