@@ -135,7 +135,7 @@ Hindman and Tressler [HT14] proved that $HJ(3, 2) = 4$.
 theorem hales_jewett_three_two : halesJewettNumber 3 2 = 4 := by
   sorry
 
-def hales_jewett_four_two.answer : ℕ := sorry
+def hales_jewett_four_two.answer : ℕ := by sorry
 
 /--
 Determine the Hales–Jewett number $HJ(4, 2)$: the least dimension $n$ such that every
@@ -147,7 +147,7 @@ Lavrov [La16] proved $HJ(4, 2) \le 10^{11}$ and Mouhib–Halbeisen [MH26] proved
 theorem hales_jewett_four_two : halesJewettNumber 4 2 = hales_jewett_four_two.answer := by
   sorry
 
-def hales_jewett_three_three.answer : ℕ := sorry
+def hales_jewett_three_three.answer : ℕ := by sorry
 
 /--
 Determine the Hales–Jewett number $HJ(3, 3)$: the least dimension $n$ such that every

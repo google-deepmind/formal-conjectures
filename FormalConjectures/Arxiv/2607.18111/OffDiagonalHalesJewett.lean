@@ -25,16 +25,9 @@ public import FormalConjecturesUtil
   *Nathan Conlon, Nayda Farnsworth and Aaron Robertson* (2026)
 
 Conlon, Farnsworth, and Robertson introduce off-diagonal Hales–Jewett numbers $HJ(k, \ell; 2)$
-for combinatorial lines (colour `false` avoids contiguous partial $k$-lines and colour `true`
-avoids contiguous partial $\ell$-lines on $[\max(k, \ell)]^n$) together with their geometric-line
-counterparts $G(k, \ell; 2)$. They conjecture $HJ(k, 2) = k$ for all $k \in \mathbb{Z}^+$
-(Conjecture A) and ask whether $HJ(k, 2) \le G(k, 2)$ for all $k$ (Question D), noting
-$G(10, 2) = 7$.
-
-Explicit SAT witnesses on the type simplex give $HJ(10, 2) \ge 8 > 7 = G(10, 2)$, resolving
-Question D in the negative (see the formalization and SAT/RUP certificates in
-[ysmouhib/hj-vdw-reproducibility](https://github.com/ysmouhib/hj-vdw-reproducibility),
-Zenodo DOI `10.5281/zenodo.24297573`).
+for combinatorial lines: colour `false` avoids contiguous partial $k$-lines and colour `true`
+avoids contiguous partial $\ell$-lines on $[\max(k, \ell)]^n$. They conjecture $HJ(k, 2) = k$
+for all $k \in \mathbb{Z}^+$ (Conjecture A).
 -/
 
 @[expose] public section
@@ -55,39 +48,6 @@ def IsOffDiagHJ (n k l : ℕ) : Prop :=
 [arXiv:2607.18111]). -/
 noncomputable def offDiagHJ (k l : ℕ) : ℕ :=
   sInf {n : ℕ | IsOffDiagHJ n k l}
-
-/-- A geometric variable word over `[k]` of length `n` (`cg-word` containing at least one forward
-wildcard `x` and at least one reflected wildcard `k - 1 - x`, Definition 19 of
-[arXiv:2607.18111]). -/
-structure GeomWord (n k : ℕ) where
-  /-- Coordinate pattern: `Sum.inl c` is constant `c`, `Sum.inr false` is `x`, and
-  `Sum.inr true` is `k - 1 - x`. -/
-  word : Fin n → Fin k ⊕ Bool
-  /-- At least one forward wildcard `x` appears. -/
-  hasForward : ∃ i, word i = Sum.inr false
-  /-- At least one reflected wildcard `k - 1 - x` appears. -/
-  hasBackward : ∃ i, word i = Sum.inr true
-
-/-- Evaluate a geometric variable word at letter `a : Fin k`. -/
-def GeomWord.eval {n k : ℕ} (w : GeomWord n k) (a : Fin k) : Fin n → Fin k :=
-  fun i ↦ match w.word i with
-    | Sum.inl c => c
-    | Sum.inr false => a
-    | Sum.inr true => ⟨k - 1 - a.1, by omega⟩
-
-/-- `IsGeometricOffDiagHJ n k l` holds when every $2$-colouring of $[\max(k, \ell)]^n$ contains
-either a contiguous partial geometric $k$-line in colour `false` or a contiguous partial geometric
-$\ell$-line in colour `true` (Theorem 21 of [arXiv:2607.18111]). -/
-def IsGeometricOffDiagHJ (n k l : ℕ) : Prop :=
-  ∀ C : (Fin n → Fin (max k l)) → Bool,
-    (∃ (w : GeomWord n (max k l)) (j : ℕ) (hj : j + k ≤ max k l),
-      ∀ t : Fin k, C (w.eval ⟨j + t.1, by omega⟩) = false) ∨
-    (∃ (w : GeomWord n (max k l)) (j : ℕ) (hj : j + l ≤ max k l),
-      ∀ t : Fin l, C (w.eval ⟨j + t.1, by omega⟩) = true)
-
-/-- The $2$-colour off-diagonal geometric Hales–Jewett number $G(k, \ell; 2)$. -/
-noncomputable def geometricOffDiagHJ (k l : ℕ) : ℕ :=
-  sInf {n : ℕ | IsGeometricOffDiagHJ n k l}
 
 /-- When `l ≤ k`, `max k l = k` and the red condition specializes to a full combinatorial `k`-line
 in `[k]^n`. -/
@@ -159,18 +119,6 @@ theorem offDiagHJ_symm (k l : ℕ) : offDiagHJ k l = offDiagHJ l k := by
 theorem not_isOffDiagHJ_zero (k l : ℕ) : ¬ IsOffDiagHJ 0 k l := by
   intro h
   rcases h (fun _ ↦ false) with ⟨w, _⟩ | ⟨w, _⟩ <;> exact absurd w.proper (by simp)
-
-/-- Sanity check: on `[k]^1`, there is no geometric word because a geometric line requires both a
-forward wildcard `x` and a reflected wildcard `k - 1 - x`. -/
-@[category test, AMS 5]
-theorem not_isGeometricOffDiagHJ_one (k l : ℕ) : ¬ IsGeometricOffDiagHJ 1 k l := by
-  intro h
-  rcases h (fun _ ↦ false) with ⟨w, _⟩ | ⟨w, _⟩ <;>
-  · obtain ⟨i, hi⟩ := w.hasForward
-    obtain ⟨j, hj⟩ := w.hasBackward
-    have hij : i = j := Subsingleton.elim i j
-    rw [← hij, hi] at hj
-    cases hj
 
 /-- Sanity check: $HJ(1, 2) = 1$, matching Conjecture A at $k = 1$. -/
 @[category test, AMS 5]
@@ -269,18 +217,6 @@ for all $k \ge 1$, the $2$-colour off-diagonal Hales–Jewett number satisfies $
 -/
 @[category research open, AMS 5]
 theorem conjecture_a : ∀ k ≥ 1, offDiagHJ k 2 = k := by
-  sorry
-
-/--
-**Question D** of Conlon, Farnsworth, and Robertson [arXiv:2607.18111]:
-"Does the following hold for all $k$: $HJ(k, 2) \le G(k, 2)$?"
-
-The answer is negative: Conlon–Farnsworth–Robertson (Table 3) prove $G(10, 2) = 7$, while
-a coordinate-symmetric $2$-colouring of $[10]^7$ avoids both red combinatorial $10$-lines and
-blue contiguous $2$-lines, establishing $HJ(10, 2) \ge 8 > 7 = G(10, 2)$.
--/
-@[category research solved, question, AMS 5]
-theorem question_d : ¬ ∀ k ≥ 1, offDiagHJ k 2 ≤ geometricOffDiagHJ k 2 := by
   sorry
 
 end Arxiv.«2607.18111»
