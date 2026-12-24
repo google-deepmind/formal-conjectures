@@ -43,7 +43,9 @@ leaf and a pendant path $a b c d e f$, where $d$ carries a leaf; and a path $r x
 carries a leaf ($16$ vertices). This tree has a perfect matching, so $\mu = 8$, while $\gamma_t =
 6$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000053"]
 theorem conjecture246 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.IsTree → 2 ≤ Fintype.card α →

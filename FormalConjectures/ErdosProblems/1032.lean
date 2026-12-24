@@ -78,9 +78,13 @@ open scoped Classical in
 Is there, for arbitrarily large $n$, a $5$-chromatic critical graph on $n$ vertices with minimum
 degree $\gg n$?
 
-This problem is also open for $5$-chromatic critical graphs.
+This is the $5$-chromatic case of the problem.
+
+The answer is yes: Brown gave a Lean proof, registered as
+[PALOMAR-2026-12-20-000078](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000078).
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000078"]
 theorem erdos_1032.variants.five :
     ∃ c : ℝ, 0 < c ∧ ∃ᶠ n : ℕ in atTop,
       ∃ G : SimpleGraph (Fin n), IsKCritical G 5 ∧ c * (n : ℝ) ≤ (G.minDegree : ℝ) := by
