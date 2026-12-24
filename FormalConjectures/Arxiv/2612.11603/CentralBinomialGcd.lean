@@ -74,7 +74,13 @@ theorem largest_prime_power_gt_soule (n : ℕ) (hn : 2 ≤ n) (q s : ℕ) (hq : 
 /-- Chung's Conjecture 5.2 fails at $n = 3^{21} + 3^6 + 3$. The trureturing
 [counterexample](https://www.trureturing.org/research/chung-2026-central-binomial-gcd-conjecture-5-2/)
 shows that $9$ divides every binomial coefficient in the coprime band but does not divide
-$n \cdot p$. -/
+$n \cdot p$.
+
+[Matthew Eucaristo](https://github.com/Matthew-Eucaristo/math-problems/tree/main/problems/chung-conj-odd-counterexample)
+found the smaller counterexample $n = 3^{14} + 6 = 4782975$.
+[CHCOD-prog](https://doi.org/10.5281/zenodo.25564636) reports that this is the least
+counterexample and gives infinitely many more, of the form
+$n = 3 + 3^a + 3^{a+11}$ for $a \equiv 34 \pmod{36}$ and $a \ge 34$. -/
 @[category research solved, AMS 11]
 theorem gcdCoprimeBand_odd :
     ¬ ∀ n : ℕ, 2 < n → Odd n → ¬ IsPrimePow n →
