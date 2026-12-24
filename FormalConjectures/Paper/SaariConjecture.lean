@@ -38,8 +38,10 @@ constant in time).
 - The planar equal-mass three-body case was proved by McCord [McC04].
 - The collinear $n$-body case was proved by Diacu, Pérez-Chavela, and Santoprete [DPS05].
 - The planar three-body case with arbitrary positive masses was proved by Moeckel [Moe05]
-  (computer-assisted; see also [Rob06]), and the general three-body case in any Euclidean
+  (computer-assisted), and the general three-body case in any Euclidean
   dimension was proved by Moeckel [Moe08].
+- Roberts [Rob06] constructed counterexamples to generalized versions of Saari's conjecture
+  (for example, allowing negative masses).
 - The general conjecture for $n \ge 4$ with arbitrary positive masses in $\mathbb{R}^3$ remains
   open.
 
@@ -107,57 +109,39 @@ $$I(t) = \frac{1}{2M} \sum_{i, j} m_i m_j \|q_i(t) - q_j(t)\|^2.$$ -/
 @[category API, AMS 37 70]
 theorem momentOfInertia_eq_pairwise_sum {n : ℕ} {m : Fin n → ℝ}
     (hM : ∑ i : Fin n, m i ≠ 0) (q : ℝ → Configuration (Fin n)) (t : ℝ) :
-    momentOfInertia m q t =
-      (2 * ∑ i : Fin n, m i)⁻¹ *
-        ∑ i : Fin n, ∑ j : Fin n, m i * m j * ‖q t i - q t j‖ ^ 2 := by
+    momentOfInertia m q t = (2 * ∑ i : Fin n, m i)⁻¹ *
+      ∑ i : Fin n, ∑ j : Fin n, m i * m j * ‖q t i - q t j‖ ^ 2 := by
   set c := Finset.univ.centerMass m (q t)
   set M := ∑ i : Fin n, m i
   have hsum_zero : ∑ i : Fin n, m i • (q t i - c) = 0 := by
     simp only [smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul]
     change (∑ i : Fin n, m i • q t i) - M • (M⁻¹ • ∑ i : Fin n, m i • q t i) = 0
     rw [smul_smul, mul_inv_cancel₀ hM, one_smul, sub_self]
-  have hpair :
-      ∑ i : Fin n, ∑ j : Fin n, m i * m j * ‖q t i - q t j‖ ^ 2 =
-        2 * M * momentOfInertia m q t := by
-    have hrewrite : ∀ i j : Fin n,
-        m i * m j * ‖q t i - q t j‖ ^ 2 =
-          m i * m j * ‖q t i - c‖ ^ 2 + m i * m j * ‖q t j - c‖ ^ 2 -
-            2 * ⟪m i • (q t i - c), m j • (q t j - c)⟫ := by
-      intro i j
-      have hsub : q t i - q t j = (q t i - c) - (q t j - c) := by abel
-      rw [hsub, norm_sub_sq_real, inner_smul_left, inner_smul_right]
-      simp only [conj_trivial]
-      ring
-    simp_rw [hrewrite, Finset.sum_sub_distrib, Finset.sum_add_distrib]
-    have h1 :
-        ∑ i : Fin n, ∑ j : Fin n, m i * m j * ‖q t i - c‖ ^ 2 =
-          M * momentOfInertia m q t := by
-      have : ∀ i : Fin n,
-          ∑ j : Fin n, m i * m j * ‖q t i - c‖ ^ 2 =
-            (∑ j : Fin n, m j) * (m i * ‖q t i - c‖ ^ 2) := by
-        intro i
-        rw [Finset.sum_mul]
-        refine Finset.sum_congr rfl fun j _ => ?_
-        ring
-      simp_rw [this, ← Finset.mul_sum]
-      rfl
-    have h2 :
-        ∑ i : Fin n, ∑ j : Fin n, m i * m j * ‖q t j - c‖ ^ 2 =
-          M * momentOfInertia m q t := by
-      rw [Finset.sum_comm]
-      have : ∀ j : Fin n,
-          ∑ i : Fin n, m i * m j * ‖q t j - c‖ ^ 2 =
-            (∑ i : Fin n, m i) * (m j * ‖q t j - c‖ ^ 2) := by
-        intro j
-        rw [Finset.sum_mul]
-        refine Finset.sum_congr rfl fun i _ => ?_
-        ring
-      simp_rw [this, ← Finset.mul_sum]
-      rfl
-    have h3 :
-        ∑ i : Fin n, ∑ j : Fin n, 2 * ⟪m i • (q t i - c), m j • (q t j - c)⟫ = 0 := by
-      simp_rw [← Finset.mul_sum, ← inner_sum, ← sum_inner, hsum_zero, inner_zero_left, mul_zero]
-    rw [h1, h2, h3]
+  have hrewrite : ∀ i j : Fin n, m i * m j * ‖q t i - q t j‖ ^ 2 =
+      m i * m j * ‖q t i - c‖ ^ 2 + m i * m j * ‖q t j - c‖ ^ 2 -
+        2 * ⟪m i • (q t i - c), m j • (q t j - c)⟫ := by
+    intro i j
+    have hsub : q t i - q t j = (q t i - c) - (q t j - c) := by abel
+    rw [hsub, norm_sub_sq_real, inner_smul_left, inner_smul_right]
+    simp only [conj_trivial]
+    ring
+  have h1 : ∑ i : Fin n, ∑ j : Fin n, m i * m j * ‖q t i - c‖ ^ 2 =
+      M * momentOfInertia m q t := by
+    simp_rw [show ∀ i j : Fin n, m i * m j * ‖q t i - c‖ ^ 2 =
+      m j * (m i * ‖q t i - c‖ ^ 2) from fun i j => by ring, ← Finset.sum_mul, ← Finset.mul_sum]
+    rfl
+  have h2 : ∑ i : Fin n, ∑ j : Fin n, m i * m j * ‖q t j - c‖ ^ 2 =
+      M * momentOfInertia m q t := by
+    rw [Finset.sum_comm]
+    simp_rw [show ∀ i j : Fin n, m i * m j * ‖q t j - c‖ ^ 2 =
+      m i * (m j * ‖q t j - c‖ ^ 2) from fun i j => by ring, ← Finset.sum_mul, ← Finset.mul_sum]
+    rfl
+  have h3 : ∑ i : Fin n, ∑ j : Fin n,
+      2 * ⟪m i • (q t i - c), m j • (q t j - c)⟫ = 0 := by
+    simp_rw [← Finset.mul_sum, ← inner_sum, ← sum_inner, hsum_zero, inner_zero_left, mul_zero]
+  have hpair : ∑ i : Fin n, ∑ j : Fin n, m i * m j * ‖q t i - q t j‖ ^ 2 =
+      2 * M * momentOfInertia m q t := by
+    simp_rw [hrewrite, Finset.sum_sub_distrib, Finset.sum_add_distrib, h1, h2, h3]
     ring
   rw [hpair, ← mul_assoc, inv_mul_cancel₀ (mul_ne_zero two_ne_zero hM), one_mul]
 
