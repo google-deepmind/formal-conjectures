@@ -21,11 +21,10 @@ public import Mathlib.Order.Interval.Finset.Nat
 @[expose] public section
 
 /-!
-# Graceful and near-graceful graph labelings
+# Graceful graph labelings
 
 This file defines the induced edge label `SimpleGraph.edgeLabel`, graceful labelings
-`SimpleGraph.IsGracefulLabeling`, graceful graphs `SimpleGraph.IsGraceful`, and near-graceful
-graphs `SimpleGraph.IsNearGraceful`.
+`SimpleGraph.IsGracefulLabeling` and graceful graphs `SimpleGraph.IsGraceful`.
 -/
 
 namespace SimpleGraph
@@ -47,12 +46,5 @@ def IsGracefulLabeling {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel
 /-- `G` is *graceful* if it admits a graceful labeling. -/
 def IsGraceful {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
   ∃ f : V → ℕ, G.IsGracefulLabeling f
-
-/-- `G` is *near-graceful* if its vertices can be injectively labelled by `0, …, m + 1`, where
-`m` is the number of edges, so that the edge labels are exactly `1, …, m - 1, m + 1`. -/
-def IsNearGraceful {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
-  ∃ f : V → ℕ, Function.Injective f ∧ (∀ v, f v ≤ G.edgeFinset.card + 1) ∧
-    G.edgeFinset.image (edgeLabel f) =
-      (Finset.Icc 1 G.edgeFinset.card).erase G.edgeFinset.card ∪ {G.edgeFinset.card + 1}
 
 end SimpleGraph

@@ -41,7 +41,7 @@ Grannell, Griggs and Holroyd verified by computer that every tree with at most $
 gracious labeling, and conjectured that every tree has a gracious labeling. Since every gracious
 labeling is graceful, this conjecture implies the graceful tree conjecture of Ringel and Kotzig.
 Near $\alpha$-labelings are of interest for graph decompositions: a graph with a near
-$\alpha$-labeling cyclically decomposes $K_{2nx+1}$ for every $x$. The conjecture remains open.
+$\alpha$-labeling cyclically decomposes $K_{2qx+1}$ for every $x$. The conjecture remains open.
 -/
 
 @[expose] public section
