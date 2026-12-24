@@ -36,8 +36,9 @@ all $n \ge 8$; du Sautoy and Vaughan-Lee [dSVL12] gave evidence suggesting that 
 may fail for $n = 9$ or $n = 10$.
 
 *References:*
-- [Hi60] G. Higman, *Enumerating $p$-groups. II: Problems whose solution is PORC*, Proc.
-  London Math. Soc. (3) 10 (1960), 566–582.
+- [Hi60] G. Higman, *Enumerating $p$-groups. I: Inequalities*, Proc. London Math. Soc. (3) 10
+  (1960), 24–30; *Enumerating $p$-groups. II: Problems whose solution is PORC*, Proc. London
+  Math. Soc. (3) 10 (1960), 566–582.
 - [NOVL04] M. F. Newman, E. A. O'Brien, and M. R. Vaughan-Lee, *Groups and nilpotent Lie rings
   whose order is the sixth power of a prime*, J. Algebra 278 (2004), 383–401; and *Presentations
   for the groups of order $p^7$*, J. Algebra 292 (2005), 372–382.

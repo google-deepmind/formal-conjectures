@@ -15,7 +15,10 @@ limitations under the License.
 -/
 module
 
-public import Mathlib
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Algebra.Group.TypeTags.Finite
+public import Mathlib.Algebra.Group.Ext
 
 @[expose] public section
 
