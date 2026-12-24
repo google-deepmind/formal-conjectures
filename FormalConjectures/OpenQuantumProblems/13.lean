@@ -120,6 +120,13 @@ $k$ is the maximum number of mutually unbiased orthonormal bases in dimension $d
   *The maximum number of mutually unbiased bases in dimension six*.
   OpenAI Math Release preprint (2026).
   https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-maximum-number-of-mutually-unbiased-bases-in-dimension-six-September-24-2026/The-maximum-number-of-mutually-unbiased-bases-in-dimension-six-September-24-2026.pdf
+- [CW26] M. Cárdenes Wuttig and J. Tindall,
+  *Using topology to reveal all mutually unbiased bases in dimension six*,
+  arXiv:2611.06917 (2026).
+  https://arxiv.org/abs/2611.06917
+- [Ya26] J. Yang,
+  *MUB triples in $\mathbb{C}^6$: a Lean 4 formalization* (2026).
+  https://github.com/OIerYangJZ/mub6-triples-lean
 
 ## Remark on the status of $d = 6$
 
@@ -129,6 +136,10 @@ the upper bound $\mu(6) \le 5$ was proved by an internal OpenAI model in Septemb
 the computer-assisted argument of the companion preprint [OAI26b] (not formalised in Lean).
 The computation has been independently re-implemented; see the discussion on
 [#6918](https://github.com/google-deepmind/formal-conjectures/issues/6918).
+A second, independent computer-assisted proof by Cárdenes Wuttig and Tindall [CW26] classifies
+all mutually unbiased triples in dimension six and confirms that none extends to a fourth
+basis; a Lean formalisation of part of this classification is in [Ya26], with the
+computer-assisted certificate facts left as explicit hypotheses.
 -/
 
 @[expose] public section
