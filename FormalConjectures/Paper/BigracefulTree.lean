@@ -64,9 +64,10 @@ def edgeLabel (A : Finset V) (f : V → ℤ) : Sym2 V → ℤ :=
     by_cases hu : u ∈ A <;> by_cases hv : v ∈ A <;> simp [hu, hv, abs_sub_comm]⟩
 
 /-- `T` has a *bigraceful labeling* with respect to the part `A` if `A` and its complement form a
-bipartition of `T`, and there is a labeling `f` of the vertices with values in
-`{1, …, n}` (where `n` is the number of edges) that is injective on `A` and on its complement,
-such that the edge labels `f(y) - f(x)`, with `x ∈ A`, are exactly `{0, 1, …, n - 1}`. -/
+bipartition of `T`, and there is a labeling $f$ of the vertices with values in
+$\{1, \dots, n\}$ (where $n$ is the number of edges) that is injective on `A` and on its
+complement, such that the edge labels $f(y) - f(x)$, with $x \in A$, are exactly
+$\{0, 1, \dots, n - 1\}$. -/
 @[category API, AMS 5]
 def HasBigracefulLabelingWith (T : SimpleGraph V) [Fintype V] [DecidableRel T.Adj]
     (A : Finset V) : Prop :=
