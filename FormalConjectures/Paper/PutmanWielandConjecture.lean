@@ -27,7 +27,7 @@ via their lifts; this is the higher Prym representation associated to $p$.
 
 Putman and Wieland [PW13, Conjecture 1.2] originally conjectured that for $g \ge 2$ and $n \ge 0$
 punctures, no nonzero homology class in $H_1(\widetilde{\Sigma}; \mathbb{Q})$ has a finite orbit
-under the higher Prym representation. The case $g = 2$ was disproved by Markovi\'c [Mar22] in 2022,
+under the higher Prym representation. The case $g = 2$ was disproved by Marković [Mar22] in 2022,
 and the case $g = 3$ was disproved by Fu [Fu26, Theorem 1.1], who constructs a degree-$81$
 counterexample in genus $g = 3$. This file formalizes the closed-surface case $n = 0$ for
 $g \ge 4$, which remains open.
@@ -42,7 +42,7 @@ conjecture. We found no result there affecting the closed-surface case $n = 0$, 
   higher Prym representations*, J. Lond. Math. Soc. (2) **88** (2013), 79–96, Conjecture 1.2.
 - [Fu26] Y. Fu, *On the (in)finiteness of fixed characters in genus $3$*, 2026.
   arXiv:2611.06357, Theorem 1.1.
-- [Mar22] V. Markovi\'c, *Unramified correspondences and virtual properties of mapping class
+- [Mar22] V. Marković, *Unramified correspondences and virtual properties of mapping class
   groups*, Bull. Lond. Math. Soc. **54** (2022), 2324--2337.
 -/
 
