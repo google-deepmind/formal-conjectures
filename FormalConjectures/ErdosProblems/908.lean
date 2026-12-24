@@ -35,6 +35,7 @@ open MeasureTheory
 
 namespace Erdos908
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $f:\mathbb{R}\to \mathbb{R}$ be such that $f(x+h)-f(x)$ is measurable for every $h>0$. Is it
 true that
@@ -48,7 +49,8 @@ Measurable means Lebesgue measurable, which is formalised as `AEMeasurable` with
 Lebesgue measure. The problem page asks for $g$ continuous; that version is false, see
 `erdos_908.variants.continuous`.
 -/
-@[category research solved, question, AMS 26 28 39]
+@[category research solved, question, AMS 26 28 39, formal_proof using lean4 at
+  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos908.lean#L7436"]
 theorem erdos_908 :
     ∀ f : ℝ → ℝ, (∀ h : ℝ, 0 < h → AEMeasurable fun x ↦ f (x + h) - f x) →
       ∃ g a r : ℝ → ℝ, AEMeasurable g ∧ (∀ x y, a (x + y) = a x + a y) ∧
