@@ -25,16 +25,25 @@ be a finite unramified covering space. Orientation-preserving self-homeomorphism
 that lift to $\widetilde{\Sigma}$ act on the rational first homology $H_1(\widetilde{\Sigma}; \mathbb{Q})$
 via their lifts; this is the higher Prym representation associated to $p$.
 
-Putman and Wieland [PW13, Conjecture 1.2] conjectured that for $g \ge 3$ no nonzero homology class
-in $H_1(\widetilde{\Sigma}; \mathbb{Q})$ has a finite orbit under the higher Prym representation.
-However, Fu [Fu26, Theorem 1.1] constructs a degree-$81$ counterexample in genus $g = 3$. We
-therefore state the remaining open case $g \ge 4$ here.
+Putman and Wieland [PW13, Conjecture 1.2] originally conjectured that for $g \ge 2$ and $n \ge 0$
+punctures, no nonzero homology class in $H_1(\widetilde{\Sigma}; \mathbb{Q})$ has a finite orbit
+under the higher Prym representation. The case $g = 2$ was disproved by Markovi\'c [Mar22] in 2022,
+and the case $g = 3$ was disproved by Fu [Fu26, Theorem 1.1], who constructs a degree-$81$
+counterexample in genus $g = 3$. This file formalizes the closed-surface case $n = 0$ for
+$g \ge 4$, which remains open.
+
+Regarding the recent claims attributed to Yang (arXiv:2612.01223): the arXiv entry 2612.01223 is
+"Bulk-interface correspondence for lossless topological photonic crystals" by T. Feistl and
+H. Schulz-Baldes, which concerns topological photonics and does not address the Putman--Wieland
+conjecture. We found no result there affecting the closed-surface case $n = 0$, $g \ge 4$.
 
 *References:*
 - [PW13] A. Putman and B. Wieland, *Abelian quotients of subgroups of the mapping class group and
   higher Prym representations*, J. Lond. Math. Soc. (2) **88** (2013), 79–96, Conjecture 1.2.
 - [Fu26] Y. Fu, *On the (in)finiteness of fixed characters in genus $3$*, 2026.
   arXiv:2611.06357, Theorem 1.1.
+- [Mar22] V. Markovi\'c, *Unramified correspondences and virtual properties of mapping class
+  groups*, Bull. Lond. Math. Soc. **54** (2022), 2324--2337.
 -/
 
 @[expose] public section
@@ -133,7 +142,7 @@ noncomputable def HomeoGroup.mapH1 {X : Type} [TopologicalSpace X] (f : HomeoGro
     (ModuleCat.of ℚ ℚ)).map f.toTopHom
 
 /-- The subgroup of orientation-preserving self-homeomorphisms of a closed orientable surface. -/
-noncomputable def HomeoPlus {g : ℕ} (S : ClosedOrientableSurface g) :
+noncomputable def homeoPlus {g : ℕ} (S : ClosedOrientableSurface g) :
     Subgroup (HomeoGroup S.carrier) where
   carrier := {f | f.mapH2 = 𝟙 (H2Z S.carrier)}
   one_mem' := by
@@ -179,10 +188,10 @@ structure FiniteSurfaceCover {g g' : ℕ}
 
 /-- The group of pairs $(f, \tilde{f}) \in \mathrm{Homeo}^+(\Sigma) \times \mathrm{Homeo}^+(\widetilde{\Sigma})$
 such that $\tilde{f}$ is a lift of $f$ across the covering map $p$. -/
-noncomputable def LiftedHomeo {g g' : ℕ}
+noncomputable def liftedHomeo {g g' : ℕ}
     {S : ClosedOrientableSurface g} {S' : ClosedOrientableSurface g'}
     (p : FiniteSurfaceCover S S') :
-    Subgroup (HomeoPlus S × HomeoPlus S') where
+    Subgroup (homeoPlus S × homeoPlus S') where
   carrier := {q | ∀ y, p.toFun (q.2.1.toHomeomorph y) = q.1.1.toHomeomorph (p.toFun y)}
   one_mem' := fun _ => rfl
   mul_mem' := by
@@ -201,7 +210,7 @@ $H_1(\widetilde{\Sigma}; \mathbb{Q})$. -/
 noncomputable def higherPrymRep {g g' : ℕ}
     {S : ClosedOrientableSurface g} {S' : ClosedOrientableSurface g'}
     (p : FiniteSurfaceCover S S') :
-    Representation ℚ (LiftedHomeo p) (H1Q S'.carrier) where
+    Representation ℚ (liftedHomeo p) (H1Q S'.carrier) where
   toFun q := q.1.2.1.mapH1.hom
   map_one' := by
     ext x
