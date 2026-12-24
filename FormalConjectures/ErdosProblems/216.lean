@@ -48,6 +48,7 @@ This is a genuine Ramsey number only when `cardSet k` is nonempty; otherwise
 noncomputable def g (k : ℕ) : ℕ :=
   sInf (cardSet k)
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $g(k)$ be the smallest integer (if any such exists) such that any $g(k)$ points in
 $\mathbb{R}^2$ contains an empty convex $k$-gon (i.e. with no point in the interior).
@@ -62,7 +63,8 @@ Heule and Scheucher [HeSc24] have proved that $g(6)=30$.
 
 This problem is #2 in Ramsey Theory in the graphs problem collection.
 -/
-@[category research solved, AMS 52, question]
+@[category research solved, AMS 52, question, formal_proof using lean4 at
+  "https://github.com/Theodore-Liu/erdos-216-lean/blob/28cf8dda1b36166b00634daaf04e7c96008782f9/Solution.lean#L19"]
 theorem erdos_216 : ¬ ((∀ k ≥ 3, (cardSet k).Nonempty)) := by
   sorry
 
@@ -75,8 +77,10 @@ theorem empty_zero (P : Set ℝ²) : HasEmptyConvexNGon 0 P := by
   · intro p hp
     simp [convexHull_empty]
 
+set_option linter.style.formal_proof_palomar false in
 /-- Erdős observed $g(4)=5$ (as with the happy ending problem). -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://github.com/Theodore-Liu/erdos-216-lean/blob/28cf8dda1b36166b00634daaf04e7c96008782f9/Solution.lean#L25"]
 theorem erdos_216.variants.g4 : (cardSet 4).Nonempty ∧ g 4 = 5 := by
   sorry
 
@@ -95,8 +99,10 @@ theorem erdos_216.variants.g6_exists : (cardSet 6).Nonempty := by
 theorem erdos_216.variants.g6 : g 6 = 30 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Horton [Ho83] showed that $g(n)$ does not exist for $n\geq 7$. -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://github.com/Theodore-Liu/erdos-216-lean/blob/28cf8dda1b36166b00634daaf04e7c96008782f9/Solution.lean#L22"]
 theorem erdos_216.variants.horton : ∀ n ≥ 7, cardSet n = ∅ := by
   sorry
 
