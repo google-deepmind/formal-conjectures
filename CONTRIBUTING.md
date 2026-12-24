@@ -147,12 +147,14 @@ source you cite:
 - `HilbertProblems` — [Hilbert's problems](https://en.wikipedia.org/wiki/Hilbert%27s_problems).
 - `Kourovka` — [Kourovka Notebook](https://arxiv.org/pdf/1401.0300) (group
   theory).
+- `LittProblems` — [Daniel Litt's open problems](https://www.problemsilike.com/).
 - `Mathoverflow` — open problems from [MathOverflow](https://mathoverflow.net/) (**do not add solved problems**; see [`FormalConjectures/Mathoverflow/README.md`](FormalConjectures/Mathoverflow/README.md)).
 - `Millennium` — [Millennium Prize Problems](https://www.claymath.org/millennium-problems/).
 - `OEIS` — open problems from the [OEIS](https://oeis.org/) (**do not add solved problems**; see [`FormalConjectures/OEIS/README.md`](FormalConjectures/OEIS/README.md)).
-- `OpenQuantumProblems` — open problems in quantum theory.
-- `OptimizationConstants` — open problems about optimization constants.
+- `OpenQuantumProblems` — [Open Quantum Problems](https://oqp.iqoqi.oeaw.ac.at/) in quantum theory.
+- `OptimizationConstants` — [Optimization Constants](https://teorth.github.io/optimizationproblems/) open problems.
 - `Paper` — research papers not on arXiv.
+- `Randomstrasse` — [Randomstrasse 101](https://randomstrasse101.math.ethz.ch/).
 - `Wikipedia` — [Wikipedia's list of unsolved problems](https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics).
 - `WrittenOnTheWallII` — the "Written on the Wall II" problem list.
 - `Other` — anything that doesn't fit above.
