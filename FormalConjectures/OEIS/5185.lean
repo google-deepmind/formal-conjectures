@@ -35,12 +35,6 @@ problem whether the sequence is defined for all positive integers.
 
 namespace OeisA5185
 
-/-- Return the `n`-th element of a list, if it exists. -/
-def listGet? : List ℕ → ℕ → Option ℕ
-  | [], _ => none
-  | x :: _, 0 => some x
-  | _ :: xs, n + 1 => listGet? xs n
-
 /--
 `qPrefix n` is the list of the first `n` terms of the Hofstadter Q-sequence,
 provided all terms up to `n` can be computed. If the recurrence ever attempts
@@ -56,10 +50,10 @@ def qPrefix : ℕ → Option (List ℕ)
           if m ≤ 2 then
             some (xs ++ [1])
           else
-            match listGet? xs (m - 2), listGet? xs (m - 3) with
+            match xs[m - 2]?, xs[m - 3]? with
             | some x, some y =>
                 if 0 < x ∧ x < m ∧ 0 < y ∧ y < m then
-                  match listGet? xs (m - x - 1), listGet? xs (m - y - 1) with
+                  match xs[m - x - 1]?, xs[m - y - 1]? with
                   | some u, some v => some (xs ++ [u + v])
                   | _, _ => none
                 else
@@ -73,7 +67,7 @@ index `n`.
 -/
 def a (n : ℕ) : Option ℕ :=
   match qPrefix n with
-  | some xs => listGet? xs (n - 1)
+  | some xs => xs[n - 1]?
   | none => none
 
 /--
@@ -104,13 +98,13 @@ theorem a_5 : a 5 = some 3 := by
   decide
 
 /--
-The Hofstadter Q-sequence is well-defined for all positive integers; equivalently,
-for every $n \ge 3$, $Q(n-1) < n$ and $Q(n-2) < n$.
+Is the Hofstadter Q-sequence well-defined for all positive integers? Equivalently,
+is it true that for every $n \ge 3$, $Q(n-1) < n$ and $Q(n-2) < n$?
 
 OEIS comment: "In fact it is not even known if this sequence is defined for all
 positive n."
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem conjecture : ∀ n : ℕ, 3 ≤ n → WellDefinedAt n := by
   sorry
 
