@@ -40,7 +40,7 @@ here.
   Class Groups and Related Topics, Proc. Sympos. Pure Math. **74**, AMS, 2006, 71–80.
 - [Po78] J. Powell, *Two theorems on the mapping class group of a surface*, Proc. Amer. Math.
   Soc. **68** (1978), 347–350.
-- [Pu12] A. Putman, *A note on the abelianizations of finite-index subgroups of the mapping class
+- [Pu10] A. Putman, *A note on the abelianizations of finite-index subgroups of the mapping class
   group*, Proc. Amer. Math. Soc. **138** (2010), 753–758.
 - [PW13] A. Putman and B. Wieland, *Abelian quotients of subgroups of the mapping class group and
   higher Prym representations*, J. Lond. Math. Soc. (2) **88** (2013), 79–96.
@@ -245,7 +245,8 @@ theorem finite_subgroup_multiplicative_int_eq_bot
 /-- If a group has finite abelianization, then every homomorphism to $\mathbb{Z}$ is trivial. -/
 @[category test, AMS 20 57]
 theorem hom_int_trivial_of_hasFiniteAbelianization {G : Type*} [Group G]
-    (hG : HasFiniteAbelianization G) (f : G →* Multiplicative ℤ) : f = 1 := by
+    (hG : HasFiniteAbelianization G) : HasNoNontrivialIntHom G := by
+  intro f
   have : Finite (Group.Abelianization G) := hG
   let f' : Group.Abelianization G →* Multiplicative ℤ := Group.Abelianization.lift f
   have hrange : Finite f'.range := Finite.of_surjective f'.rangeRestrict f'.rangeRestrict_surjective
