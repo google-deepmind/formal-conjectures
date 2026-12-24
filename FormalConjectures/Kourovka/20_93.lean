@@ -18,10 +18,10 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# Finite-group theorems for periodic Shunkov groups
+# Finite-group theorems for (periodic) Shunkov groups
 
 Kourovka Notebook Problem 20.93 asks whether three theorems of finite group theory remain
-true for periodic Shunkov groups: the Baer--Suzuki theorem, the Burnside--Brauer--Suzuki
+true for (periodic) Shunkov groups: the Baer--Suzuki theorem, the Burnside--Brauer--Suzuki
 theorem, and Glauberman's $Z^*$-theorem.
 
 A group is a Shunkov group if, for every finite subgroup $H$, any two conjugate elements of
@@ -29,11 +29,16 @@ prime order in $N_G(H)/H$ generate a finite subgroup. A group is periodic if eve
 has finite order. A Sylow $2$-subgroup is a maximal $2$-subgroup. The odd core $O(G)$ is the
 largest normal subgroup whose elements all have odd order, when such a subgroup exists.
 
-The Baer--Suzuki theorem says that a $p$-element whose conjugates all generate $p$-groups
+The Baer--Suzuki theorem says that a $p$-element whose conjugates all generate finite $p$-groups
 with it lies in a normal $p$-subgroup. The Burnside--Brauer--Suzuki theorem says that a
 group with a nontrivial Sylow $2$-subgroup containing only one involution has a normal
 section of order $2$. Glauberman's $Z^*$-theorem says that an involution whose products with
 its conjugates all have odd order becomes central modulo $O(G)$.
+
+Following the parenthetical "(periodic)" in the problem statement, the statements
+`kourovka_20_93_a`, `kourovka_20_93_b`, and `kourovka_20_93_c` below formalize the periodic
+case: they assume that the Shunkov group is periodic. The general (non-periodic) versions
+of these questions are not formalized here.
 
 The December 2026 Kourovka Notebook lists Problem 20.93 with no solution comment. The
 corresponding statements fail for general periodic groups, but the Shunkov case remains
@@ -51,7 +56,7 @@ open.
 
 @[expose] public section
 
-namespace ShunkovFiniteGroupTheorems
+namespace Kourovka.«20.93»
 
 /-- A group is periodic if every element has finite order. -/
 def IsPeriodic (G : Type*) [Group G] : Prop :=
@@ -122,18 +127,21 @@ theorem isOddCore_bot : IsOddCore (⊥ : Subgroup PUnit) := by
     exact Subsingleton.elim _ _
 
 /--
-Does the Baer--Suzuki theorem hold for periodic Shunkov groups?
+Does the Baer--Suzuki theorem hold for (periodic) Shunkov groups? This statement formalizes the periodic case:
+it assumes that the group is periodic.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_20_93_a :
     ∀ (G : Type) [Group G], IsPeriodic G → IsShunkov G →
       ∀ (p : ℕ) (a : G), Nat.Prime p → IsPElement p a →
-        (∀ g : G, IsPGroup p (Subgroup.closure ({a, g * a * g⁻¹} : Set G))) →
+        (∀ g : G, Finite (Subgroup.closure ({a, g * a * g⁻¹} : Set G)) ∧
+          IsPGroup p (Subgroup.closure ({a, g * a * g⁻¹} : Set G))) →
           ∃ N : Subgroup G, N.Normal ∧ IsPGroup p N ∧ a ∈ N := by
   sorry
 
 /--
-Does the Burnside--Brauer--Suzuki theorem hold for periodic Shunkov groups?
+Does the Burnside--Brauer--Suzuki theorem hold for (periodic) Shunkov groups? This statement formalizes the periodic case:
+it assumes that the group is periodic.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_20_93_b :
@@ -145,7 +153,8 @@ theorem kourovka_20_93_b :
   sorry
 
 /--
-Does Glauberman's $Z^*$-theorem hold for periodic Shunkov groups?
+Does Glauberman's $Z^*$-theorem hold for (periodic) Shunkov groups? This statement formalizes the periodic case:
+it assumes that the group is periodic.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_20_93_c :
@@ -158,4 +167,4 @@ theorem kourovka_20_93_c :
                 @QuotientGroup.mk' G _ O hN (i * g) := by
   sorry
 
-end ShunkovFiniteGroupTheorems
+end Kourovka.«20.93»
