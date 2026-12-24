@@ -43,7 +43,8 @@ The claim is false. Take four $5$-cycles $c^i_0 \dots c^i_4$ ($i = 1, \dots, 4$)
 $c^{i+1}_2$ for $i = 1, 2, 3$ ($20$ vertices). The graph has a Hamiltonian path, so $p = 1$, and
 $b = 16$. Here $\gamma_t = 10$, while the right side is $9$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1"]
 theorem conjecture289 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected → 2 < Fintype.card α →

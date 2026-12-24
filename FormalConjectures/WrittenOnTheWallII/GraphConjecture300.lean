@@ -44,7 +44,8 @@ The claim is false. Take $K_4$ with a leaf and attach a pendant path with two ne
 of its $5$ vertices ($15$ vertices). Here $\gamma_t = 10$. In the complement the smallest local
 independence is $2$, attained by $4$ vertices, so the right side is $19/2$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1"]
 theorem conjecture300 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected → 2 < Fintype.card α →

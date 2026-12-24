@@ -47,7 +47,8 @@ pendant path with two new vertices at each of these $7$ vertices ($21$ vertices)
 $\gamma_t = 14$. The center has $7$ vertices with average degree $33/7$, and in the complement the
 largest local independence is $5$, attained by $9$ vertices. So the right side is $96/7$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1"]
 theorem conjecture303 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected → 2 < Fintype.card α →

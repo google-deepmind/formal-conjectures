@@ -43,7 +43,8 @@ The claim is false. Take a vertex $c$ and three copies of $K_4$, and join $c$ by
 vertex of each copy ($13$ vertices). Here $\gamma_t = 4$. The radius is $2$, and $c$ is the only
 vertex in no $K_4$, so the right side is $3$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1"]
 theorem conjecture311 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected → 2 < Fintype.card α →

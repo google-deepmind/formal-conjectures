@@ -48,7 +48,8 @@ This graph has $42$ vertices and $73$ edges. Here $\gamma_t = 15$, and the diame
 attained between the tops of the outer ladders. The two leaves are the only vertices in no
 triangle, so the right side is $14$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1"]
 theorem conjecture313 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected → 2 < Fintype.card α →

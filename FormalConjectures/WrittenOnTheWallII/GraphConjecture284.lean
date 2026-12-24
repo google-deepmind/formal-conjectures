@@ -44,7 +44,8 @@ $p_2$, $p_4$, $p_6$ and $p_8$, and add a leaf at $p_4$ ($35$ vertices). The leaf
 of minimum degree, so $|A| = |N(A)| = 1$. Here $\mu = 15$ and $\gamma_t = 17$, while the right side
 is $16$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1"]
 theorem conjecture284 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected → 2 < Fintype.card α →

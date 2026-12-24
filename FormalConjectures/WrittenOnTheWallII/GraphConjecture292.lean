@@ -45,7 +45,8 @@ The claim is false. Take the star $K_{1,5}$ and attach a pendant path with two n
 of its $6$ vertices ($18$ vertices, a tree). Here $\gamma_t = 12$, while $k = 3$ and the residue is
 $8$, so the right side is $11$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1"]
 theorem conjecture292 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected → 2 < Fintype.card α →

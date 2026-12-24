@@ -43,7 +43,8 @@ The claim is false. Take $K_5$ and attach a pendant path with two new vertices a
 vertices ($15$ vertices). Here $\gamma_t = 10$, the largest even degree is $2$, and $\alpha = 6$, so
 the right side is $8$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1"]
 theorem conjecture312 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected → 2 < Fintype.card α →

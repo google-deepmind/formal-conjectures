@@ -42,7 +42,8 @@ The claim is false. Take $K_{12}$ minus a perfect matching and attach a pendant 
 vertices at each of its $12$ vertices ($36$ vertices). Here $\gamma_t = 24$ and the residue is $11$,
 so the right side is $22$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1"]
 theorem conjecture293 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected → 2 < Fintype.card α →
