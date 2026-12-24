@@ -59,7 +59,7 @@ bounds.
   Ann. Probab. 23 (1995), 977–1005.
 - [BKS03] Benjamini, I., Kalai, G. and Schramm, O., *First passage percolation has sublinear
   distance variance*, Ann. Probab. 31 (2003), 1970–1978.
-- [ADH17] Auffinger, A., Damron, M. and Hanson, J., *50 years of first-passage percolation*,
+- [[ADH17]](https://arxiv.org/abs/1511.03262) Auffinger, A., Damron, M. and Hanson, J., *50 years of first-passage percolation*,
   University Lecture Series 68, Amer. Math. Soc., 2017. arXiv:1511.03262.
 - [DHS15] Damron, M., Hanson, J. and Sosoe, P., *Sublinear variance in first-passage percolation
   for general distributions*, Probab. Theory Related Fields 163 (2015), 223–258.
@@ -73,22 +73,22 @@ open scoped Topology
 namespace FppFluctuationExponent
 
 /-- Adjacency of the nearest-neighbour square lattice: the $\ell^1$ distance is $1$. -/
-def z2Adj (u v : ℤ × ℤ) : Prop :=
+def Z2Adj (u v : ℤ × ℤ) : Prop :=
   Int.natAbs (u.1 - v.1) + Int.natAbs (u.2 - v.2) = 1
 
 /-- The nearest-neighbour square lattice. Vertices $u$ and $v$ are adjacent when their
 $\ell^1$ distance is $1$. -/
-def Z2Graph : SimpleGraph (ℤ × ℤ) where
-  Adj := z2Adj
+def z2Graph : SimpleGraph (ℤ × ℤ) where
+  Adj := Z2Adj
   symm := ⟨fun u v h => by
-    dsimp [z2Adj] at h ⊢
+    dsimp [Z2Adj] at h ⊢
     omega⟩
   loopless := ⟨fun u h => by
-    dsimp [z2Adj] at h
+    dsimp [Z2Adj] at h
     omega⟩
 
 /-- An edge-weight configuration on the square lattice. -/
-abbrev Config := Z2Graph.edgeSet → ℝ
+abbrev Config := z2Graph.edgeSet → ℝ
 
 /-- The $\ell^1$ distance on $\mathbb{Z}^2$. -/
 def latticeDist (u v : ℤ × ℤ) : ℕ :=
@@ -97,22 +97,22 @@ def latticeDist (u v : ℤ × ℤ) : ℕ :=
 /-- The weight of an unordered pair, and $0$ if the pair is not a lattice edge. -/
 noncomputable def edgeWeight (ω : Config) (e : Sym2 (ℤ × ℤ)) : ℝ :=
   open scoped Classical in
-  if h : e ∈ Z2Graph.edgeSet then ω ⟨e, h⟩ else 0
+  if h : e ∈ z2Graph.edgeSet then ω ⟨e, h⟩ else 0
 
 /-- The total weight of the edges of a walk. -/
-noncomputable def walkWeight (ω : Config) {u v : ℤ × ℤ} (p : Z2Graph.Walk u v) : ℝ :=
+noncomputable def walkWeight (ω : Config) {u v : ℤ × ℤ} (p : z2Graph.Walk u v) : ℝ :=
   (p.edges.map (edgeWeight ω)).sum
 
 /-- The first-passage time from $u$ to $v$: the infimum of the weights of walks from $u$ to $v$. -/
 noncomputable def passageTime (ω : Config) (u v : ℤ × ℤ) : ℝ :=
-  sInf (Set.range fun p : Z2Graph.Walk u v => walkWeight ω p)
+  sInf (Set.range fun p : z2Graph.Walk u v => walkWeight ω p)
 
 instance : IsProbabilityMeasure (expMeasure 1) :=
   isProbabilityMeasure_expMeasure zero_lt_one
 
 /-- The law of i.i.d. rate-$1$ exponential edge weights. -/
 noncomputable def expOneProductMeasure : Measure Config :=
-  Measure.infinitePi fun _ : Z2Graph.edgeSet => expMeasure 1
+  Measure.infinitePi fun _ : z2Graph.edgeSet => expMeasure 1
 
 /-- The variance of the axial first-passage time $T((0,0),(n,0))$. -/
 noncomputable def axialVariance (n : ℕ) : ℝ :=
@@ -123,7 +123,7 @@ lemma latticeDist_self (u : ℤ × ℤ) : latticeDist u u = 0 := by
   simp [latticeDist]
 
 @[category API, AMS 60]
-lemma latticeDist_eq_adj (u v : ℤ × ℤ) : Z2Graph.Adj u v ↔ latticeDist u v = 1 := by
+lemma latticeDist_eq_adj (u v : ℤ × ℤ) : z2Graph.Adj u v ↔ latticeDist u v = 1 := by
   rfl
 
 @[category API, AMS 60]
@@ -139,7 +139,7 @@ lemma latticeDist_triangle (u v w : ℤ × ℤ) :
   omega
 
 @[category API, AMS 60]
-lemma latticeDist_le_length {u v : ℤ × ℤ} (p : Z2Graph.Walk u v) :
+lemma latticeDist_le_length {u v : ℤ × ℤ} (p : z2Graph.Walk u v) :
     latticeDist u v ≤ p.length := by
   induction p with
   | nil => simp [latticeDist_self]
@@ -150,159 +150,105 @@ lemma latticeDist_le_length {u v : ℤ × ℤ} (p : Z2Graph.Walk u v) :
     omega
 
 @[category API, AMS 60]
-lemma adj_step_right (x y : ℤ) : Z2Graph.Adj (x, y) (x + 1, y) := by
-  change z2Adj (x, y) (x + 1, y)
-  dsimp [z2Adj]
-  omega
+lemma adj_right (x y : ℤ) : z2Graph.Adj (x, y) (x + 1, y) := by
+  dsimp [z2Graph, Z2Adj]; omega
 
 @[category API, AMS 60]
-lemma adj_step_left (x y : ℤ) : Z2Graph.Adj (x, y) (x - 1, y) := by
-  change z2Adj (x, y) (x - 1, y)
-  dsimp [z2Adj]
-  omega
+lemma adj_up (x y : ℤ) : z2Graph.Adj (x, y) (x, y + 1) := by
+  dsimp [z2Graph, Z2Adj]; omega
+
+def walkRight (y : ℤ) : (n : ℕ) → (x : ℤ) → z2Graph.Walk (x, y) (x + n, y)
+  | 0, x => (SimpleGraph.Walk.nil : z2Graph.Walk (x, y) (x, y)).copy rfl (by simp)
+  | n + 1, x => (SimpleGraph.Walk.cons (adj_right x y) (walkRight y n (x + 1))).copy rfl (by push_cast; ring_nf)
 
 @[category API, AMS 60]
-lemma adj_step_up (x y : ℤ) : Z2Graph.Adj (x, y) (x, y + 1) := by
-  change z2Adj (x, y) (x, y + 1)
-  dsimp [z2Adj]
-  omega
+lemma walkRight_length (y : ℤ) (n : ℕ) (x : ℤ) : (walkRight y n x).length = n := by
+  induction n generalizing x with
+  | zero => simp [walkRight]
+  | succ n ih => simp [walkRight, ih]
+
+def walkUp (x : ℤ) : (n : ℕ) → (y : ℤ) → z2Graph.Walk (x, y) (x, y + n)
+  | 0, y => (SimpleGraph.Walk.nil : z2Graph.Walk (x, y) (x, y)).copy rfl (by simp)
+  | n + 1, y => (SimpleGraph.Walk.cons (adj_up x y) (walkUp x n (y + 1))).copy rfl (by push_cast; ring_nf)
 
 @[category API, AMS 60]
-lemma adj_step_down (x y : ℤ) : Z2Graph.Adj (x, y) (x, y - 1) := by
-  change z2Adj (x, y) (x, y - 1)
-  dsimp [z2Adj]
-  omega
+lemma walkUp_length (x : ℤ) (n : ℕ) (y : ℤ) : (walkUp x n y).length = n := by
+  induction n generalizing y with
+  | zero => simp [walkUp]
+  | succ n ih => simp [walkUp, ih]
 
-@[category API, AMS 60]
-lemma latticeDist_step_right {x y : ℤ} {v : ℤ × ℤ} (h : x < v.1) :
-    latticeDist (x + 1, y) v + 1 = latticeDist (x, y) v := by
-  dsimp [latticeDist]
-  omega
+noncomputable def latticeWalk (u v : ℤ × ℤ) : z2Graph.Walk u v :=
+  have horiz : z2Graph.Walk u (v.1, u.2) :=
+    if h : u.1 ≤ v.1 then
+      (walkRight u.2 (v.1 - u.1).toNat u.1).copy rfl (by ext <;> simp; omega)
+    else
+      ((walkRight u.2 (u.1 - v.1).toNat v.1).copy (v' := u) rfl (by ext <;> simp; omega)).reverse
+  have vert : z2Graph.Walk (v.1, u.2) v :=
+    if h : u.2 ≤ v.2 then
+      (walkUp v.1 (v.2 - u.2).toNat u.2).copy rfl (by ext <;> simp; omega)
+    else
+      ((walkUp v.1 (u.2 - v.2).toNat v.2).copy (v' := (v.1, u.2)) rfl
+        (by ext <;> simp; omega)).reverse
+  horiz.append vert
 
-@[category API, AMS 60]
-lemma latticeDist_step_left {x y : ℤ} {v : ℤ × ℤ} (h : v.1 < x) :
-    latticeDist (x - 1, y) v + 1 = latticeDist (x, y) v := by
-  dsimp [latticeDist]
-  omega
-
-@[category API, AMS 60]
-lemma latticeDist_step_up {x y : ℤ} {v : ℤ × ℤ} (_hx : x = v.1) (h : y < v.2) :
-    latticeDist (x, y + 1) v + 1 = latticeDist (x, y) v := by
-  dsimp [latticeDist]
-  omega
-
-@[category API, AMS 60]
-lemma latticeDist_step_down {x y : ℤ} {v : ℤ × ℤ} (_hx : x = v.1) (h : v.2 < y) :
-    latticeDist (x, y - 1) v + 1 = latticeDist (x, y) v := by
-  dsimp [latticeDist]
-  omega
-
-@[category API, AMS 60]
-lemma latticeDist_pos_of_ne {u v : ℤ × ℤ} (h : u ≠ v) : 0 < latticeDist u v := by
-  have hcoord : u.1 ≠ v.1 ∨ u.2 ≠ v.2 := by
-    contrapose! h
-    exact Prod.ext h.1 h.2
-  dsimp [latticeDist]
-  omega
-
-@[category API, AMS 60]
-lemma exists_step_toward {u v : ℤ × ℤ} (h : u ≠ v) :
-    ∃ w, Z2Graph.Adj u w ∧ latticeDist w v + 1 = latticeDist u v := by
-  by_cases hx : u.1 < v.1
-  · refine ⟨(u.1 + 1, u.2), adj_step_right u.1 u.2, ?_⟩
-    simpa using latticeDist_step_right (x := u.1) (y := u.2) (v := v) hx
-  · by_cases hx' : v.1 < u.1
-    · refine ⟨(u.1 - 1, u.2), adj_step_left u.1 u.2, ?_⟩
-      simpa using latticeDist_step_left (x := u.1) (y := u.2) (v := v) hx'
-    · have hxeq : u.1 = v.1 := le_antisymm (le_of_not_gt hx') (le_of_not_gt hx)
-      by_cases hy : u.2 < v.2
-      · refine ⟨(u.1, u.2 + 1), adj_step_up u.1 u.2, ?_⟩
-        simpa using latticeDist_step_up (x := u.1) (y := u.2) (v := v) hxeq hy
-      · have hy2 : v.2 < u.2 := by
-          have : u.2 ≠ v.2 := fun hyeq => h (Prod.ext hxeq hyeq)
-          omega
-        refine ⟨(u.1, u.2 - 1), adj_step_down u.1 u.2, ?_⟩
-        simpa using latticeDist_step_down (x := u.1) (y := u.2) (v := v) hxeq hy2
-
-/-- There is a walk from $u$ to $v$ whose length equals the $\ell^1$ distance. -/
-@[category API, AMS 60]
-lemma exists_walk_length_latticeDist (u v : ℤ × ℤ) :
-    ∃ p : Z2Graph.Walk u v, p.length = latticeDist u v := by
-  generalize hn : latticeDist u v = n
-  induction n using Nat.strong_induction_on generalizing u v with
-  | ind n ih =>
-    by_cases huv : u = v
-    · subst huv
-      refine ⟨SimpleGraph.Walk.nil, ?_⟩
-      simp [latticeDist_self] at hn
-      rw [SimpleGraph.Walk.length_nil]
-      exact hn
-    · obtain ⟨w, hadj, hstep⟩ := exists_step_toward huv
-      have hw : latticeDist w v < n := by omega
-      obtain ⟨p, hp⟩ := ih (latticeDist w v) hw w v rfl
-      refine ⟨SimpleGraph.Walk.cons hadj p, ?_⟩
-      simp [SimpleGraph.Walk.length_cons, hp]
-      omega
-
-noncomputable def latticeWalk (u v : ℤ × ℤ) : Z2Graph.Walk u v :=
-  (exists_walk_length_latticeDist u v).choose
-
-instance (u v : ℤ × ℤ) : Nonempty (Z2Graph.Walk u v) :=
+instance (u v : ℤ × ℤ) : Nonempty (z2Graph.Walk u v) :=
   ⟨latticeWalk u v⟩
 
 @[category API, AMS 60]
-lemma latticeWalk_length (u v : ℤ × ℤ) : (latticeWalk u v).length = latticeDist u v :=
-  (exists_walk_length_latticeDist u v).choose_spec
+lemma latticeWalk_length (u v : ℤ × ℤ) : (latticeWalk u v).length = latticeDist u v := by
+  simp only [latticeWalk, SimpleGraph.Walk.length_append]
+  split_ifs <;> simp_all [SimpleGraph.Walk.length_copy, SimpleGraph.Walk.length_reverse,
+    walkRight_length, walkUp_length, latticeDist] <;> omega
 
 @[category API, AMS 60]
-lemma edgeWeight_of_mem (ω : Config) {e : Sym2 (ℤ × ℤ)} (he : e ∈ Z2Graph.edgeSet) :
+lemma edgeWeight_of_mem (ω : Config) {e : Sym2 (ℤ × ℤ)} (he : e ∈ z2Graph.edgeSet) :
     edgeWeight ω e = ω ⟨e, he⟩ := by
   simp [edgeWeight, he]
 
 @[category API, AMS 60]
 lemma walkWeight_nonneg {ω : Config} (hω : ∀ e, 0 ≤ ω e) {u v : ℤ × ℤ}
-    (p : Z2Graph.Walk u v) : 0 ≤ walkWeight ω p := by
+    (p : z2Graph.Walk u v) : 0 ≤ walkWeight ω p := by
   refine List.sum_nonneg ?_
   intro x hx
   obtain ⟨e, he, rfl⟩ := List.mem_map.mp hx
-  have he' : e ∈ Z2Graph.edgeSet := p.edges_subset_edgeSet he
+  have he' : e ∈ z2Graph.edgeSet := p.edges_subset_edgeSet he
   simpa [edgeWeight_of_mem ω he'] using hω ⟨e, he'⟩
 
 @[category API, AMS 60]
 lemma walkWeight_nil (ω : Config) (u : ℤ × ℤ) :
-    walkWeight ω (SimpleGraph.Walk.nil : Z2Graph.Walk u u) = 0 := by
+    walkWeight ω (SimpleGraph.Walk.nil : z2Graph.Walk u u) = 0 := by
   simp [walkWeight, SimpleGraph.Walk.edges_nil]
 
 @[category API, AMS 60]
 lemma walkWeight_append (ω : Config) {u v w : ℤ × ℤ}
-    (p : Z2Graph.Walk u v) (q : Z2Graph.Walk v w) :
+    (p : z2Graph.Walk u v) (q : z2Graph.Walk v w) :
     walkWeight ω (p.append q) = walkWeight ω p + walkWeight ω q := by
   simp [walkWeight, SimpleGraph.Walk.edges_append, List.map_append, List.sum_append]
 
 @[category API, AMS 60]
-lemma walkWeight_reverse (ω : Config) {u v : ℤ × ℤ} (p : Z2Graph.Walk u v) :
+lemma walkWeight_reverse (ω : Config) {u v : ℤ × ℤ} (p : z2Graph.Walk u v) :
     walkWeight ω p.reverse = walkWeight ω p := by
   simp [walkWeight, SimpleGraph.Walk.edges_reverse, List.map_reverse, List.sum_reverse]
 
 @[category API, AMS 60]
 lemma walkWeightSet_nonempty (ω : Config) (u v : ℤ × ℤ) :
-    (Set.range fun p : Z2Graph.Walk u v => walkWeight ω p).Nonempty :=
+    (Set.range fun p : z2Graph.Walk u v => walkWeight ω p).Nonempty :=
   ⟨walkWeight ω (latticeWalk u v), ⟨latticeWalk u v, rfl⟩⟩
 
 @[category API, AMS 60]
 lemma walkWeightSet_bddBelow {ω : Config} (hω : ∀ e, 0 ≤ ω e) (u v : ℤ × ℤ) :
-    BddBelow (Set.range fun p : Z2Graph.Walk u v => walkWeight ω p) :=
+    BddBelow (Set.range fun p : z2Graph.Walk u v => walkWeight ω p) :=
   ⟨0, fun _ ⟨p, hp⟩ => hp ▸ walkWeight_nonneg hω p⟩
 
 @[category API, AMS 60]
 lemma passageTime_le_walkWeight {ω : Config} (hω : ∀ e, 0 ≤ ω e) {u v : ℤ × ℤ}
-    (p : Z2Graph.Walk u v) : passageTime ω u v ≤ walkWeight ω p :=
+    (p : z2Graph.Walk u v) : passageTime ω u v ≤ walkWeight ω p :=
   csInf_le (walkWeightSet_bddBelow hω u v) ⟨p, rfl⟩
 
 @[category API, AMS 60]
 lemma exists_walkWeight_lt {ω : Config} (_hω : ∀ e, 0 ≤ ω e) (u v : ℤ × ℤ) {b : ℝ}
     (hb : passageTime ω u v < b) :
-    ∃ p : Z2Graph.Walk u v, walkWeight ω p < b := by
+    ∃ p : z2Graph.Walk u v, walkWeight ω p < b := by
   obtain ⟨_, ⟨p, rfl⟩, hw⟩ :=
     exists_lt_of_csInf_lt (walkWeightSet_nonempty ω u v) hb
   exact ⟨p, hw⟩
@@ -314,17 +260,17 @@ def unitConfig : Config := fun _ => 1
 lemma unitConfig_nonneg : ∀ e, 0 ≤ unitConfig e := fun _ => zero_le_one
 
 @[category API, AMS 60]
-lemma edgeWeight_unit {e : Sym2 (ℤ × ℤ)} (he : e ∈ Z2Graph.edgeSet) :
+lemma edgeWeight_unit {e : Sym2 (ℤ × ℤ)} (he : e ∈ z2Graph.edgeSet) :
     edgeWeight unitConfig e = 1 := by
   simp [edgeWeight_of_mem unitConfig he, unitConfig]
 
 @[category API, AMS 60]
-lemma walkWeight_unit {u v : ℤ × ℤ} (p : Z2Graph.Walk u v) :
+lemma walkWeight_unit {u v : ℤ × ℤ} (p : z2Graph.Walk u v) :
     walkWeight unitConfig p = p.length := by
   induction p with
   | nil => simp [walkWeight_nil]
   | @cons u v w h p ih =>
-    have he : s(u, v) ∈ Z2Graph.edgeSet := h
+    have he : s(u, v) ∈ z2Graph.edgeSet := h
     simp [walkWeight, SimpleGraph.Walk.edges_cons, edgeWeight_unit he,
       SimpleGraph.Walk.length_cons] at ih ⊢
     rw [ih]
@@ -340,7 +286,7 @@ theorem passageTime_self {ω : Config} (hω : ∀ e, 0 ≤ ω e) (u : ℤ × ℤ
     passageTime ω u u = 0 := by
   refine le_antisymm ?_ ?_
   · simpa [walkWeight_nil] using
-      passageTime_le_walkWeight hω (SimpleGraph.Walk.nil : Z2Graph.Walk u u)
+      passageTime_le_walkWeight hω (SimpleGraph.Walk.nil : z2Graph.Walk u u)
   · exact le_csInf (walkWeightSet_nonempty ω u u) fun _ ⟨p, hp⟩ =>
       hp ▸ walkWeight_nonneg hω p
 
@@ -355,8 +301,8 @@ theorem passageTime_nonneg {ω : Config} (hω : ∀ e, 0 ≤ ω e) (u v : ℤ ×
 theorem passageTime_symm (ω : Config) (u v : ℤ × ℤ) :
     passageTime ω u v = passageTime ω v u := by
   have hrange :
-      Set.range (fun p : Z2Graph.Walk u v => walkWeight ω p) =
-        Set.range (fun p : Z2Graph.Walk v u => walkWeight ω p) := by
+      Set.range (fun p : z2Graph.Walk u v => walkWeight ω p) =
+        Set.range (fun p : z2Graph.Walk v u => walkWeight ω p) := by
     ext w
     constructor
     · rintro ⟨p, rfl⟩
@@ -382,11 +328,11 @@ theorem passageTime_triangle {ω : Config} (hω : ∀ e, 0 ≤ ω e) (u v w : �
 @[category test, AMS 60]
 theorem passageTime_const_one (n : ℕ) :
     passageTime unitConfig (0, 0) ((n : ℤ), 0) = n := by
-  have hmem : (n : ℝ) ∈ Set.range fun p : Z2Graph.Walk (0, 0) ((n : ℤ), 0) =>
+  have hmem : (n : ℝ) ∈ Set.range fun p : z2Graph.Walk (0, 0) ((n : ℤ), 0) =>
       walkWeight unitConfig p := by
     refine ⟨latticeWalk (0, 0) ((n : ℤ), 0), ?_⟩
     simp [walkWeight_unit, latticeWalk_length, latticeDist_origin_axis]
-  have hlb : ∀ w ∈ Set.range fun p : Z2Graph.Walk (0, 0) ((n : ℤ), 0) =>
+  have hlb : ∀ w ∈ Set.range fun p : z2Graph.Walk (0, 0) ((n : ℤ), 0) =>
       walkWeight unitConfig p, (n : ℝ) ≤ w := by
     rintro _ ⟨p, rfl⟩
     have hlen := latticeDist_le_length p
@@ -406,7 +352,7 @@ theorem expOneProductMeasure_isProbabilityMeasure :
 Equip the edges of the nearest-neighbour lattice with i.i.d. exponential weights of rate $1$.
 Then the variance of the first-passage time from $(0,0)$ to $(n,0)$ satisfies
 $$\lim_{n\to\infty} \frac{\log \operatorname{Var} T((0,0),(n,0))}{\log n} = \frac{2}{3}.$$
-This is the prediction $\chi = 1/3$ recorded in [ADH17, Section 3.1, Question 13]. -/
+This is the prediction $\chi = 1/3$ recorded in [[ADH17](https://arxiv.org/abs/1511.03262), Section 3.1, Question 13]. -/
 @[category research open, AMS 60]
 theorem fpp_fluctuation_exponent_conjecture :
     Tendsto (fun n : ℕ => Real.log (axialVariance n) / Real.log n) atTop (𝓝 (2 / 3)) := by
