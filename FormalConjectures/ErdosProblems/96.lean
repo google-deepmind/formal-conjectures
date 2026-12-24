@@ -60,10 +60,15 @@ noncomputable def maxConvexUnitDistances (n : ℕ) : ℕ :=
 /--
 If $n$ points in $\mathbb{R}^2$ form a convex polygon then there are $O(n)$ many pairs which are
 distance $1$ apart.
+
+This conjecture is false: Kruer, Kohlmeyer, and Price (2026) constructed convex $n$-gons
+with $\gg n \log \log n$ unit-distance pairs
+(see [erdosproblems.com/96](https://www.erdosproblems.com/96)).
 -/
-@[category research open, question, AMS 52]
+@[category research solved, question, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000203"]
 theorem erdos_96 :
-    (fun n => (maxConvexUnitDistances n : ℝ)) =O[atTop] fun n => (n : ℝ) := by
+    ¬ ((fun n => (maxConvexUnitDistances n : ℝ)) =O[atTop] fun n => (n : ℝ)) := by
   sorry
 
 end Erdos96
