@@ -23,15 +23,10 @@ public import FormalConjecturesUtil
 Write $N(L,j,k)=2^L-1-2^j-2^k$ for integers $0 \le j<k<L$. These numbers are the all-ones
 binary strings of length $L$ with the digits in positions $j$ and $k$ cleared.
 
-If $k<L-1$, then $N$ has exactly two zero digits among its $L$ binary digits. Wagstaff's
-paper (Experimental Mathematics 10(2), 2001) states in its abstract that for $m\ge3$ there is
-no prime with $2m$ binary digits, exactly two of them zero. So for even $L\ge6$ and $k<L-1$ no such
-prime exists, and only odd $L$ can give primes. A later version of the paper states the
-result for $m\ge1$; the range is checked against the published version.
+For example, $N(6,1,3)=53=110101_2$ is prime.
 
 *References:*
 - [A000225](https://oeis.org/A000225) (the sequence $2^n-1$)
-- S. S. Wagstaff Jr., Prime numbers with a fixed number of one bits or zero bits in their binary representation, Experimental Mathematics 10(2) (2001).
 -/
 
 @[expose] public section
