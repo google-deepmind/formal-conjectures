@@ -25,11 +25,11 @@ Let $p_1, \dots, p_N$ and $q_1, \dots, q_N$ be two configurations of $N$ points 
 such that $|q_i - q_j| \le |p_i - p_j|$ for all $1 \le i, j \le N$ (a *contraction*).
 Independently conjectured by Poulsen [Po54] (for congruent balls) and Kneser [Kn55] (for general
 radii), the Kneser–Poulsen conjecture asserts that for any nonnegative radii $r_1, \dots, r_N$,
-$$\operatorname{Vol}_d!\left(\bigcup_{i=1}^N \overline{B}(q_i, r_i)\right) \le
-  \operatorname{Vol}_d!\left(\bigcup_{i=1}^N \overline{B}(p_i, r_i)\right)$$
+$$\operatorname{Vol}_d\!\left(\bigcup_{i=1}^N \overline{B}(q_i, r_i)\right) \le
+  \operatorname{Vol}_d\!\left(\bigcup_{i=1}^N \overline{B}(p_i, r_i)\right)$$
 and
-$$\operatorname{Vol}_d!\left(\bigcap_{i=1}^N \overline{B}(q_i, r_i)\right) \ge
-  \operatorname{Vol}_d!\left(\bigcap_{i=1}^N \overline{B}(p_i, r_i)\right).$$
+$$\operatorname{Vol}_d\!\left(\bigcap_{i=1}^N \overline{B}(q_i, r_i)\right) \ge
+  \operatorname{Vol}_d\!\left(\bigcap_{i=1}^N \overline{B}(p_i, r_i)\right).$$
 
 Bezdek and Connelly [BeCo02] proved both inequalities in the Euclidean plane ($d = 2$).
 The conjecture has been considered open in all dimensions $d \ge 3$, even when all balls have
