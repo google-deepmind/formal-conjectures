@@ -112,8 +112,10 @@ five, so the game is still running and it is the first component's turn. -/
 def IsLegalOpening (P : Position) : Prop :=
   Disjoint P.1 P.2 ∧ ¬ HasRun P.1 5 ∧ ¬ HasRun P.2 5
 
-/-- The empty board is a legal nonterminal opening, so Beck's empty-board question below is
-the case `P = (∅, ∅)` of the conjecture above. -/
+/-- The empty board is a legal nonterminal opening, so
+`mathoverflow_471302_conjecture_1` below applies at `P = (∅, ∅)` and gives
+`MoverWins (∅, ∅) ∨ MoverLoses (∅, ∅)`. Beck's Open Problem 4.1 asks for the left
+disjunct, so it is the stronger statement at this position. -/
 @[category test, AMS 5 91]
 theorem isLegalOpening_empty : IsLegalOpening (∅, ∅) := by
   have h5 : ¬ HasRun (∅ : Finset (ℤ × ℤ)) 5 := by
@@ -123,8 +125,8 @@ theorem isLegalOpening_empty : IsLegalOpening (∅, ∅) := by
 
 /-- **Conjecture 1 of [mathoverflow/471302]**: from a finite opening one of the players has a
 winning strategy. The winner need not be the player to move, and the opening need not be the
-empty board, so this is broader than Beck's Open Problem 4.1 below. It rules out a draw from
-every legal nonterminal opening. -/
+empty board, so it covers more openings than Beck's Open Problem 4.1 below while leaving
+open which player wins. It rules out a draw from every legal nonterminal opening. -/
 @[category research open, AMS 5 91]
 theorem mathoverflow_471302_conjecture_1 (P : Position) (hP : IsLegalOpening P) :
     MoverWins P ∨ MoverLoses P := by
@@ -132,10 +134,10 @@ theorem mathoverflow_471302_conjecture_1 (P : Position) (hP : IsLegalOpening P) 
 
 /-- **Beck's Open Problem 4.1** [Be08]: is unrestricted five-in-a-row a first player win?
 Black moves first on the empty board, so this asks for a win for the player to move from the
-empty position. Reported as a first player win by the `Gomoku.blackWins` result of [IGL],
-whose game definitions cover the same rules; its README reports 240 native Boolean certificate
-checks, which have not been replayed here. The broader conjecture above remains open. -/
-@[category research solved, question, AMS 5 91]
+empty position. [IGL] is a Lean development of the same rules that reports a first player
+win, but it is unrefereed and the 240 native Boolean certificate checks its README reports
+have not been replayed here, so the problem is recorded as open. -/
+@[category research open, question, AMS 5 91]
 theorem open_problem_4_1 : MoverWins (∅, ∅) := by
   sorry
 
