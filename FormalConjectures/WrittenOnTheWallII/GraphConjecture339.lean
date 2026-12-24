@@ -45,7 +45,8 @@ The claim is false. Take a vertex $r$ with five branches: three paths of length 
 $r u w$ with two leaves at $w$; and a path $r x y$ with one leaf at $x$ and two leaves at $y$
 ($19$ vertices). Here $\gamma_t = 10$, while the right side is $9$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1"]
 theorem conjecture339 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.IsTree → 2 < Fintype.card α →

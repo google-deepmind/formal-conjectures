@@ -48,7 +48,8 @@ leaves. Give each of $b$ and $c$ a neighbour $s$ that carries a leaf and a penda
 $2$ ($21$ vertices). Here $\gamma_t = 10$, while $\mathrm{isolates}(\langle S \rangle) = 2$,
 $\gamma = 7$ and no edge joins two vertices of the same degree, so the right side is $9$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1"]
 theorem conjecture336 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.IsTree → 2 < Fintype.card α →

@@ -42,11 +42,17 @@ $c(\langle M \rangle)$ is the number of components of the subgraph induced by $M
 of vertices of degree $2$, and $\mathrm{dist}_{\mathrm{avg}}(D_2)$ is the average distance to $D_2$
 over the vertices outside $D_2$.
 
+Some trees, such as the star on four vertices, have no vertex of degree $2$, and the average
+distance to $D_2$ is then undefined. The statement below takes
+$\mathrm{dist}_{\mathrm{avg}}(D_2) = 0$ in that case. This is a choice made in the formalization. It
+does not affect the refutation, because the tree below has a vertex of degree $2$.
+
 The claim is false. Take a vertex of degree $3$ with two leaves and a path of length $2$ attached
 ($5$ vertices). Here $\gamma_t = 2$, while $c(\langle M \rangle) = 1$ and
 $\mathrm{dist}_{\mathrm{avg}}(D_2) = 3/2$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1"]
 theorem conjecture378 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.IsTree → 2 < Fintype.card α →

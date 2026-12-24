@@ -46,8 +46,11 @@ and $0i$ for $5 \le i \le 11$. Here $\gamma_t = 3$, $B = \{2, 4\}$,
 $\mathrm{dist}_{\mathrm{avg}}(B) = 5/2$ and the median degree is $1$, so the right side is $7/2$.
 The tree is still a counterexample if $\mathrm{dist}_{\mathrm{avg}}(B)$ averages over all vertices,
 with distance $0$ on $B$: then the right side is $37/12$.
+
+The linked Lean proof uses the path on $4$ vertices.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1"]
 theorem conjecture374 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.IsTree → 2 < Fintype.card α →

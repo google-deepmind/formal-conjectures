@@ -44,7 +44,8 @@ lower median is the entry $d_{\lceil n/2 \rceil}$ of the degree sequence $d_1 \l
 The claim is false already for the path $P_5$. Here $\gamma_t(P_5) = 3$, while
 $\mathrm{ecc}(B) = 2$ and the lower median degree is $2$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1"]
 theorem conjecture375 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.IsTree → 2 < Fintype.card α →

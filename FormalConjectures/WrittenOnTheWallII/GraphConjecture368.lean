@@ -46,7 +46,8 @@ $c_1$ two leaves, $c_2$ and $c_3$ three leaves each, and each $t_i$ four leaves 
 Here $\gamma_t = 6$, attained by $\{c_1, t_1, c_2, t_2, c_3, t_3\}$, and the first zero appears at
 step $k = 6$, so the right side is $7$. The register's own counterexample has the same shape.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1"]
 theorem conjecture368 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.IsTree → 2 < Fintype.card α →

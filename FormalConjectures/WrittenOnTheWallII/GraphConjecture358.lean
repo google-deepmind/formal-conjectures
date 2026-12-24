@@ -48,7 +48,8 @@ $\mathrm{ecc}(C) = 7$.
 The support vertices $x_2, x_4, x_7, x_9, x_{12}, x_{14}$ are pairwise non-adjacent, so the
 right side is $7/2 + 6 = 19/2$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1"]
 theorem conjecture358 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.IsTree → 2 < Fintype.card α →
