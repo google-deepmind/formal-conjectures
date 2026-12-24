@@ -937,13 +937,14 @@ def oqp_35.answer : Set (ℕ × ℕ) := sorry
 theorem oqp_35 :
     {nd : ℕ × ℕ | 2 ≤ nd.1 ∧ 2 ≤ nd.2 ∧ ExistsAME nd.1 nd.2} = oqp_35.answer := by
   sorry
+  
 set_option linter.style.formal_proof_palomar false in
 /--
 An `AME(13, 26)` pure state exists, constructed by Pandya via mixed-phase coupling
 (`arXiv:2612.00509`, Sec. IV.4) and formally verified in pure-kernel Lean 4 (`oqp35-ame v2.3.1`,
 verified via `lake comparator` against `OpenQuantumProblem35.ExistsAME 13 26`).
 -/
-@[category research solved, AMS 81, AMS 15, AMS 94, formal_proof using lean4 at
+@[category research solved, AMS 81 15 94, formal_proof using lean4 at
   "https://github.com/Sun16z/oqp35-ame/blob/v2.3.1/Solution.lean#L27"]
 theorem pandya_ame13_26_exists : ExistsAME 13 26 := by
   sorry
