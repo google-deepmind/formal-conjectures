@@ -48,7 +48,7 @@ open Finset SimpleGraph
 
 namespace AvdTotalColoringConjecture
 
-variable {V : Type*} [Fintype V] [DecidableEq V]
+variable {V : Type*} [Fintype V]
 
 /-- A proper total `k`-coloring whose color sets distinguish adjacent vertices. -/
 @[category API, AMS 5]
@@ -70,11 +70,10 @@ most $\Delta + 3$ colors.
 -/
 @[category research open, AMS 5]
 theorem avd_total_coloring_conjecture :
-    ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
+    ∀ {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
       HasAVDTotalColoring G (G.maxDegree + 3) := by
   sorry
 
-omit [DecidableEq V] in
 /-- AVD total colorability is monotone in the number of colors. -/
 @[category test, AMS 5]
 theorem hasAVDTotalColoring_mono {G : SimpleGraph V} [DecidableRel G.Adj] {k m : ℕ}
@@ -99,7 +98,6 @@ theorem hasAVDTotalColoring_mono {G : SimpleGraph V} [DecidableRel G.Adj] {k m :
       simp [SimpleGraph.totalColorSet, c']
     exact image_injective (Fin.castLE_injective hkm) (by simpa [himage] using hsame)
 
-omit [DecidableEq V] in
 /-- An edgeless graph on a nonempty vertex set has an AVD total coloring with one color. -/
 @[category test, AMS 5]
 theorem hasAVDTotalColoring_one_of_edgeless [Nonempty V] :
