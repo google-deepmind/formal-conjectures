@@ -74,7 +74,8 @@ theorem erdos_589.upper_bound :
   sorry
 
 /-- Füredi [Fu91b] proved $\sqrt{n\log n}\ll g(n)$. -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000069"]
 theorem erdos_589.variants.furedi_lower_bound :
     (fun n : ℕ => Real.sqrt ((n : ℝ) * Real.log n)) =O[atTop]
       (fun n => (g n : ℝ)) := by

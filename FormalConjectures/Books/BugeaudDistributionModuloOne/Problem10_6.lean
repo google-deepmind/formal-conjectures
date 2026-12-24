@@ -90,7 +90,8 @@ theorem pollington_de_mathan (m : ℕ → ℕ) (hm : ∀ n, 0 < m n) (hlac : IsL
 /-- **Furstenberg's theorem** [Fur67] (the $\times 2, \times 3$ case). For every irrational
 number $\xi$, the two-parameter family $(\{\xi \, 2^m 3^n\})_{m, n \ge 1}$ is dense modulo
 one. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000184"]
 theorem furstenberg_two_three (ξ : ℝ) (hξ : Irrational ξ) :
     Dense {x : AddCircle (1 : ℝ) |
       ∃ m n : ℕ, 0 < m ∧ 0 < n ∧ x = ↑(ξ * (2 ^ m * 3 ^ n : ℕ))} := by

@@ -77,7 +77,8 @@ and $f(z)=z^k(z-a)$ where $a$ is sufficiently close to $(1+\frac{1}{k})k^{\frac{
 $\{ z: \lvert f(z)\rvert\leq 1\}$ has two components, and the component which contains $0$ is
 not convex.
 -/
-@[category research solved, AMS 30 52]
+@[category research solved, AMS 30 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_1047.variants.pommerenke :
     ∀ᶠ k : ℕ in Filter.atTop, ∃ δ : ℝ, 0 < δ ∧ ∀ a : ℝ,
       (1 + 1 / (k : ℝ)) * (k : ℝ) ^ ((1 : ℝ) / ((k : ℝ) + 1)) < a →
@@ -91,7 +92,8 @@ Goodman [Go66] proved that one of the three components of
 $$\{ z: \lvert (z^2+1)(z-2)^2\rvert < 5^{3/2}/4\}$$
 is not convex.
 -/
-@[category research solved, AMS 30 52]
+@[category research solved, AMS 30 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_1047.variants.goodman :
     (componentsIn (strictSublevelSet ((X ^ 2 + 1) * (X - C 2) ^ 2)
         ((5 : ℝ) ^ ((3 : ℝ) / 2) / 4))).ncard = 3 ∧
@@ -113,7 +115,8 @@ theorem erdos_1047.variants.goodman_simple_roots :
 /--
 The referee of the paper [Go66] also gave the example of $\lvert z(z^5-1)\rvert< 5\cdot 6^{-6/5}$.
 -/
-@[category research solved, AMS 30 52]
+@[category research solved, AMS 30 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_1047.variants.referee :
     (componentsIn (strictSublevelSet (X * (X ^ 5 - 1))
         (5 * (6 : ℝ) ^ (-(6 : ℝ) / 5)))).ncard = 6 ∧
