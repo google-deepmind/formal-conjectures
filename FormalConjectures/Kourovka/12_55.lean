@@ -1,0 +1,54 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+module
+
+public import FormalConjecturesUtil
+
+/-!
+# Problem 12.55
+
+by A. Mann
+
+*Reference:* [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), Problem 12.55.
+-/
+
+@[expose] public section
+
+namespace Kourovka.«12.55»
+
+/--
+$f(n)$, the number of groups of order $n$ up to isomorphism: the number of isomorphism classes of
+objects of `FiniteGrp.{0}` (the category of finite groups in the lowest universe) whose underlying
+group has cardinality $n$.
+-/
+noncomputable def numGroups (n : ℕ) : ℕ :=
+  (Quotient.mk (CategoryTheory.isIsomorphicSetoid FiniteGrp.{0}) ''
+    {G : FiniteGrp.{0} | Nat.card G = n}).ncard
+
+/--
+Let $f(n, p)$ be the number of groups of order $p^n$. Is $f(n, p)$ an increasing function of $p$
+for any fixed $n \geqslant 5$?
+
+Here $f(n, p)$ is `numGroups (p ^ n)`. "Increasing" is read in the weak sense
+($p < q$ implies $f(n, p) \leqslant f(n, q)$); the problem is open in either reading.
+-/
+@[category research open, question, AMS 20]
+theorem kourovka_12_55 :
+    ∀ n : ℕ, 5 ≤ n → ∀ p q : ℕ, p.Prime → q.Prime → p < q →
+      numGroups (p ^ n) ≤ numGroups (q ^ n) := by
+  sorry
+
+end Kourovka.«12.55»
