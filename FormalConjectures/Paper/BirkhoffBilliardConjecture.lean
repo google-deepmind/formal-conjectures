@@ -48,6 +48,8 @@ ellipses. The global conjecture for arbitrary smooth strictly convex planar doma
 
 @[expose] public section
 
+open scoped ContDiff
+
 namespace BirkhoffBilliardConjecture
 
 /-- A subset of the plane is an ellipse when it is the level set $Q(p - c) = 1$ of a positive
@@ -79,7 +81,7 @@ structure SmoothStrictlyConvexTable where
   of $\partial \Omega$. -/
   curve : ℝ → ℝ × ℝ
   /-- The boundary curve is $C^\infty$. -/
-  curve_smooth : ContDiff ℝ ⊤ curve
+  curve_smooth : ContDiff ℝ ∞ curve
   /-- The parametrization is $L$-periodic. -/
   curve_periodic : ∀ s, curve (s + period) = curve s
   /-- The parametrization has unit speed $|\gamma'(s)| = 1$. -/
@@ -139,9 +141,10 @@ def IsRotationalInvariantCurve (T : SmoothStrictlyConvexTable) (φ : ℝ → ℝ
 $(\mathbb{R}/L\mathbb{Z}) \times (0, \varepsilon)$ of the boundary in phase space is foliated by
 rotational invariant curves (see [KS18, pp. 316–319] and [BM25, §1]). -/
 def IsBirkhoffIntegrable (T : SmoothStrictlyConvexTable) : Prop :=
-  ∃ ε : ℝ, 0 < ε ∧ ε < Real.pi ∧
-    ∀ s₀ θ₀, 0 < θ₀ → θ₀ < ε →
-      ∃ φ : ℝ → ℝ, IsRotationalInvariantCurve T φ ∧ φ s₀ = θ₀
+  ∃ (ε : ℝ) (ℱ : Set (ℝ → ℝ)), 0 < ε ∧ ε < Real.pi ∧
+    (∀ φ ∈ ℱ, IsRotationalInvariantCurve T φ) ∧
+    (∀ φ₁ ∈ ℱ, ∀ φ₂ ∈ ℱ, (∃ s, φ₁ s = φ₂ s) → φ₁ = φ₂) ∧
+    ∀ s₀ θ₀, 0 < θ₀ → θ₀ < ε → ∃ φ ∈ ℱ, φ s₀ = θ₀
 
 /-- The unit circle is an ellipse. -/
 @[category test, AMS 37 52]
