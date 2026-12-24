@@ -77,7 +77,8 @@ one, as in [FKNSS22]. [Gr24] writes that the question "was apparently asked by F
 The answer is yes
 [FKNSS22, Theorem 1.1], see `green_91.variants.fknss`.
 -/
-@[category research solved, question, AMS 5 60]
+@[category research solved, question, AMS 5 60, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000069"]
 theorem green_91 :
     Tendsto (fun n : ℕ ↦ prob n fun G ↦
       ∃ s : Finset (Fin n), s.card = n / 2 ∧ (99 / 100 : ℝ) * n ≤ numFriendly G s)
@@ -90,7 +91,8 @@ bisection in which $n - o(n)$ vertices are friendly [FKNSS22, Theorem 1.1]. A ve
 if it has more neighbours in its own part than across, and a bisection is a partition into two
 parts whose sizes differ by at most one. This implies `green_91`.
 -/
-@[category research solved, AMS 5 60]
+@[category research solved, AMS 5 60, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000069"]
 theorem green_91.variants.fknss :
     ∃ f : ℕ → ℝ, f =o[atTop] (fun n : ℕ ↦ (n : ℝ)) ∧
       Tendsto (fun n : ℕ ↦ prob n fun G ↦

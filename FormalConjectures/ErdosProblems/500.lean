@@ -59,7 +59,9 @@ $X_1,X_2,X_3$, and taking the edges to be those triples that either have exactly
 each part or two vertices in $X_i$ and one vertex in $X_{i+1}$ (where $X_4=X_1$) shows that
 $$\mathrm{ex}_3(n,K_4^3)\geq\left(\frac{5}{9}+o(1)\right)\binom{n}{3}.$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000071"]
 theorem erdos_500.variants.lower_bound (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ n : ℕ in atTop,
       (5 / 9 - ε) * (n.choose 3 : ℝ) ≤ Hypergraph.cliqueExtremalNumber n 3 4 := by
