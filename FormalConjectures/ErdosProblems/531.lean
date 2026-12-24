@@ -135,14 +135,18 @@ theorem erdos_531 : (fun k ↦ (F k : ℝ)) =Θ[atTop] erdos_531.answer := by
 Folkman's theorem: for every $k$ some $N$ satisfies `Forces k N`, so $F(k)$ exists. It was proved
 by Folkman and by Sanders, and it also follows from Rado's theorem; see [GRS90].
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000031"]
 theorem erdos_531.variants.folkman (k : ℕ) : ∃ N, Forces k N := by
   sorry
 
 /--
 Erdős and Spencer [ErSp89] proved $F(k) \ge 2^{c k^2 / \log k}$ for some constant $c > 0$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000031"]
 theorem erdos_531.variants.erdos_spencer :
     ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop, (2 : ℝ) ^ (c * k ^ 2 / Real.log k) ≤ F k := by
   sorry
