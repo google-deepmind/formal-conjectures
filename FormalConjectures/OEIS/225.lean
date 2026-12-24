@@ -27,9 +27,16 @@ significant-bit condition of Wagstaff's discussion of such numbers.
 
 For example, $N(6,1,3)=53=110101_2$ is prime.
 
+Since the lowest digit is set, a prime $N(L,j,k)$ is exactly a prime with two zero bits among
+its non-leading digits, at positions $j$ and $k$. So the primes in this family are the primes in
+the set $Q_2$ of primes with exactly two non-leading zero bits. Wagstaff defines $Q_k$ in §2 and
+predicts that $Q_k$ is infinite for each $k \ge 0$; this is the case $k=2$ of that prediction.
+Section 5 returns to the question of which such infinitude statements can be proved.
+
 *References:*
 - [A000225](https://oeis.org/A000225) (the sequence $2^n-1$)
-- [Wagstaff, *The Shortage of Primes*, §2](https://homes.cerias.purdue.edu/~ssw/shortage.pdf#page=3)
+- [Wagstaff, *Prime Numbers with a Fixed Number of One Bits or Zero Bits in Their Binary
+  Representation*, CERIAS 2001-33, §2 and §5](https://www.cerias.purdue.edu/assets/pdf/bibtex_archive/2001-33.pdf#page=3)
 -/
 
 @[expose] public section
@@ -40,7 +47,12 @@ namespace OeisA225
 for $j < k < L$). -/
 def deletedBits (L j k : ℕ) : ℕ := 2 ^ L - 1 - 2 ^ j - 2 ^ k
 
-/-- Are there infinitely many primes of the form $2^L-1-2^j-2^k$ with $1 \le j<k$ and $k+1<L$? -/
+/-- Are there infinitely many primes of the form $2^L-1-2^j-2^k$ with $1 \le j<k$ and $k+1<L$?
+
+This is the $k=2$ case of Wagstaff's prediction that $Q_k$, the set of primes with exactly $k$
+non-leading zero bits, is infinite for each $k \ge 0$ ([Wagstaff (2001), §2](https://www.cerias.purdue.edu/assets/pdf/bibtex_archive/2001-33.pdf#page=3)).
+Wagstaff's §5 returns to the open questions about such sets
+([§5](https://www.cerias.purdue.edu/assets/pdf/bibtex_archive/2001-33.pdf#page=8)). -/
 @[category research open, question, AMS 11]
 theorem infinitely_many_primes_deletedBits :
     Set.Infinite {N : ℕ | ∃ L j k : ℕ, 1 ≤ j ∧ j < k ∧ k + 1 < L ∧
