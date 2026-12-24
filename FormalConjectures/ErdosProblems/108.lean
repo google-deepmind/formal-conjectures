@@ -31,13 +31,18 @@ namespace Erdos108
 
 open Erdos108
 
+set_option linter.style.formal_proof_palomar false in
 /--
 For every r ≥ 4 and k ≥ 2 is there some finite f(k,r) such that every graph of chromatic number ≥ f(k,r)
 contains a subgraph of girth ≥ r and chromatic number ≥ k?
 
 The answer is no for $r \geq 5$. See the reference above.
+
+A Lean 4 formalisation is available at
+[JENW1N/complete-math-solutions](https://github.com/JENW1N/complete-math-solutions/blob/caa0b07847cc94a071215de82036be4b5805ee0c/accepted/erdos108.lean#L1845).
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://github.com/JENW1N/complete-math-solutions/blob/caa0b07847cc94a071215de82036be4b5805ee0c/accepted/erdos108.lean#L1845"]
 theorem erdos_108 :
     ¬ ∀ r ≥ 4, ∀ k ≥ (2 : ℕ), ∃ (f : ℕ),
     ∀ (V : Type u) (G : SimpleGraph V) (_ : Nonempty V)
