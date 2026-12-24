@@ -47,4 +47,16 @@ theorem no_minimally_tough_chordal_above_one :
       ∀ t : ℝ, 1 < t → ¬ IsMinimallyTough G t := by
   sorry
 
+/-- No finite non-complete chordal graph is minimally $t$-tough for any $1 < t \le 2$.
+`IsMinimallyTough` already excludes complete graphs. -/
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000048",
+  formal_proof using lean4 at
+    "https://github.com/n1ghtr1der365/minimally-tough-chordal/blob/2a542a66c4640dfca41214c831112c64fd90ae5b/MinimallyToughChordal.lean#L1534"]
+theorem no_minimally_tough_chordal_above_one.variants.le_two :
+    ∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.IsChordal →
+      ∀ t : ℝ, 1 < t → t ≤ 2 → ¬ IsMinimallyTough G t := by
+  sorry
+
 end Arxiv.«2603.05100»
