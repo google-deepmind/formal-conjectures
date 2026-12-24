@@ -59,7 +59,9 @@ component.
 As in Problem 1146, the sumset convention adjoins zero to both sets; this avoids making
 non-essentiality automatic whenever the original set omits zero.
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000064"]
 theorem erdos_37 : ¬ ∃ a : ℕ → ℕ, StrictMono a ∧ IsLacunary a ∧ (Set.range a).IsEssentialComponent := by
   sorry
 
@@ -67,7 +69,9 @@ theorem erdos_37 : ¬ ∃ a : ℕ → ℕ, StrictMono a ∧ IsLacunary a ∧ (Se
 Ruzsa [Ru87] proved that if $A$ is an essential component then there exists some constant $c>0$
 such that $\lvert A\cap \{1,\ldots,N\}\rvert \geq (\log N)^{1+c}$ for all large $N$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000064"]
 theorem erdos_37.variants.ruzsa_lower (A : Set ℕ) (hA : A.IsEssentialComponent) :
     ∃ c : ℝ, 0 < c ∧ ∀ᶠ N : ℕ in atTop,
       Real.log N ^ (1 + c) ≤ ((A ∩ Set.Icc 1 N).ncard : ℝ) := by
