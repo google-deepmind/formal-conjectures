@@ -15,12 +15,24 @@ import os
 import re
 import sys
 
-from bs4 import BeautifulSoup
+try:
+    from bs4 import BeautifulSoup
+except ImportError:
+    BeautifulSoup = None
 
 # A module page's <title> is the bare module name, e.g.
 # `FormalConjectures.ErdosProblems.«1»`. Anything else (the search page, the
 # redirect at the root) is not a module.
 MODULE_NAME_RE = re.compile(r'^[A-Za-z_][\w«»\'.]*$')
+
+
+def write_json(output_json, payload):
+    """Write JSON payload to output_json, creating parent directories if present."""
+    parent = os.path.dirname(output_json)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    with open(output_json, 'w', encoding='utf-8') as f:
+        json.dump(payload, f)
 
 
 def walk_html_files(root):
@@ -33,6 +45,8 @@ def walk_html_files(root):
 
 def extract_from_html(html_path, base_dir):
     """Extract module doc and const links from a Verso HTML file."""
+    if BeautifulSoup is None:
+        raise ImportError('beautifulsoup4 is required to parse Verso HTML files')
     with open(html_path, encoding='utf-8') as f:
         soup = BeautifulSoup(f, 'lxml')
 
@@ -114,9 +128,7 @@ def main():
 
     if not os.path.isdir(input_dir):
         print(f'  Warning: {input_dir} not found, writing empty fragments.', file=sys.stderr)
-        os.makedirs(os.path.dirname(output_json), exist_ok=True)
-        with open(output_json, 'w') as f:
-            json.dump({'modules': [], 'moduleDocs': {}, 'constLinks': {}}, f)
+        write_json(output_json, {'modules': [], 'moduleDocs': {}, 'constLinks': {}})
         return
 
     html_files = list(walk_html_files(input_dir))
@@ -141,9 +153,7 @@ def main():
         'moduleDocs': module_docs,
         'constLinks': const_links,
     }
-    os.makedirs(os.path.dirname(output_json), exist_ok=True)
-    with open(output_json, 'w') as f:
-        json.dump(output, f)
+    write_json(output_json, output)
 
     file_size = os.path.getsize(output_json)
     with_doc = sum(1 for v in const_links.values() if v.get('docHtml'))
