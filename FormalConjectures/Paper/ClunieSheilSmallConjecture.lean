@@ -40,10 +40,18 @@ The conjecture has been proved for several subclasses (such as starlike, convex 
 direction, and typically real harmonic mappings), but remains open in full generality for
 $S_H^0$ (even for $n = 2$).
 
+These individual bounds are still open. The original formulation in [CS84, §7.2] also
+conjectured the coefficient-difference inequality $||a_n| - |b_n|| \le n$ together with the
+bound on $|b_n|$, which together imply the bound on $|a_n|$. Das [Da26] disproved the
+coefficient-difference inequality by constructing a counterexample that nevertheless satisfies
+both individual bounds.
+
 *References:*
 - [CS84] J. Clunie and T. Sheil-Small, *Harmonic univalent functions*, Annales Academiae
   Scientiarum Fennicae, Series A. I. Mathematica 9 (1984), 3–25,
   [doi:10.5186/aasfm.1984.0905](https://dx.doi.org/10.5186/aasfm.1984.0905).
+- [Da26] S. Das, *A counterexample to the Clunie--Sheil-Small coefficient-difference conjecture
+  via quasiconformal maps*, 2026, [arXiv:2610.07770](https://arxiv.org/abs/2610.07770).
 - [Du04] Peter Duren, *Harmonic Mappings in the Plane*, Cambridge Tracts in Mathematics 156,
   Cambridge University Press (2004).
 -/
@@ -71,11 +79,6 @@ structure IsNormalizedHarmonicUnivalent (h g : ℂ → ℂ) : Prop where
   sense_preserving : ∀ z ∈ unitDisk, ‖deriv g z‖ < ‖deriv h z‖
   injective : Set.InjOn (fun z => h z + starRingEnd ℂ (g z)) unitDisk
 
-/-- The $n$-th Taylor coefficient $f^{(n)}(0) / n!$ of a function $f : \mathbb{C} \to \mathbb{C}$
-at the origin. -/
-def taylorCoeff (f : ℂ → ℂ) (n : ℕ) : ℂ :=
-  iteratedDeriv n f 0 / (Nat.factorial n : ℂ)
-
 /--
 **The Clunie–Sheil-Small coefficient conjecture** ([CS84]; [Du04]):
 
@@ -88,8 +91,8 @@ $$|a_n| \le \frac{(2n + 1)(n + 1)}{6} \qquad \text{and} \qquad
 @[category research open, AMS 30 31]
 theorem clunie_sheil_small_conjecture {h g : ℂ → ℂ}
     (hf : IsNormalizedHarmonicUnivalent h g) {n : ℕ} (hn : 2 ≤ n) :
-    ‖taylorCoeff h n‖ ≤ ((2 * (n : ℝ) + 1) * ((n : ℝ) + 1)) / 6 ∧
-    ‖taylorCoeff g n‖ ≤ ((2 * (n : ℝ) - 1) * ((n : ℝ) - 1)) / 6 := by
+    ‖Complex.coeff h n‖ ≤ ((2 * (n : ℝ) + 1) * ((n : ℝ) + 1)) / 6 ∧
+    ‖Complex.coeff g n‖ ≤ ((2 * (n : ℝ) - 1) * ((n : ℝ) - 1)) / 6 := by
   sorry
 
 /-- The identity map $f(z) = z$ (with $h(z) = z$, $g(z) = 0$) belongs to $S_H^0$. -/
@@ -112,8 +115,8 @@ theorem id_isNormalizedHarmonicUnivalent :
 /-- The identity map satisfies both Clunie–Sheil-Small bounds for every $n \ge 2$. -/
 @[category test, AMS 30 31]
 theorem id_satisfies_bounds {n : ℕ} (hn : 2 ≤ n) :
-    ‖taylorCoeff id n‖ ≤ ((2 * (n : ℝ) + 1) * ((n : ℝ) + 1)) / 6 ∧
-    ‖taylorCoeff (fun _ => 0) n‖ ≤ ((2 * (n : ℝ) - 1) * ((n : ℝ) - 1)) / 6 := by
+    ‖Complex.coeff id n‖ ≤ ((2 * (n : ℝ) + 1) * ((n : ℝ) + 1)) / 6 ∧
+    ‖Complex.coeff (fun _ => 0) n‖ ≤ ((2 * (n : ℝ) - 1) * ((n : ℝ) - 1)) / 6 := by
   have hn_real : (2 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
   have h_id_zero : iteratedDeriv n (id : ℂ → ℂ) 0 = 0 := by
     obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
@@ -126,17 +129,17 @@ theorem id_satisfies_bounds {n : ℕ} (hn : 2 ≤ n) :
   have h_g_zero : iteratedDeriv n (fun _ : ℂ => (0 : ℂ)) 0 = 0 := by
     simp
   constructor
-  · simp only [taylorCoeff, h_id_zero, zero_div, norm_zero]
+  · simp only [Complex.coeff, h_id_zero, zero_div, norm_zero]
     nlinarith
-  · simp only [taylorCoeff, h_g_zero, zero_div, norm_zero]
+  · simp only [Complex.coeff, h_g_zero, zero_div, norm_zero]
     nlinarith
 
 /-- Every function in $S_H^0$ has $a_0 = 0$, $a_1 = 1$, $b_0 = 0$, and $b_1 = 0$. -/
 @[category test, AMS 30 31]
 theorem taylorCoeff_zero_one {h g : ℂ → ℂ} (hf : IsNormalizedHarmonicUnivalent h g) :
-    taylorCoeff h 0 = 0 ∧ taylorCoeff h 1 = 1 ∧
-    taylorCoeff g 0 = 0 ∧ taylorCoeff g 1 = 0 := by
-  simp [taylorCoeff, iteratedDeriv_zero, iteratedDeriv_one,
+    Complex.coeff h 0 = 0 ∧ Complex.coeff h 1 = 1 ∧
+    Complex.coeff g 0 = 0 ∧ Complex.coeff g 1 = 0 := by
+  simp [Complex.coeff, iteratedDeriv_zero, iteratedDeriv_one,
     hf.h_zero, hf.h_deriv_zero, hf.g_zero, hf.g_deriv_zero]
 
 /-- For every function in $S_H^0$, the analytic part has nonvanishing derivative on $\mathbb{D}$. -/
