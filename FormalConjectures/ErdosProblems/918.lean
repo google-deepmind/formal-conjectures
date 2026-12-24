@@ -44,11 +44,16 @@ theorem erdos_918.parts.i :
   sorry
 
 /-- Is there a graph with $\aleph_{\omega+1}$ vertices and chromatic number $\aleph_1$ such that
-every subgraph on $\aleph_\omega$ vertices has chromatic number $\leq\aleph_0$? -/
+every subgraph on $\aleph_\omega$ vertices has chromatic number $\leq\aleph_0$?
+
+The answer is yes: DotCSV gave a Lean proof, registered as
+[PALOMAR-2026-12-22-000193](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000193). -/
 -- Formalisation note: `ω` here is `Ordinal.omega0`, from `open scoped Ordinal`, as in 623.lean.
 -- It is the fixed first infinite ordinal, not a variable: `variants.erdos_hajnal` settles every
 -- finite `k` under GCH, and `ℵ_ω` is the limit of that family, so this asks the single next case.
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000193"]
 theorem erdos_918.parts.ii :
     ∃ (V : Type u) (G : SimpleGraph V), #V = ℵ_ (ω + 1) ∧ G.chromaticCardinal = ℵ₁ ∧
       ∀ (W : Set V) (_ : #W = ℵ_ ω), (G.induce W).chromaticCardinal ≤ ℵ₀ := by
@@ -69,8 +74,13 @@ theorem erdos_918.variants.all_subgraphs.parts.i :
   sorry
 
 /-- Is there a graph with $\aleph_{\omega+1}$ vertices and chromatic number $\aleph_1$ such that
-every subgraph on $\aleph_\omega$ vertices has chromatic number $\leq\aleph_0$? -/
-@[category research open, question, AMS 5]
+every subgraph on $\aleph_\omega$ vertices has chromatic number $\leq\aleph_0$?
+
+The answer is yes: DotCSV gave a Lean proof, registered as
+[PALOMAR-2026-12-22-000193](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000193). -/
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000193"]
 theorem erdos_918.variants.all_subgraphs.parts.ii :
     ∃ (V : Type u) (G : SimpleGraph V), #V = ℵ_ (ω + 1) ∧ G.chromaticCardinal = ℵ₁ ∧
     ∀ (H : G.Subgraph) (_ : #H.verts = ℵ_ ω), H.coe.chromaticCardinal ≤ ℵ₀ := by
