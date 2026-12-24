@@ -42,8 +42,8 @@ remains open, and the statement below is the conjecture for an arbitrary unital 
 - C. A. Akemann and J. Anderson, *The Stone–Weierstrass problem for $C^*$-algebras*, in
   *Invariant Subspaces and Other Topics*, Operator Theory: Advances and Applications, vol. 6,
   Birkhäuser, 1982, 15–32.
-- J. Fujimoto and S. Takahasi, *The Stone–Weierstrass problem for $C^*$-algebras* (Conjecture 1),
-  [Arch. Math. **53** (1989), 219–223](https://gdz.sub.uni-goettingen.de/fulltext/PPN365956996_0053/00000219?_format=xml).
+- I. Fujimoto and S.-E. Takahasi, *Equivalent conditions for the general Stone–Weierstrass problem*,
+  Manuscripta Math. **53** (1985), 217–224.
 - T. Zhang, *On the Stone–Weierstrass problem*, preprint, 28 November 2026,
   [Problem 1.1 and Theorem 1.2](https://hexagonmath.org/pdf/2611.01252v1).
 -/
@@ -59,7 +59,7 @@ variable {A : Type*} [CStarAlgebra A]
 /-- A $*$-subalgebra separates pure states when distinct pure states have distinct restrictions
 to the subalgebra. -/
 def SeparatesPureStates (B : StarSubalgebra ℂ A) : Prop :=
-  ∀ φ ∈ PureStateSpace A, ∀ ψ ∈ PureStateSpace A, (∀ b ∈ B, φ b = ψ b) → φ = ψ
+  ∀ φ ∈ pureStateSpace A, ∀ ψ ∈ pureStateSpace A, (∀ b ∈ B, φ b = ψ b) → φ = ψ
 
 /-- The whole algebra separates pure states. -/
 @[category test, AMS 46]

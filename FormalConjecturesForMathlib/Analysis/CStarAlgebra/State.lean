@@ -35,15 +35,15 @@ variable {A : Type*} [CStarAlgebra A]
 /-- States of a unital $C^*$-algebra: bounded linear functionals $\varphi$ with $\varphi(1) = 1$
 and $\varphi(a^*a) \ge 0$. Positive functionals on $C^*$-algebras are automatically continuous,
 so it is equivalent to define states as elements of `A →L[ℂ] ℂ`. -/
-def StateSpace (A : Type*) [CStarAlgebra A] : Set (A →L[ℂ] ℂ) :=
+def stateSpace (A : Type*) [CStarAlgebra A] : Set (A →L[ℂ] ℂ) :=
   { f | f 1 = 1 ∧ ∀ a : A, 0 ≤ (f (star a * a)).re ∧ (f (star a * a)).im = 0 }
 
 /-- Pure states are the extreme points of the state space. -/
-noncomputable def PureStateSpace (A : Type*) [CStarAlgebra A] : Set (A →L[ℂ] ℂ) :=
-  (StateSpace A).extremePoints ℝ
+noncomputable def pureStateSpace (A : Type*) [CStarAlgebra A] : Set (A →L[ℂ] ℂ) :=
+  (stateSpace A).extremePoints ℝ
 
 /-- The state space of a unital $C^*$-algebra is convex. -/
-theorem stateSpace_convex : Convex ℝ (StateSpace A) := by
+theorem stateSpace_convex : Convex ℝ (stateSpace A) := by
   rw [convex_iff_add_mem]
   intro f hf g hg a b ha hb hab
   obtain ⟨hf1, hfpos⟩ := hf
@@ -67,7 +67,7 @@ theorem stateSpace_convex : Convex ℝ (StateSpace A) := by
       simp
 
 /-- Every pure state is a state. -/
-theorem pureStateSpace_subset_stateSpace : PureStateSpace A ⊆ StateSpace A :=
+theorem pureStateSpace_subset_stateSpace : pureStateSpace A ⊆ stateSpace A :=
   extremePoints_subset
 
 end CStarAlgebra
