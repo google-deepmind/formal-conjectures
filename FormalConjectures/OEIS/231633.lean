@@ -39,13 +39,19 @@ namespace OeisA231633
 Number of ways to write $n = x + y$ with $x, y > 0$ such that $x^2 y - 1$ is prime.
 -/
 def a (n : ℕ) : ℕ :=
-  ∑ x ∈ Finset.Ico 1 n, if (x ^ 2 * (n - x) - 1).Prime then 1 else 0
+  ∑ x ∈ Finset.Ico 1 n, if Nat.Prime (x ^ 2 * (n - x) - 1) then 1 else 0
 
 /--
 Number of ways to write $n = x + y$ with $x, y > 0$ such that $x^2 y + 1$ is prime.
 -/
 def b (n : ℕ) : ℕ :=
-  ∑ x ∈ Finset.Ico 1 n, if (x ^ 2 * (n - x) + 1).Prime then 1 else 0
+  ∑ x ∈ Finset.Ico 1 n, if Nat.Prime (x ^ 2 * (n - x) + 1) then 1 else 0
+
+@[category test, AMS 11]
+theorem a_1 : a 1 = 0 := by decide
+
+@[category test, AMS 11]
+theorem a_2 : a 2 = 0 := by decide
 
 @[category test, AMS 11]
 theorem a_3 : a 3 = 1 := by decide
