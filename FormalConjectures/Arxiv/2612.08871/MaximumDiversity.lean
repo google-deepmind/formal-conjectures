@@ -46,8 +46,11 @@ def diversity {n : ℕ} (ℱ : Finset (Finset (Fin n))) : ℕ :=
 /--
 The conjecture of Frankl and Wang: if $n > 4 k$ and $\mathcal{F}$ is an intersecting family of
 $k$-subsets of $[n]$, then $\gamma(\mathcal{F}) \le C(n - 3, k - 2)$.
+
+Proved unconditionally in a Lean 4 formalization registered as `PALOMAR-2026-12-24-000012`.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000012&version=1"]
 theorem diversity_le_choose (n k : ℕ) (hk : 2 ≤ k) (hn : 4 * k < n)
     (ℱ : Finset (Finset (Fin n))) (hℱ : (ℱ : Set (Finset (Fin n))).Intersecting)
     (hsize : ∀ F ∈ ℱ, F.card = k) :
