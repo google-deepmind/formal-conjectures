@@ -107,7 +107,7 @@ must have $\max(n_{i+1} - n_i) \geq 3$.
   formal_proof using lean4 at
     "https://github.com/Zed-Rez/erdos-287-lean/blob/43c2ef1c8f534d1c7547b1e18310daacba936083/P287/Part3.lean#L39-L47"]
 theorem erdos_287.variants.prime_conjecture_implies : type_of% erdos_287.variants.prime_conjecture →
-    ∃ (k₀ : ℕ), ∀ᵉ (k : ℕ) (hk₀ : k₀ ≤ k) (hk : 2 ≤ k) (s : Fin k → ℕ),
+    ∃ (k₀ : ℕ), ∀ k : ℕ, ∀ hk₀ : k₀ ≤ k, ∀ hk : 2 ≤ k, ∀ s : Fin k → ℕ,
       StrictMono s → 1 < s ⟨0, by omega⟩ →
       ∑ i : Fin k, 1 / (s i : ℝ) = 1 →
       3 ≤ max_gap k s := by

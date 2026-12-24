@@ -75,7 +75,7 @@ lemma τ_two : τ 2 = -24 := by
     simpa using ((continuous_coeff ℤ 1).tendsto _).comp multipliable.hasProd
   have h2 := hi (insert 1 i) (Finset.subset_insert _ _)
   rw [key] at h2
-  simp only [Finset.mem_insert_self, if_pos] at h2
+  simp only [Finset.mem_insert_self, ite_eq_left] at h2
   simp [τ, Δ, show (2 : ℕ) = 1 + 1 from rfl, coeff_succ_X_mul, ← h2]
 
 

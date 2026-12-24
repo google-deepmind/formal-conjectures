@@ -102,7 +102,7 @@ theorem erdos_26 : ¬ ∀ A : ℕ → ℕ, StrictMono A → IsThick A →
 
 set_option linter.style.formal_proof_palomar false in
 /--
-If we allow for $\sum_{a\in A} \frac{1}{a} < \infty$ then Rusza has found a counter-example.
+If we allow for $\sum_{a\in A} \frac{1}{a} < \infty$ then Ruzsa has found a counter-example.
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
   "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos26.lean#L752"]
@@ -120,7 +120,7 @@ The DeepMind prover agent has found a formal disproof of this statement.
 -/
 @[category research solved, question, AMS 11,
 formal_proof using formal_conjectures at "https://github.com/mo271/formal-conjectures/blob/09c54540aa51cb40dff73660c94a82e2631386f8/FormalConjectures/ErdosProblems/26.lean#L625"]
-theorem erdos_26.variants.tenenbaum : ¬ ∀ᵉ (A : ℕ → ℕ), StrictMono A → IsThick A →
+theorem erdos_26.variants.tenenbaum : ¬ ∀ A : ℕ → ℕ, StrictMono A → IsThick A →
     (∀ ε > (0 : ℝ), ∃ k, IsWeaklyBehrend (A · + k) ε) := by
   sorry
 
