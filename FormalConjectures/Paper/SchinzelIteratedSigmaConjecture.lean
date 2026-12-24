@@ -53,12 +53,12 @@ lemma le_sigma_one {m : ℕ} (hm : 1 ≤ m) : m ≤ ArithmeticFunction.sigma 1 m
 theorem iteratedSigma_zero (n : ℕ) : iteratedSigma 0 n = n :=
   rfl
 
-/-- Every iterate fixes `1`, since `σ(1) = 1`. -/
+/-- Every iterate fixes $1$, since $\sigma(1) = 1$. -/
 @[category test, AMS 11]
 theorem iteratedSigma_at_one (k : ℕ) : iteratedSigma k 1 = 1 :=
   Function.iterate_fixed (ArithmeticFunction.sigma_one 1) k
 
-/-- For every `k` and every `n ≥ 1`, one has `n ≤ σ^{(k)}(n)`. -/
+/-- For every $k$ and every $n \ge 1$, one has $n \le \sigma^{(k)}(n)$. -/
 @[category test, AMS 11]
 theorem le_iteratedSigma (k : ℕ) {n : ℕ} (hn : 1 ≤ n) : n ≤ iteratedSigma k n := by
   induction k with
@@ -70,7 +70,7 @@ theorem le_iteratedSigma (k : ℕ) {n : ℕ} (hn : 1 ≤ n) : n ≤ iteratedSigm
     rw [hstep]
     exact ih.trans (le_sigma_one hpos)
 
-/-- More iterations of `σ` can only increase the value, for `n ≥ 1`. -/
+/-- More iterations of $\sigma$ can only increase the value, for $n \ge 1$. -/
 @[category test, AMS 11]
 theorem iteratedSigma_mono_iter {n k m : ℕ} (hn : 1 ≤ n) (hkm : k ≤ m) :
     iteratedSigma k n ≤ iteratedSigma m n := by
@@ -80,7 +80,7 @@ theorem iteratedSigma_mono_iter {n k m : ℕ} (hn : 1 ≤ n) (hkm : k ≤ m) :
   rw [hiter]
   exact le_iteratedSigma d (hn.trans (le_iteratedSigma k hn))
 
-/-- The case `k = 1`: arbitrarily large primes `p` satisfy `σ(p) = p + 1 ≤ 2p`. -/
+/-- The case $k = 1$: arbitrarily large primes $p$ satisfy $\sigma(p) = p + 1 \le 2p$. -/
 @[category test, AMS 11]
 theorem schinzel_iterated_sigma_k_one :
     ∃ C : ℕ, ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ iteratedSigma 1 n ≤ C * n := by
@@ -95,8 +95,8 @@ theorem schinzel_iterated_sigma_k_one :
   omega
 
 /--
-Schinzel's iterated sum-of-divisors conjecture. For every `k ≥ 1`,
-`liminf σ^{(k)}(n) / n < ∞`.
+Schinzel's iterated sum-of-divisors conjecture. For every $k \ge 1$,
+$\liminf_{n \to \infty} \sigma^{(k)}(n) / n < \infty$.
 -/
 @[category research open, AMS 11]
 theorem schinzel_iterated_sigma_conjecture :
