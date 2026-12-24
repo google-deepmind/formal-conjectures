@@ -41,7 +41,7 @@ $(p - 1)^2 + q^2$ are all prime.
 -/
 def a (n : ℕ) : ℕ :=
   ∑ p ∈ Finset.Ico 1 (2 * n),
-    if p.Prime ∧ (2 * p + 1).Prime ∧ ((p - 1) ^ 2 + (2 * n - p) ^ 2).Prime then 1 else 0
+    if p.Prime ∧ Nat.Prime (2 * p + 1) ∧ Nat.Prime ((p - 1) ^ 2 + (2 * n - p) ^ 2) then 1 else 0
 
 @[category test, AMS 11]
 theorem a_1 : a 1 = 0 := by decide
