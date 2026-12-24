@@ -16,10 +16,8 @@ limitations under the License.
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Finite
-public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Order.Lattice.Nat
 public import Mathlib.Tactic.FinCases
-public import Mathlib.Tactic.Linarith
 
 @[expose] public section
 
