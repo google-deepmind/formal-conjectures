@@ -55,23 +55,23 @@ Every finite connected undirected Cayley graph on at least three vertices is Ham
 @[category research open, AMS 5]
 theorem cayley_graph_hamiltonicity :
     ∀ (G : Type) [Group G] [Fintype G] [DecidableEq G] (S : Set G),
-      3 ≤ Fintype.card G → (Group.cayleyGraph G S).Connected →
-      (Group.cayleyGraph G S).IsHamiltonian := by
+      3 ≤ Fintype.card G → (mulCayley S).Connected →
+      (mulCayley S).IsHamiltonian := by
   sorry
 
 /-- The Cayley graph of a group of order three is a triangle, hence Hamiltonian. -/
 @[category test, AMS 5]
 theorem cayleyGraph_zmod_three_isHamiltonian :
-    (Group.cayleyGraph (Multiplicative (ZMod 3)) {Multiplicative.ofAdd 1}).IsHamiltonian := by
+    (mulCayley ({Multiplicative.ofAdd 1} : Set (Multiplicative (ZMod 3)))).IsHamiltonian := by
   let a : Multiplicative (ZMod 3) := Multiplicative.ofAdd 0
   let b : Multiplicative (ZMod 3) := Multiplicative.ofAdd 1
   let c : Multiplicative (ZMod 3) := Multiplicative.ofAdd 2
-  have hab : (Group.cayleyGraph (Multiplicative (ZMod 3)) {Multiplicative.ofAdd 1}).Adj a b := by
-    rw [Group.cayleyGraph]; decide
-  have hbc : (Group.cayleyGraph (Multiplicative (ZMod 3)) {Multiplicative.ofAdd 1}).Adj b c := by
-    rw [Group.cayleyGraph]; decide
-  have hca : (Group.cayleyGraph (Multiplicative (ZMod 3)) {Multiplicative.ofAdd 1}).Adj c a := by
-    rw [Group.cayleyGraph]; decide
+  have hab : (mulCayley ({Multiplicative.ofAdd 1} : Set (Multiplicative (ZMod 3)))).Adj a b := by
+    decide
+  have hbc : (mulCayley ({Multiplicative.ofAdd 1} : Set (Multiplicative (ZMod 3)))).Adj b c := by
+    decide
+  have hca : (mulCayley ({Multiplicative.ofAdd 1} : Set (Multiplicative (ZMod 3)))).Adj c a := by
+    decide
   let w := Walk.cons hab (Walk.cons hbc (Walk.cons hca Walk.nil))
   have hw : w.IsHamiltonianCycle := by
     rw [Walk.isHamiltonianCycle_iff_isCycle_and_length_eq]
@@ -85,7 +85,7 @@ theorem cayleyGraph_zmod_three_isHamiltonian :
 not Hamiltonian. This shows that the hypothesis of at least three vertices is needed. -/
 @[category test, AMS 5]
 theorem cayleyGraph_zmod_two_not_isHamiltonian :
-    ¬ (Group.cayleyGraph (Multiplicative (ZMod 2)) {Multiplicative.ofAdd 1}).IsHamiltonian := by
+    ¬ (mulCayley ({Multiplicative.ofAdd 1} : Set (Multiplicative (ZMod 2)))).IsHamiltonian := by
   apply not_isHamiltonian_of_card_eq_two
   simp
 
