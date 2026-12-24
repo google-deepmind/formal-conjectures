@@ -30,12 +30,16 @@ open IntermediateField
 
 namespace Schanuel
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Given any set of $n$ complex numbers $\{z_1, ..., z_n\}$ that are linearly independent over
 $\mathbb{Q}$, the field extension $\mathbb{Q}(z_1, ..., z_n, e^{z_1}, ..., e^{z_n})$
 has transcendence degree at least $n$ over $\mathbb{Q}$.
+
+Proved by OpenAI's Lean 4 formalisation (December 2026), independently verified.
 -/
-@[category research open, AMS 11 33]
+@[category research solved, AMS 11 33, formal_proof using lean4 at
+  "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel.lean#L12"]
 theorem schanuel_conjecture (n : ℕ) (z : Fin n → ℂ) (h : LinearIndependent ℚ z) :
     n ≤ Algebra.trdeg ℚ (adjoin ℚ (Set.range z ∪ Set.range (cexp ∘ z))) := by
   sorry

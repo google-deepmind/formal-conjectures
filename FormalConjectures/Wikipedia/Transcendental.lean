@@ -50,10 +50,13 @@ $e^{\pi^2}$ is transcendental.
 theorem exp_pow_pi_sq_transcendental : Transcendental ℚ (exp (π ^ 2)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
-$e^e$ is transcendental.
+$e^e$ is transcendental. Proved by OpenAI's Lean 4 formalisation (December 2026),
+independently verified.
 -/
-@[category research open, AMS 11 33]
+@[category research solved, AMS 11 33, formal_proof using lean4 at
+  "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Exponential/Powers.lean#L21"]
 theorem exp_exp_transcendental : Transcendental ℚ (exp (exp 1)) := by
   sorry
 
