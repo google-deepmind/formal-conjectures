@@ -57,7 +57,7 @@ Equality is known when $d$ is a prime power, via constructions over finite field
 For composite dimensions that are not prime powers, the exact value of $\mu(d)$ is in
 general open.
 
-The smallest and most famous unresolved case is $d = 6$.
+The smallest and most famous case is $d = 6$.
 The IQOQI OQP page emphasizes this dimension in particular: although many equivalent
 reformulations are known, no construction yielding more than three mutually unbiased bases
 in dimension six is known.
@@ -68,8 +68,8 @@ This file is organized around the quantity `IsMaxMUBCount d k`, which expresses 
 $k$ is the maximum number of mutually unbiased orthonormal bases in dimension $d$.
 
 - the open theorem `mutuallyUnbiasedBases` expresses the full problem for all $d \ge 2$;
-- the open theorem `mutuallyUnbiasedBases_dim6` expresses the especially important case
-  $d = 6$;
+- the solved theorem `mutuallyUnbiasedBases_dim6` records the answer for the especially
+  important case $d = 6$;
 - the solved theorem `mutuallyUnbiasedBases_dim2` proves the qubit case $\mu(2) = 3$;
 - the solved theorems `mutuallyUnbiasedBases_dim6_bounds` and
   `mutuallyUnbiasedBases_dim6_bounds.variants.upper_five` record the bounds
@@ -123,14 +123,12 @@ $k$ is the maximum number of mutually unbiased orthonormal bases in dimension $d
 
 ## Remark on the status of $d = 6$
 
-The dimension-six case is not known to be solved. At present, the best-known general picture is:
-- $3 \le \mu(6) \le 5$, where the upper bound was proved by an internal OpenAI model in
-  September 2026 [OAI26a] with a formal Lean proof,
-- a companion preprint [OAI26b] claims $\mu(6) = 3$ by a computer-assisted argument that is not
-  formalised,
-- and several analytic and numerical works give strong evidence that one cannot go beyond $3$.
-
-This is why the theorem `mutuallyUnbiasedBases_dim6` is marked as an open research statement.
+The dimension-six case is solved: $\mu(6) = 3$.  The lower bound $3 \le \mu(6)$ is classical,
+the upper bound $\mu(6) \le 5$ was proved by an internal OpenAI model in September 2026
+[OAI26a] with a formal Lean proof, and the final step excluding four mutually unbiased bases is
+the computer-assisted argument of the companion preprint [OAI26b] (not formalised in Lean).
+The computation has been independently re-implemented; see the discussion on
+[#6918](https://github.com/google-deepmind/formal-conjectures/issues/6918).
 -/
 
 @[expose] public section
@@ -585,11 +583,12 @@ theorem mutuallyUnbiasedBases_dim6_bounds.variants.upper_five :
 
 /- ## Open problems -/
 
-def mutuallyUnbiasedBases_dim6.answer : ℕ := sorry
+def mutuallyUnbiasedBases_dim6.answer : ℕ := 3
 
-/-- Special case in dimension $6$: determine the maximal number of mutually unbiased
-orthonormal bases in $\mathbb{C}^6$. -/
-@[category research open, question value, AMS 5 15 81 94]
+/-- Special case in dimension $6$: the maximal number of mutually unbiased orthonormal bases
+in $\mathbb{C}^6$ is $3$ [OAI26b]. The answer is determined by a computer-assisted argument;
+see the remark on the status of $d = 6$ in the module docstring. -/
+@[category research solved, question value, AMS 5 15 81 94]
 theorem mutuallyUnbiasedBases_dim6 :
     IsMaxMUBCount 6 (mutuallyUnbiasedBases_dim6.answer) := by
   sorry
