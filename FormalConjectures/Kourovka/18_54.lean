@@ -40,7 +40,7 @@ def unionOfConjugates {G : Type*} [Group G] (H : Subgroup G) : Set G :=
 
 /-- A subgroup $H$ covers $G$ by its conjugates if and only if every element of $G$ can be
 conjugated into $H$. -/
-@[category textbook, AMS 20]
+@[category API, AMS 20]
 lemma unionOfConjugates_eq_univ_iff {G : Type*} [Group G] (H : Subgroup G) :
     unionOfConjugates H = Set.univ ↔ ∀ x : G, ∃ g : G, g * x * g⁻¹ ∈ H := by
   simp only [unionOfConjugates, Set.eq_univ_iff_forall, Set.mem_iUnion, Set.mem_image,
@@ -53,14 +53,11 @@ lemma unionOfConjugates_eq_univ_iff {G : Type*} [Group G] (H : Subgroup G) :
     obtain ⟨g, hg⟩ := h x
     exact ⟨g⁻¹, g * x * g⁻¹, hg, by group⟩
 
-def answer : Prop := True
-
 /-- Can a group $G$ be equal to the union of all conjugates $\bigcup_{g \in G} g H g^{-1}$ of a
 proper finite nonabelian simple subgroup $H < G$? -/
 @[category research open, question, AMS 20]
 theorem kourovka_18_54 :
-    answer ↔
-      ∃ (G : Type) (_ : Group G) (H : Subgroup G),
+    ∃ (G : Type) (_ : Group G) (H : Subgroup G),
         H < ⊤ ∧ Finite H ∧ IsSimpleGroup H ∧ (¬ ∀ a b : H, a * b = b * a) ∧
         unionOfConjugates H = Set.univ := by
   sorry
