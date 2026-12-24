@@ -38,6 +38,13 @@ in zero-sum theory.
 - [Wikipedia: Davenport constant](https://en.wikipedia.org/wiki/Davenport_constant)
 - [arXiv:2611.20197](https://arxiv.org/abs/2611.20197) *Integral zero-sum incidence identities and
   Davenport constants in rank three* (2026).
+- J. E. Olson, *A combinatorial problem on finite Abelian groups, I*, J. Number Theory 1(1)
+  (1969), 8–10. [doi:10.1016/0022-314X(69)90021-3](https://doi.org/10.1016/0022-314X(69)90021-3)
+- J. E. Olson, *A combinatorial problem on finite Abelian groups, II*, J. Number Theory 1(2)
+  (1969), 195–199. [doi:10.1016/0022-314X(69)90037-7](https://doi.org/10.1016/0022-314X(69)90037-7)
+- A. Geroldinger and R. Schneider, *On Davenport's constant*, J. Combin. Theory Ser. A 61(1)
+  (1992), 147–152.
+  [doi:10.1016/0097-3165(92)90061-X](https://doi.org/10.1016/0097-3165(92)90061-X)
 -/
 
 @[expose] public section
