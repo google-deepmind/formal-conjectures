@@ -243,6 +243,7 @@ public import FormalConjecturesForMathlib.NumberTheory.ExpansionEntropy
 public import FormalConjecturesForMathlib.NumberTheory.Harmonic
 public import FormalConjecturesForMathlib.NumberTheory.Lacunary
 public import FormalConjecturesForMathlib.NumberTheory.LegendreSymbol.Basic
+public import FormalConjecturesForMathlib.NumberTheory.ModularForms.JFunction
 public import FormalConjecturesForMathlib.NumberTheory.MultiplicativelyIndependent
 public import FormalConjecturesForMathlib.NumberTheory.NonUnitFractionSets
 public import FormalConjecturesForMathlib.NumberTheory.NormalNumber
