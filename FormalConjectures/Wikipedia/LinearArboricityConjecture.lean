@@ -116,7 +116,8 @@ arboricity at most `(1 / 2 + ε) Δ`.
 
 *Reference:* [Al88].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000172&version=1"]
 theorem linear_arboricity_conjecture.variants.alon (ε : ℝ) (hε : 0 < ε) :
     ∃ Δ₀ : ℕ, ∀ Δ : ℕ, Δ₀ ≤ Δ → ∀ (V : Type) [Fintype V] (G : SimpleGraph V),
       ∀ [DecidableRel G.Adj], G.maxDegree ≤ Δ →
