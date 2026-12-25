@@ -51,6 +51,8 @@ criterion and defect groups via Brauer's defect-class characterization (Isaacs 1
 
 @[expose] public section
 
+open Representation
+
 namespace BrauerKBConjecture
 
 /-- Subring of algebraic integers inside $\mathbb{C}$. -/
@@ -64,12 +66,6 @@ def InLocalRing (P : Ideal AlgIntRing) (z : ℂ) : Prop :=
 /-- Membership $z \in \mathfrak{P} R_{\mathfrak{P}}$ in the maximal ideal of the localized ring. -/
 def InLocalMaxIdeal (P : Ideal AlgIntRing) (z : ℂ) : Prop :=
   ∃ a b : AlgIntRing, a ∈ P ∧ b ∉ P ∧ z * (b : ℂ) = (a : ℂ)
-
-/-- Predicate that $\chi : G \to \mathbb{C}$ is the character of a finite-dimensional irreducible
-complex representation of $G$. -/
-def IsIrrCharacter (G : Type*) [Group G] [Fintype G] (χ : G → ℂ) : Prop :=
-  ∃ (d : ℕ) (ρ : Representation ℂ G (Fin d → ℂ)),
-    Representation.IsIrreducible ρ ∧ χ = ρ.character
 
 open scoped Classical in
 /-- Group-algebra coefficient at $g \in G$ of the central idempotent
