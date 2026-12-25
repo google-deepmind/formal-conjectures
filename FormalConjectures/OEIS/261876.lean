@@ -295,8 +295,11 @@ theorem conjecture_3 :
 Disproof of the $(18, 38, 18)$ case of part (ii) of [OEIS A261876](https://oeis.org/A261876)
 at $n = 822335$: none of the $496{,}920$ ordered representations
 $822335 = x^2 + y^2 + z^2 + w^2$ with $x, y, z, w \in \mathbb{N}$ makes
-$xy(18x^2 + 38y^2 + 18z^2)$ a square (reported by `@DomTheDeveloper` and independently
-verified).
+$xy(18x^2 + 38y^2 + 18z^2)$ a square. Reported in
+[PR #8070](https://github.com/google-deepmind/formal-conjectures/pull/8070#issuecomment-7213110107)
+with the pinned Lean certificate
+[`SunFourSquares.no_representation_822335`](https://github.com/DomTheDeveloper/math/blob/80db95150156f73dcf87b379b0efdaff96936325/proofs/oeis-counterexamples/SunFourSquares.lean#L84)
+(using `native_decide` for the exhaustive step) and independently verified.
 -/
 @[category research solved, AMS 11]
 theorem conjecture_3.variants.triple_18_38_18 :
