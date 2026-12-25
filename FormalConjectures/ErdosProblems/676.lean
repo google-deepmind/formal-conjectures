@@ -78,10 +78,12 @@ theorem not_representable_899 :
     by decide
   exact hc ⟨p, hp30⟩ ⟨hp, hn, hr⟩
 
+set_option linter.style.formal_proof_palomar false in
 /-- Is every sufficiently large integer of the form $ap^2+b$ for some prime $p$ and integers
 $a \geq 1$ and $0 \leq b < p$? -/
-@[category research open, question, AMS 11]
-theorem erdos_676 : ∀ᶠ n in atTop,
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/e9d5fe02a609187db84fd7e2d27c0199b09d4fd0/erdos-676"]
+theorem erdos_676 : ¬ ∀ᶠ n in atTop,
     ∃ a p b : ℕ, p.Prime ∧ 1 ≤ a ∧ b < p ∧ n = a * p ^ 2 + b := by
   sorry
 
