@@ -22,6 +22,9 @@ public import FormalConjecturesUtil
 
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Sendov%27s_conjecture)
+- [Tao's optimization constant 69a](https://teorth.github.io/optimizationproblems/constants/69a.html)
+- [Tao2022] Tao, T., *Sendov's conjecture for sufficiently-high-degree polynomials*, Acta
+  Mathematica 229 (2022), 347-392. [arXiv:2012.04125](https://arxiv.org/abs/2012.04125)
 - Lech Mazur, *A Computer-Assisted Proof of Sendov's Conjecture*,
   [ProofAtlas, August 5, 2026](https://www.proofatlas.ai/papers/sendov-conjecture/SENDOV_CONJECTURE_PROOF_AUGUST_5_2026.pdf).
 - Terence Tao, [*A digestion of the proof of Sendov's conjecture*](https://terrytao.wordpress.com/2026/08/12/a-digestion-of-the-proof-of-sendovs-conjecture/).
@@ -51,6 +54,28 @@ degree `n`. -/
 def Nat.SatisfiesSendovConjecture (n : ℕ) : Prop :=
   ∀ (f : ℂ[X]), f.IsSendov → f.natDegree = n →
     ∀ z, z ∈ f.rootSet ℂ → Metric.infDist z (f.derivative.rootSet ℂ) ≤ 1
+
+/-- **Tao's optimization constant 69a / Sendov radius constant**: the infimum of all `R > 0` such
+that for every polynomial `f` of degree at least `2` whose roots lie in the closed unit disk,
+every root of `f` has a critical point within distance `R`.
+
+Sendov's conjecture is the assertion `C69 ≤ 1`. The polynomial `f(z) = z ^ n - 1` shows `C69 ≥ 1`,
+since at the root `z = 1` the only critical point is `0`, at distance exactly `1`. -/
+@[optimization_constant "69a"]
+noncomputable def sendovRadiusConstant : ℝ :=
+  sInf {R : ℝ | 0 < R ∧ ∀ f : ℂ[X], f.IsSendov →
+    ∀ z ∈ f.rootSet ℂ, Metric.infDist z (f.derivative.rootSet ℂ) ≤ R}
+
+/-- A lower bound: the example `f(z) = z ^ n - 1` of [Tao2022, Example 1.4] forces `R ≥ 1`. -/
+@[category research solved, AMS 12 30 52]
+theorem sendovRadiusConstant_lower_bound : 1 ≤ sendovRadiusConstant := by
+  sorry
+
+/-- An upper bound: Sendov's conjecture, proved by Mazur and formalized in Lean, gives
+`C69 ≤ 1`. -/
+@[category research solved, AMS 12 30 52]
+theorem sendovRadiusConstant_upper_bound : sendovRadiusConstant ≤ 1 := by
+  sorry
 
 set_option linter.style.formal_proof_palomar false in
 /-- **Sendov's conjecture** states that for a polynomial
