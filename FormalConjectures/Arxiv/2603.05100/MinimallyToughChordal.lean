@@ -41,7 +41,8 @@ open SimpleGraph Mathoverflow210811
 
 /-- No finite non-complete chordal graph is minimally $t$-tough for any $t > 1$.
 `IsMinimallyTough` already excludes complete graphs. -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000199"]
 theorem no_minimally_tough_chordal_above_one :
     ∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.IsChordal →
       ∀ t : ℝ, 1 < t → ¬ IsMinimallyTough G t := by
