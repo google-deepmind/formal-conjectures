@@ -70,10 +70,25 @@ Conjecture: Let $S(p) := \sum_{k=0}^{p-1} a(4k) \binom{2k}{k}^3 / (-4096)^k$.
 Then $S(p) \equiv 0 \pmod{p^2}$ for every odd prime $p$.
 - _Zhi-Wei Sun_, Mar 13 2013
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11]
 theorem conjecture_1 (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) :
     sMod p 2 = 0 := by
-  sorry
+  have ha : ∀ n, a n = A190969Mod.a190969 n := by
+    intro n
+    suffices h : ∀ m, a m = A190969Mod.a190969 m ∧ a (m + 1) = A190969Mod.a190969 (m + 1) from
+      (h n).1
+    intro m
+    induction m with
+    | zero => exact ⟨rfl, rfl⟩
+    | succ k ih =>
+      refine ⟨ih.2, ?_⟩
+      simp only [a, A190969Mod.a190969, ih.1, ih.2]
+  have hs : sMod p 2 = A190969Mod.sMod p 2 := by
+    unfold sMod A190969Mod.sMod
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [ha]
+  rw [hs]
+  exact A190969Mod.sum_a190969_mod_sq p hp hp2
 
 /--
 Conjecture: Let $S(p) := \sum_{k=0}^{p-1} a(4k) \binom{2k}{k}^3 / (-4096)^k$.
