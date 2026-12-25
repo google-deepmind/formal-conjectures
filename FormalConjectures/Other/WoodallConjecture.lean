@@ -120,7 +120,8 @@ theorem woodall_conjecture.variants.two {V : Type} [Fintype V] (G : Digraph V)
 
 /-- If every directed cut has at least $k$ arcs, there are $\lfloor k/6 \rfloor$ pairwise disjoint
 dijoins [CLR25, Theorem 1]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000016"]
 theorem woodall_conjecture.variants.div_six {V : Type} [Fintype V] (G : Digraph V) (k : ℕ)
     (h : ∀ X, IsDicutShore G X → k ≤ (outArcs G X).ncard) :
     ∃ J : Fin (k / 6) → Set (V × V), (∀ i, IsDijoin G (J i)) ∧ Pairwise (Disjoint on J) := by
@@ -129,7 +130,8 @@ theorem woodall_conjecture.variants.div_six {V : Type} [Fintype V] (G : Digraph 
 /-- The weaker conjecture on the Open Problem Garden page: there is a $k$ such that every finite
 digraph whose directed cuts all have at least $k$ arcs has three pairwise disjoint dijoins. By
 [CLR25, Theorem 1] one can take $k = 18$. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000016"]
 theorem woodall_conjecture.variants.three_dijoins :
     ∃ k : ℕ, ∀ {V : Type} [Fintype V] (G : Digraph V),
       (∀ X, IsDicutShore G X → k ≤ (outArcs G X).ncard) →
@@ -147,7 +149,8 @@ theorem woodall_conjecture.variants.dijoin_and_sub_one {V : Type} [Fintype V] (G
 
 /-- Woodall's conjecture holds for acyclic digraphs in which every source reaches every sink by a
 directed path [Sc82], [FY87]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000018"]
 theorem woodall_conjecture.variants.source_sink_connected {V : Type} [Fintype V]
     (G : Digraph V) (hacyc : ∀ v, ¬ Relation.TransGen G.Adj v v)
     (hst : ∀ s t, (∀ u, ¬ G.Adj u s) → (∀ u, ¬ G.Adj t u) → Relation.ReflTransGen G.Adj s t)
