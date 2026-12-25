@@ -84,6 +84,12 @@ of which are abelian?
 
 It is known that such a group must be of prime exponent (I. M. Isaacs, Pacific J. Math., 49
 (1973), 109–116).
+
+An unrefereed preprint by Ali Uyar (December 15, 2026,
+[doi:10.5281/zenodo.25251120](https://doi.org/10.5281/zenodo.25251120)) claims an affirmative
+solution, with an end-to-end Lean 4 formalization: a group of order $3^9 = 19{,}683$ partitioned
+into $757$ subgroups of order $27$, exactly one of which is nonabelian. The claim has not yet
+been independently verified, so the problem is kept as research open.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_17_1 :
