@@ -86,15 +86,16 @@ theorem harmonicNumDivisibleSet_two_empty : harmonicNumDivisibleSet 2 = ∅ := b
     Nat.not_coprime_of_dvd_of_dvd (by norm_num) h2 h (harmonic n).reduced
   -- The 2-adic valuation of `H_n` is `-⌊log₂ n⌋ ≤ 0`; an even numerator would make it `≥ 1`.
   have hval := padicValRat_two_harmonic n
-  rw [padicValRat_def, padicValNat.eq_zero_of_not_dvd hden] at hval
+  rw [padicValRat_def, multiplicity_eq_zero_of_not_dvd hden] at hval
   have h1 : 1 ≤ padicValInt 2 (harmonic n).num :=
-    one_le_padicValNat_of_dvd (Int.natAbs_ne_zero.mpr hnum) h2
+    one_le_multiplicity_of_dvd (Int.natAbs_ne_zero.mpr hnum) h2
   omega
 
 /-- Eswarathasan–Levine inclusion theorem (1991): every prime $p \ge 5$ satisfies
 $\{p - 1, p^2 - p, p^2 - 1\} \subseteq J_p$ (using Wolstenholme's theorem at $p - 1$; cf.
 `WolstenholmePrime.wolstenholme_theorem` and `WolstenholmePrime.wolstenholme_harmonic`). -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000157"]
 theorem eswarathasan_levine_three_elements_subset {p : ℕ} (hp : p.Prime) (hp5 : 5 ≤ p) :
     ({p - 1, p ^ 2 - p, p ^ 2 - 1} : Set ℕ) ⊆ harmonicNumDivisibleSet p := by
   sorry

@@ -32,8 +32,6 @@ by *L. Kuipers* and *H. Niederreiter*, 1974
     Acta Mathematica Hungarica 36.3-4 (1980): 237-241.
   - [Pol79] Pollington, Andrew Douglas. "On the density of sequence $\{n_ {k}\xi\} $."
     Illinois Journal of Mathematics 23.4 (1979): 511-515.
-  - [Vij40] T. Vijayaraghavan, *On the Fractional Parts of the Powers of a Number (I)*.
-    [J. London Math. Soc. 15 (1940), 159–160](https://doi.org/10.1112/jlms/s1-15.2.159).
 -/
 
 @[expose] public section
@@ -157,10 +155,20 @@ transcendental numbers. Alternatively, an elementary nested-interval constructio
 `j`, which already rules out equidistribution for uncountably many, hence some transcendental,
 `x`. By Koksma's metric theorem (Kuipers–Niederreiter, Chapter 1, Section 4), the sequence
 `x * (3 / 2) ^ n` is equidistributed modulo `1` for almost all `x`. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000013"]
 theorem isEquidistributedModuloOne_transcendental_three_halves_pow :
     ¬ ∀ x : ℝ, Transcendental ℚ x →
       IsEquidistributedModuloOne (fun n ↦ x * (3 / 2 : ℝ) ^ n) := by
+  sorry
+
+/--
+The sequence `(3/2)^n` has infinitely many accumulation points modulo `1`.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000013"]
+theorem isAccumulationPoint_three_halves_pow_infinite :
+    {x | IsAccumulationPoint x (fun n => Int.fract <| (3 / 2 : ℝ)^n)}.Infinite := by
   sorry
 
 def isAccumulationPoint_three_halves_pow.answer : ℝ := sorry
@@ -211,11 +219,5 @@ theorem isAccumulationPoint_three_halves_pow_exists :
     (isCompact_Icc (a := (0 : ℝ)) (b := 1))
     (Set.range_subset_iff.mpr fun _ => ⟨Int.fract_nonneg _, (Int.fract_lt_one _).le⟩)
   exact ⟨x, isAccumulationPoint_iff_mem_derivedSet.mpr hx⟩
-
-/-- The sequence $(3/2)^n$ has infinitely many accumulation points modulo $1$ [Vij40]. -/
-@[category research solved, AMS 11]
-theorem isAccumulationPoint_three_halves_pow_infinite :
-    {x | IsAccumulationPoint x (fun n => Int.fract <| (3 / 2 : ℝ)^n)}.Infinite := by
-  sorry
 
 end Equidistribution

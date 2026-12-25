@@ -35,8 +35,9 @@ The conjecture has been proven for:
 
 The conjecture is false in positive characteristic `p` for polynomials of degree `p+1`.
 
-The conjecture is now claimed to be proven in this paper:
-* [Proof of the Casas-Alvero conjecture: Soham Ghosh)](https://arxiv.org/pdf/2501.09272)
+Soham Ghosh's
+[A conditional proof of the Casas-Alvero conjecture](https://arxiv.org/abs/2501.09272v3)
+deduces the conjecture from Hypothesis L, a uniform local Łojasiewicz estimate (Theorem A).
 
 -/
 

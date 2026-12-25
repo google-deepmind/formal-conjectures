@@ -47,7 +47,8 @@ Erdős [Er80, p.104] wrote that "one would perhaps guess that the answer must be
 counterexample is in sight". The case where every $S_j$ is a singleton is Hindman's theorem [Hi74].
 The answer is no: a counterexample was given by Smith [Sm95].
 -/
-@[category research solved, question, AMS 5 11]
+@[category research solved, question, AMS 5 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000037&version=1"]
 theorem erdos_1198 :
     ¬ ∀ c : ℕ → Fin 2, ∃ a : ℕ → ℕ, StrictMono a ∧ 0 < a 0 ∧ ∃ col : Fin 2,
       ∀ (k : ℕ) (S : Fin k → Finset ℕ), 0 < k → (∀ j, (S j).Nonempty) →
@@ -60,7 +61,8 @@ The case where every $S_j$ is a singleton (Hindman's theorem [Hi74]): for every 
 $\mathbb{N}$ there is an infinite set all of whose finite sums of distinct elements have the same
 colour.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000011"]
 theorem erdos_1198.variants.hindman :
     ∀ c : ℕ → Fin 2, ∃ a : ℕ → ℕ, StrictMono a ∧ 0 < a 0 ∧ ∃ col : Fin 2,
       ∀ T : Finset ℕ, T.Nonempty → c (∑ i ∈ T, a i) = col := by

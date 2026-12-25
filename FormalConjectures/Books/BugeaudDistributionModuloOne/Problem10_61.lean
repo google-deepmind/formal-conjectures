@@ -96,7 +96,8 @@ for a fixed $\alpha > 1$ the sequence $(\xi \alpha^n)_{n \ge 1}$ is uniformly di
 modulo one for Lebesgue-almost every $\xi$. Problem 10.61 asks a null set of starting
 points to defeat an almost-everywhere law.
 -/
-@[category research solved, AMS 11 37]
+@[category research solved, AMS 11 37, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000184"]
 theorem problem_10_61.variants.almost_every (α : ℝ) (hα : 1 < α) :
     ∀ᵐ ξ ∂(MeasureTheory.volume : MeasureTheory.Measure ℝ),
       IsEquidistributedModuloOne fun n : ℕ => ξ * α ^ (n + 1) := by
@@ -190,7 +191,7 @@ theorem one_mem_pisotCantorSet {α : ℝ} (hα : 1 < α) : 1 ∈ pisotCantorSet 
   refine ⟨fun _ => true, ?_⟩
   have hsum : ∑' k : ℕ, (if (fun _ : ℕ => true) k then (1 : ℝ) else 0) * α⁻¹ ^ (k + 1)
       = α⁻¹ * (1 - α⁻¹)⁻¹ := by
-    simp only [if_true, one_mul, pow_succ']
+    simp only [ite_true, one_mul, pow_succ']
     rw [tsum_mul_left, tsum_geometric_of_lt_one (by positivity) hinv]
   rw [cantorPoint, hsum]
   have h1 : α - 1 ≠ 0 := sub_ne_zero.mpr (ne_of_gt hα)
