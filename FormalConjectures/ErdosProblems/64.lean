@@ -28,10 +28,15 @@ public import FormalConjecturesUtil
   ≥ 4 contain a 4-cycle or an 8-cycle* (2026),
   [GitHub](https://github.com/zey9310/zey9310-math/issues/1); proof claim 383 on
   [erdosproblems.com/forum/thread/64/proof-claims](https://www.erdosproblems.com/forum/thread/64/proof-claims).
-- [DuDu26] Ducoffe, G. and Dumitru, R., *Minimal Counter-examples to the Erdős–Gyárfás Conjecture*,
-  [arXiv:2609.28594](https://arxiv.org/abs/2609.28594) (2026).
-- [Ga26] Garcia, D., *Upper bounds on smallest cubic graphs with no power-of-two cycles*,
+- [DuDu26] Ducoffe, G. and Dumitru, B., *Towards a more structured search for Erdős-Gyárfás
+  counter-examples*, [arXiv:2609.28594](https://arxiv.org/abs/2609.28594) (2026).
+- [Ga26] Garcia, D., *Small graphs without power-of-two cycles: a lower bound of 24, a correction
+  to a construction of Exoo, and explicit bounds for f(k)*,
   [arXiv:2609.04686](https://arxiv.org/abs/2609.04686) (2026).
+- [Vos26] Voskresenskii, A., *Erdős Problem #64 (Power-of-Two Cycles): Bipartite
+  Minimal-Counterexample Connectivity, L_2 Matching Injection, and Two-Attachment Gadget
+  Equivalence* (2026),
+  https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000019&version=1.
 -/
 
 @[expose] public section
@@ -81,11 +86,11 @@ theorem erdos_64.variants.minDegree_ge_four_ediam_le_three :
 
 /--
 Every minimal-order finite bipartite counterexample to `erdos_64` is connected and bridgeless
-($2$-edge-connected). This settles the bipartite $2$-edge-connectivity conjecture of Ducoffe and
-Dumitru [DuDu26, Section 6].
+($2$-edge-connected). Proved and formalized in [Vos26], settling the bipartite
+$2$-edge-connectivity conjecture posed by Ducoffe and Dumitru [DuDu26, Section 6].
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000019"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000019&version=1"]
 theorem erdos_64.variants.bipartite_min_counterexample_connected_and_bridgeless :
     ∀ (V : Type*) (G : SimpleGraph V) [Fintype V] [DecidableRel G.Adj],
       G.IsBipartite →
@@ -102,10 +107,12 @@ theorem erdos_64.variants.bipartite_min_counterexample_connected_and_bridgeless 
 /--
 Every minimal-order finite bipartite counterexample to `erdos_64` of even order is
 $2$-vertex-connected: `G` is connected and deleting any vertex `u` leaves a connected induced
-subgraph `G.induce {v | v ≠ u}` (bipartite analog of [DuDu26, Corollary 2.4]).
+subgraph `G.induce {v | v ≠ u}`. Proved and formalized in [Vos26] via $1$-clique-sums without edge
+contractions, establishing the bipartite analog of [DuDu26, Corollary 2.4] (whose edge-contraction
+proof does not apply directly to bipartite graphs).
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000019"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000019&version=1"]
 theorem erdos_64.variants.bipartite_min_counterexample_even_biconnected :
     ∀ (V : Type*) (G : SimpleGraph V) [Fintype V] [DecidableRel G.Adj],
       G.IsBipartite →
@@ -122,12 +129,13 @@ theorem erdos_64.variants.bipartite_min_counterexample_even_biconnected :
 
 /--
 In any lexicographically $(|V|, |E|)$-minimal finite counterexample to `erdos_64`, let $L_2$ be the
-set of degree-$3$ vertices having exactly two neighbors of degree at least $4$ [DuDu26, Section
-3.1]. Then the induced subgraph on $L_2$ has maximum degree at most $1$ and at most
-$|\{z \in V \mid \deg(z) = 4\}|$ edges.
+set of degree-$3$ vertices having exactly two neighbors of degree at least $4$ (following the
+degree-$3$ partition of [DuDu26, Section 3.1]). Proved and formalized in [Vos26]: the induced
+subgraph on $L_2$ has maximum degree at most $1$ and at most $|\{z \in V \mid \deg(z) = 4\}|$
+edges.
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000019"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000019&version=1"]
 theorem erdos_64.variants.min_counterexample_l2_internal_matching_injection :
     ∀ (V : Type*) (G : SimpleGraph V) [Fintype V] [DecidableEq V] [DecidableRel G.Adj],
       G.minDegree ≥ 3 →
@@ -148,10 +156,11 @@ If every finite nonempty $3$-regular simple graph contains a cycle of length $2^
 then every finite cubic two-attachment gadget $(H, p, q)$ ($p \neq q$, $\deg(p) = \deg(q) = 2$,
 all other vertices of degree $3$, $p$ and $q$ in the same component, and no cycle of length $2^k$
 for $k \geq 2$) satisfies the strict path-length inequality $\max S_H(p, q) \geq 2 \min S_H(p, q) +
-1$, sharpening Garcia's two-attachment gadget conjecture [Ga26, Section 6].
+1$. Proved and formalized in [Vos26], giving a conditional sharpening of Garcia's two-attachment
+gadget conjecture $\max S_H(p, q) \geq 2 \min S_H(p, q)$ [Ga26, Section 6].
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000019"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000019&version=1"]
 theorem erdos_64.variants.garcia_cubic_two_attachment_strict_of_cubic_erdos_64 :
     (∀ (V : Type u) (G : SimpleGraph V) [Fintype V] [Nonempty V] [DecidableRel G.Adj],
       G.IsRegularOfDegree 3 →
@@ -170,13 +179,14 @@ theorem erdos_64.variants.garcia_cubic_two_attachment_strict_of_cubic_erdos_64 :
   sorry
 
 /--
-`erdos_64` (restricted to universe `u`) is logically equivalent to Garcia's generalized
-two-attachment gadget bound $\max S_H(p, q) \geq 2 \min S_H(p, q)$ [Ga26, Section 6] across finite
-two-attachment gadgets $(H, p, q)$ with $\deg(p) = \deg(q) = 2$, internal degrees at least $3$,
-`H.Reachable p q`, and no cycle of length $2^k$ ($k \geq 2$).
+Proved and formalized in [Vos26]: `erdos_64` (restricted to universe `u`) is logically equivalent
+to the generalized form of Garcia's two-attachment gadget conjecture
+$\max S_H(p, q) \geq 2 \min S_H(p, q)$ [Ga26, Section 6] across finite two-attachment gadgets
+$(H, p, q)$ with $\deg(p) = \deg(q) = 2$, internal degrees at least $3$, `H.Reachable p q`, and no
+cycle of length $2^k$ ($k \geq 2$).
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000019"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000019&version=1"]
 theorem erdos_64.variants.iff_garcia_general_two_attachment :
     (∀ (V : Type u) (G : SimpleGraph V) [Fintype V] [DecidableRel G.Adj],
       G.minDegree ≥ 3 →
@@ -195,13 +205,14 @@ theorem erdos_64.variants.iff_garcia_general_two_attachment :
   sorry
 
 /--
-`erdos_64` (restricted to universe `u`) is also logically equivalent to the strict generalized
-two-attachment gadget bound $\max S_H(p, q) \geq 2 \min S_H(p, q) + 1$ across finite two-attachment
-gadgets $(H, p, q)$ with $\deg(p) = \deg(q) = 2$, internal degrees at least $3$, `H.Reachable p q`,
-and no cycle of length $2^k$ ($k \geq 2$).
+Proved and formalized in [Vos26]: `erdos_64` (restricted to universe `u`) is also logically
+equivalent to the strict generalized two-attachment gadget bound
+$\max S_H(p, q) \geq 2 \min S_H(p, q) + 1$ across finite two-attachment gadgets $(H, p, q)$ with
+$\deg(p) = \deg(q) = 2$, internal degrees at least $3$, `H.Reachable p q`, and no cycle of length
+$2^k$ ($k \geq 2$).
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000019"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000019&version=1"]
 theorem erdos_64.variants.iff_garcia_general_two_attachment_strict :
     (∀ (V : Type u) (G : SimpleGraph V) [Fintype V] [DecidableRel G.Adj],
       G.minDegree ≥ 3 →
