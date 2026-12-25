@@ -308,7 +308,8 @@ theorem ppt_squared_conjecture.variants.channel_square : ¬ ∀ d, PPTSquareConj
 
 /-- The composition of two qubit PPT maps is entanglement breaking by the
 Peres–Horodecki separability criterion on $\mathbb C^2\otimes\mathbb C^2$. -/
-@[category research solved, AMS 15 47 81 94]
+@[category research solved, AMS 15 47 81 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000125"]
 theorem ppt_squared_conjecture.variants.dim_two : PPTCompositionConjecture 2 2 2 := by
   sorry
 
