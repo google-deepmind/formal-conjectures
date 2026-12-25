@@ -73,6 +73,107 @@ abbrev Star5 : SimpleGraph (Fin 1 ⊕ Fin 5) := completeBipartiteGraph (Fin 1) (
 
 instance : DecidableRel Star5.Adj := by unfold Star5 completeBipartiteGraph; infer_instance
 
+/-  ### Spectral Helpers for Cvetković Bound Tests -/
+
+@[category API, AMS 5]
+private lemma adjMatrix_isHermitian {α : Type*} [Fintype α] [DecidableEq α]
+    (G : SimpleGraph α) [DecidableRel G.Adj] :
+    (G.adjMatrix ℝ).IsHermitian := by
+  rw [Matrix.IsHermitian, Matrix.conjTranspose_eq_transpose_of_trivial]
+  exact G.isSymm_adjMatrix
+
+@[category API, AMS 5]
+private lemma adjMatrix_map_int {α : Type*} [Fintype α] [DecidableEq α]
+    (G : SimpleGraph α) [DecidableRel G.Adj] :
+    RingHom.mapMatrix (Int.castRingHom ℝ) (G.adjMatrix ℤ) = G.adjMatrix ℝ := by
+  ext i j
+  by_cases h : G.Adj i j <;> simp [SimpleGraph.adjMatrix_apply, h]
+
+@[category API, AMS 5]
+private lemma trace_pow_eq_sum_eigenvalues {α : Type*} [Fintype α] [DecidableEq α]
+    {A : Matrix α α ℝ} (hA : A.IsHermitian) (k : ℕ) :
+    (A ^ k).trace = ∑ i, hA.eigenvalues i ^ k := by
+  have hspec := congrArg (· ^ k) hA.spectral_theorem
+  rw [← map_pow, Matrix.diagonal_pow] at hspec
+  rw [hspec, Unitary.conjStarAlgAut_apply, Matrix.trace_mul_cycle, Unitary.coe_star_mul_self,
+    Matrix.one_mul, Matrix.trace_diagonal]
+  rfl
+
+@[category API, AMS 5]
+private lemma sum_eigenvalues_pow_eq {α : Type*} [Fintype α] [DecidableEq α]
+    (G : SimpleGraph α) [DecidableRel G.Adj] (k : ℕ) (t : ℤ)
+    (ht : ((G.adjMatrix ℤ) ^ k).trace = t) :
+    ∑ i, (adjMatrix_isHermitian G).eigenvalues i ^ k = (t : ℝ) := by
+  rw [← trace_pow_eq_sum_eigenvalues (adjMatrix_isHermitian G) k, ← adjMatrix_map_int G,
+    ← map_pow, RingHom.mapMatrix_apply]
+  simpa [Matrix.trace, Matrix.diag] using congrArg (Int.cast : ℤ → ℝ) ht
+
+@[category API, AMS 5]
+private lemma aeval_diagonal {α : Type*} [Fintype α] [DecidableEq α]
+    (d : α → ℝ) (p : Polynomial ℝ) :
+    Polynomial.aeval (Matrix.diagonal d) p = Matrix.diagonal (fun i => p.eval (d i)) := by
+  induction p using Polynomial.induction_on' with
+  | add p q hp hq => simp [hp, hq, Matrix.diagonal_add]
+  | monomial n a =>
+    simp only [Polynomial.aeval_monomial, Matrix.diagonal_pow, Polynomial.eval_monomial]
+    ext i j
+    by_cases h : i = j <;> simp [h, Matrix.algebraMap_eq_diagonal, mul_comm]
+
+@[category API, AMS 5]
+private lemma eval_eigenvalues_eq_zero_of_aeval {α : Type*} [Fintype α] [DecidableEq α]
+    {A : Matrix α α ℝ} (hA : A.IsHermitian) (p : Polynomial ℝ) (hp : Polynomial.aeval A p = 0)
+    (i : α) : p.eval (hA.eigenvalues i) = 0 := by
+  let φ :=
+    (Unitary.conjStarAlgAut ℝ (Matrix α α ℝ) hA.eigenvectorUnitary).toAlgEquiv.toAlgHom
+  have hφ : Polynomial.aeval (φ (Matrix.diagonal (RCLike.ofReal ∘ hA.eigenvalues))) p = 0 :=
+    hA.spectral_theorem ▸ hp
+  rw [Polynomial.aeval_algHom_apply] at hφ
+  have hD : Polynomial.aeval (Matrix.diagonal (RCLike.ofReal ∘ hA.eigenvalues)) p = 0 :=
+    (Unitary.conjStarAlgAut ℝ (Matrix α α ℝ) hA.eigenvectorUnitary).injective
+      (by rw [map_zero]; exact hφ)
+  rw [aeval_diagonal] at hD
+  simpa using congrFun (congrFun hD i) i
+
+@[category API, AMS 5]
+private lemma sum_pow_eq_sum_card_filter {α : Type*} [Fintype α] (f : α → ℝ)
+    (S : Finset ℝ) (hS : ∀ i, f i ∈ S) (k : ℕ) :
+    ∑ i, f i ^ k = ∑ x ∈ S, ((Finset.univ.filter fun i => f i = x).card : ℝ) * x ^ k := by
+  classical
+  rw [← Finset.sum_fiberwise_of_maps_to (g := f) (t := S) (fun i _ => hS i)]
+  refine Finset.sum_congr rfl fun x _ => ?_
+  rw [Finset.sum_congr rfl fun i hi => by rw [(Finset.mem_filter.mp hi).2]]
+  simp [Finset.sum_const, nsmul_eq_mul]
+
+@[category API, AMS 5]
+private lemma cvetkovic_of_spectrum {α : Type*} [Fintype α] [DecidableEq α]
+    (G : SimpleGraph α) [DecidableRel G.Adj] (S : Finset ℝ)
+    (hS : ∀ i, (adjMatrix_isHermitian G).eigenvalues i ∈ S) :
+    let hA := adjMatrix_isHermitian G
+    cvetkovic G =
+      (∑ x ∈ S.filter (0 = ·), (Finset.univ.filter fun i => hA.eigenvalues i = x).card) +
+      min (∑ x ∈ S.filter (0 < ·), (Finset.univ.filter fun i => hA.eigenvalues i = x).card)
+          (∑ x ∈ S.filter (· < 0),
+            (Finset.univ.filter fun i => hA.eigenvalues i = x).card) := by
+  classical
+  intro hA
+  have hroots : (G.adjMatrix ℝ).charpoly.roots = Finset.univ.val.map hA.eigenvalues := by
+    rw [hA.charpoly_eq, Polynomial.roots_prod _ _
+      (Finset.prod_ne_zero_iff.mpr fun i _ => Polynomial.X_sub_C_ne_zero _)]
+    simp [Polynomial.roots_X_sub_C, Multiset.bind_singleton]
+  have hcnt : ∀ (P : ℝ → Prop) [DecidablePred P],
+      (G.adjMatrix ℝ).charpoly.roots.countP P =
+        ∑ x ∈ S.filter P, (Finset.univ.filter fun i => hA.eigenvalues i = x).card := by
+    intro P _
+    have h1 : (G.adjMatrix ℝ).charpoly.roots.countP P =
+        (Finset.univ.filter fun i => P (hA.eigenvalues i)).card := by
+      rw [hroots, Multiset.countP_map, Finset.card_def, Finset.filter_val]
+    rw [h1, Finset.card_eq_sum_card_fiberwise (f := hA.eigenvalues) (t := S.filter P)
+      fun i hi => Finset.mem_filter.mpr ⟨hS i, (Finset.mem_filter.mp hi).2⟩]
+    refine Finset.sum_congr rfl fun x hx => ?_
+    congr 1; ext i; simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    exact ⟨fun h => h.2, fun h => ⟨h ▸ (Finset.mem_filter.mp hx).2, h⟩⟩
+  simp only [cvetkovic, gt_iff_lt, hcnt]
+
 
 /-  ### House Graph Tests -/
 
@@ -177,7 +278,75 @@ theorem house_annihilation : annihilationNumber HouseGraph = 3 := by
 
 @[category test, AMS 5]
 theorem house_cvetkovic : cvetkovic HouseGraph = 3 := by
-  sorry
+  classical
+  let q : Polynomial ℝ := Polynomial.X ^ 3 - 2 * Polynomial.X ^ 2 - 2 * Polynomial.X + 2
+  have hchar : (HouseGraph.adjMatrix ℝ).charpoly = Polynomial.X * (Polynomial.X + 2) * q := by
+    have hM : (HouseGraph.adjMatrix ℝ).charmatrix =
+        !![Polynomial.X, -1, 0, -1, 0;
+           -1, Polynomial.X, -1, 0, 0;
+           0, -1, Polynomial.X, -1, -1;
+           -1, 0, -1, Polynomial.X, -1;
+           0, 0, -1, -1, Polynomial.X] := by
+      ext i j
+      fin_cases i <;> fin_cases j <;>
+        simp [HouseGraph, SimpleGraph.adjMatrix_apply, SimpleGraph.fromEdgeSet_adj]
+    rw [Matrix.charpoly, hM, Matrix.det_succ_row_zero, Fin.sum_univ_five]
+    simp only [Fin.val_zero, Fin.val_one, Fin.val_two, Fin.isValue,
+      pow_zero, pow_one, one_mul, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_one]
+    simp [Matrix.det_succ_row_zero, Fin.sum_univ_four, Fin.sum_univ_three, Fin.sum_univ_two,
+      Fin.succAbove, q]
+    ring
+  have hq0 : q ≠ 0 := fun h => by
+    have := congrArg (Polynomial.eval 0) h
+    norm_num [q] at this
+  have hq_cont : Continuous fun x : ℝ => q.eval x := q.continuous
+  have hr1 : ∃ r ∈ Set.Ioo (-2 : ℝ) (-1), q.eval r = 0 := by
+    have hmem : (0 : ℝ) ∈ Set.Ioo (q.eval (-2)) (q.eval (-1)) := by norm_num [q]
+    exact intermediate_value_Ioo (by norm_num) hq_cont.continuousOn hmem
+  have hr2 : ∃ r ∈ Set.Ioo (0 : ℝ) 1, q.eval r = 0 := by
+    have hmem : (0 : ℝ) ∈ Set.Ioo (q.eval 1) (q.eval 0) := by norm_num [q]
+    exact intermediate_value_Ioo' (by norm_num) hq_cont.continuousOn hmem
+  have hr3 : ∃ r ∈ Set.Ioo (1 : ℝ) 3, q.eval r = 0 := by
+    have hmem : (0 : ℝ) ∈ Set.Ioo (q.eval 1) (q.eval 3) := by norm_num [q]
+    exact intermediate_value_Ioo (by norm_num) hq_cont.continuousOn hmem
+  obtain ⟨r₁, ⟨_, hr1_hi⟩, hr1_eq⟩ := hr1
+  obtain ⟨r₂, ⟨hr2_lo, hr2_hi⟩, hr2_eq⟩ := hr2
+  obtain ⟨r₃, ⟨hr3_lo, _⟩, hr3_eq⟩ := hr3
+  have hne12 : r₁ ≠ r₂ := by linarith
+  have hne13 : r₁ ≠ r₃ := by linarith
+  have hne23 : r₂ ≠ r₃ := by linarith
+  have hq_roots : q.roots = ({r₁, r₂, r₃} : Multiset ℝ) := by
+    have hnd : ({r₁, r₂, r₃} : Multiset ℝ).Nodup := by simp [hne12, hne13, hne23]
+    have hle : ({r₁, r₂, r₃} : Multiset ℝ) ≤ q.roots :=
+      (Multiset.le_iff_subset hnd).mpr fun x hx => by
+        simp only [Multiset.insert_eq_cons, Multiset.mem_cons, Multiset.mem_singleton] at hx
+        exact (Polynomial.mem_roots hq0).mpr (by rcases hx with rfl | rfl | rfl <;> assumption)
+    have hdeg : q.natDegree ≤ 3 := by dsimp only [q]; compute_degree!
+    have hcard : q.roots.card ≤ ({r₁, r₂, r₃} : Multiset ℝ).card := by
+      have := Polynomial.card_roots' q; simpa using by omega
+    exact (Multiset.eq_of_le_of_card_le hle hcard).symm
+  have hX2 : Polynomial.X + (2 : Polynomial ℝ) = Polynomial.X - Polynomial.C (-2 : ℝ) := by
+    rw [Polynomial.C_neg, sub_neg_eq_add, map_ofNat]
+  have hspec : (HouseGraph.adjMatrix ℝ).charpoly.roots = {0, -2, r₁, r₂, r₃} := by
+    rw [hchar, Polynomial.roots_mul (mul_ne_zero (mul_ne_zero Polynomial.X_ne_zero
+        (hX2 ▸ Polynomial.X_sub_C_ne_zero _)) hq0),
+      Polynomial.roots_mul (mul_ne_zero Polynomial.X_ne_zero
+        (hX2 ▸ Polynomial.X_sub_C_ne_zero _)),
+      Polynomial.roots_X, hX2, Polynomial.roots_X_sub_C, hq_roots]
+    rfl
+  dsimp only [cvetkovic]
+  rw [hspec]
+  have hsing : ∀ (P : ℝ → Prop) [DecidablePred P],
+      Multiset.countP P ({r₃} : Multiset ℝ) = if P r₃ then 1 else 0 := fun P _ => by
+    rw [show ({r₃} : Multiset ℝ) = r₃ ::ₘ 0 from rfl,
+      Multiset.countP_cons, Multiset.countP_zero]
+    split_ifs <;> rfl
+  simp [hsing, show (0 : ℝ) < r₂ from hr2_lo, show (0 : ℝ) < r₃ from by linarith,
+    show ¬ (0 : ℝ) < r₁ from by linarith, show r₁ < 0 from by linarith,
+    show ¬ r₂ < 0 from by linarith, show ¬ r₃ < 0 from by linarith,
+    show (0 : ℝ) ≠ r₁ from by linarith, show (0 : ℝ) ≠ r₂ from by linarith,
+    show (0 : ℝ) ≠ r₃ from by linarith]
 
 
 /-  ### K4 Tests -/
@@ -282,7 +451,37 @@ theorem K4_annihilation : annihilationNumber K4 = 2 := by
 
 @[category test, AMS 5]
 theorem K4_cvetkovic : cvetkovic K4 = 1 := by
-  sorry
+  classical
+  have hA := adjMatrix_isHermitian K4
+  have hint : (K4.adjMatrix ℤ) ^ 2 - 2 * (K4.adjMatrix ℤ) - 3 = 0 := by decide
+  have hp : Polynomial.aeval (K4.adjMatrix ℝ)
+      (Polynomial.X ^ 2 - 2 * Polynomial.X - 3 : Polynomial ℝ) = 0 := by
+    have h := congrArg (RingHom.mapMatrix (Int.castRingHom ℝ)) hint
+    simpa only [map_sub, map_mul, map_pow, map_ofNat, map_zero,
+      Polynomial.aeval_X, adjMatrix_map_int] using h
+  have hmem : ∀ i, hA.eigenvalues i ∈ ({3, -1} : Finset ℝ) := fun i => by
+    have hv := eval_eigenvalues_eq_zero_of_aeval hA _ hp i
+    simp only [Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_mul, Polynomial.eval_X,
+      Polynomial.eval_ofNat] at hv
+    have hfac : (hA.eigenvalues i - 3) * (hA.eigenvalues i - (-1)) = 0 := by linarith
+    simpa only [mul_eq_zero, sub_eq_zero, Finset.mem_insert, Finset.mem_singleton] using hfac
+  have htr0 : (∑ i, hA.eigenvalues i ^ 0) = 4 := by simp
+  have htr1 := sum_eigenvalues_pow_eq K4 1 0 (by decide)
+  rw [sum_pow_eq_sum_card_filter _ _ hmem] at htr0 htr1
+  simp only [Finset.sum_insert (by norm_num : (3 : ℝ) ∉ ({-1} : Finset ℝ)),
+    Finset.sum_singleton] at htr0 htr1
+  set m3 := (Finset.univ.filter fun i => hA.eigenvalues i = 3).card
+  set m1 := (Finset.univ.filter fun i => hA.eigenvalues i = -1).card
+  norm_num at htr0 htr1
+  have hm3 : m3 = 1 := by exact_mod_cast (by linarith : (m3 : ℝ) = 1)
+  have hm1 : m1 = 3 := by exact_mod_cast (by linarith : (m1 : ℝ) = 3)
+  rw [cvetkovic_of_spectrum K4 _ hmem]
+  simp only [Finset.filter_insert, Finset.filter_singleton,
+    show ¬ ((0 : ℝ) = 3) by norm_num, show ¬ ((0 : ℝ) = -1) by norm_num,
+    show (0 : ℝ) < 3 by norm_num, show ¬ ((0 : ℝ) < -1) by norm_num,
+    show ¬ ((3 : ℝ) < 0) by norm_num, show (-1 : ℝ) < 0 by norm_num,
+    ↓reduceIte, Finset.sum_empty, Finset.sum_singleton, zero_add]
+  exact (by rw [hm3, hm1]; rfl : min m3 m1 = 1)
 
 
 /-  ### Petersen Graph Tests -/
@@ -419,7 +618,50 @@ theorem petersen_annihilation : annihilationNumber PetersenGraph = 5 := by
 
 @[category test, AMS 5]
 theorem petersen_cvetkovic : cvetkovic PetersenGraph = 4 := by
-  sorry
+  classical
+  have hA := adjMatrix_isHermitian PetersenGraph
+  have hint : (PetersenGraph.adjMatrix ℤ) ^ 3 - 2 * (PetersenGraph.adjMatrix ℤ) ^ 2 -
+      5 * (PetersenGraph.adjMatrix ℤ) + 6 = 0 := by
+    let A := PetersenGraph.adjMatrix ℤ
+    let J : Matrix PetersenVertex PetersenVertex ℤ := Matrix.of fun _ _ => 1
+    have h1 : A * A + A - 2 = J := by decide +kernel
+    have h2 : A * J = 3 * J := by decide +kernel
+    calc A ^ 3 - 2 * A ^ 2 - 5 * A + 6 = (A - 3) * (A * A + A - 2) := by
+          noncomm_ring; congr 3; norm_num
+      _ = (A - 3) * J := by rw [h1]
+      _ = A * J - 3 * J := by noncomm_ring
+      _ = 0 := by rw [h2, sub_self]
+  have hp : Polynomial.aeval (PetersenGraph.adjMatrix ℝ)
+      (Polynomial.X ^ 3 - 2 * Polynomial.X ^ 2 - 5 * Polynomial.X + 6 : Polynomial ℝ) = 0 := by
+    have h := congrArg (RingHom.mapMatrix (Int.castRingHom ℝ)) hint
+    simpa only [map_add, map_sub, map_mul, map_pow, map_ofNat, map_zero,
+      Polynomial.aeval_X, adjMatrix_map_int] using h
+  have hmem : ∀ i, hA.eigenvalues i ∈ ({3, 1, -2} : Finset ℝ) := fun i => by
+    have hv := eval_eigenvalues_eq_zero_of_aeval hA _ hp i
+    simp only [Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_mul,
+      Polynomial.eval_X, Polynomial.eval_ofNat] at hv
+    have hfac :
+        (hA.eigenvalues i - 3) * ((hA.eigenvalues i - 1) * (hA.eigenvalues i - (-2))) = 0 := by
+      linarith
+    simpa only [mul_eq_zero, sub_eq_zero, Finset.mem_insert, Finset.mem_singleton] using hfac
+  have htr0 : (∑ i, hA.eigenvalues i ^ 0) = 10 := by simp [Fintype.card_subtype, Nat.choose]
+  have htr1 := sum_eigenvalues_pow_eq PetersenGraph 1 0 (by decide +kernel)
+  have htr2 := sum_eigenvalues_pow_eq PetersenGraph 2 30 (by decide +kernel)
+  rw [sum_pow_eq_sum_card_filter _ _ hmem] at htr0 htr1 htr2
+  simp only [Finset.sum_insert (by norm_num : (3 : ℝ) ∉ ({1, -2} : Finset ℝ)),
+    Finset.sum_insert (by norm_num : (1 : ℝ) ∉ ({-2} : Finset ℝ)),
+    Finset.sum_singleton] at htr0 htr1 htr2
+  norm_num at htr0 htr1 htr2
+  set m3 := (Finset.univ.filter fun i => hA.eigenvalues i = 3).card
+  set m1 := (Finset.univ.filter fun i => hA.eigenvalues i = 1).card
+  set m2 := (Finset.univ.filter fun i => hA.eigenvalues i = -2).card
+  have hm3 : m3 = 1 := by exact_mod_cast (by linarith : (m3 : ℝ) = 1)
+  have hm1 : m1 = 5 := by exact_mod_cast (by linarith : (m1 : ℝ) = 5)
+  have hm2 : m2 = 4 := by exact_mod_cast (by linarith : (m2 : ℝ) = 4)
+  rw [cvetkovic_of_spectrum PetersenGraph _ hmem]
+  simp only [Finset.filter_insert, Finset.filter_singleton]
+  norm_num
+  convert (by rw [hm3, hm1, hm2]; rfl : min (m3 + m1) m2 = 4)
 
 
 /-  ### C6 Tests -/
@@ -535,7 +777,51 @@ theorem C6_annihilation : annihilationNumber C6 = 3 := by
 
 @[category test, AMS 5]
 theorem C6_cvetkovic : cvetkovic C6 = 3 := by
-  sorry
+  classical
+  have hA := adjMatrix_isHermitian C6
+  have hint : (C6.adjMatrix ℤ) ^ 4 - 5 * (C6.adjMatrix ℤ) ^ 2 + 4 = 0 := by
+    let A := C6.adjMatrix ℤ
+    let B : Matrix (Fin 6) (Fin 6) ℤ :=
+      Matrix.of fun i j => if i = j then 2 else if i - j = 2 ∨ j - i = 2 then 1 else 0
+    have h1 : A * A = B := by decide +kernel
+    have h2 : B * B - 5 * B + 4 = 0 := by decide +kernel
+    calc A ^ 4 - 5 * A ^ 2 + 4 = (A * A) * (A * A) - 5 * (A * A) + 4 := by noncomm_ring
+      _ = B * B - 5 * B + 4 := by rw [h1]
+      _ = 0 := h2
+  have hp : Polynomial.aeval (C6.adjMatrix ℝ)
+      (Polynomial.X ^ 4 - 5 * Polynomial.X ^ 2 + 4 : Polynomial ℝ) = 0 := by
+    have h := congrArg (RingHom.mapMatrix (Int.castRingHom ℝ)) hint
+    simpa only [map_add, map_sub, map_mul, map_pow, map_ofNat, map_zero,
+      Polynomial.aeval_X, adjMatrix_map_int] using h
+  have hmem : ∀ i, hA.eigenvalues i ∈ ({2, 1, -1, -2} : Finset ℝ) := fun i => by
+    have hv := eval_eigenvalues_eq_zero_of_aeval hA _ hp i
+    simp only [Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_mul,
+      Polynomial.eval_X, Polynomial.eval_ofNat] at hv
+    have hfac : (hA.eigenvalues i - 2) * ((hA.eigenvalues i - 1) *
+        ((hA.eigenvalues i - (-1)) * (hA.eigenvalues i - (-2)))) = 0 := by linarith
+    simpa only [mul_eq_zero, sub_eq_zero, Finset.mem_insert, Finset.mem_singleton] using hfac
+  have htr0 : (∑ i, hA.eigenvalues i ^ 0) = 6 := by simp
+  have htr1 := sum_eigenvalues_pow_eq C6 1 0 (by decide +kernel)
+  have htr2 := sum_eigenvalues_pow_eq C6 2 12 (by decide +kernel)
+  have htr3 := sum_eigenvalues_pow_eq C6 3 0 (by decide +kernel)
+  rw [sum_pow_eq_sum_card_filter _ _ hmem] at htr0 htr1 htr2 htr3
+  simp only [Finset.sum_insert (by norm_num : (2 : ℝ) ∉ ({1, -1, -2} : Finset ℝ)),
+    Finset.sum_insert (by norm_num : (1 : ℝ) ∉ ({-1, -2} : Finset ℝ)),
+    Finset.sum_insert (by norm_num : (-1 : ℝ) ∉ ({-2} : Finset ℝ)),
+    Finset.sum_singleton] at htr0 htr1 htr2 htr3
+  norm_num at htr0 htr1 htr2 htr3
+  set m2 := (Finset.univ.filter fun i => hA.eigenvalues i = 2).card
+  set m1 := (Finset.univ.filter fun i => hA.eigenvalues i = 1).card
+  set mn1 := (Finset.univ.filter fun i => hA.eigenvalues i = -1).card
+  set mn2 := (Finset.univ.filter fun i => hA.eigenvalues i = -2).card
+  have hm2 : m2 = 1 := by exact_mod_cast (by linarith : (m2 : ℝ) = 1)
+  have hm1 : m1 = 2 := by exact_mod_cast (by linarith : (m1 : ℝ) = 2)
+  have hmn1 : mn1 = 2 := by exact_mod_cast (by linarith : (mn1 : ℝ) = 2)
+  have hmn2 : mn2 = 1 := by exact_mod_cast (by linarith : (mn2 : ℝ) = 1)
+  rw [cvetkovic_of_spectrum C6 _ hmem]
+  simp only [Finset.filter_insert, Finset.filter_singleton]
+  norm_num
+  convert (by rw [hm2, hm1, hmn1, hmn2]; rfl : min (m2 + m1) (mn1 + mn2) = 3)
 
 /-  ### Star5 Tests -/
 
@@ -670,6 +956,47 @@ theorem Star5_annihilation : annihilationNumber Star5 = 5 := by
 
 @[category test, AMS 5]
 theorem Star5_cvetkovic : cvetkovic Star5 = 5 := by
-  sorry
+  classical
+  have hA := adjMatrix_isHermitian Star5
+  have hint : (Star5.adjMatrix ℤ) ^ 3 - 5 * (Star5.adjMatrix ℤ) = 0 := by decide +kernel
+  have hp : Polynomial.aeval (Star5.adjMatrix ℝ)
+      (Polynomial.X ^ 3 - 5 * Polynomial.X : Polynomial ℝ) = 0 := by
+    have h := congrArg (RingHom.mapMatrix (Int.castRingHom ℝ)) hint
+    simpa only [map_sub, map_mul, map_pow, map_ofNat, map_zero,
+      Polynomial.aeval_X, adjMatrix_map_int] using h
+  have h5pos : (0 : ℝ) < Real.sqrt 5 := Real.sqrt_pos.mpr (by norm_num)
+  have h5sq : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+  have hmem :
+      ∀ i, hA.eigenvalues i ∈ ({0, Real.sqrt 5, -Real.sqrt 5} : Finset ℝ) := fun i => by
+    have hv := eval_eigenvalues_eq_zero_of_aeval hA _ hp i
+    simp only [Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_mul, Polynomial.eval_X,
+      Polynomial.eval_ofNat] at hv
+    have hfac : hA.eigenvalues i * ((hA.eigenvalues i - Real.sqrt 5) *
+        (hA.eigenvalues i - (-Real.sqrt 5))) = 0 := by
+      linear_combination hv - hA.eigenvalues i * h5sq
+    simpa only [mul_eq_zero, sub_eq_zero, Finset.mem_insert, Finset.mem_singleton] using hfac
+  have htr0 : (∑ i, hA.eigenvalues i ^ 0) = 6 := by simp
+  have htr1 := sum_eigenvalues_pow_eq Star5 1 0 (by decide +kernel)
+  have htr2 := sum_eigenvalues_pow_eq Star5 2 10 (by decide +kernel)
+  rw [sum_pow_eq_sum_card_filter _ _ hmem] at htr0 htr1 htr2
+  have hne0 : (0 : ℝ) ∉ ({Real.sqrt 5, -Real.sqrt 5} : Finset ℝ) := by
+    simp [h5pos.ne', h5pos.ne]
+  have hne1 : Real.sqrt 5 ∉ ({-Real.sqrt 5} : Finset ℝ) := by
+    simp only [Finset.mem_singleton]; linarith
+  simp only [Finset.sum_insert hne0, Finset.sum_insert hne1, Finset.sum_singleton] at htr0 htr1 htr2
+  norm_num at htr0 htr1 htr2
+  set m0 := (Finset.univ.filter fun i => hA.eigenvalues i = 0).card
+  set mp := (Finset.univ.filter fun i => hA.eigenvalues i = Real.sqrt 5).card
+  set mn := (Finset.univ.filter fun i => hA.eigenvalues i = -Real.sqrt 5).card
+  have hpm : (mp : ℝ) = (mn : ℝ) := by nlinarith
+  have hmp' : (mp : ℝ) = 1 := by nlinarith
+  have hmp : mp = 1 := by exact_mod_cast hmp'
+  have hmn : mn = 1 := by exact_mod_cast (by linarith : (mn : ℝ) = 1)
+  have hm0 : m0 = 4 := by exact_mod_cast (by linarith : (m0 : ℝ) = 4)
+  rw [cvetkovic_of_spectrum Star5 _ hmem]
+  simp [Finset.filter_insert, Finset.filter_singleton, h5pos, h5pos.ne, h5pos.ne',
+    show ¬ Real.sqrt 5 < 0 by linarith, show ¬ (0 : ℝ) < -Real.sqrt 5 by linarith,
+    show -Real.sqrt 5 < 0 by linarith]
+  convert (by rw [hm0, hmp, hmn]; rfl : m0 + min mp mn = 5)
 
 end WrittenOnTheWallII.Test
