@@ -80,4 +80,16 @@ https://github.com/The-Obstacle-Is-The-Way/erdos-banger -/
 theorem erdos_848.variants.asymptotic : ∀ᶠ N in Filter.atTop, Erdos848For N := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
+/-- For all $N \leq 307$, Erdős Problem 848 holds unconditionally: every subset
+$A \subseteq \{0, \dots, N - 1\}$ such that $ab + 1$ is never squarefree satisfies
+$|A| \leq |A_7(N)|$.
+
+A complete, standalone zero-`sorry` Lean 4 proof (via dual $K$-colorings of the conflict graph on
+the $31$ self-valid integers $a < 307$ at the $12$ step endpoints $N_K = 7 + 25K$) is available at:
+https://github.com/keremakir/erdos-hunter/blob/dcc33a4f1a7fb704bad33f3f9d9d16a0ed5e2f55/lean_proofs/Erdos848Proofs.lean -/
+@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/keremakir/erdos-hunter/blob/dcc33a4f1a7fb704bad33f3f9d9d16a0ed5e2f55/lean_proofs/Erdos848Proofs.lean"]
+theorem erdos_848.variants.le_307 (N : ℕ) (hN : N ≤ 307) : Erdos848For N := by
+  sorry
+
 end Erdos848
