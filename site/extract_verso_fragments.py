@@ -10,6 +10,7 @@ Produces a compact JSON with:
 Usage: python3 extract_verso_fragments.py <literate-html-dir> <output-json>
 """
 
+import errno
 import json
 import os
 import re
@@ -28,6 +29,12 @@ MODULE_NAME_RE = re.compile(r'^[A-Za-z_][\w«»\'.]*$')
 
 def write_json(output_json, payload):
     """Write JSON payload to output_json, creating parent directories if present."""
+    if (
+        output_json.endswith(os.sep)
+        or (os.altsep and output_json.endswith(os.altsep))
+        or os.path.isdir(output_json)
+    ):
+        raise IsADirectoryError(errno.EISDIR, os.strerror(errno.EISDIR), output_json)
     parent = os.path.dirname(output_json)
     if parent:
         os.makedirs(parent, exist_ok=True)

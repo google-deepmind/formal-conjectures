@@ -30,7 +30,7 @@ class WriteJsonTest(unittest.TestCase):
             finally:
                 os.chdir(old_cwd)
 
-    def test_write_json_creates_nested_parent_dirs_and_preserves_utf8(self):
+    def test_write_json_creates_nested_parent_dirs_and_round_trips_unicode(self):
         with tempfile.TemporaryDirectory() as directory:
             target = os.path.join(directory, 'nested', 'dir', 'fragments.json')
             payload = {
@@ -41,6 +41,20 @@ class WriteJsonTest(unittest.TestCase):
             evf.write_json(target, payload)
             with open(target, encoding='utf-8') as f:
                 self.assertEqual(json.load(f), payload)
+
+    def test_write_json_rejects_directory_and_trailing_slash_without_creating_dir(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(IsADirectoryError):
+                evf.write_json(directory, {})
+            trailing = os.path.join(directory, 'trailing_slash') + os.sep
+            with self.assertRaises(IsADirectoryError):
+                evf.write_json(trailing, {})
+            self.assertFalse(os.path.exists(trailing.rstrip(os.sep)))
+
+    def test_extract_from_html_raises_import_error_when_bs4_missing(self):
+        with mock.patch.object(evf, 'BeautifulSoup', None):
+            with self.assertRaisesRegex(ImportError, 'beautifulsoup4'):
+                evf.extract_from_html('unused.html', '.')
 
 
 class MainTest(unittest.TestCase):
