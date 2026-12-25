@@ -37,7 +37,8 @@ product of their expectations. All these expectations are finite. The nonempty
 blocks partition the matrix indices.
 
 Proved by [Caius Folkerts, Theorem 1.1](https://doi.org/10.5281/zenodo.24366419). -/
-@[category research solved, AMS 15 60 62]
+@[category research solved, AMS 15 60 62, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000211&version=1"]
 theorem wishart_product_inequality {p d : ℕ} (hp : 0 < p) (hd : 0 < d)
     (α : ℝ) (hα : (p : ℝ) - 1 < α) (S : Matrix (Fin p) (Fin p) ℝ) (hS : S.PosDef)
     (blocks : Fin d → Finset (Fin p)) (hblocks : ∀ i, (blocks i).Nonempty)
