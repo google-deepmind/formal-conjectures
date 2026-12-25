@@ -26,6 +26,7 @@ public import FormalConjecturesUtil
 - [Er77c] Erdős, Paul, Problems and results on combinatorial number theory. III. Number theory day
   (Proc. Conf., Rockefeller Univ., New York, 1976) (1977), 43-72.
 - [mathoverflow/508491](https://mathoverflow.net/questions/508491)
+- [Al26] Alpöge, L., [Note on the Riemann Hypothesis](https://alpo.ge/remark.pdf) (2026).
 -/
 
 @[expose] public section
@@ -66,11 +67,16 @@ theorem erdos_950.parts.iii :
   sorry
 
 /--
-This function was considered by de Bruijn, Erdős, and Turán, who showed that
-$\sum_{n<x}f(n)\sim \sum_{n<x}f(n)^2\sim x$. They gave no proofs, but a proof of the (harder) second
-claim is given by Gorodetsky here [mathoverflow/508491].
+This function was considered by de Bruijn, Erdős, and Turán, who stated that
+$\sum_{n<x}f(n)\sim \sum_{n<x}f(n)^2\sim x$. They gave no proofs.
+
+The first asymptotic follows from the prime number theorem. The second is harder: it needs the
+prime number theorem in almost all short intervals $[x,x+x^\theta]$ for $\theta$ close to $0$,
+which is not available from the prime number theorem alone. The discussion at
+[mathoverflow/508491] and Tao's forum comment identify this short-interval input; [Al26]
+addresses the Riemann hypothesis itself, not the deduction from it to the second moment.
 -/
-@[category research solved, AMS 11]
+@[category research open, AMS 11]
 theorem erdos_950.variants.debruijn_erdos_turan :
     (fun x : ℕ ↦ ∑ n ∈ Finset.range x, f n) ~[atTop] (fun x : ℕ ↦ (x : ℝ)) ∧
     (fun x : ℕ ↦ ∑ n ∈ Finset.range x, (f n) ^ 2) ~[atTop] (fun x : ℕ ↦ (x : ℝ)) := by
