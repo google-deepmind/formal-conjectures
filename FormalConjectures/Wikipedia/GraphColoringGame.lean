@@ -87,6 +87,11 @@ theorem not_aliceWinsGame_bot_fin_one_zero : ¬ AliceWinsGame (⊥ : SimpleGraph
 /--
 Suppose Alice has a winning strategy for the vertex colouring game on a graph $G$ with $k$
 colours. Does she have one with $k + 1$ colours?
+
+An unrefereed writeup dated 12 December 2026 claims a counterexample: a graph on which Alice
+wins with $6$ colours but not with $7$ colours
+(https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/).
+It has not received independent mathematical review, so this is still stated as open here.
 -/
 @[category research open, question, AMS 5 91]
 theorem more_colors :
