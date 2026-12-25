@@ -119,7 +119,8 @@ theorem propertyBNumber_two : propertyBNumber 2 = 3 := by
   · simp [show i = ⟨m - 1, by omega⟩ from Fin.ext h]
 
 /-- The third Property B number is `m(3) = 7`. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000080"]
 theorem propertyBNumber_three : propertyBNumber 3 = 7 := by
   sorry
 
