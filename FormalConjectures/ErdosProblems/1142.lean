@@ -56,11 +56,13 @@ theorem erdos_1142 :
     Infinite { n | Erdos1142Prop n } := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Mientka and Weitzenkamp [MiWe69] proved that the only $n \leq 2^{44}$ such that $n > 2$ and
 $n - 2^k$ is prime for all $k \geq 1$ with $2^k < n$ are $4, 7, 15, 21, 45, 75, 105$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/miraleung/formal-conjectures-proofs/blob/85a749ad71144f0bfbebe28ef1c5385716a9df9e/erdos-1142-mientka-weitzenkamp/Solution.lean"]
 theorem erdos_1142.variants.mientka_weitzenkamp :
     { n : ℕ | n ≤ 2 ^ 44 ∧ Erdos1142Prop n } = {4, 7, 15, 21, 45, 75, 105} := by
   sorry
