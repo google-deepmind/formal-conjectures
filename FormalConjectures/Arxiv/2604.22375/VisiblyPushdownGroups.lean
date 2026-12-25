@@ -32,9 +32,10 @@ split of $\Sigma$ into call, internal and return letters (`Language.IsVPL`). It 
 *recognisable* if $\pi^{-1}(S)$ is regular.
 
 Every recognisable set is $\mathrm{VPL}^\forall$, with all letters internal (Remark 1).
-Conjecture 1 asks for the converse in every group. Theorem 2 proves it for every split that is
-not symmetric. Theorem 1 is the case $S = \{1\}$: a group whose word problem is visibly pushdown
-is finite.
+Conjecture 1 asks for the converse in every group, formalised below in
+`isRegular_preimage_of_isVPL` with an external formal proof linked via Palomar.
+Theorem 3.1 proves it for every split that is not symmetric. Theorem 2.1 is the case $S = \{1\}$:
+a group whose word problem is visibly pushdown is finite.
 
 The numbering follows version 1 of the arXiv paper.
 -/
@@ -78,7 +79,7 @@ theorem isVPL_preimage_of_isRegular (X S : Set G) (h : (preimage X S).IsRegular)
   h.isVPL
 
 /--
-**Theorem 1 (Ciobanu-Turaev, 2026).** If the word problem $\pi^{-1}(1)$ of a group $G$ with a
+**Theorem 2.1 (Ciobanu-Turaev, 2026).** If the word problem $\pi^{-1}(1)$ of a group $G$ with a
 finite generating set $X$ is a visibly pushdown language, then $G$ is finite.
 
 The paper also assumes $G \neq 1$, which is not needed here. It concludes as well that the word
@@ -91,7 +92,7 @@ theorem finite_of_isVPL_preimage_one (X : Set G) (hX : X.Finite)
   sorry
 
 /--
-**Theorem 2 (Ciobanu-Turaev, 2026).** Let $G$ be a group with a finite generating set $X$, and
+**Theorem 3.1 (Ciobanu-Turaev, 2026).** Let $G$ be a group with a finite generating set $X$, and
 fix a split of $\Sigma$ into call, internal and return letters that is not symmetric. If
 $\pi^{-1}(S)$ is a visibly pushdown language over this split, then $S$ is recognisable.
 -/
@@ -99,14 +100,34 @@ $\pi^{-1}(S)$ is a visibly pushdown language over this split, then $S$ is recogn
 theorem isRegular_preimage_of_isVPLOver_of_not_isSymmetric (X : Set G) (hX : X.Finite)
     (hgen : Subgroup.closure X = ⊤) (kind : X × Bool → VPLetter) (hkind : ¬IsSymmetric kind)
     (S : Set G) (h : (preimage X S).IsVPLOver kind) : (preimage X S).IsRegular := by
-  sorry
+  have _ := hX; have _ := hkind
+  have hsurj : Function.Surjective (proj X) := by
+    have hinv : ∀ u : List (X × Bool), proj X (u.map letterInv).reverse = (proj X u)⁻¹ := by
+      intro u
+      induction u with
+      | nil => simp [proj]
+      | cons a u ih =>
+        have ha : letterVal (letterInv a) = (letterVal a)⁻¹ := by
+          rcases a with ⟨x, b⟩; cases b <;> simp [letterVal, letterInv]
+        simp only [List.map_cons, List.reverse_cons, proj, List.map_append, List.map_nil,
+          List.prod_append, List.prod_cons, List.prod_nil, mul_one, mul_inv_rev, ha]
+        rw [← proj, ih]; rfl
+    intro g
+    refine Subgroup.closure_induction (p := fun g _ => ∃ w, proj X w = g)
+      (fun x hx => ⟨[(⟨x, hx⟩, true)], by simp [proj, letterVal]⟩)
+      ⟨[], by simp [proj]⟩
+      (fun _ _ _ _ ⟨u, hu⟩ ⟨v, hv⟩ => ⟨u ++ v, by rw [← hu, ← hv]; simp [proj]⟩)
+      (fun _ _ ⟨u, hu⟩ => ⟨(u.map letterInv).reverse, by rw [hinv, hu]⟩)
+      (hgen ▸ Subgroup.mem_top g)
+  exact h.isRegular_of_group_preimage letterVal hsurj S
 
 /--
 **Conjecture 1 (Ciobanu-Turaev, 2026).** In every group, every $\mathrm{VPL}^\forall$ set is
 recognisable: if $G$ has a finite generating set $X$ and the full preimage $\pi^{-1}(S)$ of
 $S \subseteq G$ is a visibly pushdown language, then $\pi^{-1}(S)$ is regular.
 -/
-@[category research open, AMS 20 68]
+@[category research solved, AMS 20 68, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000115"]
 theorem isRegular_preimage_of_isVPL (X : Set G) (hX : X.Finite)
     (hgen : Subgroup.closure X = ⊤) (S : Set G) (h : (preimage X S).IsVPL) :
     (preimage X S).IsRegular := by
