@@ -46,10 +46,24 @@ vertex outside $D$ has at least two neighbours in $D$),
 $\mu(H)$ is the matching number of $H$, $N(S)$ is the set of
 vertices adjacent to a vertex of $S$, $A_2$ is the set of vertices of degree two, and $A_d$ is the
 set of vertices of minimum degree.
+
+The claim is false: the connected graph on 20 vertices with edge set
+`0-1 0-2 0-5 1-3 1-4 2-3 2-4 3-5 4-6 5-7 6-8 7-8 8-18 9-10 9-11 9-14 10-12 10-13 11-12 11-13 12-14 13-15 14-16 15-17 16-17 17-18 18-19`
+satisfies $\gamma_2 \ge 11$, while $\mu(G) \le 9$, $\mu(G[N(A_2)]) = 0$ and $|A_d| = 1$,
+so the right-hand side is at most 10.
+A Lean 4 proof of the negation exists, checked against formal-conjectures
+commit e7cc25ef; a link to it will be added through the `formal_proof` attribute
+once it is registered in the format required by this repository.
+
+**Provenance.** An earlier counterexample is recorded, not reviewed, in the WOWII register
+(Yuval Dobzinski, submitted 28 November 2026).
+The work was assisted by AI models.
 -/
-@[category research open, AMS 5]
-theorem conjecture392e (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
-    (hn : 2 < Fintype.card α) :
+@[category research solved, AMS 5]
+theorem conjecture392e :
+    ¬ ∀ {α : Type} [Fintype α] [DecidableEq α]
+    (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
+    (hn : 2 < Fintype.card α),
     let Ad := Finset.univ.filter fun v => G.degree v = G.minDegree
     let A2 := Finset.univ.filter fun v => G.degree v = 2
     let N : Finset α → Finset α := fun S => Finset.univ.filter fun v => ∃ u ∈ S, G.Adj u v
