@@ -79,6 +79,7 @@ public import FormalConjecturesForMathlib.Combinatorics.LimitObjects.Tournamento
 public import FormalConjecturesForMathlib.Combinatorics.PhylogeneticTree
 public import FormalConjecturesForMathlib.Combinatorics.Ramsey
 public import FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal
+public import FormalConjecturesForMathlib.Combinatorics.RandomRanking
 public import FormalConjecturesForMathlib.Combinatorics.Roommates
 public import FormalConjecturesForMathlib.Combinatorics.SetFamily.PropertyB
 public import FormalConjecturesForMathlib.Combinatorics.SetFamily.Sunflower
@@ -143,6 +144,7 @@ public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyD
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WienerIndex
 public import FormalConjecturesForMathlib.Combinatorics.StableMarriage
 public import FormalConjecturesForMathlib.Combinatorics.StableMarriage.DeferredAcceptance
+public import FormalConjecturesForMathlib.Combinatorics.StableMarriage.StablePartners
 public import FormalConjecturesForMathlib.Combinatorics.StableMarriage.Unbalanced
 public import FormalConjecturesForMathlib.Combinatorics.Tanglegram
 public import FormalConjecturesForMathlib.Combinatorics.TanglegramCrossing
