@@ -102,7 +102,9 @@ $3 + \frac{1}{2}\log_3 22 \approx 4.406$. Gowers's construction [Go20], with a t
 gives the exponent $4 + c$ with $c \approx 2 \times 10^{-8}$ [DTZ25, Section 1.1]. So the statement
 fails for every exponent below $3 + \frac{1}{2}\log_3 22$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000054"]
 theorem green_13.variants.deng_tidor_zhao :
     ∀ C : ℝ, C < 3 + Real.logb 3 22 / 2 → ¬ ManyFourAPs C := by
   sorry
@@ -144,7 +146,9 @@ that the minimum 4-AP density of a Fourier-uniform set of density $\alpha$ is le
 $\alpha^C$ for every $C$ and all sufficiently small $\alpha$. In particular the statement then
 fails for every exponent.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000054"]
 theorem green_13.variants.of_symmetricColouringConjecture :
     SymmetricColouringConjecture → ∀ C : ℝ, ¬ ManyFourAPs C := by
   sorry

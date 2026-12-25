@@ -77,7 +77,8 @@ Davies [Da72] proved that, assuming the continuum hypothesis, the plane
 $\mathbb{R}^2$ can be decomposed into countably many sets without repeated
 distances.
 -/
-@[category research solved, AMS 3 52]
+@[category research solved, AMS 3 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000011"]
 theorem erdos_1127.variants.davies (hCH : 𝔠 = ℵ_ 1) : Decomposable 2 := by
   sorry
 

@@ -377,7 +377,7 @@ section freeVariables
 variable [DecidableEq ξ]
 
 /--
-The set of free variables occuring in a semiterm.
+The set of free variables occurring in a semiterm.
 -/
 def freeVariables : Semiterm L ξ n → Finset ξ
   |       #_ => ∅
@@ -1659,7 +1659,7 @@ def transitionCodomain (n : ℕ) : SetTheorySemisentence 1 :=
 def instructionTable {n : ℕ} [NeZero n] (M : Machine (Fin 2) (Fin n)) : SetTheorySemisentence 1 :=
   finiteSet (transitionEntries M)
 
-/-- Given some configuration, the next configuartion of a Turing machine (abstractified). -/
+/-- Given some configuration, the next configuration of a Turing machine (abstractified). -/
 def nextConfig (n : ℕ) (instructions : SetTheorySemisentence 1) : SetTheorySemisentence 2 :=
   f“z' z.
     -- both z and z' are configurations
@@ -1733,7 +1733,7 @@ $BB(4) = 107$. -/
 @[category research solved, AMS 3 68]
 theorem c14_ge_5 : 5 ≤ C14 := by sorry
 
-/-- The current best known lower bound, proved by Blanchard et al. in [BB2025] by explcitily computing
+/-- The current best known lower bound, proved by Blanchard et al. in [BB2025] by explicitly computing
 $BB(5) = 47176870$.
 
 Note $BB(5) = 47176870$ (as well as the values below) has been formally proven in Rocq as part of
