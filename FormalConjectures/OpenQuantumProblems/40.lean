@@ -27,8 +27,9 @@ The problem, due to D. Hägele, asks to show
 $$\operatorname{tr}(A^n B^m) \ge p_{nm}(A, B) \ge \operatorname{tr} \exp(n \log A + m \log B).$$
 
 The upper bound is false: Cha and Lee [CL26] give $3 \times 3$ counterexamples for all
-$n, m \ge 5$. The lower bound is open. For $n = m = 1$ it is the Golden–Thompson inequality
-[Go65, Th65], stated as `refined_bmv.variants.golden_thompson`.
+$n, m \ge 5$. The lower bound holds: it is proved in an AI-written preprint [Sa26], which is not
+peer reviewed, and a formal proof is linked from `refined_bmv.parts.lower`. For $n = m = 1$ it is
+the Golden–Thompson inequality [Go65, Th65], stated as `refined_bmv.variants.golden_thompson`.
 
 Lieb and Seiringer [LS04] showed that the Bessis–Moussa–Villani conjecture [BMV75] is equivalent
 to $p_{nm}(A, B) \ge 0$ for all positive semidefinite $A, B$. Stahl [St13] proved it.
@@ -48,6 +49,9 @@ to $p_{nm}(A, B) \ge 0$ for all positive semidefinite $A, B$. Stahl [St13] prove
 - [LS04] E. H. Lieb and R. Seiringer, *Equivalent forms of the Bessis–Moussa–Villani conjecture*,
   J. Stat. Phys. 115, 185–190 (2004),
   [DOI](https://doi.org/10.1023/B:JOSS.0000019811.15510.27).
+- [Sa26] Saturnboots (GitHub account), *The lower bound in the refined Bessis–Moussa–Villani
+  conjecture*, preprint (2026),
+  [PDF](https://github.com/Saturnboots/quantum-research-notes/blob/7c093134d02286a9259ee4ffac502f908efd7479/M14-refined-bmv/paper.pdf).
 - [St13] H. R. Stahl, *Proof of the BMV conjecture*, Acta Math. 211, 255–290 (2013),
   [DOI](https://doi.org/10.1007/s11511-013-0104-z).
 - [Th65] C. J. Thompson, *Inequality with applications in statistical mechanics*,
@@ -112,8 +116,12 @@ and $n, m \ge 0$?
 
 The problem page states the conjecture for positive semidefinite matrices. We take $A, B$ positive
 definite, so that $\log A$ and $\log B$ are defined. Both sides are real, so we compare real parts.
+
+Yes. The preprint [Sa26] proves it for all $n, m$ and every dimension. The linked formal proof
+follows its argument, with a different positive measure in one step.
 -/
-@[category research open, question, AMS 15 47 81]
+@[category research solved, question, AMS 15 47 81, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000084&version=1"]
 theorem refined_bmv.parts.lower :
     ∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ), A.PosDef → B.PosDef → ∀ n m : ℕ,
       (cfc Real.exp ((n : ℝ) • cfc Real.log A + (m : ℝ) • cfc Real.log B)).trace.re ≤
