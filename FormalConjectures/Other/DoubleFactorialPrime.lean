@@ -72,7 +72,7 @@ Are there infinitely many $n$ such that $n!! - 1$ is prime? (OEIS A007749 lists 
 -/
 @[category research open, question, AMS 11]
 theorem infinite_doubleFactorial_primes.minus_one :
-    {n : ℕ | (n‼ - 1).Prime}.Infinite := by
+    {n : ℕ | Nat.Prime (n‼ - 1)}.Infinite := by
   sorry
 
 /--
@@ -80,7 +80,7 @@ Are there infinitely many $n$ such that $n!! + 1$ is prime? (OEIS A080778 lists 
 -/
 @[category research open, question, AMS 11]
 theorem infinite_doubleFactorial_primes.plus_one :
-    {n : ℕ | (n‼ + 1).Prime}.Infinite := by
+    {n : ℕ | Nat.Prime (n‼ + 1)}.Infinite := by
   sorry
 
 /-! ### Small double factorial primes and non-examples -/
