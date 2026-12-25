@@ -51,4 +51,16 @@ theorem edgeFinset_eq_empty_of_isBridgeless_of_isAcyclic [Fintype V] (G : Simple
   intro hadj
   exact hbr s(u, v) hadj (G.isAcyclic_iff_forall_isBridge.mp hacyc hadj)
 
+open Classical in
+/-- A multiset of cycles `C` is a **cycle decomposition** of `G` if every edge of `G` lies on
+exactly one cycle in `C`. -/
+def IsCycleDecomposition [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (C : Multiset (Cycle G)) : Prop :=
+  ∀ e ∈ G.edgeFinset, (C.filter fun c => e ∈ c.edges).card = 1
+
+/-- The empty multiset of cycles decomposes an edgeless graph. -/
+lemma isCycleDecomposition_zero [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+    [DecidableRel G.Adj] (h : G.edgeFinset = ∅) : IsCycleDecomposition G 0 :=
+  fun e he => by simp [h] at he
+
 end SimpleGraph

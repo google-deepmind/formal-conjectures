@@ -40,13 +40,6 @@ namespace AlspachConjecture
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
-open Classical in
-/-- A multiset of cycles `C` is a **cycle decomposition** of `G` if every edge of `G` lies on
-exactly one of the cycles. -/
-def IsCycleDecomposition (G : SimpleGraph V) [DecidableRel G.Adj] (C : Multiset (Cycle G)) :
-    Prop :=
-  ∀ e ∈ G.edgeFinset, (C.filter fun c => e ∈ c.edges).card = 1
-
 /-- The multiset of cycle lengths of a family of cycles. -/
 def lengths {G : SimpleGraph V} (C : Multiset (Cycle G)) : Multiset ℕ :=
   C.map SimpleGraph.Cycle.length
