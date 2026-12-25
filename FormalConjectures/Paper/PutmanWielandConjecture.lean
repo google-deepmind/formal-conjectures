@@ -32,11 +32,6 @@ and the case $g = 3$ was disproved by Fu [Fu26, Theorem 1.1], who constructs a d
 counterexample in genus $g = 3$. This file formalizes the closed-surface case $n = 0$ for
 $g \ge 4$, which remains open.
 
-Regarding the recent claims attributed to Yang (arXiv:2612.01223): the arXiv entry 2612.01223 is
-"Bulk-interface correspondence for lossless topological photonic crystals" by T. Feistl and
-H. Schulz-Baldes, which concerns topological photonics and does not address the Putman--Wieland
-conjecture. We found no result there affecting the closed-surface case $n = 0$, $g \ge 4$.
-
 *References:*
 - [PW13] A. Putman and B. Wieland, *Abelian quotients of subgroups of the mapping class group and
   higher Prym representations*, J. Lond. Math. Soc. (2) **88** (2013), 79–96, Conjecture 1.2.
