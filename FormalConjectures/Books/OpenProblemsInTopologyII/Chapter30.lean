@@ -202,10 +202,6 @@ theorem problem_540 :
       ∀ U : Set X, IsOpen U → ArcwiseConnected U → CyclicallyConnected U := by
   sorry
 
-/-- Jones's set function. A point survives if every continuum neighborhood meets $A$. -/
-def jones {X : Type} [TopologicalSpace X] (A : Set X) : Set X :=
-  {x | ∀ W : Set X, IsSubcontinuum W → x ∈ interior W → (W ∩ A).Nonempty}
-
 /-- Continuity on the hyperspace of all nonempty closed sets, with the Vietoris topology. -/
 def ContinuousJones (X : Type) [TopologicalSpace X] : Prop :=
   Continuous (fun A : Hyperspace X ↦ jones A.val)

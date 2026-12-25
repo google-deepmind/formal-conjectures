@@ -99,7 +99,13 @@ def TreeLike : Prop :=
       (⋃ i, V i) = univ ∧ (∀ i, (V i).Nonempty ∧ IsOpen (V i) ∧ ∃ u ∈ U, V i ⊆ u) ∧
       ∀ i j, G.Adj i j ↔ i ≠ j ∧ (V i ∩ V j).Nonempty
 
-/-- Maps onto the circle with fibers subordinate to any prescribed open cover. -/
+/-- Maps onto the circle with fibers subordinate to any prescribed open cover.
+For compact Hausdorff continua, this is the open-cover definition of circle-likeness:
+continuous surjections onto the circle are closed, so the fiber condition is the
+$\mathcal U$-map condition. See [Banakh et al., Definition 1,
+p. 2](https://www.impan.pl/shop/publication/transaction/download/product/87432).
+In particular, the pseudo-arc is circle-like; see
+[Lewis et al., p. 56](https://topology.nipissingu.ca/tp/reprints/v48/tp48004.pdf). -/
 def CircleLike : Prop :=
   ∀ U : Set (Set X), (∀ u ∈ U, IsOpen u) → ⋃₀ U = univ →
     ∃ f : X → Circle, Continuous f ∧ Function.Surjective f ∧
@@ -176,5 +182,53 @@ theorem indecomposable_of_subsingleton [Subsingleton X] : Indecomposable X := by
   rintro ⟨A, B, hA, _, hne, _, _⟩
   obtain ⟨x, hx⟩ := hA.2.nonempty
   exact hne (eq_univ_of_forall fun y ↦ (Subsingleton.elim x y) ▸ hx)
+
+/-- Jones's set function. A point survives if every continuum neighborhood meets $A$. -/
+def jones {X : Type*} [TopologicalSpace X] (A : Set X) : Set X :=
+  {x | ∀ W : Set X, IsSubcontinuum W → x ∈ interior W → (W ∩ A).Nonempty}
+
+/-- A simple $n$-od, modeled by the $n$ coordinate segments through the origin
+of the unit cube. The case $n=2$ gives an arc. -/
+abbrev SimpleOd (n : ℕ) :=
+  {x : Fin n → unitInterval // ∀ i j, x i ≠ 0 → x j ≠ 0 → i = j}
+
+/-- The topological cone, collapsing the top of the cylinder to a point. -/
+abbrev ConeSpace (X : Type*) :=
+  Quot (fun x y : X × unitInterval ↦ x = y ∨ (x.2 = 1 ∧ y.2 = 1))
+
+/-- In a dendroid the intersection of all subcontinua containing $p$ and $q$
+is the unique arc joining them, with a singleton allowed when $p=q$. -/
+def spanArc {X : Type*} [TopologicalSpace X] (p q : X) : Set X :=
+  {x | ∀ A : Set X, IsSubcontinuum A → p ∈ A → q ∈ A → x ∈ A}
+
+/-- At least $n$ nondegenerate arcs meet pairwise just at $p$. -/
+def HasArms {X : Type*} [TopologicalSpace X] (p : X) (n : ℕ) : Prop :=
+  ∃ q : Fin n → X, (∀ i, q i ≠ p) ∧
+    ∀ i j, i ≠ j → spanArc p (q i) ∩ spanArc p (q j) = {p}
+
+/-- The ramification points of a dendroid. -/
+def branchPoints (X : Type*) [TopologicalSpace X] : Set X :=
+  {p | HasArms p 3}
+
+/-- A fan has a unique ramification point. -/
+def Fan (X : Type*) [TopologicalSpace X] : Prop :=
+  Dendroid X ∧ ∃! p, p ∈ branchPoints X
+
+/-- The circle is circle-like, witnessed by its identity map. -/
+theorem circleLike_circle : CircleLike Circle := by
+  intro U _ hcover
+  refine ⟨id, continuous_id, Function.surjective_id, ?_⟩
+  intro y
+  have hy : y ∈ ⋃₀ U := hcover.symm ▸ mem_univ y
+  obtain ⟨u, hu, hyu⟩ := mem_sUnion.mp hy
+  refine ⟨u, hu, ?_⟩
+  intro x hx
+  have hxy : x = y := hx
+  exact hxy.symm ▸ hyu
+
+/-- Every set lies in its Jones set. -/
+theorem subset_jones {Y : Type*} [TopologicalSpace Y] (A : Set Y) : A ⊆ jones A := by
+  intro x hx W _ hxW
+  exact ⟨x, interior_subset hxW, hx⟩
 
 end ContinuumTheory

@@ -31,20 +31,10 @@ namespace OpenProblemsInTopologyII.Chapter33
 
 open ContinuumTheory Set Topology TopologicalSpace
 
-/-- Zero span means every subcontinuum with equal coordinate projections
-meets the diagonal. Indeed, the distance between the two coordinates attains
-its minimum on a compact set. -/
-def SpanZero (X : Type) [TopologicalSpace X] : Prop :=
-  ∀ C : Set (X × X), IsSubcontinuum C → Prod.fst '' C = Prod.snd '' C →
-    ∃ x : X, (x, x) ∈ C
-
 /-- The inverse limit with the single bonding function $f$.
 Writing the equations in the reals lets us use the formulas directly. -/
 abbrev IntervalLimit (f : ℝ → ℝ) :=
   {x : ℕ → unitInterval // ∀ n, (x n : ℝ) = f (x (n + 1))}
-
-/-- The tent of height $s$ has absolute slope $2s$. -/
-abbrev TentLimit (s : ℝ) := IntervalLimit (fun t ↦ 2 * s * min t (1 - t))
 
 /-- The rescaled tent core with absolute slope $s$ and turning point $1-1/s$. -/
 noncomputable def coreMap (s x : ℝ) : ℝ := min (s * x + 2 - s) (s - s * x)
@@ -77,9 +67,5 @@ compact metric spaces. -/
 theorem problem_647 :
     ∀ f : ℝ → ℝ, IsPermutationMap f → HasKelley (IntervalLimit f) := by
   sorry
-
-/-- The inverse limit of a single set-valued bonding function. -/
-abbrev SetValuedLimit (f : unitInterval → Set unitInterval) :=
-  {x : ℕ → unitInterval // ∀ n, x n ∈ f (x (n + 1))}
 
 end OpenProblemsInTopologyII.Chapter33

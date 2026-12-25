@@ -42,10 +42,6 @@ open ContinuumTheory TopologicalSpace Topology Set
 def HomogeneousContinuum (X : Type*) [TopologicalSpace X] : Prop :=
   MetricContinuum X ∧ HomogeneousSpace X
 
-/-- Uniform path connectedness via a compact family of paths. -/
-def UniformlyPathConnected (X : Type*) [TopologicalSpace X] : Prop :=
-  ∃ P : Set C(unitInterval, X), IsCompact P ∧ ∀ x y : X, ∃ γ ∈ P, γ 0 = x ∧ γ 1 = y
-
 /-- The cubical construction in dimension $d$, keeping the small closed cubes that
 meet the $n$-skeleton of their parent at each stage. At most $n$ coordinates can be
 strictly in a middle third at any given scale. This gives the Sierpiński carpet for
@@ -59,12 +55,47 @@ are all metrizable and second countable. -/
 def ModeledOn (M X : Type*) [TopologicalSpace M] [TopologicalSpace X] : Prop :=
   ∀ x : X, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ ∃ f : U → M, IsOpenEmbedding f
 
-/-- The generating identifications on the carpet in the definition on p. 347.
-The unbounded complementary domain participates as well. -/
+/-- Two points in a boundary square have the same transverse coordinate and
+lie at opposite extremes of the other coordinate. -/
+def oppositeSidePair (S : Set (Fin 2 → ℝ)) (a b : Fin 2 → ℝ) : Prop :=
+  a ∈ S ∧ b ∈ S ∧
+    ∃ i j : Fin 2, i ≠ j ∧ a i = b i ∧ a j ≠ b j ∧
+      ∀ c ∈ S, min (a j) (b j) ≤ c j ∧ c j ≤ max (a j) (b j)
+
+/-- Identify corresponding points on opposite sides of each complementary
+boundary square, including the boundary of the unbounded complementary domain.
+See [Douba et al., Introduction](https://www.math.uni-bonn.de/people/douba/PontryaginSphere.pdf). -/
 def carpetPair (a b : triadicSet 2 1) : Prop :=
-  (∃ i, a.val i = b.val i) ∧ ∃ p ∈ (triadicSet 2 1)ᶜ,
-    a.val ∈ frontier (connectedComponentIn (triadicSet 2 1)ᶜ p) ∧
-    b.val ∈ frontier (connectedComponentIn (triadicSet 2 1)ᶜ p)
+  ∃ p ∈ (triadicSet 2 1)ᶜ,
+    oppositeSidePair (frontier (connectedComponentIn (triadicSet 2 1)ᶜ p)) a.val b.val
+
+/-- Opposite sides of the unit square are paired at matching transverse coordinates. -/
+@[category test, AMS 54]
+theorem oppositeSidePair_unitSquare :
+    oppositeSidePair {x | ∀ i, x i ∈ Icc 0 1}
+      (fun i ↦ if i = 0 then 0 else (1 : ℝ) / 2)
+      (fun i ↦ if i = 0 then 1 else (1 : ℝ) / 2) := by
+  refine ⟨?_, ?_, 1, 0, by decide, by norm_num, by norm_num, ?_⟩
+  · intro i
+    fin_cases i <;> norm_num
+  · intro i
+    fin_cases i <;> norm_num
+  · intro c hc
+    simpa [min_eq_left (zero_le_one : (0 : ℝ) ≤ 1),
+      max_eq_right (zero_le_one : (0 : ℝ) ≤ 1)] using hc 0
+
+/-- Two different interior points of the same side are not paired. -/
+@[category test, AMS 54]
+theorem not_oppositeSidePair_unitSquare_sameSide :
+    ¬ oppositeSidePair {x | ∀ i, x i ∈ Icc 0 1}
+      (fun i ↦ if i = 0 then (1 : ℝ) / 3 else 0)
+      (fun i ↦ if i = 0 then (2 : ℝ) / 3 else 0) := by
+  rintro ⟨_, _, _, j, _, _, hne, hbound⟩
+  have hc : (fun _ : Fin 2 ↦ (0 : ℝ)) ∈ {x | ∀ i, x i ∈ Icc 0 1} := by
+    intro k
+    norm_num
+  have h := (hbound _ hc).1
+  fin_cases j <;> norm_num at hne h
 
 /-- The Pontryagin sphere as a quotient of the carpet. A continuous surjection
 from the compact carpet to a Hausdorff space is a quotient map. -/
@@ -431,10 +462,11 @@ def MinimalAmpleClosed (X : Type*) [TopologicalSpace X] : Prop :=
   IsClosed {A : Continua X | MinimalAmple A.val}
 
 /-- The element of the Jones aposyndetic decomposition containing $x$ in a homogeneous
-continuum. See J. R. Prajs, *Mutually aposyndetic decomposition of homogeneous continua*,
-Canad. J. Math. 62 (2010), p. 184. -/
+continuum is the Jones set of $\{x\}$. In homogeneous continua this also equals the
+intersection of all subcontinua having $x$ in their interiors (see [Prajs 2010,
+p. 184](https://doi.org/10.4153/CJM-2010-010-4)). -/
 def jonesElement (x : X) : Set X :=
-  {y | ∀ A : Set X, IsSubcontinuum A → x ∈ interior A → y ∈ A}
+  jones {x}
 
 /-- Problem 816 (Question 28). If the family of minimal ample subcontinua is closed,
 does it partition the space? -/

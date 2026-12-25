@@ -58,20 +58,6 @@ theorem problem_701 :
         ∀ t : T, Metric.diam (r ⁻¹' {t}) < ε := by
   sorry
 
-/-- In a dendroid the intersection of all subcontinua containing $p$ and $q$
-is the unique arc joining them, with a singleton allowed when $p=q$. -/
-def spanArc {X : Type*} [TopologicalSpace X] (p q : X) : Set X :=
-  {x | ∀ A : Set X, IsSubcontinuum A → p ∈ A → q ∈ A → x ∈ A}
-
-/-- At least $n$ nondegenerate arcs meet pairwise just at $p$. -/
-def HasArms {X : Type*} [TopologicalSpace X] (p : X) (n : ℕ) : Prop :=
-  ∃ q : Fin n → X, (∀ i, q i ≠ p) ∧
-    ∀ i j, i ≠ j → spanArc p (q i) ∩ spanArc p (q j) = {p}
-
-/-- The ramification points of a dendroid. -/
-def branchPoints (X : Type*) [TopologicalSpace X] : Set X :=
-  {p | HasArms p 3}
-
 /-- The dendrites in Theorem 3.1 have discrete ramification points of order three. -/
 def HasDiscreteTripleBranching (X : Type*) [TopologicalSpace X] : Prop :=
   DiscreteTopology (branchPoints X) ∧ ∀ p ∈ branchPoints X, ¬ HasArms p 4
@@ -118,10 +104,6 @@ theorem problem_711 :
       (∀ (X : Type) (_ : TopologicalSpace X), Dendrite X → MapsMonotonelyOnto X Y →
         ∃ g : Y → X, IsEmbedding g) → IsArc Y ∨ DiscreteTopology (branchPoints Y) := by
   sorry
-
-/-- Every neighborhood of a nonwandering point meets a positive iterate of itself. -/
-def nonwandering {X : Type*} [TopologicalSpace X] (f : X → X) : Set X :=
-  {x | ∀ U ∈ 𝓝 x, ∃ y ∈ U, ∃ n : ℕ, 0 < n ∧ f^[n] y ∈ U}
 
 /-- A map onto a dendroid whose fibers all have one or two elements. -/
 def MapsOntoDendroid (X : Type) [TopologicalSpace X] : Prop :=
@@ -348,10 +330,6 @@ def Selectible (X : Type*) [TopologicalSpace X] : Prop :=
 def Planable (X : Type*) [TopologicalSpace X] : Prop :=
   ∃ f : X → ℝ × ℝ, IsEmbedding f
 
-/-- A fan has a unique ramification point. -/
-def Fan (X : Type*) [TopologicalSpace X] : Prop :=
-  Dendroid X ∧ ∃! p, p ∈ branchPoints X
-
 /-- Problem 751 (Problem 41b). Can a hereditarily contractible dendroid fail
 to admit a selection? -/
 @[category research open, question, AMS 54]
@@ -562,11 +540,5 @@ theorem problem_762 :
       Fan X → Fan Y → Planable X →
       ∀ f : X → Y, Continuous f → IsOpenMap f → Function.Surjective f → Planable Y := by
   sorry
-
-/-- A shore set can be avoided by subcontinua arbitrarily close to $X$ in the
-Hausdorff metric. Compactness makes the pointwise distance bound uniform. -/
-def IsShore {X : Type*} [MetricSpace X] (A : Set X) : Prop :=
-  ∀ ε : ℝ, 0 < ε → ∃ B : Set X, IsSubcontinuum B ∧ Disjoint B A ∧
-    ∀ x : X, ∃ b ∈ B, dist x b < ε
 
 end OpenProblemsInTopologyII.Chapter35

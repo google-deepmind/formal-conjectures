@@ -39,18 +39,8 @@ namespace OpenProblemsInTopologyII.Chapter31
 
 open ContinuumTheory Set TopologicalSpace Topology
 
-/-- The nonempty faces of a finite simplicial complex of dimension exactly $d$. -/
-def IsComplexOfDim {n : ℕ} (K : Finset (Finset (Fin n))) (d : ℕ) : Prop :=
-  (∀ s ∈ K, s.Nonempty ∧ ∀ t ⊆ s, t.Nonempty → t ∈ K) ∧
-    (∀ s ∈ K, s.card ≤ d + 1) ∧ ∃ s ∈ K, s.card = d + 1
-
-/-- The geometric realization in barycentric coordinates. -/
-abbrev Realization {n : ℕ} (K : Finset (Finset (Fin n))) :=
-  {x : Fin n → ℝ // (∀ i, 0 ≤ x i) ∧ (∑ i, x i) = 1 ∧ ∃ s ∈ K, ∀ i, i ∉ s → x i = 0}
-
 /-- Three copies of the unit interval joined at their common origin. -/
-abbrev Triod :=
-  {x : Fin 3 → unitInterval // ∀ i j, x i ≠ 0 → x j ≠ 0 → i = j}
+abbrev Triod := SimpleOd 3
 
 /-- A map whose point inverses refine the cover $U$. -/
 def SmallFibers {X Y : Type*} (U : Set (Set X)) (f : X → Y) : Prop :=
@@ -115,12 +105,6 @@ theorem problem_553 :
     ∃ f g : Triod → Triod, Continuous f ∧ Continuous g ∧ Function.Surjective f ∧
       Function.Surjective g ∧ Function.Commute f g ∧ ∀ x, f x ≠ g x := by
   sorry
-
-/-- A fan is a dendroid with exactly one ramification point, the common center
-of all embedded triods. -/
-def Fan (X : Type*) [TopologicalSpace X] : Prop :=
-  Dendroid X ∧ ∃! p : X, ∃ e : Triod → X, IsEmbedding e ∧
-    ∃ x : Triod, (∀ i, x.val i = 0) ∧ e x = p
 
 /-- In a fan-like continuum, the target fan may depend on the open cover. -/
 def FanLike (X : Type*) [TopologicalSpace X] : Prop :=
@@ -370,10 +354,6 @@ theorem problem_580 :
     ∀ (X : Type) (_ : TopologicalSpace X), NondegenerateContinuum X →
       HasLebesgueCoveringDimensionEq X 2 → ContractibleSpace X → ∀ h : X ≃ₜ X, ∃ x, h x = x := by
   sorry
-
-/-- The topological cone, collapsing the top of the cylinder to a point. -/
-abbrev ConeSpace (X : Type*) :=
-  Quot (fun x y : X × unitInterval ↦ x = y ∨ (x.2 = 1 ∧ y.2 = 1))
 
 /-- Problem 581 (Problem 29, Bellamy). Must the cone over an arc continuum
 have the fixed-point property? -/

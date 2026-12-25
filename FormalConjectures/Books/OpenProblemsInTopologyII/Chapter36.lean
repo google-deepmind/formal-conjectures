@@ -65,10 +65,6 @@ theorem problem_770 :
       Nonempty (X ≃ₜ HawaiianEarring) := by
   sorry
 
-/-- The cone on $X$ collapses $X \times \{1\}$ to one point. -/
-abbrev Cone (X : Type*) :=
-  Quot (fun a b : X × unitInterval ↦ a.2 = 1 ∧ b.2 = 1)
-
 /-- The closed $n$-cell, modeled by the unit cube. -/
 abbrev Cube (n : ℕ) := Fin n → unitInterval
 
@@ -86,7 +82,7 @@ with a half-homogeneous cone be an $n$-cell or an $n$-sphere? -/
 theorem problem_772 :
     ∀ (X : Type) (_ : TopologicalSpace X), MetricContinuum X →
       ∀ n : ℕ, (n = 2 ∨ n = 3) → HasLebesgueCoveringDimensionEq X n →
-        HalfHomogeneous (Cone X) → Nonempty (X ≃ₜ Cube n) ∨ Nonempty (X ≃ₜ CubeSphere n) := by
+        HalfHomogeneous (ConeSpace X) → Nonempty (X ≃ₜ Cube n) ∨ Nonempty (X ≃ₜ CubeSphere n) := by
   sorry
 
 /-- Problem 772 (Problem 4.3), Peano case. For $n = 2$ or $3$, must an $n$-dimensional
@@ -95,7 +91,7 @@ Peano continuum with a half-homogeneous cone be an $n$-cell or an $n$-sphere? -/
 theorem problem_772_peano :
     ∀ (X : Type) (_ : TopologicalSpace X), MetricContinuum X → LocallyConnectedSpace X →
       ∀ n : ℕ, (n = 2 ∨ n = 3) → HasLebesgueCoveringDimensionEq X n →
-        HalfHomogeneous (Cone X) → Nonempty (X ≃ₜ Cube n) ∨ Nonempty (X ≃ₜ CubeSphere n) := by
+        HalfHomogeneous (ConeSpace X) → Nonempty (X ≃ₜ Cube n) ∨ Nonempty (X ≃ₜ CubeSphere n) := by
   sorry
 
 /-- Problem 773 (Problem 4.4). Must a half-homogeneous cone over a finite-dimensional
@@ -103,8 +99,8 @@ continuum be a cell? -/
 @[category research open, question, AMS 54]
 theorem problem_773 :
     ∀ (X : Type) (_ : TopologicalSpace X), MetricContinuum X →
-      (∃ n, HasLebesgueCoveringDimensionLE X n) → HalfHomogeneous (Cone X) →
-      ∃ m, Nonempty (Cone X ≃ₜ Cube m) := by
+      (∃ n, HasLebesgueCoveringDimensionLE X n) → HalfHomogeneous (ConeSpace X) →
+      ∃ m, Nonempty (ConeSpace X ≃ₜ Cube m) := by
   sorry
 
 /-- Problem 773 (Problem 4.4), Peano case. Must a half-homogeneous cone over a
@@ -112,8 +108,8 @@ finite-dimensional Peano continuum be a cell? -/
 @[category research open, question, AMS 54]
 theorem problem_773_peano :
     ∀ (X : Type) (_ : TopologicalSpace X), MetricContinuum X → LocallyConnectedSpace X →
-      (∃ n, HasLebesgueCoveringDimensionLE X n) → HalfHomogeneous (Cone X) →
-      ∃ m, Nonempty (Cone X ≃ₜ Cube m) := by
+      (∃ n, HasLebesgueCoveringDimensionLE X n) → HalfHomogeneous (ConeSpace X) →
+      ∃ m, Nonempty (ConeSpace X ≃ₜ Cube m) := by
   sorry
 
 /-- Problem 774 (Problem 4.13). Must a contractible continuum with a half-homogeneous
@@ -121,7 +117,7 @@ cone be an absolute retract? -/
 @[category research open, question, AMS 54]
 theorem problem_774 :
     ∀ (X : Type) (_ : TopologicalSpace X), MetricContinuum X → ContractibleSpace X →
-      HalfHomogeneous (Cone X) → AbsoluteRetract X := by
+      HalfHomogeneous (ConeSpace X) → AbsoluteRetract X := by
   sorry
 
 /-- Problem 775 (Problem 4.13). Must a locally connected contractible continuum
@@ -129,7 +125,7 @@ with a half-homogeneous cone be an absolute retract? -/
 @[category research open, question, AMS 54]
 theorem problem_775 :
     ∀ (X : Type) (_ : TopologicalSpace X), MetricContinuum X → ContractibleSpace X →
-      LocallyConnectedSpace X → HalfHomogeneous (Cone X) → AbsoluteRetract X := by
+      LocallyConnectedSpace X → HalfHomogeneous (ConeSpace X) → AbsoluteRetract X := by
   sorry
 
 attribute [local instance] TopologicalSpace.vietoris

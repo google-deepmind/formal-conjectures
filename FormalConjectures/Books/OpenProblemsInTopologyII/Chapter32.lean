@@ -199,14 +199,15 @@ theorem problem_597 :
   sorry
 
 /-- A continuous mean fixes every singleton. -/
-def IsMean {X : Type} [TopologicalSpace X] (m : SymProduct X 2 → X) : Prop :=
+def IsSymmetricProductMean {X : Type} [TopologicalSpace X] (m : SymProduct X 2 → X) : Prop :=
   Continuous m ∧ ∀ A : SymProduct X 2, ∀ x, A.val = {x} → m A = x
 
 /-- Problem 598 (Problem 14). Does a monotone mean force a dendroid to be a dendrite? -/
 @[category research open, question, AMS 54]
 theorem problem_598 :
     ∀ (X : Type) (_ : TopologicalSpace X), NondegenerateContinuum X → Dendroid X →
-      ∀ m : SymProduct X 2 → X, IsMean m → (∀ x, IsConnected (m ⁻¹' {x})) → Dendrite X := by
+      ∀ m : SymProduct X 2 → X, IsSymmetricProductMean m →
+        (∀ x, IsConnected (m ⁻¹' {x})) → Dendrite X := by
   sorry
 
 /-- Problem 599 (Problem 15). Does every tree admit an open mean? See also
@@ -215,22 +216,22 @@ J. J. Charatonik, *Selected problems in continuum theory*, Topology Proc. 27 (20
 @[category research open, question, AMS 54]
 theorem problem_599 :
     ∀ (X : Type) (_ : TopologicalSpace X), NondegenerateContinuum X → Dendrite X → IsFiniteGraph X →
-      ∃ m : SymProduct X 2 → X, IsMean m ∧ IsOpenMap m := by
+      ∃ m : SymProduct X 2 → X, IsSymmetricProductMean m ∧ IsOpenMap m := by
   sorry
 
 /-- Problem 600 (Problem 16). Is there a dendrite other than a tree admitting an open mean? -/
 @[category research open, question, AMS 54]
 theorem problem_600 :
     ∃ (X : Type) (_ : TopologicalSpace X), NondegenerateContinuum X ∧ Dendrite X ∧
-      ¬ IsFiniteGraph X ∧ ∃ m : SymProduct X 2 → X, IsMean m ∧ IsOpenMap m := by
+      ¬ IsFiniteGraph X ∧ ∃ m : SymProduct X 2 → X, IsSymmetricProductMean m ∧ IsOpenMap m := by
   sorry
 
 /-- Problem 601 (Problem 17). Can a continuum admit a mean but no confluent mean? -/
 @[category research open, question, AMS 54]
 theorem problem_601 :
     ∃ (X : Type) (_ : TopologicalSpace X), NondegenerateContinuum X ∧
-      (∃ m : SymProduct X 2 → X, IsMean m) ∧
-      ¬ ∃ m : SymProduct X 2 → X, IsMean m ∧ Confluent m := by
+      (∃ m : SymProduct X 2 → X, IsSymmetricProductMean m) ∧
+      ¬ ∃ m : SymProduct X 2 → X, IsSymmetricProductMean m ∧ Confluent m := by
   sorry
 
 /-- All positive symmetric powers have the fixed point property. -/

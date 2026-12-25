@@ -124,7 +124,8 @@ def HasSmallFibers {X : Type*} [MetricSpace X] {Y : Type*} (f : X → Y) (ε : �
   ∀ x y, f x = f y → dist x y < ε
 
 /-- Problem 669 (Question 10). Is every nondegenerate homogeneous indecomposable
-continuum circle-like? -/
+continuum circle-like? The definition includes the pseudo-arc, as in Lewis's discussion
+of Question 10. -/
 @[category research open, question, AMS 54]
 theorem problem_669 :
     ∀ (X : Type) (_ : TopologicalSpace X), MetricContinuum X → Nontrivial X →
@@ -270,11 +271,6 @@ theorem problem_684 :
 small fibers. -/
 def IsGLike (X : Type*) [MetricSpace X] (G : Type*) [TopologicalSpace G] : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ f : X → G, Continuous f ∧ Function.Surjective f ∧ HasSmallFibers f ε
-
-/-- A simple $n$-od, modeled by the $n$ coordinate segments through the origin
-of the unit cube. The case $n=2$ gives an arc. -/
-abbrev SimpleOd (n : ℕ) :=
-  {x : Fin n → unitInterval // ∀ i j, x i ≠ 0 → x j ≠ 0 → i = j}
 
 /-- The separation between successive levels of the simple $n$-od hierarchy
 asked for in Question 26. -/
