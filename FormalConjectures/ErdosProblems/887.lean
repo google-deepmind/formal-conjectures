@@ -22,6 +22,8 @@ public import FormalConjecturesUtil
 
 *References:*
 * [erdosproblems.com/887](https://www.erdosproblems.com/887)
+* [Bow26] Bowes, Christopher, _Erdős 887 — The optimal bound for divisors near the square root_.
+  [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000167) (2026).
 * [ErRo97] Erdős, Paul and Rosenfeld, Moshe, The factor-difference set of integers. Acta Arith. (1997), 353--359.
 -/
 
@@ -30,13 +32,17 @@ public import FormalConjecturesUtil
 open Filter Finset Real
 namespace Erdos887
 
-def erdos_887.parts.i.answer : ℕ := sorry
+def erdos_887.parts.i.answer : ℕ := 5
 
 /--
 Is there an absolute constant $K$ such that, for every $C > 0$, if $n$ is sufficiently large then
 $n$ has at most $K$ divisors in $(n^{\frac{1}{2}}, n^{\frac{1}{2}} + C n^{\frac{1}{4}})$.
+
+Christopher Bowes proved that the least such $K$ is $5$ [Bow26].
 -/
-@[category research open, question value, AMS 11]
+@[category research solved, question value, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000167"]
 theorem erdos_887.parts.i : ∀ C > (0 : ℝ), ∀ᶠ n in atTop,
     #{ d ∈ Ioo ⌊√n⌋₊ ⌈√n + C * n^((1 : ℝ) / 4)⌉₊ | d ∣ n } ≤ erdos_887.parts.i.answer := by
   sorry
@@ -44,8 +50,12 @@ theorem erdos_887.parts.i : ∀ C > (0 : ℝ), ∀ᶠ n in atTop,
 /--
 Is there an absolute constant $K$ such that, for every $C > 0$, if $n$ is sufficiently large then
 $n$ has at most $K$ divisors in $(n^{\frac{1}{2}}, n^{\frac{1}{2}} + C n^{\frac{1}{4}})$.
+
+Christopher Bowes proved that $K = 5$ works for every $C > 0$ [Bow26].
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000167"]
 theorem erdos_887.parts.ii : ∃ K, ∀ C > (0 : ℝ), ∀ᶠ n in atTop,
     #{ d ∈ Ioo ⌊√n⌋₊ ⌈√n + C * n^((1 : ℝ) / 4)⌉₊ | d ∣ n } ≤ K := by
   sorry
