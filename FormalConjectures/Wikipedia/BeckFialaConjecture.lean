@@ -15,6 +15,7 @@ limitations under the License.
 -/
 module
 
+public import FormalConjectures.Wikipedia.KomlosConjecture
 public import FormalConjecturesUtil
 
 /-!
@@ -34,9 +35,10 @@ independent of $n$, $m$ and $t$.
 Despite considerable attention the bound $2t - 1$ has been improved only slightly:
 Bukh (2016) proved a bound of the form $2t - \log^* t$ (where $\log^*$ is the iterated
 logarithm), and Banaszczyk's vector balancing theorem yields $O(\sqrt{t \log n})$.
-The Komlós conjecture (see `KomlosConjecture.lean`) would imply the Beck–Fiala
+The Komlós conjecture (see `KomlosConjecture.lean`) implies the Beck–Fiala
 conjecture, since scaling the incidence vectors of a degree-$t$ system by $1/\sqrt{t}$
-produces vectors of Euclidean norm at most $1$.
+produces vectors of Euclidean norm at most $1$. The Komlós conjecture was proved in September 2026
+by Guo, Fang and Lu, and by Karingula and Lovett. So the Beck–Fiala conjecture is also true.
 
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Beck%E2%80%93Fiala_theorem)
@@ -46,6 +48,10 @@ produces vectors of Euclidean norm at most $1$.
   Combinatorics, Probability and Computing **25** (2016), 380–398](https://doi.org/10.1017/S0963548315000140)
 - [W. Banaszczyk, *Balancing vectors and Gaussian measures of n-dimensional convex bodies*,
   Random Structures & Algorithms **12** (1998), 351–360](https://doi.org/10.1002/(SICI)1098-2418(199807)12:4%3C351::AID-RSA3%3E3.0.CO;2-S)
+- [S. Guo, E. X. Fang and J. Lu, *Vector balancing via directional total variation*,
+  arXiv:2609.11189](https://arxiv.org/abs/2609.11189)
+- [S. R. Karingula and S. Lovett, *An elementary proof of the Komlós conjecture*,
+  arXiv:2609.20979](https://arxiv.org/abs/2609.20979)
 -/
 
 @[expose] public section
@@ -83,14 +89,31 @@ There exists a universal constant $C > 0$ such that every set system
 $S_1, \dots, S_m \subseteq [n]$ of degree at most $t$ admits a colouring
 $\chi \colon [n] \to \{-1, +1\}$ with
 $\left|\sum_{j \in S_i} \chi(j)\right| \le C \sqrt{t}$ for every $i$.
+
+This follows from the Komlós conjecture, proved by Guo, Fang and Lu and by Karingula and Lovett.
+Apply it to the incidence vectors of the elements, scaled by $1/\sqrt{t}$.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5]
 theorem beck_fiala_conjecture :
     ∃ C : ℝ, 0 < C ∧ ∀ (n m t : ℕ) (S : Fin m → Finset (Fin n)),
       (∀ j, (Finset.univ.filter fun i => j ∈ S i).card ≤ t) →
       ∃ χ : Fin n → ℝ, (∀ j, χ j = 1 ∨ χ j = -1) ∧
         ∀ i, |∑ j ∈ S i, χ j| ≤ C * Real.sqrt t := by
-  sorry
+  obtain ⟨K, hK, h⟩ := KomlosConjecture.komlos_conjecture
+  refine ⟨K, hK, fun n m t S hS ↦ ?_⟩
+  obtain ⟨ε, hε, hb⟩ := h n m (fun j i ↦ if j ∈ S i then (√t)⁻¹ else 0) fun j ↦ by
+    have hj : ((Finset.univ.filter fun i ↦ j ∈ S i).card : ℝ) ≤ t := by exact_mod_cast hS j
+    simpa [ite_pow, Finset.sum_ite, ← div_eq_mul_inv] using div_le_one_of_le₀ hj t.cast_nonneg
+  refine ⟨ε, hε, fun i ↦ ?_⟩
+  rcases t.eq_zero_or_pos with rfl | ht
+  · have hi : S i = ∅ := Finset.eq_empty_of_forall_notMem fun j hj ↦ by
+      simpa using (Finset.card_pos.2 ⟨i, by simpa using hj⟩).trans_le (hS j)
+    simp [hi]
+  · have ht' : 0 < √(t : ℝ) := by positivity
+    have hi := hb i
+    simp only [mul_ite, mul_zero, Finset.sum_ite_mem, Finset.univ_inter, ← Finset.sum_mul,
+      abs_mul, abs_of_pos (inv_pos.2 ht')] at hi
+    rwa [← div_eq_mul_inv, div_le_iff₀ ht'] at hi
 
 /--
 Sanity check: a system with no sets at all ($m = 0$) admits any colouring vacuously;
