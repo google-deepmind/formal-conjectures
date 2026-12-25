@@ -51,7 +51,9 @@ The moduli of a `CoveringSystem ℤ` are the ideals $(m_i)$; the modulus $m_i$ d
 exactly when $(m_j)\subseteq (m_i)$.
 -/
 @[category research solved, question, AMS 11, formal_proof using lean4 at
-  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos586.lean#L186"]
+  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos586.lean#L186",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000115"]
 theorem erdos_586 :
     ¬ ∃ c : CoveringSystem ℤ, Pairwise fun i j ↦ ¬ c.moduli j ≤ c.moduli i := by
   sorry
