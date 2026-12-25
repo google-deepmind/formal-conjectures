@@ -29,6 +29,9 @@ public import FormalConjecturesUtil
 - [PBV2026] Piterbarg, Andrei, Jai Bajaj, and Derrick Vincent. "A multi-scale arcsine lower bound
   for the Sidon autocorrelation constant $C_{1a}$," 2026,
   [GitHub](https://github.com/AndreiPiterbarg/sidon-autocorrelation)
+- [Su26] Sugui, Mar Allen P., "A Kernel-Verified Rational Step-Function Upper Bound for the Sidon
+  Autoconvolution Constant $C_{1a}$ in Lean 4," 2026,
+  [PDF](https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/docs/sidon-c1a/sidon-c1a.pdf)
 -/
 
 @[expose] public section
@@ -58,9 +61,20 @@ noncomputable def C1a : ℝ :=
 theorem c1a_lower_bound : 1.2748 ≤ C1a := by
   sorry
 
-/-- An upper bound, proven by Yuksekgonul et al. in [Y2026]. -/
-@[category research solved, AMS 5 11 26]
+/-- Yuksekgonul et al. proved this upper bound in [Y2026]. It also follows from [Su26]. -/
+@[category research solved, AMS 5 11 26,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000091&version=1"]
 theorem c1a_upper_bound : C1a ≤ 1.5029 := by
+  sorry
+
+/-- The 65,536-bin rational step function in [Su26] gives an upper bound of approximately
+$1.502745970276$, below the historical Together AI comparison threshold of $1.5028628587$
+from [T2026]. -/
+@[category research solved, AMS 5 11 26,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000091&version=1"]
+theorem c1a_le_certified : C1a ≤ 161356128776814592 / 107374188298240081 := by
   sorry
 
 def mem_Ico_c1a.answer : ℝ := 1.5028628
