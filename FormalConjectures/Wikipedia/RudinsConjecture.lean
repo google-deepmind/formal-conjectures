@@ -35,28 +35,32 @@ open Filter Asymptotics Real
 namespace RudinsConjecture
 
 /-- $Q(N; q, a)$ is the number of perfect squares among the first $N$ terms of the arithmetic
-progression $\{q n + a : 0 \le n < N\}$. -/
-noncomputable abbrev Q (N q a : ℕ) : ℕ := {n : ℕ | n < N ∧ IsSquare (q * n + a)}.ncard
+progression $\{q n + a : 0 \le n < N\}$, for integers $q$ and $a$. -/
+noncomputable abbrev Q (N : ℕ) (q a : ℤ) : ℕ := {n : ℕ | n < N ∧ IsSquare (q * n + a)}.ncard
 
-/-- A pair $(q, a)$ describes a *non-trivial* arithmetic progression if $q, a \ge 1$,
-$\gcd(q, a) = 1$, and $(q, a) \neq (1, 1)$. -/
-def IsNontrivial (q a : ℕ) : Prop :=
-  1 ≤ q ∧ 1 ≤ a ∧ Nat.Coprime q a ∧ (q, a) ≠ (1, 1)
+/-- Following González-Jiménez and Xarles, a pair of integers $(q, a)$ describes a *non-trivial*
+arithmetic progression if $q \ne 0$ and $\gcd(q, a)$ is squarefree. The gcd condition loses no
+generality: dividing $q$ and $a$ by a square factor of their gcd does not change which terms are
+squares. -/
+def IsNontrivial (q a : ℤ) : Prop :=
+  q ≠ 0 ∧ Squarefree (Int.gcd q a)
 
 /-- $Q(N) = \max Q(N; q, a)$, the largest number of perfect squares occurring among the first
 $N$ terms of any non-trivial arithmetic progression. The supremum is over a set of naturals that
 is bounded above by $N$ (each progression has only $N$ terms), so it is attained. -/
 noncomputable def Qmax (N : ℕ) : ℕ :=
-  sSup {m : ℕ | ∃ q a : ℕ, IsNontrivial q a ∧ Q N q a = m}
+  sSup {m : ℕ | ∃ q a : ℤ, IsNontrivial q a ∧ Q N q a = m}
 
 /-- Sanity check: the progression $24 n + 1$ is non-trivial. -/
 @[category test, AMS 11]
 theorem isNontrivial_24_1 : IsNontrivial 24 1 := by
-  refine ⟨by norm_num, by norm_num, by decide, by decide⟩
+  refine ⟨by norm_num, ?_⟩
+  rw [Int.gcd_one_right]
+  exact squarefree_one
 
 /-- Sanity check: there are no squares among the first `0` terms of any progression. -/
 @[category test, AMS 11]
-theorem Q_zero (q a : ℕ) : Q 0 q a = 0 := by
+theorem Q_zero (q a : ℤ) : Q 0 q a = 0 := by
   simp [Q]
 
 /-- Sanity check pinning `Q` to a concrete value: among the first `6` terms of `24 n + 1`, namely
@@ -65,7 +69,13 @@ theorem Q_zero (q a : ℕ) : Q 0 q a = 0 := by
 extremal progression. -/
 @[category test, AMS 11]
 theorem Q_six_twentyfour_one : Q 6 24 1 = 4 := by
-  show ({n : ℕ | n < 6 ∧ IsSquare (24 * n + 1)}).ncard = 4
+  have hcast : {n : ℕ | n < 6 ∧ IsSquare ((24 : ℤ) * n + 1)} =
+      {n : ℕ | n < 6 ∧ IsSquare (24 * n + 1)} := by
+    ext n
+    simp only [Set.mem_ofPred_eq]
+    rw [show (24 : ℤ) * n + 1 = ((24 * n + 1 : ℕ) : ℤ) by push_cast; ring, Int.isSquare_natCast_iff]
+  show ({n : ℕ | n < 6 ∧ IsSquare ((24 : ℤ) * n + 1)}).ncard = 4
+  rw [hcast]
   have hset : {n : ℕ | n < 6 ∧ IsSquare (24 * n + 1)} = ({0, 1, 2, 5} : Set ℕ) := by
     ext n
     simp only [Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
@@ -111,13 +121,16 @@ theorem rudins_conjecture_strong (N : ℕ) (hN : 6 ≤ N) : Q N 24 1 = Qmax N :=
   sorry
 
 /--
-The strongest form of Rudin's conjecture also asserts *uniqueness*: for $N \ge 6$, any non-trivial
-arithmetic progression attaining the maximum $Q(N)$ has common difference $24$. (Its initial term
-is then forced by $\gcd(24, a) = 1$; the progression $24n + 1$ is the canonical representative.)
+The super-strong form of Rudin's conjecture (González-Jiménez and Xarles, 2014) asserts
+*uniqueness* at the jump indices $N \ge 8$ where $24(N - 1) + 1$ is a perfect square (i.e.
+$N - 1 = k(3k - 1)/2$ is a generalized pentagonal number): the only non-trivial arithmetic
+progression with $q > 0$ attaining $Q(N)$ is $24n + 1$. Uniqueness fails at other $N$: e.g.
+$120n + 49$ also attains $Q(6) = 4$, and $8n + 1$ also attains $Q(7) = 4$.
 -/
 @[category research open, AMS 11]
-theorem rudins_conjecture_unique (N : ℕ) (hN : 6 ≤ N) (q a : ℕ)
-    (hqa : IsNontrivial q a) (hmax : Q N q a = Qmax N) : q = 24 := by
+theorem rudins_conjecture_unique (N : ℕ) (hN : 8 ≤ N) (hjump : IsSquare (24 * (N - 1) + 1))
+    (q a : ℤ) (hq : 0 < q) (hqa : IsNontrivial q a) (hmax : Q N q a = Qmax N) :
+    q = 24 ∧ a = 1 := by
   sorry
 
 end RudinsConjecture
