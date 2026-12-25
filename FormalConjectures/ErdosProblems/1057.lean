@@ -52,8 +52,11 @@ noncomputable def carmichaelCounting (x : ℝ) : ℝ :=
 Is it true that $C(x)=x^{1-o(1)}$?
 
 This is discussed in problem A13 of Guy's collection [Gu04].
+
+The answer is yes; a Lean 4 proof is available in
+[JENW1N/erdos1057-lean](https://github.com/JENW1N/erdos1057-lean/blob/fd7bc2cac0e0518406be9eb6f07b29cb5239b0e3/modular/src/ActualErdos1057Target.lean#L545).
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11]
 theorem erdos_1057 :
     Tendsto (fun x ↦ Real.log (carmichaelCounting x) / Real.log x) atTop (𝓝 1) := by
   sorry
