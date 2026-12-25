@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.repository == 'google-deepmind/formal-conjectures'
     permissions:
-      contents: read # Required by actions/checkout to read FormalConjectures/ErdosProblems/
+      contents: read # Explicit read-only checkout permission (not persisted; see persist-credentials: false)
       issues: write  # Required by scripts/check_erdos_status.py --create-issues
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
