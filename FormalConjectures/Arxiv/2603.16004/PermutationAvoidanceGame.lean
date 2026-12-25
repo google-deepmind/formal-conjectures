@@ -90,7 +90,8 @@ whatever pattern Player I chooses, Player II may answer with its reverse. This i
 statement that the starting position is a $P$-position, since Player II is allowed any winning reply
 there. By Proposition 2.7, at $k = 4$ and $n = 5$ the starting position is a $P$-position but the
 reverse strategy fails. -/
-@[category research open, AMS 5 91]
+@[category research solved, AMS 5 91, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000073"]
 theorem reverse_strategy_wins (k : ℕ) (hk : 3 ≤ k) :
     ∃ n₀, ∀ n ≥ n₀, ReverseStrategyWins n k Set.univ := by
   sorry
@@ -98,7 +99,8 @@ theorem reverse_strategy_wins (k : ℕ) (hk : 3 ≤ k) :
 /-- For every pattern length $k \ge 3$, the second player wins the game started from all
 permutations of length $n$, for all sufficiently large $n$. The paper gives this as a consequence of
 Conjecture 2.9 (`reverse_strategy_wins`). -/
-@[category research open, AMS 5 91]
+@[category research solved, AMS 5 91, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000073"]
 theorem second_player_wins (k : ℕ) (hk : 3 ≤ k) :
     ∃ n₀, ∀ n ≥ n₀, IsPPosition n k Set.univ := by
   sorry
