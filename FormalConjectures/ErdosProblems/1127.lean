@@ -88,7 +88,8 @@ to the statement that $\mathbb{R} \setminus \{0\}$ is the union of countably man
 which is linearly independent over $\mathbb{Q}$. In particular, the continuum
 hypothesis implies the case $n = 1$ of Erdős Problem 1127.
 -/
-@[category research solved, AMS 3 52]
+@[category research solved, AMS 3 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000239"]
 theorem erdos_1127.variants.erdos_kakutani :
     (𝔠 = ℵ_ 1) ↔ ∃ A : ℕ → Set ℝ,
       (⋃ i, A i) = ({0} : Set ℝ)ᶜ ∧ ∀ i, LinearIndepOn ℚ id (A i) := by
