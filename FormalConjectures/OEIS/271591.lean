@@ -43,12 +43,7 @@ open Nat
 The Tribonacci numbers $T_n$ (A000073).
 $T_0=0, T_1=0, T_2=1$, and $T_n = T_{n-1} + T_{n-2} + T_{n-3}$ for $n \ge 3$.
 -/
-def tribonacci (n : ℕ) : ℕ :=
-  match n with
-  | 0 => 0
-  | 1 => 0
-  | 2 => 1
-  | n + 3 => (tribonacci (n + 2)) + (tribonacci (n + 1)) + (tribonacci n)
+abbrev tribonacci : ℕ → ℕ := Nat.tribonacci
 
 /--
 Second most significant bit of the tribonacci number A000073(n).
