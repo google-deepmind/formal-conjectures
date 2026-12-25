@@ -50,12 +50,13 @@ and [705](https://www.erdosproblems.com/705).
 Here $L(r)\leq r^{O(1)}$ is read as: there is $C$ with $\chi(G)\leq r^C$ for all large $r$. Small
 $r$ must be excluded, since $L(1)\geq 5 > 1^C$.
 -/
-@[category research open, question, AMS 5 52]
+@[category research solved, question, AMS 5 52,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000020&version=1"]
 theorem erdos_706 :
-    ∃ C : ℕ, ∀ᶠ r : ℕ in atTop, ∀ (P : Finset ℝ²) (A : Finset ℝ), A.card = r →
+    ¬ (∃ C : ℕ, ∀ᶠ r : ℕ in atTop, ∀ (P : Finset ℝ²) (A : Finset ℝ), A.card = r →
       (∀ a ∈ A, 0 < a) →
       (SimpleGraph.DistancePlaneGraph (A : Set ℝ) (P : Set ℝ²)).chromaticNumber ≤
-        (r ^ C : ℕ) := by
+        (r ^ C : ℕ)) := by
   sorry
 
 end Erdos706
