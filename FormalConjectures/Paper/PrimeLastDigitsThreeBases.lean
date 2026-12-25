@@ -31,8 +31,11 @@ The conjecture predicts $C_a(X) \sim \frac{C v_a}{4} \frac{X}{(\log X)^2}$ with
 $(v_0, v_1, v_2) = (15, 14, 13)$ and
 $C = \prod_{\ell \ge 5 \text{ prime}} \left(1 + \frac{1}{\ell(\ell - 1)}\right)$.
 
-*Reference:* [D. P. Singh, *The 15:14:13 Conjecture: Prime Last Digits in Three Neighboring
-Bases*, hexagon:2612.07640](https://hexagonmath.org/2612.07640)
+The reference derives the prediction from the multivariable Bateman–Horn conjecture of Destagnol
+and Sofos and reports counts for all primes below $10^{11}$.
+
+*Reference:* D. P. Singh, *The 15:14:13 Conjecture: Prime Last Digits in Three Neighboring
+Bases*, [Hexagon:2612.07640v1](https://hexagonmath.org/2612.07640v1)
 -/
 
 @[expose] public section
@@ -50,8 +53,8 @@ def offset (P : ℕ) : ℕ := ((16 * P).sqrt.sqrt + 3) / 6
 /-- The base $b_a = \lfloor\sqrt P\rfloor + 3 m_P + a$. -/
 def base (a P : ℕ) : ℕ := P.sqrt + 3 * offset P + a
 
-/-- The last digit $d_a = P \bmod b_a$ of $P$ in base $b_a$. If $b_a \le 1$ and $P$ is prime, then
-$b_a = 1$ and this is $0$, which is not prime. So an omitted test is never counted. -/
+/-- The last digit $d_a = P \bmod b_a$ of $P$ in base $b_a$. A test with $b_a < 2$ is never
+counted, see `not_prime_lastDigit_of_base_lt_two`. -/
 def lastDigit (a P : ℕ) : ℕ := P % base a P
 
 /-- $C_a(X)$: the number of primes $p \le X$ whose last digit in base $b_a$ is prime. -/
@@ -83,6 +86,15 @@ theorem offset_eq_floor (P : ℕ) : offset P = ⌊(P : ℝ) ^ (1 / 4 : ℝ) / 3 
     key _ (Real.sqrt_nonneg _), Real.nat_floor_real_sqrt_eq_nat_sqrt]
   rfl
 
+/-- If $P$ is prime and $b_a < 2$, then $d_a$ is not prime. So an omitted test is never counted. -/
+@[category API, AMS 11]
+theorem not_prime_lastDigit_of_base_lt_two {a P : ℕ} (hP : P.Prime) (h : base a P < 2) :
+    ¬ (lastDigit a P).Prime := by
+  have h₁ : 0 < P.sqrt := Nat.sqrt_pos.2 hP.pos
+  have h₂ : base a P = 1 := by unfold base at *; omega
+  rw [lastDigit, h₂, Nat.mod_one]
+  exact Nat.not_prime_zero
+
 /-- The prime $107$ has bases $13, 14, 15$ and last digits $3, 9, 2$. -/
 @[category test, AMS 11]
 theorem lastDigit_107 : lastDigit 0 107 = 3 ∧ lastDigit 1 107 = 9 ∧ lastDigit 2 107 = 2 := by
@@ -95,7 +107,7 @@ theorem lastDigit_113 : lastDigit 0 113 = 9 ∧ lastDigit 1 113 = 1 ∧ lastDigi
 
 /-- For the primes $2$ and $3$ the base $b_0$ is $1$, so the last digit is $0$. -/
 @[category test, AMS 11]
-theorem lastDigit_zero_of_base_eq_one :
+theorem lastDigit_two_three :
     base 0 2 = 1 ∧ lastDigit 0 2 = 0 ∧ base 0 3 = 1 ∧ lastDigit 0 3 = 0 := by
   norm_num [lastDigit, base, offset]
 
@@ -118,21 +130,24 @@ theorem prime_last_digits_15_14_13 (a : Fin 3) :
   sorry
 
 /--
-A weaker consequence of the 15:14:13 conjecture, also open: the three counts have limiting
-ratio $15 : 14 : 13$, that is, $C_0(X)/C_1(X) \to 15/14$ and $C_1(X)/C_2(X) \to 14/13$.
+The ratio form of the 15:14:13 conjecture: the three shares
+$C_a(X) / (C_0(X) + C_1(X) + C_2(X))$ tend to $(15/42, 14/42, 13/42)$. The reference states
+this after Conjecture 1.1 and leaves it open (abstract and Section 11). It follows from
+`prime_last_digits_15_14_13`.
 -/
 @[category research open, AMS 11]
-theorem prime_last_digits_ratio :
-    Tendsto (fun X : ℕ => (count 0 X : ℝ) / count 1 X) atTop (𝓝 (15 / 14)) ∧
-    Tendsto (fun X : ℕ => (count 1 X : ℝ) / count 2 X) atTop (𝓝 (14 / 13)) := by
+theorem prime_last_digits_15_14_13.variants.ratio (a : Fin 3) :
+    Tendsto (fun X : ℕ => (count a X : ℝ) / (count 0 X + count 1 X + count 2 X)) atTop
+      (𝓝 (![15, 14, 13] a / 42)) := by
   sorry
 
 /--
-A lower bound of the conjectured order is also open: for each $a$ there is $c > 0$ with
-$C_a(X) \ge c X/(\log X)^2$ for all large $X$.
+A lower bound of the conjectured order: for each $a$ there is $c > 0$ with
+$C_a(X) \ge c X/(\log X)^2$ for all large $X$. The reference leaves this open in the remark
+after Theorem 1.2. It follows from `prime_last_digits_15_14_13`.
 -/
 @[category research open, AMS 11]
-theorem prime_last_digits_lower_bound (a : Fin 3) :
+theorem prime_last_digits_15_14_13.variants.lower_bound (a : Fin 3) :
     ∃ c > (0 : ℝ), ∀ᶠ X : ℕ in atTop, c * X / (Real.log X) ^ 2 ≤ count a X := by
   sorry
 
