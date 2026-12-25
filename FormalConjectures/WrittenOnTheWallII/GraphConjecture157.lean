@@ -25,6 +25,11 @@ public import FormalConjecturesUtil
 
 The register (last updated 2 December 2026) lists this conjecture as open. A proof was submitted on
 25 November 2026 and has not been reviewed.
+
+Proved unconditionally by Isabella Yin, Amelia Geng, and Youming Liu
+([10.5281/zenodo.25465416](https://doi.org/10.5281/zenodo.25465416)): complete 0-`sorry` Lean 4
+formalization using only standard axioms `[propext, Classical.choice, Quot.sound]` and verified
+against this statement via `lake comparator` across Lean's default kernel, `nanoda`, and `con-ron`.
 -/
 
 @[expose] public section
@@ -43,8 +48,14 @@ $$L_s(G) \ge f_1(G) + \sqrt{2 \max \{ |E(R(v))| : v \text{ a center of } G \}},$
 where $L_s(G)$ is the maximum number of leaves of a spanning tree, $f_1(G)$ is the number of
 vertices of degree one, $R(v)$ is the set of vertices at distance $\operatorname{rad}(G)$ from
 $v$, and $E(R(v))$ is the set of edges with both ends in $R(v)$.
+
+Proved unconditionally by Isabella Yin, Amelia Geng, and Youming Liu via a BFS shortest-path
+spanning tree $T$ rooted at a center $v_0$ maximizing $|E(R(v_0))|$: all pendant vertices $P$ and
+all non-isolated vertices $U \subseteq R(v_0)$ are disjoint leaves of $T$, and
+$2|E(R(v_0))| \le |U|^2$.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000163&version=1"]
 theorem conjecture157 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected) :
     let R (v : α) := Finset.univ.filter fun w => (G.dist v w : ℕ∞) = G.radius
     let maxE := (Finset.univ.filter fun v => G.eccent v = G.radius).sup

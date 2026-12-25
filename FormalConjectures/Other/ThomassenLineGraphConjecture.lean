@@ -74,7 +74,8 @@ theorem thomassen_line_graph_conjecture.variants.matthews_sumner :
   sorry
 
 /-- Every $7$-connected line graph is Hamiltonian [Zh91]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000074"]
 theorem thomassen_line_graph_conjecture.variants.seven_connected :
     ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
       IsKConnected G.lineGraph 7 → G.lineGraph.IsHamiltonian := by
