@@ -76,6 +76,7 @@ public import FormalConjecturesForMathlib.Combinatorics.Hypergraph.Uniform
 public import FormalConjecturesForMathlib.Combinatorics.LatinSquare
 public import FormalConjecturesForMathlib.Combinatorics.LimitObjects.Graphon
 public import FormalConjecturesForMathlib.Combinatorics.LimitObjects.Tournamenton
+public import FormalConjecturesForMathlib.Combinatorics.Matroid.HVector
 public import FormalConjecturesForMathlib.Combinatorics.PhylogeneticTree
 public import FormalConjecturesForMathlib.Combinatorics.Ramsey
 public import FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal
