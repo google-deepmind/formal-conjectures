@@ -19,18 +19,24 @@ checks on `@[category]` and `@[AMS]` by verifying invariants on the JSON
 consumed by `site/build.js`:
 
 Blocking checks (exit code 1):
-* Required fields exist with expected types and non-empty strings.
+* Required fields exist with expected types and non-empty strings without
+  ASCII control characters (`formalProofs` is optional because
+  `extract_names.lean` omits it when empty; when present it must be a list).
 * No duplicate exact `(module, theorem)` pairs.
 * No duplicate guillemet-stripped `(displayModule, displayTheorem)` pairs.
-* Every module begins with `FormalConjectures.` and names a collection segment.
+* Every module begins with `FormalConjectures.<Collection>` with balanced
+  guillemets and safe non-empty path segments.
 * When `--repo-root` is given, each collection directory and `.lean` source file
-  exists on disk (preserving dots inside `«...»` guillemets).
-* Every entry in `formalProofs` is an object with non-empty `kind` and an
-  http/https `link` URL containing a host and no whitespace.
+  exists on disk under `FormalConjectures/` (preserving dots inside `«...»`
+  guillemets and rejecting path traversal).
+* Every entry in `formalProofs` is an object with a valid `kind`, an
+  http/https `link` URL containing a valid host/port and no whitespace, control
+  characters, or backslashes in netloc, and (if present) a `conditions` list of
+  non-empty strings without control characters.
 
 Advisory checks (reported in the summary without failing CI):
-* When `--repo-root` is given and `site/build.js` exists, collections present
-  in the extraction that are not yet listed in `SOURCE_COLLECTIONS`.
+* When `--repo-root` is given and `site/build.js` exists, existing collections
+  present in the extraction that are not yet listed in `SOURCE_COLLECTIONS`.
 
 Usage:
   python3 scripts/check_metadata_integrity.py --repo-root . site/data/conjectures.json
@@ -39,7 +45,6 @@ Usage:
 import argparse
 from collections import Counter
 import json
-import os
 import pathlib
 import re
 import sys
@@ -48,8 +53,9 @@ import urllib.parse
 from check_category_warnings import DataError, module_to_path, split_module, summarise
 
 NON_EMPTY_STR_FIELDS = ("theorem", "module", "category")
-LIST_FIELDS = ("subjects", "formalProofs")
+LIST_FIELDS = ("subjects",)
 BOOL_FIELDS = ("hasSorryFreeProof",)
+VALID_FORMAL_PROOF_KINDS = frozenset({"formal_conjectures", "lean4", "other_system"})
 
 BLOCKING_CODES = {
     "duplicate_theorem": "duplicate `(module, theorem)` entry",
@@ -64,23 +70,139 @@ ADVISORY_CODES = {
     "unlisted_site_collection": "collection is not listed in `site/build.js` `SOURCE_COLLECTIONS`",
 }
 
-SOURCE_COLLECTIONS_RE = re.compile(
-    r"const\s+SOURCE_COLLECTIONS\s*=\s*\{(?P<body>.*?)\n\};",
-    re.DOTALL,
-)
-COLLECTION_KEY_RE = re.compile(r"^\s*([A-Za-z_][A-Za-z0-9_]*)\s*:", re.MULTILINE)
+SOURCE_COLLECTIONS_START_RE = re.compile(r"\bconst\s+SOURCE_COLLECTIONS\s*=\s*\{")
+JS_IDENT_RE = re.compile(r"[A-Za-z_$][A-Za-z0-9_$]*")
+
+
+def _has_control_chars(value):
+    return any(ord(ch) < 0x20 or ord(ch) == 0x7F for ch in value)
+
+
+def _reject_json_constant(value):
+    raise ValueError(f"invalid JSON constant: {value}")
+
+
+def _escape_annotation_data(value):
+    return (
+        str(value)
+        .replace("%", "%25")
+        .replace("\r", "%0D")
+        .replace("\n", "%0A")
+    )
+
+
+def _escape_annotation_property(value):
+    return (
+        _escape_annotation_data(value)
+        .replace(":", "%3A")
+        .replace(",", "%2C")
+    )
+
+
+def _skip_ws_and_comments(text, i, build_js_path):
+    """Advance past whitespace and JS comments starting at `i`."""
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if ch.isspace():
+            i += 1
+        elif text.startswith("//", i):
+            nl = text.find("\n", i + 2)
+            i = n if nl == -1 else nl + 1
+        elif text.startswith("/*", i):
+            end = text.find("*/", i + 2)
+            if end == -1:
+                raise DataError(
+                    f"{build_js_path}: unclosed block comment in `SOURCE_COLLECTIONS`"
+                )
+            i = end + 2
+        else:
+            break
+    return i
+
+
+def _read_js_string(text, i, build_js_path):
+    """Read a JS string literal starting at `i`, returning `(value, next_index)`."""
+    quote = text[i]
+    i += 1
+    n = len(text)
+    chars = []
+    while i < n:
+        ch = text[i]
+        if ch == "\\":
+            if i + 1 >= n:
+                raise DataError(
+                    f"{build_js_path}: unclosed string escape in `SOURCE_COLLECTIONS`"
+                )
+            chars.append(text[i + 1])
+            i += 2
+        elif ch == quote:
+            return "".join(chars), i + 1
+        else:
+            chars.append(ch)
+            i += 1
+    raise DataError(
+        f"{build_js_path}: unclosed string literal in `SOURCE_COLLECTIONS`"
+    )
 
 
 def parse_site_collections(build_js_path):
-    """Extract the key set of `SOURCE_COLLECTIONS` from `site/build.js`."""
+    """Extract the top-level key set of `SOURCE_COLLECTIONS` from `site/build.js`."""
     try:
         text = pathlib.Path(build_js_path).read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError) as error:
         raise DataError(f"cannot read {build_js_path}: {error}")
-    match = SOURCE_COLLECTIONS_RE.search(text)
+    match = SOURCE_COLLECTIONS_START_RE.search(text)
     if not match:
         raise DataError(f"{build_js_path}: could not locate `SOURCE_COLLECTIONS` object")
-    keys = set(COLLECTION_KEY_RE.findall(match.group("body")))
+
+    i = match.end()
+    n = len(text)
+    depth = 1
+    expect_key = True
+    keys = set()
+
+    while i < n and depth > 0:
+        i = _skip_ws_and_comments(text, i, build_js_path)
+        if i >= n:
+            break
+        ch = text[i]
+        if ch in ("'", '"', "`"):
+            val, next_i = _read_js_string(text, i, build_js_path)
+            if depth == 1 and expect_key and ch in ("'", '"'):
+                after = _skip_ws_and_comments(text, next_i, build_js_path)
+                if after < n and text[after] == ":":
+                    keys.add(val)
+                    expect_key = False
+                    i = after + 1
+                    continue
+            i = next_i
+        elif ch == "{":
+            depth += 1
+            i += 1
+        elif ch == "}":
+            depth -= 1
+            i += 1
+        elif depth == 1 and ch == ",":
+            expect_key = True
+            i += 1
+        elif depth == 1 and expect_key:
+            ident_match = JS_IDENT_RE.match(text, i)
+            if ident_match:
+                after = _skip_ws_and_comments(text, ident_match.end(), build_js_path)
+                if after < n and text[after] == ":":
+                    keys.add(ident_match.group(0))
+                    expect_key = False
+                    i = after + 1
+                    continue
+                i = ident_match.end()
+            else:
+                i += 1
+        else:
+            i += 1
+
+    if depth != 0:
+        raise DataError(f"{build_js_path}: unclosed `SOURCE_COLLECTIONS` object")
     if not keys:
         raise DataError(f"{build_js_path}: `SOURCE_COLLECTIONS` has no keys")
     return keys
@@ -91,17 +213,62 @@ def strip_guillemets(name):
     return name.replace("«", "").replace("»", "")
 
 
+def has_balanced_guillemets(name):
+    """Return True iff `«` and `»` are balanced and never drop below depth 0."""
+    depth = 0
+    for ch in name:
+        if ch == "«":
+            depth += 1
+        elif ch == "»":
+            depth -= 1
+            if depth < 0:
+                return False
+    return depth == 0
+
+
+def is_valid_module_parts(module, parts):
+    """Return True iff `module` is a safe `FormalConjectures.<Collection>...` name."""
+    if not has_balanced_guillemets(module):
+        return False
+    if len(parts) < 2 or parts[0] != "FormalConjectures":
+        return False
+    for seg in parts:
+        if (
+            not seg
+            or seg != seg.strip()
+            or _has_control_chars(seg)
+            or seg in (".", "..")
+            or "/" in seg
+            or "\\" in seg
+        ):
+            return False
+    return True
+
+
 def is_valid_http_url(value):
-    """Return True iff `value` is an http/https URL with a netloc and no whitespace."""
+    """Return True iff `value` is a valid http/https URL with host and optional valid port."""
     if not isinstance(value, str) or not value:
         return False
-    if any(ch.isspace() for ch in value):
+    if any(ch.isspace() for ch in value) or _has_control_chars(value):
         return False
     try:
         parsed = urllib.parse.urlparse(value)
     except ValueError:
         return False
-    return parsed.scheme in ("http", "https") and bool(parsed.netloc)
+    if parsed.scheme not in ("http", "https"):
+        return False
+    if "\\" in parsed.netloc:
+        return False
+    hostname = parsed.hostname
+    if not hostname or not hostname.strip("."):
+        return False
+    try:
+        port = parsed.port
+    except ValueError:
+        return False
+    if port is not None and not (1 <= port <= 65535):
+        return False
+    return True
 
 
 def validate_problems(problems, source, repo_root=None):
@@ -111,8 +278,12 @@ def validate_problems(problems, source, repo_root=None):
     `advisory_collections` maps unlisted collection names to conjecture counts.
     """
     root = pathlib.Path(repo_root) if repo_root is not None else None
+    fc_root = None
     site_collections = None
     if root is not None:
+        if not root.is_dir():
+            raise DataError(f"repository root is not a directory: {root}")
+        fc_root = (root / "FormalConjectures").resolve()
         build_js = root / "site" / "build.js"
         if build_js.is_file():
             site_collections = parse_site_collections(build_js)
@@ -129,21 +300,40 @@ def validate_problems(problems, source, repo_root=None):
             value = problem.get(field)
             if field not in problem:
                 raise DataError(f"{source}: entry {index} has no `{field}`")
-            if not isinstance(value, str) or not value.strip():
+            if not isinstance(value, str) or not value.strip() or _has_control_chars(value):
                 raise DataError(
-                    f"{source}: entry {index} has a `{field}` that is not a non-empty str")
+                    f"{source}: entry {index} has a `{field}` that is not a non-empty str "
+                    "without control characters"
+                )
         for field in LIST_FIELDS:
             if field not in problem:
                 raise DataError(f"{source}: entry {index} has no `{field}`")
             if not isinstance(problem[field], list):
                 raise DataError(
-                    f"{source}: entry {index} has a `{field}` that is not list")
+                    f"{source}: entry {index} has a `{field}` that is not a list"
+                )
+        for subj_index, subj in enumerate(problem["subjects"]):
+            if not isinstance(subj, str) or not subj.strip() or _has_control_chars(subj):
+                raise DataError(
+                    f"{source}: entry {index} has `subjects[{subj_index}]` that is not a "
+                    "non-empty str without control characters"
+                )
         for field in BOOL_FIELDS:
             if field not in problem:
                 raise DataError(f"{source}: entry {index} has no `{field}`")
             if not isinstance(problem[field], bool):
                 raise DataError(
-                    f"{source}: entry {index} has a `{field}` that is not bool")
+                    f"{source}: entry {index} has a `{field}` that is not a bool"
+                )
+
+        if "formalProofs" in problem:
+            formal_proofs = problem["formalProofs"]
+            if not isinstance(formal_proofs, list):
+                raise DataError(
+                    f"{source}: entry {index} has a `formalProofs` that is not a list"
+                )
+        else:
+            formal_proofs = []
 
         theorem = problem["theorem"]
         module = problem["module"]
@@ -175,34 +365,39 @@ def validate_problems(problems, source, repo_root=None):
         else:
             seen_display[display_key] = exact_key
 
-        # 3. Module prefix & collection check.
+        # 3. Module prefix, safety, collection, and source file checks.
         parts = split_module(module)
-        if len(parts) < 2 or parts[0] != "FormalConjectures" or not parts[1]:
+        if not is_valid_module_parts(module, parts):
             blocking.append((
                 "invalid_module_prefix",
                 module,
                 theorem,
                 f"{theorem} has invalid module name `{module}`",
             ))
-        else:
+        elif root is not None:
             collection = parts[1]
-            if root is not None:
-                collection_dir = root / "FormalConjectures" / collection
-                if not collection_dir.is_dir():
-                    blocking.append((
-                        "missing_collection_dir",
-                        module,
-                        theorem,
-                        f"{theorem} references missing collection directory "
-                        f"`FormalConjectures/{collection}`",
-                    ))
-                if site_collections is not None and collection not in site_collections:
-                    unlisted_counts[collection] += 1
+            collection_dir = (root / "FormalConjectures" / collection).resolve()
+            if not collection_dir.is_relative_to(fc_root) or not collection_dir.is_dir():
+                blocking.append((
+                    "missing_collection_dir",
+                    module,
+                    theorem,
+                    f"{theorem} references missing collection directory "
+                    f"`FormalConjectures/{collection}`",
+                ))
+            elif site_collections is not None and collection not in site_collections:
+                unlisted_counts[collection] += 1
 
-        # 4. Source file existence check.
-        if root is not None and len(parts) >= 2 and parts[0] == "FormalConjectures":
             rel_path = module_to_path(module)
-            if not (root / rel_path).is_file():
+            source_path = (root / rel_path).resolve()
+            if not source_path.is_relative_to(fc_root):
+                blocking.append((
+                    "invalid_module_prefix",
+                    module,
+                    theorem,
+                    f"{theorem} resolves outside `FormalConjectures/` (`{module}`)",
+                ))
+            elif not source_path.is_file():
                 blocking.append((
                     "missing_source_file",
                     module,
@@ -210,8 +405,8 @@ def validate_problems(problems, source, repo_root=None):
                     f"{theorem} references missing file `{rel_path}`",
                 ))
 
-        # 5. `formalProofs` schema & URL validation.
-        for fp_index, fp in enumerate(problem["formalProofs"]):
+        # 4. `formalProofs` schema, kind, URL, & conditions validation.
+        for fp_index, fp in enumerate(formal_proofs):
             if not isinstance(fp, dict):
                 blocking.append((
                     "invalid_formal_proof",
@@ -221,12 +416,12 @@ def validate_problems(problems, source, repo_root=None):
                 ))
                 continue
             kind = fp.get("kind")
-            if not isinstance(kind, str) or not kind.strip():
+            if not isinstance(kind, str) or kind not in VALID_FORMAL_PROOF_KINDS:
                 blocking.append((
                     "invalid_formal_proof",
                     module,
                     theorem,
-                    f"{theorem}: formalProofs[{fp_index}] missing non-empty `kind`",
+                    f"{theorem}: formalProofs[{fp_index}] has invalid `kind` {kind!r}",
                 ))
             link = fp.get("link")
             if not is_valid_http_url(link):
@@ -236,6 +431,18 @@ def validate_problems(problems, source, repo_root=None):
                     theorem,
                     f"{theorem}: formalProofs[{fp_index}] has invalid `link` {link!r}",
                 ))
+            if "conditions" in fp:
+                conds = fp["conditions"]
+                if not isinstance(conds, list) or any(
+                    not isinstance(c, str) or not c.strip() or _has_control_chars(c)
+                    for c in conds
+                ):
+                    blocking.append((
+                        "invalid_formal_proof",
+                        module,
+                        theorem,
+                        f"{theorem}: formalProofs[{fp_index}] has invalid `conditions`",
+                    ))
 
     return blocking, dict(sorted(unlisted_counts.items()))
 
@@ -247,8 +454,8 @@ def load_and_validate(path, repo_root=None):
     except (OSError, UnicodeDecodeError) as error:
         raise DataError(f"cannot read {path}: {error}")
     try:
-        raw = json.loads(text)
-    except json.JSONDecodeError as error:
+        raw = json.loads(text, parse_constant=_reject_json_constant)
+    except (json.JSONDecodeError, ValueError) as error:
         raise DataError(f"{path} is not valid JSON: {error}")
     if not isinstance(raw, dict):
         raise DataError(f"{path} is not a JSON object")
@@ -260,8 +467,11 @@ def load_and_validate(path, repo_root=None):
 
 
 def annotate(level, code, module, detail):
-    """Emit a GitHub Actions workflow annotation attached to `module`'s file."""
-    print(f"::{level} file={module_to_path(module)},title={code}::{detail}")
+    """Emit an escaped GitHub Actions workflow annotation attached to `module`'s file."""
+    file_prop = _escape_annotation_property(module_to_path(module))
+    title_prop = _escape_annotation_property(code)
+    message = _escape_annotation_data(detail)
+    print(f"::{level} file={file_prop},title={title_prop}::{message}")
 
 
 def report(total_problems, blocking, unlisted):
@@ -296,7 +506,7 @@ def main(argv=None):
         total, blocking, unlisted = load_and_validate(
             args.extraction, repo_root=args.repo_root)
     except DataError as error:
-        print(f"::error::{error}")
+        print(f"::error::{_escape_annotation_data(error)}")
         return 2
 
     summarise(report(total, blocking, unlisted))
