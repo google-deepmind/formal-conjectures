@@ -20,18 +20,27 @@ public import FormalConjecturesUtil
 /-! # Equivalents to the Riemann Hypothesis
 
 This file contains formal statements that are known to be equivalent to the Riemann Hypothesis,
-following the survey [Co26], §4. The statement of the Riemann Hypothesis itself is in
+following the survey [Co26], §4, and, for Littlewood's criterion and the Mertens conjecture,
+[Ti30] and [OtR85]. The statement of the Riemann Hypothesis itself is in
 `FormalConjectures.Millennium.RiemannHypothesis`.
 
 *References:*
 * [Co26] A. Connes, [The Riemann Hypothesis: Past, Present and a Letter Through
   Time](https://arxiv.org/abs/2602.04022), 2026.
+* [Li12] J. E. Littlewood, *Quelques conséquences de l'hypothèse que la fonction $\zeta(s)$ de
+  Riemann n'a pas de zéros dans le demiplan $\mathrm{Re}(s) > 1/2$*, C. R. Acad. Sci. Paris 154
+  (1912), 263-266 ([zbMATH JFM 43.0329.02](https://zbmath.org/43.0329.02)).
+* [Ti30] E. C. Titchmarsh, *The Zeta-Function of Riemann*, Cambridge Tracts in Mathematics and
+  Mathematical Physics 26, Cambridge University Press, 1930, §5.21.
+* [OtR85] A. M. Odlyzko and H. J. J. te Riele, *Disproof of the Mertens conjecture*, J. Reine
+  Angew. Math. 357 (1985), 138-160, [doi](https://doi.org/10.1515/crll.1985.357.138).
 -/
 
 @[expose] public section
 
-open Real MeasureTheory
-open scoped ArithmeticFunction.sigma CompactlySupported Convolution ContDiff
+open Real MeasureTheory Filter Asymptotics
+open scoped ArithmeticFunction.sigma ArithmeticFunction.Moebius CompactlySupported Convolution
+  ContDiff Topology
 
 namespace RiemannHypothesis
 
@@ -191,5 +200,70 @@ theorem weil_positivity_criterion_rhs {g : C_c(ℝ, ℝ)} (hg : ContDiff ℝ ∞
     weilArchimedean (g ⋆ fun x ↦ g (-x)) +
       ∑' p : Nat.Primes, weilNonArchimedean p (g ⋆ fun x ↦ g (-x)) ≤ 0 := by
   sorry
+
+/-- The **Mertens function** $M(x) = \sum_{n \le x} \mu(n)$, the summatory function of the Möbius
+function $\mu$. -/
+noncomputable def mertens (x : ℝ) : ℤ := ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, μ n
+
+/-- The Mertens function takes the values $M(1) = 1$, $M(2) = 0$, $M(3) = -1$ and $M(10) = -1$. -/
+@[category test, AMS 11]
+theorem mertens_small_values :
+    mertens 1 = 1 ∧ mertens 2 = 0 ∧ mertens 3 = -1 ∧ mertens 10 = -1 := by
+  simp only [mertens, Nat.floor_one, Nat.floor_ofNat]
+  decide +kernel
+
+/-- The trivial bound $|M(x)| \le x$. Littlewood's criterion concerns the exponent $1/2 + \varepsilon$
+in place of $1$. -/
+@[category API, AMS 11]
+theorem abs_mertens_le {x : ℝ} (hx : 0 ≤ x) : |(mertens x : ℝ)| ≤ x := by
+  have h1 : |mertens x| ≤ ⌊x⌋₊ := by
+    calc |mertens x| ≤ ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, |μ n| := Finset.abs_sum_le_sum_abs _ _
+      _ ≤ ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, 1 := Finset.sum_le_sum fun n _ ↦ ArithmeticFunction.abs_moebius_le_one
+      _ = ⌊x⌋₊ := by simp
+  calc |(mertens x : ℝ)| = ((|mertens x| : ℤ) : ℝ) := (Int.cast_abs).symm
+    _ ≤ ((⌊x⌋₊ : ℤ) : ℝ) := by exact_mod_cast h1
+    _ ≤ x := by simpa using Nat.floor_le hx
+
+/-- **Littlewood's Criterion**. The Riemann Hypothesis is equivalent to
+$$
+  M(x) = \sum_{n \le x} \mu(n) = O_\varepsilon\!\left(x^{1/2 + \varepsilon}\right) \quad (x \to \infty)
+$$
+for every $\varepsilon > 0$, where $\mu$ is the Möbius function. -/
+@[category research solved, AMS 11]
+theorem littlewood_criterion :
+    RiemannHypothesis ↔ ∀ ε > 0, (fun x : ℝ ↦ (mertens x : ℝ)) =O[atTop] fun x ↦ x ^ (1 / 2 + ε) := by
+  sorry
+
+/-- The statement that Littlewood's criterion holds. -/
+@[category research open, AMS 11]
+theorem littlewood_criterion_rhs {ε : ℝ} (hε : 0 < ε) :
+    (fun x : ℝ ↦ (mertens x : ℝ)) =O[atTop] fun x ↦ x ^ (1 / 2 + ε) := by
+  sorry
+
+/-- The Mertens conjecture, in the form of [OtR85]: $|M(x)| < \sqrt{x}$ for all $x > 1$. It would
+imply the Riemann Hypothesis (by `littlewood_criterion`), and it is false by
+`mertens_conjecture_false`. -/
+def MertensConjecture : Prop := ∀ x : ℝ, 1 < x → |(mertens x : ℝ)| < √x
+
+/-- **Odlyzko and te Riele** [OtR85]: $\limsup_{x \to \infty} M(x) x^{-1/2} > 1.06$ and
+$\liminf_{x \to \infty} M(x) x^{-1/2} < -1.009$. In terms of frequently occurring values, there are
+$c_1 > 1.06$ and $c_2 < -1.009$ such that $M(x) > c_1 \sqrt{x}$ and $M(x) < c_2 \sqrt{x}$ for
+arbitrarily large $x$. The proof does not give an explicit $x$. -/
+@[category research solved, AMS 11]
+theorem odlyzko_te_riele :
+    (∃ c > (1.06 : ℝ), ∃ᶠ x : ℝ in atTop, c * √x < (mertens x : ℝ)) ∧
+      ∃ c < (-1.009 : ℝ), ∃ᶠ x : ℝ in atTop, (mertens x : ℝ) < c * √x := by
+  sorry
+
+/-- The **Mertens conjecture is false** [OtR85]. This follows from `odlyzko_te_riele`. -/
+@[category research solved, AMS 11]
+theorem mertens_conjecture_false : ¬ MertensConjecture := by
+  intro h
+  obtain ⟨c, hc, hf⟩ := odlyzko_te_riele.1
+  obtain ⟨x, hx, hx1⟩ := (hf.and_eventually (eventually_gt_atTop 1)).exists
+  have := (le_abs_self _).trans_lt (h x hx1)
+  have h1 : √x < c * √x := by
+    nlinarith [Real.sqrt_pos.2 (zero_lt_one.trans hx1)]
+  linarith
 
 end RiemannHypothesis
