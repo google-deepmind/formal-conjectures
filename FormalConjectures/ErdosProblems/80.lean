@@ -82,7 +82,9 @@ different: $f_c(n) \geq n/6$, see [erdosproblems.com/80](https://www.erdosproble
 The bound $c < 1/2$ is what makes the hypothesis satisfiable: a simple graph on $n$ vertices
 has at most $n(n-1)/2$ edges, so no graph has $cn^2$ of them once $c \geq 1/2$.
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000003&version=1"]
 theorem erdos_80.parts.i :
     ¬ ∀ c : ℝ, 0 < c → c < 1 / 2 →
       ∃ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop, (n : ℝ) ^ ε < f c n := by

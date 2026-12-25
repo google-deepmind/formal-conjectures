@@ -61,7 +61,7 @@ rational?
 -/
 @[category research open, question, AMS 11]
 theorem erdos_269.variants.rational :
-    ∀ᵉ (P : Finset ℕ) (h : ∀ p ∈ P, p.Prime) (h_card : P.card ≥ 2),
+    ∀ P : Finset ℕ, ∀ h : ∀ p ∈ P, p.Prime, ∀ h_card : P.card ≥ 2,
     ∃ (q : ℚ), q = (series (P : Set ℕ)) := by
   sorry
 
@@ -74,7 +74,7 @@ irrational?
 -/
 @[category research open, question, AMS 11]
 theorem erdos_269.variants.irrational :
-    ∀ᵉ (P : Finset ℕ) (h : ∀ p ∈ P, p.Prime) (h_card : P.card ≥ 2),
+    ∀ P : Finset ℕ, ∀ h : ∀ p ∈ P, p.Prime, ∀ h_card : P.card ≥ 2,
     Irrational (series (P : Set ℕ)) := by
   sorry
 
