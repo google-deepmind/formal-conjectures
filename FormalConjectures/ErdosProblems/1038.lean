@@ -52,7 +52,8 @@ theorem erdos_1038.parts.i : erdos_1038.parts.i.answer =
 /-- The supremum of `|{x ∈ ℝ : |f x| < 1}|` over all monic polynomials `f` such that
 all of its roots are real and contained in `[-1,1]` is `2 * 2 ^ (1 / 2)`. This is proved in
 [Tao25]. -/
-@[category research solved, AMS 28]
+@[category research solved, AMS 28, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000026&version=1"]
 theorem erdos_1038.parts.ii : 2 * 2 ^ (1 / 2 : ℝ) =
     ⨆ f : {f : Polynomial ℝ // f.Monic ∧
     (f.roots.filter fun x => x ∈ Set.Icc (-1 : ℝ) 1).card = f.natDegree},
@@ -61,7 +62,8 @@ theorem erdos_1038.parts.ii : 2 * 2 ^ (1 / 2 : ℝ) =
 
 /-- The infimum of `|{x ∈ ℝ : |f x| < 1}|` over all nonconstant monic polynomials `f` such that
 all of its roots are real and contained in `[-1,1]` is `< 1.835`. -/
-@[category research solved, AMS 28]
+@[category research solved, AMS 28, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000026&version=1"]
 theorem erdos_1038.variants.inf_upperBound : ⨅ f : {f : Polynomial ℝ // f.Monic ∧ f ≠ 1 ∧
     (f.roots.filter fun x => x ∈ Set.Icc (-1 : ℝ) 1).card = f.natDegree},
     volume {x | |f.1.eval x| < 1} < 1.835 := by
