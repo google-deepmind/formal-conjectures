@@ -73,19 +73,22 @@ theorem erdos_860 : (fun n ↦ (h n : ℝ)) =Θ[atTop] erdos_860.answer := by
 Erdős and Pomerance [ErPo80] proved that
 $$h(n) \ll \frac{n^{3/2}}{(\log n)^{1/2}}.$$
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000054"]
 theorem erdos_860.variants.erdos_pomerance_upper :
     (fun n : ℕ ↦ (h n : ℝ)) =O[atTop]
       fun n : ℕ ↦ (n : ℝ) ^ (3 / 2 : ℝ) / Real.sqrt (Real.log n) := by
   sorry
 
 /--
-Erdős and Selfridge proved $h(n)>(3-o(1))n$.
+Erdős and Selfridge proved that for every $\varepsilon > 0$ there are infinitely many $n$
+with $h(n) \geq (3-\varepsilon)n$ [ErPo80, (19), p. 159].
 
-[ErPo80, (19), p. 159] states this as $\limsup h(n)/n \geq 3$, that is, it holds for infinitely
-many $n$. We state that form.
+The paper uses a closed right endpoint. Our open interval increases the required integer
+length by one for $n \geq 2$, which leaves the limit superior of $h(n)/n$ unchanged.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000013"]
 theorem erdos_860.variants.erdos_selfridge_lower :
     ∀ ε > (0 : ℝ), ∃ᶠ n : ℕ in atTop, (3 - ε) * n ≤ (h n : ℝ) := by
   sorry
@@ -93,7 +96,8 @@ theorem erdos_860.variants.erdos_selfridge_lower :
 /--
 Ruzsa proved $h(n)/n\to \infty$, as reported in [Er92c, p. 36].
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem erdos_860.variants.ruzsa :
     Tendsto (fun n : ℕ ↦ (h n : ℝ) / n) atTop atTop := by
   sorry

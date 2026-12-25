@@ -31,7 +31,7 @@ namespace Erdos189
 
 /-- Erdős problem 189 asked whether the below holds for all rectangles. -/
 def Erdos189For (P : ℝ² → ℝ² → ℝ² → ℝ² → Prop) (A : ℝ² → ℝ² → ℝ² → ℝ² → ℝ) :=
-    ∀ᵉ (n > 0) (colouring : ℝ² → Fin n), ∃ colour, ∀ area > (0 : ℝ), ∃ a b c d,
+    ∀ n > 0, ∀ colouring : ℝ² → Fin n, ∃ colour, ∀ area > (0 : ℝ), ∃ a b c d,
       {a, b, c, d} ⊆ colouring⁻¹' {colour} ∧
       IsCcwConvexPolygon ![a, b, c, d] ∧
       A a b c d = area ∧
@@ -64,7 +64,9 @@ theorem erdos_189 :
   sorry
 
 /-- Graham claims this is "easy to see". -/
-@[category research solved, AMS 5 51]
+@[category research solved, AMS 5 51,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000088"]
 theorem erdos_189.variants.square :
     ¬ Erdos189For
       (fun a b c d ↦

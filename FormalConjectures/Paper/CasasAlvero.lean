@@ -35,8 +35,9 @@ The conjecture has been proven for:
 
 The conjecture is false in positive characteristic `p` for polynomials of degree `p+1`.
 
-The conjecture is now claimed to be proven in this paper:
-* [Proof of the Casas-Alvero conjecture: Soham Ghosh)](https://arxiv.org/pdf/2501.09272)
+Soham Ghosh's
+[A conditional proof of the Casas-Alvero conjecture](https://arxiv.org/abs/2501.09272v3)
+deduces the conjecture from Hypothesis L, a uniform local Łojasiewicz estimate (Theorem A).
 
 -/
 
@@ -162,7 +163,9 @@ Reference: [The Casas-Alvero conjecture for infinitely many degrees](https://arx
 
 Formal proof linked here provided by AlphaProof.
 -/
-@[category research solved, AMS 12, formal_proof using formal_conjectures at "https://github.com/mzhorvath1/formal-conjectures/blob/4f2343508f2c157f35abb7be4814bd550280ce81/FormalConjectures/Paper/CasasAlvero.lean#163"]
+@[category research solved, AMS 12, formal_proof using formal_conjectures at "https://github.com/mzhorvath1/formal-conjectures/blob/4f2343508f2c157f35abb7be4814bd550280ce81/FormalConjectures/Paper/CasasAlvero.lean#163",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000002"]
 theorem casas_alvero.positive_char_counterexample {p : ℕ} (hp : p.Prime) :
     ∃ (K : Type*) (_ : Field K) (_ : CharP K p),
       let P := X ^ (p + 1) - X ^ p

@@ -100,7 +100,9 @@ theorem linear_arboricity_conjecture.variants.regular {V : Type} [Fintype V] [No
 The edges of every nonempty `3`-regular graph can be partitioned into two linear forests, and one
 linear forest is not enough.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000052"]
 theorem linear_arboricity_conjecture.variants.cubic {V : Type} [Fintype V] [Nonempty V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (hreg : ∀ v, G.degree v = 3) :
     linearArboricity G = 2 := by

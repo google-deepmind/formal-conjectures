@@ -104,7 +104,8 @@ A lower bound of $m_1\geq \pi/(8\sqrt{3})\approx 0.2267$ is given by taking the 
 circular discs of radius $1/2$ at a regular hexagonal lattice suitably spaced apart
 (see [ACMVZ23, Section 1]).
 -/
-@[category research solved, AMS 28 52]
+@[category research solved, AMS 28 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem erdos_232.variants.hexagonal_lower_bound :
     Real.pi / (8 * Real.sqrt 3) ≤ m₁ := by
   sorry
@@ -112,7 +113,8 @@ theorem erdos_232.variants.hexagonal_lower_bound :
 /--
 Croft [Cr67] gives a small improvement of $m_1\geq 0.22936$ (see [ACMVZ23, Section 1]).
 -/
-@[category research solved, AMS 28 52]
+@[category research solved, AMS 28 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem erdos_232.variants.croft_lower_bound : 0.22936 ≤ m₁ := by
   sorry
 

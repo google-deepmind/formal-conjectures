@@ -24,6 +24,8 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/242](https://www.erdosproblems.com/242)
 - [Si56] Sierpiński, W., Sur les décompositions de nombres rationnels en fractions primaires.
   Mathesis (1956), 16--32.
+- [Mo69] Mordell, L. J., Diophantine equations. Pure and Applied Mathematics 30,
+  Academic Press (1969), p. 288.
 -/
 
 @[expose] public section
@@ -54,9 +56,20 @@ theorem erdos_242.variants.schinzel_generalization
       (a / n : ℚ) = 1 / x + 1 / y + 1 / z := by
   sorry
 
+/--
+Mordell [Mo69] showed that the Erdős–Straus conjecture holds for every $n > 2$ unless
+$n \equiv 1, 121, 169, 289, 361$ or $529 \pmod{840}$.
+-/
+@[category research solved, AMS 11]
+theorem erdos_242.variants.mordell (n : ℕ) (hn : 2 < n)
+    (h : n % 840 ∉ ({1, 121, 169, 289, 361, 529} : Finset ℕ)) :
+    ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
+      (4 / n : ℚ) = 1 / x + 1 / y + 1 / z := by
+  sorry
+
 /-- The Erdős–Straus conjecture for strictly increasing denominators reduces to odd primes.
 A representation for a divisor scales to its multiples; the exceptional base case is
-`4 / 4 = 1 / 2 + 1 / 3 + 1 / 6`. -/
+$\frac{4}{4}=\frac{1}{2}+\frac{1}{3}+\frac{1}{6}$. -/
 @[category API, AMS 11]
 theorem erdos_242.iff_odd_primes :
     (∀ n : ℕ, 2 < n → ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
@@ -67,7 +80,7 @@ theorem erdos_242.iff_odd_primes :
   · exact fun h p _ hp => h p hp
   · intro h n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro hn
       have scale (d m : ℕ) (hd : n = d * m) (hm : 0 < m)
           (hrep : ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧

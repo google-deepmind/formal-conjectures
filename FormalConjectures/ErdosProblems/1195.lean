@@ -92,7 +92,8 @@ Schmidt [Sc69] asked whether such a set exists. Haight [Ha70] constructed a meas
 $E\subset(0,\infty)$ of infinite Lebesgue measure such that $x_1/x_2$ is never an integer for
 distinct $x_1,x_2\in E$, and Szemerédi [Sz71] independently constructed such a set.
 -/
-@[category research solved, AMS 11 28]
+@[category research solved, AMS 11 28, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000011"]
 theorem erdos_1195.variants.exists_set :
     ∃ S : Set ℝ, MeasurableSet S ∧ S ⊆ Set.Ioi 0 ∧ volume S = ⊤ ∧ IntegerRatioFree S := by
   sorry
