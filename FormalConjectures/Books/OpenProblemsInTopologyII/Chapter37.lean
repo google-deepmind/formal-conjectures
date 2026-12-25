@@ -95,7 +95,9 @@ theorem not_oppositeSidePair_unitSquare_sameSide :
     intro k
     norm_num
   have h := (hbound _ hc).1
-  fin_cases j <;> norm_num at hne h
+  fin_cases j
+  · norm_num [min_def] at h
+  · norm_num at hne
 
 /-- The Pontryagin sphere as a quotient of the carpet. A continuous surjection
 from the compact carpet to a Hausdorff space is a quotient map. -/
