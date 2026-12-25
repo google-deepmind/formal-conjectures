@@ -145,7 +145,51 @@ theorem x_succ (n : ℕ) (hn : 1 ≤ n) :
 @[category textbook, AMS 11]
 theorem x_eq_tan_sum_arctan (n : ℕ) (hn : 1 ≤ n) :
     (x n : ℝ) = Real.tan (∑ k ∈ Finset.Icc 1 n, Real.arctan k) := by
-  sorry
+  have _ := hn
+  let R : ℝ := ∏ k ∈ Finset.Icc 1 n, Real.sqrt (1 + (k : ℝ) ^ 2)
+  let θ : ℝ := ∑ k ∈ Finset.Icc 1 n, Real.arctan (k : ℝ)
+  have hR : 0 < R := Finset.prod_pos fun k _ => Real.sqrt_pos.mpr (by positivity)
+  have hcast : ((A n : ℂ) + (B n : ℂ) * Complex.I) =
+      ∏ k ∈ Finset.Icc 1 n, ((1 : ℂ) + (k : ℂ) * Complex.I) := by
+    have h1 : ∀ z : GaussianInt, ((z.re : ℂ) + (z.im : ℂ) * Complex.I) = (z : ℂ) := fun z => by
+      apply Complex.ext <;> simp
+    rw [A, B, h1, gaussProd, map_prod]
+    exact Finset.prod_congr rfl fun k _ => by apply Complex.ext <;> simp
+  have hterm (k : ℕ) : ((1 : ℂ) + (k : ℂ) * Complex.I) =
+      (Real.sqrt (1 + (k : ℝ) ^ 2) : ℂ) * Complex.exp ((Real.arctan (k : ℝ) : ℂ) * Complex.I) := by
+    have hpos : (0 : ℝ) < Real.sqrt (1 + (k : ℝ) ^ 2) := Real.sqrt_pos.mpr (by positivity)
+    rw [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
+    apply Complex.ext
+    · simp only [Complex.add_re, Complex.one_re, Complex.mul_re, Complex.natCast_re,
+        Complex.I_re, Complex.natCast_im, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im,
+        mul_zero, sub_zero, add_zero, zero_mul, Real.cos_arctan]
+      field_simp [hpos.ne']
+    · simp only [Complex.add_im, Complex.one_im, Complex.mul_im, Complex.natCast_re,
+        Complex.I_im, Complex.natCast_im, Complex.I_re, Complex.ofReal_re, Complex.ofReal_im,
+        mul_zero, add_zero, zero_add, mul_one, zero_mul, Complex.add_re, Complex.mul_re,
+        sub_zero, Real.sin_arctan]
+      field_simp [hpos.ne']
+  have hprod : ((A n : ℂ) + (B n : ℂ) * Complex.I) =
+      (R : ℂ) * Complex.exp ((θ : ℂ) * Complex.I) := by
+    rw [hcast]
+    calc ∏ k ∈ Finset.Icc 1 n, ((1 : ℂ) + (k : ℂ) * Complex.I)
+        = ∏ k ∈ Finset.Icc 1 n,
+            ((Real.sqrt (1 + (k : ℝ) ^ 2) : ℂ) * Complex.exp ((Real.arctan (k : ℝ) : ℂ) * Complex.I)) :=
+          Finset.prod_congr rfl fun k _ => hterm k
+      _ = (∏ k ∈ Finset.Icc 1 n, (Real.sqrt (1 + (k : ℝ) ^ 2) : ℂ)) *
+            ∏ k ∈ Finset.Icc 1 n, Complex.exp ((Real.arctan (k : ℝ) : ℂ) * Complex.I) :=
+          Finset.prod_mul_distrib
+      _ = (R : ℂ) * Complex.exp ((θ : ℂ) * Complex.I) := by
+          rw [← Complex.exp_sum, ← Finset.sum_mul]
+          simp [R, θ]
+  have hre : (A n : ℝ) = R * Real.cos θ := by
+    simpa [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin] using
+      congr_arg Complex.re hprod
+  have him : (B n : ℝ) = R * Real.sin θ := by
+    simpa [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin] using
+      congr_arg Complex.im hprod
+  rw [x, Rat.cast_div, Rat.cast_intCast, Rat.cast_intCast, hre, him,
+    mul_div_mul_left _ _ hR.ne', Real.tan_eq_sin_div_cos]
 
 /-- $\omega_n = A_n^2 + B_n^2 = \prod_{k=1}^n (1 + k^2)$, the norm of $Z_n$. -/
 def omega (n : ℕ) : ℕ := (A n).natAbs ^ 2 + (B n).natAbs ^ 2
