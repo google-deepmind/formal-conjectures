@@ -29,13 +29,15 @@ open Cardinal SimpleGraph
 
 namespace Erdos1068
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Does every graph with chromatic number $\aleph_1$ contain a countable subgraph which is
 infinitely connected?
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/e9d5fe02a609187db84fd7e2d27c0199b09d4fd0/erdos-1068"]
 theorem erdos_1068 :
-    ∀ (V : Type) (G : SimpleGraph V), G.chromaticCardinal = ℵ_  1 →
+    ¬ ∀ (V : Type) (G : SimpleGraph V), G.chromaticCardinal = ℵ_ 1 →
       ∃ s : Set V, s.Countable ∧ InfinitelyConnected (G.induce s) := by
   sorry
 
