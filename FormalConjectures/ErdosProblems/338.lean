@@ -22,6 +22,8 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/338](https://www.erdosproblems.com/338)
+- [CYZ26] Chen, Shi-Qiang, Yang, Quan-Hui, and Zhao, Lilu, *On a Problem of Erdős and Graham
+  Related to Restricted Order*. arXiv:2611.33191 (2026).
 - [ErGr80] Erdős, P. and Graham, R., *Old and new problems and results in combinatorial number
   theory*. Monographies de L'Enseignement Mathematique (1980).
 - [ErGr80b] Erdős, P. and Graham, R. L., *On bases with an exact order*. Acta Arith. (1980),
@@ -71,17 +73,22 @@ $t$ exists. -/
 noncomputable def restrictedOrder (A : Set ℕ) : ℕ∞ :=
   ⨅ (t : ℕ) (_ : HasRestrictedOrder A t), (t : ℕ∞)
 
-def erdos_338.answer : Set ℕ → Prop := sorry
+/-- Local completeness modulo every positive integer `q`: every residue class modulo every `q > 0`
+contains a sum of distinct elements of `A`. Shown by Chen, Yang, and Zhao [CYZ26] to be necessary
+and sufficient for an asymptotic basis `A` to have a finite restricted order. -/
+def erdos_338.answer (A : Set ℕ) : Prop :=
+  ∀ q : ℕ, 0 < q → ∀ r : ℕ, ∃ S : Finset ℕ, (∀ x ∈ S, x ∈ A) ∧ (∑ x ∈ S, x) % q = r % q
 
 /--
 The restricted order of a basis $A$ is the least integer $t$ (if it exists) such that every large
 integer is the sum of at most $t$ distinct summands from $A$. What are necessary and sufficient
 conditions that this exists?
 
-A solution must fill in `Erdos338.erdos_338.answer` with the condition and prove the
-equivalence. Whether a condition is a satisfactory answer is up to human judgement.
+Chen, Yang, and Zhao [CYZ26] showed that an asymptotic basis $A$ has a finite restricted order if
+and only if it is locally complete modulo every positive integer $q$ (`Erdos338.erdos_338.answer`).
 -/
-@[category research open, question value, AMS 11]
+@[category research solved, question value, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000029&version=1"]
 theorem erdos_338 :
     ∀ A : Set ℕ, (∃ h, HasOrder A h) → ((∃ t, HasRestrictedOrder A t) ↔ erdos_338.answer A) := by
   sorry
@@ -121,7 +128,8 @@ theorem erdos_338.variants.eq_order :
 Is it true that if $A \setminus F$ is a basis for all finite sets $F$ then $A$ must have a
 restricted order?
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000029&version=1"]
 theorem erdos_338.variants.basis_after_finite_removal :
     ∀ A : Set ℕ, (∀ F : Set ℕ, F.Finite → ∃ h, HasOrder (A \ F) h) →
       ∃ t, HasRestrictedOrder A t := by
@@ -136,7 +144,8 @@ equivalent to asking that the orders of the sets $A \setminus F$ are bounded. Re
 only raise the order, so if the orders are bounded, their maximum is attained at some $F_0$, and
 $A \setminus F_0 \subseteq A$ satisfies the literal hypothesis.
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000029&version=1"]
 theorem erdos_338.variants.same_order_after_finite_removal :
     ∀ A : Set ℕ,
       (∃ h : ℕ, ∀ F : Set ℕ, F.Finite → basisOrder (A \ F) = (h : ℕ∞)) →
