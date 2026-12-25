@@ -74,18 +74,4 @@ theorem kourovka_19_17b :
       UnboundedVirtualBetti G := by
   sorry
 
-/--
-One group answers both parts [Oz26]: it is finitely presented and soluble of derived length at most
-five, the first Betti numbers of its finite index subgroups are unbounded, and none of its
-subgroups, of finite or infinite index, maps onto a non-abelian free group.
--/
-@[category research solved, AMS 20, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000037"]
-theorem kourovka_19_17.variants.one_group :
-    ∃ (G : Type) (_ : Group G), Group.IsFinitelyPresented G ∧ Subgroup.derivedSeries G 5 = ⊥ ∧
-      UnboundedVirtualBetti G ∧
-      ∀ (H : Subgroup G) (α : Type), Nontrivial α →
-        ∀ f : H →* FreeGroup α, ¬ Function.Surjective f := by
-  sorry
-
 end Kourovka.«19.17»
