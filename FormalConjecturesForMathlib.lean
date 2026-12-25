@@ -259,6 +259,7 @@ public import FormalConjecturesForMathlib.NumberTheory.PrimeGap
 public import FormalConjecturesForMathlib.NumberTheory.PrimesInAP
 public import FormalConjecturesForMathlib.NumberTheory.Primitive
 public import FormalConjecturesForMathlib.NumberTheory.PrimitivePrimeDivisor
+public import FormalConjecturesForMathlib.NumberTheory.PrimitiveSet
 public import FormalConjecturesForMathlib.NumberTheory.Refactorable
 public import FormalConjecturesForMathlib.NumberTheory.RiemannZetaZeros
 public import FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber
