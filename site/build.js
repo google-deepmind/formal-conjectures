@@ -102,10 +102,10 @@ const SOURCE_COLLECTIONS = {
   Books:               { name: 'Books',                    url: null },
   WrittenOnTheWallII:  { name: 'Written on the Wall II',   url: null },
   Kourovka:            { name: 'Kourovka Notebook',        url: 'https://arxiv.org/pdf/1401.0300' },
-  OpenQuantumProblems:   { name: 'Open Quantum Problems',    url: 'https://oqp.iqoqi.oeaw.ac.at' },
+  OpenQuantumProblems:   { name: 'Open Quantum Problems',    url: 'https://oqp.iqoqi.oeaw.ac.at/' },
   OptimizationConstants: { name: 'Optimization Constants',   url: 'https://teorth.github.io/optimizationproblems/' },
   Randomstrasse:         { name: 'Randomstrasse 101',        url: 'https://randomstrasse101.math.ethz.ch/' },
-  LittProblems:          { name: "Litt's Problems",          url: 'https://www.problemsilike.com' },
+  LittProblems:          { name: "Litt's Problems",          url: 'https://www.problemsilike.com/' },
   Other:                 { name: 'Other',                    url: null },
 };
 
