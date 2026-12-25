@@ -44,7 +44,8 @@ vertices ($12$ vertices). Every Hamiltonian path would have to contain all three
 which is impossible. Here $\lambda_{\max} = 2$ is attained by $9$ vertices, and
 $\gamma_2(\overline{G}) = 3$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000111"]
 theorem conjecture214 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected → 1 < Fintype.card α →

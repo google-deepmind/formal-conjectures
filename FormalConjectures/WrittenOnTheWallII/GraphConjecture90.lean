@@ -46,7 +46,8 @@ The claim is false. Take the vertices $0, \dots, 8$ and the edges $03, 04, 07, 0
 26, 34, 37, 38, 47, 48, 58, 78$. Here $b = 6$ and $f = 5$, while $\lambda_{\mathrm{avg}} = 14/9$, so
 $\lfloor 2^{14/9} \rfloor = 2$ and the right side is $5$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000111"]
 theorem conjecture90 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] [Nontrivial α] (G : SimpleGraph α)
       [DecidableRel G.Adj], G.Connected →
