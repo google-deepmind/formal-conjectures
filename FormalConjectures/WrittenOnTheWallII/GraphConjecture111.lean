@@ -24,7 +24,8 @@ public import FormalConjecturesUtil
 [E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
 
 The register (last updated 2 December 2026) lists this conjecture as open. A proof was submitted on
-2 December 2026 and has not been reviewed.
+2 December 2026 and has not been reviewed. It has since been formalized unconditionally in Lean 4
+via the linked Palomar entry.
 -/
 
 @[expose] public section
@@ -45,7 +46,8 @@ in the complement $\overline{G}$, $\overline{N}(S)$ is the set of vertices adjac
 $\overline{G}$ to a vertex of $S$, and $l_{\mathrm{avg}}(G)$ is the average over $v$ of the
 independence number of the subgraph of $G$ induced by the neighbourhood of $v$.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000189&version=1"]
 theorem conjecture111 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected) :
     let S := Finset.univ.filter fun v => Gᶜ.degree v = Gᶜ.maxDegree
     let NS := Finset.univ.filter fun w => ∃ v ∈ S, Gᶜ.Adj v w
