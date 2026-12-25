@@ -43,18 +43,18 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 
 /-- The **weighted degree** of `v` under the edge weighting `w`: the sum of the weights of the
 edges incident to `v`. -/
-def weightedDegree (G : SimpleGraph V) [DecidableRel G.Adj] (w : Sym2 V → ℕ) (v : V) : ℕ :=
-  ∑ e ∈ G.incidenceFinset v, w e
+abbrev weightedDegree (G : SimpleGraph V) [DecidableRel G.Adj] (w : Sym2 V → ℕ) (v : V) : ℕ :=
+  G.weightedDegree w v
 
 /-- An edge weighting `w` of `G` is **vertex-colouring** if adjacent vertices receive different
 weighted degrees. -/
-def IsVertexColouringWeighting (G : SimpleGraph V) [DecidableRel G.Adj] (w : Sym2 V → ℕ) : Prop :=
-  ∀ u v, G.Adj u v → weightedDegree G w u ≠ weightedDegree G w v
+abbrev IsVertexColouringWeighting (G : SimpleGraph V) [DecidableRel G.Adj] (w : Sym2 V → ℕ) : Prop :=
+  G.IsVertexColouringWeighting w
 
 /-- `G` has **no isolated edge**: no edge has both endpoints of degree `1` (equivalently, no
 connected component is a single edge). -/
-def NoIsolatedEdge (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
-  ∀ u v, G.Adj u v → 2 ≤ G.degree u ∨ 2 ≤ G.degree v
+abbrev NoIsolatedEdge (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
+  G.NoIsolatedEdge
 
 /--
 **The 1-2-3 conjecture (Karoński–Łuczak–Thomason 2004), proved by Keusch (2024).**
@@ -107,22 +107,8 @@ weight of the unique edge as their weighted degree.
 -/
 @[category research solved, AMS 5]
 theorem one_two_three_conjecture.variants.isolated_edge_necessary :
-    ¬ ∃ w : Sym2 (Fin 2) → ℕ, IsVertexColouringWeighting (completeGraph (Fin 2)) w := by
-  rintro ⟨w, hw⟩
-  refine hw 0 1 (by decide) ?_
-  have h : ∀ v : Fin 2, (completeGraph (Fin 2)).incidenceFinset v = {s(0, 1)} := by
-    intro v
-    ext e
-    rw [mem_incidenceFinset, Finset.mem_singleton]
-    refine ⟨fun ⟨he, hv⟩ => ?_, fun he => ?_⟩
-    · induction e with
-      | h a b =>
-        rw [mem_edgeSet, completeGraph_eq_top, top_adj] at he
-        fin_cases a <;> fin_cases b <;> first | exact absurd rfl he | rfl | exact Sym2.eq_swap
-    · subst he
-      refine ⟨by rw [mem_edgeSet, completeGraph_eq_top, top_adj]; decide, ?_⟩
-      fin_cases v <;> simp
-  simp only [weightedDegree, h, Finset.sum_singleton]
+    ¬ ∃ w : Sym2 (Fin 2) → ℕ, IsVertexColouringWeighting (completeGraph (Fin 2)) w :=
+  fun ⟨w, hw⟩ => SimpleGraph.not_isVertexColouringWeighting_completeGraph_two w hw
 
 /--
 **Weights $\{1, 2\}$ do not suffice: the triangle.**
@@ -148,7 +134,7 @@ theorem one_two_three_conjecture.variants.two_weights_insufficient :
   have d01 := hcol 0 1 (by decide)
   have d02 := hcol 0 2 (by decide)
   have d12 := hcol 1 2 (by decide)
-  simp only [weightedDegree, h0, h1, h2, Finset.sum_pair (by decide : s((0 : Fin 3), 1) ≠ s(0, 2)),
+  simp only [SimpleGraph.weightedDegree, h0, h1, h2, Finset.sum_pair (by decide : s((0 : Fin 3), 1) ≠ s(0, 2)),
     Finset.sum_pair (by decide : s((0 : Fin 3), 1) ≠ s(1, 2)),
     Finset.sum_pair (by decide : s((0 : Fin 3), 2) ≠ s(1, 2))] at d01 d02 d12
   omega
