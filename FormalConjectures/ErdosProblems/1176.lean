@@ -28,7 +28,7 @@ public import FormalConjecturesUtil
   simultaneous chromatic number at $\aleph_1$](https://hexagonmath.org/pdf/2611.00585v1).
 - [Ru26] Juan Rusakiewicz Serna, [A set forcing for the failure of simultaneous chromatic
   number at $\aleph_1$](https://github.com/jrusakie/erdos-1176/blob/b2f0c45ffa9ea683544ee1d1499414377af904cd/1176.pdf), research draft III-C3c (2026).
-- [Lean formalization of the independence result](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000081&version=1)
+- [Lean formalization of the independence result](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000081&version=2)
 -/
 
 @[expose] public section
