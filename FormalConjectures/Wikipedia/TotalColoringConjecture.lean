@@ -110,9 +110,7 @@ private theorem isTotalColoring_completeColor {m n : ℕ} (hm : Odd m) (hn : n �
 The total chromatic number of $K_n$ is $n$ for odd $n$ and $n + 1$ for even $n$ (see [Yap96]),
 so in particular the conjecture holds for complete graphs.
 -/
-@[category research solved, AMS 5,
-  formal_proof using lean4 at
-    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000052"]
+@[category research solved, AMS 5]
 theorem total_coloring_conjecture.variants.complete_graph (n : ℕ) :
     (completeGraph (Fin n)).totalChromaticNumber ≤ (completeGraph (Fin n)).maxDegree + 2 := by
   have hc := isTotalColoring_completeColor (m := 2 * (n / 2) + 1) (n := n)
