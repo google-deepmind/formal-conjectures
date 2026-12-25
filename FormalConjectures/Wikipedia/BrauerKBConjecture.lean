@@ -53,57 +53,7 @@ criterion and defect groups via Brauer's defect-class characterization (Isaacs 1
 
 namespace BrauerKBConjecture
 
-/-- Subring of algebraic integers inside $\mathbb{C}$. -/
-def AlgIntRing : Subring ℂ := (integralClosure ℤ ℂ).toSubring
-
-/-- Membership $z \in R_{\mathfrak{P}}$ in the localization of `AlgIntRing` at an ideal
-$\mathfrak{P}$. -/
-def InLocalRing (P : Ideal AlgIntRing) (z : ℂ) : Prop :=
-  ∃ a b : AlgIntRing, b ∉ P ∧ z * (b : ℂ) = (a : ℂ)
-
-/-- Membership $z \in \mathfrak{P} R_{\mathfrak{P}}$ in the maximal ideal of the localized ring. -/
-def InLocalMaxIdeal (P : Ideal AlgIntRing) (z : ℂ) : Prop :=
-  ∃ a b : AlgIntRing, a ∈ P ∧ b ∉ P ∧ z * (b : ℂ) = (a : ℂ)
-
-/-- Predicate that $\chi : G \to \mathbb{C}$ is the character of a finite-dimensional irreducible
-complex representation of $G$. -/
-def IsIrrCharacter (G : Type*) [Group G] [Fintype G] (χ : G → ℂ) : Prop :=
-  ∃ (d : ℕ) (ρ : Representation ℂ G (Fin d → ℂ)),
-    Representation.IsIrreducible ρ ∧ χ = ρ.character
-
-open scoped Classical in
-/-- Group-algebra coefficient at $g \in G$ of the central idempotent
-$e_B = \sum_{\chi \in B} e_\chi$. -/
-noncomputable def blockIdempotentCoeff {G : Type*} [Group G] [Fintype G]
-    (B : Finset (G → ℂ)) (g : G) : ℂ :=
-  (Fintype.card G : ℂ)⁻¹ * ∑ χ ∈ B, χ 1 * χ g⁻¹
-
-open scoped Classical in
-/-- Central character value $\omega_\chi(\hat{x}) = |\operatorname{cl}_G(x)| \chi(x) / \chi(1)$. -/
-noncomputable def centralCharVal {G : Type*} [Group G] [Fintype G]
-    (χ : G → ℂ) (x : G) : ℂ :=
-  ((Finset.univ.filter (fun g : G => IsConj x g)).card : ℂ) * χ x / χ 1
-
-/-- Osima's characterization (Isaacs 1976, Theorem 15.27) of a $p$-block
-$B \subseteq \operatorname{Irr}(G)$ relative to a maximal ideal $\mathfrak{P}$ of `AlgIntRing`
-containing $p$. -/
-def IsPBlock {G : Type*} [Group G] [Fintype G]
-    (p : ℕ) (P : Ideal AlgIntRing) (B : Finset (G → ℂ)) : Prop :=
-  p.Prime ∧ P.IsMaximal ∧ (p : AlgIntRing) ∈ P ∧ B.Nonempty ∧
-    (∀ χ ∈ B, IsIrrCharacter G χ) ∧
-    (∀ g : G, InLocalRing P (blockIdempotentCoeff B g)) ∧
-    ∀ B' ⊂ B, B'.Nonempty → ∃ g : G, ¬ InLocalRing P (blockIdempotentCoeff B' g)
-
-/-- Brauer's defect-class characterization (Isaacs 1976, Definition 15.35) of a defect subgroup
-$D \le G$ of a $p$-block $B$: $D$ is a Sylow $p$-subgroup of $C_G(x)$ for an element $x \in G$ whose
-conjugacy class is a defect class for $B$. -/
-def IsDefectGroup {G : Type*} [Group G] [Fintype G]
-    (p : ℕ) (P : Ideal AlgIntRing) (B : Finset (G → ℂ)) (D : Subgroup G) : Prop :=
-  IsPGroup p D ∧ ∃ x : G,
-    ¬ InLocalMaxIdeal P (blockIdempotentCoeff B x) ∧
-    (∃ χ ∈ B, ¬ InLocalMaxIdeal P (centralCharVal χ x)) ∧
-    D ≤ Subgroup.centralizer {x} ∧
-    ∀ Q : Subgroup G, IsPGroup p Q → D ≤ Q → Q ≤ Subgroup.centralizer {x} → Q = D
+open PBlock
 
 /-- An empty set of characters is never a $p$-block. -/
 @[category test, AMS 20]
