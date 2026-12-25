@@ -16,7 +16,6 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
-public import FormalConjectures.Millennium.RiemannHypothesis
 
 /-!
 # Chowla's Conjecture on Correlations of the Liouville Function
@@ -59,16 +58,10 @@ $f(x) = \prod_{i < k} (x + h_i)$ of Chowla's polynomial conjecture [Ch65]. The h
 excludes the empty product $1$, and injectivity excludes repeated factors $\lambda(n + h)^2 = 1$.
 
 This follows from Vojdanovski [Vo26, Theorem 1] with $a_i = 1$, $b_i = h_i$ and $c(n) = 1$.
-Lean Pool gives an [unconditional proof of this indexed statement](https://github.com/LeanPool/lean-pool/blob/9504d6adfaeb62ecc14af523c53a188f58b55bd3/LeanPool/OrdinaryChowla/Main.lean#L47-L58).
-
-The version registered with Palomar assumes Dirichlet GRH, which places every nontrivial zero
-of a primitive Dirichlet $L$-function on the line $\operatorname{Re}(s) = 1/2$.
-Lean Pool [derives both prime estimates](https://github.com/LeanPool/lean-pool/blob/9504d6adfaeb62ecc14af523c53a188f58b55bd3/LeanPool/OrdinaryChowla/Correlations.lean#L18-L31)
-from its [nonvanishing theorem to the right of that line](https://github.com/LeanPool/lean-pool/blob/9504d6adfaeb62ecc14af523c53a188f58b55bd3/LeanPool/GeneralizedRiemannHypothesis/Main.lean#L24-L25). -/
-@[category research solved, AMS 11,
-  conditional formal_proof using lean4 at
-    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000089&version=1"
-    assuming GRH.generalized_riemann_hypothesis]
+The unconditional Lean theorem `OrdinaryChowla.shifts` applies to the finite set of values of
+$h$. Injectivity lets us index its product by $i < k$. -/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000089&version=2"]
 theorem chowla_liouville_conjecture (k : ℕ) (hk : 1 ≤ k) (h : Fin k → ℕ)
     (hh : Function.Injective h) :
     Filter.Tendsto
