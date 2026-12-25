@@ -67,14 +67,18 @@ theorem c6a_upper_bound : C6a ≤ 1 / 2 := by
 theorem c6a_upper_bound_improved : C6a < 1 / 2 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- The first lower bound, $(3 - \sqrt 5) / 2$, proved independently in [AHS2022], [CL2022] and
 [S2022]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Constant6a_UnionClosed/Bridge_Constant6a.lean#L87"]
 theorem c6a_lower_bound_first : (3 - Real.sqrt 5) / 2 ≤ C6a := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- An intermediate lower bound, proved in [C2022] and [Y2022]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Constant6a_UnionClosed/Bridge_Constant6a.lean#L79"]
 theorem c6a_lower_bound_intermediate : 0.38234 ≤ C6a := by
   sorry
 
