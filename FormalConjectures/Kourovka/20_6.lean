@@ -28,8 +28,10 @@ Gruenberg--Kegel graph: distinct primes $p$ and $q$ are adjacent when the group 
 order $pq$.
 
 The inclusion of the prime graph of $G$ into the prime graph of $V(\mathbb{Z} G)$ is elementary.
-The two graphs have the same vertices, since every torsion unit of $\mathbb{Z} G$ has the same
-order as some element of $G$, so only the edges remain to be compared.
+The two graphs have the same vertices: by Cohn and Livingstone (1965), the order of a torsion
+unit of $\mathbb{Z} G$ divides the exponent of $G$, so by Cauchy's theorem the primes occurring as
+orders of torsion units are exactly those occurring as orders of elements of $G$. Thus only the
+edges remain to be compared.
 The reverse inclusion is open. The question is Kourovka Notebook Problem 20.6. It reduces to
 almost simple groups. After the first Zassenhaus conjecture was disproved, it remains a central
 question on torsion units of integral group rings.
