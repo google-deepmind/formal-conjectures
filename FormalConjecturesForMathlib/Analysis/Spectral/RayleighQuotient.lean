@@ -20,6 +20,7 @@ public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
@@ -145,5 +146,25 @@ theorem rayleighQuotient_smul (Ω : Set (EuclideanSpace ℝ (Fin d))) {c : ℝ} 
     rw [hfun, integral_const_mul]
   unfold rayleighQuotient
   rw [hnum, hden, mul_div_mul_left _ _ (pow_ne_zero 2 hc)]
+
+/-- A set $\Omega \subseteq \mathbb{R}^d$ has a **Lipschitz boundary** if around every boundary
+point $x \in \partial \Omega$ there is an open ball $B(x, r)$, an orthogonal transformation $T$,
+a coordinate direction $i$, and a Lipschitz function $\varphi$ depending only on the remaining
+$d - 1$ coordinates such that $\Omega \cap B(x, r)$ is the strict epigraph of $\varphi$ in the
+rotated coordinates. -/
+def HasLipschitzBoundary (Ω : Set (EuclideanSpace ℝ (Fin d))) : Prop :=
+  ∀ x ∈ frontier Ω, ∃ (r : ℝ) (_ : 0 < r)
+    (T : EuclideanSpace ℝ (Fin d) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d))
+    (i : Fin d) (φ : EuclideanSpace ℝ (Fin d) → ℝ),
+    (∃ K : NNReal, LipschitzWith K φ) ∧
+    (∀ y z, (∀ j ≠ i, y j = z j) → φ y = φ z) ∧
+    ∀ p ∈ Metric.ball x r, p ∈ Ω ↔ φ (T (p - x)) < T (p - x) i
+
+/-- The first nonzero Neumann eigenvalue $\mu_2(\Omega)$ of a bounded open set
+$\Omega \subseteq \mathbb{R}^d$, defined as the infimum of the Rayleigh quotient over smooth
+functions with zero mean on $\Omega$ that are not almost everywhere zero on $\Omega$. -/
+noncomputable def secondNeumannEigenvalue (Ω : Set (EuclideanSpace ℝ (Fin d))) : ℝ :=
+  sInf {q | ∃ f : EuclideanSpace ℝ (Fin d) → ℝ, ContDiff ℝ (⊤ : ℕ∞) f ∧ ∫ x in Ω, f x = 0 ∧
+    ¬ (f =ᵐ[volume.restrict Ω] 0) ∧ q = rayleighQuotient Ω f}
 
 end Spectral
