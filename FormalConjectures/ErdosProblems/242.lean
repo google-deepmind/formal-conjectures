@@ -76,7 +76,8 @@ $a, c, d \geq 1$, or $p \equiv -(4c^2d + 1)/k \pmod{4cd}$ for some $c, d, k \geq
 $k \mid 4c^2d + 1$. Since $c$ is invertible modulo $4acd - 1$, the first condition says
 $4acd - 1 \mid cp + a$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000088"]
 theorem erdos_242.variants.bloom_elsholtz :
     (∀ n : ℕ, 2 < n → ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
       (4 / n : ℚ) = 1 / x + 1 / y + 1 / z) ↔
