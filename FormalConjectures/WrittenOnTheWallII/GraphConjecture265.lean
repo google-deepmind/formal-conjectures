@@ -44,7 +44,9 @@ average of the positive distances $\mathrm{dist}(b, v)$ with $b \in B$ and $v \i
 The claim is false already for the path $P_3$: $\gamma_t(P_3) = 2$, while $B$ is the two end
 vertices, $\mathrm{dist}_{\mathrm{avg}}(B, V) = 3/2$, and the right side is $3$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000053"]
 theorem conjecture265 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected → 2 ≤ Fintype.card α → G.minDegree ≤ 3 →

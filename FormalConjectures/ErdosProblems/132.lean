@@ -105,7 +105,53 @@ and the long diagonal is the only distance of multiplicity at most $4$.
 @[category research solved, AMS 52]
 theorem erdos_132.variants.four_points :
     ∃ P : Finset ℝ², P.card = 4 ∧ (lowMultiplicityDistances P).ncard < 2 := by
-  sorry
+  classical
+  let p : Fin 4 → ℝ² := ![!₂[0, 0], !₂[2, 0], !₂[1, √3], !₂[1, -√3]]
+  have hd : ∀ i j, i ≠ j → dist (p i) (p j) =
+      if ({i, j} : Finset (Fin 4)) = {2, 3} then 2 * √3 else 2 := by
+    intro i j hij
+    have h4 : √4 = 2 := by norm_num
+    fin_cases i <;> fin_cases j <;>
+      simp_all +decide [p, EuclideanSpace.dist_eq, Fin.sum_univ_two, Real.dist_eq]
+    all_goals first
+      | (norm_num [h4]; done)
+      | (rw [Real.sqrt_sq_eq_abs, abs_of_neg (by linarith [Real.sqrt_pos.2 three_pos])]; ring)
+      | ring
+  have hp : Function.Injective p := by
+    intro i j h
+    by_contra hij
+    have := hd i j hij
+    rw [h, dist_self] at this
+    split_ifs at this <;> linarith [Real.sqrt_pos.2 three_pos]
+  set P := Finset.univ.image p
+  have hP : P.card = 4 := by rw [Finset.card_image_of_injective _ hp]; rfl
+  have hoff : P.offDiag = Finset.univ.offDiag.image (Prod.map p p) := by
+    ext ⟨a, b⟩
+    simp [P, Prod.exists, Prod.map]
+    grind only [hp.eq_iff]
+  refine ⟨P, hP, ?_⟩
+  suffices hsub : lowMultiplicityDistances P ⊆ {2 * √3} by
+    exact lt_of_le_of_lt (Set.ncard_le_ncard hsub) (by simp)
+  rintro d ⟨hpos, hle⟩
+  by_contra hne
+  -- Excluding the long diagonal leaves ten ordered pairs, all at distance 2.
+  have hmult : distanceMultiplicity P d = if 2 = d then 5 else 0 := by
+    rw [distanceMultiplicity, hoff, Finset.filter_image,
+      Finset.card_image_of_injective _ (hp.prodMap hp)]
+    have hdist : ∀ q ∈ (Finset.univ : Finset (Fin 4)).offDiag,
+        dist (p q.1) (p q.2) = d ↔ ({q.1, q.2} : Finset (Fin 4)) ≠ {2, 3} ∧ 2 = d := by
+      intro q hq
+      rw [hd q.1 q.2 (Finset.mem_offDiag.mp hq).2.2]
+      split_ifs <;> tauto
+    simp only [Prod.map_fst, Prod.map_snd]
+    rw [Finset.filter_congr hdist]
+    split_ifs with h
+    · simp only [h, and_true]
+      decide
+    · simp [h]
+  rw [hmult] at hpos hle
+  rw [hP] at hle
+  split_ifs at hpos hle <;> omega
 
 /--
 Erdős and Fishburn [ErFi95] proved that there are at least two distances occurring at least

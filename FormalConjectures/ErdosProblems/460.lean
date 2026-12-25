@@ -88,6 +88,71 @@ reciprocal sum tend to infinity as $n\to\infty$? -/
 @[category research open, AMS 11, question]
 theorem erdos_460.variants.erdos_graham : Filter.Tendsto (totalSum false) Filter.atTop Filter.atTop := by sorry
 
+/-- In the formulation of [ErGr80] without the zero test, does the sum over
+$0 < a_i < n$ for which some prime $p \leq a_i$ divides $n-a_i$ tend to infinity? -/
+@[category research open, AMS 11, question]
+theorem erdos_460.variants.erdos_graham_proper :
+    Filter.Tendsto (properSum false) Filter.atTop Filter.atTop := by
+  sorry
+
+/-- Both scans select every rough candidate. A common prime divisor of $n-a$
+and $n-b$ for an earlier $b$ would divide $a-b$, hence be at most $a$. -/
+@[category API, AMS 11]
+theorem mem_greedyPrefix_of_rough (includeZero : Bool) {n a t : ℕ}
+    (ha : 0 < a) (han : a < n) (hr : Rough n a) (hat : a ≤ t) :
+    a ∈ greedyPrefix includeZero n t := by
+  have bound : ∀ u : ℕ, ∀ b ∈ greedyPrefix includeZero n u, b ≤ u := by
+    intro u
+    induction u with
+    | zero =>
+      intro b hb
+      cases includeZero <;> simp [greedyPrefix] at hb
+      omega
+    | succ u ih =>
+      intro b hb
+      simp only [greedyPrefix] at hb
+      split at hb
+      · rcases Finset.mem_insert.mp hb with rfl | h
+        · exact le_rfl
+        · exact Nat.le_succ_of_le (ih b h)
+      · exact Nat.le_succ_of_le (ih b hb)
+  induction t with
+  | zero => omega
+  | succ t ih =>
+    simp only [greedyPrefix]
+    split
+    · apply Finset.mem_insert.mpr
+      by_cases he : a = t + 1
+      · exact Or.inl he
+      · exact Or.inr (ih (by omega))
+    · rename_i h
+      by_cases he : a = t + 1
+      · subst a
+        exfalso
+        apply h
+        right
+        intro b hb
+        have hbt := bound t b hb
+        rw [Nat.coprime_iff_gcd_eq_one]
+        by_contra hne
+        obtain ⟨p, hp, hd⟩ := Nat.exists_prime_and_dvd hne
+        have h₁ := dvd_trans hd (Nat.gcd_dvd_left _ _)
+        have h₂ := dvd_trans hd (Nat.gcd_dvd_right _ _)
+        have hle := Nat.le_of_dvd (by omega) (Nat.dvd_sub h₂ h₁)
+        exact hr ⟨p, hp, by omega, h₁⟩
+      · exact ih (by omega)
+
+/-- The complementary subsum in [ErGr80] is exactly the sum in part (iii). -/
+@[category API, AMS 11]
+theorem roughSum_eq (n : ℕ) : roughSum false n = roughSum true n := by
+  classical
+  unfold roughSum
+  refine Finset.sum_congr ?_ fun _ _ => rfl
+  ext a
+  simp only [selected, Finset.mem_filter]
+  constructor <;> rintro ⟨⟨_, ha, han⟩, hr⟩ <;>
+    exact ⟨⟨mem_greedyPrefix_of_rough _ ha han hr (by omega), ha, han⟩, hr⟩
+
 /-- At $n=6$, testing against zero selects only $1$ and $5$. -/
 @[category test, AMS 11]
 theorem selected_six : selected true 6 = {1, 5} := by decide
