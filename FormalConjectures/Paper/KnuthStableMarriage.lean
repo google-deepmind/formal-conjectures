@@ -66,6 +66,16 @@ theorem not_isCyclic_identical_two : ¬ IsCyclic (fun _ ↦ Equiv.refl (Fin 2)) 
 /--
 Knuth asks whether the expected number of proposals is always at least $(n+1)H_n-n$.
 The lower bound is attained when all women have the same ranking of men.
+
+[Han Wu's proof](https://github.com/mimaowang/knuth-minimum-proposals) adds a woman who rejects
+every proposal. Her position on each man's list is chosen independently and uniformly at random.
+Let $S$ be the set of men who propose to her. Let $D$ count the men in $S$ whose eventual partners
+receive no other proposals. The original expected proposal count minus Knuth's bound equals
+$(n+1)(\Pr(S \ne \varnothing) - \mathbb{E}[D])$.
+
+The proof groups outcomes by the number of rejections each man receives, including those from
+the extra woman. Within each group, inclusion-exclusion on the rejection graph yields a signed
+count of directed forests. The forest terms regroup into a sum of nonnegative determinants.
 -/
 @[category research solved, question, AMS 5 60 91, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000077&version=1"]
