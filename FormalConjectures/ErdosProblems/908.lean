@@ -68,6 +68,27 @@ theorem erdos_908.variants.continuous :
     ¬ ∀ f : ℝ → ℝ, (∀ h : ℝ, 0 < h → AEMeasurable fun x ↦ f (x + h) - f x) →
       ∃ g a r : ℝ → ℝ, Continuous g ∧ (∀ x y, a (x + y) = a x + a y) ∧
         (∀ h : ℝ, ∀ᵐ x, r (x + h) - r x = 0) ∧ f = g + a + r := by
-  sorry
+  intro H
+  obtain ⟨g, a, r, hg, ha, hr, hf⟩ := H ((Set.Icc 0 1).indicator fun _ ↦ 1) fun h _ ↦
+    (((measurable_const.indicator measurableSet_Icc).comp (measurable_add_const h)).sub
+      (measurable_const.indicator measurableSet_Icc)).aemeasurable
+  have hG : ∀ᵐ x : ℝ, g (x + 1 / 2) - g x =
+      (Set.Icc 0 1).indicator (fun _ ↦ 1) (x + 1 / 2) -
+        (Set.Icc 0 1).indicator (fun _ ↦ 1) x - a (1 / 2) := by
+    filter_upwards [hr (1 / 2)] with x hx
+    simp only [hf, Pi.add_apply, ha]
+    linarith
+  have hc : Continuous fun x ↦ g (x + 1 / 2) - g x := by fun_prop
+  -- The continuous function `g (x + 1 / 2) - g x` takes two different values at `0`.
+  have h1 := Measure.eqOn_Ioc_of_ae_eq (μ := volume) (a := -1 / 2) (b := 0)
+    (g := fun _ ↦ 1 - a (1 / 2)) (by
+      filter_upwards [ae_restrict_of_ae hG, ae_restrict_mem measurableSet_Ioc,
+        Measure.ae_ne _ 0] with x hx h h0
+      grind [Set.indicator_apply]) hc.continuousOn continuousOn_const
+  have h2 := Measure.eqOn_Ico_of_ae_eq (μ := volume) (a := 0) (b := 1 / 2)
+    (g := fun _ ↦ -a (1 / 2)) (by
+      filter_upwards [ae_restrict_of_ae hG, ae_restrict_mem measurableSet_Ico] with x hx h
+      grind [Set.indicator_apply]) hc.continuousOn continuousOn_const
+  linarith [h1 (x := 0) (by norm_num), h2 (x := 0) (by norm_num)]
 
 end Erdos908
