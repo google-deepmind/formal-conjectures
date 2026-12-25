@@ -20,7 +20,14 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 936
 
-*Reference:* [erdosproblems.com/936](https://www.erdosproblems.com/936)
+*References:*
+- [erdosproblems.com/936](https://www.erdosproblems.com/936)
+- [Cr20] P. A. CrowdMath, *Applications of the abc conjecture to powerful numbers*,
+  [arXiv:2005.07321](https://arxiv.org/abs/2005.07321) (2020).
+- [CuPa16] D. Cushing and J. E. Pascoe, *Powerful numbers and the ABC-conjecture*,
+  [arXiv:1611.01192](https://arxiv.org/abs/1611.01192) (2016).
+- [Ke26] S. Kearney, [Erdős 936 in Lean](https://github.com/steven-khimba/open-math-agents/releases/tag/erdos936-v1.0.0)
+  (2026).
 -/
 
 @[expose] public section
@@ -34,26 +41,53 @@ The predicate that `a n` is only powerful for finitely many `n`.
 -/
 def EventuallyNotPowerful (a : ℕ → ℕ) : Prop := atTop.Eventually (fun n => ¬ (a n).Powerful)
 
-/-- Is $2^n + 1$ powerful for finitely many $n$? -/
-@[category research open, question, AMS 11]
+/--
+Is $2^n + 1$ powerful for finitely many $n$?
+
+Yes. CrowdMath [Cr20, Theorem 2.3] proved this assuming the abc conjecture.
+Kearney [Ke26] and the linked formal proof give independent Lean proofs
+using the formalized abc theorem.
+-/
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000095&version=1"]
 theorem erdos_936.variants.two_pow_add_one :
    EventuallyNotPowerful (2 ^ · + 1) := by
   sorry
 
-/-- Is $2^n - 1$ powerful for finitely many $n$? -/
-@[category research open, question, AMS 11]
+/--
+Is $2^n - 1$ powerful for finitely many $n$?
+
+Yes. Kearney [Ke26] and the linked formal proof give independent Lean proofs
+using the formalized abc theorem.
+-/
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000095&version=1"]
 theorem erdos_936.variants.two_pow_sub_one :
    EventuallyNotPowerful (2 ^ · - 1) := by
   sorry
 
-/-- Is $n! + 1$ powerful for finitely many $n$? -/
-@[category research open, question, AMS 11]
+/--
+Is $n! + 1$ powerful for finitely many $n$?
+
+Yes. Cushing and Pascoe [CuPa16, Theorem 4.1] proved this assuming the abc conjecture.
+Kearney [Ke26] and the linked formal proof give independent Lean proofs
+using the formalized abc theorem.
+-/
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000095&version=1"]
 theorem erdos_936.variants.factorial_add_one :
    EventuallyNotPowerful (·! + 1) := by
   sorry
 
-/-- Is $n! - 1$ powerful for finitely many $n$? -/
-@[category research open, question, AMS 11]
+/--
+Is $n! - 1$ powerful for finitely many $n$?
+
+Yes. Cushing and Pascoe [CuPa16, Theorem 4.1] proved this assuming the abc conjecture.
+Kearney [Ke26] and the linked formal proof give independent Lean proofs
+using the formalized abc theorem.
+-/
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000095&version=1"]
 theorem erdos_936.variants.factorial_sub_one :
    EventuallyNotPowerful (·! - 1) := by
   sorry
