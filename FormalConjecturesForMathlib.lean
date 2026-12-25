@@ -235,6 +235,7 @@ public import FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacq
 public import FormalConjecturesForMathlib.NumberTheory.BeurlingPrimes
 public import FormalConjecturesForMathlib.NumberTheory.Carmichael
 public import FormalConjecturesForMathlib.NumberTheory.CoveringSystem
+public import FormalConjecturesForMathlib.NumberTheory.Dickman
 public import FormalConjecturesForMathlib.NumberTheory.DiophantineApproximation.ZNumber
 public import FormalConjecturesForMathlib.NumberTheory.DirichletCharacter.Basic
 public import FormalConjecturesForMathlib.NumberTheory.Divisors
@@ -259,6 +260,7 @@ public import FormalConjecturesForMathlib.NumberTheory.PrimitivePrimeDivisor
 public import FormalConjecturesForMathlib.NumberTheory.Refactorable
 public import FormalConjecturesForMathlib.NumberTheory.RiemannZetaZeros
 public import FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber
+public import FormalConjecturesForMathlib.NumberTheory.SievedSet
 public import FormalConjecturesForMathlib.NumberTheory.SmoothScale
 public import FormalConjecturesForMathlib.NumberTheory.UnitFractionGap
 public import FormalConjecturesForMathlib.NumberTheory.Untouchable
