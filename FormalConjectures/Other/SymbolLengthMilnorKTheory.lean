@@ -179,6 +179,7 @@ theorem symbol_length_problem.variants.degree_two (m : ℕ) (hm : 1 ≤ m) (p t 
     t * (p ^ (m - 1) - 1) ∈ symbolLengthBounds (MvRatFunc (Fin m) ℂ) (p ^ t) 2 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The matching lower bound in degree $2$ [BecherHoffmann2004, Proposition 4.5], by an argument going
 back to Nakayama: for distinct monic irreducibles $f_1, \dots, f_{m-1}$ in $\mathbb{C}[x_1]$ the
@@ -186,7 +187,8 @@ tensor product of the symbol algebras $(f_i, x_{i+1})_p$ is a division algebra o
 $\mathbb{C}(x_1, \dots, x_m)$, so no $k < m - 1$ bounds the symbol length of
 $K^M_2(\mathbb{C}(x_1, \dots, x_m))/p$.
 -/
-@[category research solved, AMS 12 16 19]
+@[category research solved, AMS 12 16 19, formal_proof using lean4 at
+  "https://github.com/miraleung/formal-conjectures-proofs/blob/fb1007d5dd0c02d8f15a3d2c41fe284d9e80202f/symbol-length-milnor-k-degree-two-ge/Solution.lean"]
 theorem symbol_length_problem.variants.degree_two_ge (m : ℕ) (hm : 1 ≤ m) (p : ℕ)
     (hp : p.Prime) :
     ∀ k ∈ symbolLengthBounds (MvRatFunc (Fin m) ℂ) p 2, m - 1 ≤ k := by
