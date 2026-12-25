@@ -107,6 +107,28 @@ theorem Hilbert17thProblemHomogenousPoly_zero_right (n : ℕ) :
     simpa [constantCoeff] using hf₀ 0]
   simpa using hfd
 
+/-- In one variable, every nonnegative homogeneous form of even degree is a single square. -/
+@[category textbook, AMS 12]
+theorem Hilbert17thProblemHomogenousPoly_one_left (d : ℕ) :
+    Hilbert17thProblemHomogenousPoly 1 d := by
+  intro f hf hnonneg
+  let c := f.coeff (Finsupp.single 0 (2 * d))
+  have hform : f = monomial (Finsupp.single 0 (2 * d)) c := by
+    ext s
+    by_cases hs : s = Finsupp.single 0 (2 * d)
+    · subst s
+      simp [c]
+    · rw [coeff_monomial, if_neg (Ne.symm hs), hf.coeff_eq_zero]
+      intro hd
+      have he : s = Finsupp.single 0 (s 0) := by simpa using Finsupp.unique_single s
+      rw [he, Finsupp.degree_single] at hd
+      exact hs (hd ▸ he)
+  have hpos : 0 ≤ c := by
+    simpa [hform, eval_monomial, Finsupp.prod] using hnonneg (fun _ => 1)
+  refine ⟨1, fun _ => C (Real.sqrt c) * X 0 ^ d, ?_⟩
+  simp only [Fin.sum_univ_one, mul_pow, ← map_pow, Real.sq_sqrt hpos, ← pow_mul]
+  rw [hform, mul_comm d 2, X_pow_eq_monomial, C_mul_monomial, mul_one]
+
 /--
 Hilbert's 17th problem for homogeneous polynomials: characterization of dimensions and degrees
 where non-negative polynomials are sums of squares of polynomials.
