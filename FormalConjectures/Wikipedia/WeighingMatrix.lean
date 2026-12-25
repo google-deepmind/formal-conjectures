@@ -103,7 +103,8 @@ theorem weighing_matrix_conjecture (m w : ℕ) (hm : 1 ≤ m) (hw : w ≤ 4 * m)
 for every fixed weight $w$, a weighing matrix $W(4m, w)$ exists for all sufficiently large multiples
 $4m$.
 -/
-@[category research solved, AMS 5 15]
+@[category research solved, AMS 5 15, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000125"]
 theorem weighing_matrix_conjecture.variants.asymptotic (w : ℕ) :
     ∀ᶠ m in Filter.atTop, ∃ W, IsWeighingMatrix (n := 4 * m) w W := by
   sorry
