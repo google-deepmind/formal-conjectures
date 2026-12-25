@@ -43,7 +43,9 @@ is a set of $\leq n^{1/2}$ vertices containing $\gg n^{1/2}\log n$ edges.
 Proved by Alon [Al96b].
 -/
 @[category research solved, question, AMS 5, formal_proof using lean4 at
-  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos801.lean#L1841"]
+  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos801.lean#L1841",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000261"]
 theorem erdos_801 : ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,
     ∀ G : SimpleGraph (Fin n), (G.indepNum : ℝ) ≤ √n →
       ∃ S : Finset (Fin n), (S.card : ℝ) ≤ √n ∧
