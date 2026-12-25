@@ -30,6 +30,8 @@ public import FormalConjecturesUtil
   Bordeaux 3 (1991), 55-72. [Numdam](https://www.numdam.org/item/JTNB_1991__3_1_55_0/)
 - [DeFr99] Deshouillers, J.-M. and Freiman, G. A., *On an additive problem of Erdős and Straus,
   2*. Astérisque 258 (1999), 141-148. [Numdam](https://www.numdam.org/item/AST_1999__258__141_0/)
+- [HHKK26] Howe, Huffman, Kohlmeyer and Kruer, preprint (2026).
+  [hexagonmath.org/2611.00581v1](https://hexagonmath.org/2611.00581v1)
 
 The finite version of this problem is [erdosproblems.com/874](https://www.erdosproblems.com/874).
 -/
@@ -74,7 +76,7 @@ theorem rSums_one (A : Set ℕ) : rSums A 1 = A := by
   · intro hs
     exact ⟨{s}, by simpa using hs, by simp, by simp⟩
 
-def erdos_875.answer : Set ℝ := sorry
+def erdos_875.answer : Set ℝ := Set.Ici ((5 + Real.sqrt 17) / 2)
 
 /--
 Let $A=\{a_1<a_2<\cdots\}\subset \mathbb{N}$ be an infinite set such that the sets
@@ -88,8 +90,12 @@ last question: the set of such $c$ is `erdos_875.answer`. The bound is required 
 since otherwise the first few $n$ would constrain the answer. The first two questions are not
 formalised separately. Erdős also writes that it is not completely trivial to find such a sequence
 with $a_{n+1}/a_n\to 1$ (not formalised).
+
+Howe, Huffman, Kohlmeyer and Kruer [HHKK26, Theorem 1.1] proved that this is possible if and only
+if $c\geq \frac{5+\sqrt{17}}{2}$. A Lean 4 formalisation of this answer, by ChanTinPing, is at
+[github.com/ChanTinPing/Erdos_875_Lean](https://github.com/ChanTinPing/Erdos_875_Lean).
 -/
-@[category research open, question value, AMS 11]
+@[category research solved, question value, AMS 11]
 theorem erdos_875 :
     {c : ℝ | ∃ A : Set ℕ, A.Infinite ∧ IsAdmissible A ∧
       ∀ᶠ n : ℕ in atTop, (gap A n : ℝ) ≤ (n : ℝ) ^ c} = erdos_875.answer := by
