@@ -31,7 +31,11 @@ References:
   Its Lean 4 proof is registered as
   [PALOMAR-2026-08-18-000003](https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-18-000003&version=1).
 - [HY26] Hou, Jianfeng, and Kai Yang. "A near-quadratic lower bound for sets with no unique sums."
-  arXiv preprint arXiv:2610.09349 (2026).
+  arXiv:2610.09349v1 (2026), withdrawn.
+- [Li26] Li, Zecheng. "The minimum size of sets with no unique sums." Preprint (2026).
+  [DOI](https://doi.org/10.5281/zenodo.25440649).
+- [Wa26] Watson, Mark. "The minimum size of a set with no unique sums." Preprint (2026).
+  [DOI](https://doi.org/10.5281/zenodo.25604343).
 - [St76] Straus, E. G. "Differences of residues (mod p)." Journal of Number Theory 8.1 (1976): 40-42.
 - [A398173] [OEIS A398173](https://oeis.org/A398173), the values of $m(p)$ for the first primes.
 -/
@@ -58,16 +62,20 @@ noncomputable def lowerBest (p : ℕ) : ℝ :=
   (Real.sqrt (Real.log (Real.log (Real.log (p : ℝ)))) /
    Real.log (Real.log (Real.log (Real.log (p : ℝ))))) * Real.log (p : ℝ)
 
-/-- Best-known upper bound [Be23, Theorem 5]. -/
+/-- Bedert's upper bound [Be23, Theorem 5], sharp up to a constant factor [Li26, Theorem 1.1]. -/
 noncomputable def upperBest (p : ℕ) : ℝ := (Real.log (p : ℝ)) ^ 2
 
-def green_27.equivalent.answer : ℕ → ℝ := sorry
+noncomputable def green_27.equivalent.answer : ℕ → ℝ :=
+  fun p ↦ (1 / 2) * (Real.log p / Real.log 3) ^ 2
 
 /--
 What is the size of the smallest set $A \subset \mathbb{Z} / p\mathbb{Z}$ (with at least two elements)
 for which no element in the sumset $A + A$ has a unique representation?
+
+Watson [Wa26, Theorem 1] proves $m(p) \sim \tfrac12(\log_3 p)^2$ along the primes.
+Cao and Yuan [CY26, Theorem 1.3] obtained the upper bound with this leading constant.
 -/
-@[category research open, question value, AMS 5 11]
+@[category research solved, question value, AMS 5 11]
 theorem green_27.equivalent :
   green_27.equivalent.answer ~[primesAtTop] m := by
   sorry
@@ -82,20 +90,19 @@ since $\sqrt{\log \log \log p} / \log \log \log \log p = o(\log \log p)$.
 Xinjie He [He26, Theorem 1.2] and Hou and Yang [HY26, Theorem 1.1] prove the stronger bound
 $m(p) \gg (\log p / \log \log p)^2$. He's proof is formalised in Lean, see
 `green_27.variants.lower_he26_hy26`. Together with `green_27.variants.upper_be23`, this lower bound
-gives $m(p) = (\log p)^{2 + o(1)}$. The exact order of $m(p)$ remains open. -/
+gives $m(p) = (\log p)^{2 + o(1)}$. See `green_27.equivalent` for the asymptotic formula. -/
 @[category research solved, question value, AMS 5 11]
 theorem green_27.lower :
     (lowerBest =o[primesAtTop] green_27.lower.answer) ∧ (green_27.lower.answer =O[primesAtTop] m)
       := by
   sorry
 
-def green_27.upper.answer : ℕ → ℝ := sorry
+/-- Can one improve on Bedert's upper bound by a factor tending to infinity along the primes?
 
-/-- Propose a better upper bound along primes. -/
-@[category research open, question value, AMS 5 11]
+No. Li [Li26, Theorem 1.1] proves $m(p) \asymp (\log p)^2$. -/
+@[category research solved, question, AMS 5 11]
 theorem green_27.upper :
-    (green_27.upper.answer =o[primesAtTop] upperBest) ∧ (m =O[primesAtTop] green_27.upper.answer)
-      := by
+    ¬ ∃ f : ℕ → ℝ, (f =o[primesAtTop] upperBest) ∧ (m =O[primesAtTop] f) := by
   sorry
 
 /--
