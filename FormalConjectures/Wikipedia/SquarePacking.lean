@@ -215,7 +215,8 @@ theorem fifteen_circle_packing_in_circle_bound :
         4 * NNReal.sqrt (1 + 2 / NNReal.sqrt 5))))) := by
   sorry
 
-def least_fifteen_circle_packing_in_circle.answer : ℝ≥0 := sorry
+noncomputable def least_fifteen_circle_packing_in_circle.answer : ℝ≥0 :=
+  1 + NNReal.sqrt (6 + 2 / NNReal.sqrt 5 + 4 * NNReal.sqrt (1 + 2 / NNReal.sqrt 5))
 
 /--
 What is the smallest circle that can contain 15 unit circles?
@@ -224,8 +225,11 @@ Reference:
 Graham RL, Lubachevsky BD, Nurmela KJ, Ostergard PRJ.
 Dense packings of congruent circles in a circle. Discrete Math 1998;181:139–154.
 [Pirl (1969)](https://doi.org/10.1002/mana.19690400110) conjectured this configuration to be optimal.
+Theorem 1.1 of *Equal circles in a circle: optimal radii for 15, 16, 17, 18, and 20 circles*
+proves optimality by an exact-arithmetic computation.
+[Paper](https://nor-git.pages.dev/circle-packing/paper.pdf#page=1)
 -/
-@[category research open, question value, AMS 51]
+@[category research solved, question value, AMS 51]
 theorem least_fifteen_circle_packing_in_circle :
     IsLeast {r : ℝ≥0 | Nonempty (Packing 15 UnitCircle (Circle r))}
       least_fifteen_circle_packing_in_circle.answer := by
