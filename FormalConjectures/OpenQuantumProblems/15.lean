@@ -210,4 +210,35 @@ theorem separability_from_spectrum.variants.purity (N M : ℕ)
     (h : (ρ * ρ).trace.re ≤ 1 / ((N : ℝ) * M - 1)) : IsAbsolutelySeparable ρ := by
   sorry
 
+/--
+Positive resolution of **Open Quantum Problem 15** on $\mathbb{C}^2 \otimes \mathbb{C}^2$
+([VADD01, Theorem 1]; [Jo13, Theorem 1] for $M = 2$): every two-qubit density matrix that is
+absolutely PPT is absolutely separable.
+-/
+@[category research solved, AMS 15 81, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000036"]
+theorem separability_from_spectrum.variants.two_qubit
+    (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) (hρ : IsDensityMatrix ρ)
+    (h : IsAbsolutelyPPT ρ) : IsAbsolutelySeparable ρ := by
+  sorry
+
+/--
+Verstraete, Audenaert, De Bie and De Moor [VADD01, Theorem 1]: a two-qubit density matrix $\rho$
+with ordered spectrum $\mu_1 \ge \mu_2 \ge \mu_3 \ge \mu_4 \ge 0$ ($\sum_i \mu_i = 1$) is
+absolutely separable if and only if $\mu_1 \le \mu_3 + 2\sqrt{\mu_2 \mu_4}$.
+-/
+@[category research solved, AMS 15 81, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000036"]
+theorem separability_from_spectrum.variants.verstraete_audenaert_de_moor
+    (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)
+    (μ₁ μ₂ μ₃ μ₄ : ℝ)
+    (h4 : 0 ≤ μ₄) (h34 : μ₄ ≤ μ₃) (h23 : μ₃ ≤ μ₂) (h12 : μ₂ ≤ μ₁)
+    (htr : μ₁ + μ₂ + μ₃ + μ₄ = 1)
+    (hspec : ∃ V ∈ Matrix.unitaryGroup (Fin 2 × Fin 2) ℂ,
+      ρ = V * Matrix.diagonal (fun p : Fin 2 × Fin 2 =>
+        ((if p = (0, 0) then μ₁ else if p = (0, 1) then μ₂
+          else if p = (1, 0) then μ₃ else μ₄ : ℝ) : ℂ)) * star V) :
+    IsAbsolutelySeparable ρ ↔ μ₁ ≤ μ₃ + 2 * Real.sqrt (μ₂ * μ₄) := by
+  sorry
+
 end OpenQuantumProblem15
