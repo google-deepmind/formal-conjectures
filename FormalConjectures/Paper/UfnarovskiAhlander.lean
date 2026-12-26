@@ -43,6 +43,7 @@ open Finset Filter
 def arithDeriv (n : ℕ) : ℕ := ∑ p ∈ n.primeFactors, n.factorization p * (n / p)
 
 /-- For distinct primes `a`, `b`, the arithmetic derivative of `a * b` is `a + b`. -/
+@[category API, AMS 11]
 lemma arithDeriv_mul_primes {a b : ℕ} (ha : a.Prime) (hb : b.Prime) (hab : a ≠ b) :
     arithDeriv (a * b) = a + b := by
   have ha0 : a ≠ 0 := ha.ne_zero
@@ -64,12 +65,14 @@ lemma arithDeriv_mul_primes {a b : ℕ} (ha : a.Prime) (hb : b.Prime) (hab : a �
   omega
 
 /-- `D(1647082) = 823543`. -/
+@[category test, AMS 11]
 lemma arithDeriv_1647082 : arithDeriv 1647082 = 823543 := by
   have h := arithDeriv_mul_primes (a := 2) (b := 823541) Nat.prime_two
     (by norm_num : Nat.Prime 823541) (by norm_num)
   rw [show (1647082 : ℕ) = 2 * 823541 by norm_num, h]
 
 /-- `7 ^ 7` is a fixed point of `D`. -/
+@[category test, AMS 11]
 lemma arithDeriv_seven_pow_seven : arithDeriv (7 ^ 7) = 7 ^ 7 := by
   have h7 : Nat.Prime 7 := by norm_num
   unfold arithDeriv
