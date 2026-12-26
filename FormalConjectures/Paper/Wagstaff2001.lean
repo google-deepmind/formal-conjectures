@@ -41,7 +41,7 @@ Section 5 returns to the question of which such infinitude statements can be pro
 
 @[expose] public section
 
-namespace OeisA225
+namespace Wagstaff2001
 
 /-- The number $2^L - 1 - 2^j - 2^k$, with truncated subtraction (which does not truncate
 for $j < k < L$). -/
@@ -59,4 +59,4 @@ theorem infinitely_many_primes_deletedBits :
       N = deletedBits L j k ∧ N.Prime} := by
   sorry
 
-end OeisA225
+end Wagstaff2001
