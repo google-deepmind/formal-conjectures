@@ -108,12 +108,14 @@ theorem erdos_692.variants.cambie_three :
       δ 3 7 < δ 3 6 ∧ δ 3 7 < δ 3 8 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Cambie [Ca25] has shown that, for fixed $n$, the sequence $\delta_1(n,m)$ has superpolynomially
 many local maxima $m$. A local maximum is a maximal run of equal values of the sequence that is
 strictly larger than the values just before and just after the run.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos692_CambieLocalMaxima/Bridge_Erdos692.lean#L185"]
 theorem erdos_692.variants.cambie_local_maxima (k : ℕ) :
     ∀ δ : ℕ → ℕ → ℝ, (∀ a b, IsDelta₁ a b (δ a b)) →
       ∀ᶠ n : ℕ in atTop, (n : ℕ∞) ^ k ≤ (localMaxima (δ n) (n + 1)).encard := by
