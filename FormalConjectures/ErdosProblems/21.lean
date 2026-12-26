@@ -40,6 +40,11 @@ public import FormalConjecturesUtil
   arXiv:1409.4610 (2014).
 - [BaWa21] J. Barát and I. M. Wanless, *Intersecting and 2-intersecting hypergraphs with maximal
   covering number: the Erdős-Lovász theme revisited*. J. Combin. Des. (2021), 260-286.
+
+*Claimed result:*
+- [Si26] Sivashankar, V., *An Improved Lower Bound for the Erdős-Lovász Cover Number Problem*,
+  arXiv preprint (2026, not yet refereed),
+  [arXiv:2606.24878v2](https://arxiv.org/abs/2606.24878v2).
 -/
 
 @[expose] public section
@@ -75,8 +80,12 @@ bound constructions in both cases are formed by taking a random set of lines fro
 plane of order $n-1$, assuming $n-1$ is a prime power.)
 
 This problem was solved by Kahn [Ka94] who proved the upper bound $f(n) \ll n$. The Erdős-Lovász
-lower bound of $\frac{8}{3}n-O(1)$ has not been improved, and it has been speculated (see e.g.
-[Ka94]) that the correct answer is $3n+O(1)$.
+lower bound of $\frac{8}{3}n-O(1)$ has not been improved in the refereed literature, and it has
+been speculated (see e.g. [Ka94]) that the correct answer is $3n+O(1)$.
+
+The preprint [Si26] (not yet refereed) claims the lower bounds $f(n)\geq 3n-4$ for all $n\geq 1$
+and $f(n)\geq \left(\frac{41-\sqrt{19}}{12}-o(1)\right)n$. Since
+$\frac{41-\sqrt{19}}{12}\approx 3.053$, the second bound would refute this speculation.
 
 It is trivial that $f(1)=1$ and $f(2)=3$. The values $f(3)=6$ and $f(4)=9$ were established by
 Tripathi [Tr14]. Barát and Wanless [BaWa21] proved that $f(5)=13$, and that $13\leq f(6)\leq 18$.
@@ -92,7 +101,11 @@ theorem erdos_21 : ∃ C : ℕ, ∀ᶠ n : ℕ in atTop, f n ≤ C * n := by
 theorem erdos_21.variants.lower (n : ℕ) : (8 / 3 : ℝ) * n - 3 ≤ f n := by
   sorry
 
-/-- It has been speculated (see e.g. [Ka94]) that the correct answer is $3n+O(1)$. -/
+/-- It has been speculated (see e.g. [Ka94]) that the correct answer is $3n+O(1)$.
+
+The preprint [Si26] (not yet refereed) claims that the answer is no: its Theorem 1(ii) states
+$f(n)\geq \left(\frac{41-\sqrt{19}}{12}-o(1)\right)n$, and
+$\frac{41-\sqrt{19}}{12}\approx 3.053$. -/
 @[category research open, question, AMS 5]
 theorem erdos_21.variants.three_n : ∃ C : ℕ, ∀ᶠ n : ℕ in atTop,
     f n ≤ 3 * n + C ∧ 3 * n ≤ f n + C := by
