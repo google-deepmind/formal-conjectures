@@ -32,12 +32,14 @@ open Set MeasureTheory
 
 namespace Green3
 
+set_option linter.style.formal_proof_palomar false in
 /-- Suppose that $A \subset [0,1]$ is open and has measure greater than $\frac{1}{3}$. Is there a
 solution to $xy = z$ with $x, y, z \in A$?
 
 The answer is yes. [FGY26] prove that an open product-free subset of $(0,1)$ has measure strictly
 less than $\frac{1}{3}$. -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Green3_ProductFree/Bridge_Green3.lean#L12"]
 theorem green_3 :
     ∀ A : Set ℝ,
       IsOpen A → A ⊆ Icc 0 1 → volume A > 1/3 →
