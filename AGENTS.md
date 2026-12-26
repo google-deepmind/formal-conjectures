@@ -43,9 +43,12 @@ Search Mathlib, `FormalConjecturesForMathlib/`, and nearby problem files before 
 definition, API, or notation. Search names and documentation with `rg`. Use `#check` to confirm
 the type of a candidate declaration.
 
-Put each problem in `FormalConjectures/<Source>/`. Keep closely related variants in the same
+Put sourced problems in `FormalConjectures/<Source>/`. Keep closely related variants in the same
 file. Put reusable mathematics in `FormalConjecturesForMathlib/`. That directory must not
 contain `sorry`.
+
+Put user-proposed conjectures in `FormalConjecturesExperimental/`, following the usual statement
+conventions.
 
 `FormalConjecturesTest/` tests only the repository tooling in `FormalConjecturesUtil/`. Do not
 add tests for `FormalConjecturesForMathlib/` there. Put lemmas and sanity checks for a shared
