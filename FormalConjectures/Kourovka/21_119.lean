@@ -49,12 +49,6 @@ noncomputable def trivialZGModule (H : Type) [Group H] : ZGModule H where
   addCommGroup := inferInstance
   module := Module.compHom ℤ (augmentation H)
 
-/-- A group is *finitely presented* if it admits a presentation with finitely many
-generators and finitely many relators. -/
-def IsFinitelyPresented (H : Type) [Group H] : Prop :=
-  ∃ (m : ℕ) (R : Finset (FreeGroup (Fin m))),
-    Nonempty (H ≃* PresentedGroup (R : Set (FreeGroup (Fin m))))
-
 /-- Type $\mathrm{FP}_n$ for a group $H$: the trivial $\mathbb{Z}[H]$-module $\mathbb{Z}$
 admits a partial resolution of length $n$ by finitely generated projective
 $\mathbb{Z}[H]$-modules. -/
@@ -78,14 +72,14 @@ def HasTypeF (n : ℕ) (H : Type) [Group H] : Prop :=
   match n with
   | 0 => True
   | 1 => Group.FG H
-  | k + 2 => IsFinitelyPresented H ∧ HasTypeFP (k + 2) H
+  | k + 2 => Group.IsFinitelyPresented H ∧ HasTypeFP (k + 2) H
 
 /--
 Does there exist a group $G$ that contains a family $(G_n)_{n \in \mathbb{N}}$ of
 finite-index subgroups such that for every $n$ there is a homomorphism
 $f_n : G_n \to \mathbb{Z}$ whose kernel is of type $F_n$, but not of type $F_{n+1}$?
 -/
-@[category research open, AMS 20]
+@[category research open, question, AMS 20]
 theorem kourovka_21_119 :
     ∃ (G : Type) (_ : Group G) (H : ℕ → Subgroup G),
       (∀ n, (H n).FiniteIndex) ∧
