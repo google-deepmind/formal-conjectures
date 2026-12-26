@@ -42,8 +42,12 @@ def B (r n : ℕ) : ℕ :=
 Let $B_2(n)$ be the $2$-full part of $n$ (that is, $B_2(n)=n/n'$ where $n'$ is the product of all
 primes that divide $n$ exactly once). Is it true that, for every fixed $k \geq 1$,
 $\prod_{n \leq m < n+k} B_2(m) \ll n^{2+o(1)}$?
+
+The answer is yes: Høystad gave a Lean proof, registered as
+[PALOMAR-2026-12-19-000058](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000058).
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000058"]
 theorem erdos_367.parts.i : ∀ k : ℕ, 1 ≤ k →
     ∃ e : ℕ → ℝ,
       e =o[atTop] (1 : ℕ → ℝ) ∧
