@@ -34,6 +34,8 @@ for which the iterates $n^{(k)}$ become $0$ for sufficiently large $k$. Since $0
 - [A003415](https://oeis.org/A003415)
 -/
 
+@[expose] public section
+
 namespace UfnarovskiAhlander1
 
 open Finset
