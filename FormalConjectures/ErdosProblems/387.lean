@@ -89,4 +89,18 @@ theorem erdos_387.variants.guy : ¬ ∀ c : ℝ, c < 1 → ∀ᶠ n : ℕ in atT
     k < n → ∃ d : ℕ, (d : ℝ) ∈ Set.Ioc (c * n) n ∧ d ∣ n.choose k := by
   sorry
 
+/--
+For large $k$ the answer is yes, in a strong form: Bui, Naprienko, Pratt, and Zaharescu
+[BNPZ26, Theorem 1.2] proved that, for every $\epsilon > 0$ and all $n$ sufficiently large with
+respect to $\epsilon$, if $\exp((\log n)^{2/3+\epsilon}) \leq k \leq n/2$ then $\binom{n}{k}$ has a
+divisor in $(n - n/(\log n)^{1/4}, n]$.
+-/
+@[category research solved, AMS 11]
+theorem erdos_387.variants.large_k :
+    ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop, ∀ k : ℕ,
+      Real.exp (Real.log n ^ (2 / 3 + ε : ℝ)) ≤ k → 2 * k ≤ n →
+      ∃ d : ℕ, (d : ℝ) ∈ Set.Ioc ((n : ℝ) - n / Real.log n ^ (1 / 4 : ℝ)) n ∧
+        d ∣ n.choose k := by
+  sorry
+
 end Erdos387
