@@ -287,13 +287,15 @@ theorem erdos_91.variants.four : ¬ UniqueMinimizer 4 := by
   sorry
 
 
+set_option linter.style.formal_proof_palomar false in
 /--
 For $n = 5$ the regular pentagon is the unique such set (which has two distinct distances).
 Erdős mysteriously remarks in [Er90] this was proved by 'a colleague'. (In [Er87b] this is
 described as 'a colleague from Zagreb (unfortunately I do not have his letter)'.)
 A published proof of this fact is provided by Kovács [Ko24c].
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos91_Five/Bridge_Erdos91_Five.lean#L322"]
 theorem erdos_91.variants.five : UniqueMinimizer 5 := by
   sorry
 
