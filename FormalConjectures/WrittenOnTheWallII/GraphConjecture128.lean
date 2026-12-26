@@ -54,6 +54,49 @@ theorem conjecture128 :
       let freq : ℕ → ℕ := fun k => (Finset.univ.filter fun v => G.degree v = k).card
       ((min (min (freq (d.getD 0 0)) (freq (d.getD 1 0))) (Xᶜ.sup fun v => G.degree v) : ℕ) : ℝ) ≤
         G.matchingNumber := by
-  sorry
+  intro h
+  let G := fromRel fun u v : Fin 6 =>
+    (u = 0 ∧ v ∈ ({1, 2, 3} : Finset (Fin 6))) ∨ (u = 1 ∧ v ∈ ({4, 5} : Finset (Fin 6)))
+  have hc : G.Connected := by
+    refine G.connected_iff_exists_forall_reachable.mpr ⟨0, fun v => ?_⟩
+    have h01 : G.Adj 0 1 := by decide
+    have cover : ∀ w, w = 0 ∨ G.Adj 0 w ∨ G.Adj 1 w := by decide
+    rcases cover v with rfl | hv | hv
+    · exact .rfl
+    · exact hv.reachable
+    · exact h01.reachable.trans hv.reachable
+  specialize h (Fin 6) G {0, 4, 5} hc (by decide) (by decide) (by decide)
+  have h3 : (3 : ℝ) ≤ G.matchingNumber := by
+    refine le_trans ?_ h
+    norm_cast
+    have hd : G.degreeSequence = [1, 1, 1, 1, 3, 3] := by
+      have hm : (Finset.univ.val.map fun v => G.degree v) =
+          ↑([1, 1, 1, 1, 3, 3] : List ℕ) := by decide
+      rw [degreeSequence, hm, Multiset.coe_sort]
+      exact List.mergeSort_eq_self (· ≤ ·) (by decide)
+    rw [hd]
+    decide
+  suffices G.matchingNumber ≤ 2 by linarith
+  classical
+  refine csSup_le ⟨_, ⊥, ?_, rfl⟩ ?_
+  · simp [Subgraph.IsMatching]
+  rintro _ ⟨M, hM, rfl⟩
+  change M.IsMatching at hM
+  let f (u : Fin 6) := if hu : u ∈ M.verts then (hM.toEdge ⟨u, hu⟩).val else s(u, u)
+  have hf {u v} (ha : M.Adj u v) : f u = s(u, v) := by
+    simp only [f, dite_eq_left ha.fst_mem, hM.toEdge_eq_of_adj ha]
+  let C : Finset (Fin 6) := {0, 1}
+  have hsub : M.edgeSet.toFinset ⊆ C.image f := by
+    rintro ⟨u, v⟩ he
+    have ha : M.Adj u v := Set.mem_toFinset.mp he
+    have cover : ∀ x y, G.Adj x y → x ∈ C ∨ y ∈ C := by decide
+    rcases cover u v (M.adj_sub ha) with hu | hv
+    · exact Finset.mem_image.mpr ⟨u, hu, hf ha⟩
+    · exact Finset.mem_image.mpr ⟨v, hv, (hf ha.symm).trans (Sym2.eq_swap ..)⟩
+  have hcard := (Finset.card_le_card hsub).trans Finset.card_image_le
+  have hC : C.card = 2 := by decide
+  rw [hC] at hcard
+  dsimp only
+  exact_mod_cast hcard
 
 end WrittenOnTheWallII.GraphConjecture128
