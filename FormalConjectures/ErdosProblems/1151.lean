@@ -28,6 +28,11 @@ public import FormalConjecturesUtil
   https://www.ulam.ai/research/erdos1151.pdf), 29 April 2026.
 - [Ha26] Allen Hart, [formalisation of Theorem 1.1(a)](
   https://www.erdosproblems.com/forum/thread/1151#post-6283), 6 May 2026.
+- [Li26] Peilin Liu, [*JSP-000956 / Erdős 1151*](
+  https://github.com/peilinliu66-dev/jsp956-erdos1151-formalization/tree/bbc47020388df1615b4d5e57e08ff5a9f5b21524).
+- [Ma26] Nicolas Fernando Martini, [*Finite cluster sets for Chebyshev-root interpolation
+  at a fixed point*](
+  https://github.com/rolottr/erdos-1151-cluster-sets/tree/4d949636cb15c36f37688591bac86b4036d538cc).
 -/
 
 @[expose] public section
@@ -121,6 +126,17 @@ theorem erdos_1151 :
   have hzero : xNode 1 0 = 0 := by simp [xNode, Real.cos_pi_div_two]
   simp [hzero, hf] at hm
 
+/-- At a fixed $x$, a closed target $A$ occurs exactly when $A$ is nonempty or
+$\arccos(x)/\pi$ is rational with odd reduced denominator [CL26, Theorem 1.1].
+Martini [Ma26] combined Hart's nonempty case [Ha26], Liu's strong divergence theorem
+[Li26] and a proof of necessity. -/
+@[category research solved, AMS 41]
+theorem erdos_1151.variants.classification {x : ℝ} (hx : x ∈ Set.Icc (-1 : ℝ) 1)
+    {A : Set ℝ} (hA : IsClosed A) (hsub : A ⊆ Set.Icc (-1 : ℝ) 1) :
+    (∃ f, clusterValues x f = A) ↔
+      A.Nonempty ∨ ∃ r : ℚ, Real.arccos x / Real.pi = (r : ℝ) ∧ Odd r.den := by
+  sorry
+
 /-- For every fixed $x \in [-1,1]$, every nonempty closed subset of $[-1,1]$ occurs as
 the set of finite cluster values at $x$ [CL26, Theorem 1.1(a)]. Allen Hart formalised
 this case with ChatGPT and Codex [Ha26]. -/
@@ -128,16 +144,31 @@ this case with ChatGPT and Codex [Ha26]. -/
 theorem erdos_1151.variants.nonempty {x : ℝ} (hx : x ∈ Set.Icc (-1 : ℝ) 1)
     {A : Set ℝ} (hA : IsClosed A) (hne : A.Nonempty) (hsub : A ⊆ Set.Icc (-1 : ℝ) 1) :
     ∃ f, clusterValues x f = A := by
-  sorry
+  exact (erdos_1151.variants.classification hx hA hsub).mpr (.inl hne)
 
 /-- The empty set occurs as the set of finite cluster values at $x$ exactly when
-$x = \cos(\pi r)$ for a rational $r$ with odd reduced denominator [CL26, Theorem 1.1(b)].
+$x = \cos(\pi r)$ for a rational $r$ with odd reduced denominator [CL26, Theorem 1.1(b), Ma26].
 This includes both endpoints, corresponding to $r = 0$ and $r = 1$. -/
-@[category research open, AMS 41]
+@[category research solved, AMS 41]
 theorem erdos_1151.variants.empty (x : ℝ) (hx : x ∈ Set.Icc (-1 : ℝ) 1) :
     (∃ f, clusterValues x f = ∅) ↔
       ∃ r : ℚ, r ∈ Set.Icc 0 1 ∧ Odd r.den ∧ x = Real.cos (Real.pi * r) := by
-  sorry
+  rw [erdos_1151.variants.classification hx isClosed_empty (Set.empty_subset _)]
+  simp only [Set.not_nonempty_empty, false_or]
+  constructor
+  · rintro ⟨r, hr, hodd⟩
+    have h0 : 0 ≤ (r : ℝ) := hr ▸ div_nonneg (Real.arccos_nonneg _) Real.pi_pos.le
+    have h1 : (r : ℝ) ≤ 1 := by
+      rw [← hr]
+      exact (div_le_one Real.pi_pos).mpr (Real.arccos_le_pi _)
+    refine ⟨r, ⟨by exact_mod_cast h0, by exact_mod_cast h1⟩, hodd, ?_⟩
+    rw [← hr, mul_div_cancel₀ _ Real.pi_ne_zero, Real.cos_arccos hx.1 hx.2]
+  · rintro ⟨r, ⟨h0, h1⟩, hodd, hcos⟩
+    have hl : 0 ≤ (r : ℝ) := by exact_mod_cast h0
+    have hu : (r : ℝ) ≤ 1 := by exact_mod_cast h1
+    refine ⟨r, ?_, hodd⟩
+    rw [hcos, Real.arccos_cos (mul_nonneg Real.pi_pos.le hl)
+      (mul_le_of_le_one_right Real.pi_pos.le hu), mul_div_cancel_left₀ _ Real.pi_ne_zero]
 
 /-- Every point of the interval is a limit of Chebyshev nodes, one from each row. -/
 @[category API, AMS 41]
