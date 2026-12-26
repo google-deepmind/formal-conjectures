@@ -148,7 +148,7 @@ with at most `t` input accesses cleanly computing `x^(2t - 3)`?
 The registered Lean development gives constructions for `t = 5, 6, 7, 8, 9`
 (`x^7, x^9, x^11, x^13, x^15`). The uniform existence question for `t ≥ 10` remains open.
 -/
-@[category research open, AMS 12 68]
+@[category research open, question, AMS 12 68]
 theorem three_register_passive_powering_linear_frontier :
     ∀ t : ℕ, 5 ≤ t → PowerInRPPass3Q t (2 * t - 3) := by
   sorry
@@ -159,7 +159,7 @@ For every `t ≥ 4`, does each cleanly computable monomial `x^d` in `RP^{pass}_�
 satisfy `d ≤ 2t - 3`? A single monomial exceeding this bound at one budget would refute it.
 Donahue’s proposed degree frontier ranges over all computable polynomials.
 -/
-@[category research open, AMS 12 68]
+@[category research open, question, AMS 12 68]
 theorem three_register_passive_degree_upper_bound :
     ∀ t d : ℕ, 4 ≤ t → PowerInRPPass3Q t d → d ≤ 2 * t - 3 := by
   sorry
