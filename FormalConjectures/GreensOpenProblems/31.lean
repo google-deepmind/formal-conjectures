@@ -50,6 +50,9 @@ Related to Erdős Problem 30.
   [doi:10.1016/S0195-6698(85)80001-9](https://doi.org/10.1016/S0195-6698%2885%2980001-9)
 - [Palomar] [PALOMAR-2026-12-05-000029](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000029&version=1),
   *Exact Closed-Form Upper Bound for Finite Sidon Sets (Ben Green's Open Problem #31)* (2026).
+- [Vos26] Voskresenskii, A., *An Unconditional All-N Closed-Form Upper Bound for Finite
+  Sidon Sets, Quantitative Modular Equidistribution, and Symmetric Wishart-Tao Barriers*
+  (2026). [doi:10.5281/zenodo.25464862](https://doi.org/10.5281/zenodo.25464862)
 -/
 
 @[expose] public section
@@ -132,7 +135,9 @@ theorem green_31.variants.upper_li69 :
 [BFR23] obtained a small improvement, getting an upper bound of $F(N) \le N^{1/2} + 0.998 N^{1/4}$
 for large $N$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000082&version=1"]
 theorem green_31.variants.upper_bfr23 :
     ∀ᶠ N in atTop, F N ≤ Real.sqrt (N : ℝ) + (0.998 : ℝ) * (N : ℝ) ^ (4⁻¹ : ℝ) := by
   sorry
@@ -147,9 +152,23 @@ theorem green_31.variants.upper_cho25 :
 [HZ26] improved the upper bound to $N^{1/2} + \gamma_0 N^{1/4} + O(1)$ with
 $\gamma_0 = 0.94349\ldots < 0.9435$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000082&version=1"]
 theorem green_31.variants.upper_hz26 :
     ∃ C : ℝ, ∀ᶠ N in atTop, F N ≤ Real.sqrt (N : ℝ) + (0.9435 : ℝ) * (N : ℝ) ^ (4⁻¹ : ℝ) + C := by
+  sorry
+
+/--
+Unconditional all-$N$ closed-form upper bound removing the $N \ge 10^7$ cutoff of
+[Palomar] ([Vos26]): for every $N \in \mathbb{N}$,
+$F(N) \le N^{1/2} + \frac{2\sqrt{2}}{3} N^{1/4} + \frac{4}{9}$.
+-/
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000082&version=1"]
+theorem green_31.variants.upper_all_n (N : ℕ) :
+    F N ≤ Real.sqrt (N : ℝ) + (2 * Real.sqrt 2 / 3) * (N : ℝ) ^ (4⁻¹ : ℝ) + 4 / 9 := by
   sorry
 
 /--

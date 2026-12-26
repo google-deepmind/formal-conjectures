@@ -34,6 +34,12 @@ public import FormalConjecturesUtil
   [arXiv:2207.07800](https://arxiv.org/abs/2207.07800) (2022).
 - [CHO25] Carter, D., Hunter, Z. and O'Bryant, K., *On the diameter of finite Sidon sets*.
   Acta Math. Hungar. 175 (2025), 108-126.
+- [Tao's Optimization Constant 5a](https://teorth.github.io/optimizationproblems/constants/5a.html)
+- [COT26] Carter, D., O'Bryant, K. and Tao, T., *Upper bounds on the size of finite
+  Sidon sets*. [arXiv:2610.36207](https://arxiv.org/abs/2610.36207) (2026).
+- [Vos26] Voskresenskii, A., *An Unconditional All-N Closed-Form Upper Bound for Finite
+  Sidon Sets, Quantitative Modular Equidistribution, and Symmetric Wishart-Tao Barriers*
+  (2026). [doi:10.5281/zenodo.25464862](https://doi.org/10.5281/zenodo.25464862)
 
 See also [Ben Green's Open Problem 31](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf)
 (formalised in `FormalConjectures/GreensOpenProblems/31.lean`).
@@ -113,12 +119,43 @@ theorem erdos_30.variants.obryant :
 
 /--
 Carter, Hunter and O'Bryant [CHO25] proved $h(N) \le N^{1/2} + 0.98183 N^{1/4} + O(1)$.
-This is the current record upper bound.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000082&version=1"]
 theorem erdos_30.variants.carter_hunter_obryant :
     ∃ C : ℝ, ∀ᶠ N in atTop,
       (h N : ℝ) ≤ (N : ℝ).sqrt + (0.98183 : ℝ) * (N : ℝ) ^ (4⁻¹ : ℝ) + C := by
+  sorry
+
+/--
+Unconditional all-$N$ closed-form upper bound attaining the $2\sqrt{2}/3$ Wishart-Tao
+smoothing barrier ([COT26], [Vos26]): for every $N \in \mathbb{N}$,
+$h(N) \le N^{1/2} + \frac{2\sqrt{2}}{3} N^{1/4} + \frac{4}{9}$.
+-/
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000082&version=1"]
+theorem erdos_30.variants.all_n_two_sqrt_two_div_three (N : ℕ) :
+    (h N : ℝ) ≤ (N : ℝ).sqrt + (2 * Real.sqrt 2 / 3) * (N : ℝ) ^ (4⁻¹ : ℝ) + 4 / 9 := by
+  sorry
+
+/--
+**Tao's optimization constant 5a / Sidon set constant**: the limit superior of
+$(h(N) - \sqrt{N}) / N^{1/4}$.
+-/
+@[optimization_constant "5a"]
+noncomputable def sidonConstant : ℝ :=
+  limsup (fun N : ℕ => ((h N : ℝ) - (N : ℝ).sqrt) / (N : ℝ) ^ (4⁻¹ : ℝ)) atTop
+
+/--
+Upper bound $C_{5a} \le 2\sqrt{2}/3$ on Tao's optimization constant 5a ([COT26], [Vos26]).
+-/
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000082&version=1"]
+theorem sidonConstant_le_two_sqrt_two_div_three :
+    sidonConstant ≤ 2 * Real.sqrt 2 / 3 := by
   sorry
 
 /--
