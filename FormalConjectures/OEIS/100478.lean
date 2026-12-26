@@ -84,6 +84,7 @@ theorem a_3 : a 3 = 1 := by rfl
 @[category test, AMS 11]
 theorem a_4 : a 4 = 1 := by rfl
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Starting with other values of $a(1)$, $a(2)$, $a(3)$, $a(4)$, $a(5)$ what behaviors are possible?
 Does the sequence always stick at a single integer after some point, or can it go into a loop,
@@ -95,7 +96,8 @@ see https://github.com/KitaKen1/oeis-a100478-eventual-periodicity/blob/642eed0ff
 tadamcz showed the sequence always becomes constant, see
 https://tadamcz.com/fc-review-results/aea251bb26/#/f/OEIS/100478.
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/69258b4d1aef5c6d1d86b19de155edc02204c8b6/proofs/OEIS_100478/Bridge_OEIS_100478.lean"]
 theorem conjecture:
   ∀ v : Fin 5 → ℕ, (∀ i, 0 < v i) → ∃ c ∈ ({66, 67, 68, 70, 71, 72} : Finset ℕ),
   ∀ᶠ n in Filter.atTop, aGeneral v n = c := by
