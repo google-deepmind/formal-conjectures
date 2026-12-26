@@ -40,6 +40,7 @@ theorem erdos_6 :
     {n | primeGap n < primeGap (n + 1) ∧ primeGap (n + 1) < primeGap (n + 2)}.Infinite := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 For all $m$, there are infinitely many $n$ such that $d_n < d_{n+1} < \dots < d_{n+m}$,
 where $d$ denotes the prime gap function.
@@ -47,12 +48,14 @@ where $d$ denotes the prime gap function.
 Proved by Banks, Freiberg, and Turnage-Butterbaugh [BFT15] with an application of the
 Maynard-Tao machinery concerning bounded gaps between primes [Ma15]
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos6_BFTB_PaperLib/Bridge_Erdos6_BFTB.lean#L289"]
 theorem erdos_6.variants.increasing (m : ℕ) :
     {n | ∀ i ∈ Finset.range m, primeGap (n + i) < primeGap (n + i + 1)}.Infinite := by
   sorry
 
 
+set_option linter.style.formal_proof_palomar false in
 /--
 For all $m$, there are infinitely many $n$ such that $d_n > d_{n+1} > \dots > d_{n+m}$,
 where $d$ denotes the prime gap function.
@@ -60,7 +63,8 @@ where $d$ denotes the prime gap function.
 Proved by Banks, Freiberg, and Turnage-Butterbaugh [BFT15] with an application of the
 Maynard-Tao machinery concerning bounded gaps between primes [Ma15]
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos6_BFTB_PaperLib/Bridge_Erdos6_BFTB.lean#L341"]
 theorem erdos_6.variants.decreasing (m : ℕ) :
     {n | ∀ i ∈ Finset.range m, primeGap (n + i) > primeGap (n + i + 1)}.Infinite := by
   sorry
