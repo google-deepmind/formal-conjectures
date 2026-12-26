@@ -269,10 +269,12 @@ currently known to be false.
 theorem borsuk_conjecture.not_nine : ¬ BorsukConjecture 9 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- **Borsuk's conjecture** fails in every dimension $n \geq 9$. Corollary 7.1 of [OAI26]
 extends the dimension-nine counterexample by adjoining $n - 9$ points at diameter distance
 from one another and from the original set. -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/BorsukConjecture/Bridge_BorsukConjecture.lean#L257"]
 theorem borsuk_conjecture.not_of_nine_le (n : ℕ) (hn : 9 ≤ n) : ¬ BorsukConjecture n := by
   sorry
 
