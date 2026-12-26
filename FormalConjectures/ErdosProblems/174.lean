@@ -128,7 +128,8 @@ Sets known to be Ramsey include non-degenerate simplices [FrRo90].
 
 A non-degenerate simplex is a set of affinely independent points.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000321&version=1"]
 theorem erdos_174.variants.simplex {n : ℕ} (A : Set (EuclideanSpace ℝ (Fin n)))
     (hA : AffineIndependent ℝ (Subtype.val : A → EuclideanSpace ℝ (Fin n))) :
     IsRamsey A := by
