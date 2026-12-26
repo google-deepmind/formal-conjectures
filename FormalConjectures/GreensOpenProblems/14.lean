@@ -323,7 +323,8 @@ theorem W_3_29_lower : W 3 29 ≥ 868 := sorry
 
 /-- [AKS14, Table 2] conjectures that $W(3, 29) = 868$. This is false: Chowdhury, Codel, and Heule
 [CCH23, Section 6.3] found a good partition of $\{1, \ldots, 868\}$, so $W(3, 29) \geq 869$. -/
-@[category research solved, question, AMS 5 11]
+@[category research solved, question, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000006&version=1"]
 theorem W_3_29_eq : ¬ W 3 29 = 868 := sorry
 
 /-- $W(3, 30) \ge 903$ from [AKS14, Table 2], proved by an explicit good partition. -/
