@@ -458,6 +458,25 @@ is outside of the scope of this repository.
   [Mathlib](https://leanprover-community.github.io/contribute/index.html).
 - Use tex for math in comments, e.g. `If $A \subset \mathbb{N}$ has $\sum_{n \in A}\frac 1 n = \infty$`
 
+## AI contributions and disclosure
+
+Contributions with or without AI assistance are welcome and useful to the repository.
+Use these PR labels to help reviewers understand who they are communicating with and
+choose an appropriate review approach:
+
+- `ai-generated`: AI had substantial input in writing the PR's code.
+- `human-checked`: a human has checked the PR after it was opened. A human must add this
+  label through GitHub's public web interface. AI agents must not add it.
+
+The labels are independent: a PR can have both.
+
+Start AI-generated GitHub communication with `🤖`. This includes issue bodies, PR
+descriptions, comments, and reviews. Do not add this prefix to PR or issue titles.
+
+End AI-generated PR descriptions with the name of the model used. In AI-generated
+comments and reviews, put the model name in italics immediately after the opening emoji,
+for example `🤖 *Model: GPT-6.*`.
+
 ## Code reviews
 
 All submissions, including submissions by project members, require review. We
