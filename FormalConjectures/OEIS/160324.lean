@@ -104,12 +104,16 @@ theorem conjecture4 (m : ℕ) (hm : 2 < m) (n : ℕ) :
 /--
 Conjecture (Zhi-Wei Sun, Aug 21 2009):
 For each integer $m > 2$, all sufficiently large integers $n$ can be expressed in the form
-$p_{m+1}(x_1) + p_{m+2}(x_2) + p_{m+3}(x_3)$ with $x_1, x_2, x_3 \in \mathbb{N}$.
+$p_{m+1}(x_1) + p_{m+2}(x_2) + p_{m+3}(x_3)$ with $x_1, x_2, x_3$ in $\mathbb{N}$.
+
+False for $m=33$, with arbitrarily large exceptions. See cjchaffin's
+[Lean proof](https://github.com/lefttosolve2/open-math-agents/blob/d284b6d10ccb4ae1e49baa32119a88b9f80e2dfb/proofs/OeisA160324.conjecture5.lean)
+of the Kohlmeyer–Kruer obstruction, in the revision checked by Left to Solve.
 -/
-@[category research open, AMS 11]
-theorem conjecture5 (m : ℕ) (hm : 2 < m) :
-    ∀ᶠ n in Filter.atTop,
-      ∃ x1 x2 x3 : ℕ, n = polygonalNumber (m + 1) x1 + polygonalNumber (m + 2) x2 + polygonalNumber (m + 3) x3 := by
+@[category research solved, AMS 11]
+theorem conjecture5 :
+    ¬ (∀ (m : ℕ), 2 < m → ∀ᶠ n in Filter.atTop,
+      ∃ x1 x2 x3 : ℕ, n = polygonalNumber (m + 1) x1 + polygonalNumber (m + 2) x2 + polygonalNumber (m + 3) x3) := by
   sorry
 
 end OeisA160324
