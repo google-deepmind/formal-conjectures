@@ -43,11 +43,11 @@ namespace Green96
 `fourierAlgebra Λ` is the Fourier algebra $A(\Lambda) = \{(\hat f(\lambda))_{\lambda \in \Lambda} :
 f \in L^1(\mathbb{T})\}$, a set of functions $\Lambda \to \mathbb{C}$. Here
 $\mathbb{T}$ is `AddCircle (1 : ℝ)` with the Haar probability measure `AddCircle.haarAddCircle`
-and $\hat f(n)$ is `fourierCoeff f n`.
+and $\hat f(n)$ is `AddCircle.fourierCoeff f n`.
 -/
 def fourierAlgebra (Λ : Set ℤ) : Set (Λ → ℂ) :=
   {g | ∃ f : AddCircle (1 : ℝ) → ℂ, Integrable f AddCircle.haarAddCircle ∧
-    ∀ l : Λ, g l = fourierCoeff f (l : ℤ)}
+    ∀ l : Λ, g l = AddCircle.fourierCoeff f (l : ℤ)}
 
 /--
 $\Lambda \subset \mathbb{Z}$ is a Sidon set (in the sense of harmonic analysis) if $A(\Lambda)$

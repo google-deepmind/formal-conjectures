@@ -104,7 +104,7 @@ theorem erdos_318.variants.squares : ¬ P₁ ({n | IsSquare n}) := by
   · suffices ∑ n ∈ S, (fun n ↦ if n = 1 then 1 else - 1) n / (n : ℝ) < 0 from by linarith
     refine Finset.sum_neg (fun p hp => ?_) h
     have : p ≠ 1 := by grind
-    simp_all [neg_div, zero_lt_iff, (not_iff_not.2 mem_singleton_iff).1 (hs hp).2]
+    simp_all [neg_div, pos_iff_ne_zero, (not_iff_not.2 mem_singleton_iff).1 (hs hp).2]
 
 /-- For any infinite set `A` containing exactly one positive even number, `A` does not have
 property `P₁`. Sattler [Sa82] credits this observation to Erdős, who presumably found this after
