@@ -31,11 +31,17 @@ public import FormalConjecturesUtil
   J. Graph Theory 37 (2001), 157–167. [doi:10.1002/jgt.1010](https://doi.org/10.1002/jgt.1010)
 * [EP2013] L. Esperet, A. Parreau, *Acyclic edge-coloring using entropy compression*,
   European J. Combin. 34(6) (2013), 1019–1027. [arXiv:1206.1535](https://arxiv.org/abs/1206.1535)
-* [FLM2020] P. M. S. Fialho, B. N. B. de Lima, A. Procacci, *A new bound on the acyclic edge
+* [FLP2020] P. M. S. Fialho, B. N. B. de Lima, A. Procacci, *A new bound on the acyclic edge
   chromatic number*, Discrete Math. 343(11) (2020), 112037.
   [arXiv:1912.04436](https://arxiv.org/abs/1912.04436)
 * [KLS2026] L. Kirousis, J. Livieratos, A. Singh, *An improvement on the bound for the acyclic
   chromatic index* (2026). [arXiv:2602.14859](https://arxiv.org/abs/2602.14859)
+* [Rex2026] rexmhall09, *Acyclic chromatic index: $C_{55} \le 3.048$, proof note and
+  ball-arithmetic certificate* (1 Dec 2026).
+  <https://github.com/rexmhall09/acyclic-chromatic-index-bound/tree/ef9e2301be6460972904ac895094855d99619411>
+* [Feng2026-55a] K. Feng, *Rational supersolution and verification for the acyclic chromatic
+  index* (8 Dec 2026).
+  <https://github.com/kelvinfkr/tao-55a-certificate-20261208/tree/9c7f4d3e0305c7063f2f15064fa77a30acb8915b>
 -/
 
 @[expose] public section
@@ -54,7 +60,7 @@ noncomputable def C55a : ℝ :=
     ∀ {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
       (G.acyclicChromaticIndex : ℝ) ≤ c * G.maxDegree + o G.maxDegree}
 
-/-- $C_{55}$ is conjectured to be $1$. This would follow from the acyclic edge coloring
+/-- $C_{55a}$ is conjectured to be $1$. This would follow from the acyclic edge coloring
 conjecture $\chi_a'(G) \le \Delta + 2$ [ASZ01, Conjecture 1]. -/
 @[category research open, AMS 5]
 theorem c55a_eq_one : C55a = 1 := by
@@ -83,19 +89,23 @@ theorem c55a_upper_bound_first : C55a ≤ 16 := by
 theorem c55a_le_4 : C55a ≤ 4 := by
   sorry
 
-/-- An intermediate upper bound: $\chi_a'(G) \le 3.569(\Delta - 1)$ [FLM2020]. -/
+/-- An intermediate upper bound: $\chi_a'(G) \le 3.569(\Delta - 1)$ [FLP2020]. -/
 @[category research solved, AMS 5]
 theorem c55a_le_3_569 : C55a ≤ 3.569 := by
   sorry
 
-/-- The best known upper bound: $\chi_a'(G) \le \lceil 3.142(\Delta - 1) \rceil + 1$ [KLS2026]. -/
+/-- The best upper bound listed without an asterisk on Tao's page:
+$\chi_a'(G) \le \lceil 3.142(\Delta - 1) \rceil + 1$ [KLS2026]. Refinements of its argument,
+listed there with an asterisk (minimal verification), give $C_{55a} \le 3.048$ [Rex2026] and
+$C_{55a} \le 3.047766084$ [Feng2026-55a]. -/
 @[category research solved, AMS 5]
 theorem c55a_upper_bound : C55a ≤ 3.142 := by
   sorry
 
-/-- Can the best known upper bound be improved to below $3.141$? -/
+/-- Can the upper bound be improved to below $3.047$, beyond the claimed bounds of [Rex2026] and
+[Feng2026-55a]? -/
 @[category research open, question, AMS 5]
-theorem c55a_upper_bound_improved : C55a < 3.141 := by
+theorem c55a_upper_bound_improved : C55a < 3.047 := by
   sorry
 
 end Constant55a
