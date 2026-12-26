@@ -43,10 +43,12 @@ theorem erdos_200 :
     (fun n => (longestPrimeArithmeticProgressions n : ℝ)) =o[atTop] (fun n => log n) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 It follows from the prime number theorem that such a progression has length $\leq(1+o(1))\log N$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/883e29492912af79e9c65380917a4216c9146457/proofs/Erdos200_Upper/Bridge_Erdos200_Upper.lean"]
 theorem erdos_200.variants.upper : ∃ (o : ℕ → ℝ) (_ : o =o[atTop] (1 : ℕ → ℝ)),
     ∀ n, longestPrimeArithmeticProgressions n ≤ (1 + o n) * log n := by
   sorry
