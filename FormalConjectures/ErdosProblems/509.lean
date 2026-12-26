@@ -81,11 +81,17 @@ Let $f(z) ∈ ℂ[z]$ be a monic non-constant polynomial. Can the set
 $\{z ∈ ℂ : |f(z)| ≤ 1\}$
 be covered by a set of closed discs the sum of whose radii is $≤ 2$?
 
-The answer is yes: Gao gave a Lean proof, registered as
-[PALOMAR-2026-12-19-000181](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000181).
+The answer is yes. Of the two Lean proofs cited here, Sepehr Karimi's was public first,
+on [15 December 2026](https://github.com/lefttosolve2/open-math-agents/pull/298833)
+([PALOMAR-2026-12-20-000028](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000028)).
+Leo Gao's independent proof, public on
+[16 December 2026](https://github.com/Leo66Gao/solved-conjectures/commit/46901c328b59c6b9a35af777ed603137c5d5496d)
+([PALOMAR-2026-12-19-000181](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000181)),
+also bounds the number of discs by the degree of $f$ and shows that $2$ is sharp.
 -/
-@[category research solved, question, AMS 30, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000181"]
+@[category research solved, question, AMS 30,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000028",
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000181"]
 theorem erdos_509 : ∀ (f : ℂ[X]), f.Monic → f.natDegree ≠ 0 →
     ∃ (ι : Type), Nonempty (BoundedDiscCover {z | ‖f.eval z‖ ≤ 1} 2 ι) := by
   sorry
