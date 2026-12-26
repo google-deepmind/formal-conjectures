@@ -20,7 +20,15 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 1176
 
-*Reference:* [erdosproblems.com/1176](https://www.erdosproblems.com/1176)
+*References:*
+- [erdosproblems.com/1176](https://www.erdosproblems.com/1176)
+- [HaKo03] András Hajnal and Péter Komjáth, [Some remarks on the simultaneous chromatic
+  number](https://kope.web.elte.hu/html/hajkosimult.pdf). Combinatorica 23 (2003), 89–104.
+- [HHKK26] W. Howe, G. Huffman, J. Kohlmeyer and L. Kruer, [Relative independence of the
+  simultaneous chromatic number at $\aleph_1$](https://hexagonmath.org/pdf/2611.00585v1).
+- [Ru26] Juan Rusakiewicz Serna, [A set forcing for the failure of simultaneous chromatic
+  number at $\aleph_1$](https://github.com/jrusakie/erdos-1176/blob/b2f0c45ffa9ea683544ee1d1499414377af904cd/1176.pdf), research draft III-C3c (2026).
+- [Lean formalization of the independence result](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000081&version=2)
 -/
 
 @[expose] public section
@@ -34,7 +42,11 @@ Let $G$ be a graph with chromatic number $\aleph_1$. Is it true that there is a 
 edges with $\aleph_1$ many colours such that, in any countable colouring of the vertices, there
 exists a vertex colour containing all edge colours?
 
-A problem of Erdős, Galvin, and Hajnal. The consistency of this was proved by Hajnal and Komjáth.
+A problem of Erdős, Galvin, and Hajnal. Hajnal and Komjáth [HaKo03, Theorem 1] proved
+the consistency of a positive answer. Howe, Huffman, Kohlmeyer and Kruer [HHKK26] obtained the
+negative consistency result assuming a Woodin cardinal. Rusakiewicz Serna [Ru26] gives a
+different argument assuming only the consistency of ZFC. Under this assumption, both answers
+are consistent with ZFC + GCH, so the question is independent of ZFC and of ZFC + GCH.
 -/
 @[category research open, question, AMS 3 5]
 theorem erdos_1176 :
