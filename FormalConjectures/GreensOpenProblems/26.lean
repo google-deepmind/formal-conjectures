@@ -66,11 +66,13 @@ theorem green_26.variants.yu25 :
 
 open Asymptotics Filter
 
+set_option linter.style.formal_proof_palomar false in
 /--
 [ALM91] showed that if 100 is replaced by $\leq c(p) \log n$ then the result is true for
 $\mathbb{F}^n_p$.
 -/
-@[category research solved, AMS 5 11 15]
+@[category research solved, AMS 5 11 15,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/60cb512cd68748e5f624e848909c81af3a9c6c58/proofs/Green26_ALM91/Bridge_Green26_ALM91.lean"]
 theorem green_26.variants.alm91 :
     ∀ (p : ℕ) [Fact p.Prime],
       ∃ (k : ℕ → ℕ),
