@@ -24,6 +24,8 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/66](https://www.erdosproblems.com/66)
 - [Er80] Erdős, Paul, *A survey of problems in combinatorial number theory*.
   Ann. Discrete Math. (1980), 89–115.
+- [Ho07] G. Horváth, *An improvement of a theorem of Erdős and Sárközy*.
+  Pollack Periodica (2007), 155–161.
 -/
 
 @[expose] public section
@@ -34,9 +36,9 @@ open Filter AdditiveCombinatorics
 open scoped Topology
 
 /--
-Is there a set $A \subseteq \mathbb{N}$ such that
+Is there $A\subseteq \mathbb{N}$ such that
 $$\lim_{n\to \infty}\frac{1_A\ast 1_A(n)}{\log n}$$
-exists and is $\ne 0$?
+exists and is $\neq 0$?
 
 Yes. See Chengyi Fang's Lean theorem `Erdos66.erdos_66`, obtained by taking $c=1$
 in the prescribed-limit theorem below. The [paper](https://doi.org/10.5281/zenodo.25121854)
