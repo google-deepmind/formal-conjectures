@@ -29,8 +29,9 @@ correlation conjecture formalized here: for every $k \ge 1$ and any injective tu
 shifts $h_1, \dots, h_k$, the Cesàro average $\frac{1}{N} \sum_{n=1}^N \prod_{i=1}^k \lambda(n +
 h_i)$ tends to $0$ as $N \to \infty$. Wikipedia's *Nilsequence* article mentions Chowla's conjecture
 qualitatively via its nilsequence equivalence without giving the correlation formula; the statements
-below follow [Ch65], Matomäki–Radziwiłł–Tao [MRT15], and Tao [Ta16]. Unweighted $k$-point
-correlations remain open for every $k \ge 2$.
+below follow [Ch65], Matomäki–Radziwiłł–Tao [MRT15], and Tao [Ta16].
+
+Vojdanovski [Vo26] proved the linear-shift conjecture for every fixed positive order.
 
 *References:*
 - [Ch65] S. Chowla, *The Riemann Hypothesis and Hilbert's Tenth Problem*, Gordon and Breach,
@@ -41,6 +42,8 @@ correlations remain open for every $k \ge 2$.
   correlations*, Forum Math. Pi **4** (2016), e8, 1–36.
 - [La09] E. Landau, *Handbuch der Lehre von der Verteilung der Primzahlen*, Vol. 2, Teubner,
   Leipzig, 1909, §157.
+- [Vo26] Vlado Vojdanovski, [*Ordinary Chowla correlations of all orders*](https://hexagonmath.org/2612.02033v2),
+  Theorem 1, 2026.
 - [Wikipedia: Nilsequence](https://en.wikipedia.org/wiki/Nilsequence#Equivalent_form_for_averaged_Chowla_and_Sarnak_conjectures)
 -/
 
@@ -52,8 +55,13 @@ namespace ChowlaLiouvilleConjecture
 `h : Fin k → ℕ`, the Cesàro average $\frac{1}{N} \sum_{n=1}^N \prod_{i < k} \lambda(n + h_i)$
 tends to $0$ as $N \to \infty$. This linear-shift correlation is the special case
 $f(x) = \prod_{i < k} (x + h_i)$ of Chowla's polynomial conjecture [Ch65]. The hypothesis `1 ≤ k`
-excludes the empty product $1$, and injectivity excludes repeated factors $\lambda(n + h)^2 = 1$. -/
-@[category research open, AMS 11]
+excludes the empty product $1$, and injectivity excludes repeated factors $\lambda(n + h)^2 = 1$.
+
+This follows from Vojdanovski [Vo26, Theorem 1] with $a_i = 1$, $b_i = h_i$ and $c(n) = 1$.
+The unconditional Lean theorem `OrdinaryChowla.shifts` applies to the finite set of values of
+$h$. Injectivity lets us index its product by $i < k$. -/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000089&version=2"]
 theorem chowla_liouville_conjecture (k : ℕ) (hk : 1 ≤ k) (h : Fin k → ℕ)
     (hh : Function.Injective h) :
     Filter.Tendsto
