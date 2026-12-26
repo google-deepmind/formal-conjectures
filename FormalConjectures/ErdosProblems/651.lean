@@ -153,6 +153,7 @@ theorem erdos_651.variants.subexponential {k : ℕ} (hk : 3 ≤ k) :
     ∀ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, (f k n : ℝ) ≤ (1 + c) ^ n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 For $k = 2$ the lower bound of the question holds: $f_2(n) > (1+c)^n$ for some $c > 0$ and all
 large $n$. Erdős and Szekeres [ErSz60] proved that
@@ -160,7 +161,8 @@ $2^{n-2} + 1 \leq f_2(n)$, see [PoZa22, abstract and Section 1], and $(3/2)^n < 
 all $n \geq 5$. The Erdős-Klein-Szekeres conjecture (Erdős Problem 107) states that
 $f_2(n) = 2^{n-2} + 1$ for $n \geq 3$.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos651_Planar_PaperLib/Bridge_Erdos651_Planar.lean#L57"]
 theorem erdos_651.variants.planar :
     ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, (1 + c) ^ n < (f 2 n : ℝ) := by
   sorry
