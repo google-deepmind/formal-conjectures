@@ -58,6 +58,159 @@ def IsErdosLovaszFamily (n : ℕ) (F : Finset (Finset ℕ)) : Prop :=
 noncomputable def f (n : ℕ) : ℕ :=
   sInf {m : ℕ | ∃ F : Finset (Finset ℕ), IsErdosLovaszFamily n F ∧ F.card = m}
 
+/--
+The singleton family $\{\{0\}\}$ is an Erdős–Lovász family of order $1$.
+
+- **Intuition**: $\{0\}$ has size $1$, intersects itself, and the only set $S$ with
+  $|S| \le 1 - 1 = 0$ is $\emptyset$, which is disjoint from $\{0\}$.
+- **Necessity of conditions**: replacing $\{0\}$ by $\emptyset$ breaks $1$-uniformity and
+  self-intersection ($\emptyset \cap \emptyset = \emptyset$); taking the empty family $\emptyset$
+  fails the no-cover condition at $S = \emptyset$.
+-/
+@[category API, AMS 5]
+lemma isErdosLovaszFamily_one_singleton :
+    IsErdosLovaszFamily 1 {{0}} := by
+  unfold IsErdosLovaszFamily
+  refine ⟨by decide, by decide, ?_⟩
+  intro S hS
+  have hS0 : S = ∅ := Finset.card_eq_zero.mp (by simpa using hS)
+  subst S
+  exact ⟨{0}, by simp, by simp⟩
+
+/--
+Every Erdős–Lovász family of order $n$ is nonempty, hence has cardinality at least $1$.
+
+- **Intuition**: since $|\emptyset| = 0 \le n - 1$ in $\mathbb{N}$, the covering condition applied
+  to $S = \emptyset$ guarantees the existence of at least one member $A \in F$.
+- **Necessity of hypotheses**: removing the covering condition allows the empty family
+  $F = \emptyset$, which vacuously satisfies $n$-uniformity and pairwise intersection yet has
+  $|F| = 0$. (Note: for $n = 0$, the statement holds vacuously since no family satisfies
+  `IsErdosLovaszFamily 0 F`.)
+-/
+@[category API, AMS 5]
+lemma one_le_card_of_isErdosLovaszFamily {n : ℕ} {F : Finset (Finset ℕ)}
+    (hF : IsErdosLovaszFamily n F) : 1 ≤ F.card := by
+  obtain ⟨A, hA, _⟩ := hF.2.2 (∅ : Finset ℕ) (by simp)
+  exact Finset.one_le_card.mpr ⟨A, hA⟩
+
+/--
+The triangle $K_3$, represented as $\{\{0, 1\}, \{1, 2\}, \{0, 2\}\}$, is an Erdős–Lovász family
+of order $2$.
+
+- **Intuition**: any two edges of $K_3$ share a vertex, while any set $S$ of size at most
+  $2 - 1 = 1$ contains at most one vertex and is therefore disjoint from the opposite edge.
+- **Necessity of conditions**: dropping any edge (e.g. $\{\{0, 1\}, \{0, 2\}\}$) allows the
+  single vertex $S = \{0\}$ to hit every member, violating the covering condition.
+-/
+@[category API, AMS 5]
+lemma isErdosLovaszFamily_two_triangle :
+    IsErdosLovaszFamily 2 {{0, 1}, {1, 2}, {0, 2}} := by
+  unfold IsErdosLovaszFamily
+  refine ⟨by decide, by decide, ?_⟩
+  intro S hS
+  have hle : ∀ a ∈ S, ∀ b ∈ S, a = b := Finset.card_le_one.mp hS
+  by_cases h0 : 0 ∈ S
+  · refine ⟨{1, 2}, by simp, Finset.disjoint_left.mpr ?_⟩
+    intro x hx hx'
+    have hx0 : x = 0 := hle x hx 0 h0
+    simp [hx0] at hx'
+  · by_cases h1 : 1 ∈ S
+    · refine ⟨{0, 2}, by simp, Finset.disjoint_left.mpr ?_⟩
+      intro x hx hx'
+      have hx1 : x = 1 := hle x hx 1 h1
+      simp [hx1] at hx'
+    · refine ⟨{0, 1}, by simp, Finset.disjoint_left.mpr ?_⟩
+      intro x hx hx'
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hx'
+      rcases hx' with rfl | rfl
+      · exact h0 hx
+      · exact h1 hx
+
+/--
+Every Erdős–Lovász family of order $2$ has cardinality at least $3$.
+
+- **Intuition**: take any $A = \{a, b\} \in F$ ($a \neq b$, via $S = \emptyset$). The covering
+  condition at $S = \{a\}$ yields $B \in F$ with $a \notin B$ (so $B \neq A$), and pairwise
+  intersection $A \cap B \neq \emptyset$ forces $b \in B$. Applying the covering condition again
+  at $S = \{b\}$ yields $C \in F$ with $b \notin C$, so $C \neq A$ and $C \neq B$, giving three
+  distinct members $\{A, B, C\} \subseteq F$.
+- **Necessity of hypotheses**:
+  - Without pairwise intersection, $F = \{\{0, 1\}, \{2, 3\}\}$ is $2$-uniform with no $1$-vertex
+    cover yet $|F| = 2$.
+  - Without the covering condition, $F = \{\{0, 1\}, \{0, 2\}\}$ is a $2$-uniform intersecting
+    family yet $|F| = 2$.
+  - Without $2$-uniformity, $A$ cannot be split into two distinct elements $a \neq b$.
+-/
+@[category API, AMS 5]
+lemma three_le_card_of_isErdosLovaszFamily_two {F : Finset (Finset ℕ)}
+    (hF : IsErdosLovaszFamily 2 F) : 3 ≤ F.card := by
+  obtain ⟨A, hA, _⟩ := hF.2.2 (∅ : Finset ℕ) (by simp)
+  obtain ⟨a, b, _, rfl⟩ := Finset.card_eq_two.mp (hF.1 A hA)
+  obtain ⟨B, hB, hBa⟩ := hF.2.2 {a} (by simp)
+  have haB : a ∉ B := Finset.disjoint_singleton_left.mp hBa
+  have hAB : ({a, b} : Finset ℕ) ≠ B := by
+    intro h
+    rw [← h] at haB
+    exact haB (by simp)
+  obtain ⟨x, hx⟩ := hF.2.1 {a, b} hA B hB
+  have ⟨hxA, hxB⟩ := Finset.mem_inter.mp hx
+  have hbB : b ∈ B := by
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hxA
+    rcases hxA with rfl | rfl
+    · exact False.elim (haB hxB)
+    · exact hxB
+  obtain ⟨C, hC, hCb⟩ := hF.2.2 {b} (by simp)
+  have hbC : b ∉ C := Finset.disjoint_singleton_left.mp hCb
+  have hAC : ({a, b} : Finset ℕ) ≠ C := by
+    intro h
+    rw [← h] at hbC
+    exact hbC (by simp)
+  have hBC : B ≠ C := by
+    intro h
+    rw [← h] at hbC
+    exact hbC hbB
+  let T : Finset (Finset ℕ) := {{a, b}, B, C}
+  have hsub : T ⊆ F := by
+    simp [T, Finset.insert_subset_iff, hA, hB, hC]
+  have hnotMem : ({a, b} : Finset ℕ) ∉ ({B, C} : Finset (Finset ℕ)) := by
+    simp [hAB, hAC]
+  have hcard : T.card = 3 := by
+    dsimp [T]
+    rw [Finset.card_insert_of_notMem hnotMem, Finset.card_pair hBC]
+  exact hcard ▸ Finset.card_le_card hsub
+
+/--
+It is trivial that $f(1) = 1$, witnessed by $\{\{0\}\}$ and nonemptiness of every order-$1$
+Erdős–Lovász family.
+-/
+@[category test, AMS 5]
+theorem f_one : f 1 = 1 := by
+  have h1 : (1 : ℕ) ∈ {m : ℕ | ∃ F : Finset (Finset ℕ),
+      IsErdosLovaszFamily 1 F ∧ F.card = m} :=
+    ⟨{{0}}, isErdosLovaszFamily_one_singleton, by decide⟩
+  unfold f
+  apply le_antisymm
+  · exact csInf_le' h1
+  · refine le_csInf ⟨1, h1⟩ ?_
+    rintro m ⟨F, hF, rfl⟩
+    exact one_le_card_of_isErdosLovaszFamily hF
+
+/--
+It is trivial that $f(2) = 3$, witnessed by the triangle $K_3$ and the $3$-member lower bound for
+every order-$2$ Erdős–Lovász family.
+-/
+@[category test, AMS 5]
+theorem f_two : f 2 = 3 := by
+  have h3 : (3 : ℕ) ∈
+      {m : ℕ | ∃ F : Finset (Finset ℕ), IsErdosLovaszFamily 2 F ∧ F.card = m} :=
+    ⟨{{0, 1}, {1, 2}, {0, 2}}, isErdosLovaszFamily_two_triangle, by decide⟩
+  unfold f
+  apply le_antisymm
+  · exact csInf_le' h3
+  · refine le_csInf ⟨3, h3⟩ ?_
+    rintro m ⟨F, hF, rfl⟩
+    exact three_le_card_of_isErdosLovaszFamily_two hF
+
 set_option linter.style.formal_proof_palomar false in
 /--
 Let $f(n)$ be minimal such that there is an intersecting family $\mathcal{F}$ of sets of size $n$
