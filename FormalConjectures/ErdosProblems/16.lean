@@ -73,10 +73,11 @@ def positive_lower_density (S : Set ℕ) : Prop :=
   open scoped Classical in
   0 < atTop.liminf (fun n : ℕ ↦ ((count (· ∈ S) n : ℝ) / (n : ℝ) : EReal))
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Romanoff [Ro34] showed that the set of odd integers of this form has positive density.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos16_244_851_Romanoff/Bridge_Romanoff.lean"]
 theorem erdos_16.variant.romanoff :
     let S := { n : ℕ | Odd n ∧ ∃ k p : ℕ, p.Prime ∧ n = 2 ^ k + p }
     positive_lower_density S := by
