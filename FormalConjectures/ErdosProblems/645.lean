@@ -31,7 +31,6 @@ public import FormalConjecturesUtil
 
 namespace Erdos645
 
-set_option linter.style.formal_proof_palomar false in
 /--
 If ℕ is $2$-coloured then there must exist a monochromatic three-term arithmetic progression
 $x,x+d,x+2d$ such that $d>x$.
@@ -41,9 +40,32 @@ with $d>f(x)$ for any increasing function $f$.
 
 This was formalized in Lean by Alexeev using Aristotle and ChatGPT.
 -/
-@[category research solved, AMS 5 11, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/main/src/v4.24.0/ErdosProblems/Erdos645.lean"]
+@[category research solved, AMS 5 11]
 theorem erdos_645 (c : ℕ → Bool) : ∃ x d, 0 < x ∧ x < d ∧
     (∃ C, c x = C ∧ c (x + d) = C ∧ c (x + 2 * d) = C) := by
-  sorry
+  have other {p q r : Bool} (hp : p ≠ q) (hr : r ≠ p) : r = q := by
+    cases p <;> cases q <;> cases r <;> simp_all
+  by_contra h
+  have avoid (x y z : ℕ) (hx : 0 < x) (hy : 2 * x < y) (hz : x + z = 2 * y)
+      (hxy : c y = c x) : c z ≠ c x := fun hxz =>
+    h ⟨x, y - x, hx, by omega, c x, rfl, by rwa [show x + (y - x) = y by omega],
+      by rwa [show x + 2 * (y - x) = z by omega]⟩
+  obtain ⟨a, ha, hab⟩ : ∃ a : ℕ, 0 < a ∧ c a ≠ c (a + 2) := by
+    by_cases e : c 1 = c 3
+    · exact ⟨3, by decide, fun f => h ⟨1, 2, by decide, by decide, c 3, e, rfl, f.symm⟩⟩
+    · exact ⟨1, by decide, e⟩
+  -- The progressions through n and n + 1 share the endpoint 2 * n - a.
+  have step (n : ℕ) (hn : 2 * (a + 2) ≤ n) (hc : c n = c a) : c (n + 1) = c a := by
+    by_contra he
+    have hz := avoid a n (2 * n - a) ha (by omega) (by omega) hc
+    exact avoid (a + 2) (n + 1) (2 * n - a) (by omega) (by omega) (by omega)
+      (other hab he) (other hab hz)
+  have large (n : ℕ) (hn : 2 * (a + 2) ≤ n) : c n = c (a + 2) := other hab fun hc => by
+    have tail (k : ℕ) : c (n + k) = c a := by
+      induction k with
+      | zero => exact hc
+      | succ k ih => exact step (n + k) (by omega) ih
+    exact h ⟨n, n + 1, by omega, by omega, c a, hc, tail _, tail _⟩
+  exact h ⟨a + 2, 2 * (a + 2), by omega, by omega, _, rfl, large _ (by omega), large _ (by omega)⟩
 
 end Erdos645
