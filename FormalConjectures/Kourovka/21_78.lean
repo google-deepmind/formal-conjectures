@@ -165,12 +165,14 @@ $H^*(G, \mathbb{F}_p)$ is finitely generated?
 
 The answer is known to be yes if $G$ is abelian-by-($p$-adic analytic) (J. King, 1999).
 -/
-@[category research open, AMS 12 20]
-theorem kourovka_21_78 (p : ℕ) [Fact p.Prime] (G : Type) [Group G]
-    [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G]
-    [TotallyDisconnectedSpace G] (hG : IsProPGroup p G)
-    (hfin : ∀ n : ℕ, Finite (ContCohomology p G n)) :
-    IsFinitelyGeneratedCohomologyRing p G := by
+@[category research open, question, AMS 12 20]
+theorem kourovka_21_78 :
+    ∀ (p : ℕ) [Fact p.Prime] (G : Type) [Group G]
+      [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G]
+      [TotallyDisconnectedSpace G],
+      IsProPGroup p G →
+      (∀ n : ℕ, Finite (ContCohomology p G n)) →
+      IsFinitelyGeneratedCohomologyRing p G := by
   sorry
 
 end Kourovka.«21.78»
