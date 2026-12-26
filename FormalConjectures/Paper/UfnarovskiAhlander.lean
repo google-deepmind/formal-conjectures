@@ -63,21 +63,6 @@ lemma arithDeriv_mul_primes {a b : ℕ} (ha : a.Prime) (hb : b.Prime) (hab : a �
     Nat.mul_div_cancel_left b ha.pos, Nat.mul_div_cancel a hb.pos]
   omega
 
-/-- $D(1647082) = 823543$. -/
-@[category test, AMS 11]
-lemma arithDeriv_1647082 : arithDeriv 1647082 = 823543 := by
-  rw [show (1647082 : ℕ) = 2 * 823541 by norm_num,
-    arithDeriv_mul_primes Nat.prime_two (by norm_num : Nat.Prime 823541) (by norm_num)]
-
-/-- $7^7$ is a fixed point of $D$. -/
-@[category test, AMS 11]
-lemma arithDeriv_seven_pow_seven : arithDeriv (7 ^ 7) = 7 ^ 7 := by
-  have h7 : Nat.Prime 7 := by norm_num
-  unfold arithDeriv
-  rw [Nat.primeFactors_prime_pow (by norm_num) h7, Finset.sum_singleton, Nat.factorization_pow,
-    Finsupp.smul_apply, h7.factorization_self, smul_eq_mul, mul_one]
-  norm_num
-
 /-- Conjecture 2 of Ufnarovski–Åhlander as stated: every $n \ge 1$ has an iterate of $D$ equal to
 $0$, or the iterates of $D$ tend to $\infty$, or $n = p^p$ for a prime $p$. This is false. -/
 @[category research solved, AMS 11]
@@ -87,21 +72,25 @@ theorem conjecture2_false :
         Tendsto (fun k => arithDeriv^[k] n) atTop atTop ∨
         ∃ p, p.Prime ∧ n = p ^ p) := by
   intro H
+  have h7 : Nat.Prime 7 := by norm_num
+  have hfix : arithDeriv (7 ^ 7) = 7 ^ 7 := by
+    unfold arithDeriv
+    rw [Nat.primeFactors_prime_pow (by norm_num) h7, Finset.sum_singleton, Nat.factorization_pow,
+      Finsupp.smul_apply, h7.factorization_self, smul_eq_mul, mul_one]
+    norm_num
+  have h1 : arithDeriv 1647082 = 7 ^ 7 := by
+    rw [show (1647082 : ℕ) = 2 * 823541 by norm_num,
+      arithDeriv_mul_primes Nat.prime_two (by norm_num : Nat.Prime 823541) (by norm_num)] <;> norm_num
   have horbit : ∀ k, arithDeriv^[k + 1] 1647082 = 7 ^ 7 := fun k => by
-    rw [Function.iterate_succ_apply, arithDeriv_1647082,
-      show (823543 : ℕ) = 7 ^ 7 by norm_num]
-    exact Function.iterate_fixed arithDeriv_seven_pow_seven k
+    rw [Function.iterate_succ_apply, h1]
+    exact Function.iterate_fixed hfix k
   rcases H 1647082 (by norm_num) with ⟨k, hk⟩ | hT | ⟨p, hp, hpp⟩
   · cases k with
     | zero => norm_num at hk
     | succ j => rw [horbit j] at hk; norm_num at hk
-  · have hEq : ∀ᶠ k in atTop, arithDeriv^[k] 1647082 = 7 ^ 7 := by
-      filter_upwards [eventually_ge_atTop 1] with k hk
-      obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
-      exact horbit j
-    obtain ⟨k, hk1, hk2⟩ := ((tendsto_atTop.1 hT (7 ^ 7 + 1)).and hEq).exists
-    rw [hk2] at hk1
-    norm_num at hk1
+  · obtain ⟨k, hk1, hk2⟩ := ((tendsto_atTop.1 hT (7 ^ 7 + 1)).and (eventually_ge_atTop 1)).exists
+    obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+    simp only [horbit] at hk1 <;> norm_num at hk1
   · have h2 : (1647082 : ℕ).primeFactors = {2, 823541} := by
       rw [show (1647082 : ℕ) = 2 * 823541 by norm_num,
         Nat.primeFactors_mul (by norm_num) (by norm_num), Nat.prime_two.primeFactors,
@@ -110,6 +99,7 @@ theorem conjecture2_false :
     have hc := congrArg Finset.card (congrArg Nat.primeFactors hpp)
     rw [h2, Nat.primeFactors_pow _ hp.ne_zero, hp.primeFactors, Finset.card_pair (by norm_num)] at hc
     simp at hc
+
 
 /-- Emmons–Xiao's modified Conjecture 1 (arXiv:2201.12453), for the arithmetic derivative $D$:
 for every $n \ge 1$, exactly one of the following holds. Either $D^k(n) = 0$, or $D^k(n) = p^p$
