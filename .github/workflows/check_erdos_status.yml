@@ -5,14 +5,24 @@ on:
     - cron: '37 * * * *' # once an hour, 37 min past the hour
   workflow_dispatch: # Allow manual trigger
 
+permissions: {}
+
+concurrency:
+  group: check-erdos-status
+  cancel-in-progress: false
+
 jobs:
   check:
+    name: Check Erdős problem statuses
     runs-on: ubuntu-latest
     if: github.repository == 'google-deepmind/formal-conjectures'
     permissions:
-      issues: write
+      contents: read # Explicit read-only checkout permission (not persisted; see persist-credentials: false)
+      issues: write  # Required by scripts/check_erdos_status.py --create-issues
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
