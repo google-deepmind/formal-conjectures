@@ -136,6 +136,7 @@ theorem exp_add_pi_or_exp_add_mul_transcendental :
     Transcendental ℚ (π + rexp 1) ∨ Transcendental ℚ (π * exp 1) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 At least one of the Euler–Mascheroni constant $\gamma$ and the Gompertz constant $\delta$ is
 transcendental.
@@ -143,7 +144,8 @@ transcendental.
 [Ri12] Rivoal, T. (2012). On the arithmetic nature of the values of the gamma function, Euler's
 constant, and Gompertz's constant. Michigan Mathematical Journal, 61(2), 239–254.
 -/
-@[category research solved, AMS 11 33]
+@[category research solved, AMS 11 33, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Wikipedia_Transcendental_PaperLib/Bridge_Wikipedia_Transcendental.lean#L248"]
 theorem transcendental_eulerMascheroniConstant_or_gompertzConstant :
     Transcendental ℚ eulerMascheroniConstant ∨ Transcendental ℚ gompertzConstant := by
   sorry
@@ -162,12 +164,14 @@ The Gompertz constant $\delta$ is transcendental.
 theorem transcendental_gompertzConstant : Transcendental ℚ gompertzConstant := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 $\Gamma(1/2)$ is transcendental.
 
 [Ch84] Chudnovsky, G. (1984). Contributions to the theory of transcendental numbers.
 -/
-@[category research solved, AMS 33]
+@[category research solved, AMS 33, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Wikipedia_Transcendental_PaperLib/Bridge_Wikipedia_Transcendental.lean#L274"]
 theorem transcendental_gamma_one_div_two : Transcendental ℚ (1 / 2 : ℝ).Gamma := by
   sorry
 
