@@ -152,7 +152,8 @@ smooth over $k$ is separable over $k$.
 So the hypothesis `PerfectField k` cannot be dropped from `resolution_of_singularities` or from
 `resolution_of_singularities_of_topologicalKrullDim_le_three`.
 -/
-@[category textbook, AMS 14]
+@[category textbook, AMS 14, formal_proof using lean4 at
+  "https://github.com/raidwaleed/formal-conjectures-proofs/blob/dcd634a738b4fd8aeeb9d6a1f03a7beb103a2fa6/FormalConjecturesProofs/Wikipedia/ResolutionOfSingularities.lean#L108"]
 theorem exists_not_hasResolution_of_not_perfectField (k : Type u) [Field k]
     (hk : ¬ PerfectField k) :
     ∃ (X : Scheme.{u}) (sX : X ⟶ Spec (.of k)), IsIntegral X ∧ LocallyOfFiniteType sX ∧
