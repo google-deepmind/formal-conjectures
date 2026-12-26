@@ -302,6 +302,7 @@ public import FormalConjecturesForMathlib.Topology.CardinalInvariants
 public import FormalConjecturesForMathlib.Topology.Discrete
 public import FormalConjecturesForMathlib.Topology.GDelta
 public import FormalConjecturesForMathlib.Topology.Homogeneous
+public import FormalConjecturesForMathlib.Topology.KnotTheory.JonesPolynomial
 public import FormalConjecturesForMathlib.Topology.LebesgueCoveringDimension
 public import FormalConjecturesForMathlib.Topology.MetricSpace.Hyperbolic
 public import FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated
