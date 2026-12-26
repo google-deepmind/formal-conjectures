@@ -98,4 +98,60 @@ theorem positiveDensity2_imp_not_question2 : PositiveDensity2 → ¬ Question2 :
   have hNpos : (0 : ℝ) < N := by positivity
   nlinarith
 
+/-- Halving the even members converts the first condition to the second.
+Only the odd-number baseline can be lost. -/
+@[category test, AMS 11]
+theorem even_part {N : ℕ} {A : Finset ℕ} (hA : A ⊆ Finset.Icc 1 N)
+    (h : Admissible1 A) :
+    ∃ B : Finset ℕ, B ⊆ Finset.Icc 1 (N / 2) ∧ Admissible2 B ∧
+      A.card ≤ (N + 1) / 2 + B.card := by
+  let E := A \ oddsUpTo N
+  have even_mem {x : ℕ} (hx : x ∈ E) : 2 * (x / 2) = x := by
+    obtain ⟨ha, ho⟩ := Finset.mem_sdiff.mp hx
+    have hn : ¬Odd x := fun hx' => ho (Finset.mem_filter.mpr ⟨hA ha, hx'⟩)
+    rw [Nat.odd_iff] at hn
+    omega
+  refine ⟨E.image (· / 2), ?_, ?_, ?_⟩
+  · intro b hb
+    obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hb
+    have := Finset.mem_Icc.mp (hA (Finset.mem_sdiff.mp hx).1)
+    have he := even_mem hx
+    rw [Finset.mem_Icc]
+    omega
+  · intro a ha b hb hab hd
+    have lift_mem {t : ℕ} (ht : t ∈ E.image (· / 2)) : 2 * t ∈ A := by
+      obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp ht
+      rw [even_mem hx]
+      exact (Finset.mem_sdiff.mp hx).1
+    apply h _ (lift_mem ha) _ (lift_mem hb) (by omega)
+    rw [← mul_add, show 2 * a * (2 * b) = 2 * (2 * a * b) by ring]
+    exact mul_dvd_mul_left 2 hd
+  · have hinj : Set.InjOn (fun x : ℕ => x / 2) (E : Set ℕ) := by
+      intro x hx y hy he
+      exact (even_mem hx).symm.trans ((congrArg (2 * ·) he).trans (even_mem hy))
+    rw [Finset.card_image_of_injOn hinj, ← card_oddsUpTo]
+    have hc := Finset.card_le_card (show A ⊆ oddsUpTo N ∪ E from by
+      intro x hx
+      exact Finset.mem_union.mpr ((em (x ∈ oddsUpTo N)).imp_right fun hn =>
+        Finset.mem_sdiff.mpr ⟨hx, hn⟩))
+    exact hc.trans (Finset.card_union_le _ _)
+
+/-- A positive answer to the first question, even along a subsequence,
+forces a negative answer to the second. -/
+@[category test, AMS 11]
+theorem question1Weak_imp_not_question2 : Question1Weak → ¬ Question2 := by
+  rintro ⟨ε, hε, h⟩ h₂
+  obtain ⟨M, hM⟩ := h₂ ε hε
+  obtain ⟨K, hK⟩ := exists_nat_gt (1 / ε)
+  obtain ⟨N, hN, A, hA, ha, hc⟩ := h (max (2 * M) K)
+  obtain ⟨B, hB, hb, hcard⟩ := even_part hA ha
+  have hu := hM (N / 2) (by omega) B hB hb
+  have hlarge : 1 < (N : ℝ) * ε :=
+    (div_lt_iff₀ hε).mp (hK.trans_le (by exact_mod_cast (show K ≤ N by omega)))
+  have h₁ : 2 * (A.card : ℝ) ≤ N + 1 + 2 * (B.card : ℝ) := by
+    exact_mod_cast (show 2 * A.card ≤ N + 1 + 2 * B.card by omega)
+  have hhalf : 2 * ((N / 2 : ℕ) : ℝ) ≤ N := by
+    exact_mod_cast (show 2 * (N / 2) ≤ N by omega)
+  nlinarith [mul_le_mul_of_nonneg_left hhalf hε.le]
+
 end Erdos327
