@@ -76,4 +76,17 @@ theorem erdos_1020 (r : ℕ) (hr : 3 ≤ r) (n k : ℕ) (hk : 0 < k)
       (n.choose r - (n - k + 1).choose r) := by
   sorry
 
+/--
+The two classical constructions give the lower bound predicted by Erdős Problem 1020:
+all $r$-subsets of an $(rk-1)$-element set, and all $r$-subsets meeting a fixed
+$(k-1)$-element set. Neither contains $k$ pairwise disjoint edges.
+-/
+@[category textbook, AMS 5,
+  formal_proof using lean4 at
+  "https://github.com/Svyable/formal-conjectures/blob/cf3676124b22b0bf945745c5365e96d6577fc53d/FormalConjectures/ErdosProblems/1020.lean#L203"]
+theorem erdos_1020.variants.lower_bound (r n k : ℕ) (hr : 0 < r) (hk : 0 < k)
+    (hrk : r * k - 1 ≤ n) :
+    max ((r * k - 1).choose r) (n.choose r - (n - k + 1).choose r) ≤ f n r k := by
+  sorry
+
 end Erdos1020
