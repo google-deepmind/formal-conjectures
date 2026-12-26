@@ -61,15 +61,22 @@ Here $n$ is the number of vertices, and $o_c(n)$ is uniform over all such graphs
 $\tau(G)$ is `SimpleGraph.cliqueTransversalNumber`, which (as in Erdős Problem 151) ignores
 maximal cliques on one vertex; this makes no difference here, since for large $n$ every maximal
 clique has at least $cn \geq 2$ vertices.
+
+The answer is **no**. For each fixed $0 < c < 1$, OpenAI Codex and Cinna Davis
+([itsdavis.com](https://itsdavis.com/)) gave a
+[counterexample](https://github.com/1337isnot1337/solved-conjectures/blob/dadaaae8c4a91f953740c790566281c5850c27d4/results/erdos-611-clique-transversals/LINEAR-TRANSVERSALS.md)
+satisfying the clique size condition with $\tau(G) \geq \delta_c n$ for some
+$\delta_c > 0$ and all sufficiently large $n$.
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000234"]
 theorem erdos_611.parts.i :
-    ∀ c > (0 : ℝ), ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop, ∀ G : SimpleGraph (Fin n),
+    ¬ ∀ c > (0 : ℝ), ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop, ∀ G : SimpleGraph (Fin n),
       AllMaximalCliquesAtLeast G (c * (n : ℝ)) →
         (G.cliqueTransversalNumber : ℝ) ≤ ε * (n : ℝ) := by
   sorry
 
-def erdos_611.parts.ii.answer : ℝ → ℕ → ℝ := sorry
+def erdos_611.parts.ii.answer : ℝ → ℕ → ℝ := fun _ n ↦ (n : ℝ)
 
 /--
 For $0 < c < 1$, estimate the minimal $k_c(n)$ such that if every maximal clique in a graph $G$
@@ -78,8 +85,13 @@ on $n$ vertices has at least $k_c(n)$ vertices then $\tau(G) < (1 - c)n$.
 We require $c < 1$: for $c \geq 1$ the bound $\tau(G) < (1 - c)n \leq 0$ is impossible, so
 $k_c(n)$ is degenerate. Erdős, Gallai, and Tuza [EGT92] proved a lower bound of the form
 $k_c(n) \geq n^{c'/\log\log n}$ for some $c' > 0$ (as reported on erdosproblems.com).
+
+OpenAI Codex and Cinna Davis ([itsdavis.com](https://itsdavis.com/))
+[proved](https://github.com/1337isnot1337/solved-conjectures/blob/dadaaae8c4a91f953740c790566281c5850c27d4/results/erdos-611-clique-transversals/THRESHOLD.md)
+that $k_c(n) = \Theta_c(n)$ for every $0 < c < 1$. Both parts are formalized in Lean 4.
 -/
-@[category research open, question value, AMS 5]
+@[category research solved, question value, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000234"]
 theorem erdos_611.parts.ii :
     ∀ c : ℝ, 0 < c → c < 1 →
       (fun n ↦ (cliqueThreshold c n : ℝ)) =Θ[atTop] erdos_611.parts.ii.answer c := by
