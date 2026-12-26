@@ -25,6 +25,9 @@ public import FormalConjectures.Wikipedia.ABC
 - [erdosproblems.com/373](https://www.erdosproblems.com/373)
 - [Lu07] Luca, Florian, *On factorials which are products of factorials*. Math. Proc. Cambridge
   Philos. Soc. 143 (2007), no. 3, 533-542.
+- [OAI26] OpenAI, *The abc conjecture*, OpenAI Math Release preprint (11 December 2026, not
+  yet refereed), [preprint](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf),
+  [Lean development](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean).
 -/
 
 @[expose] public section
@@ -44,8 +47,12 @@ abbrev S : Set (ℕ × List ℕ) :=
 /--
 Show that the equation `n!=a_1!a_2!···a_k!`, with `n−1 > a_1 ≥ a_2 ≥ ··· ≥ a_k ≥ 2`, has
 only finitely many solutions.
+
+This follows from the $abc$ conjecture [Lu07] (see `erdos_373.variants.of_abc`). The linked Lean
+proof combines that implication with OpenAI's Lean proof of `ABC.abc` [OAI26].
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000022"]
 theorem erdos_373 : S.Finite := by
   sorry
 
