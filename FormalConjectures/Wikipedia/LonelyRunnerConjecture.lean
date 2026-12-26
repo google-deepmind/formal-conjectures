@@ -32,6 +32,10 @@ public import FormalConjecturesUtil
 - D. H. Silver, *Unconditional computer-assisted proofs and Lean 4 verification of the lonely
   runner conjecture up to 18 runners*, https://github.com/silverdavi/lonely-runner,
   doi:10.5281/zenodo.24641893 (2026).
+- T. Trakulthongchai, *Nine and ten lonely runners*, Electron. J. Combin. 33 (2) (2026), P2.46
+  (preprint arXiv:2511.22427, 2025).
+- D. H. Silver, *Subproblems, machinery, barriers, and new bounds across the lonely runner
+  conjecture*, https://github.com/silverdavi/lonely-runner, doi:10.5281/zenodo.25420817 (2026).
 -/
 
 @[expose] public section
@@ -119,6 +123,20 @@ certificates and geometry-of-numbers inputs as hypotheses.
 @[category research solved, AMS 5 11]
 theorem lonely_runner_conjecture.variants.up_to_eighteen_runners
     (n : ℕ) (hn : 1 ≤ n) (hle : n ≤ 17) :
+    deltaGap n ≥ 1 / ((n : ℝ) + 1) := by
+  sorry
+
+/--
+**Up to ten runners (`n ≤ 9` nonzero speeds; Rosenfeld 2025 for `n = 7, 8`, Trakulthongchai 2025
+for `n = 8, 9`).**
+Proved unconditionally in the Lean 4 kernel across `1 ≤ n ≤ 9` (`LRC89`,
+doi:10.5281/zenodo.25420817), with `n = 7, 8` also independently formalized in Lean 4 by Bonfioli
+(`ElVec1o/lonely-runner-eight-and-nine-runners`, doi:10.5281/zenodo.24359604).
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000065&version=1"]
+theorem lonely_runner_conjecture.variants.up_to_ten_runners
+    (n : ℕ) (hn : 1 ≤ n) (hle : n ≤ 9) :
     deltaGap n ≥ 1 / ((n : ℝ) + 1) := by
   sorry
 
