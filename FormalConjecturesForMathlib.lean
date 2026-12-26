@@ -64,6 +64,7 @@ public import FormalConjecturesForMathlib.Combinatorics.Additive.EssentialCompon
 public import FormalConjecturesForMathlib.Combinatorics.Additive.GowersNorm
 public import FormalConjecturesForMathlib.Combinatorics.Additive.RestrictedSumset
 public import FormalConjecturesForMathlib.Combinatorics.Additive.VCDim
+public import FormalConjecturesForMathlib.Combinatorics.Additive.VCDimConvex
 public import FormalConjecturesForMathlib.Combinatorics.Basic
 public import FormalConjecturesForMathlib.Combinatorics.BoundaryWeightedGraph
 public import FormalConjecturesForMathlib.Combinatorics.Digraph.AcyclicSet
