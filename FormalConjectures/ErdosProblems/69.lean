@@ -42,7 +42,7 @@ irrational? (Here $\omega(n)$ counts the number of distinct prime divisors of $n
 The answer is yes: this was proved unconditionally in [TaTe25, Theorem 1.3].
 -/
 @[category research solved, question, AMS 11]
-theorem erdos_69 : Irrational <| ∑' n, ω (n + 2) / 2 ^ (n + 2) := by
+theorem erdos_69 : Irrational <| ∑' n, (ω (n + 2) : ℝ) / 2 ^ (n + 2) := by
   sorry
 
 /--
