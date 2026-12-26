@@ -55,6 +55,45 @@ theorem conjecture204 :
         if Odd n then d.getD (n / 2) 0 else (d.getD (n / 2 - 1) 0 + d.getD (n / 2) 0) / 2
       2 + median ≤ (sSup {k | 3 ≤ k ∧ (cycleGraph k).IsIndContained G} : ℕ) →
         ∃ a b : α, ∃ p : G.Walk a b, p.IsHamiltonian := by
-  sorry
+  intro h
+  let G := fromRel fun u v : Fin 8 => u.val < 3 ∧ 3 ≤ v.val ∧ v.val ≠ u.val + 5
+  have hc : G.Connected := by
+    refine G.connected_iff_exists_forall_reachable.mpr ⟨3, fun v => ?_⟩
+    have cover : ∀ v, G.Adj 3 v ∨ ∃ w, G.Adj 3 w ∧ G.Adj w v := by decide
+    rcases cover v with hv | ⟨w, hw, hv⟩
+    · exact hv.reachable
+    · exact hw.reachable.trans hv.reachable
+  have hd : Gᶜ.degreeSequence = [3, 3, 3, 4, 4, 5, 5, 5] := by
+    have hm : (Finset.univ.val.map fun v => Gᶜ.degree v) =
+        ↑([3, 3, 3, 4, 4, 5, 5, 5] : List ℕ) := by decide
+    rw [degreeSequence, hm, Multiset.coe_sort]
+    exact List.mergeSort_eq_self (· ≤ ·) (by decide)
+  have hcycle : 6 ≤ sSup {k | 3 ≤ k ∧ (cycleGraph k).IsIndContained G} := by
+    apply le_csSup
+    · refine ⟨8, ?_⟩
+      rintro k ⟨_, ⟨e⟩⟩
+      simpa using Fintype.card_le_of_injective _ e.injective
+    let f : Fin 6 → Fin 8 := ![0, 7, 1, 5, 2, 6]
+    have hf : ∀ u v, G.Adj (f u) (f v) ↔ (cycleGraph 6).Adj u v := by decide
+    exact ⟨by decide, ⟨⟨⟨f, by unfold Function.Injective; decide⟩, hf _ _⟩⟩⟩
+  obtain ⟨a, b, p, hp⟩ := h (Fin 8) G hc (by decide) (by
+    refine le_trans ?_ (Nat.cast_le.mpr hcycle)
+    norm_num [hd, List.getD])
+  -- The four disjoint edges in alternating positions must all meet the smaller part.
+  have hlen : p.length = 7 := by simpa using hp.length_eq
+  have pick (i : Fin 4) : ∃ j : ℕ, 2 * i.val ≤ j ∧ j ≤ 2 * i.val + 1 ∧ (p.getVert j).val < 3 := by
+    have cover : ∀ u v, G.Adj u v → u.val < 3 ∨ v.val < 3 := by decide
+    rcases cover _ _ (p.adj_getVert_succ (i := 2 * i.val) (by omega)) with hu | hv
+    · exact ⟨_, le_rfl, Nat.le_succ _, hu⟩
+    · exact ⟨_, Nat.le_succ _, le_rfl, hv⟩
+  choose j hj hk hl using pick
+  let g (i : Fin 4) : Fin 3 := ⟨_, hl i⟩
+  have hg : Function.Injective g := by
+    intro i k hik
+    have he : p.getVert (j i) = p.getVert (j k) := Fin.ext (congrArg (@Fin.val 3) hik)
+    have := hp.isPath.getVert_injOn (by simp; grind) (by simp; grind) he
+    grind
+  exact (by decide : ¬ Fintype.card (Fin 4) ≤ Fintype.card (Fin 3))
+    (Fintype.card_le_of_injective _ hg)
 
 end WrittenOnTheWallII.GraphConjecture204
