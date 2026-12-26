@@ -24,6 +24,8 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/66](https://www.erdosproblems.com/66)
 - [Er80] Erdős, Paul, *A survey of problems in combinatorial number theory*.
   Ann. Discrete Math. (1980), 89–115.
+- [Ho07] G. Horváth, *An improvement of a theorem of Erdős and Sárközy*.
+  Pollack Periodica (2007), 155–161.
 -/
 
 @[expose] public section
@@ -34,13 +36,32 @@ open Filter AdditiveCombinatorics
 open scoped Topology
 
 /--
-Is there a set $A \subseteq \mathbb{N}$ such that
+Is there $A\subseteq \mathbb{N}$ such that
 $$\lim_{n\to \infty}\frac{1_A\ast 1_A(n)}{\log n}$$
-exists and is $\ne 0$?
+exists and is $\neq 0$?
+
+Yes. See Chengyi Fang's Lean theorem `Erdos66.erdos_66`, obtained by taking $c=1$
+in the prescribed-limit theorem below. The [paper](https://doi.org/10.5281/zenodo.25121854)
+also records an earlier verification of this question by JenW1N.
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000045"]
 theorem erdos_66 : ∃ (A : Set ℕ) (c : ℝ), c ≠ 0 ∧
     Tendsto (fun n ↦ (sumRep A n : ℝ) / Real.log n) atTop (𝓝 c) := by
+  sorry
+
+/--
+For every real $c>0$, there is an infinite set of positive integers for which
+the ordered representation count divided by $\log n$ tends to $c$.
+
+See `Erdos66.prescribed_sumRep` in the same archive. Codex generated the proof
+and its Lean formalization for Chengyi Fang's project.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000045"]
+theorem erdos_66.variants.prescribed_limit (c : ℝ) (hc : 0 < c) :
+    ∃ A : Set ℕ, A.Infinite ∧ (∀ a ∈ A, 0 < a) ∧
+      Tendsto (fun n ↦ (sumRep A n : ℝ) / Real.log n) atTop (𝓝 c) := by
   sorry
 
 /--
