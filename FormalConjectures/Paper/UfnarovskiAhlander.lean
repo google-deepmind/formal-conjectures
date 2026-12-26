@@ -80,7 +80,8 @@ theorem conjecture2_false :
     norm_num
   have h1 : arithDeriv 1647082 = 7 ^ 7 := by
     rw [show (1647082 : ℕ) = 2 * 823541 by norm_num,
-      arithDeriv_mul_primes Nat.prime_two (by norm_num : Nat.Prime 823541) (by norm_num)] <;> norm_num
+      arithDeriv_mul_primes Nat.prime_two (by norm_num : Nat.Prime 823541) (by norm_num)]
+    norm_num
   have horbit : ∀ k, arithDeriv^[k + 1] 1647082 = 7 ^ 7 := fun k => by
     rw [Function.iterate_succ_apply, h1]
     exact Function.iterate_fixed hfix k
@@ -90,7 +91,8 @@ theorem conjecture2_false :
     | succ j => rw [horbit j] at hk; norm_num at hk
   · obtain ⟨k, hk1, hk2⟩ := ((tendsto_atTop.1 hT (7 ^ 7 + 1)).and (eventually_ge_atTop 1)).exists
     obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
-    simp only [horbit] at hk1 <;> norm_num at hk1
+    simp only [horbit] at hk1
+    norm_num at hk1
   · have h2 : (1647082 : ℕ).primeFactors = {2, 823541} := by
       rw [show (1647082 : ℕ) = 2 * 823541 by norm_num,
         Nat.primeFactors_mul (by norm_num) (by norm_num), Nat.prime_two.primeFactors,
