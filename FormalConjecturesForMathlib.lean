@@ -66,6 +66,7 @@ public import FormalConjecturesForMathlib.Combinatorics.Additive.RestrictedSumse
 public import FormalConjecturesForMathlib.Combinatorics.Additive.VCDim
 public import FormalConjecturesForMathlib.Combinatorics.Basic
 public import FormalConjecturesForMathlib.Combinatorics.BoundaryWeightedGraph
+public import FormalConjecturesForMathlib.Combinatorics.Digraph.AcyclicSet
 public import FormalConjecturesForMathlib.Combinatorics.Digraph.Cycle
 public import FormalConjecturesForMathlib.Combinatorics.Digraph.Tournament
 public import FormalConjecturesForMathlib.Combinatorics.DistinctSubsetProducts
@@ -175,6 +176,7 @@ public import FormalConjecturesForMathlib.Data.Nat.Prime.Defs
 public import FormalConjecturesForMathlib.Data.Nat.Prime.Finset
 public import FormalConjecturesForMathlib.Data.Nat.Prime.Infinite
 public import FormalConjecturesForMathlib.Data.Nat.Prime.Nth
+public import FormalConjecturesForMathlib.Data.Nat.Prime.Pocklington
 public import FormalConjecturesForMathlib.Data.Nat.Squarefree
 public import FormalConjecturesForMathlib.Data.Real.Constants
 public import FormalConjecturesForMathlib.Data.Real.NearestInt
@@ -213,6 +215,7 @@ public import FormalConjecturesForMathlib.InformationTheory.FiniteEntropy
 public import FormalConjecturesForMathlib.Lean.Elab.InfoTree.Util
 public import FormalConjecturesForMathlib.LinearAlgebra.AffineSpace.Simplex.Basic
 public import FormalConjecturesForMathlib.LinearAlgebra.GeneralLinearGroup
+public import FormalConjecturesForMathlib.LinearAlgebra.Matrix.GeneralizedMatrixFunction
 public import FormalConjecturesForMathlib.LinearAlgebra.QuadraticForm.UInvariant
 public import FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup
 public import FormalConjecturesForMathlib.Logic.Equiv.Fin.Rotate
@@ -241,6 +244,7 @@ public import FormalConjecturesForMathlib.NumberTheory.Divisors
 public import FormalConjecturesForMathlib.NumberTheory.ExpansionEntropy
 public import FormalConjecturesForMathlib.NumberTheory.Harmonic
 public import FormalConjecturesForMathlib.NumberTheory.Lacunary
+public import FormalConjecturesForMathlib.NumberTheory.LeastNonresidue
 public import FormalConjecturesForMathlib.NumberTheory.LegendreSymbol.Basic
 public import FormalConjecturesForMathlib.NumberTheory.MultiplicativelyIndependent
 public import FormalConjecturesForMathlib.NumberTheory.NonUnitFractionSets
@@ -256,6 +260,7 @@ public import FormalConjecturesForMathlib.NumberTheory.PrimeGap
 public import FormalConjecturesForMathlib.NumberTheory.PrimesInAP
 public import FormalConjecturesForMathlib.NumberTheory.Primitive
 public import FormalConjecturesForMathlib.NumberTheory.PrimitivePrimeDivisor
+public import FormalConjecturesForMathlib.NumberTheory.PrimitiveSet
 public import FormalConjecturesForMathlib.NumberTheory.Refactorable
 public import FormalConjecturesForMathlib.NumberTheory.RiemannZetaZeros
 public import FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber
@@ -282,6 +287,7 @@ public import FormalConjecturesForMathlib.RingTheory.Ideal.Maximal
 public import FormalConjecturesForMathlib.RingTheory.IntersectionMultiplicity
 public import FormalConjecturesForMathlib.RingTheory.MvPolynomial.LexPlusPowers
 public import FormalConjecturesForMathlib.RingTheory.Noetherian.Defs
+public import FormalConjecturesForMathlib.RingTheory.PowerSeries.Exp
 public import FormalConjecturesForMathlib.RingTheory.SystemOfParameters
 public import FormalConjecturesForMathlib.RingTheory.Valuation.LocalUniformization
 public import FormalConjecturesForMathlib.SetTheory.Cardinal.Continuum

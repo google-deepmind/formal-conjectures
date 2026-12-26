@@ -96,10 +96,15 @@ A question of Brown, Erdős, and Freedman [BEF90]. This is the second question. 
 $b_i$ are nonzero integers, as in [BEU26]. Solymosi [So07] conjectured that the answer is no, and
 Cilleruelo and Granville [CiGr07] observed that the answer is no conditional on the
 Bombieri-Lang conjecture.
+
+The answer is no: Guillabert gave a Lean proof, registered as
+[PALOMAR-2026-12-09-000017](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000017).
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000017"]
 theorem erdos_782.parts.ii :
-    ∀ d : ℕ, ∃ (a : ℤ) (b : Fin d → ℤ),
+    ¬ ∀ d : ℕ, ∃ (a : ℤ) (b : Fin d → ℤ),
       (∀ i, b i ≠ 0) ∧ hilbertCube a b ⊆ {n : ℤ | IsSquare n} := by
   sorry
 

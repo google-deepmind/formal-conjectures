@@ -51,7 +51,8 @@ Solved by [GGM25], with at most $2K^{12}$ translates. The factor $2$ cannot be o
 $A = \mathbb{F}_2^n \setminus \{0\}$ one has $K = 2^n / (2^n - 1)$, so $K^C \to 1$ as
 $n \to \infty$, while every subspace of size at most $|A|$ is proper and two translates are needed.
 -/
-@[category research solved, question, AMS 5 11]
+@[category research solved, question, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-06-000006"]
 theorem green_49 :
     ∃ C > 0,
       ∀ n (A : Finset (𝔽₂ n)), A.Nonempty →

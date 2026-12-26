@@ -38,6 +38,11 @@ public import FormalConjecturesUtil
   [PALOMAR-2026-12-08-000005](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000005&version=1),
   [imperialsailren-netizen/erdos-161-lean](https://github.com/imperialsailren-netizen/erdos-161-lean),
   doi:10.5281/zenodo.24771800.
+- [Vos26] Voskresenskii, Aleksei, *Sparse-Projection Hypergraph Blow-Ups, Unconditional
+  Resolution of Erdős Problem #161 for All Uniformities t != 3, and the Ramsey Equivalence
+  Bridge to Erdős Problem #564* (2026),
+  https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000075&version=1,
+  [doi:10.5281/zenodo.25470018](https://doi.org/10.5281/zenodo.25470018).
 -/
 
 @[expose] public section
@@ -83,7 +88,9 @@ holds on subsets $X$ with no edges ($\binom{\lvert X\rvert}{t} = 0$). By [Mu26, 
 both bounds have asymptotic order $\Theta_{t,\alpha}((\log n)^{1/(t-1)})$. The jump at $\alpha = 0$
 for triples ($t = 3$) remains open.
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000075&version=1"]
 theorem erdos_161.parts.ii :
     ∀ t : ℕ, 3 ≤ t → ∀ α β : ℝ,
     0 < α → α < 1 / 2 → 0 < β → β < 1 / 2 →
@@ -254,6 +261,78 @@ theorem erdos_161.variants.of_hypergraph_nikiforov :
         0 < α → α < 1 / 2 → 0 < β → β < 1 / 2 →
         (fun n ↦ (Hypergraph.balancedColoringThreshold n t α : ℝ)) =Θ[atTop]
           (fun n ↦ (Hypergraph.balancedColoringThreshold n t β : ℝ)) := by
+  sorry
+
+/--
+Unconditional resolution of the Hypergraph Nikiforov Conjecture for all uniformities
+$2 \le t \le d$ [Mu26, Theorem 1], formalized unconditionally in [Vos26].
+-/
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000075&version=1"]
+theorem erdos_161.variants.hypergraph_nikiforov :
+    HypergraphNikiforovConjecture := by
+  sorry
+
+/--
+Complete zero-jump classification of `erdos_161.parts.i` on $[0, 1/2)$ for $t = 1$ and $t = 2$
+[Vos26].
+-/
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000075&version=1"]
+theorem erdos_161.variants.parts_i_zero_jumps (t : ℕ) (ht : t = 1 ∨ t = 2) :
+    {p | p.1 ∈ Set.Ico (0 : ℝ) (1 / 2) ∧ p.2 ∈ Set.Ico (0 : ℝ) (1 / 2) ∧
+      (fun n ↦ (Hypergraph.balancedColoringThreshold n t p.1 : ℝ)) =Θ[atTop]
+        (fun n ↦ (Hypergraph.balancedColoringThreshold n t p.2 : ℝ))} =
+      Set.Ico (0 : ℝ) (1 / 2) ×ˢ Set.Ico (0 : ℝ) (1 / 2) := by
+  sorry
+
+/--
+Complete single-jump classification of `erdos_161.parts.i` on $[0, 1/2)$ for every uniformity
+$t \ge 4$ ([Mu26, Corollary 3], formalized via $2s - 1$ stepping-up and iterated erase-max
+projection in [Vos26]): the unique jump occurs at $\alpha = 0$.
+-/
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000075&version=1"]
+theorem erdos_161.variants.parts_i_ge_four_single_jump (t : ℕ) (ht : 4 ≤ t) :
+    {p | p.1 ∈ Set.Ico (0 : ℝ) (1 / 2) ∧ p.2 ∈ Set.Ico (0 : ℝ) (1 / 2) ∧
+      (fun n ↦ (Hypergraph.balancedColoringThreshold n t p.1 : ℝ)) =Θ[atTop]
+        (fun n ↦ (Hypergraph.balancedColoringThreshold n t p.2 : ℝ))} =
+      {(0, 0)} ∪ (Set.Ioo (0 : ℝ) (1 / 2) ×ˢ Set.Ioo (0 : ℝ) (1 / 2)) := by
+  sorry
+
+/--
+Exact bidirectional characterization of the open $t = 3$ jump at $\alpha = 0$ [Vos26]:
+$F^{(3)}(n, 0) = \Theta(F^{(3)}(n, \alpha))$ ($\alpha \in (0, 1/2)$) holds if and only if
+$R_3(s) \le \exp(C s^2)$ eventually for some $C > 0$.
+-/
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000075&version=1"]
+theorem erdos_161.variants.t3_no_jump_iff_quadratic_exp_ramsey
+    (α : ℝ) (hα0 : 0 < α) (hα1 : α < 1 / 2) :
+    ((fun n ↦ (Hypergraph.balancedColoringThreshold n 3 0 : ℝ)) =Θ[atTop]
+      (fun n ↦ (Hypergraph.balancedColoringThreshold n 3 α : ℝ))) ↔
+    (∃ C : ℝ, 0 < C ∧ ∀ᶠ s : ℕ in atTop,
+      (Combinatorics.hypergraphRamsey 3 s : ℝ) ≤ Real.exp (C * (s : ℝ) ^ 2)) := by
+  sorry
+
+/--
+Bridge from Erdős Problem #564 (`Erdos564.erdos_564`) to the $t = 3$ jump of `erdos_161.parts.i`
+[Vos26]: $R_3(s) \ge 2^{2^{c s}}$ implies a unique jump on $[0, 1/2)$ at $\alpha = 0$.
+-/
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000075&version=1"]
+theorem erdos_161.variants.erdos_564_implies_t3_single_jump :
+    (∃ c : ℝ, 0 < c ∧ ∀ᶠ s : ℕ in atTop,
+      (2 : ℝ) ^ (2 : ℝ) ^ (c * (s : ℝ)) ≤ (Combinatorics.hypergraphRamsey 3 s : ℝ)) →
+    {p | p.1 ∈ Set.Ico (0 : ℝ) (1 / 2) ∧ p.2 ∈ Set.Ico (0 : ℝ) (1 / 2) ∧
+      (fun n ↦ (Hypergraph.balancedColoringThreshold n 3 p.1 : ℝ)) =Θ[atTop]
+        (fun n ↦ (Hypergraph.balancedColoringThreshold n 3 p.2 : ℝ))} =
+      {(0, 0)} ∪ (Set.Ioo (0 : ℝ) (1 / 2) ×ˢ Set.Ioo (0 : ℝ) (1 / 2)) := by
   sorry
 
 end Erdos161
