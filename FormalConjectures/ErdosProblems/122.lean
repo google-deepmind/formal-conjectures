@@ -22,8 +22,6 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/122](https://www.erdosproblems.com/122)
-- [Discussion of shrinking widths](https://www.erdosproblems.com/forum/thread/122#post-8063)
-- [Growing-width formulation](https://erdosproblems.ai/wiki/problems/arithmetic_functions/E0122)
 - [Er97] Erdős, P., *Problems in number theory*. New Zealand J. Math. 26 (1997), 155-160,
   Problem 2, pp. 155-156.
 - [Er97e] Erdős, P., *Some of my favourite unsolved problems*. Math. Japon. 46 (1997), 527-537.
@@ -48,51 +46,49 @@ Distinct inputs count separately even if their outputs coincide. -/
 noncomputable def count (f : ℕ → ℕ) (u : ℕ) (h : ℝ) : ℕ :=
   {n : ℕ | 0 < n ∧ (u : ℝ) < ((n + f n : ℕ) : ℝ) ∧ ((n + f n : ℕ) : ℝ) < (u : ℝ) + h}.ncard
 
-/-- A positive width on positive integers that tends to infinity and is $o(f)$ on a
-set of natural density one. The little-o condition forces $f$ to be eventually positive
-on this set, so that the ratio $F(n)/f(n)$ is defined there. -/
-def AdmissibleWidth (f : ℕ → ℕ) (F : ℕ → ℝ) : Prop :=
-  (∀ n > 0, 0 < F n) ∧ Tendsto F atTop atTop ∧
-    ∃ S : Set ℕ, S.HasDensity 1 ∧ F =o[atTop ⊓ 𝓟 S] (fun n ↦ (f n : ℝ))
-
-/-- An admissible width forces the shift to grow along a set of natural density one. -/
-@[category API, AMS 11]
-theorem AdmissibleWidth.shift_tendsto {f : ℕ → ℕ} {F : ℕ → ℝ} (hF : AdmissibleWidth f F) :
-    ∃ S : Set ℕ, S.HasDensity 1 ∧ Tendsto (fun n ↦ (f n : ℝ)) (atTop ⊓ 𝓟 S) atTop := by
-  obtain ⟨S, hd, ho⟩ := hF.2.2
-  refine ⟨S, hd, tendsto_atTop.2 fun b ↦ ?_⟩
-  have h : ∀ᶠ n in atTop ⊓ 𝓟 S, b ≤ F n :=
-    (hF.2.1.mono_left inf_le_left).eventually (eventually_ge_atTop b)
-  filter_upwards [h, ho.bound zero_lt_one] with n hn hb
-  exact hn.trans ((le_abs_self _).trans (by simpa [Real.norm_eq_abs] using hb))
+/-- $f$ clusters at length $F$ if, for all $C>0$, there are infinitely many $x$ that admit a
+width $h>0$ with $h\ge F(x)$ and at least $Ch$ inputs $n$ such that $n+f(n)\in(x,x+h)$. -/
+def ClustersAt (f : ℕ → ℕ) (F : ℕ → ℝ) : Prop :=
+  ∀ C > (0 : ℝ), ∃ᶠ x : ℕ in atTop, ∃ h : ℝ, 0 < h ∧ F x ≤ h ∧ C * h ≤ (count f x h : ℝ)
 
 def erdos_122.answer : Set (ℕ → ℕ) := sorry
 
 /--
-For which number theoretic functions $f$ is it true that, for any $F(n)$ such that
-$F(n)/f(n)\to 0$ for almost all $n$, there are infinitely many $x$ such that
-$$\frac{\#\{ n\in \mathbb{N} : n+f(n)\in (x,x+F(x))\}}{F(x)}\to \infty?$$
+We say that $f$ clusters at length $F$ if, for all $C>0$, there exist infinitely many $x$ and
+$h$ such that $h\ge F(x)$ and
+$$\frac{\#\{ n\in \mathbb{N} : n+f(n)\in (x,x+h)\}}{h}\ge C.$$
+For which $f$ is it true that, if $F(n)/f(n)\to 0$ for almost all $n$, then $f$ clusters at
+length $F$?
 
-We use the growing-width formulation above with nonnegative integer shifts and integer
-starts. The extra assumption $F(x)\to\infty$ excludes widths such as $1/x$, for which
-the open interval contains no integer. We take “almost all” to mean convergence on one
-set of natural density one that may depend on $F$. For each admissible $F$, the ratio
-must exceed every fixed bound at arbitrarily large starts. Bounded shifts qualify
-vacuously because they admit no such width. The historical variants below instead
-choose a width for each pair of bounds.
+This is the catalogue's wording of 24 December 2026. We use nonnegative integer shifts and
+integer starts. We take “almost all” to mean convergence on one set of natural density one
+that may depend on $F$. The little-o condition forces $F(n)=0$ wherever $f(n)=0$ far out in
+this set, so that division by zero cannot make a width admissible.
 -/
 @[category research open, question value, AMS 11]
 theorem erdos_122 :
-    {f : ℕ → ℕ | ∀ F : ℕ → ℝ, AdmissibleWidth f F →
-      ∀ C : ℝ, ∃ᶠ x in atTop, C * F x < (count f x (F x) : ℝ)} = erdos_122.answer := by
+    {f : ℕ → ℕ | ∀ F : ℕ → ℝ,
+      (∃ S : Set ℕ, S.HasDensity 1 ∧ F =o[atTop ⊓ 𝓟 S] (fun n ↦ (f n : ℝ))) →
+        ClustersAt f F} = erdos_122.answer := by
   sorry
 
 /-- The existence variant from [Er97], Problem 2, measuring the scale at the left endpoint.
 The interval width relative to $F(u)$ and the number of inputs per unit width can be made
-simultaneously arbitrarily large. The catalogue's classification asks about every admissible
-width function instead. -/
+simultaneously arbitrarily large. For eventually positive $F$ this means that $f$ clusters at
+length $AF$ for every constant $A$. -/
 def Clusters (f : ℕ → ℕ) (F : ℕ → ℝ) : Prop :=
   ∀ A C : ℝ, ∃ᶠ u : ℕ in atTop, ∃ h : ℝ, A * F u ≤ h ∧ C * h ≤ (count f u h : ℝ)
+
+/-- The existence variant gives clustering at every constant multiple of the scale. -/
+@[category API, AMS 11]
+theorem Clusters.clustersAt {f : ℕ → ℕ} {F : ℕ → ℝ} (h : Clusters f F)
+    (hF : ∀ᶠ n in atTop, 0 < F n) (A : ℝ) : ClustersAt f (fun n ↦ A * F n) := by
+  intro C _
+  refine ((h (max A 1) C).and_eventually hF).mono ?_
+  rintro x ⟨⟨w, hw, hc⟩, hx⟩
+  have h1 : 1 * F x ≤ max A 1 * F x := mul_le_mul_of_nonneg_right (le_max_right A 1) hx.le
+  have hA : A * F x ≤ max A 1 * F x := mul_le_mul_of_nonneg_right (le_max_left A 1) hx.le
+  exact ⟨w, by linarith, hA.trans hw, hc⟩
 
 /-- Erdős [Er97] reports clustering of $n+\omega(n)$, where $\omega$ counts distinct prime
 factors. For every $A,C>0$, arbitrarily large $u$ admit a width $h\ge A\log\log u$ with
