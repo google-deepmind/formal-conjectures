@@ -22,7 +22,10 @@ public import FormalConjecturesUtil
 
 by D. MacHale
 
-*Reference:* [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v50), Problem 20.52.
+*References:*
+- [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v50), Problem 20.52.
+- [Fe26] A. Ferudun, *Groups of Odd Order with Conjugate Deficiency $16m$*,
+  [Theorem 1.2 and Table 1](https://doi.org/10.5281/zenodo.23685552).
 -/
 
 @[expose] public section
@@ -78,6 +81,18 @@ $|N| = 3(2^{3^r} + 1)$ and a generator of $C_3$ acts by multiplication by $\omeg
 theorem kourovka_20_52.variants.two_pow_three_pow :
     ∀ r : ℕ, ∃ (G : Type) (_ : Group G), Finite G ∧ (∃ a b : G, a * b ≠ b * a) ∧
       Odd (Nat.card G) ∧ Nat.card G = Nat.card (ConjClasses G) + 16 * 2 ^ (3 ^ r - 1) := by
+  sorry
+
+/--
+Every positive integer $m < 16384$ is realized by a finite non-abelian group of odd order with
+$|G| - k(G) = 16m$ [Fe26].
+-/
+@[category research solved, AMS 20,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000126"]
+theorem kourovka_20_52.variants.below_16384 :
+    ∀ m > 0, m < 16384 → ∃ (G : Type) (_ : Group G), Finite G ∧ (∃ a b : G, a * b ≠ b * a) ∧
+      Odd (Nat.card G) ∧ Nat.card G = Nat.card (ConjClasses G) + 16 * m := by
   sorry
 
 end Kourovka.«20.52»
