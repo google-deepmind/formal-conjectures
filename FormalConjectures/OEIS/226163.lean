@@ -110,7 +110,8 @@ Conjecture: $a(n) = 0$ if and only if $p_n \equiv 3 \pmod 4$.
 Proved in the OEIS Open project, see T. Adamczewski, OEIS Open: How many conjectures can
 language models turn into theorems?, [arXiv:2608.11941](https://arxiv.org/abs/2608.11941).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000016"]
 theorem conjecture (n : ℕ) (hn : 2 ≤ n) :
     a n = 0 ↔ Nat.nth Nat.Prime (n - 1) % 4 = 3 := by
   sorry

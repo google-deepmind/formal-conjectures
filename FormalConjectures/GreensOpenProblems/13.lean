@@ -30,6 +30,8 @@ public import FormalConjecturesUtil
 - [ShDo26] Shi, Ruizhe, and Yiqi Dong. "An improved upper bound for colorings without
   symmetrically colored $k$-term arithmetic progressions." (2026).
   [arXiv:2607.20752](https://arxiv.org/abs/2607.20752)
+- [Da26] Davis, Cinna. [Ruzsa's question on progressions in uniform
+  sets](https://itsdavis.com/solved-conjectures/results/ruzsa-uniform-progressions/) (2026).
 -/
 
 @[expose] public section
@@ -76,6 +78,8 @@ $\gg \alpha^{100} N^2$ 4-term arithmetic progressions?
 At most $4N$ pairs $(n, d)$ have $d = 0$, $2d = 0$ or $3d = 0$ in $\mathbb{Z}/N\mathbb{Z}$, so
 counting these degenerate progressions does not change the answer.
 The answer is no for every exponent below $5$ (`green_13.variants.shi_dong`).
+
+[Da26] reports a construction for every fixed exponent without independent mathematical review.
 -/
 @[category research open, question, AMS 5 11]
 theorem green_13 : ManyFourAPs 100 := by
@@ -98,7 +102,9 @@ $3 + \frac{1}{2}\log_3 22 \approx 4.406$. Gowers's construction [Go20], with a t
 gives the exponent $4 + c$ with $c \approx 2 \times 10^{-8}$ [DTZ25, Section 1.1]. So the statement
 fails for every exponent below $3 + \frac{1}{2}\log_3 22$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000054"]
 theorem green_13.variants.deng_tidor_zhao :
     ∀ C : ℝ, C < 3 + Real.logb 3 22 / 2 → ¬ ManyFourAPs C := by
   sorry
@@ -140,7 +146,9 @@ that the minimum 4-AP density of a Fourier-uniform set of density $\alpha$ is le
 $\alpha^C$ for every $C$ and all sufficiently small $\alpha$. In particular the statement then
 fails for every exponent.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000054"]
 theorem green_13.variants.of_symmetricColouringConjecture :
     SymmetricColouringConjecture → ∀ C : ℝ, ¬ ManyFourAPs C := by
   sorry

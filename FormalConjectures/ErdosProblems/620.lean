@@ -129,7 +129,8 @@ The best known lower bound from Shearer [Sh95]:
 $f(n) \gg n^{1/2} (\log n)^{1/2} / \log \log n$.
 Earlier, Bollobás and Hind [BoHi91] proved $f(n) \gg n^{1/2}$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000190"]
 theorem erdos_620.variants.lower_shearer :
     (fun n : ℕ => Real.sqrt ((n : ℝ) * Real.log n) / Real.log (Real.log n)) ≪
       (fun n : ℕ => (f n : ℝ)) := by
@@ -151,7 +152,8 @@ $f(n) = n^{1/2 + o(1)}$, which follows from the two bounds above. Formally, and 
 them: for every $\varepsilon > 0$, $n^{1/2 - \varepsilon} \le f(n) \le n^{1/2 + \varepsilon}$
 for all sufficiently large $n$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000040"]
 theorem erdos_620.variants.exponent_half :
     ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       (n : ℝ) ^ ((1 : ℝ) / 2 - ε) ≤ (f n : ℝ) ∧ (f n : ℝ) ≤ (n : ℝ) ^ ((1 : ℝ) / 2 + ε) := by

@@ -24,6 +24,10 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/242](https://www.erdosproblems.com/242)
 - [Si56] Sierpiński, W., Sur les décompositions de nombres rationnels en fractions primaires.
   Mathesis (1956), 16--32.
+- [Mo69] Mordell, L. J., Diophantine equations. Pure and Applied Mathematics 30,
+  Academic Press (1969), p. 288.
+- [BlEl22] Bloom, T. F. and Elsholtz, C., Egyptian fractions. Nieuw Arch. Wiskd. (5) 23
+  (2022), no. 4, 237--245.
 -/
 
 @[expose] public section
@@ -52,6 +56,35 @@ theorem erdos_242.variants.schinzel_generalization
     (a : ℕ) (ha : 0 < a) :
     ∀ᶠ (n : ℕ) in Filter.atTop, ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
       (a / n : ℚ) = 1 / x + 1 / y + 1 / z := by
+  sorry
+
+/--
+Mordell [Mo69] showed that the Erdős–Straus conjecture holds for every $n > 2$ unless
+$n \equiv 1, 121, 169, 289, 361$ or $529 \pmod{840}$.
+-/
+@[category research solved, AMS 11]
+theorem erdos_242.variants.mordell (n : ℕ) (hn : 2 < n)
+    (h : n % 840 ∉ ({1, 121, 169, 289, 361, 529} : Finset ℕ)) :
+    ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
+      (4 / n : ℚ) = 1 / x + 1 / y + 1 / z := by
+  sorry
+
+/--
+Bloom and Elsholtz [BlEl22, Theorem 1]: the Erdős–Straus conjecture holds if and only if every
+prime $p$ lies in one of the congruence classes $p \equiv -a/c \pmod{4acd - 1}$ for some
+$a, c, d \geq 1$, or $p \equiv -(4c^2d + 1)/k \pmod{4cd}$ for some $c, d, k \geq 1$ with
+$k \mid 4c^2d + 1$. Since $c$ is invertible modulo $4acd - 1$, the first condition says
+$4acd - 1 \mid cp + a$.
+-/
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000088"]
+theorem erdos_242.variants.bloom_elsholtz :
+    (∀ n : ℕ, 2 < n → ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
+      (4 / n : ℚ) = 1 / x + 1 / y + 1 / z) ↔
+      ∀ p : ℕ, p.Prime →
+        (∃ a c d : ℕ, 0 < a ∧ 0 < c ∧ 0 < d ∧ 4 * a * c * d - 1 ∣ c * p + a) ∨
+        (∃ c d k : ℕ, 0 < c ∧ 0 < d ∧ 0 < k ∧ k ∣ 4 * c ^ 2 * d + 1 ∧
+          4 * c * d ∣ p + (4 * c ^ 2 * d + 1) / k) := by
   sorry
 
 end Erdos242
