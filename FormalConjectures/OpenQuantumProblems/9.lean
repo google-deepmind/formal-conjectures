@@ -148,17 +148,17 @@ noncomputable def SatisfiesMajorizationCriterion {dA dB : ℕ} [NeZero dA] [NeZe
 
 /--
 **Open Quantum Problem 9 (Hiroshima [Hi03]).**
-Every finite-dimensional bipartite density matrix $\rho_{AB}$ that satisfies the reduction
+Does every finite-dimensional bipartite density matrix $\rho_{AB}$ that satisfies the reduction
 criterion $\rho_A \otimes I_B - \rho_{AB} \succeq 0$ and $I_A \otimes \rho_B - \rho_{AB} \succeq 0$
-also satisfies the majorization criterion $\lambda(\rho_{AB}) \prec \lambda(\rho_A)$ and
-$\lambda(\rho_{AB}) \prec \lambda(\rho_B)$.
+also satisfy the majorization criterion $\lambda(\rho_{AB}) \prec \lambda(\rho_A)$ and
+$\lambda(\rho_{AB}) \prec \lambda(\rho_B)$? Yes; proved by Hiroshima [Hi03].
 -/
-@[category research solved, AMS 15 81 94]
-theorem reduction_criterion_implies_majorization {dA dB : ℕ} [NeZero dA] [NeZero dB]
-    (ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ)
-    (hρ : IsDensityMatrix ρ)
-    (hred : SatisfiesReductionCriterion ρ) :
-    SatisfiesMajorizationCriterion ρ hρ.1.isHermitian := by
+@[category research solved, question, AMS 15 81 94]
+theorem reduction_criterion_implies_majorization :
+    ∀ {dA dB : ℕ} [NeZero dA] [NeZero dB]
+      (ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ),
+      IsDensityMatrix ρ → SatisfiesReductionCriterion ρ →
+      ∀ (hρ : ρ.IsHermitian), SatisfiesMajorizationCriterion ρ hρ := by
   sorry
 
 end OpenQuantumProblem9
