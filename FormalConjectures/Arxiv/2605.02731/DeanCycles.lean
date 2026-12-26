@@ -73,10 +73,12 @@ theorem dean_conjecture.variants.three {V : Type} [Fintype V] [DecidableEq V]
     ∃ m ∈ G.cycleLengths, 3 ∣ m := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The case $k = 4$, proved by Dean, Lesniak and Saito [DeLeSa93].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/DeanCycles_Four/Bridge_DeanCycles_Four.lean#L30"]
 theorem dean_conjecture.variants.four {V : Type} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (hG : 4 ≤ G.minDegree) :
     ∃ m ∈ G.cycleLengths, 4 ∣ m := by
