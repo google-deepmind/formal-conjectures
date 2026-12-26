@@ -39,4 +39,30 @@ theorem kourovka_20_51 :
       Odd (Nat.card G) ∧ Nat.card (ConjClasses G) = t := by
   sorry
 
+/--
+Partial answer to Problem 20.51 for large odd integers: every odd $t \ge 30 \cdot 9^{10^{10}}$ is
+the number of conjugacy classes of a finite non-abelian group of odd order.
+-/
+@[category research solved, AMS 20,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000022"]
+theorem kourovka_20_51.variants.large_odd :
+    ∀ t ≥ 30 * 9 ^ 10 ^ 10, Odd t →
+      ∃ (G : Type) (_ : Group G), Finite G ∧ (∃ a b : G, a * b ≠ b * a) ∧
+        Odd (Nat.card G) ∧ Nat.card (ConjClasses G) = t := by
+  sorry
+
+/--
+Partial answer to Problem 20.51 for small odd integers: every odd $t$ with $3 < t < 10^5$ is
+the number of conjugacy classes of a finite non-abelian group of odd order.
+-/
+@[category research solved, AMS 20,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000022"]
+theorem kourovka_20_51.variants.small_odd :
+    ∀ t > 3, t < 10 ^ 5 → Odd t →
+      ∃ (G : Type) (_ : Group G), Finite G ∧ (∃ a b : G, a * b ≠ b * a) ∧
+        Odd (Nat.card G) ∧ Nat.card (ConjClasses G) = t := by
+  sorry
+
 end Kourovka.«20.51»
