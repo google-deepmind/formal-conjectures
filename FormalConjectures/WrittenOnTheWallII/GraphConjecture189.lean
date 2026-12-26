@@ -56,8 +56,12 @@ then `G` has a Hamiltonian path.
 Here `distEven(v)` is the number of vertices at even distance from `v`, and
 `σ(G)` is the **second-smallest degree** of `G`'s degree sequence (per
 WOWII defEntry 65).
+
+A complete Lean 4 proof was given by `ali-hamdan-007` et al. in
+[open-math-agents#34187](https://github.com/lefttosolve2/open-math-agents/pull/34187)
+(Apache-2.0, commit `be02fab7`).
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5]
 theorem conjecture189 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
     (hσ : (Finset.univ.image (distEven G)).max' (by simp) ≤ 1 + secondSmallestDegree G) :
     ∃ a b : α, ∃ p : G.Walk a b, p.IsHamiltonian := by
