@@ -66,6 +66,46 @@ A $d$-regular graph with diameter $2$ and girth $5$ has exactly $d^2 + 1$ vertic
 theorem moore_graph_degree_57.variants.card {V : Type*} [Fintype V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (d : ℕ) (hd : G.IsRegularOfDegree d)
     (hdiam : G.diam = 2) (hgirth : G.girth = 5) : Fintype.card V = d ^ 2 + 1 := by
-  sorry
+  have hne : G.diam ≠ 0 := by omega
+  have := nontrivial_of_diam_ne_zero hne
+  have he : G.ediam = 2 := by
+    rw [← natCast_diam_eq_ediam_iff.mpr (ediam_ne_top_of_diam_ne_zero hne), hdiam]
+    norm_num
+  have hs : G.IsSRGWith (Fintype.card V) d 0 1 := by
+    refine ⟨rfl, hd, ?_, ?_⟩
+    · intro u v huv
+      refine Fintype.card_eq_zero_iff.mpr ⟨fun ⟨w, hw⟩ ↦ ?_⟩
+      obtain ⟨huw, hvw⟩ := G.mem_commonNeighbors.mp hw
+      have hc : (Walk.cons huv (.cons hvw (.cons huw.symm .nil))).IsCycle := by
+        rw [Walk.isCycle_iff_isPath_tail_and_le_length]
+        simp [hvw.ne, huv.ne.symm, huw.ne.symm]
+      have := hc.girth_le_length
+      simp [hgirth] at this
+    · intro u v huv hna
+      have hn : (G.commonNeighbors u v).Nonempty := by
+        by_contra! hempty
+        exact (two_lt_edist_iff.mpr ⟨huv, hna, hempty⟩).not_ge
+          (edist_le_ediam.trans_eq he)
+      obtain ⟨w, hw⟩ := hn
+      refine Fintype.card_eq_one_iff.mpr ⟨⟨w, hw⟩, ?_⟩
+      rintro ⟨x, hx⟩
+      apply Subtype.ext
+      change x = w
+      by_contra hxw
+      obtain ⟨huw, hvw⟩ := G.mem_commonNeighbors.mp hw
+      obtain ⟨hux, hvx⟩ := G.mem_commonNeighbors.mp hx
+      have hc : (Walk.cons hux (.cons hvx.symm (.cons hvw (.cons huw.symm .nil)))).IsCycle := by
+        rw [Walk.isCycle_iff_isPath_tail_and_le_length]
+        simp [hvx.ne.symm, hxw, hux.ne.symm, hvw.ne, huv.symm, huw.ne.symm]
+      have := hc.girth_le_length
+      simp [hgirth] at this
+  have hp := hs.param_eq G Fintype.card_pos
+  obtain ⟨v⟩ := ‹Nontrivial V›.to_nonempty
+  have hlt := G.degree_lt_card_verts v
+  rw [hd v] at hlt
+  rw [Nat.sub_zero, Nat.mul_sub, mul_one, mul_one] at hp
+  have : d ≤ d * d := by nlinarith
+  rw [sq]
+  omega
 
 end MooreGraph
