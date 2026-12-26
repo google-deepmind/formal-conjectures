@@ -83,4 +83,17 @@ theorem abc.variants.quality (ε : ℝ) (hε : 0 < ε) :
     a + b = c ∧ quality a b c > (1 + ε)}.Finite := by
   sorry
 
+/--
+The $abc$ conjecture implies Fermat's Last Theorem for all sufficiently large exponents. After
+dividing out $\gcd(x, y)$, applying $abc$ with $\varepsilon = 1$ to $x^n + y^n = z^n$ gives
+$z^n < K \operatorname{rad}(x^n y^n z^n)^2 \le K (xyz)^2 < K z^6$, which fails once $n$ is large.
+
+*Reference:* [Wikipedia](https://en.wikipedia.org/wiki/Abc_conjecture#Consequences)
+-/
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/AlejandroUN/abc-implies-flt/blob/f44ac6a82e0e7890be9c87cf5179e8be85c1ddbd/AbcImpliesFlt.lean"]
+theorem fermatLastTheoremFor_eventually_of_abc (habc : type_of% abc) :
+    ∀ᶠ n in Filter.atTop, FermatLastTheoremFor n := by
+  sorry
+
 end ABC
