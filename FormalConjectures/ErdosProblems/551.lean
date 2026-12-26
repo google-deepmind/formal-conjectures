@@ -51,6 +51,7 @@ theorem erdos_551 :
         (SimpleGraph.completeGraph (Fin n)) = (k - 1) * (n - 1) + 1 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 For sufficiently large $n$ and every $k\geq n$, $R(C_k,K_n)=(k-1)(n-1)+1$.
 
@@ -58,7 +59,8 @@ Keevash, Long, and Skokan [KLS21] have proved this identity when
 $k\geq C\frac{\log n}{\log\log n}$ for some constant $C$, thus establishing the conjecture
 for sufficiently large $n$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos551_CycleClique/Bridge_Erdos551.lean#L142"]
 theorem erdos_551.variants.sufficiently_large :
     ∀ᶠ n : ℕ in atTop, ∀ k : ℕ, n ≤ k →
       SimpleGraph.graphRamsey (SimpleGraph.cycleGraph k)
