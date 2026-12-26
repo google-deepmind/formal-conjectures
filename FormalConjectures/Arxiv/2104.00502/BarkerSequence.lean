@@ -70,8 +70,10 @@ theorem barker_conjecture.variants.odd (a : List ℤ) (hodd : Odd a.length)
     (ha : IsBarkerSequence a) : a.length ≤ 13 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Every Barker sequence of positive even length has length $2$ or $4$ [OAI26]. -/
-@[category research solved, AMS 5 11 94]
+@[category research solved, AMS 5 11 94, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/BarkerSequenceEven/Bridge_BarkerSequenceEven.lean#L83-L87"]
 theorem barker_conjecture.variants.even (a : List ℤ) (hpos : 0 < a.length)
     (heven : Even a.length) (ha : IsBarkerSequence a) : a.length = 2 ∨ a.length = 4 := by
   sorry
