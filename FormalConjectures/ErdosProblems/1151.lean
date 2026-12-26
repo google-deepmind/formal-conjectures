@@ -45,9 +45,13 @@ def chebLagEval (x : ℝ) (f : C(Set.Icc (-1 : ℝ) 1, ℝ)) (n : ℕ) : ℝ :=
   Polynomial.eval x (Lagrange.interpolate (Finset.range n) (xNode n)
     (fun k => f ⟨xNode n k, Real.cos_mem_Icc _⟩))
 
+/-- The set of finite real cluster values of a sequence. -/
+def clusterSet (u : ℕ → ℝ) : Set ℝ :=
+  {y | MapClusterPt y atTop u}
+
 /-- Finite real subsequential limits of the interpolants at $x$, starting with one node. -/
-def clusterSet (x : ℝ) (f : C(Set.Icc (-1 : ℝ) 1, ℝ)) : Set ℝ :=
-  {y | MapClusterPt y atTop (fun m : ℕ => chebLagEval x f (m + 1))}
+def clusterValues (x : ℝ) (f : C(Set.Icc (-1 : ℝ) 1, ℝ)) : Set ℝ :=
+  clusterSet (fun m => chebLagEval x f (m + 1))
 
 /-- Every odd row has a node at zero. -/
 @[category API, AMS 41]
@@ -81,10 +85,10 @@ is false for $x=0$ and $A=\varnothing$ since every odd row gives $f(0)$ [CL26, L
 @[category research solved, AMS 41]
 theorem erdos_1151 :
     ¬ ∀ x ∈ Set.Icc (-1 : ℝ) 1, ∀ A : Set ℝ, IsClosed A → A ⊆ Set.Icc (-1 : ℝ) 1 →
-      ∃ f, clusterSet x f = A := by
+      ∃ f, clusterValues x f = A := by
   intro h
   obtain ⟨f, hf⟩ := h 0 (by norm_num) ∅ isClosed_empty (Set.empty_subset _)
-  have hm : f ⟨0, by norm_num⟩ ∈ clusterSet 0 f := by
+  have hm : f ⟨0, by norm_num⟩ ∈ clusterValues 0 f := by
     apply MapClusterPt.of_comp (φ := fun m : ℕ => 2 * m)
       (tendsto_atTop_mono (fun m => show id m ≤ 2 * m by change m ≤ 2 * m; omega) tendsto_id)
     apply Tendsto.mapClusterPt
@@ -94,26 +98,26 @@ theorem erdos_1151 :
 
 /-- At a fixed $x$, a closed set $A$ occurs exactly when it is nonempty or
 $x = \cos(\pi r)$ for a rational $r$ with odd reduced denominator [CL26, Theorem 1.1]. -/
-@[category research solved, AMS 41]
+@[category research open, AMS 41]
 theorem erdos_1151.variants.classification (x : ℝ) (hx : x ∈ Set.Icc (-1 : ℝ) 1)
     (A : Set ℝ) (hA : IsClosed A) (hsub : A ⊆ Set.Icc (-1 : ℝ) 1) :
-    (∃ f, clusterSet x f = A) ↔
+    (∃ f, clusterValues x f = A) ↔
       A.Nonempty ∨ ∃ r : ℚ, r ∈ Set.Icc 0 1 ∧ Odd r.den ∧ x = Real.cos (Real.pi * r) := by
   sorry
 
 /-- If the set of points where the interpolants have a finite cluster value is closed,
 it is the whole interval [CL26, Theorem 7.1]. -/
-@[category research solved, AMS 41]
+@[category research open, AMS 41]
 theorem erdos_1151.variants.domain (f : C(Set.Icc (-1 : ℝ) 1, ℝ)) :
-    IsClosed {x ∈ Set.Icc (-1 : ℝ) 1 | (clusterSet x f).Nonempty} →
-      {x ∈ Set.Icc (-1 : ℝ) 1 | (clusterSet x f).Nonempty} = Set.Icc (-1 : ℝ) 1 := by
+    IsClosed {x ∈ Set.Icc (-1 : ℝ) 1 | (clusterValues x f).Nonempty} →
+      {x ∈ Set.Icc (-1 : ℝ) 1 | (clusterValues x f).Nonempty} = Set.Icc (-1 : ℝ) 1 := by
   sorry
 
 /-- No single continuous function has cluster set $\{-1,1\}$ at every point of the
 interval [CL26, Proposition 7.2]. -/
-@[category research solved, AMS 41]
+@[category research open, AMS 41]
 theorem erdos_1151.variants.simultaneous :
-    ¬ ∃ f, ∀ x ∈ Set.Icc (-1 : ℝ) 1, clusterSet x f = {-1, 1} := by
+    ¬ ∃ f, ∀ x ∈ Set.Icc (-1 : ℝ) 1, clusterValues x f = {-1, 1} := by
   sorry
 
 end Erdos1151
