@@ -26,8 +26,9 @@ $\gamma(\mathcal{F}) = |\mathcal{F}| - \Delta(\mathcal{F})$, where $\Delta(\math
 largest number of members of $\mathcal{F}$ that contain a common point. Frankl and Wang conjectured
 that every intersecting family $\mathcal{F}$ of $k$-subsets of $[n]$ with $n > 4 k$ satisfies
 $\gamma(\mathcal{F}) \le C(n - 3, k - 2)$. Frankl and Wang proved this for $n > 10 k$, and the paper
-below proves it for $n \ge 4 k$ when $n \ge 6000$, so the conjecture remains open for
-$4 k < n < 6000$ with $n \le 10 k$.
+below proves it for $n \ge 4 k$ when $n \ge 6000$, leaving the range
+$4 k < n < 6000$ with $n \le 10 k$ open. The full $n > 4 k$ conjecture has since been proved
+(see `PALOMAR-2026-12-24-000012`).
 
 *Reference:* [arxiv/2612.08871](https://arxiv.org/abs/2612.08871)
 **Maximum diversity of intersecting families**
