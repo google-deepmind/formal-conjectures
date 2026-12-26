@@ -107,11 +107,13 @@ theorem not_hasNoShortRelation_one_zero : ¬ HasNoShortRelation 1 ![1, 0] := by
   rcases h ![0, 1] hs (by simp [Fin.sum_univ_two]) with ⟨j, hj⟩
   fin_cases j <;> norm_num at hj
 
+set_option linter.style.formal_proof_palomar false in
 /-- **Lawton's Multivariable Limit Theorem** (conjectured by Boyd 1981, proved by Lawton 1983):
 for every nonzero $P \in \mathbb{C}[X_0, \dots, X_{n-1}]$ and $\varepsilon > 0$, some threshold
 $B \in \mathbb{N}$ ensures $|m(P(t^{r_0}, \dots, t^{r_{n-1}})) - m(P)| < \varepsilon$ whenever
 $q(r) > B$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/MultivariableMahlerMeasure_Lawton/Bridge_LawtonMahlerMeasure.lean#L132"]
 theorem lawton_multivariable_mahler_measure_limit {n : ℕ} (P : MvPolynomial (Fin n) ℂ)
     (hP : P ≠ 0) (ε : ℝ) (hε : 0 < ε) :
     ∃ B : ℕ, ∀ r : Fin n → ℤ, HasNoShortRelation B r →
