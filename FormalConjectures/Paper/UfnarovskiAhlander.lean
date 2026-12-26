@@ -1,0 +1,118 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+module
+
+public import FormalConjecturesUtil
+
+/-!
+# Ufnarovski–Åhlander trichotomy for the arithmetic derivative (Conjecture 2): counterexample
+
+*References:*
+
+* [U. Ufnarovski, B. Åhlander, How to differentiate a number, J. Integer Seq. 6 (2003), Article 03.3.4](https://cs.uwaterloo.ca/journals/JIS/VOL6/Ahlander/ahlander3.html)
+* [V. Kovič, Arithmetic derivative and integer sequences, J. Integer Seq. 15 (2012)](https://cs.uwaterloo.ca/journals/JIS/VOL15/Kovic/kovic4.pdf)
+* [M. Emmons, A. Xiao, arXiv:2201.12453](https://arxiv.org/abs/2201.12453)
+
+The arithmetic derivative of `n` is `D(n) = ∑ p ∣ n, v_p(n) · n / p`. Conjecture 2 of
+Ufnarovski–Åhlander says that for every `n ≥ 1` either some iterate `D^[k] n` is `0`, or the
+iterates tend to `∞`, or `n = p ^ p` for a prime `p`. This is false: for `n = 1647082 = 2 · 823541`
+we have `D(n) = 2 + 823541 = 823543 = 7 ^ 7`, and `7 ^ 7` is a fixed point of `D`.
+Emmons and Xiao noted that the conjecture is not correct as stated.
+-/
+
+@[expose] public section
+
+namespace UfnarovskiAhlander
+
+open Finset Filter
+
+/-- The arithmetic derivative: `D(n) = ∑ p ∈ primeFactors n, v_p(n) · (n / p)`. -/
+def arithDeriv (n : ℕ) : ℕ := ∑ p ∈ n.primeFactors, n.factorization p * (n / p)
+
+/-- For distinct primes `a`, `b`, the arithmetic derivative of `a * b` is `a + b`. -/
+lemma arithDeriv_mul_primes {a b : ℕ} (ha : a.Prime) (hb : b.Prime) (hab : a ≠ b) :
+    arithDeriv (a * b) = a + b := by
+  have ha0 : a ≠ 0 := ha.ne_zero
+  have hb0 : b ≠ 0 := hb.ne_zero
+  have hpf : (a * b).primeFactors = {a, b} := by
+    rw [Nat.primeFactors_mul ha0 hb0, ha.primeFactors, hb.primeFactors]
+    exact (Finset.insert_eq a {b}).symm
+  have nba : ¬ b ∣ a := fun h => hab ((Nat.prime_dvd_prime_iff_eq hb ha).1 h).symm
+  have nab : ¬ a ∣ b := fun h => hab ((Nat.prime_dvd_prime_iff_eq ha hb).1 h)
+  have fa : (a * b).factorization a = 1 := by
+    rw [Nat.factorization_mul ha0 hb0, Finsupp.add_apply, ha.factorization_self,
+      Nat.factorization_eq_zero_of_not_dvd nab]
+  have fb : (a * b).factorization b = 1 := by
+    rw [Nat.factorization_mul ha0 hb0, Finsupp.add_apply, hb.factorization_self,
+      Nat.factorization_eq_zero_of_not_dvd nba]
+  unfold arithDeriv
+  rw [hpf, Finset.sum_pair hab, fa, fb, one_mul, one_mul,
+    Nat.mul_div_cancel_left b ha.pos, Nat.mul_div_cancel a hb.pos]
+  omega
+
+/-- `D(1647082) = 823543`. -/
+lemma arithDeriv_1647082 : arithDeriv 1647082 = 823543 := by
+  have h := arithDeriv_mul_primes (a := 2) (b := 823541) Nat.prime_two
+    (by norm_num : Nat.Prime 823541) (by norm_num)
+  rw [show (1647082 : ℕ) = 2 * 823541 by norm_num, h]
+
+/-- `7 ^ 7` is a fixed point of `D`. -/
+lemma arithDeriv_seven_pow_seven : arithDeriv (7 ^ 7) = 7 ^ 7 := by
+  have h7 : Nat.Prime 7 := by norm_num
+  unfold arithDeriv
+  rw [Nat.primeFactors_prime_pow (by norm_num) h7, Finset.sum_singleton, Nat.factorization_pow,
+    Finsupp.smul_apply, h7.factorization_self, smul_eq_mul, mul_one]
+  norm_num
+
+/-- Conjecture 2 (Ufnarovski–Åhlander) as stated: every `n ≥ 1` has an iterate of `D` equal to
+`0`, or the iterates of `D` tend to `∞`, or `n = p ^ p` for a prime `p`. This is false. -/
+@[category research solved, AMS 11]
+theorem conjecture2_false :
+    ¬ ∀ n : ℕ, 1 ≤ n →
+      ((∃ k, arithDeriv^[k] n = 0) ∨
+        Tendsto (fun k => arithDeriv^[k] n) atTop atTop ∨
+        ∃ p, p.Prime ∧ n = p ^ p) := by
+  intro H
+  have horbit : ∀ k, arithDeriv^[k + 1] 1647082 = 7 ^ 7 := by
+    intro k
+    rw [Function.iterate_succ_apply, arithDeriv_1647082,
+      show (823543 : ℕ) = 7 ^ 7 by norm_num]
+    exact Function.iterate_fixed arithDeriv_seven_pow_seven k
+  rcases H 1647082 (by norm_num) with ⟨k, hk⟩ | hT | ⟨p, hp, hpp⟩
+  · cases k with
+    | zero => norm_num at hk
+    | succ j =>
+      rw [horbit j] at hk
+      norm_num at hk
+  · have hEq : ∀ᶠ k in atTop, arithDeriv^[k] 1647082 = 7 ^ 7 := by
+      filter_upwards [eventually_ge_atTop 1] with k hk
+      obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+      exact horbit j
+    obtain ⟨k, hk1, hk2⟩ := ((tendsto_atTop.1 hT (7 ^ 7 + 1)).and hEq).exists
+    rw [hk2] at hk1
+    norm_num at hk1
+  · have hpf := congrArg Nat.primeFactors hpp
+    have h2 : (1647082 : ℕ).primeFactors = {2, 823541} := by
+      rw [show (1647082 : ℕ) = 2 * 823541 by norm_num,
+        Nat.primeFactors_mul (by norm_num) (by norm_num), Nat.prime_two.primeFactors,
+        (by norm_num : Nat.Prime 823541).primeFactors]
+      rfl
+    rw [h2, Nat.primeFactors_pow _ hp.ne_zero, hp.primeFactors] at hpf
+    have hc := congrArg Finset.card hpf
+    rw [Finset.card_pair (by norm_num)] at hc
+    simp at hc
+
+end UfnarovskiAhlander
