@@ -71,7 +71,84 @@ class HasCountableSouslinNumber (X : Type u) [TopologicalSpace X] : Prop where
 for example the [Arens Space](https://topology.pi-base.org/spaces/S000156). -/
 @[category textbook, AMS 54]
 theorem exists_weakly_first_countable_not_first_countable : ∃ (X : Type) (_ : TopologicalSpace X),
-      WeaklyFirstCountableTopology X ∧ ¬ FirstCountableTopology X := by sorry
+      WeaklyFirstCountableTopology X ∧ ¬ FirstCountableTopology X := by
+  let ArensPt : Type := Option (ℕ ⊕ (ℕ × ℕ))
+  let arensV : ArensPt → ℕ → Set ArensPt := fun x n =>
+    match x with
+    | none => {p | p = none ∨ ∃ m, n ≤ m ∧ p = some (Sum.inl m)}
+    | some (Sum.inl m) => {p | p = some (Sum.inl m) ∨ ∃ k, n ≤ k ∧ p = some (Sum.inr (m, k))}
+    | some (Sum.inr (m, k)) => {some (Sum.inr (m, k))}
+  have arensV_mem : ∀ (x : ArensPt) (n : ℕ), x ∈ arensV x n := by
+    rintro (_ | (_ | ⟨m, k⟩)) n <;> simp [arensV]
+  have arensV_antitone : ∀ (x : ArensPt), Antitone (arensV x) := by
+    rintro (_ | (m | ⟨m, k⟩)) a b hab y hy
+    · rcases hy with rfl | ⟨m, hm, rfl⟩
+      · exact Or.inl rfl
+      · exact Or.inr ⟨m, hab.trans hm, rfl⟩
+    · rcases hy with rfl | ⟨k, hk, rfl⟩
+      · exact Or.inl rfl
+      · exact Or.inr ⟨k, hab.trans hk, rfl⟩
+    · exact hy
+  let τ : TopologicalSpace ArensPt :=
+    { IsOpen := fun O => ∀ x ∈ O, ∃ n : ℕ, arensV x n ⊆ O
+      isOpen_univ := fun _ _ => ⟨0, Set.subset_univ _⟩
+      isOpen_inter := fun s t hs ht x hx => by
+        obtain ⟨ns, hns⟩ := hs x hx.1
+        obtain ⟨nt, hnt⟩ := ht x hx.2
+        exact ⟨max ns nt, fun y hy =>
+          ⟨hns (arensV_antitone x (le_max_left ns nt) hy),
+           hnt (arensV_antitone x (le_max_right ns nt) hy)⟩⟩
+      isOpen_sUnion := fun S hS x ⟨t, htS, hxt⟩ => by
+        obtain ⟨n, hn⟩ := hS t htS x hxt
+        exact ⟨n, fun y hy => ⟨t, htS, hn hy⟩⟩ }
+  refine ⟨ArensPt, τ, ⟨⟨arensV, fun x => ⟨arensV_antitone x, arensV_mem x⟩, fun _ => Iff.rfl⟩⟩, ?_⟩
+  intro hfc
+  have hcg : (@nhds ArensPt τ none).IsCountablyGenerated :=
+    @FirstCountableTopology.nhds_generated_countable ArensPt τ hfc none
+  obtain ⟨B, hB⟩ := Filter.isCountablyGenerated_iff_exists_antitone_basis.mp hcg
+  have hexM : ∀ n : ℕ, ∃ M : ℕ, ∀ m, M ≤ m → ∃ K : ℕ, some (Sum.inr (m, K)) ∈ B n := by
+    intro n
+    obtain ⟨O, hOB, hOopen, htopO⟩ := @mem_nhds_iff ArensPt τ none (B n) |>.mp (hB.mem n)
+    obtain ⟨M, hM⟩ := hOopen none htopO
+    refine ⟨M, fun m hm => ?_⟩
+    have hmidO : some (Sum.inl m) ∈ O := hM (Or.inr ⟨m, hm, rfl⟩)
+    obtain ⟨K, hK⟩ := hOopen (some (Sum.inl m)) hmidO
+    exact ⟨K, hOB (hK (Or.inr ⟨K, le_rfl, rfl⟩))⟩
+  choose Mfn hexK using hexM
+  let j : ℕ → ℕ := Nat.rec (Mfn 0) (fun n prev => max (prev + 1) (Mfn (n + 1)))
+  have hj_ge : ∀ n, Mfn n ≤ j n := by
+    intro n; cases n with
+    | zero => exact le_rfl
+    | succ n => exact le_max_right _ _
+  have hj_strict : StrictMono j := by
+    refine strictMono_nat_of_lt_succ fun n => ?_
+    exact Nat.lt_of_succ_le (le_max_left (j n + 1) (Mfn (n + 1)))
+  have hexKn : ∀ n, ∃ K : ℕ, some (Sum.inr (j n, K)) ∈ B n := fun n => hexK n (j n) (hj_ge n)
+  choose Kfn hKfn using hexKn
+  let W : Set ArensPt := {p | ∀ n : ℕ, p ≠ some (Sum.inr (j n, Kfn n))}
+  have hWopen : @IsOpen ArensPt τ W := by
+    intro x hx
+    rcases x with _ | (m | ⟨m, k⟩)
+    · refine ⟨0, fun y hy n hyeq => ?_⟩
+      rcases hy with rfl | ⟨m, _, rfl⟩ <;> cases hyeq
+    · rcases Classical.em (∃ n, j n = m) with ⟨n0, hn0⟩ | hexj
+      · refine ⟨Kfn n0 + 1, fun y hy n hyeq => ?_⟩
+        rcases hy with rfl | ⟨k, hk, rfl⟩
+        · cases hyeq
+        · cases hyeq
+          have hneq : n0 = n := hj_strict.injective hn0
+          subst hneq; omega
+      · refine ⟨0, fun y hy n hyeq => ?_⟩
+        rcases hy with rfl | ⟨k, _, rfl⟩
+        · cases hyeq
+        · cases hyeq; exact hexj ⟨n, rfl⟩
+    · refine ⟨0, fun y hy => ?_⟩
+      have hyx : y = some (Sum.inr (m, k)) := hy
+      rw [hyx]; exact hx
+  have htopW : none ∈ W := by intro n h; cases h
+  have hWnhds : W ∈ @nhds ArensPt τ none := IsOpen.mem_nhds hWopen htopW
+  obtain ⟨n, hnW⟩ := hB.mem_iff.mp hWnhds
+  exact hnW (hKfn n) n rfl
 
 /-- Every first countable space is weakly first countable,
 simply take $N x$ as a countable neighborhood basis of $x$. -/
