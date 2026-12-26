@@ -86,7 +86,8 @@ theorem erdos_214.variants.egmrss : 3 ≤ k ∧ k ≤ 10 ^ 12 := by
 /--
 Juhász [Ju79] also improved the upper bound to $k\leq 11$.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000010"]
 theorem erdos_214.variants.juhasz_twelve_points : ¬ HasRedCopies 12 := by
   sorry
 

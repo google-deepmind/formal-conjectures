@@ -23,7 +23,10 @@ public import FormalConjecturesUtil
 *References*:
 - [erdosproblems.com/566](https://www.erdosproblems.com/566)
 - [EFRS93] Erdős, Faudree, Rousseau and Schelp, _Ramsey size linear graphs_.
-Combin. Probab. Comput. (1993), 389-399.
+  Combin. Probab. Comput. (1993), 389-399.
+- [HHKK26] Howe, W., Huffman, G., Kohlmeyer, J., and Kruer, L.,
+  _A locally sparse graph with superlinear Ramsey growth_,
+  [hexagon:2611.00786v1](https://hexagonmath.org/2611.00786v1) (2026).
 -/
 
 @[expose] public section
@@ -38,10 +41,14 @@ Is it true that, if $H$ has $m$ edges and no isolated vertices, then $R(G,H) \ll
 
 In other words: if $G$ is sparse (every induced subgraph on $k$ vertices has $≤ 2k-3$ edges),
 is $G$ Ramsey size linear?
+
+Disproved by Howe, Huffman, Kohlmeyer, and Kruer [HHKK26].
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000004&version=1"]
 theorem erdos_566 :
-    ∀ (p : ℕ) (G : SimpleGraph (Fin p)),
+    ¬ ∀ (p : ℕ) (G : SimpleGraph (Fin p)),
       (∀ S : Finset (Fin p), 2 ≤ S.card → (G.induce S).edgeSet.ncard ≤ 2 * S.card - 3) →
       G.IsRamseySizeLinear := by
   sorry

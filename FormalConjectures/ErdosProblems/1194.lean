@@ -29,6 +29,8 @@ public import FormalConjecturesUtil
 - [Le04] Lev, Vsevolod F., *Reconstructing integer sets from their representation functions*.
   Electron. J. Combin. 11 (2004), Research Paper 78, 6 pp.
   [Link](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v11i1r78)
+- [CiNa08] Cilleruelo, Javier and Nathanson, Melvyn B., *Perfect difference sets constructed from
+  Sidon sets*. Combinatorica 28 (2008), 401-414. [arXiv](https://arxiv.org/abs/math/0609244)
 -/
 
 @[expose] public section
@@ -102,6 +104,7 @@ theorem erdos_1194 :
       ∃ c > (0 : ℝ), HasLargeElement A (fun n ↦ c * G n * n)} = erdos_1194.answer := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Such a set is called a perfect difference set; they can be constructed, for example, by a greedy
 approach (as detailed by Lev [Le04]).
@@ -109,11 +112,12 @@ approach (as detailed by Lev [Le04]).
 Erdős [Er80, p. 100] remarks that it is easy to construct such a sequence, and [Le04, Section 3]
 constructs a perfect difference set $A\subseteq\mathbb{N}$ (positive integers) greedily.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using other_system at "https://github.com/karlesmarin/formalizations/blob/b4caeff9652712dce8b8eb0c03cfb459d2057dee/Isabelle/AFP/Perfect_Difference_Sets/Perfect_Difference_Set.thy#L282"]
 theorem erdos_1194.variants.exists_perfect_difference_set :
     ∃ A : Set ℕ, IsPerfectDifferenceSetInt A := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The greedy construction achieves $a_n\ll n^3$.
 
@@ -123,10 +127,31 @@ positive integer. There are $O(k^3)$ excluded choices for $z_k$ and $d_k=O(k^2)$
 added by step $k$ is $O(k^3)$. As $d_1=0$ and the $d_k$ increase, $n$ is represented by step
 $n+1$, which gives $a_n\ll n^3$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using other_system at "https://github.com/karlesmarin/formalizations/blob/b4caeff9652712dce8b8eb0c03cfb459d2057dee/Isabelle/AFP/Perfect_Difference_Sets/Perfect_Difference_Bound.thy#L343"]
 theorem erdos_1194.variants.greedy_upper_bound :
     ∃ A : Set ℕ, IsPerfectDifferenceSetInt A ∧ ∃ C : ℝ, ∀ n : ℕ, 0 < n →
       ∀ a, IsLargerElement A n a → (a : ℝ) ≤ C * (n : ℝ) ^ 3 := by
+  sorry
+
+/--
+There is a perfect difference set with $a_n\ll n^3/\log n$.
+
+This improves the bound $a_n\ll n^3$ of the greedy construction by a factor $\log n$. In
+particular $a_n=o(n^3)$. This answers Problem 1 of Cilleruelo and Nathanson [CiNa08]: "Does there
+exist a perfect difference set such that $t_n=o(n^3)$?", where $t_n=a_n-n$ is the smaller element
+of the representation of $n$.
+
+The statement is for $n\geq 2$, because $\log 1=0$.
+
+The proof is AI-generated and formally verified in Lean. The written proof and the Lean sources are
+in [schulzee/erdos1194-upper-bound](https://github.com/schulzee/erdos1194-upper-bound). The written
+proof is not peer reviewed.
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000073"]
+theorem erdos_1194.variants.upper_bound_log :
+    ∃ A : Set ℕ, IsPerfectDifferenceSetInt A ∧ ∃ C : ℝ, ∀ n : ℕ, 2 ≤ n →
+      ∀ a, IsLargerElement A n a → (a : ℝ) ≤ C * (n : ℝ) ^ 3 / Real.log n := by
   sorry
 
 /--

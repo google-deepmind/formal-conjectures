@@ -56,4 +56,18 @@ theorem erdos_666 :
       ε * n * 2 ^ (n - 1 : ℕ) ≤ (H.edgeSet.ncard : ℝ) → (cycleGraph 6 ⊑ H) := by
   sorry
 
+/--
+For every $\epsilon > \frac{36037459}{100663296}$ (note that
+$\frac{36037459}{100663296} < \frac{179}{500} = 0.358$), if $n$ is sufficiently large, every
+subgraph of $Q_n$ with at least $\epsilon n 2^{n-1}$ edges contains a $C_6$.
+-/
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000065&version=1"]
+theorem erdos_666.variants.upper_bound :
+    ∀ ε : ℝ, (36037459 : ℝ) / 100663296 < ε →
+      ∀ᶠ n : ℕ in atTop, ∀ H : SimpleGraph (Fin n → Bool), H ≤ hypercube n →
+        ε * n * 2 ^ (n - 1 : ℕ) ≤ (H.edgeSet.ncard : ℝ) → (cycleGraph 6 ⊑ H) := by
+  sorry
+
 end Erdos666

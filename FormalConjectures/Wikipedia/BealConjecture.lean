@@ -40,6 +40,24 @@ theorem beal_conjecture : bealConjecture := by
   sorry
 
 /--
+A solved variant of the Beal conjecture for the exponents (11, 11, 5): the residual case.
+Let $a, b, c$ be integers with $abc \ne 0$, $\gcd(a, b, c) = 1$ and $a^{11} + b^{11} = c^5$.
+If $10 \mid ab$, then $11 \mid a + b$.
+
+Chen–Koutsianas [arXiv:2210.02316, Thm 1.1] and Billerey–Chen–Dieulefait–Freitas
+[arXiv:2205.15861, Thm 1.5] reduce $x^{11} + y^{11} = z^5$ to this case. The formal proof adapts
+the method of Best–Dahmen–Freitas [arXiv:2510.12092] for $x^{13} + y^{13} = z^5$. The same route
+was sketched earlier in M. Jaswal, *The generalized Fermat equation $x^{11} + y^{11} = z^5$*
+(unrefereed preprint, 2026), Remark 7.12; that preprint claims the full equation by another route.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000059"]
+theorem beal_conjecture.variants.eleven_eleven_five_residual (a b c : ℤ)
+    (h : a * b * c ≠ 0 ∧ Int.gcd (Int.gcd a b) c = 1 ∧ a ^ 11 + b ^ 11 = c ^ 5)
+    (h10 : (10 : ℤ) ∣ a * b) : (11 : ℤ) ∣ a + b := by
+  sorry
+
+/--
 The Beal Conjecture implies Fermat's last theorem
 -/
 @[category textbook, AMS 11]

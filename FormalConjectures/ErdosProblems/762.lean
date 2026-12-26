@@ -54,7 +54,9 @@ theorem erdos_762 :
 A conjecture of Erdős, Gimbel, and Straight [EGS90], who proved that for every $n>2$ there exists
 some $f(n)$ such that if $G$ contains no clique on $n$ vertices then $\chi(G)\leq \zeta(G)+f(n)$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000052"]
 theorem erdos_762.variants.bounded_clique_number (n : ℕ) (hn : 2 < n) :
     ∃ f : ℕ, ∀ (V : Type*) [Fintype V] (G : SimpleGraph V),
       G.CliqueFree n → G.chromaticNumber ≤ G.cochromaticNumber + f := by

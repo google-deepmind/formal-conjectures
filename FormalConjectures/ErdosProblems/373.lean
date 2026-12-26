@@ -16,11 +16,15 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+public import FormalConjectures.Wikipedia.ABC
 
 /-!
 # Erdős Problem 373
 
-*Reference:* [erdosproblems.com/373](https://www.erdosproblems.com/373)
+*References:*
+- [erdosproblems.com/373](https://www.erdosproblems.com/373)
+- [Lu07] Luca, Florian, *On factorials which are products of factorials*. Math. Proc. Cambridge
+  Philos. Soc. 143 (2007), no. 3, 533-542.
 -/
 
 @[expose] public section
@@ -71,6 +75,15 @@ largest prime factor of `m`, then the equation `n!=a_1!a_2!···a_k!`, with
 theorem erdos_373.variants.of_lower_bound
     (H : ∀ᶠ (n : ℕ) in Filter.atTop, 4*(n : ℝ).log < (n*(n-1 : ℕ)).maxPrimeFac) :
     S.Finite := by
+  sorry
+
+/--
+Luca [Lu07] proved that the $abc$ conjecture (`ABC.abc`) implies that the equation
+`n!=a_1!a_2!···a_k!`, with `n−1 > a_1 ≥ a_2 ≥ ··· ≥ a_k`, has only finitely many solutions.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000029"]
+theorem erdos_373.variants.of_abc (habc : type_of% ABC.abc) : S.Finite := by
   sorry
 
 /--

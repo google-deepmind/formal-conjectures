@@ -54,7 +54,9 @@ for all $k$ with $2^k<n$, $n-2^k$ has at least
 $$\gg \left(\frac{\log n}{\log\log n}\right)^{1/2}$$
 many prime factors.
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000087"]
 theorem erdos_205.parts.i :
     ¬ ∀ᶠ n : ℕ in atTop, IsRepresentable (fun m => Real.log (Real.log m)) n := by
   sorry
@@ -67,7 +69,9 @@ multiplicity.) What about $<\epsilon \log\log m$?
 Barreto and Leeham, using ChatGPT and Aristotle, have proved a negative answer, which was
 quantified by Tao and Alexeev (see the comments).
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000087"]
 theorem erdos_205.parts.ii :
     ¬ ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       IsRepresentable (fun m => ε * Real.log (Real.log m)) n := by
@@ -81,7 +85,9 @@ multiplicity.) Or some more slowly growing function?
 Barreto and Leeham, using ChatGPT and Aristotle, have proved a negative answer, which was
 quantified by Tao and Alexeev (see the comments).
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000087"]
 theorem erdos_205.parts.iii :
     ¬ ∃ f : ℕ → ℝ, f =o[atTop] (fun m : ℕ => Real.log (Real.log m)) ∧
       ∀ᶠ n : ℕ in atTop, IsRepresentable f n := by
