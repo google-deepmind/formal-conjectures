@@ -112,7 +112,8 @@ theorem woodall_conjecture :
 
 /-- The case $k = 2$: if every directed cut has at least two arcs, there are two disjoint
 dijoins [CLR25, Corollary 2]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000033"]
 theorem woodall_conjecture.variants.two {V : Type} [Fintype V] (G : Digraph V)
     (h : ∀ X, IsDicutShore G X → 2 ≤ (outArcs G X).ncard) :
     ∃ J₁ J₂ : Set (V × V), IsDijoin G J₁ ∧ IsDijoin G J₂ ∧ Disjoint J₁ J₂ := by
@@ -140,7 +141,8 @@ theorem woodall_conjecture.variants.three_dijoins :
 
 /-- If every directed cut has at least $k \ge 1$ arcs, the arcs contain a dijoin and a disjoint
 set of arcs meeting every directed cut in at least $k - 1$ arcs [ACZ23]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000033"]
 theorem woodall_conjecture.variants.dijoin_and_sub_one {V : Type} [Fintype V] (G : Digraph V)
     (k : ℕ) (hk : 1 ≤ k) (h : ∀ X, IsDicutShore G X → k ≤ (outArcs G X).ncard) :
     ∃ J₁ J₂ : Set (V × V), Disjoint J₁ J₂ ∧ IsDijoin G J₁ ∧ (∀ e ∈ J₂, G.Adj e.1 e.2) ∧
