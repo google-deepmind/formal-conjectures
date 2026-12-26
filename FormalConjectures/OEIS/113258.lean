@@ -52,10 +52,12 @@ theorem a_4 : a 4 = 125 := by rfl
 
 /--
 Is there a nontrivial power after $a(4) = 5^3$?
+
+No. See WillyNilsson's [proof](https://github.com/lefttosolve2/open-math-agents/blob/80923aae55844ff7b63c78eaec6ea74f63ca0f70/proofs/OeisA113258.conjecture.lean), which rules out perfect powers using modular certificates and bounds.
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11]
 theorem conjecture :
-  ∃ n > 4, ∃ b > 1, ∃ e > 1, a n = b ^ e := by
+  ¬ (∃ n > 4, ∃ b > 1, ∃ e > 1, a n = b ^ e) := by
   sorry
 
 end OeisA113258
