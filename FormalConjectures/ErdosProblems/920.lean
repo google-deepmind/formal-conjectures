@@ -88,12 +88,14 @@ theorem erdos_920.variants.lower_bound_k_eq_4 :
     (fun n ↦ f 4 n) ≫ (fun n ↦ (n : ℝ) ^ (2 / 3 : ℝ) / (log n) ^ (4 / 3 : ℝ)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 A positive answer to this question for all $k\geq 5$, i.e.
 $f_k(n) \gg \frac{n^{1-\frac{1}{k-1}}}{(\log n)^{c_k}}$ for some constant $c_k>0$, follows from
 the lower bound in [erdosproblems.com/986] given by Bradač [Br26].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos920_LowerBound/Bridge_Erdos920_LowerBound.lean#L168"]
 theorem erdos_920.variants.lower_bound_k_ge_5 (k : ℕ) (hk : k ≥ 5) :
     ∃ c > 0, (fun n ↦ f k n) ≫ (fun (n : ℕ) ↦
     (n : ℝ) ^ (1 - 1 / ((k : ℝ) - 1)) / (log n) ^ c) := by
