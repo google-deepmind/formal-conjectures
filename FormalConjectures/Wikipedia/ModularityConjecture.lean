@@ -20,14 +20,14 @@ public import FormalConjecturesUtil
 /-!
 # Modularity conjecture
 
-The **Modularity conjecture** (also known as the Shimura-Taniyama-Weil conjecture) states that
-every rational elliptic curve is modular, meaning that it can be
-associated with a modular form. We state the `a_p` version of the conjecture, which relates the
-coefficients of the modular form to the number of points on the elliptic curve over finite fields.
+The **Modularity conjecture** states that every elliptic curve $E$ over $\mathbb{Q}$ has
+the same $L$-series as a normalised cuspidal eigenform of weight $2$ on $\Gamma_0(N)$
+for some positive integer $N$.
 
-Since we don't have the conductor of the elliptic curve, our definition of `a_p(E)` differs from
-that in the literature at primes of bad reduction. For this reason, we state the conjecture with the
-assumption that `p ∤ N`, in order to give an equivalent statement.
+We compare coefficients at every positive index. Mathlib defines `E.LFunction` by an Euler
+product using local minimal Weierstrass equations, including at primes of bad reduction.
+The classical theorem gives a newform of level equal to the conductor of $E$. Here we leave
+the level existential.
 
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Modularity_theorem)
@@ -42,14 +42,20 @@ namespace ModularityConjecture
 open Complex CongruenceSubgroup ModularFormClass ModularityConjecture UpperHalfPlane
 open scoped Real ModularForm CongruenceSubgroup
 
-/-- The `n`-th Fourier coefficient of a modular form (around the cusp at infinity). -/
+/-- The `n`-th Fourier coefficient at infinity, using the cusp width $1$ of $\Gamma_0(N)$. -/
 noncomputable def modularFormAn (n : ℕ) {N : ℕ} {k : ℤ} (f : CuspForm (Gamma0 N) k) : ℂ :=
-  (qExpansion N f).coeff n
+  (qExpansion 1 f).coeff n
 
 local notation:73 "a_[" n:0 "]" f:72 => modularFormAn n f
 
-/-- We need to reduce a rational modulo `p`, in practice we won't be dividing by zero since the
-conductor of the elliptic curve saves us. -/
+/-- The width-one Fourier expansion recovers the cusp form. -/
+@[category test, AMS 11]
+theorem modularFormAn_hasSum {N : ℕ} [NeZero N] {k : ℤ} (f : CuspForm (Gamma0 N) k) (τ : ℍ) :
+    HasSum (fun n ↦ a_[n]f * Function.Periodic.qParam 1 τ ^ n) (f τ) := by
+  simpa only [modularFormAn] using (ModularForm.hasSum_qExpansion f one_pos (by simp) τ)
+
+/-- Reduction of a rational number modulo `p` when its denominator is invertible modulo `p`.
+If `p` divides the denominator, the result is zero. -/
 def ratRed (q : ℚ) (p : ℕ) : ZMod p :=
   (q.num : ZMod p) * (q.den : ZMod p)⁻¹
 
@@ -66,8 +72,9 @@ instance apFintype (E : WeierstrassCurve ℚ) [E.IsElliptic] (p : ℕ+) :
   rw [setOfPointsModN]
   apply Subtype.fintype _
 
-/-- Note that normally this is written as `p + 1 - #E(𝔽ₚ)`, but since we don't have a point at
-infinity on this affine curve we only have `p`. The trace is integer-valued and can be negative. -/
+/-- The trace $p + 1 - \#E(\mathbb{F}_p)$ at primes where the supplied equation has integral
+coefficients at `p` and nonsingular reduction. The count is affine, so we subtract it from `p`
+to account for the point at infinity. At other primes the result can depend on the equation. -/
 noncomputable def WeierstrassCurve.ap (E : WeierstrassCurve ℚ) [E.IsElliptic] (p : ℕ) : ℤ :=
   (p : ℤ) - Cardinal.toNat (Cardinal.mk (setOfPointsModN E p))
 
@@ -80,10 +87,11 @@ def IsNormalisedEigenform {N : ℕ} {k : ℤ} (f : CuspForm (Gamma0 N) k) : Prop
     a_[p ^ r]f = a_[p]f * a_[p ^ (r - 1)]f - p ^ (k - 1) * a_[p ^ (r - 2)]f) ∧
   ∀ (p r : ℕ), p.Prime → 2 ≤ r → (N : ZMod p) = 0 → a_[p ^ r]f = (a_[p]f) ^ r
 
-/-- See theorem 8.8.1 of [diamondshurman2005]. -/
+/-- The Fourier coefficients of a normalised eigenform agree with the Dirichlet coefficients
+of $L(E,s)$ for all $n \ge 1$. See Theorem 8.8.1 of [diamondshurman2005]. -/
 def modularityConjecture (E : WeierstrassCurve ℚ) [E.IsElliptic] : Prop :=
   ∃ (N : ℕ+) (f : CuspForm (Gamma0 N) 2), IsNormalisedEigenform f ∧
-    ∀ (p : ℕ), p.Prime → (N : ZMod p) ≠ 0 → a_[p]f = E.ap p
+    ∀ n : ℕ, 0 < n → a_[n]f = E.LFunction n
 
 /--
 The Modularity Theorem (formerly Shimura-Taniyama-Weil conjecture): every elliptic curve
