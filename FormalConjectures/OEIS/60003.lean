@@ -49,12 +49,24 @@ instance (n : ℕ) : Decidable (IsPrimePlusTwiceSquare n) :=
 /-- `5777 = 53 * 109` is the first odd composite number not of the form $p + 2a^2$. -/
 @[category test, AMS 11]
 theorem stern_5777 : Odd 5777 ∧ ¬ Nat.Prime 5777 ∧ ¬ IsPrimePlusTwiceSquare 5777 := by
-  decide +kernel
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  rintro ⟨a, _, hle, hp⟩
+  have ha : a < 54 := by
+    by_contra! hge
+    have hsq : 54 ^ 2 ≤ a ^ 2 := Nat.pow_le_pow_left hge 2
+    omega
+  interval_cases a <;> norm_num at hp
 
 /-- `5993 = 13 * 461` is the second odd composite number not of the form $p + 2a^2$. -/
 @[category test, AMS 11]
 theorem stern_5993 : Odd 5993 ∧ ¬ Nat.Prime 5993 ∧ ¬ IsPrimePlusTwiceSquare 5993 := by
-  decide +kernel
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  rintro ⟨a, _, hle, hp⟩
+  have ha : a < 55 := by
+    by_contra! hge
+    have hsq : 55 ^ 2 ≤ a ^ 2 := Nat.pow_le_pow_left hge 2
+    omega
+  interval_cases a <;> norm_num at hp
 
 /-- Goldbach's 1752 conjecture that every odd composite number is of the form $p + 2a^2$ is false. -/
 @[category research solved, AMS 11]
