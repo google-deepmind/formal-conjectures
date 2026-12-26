@@ -41,6 +41,7 @@ noncomputable def m (n k : ℕ) : ℕ :=
   sInf {t : ℕ | ∀ (F : Set (Set (Fin n))), t ≤ F.ncard →
     ∃ S ⊆ F, S.ncard = k ∧ IsSunflower S}
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $m=m(n,k)$ be minimal such that in any collection of sets
 $A_1,\ldots,A_m\subseteq \{1,\ldots,n\}$ there must exist a sunflower of size $k$ - that is, some
@@ -51,8 +52,12 @@ $$m(n,k) \leq (2-c_k)^n?$$
 
 The bound is stated for all large $n$: $m(1,3) = 3 > 2 - c$ for every $c > 0$.
 Bucić, He and Lee [BHL26] proved it for every $k \geq 3$.
+
+A Lean 4 formalisation is available at
+[lluiseriksson/jsp-000710-weak-sunflower](https://github.com/lluiseriksson/jsp-000710-weak-sunflower/blob/dfbe92392aa3a7a539c08f449da8539ccfab87f4/Sunflower/Transfer.lean#L778).
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://github.com/lluiseriksson/jsp-000710-weak-sunflower/blob/dfbe92392aa3a7a539c08f449da8539ccfab87f4/Sunflower/Transfer.lean#L778"]
 theorem erdos_857 :
     ∀ k : ℕ, 3 ≤ k → ∃ c : ℝ, 0 < c ∧
       ∀ᶠ n : ℕ in atTop, (m n k : ℝ) ≤ (2 - c) ^ n := by
