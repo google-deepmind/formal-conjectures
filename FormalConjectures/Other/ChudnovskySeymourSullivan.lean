@@ -157,7 +157,8 @@ theorem chudnovsky_seymour_sullivan.variants.liang_xu {V : Type} [Fintype V] (G 
 
 /-- There is a constant $c$ such that $\beta(G) \le c\,\gamma(G)/r^2$ whenever every directed cycle
 of $G$ has length at least $r \ge 4$ [FKS10]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000038"]
 theorem chudnovsky_seymour_sullivan.variants.fox_keevash_sudakov :
     ∃ c : ℝ, 0 < c ∧ ∀ {V : Type} [Fintype V] (G : Digraph V) (r : ℕ), 4 ≤ r →
       IsFree G (r - 1) → ∃ F : Finset (V × V),
