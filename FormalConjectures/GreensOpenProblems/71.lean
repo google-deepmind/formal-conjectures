@@ -41,7 +41,8 @@ $e^{-c\sqrt{\log n}} n^2$ collinear 4-tuples and no 5 points on a line.
 theorem green_71 : ∀ c > (0 : ℝ), ∃ n₀ : ℕ, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)),
     n₀ ≤ A.card →
     c * (A.card : ℝ) ^ 2 ≤
-      (((A.powersetCard 4).filter fun S => Collinear ℝ (S : Set (EuclideanSpace ℝ (Fin 2)))).card : ℝ) →
+      ({S : Finset (EuclideanSpace ℝ (Fin 2)) |
+        S ⊆ A ∧ S.card = 4 ∧ Collinear ℝ (S : Set (EuclideanSpace ℝ (Fin 2)))}.ncard : ℝ) →
     ∃ B ⊆ A, B.card = 5 ∧ Collinear ℝ (B : Set (EuclideanSpace ℝ (Fin 2))) := by
   sorry
 
