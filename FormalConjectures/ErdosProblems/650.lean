@@ -97,11 +97,13 @@ Erdős and Surányi [ErSu59] proved that $f(m)\geq\sqrt{m}$.
 theorem erdos_650.variants.erdos_suranyi (m : ℕ) : Real.sqrt m ≤ (f m : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős and Selfridge proved (see [Er78] and [Er86c]) that $f(m^2)\leq 2m$, which implies
 $f(m)\leq 2\lceil \sqrt{m}\rceil$ for all $m$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos650_Selfridge/Bridge_Erdos650_Selfridge.lean#L29"]
 theorem erdos_650.variants.erdos_selfridge (m : ℕ) : f (m ^ 2) ≤ 2 * m := by
   sorry
 
