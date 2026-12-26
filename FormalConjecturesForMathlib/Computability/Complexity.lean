@@ -22,7 +22,7 @@ public import Mathlib.Computability.TuringMachine.Computable
 # Complexity Classes
 
 This file contains formal definitions of notions from complexity theory,
-including the complexity classes P, NP, coNP, and BPP.
+including the complexity classes P, NP, coNP, BPP, RP, coRP, ZPP and P/poly.
 
 *References:*
 - Sanjeev Arora and Boaz Barak. Computational Complexity: A Modern Approach.
@@ -117,5 +117,55 @@ def BPP : DecisionComplexityClass :=
       ∀ x, (2 : ℚ) / 3 ≤
         ((Finset.univ.filter fun r : Fin (p.eval x.length) → Bool =>
           R (x, List.ofFn r) = L x).card : ℚ) / 2 ^ p.eval x.length }
+
+/--
+The class RP is the set of decision problems $L$
+such that there exists a polynomial $p$ over ℕ
+and a poly-time Turing machine computing a relation $R$
+where for all $x$:
+- if $L(x)$ holds, a uniformly random string $r$ of length $p (|x|)$
+  satisfies $R (x, r)$ with probability at least $1/2$;
+- if $L(x)$ fails, then $R (x, r)$ fails for every string $r$ of length $p (|x|)$.
+
+See Section 7.3 of Arora-Barak (2009).
+-/
+def RP : DecisionComplexityClass :=
+  { L | ∃ (p : Polynomial ℕ), ∃ R : (List Bool × List Bool) → Bool,
+      IsPolyTime R ∧
+      ∀ x, (L x → (1 : ℚ) / 2 ≤
+          ((Finset.univ.filter fun r : Fin (p.eval x.length) → Bool =>
+            R (x, List.ofFn r)).card : ℚ) / 2 ^ p.eval x.length) ∧
+        (¬ L x → ∀ r : List Bool, r.length = p.eval x.length → R (x, r) = false) }
+
+/--
+The class coRP is the set of decision problems
+whose complements are in RP.
+-/
+def coRP : DecisionComplexityClass :=
+  { L | Lᶜ ∈ RP }
+
+/--
+The class ZPP is the intersection of RP and coRP.
+
+Arora-Barak (2009) define ZPP by zero-error machines with expected polynomial running time,
+and show that this gives RP ∩ coRP (Section 7.3).
+-/
+def ZPP : DecisionComplexityClass :=
+  RP ∩ coRP
+
+/--
+The class P/poly is the set of decision problems $L$
+such that there exists a polynomial $p$ over ℕ,
+a sequence of advice strings $a_n$ with $|a_n| \le p(n)$,
+and a poly-time Turing machine computing a relation $R$
+where for all $x$, $L(x)$ holds iff $R (x, a_{|x|})$ holds.
+
+This is the characterisation of P/poly by Turing machines that take advice. It is equivalent to
+the definition by polynomial-size circuit families.
+See Sections 6.1 and 6.3 of Arora-Barak (2009).
+-/
+def PPoly : DecisionComplexityClass :=
+  { L | ∃ (p : Polynomial ℕ), ∃ a : ℕ → List Bool, ∃ R : (List Bool × List Bool) → Bool,
+      IsPolyTime R ∧ (∀ n, (a n).length ≤ p.eval n) ∧ ∀ x, L x = R (x, a x.length) }
 
 end ComplexityTheory
