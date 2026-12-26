@@ -23,12 +23,16 @@ public import FormalConjecturesUtil
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Lonely_runner_conjecture)
 - T. Tao, *Some remarks on the lonely runner conjecture*, Contrib. Discrete Math. 13 (2018), 1–31.
+- V. Bonfioli, *Lonely runner covering*, https://github.com/ElVec1o/lonely-runner-covering,
+  doi:10.5281/zenodo.23435305 (v1.0.0, 2026) and doi:10.5281/zenodo.24088074 (v1.1.0, 2026).
 - V. Bonfioli, *The lonely runner conjecture for eight and nine runners: a kernel-checked proof*,
   https://github.com/ElVec1o/lonely-runner-eight-and-nine-runners,
   doi:10.5281/zenodo.24359604 (2026) (formalizing Rosenfeld, arXiv:2509.14111 and arXiv:2512.01912,
   and Trakulthongchai, arXiv:2511.22427).
 - Y. Zhang, *Tight instances of the lonely runner conjecture: one-entry modifications and the
   growth of speeds*, arXiv:2608.13599 (2026).
+- D. H. Silver, *Subproblems, machinery, barriers, and new bounds across the lonely runner
+  conjecture*, https://github.com/silverdavi/lonely-runner, doi:10.5281/zenodo.25305946 (2026).
 - D. H. Silver, *Unconditional computer-assisted proofs and Lean 4 verification of the lonely
   runner conjecture up to 18 runners*, https://github.com/silverdavi/lonely-runner,
   doi:10.5281/zenodo.24641893 (2026).
@@ -123,7 +127,9 @@ theorem lonely_runner_conjecture.variants.up_to_eighteen_runners
   sorry
 
 /--
-**Prime-reflection bounded-speed theorem (Silver 2026, `BoundedLRC.lean`).**
+**Prime-reflection bounded-speed theorem (Silver 2026, `BoundedLRC.lean`; special case `q = 2n + 1`
+previously formalized in Lean 4 by Bonfioli 2026, doi:10.5281/zenodo.23435305, with a verified
+`[1, 2n]` table for `2 ≤ n ≤ 126` in doi:10.5281/zenodo.24088074).**
 Whenever $q$ is prime with $3n + 4 \le 2q$ and $q \le 2n + 1$, every $n$-tuple of distinct
 velocities in $\{1, \dots, q - 1\}$ satisfies `deltaTuple v ≥ 1 / (n + 1)`. Combined with prime-gap
 bounds, this proves the lonely runner conjecture whenever all speeds are at most $1.9 n$.
@@ -173,6 +179,47 @@ theorem lonely_runner_conjecture.variants.two_entry_modifications {n : ℕ}
     (hinter : n - 2 ≤ (s ∩ Finset.Icc 1 n).card) :
     ∃ t : AddCircle (1 : ℝ), ∀ v ∈ s,
       1 / ((n : ℝ) + 1) ≤ dist ((v : ℤ) • t : AddCircle (1 : ℝ)) 0 := by
+  sorry
+
+/--
+**Crossing the `2n` speed barrier when `2n + 3` is prime (Silver 2026,
+doi:10.5281/zenodo.25305946).**
+Whenever $n \ge 1$ and $2n + 3$ is prime, every $n$-tuple of distinct integer velocities in
+$\{1, \dots, 2n + 2\}$ satisfies `deltaTuple v ≥ 1 / (n + 1)`.
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000153&version=1"]
+theorem lonely_runner_conjecture.variants.crossing_two_n_add_two {n : ℕ} (hn : 1 ≤ n)
+    (hp : (2 * n + 3).Prime) (v : Fin n ↪ ℤ)
+    (hv : ∀ i, 1 ≤ v i ∧ v i ≤ 2 * (n : ℤ) + 2) :
+    deltaTuple v ≥ 1 / ((n : ℝ) + 1) := by
+  sorry
+
+/--
+**Punctured triple-width box `[1, 3n + 2] \ {2n + 3}` when `2n + 3` is prime (Silver 2026,
+doi:10.5281/zenodo.25305946).**
+Whenever $n \ge 1$ and $2n + 3$ is prime, every $n$-tuple of distinct integer velocities in
+$\{1, \dots, 3n + 2\} \setminus \{2n + 3\}$ satisfies `deltaTuple v ≥ 1 / (n + 1)`.
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000153&version=1"]
+theorem lonely_runner_conjecture.variants.punctured_triple_box {n : ℕ} (hn : 1 ≤ n)
+    (hp : (2 * n + 3).Prime) (v : Fin n ↪ ℤ)
+    (hv : ∀ i, 1 ≤ v i ∧ v i ≤ 3 * (n : ℤ) + 2 ∧ v i ≠ 2 * (n : ℤ) + 3) :
+    deltaTuple v ≥ 1 / ((n : ℝ) + 1) := by
+  sorry
+
+/--
+**Prime-offset bounded-speed window (Silver 2026, doi:10.5281/zenodo.25305946).**
+Whenever $1 \le c \le (n + 1) / 3$ and $2(n + 1) + c$ is prime, every $n$-tuple of distinct
+integer velocities in $\{1, \dots, 2(n + 1) - 2c + 2\}$ satisfies `deltaTuple v ≥ 1 / (n + 1)`.
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000153&version=1"]
+theorem lonely_runner_conjecture.variants.prime_offset {n c : ℕ} (hc1 : 1 ≤ c)
+    (hc3 : 3 * c ≤ n + 1) (hp : (2 * (n + 1) + c).Prime) (v : Fin n ↪ ℤ)
+    (hv : ∀ i, 1 ≤ v i ∧ v i ≤ 2 * (n : ℤ) + 4 - 2 * (c : ℤ)) :
+    deltaTuple v ≥ 1 / ((n : ℝ) + 1) := by
   sorry
 
 end LonelyRunnerConjecture
