@@ -36,8 +36,12 @@ open erdos208
 /--
 Let $s_1 < s_2 < \dots$ be the sequence of squarefree numbers. Is it true that
 for any $\epsilon > 0$ and large $n$, $s_{n+1} - s_n \ll_\epsilon s_n^\epsilon$?
+
+The answer is yes: Guillabert gave a Lean proof, registered as
+[PALOMAR-2026-12-19-000061](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000061).
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000061"]
 theorem erdos_208.parts.i :
     ∀ ε > (0 : ℝ), (fun n => (s (n + 1) - s n : ℝ)) =O[atTop] (fun n => (s n : ℝ)^ε) := by sorry
 
