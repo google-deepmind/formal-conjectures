@@ -20,7 +20,12 @@ public import FormalConjecturesUtil
 /-!
 # Beal conjecture
 
-*Reference:* [Wikipedia](https://en.wikipedia.org/wiki/Beal_conjecture)
+*References:*
+- [Wikipedia](https://en.wikipedia.org/wiki/Beal_conjecture)
+- [OAI26] OpenAI, *Beal's conjecture and primes of order three*, OpenAI Math Release preprint
+  (14 December 2026, not yet refereed),
+  [preprint](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf),
+  [Lean development](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/GCD.lean).
 -/
 
 @[expose] public section
@@ -34,8 +39,11 @@ def bealConjecture : Prop := ∀ {A B C x y z : ℕ},
 /--
 The **Beal Conjecture**: if we are given positive integers $A, B, C, x, y, z$ such that
 $x, y, z > 2$ and $A^x + B^y = C^z$ then $A, B, C$ have a common divisor.
+
+The linked Lean proof is a port of OpenAI's Lean development [OAI26].
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000279"]
 theorem beal_conjecture : bealConjecture := by
   sorry
 
