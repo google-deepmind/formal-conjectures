@@ -42,7 +42,6 @@ the slope of the line from $p₀$ to $p$ is less than or equal to
 the slope of the line from $p$ to $p₁$.
 This is formalized using cross-multiplication to avoid division by zero.
 -/
-@[category API, AMS 11]
 def point_on_or_below_line (p : ℕ × ℕ) (p₀ : ℕ × ℕ) (p₁ : ℕ × ℕ)
 (_ : p₀.1 < p.1 := by omega) (_ : p.1 < p₁.1 := by omega) : Bool :=
   let (x₀, y₀) : (ℤ × ℤ) := (↑p₀.1, ↑p₀.2)
@@ -51,12 +50,11 @@ def point_on_or_below_line (p : ℕ × ℕ) (p₀ : ℕ × ℕ) (p₁ : ℕ × �
   (x₁ - x) * (y - y₀) ≤ (x - x₀) * (y₁ - y)
 
 /--
-  Can building $n$ see building $m (m < n)$, given a list of building heights
+  Can building $n$ see building $m$ $(m < n)$ given a list of building heights
   for all points $0 ≤ k ≤ n$ (and possibly beyond)?
   This happens exactly when every intermediate building $k$ with $m < k < n$
   has its top $(k, H[k])$ on or below the line joining $(m, H[m])$ and $(n, H[n])$.
 -/
-@[category API, AMS 11]
 def is_visible (H : List ℕ) (m : ℕ) (n : ℕ)
 (m_le_n : m < n := by omega) (Hl : H.length > n := by omega): Bool := decide (
   ∀ k (hk : k ∈ (Finset.Ioo m n)),
@@ -73,7 +71,6 @@ def is_visible (H : List ℕ) (m : ℕ) (n : ℕ)
   Given a list of building heights for all points $0 ≤ k ≤ n$ (and possibly beyond),
   count how many buildings $k$ with $0 ≤ k < n$ can be seen from building $n$.
 -/
-@[category API, AMS 11]
 def num_visible (H : List ℕ) (n : ℕ) (Hl : H.length > n := by simp): ℕ :=
   let k_set : Finset {x // x ∈ Finset.Ico 0 n} := (Finset.Ico 0 n).attach
   let k_is_visible : Finset.Ico 0 n → Prop := fun ⟨k, hk⟩ =>
@@ -85,7 +82,6 @@ def num_visible (H : List ℕ) (n : ℕ) (Hl : H.length > n := by simp): ℕ :=
   Given a list of building heights and the height $h$ of the next building,
   count how many buildings can be seen from the next building.
 -/
-@[category API, AMS 11]
 def num_visible_next (H : List ℕ) (h : ℕ): ℕ :=
   num_visible (H.concat h) H.length
 
@@ -94,7 +90,6 @@ def num_visible_next (H : List ℕ) (h : ℕ): ℕ :=
   $k$ is the number of previous buildings $n$ could see if it has height $h$.
   Note building $n$ can see at most $n$ buildings.
 -/
-@[category API, AMS 11]
 def num_visible_by_height (H : List ℕ) :=
   (Finset.Icc 0 H.length).map ⟨
     fun h => (h, num_visible_next H h),
@@ -131,31 +126,30 @@ Monotone fun h => num_visible_next H h := by
 
   /- We wish to show building `x` is visible from height `h₁` when it is visible from height `h₀` -/
   intro x
-  simp [Finset.mem_filter, Finset.mem_attach, true_and]
   unfold is_visible point_on_or_below_line
   simp only [Finset.mem_Ioo, Std.le_refl, List.getElem_append_right, tsub_self,
-    List.getElem_cons_zero, decide_eq_true_eq, forall_and_index, Lean.Elab.WF.paramLet]
+    List.getElem_cons_zero, decide_eq_true_eq, forall_and_index, Lean.Elab.WF.paramLet,
+    Finset.mem_filter, Finset.mem_attach, true_and]
   intro hvis k hxk hkH
   have H_concat_len : ∀ h : ℕ, (H ++ [h]).length > k + 1 := by
-    intros
-    rw [<- List.concat_eq_append, List.length_concat]
-    omega
-  have len_h₀ : (H ++ [h₀]).length > k + 1 := H_concat_len h₀
-  have len_h₁ : (H ++ [h₁]).length > k + 1 := H_concat_len h₁
+    intros; rw [<- List.concat_eq_append, List.length_concat]; omega
+  let H₀ := H ++ [h₀]
+  let H₁ := H ++ [h₁]
+  have : H₀.length > k + 1 := H_concat_len h₀
+  have : H₁.length > k + 1 := H_concat_len h₁
 
   /- All we must show is the following inequality.
   Satisying this inequality for all `k` is what it means for the building of height `h₁`
   at position `n` to see the building at position `x`. -/
-  show ((H.length : ℤ) - k) * ((H ++ [h₁])[k] - (H ++ [h₁])[x.val]) ≤
-    (k - x) * (h₁ - (H ++ [h₁])[k])
+  show ((H.length : ℤ) - k) * (H₁[k] - H₁[x.val]) ≤ (k - x) * (h₁ - H₁[k])
 
   /-  We have the corresponding inequality for `h₀`. -/
-  have ineq_h₀ : ((H.length : ℤ) - k) * ((H ++ [h₀])[k] - (H ++ [h₀])[x.val]) ≤
-    (k - x) * (h₀ - (H ++ [h₀])[k]) := hvis k hxk hkH
+  have ineq_h₀ : ((H.length : ℤ) - k) * (H₀[k] - H₀[x.val]) ≤ (k - x) * (h₀ - H₀[k]) :=
+    hvis k hxk hkH
 
-  /- The lists `(H ++ [h₀])` and `(H ++ [h₁])` are equal at all indices `≤ k`. -/
-  have eq_at : ∀ m : ℕ, (mlt : m ≤ k) → (H ++ [h₀])[m] = (H ++ [h₁])[m] := by
-    intro m mlt
+  /- The lists `H₀` and `H₁` are equal at all indices `≤ k`. -/
+  have eq_at : ∀ m : ℕ, (mlt : m ≤ k) → H₀[m] = H₁[m] := by
+    intro _ mlt
     repeat rw [List.getElem_append_left (lt_of_le_of_lt mlt hkH)]
 
   rw [<- eq_at k (by omega), <- eq_at x (by omega)]
@@ -165,7 +159,6 @@ Monotone fun h => num_visible_next H h := by
 
 
 
-@[category API, AMS 11]
 def prev_a_list (n : ℕ) := (List.finRange n).map (fun (k : Fin n) => a k)
 
 @[category API, AMS 11]
@@ -207,14 +200,13 @@ lemma num_visible_zero_iff (H : List ℕ) (n : ℕ) (Hl : H.length > n := by sim
     have npos : n > 0 := by omega
     /- We should always be able to see the building directly before us. -/
     specialize hn (n-1) (by omega)
-    let htrue := prev_is_visible H n npos Hl
-    rw [hn] at htrue
+    rw [prev_is_visible H n npos Hl] at hn
     contradiction
   · intro hn
     unfold num_visible
     simp only [Finset.card_eq_zero, Finset.filter_eq_empty_iff, Finset.mem_attach, Bool.not_eq_true,
       forall_const, Subtype.forall, Nat.Ico_zero_eq_range, Finset.mem_range]
-    intro a b
+    intros
     omega -- No buildings precede building $0$.
 
 @[category API, AMS 11]
@@ -240,11 +232,11 @@ theorem a_zero_iff (n : ℕ) : a n = 0 ↔ n = 0 := by
   have hex : ∃ h, v h ≤ h := ⟨H.length, hbound⟩
   let h := Nat.find hex
   have hle : v h ≤ h := Nat.find_spec hex
-  -- By monotonicity, v h is itself admissible, so minimality gives h ≤ v h.
+  -- By monotonicity, $v(h)$ is itself admissible, so minimality gives $h ≤ v(h)$.
   have hfix : h = v h := (Nat.find_min' hex (num_visible_next_mono H hle)).antisymm hle
   rw [a.eq_2 n hn]
   simp only [hn, iff_false, num_visible_by_height, Finset.filter_map]
-  rw [dif_pos]
+  rw [dite_eq_left]
   · apply ne_of_gt
     rw [Finset.inf'_map, Finset.lt_inf'_iff]
     intro k hk
@@ -254,6 +246,8 @@ theorem a_zero_iff (n : ℕ) : a n = 0 ↔ n = 0 := by
   · rw [Finset.map_nonempty]
     exact ⟨h, Finset.mem_filter.mpr
       ⟨Finset.mem_Icc.mpr ⟨Nat.zero_le _, Nat.find_min' hex hbound⟩, hfix⟩⟩
+
+
 
 @[category test, AMS 11]
 theorem a_0 : a 0 = 0 := by simp only [a]
@@ -270,6 +264,7 @@ theorem a_3 : a 3 = 2 := by native_decide
 @[category test, AMS 11]
 theorem a_14 : a 14 = 1 := by native_decide
 
+-- an unexpectedly tall building: this is the first building of height ≥ 4
 @[category test, AMS 11]
 theorem a_15 : a 15 = 10 := by native_decide
 
@@ -279,7 +274,7 @@ theorem a_16 : a 16 = 1 := by native_decide
 
 /--
 Conjecture: The average value of the sequence is no larger than $3$.
-More precisely, $\limsup_{n → ∞} (\sum_{k=1..n} a(k))/n ≤ 3$.
+More precisely, $\limsup_{n → ∞} (\sum_{k=1..n} a(k))/n ≤ 3$. - Paolo Xausa, Sep 28 2026
 
 An equivalent conjecture appears in the literature:
 $a(n)$ is the backward degree of node n in the natural visibility graph of the sequence itself
