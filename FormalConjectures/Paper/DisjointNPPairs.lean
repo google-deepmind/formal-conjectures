@@ -124,13 +124,15 @@ implies that `TFNP` has no complete problem and that `SAT` has no p-optimal proo
 theorem no_complete_disjoint_coNP_pair : ¬∃ A B : DecisionProblem, IsCompleteCoNPPair A B := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **If `NP = coNP` then a complete disjoint NP pair exists** [GSSZ04, Pu17].
 
 The pair `(SAT, ¬SAT)` is then a disjoint NP pair, and every disjoint NP pair `(A, B)` reduces
 to it via a Cook–Levin reduction of `A` to `SAT`, since `B` is disjoint from `A`.
 -/
-@[category research solved, AMS 3 68]
+@[category research solved, AMS 3 68, formal_proof using lean4 at
+  "https://github.com/miraleung/formal-conjectures-proofs/blob/f9a8aeb1ea922339da0aae37a0e468ee80175ddc/disjoint-np-pairs-exists-of-np-eq-conp/Solution.lean"]
 theorem no_complete_disjoint_NP_pair.variants.exists_of_NP_eq_coNP (h : NP = coNP) :
     ∃ A B : DecisionProblem, IsCompleteNPPair A B := by
   sorry
