@@ -46,7 +46,8 @@ the second smallest degree.
 
 The source notes that Waller proved $L_s(G) + b(G) \ge 2\alpha(G) + 1$.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000154"]
 theorem conjecture177 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected) :
     2 * (G.indepNum : ℝ) + secondSmallestDegree G ≤ Ls G + b G := by
   sorry
