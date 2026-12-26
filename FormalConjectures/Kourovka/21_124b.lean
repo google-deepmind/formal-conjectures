@@ -93,7 +93,7 @@ def Cocompact (G X : Type) [Monoid G] [MetricSpace X] [MulAction G X] : Prop :=
 /-- A group $G$ is a $\mathrm{CAT}(0)$ group if it acts properly discontinuously and
 cocompactly by isometries on a proper geodesic $\mathrm{CAT}(0)$ metric space. -/
 def IsCAT0Group (G : Type) [Group G] : Prop :=
-  ∃ (X : Type) (_ : MetricSpace X),
+  ∃ (X : Type) (_ : Nonempty X) (_ : MetricSpace X),
     IsProperSpace X ∧ IsGeodesic X ∧ IsCAT0 X ∧
     ∃ (_ : MulAction G X),
       (∀ g : G, Isometry (fun x : X => g • x)) ∧
@@ -114,7 +114,7 @@ cocompactly by isometries on a $\mathrm{CAT}(0)$ metric space.
 (b) Does every $\mathrm{CAT}(0)$ free-by-cyclic group virtually embed into a right-angled
 Artin group?
 -/
-@[category research open, AMS 20]
+@[category research open, question, AMS 20]
 theorem kourovka_21_124b :
     ∀ (G : Type) [Group G],
       IsCAT0Group G → IsFreeByCyclic G → VirtuallyEmbedsIntoRAAG G := by
