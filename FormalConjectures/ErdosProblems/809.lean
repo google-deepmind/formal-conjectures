@@ -103,7 +103,8 @@ theorem erdos_809.variants.seven_cycle :
 Erdős and Simonovits proved (as reported in [BEGS89]) that
 $\chi_S(n, \lfloor n^2/4 \rfloor + 1, C_5) = \lfloor n/2 \rfloor + 3$ for all large $n$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/MelQiao/lean-proofs/blob/ea0ab1ec82973075f0a8ec7293263f004931c799/Erdos809Five/Solution.lean#L28"]
 theorem erdos_809.variants.five_cycle :
     ∀ᶠ n in atTop, strongChromaticNum (cycleGraph 5) n (n ^ 2 / 4 + 1) = n / 2 + 3 := by
   sorry
