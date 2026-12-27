@@ -78,11 +78,4 @@ theorem constantine_one (c : (⊤ : SimpleGraph (Fin (2 * 1))).EdgeLabeling (Fin
     rw [mem_edgeSet, top_adj] at he
     fin_cases a <;> fin_cases b <;> simp_all [starGraph_adj]
 
-/-- For $n = 2$ ($K_4$), the matching colouring admits no decomposition into two isomorphic rainbow
-spanning trees. -/
-@[category test, AMS 5]
-theorem not_constantine_two :
-    ¬ HasIsomorphicRainbowTreeDecomp 2 k4MatchingColoring := by
-  sorry
-
 end ConstantineConjecture
