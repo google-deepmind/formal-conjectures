@@ -27,22 +27,9 @@ by D. O. Revin
 
 @[expose] public section
 
+open Subgroup Group
+
 namespace Kourovka.«17.103»
-
-/-- A subgroup is a *$\pi$-subgroup* if every prime divisor of its order belongs to $\pi$. -/
-def IsPiSubgroup {G : Type*} [Group G] (π : Set ℕ) (H : Subgroup G) : Prop :=
-  ∀ p : ℕ, p.Prime → p ∣ Nat.card H → p ∈ π
-
-/-- A subgroup is a *Hall $\pi$-subgroup* if it is a $\pi$-subgroup and no prime divisor of its
-index belongs to $\pi$. -/
-def IsHallPi {G : Type*} [Group G] (π : Set ℕ) (H : Subgroup G) : Prop :=
-  IsPiSubgroup π H ∧ ∀ p : ℕ, p.Prime → p ∣ H.index → p ∉ π
-
-/-- A finite group is a *$D_\pi$-group* if any two of its maximal $\pi$-subgroups are conjugate
-(Kourovka Notebook, Archive 3.62). -/
-def IsDPi (π : Set ℕ) (G : Type*) [Group G] : Prop :=
-  ∀ H K : Subgroup G, Maximal (IsPiSubgroup π) H → Maximal (IsPiSubgroup π) K →
-    ∃ g : G, H.map (MulAut.conj g).toMonoidHom = K
 
 /--
 Does there exist a continuum of sets $\pi$ of primes for which every finite group possessing a
@@ -57,7 +44,7 @@ theorem kourovka_17_103 :
     ∃ S : Set (Set ℕ), Cardinal.mk S = Cardinal.continuum ∧
       ∀ π ∈ S, (∀ p ∈ π, p.Prime) ∧
         ∀ (G : Type) (_ : Group G), Finite G →
-          (∃ H : Subgroup G, IsHallPi π H) → IsDPi π G := by
+          (∃ H : Subgroup G, IsHallPiSubgroup π H) → IsDPiGroup π G := by
   sorry
 
 /-- The trivial subgroup is a $\pi$-subgroup for every $\pi$. -/
