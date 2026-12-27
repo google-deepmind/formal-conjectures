@@ -15,37 +15,22 @@ limitations under the License.
 -/
 module
 
-public import FormalConjecturesUtil
+public import Mathlib
 
 /-!
-# Centralizers in virtually compact special groups
+# Compact special cube complexes
 
-Kourovka Notebook Problem 20.61 asks whether the centralizer of any element of a virtually
-compact special group is itself virtually compact special.
-
-A compact cube complex is special in the sense of Haglund--Wise when it is nonpositively
-curved, each hyperplane is embedded and two-sided, no hyperplane directly self-osculates,
-and no two hyperplanes inter-osculate. A group is compact special when it is the fundamental
-group of a compact connected special cube complex, and virtually compact special when it has
-a finite-index subgroup that is compact special. The centralizer of an element $g$ is the
-subgroup of elements that commute with $g$.
-
-The December 2026 Kourovka Notebook lists Problem 20.61 with no solution comment. If the
-ambient group is hyperbolic, Haglund and Wise proved that centralizers are quasiconvex and
-hence virtually compact special. The question for a general virtually compact special group,
-including the non-hyperbolic case, remains open.
+This file defines finite cube complexes in which every cube is labelled by the vertices of a
+standard cube, together with hyperplanes, osculation, nonpositive curvature, and the predicates
+`IsCompactSpecial` and `IsVirtuallyCompactSpecial`. It is shared by the Kourovka Notebook
+questions on virtually compact special groups.
 
 *References:*
-- [Kou26] The Kourovka Notebook, 21st edition, 2026. arXiv:1401.0300. Problem 20.61.
-- [HW08] F. Haglund and D. T. Wise, *Special cube complexes*, Geom. Funct. Anal. **17**
-  (2008), 1551--1620.
-- [MZ16] A. Minasyan and P. Zalesskii, *Virtually compact special hyperbolic groups are
-  conjugacy separable*, Comment. Math. Helv. **91** (2016), 609--627. arXiv:1504.00613.
+- F. Haglund and D. T. Wise, *Special cube complexes*, Geom. Funct. Anal. **17** (2008),
+  1551–1620.
 -/
 
 @[expose] public section
-
-namespace CentralizersVirtuallyCompactSpecial
 
 /-- Insert the bit `b` in coordinate `i` of a standard cube vertex. -/
 def insertCoord {n : ℕ} (i : Fin (n + 1)) (b : Bool) (f : Fin n → Bool) : Fin (n + 1) → Bool :=
@@ -273,53 +258,27 @@ def IsCompactSpecial (G : Type) [Group G] : Prop :=
 def IsVirtuallyCompactSpecial (G : Type) [Group G] : Prop :=
   ∃ H : Subgroup G, H.FiniteIndex ∧ IsCompactSpecial H
 
+/-
+### Relation to the Haglund--Wise definition
 
-/-- Every element belongs to its own centralizer. -/
-@[category test, AMS 20]
-theorem mem_centralizer_self {G : Type} [Group G] (g : G) :
-    g ∈ Subgroup.centralizer ({g} : Set G) := by
-  rw [Subgroup.mem_centralizer_iff]
-  intro h hh
-  simp only [Set.mem_singleton_iff] at hh
-  subst hh
-  rfl
+In Haglund--Wise, a cube complex is special when it is nonpositively curved, its hyperplanes are
+embedded and two-sided, no hyperplane directly self-osculates, and no two hyperplanes
+inter-osculate. The structure `FiniteCubeComplex` adds three restrictions on the cubulation:
+`vertex_injective` asks that the vertices of each cube are distinct, `vertex_face` asks that
+faces carry the coordinate order and orientation induced by the cube, and the link conditions
+`CubesDeterminedByFaces` and `LinkSimplexUnique` ask that cubes are determined by their faces
+and by their corners in the links.
 
-/-- The centralizer of the identity is the whole group. -/
-@[category test, AMS 20]
-theorem centralizer_one_eq_top (G : Type) [Group G] :
-    Subgroup.centralizer ({1} : Set G) = ⊤ := by
-  rw [Subgroup.centralizer_eq_top_iff_subset]
-  intro x hx
-  simp only [Set.mem_singleton_iff] at hx
-  subst hx
-  exact Subgroup.one_mem _
-
-/-- The whole group has finite index. -/
-@[category test, AMS 20]
-theorem top_finiteIndex (G : Type) [Group G] : (⊤ : Subgroup G).FiniteIndex :=
-  inferInstance
-
-/-- Opposite edges of a square determine the same hyperplane. -/
-@[category test, AMS 20]
-theorem hyperplaneRel_of_opposite (X : FiniteCubeComplex) {e e' : X.Cube 1}
-    (h : X.Opposite e e') : X.hyperplaneRel e e' :=
-  Relation.EqvGen.rel _ _ h
-
-/-- The identity belongs to the centralizer of every element. -/
-@[category test, AMS 20]
-theorem one_mem_centralizer {G : Type} [Group G] (g : G) :
-    (1 : G) ∈ Subgroup.centralizer ({g} : Set G) :=
-  Subgroup.one_mem _
-
-/--
-If $G$ is virtually compact special, is the centralizer of every element of $G$ itself
-virtually compact special?
+These restrictions do not change which groups are virtually compact special. Let $G$ be
+virtually compact special, and let $H$ be a finite-index compact special subgroup, the
+fundamental group of a compact special cube complex $X$. By Haglund--Wise, Proposition 3.10,
+$X$ has a finite cover $Y$ that is A-special, and an A-special complex admits a local isometry
+to the Salvetti complex of a right-angled Artin group. Pulling back the standard coordinates of
+the cubes of the Salvetti complex gives every cube of $Y$ an ordering and orientation of its
+coordinates that is compatible with its faces. Subdividing every cube of $Y$ into $2^n$ cubes
+through its midplanes removes loops and repeated vertices inside a cube, keeps the coordinate
+orders and orientations compatible, and makes cubes determined by their faces and by their
+corners in the links. Subdivision and finite covers do not change the fundamental group, so $H$
+is the fundamental group of a compact special complex satisfying the Lean conditions, and $G$
+is virtually compact special in the sense of `IsVirtuallyCompactSpecial`.
 -/
-@[category research open, question, AMS 20]
-theorem kourovka_20_61 :
-    ∀ (G : Type) [Group G],
-      IsVirtuallyCompactSpecial G →
-        ∀ g : G, IsVirtuallyCompactSpecial (Subgroup.centralizer ({g} : Set G)) := by
-  sorry
-
-end CentralizersVirtuallyCompactSpecial
