@@ -25,6 +25,7 @@ public import FormalConjecturesUtil
   (http://www.openproblemgarden.org/node/500)
 * [GS09] Georgakopoulos, A. and Sprüssel, P. (2009). "Geodetic topological cycles in locally
   finite graphs." *Electron. J. Combin.* 16, R144.
+  [Problem 3](https://arxiv.org/pdf/0911.3999#page=15), Section 5.
 * [T63] Tutte, W. T. (1963). "How to draw a graph." *Proc. London Math. Soc.* 13, pp. 743--768.
 -/
 
@@ -49,14 +50,15 @@ def IsGeodesicCycle [DecidableEq V] (G : SimpleGraph V) (ℓ : Sym2 V → ℝ) {
       min (walkLength ℓ ((c.rotate x hx).takeUntil y hy))
           (walkLength ℓ ((c.rotate x hx).dropUntil y hy)) ≤ walkLength ℓ q
 
-/-- A cycle is **peripheral** if it is induced and the graph obtained by deleting its vertices
-is connected, or the cycle is Hamiltonian. -/
+/-- A cycle is **peripheral** if it is induced and the set of vertices not on the cycle is
+either empty or induces a connected subgraph. -/
 def IsPeripheralCycle [Fintype V] (G : SimpleGraph V) {v : V} (c : G.Walk v v) : Prop :=
   c.IsCycle ∧ c.IsChordless ∧
     ((∀ w, w ∈ c.support) ∨ (G.induce {w | w ∉ c.support}).Connected)
 
 /--
 **Geodesic cycles and Tutte's theorem** (Georgakopoulos--Sprüssel).
+See [Problem 3](https://arxiv.org/pdf/0911.3999#page=15) of [GS09].
 
 If $G$ is a $3$-connected finite graph, is there an assignment of positive lengths
 $\ell : E(G) \to \mathbb{R}^+$ to the edges of $G$ such that every $\ell$-geodesic cycle is
