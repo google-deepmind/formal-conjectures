@@ -199,6 +199,7 @@ public import FormalConjecturesForMathlib.GroupTheory.GroupAction.OrbitCounts
 public import FormalConjecturesForMathlib.GroupTheory.GroupAction.TransitivityDegree
 public import FormalConjecturesForMathlib.GroupTheory.PrimeDivisors
 public import FormalConjecturesForMathlib.GroupTheory.RationalClasses
+public import FormalConjecturesForMathlib.GroupTheory.SpectrumSocle
 public import FormalConjecturesForMathlib.GroupTheory.SubgroupCounts
 public import FormalConjecturesForMathlib.GroupTheory.Torsion
 public import FormalConjecturesForMathlib.InformationTheory.FiniteEntropy
