@@ -49,12 +49,6 @@ is left-orderable was answered negatively by Dunfield.
 
 namespace UniqueProductLocallyInvariantOrder
 
-/-- A group has the unique product property if every pair of nonempty finite subsets has a
-product with a unique representation. -/
-def IsUniqueProductGroup (G : Type*) [Group G] : Prop :=
-  ∀ A B : Finset G, A.Nonempty → B.Nonempty →
-    ∃ g : G, ∃! p : G × G, p.1 ∈ A ∧ p.2 ∈ B ∧ p.1 * p.2 = g
-
 /-- A strict partial order is an irreflexive transitive relation. -/
 def IsStrictPartialOrder {G : Type*} (lt : G → G → Prop) : Prop :=
   (∀ g, ¬ lt g g) ∧ ∀ a b c, lt a b → lt b c → lt a c
@@ -70,14 +64,12 @@ def IsLocallyInvariantOrderable (G : Type*) [Group G] : Prop :=
 
 /-- The trivial group is a unique product group. -/
 @[category test, AMS 20]
-theorem isUniqueProductGroup_of_subsingleton (G : Type*) [Group G] [Subsingleton G] :
-    IsUniqueProductGroup G := by
-  intro A B hA hB
-  obtain ⟨a, ha⟩ := hA
-  obtain ⟨b, hb⟩ := hB
-  refine ⟨a * b, ⟨(a, b), ⟨ha, hb, rfl⟩, ?_⟩⟩
-  intro p hp
-  exact Prod.ext (Subsingleton.elim _ _) (Subsingleton.elim _ _)
+theorem uniqueProds_of_subsingleton (G : Type*) [Group G] [Subsingleton G] :
+    UniqueProds G :=
+  ⟨fun {A B} hA hB => by
+    obtain ⟨a, ha⟩ := hA
+    obtain ⟨b, hb⟩ := hB
+    exact ⟨a, ha, b, hb, fun _ _ _ _ _ => ⟨Subsingleton.elim _ _, Subsingleton.elim _ _⟩⟩⟩
 
 /-- The trivial group is locally invariant orderable. -/
 @[category test, AMS 20]
@@ -89,30 +81,23 @@ theorem isLocallyInvariantOrderable_of_subsingleton (G : Type*) [Group G] [Subsi
 
 /-- A group with a non-identity element of order dividing $2$ is not a unique product group. -/
 @[category test, AMS 20]
-theorem not_isUniqueProductGroup_of_sq_eq_one {G : Type*} [Group G] [DecidableEq G] {a : G}
-    (ha : a ≠ 1) (ha2 : a * a = 1) : ¬ IsUniqueProductGroup G := by
+theorem not_uniqueProds_of_sq_eq_one {G : Type*} [Group G] [DecidableEq G] {a : G}
+    (ha : a ≠ 1) (ha2 : a * a = 1) : ¬ UniqueProds G := by
   intro hUP
   let A : Finset G := {1, a}
-  obtain ⟨g, p, hp, huniq⟩ := hUP A A ⟨1, by simp [A]⟩ ⟨1, by simp [A]⟩
-  have hp1 : p.1 = 1 ∨ p.1 = a := by simpa [A] using hp.1
-  have hp2 : p.2 = 1 ∨ p.2 = a := by simpa [A] using hp.2.1
+  obtain ⟨a0, ha0, b0, hb0, huniq⟩ :=
+    hUP.uniqueMul_of_nonempty (A := A) (B := A) ⟨1, by simp [A]⟩ ⟨1, by simp [A]⟩
+  have hp1 : a0 = 1 ∨ a0 = a := by simpa [A] using ha0
+  have hp2 : b0 = 1 ∨ b0 = a := by simpa [A] using hb0
   rcases hp1 with h1 | h1 <;> rcases hp2 with h2 | h2
-  · have hg : g = 1 := by simp [← hp.2.2, h1, h2]
-    have haa : a * a = g := by simp [ha2, hg]
-    have heq := huniq (a, a) ⟨by simp [A], by simp [A], haa⟩
-    exact ha (by simpa [h1] using congrArg Prod.fst heq)
-  · have hg : g = a := by simp [← hp.2.2, h1, h2]
-    have ha1 : a * 1 = g := by simp [hg]
-    have heq := huniq (a, 1) ⟨by simp [A], by simp [A], ha1⟩
-    exact ha (by simpa [h1] using congrArg Prod.fst heq)
-  · have hg : g = a := by simp [← hp.2.2, h1, h2]
-    have h1a : (1 : G) * a = g := by simp [hg]
-    have heq := huniq (1, a) ⟨by simp [A], by simp [A], h1a⟩
-    exact ha (by simpa [h1] using (congrArg Prod.fst heq).symm)
-  · have hg : g = 1 := by simp [← hp.2.2, h1, h2, ha2]
-    have h11 : (1 : G) * 1 = g := by simp [hg]
-    have heq := huniq (1, 1) ⟨by simp [A], by simp [A], h11⟩
-    exact ha (by simpa [h1] using (congrArg Prod.fst heq).symm)
+  · have heq := huniq (a := a) (b := a) (by simp [A]) (by simp [A]) (by simp [h1, h2, ha2])
+    exact ha (by simpa [h1] using heq.1)
+  · have heq := huniq (a := a) (b := 1) (by simp [A]) (by simp [A]) (by simp [h1, h2])
+    exact ha (by simpa [h1] using heq.1)
+  · have heq := huniq (a := 1) (b := a) (by simp [A]) (by simp [A]) (by simp [h1, h2])
+    exact ha (by simpa [h1] using heq.1.symm)
+  · have heq := huniq (a := 1) (b := 1) (by simp [A]) (by simp [A]) (by simp [h1, h2, ha2])
+    exact ha (by simpa [h1] using heq.1.symm)
 
 /-- The usual order on the infinite cyclic group is a locally invariant order. -/
 @[category test, AMS 20]
@@ -149,7 +134,7 @@ invariant orderable?
 @[category research open, question, AMS 20]
 theorem kourovka_21_34 :
     ∃ (G : Type) (_ : Group G),
-      IsUniqueProductGroup G ∧ ¬ IsLocallyInvariantOrderable G := by
+      UniqueProds G ∧ ¬ IsLocallyInvariantOrderable G := by
   sorry
 
 end UniqueProductLocallyInvariantOrder
