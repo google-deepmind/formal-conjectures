@@ -40,7 +40,7 @@ $(pq)^2+p^2+q^2$ and $(pq)^2-p^2-q^2$ are prime? -/
 @[category research open, question, AMS 11]
 theorem mathoverflow_308207 :
     {x : ℕ × ℕ | x.1.Prime ∧ x.2.Prime ∧ x.1 ≠ x.2 ∧
-      ((x.1 * x.2) ^ 2 + x.1 ^ 2 + x.2 ^ 2).Prime ∧
+      Nat.Prime ((x.1 * x.2) ^ 2 + x.1 ^ 2 + x.2 ^ 2) ∧
       ∃ r : ℕ, r.Prime ∧ r + x.1 ^ 2 + x.2 ^ 2 = (x.1 * x.2) ^ 2}.Infinite := by
   sorry
 
