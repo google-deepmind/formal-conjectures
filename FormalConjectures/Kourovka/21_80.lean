@@ -22,7 +22,11 @@ public import FormalConjecturesUtil
 
 by Y. Lodha, A. Navas
 
-*Reference:* [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), Problem 21.80.
+*References:*
+- [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), Problem 21.80.
+- [Ni26] Nilradical, *A finitely generated left-orderable group with two conjugacy classes*,
+  [result page](https://nilradical.ai/results/kourovka-21-80/)
+  and [Lean proof](https://github.com/alunik/kourovka-lean/blob/cddd1590dcb0baae8061bdd512e913a94aab054f/Kourovka/Problem2180/K2180/Theorem.lean) (2026).
 -/
 
 @[expose] public section
@@ -35,8 +39,10 @@ Do there exist finitely generated left-orderable groups with only one nontrivial
 A group is left-orderable if it has a linear order such that $a\leqslant b$ implies $ca\leqslant
 cb$. D. Osin constructed torsion-free finitely generated groups with only one nontrivial conjugacy
 class; see 9.10 in Archive.
+
+The answer is affirmative by [Ni26], with a proof formalized in Lean.
 -/
-@[category research open, question, AMS 6 20]
+@[category research solved, question, AMS 6 20]
 theorem kourovka_21_80 :
     ∃ (G : Type) (_ : Group G), Group.FG G ∧ Nontrivial G ∧
       (∀ a b : G, a ≠ 1 → b ≠ 1 → IsConj a b) ∧
