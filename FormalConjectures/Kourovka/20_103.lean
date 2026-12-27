@@ -43,18 +43,14 @@ derived subgroup $A(\Gamma)^{(n)}$. -/
 abbrev PartiallyCommutativeSoluble {V : Type*} (Γ : SimpleGraph V) (n : ℕ) : Type _ :=
   RAAG Γ ⧸ Subgroup.derivedSeries (RAAG Γ) n
 
-/-- A group $G$ is *torsion-free* if no non-identity element has finite order. -/
-def IsTorsionFree (G : Type*) [Group G] : Prop :=
-  ∀ g : G, ∀ k : ℕ, k ≠ 0 → g ^ k = 1 → g = 1
-
 /--
 Let $G_\Gamma$ be a partially commutative soluble group of derived length $n \ge 3$ with
 defining graph $\Gamma$. Is $G_\Gamma$ a torsion-free group?
 -/
-@[category research open, AMS 20]
+@[category research open, question, AMS 20]
 theorem kourovka_20_103 :
     ∀ (V : Type) [Fintype V] (Γ : SimpleGraph V) (n : ℕ),
-      3 ≤ n → IsTorsionFree (PartiallyCommutativeSoluble Γ n) := by
+      3 ≤ n → Monoid.IsTorsionFree (PartiallyCommutativeSoluble Γ n) := by
   sorry
 
 end Kourovka.«20.103»
