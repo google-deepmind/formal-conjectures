@@ -107,7 +107,9 @@ $\gcd(p, n) = 1$ and `a` is the first row of a $\mathrm{CW}(n, p^{2r})$, then so
 translate of `a` is fixed under multiplication by $p$ modulo $n$. See [Su26]. -/
 @[category research solved, AMS 5 11 15,
   formal_proof using lean4 at
-    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000094&version=1"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000094&version=1",
+  formal_proof using lean4 at
+    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/CirculantWeighing.lean#L209"]
 theorem prime_power_multiplier_fixed_translate {n p r : ℕ} [NeZero n] {a : Fin n → ℤ}
     (hprime : Nat.Prime p) (hcop : Nat.Coprime p n)
     (h : IsCirculantWeighingMatrix n (p ^ (2 * r)) a) :
@@ -119,7 +121,9 @@ circulant weighing matrices. Certified via Kronecker-packed GMP cyclic autocorre
 [Su26]. -/
 @[category research solved, AMS 5 15,
   formal_proof using lean4 at
-    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000094&version=1"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000094&version=1",
+  formal_proof using lean4 at
+    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/CirculantWeighing.lean#L164"]
 theorem cw_2026_existence_36 :
     ExistsProperCW 182 81 ∧ ExistsProperCW 98 16 ∧ ExistsProperCW 196 16 ∧
     ExistsProperCW 294 16 ∧ ExistsProperCW 392 16 ∧ ExistsProperCW 490 16 ∧
@@ -141,7 +145,9 @@ uses multiplier $19$ and parity ($C_2$) contraction [Su26, §4.2]. The $C_6$ cal
 checked in Python. The 118 August exclusions are separate results. -/
 @[category research solved, AMS 5 11 15,
   formal_proof using lean4 at
-    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000094&version=1"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000094&version=1",
+  formal_proof using lean4 at
+    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/CirculantWeighing.lean#L198"]
 theorem no_cw_858_361 : ¬ ExistsCW 858 361 := by
   sorry
 
