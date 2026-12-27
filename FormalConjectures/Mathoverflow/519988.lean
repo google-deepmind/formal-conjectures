@@ -28,7 +28,7 @@ $f(a,b) = (a - 2b)/3$ is injective on P-positions and attains every nonnegative 
 
 *References:*
 - [mathoverflow/519988](https://mathoverflow.net/questions/519988).
-- Asked by [*No Name*](https://mathoverflow.net/users/28489927/no-name).
+- Asked by *No Name*.
 -/
 
 @[expose] public section
