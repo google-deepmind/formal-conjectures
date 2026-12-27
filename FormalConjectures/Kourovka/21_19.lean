@@ -28,68 +28,95 @@ by A. V. Borovik
   Oxford University Press, 1994.
 -/
 
+
 @[expose] public section
 
 namespace Kourovka.«21.19»
 
-/-- A group equipped with a ranked universe of definable subsets satisfying the Borovik--Nesin
-axioms for a group of finite Morley rank. -/
-structure FiniteMorleyRankGroup where
+/-- Tuples of length $n$ in an ambient universe $U$. -/
+abbrev Tuple (U : Type) (n : ℕ) : Type := Fin n → U
+
+/-- A ranked universe: definable sets in every arity, with a Morley rank, satisfying the
+Boolean, projection and rank clauses used for groups of finite Morley rank. -/
+structure RankedUniverse where
+  U : Type
+  /-- Definable subsets of $U^n$. Parameter-definable sets are included. -/
+  definable : (n : ℕ) → Set (Set (Tuple U n))
+  /-- Morley rank. The value on the empty set is not constrained. -/
+  rank : (n : ℕ) → Set (Tuple U n) → ℕ
+  empty_def : ∀ n, (∅ : Set (Tuple U n)) ∈ definable n
+  univ_def : ∀ n, (Set.univ : Set (Tuple U n)) ∈ definable n
+  compl_def : ∀ n, ∀ A ∈ definable n, Aᶜ ∈ definable n
+  union_def : ∀ n, ∀ A ∈ definable n, ∀ B ∈ definable n, A ∪ B ∈ definable n
+  /-- Coordinate diagonals are definable. -/
+  diag_def : ∀ n (i j : Fin n), {t : Tuple U n | t i = t j} ∈ definable n
+  /-- Projections of definable sets are definable. -/
+  proj_def : ∀ n, ∀ A ∈ definable (n + 1),
+    {t : Tuple U n | ∃ x : U, Fin.snoc t x ∈ A} ∈ definable n
+  /-- Reindexing coordinates preserves definability. -/
+  reindex_def : ∀ m n (f : Fin m → Fin n), ∀ A ∈ definable m,
+    {t : Tuple U n | (fun i => t (f i)) ∈ A} ∈ definable n
+  rank_mono : ∀ n, ∀ A ∈ definable n, ∀ B ∈ definable n, A ⊆ B → rank n A ≤ rank n B
+  rank_union : ∀ n, ∀ A ∈ definable n, ∀ B ∈ definable n,
+    rank n (A ∪ B) = max (rank n A) (rank n B)
+  rank_zero_iff : ∀ n, ∀ A ∈ definable n, rank n A = 0 ↔ A.Nonempty ∧ A.Finite
+  /-- Monotonicity for nonempty definable sets: the rank is at least $k+1$ exactly when
+  there are infinitely many pairwise disjoint nonempty definable subsets of rank at least
+  $k$. Empty pieces are excluded, so the empty set cannot witness a contradictory bound. -/
+  rank_mono_succ : ∀ n, ∀ A ∈ definable n, A.Nonempty → ∀ k : ℕ,
+    k + 1 ≤ rank n A ↔
+      ∃ P : ℕ → Set (Tuple U n),
+        (∀ i, P i ∈ definable n ∧ (P i).Nonempty ∧ P i ⊆ A ∧ k ≤ rank n (P i)) ∧
+        Pairwise (fun i j => Disjoint (P i) (P j))
+
+/-- A group interpreted in a ranked universe: its underlying set and the graphs of
+multiplication and inversion are definable. -/
+structure InterpretedGroup (R : RankedUniverse) where
   carrier : Type
   [group : Group carrier]
-  /-- The collection of definable subsets of the group. -/
-  definable : Set (Set carrier)
-  /-- The Morley rank function on definable subsets (with $\bot$ for the empty set). -/
-  rank : Set carrier → WithBot ℕ
-  /-- The Morley degree function on nonempty definable subsets. -/
-  degree : Set carrier → ℕ
-  empty_def : ∅ ∈ definable
-  univ_def : Set.univ ∈ definable
-  singleton_def : ∀ x : carrier, ({x} : Set carrier) ∈ definable
-  compl_def : ∀ A ∈ definable, Aᶜ ∈ definable
-  union_def : ∀ A ∈ definable, ∀ B ∈ definable, A ∪ B ∈ definable
-  mul_left_def : ∀ g : carrier, ∀ A ∈ definable, ((g * ·) '' A) ∈ definable
-  inv_def : ∀ A ∈ definable, (Inv.inv '' A) ∈ definable
-  rank_empty : rank ∅ = ⊥
-  rank_eq_bot_iff : ∀ A ∈ definable, rank A = ⊥ ↔ A = ∅
-  rank_mono : ∀ A ∈ definable, ∀ B ∈ definable, A ⊆ B → rank A ≤ rank B
-  rank_union : ∀ A ∈ definable, ∀ B ∈ definable, rank (A ∪ B) = max (rank A) (rank B)
-  rank_zero_iff : ∀ A ∈ definable, rank A = (0 : ℕ) ↔ A.Nonempty ∧ A.Finite
-  rank_mul_left : ∀ g : carrier, ∀ A ∈ definable, rank ((g * ·) '' A) = rank A
-  rank_inv : ∀ A ∈ definable, rank (Inv.inv '' A) = rank A
-  degree_pos : ∀ A ∈ definable, A.Nonempty → 0 < degree A
-  degree_bound : ∀ A ∈ definable, ∀ (k : ℕ) (P : Fin k → Set carrier),
-    (∀ i, P i ∈ definable) →
-    (∀ i, P i ⊆ A) →
-    (∀ i, rank (P i) = rank A) →
-    Pairwise (fun i j => Disjoint (P i) (P j)) →
-    k ≤ degree A
-  /-- Descending chain condition on definable subgroups (a consequence of finite Morley rank). -/
-  dcc_subgroups : WellFounded
-    (fun H K : { L : Subgroup carrier // (L : Set carrier) ∈ definable } => H.val < K.val)
+  emb : carrier → R.U
+  emb_injective : Function.Injective emb
+  carrier_def : {t : Tuple R.U 1 | ∃ g : carrier, emb g = t 0} ∈ R.definable 1
+  mul_def :
+    {t : Tuple R.U 3 | ∃ a b : carrier, emb a = t 0 ∧ emb b = t 1 ∧ emb (a * b) = t 2} ∈
+      R.definable 3
+  inv_def :
+    {t : Tuple R.U 2 | ∃ a : carrier, emb a = t 0 ∧ emb a⁻¹ = t 1} ∈ R.definable 2
 
-attribute [instance] FiniteMorleyRankGroup.group
+attribute [instance] InterpretedGroup.group
 
-/-- A subgroup $H$ of a group of finite Morley rank $G$ is *definable* if its underlying set
-belongs to the definable subsets of $G$. -/
-def IsDefinableSubgroup (G : FiniteMorleyRankGroup) (H : Subgroup G.carrier) : Prop :=
-  (H : Set G.carrier) ∈ G.definable
+/-- Image of a subset of an interpreted group in the ambient universe. -/
+def imageOf {R : RankedUniverse} (G : InterpretedGroup R) (A : Set G.carrier) : Set R.U :=
+  G.emb '' A
 
-/-- A group of finite Morley rank is *connected* if it has no proper definable subgroup of
-finite index. -/
-def IsConnected (G : FiniteMorleyRankGroup) : Prop :=
+/-- A subset of an interpreted group is definable if its image is a definable unary set. -/
+def IsDefinableSet {R : RankedUniverse} (G : InterpretedGroup R) (A : Set G.carrier) : Prop :=
+  {t : Tuple R.U 1 | t 0 ∈ imageOf G A} ∈ R.definable 1
+
+/-- A subgroup is definable when its underlying set is definable in the ambient universe. -/
+def IsDefinableSubgroup {R : RankedUniverse} (G : InterpretedGroup R)
+    (H : Subgroup G.carrier) : Prop :=
+  IsDefinableSet G (H : Set G.carrier)
+
+/-- Connected: no proper definable subgroup of finite index. -/
+def IsConnected {R : RankedUniverse} (G : InterpretedGroup R) : Prop :=
   ∀ H : Subgroup G.carrier, IsDefinableSubgroup G H → H.FiniteIndex → H = ⊤
 
-/-- A definable action of a group of finite Morley rank $M$ on $S$ by group automorphisms:
-a group homomorphism $\rho : M \to \mathrm{Aut}(S)$ preserving definability and whose
-orbit stabilizers and invariant definable subgroups behave definably. -/
-def IsDefinableAction (M S : FiniteMorleyRankGroup) (ρ : M.carrier →* MulAut S.carrier) : Prop :=
-  (∀ m : M.carrier, ∀ A ∈ S.definable, (ρ m '' A) ∈ S.definable) ∧
-  (∀ s : S.carrier, ∀ A ∈ S.definable, { m : M.carrier | ρ m s ∈ A } ∈ M.definable)
+/-- The graph of an action of $M$ on $S$, as a set of triples in the common universe. -/
+def actionGraph {R : RankedUniverse} (M S : InterpretedGroup R)
+    (ρ : M.carrier →* MulAut S.carrier) : Set (Tuple R.U 3) :=
+  {t | ∃ m : M.carrier, ∃ s : S.carrier,
+      M.emb m = t 0 ∧ S.emb s = t 1 ∧ S.emb (ρ m s) = t 2}
 
-/-- An action $\rho : M \to \mathrm{Aut}(S)$ is *irreducible* if $M$ does not leave invariant
-any definable non-trivial proper subgroup of $S$. -/
-def IsIrreducibleAction (M S : FiniteMorleyRankGroup)
+/-- A definable action: the joint graph of $(m, s, 
+ho_m(s))$ is definable in the common
+ranked universe. -/
+def IsDefinableAction {R : RankedUniverse} (M S : InterpretedGroup R)
+    (ρ : M.carrier →* MulAut S.carrier) : Prop :=
+  actionGraph M S ρ ∈ R.definable 3
+
+/-- Irreducible: no invariant definable proper nontrivial subgroup. -/
+def IsIrreducibleAction {R : RankedUniverse} (M S : InterpretedGroup R)
     (ρ : M.carrier →* MulAut S.carrier) : Prop :=
   ∀ H : Subgroup S.carrier,
     IsDefinableSubgroup S H →
@@ -97,22 +124,23 @@ def IsIrreducibleAction (M S : FiniteMorleyRankGroup)
     H ≠ ⊤ →
     ∃ (m : M.carrier) (h : S.carrier), h ∈ H ∧ ρ m h ∉ H
 
-/-- Equivalence of an action $\rho : M \to \mathrm{Aut}(S)$ to the conjugation action of $S$
-on itself. -/
-def IsEquivalentToConjugation (M S : FiniteMorleyRankGroup)
+/-- The action is equivalent to the conjugation action of $S$ on itself. -/
+def IsEquivalentToConjugation {R : RankedUniverse} (M S : InterpretedGroup R)
     (ρ : M.carrier →* MulAut S.carrier) : Prop :=
   ∃ ψ : M.carrier ≃* S.carrier,
     ∀ (m : M.carrier) (s : S.carrier), ρ m s = ψ m * s * (ψ m)⁻¹
 
 /--
-Suppose that $S$ and $M$ are groups of finite Morley rank, $S$ is an infinite simple group
-such that every proper definable subgroup of $S$ is nilpotent, and $M$ is a non-trivial
-connected group acting definably, faithfully, and irreducibly on $S$. Prove that this action
-is equivalent to the action of $S$ on itself by conjugation.
+Suppose that $S$ and $M$ are groups of finite Morley rank, interpreted in one ranked universe
+in which the group operations and the joint action graph are definable. Assume $S$ is an
+infinite simple group such that every proper definable subgroup of $S$ is nilpotent, and $M$
+is a non-trivial connected group acting definably, faithfully, and irreducibly on $S$. Prove
+that this action is equivalent to the action of $S$ on itself by conjugation.
 -/
 @[category research open, AMS 3 20]
 theorem kourovka_21_19
-    (S M : FiniteMorleyRankGroup)
+    (R : RankedUniverse)
+    (S M : InterpretedGroup R)
     (hS_inf : Infinite S.carrier)
     (hS_simple : IsSimpleGroup S.carrier)
     (hS_nilp : ∀ H : Subgroup S.carrier,
