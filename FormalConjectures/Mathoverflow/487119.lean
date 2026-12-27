@@ -57,7 +57,7 @@ only if $k\ne 1$, $k\ne 5$ and $b(k)=k$. -/
 @[category research open, AMS 11]
 theorem mathoverflow_487119 :
     ∀ k : ℕ, Odd k →
-      ((k.Prime ∧ (2 * k - 1).Prime ∧ (3 * k - 2).Prime) ↔
+      ((k.Prime ∧ Nat.Prime (2 * k - 1) ∧ Nat.Prime (3 * k - 2)) ↔
         (k ≠ 1 ∧ k ≠ 5 ∧ b k = (k : ℤ))) := by
   sorry
 
