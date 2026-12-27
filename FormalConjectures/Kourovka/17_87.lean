@@ -55,8 +55,13 @@ Does there exist a group of intermediate growth with finitely generated Schur mu
 
 The original problem asks to construct such a group; here this is stated as the corresponding
 existence question.
+
+This was answered affirmatively by Theorem 1 of [Ozols's
+preprint](https://hexagonmath.org/2612.09005v1), which constructs the universal central extension of
+a finitely generated perfect group of intermediate growth; the extension still has intermediate
+growth and has trivial Schur multiplier.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_17_87 :
     ∃ (G : Type) (_ : Group G), HasIntermediateGrowth G ∧
       AddGroup.FG (schurMultiplier G) := by
