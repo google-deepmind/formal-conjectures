@@ -30,36 +30,10 @@ by V. V. Bludov
 
 namespace Kourovka.«16.15»
 
-/--
-The left-normed commutator $[h, g, \ldots, g]$ with $k$ copies of $g$, where
-$[x, y] = x^{-1} y^{-1} x y$, as in the Notebook.
--/
-def engelCommutator {G : Type*} [Group G] (h g : G) : ℕ → G
-  | 0 => h
-  | k + 1 => (engelCommutator h g k)⁻¹ * g⁻¹ * engelCommutator h g k * g
-
 /-- An element $g$ is *boundedly Engel* if there is some $k$ such that
 $[h, g, \ldots, g] = 1$ with $k$ copies of $g$, for every $h$. -/
 def IsBoundedlyEngel {G : Type*} [Group G] (g : G) : Prop :=
   ∃ k : ℕ, ∀ h : G, engelCommutator h g k = 1
-
-/-- The relation $\le$ is a linear order on $G$. -/
-def IsLinearOrderRelation {G : Type*} (le : G → G → Prop) : Prop :=
-  (∀ a, le a a) ∧ (∀ a b c, le a b → le b c → le a c) ∧
-    (∀ a b, le a b → le b a → a = b) ∧ (∀ a b, le a b ∨ le b a)
-
-/-- A group is *right-orderable* if it admits a linear order invariant under right
-multiplication. -/
-def IsRightOrderable (G : Type*) [Group G] : Prop :=
-  ∃ le : G → G → Prop, IsLinearOrderRelation le ∧
-    ∀ a b c : G, le a b → le (a * c) (b * c)
-
-/-- A group is *linearly orderable* if it admits a linear order invariant under both left and
-right multiplication. -/
-def IsLinearlyOrderable (G : Type*) [Group G] : Prop :=
-  ∃ le : G → G → Prop, IsLinearOrderRelation le ∧
-    (∀ a b c : G, le a b → le (a * c) (b * c)) ∧
-    (∀ a b c : G, le a b → le (c * a) (c * b))
 
 /-- (b) Does the set of boundedly Engel elements form a subgroup in every torsion-free group? -/
 @[category research open, question, AMS 20]
