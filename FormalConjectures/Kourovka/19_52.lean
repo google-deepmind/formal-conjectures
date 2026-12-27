@@ -27,31 +27,16 @@ by N. V. Maslova
 
 @[expose] public section
 
+open Group
+
 namespace Kourovka.«19.52»
-
-/-- The vertices of the Gruenberg--Kegel graph $GK(G)$ of a finite group $G$: the prime divisors
-of $|G|$. -/
-def primeVertices (G : Type) [Group G] : Set ℕ :=
-  {p | p.Prime ∧ p ∣ Nat.card G}
-
-/-- Two distinct vertices $p$ and $q$ of $GK(G)$ are adjacent if and only if $pq$ is the order of
-some element of $G$. -/
-def PrimeGraphAdj (G : Type) [Group G] (p q : ℕ) : Prop :=
-  p ≠ q ∧ ∃ g : G, orderOf g = p * q
 
 /-- The Gruenberg--Kegel graph $GK(G)$ contains a $3$-coclique if there are three distinct prime
 divisors of $|G|$, no two of which are adjacent in $GK(G)$. -/
-def HasThreeCoclique (G : Type) [Group G] : Prop :=
-  ∃ p ∈ primeVertices G, ∃ q ∈ primeVertices G, ∃ r ∈ primeVertices G,
+def HasThreeCoclique (G : Type) [Group G] [Finite G] : Prop :=
+  ∃ p q r : {p : ℕ // p.Prime ∧ p ∣ Nat.card G},
     p ≠ q ∧ p ≠ r ∧ q ≠ r ∧
-    ¬ PrimeGraphAdj G p q ∧ ¬ PrimeGraphAdj G p r ∧ ¬ PrimeGraphAdj G q r
-
-/-- The Gruenberg--Kegel graphs $GK(G)$ and $GK(H)$ are isomorphic if there is a bijection
-between their vertex sets that preserves adjacency in both directions. -/
-def PrimeGraphIso (G H : Type) [Group G] [Group H] : Prop :=
-  ∃ f : ℕ → ℕ, Set.BijOn f (primeVertices G) (primeVertices H) ∧
-    ∀ p ∈ primeVertices G, ∀ q ∈ primeVertices G,
-      (PrimeGraphAdj G p q ↔ PrimeGraphAdj H (f p) (f q))
+    ¬ (primeGraph G).Adj p q ∧ ¬ (primeGraph G).Adj p r ∧ ¬ (primeGraph G).Adj q r
 
 /--
 The Gruenberg--Kegel graph (or the prime graph) $GK(G)$ of a finite group $G$ has vertex set
@@ -67,7 +52,8 @@ It is known that there are no examples of such groups $G$ among almost simple gr
 theorem kourovka_19_52 :
     ∃ (G : Type) (_ : Group G) (_ : Finite G), ¬ Group.IsSolvable G ∧
       ¬ HasThreeCoclique G ∧
-      ∀ (H : Type) (_ : Group H) (_ : Finite H), Group.IsSolvable H → ¬ PrimeGraphIso G H := by
+      ∀ (H : Type) (_ : Group H) (_ : Finite H), Group.IsSolvable H →
+        ¬ Nonempty (primeGraph G ≃g primeGraph H) := by
   sorry
 
 end Kourovka.«19.52»
