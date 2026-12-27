@@ -33,6 +33,7 @@ References:
 - [HY26] Hou, Jianfeng, and Kai Yang. "A near-quadratic lower bound for sets with no unique sums."
   arXiv preprint arXiv:2610.09349 (2026).
 - [St76] Straus, E. G. "Differences of residues (mod p)." Journal of Number Theory 8.1 (1976): 40-42.
+- [A398173] [OEIS A398173](https://oeis.org/A398173), the values of $m(p)$ for the first primes.
 -/
 
 @[expose] public section
@@ -131,15 +132,107 @@ theorem green_27.variants.upper_be23 :
   sorry
 
 /-- Previous best-known lower bound $\log p \ll m(p)$ from [St76]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem green_27.variants.previous_lower :
   (fun p ↦ Real.log (p : ℝ)) =O[primesAtTop] m := by
   sorry
 
 /-- Previous best-known upper bound $m(p) \ll \sqrt{p}$ from [Be23]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem green_27.variants.previous_upper :
   m =O[primesAtTop] (fun p ↦ Real.sqrt (p : ℝ)) := by
   sorry
+
+/-
+### Values at small primes
+
+The statements above are asymptotic. The declarations below pin `m` down at `p = 3, 5, 7`,
+against the values recorded in [A398173]. Every proof is a finite computation checked by the
+kernel.
+
+The whole subset lattice of `ZMod p` is small enough to decide for these primes, so these are
+exact values: both `m p ≤ k` and `k ≤ m p`. They fix the reading of the definition in both
+directions, which an upper bound alone would not do.
+-/
+
+/-- An explicit `3`-element subset of `ZMod 3` in which no element of `A + A` has a unique
+representation. -/
+def witness3 : Finset (ZMod 3) := {0, 1, 2}
+
+set_option synthInstance.maxSize 1000 in
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 1000000 in
+/-- $m(3) = 3$, by exhibiting a set of size `3` and checking that no smaller set works. -/
+@[category test, AMS 5 11]
+theorem m_3_eq : m 3 = 3 := by
+  have key : ∀ A : Finset (ZMod 3), 2 ≤ A.card → HasNoUniqueRepresentation A → 3 ≤ A.card := by
+    simp only [HasNoUniqueRepresentation, allUniqueSums, Set.eq_empty_iff_forall_notMem,
+      Set.mem_ofPred_eq, Finset.mem_coe, not_exists, not_and]
+    decide
+  have hw : HasNoUniqueRepresentation witness3 := by
+    rw [HasNoUniqueRepresentation, Set.eq_empty_iff_forall_notMem]
+    simp only [allUniqueSums, Set.mem_ofPred_eq, Finset.mem_coe, not_exists, not_and]
+    decide
+  have hcard : witness3.card = 3 := by decide
+  apply le_antisymm
+  · exact csInf_le ⟨0, by rintro x ⟨A, -, -, rfl⟩; positivity⟩
+      ⟨witness3, by decide, hw, by norm_num [hcard]⟩
+  · refine le_csInf ⟨_, witness3, by decide, hw, rfl⟩ ?_
+    rintro x ⟨A, hA2, hA, rfl⟩
+    exact_mod_cast key A hA2 hA
+
+/-- An explicit `4`-element subset of `ZMod 5` in which no element of `A + A` has a unique
+representation. -/
+def witness5 : Finset (ZMod 5) := {0, 1, 2, 3}
+
+set_option synthInstance.maxSize 1000 in
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 1000000 in
+/-- $m(5) = 4$, by exhibiting a set of size `4` and checking that no smaller set works. -/
+@[category test, AMS 5 11]
+theorem m_5_eq : m 5 = 4 := by
+  have key : ∀ A : Finset (ZMod 5), 2 ≤ A.card → HasNoUniqueRepresentation A → 4 ≤ A.card := by
+    simp only [HasNoUniqueRepresentation, allUniqueSums, Set.eq_empty_iff_forall_notMem,
+      Set.mem_ofPred_eq, Finset.mem_coe, not_exists, not_and]
+    decide
+  have hw : HasNoUniqueRepresentation witness5 := by
+    rw [HasNoUniqueRepresentation, Set.eq_empty_iff_forall_notMem]
+    simp only [allUniqueSums, Set.mem_ofPred_eq, Finset.mem_coe, not_exists, not_and]
+    decide
+  have hcard : witness5.card = 4 := by decide
+  apply le_antisymm
+  · exact csInf_le ⟨0, by rintro x ⟨A, -, -, rfl⟩; positivity⟩
+      ⟨witness5, by decide, hw, by norm_num [hcard]⟩
+  · refine le_csInf ⟨_, witness5, by decide, hw, rfl⟩ ?_
+    rintro x ⟨A, hA2, hA, rfl⟩
+    exact_mod_cast key A hA2 hA
+
+/-- An explicit `5`-element subset of `ZMod 7` in which no element of `A + A` has a unique
+representation. -/
+def witness7 : Finset (ZMod 7) := {0, 1, 2, 3, 4}
+
+set_option synthInstance.maxSize 1000 in
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 1000000 in
+/-- $m(7) = 5$, by exhibiting a set of size `5` and checking that no smaller set works. -/
+@[category test, AMS 5 11]
+theorem m_7_eq : m 7 = 5 := by
+  have key : ∀ A : Finset (ZMod 7), 2 ≤ A.card → HasNoUniqueRepresentation A → 5 ≤ A.card := by
+    simp only [HasNoUniqueRepresentation, allUniqueSums, Set.eq_empty_iff_forall_notMem,
+      Set.mem_ofPred_eq, Finset.mem_coe, not_exists, not_and]
+    decide
+  have hw : HasNoUniqueRepresentation witness7 := by
+    rw [HasNoUniqueRepresentation, Set.eq_empty_iff_forall_notMem]
+    simp only [allUniqueSums, Set.mem_ofPred_eq, Finset.mem_coe, not_exists, not_and]
+    decide
+  have hcard : witness7.card = 5 := by decide
+  apply le_antisymm
+  · exact csInf_le ⟨0, by rintro x ⟨A, -, -, rfl⟩; positivity⟩
+      ⟨witness7, by decide, hw, by norm_num [hcard]⟩
+  · refine le_csInf ⟨_, witness7, by decide, hw, rfl⟩ ?_
+    rintro x ⟨A, hA2, hA, rfl⟩
+    exact_mod_cast key A hA2 hA
 
 end Green27

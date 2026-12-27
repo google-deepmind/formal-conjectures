@@ -58,7 +58,8 @@ Yes: Frankl and Wilson [FrWi81] proved an exponential lower bound and Larman and
 [LaRo72] proved an exponential upper bound. Here exponential growth means that there are
 constants $1 < c \leq C$ such that $c^n \leq \chi(G_n) \leq C^n$ for all large $n$.
 -/
-@[category research solved, question, AMS 5 52]
+@[category research solved, question, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_704.parts.i :
     (∃ c > (1 : ℝ), ∀ᶠ n : ℕ in atTop,
       ∀ k : ℕ, (unitDistanceGraph n).Colorable k → c ^ n ≤ (k : ℝ)) ∧
@@ -97,7 +98,8 @@ theorem erdos_704.variants.cube_colouring :
 Frankl and Wilson [FrWi81] proved
 $$\chi(G_n) \geq (1 + o(1)) 1.2^n.$$
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_704.variants.frankl_wilson :
     ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       ∀ k : ℕ, (unitDistanceGraph n).Colorable k → (1 - ε) * 1.2 ^ n ≤ (k : ℝ) := by

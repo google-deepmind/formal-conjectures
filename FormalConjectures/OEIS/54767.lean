@@ -62,7 +62,31 @@ theorem a_3 : a 3 = 13 := by
 
 @[category test, AMS 11]
 theorem a_4 : a 4 = 12 := by
-  sorry
+  let v : ZMod 12 → ZMod 4 := ![1, 1, 2, 1, 3, 0, 3, 1, 0, 3, 3, 2]
+  -- Adding each entry to its predecessor gives the binomial sums in the Bell recurrence.
+  let row (i : ZMod 12) := (fun f : ZMod 12 → ZMod 4 => fun j => f j + f (j - 1))^[i.val] v
+  have step : ∀ i j : ZMod 12, row (i + 1) j = row i j + row i (j - 1) := by decide +kernel
+  have diag : ∀ i : ZMod 12, row i i = v (i + 1) := by decide +kernel
+  have transform (n : ℕ) (j : ZMod 12) :
+      (∑ i ∈ Finset.range (n + 1), (n.choose i : ZMod 4) * v (j - i)) = row n j := by
+    induction n generalizing j with
+    | zero => simp [show row 0 = v from rfl]
+    | succ n ih =>
+      rw [Finset.sum_choose_succ_mul (fun i _ => v (j - i)), Nat.cast_succ, step, ih]
+      simp only [Nat.cast_add, Nat.cast_one, ← sub_sub, sub_right_comm j _ (1 : ZMod 12), ih]
+  have hb (n : ℕ) : (n.bell : ZMod 4) = v n := by
+    induction n using Nat.caseStrongRecOn with
+    | zero => rw [Nat.bell_zero, Nat.cast_one, Nat.cast_zero]; rfl
+    | ind n ih =>
+      rw [Nat.bell_succ, ← Nat.range_succ_eq_Iic, Nat.cast_sum, Nat.cast_succ, ← diag, ← transform]
+      refine Finset.sum_congr rfl fun i hi => ?_
+      rw [Nat.cast_mul, ih _ (Nat.sub_le _ _), Nat.cast_sub (show i ≤ n by simpa using hi)]
+  simp only [a, b, ← ZMod.natCast_eq_natCast_iff', hb, Nat.cast_add]
+  refine IsLeast.csInf_eq ⟨⟨by decide, fun m => by rw [ZMod.natCast_self, add_zero]⟩, ?_⟩
+  rintro k ⟨hk, h⟩
+  -- The initial pair (1, 1) excludes every shorter positive period.
+  have small : ∀ k : ℕ, k < 12 → 0 < k → v k = v 0 → v (1 + k) ≠ v 1 := by decide +kernel
+  exact le_of_not_gt fun hlt => small k hlt hk (by simpa using h 0) (by simpa using h 1)
 
 @[category test, AMS 11]
 theorem a_5 : a 5 = 781 := by

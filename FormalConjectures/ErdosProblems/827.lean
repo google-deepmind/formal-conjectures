@@ -29,6 +29,8 @@ public import FormalConjecturesUtil
 - [MaRo15] Martínez, L. and Roldán-Pensado, E., *Points defining triangles with distinct
   circumradii*. Acta Math. Hungar. 145 (2015), 136-141.
   [arXiv:1402.6276](https://arxiv.org/abs/1402.6276)
+- [MRR15] Martínez-Sandoval, L., Raggi, M., and Roldán-Pensado, E., *A sunflower anti-Ramsey
+  theorem and its applications*. [arXiv:1505.05170](https://arxiv.org/abs/1505.05170) (2015).
 -/
 
 @[expose] public section
@@ -84,7 +86,8 @@ theorem erdos_827 : n = erdos_827.answer := by
 /--
 In [Er78c] Erdős gave an argument for $n_k \leq k+2\binom{k-1}{2}\binom{k-1}{3}$, but this
 argument is incorrect, as explained by Martínez and Roldán-Pensado [MaRo15], who give a corrected
-argument that proves $n_k\ll k^9$.
+argument that proves $n_k\ll k^9$. Martínez-Sandoval, Raggi, and Roldán-Pensado
+[MRR15, Corollary 1(1)] subsequently improved this to $n_k \ll k^5 / \log k$.
 
 [MaRo15, Theorem 1.1] assumes only that no four points lie on a line or a circle. That class
 contains the sets in general position, so the bound holds for $n_k$ as defined here.
@@ -95,7 +98,11 @@ theorem erdos_827.variants.martinez_roldan_pensado :
   sorry
 
 /--
-Martínez and Roldán-Pensado [MaRo15, Theorem 1.2] show that $n_4 \leq 9$.
+Martínez and Roldán-Pensado [MaRo15, Theorem 1.2] show that $n_4 \leq 9$. Under the general
+position convention used here (no three collinear, no four concyclic), the exact value $n_4 = 7$
+was later established computationally and independently machine-checked in Lean 4 (see
+[erdosproblems.com/forum/thread/827](https://www.erdosproblems.com/forum/thread/827) and
+[Kiichi's Lean 4 write-up](https://computoergosum.com/en/principia/erdos-827-n4.html)).
 -/
 @[category research solved, AMS 52]
 theorem erdos_827.variants.n_four_le : n 4 ≤ 9 := by

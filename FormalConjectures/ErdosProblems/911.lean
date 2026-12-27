@@ -43,7 +43,8 @@ $$\hat{R}(G) > f(C) e?$$
 Here $\hat{R}(G)$ is `sizeRamsey G G`, and $G$ has at least one vertex (for $n = 0$ the
 inequality fails trivially).
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000058&version=1"]
 theorem erdos_911 :
     ∃ f : ℝ → ℝ, Tendsto (fun x ↦ f x / x) atTop atTop ∧
       ∃ C₀ : ℝ, ∀ C ≥ C₀, ∀ (n : ℕ) (G : SimpleGraph (Fin n)), 0 < n →

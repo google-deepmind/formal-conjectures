@@ -56,7 +56,7 @@ theorem a_2 : a 2 = some 3 := by
     by_contra! h
     interval_cases x <;> norm_num [polyP] at hx
   have h_ex : ∃ s : ℕ, 2 < s ∧ Nat.Prime (polyP 2 s) := ⟨3, h.1⟩
-  rw [a, if_pos h_ex, h.csInf_eq]
+  rw [a, ite_eq_left h_ex, h.csInf_eq]
 
 @[category test, AMS 11]
 theorem a_3 : a 3 = some 12 := by
@@ -65,7 +65,7 @@ theorem a_3 : a 3 = some 12 := by
     by_contra! h
     interval_cases x <;> norm_num [polyP] at hx
   have h_ex : ∃ s : ℕ, 3 < s ∧ Nat.Prime (polyP 3 s) := ⟨12, h.1⟩
-  rw [a, if_pos h_ex, h.csInf_eq]
+  rw [a, ite_eq_left h_ex, h.csInf_eq]
 
 @[category test, AMS 11]
 theorem a_4 : a 4 = some 12 := by
@@ -74,7 +74,7 @@ theorem a_4 : a 4 = some 12 := by
     by_contra! h
     interval_cases x <;> norm_num [polyP] at hx
   have h_ex : ∃ s : ℕ, 4 < s ∧ Nat.Prime (polyP 4 s) := ⟨12, h.1⟩
-  rw [a, if_pos h_ex, h.csInf_eq]
+  rw [a, ite_eq_left h_ex, h.csInf_eq]
 
 @[category test, AMS 11]
 theorem a_5 : a 5 = some 9 := by
@@ -83,7 +83,7 @@ theorem a_5 : a 5 = some 9 := by
     by_contra! h
     interval_cases x <;> norm_num [polyP] at hx
   have h_ex : ∃ s : ℕ, 5 < s ∧ Nat.Prime (polyP 5 s) := ⟨9, h.1⟩
-  rw [a, if_pos h_ex, h.csInf_eq]
+  rw [a, ite_eq_left h_ex, h.csInf_eq]
 
 @[category test, AMS 11]
 theorem a_6 : a 6 = some 21 := by
@@ -92,7 +92,7 @@ theorem a_6 : a 6 = some 21 := by
     by_contra! h
     interval_cases x <;> norm_num [polyP] at hx
   have h_ex : ∃ s : ℕ, 6 < s ∧ Nat.Prime (polyP 6 s) := ⟨21, h.1⟩
-  rw [a, if_pos h_ex, h.csInf_eq]
+  rw [a, ite_eq_left h_ex, h.csInf_eq]
 
 /-- The polynomial $s_n(x) = \sum_{k=0}^n (k+1) x^k$ over $\mathbb{Z}[x]$. -/
 noncomputable def polyS (n : ℕ) : Polynomial ℤ :=

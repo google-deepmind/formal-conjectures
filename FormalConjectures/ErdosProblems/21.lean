@@ -109,4 +109,10 @@ theorem erdos_21.variants.small_values : f 1 = 1 ∧ f 2 = 3 ∧ f 3 = 6 ∧ f 4
 theorem erdos_21.variants.f_three : f 3 = 6 := by
   sorry
 
+/-- Tripathi [Tr14] established that $f(4) = 9$. -/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000062&version=1"]
+theorem erdos_21.variants.f_four : f 4 = 9 := by
+  sorry
+
 end Erdos21

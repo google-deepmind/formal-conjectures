@@ -110,7 +110,8 @@ theorem erdos_283.variants.cassels :
 /--
 Burr has proved this if $p(x)=x^k$ with $k\geq 1$ and if we allow $n_i=n_j$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000048"]
 theorem erdos_283.variants.burr :
   ∀ (k : ℕ), k ≥ 1 →
     ∀ᶠ (m : ℕ) in atTop,
@@ -135,7 +136,8 @@ van Doorn [vD25] has investigated the question of what 'sufficiently large' mean
 van Doorn has also proved the original conjecture for many linear and quadratic polynomials.
 For example, if $p(x) = x + b$ with $1 \leq b \leq 5000$, then the conjecture is true.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000048"]
 theorem erdos_283.variants.van_doorn_linear :
   ∀ b : ℤ, 1 ≤ b → b ≤ 5000 → Condition (X + C (b : ℚ)) := by
   sorry

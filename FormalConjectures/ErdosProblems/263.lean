@@ -74,7 +74,8 @@ satisfy $a_n^{1/n} \to \infty$ as $n \to \infty$?
 The answer is no. [Liam Price's construction](https://www.erdosproblems.com/forum/thread/263#post-6338)
 gives a strictly increasing irrationality sequence with $\liminf a_n^{1/n} = 1$.
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem erdos_263.parts.ii :
     ¬ (∀ a : ℕ → ℕ,
       IsIrrationalitySequence a →
@@ -100,7 +101,8 @@ an irrationality sequence in the above sense.
 [KoTa24] Kovač, V. and Tao T., On several irrationality problems for Ahmes series.
          arXiv:2406.17593 (2024).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 theorem erdos_263.variants.sub_doubly_exponential (a: ℕ -> ℕ)
     (ha' : StrictMono a)
     (ha'' : Summable (fun n : ℕ => 1 / (a n : ℝ)))

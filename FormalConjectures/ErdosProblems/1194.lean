@@ -166,7 +166,8 @@ a suitable choice of $f$.
 Formally: for every perfect difference set $A$ and every $C$, $a_n \geq Cn$ for infinitely many
 $n$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000154"]
 theorem erdos_1194.variants.limsup_eq_top :
     ∀ A : Set ℕ, IsPerfectDifferenceSetInt A → ∀ C : ℝ, HasLargeElement A (fun n ↦ C * n) := by
   sorry

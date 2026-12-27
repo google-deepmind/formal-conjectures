@@ -72,7 +72,8 @@ theorem erdos_305 : ∃ δ : ℕ → ℝ, Tendsto δ atTop (nhds 0) ∧
   sorry
 
 /-- Bleicher and Erdős [BlEr76] have shown that $D(b)\ll b(\log b)^2$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000071"]
 theorem erdos_305.variants.bleicher_erdos : ∃ C : ℝ, 0 < C ∧
     ∀ᶠ b : ℕ in atTop, (Dmax b : ℝ) ≤ C * b * (log b) ^ 2 := by
   sorry

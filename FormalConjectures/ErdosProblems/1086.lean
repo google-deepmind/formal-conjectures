@@ -84,7 +84,8 @@ $$n^2\log\log n \ll g(n) \ll n^{5/2}.$$
 
 This is the lower bound.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_1086.variants.erdos_purdy_lower :
     (fun n : ℕ ↦ (n : ℝ) ^ 2 * Real.log (Real.log n)) =O[atTop] fun n : ℕ ↦ (g n : ℝ) := by
   sorry

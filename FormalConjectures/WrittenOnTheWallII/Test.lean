@@ -112,7 +112,7 @@ theorem house_girth : HouseGraph.girth = 3 := by
     · simp
     · decide
   refine le_antisymm ?_ (three_le_girth (fun hac => hac _ hcyc))
-  simpa using girth_le_length hcyc
+  simpa using hcyc.girth_le_length
 
 open scoped Classical in
 @[category test, AMS 5]
@@ -216,7 +216,7 @@ theorem K4_girth : K4.girth = 3 := by
     · simp
     · decide
   refine le_antisymm ?_ (three_le_girth (fun hac => hac _ hcyc))
-  simpa using girth_le_length hcyc
+  simpa using hcyc.girth_le_length
 
 open scoped Classical in
 @[category test, AMS 5]
@@ -322,7 +322,7 @@ theorem petersen_girth : PetersenGraph.girth = 5 := by
       decide +kernel
     exact ⟨⟨⟨vertices, fun h => hadj _ _ h⟩, hinj⟩⟩
   obtain ⟨_, w, hw, hwlength⟩ := (cycleGraph_isContained_iff (by decide)).1 hfive
-  refine le_antisymm ((girth_le_length hw).trans_eq hwlength) ?_
+  refine le_antisymm (hw.girth_le_length.trans_eq hwlength) ?_
   obtain ⟨v, p, hp, hlength⟩ := exists_girth_eq_length.mpr (fun h => h _ hw)
   rw [hlength]
   by_contra! hshort
@@ -450,7 +450,7 @@ theorem C6_radius : radius C6 = 3 := by
 @[category test, AMS 5]
 theorem C6_girth : C6.girth = 6 := by
   have hcycle := cycleGraph.isCycle_cycle (n := 3)
-  refine le_antisymm (by simpa [C6, cycleGraph.length_cycle] using girth_le_length hcycle) ?_
+  refine le_antisymm (by simpa [C6, cycleGraph.length_cycle] using hcycle.girth_le_length) ?_
   obtain ⟨v, p, hp, hlength⟩ := exists_girth_eq_length.mpr (fun h => h _ hcycle)
   rw [hlength]
   by_contra! hshort

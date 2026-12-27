@@ -90,7 +90,45 @@ $a^{(N - 1) / 2} = -1$.
 @[category textbook, AMS 11]
 theorem proth_primality_criterion (N : ℕ) (hN : IsProthNumber N) :
     N.Prime ↔ ∃ a : ZMod N, a ^ ((N - 1) / 2) = -1 := by
-  sorry
+  obtain ⟨k, n, hk, hn, hkn, hN⟩ := hN
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+  have hK : N = 2 * (k * 2 ^ m) + 1 := by rw [hN]; ring
+  have hpos : 0 < k * 2 ^ m := Nat.mul_pos hk.pos (by positivity)
+  constructor
+  · -- A quadratic non-residue `a` satisfies `a ^ ((N - 1) / 2) = -1` by Euler's criterion.
+    intro hp
+    have : Fact N.Prime := ⟨hp⟩
+    obtain ⟨a, ha⟩ := FiniteField.exists_nonsquare (F := ZMod N)
+      (by rw [ZMod.ringChar_zmod_n]; omega)
+    have ha0 : a ≠ 0 := fun h => ha (h ▸ IsSquare.zero)
+    refine ⟨a, ?_⟩
+    rw [show (N - 1) / 2 = N / 2 by omega]
+    exact (ZMod.pow_div_two_eq_neg_one_or_one _ ha0).resolve_left
+      fun h1 => ha ((ZMod.euler_criterion _ ha0).2 h1)
+  · -- Every prime factor `q` of `N` satisfies `2 ^ (m + 1) ∣ q - 1`, so `q ^ 2 > N`.
+    rintro ⟨a, ha⟩
+    by_contra hnp
+    have hq : N.minFac.Prime := Nat.minFac_prime (by omega)
+    have hqN : N.minFac ∣ N := Nat.minFac_dvd N
+    have hq2 : N.minFac ^ 2 ≤ N := Nat.minFac_sq_le_self (by omega) hnp
+    generalize N.minFac = q at hq hqN hq2
+    have : Fact q.Prime := ⟨hq⟩
+    have : Fact (2 < q) := ⟨lt_of_le_of_ne hq.two_le (by rintro rfl; omega)⟩
+    -- The image `b` of `a ^ k` in `ZMod q` has order exactly `2 ^ (m + 1)`.
+    set b : ZMod q := ZMod.castHom hqN (ZMod q) a ^ k with hb
+    have hb1 : b ^ 2 ^ m = -1 := by
+      rw [hb, ← pow_mul, show k * 2 ^ m = (N - 1) / 2 by omega, ← map_pow, ha, map_neg, map_one]
+    have hb2 : b ^ 2 ^ (m + 1) = 1 := by rw [pow_succ, pow_mul, hb1, neg_one_sq]
+    have hb0 : b ≠ 0 := fun h => by simp [h] at hb2
+    have hord : orderOf b = 2 ^ (m + 1) :=
+      orderOf_eq_prime_pow (by rw [hb1]; exact ZMod.neg_one_ne_one) hb2
+    have hdvd : 2 ^ (m + 1) ∣ q - 1 := by
+      rw [← hord]; exact orderOf_dvd_of_pow_eq_one (ZMod.pow_card_sub_one_eq_one hb0)
+    have hle : 2 ^ (m + 1) + 1 ≤ q := by
+      have := hq.two_le; have := Nat.le_of_dvd (by omega) hdvd; omega
+    have : N < (2 ^ (m + 1) + 1) ^ 2 := by
+      rw [hN]; nlinarith [Nat.mul_lt_mul_of_pos_right hkn (by positivity : 0 < 2 ^ (m + 1))]
+    nlinarith [Nat.pow_le_pow_left hle 2]
 
 /--
 There are infinitely many Proth primes ([OEIS A080076](https://oeis.org/A080076)).

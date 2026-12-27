@@ -78,7 +78,8 @@ $\zeta(3)$ is irrational.
 
 [Ap79] Apéry, R. (1979). _Irrationalité de ζ(2) et ζ(3)_. Astérisque. 61: 11–13.
 -/
-@[category research solved, AMS 11 33]
+@[category research solved, AMS 11 33, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000184"]
 theorem irrational_three : ∃ x, Irrational x ∧ riemannZeta 3 = x := by
   sorry
 

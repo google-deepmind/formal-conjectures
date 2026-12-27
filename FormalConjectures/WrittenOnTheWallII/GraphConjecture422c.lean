@@ -46,7 +46,8 @@ The claim is false: Zixuan He gave a counterexample on 162 vertices, the complet
 copies of $K_9$ with eight leaves attached to each clique vertex. Here $A$ is empty,
 $\Delta(G) = 97$ and $i(G) = 65 > 64$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000057"]
 theorem conjecture422c :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected → 3 < Fintype.card α →

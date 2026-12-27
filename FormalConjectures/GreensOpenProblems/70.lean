@@ -31,6 +31,8 @@ public import FormalConjecturesUtil
   [doi:10.1007/s00454-005-1177-z](https://doi.org/10.1007/s00454-005-1177-z)
 - [PoWo10] Pór, A. and Wood, D. R., *On visibility and blockers*. J. Comput. Geom. 1 (2010),
   29-40. [arXiv:0912.1150](https://arxiv.org/abs/0912.1150)
+- [Sa26] Sarkar, S. (Neel), *The Big-Line-Big-Clique Conjecture is True*.
+  [arXiv:2612.20478](https://arxiv.org/abs/2612.20478) (2026).
 -/
 
 @[expose] public section
@@ -76,6 +78,9 @@ This question was first raised by Kára, Pór and Wood [KPW05]. It is called the
 conjecture [PoWo10, Conjecture 1]. We read "mutually visible" as "pairwise visible". The cases
 $k \leq 3$ are trivial: a set with no three collinear points has all pairs visible. For the
 cases $\ell \leq 5$, see `green_70.variants.five_visible`.
+
+The preprint [Sa26, Corollary 1.2] reports an affirmative answer for $k, \ell \geq 2$, with
+the roles of $k$ and $\ell$ interchanged.
 -/
 @[category research open, question, AMS 5 52]
 theorem green_70 :
@@ -90,7 +95,8 @@ planar set contains $k$ collinear points or $5$ mutually visible points. The cas
 `HasMutuallyVisible.mono`). According to [ABBCDHKLPW11, Section 1.4], the case $\ell = 4$ was
 proved in [KPW05]. In [ABBCDHKLPW11] and [PoWo10] the letters $k$ and $\ell$ are interchanged.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 theorem green_70.variants.five_visible :
     ∀ k : ℕ, ∃ n₀ : ℕ, ∀ P : Finset (ℝ × ℝ),
       n₀ ≤ #P → HasCollinear k P ∨ HasMutuallyVisible 5 P := by
@@ -102,7 +108,8 @@ every sufficiently large finite set of points in the plane contains $k$ collinea
 empty pentagon. By `HasEmptyPentagon.hasMutuallyVisible`, this implies
 `green_70.variants.five_visible`, which is [ABBCDHKLPW11, Theorem 5].
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 theorem green_70.variants.empty_pentagon :
     ∀ k : ℕ, 2 ≤ k → ∃ n₀ : ℕ, ∀ P : Finset (ℝ × ℝ),
       n₀ ≤ #P → HasCollinear k P ∨ HasEmptyPentagon P := by

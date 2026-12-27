@@ -73,9 +73,9 @@ theorem isFundamentalDiscr_quadFundDisc {d : ℤ} (hsf : Squarefree d) (hne : d 
     absurd (hsf 2 ⟨c, by omega⟩) (by simp [Int.isUnit_iff])
   unfold quadFundDisc
   by_cases h1 : d % 4 = 1
-  · rw [if_pos h1]
+  · rw [ite_eq_left h1]
     exact Or.inr ⟨hne, h1, hsf⟩
-  · rw [if_neg h1]
+  · rw [ite_eq_right h1]
     exact Or.inl ⟨d, rfl, by omega, hsf⟩
 
 end NumberField

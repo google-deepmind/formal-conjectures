@@ -60,7 +60,8 @@ theorem green_85 :
 From [Gr24] "It is quite easy to show using Cauchy-Schwarz that there must be such a rectangle with
 area $\gg \alpha^2 (\log 1/\alpha)^{-1}$."
 -/
-@[category research solved, AMS 28 52]
+@[category research solved, AMS 28 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem green_85_loose :
     ∃ c > 0, ∀ᶠ α in 𝓝[>] 0,
     ∀ A : Set (ℝ × ℝ),

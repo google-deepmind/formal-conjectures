@@ -34,7 +34,7 @@ Let $n_1 < n_2 < \dots$ be an infinite sequence with $\frac{n_{k+1}}{n_k} \ge c 
 $\sum_k \frac 1 {F_{n_k}}$ be irrational?
 -/
 @[category research solved, question, AMS 11, formal_proof using lean4 at "https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-267/Research/Basic.lean"]
-theorem erdos_267 : ∀ᵉ (n : ℕ → ℕ) (c > (1 : ℚ)), StrictMono n → (∀ k, c ≤ n (k+1) / n k) →
+theorem erdos_267 : ∀ n : ℕ → ℕ, ∀ c > (1 : ℚ), StrictMono n → (∀ k, c ≤ n (k+1) / n k) →
     Irrational (∑' k, 1 / (Nat.fib <| n k)) := by
   sorry
 
@@ -70,7 +70,8 @@ The sum $\sum_n \frac 1 {F_{n}}$ itself was proved to be irrational by André-Je
 
 Ref: André-Jeannin, Richard, _Irrationalité de la somme des inverses de certaines suites récurrentes_.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000040"]
 theorem erdos_267.variants.fibonacci_inverse_sum :
     Irrational <| ∑' k, 1 / (Nat.fib k) := by
   sorry
