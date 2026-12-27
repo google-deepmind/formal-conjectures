@@ -61,7 +61,7 @@ noncomputable def grahamSequence {V : Type} (G : SimpleGraph V) (j : ℕ) : ℕ 
   order (iterLine j ⟨V, G⟩)
 
 /--
-**Graham's tree reconstruction conjecture.**
+**Graham's tree reconstruction conjecture** ([CKS11, Conjecture 1](https://arxiv.org/html/1109.0522#S1)).
 
 A tree is uniquely determined, up to isomorphism, by the sequence of numbers of vertices of its
 iterated line graphs $|V(G)|, |V(L(G))|, |V(L(L(G)))|, \ldots$.
