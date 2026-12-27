@@ -35,7 +35,7 @@ unique such representation, and the conjecture has been verified for all $n \le 
 
 @[expose] public section
 
-namespace SunTwoSquaresMinusOne
+namespace OeisA230351
 
 /--
 **Sun's Conjecture 2.9.** Every integer $n > 3$ can be written as $n = p + q$ with $q > 0$
@@ -68,4 +68,4 @@ theorem sun_two_squares_minus_one_twelve :
       (2 * q ^ 2 - 1).Prime :=
   ⟨2, 10, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
 
-end SunTwoSquaresMinusOne
+end OeisA230351
