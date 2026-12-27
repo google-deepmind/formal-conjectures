@@ -67,12 +67,17 @@ def HasPositiveUpperDensity (R : Set ℤ) : Prop :=
 Is it true that a finitely generated subgroup of $\mathrm{CT}(\mathbb{Z})$ either has only
 finitely many orbits on $\mathbb{Z}$ or there is a set of representatives for its orbits on
 $\mathbb{Z}$ which has positive density?
+
+The answer is negative. The [December counterexample](https://nilradical.ai/results/kourovka-20-44/)
+gives a finite set of class transpositions whose generated subgroup has infinitely many orbits on
+$\mathbb{Z}$, none of whose orbit transversals has positive upper density. The statement is recorded
+here in negated form.
 -/
-@[category research open, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_20_44 :
-    ∀ H : Subgroup (Equiv.Perm ℤ), H ≤ CT_Z → H.FG →
-      Finite (MulAction.orbitRel.Quotient H ℤ) ∨
-      ∃ R : Set ℤ, IsOrbitTransversal H R ∧ HasPositiveUpperDensity R := by
+    ¬ (∀ H : Subgroup (Equiv.Perm ℤ), H ≤ CT_Z → H.FG →
+        Finite (MulAction.orbitRel.Quotient H ℤ) ∨
+        ∃ R : Set ℤ, IsOrbitTransversal H R ∧ HasPositiveUpperDensity R) := by
   sorry
 
 end Kourovka.«20.44»
