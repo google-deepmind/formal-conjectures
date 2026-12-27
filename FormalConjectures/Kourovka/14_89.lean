@@ -42,8 +42,13 @@ def HasAbundance (p : ℕ) (P : Type*) [Group P] (a : ℕ) : Prop :=
 depends only on $a$?
 
 The group $P$ has coclass $r$ if $|P| = p^{c+r}$ where $c$ is the nilpotency class of $P$.
+
+The answer is affirmative. Nilradical's [result and verification
+record](https://nilradical.ai/results/kourovka-14-89a/) gives a bound uniform in the prime under the
+same Hall formula: for a group of order $p^m$ and class $c$, its inequality $m \le c+r$ bounds the
+coclass $m-c$.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_14_89.parts.i :
     ∀ a : ℕ, ∃ b : ℕ, ∀ (p : ℕ), p.Prime →
       ∀ (P : Type) [Group P], Finite P → IsPGroup p P → HasAbundance p P a →
@@ -53,8 +58,13 @@ theorem kourovka_14_89.parts.i :
 /--
 (b) Let $P$ be a finite $p$-group of abundance $a$. Is there an element $s \in P$ such that
 $|C_P(s)| \leqslant p^{f(a)}$ for some $f(a)$ depending only on $a$?
+
+The answer is affirmative. Jaikin-Zapirain bounds the cobreadth, the minimum of
+$\log_p |C_P(s)|$ over $s \in P$, by a function of the abundance alone, which gives the stated
+uniform centralizer bound. [On the abundance of finite
+$p$-groups](https://doi.org/10.1515/jgth.2000.018).
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_14_89.parts.ii :
     ∀ a : ℕ, ∃ f : ℕ, ∀ (p : ℕ), p.Prime →
       ∀ (P : Type) [Group P], Finite P → IsPGroup p P → HasAbundance p P a →
