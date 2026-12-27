@@ -18,7 +18,7 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# Coleman's Divisibility Conjecture for Highly Abundant Numbers
+# OEIS A002093: Coleman's divisibility conjecture for highly abundant numbers
 
 A **highly abundant number** is a positive integer $n$ such that $\sigma(n) > \sigma(m)$ for
 every positive $m < n$, where $\sigma$ is the sum-of-divisors function. The first highly abundant
@@ -38,7 +38,7 @@ known.
 
 @[expose] public section
 
-namespace HighlyAbundantDivisibility
+namespace OeisA2093
 
 open scoped ArithmeticFunction.sigma
 
@@ -84,4 +84,4 @@ theorem isHighlyAbundant_le_36 (n : ℕ) (hn : n ≤ 36) :
 theorem not_isHighlyAbundant_five : ¬ IsHighlyAbundant 5 := by
   decide +kernel
 
-end HighlyAbundantDivisibility
+end OeisA2093
