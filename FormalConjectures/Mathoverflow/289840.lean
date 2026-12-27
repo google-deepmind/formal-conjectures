@@ -23,9 +23,7 @@ public import FormalConjecturesUtil
 # Mathoverflow 289840: Infinitely many integer solutions to $a^4 + b^4 - c^4 = N$
 
 Is there a nonzero integer $N$ such that the equation $a^4 + b^4 - c^4 = N$ has infinitely many
-integer solutions $(a, b, c)$? The question as edited also imposes $a, b \ne \pm c$, but Noam
-Elkies noted in a comment that this condition is unnecessary, since for fixed $N$ the solutions with
-$a = \pm c$ or $b = \pm c$ are finite in number. The condition is therefore omitted here.
+integer solutions $(a, b, c)$ with $a, b \ne \pm c$?
 
 *References:*
 - [mathoverflow/289840](https://mathoverflow.net/questions/289840)
@@ -36,10 +34,10 @@ $a = \pm c$ or $b = \pm c$ are finite in number. The condition is therefore omit
 namespace Mathoverflow289840
 
 /-- Is there a nonzero integer $N$ such that $a^4 + b^4 - c^4 = N$ has infinitely many integer
-solutions $(a, b, c)$? -/
+solutions $(a, b, c)$ with $a, b \ne \pm c$? -/
 @[category research open, question, AMS 11 14]
 theorem mathoverflow_289840 :
-    ∃ N : ℤ, N ≠ 0 ∧ {t : ℤ × ℤ × ℤ | t.1 ^ 4 + t.2.1 ^ 4 - t.2.2 ^ 4 = N}.Infinite := by
+    ∃ N : ℤ, N ≠ 0 ∧ {t : ℤ × ℤ × ℤ | t.1 ^ 4 + t.2.1 ^ 4 - t.2.2 ^ 4 = N ∧ |t.1| ≠ |t.2.2| ∧ |t.2.1| ≠ |t.2.2|}.Infinite := by
   sorry
 
 end Mathoverflow289840
