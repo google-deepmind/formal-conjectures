@@ -114,6 +114,18 @@ noncomputable def trivialDiscreteZGModule (G : TDLCGroup) : DiscreteZGModule G w
     rw [hset]
     exact isOpen_univ
 
+/-- A discrete $\mathbb{Z}[G]$-module is a *proper discrete permutation module* if it is a
+finite direct sum of modules $\mathbb{Z}[G/U]$, where $U$ ranges over the compact open subgroups
+of $G$. Such a module need not be projective in the category of discrete
+$\mathbb{Z}[G]$-modules. -/
+def IsProperDiscretePermutation {G : TDLCGroup} (P : DiscreteZGModule G) : Prop :=
+  ∃ (k : ℕ) (U : Fin k → Subgroup G.carrier), (∀ i, IsOpen (U i : Set G.carrier)) ∧
+    (∀ i, IsCompact (U i : Set G.carrier)) ∧
+    ∃ e : P.carrier ≃ₗ[ℤ] Π i, MonoidAlgebra ℤ (G.carrier ⧸ U i),
+      ∀ (g : G.carrier) (m : P.carrier),
+        e (MonoidAlgebra.single g (1 : ℤ) • m) =
+          fun i => MonoidAlgebra.mapDomain (fun q => g • q) (e m i)
+
 /-- Projectivity of a discrete $\mathbb{Z}[G]$-module in the category of discrete
 $\mathbb{Z}[G]$-modules. -/
 def IsDiscreteProjective {G : TDLCGroup} (P : DiscreteZGModule G) : Prop :=
@@ -124,12 +136,15 @@ def IsDiscreteProjective {G : TDLCGroup} (P : DiscreteZGModule G) : Prop :=
     ∃ g : P.carrier →ₗ[MonoidAlgebra ℤ G.carrier] A.carrier, π.comp g = f
 
 /-- Type $\mathrm{FP}_\infty$ for a tdlc group $G$: the trivial discrete
-$\mathbb{Z}[G]$-module $\mathbb{Z}$ admits a resolution by finitely generated discrete
-projective $\mathbb{Z}[G]$-modules. -/
+$\mathbb{Z}[G]$-module $\mathbb{Z}$ admits an exact resolution by finitely generated proper
+discrete permutation $\mathbb{Z}[G]$-modules, that is, finite direct sums of modules
+$\mathbb{Z}[G/U]$ with $U$ a compact open subgroup of $G$. Following Castellano and Corob Cook,
+these modules are not required to be projective over $\mathbb{Z}[G]$. -/
+
 def HasTypeFPInftyTDLC (G : TDLCGroup) : Prop :=
   ∃ (P : ℕ → DiscreteZGModule G),
     (∀ n, Module.Finite (MonoidAlgebra ℤ G.carrier) (P n).carrier) ∧
-    (∀ n, IsDiscreteProjective (P n)) ∧
+    (∀ n, IsProperDiscretePermutation (P n)) ∧
     ∃ (ε : (P 0).carrier →ₗ[MonoidAlgebra ℤ G.carrier]
         (trivialDiscreteZGModule G).carrier),
       Function.Surjective ε ∧
@@ -146,7 +161,7 @@ $\mathrm{FP}_\infty$ [CC20].
 
 Are soluble tdlc groups of type $\mathrm{FP}_\infty$ constructible?
 -/
-@[category research open, AMS 20 22]
+@[category research open, question, AMS 20 22]
 theorem kourovka_21_37 (G : TDLCGroup)
     (hsol : Group.IsSolvable G.carrier)
     (hfp : HasTypeFPInftyTDLC G) :
