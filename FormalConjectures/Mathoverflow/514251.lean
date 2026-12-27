@@ -36,26 +36,25 @@ Are there any other such primes?
 namespace Mathoverflow514251
 
 /-- The tetration $T(a, h)$: a power tower of $h$ copies of $a$, evaluated from the top.
-Height $0$ is defined to be $1$. -/
-def tetration (a : ℕ) : ℕ → ℕ
-  | 0 => 1
-  | h + 1 => a ^ tetration a h
+Height $0$ is defined to be $1$. This is Mathlib's `hyperoperation 4 a h`. -/
+def tetration (a h : ℕ) : ℕ :=
+  hyperoperation 4 a h
 
 /-- The known examples $43$ and $11$. -/
 @[category test, AMS 11]
 theorem known_examples :
     tetration 2 3 + tetration 3 2 = 43 ∧
       tetration 3 2 - tetration 2 3 = 11 := by
-  decide
+  norm_num [tetration, hyperoperation]
 
-/-- Are $43$ and $11$ the only primes of the form $T(a, b) + T(b, a)$ or $T(a, b) - T(b, a)$
-with $a, b \ge 2$? Natural number subtraction gives $0$ when the difference is negative,
-and $0$ is not prime. -/
+/-- Are there any primes of the form $T(a, b) + T(b, a)$ or $T(a, b) - T(b, a)$ with
+$a, b \ge 2$ other than $43$ and $11$? Natural number subtraction gives $0$ when the difference
+is negative, and $0$ is not prime; swapping the two inputs covers both orders of subtraction. -/
 @[category research open, question, AMS 11]
 theorem mathoverflow_514251 :
-    ∀ a b : ℕ, 2 ≤ a → 2 ≤ b →
-      ((tetration a b + tetration b a).Prime → tetration a b + tetration b a = 43) ∧
-      ((tetration a b - tetration b a).Prime → tetration a b - tetration b a = 11) := by
+    ∃ a b : ℕ, 2 ≤ a ∧ 2 ≤ b ∧
+      (((tetration a b + tetration b a).Prime ∧ tetration a b + tetration b a ≠ 43) ∨
+        ((tetration a b - tetration b a).Prime ∧ tetration a b - tetration b a ≠ 11)) := by
   sorry
 
 end Mathoverflow514251
