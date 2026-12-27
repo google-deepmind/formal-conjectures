@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # The Gross-Kuz'min conjecture
@@ -89,6 +91,8 @@ The remaining objects match the sources directly.
 - R. Greenberg, *On a certain l-adic representation*, Invent. Math. **21** (1973), 117-124: the
   conjecture for abelian $K/\mathbb{Q}$.
 -/
+
+@[expose] public section
 
 open IsDedekindDomain NumberField
 
@@ -194,8 +198,10 @@ theorem gross_kuzmin_conjecture :
     Module.finrank ℂ_[p] (regulatorSpan K p) = Nat.card (PrimesAbove K p) - 1 := by
   sorry
 
-/-- **Greenberg's theorem.** The Gross-Kuz'min conjecture holds when $K$ is an abelian extension of
-$\mathbb{Q}$. -/
+/-- **Greenberg's theorem.** The Gross-Kuz'min conjecture holds when $K/\mathbb{Q}$ is abelian.
+See [Maksoud, p. 2](https://arxiv.org/pdf/2201.08203#page=2) for the attribution to Greenberg
+and [Theorem 4.3.2(b)](https://arxiv.org/pdf/2201.08203#page=14) with $k = \mathbb{Q}$ for
+the proof. -/
 @[category research solved, AMS 11]
 theorem gross_kuzmin_conjecture.variants.abelian [IsAbelianGalois ℚ K] :
     Module.finrank ℂ_[p] (regulatorSpan K p) = Nat.card (PrimesAbove K p) - 1 := by
