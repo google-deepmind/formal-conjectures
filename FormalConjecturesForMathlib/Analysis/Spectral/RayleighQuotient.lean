@@ -81,7 +81,10 @@ noncomputable def dirichletEigenvalue (Ω : Set (EuclideanSpace ℝ (Fin d))) (k
 
 /-- The $k$-th Neumann eigenvalue $\mu_k(\Omega)$ ($k \ge 0$, with $\mu_0(\Omega) = 0$) of
 $-\Delta$ on $\Omega$, defined via the Courant–Fischer–Weyl min-max principle over
-$(k + 1)$-dimensional Neumann test spaces. -/
+$(k + 1)$-dimensional Neumann test spaces of globally smooth functions. On bounded open sets with
+Lipschitz boundary, the restrictions of globally smooth functions are dense in $H^1(\Omega)$, so
+this agrees with the usual Neumann spectrum; without boundary regularity it can differ, for
+example on a domain with an interior slit. -/
 noncomputable def neumannEigenvalue (Ω : Set (EuclideanSpace ℝ (Fin d))) (k : ℕ) : ℝ :=
   sInf { Λ : ℝ | ∃ W : Submodule ℝ (EuclideanSpace ℝ (Fin d) → ℝ),
     Module.finrank ℝ W = k + 1 ∧ IsNeumannTestSpace Ω W ∧
@@ -160,9 +163,12 @@ def HasLipschitzBoundary (Ω : Set (EuclideanSpace ℝ (Fin d))) : Prop :=
     (∀ y z, (∀ j ≠ i, y j = z j) → φ y = φ z) ∧
     ∀ p ∈ Metric.ball x r, p ∈ Ω ↔ φ (T (p - x)) < T (p - x) i
 
-/-- The first nonzero Neumann eigenvalue $\mu_2(\Omega)$ of a bounded open set
-$\Omega \subseteq \mathbb{R}^d$, defined as the infimum of the Rayleigh quotient over smooth
-functions with zero mean on $\Omega$ that are not almost everywhere zero on $\Omega$. -/
+/-- The second Neumann eigenvalue $\mu_1(\Omega)$, counted with multiplicity, of a bounded open
+set $\Omega \subseteq \mathbb{R}^d$, defined as the infimum of the Rayleigh quotient over smooth
+functions with zero mean on $\Omega$ that are not almost everywhere zero on $\Omega$. It is the
+first positive Neumann eigenvalue only for connected domains with sufficient boundary regularity:
+on two intervals with disjoint closures, a smooth function that is constant on each interval with
+opposite weighted means has Rayleigh quotient zero, so this eigenvalue is zero. -/
 noncomputable def secondNeumannEigenvalue (Ω : Set (EuclideanSpace ℝ (Fin d))) : ℝ :=
   sInf {q | ∃ f : EuclideanSpace ℝ (Fin d) → ℝ, ContDiff ℝ (⊤ : ℕ∞) f ∧ ∫ x in Ω, f x = 0 ∧
     ¬ (f =ᵐ[volume.restrict Ω] 0) ∧ q = rayleighQuotient Ω f}

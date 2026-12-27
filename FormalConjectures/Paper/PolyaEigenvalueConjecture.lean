@@ -34,7 +34,9 @@ $$\mu_k(\Omega) \le \frac{4\pi^2}{(\omega_d \cdot |\Omega|)^{2/d}} \, k^{2/d}
 where $\omega_d = \operatorname{vol}(B_d(0, 1))$ is the volume of the $d$-dimensional unit ball
 and $|\Omega|$ is the Lebesgue measure of $\Omega$.
 
-Pólya [Po61] proved the conjecture for all domains that tile $\mathbb{R}^d$ by translations, and
+Pólya [Po61] proved the Dirichlet conjecture for tiling domains, and proved the Neumann
+conjecture for tiling domains under additional tiling assumptions that Kellner later removed
+(see [FLPS23, Section 1]), and
 Filonov–Levitin–Polterovich–Sher [FLPS23] proved the Dirichlet conjecture for all Euclidean balls
 and the Neumann conjecture for the disk. The Neumann conjecture for higher-dimensional balls was
 proved independently in [FLPS26] and [Li26]. Both inequalities remain open for general domains in
