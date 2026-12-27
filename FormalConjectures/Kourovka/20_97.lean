@@ -26,7 +26,7 @@ every involution is locally finite.
 A $2$-group is a group in which the order of every element is a power of $2$. An involution is an
 element of order $2$. A group is locally finite if every finite subset generates a finite subgroup.
 The December 2026 Kourovka Notebook lists Problem 20.97 with no solution comment. Negative
-answers to the related problems 18.96, 20.56, and 21.96 concern periodic groups that need not be
+answers to the related problems 20.56 and 21.96 concern periodic groups that need not be
 $2$-groups.
 
 *References:*
@@ -35,7 +35,7 @@ $2$-groups.
 
 @[expose] public section
 
-namespace InvolutionCentralizersTwoGroups
+namespace Kourovka.«20.97»
 
 /-- A group is locally finite if every finite subset generates a finite subgroup. -/
 def IsLocallyFinite (G : Type*) [Group G] : Prop :=
@@ -95,4 +95,4 @@ theorem kourovka_20_97 :
         IsLocallyFinite G := by
   sorry
 
-end InvolutionCentralizersTwoGroups
+end Kourovka.«20.97»
