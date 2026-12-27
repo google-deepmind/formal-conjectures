@@ -33,23 +33,6 @@ See also Problem 19.43.
 
 namespace Kourovka.«21.65»
 
-/--
-The upper Fitting series of $G$: $F_0(G) = \{1\}$, and $F_{k+1}(G)$ is the largest normal
-subgroup $N$ of $G$ containing $F_k(G)$ such that $N / F_k(G)$ is nilpotent, that is, such that
-some term of the lower central series of $N$ is contained in $F_k(G)$.
--/
-def fittingSeries (G : Type*) [Group G] : ℕ → Subgroup G
-  | 0 => ⊥
-  | k + 1 =>
-    sSup {N : Subgroup G | N.Normal ∧ fittingSeries G k ≤ N ∧
-      ∃ m : ℕ, N.lowerCentralSeries m ≤ fittingSeries G k}
-
-/--
-The Fitting height of a finite soluble group $G$: the least $k$ such that $F_k(G) = G$.
--/
-noncomputable def fittingHeight (G : Type*) [Group G] : ℕ :=
-  sInf {k : ℕ | fittingSeries G k = ⊤}
-
 /-- The fixed-point subgroup $C_G(\varphi)$ of an automorphism $\varphi$ of $G$. -/
 def fixedPoints {G : Type*} [Group G] (φ : MulAut G) : Subgroup G where
   carrier := {g : G | φ g = g}
@@ -104,7 +87,7 @@ theorem kourovka_21_65_b :
 
 /-- The Fitting series starts at the trivial subgroup. -/
 @[category test, AMS 20]
-theorem fittingSeries_zero (G : Type*) [Group G] : fittingSeries G 0 = ⊥ := rfl
+theorem fittingSeries_zero (G : Type*) [Group G] : (fittingSeries G 0).1 = ⊥ := rfl
 
 /-- The identity element is fixed by every automorphism. -/
 @[category test, AMS 20]
