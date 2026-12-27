@@ -111,7 +111,7 @@ Problem for Moufang loops to the nilpotent case.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_21_54 :
-    ∀ d n : ℕ, ∃ B : ℕ, ∀ (G : Type) (_ : Group G), Finite G → Group.IsSolvable G →
+    ∀ d n : ℕ, 0 < n → ∃ B : ℕ, ∀ (G : Type) (_ : Group G), Finite G → Group.IsSolvable G →
       ∀ σ ρ : MulAut G,
         σ ^ 2 = 1 → ρ ^ 3 = 1 → σ * ρ * σ = ρ ^ 2 →
         Nonempty (Subgroup.closure ({σ, ρ} : Set (MulAut G)) ≃* Equiv.Perm (Fin 3)) →
