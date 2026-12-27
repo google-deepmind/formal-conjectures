@@ -27,21 +27,9 @@ by A. A. Makhnev and D. O. Revin
 
 @[expose] public section
 
-namespace Kourovka.«20.54»
+open SimpleGraph
 
-/-- A finite graph $\Gamma$ is *distance-regular with intersection array*
-$\{b_0, b_1, \ldots, b_{d-1}; c_1, c_2, \ldots, c_d\}$ if $\Gamma$ is connected of diameter $d$,
-where $d$ is the length of $b$, every vertex has degree $b_0$, and for any vertices $u, v$ at
-distance $i$ the number of neighbours of $v$ at distance $i - 1$ from $u$ equals $c_i$, while the
-number of neighbours of $v$ at distance $i + 1$ from $u$ equals $b_i$. -/
-def HasIntersectionArray {V : Type*} [Fintype V] [DecidableEq V] (Γ : SimpleGraph V)
-    [DecidableRel Γ.Adj] (b c : List ℕ) : Prop :=
-  b.length = c.length ∧ Γ.Connected ∧ Γ.diam = b.length ∧
-    (∀ v : V, Γ.degree v = b.getD 0 0) ∧
-    ∀ u v : V, ∀ i < b.length,
-      Γ.dist u v = i + 1 →
-        ((Γ.neighborFinset v).filter fun w => Γ.dist u w = i).card = c.getD i 0 ∧
-        ((Γ.neighborFinset v).filter fun w => Γ.dist u w = i + 2).card = b.getD (i + 1) 0
+namespace Kourovka.«20.54»
 
 /--
 A distance-regular graph of diameter $3$ with the second eigenvalue $\theta_1 = a_3$ is called a
