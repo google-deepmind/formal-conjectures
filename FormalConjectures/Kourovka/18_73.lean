@@ -33,14 +33,21 @@ namespace Kourovka.«18.73»
 Does every finitely generated solvable group of derived length $l \geqslant 2$ embed into a
 $2$-generated solvable group of derived length $l + 1$?
 
-It is known that any countable solvable group of derived length $l$ with torsion-free
-abelianization embeds in a $2$-generated solvable group of derived length $l + 1$, and that any
+It is known that any countable solvable group of derived length $l$ whose abelianization is free
+abelian, and any finitely generated solvable group of derived length $l$ with torsion-free
+abelianization, embeds in a $2$-generated solvable group of derived length $l + 1$, and that any
 finitely generated solvable group of derived length $l$ embeds in a $4$-generated solvable group
 of derived length $l + 1$ (V. A. Roman'kov, Proc. Amer. Math. Soc., 149 (2021), 4133--4143).
 
 This file states part (a). Part (b) has been solved and is not stated here.
+
+The answer is affirmative. Nilradical's pinned theorem
+$\texttt{Embedding1873.kourovka\_18\_73a}$ covers every finitely generated solvable group of exact
+derived length $l \geq 2$: it gives a two-generated group of exact derived length $l+1$ and embeds
+the original group into its commutator subgroup, which implies the embedding stated here. [Result
+and verification record](https://nilradical.ai/results/kourovka-18-73a/).
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_18_73 :
     ∀ (l : ℕ), 2 ≤ l → ∀ (G : Type) (_ : Group G), Group.FG G → Group.IsSolvable G →
       Group.derivedLength G = l →
