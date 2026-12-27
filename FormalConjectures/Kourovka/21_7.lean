@@ -56,11 +56,16 @@ permutation group of a finite involutive non-degenerate set-theoretic solution o
 equation, or equivalently, $G$ is isomorphic to the multiplicative group of a finite left brace.
 Assume that the Sylow subgroups of a finite soluble group $G$ are IYB-groups. Is $G$ an
 IYB-group?
+
+The answer is negative: [Gong's counterexample](https://arxiv.org/abs/2611.13792) gives a finite
+supersoluble group whose Sylow subgroups are IYB-groups but which is not an IYB-group, and [A note
+on IYB groups](https://arxiv.org/abs/2612.11565) gives a counterexample of order $384$. The
+statement is recorded here in negated form.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_21_7 :
-    ∀ (G : Type) (_ : Group G), Finite G → Group.IsSolvable G →
-      (∀ (p : ℕ) (_ : Fact p.Prime) (P : Sylow p G), IsIYBGroup P) → IsIYBGroup G := by
+    ¬ (∀ (G : Type) (_ : Group G), Finite G → Group.IsSolvable G →
+        (∀ (p : ℕ) (_ : Fact p.Prime) (P : Sylow p G), IsIYBGroup P) → IsIYBGroup G) := by
   sorry
 
 /-- Every group isomorphic to an IYB-group is an IYB-group. -/
