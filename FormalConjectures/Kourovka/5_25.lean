@@ -37,7 +37,7 @@ non-periodic.
 The group is assumed nontrivial, since the trivial group has trivial abelianization. A linearly
 ordered group is a group with a linear order invariant under multiplication on both sides.
 -/
-@[category research open, question, AMS 6 20]
+@[category research open, AMS 6 20]
 theorem kourovka_5_25 :
     ∀ (G : Type) [Group G] [LinearOrder G] [MulLeftMono G] [MulRightMono G],
       Nontrivial G → Group.IsSolvable G → ¬ IsMulTorsion (G ⧸ commutator G) := by
