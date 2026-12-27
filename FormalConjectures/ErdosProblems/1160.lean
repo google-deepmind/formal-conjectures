@@ -36,28 +36,12 @@ open Filter
 
 namespace Erdos1160
 
-/-- $g(n)$, the number of groups of order $n$ up to isomorphism: the number of isomorphism
-classes of finite groups $G$ with $\lvert G\rvert = n$.
-
-The groups are the objects of `FiniteGrp.{0}`, the category of finite groups in the lowest
-universe. Every finite group is isomorphic to one of them. Two objects are in the same class if
-`Nonempty (G ≅ H)` (`CategoryTheory.isIsomorphicSetoid`). We take the image of
-`{G | Nat.card G = n}` in the quotient by this relation and count it with `Set.ncard`.
-
-For $n\geq 1$ the number of classes is finite, because a group of order $n$ is determined up to
-isomorphism by a multiplication table on `Fin n`. So `Set.ncard` is the true count and not the
-junk value $0$ of an infinite set. For $n=0$ the set is empty (a group has an identity), so
-$g(0)=0$. -/
-noncomputable def g (n : ℕ) : ℕ :=
-  (Quotient.mk (CategoryTheory.isIsomorphicSetoid FiniteGrp.{0}) ''
-    {G : FiniteGrp.{0} | Nat.card G = n}).ncard
-
 /-- There are no groups of order $0$. -/
 @[category test, AMS 20]
-theorem g_zero : g 0 = 0 := by
+theorem g_zero : FiniteGrp.numGroups 0 = 0 := by
   have h : {G : FiniteGrp.{0} | Nat.card G = 0} = ∅ :=
     Set.eq_empty_of_forall_notMem fun G hG ↦ Nat.card_pos.ne' hG
-  simp [g, h]
+  simp [FiniteGrp.numGroups, h]
 
 /-- Let $g(n)$ denote the number of groups of order $n$. If $n\leq 2^m$ then
 $g(n)\leq g(2^m)$.
@@ -69,7 +53,8 @@ odd $n$ and $m\geq 3619$.
 It is a conjecture, not a question. We take $n\geq 1$; for $n=0$ it holds trivially, since
 $g(0)=0$. -/
 @[category research open, AMS 20]
-theorem erdos_1160 : ∀ n m : ℕ, 0 < n → n ≤ 2 ^ m → g n ≤ g (2 ^ m) := by
+theorem erdos_1160 : ∀ n m : ℕ, 0 < n → n ≤ 2 ^ m →
+    FiniteGrp.numGroups n ≤ FiniteGrp.numGroups (2 ^ m) := by
   sorry
 
 /-- Question 22.18 of [BNV07] suggests the even stronger conjecture
@@ -79,7 +64,8 @@ for all sufficiently large $m$ (perhaps even as soon as $m\geq 7$).
 The sum is over $1\leq n<2^m$. -/
 @[category research open, AMS 20]
 theorem erdos_1160.variants.sum :
-    ∀ᶠ m : ℕ in atTop, ∑ n ∈ Finset.Ico 1 (2 ^ m), g n ≤ g (2 ^ m) := by
+    ∀ᶠ m : ℕ in atTop, ∑ n ∈ Finset.Ico 1 (2 ^ m),
+      FiniteGrp.numGroups n ≤ FiniteGrp.numGroups (2 ^ m) := by
   sorry
 
 end Erdos1160
