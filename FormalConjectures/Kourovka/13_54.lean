@@ -34,11 +34,14 @@ namespace Kourovka.«13.54»
 
 /-- Following Problem 6.55, $G$ is a *Frobenius group* with kernel $F$ and complement $H$ if
 $G = F \rtimes H$, $H \cap H^g = 1$ for every $g \in G \setminus H$, and
-$F \setminus \{1\} = G \setminus \bigcup_{g \in G} H^g$. -/
+$F \setminus \{1\} = G \setminus \bigcup_{g \in G} H^g$, and the complement $H$ is proper
+(equivalently, the kernel $F$ is nontrivial). Without the properness requirement, $F = \bot$ and
+$H = \top$ would make every group a Frobenius group with itself as complement. -/
 def IsFrobenius {G : Type*} [Group G] (F H : Subgroup G) : Prop :=
   F.Normal ∧ F.IsComplement' H ∧
     (∀ g : G, g ∉ H → H ⊓ H.map (MulAut.conj g).toMonoidHom = ⊥) ∧
-    Set.diff (F : Set G) {1} = (⋃ g : G, (H.map (MulAut.conj g).toMonoidHom : Set G))ᶜ
+    Set.diff (F : Set G) {1} = (⋃ g : G, (H.map (MulAut.conj g).toMonoidHom : Set G))ᶜ ∧
+    H ≠ ⊤
 
 /--
 (a) Is it true that, for every sufficiently large prime $p$, every finite $p$-group is isomorphic
@@ -46,6 +49,10 @@ to a complement in some Frobenius group?
 
 The Frobenius group is not required to be finite, in accordance with the definition in
 Problem 6.55.
+
+The complement is required to be proper, so the trivial decomposition $F = \bot$, $H = \top$
+does not count. The trivial $p$-group is then excluded as a complement, which is harmless for the
+existence question.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_13_54a :
