@@ -33,27 +33,7 @@ $\operatorname{cod}(\chi) = |G : \ker \chi| / \chi(1)$.
 namespace Kourovka.«20.79»
 
 open CategoryTheory
-
-/--
-The codegree $\operatorname{cod}(\chi) = |G : \ker \chi| / \chi(1)$ of the character of a
-finite-dimensional complex representation $V$ of $G$. Here $\ker \chi$ is the kernel of the
-representation, and $\chi(1)$ is the dimension of $V$.
--/
-noncomputable def codegree {G : Type} [Group G] (V : FDRep ℂ G) : ℕ :=
-  V.ρ.ker.index / Module.finrank ℂ V
-
-/--
-The set $\operatorname{Cod}(G)$ of codegrees of the irreducible complex characters of $G$.
-An irreducible character is the character of a simple object of `FDRep ℂ G`.
--/
-noncomputable def Cod (G : Type) [Group G] : Set ℕ :=
-  {n | ∃ V : FDRep ℂ G, Simple V ∧ codegree V = n}
-
-/--
-The trivial one-dimensional complex representation of $G$.
--/
-noncomputable def trivRep (G : Type) [Group G] : FDRep ℂ G :=
-  FDRep.of (Representation.trivial ℂ G ℂ)
+open CharacterCodegree
 
 @[category API, AMS 20]
 lemma trivRep_ρ (G : Type) [Group G] (g : G) :
@@ -101,6 +81,11 @@ theorem one_mem_Cod (G : Type) [Group G] [Finite G] : 1 ∈ Cod G :=
 Conjecture: Suppose that $G$ is a non-abelian simple group and $H$ is a finite group such that
 $\operatorname{Cod}(G) = \operatorname{Cod}(H)$. Then $G \cong H$.
 
+The conjecture is proved in full by Y. Yang, who shows that if $H$ is a nonabelian finite
+simple group and $G$ is a finite group with $\operatorname{Cod}(G) = \operatorname{Cod}(H)$, then
+$G \cong H$ ([Y. Yang, *The codegree isomorphism conjecture for finite simple groups*,
+arXiv:2609.04702, Theorem 1.1](https://arxiv.org/abs/2609.04702)).
+
 Comment of 2025: The conjecture is proved for $G$ of type $\operatorname{PSL}(2, q)$
 (A. Bahri, Z. Akhlaghi, B. Khosravi, Bull. Austral. Math. Soc., 104, no. 2 (2021), 278–286);
 $\operatorname{PSL}(3, q)$ or $\operatorname{PSU}(3, q)$ (Y. Liu, Y. Yang, Results Math., 78,
@@ -111,7 +96,7 @@ Y. Sun, Y. Yang, Bull. Austral. Math. Soc., 109, no. 1 (2024), 57–66); an alte
 $\operatorname{PSL}(n, q)$ or a simple exceptional group of Lie type (H. P. Tong-Viet,
 Math. Nachr., 298, no. 4 (2025), 1356–1369).
 -/
-@[category research open, AMS 20]
+@[category research solved, AMS 20]
 theorem kourovka_20_79 :
     ∀ (G : Type) (_ : Group G) (_ : Finite G), IsSimpleGroup G →
       (∃ a b : G, a * b ≠ b * a) →
