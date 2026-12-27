@@ -18,11 +18,11 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# Kourovka Notebook Problem 21.113(b)
+# Kourovka Notebook Problem 21.113
 
 by G. Robinson
 
-*Reference:* [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), Problem 21.113(b).
+*Reference:* [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), Problem 21.113.
 
 - [Ro25] G. R. Robinson, *A generalized character related to the local structure and
   representation theory of a finite group*,
@@ -39,6 +39,11 @@ number of $p$-elements of $C_G(x)$. -/
 noncomputable def PsiNat (p : ℕ) (G : Type) [Group G] (x : G) : ℕ :=
   if p ∣ orderOf x then 0
   else Nat.card {y : G // Commute x y ∧ ∃ k : ℕ, orderOf y = p ^ k}
+
+/-- The class function $\Psi_{p,G}$ is a *character* of $G$ if it is the character of some
+finite-dimensional complex representation of $G$. -/
+def IsCharacterPsi (p : ℕ) (G : Type) [Group G] : Prop :=
+  ∃ V : FDRep ℂ G, ∀ x : G, V.character x = (PsiNat p G x : ℂ)
 
 /-- A field $F$ is a *splitting field* for a group $H$ if every simple $F[H]$-module is
 absolutely irreducible, i.e., its $F[H]$-endomorphism algebra consists only of scalar
@@ -87,16 +92,25 @@ noncomputable def AffordsPsi (p : ℕ) (G : Type) [Group G] (R : Type) [CommRing
       (PsiNat p G x : R)
 
 /--
-Let $G$ be a finite group and $p$ be a prime. Let $Psi_{p,G}$ be the class function of $G$ which
-vanishes on all $p$-singular elements of $G$ and whose value at each $p$-regular element $x$ of
-$G$ is the number of $p$-elements of $C_G(x)$. Can $Psi_{p,G}$ be afforded by a projective
-$R[G]$-module, where $R$ is a complete discrete valuation ring of characteristic zero such that
-the field of fractions of $R$ is a splitting field for $G$ and its subgroups, and the residue
-field $R / J(R)$ is a splitting field of characteristic $p$ for $G$ and its subgroups?
+(a) Let $G$ be a finite group and $p$ be a prime. Is $\Psi_{p,G}$ a character of $G$?
+-/
+@[category research open, question, AMS 20]
+theorem kourovka_21_113a :
+    ∀ (G : Type) [Group G] [Finite G] (p : ℕ), p.Prime → IsCharacterPsi p G := by
+  sorry
+
+/--
+(b) If yes, can $\Psi_{p,G}$ be afforded by a projective $R[G]$-module, where $R$ is a complete
+discrete valuation ring of characteristic zero such that the field of fractions of $R$ is a
+splitting field for $G$ and its subgroups, and the residue field $R / J(R)$ is a splitting field
+of characteristic $p$ for $G$ and its subgroups?
+
+The premise "if yes" refers to part (a): the projective realization is asked only when
+$\Psi_{p,G}$ is a character of the given group $G$ at the given prime $p$.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_21_113b :
-    ∀ (G : Type) [Group G] [Finite G] (p : ℕ), p.Prime →
+    ∀ (G : Type) [Group G] [Finite G] (p : ℕ), p.Prime → IsCharacterPsi p G →
       ∀ (R : Type) [CommRing R] [IsDomain R] (hDVR : IsDiscreteValuationRing R),
         IsPModularSplittingRing p G R hDVR →
         ∃ (P : Type) (_ : AddCommGroup P) (_ : Module (MonoidAlgebra R G) P),
