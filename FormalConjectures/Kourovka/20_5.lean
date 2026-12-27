@@ -26,8 +26,8 @@ the set of orders of its torsion elements. Infinite-order elements are excluded,
 Mathlib records their order as $0$. A normalized unit is a unit of $\mathbb{Z}G$ whose coefficients
 sum to $1$.
 
-Hertweck proved that the spectra coincide when $G$ is solvable. Cohn and Livingstone proved that
-$G$ and $V(\mathbb{Z}G)$ have the same exponent, so the prime-power orders agree. The general
+Hertweck proved that the spectra coincide when $G$ is solvable. Cohn and Livingstone proved that the order of every normalized torsion unit divides the
+exponent of $G$, so the prime-power orders agree. The general
 spectrum problem remains open. Kimmerle's prime graph question, Kourovka Problem 20.6, is a
 different and weaker question: it asks only whether the two groups have elements of the same
 prime orders and the same products of two distinct primes.
