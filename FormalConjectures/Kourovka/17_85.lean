@@ -30,22 +30,6 @@ by R. Mikhailov
 
 namespace Kourovka.«17.85»
 
-/-- A class of groups, represented by a predicate on groups. -/
-abbrev GroupClass := ∀ (G : Type) [Group G], Prop
-
-/-- A class of groups is a *variety* if it consists of all groups satisfying some fixed set of
-identities, written as words in countably many variables. -/
-def IsVariety (V : GroupClass) : Prop :=
-  ∃ W : Set (FreeGroup ℕ), ∀ (G : Type) [Group G],
-    V G ↔ ∀ w ∈ W, ∀ f : FreeGroup ℕ →* G, f w = 1
-
-/-- The group $H$ is a free group in the variety $V$ on a set $X$ of generators: it belongs to
-$V$, and every map from $X$ to a group in $V$ extends uniquely to a homomorphism from $H$. -/
-def IsFreeInVariety (V : GroupClass) (H : Type) [Group H] : Prop :=
-  V H ∧ ∃ (X : Type) (ι : X → H),
-    ∀ (K : Type) [Group K], V K → ∀ f : X → K,
-      ∃! φ : H →* K, ∀ x : X, φ (ι x) = f x
-
 /-- The integral homology group $H_n(G, \mathbb{Z})$. -/
 noncomputable abbrev integralHomology (G : Type) [Group G] (n : ℕ) :=
   groupHomology (Rep.trivial ℤ G ℤ) n
@@ -56,10 +40,18 @@ groups in all dimensions. Is it true that $V$ is abelian?
 
 Free metabelian groups may have $2$-torsion in the second homology groups, and free nilpotent
 groups of class $2$ may have $3$-torsion in the fourth homology groups.
+
+The answer is no, under the literal wording, which does not restrict to proper varieties. The
+variety of all groups is a counterexample: it is a variety, its free groups are the ordinary free
+groups, and a free group has a wedge of circles as classifying space, so its integral homology is
+torsion-free in degrees $0$ and $1$ and vanishes above degree $1$
+([K. S. Brown, *Lectures on the cohomology of groups*](https://pi.math.cornell.edu/~kbrown/papers/cohomology_hangzhou.pdf)).
+The variety of all groups contains nonabelian groups, for example the free group on two
+generators.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_17_85 :
-    ∀ V : GroupClass, IsVariety V →
+    ¬ ∀ V : GroupClass, IsVariety V →
       (∀ (H : Type) (_ : Group H), IsFreeInVariety V H →
         ∀ (n : ℕ) (x : integralHomology H n), IsOfFinAddOrder x → x = 0) →
       ∀ (G : Type) (_ : Group G), V G → ∀ x y : G, x * y = y * x := by
