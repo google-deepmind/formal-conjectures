@@ -21,7 +21,7 @@ public import FormalConjecturesUtil
 /-!
 # Mathoverflow 300576: Primes plus squarefree combinations of powers
 
-Zhi-Wei Sun asked whether every integer $n>7$ can be written as
+Zhi-Wei Sun conjectured that every integer $n>7$ can be written as
 $p+2^k+(1+(n\bmod 2))\cdot 5^m$, where $p$ is an odd prime and the second summand is
 squarefree. He also asked an analogous question with powers of $3$.
 
@@ -36,9 +36,9 @@ squarefree. He also asked an analogous question with powers of $3$.
 
 namespace Mathoverflow300576
 
-/-- Can every integer $n>7$ be written as $p+2^k+(1+(n\bmod 2))\cdot 5^m$, where $p$ is
-an odd prime, $k,m\ge 0$, and $2^k+(1+(n\bmod 2))\cdot 5^m$ is squarefree? -/
-@[category research open, question, AMS 11]
+/-- Sun's conjecture: every integer $n>7$ can be written as $p+2^k+(1+(n\bmod 2))\cdot 5^m$,
+where $p$ is an odd prime, $k,m\ge 0$, and $2^k+(1+(n\bmod 2))\cdot 5^m$ is squarefree. -/
+@[category research open, AMS 11]
 theorem mathoverflow_300576 :
     ∀ n : ℕ, 7 < n → ∃ p k m : ℕ, p.Prime ∧ Odd p ∧
       Squarefree (2 ^ k + (1 + n % 2) * 5 ^ m) ∧
