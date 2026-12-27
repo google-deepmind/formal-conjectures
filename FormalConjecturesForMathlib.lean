@@ -192,6 +192,7 @@ public import FormalConjecturesForMathlib.Geometry.Metric
 public import FormalConjecturesForMathlib.Geometry.OrdinaryLines
 public import FormalConjecturesForMathlib.Geometry.«2d»
 public import FormalConjecturesForMathlib.Geometry.«3d»
+public import FormalConjecturesForMathlib.GroupTheory.ConjugacyClassSizes
 public import FormalConjecturesForMathlib.GroupTheory.DerivedLength
 public import FormalConjecturesForMathlib.GroupTheory.ElementOrders
 public import FormalConjecturesForMathlib.GroupTheory.GroupAction.InvolutionFixedPoints

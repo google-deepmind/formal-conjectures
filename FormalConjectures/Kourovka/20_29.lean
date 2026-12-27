@@ -29,9 +29,7 @@ by I. B. Gorshkov
 
 namespace Kourovka.«20.29»
 
-/-- The set $\operatorname{cs}(G)$ of sizes of the conjugacy classes of $G$. -/
-noncomputable def conjClassSizes (G : Type) [Group G] : Set ℕ :=
-  {n | ∃ g : G, n = Nat.card (ConjClasses.mk g).carrier}
+open Group (conjClassSizes)
 
 /-- The conjugacy class of a central element is a singleton, so it has size $1$. -/
 @[category API, AMS 20]
@@ -70,7 +68,7 @@ Let $S$ be a non-abelian finite simple group. Is it true that for any $n \in \ma
 set of class sizes of a centreless finite group $G$ is the same as the set of class sizes of the
 direct power $S^n$, then $G \cong S^n$?
 
-This is proved for $S = \operatorname{Alt}_{25}$ in (J. Algebra Appl., 21, no. 11 (2022),
+This is proved for $S = \operatorname{Alt}_5$ and $n = 2$ in (J. Algebra Appl., 21, no. 11 (2022),
 Article ID 2250226, 8 p.).
 -/
 @[category research open, question, AMS 20]
