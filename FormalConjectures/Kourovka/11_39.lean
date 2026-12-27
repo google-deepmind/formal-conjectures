@@ -43,7 +43,7 @@ induces an anti-automorphism.
 
 @[expose] public section
 
-namespace NoetherianIntegralGroupRing
+namespace Kourovka.«11.39»
 
 /-- A group is polycyclic if it has a finite subnormal series with cyclic factors. -/
 def IsPolycyclic (G : Type*) [Group G] : Prop :=
@@ -119,4 +119,4 @@ theorem kourovka_11_39 :
       ¬ IsAlmostPolycyclic G ∧ IsNoetherianRing (IntegralGroupRing G) := by
   sorry
 
-end NoetherianIntegralGroupRing
+end Kourovka.«11.39»
