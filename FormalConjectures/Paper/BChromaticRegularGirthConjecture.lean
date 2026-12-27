@@ -55,12 +55,12 @@ def IsBColoring {V : Type*} (G : SimpleGraph V) {k : ℕ} (c : V → Fin k) : Pr
 /--
 **The b-chromatic conjecture for regular graphs of girth at least five.**
 
-Every $d$-regular graph of girth at least $5$ that is not the Petersen graph has a b-coloring
+Every nonempty $d$-regular graph of girth at least $5$ that is not the Petersen graph has a b-coloring
 with $d + 1$ colors (equivalently, has b-chromatic number $d + 1$).
 -/
 @[category research open, AMS 5]
 theorem b_chromatic_regular_girth_conjecture :
-    ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (d : ℕ),
+    ∀ {V : Type} [Fintype V] [Nonempty V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (d : ℕ),
       G.IsRegularOfDegree d → 5 ≤ G.egirth → IsEmpty (G ≃g petersenGraph) →
       ∃ c : V → Fin (d + 1), IsBColoring G c := by
   sorry
