@@ -39,7 +39,7 @@ infinitely generated exactly when $X$ is infinite.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_16_90.parts.i :
-    ∀ (X : Type) (_ : Infinite X),
+    ∀ (X : Type*) (_ : Infinite X),
       ∃ φ : MulAut (FreeGroup X), Subgroup.normalClosure {φ} = ⊤ := by
   sorry
 
@@ -47,12 +47,12 @@ theorem kourovka_16_90.parts.i :
 Is the automorphism group of every infinitely generated free group the normal closure of some
 involution?
 
-For free groups of finite rank, Bridson and Vogtmann showed that the automorphism group is the
-normal closure of an involution permuting a basis.
+For free groups of finite rank $n \geqslant 3$, Bridson and Vogtmann showed that the automorphism
+group is the normal closure of an involution permuting a basis.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_16_90.parts.ii :
-    ∀ (X : Type) (_ : Infinite X),
+    ∀ (X : Type*) (_ : Infinite X),
       ∃ φ : MulAut (FreeGroup X), orderOf φ = 2 ∧ Subgroup.normalClosure {φ} = ⊤ := by
   sorry
 
