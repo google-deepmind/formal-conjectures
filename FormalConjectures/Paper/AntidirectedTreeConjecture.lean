@@ -25,13 +25,14 @@ outdegree $0$; equivalently, the vertices alternate between sources and sinks al
 
 Addario-Berry, Havet, Linhares Sales, Reed and Thomassé conjectured in 2013 that every digraph
 $D$ with $|A(D)| > (k - 2)\,|V(D)|$ contains every antidirected tree of order $k$ as a subgraph.
-The bound is best possible: orientations of complete bipartite graphs with one side of size
-$k - 2$ can have $(k - 2)n$ arcs while containing no copy of a sufficiently large antidirected
-star. The conjecture is a directed analogue of the Erdős–Sós conjecture. It is known for
+The bound is best possible: the complete symmetric digraph on $k - 1$ vertices has
+$(k - 1)(k - 2)$ arcs, but has too few vertices to contain any tree of order $k$. The conjecture is a directed analogue of the Erdős–Sós conjecture. It is known for
 caterpillars and for digraphs avoiding certain orientations of $K_{2,t}$, and asymptotically in
 the dense regime for trees of bounded maximum degree.
 
 *References:*
+* [AHLRT13] Addario-Berry, L., Havet, F., Linhares Sales, C., Reed, B. and Thomassé, S.
+  ["Oriented trees in digraphs"](https://problab.ca/louigi/papers/ortree04.pdf), Conjecture 2.
 * [Open Problem Garden] *Antidirected trees in digraphs*.
   [openproblemgarden.org](https://www.openproblemgarden.org/op/antidirected_trees_in_digraphs)
 * [ST24] Stein, M. and Trujillo-Negrete, A. (2024). "Antidirected trees in dense digraphs."
@@ -46,16 +47,10 @@ open SimpleGraph
 
 namespace AntidirectedTreeConjecture
 
-/-- The **underlying undirected simple graph** of a digraph `D` (loops ignored). -/
-def underlyingGraph {V : Type*} (D : Digraph V) : SimpleGraph V where
-  Adj u v := u ≠ v ∧ (D.Adj u v ∨ D.Adj v u)
-  symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩
-  loopless := ⟨fun _ h => h.1 rfl⟩
-
 /-- An **antidirected tree**: the underlying graph is a tree, and every vertex has indegree
 $0$ or outdegree $0$ in `D`. -/
 def IsAntidirectedTree {V : Type*} (D : Digraph V) : Prop :=
-  (underlyingGraph D).IsTree ∧ ∀ v, (∀ u, ¬ D.Adj u v) ∨ (∀ w, ¬ D.Adj v w)
+  D.toSimpleGraphInclusive.IsTree ∧ ∀ v, (∀ u, ¬ D.Adj u v) ∨ (∀ w, ¬ D.Adj v w)
 
 /-- The digraph `T` **embeds** in `D`: there is an injective map sending arcs of `T` to arcs
 of `D`. -/
