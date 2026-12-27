@@ -29,8 +29,9 @@ edges of $K_{50}$ can be partitioned into seven copies of the Hoffman–Singleto
 copies and showed that any seven-copy decomposition has trivial colour-preserving
 automorphism group. MathWorld still records the seven-copy decomposition as unsolved.
 
-The graph is defined by Robertson's construction: ten $5$-cycles $P_j$ and $Q_k$, with
-vertex $i$ of $P_j$ adjacent to vertex $i + jk \pmod 5$ of $Q_k$.
+The graph is defined by Robertson's pentagon–pentagram construction: five pentagons $P_j$,
+five pentagrams $Q_k$ (joining every second vertex), with vertex $i$ of $P_j$ adjacent to
+vertex $i + jk \pmod 5$ of $Q_k$.
 
 *References:*
 - [West, Hoffman–Singleton Decomposition of $K_{50}$](https://dwest.web.illinois.edu/openp/hoffsing.html)
@@ -47,21 +48,24 @@ namespace HoffmanSingletonPacking
 open Finset SimpleGraph
 
 /-- Vertices of Robertson's construction. The first coordinate is the side: `0` for the
-pentagons $P_j$ and `1` for the pentagons $Q_k$. The second coordinate is the cycle index
+pentagons $P_j$ and `1` for the pentagrams $Q_k$. The second coordinate is the cycle index
 and the third is the position on that cycle. -/
 abbrev HSVertex := Fin 2 × Fin 5 × Fin 5
 
-/-- Adjacency in Robertson's construction. Same-side vertices are adjacent when they lie on
-the same pentagon and occupy consecutive positions. A $P$-vertex $(0,j,i)$ is adjacent to
-the $Q$-vertex $(1,k,i + jk)$. -/
+/-- Adjacency in Robertson's pentagon–pentagram construction. Two $P$-vertices are adjacent
+when they lie on the same pentagon $P_j$ and occupy consecutive positions (step $±1$).
+Two $Q$-vertices are adjacent when they lie on the same pentagram $Q_k$ and occupy
+positions two apart (step $±2$). A $P$-vertex $(0,j,i)$ is adjacent to the $Q$-vertex
+$(1,k,i + jk)$. -/
 def hsAdj (u v : HSVertex) : Prop :=
-  (u.1 = v.1 ∧ u.2.1 = v.2.1 ∧ (v.2.2 = u.2.2 + 1 ∨ u.2.2 = v.2.2 + 1)) ∨
+  (u.1 = 0 ∧ v.1 = 0 ∧ u.2.1 = v.2.1 ∧ (v.2.2 = u.2.2 + 1 ∨ u.2.2 = v.2.2 + 1)) ∨
+    (u.1 = 1 ∧ v.1 = 1 ∧ u.2.1 = v.2.1 ∧ (v.2.2 = u.2.2 + 2 ∨ u.2.2 = v.2.2 + 2)) ∨
     (u.1 = 0 ∧ v.1 = 1 ∧ v.2.2 = u.2.2 + u.2.1 * v.2.1) ∨
     (v.1 = 0 ∧ u.1 = 1 ∧ u.2.2 = v.2.2 + v.2.1 * u.2.1)
 
-instance : DecidableRel hsAdj := fun _ _ => inferInstanceAs (Decidable (_ ∨ _ ∨ _))
+instance : DecidableRel hsAdj := fun _ _ => inferInstanceAs (Decidable (_ ∨ _ ∨ _ ∨ _))
 
-/-- The Hoffman–Singleton graph, via Robertson's ten-pentagon construction. -/
+/-- The Hoffman–Singleton graph, via Robertson's pentagon–pentagram construction. -/
 def hoffmanSingleton : SimpleGraph HSVertex :=
   .fromRel hsAdj
 
@@ -72,9 +76,10 @@ instance : DecidableRel hoffmanSingleton.Adj :=
 def pNeighbors (j i : Fin 5) : Finset HSVertex :=
   {(0, j, i + 1), (0, j, i - 1)} ∪ univ.image fun k : Fin 5 => ((1, k, i + j * k) : HSVertex)
 
-/-- Neighbours of the $Q$-vertex $(1,k,m)$. -/
+/-- Neighbours of the $Q$-vertex $(1,k,m)$: the two vertices at step $±2$ on its
+pentagram $Q_k$, and one vertex on each pentagon $P_j$. -/
 def qNeighbors (k m : Fin 5) : Finset HSVertex :=
-  {(1, k, m + 1), (1, k, m - 1)} ∪ univ.image fun j : Fin 5 => ((0, j, m - j * k) : HSVertex)
+  {(1, k, m + 2), (1, k, m - 2)} ∪ univ.image fun j : Fin 5 => ((0, j, m - j * k) : HSVertex)
 
 /-- An edge decomposition of $K_{50}$ into seven copies of the Hoffman–Singleton graph:
 seven permutations of the vertices produce pairwise edge-disjoint spanning copies whose
@@ -86,7 +91,7 @@ def IsHoffmanSingletonDecomposition : Prop :=
         (hoffmanSingleton.map (f b).toEmbedding).edgeSet) ∧
     ⨆ a, hoffmanSingleton.map (f a).toEmbedding = (⊤ : SimpleGraph HSVertex)
 
-/-! ### Sanity checks -/
+/- ### Sanity checks -/
 
 /-- Robertson's construction has $50$ vertices. -/
 @[category API, AMS 5]
@@ -101,26 +106,42 @@ private lemma add_one_ne_self (i : Fin 5) : i + 1 ≠ i := by
   exact absurd this (by decide)
 
 @[category API, AMS 5]
+private lemma add_two_ne_self (i : Fin 5) : i + 2 ≠ i := by
+  intro h
+  have : (2 : Fin 5) = 0 := by
+    simpa using congrArg (· - i) h
+  exact absurd this (by decide)
+
+@[category API, AMS 5]
 private lemma add_one_ne_sub_one (i : Fin 5) : i + 1 ≠ i - 1 := by
   have : ∀ i : Fin 5, i + 1 ≠ i - 1 := by decide
   exact this i
 
 @[category API, AMS 5]
+private lemma add_two_ne_sub_two (i : Fin 5) : i + 2 ≠ i - 2 := by
+  have : ∀ i : Fin 5, i + 2 ≠ i - 2 := by decide
+  exact this i
+
+@[category API, AMS 5]
 private lemma hsAdj_irrefl (u : HSVertex) : ¬ hsAdj u u := by
   intro h
-  rcases h with h | h | h
-  · rcases h.2.2 with h1 | h1
+  rcases h with h | h | h | h
+  · rcases h.2.2.2 with h1 | h1
     · exact add_one_ne_self u.2.2 h1.symm
     · exact add_one_ne_self u.2.2 h1.symm
+  · rcases h.2.2.2 with h1 | h1
+    · exact add_two_ne_self u.2.2 h1.symm
+    · exact add_two_ne_self u.2.2 h1.symm
   · exact absurd (h.1.symm.trans h.2.1) (by decide)
   · exact absurd (h.1.symm.trans h.2.1) (by decide)
 
 @[category API, AMS 5]
 private lemma hsAdj_symm {u v : HSVertex} (h : hsAdj u v) : hsAdj v u := by
-  rcases h with h | h | h
-  · exact Or.inl ⟨h.1.symm, h.2.1.symm, h.2.2.symm⟩
-  · exact Or.inr (Or.inr ⟨h.1, h.2.1, h.2.2⟩)
-  · exact Or.inr (Or.inl ⟨h.1, h.2.1, h.2.2⟩)
+  rcases h with h | h | h | h
+  · exact Or.inl ⟨h.2.1, h.1, h.2.2.1.symm, h.2.2.2.symm⟩
+  · exact Or.inr (Or.inl ⟨h.2.1, h.1, h.2.2.1.symm, h.2.2.2.symm⟩)
+  · exact Or.inr (Or.inr (Or.inr ⟨h.1, h.2.1, h.2.2⟩))
+  · exact Or.inr (Or.inr (Or.inl ⟨h.1, h.2.1, h.2.2⟩))
 
 /-- `fromRel` does not change Robertson's adjacency relation. -/
 @[category API, AMS 5]
@@ -138,10 +159,10 @@ private lemma adj_p_iff (j i : Fin 5) (v : HSVertex) :
     hsAdj (0, j, i) v ↔ v ∈ pNeighbors j i := by
   constructor
   · intro h
-    rcases h with h | h | h
-    · have hv0 : v.1 = 0 := h.1.symm
-      have hcycle : v.2.1 = j := h.2.1.symm
-      rcases h.2.2 with hpos | hpos
+    rcases h with h | h | h | h
+    · have hv0 : v.1 = 0 := h.2.1
+      have hcycle : v.2.1 = j := h.2.2.1.symm
+      rcases h.2.2.2 with hpos | hpos
       · refine mem_union_left _ ?_
         simp only [mem_insert, mem_singleton]
         left
@@ -155,6 +176,7 @@ private lemma adj_p_iff (j i : Fin 5) (v : HSVertex) :
             v.2.2 = v.2.2 + 1 - 1 := by simp
             _ = i - 1 := by rw [← hpos]
         simp [hv]
+    · exact absurd h.1 (by decide +revert)
     · refine mem_union_right _ ?_
       refine mem_image.2 ⟨v.2.1, mem_univ _, ?_⟩
       refine Prod.ext h.2.1.symm (Prod.ext rfl ?_)
@@ -164,20 +186,21 @@ private lemma adj_p_iff (j i : Fin 5) (v : HSVertex) :
     simp only [pNeighbors, mem_union, mem_insert, mem_singleton, mem_image, mem_univ,
       true_and] at hv
     rcases hv with (rfl | rfl) | ⟨k, rfl⟩
-    · exact Or.inl ⟨rfl, rfl, Or.inl rfl⟩
-    · refine Or.inl ⟨rfl, rfl, Or.inr ?_⟩
+    · exact Or.inl ⟨rfl, rfl, rfl, Or.inl rfl⟩
+    · refine Or.inl ⟨rfl, rfl, rfl, Or.inr ?_⟩
       simp [sub_eq_add_neg, add_assoc]
-    · exact Or.inr (Or.inl ⟨rfl, rfl, rfl⟩)
+    · exact Or.inr (Or.inr (Or.inl ⟨rfl, rfl, rfl⟩))
 
 @[category API, AMS 5]
 private lemma adj_q_iff (k m : Fin 5) (v : HSVertex) :
     hsAdj (1, k, m) v ↔ v ∈ qNeighbors k m := by
   constructor
   · intro h
-    rcases h with h | h | h
-    · have hv1 : v.1 = 1 := h.1.symm
-      have hcycle : v.2.1 = k := h.2.1.symm
-      rcases h.2.2 with hpos | hpos
+    rcases h with h | h | h | h
+    · exact absurd h.1 (by decide +revert)
+    · have hv1 : v.1 = 1 := h.2.1
+      have hcycle : v.2.1 = k := h.2.2.1.symm
+      rcases h.2.2.2 with hpos | hpos
       · refine mem_union_left _ ?_
         simp only [mem_insert, mem_singleton]
         left
@@ -185,11 +208,11 @@ private lemma adj_q_iff (k m : Fin 5) (v : HSVertex) :
       · refine mem_union_left _ ?_
         simp only [mem_insert, mem_singleton]
         right
-        have hv : v = ((1, k, m - 1) : HSVertex) := by
+        have hv : v = ((1, k, m - 2) : HSVertex) := by
           refine Prod.ext hv1 (Prod.ext hcycle ?_)
           calc
-            v.2.2 = v.2.2 + 1 - 1 := by simp
-            _ = m - 1 := by rw [← hpos]
+            v.2.2 = v.2.2 + 2 - 2 := by simp
+            _ = m - 2 := by rw [← hpos]
         simp [hv]
     · exact absurd (show (1 : Fin 2) = 0 from h.1) (by decide)
     · refine mem_union_right _ ?_
@@ -201,10 +224,10 @@ private lemma adj_q_iff (k m : Fin 5) (v : HSVertex) :
     simp only [qNeighbors, mem_union, mem_insert, mem_singleton, mem_image, mem_univ,
       true_and] at hv
     rcases hv with (rfl | rfl) | ⟨j, rfl⟩
-    · exact Or.inl ⟨rfl, rfl, Or.inl rfl⟩
-    · refine Or.inl ⟨rfl, rfl, Or.inr ?_⟩
+    · exact Or.inr (Or.inl ⟨rfl, rfl, rfl, Or.inl rfl⟩)
+    · refine Or.inr (Or.inl ⟨rfl, rfl, rfl, Or.inr ?_⟩)
       simp [sub_eq_add_neg, add_assoc]
-    · refine Or.inr (Or.inr ⟨rfl, rfl, ?_⟩)
+    · refine Or.inr (Or.inr (Or.inr ⟨rfl, rfl, ?_⟩))
       simp [sub_add_cancel]
 
 @[category API, AMS 5]
@@ -232,17 +255,17 @@ private lemma pNeighbors_card (j i : Fin 5) : (pNeighbors j i).card = 7 := by
 @[category API, AMS 5]
 private lemma qNeighbors_card (k m : Fin 5) : (qNeighbors k m).card = 7 := by
   have hdisj :
-      Disjoint ({(1, k, m + 1), (1, k, m - 1)} : Finset HSVertex)
+      Disjoint ({(1, k, m + 2), (1, k, m - 2)} : Finset HSVertex)
         (univ.image fun j : Fin 5 => ((0, j, m - j * k) : HSVertex)) := by
     refine disjoint_left.2 ?_
     intro x hx hx'
     simp only [mem_insert, mem_singleton] at hx
     obtain ⟨j, -, rfl⟩ := mem_image.1 hx'
     rcases hx with h | h <;> cases h
-  have htwo : ({(1, k, m + 1), (1, k, m - 1)} : Finset HSVertex).card = 2 := by
+  have htwo : ({(1, k, m + 2), (1, k, m - 2)} : Finset HSVertex).card = 2 := by
     refine card_pair ?_
     intro h
-    exact add_one_ne_sub_one m (congrArg (fun x : HSVertex => x.2.2) h)
+    exact add_two_ne_sub_two m (congrArg (fun x : HSVertex => x.2.2) h)
   have himage :
       (univ.image fun j : Fin 5 => ((0, j, m - j * k) : HSVertex)).card = 5 := by
     rw [card_image_of_injective]
