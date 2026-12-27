@@ -51,7 +51,7 @@ variable {V E : Type*} [Fintype V] [Fintype E]
 and `E` that is `r`-regular and in which every odd vertex set has cut size at least `r`. -/
 def IsRGraph (G : Graph V E) (r : ℕ) : Prop :=
   G.IsFullLoopless ∧ (∀ v, G.degree v = r) ∧
-    ∀ X : Finset V, Odd X.card → r ≤ (G.cutEdges X).card
+    ∀ X : Finset V, Odd X.card → r ≤ (G.edgeCut (X : Set V)).ncard
 
 open scoped Classical in
 /-- `G` has `k` perfect matchings covering every edge exactly twice. -/
@@ -80,14 +80,12 @@ theorem isRGraph_even_card {G : Graph V E} {r : ℕ} (hr : 1 ≤ r) (hG : IsRGra
   classical
   rw [← Nat.not_odd_iff_even]
   intro hodd
-  have hcut : r ≤ (G.cutEdges univ).card := hG.2.2 univ (by simpa using hodd)
-  have hempty : G.cutEdges univ = ∅ := by
+  have hcut : r ≤ (G.edgeCut ((univ : Finset V) : Set V)).ncard :=
+    hG.2.2 univ (by simpa using hodd)
+  have hempty : G.edgeCut ((univ : Finset V) : Set V) = ∅ := by
     ext e
-    simp only [Graph.cutEdges, Graph.IsCutEdge, mem_filter, mem_univ, true_and, notMem_empty,
-      iff_false]
-    rintro ⟨_, v, hv, _⟩
-    exact hv trivial
-  simp [hempty] at hcut
+    simp [Graph.mem_edgeCut_iff]
+  rw [hempty, Set.ncard_empty] at hcut
   omega
 
 /-- The loopless multigraph with two vertices and `r` parallel edges. -/
@@ -130,14 +128,14 @@ theorem twoVertex_isRGraph (r : ℕ) : IsRGraph (twoVertex r) r := by
       have hne : X.card ≠ 2 := fun h => (Nat.not_even_iff_odd.mpr hodd) (by simp [h])
       omega
     obtain ⟨v, rfl⟩ := card_eq_one.mp hcard
-    have hcut : (twoVertex r).cutEdges {v} = univ := by
-      apply eq_univ_of_forall
+    have hcut : (twoVertex r).edgeCut (({v} : Finset (Fin 2)) : Set (Fin 2)) = Set.univ := by
+      apply Set.eq_univ_of_forall
       intro e
-      refine mem_filter.mpr ⟨mem_univ e, ⟨v, mem_singleton_self v, twoVertex_inc r e v⟩, ?_⟩
+      rw [Graph.mem_edgeCut_iff]
       fin_cases v
-      · exact ⟨1, by simp, twoVertex_inc r e 1⟩
-      · exact ⟨0, by simp, twoVertex_inc r e 0⟩
-    simp [hcut]
+      · exact ⟨0, 1, Or.inl ⟨rfl, rfl⟩, by simp, by simp⟩
+      · exact ⟨1, 0, Or.inr ⟨rfl, rfl⟩, by simp, by simp⟩
+    rw [hcut, Set.ncard_univ, Nat.card_fin]
 
 /-- The two-vertex `r`-graph has a double cover by `2r` perfect matchings. -/
 @[category test, AMS 5]
