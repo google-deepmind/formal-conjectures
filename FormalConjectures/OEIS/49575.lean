@@ -29,6 +29,7 @@ that infinitely many values of $p(n)$ are prime, but this is not known.
 
 *References:*
 - [A049575](https://oeis.org/A049575)
+- [A257662](https://oeis.org/A257662)
 - [A000041](https://oeis.org/A000041)
 -/
 
@@ -38,19 +39,36 @@ namespace OeisA49575
 
 open Nat
 
-/-- $p(2) = 2$ is prime. -/
+/-- The values $p(0) = 1$ and $p(1) = 1$ are not prime, so they are excluded. -/
 @[category test, AMS 11]
-theorem partitionNumber_two_prime : (partitionNumber 2).Prime := by
+theorem partitionNumber_zero_one_excluded :
+    ¬ (partitionNumber 0).Prime ∧ ¬ (partitionNumber 1).Prime := by
+  rw [partitionNumber_zero, partitionNumber_one]
+  norm_num
+
+/-- $p(2) = 2$. -/
+@[category test, AMS 11]
+theorem partitionNumber_two_eq : partitionNumber 2 = 2 := by
   decide +native
 
-/-- $p(4) = 5$ is prime. -/
+/-- $p(3) = 3$. -/
 @[category test, AMS 11]
-theorem partitionNumber_four_prime : (partitionNumber 4).Prime := by
+theorem partitionNumber_three_eq : partitionNumber 3 = 3 := by
   decide +native
 
-/-- $p(6) = 11$ is prime. -/
+/-- $p(4) = 5$. -/
 @[category test, AMS 11]
-theorem partitionNumber_six_prime : (partitionNumber 6).Prime := by
+theorem partitionNumber_four_eq : partitionNumber 4 = 5 := by
+  decide +native
+
+/-- $p(5) = 7$. -/
+@[category test, AMS 11]
+theorem partitionNumber_five_eq : partitionNumber 5 = 7 := by
+  decide +native
+
+/-- $p(6) = 11$. -/
+@[category test, AMS 11]
+theorem partitionNumber_six_eq : partitionNumber 6 = 11 := by
   decide +native
 
 /-- $p(7) = 15$ is not prime. -/
@@ -60,6 +78,7 @@ theorem partitionNumber_seven_not_prime : ¬ (partitionNumber 7).Prime := by
 
 /--
 Conjecture: infinitely many values of the partition function $p(n)$ are prime.
+See [OEIS A257662](https://oeis.org/A257662), which records this infinitude conjecture.
 -/
 @[category research open, AMS 11]
 theorem conjecture : Set.Infinite {n : ℕ | (partitionNumber n).Prime} := by
