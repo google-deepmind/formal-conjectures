@@ -28,7 +28,7 @@ where $r_{ij}$ is the distance between electrons $i$ and $j$.
 The minimum is known exactly only for a handful of values of $n$: the trivial case $n = 1$ (energy
 $0$), $n = 2$ (antipodal points), $n = 3$ (equilateral triangle on a great circle), $n = 4$
 (regular tetrahedron), $n = 5$ (triangular bipyramid), $n = 6$ (regular octahedron), $n = 8$
-(square antiprism) and $n = 12$ (regular icosahedron). For every other $n$ the minimum is open.
+(square antiprism) and $n = 12$ (regular icosahedron).
 
 *References:*
 - [Wikipedia: Thomson problem](https://en.wikipedia.org/wiki/Thomson_problem)
@@ -65,13 +65,29 @@ theorem thomson_problem (n : ℕ) (hn : 1 ≤ n) :
     thomsonEnergy n = thomson_problem.answer n := by
   sorry
 
-/-- For $n = 2$, the minimal Coulomb energy is $1/2$, attained by antipodal points. -/
+/-- The answer to the configuration form of the Thomson problem. -/
+def thomson_configuration.answer : ℕ → Finset ℝ³ := sorry
+
+/--
+**The Thomson problem (minimizing configuration).** For each $n \geq 1$, give a configuration of
+$n$ points on the unit sphere whose Coulomb energy is minimal.
+-/
+@[category research open, AMS 52]
+theorem thomson_configuration (n : ℕ) (hn : 1 ≤ n) :
+    (thomson_configuration.answer n).card = n ∧
+      (∀ p ∈ thomson_configuration.answer n, ‖p‖ = 1) ∧
+      coulombEnergy (thomson_configuration.answer n) = thomsonEnergy n := by
+  sorry
+
+/-- For $n = 2$, the minimal Coulomb energy is $1/2$, attained by antipodal points.
+See [Wikipedia, Known exact solutions](https://en.wikipedia.org/wiki/Thomson_problem#Known_exact_solutions). -/
 @[category research solved, AMS 52]
 theorem thomsonEnergy_two : thomsonEnergy 2 = 1 / 2 := by
   sorry
 
 /-- For $n = 3$, the minimal Coulomb energy is $\sqrt{3}$, attained by an equilateral triangle on a
-great circle. -/
+great circle.
+See [Wikipedia, Known exact solutions](https://en.wikipedia.org/wiki/Thomson_problem#Known_exact_solutions). -/
 @[category research solved, AMS 52]
 theorem thomsonEnergy_three : thomsonEnergy 3 = Real.sqrt 3 := by
   sorry
