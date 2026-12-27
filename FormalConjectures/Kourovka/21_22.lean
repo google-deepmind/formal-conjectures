@@ -120,11 +120,18 @@ def IsHopfian (G : Type*) [Group G] : Prop :=
 /--
 (H. Bradford, F. Fournier-Facio). Is the restricted wreath product $G \wr H$ of two finitely
 generated Hopfian groups $G$ and $H$ Hopfian?
+
+The answer is negative. [Bradford–Fournier-Facio, Theorem
+4.11](https://arxiv.org/pdf/2211.01510#page=22) shows that the abelian-base case is equivalent to
+Kaplansky's direct-finiteness conjecture, and the characteristic-two case of the [Mghirbi–Douglas
+Main Theorem](https://arxiv.org/abs/2611.04599) refutes that conjecture. Since finitely generated
+abelian groups are Hopfian, this refutes the universal statement, which is recorded here in negated
+form.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_21_22 :
-    ∀ (G H : Type) (_ : Group G) (_ : Group H), Group.FG G → Group.FG H →
-      IsHopfian G → IsHopfian H → IsHopfian (RestrictedWreathProduct G H) := by
+    ¬ (∀ (G H : Type) (_ : Group G) (_ : Group H), Group.FG G → Group.FG H →
+        IsHopfian G → IsHopfian H → IsHopfian (RestrictedWreathProduct G H)) := by
   sorry
 
 /-- The trivial group is Hopfian. -/
