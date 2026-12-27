@@ -49,12 +49,6 @@ noncomputable def trivialZGModule (H : Type) [Group H] : ZGModule H where
   addCommGroup := inferInstance
   module := Module.compHom ℤ (augmentation H)
 
-/-- A group $H$ is *finitely presented* if it is isomorphic to a group with finitely many
-generators and finitely many relators. -/
-def IsFinitelyPresented (H : Type) [Group H] : Prop :=
-  ∃ (m : ℕ) (R : Finset (FreeGroup (Fin m))),
-    Nonempty (H ≃* PresentedGroup (R : Set (FreeGroup (Fin m))))
-
 /-- Type $\mathrm{FP}_n$ for a group $H$: the trivial $\mathbb{Z}[H]$-module $\mathbb{Z}$
 admits a partial resolution of length $n$ by finitely generated projective
 $\mathbb{Z}[H]$-modules. -/
@@ -78,7 +72,7 @@ def HasTypeF (n : ℕ) (H : Type) [Group H] : Prop :=
   match n with
   | 0 => True
   | 1 => Group.FG H
-  | k + 2 => IsFinitelyPresented H ∧ HasTypeFP (k + 2) H
+  | k + 2 => Group.IsFinitelyPresented H ∧ HasTypeFP (k + 2) H
 
 /-- Type $F_\infty$ for a group $H$: $H$ is of type $F_n$ for every $n \in \mathbb{N}$. -/
 def HasTypeFInfty (H : Type) [Group H] : Prop :=
@@ -88,7 +82,7 @@ def HasTypeFInfty (H : Type) [Group H] : Prop :=
 For $n \ge 3$, does every group of type $F_{n-1}$ embed as a subgroup of a group of
 type $F_n$?
 -/
-@[category research open, AMS 20 55]
+@[category research open, question, AMS 20 55]
 theorem kourovka_21_146 :
     ∀ (n : ℕ), 3 ≤ n →
       ∀ (G : Type) [Group G], HasTypeF (n - 1) G →
@@ -100,7 +94,7 @@ theorem kourovka_21_146 :
 Stronger form of Problem 21.146: for $n \ge 3$, does every group of type $F_{n-1}$
 embed as a subgroup of a group of type $F_\infty$?
 -/
-@[category research open, AMS 20 55]
+@[category research open, question, AMS 20 55]
 theorem kourovka_21_146_finfty :
     ∀ (n : ℕ), 3 ≤ n →
       ∀ (G : Type) [Group G], HasTypeF (n - 1) G →
