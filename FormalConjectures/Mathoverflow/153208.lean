@@ -25,10 +25,6 @@ For $n \geq 5$, let $\mathcal{P}_n$ be the set of isomorphism classes of simple 
 vertices, ordered by $G \le H$ if and only if $G$ is isomorphic to a (not necessarily induced)
 subgraph of $H$. This file asks whether $\mathcal{P}_n$ has no nontrivial automorphism.
 
-The question notes that this would follow from the set form of the edge reconstruction
-conjecture, since an automorphism is determined by where it sends the classes covered by the
-top element, which are the edge-deleted subgraphs of the complete graph.
-
 *References:*
 - [mathoverflow/153208](https://mathoverflow.net/questions/153208).
 -/
