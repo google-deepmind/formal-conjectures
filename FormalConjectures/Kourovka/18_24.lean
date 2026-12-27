@@ -48,8 +48,13 @@ Is there such a quasimorphism $\psi$, not necessarily homogeneous, with
 $D(\psi) = D(\varphi)/2$?
 
 The free group may have arbitrary rank.
+
+This was answered affirmatively by Theorem A of Danny Calegari's [*The Half-Defect
+Theorem*](https://hexagonmath.org/pdf/2612.06772v1#page=3), which gives a quasimorphism at bounded
+distance with defect exactly half the original defect for every group, including the free groups in
+this statement.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_18_24 :
     ∀ (X : Type) (φ : FreeGroup X → ℝ) (D : ℝ), HasDefect φ D → IsHomogeneous φ →
       ∃ ψ : FreeGroup X → ℝ,
