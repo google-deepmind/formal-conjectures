@@ -50,7 +50,10 @@ theorem cilleruelo_lcm_conjecture (f : ℤ[X]) (hf : Irreducible f) (hd : 2 < f.
       fun N : ℕ => ((f.natDegree : ℝ) - 1) * N * Real.log N := by
   sorry
 
-/-- Cilleruelo proved the conjecture for quadratic polynomials. -/
+/-- Cilleruelo proved this for irreducible quadratic polynomials
+([Theorem 1.1](https://arxiv.org/abs/1001.3438)):
+$\log \operatorname{lcm}(f(1), \dots, f(N)) = N \log N + BN + o(N)$.
+That estimate implies the stated asymptotic. -/
 @[category research solved, AMS 11]
 theorem cilleruelo_lcm_quadratic (f : ℤ[X]) (hf : Irreducible f) (hd : f.natDegree = 2) :
     (fun N : ℕ => Real.log (lcmValues f N)) ~[atTop]
