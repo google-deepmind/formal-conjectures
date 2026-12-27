@@ -30,12 +30,6 @@ by V. V. Belyaev
 
 namespace Kourovka.«15.22»
 
-/-- A permutation group is *barely transitive* if it is infinite and transitive and every proper
-subgroup has only finite orbits (Problem 15.20). -/
-def IsBarelyTransitive {Ω : Type*} (G : Subgroup (Equiv.Perm Ω)) : Prop :=
-  Infinite G ∧ MulAction.IsPretransitive G Ω ∧
-    ∀ H : Subgroup G, H ≠ ⊤ → ∀ x : Ω, (MulAction.orbit H x).Finite
-
 /-- A permutation group is *finitary* if each of its elements moves only finitely many points. -/
 def IsFinitary {Ω : Type*} (G : Subgroup (Equiv.Perm Ω)) : Prop :=
   ∀ g : G, {x : Ω | (g : Equiv.Perm Ω) x ≠ x}.Finite
