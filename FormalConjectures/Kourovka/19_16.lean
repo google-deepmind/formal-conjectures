@@ -28,11 +28,13 @@ and some dimension $d$.
 Hyperbolic free-by-cyclic groups are linear, because they are virtually special. Button showed
 that some free-by-cyclic groups, including Gersten's group, are not linear over any field of
 positive characteristic. Wise proved in 2026 that Gersten's group is linear in characteristic
-zero. Kudlińska and Valiunas, Mathematische Annalen 2025, still call the linearity of all
+zero; the embedding in Wise, *Linearity of tubular groups*, §3, gives linearity over
+$\mathbb{Q}(u)$ for that particular group. Kudlińska and Valiunas, Mathematische Annalen 2025, still call the linearity of all
 free-by-cyclic groups an important open question. The December 2026 Kourovka Notebook lists
 Problem 19.16 with no solution comment.
 
 *References:*
+- D. T. Wise, *Linearity of tubular groups*, 2026. arXiv:2610.12590, §3.
 - [DS04] C. Druţu and M. Sapir, *Non-linear residually finite groups*, 2004.
   arXiv:math/0405470.
 - [But17] J. O. Button, *Free by cyclic groups and linear groups with restricted unipotent
