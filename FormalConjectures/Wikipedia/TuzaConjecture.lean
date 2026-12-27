@@ -88,7 +88,8 @@ Haxell (1999): every finite graph satisfies $\tau(G) \le (66/23)\nu(G)$.
 
 *Reference:* [Ha99].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000175"]
 theorem tuza_conjecture.variants.haxell {V : Type} [Fintype V] (G : SimpleGraph V) :
     (triangleCoverNumber G : ℝ) ≤ 66 / 23 * trianglePackingNumber G := by
   sorry

@@ -72,7 +72,8 @@ theorem bondy_conjecture :
 The case $k = 1$ is Dirac's theorem. The condition reads $\delta(G) \geq n/2$, and no path in
 $G - V(C)$ can hold a vertex, so a longest cycle covers every vertex.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem bondy_conjecture.variants.one {G : SimpleGraph V} [DecidableRel G.Adj]
     (hG : IsKConnected G 1) (hd : ((Fintype.card V : ℝ)) / 2 ≤ G.minDegree)
     {a : V} (C : G.Walk a a) (hC : C.IsCycle) (hlong : C.length = G.circumference)
@@ -83,7 +84,8 @@ theorem bondy_conjecture.variants.one {G : SimpleGraph V} [DecidableRel G.Adj]
 /--
 The case $k = 2$ is the theorem of Nash-Williams.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem bondy_conjecture.variants.two {G : SimpleGraph V} [DecidableRel G.Adj]
     (hG : IsKConnected G 2) (hd : ((Fintype.card V : ℝ) + 2) / 3 ≤ G.minDegree)
     {a : V} (C : G.Walk a a) (hC : C.IsCycle) (hlong : C.length = G.circumference)

@@ -44,7 +44,8 @@ where $\gamma_t(T)$ is the total domination number, $C$ is the center of $T$, $L
 leaves, and $\mathrm{dist}_{\mathrm{avg}}(L)$ is the average of the positive distances
 $\mathrm{dist}(v, L)$ over the vertices $v$ of $T$.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000039"]
 theorem conjecture356 (T : SimpleGraph α) [DecidableRel T.Adj] (hT : T.IsTree)
     (hn : 2 < Fintype.card α) :
     let L : Set α := {v | T.degree v = 1}

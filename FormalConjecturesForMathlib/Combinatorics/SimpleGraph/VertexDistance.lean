@@ -175,6 +175,14 @@ noncomputable def distAvgSet (G : SimpleGraph α) (S : Set α) : ℝ :=
     (∑ p ∈ pairs, (G.dist p.1 p.2 : ℝ)) / (pairs.card : ℝ)
   else 0
 
+/-- The mean of the positive distances from vertices in `S` to vertices in `G`.
+Each ordered pair with its first vertex in `S` and positive distance contributes once.
+Returns zero if there are no such pairs. -/
+noncomputable def distAvgFromSet (G : SimpleGraph α) (S : Set α) : ℝ :=
+  open scoped Classical in
+  let pairs := (S.toFinset ×ˢ Finset.univ).filter (fun p => 0 < G.dist p.1 p.2)
+  (∑ p ∈ pairs, (G.dist p.1 p.2 : ℝ)) / pairs.card
+
 /-- The minimum, over vertices, of the sum of distances from that vertex to all vertices.
 Returns zero on an empty vertex type. -/
 noncomputable def minTotalDistance (G : SimpleGraph α) : ℕ :=

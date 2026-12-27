@@ -191,7 +191,8 @@ theorem brauer_kB_conjecture {G : Type} [Group G] [Fintype G]
 
 /-- **Brauer–Feit Bound** (1959): For any finite group $G$, prime $p$, $p$-block $B$ of $G$, and
 defect subgroup $D$ of $B$, $|B| \le \frac{1}{4}|D|^2 + 1$. Stated from Brauer and Feit (1959). -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000081&version=1"]
 theorem brauer_feit_quadratic_bound {G : Type} [Group G] [Fintype G]
     (p : ℕ) (P : Ideal AlgIntRing) (B : Finset (G → ℂ)) (D : Subgroup G)
     (hB : IsPBlock p P B) (hD : IsDefectGroup p P B D) :

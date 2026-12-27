@@ -58,6 +58,20 @@ theorem beal_conjecture.variants.eleven_eleven_five_residual (a b c : ℤ)
   sorry
 
 /--
+A solved variant of the Beal conjecture for the exponents (17, 17, 5): if $A, B, C$ are positive
+integers with $A^{17} + B^{17} = C^5$, then $A, B, C$ have a common divisor greater than $1$.
+
+The formal proof also excludes every primitive integer solution of $a^{17} + b^{17} = c^5$ with
+$abc \ne 0$. The unrefereed preprints of Mihăilescu [arXiv:2509.18275] and Zhou [arXiv:2510.05448]
+claim broader results covering this case.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000016"]
+theorem beal_conjecture.variants.seventeen_seventeen_five {A B C : ℕ} :
+    A ≠ 0 → B ≠ 0 → C ≠ 0 → A ^ 17 + B ^ 17 = C ^ 5 → 1 < Finset.gcd {A, B, C} id := by
+  sorry
+
+/--
 The Beal Conjecture implies Fermat's last theorem
 -/
 @[category textbook, AMS 11]

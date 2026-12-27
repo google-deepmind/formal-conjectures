@@ -21,7 +21,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import Mathlib.Data.ENat.Lattice
 public import Mathlib.Data.Multiset.Sort
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Card
 public import Mathlib.Order.CompletePartialOrder
 
@@ -30,6 +30,10 @@ public import Mathlib.Order.CompletePartialOrder
 namespace SimpleGraph
 
 variable {α : Type*} [Fintype α] [DecidableEq α]
+
+/-- The vertices of degree exactly `d`. -/
+def verticesOfDegree (G : SimpleGraph α) [DecidableRel G.Adj] (d : ℕ) : Set α :=
+  {v | G.degree v = d}
 
 /-- The average degree of `G`. -/
 noncomputable def averageDegree (G : SimpleGraph α) [DecidableRel G.Adj] : ℚ  :=

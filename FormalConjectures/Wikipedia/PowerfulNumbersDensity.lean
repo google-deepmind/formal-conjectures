@@ -60,7 +60,8 @@ Erdős and Szekeres [ES35] proved that the number of powerful integers up to $x$
 $$Q(x) = \frac{\zeta(3/2)}{\zeta(3)} x^{1/2} + O(x^{1/3}).$$
 In particular $Q(x) \sim \frac{\zeta(3/2)}{\zeta(3)} \sqrt{x}$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000054"]
 theorem asymptotic_erdos_szekeres :
     (fun x : ℝ => (Q x : ℝ) - A * x ^ ((1 : ℝ) / 2)) =O[atTop]
       fun x => x ^ ((1 : ℝ) / 3) := by
@@ -70,7 +71,8 @@ theorem asymptotic_erdos_szekeres :
 Bateman and Grosswald [BG58] proved the sharper asymptotic
 $$Q(x) = \frac{\zeta(3/2)}{\zeta(3)} x^{1/2} + \frac{\zeta(2/3)}{\zeta(2)} x^{1/3} + O(x^{1/6}).$$
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000054"]
 theorem asymptotic_bateman_grosswald :
     (fun x : ℝ => (Q x : ℝ) - A * x ^ ((1 : ℝ) / 2) - B * x ^ ((1 : ℝ) / 3)) =O[atTop]
       fun x => x ^ ((1 : ℝ) / 6) := by

@@ -66,7 +66,8 @@ theorem erdos_489 :
 
 /-- When $A = \{p^2 : p \textrm{ prime}\}$, $B$ is the set of squarefree numbers, and the
 existence of this limit was proved by Erdős. This is the $\alpha = 2$ case of Erdős Problem 145. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem erdos_489.variants.squarefree :
     ∃ L : ℝ, Tendsto
       (fun x : ℕ => GapSumSq {n | ∃ p, Nat.Prime p ∧ n = p ^ 2} x / (x : ℝ))

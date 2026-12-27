@@ -39,7 +39,9 @@ hypergraph with chromatic number $3$ there is a vertex contained in at least $(1
 This was solved by Erdős and Lovász [ErLo75], who proved in particular that there is a vertex
 contained in at least $\frac{2^{r-1}}{4r}$ many edges.
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000163"]
 theorem erdos_833 :
     ∃ c : ℝ, 0 < c ∧ ∀ r : ℕ, 2 ≤ r →
     ∀ (n : ℕ) (H : Finset (Finset (Fin n))),

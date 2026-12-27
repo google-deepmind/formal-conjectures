@@ -37,7 +37,6 @@ The set $\{k(m-k) : 1\leq k\leq m/2\}$, where `m / 2` is `ℕ` floor division.
 -/
 def A (m : ℕ) : Finset ℕ := (Finset.Icc 1 (m / 2)).image fun k => k * (m - k)
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Let $m,n\geq 1$. What is
 $$\# \{ k(m-k) : 1\leq k\leq m/2\} \cap \{ l(n-l) : 1\leq l\leq n/2\}?$$
@@ -49,10 +48,34 @@ $$\leq m^{O(1/\log\log m)},$$
 and that for any integer $s$ there exist infinitely many pairs $(m,n)$ such that the set in
 question has size $s$.
 -/
-@[category research solved, question, AMS 11, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/1d7b3f00780b85ed0462e79a1cd5650ee9055655/src/v4.29.1/ErdosProblems/Erdos443.lean"]
+@[category research solved, question, AMS 11]
 theorem erdos_443.parts.i :
     ∀ s : ℕ, ∃ m n : ℕ, n < m ∧ s ≤ (A n ∩ A m).card := by
-  sorry
+  intro s
+  let n := ((s + 8) * (s + 10)).factorial
+  have hn : 0 < n := Nat.factorial_pos _
+  have mem {a b t : ℕ} (ha : 0 < a) (hab : a ≤ b) (ht : a + b = t) : a * b ∈ A t :=
+    Finset.mem_image.mpr ⟨a, Finset.mem_Icc.mpr ⟨ha, by omega⟩, by simp [← ht]⟩
+  have H (i : Fin s) : ∃ p ∈ A n ∩ A (2 * n), 2 * n ^ 2 / p = i.val + 11 := by
+    obtain ⟨q, hq⟩ : (i.val + 8) * (i.val + 10) ∣ n :=
+      Nat.dvd_factorial (by positivity) (by have hi := i.isLt; gcongr)
+    have hqpos : 0 < q := by cases q <;> simp_all
+    have hq2 : 0 < q ^ 2 := by positivity
+    let k := i.val + 9
+    let x := (2 * i.val + 17) * q
+    let y := (i.val + 7) * q
+    have swap : y * (k * x) = x * (k * y) := by ac_rfl
+    refine ⟨x * (k * y), Finset.mem_inter.mpr ⟨mem ?_ ?_ ?_, swap ▸ mem ?_ ?_ ?_⟩,
+      Nat.div_eq_of_lt_le ?_ ?_⟩ <;>
+      simp only [x, y, k, hq] <;> ring_nf <;> omega
+  choose p hp decode using H
+  let f (i : Fin s) : ↥(A n ∩ A (2 * n)) := ⟨p i, hp i⟩
+  have hf : Function.Injective f := by
+    intro i j h
+    have hi := decode i
+    rw [show p i = p j from congrArg Subtype.val h, decode j] at hi
+    exact Fin.ext (Nat.add_right_cancel hi.symm)
+  exact ⟨2 * n, n, by omega, by simpa using Fintype.card_le_of_injective f hf⟩
 
 set_option linter.style.formal_proof_palomar false in
 /--
