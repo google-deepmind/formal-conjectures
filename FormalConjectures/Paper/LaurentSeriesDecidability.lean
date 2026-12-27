@@ -41,8 +41,8 @@ The language of rings is `FirstOrder.Language.ring`. Decidability of a theory is
   fields*, Algebra Number Theory **10** (2016), 665–683.
 - [Kuh01] F.-V. Kuhlmann, *Elementary properties of power series fields over finite fields*,
   J. Symbolic Logic **66** (2001), 771–791.
-- [Ans25] S. Anscombe, *Model theory of tame valued fields and beyond: recent developments and
-  open questions*, 2025. arXiv:2512.06386.
+- [Kuh25] F.-V. Kuhlmann, *Model theory of tame valued fields and beyond: recent developments and
+  open questions*, 2025. arXiv:2512.06386, §9, Open Problem 8.
 - [AF26] S. Anscombe and A. Fehm, *Existential fragments of theories of henselian valued fields*,
   2026. arXiv:2601.17395.
 -/
@@ -111,11 +111,12 @@ theorem mem_or_not_mem_firstOrderTheory (p : ℕ) [Fact p.Prime]
   @completeTheory.mem_or_not_mem Language.ring (LaurentSeriesFp p) (laurentRingStructure p) φ
 
 /--
-Is the first-order theory of $\mathbb{F}_p((t))$ in the language of rings decidable?
+Is the first-order theory of $\mathbb{F}_p((t))$ in the language of rings decidable for every
+prime $p$?
 -/
 @[category research open, question, AMS 3 11]
-theorem laurent_series_decidability (p : ℕ) [Fact p.Prime] :
-    (firstOrderTheory p).IsDecidable := by
+theorem laurent_series_decidability :
+    ∀ p : ℕ, ∀ _ : Fact p.Prime, (firstOrderTheory p).IsDecidable := by
   sorry
 
 end LaurentSeriesDecidability
