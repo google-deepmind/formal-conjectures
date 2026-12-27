@@ -99,7 +99,8 @@ theorem cubic_pathwidth.variants.upper_bound :
 For infinitely many $n$ there is a cubic graph on $n$ vertices with pathwidth at least
 $0.082n$ [FH06].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/MelQiao/lean-proofs/blob/ea0ab1ec82973075f0a8ec7293263f004931c799/CubicPathwidthLower/Solution.lean#L75"]
 theorem cubic_pathwidth.variants.lower_bound :
     ∃ᶠ n : ℕ in atTop, ∃ (G : SimpleGraph (Fin n)) (_ : DecidableRel G.Adj),
       G.IsRegularOfDegree 3 ∧ (0.082 : ℝ) * n ≤ pathwidth G := by
