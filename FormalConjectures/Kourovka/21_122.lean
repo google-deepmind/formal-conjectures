@@ -47,12 +47,17 @@ def IsProfiniteGroup (G : Type*) [Group G] [TopologicalSpace G] : Prop :=
 /--
 Let $w$ be a group word, and $G$ a profinite group. Is it true that the cardinality of the set
 of $w$-values in $G$ is either finite or at least continuum?
+
+The answer is negative: there is a
+[counterexample](https://nilradical.ai/results/kourovka-21-122/), a profinite group whose set of
+fourth powers is countably infinite. See also the
+[Lean formalization](https://github.com/alunik/kourovka-lean/blob/052b8f6d86626f152580e437ca15ba5ca5cd2004/Kourovka/Problem21122/K21122/Theorem.lean).
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_21_122 :
-    ∀ (n : ℕ) (w : FreeGroup (Fin n)) (G : Type) (_ : Group G) (_ : TopologicalSpace G),
+    ¬ (∀ (n : ℕ) (w : FreeGroup (Fin n)) (G : Type) (_ : Group G) (_ : TopologicalSpace G),
       IsProfiniteGroup G →
-        (wordValues w G).Finite ∨ 𝔠 ≤ Cardinal.mk (wordValues w G) := by
+        (wordValues w G).Finite ∨ 𝔠 ≤ Cardinal.mk (wordValues w G)) := by
   sorry
 
 /-- The values of the trivial word form the singleton $\{1\}$. -/
