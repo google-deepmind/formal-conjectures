@@ -48,13 +48,13 @@ namespace Mathoverflow278747
 The set $C$ of positive integers $n$ of the form
 $\frac{a}{b+c} + \frac{b}{a+c} + \frac{c}{a+b}$ for positive integers $a$, $b$ and $c$.
 -/
-def representable (n : ℕ) : Prop :=
+def IsRepresentable (n : ℕ) : Prop :=
   0 < n ∧ ∃ a b c : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧
     (a : ℚ) / (b + c) + (b : ℚ) / (a + c) + (c : ℚ) / (a + b) = n
 
 /-- Is the set $C$ computable? -/
 @[category research open, question, AMS 3 11]
-theorem mathoverflow_278747 : ComputablePred representable := by
+theorem mathoverflow_278747 : ComputablePred IsRepresentable := by
   sorry
 
 end Mathoverflow278747
