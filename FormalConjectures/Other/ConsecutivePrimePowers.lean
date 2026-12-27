@@ -28,6 +28,7 @@ power of $2$ and the other is prime. Thus the question is closely tied to the ex
 infinitely many Mersenne primes and Fermat primes.
 
 *References:*
+- [Mathematics Stack Exchange: Do there exist arbitrarily large $n$, $n+1$ so that they are both prime powers?](https://math.stackexchange.com/questions/1898960/do-there-exist-arbitrary-large-n-n1-so-that-they-are-both-prime-powers)
 - [OEIS A006549](https://oeis.org/A006549)
 - [Wikipedia: Catalan's conjecture](https://en.wikipedia.org/wiki/Catalan%27s_conjecture)
 -/
@@ -69,10 +70,10 @@ theorem not_isPrimePow_six : ¬ IsPrimePow 6 := by
   · exact absurd hp' (by decide)
 
 /--
-**Consecutive prime powers.** There are infinitely many $n$ such that $n$ and $n + 1$ are both
-prime powers.
+**Consecutive prime powers.** Are there infinitely many $n$ such that $n$ and $n + 1$ are both
+prime powers? See this [Mathematics Stack Exchange question](https://math.stackexchange.com/questions/1898960/do-there-exist-arbitrary-large-n-n1-so-that-they-are-both-prime-powers).
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem infinite_consecutive_prime_powers :
     {n : ℕ | IsPrimePow n ∧ IsPrimePow (n + 1)}.Infinite := by
   sorry
