@@ -54,6 +54,8 @@ theorem generalized_erdos_sierpinski (h k : ℕ) (hh : 0 < h) (hk : 0 < k) :
 /--
 The classical **Erdős–Sierpiński conjecture**, the case $h = k = 1$: there are infinitely many
 positive integers $n$ with $\sigma(n + 1) = \sigma(n)$.
+
+See [OEIS A002961](https://oeis.org/A002961).
 -/
 @[category research open, AMS 11]
 theorem erdos_sierpinski :
