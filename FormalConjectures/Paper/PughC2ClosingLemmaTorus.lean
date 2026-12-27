@@ -18,7 +18,7 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# Pugh's $C^2$ closing lemma on the $2$-torus
+# Pugh's $C^2$ closing lemma on the $2$-torus for diffeomorphisms isotopic to the identity
 
 Let $F$ be a $C^2$ diffeomorphism of the $2$-torus $\mathbb{T}^2 = \mathbb{R}^2/\mathbb{Z}^2$ that is
 isotopic to the identity. Such a map lifts to a $\mathbb{Z}^2$-equivariant $C^2$ diffeomorphism of
@@ -79,10 +79,6 @@ def IsNonWandering (F : Plane → Plane) (x : Plane) : Prop :=
 def IsPeriodicMod (G : Plane → Plane) (x : Plane) : Prop :=
   ∃ n : ℕ, ∃ m : Fin 2 → ℤ, 1 ≤ n ∧ G^[n] x = x + intShift m
 
-/-- Translation of the plane by a fixed vector. -/
-def translation (v : Plane) : Plane → Plane :=
-  fun x => x + v
-
 /-- The identity is a $\mathbb{Z}^2$-equivariant $C^2$ diffeomorphism lift. -/
 @[category test, AMS 37]
 theorem idLift_isPeriodicC2Diffeo : IsPeriodicC2DiffeoLift id := by
@@ -131,14 +127,6 @@ theorem periodic_imp_nonWandering {F : Plane → Plane} {x : Plane} (h : IsPerio
   refine ⟨x, n, m, hn, ?_, ?_⟩
   · simpa using hδ
   · simp [hper, hδ]
-
-/-- Every translation of $\mathbb{T}^2$ can be approximated in $C^2$ by a rational translation,
-for which every point is periodic modulo $\mathbb{Z}^2$. -/
-@[category test, AMS 37]
-theorem rationalTranslation_closing (v : Plane) {ε : ℝ} (hε : 0 < ε) :
-    ∃ w : Plane, IsC2Close ε (translation v) (translation w) ∧
-      ∀ x : Plane, IsPeriodicMod (translation w) x := by
-  sorry
 
 /--
 Does the $C^2$ closing lemma hold on the $2$-torus for diffeomorphisms isotopic to the
