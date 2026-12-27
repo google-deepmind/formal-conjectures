@@ -50,7 +50,7 @@ abelian group $A$.
 -/
 @[category research open, AMS 20]
 theorem huppert_conjecture
-    {G H : Type} [Group G] [Group H] [Finite G] [Finite H]
+    {G H : Type*} [Group G] [Group H] [Finite G] [Finite H]
     [IsSimpleGroup H] (hH : ¬ IsMulCommutative H)
     (hcd : Group.characterDegrees G = Group.characterDegrees H) :
     ∃ (A : Type) (_ : CommGroup A) (_ : Finite A), Nonempty (G ≃* H × A) := by
