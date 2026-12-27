@@ -59,14 +59,6 @@ def IsInvariantMean {G X : Type*} [Group G] [MulAction G X] (μ : Set X → ℝ)
 def IsAmenableAction (G X : Type*) [Group G] [MulAction G X] : Prop :=
   ∃ μ : Set X → ℝ, IsInvariantMean (G := G) μ
 
-/-- An action is faithful if only the identity fixes every point. -/
-def IsFaithfulAction (G X : Type*) [Group G] [MulAction G X] : Prop :=
-  ∀ g : G, (∀ x : X, g • x = x) → g = 1
-
-/-- An action is transitive if every point can be moved to every other point. -/
-def IsTransitiveAction (G X : Type*) [Group G] [MulAction G X] : Prop :=
-  ∀ x y : X, ∃ g : G, g • x = y
-
 /-- Every matrix in $SL_2(\mathbb{Z}[\sqrt{2}])$ has determinant $1$. -/
 @[category test, AMS 20]
 theorem det_eq_one (A : HilbertModularGroup) : (A : Matrix (Fin 2) (Fin 2) (Zsqrtd 2)).det = 1 :=
@@ -79,15 +71,13 @@ theorem sqrtd_mul_self : (Zsqrtd.sqrtd : Zsqrtd 2) * Zsqrtd.sqrtd = 2 := by
 
 /-- Left multiplication of a group on itself is a faithful action. -/
 @[category test, AMS 20]
-theorem isFaithfulAction_left (G : Type*) [Group G] : IsFaithfulAction G G := by
-  intro g hg
-  simpa using hg 1
+theorem faithfulSMul_left (G : Type*) [Group G] : FaithfulSMul G G :=
+  inferInstance
 
 /-- Left multiplication of a group on itself is a transitive action. -/
 @[category test, AMS 20]
-theorem isTransitiveAction_left (G : Type*) [Group G] : IsTransitiveAction G G := by
-  intro x y
-  exact ⟨y * x⁻¹, by simp⟩
+theorem isPretransitive_left (G : Type*) [Group G] : MulAction.IsPretransitive G G :=
+  inferInstance
 
 /-- The action of any group on a singleton is amenable. -/
 @[category test, AMS 20]
@@ -125,8 +115,8 @@ transitive amenable action? -/
 @[category research open, question, AMS 20]
 theorem kourovka_20_24 :
     ∃ (X : Type) (_ : MulAction HilbertModularGroup X),
-      IsFaithfulAction HilbertModularGroup X ∧
-        IsTransitiveAction HilbertModularGroup X ∧
+      FaithfulSMul HilbertModularGroup X ∧
+        MulAction.IsPretransitive HilbertModularGroup X ∧
           IsAmenableAction HilbertModularGroup X := by
   sorry
 
