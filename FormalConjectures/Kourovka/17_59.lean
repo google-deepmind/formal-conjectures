@@ -64,8 +64,13 @@ def IsResidueClassWiseAffine (σ : Equiv.Perm ℤ) : Prop :=
 /--
 Is $\mathrm{CT}(\mathbb{Z})$ the group of all residue-class-wise affine permutations of
 $\mathbb{Z}$ which fix the set of nonnegative integers setwise?
+
+This was answered affirmatively by [Theorem A](https://doi.org/10.13140/RG.2.2.25764.72328) of
+Guangqi Xue, Jiang Yang, and Rongyan Yao, which identifies $\mathrm{CT}(\mathbb{Z})$ with the
+setwise stabilizer of the nonnegative integers in $\mathrm{RCWA}(\mathbb{Z})$; see also [Kohl's
+problem list](https://stefan-kohl.github.io/publications_kohl.html#other).
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_17_59 :
     ∀ σ : Equiv.Perm ℤ, σ ∈ CT ↔
       IsResidueClassWiseAffine σ ∧ σ '' {n : ℤ | 0 ≤ n} = {n : ℤ | 0 ≤ n} := by
