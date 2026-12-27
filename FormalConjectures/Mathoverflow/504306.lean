@@ -34,7 +34,7 @@ differing by at least $f(A, B)$?
 - [mathoverflow/504306](https://mathoverflow.net/questions/504306).
 - Asked by [*Stanley Yao Xiao*](https://mathoverflow.net/users/10898/stanley-yao-xiao).
 - H. A. Helfgott and A. Venkatesh, *Integral points on elliptic curves and 3-torsion in
-  class groups*, arXiv:math/0405560.
+  class groups*, arXiv:math/0405180.
 -/
 
 @[expose] public section
