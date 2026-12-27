@@ -26,6 +26,7 @@ primes of this form.
 
 *References:*
 - [A057733](https://oeis.org/A057733)
+- [MathOverflow question 5323](https://mathoverflow.net/q/5323)
 -/
 
 @[expose] public section
@@ -50,6 +51,7 @@ theorem nineteen_mem : Nat.Prime (2 ^ 4 + 3) := by
 
 /--
 Conjecture: there are infinitely many primes of the form $2^k + 3$.
+See [MathOverflow question 5323](https://mathoverflow.net/q/5323).
 -/
 @[category research open, AMS 11]
 theorem conjecture : Set.Infinite {p : ℕ | p.Prime ∧ ∃ k : ℕ, p = 2 ^ k + 3} := by
