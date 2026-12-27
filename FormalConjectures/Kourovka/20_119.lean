@@ -57,18 +57,7 @@ open.
 
 @[expose] public section
 
-namespace ProPAccessibility
-
-/-- An open normal subgroup of a topological group. -/
-structure OpenNormal (G : Type*) [Group G] [TopologicalSpace G] where
-  /-- The underlying subgroup. -/
-  carrier : Subgroup G
-  /-- The subgroup is open. -/
-  isOpen' : IsOpen (carrier : Set G)
-  /-- The subgroup is normal. -/
-  normal' : carrier.Normal
-
-attribute [instance] OpenNormal.normal'
+namespace Kourovka.«20_119»
 
 /-- A normal subgroup of $p$-power index. -/
 structure PPowerNormal (p : ℕ) (Γ : Type*) [Group Γ] where
@@ -89,7 +78,7 @@ def quotientIncl {G : Type*} [Group G] {N M : Subgroup G} [N.Normal] [M.Normal]
 /-- A profinite group is a pro-$p$ group when every quotient by an open normal subgroup is a
 $p$-group. -/
 def IsProP (p : ℕ) (G : Type*) [Group G] [TopologicalSpace G] : Prop :=
-  ∀ N : OpenNormal G, IsPGroup p (G ⧸ N.carrier)
+  ∀ N : OpenNormalSubgroup G, IsPGroup p (G ⧸ N.toSubgroup)
 
 /-- Compatible families in the inverse system of $p$-power quotients. -/
 def completionSubgroup (p : ℕ) (Γ : Type*) [Group Γ] :
@@ -273,7 +262,7 @@ def IsAccessible (p : ℕ) (G : Type) [Group G] [TopologicalSpace G] [IsTopologi
 theorem isProP_punit (p : ℕ) : IsProP p PUnit := by
   intro N x
   refine ⟨0, ?_⟩
-  have : Subsingleton (PUnit ⧸ N.carrier) := ⟨fun a b => by
+  have : Subsingleton (PUnit ⧸ N.toSubgroup) := ⟨fun a b => by
     induction a using Quotient.ind
     induction b using Quotient.ind
     exact Quotient.sound (by simp)⟩
@@ -322,12 +311,6 @@ theorem spanningTree_single_vertex :
     subst this
     exact Relation.ReflTransGen.refl
 
-/-- An open normal subgroup contains the identity. -/
-@[category test, AMS 20]
-theorem one_mem_openNormal {G : Type*} [Group G] [TopologicalSpace G] (N : OpenNormal G) :
-    (1 : G) ∈ N.carrier :=
-  Subgroup.one_mem _
-
 /--
 Is every finitely presented pro-$p$ group accessible?
 -/
@@ -339,4 +322,4 @@ theorem kourovka_20_119 :
         IsProP p G → IsFinitelyPresentedProP p G → IsAccessible p G := by
   sorry
 
-end ProPAccessibility
+end Kourovka.«20_119»
