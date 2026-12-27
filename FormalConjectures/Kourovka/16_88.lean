@@ -32,44 +32,23 @@ by V. Tolstykh
 
 namespace Kourovka.«16.88»
 
-/-- A group $G$ has *finite width* if for every generating set $X$ there is a bound $n$ such that
-every element of $G$ is a product of at most $n$ elements of $X \cup X^{-1}$. The bound may depend
-on $X$. -/
-def HasFiniteWidth (G : Type*) [Group G] : Prop :=
-  ∀ X : Set G, Subgroup.closure X = ⊤ →
-    ∃ n : ℕ, ∀ g : G, ∃ l : List G,
-      l.length ≤ n ∧ (∀ x ∈ l, x ∈ X ∨ x⁻¹ ∈ X) ∧ l.prod = g
-
 /--
 Does there exist a countably infinite group of finite width?
 
 The known infinite groups of finite width, such as infinite symmetric groups and
 infinite-dimensional general linear groups, are uncountable.
--/
-@[category research open, question, AMS 20]
-theorem kourovka_16_88 :
-    ∃ (G : Type) (_ : Group G), Countable G ∧ Infinite G ∧ HasFiniteWidth G := by
-  sorry
 
-/-- Every finite group has finite width. -/
-@[category test, AMS 20]
-theorem hasFiniteWidth_of_finite (G : Type*) [Group G] [Finite G] : HasFiniteWidth G := by
-  intro X hX
-  classical
-  let _ : Fintype G := Fintype.ofFinite G
-  have hword : ∀ g : G, ∃ n : ℕ, ∃ l : List G,
-      l.length ≤ n ∧ (∀ x ∈ l, x ∈ X ∨ x⁻¹ ∈ X) ∧ l.prod = g := by
-    intro g
-    have hg : g ∈ (Subgroup.closure X).toSubmonoid := by
-      rw [hX]
-      trivial
-    rw [Subgroup.closure_toSubmonoid] at hg
-    obtain ⟨l, hl, hprod⟩ := Submonoid.exists_list_of_mem_closure hg
-    refine ⟨l.length, l, le_rfl, fun x hx => ?_, hprod⟩
-    simpa [Set.mem_union, Set.mem_inv] using hl x hx
-  choose f hf using hword
-  refine ⟨Finset.univ.sup f, fun g => ?_⟩
-  obtain ⟨l, hlen, hl, hprod⟩ := hf g
-  exact ⟨l, hlen.trans (Finset.le_sup (Finset.mem_univ g)), hl, hprod⟩
+The answer is negative. Nilradical's result for 18.83 gives every countably infinite group a
+generating set $S$ with an element outside the radius-$n$ ball for each $n$. A list of length at
+most $n$ in $S \cup S^{-1}$ can be padded with identities to give an element of that ball, so
+this $S$ rules out finite width. [Result and proof
+record](https://nilradical.ai/results/kourovka-18-83/). The statement is recorded here in negated
+form.
+-/
+@[category research solved, question, AMS 20]
+theorem kourovka_16_88 :
+    ¬ (∃ (G : Type) (_ : Group G), Countable G ∧ Infinite G ∧ FiniteWidth.HasFiniteGroupWidth G
+) := by
+  sorry
 
 end Kourovka.«16.88»
