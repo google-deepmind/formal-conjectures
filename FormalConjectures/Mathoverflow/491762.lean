@@ -26,7 +26,7 @@ $a_n(q)=\sum_{i,j=0}^n\binom ni^2\binom nj^2\binom{i+j}iq^{i+j}$ is $q$-log-conv
 
 *References:*
 - [mathoverflow/491762](https://mathoverflow.net/questions/491762).
-- [arXiv:2505.02767](https://arxiv.org/abs/2505.02767), Conjecture 1.1.
+- [arXiv:2505.02767](https://arxiv.org/abs/2505.02767).
 - Asked by [*Zhi-Wei Sun*](https://mathoverflow.net/users/124654/zhi-wei-sun).
 -/
 
