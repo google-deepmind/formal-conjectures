@@ -31,16 +31,21 @@ $\mathrm{GL}_n(K)$ for some field $K$ and some $n$.
 
 The December 2026 Kourovka Notebook lists Problem 20.111 with no solution comment. The same
 notebook records that a group is self-similar when it admits a faithful state-closed
-representation by automorphisms of a regular rooted tree.
+representation by automorphisms of a regular rooted tree. The question has since been answered
+affirmatively: there is a residually finite hereditarily just infinite group that admits a
+self-similar action on a rooted tree and is not linear [Nil26].
 
 *References:*
 - [Kou26] The Kourovka Notebook, 21st edition, 2026. arXiv:1401.0300. Problems 20.111 and 21.41.
 - V. Nekrashevych, *Self-similar groups*, Math. Surveys Monogr. **117**, AMS, 2005.
+- [Nil26] Nilradical, *Kourovka 20.111*, 2026.
+  [result](https://nilradical.ai/results/kourovka-20-111/),
+  [verification record](https://github.com/alunik/kourovka-lean/blob/65eafd745000fab01a7d73759f66fc9b88544efb/Kourovka/Problem20111/verification.json).
 -/
 
 @[expose] public section
 
-namespace SelfSimilarJustInfiniteGroups
+namespace Kourovka.«20_111»
 
 /-- A group is just infinite if it is infinite and every proper quotient is finite. -/
 def IsJustInfinite (G : Type*) [Group G] : Prop :=
@@ -184,12 +189,14 @@ theorem hasSelfSimilarAction_punit : HasSelfSimilarAction PUnit := by
 /--
 Are there residually finite hereditarily just infinite groups admitting a self-similar action
 on a rooted tree that are not linear?
+
+The answer is yes [Nil26].
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_20_111 :
     ∃ (G : Type) (_ : Group G),
       Group.ResiduallyFinite G ∧ IsHereditarilyJustInfinite G ∧
         HasSelfSimilarAction G ∧ ¬ IsLinear G := by
   sorry
 
-end SelfSimilarJustInfiniteGroups
+end Kourovka.«20_111»
