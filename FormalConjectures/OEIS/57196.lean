@@ -26,6 +26,7 @@ primes of the form $2^k + 9$.
 
 *References:*
 - [A057196](https://oeis.org/A057196)
+- [Conrad] Keith Conrad, [Patterns in Primes](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/prime-patterns-1.pdf#page=9), §4, p. 9.
 -/
 
 @[expose] public section
@@ -59,6 +60,7 @@ theorem twenty_five_not_prime : ¬ Nat.Prime (2 ^ 4 + 9) := by
 
 /--
 Conjecture: there are infinitely many primes of the form $2^k + 9$.
+This expectation is stated in [Conrad, *Patterns in Primes*, §4, p. 9](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/prime-patterns-1.pdf#page=9).
 -/
 @[category research open, AMS 11]
 theorem conjecture : Set.Infinite {p : ℕ | p.Prime ∧ ∃ k : ℕ, p = 2 ^ k + 9} := by
