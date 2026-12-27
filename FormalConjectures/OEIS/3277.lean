@@ -32,7 +32,7 @@ some Carmichael number.
 
 @[expose] public section
 
-namespace MichonConjecture
+namespace OeisA3277
 
 /--
 **Michon's conjecture.** Every odd cyclic number $n$ (that is, $n$ odd with
@@ -80,14 +80,7 @@ theorem squarefree_62745 : Squarefree 62745 := by
   rcases hmem with rfl | rfl | rfl | rfl <;> norm_num at hdvd
 
 @[category test, AMS 11]
-theorem carm_561 : (561 : ℕ).IsCarmichael := by
-  rw [Nat.isCarmichael_iff_korselt]
-  refine ⟨by norm_num, by norm_num, squarefree_561, ?_⟩
-  intro p hp hd
-  have hmem : p ∈ (561 : ℕ).primeFactors := Nat.mem_primeFactors.mpr ⟨hp, hd, by norm_num⟩
-  rw [primeFactors_561] at hmem
-  simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
-  rcases hmem with rfl | rfl | rfl <;> norm_num
+theorem carm_561 : (561 : ℕ).IsCarmichael := Nat.isCarmichael_561
 
 @[category test, AMS 11]
 theorem carm_62745 : (62745 : ℕ).IsCarmichael := by
@@ -114,4 +107,4 @@ theorem fifteen_dvd_carmichael : 15 ∣ 62745 ∧ (62745).IsCarmichael :=
 theorem thirty_three_dvd_carmichael : 33 ∣ 561 ∧ (561).IsCarmichael :=
   ⟨by decide, carm_561⟩
 
-end MichonConjecture
+end OeisA3277
