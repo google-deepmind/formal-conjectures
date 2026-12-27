@@ -37,13 +37,11 @@ uses only the digits $0, \ldots, 9$, so it is not normal in base $b$.
 
 namespace Mathoverflow173442
 
-/-- The $k$-th digit after the decimal point in the decimal expansion of $\sqrt{2}$. -/
-noncomputable def sqrtTwoDigit (k : ℕ) : ℕ :=
-  ⌊Real.sqrt 2 * 10 ^ k⌋₊ % 10
-
-/-- The number $\theta_b$ obtained by reading the decimal digits of $\sqrt{2}$ in base $b$. -/
+/-- The number $\theta_b$ obtained by reading the decimal digits of $\sqrt{2}$ in base $b$. Here
+$k$ is $0$-indexed, so $\operatorname{digitSeq}(10, \sqrt{2}, k)$ is the $(k+1)$-st digit after the
+decimal point. -/
 noncomputable def theta (b : ℕ) : ℝ :=
-  ∑' k : ℕ, (sqrtTwoDigit (k + 1) : ℝ) / (b : ℝ) ^ (k + 1)
+  ∑' k : ℕ, (NormalNumber.digitSeq 10 (Real.sqrt 2) k : ℝ) / (b : ℝ) ^ (k + 1)
 
 /-- For every integer $b > 10$, is $\theta_b$ transcendental? -/
 @[category research open, question, AMS 11]
