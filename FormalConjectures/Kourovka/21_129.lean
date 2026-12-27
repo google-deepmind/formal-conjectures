@@ -29,23 +29,6 @@ by I. Soroko
 
 namespace Kourovka.«21.129»
 
-/-- Alternating word $a b a b \cdots$ of length $m$ on generators $a, b$ inside `FreeGroup B`. -/
-def alternatingBraidWord {B : Type*} (a b : B) : ℕ → FreeGroup B
-  | 0 => 1
-  | m + 1 => FreeGroup.of a * alternatingBraidWord b a m
-
-/--
-Defining relators of the Artin group attached to a Coxeter matrix $M$: the braid relations
-$\underbrace{s_i s_j s_i \cdots}_{m_{ij}} = \underbrace{s_j s_i s_j \cdots}_{m_{ij}}$.
--/
-def artinRelators {B : Type*} (M : CoxeterMatrix B) : Set (FreeGroup B) :=
-  {r | ∃ i j : B, 2 ≤ M i j ∧
-    r = alternatingBraidWord i j (M i j) * (alternatingBraidWord j i (M i j))⁻¹}
-
-/-- The Artin group $A(M)$ presented by the braid relations of the Coxeter matrix $M$. -/
-abbrev ArtinGroup {B : Type*} (M : CoxeterMatrix B) : Type _ :=
-  PresentedGroup (artinRelators M)
-
 /--
 An Artin group $A(M)$ is *of spherical type* if the associated Coxeter group $W(M)$ is finite.
 -/
@@ -77,14 +60,6 @@ def AreQuasiIsometric (G₁ G₂ : Type*) [Group G₁] [Group G₂] : Prop :=
       ∀ z : G₂, ∃ x : G₁, (wordNorm S₂ ((f x)⁻¹ * z) : ℝ) ≤ C
 
 /--
-Two groups $G_1$ and $G_2$ are *commensurable* if there exist finite-index subgroups
-$H_1 \leqslant G_1$ and $H_2 \leqslant G_2$ with $H_1 \cong H_2$.
--/
-def AreCommensurable (G₁ G₂ : Type*) [Group G₁] [Group G₂] : Prop :=
-  ∃ (H₁ : Subgroup G₁) (H₂ : Subgroup G₂),
-    H₁.FiniteIndex ∧ H₂.FiniteIndex ∧ Nonempty (H₁ ≃* H₂)
-
-/--
 If two Artin groups of spherical type are quasi-isometric, must they be commensurable?
 -/
 @[category research open, question, AMS 20]
@@ -92,8 +67,8 @@ theorem kourovka_21_129 :
     ∀ (B₁ B₂ : Type) (_ : Finite B₁) (_ : Finite B₂) (M₁ : CoxeterMatrix B₁)
       (M₂ : CoxeterMatrix B₂),
       IsSphericalType M₁ → IsSphericalType M₂ →
-        AreQuasiIsometric (ArtinGroup M₁) (ArtinGroup M₂) →
-          AreCommensurable (ArtinGroup M₁) (ArtinGroup M₂) := by
+        AreQuasiIsometric (ArtinTitsGroup.ofMatrix M₁) (ArtinTitsGroup.ofMatrix M₂) →
+          AreCommensurable (ArtinTitsGroup.ofMatrix M₁) (ArtinTitsGroup.ofMatrix M₂) := by
   sorry
 
 /-- Commensurability of groups is reflexive. -/
@@ -113,11 +88,5 @@ theorem areQuasiIsometric_refl (G : Type*) [Group G] (S : Set G) (hS : S.Finite)
   · have h1 : wordNorm S (1 : G) = 0 :=
       Nat.sInf_eq_zero.2 (Or.inl ⟨[], rfl, by simp, rfl⟩)
     simp [h1]
-
-/-- The alternating braid word of length $3$ equals $aba$. -/
-@[category test, AMS 20]
-theorem alternatingBraidWord_three {B : Type*} (a b : B) :
-    alternatingBraidWord a b 3 = FreeGroup.of a * FreeGroup.of b * FreeGroup.of a := by
-  simp [alternatingBraidWord, mul_assoc]
 
 end Kourovka.«21.129»
