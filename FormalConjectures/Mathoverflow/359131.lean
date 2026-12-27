@@ -21,7 +21,7 @@ public import FormalConjecturesUtil
 /-!
 # Mathoverflow 359131: Sums of distinct integers whose totients are powers
 
-Zhi-Wei Sun asked whether, for each positive integer $k$, every sufficiently large integer
+Zhi-Wei Sun conjectured that, for each positive integer $k$, every sufficiently large integer
 $n$ is a sum of $k$ distinct positive integers $n_1,\ldots,n_k$ such that each
 $\varphi(n_i)$ is a $k$-th power. For example, $101=1+15+85$, and the totients of these
 summands are $1^3$, $2^3$ and $4^3$.
@@ -36,9 +36,9 @@ summands are $1^3$, $2^3$ and $4^3$.
 
 namespace Mathoverflow359131
 
-/-- For every positive integer $k$, can every sufficiently large $n$ be written as a sum of
-$k$ distinct positive integers, each of whose totients is a $k$-th power? -/
-@[category research open, question, AMS 11]
+/-- Sun's conjecture: for every positive integer $k$, every sufficiently large $n$ can be written
+as a sum of $k$ distinct positive integers, each of whose totients is a $k$-th power. -/
+@[category research open, AMS 11]
 theorem mathoverflow_359131 :
     ∀ k : ℕ, 0 < k → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
       ∃ S : Finset ℕ, S.card = k ∧
