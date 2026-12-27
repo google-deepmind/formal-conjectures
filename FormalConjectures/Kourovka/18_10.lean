@@ -81,10 +81,17 @@ def HasWielandtProperty (F : GroupClass) : Prop :=
 /--
 Does every Fitting formation of finite groups, that is, every class that is both a Fitting class
 and a formation, satisfy the Wielandt property for residuals?
+
+The answer is negative. Nilradical gives a finite counterexample in which two subnormal subgroups
+generate the ambient group and the join of their residuals is strictly smaller than the residual of
+the ambient group; see the [counterexample and proof
+record](https://nilradical.ai/results/kourovka-18-10/). The statement is recorded here in negated
+form.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_18_10 :
-    ∀ F : GroupClass, IsFittingClass F → IsFormation F → HasWielandtProperty F := by
+    ¬ (∀ F : GroupClass, IsFittingClass F → IsFormation F → HasWielandtProperty F
+) := by
   sorry
 
 
