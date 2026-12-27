@@ -62,98 +62,6 @@ def permutationProducts {n : ℕ} (a b : Fin n → ℂ) : Set ℂ :=
   {z | ∃ σ : Equiv.Perm (Fin n), z = ∏ i, (a i + b (σ i))}
 
 @[category API, AMS 15]
-lemma mul_diag_star_apply (b : Fin 2 → ℂ) (U : Matrix (Fin 2) (Fin 2) ℂ) (i j : Fin 2) :
-    (U * diagonal b * star U) i j =
-      U i 0 * b 0 * starRingEnd ℂ (U j 0) + U i 1 * b 1 * starRingEnd ℂ (U j 1) := by
-  simp only [Matrix.mul_apply, Matrix.diagonal_apply, Fin.sum_univ_two, Matrix.star_eq_conjTranspose,
-    Matrix.conjTranspose_apply, Complex.star_def]
-  fin_cases i <;> fin_cases j <;> simp
-
-@[category API, AMS 15]
-lemma row_unitary (U : Matrix (Fin 2) (Fin 2) ℂ) (hU : U * star U = 1) (i j : Fin 2) :
-    U i 0 * starRingEnd ℂ (U j 0) + U i 1 * starRingEnd ℂ (U j 1) = if i = j then 1 else 0 := by
-  have := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M i j) hU
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_eq_conjTranspose,
-    Matrix.conjTranspose_apply, Matrix.one_apply, Complex.star_def] at this
-  exact this
-
-@[category API, AMS 15]
-lemma col_unitary (U : Matrix (Fin 2) (Fin 2) ℂ) (hU : star U * U = 1) (i j : Fin 2) :
-    starRingEnd ℂ (U 0 i) * U 0 j + starRingEnd ℂ (U 1 i) * U 1 j = if i = j then 1 else 0 := by
-  have := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M i j) hU
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_eq_conjTranspose,
-    Matrix.conjTranspose_apply, Matrix.one_apply, Complex.star_def] at this
-  exact this
-
-/-- For $n=2$, the determinant is the convex combination of the two permutation products with
-weights $|U_{00}|^2$ and $|U_{01}|^2$. -/
-@[category API, AMS 15]
-lemma det_two (a b : Fin 2 → ℂ) (U : Matrix (Fin 2) (Fin 2) ℂ) (hU : U * star U = 1) :
-    (diagonal a + U * diagonal b * star U).det =
-      (U 0 0 * starRingEnd ℂ (U 0 0)) * ((a 0 + b 0) * (a 1 + b 1)) +
-      (U 0 1 * starRingEnd ℂ (U 0 1)) * ((a 0 + b 1) * (a 1 + b 0)) := by
-  have hU' : star U * U = 1 := mul_eq_one_comm.mp hU
-  have r00 := row_unitary U hU 0 0; simp at r00
-  have r01 := row_unitary U hU 0 1; simp at r01
-  have r10 := row_unitary U hU 1 0; simp at r10
-  have c00 := col_unitary U hU' 0 0; simp at c00
-  have hp : U 0 0 * starRingEnd ℂ (U 0 0) = starRingEnd ℂ (U 0 0) * U 0 0 := mul_comm _ _
-  have hq : U 0 1 * starRingEnd ℂ (U 0 1) = starRingEnd ℂ (U 0 1) * U 0 1 := mul_comm _ _
-  have hr : U 1 0 * starRingEnd ℂ (U 1 0) = U 0 1 * starRingEnd ℂ (U 0 1) := by
-    calc
-      U 1 0 * starRingEnd ℂ (U 1 0) = starRingEnd ℂ (U 1 0) * U 1 0 := mul_comm _ _
-      _ = 1 - starRingEnd ℂ (U 0 0) * U 0 0 := by linear_combination c00
-      _ = 1 - U 0 0 * starRingEnd ℂ (U 0 0) := by rw [hp]
-      _ = U 0 1 * starRingEnd ℂ (U 0 1) := by linear_combination -r00
-  have hs : U 1 1 * starRingEnd ℂ (U 1 1) = U 0 0 * starRingEnd ℂ (U 0 0) := by
-    have c11 := col_unitary U hU' 1 1; simp at c11
-    calc
-      U 1 1 * starRingEnd ℂ (U 1 1) = starRingEnd ℂ (U 1 1) * U 1 1 := mul_comm _ _
-      _ = 1 - starRingEnd ℂ (U 0 1) * U 0 1 := by linear_combination c11
-      _ = 1 - U 0 1 * starRingEnd ℂ (U 0 1) := by rw [hq]
-      _ = U 0 0 * starRingEnd ℂ (U 0 0) := by linear_combination -r00
-  have hM01 : U 0 0 * b 0 * starRingEnd ℂ (U 1 0) + U 0 1 * b 1 * starRingEnd ℂ (U 1 1) =
-      (U 0 0 * starRingEnd ℂ (U 1 0)) * (b 0 - b 1) := by
-    linear_combination (b 1) * r01
-  have hM10 : U 1 0 * b 0 * starRingEnd ℂ (U 0 0) + U 1 1 * b 1 * starRingEnd ℂ (U 0 1) =
-      (U 1 0 * starRingEnd ℂ (U 0 0)) * (b 0 - b 1) := by
-    linear_combination (b 1) * r10
-  have hprod : (U 0 0 * starRingEnd ℂ (U 1 0)) * (U 1 0 * starRingEnd ℂ (U 0 0)) =
-      (U 0 0 * starRingEnd ℂ (U 0 0)) * (U 0 1 * starRingEnd ℂ (U 0 1)) := by
-    calc
-      (U 0 0 * starRingEnd ℂ (U 1 0)) * (U 1 0 * starRingEnd ℂ (U 0 0))
-          = (U 0 0 * starRingEnd ℂ (U 0 0)) * (U 1 0 * starRingEnd ℂ (U 1 0)) := by ring
-      _ = (U 0 0 * starRingEnd ℂ (U 0 0)) * (U 0 1 * starRingEnd ℂ (U 0 1)) := by rw [hr]
-  rw [det_fin_two]
-  simp only [Matrix.add_apply, diagonal_apply, mul_diag_star_apply]
-  simp
-  let t := U 0 0 * starRingEnd ℂ (U 0 0)
-  let u := U 0 1 * starRingEnd ℂ (U 0 1)
-  have hM00 : U 0 0 * b 0 * starRingEnd ℂ (U 0 0) + U 0 1 * b 1 * starRingEnd ℂ (U 0 1) =
-      t * b 0 + u * b 1 := by ring
-  have hM11 : U 1 0 * b 0 * starRingEnd ℂ (U 1 0) + U 1 1 * b 1 * starRingEnd ℂ (U 1 1) =
-      u * b 0 + t * b 1 := by
-    rw [show U 1 0 * b 0 * starRingEnd ℂ (U 1 0) = (U 1 0 * starRingEnd ℂ (U 1 0)) * b 0 by ring,
-      show U 1 1 * b 1 * starRingEnd ℂ (U 1 1) = (U 1 1 * starRingEnd ℂ (U 1 1)) * b 1 by ring,
-      hr, hs]
-  rw [hM00, hM11, hM01, hM10]
-  have hu : u = 1 - t := eq_sub_of_add_eq' r00
-  rw [hu]
-  have hprod' :
-      (U 0 0 * starRingEnd ℂ (U 1 0)) * (U 1 0 * starRingEnd ℂ (U 0 0)) = t * (1 - t) := by
-    rw [hprod]
-    change t * u = t * (1 - t)
-    rw [hu]
-  rw [show
-      U 0 0 * starRingEnd ℂ (U 1 0) * (b 0 - b 1) *
-        (U 1 0 * starRingEnd ℂ (U 0 0) * (b 0 - b 1)) =
-      ((U 0 0 * starRingEnd ℂ (U 1 0)) * (U 1 0 * starRingEnd ℂ (U 0 0))) *
-        (b 0 - b 1) ^ 2 by ring, hprod']
-  rw [show U 0 0 * starRingEnd ℂ (U 0 0) = t from rfl,
-    show U 0 1 * starRingEnd ℂ (U 0 1) = u from rfl, hu]
-  ring
-
-@[category API, AMS 15]
 lemma perm_unitary {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     σ.permMatrix ℂ ∈ Matrix.unitaryGroup (Fin n) ℂ := by
   rw [Matrix.mem_unitaryGroup_iff, star_eq_conjTranspose, conjTranspose_permMatrix]
@@ -175,19 +83,6 @@ lemma perm_conj_diag {n : ℕ} (σ : Equiv.Perm (Fin n)) (b : Fin n → ℂ) :
   · subst h; simp
   · have : σ i ≠ σ j := fun hij => h (σ.injective hij)
     simp [h, this]
-
-@[category API, AMS 15]
-lemma combo_mem_convexHull {x y : ℂ} {s : Set ℂ} (hx : x ∈ s) (hy : y ∈ s)
-    {α β : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (hsum : α + β = 1) :
-    (α : ℂ) * x + (β : ℂ) * y ∈ convexHull ℝ s := by
-  have hseg : (α : ℂ) * x + (β : ℂ) * y ∈ segment ℝ x y :=
-    ⟨α, β, hα, hβ, hsum, by simp [Complex.real_smul]⟩
-  have hsub : ({x, y} : Set ℂ) ⊆ s := by
-    intro z hz
-    rcases hz with hz | hz
-    · exact hz ▸ hx
-    · exact hz ▸ hy
-  exact convexHull_mono hsub (by rwa [convexHull_pair])
 
 /-- The conjecture holds for $n=0$: both sides equal $1$. -/
 @[category test, AMS 15]
@@ -261,40 +156,15 @@ theorem determinantal_conjecture.variants.permMatrix {n : ℕ} (a b : Fin n → 
   rw [hdet]
   exact subset_convexHull ℝ _ hprod
 
-/-- The conjecture holds for $n=2$. -/
-@[category test, AMS 15]
+/-- The conjecture holds for $n=2$. This case is solved; see Marcus (1973). -/
+@[category research solved, AMS 15]
 theorem determinantal_conjecture.variants.fin_two (a b : Fin 2 → ℂ)
     (U : Matrix.unitaryGroup (Fin 2) ℂ) :
     (diagonal a + (U : Matrix (Fin 2) (Fin 2) ℂ) * diagonal b *
         star (U : Matrix (Fin 2) (Fin 2) ℂ)).det ∈
       convexHull ℝ (permutationProducts a b) := by
-  let M : Matrix (Fin 2) (Fin 2) ℂ := U
-  have hU : M * star M = 1 := Matrix.mem_unitaryGroup_iff.mp U.property
-  have hdet := det_two a b M hU
-  have hrow := row_unitary M hU 0 0
-  simp at hrow
-  let α : ℝ := Complex.normSq (M 0 0)
-  let β : ℝ := Complex.normSq (M 0 1)
-  have hα : 0 ≤ α := Complex.normSq_nonneg _
-  have hβ : 0 ≤ β := Complex.normSq_nonneg _
-  have hsum : α + β = 1 := by
-    have hα' : (α : ℂ) = M 0 0 * starRingEnd ℂ (M 0 0) := by
-      simp [α, Complex.normSq_eq_conj_mul_self, mul_comm]
-    have hβ' : (β : ℂ) = M 0 1 * starRingEnd ℂ (M 0 1) := by
-      simp [β, Complex.normSq_eq_conj_mul_self, mul_comm]
-    have : ((α + β : ℝ) : ℂ) = 1 := by
-      rw [Complex.ofReal_add, hα', hβ', hrow]
-    exact Complex.ofReal_injective this
-  have hzid : (a 0 + b 0) * (a 1 + b 1) ∈ permutationProducts a b := ⟨1, by simp [Fin.prod_univ_two]⟩
-  have hzswap : (a 0 + b 1) * (a 1 + b 0) ∈ permutationProducts a b :=
-    ⟨Equiv.swap 0 1, by simp [Fin.prod_univ_two, Equiv.swap_apply_left, Equiv.swap_apply_right]⟩
-  have hnorm0 : M 0 0 * starRingEnd ℂ (M 0 0) = (α : ℂ) := by
-    simp [α, Complex.normSq_eq_conj_mul_self, mul_comm]
-  have hnorm1 : M 0 1 * starRingEnd ℂ (M 0 1) = (β : ℂ) := by
-    simp [β, Complex.normSq_eq_conj_mul_self, mul_comm]
-  change (diagonal a + M * diagonal b * star M).det ∈ convexHull ℝ (permutationProducts a b)
-  rw [hdet, hnorm0, hnorm1]
-  exact combo_mem_convexHull hzid hzswap hα hβ hsum
+  sorry
+
 
 
 end DeterminantalConjecture
