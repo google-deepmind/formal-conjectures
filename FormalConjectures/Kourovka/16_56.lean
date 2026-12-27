@@ -39,8 +39,13 @@ noncomputable def spectrum (G : Type) [Group G] : Set ℕ :=
 Suppose that $\omega(G) = \{1, 2, 3, 4, 5, 6\}$. Is $G$ locally finite?
 
 A group is locally finite if every finitely generated subgroup is finite.
+
+This was answered affirmatively by Lytkina, Mazurov, Mamontov, and Jabara, [Groups Whose Element
+Orders Do Not Exceed 6 (2014)](https://doi.org/10.1007/s10469-014-9297-2): a periodic group whose
+element orders are at most $6$ is locally finite or has exponent $5$, and the spectrum here contains
+$6$.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_16_56 :
     ∀ (G : Type) (_ : Group G), spectrum G = {1, 2, 3, 4, 5, 6} →
       ∀ s : Finset G, Finite (Subgroup.closure (s : Set G)) := by
