@@ -55,19 +55,22 @@ def isAnswerName : Name → Bool
   | .str p "answer" => !p.isAnonymous
   | _ => false
 
-/-- Whether a declaration is named `<theorem>.answer` (ending in `.answer` with a non-anonymous
-prefix after stripping `_root_`). -/
-def isAnswerDef (decl : Syntax) : Bool :=
+/-- Computes the namespace-resolved base name for a declaration's `declId`, if it has one. -/
+def getDeclBaseName? (ns : Name) (decl : Syntax) : Option Name :=
   match decl.find? (·.isOfKind ``Lean.Parser.Command.declId) with
   | some declId =>
     let (shortName, _) := Lean.Elab.expandDeclIdCore declId
-    let cleanShort :=
+    some <|
       if (`_root_).isPrefixOf shortName then
         shortName.replacePrefix `_root_ .anonymous
       else
-        shortName
-    isAnswerName cleanShort
-  | none => false
+        ns ++ shortName
+  | none => none
+
+/-- Whether a declaration is named `<theorem>.answer` (ending in `.answer` with a non-anonymous
+prefix after resolving against `ns` or stripping `_root_`). -/
+def isAnswerDef (ns : Name) (decl : Syntax) : Bool :=
+  (getDeclBaseName? ns decl).any isAnswerName
 
 /-- Records each `.answer` placeholder definition's declaration-local `linter.style.stubs`
 setting in the environment. Updated from a `command_elab` wrapper rather than a `Linter` so
@@ -82,7 +85,7 @@ def isSorryDef (cinfo : ConstantInfo) : Bool :=
   | _ => false
 
 /-- Whether `stx` is a declaration syntax node whose `.answer` stub option should be tracked. -/
-def isTrackedAnswerDecl (stx : Syntax) : Bool :=
+def isTrackedAnswerDecl (ns : Name) (stx : Syntax) : Bool :=
   if stx.getKind != ``Lean.Parser.Command.declaration then
     false
   else
@@ -92,19 +95,12 @@ def isTrackedAnswerDecl (stx : Syntax) : Bool :=
      kind == ``Lean.Parser.Command.abbrev ||
      kind == ``Lean.Parser.Command.instance ||
      kind == ``Lean.Parser.Command.structure) &&
-    isAnswerDef decl
+    isAnswerDef ns decl
 
 /-- Records `enabled` in `answerStubOptionExt` for the elaborated constant corresponding to a
 tracked `.answer` declaration `stx`, if its value contains `sorry`. -/
 def recordAnswerStubOption (ns : Name) (enabled : Bool) (stx : Syntax) : CommandElabM Unit := do
-  let decl := stx[1]
-  let some declId := decl.find? (·.isOfKind ``Lean.Parser.Command.declId) | return
-  let (shortName, _) := Lean.Elab.expandDeclIdCore declId
-  let baseName :=
-    if (`_root_).isPrefixOf shortName then
-      shortName.replacePrefix `_root_ .anonymous
-    else
-      ns ++ shortName
+  let some baseName := getDeclBaseName? ns stx[1] | return
   let env ← getEnv
   let privName := mkPrivateName env baseName
   let targetName? :=
@@ -122,11 +118,11 @@ def recordAnswerStubOption (ns : Name) (enabled : Bool) (stx : Syntax) : Command
 `linter.style.stubs` setting for `.answer` placeholder definitions in `answerStubOptionExt`. -/
 @[command_elab Lean.Parser.Command.declaration, incremental]
 def elabDeclarationTrackAnswerStubs : CommandElab := fun stx => do
-  if !isTrackedAnswerDecl stx then
+  let ns ← getCurrNamespace
+  if !isTrackedAnswerDecl ns stx then
     Lean.Elab.Command.elabDeclaration stx
     return
   let enabled := getLinterValue linter.style.stubs (← getLinterOptions)
-  let ns ← getCurrNamespace
   withoutCommandIncrementality true <| Lean.Elab.Command.elabDeclaration stx
   recordAnswerStubOption ns enabled stx
 
@@ -134,12 +130,12 @@ def elabDeclarationTrackAnswerStubs : CommandElab := fun stx => do
 any `.answer` placeholder definitions declared inside a `mutual` block. -/
 @[command_elab Lean.Parser.Command.mutual, incremental]
 def elabMutualTrackAnswerStubs : CommandElab := fun stx => do
-  let tracked := stx[1].getArgs.filter isTrackedAnswerDecl
+  let ns ← getCurrNamespace
+  let tracked := stx[1].getArgs.filter (isTrackedAnswerDecl ns)
   if tracked.isEmpty then
     Lean.Elab.Command.elabMutual stx
     return
   let enabled := getLinterValue linter.style.stubs (← getLinterOptions)
-  let ns ← getCurrNamespace
   withoutCommandIncrementality true <| Lean.Elab.Command.elabMutual stx
   for arg in tracked do
     recordAnswerStubOption ns enabled arg
@@ -176,7 +172,8 @@ def checkDecl (stx : Syntax) : CommandElabM Unit := do
             kind == ``Lean.Parser.Command.abbrev ||
             kind == ``Lean.Parser.Command.instance ||
             kind == ``Lean.Parser.Command.structure then
-      if hasSorry decl && !isAnswerDef decl then
+      let ns ← getCurrNamespace
+      if hasSorry decl && !isAnswerDef ns decl then
         logLintIf linter.style.stubs stx
           "Placeholder definitions (e.g., `def foo : Type := sorry`) are not allowed."
 
