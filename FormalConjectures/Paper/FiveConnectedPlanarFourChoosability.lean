@@ -49,33 +49,11 @@ namespace FiveConnectedPlanarFourChoosability
 
 variable {V W : Type*}
 
-/-- A **subdivision model** of `H` in `G`: an injective map of the vertices of `H`
-to branch vertices of `G`, together with a path for each edge of `H` whose
-internal vertices avoid the branch vertices and the internal vertices of every
-other such path. -/
-structure IsSubdivisionModel (H : SimpleGraph W) (G : SimpleGraph V) (f : W → V)
-    (P : ∀ w w', H.Adj w w' → G.Walk (f w) (f w')) : Prop where
-  injective : Function.Injective f
-  isPath : ∀ w w' h, (P w w' h).IsPath
-  internal_avoid : ∀ w w' h x, x ∈ (P w w' h).support.tail.dropLast → x ∉ Set.range f
-  internal_disjoint : ∀ w₁ w₁' h₁ w₂ w₂' h₂, s(w₁, w₁') ≠ s(w₂, w₂') →
-    ∀ x, x ∈ (P w₁ w₁' h₁).support.tail.dropLast → x ∉ (P w₂ w₂' h₂).support.tail.dropLast
-
-/-- `G` contains a **subdivision** of `H`. -/
-def ContainsSubdivision (H : SimpleGraph W) (G : SimpleGraph V) : Prop :=
-  ∃ (f : W → V) (P : ∀ w w', H.Adj w w' → G.Walk (f w) (f w')), IsSubdivisionModel H G f P
-
 /-- A finite simple graph is **planar** when it contains neither a subdivision of
 $K_5$ nor a subdivision of $K_{3,3}$. This is Kuratowski's theorem. -/
 def IsPlanar (G : SimpleGraph V) : Prop :=
   ¬ ContainsSubdivision (⊤ : SimpleGraph (Fin 5)) G ∧
     ¬ ContainsSubdivision (completeBipartiteGraph (Fin 3) (Fin 3)) G
-
-/-- `G` is **$4$-choosable** when every assignment of at least four colours to
-each vertex admits a proper colouring that uses only colours from those lists. -/
-def IsFourChoosable (G : SimpleGraph V) : Prop :=
-  ∀ L : V → Finset ℕ, (∀ v, 4 ≤ (L v).card) →
-    ∃ C : G.Coloring ℕ, ∀ v, C v ∈ L v
 
 /--
 **4-choosability of 5-connected planar graphs.**
@@ -85,17 +63,8 @@ Is every finite $5$-connected planar graph $4$-choosable?
 @[category research open, question, AMS 5]
 theorem five_connected_planar_four_choosability :
     ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),
-      IsKConnected G 5 → IsPlanar G → IsFourChoosable G := by
+      IsKConnected G 5 → IsPlanar G → G.IsKChoosable 4 := by
   sorry
-
-/-- The identity map with one-edge paths is a subdivision model of `G` in itself. -/
-@[category API, AMS 5]
-lemma containsSubdivision_self (G : SimpleGraph V) : ContainsSubdivision G G := by
-  refine ⟨id, fun u v h => Walk.cons h Walk.nil, ⟨Function.injective_id, fun u v h => ?_,
-    fun u v h x hx => ?_, fun u₁ v₁ h₁ u₂ v₂ h₂ _ x hx => ?_⟩⟩
-  · exact Walk.IsPath.cons Walk.IsPath.nil (by simpa using G.ne_of_adj h)
-  · simp at hx
-  · simp at hx
 
 /-- A graph on fewer vertices than `H` contains no subdivision of `H`. -/
 @[category API, AMS 5]
@@ -215,13 +184,13 @@ lemma exists_coloring_of_card_le_list_card [Fintype V] [DecidableEq V]
 /-- Every graph on at most four vertices is $4$-choosable. -/
 @[category API, AMS 5]
 lemma isFourChoosable_of_card_le_four [Fintype V] [DecidableEq V]
-    (G : SimpleGraph V) (hcard : Fintype.card V ≤ 4) : IsFourChoosable G := by
+    (G : SimpleGraph V) (hcard : Fintype.card V ≤ 4) : G.IsKChoosable 4 := by
   intro L hL
-  exact exists_coloring_of_card_le_list_card G L fun v => hcard.trans (hL v)
+  exact exists_coloring_of_card_le_list_card G L fun v => hcard.trans (hL v).ge
 
 /-- $K_4$ is $4$-choosable. -/
 @[category API, AMS 5]
-lemma isFourChoosable_completeGraph_four : IsFourChoosable (⊤ : SimpleGraph (Fin 4)) :=
+lemma isFourChoosable_completeGraph_four : SimpleGraph.IsKChoosable (⊤ : SimpleGraph (Fin 4)) 4 :=
   isFourChoosable_of_card_le_four _ (by simp)
 
 end FiveConnectedPlanarFourChoosability
