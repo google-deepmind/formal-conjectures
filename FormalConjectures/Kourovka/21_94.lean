@@ -18,11 +18,11 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# Problem 21.94
+# Problems 21.94 and 21.95
 
 by N. V. Maslova
 
-*Reference:* [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), Problem 21.94.
+*Reference:* [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), Problems 21.94 and 21.95.
 -/
 
 @[expose] public section
@@ -77,3 +77,39 @@ theorem recognizable_punit :
   exact ⟨MulEquiv.ofUnique⟩
 
 end Kourovka.«21.94»
+
+namespace Kourovka.«21.95»
+
+/--
+A finite group is almost simple if it has a nonabelian simple normal subgroup whose
+centralizer is trivial. Equivalently, $\operatorname{Inn}(S) \leqslant G \leqslant
+\operatorname{Aut}(S)$ for a nonabelian finite simple group $S$.
+-/
+def IsAlmostSimple (G : Type*) [Group G] : Prop :=
+  ∃ N : Subgroup G, N.Normal ∧ IsSimpleGroup N ∧ ¬ IsMulCommutative N ∧
+    Subgroup.centralizer (N : Set G) = ⊥
+
+/--
+Is there an almost simple but not simple finite group which is recognizable by the isomorphism
+type of its Gruenberg--Kegel graph?
+-/
+@[category research open, question, AMS 20]
+theorem kourovka_21_95 :
+    ∃ G : FinGrp, IsAlmostSimple G.carrier ∧ ¬ IsSimpleGroup G.carrier ∧
+      RecognizableByPrimeGraph G := by
+  sorry
+
+/-- A cyclic group of prime order is simple. -/
+@[category test, AMS 20]
+theorem isSimpleGroup_zmod_prime (p : ℕ) [Fact p.Prime] :
+    IsSimpleGroup (Multiplicative (ZMod p)) := by
+  apply isSimpleGroup_of_prime_card (p := p)
+  simp [Nat.card_eq_fintype_card, ZMod.card]
+
+/-- An abelian group is not almost simple, since it has no nonabelian simple subgroup. -/
+@[category test, AMS 20]
+theorem not_isAlmostSimple_of_comm {G : Type*} [CommGroup G] : ¬ IsAlmostSimple G := by
+  rintro ⟨N, _, _, hN, _⟩
+  exact hN (IsMulCommutative.of_comm (fun a b => Subtype.ext (mul_comm a.1 b.1)))
+
+end Kourovka.«21.95»
