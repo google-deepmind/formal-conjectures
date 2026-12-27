@@ -34,6 +34,8 @@ for some prime $q$ and $k ≥ 0$?
 This is mentioned as B46
 in [Unsolved Problems in Number Theory](https://doi.org/10.1007/978-0-387-26677-0)
 by *Richard K. Guy*
+
+See also [OEIS A074781](https://oeis.org/A074781).
  -/
 @[category research open, question, AMS 11]
 theorem erdos_1065.parts.i :
