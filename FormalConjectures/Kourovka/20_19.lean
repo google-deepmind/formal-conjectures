@@ -29,7 +29,7 @@ question only.
 The notebook records that the answer is negative if one of the two subgroups is normal. An
 infinite finitely generated commensurated subgroup of a non-abelian free group of finite rank
 has finite index, so two such subgroups cannot intersect trivially. The general question, which
-allows infinitely generated subgroups, remains open. The December 2026 Kourovka Notebook lists
+allows infinitely generated subgroups, was open until Nilradical's affirmative solution. The December 2026 Kourovka Notebook lists
 Problem 20.19 with no solution comment.
 
 *References:*
@@ -112,8 +112,10 @@ theorem freeRankTwo_generators_not_commute :
 /--
 Kourovka Notebook Problem 20.19, free-group case. Can a non-abelian free group contain two
 infinite commensurated subgroups with trivial intersection?
+
+Solved affirmatively by Nilradical, [Kourovka 20.19](https://nilradical.ai/results/kourovka-20-19/).
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_20_19 :
     ∃ (α : Type) (_ : 2 ≤ Cardinal.mk α) (A B : Subgroup (FreeGroup α)),
       Infinite A ∧ Infinite B ∧ IsCommensurated A ∧ IsCommensurated B ∧ A ⊓ B = ⊥ := by
