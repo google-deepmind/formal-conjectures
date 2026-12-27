@@ -30,10 +30,6 @@ by N. M. Suchkov
 
 namespace Kourovka.«18.96»
 
-/-- A group is locally finite if every finitely generated subgroup is finite. -/
-def IsLocallyFiniteGroup (G : Type*) [Group G] : Prop :=
-  ∀ H : Subgroup G, H.FG → Finite H
-
 /--
 Suppose that a periodic group $G$ contains involutions and the centralizer of each involution is
 locally finite. Is it true that $G$ has a nontrivial locally finite normal subgroup?
