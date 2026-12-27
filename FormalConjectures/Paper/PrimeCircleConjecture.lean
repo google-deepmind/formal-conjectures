@@ -22,9 +22,11 @@ public import FormalConjecturesUtil
 # The prime circle conjecture
 
 A *prime circle* of order $2n$ is a circular arrangement of the numbers $1, \dots, 2n$ in which
-every two adjacent numbers, including the last and the first, have a prime sum. Equivalently, the
-*prime sum graph* $\Gamma_n$ with vertex set $\{1, \dots, 2n\}$, in which two distinct vertices
-are adjacent when their sum is prime, has a Hamiltonian cycle.
+every two adjacent numbers, including the last and the first, have a prime sum. For $n \ge 2$,
+this is equivalent to the *prime sum graph* $\Gamma_n$ with vertex set $\{1, \dots, 2n\}$, in
+which two distinct vertices are adjacent when their sum is prime, having a Hamiltonian cycle.
+For $n = 1$, the circular arrangement $(1, 2)$ is a prime circle, but $\Gamma_1$ is a single edge
+and has no cycle.
 
 Filz posed the conjecture in 1982, and it is recorded in Guy's *Unsolved Problems in Number
 Theory*. In 2026 She proved that a prime circle of order $2n$ exists for every sufficiently large
@@ -61,12 +63,12 @@ instance (n : ℕ) : DecidableRel (primeSumGraph n).Adj := fun i j =>
 /--
 **The prime circle conjecture (Filz, 1982).**
 
-For every $n \ge 1$, the prime sum graph $\Gamma_n$ on $\{1, \dots, 2n\}$ is Hamiltonian; that
-is, $1, \dots, 2n$ can be arranged in a circle so that every two adjacent numbers have a prime
-sum.
+For every $n \ge 2$, the prime sum graph $\Gamma_n$ on $\{1, \dots, 2n\}$ is Hamiltonian; that
+is, $1, \dots, 2n$ can be arranged in a circle so that every two adjacent numbers
+have a prime sum.
 -/
 @[category research open, AMS 5 11]
-theorem prime_circle_conjecture : ∀ n : ℕ, 1 ≤ n → (primeSumGraph n).IsHamiltonian := by
+theorem prime_circle_conjecture : ∀ n : ℕ, 2 ≤ n → (primeSumGraph n).IsHamiltonian := by
   sorry
 
 /--
