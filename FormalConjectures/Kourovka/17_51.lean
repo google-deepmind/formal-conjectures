@@ -48,8 +48,11 @@ Is it true that every non-discrete topological group containing no countable ope
 exponent $2$ can be partitioned into two dense subsets?
 
 Topological groups are assumed Hausdorff. If the group is abelian or countable, the answer is yes.
+
+This was answered affirmatively by Nilradical's [solution and recorded
+verification](https://nilradical.ai/results/kourovka-17-51/).
 -/
-@[category research open, question, AMS 20 22 54]
+@[category research solved, question, AMS 20 22 54]
 theorem kourovka_17_51.parts.i :
     ∀ (G : Type) (_ : Group G) (_ : TopologicalSpace G) (_ : IsTopologicalGroup G)
       (_ : T2Space G), IsAdmissible G → HasDensePartition G (Fin 2) := by
@@ -60,8 +63,11 @@ Is it true that every non-discrete topological group containing no countable ope
 exponent $2$ can be partitioned into infinitely many dense subsets?
 
 Topological groups are assumed Hausdorff. If the group is abelian or countable, the answer is yes.
+
+This was answered affirmatively by Nilradical's [solution and recorded
+verification](https://nilradical.ai/results/kourovka-17-51/).
 -/
-@[category research open, question, AMS 20 22 54]
+@[category research solved, question, AMS 20 22 54]
 theorem kourovka_17_51.parts.ii :
     ∀ (G : Type) (_ : Group G) (_ : TopologicalSpace G) (_ : IsTopologicalGroup G)
       (_ : T2Space G), IsAdmissible G → HasDensePartition G ℕ := by
