@@ -65,10 +65,14 @@ independent set of the shape
 $$\left\{ \sum_{i\in S}a_i : S\subseteq \{1,\ldots,k\}\right\}$$
 for some $a_1,\ldots,a_k$ (provided $n$ is sufficiently large depending on $k$).
 
-The general question of an independent Hindman set remains open. Here the $a_i$ are taken to be
+Here the $a_i$ are taken to be
 distinct positive integers and $S$ ranges over the nonempty subsets of $\{1,\ldots,k\}$.
+
+The answer is yes: Brown gave a Lean proof, registered as
+[PALOMAR-2026-12-21-000070](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000070).
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000070"]
 theorem erdos_895.variants.hindman :
     ∀ k : ℕ, ∀ᶠ n in atTop, ∀ G : SimpleGraph (Set.Icc 1 n), G.CliqueFree 3 →
       ∃ a : Fin k → ℕ, StrictMono a ∧ ∃ I : Set (Set.Icc 1 n), G.IsIndepSet I ∧

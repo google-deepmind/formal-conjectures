@@ -63,4 +63,22 @@ theorem twin_primes.variants.bounded_gaps :
     {p : ℕ | Prime p ∧ ∃ q : ℕ, Prime q ∧ p < q ∧ q ≤ p + 246}.Infinite := by
   sorry
 
+/-- Twin primes satisfy the prime alternative in Chen's theorem for $h = 2$. -/
+@[category test, AMS 11]
+theorem twin_primes.test.chen
+    (h : {p : ℕ | Prime p ∧ Prime (p + 2)}.Infinite) :
+    {p : ℕ | Prime p ∧ (Prime (p + 2) ∨ ∃ q r : ℕ, Prime q ∧ Prime r ∧ p + 2 = q * r)}.Infinite := by
+  apply h.mono
+  intro p hp
+  exact ⟨hp.1, Or.inl hp.2⟩
+
+/-- The upper twin prime witnesses the bounded-gap statement with bound $246$. -/
+@[category test, AMS 11]
+theorem twin_primes.test.bounded_gaps
+    (h : {p : ℕ | Prime p ∧ Prime (p + 2)}.Infinite) :
+    {p : ℕ | Prime p ∧ ∃ q : ℕ, Prime q ∧ p < q ∧ q ≤ p + 246}.Infinite := by
+  apply h.mono
+  intro p hp
+  exact ⟨hp.1, p + 2, hp.2, by omega, by omega⟩
+
 end TwinPrimes
