@@ -32,7 +32,8 @@ whether there are infinitely many unique primes in base $10$.
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Unique_prime)
 - [OEIS A040017](https://oeis.org/A040017)
-- S. Yates (1980), *Unique-period primes*, J. Recreational Math. 13, 275–281.
+- S. Yates, "Periods of unique primes," *Mathematics Magazine* 53(5), 314 (1980).
+- C. Caldwell and H. Dubner, "Unique period primes," *J. Recreational Math.* 29(1), 43–48 (1998).
 -/
 
 @[expose] public section
@@ -220,9 +221,12 @@ theorem not_isUniquePrime_7 : ¬ IsUniquePrime 7 := by
   omega
 
 /--
-There are infinitely many unique primes in base $10$ (OEIS A040017).
+Are there infinitely many unique primes in base $10$?
+This question is posed by C. Caldwell and H. Dubner, "Unique period primes,"
+*J. Recreational Math.* 29(1), 43–48 (1998).
+See [OEIS A040017](https://oeis.org/A040017) for examples.
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem infinitely_many_unique_primes :
     Set.Infinite {p : ℕ | IsUniquePrime p} := by
   sorry
