@@ -48,13 +48,9 @@ namespace ChordalLongestPathTransversal
 
 variable {V : Type*}
 
-/-- A walk `p` is a **longest path** when it is a path and no path of `G` is longer. -/
-def IsLongestPath (G : SimpleGraph V) {u v : V} (p : G.Walk u v) : Prop :=
-  p.IsPath ∧ ∀ (u' v' : V) (q : G.Walk u' v'), q.IsPath → q.length ≤ p.length
-
 /-- `v` **lies on every longest path** of `G` when every longest path contains `v`. -/
 def LiesOnEveryLongestPath (G : SimpleGraph V) (v : V) : Prop :=
-  ∀ (u w : V) (p : G.Walk u w), IsLongestPath G p → v ∈ p.support
+  ∀ (u w : V) (p : G.Walk u w), G.IsLongestPath p → v ∈ p.support
 
 /--
 **The chordal longest-path transversal question.**
@@ -67,13 +63,6 @@ theorem chordal_longest_path_transversal :
     ∀ {V : Type} [Fintype V] (G : SimpleGraph V),
       G.Connected → G.IsChordal → ∃ v : V, LiesOnEveryLongestPath G v := by
   sorry
-
-/-- An acyclic graph is chordal. -/
-@[category API, AMS 5]
-lemma isChordal_of_isAcyclic {G : SimpleGraph V} (h : G.IsAcyclic) : G.IsChordal := by
-  intro k hk ⟨f⟩
-  have hfree : (cycleGraph k).Free G := (isAcyclic_iff_free_cycleGraph.mp h) k (by omega)
-  exact hfree f.isContained
 
 /-- Every path graph is chordal. -/
 @[category API, AMS 5]
@@ -93,21 +82,15 @@ lemma isChordal_completeGraph : (⊤ : SimpleGraph V).IsChordal := by
       exact f.map_adj_iff.mp (f.injective.ne huv)
   exact (not_le_of_gt hk) (cycleGraph_eq_top_iff.mp htop)
 
-/-- The $4$-cycle is not chordal. -/
-@[category API, AMS 5]
-lemma not_isChordal_cycleGraph_four : ¬ (cycleGraph 4).IsChordal := by
-  intro h
-  exact h 4 (by decide) IsIndContained.rfl
-
 /-- A path visits at most every vertex. -/
 @[category API, AMS 5]
-lemma length_add_one_le_card [Fintype V] {G : SimpleGraph V} {u v : V}
+private lemma length_add_one_le_card [Fintype V] {G : SimpleGraph V} {u v : V}
     (p : G.Walk u v) (hp : p.IsPath) : p.length + 1 ≤ Fintype.card V := by
   simpa [Walk.length_support] using hp.support_nodup.length_le_card
 
 /-- If a path visits every vertex, then every vertex lies on it. -/
 @[category API, AMS 5]
-lemma mem_support_of_length_add_one_eq_card [Fintype V] [DecidableEq V]
+private lemma mem_support_of_length_add_one_eq_card [Fintype V] [DecidableEq V]
     {G : SimpleGraph V} {u v : V}
     (p : G.Walk u v) (hp : p.IsPath) (hlen : p.length + 1 = Fintype.card V) (w : V) :
     w ∈ p.support := by
@@ -119,7 +102,7 @@ lemma mem_support_of_length_add_one_eq_card [Fintype V] [DecidableEq V]
 
 /-- Consecutive vertices of `finRange n` are adjacent in the path graph. -/
 @[category API, AMS 5]
-lemma isChain_finRange_pathGraph (n : ℕ) :
+private lemma isChain_finRange_pathGraph (n : ℕ) :
     (List.finRange n).IsChain (pathGraph n).Adj := by
   rw [List.isChain_iff_getElem]
   intro i hi
@@ -127,7 +110,7 @@ lemma isChain_finRange_pathGraph (n : ℕ) :
 
 /-- Consecutive vertices of `finRange n` are adjacent in the complete graph. -/
 @[category API, AMS 5]
-lemma isChain_finRange_top (n : ℕ) :
+private lemma isChain_finRange_top (n : ℕ) :
     (List.finRange n).IsChain (⊤ : SimpleGraph (Fin n)).Adj := by
   rw [List.isChain_iff_getElem]
   intro i hi
@@ -135,7 +118,7 @@ lemma isChain_finRange_top (n : ℕ) :
 
 /-- The path graph on `n+1` vertices has a path through every vertex. -/
 @[category API, AMS 5]
-lemma exists_spanning_path_pathGraph (n : ℕ) :
+private lemma exists_spanning_path_pathGraph (n : ℕ) :
     ∃ (u v : Fin (n + 1)) (p : (pathGraph (n + 1)).Walk u v),
       p.IsPath ∧ p.length + 1 = n + 1 := by
   have hne : List.finRange (n + 1) ≠ [] := by simp
@@ -146,7 +129,7 @@ lemma exists_spanning_path_pathGraph (n : ℕ) :
 
 /-- The complete graph on `n+1` vertices has a path through every vertex. -/
 @[category API, AMS 5]
-lemma exists_spanning_path_completeGraph (n : ℕ) :
+private lemma exists_spanning_path_completeGraph (n : ℕ) :
     ∃ (u v : Fin (n + 1)) (p : (⊤ : SimpleGraph (Fin (n + 1))).Walk u v),
       p.IsPath ∧ p.length + 1 = n + 1 := by
   have hne : List.finRange (n + 1) ≠ [] := by simp
@@ -157,7 +140,7 @@ lemma exists_spanning_path_completeGraph (n : ℕ) :
 
 /-- A spanning longest path forces every vertex to lie on every longest path. -/
 @[category API, AMS 5]
-lemma liesOnEveryLongestPath_of_spanning [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+private lemma liesOnEveryLongestPath_of_spanning [Fintype V] [DecidableEq V] {G : SimpleGraph V}
     (hspan : ∃ (u v : V) (p : G.Walk u v), p.IsPath ∧ p.length + 1 = Fintype.card V)
     (w : V) : LiesOnEveryLongestPath G w := by
   intro u v p hp
