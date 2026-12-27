@@ -69,8 +69,12 @@ def IsHopfian (G : Type*) [Group G] : Prop :=
 /--
 Is it true that if $G$ is a finitely generated group and the variety $\operatorname{Var}(G)$ it
 generates is small, then $G$ satisfies the maximal condition on normal subgroups?
+
+The answer is affirmative. Nilradical's pinned theorem $\texttt{K1798.kourovka\_17\_98a}$ proves
+the ascending chain condition on normal subgroups for finitely generated groups generating small
+varieties. [Result and verification record](https://nilradical.ai/results/kourovka-17-98a/).
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_17_98.parts.i :
     ∀ (G : Type) (_ : Group G), Group.FG G → IsSmall (generatedVariety G) →
       HasMaximalConditionNormal G := by
@@ -79,6 +83,12 @@ theorem kourovka_17_98.parts.i :
 /--
 Is it true that a variety is small if and only if all its finitely generated groups have the
 Hopf property?
+
+The forward implication is known: if a variety is small, then all its finitely generated groups
+have the Hopf property. Indeed, a finitely generated member generates a subvariety of the given
+small variety, and the ascending chain condition on the kernels of iterates of a surjective
+endomorphism implies injectivity; see Nilradical's [result and verification
+record](https://nilradical.ai/results/kourovka-17-98a/). The converse implication remains open.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_17_98.parts.ii :
