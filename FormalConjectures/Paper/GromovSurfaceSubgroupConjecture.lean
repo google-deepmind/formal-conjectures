@@ -68,7 +68,7 @@ lemma surfaceRelator_eq_one (g : ℕ) :
 
 /-- **Gromov's surface subgroup conjecture.** Every one-ended Gromov-hyperbolic group contains a
 subgroup isomorphic to $\pi_1(\Sigma_g)$ for some $g \ge 2$. -/
-@[category research open, AMS 20]
+@[category research open, question, AMS 20]
 theorem gromov_surface_subgroup_conjecture (G : Type) [Group G] [Group.IsHyperbolic G]
     (S : Set G) (hSfin : S.Finite) (h1 : (1 : G) ∉ S) (hsymm : ∀ s ∈ S, s⁻¹ ∈ S)
     (hgen : Subgroup.closure S = ⊤) (hone : Group.IsOneEnded G S) :
