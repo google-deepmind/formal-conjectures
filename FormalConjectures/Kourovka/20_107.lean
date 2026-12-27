@@ -45,7 +45,7 @@ is still open whether the normal closure of a left $3$-Engel involution is local
 
 open scoped commutatorElement
 
-namespace LeftThreeEngelExponentEight
+namespace Kourovka.«20.107»
 
 /-- A group has exponent $8$ if every element satisfies $g^8 = 1$. -/
 def HasExponentEight (G : Type*) [Group G] : Prop :=
@@ -111,4 +111,4 @@ theorem kourovka_20_107 :
         IsLocallyFinite (Subgroup.normalClosure ({x} : Set G)) := by
   sorry
 
-end LeftThreeEngelExponentEight
+end Kourovka.«20.107»
