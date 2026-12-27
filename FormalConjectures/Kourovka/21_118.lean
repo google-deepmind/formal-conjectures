@@ -32,35 +32,31 @@ The problem is attributed to A. Thom.
 namespace Kourovka.«21.118»
 
 /--
-A group is *amenable* if it admits a finitely additive, left-invariant probability measure
-defined on all of its subsets.
--/
-def IsAmenableGroup (G : Type*) [Group G] : Prop :=
-  ∃ μ : Set G → ℝ, (∀ s, 0 ≤ μ s) ∧ μ Set.univ = 1 ∧
-    (∀ s t, Disjoint s t → μ (s ∪ t) = μ s + μ t) ∧
-    ∀ (g : G) (s : Set G), μ ((fun x => g * x) '' s) = μ s
-
-/--
 (A. Thom). Is there any group which is not isomorphic to the quotient of a residually finite
 group by an amenable normal subgroup?
+
+The answer is affirmative. The [affirmative solution](https://nilradical.ai/notes/kourovka-21-118/)
+constructs a group for which every residually finite cover has a kernel containing a free group of
+rank two, so the kernel cannot be amenable. The question as printed allows this uncountable
+witness.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_21_118 :
     ∃ (G : Type) (_ : Group G), ∀ (Γ : Type) (_ : Group Γ), Group.ResiduallyFinite Γ →
-      ∀ N : Subgroup Γ, ∀ (_ : N.Normal), IsAmenableGroup N → ¬ Nonempty (G ≃* Γ ⧸ N) := by
+      ∀ N : Subgroup Γ, ∀ (_ : N.Normal), IsAmenable N → ¬ Nonempty (G ≃* Γ ⧸ N) := by
   sorry
 
 /-- Every subsingleton group is amenable, via the measure that assigns $1$ to every nonempty
 subset. -/
 @[category test, AMS 20]
 theorem isAmenableGroup_of_subsingleton (G : Type*) [Group G] [Subsingleton G] :
-    IsAmenableGroup G := by
+    IsAmenable G := by
   classical
-  refine ⟨fun s => if s.Nonempty then 1 else 0, fun s => ?_, ?_, fun s t hst => ?_,
+  refine ⟨fun s => if s.Nonempty then 1 else 0, ⟨?_, fun s => ?_, fun s t hst => ?_⟩,
     fun g s => ?_⟩
+  · simp [Set.univ_nonempty]
   · dsimp only
     split_ifs <;> norm_num
-  · simp [Set.univ_nonempty]
   · dsimp only
     by_cases hs : s.Nonempty
     · have ht : ¬ t.Nonempty := by
@@ -79,11 +75,12 @@ theorem isAmenableGroup_of_subsingleton (G : Type*) [Group G] [Subsingleton G] :
           · exact ht ⟨x, hx⟩
         simp [hs, ht, hst']
   · have himg : ((fun x => g * x) '' s).Nonempty ↔ s.Nonempty := Set.image_nonempty
-    simp only [himg]
+    have hsmul : ((fun x => g • x) '' s).Nonempty ↔ s.Nonempty := Set.image_nonempty
+    simp only [hsmul]
 
 /-- The trivial subgroup is amenable. -/
 @[category test, AMS 20]
-theorem isAmenableGroup_bot (G : Type*) [Group G] : IsAmenableGroup (⊥ : Subgroup G) :=
+theorem isAmenableGroup_bot (G : Type*) [Group G] : IsAmenable (⊥ : Subgroup G) :=
   isAmenableGroup_of_subsingleton _
 
 /-- The quotient of a group by its trivial normal subgroup is isomorphic to the group itself. -/
