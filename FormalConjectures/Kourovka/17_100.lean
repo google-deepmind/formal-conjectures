@@ -37,7 +37,7 @@ If true, this implies the solvability of groups of odd order, so a proof indepen
 classification of finite simple groups is of special interest. Since a character is constant on
 conjugacy classes, vanishing at one element is equivalent to vanishing on its whole class.
 -/
-@[category research open, question, AMS 20]
+@[category research open, AMS 20]
 theorem kourovka_17_100 :
     ∀ (G : Type) (_ : Group G), Finite G →
       ∀ (V : Type) (_ : AddCommGroup V) (_ : Module ℂ V) (ρ : Representation ℂ G V),
