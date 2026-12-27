@@ -26,6 +26,9 @@ public import FormalConjecturesUtil
   paths." *Discrete Appl. Math.* 161, pp. 1421--1426.
 * [LL16] Leader, I. and Long, E. (2016). "Long geodesics in subgraphs of the cube."
   *Discrete Math.* 326, pp. 29--33.
+* [Ki25] Kirchweger, M., Peitl, T., Subercaseaux, B. and Szeider, S. (2025).
+  "From the Finite to the Infinite: Sharper Asymptotic Bounds on Norin's Conjecture via SAT."
+  [arXiv:2511.08386](https://arxiv.org/abs/2511.08386).
 * [Ho26] Hollom, L. (2026). "Hypercube geodesics with few colour changes."
   [arXiv:2605.20184](https://arxiv.org/abs/2605.20184).
 -/
@@ -50,7 +53,8 @@ def colourChanges {V : Type*} (c : Sym2 V → Bool) : List (Sym2 V) → ℕ
 Every $2$-colouring of the edges of the $n$-dimensional hypercube $Q_n$ contains a path between
 some vertex and its antipode that changes colour at most once.
 
-The conjecture has been verified for $n \le 8$ by computer search. Hollom [Ho26] proved that
+The conjecture has been verified for $n \le 7$ by computer search; see [Ki25, Section 1.1]
+and [Ho26, Section 1]. Hollom [Ho26] proved that
 there is always a geodesic between some vertex and its antipode with $O(\sqrt n)$ colour
 changes, but the conjecture itself remains open.
 -/
