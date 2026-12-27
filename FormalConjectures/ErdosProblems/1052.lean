@@ -22,6 +22,9 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/1052](https://www.erdosproblems.com/1052)
+- [Wikipedia - Unitary perfect number](https://en.wikipedia.org/wiki/Unitary_perfect_number)
+- [Su66] Subbarao, M. V., *Are there an infinity of unitary perfect numbers?*,
+  Amer. Math. Monthly 73 (1966), 638.
 - [SuWa66] Subbarao, M. V. and Warren, L. J., *Unitary perfect numbers*.
   Canad. Math. Bull. 9 (1966), 147–153.
 -/
@@ -40,7 +43,11 @@ def IsUnitaryPerfect (n : ℕ) : Prop :=
   ∑ i ∈ properUnitaryDivisors n, i = n ∧ 0 < n
 
 /--
-Are there only finitely many unitary perfect numbers? -/
+Are there only finitely many unitary perfect numbers?
+
+The opposite question is whether there are infinitely many unitary perfect numbers.
+See [Su66] and [Wikipedia](https://en.wikipedia.org/wiki/Unitary_perfect_number).
+-/
 @[category research open, question, AMS 11]
 theorem erdos_1052 :
     {n | IsUnitaryPerfect n}.Finite := by
