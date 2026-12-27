@@ -23,8 +23,7 @@ public import FormalConjecturesUtil
 A prime $p$ is an anti-primorial prime if it cannot be written as the sum of a primorial and a
 prime (OEIS A175974). Let $\pi_{ap}(x)$ be the number of such primes at most $x$.
 The source asks for an asymptotic expression for $\pi_{ap}(x)$. A Hardy–Littlewood heuristic
-in the comments suggests $\pi_{ap}(x)\sim e^{-e^\gamma}\pi(x)$, although the source reports
-that this heuristic fits the available numerical data poorly.
+in the comments suggests $\pi_{ap}(x)\sim e^{-e^\gamma}\pi(x)$.
 
 *References:*
 - [mathoverflow/510445](https://mathoverflow.net/questions/510445).
