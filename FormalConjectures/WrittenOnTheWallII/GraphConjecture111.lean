@@ -45,6 +45,9 @@ where $\alpha(G)$ is the independence number, $S$ is the set of vertices of maxi
 in the complement $\overline{G}$, $\overline{N}(S)$ is the set of vertices adjacent in
 $\overline{G}$ to a vertex of $S$, and $l_{\mathrm{avg}}(G)$ is the average over $v$ of the
 independence number of the subgraph of $G$ induced by the neighbourhood of $v$.
+
+Proved in Lean 4 in
+[Waleed's Palomar proof](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000189&version=1).
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000189&version=1"]
