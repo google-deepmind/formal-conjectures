@@ -27,7 +27,8 @@ A group is metabelian when its second derived subgroup is trivial. The operator 
 homomorphic images, $\mathbf{S}$ takes isomorphic copies of subgroups, $\mathbf{P}$ takes unrestricted direct
 products, and $\mathbf{P}_f$ takes finite direct products. Bergman proved that the operators
 $\mathbf{HSP}$ and $\mathbf{SHPS}$ differ on classes of metabelian groups, and asked the finite-product
-containment as Question 27.
+containment as Question 27. The class of groups and the product index types are both taken in
+`Type 0`.
 
 The December 2026 Kourovka Notebook lists Problem 21.17 with no solution comment. Bergman
 still records the same question as open in August 2026.
@@ -42,7 +43,7 @@ still records the same question as open in August 2026.
 
 @[expose] public section
 
-namespace MetabelianHSPfInclusion
+namespace Kourovka.«21_17»
 
 /-- A group is metabelian if its second derived subgroup is trivial. -/
 def IsMetabelian (G : Type*) [Group G] : Prop :=
@@ -130,4 +131,4 @@ theorem kourovka_21_17 :
           Subgroups (HomImages (Products (Subgroups M))) G := by
   sorry
 
-end MetabelianHSPfInclusion
+end Kourovka.«21_17»
