@@ -23,8 +23,9 @@ public import FormalConjecturesUtil
 As $N \to \infty$, the proportion of integers $x \in [1, N]$ for which the interval
 $[x - \ln x, x + \ln x]$ contains a prime tends to $1 - e^{-2}$.
 
-The original question asks whether this proportion remains bounded below by a positive constant.
-The accepted answer notes that this is known, and records the conjecture formalized here.
+The original question asks whether the observed lower bound $c > 0.8$ for this proportion persists
+as $N \to \infty$. The accepted answer notes that a lower bound by *some* positive constant is
+known, and records the conjecture formalized here.
 Heuristically, the number of primes in such an interval behaves like a Poisson random variable
 with mean $2$, so the probability of finding at least one prime is $1 - e^{-2}$.
 
