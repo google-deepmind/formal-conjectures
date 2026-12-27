@@ -26,6 +26,11 @@ and the same Dehn invariant. The corresponding statement in hyperbolic 3-space i
 invariant remains an obstruction, and it is unknown whether volume and the Dehn invariant together
 determine scissors congruence.
 
+The statement below is the compact convex case: the inputs are compact convex hyperbolic
+polyhedra (convex hulls of finitely many points). The formulation on the scissors congruence
+group, whose generators include finite unions of simplices ([Dupont, §1](https://webusers.imj-prg.fr/~julien.marche/Ref_GL_GT/Dupont_Scissors_congruences.pdf#page=14)),
+is not formalized here.
+
 *References:*
 * Wikipedia, *Hilbert's third problem*,
   https://en.wikipedia.org/wiki/Hilbert%27s_third_problem.
@@ -127,12 +132,12 @@ def hypHalfSpace (n : Vec4) : Set H3 :=
 def IsSupportingPlane (P : HyperbolicPolyhedron) (n : Vec4) : Prop :=
   lorentz n n = 1 ∧ P.carrier ⊆ hypHalfSpace n ∧ (P.carrier ∩ hypPlane n).Nonempty
 
-/-- Two vertices span an edge when their segment lies on the boundary and contains no other vertex. -/
+/-- Two vertices span an edge when the segment between them is a one-dimensional face of the
+polyhedron, i.e. the intersection of the polyhedron with some supporting plane. This excludes
+diagonals of polygonal facets, which lie on the boundary but are not faces. -/
 def IsEdge (P : HyperbolicPolyhedron) (u v : H3) : Prop :=
   u ∈ P.vertices ∧ v ∈ P.vertices ∧ u ≠ v ∧
-    hypSegment u v ⊆ P.carrier ∧
-      (∀ z ∈ hypSegment u v, z ∉ interior P.carrier) ∧
-        ∀ w ∈ P.vertices, w ∈ hypSegment u v → w = u ∨ w = v
+    ∃ n : Vec4, IsSupportingPlane P n ∧ P.carrier ∩ hypPlane n = hypSegment u v
 
 /-- Lexicographic order on hyperboloid coordinates, used to orient each edge once. -/
 def coordLE (x y : H3) : Prop :=
@@ -150,11 +155,17 @@ noncomputable def edges (P : HyperbolicPolyhedron) : Finset (H3 × H3) :=
 noncomputable def edgeLength (e : H3 × H3) : ℝ :=
   hypDist e.1 e.2
 
-/-- The interior dihedral angle at an edge, computed from two supporting face normals. -/
+/-- The interior dihedral angle at an edge, computed from the outward normals of the two
+supporting planes that cut out the two two-dimensional faces incident to the edge. Requiring
+each plane to meet the polyhedron in more than the edge excludes planes that support the
+polyhedron only along the edge. -/
 noncomputable def dihedralAngle (P : HyperbolicPolyhedron) (e : H3 × H3) : ℝ :=
   open scoped Classical in
   if h : ∃ n m : Vec4, IsSupportingPlane P n ∧ IsSupportingPlane P m ∧
-      e.1 ∈ hypPlane n ∧ e.2 ∈ hypPlane n ∧ e.1 ∈ hypPlane m ∧ e.2 ∈ hypPlane m ∧ n ≠ m then
+      hypSegment e.1 e.2 ⊆ hypPlane n ∧ hypSegment e.1 e.2 ⊆ hypPlane m ∧
+        ¬ P.carrier ∩ hypPlane n ⊆ hypSegment e.1 e.2 ∧
+          ¬ P.carrier ∩ hypPlane m ⊆ hypSegment e.1 e.2 ∧
+            hypPlane n ≠ hypPlane m then
     let n := h.choose
     let m := h.choose_spec.choose
     Real.arccos (max (-1) (min 1 (-lorentz n m)))
