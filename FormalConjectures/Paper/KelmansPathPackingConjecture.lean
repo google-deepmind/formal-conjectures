@@ -59,7 +59,7 @@ instance {V : Type*} (G : SimpleGraph V) [DecidableRel G.Adj] [DecidableEq V] (u
 Every $3$-connected cubic graph has pairwise vertex-disjoint paths of length $2$ covering all
 but at most two of its vertices.
 -/
-@[category research open, AMS 5]
+@[category research open, question, AMS 5]
 theorem kelmans_path_packing_conjecture :
     ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
       G.IsRegularOfDegree 3 → IsKConnected G 3 →
