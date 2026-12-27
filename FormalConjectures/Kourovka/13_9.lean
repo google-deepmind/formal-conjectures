@@ -30,21 +30,6 @@ by V. V. Belyaev, B. Hartley
 
 namespace Kourovka.«13.9»
 
-/-- A group is a *Prüfer $p$-group* (quasicyclic $p$-group) if it is the union of an ascending
-chain of cyclic subgroups of orders $p^0, p^1, p^2, \ldots$. -/
-def IsPruferGroup (p : ℕ) (P : Type) [Group P] : Prop :=
-  p.Prime ∧ ∃ C : ℕ → Subgroup P,
-    (∀ n, C n ≤ C (n + 1)) ∧
-    (∀ n, IsCyclic (C n) ∧ Nat.card (C n) = p ^ n) ∧
-    ∀ x : P, ∃ n, x ∈ C n
-
-/-- A group is a *Chernikov group* if it has a normal subgroup of finite index that is a direct
-product of finitely many Prüfer groups. -/
-def IsChernikov (G : Type) [Group G] : Prop :=
-  ∃ H : Subgroup G, H.Normal ∧ H.FiniteIndex ∧
-    ∃ (n : ℕ) (P : Fin n → Type) (_ : ∀ i, Group (P i)),
-      (∀ i, ∃ p, IsPruferGroup p (P i)) ∧ Nonempty (H ≃* ((i : Fin n) → P i))
-
 /-- A group is *locally soluble* if every finitely generated subgroup is soluble. -/
 def IsLocallySoluble (G : Type*) [Group G] : Prop :=
   ∀ H : Subgroup G, H.FG → Group.IsSolvable H
