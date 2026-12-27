@@ -35,41 +35,40 @@ problem by Guy at the end of Section C1, and it has been checked for all $n < 10
 
 namespace OeisA36468
 
-/-- $3 = 1 + 2$ and $1^2 + 2^2 = 5$ is prime. -/
-@[category test, AMS 11]
-theorem three_repr : ∃ a b : ℕ, 0 < a ∧ a < b ∧ a + b = 3 ∧ Nat.Prime (a ^ 2 + b ^ 2) :=
-  ⟨1, 2, by norm_num, by norm_num, by norm_num, by norm_num⟩
+/-- The number of ways to write $2n+1$ as $x+y$ with $0 < x < y$ and $x^2+y^2$ prime. -/
+def a (n : ℕ) : ℕ :=
+  ((Finset.range (2 * n + 1) ×ˢ Finset.range (2 * n + 1)).filter
+    fun xy ↦ 0 < xy.1 ∧ xy.1 < xy.2 ∧ xy.1 + xy.2 = 2 * n + 1 ∧
+      Nat.Prime (xy.1 ^ 2 + xy.2 ^ 2)).card
 
-/-- $5 = 2 + 3$ and $2^2 + 3^2 = 13$ is prime. -/
 @[category test, AMS 11]
-theorem five_repr : ∃ a b : ℕ, 0 < a ∧ a < b ∧ a + b = 5 ∧ Nat.Prime (a ^ 2 + b ^ 2) :=
-  ⟨2, 3, by norm_num, by norm_num, by norm_num, by norm_num⟩
+theorem a_1 : a 1 = 1 := by
+  decide +kernel
 
-/-- $7 = 1 + 6$ and $1^2 + 6^2 = 37$ is prime. -/
 @[category test, AMS 11]
-theorem seven_repr : ∃ a b : ℕ, 0 < a ∧ a < b ∧ a + b = 7 ∧ Nat.Prime (a ^ 2 + b ^ 2) :=
-  ⟨1, 6, by norm_num, by norm_num, by norm_num, by norm_num⟩
+theorem a_2 : a 2 = 2 := by
+  decide +kernel
 
-/-- $9 = 2 + 7$ and $2^2 + 7^2 = 53$ is prime. -/
 @[category test, AMS 11]
-theorem nine_repr : ∃ a b : ℕ, 0 < a ∧ a < b ∧ a + b = 9 ∧ Nat.Prime (a ^ 2 + b ^ 2) :=
-  ⟨2, 7, by norm_num, by norm_num, by norm_num, by norm_num⟩
+theorem a_3 : a 3 = 2 := by
+  decide +kernel
 
-/-- $11 = 1 + 10$ and $1^2 + 10^2 = 101$ is prime. -/
 @[category test, AMS 11]
-theorem eleven_repr : ∃ a b : ℕ, 0 < a ∧ a < b ∧ a + b = 11 ∧ Nat.Prime (a ^ 2 + b ^ 2) :=
-  ⟨1, 10, by norm_num, by norm_num, by norm_num, by norm_num⟩
+theorem a_4 : a 4 = 2 := by
+  decide +kernel
 
-/-- $2^2 + 5^2 = 29$ is prime, giving the representation $7 = 2 + 5$. -/
 @[category test, AMS 11]
-theorem twenty_nine_prime : Nat.Prime (2 ^ 2 + 5 ^ 2) := by
-  norm_num
+theorem a_5 : a 5 = 3 := by
+  decide +kernel
 
 /--
-Zhang Ming-Zhi's question: is every odd integer $m > 1$ of the form $a + b$ with
+"Zhang Ming-Zhi [...] asks if $a(m)$ is always $> 0$."
+- [OEIS A036468](https://oeis.org/A036468#comments)
+
+Equivalently, is every odd integer $m > 1$ of the form $a + b$ with
 $0 < a < b$ and $a^2 + b^2$ prime?
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem conjecture : ∀ m : ℕ, Odd m → 1 < m →
     ∃ a b : ℕ, 0 < a ∧ a < b ∧ a + b = m ∧ Nat.Prime (a ^ 2 + b ^ 2) := by
   sorry
