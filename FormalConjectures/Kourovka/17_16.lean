@@ -31,21 +31,6 @@ by V. G. Bardakov
 
 namespace Kourovka.«17.16»
 
-/-- Alternating word $a b a b \cdots$ of length $m$ on generators $a, b$. -/
-def alternatingBraidWord {B : Type*} (a b : B) : ℕ → FreeGroup B
-  | 0 => 1
-  | m + 1 => FreeGroup.of a * alternatingBraidWord b a m
-
-/-- Defining relators of the Artin group attached to a Coxeter matrix $M$. An entry $M_{ij} = 0$
-represents $\infty$ and imposes no relation. -/
-def artinRelators {B : Type*} (M : CoxeterMatrix B) : Set (FreeGroup B) :=
-  {r | ∃ i j : B, 2 ≤ M i j ∧
-    r = alternatingBraidWord i j (M i j) * (alternatingBraidWord j i (M i j))⁻¹}
-
-/-- The Artin group associated with the Coxeter matrix $M$. -/
-abbrev ArtinGroup {B : Type*} (M : CoxeterMatrix B) : Type _ :=
-  PresentedGroup (artinRelators M)
-
 /-- A group is linear if it embeds into $\mathrm{GL}_d(K)$ for some $d$ and some field $K$. -/
 def IsLinear (G : Type) [Group G] : Prop :=
   ∃ (K : Type) (_ : Field K) (d : ℕ) (f : G →* GL (Fin d) K), Function.Injective f
@@ -59,13 +44,7 @@ An affirmative answer is known when $A$ is a braid group.
 @[category research open, question, AMS 20]
 theorem kourovka_17_16 :
     ∀ (n : ℕ) (M : CoxeterMatrix (Fin n)), Finite M.Group →
-      IsLinear (MulAut (ArtinGroup M)) := by
+      IsLinear (MulAut (ArtinTitsGroup.ofMatrix M)) := by
   sorry
-
-/-- The alternating braid word of length $2$ is $ab$. -/
-@[category test, AMS 20]
-theorem alternatingBraidWord_two {B : Type*} (a b : B) :
-    alternatingBraidWord a b 2 = FreeGroup.of a * FreeGroup.of b := by
-  simp [alternatingBraidWord]
 
 end Kourovka.«17.16»
