@@ -57,10 +57,14 @@ theorem mathoverflow_474962.variants.unrestricted :
 
 /-- Does such a sequence with $q_k < p_k$ exist when the recursion is
 $p_{k+1} = N p_k + q_k$, for every positive even integer $N$ and every prime starting value
-at least $5$? -/
-@[category research open, question, AMS 11]
+at least $5$?
+
+The answer is no. For $N = 12$ and starting prime $s = 5$, the only primes below $s$ are $2$
+and $3$, so the first step gives $12 \cdot 5 + 2 = 62$ or $12 \cdot 5 + 3 = 63$, both
+composite. -/
+@[category research solved, question, AMS 11]
 theorem mathoverflow_474962.variants.even_multiplier :
-    ∀ N : ℕ, 0 < N → Even N →
+    ¬ ∀ N : ℕ, 0 < N → Even N →
       ∀ s : ℕ, s.Prime → 5 ≤ s →
         ∃ p q : ℕ → ℕ, p 0 = s ∧
           ∀ k : ℕ, (q k).Prime ∧ q k < p k ∧
