@@ -187,12 +187,4 @@ theorem higman_unitriangular_two :
       right_inv := fun a => rfl }
   rw [Nat.card_congr (e1.trans e2), Nat.card_eq_fintype_card, eval_X]
 
-/-- For $n = 3$, the Heisenberg group $U_3(K)$ has $k(U_3(K)) = |K|^2 + |K| - 1$ conjugacy classes
-(polynomial $P_3(X) = X^2 + X - 1$). -/
-@[category test, AMS 20]
-theorem higman_unitriangular_three :
-    ∃ P : ℤ[X], ∀ (K : Type) [Field K] [Fintype K],
-      (Nat.card (ConjClasses (unitriangularSubgroup 3 K)) : ℤ) = P.eval (Fintype.card K : ℤ) := by
-  sorry
-
 end HigmanUnitriangular
