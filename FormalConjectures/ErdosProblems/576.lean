@@ -70,7 +70,8 @@ theorem erdos_576.variants.three_dimensional :
 Erdős and Simonovits [ErSi70] proved that
 $(1/2+o(1))n^{3/2}\leq\mathrm{ex}(n;Q_3)$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/MelQiao/lean-proofs/blob/2844d5f33e59831b752dcf1f43d982823c92da26/Erdos576Lower/Solution.lean#L145"]
 theorem erdos_576.variants.lower_bound :
     ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
       (1 / 2 - ε) * (n : ℝ) ^ (3 / 2 : ℝ) ≤
