@@ -47,12 +47,16 @@ Let the group $G = AB$ be the product of two central-by-finite subgroups $A$ and
 theorem of N. Chernikov, $G$ is soluble-by-finite. Is $G$ metabelian-by-finite?
 
 Here $G = AB$ means that every element of $G$ is a product $ab$ with $a \in A$ and $b \in B$.
+
+The answer is negative. Nilradical's [counterexample](https://nilradical.ai/results/kourovka-18-3/)
+has the same factorization and center hypotheses and excludes every metabelian finite-index subgroup
+of $G$. The statement is recorded here in negated form.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_18_3 :
-    ∀ (G : Type) (_ : Group G) (A B : Subgroup G),
-      (∀ g : G, ∃ a ∈ A, ∃ b ∈ B, g = a * b) →
-      IsCentralByFinite A → IsCentralByFinite B → IsMetabelianByFinite G := by
+    ¬ (∀ (G : Type) (_ : Group G) (A B : Subgroup G),
+        (∀ g : G, ∃ a ∈ A, ∃ b ∈ B, g = a * b) →
+        IsCentralByFinite A → IsCentralByFinite B → IsMetabelianByFinite G) := by
   sorry
 
 end Kourovka.«18.3»
