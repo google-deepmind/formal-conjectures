@@ -21,7 +21,7 @@ public import FormalConjecturesUtil
 /-!
 # The Crossing Number Additivity Conjecture
 
-One of the oldest open problems in knot theory (Problem 1.67 in Kirby's problem list) asks whether
+One of the oldest open problems in knot theory (Problem 1.65 in Kirby's problem list) asks whether
 the crossing number of classical knots in $\mathbb{R}^3$ is additive under connected sum:
 $$c(K_1 \# K_2) = c(K_1) + c(K_2).$$
 
@@ -31,7 +31,7 @@ alternating knots and torus knots). Even the weaker inequality $c(K_1) \le c(K_1
 open in general.
 
 *References:*
-* R. Kirby, *Problems in low-dimensional topology*, Problem 1.67.
+* R. Kirby, *Problems in low-dimensional topology*, [Problem 1.65](https://aimath.org/~farmer/tmp/kirbyproblems.pdf#page=46).
 * M. Lackenby, *The crossing number of composite knots*, J. Topol. **2** (2009), 747–768.
 * C. Adams, *The Knot Book*, American Mathematical Society (2004).
 -/
@@ -343,7 +343,7 @@ theorem crossingNumber_unknot : crossingNumber unknot = 0 := by
 For any two oriented tame knots $K, L$ in $\mathbb{R}^3$ and their connected sum $M = K \# L$,
 $$c(M) = c(K) + c(L).$$
 -/
-@[category research open, AMS 57]
+@[category research open, question, AMS 57]
 theorem crossing_number_additivity_conjecture (K L M : Knot) (h : IsConnectedSum K L M) :
     crossingNumber M = crossingNumber K + crossingNumber L := by
   sorry
