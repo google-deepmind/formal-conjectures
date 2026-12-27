@@ -50,7 +50,7 @@ route to a positive answer but does not settle Problem 21.11.
 
 open Filter
 
-namespace UltraproductHomomorphicImages
+namespace Kourovka.«21_11»
 
 /-- An ultrafilter on $\mathbb{N}$ is nonprincipal if it contains no singleton. -/
 def IsNonprincipal (U : Ultrafilter ℕ) : Prop :=
@@ -88,10 +88,6 @@ groups if some such ultraproduct admits a surjective homomorphism onto it. -/
 def IsHomImageOfNonprincipalUltraproduct (B : Type*) [Group B] : Prop :=
   ∃ (G : ℕ → Type) (_ : ∀ n, Group (G n)) (U : Ultrafilter ℕ),
     IsNonprincipal U ∧ ∃ φ : Ultraproduct G U →* B, Function.Surjective φ
-
-/-- A group has finite exponent if some positive integer annihilates every element. -/
-def HasFiniteExponent (G : Type*) [Group G] : Prop :=
-  ∃ n : ℕ, 0 < n ∧ ∀ g : G, g ^ n = 1
 
 /-- A permutation is finitely supported if it moves only finitely many points. -/
 def IsFinitelySupported {X : Type*} (σ : Equiv.Perm X) : Prop :=
@@ -137,7 +133,8 @@ theorem isEventuallyOne_one (G : ℕ → Type*) [∀ n, Group (G n)] (U : Ultraf
 
 /-- Every finite group has finite exponent. -/
 @[category test, AMS 20]
-theorem hasFiniteExponent_of_finite (G : Type*) [Group G] [Finite G] : HasFiniteExponent G :=
+theorem exponentExists_of_finite (G : Type*) [Group G] [Finite G] :
+    Monoid.ExponentExists G :=
   ⟨Nat.card G, Nat.card_pos, fun _ => pow_card_eq_one'⟩
 
 /-- The identity permutation is finitely supported. -/
@@ -164,7 +161,7 @@ image of a nonprincipal ultraproduct of a countable family of groups?
 @[category research open, question, AMS 20]
 theorem kourovka_21_11_a_some :
     ∃ (G : Type) (_ : Group G),
-      Group.FG G ∧ Infinite G ∧ HasFiniteExponent G ∧
+      Group.FG G ∧ Infinite G ∧ Monoid.ExponentExists G ∧
         IsHomImageOfNonprincipalUltraproduct G := by
   sorry
 
@@ -175,7 +172,7 @@ image of a nonprincipal ultraproduct of a countable family of groups?
 @[category research open, question, AMS 20]
 theorem kourovka_21_11_a_all :
     ∀ (G : Type) [Group G],
-      Group.FG G → Infinite G → HasFiniteExponent G →
+      Group.FG G → Infinite G → Monoid.ExponentExists G →
         IsHomImageOfNonprincipalUltraproduct G := by
   sorry
 
@@ -199,4 +196,4 @@ theorem kourovka_21_11_b_all :
       IsHomImageOfNonprincipalUltraproduct (finitaryPermGroup X) := by
   sorry
 
-end UltraproductHomomorphicImages
+end Kourovka.«21_11»
