@@ -33,8 +33,8 @@ cycles. The remaining small-rank cases are still open.
 
 *References:*
 - [West, Hamiltonian decomposition of products](https://dwest.web.illinois.edu/openp/prodham.html)
-- [Bermond, Ann. Discrete Math. 3 (1978)](https://doi.org/10.1016/S0167-5060(08)70500-5)
-- [Stong, Discrete Math. 90 (1991)](https://doi.org/10.1016/0012-365X(91)90358-F)
+- [Bermond, Ann. Discrete Math. 3 (1978)](https://doi.org/10.1016/S0167-5060(08)70494-1)
+- [Stong, Discrete Math. 90 (1991)](https://doi.org/10.1016/0012-365X(91)90354-5)
 - [MathWorld, Hamilton Decomposition](https://mathworld.wolfram.com/HamiltonDecomposition.html)
 - [Goel, Bermond's conjecture holds at large rank, 2026](https://hexagonmath.org/2612.00350v2)
 -/
@@ -54,7 +54,7 @@ def HasHamiltonDecomposition {V : Type*} [DecidableEq V] (G : SimpleGraph V) : P
         (∀ i j, i ≠ j → ∀ e, e ∈ (c i).edgeSet → e ∉ (c j).edgeSet) ∧
           ∀ e ∈ G.edgeSet, ∃ i, e ∈ (c i).edgeSet
 
-/-! ### Sanity checks -/
+/- ### Sanity checks -/
 
 /-- The Cartesian product joins pairs that agree in one coordinate and are adjacent in the
 other. -/
