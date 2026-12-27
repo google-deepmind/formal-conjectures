@@ -123,15 +123,6 @@ its diameter. Thus these pairwise bounds say that every fiber has diameter below
 def HasSmallFibers {X : Type*} [MetricSpace X] {Y : Type*} (f : X → Y) (ε : ℝ) : Prop :=
   ∀ x y, f x = f y → dist x y < ε
 
-/-- Problem 669 (Question 10). Is every nondegenerate homogeneous indecomposable
-continuum circle-like? The definition includes the pseudo-arc, as in Lewis's discussion
-of Question 10. -/
-@[category research open, question, AMS 54]
-theorem problem_669 :
-    ∀ (X : Type) (_ : TopologicalSpace X), MetricContinuum X → Nontrivial X →
-      HomogeneousSpace X → Indecomposable X → CircleLike X := by
-  sorry
-
 /-- Problem 671 (Question 12, J. Charatonik). Can a hereditarily indecomposable
 continuum be homogeneous under continuous surjections but fail to be homogeneous
 under homeomorphisms? -/
