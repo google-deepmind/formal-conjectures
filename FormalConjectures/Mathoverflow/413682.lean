@@ -19,12 +19,15 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# Mathoverflow 413682: Squarefree values of separable integer polynomials
+# Mathoverflow 413682: Squarefree values of separable polynomials over a principal ideal domain
 
-Let $P\in\mathbb{Z}[x]$ be a nonconstant polynomial with no repeated roots, and suppose that
-the greatest common divisor of all values $P(n)$, for $n\in\mathbb{Z}$, is $1$. This file states
-the conjecture that the set of values of $P$ on $\mathbb{Z}$ contains infinitely many squarefree
-integers. This is the restriction to $\mathbb{Z}$ of a conjecture of Bensimhoun.
+Let $R$ be an infinite principal ideal domain, and let $P\in R[x]$ be a nonconstant polynomial
+with no repeated roots, such that the greatest common divisor of all values $P(r)$, for
+$r\in R$, is a unit. This file states the conjecture that the set of values of $P$ on $R$
+contains infinitely many squarefree elements. The case $R=\mathbb{Z}$ is recorded as a variant.
+This is the form of the conjecture stated on MathOverflow, which is a restriction of
+Bensimhoun's Conjecture 7.2: that conjecture also allows polynomials in $K[X]$, where $K$ is
+the fraction field of $R$, that map $R$ to $R$.
 
 *References:*
 - [mathoverflow/413682](https://mathoverflow.net/questions/413682).
@@ -40,10 +43,23 @@ integers. This is the restriction to $\mathbb{Z}$ of a conjecture of Bensimhoun.
 namespace Mathoverflow413682
 
 open Polynomial in
-/-- Every nonconstant $P\in\mathbb{Z}[x]$ that is separable over $\mathbb{Q}$, and whose integer
-values have greatest common divisor $1$, takes infinitely many distinct squarefree values. -/
+/-- Let $R$ be an infinite principal ideal domain. Every nonconstant $P\in R[x]$ that is
+separable over the fraction field of $R$, and whose values on $R$ have greatest common divisor a
+unit, takes infinitely many distinct squarefree values in $R$. -/
 @[category research open, AMS 11]
-theorem mathoverflow_413682 :
+theorem mathoverflow_413682 {R : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
+    [Infinite R] :
+    ∀ P : R[X], 0 < P.natDegree → (P.map (algebraMap R (FractionRing R))).Separable →
+      (∀ d : R, (∀ r : R, d ∣ P.eval r) → IsUnit d) →
+      {v : R | (∃ r : R, P.eval r = v) ∧ Squarefree v}.Infinite := by
+  sorry
+
+open Polynomial in
+/-- The specialization of `mathoverflow_413682` to $\mathbb{Z}$: every nonconstant
+$P\in\mathbb{Z}[x]$ that is separable over $\mathbb{Q}$, and whose integer values have greatest
+common divisor $1$, takes infinitely many distinct squarefree values. -/
+@[category research open, AMS 11]
+theorem mathoverflow_413682.variants.int :
     ∀ P : ℤ[X], 0 < P.natDegree → (P.map (Int.castRingHom ℚ)).Separable →
       (∀ d : ℤ, (∀ n : ℤ, d ∣ P.eval n) → IsUnit d) →
       {v : ℤ | (∃ n : ℤ, P.eval n = v) ∧ Squarefree v}.Infinite := by
