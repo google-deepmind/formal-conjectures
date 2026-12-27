@@ -37,7 +37,7 @@ $n \le 10^9$.
 
 @[expose] public section
 
-namespace SunSexyTwinRepresentation
+namespace OeisA199920
 
 /--
 **Sun's Conjecture 2.4.** Every integer $n \ge 12$ can be written as $n = p + q$ with $q > 0$
@@ -70,4 +70,4 @@ theorem sun_sexy_twin_representation_fourteen :
       (6 * q - 1).Prime ∧ (6 * q + 1).Prime :=
   ⟨7, 7, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
 
-end SunSexyTwinRepresentation
+end OeisA199920
