@@ -44,8 +44,12 @@ theorem mathoverflow_392551 :
       (x ^ n + 1) * (y ^ n + 1) ≠ z ^ 2 + 1 := by
   sorry
 
-/-- For every $n>1$, there are no positive integers $x,y,z$ with $(x^n-1)(y^n-1)=z^2+1$. -/
-@[category research open, AMS 11]
+/-- For every $n>1$, there are no positive integers $x,y,z$ with $(x^n-1)(y^n-1)=z^2+1$.
+This has a short elementary proof. If $x$ and $y$ are both odd, then $x^n-1$ and $y^n-1$ are
+both even, so $4\mid(x^n-1)(y^n-1)=z^2+1$, which is impossible modulo $4$. If say $x$ is even,
+then $4\mid x^n$, so $x^n-1\equiv 3\pmod 4$ and some prime $p\equiv 3\pmod 4$ divides
+$x^n-1$, hence divides $z^2+1$, which is impossible since $-1$ is not a square modulo $p$. -/
+@[category textbook, AMS 11]
 theorem mathoverflow_392551.variants.minus :
     ∀ n : ℕ, 1 < n → ∀ x y z : ℕ, 0 < x → 0 < y → 0 < z →
       ((x : ℤ) ^ n - 1) * ((y : ℤ) ^ n - 1) ≠ (z : ℤ) ^ 2 + 1 := by
