@@ -32,7 +32,9 @@ Bergman constructed a subgroup of $\mathbb{Z}^\omega$ whose dual is free abelian
 $2^{\aleph_0}$. The largest possible free dual rank is $2^{2^{\aleph_0}}$, because
 $\mathbb{Z}^\omega$ has cardinality $2^{\aleph_0}$. The December 2026 Kourovka Notebook lists
 Problem 21.13 with no solution comment. Bergman still records the same question as open in
-August 2026.
+August 2026. The question has since been answered affirmatively: some subgroup of
+$\mathbb{Z}^\omega$ has dual free abelian of rank $2^{2^{\aleph_0}}$, which is strictly larger
+than $2^{\aleph_0}$ [Nil26].
 
 *References:*
 - [Kou26] The Kourovka Notebook, 21st edition, 2026. arXiv:1401.0300. Problem 21.13.
@@ -40,13 +42,16 @@ August 2026.
   (2012), 69--84. arXiv:1104.3827. Question 11.
 - [Be26] G. M. Bergman, *Some questions for possible submission to the next Kourovka
   notebook*, arXiv:1904.04298v2, 2026. Question 9.
+- [Nil26] Nilradical, *Kourovka 21.13*, December 12, 2026.
+  [result](https://nilradical.ai/results/kourovka-21-13/),
+  [formalization](https://github.com/alunik/kourovka-lean/blob/7aadd605c7b65bc4c4adf8860caf630a09271a82/Kourovka/Problem2113/Dual.lean#L72).
 -/
 
 @[expose] public section
 
 open Cardinal
 
-namespace DualSubgroupsCountableProductIntegers
+namespace Kourovka.«21_13»
 
 /-- $\mathbb{Z}^\omega$ is the additive group of all integer sequences. -/
 abbrev ZOmega :=
@@ -96,11 +101,13 @@ theorem mk_zOmega : Cardinal.mk ZOmega = 𝔠 := by
 /--
 Does $\mathbb{Z}^\omega$ have a subgroup whose dual is free abelian of rank strictly larger
 than $2^{\aleph_0}$? The largest possible such rank is $2^{2^{\aleph_0}}$.
+
+The answer is yes: some subgroup has dual free abelian of rank $2^{2^{\aleph_0}}$ [Nil26].
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_21_13 :
     ∃ H : AddSubgroup ZOmega, ∃ κ : Cardinal, 𝔠 < κ ∧
       IsFreeAbelianOfRank (DualGroup H) κ := by
   sorry
 
-end DualSubgroupsCountableProductIntegers
+end Kourovka.«21_13»
