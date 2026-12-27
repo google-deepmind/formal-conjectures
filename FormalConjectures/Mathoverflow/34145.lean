@@ -200,18 +200,18 @@ structure AxisAlignedRect where
   hh : 0 < h
 
 /-- A rectangle is contained in the box `[0, W] × [0, H]`. -/
-def AxisAlignedRect.containedIn (r : AxisAlignedRect) (W H : ℝ) : Prop :=
+def AxisAlignedRect.ContainedIn (r : AxisAlignedRect) (W H : ℝ) : Prop :=
   0 ≤ r.x ∧ r.x + r.w ≤ W ∧ 0 ≤ r.y ∧ r.y + r.h ≤ H
 
 /-- Two axis-aligned rectangles have disjoint interiors iff they are separated along either
 the horizontal or vertical axis. -/
-def AxisAlignedRect.disjointInt (r₁ r₂ : AxisAlignedRect) : Prop :=
+def AxisAlignedRect.DisjointInt (r₁ r₂ : AxisAlignedRect) : Prop :=
   r₁.x + r₁.w ≤ r₂.x ∨ r₂.x + r₂.w ≤ r₁.x ∨ r₁.y + r₁.h ≤ r₂.y ∨ r₂.y + r₂.h ≤ r₁.y
 
 /-- A family of axis-aligned rectangles forms a packing in `[0, W] × [0, H]` if every rectangle
 lies inside `[0, W] × [0, H]` and distinct rectangles have pairwise disjoint interiors. -/
 def IsAxisAlignedPacking {ι : Type*} (R : ι → AxisAlignedRect) (W H : ℝ) : Prop :=
-  (∀ i, (R i).containedIn W H) ∧ Pairwise (fun i j => (R i).disjointInt (R j))
+  (∀ i, (R i).ContainedIn W H) ∧ Pairwise (fun i j => (R i).DisjointInt (R j))
 
 /--
 **Meir–Moser Square Packing Conjecture** (Meir–Moser, 1968):
@@ -242,7 +242,7 @@ theorem meir_moser_rectangle_packing :
 
 /-- Disjointness of rectangle interiors is symmetric. -/
 @[category API, AMS 52]
-theorem AxisAlignedRect.disjointInt_symm {r₁ r₂ : AxisAlignedRect} (h : r₁.disjointInt r₂) : r₂.disjointInt r₁ := by
+theorem AxisAlignedRect.disjointInt_symm {r₁ r₂ : AxisAlignedRect} (h : r₁.DisjointInt r₂) : r₂.DisjointInt r₁ := by
   rcases h with h | h | h | h
   · exact Or.inr (Or.inl h)
   · exact Or.inl h
