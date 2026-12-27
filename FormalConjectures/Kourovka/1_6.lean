@@ -24,8 +24,6 @@ by L. A. Bokut'
 
 *References:*
 - [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), Problem 1.6.
-- [MgDo26] N. Mghirbi and S. Douglas, *Group algebras that are domains but embed in no
-  division ring*, 2026. [arXiv:2611.36189](https://arxiv.org/abs/2611.36189).
 -/
 
 @[expose] public section
@@ -38,27 +36,31 @@ def IsRightOrderable (G : Type*) [Group G] : Prop :=
   ∃ ord : LinearOrder G, letI := ord; MulRightMono G
 
 /--
-(A. I. Mal'cev). Is the integral group ring $\mathbb{Z}[G]$ of a right-ordered group embeddable
-into a skew field?
+(A. I. Mal'cev). For every field $K$ and every right-ordered group $G$, is the group algebra
+$K[G]$ embeddable into a skew field?
 
-The Notebook does not specify the coefficient ring. This statement uses integer coefficients;
-the version over arbitrary fields is stated separately below.
+The Notebook leaves the coefficients implicit. Following Bergman's discussion of Mal'cev's
+question, the main formulation is over an arbitrary field $K$.
 -/
 @[category research open, question, AMS 16 20]
 theorem kourovka_1_6 :
-    ∀ (G : Type) [Group G], IsRightOrderable G →
-      ∃ (D : Type) (_ : DivisionRing D) (f : MonoidAlgebra ℤ G →+* D),
+    ∀ (K : Type) [Field K] (G : Type) [Group G], IsRightOrderable G →
+      ∃ (D : Type) (_ : DivisionRing D) (f : MonoidAlgebra K G →+* D),
         Function.Injective f := by
   sorry
 
 /--
-(A. I. Mal'cev). For every field $K$ and every right-ordered group $G$, is the group algebra
-$K[G]$ embeddable into a skew field?
+The integral formulation of Problem 1.6: is the integral group ring $\mathbb{Z}[G]$ of a
+right-ordered group embeddable into a skew field?
+
+This only tests the characteristic-zero case over $\mathbb{Q}$: an embedding of
+$\mathbb{Z}[G]$ into a skew field extends to $\mathbb{Q}[G]$ by inverting the nonzero integers,
+which are central in the target.
 -/
 @[category research open, question, AMS 16 20]
-theorem kourovka_1_6.variants.fields :
-    ∀ (K : Type) [Field K] (G : Type) [Group G], IsRightOrderable G →
-      ∃ (D : Type) (_ : DivisionRing D) (f : MonoidAlgebra K G →+* D),
+theorem kourovka_1_6.variants.integers :
+    ∀ (G : Type) [Group G], IsRightOrderable G →
+      ∃ (D : Type) (_ : DivisionRing D) (f : MonoidAlgebra ℤ G →+* D),
         Function.Injective f := by
   sorry
 
