@@ -27,7 +27,7 @@ $p$-group is a group in which every element has order a power of $p$.
 
 Ershov and Jaikin-Zapirain constructed, for every prime $p$, an infinite finitely generated
 residually finite $p$-group in which every finitely generated subgroup is finite or of finite
-index. They also recorded that no such group of exponent $2$ can satisfy the stronger condition
+index. They also recorded that no such group for $p = 2$ can satisfy the stronger condition
 that every subgroup is finite or of finite index. The existence question for the stronger
 condition remains open.
 
