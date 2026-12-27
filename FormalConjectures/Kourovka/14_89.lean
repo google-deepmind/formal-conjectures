@@ -30,13 +30,6 @@ by G. Fernández–Alcober
 
 namespace Kourovka.«14.89»
 
-/-- A finite $p$-group $P$ of order $p^m$, with $m = 2n + e$ and $e \in \{0, 1\}$, has
-*abundance* $a$ if its number of conjugacy classes is
-$n(p^2 - 1) + p^e + a(p^2 - 1)(p - 1)$. -/
-def HasAbundance (p : ℕ) (P : Type*) [Group P] (a : ℕ) : Prop :=
-  ∃ n e : ℕ, e ≤ 1 ∧ Nat.card P = p ^ (2 * n + e) ∧
-    Nat.card (ConjClasses P) = n * (p ^ 2 - 1) + p ^ e + a * (p ^ 2 - 1) * (p - 1)
-
 /--
 (a) Let $P$ be a finite $p$-group of abundance $a$. Is there a bound for the coclass of $P$ which
 depends only on $a$?
