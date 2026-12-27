@@ -38,7 +38,9 @@ drawings, and every thrackle on $n$ vertices is known to have $O(n)$ edges, but 
 open in general.
 
 In this file edges are drawn as *polygonal arcs* (polygonal chains), the piecewise linear form of
-Jordan arcs.
+Jordan arcs. Restricting to polygonal arcs does not change which graphs are thrackleable:
+[Filković, §2.1](https://arxiv.org/pdf/2612.01414#page=4) reduces drawings by Jordan arcs to polygonal
+drawings, and redraws them so that each crossing lies in the interior of a segment of each edge.
 -/
 
 @[expose] public section
@@ -136,7 +138,7 @@ theorem conway_thrackle {V : Type} [Fintype V] (G : SimpleGraph V) (hG : Thrackl
     G.edgeSet.ncard ≤ Fintype.card V := by
   sorry
 
-/-! ### Sanity checks -/
+/- ### Sanity checks -/
 
 /-- A drawing of a graph on `Fin n` by straight segments between the placed vertices. -/
 def straightDrawing {n : ℕ} (G : SimpleGraph (Fin n)) (f : Fin n → ℝ²) (hf : Function.Injective f) :
@@ -214,15 +216,73 @@ theorem thrackleable_single_edge : Thrackleable (⊤ : SimpleGraph (Fin 2)) := b
     apply hne
     fin_cases u <;> fin_cases v <;> fin_cases x <;> fin_cases y <;> simp_all [Sym2.eq_swap]
 
-/-- Two independent crossing edges ($2K_2$) form a thrackle, exercising `ProperCrossAt`. -/
-@[category test, AMS 5 52]
-theorem thrackleable_two_crossing_edges :
-    Thrackleable (SimpleGraph.fromEdgeSet {s((0 : Fin 4), 1), s(2, 3)}) := by
-  sorry
+/-- Two independent edges drawn as the horizontal segment from $(-1,0)$ to $(1,0)$ and the
+vertical segment from $(0,-1)$ to $(0,1)$. -/
+def crossDrawing : ArcDrawing (SimpleGraph.fromEdgeSet {s((0 : Fin 4), 1), s(2, 3)}) :=
+  straightDrawing _ ![!₂[-1, 0], !₂[1, 0], !₂[0, -1], !₂[0, 1]] (by
+    intro a b h
+    have h0 := congrArg (fun q : ℝ² => q 0) h
+    have h1 := congrArg (fun q : ℝ² => q 1) h
+    fin_cases a <;> fin_cases b <;> first
+      | rfl
+      | (exfalso; revert h0 h1; norm_num))
 
-/-- The triangle $K_3$ is thrackleable. -/
+/-- The horizontal and vertical unit segments cross properly at the origin: the branch
+extraction yields the four cardinal directions, which alternate by `alternates_cardinal`. -/
 @[category test, AMS 5 52]
-theorem thrackleable_triangle : Thrackleable (⊤ : SimpleGraph (Fin 3)) := by
-  sorry
+theorem properCrossAt_axis_segments :
+    crossDrawing.ProperCrossAt 0 1 2 3 0 := by
+  have hb1 : crossDrawing.branches 0 1 0 = {!₂[(1 : ℝ), 0], !₂[(-1 : ℝ), 0]} := by
+    ext d
+    simp only [ArcDrawing.branches, Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
+    constructor
+    · rintro ⟨s, hs, hp, hd⟩
+      simp [crossDrawing, straightDrawing, chainSegs] at hs
+      subst hs
+      rcases hd with ⟨rfl, -⟩ | ⟨rfl, -⟩
+      · right; ext i; fin_cases i <;> simp
+      · left; ext i; fin_cases i <;> simp
+    · intro hd
+      have hp : (0 : ℝ²) ∈ segment ℝ (!₂[(-1 : ℝ), 0]) !₂[1, 0] := by
+        refine ⟨1 / 2, 1 / 2, by norm_num, by norm_num, by norm_num, ?_⟩
+        ext i; fin_cases i <;> simp
+      rcases hd with rfl | rfl
+      · refine ⟨(!₂[(-1 : ℝ), 0], !₂[1, 0]), ?_, hp, Or.inr ⟨?_, ?_⟩⟩
+        · simp [crossDrawing, straightDrawing, chainSegs]
+        · ext i; fin_cases i <;> simp
+        · intro h; have := congrArg (fun q : ℝ² => q 0) h; norm_num at this
+      · refine ⟨(!₂[(-1 : ℝ), 0], !₂[1, 0]), ?_, hp, Or.inl ⟨?_, ?_⟩⟩
+        · simp [crossDrawing, straightDrawing, chainSegs]
+        · ext i; fin_cases i <;> simp
+        · intro h; have := congrArg (fun q : ℝ² => q 0) h; norm_num at this
+  have hb2 : crossDrawing.branches 2 3 0 = {!₂[(0 : ℝ), -1], !₂[(0 : ℝ), 1]} := by
+    ext d
+    simp only [ArcDrawing.branches, Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
+    constructor
+    · rintro ⟨s, hs, hp, hd⟩
+      simp [crossDrawing, straightDrawing, chainSegs] at hs
+      subst hs
+      rcases hd with ⟨rfl, -⟩ | ⟨rfl, -⟩
+      · left; ext i; fin_cases i <;> simp
+      · right; ext i; fin_cases i <;> simp
+    · intro hd
+      have hp : (0 : ℝ²) ∈ segment ℝ (!₂[(0 : ℝ), -1]) !₂[0, 1] := by
+        refine ⟨1 / 2, 1 / 2, by norm_num, by norm_num, by norm_num, ?_⟩
+        ext i; fin_cases i <;> simp
+      rcases hd with rfl | rfl
+      · refine ⟨(!₂[(0 : ℝ), -1], !₂[0, 1]), ?_, hp, Or.inl ⟨?_, ?_⟩⟩
+        · simp [crossDrawing, straightDrawing, chainSegs]
+        · ext i; fin_cases i <;> simp
+        · intro h; have := congrArg (fun q : ℝ² => q 1) h; norm_num at this
+      · refine ⟨(!₂[(0 : ℝ), -1], !₂[0, 1]), ?_, hp, Or.inr ⟨?_, ?_⟩⟩
+        · simp [crossDrawing, straightDrawing, chainSegs]
+        · ext i; fin_cases i <;> simp
+        · intro h; have := congrArg (fun q : ℝ² => q 1) h; norm_num at this
+  obtain ⟨ha1, ha2, ha3, ha4, ha5, ha6⟩ := alternates_cardinal
+  rw [Set.pair_comm (!₂[(0 : ℝ), -1])] at hb2
+  refine ⟨!₂[1, 0], !₂[-1, 0], !₂[0, 1], !₂[0, -1], hb1, ?_, hb2, ?_, ha1, ha2, ha3, ha4,
+    ha5, ha6⟩
+  · intro h; have := congrArg (fun q : ℝ² => q 0) h; norm_num at this
+  · intro h; have := congrArg (fun q : ℝ² => q 1) h; norm_num at this
 
 end ThrackleConjecture
