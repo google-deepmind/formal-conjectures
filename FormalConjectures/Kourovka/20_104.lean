@@ -53,46 +53,32 @@ instance instGroupStructure (G : Type) [Group G] : Language.group.Structure G wh
     | _, .one => fun _ => 1
   RelMap := fun {_} r => Empty.elim r
 
-/-- Encoding of the symbols occurring in the list encoding of a term of the language of groups
-by natural numbers: a variable $i$ is encoded by $10 + i$, and the symbols $\cdot$, ${}^{-1}$
-and $1$ by $1$, $2$ and $3$. -/
-def encodeTermSymbol {α : Type} (e : α → ℕ) :
-    α ⊕ (Σ i, Language.group.Functions i) → ℕ
-  | .inl a => 10 + e a
-  | .inr ⟨_, .mul⟩ => 1
-  | .inr ⟨_, .inv⟩ => 2
-  | .inr ⟨_, .one⟩ => 3
+/-- The function symbols $\cdot$, ${}^{-1}$ and $1$ of the language of groups are encoded as
+$0$, $1$ and $2$. -/
+instance Language.group.encodableFunctions : Encodable (Σ n, Language.group.Functions n) :=
+  Encodable.ofLeftInjection
+    (fun f => match f with
+      | ⟨_, .mul⟩ => 0
+      | ⟨_, .inv⟩ => 1
+      | ⟨_, .one⟩ => 2)
+    (fun n => match n with
+      | 0 => some ⟨2, GroupFunc.mul⟩
+      | 1 => some ⟨1, GroupFunc.inv⟩
+      | 2 => some ⟨0, GroupFunc.one⟩
+      | _ => none)
+    (fun f => by rcases f with ⟨_, f⟩; cases f <;> rfl)
 
-/-- Encoding of the symbols occurring in the list encoding of a bounded formula of the language
-of groups by natural numbers. Variables are encoded as for terms, and the codes $0$, $4$, $5$
-and $6$ stand for $\bot$, $=$, $\to$ and $\forall$. -/
-def encodeFormulaSymbol {α : Type} (e : α → ℕ) :
-    (Σ k, Language.group.Term (α ⊕ Fin k)) ⊕ ((Σ n, Language.group.Relations n) ⊕ ℕ) → List ℕ
-  | .inl ⟨_, t⟩ => t.listEncode.map (encodeTermSymbol (Sum.elim e (fun i => i.val)))
-  | .inr (.inl ⟨_, R⟩) => Empty.elim R
-  | .inr (.inr 0) => [5]
-  | .inr (.inr 1) => [6]
-  | .inr (.inr _) => [0]
+/-- The language of groups has no relation symbols, so its relation symbols are encodable. -/
+instance Language.group.encodableRelations : Encodable (Σ n, Language.group.Relations n) :=
+  ⟨fun r => Empty.elim r.2, fun _ => none, fun r => Empty.elim r.2⟩
 
-/-- Encoding of a sentence of the language of groups as a list of natural numbers, obtained from
-its list encoding. -/
-def encodeSentence (φ : Language.group.Sentence) : List ℕ :=
-  (φ.listEncode.flatMap (encodeFormulaSymbol Empty.elim))
-
-/-- The elementary theory of a group $G$ is decidable if some computable Boolean function on lists
-of natural numbers decides, on the encoding of each sentence, whether that sentence holds in
-$G$. -/
-def ElementaryTheoryDecidable (G : Type) [Group G] : Prop :=
-  ∃ d : List ℕ → Bool, Computable d ∧
-    ∀ φ : Language.group.Sentence, d (encodeSentence φ) = true ↔ φ.Realize G
-
-/-- The universal theory of a group $G$ is decidable if some computable Boolean function on lists
-of natural numbers decides, on the encoding of each universal sentence, whether that sentence
-holds in $G$. -/
+/-- The universal theory of a group $G$ is decidable if some computable Boolean function on
+$\mathbb{N}$ decides, on the Gödel number `Encodable.encode φ` of each universal sentence $φ$,
+whether that sentence holds in $G$. -/
 def UniversalTheoryDecidable (G : Type) [Group G] : Prop :=
-  ∃ d : List ℕ → Bool, Computable d ∧
+  ∃ d : ℕ → Bool, Computable d ∧
     ∀ φ : Language.group.Sentence, BoundedFormula.IsUniversal φ →
-      (d (encodeSentence φ) = true ↔ φ.Realize G)
+      (d (Encodable.encode φ) = true ↔ φ.Realize G)
 
 /--
 Suppose that a group $G$ is finitely generated and decomposable into a direct product
@@ -108,8 +94,9 @@ G. A. Noskov (1983).
 theorem kourovka_20_104a :
     ∀ (G : Type) [Group G] [Group.FG G] (G₁ G₂ : Subgroup G) [G₁.Normal] [G₂.Normal],
       G₁ ⊓ G₂ = ⊥ → G₁ ⊔ G₂ = ⊤ →
-        (ElementaryTheoryDecidable G ↔
-          ElementaryTheoryDecidable G₁ ∧ ElementaryTheoryDecidable G₂) := by
+        ((Language.group.completeTheory G).IsDecidable ↔
+          (Language.group.completeTheory G₁).IsDecidable ∧
+            (Language.group.completeTheory G₂).IsDecidable) := by
   sorry
 
 /--
