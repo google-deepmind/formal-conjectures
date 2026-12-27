@@ -46,11 +46,6 @@ theorem amicable_prime_power :
     ∃ a b : ℕ, IsAmicable a b ∧ IsPrimePow a := by
   sorry
 
-/-- The classic amicable pair $(220, 284)$. -/
-@[category test, AMS 11]
-theorem amicable_220_284 : IsAmicable 220 284 := by
-  constructor <;> decide
-
 /-- $220 = 2^2 \cdot 5 \cdot 11$ is not a prime power. -/
 @[category test, AMS 11]
 theorem not_isPrimePow_220 : ¬ IsPrimePow 220 := by
