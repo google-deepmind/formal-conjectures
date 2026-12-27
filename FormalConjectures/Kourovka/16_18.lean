@@ -55,27 +55,40 @@ def IsRelativelyConvex {G : Type*} [Group G] (H : Subgroup G) : Prop :=
     ∀ a ∈ H, ∀ b ∈ H, ∀ x : G, le a x → le x b → x ∈ H
 
 /-- The group $G$ is linearly orderable and soluble of derived length exactly $n$, and has
-exactly one proper normal relatively convex subgroup. -/
+exactly one nontrivial proper normal relatively convex subgroup. The trivial subgroup is excluded
+because it is always normal and convex in a bi-order. -/
 def IsExample (G : Type*) [Group G] (n : ℕ) : Prop :=
   IsLinearlyOrderable G ∧
     Subgroup.derivedSeries G n = ⊥ ∧
     (∀ m < n, Subgroup.derivedSeries G m ≠ ⊥) ∧
-    ∃! H : Subgroup G, H ≠ ⊤ ∧ H.Normal ∧ IsRelativelyConvex H
+    ∃! H : Subgroup G, H ≠ ⊤ ∧ H ≠ ⊥ ∧ H.Normal ∧ IsRelativelyConvex H
 
 /--
 (a) Does there exist a linearly orderable soluble group of derived length exactly $3$ that has
-a single proper normal relatively convex subgroup?
+a single nontrivial proper normal relatively convex subgroup?
+
+The answer is negative. Theorem 1 of Bludov and Martyanov gives a linearly orderable soluble group
+of derived length three with at least two nontrivial proper normal relatively convex subgroups,
+and their restatement of both parts excludes the trivial subgroup. [Bludov and Martyanov
+(2025)](https://samm-bgu.ru/classes/pdfDL.ashx?id=27683). The statement is recorded here in
+negated form.
 -/
-@[category research open, question, AMS 6 20]
+@[category research solved, question, AMS 6 20]
 theorem kourovka_16_18.parts.i :
-    ∃ (G : Type) (_ : Group G), IsExample G 3 := by
+    ¬ (∃ (G : Type) (_ : Group G), IsExample G 3
+) := by
   sorry
 
 /--
 (b) Does there exist, for every $n > 4$, a linearly orderable soluble group of derived length
-exactly $n$ that has a single proper normal relatively convex subgroup?
+exactly $n$ that has a single nontrivial proper normal relatively convex subgroup?
+
+The answer is affirmative. Nilradical's December 2026 record gives, for every $n > 4$, a linearly
+orderable soluble group of derived length exactly $n$ with a unique nontrivial proper normal
+relatively convex subgroup, with a pinned Lean theorem and recorded verification. [Part (b) result
+record](https://nilradical.ai/results/kourovka-16-18b/).
 -/
-@[category research open, question, AMS 6 20]
+@[category research solved, question, AMS 6 20]
 theorem kourovka_16_18.parts.ii :
     ∀ n : ℕ, 4 < n → ∃ (G : Type) (_ : Group G), IsExample G n := by
   sorry
