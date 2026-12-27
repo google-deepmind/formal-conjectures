@@ -98,76 +98,57 @@ attribute [instance] ClosedOrientableSurface.topology ClosedOrientableSurface.t2
   ClosedOrientableSurface.compact ClosedOrientableSurface.connected
   ClosedOrientableSurface.charted
 
-/-- The group of self-homeomorphisms of a topological space, under function composition
-`(f * g) x = f (g x)`. -/
-@[ext]
-structure HomeoGroup (X : Type) [TopologicalSpace X] where
-  toHomeomorph : X ≃ₜ X
-
-instance {X : Type} [TopologicalSpace X] : Group (HomeoGroup X) where
-  mul f g := ⟨g.toHomeomorph.trans f.toHomeomorph⟩
-  one := ⟨Homeomorph.refl X⟩
-  inv f := ⟨f.toHomeomorph.symm⟩
-  mul_assoc f g h := by
-    cases f; cases g; cases h
-    ext x; rfl
-  one_mul f := by
-    cases f; ext x; rfl
-  mul_one f := by
-    cases f; ext x; rfl
-  inv_mul_cancel f := by
-    cases f with
-    | mk h => ext x; exact h.symm_apply_apply x
-
 /-- The continuous map induced by a self-homeomorphism in `TopCat`. -/
-def HomeoGroup.toTopHom {X : Type} [TopologicalSpace X] (f : HomeoGroup X) :
+def homeoToTopHom {X : Type} [TopologicalSpace X] (f : X ≃ₜ X) :
     TopCat.of X ⟶ TopCat.of X :=
-  TopCat.ofHom ⟨f.toHomeomorph, f.toHomeomorph.continuous⟩
+  TopCat.ofHom ⟨f, f.continuous⟩
 
 /-- The induced automorphism on $H_2(X; \mathbb{Z})$. -/
-noncomputable def HomeoGroup.mapH2 {X : Type} [TopologicalSpace X] (f : HomeoGroup X) :
+noncomputable def mapH2 {X : Type} [TopologicalSpace X] (f : X ≃ₜ X) :
     H2Z X ⟶ H2Z X :=
   ((AlgebraicTopology.singularHomologyFunctor.{0} (ModuleCat.{0} ℤ) 2).obj
-    (ModuleCat.of ℤ ℤ)).map f.toTopHom
+    (ModuleCat.of ℤ ℤ)).map (homeoToTopHom f)
 
 /-- The induced automorphism on $H_1(X; \mathbb{Q})$. -/
-noncomputable def HomeoGroup.mapH1 {X : Type} [TopologicalSpace X] (f : HomeoGroup X) :
+noncomputable def mapH1 {X : Type} [TopologicalSpace X] (f : X ≃ₜ X) :
     H1Q X ⟶ H1Q X :=
   ((AlgebraicTopology.singularHomologyFunctor.{0} (ModuleCat.{0} ℚ) 1).obj
-    (ModuleCat.of ℚ ℚ)).map f.toTopHom
+    (ModuleCat.of ℚ ℚ)).map (homeoToTopHom f)
 
 /-- The subgroup of orientation-preserving self-homeomorphisms of a closed orientable surface. -/
 noncomputable def homeoPlus {g : ℕ} (S : ClosedOrientableSurface g) :
-    Subgroup (HomeoGroup S.carrier) where
-  carrier := {f | f.mapH2 = 𝟙 (H2Z S.carrier)}
+    Subgroup (S.carrier ≃ₜ S.carrier) where
+  carrier := {f | (mapH2 f) = 𝟙 (H2Z S.carrier)}
   one_mem' := by
-    change HomeoGroup.mapH2 (1 : HomeoGroup S.carrier) = 𝟙 _
-    unfold HomeoGroup.mapH2 HomeoGroup.toTopHom
-    have : TopCat.ofHom ⟨(1 : HomeoGroup S.carrier).toHomeomorph,
-        (1 : HomeoGroup S.carrier).toHomeomorph.continuous⟩ = 𝟙 (TopCat.of S.carrier) := rfl
+    change mapH2 (1 : S.carrier ≃ₜ S.carrier) = 𝟙 _
+    unfold mapH2 homeoToTopHom
+    have : TopCat.ofHom ⟨(1 : S.carrier ≃ₜ S.carrier),
+        (1 : S.carrier ≃ₜ S.carrier).continuous⟩ = 𝟙 (TopCat.of S.carrier) := rfl
     rw [this, CategoryTheory.Functor.map_id]
   mul_mem' := by
     intro f h hf hh
-    change (f * h).mapH2 = 𝟙 _
-    have hcomp : (f * h).toTopHom = CategoryTheory.CategoryStruct.comp h.toTopHom f.toTopHom := rfl
-    unfold HomeoGroup.mapH2
+    change (mapH2 (f * h)) = 𝟙 _
+    have hcomp : homeoToTopHom (f * h) =
+        CategoryTheory.CategoryStruct.comp (homeoToTopHom h) (homeoToTopHom f) := rfl
+    unfold mapH2
     rw [hcomp, CategoryTheory.Functor.map_comp]
-    change CategoryTheory.CategoryStruct.comp h.mapH2 f.mapH2 = 𝟙 _
+    change CategoryTheory.CategoryStruct.comp (mapH2 h) (mapH2 f) = 𝟙 _
     rw [hh, hf, CategoryTheory.Category.id_comp]
   inv_mem' := by
     intro f hf
-    change f⁻¹.mapH2 = 𝟙 _
-    have hcomp : (f⁻¹ * f).toTopHom =
-        CategoryTheory.CategoryStruct.comp f.toTopHom f⁻¹.toTopHom := rfl
-    have hid : (f⁻¹ * f).mapH2 = 𝟙 (H2Z S.carrier) := by
+    change (mapH2 f⁻¹) = 𝟙 _
+    have hcomp : homeoToTopHom (f⁻¹ * f) =
+        CategoryTheory.CategoryStruct.comp (homeoToTopHom f) (homeoToTopHom f⁻¹) := rfl
+    have hid : (mapH2 (f⁻¹ * f)) = 𝟙 (H2Z S.carrier) := by
       rw [inv_mul_cancel]
-      change HomeoGroup.mapH2 (1 : HomeoGroup S.carrier) = 𝟙 _
-      unfold HomeoGroup.mapH2 HomeoGroup.toTopHom
-      have : TopCat.ofHom ⟨(1 : HomeoGroup S.carrier).toHomeomorph,
-          (1 : HomeoGroup S.carrier).toHomeomorph.continuous⟩ = 𝟙 (TopCat.of S.carrier) := rfl
+      change mapH2 (1 : S.carrier ≃ₜ S.carrier) = 𝟙 _
+      unfold mapH2 homeoToTopHom
+      have : TopCat.ofHom ⟨(1 : S.carrier ≃ₜ S.carrier),
+          (1 : S.carrier ≃ₜ S.carrier).continuous⟩ = 𝟙 (TopCat.of S.carrier) := rfl
       rw [this, CategoryTheory.Functor.map_id]
-    have hmul : (f⁻¹ * f).mapH2 = CategoryTheory.CategoryStruct.comp f.mapH2 f⁻¹.mapH2 := by
-      unfold HomeoGroup.mapH2
+    have hmul : (mapH2 (f⁻¹ * f)) =
+        CategoryTheory.CategoryStruct.comp (mapH2 f) (mapH2 f⁻¹) := by
+      unfold mapH2
       rw [hcomp, CategoryTheory.Functor.map_comp]
     rw [hmul, hf, CategoryTheory.Category.id_comp] at hid
     exact hid
@@ -187,17 +168,17 @@ noncomputable def liftedHomeo {g g' : ℕ}
     {S : ClosedOrientableSurface g} {S' : ClosedOrientableSurface g'}
     (p : FiniteSurfaceCover S S') :
     Subgroup (homeoPlus S × homeoPlus S') where
-  carrier := {q | ∀ y, p.toFun (q.2.1.toHomeomorph y) = q.1.1.toHomeomorph (p.toFun y)}
+  carrier := {q | ∀ y, p.toFun (q.2.1 y) = q.1.1 (p.toFun y)}
   one_mem' := fun _ => rfl
   mul_mem' := by
     intro a b ha hb y
-    change p.toFun (a.2.1.toHomeomorph (b.2.1.toHomeomorph y)) =
-      a.1.1.toHomeomorph (b.1.1.toHomeomorph (p.toFun y))
+    change p.toFun (a.2.1 (b.2.1 y)) =
+      a.1.1 (b.1.1 (p.toFun y))
     rw [ha, hb]
   inv_mem' := by
     intro a ha y
-    change p.toFun (a.2.1.toHomeomorph.symm y) = a.1.1.toHomeomorph.symm (p.toFun y)
-    apply a.1.1.toHomeomorph.injective
+    change p.toFun (a.2.1.symm y) = a.1.1.symm (p.toFun y)
+    apply a.1.1.injective
     rw [Homeomorph.apply_symm_apply, ← ha, Homeomorph.apply_symm_apply]
 
 /-- The higher Prym representation: the action of lifted orientation-preserving homeomorphisms on
@@ -206,26 +187,26 @@ noncomputable def higherPrymRep {g g' : ℕ}
     {S : ClosedOrientableSurface g} {S' : ClosedOrientableSurface g'}
     (p : FiniteSurfaceCover S S') :
     Representation ℚ (liftedHomeo p) (H1Q S'.carrier) where
-  toFun q := q.1.2.1.mapH1.hom
+  toFun q := (mapH1 q.1.2.1).hom
   map_one' := by
     ext x
-    have hid : HomeoGroup.mapH1 (1 : HomeoGroup S'.carrier) = 𝟙 (H1Q S'.carrier) := by
-      unfold HomeoGroup.mapH1 HomeoGroup.toTopHom
-      have : TopCat.ofHom ⟨(1 : HomeoGroup S'.carrier).toHomeomorph,
-          (1 : HomeoGroup S'.carrier).toHomeomorph.continuous⟩ = 𝟙 (TopCat.of S'.carrier) := rfl
+    have hid : mapH1 (1 : S'.carrier ≃ₜ S'.carrier) = 𝟙 (H1Q S'.carrier) := by
+      unfold mapH1 homeoToTopHom
+      have : TopCat.ofHom ⟨(1 : S'.carrier ≃ₜ S'.carrier),
+          (1 : S'.carrier ≃ₜ S'.carrier).continuous⟩ = 𝟙 (TopCat.of S'.carrier) := rfl
       rw [this, CategoryTheory.Functor.map_id]
-    change ((HomeoGroup.mapH1 (1 : HomeoGroup S'.carrier)).hom) x = x
+    change ((mapH1 (1 : S'.carrier ≃ₜ S'.carrier)).hom) x = x
     rw [hid]
     rfl
   map_mul' a b := by
     ext x
-    have hcomp : (a.1.2.1 * b.1.2.1).toTopHom =
-        CategoryTheory.CategoryStruct.comp b.1.2.1.toTopHom a.1.2.1.toTopHom := rfl
-    have hmul : (a.1.2.1 * b.1.2.1).mapH1 =
-        CategoryTheory.CategoryStruct.comp b.1.2.1.mapH1 a.1.2.1.mapH1 := by
-      unfold HomeoGroup.mapH1
+    have hcomp : homeoToTopHom (a.1.2.1 * b.1.2.1) =
+        CategoryTheory.CategoryStruct.comp (homeoToTopHom b.1.2.1) (homeoToTopHom a.1.2.1) := rfl
+    have hmul : (mapH1 (a.1.2.1 * b.1.2.1)) =
+        CategoryTheory.CategoryStruct.comp (mapH1 b.1.2.1) (mapH1 a.1.2.1) := by
+      unfold mapH1
       rw [hcomp, CategoryTheory.Functor.map_comp]
-    change ((a.1.2.1 * b.1.2.1).mapH1.hom) x = a.1.2.1.mapH1.hom (b.1.2.1.mapH1.hom x)
+    change ((mapH1 (a.1.2.1 * b.1.2.1)).hom) x = (mapH1 a.1.2.1).hom ((mapH1 b.1.2.1).hom x)
     rw [hmul]
     rfl
 
