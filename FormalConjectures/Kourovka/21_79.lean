@@ -46,10 +46,15 @@ def IsLeftOrderable (G : Type*) [Group G] : Prop :=
 
 /--
 The word length of $g \in H$ with respect to a finite generating set $S$ of $H$: the least length
-of a word in elements of $S$ and their inverses representing $g$.
+of a word in elements of $S$ and their inverses representing $g$. This is Mathlib's
+`Group.Generators.wordLength` for the generating family indexed by the subtype of $S$.
 -/
-noncomputable def wordLength {H : Type*} [Group H] (S : Finset H) (g : H) : ℕ :=
-  sInf {n | ∃ l : List H, l.length = n ∧ (∀ x ∈ l, x ∈ S ∨ x⁻¹ ∈ S) ∧ l.prod = g}
+noncomputable def wordLength {H : Type*} [Group H]
+    (S : {S : Finset H // Subgroup.closure (S : Set H) = ⊤}) (g : H) : ℕ :=
+  Group.Generators.wordLength
+    (⟨fun x : (S.1 : Set H) => (x : H), by
+      rw [Subtype.range_coe]
+      exact S.2⟩ : Group.Generators H (S.1 : Set H)) g
 
 /--
 An element $g$ of a finitely generated group $H$ is *distorted in $H$* if
@@ -57,7 +62,7 @@ $L_S(g^n)/n \to 0$ as $n \to \infty$, where $L_S$ is the word length with respec
 (equivalently, any) finite generating set $S$ of $H$.
 -/
 def IsDistortedIn {H : Type*} [Group H] (g : H) : Prop :=
-  ∃ S : Finset H, Subgroup.closure (S : Set H) = ⊤ ∧
+  ∃ S : {S : Finset H // Subgroup.closure (S : Set H) = ⊤},
     Tendsto (fun n : ℕ => (wordLength S (g ^ n) : ℝ) / n) atTop (𝓝 0)
 
 /--
@@ -68,16 +73,21 @@ def IsDistorted {G : Type*} [Group G] (g : G) : Prop :=
   ∃ H : Subgroup G, H.FG ∧ ∃ hg : g ∈ H, IsDistortedIn (⟨g, hg⟩ : H)
 
 /--
-Do there exist finitely generated left-orderable groups in which every nontrivial element is
-distorted?
+Do there exist nontrivial finitely generated left-orderable groups in which every nontrivial
+element is distorted?
 
 Note that it is straightforward to construct countable (not finitely generated) left-orderable
 groups with this property using HNN-extensions and applying results of V. V. Bludov and
 A. M. W. Glass.
+
+The answer is yes: there is a nontrivial finitely generated left-orderable group with one finite
+generating family giving sublinear word length for every element; see the
+[Nilradical result](https://nilradical.ai/results/kourovka-21-79/). The nontriviality requirement
+excludes the trivial group, which would otherwise be a witness.
 -/
-@[category research open, question, AMS 6 20]
+@[category research solved, question, AMS 6 20]
 theorem kourovka_21_79 :
-    ∃ (G : Type) (_ : Group G), Group.FG G ∧ IsLeftOrderable G ∧
+    ∃ (G : Type) (_ : Group G), Nontrivial G ∧ Group.FG G ∧ IsLeftOrderable G ∧
       ∀ g : G, g ≠ 1 → IsDistorted g := by
   sorry
 
@@ -96,14 +106,15 @@ theorem isDistorted_of_finite (G : Type*) [Group G] [Finite G] (g : G) : IsDisto
   have hfg : (⊤ : Subgroup G).FG := by
     rw [Subgroup.fg_iff]
     exact ⟨Set.univ, by rw [Subgroup.closure_univ], Set.finite_univ⟩
-  refine ⟨⊤, hfg, Subgroup.mem_top g, Finset.univ, ?_, ?_⟩
-  · rw [Finset.coe_univ, Subgroup.closure_univ]
-  · set C : ℕ := Finset.univ.sup fun x : (⊤ : Subgroup G) => wordLength Finset.univ x
-    refine squeeze_zero (f := fun n : ℕ => (wordLength Finset.univ ((⟨g, Subgroup.mem_top g⟩ : (⊤ : Subgroup G)) ^ n) : ℝ) / n)
-      (g := fun n : ℕ => (C : ℝ) / n) (fun n => by positivity) (fun n => ?_)
-      (tendsto_const_div_atTop_nhds_zero_nat (C : ℝ))
-    gcongr
-    exact_mod_cast Finset.le_sup (f := fun x : (⊤ : Subgroup G) => wordLength Finset.univ x)
-      (Finset.mem_univ _)
+  have hgen : Subgroup.closure ((Finset.univ : Finset (⊤ : Subgroup G)) : Set (⊤ : Subgroup G)) = ⊤ := by
+    rw [Finset.coe_univ, Subgroup.closure_univ]
+  refine ⟨⊤, hfg, Subgroup.mem_top g, ⟨Finset.univ, hgen⟩, ?_⟩
+  set C : ℕ := Finset.univ.sup fun x : (⊤ : Subgroup G) => wordLength ⟨Finset.univ, hgen⟩ x
+  refine squeeze_zero (f := fun n : ℕ => (wordLength ⟨Finset.univ, hgen⟩ ((⟨g, Subgroup.mem_top g⟩ : (⊤ : Subgroup G)) ^ n) : ℝ) / n)
+    (g := fun n : ℕ => (C : ℝ) / n) (fun n => by positivity) (fun n => ?_)
+    (tendsto_const_div_atTop_nhds_zero_nat (C : ℝ))
+  gcongr
+  exact_mod_cast Finset.le_sup (f := fun x : (⊤ : Subgroup G) => wordLength ⟨Finset.univ, hgen⟩ x)
+    (Finset.mem_univ _)
 
 end Kourovka.«21.79»
