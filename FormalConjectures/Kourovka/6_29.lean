@@ -49,14 +49,22 @@ isomorphic to $A$?
 
 Locally compact groups are taken to be Hausdorff, as is standard. The group $A$ is finite, and
 the desired group is an abstract group, equivalently a group with the discrete topology.
+
+The answer is negative. The pinned theorem
+$\texttt{K629.kourovka\_6\_29}$ gives a compact Hausdorff group whose finite topological
+automorphism group is excluded as the full automorphism group of every abstract group. Compactness
+supplies local compactness, and the continuous multiplicative self-equivalences are exactly the
+subgroup used here. [Nilradical's counterexample and verification
+record](https://nilradical.ai/results/kourovka-6-29/). The statement is recorded here in negated
+form.
 -/
-@[category research open, question, AMS 20 22]
+@[category research solved, question, AMS 20 22]
 theorem kourovka_6_29 :
-    ∀ (A : Type) [Group A], Finite A →
-      ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-        [LocallyCompactSpace G] [T2Space G],
-        Nonempty (A ≃* topologicalAut G) →
-          ∃ (D : Type) (_ : Group D), Nonempty (MulAut D ≃* A) := by
+    ¬ (∀ (A : Type) [Group A], Finite A →
+        ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+          [LocallyCompactSpace G] [T2Space G],
+          Nonempty (A ≃* topologicalAut G) →
+            ∃ (D : Type) (_ : Group D), Nonempty (MulAut D ≃* A) ) := by
   sorry
 
 /-- Every algebraic automorphism of a discrete group is a topological automorphism. -/
