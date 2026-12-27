@@ -29,36 +29,9 @@ by A. Abdollahi
 
 @[expose] public section
 
+open Group
+
 namespace Kourovka.«17.8»
-
-/--
-The left-normed commutator $[x, {}_n y] = [x, y, \ldots, y]$ with $n$ copies of $y$, where
-$[x, {}_0 y] = x$ and $[x, y] = x^{-1} y^{-1} x y$, as in the Notebook.
--/
-def engelCommutator {G : Type*} [Group G] (x y : G) : ℕ → G
-  | 0 => x
-  | n + 1 => (engelCommutator x y n)⁻¹ * y⁻¹ * engelCommutator x y n * y
-
-/--
-An element $y$ is a left Engel element if for every $x \in G$ there is some $n$, possibly
-depending on $x$, such that $[x, {}_n y] = 1$.
--/
-def IsLeftEngel {G : Type*} [Group G] (y : G) : Prop :=
-  ∀ x : G, ∃ n : ℕ, engelCommutator x y n = 1
-
-/--
-An element $x$ is a right Engel element if for every $y \in G$ there is some $n$, possibly
-depending on $y$, such that $[x, {}_n y] = 1$.
--/
-def IsRightEngel {G : Type*} [Group G] (x : G) : Prop :=
-  ∀ y : G, ∃ n : ℕ, engelCommutator x y n = 1
-
-/--
-An element $x$ is a bounded right Engel element if there is some $n$ such that
-$[x, {}_n y] = 1$ for every $y \in G$.
--/
-def IsBoundedRightEngel {G : Type*} [Group G] (x : G) : Prop :=
-  ∃ n : ℕ, ∀ y : G, engelCommutator x y n = 1
 
 /--
 (a) Is there a group containing a right Engel element which is not a left Engel element?
