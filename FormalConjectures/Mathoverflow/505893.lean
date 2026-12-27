@@ -27,6 +27,10 @@ $N(x)$ be the number of sign changes of $\Delta$ on $[1, x]$. Numerical experime
 led the author to conjecture that $N(x) \sim x^{3/4}$ as $x \to \infty$. This file records that
 conjecture as a question.
 
+The main statement counts sign changes of $\Delta$ at real points $t_i \in [1, x]$. The variant
+`mathoverflow_505893.variants.integer_points` counts sign changes only at integer points
+$t_i \in [1, x]$.
+
 *References:*
 - [mathoverflow/505893](https://mathoverflow.net/questions/505893).
 -/
@@ -50,18 +54,32 @@ opposite signs. -/
 def ChangesSignBetween (s t : ℝ) : Prop :=
   squarefreeError s * squarefreeError t < 0
 
-/-- $N(x)$, the number of sign changes of $\Delta$ on $[1, x]$: the largest $m$ such that there are
-points $1 \leq t_0 < t_1 < \dots < t_m \leq x$ at which consecutive values of $\Delta$ have
-opposite signs. -/
+/-- $N(x)$, the number of sign changes of $\Delta$ at real points $t_i \in [1, x]$: the largest $m$
+such that there are real points $1 \leq t_0 < t_1 < \dots < t_m \leq x$ at which consecutive values
+of $\Delta$ have opposite signs. -/
 noncomputable def signChanges (x : ℝ) : ℕ :=
   sSup {m : ℕ | ∃ t : ℕ → ℝ, StrictMono t ∧ 1 ≤ t 0 ∧ t m ≤ x ∧
     ∀ i < m, ChangesSignBetween (t i) (t (i + 1))}
 
-/-- Is the number $N(x)$ of sign changes of $\Delta(t) = Q(t) - t / \zeta(2)$ on $[1, x]$
-asymptotic to $x^{3/4}$? -/
+/-- Is the number $N(x)$ of sign changes of $\Delta(t) = Q(t) - t / \zeta(2)$ at real points
+$t_i \in [1, x]$ asymptotic to $x^{3/4}$? -/
 @[category research open, question, AMS 11]
 theorem mathoverflow_505893 :
     (fun x : ℝ => (signChanges x : ℝ)) ~[atTop] fun x : ℝ => x ^ (3 / 4 : ℝ) := by
+  sorry
+
+/-- The number of sign changes of $\Delta$ at integer points $t_i \in [1, x]$: the largest $m$
+such that there are integers $1 \leq t_0 < t_1 < \dots < t_m \leq x$ at which consecutive values
+of $\Delta$ have opposite signs. -/
+noncomputable def signChangesInt (x : ℝ) : ℕ :=
+  sSup {m : ℕ | ∃ t : ℕ → ℕ, StrictMono t ∧ 1 ≤ t 0 ∧ (t m : ℝ) ≤ x ∧
+    ∀ i < m, ChangesSignBetween (t i) (t (i + 1))}
+
+/-- Is the number of sign changes of $\Delta(t) = Q(t) - t / \zeta(2)$ at integer points
+$t_i \in [1, x]$ asymptotic to $x^{3/4}$? -/
+@[category research open, question, AMS 11]
+theorem mathoverflow_505893.variants.integer_points :
+    (fun x : ℝ => (signChangesInt x : ℝ)) ~[atTop] fun x : ℝ => x ^ (3 / 4 : ℝ) := by
   sorry
 
 end Mathoverflow505893
