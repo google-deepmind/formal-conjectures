@@ -29,18 +29,7 @@ by A. Iranmanesh and F. Shirjian
 
 namespace Kourovka.«21.59»
 
-open CategoryTheory
-
-/-- The irreducible complex characters of $G$, viewed as functions $G \to \mathbb{C}$. -/
-def Irr (G : Type*) [Group G] : Set (G → ℂ) :=
-  {χ | ∃ V : FDRep ℂ G, Simple V ∧ χ = V.character}
-
-/--
-The irreducible complex characters of $G$ and $H$ have the same degrees, with multiplicities:
-there is a bijection between them preserving the degree $\chi(1)$.
--/
-def SameDegrees (G : Type*) [Group G] (H : Type*) [Group H] : Prop :=
-  ∃ bij : Irr G ≃ Irr H, ∀ χ : Irr G, (bij χ).val 1 = χ.val 1
+open IrreducibleCharacter
 
 /--
 A finite group $G$ is *almost simple* if there is a nonabelian simple group $S$ such that
@@ -57,11 +46,16 @@ complex characters of $G$ with allowance for their multiplicities. Suppose that 
 group with $\chi_1(H) = \chi_1(G)$.
 
 a) If $G$ is an almost simple group, must $H$ be isomorphic to $G$?
+
+The answer is negative. [Bian and Yang, Theorem 1.1](https://arxiv.org/pdf/2612.04755) construct
+nonisomorphic almost simple groups with identical multisets of irreducible complex character
+degrees. Taking two of those groups as $G$ and $H$ gives the hypotheses of the question and
+refutes its conclusion, so the statement is recorded here in negated form.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_21_59_a :
-    ∀ (G : Type) (_ : Group G) (_ : Finite G), IsAlmostSimple G →
-      ∀ (H : Type) (_ : Group H) (_ : Finite H), SameDegrees G H → Nonempty (G ≃* H) := by
+    ¬ (∀ (G : Type) (_ : Group G) (_ : Finite G), IsAlmostSimple G →
+      ∀ (H : Type) (_ : Group H) (_ : Finite H), SameDegrees G H → Nonempty (G ≃* H)) := by
   sorry
 
 /-- A nonabelian finite simple group is almost simple. -/
@@ -85,10 +79,5 @@ theorem isAlmostSimple_of_isSimpleGroup (S : Type) [Group S] [Finite S] [IsSimpl
     obtain ⟨a, b, hab⟩ := h
     have ha : a ∈ Subgroup.center S := htop ▸ Subgroup.mem_top a
     exact hab (Subgroup.mem_center_iff.mp ha b).symm
-
-/-- Every group has the same character degrees as itself. -/
-@[category test, AMS 20]
-theorem sameDegrees_self (G : Type*) [Group G] : SameDegrees G G :=
-  ⟨Equiv.refl _, fun _ => rfl⟩
 
 end Kourovka.«21.59»
