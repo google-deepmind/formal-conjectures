@@ -30,10 +30,6 @@ by L. A. Kurdachenko
 
 namespace Kourovka.«8.29»
 
-/-- A group is locally nilpotent if every finitely generated subgroup is nilpotent. -/
-def IsLocallyNilpotentGroup (G : Type*) [Group G] : Prop :=
-  ∀ S : Set G, S.Finite → Group.IsNilpotent (Subgroup.closure S)
-
 /-- The weak maximal condition for normal subgroups: there is no infinite ascending chain of
 normal subgroups in which each term has infinite index in the next. -/
 def WeakMaxNormal (G : Type*) [Group G] : Prop :=
@@ -48,15 +44,8 @@ The trivial group is excluded, since it satisfies all of these conditions litera
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_8_29 :
-    ∃ (G : Type) (_ : Group G), Nontrivial G ∧ IsLocallyNilpotentGroup G ∧
+    ∃ (G : Type) (_ : Group G), Nontrivial G ∧ IsLocallyNilpotent G ∧
       Subgroup.center G = ⊥ ∧ WeakMaxNormal G := by
   sorry
-
-/-- Every nilpotent group is locally nilpotent. -/
-@[category test, AMS 20]
-theorem isLocallyNilpotentGroup_of_isNilpotent (G : Type*) [Group G] [Group.IsNilpotent G] :
-    IsLocallyNilpotentGroup G := by
-  intro S _
-  infer_instance
 
 end Kourovka.«8.29»
