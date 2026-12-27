@@ -136,6 +136,8 @@ theorem erdos_422.variants.eventually_const :
 
 /--
 Is $f(n)$ well-defined for all $n$?
+
+See also [OEIS A005185](https://oeis.org/A005185).
 -/
 @[category research open, question, AMS 11]
 theorem erdos_422.variants.well_defined : ∃ f : ℕ+ → ℕ+, IsHofstadterQ f := by
