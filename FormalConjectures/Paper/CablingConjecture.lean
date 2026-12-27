@@ -171,6 +171,15 @@ structure FramedKnot where
   ambient : R2 × R2 → R4
   ambient_smooth : ContDiff ℝ (⊤ : WithTop ℕ∞) ambient
   tubular_eq : ∀ (θ : S1) (u : D2), ((tubular (θ, u) : S3) : R4) = ambient (θ.1, u.1)
+  /-- The tubular parametrization preserves orientation, in the coordinates
+  (longitude, disk) of R2 x R2. This fixes the orientation of the meridian relative to the
+  longitude, so that the signed cabling coefficient r of the cable curve is well defined:
+  precomposing the tubular map with complex conjugation on the disk reverses orientation and is
+  excluded. -/
+  orientation_preserving : ∀ x : R2 × R2, ‖x.1‖ = 1 → ‖x.2‖ ≤ 1 →
+    0 < ((LinearMap.toMatrix (Module.finBasis ℝ (R2 × R2))
+      (Module.finBasis ℝ R4) (fderiv ℝ ambient x).toLinearMap).submatrix id
+        (finCongr (by simp [Module.finrank_prod]))).det
   /-- The Seifert longitude bounds a compact embedded surface in the knot exterior. -/
   longitude_nullhomologous :
     BoundsSeifertSurface
