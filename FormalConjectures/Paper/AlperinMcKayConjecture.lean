@@ -50,7 +50,7 @@ conjecture. The Alperin--McKay conjecture remains open for odd primes.
 
 @[expose] public section
 
-open RepresentationTheory
+open PBlock
 
 namespace AlperinMcKayConjecture
 
@@ -62,20 +62,20 @@ theorem normalizer_eq_top_of_normal {G : Type} [Group G] (D : Subgroup G) [D.Nor
 
 /-- The $p$-adic valuation of $1$ is zero. -/
 @[category test, AMS 20]
-theorem multiplicity_one {p : ℕ} (hp : p.Prime) : multiplicity p 1 = 0 :=
-  multiplicity_eq_zero_of_not_dvd hp.not_dvd_one
+theorem factorization_one_eq_zero (p : ℕ) : (1 : ℕ).factorization p = 0 := by
+  simp
 
 /-- Height zero for the trivial degree, relative to a Sylow subgroup, means that the degree is
 not divisible by $p$ to a positive power beyond the $p'$-part of the index. For degree $1$ and a
 Sylow subgroup, the height-zero valuation is zero. -/
 @[category test, AMS 20]
 theorem heightZero_degree_one_of_sylow {G : Type} [Group G] [Fintype G]
-    {p : ℕ} (hp : p.Prime) (P : Sylow p G) {χ : G → ℂ} (hχ : χ 1 = (1 : ℂ))
-    (hval : multiplicity p (Fintype.card G) = multiplicity p (Nat.card (P : Subgroup G))) :
+    {p : ℕ} (_hp : p.Prime) (P : Sylow p G) {χ : G → ℂ} (hχ : χ 1 = (1 : ℂ))
+    (hval : (Fintype.card G).factorization p = (Nat.card (P : Subgroup G)).factorization p) :
     IsHeightZero p (P : Subgroup G) χ := by
   refine ⟨1, ?_, ?_⟩
   · simpa using hχ
-  · rw [hval, Nat.sub_self, multiplicity_one hp]
+  · rw [hval, Nat.sub_self, factorization_one_eq_zero]
 
 open Classical in
 /-- Height-zero characters of a block form a subset of the block. -/
