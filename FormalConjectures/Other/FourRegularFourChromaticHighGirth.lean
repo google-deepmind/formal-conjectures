@@ -21,7 +21,7 @@ public import FormalConjecturesUtil
 /-!
 # $4$-regular $4$-chromatic graphs of arbitrarily high girth
 
-Grünbaum conjectured that for all $k$ and $m$ there exist $m$-regular $k$-chromatic graphs of
+Grünbaum conjectured that for every $m$ there exist $m$-regular $m$-chromatic graphs of
 arbitrarily large girth. This is false in general: Johansson proved that triangle-free graphs of
 maximum degree $\Delta$ have chromatic number $O(\Delta / \log \Delta)$. Some small cases remain
 open, among them the question of whether there exist $4$-regular $4$-chromatic graphs of
@@ -42,30 +42,13 @@ namespace FourRegularFourChromaticHighGirth
 /--
 **Are there $4$-regular $4$-chromatic graphs of arbitrarily high girth?**
 
-For every $g$ there is a finite $4$-regular graph of girth at least $g$ with chromatic number at
-least $4$.
+For every $g$ there is a finite $4$-regular graph of girth at least $g$ with chromatic number $4$.
 -/
-@[category research open, AMS 5]
+@[category research open, question, AMS 5]
 theorem four_regular_four_chromatic_high_girth :
     ∀ g : ℕ, ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (_ : DecidableRel G.Adj),
-      G.IsRegularOfDegree 4 ∧ g ≤ G.girth ∧ 4 ≤ G.chromaticNumber := by
+      G.IsRegularOfDegree 4 ∧ g ≤ G.girth ∧ G.chromaticNumber = 4 := by
   sorry
-
-
-/-- The complete graph $K_5$ is $4$-regular. -/
-@[category test, AMS 5]
-theorem completeGraph_five_isRegularOfDegree : (⊤ : SimpleGraph (Fin 5)).IsRegularOfDegree 4 := by
-  intro v
-  revert v
-  decide
-
-/-- The complete graph $K_5$ has chromatic number $5$, hence at least $4$. -/
-@[category test, AMS 5]
-theorem completeGraph_five_chromaticNumber :
-    4 ≤ (⊤ : SimpleGraph (Fin 5)).chromaticNumber := by
-  rw [chromaticNumber_top]
-  simp
-  norm_num
 
 
 end FourRegularFourChromaticHighGirth
