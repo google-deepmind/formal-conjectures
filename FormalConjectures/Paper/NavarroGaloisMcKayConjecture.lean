@@ -72,7 +72,7 @@ def IsFixed (σ : RingAut ℂ) {G : Type} (χ : G → ℂ) : Prop :=
 
 /-- The number of `σ`-fixed irreducible characters of `p'`-degree. -/
 noncomputable def fixedPPrimeCount (G : Type) [Group G] (p : ℕ) (σ : RingAut ℂ) : ℕ :=
-  {χ : G → ℂ | Group.IsIrrCharacter G χ ∧ HasPPrimeDegree p χ ∧ IsFixed σ χ}.ncard
+  {χ : G → ℂ | Representation.IsIrrCharacter G χ ∧ HasPPrimeDegree p χ ∧ IsFixed σ χ}.ncard
 
 /-- The identity automorphism belongs to `H_p`. -/
 @[category test, AMS 20]
@@ -125,13 +125,14 @@ lemma trivialRep_character (G : Type) [Group G] (g : G) :
 @[category test, AMS 20]
 theorem trivial_character_fixed {G : Type} [Group G] [Fintype G] {p : ℕ} (hp : p.Prime)
     (σ : RingAut ℂ) :
-    Group.IsIrrCharacter G (trivialRep G).character ∧
+    Representation.IsIrrCharacter G (trivialRep G).character ∧
       HasPPrimeDegree p (trivialRep G).character ∧
         IsFixed σ (trivialRep G).character := by
-  have hsimple : Simple (trivialRep G) := by
-    rw [FDRep.simple_iff_char_is_norm_one]
-    simp [trivialRep_character, Nat.card_eq_fintype_card]
-  refine ⟨⟨trivialRep G, hsimple, rfl⟩, ⟨1, ?_, hp.not_dvd_one⟩, ?_⟩
+  have htriv : Representation.IsIrrCharacter G (trivialRep G).character := by
+    have h : (trivialRep G).character = fun _ => (1 : ℂ) := funext (trivialRep_character G)
+    rw [h]
+    exact Representation.isIrrCharacter_trivial G
+  refine ⟨htriv, ⟨1, ?_, hp.not_dvd_one⟩, ?_⟩
   · simpa using trivialRep_character G 1
   · intro g
     simp [trivialRep_character]
