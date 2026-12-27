@@ -36,7 +36,7 @@ namespace Mathoverflow511049
 $2^m - 1$. -/
 @[category research open, AMS 11]
 theorem mathoverflow_511049 :
-    ∀ m : ℕ, 1 < m → (8 * m ^ 2 - 8 * m + 1).Prime →
+    ∀ m : ℕ, 1 < m → Nat.Prime (8 * m ^ 2 - 8 * m + 1) →
       ¬ (8 * m ^ 2 - 8 * m + 1) ∣ (2 ^ m - 1) := by
   sorry
 
