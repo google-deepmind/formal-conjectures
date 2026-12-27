@@ -29,21 +29,9 @@ by G. Qian
 
 namespace Kourovka.«20.80»
 
+open IrreducibleCharacter
+
 open CategoryTheory
-
-/-- The irreducible complex characters of $G$, viewed as functions $G \to \mathbb{C}$. -/
-def Irr (G : Type*) [Group G] : Set (G → ℂ) :=
-  {χ | ∃ V : FDRep ℂ G, Simple V ∧ χ = V.character}
-
-/--
-The character of $G$ induced from a function $\lambda$ on a subgroup $H \leqslant G$:
-$$\lambda^G(g) = \frac{1}{|H|} \sum_{x \in G,\ x^{-1} g x \in H} \lambda(x^{-1} g x).$$
--/
-noncomputable def inducedClassFunction {G : Type*} [Group G] [Fintype G] (H : Subgroup G)
-    (lam : H → ℂ) (g : G) : ℂ :=
-  haveI := Classical.decPred (· ∈ H)
-  (Nat.card H : ℂ)⁻¹ *
-    ∑ x : G, if hx : x⁻¹ * g * x ∈ H then lam ⟨x⁻¹ * g * x, hx⟩ else 0
 
 /--
 An irreducible complex character $\chi$ of $G$ is *monomial* if it is induced by a linear
@@ -76,18 +64,5 @@ theorem kourovka_20_80 :
     ∀ (G : Type) (_ : Group G) (_ : Fintype G),
       Group.IsSolvable G ↔ ∀ χ ∈ Irr G, IsPCharacter χ → IsMonomial χ := by
   sorry
-
-/-- Inducing the trivial character of $G$ itself gives the trivial character. -/
-@[category test, AMS 20]
-theorem inducedClassFunction_top_trivial (G : Type*) [Group G] [Fintype G] [Nonempty G] :
-    inducedClassFunction (⊤ : Subgroup G) (fun _ => (1 : ℂ)) = fun _ => 1 := by
-  funext g
-  have hcard : Nat.card (⊤ : Subgroup G) = Nat.card G :=
-    Nat.card_congr Subgroup.topEquiv.toEquiv
-  have hG : (Nat.card G : ℂ) ≠ 0 := by
-    exact_mod_cast (Nat.card_pos (α := G)).ne'
-  simp only [inducedClassFunction, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one,
-    dite_eq_left (Subgroup.mem_top _)]
-  rw [hcard, ← Nat.card_eq_fintype_card, inv_mul_cancel₀ hG]
 
 end Kourovka.«20.80»
