@@ -52,8 +52,11 @@ theorem mathoverflow_459513 :
   sorry
 
 /-- Are there infinitely many positive integers that are products of two triangular numbers
-$\binom{m}{2}\binom{n}{2}$ in more than four ways, counting ordered pairs $(m,n)$? -/
-@[category research open, question, AMS 5 11]
+$\binom{m}{2}\binom{n}{2}$ in more than four ways, counting ordered pairs $(m,n)$?
+
+This case is solved: [Robert Israel's Pell construction](https://math.stackexchange.com/a/5156269)
+gives infinitely many such products with at least six ordered representations. -/
+@[category research solved, question, AMS 5 11]
 theorem mathoverflow_459513.variants.two_two :
     {N : ℕ | 0 < N ∧ 4 < (solutions 2 2 N).encard}.Infinite := by
   sorry
