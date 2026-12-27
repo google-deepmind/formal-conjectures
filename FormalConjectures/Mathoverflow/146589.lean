@@ -27,10 +27,10 @@ $n\sigma(n) \equiv 2 \pmod{\varphi(n)}$.
 
 Is $n > 9$ a prime whenever $n\varphi(n) \equiv 2 \pmod{\sigma(n)}$?
 
-The congruence holds for $n = 8$ and $n = 9$, and every prime satisfies it. The only prime
-powers satisfying it are $8$ and $9$. Dujella and Luca (2012) proved that for any finite set
-of primes there are only finitely many solutions whose prime factors lie in that set, and
-determined all solutions of the form $2^a 3^b$.
+The congruence holds for $n = 8$ and $n = 9$, and every prime satisfies it.
+The only composite prime powers satisfying it are $8$ and $9$. Dujella and Luca (2012) proved
+that for any finite set of primes there are only finitely many solutions whose prime factors lie
+in that set, and determined all solutions of the form $2^a 3^b$.
 
 *References:*
 - [mathoverflow/146589](https://mathoverflow.net/questions/146589).
