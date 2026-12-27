@@ -85,7 +85,7 @@ theorem freeRankTwo_generators_not_commute :
 theorem isProperPower_sq {G : Type*} [Monoid G] (u : G) : IsProperPower (u ^ 2) :=
   ⟨u, 2, le_rfl, rfl⟩
 
-/-- The identity is a proper power, so the hypothesis $w \neq 1$ is needed separately. -/
+/-- The identity is a proper power. -/
 @[category test, AMS 20]
 theorem isProperPower_one {G : Type*} [Monoid G] : IsProperPower (1 : G) :=
   ⟨1, 2, le_rfl, one_pow 2⟩
