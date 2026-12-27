@@ -22,7 +22,11 @@ public import FormalConjecturesUtil
 
 by I. V. Protasov
 
-*Reference:* [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), Problem 13.44.
+*References:*
+- [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), Problem 13.44.
+- [Ni26] Nilradical, *Four colours need five translates*,
+  [result page](https://nilradical.ai/results/kourovka-13-44/)
+  and [Lean proof](https://github.com/alunik/kourovka-lean/blob/7aadd605c7b65bc4c4adf8860caf630a09271a82/Kourovka/Problem1344/Protasov/Notebook.lean) (2026).
 -/
 
 @[expose] public section
@@ -38,10 +42,14 @@ groups.
 
 The partition is given by a surjective colouring $c : G \to \{0,\dots,n-1\}$, so all $n$ parts are
 non-empty, and $A_i=c^{-1}(i)$.
+
+The answer is negative by [Ni26]: the free group of countably infinite rank has a partition into
+$n=4$ non-empty parts such that $A_{i}^{-1}A_{i}F\neq G$ for every part $A_i$ and every $F$ with
+$|F|\leqslant 4$. The proof is formalized in Lean.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_13_44 :
-    ∀ (G : Type) (_ : Group G) (n : ℕ) (c : G → Fin n), Function.Surjective c →
+    ¬ ∀ (G : Type) (_ : Group G) (n : ℕ) (c : G → Fin n), Function.Surjective c →
       ∃ (i : Fin n) (F : Finset G), F.card ≤ n ∧
         ∀ g : G, ∃ a b f : G, c a = i ∧ c b = i ∧ f ∈ F ∧ g = a⁻¹ * b * f := by
   sorry
