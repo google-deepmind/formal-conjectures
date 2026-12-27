@@ -208,3 +208,16 @@ end
 #guard_msgs in
 run_cmd
   StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom ""])
+
+-- Temporary diagnostic to inspect command_elab registration and elaborated `.answer` constants in CI.
+open Lean in
+run_cmd
+  let env ← getEnv
+  let declElabs := (Elab.Command.commandElabAttribute.getEntries env ``Lean.Parser.Command.declaration).map (·.declName)
+  let mutualElabs := (Elab.Command.commandElabAttribute.getEntries env ``Lean.Parser.Command.mutual).map (·.declName)
+  let ans := env.constants.map₂.toList.filterMap fun (n, ci) =>
+    if StubLinter.isAnswerName (privateToUserName n) then
+      some s!"{n}:sorry={StubLinter.isSorryDef ci}"
+    else
+      none
+  logInfo m!"DIAG declElabs={declElabs} mutualElabs={mutualElabs} ans={ans}"
