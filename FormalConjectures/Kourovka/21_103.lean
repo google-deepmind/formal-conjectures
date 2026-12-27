@@ -57,13 +57,18 @@ def IsRaikovComplete (G : Type*) [Group G] (t : TopologicalSpace G)
 /--
 Is it true that an arbitrary Cartesian product of Raikov complete minimal Hausdorff topological
 groups remains minimal?
+
+The answer is negative. The [published
+counterexample](https://nilradical.ai/results/kourovka-21-103/) gives a countable family of locally
+compact Raikov-complete minimal Hausdorff groups whose product admits a strictly coarser Hausdorff
+group topology. The statement is recorded here in negated form.
 -/
-@[category research open, question, AMS 20 22]
+@[category research solved, question, AMS 20 22]
 theorem kourovka_21_103 :
-    ∀ (ι : Type) (G : ι → Type) (_ : ∀ i, Group (G i)) (t : ∀ i, TopologicalSpace (G i)),
-      (∀ i, ∃ (_ : @IsTopologicalGroup (G i) (t i) _),
-        IsMinimalTopGroup (G i) (t i) ∧ IsRaikovComplete (G i) (t i)) →
-      IsMinimalTopGroup (∀ i, G i) (@Pi.topologicalSpace ι G t) := by
+    ¬ (∀ (ι : Type) (G : ι → Type) (_ : ∀ i, Group (G i)) (t : ∀ i, TopologicalSpace (G i)),
+        (∀ i, ∃ (_ : @IsTopologicalGroup (G i) (t i) _),
+          IsMinimalTopGroup (G i) (t i) ∧ IsRaikovComplete (G i) (t i)) →
+        IsMinimalTopGroup (∀ i, G i) (@Pi.topologicalSpace ι G t)) := by
   sorry
 
 /-- Every compact Hausdorff topological group is minimal. -/
