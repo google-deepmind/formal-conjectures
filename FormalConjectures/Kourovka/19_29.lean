@@ -59,7 +59,7 @@ $S(\Phi)$.
 Conjecture: If a finitely generated residually finite group $G$ has an outer automorphism $\Phi$
 such that $S(\Phi)$ is finite, then $G$ has a soluble subgroup of finite index.
 -/
-@[category research open, question, AMS 20]
+@[category research open, AMS 20]
 theorem kourovka_19_29 :
     ∀ (G : Type) [Group G] [Group.FG G] [Group.ResiduallyFinite G],
       (∃ φ : MulAut G, IsogradientClassesFinite φ) →
