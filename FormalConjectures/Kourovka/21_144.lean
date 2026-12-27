@@ -103,7 +103,7 @@ theorem thompsonF_contains_copy :
     ∃ K : Subgroup ThompsonF, Nonempty (K ≃* ThompsonF) :=
   ⟨⊤, ⟨Subgroup.topEquiv⟩⟩
 
-/-- **Brin–Sapir conjecture / Kourovka Notebook Problem 21.144.** Every subgroup of
+/-- **Brin–Sapir conjecture / [Kourovka Notebook Problem 21.144](https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/21tkt-2.pdf#page=207).** Every subgroup of
 Thompson's group $F$ is either elementary amenable or else contains a subgroup isomorphic
 to $F$. -/
 @[category research open, AMS 20]
