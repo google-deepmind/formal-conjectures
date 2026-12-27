@@ -24,8 +24,8 @@ Alon, McDiarmid and Molloy conjectured in 1996 that every `k`-regular directed g
 parallel arcs contains a collection of $\binom{k+1}{2}$ pairwise arc-disjoint directed cycles.
 The bound would be best possible, since the complete symmetric digraph on `k + 1` vertices
 (every pair joined by arcs in both directions) is `k`-regular and has only
-$k(k+1)/2 = \binom{k+1}{2}$ pairs of vertices, while every directed cycle uses at least one
-such pair.
+$k(k+1)$ arcs, while every directed cycle uses at least two arcs. Thus it contains at most
+$k(k+1)/2 = \binom{k+1}{2}$ pairwise arc-disjoint directed cycles.
 
 They proved that such a digraph contains at least $\frac{3}{2^{19}} k^2$ arc-disjoint directed
 cycles, and Alon later showed that every digraph of minimum outdegree at least `k` contains at
@@ -66,12 +66,12 @@ def inDegree {V : Type*} [Fintype V] (D : Digraph V) [DecidableRel D.Adj] (v : V
 /--
 **The Alon–McDiarmid–Molloy conjecture** (1996).
 
-Every finite loopless `k`-regular digraph contains `Nat.choose (k + 1) 2` pairwise
+Every nonempty finite loopless `k`-regular digraph contains `Nat.choose (k + 1) 2` pairwise
 arc-disjoint directed cycles.
 -/
 @[category research open, AMS 5]
 theorem alon_mcdiarmid_molloy_conjecture :
-    ∀ k : ℕ, ∀ {V : Type} [Fintype V] [DecidableEq V] (D : Digraph V) [DecidableRel D.Adj],
+    ∀ k : ℕ, ∀ {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] (D : Digraph V) [DecidableRel D.Adj],
       (∀ v, ¬ D.Adj v v) →
       (∀ v, outDegree D v = k ∧ inDegree D v = k) →
       ∃ σ : Fin (Nat.choose (k + 1) 2) → Equiv.Perm V,
