@@ -63,10 +63,10 @@ theorem monochromatic_one_color (c : ℕ → Fin 1) :
   · exact Subsingleton.elim _ _
 
 /--
-Partition regularity of Pythagorean triples: for every positive integer $r$ and every
-$r$-coloring of the positive integers, some Pythagorean triple is monochromatic.
+Is it true that, for every positive integer $r$ and every $r$-coloring of the positive
+integers, some Pythagorean triple is monochromatic?
 -/
-@[category research open, AMS 5]
+@[category research open, question, AMS 5]
 theorem pythagorean_triples_partition_regular (r : ℕ) (_ : 0 < r) (c : ℕ → Fin r) :
     HasMonochromaticPythagoreanTriple c := by
   sorry
