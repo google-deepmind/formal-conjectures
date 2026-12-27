@@ -49,13 +49,18 @@ def monomialCayleyGraph (α : ℂ) : SimpleGraph (Algebra.adjoin ℤ {α}) :=
   SimpleGraph.fromRel fun u v => ∃ n : ℕ, (v : ℂ) - u = α ^ n ∨ (v : ℂ) - u = -α ^ n
 
 /--
-**Conjecture 4.3** of the paper: if $\alpha$ has modulus one and is algebraic but not an algebraic
-integer, then $\Gamma_\alpha$ is $3$-colorable.
+**Conjecture 4.3** of the paper (disproved): if $\alpha$ has modulus one and is algebraic but not
+an algebraic integer, then $\Gamma_\alpha$ is $3$-colorable.
+
+This conjecture is false: letting $y \in (-1/2, 0)$ be a root of
+$1 + Y (Y^2 - 4) (Y + 1) (2Y^2 - 3)$ and $\alpha = (y + i\sqrt{4 - y^2}) / 2$, the graph
+$\Gamma_\alpha$ is not $3$-colorable (verified in Lean 4 in `PALOMAR-2026-12-25-000121`).
 -/
-@[category research open, AMS 5 52]
-theorem chromaticNumber_le_three_of_not_isIntegral (α : ℂ) (hα : ‖α‖ = 1)
-    (halg : IsAlgebraic ℚ α) (hint : ¬ IsIntegral ℤ α) :
-    (monomialCayleyGraph α).chromaticNumber ≤ 3 := by
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000121&version=1"]
+theorem chromaticNumber_le_three_of_not_isIntegral :
+    ¬ (∀ (α : ℂ), ‖α‖ = 1 → IsAlgebraic ℚ α → ¬ IsIntegral ℤ α →
+      (monomialCayleyGraph α).chromaticNumber ≤ 3) := by
   sorry
 
 /--
