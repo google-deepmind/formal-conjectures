@@ -52,18 +52,7 @@ because that product is not coherent, but this does not decide the unrestricted 
 
 open CategoryTheory
 
-namespace ProPPoincareDualityFreeProduct
-
-/-- An open normal subgroup of a topological group. -/
-structure OpenNormal (G : Type*) [Group G] [TopologicalSpace G] where
-  /-- The underlying subgroup. -/
-  carrier : Subgroup G
-  /-- The subgroup is open. -/
-  isOpen' : IsOpen (carrier : Set G)
-  /-- The subgroup is normal. -/
-  normal' : carrier.Normal
-
-attribute [instance] OpenNormal.normal'
+namespace Kourovka.«20_118»
 
 /-- A normal subgroup of $p$-power index. -/
 structure PPowerNormal (p : ℕ) (Γ : Type*) [Group Γ] where
@@ -84,7 +73,7 @@ def quotientIncl {G : Type*} [Group G] {N M : Subgroup G} [N.Normal] [M.Normal]
 /-- A profinite group is a pro-$p$ group when every quotient by an open normal subgroup is a
 $p$-group. -/
 def IsProP (p : ℕ) (G : Type*) [Group G] [TopologicalSpace G] : Prop :=
-  ∀ N : OpenNormal G, IsPGroup p (G ⧸ N.carrier)
+  ∀ N : OpenNormalSubgroup G, IsPGroup p (G ⧸ N.toSubgroup)
 
 /-- Compatible families in the inverse system of $p$-power quotients. -/
 def completionSubgroup (p : ℕ) (Γ : Type*) [Group Γ] :
@@ -122,8 +111,8 @@ instance (p n : ℕ) (N : PPowerNormal p (FreeGroup (Fin n))) :
 
 /-- Compatible families in the inverse system of finite group algebras. -/
 noncomputable def completedSubgroup (p : ℕ) (G : Type*) [Group G] [TopologicalSpace G] :
-    AddSubgroup (∀ N : OpenNormal G, MonoidAlgebra (ZMod p) (G ⧸ N.carrier)) where
-  carrier := {f | ∀ (N M : OpenNormal G) (h : N.carrier ≤ M.carrier),
+    AddSubgroup (∀ N : OpenNormalSubgroup G, MonoidAlgebra (ZMod p) (G ⧸ N.toSubgroup)) where
+  carrier := {f | ∀ (N M : OpenNormalSubgroup G) (h : N.toSubgroup ≤ M.toSubgroup),
     MonoidAlgebra.mapDomainAlgHom (ZMod p) (ZMod p) (quotientIncl h) (f N) = f M}
   add_mem' := by
     intro f g hf hg N M h
@@ -146,20 +135,20 @@ namespace CompletedGroupAlgebra
 
 variable {p : ℕ} {G : Type*} [Group G] [TopologicalSpace G]
 
-noncomputable instance (N : OpenNormal G) :
-    TopologicalSpace (MonoidAlgebra (ZMod p) (G ⧸ N.carrier)) := ⊥
+noncomputable instance (N : OpenNormalSubgroup G) :
+    TopologicalSpace (MonoidAlgebra (ZMod p) (G ⧸ N.toSubgroup)) := ⊥
 
-instance (N : OpenNormal G) : DiscreteTopology (MonoidAlgebra (ZMod p) (G ⧸ N.carrier)) :=
+instance (N : OpenNormalSubgroup G) : DiscreteTopology (MonoidAlgebra (ZMod p) (G ⧸ N.toSubgroup)) :=
   ⟨rfl⟩
 
 noncomputable instance : Module (ZMod p) (CompletedGroupAlgebra p G) :=
   inferInstanceAs (Module (ZMod p) (completedSubgroup p G))
 
 /-- Left multiplication by a group element on one finite group algebra. -/
-noncomputable def leftMulQuot (g : G) (N : OpenNormal G)
-    (x : MonoidAlgebra (ZMod p) (G ⧸ N.carrier)) :
-    MonoidAlgebra (ZMod p) (G ⧸ N.carrier) :=
-  MonoidAlgebra.single (QuotientGroup.mk g : G ⧸ N.carrier) 1 * x
+noncomputable def leftMulQuot (g : G) (N : OpenNormalSubgroup G)
+    (x : MonoidAlgebra (ZMod p) (G ⧸ N.toSubgroup)) :
+    MonoidAlgebra (ZMod p) (G ⧸ N.toSubgroup) :=
+  MonoidAlgebra.single (QuotientGroup.mk g : G ⧸ N.toSubgroup) 1 * x
 
 /-- Left multiplication by a group element on the completed group algebra. -/
 noncomputable def leftMul (g : G) (f : CompletedGroupAlgebra p G) : CompletedGroupAlgebra p G :=
@@ -171,8 +160,8 @@ noncomputable def leftMul (g : G) (f : CompletedGroupAlgebra p G) : CompletedGro
     simp only [leftMulQuot, map_mul]
     have hsingle :
         MonoidAlgebra.mapDomainAlgHom (ZMod p) (ZMod p) (quotientIncl h)
-            (MonoidAlgebra.single (QuotientGroup.mk g : G ⧸ N.carrier) (1 : ZMod p)) =
-          MonoidAlgebra.single (QuotientGroup.mk g : G ⧸ M.carrier) (1 : ZMod p) := by
+            (MonoidAlgebra.single (QuotientGroup.mk g : G ⧸ N.toSubgroup) (1 : ZMod p)) =
+          MonoidAlgebra.single (QuotientGroup.mk g : G ⧸ M.toSubgroup) (1 : ZMod p) := by
       simp [MonoidAlgebra.mapDomainAlgHom, quotientIncl, QuotientGroup.map_mk]
     rw [hsingle, hf]⟩
 
@@ -211,7 +200,7 @@ noncomputable def leftMulCLM (g : G) :
 lemma leftMul_one (f : CompletedGroupAlgebra p G) : leftMul (1 : G) f = f := by
   apply Subtype.ext
   funext N
-  change MonoidAlgebra.single (1 : G ⧸ N.carrier) (1 : ZMod p) * f.1 N = f.1 N
+  change MonoidAlgebra.single (1 : G ⧸ N.toSubgroup) (1 : ZMod p) * f.1 N = f.1 N
   rw [← MonoidAlgebra.one_def, one_mul]
 
 @[category API, AMS 20]
@@ -219,9 +208,9 @@ lemma leftMul_mul (g h : G) (f : CompletedGroupAlgebra p G) :
     leftMul (g * h) f = leftMul g (leftMul h f) := by
   apply Subtype.ext
   funext N
-  change MonoidAlgebra.single (QuotientGroup.mk (g * h) : G ⧸ N.carrier) (1 : ZMod p) * f.1 N =
-    MonoidAlgebra.single (QuotientGroup.mk g : G ⧸ N.carrier) 1 *
-      (MonoidAlgebra.single (QuotientGroup.mk h : G ⧸ N.carrier) 1 * f.1 N)
+  change MonoidAlgebra.single (QuotientGroup.mk (g * h) : G ⧸ N.toSubgroup) (1 : ZMod p) * f.1 N =
+    MonoidAlgebra.single (QuotientGroup.mk g : G ⧸ N.toSubgroup) 1 *
+      (MonoidAlgebra.single (QuotientGroup.mk h : G ⧸ N.toSubgroup) 1 * f.1 N)
   rw [QuotientGroup.mk_mul, ← mul_assoc, MonoidAlgebra.single_mul_single, one_mul]
 
 instance : ContinuousSMul (ZMod p) (CompletedGroupAlgebra p G) where
@@ -229,10 +218,10 @@ instance : ContinuousSMul (ZMod p) (CompletedGroupAlgebra p G) where
     refine Continuous.subtype_mk ?_ _
     refine continuous_pi fun N => ?_
     refine (continuous_prod_of_discrete_left (α := ZMod p)).2 fun c => ?_
-    let proj : CompletedGroupAlgebra p G → MonoidAlgebra (ZMod p) (G ⧸ N.carrier) :=
+    let proj : CompletedGroupAlgebra p G → MonoidAlgebra (ZMod p) (G ⧸ N.toSubgroup) :=
       fun f => f.1 N
     have hproj : Continuous proj := (continuous_apply N).comp continuous_subtype_val
-    have hsmul : Continuous fun x : MonoidAlgebra (ZMod p) (G ⧸ N.carrier) => c • x :=
+    have hsmul : Continuous fun x : MonoidAlgebra (ZMod p) (G ⧸ N.toSubgroup) => c • x :=
       continuous_of_discreteTopology
     exact hsmul.comp hproj
 
@@ -294,7 +283,7 @@ def IsProPPD (p n : ℕ) (G : Type) [Group G] [TopologicalSpace G] [IsTopologica
 theorem isProP_punit (p : ℕ) : IsProP p PUnit := by
   intro N x
   refine ⟨0, ?_⟩
-  have : Subsingleton (PUnit ⧸ N.carrier) := ⟨fun a b => by
+  have : Subsingleton (PUnit ⧸ N.toSubgroup) := ⟨fun a b => by
     induction a using Quotient.ind
     induction b using Quotient.ind
     exact Quotient.sound (by simp)⟩
@@ -324,8 +313,8 @@ theorem punit_eq_one (x : PUnit) : x = 1 :=
 
 /-- An open normal subgroup contains the identity. -/
 @[category test, AMS 20]
-theorem one_mem_openNormal {G : Type*} [Group G] [TopologicalSpace G] (N : OpenNormal G) :
-    (1 : G) ∈ N.carrier :=
+theorem one_mem_openNormal {G : Type*} [Group G] [TopologicalSpace G] (N : OpenNormalSubgroup G) :
+    (1 : G) ∈ N.toSubgroup :=
   Subgroup.one_mem _
 
 /--
@@ -342,4 +331,4 @@ theorem kourovka_20_118 :
           Nonempty (H ≃ₜ* (FreeProP p 2 × FreeProP p 2)) := by
   sorry
 
-end ProPPoincareDualityFreeProduct
+end Kourovka.«20_118»
