@@ -53,8 +53,16 @@ theorem kourovka_8_78 :
 /--
 Does there exist a countable periodic locally nilpotent group that contains a copy of every
 countable periodic locally nilpotent group?
+
+The answer is affirmative. B. J. Maier, *Existenziell abgeschlossene lokal endliche $p$-Gruppen*,
+Arch. Math. 37 (1981), 113--128, gives a countable universal locally finite $p$-group $U_p$ for
+every prime $p$. The restricted direct product of the $U_p$ is countable, periodic, and locally
+nilpotent. Every periodic locally nilpotent group is the restricted direct product of its
+$p$-components, and for a countable group these components embed in the corresponding $U_p$, which
+gives the required embedding. [Published account of Maier's universality
+result](https://citeseerx.ist.psu.edu/document?doi=e62b7d4671b4f86891f7398e830f7b77a7a868b5&repid=rep1&type=pdf#page=1).
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_8_78.variants.locallyNilpotent :
     ∃ (U : Type) (_ : Group U), Countable U ∧ (∀ u : U, IsOfFinOrder u) ∧
       IsLocallyNilpotentGroup U ∧
@@ -62,7 +70,7 @@ theorem kourovka_8_78.variants.locallyNilpotent :
         IsLocallyNilpotentGroup G → ∃ φ : G →* U, Function.Injective φ := by
   sorry
 
-/-- Every finite group is locally soluble. -/
+/-- Every soluble group is locally soluble. -/
 @[category test, AMS 20]
 theorem isLocallySolubleGroup_of_isSolvable (G : Type*) [Group G] [Group.IsSolvable G] :
     IsLocallySolubleGroup G := by
