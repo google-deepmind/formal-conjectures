@@ -30,7 +30,7 @@ In 1955, Beniamino Segre conjectured that for any linear $[n, k]_q$ MDS code wit
 $2 \le k \le q$, the length satisfies $n \le q + 1$, except when $q$ is even and
 $k \in \{3, q - 1\}$, in which case $n \le q + 2$ (attained by hyperovals in $\mathrm{PG}(2, q)$
 and their duals). Simeon Ball [Ba12] proved the conjecture whenever $q$ is prime, and Ball and
-De Beule [BDB12] extended this to $k \le 2\sqrt{q} - 2$ for non-prime prime powers $q$. Recent
+De Beule [BDB12] extended this to $k \le 2p - 2$, where $q = p^h$ and $p$ is the characteristic, for non-prime prime powers $q$. Recent
 preprints have claimed proofs in even characteristic [arXiv:2610.28208] and in characteristic at
 least five [arXiv:2612.20692]; these claims have not yet been established as accepted results, so
 the general conjecture remains open.
