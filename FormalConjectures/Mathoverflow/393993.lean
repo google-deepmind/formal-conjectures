@@ -28,7 +28,7 @@ For example, $40! = 815915283247897734345611269596115894272000000000$ has no int
 *References:*
 - [mathoverflow/393993](https://mathoverflow.net/questions/393993), asked by user
   [*domotorp*](https://mathoverflow.net/users/955/domotorp).
-- [OEIS A182049](https://oeis.org/A182049)
+- [OEIS A137582](https://oeis.org/A137582)
 -/
 
 @[expose] public section
