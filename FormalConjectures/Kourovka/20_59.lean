@@ -53,8 +53,12 @@ def IsVirtuallyFree (G : Type*) [Group G] : Prop :=
 /--
 (A. Minasyan). Is it true that every finitely generated subgroup of a finitely generated virtually
 free group is a virtual retract?
+
+This was answered affirmatively by [Minasyan, Theorem
+1.1](https://arxiv.org/pdf/2603.17596v2#page=1): every virtually free group has property (LR), which
+gives the stated conclusion for each finitely generated subgroup.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_20_59 :
     ∀ (G : Type) (_ : Group G), Group.FG G → IsVirtuallyFree G →
       ∀ H : Subgroup G, H.FG → IsVirtualRetract H := by
