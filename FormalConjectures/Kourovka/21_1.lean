@@ -46,7 +46,7 @@ groups and states that the unrestricted questions remain open.
 
 @[expose] public section
 
-namespace HughesThompsonConstant
+namespace Kourovka.«21_1»
 
 /-- The twisted norm $x\, x^\phi \cdots x^{\phi^{n-1}}$. -/
 def twistedNorm {K : Type*} [Group K] (n : ℕ) (φ : MulAut K) (x : K) : K :=
@@ -127,4 +127,4 @@ theorem kourovka_21_1_b :
       c n < 1 := by
   sorry
 
-end HughesThompsonConstant
+end Kourovka.«21_1»
