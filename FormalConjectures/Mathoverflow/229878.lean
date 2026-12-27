@@ -43,7 +43,7 @@ exponents $(m_0,(m_p)_{p\in P})$ make $2^{m_0}\prod_{p\in P}p^{m_p}+1$ prime? -/
 theorem mathoverflow_229878 :
     ∃ P : Finset ℕ, (∀ p ∈ P, p.Prime) ∧
       {e : ℕ × (P → ℕ) |
-        (2 ^ e.1 * (∏ p : P, (p : ℕ) ^ e.2 p) + 1).Prime}.Infinite := by
+        Nat.Prime (2 ^ e.1 * (∏ p : P, (p : ℕ) ^ e.2 p) + 1)}.Infinite := by
   sorry
 
 end Mathoverflow229878
