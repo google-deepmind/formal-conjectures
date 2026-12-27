@@ -47,20 +47,6 @@ namespace JaegerZhangConjecture
 
 variable {V W : Type*}
 
-/-- A subdivision model of `H` in `G`: branch vertices, and internally disjoint
-paths for the edges of `H`. -/
-structure IsSubdivisionModel (H : SimpleGraph W) (G : SimpleGraph V) (f : W → V)
-    (P : ∀ w w', H.Adj w w' → G.Walk (f w) (f w')) : Prop where
-  injective : Function.Injective f
-  isPath : ∀ w w' h, (P w w' h).IsPath
-  internal_avoid : ∀ w w' h x, x ∈ (P w w' h).support.tail.dropLast → x ∉ Set.range f
-  internal_disjoint : ∀ w₁ w₁' h₁ w₂ w₂' h₂, s(w₁, w₁') ≠ s(w₂, w₂') →
-    ∀ x, x ∈ (P w₁ w₁' h₁).support.tail.dropLast → x ∉ (P w₂ w₂' h₂).support.tail.dropLast
-
-/-- `G` contains a subdivision of `H`. -/
-def ContainsSubdivision (H : SimpleGraph W) (G : SimpleGraph V) : Prop :=
-  ∃ (f : W → V) (P : ∀ w w', H.Adj w w' → G.Walk (f w) (f w')), IsSubdivisionModel H G f P
-
 /-- A finite graph is planar when it contains no subdivision of $K_5$ and no
 subdivision of $K_{3,3}$. -/
 def IsPlanar (G : SimpleGraph V) : Prop :=
