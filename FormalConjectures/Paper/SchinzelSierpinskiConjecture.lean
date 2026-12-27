@@ -20,13 +20,18 @@ public import FormalConjecturesUtil
 /-!
 # The Schinzel–Sierpiński Conjecture
 
-In their 1958 paper on hypotheses concerning prime numbers [ScSi58], Andrzej Schinzel and
-Wacław Sierpiński conjectured that every positive rational number $r \in \mathbb{Q}_{>0}$ can be
-expressed as a ratio of shifted primes:
+Nathanson [Na00, Chapter 8] records a conjecture attributed to Schinzel and Sierpiński: every
+positive rational number $r \in \mathbb{Q}_{>0}$ can be expressed as a ratio of shifted primes:
 $$
   r = \frac{p + 1}{q + 1}
 $$
-for some prime numbers $p$ and $q$.
+for some prime numbers $p$ and $q$. The declarations below formalize this existence statement
+and its equivalent cross-multiplied form.
+
+The original statement of Andrzej Schinzel and Wacław Sierpiński [ScSi58, p. 192, C₂.₁] is
+stronger: every positive rational has infinitely many representations as
+$(p + 1) / (q + 1)$, and infinitely many representations as $(p - 1) / (q - 1)$, with $p$ and $q$
+prime.
 
 This conjecture is implied by Schinzel's Hypothesis H (for the two linear polynomials
 $a X - 1$ and $b X - 1$ after clearing common factors), but remains unconditionally open.
@@ -35,7 +40,8 @@ $a X - 1$ and $b X - 1$ after clearing common factors), but remains unconditiona
 - [ScSi58] A. Schinzel and W. Sierpiński, *Sur certaines hypothèses concernant les nombres
   premiers*, Acta Arith. 4 (1958), 185–208,
   [EuDML](https://eudml.org/doc/206115).
-- [MathOverflow: On a Conjecture of Schinzel and Sierpiński](https://mathoverflow.net/questions/53736/on-a-conjecture-of-schinzel-and-sierpinski)
+- [Na00] M. B. Nathanson, *Elementary Methods in Number Theory*, Chapter 8: Prime Numbers,
+  as quoted in [MathOverflow: On a Conjecture of Schinzel and Sierpiński](https://mathoverflow.net/questions/53736/on-a-conjecture-of-schinzel-and-sierpinski).
 -/
 
 @[expose] public section
@@ -43,10 +49,12 @@ $a X - 1$ and $b X - 1$ after clearing common factors), but remains unconditiona
 namespace SchinzelSierpinskiConjecture
 
 /--
-**The Schinzel–Sierpiński Conjecture** ([ScSi58]).
+**The Schinzel–Sierpiński Conjecture**, in the existence-only form stated by Nathanson [Na00].
 
 Every positive rational number $r > 0$ can be written in the form $r = (p + 1) / (q + 1)$
-for some primes $p$ and $q$.
+for some primes $p$ and $q$. This follows from the stronger original statement
+[ScSi58, p. 192, C₂.₁], which asserts infinitely many prime-pair representations for each of the
+shifts $+1$ and $-1$.
 -/
 @[category research open, AMS 11]
 theorem schinzel_sierpinski_conjecture (r : ℚ) (hr : 0 < r) :
@@ -54,10 +62,12 @@ theorem schinzel_sierpinski_conjecture (r : ℚ) (hr : 0 < r) :
   sorry
 
 /--
-**Integer-pair form of the Schinzel–Sierpiński Conjecture** ([ScSi58]).
+**Integer-pair form of the Schinzel–Sierpiński Conjecture**, equivalent to the existence-only
+form stated by Nathanson [Na00].
 
 For all positive integers $a, b > 0$, there exist primes $p, q$ such that
-$a (q + 1) = b (p + 1)$.
+$a (q + 1) = b (p + 1)$. The original statement [ScSi58, p. 192, C₂.₁] is stronger and asserts
+infinitely many prime-pair representations for each of the shifts $+1$ and $-1$.
 -/
 @[category research open, AMS 11]
 theorem schinzel_sierpinski_conjecture.variants.nat_pair (a b : ℕ) (ha : 0 < a) (hb : 0 < b) :
