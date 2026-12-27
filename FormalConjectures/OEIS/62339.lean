@@ -70,7 +70,7 @@ theorem twenty_two_not_prime : (Nat.digits 10 22).sum = 4 ∧ ¬ Nat.Prime 22 :=
 /--
 Question: are there infinitely many primes whose decimal digits sum to $4$?
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem conjecture : Set.Infinite {p : ℕ | p.Prime ∧ (Nat.digits 10 p).sum = 4} := by
   sorry
 
