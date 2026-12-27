@@ -61,9 +61,10 @@ def openSubgroupTDLC (G : TDLCGroup) (U : Subgroup G.carrier) (hU : IsOpen (U : 
   lc := IsOpen.locallyCompactSpace hU
   td := inferInstance
 
-/-- A finite-dimensional contractible cellular complex with a cellular group action,
-abstracted via a finite-dimensional contractible topological space with a cell decomposition
-indexed by a type of cells. -/
+/-- A finite-dimensional contractible cellular complex with a cellular group action. The cells are
+the cells of an actual CW structure on the underlying space, finite dimensionality is a bound on
+the dimensions of those cells, the action carries cells to cells, and the setwise stabilizer of
+each cell fixes that cell pointwise. The induced cell stabilizers are required to be open. -/
 structure AdmissibleTDLCAction (G : TDLCGroup) where
   /-- Dimension bound of the complex. -/
   dim : ℕ
@@ -72,14 +73,77 @@ structure AdmissibleTDLCAction (G : TDLCGroup) where
   [topSpace : TopologicalSpace space]
   /-- Contractibility of the complex. -/
   contractible : ContractibleSpace space
-  /-- Indexing type of cells. -/
-  cells : Type
-  /-- Action of $G$ on the cells. -/
-  [cellAction : MulAction G.carrier cells]
-  /-- Every cell stabilizer is an open subgroup of $G$. -/
-  open_stab : ∀ σ : cells, IsOpen (MulAction.stabilizer G.carrier σ : Set G.carrier)
+  /-- CW structure on the underlying space. -/
+  [cw : Topology.CWComplex (Set.univ : Set space)]
+  /-- The complex is finite-dimensional: it has no cells of dimension greater than `dim`. -/
+  finiteDimensional : ∀ n : ℕ, dim < n → IsEmpty (Topology.CWComplex.cell (C := (Set.univ : Set space)) n)
+  /-- Continuous action of $G$ on the underlying space. -/
+  [action : MulAction G.carrier space]
+  [continuousAction : ContinuousConstSMul G.carrier space]
+  /-- The action carries open cells to open cells. -/
+  mapsCells : ∀ (n : ℕ) (i : Topology.CWComplex.cell (C := (Set.univ : Set space)) n) (g : G.carrier),
+    ∃ j : Topology.CWComplex.cell (C := (Set.univ : Set space)) n,
+      (fun x => g • x) '' Topology.CWComplex.openCell (C := (Set.univ : Set space)) n i =
+        Topology.CWComplex.openCell (C := (Set.univ : Set space)) n j
+  /-- If an element of $G$ preserves an open cell setwise, it fixes that cell pointwise. -/
+  fixesCellsPointwise : ∀ (n : ℕ) (i : Topology.CWComplex.cell (C := (Set.univ : Set space)) n) (g : G.carrier),
+    (fun x => g • x) '' Topology.CWComplex.openCell (C := (Set.univ : Set space)) n i =
+      Topology.CWComplex.openCell (C := (Set.univ : Set space)) n i →
+    ∀ x ∈ Topology.CWComplex.openCell (C := (Set.univ : Set space)) n i, g • x = x
+  /-- Every setwise cell stabilizer is an open subgroup of $G$. -/
+  open_stab : ∀ (n : ℕ) (i : Topology.CWComplex.cell (C := (Set.univ : Set space)) n),
+    IsOpen {g : G.carrier |
+      (fun x => action.smul g x) '' Topology.CWComplex.openCell (C := (Set.univ : Set space)) n i =
+        Topology.CWComplex.openCell (C := (Set.univ : Set space)) n i}
 
-attribute [instance] AdmissibleTDLCAction.topSpace AdmissibleTDLCAction.cellAction
+attribute [instance] AdmissibleTDLCAction.topSpace AdmissibleTDLCAction.cw
+  AdmissibleTDLCAction.action AdmissibleTDLCAction.continuousAction
+
+/-- The cells of the CW structure of an admissible action, indexed by dimension. -/
+abbrev AdmissibleTDLCAction.cells {G : TDLCGroup} (act : AdmissibleTDLCAction G) : Type :=
+  Σ n : ℕ, Topology.CWComplex.cell (Set.univ : Set act.space) n
+
+/-- The open cell of the CW structure indexed by a cell. -/
+def AdmissibleTDLCAction.openCell {G : TDLCGroup} (act : AdmissibleTDLCAction G)
+    (σ : act.cells) : Set act.space :=
+  Topology.CWComplex.openCell (C := (Set.univ : Set act.space)) σ.1 σ.2
+
+/-- The set of elements of $G$ that preserve an open cell setwise. -/
+def AdmissibleTDLCAction.cellStabilizerSet {G : TDLCGroup} (act : AdmissibleTDLCAction G)
+    (σ : act.cells) : Set G.carrier :=
+  {g | (fun x => act.action.smul g x) '' act.openCell σ = act.openCell σ}
+
+/-- The setwise stabilizer of a cell is a subgroup of $G$. -/
+def AdmissibleTDLCAction.cellStabilizer {G : TDLCGroup} (act : AdmissibleTDLCAction G)
+    (σ : act.cells) : Subgroup G.carrier where
+  carrier := act.cellStabilizerSet σ
+  mul_mem' {g h} hg hh := by
+    change (fun x => act.action.smul (g * h) x) '' act.openCell σ = act.openCell σ
+    have hg' : (fun x => act.action.smul g x) '' act.openCell σ = act.openCell σ := hg
+    have hh' : (fun x => act.action.smul h x) '' act.openCell σ = act.openCell σ := hh
+    have hcomp : (fun x => act.action.smul (g * h) x) =
+        (fun x => act.action.smul g x) ∘ (fun x => act.action.smul h x) := by
+      funext x; exact act.action.mul_smul g h x
+    rw [hcomp, Set.image_comp, hh', hg']
+  one_mem' := by
+    change (fun x => act.action.smul (1 : G.carrier) x) '' act.openCell σ = act.openCell σ
+    have hid : (fun x => act.action.smul (1 : G.carrier) x) = id := by
+      funext x
+      exact letI := act.action; one_smul G.carrier x
+    rw [hid, Set.image_id]
+  inv_mem' {g} hg := by
+    have hg' : (fun x => act.action.smul g x) '' act.openCell σ = act.openCell σ := hg
+    change (fun x => act.action.smul g⁻¹ x) '' act.openCell σ = act.openCell σ
+    calc (fun x => act.action.smul g⁻¹ x) '' act.openCell σ
+        = (fun x => act.action.smul g⁻¹ x) ''
+            ((fun x => act.action.smul g x) '' act.openCell σ) := by rw [hg']
+      _ = act.openCell σ := by
+        rw [← Set.image_comp]
+        have hid : ((fun x => act.action.smul g⁻¹ x) ∘ (fun x => act.action.smul g x)) =
+            id := by
+          funext x
+          exact letI := act.action; inv_smul_smul g x
+        rw [hid, Set.image_id]
 
 /-- Kropholler's transfinite hierarchy $H_\alpha \mathcal{K}$ for tdlc groups starting from
 the class $\mathcal{K}$ of profinite groups: $H_0 \mathcal{K} = \mathcal{K}$,
@@ -92,7 +156,8 @@ inductive InKrophollerHierarchy : Ordinal.{0} → TDLCGroup → Prop
   | succ (α : Ordinal.{0}) (G : TDLCGroup) (act : AdmissibleTDLCAction G) :
       (∀ σ : act.cells,
         InKrophollerHierarchy α
-          (openSubgroupTDLC G (MulAction.stabilizer G.carrier σ) (act.open_stab σ))) →
+          (openSubgroupTDLC G (act.cellStabilizer σ)
+            (act.open_stab σ.1 σ.2))) →
       InKrophollerHierarchy (Order.succ α) G
   | limit (α β : Ordinal.{0}) (G : TDLCGroup) :
       β < α → InKrophollerHierarchy β G → InKrophollerHierarchy α G
@@ -118,7 +183,7 @@ required to be open. Is it true that $H\mathcal{K}$ is closed under profinite ex
 that is, $(H_\alpha \mathcal{K})\mathcal{K} \subseteq H_\alpha \mathcal{K}$ for every
 ordinal $\alpha$?
 -/
-@[category research open, AMS 20 22]
+@[category research open, question, AMS 20 22]
 theorem kourovka_21_36 :
     ∀ (α : Ordinal.{0}) (G : TDLCGroup),
       IsProfiniteExtensionOf (InKrophollerHierarchy α) G →
