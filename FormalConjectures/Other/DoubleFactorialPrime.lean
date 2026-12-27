@@ -36,6 +36,14 @@ Problem A2, and Caldwell–Gallot, *Math. Comp.* **71** (2002), 441–448). Like
 it remains open whether there are infinitely many primes of the form $n!! - 1$, infinitely many
 of the form $n!! + 1$, or infinitely many double factorial primes altogether.
 
+**Provenance.** None of the references below poses these infinitude questions. MathWorld and the
+OEIS entries define double factorial primes and list known terms, and Guy and Caldwell–Gallot
+treat only the ordinary factorial primes $n! \pm 1$. The three questions formalized here
+originate in this contribution, as double-factorial analogues of the factorial prime problem.
+The main question asks whether there are infinitely many double factorial primes of either sign.
+The two sign-specific questions, whether infinitely many $n$ have $n!! - 1$ prime and whether
+infinitely many $n$ have $n!! + 1$ prime, are introduced here as its variants.
+
 *References:*
 - [Wolfram MathWorld, Double Factorial Prime](https://mathworld.wolfram.com/DoubleFactorialPrime.html)
 - [OEIS A007749](https://oeis.org/A007749)
@@ -68,7 +76,8 @@ theorem infinite_doubleFactorial_primes :
   sorry
 
 /--
-Are there infinitely many $n$ such that $n!! - 1$ is prime? (OEIS A007749 lists these $n$.)
+Variant asking about the minus sign only: are there infinitely many $n$ such that $n!! - 1$ is
+prime? (OEIS A007749 lists these $n$.) This sign-specific question is posed in this file.
 -/
 @[category research open, question, AMS 11]
 theorem infinite_doubleFactorial_primes.minus_one :
@@ -76,14 +85,15 @@ theorem infinite_doubleFactorial_primes.minus_one :
   sorry
 
 /--
-Are there infinitely many $n$ such that $n!! + 1$ is prime? (OEIS A080778 lists these $n$.)
+Variant asking about the plus sign only: are there infinitely many $n$ such that $n!! + 1$ is
+prime? (OEIS A080778 lists these $n$.) This sign-specific question is posed in this file.
 -/
 @[category research open, question, AMS 11]
 theorem infinite_doubleFactorial_primes.plus_one :
     {n : ℕ | Nat.Prime (n‼ + 1)}.Infinite := by
   sorry
 
-/-! ### Small double factorial primes and non-examples -/
+/- ### Small double factorial primes and non-examples -/
 
 /-- $2 = 3!! - 1 = 0!! + 1 = 1!! + 1$ is a double factorial prime. -/
 @[category test, AMS 11]
