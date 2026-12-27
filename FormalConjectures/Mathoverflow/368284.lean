@@ -22,7 +22,7 @@ public import FormalConjecturesUtil
 /-!
 # Mathoverflow 368284: An odd solution of $\sigma(\sigma(n)) = \sigma(\sigma(n) - n) + \sigma(n)$
 
-Let $\sigma(n)$ denote the sum of the divisors of $n$. Is there a positive odd integer $n$ such
+Let $\sigma(n)$ denote the sum of the divisors of $n$. Is there an odd integer $n > 1$ such
 that $\sigma(\sigma(n)) = \sigma(\sigma(n) - n) + \sigma(n)$? Even solutions exist, for example
 $n = 2$ and $n = 38040$ (OEIS A291881). A comment reports that the only solutions below
 $5.7 \cdot 10^9$ are even, and OEIS records that any odd solution is larger than $2 \cdot 10^{11}$.
@@ -38,11 +38,13 @@ namespace Mathoverflow368284
 
 open ArithmeticFunction
 
-/-- Is there a positive odd integer $n$ such that
-$\sigma(\sigma(n)) = \sigma(\sigma(n) - n) + \sigma(n)$? -/
+/-- Is there an odd integer $n > 1$ such that
+$\sigma(\sigma(n)) = \sigma(\sigma(n) - n) + \sigma(n)$?
+We exclude $n = 1$, as OEIS A291881 does, because it would require evaluating $\sigma(0)$, which
+is mathematically undefined. -/
 @[category research open, question, AMS 11]
 theorem mathoverflow_368284 :
-    ∃ n : ℕ, 0 < n ∧ Odd n ∧ sigma 1 (sigma 1 n) = sigma 1 (sigma 1 n - n) + sigma 1 n := by
+    ∃ n : ℕ, 1 < n ∧ Odd n ∧ sigma 1 (sigma 1 n) = sigma 1 (sigma 1 n - n) + sigma 1 n := by
   sorry
 
 /-- $n = 2$ is an even solution. -/
