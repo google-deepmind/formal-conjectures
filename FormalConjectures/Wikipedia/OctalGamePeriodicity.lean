@@ -89,10 +89,10 @@ def EventuallyPeriodic (G : ℕ → ℕ) : Prop :=
 octal game $d_0.d_1 d_2 \dots$ (with $d_0 \in \{0, 4\}$ and octal digits $d_k \le 7$) is eventually
 periodic.
 -/
-@[category research open, AMS 5 91]
-theorem finite_octal_game_eventually_periodic (d0 : ℕ) (code : List ℕ)
-    (hd0 : d0 = 0 ∨ d0 = 4) (hcode : ∀ d ∈ code, d ≤ 7) :
-    EventuallyPeriodic (grundy d0 code) := by
+@[category research open, question, AMS 5 91]
+theorem finite_octal_game_eventually_periodic :
+    ∀ (d0 : ℕ) (code : List ℕ), (d0 = 0 ∨ d0 = 4) → (∀ d ∈ code, d ≤ 7) →
+      EventuallyPeriodic (grundy d0 code) := by
   sorry
 
 /-- The subtraction game $0.3$: one token may be removed from a heap, leaving zero or one heap.
