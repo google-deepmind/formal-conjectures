@@ -24,8 +24,9 @@ public import FormalConjecturesUtil
 The complementary Bell numbers $\tilde{B}_n$ are given by
 $$G(x) := \sum_{n \geq 0} \tilde{B}_n \frac{x^n}{n!} = e^{1 - e^x}.$$
 A series $F(x) = \sum_{n \geq 0} a_n \frac{x^n}{n!}$ has the index-$m$ property when
-$a_n = 0$ if and only if $n = m$. Wilf's conjecture that $G(x)$ has the index-$2$ property is
-now a theorem.
+$a_n = 0$ if and only if $n = m$. Wilf conjectured that $G(x)$ has the index-$2$ property.
+Theorem 10.1 of Amdeberhan, De Angelis and Moll leaves open the possibility of one additional
+zero at an index greater than $2$.
 
 For $r \geq 2$, define the truncated generating function
 $$G_r(x) = \exp\!\left(-\left(x + \frac{x^2}{2!} + \cdots + \frac{x^r}{r!}\right)\right)
@@ -33,12 +34,15 @@ $$G_r(x) = \exp\!\left(-\left(x + \frac{x^2}{2!} + \cdots + \frac{x^r}{r!}\right
 
 Question 1. Fix $r \geq 2$. Is it true that $G_r(x)$ has the index-$2$ property?
 
-The case $r = 2$ is known. The update on the thread notes that the index-$2$ property for
-all $G_r$ would imply Wilf's theorem, and that Wilf's theorem implies the index-$2$ property
-of $G_r$ for all sufficiently large $r$.
+The case $r = 2$ is known. The update on the thread notes that if every $G_r$ has the index-$2$
+property, then Wilf's conjecture holds. Conversely, if Wilf's conjecture holds, then $G_r$ has
+the index-$2$ property for all sufficiently large $r$.
 
 *References:*
 - [mathoverflow/270785](https://mathoverflow.net/questions/270785).
+- T. Amdeberhan, V. De Angelis and V. H. Moll,
+  [Theorem 10.1]
+  (https://www2.tulane.edu/~vhm/papers_html/final-bell.pdf#page=20).
 -/
 
 @[expose] public section
