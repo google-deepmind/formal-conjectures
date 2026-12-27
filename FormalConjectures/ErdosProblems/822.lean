@@ -35,7 +35,8 @@ Does the set of integers of the form $n + \varphi(n)$ have positive (lower) dens
 
 [GIL24] proved this was true.
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000081&version=1"]
 theorem erdos_822 :
     0 < (Set.range fun n => n + Nat.totient n).lowerDensity := by
   -- TODO: Replace `sorry` with a formal proof using the results of

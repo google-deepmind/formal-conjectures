@@ -48,7 +48,7 @@ abbrev Omega1 := {o : Ordinal.{0} // o < ω_ 1}
 @[category API, AMS 5]
 private lemma countable_Iio_of_lt_omega1 {γ : Ordinal} (hγ : γ < ω_ 1) :
     (Set.Iio γ).Countable := by
-  rwa [← le_aleph0_iff_set_countable, Cardinal.mk_Iio_ordinal, lift_le_aleph0,
+  rwa [← le_aleph0_iff_set_countable, Ordinal.cardinalMk_Iio, lift_le_aleph0,
     ← lt_aleph_one_iff, ← lt_omega_iff_card_lt]
 
 set_option backward.isDefEq.respectTransparency false in

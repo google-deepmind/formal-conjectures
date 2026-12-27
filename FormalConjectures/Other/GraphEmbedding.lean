@@ -84,7 +84,7 @@ end SimpleGraph
 namespace GraphEmbedding
 
 /-- The unit 6-sphere. -/
-abbrev SphereSix := Metric.sphere (0 : EuclideanSpace ℝ (Fin 7)) 1
+noncomputable abbrev SphereSix := Metric.sphere (0 : EuclideanSpace ℝ (Fin 7)) 1
 
 /-- A geometric simplicial complex triangulates the 6-sphere if its underlying polyhedron is
 homeomorphic to the unit 6-sphere. -/
