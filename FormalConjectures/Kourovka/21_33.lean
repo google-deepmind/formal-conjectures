@@ -117,7 +117,7 @@ Does an analogue of Dunwoody's theorem hold for totally disconnected locally com
 that is, must a tdlc group of rational discrete cohomological dimension at most $1$ be
 topologically isomorphic to the fundamental group of a graph of profinite groups?
 -/
-@[category research open, AMS 20 22]
+@[category research open, question, AMS 20 22]
 theorem kourovka_21_33 :
     ∀ G : TDLCGroup, HasRationalDiscreteCDLeOne G →
       IsFundamentalGroupOfGraphOfProfiniteGroups G := by
