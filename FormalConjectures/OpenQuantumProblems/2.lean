@@ -176,7 +176,9 @@ form $q(1/2, c)$ on rational rank-at-most-two matrices implies that rational thr
 distillability holds precisely for $a > 1/2$. See [MB26] and [Su26]. -/
 @[category research solved, AMS 15 81,
   formal_proof using lean4 at
-    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000089&version=1"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000089&version=1",
+  formal_proof using lean4 at
+    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/werner-3copy-certify/Werner3CopyCertify.lean#L46"]
 theorem threeCopy_threshold_of_endpoint (d : ℕ) (hd : 2 ≤ d)
     (he : ∀ c : RatTestMatrix d, RankAtMostTwo c → 0 ≤ wernerForm (1 / 2) c) (a : ℚ) :
     (1 / 2 : ℚ) < a ↔ ThreeCopyRatDistillable d a := by
@@ -188,7 +190,9 @@ $q(a, c) \ge (1 - 2a)(1 - a)^2 t_0(c)$ for all rank-at-most-two $c$, attained wi
 See [MB26] and [Su26]. -/
 @[category research solved, AMS 15 81,
   formal_proof using lean4 at
-    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000089&version=1"]
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000089&version=1",
+  formal_proof using lean4 at
+    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/werner-3copy-certify/Werner3CopyCertify.lean#L67"]
 theorem threeCopy_sharp_curve_of_endpoint_and_cuts (d : ℕ) (hd : 2 ≤ d)
     (he : ∀ c : RatTestMatrix d, RankAtMostTwo c → 0 ≤ wernerForm (1 / 2) c)
     (hcut : ∀ c : RatTestMatrix d, RankAtMostTwo c → 0 ≤ cutAverage c)
