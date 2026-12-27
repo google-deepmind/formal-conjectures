@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+public import FormalConjectures.Arxiv.«2609.04980».ErdosSierpinskiGeneralized
 
 /-!
 # Infinitely many integers with $\sigma(k) = \sigma(k + 3)$
@@ -26,32 +27,38 @@ It is an open problem whether there are infinitely many such integers.
 
 *References:*
 - [A015861](https://oeis.org/A015861)
-- P. Erdős, C. Pomerance, and A. Sárközy, *On locally repeated values of certain arithmetic
-  functions, II*, Acta Mathematica Hungarica, Vol. 49, 1987, pp. 251–259.
+- [FL26] Amirali Fatehizadeh and Florian Luca,
+  *On the Divisibility Relation $\sigma(n) \mid \sigma(n + h)$ and a Generalized Erdős–Sierpiński
+  Conjecture*, [arXiv:2609.04980](https://arxiv.org/abs/2609.04980).
 -/
 
 @[expose] public section
 
 namespace OeisA15861
 
-/-- The sum of the positive divisors of $k$, denoted $\sigma(k)$. -/
-def sigma (k : ℕ) : ℕ := (Nat.divisors k).sum id
+open ArithmeticFunction
 
 @[category test, AMS 11]
-theorem sigma_382_eq_sigma_385 : sigma 382 = sigma 385 := by
+theorem sigma_382_eq_sigma_385 : sigma 1 382 = sigma 1 385 := by
   decide
 
 @[category test, AMS 11]
-theorem sigma_1_ne_sigma_4 : sigma 1 ≠ sigma 4 := by
+theorem sigma_1_ne_sigma_4 : sigma 1 1 ≠ sigma 1 4 := by
   decide
 
 /--
 Conjecture: There are infinitely many positive integers $k$ such that
 $\sigma(k) = \sigma(k + 3)$, where $\sigma(k) = \sum_{d \mid k} d$ is the sum of the positive
 divisors of $k$.
+This is the case $h = 3$, $k = 1$ of the generalized conjecture of
+[Fatehizadeh and Luca](https://arxiv.org/abs/2609.04980), and is derived here from
+that open conjecture.
 -/
-@[category research open, AMS 11]
-theorem conjecture : Set.Infinite {k : ℕ | 0 < k ∧ sigma k = sigma (k + 3)} := by
-  sorry
+@[category API, AMS 11]
+theorem conjecture : Set.Infinite {k : ℕ | 0 < k ∧ sigma 1 k = sigma 1 (k + 3)} := by
+  have h := Arxiv.«2609.04980».generalized_erdos_sierpinski 3 1 (by norm_num) (by norm_num)
+  refine h.mono ?_
+  intro k hk
+  exact ⟨hk.1, by simpa using hk.2.symm⟩
 
 end OeisA15861
