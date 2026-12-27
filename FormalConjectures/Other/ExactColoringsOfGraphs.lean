@@ -52,9 +52,8 @@ def P (c m : ℕ) : Prop :=
 /--
 **Erickson's conjecture on exact colourings** (Erickson 1994).
 
-For $c \ge m \ge 1$, every edge-colouring of a countably infinite complete graph that uses
-exactly $c$ colours has a countably infinite complete subgraph using exactly $m$ colours if and
-only if $m = 1$, $m = 2$, or $m = c$.
+For $c \ge m \ge 1$, $P(c,m)$ holds if and only if $m=1$, $m=2$, or $m=c$, where $P$ is
+defined above.
 
 The statement holds for $m = 1$ by the infinite Ramsey theorem, for $m = 2$, and trivially for
 $m = c$. Stacey and Weidl showed that for each $m \ge 3$ it fails for all large $c$, and
