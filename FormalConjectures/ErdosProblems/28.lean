@@ -20,7 +20,11 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 28
 
-*Reference:* [erdosproblems.com/28](https://www.erdosproblems.com/28)
+*References:*
+- [erdosproblems.com/28](https://www.erdosproblems.com/28)
+- [Wikipedia](https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93Tur%C3%A1n_conjecture_on_additive_bases)
+- Erdős, P.; Turán, P. (1941), "On a problem of Sidon in additive number theory, and on some
+  related problems", *J. London Math. Soc.* 16: 212–215.
 -/
 
 @[expose] public section
