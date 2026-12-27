@@ -64,11 +64,18 @@ def IsStronglyPronormal {G : Type*} [Group G] (H : Subgroup G) : Prop :=
 In a finite group, is every Hall subgroup that has a Sylow tower strongly pronormal?
 
 Hall subgroups with a Sylow tower are known to be pronormal.
+
+The answer is negative. The [published
+counterexample](https://nilradical.ai/notes/kourovka-17-45c/) gives a Hall subgroup of
+$\mathrm{GL}_6(23)$ with a normal Sylow $11$-subgroup of order $11^6$ and quotient of order $5$,
+hence with a Sylow tower, together with a subgroup $L \leqslant H$ and an element $g$ for which no
+element of $\langle H, L^g \rangle$ conjugates $L^g$ into $H$. The statement is recorded here in
+negated form.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_17_45 :
-    ∀ (G : Type) (_ : Group G), Finite G → ∀ H : Subgroup G,
-      IsHall H → HasSylowTower H → IsStronglyPronormal H := by
+    ¬ (∀ (G : Type) (_ : Group G), Finite G → ∀ H : Subgroup G,
+        IsHall H → HasSylowTower H → IsStronglyPronormal H ) := by
   sorry
 
 /-- The whole group is strongly pronormal. -/
