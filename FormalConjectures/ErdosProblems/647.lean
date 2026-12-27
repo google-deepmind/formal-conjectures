@@ -111,7 +111,10 @@ theorem erdos_647.variants.six_dvd {n : ℕ} (hn : 24 < n)
 $\max_{m < n}(m + \tau(m)) \le n + 2$ to be divisible by $360$, with the four numbers
 $(n - 12) / 12$, $(n - 6) / 6$, $(n - 4) / 4$, and $(n - 2) / 2$ all simultaneously prime. -/
 @[category research solved, AMS 11,
-  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000131"]
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000131",
+  formal_proof using lean4 at
+    "https://github.com/Viking78Bot/erdos-oeis-number-theory-lean4/blob/0436bd4243a66844bdd76dae4811eb4c6f25e72f/Erdos647/DivisibilityAndCunningham.lean#L570"]
 theorem erdos_647.variants.three_sixty_dvd_and_prime_quadruple {n : ℕ} (hn : 24 < n)
     (h : ⨆ m : Fin n, (m : ℕ) + σ 0 m ≤ n + 2) :
     360 ∣ n ∧
