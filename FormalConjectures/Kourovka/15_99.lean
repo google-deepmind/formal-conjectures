@@ -31,31 +31,20 @@ open CategoryTheory
 
 namespace Kourovka.«15.99»
 
-/--
-$f(n)$, the number of isomorphism classes of finite groups of order $n$.
-
-The groups are the objects of `FiniteGrp.{0}`, the category of finite groups in the lowest
-universe; every finite group is isomorphic to one of them. Two objects are in the same class if
-`Nonempty (G ≅ H)` (`CategoryTheory.isIsomorphicSetoid`).
--/
-noncomputable def f (n : ℕ) : ℕ :=
-  (Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) ''
-    {G : FiniteGrp.{0} | Nat.card G = n}).ncard
-
 /-- There are no groups of order $0$. -/
 @[category test, AMS 20]
-theorem f_zero : f 0 = 0 := by
+theorem f_zero : Group.numGroups 0 = 0 := by
   have h : {G : FiniteGrp.{0} | Nat.card G = 0} = ∅ :=
     Set.eq_empty_of_forall_notMem fun G hG ↦ Nat.card_pos.ne' hG
-  simp [f, h]
+  simp [Group.numGroups, h]
 
 /-- There is exactly one group of order $1$ up to isomorphism. -/
 @[category test, AMS 20]
-theorem f_one : f 1 = 1 := by
+theorem f_one : Group.numGroups 1 = 1 := by
   have hmem : FiniteGrp.of (ULift.{0} PUnit) ∈ {G : FiniteGrp.{0} | Nat.card G = 1} := by
     show Nat.card (ULift.{0} PUnit) = 1
     simp
-  rw [f, Set.ncard_eq_one]
+  rw [Group.numGroups, Set.ncard_eq_one]
   refine ⟨Quotient.mk _ (FiniteGrp.of (ULift.{0} PUnit)), ?_⟩
   ext q
   simp only [Set.mem_image, Set.mem_singleton_iff]
@@ -83,7 +72,7 @@ The answer is affirmative for all $k \leqslant 1000$ (G. M. Wei, Southeast Asian
 no. 1 (1998), 93–102).
 -/
 @[category research open, question, AMS 20]
-theorem kourovka_15_99 : ∀ k : ℕ, 0 < k → ∃ n : ℕ, f n = k := by
+theorem kourovka_15_99 : ∀ k : ℕ, 0 < k → ∃ n : ℕ, Group.numGroups n = k := by
   sorry
 
 end Kourovka.«15.99»
