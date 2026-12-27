@@ -36,7 +36,7 @@ graphs on at most $12$ vertices (Heinrich, Natale and Streicher [HNS17]).
   1966)*, Academic Press, pp. 231--236.
 * [GM87] Granville, A. and Moisiadis, A. (1987). "On Hajós' Conjecture."
   *Congressus Numerantium* 56, pp. 183--187.
-* [Se92] Seyffarth, K. (1992). "Hajós' conjecture and small cycle decompositions of graphs."
+* [Se92] Seyffarth, K. (1992). "Hajós' conjecture and small cycle double covers of planar graphs."
   *Discrete Math.* 101, pp. 291--306.
 * [HNS17] Heinrich, I., Natale, M. and Streicher, M. (2017). "Hajós' cycle conjecture for small
   graphs." [arXiv:1705.08724](https://arxiv.org/abs/1705.08724).
