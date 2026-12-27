@@ -20,9 +20,9 @@ public import FormalConjecturesUtil
 /-!
 # Mathoverflow 504437
 
-Zhi-Wei Sun conjectures that for every integer $n>5$, the even number $2n$ can be written as
+Can every even number $2n$ with $n>5$ be written as
 $$2n=p+p'+2^a+2^b,$$
-where $p$ is prime, $p'$ is the first prime after $p$, and $a,b$ are positive integers.
+where $p$ is prime, $p'$ is the first prime after $p$, and $a,b$ are positive integers?
 The exponents $a$ and $b$ need not be distinct.
 
 *References:*
@@ -36,7 +36,7 @@ namespace Mathoverflow504437
 
 /-- For every integer $n>5$, there are consecutive primes $p<p'$ and positive integers $a,b$
 such that $2n=p+p'+2^a+2^b$. -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem mathoverflow_504437 (n : ℕ) (hn : 5 < n) :
     ∃ p p' a b : ℕ, p.Prime ∧ p'.Prime ∧ p < p' ∧
       (∀ q : ℕ, p < q → q < p' → ¬ q.Prime) ∧
