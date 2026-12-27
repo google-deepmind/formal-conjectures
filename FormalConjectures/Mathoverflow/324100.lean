@@ -29,7 +29,8 @@ square roots are unbounded.
 *References:*
 - [mathoverflow/324100](https://mathoverflow.net/questions/324100).
 - [mathoverflow/255269](https://mathoverflow.net/questions/255269).
-- [OEIS A063539](https://oeis.org/A063539).
+- [OEIS A048098](https://oeis.org/A048098) (numbers $m$ with $P(m) \le \sqrt{m}$).
+- [OEIS A063539](https://oeis.org/A063539) (numbers $m$ with $P(m) < \sqrt{m}$).
 - Asked by [*Penchez*](https://mathoverflow.net/users/136155/penchez).
 -/
 
