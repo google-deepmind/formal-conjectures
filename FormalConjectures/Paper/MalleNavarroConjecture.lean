@@ -53,7 +53,7 @@ simple modules of the block algebra $e_B\,\overline{\mathbb{F}}_p G$.
 -/
 
 @[expose] public section
-open RepresentationTheory
+open PBlock
 
 namespace MalleNavarroConjecture
 

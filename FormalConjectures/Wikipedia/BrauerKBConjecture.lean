@@ -51,7 +51,7 @@ criterion and defect groups via Brauer's defect-class characterization (Isaacs 1
 
 @[expose] public section
 
-open RepresentationTheory
+open PBlock
 
 namespace BrauerKBConjecture
 
