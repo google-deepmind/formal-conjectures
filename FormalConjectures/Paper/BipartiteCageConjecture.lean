@@ -64,7 +64,7 @@ def IsBipartiteGraph (G : SimpleGraph V) : Prop :=
 
 /-- A $(k,g)$-graph is a finite $k$-regular graph of girth $g$. -/
 def IsKGGraph [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (k g : ℕ) : Prop :=
-  IsKRegular G k ∧ Girth G = g
+  IsKRegular G k ∧ 3 ≤ g ∧ Girth G = g
 
 /-- A $(k,g)$-cage is a $(k,g)$-graph whose order is at most the order of every
 $(k,g)$-graph. -/
@@ -98,7 +98,7 @@ theorem IsCage.isKRegular [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {
 @[category API, AMS 5]
 theorem IsCage.girth_eq [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {k g : ℕ}
     (h : IsCage G k g) : Girth G = g :=
-  h.1.2
+  h.1.2.2
 
 /-- The $4$-cycle is $2$-regular. -/
 @[category test, AMS 5]
@@ -133,15 +133,15 @@ theorem girth_cycleGraph_four : Girth (cycleGraph 4) = 4 := by
 least four vertices. -/
 @[category test, AMS 5]
 theorem isCage_cycleGraph_four : IsCage (cycleGraph 4) 2 4 := by
-  refine ⟨⟨isKRegular_cycleGraph_four, girth_cycleGraph_four⟩, ?_⟩
+  refine ⟨⟨isKRegular_cycleGraph_four, by norm_num, girth_cycleGraph_four⟩, ?_⟩
   intro W _ H _ hH
   have hnac : ¬ H.IsAcyclic := by
     rw [← girth_eq_zero]
-    have hgirth : H.girth = 4 := hH.2
+    have hgirth : H.girth = 4 := hH.2.2
     omega
   obtain ⟨_, w, hw, hlen⟩ := exists_girth_eq_length.mpr hnac
   have hlen4 : w.length = 4 := by
-    have hgirth : H.girth = 4 := hH.2
+    have hgirth : H.girth = 4 := hH.2.2
     omega
   have hcard : w.support.tail.length ≤ Fintype.card W :=
     hw.support_nodup.length_le_card
