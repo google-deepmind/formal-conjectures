@@ -22,7 +22,8 @@ public import FormalConjecturesUtil
 # Holyhedra with fewer than 100 faces
 
 Conway asked whether there is a finite polyhedron in Euclidean 3-space whose every face is a closed
-connected planar region with multiply connected relative interior. Vinson constructed the first
+connected planar region with multiply connected (path connected but not simply connected)
+relative interior. Vinson constructed the first
 example. Conway and Vinson expected an example with fewer than 100 faces. The smallest known
 non-self-intersecting example has 476 faces. Whether a non-self-intersecting holyhedron with fewer
 than 100 faces exists remains open.
@@ -91,9 +92,11 @@ def IsPolygonalFace (F : Face) : Prop :=
 def relativeInterior (F : Face) : Set R3 :=
   {x ∈ F.region | ∃ ε > 0, ball x ε ∩ plane F.normal F.offset ⊆ F.region}
 
-/-- A set is multiply connected when it is not simply connected. -/
+/-- A set is multiply connected when it is path connected but not simply connected. Requiring
+path connectedness excludes faces whose pieces are joined only at points, such as two squares
+meeting at a corner, which Conway does not count as a single face. -/
 def MultiplyConnected (U : Set R3) : Prop :=
-  U.Nonempty ∧ ¬ SimplyConnectedSpace U
+  IsPathConnected U ∧ ¬ SimplyConnectedSpace U
 
 /-- The complement of a face inside its plane. -/
 def planarComplement (F : Face) : Set R3 :=
@@ -190,7 +193,7 @@ theorem relativeInterior_subset (F : Face) : relativeInterior F ⊆ F.region :=
 /-- The empty set is not multiply connected. -/
 @[category test, AMS 52]
 theorem not_multiplyConnected_empty : ¬ MultiplyConnected (∅ : Set R3) :=
-  fun h => h.1.ne_empty rfl
+  fun h => h.1.nonempty.ne_empty rfl
 
 /-- A planar frontier lies in its plane. -/
 @[category test, AMS 52]
