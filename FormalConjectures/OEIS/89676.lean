@@ -84,6 +84,8 @@ $a(7) = 9$, and $a(8) = 10$. See [Be06, Section 5], [Su26a], and [Su26b, Theorem
 -/
 @[category research solved, AMS 5 52,
   formal_proof using lean4 at
+    "https://github.com/mariyaholic/lean-fc-proofs/blob/40a4fb03d8a97357a12f656c7347cdfc82db5754/lean/cubic-acute-sets/CubicAcuteSets/ExactBounds.lean#L4147",
+  formal_proof using lean4 at
     "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000088&version=1"]
 theorem a_8 : a 8 = 10 := by
   sorry
@@ -94,6 +96,8 @@ See [Su26a] and [Su26b, Table 1].
 -/
 @[category research solved, AMS 5 52,
   formal_proof using lean4 at
+    "https://github.com/mariyaholic/lean-fc-proofs/blob/40a4fb03d8a97357a12f656c7347cdfc82db5754/lean/cubic-acute-sets/CubicAcuteSets/Records.lean#L41",
+  formal_proof using lean4 at
     "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000088&version=1"]
 theorem a_16_ge : 129 ≤ a 16 := by
   sorry
@@ -103,6 +107,8 @@ Lower-bound record in dimension $n = 26$: $a(26) \ge 250$.
 See [Su26b, Table 1].
 -/
 @[category research solved, AMS 5 52,
+  formal_proof using lean4 at
+    "https://github.com/mariyaholic/lean-fc-proofs/blob/40a4fb03d8a97357a12f656c7347cdfc82db5754/lean/cubic-acute-sets/CubicAcuteSets/RecordsII.lean#L300",
   formal_proof using lean4 at
     "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000088&version=1"]
 theorem a_26_ge : 250 ≤ a 26 := by
