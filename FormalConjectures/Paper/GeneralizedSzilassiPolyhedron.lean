@@ -46,11 +46,6 @@ abbrev R3 := EuclideanSpace ℝ (Fin 3)
 def plane (n : R3) (c : ℝ) : Set R3 :=
   {x | inner ℝ n x = c}
 
-/-- A closed polygonal curve is a finite closed chain of straight segments. -/
-def IsClosedPolygonalCurve (C : Set R3) : Prop :=
-  ∃ n : ℕ, ∃ p : Fin (n + 1) → R3, p 0 = p (Fin.last n) ∧
-    C = ⋃ i : Fin n, segment ℝ (p i.castSucc) (p i.succ)
-
 /-- A planar face: a closed connected region contained in one plane. -/
 structure Face where
   /-- A normal vector of the supporting plane. -/
@@ -73,9 +68,46 @@ def planarFrontier (π : Set R3) (S : Set R3) : Set R3 :=
   {x ∈ π | ∀ ε > 0,
     (ball x ε ∩ π ∩ S).Nonempty ∧ (ball x ε ∩ π ∩ Sᶜ).Nonempty}
 
-/-- A face is a polygonal disk when its planar boundary is one simple closed polygonal curve. -/
+/-- A simple closed polygonal curve is a finite cyclic sequence of at least three distinct
+vertices whose consecutive segments meet only at their shared endpoints (and consecutive
+edges are not collinear, so each segment is a maximal side of the polygon). -/
+def IsSimplePolygonBoundary (p : List R3) (C : Set R3) : Prop :=
+  3 ≤ p.length ∧ p.Nodup ∧
+  (∀ i : Fin p.length,
+    let a := p[i]
+    let b := p[(i.val + 1) % p.length]'(Nat.mod_lt _ i.pos)
+    let c := p[(i.val + 2) % p.length]'(Nat.mod_lt _ i.pos)
+    ¬ Collinear ℝ ({a, b, c} : Set R3)) ∧
+  (∀ i j : Fin p.length, i ≠ j →
+    let a₁ := p[i]
+    let b₁ := p[(i.val + 1) % p.length]'(Nat.mod_lt _ i.pos)
+    let a₂ := p[j]
+    let b₂ := p[(j.val + 1) % p.length]'(Nat.mod_lt _ i.pos)
+    segment ℝ a₁ b₁ ∩ segment ℝ a₂ b₂ ⊆ ({a₁, b₁} : Set R3) ∩ ({a₂, b₂} : Set R3)) ∧
+  C = ⋃ i : Fin p.length,
+    segment ℝ p[i] (p[(i.val + 1) % p.length]'(Nat.mod_lt _ i.pos))
+
+/-- The edges (sides) of a simple polygon given by its cyclic vertex list `p`. -/
+def polygonEdges (p : List R3) : Set (Set R3) :=
+  {E | ∃ i : Fin p.length,
+    E = segment ℝ p[i] (p[(i.val + 1) % p.length]'(Nat.mod_lt _ i.pos))}
+
+/-- Interior of a set relative to a plane. -/
+def planarInterior (π : Set R3) (S : Set R3) : Set R3 :=
+  {x ∈ S | ∃ ε > 0, ball x ε ∩ π ⊆ S}
+
+/-- A face is a simple polygonal disk when its planar interior is nonempty and homeomorphic to an
+open disk, and its planar frontier is a simple closed polygonal curve. -/
 def IsPolygonalFace (F : Face) : Prop :=
-  IsClosedPolygonalCurve (planarFrontier (plane F.normal F.offset) F.region)
+  (planarInterior (plane F.normal F.offset) F.region).Nonempty ∧
+  Nonempty ({x : R3 // x ∈ planarInterior (plane F.normal F.offset) F.region} ≃ₜ
+    ball (0 : EuclideanSpace ℝ (Fin 2)) 1) ∧
+  ∃ p : List R3, IsSimplePolygonBoundary p (planarFrontier (plane F.normal F.offset) F.region)
+
+/-- `E` is a full edge (side) of the polygonal face `F`. -/
+def IsFaceEdge (F : Face) (E : Set R3) : Prop :=
+  ∃ p : List R3, IsSimplePolygonBoundary p (planarFrontier (plane F.normal F.offset) F.region) ∧
+    E ∈ polygonEdges p
 
 /-- An embedded closed surface: every point has a neighbourhood homeomorphic to a disk. -/
 def IsEmbeddedSurface (S : Set R3) : Prop :=
@@ -102,12 +134,17 @@ structure Polyhedron where
       F.region ∩ G.region ⊆
         planarFrontier (plane F.normal F.offset) F.region ∩
           planarFrontier (plane G.normal G.offset) G.region
+  /-- Distinct faces lie in distinct supporting planes. -/
+  distinct_planes :
+    ∀ F ∈ faces, ∀ G ∈ faces, F ≠ G →
+      plane F.normal F.offset ≠ plane G.normal G.offset
   /-- The boundary is an embedded surface. -/
   embedded : IsEmbeddedSurface (frontier solid)
 
-/-- Two faces share exactly one edge when their intersection is a single nondegenerate segment. -/
+/-- Two faces share exactly one edge when their intersection is a single full side of both
+polygonal faces. -/
 def SharesExactlyOneEdge (F G : Face) : Prop :=
-  ∃ a b : R3, a ≠ b ∧ F.region ∩ G.region = segment ℝ a b
+  IsFaceEdge F (F.region ∩ G.region) ∧ IsFaceEdge G (F.region ∩ G.region)
 
 /-- Every pair of distinct faces shares exactly one edge. -/
 def EveryPairSharesExactlyOneEdge (P : Polyhedron) : Prop :=
@@ -150,7 +187,6 @@ theorem planarFrontier_subset_plane (π S : Set R3) : planarFrontier π S ⊆ π
 @[category test, AMS 52]
 theorem sharesExactlyOneEdge_comm {F G : Face} (h : SharesExactlyOneEdge F G) :
     SharesExactlyOneEdge G F := by
-  rcases h with ⟨a, b, hab, hinter⟩
-  exact ⟨a, b, hab, by rw [Set.inter_comm, hinter]⟩
+  simpa [SharesExactlyOneEdge, Set.inter_comm, and_comm] using h
 
 end GeneralizedSzilassiPolyhedron
