@@ -54,12 +54,17 @@ base produced by the greedy algorithm has size at most $c$ times the minimal bas
 
 The inequality is stated for every base $t$, which is equivalent to stating it for a base of
 minimal size. The constant may be taken to be a natural number.
+
+The answer is negative. Nilradical's [counterexample and recorded
+verification](https://nilradical.ai/results/kourovka-13-31/) gives, for any proposed constant $c$, a
+finite primitive permutation group with a three-point base and a completed greedy run of length at
+least $3c+1$. The statement is recorded here in negated form.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_13_31 :
-    ∃ c : ℕ, ∀ (Ω : Type) [Finite Ω] [Nonempty Ω] (G : Subgroup (Equiv.Perm Ω)),
-      MulAction.IsPreprimitive G Ω →
-      ∀ s t : List Ω, IsGreedyBase G s → IsBase G t → s.length ≤ c * t.length := by
+    ¬ (∃ c : ℕ, ∀ (Ω : Type) [Finite Ω] [Nonempty Ω] (G : Subgroup (Equiv.Perm Ω)),
+        MulAction.IsPreprimitive G Ω →
+        ∀ s t : List Ω, IsGreedyBase G s → IsBase G t → s.length ≤ c * t.length ) := by
   sorry
 
 /-- The empty sequence is a greedy base for the trivial permutation group. -/
