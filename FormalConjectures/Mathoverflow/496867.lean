@@ -28,9 +28,7 @@ its cardinality $h(K)$ is the class number of $K$.
 Is there an algorithm to decide whether a given positive integer $n$ can be expressed as $h(K)$
 for some number field $K$?
 
-For imaginary quadratic fields the answer is yes, since
-$h(\mathbb{Q}(\sqrt{-d})) \to \infty$ as $d \to \infty$. Even for real quadratic fields the
-question is difficult: one expects infinitely many real quadratic fields of class number one, but
+Even for real quadratic fields the question is difficult: one expects infinitely many real quadratic fields of class number one, but
 this is unproved. A comment notes that the expected answer is yes, since searching through real
 quadratic fields should eventually find one of class number $n$, but that this is not known.
 
