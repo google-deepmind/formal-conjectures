@@ -60,22 +60,30 @@ noncomputable def boundaryChartSource (p : Boundary C) : Set (EuclideanSpace ℝ
   {v | insertBoundary v ∈ (extChartAt (𝓡∂ 4) p.1).target ∧
     boundaryPointOfChart p v ∈ (𝓡∂ 4).boundary C}
 
-/-- The chart representative of a boundary map, written in boundary coordinates. -/
+/-- The chart representative of a boundary map, written in the fixed source chart at `p` and the
+fixed target chart at `f p`. -/
 noncomputable def boundaryChartMap (f : Boundary C → Boundary C) (p : Boundary C)
     (v : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 3) :=
   open scoped Classical in
   if h : boundaryPointOfChart p v ∈ (𝓡∂ 4).boundary C then
-    dropBoundary (extChartAt (𝓡∂ 4) (f ⟨boundaryPointOfChart p v, h⟩).1
-      (f ⟨boundaryPointOfChart p v, h⟩).1)
+    dropBoundary (extChartAt (𝓡∂ 4) (f p).1 (f ⟨boundaryPointOfChart p v, h⟩).1)
   else 0
+
+/-- Boundary coordinates in the source chart at `p` whose images under `f` lie in the source of
+the target chart at `f p`. -/
+noncomputable def boundaryChartDomain (f : Boundary C → Boundary C) (p : Boundary C) :
+    Set (EuclideanSpace ℝ (Fin 3)) :=
+  {v | v ∈ boundaryChartSource p ∧
+    ∀ h : boundaryPointOfChart p v ∈ (𝓡∂ 4).boundary C,
+      (f ⟨boundaryPointOfChart p v, h⟩).1 ∈ (extChartAt (𝓡∂ 4) (f p).1).source}
 
 /-- A self-map of the boundary is a diffeomorphism if it has a continuous inverse and every chart
 representative on the boundary hyperplane is smooth. -/
 noncomputable def IsBoundaryDiffeomorph (f : Boundary C → Boundary C) : Prop :=
   ∃ g : Boundary C → Boundary C,
     Continuous f ∧ Continuous g ∧ Function.LeftInverse g f ∧ Function.RightInverse g f ∧
-      ∀ p, ContDiffOn ℝ ∞ (boundaryChartMap f p) (boundaryChartSource p) ∧
-        ContDiffOn ℝ ∞ (boundaryChartMap g (f p)) (boundaryChartSource (f p))
+      ∀ p, ContDiffOn ℝ ∞ (boundaryChartMap f p) (boundaryChartDomain f p) ∧
+        ContDiffOn ℝ ∞ (boundaryChartMap g (f p)) (boundaryChartDomain g (f p))
 
 /-- The boundary map extends to a self-homeomorphism of $C$. -/
 def ExtendsToHomeomorph (f : Boundary C → Boundary C) : Prop :=
