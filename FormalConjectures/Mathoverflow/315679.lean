@@ -21,7 +21,7 @@ public import FormalConjecturesUtil
 /-!
 # Mathoverflow 315679: Chen primes and permutations
 
-Let $p_k$ be the $k$-th prime. Zhi-Wei Sun asked whether, for every positive integer $n$, there
+Let $p_k$ be the $k$-th prime. Zhi-Wei Sun conjectured that, for every positive integer $n$, there
 are even and odd permutations $\sigma$ of $\{1,\ldots,n\}$ such that $p_kp_{\sigma(k)}-2$ is
 prime for every $k$, with the odd case restricted to $n>2$.
 
@@ -43,10 +43,10 @@ $k$. Here `Nat.nth Nat.Prime k` is the $(k+1)$-st prime. -/
 def IsPrimeProductPermutation {n : ℕ} (σ : Equiv.Perm (Fin n)) : Prop :=
   ∀ k : Fin n, Nat.Prime (Nat.nth Nat.Prime k.val * Nat.nth Nat.Prime (σ k).val - 2)
 
-/-- Is it true that for every positive integer $n$ there is an even permutation $\sigma$ of
-$\{1,\ldots,n\}$ such that $p_kp_{\sigma(k)}-2$ is prime for all $k$, and that for every
-$n>2$ there is an odd permutation with the same property? -/
-@[category research open, question, AMS 5 11]
+/-- Sun's conjecture: for every positive integer $n$ there is an even permutation $\sigma$ of
+$\{1,\ldots,n\}$ such that $p_kp_{\sigma(k)}-2$ is prime for all $k$, and for every
+$n>2$ there is an odd permutation with the same property. -/
+@[category research open, AMS 5 11]
 theorem mathoverflow_315679 :
     (∀ n : ℕ, 0 < n → ∃ σ : Equiv.Perm (Fin n),
       Equiv.Perm.sign σ = 1 ∧ IsPrimeProductPermutation σ) ∧
