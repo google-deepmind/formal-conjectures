@@ -33,24 +33,7 @@ $(n, \alpha) \cdot x = n \, \alpha(x)$.
 
 namespace Kourovka.«21.31»
 
-/-- The holomorph $\operatorname{Hol}(N) = N \rtimes \operatorname{Aut}(N)$ of a group $N$. -/
-abbrev Hol (N : Type) [Group N] : Type := N ⋊[MonoidHom.id (MulAut N)] MulAut N
-
-/-- The natural action of the holomorph on $N$: $(n, \alpha) \cdot x = n \, \alpha(x)$. -/
-instance instSMulHol (N : Type) [Group N] : SMul (Hol N) N :=
-  ⟨fun h x => h.left * h.right x⟩
-
-@[category API, AMS 20]
-lemma hol_smul_def {N : Type} [Group N] (h : Hol N) (x : N) : h • x = h.left * h.right x := rfl
-
-/-- The natural action of the holomorph on $N$ is a group action. -/
-instance instMulActionHol (N : Type) [Group N] : MulAction (Hol N) N where
-  one_smul x := by
-    rw [hol_smul_def]
-    simp
-  mul_smul h k x := by
-    simp only [hol_smul_def, SemidirectProduct.mul_left, SemidirectProduct.mul_right,
-      MonoidHom.id_apply, MulAut.mul_apply, map_mul, mul_assoc]
+open Group (Hol hol_smul_def)
 
 /--
 A subgroup $R$ of $\operatorname{Hol}(N)$ is regular if it acts regularly on the set $N$: for all
