@@ -41,8 +41,13 @@ Does there exist a topological group which cannot be embedded in the multiplicat
 of any topological ring?
 
 Rings are associative and need not have an identity. No separation axioms are imposed.
+
+The answer is affirmative. Nilradical's pinned theorem $\texttt{K108.kourovka\_10\_8}$ gives a
+Hausdorff witness and rules out embeddings into even nonunital, nonassociative topological rings,
+with no separation assumption on the target, so it covers the associative targets quantified over
+here. [Result and verification record](https://nilradical.ai/results/kourovka-10-8/).
 -/
-@[category research open, question, AMS 20 22]
+@[category research solved, question, AMS 20 22]
 theorem kourovka_10_8 :
     ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G), IsTopologicalGroup G ∧
       ∀ (R : Type) (_ : NonUnitalRing R) (_ : TopologicalSpace R), IsTopologicalRing R →
