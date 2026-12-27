@@ -62,15 +62,23 @@ product $G *_A H$ be embedded in $\operatorname{Sym}(\mathbb{N})$ with highly tr
 The subgroup $A$ is given by injective homomorphisms into $G$ and $H$. Countability in Lean
 includes finiteness. The amalgamated free product is the quotient of Mathlib's free product
 by the amalgamating relations.
+
+The answer is negative. Take $A = 1$ and $G = H = C_2$. The two
+embeddings are proper, and the common-normal-subgroup condition is automatic. With trivial
+amalgamation, the quotient is the ordinary free product $C_2 * C_2$, the infinite dihedral group.
+Moon and Stalder rule out a faithful highly transitive action in this case in the proof of
+Theorem 0.1, using Corollary 1.5. [Highly transitive actions of free
+products](https://arxiv.org/pdf/1203.5652#page=14). The statement is recorded here in negated
+form.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_12_11 :
-    ∀ (A G H : Type) [Group A] [Group G] [Group H], Countable G → Countable H →
-      ∀ (i : A →* G) (j : A →* H), Function.Injective i → Function.Injective j →
-        i.range ≠ ⊤ → j.range ≠ ⊤ →
-        (∀ B : Subgroup A, (B.map i).Normal → (B.map j).Normal → B = ⊥) →
-        ∃ f : AmalgamatedProduct i j →* Equiv.Perm ℕ,
-          Function.Injective f ∧ IsHighlyTransitive f.range := by
+    ¬ (∀ (A G H : Type) [Group A] [Group G] [Group H], Countable G → Countable H →
+        ∀ (i : A →* G) (j : A →* H), Function.Injective i → Function.Injective j →
+          i.range ≠ ⊤ → j.range ≠ ⊤ →
+          (∀ B : Subgroup A, (B.map i).Normal → (B.map j).Normal → B = ⊥) →
+          ∃ f : AmalgamatedProduct i j →* Equiv.Perm ℕ,
+            Function.Injective f ∧ IsHighlyTransitive f.range ) := by
   sorry
 
 /-- A subgroup containing a highly transitive subgroup is highly transitive. -/
