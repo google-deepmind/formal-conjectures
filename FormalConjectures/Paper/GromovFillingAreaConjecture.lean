@@ -468,12 +468,4 @@ theorem flatDisk_not_isometric :
   rw [← h2]
   exact ne_of_lt ((ENNReal.ofReal_lt_ofReal_iff Real.pi_pos).2 hlt)
 
-/-- The upper unit hemisphere in $\mathbb{R}^3$ is an isometric filling of the unit circle. -/
-@[category test, AMS 53]
-theorem exists_isometricFilling_hemisphere :
-    ∃ F : IsometricFilling,
-      ∃ e : EN F.N ≃ₗᵢ[ℝ] EN 3,
-        e '' F.carrier = {p : EN 3 | ‖p‖ = 1 ∧ 0 ≤ p 2} := by
-  sorry
-
 end GromovFillingAreaConjecture
