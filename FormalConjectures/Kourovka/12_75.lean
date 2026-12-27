@@ -47,19 +47,25 @@ Is the class of lattices of normal subgroups of groups a variety of lattices?
 
 The normal subgroups of a group form a sublattice of its subgroup lattice. The class is a variety
 if every lattice satisfying all lattice identities common to these normal subgroup lattices is
-isomorphic to the lattice of normal subgroups of some group. The lattice operations are binary
-joins and meets; the bounds are not included in the signature.
+isomorphic to a sublattice of the lattice of normal subgroups of some group. The lattice
+operations are binary joins and meets; the bounds are not included in the signature. The lattice is
+assumed nonempty, as is usual for varieties, since otherwise the identity hypothesis would hold
+vacuously. Representing the lattice as a sublattice, rather than as the full normal-subgroup
+lattice, matters: the chain $\mathbb{N}$ embeds into the normal-subgroup lattice of the direct sum
+of countably many copies of $C_2$, but it has no greatest element, while every full
+normal-subgroup lattice has one.
 -/
 @[category research open, question, AMS 6 20]
 theorem kourovka_12_75 :
-    ∀ (L : Type) [Lattice L],
+    ∀ (L : Type) [Lattice L] [Nonempty L],
       (∀ s t : LatticeTerm,
         (∀ (G : Type) [Group G], ∀ v : ℕ → Subgroup G, (∀ i, (v i).Normal) →
           s.eval v = t.eval v) →
         ∀ v : ℕ → L, s.eval v = t.eval v) →
-      ∃ (G : Type) (_ : Group G) (e : L ≃ {N : Subgroup G // N.Normal}),
-        (∀ x y : L, (e (x ⊔ y)).1 = (e x).1 ⊔ (e y).1) ∧
-        (∀ x y : L, (e (x ⊓ y)).1 = (e x).1 ⊓ (e y).1) := by
+      ∃ (G : Type) (_ : Group G) (e : L → Subgroup G),
+        Function.Injective e ∧ (∀ x : L, (e x).Normal) ∧
+        (∀ x y : L, e (x ⊔ y) = e x ⊔ e y) ∧
+        (∀ x y : L, e (x ⊓ y) = e x ⊓ e y) := by
   sorry
 
 /-- Evaluation of lattice terms commutes with lattice homomorphisms. -/
