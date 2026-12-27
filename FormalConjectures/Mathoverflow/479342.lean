@@ -22,7 +22,7 @@ public import FormalConjecturesUtil
 # Mathoverflow 479342: Log-concavity of partition polynomials at even indices
 
 For a positive integer $n$, let $p(n,k)$ be the number of partitions of $n$ into exactly $k$
-parts, and let $p_n(x)=\sum_{k=1}^n p(n,k)x^{k-1}$. Zhi-Wei Sun asks whether all coefficients of
+parts, and let $p_n(x)=\sum_{k=1}^n p(n,k)x^{k-1}$. Zhi-Wei Sun conjectures that all coefficients of
 $p_{2n}(x)^2-p_{2n-1}(x)p_{2n+1}(x)$ are nonnegative for every positive integer $n$.
 
 *References:*
@@ -44,9 +44,9 @@ def partitionsWithParts (n k : ℕ) : ℕ :=
 noncomputable def partitionPoly (n : ℕ) : ℤ[X] :=
   ∑ k ∈ Finset.Icc 1 n, C (partitionsWithParts n k : ℤ) * X ^ (k - 1)
 
-/-- Is it true that for every positive integer $n$, all coefficients of
-$p_{2n}(x)^2-p_{2n-1}(x)p_{2n+1}(x)$ are nonnegative? -/
-@[category research open, question, AMS 5 11]
+/-- Conjecture: for every positive integer $n$, all coefficients of
+$p_{2n}(x)^2-p_{2n-1}(x)p_{2n+1}(x)$ are nonnegative. -/
+@[category research open, AMS 5 11]
 theorem mathoverflow_479342 :
     ∀ n : ℕ, 0 < n → ∀ j : ℕ,
       0 ≤ (partitionPoly (2 * n) ^ 2 -
