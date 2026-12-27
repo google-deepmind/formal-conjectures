@@ -39,8 +39,14 @@ def freeUltrafiltersAtIdentity (G : Type*) [Group G] [TopologicalSpace G] :
 /--
 (V. I. Malykhin). If there are infinitely many free ultrafilters on a topological group converging
 to the identity, can the group be partitioned into two dense subsets?
+
+The answer is yes. For Hausdorff topological groups this is proved in Lean
+([Nilradical, result record for Kourovka 13.49](https://nilradical.ai/results/kourovka-13-49/)).
+The same conclusion holds without the Hausdorff assumption: if the closure $N$ of the identity is
+nontrivial, then $N$ is a subgroup and every nonempty open set is a union of cosets of $N$, so a
+transversal of those cosets and its complement are both dense.
 -/
-@[category research open, question, AMS 20 22 54]
+@[category research solved, question, AMS 20 22 54]
 theorem kourovka_13_49 :
     ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G],
       (freeUltrafiltersAtIdentity G).Infinite →
