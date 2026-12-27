@@ -30,13 +30,6 @@ by G. Fernández–Alcober
 
 namespace Kourovka.«14.91»
 
-/-- A finite $p$-group $P$ of order $p^m$, with $m = 2n + e$ and $e \in \{0, 1\}$, has
-*abundance* $a$ if its number of conjugacy classes is
-$n(p^2 - 1) + p^e + a(p^2 - 1)(p - 1)$. This is the definition given in Problem 14.89. -/
-def HasAbundance (p : ℕ) (P : Type*) [Group P] (a : ℕ) : Prop :=
-  ∃ n e : ℕ, e ≤ 1 ∧ Nat.card P = p ^ (2 * n + e) ∧
-    Nat.card (ConjClasses P) = n * (p ^ 2 - 1) + p ^ e + a * (p ^ 2 - 1) * (p - 1)
-
 /--
 Let $p$ be a fixed prime. Do there exist finite $p$-groups of abundance $a$ for any
 $a \geqslant 0$?
