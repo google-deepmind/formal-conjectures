@@ -29,23 +29,9 @@ by A. Abdollahi
 
 @[expose] public section
 
+open Group
+
 namespace Kourovka.«17.6»
-
-/--
-The left-normed commutator $[x, {}_n y] = [x, y, \ldots, y]$ with $n$ copies of $y$, where
-$[x, {}_0 y] = x$ and $[x, y] = x^{-1} y^{-1} x y$, as in the Notebook.
--/
-def engelCommutator {G : Type*} [Group G] (x y : G) : ℕ → G
-  | 0 => x
-  | n + 1 => (engelCommutator x y n)⁻¹ * y⁻¹ * engelCommutator x y n * y
-
-/-- An element $y$ is a left $n$-Engel element if $[x, {}_n y] = 1$ for every $x \in G$. -/
-def IsLeftNEngel {G : Type*} [Group G] (n : ℕ) (y : G) : Prop :=
-  ∀ x : G, engelCommutator x y n = 1
-
-/-- An element $x$ is a right $n$-Engel element if $[x, {}_n y] = 1$ for every $y \in G$. -/
-def IsRightNEngel {G : Type*} [Group G] (n : ℕ) (x : G) : Prop :=
-  ∀ y : G, engelCommutator x y n = 1
 
 /--
 (a) Is there a function $f : \mathbb{N} \times \mathbb{N} \to \mathbb{N}$ such that every
