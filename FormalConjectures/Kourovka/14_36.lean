@@ -38,12 +38,6 @@ def IsTGroup (G : Type*) [Group G] : Prop :=
 def IsTBarGroup (G : Type*) [Group G] : Prop :=
   ∀ H : Subgroup G, IsTGroup H
 
-/-- A group is *locally graded* if every nontrivial finitely generated subgroup has a nontrivial
-finite quotient. -/
-def IsLocallyGraded (G : Type*) [Group G] : Prop :=
-  ∀ H : Subgroup G, H.FG → H ≠ ⊥ →
-    ∃ N : Subgroup H, N.Normal ∧ N.FiniteIndex ∧ N ≠ ⊤
-
 /--
 Is it true that every non-periodic locally graded $\overline{T}$-group must be abelian?
 -/
