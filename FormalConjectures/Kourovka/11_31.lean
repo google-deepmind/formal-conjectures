@@ -24,15 +24,12 @@ by D. I. Zaitsev
 
 *References:*
 - [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), Problem 11.31.
+- [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), Problem 13.22, which restates the same question and spells out the radical hypothesis.
 -/
 
 @[expose] public section
 
 namespace Kourovka.«11.31»
-
-/-- A group is *locally nilpotent* if every finitely generated subgroup is nilpotent. -/
-def IsLocallyNilpotent (G : Type*) [Group G] : Prop :=
-  ∀ H : Subgroup G, H.FG → Group.IsNilpotent H
 
 /-- $N \le K$ and $K/N$ is locally nilpotent, where $N$ is normal in $K$. -/
 def LocallyNilpotentFactor {G : Type*} [Group G] (N K : Subgroup G) : Prop :=
@@ -50,17 +47,6 @@ def IsRadical (G : Type) [Group G] : Prop :=
     (∀ β < α, LocallyNilpotentFactor (S β) (S (Order.succ β))) ∧
     (∀ β ≤ α, Order.IsSuccLimit β → S β = ⨆ (γ : Ordinal.{0}) (_ : γ < β), S γ)
 
-/-- A group is *polycyclic* if it has a finite series of subgroups
-$1 = S_0 \le S_1 \le \cdots \le S_n = G$ such that each $S_i$ is normal in $S_{i+1}$ and
-the quotient $S_{i+1}/S_i$ is cyclic. -/
-def IsPolycyclic (G : Type*) [Group G] : Prop :=
-  ∃ (n : ℕ) (S : Fin (n + 1) → Subgroup G),
-    S 0 = ⊥ ∧ S (Fin.last n) = ⊤ ∧
-    ∀ i : Fin n, S i.castSucc ≤ S i.succ ∧
-      ∃ hN : ((S i.castSucc).subgroupOf (S i.succ)).Normal,
-        haveI := hN
-        IsCyclic ((S i.succ) ⧸ (S i.castSucc).subgroupOf (S i.succ))
-
 /--
 Is a radical group polycyclic if it is a product of two polycyclic subgroups?
 
@@ -74,12 +60,5 @@ theorem kourovka_11_31 :
         (∀ g : G, ∃ a ∈ A, ∃ b ∈ B, g = a * b) →
         IsPolycyclic G := by
   sorry
-
-/-- Every nilpotent group is locally nilpotent. -/
-@[category test, AMS 20]
-theorem isLocallyNilpotent_of_isNilpotent (G : Type*) [Group G] [Group.IsNilpotent G] :
-    IsLocallyNilpotent G := by
-  intro H _
-  infer_instance
 
 end Kourovka.«11.31»
