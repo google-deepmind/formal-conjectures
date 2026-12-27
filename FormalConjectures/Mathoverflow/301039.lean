@@ -20,7 +20,7 @@ public import FormalConjecturesUtil
 /-!
 # Mathoverflow 301039: Primitive roots that are sums of two central binomial coefficients
 
-Zhi-Wei Sun asked whether every odd prime $p$ has a primitive root $g<p$ that is the sum of
+Zhi-Wei Sun conjectured that every odd prime $p$ has a primitive root $g<p$ that is the sum of
 two central binomial coefficients $\binom{2k}{k}+\binom{2m}{m}$, with $k,m\ge 0$.
 The sum is taken in the integers, not modulo $p$. Sun also suggested the analogous question
 for sums of two Catalan numbers.
@@ -36,18 +36,18 @@ for sums of two Catalan numbers.
 
 namespace Mathoverflow301039
 
-/-- Does every odd prime $p$ have a primitive root $g<p$ equal to the sum of two central
-binomial coefficients? -/
-@[category research open, question, AMS 5 11]
+/-- Every odd prime $p$ has a primitive root $g<p$ equal to the sum of two central
+binomial coefficients. -/
+@[category research open, AMS 5 11]
 theorem mathoverflow_301039 :
     ∀ p : ℕ, p.Prime → p ≠ 2 → ∃ k m : ℕ,
       Nat.centralBinom k + Nat.centralBinom m < p ∧
       orderOf ((Nat.centralBinom k + Nat.centralBinom m : ℕ) : ZMod p) = p - 1 := by
   sorry
 
-/-- Does every odd prime $p$ have a primitive root $g<p$ equal to the sum of two Catalan
-numbers? -/
-@[category research open, question, AMS 5 11]
+/-- Every odd prime $p$ has a primitive root $g<p$ equal to the sum of two Catalan
+numbers. -/
+@[category research open, AMS 5 11]
 theorem mathoverflow_301039.variants.catalan :
     ∀ p : ℕ, p.Prime → p ≠ 2 → ∃ k m : ℕ,
       catalan k + catalan m < p ∧
