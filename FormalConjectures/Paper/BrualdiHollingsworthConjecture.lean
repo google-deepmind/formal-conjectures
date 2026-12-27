@@ -102,6 +102,11 @@ trees.
 theorem not_exists_rainbowSpanningTreePartition_two :
     ¬ ∃ T : Fin 2 → SimpleGraph (Fin 4),
       IsRainbowSpanningTreePartition k4MatchingColoring T := by
-  sorry
+  rintro ⟨T, hT, hpart⟩
+  refine not_exists_disjoint_rainbowSpanningTree_k4MatchingColoring ⟨T 0, T 1, hT 0, hT 1, ?_⟩
+  rw [Set.disjoint_left]
+  intro e he0 he1
+  obtain ⟨i, -, huniq⟩ := hpart e (edgeSet_mono (hT 0).1 he0)
+  exact absurd ((huniq 0 he0).trans (huniq 1 he1).symm) (by decide)
 
 end BrualdiHollingsworthConjecture
