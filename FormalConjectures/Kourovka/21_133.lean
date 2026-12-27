@@ -30,53 +30,40 @@ by M. Trombetti
 namespace Kourovka.«21.133»
 
 /--
-A group $G$ has a *subnormal abelian series* if there is a finite chain
-$\{1\} = H_0 \leqslant H_1 \leqslant \dots \leqslant H_n = G$ such that each $H_i$ is normal in
-$H_{i+1}$ and each quotient $H_{i+1} / H_i$ is abelian.
--/
-def HasSubnormalAbelianSeries (G : Type*) [Group G] : Prop :=
-  ∃ (n : ℕ) (H : ℕ → Subgroup G), H 0 = ⊥ ∧ H n = ⊤ ∧
-    ∀ i < n, H i ≤ H (i + 1) ∧
-      (∀ x ∈ H (i + 1), ∀ y ∈ H i, x * y * x⁻¹ ∈ H i) ∧
-      (∀ x ∈ H (i + 1), ∀ y ∈ H (i + 1), x * y * x⁻¹ * y⁻¹ ∈ H i)
-
-/--
 Does a group need to have a subnormal abelian series if every countable subgroup of it has such
 a series?
+
+A subnormal series is finite: it is a finite chain
+$\{1\} = H_0 \leqslant H_1 \leqslant \dots \leqslant H_n = G$ in which each $H_i$ is normal in
+$H_{i+1}$ ([Encyclopedia of Mathematics, *Subnormal series*](https://encyclopediaofmath.org/wiki/Subnormal_series)).
+A group has a finite subnormal series with abelian factors if and only if it is solvable, so the
+question asks whether solvability is countably recognizable.
+
+The answer is yes: solvability is countably recognizable, as recorded in the introduction of
+[M. Brescia, B. G. Di Siena, E. Ingrosso, M. Trombetti, *The group class SJ is not countably
+recognizable*, arXiv:2610.05415](https://arxiv.org/abs/2610.05415).
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_21_133 :
     ∀ (G : Type) (_ : Group G),
-      (∀ H : Subgroup G, Countable H → HasSubnormalAbelianSeries H) →
-        HasSubnormalAbelianSeries G := by
+      (∀ H : Subgroup G, Countable H → Group.IsSolvable H) →
+        Group.IsSolvable G := by
   sorry
 
-/-- Every abelian group has a subnormal abelian series of length one. -/
+/-- Every abelian group is solvable. -/
 @[category test, AMS 20]
-theorem hasSubnormalAbelianSeries_of_comm {G : Type*} [CommGroup G] :
-    HasSubnormalAbelianSeries G := by
-  refine ⟨1, fun i => if i = 0 then ⊥ else ⊤, by simp, by simp, ?_⟩
-  intro i hi
-  have hi0 : i = 0 := by omega
-  subst hi0
-  refine ⟨bot_le, ?_, ?_⟩
-  · intro x _ y hy
-    simp only [↓reduceIte, Subgroup.mem_bot] at hy ⊢
-    subst hy
-    simp
-  · intro x _ y _
-    simp
+theorem isSolvable_of_comm {G : Type*} [CommGroup G] : Group.IsSolvable G :=
+  inferInstance
 
-/-- The trivial group has a subnormal abelian series. -/
+/-- The trivial group is solvable. -/
 @[category test, AMS 20]
-theorem hasSubnormalAbelianSeries_punit : HasSubnormalAbelianSeries PUnit :=
-  hasSubnormalAbelianSeries_of_comm
+theorem isSolvable_punit : Group.IsSolvable PUnit :=
+  inferInstance
 
-/-- Every cyclic group has a subnormal abelian series. -/
+/-- Every cyclic group is solvable. -/
 @[category test, AMS 20]
-theorem hasSubnormalAbelianSeries_of_isCyclic {G : Type*} [Group G] [IsCyclic G] :
-    HasSubnormalAbelianSeries G :=
+theorem isSolvable_of_isCyclic {G : Type*} [Group G] [IsCyclic G] : Group.IsSolvable G :=
   letI := IsCyclic.commGroup (α := G)
-  hasSubnormalAbelianSeries_of_comm
+  inferInstance
 
 end Kourovka.«21.133»
