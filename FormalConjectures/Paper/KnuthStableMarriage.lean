@@ -28,6 +28,9 @@ The [preprint](https://arxiv.org/pdf/math/9503235#page=8) has the conjectures in
 
 Men have independent uniformly random complete strict rankings. Women's rankings are fixed.
 The expected proposal count equals the expected sum of men's one-based assigned ranks.
+
+[Wu26] Han Wu, *The maximum expected number of proposals in stable marriage*,
+[Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000135&version=1).
 -/
 
 @[expose] public section
@@ -72,17 +75,21 @@ theorem minimum_proposals (n : ℕ) (hn : 1 ≤ n) (Q : Priorities n) :
     (n + 1 : ℝ) * (harmonic n : ℝ) - n ≤ expectedProposals Q := by
   sorry
 
-/-- Knuth conjectures that cyclic women's rankings maximize the expected proposal count. -/
-@[category research open, AMS 5 60 91]
+/--
+Cyclic rankings maximize the expected number of proposals for every $n \ge 1$ [Wu26].
+-/
+@[category research solved, AMS 5 60 91, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000135&version=1"]
 theorem maximum_proposals (n : ℕ) (hn : 1 ≤ n) (Q : Priorities n) :
     expectedProposals Q ≤ expectedProposals (cyclicPriorities n) := by
   sorry
 
 /--
-The uniqueness part of Knuth's cyclic-maximizer conjecture, restricted to $n \ge 3$.
+For $n \ge 3$, every maximizer is cyclic up to relabeling both sides [Wu26].
 For $n=2$, every priority profile has the same expected proposal count, including noncyclic ones.
 -/
-@[category research open, AMS 5 60 91]
+@[category research solved, AMS 5 60 91, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000135&version=1"]
 theorem cyclic_maximizers (n : ℕ) (hn : 3 ≤ n) (Q : Priorities n) :
     (∀ R : Priorities n, expectedProposals R ≤ expectedProposals Q) ↔ IsCyclic Q := by
   sorry

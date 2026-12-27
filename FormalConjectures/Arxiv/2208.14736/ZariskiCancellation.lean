@@ -76,7 +76,8 @@ theorem zariski_cancellation_problem.variants.false_complex_four :
 /--
 The single variable polynomial ring `k[X]` is cancellative in any characteristic
 -/
-@[category research solved, AMS 13 14]
+@[category research solved, AMS 13 14, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000291"]
 theorem zariski_cancellation_problem.variants.dim_one
     {k : Type*} [Field k] : IsCancellative k k[X] := by
   sorry
