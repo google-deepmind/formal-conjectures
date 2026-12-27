@@ -37,6 +37,8 @@ Blocking checks (exit code 1):
 Advisory checks (reported in the summary without failing CI):
 * When `--repo-root` is given and `site/build.js` exists, existing collections
   present in the extraction that are not yet listed in `SOURCE_COLLECTIONS`.
+  If `SOURCE_COLLECTIONS` cannot be parsed, emit a warning and continue with
+  all blocking checks.
 
 Usage:
   python3 scripts/check_metadata_integrity.py --repo-root . site/data/conjectures.json
@@ -44,6 +46,7 @@ Usage:
 
 import argparse
 from collections import Counter
+import ipaddress
 import json
 import pathlib
 import re
@@ -56,6 +59,9 @@ NON_EMPTY_STR_FIELDS = ("theorem", "module", "category")
 LIST_FIELDS = ("subjects",)
 BOOL_FIELDS = ("hasSorryFreeProof",)
 VALID_FORMAL_PROOF_KINDS = frozenset({"formal_conjectures", "lean4", "other_system"})
+FORBIDDEN_DOMAIN_CHARS = frozenset(" #%/:<>?@[\\]^|")
+BAD_PERCENT_RE = re.compile(r"%(?![0-9A-Fa-f]{2})")
+NUMERIC_LABEL_RE = re.compile(r"^(?:0[xX][0-9A-Fa-f]*|[0-9]+)$")
 
 BLOCKING_CODES = {
     "duplicate_theorem": "duplicate `(module, theorem)` entry",
@@ -245,8 +251,32 @@ def is_valid_module_parts(module, parts):
     return True
 
 
+def _extract_raw_host(netloc):
+    """Extract `(raw_host, is_ipv6)` from a URL netloc, stripping optional userinfo and port."""
+    hostport = netloc.rsplit("@", 1)[-1]
+    if not hostport:
+        return None, False
+    if hostport.startswith("["):
+        end = hostport.find("]")
+        if end == -1:
+            return None, False
+        rest = hostport[end + 1:]
+        if rest and not rest.startswith(":"):
+            return None, False
+        return hostport[1:end], True
+    if ":" in hostport:
+        host, _ = hostport.split(":", 1)
+    else:
+        host = hostport
+    return host, False
+
+
 def is_valid_http_url(value):
-    """Return True iff `value` is a valid http/https URL with host and optional valid port."""
+    """Return True iff `value` is an http/https URL with a valid canonical host.
+
+    Enforces strict canonical IPv4, IPv6 (without zone IDs), and IDNA2003 domain
+    validation (a conservative subset of browser/WHATWG `new URL()` acceptance).
+    """
     if not isinstance(value, str) or not value:
         return False
     if any(ch.isspace() for ch in value) or _has_control_chars(value):
@@ -259,34 +289,89 @@ def is_valid_http_url(value):
         return False
     if "\\" in parsed.netloc:
         return False
-    hostname = parsed.hostname
-    if not hostname or not hostname.strip("."):
-        return False
     try:
         port = parsed.port
     except ValueError:
         return False
     if port is not None and not (1 <= port <= 65535):
         return False
+    raw_host, is_ipv6 = _extract_raw_host(parsed.netloc)
+    if not raw_host:
+        return False
+    if is_ipv6:
+        if "%" in raw_host:
+            return False
+        try:
+            ipaddress.IPv6Address(raw_host)
+        except ValueError:
+            return False
+        return True
+    if BAD_PERCENT_RE.search(raw_host):
+        return False
+    try:
+        decoded_host = urllib.parse.unquote_to_bytes(raw_host).decode("utf-8")
+    except UnicodeDecodeError:
+        return False
+    if not decoded_host or not decoded_host.strip("."):
+        return False
+    if (
+        _has_control_chars(decoded_host)
+        or any(ch in FORBIDDEN_DOMAIN_CHARS for ch in decoded_host)
+    ):
+        return False
+    stripped_host = decoded_host[:-1] if decoded_host.endswith(".") else decoded_host
+    if not stripped_host:
+        return False
+    if any(not label for label in stripped_host.split(".")):
+        return False
+    try:
+        ascii_host = stripped_host.encode("idna").decode("ascii")
+        ascii_host.encode("ascii").decode("idna")
+    except UnicodeError:
+        return False
+    if (
+        not ascii_host
+        or any(ch in FORBIDDEN_DOMAIN_CHARS for ch in ascii_host)
+    ):
+        return False
+    ascii_labels = ascii_host.split(".")
+    if any(not label for label in ascii_labels):
+        return False
+    if NUMERIC_LABEL_RE.match(ascii_labels[-1]):
+        try:
+            ipaddress.IPv4Address(ascii_host)
+        except ValueError:
+            return False
+        return True
     return True
 
 
 def validate_problems(problems, source, repo_root=None):
-    """Validate `problems` and return `(blocking_findings, advisory_collections)`.
+    """Validate `problems` and return `(blocking_findings, advisory_collections, warnings)`.
 
     Each blocking finding is a `(code, module, theorem, detail)` tuple.
     `advisory_collections` maps unlisted collection names to conjecture counts.
+    `warnings` is a list of `(file_path, code, detail)` tuples for advisory issues
+    such as an unparseable `site/build.js` `SOURCE_COLLECTIONS` definition.
     """
     root = pathlib.Path(repo_root) if repo_root is not None else None
     fc_root = None
     site_collections = None
+    warnings = []
     if root is not None:
         if not root.is_dir():
             raise DataError(f"repository root is not a directory: {root}")
         fc_root = (root / "FormalConjectures").resolve()
         build_js = root / "site" / "build.js"
         if build_js.is_file():
-            site_collections = parse_site_collections(build_js)
+            try:
+                site_collections = parse_site_collections(build_js)
+            except DataError as error:
+                warnings.append((
+                    "site/build.js",
+                    "site_collections_unavailable",
+                    f"skipping advisory `unlisted_site_collection` check: {error}",
+                ))
 
     blocking = []
     unlisted_counts = Counter()
@@ -444,7 +529,7 @@ def validate_problems(problems, source, repo_root=None):
                         f"{theorem}: formalProofs[{fp_index}] has invalid `conditions`",
                     ))
 
-    return blocking, dict(sorted(unlisted_counts.items()))
+    return blocking, dict(sorted(unlisted_counts.items())), warnings
 
 
 def load_and_validate(path, repo_root=None):
@@ -462,20 +547,34 @@ def load_and_validate(path, repo_root=None):
     problems = raw.get("problems")
     if not isinstance(problems, list):
         raise DataError(f"{path} has no `problems` list")
-    blocking, unlisted = validate_problems(problems, path, repo_root=repo_root)
-    return len(problems), blocking, unlisted
+    blocking, unlisted, warnings = validate_problems(problems, path, repo_root=repo_root)
+    return len(problems), blocking, unlisted, warnings
 
 
-def annotate(level, code, module, detail):
-    """Emit an escaped GitHub Actions workflow annotation attached to `module`'s file."""
-    file_prop = _escape_annotation_property(module_to_path(module))
+def annotate_file(level, code, file_path, detail):
+    """Emit an escaped GitHub Actions workflow annotation attached to `file_path`."""
+    file_prop = _escape_annotation_property(file_path)
     title_prop = _escape_annotation_property(code)
     message = _escape_annotation_data(detail)
     print(f"::{level} file={file_prop},title={title_prop}::{message}")
 
 
-def report(total_problems, blocking, unlisted):
+def annotate(level, code, module, detail):
+    """Emit an escaped GitHub Actions workflow annotation attached to `module`'s file."""
+    annotate_file(level, code, module_to_path(module), detail)
+
+
+def _collections_skipped(warnings):
+    return any(code == "site_collections_unavailable" for _, code, _ in warnings)
+
+
+def _clean_md_text(value):
+    return str(value).replace("\r\n", " ").replace("\r", " ").replace("\n", " ").replace("`", "'")
+
+
+def report(total_problems, blocking, unlisted, warnings=()):
     counts = Counter(item[0] for item in blocking)
+    collections_skipped = _collections_skipped(warnings)
     lines = ["### Metadata integrity checks", ""]
     lines.append(f"Checked **{total_problems}** problem entries.")
     lines.append("")
@@ -483,13 +582,22 @@ def report(total_problems, blocking, unlisted):
     lines.append("| --- | --- | ---: |")
     for code in BLOCKING_CODES:
         lines.append(f"| `{code}` | blocking | {counts[code]} |")
-    lines.append(f"| `unlisted_site_collection` | advisory | {len(unlisted)} |")
+    unlisted_cell = "skipped" if collections_skipped else str(len(unlisted))
+    lines.append(f"| `unlisted_site_collection` | advisory | {unlisted_cell} |")
     if unlisted:
         lines.append("")
         lines.append("Advisory — collections present in metadata but missing from "
                      "`site/build.js` `SOURCE_COLLECTIONS`:")
         for name, count in unlisted.items():
             lines.append(f"- `{name}` ({count} problem(s))")
+    if warnings:
+        lines.append("")
+        lines.append("Warnings:")
+        for file_path, code, detail in warnings:
+            lines.append(
+                f"- `{_clean_md_text(file_path)}` (`{_clean_md_text(code)}`): "
+                f"{_clean_md_text(detail)}"
+            )
     return lines
 
 
@@ -503,18 +611,21 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     try:
-        total, blocking, unlisted = load_and_validate(
+        total, blocking, unlisted, warnings = load_and_validate(
             args.extraction, repo_root=args.repo_root)
     except DataError as error:
         print(f"::error::{_escape_annotation_data(error)}")
         return 2
 
-    summarise(report(total, blocking, unlisted))
+    collections_skipped = _collections_skipped(warnings)
+    summarise(report(total, blocking, unlisted, warnings=warnings))
     counts = Counter(item[0] for item in blocking)
     for code in BLOCKING_CODES:
         print(f"{code}: {counts[code]}")
-    print(f"unlisted_site_collection: {len(unlisted)}")
+    print(f"unlisted_site_collection: {'skipped' if collections_skipped else len(unlisted)}")
 
+    for file_path, code, detail in warnings:
+        annotate_file("warning", code, file_path, detail)
     for code, module, _, detail in blocking:
         annotate("error", code, module, detail)
     if blocking:

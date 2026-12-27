@@ -75,7 +75,7 @@ class ValidateProblemsTest(unittest.TestCase):
                 lean_files=["FormalConjectures/Arxiv/1609.08688.lean"],
                 site_collections=["Arxiv"],
             )
-            blocking, unlisted = cmi.validate_problems([
+            blocking, unlisted, warnings = cmi.validate_problems([
                 problem(
                     theorem="Arxiv.«1609.08688».main",
                     module="FormalConjectures.Arxiv.«1609.08688»",
@@ -88,13 +88,15 @@ class ValidateProblemsTest(unittest.TestCase):
             ], "test", repo_root=root)
             self.assertEqual(blocking, [])
             self.assertEqual(unlisted, {})
+            self.assertEqual(warnings, [])
 
     def test_omitted_formal_proofs_allowed_and_non_list_rejected(self):
         entry = problem()
         del entry["formalProofs"]
-        blocking, unlisted = cmi.validate_problems([entry], "test")
+        blocking, unlisted, warnings = cmi.validate_problems([entry], "test")
         self.assertEqual(blocking, [])
         self.assertEqual(unlisted, {})
+        self.assertEqual(warnings, [])
 
         for bad_value in (None, {}, "lean4", 123):
             bad = problem()
@@ -104,18 +106,18 @@ class ValidateProblemsTest(unittest.TestCase):
 
     def test_exact_duplicate_detected(self):
         p = problem()
-        blocking, _ = cmi.validate_problems([p, p], "test")
+        blocking, _, _ = cmi.validate_problems([p, p], "test")
         self.assertEqual([b[0] for b in blocking], ["duplicate_theorem"])
 
     def test_display_id_collision_detected(self):
-        blocking, _ = cmi.validate_problems([
+        blocking, _, _ = cmi.validate_problems([
             problem(theorem="«foo».bar", module="FormalConjectures.Other.A"),
             problem(theorem="foo.bar", module="FormalConjectures.Other.A"),
         ], "test")
         self.assertEqual([b[0] for b in blocking], ["duplicate_display_id"])
 
     def test_invalid_module_prefix_detected(self):
-        blocking, _ = cmi.validate_problems([
+        blocking, _, _ = cmi.validate_problems([
             problem(module="OtherRoot.Sub"),
         ], "test")
         self.assertEqual([b[0] for b in blocking], ["invalid_module_prefix"])
@@ -140,7 +142,7 @@ class ValidateProblemsTest(unittest.TestCase):
                 "FormalConjectures.A.«foo\\bar»",
             ]
             for mod in cases:
-                blocking, unlisted = cmi.validate_problems(
+                blocking, unlisted, warnings = cmi.validate_problems(
                     [problem(module=mod)], "test", repo_root=repo
                 )
                 self.assertEqual(
@@ -149,6 +151,7 @@ class ValidateProblemsTest(unittest.TestCase):
                     f"unexpected result for module {mod!r}: {blocking}",
                 )
                 self.assertEqual(unlisted, {})
+                self.assertEqual(warnings, [])
 
     def test_symlink_escape_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -159,7 +162,7 @@ class ValidateProblemsTest(unittest.TestCase):
             outside.write_text("-- outside\n", encoding="utf-8")
             link = repo / "FormalConjectures" / "A" / "Esc.lean"
             link.symlink_to(outside)
-            blocking, _ = cmi.validate_problems(
+            blocking, _, _ = cmi.validate_problems(
                 [problem(module="FormalConjectures.A.Esc")], "test", repo_root=repo
             )
             self.assertEqual([b[0] for b in blocking], ["invalid_module_prefix"])
@@ -168,7 +171,7 @@ class ValidateProblemsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
             make_repo(root, lean_files=[], site_collections=["Other"])
-            blocking, unlisted = cmi.validate_problems([problem()], "test", repo_root=root)
+            blocking, unlisted, _ = cmi.validate_problems([problem()], "test", repo_root=root)
             codes = {b[0] for b in blocking}
             self.assertEqual(codes, {"missing_collection_dir", "missing_source_file"})
             self.assertEqual(unlisted, {})
@@ -181,7 +184,7 @@ class ValidateProblemsTest(unittest.TestCase):
                 lean_files=["FormalConjectures/ErdosProblems/1.lean"],
                 site_collections=["ErdosProblems"],
             )
-            blocking, _ = cmi.validate_problems([
+            blocking, _, _ = cmi.validate_problems([
                 problem(module="FormalConjectures.ErdosProblems.«999»"),
             ], "test", repo_root=root)
             self.assertEqual([b[0] for b in blocking], ["missing_source_file"])
@@ -194,18 +197,46 @@ class ValidateProblemsTest(unittest.TestCase):
                 lean_files=["FormalConjectures/LittProblems/P1.lean"],
                 site_collections=["ErdosProblems"],
             )
-            blocking, unlisted = cmi.validate_problems([
+            blocking, unlisted, warnings = cmi.validate_problems([
                 problem(module="FormalConjectures.LittProblems.P1"),
             ], "test", repo_root=root)
             self.assertEqual(blocking, [])
             self.assertEqual(unlisted, {"LittProblems": 1})
+            self.assertEqual(warnings, [])
+
+    BROWSER_INVALID_HOST_URLS = (
+        "https://%zz.example/proof",
+        "https://%20.example/proof",
+        "https://ex%2Fample.com/proof",
+        "https://ex%25ample.com/proof",
+        "https://ex%ffample.com/proof",
+        "https://[::1%25eth0]/x",
+        "https://999.999.999.999/x",
+        "https://1.2.3.4.5/x",
+        "https://xn--invalid---/x",
+        "https://ex<ample.com/x",
+    )
 
     def test_valid_and_invalid_http_urls(self):
         valid_urls = [
             "https://example.com",
+            "HTTPS://example.com/upper",
             "http://example.com:8080/path?a=1&b=2#frag",
+            "https://example.com:65535/max-port",
+            "https://example.com:/empty-port",
+            "https://example.com:0080/leading-zero-port",
             "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000115",
             "https://github.com/google-deepmind/formal-conjectures",
+            "https://bücher.example/Straße",
+            "https://%C3%BC.example/x",
+            "https://xn--bcher-kva.example/x",
+            "https://[::1]/x",
+            "https://[2001:db8::1]:8443/x",
+            "https://127.0.0.1/x",
+            "https://example.com./x",
+            "https://ex%2dample.com/x",
+            "https://ex%2Eample.com/x",
+            "https://example.com/path%zz",
         ]
         for url in valid_urls:
             self.assertTrue(cmi.is_valid_http_url(url), url)
@@ -221,6 +252,7 @@ class ValidateProblemsTest(unittest.TestCase):
             "https://user:pass@/x",
             "https://example.com:abc/x",
             "https://example.com:999999/x",
+            "https://example.com:65536/x",
             "https://example.com:0/x",
             "https://./x",
             "https://../x",
@@ -229,12 +261,32 @@ class ValidateProblemsTest(unittest.TestCase):
             "https://example.com/a\x07b",
             "https://example.com/a\x1fb",
             "https://example.com/a\x7fb",
+            *self.BROWSER_INVALID_HOST_URLS,
+            "https://%2e%2e.example/x",
+            "https://ex%00.example/x",
+            "https://example.com%3a80/x",
+            "https://xn--.example/x",
+            "https://127.1/x",
+            "https://a..b.example/x",
+            "https://example.com:80:90/x",
+            "https://[::1]extra/x",
         ]
         for url in invalid_urls:
             self.assertFalse(cmi.is_valid_http_url(url), repr(url))
 
+    def test_browser_unparseable_host_rejected_in_formal_proofs(self):
+        blocking, _, _ = cmi.validate_problems([
+            problem(formal_proofs=[
+                {"kind": "lean4", "link": u} for u in self.BROWSER_INVALID_HOST_URLS
+            ]),
+        ], "test")
+        self.assertEqual(len(blocking), len(self.BROWSER_INVALID_HOST_URLS))
+        self.assertEqual({b[0] for b in blocking}, {"invalid_formal_proof"})
+        for url, finding in zip(self.BROWSER_INVALID_HOST_URLS, blocking):
+            self.assertIn(url, finding[3])
+
     def test_invalid_formal_proofs_detected(self):
-        blocking, _ = cmi.validate_problems([
+        blocking, _, _ = cmi.validate_problems([
             problem(formal_proofs=[
                 "https://example.com/not-a-dict",
                 {"kind": "", "link": "https://example.com/ok"},
@@ -253,7 +305,7 @@ class ValidateProblemsTest(unittest.TestCase):
         self.assertEqual({b[0] for b in blocking}, {"invalid_formal_proof"})
 
     def test_valid_formal_proof_kinds_and_conditions(self):
-        blocking, _ = cmi.validate_problems([
+        blocking, _, _ = cmi.validate_problems([
             problem(formal_proofs=[
                 {"kind": "formal_conjectures", "link": "https://example.com/1", "conditions": []},
                 {"kind": "lean4", "link": "https://example.com/2", "conditions": ["RH"]},
@@ -427,6 +479,51 @@ class MainTest(unittest.TestCase):
         code, out, _ = self.run_main(["--repo-root", str(self.dir / "nope"), path])
         self.assertEqual(code, 2)
         self.assertIn("not a directory", out)
+
+    def test_unparseable_source_collections_is_advisory_warning(self):
+        repo = self.dir / "repo_frozen"
+        make_repo(repo, lean_files=["FormalConjectures/ErdosProblems/36.lean"])
+        build_js = repo / "site" / "build.js"
+        build_js.parent.mkdir(parents=True, exist_ok=True)
+        build_js.write_text(
+            "const SOURCE_COLLECTIONS = Object.freeze({\n"
+            "  ErdosProblems: { name: 'Erdős Problems', url: null },\n"
+            "});\n",
+            encoding="utf-8",
+        )
+        valid_path = self.write_extraction([problem()])
+        code, out, summary = self.run_main(["--repo-root", str(repo), valid_path])
+        self.assertEqual(code, 0)
+        self.assertIn("::warning file=site/build.js,title=site_collections_unavailable::", out)
+        self.assertNotIn("::error", out)
+        self.assertIn("unlisted_site_collection: skipped", out)
+        self.assertIn("| `unlisted_site_collection` | advisory | skipped |", summary)
+        self.assertIn("Warnings:", summary)
+
+        # Blocking checks must still run and exit 1 (not 2) when build.js fails to parse.
+        self.summary.unlink()
+        bad_path = self.write_extraction([
+            problem(formal_proofs=[{"kind": "lean4", "link": "https://%zz.example/proof"}]),
+        ])
+        code, out, summary = self.run_main(["--repo-root", str(repo), bad_path])
+        self.assertEqual(code, 1)
+        self.assertIn("::warning file=site/build.js,title=site_collections_unavailable::", out)
+        self.assertIn("::error file=FormalConjectures/ErdosProblems/36.lean,title=invalid_formal_proof::", out)
+        self.assertIn("unlisted_site_collection: skipped", out)
+        self.assertIn("**Failing**", summary)
+
+    def test_corrupt_build_js_is_advisory_warning(self):
+        repo = self.dir / "repo_corrupt"
+        make_repo(repo, lean_files=["FormalConjectures/ErdosProblems/36.lean"])
+        build_js = repo / "site" / "build.js"
+        build_js.parent.mkdir(parents=True, exist_ok=True)
+        build_js.write_bytes(b"\xff\xfe\x00")
+        valid_path = self.write_extraction([problem()])
+        code, out, _ = self.run_main(["--repo-root", str(repo), valid_path])
+        self.assertEqual(code, 0)
+        self.assertIn("::warning file=site/build.js,title=site_collections_unavailable::", out)
+        self.assertNotIn("::error", out)
+        self.assertIn("unlisted_site_collection: skipped", out)
 
 
 if __name__ == "__main__":
