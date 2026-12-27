@@ -18,7 +18,6 @@ module
 public import FormalConjecturesForMathlib.Geometry.«2d»
 public import Mathlib.Analysis.Convex.Segment
 public import Mathlib.Combinatorics.SimpleGraph.Basic
-public import Mathlib.Combinatorics.SimpleGraph.Maps
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Linarith
 
@@ -28,8 +27,16 @@ public import Mathlib.Tactic.Linarith
 # Planar simple graphs via straight-line drawings
 
 This file defines planar straight-line drawings (`SimpleGraph.IsPlanarStraightLineDrawing`) and
-planarity (`SimpleGraph.IsPlanar`) for simple graphs. By Fáry's theorem, for finite graphs this
-agrees with topological planarity and with Kuratowski/Wagner excluded-minor planarity.
+straight-line planarity (`SimpleGraph.IsStraightLinePlanar`) for simple graphs. By Fáry's
+theorem, for finite graphs this agrees with topological planarity and with Kuratowski/Wagner
+excluded-minor planarity. The declaration is named `IsStraightLinePlanar`, rather than
+`IsPlanar`, so that the name `SimpleGraph.IsPlanar` remains available for a definition of
+planarity through Euler genus.
+
+*References:*
+- K. Fáry, *On straight-line representation of planar graphs*, Acta Sci. Math. **11** (1948),
+  229–233.
+- [Wikipedia, Fáry's theorem](https://en.wikipedia.org/wiki/F%C3%A1ry%27s_theorem)
 -/
 
 open Set EuclideanGeometry
@@ -56,7 +63,7 @@ def IsPlanarStraightLineDrawing (G : SimpleGraph V) (f : V → ℝ²) : Prop :=
 A graph is *planar* if it has a planar straight-line drawing. By Fáry's theorem this agrees with
 the usual topological definition of planarity for finite graphs.
 -/
-def IsPlanar (G : SimpleGraph V) : Prop :=
+def IsStraightLinePlanar (G : SimpleGraph V) : Prop :=
   ∃ f : V → ℝ², G.IsPlanarStraightLineDrawing f
 
 /-- The coordinates of a point of a segment are the corresponding convex combinations of the
@@ -97,56 +104,7 @@ theorem isPlanarStraightLineDrawing_top_fin3 :
         | (refine ⟨2, by decide, ?_⟩; ext i; fin_cases i <;> simp <;> linarith)
 
 /-- $K_3$ is planar. -/
-theorem isPlanar_top_fin3 : (⊤ : SimpleGraph (Fin 3)).IsPlanar :=
+theorem isStraightLinePlanar_top_fin3 : (⊤ : SimpleGraph (Fin 3)).IsStraightLinePlanar :=
   ⟨_, isPlanarStraightLineDrawing_top_fin3⟩
-
-
-/-- A graph is *apex* if deleting some vertex leaves a planar graph. -/
-def IsApex (G : SimpleGraph V) : Prop :=
-  ∃ v : V, IsPlanar (G.induce ({v}ᶜ : Set V))
-
-/-- A subgraph inherits a planar straight-line drawing of the graph. -/
-theorem IsPlanarStraightLineDrawing.mono {G H : SimpleGraph V} {f : V → ℝ²} (hHG : H ≤ G)
-    (hf : IsPlanarStraightLineDrawing G f) : IsPlanarStraightLineDrawing H f :=
-  ⟨hf.1, fun _ _ _ h => hf.2.1 (hHG h), fun _ _ _ _ h₁ h₂ => hf.2.2 (hHG h₁) (hHG h₂)⟩
-
-/-- Planarity passes to subgraphs. -/
-theorem IsPlanar.mono {G H : SimpleGraph V} (hHG : H ≤ G) (hG : IsPlanar G) : IsPlanar H :=
-  let ⟨f, hf⟩ := hG; ⟨f, hf.mono hHG⟩
-
-/-- Every planar graph is apex, as long as it has a vertex: the restriction of a planar
-straight-line drawing to the remaining vertices is again a planar straight-line drawing. -/
-theorem IsPlanar.isApex [Nonempty V] {G : SimpleGraph V} (hG : IsPlanar G) : IsApex G := by
-  obtain ⟨v⟩ := ‹Nonempty V›
-  obtain ⟨f, hinj, hvert, hedge⟩ := hG
-  refine ⟨v, fun x : ↥(({v}ᶜ : Set V)) => f x.1, hinj.comp Subtype.val_injective, ?_, ?_⟩
-  · intro u w x huw hxu hxw hx
-    exact hvert huw (fun h => hxu (Subtype.ext h)) (fun h => hxw (Subtype.ext h)) hx
-  · intro u w x y huw hxy hne p hp
-    have hne' : s(u.1, w.1) ≠ s(x.1, y.1) := by
-      intro h
-      apply hne
-      rcases Sym2.eq_iff.mp h with ⟨h1, h2⟩ | ⟨h1, h2⟩
-      · exact Sym2.eq_iff.mpr (Or.inl ⟨Subtype.ext h1, Subtype.ext h2⟩)
-      · exact Sym2.eq_iff.mpr (Or.inr ⟨Subtype.ext h1, Subtype.ext h2⟩)
-    obtain ⟨z, hz, hzp⟩ := hedge huw hxy hne' hp
-    have hz1 : z = u.1 ∨ z = w.1 := by simpa using hz.1
-    have hz2 : z = x.1 ∨ z = y.1 := by simpa using hz.2
-    have hzv : z ≠ v := by
-      rcases hz1 with h | h
-      · rw [h]; exact u.2
-      · rw [h]; exact w.2
-    refine ⟨⟨z, hzv⟩, ⟨?_, ?_⟩, hzp⟩
-    · rcases hz1 with h | h
-      · left; exact Subtype.ext h
-      · right; exact Subtype.ext h
-    · rcases hz2 with h | h
-      · left; exact Subtype.ext h
-      · right; exact Subtype.ext h
-
-/-- Any injective placement of the vertices is a planar straight-line drawing of the edgeless
-graph, since there are no edges to check. -/
-theorem isPlanar_bot (f : V → ℝ²) (hf : Function.Injective f) : IsPlanar (⊥ : SimpleGraph V) :=
-  ⟨f, hf, fun _ _ _ h => h.elim, fun _ _ _ _ h => h.elim⟩
 
 end SimpleGraph
