@@ -31,7 +31,7 @@ $f(k) \le k + 1$ for odd $k$. An August 2026 edit of the question notes that ano
 Okamura implies $f(5) = 5$, so the problem remains open for odd $k \ge 7$.
 
 We formalize the remaining question: for every odd $k \ge 7$, is every $k$-edge-connected graph
-$k$-trail-ordered? Graphs are not assumed finite.
+$k$-trail-ordered?
 
 *References:*
 - [mathoverflow/26890](https://mathoverflow.net/questions/26890)
@@ -53,7 +53,7 @@ def IsTrailOrdered {V : Type*} (G : SimpleGraph V) (k : ℕ) : Prop :=
 @[category research open, question, AMS 5]
 theorem mathoverflow_26890 :
     ∀ k : ℕ, Odd k → 7 ≤ k →
-      ∀ (V : Type*) (G : SimpleGraph V), G.IsEdgeConnected k → IsTrailOrdered G k := by
+      ∀ (V : Type*) [Finite V] (G : SimpleGraph V), G.IsEdgeConnected k → IsTrailOrdered G k := by
   sorry
 
 end Mathoverflow26890
