@@ -66,7 +66,7 @@ For every positive integer $r$, all but finitely many $r$-regular graphs admit a
 partition: there is a bound $N$ such that every $r$-regular graph on at least $N$ vertices has an
 internal partition.
 -/
-@[category research open, AMS 5]
+@[category research open, question, AMS 5]
 theorem internal_partition_problem :
     ∀ r : ℕ, 1 ≤ r → ∃ N : ℕ,
       ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
