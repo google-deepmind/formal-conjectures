@@ -36,7 +36,7 @@ The conjecture has been verified for all $n \le 10^8$.
 
 @[expose] public section
 
-namespace SunSymmetricPrimePair
+namespace OeisA219025
 
 /--
 **Sun's Conjecture 2.3.** For every integer $n \ge 6$ there is a prime $p < n$ such that
@@ -65,4 +65,4 @@ theorem sun_symmetric_prime_pair_eight :
     ∃ p : ℕ, p.Prime ∧ p < 8 ∧ (6 * 8 - p).Prime ∧ (6 * 8 + p).Prime :=
   ⟨5, by norm_num, by norm_num, by norm_num, by norm_num⟩
 
-end SunSymmetricPrimePair
+end OeisA219025
