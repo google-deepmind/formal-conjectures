@@ -20,25 +20,25 @@ public import FormalConjecturesUtil
 /-!
 # Odd Numbers of Deficiency Two
 
-The *deficiency* of $n$ is $2n - \sigma(n)$. The numbers of deficiency $2$, i.e. the solutions of
-$\sigma(n) + 2 = 2n$, are $3, 10, 136, 32896, 2147516416, \dots$ ([OEIS A191363](https://oeis.org/A191363)).
-If $F = 2^{2^k} + 1$ is a Fermat prime, then $(F - 1) F / 2$ has deficiency $2$, and every even
-number of deficiency $2$ arises this way. It is conjectured that $3$ is the only odd number of
+The *deficiency* of $n$ is $2n - \sigma(n)$. The known numbers of deficiency $2$, i.e. the known
+solutions of $\sigma(n) + 2 = 2n$, are $3, 10, 136, 32896, 2147516416$ ([OEIS A191363](https://oeis.org/A191363)).
+If $F = 2^{2^k} + 1$ is a Fermat prime, then $(F - 1) F / 2$ has deficiency $2$. It is conjectured
+that every even number of deficiency $2$ arises this way. It is conjectured that $3$ is the only odd number of
 deficiency $2$.
 
 *References:*
 - [OEIS A191363](https://oeis.org/A191363)
-- [Wikipedia: Almost perfect number](https://en.wikipedia.org/wiki/Almost_perfect_number)
 -/
 
 @[expose] public section
 
-namespace DeficiencyTwo
+namespace OeisA191363
 
 open scoped ArithmeticFunction.sigma
 
 /--
-**Odd numbers of deficiency two.** The only odd $n$ with $\sigma(n) + 2 = 2n$ is $n = 3$.
+**Odd numbers of deficiency two.** The only odd $n$ with $\sigma(n) + 2 = 2n$ is $n = 3$
+([OEIS A191363](https://oeis.org/A191363)).
 -/
 @[category research open, AMS 11]
 theorem odd_deficiency_two (n : ℕ) (hodd : Odd n) (h : σ 1 n + 2 = 2 * n) : n = 3 := by
@@ -64,4 +64,4 @@ theorem deficiency_two_136 : σ 1 136 + 2 = 2 * 136 := by
 theorem not_deficiency_two_nine : ¬ (σ 1 9 + 2 = 2 * 9) := by
   decide
 
-end DeficiencyTwo
+end OeisA191363
