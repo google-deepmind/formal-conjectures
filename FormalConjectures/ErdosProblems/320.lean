@@ -30,6 +30,7 @@ public import FormalConjecturesUtil
   Math. (1976), 598-613.
 - [ErGr80] Erdős, P. and Graham, R., *Old and new problems and results in combinatorial number
   theory*. Monographies de L'Enseignement Mathematique (1980).
+- [Palomar proof](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000035)
 -/
 
 @[expose] public section
@@ -76,7 +77,8 @@ Molteni, and Sanna [BGMS25]. The upper bound was proved by GPT 5.6 Sol (prompted
 and Luo), using the iterative upper bound of Bleicher and Erdős [BlEr76b] (as reported on
 erdosproblems.com).
 -/
-@[category research solved, question value, AMS 11]
+@[category research solved, question value, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000035"]
 theorem erdos_320 :
     (fun N : ℕ ↦ log (S N)) =Θ[atTop] erdos_320.answer := by
   sorry
@@ -91,7 +93,8 @@ Since `Real.log` is defined on all of $\mathbb{R}$, the condition $\log_k N \geq
 formalised as $\log_i N \geq 3/2$ for all $i \leq k$. This is equivalent to it for the genuine
 iterated logarithm and ensures that every intermediate iterate is positive.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000035"]
 theorem erdos_320.variants.lower (N k : ℕ) (hk : 4 ≤ k) (hkN : ∀ i ≤ k, 3 / 2 ≤ log^[i] N) :
     N / log N * (2 * log 2 * (1 - 3 / 2 / log^[k] N) * ∏ i ∈ Finset.Icc 3 k, log^[i] N) ≤
       log (S N) := by

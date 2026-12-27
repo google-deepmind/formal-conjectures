@@ -58,6 +58,21 @@ theorem a_4 : a 4 = 1 := by decide
 @[category test, AMS 11]
 theorem a_7 : a 7 = 2 := by decide
 
+/-- The search bound on the square root does not exclude any representations. -/
+@[category API, AMS 11]
+theorem a_pos_iff (n : ℕ) :
+    0 < a n ↔ ∃ k : ℕ, 0 < k ∧ k < n ∧ IsSquare (k * (n - k).totient + 1) := by
+  have hs (m : ℕ) : (∃ r ≤ m, r * r = m) ↔ IsSquare m := by
+    constructor
+    · rintro ⟨r, -, he⟩
+      exact ⟨r, he.symm⟩
+    · rintro ⟨r, rfl⟩
+      exact ⟨r, by nlinarith [Nat.zero_le r], rfl⟩
+  have hpos (p : Prop) [Decidable p] : (0 : ℕ) < (if p then 1 else 0) ↔ p := by
+    by_cases h : p <;> simp [h]
+  simp only [a, Finset.sum_pos_iff_of_nonneg (fun _ _ => Nat.zero_le _), Finset.mem_Ico,
+    hpos, hs, and_assoc, Nat.succ_le_iff]
+
 /--
 Conjecture (i): $a(n) > 0$ if $n$ is not a divisor of $6$.
 -/

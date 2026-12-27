@@ -162,8 +162,11 @@ theorem killed_by_rank :
 Over a field the answer is affirmative: a finite group scheme of rank $n$ over a field is killed
 by $n$. This is [SGA 3], Exp. VIIA, Prop. 8.5.
 -/
-@[category research solved, AMS 14 16, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000040&version=2"]
+@[category research solved, AMS 14 16,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000040&version=2",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000156"]
 theorem killed_by_rank.variants.field (n : ℕ+) (k : Type*) [Field k] (A : Type*) [CommRing A]
     [HopfAlgebra k A] [Module.Finite k A] (hn : Module.finrank k A = (n : ℕ)) :
     IsKilledBy k A n := by
@@ -174,8 +177,11 @@ Over a reduced base ring the answer is affirmative: every finite locally free gr
 rank $n$ over a reduced commutative ring is killed by $n$. This is [SGA 3], Exp. VIIA, Cor. 8.5.2,
 deduced there from the case of a field.
 -/
-@[category research solved, AMS 14 16, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000040&version=2"]
+@[category research solved, AMS 14 16,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000040&version=2",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000156"]
 theorem killed_by_rank.variants.reduced_base (n : ℕ+) (R : Type*) [CommRing R] [IsReduced R]
     (A : Type*) [CommRing A] [HopfAlgebra R A] [Module.Finite R A] [Module.Projective R A]
     (hn : Module.rankAtStalk (R := R) A = fun _ ↦ (n : ℕ)) :
@@ -187,8 +193,11 @@ Deligne's theorem: a finite locally free *commutative* group scheme of rank $n$ 
 commutative ring is killed by $n$. Commutativity of the group scheme is cocommutativity of its
 coordinate Hopf algebra. See [SGA 3], Exp. VIIA, Rem. 8.5.3 and [TO70], p. 4.
 -/
-@[category research solved, AMS 14 16, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000040&version=2"]
+@[category research solved, AMS 14 16,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000040&version=2",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000291"]
 theorem killed_by_rank.variants.commutative (n : ℕ+) (R : Type*) [CommRing R] (A : Type*)
     [CommRing A] [HopfAlgebra R A] [Coalgebra.IsCocomm R A] [Module.Finite R A]
     [Module.Projective R A]

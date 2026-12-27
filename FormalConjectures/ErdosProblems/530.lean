@@ -62,7 +62,8 @@ def UniformSidonCoverBound (N k : ℕ) : Prop :=
 /-- Let $\ell(N)$ be maximal such that every $N$-element finite set of reals contains a Sidon
 subset of cardinality $\ell(N)$. Komlós, Sulyok, and Szemerédi proved that
 $\ell(N) = \Theta(\sqrt N)$. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000144"]
 theorem erdos_530.parts.i :
     (fun N : ℕ => (ℓ N : ℝ)) =Θ[atTop] (fun N : ℕ => (N : ℝ).sqrt) := by
   sorry

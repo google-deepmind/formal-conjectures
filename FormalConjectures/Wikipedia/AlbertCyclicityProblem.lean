@@ -136,7 +136,8 @@ theorem degree_two_isCyclicDivisionAlgebra
 /-- **Wedderburn–Albert degree-$3$ theorem**: every central division $K$-algebra of degree $3$
 ($\dim_K D = 9$) is cyclic (proved by Wedderburn [We21] for $\operatorname{char} K \neq 3$ and
 by Albert [Al39, Chapter XI] in characteristic $3$). -/
-@[category research solved, AMS 12 16]
+@[category research solved, AMS 12 16, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000156"]
 theorem wedderburn_albert_degree_three_cyclic
     (K D : Type) [Field K] [DivisionRing D] [Algebra K D]
     [Algebra.IsCentral K D] [FiniteDimensional K D]

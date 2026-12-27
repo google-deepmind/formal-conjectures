@@ -129,7 +129,8 @@ theorem chudnovsky_seymour_sullivan.variants.chen_karson_liu_shen {V : Type} [Fi
 
 /-- The conjecture holds when the vertex set is the union of two sets $M$ and $M^c$ in which every
 two distinct vertices are joined by an arc [CSS08, 3.1]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000070"]
 theorem chudnovsky_seymour_sullivan.variants.two_cliques {V : Type} [Fintype V] (G : Digraph V)
     (hG : IsThreeFree G) (M : Set V) (hM : ∀ u ∈ M, ∀ v ∈ M, u ≠ v → G.Adj u v ∨ G.Adj v u)
     (hMc : ∀ u ∉ M, ∀ v ∉ M, u ≠ v → G.Adj u v ∨ G.Adj v u) :

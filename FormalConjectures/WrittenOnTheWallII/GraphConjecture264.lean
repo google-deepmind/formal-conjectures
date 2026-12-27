@@ -46,7 +46,9 @@ leaves, a path of length $4$, and a path $r x y$ where $y$ carries five leaves (
 tree). Here $\gamma_t = 6$, while $\overline{d}(C) = 21/8$ and $\overline{d}(B) = 31/7$, so the
 right side is $7$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000122"]
 theorem conjecture264 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected → 2 ≤ Fintype.card α →
