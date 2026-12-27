@@ -29,12 +29,9 @@ by P. Shumyatsky
 
 open scoped commutatorElement
 
-namespace Kourovka.«20.89»
+open Group
 
-/-- The left-normed commutator $[\dots[[x, g], g], \dots, g]$ with $g$ repeated $n$ times. -/
-def engelCommutator {G : Type*} [Group G] (x g : G) : ℕ → G
-  | 0 => x
-  | n + 1 => ⁅engelCommutator x g n, g⁆
+namespace Kourovka.«20.89»
 
 /--
 An element $g$ of a group $G$ is *almost Engel* if there is a finite subset $E(g) \subseteq G$
@@ -42,12 +39,12 @@ such that for every $x \in G$ all sufficiently long left-normed commutators
 $[\dots[[x, g], g], \dots, g]$ belong to $E(g)$.
 -/
 def IsAlmostEngel {G : Type*} [Group G] (g : G) : Prop :=
-  ∃ E : Set G, E.Finite ∧ ∀ x : G, ∃ N : ℕ, ∀ n ≥ N, engelCommutator x g n ∈ E
+  ∃ E : Set G, E.Finite ∧ ∀ x : G, ∃ N : ℕ, ∀ n ≥ N, engelCommutator' x g n ∈ E
 
 /-- An element $g$ of a group $G$ is *Engel* if for every $x \in G$ some left-normed commutator
 $[\dots[[x, g], g], \dots, g]$ is trivial. -/
 def IsEngel {G : Type*} [Group G] (g : G) : Prop :=
-  ∀ x : G, ∃ n : ℕ, engelCommutator x g n = 1
+  ∀ x : G, ∃ n : ℕ, engelCommutator' x g n = 1
 
 /--
 A group is *linear* if it is isomorphic to a subgroup of $\mathrm{GL}_n(K)$ for some $n$ and some
@@ -77,13 +74,13 @@ theorem IsEngel.isAlmostEngel {G : Type*} [Group G] {g : G} (hg : IsEngel g) :
   induction k with
   | zero => simpa using hn
   | succ k ih =>
-    rw [← Nat.add_assoc, engelCommutator, ih]
+    rw [← Nat.add_assoc, engelCommutator', ih]
     simp
 
 /-- The identity is an almost Engel element. -/
 @[category test, AMS 20]
 theorem isAlmostEngel_one {G : Type*} [Group G] : IsAlmostEngel (1 : G) := by
   refine IsEngel.isAlmostEngel fun x => ⟨1, ?_⟩
-  simp [engelCommutator]
+  simp [engelCommutator']
 
 end Kourovka.«20.89»
