@@ -50,6 +50,11 @@ def hasSorry (stx : Syntax) : Bool :=
                    s.getId.eraseMacroScopes == `sorry || s.getId.eraseMacroScopes == `sorryAx))
   ) != none
 
+/-- Whether a name has the form `<prefix>.answer` with a non-anonymous prefix. -/
+def isAnswerName : Name → Bool
+  | .str p "answer" => !p.isAnonymous
+  | _ => false
+
 /-- Whether a declaration is named `<theorem>.answer` (ending in `.answer` with a non-anonymous
 prefix after stripping `_root_`). -/
 def isAnswerDef (decl : Syntax) : Bool :=
@@ -61,7 +66,7 @@ def isAnswerDef (decl : Syntax) : Bool :=
         shortName.replacePrefix `_root_ .anonymous
       else
         shortName
-    cleanShort.getString! == "answer" && !cleanShort.getPrefix.isAnonymous
+    isAnswerName cleanShort
   | none => false
 
 /-- Records each `.answer` placeholder definition's declaration-local `linter.style.stubs`
@@ -149,7 +154,7 @@ def checkPendingAnswers (eoiStx : Syntax) : CommandElabM Unit := do
   let defaultEnabled := getLinterValue linter.style.stubs (← getLinterOptions)
   for (declName, cinfo) in env.constants.map₂.toList do
     let cleanName := privateToUserName declName
-    if cleanName.getString! == "answer" && !cleanName.getPrefix.isAnonymous && isSorryDef cinfo then
+    if isAnswerName cleanName && isSorryDef cinfo then
       if optMap[declName]?.getD defaultEnabled then
         let thmName := declName.getPrefix
         if qMap[thmName]? != some ProblemAttributes.QuestionKind.value then
