@@ -29,25 +29,6 @@ by A. O. Asar
 
 namespace Kourovka.«21.5c»
 
-/-- The group $\mathrm{FSym}(\Omega)$ of finitary permutations of a set $\Omega$,
-consisting of permutations that move only finitely many elements. -/
-def finitaryPerm (Ω : Type) : Subgroup (Equiv.Perm Ω) where
-  carrier := {σ | {x : Ω | σ x ≠ x}.Finite}
-  mul_mem' {σ τ} hσ hτ := (hσ.union hτ).subset fun x hx => by
-    by_contra h
-    simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_not] at h
-    exact hx (by simp [Equiv.Perm.mul_apply, h.2, h.1])
-  one_mem' := by simp
-  inv_mem' {σ} hσ := hσ.subset fun x hx => by
-    simp only [Set.mem_ofPred_eq] at hx ⊢
-    intro h
-    exact hx (Equiv.Perm.inv_eq_iff_eq.mpr h.symm)
-
-/-- A subgroup $H$ of $\mathrm{FSym}(\Omega)$ acts transitively on $\Omega$ if for every
-$x, y \in \Omega$ there exists $h \in H$ with $h(x) = y$. -/
-def IsTransitiveOn {Ω : Type} (H : Subgroup (finitaryPerm Ω)) : Prop :=
-  ∀ x y : Ω, ∃ h : H, h.1.1 x = y
-
 /-- An automorphism $\varphi$ of a group $G$ is *locally inner* if for every finite subset
 $A \subseteq G$ there exists $g \in G$ such that $\varphi(a) = g^{-1} a g$ for all
 $a \in A$. -/
