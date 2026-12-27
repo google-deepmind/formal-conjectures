@@ -54,8 +54,13 @@ lemma unionOfConjugates_eq_univ_iff {G : Type*} [Group G] (H : Subgroup G) :
     exact ⟨g⁻¹, g * x * g⁻¹, hg, by group⟩
 
 /-- Can a group $G$ be equal to the union of all conjugates $\bigcup_{g \in G} g H g^{-1}$ of a
-proper finite nonabelian simple subgroup $H < G$? -/
-@[category research open, question, AMS 20]
+proper finite nonabelian simple subgroup $H < G$?
+
+The answer is yes: for infinitely many primes $q$ there is a countably infinite simple group
+that is the union of the conjugates of a proper subgroup isomorphic to
+$\operatorname{PSL}_2(q)$ ([I. S. N. Mongo, *Centralizers in locally finite simple groups and
+coverings by finite simple subgroups*, arXiv:2612.16894, Theorem 7.1](https://arxiv.org/abs/2612.16894)). -/
+@[category research solved, question, AMS 20]
 theorem kourovka_18_54 :
     ∃ (G : Type) (_ : Group G) (H : Subgroup G),
         H < ⊤ ∧ Finite H ∧ IsSimpleGroup H ∧ (¬ ∀ a b : H, a * b = b * a) ∧
