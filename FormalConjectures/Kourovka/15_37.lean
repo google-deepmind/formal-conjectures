@@ -54,8 +54,13 @@ times. Does $X$ generate a locally nilpotent (whence hypercentral) subgroup?
 
 If the numbers $f(x, y)$ can be bounded, the answer is affirmative (F. O. Wagner, J. Algebra, 217,
 no. 2 (1999), 448–460).
+
+The answer is affirmative, including the unbounded case stated here. Nilradical's pinned theorem
+$\texttt{K1537.notebook\_15\_37}$ proves local nilpotence (and hypercentrality) when the Engel
+length may depend on each ordered pair in the normal subset. [Result and verification
+record](https://nilradical.ai/results/kourovka-15-37/).
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_15_37 :
     ∀ (G : Type) [Group G], HasMinCentralizers G →
       ∀ X : Set G, (∀ g x : G, x ∈ X → g⁻¹ * x * g ∈ X) →
