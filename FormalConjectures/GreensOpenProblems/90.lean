@@ -87,7 +87,8 @@ def AdmitsAlmostInvariantSets (K : Nat.Primes → ℕ+) : Prop :=
 
 /-- [MTX26, Proposition 3.1]. Every positive integer cutoff $K(p)=o(\log p)$ admits a
 family of sets of asymptotic density $1/2$ with uniformly vanishing normalized error. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/MelQiao/lean-proofs/blob/ea0ab1ec82973075f0a8ec7293263f004931c799/Green90/Solution/Green90Construction.lean#L589"]
 theorem green_90.variants.construction (K : Nat.Primes → ℕ+)
     (hK : (fun p ↦ (K p : ℝ)) =o[primesAtTop] (fun p ↦ Real.log (p : ℝ))) :
     AdmitsAlmostInvariantSets K := by
@@ -96,7 +97,8 @@ theorem green_90.variants.construction (K : Nat.Primes → ℕ+)
 /-- The uniform obstruction from [MTX26, Proposition 2.1]. For every fixed $c>0$, some
 $\varepsilon>0$ works for all sufficiently large primes. If $K \ge c\log p$, every set
 within $\varepsilon$ of half density has normalized error greater than $\varepsilon$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/MelQiao/lean-proofs/blob/ea0ab1ec82973075f0a8ec7293263f004931c799/Green90/Solution/Green90Obstruction.lean#L426"]
 theorem green_90.variants.obstruction (c : ℝ) (hc : 0 < c) :
     ∃ ε > (0 : ℝ), ∀ᶠ (p : Nat.Primes) in primesAtTop, ∀ (K : ℕ+) (A : Finset (ZMod p)),
       c * Real.log (p : ℝ) ≤ (K : ℝ) → |(A.card : ℝ) / (p : ℝ) - 1 / 2| ≤ ε →
