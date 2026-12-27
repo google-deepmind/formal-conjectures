@@ -39,6 +39,8 @@ The start is any point with nonnegative coordinates.
 
 namespace Arxiv.«2301.12638»
 
+open Filter Topology
+
 /-- The weights of the network of a directed graph on `n` neurons. `G i j` reads
 "there is an edge from `i` to `j`". `W i j = -1 + ε` when the graph has the edge `j → i`,
 `-1 - δ` when it has not, and `0` when `i = j`. -/
