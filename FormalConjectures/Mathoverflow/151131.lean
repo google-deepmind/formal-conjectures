@@ -41,10 +41,6 @@ $\alpha = 0.237237723777237777\cdots$, and that the answer is yes for every odd 
 
 namespace Mathoverflow151131
 
-/-- The $i$-th decimal digit of $\alpha$, for $i \geq 1$. -/
-noncomputable def decimalDigit (α : ℝ) (i : ℕ) : ℕ :=
-  ⌊α * (10 : ℝ) ^ i⌋₊ % 10
-
 /-- The number of decimal digits of $m$, counting $0$ as having one digit. -/
 def decimalLength (m : ℕ) : ℕ :=
   max 1 (Nat.digits 10 m).length
@@ -55,14 +51,14 @@ $a_1^k, \dots, a_i^k$.
 -/
 noncomputable def concatLength (α : ℝ) (k : ℕ) : ℕ → ℕ
   | 0 => 0
-  | i + 1 => concatLength α k i + decimalLength (decimalDigit α (i + 1) ^ k)
+  | i + 1 => concatLength α k i + decimalLength (NormalNumber.digitSeq 10 α i ^ k)
 
 /--
 The number $\beta = 0.{a_1}^k {a_2}^k {a_3}^k \cdots$ obtained by concatenating the decimal
 expansions of $a_i^k$, where $a_i$ is the $i$-th decimal digit of $\alpha$.
 -/
 noncomputable def concatPowers (α : ℝ) (k : ℕ) : ℝ :=
-  ∑' i : ℕ, ((decimalDigit α (i + 1) ^ k : ℕ) : ℝ) / (10 : ℝ) ^ concatLength α k (i + 1)
+  ∑' i : ℕ, ((NormalNumber.digitSeq 10 α i ^ k : ℕ) : ℝ) / (10 : ℝ) ^ concatLength α k (i + 1)
 
 /--
 For every even $k \geq 4$, if $\beta = 0.{a_1}^k {a_2}^k {a_3}^k \cdots$ is rational, must
