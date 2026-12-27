@@ -56,10 +56,15 @@ def HasCyclicCompositionFactorOfOrder (G : Type*) [Group G] (p : ℕ) : Prop :=
 /--
 Does there exist a real-valued function $f$ such that if $p$ is the order of a cyclic composition
 factor of a $k$-rational group $G$, then $p \leqslant f(k)$?
+
+The parameter $k$ is restricted to positive integers, as in the Notebook. At $k = 0$,
+$\mathrm{IsKRational}(0, G)$ would hold for every finite group, since every natural number
+divides zero, and the cyclic groups of prime order would then force $p \le f(0)$ for every prime
+$p$.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_20_65 :
-    ∃ f : ℕ → ℝ, ∀ (k : ℕ) (G : Type) [Group G] [Finite G], IsKRational k G →
+    ∃ f : ℕ → ℝ, ∀ (k : ℕ), 0 < k → ∀ (G : Type) [Group G] [Finite G], IsKRational k G →
       ∀ p : ℕ, p.Prime → HasCyclicCompositionFactorOfOrder G p → (p : ℝ) ≤ f k := by
   sorry
 
