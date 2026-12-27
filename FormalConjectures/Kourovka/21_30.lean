@@ -25,10 +25,12 @@ Kourovka Notebook Problem 21.30 asks whether every one-relator group has the Haa
 A discrete group $G$ has the Haagerup property, also called Gromov's a-T-menability, if it
 admits a metrically proper isometric action on a real Hilbert space. A one-relator group is a
 quotient of a free group by the normal closure of a single relator. The statement below is
-restricted to finitely generated one-relator groups. An infinitely generated one-relator group
+restricted to finitely generated one-relator groups. A countably generated one-relator group that is not finitely generated
 is a free product of a finitely generated one-relator group with a free group, and the
-Haagerup property passes to free products, so the infinitely generated case reduces to the
-finitely generated case. The December 2026 Kourovka Notebook lists Problem 21.30 with no
+Haagerup property passes to free products, so the countably generated case reduces to the
+finitely generated case. This reduction is stated only for countably generated groups:
+under the definition of metric properness below, an uncountable discrete group cannot have
+the Haagerup property. The December 2026 Kourovka Notebook lists Problem 21.30 with no
 solution comment.
 
 *References:*
