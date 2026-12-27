@@ -35,9 +35,9 @@ is prime.
 
 namespace Mathoverflow342353
 
-/-- Is every odd integer $n>1$ satisfying
-$\binom{n-1}{(n-1)/2}\equiv(-1)^{(n-1)/2}4^{n-1}\pmod{n^3}$ prime? -/
-@[category research open, question, AMS 11]
+/-- Sun's conjecture: every odd integer $n>1$ satisfying
+$\binom{n-1}{(n-1)/2}\equiv(-1)^{(n-1)/2}4^{n-1}\pmod{n^3}$ is prime. -/
+@[category research open, AMS 11]
 theorem mathoverflow_342353 :
     ∀ n : ℕ, 1 < n → Odd n →
       ((n - 1).choose ((n - 1) / 2) : ℤ) ≡
