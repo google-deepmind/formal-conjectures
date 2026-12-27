@@ -28,7 +28,7 @@ $\operatorname{GL}_n(K)$ for some $n$.
 Pyber and Segal proved the statement for groups that are residually finite-soluble. They also
 proved that every infinite residually finite boundedly generated group has an infinite linear
 image in characteristic zero. The general question remains open. The December 2026 Kourovka
-Notebook lists Problem 20.77 with no solution comment.
+Notebook records the residually finite-soluble case.
 
 *References:*
 - [PS07] L. Pyber and D. Segal, *Finitely generated groups with polynomial index growth*,
@@ -40,7 +40,7 @@ Notebook lists Problem 20.77 with no solution comment.
 
 namespace BoundedlyGeneratedResiduallyFiniteLinear
 
-/-- The product $g_1^{k_1}\cdots g_r^{k_r}$. Lists of unequal length contribute the identity. -/
+/-- The product $g_1^{k_1}\cdots g_r^{k_r}$. The product stops when either list runs out. -/
 def powProduct {G : Type*} [Group G] : List G → List ℤ → G
   | g :: gs, k :: ks => g ^ k * powProduct gs ks
   | _, _ => 1
