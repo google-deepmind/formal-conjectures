@@ -34,15 +34,13 @@ Notebook lists Problem 20.105 with no solution comment.
 - [Kou26] The Kourovka Notebook, 21st edition, 2026. arXiv:1401.0300. Problem 20.105.
 - A. O. Asar, *Locally nilpotent $p$-groups whose proper subgroups are hypercentral or
   nilpotent-by-Chernikov*, J. London Math. Soc. **61** (2000), 411--422.
+- [Kou26] The Kourovka Notebook, 21st edition, 2026. arXiv:1401.0300. Problem 16.5(a),
+  which asks the equivalent question for locally finite $p$-groups.
 -/
 
 @[expose] public section
 
-namespace PerfectLocallyNilpotentPGroups
-
-/-- A group is perfect if it equals its commutator subgroup. -/
-def IsPerfect (G : Type*) [Group G] : Prop :=
-  commutator G = ⊤
+namespace Kourovka.«20.105»
 
 /-- A group is locally nilpotent if every finitely generated subgroup is nilpotent. -/
 def IsLocallyNilpotent (G : Type*) [Group G] : Prop :=
@@ -67,8 +65,8 @@ def IsHypercentral (G : Type*) [Group G] : Prop :=
 
 /-- The trivial group is perfect. -/
 @[category test, AMS 20]
-theorem isPerfect_punit : IsPerfect PUnit :=
-  Subsingleton.elim _ _
+theorem isPerfect_punit : Group.IsPerfect PUnit :=
+  ⟨Subsingleton.elim _ _⟩
 
 /-- Every commutative group is locally nilpotent. -/
 @[category test, AMS 20]
@@ -114,12 +112,13 @@ theorem isHypercentral_of_commGroup (G : Type*) [CommGroup G] : IsHypercentral G
 
 
 /-- **Kourovka Notebook Problem 20.105.** Is there a perfect locally nilpotent $p$-group, for
-some prime $p$, whose proper subgroups are hypercentral? -/
+some prime $p$, whose proper subgroups are hypercentral? The group is required to be
+nontrivial, since the trivial group would otherwise answer the question positively. -/
 @[category research open, question, AMS 20]
 theorem kourovka_20_105 :
     ∃ (p : ℕ) (_ : p.Prime) (G : Type) (_ : Group G),
-      IsPerfect G ∧ IsLocallyNilpotent G ∧ IsPGroup p G ∧
+      Nontrivial G ∧ Group.IsPerfect G ∧ IsLocallyNilpotent G ∧ IsPGroup p G ∧
         ∀ H : Subgroup G, H ≠ ⊤ → IsHypercentral H := by
   sorry
 
-end PerfectLocallyNilpotentPGroups
+end Kourovka.«20.105»
