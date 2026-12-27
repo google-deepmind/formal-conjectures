@@ -117,8 +117,8 @@ and $n, m \ge 0$?
 The problem page states the conjecture for positive semidefinite matrices. We take $A, B$ positive
 definite, so that $\log A$ and $\log B$ are defined. Both sides are real, so we compare real parts.
 
-Yes. The preprint [Sa26] proves it for all $n, m$ and every dimension. The linked formal proof
-follows its argument, with a different positive measure in one step.
+Yes. The preprint [Sa26] proves it for all positive $n, m$ and every dimension. The linked formal
+proof follows its argument, with a different positive measure in one step.
 -/
 @[category research solved, question, AMS 15 47 81, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000084&version=1"]
