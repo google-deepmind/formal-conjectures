@@ -124,7 +124,8 @@ origin-symmetric set $K \subset \mathbb{R}^n$ whose integer lattice points span 
 satisfying
 $$c n \operatorname{vol}_n(K)^{1/n} |K \cap y^\perp \cap \mathbb{Z}^n| \le |K \cap \mathbb{Z}^n|$$
 for every nonzero vector $y \in \mathbb{R}^n$. -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://github.com/MelQiao/lean-proofs/blob/1b7cfd4655aa9a2085acbb5e8294e4ac29f39e22/Koldobsky/Solution/KoldobskyLower.lean#L133"]
 theorem koldobsky_discrete_slicing_lower_bound :
     ∃ c : ℝ, 0 < c ∧
       ∀ (n : ℕ), 2 ≤ n →
@@ -144,7 +145,8 @@ $K \cap \mathbb{Z}^n$ span $\mathbb{R}^n$, there exists a nonzero vector $y \in 
 such that
 $$|K \cap \mathbb{Z}^n| \le C n^3 (\log n)^2 \operatorname{vol}_n(K)^{1/n}
   |K \cap y^\perp \cap \mathbb{Z}^n|.$$ -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://github.com/MelQiao/lean-proofs/blob/1b7cfd4655aa9a2085acbb5e8294e4ac29f39e22/Koldobsky/Solution/KoldobskyUpper.lean#L1307"]
 theorem koldobsky_discrete_slicing_freyer_henk :
     ∃ C : ℝ, 0 < C ∧
       ∀ (n : ℕ), 2 ≤ n →
