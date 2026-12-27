@@ -79,10 +79,12 @@ theorem c1a_le_certified : C1a ≤ 161356128776814592 / 107374188298240081 := by
 
 def mem_Ico_c1a.answer : ℝ := 1.5028628
 
-/-- How can the best known upper bound $1.5028628587\ldots$ of [T2026] be improved?
+/-- What upper bound for $C_{1a}$ improves on the historical comparison threshold
+$1.5028628587\ldots$ from [T2026]?
 
-The step function published with [T2026] gives $1.50286285870\ldots$. The figure $1.502862$ in
-the table of the first reference is this value truncated, so it is not a known upper bound. -/
+The step function published with [T2026] gives $1.50286285870\ldots$, so this witness alone
+does not justify rounding down to $1.502862$. Both `c1a_le_certified` above and the stronger
+results in Tao's table give upper bounds strictly below $1.502862$. -/
 @[category research solved, question value, AMS 5 11 26,
   formal_proof using lean4 at
     "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000041&version=1"]
