@@ -32,6 +32,14 @@ namespace Kourovka.«21.72»
 /--
 A group is a *Tarski monster* if it is infinite, finitely generated, not cyclic, and all of its proper
 nontrivial subgroups are isomorphic to each other.
+
+The printed statement of Problem 21.72 asks for a finitely generated noncyclic group whose proper
+nontrivial subgroups are isomorphic to each other, without writing "infinite". Infinitude is
+included here because that is the intended reading: without it, the Klein four-group would be a
+finitely generated noncyclic group whose three proper nontrivial subgroups are all cyclic of order
+two, and normalized counting measure would make it amenable, giving an immediate affirmative
+answer to part (b) at exponent two. For part (a), torsion-freeness and noncyclicity already force
+the group to be infinite.
 -/
 def IsTarskiMonster (G : Type*) [Group G] : Prop :=
   Group.FG G ∧ Infinite G ∧ ¬ IsCyclic G ∧
