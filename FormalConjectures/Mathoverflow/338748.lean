@@ -47,9 +47,9 @@ def inversionCrossingNumber (p : ℕ) : ℕ :=
     (modularInverse p ij.1 < modularInverse p ij.2 ∧
       modularInverse p ij.2 < ij.1 ∧ ij.1 < ij.2)).card
 
-/-- For every prime $p>5$, is the crossing number of the modular inversion permutation of
-$\{1,\ldots,p-1\}$ not divisible by $p$? -/
-@[category research open, question, AMS 5 11]
+/-- Sun's conjecture: for every prime $p>5$, the crossing number of the modular inversion
+permutation of $\{1,\ldots,p-1\}$ is not divisible by $p$. -/
+@[category research open, AMS 5 11]
 theorem mathoverflow_338748 :
     ∀ p : ℕ, p.Prime → 5 < p → ¬ p ∣ inversionCrossingNumber p := by
   sorry
