@@ -63,8 +63,17 @@ group of left quotients $G = S^{-1}S$ exists and has exponential growth?
 
 The group of left quotients is expressed by an injective semigroup homomorphism $f : S \to G$
 such that every element of $G$ is $f(a)^{-1} f(b)$ for some $a, b \in S$.
+
+The answer is yes. A Lean proof constructs a finitely generated cancellative semigroup of
+subexponential growth whose group of left quotients has exponential growth, with every element of
+the group a left fraction from the semigroup
+([Nilradical, result record for Kourovka 10.12](https://nilradical.ai/results/kourovka-10-12/);
+pinned theorem
+[K1012.kourovka_10_12](https://github.com/alunik/kourovka-lean/blob/340752ade95cb80178f70ec1ad95d8204a9adef1)).
+The recorded checks report a clean build, a statement comparison, an axiom audit and kernel
+checks.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_10_12 :
     ∃ (S : Type) (_ : Semigroup S) (_ : IsCancelMul S) (X : Set S),
       X.Finite ∧ X.Nonempty ∧ Subsemigroup.closure X = ⊤ ∧
