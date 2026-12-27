@@ -35,14 +35,24 @@ We use the following standard meanings of the terms.
   subgroup.
 * An automorphism $\varphi$ is a nil-automorphism if for every $a \in G$ there is $n$ with
   $[a, {}_n \varphi] = 1$, where $[a, \varphi] = a^{-1} \varphi(a)$.
-* An automorphism $\varphi$ is stable on a $\varphi$-invariant subgroup $H$ if $H$ has a finite
-  series $H = H_0 \ge H_1 \ge \dots \ge H_n = 1$ of $\varphi$-invariant subgroups, normal in $H$,
-  such that $\varphi$ acts trivially on every factor $H_i / H_{i+1}$.
-* An automorphism $\varphi$ is locally stable if it is stable on every finitely generated
-  $\varphi$-invariant subgroup.
+* An automorphism $\varphi$ is stable on a $\varphi$-invariant subgroup $K$ if $K$ has an
+  ascending, possibly transfinite, series
+  $1 = H_0 \le H_1 \le \dots \le H_\alpha \le \dots \le H_\gamma = K$ of
+  $\varphi$-invariant subgroups, each normal in the next and with unions at limit ordinals,
+  such that
+  $\varphi$ acts trivially on every factor $H_{\alpha + 1} / H_\alpha$.
+* An automorphism $\varphi$ is locally stable if $G$ has a local system of $\varphi$-invariant
+  subgroups such that $\varphi$ is stable on each of its members. A local system is a family of
+  subgroups that covers $G$ and in which any two members are contained in a third.
+
+The last two definitions follow [Pl61], §1, pp. 100–101. Plotkin calls the variant in which all the
+series have finite length *local finite stability*; that is a different notion.
 
 *References:*
 - [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v51), Problem 2.5.
+- [Pl61] Plotkin, B. I.,
+  [*Locally stable groups of automorphisms*](https://www.mathnet.ru/eng/smj4718),
+  Sibirsk. Mat. Zh. 2 (1961), no. 1, 100–114.
 -/
 
 @[expose] public section
@@ -50,6 +60,8 @@ We use the following standard meanings of the terms.
 open scoped commutatorElement
 
 namespace Kourovka.«2.5»
+
+universe u
 
 variable {G : Type*} [Group G]
 
@@ -90,18 +102,28 @@ def autCommutator (φ : G ≃* G) (a : G) : ℕ → G
 def IsNilAutomorphism (φ : G ≃* G) : Prop :=
   ∀ a : G, ∃ n : ℕ, autCommutator φ a n = 1
 
-/-- The automorphism $\varphi$ is stable on the subgroup $H$: $H$ and all members of a finite
-descending series $H = S_0 \ge S_1 \ge \dots \ge S_n = 1$ are $\varphi$-invariant, each $S_i$ is
-normal in $H$, and $\varphi$ acts trivially on each factor $S_i / S_{i+1}$. -/
-def IsStableOn (φ : G ≃* G) (H : Subgroup G) : Prop :=
-  ∃ (n : ℕ) (S : ℕ → Subgroup G), S 0 = H ∧ S n = ⊥ ∧ Antitone S ∧
-    ∀ i, (∀ h ∈ H, ∀ x ∈ S i, h * x * h⁻¹ ∈ S i) ∧ (∀ x ∈ S i, φ x ∈ S i) ∧
-      ∀ x ∈ S i, x⁻¹ * φ x ∈ S (i + 1)
+/-- The automorphism $\varphi$ is stable on the subgroup $K$: there is an ascending, possibly
+transfinite, series $1 = S_0 \le S_1 \le \dots \le S_\gamma = K$ of $\varphi$-invariant subgroups,
+with unions at limit ordinals, such that each $S_\alpha$ is normal in $S_{\alpha + 1}$ and
+$\varphi$ acts
+trivially on each factor $S_{\alpha + 1} / S_\alpha$. -/
+def IsStableOn {G : Type u} [Group G] (φ : G ≃* G) (K : Subgroup G) : Prop :=
+  ∃ (γ : Ordinal.{u}) (S : Ordinal.{u} → Subgroup G), S 0 = ⊥ ∧ S γ = K ∧ Monotone S ∧
+    (∀ α ≤ γ, (S α).map φ.toMonoidHom = S α) ∧
+    (∀ α ≤ γ, Order.IsSuccLimit α → S α = ⨆ β : Set.Iio α, S β) ∧
+    ∀ α < γ, ((S α).subgroupOf (S (Order.succ α))).Normal ∧
+      ∀ x ∈ S (Order.succ α), x⁻¹ * φ x ∈ S α
 
-/-- The automorphism $\varphi$ is locally stable if it is stable on every finitely generated
-$\varphi$-invariant subgroup. -/
+/-- A local system of a group: a family of subgroups that covers the group and in which any two
+members are contained in a third. -/
+def IsLocalSystem (L : Set (Subgroup G)) : Prop :=
+  (∀ g : G, ∃ K ∈ L, g ∈ K) ∧ DirectedOn (· ≤ ·) L
+
+/-- The automorphism $\varphi$ is locally stable (in the sense of Plotkin) if the group has a local
+system of $\varphi$-invariant subgroups on each of which $\varphi$ is stable. -/
 def IsLocallyStable (φ : G ≃* G) : Prop :=
-  ∀ H : Subgroup G, H.FG → (∀ h ∈ H, φ h ∈ H) → IsStableOn φ H
+  ∃ L : Set (Subgroup G), IsLocalSystem L ∧
+    ∀ K ∈ L, K.map φ.toMonoidHom = K ∧ IsStableOn φ K
 
 /--
 Can an $NR$-group have a nil-automorphism that is not locally stable?
@@ -142,22 +164,52 @@ theorem isNilAutomorphism_refl : IsNilAutomorphism (MulEquiv.refl G) := by
 /-- The identity automorphism is locally stable. -/
 @[category test, AMS 20]
 theorem isLocallyStable_refl : IsLocallyStable (MulEquiv.refl G) := by
-  intro H _ _
-  refine ⟨1, fun i => if i = 0 then H else ⊥, rfl, rfl, ?_, ?_⟩
-  · intro i j hij
-    by_cases hj : j = 0
-    · simp [hj, show i = 0 by omega]
-    · simp [hj]
-  · intro i
-    by_cases hi : i = 0
-    · subst hi
-      simp only [↓reduceIte, Nat.zero_add, one_ne_zero, MulEquiv.refl_apply, inv_mul_cancel]
-      exact ⟨fun h hh x hx => H.mul_mem (H.mul_mem hh hx) (H.inv_mem hh), fun x hx => hx,
-        fun _ _ => Subgroup.one_mem _⟩
-    · simp only [hi, ↓reduceIte, add_eq_zero, one_ne_zero, and_false, Subgroup.mem_bot,
-        MulEquiv.refl_apply]
-      refine ⟨fun h _ x hx => ?_, fun x hx => hx, fun x hx => ?_⟩
-      · simp [hx]
-      · simp [hx]
+  have hmap (K : Subgroup G) : K.map (MulEquiv.refl G).toMonoidHom = K := K.map_id
+  refine ⟨{⊤}, ⟨fun g => ⟨⊤, rfl, trivial⟩, directedOn_singleton _⟩, ?_⟩
+  rintro K rfl
+  refine ⟨hmap _, 1, fun α => if α = 0 then ⊥ else ⊤, by simp, by simp, ?_,
+    fun _ _ => hmap _, ?_, ?_⟩
+  · intro α β hαβ
+    by_cases hα : α = 0
+    · simp [hα]
+    · simp [hα, (pos_iff_ne_zero.2 hα |>.trans_le hαβ).ne']
+  · intro α hα hlim
+    exact absurd hα (by simpa using hlim.succ_lt hlim.bot_lt)
+  · intro α hα
+    obtain rfl := Order.lt_one_iff.1 hα
+    refine ⟨?_, fun x _ => by simp⟩
+    simp only [↓reduceIte, Subgroup.bot_subgroupOf]
+    infer_instance
+
+/-- A locally stable automorphism is a nil-automorphism. The question asks about the converse in
+$NR$-groups. -/
+@[category test, AMS 20]
+theorem IsLocallyStable.isNilAutomorphism {φ : G ≃* G} (h : IsLocallyStable φ) :
+    IsNilAutomorphism φ := by
+  have hshift (a : G) (n : ℕ) : autCommutator φ (a⁻¹ * φ a) n = autCommutator φ a (n + 1) := by
+    induction n with
+    | zero => rfl
+    | succ n ih => rw [autCommutator, ih, ← autCommutator]
+  intro a
+  obtain ⟨L, ⟨hcov, -⟩, hL⟩ := h
+  obtain ⟨K, hK, ha⟩ := hcov a
+  obtain ⟨-, γ, S, h0, rfl, hmono, -, hlim, hstep⟩ := hL K hK
+  suffices H : ∀ α ≤ γ, ∀ x ∈ S α, ∃ n, autCommutator φ x n = 1 from H γ le_rfl a ha
+  intro α
+  induction α using Ordinal.limitRecOn with
+  | zero => exact fun _ x hx => ⟨0, by simpa [h0, autCommutator] using hx⟩
+  | add_one α ih =>
+    intro hα x hx
+    rw [← Order.succ_eq_add_one] at hα hx
+    have hlt := Order.succ_le_iff.1 hα
+    obtain ⟨n, hn⟩ := ih hlt.le _ ((hstep α hlt).2 x hx)
+    exact ⟨n + 1, by rw [← hshift, hn]⟩
+  | limit α hl ih =>
+    intro hα x hx
+    have : Nonempty (Set.Iio α) := ⟨⟨0, hl.bot_lt⟩⟩
+    rw [hlim α hα hl, Subgroup.mem_iSup_of_directed
+      (Monotone.directed_le (f := fun β : Set.Iio α => S β) fun _ _ hβ => hmono hβ)] at hx
+    obtain ⟨β, hβ⟩ := hx
+    exact ih β β.2 (β.2.le.trans hα) x hβ
 
 end Kourovka.«2.5»
