@@ -22,7 +22,7 @@ public import FormalConjecturesUtil
 
 A probable prime to base $2$ is an integer $p>1$ such that
 $$2^{p-1}\equiv 1\pmod p.$$
-These are the primes together with the Fermat pseudoprimes to base $2$.
+These are the odd primes together with the Fermat pseudoprimes to base $2$.
 Are there infinitely many twin probable primes to base $2$, that is, infinitely many $p$ such that
 both $p$ and $p+2$ are probable primes to base $2$?
 
