@@ -55,8 +55,13 @@ def iaAutomorphisms (F : Type*) [Group F] : Subgroup (MulAut F) where
 /--
 Let $F$ be an infinitely generated free group. Is there an IA-automorphism of $F$ whose normal
 closure in $\operatorname{Aut}(F)$ is the group of all IA-automorphisms of $F$?
+
+The answer is affirmative for every infinite rank. Nilradical's [solution and recorded
+verification](https://nilradical.ai/results/kourovka-16-91/) proves that some IA-automorphism
+normally generates the group of all IA-automorphisms; its pinned Lean theorem uses the same
+pointwise abelianization condition.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_16_91 :
     ∀ (X : Type) (_ : Infinite X),
       ∃ φ : MulAut (FreeGroup X), IsIAAutomorphism φ ∧
