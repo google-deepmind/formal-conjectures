@@ -27,18 +27,9 @@ by V. V. Bludov, J. R. J. Groves
 
 @[expose] public section
 
-namespace Kourovka.«17.30»
+open Group
 
-/--
-The group $G$ has a subnormal series of length $n$ with nilpotent factors:
-$1 = S_0 \trianglelefteq S_1 \trianglelefteq \cdots \trianglelefteq S_n = G$.
--/
-def HasNilpotentSeries (G : Type*) [Group G] (n : ℕ) : Prop :=
-  ∃ S : Fin (n + 1) → Subgroup G,
-    S 0 = ⊥ ∧ S (Fin.last n) = ⊤ ∧
-      ∀ i : Fin n, S i.castSucc ≤ S i.succ ∧
-        ∃ _ : ((S i.castSucc).subgroupOf (S i.succ)).Normal,
-          Group.IsNilpotent ((S i.succ) ⧸ (S i.castSucc).subgroupOf (S i.succ))
+namespace Kourovka.«17.30»
 
 /--
 Is there a constant $\ell$ such that every finitely presented soluble group has a subgroup of
