@@ -67,7 +67,57 @@ $f(n,m)-f(n,n) \gg n\log n/\log\log n$ for a suitable $m=m(n)$ and all large $n$
 theorem erdos_711.parts.ii : ∀ B : ℕ, ∀ᶠ n in atTop,
     ∃ m Lm Ln : ℕ, IsMinimalIntervalLength n m Lm ∧
       IsMinimalIntervalLength n n Ln ∧ B ≤ Lm - Ln := by
-  sorry
+  intro B
+  filter_upwards [eventually_ge_atTop (60 * (2 * B + 120))] with n hn
+  have ex (m : ℕ) : ∃ l, IsMinimalIntervalLength n m l := by
+    let s := {l | HasDivisibleDistinctTuple n m l}
+    refine ⟨_, Nat.sInf_mem (s := s) ?_, fun _ => Nat.sInf_le (s := s)⟩
+    refine ⟨n * (m + 1) + 1, fun i => (i.val + 1) * (m + 1), ?_, fun i => ?_⟩
+    · exact fun i j e => Fin.ext (Nat.succ.inj (Nat.eq_of_mul_eq_mul_right (by omega) e))
+    · exact ⟨by nlinarith, by nlinarith [i.isLt], dvd_mul_right _ _⟩
+  obtain ⟨l, hl⟩ := ex n
+  obtain ⟨k, hk⟩ := ex (4 * n)
+  by_cases h : B ≤ k - l
+  · exact ⟨_, _, _, hk, hl, h⟩
+  -- For i ≤ n/2 halve the multiple of 2i above 4n. For larger i use 2i itself.
+  obtain ⟨a, ha, H⟩ := hk.1
+  have step (i : Fin n) : ∃ x, (n < x ∧ x < n + (n + k / 2 + 1) ∧ i.val + 1 ∣ x) ∧
+      (x = 2 * (i.val + 1) ∨ ∃ j : Fin n, j.val = 2 * i.val + 1 ∧ a j = 2 * x) := by
+    by_cases hi : 2 * (i.val + 1) ≤ n
+    · let j : Fin n := ⟨2 * i.val + 1, by omega⟩
+      obtain ⟨h₁, h₂, h₃⟩ := H j
+      rw [show j.val + 1 = 2 * (i.val + 1) by simp [j, mul_add, add_assoc]] at h₃
+      have he := dvd_trans (dvd_mul_right 2 _) h₃
+      exact ⟨a j / 2, ⟨by omega, by omega, (Nat.dvd_div_iff_mul_dvd he).2 h₃⟩,
+        Or.inr ⟨j, rfl, (Nat.mul_div_cancel' he).symm⟩⟩
+    exact ⟨_, ⟨by omega, by omega, dvd_mul_left _ 2⟩, Or.inl rfl⟩
+  choose f hf hg using step
+  have bound := hl.2 _ ⟨f, by grind [Function.Injective], hf⟩
+  -- If both gaps are small, dividing by d sends six distinct multiples into five values.
+  let d := n / 60
+  obtain ⟨r, hr⟩ := ex (2604 * d)
+  refine ⟨_, _, _, hr, hl, le_of_not_gt fun small => ?_⟩
+  obtain ⟨g, hginj, G⟩ := hr.1
+  let S : Finset ℕ := {42, 48, 49, 54, 55, 60}
+  let T : Finset ℕ := {2640, 2646, 2688, 2695, 2700}
+  have check : ∀ i ∈ S, 1 ≤ i ∧ i ≤ 60 ∧
+      ∀ z ∈ Finset.Ioc 2604 2725, i ∣ z → z ∈ T := by decide +kernel
+  have hd : 0 < d := by omega
+  have map (i : ↥S) : ∃ z : ↥T, ∃ j : Fin n, j.val + 1 = d * i.val ∧ g j = d * z.val := by
+    obtain ⟨h₁, h₂, h₃⟩ := check _ i.property
+    have lo := Nat.mul_le_mul_left d h₁
+    have hi := Nat.mul_le_mul_left d h₂
+    let j : Fin n := ⟨d * i.val - 1, by omega⟩
+    have e : j.val + 1 = d * i.val := Nat.sub_add_cancel (by omega)
+    obtain ⟨u, v, t, ht⟩ := G j
+    rw [e, mul_assoc] at ht
+    rw [ht, mul_comm 2604] at u v
+    refine ⟨⟨_, h₃ _ (Finset.mem_Ioc.mpr ⟨Nat.lt_of_mul_lt_mul_left u,
+      Nat.le_of_mul_le_mul_left (by omega) hd⟩) (dvd_mul_right _ _)⟩, j, e, ht⟩
+  choose p j hj hp using map
+  apply (show T.card < S.card by decide).not_ge
+  refine Finset.card_le_card_of_injective (f := p) fun x y hxy => Subtype.ext ?_
+  exact Nat.eq_of_mul_eq_mul_left hd (by grind [Function.Injective])
 
 -- TODO: Formalize the Erdős–Pomerance bounds and van Doorn's stronger quantitative theorem.
 
