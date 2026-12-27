@@ -80,6 +80,8 @@ $\mathbb{Z}[\sqrt{2}]$ arithmetic and embedded into `EuclideanSpace ℝ (Fin 11)
 See [BK26] and [Su26]. -/
 @[category research solved, AMS 5 52,
   formal_proof using lean4 at
+    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/Kissing.lean#L73",
+  formal_proof using lean4 at
     "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000096&version=1"]
 theorem kissing_11_ge_604 : IsKissingConfig 11 604 := by
   sorry
@@ -89,6 +91,8 @@ configuration of $1146$ unit vectors in $\mathbb{R}^{13}$ obtained from the Pack
 rational spherical code (improving on the $1130$-point rational code; the best general bound
 in dimension 13 is $1154$). See [Ma26] and [Su26]. -/
 @[category research solved, AMS 5 52,
+  formal_proof using lean4 at
+    "https://github.com/mariyaholic/lean-fc-proofs/blob/9a643f2b87f370281c84333e764d6b6edcaa968b/lean/fc-bridges/FcBridges/Kissing.lean#L127",
   formal_proof using lean4 at
     "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000096&version=1"]
 theorem kissing_13_ge_1146 : IsKissingConfig 13 1146 := by
