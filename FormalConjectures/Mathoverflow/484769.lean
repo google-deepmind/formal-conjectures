@@ -55,20 +55,22 @@ noncomputable def W (a b : ℕ) : ℤ[X] :=
   derivative (f a) * f b - derivative (f b) * f a
 
 /-- Are there infinitely many pairs of positive integers $(a,b)$ such that $a+b$ is not prime,
-$\gcd(a,b)=1$, the Wronskian is nonzero, and $f_a+f_b=f_{a+b}$? -/
+$\gcd(a,b)=1$, the Wronskian $W(a,b)=f_a'f_b-f_b'f_a$ is nonzero at $x=2$, and
+$f_a+f_b=f_{a+b}$? This is the condition used by the source, which writes $a'=f_a'(2)$ and
+$b'=f_b'(2)$ in $W(a,b)=a'b-b'a$. -/
 @[category research open, question, AMS 11]
 theorem mathoverflow_484769 :
     {t : ℕ × ℕ | 0 < t.1 ∧ 0 < t.2 ∧ ¬ (t.1 + t.2).Prime ∧
-      Nat.Coprime t.1 t.2 ∧ W t.1 t.2 ≠ 0 ∧
+      Nat.Coprime t.1 t.2 ∧ (W t.1 t.2).eval 2 ≠ 0 ∧
       f t.1 + f t.2 = f (t.1 + t.2)}.Infinite := by
   sorry
 
-/-- The variant in which the Wronskian is required to be nonzero at $x=2$, where the source
-evaluates the derivatives to obtain its numerical inequality. -/
+/-- A weaker variant in which the Wronskian polynomial $W(a,b)$ is only required to be nonzero
+as a polynomial, rather than nonzero at $x=2$. -/
 @[category research open, question, AMS 11]
-theorem mathoverflow_484769.variants.evaluated :
+theorem mathoverflow_484769.variants.polynomial_nonzero :
     {t : ℕ × ℕ | 0 < t.1 ∧ 0 < t.2 ∧ ¬ (t.1 + t.2).Prime ∧
-      Nat.Coprime t.1 t.2 ∧ (W t.1 t.2).eval 2 ≠ 0 ∧
+      Nat.Coprime t.1 t.2 ∧ W t.1 t.2 ≠ 0 ∧
       f t.1 + f t.2 = f (t.1 + t.2)}.Infinite := by
   sorry
 
