@@ -97,7 +97,8 @@ theorem sands_sauer_woodrow.variants.two_colours {V : Type} [Fintype V] [Nonempt
 /-- **Shen's theorem.** For any number of colours, if a finite tournament has neither a rainbow
 directed triangle nor a rainbow transitive triangle, some vertex reaches every other vertex by a
 monochromatic directed path [Sh88]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000168"]
 theorem sands_sauer_woodrow.variants.shen {V : Type} [Fintype V] [Nonempty V] (G : Digraph V)
     (c : V → V → C) (hG : G.IsTournament) (hcyc : ¬ HasRainbowTriangle G c)
     (htrans : ¬ ∃ x y z, G.Adj x y ∧ G.Adj y z ∧ G.Adj x z ∧ c x y ≠ c y z ∧ c y z ≠ c x z ∧
