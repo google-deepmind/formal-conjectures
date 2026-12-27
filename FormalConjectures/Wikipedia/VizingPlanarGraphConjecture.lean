@@ -29,9 +29,11 @@ that every finite planar graph with $\Delta(G) \ge 6$ is of Class 1.
 Sanders and Zhao (2001) and independently Zhang (2000) proved the $\Delta = 7$ case, leaving
 $\Delta = 6$ as the sole open case of Vizing's planar graph conjecture.
 
-Planarity is formalized via `SimpleGraph.IsPlanar` (existence of a planar straight-line drawing,
-equivalent for finite graphs to topological planarity and excluded-minor planarity by Fáry's and
-Wagner's theorems).
+Planarity is formalized via `SimpleGraph.IsStraightLinePlanar` (existence of a planar
+straight-line drawing, equivalent for finite graphs to topological planarity and
+excluded-minor planarity by Fáry's and Wagner's theorems). The name
+`SimpleGraph.IsPlanar` is left free for the Euler-genus definition of planarity, so that
+this file and the Negami conjecture can share one such declaration.
 
 *References:*
 * [Vi65] V. G. Vizing, *Critical graphs with given chromatic class* (in Russian),
@@ -61,7 +63,7 @@ $6$-edge-coloring.
 theorem vizing_planar_graph_conjecture
     {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj]
-    (hplanar : G.IsPlanar) (hdeg : G.maxDegree = 6) :
+    (hplanar : G.IsStraightLinePlanar) (hdeg : G.maxDegree = 6) :
     G.EdgeColorable 6 := by
   sorry
 
@@ -77,7 +79,7 @@ case.)
 theorem vizing_planar_graph_conjecture.variants.ge_six
     {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj]
-    (hplanar : G.IsPlanar) (hdeg : 6 ≤ G.maxDegree) :
+    (hplanar : G.IsStraightLinePlanar) (hdeg : 6 ≤ G.maxDegree) :
     G.EdgeColorable G.maxDegree := by
   sorry
 
@@ -87,10 +89,10 @@ The triangle $K_3$ is a planar graph with maximum degree $2$ that is not $2$-edg
 -/
 @[category test, AMS 5]
 theorem triangle_planar_class_two :
-    (⊤ : SimpleGraph (Fin 3)).IsPlanar ∧
+    (⊤ : SimpleGraph (Fin 3)).IsStraightLinePlanar ∧
     (⊤ : SimpleGraph (Fin 3)).maxDegree = 2 ∧
     ¬ (⊤ : SimpleGraph (Fin 3)).EdgeColorable 2 := by
-  refine ⟨SimpleGraph.isPlanar_top_fin3, by decide, ?_⟩
+  refine ⟨SimpleGraph.isStraightLinePlanar_top_fin3, by decide, ?_⟩
   rintro ⟨c, hc⟩
   let e01 : (⊤ : SimpleGraph (Fin 3)).edgeSet := ⟨s(0, 1), by decide⟩
   let e12 : (⊤ : SimpleGraph (Fin 3)).edgeSet := ⟨s(1, 2), by decide⟩

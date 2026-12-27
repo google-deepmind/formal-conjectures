@@ -27,8 +27,16 @@ public import Mathlib.Tactic.Linarith
 # Planar simple graphs via straight-line drawings
 
 This file defines planar straight-line drawings (`SimpleGraph.IsPlanarStraightLineDrawing`) and
-planarity (`SimpleGraph.IsPlanar`) for simple graphs. By Fáry's theorem, for finite graphs this
-agrees with topological planarity and with Kuratowski/Wagner excluded-minor planarity.
+straight-line planarity (`SimpleGraph.IsStraightLinePlanar`) for simple graphs. By Fáry's
+theorem, for finite graphs this agrees with topological planarity and with Kuratowski/Wagner
+excluded-minor planarity. The declaration is named `IsStraightLinePlanar`, rather than
+`IsPlanar`, so that the name `SimpleGraph.IsPlanar` remains available for a definition of
+planarity through Euler genus.
+
+*References:*
+- K. Fáry, *On straight-line representation of planar graphs*, Acta Sci. Math. **11** (1948),
+  229–233.
+- [Wikipedia, Fáry's theorem](https://en.wikipedia.org/wiki/F%C3%A1ry%27s_theorem)
 -/
 
 open Set EuclideanGeometry
@@ -55,7 +63,7 @@ def IsPlanarStraightLineDrawing (G : SimpleGraph V) (f : V → ℝ²) : Prop :=
 A graph is *planar* if it has a planar straight-line drawing. By Fáry's theorem this agrees with
 the usual topological definition of planarity for finite graphs.
 -/
-def IsPlanar (G : SimpleGraph V) : Prop :=
+def IsStraightLinePlanar (G : SimpleGraph V) : Prop :=
   ∃ f : V → ℝ², G.IsPlanarStraightLineDrawing f
 
 /-- The coordinates of a point of a segment are the corresponding convex combinations of the
@@ -96,7 +104,7 @@ theorem isPlanarStraightLineDrawing_top_fin3 :
         | (refine ⟨2, by decide, ?_⟩; ext i; fin_cases i <;> simp <;> linarith)
 
 /-- $K_3$ is planar. -/
-theorem isPlanar_top_fin3 : (⊤ : SimpleGraph (Fin 3)).IsPlanar :=
+theorem isStraightLinePlanar_top_fin3 : (⊤ : SimpleGraph (Fin 3)).IsStraightLinePlanar :=
   ⟨_, isPlanarStraightLineDrawing_top_fin3⟩
 
 end SimpleGraph
