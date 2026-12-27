@@ -43,8 +43,10 @@ def P (k : ℚ) : ℚ :=
 
 /-- The series
 $\sum_{k=1}^\infty\frac{256^kP(k)\left(64H_{2k-1}^{(6)}-65H_{k-1}^{(6)}\right)}
-{k^7\binom{2k}k^7}$ converges to $\frac{31\pi^{10}}{3780}$. -/
-@[category research open, AMS 11 33]
+{k^7\binom{2k}k^7}$ converges to $\frac{31\pi^{10}}{3780}$.
+See the [merged Lean proof](https://github.com/lefttosolve2/open-math-agents/pull/142325)
+at Left to Solve. -/
+@[category research solved, AMS 11 33]
 theorem mathoverflow_486518 :
     HasSum (fun j : ℕ =>
       let k := j + 1
