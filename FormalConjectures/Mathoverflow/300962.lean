@@ -20,7 +20,7 @@ public import FormalConjecturesUtil
 /-!
 # Mathoverflow 300962: Integers as two triangular numbers and two powers of $5$
 
-Let $T_a=a(a+1)/2$ for $a\in\mathbb{N}=\{0,1,2,\ldots\}$. Zhi-Wei Sun asked whether every
+Let $T_a=a(a+1)/2$ for $a\in\mathbb{N}=\{0,1,2,\ldots\}$. Zhi-Wei Sun conjectured that every
 integer $n>1$ is the sum of two triangular numbers and two powers of $5$. The OEIS records
 that this has been verified for all $n$ from $2$ to $10^{10}$.
 
@@ -34,9 +34,9 @@ that this has been verified for all $n$ from $2$ to $10^{10}$.
 
 namespace Mathoverflow300962
 
-/-- Is every integer $n>1$ equal to $T_a+T_b+5^c+5^d$ for some nonnegative integers
-$a,b,c,d$? -/
-@[category research open, question, AMS 11]
+/-- Sun's conjecture: every integer $n>1$ is equal to $T_a+T_b+5^c+5^d$ for some nonnegative
+integers $a,b,c,d$. -/
+@[category research open, AMS 11]
 theorem mathoverflow_300962 :
     ∀ n : ℕ, 1 < n → ∃ a b c d : ℕ,
       n = a * (a + 1) / 2 + b * (b + 1) / 2 + 5 ^ c + 5 ^ d := by
