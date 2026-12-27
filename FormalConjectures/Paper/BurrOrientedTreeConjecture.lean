@@ -71,11 +71,14 @@ theorem burr_oriented_tree_conjecture :
 /--
 **Burr (1980): chromatic number at least `(k - 1)²` suffices.**
 
+For every $k \ge 3$, every finite loopless directed graph whose underlying undirected graph has
+chromatic number at least $(k - 1)^2$ contains every oriented tree on $k$ vertices as a subgraph.
+
 *Reference:* [Bu80].
 -/
 @[category research solved, AMS 5]
 theorem burr_oriented_tree_conjecture.variants.burr_quadratic :
-    ∀ (k : ℕ), 2 ≤ k →
+    ∀ (k : ℕ), 3 ≤ k →
       ∀ {W : Type} [Fintype W] [DecidableEq W] (T : Digraph W) [DecidableRel T.Adj],
         Fintype.card W = k → IsOrientedTree T →
         ∀ {V : Type} [Fintype V] [DecidableEq V] (G : Digraph V) [DecidableRel G.Adj],
