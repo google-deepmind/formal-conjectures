@@ -16,22 +16,20 @@ limitations under the License.
 module
 
 public import Mathlib
+public import FormalConjecturesForMathlib.GroupTheory.LocallyFinite
 
 @[expose] public section
 
 /-!
-# Locally finite and hypercentral groups
+# Hypercentral groups
 
-This file defines locally finite groups (`IsLocallyFiniteGroup`), the transfinite upper central
-series (`upperCentralSeriesOrd`), and hypercentral groups (`IsHypercentral`).
+This file defines the transfinite upper central series (`upperCentralSeriesOrd`) and hypercentral
+groups (`IsHypercentral`). Locally finite groups (`IsLocallyFiniteGroup`) are defined in
+`FormalConjecturesForMathlib.GroupTheory.LocallyFinite`, which this file imports.
 
 *References:*
 - [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v52)
 -/
-
-/-- A group is *locally finite* if every finitely generated subgroup is finite. -/
-def IsLocallyFiniteGroup (G : Type*) [Group G] : Prop :=
-  ∀ H : Subgroup G, H.FG → Finite H
 
 /-- The transfinite upper central series, including unions at limit ordinals. -/
 noncomputable def upperCentralSeriesOrd (G : Type*) [Group G] (o : Ordinal) :
