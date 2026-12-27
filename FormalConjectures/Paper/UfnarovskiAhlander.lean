@@ -27,6 +27,7 @@ public import FormalConjecturesUtil
 * [B. Emmons, X. Xiao, The Arithmetic Partial Derivative, arXiv:2201.12453](https://arxiv.org/abs/2201.12453)
 
 The arithmetic derivative of $n$ is $D(n) = \sum_{p \mid n} v_p(n) \cdot n / p$.
+Conjecture 1 of Ufnarovski–Åhlander (infinitely many composites reach 0) is `conjecture1_ufnarovski`.
 Conjecture 2 of Ufnarovski–Åhlander says that for every $n \ge 1$ either some iterate $D^k(n)$
 is $0$, or the iterates tend to $\infty$, or $n = p^p$ for a prime $p$. This is false: for
 $n = 1647082 = 2 \cdot 823541$ we have $D(n) = 2 + 823541 = 823543 = 7^7$, and $7^7$ is a
@@ -113,5 +114,19 @@ theorem conjecture1_modified :
       let B := Tendsto (fun k => arithDeriv^[k] n) atTop atTop
       (A ∧ ¬ B) ∨ (¬ A ∧ B) := by
   sorry
+
+/-! ## Conjecture 1 (Ufnarovski–Åhlander 2003), same arithmetic derivative -/
+
+/-- Conjecture 1 (Ufnarovski–Åhlander 2003): infinitely many composite $n$ have some iterate
+of the arithmetic derivative equal to $0$. -/
+@[category research open, AMS 11]
+theorem conjecture1_ufnarovski :
+    {n : ℕ | 1 < n ∧ ¬ n.Prime ∧ ∃ k, arithDeriv^[k] n = 0}.Infinite := by
+  sorry
+
+/-- Sanity check: $0$ is absorbing, so $0^{(k)} = 0$ for all $k$. -/
+@[category test, AMS 11]
+theorem arithDeriv_iterate_zero (k : ℕ) : arithDeriv^[k] 0 = 0 :=
+  Function.iterate_fixed (by simp [arithDeriv]) k
 
 end UfnarovskiAhlander
