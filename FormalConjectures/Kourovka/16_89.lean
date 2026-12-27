@@ -30,14 +30,6 @@ by V. Tolstykh
 
 namespace Kourovka.«16.89»
 
-/-- A group $G$ has *finite width* if for every generating set $X$ there is a bound $n$ such that
-every element of $G$ is a product of at most $n$ elements of $X \cup X^{-1}$. The bound may depend
-on $X$. This is the definition given in Problem 16.88. -/
-def HasFiniteWidth (G : Type*) [Group G] : Prop :=
-  ∀ X : Set G, Subgroup.closure X = ⊤ →
-    ∃ n : ℕ, ∀ g : G, ∃ l : List G,
-      l.length ≤ n ∧ (∀ x ∈ l, x ∈ X ∨ x⁻¹ ∈ X) ∧ l.prod = g
-
 /--
 (G. M. Bergman). Is it true that the automorphism group of every infinitely generated free group
 has finite width?
@@ -45,10 +37,18 @@ has finite width?
 The answer is affirmative for countably generated free groups. Every free group is isomorphic to
 $\operatorname{FreeGroup}(X)$ for some set $X$, and it is infinitely generated exactly when $X$
 is infinite.
+
+The answer is affirmative. Nilradical's pinned theorem
+[`Bergman.kourovka_16_89`](https://github.com/alunik/kourovka-lean/blob/7aadd605c7b65bc4c4adf8860caf630a09271a82/Kourovka/Problem1689/Bergman.lean#L70-L74)
+applies to every infinite basis: it gives the same bound for each generating set and allows exactly
+the same signed factors as finite width. Its [verification
+record](https://github.com/alunik/kourovka-lean/blob/72f877756308a0d2fb1ab6e1ea42ac1728ef12be/Kourovka/Problem1689/verification.json)
+reports a successful replay with the standard Lean axioms. [Nilradical
+result](https://nilradical.ai/results/kourovka-16-89/).
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_16_89 :
-    ∀ (X : Type) [Infinite X], HasFiniteWidth (MulAut (FreeGroup X)) := by
+    ∀ (X : Type) [Infinite X], FiniteWidth.HasFiniteGroupWidth (MulAut (FreeGroup X)) := by
   sorry
 
 /-- The whole group, taken as a generating set, expresses every element as a word of length one. -/
