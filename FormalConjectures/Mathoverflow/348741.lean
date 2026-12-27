@@ -89,8 +89,13 @@ theorem mathoverflow_348741.variants.ratioThree :
 
 /-- Conjecture 3:
 $\lim_{N\to\infty}\frac{\sum_{p\le N,\ p\equiv 1\pmod 3}c_p}
-{\sum_{p\le N,\ p\equiv 1\pmod 3}b_p}=1+\frac{\sqrt3}{2}$. -/
-@[category research open, AMS 11]
+{\sum_{p\le N,\ p\equiv 1\pmod 3}b_p}=1+\frac{\sqrt3}{2}$.
+This follows from Coleman's prime-ideal equidistribution, quoted as Lemma 2 by
+[Elsholtz and Harman](https://www.math.tugraz.at/~elsholtz/WWW/papers/papers51elsholtz-harmanglynrev10.pdf#page=12),
+together with Theorem 3 of the same paper. Equidistribution modulo $3$ and symmetry
+give each normalized first-coordinate sum half of the sum of both ordered coordinates;
+Theorem 3 gives the ordered ratio $1+\sqrt3$. -/
+@[category research solved, AMS 11]
 theorem mathoverflow_348741.variants.limitThree :
     Tendsto (fun N : ℕ =>
       (∑ p ∈ primes 3 N, ((normalizedThree p).1 : ℝ)) /
@@ -121,8 +126,13 @@ theorem mathoverflow_348741.variants.ratioFour :
 
 /-- Conjecture 6:
 $\lim_{N\to\infty}\frac{\sum_{p\le N,\ p\equiv 1\pmod 4}u_p}
-{\sum_{p\le N,\ p\equiv 1\pmod 4}y_p}=1+\frac{\sqrt2}{2}$. -/
-@[category research open, AMS 11]
+{\sum_{p\le N,\ p\equiv 1\pmod 4}y_p}=1+\frac{\sqrt2}{2}$.
+This follows from Coleman's prime-ideal equidistribution, quoted as Lemma 2 by
+[Elsholtz and Harman](https://www.math.tugraz.at/~elsholtz/WWW/papers/papers51elsholtz-harmanglynrev10.pdf#page=12),
+together with Theorem 1 of the same paper. Equidistribution modulo $4$ and symmetry
+give each normalized first-coordinate sum half of the sum of both ordered coordinates;
+Theorem 1 gives the ordered ratio $1+\sqrt2$. -/
+@[category research solved, AMS 11]
 theorem mathoverflow_348741.variants.limitFour :
     Tendsto (fun N : ℕ =>
       (∑ p ∈ primes 4 N, ((normalizedFour p).1 : ℝ)) /
