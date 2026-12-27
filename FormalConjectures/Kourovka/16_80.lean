@@ -30,10 +30,6 @@ by N. S. Romanovskii
 
 namespace Kourovka.«16.80»
 
-/-- A group is torsion-free if its identity is its only element of finite order. -/
-def IsTorsionFreeGroup (G : Type*) [Group G] : Prop :=
-  ∀ g : G, IsOfFinOrder g → g = 1
-
 /-- The quotient of the free product of the groups $A_i$ obtained by imposing the relations
 $r_j = 1$. -/
 abbrev QuotientByRelations {n m : ℕ} (A : Fin n → Type) [∀ i, Group (A i)]
@@ -44,11 +40,16 @@ abbrev QuotientByRelations {n m : ℕ} (A : Fin n → Type) [∀ i, Group (A i)]
 Suppose that a group $G$ is obtained from the free product of torsion-free groups
 $A_1, \ldots, A_n$ by imposing $m$ additional relations, where $m < n$. Is it true that the free
 product of some $n - m$ of the $A_i$ embeds into $G$?
+
+The Kourovka Notebook leaves the embedding map unspecified. This formalization uses the
+arbitrary-embedding reading: it asks whether there exists any injective homomorphism from the free
+product of the selected torsion-free groups into $G$, without requiring that this homomorphism be
+induced by the quotient map.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_16_80 :
     ∀ (n m : ℕ) (A : Fin n → Type) (_ : ∀ i, Group (A i)),
-      m < n → (∀ i, IsTorsionFreeGroup (A i)) →
+      m < n → (∀ i, IsMulTorsionFree (A i)) →
       ∀ r : Fin m → Monoid.CoprodI A,
         ∃ S : Finset (Fin n), S.card = n - m ∧
           ∃ f : Monoid.CoprodI (fun i : S => A i) →* QuotientByRelations A r,
