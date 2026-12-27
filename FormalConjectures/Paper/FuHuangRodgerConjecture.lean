@@ -50,27 +50,6 @@ namespace FuHuangRodgerConjecture
 
 variable {V : Type*}
 
-/-- A finite graph is $k$-regular when every vertex has degree $k$. -/
-def IsKRegular [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ) : Prop :=
-  G.IsRegularOfDegree k
-
-/-- The girth of `G` is the length of a shortest cycle. Mathlib's `SimpleGraph.girth`
-returns $0$ when `G` is acyclic. -/
-noncomputable def Girth {α : Type*} (G : SimpleGraph α) : ℕ :=
-  G.girth
-
-/-- A $(k,g)$-graph is a finite $k$-regular graph of girth $g$. The hypothesis
-$3 \le g$ excludes the junk value $0$ of Mathlib's girth on acyclic graphs. -/
-def IsKGGraph [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (k g : ℕ) : Prop :=
-  3 ≤ g ∧ IsKRegular G k ∧ Girth G = g
-
-/-- A $(k,g)$-cage is a $(k,g)$-graph whose order is at most the order of every
-$(k,g)$-graph. -/
-def IsCage [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (k g : ℕ) : Prop :=
-  IsKGGraph G k g ∧
-    ∀ {W : Type} [Fintype W] (H : SimpleGraph W) [DecidableRel H.Adj],
-      IsKGGraph H k g → Fintype.card V ≤ Fintype.card W
-
 /--
 **The Fu–Huang–Rodger conjecture (1997).**
 
@@ -80,13 +59,13 @@ Every $(k,g)$-cage with $k \ge 3$ and $g \ge 3$ is $k$-connected.
 theorem fu_huang_rodger_conjecture :
     ∀ (k g : ℕ), 3 ≤ k → 3 ≤ g →
       ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
-        IsCage G k g → IsKConnected G k := by
+        G.IsCage k g → IsKConnected G k := by
   sorry
 
 /-- Mathlib's girth is $0$ on an acyclic graph. -/
 @[category API, AMS 5]
 lemma girth_eq_zero_of_isAcyclic {α : Type*} {G : SimpleGraph α} (h : G.IsAcyclic) :
-    Girth G = 0 :=
+    SimpleGraph.girth G = 0 :=
   girth_eq_zero.2 h
 
 /-- A graph on at most $k$ vertices is not $k$-connected. -/
@@ -97,25 +76,25 @@ lemma not_isKConnected_of_card_le_k [Fintype V] {G : SimpleGraph V} {k : ℕ}
 
 /-- $K_4$ is $3$-regular. -/
 @[category API, AMS 5]
-lemma isKRegular_completeGraph_four : IsKRegular (⊤ : SimpleGraph (Fin 4)) 3 :=
+lemma isKRegular_completeGraph_four : SimpleGraph.IsRegularOfDegree (⊤ : SimpleGraph (Fin 4)) 3 :=
   IsRegularOfDegree.top
 
 /-- $K_4$ has girth $3$. -/
 @[category API, AMS 5]
-lemma girth_completeGraph_four : Girth (⊤ : SimpleGraph (Fin 4)) = 3 :=
+lemma girth_completeGraph_four : SimpleGraph.girth (⊤ : SimpleGraph (Fin 4)) = 3 :=
   girth_top (by
     rw [ENat.card_eq_coe_fintype_card]
     exact_mod_cast (by decide : 3 ≤ Fintype.card (Fin 4)))
 
 /-- $K_4$ is a $(3,3)$-graph. -/
 @[category API, AMS 5]
-lemma isKGGraph_completeGraph_four : IsKGGraph (⊤ : SimpleGraph (Fin 4)) 3 3 :=
+lemma isKGGraph_completeGraph_four : SimpleGraph.IsKGGraph (⊤ : SimpleGraph (Fin 4)) 3 3 :=
   ⟨by decide, isKRegular_completeGraph_four, girth_completeGraph_four⟩
 
 /-- A $3$-regular graph of girth $3$ has at least four vertices. -/
 @[category API, AMS 5]
 lemma four_le_card_of_isKGGraph_three_three [Fintype V] (G : SimpleGraph V)
-    [DecidableRel G.Adj] (h : IsKGGraph G 3 3) : 4 ≤ Fintype.card V := by
+    [DecidableRel G.Adj] (h : SimpleGraph.IsKGGraph G 3 3) : 4 ≤ Fintype.card V := by
   have hnac : ¬ G.IsAcyclic := by
     rw [← girth_eq_zero]
     have : G.girth = 3 := h.2.2
@@ -127,7 +106,7 @@ lemma four_le_card_of_isKGGraph_three_three [Fintype V] (G : SimpleGraph V)
 
 /-- $K_4$ is a $(3,3)$-cage. -/
 @[category API, AMS 5]
-lemma isCage_completeGraph_four : IsCage (⊤ : SimpleGraph (Fin 4)) 3 3 := by
+lemma isCage_completeGraph_four : SimpleGraph.IsCage (⊤ : SimpleGraph (Fin 4)) 3 3 := by
   refine ⟨isKGGraph_completeGraph_four, ?_⟩
   intro W _ H _ hH
   simpa using four_le_card_of_isKGGraph_three_three H hH
