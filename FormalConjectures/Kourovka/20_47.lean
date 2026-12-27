@@ -58,16 +58,21 @@ def IsFaithfulAction (G : Type*) [Group G] (X : Type*) [MulAction G X] : Prop :=
 Let $G = F_n$ be a finitely generated free group and let $X$ be a compact $G$-space on which the
 $G$-action is faithful, minimal, and strongly proximal. Does it follow that the action is
 topologically free?
+
+The answer is negative. The [pinned Lean
+theorem](https://github.com/alunik/kourovka-lean/blob/340752ade95cb80178f70ec1ad95d8204a9adef1/Kourovka/Problem2047/K2047/Theorem.lean)
+gives a faithful, minimal rank-seven free group action on a Cantor space that is strongly proximal
+but not topologically free. The statement is recorded here in negated form.
 -/
-@[category research open, question, AMS 20 37 54]
+@[category research solved, question, AMS 20 37 54]
 theorem kourovka_20_47 :
-    ∀ (n : ℕ) (X : Type) [TopologicalSpace X] [CompactSpace X] [T2Space X]
-      [MeasurableSpace X] [BorelSpace X] [MulAction (FreeGroup (Fin n)) X]
-      [ContinuousConstSMul (FreeGroup (Fin n)) X],
-      IsFaithfulAction (FreeGroup (Fin n)) X →
-      MulAction.IsMinimal (FreeGroup (Fin n)) X →
-      IsStronglyProximal (FreeGroup (Fin n)) X →
-      IsTopologicallyFree (FreeGroup (Fin n)) X := by
+    ¬ (∀ (n : ℕ) (X : Type) [TopologicalSpace X] [CompactSpace X] [T2Space X]
+        [MeasurableSpace X] [BorelSpace X] [MulAction (FreeGroup (Fin n)) X]
+        [ContinuousConstSMul (FreeGroup (Fin n)) X],
+        IsFaithfulAction (FreeGroup (Fin n)) X →
+        MulAction.IsMinimal (FreeGroup (Fin n)) X →
+        IsStronglyProximal (FreeGroup (Fin n)) X →
+        IsTopologicallyFree (FreeGroup (Fin n)) X) := by
   sorry
 
 /-- A transitive action on a nonempty space is minimal. -/
