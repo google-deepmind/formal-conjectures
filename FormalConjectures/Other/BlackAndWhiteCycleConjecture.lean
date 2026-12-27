@@ -21,6 +21,8 @@ public import FormalConjecturesUtil
 /-!
 # The black and white cycle conjecture
 
+This file states the finite simple-graph version of the black and white cycle conjecture.
+
 *References:*
 * [Open Problem Garden, Black and White Cycle Conjecture]
   (http://www.openproblemgarden.org/op/black_and_white_cycle_conjecture)
@@ -36,31 +38,10 @@ namespace BlackAndWhiteCycleConjecture
 
 variable {V : Type*}
 
-/-- A skew-symmetric integer function `f : V → V → ℤ` is a **nowhere-zero `k`-flow** on a
-finite simple graph `G` if it vanishes on non-edges, takes nonzero values strictly bounded in
-absolute value by `k` on every edge, and satisfies Kirchhoff's conservation law at every
-vertex. -/
-structure IsNowhereZeroFlow [Fintype V] (G : SimpleGraph V) (k : ℕ) (f : V → V → ℤ) : Prop where
-  /-- Flow values are antisymmetric: reversing an edge negates the flow. -/
-  skew : ∀ u v, f u v = -f v u
-  /-- Flow is supported on the edges of `G`. -/
-  support : ∀ u v, ¬ G.Adj u v → f u v = 0
-  /-- Flow is nonzero on every edge of `G`. -/
-  ne_zero : ∀ u v, G.Adj u v → f u v ≠ 0
-  /-- On every edge of `G`, the flow magnitude is strictly less than `k`. -/
-  abs_lt : ∀ u v, G.Adj u v → |f u v| < k
-  /-- Kirchhoff's conservation law: net flow out of every vertex is zero. -/
-  conservation : ∀ v, ∑ u : V, f v u = 0
-
-/-- A finite simple graph `G` **has a nowhere-zero `k`-flow** if there exists a function
-`f : V → V → ℤ` satisfying `IsNowhereZeroFlow G k f`. -/
-def HasNowhereZeroFlow [Fintype V] (G : SimpleGraph V) (k : ℕ) : Prop :=
-  ∃ f : V → V → ℤ, IsNowhereZeroFlow G k f
-
 /-- An edge `e` of `G` is **white** if `G - e` still has a nowhere-zero $4$-flow, and
 **black** if it does not. -/
 def IsWhiteEdge [Fintype V] (G : SimpleGraph V) (e : Sym2 V) : Prop :=
-  HasNowhereZeroFlow (G.deleteEdges {e}) 4
+  (G.deleteEdges {e}).HasNowhereZeroFlow 4
 
 /-- A cycle of `G` is **white** (respectively **black**) if all of its edges are white
 (respectively black). -/
@@ -75,7 +56,7 @@ def IsBlackCycle [Fintype V] (G : SimpleGraph V) {v : V} (c : G.Walk v v) : Prop
 /--
 **The black and white cycle conjecture** (Hoffmann-Ostenhof, 2026).
 
-Let $G$ be a finite cubic graph with a nowhere-zero $4$-flow. Colour an edge $e \in E(G)$ black
+Let $G$ be a nonempty finite cubic simple graph with a nowhere-zero $4$-flow. Colour an edge $e \in E(G)$ black
 if $G - e$ has no nowhere-zero $4$-flow, and white if $G - e$ has a nowhere-zero $4$-flow. Then
 $G$ contains a white cycle but no black cycle.
 
@@ -86,8 +67,8 @@ such that $G - e$ still has a nowhere-zero $4$-flow.
 -/
 @[category research open, AMS 5]
 theorem black_and_white_cycle_conjecture :
-    ∀ {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj], G.IsRegularOfDegree 3 →
-      HasNowhereZeroFlow G 4 →
+    ∀ {V : Type} [Fintype V] [Nonempty V] (G : SimpleGraph V) [DecidableRel G.Adj], G.IsRegularOfDegree 3 →
+      G.HasNowhereZeroFlow 4 →
         (∃ (v : V) (c : G.Walk v v), IsWhiteCycle G c) ∧
           ∀ (v : V) (c : G.Walk v v), ¬ IsBlackCycle G c := by
   sorry
@@ -95,7 +76,7 @@ theorem black_and_white_cycle_conjecture :
 /-- The triangle $K_3$ admits a nowhere-zero $3$-flow: direct its cycle and send flow $1$ along
 each edge. -/
 @[category test, AMS 5]
-theorem hasNowhereZeroFlow_three_cycleGraph_three : HasNowhereZeroFlow (cycleGraph 3) 3 := by
+theorem hasNowhereZeroFlow_three_cycleGraph_three : (cycleGraph 3).HasNowhereZeroFlow 3 := by
   refine ⟨fun u v => if u = v then 0 else if (v.val + 3 - u.val) % 3 = 1 then 1 else -1,
     ?_, ?_, ?_, ?_, ?_⟩
   · decide
@@ -104,17 +85,9 @@ theorem hasNowhereZeroFlow_three_cycleGraph_three : HasNowhereZeroFlow (cycleGra
   · decide
   · decide
 
-/-- A nowhere-zero $k$-flow is also a nowhere-zero $m$-flow for $k \le m$. -/
-@[category API, AMS 5]
-theorem HasNowhereZeroFlow.mono [Fintype V] {G : SimpleGraph V} {k m : ℕ}
-    (h : HasNowhereZeroFlow G k) (hkm : k ≤ m) : HasNowhereZeroFlow G m := by
-  obtain ⟨f, hf⟩ := h
-  exact ⟨f, hf.skew, hf.support, hf.ne_zero,
-    fun u v huv => lt_of_lt_of_le (hf.abs_lt u v huv) (by exact_mod_cast hkm), hf.conservation⟩
-
 /-- The triangle $K_3$ admits a nowhere-zero $4$-flow. -/
 @[category test, AMS 5]
-theorem hasNowhereZeroFlow_four_cycleGraph_three : HasNowhereZeroFlow (cycleGraph 3) 4 :=
+theorem hasNowhereZeroFlow_four_cycleGraph_three : (cycleGraph 3).HasNowhereZeroFlow 4 :=
   hasNowhereZeroFlow_three_cycleGraph_three.mono (by norm_num)
 
 /-- The complete graph $K_4$ is cubic. -/
