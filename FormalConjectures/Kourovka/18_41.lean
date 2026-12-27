@@ -32,20 +32,6 @@ namespace Kourovka.«18.41»
 open scoped commutatorElement
 open Filter Topology
 
-/--
-The commutator length $\operatorname{cl}(g)$: the least number of commutators in $G$ whose product
-is $g$. This is used for elements $g$ of the commutator subgroup.
--/
-noncomputable def commutatorLength {G : Type*} [Group G] (g : G) : ℕ :=
-  sInf {n : ℕ | ∃ x y : Fin n → G, (List.ofFn fun i => ⁅x i, y i⁆).prod = g}
-
-/--
-The stable commutator length
-$\operatorname{scl}(g) = \lim_{n \to \infty} \operatorname{cl}(g^n)/n$.
--/
-noncomputable def stableCommutatorLength {G : Type*} [Group G] (g : G) : ℝ :=
-  limUnder atTop (fun n : ℕ => (commutatorLength (g ^ n) : ℝ) / n)
-
 /-- The set of values of stable commutator length on the commutator subgroup of $G$. -/
 noncomputable def sclSpectrum (G : Type*) [Group G] : Set ℝ :=
   stableCommutatorLength '' (commutator G : Set G)
@@ -85,6 +71,6 @@ theorem kourovka_18_41c :
 theorem commutatorLength_one (G : Type*) [Group G] : commutatorLength (1 : G) = 0 := by
   apply Nat.sInf_eq_zero.mpr
   left
-  exact ⟨Fin.elim0, Fin.elim0, by simp⟩
+  exact ⟨[], by simp⟩
 
 end Kourovka.«18.41»
