@@ -33,36 +33,6 @@ public import FormalConjecturesUtil
 
 namespace Erdos649
 
-set_option linter.style.formal_proof_palomar false in
-/--
-Let $P(m)$ denote the greatest prime factor of $m$. Is it true that, for any two primes $p,q$,
-there exists some integer $n$ such that $P(n)=p$ and $P(n+1)=q$?
-
-In fact, the answer to this question as written is easily seen to be no, since there are no
-solutions to $2^k\equiv -1\pmod{7}$, and hence this fails with $p=2$ and $q=7$. It is possible
-that Erdős meant to exclude such obstructions, by amending this to 'odd primes' or 'all
-sufficiently large primes' or such.
-
-The statement below assumes $p \neq q$: for $p = q$ no such $n$ exists, because $p$ would divide
-both $n$ and $n+1$.
--/
-@[category research solved, question, AMS 11, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos649.lean#L488"]
-theorem erdos_649 :
-    ¬ ∀ p q : ℕ, p.Prime → q.Prime → p ≠ q →
-      ∃ n : ℕ, n.maxPrimeFac = p ∧ (n + 1).maxPrimeFac = q := by
-  sorry
-
-set_option linter.style.formal_proof_palomar false in
-/--
-The number of solutions is finite for any fixed $p,q$ since the largest prime factor of $n(n+1)$
-tends to $\infty$ (Mahler [Ma35] showed that this is $\gg \log\log n$, see
-[368](https://www.erdosproblems.com/368)).
--/
-@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos649.lean#L97"]
-theorem erdos_649.variants.finite (p q : ℕ) :
-    {n : ℕ | n.maxPrimeFac = p ∧ (n + 1).maxPrimeFac = q}.Finite := by
-  sorry
-
 /--
 In fact, the answer to this question as written is easily seen to be no, since there are no
 solutions to $2^k\equiv -1\pmod{7}$, and hence this fails with $p=2$ and $q=7$.
@@ -88,6 +58,36 @@ theorem erdos_649.variants.no_solution_two_seven :
     norm_num
   have hk3 : k % 3 < 3 := Nat.mod_lt _ (by norm_num)
   interval_cases h : k % 3 <;> omega
+
+/--
+Let $P(m)$ denote the greatest prime factor of $m$. Is it true that, for any two primes $p,q$,
+there exists some integer $n$ such that $P(n)=p$ and $P(n+1)=q$?
+
+In fact, the answer to this question as written is easily seen to be no, since there are no
+solutions to $2^k\equiv -1\pmod{7}$, and hence this fails with $p=2$ and $q=7$. It is possible
+that Erdős meant to exclude such obstructions, by amending this to 'odd primes' or 'all
+sufficiently large primes' or such.
+
+The statement below assumes $p \neq q$: for $p = q$ no such $n$ exists, because $p$ would divide
+both $n$ and $n+1$.
+-/
+@[category research solved, question, AMS 11]
+theorem erdos_649 :
+    ¬ ∀ p q : ℕ, p.Prime → q.Prime → p ≠ q →
+      ∃ n : ℕ, n.maxPrimeFac = p ∧ (n + 1).maxPrimeFac = q :=
+  fun hall =>
+    erdos_649.variants.no_solution_two_seven (hall 2 7 (by decide) (by decide) (by decide))
+
+set_option linter.style.formal_proof_palomar false in
+/--
+The number of solutions is finite for any fixed $p,q$ since the largest prime factor of $n(n+1)$
+tends to $\infty$ (Mahler [Ma35] showed that this is $\gg \log\log n$, see
+[368](https://www.erdosproblems.com/368)).
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos649.lean#L97"]
+theorem erdos_649.variants.finite (p q : ℕ) :
+    {n : ℕ | n.maxPrimeFac = p ∧ (n + 1).maxPrimeFac = q}.Finite := by
+  sorry
 
 set_option linter.style.formal_proof_palomar false in
 /--
