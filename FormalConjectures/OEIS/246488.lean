@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+public import FormalConjectures.Wikipedia.PalindromicPrime
 
 /-!
 # Gridgeman pairs of palindromic primes
@@ -35,13 +36,7 @@ Norman T. Gridgeman conjectured that infinitely many such pairs exist.
 
 namespace OeisA246488
 
-/-- Reverse the base-ten digits of a natural number. -/
-def reverse10 (n : ℕ) : ℕ :=
-  Nat.ofDigits 10 (Nat.digits 10 n).reverse
-
-/-- A palindromic prime is a prime fixed by base-ten digit reversal. -/
-def IsPalindromicPrime (p : ℕ) : Prop :=
-  p.Prime ∧ reverse10 p = p
+open PalindromicPrime
 
 /--
 $(p, q)$ is a Gridgeman pair if $p < q$ are palindromic primes with the same odd number $L$
@@ -49,7 +44,7 @@ of decimal digits and $q = p + 10^{(L-1)/2}$, i.e. they differ only in their mid
 by $1$.
 -/
 def IsGridgemanPair (p q : ℕ) : Prop :=
-  p < q ∧ IsPalindromicPrime p ∧ IsPalindromicPrime q ∧
+  p < q ∧ PalindromicPrime.IsPalindromicPrime p ∧ PalindromicPrime.IsPalindromicPrime q ∧
     (Nat.digits 10 p).length = (Nat.digits 10 q).length ∧
     Odd (Nat.digits 10 p).length ∧
     q = p + 10 ^ ((Nat.digits 10 p).length / 2)
@@ -96,7 +91,9 @@ theorem not_pair_eleven_thirteen : ¬ IsGridgemanPair 11 13 := by
   decide
 
 /--
-Gridgeman's conjecture: there are infinitely many Gridgeman pairs of palindromic primes.
+"It has been conjectured by Norman T. Gridgeman that infinitely many pairs of such primes exist
+(see second ref.)"
+- [OEIS A246488](https://oeis.org/A246488)
 -/
 @[category research open, AMS 11]
 theorem conjecture : Set.Infinite {p : ℕ | ∃ q : ℕ, IsGridgemanPair p q} := by
