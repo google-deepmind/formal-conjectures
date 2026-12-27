@@ -32,15 +32,12 @@ by G. Rosenberger, L. Wienke
 
 namespace Kourovka.«20.85»
 
-/-- A subset $S$ of a group $G$ is a *minimal generating system* if it generates $G$ and no
-proper subset of $S$ generates $G$. -/
-def IsMinimalGeneratingSet {G : Type*} [Group G] (S : Set G) : Prop :=
-  Subgroup.closure S = ⊤ ∧ ∀ s ∈ S, Subgroup.closure (S \ {s}) ≠ ⊤
-
-/-- An element $\omega \in G$ is *primitive* if it belongs to some minimal generating system of
-$G$. -/
+/-- An element $\omega \in G$ is *primitive* if it belongs to some free basis of $G$, in the
+sense of Mathlib's `FreeGroupBasis`. This is the free-basis convention: in an infinite cyclic free
+group only the two generators $x$ and $x^{-1}$ are primitive, whereas inclusion-minimal generating
+systems such as $\{x^2, x^3\}$ would also count $x^2$. -/
 def IsPrimitive {G : Type*} [Group G] (ω : G) : Prop :=
-  ∃ S : Set G, ω ∈ S ∧ IsMinimalGeneratingSet S
+  ∃ (ι : Type) (b : FreeGroupBasis ι G) (i : ι), b.repr.symm (FreeGroup.of i) = ω
 
 /-- An element $\omega$ of a free group $F$ is *almost primitive* if it is not primitive in $F$,
 yet is primitive in every finitely generated proper subgroup of $F$ containing $\omega$. -/
@@ -94,11 +91,22 @@ Are there tame almost primitive elements in free groups other than
 $u = [a_1, b_1][a_2, b_2] \cdots [a_g, b_g]$ ($g \ge 1$),
 $v = c_1^2 \cdots c_p^2$ ($p \ge 2$), and their product $uv$ in the free group on
 $a_1, b_1, \dots, a_g, b_g, c_1, \dots, c_p$?
+
+Following the classification question in the book cited by the Notebook, the question is restricted
+to free groups of finite rank at least $2$, and primitivity means membership in a free basis. The
+rank restriction excludes the rank-zero witness in $\operatorname{FreeGroup}(\emptyset)$, and all
+three listed surface families have rank at least two.
+
+The answer is negative in this setting. Nilradical's
+[classification](https://nilradical.ai/results/kourovka-20-85/),
+via its pinned theorem `K2085.classification`, uses the free-basis convention in finite rank at
+least two and shows that every tame almost primitive element is one of the listed surface words.
+The statement is recorded here in negated form.
 -/
-@[category research open, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_20_85 :
-    ∃ (α : Type) (ω : FreeGroup α),
-      IsTameAlmostPrimitive ω ∧ ¬ IsKnownSurfaceWord ω := by
+    ¬ (∃ (α : Type) (_ : Finite α), 2 ≤ Nat.card α ∧ ∃ (ω : FreeGroup α),
+        IsTameAlmostPrimitive ω ∧ ¬ IsKnownSurfaceWord ω ) := by
   sorry
 
 end Kourovka.«20.85»
