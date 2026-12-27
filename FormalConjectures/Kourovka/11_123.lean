@@ -40,8 +40,14 @@ def iteratedAut (G : Type) [Group G] : ℕ → GrpCat.{0}
 Does there exist a finite group $G$ for which the sequence
 $G, \operatorname{Aut}(G), \operatorname{Aut}(\operatorname{Aut}(G)), \ldots$ contains
 infinitely many pairwise non-isomorphic groups?
+
+The answer is affirmative. Balodis's [pinned Lean
+theorem](https://github.com/kr1staps237/Automorphism-Towers/blob/cace403353c070b2b164395a886a405ec1ad4458/Solution.lean#L4)
+gives a finite starting group whose iterated automorphism groups have orders tending to infinity.
+Choosing stages with strictly increasing orders gives the pairwise non-isomorphic subsequence
+stated here.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_11_123 :
     ∃ (G : Type) (_ : Group G), Finite G ∧
       ∃ s : ℕ → ℕ, ∀ i j : ℕ, i ≠ j →
