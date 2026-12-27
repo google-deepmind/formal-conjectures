@@ -31,15 +31,6 @@ by A. Minasyan
 namespace Kourovka.«18.70»
 
 /--
-A group $W$ is *conjugacy separable* if any two elements that are not conjugate in $W$ have
-non-conjugate images in some finite quotient of $W$.
--/
-def IsConjugacySeparable (W : Type*) [Group W] : Prop :=
-  ∀ x y : W, ¬ IsConj x y →
-    ∃ (Q : Type) (_ : Group Q) (_ : Finite Q) (f : W →* Q),
-      Function.Surjective f ∧ ¬ IsConj (f x) (f y)
-
-/--
 Is every finitely generated Coxeter group conjugacy separable?
 
 Some special cases were considered in (P.-E. Caprace, A. Minasyan, Illinois J. Math., 57, no. 2
