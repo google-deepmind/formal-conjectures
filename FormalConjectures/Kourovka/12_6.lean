@@ -38,14 +38,21 @@ non-trivial normal subgroup of $G$ and satisfies $HX = XH$ for every subgroup $X
 Is $G / C_G(H^G)$ a $p$-group, where $H^G$ is the normal closure of $H$?
 
 The products $HX$ and $XH$ are products of subsets of $G$.
+
+The answer is negative. Nilradical's pinned declaration
+$\texttt{K126.busetto\_negative}$ gives a finitely generated group with a core-free permutable
+$7$-subgroup whose normal-closure centralizer quotient is not a $7$-group. [Counterexample and
+verification record](https://nilradical.ai/results/kourovka-12-6/). The statement is recorded here
+in negated form.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_12_6 :
-    ∀ (p : ℕ), p.Prime → ∀ (G : Type) [Group G], Group.FG G →
-      ∀ H : Subgroup G, IsPGroup p H →
-        (∀ N : Subgroup G, N.Normal → N ≤ H → N = ⊥) →
-        (∀ X : Subgroup G, (H : Set G) * (X : Set G) = (X : Set G) * (H : Set G)) →
-        IsPGroup p (G ⧸ Subgroup.centralizer (Subgroup.normalClosure (H : Set G) : Set G)) := by
+    ¬ (∀ (p : ℕ), p.Prime → ∀ (G : Type) [Group G], Group.FG G →
+        ∀ H : Subgroup G, IsPGroup p H →
+          (∀ N : Subgroup G, N.Normal → N ≤ H → N = ⊥) →
+          (∀ X : Subgroup G, (H : Set G) * (X : Set G) = (X : Set G) * (H : Set G)) →
+          IsPGroup p
+            (G ⧸ Subgroup.centralizer (Subgroup.normalClosure (H : Set G) : Set G)) ) := by
   sorry
 
 /-- The trivial subgroup permutes with every subgroup. -/
