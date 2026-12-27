@@ -30,22 +30,6 @@ by Y. Barnea
 namespace Kourovka.«21.9»
 
 /--
-A topological group $F$ is a *free pro-$p$ group of finite rank* if it is a profinite group
-(compact, Hausdorff and totally disconnected) and, for some finite set $X$, there is a map
-$\iota : X \to F$ with the universal property of a free pro-$p$ basis: for every finite
-$p$-group $P$ (with the discrete topology) and every map $f : X \to P$ there is a unique
-continuous homomorphism $F \to P$ with $\varphi(\iota(x)) = f(x)$ for all $x \in X$.
-
-The rank is $|X|$. The group is non-abelian exactly when $|X| \geqslant 2$.
--/
-def IsFreeProPOfFiniteRank (p : ℕ) (F : Type) [Group F] [TopologicalSpace F]
-    [IsTopologicalGroup F] : Prop :=
-  CompactSpace F ∧ T2Space F ∧ TotallyDisconnectedSpace F ∧
-    ∃ (r : ℕ) (ι : Fin r → F), ∀ (P : Type) (_ : Group P) (_ : TopologicalSpace P),
-      DiscreteTopology P → Finite P → IsPGroup p P → ∀ f : Fin r → P,
-        ∃! φ : F →ₜ* P, ∀ x, φ (ι x) = f x
-
-/--
 Let $F$ be a non-abelian free pro-$p$ group of finite rank. Can one find a finite collection
 $U_1, \ldots, U_n$ of open subgroups of $F$ including $F$ itself such that the only subgroup of
 $F$ which is contained in $U_i$ and is characteristic in $U_i$ for every $i$ is the trivial
@@ -59,7 +43,7 @@ continuous automorphisms of the open subgroup $U_i$ coincide.
 theorem kourovka_21_9 :
     ∀ (p : ℕ), p.Prime →
       ∀ (F : Type) (_ : Group F) (_ : TopologicalSpace F) (_ : IsTopologicalGroup F),
-        IsFreeProPOfFiniteRank p F → ¬ IsMulCommutative F →
+        ProPGroup.IsFreeProPOfFiniteRank p F → ¬ IsMulCommutative F →
           ∃ U : Finset (Subgroup F), (⊤ : Subgroup F) ∈ U ∧
             (∀ Uᵢ ∈ U, IsOpen (Uᵢ : Set F)) ∧
             ∀ H : Subgroup F, (∀ Uᵢ ∈ U, H ≤ Uᵢ ∧
