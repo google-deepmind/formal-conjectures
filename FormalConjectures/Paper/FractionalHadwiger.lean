@@ -18,20 +18,25 @@ module
 
 public import FormalConjecturesUtil
 /-!
-# The fractional Hadwiger conjecture
+# Wood's fractional bound in terms of the Hadwiger number
 
 The *Hadwiger number* `had(G)` of a graph `G` is the largest `t` such that the complete graph
 $K_t$ is a minor of `G`. Hadwiger's conjecture asserts that $\chi(G) \le \mathrm{had}(G)$.
 
 Reed and Seymour proved the fractional relaxation $\chi_f(G) \le 2\,\mathrm{had}(G)$, and asked
-whether the factor $2$ can be removed. The *fractional Hadwiger conjecture* (a) of Harvey, Reed,
-Seymour and Wood states that $\chi_f(G) \le \mathrm{had}(G)$ for every graph `G`, where
-$\chi_f$ is the fractional chromatic number. Since $\chi_f(G) \le \chi(G)$, this is weaker than
-Hadwiger's conjecture.
+whether the factor $2$ can be removed. The original *fractional Hadwiger conjecture*, that
+$\chi_f(G) \le \mathrm{had}(G)$ for every graph $G$, where $\chi_f$ is the fractional chromatic
+number, is false: there are finite simple graphs with $\mathrm{had}(G) < \chi_f(G)$.
+Wood's Conjecture B asks whether $\chi_f(G) \le \tfrac{3}{2}\,\mathrm{had}(G)$ for every
+finite graph $G$.
 
 *References:*
 * [Open Problem Garden] *Fractional Hadwiger*.
   [openproblemgarden.org](https://www.openproblemgarden.org/op/fractional_hadwiger)
+* [Woo26] Wood, D. R. (2026). "Hadwiger's Conjecture and Chordal Partitions."
+  [arXiv:2612.31855](https://arxiv.org/abs/2612.31855), Conjecture B.
+* [OAI26] OpenAI (2026). "A counterexample to Hadwiger's conjecture." Corollary 1.2.
+  [GitHub](https://github.com/openai/math/blob/main/preprints/A-counterexample-to-Hadwigers-conjecture-September-23-2026/paper.pdf)
 * [RS98] Reed, B. and Seymour, P. (1998). "Fractional colouring and Hadwiger's conjecture."
   *Journal of Combinatorial Theory, Series B* 74, 147–152.
 -/
@@ -60,15 +65,15 @@ noncomputable def hadwigerNumber {V : Type*} [Fintype V] (G : SimpleGraph V) : �
   exact Nat.findGreatest (fun t => IsMinor (⊤ : SimpleGraph (Fin t)) G) (Fintype.card V)
 
 /--
-**The fractional Hadwiger conjecture** (Reed–Seymour; Harvey, Reed, Seymour and Wood).
+**Wood's Conjecture B** ([Woo26]).
 
-For every finite graph `G`, the fractional chromatic number of `G` is at most the Hadwiger
-number of `G`.
+For every finite graph $G$, the fractional chromatic number of $G$ is at most $\tfrac{3}{2}$
+times the Hadwiger number of $G$.
 -/
 @[category research open, AMS 5]
 theorem fractional_hadwiger_conjecture :
     ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),
-      G.fractionalChromaticNumber ≤ hadwigerNumber G := by
+      G.fractionalChromaticNumber ≤ (3 / 2 : ℝ) * hadwigerNumber G := by
   sorry
 
 /-- Every graph is a minor of itself, using singleton branch sets. -/
@@ -142,11 +147,13 @@ theorem fractionalChromaticNumber_complete (n : ℕ) :
             have h1 : (S.card : ℝ) ≤ 1 := by exact_mod_cast this
             nlinarith [hw.nonneg S]
 
-/-- The fractional Hadwiger conjecture holds for complete graphs. -/
+/-- Wood's Conjecture B holds for complete graphs. -/
 @[category test, AMS 5]
 theorem fractional_hadwiger_complete (n : ℕ) :
     (⊤ : SimpleGraph (Fin n)).fractionalChromaticNumber ≤
-      hadwigerNumber (⊤ : SimpleGraph (Fin n)) := by
+      (3 / 2 : ℝ) * hadwigerNumber (⊤ : SimpleGraph (Fin n)) := by
   rw [fractionalChromaticNumber_complete, hadwigerNumber_complete]
+  have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+  linarith
 
 end FractionalHadwigerConjecture
