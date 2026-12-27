@@ -445,7 +445,7 @@ structure RubinBPrimeSupport (K L : Type u) [Field K] [Field L] [Algebra K L]
   vanish_higher : ∀ χ : Gal(L/K) →* ℂˣ, r < rubinOrderAtZero LData χ →
     rubinCharProject U χ ε
   leading_on_support : ∀ χ : Gal(L/K) →* ℂˣ, rubinOrderAtZero LData χ = r →
-    (Nat.factorial r : ℂ) * ((denom : ℂ)⁻¹ * rubinRegulator w U.carrier ε χ) =
+    (denom : ℂ)⁻¹ * rubinRegulator w U.carrier ε χ =
       rubinLeadingCoeff LData χ
   unique_in_lattice : ∀ (denom' : ℕ) (ε' : ⋀[ℤ]^r (Additive U.carrier)),
     0 < denom' →
@@ -454,27 +454,11 @@ structure RubinBPrimeSupport (K L : Type u) [Field K] [Field L] [Algebra K L]
     (∀ χ : Gal(L/K) →* ℂˣ, r < rubinOrderAtZero LData χ →
       rubinCharProject U χ ε') →
     (∀ χ : Gal(L/K) →* ℂˣ, rubinOrderAtZero LData χ = r →
-      (Nat.factorial r : ℂ) * ((denom' : ℂ)⁻¹ * rubinRegulator w U.carrier ε' χ) =
+      (denom' : ℂ)⁻¹ * rubinRegulator w U.carrier ε' χ =
         rubinLeadingCoeff LData χ) →
     (∀ (ψ : Fin r → (Additive U.carrier →+ ℤ)) (g : Gal(L/K)),
       (denom : ℂ)⁻¹ * (rubinDualEval U ψ g ε : ℂ) =
         (denom' : ℂ)⁻¹ * (rubinDualEval U ψ g ε' : ℂ))
-
-/-- Generator package for explicit class field theory / Hilbert's 12th problem. -/
-structure ExplicitCFTPackage (K : Type u) [Field K] [NumberField K]
-    [Algebra K ℂ] where
-  Index : RayModulus K → Type
-  evalGen : (m : RayModulus K) → Index m → ℂ
-  frobIndex : (m : RayModulus K) →
-    IsDedekindDomain.HeightOneSpectrum (𝓞 K) → Index m → Index m
-
-/-- Principal ray-modulus membership $\alpha \equiv 1 \pmod{\mathfrak{m}}^*$ for $\alpha \in \mathcal{O}_K$. -/
-def IsRayPrincipalUnit {K : Type u} [Field K] [NumberField K]
-    (m : RayModulus K) (α : 𝓞 K) : Prop :=
-  α ≠ 0 ∧
-  α - 1 ∈ m.finitePart ∧
-  IsCoprime (Ideal.span {α}) m.finitePart ∧
-  (∀ w ∈ m.infinitePart, 0 < (w.embedding (α : K)).re)
 
 end StarkHilbert12
 
