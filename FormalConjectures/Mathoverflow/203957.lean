@@ -17,6 +17,7 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+public import FormalConjectures.Wikipedia.SumOfThreeCubes
 
 /-!
 # Mathoverflow 203957: Decidability of representation as a sum of three cubes
@@ -36,13 +37,9 @@ If that conjecture holds, the problem is decidable.
 
 namespace Mathoverflow203957
 
-/-- The predicate that $c$ is a sum of three integer cubes. -/
-def IsSumOfThreeCubes (c : ℤ) : Prop :=
-  ∃ x y z : ℤ, x ^ 3 + y ^ 3 + z ^ 3 = c
-
 /-- Is the set of integers that are sums of three integer cubes decidable? -/
 @[category research open, question, AMS 3 11]
-theorem mathoverflow_203957 : ComputablePred IsSumOfThreeCubes := by
+theorem mathoverflow_203957 : ComputablePred (SumOfThreeCubes.IsSumOfThreeCubes (R := ℤ)) := by
   sorry
 
 end Mathoverflow203957
