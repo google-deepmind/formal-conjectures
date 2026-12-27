@@ -17,7 +17,6 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
-public import FormalConjectures.Wikipedia.RamanujanTau
 
 /-!
 # Mathoverflow 484846: Coefficients of the modular $j$-function as perfect powers
