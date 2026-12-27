@@ -29,28 +29,6 @@ by V. S. Atabekyan
 
 namespace Kourovka.«18.7»
 
-/-- The free Burnside group $B(m, n)$: the free group on $m$ generators modulo all $n$-th
-powers. -/
-abbrev Burnside (m n : ℕ) : Type :=
-  PresentedGroup (Set.range fun v : FreeGroup (Fin m) => v ^ n)
-
-/-- The subgroup of inner automorphisms of $G$. -/
-def innerAutomorphisms (G : Type*) [Group G] : Subgroup (MulAut G) :=
-  (MulAut.conj (G := G)).range
-
-/-- The inner automorphisms form a normal subgroup of the automorphism group. -/
-instance innerAutomorphisms_normal (G : Type*) [Group G] : (innerAutomorphisms G).Normal := by
-  constructor
-  rintro a ⟨g, rfl⟩ φ
-  refine ⟨φ g, ?_⟩
-  ext x
-  simp [MulAut.conj_apply, MulAut.mul_apply]
-
-/-- The group of outer automorphisms of $G$, that is, the automorphism group of $G$ modulo its
-inner automorphisms. -/
-abbrev OuterAutomorphisms (G : Type*) [Group G] : Type _ :=
-  MulAut G ⧸ innerAutomorphisms G
-
 /--
 Let $n \geqslant 665$ be odd and let $m > 2$. Is the group of outer automorphisms of the free
 Burnside group $B(m, n)$ complete, that is, does it have trivial center and only inner
@@ -59,9 +37,9 @@ automorphisms?
 @[category research open, question, AMS 20]
 theorem kourovka_18_7 :
     ∀ (m n : ℕ), 2 < m → 665 ≤ n → Odd n →
-      Subgroup.center (OuterAutomorphisms (Burnside m n)) = ⊥ ∧
-        ∀ φ : MulAut (OuterAutomorphisms (Burnside m n)),
-          ∃ a : OuterAutomorphisms (Burnside m n), φ = MulAut.conj a := by
+      Subgroup.center (OuterAutomorphisms (Burnside (Fin m) n)) = ⊥ ∧
+        ∀ φ : MulAut (OuterAutomorphisms (Burnside (Fin m) n)),
+          ∃ a : OuterAutomorphisms (Burnside (Fin m) n), φ = MulAut.conj a := by
   sorry
 
 end Kourovka.«18.7»
