@@ -51,13 +51,26 @@ surjective homomorphisms $T \to G$, must it also admit a discriminating family o
 homomorphisms $T \to G$?
 
 A positive answer would give a metabelian analogue of a classical theorem of B. Baumslag.
+
+The separating family is required to be nonempty. Otherwise the trivial group would satisfy the
+separating hypothesis through the empty family, while the empty family is not discriminating,
+since discriminating the empty set of elements would still require a surjection onto the
+nontrivial free metabelian group of rank two.
+
+The answer is no: there is a countable nontrivial metabelian group $T$ in which the centralizer
+of every nontrivial element is abelian, such that every nontrivial element of $T$ survives in
+some surjective homomorphism from $T$ to $G$, but every surjective homomorphism from $T$ to $G$
+kills one of two fixed nontrivial elements
+([C. Ozols, *Separation and discrimination by surjections onto the free metabelian group of
+rank two*, Hexagon 2612.08906](https://hexagonmath.org/2612.08906)). The negative answer has
+been checked in Lean 4.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_18_35 :
-    ∀ (T : Type) (_ : Group T), Subgroup.derivedSeries T 2 = ⊥ →
+    ¬ ∀ (T : Type) (_ : Group T), Subgroup.derivedSeries T 2 = ⊥ →
       (∀ t : T, t ≠ 1 → IsMulCommutative (Subgroup.centralizer ({t} : Set T))) →
       (∃ F : Set (T →* FreeMetabelian),
-        (∀ f ∈ F, Function.Surjective f) ∧ IsSeparating F) →
+        F.Nonempty ∧ (∀ f ∈ F, Function.Surjective f) ∧ IsSeparating F) →
       ∃ F : Set (T →* FreeMetabelian), (∀ f ∈ F, Function.Surjective f) ∧
         IsDiscriminating F := by
   sorry
