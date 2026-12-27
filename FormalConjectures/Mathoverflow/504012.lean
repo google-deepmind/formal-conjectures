@@ -23,8 +23,8 @@ public import FormalConjecturesUtil
 
 For positive integers $b\le c\le d$, a set $S\subseteq\mathbb N$ is $(b,c,d)$-universal if every
 natural number is $w^2+bx^2+cy^2+dz^2$ with $w,x,y,z\in S$. Zhi-Wei Sun asked whether such a
-sparse set exists, and conjectured exactly which triples make two particular sparse sets
-universal.
+sparse set exists; this existence question follows from a theorem of Erdős and Nathanson.
+He also conjectured exactly which triples make two particular sparse sets universal.
 
 *References:*
 - [mathoverflow/504012](https://mathoverflow.net/questions/504012).
@@ -47,10 +47,13 @@ def S₁ : Set ℕ := {m | m = 0 ∨ (2 * m + 1).Prime}
 /-- The set of $m$ such that $2m$ is zero or a practical number. -/
 def S₂ : Set ℕ := {m | 2 * m = 0 ∨ (2 * m).IsPractical}
 
-/-- Is there a triple of positive integers $b\le c\le d$ and a set $S\subseteq\mathbb N$ of
-natural density zero that is $(b,c,d)$-universal? -/
-@[category research open, question, AMS 11]
-theorem mathoverflow_504012 :
+/-- There is a triple of positive integers $b\le c\le d$ and a set $S\subseteq\mathbb N$ of
+natural density zero that is $(b,c,d)$-universal.
+This follows from [Erdős and Nathanson, *Lagrange's Theorem and Thin Subsequences of Squares*,
+Theorem 1](https://www.renyi.hu/~p_erdos/1981-08.pdf#page=5), by taking the square roots of their
+thin set of squares together with $0$, and setting $b=c=d=1$. -/
+@[category research solved, AMS 11]
+theorem mathoverflow_504012.variants.existence :
     ∃ b c d : ℕ, 1 ≤ b ∧ b ≤ c ∧ c ≤ d ∧
       ∃ S : Set ℕ, S.HasDensity 0 ∧ IsUniversal b c d S := by
   sorry
