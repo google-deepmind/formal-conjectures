@@ -265,29 +265,4 @@ theorem aharoni_howard_t_one {n k : ℕ} (hk : 1 ≤ k) (hkn : k ≤ n)
   · intro i j hij
     exact (hij (Subsingleton.elim _ _)).elim
 
-@[category API, AMS 5]
-lemma rainbow_matching_singletons {n : ℕ} :
-    ∀ t, ∀ F : Fin t → Finset (Finset (Fin n)),
-      (∀ i, F i ⊆ univ.powersetCard 1) →
-        (∀ i, t - 1 < (F i).card) →
-          HasRainbowMatching F := by
-  sorry
-
-/-- The conjecture holds for $1$-uniform families. -/
-@[category test, AMS 5]
-theorem aharoni_howard_k_one {n t : ℕ} (ht : 1 ≤ t) (htn : t ≤ n)
-    (F : Fin t → Finset (Finset (Fin n)))
-    (hF : ∀ i, F i ⊆ univ.powersetCard 1)
-    (hcard : ∀ i, max (n.choose 1 - (n - t + 1).choose 1) ((1 * t - 1).choose 1) < (F i).card) :
-    HasRainbowMatching F := by
-  have hbound : max (n.choose 1 - (n - t + 1).choose 1) ((1 * t - 1).choose 1) = t - 1 := by
-    have hle : n - t + 1 ≤ n := by omega
-    have hdiff : n - (n - t + 1) = t - 1 := by omega
-    simp [Nat.choose_one_right, hdiff]
-  refine rainbow_matching_singletons t F hF ?_
-  intro i
-  have := hcard i
-  rw [hbound] at this
-  exact this
-
 end AharoniHowardRainbowMatchingConjecture
