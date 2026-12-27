@@ -48,8 +48,16 @@ def IsBalanced (G : Type*) [Group G] [TopologicalSpace G] : Prop :=
 
 /--
 Is every $F$-balanced topological group balanced?
+
+The answer is yes. Peng, Xie and Yang identify $F$-balance with the FSIN property and prove that
+every Hausdorff FSIN group is SIN, hence balanced
+([L.-X. Peng, L.-H. Xie, Z. Yang, arXiv:2609.07438, Theorems 1.1 and 3.8](https://arxiv.org/abs/2609.07438)).
+The Hausdorff hypothesis can be dropped: $F$-balance passes to the quotient by the closure of the
+identity, and every neighbourhood of the identity contains a smaller neighbourhood saturated by
+that closure, so invariant neighbourhoods in the quotient pull back to a basis of invariant
+neighbourhoods in the original group.
 -/
-@[category research open, question, AMS 20 22]
+@[category research solved, question, AMS 20 22]
 theorem kourovka_11_81 :
     ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G],
       IsFBalanced G → IsBalanced G := by
