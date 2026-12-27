@@ -67,7 +67,7 @@ def isAnswerDef (decl : Syntax) : Bool :=
 /-- Records each `.answer` placeholder definition's declaration-local `linter.style.stubs`
 setting in the environment. Updated from a `command_elab` wrapper rather than a `Linter` so
 entries follow command snapshots and survive `withoutModifyingEnv` in `runLintersAsync`. -/
-private initialize answerStubOptionExt : EnvExtension (NameMap Bool) ←
+private initialize answerStubOptionExt : EnvExtension (Std.HashMap Name Bool) ←
   registerEnvExtension (pure {})
 
 /-- Whether `cinfo` is a definition whose value contains `sorry`. -/
