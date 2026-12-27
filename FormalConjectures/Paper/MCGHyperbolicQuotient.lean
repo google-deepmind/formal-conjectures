@@ -250,13 +250,9 @@ theorem ofComplex_toComplex (p : Plane) : ofComplex (toComplex p) = p := by
   ext i
   fin_cases i <;> simp [toComplex, ofComplex]
 
-/-- A group is virtually cyclic when it has a cyclic subgroup of finite index. -/
-def VirtuallyCyclic (G : Type*) [Group G] : Prop :=
-  ∃ H : Subgroup G, H.FiniteIndex ∧ IsCyclic H
-
 /-- A non-elementary hyperbolic group is word-hyperbolic and not virtually cyclic. -/
 def NonElementaryHyperbolic (G : Type*) [Group G] : Prop :=
-  Group.IsHyperbolic G ∧ ¬ VirtuallyCyclic G
+  Group.IsHyperbolic G ∧ ¬ Group.IsVirtuallyCyclic G
 
 /-- Orientation-preserving self-homeomorphisms. -/
 abbrev OrientedHomeomorph (S : Type) [TopologicalSpace S]
@@ -273,11 +269,6 @@ theorem isotopic_refl {S : Type} [TopologicalSpace S] (f : S ≃ₜ S) : Isotopi
 theorem isotopic_symm {S : Type} [TopologicalSpace S] {f g : S ≃ₜ S} (h : Isotopic f g) :
     Isotopic g f :=
   isotopic_symm_raw h
-
-/-- Every finite group is virtually cyclic. -/
-@[category test, AMS 20 57]
-theorem finite_virtuallyCyclic (G : Type*) [Group G] [Finite G] : VirtuallyCyclic G := by
-  refine ⟨⊥, (Subgroup.finiteIndex_bot_iff).2 inferInstance, inferInstance⟩
 
 /-- The trivial group is hyperbolic. -/
 @[category test, AMS 20 57]
