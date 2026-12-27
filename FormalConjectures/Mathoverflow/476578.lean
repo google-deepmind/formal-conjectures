@@ -22,7 +22,7 @@ public import FormalConjecturesUtil
 
 Let $\sigma(n)$ be the sum of the positive divisors of $n$ and let $\varphi$ be Euler's totient
 function. For every positive integer $n$, $\sigma(n)/\varphi(n)$ is a rational number at least
-$1$. Zhi-Wei Sun asked whether every rational number at least $1$ arises in this way.
+$1$. Zhi-Wei Sun conjectured that every rational number at least $1$ arises in this way.
 
 *References:*
 - [mathoverflow/476578](https://mathoverflow.net/questions/476578).
@@ -33,9 +33,9 @@ $1$. Zhi-Wei Sun asked whether every rational number at least $1$ arises in this
 
 namespace Mathoverflow476578
 
-/-- Is the set of values $\sigma(n)/\varphi(n)$ for positive integers $n$ equal to the set of
-all rational numbers at least $1$? -/
-@[category research open, question, AMS 11]
+/-- Sun's conjecture: the set of values $\sigma(n)/\varphi(n)$ for positive integers $n$ is equal
+to the set of all rational numbers at least $1$. -/
+@[category research open, AMS 11]
 theorem mathoverflow_476578 :
     {r : ℚ | ∃ n : ℕ, 0 < n ∧
       r = (ArithmeticFunction.sigma 1 n : ℚ) / (Nat.totient n : ℚ)} =
