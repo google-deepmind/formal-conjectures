@@ -29,6 +29,7 @@ happy primes.
 *References:*
 - [A035497](https://oeis.org/A035497)
 - [Wikipedia](https://en.wikipedia.org/wiki/Happy_number#Happy_primes)
+- [Guidebook of Prime Numbers](https://rxiv.org/pdf/2611.0055v1.pdf#page=41), Section 2.1.27.
 -/
 
 @[expose] public section
@@ -61,6 +62,7 @@ theorem twenty_three_is_happy_prime : Nat.Prime 23 ∧ IsHappy 23 := by
 
 /--
 Conjecture: There are infinitely many happy primes (base-$10$ happy numbers that are prime).
+See [Guidebook of Prime Numbers, Section 2.1.27](https://rxiv.org/pdf/2611.0055v1.pdf#page=41).
 -/
 @[category research open, AMS 11]
 theorem conjecture : Set.Infinite {p : ℕ | p.Prime ∧ IsHappy p} := by
