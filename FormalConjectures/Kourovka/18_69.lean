@@ -29,12 +29,6 @@ by O. Macedońska
 
 namespace Kourovka.«18.69»
 
-/-- A group is relatively free if it has a generating set $X$ such that every map from $X$ to the
-group extends to an endomorphism. Equivalently, it is a free group of some variety of groups. -/
-def IsRelativelyFree (G : Type*) [Group G] : Prop :=
-  ∃ X : Set G, Subgroup.closure X = ⊤ ∧
-    ∀ f : X → G, ∃ φ : G →* G, ∀ x : X, φ x = f x
-
 /--
 Does there exist a relatively free group $G$ containing a free subsemigroup on two generators
 and having finitely generated commutator subgroup $[G, G]$?
