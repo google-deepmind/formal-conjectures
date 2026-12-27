@@ -48,6 +48,17 @@ def IsAcylindricalAction (G S : Type*) [Group G] [MulAction G S] [PseudoMetricSp
     {g : G | dist x (g • x) ≤ ε ∧ dist y (g • y) ≤ ε}.Finite ∧
       {g : G | dist x (g • x) ≤ ε ∧ dist y (g • y) ≤ ε}.ncard ≤ N
 
+/-- A geodesic segment from $x$ to $y$ in a metric space $S$. -/
+def IsGeodesicSegment {S : Type*} [PseudoMetricSpace S] (x y : S)
+    (γ : Set.Icc (0 : ℝ) (dist x y) → S) : Prop :=
+  Isometry γ ∧
+    γ ⟨0, Set.left_mem_Icc.mpr dist_nonneg⟩ = x ∧
+    γ ⟨dist x y, Set.right_mem_Icc.mpr dist_nonneg⟩ = y
+
+/-- A metric space is *geodesic* if every pair of points is joined by a geodesic segment. -/
+def IsGeodesicSpace (S : Type*) [PseudoMetricSpace S] : Prop :=
+  ∀ x y : S, ∃ γ : Set.Icc (0 : ℝ) (dist x y) → S, IsGeodesicSegment x y γ
+
 /-- An action of $G$ on $S$ has *unbounded orbits* if some orbit is unbounded. -/
 def HasUnboundedOrbit (G S : Type*) [Group G] [MulAction G S] [PseudoMetricSpace S] : Prop :=
   ∃ x : S, ∀ C : ℝ, ∃ g : G, C < dist x (g • x)
@@ -58,12 +69,17 @@ def IsVirtuallyCyclic (G : Type*) [Group G] : Prop :=
 
 /--
 A group $G$ is *acylindrically hyperbolic* if it is not virtually cyclic and admits an action by
-isometries on a Gromov hyperbolic metric space that is acylindrical and has unbounded orbits.
+isometries on a geodesic Gromov hyperbolic metric space that is acylindrical and has unbounded
+orbits. The space is required to be geodesic, as in Osin's definition
+([Osin, §2.2](https://arxiv.org/pdf/1304.1246#page=6)): without this requirement, $\mathbb{Z}^2$
+acting on itself by translations with the distance $\log(1 + d)$ of the word metric would satisfy
+the predicate, although its infinite centre rules out acylindrical hyperbolicity.
 -/
 def IsAcylindricallyHyperbolic (G : Type*) [Group G] : Prop :=
   ¬ IsVirtuallyCyclic G ∧
     ∃ (S : Type) (_ : PseudoMetricSpace S) (_ : MulAction G S),
-      IsGromovHyperbolic S ∧ (∀ (g : G) (x y : S), dist (g • x) (g • y) = dist x y) ∧
+      IsGeodesicSpace S ∧ IsGromovHyperbolic S ∧
+        (∀ (g : G) (x y : S), dist (g • x) (g • y) = dist x y) ∧
         IsAcylindricalAction G S ∧ HasUnboundedOrbit G S
 
 /--
