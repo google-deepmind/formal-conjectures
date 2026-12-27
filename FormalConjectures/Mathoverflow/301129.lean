@@ -21,7 +21,7 @@ public import FormalConjecturesUtil
 /-!
 # Mathoverflow 301129: Primitive roots of the form $5^k+10^m$
 
-Zhi-Wei Sun asked whether every prime $p>7$ has a primitive root $g$ with $0<g<p$ of the
+Zhi-Wei Sun conjectured that every prime $p>7$ has a primitive root $g$ with $0<g<p$ of the
 form $5^k+10^m$, where $k,m$ are nonnegative integers. He verified this for all primes
 $7<p<10^9$.
 
@@ -36,9 +36,9 @@ $7<p<10^9$.
 
 namespace Mathoverflow301129
 
-/-- For every prime $p>7$, are there nonnegative integers $k,m$ such that
-$5^k+10^m<p$ and $5^k+10^m$ is a primitive root modulo $p$? -/
-@[category research open, question, AMS 11]
+/-- For every prime $p>7$, there exist nonnegative integers $k,m$ such that
+$5^k+10^m<p$ is a primitive root modulo $p$. -/
+@[category research open, AMS 11]
 theorem mathoverflow_301129 :
     ∀ p : ℕ, p.Prime → 7 < p → ∃ k m : ℕ,
       5 ^ k + 10 ^ m < p ∧
