@@ -30,31 +30,39 @@ by A. Yu. Olshanskii
 
 namespace Kourovka.«11.73»
 
-/-- A group is relatively free if it has a generating set $X$ such that every map from $X$ into
-the group extends to an endomorphism. Equivalently, it is a free group in the variety it
-generates. -/
-def IsRelativelyFree (G : Type*) [Group G] : Prop :=
-  ∃ X : Set G, Subgroup.closure X = ⊤ ∧
-    ∀ f : X → G, ∃ φ : G →* G, ∀ x : X, φ x = f x
+/-- A group *satisfies a nontrivial identity* if some nontrivial word `w` in the free group on
+countably many generators evaluates to $1$ under every assignment of values in the group. -/
+def SatisfiesNontrivialIdentity (G : Type*) [Group G] : Prop :=
+  ∃ w : FreeGroup ℕ, w ≠ 1 ∧ ∀ v : ℕ → G, FreeGroup.lift v w = 1
 
 /--
 Is every finitely presented relatively free group virtually nilpotent?
 That is, does it contain a nilpotent subgroup of finite index?
+
+The question is restricted to relatively free groups in a proper variety, expressed by requiring
+that $G$ satisfy a nontrivial identity. Without this restriction the statement fails for the
+absolutely free group on two generators, which is relatively free and finitely presented, while
+every subgroup of finite index is free of rank at least $2$ by Schreier's formula and hence has
+trivial centre, so is not nilpotent.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_11_73 :
-    ∀ (G : Type) [Group G], IsRelativelyFree G → Group.IsFinitelyPresented G →
+    ∀ (G : Type) [Group G], IsRelativelyFree G → SatisfiesNontrivialIdentity G →
+      Group.IsFinitelyPresented G →
       ∃ H : Subgroup G, H.FiniteIndex ∧ Group.IsNilpotent H := by
   sorry
 
-/-- Every absolutely free group is relatively free. -/
+/-- Every abelian group satisfies a nontrivial identity, namely $xyx^{-1}y^{-1} = 1$. -/
 @[category test, AMS 20]
-theorem isRelativelyFree_freeGroup (α : Type*) : IsRelativelyFree (FreeGroup α) := by
-  classical
-  refine ⟨Set.range FreeGroup.of, FreeGroup.closure_range_of α, ?_⟩
-  intro f
-  refine ⟨FreeGroup.lift (fun a => f ⟨FreeGroup.of a, ⟨a, rfl⟩⟩), ?_⟩
-  rintro ⟨_, a, rfl⟩
-  exact FreeGroup.lift_apply_of
+theorem satisfiesNontrivialIdentity_of_commGroup (G : Type*) [CommGroup G] :
+    SatisfiesNontrivialIdentity G := by
+  refine ⟨FreeGroup.of 0 * FreeGroup.of 1 * (FreeGroup.of 0)⁻¹ * (FreeGroup.of 1)⁻¹, ?_, ?_⟩
+  · intro h
+    have := congrArg (FreeGroup.lift fun n : ℕ => if n = 0 then Equiv.swap (0 : Fin 3) 1
+      else Equiv.swap (1 : Fin 3) 2) h
+    simp [FreeGroup.lift_apply_of] at this
+    exact absurd this (by decide)
+  · intro v
+    simp [mul_comm]
 
 end Kourovka.«11.73»
