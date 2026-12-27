@@ -38,23 +38,21 @@ namespace Mathoverflow491563
 
 open Polynomial
 
-/-- The central trinomial coefficient $T_n$, the coefficient of $x^n$ in $(x^2+x+1)^n$. -/
-noncomputable def T (n : ℕ) : ℕ :=
-  ((X ^ 2 + X + 1 : ℕ[X]) ^ n).coeff n
-
 /-- The polynomial $S_n(q)=\sum_{k=0}^n\binom nk^2T_kT_{n-k}q^k$. -/
 noncomputable def S (n : ℕ) : ℤ[X] :=
-  ∑ k ∈ Finset.range (n + 1), C (((n.choose k) ^ 2 * T k * T (n - k) : ℕ) : ℤ) * X ^ k
+  ∑ k ∈ Finset.range (n + 1),
+    C (((n.choose k) ^ 2 * Nat.centralTrinomial k * Nat.centralTrinomial (n - k) : ℕ) : ℤ) * X ^ k
 
 /-- The polynomial $T_n(q)=\sum_{k=0}^n\binom nkT_kT_{n-k}q^k$. -/
 noncomputable def Tpoly (n : ℕ) : ℤ[X] :=
-  ∑ k ∈ Finset.range (n + 1), C ((n.choose k * T k * T (n - k) : ℕ) : ℤ) * X ^ k
+  ∑ k ∈ Finset.range (n + 1),
+    C ((n.choose k * Nat.centralTrinomial k * Nat.centralTrinomial (n - k) : ℕ) : ℤ) * X ^ k
 
 /-- Conjecture 1. For every integer $n>1$, the central trinomial coefficient $T_n$ is not a
 perfect power. -/
 @[category research open, AMS 5 11]
 theorem mathoverflow_491563 :
-    ∀ n : ℕ, 1 < n → ¬ Nat.IsPerfectPower (T n) := by
+    ∀ n : ℕ, 1 < n → ¬ Nat.IsPerfectPower (Nat.centralTrinomial n) := by
   sorry
 
 /-- Conjecture 2. The sequences $(S_n(q))_{n\ge4}$ and $(T_n(q))_{n\ge4}$ are $q$-log-convex:
