@@ -27,7 +27,8 @@ the colors on the edges incident to any vertex form an interval of consecutive i
 A bipartite graph is *$(a, b)$-biregular* if the vertices in one part all have degree $a$ and
 the vertices in the other part all have degree $b$.
 
-It is conjectured that every biregular bipartite graph has an interval edge-coloring. This is
+It is conjectured that every finite simple biregular bipartite graph has an interval edge-coloring
+([CP26, §1](https://arxiv.org/html/2609.15873v1#S1)). This is
 known when $a = 2$ and for $(3, 6)$-biregular graphs, but the conjecture is wide open in
 general; the first unsolved case is $(3, 4)$.
 
@@ -69,7 +70,7 @@ def IsIntervalEdgeColoring {V : Type*} (G : SimpleGraph V) (c : Sym2 V → ℕ) 
 /--
 **The interval edge-coloring conjecture for biregular bipartite graphs.**
 
-Every biregular bipartite graph has an interval edge-coloring.
+Every finite simple biregular bipartite graph has an interval edge-coloring.
 -/
 @[category research open, AMS 5]
 theorem biregular_interval_edge_coloring_conjecture :
