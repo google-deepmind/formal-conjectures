@@ -51,7 +51,7 @@ The conjecture is proved if $\varphi$ has prime order (E. Jabara, 2008). If $G$ 
 generated, then $G$ does not have to be almost solvable (K. Dekimpe, D. Gonçalves, 2014), but if
 it is of finite upper rank, then it has to be almost solvable (E. Troitsky, 2025).
 -/
-@[category research open, question, AMS 20]
+@[category research open, AMS 20]
 theorem kourovka_19_28 :
     ∀ (G : Type) [Group G] [Group.FG G] [Group.ResiduallyFinite G],
       (∃ φ : MulAut G, ReidemeisterFinite φ) →
