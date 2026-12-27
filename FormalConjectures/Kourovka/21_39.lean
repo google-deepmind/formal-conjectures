@@ -45,7 +45,7 @@ this question.
 
 @[expose] public section
 
-namespace CharacteristicallySimpleAutomorphismOrbits
+namespace Kourovka.«21_39»
 
 /-- A group is locally finite if every finite subset generates a finite subgroup. -/
 def IsLocallyFinite (G : Type*) [Group G] : Prop :=
@@ -106,4 +106,4 @@ theorem kourovka_21_39 :
         HasFinitelyManyAutomorphismOrbits G ∧ ¬ Group.ResiduallyFinite G := by
   sorry
 
-end CharacteristicallySimpleAutomorphismOrbits
+end Kourovka.«21_39»
