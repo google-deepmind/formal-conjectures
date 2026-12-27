@@ -29,25 +29,6 @@ by B. Amberg
 
 namespace Kourovka.«18.2»
 
-/-- A group is a *Prüfer $p$-group* (quasicyclic $p$-group) if it is the union of an ascending
-chain of cyclic subgroups of orders $p^0, p^1, p^2, \ldots$. -/
-def IsPruferGroup (p : ℕ) (P : Type) [Group P] : Prop :=
-  p.Prime ∧ ∃ C : ℕ → Subgroup P,
-    (∀ n, C n ≤ C (n + 1)) ∧
-    (∀ n, IsCyclic (C n) ∧ Nat.card (C n) = p ^ n) ∧
-    ∀ x : P, ∃ n, x ∈ C n
-
-/-- A group is a *direct product of finitely many Prüfer groups* if it is isomorphic to a
-finite product $\prod_i P_i$ in which each $P_i$ is a Prüfer $p_i$-group for some prime $p_i$. -/
-def IsFiniteProductOfPruferGroups (H : Type) [Group H] : Prop :=
-  ∃ (n : ℕ) (P : Fin n → Type) (_ : ∀ i, Group (P i)),
-    (∀ i, ∃ p, IsPruferGroup p (P i)) ∧ Nonempty (H ≃* ((i : Fin n) → P i))
-
-/-- A group is a *Chernikov group* if it has a subgroup of finite index that is a direct
-product of finitely many Prüfer groups. -/
-def IsChernikov (G : Type) [Group G] : Prop :=
-  ∃ H : Subgroup G, H.FiniteIndex ∧ IsFiniteProductOfPruferGroups H
-
 /-- A group *has an abelian subgroup of index at most $2$* if some abelian subgroup has finite
 index at most $2$. (Mathlib's `Subgroup.index` is $0$ for infinite index.) -/
 def HasAbelianSubgroupIndexLETwo (G : Type) [Group G] : Prop :=
