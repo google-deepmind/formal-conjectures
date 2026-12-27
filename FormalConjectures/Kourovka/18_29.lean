@@ -72,8 +72,12 @@ def IsAbnormal {G : Type*} [Group G] (H : Subgroup G) : Prop :=
 Let $\mathfrak{F}$ be a Fitting class of finite soluble groups which contains every finite soluble
 group $G = AB$, where $A$ and $B$ are abnormal subgroups of $G$ belonging to $\mathfrak{F}$.
 Is $\mathfrak{F}$ a formation?
+
+This was answered affirmatively by [Nilradical's December 13 result
+record](https://nilradical.ai/results/kourovka-18-29/), whose pinned Lean theorem covers the same
+hypotheses and conclusion.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_18_29 :
     ∀ F : GroupClass, IsFittingClass F →
       (∀ (G : Type) [Group G], F G → Group.IsSolvable G) →
