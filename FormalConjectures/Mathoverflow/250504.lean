@@ -22,8 +22,8 @@ public import FormalConjecturesUtil
 /-!
 # Mathoverflow 250504: Sums of a palindrome and a prime
 
-Helfgott proved that every odd number greater than $5$ is the sum of three primes, and Cilleruelo
-and Luca proved that every positive integer is the sum of three palindromes.
+Helfgott proved that every odd number greater than $5$ is the sum of three primes, and Cilleruelo,
+Luca, and Baxter proved that every positive integer is the sum of three palindromes.
 
 Is every integer greater than $1$ the sum of a prime and a nonnegative palindrome, that is, a
 number whose base-$10$ expansion reads the same forwards and backwards? One-digit numbers and $0$
