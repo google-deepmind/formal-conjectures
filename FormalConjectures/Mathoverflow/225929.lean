@@ -47,7 +47,7 @@ integer $n$?
 -/
 @[category research open, question, AMS 11]
 theorem mathoverflow_225929 :
-    ∃ d : ℝ, ∀ n : ℕ, 0 < n → (⌊d ^ n⌋₊).Prime := by
+    ∃ d : ℝ, ∀ n : ℕ, 0 < n → Nat.Prime ⌊d ^ n⌋₊ := by
   sorry
 
 end Mathoverflow225929
