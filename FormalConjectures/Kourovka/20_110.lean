@@ -35,7 +35,8 @@ subgroups of index at most $n$ is neither polynomial nor of maximal type $n^{cn}
 The December 2026 Kourovka Notebook lists Problem 20.110 with no solution comment.
 
 *References:*
-- [Kou26] The Kourovka Notebook, 21st edition, 2026. arXiv:1401.0300. Problem 20.110.
+- [Kou26] The Kourovka Notebook, 21st edition, December 2026. Problem 20.110.
+  [arXiv:1401.0300v52](https://arxiv.org/html/1401.0300v52).
 - C. Chou, *Elementary amenable groups*, Illinois J. Math. **24** (1980), 396--407.
 - L. Pyber, *Groups of intermediate subgroup growth and a problem of Grothendieck*,
   Duke Math. J. **121** (2004), 169--188.
@@ -47,7 +48,7 @@ open Filter
 open scoped Pointwise symmDiff
 open GromovPolynomialGrowth
 
-namespace HereditarilyJustInfiniteGroups
+namespace Kourovka.«20.110»
 
 /-- A group is just infinite if it is infinite and every proper quotient is finite. -/
 def IsJustInfinite (G : Type*) [Group G] : Prop :=
@@ -246,4 +247,4 @@ theorem kourovka_20_110_d :
         HasIntermediateSubgroupGrowth G := by
   sorry
 
-end HereditarilyJustInfiniteGroups
+end Kourovka.«20.110»
