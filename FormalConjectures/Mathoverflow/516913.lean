@@ -63,4 +63,15 @@ theorem mathoverflow_516913 :
         (m = 2 ∨ 4 ∣ m)) := by
   sorry
 
+/-- For every $m\ge3$ with $4\nmid m$, does the minimum deletion count $\mathcal M(m,n)$ tend
+to infinity as $n\to\infty$? Equivalently, for each deletion budget $B$, does every
+sufficiently long grid of width $m$ have no deletion set of cardinality at most $B$ that leaves
+exactly one Hamiltonian cycle? -/
+@[category research open, question, AMS 5]
+theorem mathoverflow_516913.variants.limit :
+    ∀ m : ℕ, 3 ≤ m → ¬ 4 ∣ m →
+      ∀ B : ℕ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+        ∀ D : Finset (Fin m × Fin n), LeavesUniqueCycle m n D → B < D.card := by
+  sorry
+
 end Mathoverflow516913
