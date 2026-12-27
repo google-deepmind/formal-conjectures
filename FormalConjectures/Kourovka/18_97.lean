@@ -27,6 +27,8 @@ by N. M. Suchkov
 
 @[expose] public section
 
+open Subgroup
+
 namespace Kourovka.«18.97»
 
 /--
@@ -37,25 +39,6 @@ def IsZassenhaus {X : Type*} (G : Subgroup (Equiv.Perm X)) : Prop :=
   MulAction.IsMultiplyPretransitive G X 2 ∧
     ∀ x y z : X, x ≠ y → x ≠ z → y ≠ z →
       ∀ g : G, g • x = x → g • y = y → g • z = z → g = 1
-
-/-- The conjugate $g H g^{-1}$ of a subgroup $H$. -/
-def conjugate {A : Type*} [Group A] (H : Subgroup A) (g : A) : Subgroup A :=
-  H.map (MulAut.conj g).toMonoidHom
-
-/--
-The group $A$ is a Frobenius group with kernel $U$ and complement $H$, in the sense of Kourovka
-Problem 6.55: $A$ is the semidirect product of the normal subgroup $U$ and the subgroup $H$,
-$H \cap H^g = 1$ for every $g \notin H$, and the nonidentity elements of $U$ are exactly the
-elements of $A$ that lie in no conjugate of $H$. Both $U$ and $H$ are required to be nontrivial.
--/
-def IsFrobenius {A : Type*} [Group A] (U H : Subgroup A) : Prop :=
-  U ≠ ⊥ ∧ H ≠ ⊥ ∧ U.Normal ∧ U ⊓ H = ⊥ ∧ U ⊔ H = ⊤ ∧
-    (∀ g : A, g ∉ H → H ⊓ conjugate H g = ⊥) ∧
-    ∀ g : A, (g ∈ U ∧ g ≠ 1) ↔ ¬ ∃ a : A, g ∈ conjugate H a
-
-/-- A group is locally finite if every finite subset generates a finite subgroup. -/
-def IsLocallyFiniteGroup (A : Type*) [Group A] : Prop :=
-  ∀ s : Set A, s.Finite → Finite (Subgroup.closure s)
 
 /--
 Let $G$ be a periodic Zassenhaus group. Suppose that the stabilizer of a point is a Frobenius
