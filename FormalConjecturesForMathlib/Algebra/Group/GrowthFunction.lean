@@ -152,4 +152,29 @@ def HasSuperPolynomialGrowth (G : Type*) [Group G] : Prop :=
     ∀ d : ℕ, ∃ C : ℕ, 0 < C ∧
       ∀ᶠ n : ℕ in atTop, (n : ℝ) ^ d ≤ (GrowthFunction S (C * n) : ℝ)
 
+/-- A finitely generated group has *exponential growth* if the growth function of some finite
+generating set satisfies $\gamma(n) \geqslant c^n$ for some $c > 1$ and all sufficiently large
+$n$. -/
+def HasExponentialGrowth (G : Type*) [Group G] : Prop :=
+  ∃ S : Set G, S.Finite ∧ Subgroup.closure S = ⊤ ∧
+    ∃ c : ℝ, 1 < c ∧ ∀ᶠ n : ℕ in atTop, c ^ n ≤ (GrowthFunction S n : ℝ)
+
+/-- The growth function with respect to the empty set is constantly $1$. -/
+theorem growthFunction_empty (G : Type*) [Group G] (n : ℕ) :
+    GrowthFunction (∅ : Set G) n = 1 := by
+  have h : CayleyBall (∅ : Set G) n = {1} := by
+    ext g
+    constructor
+    · rintro ⟨l, _, hl, rfl⟩
+      have : l = [] := by
+        cases l with
+        | nil => rfl
+        | cons a t => simpa using hl a (by simp)
+      simp [this]
+    · intro hg
+      simp only [Set.mem_singleton_iff] at hg
+      subst hg
+      exact one_mem_cayleyBall _ _
+  simp [GrowthFunction, h]
+
 end GromovPolynomialGrowth

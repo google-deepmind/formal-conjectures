@@ -33,13 +33,6 @@ namespace Kourovka.«17.87»
 
 open GromovPolynomialGrowth Filter
 
-/-- A finitely generated group has *exponential growth* if the growth function of some
-(equivalently, every) finite generating set satisfies $\gamma(n) \ge c^n$ for some $c > 1$ and
-all sufficiently large $n$. -/
-def HasExponentialGrowth (G : Type*) [Group G] : Prop :=
-  ∃ S : Set G, S.Finite ∧ Subgroup.closure S = ⊤ ∧
-    ∃ c : ℝ, 1 < c ∧ ∀ᶠ n : ℕ in atTop, c ^ n ≤ (GrowthFunction S n : ℝ)
-
 /-- A finitely generated group has *intermediate growth* if its growth is neither polynomial nor
 exponential. -/
 def HasIntermediateGrowth (G : Type*) [Group G] : Prop :=
