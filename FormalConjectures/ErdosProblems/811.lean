@@ -88,7 +88,8 @@ Axenovich and Clemen [AxCl24, Theorem 3.3]: let $\ell \ge 3$ be odd and
 $m = \lfloor \sqrt{\ell} + 7/2 \rfloor$. For every $k \ge 1$ there is a balanced $\ell$-colouring of
 $K_{(\ell + 1)^k}$ with no rainbow $K_m$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/MelQiao/lean-proofs/blob/f349b55f282063c6cb29238fdd5655ae61ee6891/Erdos811/Solution.lean#L332"]
 theorem erdos_811.variants.axenovich_clemen (ℓ k : ℕ) (hℓ : 3 ≤ ℓ) (hodd : Odd ℓ) (hk : 1 ≤ k) :
     ∃ C : TopEdgeLabeling (Fin ((ℓ + 1) ^ k)) (Fin ℓ), IsBalanced C ∧
       ∀ f : (⊤ : SimpleGraph (Fin ⌊Real.sqrt ℓ + 7 / 2⌋₊)).Copy ⊤, ¬ IsRainbow f.toHom C := by
