@@ -15,7 +15,7 @@ limitations under the License.
 -/
 module
 
-public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.RepresentationTheory.FDRep
 public import Mathlib.RepresentationTheory.Irreducible
 
@@ -34,14 +34,14 @@ namespace Group
 open CategoryTheory
 
 /-- The set of degrees of simple finite-dimensional complex representations of `G`. -/
-def characterDegrees (G : Type) [Group G] : Set ℕ :=
+def characterDegrees (G : Type*) [Group G] : Set ℕ :=
   {d : ℕ | ∃ V : FDRep ℂ G, Simple V ∧ Module.finrank ℂ V = d}
 
 /-- The largest dimension of a simple finite-dimensional complex representation of `G`. -/
-noncomputable def maxCharacterDegree (G : Type) [Group G] : ℕ :=
+noncomputable def maxCharacterDegree (G : Type*) [Group G] : ℕ :=
   sSup (characterDegrees G)
 
-private lemma fdrep_hom_injective {G : Type} [Group G] {W V : FDRep ℂ G} (f : W ⟶ V) [Mono f] :
+private lemma fdrep_hom_injective {G : Type*} [Group G] {W V : FDRep ℂ G} (f : W ⟶ V) [Mono f] :
     Function.Injective f.hom.hom.hom := by
   rw [injective_iff_map_eq_zero]
   intro w hw
@@ -66,7 +66,7 @@ private lemma fdrep_hom_injective {G : Type} [Group G] {W V : FDRep ℂ G} (f : 
   have hinc0 : inc = 0 := (cancel_mono f).mp hcomp
   exact congr_arg (fun m : WK ⟶ W => m.hom.hom.hom ⟨w, hw⟩) hinc0
 
-private lemma fdrep_isIso_of_bijective {G : Type} [Group G] {W V : FDRep ℂ G} (f : W ⟶ V)
+private lemma fdrep_isIso_of_bijective {G : Type*} [Group G] {W V : FDRep ℂ G} (f : W ⟶ V)
     (hbij : Function.Bijective f.hom.hom.hom) : IsIso f := by
   let e : W ≃ₗ[ℂ] V := LinearEquiv.ofBijective f.hom.hom.hom hbij
   refine ⟨⟨{ hom := FGModuleCat.ofHom e.symm.toLinearMap, comm := fun g => ?_ }, ?_, ?_⟩⟩
@@ -84,7 +84,7 @@ private lemma fdrep_isIso_of_bijective {G : Type} [Group G] {W V : FDRep ℂ G} 
     exact e.apply_symm_apply v
 
 /-- Zero is never an irreducible character degree, since a simple representation is non-zero. -/
-theorem zero_not_mem_characterDegrees (G : Type) [Group G] : 0 ∉ characterDegrees G := by
+theorem zero_not_mem_characterDegrees (G : Type*) [Group G] : 0 ∉ characterDegrees G := by
   rintro ⟨V, hV, h0⟩
   have : Subsingleton V := Module.finrank_zero_iff.mp h0
   have hid : (𝟙 V : V ⟶ V) = 0 := by
@@ -93,7 +93,7 @@ theorem zero_not_mem_characterDegrees (G : Type) [Group G] : 0 ∉ characterDegr
   exact (hV.mono_isIso_iff_nonzero (𝟙 V)).mp inferInstance hid
 
 /-- The trivial one-dimensional representation is simple, so `1 ∈ characterDegrees G`. -/
-theorem one_mem_characterDegrees (G : Type) [Group G] : 1 ∈ characterDegrees G := by
+theorem one_mem_characterDegrees (G : Type*) [Group G] : 1 ∈ characterDegrees G := by
   let V : FDRep ℂ G := FDRep.of (Representation.trivial ℂ G ℂ)
   have hfinV : Module.finrank ℂ V = 1 := Module.finrank_self ℂ
   refine ⟨V, ⟨fun {W} f hf => ?_⟩, hfinV⟩
@@ -127,7 +127,7 @@ theorem one_mem_characterDegrees (G : Type) [Group G] : 1 ∈ characterDegrees G
 
 /-- Pulling back a simple finite-dimensional representation along a surjective group homomorphism
 preserves simplicity, so `characterDegrees H ⊆ characterDegrees G`. -/
-theorem characterDegrees_subset_of_surjective {G H : Type} [Group G] [Group H]
+theorem characterDegrees_subset_of_surjective {G H : Type*} [Group G] [Group H]
     (f : G →* H) (hf : Function.Surjective f) :
     characterDegrees H ⊆ characterDegrees G := by
   rintro d ⟨V, hV, rfl⟩
@@ -181,15 +181,73 @@ theorem characterDegrees_subset_of_surjective {G H : Type} [Group G] [Group H]
     exact fdrep_isIso_of_bijective g ⟨hinj, hsurj⟩
 
 /-- Isomorphic groups have the same set of irreducible character degrees. -/
-theorem characterDegrees_congr {G H : Type} [Group G] [Group H] (e : G ≃* H) :
+theorem characterDegrees_congr {G H : Type*} [Group G] [Group H] (e : G ≃* H) :
     characterDegrees G = characterDegrees H :=
   Set.Subset.antisymm
     (characterDegrees_subset_of_surjective e.symm.toMonoidHom e.symm.surjective)
     (characterDegrees_subset_of_surjective e.toMonoidHom e.surjective)
 
 /-- For any groups `G` and `H`, `characterDegrees G ⊆ characterDegrees (G × H)`. -/
-theorem characterDegrees_subset_prod_left (G H : Type) [Group G] [Group H] :
+theorem characterDegrees_subset_prod_left (G H : Type*) [Group G] [Group H] :
     characterDegrees G ⊆ characterDegrees (G × H) :=
   characterDegrees_subset_of_surjective (MonoidHom.fst G H) Prod.fst_surjective
+
+/-- For any finite abelian group $G$, every irreducible complex representation has degree $1$,
+so $\operatorname{cd}(G) = \{1\}$. -/
+theorem charDegrees_commGroup (G : Type*) [CommGroup G] [Fintype G] :
+    Group.characterDegrees G = {1} := by
+  ext d
+  simp only [Set.mem_singleton_iff]
+  constructor
+  · rintro ⟨V, hV, rfl⟩
+    have : Representation.IsIrreducible V.ρ := by
+      have hnt : Nontrivial (Subrepresentation V.ρ) := by
+        refine ⟨⟨⊥, ⊤, fun h => ?_⟩⟩
+        have hsub : Subsingleton V := by
+          refine ⟨fun x y => ?_⟩
+          have hx : x ∈ (⊤ : Subrepresentation V.ρ) := trivial
+          have hy : y ∈ (⊤ : Subrepresentation V.ρ) := trivial
+          rw [← h] at hx hy
+          have hx0 : x = 0 := hx
+          have hy0 : y = 0 := hy
+          rw [hx0, hy0]
+        have hid : (𝟙 V : V ⟶ V) = 0 := by ext x; exact Subsingleton.elim _ _
+        exact (hV.mono_isIso_iff_nonzero (𝟙 V)).mp inferInstance hid
+      refine @IsSimpleOrder.mk _ _ _ hnt (fun W => ?_)
+      let ρW : Representation ℂ G W.toSubmodule :=
+        { toFun := fun g => (V.ρ g).restrict (W.apply_mem_toSubmodule g)
+          map_one' := by ext ⟨x, hx⟩; simp
+          map_mul' := fun g₁ g₂ => by ext ⟨x, hx⟩; simp }
+      let VW : FDRep ℂ G := FDRep.of ρW
+      let inc : VW ⟶ V :=
+        { hom := FGModuleCat.ofHom W.toSubmodule.subtype
+          comm := fun g => by ext ⟨x, hx⟩; rfl }
+      have hmono : Mono inc := by
+        refine ⟨fun {Z} a b hab => ?_⟩
+        ext z
+        have h := congr_arg (fun m : Z ⟶ V => m.hom.hom.hom z) hab
+        exact h
+      by_cases hinc : inc = 0
+      · left
+        ext x
+        change x ∈ W.toSubmodule ↔ x = 0
+        constructor
+        · intro hx
+          exact congr_arg (fun m : VW ⟶ V => m.hom.hom.hom ⟨x, hx⟩) hinc
+        · rintro rfl
+          exact W.toSubmodule.zero_mem
+      · right
+        have hiso : IsIso inc := (hV.mono_isIso_iff_nonzero inc).mpr hinc
+        ext x
+        constructor
+        · intro _; trivial
+        · intro _
+          have hcomp := IsIso.inv_hom_id inc
+          have hx : (((inv inc).hom.hom.hom x : W.toSubmodule) : V) = x :=
+            congr_arg (fun m : V ⟶ V => m.hom.hom.hom x) hcomp
+          exact hx ▸ ((inv inc).hom.hom.hom x).2
+    exact Representation.IsIrreducible.finrank_eq_one_of_isMulCommutative (ρ := V.ρ)
+  · rintro rfl
+    exact Group.one_mem_characterDegrees G
 
 end Group

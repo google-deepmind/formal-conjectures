@@ -77,70 +77,11 @@ theorem huppert_rho_sigma_conjecture :
   sorry
 
 open CategoryTheory in
-/-- For any finite abelian group $G$, every irreducible complex representation has degree $1$,
-so $\operatorname{cd}(G) = \{1\}$. -/
-@[category test, AMS 20]
-theorem charDegrees_commGroup (G : Type) [CommGroup G] [Fintype G] :
-    Group.characterDegrees G = {1} := by
-  ext d
-  simp only [Set.mem_singleton_iff]
-  constructor
-  · rintro ⟨V, hV, rfl⟩
-    have : Representation.IsIrreducible V.ρ := by
-      have hnt : Nontrivial (Subrepresentation V.ρ) := by
-        refine ⟨⟨⊥, ⊤, fun h => ?_⟩⟩
-        have hsub : Subsingleton V := by
-          refine ⟨fun x y => ?_⟩
-          have hx : x ∈ (⊤ : Subrepresentation V.ρ) := trivial
-          have hy : y ∈ (⊤ : Subrepresentation V.ρ) := trivial
-          rw [← h] at hx hy
-          have hx0 : x = 0 := hx
-          have hy0 : y = 0 := hy
-          rw [hx0, hy0]
-        have hid : (𝟙 V : V ⟶ V) = 0 := by ext x; exact Subsingleton.elim _ _
-        exact (hV.mono_isIso_iff_nonzero (𝟙 V)).mp inferInstance hid
-      refine @IsSimpleOrder.mk _ _ _ hnt (fun W => ?_)
-      let ρW : Representation ℂ G W.toSubmodule :=
-        { toFun := fun g => (V.ρ g).restrict (W.apply_mem_toSubmodule g)
-          map_one' := by ext ⟨x, hx⟩; simp
-          map_mul' := fun g₁ g₂ => by ext ⟨x, hx⟩; simp }
-      let VW : FDRep ℂ G := FDRep.of ρW
-      let inc : VW ⟶ V :=
-        { hom := FGModuleCat.ofHom W.toSubmodule.subtype
-          comm := fun g => by ext ⟨x, hx⟩; rfl }
-      have hmono : Mono inc := by
-        refine ⟨fun {Z} a b hab => ?_⟩
-        ext z
-        have h := congr_arg (fun m : Z ⟶ V => m.hom.hom.hom z) hab
-        exact h
-      by_cases hinc : inc = 0
-      · left
-        ext x
-        change x ∈ W.toSubmodule ↔ x = 0
-        constructor
-        · intro hx
-          exact congr_arg (fun m : VW ⟶ V => m.hom.hom.hom ⟨x, hx⟩) hinc
-        · rintro rfl
-          exact W.toSubmodule.zero_mem
-      · right
-        have hiso : IsIso inc := (hV.mono_isIso_iff_nonzero inc).mpr hinc
-        ext x
-        constructor
-        · intro _; trivial
-        · intro _
-          have hcomp := IsIso.inv_hom_id inc
-          have hx : (((inv inc).hom.hom.hom x : W.toSubmodule) : V) = x :=
-            congr_arg (fun m : V ⟶ V => m.hom.hom.hom x) hcomp
-          exact hx ▸ ((inv inc).hom.hom.hom x).2
-    exact Representation.IsIrreducible.finrank_eq_one_of_isMulCommutative (ρ := V.ρ)
-  · rintro rfl
-    exact Group.one_mem_characterDegrees G
-
 /-- For any finite abelian group $G$, $\rho(G) = 0$ and $\sigma(G) = 0$. -/
 @[category test, AMS 20]
 theorem rho_and_sigma_commGroup (G : Type) [CommGroup G] [Fintype G] :
     rho G = 0 ∧ sigma G = 0 := by
-  have hcd := charDegrees_commGroup G
+  have hcd := Group.charDegrees_commGroup G
   have hrhoSet : rhoSet G = ∅ := by
     ext p
     simp only [rhoSet, hcd, Set.mem_ofPred_eq, Set.mem_singleton_iff, exists_eq_left,
