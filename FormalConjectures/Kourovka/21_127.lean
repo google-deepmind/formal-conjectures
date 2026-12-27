@@ -31,9 +31,9 @@ by I. Soroko
 namespace Kourovka.«21.127»
 
 /--
-The right-angled Artin group $A(Gamma)$ associated to a simple graph $Gamma$ on vertex set $V$:
+The right-angled Artin group $A(\Gamma)$ associated to a simple graph $\Gamma$ on vertex set $V$:
 the group presented by generators $V$ and commutation relators $[u, v] = u v u^{-1} v^{-1}$ for
-each edge ${u, v}$ of $Gamma$.
+each edge $\{u, v\}$ of $\Gamma$.
 -/
 def RightAngledArtinGroup {V : Type*} (Γ : SimpleGraph V) : Type _ :=
   PresentedGroup {r : FreeGroup V | ∃ u v : V, Γ.Adj u v ∧
@@ -42,27 +42,16 @@ def RightAngledArtinGroup {V : Type*} (Γ : SimpleGraph V) : Type _ :=
 instance {V : Type*} (Γ : SimpleGraph V) : Group (RightAngledArtinGroup Γ) :=
   inferInstanceAs (Group (PresentedGroup _))
 
-/-- An element $g in G$ is a product of $k$ commutators $[a, b] = a b a^{-1} b^{-1}$. -/
-def IsProdOfCommutators {G : Type*} [Group G] (k : ℕ) (g : G) : Prop :=
-  ∃ l : List (G × G), l.length = k ∧ (l.map fun p => p.1 * p.2 * p.1⁻¹ * p.2⁻¹).prod = g
-
 /--
-The commutator length $operatorname{cl}(g)$ of $g in [G, G]$ is the least number of commutators
-in $G$ whose product is $g$.
--/
-noncomputable def commutatorLength {G : Type*} [Group G] (g : G) : ℕ :=
-  sInf {k : ℕ | IsProdOfCommutators k g}
+Let $G$ be a right-angled Artin group. Is the stable commutator length $\operatorname{scl}(g)$ a
+rational number for every $g \in [G, G]$?
 
-/--
-The stable commutator length $operatorname{scl}(g) = lim_{n 	o infty} operatorname{cl}(g^n) / n$,
-equivalently (by subadditivity) $inf_{n ge 1} operatorname{cl}(g^n) / n$.
--/
-noncomputable def stableCommutatorLength {G : Type*} [Group G] (g : G) : ℝ :=
-  ⨅ n : ℕ+, (commutatorLength (g ^ (n : ℕ)) : ℝ) / (n : ℝ)
-
-/--
-Let $G$ be a right-angled Artin group. Is the stable commutator length $operatorname{scl}(g)$ a
-rational number for every $g in [G, G]$?
+It is enough to consider finite graphs $\Gamma$. Every element $g$ of $A(\Gamma)$ is a word in
+finitely many generators, so it lies in the subgroup $A(\Gamma')$ induced by the finite induced
+subgraph $\Gamma'$ on those generators. Sending the remaining generators to the identity gives a
+retraction $A(\Gamma) \to A(\Gamma')$. Both the inclusion and the retraction send commutators to
+commutators and fix $g$ and its powers, so they preserve the commutator lengths
+$\operatorname{cl}(g^n)$ and hence $\operatorname{scl}(g)$.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_21_127 :
@@ -73,22 +62,15 @@ theorem kourovka_21_127 :
 
 /-- The identity element has commutator length $0$. -/
 @[category test, AMS 20]
-theorem commutatorLength_one (G : Type*) [Group G] : commutatorLength (1 : G) = 0 := by
-  rw [commutatorLength]
-  apply Nat.eq_zero_of_le_zero
-  exact Nat.sInf_le ⟨[], rfl, rfl⟩
-
-/-- The identity element has stable commutator length $0$. -/
-@[category test, AMS 20]
-theorem stableCommutatorLength_one (G : Type*) [Group G] :
-    stableCommutatorLength (1 : G) = 0 := by
-  simp only [stableCommutatorLength, one_pow, commutatorLength_one, Nat.cast_zero, zero_div]
-  exact ciInf_const
+theorem commutatorLength_one (G : Type*) [Group G] : commutatorLength (1 : G) = 0 :=
+  Nat.sInf_eq_zero.2 (Or.inl ⟨[], by simp⟩)
 
 /-- Any single commutator has commutator length at most $1$. -/
 @[category test, AMS 20]
 theorem commutatorLength_commutator_le_one {G : Type*} [Group G] (a b : G) :
     commutatorLength (a * b * a⁻¹ * b⁻¹) ≤ 1 := by
-  exact Nat.sInf_le ⟨[(a, b)], rfl, by simp⟩
+  refine Nat.sInf_le ⟨[a * b * a⁻¹ * b⁻¹], rfl, fun x hx => ?_, by simp⟩
+  rw [List.mem_singleton] at hx
+  exact hx ▸ commutator_mem_commutatorSet a b
 
 end Kourovka.«21.127»
