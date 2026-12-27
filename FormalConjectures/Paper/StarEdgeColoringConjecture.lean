@@ -21,9 +21,11 @@ public import FormalConjecturesUtil
 /-!
 # The star edge-colouring conjecture for subcubic graphs
 
-A *star edge-colouring* of a graph is a proper edge-colouring with no bichromatic path on four
-vertices and no bichromatic cycle of length four. Equivalently, the union of any two colour
-classes is a forest of stars. The least number of colours in a star edge-colouring of $G$ is the
+A *star edge-colouring* of a graph is a proper edge-colouring with no bichromatic path of length
+four (five vertices) and no bichromatic cycle of length four. Equivalently, the union of any two
+colour classes is an acyclic graph whose components are stars or paths with at most three edges.
+Thus a star edge-colouring of $G$ corresponds to a star vertex-colouring of the line graph of $G$.
+The least number of colours in a star edge-colouring of $G$ is the
 *star chromatic index* $\chi'_{st}(G)$.
 
 Dvořák, Mohar and Šámal proved that every subcubic graph (maximum degree at most $3$) has star
@@ -52,13 +54,13 @@ def walkColors {V : Type*} [DecidableEq V] {G : SimpleGraph V} {k : ℕ} (c : G.
     c ⟨e.1, p.edges_subset_edgeSet (List.mem_toFinset.mp e.2)⟩
 
 /--
-`c` is a **star edge-colouring** of `G`: it is a proper edge-colouring, no path with three
-edges (four vertices) is bichromatic, and no cycle of length four is bichromatic.
+`c` is a **star edge-colouring** of `G`: it is a proper edge-colouring, no path with four
+edges (five vertices) is bichromatic, and no cycle of length four is bichromatic.
 -/
 def IsStarEdgeColoring {V : Type*} [DecidableEq V] (G : SimpleGraph V) {k : ℕ}
     (c : G.edgeSet → Fin k) : Prop :=
   G.IsProperEdgeColoring c ∧
-  (∀ ⦃a b : V⦄ (p : G.Walk a b), p.IsPath → p.length = 3 → 3 ≤ (walkColors c p).card) ∧
+  (∀ ⦃a b : V⦄ (p : G.Walk a b), p.IsPath → p.length = 4 → 3 ≤ (walkColors c p).card) ∧
   (∀ ⦃a : V⦄ (p : G.Walk a a), p.IsCycle → p.length = 4 → 3 ≤ (walkColors c p).card)
 
 /-- `G` has a star edge-colouring with `k` colours. -/
@@ -102,7 +104,7 @@ theorem bot_starEdgeColorable_one (n : ℕ) : StarEdgeColorable (⊥ : SimpleGra
   · intro a p _ _
     exact (p.adj_getVert_succ (i := 0) (by omega)).elim
 
-/-- Giving every edge its own colour is a star edge-colouring, since a path with three edges and
+/-- Giving every edge its own colour is a star edge-colouring, since a path with four edges and
 a cycle of length four each have at least three edges, which then receive distinct colours. -/
 @[category test, AMS 5]
 theorem starEdgeColorable_card_edgeSet {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
@@ -121,6 +123,7 @@ theorem starEdgeColorable_card_edgeSet {V : Type} [Fintype V] [DecidableEq V] (G
   refine ⟨fun x => e x, ⟨G.isProperEdgeColoring_of_injective hinj, ?_, ?_⟩⟩
   · intro a b p hp hl
     rw [hcard p hp.edges_nodup, hl]
+    omega
   · intro a p hp hl
     rw [hcard p hp.isCircuit.isTrail.edges_nodup, hl]
     omega
