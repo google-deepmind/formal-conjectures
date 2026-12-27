@@ -46,7 +46,7 @@ namespace Mathoverflow450427
 /-- The prime sum graph on $\{1,\ldots,n\}$, where the vertex $i$ represents the number $i+1$.
 Two distinct vertices are adjacent when their sum is prime. -/
 def primeSumGraph (n : ℕ) : SimpleGraph (Fin n) where
-  Adj i j := i ≠ j ∧ ((i : ℕ) + 1 + ((j : ℕ) + 1)).Prime
+  Adj i j := i ≠ j ∧ Nat.Prime ((i : ℕ) + 1 + ((j : ℕ) + 1))
   symm := ⟨fun i j h => ⟨h.1.symm, by rw [Nat.add_comm]; exact h.2⟩⟩
   loopless := ⟨fun _ h => h.1 rfl⟩
 
