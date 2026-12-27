@@ -23,7 +23,10 @@ public import FormalConjecturesUtil
 Let $\sigma(n)$ be the sum of the positive divisors of $n$, and let $\operatorname{rad}(m)$ be
 the product of the distinct prime divisors of $m$, with $\operatorname{rad}(1)=1$.
 The source conjectures that $n\ge 1$ is quasiperfect, that is $\sigma(n)=2n+1$, if and only if
-$\operatorname{rad}(\sigma(n))=\operatorname{rad}(2n+1)$.
+$\operatorname{rad}(\sigma(n))=\operatorname{rad}(2n+1)$, and asks whether this conjecture has a
+counterexample. Since $\sigma(n)=2n+1$ implies the equality of radicals, a counterexample is an
+integer $n\ge 1$ with $\operatorname{rad}(\sigma(n))=\operatorname{rad}(2n+1)$ but
+$\sigma(n)\ne 2n+1$.
 It also conjectures that no integer $n>2$ satisfies both this equation and
 $\operatorname{rad}(\sigma(n)-1)=\operatorname{rad}(2n)$.
 
@@ -36,14 +39,17 @@ $\operatorname{rad}(\sigma(n)-1)=\operatorname{rad}(2n)$.
 
 namespace Mathoverflow337674
 
-/-- For every integer $n\ge 1$, $\sigma(n)=2n+1$ if and only if
-$\operatorname{rad}(\sigma(n))=\operatorname{rad}(2n+1)$. -/
-@[category research open, AMS 11]
+/-- Is there a counterexample to the conjecture that $n\ge 1$ is quasiperfect, that is
+$\sigma(n)=2n+1$, if and only if
+$\operatorname{rad}(\sigma(n))=\operatorname{rad}(2n+1)$? Equivalently, does there exist an
+integer $n\ge 1$ with $\operatorname{rad}(\sigma(n))=\operatorname{rad}(2n+1)$ and
+$\sigma(n)\ne 2n+1$? -/
+@[category research open, question, AMS 11]
 theorem mathoverflow_337674 :
-    ∀ n : ℕ, 1 ≤ n →
-      (ArithmeticFunction.sigma 1 n = 2 * n + 1 ↔
-        UniqueFactorizationMonoid.radical (ArithmeticFunction.sigma 1 n) =
-          UniqueFactorizationMonoid.radical (2 * n + 1)) := by
+    ∃ n : ℕ, 1 ≤ n ∧
+      UniqueFactorizationMonoid.radical (ArithmeticFunction.sigma 1 n) =
+        UniqueFactorizationMonoid.radical (2 * n + 1) ∧
+      ArithmeticFunction.sigma 1 n ≠ 2 * n + 1 := by
   sorry
 
 /-- There is no integer $n>2$ satisfying both
