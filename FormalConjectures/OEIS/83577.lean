@@ -38,20 +38,129 @@ namespace OeisA83577
 def IsStarPrime (p : ℕ) : Prop :=
   p.Prime ∧ ∃ n : ℕ, p = 6 * n * (n - 1) + 1
 
-@[category test, AMS 11]
-theorem thirteen_mem : IsStarPrime 13 := by
-  refine ⟨by norm_num, 2, by norm_num⟩
+/-- The members of the sequence up to the fifth term are exactly its first five terms. -/
+@[category API, AMS 11]
+theorem enumeration {p : ℕ} (hp : p ≤ 337) :
+    IsStarPrime p ↔ p ∈ ({13, 37, 73, 181, 337} : Finset ℕ) := by
+  constructor
+  · rintro ⟨hprime, n, rfl⟩
+    have hb : n ≤ 8 := by
+      by_contra h
+      have hge : 9 ≤ n := by omega
+      have hsub : 8 ≤ n - 1 := by omega
+      have := Nat.mul_le_mul hge hsub
+      nlinarith
+    interval_cases n <;> norm_num at *
+  · intro h
+    simp only [Finset.mem_insert, Finset.mem_singleton] at h
+    rcases h with rfl | rfl | rfl | rfl | rfl
+    · exact ⟨by norm_num, 2, by norm_num⟩
+    · exact ⟨by norm_num, 3, by norm_num⟩
+    · exact ⟨by norm_num, 4, by norm_num⟩
+    · exact ⟨by norm_num, 6, by norm_num⟩
+    · exact ⟨by norm_num, 8, by norm_num⟩
 
 @[category test, AMS 11]
-theorem thirty_seven_mem : IsStarPrime 37 := by
-  refine ⟨by norm_num, 3, by norm_num⟩
+theorem a_1 : IsStarPrime 13 ∧ ({q : ℕ | q < 13 ∧ IsStarPrime q}).ncard = 0 := by
+  refine ⟨(enumeration (by norm_num)).2 (by decide), ?_⟩
+  have he : {q : ℕ | q < 13 ∧ IsStarPrime q} =
+      (({} : Finset ℕ) : Set ℕ) := by
+    ext x
+    simp only [Set.mem_ofPred_eq, Finset.mem_coe]
+    constructor
+    · rintro ⟨hx, hAx⟩
+      have hm := (enumeration (p := x) (by omega)).1 hAx
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hm
+      rcases hm with rfl | rfl | rfl | rfl | rfl
+      all_goals omega
+    · intro hx
+      exact (Finset.notMem_empty x hx).elim
+  rw [he, Set.ncard_coe_finset]
+  decide
 
 @[category test, AMS 11]
-theorem seventy_three_mem : IsStarPrime 73 := by
-  refine ⟨by norm_num, 4, by norm_num⟩
+theorem a_2 : IsStarPrime 37 ∧ ({q : ℕ | q < 37 ∧ IsStarPrime q}).ncard = 1 := by
+  refine ⟨(enumeration (by norm_num)).2 (by decide), ?_⟩
+  have he : {q : ℕ | q < 37 ∧ IsStarPrime q} =
+      (({13} : Finset ℕ) : Set ℕ) := by
+    ext x
+    simp only [Set.mem_ofPred_eq, Finset.mem_coe]
+    constructor
+    · rintro ⟨hx, hAx⟩
+      have hm := (enumeration (p := x) (by omega)).1 hAx
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hm
+      rcases hm with rfl | rfl | rfl | rfl | rfl
+      all_goals first | (exfalso; omega) | decide
+    · intro hx
+      rw [Finset.mem_singleton] at hx
+      subst hx
+      exact ⟨by norm_num, (enumeration (by norm_num)).2 (by decide)⟩
+  rw [he, Set.ncard_coe_finset]
+  decide
+
+@[category test, AMS 11]
+theorem a_3 : IsStarPrime 73 ∧ ({q : ℕ | q < 73 ∧ IsStarPrime q}).ncard = 2 := by
+  refine ⟨(enumeration (by norm_num)).2 (by decide), ?_⟩
+  have he : {q : ℕ | q < 73 ∧ IsStarPrime q} =
+      (({13, 37} : Finset ℕ) : Set ℕ) := by
+    ext x
+    simp only [Set.mem_ofPred_eq, Finset.mem_coe]
+    constructor
+    · rintro ⟨hx, hAx⟩
+      have hm := (enumeration (p := x) (by omega)).1 hAx
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hm
+      rcases hm with rfl | rfl | rfl | rfl | rfl
+      all_goals first | (exfalso; omega) | decide
+    · intro hx
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+      rcases hx with rfl | rfl
+      all_goals exact ⟨by norm_num, (enumeration (by norm_num)).2 (by decide)⟩
+  rw [he, Set.ncard_coe_finset]
+  decide
+
+@[category test, AMS 11]
+theorem a_4 : IsStarPrime 181 ∧ ({q : ℕ | q < 181 ∧ IsStarPrime q}).ncard = 3 := by
+  refine ⟨(enumeration (by norm_num)).2 (by decide), ?_⟩
+  have he : {q : ℕ | q < 181 ∧ IsStarPrime q} =
+      (({13, 37, 73} : Finset ℕ) : Set ℕ) := by
+    ext x
+    simp only [Set.mem_ofPred_eq, Finset.mem_coe]
+    constructor
+    · rintro ⟨hx, hAx⟩
+      have hm := (enumeration (p := x) (by omega)).1 hAx
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hm
+      rcases hm with rfl | rfl | rfl | rfl | rfl
+      all_goals first | (exfalso; omega) | decide
+    · intro hx
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+      rcases hx with rfl | rfl | rfl
+      all_goals exact ⟨by norm_num, (enumeration (by norm_num)).2 (by decide)⟩
+  rw [he, Set.ncard_coe_finset]
+  decide
+
+@[category test, AMS 11]
+theorem a_5 : IsStarPrime 337 ∧ ({q : ℕ | q < 337 ∧ IsStarPrime q}).ncard = 4 := by
+  refine ⟨(enumeration (by norm_num)).2 (by decide), ?_⟩
+  have he : {q : ℕ | q < 337 ∧ IsStarPrime q} =
+      (({13, 37, 73, 181} : Finset ℕ) : Set ℕ) := by
+    ext x
+    simp only [Set.mem_ofPred_eq, Finset.mem_coe]
+    constructor
+    · rintro ⟨hx, hAx⟩
+      have hm := (enumeration (p := x) (by omega)).1 hAx
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hm
+      rcases hm with rfl | rfl | rfl | rfl | rfl
+      all_goals first | (exfalso; omega) | decide
+    · intro hx
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      all_goals exact ⟨by norm_num, (enumeration (by norm_num)).2 (by decide)⟩
+  rw [he, Set.ncard_coe_finset]
+  decide
 
 /--
-Conjecture: there are infinitely many star primes.
+The infinitude conjecture for [OEIS A083577](https://oeis.org/A083577): there are infinitely
+many star primes.
 -/
 @[category research open, AMS 11]
 theorem conjecture : Set.Infinite {p : ℕ | IsStarPrime p} := by
