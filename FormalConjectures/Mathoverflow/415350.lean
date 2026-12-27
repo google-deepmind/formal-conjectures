@@ -25,9 +25,9 @@ public import FormalConjecturesUtil
 Are there positive integers $x, y, k$ such that $x^3 + 1 = (x - k) y^3$?
 
 The closest example found by the asker is $19^3 + 1 = 20 \cdot 7^3$, where the factor $20$
-exceeds $19$. A comment notes that $y$ cannot be a prime power in any solution, and that there
-are no solutions with $1 \leq k \leq 30000$. The related equation $x^3 - 1 = (x - k) y^3$ does
-have the solution $18^3 - 1 = 17 \cdot 7^3$.
+exceeds $19$. Comments note that $y$ cannot be a prime power in any solution (Tom De Medts),
+and that there are no solutions with $1 \leq k \leq 30000$ (castor). The related equation
+$x^3 - 1 = (x - k) y^3$ does have the solution $18^3 - 1 = 17 \cdot 7^3$.
 
 *References:*
 - [mathoverflow/415350](https://mathoverflow.net/questions/415350).
