@@ -52,7 +52,7 @@ $b$-edge-connected?
 By the Nash-Williams--Tutte theorem, the conclusion holds whenever $G$ is
 $2(a + b)$-edge-connected.
 -/
-@[category research open, AMS 5]
+@[category research open, question, AMS 5]
 theorem partitioning_edge_connectivity :
     ∀ a b : ℕ, ∀ (V : Type) [Fintype V] (G : SimpleGraph V),
       G.IsEdgeConnected (a + b + 2) →
