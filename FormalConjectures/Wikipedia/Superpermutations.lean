@@ -55,7 +55,9 @@ def superpermutation_problem.answer : ℕ → ℕ := sorry
 **The superpermutation problem.** What is the length $s(n)$ of a shortest string on $n$ symbols
 that contains every permutation of those symbols as a contiguous substring?
 
-The value is known for $n \le 5$, where $s(n) = 1! + 2! + \cdots + n!$, and is open for $n > 5$.
+The value is known for $n \le 5$, where $s(n) = 1! + 2! + \cdots + n!$, and for $n = 6$, where
+$s(6) = 872$ ([Superpermutation Almanac, $n = 6$](https://superpermutations.com/n/6)). It is open
+for $n > 6$.
 -/
 @[category research open, question value, AMS 5]
 theorem superpermutation_problem (n : ℕ) :
@@ -83,7 +85,7 @@ theorem le_superpermutationLength {n l : ℕ}
   · rintro m ⟨w, rfl, hw⟩
     exact h w hw
 
-/-! ### Small cases -/
+/- ### Small cases -/
 
 /-- The one-symbol word $1$. -/
 def word1 : List (Fin 1) := [0]
