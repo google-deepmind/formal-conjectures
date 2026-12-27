@@ -42,9 +42,9 @@ namespace Mathoverflow479729
 def partitionsWithParts (n k : ℕ) : ℕ :=
   (Finset.univ.filter fun P : n.Partition => P.parts.card = k).card
 
-/-- Is the number of partitions of $n$ into exactly $k$ parts strictly log-concave in $k$
-whenever $1 \le k \le n - 26$? -/
-@[category research open, question, AMS 5 11]
+/-- The number of partitions of $n$ into exactly $k$ parts is strictly log-concave in $k$
+whenever $1 \le k \le n - 26$. -/
+@[category research open, AMS 5 11]
 theorem mathoverflow_479729 :
     ∀ n k : ℕ, 1 ≤ k → k + 26 ≤ n →
       partitionsWithParts n k ^ 2 >
