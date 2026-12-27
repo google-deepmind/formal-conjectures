@@ -64,6 +64,12 @@ $e(\Gamma)$ be the infimum of all constants $e$ for which this bound holds for s
 $J = J(e)$. Is it true that $e(\Gamma) \le 3$ for any $p$-Jordan group $\Gamma$?
 
 Part (a) of Problem 21.121 was answered negatively in September 2026; part (b) remains open.
+
+A December 2026 manuscript claims an affirmative answer to part (b): its Corollary 2 deduces
+$e(\Gamma) \le 3$ for every $p$-Jordan group from an index bound with exponent $3$ under a weaker
+hypothesis on finite subgroups of order coprime to $p$
+([proof record](https://itsdavis.com/solved-conjectures/results/shramov-kourovka-21-121b-p-jordan/proof/)).
+The argument is not formalized in Lean, so the status is kept as open.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_21_121b :
