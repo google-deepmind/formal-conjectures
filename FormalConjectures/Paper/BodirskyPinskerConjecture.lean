@@ -213,14 +213,6 @@ noncomputable def cspDecision {σ : FiniteRelSignature} {α : Type*}
 def InP_CSP {σ : FiniteRelSignature} {α : Type*} (C : RelStructure σ α) : Prop :=
   cspDecision C ∈ P
 
-/-- `A` many-one reduces to `B` in polynomial time. -/
-def ManyOneReducible (A B : DecisionProblem) : Prop :=
-  ∃ f : List Bool → List Bool, IsPolyTime f ∧ ∀ x, A x = B (f x)
-
-/-- `L` is NP-complete under polynomial-time many-one reductions. -/
-def IsNPComplete (L : DecisionProblem) : Prop :=
-  L ∈ NP ∧ ∀ L' ∈ NP, ManyOneReducible L' L
-
 /-- $\operatorname{CSP}(C)$ is NP-complete. -/
 def NPComplete_CSP {σ : FiniteRelSignature} {α : Type*} (C : RelStructure σ α) : Prop :=
   IsNPComplete (cspDecision C)
