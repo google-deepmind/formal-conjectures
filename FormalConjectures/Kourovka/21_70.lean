@@ -29,7 +29,7 @@ by D. Kielak
 
 namespace Kourovka.«21.70»
 
-/-- The augmentation homomorphism $arepsilon : R[G] 	o R$ sending $sum r_g g mapsto sum r_g$.
+/-- The augmentation homomorphism $\varepsilon : R[G] \to R$ sending $\sum r_g g \mapsto \sum r_g$.
 -/
 noncomputable def augmentation (R : Type*) [CommRing R] (G : Type*) [Group G] :
     MonoidAlgebra R G →+* R :=
@@ -46,8 +46,8 @@ noncomputable instance (R : Type*) [CommRing R] (G : Type*) [Group G] :
     Module (MonoidAlgebra R G) (TrivialRGModule R G) :=
   Module.compHom R (augmentation R G)
 
-/-- The canonical $R$-algebra anti-involution on $R[G]$ sending $g mapsto g^{-1}$, used to turn
-the right $R[G]$-module structure on $mathrm{Hom}_{R[G]}(P, R[G])$ into a left $R[G]$-module
+/-- The canonical $R$-algebra anti-involution on $R[G]$ sending $g \mapsto g^{-1}$, used to turn
+the right $R[G]$-module structure on $\mathrm{Hom}_{R[G]}(P, R[G])$ into a left $R[G]$-module
 structure. -/
 noncomputable def rgInvolution {R : Type*} [CommRing R] {G : Type*} [Group G]
     (x : MonoidAlgebra R G) : MonoidAlgebra R G :=
@@ -58,12 +58,12 @@ noncomputable def rgInvolution {R : Type*} [CommRing R] {G : Type*} [Group G]
         map_mul' := fun g h => by
           simp [← MulOpposite.op_mul, MonoidAlgebra.single_mul_single, mul_inv_rev] } x
 
-/-- The dual $R[G]$-homomorphism group $mathrm{Hom}_{R[G]}(P, R[G])$. -/
+/-- The dual $R[G]$-homomorphism group $\mathrm{Hom}_{R[G]}(P, R[G])$. -/
 abbrev DualHom (R : Type*) [CommRing R] (G : Type*) [Group G]
     (P : Type*) [AddCommGroup P] [Module (MonoidAlgebra R G) P] : Type _ :=
   P →ₗ[MonoidAlgebra R G] MonoidAlgebra R G
 
-/-- Right multiplication on $R[G]$ by $overline{x}$ turns $mathrm{Hom}_{R[G]}(P, R[G])$ into a
+/-- Right multiplication on $R[G]$ by $\overline{x}$ turns $\mathrm{Hom}_{R[G]}(P, R[G])$ into a
 left $R[G]$-module. -/
 noncomputable def dualSmul {R : Type*} [CommRing R] {G : Type*} [Group G]
     {P : Type*} [AddCommGroup P] [Module (MonoidAlgebra R G) P]
@@ -75,9 +75,8 @@ noncomputable def dualSmul {R : Type*} [CommRing R] {G : Type*} [Group G]
 
 /-- A group $G$ is an *orientable Poincaré duality group of dimension $n$ over a ring $R$* if
 $G$ is of type $FP$ over $R$ (i.e., the trivial $R[G]$-module $R$ admits a finite-length
-resolution by finitely generated projective $R[G]$-modules) and $H^i(G; R[G]) = 0$ for $i 
-eq n$,
-while $H^n(G; R[G]) cong R$ as an $R[G]$-module with the trivial action. -/
+resolution by finitely generated projective $R[G]$-modules) and $H^i(G; R[G]) = 0$ for $i \ne n$,
+while $H^n(G; R[G]) \cong R$ as an $R[G]$-module with the trivial action. -/
 def IsOrientablePDGroup (R : Type) [CommRing R] (n : ℕ) (G : Type) [Group G] : Prop :=
   ∃ (P : ℕ → Type) (_ : ∀ k, AddCommGroup (P k)) (_ : ∀ k, Module (MonoidAlgebra R G) (P k))
     (m : ℕ) (aug : P 0 →ₗ[MonoidAlgebra R G] TrivialRGModule R G)
