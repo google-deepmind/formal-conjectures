@@ -66,9 +66,8 @@ open scoped BigOperators Matrix ComplexOrder
 
 namespace OpenQuantumProblem9
 
-/-- A density matrix is a positive semidefinite complex matrix with trace `1`. -/
-def IsDensityMatrix {ι : Type*} [Fintype ι] (ρ : Matrix ι ι ℂ) : Prop :=
-  ρ.PosSemidef ∧ ρ.trace = 1
+open Matrix (IsDensityMatrix)
+open Majorization (Majorized)
 
 /-- Partial trace over the second subsystem $B$: $(\mathrm{tr}_B \rho)_{i,j} = \sum_k \rho_{(i,k),(j,k)}$. -/
 def partialTraceB {dA dB : ℕ}
@@ -118,17 +117,6 @@ def SatisfiesReductionCriterion {dA dB : ℕ}
     (ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ) : Prop :=
   (Matrix.kroneckerMap (· * ·) (partialTraceB ρ) (1 : Matrix (Fin dB) (Fin dB) ℂ) - ρ).PosSemidef ∧
   (Matrix.kroneckerMap (· * ·) (1 : Matrix (Fin dA) (Fin dA) ℂ) (partialTraceA ρ) - ρ).PosSemidef
-
-/-- Majorization of finite real vectors via the Hardy–Littlewood–Pólya characterization:
-`p ≺ q` iff `p = D *ᵥ q` for some doubly stochastic matrix `D`. -/
-def Majorized {ι : Type*} [Fintype ι] [DecidableEq ι] (p q : ι → ℝ) : Prop :=
-  ∃ D ∈ doublyStochastic ℝ ι, D *ᵥ q = p
-
-/-- Majorization is reflexive. -/
-@[category test, AMS 15]
-theorem Majorized.refl {ι : Type*} [Fintype ι] [DecidableEq ι] (p : ι → ℝ) :
-    Majorized p p :=
-  ⟨1, one_mem (doublyStochastic ℝ ι), by simp⟩
 
 /-- Embed a vector indexed by `Fin dA` into `Fin dA × Fin dB` by zero-padding outside `p.2 = 0`. -/
 def padLeft {dA dB : ℕ} [NeZero dB] (v : Fin dA → ℝ) : Fin dA × Fin dB → ℝ :=
