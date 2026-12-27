@@ -39,14 +39,14 @@ the order-$2$ case remains open.
   G. Traustason, *Left $3$-Engel elements in groups: A survey*, J. Iranian Math. Soc. **4**
   (2023), 207--234. arXiv:2306.06592.
 - A. Hadjievangelou and G. Traustason, *Sandwich groups and (strong) left $3$-Engel elements
-  in groups*, Internat. J. Algebra Comput. (2024). arXiv:2303.16693.
+  in groups*, Proc. Amer. Math. Soc. **152** (2024), no. 4, 1467--1477. arXiv:2303.16693.
 -/
 
 @[expose] public section
 
 open scoped commutatorElement
 
-namespace LeftThreeEngelTwoGroups
+namespace Kourovka.«20_106»
 
 /-- An element $x$ is left $3$-Engel if $[[[g, x], x], x] = 1$ for every $g$. -/
 def IsLeftThreeEngel {G : Type*} [Group G] (x : G) : Prop :=
@@ -109,4 +109,4 @@ theorem kourovka_20_106 :
         IsLocallyNilpotent (Subgroup.normalClosure ({x} : Set G)) := by
   sorry
 
-end LeftThreeEngelTwoGroups
+end Kourovka.«20_106»
