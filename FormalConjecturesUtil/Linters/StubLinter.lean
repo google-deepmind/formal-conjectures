@@ -76,24 +76,23 @@ def isSorryDef (cinfo : ConstantInfo) : Bool :=
   | .defnInfo info => info.value.hasSorry
   | _ => false
 
-/-- Wraps `Lean.Elab.Command.elabDeclaration` to record the declaration-local
-`linter.style.stubs` setting for `.answer` placeholder definitions in `answerStubOptionExt`. -/
-@[command_elab Lean.Parser.Command.declaration, incremental]
-def elabDeclarationTrackAnswerStubs : CommandElab := fun stx => do
-  let decl := stx[1]
-  let kind := decl.getKind
-  let isTracked :=
+/-- Whether `stx` is a declaration syntax node whose `.answer` stub option should be tracked. -/
+def isTrackedAnswerDecl (stx : Syntax) : Bool :=
+  if stx.getKind != ``Lean.Parser.Command.declaration then
+    false
+  else
+    let decl := stx[1]
+    let kind := decl.getKind
     (kind == ``Lean.Parser.Command.definition ||
      kind == ``Lean.Parser.Command.abbrev ||
      kind == ``Lean.Parser.Command.instance ||
      kind == ``Lean.Parser.Command.structure) &&
     isAnswerDef decl
-  if !isTracked then
-    Lean.Elab.Command.elabDeclaration stx
-    return
-  let enabled := getLinterValue linter.style.stubs (← getLinterOptions)
-  let ns ← getCurrNamespace
-  withoutCommandIncrementality true <| Lean.Elab.Command.elabDeclaration stx
+
+/-- Records `enabled` in `answerStubOptionExt` for the elaborated constant corresponding to a
+tracked `.answer` declaration `stx`, if its value contains `sorry`. -/
+def recordAnswerStubOption (ns : Name) (enabled : Bool) (stx : Syntax) : CommandElabM Unit := do
+  let decl := stx[1]
   let some declId := decl.find? (·.isOfKind ``Lean.Parser.Command.declId) | return
   let (shortName, _) := Lean.Elab.expandDeclIdCore declId
   let baseName :=
@@ -113,6 +112,32 @@ def elabDeclarationTrackAnswerStubs : CommandElab := fun stx => do
   if let some declName := targetName? then
     if (env.constants.map₂.find? declName).any isSorryDef then
       modifyEnv fun env => answerStubOptionExt.modifyState env (·.insert declName enabled)
+
+/-- Wraps `Lean.Elab.Command.elabDeclaration` to record the declaration-local
+`linter.style.stubs` setting for `.answer` placeholder definitions in `answerStubOptionExt`. -/
+@[command_elab Lean.Parser.Command.declaration, incremental]
+def elabDeclarationTrackAnswerStubs : CommandElab := fun stx => do
+  if !isTrackedAnswerDecl stx then
+    Lean.Elab.Command.elabDeclaration stx
+    return
+  let enabled := getLinterValue linter.style.stubs (← getLinterOptions)
+  let ns ← getCurrNamespace
+  withoutCommandIncrementality true <| Lean.Elab.Command.elabDeclaration stx
+  recordAnswerStubOption ns enabled stx
+
+/-- Wraps `Lean.Elab.Command.elabMutual` to record the block's `linter.style.stubs` setting for
+any `.answer` placeholder definitions declared inside a `mutual` block. -/
+@[command_elab Lean.Parser.Command.mutual, incremental]
+def elabMutualTrackAnswerStubs : CommandElab := fun stx => do
+  let tracked := stx[1].getArgs.filter isTrackedAnswerDecl
+  if tracked.isEmpty then
+    Lean.Elab.Command.elabMutual stx
+    return
+  let enabled := getLinterValue linter.style.stubs (← getLinterOptions)
+  let ns ← getCurrNamespace
+  withoutCommandIncrementality true <| Lean.Elab.Command.elabMutual stx
+  for arg in tracked do
+    recordAnswerStubOption ns enabled arg
 
 /-- Checks all `.answer` placeholder definitions declared in the current module against
 `@[question value]` theorems at end of input, honoring each declaration's recorded

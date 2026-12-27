@@ -172,3 +172,39 @@ run_cmd
 @[category research open, question value]
 theorem scoped_orphan : scoped_orphan.answer = 0 := by
   sorry
+
+-- Scoped opt-in inside a `mutual` block still reports at end of input when the global option is false.
+#guard_msgs in
+set_option linter.style.stubs true in
+mutual
+  def mutual_scoped_helper : Nat := 0
+  def mutual_scoped_orphan.answer : Nat := by sorry
+end
+
+/--
+warning: Placeholder definitions ending in `.answer` are only allowed for `@[question value]` theorems.
+
+Note: This linter can be disabled with `set_option linter.style.stubs false`
+-/
+#guard_msgs(warning) in
+run_cmd
+  StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom ""])
+
+/-- Pair `mutual_scoped_orphan.answer` so the file's real end-of-input check stays clean. -/
+@[category research open, question value]
+theorem mutual_scoped_orphan : mutual_scoped_orphan.answer = 0 := by
+  sorry
+
+-- Scoped opt-out inside a `mutual` block suppresses the `.answer` check when the global option is true.
+set_option linter.style.stubs true
+
+set_option linter.style.stubs false in
+#guard_msgs in
+mutual
+  def mutual_disabled_helper : Nat := 0
+  def mutual_disabled_stub.answer : Nat := sorry
+end
+
+#guard_msgs in
+run_cmd
+  StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom ""])
