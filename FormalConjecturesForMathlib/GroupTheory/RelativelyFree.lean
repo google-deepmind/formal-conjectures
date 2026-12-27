@@ -16,6 +16,8 @@ limitations under the License.
 module
 
 public import Mathlib
+public import FormalConjecturesUtil.Attributes.Basic
+public meta import FormalConjecturesUtil.Attributes.AMS
 
 @[expose] public section
 
