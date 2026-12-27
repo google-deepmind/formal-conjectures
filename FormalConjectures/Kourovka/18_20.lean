@@ -33,11 +33,11 @@ open CategoryTheory
 
 /--
 Two complex-valued functions $\varphi$ and $\psi$ on a group $G$ are proportional on a set $S$
-if there is a constant $c \in \mathbb{C}$ such that $\varphi(g) = c \cdot \psi(g)$ for all
+if there is a nonzero constant $c \in \mathbb{C}$ such that $\varphi(g) = c \cdot \psi(g)$ for all
 $g \in S$.
 -/
 def ProportionalOn {G : Type} (φ ψ : G → ℂ) (S : Set G) : Prop :=
-  ∃ c : ℂ, ∀ g ∈ S, φ g = c * ψ g
+  ∃ c : ℂ, c ≠ 0 ∧ ∀ g ∈ S, φ g = c * ψ g
 
 /--
 A subset $M$ of a group $G$ is normal if it is a union of conjugacy classes of $G$.
@@ -167,7 +167,7 @@ theorem sign_semiproportional_trivial :
       Module.finrank ℂ (trivRep (Equiv.Perm (Fin 3))) = Module.finrank ℂ signRep := by
   constructor
   · constructor
-    · rintro ⟨c, hc⟩
+    · rintro ⟨c, _, hc⟩
       have h1 := hc 1 (Set.mem_univ _)
       have h2 := hc (Equiv.swap 0 1) (Set.mem_univ _)
       simp only [char, trivRep_character, signRep_character] at h1 h2
@@ -177,8 +177,8 @@ theorem sign_semiproportional_trivial :
       simp only [map_one, Units.val_one, Int.cast_one, mul_one] at h1 h2
       rw [← h1] at h2
       norm_num at h2
-    · refine ⟨{g : Equiv.Perm (Fin 3) | Equiv.Perm.sign g = 1}, isNormalSubset_even, ⟨1, ?_⟩,
-        ⟨-1, ?_⟩⟩
+    · refine ⟨{g : Equiv.Perm (Fin 3) | Equiv.Perm.sign g = 1}, isNormalSubset_even, ⟨1, one_ne_zero, ?_⟩,
+        ⟨-1, neg_ne_zero.mpr one_ne_zero, ?_⟩⟩
       · intro g hg
         simp only [Set.mem_ofPred_eq] at hg
         simp [char, trivRep_character, signRep_character, hg]
