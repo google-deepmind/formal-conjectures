@@ -30,29 +30,6 @@ by M. I. Kargapolov
 
 namespace Kourovka.«1.31»
 
-/-- A group is *polycyclic* if it has a finite subnormal series with cyclic factors. -/
-def IsPolycyclic (G : Type*) [Group G] : Prop :=
-  ∃ (n : ℕ) (H : Fin (n + 1) → Subgroup G),
-    H 0 = ⊤ ∧
-      H (Fin.last n) = ⊥ ∧
-        ∀ i : Fin n,
-          ∃ _hle : H i.succ ≤ H i.castSucc,
-            ∃ _hN : ((H i.succ).subgroupOf (H i.castSucc)).Normal,
-              IsCyclic (H i.castSucc ⧸ (H i.succ).subgroupOf (H i.castSucc))
-
-/-- The trivial group is polycyclic, via the empty series. -/
-@[category test, AMS 20]
-theorem isPolycyclic_of_subsingleton (G : Type*) [Group G] [Subsingleton G] :
-    IsPolycyclic G := by
-  refine ⟨0, fun _ => ⊤, rfl, ?_, ?_⟩
-  · exact Subsingleton.elim _ _
-  · intro i
-    exact Fin.elim0 i
-
-/-- A group is *almost polycyclic* if it has a polycyclic subgroup of finite index. -/
-def IsAlmostPolycyclic (G : Type*) [Group G] : Prop :=
-  ∃ H : Subgroup G, H.FiniteIndex ∧ IsPolycyclic H
-
 /--
 Is a residually finite group with the maximum condition for subgroups almost polycyclic?
 
