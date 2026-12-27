@@ -36,8 +36,11 @@ have an abelian subgroup of index $4$?
 
 Here $H_G$ is the normal core `H.normalCore` of $H$, and $|H/H_G|$ is the relative index
 `H.normalCore.relIndex H`.
+
+This was answered affirmatively by Bettina Wilkens, [*More on core-2
+2-groups*](https://doi.org/10.1515/jgth-2016-0035), J. Group Theory 20 (2017), 193–225.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_18_56 :
     ∀ (G : Type) (_ : Group G), Finite G → IsPGroup 2 G → 2 < Nat.card G →
       (∀ H : Subgroup G, H.normalCore.relIndex H ≤ 2) →
