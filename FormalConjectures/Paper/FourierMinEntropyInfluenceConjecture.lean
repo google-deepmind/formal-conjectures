@@ -35,12 +35,11 @@ reusing the shared Boolean Fourier API in `BooleanFourier`.
   [doi:10.1007/978-3-642-22006-7_28](https://doi.org/10.1007/978-3-642-22006-7_28)
 * [ACK+21] S. Arunachalam, S. Chakraborty, M. Koucký, N. Saurabh, and R. de Wolf, *Improved bounds
   on Fourier entropy and min-entropy*, ACM Trans. Comput. Theory **13** (2021), Article 22.
-  [doi:10.1145/3470861](https://doi.org/10.1145/3470861)
-* [AKK22] S. Arunachalam, P. Kothari, and R. de Wolf, *On the Fourier min-entropy/influence
-  conjecture*, 2022. [arXiv:2212.07713](https://arxiv.org/abs/2212.07713)
+  [doi:10.1145/3470860](https://doi.org/10.1145/3470860)
 * [BS25] A. Biswas and P. Sarkar, *A lower bound on the constant in the Fourier
   min-entropy/influence conjecture*, Discrete Appl. Math. **364** (2025), 23–32.
-  [doi:10.1016/j.dam.2024.12.012](https://doi.org/10.1016/j.dam.2024.12.012)
+  [doi:10.1016/j.dam.2024.12.011](https://doi.org/10.1016/j.dam.2024.12.011)
+  [arXiv:2212.07713](https://arxiv.org/abs/2212.07713)
 -/
 
 @[expose] public section
