@@ -38,10 +38,13 @@ maximal subgroups?
 The generalized free product of groups $G_0$ and $G_1$ with amalgamated subgroup $H$, given by
 injective homomorphisms $\varphi_i : H \to G_i$, is the pushout `Monoid.PushoutI φ`. A maximal
 subgroup is a coatom of the subgroup lattice (`IsCoatom`).
+The image of $H$ is required to be a proper subgroup of both factors, so that the amalgamated
+splitting is nontrivial.
 -/
 @[category research open, question, AMS 20]
 theorem kourovka_17_114 {H : Type} [Group H] {G : Fin 2 → Type} [∀ i, Group (G i)]
     (φ : ∀ i, H →* G i) (hφ : ∀ i, Function.Injective (φ i))
+    (hproper : ∀ i, ¬ Function.Surjective (φ i))
     (hG : ∀ i, Nontrivial (G i)) :
     ∃ M : Subgroup (PushoutI φ), IsCoatom M := by
   sorry
