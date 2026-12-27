@@ -20,7 +20,9 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 1003
 
-*Reference:* [erdosproblems.com/1003](https://www.erdosproblems.com/1003)
+*References:*
+- [erdosproblems.com/1003](https://www.erdosproblems.com/1003)
+- [OEIS A001274](https://oeis.org/A001274)
 -/
 
 @[expose] public section
@@ -33,6 +35,8 @@ open Filter
 /--
 Are there infinitely many solutions to $\phi(n) = \phi(n+1)$, where $\phi$ is the Euler totient
 function?
+
+See [OEIS A001274](https://oeis.org/A001274).
 -/
 @[category research open, question, AMS 11]
 theorem erdos_1003 : Set.Infinite {n | φ n = φ (n + 1)} := by
