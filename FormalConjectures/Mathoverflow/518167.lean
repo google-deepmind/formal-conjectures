@@ -22,8 +22,9 @@ public import FormalConjecturesUtil
 # Mathoverflow 518167: Dissecting a cube into a prime number of congruent convex pieces
 
 This file asks whether, for every prime $p \geq 5$, every dissection of a cube into $p$ mutually
-congruent convex pieces consists of $p$ parallel slabs. For $p = 3$ the answer is no: planes
-through a body diagonal at angles of $120^\circ$ cut the cube into three congruent pieces.
+congruent convex pieces consists of $p$ parallel slabs. For $p = 3$ the answer is no: three
+half-planes bounded by a body diagonal at angles of $120^\circ$ cut the cube into three congruent
+pieces.
 
 *References:*
 - [mathoverflow/518167](https://mathoverflow.net/questions/518167).
