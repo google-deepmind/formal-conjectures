@@ -30,21 +30,6 @@ by A. L. Shmel'kin
 
 namespace Kourovka.«4.72»
 
-/-- A class of groups, represented by a predicate on groups. -/
-abbrev GroupClass := ∀ (G : Type) [Group G], Prop
-
-/-- A class of groups is a *variety* if it consists of all groups satisfying some fixed set of
-identities, written as words in countably many variables. -/
-def IsVariety (V : GroupClass) : Prop :=
-  ∃ W : Set (FreeGroup ℕ), ∀ (G : Type) [Group G],
-    V G ↔ ∀ w ∈ W, ∀ f : FreeGroup ℕ →* G, f w = 1
-
-/-- $H$ is a free group in the variety $V$ on some set of generators. -/
-def IsFreeInVariety (V : GroupClass) (H : Type) [Group H] : Prop :=
-  V H ∧ ∃ (X : Type) (ι : X → H),
-    ∀ (K : Type) [Group K], V K → ∀ f : X → K,
-      ∃! φ : H →* K, ∀ x : X, φ (ι x) = f x
-
 /-- $H$ is residually torsion-free nilpotent: every non-identity element survives under a
 homomorphism to a torsion-free nilpotent group. -/
 def IsResiduallyTorsionFreeNilpotent (H : Type) [Group H] : Prop :=
