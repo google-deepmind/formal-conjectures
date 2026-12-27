@@ -63,32 +63,62 @@ def IsLinearlyOrderable (G : Type*) [Group G] : Prop :=
 
 /--
 (a) Does the set of Engel elements form a subgroup in every group without elements of order $2$?
+
+The answer is negative. Nilradical's [counterexample and recorded
+verification](https://nilradical.ai/results/kourovka-16-16/) gives two left Engel elements in a
+bi-ordered group whose product is not left Engel. That group is torsion-free, since right
+multiplication makes the powers of each nonidentity element strictly monotone, so the same example
+refutes all four parts. The statement is recorded here in negated form.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_16_16.parts.i :
-    ∀ (G : Type) [Group G], (∀ x : G, orderOf x ≠ 2) →
-      ∃ S : Subgroup G, (S : Set G) = {g | IsEngelElement g} := by
+    ¬ (∀ (G : Type) [Group G], (∀ x : G, orderOf x ≠ 2) →
+        ∃ S : Subgroup G, (S : Set G) = {g | IsEngelElement g} ) := by
   sorry
 
-/-- (b) Does the set of Engel elements form a subgroup in every torsion-free group? -/
-@[category research open, question, AMS 20]
+/--
+(b) Does the set of Engel elements form a subgroup in every torsion-free group?
+
+The answer is negative. Nilradical's [counterexample and recorded
+verification](https://nilradical.ai/results/kourovka-16-16/) gives two left Engel elements in a
+bi-ordered group whose product is not left Engel. That group is torsion-free, since right
+multiplication makes the powers of each nonidentity element strictly monotone, so the same example
+refutes all four parts. The statement is recorded here in negated form.
+-/
+@[category research solved, question, AMS 20]
 theorem kourovka_16_16.parts.ii :
-    ∀ (G : Type) [Group G], IsMulTorsionFree G →
-      ∃ S : Subgroup G, (S : Set G) = {g | IsEngelElement g} := by
+    ¬ (∀ (G : Type) [Group G], IsMulTorsionFree G →
+        ∃ S : Subgroup G, (S : Set G) = {g | IsEngelElement g} ) := by
   sorry
 
-/-- (c) Does the set of Engel elements form a subgroup in every right-ordered group? -/
-@[category research open, question, AMS 6 20]
+/--
+(c) Does the set of Engel elements form a subgroup in every right-ordered group?
+
+The answer is negative. Nilradical's [counterexample and recorded
+verification](https://nilradical.ai/results/kourovka-16-16/) gives two left Engel elements in a
+bi-ordered group whose product is not left Engel. That group is torsion-free, since right
+multiplication makes the powers of each nonidentity element strictly monotone, so the same example
+refutes all four parts. The statement is recorded here in negated form.
+-/
+@[category research solved, question, AMS 6 20]
 theorem kourovka_16_16.parts.iii :
-    ∀ (G : Type) [Group G], IsRightOrderable G →
-      ∃ S : Subgroup G, (S : Set G) = {g | IsEngelElement g} := by
+    ¬ (∀ (G : Type) [Group G], IsRightOrderable G →
+        ∃ S : Subgroup G, (S : Set G) = {g | IsEngelElement g} ) := by
   sorry
 
-/-- (d) Does the set of Engel elements form a subgroup in every linearly ordered group? -/
-@[category research open, question, AMS 6 20]
+/--
+(d) Does the set of Engel elements form a subgroup in every linearly ordered group?
+
+The answer is negative. Nilradical's [counterexample and recorded
+verification](https://nilradical.ai/results/kourovka-16-16/) gives two left Engel elements in a
+bi-ordered group whose product is not left Engel. That group is torsion-free, since right
+multiplication makes the powers of each nonidentity element strictly monotone, so the same example
+refutes all four parts. The statement is recorded here in negated form.
+-/
+@[category research solved, question, AMS 6 20]
 theorem kourovka_16_16.parts.iv :
-    ∀ (G : Type) [Group G], IsLinearlyOrderable G →
-      ∃ S : Subgroup G, (S : Set G) = {g | IsEngelElement g} := by
+    ¬ (∀ (G : Type) [Group G], IsLinearlyOrderable G →
+        ∃ S : Subgroup G, (S : Set G) = {g | IsEngelElement g} ) := by
   sorry
 
 /-- Every central element is an Engel element. -/
