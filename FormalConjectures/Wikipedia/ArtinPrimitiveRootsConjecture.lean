@@ -45,6 +45,7 @@ covered by the Generalized Riemann Hypothesis for Dirichlet $L$-functions.
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Artin%27s_conjecture_on_primitive_roots)
 - [A85397](https://oeis.org/A85397)
+- [A001913](https://oeis.org/A001913)
 - [LMS14](https://arxiv.org/pdf/1112.4816) Lenstra, H.W. et al. "Character sums for primitive root densities" _arXiv:1112.4816_ [math.NT] (2014).
 - [Ho67] Hooley, C. "On Artin's conjecture." _Journal für die reine und angewandte Mathematik_ 225 (1967): 209-220.
 -/
@@ -103,6 +104,8 @@ noncomputable def entanglementFactor (b : ℕ) (m : ℕ) : ℝ :=
 Let $a$ be an integer that is not a square number and not $−1$. Then the set $S(a)$
 of primes $p$ such that $a$ is a primitive root modulo $p$ has a positive asymptotic
 density inside the set of primes. In particular, $S(a)$ is infinite.
+For $a = 10$, $S(10)$ consists of the full reptend primes listed in
+[OEIS A001913](https://oeis.org/A001913).
 -/
 @[category research open, AMS 11]
 theorem artin_primitive_roots.parts.i (a : ℤ) (ha : ¬IsSquare a) (ha' : a ≠ -1) :
