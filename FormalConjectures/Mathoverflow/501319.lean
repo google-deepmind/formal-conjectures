@@ -33,7 +33,7 @@ over all odd indices does reproduce it, and agrees with OEIS A389526.
 
 *References:*
 - [mathoverflow/501319](https://mathoverflow.net/questions/501319).
-- Asked by [*Mats Granvik*](https://mathoverflow.net/users/511291/mats-granvik).
+- Asked by Mats Granvik.
 - [OEIS A389524](https://oeis.org/A389524) and [OEIS A389526](https://oeis.org/A389526).
 -/
 
@@ -66,11 +66,13 @@ def T (n k : ℕ) : ℤ := ((rows n).getD n (fun _ => 0)) k
 /-- The sum of $T(n,k)$ over the odd indices $1 \le k \le n$. -/
 def s (n : ℕ) : ℤ := ∑ k ∈ (Finset.Icc 1 n).filter (fun k => Odd k), T n k
 
-/-- If a positive integer $n$ cannot be written as $ab + bc + ca$ with positive integers
-$a, b, c$, must the odd-index row sum $s(n)$ be zero? -/
+/-- If a positive integer $n$, other than $1$ and $4$, cannot be written as $ab + bc + ca$ with
+positive integers $a, b, c$, must the odd-index row sum $s(n)$ be zero? The cases $n = 1$ and
+$n = 4$ are excluded, since $s(1) = 1$ and $s(4) = -1$ while neither value is of the form
+$ab + bc + ca$. -/
 @[category research open, question, AMS 5 11]
 theorem mathoverflow_501319 :
-    ∀ n : ℕ, 0 < n →
+    ∀ n : ℕ, 0 < n → n ≠ 1 → n ≠ 4 →
       (¬ ∃ a b c : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧ n = a * b + b * c + c * a) →
       s n = 0 := by
   sorry
