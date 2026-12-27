@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # The length of an $s$-increasing sequence of $r$-tuples
@@ -29,6 +30,8 @@ including Conjecture 1.8.
   **The length of an $s$-increasing sequence of $r$-tuples**
   by *W. T. Gowers, J. Long*, Combinatorics, Probability and Computing (2021), 686-721
 -/
+
+@[expose] public section
 
 namespace Arxiv.«1609.08688»
 
@@ -148,9 +151,44 @@ theorem maximalLength_one : maximalLength 1 = 1 := by
   simp [Nat.lt_one_iff.1 hn]
   exact ⟨1, ⟨[fun _ => 1], by simp⟩, one_ne_zero⟩
 
+/-- An 8-coloring of `{1, 2, 3, 4}³` into 2-stars around the 8 parity-subcube centers. -/
+private def color4 (u : Fin 3 → ℕ) : Fin 8 :=
+  let eq2 x y z :=
+    (u 0 == x && u 1 == y) || (u 0 == x && u 2 == z) || (u 1 == y && u 2 == z)
+  if eq2 1 1 1 then 0 else if eq2 4 4 4 then 7
+  else if eq2 1 2 2 then 1 else if eq2 2 1 2 then 2 else if eq2 2 2 1 then 3
+  else if eq2 3 3 4 then 4 else if eq2 3 4 3 then 5 else 6
+
 @[category test, AMS 5]
 theorem maximalLength_four : maximalLength 4 = 8 := by
-  sorry
+  have hdec : ∀ (a₁ b₁ c₁ a₂ b₂ c₂ : Fin 4),
+      color4 ![a₁.1 + 1, b₁.1 + 1, c₁.1 + 1] = color4 ![a₂.1 + 1, b₂.1 + 1, c₂.1 + 1] →
+      ¬ ![a₁.1 + 1, b₁.1 + 1, c₁.1 + 1] <₂ ![a₂.1 + 1, b₂.1 + 1, c₂.1 + 1] := by
+    unfold lt₂; decide +kernel
+  have hub : ∀ m ∈ { List.length s |
+      (s) (_ : ∀ a ∈ s, Set.range a ⊆ Set.Icc 1 4) (_ : IsIncreasing₂ s) }, m ≤ 8 := by
+    rintro _ ⟨s, hs_range, hs_inc, rfl⟩
+    have hnodup : (s.map color4).Nodup := List.pairwise_map.mpr <| hs_inc.imp_of_mem fun
+      {u v} hu hv hlt hc => by
+        have hu' : ∀ i, 1 ≤ u i ∧ u i ≤ 4 := fun i => Set.mem_Icc.mp (hs_range u hu ⟨i, rfl⟩)
+        have hv' : ∀ i, 1 ≤ v i ∧ v i ≤ 4 := fun i => Set.mem_Icc.mp (hs_range v hv ⟨i, rfl⟩)
+        have h := hdec ⟨u 0 - 1, by have := hu' 0; omega⟩ ⟨u 1 - 1, by have := hu' 1; omega⟩
+          ⟨u 2 - 1, by have := hu' 2; omega⟩ ⟨v 0 - 1, by have := hv' 0; omega⟩
+          ⟨v 1 - 1, by have := hv' 1; omega⟩ ⟨v 2 - 1, by have := hv' 2; omega⟩
+        have hsu : ![u 0 - 1 + 1, u 1 - 1 + 1, u 2 - 1 + 1] = u := by
+          ext i; fin_cases i <;> dsimp <;> [have := hu' 0; have := hu' 1; have := hu' 2] <;> omega
+        have hsv : ![v 0 - 1 + 1, v 1 - 1 + 1, v 2 - 1 + 1] = v := by
+          ext i; fin_cases i <;> dsimp <;> [have := hv' 0; have := hv' 1; have := hv' 2] <;> omega
+        exact h (by rwa [hsu, hsv]) (by rwa [hsu, hsv])
+    simpa using hnodup.length_le_card
+  refine le_antisymm (csSup_le ⟨0, [], by simp, isIncreasing₂_nil, rfl⟩ hub) ?_
+  refine le_csSup ⟨8, hub⟩ ⟨[![1, 1, 1], ![1, 2, 2], ![2, 1, 3], ![2, 2, 4],
+      ![3, 3, 1], ![3, 4, 2], ![4, 3, 3], ![4, 4, 4]], ?_, by unfold IsIncreasing₂ lt₂; decide, rfl⟩
+  intro a ha
+  rw [Set.range_subset_iff]
+  intro i
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at ha
+  rcases ha with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> fin_cases i <;> simp
 
 /-- In a set of more than $n^2$ triples with coordinates from $\{1, ..., n\}$ we must
 have two triples that are equal in their first two coordinates. -/
@@ -209,8 +247,14 @@ theorem maximalLength_le (n : ℕ) : F n ≤ n ^ 2 := by
       | succ n =>
         exact (hn (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le _)))).elim
 
-/-- Moreover, whenever $n$ is a perfect square we have $F(n) \geq n^{3/2}$. -/
-@[category research solved, AMS 5]
+/--
+Whenever $n$ is a perfect square we have $F(n) \geq n^{3/2}$.
+
+This is the lower bound in [GoLo21, Proposition 1.4]. The linked Lean proof by Wentao Li
+formalizes that construction. An earlier Lean proof is in `weiyangzen/awesome_theorems`.
+-/
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-13-000015"]
 theorem maximalLength_ge_of_isSquare {n : ℕ} (h : IsSquare n) :
     n.sqrt ^ 3 ≤ F n := by
   sorry
@@ -220,52 +264,81 @@ than the other. -/
 def IsComparable₂ {α : Type*} [LT α] (t₁ t₂ : Fin 3 → α) : Prop :=
   t₁ <₂ t₂ ∨ t₂ <₂ t₁
 
-/-- A set of triples is $2$-comparable if any two of them are $2$-comparable. -/
+/-- A set of triples is $2$-comparable if any two distinct members of it are $2$-comparable. -/
 def IsComparableSet₂ {α : Type*} [LT α] (s : List (Fin 3 → α)) : Prop :=
-  ∃ t₁ t₂, t₁ ≠ t₂ ∧ t₁ ∈ s ∧ t₂ ∈ s ∧ IsComparable₂ t₁ t₂
+  ∀ t₁ ∈ s, ∀ t₂ ∈ s, t₁ ≠ t₂ → IsComparable₂ t₁ t₂
 
 open Filter in
-/-- $F(n) \leq n^2 / \exp(\Omega(\log^*(n)))$. -/
+/-- $F(n) \leq n^2 / \exp(\Omega(\log^*(n)))$, i.e. there is a constant $c > 0$ such that
+$F(n) \leq n^2 / \exp(c \log^*(n))$ for all sufficiently large $n$. -/
 @[category research solved, AMS 5]
-theorem maximalLength_le_isBigO : ∃ Ω : ℕ → ℝ,
-    (fun (n : ℕ) => (Real.iteratedLog n : ℝ)) =O[atTop] Ω ∧
-      ∀ n, F n ≤ n ^ 2 / Real.exp (Ω n) := by
+theorem maximalLength_le_isBigO : ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
+    (F n : ℝ) ≤ (n : ℝ) ^ 2 / Real.exp (c * (Real.iteratedLog n : ℝ)) := by
   sorry
 
 /-- We define the product of two triples $(a, b, c)$ and $(d, e, f)$ by
-$((a, d), (b, e), (c, f))$, where the pairs are arranged in lexicographical order. -/
-def tripleProduct {α : Type*} (a b : Fin 3 → α) : Πₗ (_ : Fin 3), α × α := toLex (Function.prod a b)
+$((a, d), (b, e), (c, f))$, where the pairs are ordered lexicographically. -/
+def tripleProduct {α : Type*} (a b : Fin 3 → α) : Fin 3 → α ×ₗ α :=
+  fun i => toLex (a i, b i)
 
 @[simp, category API, AMS 5]
 theorem tripleProduct_const {α : Type*} (a : α) :
-    tripleProduct (fun _ => a) (fun _ => a) = toLex (fun _ => (a, a)) := by
-  simpa [tripleProduct] using funext fun i => by simp
+    tripleProduct (fun _ ↦ a) (fun _ ↦ a) = fun _ ↦ toLex (a, a) :=
+  rfl
 
 @[simp, category API, AMS 5]
 theorem tripleProduct_vecConst_const {α : Type*} (a : α) :
-    tripleProduct ![a, a, a] ![a, a, a] = toLex ![(a, a), (a, a), (a, a)] := by
-  simp [tripleProduct]
-  ext i <;> fin_cases i <;> simp
+    tripleProduct ![a, a, a] ![a, a, a] = ![toLex (a, a), toLex (a, a), toLex (a, a)] := by
+  ext i
+  fin_cases i <;> rfl
 
 /-- We define the product $\otimes$ of two sequences $(a_i, b_i, c_i)$ and
 $(d_i, e_i, f_i)$ by the sequence $((a_i, d_j), (b_i, e_j), (c_i, f_j))$, where
 the indices $(i, j)$ are arranged lexicographically, and the pairs are also
 ordered lexicographically. -/
-def sequenceProduct {α : Type*} (s t : List (Fin 3 → α)) : Lex (List (Πₗ (_ : Fin 3), α × α)) :=
-  toLex (s.flatMap (fun a => List.map (tripleProduct a) t))
+def sequenceProduct {α : Type*} (s t : List (Fin 3 → α)) : List (Fin 3 → α ×ₗ α) :=
+  s.flatMap (fun a => List.map (tripleProduct a) t)
 
 local infix:100 " ⊗₂ " => sequenceProduct
 
 @[category test, AMS 5]
-theorem sequenceProduct_example : [![1, 1, 1]] ⊗₂ [![1, 1, 1]] = toLex [toLex ![(1, 1), (1, 1), (1, 1)]] := by
+theorem sequenceProduct_example :
+    [![1, 1, 1]] ⊗₂ [![1, 1, 1]] = [![toLex (1, 1), toLex (1, 1), toLex (1, 1)]] := by
   simp [sequenceProduct]
+
+/-- The product of two $2$-increasing sequences is $2$-increasing; this is the point of
+ordering the pairs lexicographically. -/
+@[category test, AMS 5]
+theorem isIncreasing₂_sequenceProduct_example :
+    IsIncreasing₂ ([![1, 1, 1], ![2, 2, 2]] ⊗₂ [![1, 1, 1], ![2, 2, 2]]) := by
+  unfold IsIncreasing₂ sequenceProduct tripleProduct lt₂
+  decide
 
 /-- Suppose that for some $n$ we have $F(n) = n ^ {\alpha}$. Then there are arbitrarily
 large $m$ such that $F(m) \geq m^{\alpha}$. -/
 @[category research solved, AMS 5]
 theorem maximalLength_pow {n : ℕ} {e : ℝ} (hn : 1 < n) (h : F n = (n : ℝ) ^ e) :
-    ∀ᶠ m : ℕ in Filter.atTop, (m : ℝ) ^ e ≤ F m := by
+    ∃ᶠ m : ℕ in Filter.atTop, (m : ℝ) ^ e ≤ F m := by
   sorry
+
+/-- Moreover, for every $\beta < \alpha$ and all sufficiently large $m$ we have
+$F(m) \geq m^{\beta}$. -/
+@[category research solved, AMS 5]
+theorem maximalLength_pow_eventually {n : ℕ} {e : ℝ} (hn : 1 < n) (h : F n = (n : ℝ) ^ e)
+    {b : ℝ} (hb : b < e) :
+    ∀ᶠ m : ℕ in Filter.atTop, (m : ℝ) ^ b ≤ F m := by
+  sorry
+
+/-- The strong upper bound in Conjecture 1.8 is equivalent to a natural-number inequality. -/
+@[category API, AMS 5]
+theorem maximalLength_le_sqrt_cube_iff (n : ℕ) :
+    (F n : ℝ) ≤ Real.sqrt n ^ 3 ↔ F n ^ 2 ≤ n ^ 3 := by
+  have hsq : (Real.sqrt n ^ 3)^2 = (n : ℝ)^3 := by
+    rw [← pow_mul, Nat.mul_comm 3 2, pow_mul, Real.sq_sqrt (Nat.cast_nonneg n)]
+  calc
+    (F n : ℝ) ≤ Real.sqrt n ^ 3 ↔ (F n : ℝ)^2 ≤ (Real.sqrt n ^ 3)^2 :=
+      (sq_le_sq₀ (Nat.cast_nonneg (F n)) (pow_nonneg (Real.sqrt_nonneg _) _)).symm
+    _ ↔ F n ^ 2 ≤ n ^ 3 := by rw [hsq]; exact_mod_cast Iff.rfl
 
 /-- $F(n) \leq n^{3/2}$. -/
 @[category research open, AMS 5]

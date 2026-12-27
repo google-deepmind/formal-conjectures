@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Number of prime powers $q<=n$ such that also $q+2$ is a prime power
@@ -22,6 +23,8 @@ import FormalConjecturesUtil
 *References:*
 - [A113609](https://oeis.org/A113609)
 -/
+
+@[expose] public section
 
 namespace OeisA113609
 
@@ -45,27 +48,27 @@ def a (n : ℕ) : ℕ :=
     IsOeisPrimePower q ∧ IsOeisPrimePower (q + 2) ∧ q ≥ 1
 
 @[category test, AMS 11]
-theorem a_1 : a 1 = 1 := by native_decide
+theorem a_1 : a 1 = 1 := by decide +kernel
 
 @[category test, AMS 11]
-theorem a_2 : a 2 = 2 := by native_decide
+theorem a_2 : a 2 = 2 := by decide +kernel
 
 @[category test, AMS 11]
-theorem a_3 : a 3 = 3 := by native_decide
+theorem a_3 : a 3 = 3 := by decide +kernel
 
 @[category test, AMS 11]
-theorem a_4 : a 4 = 3 := by native_decide
+theorem a_4 : a 4 = 3 := by decide +kernel
 
 @[category test, AMS 11]
-theorem a_5 : a 5 = 4 := by native_decide
+theorem a_5 : a 5 = 4 := by decide +kernel
 
 /--
 (25,27) is the smallest pair of prime powers (q,q+2) such that both q and q+2 are not primes,
 conjecture: there are more (but not < 10^6).
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem conjecture :
-  answer(sorry) ↔ ∃ q ≥ 1000000,
+  ∃ q ≥ 1000000,
     IsOeisPrimePower q ∧ IsOeisPrimePower (q + 2) ∧
     ¬ q.Prime ∧ ¬ (q + 2).Prime := by
   sorry

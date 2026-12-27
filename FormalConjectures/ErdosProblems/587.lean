@@ -13,14 +13,17 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 587
 
 *Reference:* [erdosproblems.com/587](https://www.erdosproblems.com/587)
 -/
+
+@[expose] public section
 
 namespace Erdos587
 
@@ -37,7 +40,7 @@ def MaxNotSqSum (N : ℕ) : ℕ :=
 Nguyen and Vu proved that $|A| \ll N^{1/3} (\log N)^{O(1)}$.
 -/
 @[category research solved, AMS 11]
-theorem erdos_587.variants.nguyen_vu : ∃ᵉ (O > 0) (O' > 0),
+theorem erdos_587.variants.nguyen_vu : ∃ O > 0, ∃ O' > 0,
     ∀ᶠ N in Filter.atTop, (MaxNotSqSum N : ℝ) ≤ O' * Real.nthRoot 3 N * (N : ℝ).log^O := by
   sorry
 

@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 1109
@@ -30,6 +31,8 @@ import FormalConjecturesUtil
 - [Sa92c] G. N. Sárközy, *On a problem of P. Erdős*, Acta Math. Hungar.
   (1992), 271--282.
 -/
+
+@[expose] public section
 
 open Filter Asymptotics
 open scoped Pointwise
@@ -51,25 +54,27 @@ $f(N)\leq N^{o(1)}$, or even $f(N) \leq (\log N)^{O(1)}$?
 
 This theorem formalizes the subpolynomial bound as `f(N) = O(N^ε)` for every `ε > 0`.
 -/
-@[category research open, AMS 5 11]
+@[category research open, question, AMS 5 11]
 theorem erdos_1109 :
-    answer(sorry) ↔ ∀ ε > (0 : ℝ),
+    ∀ ε > (0 : ℝ),
       (fun N : ℕ => (f N : ℝ)) ≪ fun N : ℕ => (N : ℝ) ^ ε := by
   sorry
 
 /--
 Is the stronger polylogarithmic bound $f(N) \leq (\log N)^{O(1)}$ true?
 -/
-@[category research open, AMS 5 11]
+@[category research open, question, AMS 5 11]
 theorem erdos_1109.variants.polylog :
-    answer(sorry) ↔ ∃ C > (0 : ℝ),
+    ∃ C > (0 : ℝ),
       (fun N : ℕ => (f N : ℝ)) ≪ fun N : ℕ => (Real.log N) ^ C := by
   sorry
 
 /--
 Erdős and Sárközy [ErSa87] proved the lower bound $\log N \ll f(N)$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000059"]
 theorem erdos_1109.variants.erdos_sarkozy_lower :
     (fun N : ℕ => Real.log N) ≪ fun N : ℕ => (f N : ℝ) := by
   sorry
@@ -77,7 +82,9 @@ theorem erdos_1109.variants.erdos_sarkozy_lower :
 /--
 Erdős and Sárközy [ErSa87] proved the upper bound $f(N) \ll N^{3/4}\log N$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000059"]
 theorem erdos_1109.variants.erdos_sarkozy_upper :
     (fun N : ℕ => (f N : ℝ)) ≪
       fun N : ℕ => (N : ℝ) ^ ((3 : ℝ) / 4) * Real.log N := by

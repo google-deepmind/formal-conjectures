@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Prime-th recurrence with reversal at each step
@@ -25,6 +26,8 @@ with $a(0)=1$, where $p_k$ is the $k$-th prime number.
 *References:*
 - [A100475](https://oeis.org/A100475)
 -/
+
+@[expose] public section
 
 namespace OeisA100475
 
@@ -92,12 +95,44 @@ $N, P \in \mathbb{N}$, with $P>0$, such that for all $n \ge N$, $f(n+P) = f(n)$.
 def IsUltimatelyPeriodic (f : ℕ → ℕ) : Prop :=
   ∃ N P, P > 0 ∧ ∀ n, n ≥ N → f (n + P) = f n
 
+/-- The totalized recurrence stays at zero when initialized at zero. The OEIS recurrence itself
+uses one-based prime indices, so this is a boundary behavior of the formalization rather than a
+term of the original sequence. -/
+@[category API, AMS 11]
+lemma aStartAt_zero (n : ℕ) : aStartAt 0 n = 0 := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [aStartAt, ih]
+
 /--
-Starting at other than $a(n) = 1$, does this sequence ever go into a loop?
+If zero is admitted as a starting value, then a start other than $1$ does go into a loop: the
+sequence starting at zero is constant. This records the degenerate answer created by totalizing
+the one-based prime recurrence at index zero.
 -/
-@[category research open, AMS 11]
-theorem conjecture (x : ℕ) (h : x ≠ 1) :
-    answer(sorry) = IsUltimatelyPeriodic (aStartAt x) := by
+@[category research solved, question, AMS 11]
+theorem conjecture_with_zero :
+    ∃ x : ℕ, x ≠ 1 ∧ IsUltimatelyPeriodic (aStartAt x) := by
+  refine ⟨0, by omega, 0, 1, by omega, ?_⟩
+  intro n _
+  rw [aStartAt_zero, aStartAt_zero]
+
+/--
+Starting at a positive value other than $a(0) = 1$, does this sequence ever go into a loop?
+
+The positivity hypothesis is required because the source recurrence uses the one-based prime index
+`p₁ = 2`; the `x = 0` branch above is only an artifact of making `aStartAt` total on `ℕ`.
+
+The answer is no: no positive start, $1$ included, ever enters a loop, so the statement is the
+negation of the question. The number of decimal digits never decreases along an orbit (as $p_y > y$
+and a prime never ends in the digit $0$), which bounds the elements of a cycle by prime counts. A
+finite check of the starts below $1230$ and the bound "fewer than $10^{D-1}$ primes below $10^D$"
+for $D \geq 5$ (Legendre's sieve for $D = 5, \dots, 8$, Chebyshev's $\theta(x) \leq x \log 4$ for
+$D \geq 9$) then exclude every cycle.
+-/
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-11-000001"]
+theorem conjecture :
+    ¬ ∃ x : ℕ, 0 < x ∧ x ≠ 1 ∧ IsUltimatelyPeriodic (aStartAt x) := by
   sorry
 
 end OeisA100475

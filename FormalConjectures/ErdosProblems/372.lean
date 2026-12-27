@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 372
@@ -25,13 +26,16 @@ Conjectured by Erdős and Pomerance. Proved by Balog, who showed the stronger qu
 that this holds for $\gg \sqrt{x}$ many $n\leq x$, for all large $x$.
 -/
 
+@[expose] public section
+
 namespace Erdos372
 
 /--
 Let $P(n)$ denote the largest prime factor of $n$. There are infinitely many $n$ such that
 $P(n)>P(n+1)>P(n+2)$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000012"]
 theorem erdos_372 :
     {n : ℕ | Nat.maxPrimeFac n > Nat.maxPrimeFac (n + 1) ∧
       Nat.maxPrimeFac (n + 1) > Nat.maxPrimeFac (n + 2)}.Infinite := by

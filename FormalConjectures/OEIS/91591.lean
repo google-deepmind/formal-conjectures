@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Number of pairs of twin primes between $n^2$ and $(n+1)^2$
@@ -27,6 +28,8 @@ That is, $n^2 < p$ and $p + 2 < (n+1)^2$.
 *References:*
 - [A091591](https://oeis.org/A091591)-/
 
+@[expose] public section
+
 namespace OeisA91591
 
 /-- Number of pairs of twin primes $(p, p+2)$ strictly between $n^2$ and $(n+1)^2$. -/
@@ -36,23 +39,23 @@ def a (n : ℕ) : ℕ :=
 
 /-- Value of the sequence `a` at 0. -/
 @[category test, AMS 11]
-theorem a_0 : a 0 = 0 := by decide +native
+theorem a_0 : a 0 = 0 := by decide
 
 /-- Value of the sequence `a` at 1. -/
 @[category test, AMS 11]
-theorem a_1 : a 1 = 0 := by decide +native
+theorem a_1 : a 1 = 0 := by decide
 
 /-- Value of the sequence `a` at 2. -/
 @[category test, AMS 11]
-theorem a_2 : a 2 = 1 := by decide +native
+theorem a_2 : a 2 = 1 := by decide
 
 /-- Value of the sequence `a` at 3. -/
 @[category test, AMS 11]
-theorem a_3 : a 3 = 1 := by decide +native
+theorem a_3 : a 3 = 1 := by decide
 
 /-- Value of the sequence `a` at 4. -/
 @[category test, AMS 11]
-theorem a_4 : a 4 = 1 := by decide +native
+theorem a_4 : a 4 = 1 := by decide
 
 /--
 It is conjectured that $a(n)>0$ for all $n>122$.

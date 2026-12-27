@@ -13,30 +13,66 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Infinitude of Wall–Sun–Sun primes
 
-*Reference:* [Wikipedia](https://en.wikipedia.org/wiki/Wall%E2%80%93Sun%E2%80%93Sun_prime)
+*References:*
+- [Wikipedia](https://en.wikipedia.org/wiki/Wall%E2%80%93Sun%E2%80%93Sun_prime)
+- [EJ10] A.-S. Elsenhans and J. Jahnel, *The Fibonacci sequence modulo $p^2$ – An investigation by
+  computer for $p < 10^{14}$*, [arXiv:1006.0824](https://arxiv.org/abs/1006.0824)
 -/
+
+@[expose] public section
 
 open Algebra (IsQuadraticExtension)
 open NumberField
 
 namespace QuadraticAlgebra
+
+/-- A number field isomorphic to `QuadraticAlgebra ℚ a b` has discriminant `b ^ 2 + 4 * a`, if that
+is a fundamental discriminant. -/
+@[category API, AMS 11]
+lemma numberField_discr_eq {K : Type*} [Field K] [NumberField K] {a b : ℤ}
+    (h : _root_.Int.IsFundamentalDiscr (discr a b))
+    (e : QuadraticAlgebra ℚ (a : ℚ) (b : ℚ) ≃ₐ[ℚ] K) : NumberField.discr K = discr a b := by
+  let f : QuadraticAlgebra ℤ a b ≃ₐ[ℤ] 𝓞 K :=
+    (Int.algEquivIntegralClosure h).trans (e.restrictScalars ℤ).mapIntegralClosure
+  rw [← Algebra.discr_quadraticAlgebra, Algebra.discr_eq_discr_of_algEquiv _ f,
+    ← NumberField.discr_eq_discr K ((basis a b).map f.toLinearEquiv)]
+  rfl
+
 variable {d : ℤ} [Fact <| Squarefree d] [Fact <| d ≠ 1]
 
 /-- The discriminant of `ℚ[√d]` for `d ≥ 2` squarefree congruent to 1 mod 4 is `d`. -/
 @[category textbook, AMS 11, simp]
-lemma discr_rat_of_modEq_one (hd₄ : d ≡ 1 [ZMOD 4]) : discr (QuadraticAlgebra ℚ d 0) = d := by
-  sorry
+lemma discr_rat_of_modEq_one (hd₄ : d ≡ 1 [ZMOD 4]) :
+    NumberField.discr (QuadraticAlgebra ℚ d 0) = d := by
+  obtain ⟨k, rfl⟩ : ∃ k, d = 4 * k + 1 := ⟨d / 4, by rw [Int.ModEq] at hd₄; omega⟩
+  have hdisc : discr k 1 = 4 * k + 1 := by rw [discr_def]; ring
+  refine (numberField_discr_eq (a := k) (b := 1) ?_
+    (changeGeneratorEquiv _ 0 (Units.mk0 (1 / 2) (by norm_num)) (1 / 2) ?_ ?_)).trans hdisc
+  · rw [hdisc, _root_.Int.isFundamentalDiscr_iff_squarefree]
+    exact .inl ⟨hd₄, Fact.out⟩
+  · rw [Units.val_mk0]; push_cast; ring
+  · simp
 
 /-- The discriminant of `ℚ[√d]` for `d ≥ 2` squarefree not congruent to 1 mod 4 is `4 * d`. -/
 @[category textbook, AMS 11, simp]
 lemma discr_rat_of_not_modEq_one (hd₄ : ¬ d ≡ 1 [ZMOD 4]) :
-    discr (QuadraticAlgebra ℚ d 0) = 4 * d := by
-  sorry
+    NumberField.discr (QuadraticAlgebra ℚ d 0) = 4 * d := by
+  have hdisc : discr d 0 = 4 * d := by simp [discr_def]
+  refine (numberField_discr_eq (a := d) (b := 0) ?_
+    (changeGeneratorEquiv (d : ℚ) 0 1 0 (by simp) (by simp))).trans hdisc
+  have h4 : ¬ (2 * 2 : ℤ) ∣ d := fun h ↦
+    absurd ((Fact.out : Squarefree d) 2 h) (by rw [_root_.Int.isUnit_iff]; omega)
+  rw [hdisc, _root_.Int.isFundamentalDiscr_iff_squarefree]
+  refine .inr ⟨by omega, by simpa using Fact.out, ?_⟩
+  rw [Int.ModEq] at hd₄
+  omega
 
 end QuadraticAlgebra
 
@@ -57,7 +93,11 @@ algebra `QuadraticAlgebra K a b` for some `a b : K`. -/
 lemma isQuadraticExtension_iff_exists_quadraticAlgebra :
     IsQuadraticExtension K L ↔ ∃ a b, Nonempty (L ≃ₐ[K] QuadraticAlgebra K a b) where
   mp _ := exists_quadraticAlgebra_of_isQuadraticExtension ..
-  mpr := by rintro ⟨a, b, ⟨e⟩⟩; sorry
+  mpr := by
+    rintro ⟨a, b, ⟨e⟩⟩
+    have : Module.Free K L := Module.Free.of_equiv e.symm.toLinearEquiv
+    refine { finrank_eq_two' := ?_ }
+    rw [e.toLinearEquiv.finrank_eq, QuadraticAlgebra.finrank_eq_two]
 
 end Algebra
 
@@ -70,7 +110,16 @@ variable (K) in
 @[category textbook, AMS 11]
 lemma exists_quadraticAlgebra_of_isQuadraticExtension [IsQuadraticExtension ℚ K] :
     ∃ d ≠ (1 : ℤ), Squarefree d ∧ Nonempty (K ≃+* QuadraticAlgebra ℚ d 0) := by
-  sorry
+  have hsq {a b : ℚ} (e : K ≃ₐ[ℚ] QuadraticAlgebra ℚ a b) :
+      ¬ IsSquare (QuadraticAlgebra.discr a b) :=
+    QuadraticAlgebra.isField_iff_not_isSquare_discr.1
+      (e.symm.toMulEquiv.isField (Field.toIsField K))
+  obtain ⟨a, b, ⟨e⟩⟩ := IsQuadraticExtension.exists_algEquiv_quadraticAlgebra (R := ℚ) (A := K)
+  obtain ⟨d, hd, ⟨e'⟩⟩ := QuadraticAlgebra.Rat.exists_squarefree_algEquiv (a := a) (b := b)
+    fun h ↦ hsq e (h ▸ IsSquare.zero)
+  refine ⟨d, ?_, hd, ⟨(e.trans e').toRingEquiv⟩⟩
+  rintro rfl
+  exact hsq (e.trans e') ⟨2, by norm_num [QuadraticAlgebra.discr_def]⟩
 
 /-- A number field `K` is quadratic iff it is isomorphic to the explicit quadratic field
 `QuadraticAlgebra ℚ d 0` for some squarefree `d : ℤ` not equal to 1. -/
@@ -79,7 +128,11 @@ lemma isQuadraticExtension_iff_exists_quadraticAlgebra :
     IsQuadraticExtension ℚ K ↔
       ∃ d ≠ (1 : ℤ), Squarefree d ∧ Nonempty (K ≃+* QuadraticAlgebra ℚ d 0) where
   mp _ := exists_quadraticAlgebra_of_isQuadraticExtension _
-  mpr := by rintro ⟨d, hd₁, hd, ⟨e⟩⟩; sorry
+  mpr := by
+    rintro ⟨d, hd₁, hd, ⟨e⟩⟩
+    have : Module.Free ℚ K := Module.Free.of_equiv e.toRatAlgEquiv.symm.toLinearEquiv
+    refine { finrank_eq_two' := ?_ }
+    rw [e.toRatAlgEquiv.toLinearEquiv.finrank_eq, QuadraticAlgebra.finrank_eq_two]
 
 /-- An integer `D` is a fundamental discriminant iff it is the discriminant of the explicit
 quadratic field `QuadraticAlgebra ℚ d 0` for some squarefree `d : ℤ` not equal to 1. -/
@@ -118,6 +171,8 @@ end NumberField
 
 namespace WallSunSun
 
+open scoped NumberTheorySymbols
+
 /--
 A prime $p$ is a Wall–Sun–Sun prime if and only if $L_p \equiv 1 \pmod{p^2}$, where $L_p$ is the
 $p$-th Lucas number. It is conjectured that there is at least one Wall–Sun–Sun prime.
@@ -134,19 +189,78 @@ $p$-th Lucas number. It is conjectured that there are infinitely many Wall-Sun-S
 theorem infinite_isWallSunSunPrime : {p : ℕ | IsWallSunSunPrime p}.Infinite := by
   sorry
 
-/--
-A Lucas–Wieferich prime associated with $(a,b)$ is an odd prime $p$, not dividing $a^2 - 4b$, such
-that $U_{p-\varepsilon}(a,b) \equiv 0 \pmod{p^2}$ where $U(a,b)$ is the Lucas sequence of the first
-kind and $\varepsilon$ is the Legendre symbol $\left({\tfrac {a^2-4b}{p}}\right)$.
-The discriminant of this number is the quantity $a^2 - 4b$. It is conjectured that there are
-infinitely many Lucas–Wieferich primes of any given non-one fundamental discriminant.
+@[category API, AMS 11]
+private lemma exists_parameters {D : ℤ} {p : ℕ}
+    (hmod : (4 : ℤ) ∣ D ∨ D ≡ 1 [ZMOD 4]) (hodd : Odd p) :
+    ∃ a b : ℤ, a ^ 2 - 4 * b = D ∧ (p : ℤ) ^ 2 ∣ a := by
+  rcases hmod with hfour | hone
+  · rcases hfour with ⟨d, rfl⟩
+    refine ⟨2 * (p : ℤ) ^ 2, (p : ℤ) ^ 4 - d, by ring, ?_⟩
+    exact dvd_mul_left _ _
+  · rcases hodd with ⟨k, rfl⟩
+    rcases hone.dvd with ⟨c, hc⟩
+    refine ⟨((2 * k + 1 : ℕ) : ℤ) ^ 2,
+      4 * (k : ℤ) ^ 4 + 8 * (k : ℤ) ^ 3 + 6 * (k : ℤ) ^ 2 + 2 * (k : ℤ) + c,
+      ?_, dvd_refl _⟩
+    push_cast
+    nlinarith
 
-TODO: Source this conjecture
+/-- An earlier formulation of `infinite_isWallSunSunPrime_of_disc_eq`, which chose the Lucas
+parameters $(a, b)$ separately for every prime $p$, was degenerate: it is provable. -/
+@[category test, AMS 11]
+theorem infinite_isWallSunSunPrime_of_disc_eq_varying_parameters {D : ℤ}
+    (hD : IsFundamentalDiscr D) :
+    {p : ℕ | ∃ a b, a ^ 2 - 4 * b = D ∧ IsLucasWieferichPrime a b p}.Infinite := by
+  have hDzero : D ≠ 0 := by
+    intro h
+    subst D
+    simp [IsFundamentalDiscr] at hD
+  have hmod : (4 : ℤ) ∣ D ∨ D ≡ 1 [ZMOD 4] := by
+    rcases hD with h | h
+    · exact Or.inl h.1
+    · exact Or.inr h.2.1
+  let B := max D.natAbs 2
+  have hinf : ({p : ℕ | p.Prime} \ Set.Iic B).Infinite :=
+    Nat.infinite_setOfPred_prime.sdiff (Set.finite_Iic B)
+  apply hinf.mono
+  intro p hpB
+  rcases hpB with ⟨hp, hpB⟩
+  simp only [Set.mem_ofPred_eq] at hp
+  simp only [Set.mem_Iic, not_le] at hpB
+  have hpD : D.natAbs < p := lt_of_le_of_lt (le_max_left _ _) hpB
+  have hp2 : 2 < p := lt_of_le_of_lt (le_max_right _ _) hpB
+  have hodd : Odd p := hp.odd_of_ne_two (by omega)
+  have hpd : ¬ (p : ℤ) ∣ D := by
+    intro h
+    have := Int.natAbs_le_of_dvd_ne_zero h hDzero
+    simp only [Int.natAbs_natCast] at this
+    omega
+  obtain ⟨a, b, hab, ha⟩ := exists_parameters hmod hodd
+  exact ⟨a, b, hab, IsLucasWieferichPrime.of_sq_dvd hp hodd (hab ▸ hpd) ha⟩
+
+/--
+Let $K$ be a real quadratic field of discriminant $D$ and let $\varepsilon$ be a fundamental unit
+of $K$. Following [EJ10, Remark 2.2.8], an odd prime $p \nmid D$ is a Wall–Sun–Sun prime for $K$
+if, in $\mathcal{O}_K$, $\varepsilon^{p-1} \equiv 1 \pmod{p^2}$ when
+$\left(\tfrac{D}{p}\right) = 1$, and $\varepsilon^{2p+2} \equiv 1 \pmod{p^2}$ when
+$\left(\tfrac{D}{p}\right) = -1$. Both exponents are even, so the condition does not depend on the
+choice of $\varepsilon$, and it is equivalent to asking the same congruence for every unit of $K$.
+For $K = \mathbb{Q}(\sqrt{5})$ and $\varepsilon = \frac{1 + \sqrt{5}}{2}$ these are the classical
+Wall–Sun–Sun primes other than $2$ and $5$ [EJ10, Proposition 2.2.6].
+
+It is conjectured that for every fundamental discriminant $D \neq 1$ there are infinitely many
+Wall–Sun–Sun primes with discriminant $D$ (Wikipedia; [EJ10, §4.1] gives the heuristic for
+$\mathbb{Q}(\sqrt{5})$). It is stated here for $D > 0$ only. Wikipedia's sentence also covers
+$D < 0$, but [EJ10] gives the definition above only for real quadratic fields, and its literal
+extension to imaginary quadratic fields is degenerate: there every unit is a root of unity of
+order dividing $4$ or $6$, and that order divides the relevant exponent $p - 1$ or $2p + 2$ for
+every odd prime $p \nmid D$.
 -/
 @[category research open, AMS 11]
-theorem infinite_isWallSunSunPrime_of_disc_eq {D : ℤ} (hD : IsFundamentalDiscr D)
-    (hD₁ : D ≠ 1) :
-    {p : ℕ | ∃ a b, a ^ 2 - 4 * b = D ∧ IsLucasWieferichPrime a b p}.Infinite := by
+theorem infinite_isWallSunSunPrime_of_disc_eq {K : Type*} [Field K] [NumberField K]
+    [IsQuadraticExtension ℚ K] [IsTotallyReal K] {D : ℤ} (hD : discr K = D) :
+    {p : ℕ | p.Prime ∧ Odd p ∧ ¬ (p : ℤ) ∣ D ∧ ∀ ε : (𝓞 K)ˣ,
+      (p : 𝓞 K) ^ 2 ∣ (ε : 𝓞 K) ^ (if J(D | p) = 1 then p - 1 else 2 * p + 2) - 1}.Infinite := by
   sorry
 
 end WallSunSun

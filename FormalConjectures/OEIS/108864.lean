@@ -13,31 +13,42 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Numbers $n$ such that the perfect deficiency of $n$ is $\le 10$.
 
-We formally define the property satisfied by elements of the sequence,
-using the sum of divisors function $\sigma_1(n)$.
+The perfect deficiency of $n$ (A109883) is the remainder after greedily subtracting
+from $n$ its divisors in increasing order, skipping any divisor larger than the
+current remainder.
 
 *References:*
 - [A108864](https://oeis.org/A108864)
+- [A109883](https://oeis.org/A109883)
 -/
+
+@[expose] public section
 
 namespace OeisA108864
 
 open Nat Finset Int
 
 /--
+The perfect deficiency of $n$ (A109883): the remainder after greedily subtracting
+from $n$ its divisors in increasing order, skipping any divisor larger than the
+current remainder.
+-/
+def perfectDeficiency (n : ℕ) : ℕ :=
+  (List.range (n + 1)).foldl (fun m d => if d ∣ n ∧ d ≤ m then m - d else m) n
+
+/--
 The condition for a number $n$ to be in the sequence.
-It satisfies $0 < n$ and its perfect deficiency is $\le 10$, using the sum of divisors
-function $\sigma_1(n)$.
+It satisfies $0 < n$ and its perfect deficiency is $\le 10$.
 -/
 def A (n : ℕ) : Prop :=
-  let sigmaOneN : ℕ := (Nat.divisors n).sum id
-  0 < n ∧ ((sigmaOneN : ℤ) - 2 * (n : ℤ)).natAbs ≤ 10
+  0 < n ∧ perfectDeficiency n ≤ 10
 
 instance : DecidablePred A := by
   unfold A
@@ -45,7 +56,7 @@ instance : DecidablePred A := by
 
 /--
 The primary defining sequence `a`.
-`a n` is the `n`-th number (0-indexed) such that its perfect deficiency is $\le 10$.
+$a(n)$ is the $n$-th number (0-indexed) such that its perfect deficiency is $\le 10$.
 -/
 noncomputable def a (n : ℕ) : ℕ :=
   n.nth A
@@ -86,13 +97,20 @@ theorem a_4 : a 4 = 5 := by
   have := Nat.nth_count (p := A) h5
   rwa [hcnt] at this
 
+set_option linter.style.formal_proof_palomar false in
 /--
-Is 1155 the last odd number in this sequence?
-(1155 is the 59th term starting from 1, corresponding to `a 58 = 1155`).
+Is $1155$ the last odd number in this sequence?
+($1155$ is the $59$th term starting from $1$, corresponding to $a(58) = 1155$).
+
+Answer: No. $815634435 = 3 \cdot 5 \cdot 7 \cdot 11 \cdot 547 \cdot 1291$ satisfies
+$\sigma(n) = 2n - 6$; the greedy procedure subtracts all of its proper divisors and leaves
+$6$, so it is an odd term after $1155$ (cf. [A141548](https://oeis.org/A141548)).
 -/
-@[category research open, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/Lxsoftroxs/formal-conjectures/blob/b9b84c2b680c2bbaf0af35c69a0f9e4c59646645/FormalConjectures/OEIS/108864.proof.lean#L87-L94"]
 theorem conjecture :
-    answer(sorry) ↔ ∀ n > 58, Even (a n) := by
+    ¬ ∀ n > 58, Even (a n) := by
   sorry
 
 end OeisA108864

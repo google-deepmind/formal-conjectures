@@ -13,14 +13,21 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 1101
 
-*Reference:* [erdosproblems.com/1101](https://www.erdosproblems.com/1101)
+*References:*
+- [erdosproblems.com/1101](https://www.erdosproblems.com/1101)
+- [Palomar] [PALOMAR-2026-12-05-000020](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000020),
+  *Elementary Proof of Erdős Problem #1101, Part 2 (Good Sequences with Sub-Exponential Growth)*
+  (2026).
 -/
+
+@[expose] public section
 
 open Nat Filter
 
@@ -60,7 +67,8 @@ theorem erdos_1101.parts.i :
   sorry
 
 /-- 2. There is a good sequence with sub-exponential growth. -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000020"]
 theorem erdos_1101.parts.ii :
     ∃ u, IsGood u ∧ (fun n => Real.log (u n : ℝ)) =o[atTop] (fun n => (n : ℝ)) := by
   sorry

@@ -13,16 +13,20 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 67
 
 *References:*
-- [erdosproblems.com/67](https://www.erdosproblems.com/66)
+- [erdosproblems.com/67](https://www.erdosproblems.com/67)
 - [Ta16] Tao, Terence, The Erdős discrepancy problem. Discrete Anal. (2016), Paper No. 1, 29.
 -/
+
+@[expose] public section
+
 open Filter
 
 namespace Erdos67
@@ -35,7 +39,7 @@ exist $d, m \ge 1$ such that $$\left\lvert \sum_{1\leq k\leq m}f(kd)\right\rvert
 This is true, and was proved by Tao [Ta16]
 -/
 @[category research solved, AMS 11]
-theorem erdos_67 (f : ℕ → ({-1, 1} : Finset ℝ)) (C : ℝ) (hC : 0 < C) : ∃ᵉ (d ≥ 1) (m ≥ 1),
+theorem erdos_67 (f : ℕ → ({-1, 1} : Finset ℝ)) (C : ℝ) (hC : 0 < C) : ∃ d ≥ 1, ∃ m ≥ 1,
     C < |∑ k ∈ Finset.Icc 1 m, (f (k * d)).1| := by
   sorry
 
@@ -48,7 +52,7 @@ This is true, and was proved by Tao [Ta16]
 -/
 @[category research solved, AMS 11]
 theorem erdos_67.variants.complex (f : ℕ → Metric.sphere (0 : ℂ) 1) (C : ℝ) (hC : 0 < C) :
-    ∃ᵉ (d ≥ 1) (m ≥ 1), C < ‖∑ k ∈ Finset.Icc 1 m, (f (k * d)).1‖  := by
+    ∃ d ≥ 1, ∃ m ≥ 1, C < ‖∑ k ∈ Finset.Icc 1 m, (f (k * d)).1‖  := by
   sorry
 
 

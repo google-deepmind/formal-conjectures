@@ -4,10 +4,10 @@ version = "0.1.0"
 packagesDir = "../.lake/packages"
 
 [[require]]
-name = "formal_conjectures"
-path = "../"
+name = "verso"
+git = "https://github.com/leanprover/verso.git"
+rev = "v4.36.0"
 
 [[require]]
-name = "verso"
-git = "https://github.com/mo271/verso.git"
-rev = "5207ca14f0c419f2268aae29c76ce23b2d4dc340"
+name = "formal_conjectures"
+path = "../"

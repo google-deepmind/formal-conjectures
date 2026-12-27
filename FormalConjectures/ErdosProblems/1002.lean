@@ -13,9 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 1002
@@ -23,7 +23,12 @@ import FormalConjecturesUtil
 *References:*
 - [erdosproblems.com/1002](https://www.erdosproblems.com/1002)
 - [Ke60] Kesten, Harry, Uniform distribution {${\rm mod}\,1$}. Ann. of Math. (2) (1960), 445--471.
+- [Kw26] S. Kwon, [A Cauchy Limit for a Sawtooth Sum](https://doi.org/10.5281/zenodo.24737691) (2026)
+- [KMS26] S. Kwon, I. Mian and S. Siddique, [Lean formalisation of Kwon's proof of Erdős problem 1002](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000022&version=1) (2026)
+- [Wa26] S. Wang, [Proof and Lean formalisation of Erdős problem 1002](https://github.com/ShouqiaoW/erdos/tree/b43def81f902a087cc0f27cd8a270986a84aa0f5/1002) (2026)
 -/
+
+@[expose] public section
 
 open Real Set Filter Finset MeasureTheory Topology
 
@@ -35,17 +40,21 @@ For any $0<\alpha<1$, let $f(\alpha,n)=\frac{1}{\log n}\sum_{1\leq k\leq n}(\tfr
 
 In other words, is there a non-decreasing function $g$ such that $g(-\infty)=0$, $g(\infty)=1$,
 and $\lim_{n\to \infty}\lvert \{ \alpha\in (0,1): f(\alpha,n)\leq c\}\rvert=g(c)$?
+
+The answer is yes, with $g(c)=\tfrac{1}{2}+\tfrac{1}{\pi}\arctan(2\pi c)$. This was proved
+independently by Kwon [Kw26] and by Wang [Wa26]. Lean formalisations are available in [KMS26]
+and [Wa26].
 -/
-@[category research open, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000022&version=1"]
 theorem erdos_1002 :
-    answer(sorry) ↔
-      ∃ g : ℝ → ℝ, Monotone g ∧
-      Tendsto g atBot (𝓝 0) ∧
-      Tendsto g atTop (𝓝 1) ∧
-      letI f :=  fun (α : ℝ) (n : ℕ) ↦
-        (1 / log n) * ∑ k ∈ Icc (1 : ℕ) n, (1 / 2 - Int.fract (α * k))
-      ∀ c : ℝ, Tendsto (fun (n : ℕ) ↦ (volume { α | α ∈ Ioo (0 : ℝ) 1 ∧ f α n ≤ c }).toReal)
-        atTop (𝓝 (g c)) := by
+    ∃ g : ℝ → ℝ, Monotone g ∧
+    Tendsto g atBot (𝓝 0) ∧
+    Tendsto g atTop (𝓝 1) ∧
+    letI f :=  fun (α : ℝ) (n : ℕ) ↦
+      (1 / log n) * ∑ k ∈ Icc (1 : ℕ) n, (1 / 2 - Int.fract (α * k))
+    ∀ c : ℝ, Tendsto (fun (n : ℕ) ↦ (volume { α | α ∈ Ioo (0 : ℝ) 1 ∧ f α n ≤ c }).toReal)
+      atTop (𝓝 (g c)) := by
   sorry
 
 /--

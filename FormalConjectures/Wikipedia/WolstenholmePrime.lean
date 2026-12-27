@@ -13,14 +13,17 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Wolstenholme Prime
 
 *Reference:* [Wikipedia](https://en.wikipedia.org/wiki/Wolstenholme_prime)
 -/
+
+@[expose] public section
 
 
 namespace WolstenholmePrime
@@ -50,7 +53,7 @@ Two known Wolstenholme primes: 16843 and 2124679.
 Formal proof linked here provided by AlphaProof
 -/
 @[category test, AMS 11]
-theorem wolstenholme_prime_16483 : IsWolstenholmePrime 16843 := by
+theorem wolstenholme_prime_16843 : IsWolstenholmePrime 16843 := by
   unfold IsWolstenholmePrime Nat.ModEq
   refine ⟨by norm_num, by norm_num, ?_⟩
   native_decide

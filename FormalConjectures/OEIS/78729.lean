@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Least $k > 0$ such that $(k+1)(k+2)\cdots(k+n) + 1$ is prime
@@ -26,6 +27,8 @@ if such $k$ exists; otherwise $a(n) = 0$.
 *References:*
 - [A078729](https://oeis.org/A078729)
 -/
+
+@[expose] public section
 
 namespace OeisA78729
 
@@ -47,8 +50,8 @@ theorem a_1 : a 1 = 1 := by
   dsimp [a]
   split_ifs with h
   · rw [Nat.find_eq_iff]
-    decide +native
-  · exact (h ⟨1, by decide +native⟩).elim
+    decide +kernel
+  · exact (h ⟨1, by decide +kernel⟩).elim
 
 /-- Value of the sequence `a` at 2. -/
 @[category test, AMS 11]
@@ -57,8 +60,8 @@ theorem a_2 : a 2 = 1 := by
   dsimp [a]
   split_ifs with h
   · rw [Nat.find_eq_iff]
-    decide +native
-  · exact (h ⟨1, by decide +native⟩).elim
+    decide +kernel
+  · exact (h ⟨1, by decide +kernel⟩).elim
 
 /-- Value of the sequence `a` at 3. -/
 @[category test, AMS 11]
@@ -67,28 +70,48 @@ theorem a_3 : a 3 = 2 := by
   dsimp [a]
   split_ifs with h
   · rw [Nat.find_eq_iff]
-    decide +native
-  · exact (h ⟨2, by decide +native⟩).elim
+    decide +kernel
+  · exact (h ⟨2, by decide +kernel⟩).elim
+
+/-- At length four, the product plus one is a square and hence never prime. -/
+@[category test, AMS 11]
+theorem a_4 : a 4 = 0 := by
+  rw [a]
+  split_ifs with h <;> try rfl
+  obtain ⟨k, _, hk⟩ := h
+  have hs : (∏ i ∈ Finset.range 4, (k + i + 1)) + 1 = (k ^ 2 + 5 * k + 5) ^ 2 := by
+    simp only [Finset.prod_range_succ, Finset.prod_range_zero]
+    ring
+  rw [hs] at hk
+  exact (Nat.Prime.not_prime_pow (by decide : 2 ≤ 2) hk).elim
 
 /-- Value of the sequence `a` at 5. -/
 @[category test, AMS 11]
 theorem a_5 : a 5 = 2 := by
   classical
-  dsimp [a]
+  have hp : Nat.Prime 2521 := by norm_num
+  rw [a]
   split_ifs with h
   · rw [Nat.find_eq_iff]
-    decide +native
-  · exact (h ⟨2, by decide +native⟩).elim
+    refine ⟨⟨by decide, hp⟩, ?_⟩
+    rintro k hk ⟨hk₀, hk'⟩
+    obtain rfl : k = 1 := by omega
+    exact (by norm_num : ¬ Nat.Prime 721) hk'
+  · exact (h ⟨2, by decide, hp⟩).elim
 
 /-- Value of the sequence `a` at 6. -/
 @[category test, AMS 11]
 theorem a_6 : a 6 = 2 := by
   classical
-  dsimp [a]
+  have hp : Nat.Prime 20161 := by norm_num
+  rw [a]
   split_ifs with h
   · rw [Nat.find_eq_iff]
-    decide +native
-  · exact (h ⟨2, by decide +native⟩).elim
+    refine ⟨⟨by decide, hp⟩, ?_⟩
+    rintro k hk ⟨hk₀, hk'⟩
+    obtain rfl : k = 1 := by omega
+    exact (by norm_num : ¬ Nat.Prime 5041) hk'
+  · exact (h ⟨2, by decide, hp⟩).elim
 
 /--
 $(k+1)(k+2)(k+3)(k+4) + 1 = (k^2 + 5k + 5)^2$, which is never prime. Hence $a(4) = 0$.

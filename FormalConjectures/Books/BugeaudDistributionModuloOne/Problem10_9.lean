@@ -13,9 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
-import FormalConjectures.Wikipedia.Mahler32
+public import FormalConjecturesUtil
+public import FormalConjectures.Wikipedia.Mahler32
 /-!
 # Bugeaud Collection of Conjectures and Open Questions: Mahler's Z-numbers
 
@@ -30,6 +31,8 @@ See also FormalConjectures/Wikipedia/Mahler32.lean.
     "On the range of fractional parts $\{\xi(p/q)^n\}$."
     Acta Arithmetica 70.2 (1995): 125-147.
 -/
+
+@[expose] public section
 
 namespace Bugeaud09
 
@@ -57,7 +60,8 @@ theorem not_isZNumber_one : ¬ IsZNumber 1 := by
 /--
 Mahler [Mah68] proved that the set of Z-numbers has Lebesgue measure zero.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000157"]
 theorem problem_10_9.variants.measure_zero :
     MeasureTheory.volume {ξ : ℝ | IsZNumber ξ} = 0 := by
   sorry
@@ -66,7 +70,8 @@ theorem problem_10_9.variants.measure_zero :
 Flatto, Lagarias, and Pollington [FLP95] proved that the set of Z-numbers has
 Hausdorff dimension strictly less than $1$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000157"]
 theorem problem_10_9.variants.dimH_lt_one :
     dimH {ξ : ℝ | IsZNumber ξ} < 1 := by
   sorry

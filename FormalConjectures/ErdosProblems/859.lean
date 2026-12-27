@@ -13,14 +13,17 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 859
 
 *Reference:* [erdosproblems.com/859](https://www.erdosproblems.com/859)
 -/
+
+@[expose] public section
 
 namespace Erdos859
 
@@ -37,7 +40,7 @@ The density `dₜ` of `DivisorSumSet (t : ℕ)` is bounded from below by `1 / lo
 from above by `1 / log (t) ^ c₄` for some positive constants `c₃` and `c₄`.
 -/
 @[category research solved, AMS 11]
-theorem erdos_859.variants.erdos_upper_lower_bounds : ∃ᵉ (c₃ > (0 : ℝ)) (c₄ > (0 : ℝ)) (t₀ : ℕ),
+theorem erdos_859.variants.erdos_upper_lower_bounds : ∃ c₃ > (0 : ℝ), ∃ c₄ > (0 : ℝ), ∃ t₀ : ℕ,
     ∀ᶠ t in atTop, ∃ dₜ : ℝ, (DivisorSumSet t).HasDensity dₜ ∧
     1 / Real.log t ^ c₃ < dₜ ∧ dₜ < 1 / Real.log t ^ c₄ := by
   sorry

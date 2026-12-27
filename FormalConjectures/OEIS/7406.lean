@@ -13,9 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
-import FormalConjectures.OEIS.«89026»
+public import FormalConjecturesUtil
+public import FormalConjectures.OEIS.«89026»
 
 /-!
 # Wolstenholme numbers
@@ -26,6 +27,8 @@ Wolstenholme numbers: numerator of $\sum_{k=1}^n \frac{1}{k^2}$.
 - [A007406](https://oeis.org/A007406)
 -/
 
+@[expose] public section
+
 namespace OeisA7406
 
 /-- Wolstenholme numbers: numerator of $\sum_{k=1}^n \frac{1}{k^2}$. -/
@@ -33,19 +36,19 @@ def a (n : ℕ) : ℕ :=
   (∑ k ∈ Finset.Icc 1 n, (1 : ℚ) / (k : ℚ) ^ 2).num.natAbs
 
 @[category test, AMS 11]
-theorem a_0 : a 0 = 0 := by decide +native
+theorem a_0 : a 0 = 0 := by decide +kernel
 
 @[category test, AMS 11]
-theorem a_1 : a 1 = 1 := by decide +native
+theorem a_1 : a 1 = 1 := by decide +kernel
 
 @[category test, AMS 11]
-theorem a_2 : a 2 = 5 := by decide +native
+theorem a_2 : a 2 = 5 := by decide +kernel
 
 @[category test, AMS 11]
-theorem a_3 : a 3 = 49 := by decide +native
+theorem a_3 : a 3 = 49 := by decide +kernel
 
 @[category test, AMS 11]
-theorem a_4 : a 4 = 205 := by decide +native
+theorem a_4 : a 4 = 205 := by decide +kernel
 
 /--
 Conjecture: for $n > 3$, $\gcd(n, a(n-1)) = \text{A089026}(n)$.

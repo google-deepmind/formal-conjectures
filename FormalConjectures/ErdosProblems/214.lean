@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 214
@@ -28,6 +29,8 @@ import FormalConjecturesUtil
 - [Ju79] Juhász, Rozália, *Ramsey type theorems in the plane*. J. Combin. Theory Ser. A (1979),
   152-160.
 -/
+
+@[expose] public section
 
 open scoped Congruent EuclideanGeometry
 
@@ -50,6 +53,7 @@ def HasRedCopies (n : ℕ) : Prop :=
 red copy of every set of `k` points. -/
 noncomputable def k : ℕ := sSup {n | HasRedCopies n}
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $S\subset \mathbb{R}^2$ be such that no two points in $S$ are distance $1$ apart. Must the
 complement of $S$ contain four points which form a unit square?
@@ -57,8 +61,8 @@ complement of $S$ contain four points which form a unit square?
 The answer is yes, proved by Juhász [Ju79], who proved more generally that the complement of $S$
 must contain a congruent copy of any set of four points.
 -/
-@[category research solved, AMS 5 52, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos214.lean"]
-theorem erdos_214 : answer(True) ↔
+@[category research solved, question, AMS 5 52, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos214.lean"]
+theorem erdos_214 :
     ∀ S : Set ℝ², UnitDistanceAvoiding S →
       ∃ p : Fin 4 → ℝ², (∀ i, p i ∈ Sᶜ) ∧ (p ≅ unitSquare) := by
   sorry
@@ -75,21 +79,24 @@ theorem erdos_214.variants.juhasz : HasRedCopies 4 := by
 Erdős, Graham, Montgomery, Rothschild, Spencer, and Straus [EGMRSS75] had earlier showed that
 $3\leq k\leq 10^{12}$.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000015"]
 theorem erdos_214.variants.egmrss : 3 ≤ k ∧ k ≤ 10 ^ 12 := by
   sorry
 
 /--
 Juhász [Ju79] also improved the upper bound to $k\leq 11$.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000010"]
 theorem erdos_214.variants.juhasz_twelve_points : ¬ HasRedCopies 12 := by
   sorry
 
 /--
 The upper bound was improved further by Csizmadia and Tóth [CsTo94] to $k\leq 7$.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_214.variants.csizmadia_toth : ¬ HasRedCopies 8 := by
   sorry
 

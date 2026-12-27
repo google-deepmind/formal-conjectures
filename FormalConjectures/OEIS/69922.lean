@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Number of primes $p$ such that $n^n \le p \le n^n + n^2$
@@ -24,6 +25,8 @@ $$a(n) = |\{p \text{ prime} \mid n^n \le p \le n^n + n^2\}|$$
 
 *References:*
 - [A069922](https://oeis.org/A069922)-/
+
+@[expose] public section
 
 namespace OeisA69922
 
@@ -51,12 +54,22 @@ theorem a_3 : a 3 = 2 := by
 /-- Value of the sequence `a` at 4. -/
 @[category test, AMS 11]
 theorem a_4 : a 4 = 4 := by
-  decide +native
+  decide +kernel
 
 /-- Value of the sequence `a` at 5. -/
 @[category test, AMS 11]
 theorem a_5 : a 5 = 1 := by
-  decide +native
+  have h : (Icc 3125 3150).filter Nat.Prime = {3137} := by
+    ext p
+    simp only [mem_filter, mem_Icc, mem_singleton]
+    constructor
+    · rintro ⟨⟨hl, hu⟩, hp⟩
+      revert hp
+      interval_cases p <;> norm_num
+    · rintro rfl
+      norm_num
+  change ((Icc 3125 3150).filter Nat.Prime).card = 1
+  rw [h, card_singleton]
 
 /--
 Question: for any $n > 0$, is there at least one prime $p$ such that $n^n \le p \le n^n + n^2$?

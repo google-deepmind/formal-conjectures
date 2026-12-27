@@ -13,9 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
-import FormalConjectures.OEIS.«3625»
+public import FormalConjecturesUtil
+public import FormalConjectures.OEIS.«3625»
 
 /-!
 # $a(n) = \sum_{k=0}^n \binom{2k}{k}^3$
@@ -25,6 +26,8 @@ $$a(n) = \sum_{k=0}^n \binom{2k}{k}^3$$
 
 *References:*
 - [A079727](https://oeis.org/A079727)-/
+
+@[expose] public section
 
 namespace OeisA79727
 
@@ -79,7 +82,8 @@ theorem conjecture2 (p : ℕ) (hp : OeisA3625.A p) :
 Conjecture 3 (Peter Bala, 2024):
 If prime $p$ is in A003625 then $a((p^2-1)/2) \equiv p^2 \pmod{p^4}$.
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000044&version=1"]
 theorem conjecture3 (p : ℕ) (hp : OeisA3625.A p) :
     a ((p ^ 2 - 1) / 2) ≡ p ^ 2 [MOD p ^ 4] := by
   sorry

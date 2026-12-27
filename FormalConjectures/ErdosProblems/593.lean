@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Erdős Problem 593
@@ -27,7 +28,12 @@ import FormalConjecturesUtil
   birthday), Vol. I. Colloq. Math. Soc. János Bolyai 10, North-Holland (1975), 425–513.
 - [Er95d] Erdős, Paul, Some of my favourite problems in various branches of combinatorics.
   Matematiche (Catania) 47 (1992), no. 2, 231–240 (1995).
+- [EHR73] Erdős, Paul and Hajnal, András and Rothschild, Bruce, On chromatic number of graphs
+  and set-systems. Cambridge Summer School in Mathematical Logic (Cambridge, 1971),
+  Lecture Notes in Math. 337, Springer (1973), 531–538.
 -/
+
+@[expose] public section
 
 open Cardinal Set SimpleGraph
 
@@ -35,69 +41,111 @@ namespace Erdos593
 
 /- ## Main open problem -/
 
+/-- The Levi graph (point–edge incidence graph) of a hypergraph `H` on `V`: the bipartite graph
+on `V ⊕ H.edgeSet` joining a vertex $x$ to an edge $e$ exactly when $x \in e$. -/
+def leviGraph {V : Type*} {k : ℕ} (H : UniformHypergraph V k) :
+    SimpleGraph (V ⊕ H.edgeSet) :=
+  SimpleGraph.fromRel fun
+    | .inl x, .inr e => x ∈ (e : Set V)
+    | _, _ => False
+
+/-- In the Levi graph, a vertex is adjacent to an edge exactly when it lies in that edge. -/
+@[category test, AMS 5]
+theorem leviGraph_adj_inl_inr {V : Type*} {k : ℕ} (H : UniformHypergraph V k) (x : V)
+    (e : H.edgeSet) : (leviGraph H).Adj (.inl x) (.inr e) ↔ x ∈ (e : Set V) := by
+  simp [leviGraph]
+
+/-- The finite $3$-uniform hypergraphs `H` such that
+1. `H` is linear: two distinct edges share at most one vertex;
+2. every edge-node of the Levi graph of `H` is incident with a bridge of the Levi graph;
+3. every Berge cycle of `H` has even length. A Berge cycle of length $\ell$ is a cycle of
+   length $2\ell$ in the Levi graph, so this says that every cycle of the Levi graph has
+   length divisible by $4$. -/
+def erdos_593.answer : Set ((n : ℕ) × UniformHypergraph (Fin n) 3) :=
+  {p | p.2.edgeSet.Pairwise (fun e f ↦ (e ∩ f).Subsingleton) ∧
+    (∀ e : p.2.edgeSet, ∃ x ∈ (e : Set (Fin p.1)),
+      (leviGraph p.2).IsBridge s(.inl x, .inr e)) ∧
+    ∀ (z : Fin p.1 ⊕ p.2.edgeSet) (c : (leviGraph p.2).Walk z z), c.IsCycle → 4 ∣ c.length}
+
 /--
 **Erdős Problem 593 (\$500)**: Characterize those finite 3-uniform hypergraphs which appear
 in every 3-uniform hypergraph of chromatic number $> \aleph_0$.
 
-A natural conjectural characterization, recorded here, is that the obligatory finite 3-uniform
-hypergraphs are exactly the 2-colorable ones (Property B). The forward direction
-(`IsObligatory → IsTwoColorable`) and converse (`IsTwoColorable → IsObligatory`) are stated as
-separate variants below; in the graph case ($r = 2$), Erdős–Galvin–Hajnal [EGH75] proved the
-analogous result (obligatory ⇔ bipartite).
+The answer is the set of obligatory finite 3-uniform hypergraphs, represented here on the
+labelled vertex sets `Fin n`. A finite 3-uniform hypergraph $F$ is obligatory if and only if
+1. $F$ is linear: two distinct edges share at most one vertex;
+2. in the Levi (point–edge incidence) graph of $F$, every edge-node is incident with a bridge;
+3. every Berge cycle of $F$ has even length.
+Isolated vertices of $F$ do not affect these conditions. See `erdos_593.answer`.
+
+Two-colorability (Property B) is a necessary condition, see
+`erdos_593.variants.obligatory_implies_two_colorable`, but it is not sufficient: two triples
+sharing a pair form a 2-colorable hypergraph that is not obligatory, see
+`erdos_593.variants.common_pair_not_obligatory`. In the graph case ($r = 2$) the problem is
+completely solved by Erdős–Galvin–Hajnal [EGH75]: the obligatory graphs are exactly the finite
+bipartite graphs.
+
+The first complete proof of this characterization is due to E. Li (arXiv:2606.24882, 2026).
+The linked Lean formalization is by S. Petkov.
 -/
-@[category research open, AMS 5]
-theorem erdos_593 : answer(sorry) ↔
-    ∀ (W : Type) [Fintype W] (F : ThreeUniformHypergraph W),
-      IsObligatory F ↔ F.IsTwoColorable := by
+@[category research solved, question value, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-16-000018"]
+theorem erdos_593 :
+    {p : Σ n : ℕ, UniformHypergraph (Fin n) 3 | p.2.IsObligatory} = erdos_593.answer := by
   sorry
 
 /--
-**Erdős Problem 593 — Necessary direction**: Every obligatory finite 3-uniform
-hypergraph is 2-colorable.
+**Necessary direction**: every obligatory finite 3-uniform hypergraph is 2-colorable.
 
-This is the natural necessary condition for the conjectural characterization in `erdos_593`:
-if a finite 3-uniform hypergraph `F` is not 2-colorable, one expects to construct a
-hypergraph with large chromatic number that contains no copy of `F`.
+This follows from two constructions in [EGH75]. By [EHR73] (see [EGH75, p. 426]) there are
+3-uniform hypergraphs of arbitrarily large chromatic number consisting of edge-disjoint
+triples, so an obligatory `F` is linear (no two edges share two vertices). By the remark
+preceding [EGH75, Theorem 10.9] there are, for every infinite cardinal $\kappa$, 3-uniform
+hypergraphs of chromatic number $> \kappa$ all of whose linear sub-hypergraphs are
+2-colorable. An obligatory `F` appears in such a hypergraph, hence is 2-colorable.
 -/
-@[category research open, AMS 5]
-theorem erdos_593.variants.obligatory_implies_two_colorable : answer(sorry) ↔
-    ∀ (W : Type) [Fintype W] (F : ThreeUniformHypergraph W),
-      IsObligatory F → F.IsTwoColorable := by
+@[category research solved, question, AMS 5]
+theorem erdos_593.variants.obligatory_implies_two_colorable :
+    ∀ (W : Type) [Fintype W] (F : UniformHypergraph W 3),
+      F.IsObligatory → F.IsNColorable 2 := by
   sorry
 
 /--
-**Erdős Problem 593 — Sufficient direction**: Every finite 2-colorable 3-uniform
+**Sufficient direction fails**: it is not the case that every finite 2-colorable 3-uniform
 hypergraph is obligatory.
 
-This is the converse direction of the `erdos_593` characterization: if 2-colorability
-matches the graph-case characterization (bipartite ⇔ obligatory), then every 2-colorable
-finite 3-uniform hypergraph must appear in every 3-uniform hypergraph of chromatic number
-$> \aleph_0$.
-
-Together with `erdos_593.variants.obligatory_implies_two_colorable`, this implies `erdos_593`.
+The hypergraph `commonPair` with edges $\{0,1,2\}$ and $\{0,1,3\}$ is 2-colorable but does
+not appear in the 3-uniform hypergraphs of large chromatic number consisting of edge-disjoint
+triples constructed in [EHR73], see `erdos_593.variants.common_pair_not_obligatory`.
 -/
-@[category research open, AMS 5]
-theorem erdos_593.variants.two_colorable_implies_obligatory : answer(sorry) ↔
-    ∀ (W : Type) [Fintype W] (F : ThreeUniformHypergraph W),
-      F.IsTwoColorable → IsObligatory F := by
+@[category research solved, question, AMS 5]
+theorem erdos_593.variants.two_colorable_implies_obligatory :
+    ¬ ∀ (W : Type) [Fintype W] (F : UniformHypergraph W 3),
+      F.IsNColorable 2 → F.IsObligatory := by
   sorry
 
-/--
-**Conjunction of the two open implications gives the conjectured characterization**: if both
-`obligatory_implies_two_colorable` and `two_colorable_implies_obligatory` hold, then the
-characterization conjectured in `erdos_593` (`IsObligatory F ↔ F.IsTwoColorable`) follows by
-elementary `Iff` manipulation.
--/
+/-- The 3-uniform hypergraph on four vertices consisting of two triples sharing a pair,
+$\{0,1,2\}$ and $\{0,1,3\}$. -/
+def commonPair : UniformHypergraph (Fin 4) 3 :=
+  UniformHypergraph.ofFinset {{0, 1, 2}, {0, 1, 3}} (by unfold Finset.IsUniform; decide)
+
+/-- Two triples sharing a pair are 2-colorable: color the shared pair with one color and the
+remaining two vertices with the other. -/
 @[category test, AMS 5]
-theorem erdos_593.variants.implications_combine
-    (h₁ : ∀ (W : Type) [Fintype W] (F : ThreeUniformHypergraph W),
-            IsObligatory F → F.IsTwoColorable)
-    (h₂ : ∀ (W : Type) [Fintype W] (F : ThreeUniformHypergraph W),
-            F.IsTwoColorable → IsObligatory F) :
-    ∀ (W : Type) [Fintype W] (F : ThreeUniformHypergraph W),
-      IsObligatory F ↔ F.IsTwoColorable := by
-  intro W _ F
-  exact ⟨h₁ W F, h₂ W F⟩
+theorem erdos_593.variants.commonPair_isTwoColorable : commonPair.IsNColorable 2 :=
+  ⟨fun i => if i.val < 2 then 0 else 1, by
+    exact (UniformHypergraph.isProperColoring_ofFinset_iff
+      ({{0, 1, 2}, {0, 1, 3}} : Finset (Finset (Fin 4)))
+      (by unfold Finset.IsUniform; decide) _).mpr (by unfold Finset.IsProperHypergraphColoring; decide)⟩
+
+/--
+Two triples sharing a pair are **not** obligatory: by [EHR73] (see [EGH75, p. 426]) there are
+3-uniform hypergraphs of arbitrarily large chromatic number consisting of edge-disjoint
+triples, and `commonPair` does not appear in any of them.
+-/
+@[category research solved, AMS 5]
+theorem erdos_593.variants.common_pair_not_obligatory : ¬ commonPair.IsObligatory := by
+  sorry
 
 /- ## Variants and partial results -/
 
@@ -107,17 +155,16 @@ For the 2-uniform (graph) case, a graph of chromatic cardinal $> \aleph_0$ must 
 finite bipartite graphs. Specifically, for every finite bipartite graph `F` and every graph
 `G` with chromatic cardinal $> \aleph_0$, there is a graph embedding from `F` into `G`.
 
-This uses `Nonempty (F ↪g G)` (graph embedding), aligned with the injective vertex map
-used in the hypergraph `Appears` definition.
+This uses `F ⊑ G` (`SimpleGraph.IsContained`, an injective graph homomorphism), aligned with
+the injective edge-preserving map used in the hypergraph `Appears` definition. A graph embedding
+`F ↪g G` would require an induced copy, which the theorem does not provide.
 -/
-@[category research solved, AMS 5]
+@[category research solved, question, AMS 5]
 theorem erdos_593.variants.graph_case_bipartite_obligatory :
-    answer(True) ↔
     ∀ (V : Type*) (G : SimpleGraph V),
       ℵ₀ < G.chromaticCardinal →
       ∀ (W : Type*) [Fintype W] (F : SimpleGraph W), F.IsBipartite →
-        Nonempty (F ↪g G) := by
-  simp only [true_iff]
+        F ⊑ G := by
   -- This is the Erdős–Galvin–Hajnal theorem [EGH75].
   sorry
 
@@ -127,14 +174,12 @@ For every odd $k \geq 3$, there exists a graph with chromatic cardinal $\aleph_1
 contains no cycle of length $k$. This shows the class of obligatory graphs is strictly
 smaller than all finite graphs.
 -/
-@[category research solved, AMS 5]
+@[category research solved, question, AMS 5]
 theorem erdos_593.variants.graph_case_no_odd_cycle :
-    answer(True) ↔
     ∀ k : ℕ, Odd k → 3 ≤ k →
       ∃ (V : Type*) (G : SimpleGraph V),
         G.chromaticCardinal = ℵ_ 1 ∧
         IsEmpty (cycleGraph k →g G) := by
-  simp only [true_iff]
   -- This is the Erdős–Galvin–Hajnal theorem [EGH75].
   sorry
 
@@ -148,23 +193,14 @@ contradicting $\chi(H) > \aleph_0$.
 -/
 @[category textbook, AMS 5]
 theorem erdos_593.variants.uncountable_vertices_if_large_chromatic
-    {V : Type} (H : ThreeUniformHypergraph V) (hχ : ℵ₀ < H.chromaticCardinal) :
+    {V : Type} (H : UniformHypergraph V 3) (hχ : ℵ₀ < H.chromaticCardinal) :
     ¬ Countable V := by
   intro hcount
   -- Since V is countable, there is an injection φ : V → ℕ.
   obtain ⟨φ, hφ⟩ := Countable.exists_injective_nat V
-  -- The injection φ is a proper coloring using ℕ as the color type:
-  -- each edge has card 3, so we can extract two distinct vertices with distinct images.
-  have hprop : H.IsProperColoring φ := by
-    intro e he
-    -- Extract 3 distinct elements from e using H.uniform.
-    have hcard : e.card = 3 := H.uniform e he
-    -- Since e.card = 3 ≥ 2, there exist two distinct elements u ≠ v in e.
-    have hge : 1 < e.card := by omega
-    obtain ⟨u, hu, v, hv, huv⟩ := Finset.one_lt_card.mp hge
-    exact ⟨u, hu, v, hv, fun heq => huv (hφ heq)⟩
-  -- So χ(H) ≤ #ℕ = ℵ₀.
-  have hle : H.chromaticCardinal ≤ ℵ₀ := csInf_le' ⟨ℕ, Cardinal.mk_nat, φ, hprop⟩
+  have hprop := H.isProperColoring_of_injective (by decide) hφ
+  have hle : H.chromaticCardinal ≤ ℵ₀ := by
+    simpa using H.chromaticCardinal_le hprop
   exact absurd (lt_of_lt_of_le hχ hle) (lt_irrefl _)
 
 /--
@@ -174,16 +210,17 @@ particular, $\chi(H) > \aleph_0$ implies `H` has at least one hyperedge.
 -/
 @[category textbook, AMS 5]
 theorem erdos_593.variants.nonempty_edges_if_large_chromatic
-    {V : Type} (H : ThreeUniformHypergraph V) (hχ : ℵ₀ < H.chromaticCardinal) :
-    H.edges.Nonempty := by
+    {V : Type} (H : UniformHypergraph V 3) (hχ : ℵ₀ < H.chromaticCardinal) :
+    H.edgeSet.Nonempty := by
   by_contra! hempty
-  -- H has no edges (hempty : H.edges = ∅), so any coloring is proper.
+  -- H has no edges (hempty : H.edgeSet = ∅), so any coloring is proper.
   have hprop : H.IsProperColoring (fun _ : V => (0 : Fin 1)) := by
     intro e he
     rw [hempty] at he
     exact (Set.mem_empty_iff_false e).mp he |>.elim
   -- Hence χ(H) ≤ 1 < ℵ₀.
-  have hle : H.chromaticCardinal ≤ 1 := csInf_le' ⟨Fin 1, by simp, fun _ => 0, hprop⟩
+  have hle : H.chromaticCardinal ≤ 1 := by
+    simpa using H.chromaticCardinal_le hprop
   have h1le : (1 : Cardinal) ≤ ℵ₀ := le_of_lt Cardinal.one_lt_aleph0
   exact absurd (lt_of_lt_of_le hχ (hle.trans h1le)) (lt_irrefl _)
 
@@ -198,18 +235,11 @@ in `H` via some injection `φ₂`. Since `F₁` appears in `F₂` via `φ₁`, t
 @[category textbook, AMS 5]
 theorem erdos_593.variants.obligatory_monotone
     {W₁ W₂ : Type} [Fintype W₁] [Fintype W₂] [DecidableEq W₂]
-    {F₁ : ThreeUniformHypergraph W₁} {F₂ : ThreeUniformHypergraph W₂}
-    (h12 : F₁.Appears F₂) (hObl : IsObligatory F₂) :
-    IsObligatory F₁ := by
+    {F₁ : UniformHypergraph W₁ 3} {F₂ : UniformHypergraph W₂ 3}
+    (h12 : F₁.Appears F₂) (hObl : F₂.IsObligatory) :
+    F₁.IsObligatory := by
   intro V _hV H hχ
-  obtain ⟨φ₂, hφ₂_inj, hφ₂_edge⟩ := hObl V H hχ
-  obtain ⟨φ₁, hφ₁_inj, hφ₁_edge⟩ := h12
-  refine ⟨φ₂ ∘ φ₁, hφ₂_inj.comp hφ₁_inj, fun e he => ?_⟩
-  -- e.image (φ₂ ∘ φ₁) = (e.image φ₁).image φ₂ by Finset.image_image
-  have heq : e.image (φ₂ ∘ φ₁) = (e.image φ₁).image φ₂ := by
-    rw [Finset.image_image]
-  rw [heq]
-  exact hφ₂_edge _ (hφ₁_edge e he)
+  exact h12.trans (hObl V H hχ)
 
 /--
 **The empty hypergraph is trivially obligatory**: The 3-uniform hypergraph on `PEmpty` (no
@@ -219,9 +249,10 @@ This degenerate case confirms the definition is well-formed.
 -/
 @[category textbook, AMS 5]
 theorem erdos_593.variants.empty_hypergraph_obligatory :
-    IsObligatory (W := PEmpty) ⟨∅, fun _ h => (Set.mem_empty_iff_false _).mp h |>.elim⟩ := by
+    UniformHypergraph.IsObligatory (W := PEmpty) (k := 3)
+      (UniformHypergraph.ofFinset ∅ (by simp [Finset.IsUniform])) := by
   intro V _hV H _hχ
   exact ⟨IsEmpty.elim inferInstance, Function.injective_of_subsingleton _,
-    fun _ h => (Set.mem_empty_iff_false _).mp h |>.elim⟩
+    by simp [UniformHypergraph.ofFinset, Hypergraph.ofEdgeFamily, Hypergraph.image]⟩
 
 end Erdos593

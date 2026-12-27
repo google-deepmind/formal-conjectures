@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesUtil
+public import FormalConjecturesUtil
 
 /-!
 # Reed's omega, delta, and chi conjecture
@@ -24,6 +25,8 @@ import FormalConjecturesUtil
 - [openproblemgarden](http://www.openproblemgarden.org/op/reeds_omega_delta_and_chi_conjecture)
 - [mathoverflow/37923](https://mathoverflow.net/questions/37923) asked by user [Andrew D. King](https://mathoverflow.net/users/4580/andrew-d-king)
 -/
+
+@[expose] public section
 
 open scoped Finset
 
@@ -58,9 +61,11 @@ theorem reed_omega_delta_chi_conjecture_for_finite_graphs :
   sorry
 
 /--
-The simplest open case is when $\Delta(G) = 6$ and $\omega(G) = 2$.
+Every graph $G$ with maximum degree $\Delta(G) = 6$ and clique number $\omega(G) = 2$
+has chromatic number $\chi(G) \leq 5$.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000009&version=1"]
 theorem reed_conjecture_Δ_6_ω_2 :
   ∀ {V : Type} (G : SimpleGraph V), G.emaxDegree = 6 ∧ G.cliqueNum = 2 → G.chromaticNumber ≤ 5 := by
     sorry
