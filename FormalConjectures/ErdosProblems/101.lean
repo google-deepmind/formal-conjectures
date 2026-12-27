@@ -21,6 +21,11 @@ public import FormalConjecturesUtil
 # Erdős Problem 101
 
 *Reference:* [erdosproblems.com/101](https://www.erdosproblems.com/101)
+
+Related: [Ben Green's Open Problem 71](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#section.10 Problem 71)
+asks whether a set of $n$ points with at least $c n^2$ collinear 4-tuples must contain 5 points on a line.
+If no five points are collinear, each collinear 4-subset determines a line with exactly four points, and
+each such line gives one subset, so for fixed $c > 0$ this is the same asymptotic claim as `erdos_101`.
 -/
 
 @[expose] public section
