@@ -46,12 +46,6 @@ namespace AlspachRosenfeldPrismConjecture
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
-/-- `G` is `3`-vertex-connected if it has at least four vertices and deleting fewer than three
-vertices leaves a connected graph. -/
-def IsThreeVertexConnected (G : SimpleGraph V) : Prop :=
-  4 ≤ Fintype.card V ∧
-    ∀ S : Finset V, S.card < 3 → (G.induce {v | v ∉ S}).Connected
-
 /--
 **The Alspach–Rosenfeld conjecture (1986).**
 
@@ -61,7 +55,7 @@ two edge-disjoint Hamiltonian cycles.
 @[category research open, AMS 5]
 theorem alspach_rosenfeld_conjecture :
     ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
-      G.IsRegularOfDegree 3 → IsThreeVertexConnected G →
+      G.IsRegularOfDegree 3 → G.IsKConnected 3 →
         ∃ (a₁ a₂ : V × Bool)
           (c₁ : (G □ completeGraph Bool).Walk a₁ a₁)
           (c₂ : (G □ completeGraph Bool).Walk a₂ a₂),
@@ -99,13 +93,13 @@ theorem completeGraph_four_isRegularOfDegree_three :
 /-- `K₄` is `3`-vertex-connected. -/
 @[category test, AMS 5]
 theorem completeGraph_four_isThreeVertexConnected :
-    IsThreeVertexConnected (completeGraph (Fin 4)) := by
+    (completeGraph (Fin 4)).IsKConnected 3 := by
   refine ⟨by simp, ?_⟩
   intro S hS
-  have hcard : Fintype.card {v : Fin 4 // v ∉ S} = 4 - S.card := by
-    have hmem : Fintype.card {v : Fin 4 // v ∈ S} = S.card := by simp
-    simp [hmem]
-  have : Nonempty {v : Fin 4 // v ∉ S} := Fintype.card_pos_iff.mp (by omega)
+  have hcard : Fintype.card ↑((S : Set (Fin 4))ᶜ) = 4 - S.card := by
+    rw [Fintype.card_compl_set]
+    simp
+  have : Nonempty ↑((S : Set (Fin 4))ᶜ) := Fintype.card_pos_iff.mp (by omega)
   simp [induce_top]
 
 end AlspachRosenfeldPrismConjecture
