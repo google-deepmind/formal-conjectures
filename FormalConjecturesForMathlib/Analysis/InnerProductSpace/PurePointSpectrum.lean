@@ -23,7 +23,7 @@ public import Mathlib.Topology.Algebra.Module.Basic
 # Pure point spectrum for bounded operators on complex Hilbert spaces
 
 A bounded linear operator on a complex inner product space has pure point spectrum when its
-eigenvectors with real eigenvalues span a dense subspace.
+eigenvectors with complex eigenvalues span a dense subspace.
 -/
 
 @[expose] public section
@@ -31,9 +31,9 @@ eigenvectors with real eigenvalues span a dense subspace.
 namespace ContinuousLinearMap
 
 /-- A bounded linear operator `T : H →L[ℂ] H` has pure point spectrum when its eigenvectors
-with real eigenvalues span a dense subspace of `H`. -/
+with complex eigenvalues span a dense subspace of `H`. -/
 def HasPurePointSpectrum {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     (T : H →L[ℂ] H) : Prop :=
-  (Submodule.span ℂ {ψ : H | ∃ E : ℝ, T ψ = (E : ℂ) • ψ}).topologicalClosure = ⊤
+  (Submodule.span ℂ {ψ : H | ∃ E : ℂ, T ψ = E • ψ}).topologicalClosure = ⊤
 
 end ContinuousLinearMap

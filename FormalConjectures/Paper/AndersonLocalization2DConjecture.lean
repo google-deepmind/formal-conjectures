@@ -365,12 +365,12 @@ eigenvectors, and that basis is total in $\ell^2(\mathbb{Z}^2)$. -/
 theorem potentialOp_hasPurePointSpectrum (V : ℤ × ℤ → ℝ) (hV : ∃ M, ∀ x, |V x| ≤ M) :
     ContinuousLinearMap.HasPurePointSpectrum (potentialOp V hV) := by
   have hsub : Set.range basisVec ⊆
-      {ψ : ℓ2Z2 | ∃ E : ℝ, potentialOp V hV ψ = (E : ℂ) • ψ} := by
+      {ψ : ℓ2Z2 | ∃ E : ℂ, potentialOp V hV ψ = E • ψ} := by
     rintro _ ⟨v, rfl⟩
-    exact ⟨V v, potentialOp_basisVec V hV v⟩
+    exact ⟨(V v : ℂ), potentialOp_basisVec V hV v⟩
   have hspan :
       Submodule.span ℂ (Set.range basisVec) ≤
-        Submodule.span ℂ {ψ : ℓ2Z2 | ∃ E : ℝ, potentialOp V hV ψ = (E : ℂ) • ψ} :=
+        Submodule.span ℂ {ψ : ℓ2Z2 | ∃ E : ℂ, potentialOp V hV ψ = E • ψ} :=
     Submodule.span_mono hsub
   have hdense := basis_span_dense
   apply le_antisymm le_top
