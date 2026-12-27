@@ -26,6 +26,12 @@ and the same Dehn invariant. The corresponding statement in spherical 3-space is
 and equal Dehn invariant are necessary for scissors congruence, and it is unknown whether they are
 sufficient.
 
+The statement below compares individual convex spherical polyhedra contained in open
+hemispheres. Neumann's Conjecture 1.3 is stated on the spherical scissors congruence group,
+whose elements are classes of finite polyhedral unions; that formulation is not formalized
+here, and subdividing into convex pieces does not by itself reduce it to the pairwise
+statement, since equality of total invariants need not imply piecewise equality.
+
 *References:*
 * Wikipedia, *Hilbert's third problem*,
   https://en.wikipedia.org/wiki/Hilbert%27s_third_problem.
@@ -118,12 +124,12 @@ def coordLE (x y : S3) : Prop :=
       (x : R4) 1 = (y : R4) 1 ∧ ((x : R4) 2 < (y : R4) 2 ∨
         (x : R4) 2 = (y : R4) 2 ∧ (x : R4) 3 ≤ (y : R4) 3))
 
-/-- Two vertices span an edge when their segment lies on the boundary and contains no other vertex. -/
+/-- Two vertices span an edge when the segment between them is a one-dimensional face of the
+polyhedron, i.e. the intersection of the polyhedron with some supporting plane. This excludes
+diagonals of polygonal facets, which lie on the boundary but are not faces. -/
 def IsEdge (P : SphericalPolyhedron) (u v : S3) : Prop :=
   u ∈ P.vertices ∧ v ∈ P.vertices ∧ u ≠ v ∧
-    sphereSegment u v ⊆ P.carrier ∧
-      (∀ z ∈ sphereSegment u v, z ∉ interior P.carrier) ∧
-        ∀ w ∈ P.vertices, w ∈ sphereSegment u v → w = u ∨ w = v
+    ∃ n : R4, IsSupportingPlane P n ∧ P.carrier ∩ spherePlane n = sphereSegment u v
 
 /-- The edges of a polyhedron, each recorded once with endpoints in coordinate order. -/
 noncomputable def edges (P : SphericalPolyhedron) : Finset (S3 × S3) :=
@@ -134,15 +140,21 @@ noncomputable def edges (P : SphericalPolyhedron) : Finset (S3 × S3) :=
 noncomputable def edgeLength (e : S3 × S3) : ℝ :=
   sphereDist e.1 e.2
 
-/-- The interior dihedral angle at an edge, computed from two supporting face normals. -/
+/-- The interior dihedral angle at an edge, computed from the inward normals of the two
+supporting planes that cut out the two two-dimensional faces incident to the edge: it is the
+supplement of the angle between those inward normals. Requiring each plane to meet the
+polyhedron in more than the edge excludes planes that support the polyhedron only along the
+edge. -/
 noncomputable def dihedralAngle (P : SphericalPolyhedron) (e : S3 × S3) : ℝ :=
   open scoped Classical in
   if h : ∃ n m : R4, IsSupportingPlane P n ∧ IsSupportingPlane P m ∧
-      e.1 ∈ spherePlane n ∧ e.2 ∈ spherePlane n ∧
-        e.1 ∈ spherePlane m ∧ e.2 ∈ spherePlane m ∧ n ≠ m then
+      sphereSegment e.1 e.2 ⊆ spherePlane n ∧ sphereSegment e.1 e.2 ⊆ spherePlane m ∧
+        ¬ P.carrier ∩ spherePlane n ⊆ sphereSegment e.1 e.2 ∧
+          ¬ P.carrier ∩ spherePlane m ⊆ sphereSegment e.1 e.2 ∧
+            spherePlane n ≠ spherePlane m then
     let n := h.choose
     let m := h.choose_spec.choose
-    Real.arccos (max (-1) (min 1 (inner ℝ n m)))
+    Real.pi - Real.arccos (max (-1) (min 1 (inner ℝ n m)))
   else 0
 
 /-- The spherical Dehn invariant, the sum of edge length tensored with dihedral angle. -/
