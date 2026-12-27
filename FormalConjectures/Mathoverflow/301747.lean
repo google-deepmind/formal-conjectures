@@ -20,7 +20,7 @@ public import FormalConjecturesUtil
 /-!
 # Mathoverflow 301747: Integers of the form $x^4-y^3+z^2$
 
-Zhi-Wei Sun asked whether every integer $m$, including negative integers and zero, can be
+Zhi-Wei Sun conjectured that every integer $m$, including negative integers and zero, can be
 written as $m=x^4-y^3+z^2$ with positive integers $x,y,z$. He verified this for all
 $|m|\le 10^5$.
 
@@ -36,8 +36,9 @@ $|m|\le 10^5$.
 
 namespace Mathoverflow301747
 
-/-- Can every integer $m$ be written as $x^4-y^3+z^2$ with positive integers $x,y,z$? -/
-@[category research open, question, AMS 11]
+/-- Sun's conjecture: every integer $m$ can be written as $x^4-y^3+z^2$ with positive integers
+$x,y,z$. -/
+@[category research open, AMS 11]
 theorem mathoverflow_301747 :
     ∀ m : ℤ, ∃ x y z : ℤ, 0 < x ∧ 0 < y ∧ 0 < z ∧ m = x ^ 4 - y ^ 3 + z ^ 2 := by
   sorry
