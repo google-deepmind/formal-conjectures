@@ -20,7 +20,7 @@ public import FormalConjecturesUtil
 /-!
 # Mathoverflow 300694: Small common primitive roots modulo two distinct primes
 
-Zhi-Wei Sun asked whether for any two distinct primes $p$ and $q$ there is a positive integer
+Zhi-Wei Sun conjectured that for any two distinct primes $p$ and $q$ there is a positive integer
 $g\le\sqrt{4pq+1}$ that is a primitive root modulo both $p$ and $q$.
 
 *References:*
@@ -34,9 +34,9 @@ $g\le\sqrt{4pq+1}$ that is a primitive root modulo both $p$ and $q$.
 
 namespace Mathoverflow300694
 
-/-- For any distinct primes $p$ and $q$, is there a positive integer $g\le\sqrt{4pq+1}$
-that is a primitive root modulo $p$ and modulo $q$? -/
-@[category research open, question, AMS 11]
+/-- Sun's conjecture: for any distinct primes $p$ and $q$, there is a positive integer
+$g\le\sqrt{4pq+1}$ that is a primitive root modulo $p$ and modulo $q$. -/
+@[category research open, AMS 11]
 theorem mathoverflow_300694 :
     ∀ p q : ℕ, p.Prime → q.Prime → p ≠ q → ∃ g : ℕ, 0 < g ∧
       (g : ℝ) ≤ Real.sqrt (4 * (p : ℝ) * (q : ℝ) + 1) ∧
