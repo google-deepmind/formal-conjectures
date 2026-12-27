@@ -47,7 +47,7 @@ Problem 20.81 with no solution comment for the unrestricted question.
 
 open scoped Pointwise
 
-namespace ConjugacyClassGroupClasses
+namespace Kourovka.«20.81»
 
 /-- A class of finite groups is a membership predicate on finite groups. -/
 abbrev FiniteGroupClass :=
@@ -93,19 +93,15 @@ def ClosedUnderNormalProducts (X : FiniteGroupClass) : Prop :=
     [Finite M] [Finite N] [Finite (M ⊔ N : Subgroup G)],
     X (↥M) → X (↥N) → X (↥(M ⊔ N))
 
-/-- The conjugacy class of an element. -/
-def conjugacyClass {G : Type*} [Group G] (x : G) : Set G :=
-  {y | IsConj x y}
-
 /-- For every positive integer $n$, some finite group has a conjugacy class $D$ such that any $n$
 elements of $D$ generate an $\mathfrak{X}$-subgroup, while $\langle D\rangle$ is not an
 $\mathfrak{X}$-group. -/
 def HasUnboundedConjugacyGeneration (X : FiniteGroupClass) : Prop :=
   ∀ n : ℕ, 1 ≤ n →
     ∃ (G : Type) (_ : Group G) (_ : Finite G) (x : G),
-      (∀ xs : Fin n → G, (∀ i, xs i ∈ conjugacyClass x) →
+      (∀ xs : Fin n → G, (∀ i, xs i ∈ conjugatesOf x) →
         X (↥(Subgroup.closure (Set.range xs)))) ∧
-      ¬ X (↥(Subgroup.closure (conjugacyClass x)))
+      ¬ X (↥(Subgroup.closure (conjugatesOf x)))
 
 /-- The class of all finite groups is closed under isomorphism. -/
 @[category test, AMS 20]
@@ -157,4 +153,4 @@ theorem kourovka_20_81 :
       HasUnboundedConjugacyGeneration X := by
   sorry
 
-end ConjugacyClassGroupClasses
+end Kourovka.«20.81»
