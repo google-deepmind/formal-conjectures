@@ -553,7 +553,8 @@ theorem kaoLaiOstingBound_succ (k : ℕ) :
   ring
 
 /--
-The Kao–Lai–Osting conjecture for $k\ge 3$. The supremum of
+[Kao–Lai–Osting conjecture](https://arxiv.org/pdf/1405.4944#page=37) (Conjecture 6.1) for
+$k\ge 3$. The supremum of
 $\lambda_k(\mathbb{T}^2,g)\,\operatorname{Area}(\mathbb{T}^2,g)$ over smooth Riemannian metrics on
 the two-torus equals $8\pi^2/\sqrt{3}+8\pi(k-1)$.
 -/
