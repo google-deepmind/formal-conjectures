@@ -27,25 +27,13 @@ by A. Turull
 
 @[expose] public section
 
+open Group
+
 namespace Kourovka.«18.102»
 
 /-- A Carter subgroup is a nilpotent subgroup equal to its own normalizer. -/
 def IsCarter {G : Type*} [Group G] (C : Subgroup G) : Prop :=
   Group.IsNilpotent C ∧ Subgroup.normalizer (C : Set G) = C
-
-/--
-The group $G$ has a subnormal series of length $n$ with nilpotent factors.
--/
-def HasNilpotentSeries (G : Type*) [Group G] (n : ℕ) : Prop :=
-  ∃ S : Fin (n + 1) → Subgroup G,
-    S 0 = ⊥ ∧ S (Fin.last n) = ⊤ ∧
-      ∀ i : Fin n, S i.castSucc ≤ S i.succ ∧
-        ∃ _ : ((S i.castSucc).subgroupOf (S i.succ)).Normal,
-          Group.IsNilpotent ((S i.succ) ⧸ (S i.castSucc).subgroupOf (S i.succ))
-
-/-- The nilpotent length of $G$: the least length of a subnormal series with nilpotent factors. -/
-noncomputable def nilpotentLength (G : Type*) [Group G] : ℕ :=
-  sInf {n : ℕ | HasNilpotentSeries G n}
 
 /--
 (E. C. Dade). Let $C$ be a Carter subgroup of a finite solvable group $G$, and let $\ell(C)$ be
