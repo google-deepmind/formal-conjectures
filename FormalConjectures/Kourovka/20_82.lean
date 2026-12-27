@@ -40,7 +40,7 @@ not decide the socle-quotient question for groups whose socle is not simple.
 
 @[expose] public section
 
-namespace IsospectralSocleQuotient
+namespace Kourovka.«20.82»
 
 /-- The spectrum of a group is the set of orders of its elements. -/
 noncomputable def spectrum (G : Type*) [Group G] : Set ℕ :=
@@ -108,4 +108,4 @@ theorem kourovka_20_82 :
         Group.IsSolvable (G ⧸ socle G) := by
   sorry
 
-end IsospectralSocleQuotient
+end Kourovka.«20.82»
