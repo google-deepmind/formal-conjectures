@@ -35,8 +35,8 @@ namespace Mathoverflow395069
 
 open Filter
 
-/-- Is the sequence $\pi (2n+1)!$, for $n \ge 1$, equidistributed modulo $1$? -/
-@[category research open, question, AMS 11]
+/-- **Conjecture.** The sequence $\pi (2n+1)!$, for $n \ge 1$, is equidistributed modulo $1$. -/
+@[category research open, AMS 11]
 theorem mathoverflow_395069 :
     IsEquidistributedModuloOne
       (fun n : ℕ => Real.pi * ((2 * (n + 1) + 1).factorial : ℝ)) := by
