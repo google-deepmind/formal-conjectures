@@ -31,18 +31,6 @@ namespace Kourovka.«18.6»
 
 open scoped Pointwise
 
-/-- A mean on `X` is a finitely additive probability set function defined on every subset. -/
-def IsMean {X : Type*} (μ : Set X → ℝ) : Prop :=
-  μ Set.univ = 1 ∧ (∀ A, 0 ≤ μ A) ∧
-    ∀ A B, Disjoint A B → μ (A ∪ B) = μ A + μ B
-
-/--
-A (discrete) group $G$ is amenable if it admits a left-invariant mean: a finitely additive
-probability set function $\mu$ on all subsets of $G$ with $\mu(gA) = \mu(A)$ for all $g$ and $A$.
--/
-def IsAmenable (G : Type*) [Group G] : Prop :=
-  ∃ μ : Set G → ℝ, IsMean μ ∧ ∀ (g : G) (A : Set G), μ ((g • ·) '' A) = μ A
-
 /--
 A group $G$ is residually amenable if for every $g \ne 1$ there is a homomorphism from $G$ to an
 amenable group $A$ that does not send $g$ to $1$.
