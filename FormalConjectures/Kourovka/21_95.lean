@@ -30,36 +30,9 @@ it is almost simple (P. J. Cameron, N. V. Maslova, J. Algebra, 607 (2022), 186--
 
 @[expose] public section
 
+open Group
+
 namespace Kourovka.«21.95»
-
-/-- A bundled finite group, used to quantify over isomorphism types of finite groups. -/
-structure FinGrp where
-  /-- The underlying type. -/
-  carrier : Type
-  /-- The group structure. -/
-  [group : Group carrier]
-  /-- Finiteness of the underlying type. -/
-  [finite : Finite carrier]
-
-attribute [instance] FinGrp.group FinGrp.finite
-
-/--
-The Gruenberg--Kegel graph (prime graph) of a finite group $G$: vertices are the prime divisors
-of $|G|$, and distinct vertices $p$ and $q$ are adjacent if and only if $G$ has an element of
-order $pq$. The graph is regarded as unlabelled.
--/
-def primeGraph (G : Type*) [Group G] [Finite G] :
-    SimpleGraph {p : ℕ // p.Prime ∧ p ∣ Nat.card G} :=
-  SimpleGraph.fromRel fun p q => ∃ g : G, orderOf g = p.1 * q.1
-
-/--
-A finite group $G$ is recognizable by the isomorphism type of its Gruenberg--Kegel graph if
-every finite group whose unlabelled prime graph is isomorphic to that of $G$ is isomorphic
-to $G$.
--/
-def RecognizableByPrimeGraph (G : FinGrp) : Prop :=
-  ∀ H : FinGrp, Nonempty (primeGraph G.carrier ≃g primeGraph H.carrier) →
-    Nonempty (G.carrier ≃* H.carrier)
 
 /--
 A finite group is almost simple if it has a nonabelian simple normal subgroup whose
