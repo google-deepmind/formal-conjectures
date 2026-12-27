@@ -57,12 +57,13 @@ def IsGroupHomomorphism {G : Type*} [Group G] (f : G → ℝ) : Prop :=
 
 /-- Let $G$ be a group admitting an unbounded homogeneous quasimorphism $f : G \to \mathbb{R}$
 that is not a group homomorphism. Must $G$ contain a subgroup isomorphic to the free group
-$F_2$ of rank $2$? -/
-@[category research open, question, AMS 20]
-theorem kourovka_21_48 :
+$F_2$ of rank $2$? The answer is no: there is a counterexample, recorded in
+[Nilradical's counterexample and verification record](https://nilradical.ai/results/kourovka-21-48/). -/
+@[category research solved, question, AMS 20]
+theorem kourovka_21_48 : ¬ (
   ∀ (G : Type*) [Group G],
   (∃ (f : G → ℝ), IsQuasimorphism f ∧ IsHomogeneous f ∧ IsUnbounded f ∧ ¬ IsGroupHomomorphism f) →
-  ∃ (H : Subgroup G), Nonempty (H ≃* FreeGroup (Fin 2)) := by
+  ∃ (H : Subgroup G), Nonempty (H ≃* FreeGroup (Fin 2))) := by
   sorry
 
 /-- The zero function is a quasimorphism. -/
