@@ -48,7 +48,7 @@ A commutator word is an element of the derived subgroup of the free group on thr
 We require $n \ge 5$, excluding the small alternating groups, some of which are trivial and
 would make the existence statement immediate.
 -/
-@[category research open, question, AMS 20]
+@[category research open, AMS 20]
 theorem kourovka_5_54 :
     ∀ p q r : ℕ, p.Prime → q.Prime → r.Prime → p ≠ q → p ≠ r → q ≠ r →
       ∀ u : FreeGroup (Fin 3), u ∈ commutator (FreeGroup (Fin 3)) →
