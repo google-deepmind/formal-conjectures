@@ -27,24 +27,9 @@ by A. Abdollahi
 
 @[expose] public section
 
-open scoped commutatorElement
+open Group
 
 namespace Kourovka.«17.9»
-
-/--
-The left-normed commutator $[x, {}_n y] = [\ldots[[x, y], y], \ldots, y]$ with $n$ copies of $y$,
-where $[x, {}_0 y] = x$ and $[x, y] = x^{-1} y^{-1} x y$.
--/
-def engelCommutator {G : Type*} [Group G] (x y : G) : ℕ → G
-  | 0 => x
-  | n + 1 => ⁅engelCommutator x y n, y⁆
-
-/--
-An element $y$ of a group $G$ is a left Engel element if for every $x \in G$ there is some $n$
-with $[x, {}_n y] = 1$.
--/
-def IsLeftEngel {G : Type*} [Group G] (y : G) : Prop :=
-  ∀ x : G, ∃ n : ℕ, engelCommutator x y n = 1
 
 /--
 Is there a group containing a left Engel element whose inverse is not a left Engel element?
