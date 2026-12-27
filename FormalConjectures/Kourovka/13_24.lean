@@ -31,16 +31,25 @@ by E. G. Zelenyuk
 namespace Kourovka.«13.24»
 
 /--
-Let $G$ be a non-discrete topological group with only finitely many ultrafilters that converge to
+Let $G$ be a non-discrete Hausdorff topological group with only finitely many ultrafilters that
+converge to
 the identity. Does $G$ contain a countable open subgroup of exponent $2$?
 
-This is known when $G$ is countable (E. G. Zelenyuk, 1997). No separation axiom is assumed.
+This is known when $G$ is countable (E. G. Zelenyuk, 1997). The topology is assumed Hausdorff, as
+on the first page of Zelenyuk's 1997 paper. Without this assumption the statement fails: with the
+indiscrete topology on the cyclic group of order three, all three principal ultrafilters converge
+to the identity and there are no others, while the only open subgroup is the whole group, which has
+exponent three.
 An open subgroup of a non-discrete group cannot be trivial, so the condition that every element
 of the subgroup has square $1$ means that its exponent is exactly $2$.
+
+The answer to the Hausdorff question is affirmative. Nilradical's pinned Lean theorem
+$\texttt{K1324.kourovka\_13\_24}$ proves the Hausdorff version. [Nilradical's proof and
+verification record](https://nilradical.ai/results/kourovka-13-24/).
 -/
-@[category research open, question, AMS 20 22 54]
+@[category research solved, question, AMS 20 22 54]
 theorem kourovka_13_24 :
-    ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G],
+    ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G],
       ¬ DiscreteTopology G →
       {U : Ultrafilter G | (U : Filter G) ≤ nhds 1}.Finite →
         ∃ H : Subgroup G, IsOpen (H : Set G) ∧ (H : Set G).Countable ∧
