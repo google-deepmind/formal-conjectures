@@ -34,14 +34,14 @@ namespace Group
 open CategoryTheory
 
 /-- The set of degrees of simple finite-dimensional complex representations of `G`. -/
-def characterDegrees (G : Type) [Group G] : Set ℕ :=
+def characterDegrees (G : Type*) [Group G] : Set ℕ :=
   {d : ℕ | ∃ V : FDRep ℂ G, Simple V ∧ Module.finrank ℂ V = d}
 
 /-- The largest dimension of a simple finite-dimensional complex representation of `G`. -/
-noncomputable def maxCharacterDegree (G : Type) [Group G] : ℕ :=
+noncomputable def maxCharacterDegree (G : Type*) [Group G] : ℕ :=
   sSup (characterDegrees G)
 
-private lemma fdrep_hom_injective {G : Type} [Group G] {W V : FDRep ℂ G} (f : W ⟶ V) [Mono f] :
+private lemma fdrep_hom_injective {G : Type*} [Group G] {W V : FDRep ℂ G} (f : W ⟶ V) [Mono f] :
     Function.Injective f.hom.hom.hom := by
   rw [injective_iff_map_eq_zero]
   intro w hw
@@ -66,7 +66,7 @@ private lemma fdrep_hom_injective {G : Type} [Group G] {W V : FDRep ℂ G} (f : 
   have hinc0 : inc = 0 := (cancel_mono f).mp hcomp
   exact congr_arg (fun m : WK ⟶ W => m.hom.hom.hom ⟨w, hw⟩) hinc0
 
-private lemma fdrep_isIso_of_bijective {G : Type} [Group G] {W V : FDRep ℂ G} (f : W ⟶ V)
+private lemma fdrep_isIso_of_bijective {G : Type*} [Group G] {W V : FDRep ℂ G} (f : W ⟶ V)
     (hbij : Function.Bijective f.hom.hom.hom) : IsIso f := by
   let e : W ≃ₗ[ℂ] V := LinearEquiv.ofBijective f.hom.hom.hom hbij
   refine ⟨⟨{ hom := FGModuleCat.ofHom e.symm.toLinearMap, comm := fun g => ?_ }, ?_, ?_⟩⟩
@@ -84,7 +84,7 @@ private lemma fdrep_isIso_of_bijective {G : Type} [Group G] {W V : FDRep ℂ G} 
     exact e.apply_symm_apply v
 
 /-- Zero is never an irreducible character degree, since a simple representation is non-zero. -/
-theorem zero_not_mem_characterDegrees (G : Type) [Group G] : 0 ∉ characterDegrees G := by
+theorem zero_not_mem_characterDegrees (G : Type*) [Group G] : 0 ∉ characterDegrees G := by
   rintro ⟨V, hV, h0⟩
   have : Subsingleton V := Module.finrank_zero_iff.mp h0
   have hid : (𝟙 V : V ⟶ V) = 0 := by
@@ -93,7 +93,7 @@ theorem zero_not_mem_characterDegrees (G : Type) [Group G] : 0 ∉ characterDegr
   exact (hV.mono_isIso_iff_nonzero (𝟙 V)).mp inferInstance hid
 
 /-- The trivial one-dimensional representation is simple, so `1 ∈ characterDegrees G`. -/
-theorem one_mem_characterDegrees (G : Type) [Group G] : 1 ∈ characterDegrees G := by
+theorem one_mem_characterDegrees (G : Type*) [Group G] : 1 ∈ characterDegrees G := by
   let V : FDRep ℂ G := FDRep.of (Representation.trivial ℂ G ℂ)
   have hfinV : Module.finrank ℂ V = 1 := Module.finrank_self ℂ
   refine ⟨V, ⟨fun {W} f hf => ?_⟩, hfinV⟩
@@ -127,7 +127,7 @@ theorem one_mem_characterDegrees (G : Type) [Group G] : 1 ∈ characterDegrees G
 
 /-- Pulling back a simple finite-dimensional representation along a surjective group homomorphism
 preserves simplicity, so `characterDegrees H ⊆ characterDegrees G`. -/
-theorem characterDegrees_subset_of_surjective {G H : Type} [Group G] [Group H]
+theorem characterDegrees_subset_of_surjective {G H : Type*} [Group G] [Group H]
     (f : G →* H) (hf : Function.Surjective f) :
     characterDegrees H ⊆ characterDegrees G := by
   rintro d ⟨V, hV, rfl⟩
@@ -181,14 +181,14 @@ theorem characterDegrees_subset_of_surjective {G H : Type} [Group G] [Group H]
     exact fdrep_isIso_of_bijective g ⟨hinj, hsurj⟩
 
 /-- Isomorphic groups have the same set of irreducible character degrees. -/
-theorem characterDegrees_congr {G H : Type} [Group G] [Group H] (e : G ≃* H) :
+theorem characterDegrees_congr {G H : Type*} [Group G] [Group H] (e : G ≃* H) :
     characterDegrees G = characterDegrees H :=
   Set.Subset.antisymm
     (characterDegrees_subset_of_surjective e.symm.toMonoidHom e.symm.surjective)
     (characterDegrees_subset_of_surjective e.toMonoidHom e.surjective)
 
 /-- For any groups `G` and `H`, `characterDegrees G ⊆ characterDegrees (G × H)`. -/
-theorem characterDegrees_subset_prod_left (G H : Type) [Group G] [Group H] :
+theorem characterDegrees_subset_prod_left (G H : Type*) [Group G] [Group H] :
     characterDegrees G ⊆ characterDegrees (G × H) :=
   characterDegrees_subset_of_surjective (MonoidHom.fst G H) Prod.fst_surjective
 

@@ -54,8 +54,9 @@ $p$-groups, as does Taketa's original bound $\operatorname{dl}(G) \le |\operator
   I*, Algebr. Represent. Theory **4** (2001), 469–489.
 - [Ke02] T. M. Keller, *Orbit sizes and character degrees, III*, J. Reine Angew. Math. **545**
   (2002), 1–17, [doi:10.1515/crll.2002.035](https://doi.org/10.1515/crll.2002.035).
-- [Co26] J. P. Cossey, S. Dolfi, M. L. Lewis, and E. Pacifici, *Derived length and character
-  degrees*, Bull. London Math. Soc. (2026), §2,
+- [Co26] J. P. Cossey, M. L. Lewis, A. A. Schaeffer Fry, and H. P. Tong-Viet, *Sylow subgroups and
+  the number of irreducible characters of degrees divisible by a prime p*, Bull. London Math. Soc.
+  (2026), §2,
   [doi:10.1112/blms.70428](https://doi.org/10.1112/blms.70428).
 -/
 
@@ -70,13 +71,13 @@ complex irreducible character degrees of $G$:
 $$\operatorname{dl}(G) \le |\operatorname{cd}(G)|.$$
 -/
 @[category research open, AMS 20]
-theorem taketa_conjecture (G : Type) [Group G] [Fintype G] [Group.IsSolvable G] :
+theorem taketa_conjecture (G : Type*) [Group G] [Fintype G] [Group.IsSolvable G] :
     Group.derivedLength G ≤ (Group.characterDegrees G).ncard := by
   sorry
 
 /-- Sanity check: Taketa's conjecture holds for every subsingleton group. -/
 @[category test, AMS 20]
-theorem taketa_conjecture_subsingleton (G : Type) [Group G] [Fintype G] [Subsingleton G] :
+theorem taketa_conjecture_subsingleton (G : Type*) [Group G] [Fintype G] [Subsingleton G] :
     Group.derivedLength G ≤ (Group.characterDegrees G).ncard := by
   rw [Group.derivedLength_of_subsingleton]
   exact Nat.zero_le _
