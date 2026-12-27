@@ -43,8 +43,8 @@ noncomputable def s : ℝ := ∑' n : ℕ, 1 / (Nat.partitionNumber (n + 1) : �
 into distinct parts. -/
 noncomputable def t : ℝ := ∑' n : ℕ, 1 / ((Nat.Partition.distincts (n + 1)).card : ℝ)
 
-/-- Are both $\sum_{n=1}^{\infty} 1/p(n)$ and $\sum_{n=1}^{\infty} 1/q(n)$ transcendental? -/
-@[category research open, question, AMS 5 11]
+/-- Both $\sum_{n=1}^{\infty} 1/p(n)$ and $\sum_{n=1}^{\infty} 1/q(n)$ are transcendental. -/
+@[category research open, AMS 5 11]
 theorem mathoverflow_447484 : Transcendental ℚ s ∧ Transcendental ℚ t := by
   sorry
 
