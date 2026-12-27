@@ -20,7 +20,10 @@ public import FormalConjecturesUtil
 /-!
 # Euclid Numbers conjecture
 
-*Reference:* [Wikipedia](https://en.wikipedia.org/wiki/Euclid_number)
+*References:*
+- [Wikipedia](https://en.wikipedia.org/wiki/Euclid_number)
+- [OEIS A002110](https://oeis.org/A002110)
+- [OEIS A014545](https://oeis.org/A014545)
 -/
 
 @[expose] public section
@@ -34,6 +37,10 @@ noncomputable def Euclid (n : ℕ) : ℕ := 1 + ∏ i ∈ Finset.range n, i.nth 
 
 /--
 It is not known whether there is an infinite number of prime Euclid numbers.
+
+The underlying primorials are listed in [OEIS A002110](https://oeis.org/A002110), and the
+indices for which the Euclid number is prime are listed in
+[OEIS A014545](https://oeis.org/A014545).
 -/
 @[category research open, question, AMS 11]
 theorem infinite_prime_euclid_numbers : {n | (Euclid n).Prime}.Infinite := by
