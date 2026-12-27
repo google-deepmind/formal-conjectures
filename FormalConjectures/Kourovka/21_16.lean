@@ -28,7 +28,7 @@ of the least length of a group word in elements of $X$ expressing that element. 
 use inverses of generators. The width of a monoid is defined in the same way with monoid words,
 which may not use inverses. A group or monoid has finite width if its width is finite for every
 generating set. A common bound for all generating sets is not required. The December 2026
-Kourovka Notebook lists Problem 21.16 with no solution comment.
+Kourovka Notebook lists Problem 21.16 with no solution comment, but Nilradical has since published an affirmative solution.
 
 *References:*
 - [Ber06] G. M. Bergman, *Generating infinite symmetric groups*, Bull. London Math. Soc.
@@ -151,8 +151,10 @@ theorem hasFiniteMonoidWidth_of_subsingleton (G : Type*) [Group G] [Subsingleton
 /--
 Kourovka Notebook Problem 21.16. Does there exist a group that has finite width as a group but
 not as a monoid?
+
+Solved affirmatively by Nilradical, [Kourovka 21.16](https://nilradical.ai/results/kourovka-21-16/).
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_21_16 :
     ∃ (G : Type) (_ : Group G), HasFiniteGroupWidth G ∧ ¬ HasFiniteMonoidWidth G := by
   sorry
