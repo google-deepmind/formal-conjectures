@@ -77,10 +77,6 @@ def IsCAT0 (X : Type) [MetricSpace X] : Prop :=
         dist q' z' = dist x z - t.val →
         dist (γxy s) (γxz t) ≤ dist p' q'
 
-/-- A metric space is *proper* if every closed ball is compact. -/
-def IsProperSpace (X : Type) [MetricSpace X] : Prop :=
-  ∀ (x : X) (r : ℝ), IsCompact (Metric.closedBall x r)
-
 /-- Properly discontinuous action of $G$ on a metric space $X$. -/
 def ProperlyDiscontinuous (G X : Type) [Monoid G] [MetricSpace X] [MulAction G X] : Prop :=
   ∀ K : Set X, IsCompact K →
@@ -94,7 +90,7 @@ def Cocompact (G X : Type) [Monoid G] [MetricSpace X] [MulAction G X] : Prop :=
 cocompactly by isometries on a proper geodesic $\mathrm{CAT}(0)$ metric space. -/
 def IsCAT0Group (G : Type) [Group G] : Prop :=
   ∃ (X : Type) (_ : Nonempty X) (_ : MetricSpace X),
-    IsProperSpace X ∧ IsGeodesic X ∧ IsCAT0 X ∧
+    ProperSpace X ∧ IsGeodesic X ∧ IsCAT0 X ∧
     ∃ (_ : MulAction G X),
       (∀ g : G, Isometry (fun x : X => g • x)) ∧
       ProperlyDiscontinuous G X ∧ Cocompact G X
