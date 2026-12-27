@@ -39,11 +39,16 @@ def IsSlowGeneratingSet {G : Type*} [Group G] (X : Set G) : Prop :=
 /--
 Does there exist a countable infinite group that has no infinite slow generating set?
 Uncountable groups with this property exist.
+
+The answer is negative. The [Nilradical result
+record](https://nilradical.ai/results/kourovka-18-83/) links to `Poizat.kourovka_18_83`, which gives
+every countably infinite group an infinite generating set $S$ such that for each $n$ some element
+lies outside $(\{1\} \cup S \cup S^{-1})^n$. The statement is recorded here in negated form.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_18_83 :
-    ∃ (G : Type) (_ : Group G), Countable G ∧ Infinite G ∧
-      ¬ ∃ X : Set G, X.Infinite ∧ IsSlowGeneratingSet X := by
+    ¬ (∃ (G : Type) (_ : Group G), Countable G ∧ Infinite G ∧
+        ¬ ∃ X : Set G, X.Infinite ∧ IsSlowGeneratingSet X) := by
   sorry
 
 end Kourovka.«18.83»
