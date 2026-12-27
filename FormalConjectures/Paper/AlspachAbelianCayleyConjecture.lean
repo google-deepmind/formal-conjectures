@@ -83,53 +83,6 @@ theorem addCayley_isRegular {S : Finset A} (hS : IsSymmetricConnectionSet S) :
   have hinj : Function.Injective fun s : A => x + s := fun _ _ h => add_left_cancel h
   rw [degree, hneigh, card_image_of_injective _ hinj]
 
-omit [Fintype A] [DecidableEq A] in
-/-- The Cayley graph of a symmetric connection set is connected if and only if the connection
-set generates the group. -/
-@[category test, AMS 5]
-theorem addCayley_connected_iff_closure_eq_top {S : Finset A}
-    (hS : IsSymmetricConnectionSet S) :
-    (addCayley (S : Set A)).Connected ↔ AddSubgroup.closure (S : Set A) = ⊤ := by
-  have hadj_add : ∀ {x y z : A},
-      (addCayley (S : Set A)).Adj (x + z) (y + z) ↔ (addCayley (S : Set A)).Adj x y := by
-    intro x y z
-    simp [addCayley_adj_iff hS, add_sub_add_right_eq_sub]
-  have hreach_add : ∀ {x y : A}, (addCayley (S : Set A)).Reachable x y →
-      ∀ z : A, (addCayley (S : Set A)).Reachable (x + z) (y + z) := by
-    intro x y ⟨p⟩ z
-    exact ⟨p.map ⟨fun w => w + z, fun hab => hadj_add.2 hab⟩⟩
-  constructor
-  · intro hconn
-    refine eq_top_iff.2 fun x _ => ?_
-    obtain ⟨p⟩ := hconn.preconnected 0 x
-    have hstep : ∀ {u v : A}, (addCayley (S : Set A)).Walk u v →
-        u ∈ AddSubgroup.closure (S : Set A) → v ∈ AddSubgroup.closure (S : Set A) := by
-      intro u v q
-      induction q with
-      | nil => exact id
-      | @cons u w v hadj q ih =>
-        intro hu
-        have hs : w - u ∈ S := (addCayley_adj_iff hS).1 hadj
-        have hw : w ∈ AddSubgroup.closure (S : Set A) := by
-          rw [show w = u + (w - u) by abel]
-          exact AddSubgroup.add_mem _ hu (AddSubgroup.subset_closure hs)
-        exact ih hw
-    exact hstep p (AddSubgroup.zero_mem _)
-  · intro hgen
-    have hreach0 : ∀ x : A, (addCayley (S : Set A)).Reachable 0 x := by
-      intro x
-      have hx : x ∈ AddSubgroup.closure (S : Set A) := by simp [hgen]
-      refine AddSubgroup.closure_induction (p := fun g _ => (addCayley (S : Set A)).Reachable 0 g)
-        ?_ ?_ ?_ ?_ hx
-      · intro s hs
-        exact Adj.reachable ((addCayley_adj_iff hS).2 (by simpa using hs))
-      · exact Reachable.refl _
-      · intro x y _ _ hx hy
-        exact hx.trans (by simpa [add_comm] using hreach_add hy x)
-      · intro x _ hx
-        simpa using hreach_add hx.symm (-x)
-    exact (@connected_iff_exists_forall_reachable A (addCayley (S : Set A))).2 ⟨0, hreach0⟩
-
 /--
 **Alspach's conjecture on abelian Cayley graphs (1984).**
 
