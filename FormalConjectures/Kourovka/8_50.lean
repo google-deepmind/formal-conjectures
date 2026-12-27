@@ -36,8 +36,13 @@ non-zero cyclic $\mathbb{Z}G$-module $V$ such that $V \cong V \oplus V$.
 Can this be done with $G$ metabelian? Neumann conjectured that it cannot.
 
 As in Neumann's example, $G$ is required to be finitely generated.
+
+The answer is affirmative. Nilradical's pinned theorem $\texttt{Neumann.kourovka\_8\_50}$ proves
+exactly this existential statement: a finitely generated metabelian group with a nonzero cyclic
+integral group-ring module isomorphic to its square. [Solution and verification
+record](https://nilradical.ai/results/kourovka-8-50/).
 -/
-@[category research open, question, AMS 16 20]
+@[category research solved, question, AMS 16 20]
 theorem kourovka_8_50 :
     ∃ (G : Type) (_ : Group G), Group.FG G ∧ Subgroup.derivedSeries G 2 = ⊥ ∧
       ∃ (V : Type) (_ : AddCommGroup V) (_ : Module (MonoidAlgebra ℤ G) V),
