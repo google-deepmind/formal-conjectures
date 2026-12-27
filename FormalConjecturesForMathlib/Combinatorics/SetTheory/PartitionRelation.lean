@@ -71,13 +71,13 @@ its pairs is not surjective onto the `r` colours). Here the superscript `2` is t
 uniformity (pairs) and the subscript `r` is the number of colours.
 
 This is the weak (bracket) form of the round-bracket relation `α → (β)²_r`, which would
-instead demand a *monochromatic* `β`-sized subset. The colouring is given as a symmetric
-function `f : X → X → Fin r`; the diagonal values `f x x` are irrelevant, as pairs are
-never taken on the diagonal.
+instead demand a *monochromatic* `β`-sized subset. As in `cardinalPartitionRel`, a colouring is
+a function on the two-element finite subsets.
 -/
 def cardinalBracketRamsey2 (α β : Cardinal.{u}) (r : ℕ) : Prop :=
   ∀ (X : Type u), #X = α →
-    ∀ (f : X → X → Fin r), (∀ x y, f x y = f y x) →
-      ∃ Y : Set X, #Y = β ∧ ∃ c : Fin r, ∀ x ∈ Y, ∀ y ∈ Y, x ≠ y → f x y ≠ c
+    ∀ col : {s : Finset X // s.card = 2} → Fin r,
+      ∃ Y : Set X, #Y = β ∧ ∃ c : Fin r,
+        ∀ (s : Finset X) (hs : s.card = 2), (↑s : Set X) ⊆ Y → col ⟨s, hs⟩ ≠ c
 
 end Combinatorics
