@@ -104,24 +104,14 @@ theorem isVirtuallyFree_of_finite (G : Type*) [Group G] [Finite G] : IsVirtually
 @[category test, AMS 3 20]
 theorem isStableGroup_of_mulEquiv {G H : Type*} [Group G] [Group H]
     (e : G ≃* H) (hG : IsStableGroup G) : IsStableGroup H := by
-  intro m k φ
-  obtain ⟨n, hn⟩ := hG m k φ
-  refine ⟨n, ?_⟩
-  rintro ⟨a, b, hab⟩
-  refine hn ⟨fun i => e.symm ∘ a i, fun j => e.symm ∘ b j, fun i j => ?_⟩
   let eL : Language.group.Equiv G H :=
     { e with
       map_fun' := fun {_} f x => by
         cases f <;> simp [Structure.funMap, e.map_mul, e.map_inv]
       map_rel' := fun {_} r _ => Empty.elim r }
-  have hcomp :
-      Sum.elim (e.symm ∘ a i) (e.symm ∘ b j) = eL.symm ∘ Sum.elim (a i) (b j) := by
-    ext x
-    cases x <;> rfl
-  rw [hcomp, StrongHomClass.realize_formula eL.symm]
-  exact hab i j
+  exact (Language.Equiv.isStableStructure_iff eL).mp hG
 
-/-- **Kourovka Notebook Problem 20.91(a).** Is there a non-stable hyperbolic group? -/
+/-- **[Kourovka Notebook Problem 20.91](https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/21tkt-2.pdf#page=175)(a).** Is there a non-stable hyperbolic group? -/
 @[category research open, question, AMS 3 20]
 theorem kourovka_20_91_a :
     ∃ (G : Type) (_ : Group G), Group.IsHyperbolic G ∧ ¬ IsStableGroup G := by
