@@ -80,8 +80,12 @@ end BoundedDiscCover
 Let $f(z) ∈ ℂ[z]$ be a monic non-constant polynomial. Can the set
 $\{z ∈ ℂ : |f(z)| ≤ 1\}$
 be covered by a set of closed discs the sum of whose radii is $≤ 2$?
+
+The answer is yes: Gao gave a Lean proof, registered as
+[PALOMAR-2026-12-19-000181](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000181).
 -/
-@[category research open, question, AMS 30]
+@[category research solved, question, AMS 30, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000181"]
 theorem erdos_509 : ∀ (f : ℂ[X]), f.Monic → f.natDegree ≠ 0 →
     ∃ (ι : Type), Nonempty (BoundedDiscCover {z | ‖f.eval z‖ ≤ 1} 2 ι) := by
   sorry

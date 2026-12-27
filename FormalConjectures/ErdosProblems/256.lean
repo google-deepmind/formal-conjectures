@@ -224,7 +224,8 @@ theorem erdos_256.variants.nthRoot_tendsto :
 /--
 Erdős and Szekeres [ErSz59] proved that $f(n) > \sqrt{2n}$.
 -/
-@[category research solved, AMS 11 30]
+@[category research solved, AMS 11 30, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000074"]
 theorem erdos_256.variants.sqrt_two_mul_lt_f (n : ℕ) (hn : 0 < n) :
     √(2 * (n : ℝ)) < f n := by
   sorry
@@ -232,7 +233,8 @@ theorem erdos_256.variants.sqrt_two_mul_lt_f (n : ℕ) (hn : 0 < n) :
 /--
 Belov and Konyagin [BeKo96] proved that $\log f(n) \ll (\log n)^4$.
 -/
-@[category research solved, AMS 11 30]
+@[category research solved, AMS 11 30, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000013"]
 theorem erdos_256.variants.belov_konyagin :
     (fun n ↦ log (f n)) ≪ (fun n ↦ (log n) ^ 4) := by
   sorry
@@ -248,7 +250,8 @@ theorem erdos_256.variants.atkinson :
 /--
 Odlyzko [Od82] proved that $\log f(n) \ll n^{1/3} (\log n)^{4/3}$.
 -/
-@[category research solved, AMS 11 30]
+@[category research solved, AMS 11 30, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000013"]
 theorem erdos_256.variants.odlyzko :
     (fun n ↦ log (f n)) ≪
       (fun n ↦ (n : ℝ) ^ (1 / 3 : ℝ) * (log n) ^ (4 / 3 : ℝ)) := by
