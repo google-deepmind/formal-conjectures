@@ -32,20 +32,6 @@ namespace Kourovka.«7.26»
 
 open scoped Ordinal
 
-/-- The identities satisfied by every group that satisfies all identities in $W$. It suffices to
-consider groups in $\mathrm{Type}$, since the relatively free group on countably many generators
-detects every identity. -/
-def consequences (W : Set (FreeGroup ℕ)) : Set (FreeGroup ℕ) :=
-  {w | ∀ (G : Type) [Group G],
-    (∀ v ∈ W, ∀ f : FreeGroup ℕ →* G, f v = 1) →
-      ∀ f : FreeGroup ℕ →* G, f w = 1}
-
-/-- A variety of groups, represented by the complete set of identities that hold in it. -/
-def Variety := {W : Set (FreeGroup ℕ) // consequences W = W}
-
-/-- The variety $A$ is a subvariety of the variety $B$: every identity of $B$ holds in $A$. -/
-def IsSubvariety (A B : Variety) : Prop := B.1 ⊆ A.1
-
 /-- The strict inclusion order on a collection of varieties. -/
 def chainOrder (C : Set Variety) (A B : C) : Prop := B.1.1 ⊂ A.1.1
 
