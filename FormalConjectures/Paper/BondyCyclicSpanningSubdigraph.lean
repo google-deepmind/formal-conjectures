@@ -20,9 +20,9 @@ public import FormalConjecturesUtil
 /-!
 # Bondy's conjecture on cyclic spanning subdigraphs of small cyclomatic number
 
-A subdigraph is *cyclic* if every vertex has indegree and outdegree at least $1$ in it, so its
-arcs can be covered by directed closed walks. Bondy conjectured that every digraph `D` all of
-whose strong components are nontrivial (have at least two vertices) contains a cyclic spanning
+A subdigraph is *cyclic* if every vertex lies on a directed cycle and every arc lies on a
+directed cycle. Bondy conjectured that every loopless digraph $D$ all of whose strong components
+are nontrivial (have at least two vertices) contains a cyclic spanning
 subdigraph whose cyclomatic number is at most `α(D)`, the stability number of `D`.
 
 The stability number `α(D)` is the maximum number of pairwise non-adjacent vertices, where two
@@ -70,26 +70,27 @@ noncomputable def cyclomaticNumber {V : Type*} [Fintype V] (D : Digraph V)
 noncomputable def stabilityNumber {V : Type*} [Fintype V] (D : Digraph V) : ℕ :=
   (underlyingGraph D).indepNum
 
-/-- Every strong component of `D` is **nontrivial**: every vertex lies on a directed closed
-walk of positive length (equivalently, is strongly connected to some other vertex, or carries a
-loop). -/
+/-- Every strong component of $D$ is **nontrivial**: for every vertex there is a distinct
+vertex such that each is reachable from the other by a directed path. -/
 def StrongComponentsNontrivial {V : Type*} (D : Digraph V) : Prop :=
-  ∀ v, ∃ w, Relation.TransGen D.Adj v w ∧ Relation.ReflTransGen D.Adj w v
+  ∀ v, ∃ w, w ≠ v ∧ Relation.TransGen D.Adj v w ∧ Relation.TransGen D.Adj w v
 
-/-- `H` is a **cyclic** spanning subdigraph candidate: every vertex has an in-neighbour and an
-out-neighbour in `H`. -/
+/-- $H$ is a **cyclic** spanning subdigraph candidate: every vertex lies on a directed closed
+walk of positive length, and every arc has a directed return path. -/
 def IsCyclic {V : Type*} (H : Digraph V) : Prop :=
-  (∀ v, ∃ w, H.Adj v w) ∧ (∀ v, ∃ u, H.Adj u v)
+  (∀ v, Relation.TransGen H.Adj v v) ∧
+    (∀ u v, H.Adj u v → Relation.TransGen H.Adj v u)
 
 /--
 **Bondy's conjecture.**
 
-Every finite digraph `D` all of whose strong components are nontrivial contains a cyclic
+Every finite loopless digraph `D` all of whose strong components are nontrivial contains a cyclic
 spanning subdigraph `H` with cyclomatic number at most `α(D)`.
 -/
 @[category research open, AMS 5]
 theorem bondy_cyclic_spanning_subdigraph :
     ∀ {V : Type} [Fintype V] (D : Digraph V) [DecidableRel D.Adj],
+      (∀ v, ¬ D.Adj v v) →
       StrongComponentsNontrivial D →
       ∃ H : Digraph V, ∃ _ : DecidableRel H.Adj,
         H ≤ D ∧ IsCyclic H ∧ cyclomaticNumber H ≤ stabilityNumber D := by
@@ -105,19 +106,30 @@ instance : DecidableRel cycle3.Adj := fun u v => inferInstanceAs (Decidable (v =
 @[category test, AMS 5]
 theorem cycle3_strongComponentsNontrivial : StrongComponentsNontrivial cycle3 := by
   intro v
-  refine ⟨v + 1, Relation.TransGen.single rfl, ?_⟩
+  have hne : v + 1 ≠ v := by fin_cases v <;> decide
+  refine ⟨v + 1, hne, Relation.TransGen.single rfl, ?_⟩
   have h1 : cycle3.Adj (v + 1) (v + 1 + 1) := rfl
   have h2 : cycle3.Adj (v + 1 + 1) (v + 1 + 1 + 1) := rfl
   have h3 : v + 1 + 1 + 1 = v := by fin_cases v <;> decide
-  have h := (Relation.ReflTransGen.single h1).tail h2
+  have h := (Relation.TransGen.single h1).tail h2
   rwa [h3] at h
 
 /-- The directed $3$-cycle is cyclic and has cyclomatic number $1 ≤ α$. -/
 @[category test, AMS 5]
 theorem cycle3_cyclomatic : IsCyclic cycle3 ∧ cyclomaticNumber cycle3 ≤ stabilityNumber cycle3 := by
-  refine ⟨⟨fun v => ⟨v + 1, rfl⟩, fun v => ⟨v - 1, ?_⟩⟩, ?_⟩
-  · show v = v - 1 + 1
-    fin_cases v <;> decide
+  have hret : ∀ v : Fin 3, Relation.TransGen cycle3.Adj (v + 1) v := by
+    intro v
+    have h1 : cycle3.Adj (v + 1) (v + 1 + 1) := rfl
+    have h2 : cycle3.Adj (v + 1 + 1) (v + 1 + 1 + 1) := rfl
+    have h3 : v + 1 + 1 + 1 = v := by fin_cases v <;> decide
+    have h := (Relation.TransGen.single h1).tail h2
+    rwa [h3] at h
+  refine ⟨⟨fun v => (Relation.TransGen.single
+    (show cycle3.Adj v (v + 1) from rfl)).trans (hret v), ?_⟩, ?_⟩
+  · intro u v huv
+    change v = u + 1 at huv
+    subst huv
+    exact hret u
   · have ha : arcCount cycle3 = 3 := by decide
     have hconn : (underlyingGraph cycle3).Connected := by
       rw [SimpleGraph.connected_iff_exists_forall_reachable]
