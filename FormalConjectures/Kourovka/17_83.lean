@@ -29,17 +29,6 @@ by R. Mikhailov
 
 namespace Kourovka.«17.83»
 
-/-- A group is *residually nilpotent* if the intersection of its lower central series is trivial. -/
-def IsResiduallyNilpotent (G : Type*) [Group G] : Prop :=
-  ⨅ n : ℕ, (⊤ : Subgroup G).lowerCentralSeries n = ⊥
-
-/--
-$f : E \to G$ exhibits $E$ as a *central extension* of $G$: $f$ is surjective and its kernel is
-contained in the centre of $E$.
--/
-def IsCentralExtension {E G : Type*} [Group E] [Group G] (f : E →* G) : Prop :=
-  Function.Surjective f ∧ f.ker ≤ Subgroup.center E
-
 /--
 Does there exist a group $G$ such that every central extension of $G$ is residually nilpotent,
 but some central extension of some central extension of $G$ is not residually nilpotent?
@@ -59,14 +48,5 @@ theorem kourovka_17_83 :
         ∃ (F : Type) (_ : Group F) (g : F →* E), IsCentralExtension g ∧
           ¬ IsResiduallyNilpotent F := by
   sorry
-
-/-- The identity homomorphism is a central extension. -/
-@[category test, AMS 20]
-theorem centralExtension_id (G : Type*) [Group G] :
-    IsCentralExtension (MonoidHom.id G) := by
-  refine ⟨Function.surjective_id, ?_⟩
-  intro a ha
-  have : a = 1 := ha
-  simp [this]
 
 end Kourovka.«17.83»
