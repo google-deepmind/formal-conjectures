@@ -31,7 +31,7 @@ The conjecture has been verified for all $n \le 5 \cdot 10^8$ (November 2026).
 
 @[expose] public section
 
-namespace SunWeightedFourPrimes
+namespace OeisA33286
 
 /-- The $i$-th term of OEIS A033286: $i \cdot p_i$, where $p_i$ is the $i$-th prime ($i \ge 1$). -/
 noncomputable def weightedPrime (i : ℕ) : ℕ :=
@@ -74,4 +74,4 @@ theorem thirtyeight_sum :
     38 = weightedPrime 4 + weightedPrime 2 + weightedPrime 1 + weightedPrime 1 := by
   simp [weightedPrime]
 
-end SunWeightedFourPrimes
+end OeisA33286
