@@ -49,15 +49,15 @@ def IsJumpingChampion (d x : ℕ) : Prop :=
 
 /--
 **The jumping champion conjecture** (Odlyzko–Rubinstein–Wolf, 1999).
-For all sufficiently large $x$, every jumping champion for $x$ is $4$ or a primorial greater
-than $1$; and $4$ and every primorial greater than $1$ are jumping champions for arbitrarily
-large $x$.
+For every $d > 1$, there exists a cutoff $x$ for which $d$ is a jumping champion if and only if
+$d = 4$ or $d$ is the primorial of a prime. See Conjecture 1 of
+[Odlyzko, Rubinstein and Wolf](https://www.math.uwaterloo.ca/~mrubinst/publications/jumping.pdf#page=2)
+and [OEIS A121069](https://oeis.org/A121069).
 -/
 @[category research open, AMS 11]
 theorem jumping_champion_conjecture :
-    (∀ᶠ x in Filter.atTop, ∀ d, IsJumpingChampion d x → d = 4 ∨ ∃ p, p.Prime ∧ d = primorial p) ∧
-    (∀ x, ∃ y, x ≤ y ∧ IsJumpingChampion 4 y) ∧
-    (∀ p, p.Prime → 1 < primorial p → ∀ x, ∃ y, x ≤ y ∧ IsJumpingChampion (primorial p) y) := by
+    ∀ d : ℕ, 1 < d →
+      ((∃ x, IsJumpingChampion d x) ↔ d = 4 ∨ ∃ p, p.Prime ∧ d = primorial p) := by
   sorry
 
 /-- There are no gaps of size $2$ between consecutive primes up to $2$. -/
