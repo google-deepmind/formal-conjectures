@@ -81,7 +81,8 @@ theorem terai_pythagorean (a b c x y z : ℕ) (hppt : IsPrimitivePythagorean a b
 
 /-- For every primitive Pythagorean triple $(a, b, c)$ with $c \equiv 5 \pmod{8}$, every positive
 integer solution $(x, y, z)$ to $x^2 + b^y = c^z$ satisfies $\gcd(x, b) = 1$, $\gcd(x, c) = 1$,
-$y \equiv 2 \pmod{4}$, and $z \equiv 2 \pmod{4}$ [Xi26, Theorem 2.1]. -/
+$y \equiv 2 \pmod{4}$, and $z \equiv 2 \pmod{4}$ [Xi26, Theorem 2.1] (formalised as
+`TeraiConjectureChallenge.chal_thm_parity_lock_5mod8` in `PALOMAR-2026-12-25-000208`). -/
 @[category research solved, AMS 11, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000208&version=1"]
 theorem terai_pythagorean.variants.parity_lock_five_mod_eight
@@ -93,7 +94,8 @@ theorem terai_pythagorean.variants.parity_lock_five_mod_eight
 /-- For every primitive Pythagorean triple $(a, b, c)$ with $c \equiv 5 \pmod{8}$, the equation
 $x^2 + b^2 = c^z$ in positive integers $(x, z)$ holds if and only if $(x, z) = (a, 2)$, and
 $x^2 + b^y = c^2$ in positive integers $(x, y)$ holds if and only if $(x, y) = (a, 2)$
-[Xi26, Proposition 3.2]. -/
+[Xi26, Proposition 3.2] (combining `TeraiConjectureChallenge.chal_prop_y_eq_two` and
+`TeraiConjectureChallenge.chal_prop_z_eq_two` in `PALOMAR-2026-12-25-000208`). -/
 @[category research solved, AMS 11, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000208&version=1"]
 theorem terai_pythagorean.variants.exponent_two_five_mod_eight
@@ -106,7 +108,10 @@ theorem terai_pythagorean.variants.exponent_two_five_mod_eight
 /-- For every primitive Pythagorean triple $(a, b, c)$ with $c \equiv 5 \pmod{8}$ whose odd leg has
 at most two distinct prime factors ($b = p^\alpha q^\beta$ with $p, q$ prime, $\alpha \ge 1$,
 $\beta \ge 0$), the equation $x^2 + b^y = c^6$ has no positive integer solutions $(x, y)$
-[Xi26, Propositions 3.2 and 4.2]. -/
+[Xi26, Propositions 3.2 and 4.2] (combining
+`TeraiConjectureChallenge.chal_prop_radical_omega_b_le_two` with
+`TeraiConjectureChallenge.chal_prop_z_eq_six` to discharge its `RadicalNonDegenerate` hypothesis in
+`PALOMAR-2026-12-25-000208`). -/
 @[category research solved, AMS 11, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000208&version=1"]
 theorem terai_pythagorean.variants.z_ne_six_five_mod_eight_two_prime_powers
@@ -116,30 +121,27 @@ theorem terai_pythagorean.variants.z_ne_six_five_mod_eight_two_prime_powers
     x ^ 2 + b ^ y ≠ c ^ 6 := by
   sorry
 
-/-- First-kind integer Lucas sequence $U_n(P, Q)$ defined by $U_0 = 0$, $U_1 = 1$, and
-$U_{n+2} = P U_{n+1} - Q U_n$. -/
-def lucasU (P Q : ℤ) : ℕ → ℤ
-  | 0 => 0
-  | 1 => 1
-  | n + 2 => P * lucasU P Q (n + 1) - Q * lucasU P Q n
-
 /-- Specialized primitive prime divisor theorem of Bilu, Hanrot, and Voutier
 [BHV01, Theorems 1.1 and 1.3]: for coprime positive integers $d_0 < c_0$ of opposite parity with
-$c_0^2 + d_0^2 \ge 5$ and every odd $k \ge 5$, the Lucas number $U_{4k}(-2d_0, c_0^2 + d_0^2)$ has
-a prime divisor dividing no earlier positive term. -/
+$c_0^2 + d_0^2 \ge 5$ and every odd $k \ge 5$, the Lucas number
+$U_{4k}(-2d_0, c_0^2 + d_0^2)$ has a prime divisor dividing no earlier positive term
+(matching `TeraiConjectureChallenge.BHVLucas4kSpec` in `PALOMAR-2026-12-25-000208`). -/
 @[category research solved, AMS 11]
 theorem bhv_lucas_4k (c₀ d₀ k : ℕ) (hd₀ : 0 < d₀) (hlt : d₀ < c₀)
     (hcop : c₀.Coprime d₀) (hodd : Odd (c₀ + d₀)) (hc : 5 ≤ c₀ ^ 2 + d₀ ^ 2)
     (hk : 5 ≤ k) (hk_odd : Odd k) :
-    ∃ q : ℕ, q.Prime ∧ (q : ℤ) ∣ lucasU (-2 * (d₀ : ℤ)) (c₀ ^ 2 + d₀ ^ 2 : ℤ) (4 * k) ∧
+    ∃ q : ℕ, q.Prime ∧
+      (q : ℤ) ∣ LucasSequence.U (-2 * (d₀ : ℤ)) (c₀ ^ 2 + d₀ ^ 2 : ℤ) (4 * k) ∧
       ∀ m : ℕ, 1 ≤ m → m < 4 * k →
-        ¬ ((q : ℤ) ∣ lucasU (-2 * (d₀ : ℤ)) (c₀ ^ 2 + d₀ ^ 2 : ℤ) m) := by
+        ¬ ((q : ℤ) ∣ LucasSequence.U (-2 * (d₀ : ℤ)) (c₀ ^ 2 + d₀ ^ 2 : ℤ) m) := by
   sorry
 
 /-- Terai's conjecture holds for every primitive Pythagorean triple $(a, b, c)$ with
 $c \equiv 5 \pmod{8}$ whose odd leg has at most two distinct prime factors ($b = p^\alpha q^\beta$
 with $p, q$ prime, $\alpha \ge 1$, $\beta \ge 0$) [Xi26, Theorem 1.2], generalizing the
-prime-power-leg case ($\beta = 0$) of Cao and Dong [CD98]. -/
+prime-power-leg case ($\beta = 0$) of Cao and Dong [CD98] (formalised as
+`TeraiConjectureChallenge.chal_thm2_omega_b_le_two_terai` assuming
+`TeraiConjectureChallenge.BHVLucas4kSpec` in `PALOMAR-2026-12-25-000208`). -/
 @[category research solved, AMS 11,
   conditional formal_proof using lean4 at
     "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000208&version=1"
@@ -153,7 +155,9 @@ theorem terai_pythagorean.variants.five_mod_eight_two_prime_powers
 
 /-- Terai's conjecture holds for every primitive Pythagorean triple $(a, b, c)$ whose hypotenuse is
 a prime power $c = q^\gamma \equiv 5 \pmod{8}$ ($q$ prime, $\gamma \ge 1$)
-[CD98; Xi26, Corollary 1.4]. -/
+[CD98; Xi26, Corollary 1.4] (formalised as
+`TeraiConjectureChallenge.chal_cor4_prime_power_c_terai` assuming
+`TeraiConjectureChallenge.BHVLucas4kSpec` in `PALOMAR-2026-12-25-000208`). -/
 @[category research solved, AMS 11,
   conditional formal_proof using lean4 at
     "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000208&version=1"
