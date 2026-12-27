@@ -24,7 +24,8 @@ public import FormalConjecturesUtil
 It is conjectured that the ropelength of a knot is bounded by a constant multiple of its crossing
 number. The unknot has crossing number zero and positive ropelength, so the bound is stated for
 knots of positive crossing number. Diao, Ernst, Pór, and Ziegler proved the almost-linear bound
-$O(\operatorname{Cr}(K)\log^5\operatorname{Cr}(K))$. Diao proved the alternating case in 2024.
+$O(\operatorname{Cr}(K)\log^5\operatorname{Cr}(K))$. Diao (2024) proved a linear lower bound for
+alternating knots, $R(K) \ge b_0\operatorname{Cr}(K)$ for a universal constant $b_0 > 0$.
 The linear bound remains open.
 
 *References:*
