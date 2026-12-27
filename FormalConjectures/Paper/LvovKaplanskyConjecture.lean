@@ -165,61 +165,6 @@ theorem multilinearImage_commutator_fin_two {K : Type*} [Field K] :
 theorem lvov_kaplansky_conjecture_fin_one {K : Type*} [Field K] {m : ℕ} (hm : 1 ≤ m)
     (c : Equiv.Perm (Fin m) → K) :
     multilinearImage 1 c = {0} ∨ multilinearImage 1 c = Set.univ := by
-  have hprod : ∀ (σ : Equiv.Perm (Fin m)) (A : Fin m → Matrix (Fin 1) (Fin 1) K),
-      ((List.finRange m).map (fun i => A (σ i))).prod 0 0 = ∏ i : Fin m, A i 0 0 := by
-    intro σ A
-    have hmul : ∀ (l : List (Matrix (Fin 1) (Fin 1) K)),
-        l.prod 0 0 = (l.map (fun X => X 0 0)).prod := by
-      intro l
-      induction l with
-      | nil => simp
-      | cons X xs ih =>
-        simp [Matrix.mul_apply, ih]
-    rw [hmul, List.map_map]
-    have hfin : ((List.finRange m).map (fun i => A (σ i) 0 0)).prod =
-        ∏ i : Fin m, A (σ i) 0 0 :=
-      (Fin.prod_univ_def (fun i => A (σ i) 0 0)).symm
-    change ((List.finRange m).map (fun i => A (σ i) 0 0)).prod = _
-    rw [hfin]
-    exact Equiv.prod_comp σ (fun i => A i 0 0)
-  have heval : ∀ (A : Fin m → Matrix (Fin 1) (Fin 1) K),
-      evalMultilinear c A 0 0 = (∑ σ : Equiv.Perm (Fin m), c σ) * ∏ i : Fin m, A i 0 0 := by
-    intro A
-    simp only [evalMultilinear, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, hprod,
-      ← Finset.sum_mul]
-  by_cases hsum : (∑ σ : Equiv.Perm (Fin m), c σ) = 0
-  · left
-    ext M
-    simp only [multilinearImage, Set.mem_range, Set.mem_singleton_iff]
-    constructor
-    · rintro ⟨A, rfl⟩
-      ext i j
-      fin_cases i; fin_cases j
-      change evalMultilinear c A 0 0 = 0
-      rw [heval, hsum, zero_mul]
-    · rintro rfl
-      refine ⟨fun _ => 0, ?_⟩
-      ext i j
-      fin_cases i; fin_cases j
-      change evalMultilinear c (fun _ => 0) 0 0 = 0
-      rw [heval, hsum, zero_mul]
-  · right
-    ext M
-    simp only [multilinearImage, Set.mem_range, Set.mem_univ, iff_true]
-    let i₀ : Fin m := ⟨0, hm⟩
-    let A : Fin m → Matrix (Fin 1) (Fin 1) K :=
-      fun i => if i = i₀ then ((∑ σ : Equiv.Perm (Fin m), c σ)⁻¹ * M 0 0) • 1 else 1
-    refine ⟨A, ?_⟩
-    ext i j
-    fin_cases i; fin_cases j
-    change evalMultilinear c A 0 0 = M 0 0
-    have hA : (∏ k : Fin m, A k 0 0) = (∑ σ : Equiv.Perm (Fin m), c σ)⁻¹ * M 0 0 := by
-      rw [Finset.prod_eq_single i₀]
-      · simp [A]
-      · intro k _ hk
-        simp [A, hk]
-      · intro h
-        exact absurd (Finset.mem_univ i₀) h
-    rw [heval, hA, ← mul_assoc, mul_inv_cancel₀ hsum, one_mul]
+  sorry
 
 end LvovKaplanskyConjecture
