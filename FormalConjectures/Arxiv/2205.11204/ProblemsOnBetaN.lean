@@ -29,21 +29,17 @@ hypotheses.
 
 Question 21 is already stated as `OpenProblemsInTopologyII.Chapter19.problem_407_c_set`.
 
-* [BaFr78] Balcar, B. and Frankiewicz, R., *To distinguish topologically the spaces $m^*$. II*.
-  Bull. Acad. Polon. Sci. Sér. Sci. Math. Astronom. Phys. 26 (1978), no. 6, 521–523.
 * [CoHa99] Coplakova, E. and Hart, K. P., *Crowded rational ultrafilters*.
   Topology Appl. 97 (1999), 79–84.
 * [vD92] van Douwen, E. K., *Better closed ultrafilters on $\mathbb{Q}$*.
   Topology Appl. 47 (1992), 173–177.
-* [Fr77] Frankiewicz, R., *To distinguish topologically the space $m^*$*.
-  Bull. Acad. Polon. Sci. Sér. Sci. Math. Astronom. Phys. 25 (1977), no. 9, 891–893.
 * [HavM90] Hart, K. P. and van Mill, J., *Open problems on $\beta\omega$*, in
   *Open problems in topology*, North-Holland (1990), 97–125.
 -/
 
 @[expose] public section
 
-open Filter Ordinal Set Topology
+open Filter Set Topology
 
 namespace Arxiv.«2205.11204»
 
@@ -128,19 +124,6 @@ theorem question_33 :
     ∃ p : Remainder ℕ, ∀ f g : (ℕ → Bool) → (ℕ → Bool), Continuous f → Continuous g →
       Function.Commute f g → ∃ x, Tendsto (fun n ↦ f^[n] x) p.1 (𝓝 x) ∧
         Tendsto (fun n ↦ g^[n] x) p.1 (𝓝 x) := by
-  sorry
-
-/--
-Question 36 (the Katowice problem). Are $\omega_0^*$ and $\omega_1^*$ ever homeomorphic?
-
-The general question is: if $\kappa^*$ and $\lambda^*$ are homeomorphic for infinite cardinals
-$\kappa$ and $\lambda$, must $\kappa$ and $\lambda$ be equal? ZFC proves this for every other pair
-[Fr77, BaFr78], so the statement is the last open case. It holds if
-$2^{\aleph_0} < 2^{\aleph_1}$, because $\kappa^*$ has weight $2^\kappa$. So ZFC cannot prove that
-the two spaces are homeomorphic.
--/
-@[category research open, question, AMS 3 54]
-theorem question_36 : IsEmpty (Remainder ℕ ≃ₜ Remainder (ω₁ : Ordinal.{0}).ToType) := by
   sorry
 
 end Arxiv.«2205.11204»
