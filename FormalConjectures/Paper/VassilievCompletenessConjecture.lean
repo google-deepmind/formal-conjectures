@@ -107,6 +107,49 @@ noncomputable def crossProduct (u v : R3) : R3 :=
 def NearParam (c r t : ℝ) : Prop :=
   ∃ k : ℤ, |t - (c + k)| < r
 
+/-- A smooth cutoff on the circle: `ψ (sin (π (t - c)))`. It is periodic, equals `1` at `c`,
+and is supported where `|sin (π (t - c))|` is smaller than the outer radius of `ψ`. -/
+noncomputable def circleBump (ψ : ContDiffBump (0 : ℝ)) (c t : ℝ) : ℝ :=
+  ψ (Real.sin (Real.pi * (t - c)))
+
+/-- The normal vector `γ'(p.1) × γ'(p.2)` at a double point with preimages `p.1` and `p.2`. -/
+noncomputable def crossingNormal (γ : ℝ → R3) (p : ℝ × ℝ) : R3 :=
+  crossProduct (deriv γ p.1) (deriv γ p.2)
+
+/-- `+1` for the positive resolution (`false`) and `-1` for the negative resolution (`true`). -/
+def resolutionSign (b : Bool) : ℝ :=
+  if b then -1 else 1
+
+/-- The standard local push-off of a singular parametrization. Near the first preimage of each
+double point the curve is moved by `+δᵢ` in the normal direction, and near the second preimage by
+`-δᵢ`, with the direction reversed for a negative resolution. -/
+noncomputable def standardPushOff {m : ℕ} (γ : ℝ → R3) (dp : Fin m → ℝ × ℝ)
+    (ψ : Fin m → ContDiffBump (0 : ℝ)) (δ : Fin m → ℝ) (ε : Fin m → Bool) (t : ℝ) : R3 :=
+  γ t + ∑ i : Fin m,
+    (resolutionSign (ε i) * δ i *
+        (circleBump (ψ i) (dp i).1 t - circleBump (ψ i) (dp i).2 t)) •
+      crossingNormal γ (dp i)
+
+/-- The ruled strip through the strand at parameter `c`, in the direction `n`, is embedded for
+parameters within `ρ` of `c` and displacements of size at most `δ`. A graph over such a strip
+cannot carry a local knot. -/
+def StripEmbedded (γ : ℝ → R3) (c : ℝ) (n : R3) (ρ δ : ℝ) : Prop :=
+  ∀ t₁ t₂ s₁ s₂ : ℝ,
+    NearParam c ρ t₁ → NearParam c ρ t₂ → |s₁| ≤ δ → |s₂| ≤ δ →
+      γ t₁ + s₁ • n = γ t₂ + s₂ • n → (∃ k : ℤ, t₁ = t₂ + k) ∧ s₁ = s₂
+
+/-- Ambient isotopy of the images of two knots, fixing every point outside `U`. -/
+def AmbientIsotopicRel (U : Set R3) (K L : SmoothKnot) : Prop :=
+  ∃ H : ℝ → R3 ≃ₜ R3,
+    Continuous (fun p : ℝ × R3 => H p.1 p.2) ∧
+      (∀ x, H 0 x = x) ∧
+        (∀ s x, x ∉ U → H s x = x) ∧
+          H 1 '' Set.range K.param = Set.range L.param
+
+/-- The union of the open balls `B(centers i, ρ i)`. -/
+noncomputable def ballUnion {m : ℕ} (centers : Fin m → R3) (ρ : Fin m → ℝ) : Set R3 :=
+  ⋃ i, Metric.ball (centers i) (ρ i)
+
 /-- A smooth singular knot with `m` transverse double points and its $2^m$ local positive and
 negative crossing resolutions (following Bar-Natan §1.3 and Chmutov–Duzhin–Mostovoy §§3.1.2, 3.2.1).
 Here `ε i = false` denotes the positive resolution and `ε i = true` denotes the negative
@@ -153,6 +196,42 @@ structure SingularKnot (m : ℕ) where
     let n := crossProduct (deriv param (doublePoint i).1) (deriv param (doublePoint i).2)
     let d := (resolution ε).param (doublePoint i).1 - (resolution ε).param (doublePoint i).2
     if ε i = false then 0 < inner ℝ n d else inner ℝ n d < 0
+  /-- Each resolution agrees with the singular knot outside a union of small balls, one around
+  each double point, and is ambient-isotopic, relative to the exterior of those balls, to the
+  standard normal push-off of the corresponding signs. The balls meet the singular knot only
+  along the two strands of their own double point, and the push-off stays on embedded ruled
+  strips, so a resolution cannot carry an extra local knot. -/
+  resolves_standard : ∀ ε,
+    ∃ (ψ : Fin m → ContDiffBump (0 : ℝ)) (δ ρ : Fin m → ℝ) (push : SmoothKnot),
+      (∀ i, 0 < δ i) ∧
+      (∀ i, 0 < ρ i) ∧
+      (∀ i, (ψ i).rOut < 1) ∧
+      push.param = standardPushOff param doublePoint ψ δ ε ∧
+      (∀ i t, circleBump (ψ i) (doublePoint i).1 t ≠ 0 →
+        NearParam (doublePoint i).1 rad t) ∧
+      (∀ i t, circleBump (ψ i) (doublePoint i).2 t ≠ 0 →
+        NearParam (doublePoint i).2 rad t) ∧
+      (∀ i t, circleBump (ψ i) (doublePoint i).1 t = 0 ∨
+        circleBump (ψ i) (doublePoint i).2 t = 0) ∧
+      (∀ i j t, i ≠ j →
+        (circleBump (ψ i) (doublePoint i).1 t = 0 ∨
+          circleBump (ψ j) (doublePoint j).1 t = 0) ∧
+        (circleBump (ψ i) (doublePoint i).1 t = 0 ∨
+          circleBump (ψ j) (doublePoint j).2 t = 0) ∧
+        (circleBump (ψ i) (doublePoint i).2 t = 0 ∨
+          circleBump (ψ j) (doublePoint j).1 t = 0) ∧
+        (circleBump (ψ i) (doublePoint i).2 t = 0 ∨
+          circleBump (ψ j) (doublePoint j).2 t = 0)) ∧
+      (∀ i, StripEmbedded param (doublePoint i).1 (crossingNormal param (doublePoint i)) rad (δ i)) ∧
+      (∀ i, StripEmbedded param (doublePoint i).2 (crossingNormal param (doublePoint i)) rad (δ i)) ∧
+      (∀ i j, i ≠ j →
+        Disjoint (Metric.ball (param (doublePoint i).1) (ρ i))
+          (Metric.ball (param (doublePoint j).1) (ρ j))) ∧
+      (∀ i t, param t ∈ Metric.ball (param (doublePoint i).1) (ρ i) →
+        NearParam (doublePoint i).1 rad t ∨ NearParam (doublePoint i).2 rad t) ∧
+      (∀ t, param t ∉ ballUnion (fun i => param (doublePoint i).1) ρ →
+        (resolution ε).param t = param t) ∧
+      AmbientIsotopicRel (ballUnion (fun i => param (doublePoint i).1) ρ) (resolution ε) push
 
 /-- View a smooth knot as a singular knot with zero double points. -/
 noncomputable def SmoothKnot.toSingularZero (K : SmoothKnot) : SingularKnot 0 where
@@ -180,6 +259,21 @@ noncomputable def SmoothKnot.toSingularZero (K : SmoothKnot) : SingularKnot 0 wh
   resolves_outside := fun _ _ _ => rfl
   resolves_local := fun _ _ i => Fin.elim0 i
   resolves_sign := fun _ i => Fin.elim0 i
+  resolves_standard := by
+    intro ε
+    refine ⟨Fin.elim0, Fin.elim0, Fin.elim0, K, ?_⟩
+    refine ⟨fun i => Fin.elim0 i, fun i => Fin.elim0 i, fun i => Fin.elim0 i, ?_,
+      fun i => Fin.elim0 i, fun i => Fin.elim0 i, fun i => Fin.elim0 i,
+      fun i j t hij => Fin.elim0 i, fun i => Fin.elim0 i, fun i => Fin.elim0 i,
+      fun i j hij => Fin.elim0 i, fun i t ht => Fin.elim0 i, ?_, ?_⟩
+    · funext t
+      simp [standardPushOff]
+    · intro t ht
+      rfl
+    · refine ⟨fun _ => Homeomorph.refl R3, continuous_snd, fun _ => rfl, ?_, ?_⟩
+      · intro s x hx
+        rfl
+      · simp
 
 /-- The alternating resolution sum of a singular knot. -/
 noncomputable def vassilievSum {m : ℕ} (S : SingularKnot m) : Knot →₀ ℚ :=
