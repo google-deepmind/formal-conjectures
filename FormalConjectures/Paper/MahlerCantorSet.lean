@@ -22,8 +22,8 @@ public import FormalConjecturesUtil
 
 In his 1984 paper *Some suggestions for further research* [Ma84, §2, pp. 102–103], Kurt Mahler
 asked how closely irrational elements of Cantor's set can be approximated by rational numbers,
-and, as a separate question, whether there are irrational algebraic numbers in Cantor's set:
-"In particular, are there any irrational algebraic numbers in Cantor's set?"
+and, as a separate question, whether the irrational elements of Cantor's set are necessarily
+transcendental.
 
 Let $C \subseteq [0, 1]$ denote the classical middle-third Cantor set, `cantorSet`, consisting of
 all real numbers admitting a base-$3$ expansion using only the digits $0$ and $2$
