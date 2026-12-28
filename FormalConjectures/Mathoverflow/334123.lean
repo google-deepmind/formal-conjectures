@@ -41,9 +41,10 @@ namespace Mathoverflow334123
 def totientSum (f : ℕ → ℂ) (n : ℕ) : ℂ :=
   ∑ k ∈ (Finset.Icc 1 n).filter (fun k => k.Coprime n), f k
 
-/-- A function is completely multiplicative if $f(mn) = f(m)f(n)$ for all $m, n$. -/
+/-- A function is completely multiplicative if $f(1) = 1$ and $f(mn) = f(m)f(n)$ for all
+positive $m, n$. -/
 def CompletelyMultiplicative (f : ℕ → ℂ) : Prop :=
-  ∀ m n : ℕ, f (m * n) = f m * f n
+  f 1 = 1 ∧ ∀ m n : ℕ, 0 < m → 0 < n → f (m * n) = f m * f n
 
 /-- $g$ is multiplicative if $g(1) = 1$ and $g(mn) = g(m)g(n)$ whenever $m$ and $n$ are coprime. -/
 def Multiplicative (g : ℕ → ℂ) : Prop :=
@@ -63,7 +64,7 @@ multiplicative, must $f = \delta_1$ or $f = 1$?
 @[category research open, question, AMS 11]
 theorem mathoverflow_334123 :
     ∀ f : ℕ → ℂ, CompletelyMultiplicative f → EventuallyMultiplicative (totientSum f) →
-      f = deltaOne ∨ f = fun _ => 1 := by
+      (∀ n ≥ 1, f n = deltaOne n) ∨ (∀ n ≥ 1, f n = 1) := by
   sorry
 
 end Mathoverflow334123
