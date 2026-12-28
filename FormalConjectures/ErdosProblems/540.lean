@@ -63,4 +63,24 @@ theorem erdos_540 :
           HasZeroSubsetSum A := by
   sorry
 
+/--
+Let $p$ be a prime. The largest $A\subseteq \mathbb{Z}/p\mathbb{Z}$ with no non-empty
+$S\subseteq A$ such that $\sum_{n\in S}n\equiv 0\pmod{p}$ has exactly $k$ elements, where $k$ is
+the largest integer with $k(k+1)/2 < p$.
+
+Erdős speculated that the correct threshold in `erdos_540` is $(2N)^{1/2}$; this is also a
+conjecture of Selfridge. Balandraud [Ba12] proved it for prime $N$.
+
+The statement has two parts: every such $A$ satisfies $|A|(|A|+1) < 2p$, and every $k$ with
+$k(k+1) < 2p$ is the size of such an $A$.
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000101&version=1"]
+theorem erdos_540.variants.balandraud :
+    ∀ p : ℕ, p.Prime →
+      (∀ A : Finset (ZMod p), ¬ HasZeroSubsetSum A → A.card * (A.card + 1) < 2 * p) ∧
+      (∀ k : ℕ, k * (k + 1) < 2 * p →
+        ∃ A : Finset (ZMod p), A.card = k ∧ ¬ HasZeroSubsetSum A) := by
+  sorry
+
 end Erdos540

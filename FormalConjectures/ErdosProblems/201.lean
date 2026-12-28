@@ -118,7 +118,7 @@ theorem isAPOfLength_triple {a b c : ℤ} (hab : a ≠ b) (h : a + c = b + b) :
     · rintro ⟨i, hi, hz⟩
       have hi' : i < 3 := by exact_mod_cast hi
       interval_cases i <;> simp_all
-      all_goals omega
+      omega
 
 /-- The repository's $3$-term AP-free predicate agrees with Mathlib's `ThreeAPFree`. -/
 @[category API, AMS 5 11]
@@ -269,7 +269,8 @@ theorem one_le_ratio {N : ℕ} (hN : 0 < N) : 1 ≤ (R 3 N : ℝ) / (G 3 N : ℝ
 
 /-- Komlós, Sulyok, and Szemerédi have shown that $R_k(N)\ll_k G_k(N)$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000147"]
 theorem erdos_201.variants.comparison :
     ∀ k : ℕ, 2 ≤ k →
       (fun N : ℕ => (R k N : ℝ)) =O[atTop] (fun N : ℕ => (G k N : ℝ)) := by

@@ -138,7 +138,7 @@ Knuth records this as settled in the final section of [Knu26], by [Ho26] with th
   formal_proof using lean4 at
     "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000139"]
 theorem cube_hamiltonian_arc_decomposition_even :
-    ∀ᵉ (m : ℕ) (_ : NeZero m) (_ : Even m) (_ : 2 < m),
+    ∀ m : ℕ, ∀ _ : NeZero m, ∀ _ : Even m, ∀ _ : 2 < m,
       HasHamiltonianArcDecomposition m := by
   sorry
 

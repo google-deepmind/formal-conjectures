@@ -98,7 +98,8 @@ theorem ruskey_savage.variants.le_five (n : ℕ) (hn : 2 ≤ n) (hn' : n ≤ 5)
 
 /-- Every matching of $Q_n$, $n \ge 2$, with at most $n^2/16 + n/4$ edges extends to a
 Hamiltonian cycle [DF19]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000003"]
 theorem ruskey_savage.variants.quadratic (n : ℕ) (hn : 2 ≤ n) (M : (hypercube n).Subgraph)
     (hM : M.IsMatching) (hcard : 16 * M.edgeSet.ncard ≤ n ^ 2 + 4 * n) :
     ∃ (a : Fin n → Bool) (p : (hypercube n).Walk a a),
