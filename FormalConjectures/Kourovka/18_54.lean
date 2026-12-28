@@ -32,7 +32,7 @@ This problem was posed by G. Cutolo.
 
 @[expose] public section
 
-namespace Kourovka.«18_54»
+namespace Kourovka.«18.54»
 
 /-- The union of all conjugates $\bigcup_{g \in G} g H g^{-1}$ of a subgroup $H \le G$. -/
 def unionOfConjugates {G : Type*} [Group G] (H : Subgroup G) : Set G :=
@@ -56,11 +56,13 @@ lemma unionOfConjugates_eq_univ_iff {G : Type*} [Group G] (H : Subgroup G) :
 /-- Can a group $G$ be equal to the union of all conjugates $\bigcup_{g \in G} g H g^{-1}$ of a
 proper finite nonabelian simple subgroup $H < G$?
 
-The answer is yes: for infinitely many primes $q$ there is a countably infinite simple group
-that is the union of the conjugates of a proper subgroup isomorphic to
-$\operatorname{PSL}_2(q)$ ([I. S. N. Mongo, *Centralizers in locally finite simple groups and
-coverings by finite simple subgroups*, arXiv:2612.16894, Theorem 7.1](https://arxiv.org/abs/2612.16894)). -/
-@[category research solved, question, AMS 20]
+The unrefereed preprint arXiv:2612.16894 claims an affirmative answer: for infinitely many
+primes $q$ there is a countably infinite simple group that is the union of the conjugates of a
+proper subgroup isomorphic to $\operatorname{PSL}_2(q)$ ([I. S. N. Mongo, *Centralizers in
+locally finite simple groups and coverings by finite simple subgroups*, arXiv:2612.16894,
+Theorem 7.1](https://arxiv.org/abs/2612.16894)). Kourovka Notebook v52 (Dec 14, 2026) still
+lists Problem 18.54 as open. -/
+@[category research open, question, AMS 20]
 theorem kourovka_18_54 :
     ∃ (G : Type) (_ : Group G) (H : Subgroup G),
         H < ⊤ ∧ Finite H ∧ IsSimpleGroup H ∧ (¬ ∀ a b : H, a * b = b * a) ∧
@@ -131,4 +133,4 @@ theorem unionOfConjugates_fixTwo_ne_univ :
     have hc : ∀ i : Fin 3, c • i ≠ i := by decide
     exact hc (g⁻¹ • 2) hfix
 
-end Kourovka.«18_54»
+end Kourovka.«18.54»
