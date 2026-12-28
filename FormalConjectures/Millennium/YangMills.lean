@@ -1990,6 +1990,22 @@ structure OsterwalderSchraderYangMills (G : Type*) [TopologicalSpace G] [Group G
     schwinger_smeared n ops f =
       ∫ x : Fin n → EuclideanSpace4, (∏ i : Fin n, (f i : EuclideanSpace4 → ℂ) (x i)) * schwinger n ops x
 
+  /-- Multilinearity in Local Curvature Labels: Pointwise Schwinger functions $S_n$ are
+      complex-linear in each local curvature polynomial insertion `.localCurv P`, ensuring
+      the reconstructed `WightmanCore.smeared_field` is $\mathbb{C}$-linear in `Curv.Poly`. -/
+  schwinger_local_linear : ∀ (n : ℕ) (ops : Fin n → ObservableLabel G Curv) (i : Fin n)
+    (c1 c2 : ℂ) (P1 P2 : Curv.Poly) (x : Fin n → EuclideanSpace4),
+    schwinger n (Function.update ops i (.localCurv (c1 • P1 + c2 • P2))) x =
+      c1 * schwinger n (Function.update ops i (.localCurv P1)) x +
+      c2 * schwinger n (Function.update ops i (.localCurv P2)) x
+
+  /-- Multilinearity of Smeared Schwinger Distributions in Local Curvature Labels. -/
+  schwinger_smeared_local_linear : ∀ (n : ℕ) (ops : Fin n → ObservableLabel G Curv) (i : Fin n)
+    (c1 c2 : ℂ) (P1 P2 : Curv.Poly) (f : Fin n → SchwartzMap EuclideanSpace4 ℂ),
+    schwinger_smeared n (Function.update ops i (.localCurv (c1 • P1 + c2 • P2))) f =
+      c1 * schwinger_smeared n (Function.update ops i (.localCurv P1)) f +
+      c2 * schwinger_smeared n (Function.update ops i (.localCurv P2)) f
+
   /-- Normalization of the 0-point Schwinger function $S_0 = 1$ -/
   schwinger_zero : ∀ (ops : Fin 0 → ObservableLabel G Curv) (x : Fin 0 → EuclideanSpace4),
     schwinger 0 ops x = 1
