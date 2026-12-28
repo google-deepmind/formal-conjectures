@@ -26,6 +26,8 @@ public import FormalConjecturesUtil
   pp. 1131--1201.
 * [NW73] Nash-Williams, C. St. J. A. (1973). "Unexplored and semi-explored territories in graph
   theory." In *New Directions in the Theory of Graphs*, Academic Press, pp. 149--186.
+* [Gu26] Gu, Q. (2026). "Four-connected toroidal graphs are Hamiltonian: a proof of the
+  Grünbaum–Nash-Williams conjecture." [Hexagon 2612.01537](https://hexagonmath.org/2612.01537).
 -/
 
 @[expose] public section
@@ -66,14 +68,15 @@ def IsToroidal (G : SimpleGraph V) : Prop :=
 **Grünbaum–Nash-Williams conjecture.**
 
 Every finite $4$-connected toroidal graph has a Hamiltonian cycle. Grünbaum [Gr70] and
-Nash-Williams [NW73] conjectured this.
+Nash-Williams [NW73] conjectured this. It is proved in [Gu26].
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000051"]
 theorem grunbaum_nash_williams_conjecture [Fintype V] [DecidableEq V] (G : SimpleGraph V)
     (hG : G.IsKConnected 4) (hT : IsToroidal G) : G.IsHamiltonian := by
   sorry
 
-/-- A subgraph of a toroidal graph is toroidal. -/
+/-- A spanning subgraph of a toroidal graph is toroidal. -/
 @[category API, AMS 5]
 theorem IsToroidal.mono {G H : SimpleGraph V} (h : G ≤ H) (hH : IsToroidal H) :
     IsToroidal G := by

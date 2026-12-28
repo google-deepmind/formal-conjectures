@@ -109,8 +109,12 @@ theorem first_opposite_landings :
 — Alper Ferudun, [A402155](https://oeis.org/A402155), conjectures on the counts.
 
 Here $c(N,m)$ counts walkers among the first $N$ whose landing coordinate is $m$.
+
+The conjecture holds: kahlio76 gave a Lean proof, registered as
+[PALOMAR-2026-12-18-000005](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000005).
 -/
-@[category research open, AMS 5 37]
+@[category research solved, AMS 5 37, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000005"]
 theorem opposite_landing_counts (N : ℕ) (m : ℤ) :
     ∃ xs : List ℤ, landings N = some xs ∧
       |(xs.count m : ℤ) - (xs.count (-m) : ℤ)| ≤ 1 := by

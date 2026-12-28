@@ -107,8 +107,13 @@ theorem frameStewart_four_disks :
   decide +kernel
 
 /-- **Frame–Stewart conjecture.** With $p\ge 3$ pegs and $n\ge 1$ disks, the Frame–Stewart
-recurrence gives the minimum length of a legal transfer between distinct pegs. -/
-@[category research open, AMS 5]
+recurrence gives the minimum length of a legal transfer between distinct pegs.
+
+See agolkjaoi's Lean proof in
+[Palomar v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000099&version=1).
+-/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000099&version=1"]
 theorem frame_stewart (p n : ℕ) (hp : 3 ≤ p) (hn : 1 ≤ n) (s t : Fin p) (hst : s ≠ t) :
     IsLeast (transferLengths n s t) (frameStewart p n) := by
   sorry

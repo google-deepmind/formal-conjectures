@@ -46,20 +46,23 @@ noncomputable def sumTwoSq (k : ℕ) : ℕ := Nat.nth IsSumTwoSq k
 
 /-- An explicit version of the Bambah–Chowla upper bound:
 $n_{k+1} - n_k \le 2 + (64(n_k + 1))^{1/4}$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000256"]
 theorem sumTwoSq_gap_le (k : ℕ) :
     ((sumTwoSq (k + 1) : ℝ) - sumTwoSq k) ≤ 2 + (64 * ((sumTwoSq k : ℝ) + 1)) ^ (1 / 4 : ℝ) := by
   sorry
 
 /-- **Bambah–Chowla** (1947): $n_{k+1} - n_k \ll n_k^{1/4}$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000256"]
 theorem sumTwoSq_gap_isBigO :
     (fun k => ((sumTwoSq (k + 1) : ℝ) - sumTwoSq k)) =O[atTop]
       fun k => ((sumTwoSq k : ℝ)) ^ (1 / 4 : ℝ) := by
   sorry
 
 /-- The gaps `n_{k+1} - n_k` between consecutive sums of two squares are unbounded. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000256"]
 theorem sumTwoSq_gap_unbounded (L : ℕ) : ∃ k, L ≤ sumTwoSq (k + 1) - sumTwoSq k := by
   sorry
 

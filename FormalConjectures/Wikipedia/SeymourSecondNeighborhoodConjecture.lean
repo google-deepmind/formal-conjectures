@@ -32,6 +32,10 @@ public import FormalConjecturesUtil
   distance 2 conjecture." *Congr. Numer.* 148, pp. 201--206.
 * [CSY03] Chen, G., Shen, J. and Yuster, R. (2003). "Second neighborhood via first neighborhood
   in digraphs." *Ann. Comb.* 7, pp. 15--20.
+* [OAI26] OpenAI (2026). *A proof of Seymour's second-neighborhood conjecture*. Preprint,
+  23 September 2026, not yet refereed, [preprint](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/A-proof-of-Seymours-second-neighborhood-conjecture-September-23-2026/paper.pdf).
+  Lean theorem `OAI.SeymourSecondNeighborhood.exists_goodVertex` in
+  [Main.lean](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/Combinatorics/SecondNeighborhood/Main.lean).
 -/
 
 @[expose] public section
@@ -61,6 +65,10 @@ def secondOutNeighbors (D : Digraph V) [DecidableRel D.Adj] (v : V) : Finset V :
 
 Every finite oriented graph with at least one vertex has a vertex $v$ whose second
 out-neighbourhood is at least as large as its first: $|N^{++}(v)| \ge |N^{+}(v)|$.
+
+OpenAI claims a proof [OAI26]. Its Lean theorem uses the same definitions of oriented graph and
+of first and second out-neighbourhoods as this file (for the relation `D.Adj`); the preprint has
+not yet been refereed and no Palomar entry exists, so the problem is kept open here.
 -/
 @[category research open, AMS 5]
 theorem seymour_second_neighborhood_conjecture :
@@ -75,7 +83,8 @@ Every tournament has a vertex whose second out-neighbourhood is at least as larg
 
 *References:* [DL95], [Fi96], [HT00].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000157"]
 theorem seymour_second_neighborhood_conjecture.variants.tournament
     {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] (D : Digraph V) [DecidableRel D.Adj]
     (hD : D.IsTournament) :
@@ -89,7 +98,8 @@ The conjecture holds for every oriented graph whose minimum out-degree is at mos
 
 *Reference:* [KL01].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000096"]
 theorem seymour_second_neighborhood_conjecture.variants.min_outdegree_le_six
     {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] (D : Digraph V) [DecidableRel D.Adj]
     (hD : IsOriented D) (hdeg : ∃ v, (outNeighbors D v).card ≤ 6) :
@@ -104,7 +114,8 @@ $\gamma = 0.657\ldots$ is the unique real root of $2x^3 + x^2 - 1 = 0$.
 
 *Reference:* [CSY03].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000096"]
 theorem seymour_second_neighborhood_conjecture.variants.chen_shen_yuster
     {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] (D : Digraph V) [DecidableRel D.Adj]
     (hD : IsOriented D) (γ : ℝ) (hγ : 2 * γ ^ 3 + γ ^ 2 - 1 = 0) (hγ₀ : 0 < γ) :

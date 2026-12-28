@@ -205,8 +205,8 @@ theorem swappedUnnormalized_apply (i j : A × D) :
     swappedUnnormalized ρ τ M i j =
       ∑ x : B × C, ∑ y : B × C, ρ (i.1, x.1) (j.1, y.1) * τ (x.2, i.2) (y.2, j.2) * M y x := by
   classical
-  simp [swappedUnnormalized, partialTraceMiddle, jointState, mul_apply,
-    Fintype.sum_prod_type, one_apply]
+  simp [swappedUnnormalized, partialTraceMiddle, jointState, Matrix.mul_apply,
+    Fintype.sum_prod_type, Matrix.one_apply]
 
 /-- Product inputs leave the outside systems in their product, weighted by the middle outcome. -/
 @[category test, AMS 15 81]
@@ -214,7 +214,7 @@ theorem swappedUnnormalized_product (X : Operator A) (Y : Operator B) (Z : Opera
     (W : Operator D) : swappedUnnormalized (X ⊗ₖ Y) (Z ⊗ₖ W) M =
       ((Y ⊗ₖ Z) * M).trace • (X ⊗ₖ W) := by
   ext i j
-  simp only [swappedUnnormalized_apply, trace, diag, mul_apply, Matrix.smul_apply, smul_eq_mul,
+  simp only [swappedUnnormalized_apply, trace, diag, Matrix.mul_apply, Matrix.smul_apply, smul_eq_mul,
     kronecker_apply, Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro x _
