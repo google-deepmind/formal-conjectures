@@ -41,7 +41,8 @@ noncomputable def h (n : ℕ) : ℕ∞ := sInf {m | 2 < m ∧
   ((Finset.Icc 2 m.toNat).image fun i => (i ^ n - 1)).gcd id = 1}
 
 /-- `n + 1` is prime iff `h n = n + 1`. This is described as 'easy to see' in [Er74b]. -/
-@[category textbook, AMS 11]
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/JimmyHungX/formal-proofs/blob/5e2f4870fdd9c52ba1591db5d6e257b010940fe9/FormalProofs/Erdos770.lean#L95"]
 theorem Nat.Prime.h_eq_add_one {n : ℕ} (hn : 2 < n) : h n = n + 1 ↔ (n + 1).Prime := by
   sorry
 
