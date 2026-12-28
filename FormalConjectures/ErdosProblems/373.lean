@@ -100,8 +100,12 @@ theorem erdos_373.variants.maximal_solution :
 /--
 Surányi was the first to conjecture that the only non-trivial solution to `a!b!=n!`
 is `6!7!=10!`.
+
+This is true. A Lean proof is registered as
+[PALOMAR-2026-12-19-000145](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000145&version=1).
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000145&version=1"]
 theorem erdos_373.variants.suranyi :
     {(n, a, b) : ℕ × ℕ × ℕ | n ! = a ! * b ! ∧ 1 < n ∧ 1 < a ∧ 1 < b ∧ b ≤ a ∧ a + 1 ≠ n}
       = {(10, 7, 6)} := by
