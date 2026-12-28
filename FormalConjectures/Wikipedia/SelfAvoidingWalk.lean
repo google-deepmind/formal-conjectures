@@ -47,7 +47,7 @@ Duminil-Copin and Smirnov (2012) proved $\mu = \sqrt{2 + \sqrt{2}}$.
 - [Logarithmic correction for the susceptibility of the four-dimensional weakly self-avoiding walk, Bauerschmidt, Brydges and Slade (2015)](https://arxiv.org/abs/1403.7422)
 - [OEIS A001411](https://oeis.org/A001411) — SAWs on the square lattice $\mathbb{Z}^2$
 - [OEIS A001412](https://oeis.org/A001412) — SAWs on the simple cubic lattice $\mathbb{Z}^3$
-- [OEIS A001413](https://oeis.org/A001413) — SAWs on the four-dimensional hypercubic lattice $\mathbb{Z}^4$
+- [OEIS A010575](https://oeis.org/A010575) — SAWs on the four-dimensional hypercubic lattice $\mathbb{Z}^4$
 -/
 
 @[expose] public section
