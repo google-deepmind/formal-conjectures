@@ -35,10 +35,10 @@ is a square. No such permutation exists for $n=2$ or $n=3$.
 
 namespace Mathoverflow389037
 
-/-- Is it true that for every $n>3$ there is a permutation $\tau$ of $\{1,\ldots,n\}$ such that
-$\tau(1)^{\tau(2)}+\cdots+\tau(n-1)^{\tau(n)}+\tau(n)^{\tau(1)}$ is a square?
+/-- For every $n>3$ there is a permutation $\tau$ of $\{1,\ldots,n\}$ such that
+$\tau(1)^{\tau(2)}+\cdots+\tau(n-1)^{\tau(n)}+\tau(n)^{\tau(1)}$ is a square.
 Here $\tau$ permutes $\{0,\ldots,n-1\}$, and $i$ represents $i+1$. -/
-@[category research open, question, AMS 5 11]
+@[category research open, AMS 5 11]
 theorem mathoverflow_389037 :
     ∀ n : ℕ, 3 < n → ∃ τ : Equiv.Perm (Fin n),
       IsSquare (∑ i : Fin n, ((τ i).val + 1) ^ ((τ (finRotate n i)).val + 1)) := by
