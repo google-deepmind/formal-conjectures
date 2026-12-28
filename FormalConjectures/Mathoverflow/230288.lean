@@ -44,9 +44,11 @@ def thueMorse (n : ℕ) : ℕ :=
   (Nat.digits 2 n).sum % 2
 
 /-- The Flajolet-Martin constant
-$\alpha = \prod_{n \geq 1} ((2n)/(2n+1))^{(-1)^{t(n)}}$. -/
+$\alpha = \prod_{n \geq 1} ((2n)/(2n+1))^{(-1)^{t(n)}}$, defined as the limit of the
+sequential partial products. -/
 noncomputable def alpha : ℝ :=
-  ∏' n : ℕ, ((2 * (n + 1) : ℝ) / (2 * (n + 1) + 1)) ^ (-1 : ℤ) ^ thueMorse (n + 1)
+  Filter.limUnder Filter.atTop fun N : ℕ =>
+    ∏ n ∈ Finset.Icc 1 N, ((2 * (n : ℝ)) / (2 * (n : ℝ) + 1)) ^ ((-1 : ℤ) ^ thueMorse n)
 
 /-- Is the Flajolet-Martin constant $\alpha$ irrational? -/
 @[category research open, question, AMS 11]
