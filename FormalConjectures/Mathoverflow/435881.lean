@@ -30,7 +30,7 @@ and edges $\{\{i,j\},\{j,k\},\{k,i\}\}$ for distinct $i,j,k$, is the independenc
 of $G$ unimodal?
 
 The same question on Mathematics Stack Exchange received a comment that a container theorem
-makes $f(n, e)$ asymptotically unimodal for $m \geq C n^{3/2}$, which does not settle
+makes $f(n, e)$ asymptotically unimodal for $e \geq C n^{3/2}$, which does not settle
 unimodality for every $n$ and every $e$.
 
 *References:*
@@ -49,10 +49,10 @@ noncomputable def triangleFreeCount (n e : ℕ) : ℕ :=
   {G : SimpleGraph (Fin n) | G.CliqueFree 3 ∧ G.edgeSet.ncard = e}.ncard
 
 /--
-Is the number $f(n, e)$ of labelled triangle-free graphs on $n$ vertices and $e$ edges
-unimodal in $e$?
+The number $f(n, e)$ of labelled triangle-free graphs on $n$ vertices and $e$ edges is
+unimodal in $e$.
 -/
-@[category research open, question, AMS 5]
+@[category research open, AMS 5]
 theorem mathoverflow_435881 :
     ∀ n : ℕ, ∃ m : ℕ,
       (∀ e : ℕ, e < m → triangleFreeCount n e ≤ triangleFreeCount n (e + 1)) ∧
