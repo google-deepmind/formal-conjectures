@@ -48,7 +48,7 @@ theorem erdos_470.parts.i : ∃ n : ℕ, n.Weird ∧ Odd n := by
 Are there infinitely many primitive weird numbers?
 -/
 @[category research open, question, AMS 11]
-theorem erdos_470.parts.ii : Set.Infinite PrimitiveWeird := by
+theorem erdos_470.parts.ii : Set.Infinite {n | PrimitiveWeird n} := by
   sorry
 
 /--
@@ -103,7 +103,7 @@ well-known conjectures concerning prime gaps.
 @[category research solved, AMS 11]
 theorem erdos_470.variants.prime_gap_imp_inf_prim_weird :
     (∀ᶠ n in Filter.atTop, primeGap n < √ (n.nth Nat.Prime) / 10) →
-      Set.Infinite PrimitiveWeird := by
+      Set.Infinite {n | PrimitiveWeird n} := by
   sorry
 
 /--

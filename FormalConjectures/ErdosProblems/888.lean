@@ -37,7 +37,7 @@ Condition on the sets $A$ appearing in Erdős 888. Namely, let $A$ be a subset
 of ${1,...,n}$ such that if $a ≤ b ≤ c ≤ d ∈ A$ and $abcd$ square then $ad=bc$.
 -/
 def RequiredCondition (A : Finset ℕ) (n : ℕ) : Prop :=
-  A ⊆ Finset.Ioc 0 n ∧ ∀ᵉ (a ∈ A) (b ∈ A) (c ∈ A) (d ∈ A),
+  A ⊆ Finset.Ioc 0 n ∧ ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, ∀ d ∈ A,
   a ≤ b → b ≤ c → c ≤ d → IsSquare (a * b * c * d) → a * d = b * c
 
 /--

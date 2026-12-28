@@ -37,14 +37,14 @@ Hough [Ho15] proved that the answer is no, and Balister, Bollobás, Morris, Saha
 
 namespace Erdos2
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Can the smallest modulus of a covering system be arbitrarily large?
 
 This problem has a negative answer: there is a universal bound on the least modulus of any
 distinct covering system.
 -/
-@[category research solved, question, AMS 11, formal_proof using lean4 at "https://github.com/linrock/math-proofs/blob/7caa4144741e10f96cf79d6f7313a0efd9a18b67/erdos-2/Solution.lean#L44"]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-05-000002"]
 theorem erdos_2 :
     ¬ ∀ B : ℕ, ∃ c : StrictCoveringSystem ℤ, ∀ i, ∃ m : ℕ,
       c.moduli i = Ideal.span {(m : ℤ)} ∧ B < m := by

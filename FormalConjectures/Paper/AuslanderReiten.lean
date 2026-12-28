@@ -149,7 +149,8 @@ The conjecture holds for normal rings [Ki23, Corollary 1.2]. Stated here for nor
 since Mathlib does not currently have a standalone class for normal rings, which are the rings
 whose localizations at all primes are normal domains.
 -/
-@[category research solved, AMS 13 18]
+@[category research solved, AMS 13 18, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000081&version=1"]
 theorem auslander_reiten.variants.normal [IsDomain R] [IsIntegrallyClosed R]
     (hMR : ∀ i > 0, Subsingleton (Abelian.Ext (ModuleCat.of R M) (ModuleCat.of R R) i))
     (hMM : ∀ i > 0, Subsingleton (Abelian.Ext (ModuleCat.of R M) (ModuleCat.of R M) i)) :

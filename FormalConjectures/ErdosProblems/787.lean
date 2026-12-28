@@ -101,14 +101,16 @@ one can assume that $A\subset \mathbb{Z}$.
 
 Here this means that sets of integers give the same value $g(n)$ as sets of reals.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_787.variants.integers (n : ℕ) : g ℤ n = g ℝ n := by
   sorry
 
 /--
 Klarner proved $g(n) \gg \log n$ (indeed, a greedy construction suffices).
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_787.variants.klarner :
     ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, c * Real.log n ≤ (g ℝ n : ℝ) := by
   sorry
@@ -119,7 +121,8 @@ Choi [Ch71] proved $g(n) \ll n^{2/5+o(1)}$.
 Here this means that $g(n) \leq n^{2/5+\varepsilon}$ for every $\varepsilon > 0$ and all large $n$,
 as in [Er73, p. 130].
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_787.variants.choi :
     ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop, (g ℝ n : ℝ) ≤ (n : ℝ) ^ (2 / 5 + ε) := by
   sorry
@@ -146,7 +149,8 @@ Ruzsa [Ru05].
 This is the upper bound. [Ru05] proves it in the form $\exp(O(\sqrt{\log n}))$, which is the form
 stated here.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_787.variants.ruzsa :
     ∃ C > (0 : ℝ), ∀ᶠ n : ℕ in atTop, (g ℝ n : ℝ) ≤ Real.exp (C * Real.sqrt (Real.log n)) := by
   sorry

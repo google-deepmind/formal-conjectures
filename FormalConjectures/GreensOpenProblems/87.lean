@@ -52,7 +52,8 @@ noncomputable def i (n k : ℕ) : ℝ :=
 $p(k)$ in Green's notation. It is the probability that the random multiset with
 $\mathrm{Pois}(1/j)$ parts of size $j$ ($1 \le j \le k$, independent) has a sub-multiset
 of total size $k$. -/
-@[category research solved, AMS 5 20 60]
+@[category research solved, AMS 5 20 60, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000049"]
 theorem green_87.variants.exists_tendsto (k : ℕ) :
     ∃ L : ℝ, Tendsto (fun n ↦ i n k) atTop (𝓝 L) := by
   sorry

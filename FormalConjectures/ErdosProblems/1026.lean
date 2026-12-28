@@ -90,14 +90,18 @@ and is also implicit in work of Wagner [Wa17]. A proof was given and formalised 
 (see the comments), with an alternative proof provided by Chan. In particular, this shows that
 $c=1$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000057"]
 theorem erdos_1026 : IsGreatest admissibleConstants 1 := by
   sorry
 
 /--
 A construction of Cambie in the comments shows that $c\leq 1$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000057"]
 theorem erdos_1026.variants.upper_bound : 1 ∈ upperBounds admissibleConstants := by
   sorry
 
@@ -105,7 +109,9 @@ theorem erdos_1026.variants.upper_bound : 1 ∈ upperBounds admissibleConstants 
 Hanani [Ha57] showed that every sequence is the disjoint union of at most
 $(\sqrt{2}+o(1))\sqrt{n}$ many monotonic subsequences, whence $c\geq 1/\sqrt{2}$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000057"]
 theorem erdos_1026.variants.lower_bound : 1 / Real.sqrt 2 ∈ admissibleConstants := by
   sorry
 
@@ -113,7 +119,9 @@ theorem erdos_1026.variants.lower_bound : 1 / Real.sqrt 2 ∈ admissibleConstant
 Hanani [Ha57] showed that every sequence is the disjoint union of at most
 $(\sqrt{2}+o(1))\sqrt{n}$ many monotonic subsequences.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000057"]
 theorem erdos_1026.variants.hanani (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ n : ℕ in atTop, ∀ x : Fin n → ℝ, Function.Injective x →
       ∃ (m : ℕ) (I : Fin m → Finset (Fin n)),

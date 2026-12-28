@@ -73,7 +73,8 @@ $\Lambda(k, m) = \limsup_{p \to \infty} r(k, m, p)$. Is $\Lambda(k, 2)$ finite f
 A question of Lehmer and Lehmer [LeLe62]. Hildebrand [Hi91] proved that $\Lambda(k, 2)$ is finite
 for all $k \geq 2$.
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem erdos_436.parts.i : ∀ k ≥ 2, Λ k 2 < ⊤ := by
   sorry
 
@@ -88,12 +89,14 @@ theorem erdos_436.parts.ii : ∀ k ≥ 3, Odd k → Λ k 3 < ⊤ := by
   sorry
 
 /-- Lehmer and Lehmer [LeLe62] proved $\Lambda(2, 2) = 9$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem erdos_436.variants.two_two : Λ 2 2 = 9 := by
   sorry
 
 /-- Dunton [Du65] proved $\Lambda(3, 2) = 77$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem erdos_436.variants.three_two : Λ 3 2 = 77 := by
   sorry
 
@@ -123,12 +126,14 @@ theorem erdos_436.variants.three_three : Λ 3 3 = 23532 := by
   sorry
 
 /-- Lehmer and Lehmer [LeLe62] proved $\Lambda(k, 3) = \infty$ for all even $k$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem erdos_436.variants.even_three : ∀ k ≥ 2, Even k → Λ k 3 = ⊤ := by
   sorry
 
 /-- Graham [Gr64g] proved $\Lambda(k, l) = \infty$ for all $k \geq 2$ and $l \geq 4$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem erdos_436.variants.ge_four : ∀ k ≥ 2, ∀ l ≥ 4, Λ k l = ⊤ := by
   sorry
 
@@ -153,5 +158,23 @@ theorem r_two_two_thirteen : r 2 2 13 = 3 := by
       · exact h2 (h 1 (by norm_num))
       · exact h2 (h 0 (by norm_num))
     exact_mod_cast this
+
+def erdos_436.parts.iii.answer : (ℕ → ℕ∞) × (ℕ → ℕ∞) := by sorry
+
+/--
+How large are they? Determine the growth rate of $\Lambda(k, 2)$ and $\Lambda(k, 3)$ as
+functions of $k$.
+
+Here growth is specified up to positive constant factors, with the second function
+restricted to odd $k$. The comparison takes place in $\mathbb{N}\cup\{\infty\}$, so it
+also records infinite values without assuming an answer to the finiteness question.
+-/
+@[category research open, question value, AMS 11]
+theorem erdos_436.parts.iii :
+    let f : (ℕ → ℕ∞) × (ℕ → ℕ∞) := erdos_436.parts.iii.answer
+    ∃ C D : ℕ, 0 < C ∧ 0 < D ∧ ∀ᶠ k : ℕ in atTop,
+      runLimsup k 2 ≤ C * f.1 k ∧ f.1 k ≤ D * runLimsup k 2 ∧
+        (Odd k → runLimsup k 3 ≤ C * f.2 k ∧ f.2 k ≤ D * runLimsup k 3) := by
+  sorry
 
 end Erdos436
