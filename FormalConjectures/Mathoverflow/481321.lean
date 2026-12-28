@@ -27,7 +27,7 @@ unique expansion $x = \sum_{n \geq 1} a_n / n!$ with integers $a_n \in [0, n - 1
 series converges if and only if $\sum_{n \geq 1} a_n / n$ converges.
 
 The question asks whether every irrational $x$ for which $\sum_{n \geq 1} \{n! x\}$ converges
-is transcendental. For example, $x = \sum_{k \geq 1} 1/(2^k)!$ makes the series converge and is
+is transcendental. For example, $x = \sum_{k \geq 1} 1/(k!)!$ makes the series converge and is
 transcendental by Liouville's theorem.
 
 *References:*
