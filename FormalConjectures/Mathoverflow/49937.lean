@@ -33,7 +33,9 @@ Mathlib has no conductor of an elliptic curve. By modularity, the conductor is t
 level of a normalized weight $2$ eigenform whose Fourier coefficients agree with $a_p(E)$ at
 primes of good reduction, so that least level is used here. The coefficient $a_p(E)$ is the
 point-counting trace $p - \#E(\mathbb{F}_p)$, as in the modularity statement of this
-repository. Complex multiplication over $\mathbb{Q}$ is detected by the thirteen rational CM
+repository. Since this count depends on the chosen Weierstrass equation, the statement is
+restricted to global minimal integral models, for which it gives the usual $a_p(E)$ at every
+prime. Complex multiplication over $\mathbb{Q}$ is detected by the thirteen rational CM
 $j$-invariants.
 
 *References:*
@@ -49,7 +51,7 @@ open scoped Real ModularForm
 
 /-- The $n$-th Fourier coefficient of a cusp form. -/
 noncomputable def modularFormAn (n : ℕ) {N : ℕ} {k : ℤ} (f : CuspForm (Gamma0 N) k) : ℂ :=
-  (qExpansion N f).coeff n
+  (qExpansion 1 f).coeff n
 
 /-- Reduction of a rational modulo $p$. -/
 def ratRed (q : ℚ) (p : ℕ) : ZMod p :=
@@ -85,7 +87,7 @@ def IsNormalisedEigenform {N : ℕ} (f : CuspForm (Gamma0 N) 2) : Prop :=
 
 /-- $N$ is a modular level attached to $E$. -/
 def IsModularLevel (E : WeierstrassCurve ℚ) [E.IsElliptic] (N : ℕ) : Prop :=
-  ∃ f : CuspForm (Gamma0 N) 2, IsNormalisedEigenform f ∧
+  0 < N ∧ ∃ f : CuspForm (Gamma0 N) 2, IsNormalisedEigenform f ∧
     ∀ p : ℕ, p.Prime → (N : ZMod p) ≠ 0 → modularFormAn p f = ap E p
 
 /-- The conductor, as the least modular level attached to $E$. -/
@@ -102,14 +104,25 @@ def HasCM (E : WeierstrassCurve ℚ) [E.IsElliptic] : Prop :=
   E.j ∈ cmJInvariants
 
 /--
-Is there a bound $K$ such that every elliptic curve $E/\mathbb{Q}$ has complex multiplication
+$E$ is a global minimal integral Weierstrass model: it has integer coefficients, and the
+absolute value of its discriminant is minimal among all integral Weierstrass models that are
+isomorphic to it over $\mathbb{Q}$.
+-/
+def IsGlobalMinimalIntegralModel (E : WeierstrassCurve ℚ) : Prop :=
+  WeierstrassCurve.IsIntegral ℤ E ∧
+    ∀ C : WeierstrassCurve.VariableChange ℚ, WeierstrassCurve.IsIntegral ℤ (C • E) →
+      |E.Δ| ≤ |(C • E).Δ|
+
+/--
+Is there a bound $K$ such that every elliptic curve $E/\mathbb{Q}$, given by a global minimal
+integral Weierstrass model, has complex multiplication
 whenever, for some $k \geq K$, the conductor $N$ of $E$ satisfies $N < k^3$ and
 $a_p(E) = 0$ for every prime $p \equiv -1 \pmod{4}$ with $k/3 < p < k$?
 -/
 @[category research open, question, AMS 11]
 theorem mathoverflow_49937 :
     ∃ K : ℝ, ∀ k : ℝ, K ≤ k →
-      ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic],
+      ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic], IsGlobalMinimalIntegralModel E →
         (conductor E : ℝ) < k ^ 3 →
         (∀ p : ℕ, p.Prime → p % 4 = 3 → k / 3 < p → (p : ℝ) < k → ap E p = 0) →
         HasCM E := by
