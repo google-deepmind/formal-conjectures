@@ -86,14 +86,6 @@ theorem klein_schonheim_bound_single (m : ℕ) :
       = m + 1 := by
   simp
 
-/-- A degenerate graph on a finite vertex set can be checked by a decidable condition. -/
-@[category API, AMS 5]
-theorem isDegenerate_iff_filter {V : Type*} (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℕ) :
-    G.IsDegenerate r ↔ ∀ s : Finset V, s.Nonempty → ∃ v ∈ s, (s.filter (G.Adj v)).card ≤ r := by
-  simp only [SimpleGraph.IsDegenerate, SimpleGraph.neighborsWithin]
-  congr! 7
-  convert rfl
-
 /-- The complete graph $K_5$ is the union of a path, which is $1$-degenerate, and its complement,
 which is $2$-degenerate. So the bound $5$ in Tarsi's conjecture is best possible. -/
 @[category test, AMS 5]

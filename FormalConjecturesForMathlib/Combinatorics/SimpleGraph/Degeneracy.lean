@@ -51,4 +51,12 @@ lemma isDegenerate_bot {V : Type*} (r : ℕ) : (⊥ : SimpleGraph V).IsDegenerat
   obtain ⟨v, hv⟩ := hs
   exact ⟨v, hv, by simp [neighborsWithin]⟩
 
+/-- For a graph with decidable adjacency, `IsDegenerate` can be stated with a computable filter.
+On a finite vertex type this makes degeneracy decidable by evaluation. -/
+lemma isDegenerate_iff_filter {V : Type*} (H : SimpleGraph V) [DecidableRel H.Adj] (r : ℕ) :
+    H.IsDegenerate r ↔ ∀ s : Finset V, s.Nonempty → ∃ v ∈ s, (s.filter (H.Adj v)).card ≤ r := by
+  simp only [IsDegenerate, neighborsWithin]
+  congr! 7
+  convert rfl
+
 end SimpleGraph
