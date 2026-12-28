@@ -101,7 +101,9 @@ Chufeng Xiao [Xia26] proved the complete list of solutions. Rahil Banthia [Ban26
 an independent Lean proof.
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000040&version=1"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000040&version=1",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000190&version=1"]
 theorem erdos_373.variants.maximal_solution :
     (16, [14, 5, 2]) ∈ S ∧ ∀ s ∈ S, s.fst ≤ 16 := by
   sorry
