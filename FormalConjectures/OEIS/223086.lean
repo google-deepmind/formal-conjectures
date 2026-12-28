@@ -70,6 +70,55 @@ theorem a_8 : a 8 = 547 := by rfl
 @[category test, AMS 11]
 theorem a_9 : a 9 = 410 := by rfl
 
+/-- The three branches have disjoint images modulo $3$. -/
+@[category API, AMS 11]
+theorem step_injective : Function.Injective step := by
+  intro i j h
+  unfold step at h
+  split_ifs at h <;> omega
+
+/-- Since the step is injective, any collision forces a return to the initial value.
+The index restriction matters because $a(0) = a(1)$. -/
+@[category test, AMS 11]
+theorem injective_iff_no_return :
+    (∀ i j : ℕ, 0 < i → 0 < j → a i = a j → i = j) ↔
+      ∀ k : ℕ, 0 < k → step^[k] 64 ≠ 64 := by
+  constructor
+  · intro h k hk he
+    have := h (k + 1) 1 (by omega) (by decide) he
+    omega
+  · intro h i j hi hj he
+    unfold a at he
+    have h₁ := Function.iterate_cancel step_injective he
+    have h₂ := Function.iterate_cancel step_injective he.symm
+    rcases lt_trichotomy i j with hij | hij | hij
+    · exact (h (j - 1 - (i - 1)) (by omega) h₂).elim
+    · exact hij
+    · exact (h (i - 1 - (j - 1)) (by omega) h₁).elim
+
+open Filter in
+/-- Not closing on itself is equivalent to eventually leaving every bounded set. -/
+@[category test, AMS 11]
+theorem injective_iff_tendsto :
+    (∀ i j : ℕ, 0 < i → 0 < j → a i = a j → i = j) ↔ Tendsto a atTop atTop := by
+  constructor
+  · intro h
+    have hinj : Function.Injective (fun i : ℕ => a (i + 1)) :=
+      fun i j he => Nat.succ.inj (h (i + 1) (j + 1) (by omega) (by omega) he)
+    apply tendsto_atTop.2
+    intro b
+    obtain ⟨N, hN⟩ := eventually_atTop.1 (tendsto_atTop.1 hinj.nat_tendsto_atTop b)
+    refine eventually_atTop.2 ⟨N + 1, fun i hi => ?_⟩
+    simpa only [Nat.sub_add_cancel (by omega : 1 ≤ i)] using hN (i - 1) (by omega)
+  · intro h
+    apply injective_iff_no_return.mpr
+    intro k hk he
+    obtain ⟨N, hN⟩ := eventually_atTop.1 (tendsto_atTop.1 h 65)
+    have hper : Function.IsPeriodicPt step k 64 := he
+    have hret : a (k * N + 1) = 64 := (hper.mul_const N).eq
+    have := hN (k * N + 1) (by nlinarith)
+    omega
+
 /--
 It is conjectured that this trajectory does not close on itself.
 -/

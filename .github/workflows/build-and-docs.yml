@@ -276,7 +276,6 @@ jobs:
           lake build FormalConjectures:literate \
             FormalConjecturesForMathlib:literate \
             FormalConjecturesUtil:literate
-          python3 ../scripts/deduplicate_literate_docstrings.py .lake/build/literate
           lake exe verso-html .lake/build/literate ../_literate_html
 
       - name: Post-process literate HTML

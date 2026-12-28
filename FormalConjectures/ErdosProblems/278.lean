@@ -18,14 +18,11 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# Erdős Problem 278: minimum covered density
+# Erdős Problem 278: extremal covered densities
 
 *Reference:* [erdosproblems.com/278](https://www.erdosproblems.com/278)
 
-This file states the settled minimum-density question. The maximum-density question
-remains open and is not included here.
-
-See the standalone Lean proof:
+Standalone Lean proof of the minimum-density result:
 <https://github.com/AItoBit/erdos278-palomar/blob/64243d09d74a91c470567346fb9f09afe1c8c508/Solution.lean>.
 -/
 
@@ -50,6 +47,19 @@ end CongruenceCovering
 namespace Erdos278
 
 open CongruenceCovering
+
+def erdos_278.parts.i.answer (A : Finset ℕ) : ℝ := sorry
+
+/--
+Let $A=\{n_1<\cdots<n_r\}$ be a finite set of positive integers. What is the maximum
+density of integers covered by a suitable choice of congruences $a_i\pmod{n_i}$?
+-/
+@[category research open, question value, AMS 11]
+theorem erdos_278.parts.i (A : Finset ℕ) (hA : ∀ n ∈ A, 0 < n) :
+    IsGreatest {δ : ℝ | ∃ a : ↥A → ℤ,
+      HasNatDensity {x : ℕ | Covered (fun n : ↥A => n.val) a x} δ}
+      (erdos_278.parts.i.answer A) := by
+  sorry
 
 variable {ι : Type*} [Fintype ι]
 

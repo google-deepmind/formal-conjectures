@@ -114,7 +114,7 @@ theorem configuration_exists {d n : ℕ} (hd : 0 < d) (hn : 2 ≤ n) :
   have hpinj : Function.Injective p := by
     intro i j hij
     have heq := axis_injective hd hij
-    have hcast : (i : ℝ) = (j : ℝ) := (div_left_inj' hnpos.ne').mp heq
+    have hcast : (i : ℝ) = (j : ℝ) := (div_left_inj₀ hnpos.ne').mp heq
     exact_mod_cast hcast
   have hq (i : ℕ) (hi : i < n) : 0 ≤ q i ∧ q i ≤ 1 := by
     constructor

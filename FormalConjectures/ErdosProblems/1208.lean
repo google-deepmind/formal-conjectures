@@ -133,7 +133,8 @@ theorem erdos_1208.lower_bound (d : ℕ) (hd : 2 ≤ d) :
 /--
 Clemen, Führer and Roche-Newton [CFR26, Theorem 1] proved $F_2(n) \gg n^{1/3}$.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000068"]
 theorem erdos_1208.lower_bound_plane :
     (fun n : ℕ => (n : ℝ) ^ ((1 : ℝ) / 3)) =O[atTop] fun n => (F 2 n : ℝ) := by
   sorry
