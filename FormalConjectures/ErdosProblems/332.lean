@@ -21,6 +21,12 @@ public import FormalConjecturesUtil
 # Erdős Problem 332
 
 *Reference:* [erdosproblems.com/332](https://www.erdosproblems.com/332)
+
+A proposed two-colour characterization and related results, with a standalone Lean artifact,
+are available [here](https://github.com/kgwdonkey/lean-math-proofs/tree/5584bcf/problems/erdos-332).
+The proposed answer and its relationship to this open-ended question require mathematical review;
+see also the related gap-threshold discussion in
+[issue #12655](https://github.com/google-deepmind/formal-conjectures/issues/12655).
 -/
 
 @[expose] public section
