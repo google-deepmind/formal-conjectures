@@ -46,13 +46,13 @@ largest induced bipartite subgraph, $G^2$ is the square of $G$, $B(G^2)$ is the 
 of maximum eccentricity in $G^2$, and $\Delta(B(G^2))$ is the largest degree in $G^2$ of a vertex
 of $B(G^2)$.
 
-A Lean 4 proof of this statement exists, checked against formal-conjectures
-commit e7cc25ef; a link to it will be added through the `formal_proof` attribute
-once it is registered in the format required by this repository.
+A Lean 4 proof of this statement by Samuel De Queiroz (assisted by AI models) is available at
+[`proof182`](https://github.com/seryn33/wowii-lean/blob/3f1dd0633dbf216d7aeb21e6657e935a42fbf129/WowiiLean/WOWII182_183.lean#L1558),
+with an [exact-type audit](https://github.com/seryn33/wowii-lean/blob/3f1dd0633dbf216d7aeb21e6657e935a42fbf129/Audit.lean#L14)
+checked against `formal-conjectures` commit `e7cc25ef`.
 
 **Provenance.** An earlier candidate proof is recorded, not reviewed, in the WOWII register
 (Mark Claf, 4 December 2026).
-The work was assisted by AI models.
 -/
 @[category research solved, AMS 5]
 theorem conjecture182 {α : Type*} [Fintype α] [DecidableEq α] [Nontrivial α]
