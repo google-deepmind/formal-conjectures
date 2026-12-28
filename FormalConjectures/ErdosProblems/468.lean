@@ -132,4 +132,14 @@ theorem erdos_468.parts.iii :
         ∀ N : ℕ, N₀ ≤ N → N ∉ E → SmallWitness N ε := by
   sorry
 
+/-- The number of new divisor prefix sums $|D_n \setminus \bigcup_{m<n} D_m|$ is unbounded.
+
+See W. Zhang, [*Unboundedly Many New Divisor Prefix Sums*](https://hexagonmath.org/2612.01412v3). -/
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000067"]
+theorem erdos_468.variants.unbounded :
+    ∀ k : ℕ, ∃ n : ℕ, k ≤ newCount n := by
+  sorry
+
 end Erdos468
