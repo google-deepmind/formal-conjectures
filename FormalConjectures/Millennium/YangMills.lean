@@ -1468,7 +1468,7 @@ local curvature operator-valued tempered distributions, and short-distance asymp
 $\mathrm{Tr}(F_{\mu\nu} F^{\mu\nu})$.
 This core structure captures precisely the data reconstructed from the Osterwalder–Schrader
 Euclidean axioms by OS I/II (`osterwalder_schrader_reconstruction`, whose condition `[3]` provides
-cyclicity over all `ObservableLabel G Curv`). The full Jaffe–Witten §4 structure
+cyclicity over local curvature configurations `Curv.Poly`). The full Jaffe–Witten §4 structure
 `WightmanQuantumYangMills` extends `WightmanCore` with local-curvature vacuum cyclicity (W4),
 the decoupled quantum stress-energy tensor, the short-distance OPE, and non-local Wilson loop
 operators. -/
@@ -2180,7 +2180,13 @@ a positive-time embedding `os_embed` satisfying the six canonical OS II conditio
 
 Note: This theorem is intentionally scoped to `WightmanCore` (rather than the full
 `WightmanQuantumYangMills` extension) because `OsterwalderSchraderYangMills` does not carry
-separate Euclidean axioms for the decoupled quantum stress-energy tensor, the OPE, or Wilson loops. -/
+separate Euclidean axioms for the decoupled quantum stress-energy tensor, the OPE, or Wilson loops.
+Moreover, `os_embed` and clauses `[1]`–`[5]` are scoped to local curvature polynomials `Curv.Poly`
+(embedded via `ObservableLabel.localCurv`) rather than all of `ObservableLabel G Curv`: since
+`Curv.Poly` embeds into `CoordPoly` over a finite-dimensional Lie algebra, it admits a countable
+`ℂ`-spanning set so the reconstructed local-curvature Hilbert space satisfies `[SeparableSpace ℋ]`,
+whereas `ObservableLabel.wilsonChar` ranges over arbitrary `ClassFunction G` with no continuity or
+countability constraint and otherwise admits uncountably many mutually orthogonal sectors. -/
 @[category research solved, AMS 81]
 theorem osterwalder_schrader_reconstruction
     {G : Type*} [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
@@ -2191,7 +2197,7 @@ theorem osterwalder_schrader_reconstruction
       (theory : WightmanCore G ℋ Curv)
       (euclidean_contraction : ℝ → (ℋ →L[ℂ] ℋ))
       (euclidean_contraction_dom : ℝ → theory.domain → theory.domain)
-      (os_embed : (n : ℕ) → (Fin n → ObservableLabel G Curv) →
+      (os_embed : (n : ℕ) → (Fin n → Curv.Poly) →
         (Fin n → EuclideanSpace4) → theory.domain),
       (∀ (t : ℝ) (ψ : theory.domain),
          (euclidean_contraction_dom t ψ : ℋ) = euclidean_contraction t (ψ : ℋ)) ∧
@@ -2202,38 +2208,39 @@ theorem osterwalder_schrader_reconstruction
       (∀ ψ : theory.domain,
          HasDerivWithinAt (fun t : ℝ => euclidean_contraction t (ψ : ℋ))
            (- theory.Hamiltonian ψ) (Set.Ici 0) 0) ∧
-      -- [1] OS Gram Identity on strictly time-ordered positive configurations
-      (∀ (n m : ℕ) (ops1 : Fin n → ObservableLabel G Curv)
-         (ops2 : Fin m → ObservableLabel G Curv)
+      -- [1] OS Gram Identity on strictly time-ordered positive local curvature configurations
+      (∀ (n m : ℕ) (ops1 : Fin n → Curv.Poly)
+         (ops2 : Fin m → Curv.Poly)
          (X : Fin n → EuclideanSpace4) (Y : Fin m → EuclideanSpace4),
          StrictlyTimeOrderedPos X →
          StrictlyTimeOrderedPos Y →
          inner ℂ (os_embed n ops1 X : ℋ) (os_embed m ops2 Y : ℋ) =
-           os.schwinger (n + m) (safeReflectConcatLabels ops1 ops2)
+           os.schwinger (n + m)
+             (safeReflectConcatLabels (fun i => .localCurv (ops1 i)) (fun j => .localCurv (ops2 j)))
              (safeReflectConcatMixed X Y)) ∧
       -- [2] Vacuum Identification: 0-point configuration maps to the vacuum Ω
-      (∀ (ops0 : Fin 0 → ObservableLabel G Curv) (X0 : Fin 0 → EuclideanSpace4),
+      (∀ (ops0 : Fin 0 → Curv.Poly) (X0 : Fin 0 → EuclideanSpace4),
          (os_embed 0 ops0 X0 : ℋ) = theory.vacuum) ∧
-      -- [3] Cyclicity / Density: linear span of strictly time-ordered configurations is dense in ℋ
+      -- [3] Cyclicity / Density: linear span of strictly time-ordered local curvature configurations is dense in ℋ
       Dense (Submodule.span ℂ
-        { ψ : ℋ | ∃ (n : ℕ) (ops : Fin n → ObservableLabel G Curv)
+        { ψ : ℋ | ∃ (n : ℕ) (ops : Fin n → Curv.Poly)
           (X : Fin n → EuclideanSpace4),
           StrictlyTimeOrderedPos X ∧ ψ = (os_embed n ops X : ℋ) } : Set ℋ) ∧
       -- [4] Contraction Semigroup & Spatial Translation Intertwining
-      (∀ (n : ℕ) (ops : Fin n → ObservableLabel G Curv)
+      (∀ (n : ℕ) (ops : Fin n → Curv.Poly)
          (X : Fin n → EuclideanSpace4) (t : ℝ) (a : MinkowskiSpace),
          StrictlyTimeOrderedPos X → 0 ≤ t → toCoords a 0 = 0 →
          (os_embed n ops (euclideanShift t a X) : ℋ) =
            euclidean_contraction t
              (theory.poincare_rep (PoincareGroup.ofTranslation a) (os_embed n ops X : ℋ))) ∧
       -- [5] Field Insertion Compatibility (OS II, p. 287) via reconstructed sesquilinear form
-      (∀ (n m : ℕ) (ops1 : Fin n → ObservableLabel G Curv)
-         (ops2 : Fin m → ObservableLabel G Curv)
+      (∀ (n m : ℕ) (ops1 : Fin n → Curv.Poly)
+         (ops2 : Fin m → Curv.Poly)
          (X : Fin n → EuclideanSpace4) (Y : Fin m → EuclideanSpace4)
          (P : Curv.Poly) (t : ℝ) (a : MinkowskiSpace),
          StrictlyTimeOrderedPos X → StrictlyTimeOrderedPos Y → 0 < t → toCoords a 0 = 0 →
          inner ℂ (os_embed n ops1 X : ℋ)
-           (os_embed (m + 1) (Fin.cons (.localCurv P) ops2)
+           (os_embed (m + 1) (Fin.cons P ops2)
              (Fin.cons (vec4 t (toCoords a 1) (toCoords a 2) (toCoords a 3)) (euclideanShift t 0 Y)) : ℋ) =
          theory.local_field_form P a
            (euclidean_contraction_dom t (os_embed n ops1 X))
