@@ -33,6 +33,7 @@ The set of arithmetic progressions of primes
 def primeArithmeticProgressions : Set (Set ℕ) :=
   {s | (∀ p ∈ s, p.Prime) ∧ ∃ l > 0, s.IsAPOfLength l}
 
+/-- $\{3, 5, 7\}$ is an arithmetic progression of primes. -/
 @[category test, AMS 5 11]
 theorem primeArithmeticProgression_3_5_7 : {3, 5, 7} ∈ primeArithmeticProgressions := by
   simp only [primeArithmeticProgressions, gt_iff_lt, Set.IsAPOfLength, Set.IsAPOfLengthWith,
@@ -49,19 +50,24 @@ theorem primeArithmeticProgression_3_5_7 : {3, 5, 7} ∈ primeArithmeticProgress
   · simpa using ⟨1, by simp⟩
   · simpa using ⟨2, by simp⟩
 
+/-- $\{1, 2\}$ is not an arithmetic progression of primes, since $1$ is not prime. -/
 @[category test, AMS 5 11]
 theorem not_primeArithmeticProgression_1_2 : ¬{1, 2} ∈ primeArithmeticProgressions := by
   simp [primeArithmeticProgressions]
 
+/-- The empty set is not an arithmetic progression of primes, since the length must be
+positive. -/
 @[category API, AMS 5 11]
 theorem empty_not_primeArithmeticProgression : ∅ ∉ primeArithmeticProgressions := by
   simpa [primeArithmeticProgressions] using fun _ hl ↦ Set.not_isAPOfLength_empty hl
 
+/-- For a prime $p$, the singleton $\{p\}$ is an arithmetic progression of primes. -/
 @[category API, AMS 5 11]
 lemma singleton_mem_primeArithmeticProgressions
     {p : ℕ} (hp : p.Prime) : {p} ∈ primeArithmeticProgressions := by
   simpa [primeArithmeticProgressions, hp] using ⟨1, one_pos, by simp⟩
 
+/-- For primes $p < q$, the pair $\{p, q\}$ is an arithmetic progression of primes. -/
 @[category API, AMS 5 11]
 lemma pair_mem_primeArithmeticProgressions
     {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p < q) :

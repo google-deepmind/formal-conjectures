@@ -52,6 +52,8 @@ def IsPebblingMove (G : SimpleGraph V) (A B : PebbleDistribution V) : Prop :=
       else if u = v then A u - 2
       else A u)
 
+/-- Removing two pebbles from a vertex `v` with at least two pebbles and adding one pebble to
+a neighbour `w` of `v` is a pebbling move. -/
 @[category API, AMS 5]
 theorem IsPebblingMove.refl (G : SimpleGraph V) (A : PebbleDistribution V) {v w : V} (hv : 2 ≤ A v)
     (hvw : G.Adj v w) :
@@ -82,6 +84,7 @@ sequence of pebbling moves transforming the first into the second.
 def IsReachable (G : SimpleGraph V) (A B : PebbleDistribution V) : Prop :=
   ExistsPebblePath (IsPebblingMove G) A B
 
+/-- Every pebble distribution is reachable from itself. -/
 @[simp, category API, AMS 5]
 theorem IsReachable.refl (G : SimpleGraph V) (A : PebbleDistribution V) : IsReachable G A A := by
   tauto

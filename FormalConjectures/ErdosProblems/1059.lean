@@ -51,6 +51,7 @@ def decidableFactorialsLessThanN (n : ℕ) : Finset ℕ :=
 def DecidableAllFactorialSubtractionsComposite (n : ℕ) : Prop :=
   ∀ d ∈ decidableFactorialsLessThanN n, (n - d).Composite
 
+/-- `IsFactorial d` agrees with the decidable version, which searches $k \le d$ with $k! = d$. -/
 @[category test, AMS 11]
 lemma isFactorial_equivalent (d : ℕ) :
   IsFactorial d ↔ DecidableIsFactorial d := by
@@ -72,6 +73,7 @@ lemma isFactorial_equivalent (d : ℕ) :
     rw [Finset.mem_filter] at hk
     exact hk.2
 
+/-- The set of factorials below `n` agrees with its computable `Finset` version. -/
 @[category test, AMS 11]
 lemma factorialsLessThanN_equivalent (n : ℕ) :
   factorialsLessThanN n = ↑(decidableFactorialsLessThanN n) := by
@@ -80,6 +82,7 @@ lemma factorialsLessThanN_equivalent (n : ℕ) :
   simp
   exact λ _ => isFactorial_equivalent d
 
+/-- `AllFactorialSubtractionsComposite` agrees with its decidable version. -/
 @[category test, AMS 11]
 lemma allFactorialSubtractionsComposite_equivalent (d : ℕ) :
     DecidableAllFactorialSubtractionsComposite d ↔ AllFactorialSubtractionsComposite d := by
@@ -87,6 +90,7 @@ lemma allFactorialSubtractionsComposite_equivalent (d : ℕ) :
   rw [factorialsLessThanN_equivalent d]
   simp
 
+/-- $101 - k!$ is composite for every $k$ with $k! < 101$. -/
 @[category test, AMS 11]
 theorem allFactorialSubtractionsComposite_101 : AllFactorialSubtractionsComposite 101 := by
   have h : DecidableAllFactorialSubtractionsComposite 101 := by
@@ -94,6 +98,7 @@ theorem allFactorialSubtractionsComposite_101 : AllFactorialSubtractionsComposit
     decide +kernel
   exact (allFactorialSubtractionsComposite_equivalent 101).mp h
 
+/-- $211 - k!$ is composite for every $k$ with $k! < 211$. -/
 @[category test, AMS 11]
 theorem allFactorialSubtractionsComposite_211 : AllFactorialSubtractionsComposite 211 := by
   have h : DecidableAllFactorialSubtractionsComposite 211 := by
@@ -101,6 +106,7 @@ theorem allFactorialSubtractionsComposite_211 : AllFactorialSubtractionsComposit
     decide +kernel
   exact (allFactorialSubtractionsComposite_equivalent 211).mp h
 
+/-- `AllFactorialSubtractionsComposite 89` fails, since $89 - 3! = 83$ is prime. -/
 @[category test, AMS 11]
 theorem notAllFactorialSubtractionsComposite_89 : ¬(AllFactorialSubtractionsComposite 89) := by
   have h : ¬(DecidableAllFactorialSubtractionsComposite 89) := by
@@ -112,6 +118,7 @@ theorem notAllFactorialSubtractionsComposite_89 : ¬(AllFactorialSubtractionsCom
   simp [allFactorialSubtractionsComposite_equivalent] at h
   exact h
 
+/-- The factorials below $100$ are $1$, $2$, $6$ and $24$. -/
 @[category test, AMS 11]
 theorem testFactorialsLessThanN : factorialsLessThanN 100 = {1, 2, 6, 24} := by
   have h : decidableFactorialsLessThanN 100 = {1, 2, 6, 24} := by
