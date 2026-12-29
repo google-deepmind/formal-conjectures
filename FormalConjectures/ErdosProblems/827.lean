@@ -109,10 +109,24 @@ theorem erdos_827.variants.n_four_le : n 4 ≤ 9 := by
   sorry
 
 /--
-Martínez and Roldán-Pensado [MaRo15, Theorem 1.2] show that $n_5 \leq 37$.
+Martínez and Roldán-Pensado [MaRo15, Theorem 1.2] state that $n_5 \leq 37$. Their proof writes the
+two triangles with equal circumradius in a $5$-point set as $ABC$ and $ADE$, so it does not treat
+two such triangles that share an edge. In that case different $5$-point sets can give the same
+triangle, and the count of $37$ distinct triangles through one vertex with a common circumradius
+fails, so [MaRo15] does not establish $n_5 \leq 37$.
 -/
-@[category research solved, AMS 52]
+@[category research open, AMS 52]
 theorem erdos_827.variants.n_five_le : n 5 ≤ 37 := by
+  sorry
+
+/--
+Every set of $64$ points in the plane with no four on a circle contains $5$ points whose triples
+determine circles of pairwise different radii, so $n_5 \leq 64$. The proof double counts pairs of
+triples with equal circumradius that share an edge or a vertex.
+-/
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000109&version=1"]
+theorem erdos_827.variants.n_five_le_sixty_four : n 5 ≤ 64 := by
   sorry
 
 /--
