@@ -122,7 +122,31 @@ $15$ of order $2$, $10$ of order $3$ and $6$ of order $5$.
   formal_proof using lean4 at
     "https://github.com/YuguangTong/formal-conjectures-proofs/blob/c6e4b131d584b2ea3cf4d2a8510c80ccc1cbacda/FormalConjecturesProofs/Arxiv2604_08040/CycA5.lean#L30"]
 theorem cyc_alternatingGroup_five : cyc (alternatingGroup (Fin 5)) = 32 := by
-  sorry
+  have hpow : ∀ g : alternatingGroup (Fin 5), g ^ 2 = 1 ∨ g ^ 3 = 1 ∨ g ^ 5 = 1 := by
+    decide +kernel
+  let F : alternatingGroup (Fin 5) → Finset (alternatingGroup (Fin 5)) :=
+    fun g ↦ (Finset.range 6).image (g ^ ·)
+  have hF : ∀ g, (F g : Set (alternatingGroup (Fin 5))) = Subgroup.zpowers g := by
+    intro g
+    ext x
+    simp only [F, Finset.coe_image, Finset.coe_range, Set.mem_image, Set.mem_Iio, SetLike.mem_coe]
+    refine ⟨fun ⟨k, _, hk⟩ ↦ hk ▸ Subgroup.npow_mem_zpowers g k, fun hx ↦ ?_⟩
+    obtain ⟨k, hk, rfl⟩ := Finset.mem_image.mp (mem_zpowers_iff_mem_range_orderOf.mp hx)
+    have : orderOf g ≤ 5 := by
+      rcases hpow g with h | h | h <;>
+        linarith [orderOf_le_of_pow_eq_one (by norm_num) h]
+    exact ⟨k, by simp at hk; omega, rfl⟩
+  have hset : {H : Subgroup (alternatingGroup (Fin 5)) | IsCyclic H} =
+      Set.range Subgroup.zpowers := by
+    ext H
+    simp [Subgroup.isCyclic_iff_exists_zpowers_eq_top]
+  rw [cyc, ← Set.coe_ofPred, hset, ← Nat.card_image_of_injective SetLike.coe_injective,
+    ← Set.range_comp, show SetLike.coe ∘ Subgroup.zpowers =
+      ((↑) : Finset _ → Set (alternatingGroup (Fin 5))) ∘ F from funext fun g ↦ (hF g).symm,
+    Set.range_comp,
+    Nat.card_image_of_injective Finset.coe_injective, ← Set.image_univ, ← Finset.coe_univ,
+    ← Finset.coe_image, Nat.card_coe_set_eq, Set.ncard_coe_finset]
+  decide +kernel
 
 /--
 $A_5$ is the sharpness witness: it has $\pi(A_5) = 3$ and $\mathrm{cyc}(A_5) = 32 = 2^{3+2}$,
