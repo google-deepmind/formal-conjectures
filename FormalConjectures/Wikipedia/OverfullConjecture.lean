@@ -74,7 +74,9 @@ Every finite simple graph satisfies $\Delta(G) \le \chi'(G) \le \Delta(G) + 1$.
 
 *Reference:* [Vi64].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-15-000004"]
 theorem overfull_conjecture.variants.vizing
     {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] :
     G.maxDegree ≤ G.chromaticIndex ∧ G.chromaticIndex ≤ G.maxDegree + 1 := by
