@@ -13,7 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Las Vergnas simplex conjecture
@@ -44,6 +46,8 @@ omitted here rather than encoded artificially.
 - R. W. Shannon, *Simplicial cells in arrangements of hyperplanes*,
   Geom. Dedicata **8** (1979), 179–187.
 -/
+
+@[expose] public section
 
 open OrientedMatroid
 

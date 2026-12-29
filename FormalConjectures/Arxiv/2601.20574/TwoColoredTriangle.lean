@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # The Two-Colored (Bichromatic) Triangle Conjecture
@@ -55,6 +57,8 @@ reachable through `FormalConjecturesUtil`.
   Cambridge University Press, 1993 (the conjecture is stated there, near the
   simplicial-tope material, §4 / p. 280).
 -/
+
+@[expose] public section
 
 open OrientedMatroid
 

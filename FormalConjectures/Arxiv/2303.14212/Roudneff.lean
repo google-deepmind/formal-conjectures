@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # The Roudneff conjecture on complete cells of pseudohyperplane arrangements
@@ -61,6 +63,8 @@ chirotope.
   *Oriented Matroids*, Encyclopedia of Mathematics and its Applications 46,
   Cambridge University Press, 2nd ed., 1999. Source of the chirotope axioms.
 -/
+
+@[expose] public section
 
 open Finset OrientedMatroid
 
