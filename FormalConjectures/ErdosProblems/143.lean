@@ -60,15 +60,22 @@ theorem erdos_143.parts.i : ∀ (A : Set ℝ), WellSeparatedSet A →
     liminf (fun x => (A ∩ (Set.Icc 1 x)).ncard / x) atTop = 0 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Or
 $$
 \sum_{x \in A} \frac{1}{x \log x} < \infty,
 $$
+
+The answer is no: there is such an $A$ for which the series diverges
+(see [erdosproblems.com/143](https://www.erdosproblems.com/143)). A Lean 4
+formalisation is available at
+[mapice/erdos-143-candidate-disproof](https://github.com/mapice/erdos-143-candidate-disproof/blob/a3af68479376baaff4fa02cab8f40909f48ce772/Erdos143/RealConclusion.lean#L55).
 -/
-@[category research open, AMS 11]
-theorem erdos_143.parts.ii (A : Set ℝ) (h : WellSeparatedSet A) :
-    Summable fun (x : A) ↦ 1 / (x * Real.log x) := by
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/mapice/erdos-143-candidate-disproof/blob/a3af68479376baaff4fa02cab8f40909f48ce772/Erdos143/RealConclusion.lean#L55"]
+theorem erdos_143.parts.ii :
+    ¬ ∀ (A : Set ℝ), WellSeparatedSet A → Summable fun (x : A) ↦ 1 / (x * Real.log x) := by
   sorry
 
 /--
