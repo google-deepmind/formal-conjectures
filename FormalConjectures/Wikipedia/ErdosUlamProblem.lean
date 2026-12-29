@@ -29,6 +29,8 @@ public import FormalConjecturesUtil
 * [Ta14] Tao, T. (2014). "The Erdős–Ulam problem, varieties of general type, and the
   Bombieri–Lang conjecture." Blog post,
   [terrytao.wordpress.com](https://terrytao.wordpress.com/2014/12/20/the-erdos-ulam-problem-varieties-of-general-type-and-the-bombieri-lang-conjecture/)
+* [De26] A. Desai, *On Rational Distance Sets in Euclidean Space (Erdos Problem 212)*,
+  [arXiv:2612.20755](https://arxiv.org/abs/2612.20755).
 * [AE45] Anning, N. H. and Erdős, P. (1945). "Integral distances." *Bull. Amer. Math. Soc.* 51,
   pp. 598--600.
 -/
@@ -48,9 +50,12 @@ def PairwiseRationalDistances (S : Set (EuclideanSpace ℝ (Fin 2))) : Prop :=
 **The Erdős–Ulam problem (Ulam 1945).**
 
 Is there a dense subset of the plane whose points are at pairwise rational distances?
-Conjecturally, no such set exists. Solymosi and de Zeeuw [SdZ10] proved that if a
-rational-distance set has infinitely many points on a line or circle, all but finitely many
-points lie on that line or circle.
+
+In a preprint, Desai [De26, Corollary 1.3] reports a negative answer using OpenAI's
+announced proof of the strong Bombieri–Lang conjecture.
+
+Solymosi and de Zeeuw [SdZ10] proved that if a rational-distance set has infinitely
+many points on a line or circle, all but finitely many points lie on that line or circle.
 -/
 @[category research open, question, AMS 51 52]
 theorem erdos_ulam_problem :
