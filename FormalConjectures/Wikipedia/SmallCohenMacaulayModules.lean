@@ -38,13 +38,16 @@ conjectured the opposite, that there are complete local domains with no small Co
 module [Ho17]. Small Cohen-Macaulay modules are known to exist when $\dim R \le 2$, and when $R$
 is $\mathbb N$-graded over a perfect field of characteristic $p$ with an isolated
 non-Cohen-Macaulay point at the origin, a case first observed by Hartshorne and rediscovered by
-Peskine and Szpiro [Ho75b]. In dimension at least three the conjecture is open in every
-characteristic, although classes of examples keep being found there, such as three-dimensional
-$F$-pure complete local $\mathbb F_p$-algebras, due to Schoutens, and three-dimensional
-completions of $\mathbb N$-graded rings over a field of characteristic $p$, due to Hochster; both
-are listed, with references, in [ST23]. The analogous statement for
-algebras is false: Bhatt constructed complete local normal domains of characteristic $p$
-admitting no module-finite extension ring that is Cohen-Macaulay [Bh14].
+Peskine and Szpiro [Ho75b]. Until recently the conjecture was open in dimension at least three in
+every characteristic, although classes of examples keep being found there, such as
+three-dimensional $F$-pure complete local $\mathbb F_p$-algebras, due to Schoutens, and
+three-dimensional completions of $\mathbb N$-graded rings over a field of characteristic $p$, due
+to Hochster; both are listed, with references, in [ST23]. Counterexamples have since been
+reported, but not yet refereed: a September 2026 manuscript [OAI26, Theorem 1.1] and a November
+2026 preprint [AC26]; see the docstring of `exists_isSmallCohenMacaulay`. The conjecture is kept
+as open here. The analogous statement for algebras is false: Bhatt constructed complete local
+normal domains of characteristic $p$ admitting no module-finite extension ring that is
+Cohen-Macaulay [Bh14].
 
 Balanced big Cohen-Macaulay modules, by contrast, are now known to exist over every Noetherian
 local ring, by Hochster in equal characteristic and by André in mixed characteristic.
@@ -76,6 +79,13 @@ Systems of parameters and Cohen-Macaulay modules are defined in
   [arXiv:2203.10368](https://arxiv.org/abs/2203.10368)
 - [Bh14] B. Bhatt, *On the non-existence of small Cohen-Macaulay algebras*, J. Algebra 411
   (2014), 1-11. [arXiv:1207.5413](https://arxiv.org/abs/1207.5413)
+- [OAI26] OpenAI, *A Complete Local Domain without a Small Cohen-Macaulay Module*, manuscript,
+  September 23, 2026.
+  [PDF, pinned commit](https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/A-Complete-Local-Domain-Without-a-Small-Cohen-Macaulay-Module-September-23-2026/paper.pdf).
+  The accompanying [Lean formalization](https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/docs/195.md)
+  proves only the properties of the candidate ring, not the nonexistence of modules.
+- [AC26] C. Anghel, F. Chindea, *Geometric obstructions to lim Cohen-Macaulay sequences*,
+  preprint, November 2026. [arXiv:2611.41725](https://arxiv.org/abs/2611.41725)
 -/
 
 @[expose] public section
@@ -110,7 +120,20 @@ Hochster stated the conjecture for complete local domains [Ho17, Conjecture 2.1]
 are equivalent: for a minimal prime $P$ of $R$ with $\dim R/P = \dim R$, a small Cohen-Macaulay
 module over the complete local domain $R/P$ is one over $R$. In the 2000s Hochster conjectured
 the opposite, that some complete local domain has no small Cohen-Macaulay module
-[Ho17, Conjecture 2.2], so this statement may well be false.
+[Ho17, Conjecture 2.2].
+
+Two unrefereed sources report counterexamples:
+- [OAI26, Theorem 1.1] claims a three-dimensional complete Noetherian normal local domain
+  containing $\mathbb C$, with residue field $\mathbb C$, with no nonzero finitely generated
+  module of depth three. Its Lean formalization covers only these ring properties, not the
+  nonexistence of modules.
+- [AC26, Theorem 1.4(a)] gives, for every $D \ge 3$, a complete normal local domain of dimension
+  $D$ with residue field $\mathbb C$ and an isolated singularity that admits no lim
+  Cohen-Macaulay sequence. A small Cohen-Macaulay module would give a constant lim
+  Cohen-Macaulay sequence, so these rings have no small Cohen-Macaulay module either
+  [AC26, §5.2].
+
+Until these are established, the statement keeps its `research open` category.
 -/
 @[category research open, AMS 13]
 theorem exists_isSmallCohenMacaulay [IsAdicComplete (maximalIdeal R) R] :
