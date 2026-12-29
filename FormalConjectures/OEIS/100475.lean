@@ -82,6 +82,15 @@ theorem a_4 : a 4 = 11 := by
   simp [Nat.nth_prime_four_eq_eleven, reverseDigits]
   rfl
 
+/-- The first step where reversing the digits changes the prime, from $31$ to $13$. -/
+@[category test, AMS 11]
+theorem a_5 : a 5 = 13 := by
+  have hp : Nat.nth Nat.Prime 10 = 31 := Nat.nth_count (by decide : Nat.Prime 31)
+  rw [a_succ, a_4, ite_eq_right (by decide)]
+  change reverseDigits (Nat.nth Nat.Prime 10) = 13
+  rw [hp]
+  decide
+
 /-- Definition of the generalized sequence starting at x. -/
 noncomputable def aStartAt (x : ℕ) : ℕ → ℕ
   | 0 => x

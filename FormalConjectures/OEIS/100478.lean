@@ -84,6 +84,22 @@ theorem a_3 : a 3 = 1 := by rfl
 @[category test, AMS 11]
 theorem a_4 : a 4 = 1 := by rfl
 
+/-- The first terms computed by the recurrence after the five initial ones. -/
+@[category test, AMS 11]
+theorem a_5 : a 5 = 3 := by decide +kernel
+
+@[category test, AMS 11]
+theorem a_6 : a 6 = 4 := by decide +kernel
+
+@[category test, AMS 11]
+theorem a_7 : a 7 = 4 := by decide +kernel
+
+@[category test, AMS 11]
+theorem a_8 : a 8 = 6 := by decide +kernel
+
+@[category test, AMS 11]
+theorem a_9 : a 9 = 7 := by decide +kernel
+
 /--
 Starting with other values of $a(1)$, $a(2)$, $a(3)$, $a(4)$, $a(5)$ what behaviors are possible?
 Does the sequence always stick at a single integer after some point, or can it go into a loop,
