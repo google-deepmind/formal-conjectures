@@ -37,6 +37,7 @@ open Filter Real SimpleGraph
 namespace Erdos803
 
 open scoped Classical in
+set_option linter.style.formal_proof_palomar false in
 /--
 We call a graph $H$ $D$-balanced (or $D$-almost-regular) if the maximum degree of $H$ is at most
 $D$ times the minimum degree of $H$.
@@ -51,10 +52,10 @@ a $D$-balanced subgraph then $H$ has $\ll m\sqrt{\log m}+\log D$ many edges.
 
 See also [1077](https://www.erdosproblems.com/1077).
 -/
-@[category research solved, AMS 5, formal_proof using lean4 at
+@[category research solved, question, AMS 5, formal_proof using lean4 at
   "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos803.lean#L448"]
-theorem erdos_803 : answer(False) ↔
-    ∃ (D c : ℝ), 0 < c ∧ ∀ m ≥ 1, ∀ᶠ n : ℕ in atTop, ∀ G : SimpleGraph (Fin n),
+theorem erdos_803 :
+    ¬ ∃ (D c : ℝ), 0 < c ∧ ∀ m ≥ 1, ∀ᶠ n : ℕ in atTop, ∀ G : SimpleGraph (Fin n),
       (n : ℝ) * log n ≤ G.edgeSet.ncard →
         ∃ H : G.Subgraph, H.verts.ncard = m ∧ IsBalanced H.coe D ∧
           c * m * log m ≤ H.edgeSet.ncard := by
@@ -64,7 +65,8 @@ open scoped Classical in
 /-- Alon [Al08] proved that for every $D>1$ and large $n$ there is a graph $G$ with $n$ vertices
 and $\geq n\log n$ edges such that if $H$ is a $D$-balanced subgraph on $m$ vertices then $H$ has
 $\ll m\sqrt{\log m}+\log D$ many edges. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
 theorem erdos_803.variants.alon :
     ∃ C : ℝ, ∀ D : ℝ, 1 < D → ∀ᶠ n : ℕ in atTop, ∃ G : SimpleGraph (Fin n),
       (n : ℝ) * log n ≤ G.edgeSet.ncard ∧
@@ -76,7 +78,8 @@ open scoped Classical in
 /-- Janzer and Sudakov [JaSu23] have proved that, for any $k$, if $n$ is sufficiently large then
 any graph on $n$ vertices with at least $n\log n$ edges contains a $O(1)$-balanced subgraph on
 $m\geq k$ vertices with $\gg_k \frac{\sqrt{\log m}}{(\log\log m)^{3/2}}m$ many edges. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000080"]
 theorem erdos_803.variants.janzer_sudakov :
     ∃ D : ℝ, ∀ k : ℕ, ∃ c > 0, ∀ᶠ n : ℕ in atTop, ∀ G : SimpleGraph (Fin n),
       (n : ℝ) * log n ≤ G.edgeSet.ncard →

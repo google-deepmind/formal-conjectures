@@ -74,8 +74,8 @@ terms of $k$ only?
 This problem, which is known as Rado's boundedness conjecture, dates back to 1933 [Ra33]. It is
 open for all $k \geq 4$.
 -/
-@[category research open, AMS 5 11]
-theorem green_21 : answer(sorry) ↔ ∃ B : ℕ → ℕ, ∀ (k : ℕ) (a : Fin k → ℤ),
+@[category research open, question, AMS 5 11]
+theorem green_21 : ∃ B : ℕ → ℕ, ∀ (k : ℕ) (a : Fin k → ℤ),
     ¬ RadoCondition a → minColours a ≤ B k := by
   sorry
 
@@ -83,10 +83,13 @@ theorem green_21 : answer(sorry) ↔ ∃ B : ℕ → ℕ, ∀ (k : ℕ) (a : Fin
 The answer was shown to be affirmative for $k = 3$ by Fox and Kleitman [FoKl06], who showed that
 $c(a_1, a_2, a_3) \leq 24$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000031&version=1"]
 theorem green_21.variants.fox_kleitman (a : Fin 3 → ℤ) (ha : ¬ RadoCondition a) :
     minColours a ≤ 24 := by
   sorry
+
+def green_21.variants.fox_kleitman_sharp.answer : ℕ := sorry
 
 /--
 Green [Gr24] is not sure that the constant $24$ of [FoKl06] is sharp, and remarks that it might
@@ -95,9 +98,32 @@ be interesting to determine the sharp constant.
 The largest value of $c(a_1, a_2, a_3)$ is attained, since by `green_21.variants.fox_kleitman`
 the values form a non-empty set of naturals bounded above by $24$.
 -/
-@[category research open, AMS 5 11]
+@[category research open, question value, AMS 5 11]
 theorem green_21.variants.fox_kleitman_sharp :
-    IsGreatest {c | ∃ a : Fin 3 → ℤ, ¬ RadoCondition a ∧ minColours a = c} answer(sorry) := by
+    IsGreatest {c | ∃ a : Fin 3 → ℤ, ¬ RadoCondition a ∧ minColours a = c}
+      green_21.variants.fox_kleitman_sharp.answer := by
+  sorry
+
+/--
+Every homogeneous three-variable equation $a_1 x_1 + a_2 x_2 + a_3 x_3 = 0$ failing Rado's
+condition satisfies $c(a_1, a_2, a_3) \leq 12$, halving the $24$-colour bound of [FoKl06] in
+`green_21.variants.fox_kleitman`.
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000044&version=1"]
+theorem green_21.variants.twelve_colours (a : Fin 3 → ℤ) (ha : ¬ RadoCondition a) :
+    minColours a ≤ 12 := by
+  sorry
+
+/--
+The equation $x_1 + 14 x_2 - 2 x_3 = 0$ fails Rado's condition and satisfies
+$c(1, 14, -2) \geq 5$. Together with `green_21.variants.twelve_colours`, this narrows the
+sharp constant `green_21.variants.fox_kleitman_sharp.answer` to $[5, 12]$.
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000044&version=1"]
+theorem green_21.variants.lower_bound_five :
+    ¬ RadoCondition ![(1 : ℤ), 14, -2] ∧ 5 ≤ minColours ![(1 : ℤ), 14, -2] := by
   sorry
 
 /--
@@ -114,8 +140,8 @@ The point of the question is that the number of colours $f(k)$ must not depend o
 The arity $k$ is required to be positive, as in [FoKl06]: for $k = 0$ the empty tuple is a
 monochromatic solution with sum $0$ for every colouring, so no $f(0)$ could work.
 -/
-@[category research open, AMS 5 11]
-theorem green_21.variants.fox_kleitman_modular : answer(sorry) ↔ ∃ f : ℕ → ℕ,
+@[category research open, question, AMS 5 11]
+theorem green_21.variants.fox_kleitman_modular : ∃ f : ℕ → ℕ,
     ∀ (k p : ℕ), 0 < k → p.Prime → ∀ a : Fin k → ℤ,
       (∀ I : Finset (Fin k), (p : ℤ) ∣ ∑ i ∈ I, a i → I = ∅) →
       ∃ col : (ZMod p)ˣ → Fin (f k), ∀ x : Fin k → (ZMod p)ˣ,
@@ -144,11 +170,12 @@ $a_1x_1 + \cdots + a_kx_k = 0$ satisfy $x_i \equiv 0 \pmod{2^{r-d}}$ for all $i 
 Milićević remarks that, if true, this would imply the Rado boundedness conjecture by a
 compactness argument.
 -/
-@[category research open, AMS 5 11]
-theorem green_21.variants.milicevic : ∀ k : ℕ, ∃ K : ℕ, ∀ r : ℕ, 0 < r →
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000030&version=1"]
+theorem green_21.variants.milicevic : ¬ (∀ k : ℕ, ∃ K : ℕ, ∀ r : ℕ, 0 < r →
     ∀ a : Fin k → ZMod (2 ^ r), ∃ col : ZMod (2 ^ r) → Fin K,
       ∀ x : Fin k → ZMod (2 ^ r), (∀ i j, col (x i) = col (x j)) →
-        ∑ i, a i * x i = 0 → ∀ i, 2 ^ (r - maxDepth a) ∣ (x i).val := by
+        ∑ i, a i * x i = 0 → ∀ i, 2 ^ (r - maxDepth a) ∣ (x i).val) := by
   sorry
 
 /--

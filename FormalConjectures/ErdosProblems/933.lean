@@ -43,11 +43,10 @@ def l (n : ℕ) : ℕ := padicValNat 3 (n * (n + 1))
 If $n(n+1)=2^k3^lm$, where $(m,6)=1$, then is it true that
 $\limsup_{n\to \infty} \frac{2^k3^l}{n\log n}=\infty$?
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem erdos_933 :
-    answer(sorry) ↔
-      atTop.limsup (fun n : ℕ ↦
-        ((((2 ^ k n * 3 ^ l n : ℕ) : ℝ) / ((n : ℝ) * Real.log (n : ℝ))) : EReal)) = ⊤ := by
+    atTop.limsup (fun n : ℕ ↦
+      ((((2 ^ k n * 3 ^ l n : ℕ) : ℝ) / ((n : ℝ) * Real.log (n : ℝ))) : EReal)) = ⊤ := by
   sorry
 
 /--
@@ -75,14 +74,15 @@ theorem erdos_933.variants.lower_bound :
       ((Nat.pow_right_injective (a := 3) (by norm_num)).comp (add_left_injective 1))
   let m := 3 ^ (r + 1)
   have hk : k (2 ^ m) = m := by
-    rw [k, padicValNat.mul (by positivity) (by positivity), padicValNat.prime_pow,
-      padicValNat.eq_zero_of_not_dvd
+    rw [k, Nat.padicValNat_def, Nat.multiplicity_mul (by positivity) (by positivity),
+      Nat.multiplicity_prime_pow,
+      multiplicity_eq_zero_of_not_dvd
         ((Even.pow_of_ne_zero (by norm_num) (by positivity)).add_one).not_two_dvd_nat, add_zero]
   have hl : l (2 ^ m) = r + 2 := by
-    rw [l, padicValNat.mul (by positivity) (by positivity),
-      padicValNat_prime_prime_pow (p := 3) (q := 2) m (by norm_num), zero_add]
+    rw [l, Nat.padicValNat_def, Nat.multiplicity_mul (by positivity) (by positivity),
+      multiplicity_prime_prime_pow (p := 3) (q := 2) m (by norm_num), zero_add]
     rw [show 2 ^ m + 1 = 2 ^ m + 1 ^ m by simp,
-      padicValNat.pow_add_pow (p := 3) (x := 2) (y := 1) (by norm_num)
+      Nat.multiplicity_pow_add_pow (p := 3) (x := 2) (y := 1) (by norm_num)
         (by norm_num) (by norm_num) (by simpa [m] using (by norm_num : Odd 3).pow)]
     simp [m]
     lia

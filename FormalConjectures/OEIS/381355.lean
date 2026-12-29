@@ -54,7 +54,7 @@ noncomputable def series : PowerSeries ℤ := PowerSeries.mk f
 
 /-- The coefficients of $xF'(x)/F(x)$. -/
 noncomputable def a (n : ℕ) : ℤ :=
-  coeff n (X * derivative ℤ series * invOfUnit series 1)
+  coeff n (X * derivative series * invOfUnit series 1)
 
 @[category API, AMS 11]
 private lemma f_eq (n : ℕ) :
@@ -126,10 +126,10 @@ private lemma f_4 : f 4 = -5 := by
       have h1 : n ≠ 1 := by omega
       have h2 : n ≠ 2 := by omega
       have h3 : n ≠ 3 := by omega
-      simp [coeff_mk, hn, coeff_X_pow, h0, h1, h2, h3, coeff_X, coeff_ofNat_mul]
+      simp [coeff_mk, hn, coeff_X_pow, h0, h1, h2, h3, coeff_X]
   rw [f_eq]
   norm_num only [primeN, Nat.reduceSub, Nat.nth_prime_three_eq_seven, Nat.cast_ofNat,
-    show (4 : ℕ) ≠ 0 from by decide, show (4 : ℕ) ≠ 1 from by decide, if_false]
+    show (4 : ℕ) ≠ 0 from by decide, show (4 : ℕ) ≠ 1 from by decide, ite_false]
   rw [ht]
   ring_nf
   norm_num [map_add, coeff_mul, coeff_X_pow, coeff_X, coeff_ofNat, map_ofNat,
@@ -148,10 +148,10 @@ private lemma f_5 : f 5 = 13 := by
       have h2 : n ≠ 2 := by omega
       have h3 : n ≠ 3 := by omega
       have h4 : n ≠ 4 := by omega
-      simp [coeff_mk, hn, coeff_X_pow, h0, h1, h2, h3, h4, coeff_X, coeff_ofNat_mul]
+      simp [coeff_mk, hn, coeff_X_pow, h0, h1, h2, h3, h4, coeff_X]
   rw [f_eq]
   norm_num only [primeN, Nat.reduceSub, Nat.nth_prime_four_eq_eleven, Nat.cast_ofNat,
-    show (5 : ℕ) ≠ 0 from by decide, show (5 : ℕ) ≠ 1 from by decide, if_false]
+    show (5 : ℕ) ≠ 0 from by decide, show (5 : ℕ) ≠ 1 from by decide, ite_false]
   rw [ht]
   ring_nf
   norm_num [map_add, coeff_mul, coeff_X_pow, coeff_X, coeff_ofNat, map_ofNat,
@@ -223,6 +223,7 @@ theorem a_5 : a 5 = 121 := by
   rw [show 5 = 4 + 1 from rfl, a_succ]
   norm_num [Finset.sum_range_succ, inv_0, inv_1, inv_2, inv_3, inv_4, f_0, f_1, f_2, f_3, f_4, f_5]
 
+set_option linter.style.formal_proof_palomar false in
 /--
 "Conjecture: $a(n)$ is divisible by $\operatorname{prime}(n)$ for $n > 1$."
 - Paul D. Hanna, Mar 11 2025.
@@ -230,7 +231,9 @@ theorem a_5 : a 5 = 121 := by
 Proved and formalized in Lean by Wentao Li, with AI assistance; see [Li26].
 -/
 @[category research solved, AMS 11,
-  formal_proof using lean4 at "https://github.com/VictorLiwentao/lean-oeis-proofs/blob/0a23974e54b90afd1453ef02c27cf8f617bad940/LeanOeisProofs/NewProofs/A381355.lean#L380"]
+  formal_proof using lean4 at "https://github.com/VictorLiwentao/lean-oeis-proofs/blob/0a23974e54b90afd1453ef02c27cf8f617bad940/LeanOeisProofs/NewProofs/A381355.lean#L380",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000032"]
 theorem conjecture (n : ℕ) (hn : 1 < n) : (primeN n : ℤ) ∣ a n := by
   sorry
 

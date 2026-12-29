@@ -190,6 +190,43 @@ theorem hasMUBs_zero (d : ℕ) : HasMUBs d 0 := by
 theorem hasMUBs_one (d : ℕ) : HasMUBs d 1 := by
   exact ⟨fun _ => 1, fun {i j} hij => absurd (Subsingleton.elim i j) hij⟩
 
+open scoped Kronecker in
+/-- The product basis of two unitary bases, indexed in the product dimension. -/
+def tensorBasis {d e : ℕ} (U : UMat d) (V : UMat e) : UMat (d * e) :=
+  ⟨(U.val ⊗ₖ V.val).submatrix finProdFinEquiv.symm finProdFinEquiv.symm, by
+    have h := Matrix.kronecker_mem_unitary U.property V.property
+    change _ ∈ Matrix.unitaryGroup _ _ at h
+    rw [Matrix.mem_unitaryGroup_iff'] at h ⊢
+    rw [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_submatrix, Matrix.submatrix_mul_equiv]
+    simpa only [Matrix.star_eq_conjTranspose, Matrix.submatrix_one_equiv] using
+        congrArg (fun M => M.submatrix finProdFinEquiv.symm finProdFinEquiv.symm) h⟩
+
+open scoped Kronecker in
+/-- Tensoring two unbiased pairs gives an unbiased pair in the product dimension. -/
+@[category API, AMS 5 15 81 94]
+lemma IsUnbiased.tensorBasis {d e : ℕ} {U U' : UMat d} {V V' : UMat e}
+    (hU : IsUnbiased U U') (hV : IsUnbiased V V') :
+    IsUnbiased (tensorBasis U V) (tensorBasis U' V') := by
+  intro i j
+  let f := (finProdFinEquiv : Fin d × Fin e ≃ Fin (d * e)).symm
+  change ‖(star ((U.val ⊗ₖ V.val).submatrix f f) *
+      (U'.val ⊗ₖ V'.val).submatrix f f) i j‖ ^ 2 = (↑(d * e) : ℝ)⁻¹
+  rw [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_submatrix, Matrix.submatrix_mul_equiv,
+    Matrix.conjTranspose_kronecker, ← Matrix.mul_kronecker_mul]
+  simp only [Matrix.submatrix_apply, Matrix.kroneckerMap_apply, norm_mul, mul_pow, Nat.cast_mul,
+    mul_inv_rev]
+  rw [← Matrix.star_eq_conjTranspose, ← Matrix.star_eq_conjTranspose]
+  exact (congrArg₂ (· * ·) (hU _ _) (hV _ _)).trans (mul_comm _ _)
+
+/-- Equally large mutually unbiased families in two dimensions give a family of the
+same size in the product dimension. -/
+@[category API, AMS 5 15 81 94]
+theorem HasMUBs.mul {d e k : ℕ} (hd : HasMUBs d k) (he : HasMUBs e k) :
+    HasMUBs (d * e) k := by
+  obtain ⟨B, hB⟩ := hd
+  obtain ⟨C, hC⟩ := he
+  exact ⟨fun i => tensorBasis (B i) (C i), fun {i j} hij => (hB hij).tensorBasis (hC hij)⟩
+
 namespace Qubit
 
 /-- A convenient phase with squared norm $1/2$. Using $\omega = (1+i)/2$ avoids square roots. -/
@@ -526,6 +563,7 @@ end Qubit
 theorem mutuallyUnbiasedBases_dim2 : IsMaxMUBCount 2 3 := by
   simpa using Qubit.qubit_maximal
 
+set_option linter.style.formal_proof_palomar false in
 /-- Known general bounds in dimension $6$: the maximal number of mutually unbiased bases
 satisfies $3 \le \mu(6) \le 7$. -/
 @[category research solved, AMS 5 15 81 94,
@@ -534,58 +572,125 @@ theorem mutuallyUnbiasedBases_dim6_bounds :
     HasMUBs 6 3 ∧ ∀ m : ℕ, HasMUBs 6 m → m ≤ 7 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- The upper bound $\mu(6) \le 5$: every family of mutually unbiased bases in $\mathbb{C}^6$
 has at most five members. This was proved by an internal OpenAI model in September 2026
 [OAI26a]; see the linked Lean proof. That proof represents each basis as an `OrthonormalBasis`
-of `EuclideanSpace ℂ (Fin 6)`, which corresponds to the columns of a unitary matrix here. -/
+of `EuclideanSpace ℂ (Fin 6)`, which corresponds to the columns of a unitary matrix here; see
+`mutuallyUnbiasedBases_dim6_upper_five_of_orthonormalBasis`. -/
 @[category research solved, AMS 5 15 81 94, formal_proof using lean4 at
   "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Analysis/MutuallyUnbiased/Main.lean#L22"]
 theorem mutuallyUnbiasedBases_dim6_bounds.variants.upper_five :
     ∀ m : ℕ, HasMUBs 6 m → m ≤ 5 := by
   sorry
 
+/-- The bound $\mu(6) \le 5$ in the form proved in [OAI26a]: a family of orthonormal bases of
+`EuclideanSpace ℂ (Fin 6)`, in which any two vectors from different bases have an inner product
+of squared norm $1 / 6$, has at most five members. This is the second part of the linked
+theorem, with OpenAI's `Attainable` and `IsMUBFamily` unfolded. -/
+@[category research solved, AMS 5 15 81 94]
+theorem mutuallyUnbiasedBases_dim6_bounds.variants.upper_five_orthonormalBasis :
+    ∀ n : ℕ, (∃ B : Fin n → OrthonormalBasis (Fin 6) ℂ (EuclideanSpace ℂ (Fin 6)),
+      ∀ r s, r ≠ s → ∀ i j, Complex.normSq (inner ℂ (B r i) (B s j)) = (1 : ℝ) / 6) →
+      n ≤ 5 := by
+  sorry
+
+/-- The `i`-th column of a unitary matrix, as a vector of `EuclideanSpace ℂ (Fin d)`. -/
+def unitaryCol {d : ℕ} (U : UMat d) (i : Fin d) : EuclideanSpace ℂ (Fin d) :=
+  WithLp.toLp 2 fun k => (U : Matrix (Fin d) (Fin d) ℂ) k i
+
+/-- The inner products of the columns of two unitary matrices are the entries of their
+relative unitary. -/
+@[category API, AMS 5 15 81 94]
+lemma inner_unitaryCol {d : ℕ} (U V : UMat d) (i j : Fin d) :
+    inner ℂ (unitaryCol U i) (unitaryCol V j) = relativeUnitary U V i j := by
+  simp [unitaryCol, relativeUnitary, PiLp.inner_apply, Matrix.mul_apply, mul_comm]
+
+/-- The columns of a unitary matrix are orthonormal. -/
+@[category API, AMS 5 15 81 94]
+lemma orthonormal_unitaryCol {d : ℕ} (U : UMat d) : Orthonormal ℂ (unitaryCol U) := by
+  rw [orthonormal_iff_ite]
+  intro i j
+  rw [inner_unitaryCol, relativeUnitary, Matrix.mem_unitaryGroup_iff'.mp U.2, Matrix.one_apply]
+
+/-- The columns of a unitary matrix, as an orthonormal basis of `EuclideanSpace ℂ (Fin d)`. -/
+def unitaryOrthonormalBasis {d : ℕ} (U : UMat d) :
+    OrthonormalBasis (Fin d) ℂ (EuclideanSpace ℂ (Fin d)) :=
+  (basisOfLinearIndependentOfCardEqFinrank' (unitaryCol U)
+    (orthonormal_unitaryCol U).linearIndependent (by simp)).toOrthonormalBasis
+    (by simpa using orthonormal_unitaryCol U)
+
+@[category API, AMS 5 15 81 94]
+lemma coe_unitaryOrthonormalBasis {d : ℕ} (U : UMat d) :
+    ⇑(unitaryOrthonormalBasis U) = unitaryCol U := by
+  simp [unitaryOrthonormalBasis]
+
+/-- The form of the bound proved in [OAI26a] implies
+`mutuallyUnbiasedBases_dim6_bounds.variants.upper_five`. -/
+@[category test, AMS 5 15 81 94]
+theorem mutuallyUnbiasedBases_dim6_upper_five_of_orthonormalBasis
+    (h : type_of% mutuallyUnbiasedBases_dim6_bounds.variants.upper_five_orthonormalBasis) :
+    type_of% mutuallyUnbiasedBases_dim6_bounds.variants.upper_five := by
+  rintro m ⟨B, hB⟩
+  refine h m ⟨fun r => unitaryOrthonormalBasis (B r), fun r s hrs i j => ?_⟩
+  simp only [coe_unitaryOrthonormalBasis, inner_unitaryCol, Complex.normSq_eq_norm_sq]
+  rw [hB hrs i j]
+  norm_num
+
 /- ## Open problems -/
+
+def mutuallyUnbiasedBases_dim6.answer : ℕ := sorry
 
 /-- Special case in dimension $6$: determine the maximal number of mutually unbiased
 orthonormal bases in $\mathbb{C}^6$. -/
-@[category research open, AMS 5 15 81 94]
+@[category research open, question value, AMS 5 15 81 94]
 theorem mutuallyUnbiasedBases_dim6 :
-    IsMaxMUBCount 6 (answer(sorry)) := by
+    IsMaxMUBCount 6 (mutuallyUnbiasedBases_dim6.answer) := by
   sorry
+
+def mutuallyUnbiasedBases_dim10.answer : ℕ := sorry
 
 /-- Special case in dimension $10$ (not a prime power): determine the maximal number of
 mutually unbiased orthonormal bases in $\mathbb{C}^{10}$. -/
-@[category research open, AMS 5 15 81 94]
+@[category research open, question value, AMS 5 15 81 94]
 theorem mutuallyUnbiasedBases_dim10 :
-    IsMaxMUBCount 10 (answer(sorry)) := by
+    IsMaxMUBCount 10 (mutuallyUnbiasedBases_dim10.answer) := by
   sorry
+
+def mutuallyUnbiasedBases_dim12.answer : ℕ := sorry
 
 /-- Special case in dimension $12$ (not a prime power): determine the maximal number of
 mutually unbiased orthonormal bases in $\mathbb{C}^{12}$. -/
-@[category research open, AMS 5 15 81 94]
+@[category research open, question value, AMS 5 15 81 94]
 theorem mutuallyUnbiasedBases_dim12 :
-    IsMaxMUBCount 12 (answer(sorry)) := by
+    IsMaxMUBCount 12 (mutuallyUnbiasedBases_dim12.answer) := by
   sorry
+
+def mutuallyUnbiasedBases_dim14.answer : ℕ := sorry
 
 /-- Special case in dimension $14$ (not a prime power): determine the maximal number of
 mutually unbiased orthonormal bases in $\mathbb{C}^{14}$. -/
-@[category research open, AMS 5 15 81 94]
+@[category research open, question value, AMS 5 15 81 94]
 theorem mutuallyUnbiasedBases_dim14 :
-    IsMaxMUBCount 14 (answer(sorry)) := by
+    IsMaxMUBCount 14 (mutuallyUnbiasedBases_dim14.answer) := by
   sorry
+
+def mutuallyUnbiasedBases_dim15.answer : ℕ := sorry
 
 /-- Special case in dimension $15$ (not a prime power): determine the maximal number of
 mutually unbiased orthonormal bases in $\mathbb{C}^{15}$. -/
-@[category research open, AMS 5 15 81 94]
+@[category research open, question value, AMS 5 15 81 94]
 theorem mutuallyUnbiasedBases_dim15 :
-    IsMaxMUBCount 15 (answer(sorry)) := by
+    IsMaxMUBCount 15 (mutuallyUnbiasedBases_dim15.answer) := by
   sorry
+
+def mutuallyUnbiasedBases.answer : ℕ → ℕ := sorry
 
 /-- Open Quantum Problem 13: determine the maximal number of mutually unbiased orthonormal
 bases in $\mathbb{C}^d$ for $d \ge 2$. -/
-@[category research open, AMS 5 15 81 94]
+@[category research open, question value, AMS 5 15 81 94]
 theorem mutuallyUnbiasedBases (d : ℕ) (hd : 2 ≤ d) :
-    IsMaxMUBCount d ((answer(sorry) : ℕ → ℕ) d) := by
+    IsMaxMUBCount d (mutuallyUnbiasedBases.answer d) := by
   sorry
 
 end OpenQuantumProblem13

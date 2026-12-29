@@ -96,7 +96,8 @@ theorem erdos_131.variants.pham_zakharov :
   sorry
 
 /-- Erdős, Lev, Rauzy, Sándor and Sárközy [ELRSS99] proved $F(N) < 3 N^{1/2} + 1$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000011"]
 theorem erdos_131.variants.elrss (N : ℕ) : (F N : ℝ) < 3 * Real.sqrt N + 1 := by
   sorry
 
@@ -108,12 +109,10 @@ $F(N) > N^{1/2 - o(1)}$?
 The answer is no, by the bound of Pham and Zakharov [PhZa24]
 (`erdos_131.variants.pham_zakharov`).
 -/
-@[category research solved, AMS 11]
-theorem erdos_131 : answer(False) ↔
-    ∃ f : ℕ → ℝ, Tendsto f atTop (𝓝 0) ∧
+@[category research solved, question, AMS 11]
+theorem erdos_131 :
+    ¬ ∃ f : ℕ → ℝ, Tendsto f atTop (𝓝 0) ∧
       ∀ᶠ N : ℕ in atTop, (N : ℝ) ^ ((1 : ℝ) / 2 - f N) < (F N : ℝ) := by
-  change False ↔ _
-  refine ⟨False.elim, ?_⟩
   rintro ⟨f, hf, hlow⟩
   obtain ⟨g, hg, hup⟩ := erdos_131.variants.pham_zakharov
   have hf' : ∀ᶠ N : ℕ in atTop, f N < 1 / 8 := hf.eventually (gt_mem_nhds (by norm_num))
