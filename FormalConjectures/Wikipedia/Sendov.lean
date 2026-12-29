@@ -52,13 +52,16 @@ def Nat.SatisfiesSendovConjecture (n : ℕ) : Prop :=
   ∀ (f : ℂ[X]), f.IsSendov → f.natDegree = n →
     ∀ z, z ∈ f.rootSet ℂ → Metric.infDist z (f.derivative.rootSet ℂ) ≤ 1
 
+set_option linter.style.formal_proof_palomar false in
 /-- **Sendov's conjecture** states that for a polynomial
 $$f(z)=(z-r_{1})\cdots (z-r_{n}),\qquad (n\geq 2)$$
 with all roots $r_1, ..., r_n$ inside the closed unit disk $|z| ≤ 1$, each of the $n$ roots is at a
 distance no more than $1$ from at least one critical point. -/
 @[category research solved, AMS 12 30 52,
   formal_proof using lean4 at
-    "https://github.com/teorth/sendov/blob/1ddea92d89f951a0a7cbbffa6c267cf7e6640b1d/Sendov/Conjecture.lean#L156-L167"]
+    "https://github.com/teorth/sendov/blob/1ddea92d89f951a0a7cbbffa6c267cf7e6640b1d/Sendov/Conjecture.lean#L156-L167",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-13-000001"]
 theorem sendov_conjecture (n : ℕ) (hn : 2 ≤ n) : n.SatisfiesSendovConjecture := by
   sorry
 
@@ -69,7 +72,8 @@ distance no more than $1$ from at least one critical point.
 
 It has been shown that Sendov's conjecture holds when the degree $n$ is at most $8$.
 -/
-@[category research solved, AMS 12 30 52]
+@[category research solved, AMS 12 30 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-13-000001"]
 theorem sendov_conjecture.variants.le_eight (n : ℕ) (hn : n ∈ Set.Icc 2 8) :
     n.SatisfiesSendovConjecture := by
   sorry
@@ -81,7 +85,8 @@ distance no more than $1$ from at least one critical point.
 
 It has been shown that Sendov's conjecture holds for polynomials of sufficiently large degree.
 -/
-@[category research solved, AMS 12 30 52]
+@[category research solved, AMS 12 30 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-13-000001"]
 theorem sendov_conjecture.variants.eventually_true :
     ∀ᶠ (n : ℕ) in Filter.atTop, n.SatisfiesSendovConjecture := by
   sorry

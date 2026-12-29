@@ -66,9 +66,9 @@ Let $h(n)$ be such that any $n$ points in $\mathbb{R}^2$, with no three on a lin
 and no four on a circle, determine at least $h(n)$ distinct distances. Does
 $h(n)/n\to \infty$?
 -/
-@[category research open, AMS 52]
+@[category research open, question, AMS 52]
 theorem erdos_98 :
-    answer(sorry) ↔ Tendsto (fun n : ℕ ↦ ((h n : ℝ) / (n : ℝ))) atTop atTop := by
+    Tendsto (fun n : ℕ ↦ ((h n : ℝ) / (n : ℝ))) atTop atTop := by
   sorry
 
 /--
@@ -76,7 +76,9 @@ Erdős could not even prove $h(n)\geq n$. Pach has shown $h(n) < n^{\log_2 3}$.
 Erdős, Füredi, and Pach [EFPR93] have improved this to
 $h(n) < n\exp(c\sqrt{\log n})$ for some constant $c>0$.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000230&version=1"]
 theorem erdos_98.variants.upper_bound :
     ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       (h n : ℝ) < (n : ℝ) * Real.exp (c * Real.sqrt (Real.log (n : ℝ))) := by

@@ -23,8 +23,9 @@ public import FormalConjecturesUtil
 Write $F(N)$ for the largest Sidon subset of $[N]$.
 Improve, at least for infinitely many $N$, the bounds $N^{1/2} + O(1) \le F(N) \le N^{1/2} + N^{1/4} + O(1)$.
 
-Note: the upper bound was improved to $N^{1/2} + 0.98183 N^{1/4} + O(1)$ in [CHO25], and then to
-$N^{1/2} + 0.94349\ldots N^{1/4} + O(1)$ in [HZ26].
+Note: the upper bound was improved to $N^{1/2} + 0.98183 N^{1/4} + O(1)$ in [CHO25], to
+$N^{1/2} + 0.94349\ldots N^{1/4} + O(1)$ in [HZ26], and to the closed-form bound
+$N^{1/2} + \frac{2\sqrt{2}}{3} N^{1/4} + \frac{4}{9}$ for all $N \ge 10^7$ in [Palomar].
 
 Related to Erdős Problem 30.
 
@@ -47,6 +48,8 @@ Related to Erdős Problem 30.
 - [BS85] Babai, László, and Vera T. Sós. "Sidon sets in groups and induced subgraphs of Cayley
   graphs." European Journal of Combinatorics 6.2 (1985): 101-114.
   [doi:10.1016/S0195-6698(85)80001-9](https://doi.org/10.1016/S0195-6698%2885%2980001-9)
+- [Palomar] [PALOMAR-2026-12-05-000029](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000029&version=1),
+  *Exact Closed-Form Upper Bound for Finite Sidon Sets (Ben Green's Open Problem #31)* (2026).
 -/
 
 @[expose] public section
@@ -58,46 +61,69 @@ open Filter
 /-- Let $F(N)$ be the largest Sidon subset of $[N]$. -/
 noncomputable def F (N : ℕ) : ℝ := Finset.maxSidonSubsetCard (Finset.Icc 1 N)
 
+def green_31.lower.answer : ℕ → ℝ := sorry
+
 /-- Can we improve the lower bound $N^{1/2} + O(1)$, at least for infinitely many $N$? -/
-@[category research open, AMS 5 11]
+@[category research open, question value, AMS 5 11]
 theorem green_31.lower :
-    let ans := (answer(sorry) : ℕ → ℝ)
-    Filter.Tendsto (fun N ↦ ans N - Real.sqrt (N : ℝ)) atTop atTop ∧ -- Break the O(1) barrier
-    ∃ᶠ N in atTop, ans N ≤ F N := by
+    -- Break the O(1) barrier
+    Filter.Tendsto (fun N ↦ green_31.lower.answer N - Real.sqrt (N : ℝ)) atTop atTop ∧
+    ∃ᶠ N in atTop, green_31.lower.answer N ≤ F N := by
   sorry
 
+def green_31.variants.lower_eventually.answer : ℕ → ℝ := sorry
+
 /-- Can we improve the lower bound $N^{1/2} + O(1)$, for all sufficiently large $N$? -/
-@[category research open, AMS 5 11]
+@[category research open, question value, AMS 5 11]
 theorem green_31.variants.lower_eventually :
-    let ans := (answer(sorry) : ℕ → ℝ)
-    Filter.Tendsto (fun N ↦ ans N - Real.sqrt (N : ℝ)) atTop atTop ∧ -- Break the O(1) barrier
-    ∀ᶠ N in atTop, ans N ≤ F N := by
+    -- Break the O(1) barrier
+    Filter.Tendsto (fun N ↦ green_31.variants.lower_eventually.answer N - Real.sqrt (N : ℝ)) atTop
+      atTop ∧
+    ∀ᶠ N in atTop, green_31.variants.lower_eventually.answer N ≤ F N := by
   sorry
+
+noncomputable def green_31.upper.answer : ℕ → ℝ :=
+  fun N ↦ Real.sqrt (N : ℝ) + (2 * Real.sqrt 2 / 3) * (N : ℝ) ^ (4⁻¹ : ℝ) + 4 / 9
 
 /--
 Can we improve the upper bound $N^{1/2} + 0.94349 N^{1/4} + O(1)$ [HZ26], at least for infinitely
 many $N$?
+
+Yes [Palomar]: for every integer $N \ge 10^7$,
+$F(N) \le N^{1/2} + \frac{2\sqrt{2}}{3} N^{1/4} + \frac{4}{9}$ with
+$\frac{2\sqrt{2}}{3} = \sqrt{8/9} \approx 0.942809 < 0.94349$.
 -/
-@[category research open, AMS 5 11]
+@[category research solved, question value, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000029&version=1"]
 theorem green_31.upper :
-    let ans := (answer(sorry) : ℕ → ℝ)
-    (∃ᶠ N in atTop, F N ≤ ans N) ∧
-    ∃ c < (0.94349 : ℝ), ∃ C : ℝ, ∀ᶠ N in atTop, ans N - Real.sqrt (N : ℝ) ≤ c * (N : ℝ) ^ (4⁻¹ : ℝ) + C := by
+    (∃ᶠ N in atTop, F N ≤ green_31.upper.answer N) ∧
+    ∃ c < (0.94349 : ℝ), ∃ C : ℝ, ∀ᶠ N in atTop, green_31.upper.answer N - Real.sqrt (N : ℝ) ≤ c *
+      (N : ℝ) ^ (4⁻¹ : ℝ) + C := by
   sorry
+
+noncomputable def green_31.variants.upper_eventually.answer : ℕ → ℝ :=
+  fun N ↦ Real.sqrt (N : ℝ) + (2 * Real.sqrt 2 / 3) * (N : ℝ) ^ (4⁻¹ : ℝ) + 4 / 9
 
 /--
 Can we improve the upper bound $N^{1/2} + 0.94349 N^{1/4} + O(1)$ [HZ26], for all sufficiently
 large $N$?
+
+Yes [Palomar]: for every integer $N \ge 10^7$,
+$F(N) \le N^{1/2} + \frac{2\sqrt{2}}{3} N^{1/4} + \frac{4}{9}$ with
+$\frac{2\sqrt{2}}{3} = \sqrt{8/9} \approx 0.942809 < 0.94349$.
 -/
-@[category research open, AMS 5 11]
+@[category research solved, question value, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000029&version=1"]
 theorem green_31.variants.upper_eventually :
-    let ans := (answer(sorry) : ℕ → ℝ)
-    (∀ᶠ N in atTop, F N ≤ ans N) ∧
-    ∃ c < (0.94349 : ℝ), ∃ C : ℝ, ∀ᶠ N in atTop, ans N - Real.sqrt (N : ℝ) ≤ c * (N : ℝ) ^ (4⁻¹ : ℝ) + C := by
+    (∀ᶠ N in atTop, F N ≤ green_31.variants.upper_eventually.answer N) ∧
+    ∃ c < (0.94349 : ℝ), ∃ C : ℝ, ∀ᶠ N in atTop, green_31.variants.upper_eventually.answer N -
+      Real.sqrt (N : ℝ) ≤ c * (N : ℝ) ^ (4⁻¹ : ℝ) + C := by
   sorry
 
 /-- [Li69] proved $F(n) \le n^{1/2} + n^{1/4} + O(1)$. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000051"]
 theorem green_31.variants.upper_li69 :
     ∃ C : ℝ, ∀ᶠ N in atTop, F N ≤ Real.sqrt (N : ℝ) + (N : ℝ) ^ (4⁻¹ : ℝ) + C := by
   sorry
@@ -130,8 +156,8 @@ theorem green_31.variants.upper_hz26 :
 It is not known whether or not there exists a Sidon subset of $\mathbb{Z}/p\mathbb{Z}$ of size
 $(1 + o(1))\sqrt{p}$, for all $p$ [Gr24].
 -/
-@[category research open, AMS 5 11]
-theorem green_31.variants.zmod_p : answer(sorry) ↔
+@[category research open, question, AMS 5 11]
+theorem green_31.variants.zmod_p :
     ∃ S : (n : ℕ) → Finset (ZMod n),
     ∃ o : ℕ → ℝ,
       (o =o[atTop] fun _ : ℕ ↦ (1 : ℝ)) ∧
@@ -200,8 +226,8 @@ $a + a = b + b$ with $a \ne b$, and the answer is trivially negative: a Sidon su
 of exponent $2$ then has at most one element. We use the definition of Babai and Sós [BS85]
 instead, see `IsGroupSidon`.
 -/
-@[category research open, AMS 5 11]
-theorem green_31.variants.abelian : answer(sorry) ↔
+@[category research open, question, AMS 5 11]
+theorem green_31.variants.abelian :
     ∀ (G : Type) [AddCommGroup G] [Fintype G],
       ∃ S : Finset G, IsGroupSidon (S : Set G) ∧
         0.01 * Real.sqrt (Fintype.card G) ≤ S.card := by
@@ -220,8 +246,8 @@ def IsBinarySidon {n : ℕ} (S : Set (𝔽₂ n)) : Prop :=
 Another very nice old problem is whether there is a Sidon subset of $\{0, 1\}^n$ of size $N^{0.51}$,
 where $N = 2^n$ [Gr24].
 -/
-@[category research open, AMS 5 11]
-theorem green_31.variants.sidon_01n : answer(sorry) ↔
+@[category research open, question, AMS 5 11]
+theorem green_31.variants.sidon_01n :
     ∃ S : (n : ℕ) → Finset (𝔽₂ n),
       (∀ n, IsBinarySidon (S n : Set (𝔽₂ n))) ∧
       ∀ᶠ n in atTop, ((2 : ℝ) ^ n) ^ (0.51 : ℝ) ≤ (S n).card := by

@@ -56,7 +56,7 @@ theorem a_1 : a 1 = 0 := by rfl
 theorem a_2 : a 2 = 1 := by
   unfold a
   have h2 : ¬ 2 ≤ 1 := by decide
-  rw [if_neg h2]
+  rw [ite_eq_right h2]
   have h_icc : Finset.Icc 2 2 = {2} := by decide
   rw [h_icc, Finset.sum_singleton]
   unfold primeGap
@@ -71,7 +71,7 @@ theorem a_2 : a 2 = 1 := by
 theorem a_3 : a 3 = 1 := by
   unfold a
   have h3 : ¬ 3 ≤ 1 := by decide
-  rw [if_neg h3]
+  rw [ite_eq_right h3]
   have h_icc : Finset.Icc 2 3 = {2, 3} := by decide
   rw [h_icc, Finset.sum_pair (by decide)]
   unfold primeGap
@@ -84,32 +84,32 @@ theorem a_3 : a 3 = 1 := by
 
 /--
 Is the score $a(n) > 0$ for some $n > 250000$?-/
-@[category research open, AMS 11]
-theorem conjecture1 : answer(sorry) ↔ ∃ n > 250000, a n > 0 := by
+@[category research open, question, AMS 11]
+theorem conjecture1 : ∃ n > 250000, a n > 0 := by
   sorry
 
 /--
 Is the score $a(n)$ bounded from below?-/
-@[category research open, AMS 11]
-theorem conjecture2 : answer(sorry) ↔ ∃ B : ℤ, ∀ n : ℕ, B ≤ a n := by
+@[category research open, question, AMS 11]
+theorem conjecture2 : ∃ B : ℤ, ∀ n : ℕ, B ≤ a n := by
   sorry
 
 /--
 Is the score $a(n)$ bounded from above?-/
-@[category research open, AMS 11]
-theorem conjecture3 : answer(sorry) ↔ ∃ B : ℤ, ∀ n : ℕ, a n ≤ B := by
+@[category research open, question, AMS 11]
+theorem conjecture3 : ∃ B : ℤ, ∀ n : ℕ, a n ≤ B := by
   sorry
 
 /--
 Is the score $a(n) > 0$ for infinitely many values of $n$?-/
-@[category research open, AMS 11]
-theorem conjecture4 : answer(sorry) ↔ Set.Infinite {n : ℕ | a n > 0} := by
+@[category research open, question, AMS 11]
+theorem conjecture4 : Set.Infinite {n : ℕ | a n > 0} := by
   sorry
 
 /--
 Is the score $a(n) < 0$ for infinitely many values of $n$?-/
-@[category research open, AMS 11]
-theorem conjecture5 : answer(sorry) ↔ Set.Infinite {n : ℕ | a n < 0} := by
+@[category research open, question, AMS 11]
+theorem conjecture5 : Set.Infinite {n : ℕ | a n < 0} := by
   sorry
 
 end OeisA92243
