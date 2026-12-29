@@ -155,8 +155,9 @@ theorem abc.variants.baker_explicit_fails_at_one_one_two :
   linarith
 
 /--
-**Stewart–Yu bound** [StYu01]: the $abc$ conjecture is known in an exponential form. There is an
-absolute constant `K` such that for all coprime positive integers `a`, `b` with `a + b = c`,
+**Stewart–Yu bound** [StYu01, Theorem 1]: the $abc$ conjecture is known in an exponential form.
+There is an absolute constant `K` such that for all coprime positive integers `a`, `b`
+with `a + b = c`,
 $$\log c < K \cdot \operatorname{rad}(abc)^{1/3} (\log \operatorname{rad}(abc))^3.$$
 The $abc$ conjecture predicts a bound of the form $\log c < (1 + \varepsilon) \log
 \operatorname{rad}(abc) + O_\varepsilon(1)$.
@@ -165,8 +166,8 @@ Baker [Ba04, §2] quotes this bound as
 $\log \max(|a|, |b|, |c|) \ll N^{1/3} (\log N)^3$ with an absolute implied constant, and credits
 it to Stewart and Yu. Waldschmidt [Wa15, Theorem 1] states it as
 $\log c \le \kappa R^{1/3} (\log R)^3$ for $abc$ triples, with $R = \operatorname{rad}(abc)$
-and an absolute $\kappa$, citing [StYu01]. The Duke paper itself is not openly available, so we
-have not read it. Here the inequality is strict, which is equivalent for an unspecified $K$.
+and an absolute $\kappa$, citing [StYu01]. Here the inequality is strict, which is equivalent
+for an unspecified $K$.
 -/
 @[category research solved, AMS 11]
 theorem abc.variants.stewart_yu : ∃ K : ℝ, 0 < K ∧
