@@ -31,8 +31,8 @@ Yuan Si,
 
 namespace Arxiv.«2612.37543»
 
-/-- The forbidden configuration consists of a strict inclusion and a set
-incomparable with both members of that inclusion. -/
+/-- A legal family contains neither $\varnothing$ nor $[n]$. It has no three members
+$A, B, C$ with $A \subsetneq B$ and $C$ incomparable with both $A$ and $B$. -/
 def Legal {n : ℕ} (F : Finset (Finset (Fin n))) : Prop :=
   ∅ ∉ F ∧ Finset.univ ∉ F ∧
     ¬ ∃ A ∈ F, ∃ B ∈ F, ∃ C ∈ F, A ⊂ B ∧
@@ -43,7 +43,9 @@ theorem forbidden : ¬ Legal ({{0}, {0, 1}, {2}} : Finset (Finset (Fin 4))) := b
   intro h
   exact h.2.2 ⟨{0}, by decide, {0, 1}, by decide, {2}, by decide, by decide⟩
 
-/-- Conjecture 1.5 gives the exact maximum, including attainment. -/
+/-- Conjecture 1.5. For $n \ge 4$, every legal family $\mathcal{F}$ has Lubell weight
+$\lambda_n(\mathcal{F}) = \sum_{A \in \mathcal{F}} \binom{n}{|A|}^{-1}$
+at most $1 + \binom{n}{2}^{-1}$, and some legal family attains this bound. -/
 @[category research open, AMS 5]
 theorem strong_lubell (n : ℕ) (hn : 4 ≤ n) :
     IsGreatest {w : ℚ | ∃ F : Finset (Finset (Fin n)), Legal F ∧
