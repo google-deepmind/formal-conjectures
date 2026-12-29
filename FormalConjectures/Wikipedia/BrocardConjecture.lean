@@ -44,10 +44,14 @@ theorem brocard_conjecture (n : ℕ) (hn : 1 ≤ n) :
   sorry
 
 /--
-Ferreira proved that Brocard's conjecture is true for sufficiently large n.
+Brocard's conjecture holds for all sufficiently large $n$: between the squares of the $n$-th and
+$(n + 1)$-th primes, there are at least four prime numbers.
+
+Ferreira claimed this in arXiv:2307.08725v4, but Proposition 2.18 fails at $\lambda = 1/2$, so
+the asymptotic statement remains open.
 -/
-@[category research solved, AMS 11]
-theorem brocard_conjecture.ferreira_large_n : ∀ᶠ n in atTop,
+@[category research open, AMS 11]
+theorem brocard_conjecture.large_n : ∀ᶠ n in atTop,
     letI prev := n.nth Nat.Prime;
     letI next := (n+1).nth Nat.Prime;
     4 ≤ ((Ioo (prev^2) (next^2)).filter Nat.Prime).card := by

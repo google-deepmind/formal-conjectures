@@ -41,10 +41,33 @@ F(N + k) \leq F(N) + 1
 $$
 for all sufficiently large $N$?
 -/
-@[category research open, AMS 5]
-theorem erdos_155 : answer(sorry) ↔ ∀ k ≥ 1, ∀ᶠ N in atTop, F (N + k) ≤ F N + 1 := by
+@[category research open, question, AMS 5]
+theorem erdos_155 : ∀ k ≥ 1, ∀ᶠ N in atTop, F (N + k) ≤ F N + 1 := by
   sorry
 
--- TODO: This may even hold with $k \approx ε * N ^ (1 / 2)$.
+/--
+This may even hold with $k\approx \epsilon N^{1/2}$.
+
+Is there a fixed $\epsilon > 0$ such that, for all sufficiently large $N$,
+$F(N+k)\leq F(N)+1$ for every integer $1\leq k\leq\epsilon\sqrt N$?
+-/
+@[category research open, question, AMS 5]
+theorem erdos_155.variants.sqrt_increment :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ᶠ N : ℕ in atTop,
+      ∀ k : ℕ, 1 ≤ k → (k : ℝ) ≤ ε * Real.sqrt N → F (N + k) ≤ F N + 1 := by
+  sorry
+
+/-- A uniform square-root increment bound implies the bound for every fixed $k$. -/
+@[category API, AMS 5]
+theorem fixed_increment_of_sqrt_increment
+    (ε : ℝ) (hε : 0 < ε)
+    (h : ∀ᶠ N : ℕ in atTop,
+      ∀ k : ℕ, 1 ≤ k → (k : ℝ) ≤ ε * Real.sqrt N → F (N + k) ≤ F N + 1) :
+    ∀ k ≥ 1, ∀ᶠ N in atTop, F (N + k) ≤ F N + 1 := by
+  intro k hk
+  have hlim : Tendsto (fun N : ℕ ↦ ε * Real.sqrt N) atTop atTop :=
+    Tendsto.const_mul_atTop hε (Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop)
+  filter_upwards [h, hlim.eventually_ge_atTop (k : ℝ)] with N hN hkN
+  exact hN k hk hkN
 
 end Erdos155

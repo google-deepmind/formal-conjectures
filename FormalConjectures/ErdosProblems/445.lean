@@ -49,16 +49,17 @@ $n\geq 0$, there exist $a,b\in(n,n+p^c)$ such that $ab\equiv 1\pmod{p}$?
 
 This is discussed in this MathOverflow question [MathOverflow].
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem erdos_445 :
-    answer(sorry) ↔ ∀ c : ℝ, c > 1 / 2 →
+    ∀ c : ℝ, c > 1 / 2 →
       ∀ᶠ p : ℕ in atTop, p.Prime → ∀ n : ℕ, Erdos445Prop c p n := by
   sorry
 
 /--
 Heilbronn (unpublished) proved this for $c$ sufficiently close to $1$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000040"]
 theorem erdos_445.variants.heilbronn :
     ∃ c₀ < 1, ∀ c : ℝ, c > c₀ →
       ∀ᶠ p : ℕ in atTop, p.Prime → ∀ n : ℕ, Erdos445Prop c p n := by

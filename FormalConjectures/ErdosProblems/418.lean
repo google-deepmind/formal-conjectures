@@ -38,10 +38,9 @@ public import FormalConjecturesUtil
 
 @[expose] public section
 
-open scoped ArithmeticFunction.sigma
-
 namespace Erdos418
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Are there infinitely many integers not of the form $n - \phi(n)$?
 
@@ -54,8 +53,8 @@ This is discussed in problem B36 of Guy's collection [Gu04].
 
 This was formalized in Lean by Alexeev using Aristotle.
 -/
-@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/main/src/v4.24.0/ErdosProblems/Erdos418.lean"]
-theorem erdos_418 : answer(True) ↔ { (n - n.totient : ℕ) | n }ᶜ.Infinite := by
+@[category research solved, question, AMS 11, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/main/src/v4.24.0/ErdosProblems/Erdos418.lean"]
+theorem erdos_418 : { (n - n.totient : ℕ) | n }ᶜ.Infinite := by
   sorry
 
 /--
@@ -117,16 +116,18 @@ set of nonaliquots has lower density at least $1/48$, Chen and Zhao [ChZh11] imp
 $0.06$, and it is not known whether the natural density of the nonaliquots exists (Pollack and
 Pomerance [PoPo16] give a heuristic predicting its value).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000013"]
 theorem erdos_418.variants.sigma :
-    0 < { (σ 1 n - n : ℕ) | n }ᶜ.lowerDensity := by
+    0 < {n : ℕ | n.IsUntouchable}.lowerDensity := by
   sorry
 
 /--
 A solution to erdos_418 was shown by Browkin and Schinzel [BrSc95] by showing that any integer of
 the form $2^(k + 1)\cdot 509203$ is not of the form $n - \phi(n)$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000071"]
 theorem erdos_418.variants.soln :
     { 2 ^ (k + 1) * 509203 | k } ⊆ { (n - n.totient : ℕ) | n }ᶜ := by
   sorry
@@ -134,9 +135,9 @@ theorem erdos_418.variants.soln :
 /--
 It is open whether the set of non-cototients has positive (lower) density.
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem erdos_418.variants.density :
-    answer(sorry) ↔ 0 < { (n - n.totient : ℕ) | n }ᶜ.lowerDensity := by
+    0 < { (n - n.totient : ℕ) | n }ᶜ.lowerDensity := by
   sorry
 
 end Erdos418

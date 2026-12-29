@@ -74,8 +74,8 @@ forbidden intersection size of 1.
 countably infinite set is in bijection with `ℕ`, the two formulations are equivalent, but
 working over an arbitrary ground type makes the statement apply immediately to, e.g.,
 almost-disjoint families of countable subsets of an uncountable space. -/
-@[category research open, AMS 3 5]
-theorem erdos_602 : answer(sorry) ↔
+@[category research open, question, AMS 3 5]
+theorem erdos_602 :
     ∀ {α : Type*} {I : Type*} (A : I → Set α),
       (∀ i, (A i).Countable ∧ (A i).Infinite) →
       (∀ i j, i ≠ j → (A i ∩ A j).Finite) →
@@ -95,14 +95,12 @@ particular satisfies `|A_i ∩ A_j| ≠ 1`), then Property B holds trivially.
 `a_i` and `b_i`. We can define a colouring that assigns colour 0 to `a_i` and colour 1
 to `b_i` for each `i` (using disjointness, these choices don't conflict), and extend
 arbitrarily elsewhere. Then no `A_i` is monochromatic. -/
-@[category research solved, AMS 3 5]
-theorem erdos_602.variants.disjoint : answer(True) ↔
+@[category research solved, question, AMS 3 5]
+theorem erdos_602.variants.disjoint :
     ∀ {α : Type*} {I : Type*} (A : I → Set α),
       (∀ i, (A i).Infinite) →
       (∀ i j, i ≠ j → Disjoint (A i) (A j)) →
       HasPropertyB I A := by
-  show True ↔ _
-  simp only [true_iff]
   intro α I A hInfinite hDisjoint
   -- For each i, pick two distinct elements a_fn i, b_fn i ∈ A i.
   have ha_b : ∀ i, ∃ a b : α, a ∈ A i ∧ b ∈ A i ∧ a ≠ b := by
@@ -135,13 +133,13 @@ theorem erdos_602.variants.disjoint : answer(True) ↔
   -- f (a_fn i) = 0: ¬ ∃ j, a_fn i = b_fn j.
   have hfa : f (a_fn i) = 0 := by
     simp only [f]
-    rw [if_neg]
+    rw [ite_eq_right]
     rintro ⟨j, hj⟩
     exact key i j hj
   -- f (b_fn i) = 1: witnessed by i itself.
   have hfb : f (b_fn i) = 1 := by
     simp only [f]
-    rw [if_pos ⟨i, rfl⟩]
+    rw [ite_eq_left ⟨i, rfl⟩]
   -- hMono says f is constant on A i, but f (a_fn i) = 0 ≠ 1 = f (b_fn i).
   have hne := hMono (a_fn i) (ha_mem i) (b_fn i) (hb_mem i)
   rw [hfa, hfb] at hne
@@ -154,14 +152,40 @@ If the index set is countable, the answer is yes, and the intersection
 condition is unnecessary. This is Bernstein's Lemma:
 every countable system of infinite sets has Property B.
 -/
-@[category research solved, AMS 3 5]
-theorem erdos_602.variants.countable_index : answer(True) ↔
+@[category textbook, AMS 3 5]
+theorem erdos_602.variants.countable_index :
     ∀ {α : Type*} (A : ℕ → Set α),
       (∀ i, (A i).Countable ∧ (A i).Infinite) →
       (∀ i j, i ≠ j → (A i ∩ A j).Finite) →
       (∀ i j, i ≠ j → Set.ncard (A i ∩ A j) ≠ 1) →
       HasPropertyB ℕ A := by
-  sorry
+  classical
+  intro α A hA _ _
+  have hfresh (n : ℕ) (s : Finset α) : ∃ x ∈ A (n / 2), x ∉ s :=
+    ((hA (n / 2)).2.sdiff s.finite_toSet).nonempty
+  choose pick hmem hnew using hfresh
+  let used : ℕ → Finset α :=
+    Nat.rec (motive := fun _ => Finset α) ∅ fun n s => insert (pick n s) s
+  let x (n : ℕ) := pick n (used n)
+  have hmono : Monotone used := monotone_nat_of_le_succ fun n =>
+    Finset.subset_insert (x n) (used n)
+  have hne {m n : ℕ} (hmn : m < n) : x m ≠ x n := by
+    intro heq
+    have hm : x m ∈ used (m + 1) := Finset.mem_insert_self (x m) (used m)
+    have hn : x m ∈ used n := hmono (Nat.succ_le_of_lt hmn) hm
+    rw [heq] at hn
+    exact hnew n (used n) hn
+  refine ⟨fun z => if ∃ j, x (2 * j) = z then 0 else 1, fun i h => ?_⟩
+  have he : ∃ j, x (2 * j) = x (2 * i) := ⟨i, rfl⟩
+  have ho : ¬ ∃ j, x (2 * j) = x (2 * i + 1) := by
+    rintro ⟨j, hj⟩
+    rcases lt_or_gt_of_ne (show 2 * j ≠ 2 * i + 1 by omega) with hlt | hgt
+    · exact hne hlt hj
+    · exact hne hgt hj.symm
+  have hx (n : ℕ) (e : n / 2 = i) : x n ∈ A i := e ▸ hmem n (used n)
+  apply (show (0 : Fin 2) ≠ 1 by decide)
+  simpa only [ite_eq_left he, ite_eq_right ho] using
+    h _ (hx (2 * i) (by omega)) _ (hx (2 * i + 1) (by omega))
 
 /--
 **Intersections of size ≥ 2 suffice.**
@@ -241,15 +265,13 @@ If the family consists of exactly two countably infinite sets `A₀` and `A₁` 
 - If `|A₀ ∩ A₁| ≥ 2`: the intersection contains two distinct points `x` and `y`.
   Assign `x` colour 0 and `y` colour 1. Both `A₀` and `A₁` contain `x` and `y`,
   so neither is monochromatic. -/
-@[category research solved, AMS 3 5]
-theorem erdos_602.variants.two_sets : answer(True) ↔
+@[category research solved, question, AMS 3 5]
+theorem erdos_602.variants.two_sets :
     ∀ {α : Type*} (A : Fin 2 → Set α),
       (∀ i, (A i).Infinite) →
       (A 0 ∩ A 1).Finite →
       Set.ncard (A 0 ∩ A 1) ≠ 1 →
       HasPropertyB (Fin 2) A := by
-  show True ↔ _
-  simp only [true_iff]
   intro α A hInfinite hFin hNcard
   classical
   -- Case split: intersection empty or size ≥ 2.
@@ -375,14 +397,14 @@ example :
     · exact ⟨(Set.countable_univ).mono (Set.subset_univ _), odds_infinite⟩
   · intro i j hij
     fin_cases i <;> fin_cases j
-    all_goals first | exact absurd rfl hij | skip
+    all_goals try exact absurd rfl hij
     · show ({n : ℕ | Even n} ∩ {n | Odd n}).Finite
       rw [evens_inter_odds_empty]; exact Set.finite_empty
     · show ({n : ℕ | Odd n} ∩ {n | Even n}).Finite
       rw [Set.inter_comm, evens_inter_odds_empty]; exact Set.finite_empty
   · intro i j hij
     fin_cases i <;> fin_cases j
-    all_goals first | exact absurd rfl hij | skip
+    all_goals try exact absurd rfl hij
     · show Set.ncard ({n : ℕ | Even n} ∩ {n | Odd n}) ≠ 1
       rw [evens_inter_odds_empty, Set.ncard_empty]; decide
     · show Set.ncard ({n : ℕ | Odd n} ∩ {n | Even n}) ≠ 1

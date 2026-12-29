@@ -116,7 +116,7 @@ theorem S_le_B (x : ℝ) : S x ≤ B x := singleton_count_le _
 @[category API, AMS 11]
 theorem powerful_bad_of_one_lt {n : ℕ} (hn : 1 < n) (h : Powerful n) :
     BadNumber n :=
-  ⟨hn, h.2 _ (Nat.mem_primeFactors.mpr ⟨Nat.prime_maxPrimeFac_of_one_lt n hn,
+  ⟨hn, h.2 _ (Nat.mem_primeFactors.mpr ⟨Nat.prime_maxPrimeFac_of_one_lt hn,
     Nat.maxPrimeFac_dvd, by omega⟩)⟩
 
 @[category API, AMS 11]
@@ -357,7 +357,7 @@ theorem maxPrimeFac_eq_max_sup {n : ℕ} (hn : 0 < n) :
   · subst n
     simp
   have hn' : 1 < n := by omega
-  have hp := Nat.prime_maxPrimeFac_of_one_lt n hn'
+  have hp := Nat.prime_maxPrimeFac_of_one_lt hn'
   apply le_antisymm
   · exact (Finset.le_sup (f := id) (Nat.mem_primeFactors.mpr
       ⟨hp, Nat.maxPrimeFac_dvd, hn.ne'⟩)).trans (le_max_right _ _)

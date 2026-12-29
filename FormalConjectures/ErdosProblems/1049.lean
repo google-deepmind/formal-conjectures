@@ -39,16 +39,17 @@ $\tau(n)$ counts the divisors of $n$?
 
 A conjecture of Chowla.
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem erdos_1049 :
-    answer(sorry) ↔ ∀ t : ℚ, t > 1 → Irrational (∑' n : ℕ+, 1 / ((t : ℝ) ^ (n : ℕ) - 1)) := by
+    ∀ t : ℚ, t > 1 → Irrational (∑' n : ℕ+, 1 / ((t : ℝ) ^ (n : ℕ) - 1)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős [Er48] proved that this is true if $t\geq 2$ is an integer.
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/wcook04/plectis-erdos/blob/b9f1eb80aa11bbf66fb1df88804502b8c9c27d8e/research/adapters/FormalConjecturesAdapter.lean#L96-L107"]
+  "https://github.com/wcook04/plectis-erdos-lean/blob/c4eab2571b4692ee9c08d3ec138176f7fbfa09a9/verification/FCMergedIntegerAdapters/research/adapters/FormalConjecturesAdapter.lean#L96-L107"]
 theorem erdos_1049.variants.geq_2_integer :
      ∀ t : ℤ, t ≥ 2 → Irrational (∑' n : ℕ+, 1 / ((t : ℝ) ^ (n : ℕ) - 1)) := by
   sorry
@@ -148,8 +149,8 @@ private lemma lambert_divergent (t : ℝ) (ht : |t| ≤ 1) :
     symm; apply tsum_eq_zero_of_not_summable
     apply key _ 1 (by norm_num)
     convert Set.infinite_univ (α := ℕ+)
-    ext n
-    simp only [one_pow, div_one, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
+    rename_i n
+    simp only [one_pow, div_one, Set.mem_eq_mem, Set.mem_univ, iff_true]
     rw [abs_of_nonneg (by positivity)]; exact hcard_pos n
   -- Case t = 0: RHS terms are τ(n)/0 = 0 by Lean's convention, so RHS sum = 0.
   -- LHS terms are 1/(0 - 1) = -1, so LHS is non-summable.
@@ -161,8 +162,8 @@ private lemma lambert_divergent (t : ℝ) (ht : |t| ≤ 1) :
     apply tsum_eq_zero_of_not_summable
     apply key _ 1 (by norm_num)
     convert Set.infinite_univ (α := ℕ+)
-    ext n
-    simp only [zero_pow n.pos.ne', zero_sub, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
+    rename_i n
+    simp only [zero_pow n.pos.ne', zero_sub, Set.mem_eq_mem, Set.mem_univ, iff_true]
     norm_num
   -- Case t = -1: alternating signs make `1/(t^n - 1)` vanish at even n but
   -- equal -1/2 at odd n. The set of odd `n ∈ ℕ+` is infinite, which is enough
@@ -186,8 +187,8 @@ private lemma lambert_divergent (t : ℝ) (ht : |t| ≤ 1) :
     have hR : ¬ Summable (fun n : ℕ+ => ((n : ℕ).divisors.card : ℝ) / ((-1 : ℝ) ^ (n : ℕ))) := by
       apply key _ 1 (by norm_num)
       convert Set.infinite_univ (α := ℕ+)
-      ext n
-      simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
+      rename_i n
+      simp only [Set.mem_eq_mem, Set.mem_univ, iff_true]
       -- |(-1)^n| = 1, so |τ(n) / (-1)^n| = τ(n) ≥ 1.
       rw [abs_div, abs_pow, abs_neg, abs_one, one_pow, div_one]
       rw [abs_of_nonneg (by positivity)]
@@ -219,8 +220,8 @@ private lemma lambert_divergent (t : ℝ) (ht : |t| ≤ 1) :
     have hL : ¬ Summable (fun n : ℕ+ => 1 / (t ^ (n : ℕ) - 1)) := by
       apply key _ (1/2) (by norm_num)
       convert Set.infinite_univ (α := ℕ+)
-      ext n
-      simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
+      rename_i n
+      simp only [Set.mem_eq_mem, Set.mem_univ, iff_true]
       have hden_bound : |t ^ (n : ℕ) - 1| ≤ 2 := by
         calc |t ^ (n : ℕ) - 1| ≤ |t ^ (n : ℕ)| + |(1 : ℝ)| := abs_sub _ _
           _ ≤ 1 + 1 := by have := hbound n; rw [abs_one]; linarith
@@ -232,8 +233,8 @@ private lemma lambert_divergent (t : ℝ) (ht : |t| ≤ 1) :
     have hR : ¬ Summable (fun n : ℕ+ => ((n : ℕ).divisors.card : ℝ) / (t ^ (n : ℕ))) := by
       apply key _ 1 (by norm_num)
       convert Set.infinite_univ (α := ℕ+)
-      ext n
-      simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
+      rename_i n
+      simp only [Set.mem_eq_mem, Set.mem_univ, iff_true]
       rw [abs_div, le_div_iff₀ (abs_pos.mpr (htn_ne_zero n))]
       rw [abs_of_nonneg (by positivity : (0:ℝ) ≤ ((n : ℕ).divisors.card : ℝ))]
       have := hbound n

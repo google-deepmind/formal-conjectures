@@ -73,13 +73,18 @@ Danilov proved that one cannot replace the exponent $1/2$ with larger number.
 In other words, for any $\delta > 0$, there is no positive constant $C$ such that
 $|y^2 - x^3| > C |x| ^ {1/2 + \delta}$ for all integers $x, y$ with $y^2 \ne x^3$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000154"]
 theorem danilov (δ : ℝ) (h : δ > 0) : ¬ HallConjectureExp (2⁻¹ + δ) := by sorry
 
 /--
 Weak form of Hall's conjecture: relax the exponent from $1/2$ to $1/2 - \varepsilon$.
+
+The weak form holds: Høystad gave a Lean proof, registered as
+[PALOMAR-2026-12-19-000152](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000152).
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000152"]
 theorem weak_hall_conjecture (ε : ℝ) (hε : ε > 0) : HallConjectureExp (2⁻¹ - ε) := by
   sorry
 

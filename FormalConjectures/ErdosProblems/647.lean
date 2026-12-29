@@ -33,8 +33,8 @@ open Filter ArithmeticFunction.sigma
 $$
   \max_{m < n}(m + \tau(m)) \leq n + 2?
 $$ -/
-@[category research open, AMS 11]
-theorem erdos_647 : answer(sorry) ↔ ∃ n > 24, ⨆ m : Fin n, m + σ 0 m ≤ n + 2 := by
+@[category research open, question, AMS 11]
+theorem erdos_647 : ∃ n > 24, ⨆ m : Fin n, m + σ 0 m ≤ n + 2 := by
   sorry
 
 /-- This is true for $n = 24$. -/
@@ -42,14 +42,34 @@ theorem erdos_647 : answer(sorry) ↔ ∃ n > 24, ⨆ m : Fin n, m + σ 0 m ≤ 
 theorem erdos_647.variants.twenty_four : ⨆ m : Fin 24, (m : ℕ) + σ 0 m ≤ 26 := by
   exact ciSup_le <| by decide
 
+/-- The bound fails at $n=360$: the term for $m=352$ is $352+\tau(352)=364>362$. -/
+@[category test, AMS 11]
+theorem supremum_bound_fails_at_360 :
+    ¬ ((⨆ m : Fin 360, (m : ℕ) + σ 0 m) ≤ 362) := by
+  intro h
+  have hle : ∀ m : ℕ, m < 360 → m + m.divisors.card ≤ 362 := fun m hm ↦ by
+    simpa [ArithmeticFunction.sigma_zero_apply] using
+      (le_ciSup (Finite.bddAbove_range _) (⟨m, hm⟩ : Fin 360)).trans h
+  let D : Finset ℕ := {1, 2, 4, 8, 11, 16, 22, 32, 44, 88, 176, 352}
+  have hD : D ⊆ (352 : ℕ).divisors := by
+    intro d hd
+    simp only [D, Finset.mem_insert, Finset.mem_singleton] at hd
+    rw [Nat.mem_divisors]
+    rcases hd with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      norm_num
+  have hc : D.card = 12 := by decide
+  have hbound := (Nat.add_le_add_left (Finset.card_le_card hD) 352).trans (hle 352 (by decide))
+  rw [hc] at hbound
+  exact (by decide : ¬ 352 + 12 ≤ (362 : ℕ)) hbound
+
 /-- Erdős says 'it is extremely doubtful' that there are infinitely many such $n$, and in
 fact suggests that
 $$
   lim_{n\to\infty} \max_{m < n}(\tau(m) + m − n) = \infty.
 $$ -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem erdos_647.variants.lim :
-    answer(sorry) ↔ atTop.Tendsto (fun n ↦ ⨆ m : Fin n, σ 0 m + m - n) atTop := by
+    atTop.Tendsto (fun n ↦ ⨆ m : Fin n, σ 0 m + m - n) atTop := by
   sorry
 
 /-- Erdős says it 'seems certain' that for every $k$ there are infinitely many $n$
@@ -57,9 +77,9 @@ for which
 $$
   \max_{n−k < m < n}(m + \tau(m)) ≤ n + 2.
 $$ -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem erdos_647.variants.infinite :
-    answer(sorry) ↔ ∀ k, { n | ⨆ m : Set.Ioo (n - k) n, ↑m + σ 0 m ≤ n + 2 }.Infinite := by
+    ∀ k, { n | ⨆ m : Set.Ioo (n - k) n, ↑m + σ 0 m ≤ n + 2 }.Infinite := by
   sorry
 
 end Erdos647

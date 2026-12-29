@@ -15,6 +15,7 @@ limitations under the License.
 -/
 module
 
+public import FormalConjectures.OEIS.«109908»
 public import FormalConjecturesUtil
 
 /-!
@@ -53,6 +54,28 @@ theorem a_4 : a 4 = 2 := by decide
 
 @[category test, AMS 11]
 theorem a_5 : a 5 = 2 := by decide
+
+/-- The largest prime is positive exactly when the set of represented primes is nonempty. -/
+@[category API, AMS 11]
+theorem a_pos_iff_a109908_pos (n : ℕ) : 0 < a n ↔ 0 < OeisA109908.a n := by
+  have hsets : ((Finset.Ico 1 n).image (fun k => k * (n - k) - 1)).filter Nat.Prime =
+      ((Finset.Icc 1 (n / 2)).image (fun k => k * (n - k) - 1)).filter Nat.Prime := by
+    ext p
+    simp only [Finset.mem_filter, Finset.mem_image, Finset.mem_Ico, Finset.mem_Icc]
+    constructor
+    · rintro ⟨⟨k, ⟨hk, hkn⟩, rfl⟩, hp⟩
+      by_cases h : k ≤ n / 2
+      · exact ⟨⟨k, ⟨hk, h⟩, rfl⟩, hp⟩
+      · have hsub : n - (n - k) = k := by omega
+        exact ⟨⟨n - k, ⟨by omega, by omega⟩, by rw [hsub, mul_comm]⟩, hp⟩
+    · rintro ⟨⟨k, ⟨hk, hkn⟩, rfl⟩, hp⟩
+      exact ⟨⟨k, ⟨hk, by omega⟩, rfl⟩, hp⟩
+  rw [a, OeisA109908.a, hsets, Finset.card_pos, Finset.lt_sup_iff]
+  constructor
+  · rintro ⟨p, hp⟩
+    exact ⟨p, hp, (Finset.mem_filter.mp hp).2.pos⟩
+  · rintro ⟨p, hp, _⟩
+    exact ⟨p, hp⟩
 
 /--
 Conjecture: $a(n) > 0$ for $n > 3$.

@@ -67,7 +67,7 @@ def unitSquare : Set (ℝ × ℝ) :=
   { p | 0 ≤ p.1 ∧ p.1 ≤ 1 ∧ 0 ≤ p.2 ∧ p.2 ≤ 1 }
 
 /-- Converts a rectangle to a set in `ℝ × ℝ`. -/
-def Rectangle.toSet (r : Rectangle) : Set (ℝ × ℝ) :=
+noncomputable def Rectangle.toSet (r : Rectangle) : Set (ℝ × ℝ) :=
   rigidMotion r.start r.rotation '' (scale r.width r.height '' unitSquare)
 
 /-- The standard Lebesgue measure on `ℝ²`. -/
@@ -142,23 +142,24 @@ def Configuration.IsPacking (c : Configuration) : Prop :=
   Pairwise fun m n ↦ interior (c.rect m).toSet ∩ interior (c.rect n).toSet = ∅
 
 /-- Can a unit square be covered by rectangles of width `1 / (n + 1)` and height `1 / (n + 2)`? -/
-@[category research open, AMS 51]
+@[category research open, question, AMS 51]
 theorem rectangles_cover_unit_square :
-    answer(sorry) ↔ ∃ c : Configuration, ∀ p ∈ unitSquare, ∃ n, p ∈ (c.rect n).toSet := by
+    ∃ c : Configuration, ∀ p ∈ unitSquare, ∃ n, p ∈ (c.rect n).toSet := by
   sorry
 
 /-- Equivalently, can a unit square be packed with rectangles of width `1 / (n + 1)` and height
 `1 / (n + 2)`? -/
-@[category research open, AMS 51]
+@[category research open, question, AMS 51]
 theorem rectangles_pack_unit_square :
-    answer(sorry) ↔ ∃ c : Configuration, (∀ n, (c.rect n).toSet ⊆ unitSquare) ∧ c.IsPacking := by
+    ∃ c : Configuration, (∀ n, (c.rect n).toSet ⊆ unitSquare) ∧ c.IsPacking := by
   sorry
 
 /-- It is known that packing the rectangles into a square of side length `133/132` is possible.
 
 Reference: https://www.sciencedirect.com/science/article/pii/0097316594901163
 -/
-@[category research solved, AMS 51]
+@[category research solved, AMS 51, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000005"]
 theorem rectangles_pack_square_133_div_132 :
     (∃ c : Configuration,
       (∀ n, (c.rect n).toSet ⊆ Rectangle.toSet ⟨133/132, 133/132, (0, 0), 0⟩) ∧
@@ -169,7 +170,8 @@ theorem rectangles_pack_square_133_div_132 :
 
 Reference: https://www.sciencedirect.com/science/article/pii/S0167506008706009
 -/
-@[category research solved, AMS 51]
+@[category research solved, AMS 51, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000005"]
 theorem rectangles_pack_square_501_div_500 :
     (∃ c : Configuration,
       (∀ n, (c.rect n).toSet ⊆ Rectangle.toSet ⟨501/500, 501/500, (0, 0), 0⟩) ∧
