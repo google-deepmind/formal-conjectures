@@ -68,8 +68,10 @@ theorem erdos_292.variants.martin :
       fun x ↦ Real.log (Real.log x) / Real.log x := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Straus observed that $A$ is closed under multiplication. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/nanqi1982/formal-conjectures/blob/4b09e89b0667a66a3c72907314cae5c4357f2ab0/FormalConjectures/ErdosProblems/292.lean#L89"]
 theorem erdos_292.variants.mul : ∀ m ∈ A, ∀ n ∈ A, m * n ∈ A := by
   rintro m ⟨S, hS, hm, hsumS⟩ n ⟨T, hT, hn, hsumT⟩
   have hmpos : 0 < m := (Finset.mem_Icc.mp (hS hm)).1
@@ -107,16 +109,20 @@ theorem erdos_292.variants.mul : ∀ m ∈ A, ∀ n ∈ A, m * n ∈ A := by
     · intro a _ b _ hab
       exact Nat.eq_of_mul_eq_mul_left hmpos hab
 
+set_option linter.style.formal_proof_palomar false in
 /-- $A$ does not contain any prime power. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/nanqi1982/formal-conjectures/blob/4b09e89b0667a66a3c72907314cae5c4357f2ab0/FormalConjectures/ErdosProblems/292.lean#L132"]
 theorem erdos_292.variants.prime_pow : ∀ n ∈ A, ¬ IsPrimePow n := by
   rintro n ⟨S, hS, hn, hsum⟩ hpow
   obtain ⟨p, k, hp, hk, rfl⟩ := (isPrimePow_nat_iff n).mp hpow
   exact EgyptianFraction.sum_reciprocals_ne_one_of_max_prime_pow S hp hk
     (fun a ha ↦ Finset.mem_Icc.mp (hS ha)) hn hsum
 
+set_option linter.style.formal_proof_palomar false in
 /-- van Doorn observed that if $n\in A$ (with $n>1$) then $2n\in A$ also. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/nanqi1982/formal-conjectures/blob/4b09e89b0667a66a3c72907314cae5c4357f2ab0/FormalConjectures/ErdosProblems/292.lean#L181"]
 theorem erdos_292.variants.two_mul : ∀ n ∈ A, 1 < n → 2 * n ∈ A := by
   rintro n ⟨S, hS, hn, hsum⟩ hn1
   have hpos : ∀ m ∈ S, 0 < m := fun m hm => (Finset.mem_Icc.mp (hS hm)).1
