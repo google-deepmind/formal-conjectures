@@ -60,18 +60,16 @@ def IsCubic [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
 **Tait's conjecture (1884), refuted.** Every 3-connected planar cubic graph has a
 Hamiltonian cycle.
 
-This is stated as a `research solved` result because it is **false**: Tutte (1946)
-gave a counterexample. The statement is phrased so that its falsity is the content
-(the `answer` is `False`).
+This is stated as a `research solved` result in negated form because the conjecture is
+**false**: Tutte (1946) gave a counterexample (see `variants.tutte_counterexample`).
 -/
 @[category research solved, AMS 5]
 theorem tait_conjecture :
-    answer(False) ↔
-      ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],
-        G.Connected → (3 : ℕ) < n →
-        (∀ s : Finset (Fin n), s.card = 2 → (G.induce ((s : Set (Fin n))ᶜ)).Connected) →
-        IsCubic G → IsPlanar G →
-        ∃ (v : Fin n) (p : G.Walk v v), p.IsHamiltonianCycle := by
+    ¬ ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],
+      G.Connected → (3 : ℕ) < n →
+      (∀ s : Finset (Fin n), s.card = 2 → (G.induce ((s : Set (Fin n))ᶜ)).Connected) →
+      IsCubic G → IsPlanar G →
+      ∃ (v : Fin n) (p : G.Walk v v), p.IsHamiltonianCycle := by
   sorry
 
 namespace variants
