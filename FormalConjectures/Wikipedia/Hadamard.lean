@@ -196,11 +196,13 @@ theorem isHadamard_H12 : IsHadamard H12 := by
   rw [← Real.sqrt_sq_eq_abs, hd]
   norm_num
 
+set_option linter.style.formal_proof_palomar false in
 /--
 For all $k ≤ 166$, it is known there that there is a Hadamard matrix of size $4 * k$.
 So `hadamardConstant` is at least $668$.
 -/
-@[category research solved, AMS 15]
+@[category research solved, AMS 15, formal_proof using lean4 at
+  "https://github.com/lefttosolve2/open-math-agents/blob/de3fa1681c657994363041b7cb8841b8288b7a61/proofs/Hadamard.HadamardConjecture.variants.first_cases.lean#L1206"]
 theorem HadamardConjecture.variants.first_cases : 668 ≤ hadamardConstant := by
   sorry
 
