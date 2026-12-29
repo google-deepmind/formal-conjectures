@@ -77,12 +77,6 @@ Also known as a "convex-independent set". -/
 def ConvexIndep (S : Set ℝ²) : Prop :=
   ∀ a ∈ S, a ∉ convexHull ℝ (S \ {a})
 
-/-- Two points `p q` of a set `S` are *visible* in `S` if the open segment between
-them contains no other point of `S`. This is the edge relation of the *visibility
-graph* of `S`. -/
-def Visible (S : Set ℝ²) (p q : ℝ²) : Prop :=
-  ∀ r ∈ S, r ≠ p → r ≠ q → r ∉ openSegment ℝ p q
-
 /-- The set `P` contains a convex `n`-gon.
 See also `IsConvexPolygon`. -/
 def HasConvexNGon (n : ℕ) (P : Set ℝ²) : Prop :=

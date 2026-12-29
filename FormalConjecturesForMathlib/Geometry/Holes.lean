@@ -39,8 +39,6 @@ common hyperplane, encoded by requiring every `(d + 1)`-subset to be affinely
 independent.
 -/
 
-open scoped Finset
-
 namespace EuclideanGeometry
 
 /-- `ℝ^d`, `d`-dimensional Euclidean space. -/

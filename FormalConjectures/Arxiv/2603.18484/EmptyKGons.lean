@@ -25,15 +25,15 @@ A `k`-hole of a finite planar point set `P` (in general position, i.e. no three
 points on a line) is a convex `k`-gon with vertices in `P` whose interior
 contains no point of `P`. It is the *empty* variant of the Erdős–Szekeres `k`-gon
 problem (the Happy Ending problem, `FormalConjectures.Wikipedia.HappyEndingProblem`
-and `FormalConjectures.ErdosProblems.«107»`). Let `h_k(n)` be the minimum number
+and `FormalConjectures.ErdosProblems.«107»`); the existence question for `k`-holes is
+`FormalConjectures.ErdosProblems.«216»`. Let `h_k(n)` be the minimum number
 of `k`-holes over all `n`-point sets in general position (`minKHoles` in
 `FormalConjecturesForMathlib.Geometry.2d`).
 
-It is known that `h_k(n) = Θ(n²)` for `k ∈ {3, 4, 5}` in the sense that both an
-`Ω(·)` and an `O(n²)` bound hold — except that for `k = 5` the quadratic lower
-bound is *not* known: the best known lower bounds are super-linear but
-sub-quadratic. The three open conjectures below concern the leading constant of
-the quadratic term.
+It is known that `h₃(n)` and `h₄(n)` are `Θ(n²)`, and that `h₅(n) = O(n²)`; for
+`k = 5` the quadratic lower bound is *not* known, the best known lower bounds are
+super-linear but sub-quadratic. The three open problems below ask about the
+leading constant of the quadratic term.
 
 - For `k = 3` and `k = 4` quadratic growth is established; only the value of the
   leading constant is open.
@@ -43,12 +43,12 @@ the quadratic term.
 *References:*
 - [ASP26] O. Astudillo-Marbán and O. Solé-Pi, *There are many 5-holes*,
   arXiv:2603.18484 (2026). The `Ω(n^{20/11})` bound, and a survey of the
-  conjectures below (their Problems 1 and 2).
+  problems below (their Problems 1 and 2).
 - [BK00] I. Bárány and G. Károlyi, *Problems and results around the
   Erdős–Szekeres convex polygon theorem*, Japanese Conference on Discrete and
   Computational Geometry (2000), 91–105.
   [doi:10.1007/3-540-47738-1_7](https://doi.org/10.1007/3-540-47738-1_7).
-  Source of the 3-hole conjecture (Problem 1).
+  Source of the 3-hole problem (Problem 1).
 - [BMP05] P. Brass, W. Moser, and J. Pach, *Research Problems in Discrete
   Geometry*, Springer (2005), Chapter 8.4, Problem 5.
   [doi:10.1007/0-387-29929-7](https://doi.org/10.1007/0-387-29929-7).
@@ -77,7 +77,7 @@ open EuclideanGeometry
 namespace EmptyKGons
 
 /-
-## The three open conjectures on the leading constant
+## The three open problems on the leading constant
 
 Each is phrased, following [ASP26] and [BMP05], as the existence of a constant
 improving on the trivial quadratic leading term. `minKHoles k n` is `h_k(n)`.
@@ -86,8 +86,7 @@ The three problems are tightly linked. Writing `c_k` for the leading constant of
 `h_k(n)` (its `n²`-coefficient, `leadingConst k` below), Pinchasi, Radoičić and
 Sharir proved `c₅ ≥ c₃ - 1` and `c₄ ≥ c₃ - 1/2`. In particular, resolving the
 3-hole problem in the affirmative (`c₃ > 1`) resolves all three at once: it forces
-`c₄ > 1/2` and `c₅ > 0` (so `h₅(n) = Ω(n²)`). All three are widely believed to
-hold. See `variants` below.
+`c₄ > 1/2` and `c₅ > 0` (so `h₅(n) = Ω(n²)`). See `variants` below.
 -/
 
 /-- The leading constant `c_k` of `h_k(n)`: the `n²`-coefficient of the number of
@@ -140,7 +139,7 @@ namespace variants
 /--
 Matching quadratic upper bounds: for `k ∈ {3, 4, 5}` there are `n`-point sets in
 general position with only `O(n²)` `k`-holes (Bárány–Valtr constructions). Hence
-the conjectures above are about the leading constant of a genuinely quadratic
+the problems above are about the leading constant of a genuinely quadratic
 quantity.
 -/
 @[category research solved, AMS 52]
