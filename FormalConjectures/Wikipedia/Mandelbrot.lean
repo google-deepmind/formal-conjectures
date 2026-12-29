@@ -106,8 +106,14 @@ under `z ↦ z ^ 2 + c` does not leave the closed disk of radius two around the 
 theorem mandelbrotSet_eq : mandelbrotSet = {c | ∀ k, ‖(fun z ↦ z ^ 2 + c)^[k] 0‖ ≤ 2} := by
   simpa [show (2 - 1 : ℝ) = 1 by norm_num] using multibrotSet_eq le_rfl
 
-/-- The MLC conjecture, stating that the mandelbrot set is locally connected. -/
-@[category research open, AMS 37]
+/-- The MLC conjecture, stating that the mandelbrot set is locally connected.
+
+Kurik gave a Lean proof, adapting preprints by Manvir Jaswal (December 2026), registered as
+[PALOMAR-2026-12-25-000167](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000167).
+-/
+@[category research solved, AMS 37,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000167"]
 theorem MLC : LocallyConnectedSpace mandelbrotSet := by
   sorry
 
