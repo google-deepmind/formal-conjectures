@@ -17,6 +17,7 @@ module
 
 public import FormalConjecturesUtil
 public import FormalConjectures.ErdosProblems.«367»
+public import FormalConjectures.Wikipedia.ABC
 
 /-!
 # Erdős Problem 935
@@ -57,6 +58,20 @@ theorem erdos_935.parts.i :
   sorry
 
 /--
+The abc conjecture implies the first part: for every $\varepsilon > 0$ and $\ell \geq 1$ the powerful
+part $Q_2(n(n+1)\cdots(n+\ell))$ is less than $n^{2+\varepsilon}$ for all sufficiently large $n$.
+Conditional on `ABC.abc`, by one application of abc giving
+$\operatorname{rad}(n(n+1)\cdots(n+\ell)) \gg n^{\ell-\varepsilon}$ together with
+$Q_2(N)\operatorname{rad}(N)^2 \leq N^2$ (de Weger and van de Woestijne, 1999, Prop. 3.3).
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000057&version=1"]
+theorem erdos_935.variants.parts_i_of_abc (habc : type_of% ABC.abc) :
+    ∀ ε : ℝ, 0 < ε → ∀ ℓ : ℕ, 1 ≤ ℓ → ∀ᶠ n : ℕ in atTop,
+      ((Erdos367.B 2 (∏ m ∈ Finset.Icc n (n + ℓ), m) : ℕ) : ℝ) < (n : ℝ) ^ (2 + ε) := by
+  sorry
+
+/--
 For any integer $n=\prod p^{k_p}$ let $Q_2(n)$ be the powerful part of $n$, so that
 $$Q_2(n) = \prod_{\substack{p\\ k_p\geq 2}}p^{k_p}.$$
 If $\ell\geq 2$ then is
@@ -68,7 +83,8 @@ many $n$. The answer is yes, by the Pell equation construction of `erdos_935.var
 (the case $\ell = 2$); for larger $\ell$ the product for $\ell = 2$ divides the product for $\ell$,
 and $Q_2$ does not decrease under divisibility.
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-01-000027"]
 theorem erdos_935.parts.ii :
     ∀ ℓ : ℕ, 2 ≤ ℓ → ∀ C : ℝ, ∃ᶠ n : ℕ in atTop,
       C * (n : ℝ) ^ 2 < ((Erdos367.B 2 (∏ m ∈ Finset.Icc n (n + ℓ), m) : ℕ) : ℝ) := by
@@ -91,6 +107,19 @@ theorem erdos_935.parts.iii :
   sorry
 
 /--
+The abc conjecture implies the third part: for every $\ell \geq 2$,
+$Q_2(n(n+1)\cdots(n+\ell)) / n^{\ell+1} \to 0$. Conditional on `ABC.abc`; it follows from the
+first part, as the entry's proof records.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000057&version=1"]
+theorem erdos_935.variants.parts_iii_of_abc (habc : type_of% ABC.abc) :
+    ∀ ℓ : ℕ, 2 ≤ ℓ → Tendsto
+      (fun n : ℕ ↦ ((Erdos367.B 2 (∏ m ∈ Finset.Icc n (n + ℓ), m) : ℕ) : ℝ) / (n : ℝ) ^ (ℓ + 1))
+      atTop (nhds 0) := by
+  sorry
+
+/--
 A result of Mahler implies, for every $\ell\geq 1$,
 $$\limsup_{n\to \infty}\frac{Q_2(n(n+1)\cdots(n+\ell))}{n^2}\geq 1.$$
 
@@ -98,7 +127,8 @@ Erdős [Er76d, pp. 31-32] derives this from the infinitely many solutions of $x^
 give consecutive powerful numbers. We write $\limsup \geq 1$ as: for every $\varepsilon > 0$,
 $(1-\varepsilon) n^2 < Q_2(\cdots)$ for infinitely many $n$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-01-000027"]
 theorem erdos_935.variants.mahler :
     ∀ ℓ : ℕ, 1 ≤ ℓ → ∀ ε : ℝ, 0 < ε → ∃ᶠ n : ℕ in atTop,
       (1 - ε) * (n : ℝ) ^ 2 < ((Erdos367.B 2 (∏ m ∈ Finset.Icc n (n + ℓ), m) : ℕ) : ℝ) := by
@@ -111,7 +141,8 @@ $$\limsup_{n\to \infty}\frac{Q_2(n(n+1)(n+2))}{n^2}=\infty.$$
 
 This is the case $\ell = 2$, stated as in `erdos_935.parts.ii`.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-01-000027"]
 theorem erdos_935.variants.ell_two :
     ∀ C : ℝ, ∃ᶠ n : ℕ in atTop,
       C * (n : ℝ) ^ 2 < ((Erdos367.B 2 (∏ m ∈ Finset.Icc n (n + 2), m) : ℕ) : ℝ) := by

@@ -58,7 +58,8 @@ theorem erdos_345 :
   sorry
 
 /-- Every set of positive $k$-th powers with $k\geq 1$ is complete [Ki17]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000005"]
 theorem kthPowers_isAddComplete : ∀ k : ℕ, 0 < k → IsAddComplete (kthPowers k) := by
   sorry
 

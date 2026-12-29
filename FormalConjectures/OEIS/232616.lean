@@ -56,27 +56,27 @@ noncomputable def a (n : ℕ) : ℕ :=
 
 @[category test, AMS 11]
 theorem a_1 : a 1 = 1 := by
-  rw [a, dif_neg (by decide)]
+  rw [a, dite_eq_right (by decide)]
   exact IsLeast.csInf_eq (by decide)
 
 @[category test, AMS 11]
 theorem a_2 : a 2 = 2 := by
-  rw [a, dif_neg (by decide)]
+  rw [a, dite_eq_right (by decide)]
   exact IsLeast.csInf_eq (by decide)
 
 @[category test, AMS 11]
 theorem a_3 : a 3 = 4 := by
-  rw [a, dif_neg (by decide)]
+  rw [a, dite_eq_right (by decide)]
   exact IsLeast.csInf_eq (by decide)
 
 @[category test, AMS 11]
 theorem a_4 : a 4 = 5 := by
-  rw [a, dif_neg (by decide)]
+  rw [a, dite_eq_right (by decide)]
   exact IsLeast.csInf_eq (by decide)
 
 @[category test, AMS 11]
 theorem a_5 : a 5 = 10 := by
-  rw [a, dif_neg (by decide)]
+  rw [a, dite_eq_right (by decide)]
   exact IsLeast.csInf_eq (by decide)
 
 /--

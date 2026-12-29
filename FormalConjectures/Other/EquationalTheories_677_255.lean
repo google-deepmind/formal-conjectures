@@ -44,7 +44,8 @@ theorem Equation255_not_implies_Equation677 :
     fun x ↦ by fin_cases x <;> rfl, of_decide_eq_false rfl⟩
 
 /-- Equation 677 does not imply Equation 255. -/
-@[category research solved, AMS 8]
+@[category research solved, AMS 8, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000041"]
 theorem Equation677_not_implies_Equation255 :
     ∃ (G : Type) (_ : Magma G), Equation677 G ∧ ¬ Equation255 G := by
   sorry
@@ -57,9 +58,13 @@ theorem Finite.Equation255_not_implies_Equation677 :
     fun x ↦ by fin_cases x <;> rfl, of_decide_eq_false rfl⟩
 
 /-- **Equational Theories, Problem 8.1.** Does Equation 677 imply Equation 255 in every finite
-magma? The project tentatively conjectures that the answer is no; a false answer is equivalent to
-the existence of a finite countermodel satisfying Equation 677 but not Equation 255.
+magma?
 
+For the finite case, see the
+[order-377 construction](https://github.com/teorth/equational_theories/issues/1538)
+and the [order-197 verification](https://github.com/teorth/equational_theories/pull/1544)
+in the Equational Theories project. The Palomar entry for
+`Equation677_not_implies_Equation255` concerns unrestricted magmas.
 
 Discussion thread:
 https://leanprover.zulipchat.com/#narrow/channel/458659-Equational/topic/FINITE.3A.20677.20-.3E.20255 -/

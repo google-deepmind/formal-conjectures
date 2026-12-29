@@ -28,7 +28,7 @@ with $xy > 1$ and $k > 2$?
 - [Br32] Breusch, Robert, Zur Verallgemeinerung des Bertrandschen Postulates, da\ss zwischen $x$
   und 2 $x$ stets Primzahlen liegen. Math. Z. (1932), 505--526.
 - [ErOb37] Erdős, P. and Obláth, R., \"Über diophantische Gleichungen der Form $n!=x^p+y^p$ und
-  $n!\pmd m!=x^p$. Acta Litt. ac Sci. Reg. Univ. Hung. Fr.-Jos., Sect. Sci. Math. (1937), 241-255.
+  $n!\pm m!=x^p$. Acta Litt. ac Sci. Reg. Univ. Hung. Fr.-Jos., Sect. Sci. Math. (1937), 241-255.
 - [Gu04] Guy, Richard K., Unsolved problems in number theory. (2004), xviii+437.
 - [PoSh73] Pollack, Richard M. and Shapiro, Harold N., The next to last case of a factorial
   diophantine equation. Comm. Pure Appl. Math. (1973), 313-325.
@@ -57,14 +57,18 @@ theorem erdos_399 :
   exact ⟨10, 48, 36, 4, by decide⟩
 
 /-- Erdős and Obláth [ErOb37] proved this is true when $(x,y)=1$ and $k\neq 4$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000010&version=1"]
 theorem erdos_399.variants.erdos_oblath {n x y k : ℕ} :
     x.Coprime y → 1 < x * y → 2 < k → k ≠ 4 →
       n ! ≠ x ^ k + y ^ k ∧ n ! + y ^ k ≠ x ^ k := by
   sorry
 
 /-- Pollack and Shapiro [PoSh73] proved there are no solutions to $n!=x^4-1$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000058"]
 theorem erdos_399.variants.pollack_shapiro (n x : ℕ) : n ! + 1 ≠ x ^ 4 := by
   sorry
 
@@ -126,7 +130,9 @@ $q_i$ is the sequence of primes congruent to $3\pmod{4}$ then $q_{i+1}<2q_i$ exc
 together with Fermat's theorem on the sums of two squares implies that the only solution to
 $n!=x^2+y^2$ is $6!=12^2+24^2$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000058"]
 theorem erdos_399.variants.sum_two_squares :
     ∀ {n x y : ℕ}, 1 < x * y → n ! = x ^ 2 + y ^ 2 →
       n = 6 ∧ (x = 12 ∧ y = 24 ∨ x = 24 ∧ y = 12) := by

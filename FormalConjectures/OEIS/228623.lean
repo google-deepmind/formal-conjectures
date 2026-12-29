@@ -64,7 +64,7 @@ theorem a_5 : a 5 = 0 := by
          0, 1, 0, 1, 0;
          0, 0, 1, 0, 1] := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp <;> try norm_num
+    fin_cases i <;> fin_cases j <;> simp <;> norm_num
   rw [a, hM]
   eval_det
 
@@ -79,7 +79,7 @@ theorem a_6 : a 6 = -1 := by
          0, 0, 0, 1, 0, 1;
          0, 0, 0, 0, 1, 0] := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp <;> try norm_num
+    fin_cases i <;> fin_cases j <;> simp <;> norm_num
   rw [a, hM]
   eval_det
 

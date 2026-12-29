@@ -213,7 +213,8 @@ There exists a connected bijection ℝ → ℝ^2 where the inverse is not connec
 proven in [mathoverflow/260589](https://mathoverflow.net/questions/260589) by user
 [Gro-Tsen](https://mathoverflow.net/users/17064/gro-tsen).
 -/
-@[category research solved, AMS 26 54]
+@[category research solved, AMS 26 54, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000155"]
 theorem mathoverflow_260589 :
     ∃ f : ℝ ≃ ℝ^2, IsConnectedMap f ∧ ¬ IsConnectedMap f.symm := by
   sorry

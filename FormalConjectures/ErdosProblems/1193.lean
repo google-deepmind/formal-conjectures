@@ -78,13 +78,12 @@ theorem erdos_1193.parts.ii :
     Filter.Tendsto.limsup_eq HasDensity.univ_nat_hasDensity_one] at this
   linarith
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Indeed if $A=\mathbb{N}$ (assuming $0\in\mathbb{N}$) then $1_A\ast 1_A(n)=n+1$ for all $n$.
 -/
-@[category research solved, AMS 5 11, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos1193.lean"]
+@[category research solved, AMS 5 11]
 theorem erdos_1193.variants.sumRep_univ (n : ℕ) : sumRep (Set.univ : Set ℕ) n = n + 1 := by
-  sorry
+  simp [sumRep_def]
 
 /--
 Erdős writes the upper density can be positive, but he believes it is bounded away from $1$.

@@ -60,7 +60,8 @@ Disproved by an 11-vertex counterexample (Max Talwar, 2026; graph6
 `JBza_CB?wF_`) with `b(G) = 8`, `f(G) = 6` and `l G = 2`, violating
 `8 ≤ 1 + 6·⌈2⌉/2 = 7`.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000154"]
 theorem conjecture91 :
     ¬ ∀ {α : Type*} [Fintype α] [DecidableEq α] [Nontrivial α],
       ∀ (G : SimpleGraph α) (_ : G.Connected),

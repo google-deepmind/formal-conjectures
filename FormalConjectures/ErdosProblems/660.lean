@@ -63,7 +63,9 @@ theorem erdos_660 :
 For the similar problem in $\mathbb{R}^2$ there are always at least $n/2$ distances, as proved by
 Altman [Al63].
 -/
-@[category research solved, AMS 51 52]
+@[category research solved, AMS 51 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000093&version=1"]
 theorem erdos_660.variants.altman_planar (n : ℕ) (P : Finset ℝ²)
     (hcard : P.card = n) (hconv : ConvexIndependent ℝ ((↑) : ↥(P : Set ℝ²) → ℝ²))
     (haff : affineSpan ℝ (P : Set ℝ²) = ⊤) :

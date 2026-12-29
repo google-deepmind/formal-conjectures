@@ -20,7 +20,11 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 41
 
-*Reference:* [erdosproblems.com/41](https://www.erdosproblems.com/41)
+*References:*
+- [erdosproblems.com/41](https://www.erdosproblems.com/41)
+- [Na89] Nash, John C. M., *On $B_4$-sequences*. Canad. Math. Bull. (1989), 446--449.
+- [Ch93] Chen, Sheng, *On Sidon sequences of even orders*. Acta Arith. (1993), 325--330.
+- [Ch96b] Chen, Sheng, *A note on $B_{2k}$ sequences*. J. Number Theory (1996), 1--3.
 -/
 
 @[expose] public section
@@ -61,9 +65,24 @@ Erdős proved that if the pairwise sums $a+b$ are all distinct aside from the tr
 coincidences, then
 $$\liminf_{N \to \infty} \frac{\lvert A \cap \{1,\ldots,N\}\rvert}{N^{1/2}}=0.$$
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_41.variants.pairwise (A : Set ℕ) (hA₂ : NtupleCondition A 2) (hA : A.Infinite) :
     Filter.atTop.liminf (fun N => (A ∩ Icc 1 N).ncard / (N : ℝ).sqrt) = 0 := by
+  sorry
+
+/--
+Let $k \geq 1$. If $A \subset \mathbb{N}$ is an infinite set such that the sums of $2k$ elements
+of $A$ are all distinct aside from the trivial coincidences, then
+$$\liminf_{N \to \infty} \frac{\lvert A \cap \{1,\ldots,N\}\rvert}{N^{1/(2k)}}=0.$$
+
+This was proved for $2k = 4$ by Nash [Na89] and for all even $2k$ by Chen [Ch93] [Ch96b].
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000127&version=1"]
+theorem erdos_41.variants.even (k : ℕ) (hk : 1 ≤ k) (A : Set ℕ)
+    (hA : NtupleCondition A (2 * k)) (h_infinite : A.Infinite) :
+    Filter.atTop.liminf (fun N => (A ∩ Icc 1 N).ncard / (N : ℝ) ^ (1 / (2 * k : ℝ))) = 0 := by
   sorry
 
 end Erdos41

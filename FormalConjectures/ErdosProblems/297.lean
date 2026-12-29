@@ -92,7 +92,9 @@ theorem erdos_297 : (∃! l : ℝ, massIntegral l = 1) ∧
 Steinerberger [St24] proved that, for $N$ sufficiently large, the number of
 $A \subseteq \{1, \ldots, N\}$ with $\sum_{n\in A}\frac{1}{n} \leq 1$ is at most $2^{0.93N}$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000002"]
 theorem erdos_297.variants.steinerberger : ∀ᶠ N : ℕ in atTop,
     ({A ∈ (Finset.Icc 1 N).powerset | ∑ n ∈ A, (1 / (n : ℕ) : ℚ) ≤ 1}.card : ℝ) ≤
       2 ^ (0.93 * N : ℝ) := by
