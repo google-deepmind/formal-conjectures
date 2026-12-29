@@ -66,7 +66,9 @@ variable {ι : Type*} [Fintype ι]
 /-- The natural density of a finite union of residue classes is minimized when all residues
 are equal. Its minimum is the inclusion–exclusion sum of the reciprocals of the least common
 multiples. This is the second question of Erdős Problem 278, settled by Rogers and Simpson. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000288"]
 theorem erdos_278_min (n : ι → ℕ) (hn : ∀ i, 0 < n i) :
     ∃ δ : (ι → ℤ) → ℝ,
       (∀ a, HasNatDensity {x : ℕ | Covered n a x} (δ a)) ∧
