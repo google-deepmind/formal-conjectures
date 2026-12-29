@@ -53,7 +53,9 @@ theorem moore_graph_degree_57 :
 Hoffman–Singleton theorem: if a $d$-regular graph has diameter $2$ and girth $5$, then
 $d \in \{2, 3, 7, 57\}$ [HS60].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-17-000018"]
 theorem moore_graph_degree_57.variants.hoffman_singleton {V : Type*} [Fintype V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (d : ℕ) (hd : G.IsRegularOfDegree d)
     (hdiam : G.diam = 2) (hgirth : G.girth = 5) : d ∈ ({2, 3, 7, 57} : Finset ℕ) := by
