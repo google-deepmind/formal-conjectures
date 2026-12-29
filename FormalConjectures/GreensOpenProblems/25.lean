@@ -27,6 +27,8 @@ References:
   47-59.
 - [Ru04] Ruzsa, Imre Z. "A problem on restricted sumsets." CONTEMPORARY MATHEMATICS 342 (2004):
   245-248.
+- [XH26] [Xie, John, and Daniel Huang. "A lower bound for monochromatic sums in Green's Problem 25."](https://doi.org/10.5281/zenodo.24703480)
+- [KM24] [Kelley, Zander, and Raghu Meka. "Strong bounds for 3-progressions."](https://arxiv.org/abs/2302.05537v6)
 -/
 
 @[expose] public section
@@ -44,7 +46,7 @@ def Property25 (k N : ℕ) : Prop :=
   ∀ P : Finpartition (Icc 1 N), #P.parts = k →
   10 * #(P.parts.biUnion Finset.restrictedSumset) ≥ N
 
-/-- The best-known lower bound [ESS89]. -/
+/-- The classical lower-bound scale [ESS89]. -/
 noncomputable def bestLower (N : ℕ) : ℝ := Real.log (Real.log N)
 
 /-- The best-known upper bound [ESS89]. -/
@@ -74,10 +76,17 @@ theorem green_25.upper :
     ¬ ∀ᶠ N in atTop, Property25 (green_25.upper.answer N) N := by
   sorry
 
-def green_25.lower.answer : ℕ → ℝ := sorry
+noncomputable def green_25.lower.answer : ℕ → ℝ := fun N ↦ Real.log N
 
-/-- We conjecture that the best-known lower bound can be raised. -/
-@[category research open, question value, AMS 5 11]
+/-- The classical lower bound can be raised to $L(N) = \log N$ [XH26].
+If $r_3(N)$ is the Roth number, their finite bound gives at least $N - k r_3(N)$ even
+monochromatic sums of distinct elements. The quantitative Roth bound [KM24, Theorem 1.2]
+then yields the claim for $k = O(\log N)$.
+
+The [Lean formalization](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000005&version=1)
+proves the finite inequality unconditionally. Its deduction of the logarithmic lower bound
+assumes the Kelley–Meka quantitative Roth bound [KM24, Theorem 1.2]. -/
+@[category research solved, question value, AMS 5 11]
 theorem green_25.lower :
     (bestLower =o[atTop] green_25.lower.answer) ∧
     (∀ᶠ N in atTop, 1 ≤ green_25.lower.answer N ∧ green_25.lower.answer N ≤ N) ∧
