@@ -24,9 +24,8 @@ public import FormalConjectures.Mathoverflow.«210811»
 A graph $G$ is $t$-tough if deleting any set $S$ of vertices that disconnects the graph leaves at
 most $|S| / t$ components. Every Hamiltonian graph is $1$-tough. Chvátal conjectured that there is
 a constant $t_0$ such that every $t_0$-tough graph on at least three vertices is Hamiltonian. The
-survey [BBS06] asks: "If so, what is the smallest such $t_0$?" The conjecture has a formal proof in
-Lean with $t_0 = 10^{52}$, published by the authors of the preprint [CFS26]. The smallest constant is
-not known.
+survey [BBS06] asks: "If so, what is the smallest such $t_0$?" The preprint [CFS26] claims a proof of
+the conjecture. The smallest constant is not known.
 
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Graph_toughness)
@@ -38,7 +37,7 @@ not known.
 - [KaKa17] Kabela, Adam and Kaiser, Tomáš, *10-tough chordal graphs are Hamiltonian*.
   J. Combin. Theory Ser. B 122 (2017), 417-427.
 - [CFS26] Chen, Guantao and Folz, Frederic and Shan, Songling, *A proof of Chvátal's toughness
-  conjecture and cycles of consecutive lengths*. Preprint, December 2026.
+  conjecture and cycles of consecutive lengths*. Preprint, December 2026, not yet refereed.
   [arXiv:2612.22466](https://arxiv.org/abs/2612.22466)
 -/
 
@@ -65,9 +64,9 @@ def smallest_toughness.answer : ℝ := sorry
 What is the smallest $t_0$ such that every $t_0$-tough graph on at least three vertices is
 Hamiltonian [BBS06]?
 
-We ask for the infimum, since a smallest value might not be attained. The infimum is at least $9/4$
-[BBV00], see `smallest_toughness.variants.nine_fourths`, and at most $10^{52}$, see
-`chvatal_toughness_conjecture`.
+We ask for the infimum, since a smallest value might not be attained. If there is such a $t_0$ at all
+(`chvatal_toughness_conjecture`), the infimum is at least $9/4$ [BBV00], see
+`smallest_toughness.variants.nine_fourths`; otherwise it is $0$ by convention.
 -/
 @[category research open, question value, AMS 5]
 theorem smallest_toughness : sInf {t : ℝ | ForcesHamiltonian t} = smallest_toughness.answer := by
@@ -77,12 +76,12 @@ theorem smallest_toughness : sInf {t : ℝ | ForcesHamiltonian t} = smallest_tou
 **Chvátal's toughness conjecture** [Ch73]: there is a constant $t_0$ such that every $t_0$-tough
 graph on at least three vertices is Hamiltonian.
 
-Chen, Folz and Shan proved that every $10^{52}$-tough graph on at least three vertices is
-Hamilton-connected, and published a
-[Lean proof](https://github.com/Altifina-Dev/chvatal-toughness) of this statement. The current
-version of their preprint [CFS26, Theorem 1.2] has the constant $10^{29}$.
+Chen, Folz and Shan [CFS26, Theorem 1.2] claim a proof with the constant $10^{29}$, and published a
+[Lean proof](https://github.com/Altifina-Dev/chvatal-toughness) with the constant $10^{52}$. The
+preprint has not yet been refereed and no Palomar entry was found, so the conjecture is kept open
+here.
 -/
-@[category research solved, AMS 5]
+@[category research open, AMS 5]
 theorem chvatal_toughness_conjecture : ∃ t₀ : ℝ, ForcesHamiltonian t₀ := by
   sorry
 
