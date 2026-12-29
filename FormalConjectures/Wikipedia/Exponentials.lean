@@ -69,8 +69,13 @@ numbers over $\mathbb{Q}$ with $\gamma \neq 0$. If the five numbers
 $$e^{x_i y_j - \beta_{ij}} \quad (i, j \in \{0, 1\}) \qquad\text{and}\qquad e^{\gamma x_1 / x_0 - \alpha}$$
 are all algebraic over $\mathbb{Q}$, then $x_i y_j = \beta_{ij}$ for all $i, j \in \{0, 1\}$ and
 $\gamma x_1 = \alpha x_0$.
+
+Henriksson gave a Lean proof, registered as
+[PALOMAR-2026-12-25-000223](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000223).
 -/
-@[category research open, AMS 11 33]
+@[category research solved, AMS 11 33,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000223"]
 theorem sharp_five_exponentials_conjecture
     (x y : Fin 2 → ℂ) (β : Fin 2 → Fin 2 → ℂ) (α γ : ℂ)
     (hx : LinearIndependent ℚ x) (hy : LinearIndependent ℚ y)
