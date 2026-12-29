@@ -38,7 +38,7 @@ namespace Arxiv.«2611.00397»
 /-- **Krzyż's conjecture.** A zero-free holomorphic function on the unit disc bounded by one has
 all Taylor coefficients of positive order bounded in modulus by $2 / e$.
 
-The answer is yes. Two independent Lean proofs from December 2026 are registered as
+The answer is yes. Lean proofs by Ian Chan and by Mira (December 2026) are registered as
 [PALOMAR-2026-12-15-000019](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000019) and
 [PALOMAR-2026-12-15-000052](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000052).
 -/
