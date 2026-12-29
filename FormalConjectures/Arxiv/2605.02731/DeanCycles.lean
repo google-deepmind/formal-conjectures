@@ -47,9 +47,9 @@ A cycle has length at least `3`, so the divisor is never `0` and the statement i
 satisfied for a trivial reason. `SimpleGraph.minDegree` is `0` on a graph with no vertices and
 on a graph with no edges, so the hypothesis excludes both.
 -/
-@[category research open, AMS 5]
+@[category research open, question, AMS 5]
 theorem dean_conjecture :
-    answer(sorry) ↔ ∀ (k : ℕ), 3 ≤ k → ∀ (V : Type) [Fintype V] [DecidableEq V]
+    ∀ (k : ℕ), 3 ≤ k → ∀ (V : Type) [Fintype V] [DecidableEq V]
       (G : SimpleGraph V) [DecidableRel G.Adj], k ≤ G.minDegree →
         ∃ m ∈ G.cycleLengths, k ∣ m := by
   sorry
@@ -57,16 +57,17 @@ theorem dean_conjecture :
 /--
 The case $k = 5$. This is the only case of the conjecture that is still open.
 -/
-@[category research open, AMS 5]
+@[category research open, question, AMS 5]
 theorem dean_conjecture.variants.five :
-    answer(sorry) ↔ ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+    ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V)
       [DecidableRel G.Adj], 5 ≤ G.minDegree → ∃ m ∈ G.cycleLengths, 5 ∣ m := by
   sorry
 
 /--
 The case $k = 3$, proved by Chen and Saito [ChSa94].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000072&version=1"]
 theorem dean_conjecture.variants.three {V : Type} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (hG : 3 ≤ G.minDegree) :
     ∃ m ∈ G.cycleLengths, 3 ∣ m := by

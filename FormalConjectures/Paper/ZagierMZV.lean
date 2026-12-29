@@ -69,7 +69,7 @@ def AdmissibleIndex : List ℕ → Prop
   | s₁ :: rest => 1 < s₁ ∧ ∀ sᵢ ∈ rest, 0 < sᵢ
 
 /-- The set of all MZV values of weight $n$. -/
-def mzvSetOfWeight (n : ℕ) : Set ℝ :=
+noncomputable def mzvSetOfWeight (n : ℕ) : Set ℝ :=
   multiZeta '' {s | AdmissibleIndex s ∧ weight s = n}
 
 /-- The $\mathbb{Q}$-submodule of $\mathbb{R}$ spanned by all MZVs of weight $n$. -/
@@ -93,9 +93,9 @@ The $\mathbb{Q}$-dimension of the vector space spanned by all multiple zeta valu
 of weight $n$ equals $d_n$, where $d_n$ is the Zagier dimension sequence
 satisfying $d_0 = 1$, $d_1 = 0$, $d_2 = 1$, and $d_n = d_{n-2} + d_{n-3}$ for $n \geq 3$.
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem zagier_conjecture :
-    answer(sorry) ↔ ∀ n : ℕ, Module.finrank ℚ (mzvSpanOfWeight n) = zagierDim n := by
+    ∀ n : ℕ, Module.finrank ℚ (mzvSpanOfWeight n) = zagierDim n := by
   sorry
 
 /--

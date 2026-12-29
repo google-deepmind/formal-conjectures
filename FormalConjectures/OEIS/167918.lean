@@ -195,6 +195,54 @@ theorem a_4 : a 4 = 7 := by
     unfold a; split <;> [omega; rfl]
   rw [ha4, h_least.csInf_eq]
 
+/-- The consecutive prime sums increase strictly even at the extra index zero. -/
+@[category API, AMS 11]
+theorem S_strictMono : StrictMono S := by
+  intro i j hij
+  have mono := Nat.nth_strictMono Nat.infinite_setOfPred_prime
+  exact add_lt_add_of_le_of_lt (mono.monotone (by omega : i - 1 ≤ j - 1))
+    (mono (by omega : i + 1 - 1 < j + 1 - 1))
+
+/-- The zero default distinguishes exactly the indices with no later multiple. -/
+@[category API, AMS 11]
+theorem a_ne_zero_iff (n : ℕ) (hn : 0 < n) :
+    a n ≠ 0 ↔ ∃ k > n, S n ∣ S k := by
+  let s := {k : ℕ | k > n ∧ S n ∣ S k}
+  change a n ≠ 0 ↔ s.Nonempty
+  rw [a, ite_eq_right hn.ne']
+  exact ⟨fun h => Nat.nonempty_of_pos_sInf (Nat.pos_of_ne_zero h),
+    fun h => (hn.trans (Nat.sInf_mem h).1).ne'⟩
+
+/-- A later double is necessarily the first later multiple. This removes the
+minimality condition from the second question of A167918. -/
+@[category API, AMS 11]
+theorem S_a_eq_double_iff (n : ℕ) (hn : 0 < n) :
+    S (a n) = 2 * S n ↔ ∃ k > n, S k = 2 * S n := by
+  constructor
+  · intro h
+    have := S_strictMono hn
+    exact ⟨a n, S_strictMono.lt_iff_lt.mp (by omega), h⟩
+  · rintro ⟨k, hk, h⟩
+    have hleast : IsLeast {j : ℕ | j > n ∧ S n ∣ S j} k := by
+      refine ⟨⟨hk, by rw [h]; exact dvd_mul_left _ _⟩, ?_⟩
+      rintro j ⟨hj, m, hm⟩
+      have h₁ := S_strictMono hj
+      have h₂ : 2 ≤ m := by
+        by_contra! hlt
+        interval_cases m <;> simp at hm <;> omega
+      apply S_strictMono.le_iff_le.mp
+      rw [hm, h, mul_comm 2]
+      exact Nat.mul_le_mul_left _ h₂
+    rwa [a, ite_eq_right hn.ne', hleast.csInf_eq]
+
+/--
+Conjecture: the sequence is infinite, that is, for every $n \geq 1$ there is some $k > n$
+with $S(n) \mid S(k)$, so that $a(n)$ is defined.
+-/
+@[category research open, AMS 11]
+theorem conjecture_infinite (n : ℕ) (hn : n > 0) : ∃ k > n, S n ∣ S k := by
+  sorry
+
 /--
 Conjecture: $f(n, k) = 2$ for infinitely many cases, where $k = a(n)$.
 
@@ -207,14 +255,14 @@ theorem conjecture1 (M : ℕ) :
   sorry
 
 /--
-Open problem: Whether the ratio $f(n, k)$ is bounded, where $k = a(n)$.
+Open problem: is the ratio $f(n, k)$ bounded, where $k = a(n)$?
 
-We assume $a(n) \ne 0$ (i.e., that a suitable $k > n$ always exists), as `sInf` evaluates to $0$
-on an empty set.
+No hypothesis on the existence of $a(n)$ is needed: if no suitable $k > n$ exists then
+$a(n) = 0$ and $S(0) / S(n) = 4 / S(n) = 0$ for $n > 0$, so such $n$ do not affect boundedness.
+When $a(n) \neq 0$ we have $S(n) \mid S(a(n))$ by definition, so the division is exact.
 -/
-@[category research open, AMS 11]
-theorem conjecture2 (ha : ∀ n > 0, a n ≠ 0) :
-    ∃ C : ℕ, ∀ n : ℕ, n > 0 → S (a n) / S n ≤ C := by
+@[category research open, question, AMS 11]
+theorem conjecture2 : ∃ C : ℕ, ∀ n : ℕ, n > 0 → S (a n) / S n ≤ C := by
   sorry
 
 

@@ -184,4 +184,26 @@ theorem value_of_even_mul_succ_self_div_two
     value (.Icc 1 N) = .draw := by
   sorry
 
+/--
+For $N \ge 15$, the first player can avoid losing in Catch-Up on $\{1, \ldots, N\}$
+after opening with $1$ and receiving the fourth-largest reply $N - 3$.
+-/
+@[category research solved, AMS 91, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000083&version=1"]
+theorem fourth_from_top_nonloss (N : ℕ) (hN : 15 ≤ N) :
+    valueAux (((Finset.Icc 1 N).erase 1).erase (N - 3)) 0
+      (N - 3 - 1) false ≠ .loss := by
+  sorry
+
+/--
+For $N \ge 23$, the first player can avoid losing in Catch-Up on $\{1, \ldots, N\}$
+after opening with $1$ and receiving the fifth-largest reply $N - 4$.
+-/
+@[category research solved, AMS 91, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000083&version=1"]
+theorem fifth_from_top_nonloss (N : ℕ) (hN : 23 ≤ N) :
+    valueAux (((Finset.Icc 1 N).erase 1).erase (N - 4)) 0
+      (N - 4 - 1) false ≠ .loss := by
+  sorry
+
 end CatchUp

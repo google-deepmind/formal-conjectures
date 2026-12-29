@@ -41,8 +41,8 @@ The answer is no. A counterexample recorded at [erdosproblems.com/346] has all s
 at least `6 / 5`, but has subsequences of successive ratios tending to two different limits,
 `(1 + √5) / 2` and `(1 + √5) / 2 + 1 / 4`.
 -/
-@[category research solved, AMS 11]
-theorem erdos_346 : answer(False) ↔ ∀ {A : ℕ → ℕ}, IsLacunary A → IsAddStronglyCompleteNatSeq A →
+@[category research solved, question, AMS 11]
+theorem erdos_346 : ¬ ∀ {A : ℕ → ℕ}, IsLacunary A → IsAddStronglyCompleteNatSeq A →
     (∀ B : Set ℕ, B ⊆ range A → B.Infinite → ¬ IsAddComplete (range A \ B)) →
     Tendsto (fun n => A (n + 1) / (A n : ℝ)) atTop (𝓝 ((1 + √5) / 2)) := by
   sorry
@@ -74,11 +74,11 @@ theorem erdos_346.variants.f_isLacunary : IsLacunary f := by
   unfold f
   by_cases heven : Even k
   · have hodd : ¬ Even (k + 1) := by simp [Nat.even_add_one, heven]
-    rw [if_pos heven, if_neg hodd]
+    rw [ite_eq_left heven, ite_eq_right hodd]
     push_cast [Nat.cast_sub hpos]
     linarith
   · have hodd_plus : Even (k + 1) := by simp [Nat.even_add_one, heven]
-    rw [if_neg heven, if_pos hodd_plus]
+    rw [ite_eq_right heven, ite_eq_left hodd_plus]
     push_cast [Nat.cast_sub hpos1]
     linarith
 
@@ -98,11 +98,11 @@ theorem erdos_346.variants.f_add_two (m : ℕ) (hm : 1 ≤ m) :
   by_cases he : Even m
   · have he1 : ¬ Even (m + 1) := by simp [Nat.even_add_one, he]
     have he2 : Even (m + 2) := by simp [Nat.even_add, he]
-    simp only [f, if_pos he, if_neg he1, if_pos he2]
+    simp only [f, ite_eq_left he, ite_eq_right he1, ite_eq_left he2]
     omega
   · have he1 : Even (m + 1) := by simp [Nat.even_add_one, he]
     have he2 : ¬ Even (m + 2) := by simp [Nat.even_add, he]
-    simp only [f, if_neg he, if_pos he1, if_neg he2]
+    simp only [f, ite_eq_right he, ite_eq_left he1, ite_eq_right he2]
     omega
 
 /-- `f 0 + ⋯ + f (m - 1) = f (m + 1) - [m even]` for `m ≥ 1`; this is [Gr64d, Eq. (1)]. -/
@@ -138,9 +138,9 @@ theorem erdos_346.variants.f_strictMono : StrictMono fun k => f (4 + k) := by
         omega
       have h3 : 3 ≤ Nat.fib (3 + k) :=
         le_trans (by decide : 3 ≤ Nat.fib 4) (Nat.fib_mono h4)
-      simp only [f, if_pos he]
+      simp only [f, ite_eq_left he]
       omega
-    · simp only [f, if_neg he]
+    · simp only [f, ite_eq_right he]
       omega
   rw [show 4 + (k + 1) = 3 + k + 2 by omega, show 4 + k = 3 + k + 1 by omega]
   split_ifs at h <;> omega
@@ -159,7 +159,32 @@ then the second property is automatically satisfied. -/
 theorem erdos_346.variants.gt_goldenRatio_not_IsAddComplete {A : ℕ → ℕ}
     (hA : ∀ n, (1 + √5) / 2 * A n < A (n + 1)) {B : Set ℕ} (h : B ⊆ range A) (hB : B.Infinite) :
     ¬ IsAddComplete (range A \ B) := by
-  sorry
+  -- Since `φ² = φ + 1`, the hypothesis gives `A (n + 2) > φ A (n + 1) > A (n + 1) + A n`, so the
+  -- partial sums satisfy `A 0 + ⋯ + A (m - 1) ≤ A (m + 1)`, and the general lemma applies.
+  have hs5 : (2 : ℝ) < √5 := by
+    have h4 : √(4 : ℝ) = 2 := by rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+    linarith [Real.sqrt_lt_sqrt (by norm_num : (0 : ℝ) ≤ 4) (by norm_num : (4 : ℝ) < 5)]
+  have hs5sq : √5 * √5 = (5 : ℝ) := Real.mul_self_sqrt (by norm_num)
+  have hlt : ∀ n, A n < A (n + 1) := fun n => by
+    have h1 := hA n
+    have h0 : (0 : ℝ) ≤ A n := by positivity
+    exact_mod_cast (show (A n : ℝ) < A (n + 1) by nlinarith)
+  have hfib : ∀ n, A (n + 1) + A n < A (n + 2) := fun n => by
+    have h1 := hA n
+    have h2 := hA (n + 1)
+    have h0 : (0 : ℝ) ≤ A n := by positivity
+    have h0' : (0 : ℝ) ≤ A (n + 1) := by positivity
+    exact_mod_cast (show (A (n + 1) : ℝ) + A n < A (n + 2) by nlinarith)
+  have hsum : ∀ m, ∑ i ∈ Finset.range m, A i ≤ A (m + 1) := by
+    intro m
+    induction m with
+    | zero => simp
+    | succ k ih =>
+      have := hfib k
+      rw [Finset.sum_range_succ, show k + 1 + 1 = k + 2 by omega]
+      omega
+  exact not_isAddComplete_range_diff_of_sum_range_le (n₀ := 0)
+    (by simpa using strictMono_nat_of_lt_succ hlt) (fun m _ => hsum m) h hB
 
 /-- Erdős and Graham [ErGr80] also say that it is not hard to construct very irregular sequences
 satisfying the aforementioned properties: there is a strictly increasing sequence `A` that is
