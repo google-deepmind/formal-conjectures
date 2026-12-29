@@ -49,8 +49,10 @@ theorem reverse_stats : stats (Fin.revPerm : Equiv.Perm (Fin 3)) = (3, 3) := by
   decide +kernel
 
 /--
-Conjecture 5.11. The series starting at degree one becomes an integer polynomial
-after multiplication by $(2x-1)^{i+1}(x-1)^j$.
+Conjecture 5.11. For $i,j \ge 0$, let $V_{i,j}(x) = \sum_{n \ge 1} v_{i,j}(n)x^n$,
+where $v_{i,j}(n)$ counts permutations $w \in S_n$ with
+$\operatorname{raj}(w)-\operatorname{inv}(w)=i$ and $\operatorname{raj}(w)-\operatorname{maj}(w)=j$.
+Then $(2x-1)^{i+1}(x-1)^j V_{i,j}(x)$ is a polynomial with integer coefficients.
 -/
 @[category research open, AMS 5]
 theorem polynomial_numerator (i j : ℕ) :
