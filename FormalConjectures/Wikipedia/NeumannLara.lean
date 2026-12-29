@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # The Neumann-Lara conjecture on the dichromatic number of planar digraphs
@@ -59,6 +61,8 @@ vertex of the model, with an edge between adjacent branch sets) and use it both 
 - P. Knauer and P. Valicov verified the conjecture for all planar digraphs on at
   most `26` vertices.
 -/
+
+@[expose] public section
 
 open scoped Finset
 open SimpleGraph

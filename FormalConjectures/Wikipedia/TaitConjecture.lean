@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Tait's conjecture
@@ -41,6 +43,8 @@ Mathlib's `SimpleGraph.IsHamiltonian` on a walk / `SimpleGraph.Walk.IsHamiltonia
 - W. T. Tutte, *On Hamiltonian circuits*, J. London Math. Soc. 21 (1946), 98–101.
   (The counterexample refuting the conjecture.)
 -/
+
+@[expose] public section
 
 open SimpleGraph
 
