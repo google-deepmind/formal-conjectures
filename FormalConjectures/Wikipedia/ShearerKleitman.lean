@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # The Shearer–Kleitman conjecture on orthogonal symmetric chain decompositions
@@ -59,6 +61,8 @@ and an SCD as a `Finset` of such chains.
 - [SK79] J. B. Shearer and D. J. Kleitman, *Probabilities of independent choices
   being ordered*, Stud. Appl. Math. 60 (1979), 271–276. (Original conjecture.)
 -/
+
+@[expose] public section
 
 open Finset
 
