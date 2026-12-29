@@ -37,6 +37,10 @@ $\gamma_\infty(G) \le \alpha(G)(\alpha(G) + 1)/2$ [KM07].
   independence number*. J. Combin. Math. Combin. Comput. 63 (2007), 97-101.
 - [KM16] Klostermeyer, W. F. and Mynhardt, C. M., *Protecting a graph with mobile guards*.
   Appl. Anal. Discrete Math. 10 (2016), 1-29.
+- [KM09] Klostermeyer, W. F. and MacGillivray, G., *Eternal dominating sets in graphs*.
+  J. Combin. Math. Combin. Comput. 68 (2009), 97-111.
+- [AK26] Adamczewski, T. and Klostermeyer, W. F., *A Counterexample to an Eternal Domination
+  Conjecture*. Preprint (2026). [arXiv:2609.11500](https://arxiv.org/abs/2609.11500)
 -/
 
 @[expose] public section
@@ -86,6 +90,25 @@ theorem eternal_domination_boxProd :
       (G : SimpleGraph V) (H : SimpleGraph W),
       eternalDominationNumber G * eternalDominationNumber H ≤
         eternalDominationNumber (G □ H) := by
+  sorry
+
+/--
+The Gamma-Theta conjecture is false. It stated that $\gamma(G) = \gamma_\infty(G)$ implies
+$\gamma_\infty(G) = \theta(G)$ for every graph $G$, where $\gamma(G)$ is the domination number and
+$\theta(G)$ is the clique cover number, that is, the chromatic number of the complement; it stems
+from [KM09], see [AK26, Conjecture 3.1].
+
+Adamczewski and Klostermeyer [AK26] gave a counterexample: for the complement $G$ of the
+Berlekamp–van Lint–Seidel graph, the strongly regular graph with parameters $(243, 22, 1, 2)$, one
+has $\gamma(G) = \gamma_\infty(G) = 3$ and $\theta(G) \ge 6$. The value of $\gamma_\infty(G)$ rests on
+a computer check that from every dominating set of size $3$ each attack can be answered by moving
+to another one.
+-/
+@[category research solved, AMS 5]
+theorem gamma_theta_conjecture :
+    ¬ ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V),
+      G.dominationNumber = eternalDominationNumber G →
+        (eternalDominationNumber G : ℕ∞) = Gᶜ.chromaticNumber := by
   sorry
 
 end EternalDomination
