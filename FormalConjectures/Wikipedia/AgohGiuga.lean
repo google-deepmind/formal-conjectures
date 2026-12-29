@@ -234,7 +234,9 @@ theorem agoh_giuga.variants.le_primeFactors_card_of_isStrongGiuga
 Giuga showed that a counterexample Giuga number has at least 1000 digits.
 Ref: G. Giuga, _Su una presumibile proprieta caratteristica dei numeri primi_
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000006"]
 theorem agoh_giuga.variants._1000_le_digits_length_of_isStrongGiuga
     (a : ℕ) (ha : IsStrongGiuga a) : 1000 ≤ (Nat.digits 10 a).length := by
   sorry
@@ -243,7 +245,9 @@ theorem agoh_giuga.variants._1000_le_digits_length_of_isStrongGiuga
 Bedocchi showed that any Giuga number has at least 1700 digits.
 Ref: E. Bedocchi, _Note on a conjecture about prime numbers_
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000006"]
 theorem agoh_giuga.variants._1700_le_digits_length_of_isStrongGiuga
     (a : ℕ) (ha : IsStrongGiuga a) :
     (Nat.digits 10 a).length > 1700 := by
