@@ -113,7 +113,9 @@ theorem green_13.variants.deng_tidor_zhao :
 Shi and Dong [ShDo26] improve the bound of [DTZ25] to $O_\varepsilon(\alpha^{5 - \varepsilon})$
 for every $\varepsilon > 0$, so the statement fails for every exponent below $5$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000063"]
 theorem green_13.variants.shi_dong : ∀ C : ℝ, C < 5 → ¬ ManyFourAPs C := by
   sorry
 
