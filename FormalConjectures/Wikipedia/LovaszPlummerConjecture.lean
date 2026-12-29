@@ -44,6 +44,7 @@ variable {V : Type*}
 noncomputable def perfectMatchingCount (G : SimpleGraph V) : ℕ :=
   {M : G.Subgraph | M.IsPerfectMatching}.ncard
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **The Lovász–Plummer conjecture (1970s), proved by Esperet, Kardoš, King, Král' and Norine
 (2011).**
@@ -60,6 +61,7 @@ theorem lovasz_plummer_conjecture :
       (2 : ℝ) ^ (c * Fintype.card V) ≤ perfectMatchingCount G := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **The explicit bound of Esperet–Kardoš–King–Král'–Norine (2011).**
 
@@ -102,7 +104,8 @@ Every $r$-regular Hamiltonian graph with $r \ge 300$ has a second Hamiltonian cy
 
 *Reference:* [Th98].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000184"]
 theorem sheehan_conjecture.variants.thomassen
     {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (r : ℕ) (hr : 300 ≤ r) (hreg : ∀ v, G.degree v = r)

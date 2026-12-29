@@ -52,19 +52,20 @@ The $(1 - o(1)) \frac{n}{2}$ lower bound is formalised as: for every $\varepsilo
 of $n$ vertices of a convex polyhedron with $n$ sufficiently large determines at least
 $(1 - \varepsilon) \frac{n}{2}$ distinct distances.
 -/
-@[category research open, AMS 51 52]
+@[category research open, question, AMS 51 52]
 theorem erdos_660 :
-    answer(sorry) ↔
-      ∀ ε : ℝ, 0 < ε → ∀ᶠ n in Filter.atTop, ∀ P : Finset ℝ³,
-        P.card = n → IsPolyhedronVertices P →
-        (1 - ε) * ((n : ℝ) / 2) ≤ (distinctDistances P : ℝ) := by
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ n in Filter.atTop, ∀ P : Finset ℝ³,
+      P.card = n → IsPolyhedronVertices P →
+      (1 - ε) * ((n : ℝ) / 2) ≤ (distinctDistances P : ℝ) := by
   sorry
 
 /--
 For the similar problem in $\mathbb{R}^2$ there are always at least $n/2$ distances, as proved by
 Altman [Al63].
 -/
-@[category research solved, AMS 51 52]
+@[category research solved, AMS 51 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000093&version=1"]
 theorem erdos_660.variants.altman_planar (n : ℕ) (P : Finset ℝ²)
     (hcard : P.card = n) (hconv : ConvexIndependent ℝ ((↑) : ↥(P : Set ℝ²) → ℝ²))
     (haff : affineSpan ℝ (P : Set ℝ²) = ⊤) :
@@ -75,9 +76,9 @@ theorem erdos_660.variants.altman_planar (n : ℕ) (P : Finset ℝ²)
 In [Er75f] Erdős claims that Altman proved that the vertices determine $\gg n$ many distinct
 distances, but gives no reference.
 -/
-@[category research open, AMS 51 52]
+@[category research open, question, AMS 51 52]
 theorem erdos_660.variants.Er75f :
-    answer(sorry) ↔ ∃ c > (0 : ℝ), ∀ᶠ n in Filter.atTop, ∀ P : Finset ℝ³,
+    ∃ c > (0 : ℝ), ∀ᶠ n in Filter.atTop, ∀ P : Finset ℝ³,
       P.card = n → IsPolyhedronVertices P →
       c * n ≤ (distinctDistances P : ℝ) := by
   sorry

@@ -42,6 +42,7 @@ noncomputable def t (n : ℕ) : ℕ :=
   sInf {T | ∃ J ⊆ Finset.Icc 1 T, IsSquare (n * ∏ j ∈ J, (n + j))}
 
 open scoped Classical in
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $t_n$ be minimal such that $\{n+1,\ldots,n+t_n\}$ contains a subset whose product with $n$ is
 a square number (and let $t_n=0$ if $n$ is itself square). Estimate $t_n$.
@@ -70,11 +71,39 @@ Selfridge proved that $t_n=P(n)$ if $P(n)>\sqrt{2n}+1$.
 
 This was formalized in Lean by Codex.
 -/
-@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos841/LowerBound.lean#L3183"]
+@[category research solved, AMS 11]
 theorem erdos_841.variants.selfridge_large_prime (n : ℕ) (hn : 1 < n)
     (h : √(2 * n) + 1 < (n.maxPrimeFac : ℝ)) : t n = n.maxPrimeFac := by
-  sorry
+  obtain ⟨a, ha⟩ := Nat.maxPrimeFac_dvd (n := n)
+  have hp := Nat.prime_maxPrimeFac_of_one_lt hn
+  generalize n.maxPrimeFac = p at *
+  have ha₀ : 0 < a := Nat.pos_of_ne_zero (by rintro rfl; simp [ha] at hn)
+  have hap : 2 * a + 1 < p := (Nat.mul_lt_mul_left hp.pos).mp (by
+    rify at ha ⊢; nlinarith [mul_self_lt_mul_self (Real.sqrt_nonneg _) (lt_sub_iff_add_lt.mpr h),
+      Real.sqrt_nonneg (2 * n), Real.sq_sqrt (by positivity : 0 ≤ (2 * n : ℝ))])
+  unfold t; refine IsLeast.csInf_eq ⟨?_, ?_⟩
+  · obtain ⟨b, hb⟩ := hp.odd_of_ne_two (by omega)
+    obtain ⟨d, hd⟩ : ∃ d, b = a + d := ⟨b - a, by omega⟩
+    refine if e : d = a then ⟨{p, 3 * a}, ?_, 2 * a * (a + 1) * p, ?_⟩
+      else if f : d = a + 1 then ⟨{p, a}, ?_, 2 * a * (a + 1) * p, ?_⟩
+      else ⟨{p, a, d, b + d, b + a + 1}, ?_, 2 * a * (a + 1) * p * b * (b + 1) * (2 * a + 1), ?_⟩
+    all_goals
+      try subst d
+      first
+      | intro j hj; simp at hj; exact Finset.mem_Icc.mpr (by constructor <;> omega)
+      | simp (disch := simp <;> omega) only [Finset.prod_insert, Finset.prod_singleton, ha, hb, hd]
+        ring
+  · rintro T ⟨J, hJ, k, hk⟩
+    obtain ⟨r, rfl⟩ := (hp.dvd_mul.mp (hk ▸ dvd_mul_of_dvd_left ⟨a, ha⟩ _ : p ∣ k * k)).elim id id
+    have hd : p ∣ a * ∏ j ∈ J, (n + j) := ⟨r * r, Nat.eq_of_mul_eq_mul_left hp.pos (by
+      simpa only [ha, mul_assoc, mul_left_comm, mul_comm] using hk)⟩
+    have factor (s : Finset ℕ) : (p ∣ ∏ j ∈ s, (n + j)) ↔ ∃ j ∈ s, p ∣ n + j := by
+      induction s using Finset.induction_on <;> simp_all [Finset.prod_insert, hp.ne_one, hp.dvd_mul, or_and_right, exists_or]
+    obtain ⟨j, hj, hdj⟩ := (factor J).mp ((hp.dvd_mul.mp hd).resolve_left (mt (Nat.le_of_dvd ha₀) (by omega)))
+    obtain ⟨hj₁, hj₂⟩ := Finset.mem_Icc.mp (hJ hj)
+    exact (Nat.le_of_dvd hj₁ (by simpa using Nat.dvd_sub hdj ⟨a, ha⟩)).trans hj₂
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Selfridge proved that $t_n \ll n^{1/2}$ if $P(n)\leq\sqrt{2n}+1$.
 
@@ -86,6 +115,7 @@ theorem erdos_841.variants.selfridge_sqrt :
   sorry
 
 open scoped Classical in
+set_option linter.style.formal_proof_palomar false in
 /--
 Bui, Pratt, and Zaharescu [BPZ24] proved that for at least $x^{1-o(1)}$ many $n\leq x$ we have
 $$t_n \leq \exp(O(\sqrt{\log n\log\log n})).$$
@@ -99,6 +129,7 @@ theorem erdos_841.variants.many_small_values : ∃ K : ℝ,
         (t n : ℝ) ≤ exp (K * √(log n * log (log n)))).card : ℝ) / log x) atTop (𝓝 1) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Bui, Pratt, and Zaharescu [BPZ24] proved that for all non-square $n$
 $$t_n \gg (\log\log n)^{6/5}(\log\log\log n)^{-1/5}.$$

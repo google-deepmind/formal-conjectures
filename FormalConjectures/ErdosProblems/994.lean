@@ -43,7 +43,7 @@ noncomputable def visitAverage (E : Set ℝ) (α : ℝ) (n : ℕ) : ℝ :=
   (∑ k ∈ Finset.Icc 1 n, if Int.fract (k * α) ∈ E then (1 : ℝ) else 0) / n
 
 /--
-Let $E\subseteq (0,1)$ be a meaurable subset with Lebesgue measure $\lambda(E)$. Is it true that,
+Let $E\subseteq (0,1)$ be a measurable subset with Lebesgue measure $\lambda(E)$. Is it true that,
 for almost all $\alpha$,
 $$\lim_{n\to \infty}\frac{1}{n}\sum_{1\leq k\leq n}1_{\{k\alpha \}\in E}=\lambda(E)$$
 for all $E$?
@@ -51,9 +51,9 @@ for all $E$?
 This is a conjecture of Khintchine [Kh23] (with the exceptional null set of $\alpha$ allowed to
 depend on $E$). It is false, and was disproved by Marstrand [Ma70].
 -/
-@[category research solved, AMS 11 28]
-theorem erdos_994 : answer(False) ↔
-    ∀ E ⊆ Ioo (0 : ℝ) 1, MeasurableSet E →
+@[category research solved, question, AMS 11 28]
+theorem erdos_994 :
+    ¬ ∀ E ⊆ Ioo (0 : ℝ) 1, MeasurableSet E →
       ∀ᵐ α : ℝ, Tendsto (visitAverage E α) atTop (nhds (volume E).toReal) := by
   sorry
 
@@ -81,7 +81,7 @@ theorem erdos_994.variants.simultaneous :
     rw [Finset.sum_eq_zero, zero_div]
     intro k hk
     rw [Finset.mem_Icc] at hk
-    rw [if_neg]
+    rw [ite_eq_right]
     rintro ⟨-, hmem⟩
     exact hmem ⟨k - 1, by simp only [Nat.sub_add_cancel hk.1]⟩
   rw [hzero, hvol, ENNReal.toReal_one] at hE

@@ -50,8 +50,8 @@ not the union of countably many triangle-free graphs?
 
 A problem of Erdős and Hajnal [Er87].
 -/
-@[category research open, AMS 5]
-theorem erdos_595 : answer(sorry) ↔
+@[category research open, question, AMS 5]
+theorem erdos_595 :
     ∃ (V : Type*) (_ : Infinite V) (G : SimpleGraph V),
       G.CliqueFree 4 ∧ ¬IsCountableUnionOfTriangleFree G := by
   sorry
@@ -73,8 +73,9 @@ More precisely: for every `n : ℕ` with `1 ≤ n`, there exist a finite type `V
 This is the finite analogue of Problem 595. The proofs of Folkman [Fo70] and Nešetřil–Rödl
 [NeRo75] give different explicit constructions.
 -/
-@[category research solved, AMS 5]
-theorem erdos_595.variants.folkman_finite : answer(True) ↔
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000040"]
+theorem erdos_595.variants.folkman_finite :
     ∀ n : ℕ, 1 ≤ n →
     ∃ (V : Type*) (_ : Fintype V) (G : SimpleGraph V),
       G.CliqueFree 4 ∧

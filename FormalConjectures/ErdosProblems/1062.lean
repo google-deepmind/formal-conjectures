@@ -45,9 +45,10 @@ noncomputable def f (n : ℕ) : ℕ :=
 
 /-- Erdős asked whether the limiting density `f n / n` exists and, if so, whether it is
 irrational. -/
-@[category research open, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000004&version=1"]
 theorem erdos_1062.parts.ii :
-    answer(sorry) ↔ ∃ l, Tendsto (fun n => (f n : ℝ) / n) atTop (𝓝 l) ∧ Irrational l := by
+    ∃ l, Tendsto (fun n => (f n : ℝ) / n) atTop (𝓝 l) ∧ Irrational l := by
   sorry
 
 /-- The interval `[⌊n/3⌋, n]` is fork-free, and therefore `f n` is at least `⌈2n / 3⌉`. -/

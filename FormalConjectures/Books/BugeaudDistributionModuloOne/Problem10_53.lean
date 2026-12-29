@@ -46,7 +46,8 @@ open Real
 Problem 10.53. There is an irrational real number $\xi$ such that $E(\xi) < \log 2$ and
 $E(\xi, b) < \log b$ for some integer $b \ge 2$. Answered by Temur [Tem26].
 -/
-@[category research solved, AMS 11 37]
+@[category research solved, AMS 11 37, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000011"]
 theorem problem_10_53 :
     ∃ ξ : ℝ, Irrational ξ ∧ cfEntropy ξ < (Real.log 2 : EReal) ∧
       ∃ b : ℕ, 2 ≤ b ∧ baseEntropy b ξ < (Real.log b : EReal) := by
@@ -57,7 +58,8 @@ Problem 10.53, in the stronger form that asks for every base at once: there is a
 real number $\xi$ such that $E(\xi) < \log 2$ and $E(\xi, b) < \log b$ for every integer
 $b \ge 2$. Answered by Temur [Tem26].
 -/
-@[category research solved, AMS 11 37]
+@[category research solved, AMS 11 37, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000011"]
 theorem problem_10_53.variants.all_bases :
     ∃ ξ : ℝ, Irrational ξ ∧ cfEntropy ξ < (Real.log 2 : EReal) ∧
       ∀ b : ℕ, 2 ≤ b → baseEntropy b ξ < (Real.log b : EReal) := by
@@ -68,7 +70,8 @@ There are uncountably many numbers as in Problem 10.53. This follows from a resu
 Bugeaud, Fishman, Kleinbock and Weiss [BBFKW10] applied to the Gauss-Cantor set
 $\{[0; 1, a_1, 1, a_2, \ldots] : a_j \in \{1, 2\}\}$, as observed in [Tem26].
 -/
-@[category research solved, AMS 11 37]
+@[category research solved, AMS 11 37, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000011"]
 theorem problem_10_53.variants.uncountable :
     ¬ {ξ : ℝ | Irrational ξ ∧ cfEntropy ξ < (Real.log 2 : EReal) ∧
       ∀ b : ℕ, 2 ≤ b → baseEntropy b ξ < (Real.log b : EReal)}.Countable := by
@@ -83,7 +86,8 @@ quotients gives $E(\xi) \le (\log 2) / 4$, and the displayed inequality forces t
 expansion of $\xi$ to omit a block of zeros, which gives $E(\xi, b) < \log b$ for every
 $b \ge 2$. Temur's $\xi$ is moreover computable.
 -/
-@[category research solved, AMS 11 37]
+@[category research solved, AMS 11 37, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000011"]
 theorem problem_10_53.variants.temur :
     ∃ ξ : ℝ, Irrational ξ ∧ ξ ∈ Set.Ioo (0 : ℝ) 1 ∧
       (∀ n : ℕ, partQuot ξ n = 1 ∨ partQuot ξ n = 2) ∧
