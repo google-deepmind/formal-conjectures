@@ -49,9 +49,9 @@ theorem single_vertex : wildRamsey (⊥ : SimpleGraph (Fin 1)) 1 = 1 := by
     obtain ⟨_, f, _⟩ := h (fun _ ↦ 0)
     exact Nat.succ_le_of_lt (Nat.zero_le _ |>.trans_lt (f 0).isLt)
 
-/-- Conjecture 2.2. For a connected graph with an edge other than the three
-excluded paths, the wild and ordinary Ramsey numbers have asymptotically
-equivalent logarithms. -/
+/-- Conjecture 2.2. Let $G$ be a connected graph with at least one edge. If $G$ is not
+isomorphic to $P_2$, $P_3$ or $P_4$, the logarithms of its wild and ordinary Ramsey numbers
+are asymptotically equivalent as the number of colours tends to infinity. -/
 @[category research open, AMS 5]
 theorem wild_stability {n : ℕ} (G : SimpleGraph (Fin n)) (hc : G.Connected)
     (he : G.edgeSet.Nonempty) (h₂ : ¬ Nonempty (G ≃g pathGraph 2))
