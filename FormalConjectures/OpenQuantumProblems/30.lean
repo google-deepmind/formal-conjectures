@@ -340,7 +340,7 @@ bounded-above set. -/
 @[category API, AMS 15 46 47 81]
 theorem cbNorm_bddAbove [Fintype I] [DecidableEq I] (Φ : Channel I) :
     BddAbove (Set.range fun k : ℕ ↦ ‖LinearMap.toContinuousLinearMap (amplify k Φ)‖) := by
-  refine ⟨∑ i : I, ∑ j : I, ∑ a : I, ∑ b : I, ‖Φ (Matrix.single i j 1) a b‖, ?_⟩
+  refine ⟨∑ q : (I × I) × (I × I), ‖Φ (Matrix.single q.1.1 q.1.2 1) q.2.1 q.2.2‖, ?_⟩
   rintro _ ⟨k, rfl⟩
   let E (r s : I) : Matrix (Fin k × I) (Fin k × I) ℂ :=
     (1 : Matrix (Fin k) (Fin k) ℂ) ⊗ₖ Matrix.single r s (1 : ℂ)
@@ -351,21 +351,21 @@ theorem cbNorm_bddAbove [Fintype I] [DecidableEq I] (Φ : Channel I) :
       EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq,
       Fintype.sum_prod_type, Fintype.sum_prod_type]
     refine Finset.sum_le_sum fun p _ ↦ ?_
-    have hterm (t : I) :
-        ‖(Matrix.toEuclideanLin (E r s) x) (p, t)‖ ^ 2 =
-          if r = t then ‖x (p, s)‖ ^ 2 else 0 := by
-      have hval : (Matrix.toEuclideanLin (E r s) x) (p, t) = if r = t then x (p, s) else 0 := by
-        simp [E, Matrix.mulVec, dotProduct, Fintype.sum_prod_type, Matrix.one_apply,
-          Matrix.single_apply, ite_and]
-      rw [hval]; split_ifs <;> simp
     have hsum : ∑ t : I, ‖(LinearMap.toContinuousLinearMap (Matrix.toEuclideanLin (E r s)) x)
-        (p, t)‖ ^ 2 = ‖x (p, s)‖ ^ 2 :=
-      (Finset.sum_congr rfl fun t _ ↦ hterm t).trans (by simp)
+        (p, t)‖ ^ 2 = ‖x (p, s)‖ ^ 2 := by
+      trans ∑ t : I, if r = t then ‖x (p, s)‖ ^ 2 else 0
+      · refine Finset.sum_congr rfl fun t _ ↦ ?_
+        have hval : (Matrix.toEuclideanLin (E r s) x) (p, t) = if r = t then x (p, s) else 0 := by
+          simp [E, Matrix.mulVec, dotProduct, Fintype.sum_prod_type, Matrix.one_apply,
+            Matrix.single_apply, ite_and]
+        change ‖(Matrix.toEuclideanLin (E r s) x) (p, t)‖ ^ 2 = if r = t then ‖x (p, s)‖ ^ 2 else 0
+        rw [hval]; split_ifs <;> simp
+      · simp
     exact hsum.le.trans (Finset.single_le_sum (f := fun t : I ↦ ‖x (p, t)‖ ^ 2)
       (fun t _ ↦ sq_nonneg _) (Finset.mem_univ s))
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun X ↦ ?_
-  have hdecomp : amplify k Φ X = ∑ i : I, ∑ j : I, ∑ a : I, ∑ b : I,
-      Φ (Matrix.single i j 1) a b • (E a i * X * E j b) := by
+  have hdecomp : amplify k Φ X = ∑ q : (I × I) × (I × I),
+      Φ (Matrix.single q.1.1 q.1.2 1) q.2.1 q.2.2 • (E q.2.1 q.1.1 * X * E q.1.2 q.2.2) := by
     ext ⟨p, u⟩ ⟨q, v⟩
     let M : Matrix I I ℂ := fun r s ↦ X (p, r) (q, s)
     have hM : M = ∑ i : I, ∑ j : I, X (p, i) (q, j) • Matrix.single i j (1 : ℂ) := by
@@ -376,18 +376,13 @@ theorem cbNorm_bddAbove [Fintype I] [DecidableEq I] (Φ : Channel I) :
     simp [E, Matrix.sum_apply, Matrix.mul_apply, Fintype.sum_prod_type, Matrix.one_apply,
       Matrix.single_apply, ite_and, mul_comm]
   change ‖amplify k Φ X‖ ≤ _
-  rw [hdecomp]
-  simp_rw [Finset.sum_mul]
-  refine le_trans (norm_sum_le _ _) (Finset.sum_le_sum fun i _ ↦ ?_)
-  refine le_trans (norm_sum_le _ _) (Finset.sum_le_sum fun j _ ↦ ?_)
-  refine le_trans (norm_sum_le _ _) (Finset.sum_le_sum fun a _ ↦ ?_)
-  refine le_trans (norm_sum_le _ _) (Finset.sum_le_sum fun b _ ↦ ?_)
+  rw [hdecomp, Finset.sum_mul]
+  refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun q _ ↦ ?_)
   rw [norm_smul]
   gcongr
-  calc ‖E a i * X * E j b‖
-      ≤ ‖E a i‖ * ‖X‖ * ‖E j b‖ := (norm_mul_le _ _).trans (by gcongr; exact norm_mul_le _ _)
-    _ ≤ 1 * ‖X‖ * 1 := by gcongr; exact hunit a i; exact hunit j b
-    _ = ‖X‖ := by ring
+  exact (norm_mul_le _ _).trans <| ((mul_le_mul_of_nonneg_right (norm_mul_le _ _)
+    (norm_nonneg _)).trans <| by simpa using mul_le_mul (mul_le_mul_of_nonneg_right
+      (hunit q.2.1 q.1.1) (norm_nonneg X)) (hunit q.1.2 q.2.2) (norm_nonneg _) (by positivity))
 
 /-- Every amplification operator norm is bounded above by the completely bounded norm. -/
 @[category API, AMS 46 47 81]
