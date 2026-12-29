@@ -62,7 +62,8 @@ $V$ denotes the inner vertex boundary (the number of points in $A$ having a neig
 This is the half-size case of [DIRX26, (1.2)]. The hypothesis $n > 0$ is necessary: in dimension
 zero the cardinality hypothesis allows the whole cube, whose boundaries are empty.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000096"]
 theorem mathoverflow_508539 {n : ℕ} (A : Finset (Fin n → Bool))
     (hA : #A = 2 ^ (n - 1)) (hn : 0 < n) :
     4 ^ (n - 1) ≤ #((hypercube n).edgeBoundary A) *

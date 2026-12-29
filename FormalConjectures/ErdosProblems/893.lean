@@ -54,7 +54,8 @@ Kovač and Luca [KoLu25] (building on a heuristic independently found by
 Cambie (personal communication)) have shown that there is no finite limit, in that
 $\lim_{n\to\infty} \frac{f(2n)}{f(n)}$ is unbounded.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000035"]
 theorem erdos_893.variants.unbounded :
    ¬ BddAbove (Set.range fun n : ℕ => (f (2 * n) : ℝ) / f n) := by
   sorry

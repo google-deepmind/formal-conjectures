@@ -1,6 +1,8 @@
 # OEIS Formalization Guidelines
 
-This directory contains formalizations of conjectures and theorems associated with integer sequences from the [On-Line Encyclopedia of Integer Sequences (OEIS)](https://oeis.org/).
+This directory contains formalizations of open conjectures associated with integer sequences from the [On-Line Encyclopedia of Integer Sequences (OEIS)](https://oeis.org/).
+
+**Scope: Do not add solved problems from the OEIS. New additions of solved problems are out of scope, even if they were settled recently; add only open problems.** Solved statements are only in scope here as closely related variants of an open conjecture in the same file, or when updating an existing `research open` problem to `research solved`.
 
 When contributing to or reviewing formalizations in this directory, please follow the specific conventions outlined below in addition to the general repository guidelines in [`AGENTS.md`](../../AGENTS.md).
 

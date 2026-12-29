@@ -74,7 +74,9 @@ theorem erdos_775.variants.spencer :
 For graphs, Spencer [Sp71] constructed a graph which contains cliques of at least
 $n-\log_2n+O(1)$ different sizes, which Moon and Moser [MoMo65] showed to be best possible.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000071"]
 theorem erdos_775.variants.moon_moser :
     ∃ C : ℝ, ∀ n : ℕ, ∀ G : SimpleGraph (Fin n),
       ((SimpleGraph.cliqueSizes G).ncard : ℝ) ≤ (n : ℝ) - Real.logb 2 (n : ℝ) + C := by

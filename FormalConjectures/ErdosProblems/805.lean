@@ -106,7 +106,8 @@ for some constant $c>0$.
 
 Here `log` is the natural logarithm, as in [AlSu07], and the statement is for all large `n`.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000011"]
 theorem erdos_805.variants.alon_sudakov :
     ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop, ¬ ∃ G : SimpleGraph (Fin n),
       IsLocallyRamsey G ⌊c * Real.log n ^ 3 / Real.log (Real.log n)⌋₊ ⌈Real.log n⌉₊ := by
@@ -122,7 +123,8 @@ The $o(1)$ is expressed as: for every $0<\varepsilon<1/2$ and all large $n$ ther
 with $g(n)=\lceil 2^{2^{(\log_2\log_2 n)^{1/2+\varepsilon}}}\rceil$. This form, with the rounding,
 follows from [ABS21, Theorem 2].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000011"]
 theorem erdos_805.variants.alon_bucic_sudakov :
     ∀ ε : ℝ, 0 < ε → ε < 1 / 2 → ∀ᶠ n : ℕ in atTop, ∃ G : SimpleGraph (Fin n),
       IsLocallyRamsey G

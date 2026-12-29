@@ -58,7 +58,8 @@ theorem erdos_445 :
 /--
 Heilbronn (unpublished) proved this for $c$ sufficiently close to $1$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000040"]
 theorem erdos_445.variants.heilbronn :
     ∃ c₀ < 1, ∀ c : ℝ, c > c₀ →
       ∀ᶠ p : ℕ in atTop, p.Prime → ∀ n : ℕ, Erdos445Prop c p n := by

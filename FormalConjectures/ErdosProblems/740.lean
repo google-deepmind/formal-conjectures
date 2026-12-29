@@ -37,10 +37,15 @@ def NoShortOddCycle {V : Type*} (G : SimpleGraph V) (r : ℕ) : Prop :=
 Let $\mathfrak{m}$ be an infinite cardinal and $G$ be a graph with chromatic number $\mathfrak{m}$.
 Let $r\geq 1$. Must $G$ contain a subgraph of chromatic number $\mathfrak{m}$ which does not contain
 any odd cycle of length $\leq r$?
+
+The answer is no (Johan Land, 2026): there is a graph of chromatic number $\aleph_1$ whose
+triangle-free subgraphs all have at most countable chromatic number (failing at $r = 3$).
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000014&version=1"]
 theorem erdos_740 :
-    ∀ (V : Type*) (G : SimpleGraph V),
+    ¬ ∀ (V : Type*) (G : SimpleGraph V),
       ℵ₀ ≤ G.chromaticCardinal →
         ∀ (r : ℕ),
           ∃ (H : G.Subgraph), H.coe.chromaticCardinal = G.chromaticCardinal ∧
