@@ -15,7 +15,7 @@ limitations under the License.
 -/
 module
 
-public import Mathlib.Data.Sign.Basic
+public import Mathlib.Basic.Sign.Basic
 public import Mathlib.GroupTheory.Perm.Sign
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Fintype.BigOperators
