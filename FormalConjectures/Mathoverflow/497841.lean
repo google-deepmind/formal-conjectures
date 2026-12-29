@@ -42,7 +42,7 @@ abbrev Exp (E X : Type*) [PartialOrder E] [PartialOrder X] : Type _ :=
 If $A, B$, and $C$ are bounded posets and every totally-ordered subset of $C$ is finite,
 does $A^C \cong B^C$ imply $A \cong B$?
 -/
-@[category research open, question, AMS 06]
+@[category research open, question, AMS 6]
 theorem mathoverflow_497841 :
     ∀ {A B C : Type*} [PartialOrder A] [OrderBot A] [OrderTop A]
       [PartialOrder B] [OrderBot B] [OrderTop B]
