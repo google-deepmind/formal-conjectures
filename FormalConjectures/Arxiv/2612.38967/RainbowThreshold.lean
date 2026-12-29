@@ -36,9 +36,10 @@ and target size $m$. -/
 def rainbow_threshold.answer (k n m : ℕ) : ℕ := sorry
 
 /--
-Problem 3.1. Determine the least number of colours that suffices for all
-finite graphs of maximum degree at most $k$. The indexed sets may repeat.
-The two embeddings select distinct colours and distinct vertices respectively.
+Problem 3.1. For integers $k \ge 3$ and $1 \le m \le n$, determine the least number of
+colours $r$ such that in every finite simple graph of maximum degree at most $k$, every
+indexed family of $r$ independent sets of size $n$ has a rainbow independent set of size $m$.
+The sets may repeat. The $m$ vertices must be distinct and come from distinct indices.
 -/
 @[category research open, question value, AMS 5]
 theorem rainbow_threshold :
