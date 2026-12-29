@@ -20,6 +20,10 @@ public import FormalConjecturesUtil
 /-!
 # Minimum support of a reduced edge polynomial on connected graphs
 
+For each connected simple graph $G$ on $n$ vertices, reduce
+$1 - \prod_{uv \in E(G)} (1 - x_u x_v)$ using $x_i^2 = x_i$ and collect like terms.
+The sequence $a(n)$ is the minimum number of nonzero terms over all such graphs.
+
 *References:*
 - [A402716](https://oeis.org/A402716)
 -/
@@ -72,9 +76,9 @@ theorem a_4 : a 4 = 5 := by decide +kernel
 theorem a_5 : a 5 = 9 := by decide +kernel
 
 /--
-"Conjecture: a(n) is the minimum of 2^k - k - 1 + 2^(k-1) * Sum_{i=1..k} (2^(l_i) - 1)
-over all 1 <= k <= n and all weak compositions l_1 + ... + l_k = n - k
-(achieved by a clique K_k with l_i leaves attached to vertex i; verified for n <= 16)."
+"Conjecture: $a(n)$ is the minimum of $2^k - k - 1 + 2^{k-1} \sum_{i=1}^k (2^{l_i} - 1)$
+over all $1 \le k \le n$ and all weak compositions $l_1 + \dots + l_k = n - k$
+(achieved by a clique $K_k$ with $l_i$ leaves attached to vertex $i$; verified for $n \le 16$)."
 -/
 @[category research open, AMS 5]
 theorem clique_with_leaves (n : ℕ) (hn : 1 ≤ n) :
