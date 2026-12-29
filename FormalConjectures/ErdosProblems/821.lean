@@ -64,7 +64,9 @@ theorem erdos_821 :
 /--
 Pillai proved that $\limsup g(n)=\infty$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000050"]
 theorem erdos_821.variants.pillai :
     atTop.limsup (fun n : ℕ ↦ (g n : EReal)) = ⊤ := by
   sorry

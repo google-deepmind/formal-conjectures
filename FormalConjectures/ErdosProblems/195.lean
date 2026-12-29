@@ -51,7 +51,8 @@ theorem erdos_195 :
 /--
 Geneson [Ge19] proved that k ≤ 5.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem erdos_195.variants.leq_5_bound :
     5 ≥ sSup {k : ℕ | ∀ f : ℕ ≃ ℤ, HasMonotoneAP f k} := by
   sorry
@@ -59,7 +60,8 @@ theorem erdos_195.variants.leq_5_bound :
 /--
 Adenwalla [Ad22] proved that k ≤ 4.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem erdos_195.variants.leq_4_bound :
     4 ≥ sSup {k : ℕ | ∀ f : ℕ ≃ ℤ, HasMonotoneAP f k} := by
   sorry

@@ -88,7 +88,8 @@ There is a set of area 0.260437 that covers all worms.
 Norwood, Rick; Poole, George (2003), "An improved upper bound for Leo Moser's worm problem",
 Discrete and Computational Geometry, 29 (3): 409–417, doi:10.1007/s00454-002-0774-3, MR 1961007.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000007&version=1"]
 theorem mosers_worm_problem_upper_bound :
     ∃ X ∈ WormCovers, volume X = 0.260437 := by
   sorry
@@ -127,7 +128,8 @@ There is a convex set of area 0.270911861 that covers all worms.
 Wang, Wei (2006), "An improved upper bound for the worm problem",
 Acta Mathematica Sinica, 49 (4): 835–846, MR 2264090.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000007&version=1"]
 theorem convex_mosers_worm_problem_upper_bound :
     ∃ X ∈ WormCovers, Convex ℝ X ∧ volume X = 0.270911861 := by
   sorry
