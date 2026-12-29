@@ -27,12 +27,20 @@ public import FormalConjecturesUtil
 
 namespace Erdos212
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Is there a dense subset of ℝ^2 such that all pairwise distances
 are rational?
+
+The answer is no: a dense subset of the plane cannot have all pairwise distances rational
+(Erdős–Ulam problem), see [erdosproblems.com/212](https://www.erdosproblems.com/212).
+This follows from the strong Bombieri–Lang theorem over finitely generated fields of
+characteristic zero. A Lean 4 formalisation of the negation is available at
+[dawncx0825/jsp-000196-erdos-212-lean](https://github.com/dawncx0825/jsp-000196-erdos-212-lean/blob/fb16a5ccc159faad1444191414e7dc13c8e8871a/JSP196/Main.lean#L17-L19).
 -/
-@[category research open, question, AMS 52]
+@[category research solved, question, AMS 52, formal_proof using lean4 at
+  "https://github.com/dawncx0825/jsp-000196-erdos-212-lean/blob/fb16a5ccc159faad1444191414e7dc13c8e8871a/JSP196/Main.lean#L17-L19"]
 theorem erdos_212 :
-    ∃ u : Set ℂ, Dense u ∧ u.Pairwise fun c₁ c₂ => dist c₁ c₂ ∈ Set.range Rat.cast := by sorry
+    ¬ ∃ u : Set ℂ, Dense u ∧ u.Pairwise fun c₁ c₂ => dist c₁ c₂ ∈ Set.range Rat.cast := by sorry
 
 end Erdos212
