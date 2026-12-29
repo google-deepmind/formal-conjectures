@@ -152,7 +152,8 @@ Balogh, Eberhard, Narayanan, Treglown and Wagner [BENTW17] proved $F(k) \ge 2^{2
 They state the bound for all $k \in \mathbb{N}$. With $A \subseteq \{1, \ldots, N\}$ as here,
 $F(1) = 1$ (`F_one`), so we require $k \ge 2$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000001"]
 theorem erdos_531.variants.bentw (k : ℕ) (hk : 2 ≤ k) :
     (2 : ℝ) ^ ((2 : ℝ) ^ ((k : ℝ) - 1) / k) ≤ F k := by
   sorry

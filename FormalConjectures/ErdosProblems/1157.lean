@@ -61,7 +61,8 @@ theorem erdos_1157.variants.brown_erdos_sos (r t k s : ℕ) (ht : 2 ≤ t) (hr :
 Brown, Erdős and Sós [BES73] proved that for $k>r\geq 2$ and $s>1$,
 $$\mathrm{ex}_r(n,\mathcal{F})\gg_{k,s} n^{(rs-k)/(s-1)}.$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000211"]
 theorem erdos_1157.lower_bound (r k s : ℕ) (hr : 2 ≤ r) (hk : r < k) (hs : 1 < s) :
     ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       c * (n : ℝ) ^ (((r : ℝ) * s - k) / (s - 1 : ℝ)) ≤
