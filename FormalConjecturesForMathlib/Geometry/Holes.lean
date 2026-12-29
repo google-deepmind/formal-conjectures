@@ -26,9 +26,10 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 This file collects the dimension-generic definitions of *convex position*,
 *empty convex polytopes* and *`k`-holes* of finite point sets in `d`-dimensional
-Euclidean space `ℝ^d`. They are used both for the plane (`d = 2`, see
-`FormalConjecturesForMathlib.Geometry.2d`) and for higher dimensions (e.g.
-`d = 3`, see `FormalConjectures.Arxiv.2105.08406.HigherDimHoles`).
+Euclidean space `ℝ^d`, used for higher dimensions (e.g. `d = 3`, see
+`FormalConjectures.Arxiv.2105.08406.HigherDimHoles`). The planar case has its own
+API in `FormalConjecturesForMathlib.Geometry.2d` (`ConvexIndep`, `HasEmptyConvexNGon`,
+`numKHoles`); on point sets in general position the two notions of emptiness agree.
 
 A `k`-gon is a set of `k` points in *convex position* (`ConvexPos`), meaning no
 point lies in the convex hull of the others. A `k`-hole is a `k`-gon whose convex

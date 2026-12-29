@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # The big-line-big-clique conjecture
@@ -42,6 +44,8 @@ position all points are mutually visible.
   Geometry 34 (2005), 497–506.
   [doi:10.1007/s00454-005-1177-z](https://doi.org/10.1007/s00454-005-1177-z).
 -/
+
+@[expose] public section
 
 open EuclideanGeometry
 

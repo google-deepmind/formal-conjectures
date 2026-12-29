@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Higher-dimensional holes: the Erdős–Szekeres problem in `ℝ³`
@@ -56,6 +58,8 @@ Valtr).
   `ℝ³` (Valtr's question) is open.
 -/
 
+@[expose] public section
+
 open scoped Finset
 
 open EuclideanGeometry
@@ -74,11 +78,10 @@ general position in `ℝ³` contains an `8`-hole (equivalently `H(3) ≥ 8`)?
 This is the central open problem of [Sch20]; it is currently unknown. Known:
 `7 ≤ H(3) ≤ 22` (see `h3_7_upper_bound` and `no_23_hole_arbitrarily_large`).
 -/
-@[category research open, AMS 52]
+@[category research open, question, AMS 52]
 theorem eightHoles_in_space3 :
-    answer(sorry) ↔
-      ∃ N : ℕ, ∀ P : Finset (Space 3),
-        InGenPos P → N ≤ P.card → HasKHole 8 (↑P : Set (Space 3)) := by
+    ∃ N : ℕ, ∀ P : Finset (Space 3),
+      InGenPos P → N ≤ P.card → HasKHole 8 (↑P : Set (Space 3)) := by
   sorry
 
 /--

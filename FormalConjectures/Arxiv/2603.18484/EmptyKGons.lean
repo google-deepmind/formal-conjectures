@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 
-import FormalConjecturesUtil
+module
+
+public import FormalConjecturesUtil
 
 /-!
 # Number of `k`-holes in planar point sets
@@ -68,6 +70,8 @@ the quadratic term.
   [A276096](https://oeis.org/A276096) (5-holes).
 -/
 
+@[expose] public section
+
 open EuclideanGeometry
 
 namespace EmptyKGons
@@ -98,11 +102,10 @@ noncomputable def leadingConst (k : ℕ) : ℝ :=
 The known lower bound is `h₃(n) ≥ n² - O(n)` (so `c₃ ≥ 1`); the question is
 whether the leading constant can be pushed above `1`.
 -/
-@[category research open, AMS 52]
+@[category research open, question, AMS 52]
 theorem h3_leading_constant :
-    answer(sorry) ↔
-      ∃ ε : ℝ, 0 < ε ∧ ∀ᶠ n : ℕ in Filter.atTop,
-        (1 + ε) * (n : ℝ) ^ 2 ≤ minKHoles 3 n := by
+    ∃ ε : ℝ, 0 < ε ∧ ∀ᶠ n : ℕ in Filter.atTop,
+      (1 + ε) * (n : ℝ) ^ 2 ≤ minKHoles 3 n := by
   sorry
 
 /--
@@ -112,11 +115,10 @@ theorem h3_leading_constant :
 The known lower bound is `h₄(n) ≥ (1/2) n² - o(n²)` (so `c₄ ≥ 1/2`); the question
 is whether the leading constant exceeds `1/2`.
 -/
-@[category research open, AMS 52]
+@[category research open, question, AMS 52]
 theorem h4_leading_constant :
-    answer(sorry) ↔
-      ∃ ε : ℝ, 0 < ε ∧ ∀ᶠ n : ℕ in Filter.atTop,
-        (1 / 2 + ε) * (n : ℝ) ^ 2 ≤ minKHoles 4 n := by
+    ∃ ε : ℝ, 0 < ε ∧ ∀ᶠ n : ℕ in Filter.atTop,
+      (1 / 2 + ε) * (n : ℝ) ^ 2 ≤ minKHoles 4 n := by
   sorry
 
 /--
@@ -127,11 +129,10 @@ theorem h4_leading_constant :
 Unlike `k = 3, 4`, no quadratic lower bound is known for `k = 5`; only
 super-linear bounds (see `variants` below).
 -/
-@[category research open, AMS 52]
+@[category research open, question, AMS 52]
 theorem h5_quadratic :
-    answer(sorry) ↔
-      ∃ ε : ℝ, 0 < ε ∧ ∀ᶠ n : ℕ in Filter.atTop,
-        ε * (n : ℝ) ^ 2 ≤ minKHoles 5 n := by
+    ∃ ε : ℝ, 0 < ε ∧ ∀ᶠ n : ℕ in Filter.atTop,
+      ε * (n : ℝ) ^ 2 ≤ minKHoles 5 n := by
   sorry
 
 namespace variants
