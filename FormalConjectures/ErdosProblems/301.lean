@@ -87,7 +87,9 @@ theorem erdos_301.parts.ii (f : ℕ → ℕ) (hf : ∀ N, IsMaxNoUnitFractionSum
 Taking $A = \{1, \ldots, N\} \cap (N/2, N]$ gives the lower bound
 $$f(N) \geq (1/2 + o(1))N.$$
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000120"]
 theorem erdos_301.variants.lower_half (f : ℕ → ℕ) (hf : ∀ N, IsMaxNoUnitFractionSumCard N (f N))
     (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ N : ℕ in atTop, ((1 : ℝ) / 2 - ε) * N ≤ f N := by
@@ -97,7 +99,9 @@ theorem erdos_301.variants.lower_half (f : ℕ → ℕ) (hf : ∀ N, IsMaxNoUnit
 Wouter van Doorn proved the upper bound
 $$f(N) \leq (25/28 + o(1))N.$$
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000120"]
 theorem erdos_301.variants.upper_twenty_five_twenty_eighths (f : ℕ → ℕ)
     (hf : ∀ N, IsMaxNoUnitFractionSumCard N (f N)) (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ N : ℕ in atTop, (f N : ℝ) ≤ ((25 : ℝ) / 28 + ε) * N := by

@@ -35,6 +35,8 @@ circle, is `Erdos228.erdos_228` in `FormalConjectures.ErdosProblems.«228»`.
 - [OAI26a] OpenAI, *Asymptotically minimal maxima of real Littlewood polynomials*. OpenAI Math
   Release preprint (2026).
   https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Asymptotically-minimal-maxima-of-real-Littlewood-polynomials-September-23-2026/paper.pdf
+- [OAI26b] OpenAI, *Ultraflat real Littlewood polynomials*. OpenAI Math Release preprint (2026).
+  https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Ultraflat-real-Littlewood-polynomials-October-5-2026/ultraflat-real-littlewood-polynomials.pdf
 -/
 
 @[expose] public section
@@ -105,10 +107,14 @@ $|P(z)| = (1 + o(1))\sqrt{N}$ always"; [Gr24] adds that "the answer to this may 
 We read it as for `green_84`: for every $\varepsilon > 0$ and all sufficiently large $N$ there is
 $f : [N] \to \{-1, 1\}$ with $\bigl||\hat f(\theta)| - \sqrt{N}\bigr| \le \varepsilon\sqrt{N}$ for
 all $\theta$. With unimodular complex coefficients in place of $\pm 1$ such polynomials exist,
-by Kahane's theorem `Erdos230.erdos_230.variants.ultraflat`. For $\pm 1$ coefficients the upper
-half holds: for every $\eta > 0$ and all large $N$ some choice gives $\max_\theta |\hat f(\theta)|
-\le (1 + \eta)\sqrt{N}$ [OAI26a, Theorem 1.1] (which answers `Erdos1150.erdos_1150`), but that
-theorem gives no lower bound for $|\hat f|$.
+by Kahane's theorem `Erdos230.erdos_230.variants.ultraflat`.
+
+OpenAI reports a solution in an unrefereed preprint: [OAI26b, Theorem 1] states that for every
+$\varepsilon \in (0, 1)$ and all large $N$ there are signs
+$\varepsilon_0, \dots, \varepsilon_{N-1} \in \{-1, 1\}$ with
+$(1 - \varepsilon)\sqrt{N} \le |P(z)| \le (1 + \varepsilon)\sqrt{N}$ for all $|z| = 1$, where
+$P(z) = \sum_{k=0}^{N-1} \varepsilon_k z^k$. With $f(n) = \varepsilon_{n-1}$ one has
+$|\hat f(\theta)| = |P(e(\theta))|$.
 -/
 @[category research open, question, AMS 5 30 42]
 theorem green_84.variants.littlewood :

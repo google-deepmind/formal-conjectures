@@ -54,8 +54,12 @@ The **Fermat–Catalan conjecture** states that the equation
 $a^m + b^n = c^k$ has only finitely many solutions $(a,b,c,m,n,k)$ with distinct triplets of values
 $(a^m, b^n, c^k)$ where $a, b, c$ are positive coprime integers and $m, n, k$ are positive integers satisfying
 $\frac 1 m + \frac 1 n + \frac 1 k < 1$.
+
+The conjecture holds: Høystad gave a Lean proof, registered as
+[PALOMAR-2026-12-19-000149](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000149).
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000149"]
 theorem fermat_catalan : fermatCatalanConjecture := by
   sorry
 

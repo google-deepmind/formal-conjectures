@@ -145,7 +145,8 @@ theorem erdos_778.parts.iii : {n | AliceWinsStar n} = erdos_778.parts.iii.answer
 If Alice wins the clique game on $K_n$ for some $n \ge 2$, then Bob wins it on $K_{n+1}$ and on
 $K_{n+2}$ [MaSp24, Propositions 5 and 6].
 -/
-@[category research solved, AMS 5 91]
+@[category research solved, AMS 5 91, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000124"]
 theorem erdos_778.variants.clique_succ {n : ℕ} (hn : 2 ≤ n) (h : AliceWinsClique n) :
     ¬ AliceWinsClique (n + 1) ∧ ¬ AliceWinsClique (n + 2) := by
   sorry
@@ -154,7 +155,8 @@ theorem erdos_778.variants.clique_succ {n : ℕ} (hn : 2 ≤ n) (h : AliceWinsCl
 If Alice wins the clique game on $K_n$ for some $n \ge 25$, then Bob wins it on $K_{n+3}$
 [MaSp24, Proposition 7].
 -/
-@[category research solved, AMS 5 91]
+@[category research solved, AMS 5 91, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000124"]
 theorem erdos_778.variants.clique_add_three {n : ℕ} (hn : 25 ≤ n) (h : AliceWinsClique n) :
     ¬ AliceWinsClique (n + 3) := by
   sorry
@@ -163,7 +165,8 @@ theorem erdos_778.variants.clique_add_three {n : ℕ} (hn : 25 ≤ n) (h : Alice
 The set of $n$ for which Bob wins the clique game on $K_n$ has lower density at least $3/4$
 [MaSp24, Theorem 1].
 -/
-@[category research solved, AMS 5 91]
+@[category research solved, AMS 5 91, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000124"]
 theorem erdos_778.variants.clique_density :
     3 / 4 ≤ {n | ¬ AliceWinsClique n}.lowerDensity := by
   sorry
@@ -172,7 +175,8 @@ theorem erdos_778.variants.clique_density :
 Bob wins the biased clique game in which he claims four edges per turn, for all sufficiently
 large $n$ [MaSp24, Theorem 3].
 -/
-@[category research solved, AMS 5 91]
+@[category research solved, AMS 5 91, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000124"]
 theorem erdos_778.variants.biased_four :
     ∀ᶠ n in Filter.atTop, ¬ AliceWinsBiasedClique 4 n := by
   sorry

@@ -192,7 +192,8 @@ theorem isMaxRank_one : IsMaxRank [1, 1, 1] 1 := by
     simpa using Holor.cprank_upper_bound T
 
 /-- The generic rank of an $m \times n$ matrix is $\min(m, n)$: the 2-tensor case. -/
-@[category textbook, AMS 15]
+@[category textbook, AMS 15, formal_proof using lean4 at
+  "https://github.com/raidwaleed/formal-conjectures-proofs/blob/dcd634a738b4fd8aeeb9d6a1f03a7beb103a2fa6/FormalConjecturesProofs/Arxiv/TensorRank.lean#L175"]
 theorem isGenericRank_matrix (m n : ℕ) : IsGenericRank [m, n] (min m n) := by
   sorry
 
@@ -301,7 +302,9 @@ theorem isMaxRank_two {m n : ℕ} (hm : 2 ≤ m) (hmn : m ≤ n) :
   sorry
 
 /-- Every $n \times n \times 3$ tensor has rank at most $2n - 1$ [SMS10, Theorem 4.5]. -/
-@[category research solved, AMS 15]
+@[category research solved, AMS 15,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000098&version=1"]
 theorem cprank_le_of_three_slices {n : ℕ} (hn : 1 ≤ n) (T : Holor ℂ [n, n, 3]) :
     T.cprank ≤ 2 * n - 1 := by
   sorry

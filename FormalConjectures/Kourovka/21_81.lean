@@ -69,7 +69,8 @@ theorem kourovka_21_81 :
 The conjecture fails for $n = 2$ [NN51]. For $\Gamma = A_5$, the group
 $\mathrm{Aut}(F_2)$ acts on $\mathcal{N}_2(A_5)$ with two orbits, as recalled in [CLT23].
 -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000086"]
 theorem kourovka_21_81.variants.rank_two :
     ∃ N₁ ∈ NormalSubgroupsWithQuotient 2 (alternatingGroup (Fin 5)),
       ∃ N₂ ∈ NormalSubgroupsWithQuotient 2 (alternatingGroup (Fin 5)),
