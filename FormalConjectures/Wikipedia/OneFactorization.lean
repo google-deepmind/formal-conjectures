@@ -114,7 +114,48 @@ $K_{p+1}$ has a perfect 1-factorization for every odd prime $p$ [Wa97].
 @[category research solved, AMS 5]
 theorem perfect_one_factorization_conjecture.variants.prime_add_one (p : ℕ) (hp : p.Prime)
     (hodd : Odd p) : ∃ c : Sym2 (Fin (p + 1)) → Fin (p + 1 - 1), IsPerfectOneFactorization c := by
-  sorry
+  have : Fact p.Prime := ⟨hp⟩
+  have h2 : (2 : ZMod p) ≠ 0 := by
+    exact_mod_cast CharP.cast_ne_zero_of_ne_of_prime (ZMod p) Nat.prime_two
+      (hodd.ne_two_of_dvd_nat (dvd_refl p))
+  let k := (ZMod.finEquiv p).toEquiv.symm
+  let e := (Equiv.optionCongr k).trans (finSuccEquiv p).symm
+  let f (x y : Option (ZMod p)) := x.getD (y.getD 0) + y.getD (x.getD 0)
+  let c := Sym2.lift ⟨fun u v ↦ k (f (e.symm u) (e.symm v)),
+    fun _ _ ↦ congrArg k (add_comm _ _)⟩
+  refine ⟨c, ?_, ?_⟩
+  · unfold IsOneFactorization
+    rw [e.surjective.forall₃]
+    intro u v w
+    have hd (x y : ZMod p) : x + x = y + y ↔ x = y := by
+      rw [← two_mul, ← two_mul, mul_right_inj' h2]
+    cases u <;> cases v <;> cases w <;> simp [c, f, hd]
+    grind
+  intro i j
+  obtain ⟨i, rfl⟩ := k.surjective i
+  obtain ⟨j, rfl⟩ := k.surjective j
+  intro hij
+  let G := SimpleGraph.fromRel fun u v ↦ c s(u, v) = k i ∨ c s(u, v) = k j
+  have edge (x y) (h : f x y = i ∨ f x y = j) : G.Reachable (e x) (e y) := by
+    by_cases he : e x = e y
+    · rw [he]
+    exact Adj.reachable ⟨he, Or.inl (by simpa [c] using h)⟩
+  let a := i / 2
+  refine (connected_iff_exists_forall_reachable G).mpr ⟨e (some a), ?_⟩
+  rw [e.surjective.forall]
+  rintro (_ | x)
+  · apply edge
+    left
+    simp [f, a, ← two_mul, mul_div_cancel₀ _ h2]
+  have hstep (n : ℕ) : G.Reachable (e (some a)) (e (some (a + n * (j - i)))) := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      refine ih.trans ((edge _ (some (i - (a + n * (j - i)))) (Or.inl ?_)).trans
+        (edge _ _ (Or.inr ?_))) <;> simp [f]
+      ring
+  have hne : j - i ≠ 0 := sub_ne_zero.mpr fun h ↦ hij (congrArg k h.symm)
+  simpa [ZMod.natCast_zmod_val, div_mul_cancel₀ _ hne] using hstep ((x - a) / (j - i)).val
 
 /--
 $K_{2p}$ has a perfect 1-factorization for every odd prime $p$ (Anderson; Nakamura) [Wa97].
