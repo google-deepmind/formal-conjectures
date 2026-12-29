@@ -88,7 +88,9 @@ This is a corollary of the Hamiltonian-cycle result in [CHM14, Theorem 2].
 
 *Reference:* [CHM14].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000045"]
 theorem lovasz_conjecture.variants.dense :
     ∀ ε : ℝ, 0 < ε → ∃ n₀ : ℕ, ∀ {V : Type} [Fintype V] [DecidableEq V]
       (G : SimpleGraph V) [DecidableRel G.Adj], n₀ ≤ Fintype.card V →
