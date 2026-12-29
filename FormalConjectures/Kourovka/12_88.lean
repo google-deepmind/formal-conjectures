@@ -22,7 +22,10 @@ public import FormalConjecturesUtil
 
 by V. I. Trofimov
 
-*Reference:* [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), Problem 12.88.
+*References:*
+- [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), Problem 12.88.
+- [Wi17] G. A. Willis, [*The scale function and lattices*](https://arxiv.org/abs/1602.04417),
+  Proc. Amer. Math. Soc. 145 (2017), no. 7, 3185–3190.
 -/
 
 @[expose] public section
@@ -40,10 +43,18 @@ graph, one of which is periodic and the other is not periodic?
 
 The two groups $G$ and $H$ have the same Cayley graph for the generating sets $X$ and $Y$ if there
 is a bijection $e:G\to H$ that preserves adjacency in both directions.
+
+The answer is negative. This follows from Proposition 2.7 of [Wi17], although that paper does not
+mention the problem and version 52 of the Notebook still lists it as open. The automorphism group
+$A$ of the common Cayley graph, with the topology of pointwise convergence, is a totally
+disconnected, locally compact group. Both $G$ and $H$ act on the graph by left multiplication,
+simply transitively on the vertices, so both embed in $A$ as cocompact lattices. If $G$ is periodic,
+then by the proposition every element of $A$ generates a subgroup with compact closure. For an
+element of the discrete subgroup $H$ this subgroup is finite, so $H$ is periodic too.
 -/
-@[category research open, question, AMS 20]
+@[category research solved, question, AMS 20]
 theorem kourovka_12_88 :
-    ∃ (G H : Type) (_ : Group G) (_ : Group H) (X : Set G) (Y : Set H) (e : G ≃ H),
+    ¬ ∃ (G H : Type) (_ : Group G) (_ : Group H) (X : Set G) (Y : Set H) (e : G ≃ H),
       (X.Finite ∧ X⁻¹ = X ∧ 1 ∉ X ∧ Subgroup.closure X = ⊤) ∧
       (Y.Finite ∧ Y⁻¹ = Y ∧ 1 ∉ Y ∧ Subgroup.closure Y = ⊤) ∧
       (∀ g h : G, g⁻¹ * h ∈ X ↔ (e g)⁻¹ * e h ∈ Y) ∧
