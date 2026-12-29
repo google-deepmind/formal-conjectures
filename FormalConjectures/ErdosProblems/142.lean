@@ -20,12 +20,16 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 142
 
-*Reference:* [erdosproblems.com/142](https://www.erdosproblems.com/142)
+*References:*
+- [erdosproblems.com/142](https://www.erdosproblems.com/142)
+- [Er80] Erdős, Paul, *A survey of problems in combinatorial number theory*.
+  Ann. Discrete Math. 6 (1980), 89–115. [Page 92](https://www.renyi.hu/~p_erdos/1980-03.pdf#page=4)
 -/
 
 @[expose] public section
 
 open Asymptotics Filter
+open scoped Topology
 
 namespace Erdos142
 
@@ -64,6 +68,35 @@ theorem erdos_142.variants.isTheta (k : ℕ) :
     (fun N => (r k N : ℝ)) =Θ[atTop] erdos_142.variants.isTheta.answer k := by
   sorry
 
+/--
+Is there a $k \geq 3$ for which $r_k(N)/r_{k+1}(N) \to 0$ as $N \to \infty$?
+See Szemerédi’s remark in [Er80, p. 92].
+-/
+@[category research open, question, AMS 11]
+theorem erdos_142.variants.ratio :
+    ∃ k ≥ 3, Tendsto (fun N => (r k N : ℝ) / r (k + 1) N) atTop (𝓝 0) := by
+  sorry
+
+/-- The ratio tends to zero exactly when $r_k(N) = o(r_{k+1}(N))$.
+For $N \ge 1$ the singleton $\{1\}$ gives a nonzero denominator. -/
+@[category test, AMS 11]
+theorem ratio_tendsto_iff_isLittleO (k : ℕ) :
+    Tendsto (fun N => (r k N : ℝ) / r (k + 1) N) atTop (𝓝 0) ↔
+      (fun N => (r k N : ℝ)) =o[atTop] (fun N => (r (k + 1) N : ℝ)) := by
+  symm
+  apply isLittleO_iff_tendsto'
+  filter_upwards [eventually_ge_atTop 1] with N hN
+  have h : 1 ≤ r (k + 1) N := by
+    unfold r Set.IsAPOfLengthFree.maxCard
+    apply le_csSup
+    · refine ⟨N, ?_⟩
+      rintro _ ⟨S, hS, _, rfl⟩
+      exact (Finset.card_le_card hS).trans_eq (Nat.card_Icc _ _)
+    · refine ⟨{1}, by simpa using hN, ?_, rfl⟩
+      intro s hs hap
+      rw [← hap.card]
+      exact (Set.encard_mono hs).trans_eq (by simp)
+  exact fun h0 => (Nat.cast_ne_zero.mpr (Nat.ne_of_gt h) h0).elim
 
 -- TODO(firsching): at known upper bounds for small k
 
