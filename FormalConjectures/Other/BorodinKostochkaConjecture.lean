@@ -39,6 +39,10 @@ possible: the lexicographic product $C_5[K_3]$ has $\Delta = 8$, $\omega = 6$ an
 * [LSWZ26] Liu, F., Sun, S., Wang, Y., Zeng, J. (2026). "On the Borodin–Kostochka conjecture for
   graphs with large maximum degree." arXiv preprint.
   [arXiv:2603.16670](https://arxiv.org/abs/2603.16670)
+* [Wa26] Wang, H. (2026). "A proof of the Borodin–Kostochka conjecture." Preprint, not yet
+  refereed. [arXiv:2612.33470](https://arxiv.org/abs/2612.33470)
+* [RV26] Rabern, B., Vlessis, C. (2026). "A partition proof of the Borodin–Kostochka conjecture."
+  Preprint, not yet refereed. [arXiv:2612.39535](https://arxiv.org/abs/2612.39535)
 -/
 
 @[expose] public section
@@ -50,6 +54,10 @@ namespace BorodinKostochkaConjecture
 /--
 **The Borodin–Kostochka conjecture.** Every finite graph $G$ with maximum degree
 $\Delta(G) \ge 9$ satisfies $\chi(G) \le \max\{\omega(G), \Delta(G) - 1\}$ [BK77].
+
+Wang [Wa26] and, with another proof, Rabern and Vlessis [RV26] claim proofs, both with a Lean
+formalization. The preprints have not yet been refereed and no Palomar entry was found, so the
+problem is kept open here.
 -/
 @[category research open, AMS 5]
 theorem borodin_kostochka_conjecture :
