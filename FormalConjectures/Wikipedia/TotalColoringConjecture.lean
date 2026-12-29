@@ -134,7 +134,9 @@ $\chi''(G) \le \Delta(G) + C$.
 
 *Reference:* [MR98].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000014"]
 theorem total_coloring_conjecture.variants.molloy_reed :
     ∃ C : ℕ, ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
       G.totalChromaticNumber ≤ G.maxDegree + C := by
