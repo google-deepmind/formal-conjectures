@@ -30,8 +30,8 @@ $c \le y$; the player forced to take $(0, 0)$ loses.
   Explicit winning opening moves are elementary for $n \times n$ and $2 \times n$ boards.
 * **Uniqueness of winning opening moves.** Gale observed that winning opening moves appear unique
   on $3 \times n$ boards and asked whether uniqueness holds in general. Ken Thompson and M. Beeler
-  found the counterexample $8 \times 10$, while Erez Sheiner (2026) settled the three-row case
-  affirmatively for all $n \ge 1$.
+  found the counterexample $8 \times 10$, and Erez Sheiner (2026) gave a preprint proof of the
+  three-row case for all $n \ge 1$.
 * **Infinite 3D Chomp.** Gale offered a 200 USD prize for determining whether Chomp played on the
   infinite poset $\mathbb{N}^3$ under coordinatewise order is a first-player win.
 
@@ -118,9 +118,9 @@ theorem not_unique_winning_move_8_10 :
     ¬ ∃! sq : ℕ × ℕ, sq ∈ rect 8 10 ∧ sq ≠ (0, 0) ∧ ¬ Winning (chomp (rect 8 10) sq) := by
   sorry
 
-/-- Every $3 \times n$ Chomp rectangle ($n \ge 1$) has a unique winning opening move (asked by Gale
-in 1974 and settled by [Sheiner, 2026](https://arxiv.org/abs/2605.23837)). -/
-@[category research solved, AMS 5 91]
+/-- Every $3 \times n$ Chomp rectangle ($n \ge 1$) has a unique winning opening move (observed by
+Gale in 1974; a preprint proof is given in [Sheiner, 2026](https://arxiv.org/abs/2605.23837)). -/
+@[category research open, AMS 5 91]
 theorem three_row_unique_winning_move (n : ℕ) (hn : 1 ≤ n) :
     ∃! sq : ℕ × ℕ, sq ∈ rect 3 n ∧ sq ≠ (0, 0) ∧ ¬ Winning (chomp (rect 3 n) sq) := by
   sorry
