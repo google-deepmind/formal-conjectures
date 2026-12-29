@@ -75,7 +75,8 @@ theorem linearization_conjecture : ∀ n : ℕ, LinearizationProp n := by
   sorry
 
 /-- The linearization conjecture holds for $n = 2$ [Gu62]. -/
-@[category research solved, AMS 14]
+@[category research solved, AMS 14, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000167"]
 theorem linearization_conjecture.variants.dim_two : LinearizationProp 2 := by
   sorry
 

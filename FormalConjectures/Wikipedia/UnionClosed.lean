@@ -38,7 +38,7 @@ variable {n : Type*} [DecidableEq n] {A : Finset (Finset n)}
 namespace UnionClosed
 
 abbrev IsUnionClosed (A : Finset (Finset n)) : Prop :=
-  ∀ᵉ (X ∈ A) (Y ∈ A), X ∪ Y ∈ A
+  ∀ X ∈ A, ∀ Y ∈ A, X ∪ Y ∈ A
 
 @[category API, AMS 5]
 lemma isUnionClosed_univ (n : Type*) [DecidableEq n] [Fintype n] :

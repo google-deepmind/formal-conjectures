@@ -43,7 +43,9 @@ the set of vertices $v$ at which $\mathrm{even}(v)$ is largest.
 The claim is false for the star $K_{1,5}$: $\gamma_t(K_{1,5}) = 2$, while each leaf has
 $\mathrm{even} = 5$ and the centre has $\mathrm{even} = 1$, so $|S| / 2 = 5/2$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000053"]
 theorem conjecture270 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected → 2 ≤ Fintype.card α → G.minDegree ≤ 3 →
