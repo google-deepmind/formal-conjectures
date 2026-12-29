@@ -63,7 +63,58 @@ everywhere (the Borel–Cantelli lemma). -/
 theorem erdos_999.variants.easy_direction (f : ℕ → ℝ) (hf : ∀ q, 0 ≤ f q)
     (h : ∀ᵐ x : ℝ, IsApproximable f x) :
     ¬ Summable fun q : ℕ ↦ (Nat.totient q : ℝ) * f q / q := by
-  sorry
+  intro hsum
+  obtain ⟨Q, hQ⟩ := Filter.eventually_atTop.mp
+    (hsum.tendsto_atTop_zero.eventually (Iio_mem_nhds one_pos))
+  let E : ℕ → Set ℝ := fun q ↦ if Q ≤ q ∧ 0 < q then
+    ⋃ a ∈ ({-1, 0, 1} : Finset ℤ), ⋃ r ∈ (Finset.range q).filter q.Coprime,
+      Metric.ball ((((r : ℤ) + a * q : ℤ) : ℝ) / q) (f q / q) else ∅
+  have hnull : volume (Filter.limsup E Filter.atTop) = 0 := by
+    refine measure_limsup_atTop_eq_zero (ne_top_of_le_ne_top (b := ∑' q,
+      ENNReal.ofReal (6 * ((Nat.totient q : ℝ) * f q / q))) ?_ (ENNReal.tsum_le_tsum fun q ↦ ?_))
+    · rw [← ENNReal.ofReal_tsum_of_nonneg (fun q ↦ by have := hf q; positivity) (hsum.mul_left 6)]
+      exact ENNReal.ofReal_ne_top
+    · dsimp only [E]; split_ifs with hq
+      · refine (measure_biUnion_finset_le _ _).trans
+          ((Finset.sum_le_sum fun _ _ ↦ measure_biUnion_finset_le _ _).trans ?_)
+        simp only [Real.volume_ball, Finset.sum_const, nsmul_eq_mul,
+          show ((Finset.range q).filter q.Coprime).card = Nat.totient q from rfl,
+          show ({-1, 0, 1} : Finset ℤ).card = 3 by decide]
+        rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_natCast,
+          ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity)]
+        exact ENNReal.ofReal_le_ofReal (by push_cast; ring_nf; rfl)
+      · simp
+  have hsub : ∀ x ∈ Set.Icc (0 : ℝ) 1, IsApproximable f x → x ∈ Filter.limsup E Filter.atTop := by
+    intro x hx hax; rw [Filter.mem_limsup_iff_frequently_mem, Filter.frequently_atTop]; intro N
+    obtain ⟨q, ⟨hq, p, hcop, hlt⟩, hNq⟩ := hax.exists_gt (max N Q)
+    refine ⟨q, by omega, ?_⟩; dsimp only [E]; rw [if_pos ⟨by omega, hq⟩]
+    simp only [Set.mem_iUnion, Finset.mem_filter, Finset.mem_range, exists_prop]
+    have hfq : f q / q < 1 := by
+      have : (1 : ℝ) ≤ Nat.totient q := by exact_mod_cast Nat.totient_pos.mpr hq
+      have := hQ q (by omega); have := div_nonneg (hf q) (Nat.cast_nonneg q)
+      nlinarith [mul_div_assoc (Nat.totient q : ℝ) (f q) (q : ℝ)]
+    have hqR : (0 : ℝ) < q := Nat.cast_pos.mpr hq
+    have hp1 : -(q : ℤ) < p := by
+      have : (-1 : ℝ) * q < p := (lt_div_iff₀ hqR).mp (by linarith [(abs_lt.mp hlt).2, hx.1])
+      exact_mod_cast (by push_cast; linarith : (-(q : ℤ) : ℝ) < p)
+    have hp2 : p < 2 * (q : ℤ) := by
+      have : (p : ℝ) < 2 * q := (div_lt_iff₀ hqR).mp (by linarith [(abs_lt.mp hlt).1, hx.2])
+      exact_mod_cast (by push_cast; linarith : (p : ℝ) < ((2 * (q : ℤ) : ℤ) : ℝ))
+    have hmod0 : 0 ≤ p % q := Int.emod_nonneg p (by positivity)
+    have hmodlt : p % q < q := Int.emod_lt_of_pos p (by positivity)
+    have hdiv := Int.emod_add_mul_ediv p q
+    refine ⟨p / q, ?_, (p % q).toNat, ⟨by omega, ?_⟩, ?_⟩
+    · simp only [Finset.mem_insert, Finset.mem_singleton]
+      have : -2 < p / q := (by nlinarith); have : p / q < 2 := (by nlinarith); omega
+    · rw [Nat.Coprime, ← Int.gcd_natCast_natCast, Int.toNat_of_nonneg hmod0,
+        ← Int.gcd_add_mul_left_right (q : ℤ) (p % q) (p / q), hdiv, Int.gcd_comm]; exact hcop
+    · rw [Metric.mem_ball, Real.dist_eq, show (((p % q).toNat : ℤ) + p / q * q) = p by
+        rw [Int.toNat_of_nonneg hmod0]; linarith]; exact hlt
+  have hae : ∀ᵐ x : ℝ, x ∉ Set.Icc (0 : ℝ) 1 := by
+    filter_upwards [h, (by simpa [ae_iff] using hnull : ∀ᵐ x : ℝ, x ∉ Filter.limsup E Filter.atTop)]
+      with x hax hnx hx; exact hnx (hsub x hx hax)
+  rw [ae_iff] at hae; simp only [not_not, Set.ofPred_mem_eq, Real.volume_Icc] at hae
+  norm_num at hae
 
 /-- Erdős [Er64b] proved the conjecture in the special case when $f(q)q$ is bounded. -/
 @[category research solved, AMS 11]
