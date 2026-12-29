@@ -155,7 +155,9 @@ $P : \mathbb{F}_2^n \to \mathbb{F}_2$ with
 $|\mathbb{E}_x f(x) (-1)^{P(x)}| \gg K^{-C_5}$. Here $\delta = 1/K \in (0, 1]$, and
 `ZMod.stdAddChar` on `ZMod 2` is $t \mapsto (-1)^t$. The constants are absolute.
 -/
-@[category research solved, AMS 5 11 42]
+@[category research solved, AMS 5 11 42,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000266"]
 theorem green_56.variants.s_two_char_two :
     ∃ c C : ℝ, 0 < c ∧ 0 < C ∧
       ∀ (n : ℕ) (f : 𝔽 2 n → ℂ), (∀ x, ‖f x‖ ≤ 1) →
