@@ -32,13 +32,15 @@ open SimpleGraph
 namespace WrittenOnTheWallII.GraphConjecture6
 variable {α : Type*} [Fintype α] [DecidableEq α] [Nontrivial α]
 
+set_option linter.style.formal_proof_palomar false in
 /--
 WOWII [Conjecture 6](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
 
 For a connected graph `G` we have
 `Ls(G) ≥ 1 + n(G) - m(G) - a(G)` where `a(G)` is defined via independent sets.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/d01e88f5a22a79c5ce361309b477f9e2545251bb/proofs/WOWII_GraphConjecture6/Bridge_WOWII_GraphConjecture6.lean"]
 theorem conjecture6 (G : SimpleGraph α) [DecidableRel G.Adj] (h_conn : G.Connected) :
     1 + (Fintype.card α : ℝ) - matchingNumber G - α(G) ≤ Ls G := by
   sorry
