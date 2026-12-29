@@ -78,9 +78,10 @@ noncomputable def partialProduct (N : ℕ) : ℝ :=
     (p : ℝ) * (p - 2 : ℝ) / ((p - 1 : ℝ) ^ 2 + 1)
 
 /--
-"Conjecture: let C-(K) and C+(K) be the numbers of k <= K such that k^2 + 1
-(resp. k^2 - 1) is the sum of two consecutive primes. Then C-(K)/C+(K) ->
-A403063 = 0.546077... = Product_{p prime, p == 3 (mod 4)} p(p-2)/((p-1)^2+1)."
+"Conjecture: let $C_-(K)$ and $C_+(K)$ be the numbers of $k \le K$ such that $k^2 + 1$
+(resp. $k^2 - 1$) is the sum of two consecutive primes. Then $C_-(K)/C_+(K) \to
+\mathrm{A403063} = 0.546077\ldots =
+\prod_{p \text{ prime},\,p \equiv 3 \pmod{4}} \frac{p(p-2)}{(p-1)^2+1}$."
 -/
 @[category research open, AMS 11]
 theorem ratio_limit :
