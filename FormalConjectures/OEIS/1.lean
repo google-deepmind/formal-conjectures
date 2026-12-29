@@ -13,16 +13,15 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjectures.Util.ProblemImports
+public import FormalConjecturesUtil
 
 /-!
-# Surjectivity of the group number function (A000001)
+# Number of groups of order $n$
 
-The number of groups of order $n$, $\mathrm{gnu}(n)$, is the OEIS sequence
-[A000001](https://oeis.org/A000001). Conway, Dietrich and O'Brien conjecture (Conjecture 8.1)
-that this function is surjective, i.e. every natural number arises as the number of groups
-of some order.
+$\mathrm{gnu}(n)$ is the number of groups of order $n$, up to isomorphism. The definition is
+`GroupNumberFunction.groupNumber`.
 
 *References:*
 - [A000001](https://oeis.org/A000001)
@@ -32,27 +31,52 @@ of some order.
   ([pdf](https://www.math.auckland.ac.nz/~obrien/research/gnu.pdf))
 -/
 
-open GroupNumberFunction
+@[expose] public section
 
 namespace OeisA1
 
-/--
-The group number function `groupNumber` is surjective: every natural number is the number of
-groups of some order. This is Conjecture 8.1 of Conway, Dietrich and O'Brien.
+open GroupNumberFunction
 
-(The value $\mathrm{gnu}(0)$ is not considered in the paper, but the OEIS convention is
-`groupNumber 0 = 0`.)
+/-- There are no groups of order $0$. -/
+@[category test, AMS 20]
+theorem groupNumber_0 : groupNumber 0 = 0 := groupNumber_zero
+
+/-- There is exactly one group of order $1$, the trivial group. -/
+@[category test, AMS 20]
+theorem groupNumber_1 : groupNumber 1 = 1 := groupNumber_one
+
+/-- There is exactly one group of order $2$. -/
+@[category test, AMS 20]
+theorem groupNumber_2 : groupNumber 2 = 1 := groupNumber_of_prime Nat.prime_two
+
+/-- There is exactly one group of order $3$. -/
+@[category test, AMS 20]
+theorem groupNumber_3 : groupNumber 3 = 1 := groupNumber_of_prime Nat.prime_three
+
+/-- There are exactly two groups of order $4$: the cyclic group and the Klein four-group. -/
+@[category test, AMS 20]
+theorem groupNumber_4 : groupNumber 4 = 2 := groupNumber_four
+
+/--
+"Every positive integer is a group number." This is Conjecture 8.1 of Conway, Dietrich and
+O'Brien.
+
+The paper does not consider $\mathrm{gnu}(0)$. Here $\mathrm{gnu}(0) = 0$, as in the OEIS, so the
+conjecture says that $\mathrm{gnu}$ is surjective onto the natural numbers.
 -/
 @[category research open, AMS 20]
 theorem groupNumber_surjective : Function.Surjective groupNumber := by
   sorry
 
 /--
-A stronger conjecture, credited to R. Keith Dennis, that every natural number is the number
-of groups of order $n$ for some squarefree $n$.
+A stronger conjecture of R. Keith Dennis: every positive integer is the number of groups of order
+$n$ for some squarefree $n$.
+
+The value $0$ is excluded because it is taken only at $n = 0$, which is not squarefree.
 -/
 @[category research open, AMS 20]
-theorem groupNumber_exists_squarefree : ∀ y, ∃ x : ℕ, Squarefree x ∧ groupNumber x = y := by
+theorem groupNumber_exists_squarefree :
+    ∀ y, 0 < y → ∃ x : ℕ, Squarefree x ∧ groupNumber x = y := by
   sorry
 
 /--
@@ -61,36 +85,12 @@ Dennis' squarefree conjecture (`groupNumber_exists_squarefree`) implies surjecti
 -/
 @[category API, AMS 20]
 theorem groupNumber_surjective_of_exists_squarefree
-    (h : ∀ y, ∃ x : ℕ, Squarefree x ∧ groupNumber x = y) : Function.Surjective groupNumber := by
+    (h : ∀ y, 0 < y → ∃ x : ℕ, Squarefree x ∧ groupNumber x = y) :
+    Function.Surjective groupNumber := by
   intro y
-  grind [h y]
-
-/-
-Initial values of the sequence
--/
-
-/-- There are no groups of order `0`, so `groupNumber 0 = 0`. -/
-@[category textbook, AMS 20]
-theorem groupNumber_0 : groupNumber 0 = 0 := sorry
-
-/-- There is exactly one group of order `1` (the trivial group). -/
-@[category textbook, AMS 20]
-theorem groupNumber_1 : groupNumber 1 = 1 := sorry
-
-/-- There is exactly one group of order `2`. -/
-@[category textbook, AMS 20]
-theorem groupNumber_2 : groupNumber 2 = 1 := sorry
-
-/-- There is exactly one group of order `3`. -/
-@[category textbook, AMS 20]
-theorem groupNumber_3 : groupNumber 3 = 1 := sorry
-
-/-- There are exactly two groups of order `4`: the cyclic group and the Klein four-group. -/
-@[category textbook, AMS 20]
-theorem groupNumber_4 : groupNumber 4 = 2 := sorry
-
-/-- For any prime `p`, there is exactly one group of order `p` (the cyclic group). -/
-@[category textbook, AMS 20]
-theorem groupNumber_ofPrime (p : ℕ) (hprim : p.Prime): groupNumber p = 1 := sorry
+  obtain rfl | hy := Nat.eq_zero_or_pos y
+  · exact ⟨0, groupNumber_zero⟩
+  · obtain ⟨x, -, hx⟩ := h y hy
+    exact ⟨x, hx⟩
 
 end OeisA1
