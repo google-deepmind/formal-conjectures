@@ -58,7 +58,12 @@ theorem erdos_368.upper_bound :
     ∀ ε : ℝ, 0 < ε → ∃ᶠ n : ℕ in atTop, (F n : ℝ) < Real.log n ^ (2 + ε) := by
   sorry
 
-/-- Pólya [Po18] proved that $F(n)\to\infty$ as $n\to\infty$. -/
+/-- Pólya [Po18] proved that $F(n)\to\infty$ as $n\to\infty$.
+
+A verbatim Lean 4 reduction from the `abc` conjecture (`Statements.abc`, proved in
+`lsernau/abc-lean@6b1a33c1`, independently verified at `https://math.mit.edu/~drew/abc-lean/`)
+is verified in `https://github.com/Magicalliuning/erdos-368-polya-abc-lean`
+(commit `d47578e`). -/
 @[category research solved, AMS 11]
 theorem erdos_368.variants.tendsto : Tendsto F atTop atTop := by
   sorry
