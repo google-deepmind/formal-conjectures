@@ -50,7 +50,13 @@ theorem green_44 :
       10 * remaining.card ≤ N := by
   sorry
 
-/-- The answer is affirmative if the primes are all less than $N^{1/2}$, by the large sieve. [Gr24] -/
+/--
+The answer is affirmative if the primes are all less than $N^{1/2}$, by the large sieve. [Gr24]
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/green-44-large-sieve-sqrt-lean` (commit `4cc3061`).
+-/
 @[category research solved, AMS 11]
 theorem green_44.variants.less_than_sqrt :
     ∀ (N : ℕ) (p : Fin 1000 → ℕ) (A : (i : Fin 1000) → Finset (ZMod (p i))),
