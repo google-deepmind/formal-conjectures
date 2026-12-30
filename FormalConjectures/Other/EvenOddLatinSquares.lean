@@ -133,7 +133,12 @@ theorem alon_tarsi.variants.odd (n : ℕ) (hn : Odd n) (h1 : 1 < n) : numEven n 
       right_inv := fun ⟨L, _⟩ => Subtype.ext (hinv L) }
 
 /-- For an odd prime $p$, $ELS(p + 1) - OLS(p + 1) \equiv (-1)^{(p+1)/2} p^2 \pmod{p^3}$ [Dr97],
-so the conjecture holds for $n = p + 1$. -/
+so the conjecture holds for $n = p + 1$.
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/alon-tarsi-prime-add-one-lean` (commit `64ab753`).
+-/
 @[category research solved, AMS 5]
 theorem alon_tarsi.variants.prime_add_one (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) :
     (numEven (p + 1) : ℤ) - numOdd (p + 1) ≡ (-1) ^ ((p + 1) / 2) * p ^ 2 [ZMOD p ^ 3] := by
