@@ -49,7 +49,8 @@ Erdős, Pomerance, and Sárközy [EPS87] proved that if φ(n+k) are all distinct
 K ≤ n / exp(c (log n)^{1/3}) for some constant c > 0.
 Here we state the existence of such a constant c.
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000047"]
 theorem erdos_1004.variants.le_of_isDistinctTotientRun :
     ∃ (c : ℝ) (hc : c > 0),
       ∀ᶠ n in atTop, ∀ (K : ℕ), IsDistinctTotientRun n K →

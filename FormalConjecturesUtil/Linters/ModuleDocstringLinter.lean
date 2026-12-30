@@ -40,21 +40,10 @@ register_option linter.style.moduleDocstring : Bool := {
 
 namespace ModuleDocstringLinter
 
-/-- Files whose first non-`moduleDoc` command has already been
-processed (so we emit the "missing" warning at most once). -/
-private initialize checkedForDoc :
-    IO.Ref (Std.HashSet String) ← IO.mkRef {}
-
-/-- The module docstring linter checks two things:
-- A file that has **no** `/-! ... -/` block gets a warning on its
-  first non-`moduleDoc` command.
-- A file that has **more than one** `/-! ... -/` block gets a
-  warning on each extra block. -/
-def moduleDocstringLinter : Linter where run := withSetOptionIn fun stx ↦ do
-  let fileName ← getFileName
+private def checkModuleDocstring (checked : Bool) : Syntax → CommandElabM Bool :=
+    withSetOptionIn fun stx ↦ do
   let env ← getEnv
   if stx.getKind == ``Lean.Parser.Command.moduleDoc then
-    -- Duplicate check
     let numDocs := (getMainModuleDoc env).size + (getMainVersoModuleDocs env).snippets.size
     if numDocs > 1 then
       Lean.Linter.logLintIf linter.style.moduleDocstring stx
@@ -62,18 +51,17 @@ def moduleDocstringLinter : Linter where run := withSetOptionIn fun stx ↦ do
          (`/-! ... -/`). Only the first one is treated as \
          module documentation; convert additional ones to \
          regular comments (`/- ... -/`)."
-  else
-    -- Missing check: on the first non-moduleDoc command,
-    -- warn if no moduleDoc has been seen for this file.
-    let checked ← checkedForDoc.get
-    unless checked.contains fileName do
-      checkedForDoc.modify (·.insert fileName)
-      let hasDoc := !(getMainModuleDoc env).isEmpty || !(getMainVersoModuleDocs env).snippets.isEmpty
-      unless hasDoc do
-        Lean.Linter.logLintIf linter.style.moduleDocstring stx
-          "This file has no module docstring (`/-! ... -/`). \
-           Add one after the imports to document the file."
+    return checked
+  unless checked do
+    if (getMainModuleDoc env).isEmpty && (getMainVersoModuleDocs env).snippets.isEmpty then
+      Lean.Linter.logLintIf linter.style.moduleDocstring stx
+        "This file has no module docstring (`/-! ... -/`). \
+         Add one after the imports to document the file."
+  return true
 
-initialize addLinter moduleDocstringLinter
+/-- Track whether the first non-documentation command has been checked.
+Lean passes this state in source order even when elaboration is asynchronous. -/
+initialize moduleDocstringLinter : StatefulLinter Bool Unit ←
+  registerStatefulLinter false (post := fun stx checked _ _ _ ↦ checkModuleDocstring checked stx)
 
 end ModuleDocstringLinter

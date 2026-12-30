@@ -75,7 +75,9 @@ open scoped Classical in
 /-- There are arbitrarily large configurations with no four collinear points and
 $\sim n^2/6$ three-point lines, constructed by Burr, Grünbaum, and Sloane [BGS74]
 and Füredi and Palásti [FuPa84]. The index need not equal the number of points. -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000054"]
 theorem erdos_211.variants.sharpness :
   ∃ s : ℕ → Finset ℝ²,
     Tendsto (fun i => (s i).card) atTop atTop ∧

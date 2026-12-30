@@ -49,7 +49,8 @@ The set of integers which are the sum of at most two $2$-powerful numbers has de
 
 Erdős called this 'easy'. Baker and Brüdern [BaBr94] gave the first proof in the literature.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000057"]
 theorem erdos_940.variants.two :
     {n : ℕ | ∃ (S : Multiset ℕ),
       S.card ≤ 2 ∧ (∀ s ∈ S, (2).Full s) ∧ n = S.sum}.HasDensity 0 := by

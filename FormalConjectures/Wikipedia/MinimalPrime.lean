@@ -119,18 +119,44 @@ for every $b \in \mathbb{N}$, the set of primes satisfying `IsMinimalPrimeInBase
 @[category textbook, AMS 11 68]
 theorem minimal_primes_finite_in_every_base (b : ℕ) :
     {p : ℕ | IsMinimalPrimeInBase b p}.Finite := by
-  sorry
+  rcases Nat.lt_or_ge b 2 with hb | hb
+  · refine Set.Finite.subset Set.finite_empty fun p hp => ?_
+    exact absurd hp.1 (by omega)
+  -- digit lists of base `b` expansions are partially well-ordered by `Sublist` (Higman)
+  have hpwo : {l : List ℕ | ∀ x, x ∈ l → x ∈ Set.Iio b}.PartiallyWellOrderedOn
+      (List.SublistForall₂ (· = ·)) :=
+    Set.PartiallyWellOrderedOn.partiallyWellOrderedOn_sublistForall₂ (· = ·)
+      (Set.finite_Iio b).partiallyWellOrderedOn
+  have hsub : ∀ l₁ l₂ : List ℕ, List.SublistForall₂ (· = ·) l₁ l₂ ↔ l₁.Sublist l₂ := by
+    intro l₁ l₂
+    rw [List.sublistForall₂_iff, List.forall₂_eq_eq_eq]
+    exact ⟨fun ⟨l, hl, h⟩ => hl ▸ h, fun h => ⟨l₁, rfl, h⟩⟩
+  have hanti : IsAntichain (List.SublistForall₂ (· = ·))
+      (Nat.digits b '' {p : ℕ | IsMinimalPrimeInBase b p}) := by
+    rintro _ ⟨q, hq, rfl⟩ _ ⟨p, hp, rfl⟩ hne hqp
+    refine hp.2.2 ⟨q, hq.2.1, fun h => hne (h ▸ rfl), (hsub _ _).1 hqp⟩
+  have himg : (Nat.digits b '' {p : ℕ | IsMinimalPrimeInBase b p}).Finite := by
+    refine hanti.finite_of_partiallyWellOrderedOn (hpwo.mono ?_)
+    rintro _ ⟨p, -, rfl⟩ x hx
+    exact Nat.digits_lt_base (by omega) hx
+  refine Set.Finite.of_finite_image himg ?_
+  intro p _ q _ h
+  rw [← Nat.ofDigits_digits b p, ← Nat.ofDigits_digits b q, h]
 
 /-- Base-$10$ classification (Shallit 2000): exactly $26$ primes satisfy
 `IsMinimalPrimeInBase 10 p`. -/
-@[category research solved, AMS 11 68]
+@[category research solved, AMS 11 68,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000053"]
 theorem base_ten_minimal_primes_card :
     {p : ℕ | IsMinimalPrimeInBase 10 p}.ncard = 26 := by
   sorry
 
 /-- Explicit base-$10$ minimal prime set (Shallit 2000, `OEIS A071062`): the primes satisfying
 `IsMinimalPrimeInBase 10 p` are precisely the $26$ integers listed below. -/
-@[category research solved, AMS 11 68]
+@[category research solved, AMS 11 68,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000053"]
 theorem base_ten_minimal_primes_eq :
     {p : ℕ | IsMinimalPrimeInBase 10 p} =
       {2, 3, 5, 7, 11, 19, 41, 61, 89, 409, 449, 499, 881, 991, 6469, 6949, 9001, 9049, 9649,

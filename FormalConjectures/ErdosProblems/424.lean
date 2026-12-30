@@ -76,9 +76,23 @@ theorem erdos_424 : 0 < generatedSet.lowerDensity := by
 /--
 A literal interpretation of "positive density": the natural density of `generatedSet` exists
 (i.e. the lower and upper density agree) and is positive.
+
+The answer is yes: the density is `2 / 3`, see `erdos_424.variants.density_two_thirds`.
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000051&version=1"]
 theorem erdos_424.variants.exact_density : generatedSet.HasPosDensity := by
+  sorry
+
+/--
+The set of integers which eventually appear has natural density `2 / 3`. No larger value is
+possible, since none of them is congruent to `1` modulo `3`.
+
+The linked formal proof is by Opwis and Claude.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000051&version=1"]
+theorem erdos_424.variants.density_two_thirds : generatedSet.HasDensity (2 / 3) := by
   sorry
 
 -- TODO(firsching): formalize the statements from the additional material

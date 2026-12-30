@@ -44,7 +44,8 @@ positive upper Banach density and with $t \geq 0$.
 
 The inclusion says that every $b_1+b_2+t$ is an element of `A`, as an integer.
 -/
-@[category research solved, question, AMS 5 11]
+@[category research solved, question, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-16-000022"]
 theorem erdos_656 :
     ∀ A : Set ℕ, 0 < A.upperDensity →
       ∃ B ⊆ A, B.Infinite ∧ ∃ t : ℤ, ∀ b₁ ∈ B, ∀ b₂ ∈ B, b₁ ≠ b₂ →

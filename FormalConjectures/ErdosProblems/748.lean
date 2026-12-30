@@ -97,7 +97,8 @@ theorem erdos_748.variants.lower_bound (n : ℕ) :
     _ ≤ (f n : ℝ) := by exact_mod_cast hcard
 
 /-- Green [Gr04] and Sapozhenko [Sa03] proved that $f(n) \ll 2^{n/2}$. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem erdos_748.variants.green_sapozhenko :
     ∃ C : ℝ, ∀ n : ℕ, (f n : ℝ) ≤ C * 2 ^ ((n : ℝ) / 2) := by
   sorry
@@ -105,7 +106,8 @@ theorem erdos_748.variants.green_sapozhenko :
 /-- In fact, both Green [Gr04] and Sapozhenko [Sa03] prove the stronger asymptotic
 $f(n) \sim c_n 2^{n/2}$, where $c_n$ takes on one of two values depending on the parity of
 $n$. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem erdos_748.variants.asymptotic :
     ∃ c₀ c₁ : ℝ, 0 < c₀ ∧ 0 < c₁ ∧
       Tendsto (fun m : ℕ ↦ (f (2 * m) : ℝ) / 2 ^ m) atTop (nhds c₀) ∧

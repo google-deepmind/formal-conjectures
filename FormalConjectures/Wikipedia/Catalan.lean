@@ -35,7 +35,9 @@ The only natural number solution to the equation $x^a - y^b = 1$ such that $a, b
 $x, y > 0$ is given by $a = 2$, $b = 3$, $x = 3$, and $y = 2$.
 -/
 @[category research solved, AMS 11,
-  formal_proof using lean4 at "https://github.com/cadamcat/catalan-lean4/blob/4bf1f742eb341decbdfc59ec56e1616f4d13e33b/Catalan/Final/Assembly.lean#L32"]
+  formal_proof using lean4 at "https://github.com/cadamcat/catalan-lean4/blob/4bf1f742eb341decbdfc59ec56e1616f4d13e33b/Catalan/Final/Assembly.lean#L32",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-06-000009"]
 theorem catalans_conjecture (a b x y : ℕ) (ha : 1 < a) (hb : 1 < b) (hx : 0 < x) (hy : 0 < y)
     (heq : x ^ a - y ^ b = 1) : a = 2 ∧ b = 3 ∧ x = 3 ∧ y = 2 := by
   sorry
@@ -43,8 +45,12 @@ theorem catalans_conjecture (a b x y : ℕ) (ha : 1 < a) (hb : 1 < b) (hx : 0 < 
 /--
 For positive integers a, b, and c, there are only finitely many positive solutions (x, y, m, n) to the
 equation $ax^n - by^m = c$ where $(m, n) \neq (2, 2)$ and $x, y > 1$.
+
+The conjecture holds: Høystad gave a Lean proof, registered as
+[PALOMAR-2026-12-19-000014](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000014).
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000014"]
 theorem pillais_conjecture (a b c : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
     { (x, y, m, n) : (ℕ × ℕ × ℕ × ℕ) |
       1 < x ∧ 1 < y ∧ 1 < m ∧ 1 < n ∧ (m, n) ≠ (2, 2) ∧
