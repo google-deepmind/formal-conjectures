@@ -38,9 +38,12 @@ open Complex Real
 /-- The vertices of a regular $n$-gon centered at $0$. -/
 def vertices (n : ℕ) : Set ℂ := { exp (2 * π * I * k / n) | k : Fin n }
 
-/-- The set of intersection points of diagonals of the regular $n$-gon. -/
+/-- The set of intersection points of two segments joining vertices of the regular $n$-gon,
+where the four endpoints are pairwise distinct. Any such intersection is an intersection of
+two diagonals. -/
 def diagonalIntersections (n : ℕ) : Set ℂ :=
   { p : ℂ | ∃ (v1 v2 v3 v4 : ℂ), v1 ∈ vertices n ∧ v2 ∈ vertices n ∧ v3 ∈ vertices n ∧ v4 ∈ vertices n ∧
+    [v1, v2, v3, v4].Nodup ∧
     p ∈ (convexHull ℝ ({v1, v2} : Set ℂ)) ∩ (convexHull ℝ ({v3, v4} : Set ℂ)) }
 
 /-- The set $S_n$ of vertices and all intersection points of the diagonals. -/
@@ -62,5 +65,33 @@ theorem mathoverflow_511853 :
     ∃ n : ℕ, 3 ≤ n ∧ ∃ pts : Finset ℂ, (↑pts : Set ℂ) ⊆ S_n n ∧
       ∃ c : ℂ, c ≠ 0 ∧ IsRegularNGon pts n c := by
   sorry
+
+/-- The equilateral triangle has only three vertices, so it has no diagonal intersections. -/
+@[category test, AMS 51]
+theorem diagonalIntersections_three : diagonalIntersections 3 = ∅ := by
+  classical
+  ext p
+  simp only [Set.mem_empty_iff_false, iff_false]
+  rintro ⟨v1, v2, v3, v4, h1, h2, h3, h4, hnd, _⟩
+  have hle : ([v1, v2, v3, v4].toFinset).card ≤ (vertices 3).ncard := by
+    rw [← Set.ncard_coe_finset]
+    apply Set.ncard_le_ncard
+    · intro v hv
+      simp only [List.coe_toFinset, Set.mem_ofPred_eq, List.mem_cons, List.not_mem_nil,
+        or_false] at hv
+      rcases hv with rfl | rfl | rfl | rfl <;> assumption
+    · exact Set.finite_range _
+  have hcard : ([v1, v2, v3, v4].toFinset).card = 4 := by
+    rw [List.toFinset_card_of_nodup hnd]
+    rfl
+  have h3card : (vertices 3).ncard ≤ 3 := by
+    change (Set.range (fun k : Fin 3 => exp (2 * π * I * k / (3 : ℕ)))).ncard ≤ 3
+    calc
+      _ ≤ (Set.univ : Set (Fin 3)).ncard := by
+        simpa only [Set.image_univ] using
+          Set.ncard_image_le (f := fun k : Fin 3 => exp (2 * π * I * k / (3 : ℕ)))
+            (s := Set.univ) Set.finite_univ
+      _ = 3 := by simp
+  omega
 
 end Mathoverflow511853
