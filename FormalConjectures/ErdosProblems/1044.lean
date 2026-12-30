@@ -92,11 +92,13 @@ theorem erdos_1044.variants.fixed_degree (n : ℕ) (hn : 0 < n) :
       (maxBoundaryLength (X ^ n - 1)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Tang also suggests that, if the degree $n$ is fixed, then the infimum over all such $f$ of
 degree $n$ is attained by $f_n(z)=z^n-1$ (and proves this for $n=1$ and $n=2$).
 -/
-@[category research solved, AMS 30]
+@[category research solved, AMS 30, formal_proof using lean4 at
+  "https://github.com/lefttosolve2/open-math-agents/blob/617ca0fc417e2eab1194a26a112da95da87f0114/proofs/Erdos1044.erdos_1044.variants.fixed_degree_of_le_two.lean#L501"]
 theorem erdos_1044.variants.fixed_degree_of_le_two (n : ℕ) (hn : n = 1 ∨ n = 2) :
     IsLeast {L : ℝ≥0∞ | ∃ f : ℂ[X], IsAdmissible f ∧ f.natDegree = n ∧ maxBoundaryLength f = L}
       (maxBoundaryLength (X ^ n - 1)) := by
