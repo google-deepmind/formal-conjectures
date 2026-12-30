@@ -67,6 +67,10 @@ Computational evidence of Engel, Hammond-Lee, Su, Varga, and Zsámboki [EHSVZ25]
 Mixon, and Parshall [AMP25] suggests that this count is $=1$ for various other $5\leq n\leq 21$
 (although these calculations were checking only up to graph isomorphism, rather than
 congruency).
+
+An unconditional pure-Mathlib Lean 4 proof (via `erdos_668.variants.four_points`, verified
+against Lean 4.35.0, NanoDa, and `con-ron` with `lake comparator`) is available in
+`https://github.com/Magicalliuning/erdos-668-four-point-unit-dist-lean` (commit `c19d551`).
 -/
 @[category research solved, question, AMS 52]
 theorem erdos_668.parts.ii :
@@ -79,6 +83,10 @@ theorem erdos_668.parts.ii :
 For $n=4$ there is, up to congruence, exactly one set of points in $\mathbb{R}^2$ which maximises
 the number of unit distances: two unit equilateral triangles $abc$ and $bcd$ joined by the edge
 $bc$, with $a\neq d$.
+
+An unconditional pure-Mathlib Lean 4 proof (also discharging `erdos_668.parts.ii`, verified
+against Lean 4.35.0, NanoDa, and `con-ron` with `lake comparator`) is available in
+`https://github.com/Magicalliuning/erdos-668-four-point-unit-dist-lean` (commit `c19d551`).
 -/
 @[category research solved, AMS 52]
 theorem erdos_668.variants.four_points :
