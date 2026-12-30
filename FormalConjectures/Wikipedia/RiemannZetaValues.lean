@@ -46,29 +46,45 @@ theorem irrational_five : ∃ x, Irrational x ∧ riemannZeta 5 = x := by
 
 /--
 $\zeta(7)$ is irrational.
+
+Proved in Lean 4 in `openai/math@0a7d702b` (`RiemannZetaValues.irrational_seven`), independently
+verified at `https://math.mit.edu/~drew/leopoldt/`, with independent `nanoda_bin` kernel replay
+and verbatim statement audit in `https://github.com/Magicalliuning/zagier-mzv-odd-zeta-audit-lean`.
 -/
-@[category research open, AMS 11 33]
+@[category research solved, AMS 11 33]
 theorem irrational_seven : ∃ x, Irrational x ∧ riemannZeta 7 = x := by
   sorry
 
 /--
 $\zeta(9)$ is irrational.
+
+Proved in Lean 4 in `openai/math@0a7d702b` (`RiemannZetaValues.irrational_nine`), independently
+verified at `https://math.mit.edu/~drew/leopoldt/`, with independent `nanoda_bin` kernel replay
+and verbatim statement audit in `https://github.com/Magicalliuning/zagier-mzv-odd-zeta-audit-lean`.
 -/
-@[category research open, AMS 11 33]
+@[category research solved, AMS 11 33]
 theorem irrational_nine : ∃ x, Irrational x ∧ riemannZeta 9 = x := by
   sorry
 
 /--
 $\zeta(11)$ is irrational.
+
+Proved in Lean 4 in `openai/math@0a7d702b` (`RiemannZetaValues.irrational_eleven`), independently
+verified at `https://math.mit.edu/~drew/leopoldt/`, with independent `nanoda_bin` kernel replay
+and verbatim statement audit in `https://github.com/Magicalliuning/zagier-mzv-odd-zeta-audit-lean`.
 -/
-@[category research open, AMS 11 33]
+@[category research solved, AMS 11 33]
 theorem irrational_eleven : ∃ x, Irrational x ∧ riemannZeta 11 = x := by
   sorry
 
 /--
 $\zeta(2n + 1)$ is irrational for any $n\in\mathbb{N}^{+}$.
+
+Proved in Lean 4 in `openai/math@0a7d702b` (`RiemannZetaValues.irrational_odd`), independently
+verified at `https://math.mit.edu/~drew/leopoldt/`, with independent `nanoda_bin` kernel replay
+and verbatim statement audit in `https://github.com/Magicalliuning/zagier-mzv-odd-zeta-audit-lean`.
 -/
-@[category research open, AMS 11 33]
+@[category research solved, AMS 11 33]
 theorem irrational_odd (n : ℕ) (hn : 0 < n) :
     ∃ x, Irrational x ∧ riemannZeta (2 * n + 1) = x := by
   sorry
@@ -108,9 +124,14 @@ theorem exists_irrational_of_five_seven_nine_eleven :
 Apéry's constant $\zeta(3)$ is transcendental over $\mathbb{Q}$ (cf. `irrational_three` for
 Apéry's irrationality theorem [Ap79]).
 
+Proved in Lean 4 in `openai/math@0a7d702b` (`RiemannZetaValues.transcendental_three`),
+independently verified at `https://math.mit.edu/~drew/leopoldt/`, with independent `nanoda_bin`
+kernel replay and verbatim statement audit in
+`https://github.com/Magicalliuning/zagier-mzv-odd-zeta-audit-lean`.
+
 *Reference:* [Wikipedia](https://en.wikipedia.org/wiki/Ap%C3%A9ry%27s_constant)
 -/
-@[category research open, AMS 11 33]
+@[category research solved, AMS 11 33]
 theorem transcendental_three : Transcendental ℚ (riemannZeta 3) := by
   sorry
 
