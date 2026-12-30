@@ -443,6 +443,10 @@ n\bigl( B_n f(x) - f(x) \bigr)
 \;\longrightarrow\;
 \frac{1}{2}\, x(1 - x)\, f''(x)
 $$
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/voronovskaja-bernstein-lean` (commit `1fd3e5d`).
 -/
 @[category research solved, AMS 26 40 47]
 theorem voronovskaja_theorem.bernstein_operators
