@@ -72,7 +72,7 @@ theorem not_isHilbertian_of_isAlgClosed (K : Type*) [Field K] [IsAlgClosed K] :
     have hirr' := (hmonic.isPrimitive.irreducible_iff_irreducible_map_fraction_map
       (K := RatFunc K)).1 hirr
     refine (separable_iff_derivative_ne_zero hirr').2 fun h0 ↦ ?_
-    have := congrArg (coeff · 0) h0
+    have := congr($(h0).coeff 0)
     simp [f] at this
   have := IsAlgClosed.degree_eq_one_of_irreducible K ha
   rw [degree_eq_natDegree ha.ne_zero, hmonic.natDegree_map, hdeg] at this
