@@ -104,6 +104,10 @@ theorem erdos_133.variants.isTheta : (fun n : ℕ ↦ (f n : ℝ)) =Θ[atTop] fu
 /--
 The lower bound $f(n)\geq (1-o(1))\sqrt{n}$ follows from the fact that a graph with maximum degree
 $d$ and diameter $2$ has at most $d^2+1$ many vertices.
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/erdos-133-diameter-two-degree-lower-lean` (commit `b45c2db`).
 -/
 @[category research solved, AMS 5]
 theorem erdos_133.variants.lower_bound : ∀ ε : ℝ, 0 < ε →
