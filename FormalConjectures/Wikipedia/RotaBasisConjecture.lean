@@ -104,7 +104,8 @@ The vector space version holds in dimension $p - 1$ for every prime $p$, over ev
 characteristic zero [Gly10]. Glynn proves that the numbers of even and odd Latin squares of order
 $p - 1$ differ, which implies the conjecture in that dimension by [HR94].
 -/
-@[category research solved, AMS 5 15]
+@[category research solved, AMS 5 15, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000148"]
 theorem rota_basis_conjecture.variants.prime_sub_one {K V : Type*} [Field K] [CharZero K]
     [AddCommGroup V] [Module K V] {p : ℕ} (hp : p.Prime) (hV : Module.finrank K V = p - 1)
     (B : Fin (p - 1) → Fin (p - 1) → V) (hB : ∀ i, LinearIndependent K (B i)) :

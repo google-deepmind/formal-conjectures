@@ -65,8 +65,13 @@ noncomputable def h (n : ℕ) : ℕ :=
 Let $h(n)$ be such that any $n$ points in $\mathbb{R}^2$, with no three on a line
 and no four on a circle, determine at least $h(n)$ distinct distances. Does
 $h(n)/n\to \infty$?
+
+The answer is yes: David Avezzano gave a Lean proof, registered as
+[PALOMAR-2026-12-24-000240](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000240).
 -/
-@[category research open, question, AMS 52]
+@[category research solved, question, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000240"]
 theorem erdos_98 :
     Tendsto (fun n : ℕ ↦ ((h n : ℝ) / (n : ℝ))) atTop atTop := by
   sorry
