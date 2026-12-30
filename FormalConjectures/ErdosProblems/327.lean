@@ -24,6 +24,8 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/327](https://www.erdosproblems.com/327)
 - [ErGr80] Erdős, P. and Graham, R. L., *Old and new problems and results in combinatorial
   number theory*. Monographies de L'Enseignement Mathématique (1980).
+- [Sa26] Sawin, W., *Sets of unit fractions without two members whose average is a unit fraction*.
+  [arXiv:2607.15419](https://arxiv.org/abs/2607.15419) (2026).
 -/
 
 @[expose] public section
@@ -43,7 +45,7 @@ def Question1Weak : Prop :=
   ∃ ε : ℝ, 0 < ε ∧ ∀ N₀ : ℕ, ∃ N ≥ N₀, ∃ A : Finset ℕ,
     A ⊆ Finset.Icc 1 N ∧ Admissible1 A ∧ (1 / 2 + ε) * (N : ℝ) ≤ (A.card : ℝ)
 
-/-- **Question 2** (open on the problem page): must every `A ⊆ {1,…,N}` with the second
+/-- **Question 2**: must every `A ⊆ {1,…,N}` with the second
 condition have `|A| = o(N)`, uniformly in `A`?  I.e. for every `ε > 0`, for all large `N`,
 every such `A` has `|A| ≤ ε N`. -/
 def Question2 : Prop :=
@@ -68,9 +70,12 @@ theorem erdos_327.parts.i : Question1Weak := by
 
 /--
 What if $a,b\in A$ with $a\neq b$ implies $a+b\nmid 2ab$? Must $\lvert A\rvert=o(N)$?
+
+The answer is no: Sawin [Sa26, Theorem 1] constructs such a set with $\lvert A\rvert>cN$ for a
+constant $c>0$ and all sufficiently large $N$.
 -/
-@[category research open, AMS 11, question]
-theorem erdos_327.parts.ii : Question2 := by
+@[category research solved, AMS 11, question]
+theorem erdos_327.parts.ii : ¬ Question2 := by
   sorry
 
 /-- Does the first condition allow a fixed positive density improvement over $1/2$
