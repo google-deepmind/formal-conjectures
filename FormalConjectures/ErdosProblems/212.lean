@@ -30,9 +30,14 @@ namespace Erdos212
 /--
 Is there a dense subset of ℝ^2 such that all pairwise distances
 are rational?
+
+The answer is no: Guillabert gave a Lean proof, registered as
+[PALOMAR-2026-12-19-000062](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000062).
 -/
-@[category research open, question, AMS 52]
+@[category research solved, question, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000062"]
 theorem erdos_212 :
-    ∃ u : Set ℂ, Dense u ∧ u.Pairwise fun c₁ c₂ => dist c₁ c₂ ∈ Set.range Rat.cast := by sorry
+    ¬ ∃ u : Set ℂ, Dense u ∧ u.Pairwise fun c₁ c₂ => dist c₁ c₂ ∈ Set.range Rat.cast := by sorry
 
 end Erdos212
