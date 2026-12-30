@@ -34,8 +34,9 @@ Kravitz proved the inclusion $\mathcal{S}(n - 1) \subseteq D(\mathcal{S}(n))$ fo
 $D(\mathcal{S}(n)) = \mathrm{acc}(\mathcal{S}(n))$ of accumulation points for every $n \ge 2$.
 Giri and Kravitz showed that every accumulation point of $\mathcal{S}(n)$ is an upper accumulation
 point, proved $D(\mathcal{S}(n)) = \mathcal{S}(n - 1)$ for $n = 2$ and $n = 3$, and conjectured
-that $D(\mathcal{S}(n)) = \mathcal{S}(n - 1)$ holds for all $n \ge 2$ (Conjecture 1.5, open for
-$n \ge 4$).
+that $D(\mathcal{S}(n)) = \mathcal{S}(n - 1)$ holds for all $n \ge 2$ (Conjecture 1.5). Yi, Gill,
+Kim, and Bu proved the $n = 4$ case $D(\mathcal{S}(4)) = \mathcal{S}(3)$ (Theorem 1.8 of
+[arXiv:2610.40694](https://arxiv.org/abs/2610.40694)), leaving $n \ge 5$ open.
 
 *Note:* For the relative maximum-loneliness spectra $\widetilde{\mathcal{S}}_r(B)$ in which a
 nonempty finite core $B \subset \mathbb{Z}_{>0}$ is held fixed while $r$ additional positive
@@ -44,13 +45,16 @@ top-order accumulation satisfies $D^{r-1}(\widetilde{\mathcal{S}}_r(B)) = \widet
 whereas core-uniform collapse at depths $r - 2$ and $r - 3$ holds on $(0, \frac 1 4)$ and
 $(0, \frac 1 8)$ with sharp cutoffs at $\frac 1 4$ and $\frac 1 8$ (Silver,
 [doi:10.5281/zenodo.25771794](https://doi.org/10.5281/zenodo.25771794)). The global unpinned
-conjecture $D(\mathcal{S}(n)) = \mathcal{S}(n - 1)$ remains open for all $n \ge 4$.
+conjecture $D(\mathcal{S}(n)) = \mathcal{S}(n - 1)$ remains open for all $n \ge 5$.
 
 *References:*
 - [arXiv:2304.01462](https://arxiv.org/abs/2304.01462)
   **The structure of Lonely Runner spectra** by *Vikram Giri and Noah Kravitz*,
   Math. Proc. Cambridge Philos. Soc. 180 (2026), 343–361,
   [doi:10.1017/S0305004125101497](https://doi.org/10.1017/S0305004125101497).
+- [arXiv:2610.40694](https://arxiv.org/abs/2610.40694)
+  **Barely lonely runners: four to seven speeds and short odd relations** by *Hyunjun Yi, Karam Gill,
+  Rayoon Kim, and Bryan Bu* (Theorem 1.8 settles $n = 4$).
 - N. Kravitz, *Barely lonely runners and very lonely runners: a refined approach to the Lonely
   Runner Problem*, Combin. Theory 1 (2021), #17.
 -/
@@ -141,23 +145,24 @@ theorem derivedSet_lonelyRunnerSpectrum_iff (n : ℕ) :
   exact ⟨fun h ↦ hinv.injective.image_injective h, congrArg (Set.image f)⟩
 
 /--
-**Section 8 (Giri–Kravitz, 2026).** For $n = 2$ and $n = 3$, the set of accumulation points of the
-$n$-th Lonely Runner spectrum equals the $(n - 1)$-st Lonely Runner spectrum:
-$D(\mathcal{S}(n)) = \mathcal{S}(n - 1)$.
+For $2 \le n \le 4$, the set of accumulation points of the $n$-th Lonely Runner spectrum equals
+the $(n - 1)$-st Lonely Runner spectrum: $D(\mathcal{S}(n)) = \mathcal{S}(n - 1)$. Proved for
+$n = 2, 3$ by Giri and Kravitz (Section 8) and for $n = 4$ by Yi, Gill, Kim, and Bu
+([arXiv:2610.40694](https://arxiv.org/abs/2610.40694), Theorem 1.8).
 -/
 @[category research solved, AMS 5 11]
-theorem lonely_runner_spectrum_derivedSet_two_three (n : ℕ) (hn : n = 2 ∨ n = 3) :
+theorem lonely_runner_spectrum_derivedSet_small (n : ℕ) (hn2 : 2 ≤ n) (hn4 : n ≤ 4) :
     derivedSet (lonelyRunnerSpectrum n) = lonelyRunnerSpectrum (n - 1) := by
   sorry
 
 /--
-**Conjecture 1.5 (Giri–Kravitz, 2026).** For every natural number $n \ge 4$, the set of
+**Conjecture 1.5 (Giri–Kravitz, 2026).** For every natural number $n \ge 5$, the set of
 accumulation points of the $n$-th Lonely Runner spectrum equals the $(n - 1)$-st Lonely Runner
 spectrum:
 $$D(\mathcal{S}(n)) = \mathcal{S}(n - 1).$$
 -/
 @[category research open, AMS 5 11]
-theorem lonely_runner_spectrum_derivedSet (n : ℕ) (hn : 4 ≤ n) :
+theorem lonely_runner_spectrum_derivedSet (n : ℕ) (hn : 5 ≤ n) :
     derivedSet (lonelyRunnerSpectrum n) = lonelyRunnerSpectrum (n - 1) := by
   sorry
 
