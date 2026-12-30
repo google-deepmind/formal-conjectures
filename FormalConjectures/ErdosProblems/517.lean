@@ -24,6 +24,9 @@ public import FormalConjecturesUtil
  - [erdosproblems.com/517](https://www.erdosproblems.com/517)
  - [Bi28] Biernacki, Miécislas, Sur les équations algébriques contenant des paramétres arbitraires.
     (1928), 145.
+ - [Son70] L. R. Sons, *An Analogue of a Theorem of W. H. J. Fuchs on Gap Series*,
+    Proc. London Math. Soc. (3) 21 (1970), 525–539, Corollary 5.
+    [DOI: 10.1112/plms/s3-21.3.525](https://doi.org/10.1112/plms/s3-21.3.525)
 -/
 
 @[expose] public section
@@ -45,6 +48,18 @@ then `f` assumes every value infinitely often. This theorem is proved in [Bi28].
 @[category research solved, AMS 30]
 theorem erdos_517.variants.fejer {f : ℂ → ℂ} {n : ℕ → ℕ} (hn : HasFejerGaps n) {a : ℕ → ℂ}
     (ha : ∀ k, a k ≠ 0) (hf : ∀ z, HasSum (fun k => a k * z ^ n k) (f z)) (z : ℂ) :
+    {x : ℂ | f x = z}.Infinite := by
+  sorry
+
+/-- For a Fabry gap series of finite lower order, every complex value is assumed infinitely often.
+The lower-order hypothesis is expressed by the bound $|f(w)| \leq \exp(r^\rho)$ on $|w| = r$
+for arbitrarily large radii $r$, for some $\rho > 0$.
+This follows from the absence of finite deficient values in [Son70, Corollary 5]. -/
+@[category research solved, AMS 30]
+theorem erdos_517.variants.finite_lower_order {f : ℂ → ℂ} {n : ℕ → ℕ} (hn : HasFabryGaps n)
+    {a : ℕ → ℂ} (ha : ∀ k, a k ≠ 0) (hf : ∀ z, HasSum (fun k => a k * z ^ n k) (f z))
+    (hlower : ∃ ρ : ℝ, 0 < ρ ∧ ∀ R : ℝ, ∃ r : ℝ,
+      1 ≤ r ∧ R ≤ r ∧ ∀ w : ℂ, ‖w‖ = r → ‖f w‖ ≤ Real.exp (r ^ ρ)) (z : ℂ) :
     {x : ℂ | f x = z}.Infinite := by
   sorry
 
