@@ -50,7 +50,12 @@ theorem erdos_1039 : ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 1 ≤ n →
   sorry
 
 /-- Erdős, Herzog and Piranian [EHP58]: for $f(z) = z^n - 1$, $\rho(f) \le (\pi/2)/n$. Here the
-$z_i$ are the $n$-th roots of unity. So $1/n$ would be the right order. -/
+$z_i$ are the $n$-th roots of unity. So $1/n$ would be the right order.
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/erdos-1039-roots-of-unity-lean` (commit `08cb937`).
+-/
 @[category research solved, AMS 30]
 theorem erdos_1039.variants.roots_of_unity (n : ℕ) (hn : 1 ≤ n) :
     ρ (fun i : Fin n => Complex.exp (2 * Real.pi * Complex.I * i / n)) ≤ Real.pi / 2 / n := by
