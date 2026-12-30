@@ -56,10 +56,19 @@ $x + i$ and $y + i$ have the same prime factors for every $0 \le i < k$, then $x
 A negative answer to the main problem is this statement with $k = 3$. Shorey and Tijdeman
 show that the explicit abc-conjecture implies it.
 
+Unconditional Lean 4 formalizations now resolve this variant:
+- An earlier independent Lean 4 proof (with explicit $k = 5$, via `openai/math`) is at
+  `https://github.com/JonahGao786/erdos-woods-lean` (Zenodo DOI `10.5281/zenodo.25417516`).
+- An independent Lean 4 (`v4.36.0`) proof matching this statement verbatim via `lsernau/abc-lean`
+  (`Theorems.erdos_woods`, commit `6b1a33c1a32933e35fb9584b09ac00f74f4eea16`, independently
+  verified at `https://math.mit.edu/~drew/abc-lean/`) is at
+  `https://github.com/Magicalliuning/erdos-woods-850-lean`
+  (commit `f7bf300ebd4220424ed8830c3d0855ccffba5665`).
+
 [ShTi16] Shorey, T. N. and Tijdeman, R., _Arithmetic properties of blocks of consecutive
 integers_. arXiv:1612.05438 (2016), Section 7.
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11]
 theorem erdos_850.variants.erdos_woods :
     ∃ k : ℕ, ∀ x y : ℕ, 0 < x → 0 < y →
       (∀ i < k, (x + i).primeFactors = (y + i).primeFactors) → x = y := by
