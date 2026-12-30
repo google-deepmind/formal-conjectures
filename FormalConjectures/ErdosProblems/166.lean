@@ -35,7 +35,6 @@ open Filter
 
 namespace Erdos166
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Prove that
 $$R(4,k) \gg \frac{k^3}{(\log k)^{O(1)}}.$$
@@ -49,7 +48,9 @@ Problem 920) gives `k ^ 3 / (log k) ^ c = O(R(4, k))` for a natural `c > 0`, wit
 number defined through `CliqueFree`/`IndepSetFree`; this implies the statement below.
 -/
 @[category research solved, question, AMS 5, formal_proof using lean4 at
-  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos166.lean#L83"]
+  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos166.lean#L83",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000039"]
 theorem erdos_166 :
     ∃ (c C : ℝ), 0 < c ∧ 0 < C ∧
       ∀ᶠ (k : ℕ) in atTop,
@@ -61,7 +62,9 @@ theorem erdos_166 :
 Mattheus and Verstraëte [MaVe23] proved the explicit lower bound
 $$R(4,k) \gg \frac{k^3}{(\log k)^4}.$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000039"]
 theorem erdos_166.variants.mattheus_verstraete :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ (k : ℕ) in atTop,
       (SimpleGraph.classicalRamsey 4 k : ℝ) ≥ C * (k : ℝ) ^ 3 / (Real.log k) ^ 4 := by
