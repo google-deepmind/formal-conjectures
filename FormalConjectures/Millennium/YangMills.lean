@@ -41,8 +41,8 @@ Minkowski spacetime $\mathbb{R}^{1,3}$ (or Euclidean spacetime $\mathbb{R}^4$) m
    its covariant derivatives (such as $\mathrm{Tr}(F_{\mu\nu}F^{\mu\nu})(x)$ and the
    symmetric conserved stress-energy tensor $T_{\mu\nu}(x)$ generating the Hamiltonian $H$),
    whose short-distance correlations and Operator Product Expansion (OPE) agree with the
-   predictions of asymptotic freedom ($b_0 > 0$) and perturbative renormalization theory,
-   alongside gauge-invariant Wilson loop observables $W(\gamma, \chi)$.
+   predictions of asymptotic freedom ($b_0 > 0$) and perturbative renormalization theory.
+   (Non-local Wilson loop operators $W(\gamma, \chi)$ are deferred to a follow-up formalization.)
 3. Exhibit a strictly positive **Mass Gap** $\Delta > 0$ on the orthogonal complement
    $(\mathbb{C}\Omega)^\perp \cap \mathcal{D}$:
    $$\forall \psi \in \mathcal{D},\, \langle \Omega, \psi \rangle = 0 \implies \|H\psi\| \ge \Delta \|\psi\|$$
@@ -351,28 +351,6 @@ def SpacelikeSeparated (x y : MinkowskiSpace) : Prop :=
   let diff := ofCoords (fun μ => toCoords x μ - toCoords y μ)
   minkowskiInner diff diff < 0
 
-/-- A parameterized closed loop $\gamma : [0, 1] \to \mathbb{R}^4$ in spacetime. -/
-structure ClosedLoop4D where
-  curve : ℝ → MinkowskiSpace
-  periodic : ∀ s : ℝ, curve (s + 1) = curve s
-
-/-- Constant (zero-length) loop at a spacetime point $x \in \mathbb{R}^{1,3}$. -/
-def ClosedLoop4D.const (x : MinkowskiSpace) : ClosedLoop4D where
-  curve := fun _ => x
-  periodic := fun _ => rfl
-
-/-- Orientation-reversed 4D loop $\gamma^{-1}(s) = \gamma(1 - s)$. -/
-def ClosedLoop4D.reverse (gamma : ClosedLoop4D) : ClosedLoop4D where
-  curve := fun s => gamma.curve (1 - s)
-  periodic := fun s => by
-    have h := gamma.periodic (1 - s - 1)
-    ring_nf at h ⊢
-    exact h.symm
-
-/-- Two closed loops are spacelike separated if every point on $\gamma_1$ is spacelike separated from $\gamma_2$. -/
-def LoopsSpacelikeSeparated (gamma1 gamma2 : ClosedLoop4D) : Prop :=
-  ∀ s1 s2 : ℝ, SpacelikeSeparated (gamma1.curve s1) (gamma2.curve s2)
-
 /-- The restricted Poincaré group $\mathcal{P}_+^\uparrow = \mathbb{R}^{1,3} \rtimes \mathrm{SO}^+(1,3)$.
 Enforces Minkowski metric preservation $\Lambda^T \eta \Lambda = \eta$, properness $\det \Lambda = 1$,
 and orthochronicity $\Lambda^0{}_0 \ge 1$. -/
@@ -404,11 +382,6 @@ def PoincareGroup.ofTranslation (a : MinkowskiSpace) : PoincareGroup where
 def PoincareGroup.IsProduct (g1 g2 g3 : PoincareGroup) : Prop :=
   g3.translation = euclideanTransform g1.lorentz g1.translation g2.translation ∧
   g3.lorentz = g1.lorentz * g2.lorentz
-
-/-- Action of a Poincaré transformation $g = (a, \Lambda)$ on a closed spacetime loop $\gamma$. -/
-def PoincareGroup.actLoop (g : PoincareGroup) (gamma : ClosedLoop4D) : ClosedLoop4D where
-  curve := fun s => euclideanTransform g.lorentz g.translation (gamma.curve s)
-  periodic := fun s => by simp [gamma.periodic s]
 
 /-- Two Schwartz test functions on Minkowski spacetime have spacelike separated supports
     if every point where $f(x) \neq 0$ is spacelike separated from every point where $g(y) \neq 0$. -/
@@ -859,13 +832,17 @@ structure CurvaturePolynomialAlgebra (G : Type*) [TopologicalSpace G] [Group G]
 
   /-- Number of gluon degrees of freedom $\dim_{\mathbb{R}}(\mathfrak{g})$ -/
   dim_gauge : ℕ := Module.finrank ℝ Lie
+  /-- Locks `dim_gauge` strictly to $\dim_{\mathbb{R}}(\mathfrak{g})$ (default value alone generates no proof obligation). -/
+  dim_gauge_eq : dim_gauge = Module.finrank ℝ Lie
 
   /-- Leading perturbative UV normalization constant $c_P > 0$ -/
   uv_two_point_coeff : Poly → ℝ
   uv_two_point_coeff_pos : ∀ P : Poly, P ≠ 0 → 0 < uv_two_point_coeff P
   /-- Perturbative identification: The leading short-distance two-point coefficient of $\mathrm{Tr}(F^2)$
       is strictly proportional to the number of gluons $\dim_{\mathbb{R}}(\mathfrak{g})$.
-      Fixes the multiplicative normalization convention for the operator $\mathcal{O}_{\mathrm{Tr}(F^2)}$. -/
+      Here $\mathcal{O}_{\mathrm{Tr}(F^2)}$ is normalized as $4 T^\mu_\mu$ (matching the free-field
+      $\langle (F_{\mu\nu}^a)^2(x)(F_{\rho\sigma}^b)^2(0)\rangle_c = 48 d_G / (\pi^4 \|x\|^8)$
+      normalization rather than $T^\mu_\mu$'s $3 d_G / \pi^4$). -/
   uv_two_point_tr_F_sq_eq : uv_two_point_coeff tr_F_sq = 48 * (dim_gauge : ℝ) / (Real.pi ^ 4)
 
   /-- One-loop **two-point** logarithmic asymptotic-freedom exponent $\gamma_P = \gamma_P^{(0)} / b_0$
@@ -875,7 +852,9 @@ structure CurvaturePolynomialAlgebra (G : Type*) [TopologicalSpace G] [Group G]
   /-- Asymptotic-freedom RG suppression for the renormalized scalar gluonium operator $\mathrm{Tr}(F^2)$:
       since $T^\mu_\mu = \frac{\beta(g)}{2g} [F^2_{\mathrm{can}}]_R$ is RG-invariant and
       $\frac{\beta(g(\mu))}{2g(\mu)} \sim -\frac{1}{4 \log(\mu/\Lambda)}$, the two-point correlator
-      scales as $|x|^{-8} (-\log |x|)^{-2}$, giving the two-point logarithmic exponent $\gamma(F^2) = 2$. -/
+      scales as $|x|^{-8} (-\log |x|)^{-2}$, giving the two-point logarithmic exponent $\gamma(F^2) = 2$.
+      (Normalizing $\mathcal{O}_{\mathrm{Tr}(F^2)} = 4 T^\mu_\mu$ absorbs the factor $1/16 = (-1/4)^2$
+      so the prefactor in `uv_two_point_tr_F_sq_eq` is $48 d_G / \pi^4$.) -/
   anomalous_tr_F_sq : anomalous_exponent tr_F_sq = 2
   /-- Classical non-renormalization exponent notation for the classical conserved stress-energy tensor
       polynomial `stress_energy μ ν` ($\gamma = 0$). -/
@@ -1462,18 +1441,6 @@ noncomputable def applySmearedFieldList {G ℋ : Type*} [TopologicalSpace G] [Gr
       let ψ' := applySmearedFieldList Curv D Φ rest ψ
       Φ P f ψ'
 
-/-- Recursive helper applying a finite list of Wilson-loop operators to a domain state `ψ ∈ D`. -/
-def applyWilsonList {G ℋ : Type*} [Group G]
-    [NormedAddCommGroup ℋ] [InnerProductSpace ℂ ℋ]
-    (D : Submodule ℂ ℋ)
-    (W : ClosedLoop4D → ClassFunction G → (D →ₗ[ℂ] ℋ))
-    (hW : ∀ gamma chi (ψ : D), W gamma chi ψ ∈ D) :
-    List (ClosedLoop4D × ClassFunction G) → D → D
-  | [], ψ => ψ
-  | (gamma, chi) :: rest, ψ =>
-      let ψ' := applyWilsonList D W hW rest ψ
-      ⟨W gamma chi ψ', hW gamma chi ψ'⟩
-
 /-- Full Schwartz seminorm $\max_{k \le s,\, m \le s} \sup_x \|x\|^k \|D^m f(x)\|$,
     avoiding the scale-invariance degeneracy of the single diagonal seminorm
     `SchwartzMap.seminorm ℝ s s` (which is invariant under $f(x) \mapsto f(\lambda x)$ and
@@ -1490,8 +1457,8 @@ This core structure captures precisely the data reconstructed from the Osterwald
 Euclidean axioms by OS I/II (`osterwalder_schrader_reconstruction`, whose condition `[3]` provides
 cyclicity over local curvature configurations `Curv.Poly`). The full Jaffe–Witten §4 structure
 `WightmanQuantumYangMills` extends `WightmanCore` with local-curvature vacuum cyclicity (W4),
-the decoupled quantum stress-energy tensor, the short-distance OPE, and non-local Wilson loop
-operators. -/
+the decoupled quantum stress-energy tensor, and the short-distance OPE.
+(Non-local Wilson loop operators are deferred to a follow-up PR.) -/
 structure WightmanCore (G : Type*) (ℋ : Type*)
     [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
     [NormedAddCommGroup ℋ] [InnerProductSpace ℂ ℋ] [CompleteSpace ℋ] [SeparableSpace ℋ]
@@ -1608,6 +1575,12 @@ structure WightmanCore (G : Type*) (ℋ : Type*)
       (smeared_field P f).comp (smeared_field Q g) =
       (smeared_field Q g).comp (smeared_field P f)
 
+  /-- Normalization of the unit polynomial $1 \in \mathrm{Poly}$ as the Hilbert-space identity
+      operator: $\mathcal{O}_1(f)\psi = (\int f)\, \psi$. -/
+  smeared_field_one :
+    ∀ (f : SchwartzMap MinkowskiSpace ℂ) (ψ : domain),
+      (smeared_field 1 f ψ : ℋ) = (∫ x : MinkowskiSpace, f x) • (ψ : ℋ)
+
   /-- Pointwise field matrix element (sesquilinear form on `domain × domain`), NOT an
       operator into `ℋ`. By translation covariance on smooth vectors in `domain`, the matrix
       element $x \mapsto \langle \phi, \mathcal{O}_P(x)\psi \rangle$ is a smooth function even though
@@ -1622,6 +1595,15 @@ structure WightmanCore (G : Type*) (ℋ : Type*)
   local_field_form_add_right : ∀ P x (φ ψ1 ψ2 : domain),
     local_field_form P x φ (ψ1 + ψ2) = local_field_form P x φ ψ1 + local_field_form P x φ ψ2
 
+  /-- Continuity of pointwise field matrix elements on $\mathbb{R}^{1,3}$, preventing measure-zero
+      overwrites at single points (e.g. $x = 0$ in the OPE) or rays (e.g. $\lambda x$ in UV scaling). -/
+  local_field_form_continuous : ∀ (P : Curv.Poly) (φ ψ : domain),
+    Continuous (fun x : MinkowskiSpace => local_field_form P x φ ψ)
+
+  /-- Normalization of the unit polynomial $1 \in \mathrm{Poly}$ on `local_field_form`. -/
+  local_field_form_one : ∀ (x : MinkowskiSpace) (φ ψ : domain),
+    local_field_form 1 x φ ψ = inner ℂ (φ : ℋ) (ψ : ℋ)
+
   /-- Streater–Wightman Axiom 2 (Field Hermiticity Involution, Streater & Wightman 1964):
       Hermitian conjugation of classical curvature polynomials $P \mapsto P^*$
       corresponds to operator adjoint on the dense invariant domain $\mathcal{D}$:
@@ -1630,10 +1612,11 @@ structure WightmanCore (G : Type*) (ℋ : Type*)
     local_field_form (Curv.conj P) x φ ψ = starRingEnd ℂ (local_field_form P x ψ φ)
 
   /-- Compatibility between the smeared operator-valued distribution and the pointwise
-      sesquilinear form on `domain`: the matrix element of the smeared operator equals the
-      test-function integral of the pointwise sesquilinear form. -/
+      sesquilinear form on `domain`: the integrand is Bochner-integrable and its integral equals
+      the matrix element of the smeared operator. -/
   smeared_field_form_compatibility : ∀ (P : Curv.Poly) (f : SchwartzMap MinkowskiSpace ℂ)
     (φ ψ : domain),
+    Integrable (fun x : MinkowskiSpace => (f x) * (local_field_form P x φ ψ)) ∧
     inner ℂ (φ : ℋ) (smeared_field P f ψ : ℋ) =
       ∫ x : MinkowskiSpace, (f x) * (local_field_form P x φ ψ)
 
@@ -1641,14 +1624,23 @@ structure WightmanCore (G : Type*) (ℋ : Type*)
       points $x \neq 0$ (smooth on $\mathbb{R}^{1,3} \setminus \{0\}$ by the Bargmann–Hall–Wightman theorem). -/
   wightman_two_point : Curv.Poly → Curv.Poly → { x : MinkowskiSpace // x ≠ 0 } → ℂ
 
+  /-- Continuity of `wightman_two_point` on $\mathbb{R}^{1,3} \setminus \{0\}$, preventing
+      measure-zero overwrites along spacelike rays $\lambda x$ ($\lambda > 0$). -/
+  wightman_two_point_continuous : ∀ (P Q : Curv.Poly),
+    Continuous (wightman_two_point P Q)
+
   /-- Distributional compatibility between the non-coincident Wightman two-point function
       `wightman_two_point` and the vacuum correlation of two smeared field operators
       $\langle \Omega, \Phi(P, f) \Phi(Q, g) \Omega \rangle_{\mathcal{H}}$ for test functions
       $f, g \in \mathcal{S}(\mathbb{R}^{1,3})$ with disjoint supports ($\mathrm{supp}(f) \cap
-      \mathrm{supp}(g) = \emptyset$, so $x - y \neq 0$ on $\mathrm{supp}(f) \times \mathrm{supp}(g)$). -/
+      \mathrm{supp}(g) = \emptyset$, so $x - y \neq 0$ on $\mathrm{supp}(f) \times \mathrm{supp}(g)$),
+      with joint Bochner integrability on $\mathbb{R}^{1,3} \times \mathbb{R}^{1,3}$ for Fubini legality. -/
   wightman_two_point_smeared_compatibility :
     ∀ (P Q : Curv.Poly) (f g : SchwartzMap MinkowskiSpace ℂ),
       Disjoint (tsupport (f : MinkowskiSpace → ℂ)) (tsupport (g : MinkowskiSpace → ℂ)) →
+      Integrable (fun p : MinkowskiSpace × MinkowskiSpace =>
+        (f p.1) * (g p.2) *
+          (if hxy : p.1 - p.2 ≠ 0 then wightman_two_point P Q ⟨p.1 - p.2, hxy⟩ else 0)) ∧
       inner ℂ (vacuum : ℋ)
         (smeared_field P f (smeared_field Q g ⟨vacuum, vacuum_in_domain⟩) : ℋ) =
         ∫ x : MinkowskiSpace, ∫ y : MinkowskiSpace,
@@ -1661,12 +1653,20 @@ structure WightmanCore (G : Type*) (ℋ : Type*)
     Curv.Poly → Curv.Poly → { p : MinkowskiSpace × MinkowskiSpace // p.1 ≠ p.2 } →
     domain → domain → ℂ
 
+  /-- Continuity of `local_two_field_form` on non-coincident pairs $\{(x, y) : x \neq y\}$,
+      preventing measure-zero overwrites along OPE rays $(x + \lambda z, x)$. -/
+  local_two_field_form_continuous : ∀ (P Q : Curv.Poly) (φ ψ : domain),
+    Continuous (fun p => local_two_field_form P Q p φ ψ)
+
   /-- Compatibility between the product of two smeared field operators on `domain` and the
       non-coincident two-field sesquilinear form `local_two_field_form` on disjointly supported
-      Schwartz test functions. -/
+      Schwartz test functions, with joint Bochner integrability on $\mathbb{R}^{1,3} \times \mathbb{R}^{1,3}$. -/
   smeared_two_field_form_compatibility :
     ∀ (P Q : Curv.Poly) (f g : SchwartzMap MinkowskiSpace ℂ) (φ ψ : domain),
       Disjoint (tsupport (f : MinkowskiSpace → ℂ)) (tsupport (g : MinkowskiSpace → ℂ)) →
+      Integrable (fun p : MinkowskiSpace × MinkowskiSpace =>
+        (f p.1) * (g p.2) *
+          (if hxy : p.1 ≠ p.2 then local_two_field_form P Q ⟨p, hxy⟩ φ ψ else 0)) ∧
       inner ℂ (φ : ℋ) (smeared_field P f (smeared_field Q g ψ) : ℋ) =
         ∫ x : MinkowskiSpace, ∫ y : MinkowskiSpace,
           (f x) * (g y) * (if hxy : x ≠ y then local_two_field_form P Q ⟨(x, y), hxy⟩ φ ψ else 0)
@@ -1706,13 +1706,26 @@ structure WightmanCore (G : Type*) (ℋ : Type*)
         (nhdsWithin 0 (Set.Ioi 0))
         (nhds (c_P / ((-minkowskiInner x x) ^ d)))
 
+/-- A state-independent spatial-slice cutoff sequence $f_k(x^0, \mathbf{x}) = \chi(x^0) h_k(\mathbf{x})$
+    with a fixed real-valued normalized time profile $\chi \in \mathcal{S}(\mathbb{R})$ ($\int \chi = 1$)
+    and spatial plateau cutoffs $h_k : \mathbb{R}^3 \to [0, 1]$ satisfying $h_k(\mathbf{x}) = 1$ for
+    $\|\mathbf{x}\| \le k$. Pins down both sign and normalization of spatial charge integrals. -/
+def IsSpatialSliceCutoffSeq (seq : ℕ → SchwartzMap MinkowskiSpace ℂ) : Prop :=
+  ∃ (χ : SchwartzMap ℝ ℝ) (h : ℕ → (Fin 3 → ℝ) → ℝ),
+    (∫ t : ℝ, χ t) = 1 ∧
+    (∀ (k : ℕ) (y : Fin 3 → ℝ), 0 ≤ h k y ∧ h k y ≤ 1) ∧
+    (∀ (k : ℕ) (y : Fin 3 → ℝ), ‖y‖ ≤ (k : ℝ) → h k y = 1) ∧
+    (∀ (k : ℕ) (x : MinkowskiSpace), seq k x =
+      ((χ (toCoords x 0) * h k (fun i => toCoords x (Fin.succ i)) : ℝ) : ℂ))
+
 /-- Full Relativistic Quantum Yang–Mills Theory on $\mathbb{R}^{1,3}$ with compact simple gauge group $G$
 and classical curvature polynomial algebra `Curv`, extending `WightmanCore` with the Jaffe–Witten §4
 dynamical requirements:
 - a **decoupled** quantum renormalized stress-energy tensor `stress_energy_field` / `stress_energy_form`
-  (leaving its quantum trace $\sum_\mu \eta^{\mu\mu} T_{\mu\mu}$ unconstrained so the trace anomaly is permitted),
-- the short-distance Operator Product Expansion (OPE) with logarithmic RG slack, and
-- non-local gauge-invariant Wilson loop operators $W(\gamma, \chi)$. -/
+  (leaving its quantum trace $\sum_\mu \eta^{\mu\mu} T_{\mu\mu}$ unconstrained so the trace anomaly is permitted), and
+- the short-distance Operator Product Expansion (OPE) with logarithmic RG slack across all domain matrix elements.
+(Non-local Wilson loop operators $W(\gamma, \chi)$ are deferred to a follow-up PR so the axioms avoid
+trivial constant-holonomy satisfaction and unregularized loop curves.) -/
 structure WightmanQuantumYangMills (G : Type*) (ℋ : Type*)
     [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
     [NormedAddCommGroup ℋ] [InnerProductSpace ℂ ℋ] [CompleteSpace ℋ] [SeparableSpace ℋ]
@@ -1772,22 +1785,29 @@ structure WightmanQuantumYangMills (G : Type*) (ℋ : Type*)
       (smeared_field P g).comp (stress_energy_field μ ν f)
 
   /-- Stress-Energy Generator Property (Jaffe–Witten §4, p. 6):
-      The energy density component $T_{00}(f)$ generates the Hamiltonian $H$
-      under spatial slice integration with flat cutoff sequences on the dense domain $\mathcal{D}$. -/
-  stress_tensor_generates_hamiltonian : ∀ (ψ : domain),
+      A single state-independent normalized spatial-slice cutoff sequence $f_k(x^0, \mathbf{x}) = \chi(x^0) h_k(\mathbf{x})$
+      gives weak convergence $\langle \varphi, T_{00}(f_k)\psi \rangle \to \langle \varphi, H\psi \rangle$
+      on the dense domain $\mathcal{D}$. Weak convergence is used because for fixed $\chi(x^0)$ and scaled
+      spatial plateau $h(\mathbf{x}/k)$, strong convergence of $T_{0i}(f_k)\Omega$ diverges as $k^{1/2}$ in 4D QFT. -/
+  stress_tensor_generates_hamiltonian :
     ∃ (seq : ℕ → SchwartzMap MinkowskiSpace ℂ),
-      Filter.Tendsto (fun k => (stress_energy_field 0 0 (seq k) ψ : ℋ))
-        Filter.atTop (nhds (Hamiltonian ψ))
+      IsSpatialSliceCutoffSeq seq ∧
+      ∀ (φ ψ : domain),
+        Filter.Tendsto (fun k => inner ℂ (φ : ℋ) (stress_energy_field 0 0 (seq k) ψ : ℋ))
+          Filter.atTop (nhds (inner ℂ (φ : ℋ) (Hamiltonian ψ)))
 
   /-- Stress-Energy Momentum Generator Property (Jaffe–Witten §4, p. 6):
       Under the mostly-minus metric $\eta = \mathrm{diag}(+1, -1, -1, -1)$ with lower-index
-      stress-energy tensor $T_{\mu\nu}$ (`stress_energy_field μ ν`), the component $T^0{}_i = T_{0i}$
-      generates the covariant spatial momentum $P_i = \eta_{ii} P^i = -P^i$ (`-Momentum i`) under
-      spatial slice integration with positive flat cutoff sequences on the dense domain $\mathcal{D}$. -/
-  stress_tensor_generates_momentum : ∀ (i : Fin 3) (ψ : domain),
+      stress-energy tensor $T_{\mu\nu}$ (`stress_energy_field μ ν`), a single state-independent
+      normalized spatial-slice cutoff sequence $f_k(x^0, \mathbf{x}) = \chi(x^0) h_k(\mathbf{x})$
+      gives weak convergence $\langle \varphi, T_{0,i+1}(f_k)\psi \rangle \to \langle \varphi, -P^i\psi \rangle$
+      on the dense domain $\mathcal{D}$. -/
+  stress_tensor_generates_momentum : ∀ (i : Fin 3),
     ∃ (seq : ℕ → SchwartzMap MinkowskiSpace ℂ),
-      Filter.Tendsto (fun k => (stress_energy_field 0 (Fin.succ i) (seq k) ψ : ℋ))
-        Filter.atTop (nhds (-Momentum i ψ))
+      IsSpatialSliceCutoffSeq seq ∧
+      ∀ (φ ψ : domain),
+        Filter.Tendsto (fun k => inner ℂ (φ : ℋ) (stress_energy_field 0 (Fin.succ i) (seq k) ψ : ℋ))
+          Filter.atTop (nhds (inner ℂ (φ : ℋ) (-Momentum i ψ)))
 
   /-- Pointwise matrix element (sesquilinear form on `domain × domain`) of the quantum
       stress-energy tensor $T_{\mu\nu}(x)$, decoupled from `Curv.stress_energy`. -/
@@ -1808,9 +1828,13 @@ structure WightmanQuantumYangMills (G : Type*) (ℋ : Type*)
       $\langle \phi, T_{\mu\nu}(x)\psi \rangle = \overline{\langle \psi, T_{\mu\nu}(x)\phi \rangle}$. -/
   stress_energy_form_conj : ∀ (μ ν : Fin 4) (x : MinkowskiSpace) (φ ψ : domain),
     stress_energy_form μ ν x φ ψ = starRingEnd ℂ (stress_energy_form μ ν x ψ φ)
-  /-- Compatibility between `stress_energy_field` and `stress_energy_form`. -/
+  /-- Continuity of pointwise stress-energy matrix elements on $\mathbb{R}^{1,3}$. -/
+  stress_energy_form_continuous : ∀ (μ ν : Fin 4) (φ ψ : domain),
+    Continuous (fun x : MinkowskiSpace => stress_energy_form μ ν x φ ψ)
+  /-- Compatibility between `stress_energy_field` and `stress_energy_form`, with Bochner integrability. -/
   stress_energy_form_compatibility : ∀ (μ ν : Fin 4) (f : SchwartzMap MinkowskiSpace ℂ)
     (φ ψ : domain),
+    Integrable (fun x : MinkowskiSpace => (f x) * (stress_energy_form μ ν x φ ψ)) ∧
     inner ℂ (φ : ℋ) (stress_energy_field μ ν f ψ : ℋ) =
       ∫ x : MinkowskiSpace, (f x) * (stress_energy_form μ ν x φ ψ)
 
@@ -1831,61 +1855,33 @@ structure WightmanQuantumYangMills (G : Type*) (ℋ : Type*)
   /-- Short-Distance Operator Product Expansion (OPE) (Jaffe–Witten §4, p. 6):
       For any local curvature polynomials $P, Q$ and truncation dimension $D \in \mathbb{N}$,
       there exists a finite set of basis polynomials $\{R_k\}$ of dimension $\le D$ such that
-      for all spacelike separations ($x \neq 0$, $\eta(x, x) < 0$), as $\lambda \to 0^+$,
-      the Wightman function $\mathcal{W}_2(P, Q)(\lambda x)$ agrees with the asymptotic freedom
-      OPE expansion evaluated against the actual vacuum expectations $\langle \Omega, \mathcal{O}_R(0)\Omega \rangle$,
-      up to logarithmic RG corrections (captured by the $\varepsilon > 0$ slack in the prefactor
-      $\lambda^{\dim P + \dim Q - D + \varepsilon}$). -/
+      for all states $\varphi, \psi \in \mathcal{D}$, basepoints $x \in \mathbb{R}^{1,3}$, and
+      spacelike separations ($z \neq 0$, $\eta(z, z) < 0$), as $\lambda \to 0^+$,
+      the non-coincident two-field matrix element $\langle \varphi, \mathcal{O}_P(x + \lambda z)\mathcal{O}_Q(x)\psi \rangle$
+      agrees with the asymptotic freedom OPE expansion using the **same** state- and basepoint-independent
+      Wilson coefficients `Curv.ope_coeff P Q R (λ z)`, up to logarithmic RG corrections
+      ($\varepsilon > 0$ slack in $\lambda^{\dim P + \dim Q - D + \varepsilon}$).
+      Quantifying over all $\varphi, \psi \in \mathcal{D}$ prevents trivial satisfaction via `basis = {1}`. -/
   operator_product_expansion :
     ∀ (P Q : Curv.Poly) (D : ℕ),
       Curv.classicalDim P + Curv.classicalDim Q ≤ D →
       ∃ (basis : Finset Curv.Poly),
         (∀ R ∈ basis, Curv.classicalDim R ≤ D) ∧
-        ∀ (x : MinkowskiSpace) (hx : x ≠ 0),
-          SpacelikeSeparated x 0 →
+        ∀ (φ ψ : domain) (x z : MinkowskiSpace) (hz : z ≠ 0),
+          SpacelikeSeparated z 0 →
           ∀ ε : ℝ, 0 < ε →
             Filter.Tendsto
               (fun (scale : ℝ) =>
                 if h_scale : scale ≠ 0 then
-                  have h_scaled : scale • x ≠ 0 := smul_ne_zero h_scale hx
+                  have h_ne : x + scale • z ≠ x := by
+                    intro h; exact smul_ne_zero h_scale hz (by simpa using h)
                   (scale ^ (((Curv.classicalDim P + Curv.classicalDim Q : ℝ) - (D : ℝ)) + ε)) *
-                  ‖wightman_two_point P Q ⟨scale • x, h_scaled⟩ -
-                     ∑ R ∈ basis, (Curv.ope_coeff P Q R (scale • x)) *
-                       local_field_form R 0 ⟨vacuum, vacuum_in_domain⟩ ⟨vacuum, vacuum_in_domain⟩‖
+                  ‖local_two_field_form P Q ⟨(x + scale • z, x), h_ne⟩ φ ψ -
+                     ∑ R ∈ basis, (Curv.ope_coeff P Q R (scale • z)) *
+                       local_field_form R x φ ψ‖
                 else 0)
               (nhdsWithin 0 (Set.Ioi 0))
               (nhds 0)
-
-  /-- Non-Local Gauge-Invariant Wilson Loop Operators $W(\gamma, \chi) : \mathcal{D} \to \mathcal{H}$ -/
-  wilson_operator : ClosedLoop4D → ClassFunction G → (domain →ₗ[ℂ] ℋ)
-  wilson_domain_invariant : ∀ gamma chi (ψ : domain), wilson_operator gamma chi ψ ∈ domain
-
-  /-- Poincaré Covariance of Wilson Loops: $U(g) W(\gamma, \chi) U(g)^{-1} = W(g \cdot \gamma, \chi)$ -/
-  wilson_poincare_covariant :
-    ∀ (g : PoincareGroup) (gamma : ClosedLoop4D) (chi : ClassFunction G) (ψ : domain),
-      poincare_rep g (wilson_operator gamma chi ψ) =
-        wilson_operator (PoincareGroup.actLoop g gamma) chi
-          ⟨poincare_rep g (ψ : ℋ), poincare_domain_invariant g (ψ : ℋ) ψ.2⟩
-
-  /-- Microcausality of Wilson Loops: Spacelike separated loops commute on $\mathcal{D}$. -/
-  wilson_microcausality : ∀ (gamma1 gamma2 : ClosedLoop4D) (chi1 chi2 : ClassFunction G),
-    LoopsSpacelikeSeparated gamma1 gamma2 →
-    ∀ ψ : domain,
-      wilson_operator gamma1 chi1 ⟨wilson_operator gamma2 chi2 ψ, wilson_domain_invariant gamma2 chi2 ψ⟩ =
-      wilson_operator gamma2 chi2 ⟨wilson_operator gamma1 chi1 ψ, wilson_domain_invariant gamma1 chi1 ψ⟩
-
-  /-- Trivial holonomy on constant 4D point loops: $W(\gamma_x, \chi) = \chi(1) I_{\mathcal{D}}$. -/
-  wilson_const_loop : ∀ (x : MinkowskiSpace) (chi : ClassFunction G) (ψ : domain),
-    wilson_operator (ClosedLoop4D.const x) chi ψ = (chi.toFun 1) • (ψ : ℋ)
-
-  /-- Orientation reversal of a 4D loop corresponds to the Hermitian adjoint with dual character $\bar{\chi}$. -/
-  wilson_reverse_adjoint : ∀ (gamma : ClosedLoop4D) (chi : ClassFunction G) (ψ φ : domain),
-    inner ℂ (wilson_operator gamma chi ψ) (φ : ℋ) =
-      inner ℂ (ψ : ℋ) (wilson_operator (ClosedLoop4D.reverse gamma) (ClassFunction.conj chi) φ)
-
-  /-- Trivial representation holonomy: $W(\gamma, c \cdot 1_G) = c I_{\mathcal{D}}$. -/
-  wilson_const_char : ∀ (gamma : ClosedLoop4D) (c : ℂ) (ψ : domain),
-    wilson_operator gamma (ClassFunction.const G c) ψ = c • (ψ : ℋ)
 
 /- ### 4. The Mass Gap -/
 
@@ -2005,19 +2001,22 @@ structure OsterwalderSchraderYangMills (G : Type*) [TopologicalSpace G] [Group G
       c2 * schwinger_smeared n ops (Function.update rest i f2)
 
   /-- Regularity Compatibility: On test functions with pairwise disjoint supports,
-      the smeared distribution `schwinger_smeared` agrees with the Lebesgue integral
-      of the non-coincident pointwise correlation function `schwinger`. -/
+      the integrand is Bochner-integrable and the smeared distribution `schwinger_smeared`
+      agrees with the Lebesgue integral of the non-coincident pointwise correlation function `schwinger`. -/
   schwinger_smeared_integral_compat : ∀ (n : ℕ) (ops : Fin n → ObservableLabel G Curv)
     (f : Fin n → SchwartzMap EuclideanSpace4 ℂ),
     DisjointSupports f →
+    Integrable (fun x : Fin n → EuclideanSpace4 =>
+      (∏ i : Fin n, (f i : EuclideanSpace4 → ℂ) (x i)) * schwinger n ops x) ∧
     schwinger_smeared n ops f =
       ∫ x : Fin n → EuclideanSpace4, (∏ i : Fin n, (f i : EuclideanSpace4 → ℂ) (x i)) * schwinger n ops x
 
-  /-- Multilinearity in Local Curvature Labels: Pointwise Schwinger functions $S_n$ are
-      complex-linear in each local curvature polynomial insertion `.localCurv P`, ensuring
-      the reconstructed `WightmanCore.smeared_field` is $\mathbb{C}$-linear in `Curv.Poly`. -/
+  /-- Multilinearity in Local Curvature Labels (at non-coincident points): Pointwise Schwinger
+      functions $S_n$ are complex-linear in each local curvature polynomial insertion `.localCurv P`,
+      ensuring the reconstructed `WightmanCore.smeared_field` is $\mathbb{C}$-linear in `Curv.Poly`. -/
   schwinger_local_linear : ∀ (n : ℕ) (ops : Fin n → ObservableLabel G Curv) (i : Fin n)
     (c1 c2 : ℂ) (P1 P2 : Curv.Poly) (x : Fin n → EuclideanSpace4),
+    (∀ j k : Fin n, j ≠ k → x j ≠ x k) →
     schwinger n (Function.update ops i (.localCurv (c1 • P1 + c2 • P2))) x =
       c1 * schwinger n (Function.update ops i (.localCurv P1)) x +
       c2 * schwinger n (Function.update ops i (.localCurv P2)) x
@@ -2032,6 +2031,23 @@ structure OsterwalderSchraderYangMills (G : Type*) [TopologicalSpace G] [Group G
   /-- Normalization of the 0-point Schwinger function $S_0 = 1$ -/
   schwinger_zero : ∀ (ops : Fin 0 → ObservableLabel G Curv) (x : Fin 0 → EuclideanSpace4),
     schwinger 0 ops x = 1
+
+  /-- Identity Insertion Reduction (pointwise, non-coincident): inserting `.localCurv 1` reduces
+      $S_{n+1}(1, x_0; \text{ops}, x) = S_n(\text{ops}, x)$. -/
+  schwinger_local_one : ∀ (n : ℕ) (ops : Fin n → ObservableLabel G Curv)
+    (x0 : EuclideanSpace4) (x : Fin n → EuclideanSpace4),
+    (∀ i : Fin n, x0 ≠ x i) →
+    (∀ i j : Fin n, i ≠ j → x i ≠ x j) →
+    schwinger (n + 1) (Fin.cons (.localCurv 1) ops) (Fin.cons x0 x) =
+      schwinger n ops x
+
+  /-- Identity Insertion Reduction (smeared, disjoint supports): inserting `.localCurv 1` smeared
+      with $f_0 \in \mathcal{S}(\mathbb{R}^4)$ multiplies $S_n$ by $\int f_0$. -/
+  schwinger_smeared_local_one : ∀ (n : ℕ) (ops : Fin n → ObservableLabel G Curv)
+    (f0 : SchwartzMap EuclideanSpace4 ℂ) (f : Fin n → SchwartzMap EuclideanSpace4 ℂ),
+    DisjointSupports (Fin.cons f0 f) →
+    schwinger_smeared (n + 1) (Fin.cons (.localCurv 1) ops) (Fin.cons f0 f) =
+      (∫ x : EuclideanSpace4, f0 x) * schwinger_smeared n ops f
 
   /-- (OS0 / E0') Osterwalder–Schrader II Linear Growth & Distributional Regularity Condition
       (OS II, §IV.1, Eq. (IV.3), p. 287):
@@ -2076,13 +2092,15 @@ structure OsterwalderSchraderYangMills (G : Type*) [TopologicalSpace G] [Group G
              (α ^ n) * ((Nat.factorial n : ℝ) ^ β) *
              (1 + ∑ i : Fin n, ‖x i‖ ^ 2) ^ (s * n) * (1 + (1 / r)) ^ (s * n))
 
-  /-- (OS1 / E1) Euclidean Group $\mathrm{ISO}(4) = \mathbb{R}^4 \rtimes \mathrm{SO}(4)$ Invariance:
+  /-- (OS1 / E1) Euclidean Group $\mathrm{ISO}(4) = \mathbb{R}^4 \rtimes \mathrm{SO}(4)$ Invariance
+      on non-coincident configurations $\mathbb{R}^{4n}_\neq$:
       For all orthogonal transformations $R \in \mathrm{SO}(4)$ (acting on `Curv.Poly` via the
       Wick-rotated complexified representation $\tilde{R} = W R W^{-1}$, which preserves `Curv.tr_F_sq`
       identically by `CurvaturePolynomialAlgebra.transform_euclid_tr_F_sq`) and translations $v \in \mathbb{R}^4$. -/
   os1_euclidean_invariance : ∀ (n : ℕ) (ops : Fin n → ObservableLabel G Curv)
     (R : Matrix (Fin 4) (Fin 4) ℝ) (v : EuclideanSpace4) (x : Fin n → EuclideanSpace4),
     R.transpose * R = 1 → Matrix.det R = 1 →
+    (∀ i j : Fin n, i ≠ j → x i ≠ x j) →
     schwinger n
       (fun i => match ops i with
         | .localCurv P => .localCurv (Curv.transform R P)
@@ -2102,12 +2120,8 @@ structure OsterwalderSchraderYangMills (G : Type*) [TopologicalSpace G] [Group G
       schwinger 2 ![.localCurv (Curv.conj P), .localCurv P] ![timeReflect x, x] ≠ 0
 
   /-- (OS2 / E2) Osterwalder–Schrader Reflection Positivity across Mixed Field Degrees and Labels
-      (OS I, p. 88, E2 & pp. 90–91):
-      For any finite sequence of $m$ configurations where each term $r \in \mathrm{Fin}\,m$ has its own
-      degree $\mathrm{deg}(r) \in \mathbb{N}$, its own tuple of field labels $\mathrm{ops}(r)$, and its
-      own strictly positive-time coordinates $X(r) \in (\mathbb{R}^4_+)^{\mathrm{deg}(r)}$, the full
-      mixed-degree sesquilinear form $\sum_{r,s} \bar{c}_r c_s S_{\mathrm{deg}(r) + \mathrm{deg}(s)}(\Theta X_r^\star, X_s)$
-      is non-negative. -/
+      on non-coincident positive-time configurations (OS I, p. 88, E2 & pp. 90–91):
+      cross-term pairs between $\Theta X_r$ and $X_s$ are automatically distinct since $x_0 < 0 < y_0$. -/
   os2_reflection_positivity :
     ∀ (m : ℕ)
       (deg : Fin m → ℕ)
@@ -2115,15 +2129,18 @@ structure OsterwalderSchraderYangMills (G : Type*) [TopologicalSpace G] [Group G
       (X : (r : Fin m) → Fin (deg r) → EuclideanSpace4)
       (c : Fin m → ℂ),
       (∀ (r : Fin m) (i : Fin (deg r)), 0 < toCoords (X r i) 0) →
+      (∀ (r : Fin m) (i j : Fin (deg r)), i ≠ j → X r i ≠ X r j) →
       0 ≤ (∑ r : Fin m, ∑ s : Fin m,
         starRingEnd ℂ (c r) * (c s) *
           schwinger (deg r + deg s)
             (safeReflectConcatLabels (ops r) (ops s))
             (safeReflectConcatMixed (X r) (X s))).re
 
-  /-- (OS3 / E3) Permutation Symmetry under the symmetric group $\mathfrak{S}_n$ -/
+  /-- (OS3 / E3) Permutation Symmetry under the symmetric group $\mathfrak{S}_n$
+      on non-coincident configurations $\mathbb{R}^{4n}_\neq$. -/
   os3_permutation_symmetry : ∀ (n : ℕ) (σ : Equiv.Perm (Fin n))
     (ops : Fin n → ObservableLabel G Curv) (x : Fin n → EuclideanSpace4),
+    (∀ i j : Fin n, i ≠ j → x i ≠ x j) →
     schwinger n (ops ∘ σ) (x ∘ σ) = schwinger n ops x
 
   /-- Physical Euclidean exponential clustering rate (mass gap) $m > 0$ -/
@@ -2131,9 +2148,9 @@ structure OsterwalderSchraderYangMills (G : Type*) [TopologicalSpace G] [Group G
   mass_rate_pos : 0 < mass_rate
 
   /-- (OS4 / E4) Full Multi-Field Exponential Clustering across All Degrees and Labels
-      (OS I, p. 89, Eq. (3.1) & mass-gap remark):
+      on non-coincident positive-time configurations (OS I, p. 89, Eq. (3.1) & mass-gap remark):
       For **all** degrees $n, m \in \mathbb{N}$, **all** observable label tuples $\mathrm{ops}_1, \mathrm{ops}_2$,
-      **all** positive-time configurations $X \in (\mathbb{R}^4_+)^n$ and $Y \in (\mathbb{R}^4_+)^m$,
+      **all** pairwise-distinct positive-time configurations $X \in (\mathbb{R}^4_+)^n$ and $Y \in (\mathbb{R}^4_+)^m$,
       and **all** unit Euclidean translation directions $a \in \mathbb{R}^4$ with $a^0 \ge 0$ and $\|a\| = 1$,
       the truncated correlation $S_{n+m}(\Theta X^\star, T_{\lambda a} Y) - S_n(\Theta X^\star) S_m(Y)$
       decays exponentially at rate `mass_rate` as $\lambda \to \infty$.
@@ -2148,6 +2165,8 @@ structure OsterwalderSchraderYangMills (G : Type*) [TopologicalSpace G] [Group G
       (a : EuclideanSpace4),
       (∀ i : Fin n, 0 < toCoords (X i) 0) →
       (∀ j : Fin m, 0 < toCoords (Y j) 0) →
+      (∀ i j : Fin n, i ≠ j → X i ≠ X j) →
+      (∀ i j : Fin m, i ≠ j → Y i ≠ Y j) →
       0 ≤ toCoords a 0 → ‖a‖ = 1 →
       ∃ C : ℝ, 0 ≤ C ∧
         ∀ (scale : ℝ), 0 ≤ scale →
@@ -2336,9 +2355,13 @@ theorem yang_mills_su3_mass_gap :
       HasMassGap SU3 ℋ theory := by
   sorry
 
-/-- Derivation of Canonical Specialization to $\mathrm{SU}(N)$ from Universal Existence -/
+/-- Weak specialization of universal existence to $\mathrm{SU}(N)$:
+    proves `HasMassGap (SUN N) ℋ theory` **without** the `Curv.casimir_adjoint = N` conjunct of
+    `yang_mills_sun_mass_gap` (which additionally requires proving Casimir uniqueness for $\mathrm{SU}(N)$),
+    and restricts the gauge group universe to `G : Type` (matching `SUN N`) while keeping `ℋ : Type u`
+    universe-polymorphic. -/
 @[category API, AMS 81]
-theorem yang_mills_sun_mass_gap_of_universal.{u} (N : ℕ) [Fact (2 ≤ N)]
+theorem yang_mills_sun_mass_gap_weak_of_universal.{u} (N : ℕ) [Fact (2 ≤ N)]
     (h_univ : ∀ (G : Type) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G],
       ∃ (Curv : CurvaturePolynomialAlgebra G)
         (ℋ : Type u) (_ : NormedAddCommGroup ℋ) (_ : InnerProductSpace ℂ ℋ)
