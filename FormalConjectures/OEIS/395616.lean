@@ -20,7 +20,7 @@ public import FormalConjecturesUtil
 /-!
 # OEIS A395616
 
-Let $a(n)$ be the number of cyclic permutations $\sigma$ of $\mathbb{Z}/2^n\mathbb{Z}$ such that 
+Let $a(n)$ be the number of cyclic permutations $\sigma$ of $\mathbb{Z}/2^n\mathbb{Z}$ such that
 $\sigma(i+1) \in \{2\sigma(i), 2\sigma(i)+1\}$ for all $i \in \mathbb{Z}/2^n\mathbb{Z}$.
 It is conjectured that $a(n) > 0$ for all $n \geq 1$.
 
@@ -32,17 +32,17 @@ It is conjectured that $a(n) > 0$ for all $n \geq 1$.
 
 namespace OeisA395616
 
-/-- 
-A permutation $\sigma$ of $\mathbb{Z}/2^n\mathbb{Z}$ is cyclic if it consists of a single cycle 
-of length $2^n$. The condition $\sigma(i+1) \in \{2\sigma(i), 2\sigma(i)+1\}$ defines the 
+/--
+A permutation $\sigma$ of $\mathbb{Z}/2^n\mathbb{Z}$ is cyclic if it consists of a single cycle
+of length $2^n$. The condition $\sigma(i+1) \in \{2\sigma(i), 2\sigma(i)+1\}$ defines the
 local structure.
 -/
 @[category research open, AMS 5 11]
 theorem conjecture_oeis_a395616 :
-    ∀ n : ℕ, 1 ≤ n → 
-      ∃ σ : Equiv.Perm (ZMod (2 ^ n)), 
-        (∀ i : ZMod (2 ^ n), σ (i + 1) = 2 * σ i ∨ σ (i + 1) = 2 * σ i + 1) ∧ 
-        (Equiv.Perm.IsCycle σ) := by
+    ∀ n : ℕ, 1 ≤ n →
+      ∃ σ : Equiv.Perm (ZMod (2 ^ n)),
+        (∀ i : ZMod (2 ^ n), σ (i + 1) = 2 * σ i ∨ σ (i + 1) = 2 * σ i + 1) ∧
+        σ.IsCycle ∧ σ.support = Finset.univ := by
   sorry
 
 /-- For $n = 1$, the transposition of $0$ and $1$ in $\mathbb{Z}/2\mathbb{Z}$ is a cyclic
@@ -51,8 +51,8 @@ permutation satisfying the condition. -/
 theorem example_n1 :
     ∃ σ : Equiv.Perm (ZMod (2 ^ 1)),
       (∀ i : ZMod (2 ^ 1), σ (i + 1) = 2 * σ i ∨ σ (i + 1) = 2 * σ i + 1) ∧
-      Equiv.Perm.IsCycle σ := by
-  refine ⟨Equiv.swap 0 1, ?_, Equiv.Perm.isCycle_swap (by decide)⟩
+      σ.IsCycle ∧ σ.support = Finset.univ := by
+  refine ⟨Equiv.swap 0 1, ?_, Equiv.Perm.isCycle_swap (by decide), by decide⟩
   decide
 
 end OeisA395616
