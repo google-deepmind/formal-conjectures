@@ -109,6 +109,10 @@ theorem enomoto_ota_conjecture.variants.large_n :
 admits a Hamiltonian path starting at any prescribed vertex.
 
 *Reference:* [Or60].
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/ore-hamiltonian-path-enomoto-ota-lean` (commit `aa45fe7`).
 -/
 @[category research solved, AMS 5]
 theorem enomoto_ota_conjecture.variants.k_eq_one :
