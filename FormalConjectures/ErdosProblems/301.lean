@@ -24,6 +24,12 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/301](https://www.erdosproblems.com/301)
 - [ErGr80] Erdős, P. and Graham, R., *Old and new problems and results in combinatorial number
   theory*. Monographies de L'Enseignement Mathematique (1980), 39.
+
+*Claimed result:*
+- [Ar26] Arksine, *A Candidate Proof of the Limiting Density in Erdős Problem #301*,
+  AI-generated manuscript (2026, v0.2.0-rc.1, not yet refereed),
+  [statement](https://github.com/Arksine06/erdos-301/blob/96cb48b1cbd78d5286ac9760949feb89fd85fe1c/candidate/README.md#the-proposed-theorem).
+  The manuscript claims that the liminf and limsup in part (i) are equal.
 -/
 
 @[expose] public section
