@@ -26,6 +26,7 @@ public import FormalConjecturesUtil
   theory*, Symposia Mathematica, Vol. IV (INDAM, Rome, 1968/69), 59–72.
 - [FG89] Friedlander, John and Granville, Andrew, *Limitations to the equi-distribution of
   primes I*, Ann. of Math. (2) 129 (1989), no. 2, 363–382.
+- [Ma15] Maynard, James, *Small gaps between primes*, Ann. of Math. (2) 181 (2015), no. 1, 383–413.
 -/
 
 @[expose] public section
@@ -74,5 +75,94 @@ theorem elliott_halberstam.variants.friedlander_granville :
     ¬ ∀ A : ℝ, 0 < A → ∃ C > (0 : ℝ), ∀ x : ℕ, 2 < x →
       ∑ q ∈ Finset.Icc 1 x, E x q ≤ C * x / Real.log x ^ A := by
   sorry
+
+/-- The Elliott–Halberstam conjecture ($\theta < 1$) implies the Bombieri–Vinogradov theorem
+($\theta < 1/2$). -/
+@[category test, AMS 11]
+theorem elliott_halberstam.test.implies_bombieri_vinogradov
+    (hEH : type_of% elliott_halberstam) :
+    type_of% elliott_halberstam.variants.bombieri_vinogradov :=
+  fun θ hθ A hA => hEH θ (by linarith) A hA
+
+/-- A finite shift tuple $H \subset \mathbb{N}$ is *admissible* if for every prime $p$, its image
+modulo $p$ omits at least one residue class. -/
+def IsAdmissibleConstellation (H : Finset ℕ) : Prop :=
+  ∀ p : ℕ, p.Prime → (H.image (· % p)).card < p
+
+/-- The diameter-$12$ constellation $\{0, 2, 6, 8, 12\}$ ($k = 5$) is admissible across all primes
+$p \in \mathbb{N}$. -/
+@[category API, AMS 11]
+theorem isAdmissibleConstellation_five_tuple_twelve :
+    IsAdmissibleConstellation ({0, 2, 6, 8, 12} : Finset ℕ) := by
+  intro p hp
+  by_cases hle : p ≤ 5
+  · have h2 := hp.two_le; revert hp; interval_cases p <;> decide
+  · calc (({0, 2, 6, 8, 12} : Finset ℕ).image (· % p)).card
+        ≤ ({0, 2, 6, 8, 12} : Finset ℕ).card := Finset.card_image_le
+      _ = 5 := by decide
+      _ < p := by omega
+
+/-- **Maynard's Conditional Admissible $5$-Tuple Theorem** [Ma15, Theorem 1.3 and Proposition 4.3]:
+assuming the Elliott–Halberstam conjecture, every admissible shift tuple $H$ with $|H| \ge 5$
+contains at least two primes in $n + H$ for infinitely many $n \in \mathbb{N}$. -/
+@[category research solved, AMS 11]
+theorem elliott_halberstam.variants.maynard_admissible_five_tuple
+    (hEH : type_of% elliott_halberstam) (H : Finset ℕ)
+    (hadm : IsAdmissibleConstellation H) (hcard : 5 ≤ H.card) :
+    {n : ℕ | 2 ≤ (H.filter fun h => (n + h).Prime).card}.Infinite := by
+  sorry
+
+/-- **Maynard's Conditional Bounded Prime Gaps of Diameter $12$** [Ma15, Theorem 1.2]: assuming the
+Elliott–Halberstam conjecture, $\liminf_{n \to \infty} (p_{n+1} - p_n) \le 12$, i.e. infinitely
+many primes $p$ are followed by another prime within $p + 12$. -/
+@[category research solved, AMS 11]
+theorem elliott_halberstam.variants.bounded_prime_gaps_twelve
+    (hEH : type_of% elliott_halberstam) :
+    {p : ℕ | p.Prime ∧ ∃ q : ℕ, q.Prime ∧ p < q ∧ q ≤ p + 12}.Infinite := by
+  sorry
+
+/-- Specializing `maynard_admissible_five_tuple` to the admissible diameter-$12$ constellation
+$\{0, 2, 6, 8, 12\}$ yields `bounded_prime_gaps_twelve`. -/
+@[category test, AMS 11]
+theorem elliott_halberstam.test.bounded_prime_gaps_twelve_of_maynard
+    (hMay : type_of% elliott_halberstam.variants.maynard_admissible_five_tuple) :
+    type_of% elliott_halberstam.variants.bounded_prime_gaps_twelve := by
+  intro hEH
+  let H : Finset ℕ := {0, 2, 6, 8, 12}
+  have hcard : 5 ≤ H.card := by decide
+  have hinf := hMay hEH H isAdmissibleConstellation_five_tuple_twelve hcard
+  have hex : ∀ M : ℕ, ∃ p : ℕ,
+      (p.Prime ∧ ∃ q : ℕ, q.Prime ∧ p < q ∧ q ≤ p + 12) ∧ M < p := by
+    intro M
+    have hne : ({n : ℕ | 2 ≤ (H.filter fun h => (n + h).Prime).card} \
+        (Finset.range (M + 1) : Set ℕ)).Nonempty :=
+      (hinf.sdiff (Finset.finite_toSet (Finset.range (M + 1)))).nonempty
+    obtain ⟨n, hnS, hnR⟩ := hne
+    have hn_gt : M < n := by
+      have hnot : n ∉ Finset.range (M + 1) := hnR
+      rw [Finset.mem_range] at hnot
+      omega
+    have h1lt : 1 < (H.filter fun h => (n + h).Prime).card := by
+      have h2 : 2 ≤ (H.filter fun h => (n + h).Prime).card := hnS
+      omega
+    obtain ⟨h1, hh1, h2, hh2, hne12⟩ := Finset.one_lt_card.mp h1lt
+    obtain ⟨hh1H, hp1⟩ := Finset.mem_filter.mp hh1
+    obtain ⟨hh2H, hp2⟩ := Finset.mem_filter.mp hh2
+    have hle1 : h1 ≤ 12 := by
+      simp only [H, Finset.mem_insert, Finset.mem_singleton] at hh1H
+      omega
+    have hle2 : h2 ≤ 12 := by
+      simp only [H, Finset.mem_insert, Finset.mem_singleton] at hh2H
+      omega
+    rcases lt_trichotomy h1 h2 with hlt | heq | hgt
+    · refine ⟨n + h1, ⟨hp1, n + h2, hp2, by omega, by omega⟩, by omega⟩
+    · exact absurd heq hne12
+    · refine ⟨n + h2, ⟨hp2, n + h1, hp1, by omega, by omega⟩, by omega⟩
+  by_contra hnot_inf
+  have hfin : {p : ℕ | p.Prime ∧ ∃ q : ℕ, q.Prime ∧ p < q ∧ q ≤ p + 12}.Finite :=
+    Set.not_infinite.mp hnot_inf
+  obtain ⟨p, hpT, hgt⟩ := hex (hfin.toFinset.sup id)
+  have hle : p ≤ hfin.toFinset.sup id := Finset.le_sup (f := id) (hfin.mem_toFinset.mpr hpT)
+  omega
 
 end ElliottHalberstamConjecture
