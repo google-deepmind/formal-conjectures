@@ -81,6 +81,10 @@ theorem erdos_269.variants.irrational :
 /--
 This theorem addresses the case where the set of primes $P$ is infinite. In this case the sum is
 irrational.
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/erdos-269-infinite-primes-irrational-lean` (commit `dd93478`).
 -/
 @[category research solved, AMS 11]
 theorem erdos_269.variants.infinite (P : Set ℕ) (h : ∀ p ∈ P, p.Prime) (h_inf : P.Infinite) :
