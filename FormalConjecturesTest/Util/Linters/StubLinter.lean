@@ -208,3 +208,33 @@ end
 #guard_msgs in
 run_cmd
   StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom ""])
+
+-- A `private def foo.answer` paired with a public `@[question value] theorem foo` is allowed.
+#guard_msgs in
+private def priv_stub.answer : Nat := sorry
+
+/-- Public value question paired with a private `.answer` stub. -/
+@[category research open, question value]
+theorem priv_stub : priv_stub.answer = 0 := by
+  sorry
+
+#guard_msgs in
+run_cmd
+  StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom ""])
+
+-- A bare `def answer` inside a namespace is still flagged immediately (and not double-reported at eoi).
+namespace BareAnswerNs
+
+/--
+warning: Placeholder definitions (e.g., `def foo : Type := sorry`) are not allowed.
+
+Note: This linter can be disabled with `set_option linter.style.stubs false`
+-/
+#guard_msgs(warning) in
+def answer : Nat := sorry
+
+end BareAnswerNs
+
+#guard_msgs in
+run_cmd
+  StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom ""])

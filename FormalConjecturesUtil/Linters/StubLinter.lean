@@ -67,10 +67,9 @@ def getDeclBaseName? (ns : Name) (decl : Syntax) : Option Name :=
         ns ++ shortName
   | none => none
 
-/-- Whether a declaration is named `<theorem>.answer` (ending in `.answer` with a non-anonymous
-prefix after resolving against `ns` or stripping `_root_`). -/
-def isAnswerDef (ns : Name) (decl : Syntax) : Bool :=
-  (getDeclBaseName? ns decl).any isAnswerName
+/-- Whether a declaration's own identifier is named `<prefix>.answer` (after stripping `_root_`). -/
+def isAnswerDef (decl : Syntax) : Bool :=
+  (getDeclBaseName? .anonymous decl).any isAnswerName
 
 /-- Records each `.answer` placeholder definition's declaration-local `linter.style.stubs`
 setting in the environment. Updated from a `command_elab` wrapper rather than a `Linter` so
@@ -84,18 +83,20 @@ def isSorryDef (cinfo : ConstantInfo) : Bool :=
   | .defnInfo info => info.value.hasSorry
   | _ => false
 
-/-- Whether `stx` is a declaration syntax node whose `.answer` stub option should be tracked. -/
-def isTrackedAnswerDecl (ns : Name) (stx : Syntax) : Bool :=
+/-- Whether `stx` is a declaration syntax node whose kind may introduce an `.answer` stub. -/
+private def isAnswerDeclKind (stx : Syntax) : Bool :=
   if stx.getKind != ``Lean.Parser.Command.declaration then
     false
   else
-    let decl := stx[1]
-    let kind := decl.getKind
-    (kind == ``Lean.Parser.Command.definition ||
-     kind == ``Lean.Parser.Command.abbrev ||
-     kind == ``Lean.Parser.Command.instance ||
-     kind == ``Lean.Parser.Command.structure) &&
-    isAnswerDef ns decl
+    let kind := stx[1].getKind
+    kind == ``Lean.Parser.Command.definition ||
+    kind == ``Lean.Parser.Command.abbrev ||
+    kind == ``Lean.Parser.Command.instance ||
+    kind == ``Lean.Parser.Command.structure
+
+/-- Whether `stx` is a declaration syntax node whose `.answer` stub option should be tracked. -/
+def isTrackedAnswerDecl (ns : Name) (stx : Syntax) : Bool :=
+  isAnswerDeclKind stx && (getDeclBaseName? ns stx[1]).any isAnswerName
 
 /-- Records `enabled` in `answerStubOptionExt` for the elaborated constant corresponding to a
 tracked `.answer` declaration `stx`, if its value contains `sorry`. -/
@@ -122,7 +123,17 @@ def elabDeclarationTrackAnswerStubs : CommandElab := fun stx => do
   if !isTrackedAnswerDecl ns stx then
     Lean.Elab.Command.elabDeclaration stx
     return
-  let enabled := getLinterValue linter.style.stubs (← getLinterOptions)
+  -- Distinguish `def foo.answer` (expanded by `expandNamespacedDeclaration`) from a bare
+  -- `def answer` inside a `namespace Foo` block, which `checkDecl` already reports immediately.
+  let isDotted :=
+    isAnswerDef stx[1] ||
+    (← read).macroStack.any fun entry =>
+      isAnswerDeclKind entry.before && isAnswerDef entry.before[1]
+  let enabled :=
+    if isDotted then
+      getLinterValue linter.style.stubs (← getLinterOptions)
+    else
+      false
   withoutCommandIncrementality true <| Lean.Elab.Command.elabDeclaration stx
   recordAnswerStubOption ns enabled stx
 
@@ -135,9 +146,10 @@ def elabMutualTrackAnswerStubs : CommandElab := fun stx => do
   if tracked.isEmpty then
     Lean.Elab.Command.elabMutual stx
     return
-  let enabled := getLinterValue linter.style.stubs (← getLinterOptions)
+  let blockEnabled := getLinterValue linter.style.stubs (← getLinterOptions)
   withoutCommandIncrementality true <| Lean.Elab.Command.elabMutual stx
   for arg in tracked do
+    let enabled := if isAnswerDef arg[1] then blockEnabled else false
     recordAnswerStubOption ns enabled arg
 
 /-- Checks all `.answer` placeholder definitions declared in the current module against
@@ -152,8 +164,10 @@ def checkPendingAnswers (eoiStx : Syntax) : CommandElabM Unit := do
     let cleanName := privateToUserName declName
     if isAnswerName cleanName && isSorryDef cinfo then
       if optMap[declName]?.getD defaultEnabled then
-        let thmName := declName.getPrefix
-        if qMap[thmName]? != some ProblemAttributes.QuestionKind.value then
+        let isPairedValueQuestion :=
+          qMap[declName.getPrefix]? == some ProblemAttributes.QuestionKind.value ||
+          qMap[cleanName.getPrefix]? == some ProblemAttributes.QuestionKind.value
+        if !isPairedValueQuestion then
           Lean.Linter.logLint linter.style.stubs eoiStx
             "Placeholder definitions ending in `.answer` are only allowed for `@[question value]` theorems."
 
@@ -172,8 +186,7 @@ def checkDecl (stx : Syntax) : CommandElabM Unit := do
             kind == ``Lean.Parser.Command.abbrev ||
             kind == ``Lean.Parser.Command.instance ||
             kind == ``Lean.Parser.Command.structure then
-      let ns ← getCurrNamespace
-      if hasSorry decl && !isAnswerDef ns decl then
+      if hasSorry decl && !isAnswerDef decl then
         logLintIf linter.style.stubs stx
           "Placeholder definitions (e.g., `def foo : Type := sorry`) are not allowed."
 
