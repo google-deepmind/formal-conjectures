@@ -85,7 +85,12 @@ theorem kahn_permanent_conjecture.variants.char_two (F : Type) [Field F] [CharP 
   exact hA
 
 /-- In characteristic $3$ the conjecture holds. Yu credits this case to the method of [AT89];
-it also follows from [Ki08, Proposition 20]. -/
+it also follows from [Ki08, Proposition 20].
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/kahn-permanent-char-three-lean` (commit `4842bc3`).
+-/
 @[category research solved, AMS 5 15]
 theorem kahn_permanent_conjecture.variants.char_three (F : Type) [Field F] [CharP F 3] (n : ℕ)
     (A : Matrix (Fin n) (Fin n) F) (hA : A.det ≠ 0) :
