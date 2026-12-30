@@ -38,7 +38,8 @@ WOWII [Conjecture 6](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
 For a connected graph `G` we have
 `Ls(G) ≥ 1 + n(G) - m(G) - a(G)` where `a(G)` is defined via independent sets.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000111"]
 theorem conjecture6 (G : SimpleGraph α) [DecidableRel G.Adj] (h_conn : G.Connected) :
     1 + (Fintype.card α : ℝ) - matchingNumber G - α(G) ≤ Ls G := by
   sorry

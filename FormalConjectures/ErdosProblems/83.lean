@@ -86,7 +86,9 @@ every family of $k$-subsets of $[m]$ with pairwise intersections of size at leas
 as large as one of the families of all $k$-subsets of $[m]$ containing at least $t+r$ elements of
 $\{1,\ldots,t+2r\}$, $r \geq 0$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000327&version=1"]
 theorem erdos_83.variants.ahlswede_khachatrian (m k t : ℕ) (ht : 2 ≤ t) (htk : t ≤ k)
     (hkm : k ≤ m) (F : Finset (Finset (Fin m))) (hF : ∀ A ∈ F, A.card = k)
     (hinter : ∀ A ∈ F, ∀ B ∈ F, t ≤ (A ∩ B).card) :

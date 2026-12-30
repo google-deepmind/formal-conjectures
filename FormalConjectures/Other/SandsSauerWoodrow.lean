@@ -92,7 +92,43 @@ other vertex by a monochromatic directed path [SSW82]. -/
 theorem sands_sauer_woodrow.variants.two_colours {V : Type} [Fintype V] [Nonempty V]
     (G : Digraph V) (c : V → V → Fin 2) (hG : G.IsTournament) :
     ∃ v, ∀ w, MonoReachable G c v w := by
-  sorry
+  let reach (i : Fin 2) := Relation.ReflTransGen (fun a b ↦ G.Adj a b ∧ c a b = i)
+  -- Maximize the set of vertices reachable in a single fixed colour.
+  have maximal (i : Fin 2) (s : Set V) (hs : s.Nonempty) :
+      ∃ x ∈ s, ∀ y ∈ s, reach i y x → reach i x y := by
+    obtain ⟨x, hx, hm⟩ := (Set.toFinite s).exists_maximalFor
+      (fun x ↦ {z | reach i x z}) s hs
+    refine ⟨x, hx, fun y hy hyx ↦ ?_⟩
+    have hsub : {z | reach i x z} ⊆ {z | reach i y z} :=
+      fun _ hxz ↦ Relation.ReflTransGen.trans hyx hxz
+    exact hm hy hsub (show y ∈ {z | reach i y z} from Relation.ReflTransGen.refl)
+  let good : Set V := {x | ∀ y, reach 0 y x → MonoReachable G c x y}
+  have hgood : good.Nonempty := by
+    obtain ⟨x, _, hx⟩ := maximal 0 Set.univ Set.univ_nonempty
+    exact ⟨x, fun y hy ↦ ⟨0, hx y (Set.mem_univ y) hy⟩⟩
+  obtain ⟨v, hv, hmax⟩ := maximal 1 good hgood
+  refine ⟨v, fun w ↦ ?_⟩
+  by_contra hw
+  let missed : Set V := {x | ¬ MonoReachable G c v x}
+  obtain ⟨x, hx, hred⟩ := maximal 0 missed ⟨w, hw⟩
+  have colours : ∀ i : Fin 2, i = 0 ∨ i = 1 := by decide
+  -- The arc back to v must be blue, since v is good.
+  have hblue : reach 1 x v := by
+    have hne : x ≠ v := fun h ↦ hx (h ▸ monoReachable_refl G c v)
+    have hadj : G.Adj x v := (hG.2 x v hne).mpr fun h ↦
+      hx ⟨c v x, Relation.ReflTransGen.single ⟨h, rfl⟩⟩
+    rcases colours (c x v) with h | h
+    · exact (hx (hv x (Relation.ReflTransGen.single ⟨hadj, h⟩))).elim
+    · exact Relation.ReflTransGen.single ⟨hadj, h⟩
+  have hxgood : x ∈ good := by
+    intro y hy
+    by_cases hym : y ∈ missed
+    · exact ⟨0, hred y hym hy⟩
+    obtain ⟨i, hi⟩ := not_not.mp (show ¬ ¬ MonoReachable G c v y from hym)
+    rcases colours i with rfl | rfl
+    · exact (hx ⟨0, hi.trans hy⟩).elim
+    · exact ⟨1, Relation.ReflTransGen.trans hblue hi⟩
+  exact hx ⟨1, hmax x hxgood hblue⟩
 
 /-- **Shen's theorem.** For any number of colours, if a finite tournament has neither a rainbow
 directed triangle nor a rainbow transitive triangle, some vertex reaches every other vertex by a
