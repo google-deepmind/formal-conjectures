@@ -90,7 +90,9 @@ for all $n$.
 
 *Reference:* [CKLOT16].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000303"]
 theorem overfull_conjecture.variants.one_factorization :
     ∃ n₀ : ℕ, ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
       (d : ℕ), n₀ ≤ Fintype.card V → Even (Fintype.card V) → (∀ v, G.degree v = d) →
