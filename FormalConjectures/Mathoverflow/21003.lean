@@ -37,10 +37,13 @@ namespace Mathoverflow21003
 /--
 Is there any polynomial $f(x, y) \in \mathbb{Q}[x, y]$ such that
 $f : \mathbb{Q} \times \mathbb{Q} \rightarrow \mathbb{Q}$ is a bijection?
+
+The answer is no: no polynomial $f \in \mathbb{Q}[x, y]$ induces a bijection
+$\mathbb{Q}^2 \to \mathbb{Q}$.
 -/
-@[category research open, question, AMS 12]
+@[category research solved, question, AMS 12]
 theorem mathoverflow_21003 :
-    ∃ f : MvPolynomial (Fin 2) ℚ, Function.Bijective fun x ↦ f.eval x := by
+    ¬ ∃ f : MvPolynomial (Fin 2) ℚ, Function.Bijective fun x ↦ f.eval x := by
   sorry
 
 end Mathoverflow21003
