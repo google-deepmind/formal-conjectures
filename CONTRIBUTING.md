@@ -451,8 +451,7 @@ is outside of the scope of this repository.
 
   If the problem has been solved to the negative, then `P` should be replaced
   with `¬ P`.
-- Follow the same AI usage conventions as
-  [Mathlib](https://leanprover-community.github.io/contribute/index.html).
+- Follow the [AI contributions and disclosure](#ai-contributions-and-disclosure) guidelines.
 - Use tex for math in comments, e.g. `If $A \subset \mathbb{N}$ has $\sum_{n \in A}\frac 1 n = \infty$`
 
 ## AI contributions and disclosure
