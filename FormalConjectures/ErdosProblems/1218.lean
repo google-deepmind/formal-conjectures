@@ -82,14 +82,16 @@ Assume the Generalised Continuum Hypothesis and let $\beta=\omega_{\omega+1}$. I
 $$\aleph_{\beta+1} \not\to (\aleph_\beta,4,\ldots,4)^3$$
 (where there are countably infinitely many copies of $4$)?
 
-A problem of Erdős, Hajnal, and Rado. In [ErHa71] Erdős and Hajnal describe this as the only
-problem of this type (concerning generalisations of Ramsey's theorem for cardinal numbers), not
-involving strongly inaccessible cardinals, that remains unsolved assuming GCH. The corrected
-statement agrees with the least instance of the conjecture in [EHR65, p. 131]. Problem 1 in
-Komjáth's update [Ko25b] instead prints the first target as $\aleph_{\beta+1}$; that weaker
-negative relation, also present in the earlier wording of the problem page, is treated below.
+The answer is yes under GCH. See the [Lean proof of `Erdos1218.erdos_1218`](https://github.com/tokengr1nder/Erdos1218/blob/75031a0c31ad96045de1eed8d2a62eadde6c14ff/Erdos1218Proof.lean#L2915-L2921)
+in *A countable triple colouring for Erdős 1218* (2026).
+
+In [ErHa71] Erdős and Hajnal identified this as the last open problem of its type under GCH
+among those involving no strongly inaccessible cardinals. The corrected statement agrees
+with the least instance of the conjecture in [EHR65, p. 131]. Problem 1 in Komjáth's update
+[Ko25b] gives colour $0$ the larger target $\aleph_{\beta+1}$. That weaker negative relation,
+also present in the earlier wording of the problem page, is treated below.
 -/
-@[category research open, question, AMS 3 5]
+@[category research solved, question, AMS 3 5]
 theorem erdos_1218 :
     GCH → ¬ cardinalPartitionRel (ℵ_ (ω_ (ω + 1) + 1)) 3 ω (targets (ℵ_ (ω_ (ω + 1))) 4) := by
   sorry
@@ -113,8 +115,8 @@ theorem erdos_1218.variants.same_first_target :
 /--
 With $\beta=\omega_{\omega+1}$, the relation
 $\aleph_{\beta+1} \not\to (\aleph_\beta,4,4,\ldots)^3$ holds in ZFC if
-$\aleph_\beta$ is not a strong limit. Under GCH this hypothesis fails, so the original
-problem remains open. See the registered theorem
+$\aleph_\beta$ is not a strong limit. Under GCH this hypothesis fails.
+See the registered theorem
 `Erdos1218.erdos_1218_of_not_isStrongLimit`.
 -/
 @[category research solved, AMS 3 5, formal_proof using lean4 at
