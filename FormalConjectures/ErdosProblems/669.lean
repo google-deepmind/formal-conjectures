@@ -236,6 +236,11 @@ $$\lim F_k(n)/n^2 \leq \frac{1}{k(k-1)}.$$
 See also [101](https://www.erdosproblems.com/101).
 
 Here the limit is assumed to exist and is called `L`.
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/erdos-669-rich-lines-limit-lean`
+(commit `44a0ecb915f33821186fff9cc0b92faf077da4bd`).
 -/
 @[category research solved, AMS 52]
 theorem erdos_669.variants.limit_le (k : ℕ) (hk : 2 ≤ k) (L : ℝ)
