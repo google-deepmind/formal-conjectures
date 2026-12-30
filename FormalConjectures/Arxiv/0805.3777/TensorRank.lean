@@ -197,6 +197,34 @@ theorem isMaxRank_one : IsMaxRank [1, 1, 1] 1 := by
 theorem isGenericRank_matrix (m n : ℕ) : IsGenericRank [m, n] (min m n) := by
   sorry
 
+/-- The generic rank of a $1 \times m \times n$ tensor is $\min(m, n)$, reducing to `isGenericRank_matrix`.
+Missing Mathlib bridge: `Holor.cprank` invariance under dropping a leading dimension `1`. -/
+@[category API, AMS 15]
+theorem isGenericRank_one (m n : ℕ) : IsGenericRank [1, m, n] (min m n) := by
+  sorry
+
+/-- `IsGenericRank` is invariant under swapping the first two modes.
+Missing Mathlib bridge: `Holor.cprank` invariance under permuting dimensions. -/
+@[category API, AMS 15]
+theorem IsGenericRank.perm_first_two {m₁ m₂ m₃ r : ℕ}
+    (hr : IsGenericRank [m₁, m₂, m₃] r) : IsGenericRank [m₂, m₁, m₃] r := by
+  sorry
+
+/-- `IsMaxRank` is invariant under swapping the first two modes.
+Missing Mathlib bridge: `Holor.cprank` invariance under permuting dimensions. -/
+@[category API, AMS 15]
+theorem IsMaxRank.perm_first_two {m₁ m₂ m₃ r : ℕ}
+    (hr : IsMaxRank [m₁, m₂, m₃] r) : IsMaxRank [m₂, m₁, m₃] r := by
+  sorry
+
+/-- `IsMaxRank` is monotone in each mode dimension.
+Missing Mathlib bridge: `Holor.cprank` invariance under zero-padding and coordinate projection. -/
+@[category API, AMS 15]
+theorem IsMaxRank.mono {m₁ m₂ m₃ n₁ n₂ n₃ r R : ℕ}
+    (h₁ : m₁ ≤ n₁) (h₂ : m₂ ≤ n₂) (h₃ : m₃ ≤ n₃)
+    (hr : IsMaxRank [m₁, m₂, m₃] r) (hR : IsMaxRank [n₁, n₂, n₃] R) : r ≤ R := by
+  sorry
+
 /--
 Above the critical range, a generic tensor of format $(m_1, m_2, m_3)$ has rank
 $\min(m_3, m_1m_2)$ [Fri12, (5.1)].
