@@ -109,7 +109,11 @@ theorem erdos_782.parts.ii :
   sorry
 
 /-- It is a classical fact that the squares do not contain arithmetic progressions of length
-$4$. -/
+$4$.
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/no-four-squares-ap-lean` (commit `cecd9e5`). -/
 @[category research solved, AMS 11]
 theorem erdos_782.variants.no_four_term_ap :
     Set.IsAPOfLengthFree {n : ℕ | IsSquare n} 4 := by
