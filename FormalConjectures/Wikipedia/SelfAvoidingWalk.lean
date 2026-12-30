@@ -151,6 +151,10 @@ The connective constant of the integer lattice $\mathbb{Z}^d$ exists: the normal
 self-avoiding-walk counts $c_n(\mathbb{Z}^d)^{1/n}$ converge to `connectiveConstant`.  This is the
 classical consequence of the submultiplicativity $c_{m+n} \le c_m c_n$ via Fekete's subadditive
 lemma (Hammersley and Morton, 1954).
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/saw-connective-constant-lean` (commit `453c57c`).
 -/
 @[category research solved, AMS 5 82]
 theorem tendsto_connectiveConstant_integerLattice (d : ℕ) :
