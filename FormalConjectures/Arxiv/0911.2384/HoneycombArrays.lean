@@ -98,9 +98,13 @@ theorem honeycomb_array_conjecture :
 Before this result, the best published bound was $r \le 643$: Blackburn, Etzion, Martin and
 Paterson, [Two-dimensional patterns with distinct differences](https://arxiv.org/abs/0811.3832),
 Corollary 12, as quoted in Section 4 of the reference above. To our knowledge this bound is
-first presented in the formalization cited below (December 2026). The search for prior work
-did not cover the 2012 PhD thesis of A. Panoui, whose full text could not be accessed, so no
-priority is claimed.
+first presented in the formalization cited below (December 2026). The 2012 PhD thesis of
+A. Panoui (*Wide-Sense Fingerprinting Codes and Honeycomb Arrays*, Royal Holloway, University of
+London, February 2012,
+[full text](https://repository.royalholloway.ac.uk/file/0069d024-bc20-0d25-c1ab-ce87655766f0/8/2012panouiaphd.pdf))
+has since been consulted: on p. 119 it reports that honeycomb arrays do not exist for
+$r \ge 664$, i.e. $r \le 663$, and on pp. 125-127 it completes the enumeration up to $r = 14$.
+It contains no stronger upper bound.
 
 A Lean 4 proof is in the public repository
 [seryn33/honeycomb-arrays-lean](https://github.com/seryn33/honeycomb-arrays-lean) at commit
