@@ -24,7 +24,7 @@ Is $\gcd(2^n - 5, 3^n - 7) = 1$ for every positive integer $n$?
 
 *References:*
 - [mathoverflow/497105](https://mathoverflow.net/questions/497105), asked by user
-  [*mathematician123*](https://mathoverflow.net/users/40862145/mathematician123).
+  [*mathematician123*](https://mathoverflow.net/users/558153/mathematician123).
 -/
 
 @[expose] public section
