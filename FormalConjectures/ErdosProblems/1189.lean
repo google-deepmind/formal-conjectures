@@ -172,6 +172,10 @@ Simpson [Si85] proved $n_k\leq 2^{k-1}$.
 
 Here $n_k$ is the largest element of an irreducible covering set of size $k$. The bound follows
 from Simpson's theorem [Si85] (see [BBMST24, Theorem 2.4]), as stated in [BBMST24, Section 1].
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/erdos-1189-simpson-covering-lean` (commit `c1031ad`).
 -/
 @[category research solved, AMS 11]
 theorem erdos_1189.variants.simpson (M : Finset ℕ) (hM : IsIrreducibleCoveringSet M) :
