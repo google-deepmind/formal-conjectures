@@ -48,9 +48,10 @@ namespace SoltesProblem
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
-/-- A vertex $v$ of $G$ is a *Šoltés vertex* if $G - v$ is connected and $W(G - v) = W(G)$. -/
+/-- A vertex $v$ of a connected graph $G$ is a *Šoltés vertex* if $G - v$ is connected and
+$W(G - v) = W(G)$. -/
 def IsSoltesVertex (G : SimpleGraph V) (v : V) : Prop :=
-  (G.induce {v}ᶜ).Connected ∧ wienerIndex (G.induce {v}ᶜ) = wienerIndex G
+  G.Connected ∧ (G.induce {v}ᶜ).Connected ∧ wienerIndex (G.induce {v}ᶜ) = wienerIndex G
 
 /-- A *Šoltés graph* is a connected graph in which every vertex is a Šoltés vertex. -/
 def IsSoltesGraph (G : SimpleGraph V) : Prop :=
@@ -104,7 +105,7 @@ theorem wienerIndex_cycleGraph_eleven : wienerIndex (cycleGraph 11) = 165 := by
 /-- The cycle $C_{11}$ is a Šoltés graph. -/
 @[category test, AMS 5]
 theorem isSoltesGraph_cycleGraph_eleven : IsSoltesGraph (cycleGraph 11) := by
-  refine ⟨connected_cycleGraph_add_one, fun v ↦ ⟨?_, ?_⟩⟩
+  refine ⟨connected_cycleGraph_add_one, fun v ↦ ⟨connected_cycleGraph_add_one, ?_, ?_⟩⟩
   · revert v
     decide +kernel
   · rw [wiener_eq_computable, wiener_eq_computable]
@@ -115,7 +116,7 @@ theorem isSoltesGraph_cycleGraph_eleven : IsSoltesGraph (cycleGraph 11) := by
 @[category test, AMS 5]
 theorem not_isSoltesGraph_cycleGraph_ten : ¬ IsSoltesGraph (cycleGraph 10) := by
   intro h
-  have := (h.2 0).2
+  have := (h.2 0).2.2
   rw [wiener_eq_computable, wiener_eq_computable] at this
   revert this
   decide +kernel
