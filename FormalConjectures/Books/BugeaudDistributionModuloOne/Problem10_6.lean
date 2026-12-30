@@ -257,6 +257,11 @@ that $(\xi p_k)_{k \ge 1}$ is uniformly distributed modulo one for every irratio
 $n_1 = 1$, $m_k = n_k + k$ and $n_{k+1} = \lceil (1 + 2/\log(k+1)) m_k \rceil$. Then $(p_k)$ is
 strictly increasing and $p_{k+1}/p_k \ge 1 + 2/\log(k+1)$. Ajtai, Havas and Komlós [AHK83] have a
 similar theorem, see [GMY25, Example 2.4(d)].
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/bugeaud-10-6-genuinely-sublacunary-dense-lean`
+(commit `62067b0`).
 -/
 @[category research solved, AMS 11]
 theorem problem_10_6_variant_1 :
