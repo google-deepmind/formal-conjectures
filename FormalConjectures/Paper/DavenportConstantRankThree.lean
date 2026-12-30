@@ -83,6 +83,10 @@ $$
   \mathsf{D}(\mathbb{Z}/p^a\mathbb{Z} \times \mathbb{Z}/p^b\mathbb{Z} \times \mathbb{Z}/p^c\mathbb{Z})
     = p^a + p^b + p^c - 2.
 $$
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/davenport-constant-olson-prime-power-lean` (commit `8b996c2`).
 -/
 @[category research solved, AMS 11 20]
 theorem davenport_constant_rank_three.variants.prime_power (p a b c : ℕ)
