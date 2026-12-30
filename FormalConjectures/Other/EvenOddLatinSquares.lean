@@ -139,8 +139,14 @@ theorem alon_tarsi.variants.prime_add_one (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 
     (numEven (p + 1) : ℤ) - numOdd (p + 1) ≡ (-1) ^ ((p + 1) / 2) * p ^ 2 [ZMOD p ^ 3] := by
   sorry
 
-/-- For a prime $p$, the numbers of even and odd latin squares of order $p - 1$ differ [Gl10]. This
-is the fact behind `RotaBasisConjecture.rota_basis_conjecture.variants.prime_sub_one`. -/
+/--
+For a prime $p$, the numbers of even and odd latin squares of order $p - 1$ differ [Gl10]. This
+is the fact behind `RotaBasisConjecture.rota_basis_conjecture.variants.prime_sub_one`.
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/alon-tarsi-prime-sub-one-lean` (commit `9733145`).
+-/
 @[category research solved, AMS 5]
 theorem alon_tarsi.variants.prime_sub_one (p : ℕ) (hp : p.Prime) :
     numEven (p - 1) ≠ numOdd (p - 1) := by
