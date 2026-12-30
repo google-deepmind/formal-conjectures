@@ -51,7 +51,56 @@ Conjectured by Erdős [Er97], solved by Boris Alexeev using Aristotle.
 @[category research solved, question, AMS 11]
 lemma erdos124.zero :
     ∀ D : Finset ℕ, (∀ d ∈ D, 3 ≤ d) → 1 ≤ ∑ d ∈ D, (d - 1 : ℚ)⁻¹ →
-      ∀ᶠ n in atTop, n ∈ ∑ d ∈ D, sumsOfDistinctPowers d 0 := sorry
+      ∀ᶠ n in atTop, n ∈ ∑ d ∈ D, sumsOfDistinctPowers d 0 := by
+  intro D hd h
+  have hD : D.Nonempty := Finset.nonempty_of_ne_empty fun he ↦ by norm_num [he] at h
+  let V (s : ℕ → Finset ℕ) := ∑ d ∈ D, ∑ i ∈ s d, d ^ i
+  let R (f : ℕ → ℕ) := fun d ↦ Finset.range (f d)
+  have cover (n : ℕ) : ∃ f, n ≤ V (R f) ∧
+      ∀ m ≤ V (R f), ∃ s ≤ R f, V s = m := by
+    induction n with
+    | zero =>
+      refine ⟨fun _ ↦ 0, Nat.zero_le _, fun m hm ↦ ⟨R (fun _ ↦ 0), le_rfl, ?_⟩⟩
+      simpa [V, R, eq_comm] using hm
+    | succ n ih =>
+      obtain ⟨f, hn, hs⟩ := ih
+      obtain ⟨a, ha, hmin⟩ := D.exists_min_image (fun d ↦ d ^ f d) hD
+      have hp : 0 < a ^ f a := pow_pos (lt_of_lt_of_le (by decide : 0 < 3) (hd a ha)) _
+      have gap : a ^ f a ≤ V (R f) + 1 := by
+        suffices (a : ℚ) ^ f a - 1 ≤ (V (R f) : ℚ) from by
+          exact_mod_cast sub_le_iff_le_add.mp this
+        have h1 : (1 : ℚ) ≤ (a : ℚ) ^ f a := by exact_mod_cast hp
+        apply (le_mul_of_one_le_right (sub_nonneg.mpr h1) h).trans
+        simp only [V, R, Finset.mul_sum, Nat.cast_sum, Nat.cast_pow]
+        refine Finset.sum_le_sum fun d hd' ↦ ?_
+        have hd1 : (1 : ℚ) < d := by exact_mod_cast lt_of_lt_of_le (by decide : 1 < 3) (hd d hd')
+        rw [mul_inv_le_iff₀ (sub_pos.mpr hd1), geom_sum_mul]
+        exact sub_le_sub (by exact_mod_cast hmin d hd') le_rfl
+      let g := Function.update f a (f a + 1)
+      let add (s : ℕ → Finset ℕ) := Function.update s a (insert (f a) (s a))
+      have step (s : ℕ → Finset ℕ) (hsub : s ≤ R f) : V (add s) = V s + a ^ f a := by
+        have he : f a ∉ s a := fun hi ↦ Finset.notMem_range_self (hsub a hi)
+        unfold V
+        rw [← D.sum_erase_add _ ha, ← D.sum_erase_add (fun d ↦ ∑ i ∈ s d, d ^ i) ha]
+        simp [add, Finset.sum_insert he, Function.update_apply, add_comm, add_left_comm, add_assoc]
+        exact Finset.sum_congr rfl fun d hd ↦ by rw [ite_eq_right (Finset.mem_erase.mp hd).1]
+      have hg : R g = add (R f) := by
+        funext d
+        simp [R, g, add, Function.update_apply, apply_ite Finset.range, Finset.range_add_one]
+      refine ⟨g, ?_⟩
+      rw [hg, step _ le_rfl]
+      refine ⟨by omega, fun m hm ↦ ?_⟩
+      by_cases hm' : m ≤ V (R f)
+      · obtain ⟨s, hsub, rfl⟩ := hs m hm'
+        exact ⟨s, hsub.trans (le_update_self_iff.mpr (Finset.subset_insert ..)), rfl⟩
+      obtain ⟨s, hsub, he⟩ := hs (m - a ^ f a) (by omega)
+      refine ⟨add s, update_le_update_iff.mpr
+        ⟨Finset.insert_subset_insert _ (hsub a), fun j _ ↦ hsub j⟩, ?_⟩
+      rw [step s hsub, he, Nat.sub_add_cancel (by omega)]
+  refine Eventually.of_forall fun n ↦ ?_
+  obtain ⟨f, hn, hs⟩ := cover n
+  obtain ⟨s, _, rfl⟩ := hs n hn
+  exact Set.finsetSum_mem_finsetSum D _ _ fun d _ ↦ ⟨s d, fun _ _ ↦ Nat.zero_le _, rfl⟩
 
 /--
 Let $k \ne 0$ and $3\leq d_1 < d_2 < \cdots < d_r$ be integers of gcd equal to $1$ such that

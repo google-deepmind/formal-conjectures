@@ -66,4 +66,14 @@ theorem oddCount_three_ge_distinctCount_three (n : ℕ) (hn : 21 ≤ n) :
     distinctCount 3 n ≤ oddCount 3 n := by
   sorry
 
+/-- **Conjecture 1 (ii) for $n \ge 100\,000$.** $o_3(n) \ge d_3(n)$ for all $n \ge 100\,000$. -/
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000294",
+  formal_proof using lean4 at
+    "https://github.com/n1ghtr1der365/partitions_e3/blob/4f978aff8d9c6fc29a6e5039850aa26ddfbd5f96/PartitionsE3/Lemma4.lean#L1081"]
+theorem oddCount_three_ge_distinctCount_three.variants.ge_100000 (n : ℕ) (hn : 100000 ≤ n) :
+    distinctCount 3 n ≤ oddCount 3 n := by
+  sorry
+
 end Arxiv.«2408.13346»

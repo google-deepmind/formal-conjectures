@@ -50,7 +50,8 @@ The answer is yes, as proved by Khalfalah and Szemerédi [KhSz06].
 
 We colour the positive integers, as in [ESS89].
 -/
-@[category research solved, question, AMS 5 11]
+@[category research solved, question, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000065"]
 theorem erdos_439 :
     ∀ (r : ℕ) (c : ℕ → Fin r), ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x ≠ y ∧ c x = c y ∧
       IsSquare (x + y) := by
@@ -63,7 +64,8 @@ of the same colour such that $x+y$ is a $k$th power.
 This also follows from Khalfalah and Szemerédi [KhSz06], who prove the result with $x+y=z^2$
 replaced by $x+y=f(z)$ for suitable non-constant $f\in\mathbb{Z}[z]$, including $f(z)=z^k$.
 -/
-@[category research solved, question, AMS 5 11]
+@[category research solved, question, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000065"]
 theorem erdos_439.variants.pow (k : ℕ) (hk : 1 ≤ k) :
     ∀ (r : ℕ) (c : ℕ → Fin r), ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x ≠ y ∧ c x = c y ∧
       ∃ z : ℕ, x + y = z ^ k := by
