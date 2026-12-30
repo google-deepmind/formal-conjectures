@@ -105,7 +105,12 @@ for each $n > 0$.
 theorem li_criterion : RiemannHypothesis ↔ ∀ n > 0, 0 < lambda n := by
   sorry
 
-/-- The statement that Li's criterion holds. -/
+/-- The statement that Li's criterion holds.
+
+A verbatim Lean 4 proof from `RiemannHypothesis` (with `SchoenfeldRH` discharging the zero-set
+summability and infinitude, and `RiemannHypothesis` proved in `lsernau/grh-lean@72fead10`, both
+audited at `https://math.mit.edu/~drew/shortgrh/`) is verified in
+`https://github.com/Magicalliuning/li-criterion-positivity-rh-lean` (commit `ae3ac9f`). -/
 @[category research solved, AMS 11]
 theorem li_criterion_rhs {n : ℕ} (hn : 0 < n) : 0 < lambda n := by sorry
 
