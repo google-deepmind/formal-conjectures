@@ -166,7 +166,12 @@ theorem alon_tarsi.variants.const_diag (n : ℕ) (hpos : 0 < n) :
   sorry
 
 /-- Zappa's extension holds for every prime order [Dr98]. This part of [Dr98] remains valid
-[SW12, p. 7]. -/
+[SW12, p. 7].
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/alon-tarsi-const-diag-prime-lean` (commit `efd0c35`).
+-/
 @[category research solved, AMS 5]
 theorem alon_tarsi.variants.const_diag_prime (p : ℕ) (hp : p.Prime) :
     Nat.card {L : LatinSquare p // (∃ c, ∀ i, L.mat i i = c) ∧ sign L = 1} ≠
