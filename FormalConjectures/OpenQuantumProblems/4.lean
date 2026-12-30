@@ -161,6 +161,48 @@ theorem majorized_of_isPermEquivalent {ι : Type*} [Fintype ι] [DecidableEq ι]
   rcases h with ⟨σ, rfl⟩
   exact ⟨σ.permMatrix ℝ, permMatrix_mem_doublyStochastic, Matrix.permMatrix_mulVec σ⟩
 
+/-- Majorization cannot increase the sum of a convex function of the entries. -/
+@[category API, AMS 15 81 94]
+theorem majorized_sum_convex_le {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {p q : ι → ℝ} (h : Majorized p q) {f : ℝ → ℝ} (hf : ConvexOn ℝ Set.univ f) :
+    (∑ i, f (p i)) ≤ ∑ i, f (q i) := by
+  obtain ⟨D, hD, rfl⟩ := h
+  calc
+    _ ≤ ∑ i, ∑ j, D i j * f (q j) := by
+      refine Finset.sum_le_sum fun i _ => ?_
+      simpa only [Matrix.mulVec, dotProduct, smul_eq_mul] using
+        (hf.map_sum_le (t := Finset.univ) (w := D i) (p := q)
+          (fun j _ => nonneg_of_mem_doublyStochastic hD)
+          (sum_row_of_mem_doublyStochastic hD i) (fun _ _ => Set.mem_univ _))
+    _ = _ := by
+      rw [Finset.sum_comm]
+      simp only [← Finset.sum_mul, sum_col_of_mem_doublyStochastic hD, one_mul]
+
+/-- A catalyst returned unchanged cannot reverse the ordering of the squared
+Euclidean norms of the two vectors. -/
+@[category API, AMS 15 81 94]
+theorem catalyticallyMajorized_sum_sq_le {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {p q : ι → ℝ} (h : CatalyticallyMajorized p q) :
+    (∑ i, (p i) ^ 2) ≤ ∑ i, (q i) ^ 2 := by
+  obtain ⟨c, r, hr, hpr⟩ := h
+  have hf : ConvexOn ℝ Set.univ (fun x : ℝ => x ^ (2 : ℕ)) :=
+    (show Even (2 : ℕ) by decide).convexOn_pow
+  have hprod := majorized_sum_convex_le hpr hf
+  simp only [tensorProd, Fintype.sum_prod_type, mul_pow, ← Finset.mul_sum,
+    ← Finset.sum_mul] at hprod
+  have hpos : 0 < ∑ j, (r j) ^ 2 := by
+    by_contra! hnonpos
+    have hzero : ∑ j, (r j) ^ 2 = 0 :=
+      le_antisymm hnonpos (Finset.sum_nonneg fun j _ => sq_nonneg (r j))
+    have hz (j : Fin c) : r j = 0 := by
+      have hle : (r j) ^ 2 ≤ ∑ k, (r k) ^ 2 :=
+        Finset.single_le_sum (fun k _ => sq_nonneg (r k)) (Finset.mem_univ j)
+      rw [hzero] at hle
+      nlinarith
+    have hs := hr.2
+    simp [hz] at hs
+  exact (mul_le_mul_iff_of_pos_right hpos).mp hprod
+
 /-- Ordinary majorization implies catalytic majorization (using a trivial 1-dimensional catalyst). -/
 @[category API, AMS 15 81 94]
 theorem catalyticallyMajorized_of_majorized {ι : Type*} [Fintype ι] [DecidableEq ι] {p q : ι → ℝ}
@@ -193,7 +235,8 @@ $r \in \mathbb{R}$, where $f_r$ is Klimesh's one-parameter family of Rényi/Burg
 Proved independently by Turgut ([arXiv:0707.0444](https://arxiv.org/abs/0707.0444)) and
 Klimesh ([arXiv:0709.3680](https://arxiv.org/abs/0709.3680), Theorem 2).
 -/
-@[category research solved, AMS 15 81 94]
+@[category research solved, AMS 15 81 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem catalytic_majorization_positive {d : ℕ} {p q : Fin d → ℝ}
     (hp : IsProbabilityVector p) (hq : IsProbabilityVector q)
     (hp_pos : ∀ i, 0 < p i) (hq_pos : ∀ i, 0 < q i)
@@ -210,7 +253,8 @@ $f_r(p) < f_r(q)$ in $\overline{\mathbb{R}}$ for every $r \in \mathbb{R}$.
 Proved by Klimesh ([arXiv:0709.3680](https://arxiv.org/abs/0709.3680), Theorem 2) and
 Turgut ([arXiv:0707.0444](https://arxiv.org/abs/0707.0444)).
 -/
-@[category research solved, AMS 15 81 94]
+@[category research solved, AMS 15 81 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem catalytic_majorization {d : ℕ} {p q : Fin d → ℝ}
     (hp : IsProbabilityVector p) (hq : IsProbabilityVector q)
     (hzero : ¬ ((∃ i, p i = 0) ∧ (∃ i, q i = 0)))
@@ -229,7 +273,8 @@ $r \in \mathbb{R}$.
 Proved by Brandão, Horodecki, Ng, Oppenheim, and Wehner
 ([arXiv:1305.5278](https://arxiv.org/abs/1305.5278), Appendix B, Proposition 5).
 -/
-@[category research solved, AMS 15 81 94]
+@[category research solved, AMS 15 81 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem catalytic_majorization.variants.approximate {d : ℕ} {p q : Fin d → ℝ}
     (hp : IsProbabilityVector p) (hq : IsProbabilityVector q) :
     (∀ ε : ℝ, 0 < ε → ∃ p' : Fin d → ℝ, IsProbabilityVector p' ∧
@@ -247,7 +292,8 @@ The hypothesis that $p$ and $q$ do not both contain a zero entry excludes the ca
 vectors share the same positive number of zero entries, where $f_r(p) = f_r(q) = \infty$ for all
 $r \le 0$ even if the positive-support subvectors fail $f_r(p_0) \le f_r(q_0)$ for some $r < 0$.
 -/
-@[category research solved, AMS 15 81 94]
+@[category research solved, AMS 15 81 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem catalytic_majorization.variants.approximate_majorizing {d : ℕ} {p q : Fin d → ℝ}
     (hp : IsProbabilityVector p) (hq : IsProbabilityVector q)
     (hzero : ¬ ((∃ i, p i = 0) ∧ (∃ i, q i = 0))) :

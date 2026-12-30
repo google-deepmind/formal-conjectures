@@ -104,31 +104,28 @@ theorem a_equiv_a' (n : ℕ) : a n = a' n := by
     omega
 
 @[category test, AMS 11]
-theorem a_0 : a 0 = 0 := by norm_num [a]; simp [log2_def]
+theorem a_0 : a 0 = 0 := by norm_num [a]
 
 @[category test, AMS 11]
-theorem a_1 : a 1 = 0 := by norm_num [a]; simp [log2_def]
+theorem a_1 : a 1 = 0 := by norm_num [a]
 
 @[category test, AMS 11]
-theorem a_2 : a 2 = 0 := by norm_num [a]; simp [log2_def]
+theorem a_2 : a 2 = 0 := by norm_num [a]
 
 @[category test, AMS 11]
 theorem a_3 : a 3 = 0 := by
   unfold a Nat.fermatNumber
   norm_num
-  decide
 
 @[category test, AMS 11]
 theorem a_4 : a 4 = 0 := by
   unfold a Nat.fermatNumber
   norm_num
-  decide
 
 @[category test, AMS 11]
 theorem a_5 : a 5 = 23 := by
   unfold a Nat.fermatNumber
   norm_num
-  decide
 
 @[category test, AMS 11]
 theorem a_6 : a 6 = 46 := by
@@ -136,7 +133,43 @@ theorem a_6 : a 6 = 46 := by
 
 @[category test, AMS 11]
 theorem a_7 : a 7 = 73 := by
-  sorry
+  have hp1896229 : (1896229 : ℕ).Prime := by norm_num
+  have hp18533742247 : (18533742247 : ℕ).Prime :=
+    prime_of_pocklington (r := 1896229) (c := 3936126951) (inv := 4089453537)
+      (by norm_num) hp1896229 (by norm_num) (by reduce_mod_char) (by reduce_mod_char)
+  have hp116503103764643 : (116503103764643 : ℕ).Prime :=
+    prime_of_pocklington (r := 18533742247) (c := 65489195555553) (inv := 32373520400191)
+      (by norm_num) hp18533742247 (by norm_num) (by reduce_mod_char) (by reduce_mod_char)
+  have hp : (59649589127497217 : ℕ).Prime :=
+    prime_of_pocklington (r := 116503103764643) (c := 20416608684428934)
+      (inv := 43743525867542222) (by norm_num) hp116503103764643 (by norm_num)
+      (by reduce_mod_char) (by reduce_mod_char)
+  have hp55515497 : (55515497 : ℕ).Prime := by norm_num
+  have hp733803839347 : (733803839347 : ℕ).Prime :=
+    prime_of_pocklington (r := 55515497) (c := 232562832822) (inv := 342549598686)
+      (by norm_num) hp55515497 (by norm_num) (by reduce_mod_char) (by reduce_mod_char)
+  have hq : (5704689200685129054721 : ℕ).Prime :=
+    prime_of_pocklington (r := 733803839347) (c := 2500924644267550558592)
+      (inv := 1876121716088729075318) (by norm_num) hp733803839347 (by norm_num)
+      (by reduce_mod_char) (by reduce_mod_char)
+  have hfac : fermatNumber 7 = 59649589127497217 * 5704689200685129054721 := by
+    unfold fermatNumber; norm_num
+  have hmin : (fermatNumber 7).minFac = 59649589127497217 := by
+    rw [hfac]
+    have hmp : (59649589127497217 * 5704689200685129054721).minFac.Prime :=
+      minFac_prime (by norm_num)
+    rcases hmp.dvd_mul.mp (minFac_dvd _) with h | h
+    · exact ((hp.dvd_iff_eq hmp.ne_one).mp h).symm
+    · have h1 := ((hq.dvd_iff_eq hmp.ne_one).mp h).symm
+      have h2 := minFac_le_of_dvd hp.two_le
+        (dvd_mul_right 59649589127497217 5704689200685129054721)
+      rw [h1] at h2
+      norm_num at h2
+  rw [a, hmin, log2_eq_log_two]
+  have hlog : Nat.log 2 59649589127497217 = 55 :=
+    log_eq_of_pow_le_of_lt_pow (by norm_num) (by norm_num)
+  rw [hlog]
+  norm_num
 
 /--
 Conjecture: the dyadic valuation of A93179(n) - 1 does not exceed 2^n - a(n).
@@ -156,6 +189,7 @@ theorem oeis_358684_conjecture_0 (n : ℕ) :
   · rw [Nat.log2_eq_log_two]
     apply Nat.le_log_of_pow_le (by decide)
     refine le_trans ?_ <| sub_le _ 1
+    rw [padicValNat_def, ← Nat.factorization_def _ Nat.prime_two]
     apply Nat.ordProj_le 2
     exact Nat.sub_ne_zero_of_lt (Nat.minFac_prime (by norm_num)).one_lt
   · rw [Nat.log2_eq_log_two]

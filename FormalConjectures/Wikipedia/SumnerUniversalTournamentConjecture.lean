@@ -84,7 +84,8 @@ improving the bound $12n$ of Häggkvist and Thomason [HT91].
 
 *Reference:* [ES04].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000050"]
 theorem sumner_conjecture.variants.el_sahili (n : ℕ) (hn : 2 ≤ n)
     {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj]
     (hW : Fintype.card W = n) (hD : IsOrientedTree D)

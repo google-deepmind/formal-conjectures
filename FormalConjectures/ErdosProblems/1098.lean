@@ -63,7 +63,9 @@ theorem erdos_1098 :
 Neumann [Ne76] proved that $\Gamma$ contains no infinite complete subgraph if and only if the
 centre of the group has finite index.
 -/
-@[category research solved, AMS 5 20]
+@[category research solved, AMS 5 20,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000054"]
 theorem erdos_1098.variants.center_finiteIndex (G : Type*) [Group G] :
     (∀ s : Set G, (nonCommutingGraph G).IsClique s → s.Finite) ↔
       (Subgroup.center G).FiniteIndex := by

@@ -25,9 +25,7 @@ The game value `L n` is defined by a finite minimax recursion: Prolonger moves f
 the final size of the claimed primitive set, while Shortener minimizes it.
 
 The problem statement does not fix the turn order. This file fixes Prolonger to move first,
-following the convention used in the forum discussion of the problem. The choice is not cosmetic:
-computational data suggests the Shortener-first value tracks $\pi(n)$ while the Prolonger-first
-value grows linearly, and the questions below concern the Prolonger-first quantity.
+following the convention used in the forum discussion of the problem.
 
 *References:*
 - [erdosproblems.com/872](https://www.erdosproblems.com/872)
@@ -155,11 +153,18 @@ def L (n : ℕ) : ℕ := gameLength (startPos n)
 
 The problem asks for asymptotic lower bounds on `L(n)`. Two specific targets are stated. -/
 
-/-- Erdős Problem 872, part (i) (weak form): there exists a constant $\epsilon > 0$ such that the
-game length is at least $\epsilon \cdot n$ for all sufficiently large $n$. -/
-@[category research open, question, AMS 5 11 91]
+/-- Erdős Problem 872, part (i) (weak form): is the game length at least $\epsilon n$ for some
+$\epsilon > 0$ and all sufficiently large $n$? No: $L(n)=o(n)$, as shown by
+[Om Buddhdev (July 2026)](https://doi.org/10.5281/zenodo.21545919).
+
+Lean formalizations include [Mira Leung's earlier PR #8872](https://github.com/google-deepmind/formal-conjectures/pull/8872),
+[Keito Takeyama (`sntntHb`)](https://github.com/sntntHb/erdos-872-lean4/tree/8045a076f4872ec458ce5cb07a86a55457c56afe),
+[Raditya Muhyidin Wijaya](https://github.com/deetilya/erdos-872-primitive-game/blob/2a1219f35fe173b0ae8ecf12e9cff60162dc94f6/lean/Erdos872.erdos_872.parts.i.lean#L963),
+and `Erdos872.not_eventually_linear` in the Palomar entry linked below. -/
+@[category research solved, question, AMS 5 11 91, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000072&version=1"]
 theorem erdos_872.parts.i :
-    ∃ ε > (0 : ℝ), ∀ᶠ n in atTop, (L n : ℝ) ≥ ε * n := by
+    ¬ ∃ ε > (0 : ℝ), ∀ᶠ n in atTop, (L n : ℝ) ≥ ε * n := by
   sorry
 
 set_option linter.style.formal_proof_palomar false in
@@ -208,6 +213,33 @@ J. Egyptian Math. Soc. 31 (2023). -/
 theorem erdos_872.variants.prime_question :
     ∀ n ≥ 2, ∀ A : Finset ℕ, Maximal (IsPrimitive n) A →
       ((Finset.Icc 2 n).filter Nat.Prime).card ≤ A.card := by
+  sorry
+
+open Finset Real
+
+/-- For all sufficiently large $n$, $L(n) \le n/(\log n)^{1/10000}$.
+This is `Erdos872.L_log_power` in the linked formalization. -/
+@[category research solved, AMS 5 11 91, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000072&version=1"]
+theorem erdos_872.variants.log_power_upper :
+    ∀ᶠ n : ℕ in atTop, (L n : ℝ) ≤ (n : ℝ) / (Real.log n) ^ (1/10000 : ℝ) := by
+  sorry
+
+/-- A divisor-weighted sum over the upper half of the board gives a lower bound on $L(n)$.
+This is `OrderAudit.upper_half_real` in the linked formalization. -/
+@[category research solved, AMS 5 11 91, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000072&version=1"]
+theorem erdos_872.variants.upper_half_divisor_lower (n : ℕ) (hn : 2 ≤ n) :
+    (∑ t ∈ Ioc (n / 2) n, (2 : ℝ) ^ (-((t.divisors.card : ℤ) - 2))) ≤ (L n : ℝ) := by
+  sorry
+
+/-- An eventual lower bound with a growing exponent of $H=\log\log n$.
+This is `OrderAudit.growing_rank_lower` in the linked formalization. -/
+@[category research solved, AMS 5 11 91, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000072&version=1"]
+theorem erdos_872.variants.growing_rank_lower :
+    ∀ᶠ n : ℕ in atTop, let H := log (log n)
+      (n : ℝ) * exp (log H * (log (log H) / log 2 - 10)) / log n ≤ (L n : ℝ) := by
   sorry
 
 end

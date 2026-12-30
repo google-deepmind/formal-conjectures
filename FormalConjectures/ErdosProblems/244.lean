@@ -38,7 +38,8 @@ theorem erdos_244 :
 
 [Ro34] Romanoff, N. P., _Über einige Sätze der additiven Zahlentheorie_.
 Math. Ann. (1934), 668-678. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000013"]
 theorem erdos_244.variants.Romanoff {C : ℕ} (hC : 1 < C) :
     0 < { p + ⌊C ^ k⌋₊ | (p) (k) (_ : p.Prime) }.lowerDensity := by
   sorry

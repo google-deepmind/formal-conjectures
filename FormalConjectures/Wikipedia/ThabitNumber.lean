@@ -77,7 +77,30 @@ theorem thabit_amicable_rule {n : ℕ} (hn : 2 ≤ n) (hp : (thabitNumber (n - 1
     (hq : (thabitNumber n).Prime) (hr : (9 * 2 ^ (2 * n - 1) - 1).Prime) :
     IsAmicable (2 ^ n * thabitNumber (n - 1) * thabitNumber n)
       (2 ^ n * (9 * 2 ^ (2 * n - 1) - 1)) := by
-  sorry
+  open ArithmeticFunction in
+  -- Write `2 ^ (n - 1) = u + 1`; then the three primes are `3u + 2`, `6u + 5`, `18u² + 36u + 17`.
+  have h2 : 2 ≤ 2 ^ (n - 1) := le_self_pow (by norm_num) (by omega)
+  obtain ⟨u, hu⟩ : ∃ u, 2 ^ (n - 1) = u + 1 := ⟨2 ^ (n - 1) - 1, by omega⟩
+  have h2n : 2 ^ n = 2 * (u + 1) := by rw [← hu, ← pow_succ']; congr 1; omega
+  have h2n1 : 2 ^ (2 * n - 1) = 2 * (u + 1) ^ 2 := by
+    rw [← hu, ← pow_mul, ← pow_succ']; congr 1; omega
+  have hp1 : thabitNumber (n - 1) = 3 * u + 2 := by unfold thabitNumber; omega
+  have hq1 : thabitNumber n = 6 * u + 5 := by unfold thabitNumber; omega
+  have hr1 : 9 * 2 ^ (2 * n - 1) - 1 = 18 * u ^ 2 + 36 * u + 17 := by
+    rw [h2n1, show 9 * (2 * (u + 1) ^ 2) = 18 * u ^ 2 + 36 * u + 18 by ring]; omega
+  have hs : sigma 1 (2 ^ n) = 4 * u + 3 := by
+    rw [sigma_one_apply_prime_pow Nat.prime_two, Nat.geomSum_eq le_rfl, pow_succ, h2n]; omega
+  rw [hp1] at hp; rw [hq1] at hq; rw [hr1] at hr
+  have hσ : ∀ {x : ℕ}, x.Prime → sigma 1 x = x + 1 := fun hx => by
+    rw [sigma_one_apply, hx.sum_divisors]
+  have c2 : ∀ {x : ℕ}, x.Prime → x ≠ 2 → (2 ^ n).Coprime x :=
+    fun hx h => ((Nat.coprime_primes Nat.prime_two hx).mpr h.symm).pow_left n
+  rw [hp1, hq1, hr1, isAmicable_iff, isMultiplicative_sigma.map_mul_of_coprime
+    ((c2 hq (by omega)).mul_left ((Nat.coprime_primes hp hq).mpr (by omega))),
+    isMultiplicative_sigma.map_mul_of_coprime (c2 hp (by omega)),
+    isMultiplicative_sigma.map_mul_of_coprime (c2 hr (by omega)), hσ hp, hσ hq, hσ hr, hs, h2n]
+  refine ⟨by ring, by ring, fun h => ?_⟩
+  nlinarith [h]
 
 /--
 There are infinitely many exponents $n \in \mathbb{N}$ ([OEIS A002235](https://oeis.org/A002235))

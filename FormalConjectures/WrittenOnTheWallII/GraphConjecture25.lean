@@ -51,7 +51,9 @@ $\operatorname{dist}_{\mathrm{even}}(v)$ counts the vertices at even distance fr
 The nontrivial vertex type excludes graphs with fewer than two vertices.
 The source gives the same counterexample as for Conjecture 24.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000051"]
 theorem conjecture25 :
     ¬ ∀ {α : Type*} [Fintype α] [DecidableEq α] [Nontrivial α],
       ∀ (G : SimpleGraph α) (_ : G.Connected),

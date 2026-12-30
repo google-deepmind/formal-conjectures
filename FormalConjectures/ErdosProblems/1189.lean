@@ -114,7 +114,7 @@ theorem erdos_1189.parts.ii (k : ℕ)
       IsGreatest (largestModulus k) (erdos_1189.parts.ii.answer k).2 := by
   sorry
 
-def erdos_1189.parts.iii.answer : ℕ → ℝ := sorry
+noncomputable def erdos_1189.parts.iii.answer : ℕ → ℝ := fun k ↦ Real.log (k : ℝ)
 
 /--
 Call a set of distinct integers $1<n_1<\cdots<n_k$ a covering set if there is a choice of
@@ -129,7 +129,8 @@ In [Er80, p. 95] the maximum is taken over the irreducible covering sets
 $1<n_1<\cdots<n_k\leq x$, as a function of $x$; we follow the problem page, which takes it over
 the irreducible covering sets of size $k$.
 -/
-@[category research open, question value, AMS 11]
+@[category research solved, question value, AMS 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000013&version=1"]
 theorem erdos_1189.parts.iii :
     maxReciprocalSum =Θ[atTop] erdos_1189.parts.iii.answer := by
   sorry
@@ -145,7 +146,9 @@ covering set?
 This is the fourth part. Sun [Su07, Theorem 1.4(i) and Corollary 1.3] proved that the answer is
 yes: see `erdos_1189.variants.sun`.
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000053"]
 theorem erdos_1189.parts.iv :
     {n : ℕ | IsIrreducibleCoveringSet (n.divisors.filter (1 < ·))}.Infinite := by
   sorry
@@ -157,7 +160,9 @@ form an irreducible covering set, settling the final question.
 
 That $n=12$ is an example is already noted in [Er80, p. 95].
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000053"]
 theorem erdos_1189.variants.sun (p : ℕ) (hp : p.Prime) (hodd : Odd p) :
     IsIrreducibleCoveringSet ((2 ^ (p - 1) * p).divisors.filter (1 < ·)) := by
   sorry

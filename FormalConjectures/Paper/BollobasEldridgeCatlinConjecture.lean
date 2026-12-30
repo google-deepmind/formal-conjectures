@@ -31,6 +31,12 @@ public import FormalConjecturesUtil
   *J. London Math. Soc.* 48, pp. 39--51.
 * [CSS03] Csaba, B., Shokoufandeh, A. and Szemerédi, E. (2003). "Proof of a conjecture of
   Bollobás and Eldridge for graphs of maximum degree three." *Combinatorica* 23, pp. 35--72.
+
+For sufficiently large $n$, [Lin and Yang](https://arxiv.org/abs/2612.05794) and
+[Kim and Liu](https://arxiv.org/abs/2612.10346) prove the conjecture when one maximum degree
+has a fixed upper bound. Kim and Liu also prove packing for arbitrary maximum degrees when
+$(\Delta_1+1)(\Delta_2+1) \le (1-\varepsilon)n$ for fixed $0 < \varepsilon < 1$ and sufficiently
+large $n$ (Theorems 1.2 and 1.3).
 -/
 
 @[expose] public section

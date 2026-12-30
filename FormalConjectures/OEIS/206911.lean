@@ -175,7 +175,8 @@ noncomputable def count2 (N : ℕ) : ℕ :=
 Proved in the OEIS Open project, see T. Adamczewski, OEIS Open: How many conjectures can
 language models turn into theorems?, [arXiv:2608.11941](https://arxiv.org/abs/2608.11941).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000005"]
 theorem conjecture_1 (n : ℕ) (hn : 1 ≤ n) : diff n = 2 ∨ diff n = 3 := by
   sorry
 
@@ -186,7 +187,8 @@ theorem conjecture_1 (n : ℕ) (hn : 1 ≤ n) : diff n = 2 ∨ diff n = 3 := by
 Proved in the OEIS Open project, see T. Adamczewski, OEIS Open: How many conjectures can
 language models turn into theorems?, [arXiv:2608.11941](https://arxiv.org/abs/2608.11941).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000005"]
 theorem conjecture_2 :
     ∃ l : ℝ, 3.5 < l ∧ l < 3.6 ∧
       Filter.Tendsto (fun N : ℕ => (count3 N : ℝ) / (count2 N : ℝ)) Filter.atTop (nhds l) := by

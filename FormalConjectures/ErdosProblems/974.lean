@@ -73,7 +73,8 @@ two regular $(n/2)$-gons with the same circumscribed circle centred at the origi
 proved by Tijdeman [Ti66]. An independent proof of this was given in the comments section by Hu,
 Tang, and Zhang.
 -/
-@[category research solved, AMS 11 30]
+@[category research solved, AMS 11 30, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000157"]
 theorem erdos_974.variants.two_tuples {n : ℕ} [NeZero n] (z : Fin n → ℂ) (hz : z 0 = 1)
     {a b : ℕ} (hab : a ≠ b) (ha : ∀ j < n - 1, ∑ i, z i ^ (a + j) = 0)
     (hb : ∀ j < n - 1, ∑ i, z i ^ (b + j) = 0) :
