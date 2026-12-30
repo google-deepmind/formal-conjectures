@@ -469,8 +469,9 @@ The labels are independent: a PR can have both.
 Start AI-generated GitHub communication with `🤖`. This includes issue bodies, PR
 descriptions, comments, and reviews. Do not add this prefix to PR or issue titles.
 
-End AI-generated PR descriptions with the name of the model used. In AI-generated
-comments and reviews, put the model name in italics immediately after the opening emoji,
+Name the model when possible. You may omit its name if it is unknown or confidential,
+as may be the case for internal models. Put the model name at the end of PR descriptions.
+In comments and reviews, put it in italics immediately after the opening emoji,
 for example `🤖 *Model: GPT-6.*`.
 
 ## Code reviews
