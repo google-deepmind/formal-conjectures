@@ -454,9 +454,28 @@ is outside of the scope of this repository.
 
   If the problem has been solved to the negative, then `P` should be replaced
   with `¬ P`.
-- Follow the same AI usage conventions as
-  [Mathlib](https://leanprover-community.github.io/contribute/index.html).
+- Follow the [AI contributions and disclosure](#ai-contributions-and-disclosure) guidelines.
 - Use tex for math in comments, e.g. `If $A \subset \mathbb{N}$ has $\sum_{n \in A}\frac 1 n = \infty$`
+
+## AI contributions and disclosure
+
+Contributions with or without AI assistance are welcome and useful to the repository.
+Use these PR labels to help reviewers understand who they are communicating with and
+choose an appropriate review approach:
+
+- `ai-generated`: AI had substantial input in writing the PR's code.
+- `human-checked`: a human has checked the PR after it was opened. A human must add this
+  label through GitHub's public web interface. AI agents must not add it.
+
+The labels are independent: a PR can have both.
+
+Start AI-generated GitHub communication with `🤖`. This includes issue bodies, PR
+descriptions, comments, and reviews. Do not add this prefix to PR or issue titles.
+
+Name the model when possible. You may omit its name if it is unknown or confidential,
+as may be the case for internal models. Put the model name at the end of PR descriptions.
+In comments and reviews, put it in italics immediately after the opening emoji,
+for example `🤖 *Model: GPT-6.*`.
 
 ## Code reviews
 
