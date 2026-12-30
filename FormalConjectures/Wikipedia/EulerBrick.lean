@@ -201,6 +201,25 @@ theorem IsEulerBrick.nine_and_three_dvd {a b c : ℕ+} (h : IsEulerBrick a b c) 
   have h3 := h.three_dvd
   omega
 
+/-- At least one edge of an Euler brick is divisible by $16$. [Pl17] states this for perfect
+cuboids; the space diagonal is not needed. -/
+@[category textbook, AMS 11, formal_proof using lean4 at
+  "https://github.com/AtmanInfinity/formal-conjectures/blob/eaf5b9f829f66ba0162d9036d7da26182fee3fc1/FormalConjectures/Wikipedia/EulerBrick.lean#L387"]
+theorem IsEulerBrick.sixteen_dvd {a b c : ℕ+} (h : IsEulerBrick a b c) :
+    16 ∣ (a : ℕ) ∨ 16 ∣ (b : ℕ) ∨ 16 ∣ (c : ℕ) := by
+  sorry
+
+/-- One edge of an Euler brick is divisible by $16$ and a different edge by $4$. [Pl17] states
+this for perfect cuboids; the space diagonal is not needed. -/
+@[category textbook, AMS 11]
+theorem IsEulerBrick.sixteen_and_four_dvd {a b c : ℕ+} (h : IsEulerBrick a b c) :
+    (16 ∣ (a : ℕ) ∧ (4 ∣ (b : ℕ) ∨ 4 ∣ (c : ℕ))) ∨
+    (16 ∣ (b : ℕ) ∧ (4 ∣ (a : ℕ) ∨ 4 ∣ (c : ℕ))) ∨
+    (16 ∣ (c : ℕ) ∧ (4 ∣ (a : ℕ) ∨ 4 ∣ (b : ℕ))) := by
+  have h16 := h.sixteen_dvd
+  have h4 := h.four_dvd
+  omega
+
 set_option synthInstance.maxSize 512 in
 /-- At least one edge of a perfect cuboid is divisible by $7$ [Kr45]. -/
 @[category textbook, AMS 11]
