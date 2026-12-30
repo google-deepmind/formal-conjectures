@@ -41,7 +41,8 @@ true that if $t>n$ then $t\geq n+p$?
 
 This is true, and was proved by Erdős, Fowler, Sós, and Wilson [EFSW85].
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000203"]
 theorem erdos_903 :
     ∀ p : ℕ, IsPrimePow p →
     ∀ H : Finset (Finset (Fin (p ^ 2 + p + 1))),

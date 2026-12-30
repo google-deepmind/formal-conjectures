@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import FormalConjecturesUtil
+public import FormalConjectures.Wikipedia.GoldbachConjecture
 
 /-!
 # Number of decompositions of $2n+1$ into $2p+q$, where $p$ and $q$ are both odd primes
@@ -60,6 +61,34 @@ theorem a_4 : a 4 = 1 := by decide
 
 @[category test, AMS 11]
 theorem a_5 : a 5 = 1 := by decide
+
+/-- A positive count is equivalent to a representation by two odd primes, one repeated. -/
+@[category API, AMS 11]
+lemma a_pos_iff (n : ℕ) :
+    0 < a n ↔ ∃ p q : ℕ, p.Prime ∧ Odd p ∧ q.Prime ∧ Odd q ∧ 2 * n + 1 = 2 * p + q := by
+  rw [a, Finset.card_pos]
+  constructor
+  · rintro ⟨p, hp⟩
+    obtain ⟨_, hp, hne, hlt, hq⟩ := Finset.mem_filter.mp hp
+    exact ⟨p, _, hp, hp.odd_of_ne_two hne, hq, ⟨n - p, by omega⟩, by omega⟩
+  · rintro ⟨p, q, hp, hop, hq, _, he⟩
+    have := hq.two_le
+    refine ⟨p, Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), hp, ?_, by omega, ?_⟩⟩
+    · exact fun h => (by decide : ¬ Odd (2 : ℕ)) (h ▸ hop)
+    · rwa [show 2 * n + 1 - 2 * p = q by omega]
+
+/-- The conjecture implies weak Goldbach. The first odd input above $5$ is
+$7 = 2 + 2 + 3$, where the repeated prime is even. -/
+@[category test, AMS 11]
+theorem atMostThreePrimes_of_a_pos (h : ∀ n : ℕ, n ≥ 4 → a n ≥ 1)
+    (n : ℕ) (hodd : Odd n) (hn : 1 < n) :
+    ∃ s : Multiset ℕ, s.card ≤ 3 ∧ (∀ p ∈ s, Nat.Prime p) ∧ s.sum = n := by
+  refine TernaryGoldbachConjecture.atMostThreePrimes_of_ternaryGoldbach ?_ n hn hodd
+  rintro _ hm ⟨k, rfl⟩
+  by_cases hk : k ≥ 4
+  · obtain ⟨p, q, hp, _, hq, _, he⟩ := (a_pos_iff k).mp (h k hk)
+    exact ⟨p, p, q, hp, hp, hq, by omega⟩
+  · exact ⟨2, 2, 3, by decide, by decide, by decide, by omega⟩
 
 /--
 Conjecture: all items for $n \ge 4$ are greater than or equal to $1$. This is a stronger

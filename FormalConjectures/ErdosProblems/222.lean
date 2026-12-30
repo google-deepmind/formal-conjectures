@@ -72,6 +72,45 @@ indices $k$ at which the gap is at least $c \log n_k$. -/
 theorem richards_lower_bound :
     ∀ c : ℝ, c < 1 / 4 →
       ∃ᶠ k in atTop, c * Real.log (sumTwoSq k) ≤ (sumTwoSq (k + 1) : ℝ) - sumTwoSq k := by
-  sorry
+  refine fun c hc ↦ frequently_atTop.mpr fun K ↦ ?_
+  have ht := Nat.tendsto_card_prime_modEq_mul_log_div_atTop (show Nat.Coprime 3 4 by decide)
+  obtain ⟨n, hn, hN⟩ := ((eventually_gt_atTop (4 * sumTwoSq (K + 1))).and
+    (((ht.comp tendsto_natCast_atTop_atTop).const_mul (8 * max c 0)).eventually (gt_mem_nhds
+      (a := 1) (by norm_num [show Nat.totient 4 = 2 by decide]
+                   grind)))).exists
+  let S := (Finset.Ioc 0 n).filter fun p ↦ p.Prime ∧ p ≡ 3 [MOD 4]
+  let P := ∏ p ∈ S, p ^ Nat.log p n
+  have ho : Odd P := S.prod_induction _ Odd (fun _ _ ↦ Odd.mul) odd_one fun p hp ↦
+    Odd.pow (Nat.odd_iff.mpr (by grind [Nat.ModEq]))
+  have hi : (Set.ofPred IsSumTwoSq).Infinite :=
+    Set.infinite_of_forall_exists_gt fun m ↦ ⟨m ^ 2 + 1 ^ 2, ⟨m, 1, rfl⟩, by nlinarith⟩
+  have hm : StrictMono sumTwoSq := Nat.nth_strictMono hi
+  obtain ⟨k, -, hl, hu⟩ := hm.tendsto_atTop.exists_le_lt_succ (a := 0) (x := P ^ 2 / 4)
+    (by simp [sumTwoSq, Nat.nth_zero_of_zero (show IsSumTwoSq 0 from ⟨0, 0, rfl⟩)])
+  let d := 4 * sumTwoSq (k + 1) - P ^ 2
+  have hgap : ¬ d ≤ n := fun hdn ↦ by
+    suffices IsSumTwoSq d by grind [IsSumTwoSq, Int.sq_emod_four]
+    obtain ⟨x, y, hxy⟩ := Nat.nth_mem_of_infinite hi (k + 1)
+    have H : IsSumTwoSq (P ^ 2 + d) := (show P ^ 2 + d = 4 * sumTwoSq (k + 1) by omega).symm ▸
+      Nat.sq_add_sq_mul (show 4 = (2 : ℕ) ^ 2 + 0 ^ 2 by decide) hxy
+    refine Nat.eq_sq_add_sq_iff.mpr fun p hp hp4 ↦ ?_
+    obtain ⟨h, hd, h0⟩ := Nat.mem_primeFactors.mp hp
+    have hpn := (Nat.le_of_mem_primeFactors hp).trans hdn
+    have hP : p ^ Nat.log p n ∣ P := Finset.dvd_prod_of_mem _ (show p ∈ S by grind [Nat.ModEq])
+    have h₁ := (dvd_pow_self p (Nat.log_pos h.one_lt hpn).ne').trans hP
+    have h₂ := mul_dvd_mul ((pow_dvd_pow p ((multiplicity_le_nat_log d).trans
+      (Nat.log_mono_right hdn))).trans hP) h₁
+    rw [← pow_succ, ← sq] at h₂
+    have he := Nat.eq_sq_add_sq_iff.mp H p (by grind [dvd_add, dvd_pow]) hp4
+    simpa [Nat.padicValNat_def, multiplicity_eq_of_dvd_of_not_dvd
+      (dvd_add ((pow_dvd_pow p (Nat.le_succ _)).trans h₂) (pow_multiplicity_dvd p d))
+      (by simp [Nat.dvd_add_right h₂, Nat.pow_dvd_iff_le_multiplicity h.ne_one h0])] using he
+  have hk : K < k := (add_lt_add_iff_right 1).mp (hm.lt_iff_lt.mp (by omega))
+  refine ⟨k, hk.le, ?_⟩
+  have hP : P ≤ n ^ S.card := S.prod_le_pow_card _ n fun p _ ↦ Nat.pow_log_le_self p (by omega)
+  grw [le_max_left c 0, Real.log_le_log (Nat.cast_pos.mpr (hm hk).bot_lt) (Nat.cast_le.mpr
+    ((show sumTwoSq k ≤ P ^ 2 by omega).trans (Nat.pow_le_pow_left hP 2)))]
+  simp [Real.log_pow, ← mul_div_assoc, div_lt_iff₀ ((Nat.cast_pos (α := ℝ)).2 hn.bot_lt)] at hN ⊢
+  linarith [show (n : ℝ) + 4 * sumTwoSq k < 4 * sumTwoSq (k + 1) by exact_mod_cast (by omega)]
 
 end Erdos222

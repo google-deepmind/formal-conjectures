@@ -60,7 +60,8 @@ theorem vu_permanent.variants.exponential : ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 
 
 /-- Teichert's characterization. The zero-permanent probability vanishes exactly when
 $n+1$ is a power of two. -/
-@[category research solved, AMS 5 15]
+@[category research solved, AMS 5 15, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000004"]
 theorem vu_permanent.variants.zero_probability_iff {n : ℕ} (hn : 0 < n) :
     permanentProbability n 0 = 0 ↔ ∃ k : ℕ, n + 1 = 2 ^ k := by
   sorry

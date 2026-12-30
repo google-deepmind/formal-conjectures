@@ -47,7 +47,8 @@ $4\text{-}7$, $4\text{-}8$, $5\text{-}7$, $5\text{-}9$, $6\text{-}7$, $6\text{-}
 $7\text{-}10$. Here $\mathrm{path} = 5$, $\mathrm{rad} = 3$, $A = \{10\}$ and $N(A) = \{7\}$, so the
 right side is $6$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000111"]
 theorem conjecture132 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected →
