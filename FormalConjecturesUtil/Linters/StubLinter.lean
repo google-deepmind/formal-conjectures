@@ -125,15 +125,13 @@ def elabDeclarationTrackAnswerStubs : CommandElab := fun stx => do
     return
   -- Distinguish `def foo.answer` (expanded by `expandNamespacedDeclaration`) from a bare
   -- `def answer` inside a `namespace Foo` block, which `checkDecl` already reports immediately.
+  let ctx ← read
   let isDotted :=
     isAnswerDef stx[1] ||
-    (← read).macroStack.any fun entry =>
+    ctx.macroStack.any fun entry =>
       isAnswerDeclKind entry.before && isAnswerDef entry.before[1]
-  let enabled :=
-    if isDotted then
-      getLinterValue linter.style.stubs (← getLinterOptions)
-    else
-      false
+  let linterOpts ← getLinterOptions
+  let enabled := isDotted && getLinterValue linter.style.stubs linterOpts
   withoutCommandIncrementality true <| Lean.Elab.Command.elabDeclaration stx
   recordAnswerStubOption ns enabled stx
 
