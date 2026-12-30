@@ -67,6 +67,10 @@ that every vertex is critical, yet every critical set of edges has size $>1$, or
 has no critical edge.
 
 [Br92] Brown, Jason I., A vertex critical graph without critical edges. Discrete Math. (1992), 99--101
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/erdos-944-dirac-k5-lean` (commit `617ccbd`).
 -/
 @[category research solved, AMS 11]
 theorem erdos_944.variants.dirac_conjecture.k_eq_5 :
