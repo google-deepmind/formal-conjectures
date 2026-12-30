@@ -39,7 +39,8 @@ GPT 5.4 Pro (prompted by Chojecki) proved there is no uniform bound on such $C$:
 $C$ there is a family of countably infinite sets $(A_i)$ such that $\lvert A_i\cap A_j\rvert \neq 2$
 for all $i\neq j$, and in any colouring of $\cup A_i$ with $C$ colours some $A_i$ is monochromatic.
 -/
-@[category research solved, AMS 3 5]
+@[category research solved, AMS 3 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000203"]
 theorem erdos_603 :
     ∀ C : Cardinal.{0}, ∃ (V : Type) (F : Set (Set V)),
     (∀ A ∈ F, Cardinal.mk A = ℵ₀) ∧

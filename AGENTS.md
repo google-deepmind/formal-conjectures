@@ -87,6 +87,26 @@ restriction when it is needed to exclude a degenerate case.
 Use LaTeX for mathematics in problem docstrings. Use code formatting for Lean and Mathlib API
 names. Do not put review notes or a proposed proof of an open problem in a Lean file.
 
+## AI contributions and disclosure
+
+Contributions with or without AI assistance are welcome and useful to the repository.
+Use these PR labels to help reviewers understand who they are communicating with and
+choose an appropriate review approach:
+
+- `ai-generated`: AI had substantial input in writing the PR's code.
+- `human-checked`: a human has checked the PR after it was opened. A human must add this
+  label through GitHub's public web interface. AI agents must not add it.
+
+The labels are independent: a PR can have both.
+
+Start AI-generated GitHub communication with `🤖`. This includes issue bodies, PR
+descriptions, comments, and reviews. Do not add this prefix to PR or issue titles.
+
+Name the model when possible. You may omit its name if it is unknown or confidential,
+as may be the case for internal models. Put the model name at the end of PR descriptions.
+In comments and reviews, put it in italics immediately after the opening emoji,
+for example `🤖 *Model: GPT-6.*`.
+
 ## Keep the Lean simple
 
 - Follow Mathlib naming conventions.

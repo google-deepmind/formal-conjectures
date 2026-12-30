@@ -224,7 +224,8 @@ theorem erdos_256.variants.nthRoot_tendsto :
 /--
 Erdős and Szekeres [ErSz59] proved that $f(n) > \sqrt{2n}$.
 -/
-@[category research solved, AMS 11 30]
+@[category research solved, AMS 11 30, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000074"]
 theorem erdos_256.variants.sqrt_two_mul_lt_f (n : ℕ) (hn : 0 < n) :
     √(2 * (n : ℝ)) < f n := by
   sorry
