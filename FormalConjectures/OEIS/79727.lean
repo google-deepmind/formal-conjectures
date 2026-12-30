@@ -64,19 +64,19 @@ theorem a_4 : a 4 = 351225 := by
 Conjecture 1 (Peter Bala, 2024):
 If prime $p$ is in A003625 then $a(p^2) \equiv 8 + p^2 \pmod{p^3}$.
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11]
 theorem conjecture1 (p : ℕ) (hp : OeisA3625.A p) :
-    a (p ^ 2) ≡ 8 + p ^ 2 [MOD p ^ 3] := by
-  sorry
+    a (p ^ 2) ≡ 8 + p ^ 2 [MOD p ^ 3] :=
+  Bala79727.conjecture1 p hp.1 hp.2
 
 /--
 Conjecture 2 (Peter Bala, 2024):
 If prime $p$ is in A003625 then $a(p(p-1)) \equiv p^2 \pmod{p^3}$.
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11]
 theorem conjecture2 (p : ℕ) (hp : OeisA3625.A p) :
-    a (p * (p - 1)) ≡ p ^ 2 [MOD p ^ 3] := by
-  sorry
+    a (p * (p - 1)) ≡ p ^ 2 [MOD p ^ 3] :=
+  Bala79727.conjecture2 p hp.1 hp.2
 
 /--
 Conjecture 3 (Peter Bala, 2024):
