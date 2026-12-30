@@ -43,6 +43,12 @@ $\operatorname{Re}(s) > \theta$ for some $\theta < 1$.
 - D. A. Marcus, *Number Fields*, Springer (GTM 81), 1977, Chapter VII.
 - OpenAI, *The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane $\Re(s)>7/8$* (2026),
   [preprint](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf)
+
+OpenAI has announced a proof: *The extended Riemann hypothesis for Dedekind zeta functions*,
+OpenAI Math Release preprint, 11 December 2026, not yet refereed
+([preprint](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf)).
+Its [Lean development](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean)
+claims a Lean proof of `OAI.NumberTheory.ERH.extended_riemann_hypothesis` with the statement given here.
 -/
 
 @[expose] public section
@@ -109,9 +115,10 @@ namespace QuasiRiemannHypothesis
 /-- The **quasi-Riemann hypothesis**: there is $\theta < 1$ such that the Riemann zeta function
 has no zeros in the half-plane $\operatorname{Re}(s) > \theta$.
 
-OpenAI's preprint proves this with $\theta = 7/8$; the accompanying Lean proof is
+OpenAI has announced a proof with $\theta = 7/8$ in a preprint that is not yet refereed; its
+Lean development states this as
 [`OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re`](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean#L29). -/
-@[category research solved, AMS 11]
+@[category research open, AMS 11]
 theorem quasi_riemann_hypothesis : ∃ θ < 1, ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0 := by
   sorry
 
@@ -121,9 +128,10 @@ no Dirichlet $L$-function $L(\chi, s)$ has a zero in the half-plane $\operatorna
 The bound `θ` is uniform in the modulus `q` and the character `χ`. The point $s = 1$ is
 excluded for the principal character, where $L(\chi, s)$ has a pole.
 
-OpenAI's preprint proves this with $\theta = 7/8$; the accompanying Lean proof is
+OpenAI has announced a proof with $\theta = 7/8$ in a preprint that is not yet refereed; its
+Lean development states this as
 [`OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re`](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean#L19). -/
-@[category research solved, AMS 11]
+@[category research open, AMS 11]
 theorem quasi_generalized_riemann_hypothesis :
     ∃ θ < 1, ∀ q [NeZero q] (χ : DirichletCharacter ℂ q) (s : ℂ),
       θ < s.re → ¬(χ = 1 ∧ s = 1) → χ.LFunction s ≠ 0 := by

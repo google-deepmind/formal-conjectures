@@ -54,8 +54,8 @@ namespace ReinhardtConjecture
 open MeasureTheory
 
 /-- A **convex disk** is a compact convex set with nonempty interior. -/
-def IsConvexDisk (K : Set (Fin 2 → ℝ)) : Prop :=
-  Convex ℝ K ∧ IsCompact K ∧ (interior K).Nonempty
+abbrev IsConvexDisk (K : Set (Fin 2 → ℝ)) : Prop :=
+  EuclideanPacking.IsConvexBody K
 
 /-- The Euclidean disk $B_r = \{x \mid x_0^2 + x_1^2 \le r^2\}$ of radius $r$ centred at the
 origin. -/
@@ -67,8 +67,8 @@ def IsCongruentCopy (K K' : Set (Fin 2 → ℝ)) : Prop :=
   ∃ A ∈ Matrix.orthogonalGroup (Fin 2) ℝ, ∃ b : Fin 2 → ℝ, K' = (fun x ↦ Matrix.mulVec A x + b) '' K
 
 /-- A **packing** is a family of convex disks with pairwise disjoint interiors. -/
-def IsPacking (P : Set (Set (Fin 2 → ℝ))) : Prop :=
-  (∀ K' ∈ P, IsConvexDisk K') ∧ P.Pairwise fun A B ↦ Disjoint (interior A) (interior B)
+abbrev IsPacking (P : Set (Set (Fin 2 → ℝ))) : Prop :=
+  EuclideanPacking.IsPacking P
 
 /-- A packing by congruent copies of $K$. -/
 def IsPackingOfCopies (K : Set (Fin 2 → ℝ)) (P : Set (Set (Fin 2 → ℝ))) : Prop :=
@@ -76,24 +76,24 @@ def IsPackingOfCopies (K : Set (Fin 2 → ℝ)) (P : Set (Set (Fin 2 → ℝ))) 
 
 /-- The fraction $\frac{1}{\operatorname{area}(B_r)} \sum_{K' \in P} \operatorname{area}(K' \cap B_r)$
 of the disk $B_r$ covered by $P$, in $[0, \infty]$. -/
-noncomputable def packingRatio (P : Set (Set (Fin 2 → ℝ))) (r : ℝ) : ENNReal :=
-  (∑' K' : P, volume ((K' : Set (Fin 2 → ℝ)) ∩ euclidDisk r)) / volume (euclidDisk r)
+noncomputable abbrev packingRatio (P : Set (Set (Fin 2 → ℝ))) (r : ℝ) : ENNReal :=
+  EuclideanPacking.packingRatio euclidDisk P r
 
 /-- The upper density of a packing, the $\limsup$ of `packingRatio P r` as $r \to \infty$. -/
-noncomputable def upperDensity (P : Set (Set (Fin 2 → ℝ))) : ENNReal :=
-  Filter.limsup (packingRatio P) Filter.atTop
+noncomputable abbrev upperDensity (P : Set (Set (Fin 2 → ℝ))) : ENNReal :=
+  EuclideanPacking.upperDensity euclidDisk P
 
 /-- The lower density of a packing, the $\liminf$ of `packingRatio P r` as $r \to \infty$. -/
-noncomputable def lowerDensity (P : Set (Set (Fin 2 → ℝ))) : ENNReal :=
-  Filter.liminf (packingRatio P) Filter.atTop
+noncomputable abbrev lowerDensity (P : Set (Set (Fin 2 → ℝ))) : ENNReal :=
+  EuclideanPacking.lowerDensity euclidDisk P
 
 /-- The density of $P$ exists if the upper density is finite and equals the lower density. -/
-def HasDensity (P : Set (Set (Fin 2 → ℝ))) : Prop :=
-  upperDensity P ≠ ⊤ ∧ upperDensity P = lowerDensity P
+abbrev HasDensity (P : Set (Set (Fin 2 → ℝ))) : Prop :=
+  EuclideanPacking.HasDensity euclidDisk P
 
 /-- The density $\delta(K, P)$ of a packing. It is meaningful when `HasDensity P` holds. -/
-noncomputable def packingDensity (P : Set (Set (Fin 2 → ℝ))) : ℝ :=
-  (upperDensity P).toReal
+noncomputable abbrev packingDensity (P : Set (Set (Fin 2 → ℝ))) : ℝ :=
+  EuclideanPacking.packingDensity euclidDisk P
 
 /-- The **greatest packing density** $\delta(K)$: the supremum of $\delta(K, P)$ over the packings
 $P$ by congruent copies of $K$ whose density exists. -/

@@ -79,7 +79,52 @@ theorem erdos_638.{u} :
     ¬ ∀ S : (n : ℕ) → Set (SimpleGraph (Fin n)), IsoClosed S → FiniteRamseyRich S →
       ∀ C : Type u, Infinite C → ∃ (V : Type (u + 1)) (G : SimpleGraph V),
         FiniteSubgraphsIn S G ∧ ArrowsTriangle G C := by
-  sorry
+  intro h
+  let S := fun n : ℕ => {_G : SimpleGraph (Fin n) | Nonempty (Fin n)}
+  have hiso : IsoClosed S := by
+    rintro _ _ _ _ ⟨e⟩ ⟨x⟩
+    exact ⟨e x⟩
+  have hrich : FiniteRamseyRich S := by
+    intro r
+    let n := (r + 2).factorial + 1
+    refine ⟨n, ⊤, ⟨0⟩, ?_⟩
+    intro c
+    by_contra htri
+    suffices bound : ∀ (s : Finset (Fin (r + 1))) (t : Finset (Fin n)),
+        (∀ x ∈ t, ∀ y ∈ t, ∀ h : x ≠ y, c.get x y h ∈ s) →
+        t.card ≤ (s.card + 1).factorial by
+      have := bound .univ .univ (by simp)
+      simp [n] at this
+    intro s
+    induction s using Finset.strongInductionOn with
+    | _ s ih =>
+      intro t ht
+      by_contra! hcard
+      obtain ⟨x, hx⟩ := Finset.card_pos.mp (Nat.zero_le _ |>.trans_lt hcard)
+      let f (y : Fin n) := if h : x ≠ y then c.get x y h else 0
+      have hf : ∀ y ∈ t.erase x, f y ∈ s := by
+        intro y hy
+        obtain ⟨hne, hy⟩ := Finset.mem_erase.mp hy
+        simpa [f, hne.symm] using ht x hx y hy hne.symm
+      have hsize : s.card * s.card.factorial < (t.erase x).card := by
+        rw [Finset.card_erase_of_mem hx]
+        rw [Nat.factorial_succ, Nat.succ_mul] at hcard
+        have := Nat.factorial_pos s.card
+        omega
+      obtain ⟨a, ha, hlarge⟩ := Finset.exists_lt_card_fiber_of_mul_lt_card_of_maps_to hf hsize
+      apply hlarge.not_ge
+      refine (ih _ (Finset.erase_ssubset ha) _ ?_).trans_eq ?_
+      · intro y hy z hz hyz
+        simp only [Finset.mem_filter, Finset.mem_erase] at hy hz
+        refine Finset.mem_erase.mpr ⟨?_, ht y hy.1.2 z hz.1.2 hyz⟩
+        intro he
+        apply htri
+        refine ⟨x, y, z, hy.1.1.symm, hyz, hz.1.1.symm, ?_, ?_⟩
+        · simpa [f, hy.1.1.symm, he] using hy.2
+        · simpa [f, hz.1.1.symm, he] using hz.2.symm
+      · rw [Finset.card_erase_add_one ha]
+  obtain ⟨V, G, hsub, _⟩ := h S hiso hrich (ULift.{u} ℕ) inferInstance
+  exact (hsub 0 ⊥ .of_isEmpty).elim Fin.elim0
 
 /--
 Does the assertion in Erdős Problem 638 hold when $S$ is closed under taking ordinary

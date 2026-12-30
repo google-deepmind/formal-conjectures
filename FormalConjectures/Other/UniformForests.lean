@@ -115,7 +115,9 @@ theorem uniform_forests_negative_association.variants.complete :
 /-- The analogue for spanning trees holds: for distinct edges $e$ and $f$, the edges of a
 uniformly random spanning tree are negatively correlated [FM92]. For disconnected graphs both
 sides vanish. -/
-@[category research solved, AMS 5 60]
+@[category research solved, AMS 5 60,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000056"]
 theorem uniform_forests_negative_association.variants.spanning_tree (V : Type) [Fintype V]
     (G : SimpleGraph V) (e f : Sym2 V) (he : e ∈ G.edgeSet) (hf : f ∈ G.edgeSet) (hef : e ≠ f) :
     {T : SimpleGraph V | T ≤ G ∧ T.IsTree ∧ {e, f} ⊆ T.edgeSet}.ncard *
