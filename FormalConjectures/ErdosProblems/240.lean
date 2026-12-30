@@ -81,6 +81,11 @@ $n\to \infty$ the largest prime factor of $f(n)$ also approaches infinity.
 Erdős [Er65b, p. 218] also credits this to Pólya.
 
 Here $P$ is nonempty: for $P=\emptyset$ the set of integers is $\{1\}$ and there are no gaps.
+
+A verbatim Lean 4 reduction from the `abc` conjecture (`Statements.abc`, proved in
+`lsernau/abc-lean@6b1a33c1`, independently verified at `https://math.mit.edu/~drew/abc-lean/`)
+is verified in `https://github.com/Magicalliuning/erdos-240-smooth-gaps-abc-lean`
+(commit `61b67b9`).
 -/
 @[category research solved, AMS 11]
 theorem erdos_240.variants.finite {P : Set ℕ} (hP : P.Finite) (hne : P.Nonempty)
