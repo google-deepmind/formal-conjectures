@@ -78,7 +78,8 @@ Does every convex polygon have a vertex with no other 4 vertices equidistant fro
 The answer is no. For all large $n$ there is a convex polygon with $n$ vertices such that every
 vertex has $\gg \log\log n$ vertices at distance $1$. See the reference above.
 -/
-@[category research solved, question, AMS 52]
+@[category research solved, question, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000074"]
 theorem erdos_97 :
     ¬ ∀ A : Finset ℝ², A.Nonempty → ConvexIndep A → ¬HasNEquidistantProperty 4 A := by
   sorry
@@ -106,7 +107,8 @@ with no other $k$ vertices equidistant from it.
 This is false by the same result. For every $k$ there is a convex polygon in which every vertex
 has at least $k$ vertices at distance $1$.
 -/
-@[category research solved, question, AMS 52]
+@[category research solved, question, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000074"]
 theorem erdos_97.variants.k_equidistant :
     ¬ ∃ k : ℕ, ∀ A : Finset ℝ², A.Nonempty → ConvexIndep A → ¬HasNEquidistantProperty k A := by
   sorry
@@ -117,7 +119,9 @@ every vertex has three vertices equidistant from it (and this distance is the sa
 
 [FiRe92] Fishburn, P. C. and Reeds, J. A., _Unit distances between vertices of a convex polygon_. Comput. Geom. (1992), 81-91.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000048&version=1"]
 theorem erdos_97.variants.three_unit_distance :
     ∃ A : Finset ℝ², A.Nonempty ∧ ConvexIndep A ∧ HasNUnitDistanceProperty 3 A := by
   sorry

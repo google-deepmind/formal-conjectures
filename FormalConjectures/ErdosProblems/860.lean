@@ -81,10 +81,11 @@ theorem erdos_860.variants.erdos_pomerance_upper :
   sorry
 
 /--
-Erdős and Selfridge proved $h(n)>(3-o(1))n$.
+Erdős and Selfridge proved that for every $\varepsilon > 0$ there are infinitely many $n$
+with $h(n) \geq (3-\varepsilon)n$ [ErPo80, (19), p. 159].
 
-[ErPo80, (19), p. 159] states this as $\limsup h(n)/n \geq 3$, that is, it holds for infinitely
-many $n$. We state that form.
+The paper uses a closed right endpoint. Our open interval increases the required integer
+length by one for $n \geq 2$, which leaves the limit superior of $h(n)/n$ unchanged.
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000013"]

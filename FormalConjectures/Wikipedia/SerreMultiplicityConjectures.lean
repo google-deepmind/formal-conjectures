@@ -52,6 +52,9 @@ The intersection multiplicity is `Module.intersectionMultiplicity`, defined in
 - [Sk19] C. Skalit, *Positivity of intersection multiplicity over a two-dimensional base*,
   J. Pure Appl. Algebra 223 (2019), 1801–1816.
   [arXiv:1510.05146](https://arxiv.org/abs/1510.05146)
+- [OAI26] OpenAI, *Positivity of Serre's Intersection Multiplicity*, OpenAI Math Release preprint
+  (2026).
+  https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Positivity-of-Serres-Intersection-Multiplicity-September-23-2026/paper.pdf
 -/
 
 @[expose] public section
@@ -105,6 +108,10 @@ $\dim M + \dim N = \dim R$, then $\chi(M, N) > 0$.
 
 The hypothesis on dimensions forces $M$ and $N$ to be nonzero, since the dimension of the zero
 module is $\bot$.
+
+A preprint of September 2026 [OAI26, Theorem 1.1] claims the conjecture in this generality,
+including ramified mixed characteristic. That preprint is not refereed and carries no formal
+proof, so this statement stays `research open`.
 -/
 @[category research open, AMS 13 14]
 theorem intersectionMultiplicity_pos (h : IsFiniteLength R (M ⊗[R] N))
@@ -116,6 +123,9 @@ theorem intersectionMultiplicity_pos (h : IsFiniteLength R (M ⊗[R] N))
 **Positivity conjecture**, in the form stated on Wikipedia. Let $R$ be a regular local ring and
 let $P$, $Q$ be prime ideals of $R$ such that $R/P \otimes_R R/Q$ has finite length. If
 $\dim R/P + \dim R/Q = \dim R$, then $\chi(R/P, R/Q) > 0$.
+
+This is the case $M = R/P$, $N = R/Q$ of `intersectionMultiplicity_pos`, so the claimed proof
+[OAI26, Theorem 1.1] covers it too. The statement stays `research open` for the same reason.
 -/
 @[category research open, AMS 13 14]
 theorem intersectionMultiplicity_pos_quotient (P Q : Ideal R) [P.IsPrime] [Q.IsPrime]

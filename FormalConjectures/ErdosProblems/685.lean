@@ -86,7 +86,7 @@ theorem erdos_685.variants.trivial_lower_bound :
   have hn : 1 < n := by omega
   have hchoose : n.choose k ≤ n ^ (ω (n.choose k)) := by
     have hc : (n.choose k).primeFactors.card = ω (n.choose k) := by
-      simp only [Nat.primeFactors, List.card_toFinset, ArithmeticFunction.cardDistinctFactors_apply]
+      simp only [Nat.primeFactors, List.card_toFinset, ArithmeticFunction.cardDistinctFactors_eq_length_dedup_primeFactorsList]
     calc
       n.choose k = ∏ p ∈ (n.choose k).primeFactors,
           p ^ (n.choose k).factorization p :=

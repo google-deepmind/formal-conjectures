@@ -36,6 +36,10 @@ minimizers as the surface itself.
   Introduction, the question following equation (1.1).
 * [OEIS A075777](https://oeis.org/A075777), the three-dimensional exact-volume surface count.
 * [OEIS A400004](https://oeis.org/A400004), a related problem allowing volume at least $n$.
+* A. Voskresenskii,
+  *Dimensional Classification and Higher-Dimensional Non-Uniqueness of Minimum-Surface Integral
+  Boxes* (2026),
+  https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000241&version=1.
 -/
 
 @[expose] public section
@@ -139,6 +143,26 @@ positive volume and every dimension at least two? Rotgé and Tenenbaum write:
 @[category research open, question, AMS 11 52]
 theorem minimum_surface_box_unique :
     ∀ n : ℕ, 1 ≤ n → ∀ k : ℕ, 2 ≤ k → ∃! d : SideTuple n k, IsMinimizer d := by
+  sorry
+
+/--
+In every dimension $k \ge 3$, there exists a positive volume $n \ge 1$ for which the sorted
+minimum-surface integral box is not unique. Proved and formalized in
+[PALOMAR-2026-12-25-000241](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000241)
+by exhibiting the nine-prime squarefree volume
+$$N = 4027 \cdot 6397 \cdot 8101 \cdot 93861839 \cdot 154582871 \cdot 197475821
+  \cdot 1829498161 \cdot 2905031119 \cdot 3678506239$$
+with two distinct sorted three-dimensional minimizers
+$(2208912333333881079941, 2289889341160361544563, 2311118723759292762857)$ and
+$(2208700892258189993837, 2291036342632678471331, 2310182802962181785873)$,
+and lifting non-uniqueness from dimension $k$ to $k + 1$ by adjoining any prime $p > n$ via the
+surface lower-bound inequality $S_{k+1}(n p) \ge n + p S_k(n)$.
+-/
+@[category research solved, AMS 11 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000241&version=1"]
+theorem minimum_surface_box_unique.variants.ge_three :
+    ∀ k : ℕ, 3 ≤ k → ∃ n : ℕ, 1 ≤ n ∧ ¬ ∃! d : SideTuple n k, IsMinimizer d := by
   sorry
 
 end Arxiv.«2602.02349»

@@ -57,7 +57,9 @@ theorem erdos_399 :
   exact ⟨10, 48, 36, 4, by decide⟩
 
 /-- Erdős and Obláth [ErOb37] proved this is true when $(x,y)=1$ and $k\neq 4$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000010&version=1"]
 theorem erdos_399.variants.erdos_oblath {n x y k : ℕ} :
     x.Coprime y → 1 < x * y → 2 < k → k ≠ 4 →
       n ! ≠ x ^ k + y ^ k ∧ n ! + y ^ k ≠ x ^ k := by

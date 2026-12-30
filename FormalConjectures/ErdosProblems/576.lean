@@ -90,7 +90,9 @@ theorem erdos_576.variants.upper_bound :
 Erdős and Simonovits [ErSi70] also showed that if $Q_3'$ is the cube with one edge
 missing then $\mathrm{ex}(n;Q_3')\asymp n^{3/2}$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000123"]
 theorem erdos_576.variants.missing_edge :
     ∀ e ∈ (hypercube 3).edgeSet,
       (fun n : ℕ => (extremalNumber n ((hypercube 3).deleteEdges {e}) : ℝ)) =Θ[atTop]
@@ -110,7 +112,8 @@ theorem erdos_576.variants.sudakov_tomon (k : ℕ) (hk : 3 ≤ k) :
 Janzer and Sudakov [JaSu22] proved that
 $\mathrm{ex}(n;Q_k)\ll_k n^{2-1/(k-1)+1/((k-1)2^{k-1})}$ for $k\geq 3$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000055"]
 theorem erdos_576.variants.janzer_sudakov (k : ℕ) (hk : 3 ≤ k) :
     (fun n : ℕ => (extremalNumber n (hypercube k) : ℝ)) =O[atTop]
       (fun n : ℕ => (n : ℝ) ^

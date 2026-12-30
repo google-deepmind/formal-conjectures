@@ -97,7 +97,7 @@ theorem ofMatrix_rank_zero_torsion_free (M : CoxeterMatrix (Fin 0)) :
   have : Subsingleton (FreeGroup (Fin 0)) := ⟨fun x y => (h1 x).trans (h1 y).symm⟩
   have : Subsingleton (ofMatrix M) := by
     unfold ofMatrix PresentedGroup
-    infer_instance
+    exact (QuotientGroup.mk'_surjective _).subsingleton
   intro g hg
   exact False.elim (hg (Subsingleton.elim g 1))
 
@@ -119,7 +119,8 @@ theorem artin_tits_group_torsion_free {B : Type} [Finite B] (M : CoxeterMatrix B
 
 /-- **Deligne–Brieskorn–Saito Theorem** (1972): Every spherical-type Artin–Tits group—one whose
 associated Coxeter group `M.Group` is finite—is torsion-free. -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000046"]
 theorem spherical_torsion_free {B : Type} [Finite B] (M : CoxeterMatrix B)
     (hfin : Finite M.Group) :
     Monoid.IsTorsionFree (ofMatrix M) := by

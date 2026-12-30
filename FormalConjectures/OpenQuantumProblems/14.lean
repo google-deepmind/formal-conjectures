@@ -248,7 +248,8 @@ theorem tough_error_models.variants.upper_bound (e n : ℕ) (he : 1 ≤ e) (hen 
 identity: the products $A^* B$ span a $*$-closed space of dimension $D \le e^2$ containing the
 identity, so some code of dimension at least $\lceil \lceil n/D \rceil / (D + 1) \rceil \ge
 n / (e^2(e^2 + 1))$ corrects the error model. -/
-@[category research solved, AMS 15 81 94]
+@[category research solved, AMS 15 81 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000291"]
 theorem tough_error_models.variants.lower_bound_of_one_mem (e n : ℕ) (E : Submodule ℂ (Op n))
     (hE : Module.finrank ℂ E = e) (h1 : (1 : Op n) ∈ E) :
     ∃ C : Submodule ℂ (Hilb n), CorrectsErrors C E ∧

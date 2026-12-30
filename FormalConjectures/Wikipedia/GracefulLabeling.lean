@@ -33,38 +33,14 @@ open SimpleGraph
 
 @[category test, AMS 5]
 lemma graceful_tree_one_vertex :
-    let T : SimpleGraph Unit := ⊥
-    let m := T.edgeFinset.card
-    ∃ f : Unit → ℕ,
-      Function.Injective f ∧
-      (∀ v, f v ≤ m) ∧
-      T.edgeFinset.image (fun e =>
-        e.lift ⟨fun u v => Int.natAbs ((f u : ℤ) - (f v : ℤ)),
-                fun u v => by
-                  show ((f u : ℤ) - f v).natAbs = ((f v : ℤ) - f u).natAbs
-                  rw [← Int.natAbs_neg, neg_sub]⟩) = Finset.Icc 1 m := by
-  intro T m
-  use fun _ => 0
-  refine ⟨fun _ _ _ => rfl, fun _ => Nat.zero_le _, ?_⟩
-  simp [m, T]
+    (⊥ : SimpleGraph Unit).IsGraceful := by
+  refine ⟨fun _ => 0, fun _ _ _ => rfl, fun _ => Nat.zero_le _, ?_⟩
+  simp
 
 @[category test, AMS 5]
 lemma graceful_tree_two_vertex :
-    let T : SimpleGraph (Fin 2) := ⊤
-    let m := T.edgeFinset.card
-    ∃ f : Fin 2 → ℕ,
-      Function.Injective f ∧
-      (∀ v, f v ≤ m) ∧
-      T.edgeFinset.image (fun e =>
-        e.lift ⟨fun u v => Int.natAbs ((f u : ℤ) - (f v : ℤ)),
-                fun u v => by
-                  show ((f u : ℤ) - f v).natAbs = ((f v : ℤ) - f u).natAbs
-                  rw [← Int.natAbs_neg, neg_sub]⟩) = Finset.Icc 1 m := by
-  intro T m
-  use Fin.val
-  refine ⟨Fin.val_injective, by decide, ?_⟩
-  revert m T
-  decide
+    (⊤ : SimpleGraph (Fin 2)).IsGraceful :=
+  ⟨Fin.val, Fin.val_injective, by decide, by decide⟩
 
 /--
 Every tree admits a graceful labeling.
@@ -76,15 +52,7 @@ equals $\{1, \dots, m\}$.
 @[category research open, AMS 5]
 theorem graceful_tree_conjecture {V : Type*} [Fintype V] [DecidableEq V]
     (T : SimpleGraph V) [DecidableRel T.Adj] (hT : T.IsTree) :
-    let m := T.edgeFinset.card
-    ∃ f : V → ℕ,
-      Function.Injective f ∧
-      (∀ v, f v ≤ m) ∧
-      T.edgeFinset.image (fun e =>
-        e.lift ⟨fun u v => Int.natAbs ((f u : ℤ) - (f v : ℤ)),
-                fun u v => by
-                  show ((f u : ℤ) - f v).natAbs = ((f v : ℤ) - f u).natAbs
-                  rw [← Int.natAbs_neg, neg_sub]⟩) = Finset.Icc 1 m := by
+    T.IsGraceful := by
   sorry
 
 end GracefulLabeling

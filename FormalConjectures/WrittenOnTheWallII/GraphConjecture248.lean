@@ -46,7 +46,9 @@ vertex $v$, so $n = 16$ and $\mathrm{girth}(G) = 6$. Then
 $\gamma_t(G) = 4$. Only one path of a cover passes through $v$, and it contains at most two
 pendant vertices, so $p(G) \ge 9$ and $\sqrt{2 p(G)} \ge \sqrt{18} > 4$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000122"]
 theorem conjecture248 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α),
       G.Connected → 6 ≤ G.girth →
