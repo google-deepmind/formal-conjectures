@@ -76,7 +76,14 @@ Bloom and van Doorn [BvD] give an exposition of OpenAI's proof that $\log\log v(
 theorem erdos_293.lower_bound : DoubleExponentialLowerBound := by
   sorry
 
-/-- The complementary classical bound $\log\log v(k)\ll k$ [BvD, Appendix A]. -/
+/--
+The complementary classical bound $\log\log v(k)\ll k$ [BvD, Appendix A].
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/erdos-293-egyptian-upper-bound-lean`
+(commit `82ad5b205403daecfeba57960c0c50a60c6d6d8a`).
+-/
 @[category research solved, AMS 11]
 theorem erdos_293.upper_bound :
     ∃ C : ℝ, 0 < C ∧ ∃ K : ℕ, 1 ≤ K ∧
