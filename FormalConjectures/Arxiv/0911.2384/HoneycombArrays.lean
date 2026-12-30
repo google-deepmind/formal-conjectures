@@ -94,4 +94,59 @@ theorem honeycomb_array_conjecture :
     (orbit '' {A | ∃ r : ℕ, IsHoneycomb r A}).ncard = 12 := by
   sorry
 
+/-- Every honeycomb array has radius at most $41$, so it has at most $83$ dots.
+Before this result, the best published bound was $r \le 643$: Blackburn, Etzion, Martin and
+Paterson, [Two-dimensional patterns with distinct differences](https://arxiv.org/abs/0811.3832),
+Corollary 12, as quoted in Section 4 of the reference above. To our knowledge this bound is
+first presented in the formalization cited below (December 2026). The search for prior work
+did not cover the 2012 PhD thesis of A. Panoui, whose full text could not be accessed, so no
+priority is claimed.
+
+A Lean 4 proof is in the public repository
+[seryn33/honeycomb-arrays-lean](https://github.com/seryn33/honeycomb-arrays-lean) at commit
+`9253a1a` (theorem `HoneycombArrays.radius_le_41`). Its registration on Palomar passed mechanical
+verification and is pending editorial review; the Palomar link will be added through the
+`formal_proof` attribute once the entry is published.
+
+The work was assisted by AI models. -/
+@[category research solved, AMS 5]
+theorem honeycomb_array_conjecture.variants.radius_le_41 {r : ℕ} {A : Finset (Fin 3 → ℤ)}
+    (h : IsHoneycomb r A) : r ≤ 41 := by
+  sorry
+
+/-- There are only finitely many honeycomb arrays up to symmetry. This is a formalization of
+the published finiteness result of Blackburn, Etzion, Martin and Paterson,
+[Two-dimensional patterns with distinct differences](https://arxiv.org/abs/0811.3832),
+Corollary 12, which shows that there are finitely many honeycomb arrays, none with $1289$ or
+more dots ($r \le 643$). It also follows from
+`honeycomb_array_conjecture.variants.radius_le_41`.
+
+A Lean 4 proof is in the public repository
+[seryn33/honeycomb-arrays-lean](https://github.com/seryn33/honeycomb-arrays-lean) at commit
+`9253a1a` (theorem `HoneycombArrays.finite_orbits`). Its registration on Palomar passed mechanical
+verification and is pending editorial review; the Palomar link will be added through the
+`formal_proof` attribute once the entry is published.
+
+The work was assisted by AI models. -/
+@[category research solved, AMS 5]
+theorem honeycomb_array_conjecture.variants.finite :
+    (orbit '' {A | ∃ r : ℕ, IsHoneycomb r A}).Finite := by
+  sorry
+
+/-- The twelve arrays of Figures 7 to 11 lie in twelve distinct orbits, so there are at least
+twelve honeycomb arrays up to symmetry. This is a formalization of the twelve known examples
+exhibited in Figures 7 to 11 of the reference above.
+
+A Lean 4 proof is in the public repository
+[seryn33/honeycomb-arrays-lean](https://github.com/seryn33/honeycomb-arrays-lean) at commit
+`9253a1a` (theorem `HoneycombArrays.twelve_le_orbits`). Its registration on Palomar passed mechanical
+verification and is pending editorial review; the Palomar link will be added through the
+`formal_proof` attribute once the entry is published.
+
+The work was assisted by AI models. -/
+@[category research solved, AMS 5]
+theorem honeycomb_array_conjecture.variants.twelve_le :
+    12 ≤ (orbit '' {A | ∃ r : ℕ, IsHoneycomb r A}).ncard := by
+  sorry
+
 end Arxiv.«0911.2384»
