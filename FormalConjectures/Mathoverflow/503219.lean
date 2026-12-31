@@ -38,8 +38,13 @@ $1 + 2^{-1-it} + 3^{-1-it} + 5^{-1-it}$ and has an additional leading term.
 
 namespace Mathoverflow503219
 
-/-- Is $2^{-1-it} + 3^{-1-it} + 5^{-1-it}$ nonzero for every real $t$? -/
-@[category research open, question, AMS 11 30]
+/-- Is $2^{-1-it} + 3^{-1-it} + 5^{-1-it}$ nonzero for every real $t$?
+
+The answer is yes: it follows from the four exponentials conjecture (proved in Lean 4 in
+`openai/math@0a7d702b`, independently verified at `https://math.mit.edu/~drew/schanuel/`), with
+a verbatim Lean 4 reduction verified in
+`https://github.com/Magicalliuning/mathoverflow-503219-lean` (commit `068f913`). -/
+@[category research solved, question, AMS 11 30]
 theorem mathoverflow_503219 :
     ∀ t : ℝ, 1 / (2 : ℂ) ^ (1 + t * Complex.I : ℂ) +
       1 / (3 : ℂ) ^ (1 + t * Complex.I : ℂ) +
