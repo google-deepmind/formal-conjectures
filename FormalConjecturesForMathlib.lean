@@ -151,6 +151,7 @@ public import FormalConjecturesForMathlib.Combinatorics.TanglegramCrossing
 public import FormalConjecturesForMathlib.Combinatorics.YoungDiagram
 public import FormalConjecturesForMathlib.Computability.AutomaticSequence
 public import FormalConjecturesForMathlib.Computability.BitstringEncoding
+public import FormalConjecturesForMathlib.Computability.Circuit
 public import FormalConjecturesForMathlib.Computability.Complexity
 public import FormalConjecturesForMathlib.Computability.DFA
 public import FormalConjecturesForMathlib.Computability.Primrec
