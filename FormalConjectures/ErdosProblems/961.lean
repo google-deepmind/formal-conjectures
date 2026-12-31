@@ -38,6 +38,10 @@ noncomputable def Erdos961Prop (k n : ℕ) : Prop :=
 /--
 Sylvester and Schur [Er34] proved that every set of $k$ consecutive integers greater than $k$
 contains an integer divisible by a prime greater than $k$, i.e. not $(k+1)$-smooth.
+
+An unconditional pure-Mathlib Lean 4 proof (together with `erdos_961.variants.well_defined`,
+verified against Lean 4.35.0, NanoDa, and `con-ron` with `lake comparator`) is available in
+`https://github.com/Magicalliuning/sylvester-schur-erdos-961-lean` (commit `2286142`).
 -/
 @[category research solved, AMS 11]
 theorem erdos_961.sylvester_schur (k : ℕ) (hk : 0 < k) : Erdos961Prop k k := by
