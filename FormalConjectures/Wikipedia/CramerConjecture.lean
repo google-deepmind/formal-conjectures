@@ -140,7 +140,13 @@ theorem cramer_conjecture.variants.westzynthius (M : ℝ) :
       M * Real.log (Nat.nth Nat.Prime n : ℝ) ≤ (primeGap n : ℝ) := by
   sorry
 
-/-- **Baker–Harman–Pintz Bound** [BHP01]: $p_{n+1} - p_n = O(p_n^{0.525})$ as $n \to \infty$. -/
+/-- **Baker–Harman–Pintz Bound** [BHP01]: $p_{n+1} - p_n = O(p_n^{0.525})$ as $n \to \infty$.
+
+A verbatim Lean 4 reduction from Schoenfeld's explicit Chebyshev bound
+(`SchoenfeldBoundStrict`, proved equivalent to `RiemannHypothesis` in `SchoenfeldRH` and
+discharged unconditionally via `lsernau/grh-lean@72fead10`, both audited at
+`https://math.mit.edu/~drew/shortgrh/`) is verified in
+`https://github.com/Magicalliuning/cramer-prime-gap-rh-lean` (commit `04c0340`). -/
 @[category research solved, AMS 11]
 theorem cramer_conjecture.variants.baker_harman_pintz :
     (fun n : ℕ => (primeGap n : ℝ)) =O[Filter.atTop]
