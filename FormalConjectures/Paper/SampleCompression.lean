@@ -158,6 +158,10 @@ theorem sample_compression_conjecture.variants.side_information :
 /--
 Moran and Yehudayoff [MY16] proved that every concept class of VC dimension at most $d$ has a sample
 compression scheme of size $2^{O(d)}$, counting both labelled examples and bits.
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/sample-compression-exponential-lean` (commit `64b8656`).
 -/
 @[category research solved, AMS 5 68]
 theorem sample_compression_conjecture.variants.exponential :
