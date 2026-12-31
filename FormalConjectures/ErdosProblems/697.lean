@@ -34,7 +34,11 @@ open scoped Topology
 namespace Erdos697
 
 /-- For each $m$ and $\alpha$, the density of the set of integers which are divisible by
-some $d \equiv 1 \pmod{m}$ with $1 < d < \exp (m ^ \alpha)$ exists. -/
+some $d \equiv 1 \pmod{m}$ with $1 < d < \exp (m ^ \alpha)$ exists.
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/erdos-697-divisor-density-lean` (commit `f5b167d`). -/
 @[category research solved, AMS 11]
 theorem density_exists (m : ℕ) (α : ℝ) : ∃ δ, HasDensity
     {n : ℕ | ∃ d, d ≡ 1 [MOD m] ∧ (d : ℝ) ∈ Set.Ioo 1 (exp (m ^ α)) ∧ d ∣ n} δ := by
@@ -58,7 +62,10 @@ theorem hasDensity_δ (m : ℕ) (α : ℝ) : HasDensity
 /-- $\delta < \frac{m ^ \alpha + 1}{m}$. This shows that
 $lim_{m\rightarrow\infty} \delta (m, \alpha) = 0$ for $\alpha < 1$.
 At $m = 0$, both sides are 0, so the strict bound requires $m > 0$.
-#TODO: prove this theorem. -/
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/erdos-697-divisor-density-lean` (commit `f5b167d`). -/
 @[category research solved, AMS 11]
 theorem erdos_697.variants.delta_lt (m : ℕ) (α : ℝ) (hm : 0 < m) : δ m α < (m ^ α + 1) / m := by
   sorry
