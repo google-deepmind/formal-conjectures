@@ -65,13 +65,11 @@ theorem erdos_939 : ∀ r ≥ 4, (Erdos939Sums r).Nonempty := by
 If $r≥4$, are there at most finitely many sums of $r-2$ coprime $r$-powerful numbers
 that are themselves $r$-powerful?
 
-The answer is no: for every $r \ge 6$ there are infinitely many such sums, see
-`erdos_939.variants.infinite_of_six_le`. (For $r = 4$ and $r = 5$ the question is open; for
-$r = 4$ no example is known at all, see `erdos_939`.)
-A construction in the site's comments, from GPT-5.5 Pro prompted by Price, gives infinitely
-many for every $r \ge 6$. This statement quantifies over every $r \ge 4$, so it stays open at
-$r = 4$ and $r = 5$. The category is unchanged because the construction is recorded in the
-comments and not in the literature.
+For every $r \ge 6$ there are infinitely many such sums by
+`erdos_939.variants.infinite_of_six_le`, so the answer to the universal question is no.
+For $r = 4$ the two coprime summands and their sum would form a primitive triple of
+$4$-full integers, which [OpenAI, Corollary 7.3](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex#L3014-L3018)
+rules out. Finiteness for $r = 5$ remains open.
 -/
 @[category research solved, question, AMS 11, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
