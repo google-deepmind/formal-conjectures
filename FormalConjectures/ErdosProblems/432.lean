@@ -68,4 +68,31 @@ theorem erdos_432 :
           (fun n ↦ (sumsetCounting A B n : ℝ)) =Θ[atTop] f} := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
+/--
+Partial result for finite sets: if the distinct elements of $A+B$ are pairwise coprime, then for
+every $d > 1$ at most $d$ ordered pairs $(a, b) \in A \times B$ satisfy $d \mid a + b$.
+-/
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/nulltakt/papers/blob/13956b84bc48764f120dd39446f49937e7371d37/erdos-432/CoprimeSumsets.lean#L15"]
+theorem erdos_432.variants.divisible_pairs_card_le (A B : Finset ℕ) {d : ℕ} (hd : 1 < d)
+    (hcop : ∀ s ∈ A + B, ∀ t ∈ A + B, s ≠ t → s.Coprime t) :
+    ((A ×ˢ B).filter fun ab => d ∣ ab.1 + ab.2).card ≤ d := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/--
+Partial result for finite sets: if the distinct elements of $A+B$ are pairwise coprime and the
+elements of $A$ and $B$ are positive, then the ordered pairs with composite sum at most $Y$ number
+at most the sum of the primes up to $\sqrt{Y}$.
+-/
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/nulltakt/papers/blob/13956b84bc48764f120dd39446f49937e7371d37/erdos-432/CoprimeSumsets.lean#L41"]
+theorem erdos_432.variants.composite_pairs_card_le (A B : Finset ℕ) {Y : ℕ}
+    (hposA : ∀ a ∈ A, 0 < a) (hposB : ∀ b ∈ B, 0 < b)
+    (hcop : ∀ s ∈ A + B, ∀ t ∈ A + B, s ≠ t → s.Coprime t) :
+    ((A ×ˢ B).filter fun ab => ab.1 + ab.2 ≤ Y ∧ ¬ (ab.1 + ab.2).Prime).card ≤
+      ∑ p ∈ (Finset.range (Y.sqrt + 1)).filter Nat.Prime, p := by
+  sorry
+
 end Erdos432
