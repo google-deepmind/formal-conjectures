@@ -55,7 +55,12 @@ namespace LeastQuadraticNonresidue
 /-- **Vinogradov's least quadratic nonresidue conjecture**: for every $\varepsilon > 0$, the least
 positive quadratic nonresidue $n(p)$ modulo an odd prime $p$, given by `Nat.leastNonresidue 2 p`,
 satisfies $n(p) < p^\varepsilon$ for all sufficiently large primes $p$. Tao states the conjecture
-as $n(p) \ll p^\varepsilon$ for every fixed $\varepsilon > 0$ [Ta15, Conjecture 1.1]. -/
+as $n(p) \ll p^\varepsilon$ for every fixed $\varepsilon > 0$ [Ta15, Conjecture 1.1].
+
+A verbatim Lean 4 reduction from GRH (`DirichletLNonvanishingRightOfHalf`, proved in
+`lsernau/grh-lean@72fead10`, independently verified at `https://math.mit.edu/~drew/shortgrh/`) is
+verified in `https://github.com/Magicalliuning/least-quadratic-nonresidue-grh-lean`
+(commit `732ff2f`). -/
 @[category research open, AMS 11]
 theorem leastQuadNonresidue_lt_rpow (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ p in atTop, p.Prime → p ≠ 2 → (Nat.leastNonresidue 2 p : ℝ) < (p : ℝ) ^ ε := by
