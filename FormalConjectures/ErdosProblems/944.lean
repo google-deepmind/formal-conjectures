@@ -78,6 +78,10 @@ Lattanzio [La02] proved there exist $k$-critical graphs without critical edges f
 $k - 1$ is not prime.
 
 [La02] Lattanzio, John J., A note on a conjecture of {D}irac. Discrete Math. (2002), 323--330
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/erdos-944-dirac-composite-critical-lean` (commit `e78e8c9`).
 -/
 @[category research solved, AMS 11]
 theorem erdos_944.variants.dirac_conjecture.k_sub_one_not_prime (k : ℕ) (hk : 4 ≤ k)
