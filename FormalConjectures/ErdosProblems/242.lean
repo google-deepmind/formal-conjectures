@@ -22,6 +22,7 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/242](https://www.erdosproblems.com/242)
+- [Wikipedia - Erdős–Straus conjecture](https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93Straus_conjecture)
 - [Si56] Sierpiński, W., Sur les décompositions de nombres rationnels en fractions primaires.
   Mathesis (1956), 16--32.
 - [Mo69] Mordell, L. J., Diophantine equations. Pure and Applied Mathematics 30,
@@ -39,6 +40,10 @@ namespace Erdos242
 /--
 For every $n>2$ there exist distinct integers $1 ≤ x < y < z$
 such that $\frac 4 n = \frac 1 x + \frac 1 y + \frac 1 z$.
+For $n \ge 3$, this is equivalent to the Erdős–Straus conjecture, which asks for positive
+integers $x, y, z$ satisfying the same equation without requiring them to be distinct; see
+[Wikipedia](https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93Straus_conjecture#Distinct_unit_fractions).
+For $n = 2$, the unrestricted equation has the solution $(x, y, z) = (1, 2, 2)$.
 -/
 @[category research open, AMS 11]
 theorem erdos_242 (n : ℕ) (hn : 2 < n) :
