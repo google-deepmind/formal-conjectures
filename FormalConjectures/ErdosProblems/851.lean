@@ -45,7 +45,6 @@ The set of integers of the form `2^k+p` (where `p` is prime) has positive lower 
 theorem erdos_851.variants.romanoff : 0 < Set.lowerDensity twoPowAddPrimeSet := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Let $\epsilon > 0$. Is there some $r \ll_\epsilon 1$ such that the density of integers of the
 form $2^k+n$, where $k \geq 0$ and $n$ has at most $r$ prime divisors, is at least $1-\epsilon$?
@@ -53,7 +52,9 @@ form $2^k+n$, where $k \geq 0$ and $n$ has at most $r$ prime divisors, is at lea
 This was proved affirmatively by Price and GPT-5.2 Pro [Pr26].
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos851.lean#L37"]
+  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos851.lean#L37",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000114"]
 theorem erdos_851 (ε : ℝ) (hε : ε ∈ Set.Ioo 0 1) : ∃ r,
     1 - ε ≤ (TwoPowAddSet r).lowerDensity := by
   sorry
