@@ -204,10 +204,13 @@ public import FormalConjecturesForMathlib.Geometry.«2d»
 public import FormalConjecturesForMathlib.Geometry.«3d»
 public import FormalConjecturesForMathlib.GroupTheory.DerivedLength
 public import FormalConjecturesForMathlib.GroupTheory.ElementOrders
+public import FormalConjecturesForMathlib.GroupTheory.Frobenius
 public import FormalConjecturesForMathlib.GroupTheory.GroupAction.InvolutionFixedPoints
 public import FormalConjecturesForMathlib.GroupTheory.GroupAction.MovedPoints
 public import FormalConjecturesForMathlib.GroupTheory.GroupAction.OrbitCounts
 public import FormalConjecturesForMathlib.GroupTheory.GroupAction.TransitivityDegree
+public import FormalConjecturesForMathlib.GroupTheory.Hypercentral
+public import FormalConjecturesForMathlib.GroupTheory.LocallyFinite
 public import FormalConjecturesForMathlib.GroupTheory.PrimeDivisors
 public import FormalConjecturesForMathlib.GroupTheory.RationalClasses
 public import FormalConjecturesForMathlib.GroupTheory.SubgroupCounts
