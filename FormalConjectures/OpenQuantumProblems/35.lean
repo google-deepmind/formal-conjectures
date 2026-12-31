@@ -776,7 +776,12 @@ theorem ame_4_6_exists : ExistsAME 4 6 := by
 /-- An $\mathrm{AME}(4,d)$ state exists for every odd local dimension $d$. A witness is the
 uniform superposition over the code $\{(s, t, s+t, s+2t) : s, t \in \mathbb{Z}/d\}$, i.e. the pair
 of orthogonal Latin squares $s + t$ and $s + 2t$, which is an MDS code because $2$ is invertible
-modulo an odd $d$; see Goyeneche et al. (2015). The case $d = 3$ is `ame_4_3_exists`. -/
+modulo an odd $d$; see Goyeneche et al. (2015). The case $d = 3$ is `ame_4_3_exists`.
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/oqp-35-ame-four-odd-lean`
+(commit `f51703329fab5b05bf8a9532cd2fed329128e71c`). -/
 @[category research solved, AMS 5 15 81 94]
 theorem ame_4_exists_of_odd {d : ℕ} (hodd : Odd d) : ExistsAME 4 d := by
   sorry
