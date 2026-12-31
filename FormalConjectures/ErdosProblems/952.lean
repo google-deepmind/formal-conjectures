@@ -25,6 +25,8 @@ public import FormalConjecturesUtil
 - [Wikipedia](https://wikipedia.org/wiki/Gaussian_moat)
 - [OAI26a] OpenAI, *Bounded-Step Walks on Gaussian Primes*. OpenAI Math Release preprint (2026).
   https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Bounded-Step-Walks-on-Gaussian-Primes-September-26-2026/paper.pdf
+- [KK26] K. Kitamura, *Erdős 952: binary form moat classification*.
+  https://github.com/KitaKen1/erdos-952-binary-form-moat-classification (2026).
 -/
 
 @[expose] public section
@@ -46,6 +48,27 @@ theorem erdos_952 :
   ¬ ∃ (x : ℕ → GaussianInt) (C : ℤ),
     Function.Injective x ∧
       ∀ n, Prime (x n) ∧ (x (n + 1) - x n).norm < C := by
+  sorry
+
+/--
+Is there an integer $C$ such that for every $N$ there are distinct Gaussian primes
+$x_0, \ldots, x_N$ with $(x_{n+1} - x_n).\mathrm{norm} < C$ for all $n < N$, where
+$(a + bi).\mathrm{norm} = a^2 + b^2$?
+
+The answer is no. This is a finite form of `erdos_952`: the first $N + 1$ terms of an infinite
+sequence of distinct Gaussian primes with $\lvert x_{n+1} - x_n\rvert \ll 1$ have this property
+for every $N$.
+
+OpenAI [OAI26a, Theorem 1.1] proved the stronger statement that for every finite real $D$
+there is $B_D$ such that every connected component of the graph on the Gaussian primes, with
+an edge between distinct $z$ and $w$ when $\lvert z - w\rvert \le D$, has at most $B_D$
+vertices. A Lean 4 proof of this variant is in [KK26].
+-/
+@[category research solved, question, AMS 11]
+theorem erdos_952.variants.openai :
+    ¬ ∃ C : ℤ, ∀ N : ℕ, ∃ x : ℕ → GaussianInt,
+      Function.Injective x ∧
+        ∀ n ≤ N, Prime (x n) ∧ (n < N → (x (n + 1) - x n).norm < C) := by
   sorry
 
 end Erdos952
