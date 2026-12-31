@@ -148,7 +148,10 @@ theorem erdos_265.variants.kovac_tao :
   sorry
 
 /-- A folklore result states that $\sum 1/a_n$ is irrational whenever
-$a_n^{1/2^n}\to\infty$. -/
+$a_n^{1/2^n}\to\infty$.
+
+A standalone pure-Mathlib Lean 4 proof (zero external hypotheses) is verified in
+`https://github.com/Magicalliuning/erdos-265-folklore-irrational-lean` (commit `106f6a6`). -/
 @[category research solved, AMS 11]
 theorem erdos_265.variants.folklore_irrational (a : ℕ → ℕ) (ha : StrictMono a)
     (h₀ : 1 ≤ a 0)
@@ -157,7 +160,10 @@ theorem erdos_265.variants.folklore_irrational (a : ℕ → ℕ) (ha : StrictMon
   sorry
 
 /-- Such a sequence cannot satisfy $a_n^{1/2^n}\to\infty$, by the folklore irrationality
-criterion. -/
+criterion.
+
+A standalone pure-Mathlib Lean 4 proof (zero external hypotheses) is verified in
+`https://github.com/Magicalliuning/erdos-265-folklore-irrational-lean` (commit `106f6a6`). -/
 @[category research solved, AMS 11]
 theorem erdos_265.variants.folklore_upper_bound (a : ℕ → ℕ)
     (hg : Tendsto (fun n : ℕ ↦ (a n : ℝ) ^ (1 / (2 ^ n : ℝ))) atTop atTop) :
