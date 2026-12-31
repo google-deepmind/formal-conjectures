@@ -205,7 +205,7 @@ def problems : List Name := [
   decl_name% Erdos332.erdos_332,
   decl_name% Green14.W_3_37_lower,
   decl_name% EulerBrick.cuboidThree,
-  decl_name% Erdos269.erdos_269.variants.rational,
+  decl_name% Erdos269.erdos_269.variants.irrational,
   decl_name% Arxiv.«1601.03081».crystals_components_unique,
   decl_name% Erdos123.erdos_123.variants.powers_2_3_5_snug,
   decl_name% SumOfThreeCubes.isSumOfThreeCubes_iff_mod_9,
