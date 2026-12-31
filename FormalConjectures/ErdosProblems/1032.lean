@@ -34,6 +34,9 @@ public import FormalConjecturesUtil
 - [Ma15] Markström, K. (ed.), *Problem collection from the IML programme: Graphs, Hypergraphs,
   and Computing*. [arXiv:1511.00270](https://arxiv.org/abs/1511.00270) (2015). Problem 5.1
   (M. Simonovits).
+- [Ya26] Yang, E., *Sparse certificates for non-three-colorability and the minimum degree
+  of critical graphs* (2026).
+  [Paper](https://github.com/ethn-y/erdos-1032/blob/a48545dbd9a88fc9f4147030fd3b69903e4e67ec/paper/Erdos-1032-Sparse-Coloring-Certificates.pdf).
 
 See also [erdosproblems.com/917](https://www.erdosproblems.com/917) and
 [erdosproblems.com/944](https://www.erdosproblems.com/944).
@@ -66,10 +69,14 @@ degree $\gg n$?
 
 This is a question of Erdős [Er93, p. 341] (see also [Va99, 3.60]). We read $\gg n$ as
 $\geq cn$ for a fixed constant $c > 0$.
+
+The answer is no. Yang [Ya26, Theorem 1.1] proved that for every $c > 0$ and all sufficiently
+large $n$, every $4$-chromatic critical graph on $n$ vertices has minimum degree less than $cn$.
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000195"]
 theorem erdos_1032 :
-    ∃ c : ℝ, 0 < c ∧ ∃ᶠ n : ℕ in atTop,
+    ¬ ∃ c : ℝ, 0 < c ∧ ∃ᶠ n : ℕ in atTop,
       ∃ G : SimpleGraph (Fin n), IsKCritical G 4 ∧ c * (n : ℝ) ≤ (G.minDegree : ℝ) := by
   sorry
 
