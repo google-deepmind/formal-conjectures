@@ -136,6 +136,10 @@ theorem erdos_675.parts.iii :
 /--
 Elementary sieve theory implies that the set of squarefree numbers has the translation property
 (as remarked on erdosproblems.com).
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/erdos-675-squarefree-translation-lean` (commit `36e5966`).
 -/
 @[category research solved, AMS 11]
 theorem erdos_675.variants.squarefree : HasTranslationProperty {m : ℕ | Squarefree m} := by
