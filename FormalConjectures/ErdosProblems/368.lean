@@ -68,7 +68,9 @@ For every $\delta>0$, there are infinitely many $n$ with $F(n)\leq n^\delta$.
 This follows from Schinzel's [Sc67b] observation that, for infinitely many $n$,
 $F(n)\leq n^{O(1/\log\log\log n)}$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000087"]
 theorem erdos_368.variants.subpower :
     ∀ δ : ℝ, 0 < δ → ∃ᶠ n : ℕ in atTop, (F n : ℝ) ≤ (n : ℝ) ^ δ := by
   sorry

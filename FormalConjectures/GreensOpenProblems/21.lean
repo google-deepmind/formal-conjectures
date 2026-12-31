@@ -71,19 +71,21 @@ the least number of colours required in order to colour $\mathbb{N}$ so that the
 monochromatic solution to $a_1x_1 + \cdots + a_kx_k = 0$. Is $c(a_1, \dots, a_k)$ bounded in
 terms of $k$ only?
 
-This problem, which is known as Rado's boundedness conjecture, dates back to 1933 [Ra33]. It is
-open for all $k \geq 4$.
+Rado's boundedness conjecture dates back to 1933 [Ra33]. The answer is negative.
+Even for $k = 32$, the least number of colours is unbounded as the coefficients vary.
 -/
-@[category research open, question, AMS 5 11]
-theorem green_21 : ∃ B : ℕ → ℕ, ∀ (k : ℕ) (a : Fin k → ℤ),
-    ¬ RadoCondition a → minColours a ≤ B k := by
+@[category research solved, question, AMS 5 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000057&version=1"]
+theorem green_21 : ¬ (∃ B : ℕ → ℕ, ∀ (k : ℕ) (a : Fin k → ℤ),
+    ¬ RadoCondition a → minColours a ≤ B k) := by
   sorry
 
 /--
 The answer was shown to be affirmative for $k = 3$ by Fox and Kleitman [FoKl06], who showed that
 $c(a_1, a_2, a_3) \leq 24$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000031&version=1"]
 theorem green_21.variants.fox_kleitman (a : Fin 3 → ℤ) (ha : ¬ RadoCondition a) :
     minColours a ≤ 24 := by
   sorry
@@ -101,6 +103,28 @@ the values form a non-empty set of naturals bounded above by $24$.
 theorem green_21.variants.fox_kleitman_sharp :
     IsGreatest {c | ∃ a : Fin 3 → ℤ, ¬ RadoCondition a ∧ minColours a = c}
       green_21.variants.fox_kleitman_sharp.answer := by
+  sorry
+
+/--
+Every homogeneous three-variable equation $a_1 x_1 + a_2 x_2 + a_3 x_3 = 0$ failing Rado's
+condition satisfies $c(a_1, a_2, a_3) \leq 12$, halving the $24$-colour bound of [FoKl06] in
+`green_21.variants.fox_kleitman`.
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000044&version=1"]
+theorem green_21.variants.twelve_colours (a : Fin 3 → ℤ) (ha : ¬ RadoCondition a) :
+    minColours a ≤ 12 := by
+  sorry
+
+/--
+The equation $x_1 + 14 x_2 - 2 x_3 = 0$ fails Rado's condition and satisfies
+$c(1, 14, -2) \geq 5$. Together with `green_21.variants.twelve_colours`, this narrows the
+sharp constant `green_21.variants.fox_kleitman_sharp.answer` to $[5, 12]$.
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000044&version=1"]
+theorem green_21.variants.lower_bound_five :
+    ¬ RadoCondition ![(1 : ℤ), 14, -2] ∧ 5 ≤ minColours ![(1 : ℤ), 14, -2] := by
   sorry
 
 /--
@@ -147,11 +171,12 @@ $a_1x_1 + \cdots + a_kx_k = 0$ satisfy $x_i \equiv 0 \pmod{2^{r-d}}$ for all $i 
 Milićević remarks that, if true, this would imply the Rado boundedness conjecture by a
 compactness argument.
 -/
-@[category research open, AMS 5 11]
-theorem green_21.variants.milicevic : ∀ k : ℕ, ∃ K : ℕ, ∀ r : ℕ, 0 < r →
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000030&version=1"]
+theorem green_21.variants.milicevic : ¬ (∀ k : ℕ, ∃ K : ℕ, ∀ r : ℕ, 0 < r →
     ∀ a : Fin k → ZMod (2 ^ r), ∃ col : ZMod (2 ^ r) → Fin K,
       ∀ x : Fin k → ZMod (2 ^ r), (∀ i j, col (x i) = col (x j)) →
-        ∑ i, a i * x i = 0 → ∀ i, 2 ^ (r - maxDepth a) ∣ (x i).val := by
+        ∑ i, a i * x i = 0 → ∀ i, 2 ^ (r - maxDepth a) ∣ (x i).val) := by
   sorry
 
 /--
@@ -173,9 +198,8 @@ theorem ne_zero_of_not_radoCondition {k : ℕ} {a : Fin k → ℤ} (ha : ¬ Rado
 
 /--
 In the degenerate case $k = 0$ the equation reads $0 = 0$, so the empty tuple is a monochromatic
-solution for every colouring and `minColours` takes its junk value `0`. The bound asserted by
-`green_21` is therefore vacuously satisfied at $k = 0$, and the content of the problem is
-unaffected.
+solution for every colouring and `minColours` takes its junk value `0`. Thus $k = 0$ satisfies
+any proposed bound and cannot give a counterexample to Rado's boundedness conjecture.
 -/
 @[category test, AMS 5 11]
 theorem minColours_eq_zero (a : Fin 0 → ℤ) : minColours a = 0 := by

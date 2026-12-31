@@ -49,7 +49,9 @@ where `b(G)` is the size of a largest induced bipartite subgraph,
 number of the open neighbourhood of `v`, and `dist_even(v)` is the number of
 vertices at even distance from `v`.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000051"]
 theorem conjecture24 :
     ¬ ∀ {α : Type*} [Fintype α] [DecidableEq α] [Nontrivial α],
       ∀ (G : SimpleGraph α) (_ : G.Connected),

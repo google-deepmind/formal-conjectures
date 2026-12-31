@@ -68,7 +68,8 @@ vertices of the triangle. The fact that every graph with $>n^2/4$ edges contains
 $n/6$ shows that
 $$(1/6-o(1))n \leq h(n).$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem erdos_1034.variants.lower_bound (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ (n : ℕ) in atTop, ∀ G : SimpleGraph (Fin n),
       (n : ℝ) ^ 2 / 4 < (G.edgeSet.ncard : ℝ) →
@@ -82,7 +83,8 @@ every triangle has at most $(2-(5/2)^{1/2}+o(1))n$ vertices adjacent to at least
 vertices shows that, for the threshold $h(n)$ of `erdos_1034.variants.lower_bound`,
 $$h(n) \leq (2-(5/2)^{1/2}+o(1))n.$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem erdos_1034.variants.upper_bound (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ (n : ℕ) in atTop, ∃ G : SimpleGraph (Fin n),
       (n : ℝ) ^ 2 / 4 < (G.edgeSet.ncard : ℝ) ∧
@@ -97,7 +99,8 @@ constructing a graph with $n$ vertices, $>n^2/4$ edges, and no $K_4$, in which e
 at most $(2\sqrt{3}-3+o(1))n$ vertices adjacent to at least two of its vertices (note that
 $2\sqrt{3}-3\approx 0.464$).
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem erdos_1034.variants.k4_free (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ (n : ℕ) in atTop, ∃ G : SimpleGraph (Fin n), G.CliqueFree 4 ∧
       (n : ℝ) ^ 2 / 4 < (G.edgeSet.ncard : ℝ) ∧

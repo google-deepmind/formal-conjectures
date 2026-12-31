@@ -65,4 +65,25 @@ Starting at any $n$ and iterating the map $n \mapsto a(n)$, we will always reach
 theorem conjecture (n : ℕ) : ∃ k : ℕ, (a^[k]) n = 0 := by
   sorry
 
+/-- A positive power of a prime maps to a power of two. -/
+@[category API, AMS 11]
+theorem a_prime_pow {p k : ℕ} (hp : p.Prime) (hk : k ≠ 0) :
+    a (p ^ k) = 2 ^ (Nat.primeCounting p - 1) := by
+  simp [a, hp.factorization_pow, hk]
+
+/-- The trajectory from a prime power reaches zero within three steps. -/
+@[category textbook, AMS 11]
+theorem conjecture.variants.prime_pow {p k : ℕ} (hp : p.Prime) :
+    (a^[3]) (p ^ k) = 0 := by
+  change a (a (a (p ^ k))) = 0
+  by_cases hk : k = 0
+  · rw [hk, pow_zero]
+    decide +kernel
+  rw [a_prime_pow hp hk]
+  by_cases he : Nat.primeCounting p - 1 = 0
+  · rw [he, pow_zero]
+    decide +kernel
+  · rw [a_prime_pow Nat.prime_two he]
+    decide +kernel
+
 end OeisA87207

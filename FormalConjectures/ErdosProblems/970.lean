@@ -28,6 +28,8 @@ public import FormalConjecturesUtil
 - [OAI26a] OpenAI, *A quadratic bound for Jacobsthal's function*. OpenAI Math Release preprint
   (2026).
   https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf
+- [Ban26] Rahil Banthia, *A logarithmic gain for unrestricted prime coverings* (2026).
+  https://github.com/anotb/erdos-687-log-gain/releases/tag/v0.2.1
 -/
 
 @[expose] public section
@@ -70,6 +72,16 @@ The stronger bound $$h(k) \ll \frac{k^2}{(\log\log 3k)^2}$$ proved in [OAI26a].
 theorem erdos_970.variants.iterated_log :
     ∃ C > (0 : ℝ), ∀ k : ℕ, 0 < k →
       (jacobsthalFunction k : ℝ) ≤ C * k ^ 2 / (Real.log (Real.log (3 * k))) ^ 2 := by
+  sorry
+
+/--
+The bound $$h(k) \ll \frac{k^2}{(\log k)^{1/8}}$$ proved in [Ban26].
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000091"]
+theorem erdos_970.variants.logarithmic_gain :
+    (fun k : ℕ ↦ (jacobsthalFunction k : ℝ)) =O[Filter.atTop]
+      (fun k : ℕ ↦ (k : ℝ) ^ 2 / (Real.log k) ^ (1 / 8 : ℝ)) := by
   sorry
 
 end Erdos970

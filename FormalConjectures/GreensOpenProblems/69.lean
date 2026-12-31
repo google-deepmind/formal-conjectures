@@ -26,6 +26,8 @@ public import FormalConjecturesUtil
   revisited*. (2013). [arXiv:1302.5777](https://arxiv.org/abs/1302.5777)
 - [GT13] Green, B. and Tao, T., *On sets defining few ordinary lines*. Discrete Comput. Geom. 50
   (2013), 409--468. [arXiv:1208.4714](https://arxiv.org/abs/1208.4714)
+- [Sa26] Sarkar, S. (Neel), *Collinear triples, cubic curves, and long lines*.
+  [arXiv:2612.21250](https://arxiv.org/abs/2612.21250) (2026).
 -/
 
 @[expose] public section
@@ -82,8 +84,15 @@ of any nonzero real polynomial of degree at most $3$ (`OnCubic`), reducible ones
 constant $c$ depends only on $k$ and $\delta$. Small $n$ are harmless, since any $9$ points lie on
 a cubic curve. [Gr24] notes that very little is known, except when $\delta = 1 - O(1/n)$, where the
 statement follows from the main results of [GT13].
+
+The preprint [Sa26, Corollary 1.2] reports an affirmative answer with the same ordered-pair
+convention.
+
+The answer is yes: Gruder gave a Lean proof, registered as
+[PALOMAR-2026-12-16-000042](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000042).
 -/
-@[category research open, question, AMS 5 14 52]
+@[category research solved, question, AMS 5 14 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000042"]
 theorem green_69 :
     ∀ k : ℕ, ∀ δ : ℝ, 0 < δ → ∃ c : ℝ, 0 < c ∧ ∀ A : Finset (ℝ × ℝ), AtMostOnLine k A →
       δ * (#A : ℝ) ^ 2 ≤ numPairsWithThird A → ∃ S ⊆ A, c * #A ≤ #S ∧ OnCubic S := by

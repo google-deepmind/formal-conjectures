@@ -99,14 +99,37 @@ theorem erdos_10.variants.grechuk_example :
     1117175146 ∉ sumPrimeAndTwoPows 3 := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 There are infinitely many even integers not the sum of a prime and $2$ powers of $2$
 -/
-@[category research solved, AMS 5 11, formal_proof using lean4 at "https://github.com/anatoliiohorodnyk/lean-fc-proofs/blob/5da9642575b26c2c816a49bcb56b33fed5456619/Proofs/T_Erdos10_erdos_10_variants_two_pows.lean#L340"]
+@[category research solved, AMS 5 11]
 theorem erdos_10.variants.two_pows :
     Set.Infinite <| {n : ℕ | Even n} \ sumPrimeAndTwoPows 2 := by
-  sorry
+  let m : ℕ := 32 * 5592405 * 257
+  let r : ℕ := 7199462048
+  let a (i : Fin 54) : ℕ := if i = 53 then 0 else 2 ^ i.val
+  have cert : ∀ i, (∃ j, a i * 2 ≡ a j [MOD m]) ∧ ∀ j, ∃ d ∈ ({2, 3, 5, 7, 13, 17, 241, 257} : Finset ℕ),
+      1 < d ∧ d ∣ m ∧ r ≡ a i + a j [MOD d] ∧ ¬ (d + (a i + a j) ≡ r [MOD m]) := by
+    dsimp only [a, m, r]; intro i; fin_cases i <;> decide +kernel
+  let f : ℕ → Fin 54 := Nat.rec 0 fun _ i => (cert i).1.choose
+  have power : ∀ k : ℕ, 2 ^ k ≡ a (f k) [MOD m] :=
+    Nat.rec (by rfl) fun k h => (h.mul (Nat.ModEq.refl 2)).trans (cert (f k)).1.choose_spec
+  intro hf; obtain ⟨b, hb⟩ := hf.bddAbove
+  refine (show ¬ m * b + r ≤ b by norm_num [m, r]; omega) (hb ⟨⟨m / 2 * b + r / 2, ?_⟩, ?_⟩)
+  · norm_num [m, r]; omega
+  rintro ⟨p, s, hp, hc, he⟩
+  obtain ⟨i, j, hs⟩ : ∃ i j, (s.map (2 ^ ·)).sum ≡ a i + a j [MOD m] := by
+    rcases s with ⟨_ | ⟨x, _ | ⟨y, _ | ⟨_, t⟩⟩⟩⟩
+    · exact ⟨53, 53, rfl⟩
+    · exact ⟨f x, 53, by simpa [a] using power x⟩
+    · exact ⟨f x, f y, by simpa using (power x).add (power y)⟩
+    · change t.length + 3 ≤ 2 at hc; omega
+  have h : p + (a i + a j) ≡ r [MOD m] := ((Nat.ModEq.refl p).add hs.symm).trans (by
+    rw [he]; change (m * b + r) % m = r % m; rw [Nat.add_mod]; simp)
+  obtain ⟨d, _, hd, hm, hr, hn⟩ := (cert i).2 j
+  have hdvd : d ∣ p := by
+    simpa using (Nat.modEq_iff_dvd' (Nat.le_add_left _ _)).mp ((h.of_dvd hm).trans hr).symm
+  exact hn (by rwa [((Nat.dvd_prime hp).mp hdvd).resolve_left (ne_of_gt hd)])
 
 set_option linter.style.formal_proof_palomar false in
 /--
