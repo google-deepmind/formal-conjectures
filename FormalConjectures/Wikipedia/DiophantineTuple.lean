@@ -224,7 +224,57 @@ $d$ such that $\{1, 3, 8, d\}$ is a Diophantine tuple. Together with a finite ch
 $d < 8$, this shows that no integral Diophantine tuple properly extends $\{1, 3, 8, 120\}$.
 -/
 @[category research solved, AMS 11]
-theorem hasUniqueExtension_of_1_3_8 : HasUniqueExtension 1 3 8 := by sorry
+theorem hasUniqueExtension_of_1_3_8 : HasUniqueExtension 1 3 8 := by -- Pell and Jacobi descent.
+  norm_num [HasUniqueExtension, IsDiophantineTuple, regularExtension]
+  intro d _ X Y Z _ _ _ hd
+  rcases X (by omega), Y (by omega), Z (by omega) with ⟨⟨x, hx⟩, ⟨y, hy⟩, ⟨z, hz⟩⟩
+  let v := @Pell.xn 2 (by decide)
+  obtain ⟨n, hn, -⟩ := @Pell.eq_pell 2 (by decide) (3*d + 2) (x*y) (Nat.sub_eq_of_eq_add (by grind))
+  have hZ : 3 * z * z + 13 = 8 * v n := by grind
+  let P (l p : ℕ) := v l ≡ 1 [MOD p] ∧ @Pell.yn 2 (by decide) l ≡ 0 [MOD p]
+  have cycP {l p} (h : P l p) : Function.Periodic (fun i => v i % p) l := fun i => by
+    simp only [v, Pell.xn_add _ i l]
+    exact ((h.1.mul_left _).add (h.2.mul_left _)).trans (by simp [Nat.ModEq])
+  have sieve : ∀ i : Fin 240, (∃ j ∈ [1, 5], j ≤ 5 ∧ (v j = 2 ∨ v j = 362) ∧
+      (i.val % 120 = j ∨ i.val % 120 + j = 120)) ∨ ∃ p ∈ [3, 11, 29, 61, 79, 193], 0 < p ∧ P 240 p ∧
+      ∀ w : Fin p, (3 * w.val * w.val + 13) % p ≠ 8 * v i % p := by decide +kernel
+  obtain ⟨p, -, hp, hu, hw⟩ | ⟨j, hj, h5, hv, hr⟩ := (sieve (Fin.ofNat 240 n)).symm
+  · have u := Nat.mod_modEq z p
+    exact (hw ⟨z % p, Nat.mod_lt _ hp⟩ ((((u.mul_left 3).mul u).add_right 13).trans
+      (hZ.symm ▸ (Nat.ModEq.mul_left 8 ((cycP hu).map_mod_nat n)).symm))).elim
+  have hrel : n = 120*((n + 60)/120) + j ∨ n + j = 120*((n + 60)/120) := by grind [Fin.val_ofNat]
+  by_cases hq : (n + 60) / 120 = 0
+  · grind
+  obtain ⟨k, _, ⟨r, rfl⟩, he⟩ := Nat.exists_eq_two_pow_mul_odd hq
+  let A (i : ℕ) := -(24 * (v i : ℤ) + 39)
+  let R (i : ℕ) := if i = 1 then [217] else
+    [277, 2365, 4957, 7549, 13957, 15289, 15889, 18649, 20725, 20893, 22417, 29713, 30613, 34657]
+  have good : ∀ i ∈ [1, 5], ∀ l ∈ R i, jacobiSym (A i) l = -1 := by
+    norm_num [R, show A 1 = -87 by decide, show A 5 = -8727 by decide]
+  have cert : ∀ i ∈ [1, 5], ∀ l : Fin 48, ∃ t ∈ [1, 3, 5, 15], i ≤ 8 * t ∧
+      (∃ b : Fin 8, 15 = t * (2 * b.val + 1)) ∧ P 5820 (4 * (A i).natAbs) ∧
+      (v (4 * t * 2^l.val % 5820) % (4 * (A i).natAbs)) ∈ R i := by decide +kernel
+  obtain ⟨t, -, ht, ⟨b, hb⟩, hu, hr'⟩ := cert j hj (Fin.ofNat 48 k)
+  let m := 4 * t * 2^k
+  have cyc : Function.Periodic (fun i : ℕ => 4 * t * 2^i % 5820) 48 := fun i => by
+    simp only [pow_add, ← mul_assoc, mul_right_comm _ (2^i), mul_right_comm 4 t (2^48)]
+    exact ((show 4 * 2^48 ≡ 4 [MOD 5820] by decide).mul_right t).mul_right _
+  rw [Fin.val_ofNat, cyc.map_mod_nat, (cycP hu).map_mod_nat] at hr'
+  have h : 1 = v m%2 := by simpa [v, m, Nat.mul_mod] using (cycP (by decide : P 2 2)).map_mod_nat m
+  have H := (jacobiSym.mod_right _ (Nat.odd_iff.mpr h.symm)).trans (good j hj _ hr')
+  have le : j ≤ 2 * m := by nlinarith [show 4*t ≤ m from Nat.le_mul_of_pos_right _ (by positivity)]
+  let T := 2 * b.val * r + b.val + r
+  rw [he, show 120 * (2^k * (2 * r + 1)) = 2 * m + T * (4 * m) by grind only] at hrel
+  have per : Function.Periodic (fun i => v i % v m) (4 * m) :=
+    fun i => (add_comm i (4 * m)).symm ▸ Pell.xn_modEq_x4n_add (by decide) m i
+  obtain ⟨i, hi, hi'⟩ : ∃ i, n = i + T * (4 * m) ∧ v i + v j ≡ 0 [MOD v m] :=
+    hrel.elim (fun _ => ⟨2 * m + j, by omega, Pell.xn_modEq_x2n_add (by decide) m j⟩)
+      (fun _ => ⟨2 * m - j, by omega, Pell.xn_modEq_x2n_sub (by decide) le⟩)
+  have hs : v n + v j ≡ 0 [MOD v m] := hi.symm ▸ (Nat.ModEq.add_right _ (per.nat_mul T i)).trans hi'
+  refine (ZMod.nonsquare_of_jacobiSym_eq_neg_one H ⟨(3 * z : ZMod (v m)), ?_⟩).elim
+  have h1 := (ZMod.natCast_eq_natCast_iff _ _ _).mpr (hs.mul_left 8)
+  simp [mul_add, ← hZ, A] at h1 ⊢
+  linear_combination -3 * h1
 
 /-
 Theorems and conjectures about the rational case
