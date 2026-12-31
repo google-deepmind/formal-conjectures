@@ -91,13 +91,17 @@ theorem exists_k_best_possible : ∃ n > (0 : ℕ), ∀ (k : ℕ),
   have hk10' : k < 10 := by exact_mod_cast hk10
   interval_cases k <;> norm_num
 
-/-- Ordowski's conjecture: $a(n) = O(\log(n)\log(\log(n)))$. -/
-@[category research open, AMS 11]
-theorem a_isBigO : (fun n ↦ (a n : ℝ)) =O[atTop] (fun n ↦ Real.log n * Real.log (Real.log n)) := by
+/-- Ordowski's conjecture: $a(n) = O(\log(n)\log(\log(n)))$.
+
+This bound is false; see the [unboundedness argument and exact-type verification](https://github.com/AItoBit/OEIS-enunciados-abiertos/blob/main/research/2026-12-16-pilot-01.md), using OpenAI's long-prime-gap covering results. -/
+@[category research solved, AMS 11]
+theorem a_isBigO : ¬ ((fun n ↦ (a n : ℝ)) =O[atTop] (fun n ↦ Real.log n * Real.log (Real.log n))) := by
   sorry
 
-/-- Greathouse's counter-conjecture to `a_isBigO`: $a(n) / (\log n \log \log n)$ is unbounded. -/
-@[category research open, AMS 11]
+/-- Greathouse's counter-conjecture to the proposed big-O bound: $a(n) / (\log n \log \log n)$ is unbounded.
+
+See the [argument and exact-type verification](https://github.com/AItoBit/OEIS-enunciados-abiertos/blob/main/research/2026-12-16-pilot-01.md), using OpenAI's long-prime-gap covering results. -/
+@[category research solved, AMS 11]
 theorem a_unbounded : ¬BddAbove (Set.range fun n ↦ a n / (Real.log n * Real.log (Real.log n))) := by
   sorry
 
