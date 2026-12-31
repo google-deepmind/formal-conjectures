@@ -40,9 +40,9 @@ $\geq f(k)$ then $G$ contains a triangle-free subgraph with chromatic number $\g
 This is true, as shown by Rödl [Ro77].
 -/
 @[category research solved, question, AMS 5, formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos923.lean"]
-theorem erdos_923 : ∀ (V : Type*) (n : ℕ),
-    ∃ k : ℕ, ∀ G : SimpleGraph V, k ≤ G.chromaticNumber →
-    ∃ H ≤ G, n ≤ H.chromaticNumber ∧ H.CliqueFree 3 := by
+theorem erdos_923 : ∀ k : ℕ, ∃ f : ℕ,
+    ∀ (V : Type*) (G : SimpleGraph V), f ≤ G.chromaticNumber →
+    ∃ H ≤ G, k ≤ H.chromaticNumber ∧ H.CliqueFree 3 := by
   sorry
 
 end Erdos923
