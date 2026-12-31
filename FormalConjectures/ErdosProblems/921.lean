@@ -27,6 +27,7 @@ public import FormalConjecturesUtil
 - [Ga63] Gallai, T., Kritische Graphen. I. Magyar Tud. Akad. Mat. Kutató Int. Közl. (1963), 165-192.
 - [KST84] Kierstead, H. A., Szemerédi, E. and Trotter, W. T., On coloring graphs with locally
   small chromatic number. Combinatorica (1984), 183-185.
+- [Palomar proof](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000087)
 -/
 
 @[expose] public section
@@ -52,7 +53,9 @@ has no odd cycle of length at most `m`; the two eventual statements below are th
 of this estimate.
 -/
 @[category research solved, question, AMS 5, formal_proof using lean4 at
-  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos921.lean#L39"]
+  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos921.lean#L39",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000087"]
 theorem erdos_921 :
     ∀ (k : ℕ), 4 ≤ k →
       ∃ (c₁ c₂ : ℝ), 0 < c₁ ∧ 0 < c₂ ∧
