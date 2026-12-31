@@ -72,6 +72,9 @@ ideal of pure powers `MvPolynomial.purePowersIdeal` are defined in
 - [FR12] C. A. Francisco, B. P. Richert, *Lex-plus-powers ideals*, in Syzygies and Hilbert
   functions, Lect. Notes Pure Appl. Math. 254, 113-144.
   [PDF](https://math.okstate.edu/people/chris/lpp-updated-final.pdf)
+- [OAI26] OpenAI, *Commuting Division-Coefficient Forms and the Artinian Eisenbud-Green-Harris
+  Conjecture*, OpenAI Math Release preprint (2026).
+  https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Commuting-Division-Coefficient-Forms-and-the-Artinian-Eisenbud-Green-Harris-Conjecture-September-23-2026/paper.pdf
 -/
 
 @[expose] public section
@@ -88,6 +91,12 @@ variable {n : ℕ} {k : Type*} [Field k]
 **The Eisenbud-Green-Harris conjecture.** Let $I \subseteq k[x_1, \dots, x_n]$ be a homogeneous
 ideal containing a regular sequence of forms of degrees $d_1 \le \dots \le d_c$. Then there is a
 lex ideal $L$ such that $I$ has the same Hilbert function as $L + (x_1^{d_1}, \dots, x_c^{d_c})$.
+
+The statement below allows an arbitrary field and degrees $d_i \ge 0$. A preprint of September
+2026 [OAI26, Corollary 1.3] claims the conjecture over every characteristic-zero field for a
+regular sequence of any positive length whose degrees are all at least two. That preprint is not
+refereed and carries no formal proof, so this statement stays `research open`. The claimed case
+does not cover positive characteristic, nor degrees below two.
 -/
 @[category research open, AMS 13]
 theorem eisenbud_green_harris {c : ℕ} (hc : c ≤ n) (d : Fin c → ℕ) (hd : Monotone d)

@@ -84,18 +84,6 @@ theorem erdos_23.variants.n5 :
         H ≤ G ∧ H.IsBipartite ∧ (G.edgeFinset \ H.edgeFinset).card ≤ 25 := by
   sorry
 
-open scoped Classical in
-/--
-There exists a triangle-free graph on $25$ vertices such that at least $25$ edges must be
-removed to make it bipartite.  The balanced blow-up of $C_5$ with five parts of size $5$
-witnesses this.
--/
-@[category research solved, AMS 5]
-theorem erdos_23.variants.n5_tight :
-    ∃ (G : SimpleGraph (Fin 25)), G.CliqueFree 3 ∧ ∀ (H : SimpleGraph (Fin 25)),
-        H ≤ G → H.IsBipartite → 25 ≤ (G.edgeFinset \ H.edgeFinset).card := by
-  sorry
-
 /--
 The blow-up of the 5-cycle $C_5$: replace each vertex of $C_5$ with an independent set of $n$
 vertices, and connect two vertices iff their corresponding vertices in $C_5$ are adjacent.
@@ -104,6 +92,17 @@ are adjacent iff $j = i + 1$ or $i = j + 1$ in $\mathbb{Z}/5\mathbb{Z}$.
 -/
 def blowupC5 (n : ℕ) : SimpleGraph (ZMod 5 × Fin n) :=
   SimpleGraph.fromRel fun (i, _) (j, _) => i + 1 = j ∨ j + 1 = i
+
+/-- The blow-up of $C_5$ is triangle-free: three vertices would need pairwise cyclically
+adjacent parts in $\mathbb{Z}/5\mathbb{Z}$. -/
+@[category test, AMS 5]
+theorem blowupC5_cliqueFree (n : ℕ) : (blowupC5 n).CliqueFree 3 := by
+  intro s hs
+  obtain ⟨⟨i, a⟩, ⟨j, b⟩, ⟨k, c⟩, hab, hac, hbc, -⟩ := is3Clique_iff.1 hs
+  simp only [blowupC5, fromRel_adj] at hab hac hbc
+  have key : ∀ x y z : ZMod 5, (x + 1 = y ∨ y + 1 = x) → (x + 1 = z ∨ z + 1 = x) →
+      (y + 1 = z ∨ z + 1 = y) → False := by decide
+  exact key i j k (by tauto) (by tauto) (by tauto)
 
 open scoped Classical in
 /--
@@ -117,6 +116,36 @@ theorem blowupC5_tight (n : ℕ) (_hn : 0 < n) (H : SimpleGraph (ZMod 5 × Fin n
     (hH : H ≤ blowupC5 n) (hBip : H.IsBipartite) :
     n ^ 2 ≤ ((blowupC5 n).edgeFinset \ H.edgeFinset).card := by
   sorry
+
+open scoped Classical in
+/--
+There exists a triangle-free graph on $25$ vertices such that at least $25$ edges must be
+removed to make it bipartite.  The balanced blow-up of $C_5$ with five parts of size $5$
+witnesses this, given `blowupC5_tight`.
+-/
+@[category research solved, AMS 5]
+theorem erdos_23.variants.n5_tight :
+    ∃ (G : SimpleGraph (Fin 25)), G.CliqueFree 3 ∧ ∀ (H : SimpleGraph (Fin 25)),
+        H ≤ G → H.IsBipartite → 25 ≤ (G.edgeFinset \ H.edgeFinset).card := by
+  obtain ⟨e⟩ : Nonempty (Fin 25 ≃ ZMod 5 × Fin 5) :=
+    ⟨Fintype.equivOfCardEq (by simp)⟩
+  refine ⟨(blowupC5 5).comap e,
+    (blowupC5_cliqueFree 5).comap ⟨(SimpleGraph.Iso.comap e _).toEmbedding.toCopy⟩,
+    fun H hle hH => ?_⟩
+  obtain ⟨C⟩ := hH
+  -- `H'` is the image of `H` in the blow-up; it is bipartite and lies inside the blow-up.
+  let H' : SimpleGraph (ZMod 5 × Fin 5) := H.comap e.symm
+  have hle' : H' ≤ blowupC5 5 := fun a b hab => by simpa using hle hab
+  have hbip : H'.IsBipartite := ⟨Coloring.mk (fun a => C (e.symm a)) fun hab => C.valid hab⟩
+  refine ((by norm_num : (25 : ℕ) = 5 ^ 2).trans_le
+    (blowupC5_tight 5 (by norm_num) H' hle' hbip)).trans ?_
+  refine Finset.card_le_card_of_injOn (Sym2.map e.symm) ?_
+    (Sym2.map.injective e.symm.injective).injOn
+  intro s hs
+  induction s using Sym2.ind with
+  | _ a b =>
+    simp only [Finset.coe_sdiff, Set.mem_sdiff, Finset.mem_coe, mem_edgeFinset, mem_edgeSet] at hs ⊢
+    simpa [H', Sym2.map_mk] using hs
 
 open scoped Classical in
 /--

@@ -31,6 +31,11 @@ public import FormalConjecturesUtil
   *J. Graph Theory* 68, pp. 125--128.
 * [FR94] Fan, G. and Raspaud, A. (1994). "Fulkerson's conjecture and circuit covers."
   *J. Combin. Theory Ser. B* 61, pp. 133--138.
+* [MS05] Máčajová, E. and Škoviera, M. (2005). "Fano colourings of cubic graphs and the
+  Fulkerson conjecture." *Theoret. Comput. Sci.* 349, pp. 112--120.
+* [FV10] Fouquet, J.-L. and Vanherpe, J.-M. (2010). "Mácajová and Škoviera conjecture on cubic
+  graphs." *Discuss. Math. Graph Theory* 30(2). [arXiv:0809.4839](https://arxiv.org/abs/0809.4839)
+* [OPG] [Open Problem Garden: The intersection of two perfect matchings](https://www.openproblemgarden.org/op/intersecting_two_perfect_matchings)
 * [Pe91] Petersen, J. (1891). "Die Theorie der regulären graphs." *Acta Math.* 15,
   pp. 193--220.
 -/
@@ -98,6 +103,40 @@ theorem berge_fulkerson_conjecture.variants.fan_raspaud :
       ∃ M : Fin 3 → G.Subgraph, (∀ i, (M i).IsPerfectMatching) ∧
         ∀ e, ¬ (e ∈ (M 0).edgeSet ∧ e ∈ (M 1).edgeSet ∧ e ∈ (M 2).edgeSet) := by
   sorry
+
+omit [Fintype V] [DecidableEq V] in
+/-- The **edge cut** of a vertex set `S` in `G`: the edges of `G` with exactly one end in `S`. -/
+def edgeCut (G : SimpleGraph V) (S : Set V) : Set (Sym2 V) :=
+  {e | e ∈ G.edgeSet ∧ ∃ u ∈ S, ∃ v ∉ S, e = s(u, v)}
+
+/--
+**The Máčajová–Škoviera conjecture (2005).**
+
+Every bridgeless cubic graph has two perfect matchings whose intersection contains no odd edge
+cut, that is, no edge cut with an odd number of edges. This would follow from the Fan–Raspaud
+conjecture: a perfect matching of a cubic graph meets every odd edge cut, so a third perfect
+matching disjoint from the intersection of the first two rules out such a cut.
+
+*References:* [MS05], [FV10], [OPG].
+-/
+@[category research open, AMS 5]
+theorem berge_fulkerson_conjecture.variants.macajova_skoviera :
+    ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
+      IsCubic G → G.IsBridgeless →
+      ∃ M₁ M₂ : G.Subgraph, M₁.IsPerfectMatching ∧ M₂.IsPerfectMatching ∧
+        ∀ S : Set V, Odd (edgeCut G S).ncard → ¬ edgeCut G S ⊆ M₁.edgeSet ∩ M₂.edgeSet := by
+  sorry
+
+omit [Fintype V] [DecidableEq V] in
+/-- The edge cut of a set equals the edge cut of its complement. -/
+@[category API, AMS 5]
+lemma edgeCut_compl (G : SimpleGraph V) (S : Set V) : edgeCut G Sᶜ = edgeCut G S := by
+  ext e
+  constructor
+  · rintro ⟨he, u, hu, v, hv, rfl⟩
+    exact ⟨he, v, not_not.mp hv, u, hu, Sym2.eq_swap⟩
+  · rintro ⟨he, u, hu, v, hv, rfl⟩
+    exact ⟨he, v, hv, u, not_not.mpr hu, Sym2.eq_swap⟩
 
 /--
 **Petersen's theorem (1891): every bridgeless cubic graph has a perfect matching.**

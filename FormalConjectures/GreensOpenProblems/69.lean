@@ -87,8 +87,12 @@ statement follows from the main results of [GT13].
 
 The preprint [Sa26, Corollary 1.2] reports an affirmative answer with the same ordered-pair
 convention.
+
+The answer is yes: Gruder gave a Lean proof, registered as
+[PALOMAR-2026-12-16-000042](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000042).
 -/
-@[category research open, question, AMS 5 14 52]
+@[category research solved, question, AMS 5 14 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000042"]
 theorem green_69 :
     ∀ k : ℕ, ∀ δ : ℝ, 0 < δ → ∃ c : ℝ, 0 < c ∧ ∀ A : Finset (ℝ × ℝ), AtMostOnLine k A →
       δ * (#A : ℝ) ^ 2 ≤ numPairsWithThird A → ∃ S ⊆ A, c * #A ≤ #S ∧ OnCubic S := by

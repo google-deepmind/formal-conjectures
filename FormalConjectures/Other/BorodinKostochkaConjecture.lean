@@ -88,7 +88,8 @@ theorem borodin_kostochka_conjecture.variants.claw_free :
 
 /-- If $\Delta(G) \ge 13$ and $\omega(G) \le \Delta(G) - 4$, then $\chi(G) \le \Delta(G) - 1$
 [CR15]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000197"]
 theorem borodin_kostochka_conjecture.variants.big_cliques :
     ∀ {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
       13 ≤ G.maxDegree → G.cliqueNum + 4 ≤ G.maxDegree →

@@ -20,7 +20,12 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 396
 
-*Reference:* [erdosproblems.com/396](https://www.erdosproblems.com/396)
+*References:*
+- [erdosproblems.com/396](https://www.erdosproblems.com/396)
+- [Eli26] Elias, *Erdős problem 396* (2026).
+  https://conjectures.io/results/ffdec10d-9647-4cb7-a69b-ace4ac5032b5
+- [Ban26] Rahil Banthia, *Runs of central binomial coefficients with the same prime divisors*
+  (2026). https://github.com/anotb/central-binomial-runs/releases/tag/v1.0.0
 -/
 
 @[expose] public section
@@ -32,8 +37,12 @@ open Nat
 /--
 Is it true that for every $k$ there exists $n$ such that
 $$\prod_{0\leq i\leq k}(n-i) \mid \binom{2n}{n}?$$
+
+Elias [Eli26] proved this in Lean. Rahil Banthia [Ban26] proved that the set of such
+$n$ has positive lower density in each arithmetic progression.
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000124&version=1"]
 theorem erdos_396 : ∀ k : ℕ, ∃ n : ℕ, descFactorial n (k + 1) ∣ centralBinom n := by
   sorry
 

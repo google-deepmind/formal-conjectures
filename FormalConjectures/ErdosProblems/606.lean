@@ -71,7 +71,8 @@ theorem erdos_606 : possibleLineCounts =ᶠ[Filter.atTop] erdos_606.answer := by
 /--
 The Sylvester-Gallai theorem implies that if $f(n)>1$ then $f(n)\geq n$.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-02-000005"]
 theorem erdos_606.variants.lower_bound :
     ∀ n m : ℕ, m ∈ possibleLineCounts n → 1 < m → n ≤ m := by
   sorry

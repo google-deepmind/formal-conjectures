@@ -75,6 +75,8 @@ open scoped BigOperators Matrix
 
 namespace OpenQuantumProblem4
 
+open Majorization (Majorized)
+
 /-- A finite real vector is a probability vector if its entries are nonnegative and sum to `1`. -/
 def IsProbabilityVector {ι : Type*} [Fintype ι] (p : ι → ℝ) : Prop :=
   (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1
@@ -82,11 +84,6 @@ def IsProbabilityVector {ι : Type*} [Fintype ι] (p : ι → ℝ) : Prop :=
 /-- The Kronecker (tensor) product of two vectors. -/
 def tensorProd {ι κ : Type*} (p : ι → ℝ) (r : κ → ℝ) : ι × κ → ℝ :=
   fun x => p x.1 * r x.2
-
-/-- Majorization of finite real vectors via the Hardy–Littlewood–Pólya characterization:
-`p ≺ q` iff `p = D *ᵥ q` for some doubly stochastic matrix `D`. -/
-def Majorized {ι : Type*} [Fintype ι] [DecidableEq ι] (p q : ι → ℝ) : Prop :=
-  ∃ D ∈ doublyStochastic ℝ ι, D *ᵥ q = p
 
 /-- Catalytic majorization (trumping): `p ≺_T q` iff there exists a finite probability vector
 `r : Fin c → ℝ` such that `p ⊗ r ≺ q ⊗ r`. -/
@@ -144,39 +141,27 @@ theorem isProbabilityVector_tensorProd {ι κ : Type*} [Fintype ι] [Fintype κ]
 @[category API, AMS 15 81 94]
 theorem majorized_refl {ι : Type*} [Fintype ι] [DecidableEq ι] (p : ι → ℝ) :
     Majorized p p :=
-  ⟨1, one_mem _, Matrix.one_mulVec p⟩
+  Majorized.refl p
 
 /-- Majorization is transitive. -/
 @[category API, AMS 15 81 94]
 theorem majorized_trans {ι : Type*} [Fintype ι] [DecidableEq ι] {p q s : ι → ℝ}
-    (hpq : Majorized p q) (hqs : Majorized q s) : Majorized p s := by
-  rcases hpq with ⟨D₁, hD₁, h₁⟩
-  rcases hqs with ⟨D₂, hD₂, h₂⟩
-  exact ⟨D₁ * D₂, mul_mem hD₁ hD₂, by rw [← Matrix.mulVec_mulVec, h₂, h₁]⟩
+    (hpq : Majorized p q) (hqs : Majorized q s) : Majorized p s :=
+  Majorized.trans hpq hqs
 
 /-- Permutation-equivalent vectors majorize each other. -/
 @[category API, AMS 15 81 94]
 theorem majorized_of_isPermEquivalent {ι : Type*} [Fintype ι] [DecidableEq ι] {p q : ι → ℝ}
     (h : IsPermEquivalent p q) : Majorized p q := by
-  rcases h with ⟨σ, rfl⟩
-  exact ⟨σ.permMatrix ℝ, permMatrix_mem_doublyStochastic, Matrix.permMatrix_mulVec σ⟩
+  rcases h with ⟨σ, hσ⟩
+  exact Majorized.of_perm hσ
 
 /-- Majorization cannot increase the sum of a convex function of the entries. -/
 @[category API, AMS 15 81 94]
 theorem majorized_sum_convex_le {ι : Type*} [Fintype ι] [DecidableEq ι]
     {p q : ι → ℝ} (h : Majorized p q) {f : ℝ → ℝ} (hf : ConvexOn ℝ Set.univ f) :
-    (∑ i, f (p i)) ≤ ∑ i, f (q i) := by
-  obtain ⟨D, hD, rfl⟩ := h
-  calc
-    _ ≤ ∑ i, ∑ j, D i j * f (q j) := by
-      refine Finset.sum_le_sum fun i _ => ?_
-      simpa only [Matrix.mulVec, dotProduct, smul_eq_mul] using
-        (hf.map_sum_le (t := Finset.univ) (w := D i) (p := q)
-          (fun j _ => nonneg_of_mem_doublyStochastic hD)
-          (sum_row_of_mem_doublyStochastic hD i) (fun _ _ => Set.mem_univ _))
-    _ = _ := by
-      rw [Finset.sum_comm]
-      simp only [← Finset.sum_mul, sum_col_of_mem_doublyStochastic hD, one_mul]
+    (∑ i, f (p i)) ≤ ∑ i, f (q i) :=
+  Majorized.sum_convex_le h hf
 
 /-- A catalyst returned unchanged cannot reverse the ordering of the squared
 Euclidean norms of the two vectors. -/
