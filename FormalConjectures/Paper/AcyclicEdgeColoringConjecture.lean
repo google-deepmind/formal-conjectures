@@ -67,6 +67,10 @@ For maximum degree at most 2, the conjecture is trivial. For maximum degree 3, i
 [Bu79] applied to the line graph, as noted in [ASZ01].
 
 *Reference:* [ASZ01, p. 159].
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/acyclic-edge-coloring-subcubic-lean` (commit `e8ff67f`).
 -/
 @[category research solved, AMS 5]
 theorem acyclic_edge_coloring_conjecture.variants.maxDegree_le_three :
