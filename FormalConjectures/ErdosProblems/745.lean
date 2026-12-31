@@ -85,11 +85,12 @@ noncomputable def probability (lam : ℝ) (n : ℕ)
     (P : SimpleGraph (Fin n) → Prop) : ℝ :=
   (randomGraph lam n).real {G | P G}
 
-set_option linter.style.formal_proof_palomar false in
 /-- In $G(n,1/n)$ the second-largest component has order $n^{2/3}$ in probability.
 The two positive constants may depend on the probability tolerance. -/
 @[category research solved, AMS 5 60,
-  formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos745.lean"]
+  formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos745.lean",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000214"]
 theorem erdos_745 :
     ∀ ε : ℝ, 0 < ε → ∃ c C : ℝ, 0 < c ∧ c < C ∧
       ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
@@ -98,11 +99,12 @@ theorem erdos_745 :
           (secondLargestComponentOrder G : ℝ) ≤ C * (n : ℝ) ^ (2 / 3 : ℝ)) := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- For fixed $\lambda>1$, every constant above
 $(\lambda-1-\log\lambda)^{-1}$ gives a logarithmic upper bound with high probability. -/
 @[category research solved, AMS 5 60,
-  formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos745.lean"]
+  formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos745.lean",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000214"]
 theorem erdos_745.variants.supercritical (lam : ℝ) (hlam : 1 < lam) (A : ℝ)
     (hA : 1 / (lam - 1 - Real.log lam) < A) :
     Filter.Tendsto (fun n : ℕ ↦ probability lam n (fun G ↦
@@ -110,11 +112,12 @@ theorem erdos_745.variants.supercritical (lam : ℝ) (hlam : 1 < lam) (A : ℝ)
       Filter.atTop (𝓝 1) := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /-- For each fixed $\lambda>0$ with $\lambda\ne1$, the second-largest component size,
 divided by $\log n$, converges in probability to $(\lambda-1-\log\lambda)^{-1}$. -/
 @[category research solved, AMS 5 60,
-  formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos745.lean"]
+  formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos745.lean",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000214"]
 theorem erdos_745.variants.noncritical_asymptotic
     (lam : ℝ) (hlam : 0 < lam) (hne : lam ≠ 1) :
     ∀ ε : ℝ, 0 < ε → Filter.Tendsto (fun n : ℕ ↦ probability lam n (fun G ↦
