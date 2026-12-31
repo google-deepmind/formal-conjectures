@@ -79,11 +79,16 @@ theorem erdos_12.parts.ii : ¬ ∃ c > (0 : ℝ), ∀ (A : Set ℕ), IsGood A �
     {N : ℕ| (A ∩ Icc 1 N).ncard < (N : ℝ) ^ (1 - c)}.Infinite := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $A$ be an infinite set such that there are no distinct $a,b,c \in A$
 such that $a \mid (b+c)$ and $b,c > a$. Is it true that $∑_{n \in A} \frac{1}{n} < \infty$?
+
+Howe, Huffman, Kohlmeyer, and Kruer proved that the reciprocal sum is bounded by an absolute
+constant. See [Theorem 1.3](https://hexagonmath.org/pdf/2611.00765v1).
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://github.com/JENW1N/erdos12-proof/blob/f959d3865c3a604cfdc2a925a29a1b66f2ad6477/Erdos12AllParts.lean#L21001"]
 theorem erdos_12.parts.iii :
     ∀ (A : Set ℕ), IsGood A → Summable (fun (n : A) ↦ (1 / n : ℝ)) := by
   sorry
