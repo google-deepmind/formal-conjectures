@@ -27,15 +27,9 @@ by R. Brandl
 
 @[expose] public section
 
-namespace Kourovka.«11.17b»
+open Group
 
-/--
-The left-normed commutator $[x,{}_{r}y] = [x,y,\ldots,y]$ with $r$ copies of $y$, where
-$[x,{}_{0}y] = x$ and $[x,y] = x^{-1}y^{-1}xy$ as in the Notebook.
--/
-def engelComm {G : Type*} [Group G] (x y : G) : ℕ → G
-  | 0 => x
-  | r + 1 => (engelComm x y r)⁻¹ * y⁻¹ * engelComm x y r * y
+namespace Kourovka.«11.17b»
 
 /--
 $d(G)$ is the least positive integer $d$ such that $G$ satisfies a law
@@ -47,7 +41,7 @@ $G\times G\to G$, and each map determines the next one, so the sequence is event
 So `sInf` is the least element.
 -/
 noncomputable def lawPeriod (G : Type*) [Group G] : ℕ :=
-  sInf {d : ℕ | 0 < d ∧ ∃ r : ℕ, ∀ x y : G, engelComm x y r = engelComm x y (r + d)}
+  sInf {d : ℕ | 0 < d ∧ ∃ r : ℕ, ∀ x y : G, engelCommutator x y r = engelCommutator x y (r + d)}
 
 /--
 Let $G$ be a finite group and let $d=d(G)$ be the least positive integer such that $G$
