@@ -44,9 +44,11 @@ public import FormalConjecturesForMathlib.AlgebraicGeometry.ProjectiveSpace
 public import FormalConjecturesForMathlib.AlgebraicGeometry.VectorBundle
 public import FormalConjecturesForMathlib.Analysis.Asymptotics.Basic
 public import FormalConjecturesForMathlib.Analysis.Complex.MaximumTerm
+public import FormalConjecturesForMathlib.Analysis.Convex.Majorization
 public import FormalConjecturesForMathlib.Analysis.Equidistribution.ModOne
 public import FormalConjecturesForMathlib.Analysis.Fourier.SpectralSets
 public import FormalConjecturesForMathlib.Analysis.HasGaps
+public import FormalConjecturesForMathlib.Analysis.Matrix.DensityMatrix
 public import FormalConjecturesForMathlib.Analysis.Matrix.Spectrum
 public import FormalConjecturesForMathlib.Analysis.MvPolynomial.MahlerMeasure
 public import FormalConjecturesForMathlib.Analysis.Real.Cardinality
@@ -55,6 +57,7 @@ public import FormalConjecturesForMathlib.Analysis.SpecialFunctions.Log.Basic
 public import FormalConjecturesForMathlib.Analysis.SpecialFunctions.LogIntegral
 public import FormalConjecturesForMathlib.Analysis.SpecialFunctions.NthRoot
 public import FormalConjecturesForMathlib.Analysis.SpecialFunctions.SigmoidDerivatives
+public import FormalConjecturesForMathlib.Analysis.Spectral.RayleighQuotient
 public import FormalConjecturesForMathlib.Combinatorics.AP.Basic
 public import FormalConjecturesForMathlib.Combinatorics.Additive.Basis
 public import FormalConjecturesForMathlib.Combinatorics.Additive.Convolution
@@ -126,6 +129,7 @@ public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Mycielski
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Neighborhood
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathNumber
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Petersen
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Prod
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.QuasiLineGraph
@@ -208,6 +212,7 @@ public import FormalConjecturesForMathlib.GroupTheory.GroupAction.InvolutionFixe
 public import FormalConjecturesForMathlib.GroupTheory.GroupAction.MovedPoints
 public import FormalConjecturesForMathlib.GroupTheory.GroupAction.OrbitCounts
 public import FormalConjecturesForMathlib.GroupTheory.GroupAction.TransitivityDegree
+public import FormalConjecturesForMathlib.GroupTheory.MarginalSubgroup
 public import FormalConjecturesForMathlib.GroupTheory.PrimeDivisors
 public import FormalConjecturesForMathlib.GroupTheory.RationalClasses
 public import FormalConjecturesForMathlib.GroupTheory.SubgroupCounts

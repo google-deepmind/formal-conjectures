@@ -39,7 +39,6 @@ public import FormalConjecturesUtil
 
 namespace Erdos586
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Is there a covering system such that no two of the moduli divide each other?
 
@@ -51,7 +50,9 @@ The moduli of a `CoveringSystem ℤ` are the ideals $(m_i)$; the modulus $m_i$ d
 exactly when $(m_j)\subseteq (m_i)$.
 -/
 @[category research solved, question, AMS 11, formal_proof using lean4 at
-  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos586.lean#L186"]
+  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos586.lean#L186",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000115"]
 theorem erdos_586 :
     ¬ ∃ c : CoveringSystem ℤ, Pairwise fun i j ↦ ¬ c.moduli j ≤ c.moduli i := by
   sorry
