@@ -161,6 +161,10 @@ Sets known to be Ramsey include vertices of $k$-dimensional rectangles [EGMRSS73
 
 This is the case of the vertices `{x | ∀ i, x i = 0 ∨ x i = a i}` of a rectangular
 parallelepiped [EGMRSS73, Cor. 21]; some $a_i$ may be $0$ [EGMRSS73, Cor. 22].
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/erdos-174-ramsey-brick-lean` (commit `259900b`).
 -/
 @[category research solved, AMS 5 52]
 theorem erdos_174.variants.brick {n : ℕ} (a : Fin n → ℝ) :
