@@ -320,7 +320,9 @@ theorem erdos_91.variants.seven: ¬ UniqueMinimizer 7 := by
 /--
 In [Er87b] on p.171 Erdős says that there are at least two non-similar examples for $n = 8$.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000229&version=1"]
 theorem erdos_91.variants.eight: ¬ UniqueMinimizer 8 := by
   sorry
 
@@ -328,7 +330,9 @@ theorem erdos_91.variants.eight: ¬ UniqueMinimizer 8 := by
 /--
 In [Er87b] on p.171 Erdős says that there are at least two non-similar examples for $n = 9$.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000047&version=1"]
 theorem erdos_91.variants.nine: ¬ UniqueMinimizer 9 := by
   sorry
 

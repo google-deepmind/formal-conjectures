@@ -138,8 +138,12 @@ theorem eleven_mark_witness :
 /--
 Is the integer adjacent-gap lower bound for an LM ruler attained for every positive number
 of marks? The rulers are translated so that their least mark is zero.
+
+The answer is yes: Brown gave a Lean proof, registered as
+[PALOMAR-2026-12-21-000067](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000067).
 -/
-@[category research open, question, AMS 5 11 94]
+@[category research solved, question, AMS 5 11 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000067"]
 theorem lm_diameter_attains_gap_bound :
     ∀ n : ℕ, 1 ≤ n → ∃ A : Finset ℕ,
       0 ∈ A ∧ A.card = n ∧ IsLMRuler A ∧ A.sup id = gapLowerBound n := by

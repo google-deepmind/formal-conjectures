@@ -112,7 +112,8 @@ theorem chudnovsky_seymour_sullivan.variants.le_gamma {V : Type} [Fintype V] (G 
   sorry
 
 /-- If $G$ is $3$-free, then $\beta(G) \le 0.88\,\gamma(G)$ [DHP11]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000170"]
 theorem chudnovsky_seymour_sullivan.variants.dunkum_hamburger_por {V : Type} [Fintype V]
     (G : Digraph V) (hG : IsThreeFree G) :
     ∃ F : Finset (V × V), (F.card : ℝ) ≤ 0.88 * nonEdgeCount G ∧
@@ -120,7 +121,8 @@ theorem chudnovsky_seymour_sullivan.variants.dunkum_hamburger_por {V : Type} [Fi
   sorry
 
 /-- If $G$ is $3$-free, then $\beta(G) \le 0.8616\,\gamma(G)$ [CKLS15]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000170"]
 theorem chudnovsky_seymour_sullivan.variants.chen_karson_liu_shen {V : Type} [Fintype V]
     (G : Digraph V) (hG : IsThreeFree G) :
     ∃ F : Finset (V × V), (F.card : ℝ) ≤ 0.8616 * nonEdgeCount G ∧
@@ -129,7 +131,8 @@ theorem chudnovsky_seymour_sullivan.variants.chen_karson_liu_shen {V : Type} [Fi
 
 /-- The conjecture holds when the vertex set is the union of two sets $M$ and $M^c$ in which every
 two distinct vertices are joined by an arc [CSS08, 3.1]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000070"]
 theorem chudnovsky_seymour_sullivan.variants.two_cliques {V : Type} [Fintype V] (G : Digraph V)
     (hG : IsThreeFree G) (M : Set V) (hM : ∀ u ∈ M, ∀ v ∈ M, u ≠ v → G.Adj u v ∨ G.Adj v u)
     (hMc : ∀ u ∉ M, ∀ v ∉ M, u ≠ v → G.Adj u v ∨ G.Adj v u) :
@@ -148,7 +151,8 @@ theorem chudnovsky_seymour_sullivan.variants.sullivan :
 
 /-- If $G$ is $m$-free with $m \ge 4$, then $\beta(G) \le \gamma(G)/(m-2)$ [LX13, Theorem 1.4].
 Here $m = k + 4$. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000171"]
 theorem chudnovsky_seymour_sullivan.variants.liang_xu {V : Type} [Fintype V] (G : Digraph V)
     (k : ℕ) (hG : IsFree G (k + 4)) :
     ∃ F : Finset (V × V), (k + 2) * F.card ≤ nonEdgeCount G ∧ IsAcyclic (deleteArcs G F) := by
@@ -156,7 +160,8 @@ theorem chudnovsky_seymour_sullivan.variants.liang_xu {V : Type} [Fintype V] (G 
 
 /-- There is a constant $c$ such that $\beta(G) \le c\,\gamma(G)/r^2$ whenever every directed cycle
 of $G$ has length at least $r \ge 4$ [FKS10]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000038"]
 theorem chudnovsky_seymour_sullivan.variants.fox_keevash_sudakov :
     ∃ c : ℝ, 0 < c ∧ ∀ {V : Type} [Fintype V] (G : Digraph V) (r : ℕ), 4 ≤ r →
       IsFree G (r - 1) → ∃ F : Finset (V × V),

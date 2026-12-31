@@ -77,7 +77,8 @@ The second question has been resolved in the affirmative by ChatGPT-5.2 (prompte
 Tao has since observed that a positive answer also follows fairly quickly from an inequality
 due to Elliott [El79].
 -/
-@[question, category research solved, AMS 5 11]
+@[question, category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000081&version=1"]
 theorem erdos_635.parts.ii : ∀ t : ℕ, 1 ≤ t → ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N ≥ N₀,
       ∀ A : Finset ℕ, A ⊆ Finset.Icc 1 N → IsAdmissible t A →
         (A.card : ℝ) ≤ (1 / 2 + ε) * N := by
@@ -129,7 +130,8 @@ Erdős observes that when $t=2$ there exists such an $A$ with
 $\lvert A\rvert \geq \frac{N}{2}+c\log N$ for some constant $c>0$: take $A$ to be the union
 of all odd numbers together with numbers of the shape $2^k$ with $k$ odd.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000081&version=1"]
 theorem erdos_635.variants.logarithmic_lower_bound :
     ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ N ≥ N₀, ∃ A : Finset ℕ,
       A ⊆ Finset.Icc 1 N ∧ IsAdmissible 2 A ∧

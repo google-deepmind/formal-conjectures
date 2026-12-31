@@ -25,6 +25,7 @@ public import FormalConjecturesUtil
 - [Be87] Beck, J., *Irregularities of distribution. I*. Acta Math. (1987), 1-49.
 - [Er64b] Erdős, P., *Problems and results on diophantine approximations*. Compositio Math.
   (1964), 52-65.
+- [Palomar proof](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000280)
 -/
 
 @[expose] public section
@@ -61,7 +62,8 @@ We take $A$ to be an infinite set with finitely many points in every disc; other
 contains infinitely many points of $A$. The statement says that for every $M$ some disc has
 discrepancy larger than $M$.
 -/
-@[category research solved, question, AMS 11 52]
+@[category research solved, question, AMS 11 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000280"]
 theorem erdos_989 :
     ∀ A : Set ℝ², IsInfiniteDiscrete A → ∀ M : ℝ, ∃ r > 0, ∃ x, M < discrepancy A x r := by
   sorry
@@ -71,7 +73,8 @@ Beck [Be87, Theorem 2A] proved that there is a constant $c>0$ such that, for eve
 discrete set $A\subset\mathbb{R}^2$ and every $r\geq 1$, there is a disc of radius at most $r$
 with discrepancy greater than $c r^{1/2}$.
 -/
-@[category research solved, AMS 11 52]
+@[category research solved, AMS 11 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000280"]
 theorem erdos_989.variants.lower :
     ∃ c > (0 : ℝ), ∀ A : Set ℝ², IsInfiniteDiscrete A → ∀ r ≥ (1 : ℝ),
       ∃ ρ ∈ Set.Ioc 0 r, ∃ x, c * √r < discrepancy A x ρ := by
@@ -83,7 +86,8 @@ is a constant $C$ such that, for every large $r$, there is an infinite discrete 
 $A\subset\mathbb{R}^2$ such that every disc of radius at most $r$ has discrepancy less than
 $C (r\log r)^{1/2}$.
 -/
-@[category research solved, AMS 11 52]
+@[category research solved, AMS 11 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000280"]
 theorem erdos_989.variants.upper :
     ∃ C : ℝ, ∀ᶠ r : ℝ in atTop, ∃ A : Set ℝ², IsInfiniteDiscrete A ∧
       ∀ ρ ∈ Set.Ioc 0 r, ∀ x, discrepancy A x ρ < C * √(r * log r) := by

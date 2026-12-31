@@ -61,7 +61,9 @@ Is the maximum attained by the vertices of a regular polygon? For even $n$ these
 $\Delta = n^n$. Cambie, Hu and Tang showed on the problem page that for every even $n \ge 4$
 the regular polygon is not a maximiser (see [So25] and [CDDHT26]).
 -/
-@[category research solved, AMS 30 52]
+@[category research solved, AMS 30 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000060"]
 theorem erdos_1045.variants.even (n : ℕ) (hn : 4 ≤ n) (heven : Even n) :
     (n : ℝ) ^ n < M n := by
   sorry

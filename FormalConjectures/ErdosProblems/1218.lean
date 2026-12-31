@@ -110,4 +110,18 @@ theorem erdos_1218.variants.same_first_target :
     ¬ cardinalPartitionRel (ℵ_ (ω_ (ω + 1) + 1)) 3 ω (targets (ℵ_ (ω_ (ω + 1) + 1)) 4) := by
   sorry
 
+/--
+With $\beta=\omega_{\omega+1}$, the relation
+$\aleph_{\beta+1} \not\to (\aleph_\beta,4,4,\ldots)^3$ holds in ZFC if
+$\aleph_\beta$ is not a strong limit. Under GCH this hypothesis fails, so the original
+problem remains open. See the registered theorem
+`Erdos1218.erdos_1218_of_not_isStrongLimit`.
+-/
+@[category research solved, AMS 3 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000069&version=1"]
+theorem erdos_1218.variants.of_not_isStrongLimit
+    (h : ¬ (ℵ_ (ω_ (ω + 1)) : Cardinal.{0}).IsStrongLimit) :
+    ¬ cardinalPartitionRel (ℵ_ (ω_ (ω + 1) + 1)) 3 ω (targets (ℵ_ (ω_ (ω + 1))) 4) := by
+  sorry
+
 end Erdos1218

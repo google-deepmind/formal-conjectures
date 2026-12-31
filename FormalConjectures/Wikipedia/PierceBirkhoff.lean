@@ -68,7 +68,7 @@ def IsPiecewiseMvPolynomial {n : ℕ} (f : (Fin n → ℝ) → ℝ) : Prop :=
     (∀ i, IsClosed (P i)) ∧
     (∀ i, IsSemiAlgebraic (P i)) ∧
     (⋃ i, P i) = Set.univ ∧
-    ∀ᵉ (i : ι) (x ∈ P i), f x = MvPolynomial.eval x (g i)
+    ∀ i : ι, ∀ x ∈ P i, f x = MvPolynomial.eval x (g i)
 
 /--
 A function `f : ℝ → ℝ` is piecewise polynomial if there exists a finite covering of `ℝ` by
@@ -82,7 +82,7 @@ def IsPiecewisePolynomial (f : ℝ → ℝ) : Prop :=
     (∀ (i : ι), IsClosed (P i)) ∧
     (∀ (i : ι), IsSemiAlgebraic₁ (P i)) ∧
     (⋃ (i : ι), P i) = Set.univ ∧
-    ∀ᵉ (i : ι) (x ∈ P i), f x = Polynomial.eval x (g i)
+    ∀ i : ι, ∀ x ∈ P i, f x = Polynomial.eval x (g i)
 
 /--
 The Pierce-Birkhoff conjecture asserted that for every real piecewise-polynomial function
