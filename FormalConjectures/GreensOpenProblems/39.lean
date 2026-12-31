@@ -26,6 +26,9 @@ meta import Mathlib.Data.ZMod.Basic
 - [Gr24] [Green, Ben. "100 open problems." (2024).](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.39)
 - [BJR11] Bollobás, Béla, Svante Janson, and Oliver Riordan. "On covering by translates of a set."
   Random Structures & Algorithms 38.1‐2 (2011): 33-67.
+- [LTS26] [Lean disproof of `green_39.variant_theta`](https://github.com/lefttosolve2/open-math-agents/blob/84b6f4f40baa9e9b39e53446c6418c48d20d7602/proofs/Green39.green_39.variant_theta.lean)
+  (2026). Written by jbasdekis7 and shortened by Ciphore. Adapted from a proof by Jordan on
+  conjectures.io, with a bridge lemma by alecsphys.
 -/
 
 @[expose] public section
@@ -80,32 +83,85 @@ theorem proportionCoverable_11_4_3 :
     proportionCoverable 11 4 3 = (1 : ℚ) / 6 := by
   native_decide
 
+/-- The proportion of coverable sets increases with the number of translates. -/
+@[category API, AMS 5 60]
+theorem proportionCoverable_mono (p k : ℕ) {c d : ℕ} (h : c ≤ d) :
+    proportionCoverable p k c ≤ proportionCoverable p k d := by
+  unfold proportionCoverable
+  split_ifs
+  · rfl
+  · rfl
+  · dsimp only
+    gcongr
+
+/-- The proportion of coverable sets is at most $1$. -/
+@[category API, AMS 5 60]
+theorem proportionCoverable_le_one (p k c : ℕ) : proportionCoverable p k c ≤ 1 := by
+  unfold proportionCoverable
+  split_ifs with h
+  · exact zero_le_one
+  · exact zero_le_one
+  · have : NeZero p := ⟨h⟩
+    exact div_le_one_of_le₀ (by gcongr; exact Finset.filter_subset _ _) (Nat.cast_nonneg _)
+
+/--
+For every fixed $d > 0$, almost no set $A \subset \mathbb{Z}/p\mathbb{Z}$ with
+$|A| = \lfloor \sqrt{p} \rfloor$ covers $\mathbb{Z}/p\mathbb{Z}$ with
+$d \lfloor \sqrt{p} \rfloor$ translates. This answers `green_39` and its variants in the negative.
+
+This is proved in Lean in [LTS26]: apply `GI.zc` to `GC.Fx`, which proves its hypothesis `GI.CF`.
+-/
+@[category research solved, AMS 5 60]
+theorem green_39.variants.tendsto_zero (d : ℕ) (hd : 0 < d) :
+    Tendsto (fun p : {q : ℕ // q.Prime} ↦
+      (proportionCoverable p (Nat.sqrt p) (d * Nat.sqrt p) : ℝ)) atTop (𝓝 0) := by
+  sorry
+
+/-- No bound of the form $d \lfloor \sqrt{p} \rfloor$ on the number of translates suffices. -/
+@[category API, AMS 5 60]
+theorem not_tendsto_one_of_le {c : {q : ℕ // q.Prime} → ℕ} (d : ℕ) (hd : 0 < d)
+    (hc : ∀ᶠ p in atTop, c p ≤ d * Nat.sqrt p) :
+    ¬ Tendsto (fun p : {q : ℕ // q.Prime} ↦ (proportionCoverable p (Nat.sqrt p) (c p) : ℝ))
+      atTop (𝓝 1) := by
+  intro h
+  have : Nonempty {q : ℕ // q.Prime} := ⟨⟨2, Nat.prime_two⟩⟩
+  refine zero_ne_one (tendsto_nhds_unique (green_39.variants.tendsto_zero d hd)
+    (tendsto_of_tendsto_of_tendsto_of_le_of_le' h tendsto_const_nhds
+      (hc.mono fun p hp ↦ ?_) (.of_forall fun p ↦ ?_)))
+  · exact_mod_cast proportionCoverable_mono _ _ hp
+  · exact_mod_cast proportionCoverable_le_one _ _ _
+
 /--
 If $A \subset \mathbb{Z}/p\mathbb{Z}$ is random, $|A| = \sqrt{p}$, can we almost surely cover
 $\mathbb{Z}/p\mathbb{Z}$ with $100\sqrt{p}$ translates of $A$? [Gr24]
+
+The answer is no. See `green_39.variants.tendsto_zero`.
 -/
-@[category research open, question, AMS 5 60]
+@[category research solved, question, AMS 5 60]
 theorem green_39 :
-    Tendsto
+    ¬ Tendsto
       (fun p : {q : ℕ // q.Prime} ↦
         let k := Nat.sqrt p
         let c := 100 * k
         (proportionCoverable p k c : ℝ))
-      atTop (𝓝 1) := by
-  sorry
+      atTop (𝓝 1) :=
+  not_tendsto_one_of_le 100 (by norm_num) (.of_forall fun _ ↦ le_rfl)
 
 /--
-"I do not know how to answer this even with 100 replaced by 1.01." [Gr24]"
+"I do not know how to answer this even with 100 replaced by 1.01." [Gr24]
+
+The answer is no. See `green_39.variants.tendsto_zero`.
 -/
-@[category research open, question, AMS 5 60]
+@[category research solved, question, AMS 5 60]
 theorem green_39.variant_101 :
-    Tendsto
+    ¬ Tendsto
       (fun p : {q : ℕ // q.Prime} ↦
         let k := Nat.sqrt p
         let c := ⌊1.01 * (k : ℝ)⌋₊
         (proportionCoverable p k c : ℝ))
-      atTop (𝓝 1) := by
-  sorry
+      atTop (𝓝 1) :=
+  not_tendsto_one_of_le 2 (by norm_num) (.of_forall fun p ↦ Nat.floor_le_of_le <| by
+    push_cast; gcongr; norm_num)
 
 /--
 Similar questions are interesting with $\sqrt{p}$ replaced by $p^\theta$ for any $\theta \le 1/2$. [Gr24]
@@ -115,16 +171,28 @@ principle. Indeed for a set of size $p^\theta$, we cover at most $C p^{2\theta}$
 strictly less than $p$ for $\theta < 1/2$. We interpret the question as asking whether
 $O(p^{1-\theta})$ translates suffice. This generalizes the main conjecture where
 $\sqrt{p} = p^{1-1/2}$.
+
+The answer is no, already for $\theta = 1/2$. See `green_39.variants.tendsto_zero`.
 -/
-@[category research open, question, AMS 5 60]
+@[category research solved, question, AMS 5 60]
 theorem green_39.variant_theta :
-    ∀ (θ : ℝ), 0 < θ → θ ≤ 1/2 →
+    ¬ ∀ (θ : ℝ), 0 < θ → θ ≤ 1/2 →
     ∃ C > 1, Tendsto
       (fun p : {q : ℕ // q.Prime} ↦
         let k := ⌊(p : ℝ) ^ θ⌋₊
         let c := ⌊C * (p : ℝ) ^ (1 - θ)⌋₊
         (proportionCoverable p k c : ℝ))
       atTop (𝓝 1) := by
-  sorry
+  intro H
+  obtain ⟨C, hC, h⟩ := H (1 / 2) (by norm_num) le_rfl
+  have hp (p : ℕ) : (p : ℝ) ^ (1 - 1 / 2 : ℝ) = √p ∧ (p : ℝ) ^ (1 / 2 : ℝ) = √p :=
+    ⟨by rw [Real.sqrt_eq_rpow]; norm_num, (Real.sqrt_eq_rpow _).symm⟩
+  simp only [hp, Real.nat_floor_real_sqrt_eq_nat_sqrt] at h
+  refine not_tendsto_one_of_le (2 * ⌈C⌉₊) (by positivity) (.of_forall fun p ↦ ?_) h
+  have h₁ : (1 : ℝ) ≤ Nat.sqrt p := by exact_mod_cast Nat.sqrt_pos.2 p.2.pos
+  have h₂ : √(p : ℝ) ≤ Nat.sqrt p + 1 := Real.real_sqrt_le_nat_sqrt_succ
+  refine Nat.floor_le_of_le ?_
+  push_cast
+  nlinarith [Nat.le_ceil C, mul_le_mul_of_nonneg_left h₂ (by linarith : (0 : ℝ) ≤ C)]
 
 end Green39
