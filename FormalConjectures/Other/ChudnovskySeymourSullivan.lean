@@ -104,7 +104,13 @@ theorem chudnovsky_seymour_sullivan :
       ∃ F : Finset (V × V), 2 * F.card ≤ nonEdgeCount G ∧ IsAcyclic (deleteArcs G F) := by
   sorry
 
-/-- If $G$ is $3$-free, then $\beta(G) \le \gamma(G)$ [CSS08, 1.1]. -/
+/--
+If $G$ is $3$-free, then $\beta(G) \le \gamma(G)$ [CSS08, 1.1].
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/css-three-free-digraph-le-gamma-lean` (commit `76307b6`).
+-/
 @[category research solved, AMS 5]
 theorem chudnovsky_seymour_sullivan.variants.le_gamma {V : Type} [Fintype V] (G : Digraph V)
     (hG : IsThreeFree G) :
