@@ -25,6 +25,11 @@ This is the cardinality of the set $\{k^2 \bmod n \mid k \in \{0, 1, \dots, n-1\
 
 *References:*
 - [A000224](https://oeis.org/A000224)
+- [Pa26a] M. Pattung, *OEIS A000224. Finiteness and the two-prime case of Ordowski's conjecture*,
+  [PALOMAR-2026-12-16-000019](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000019).
+- [Pa26b] M. Pattung, *Square residues and Ordowski's congruence*,
+  [shaivsaga/oeis-a224-partial-lean](https://github.com/shaivsaga/oeis-a224-partial-lean/tree/484b17d3f03eda6ae3de139405c69441e69268ae)
+  (2026).
 -/
 
 @[expose] public section
@@ -60,6 +65,10 @@ theorem a_4 : a 4 = 2 := by decide
 /--
 $n^2 \equiv 1 \pmod{a(n)(a(n)-1)}$ if and only if $n$ is an odd prime.
 - Thomas Ordowski, Jun 08 2017
+
+Odd primes $p$ satisfy the congruence, since $a(p) = (p + 1)/2$. For each $k$, only finitely
+many composite $n$ with at most $k$ distinct prime factors satisfy it [Pa26a]. A Lean proof that
+no composite $n$ with at most two distinct prime factors satisfies it is given in [Pa26b].
 -/
 @[category research open, AMS 11]
 theorem conjecture (n : ℕ) (hn : 1 < n) :
