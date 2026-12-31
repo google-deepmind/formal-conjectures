@@ -39,6 +39,18 @@ theorem erdos_52 : ∀ (ε : ℝ), 0 < ε → ε < 1 → ∃ (C : ℝ), 0 < C �
     (max (A + A).card (A * A).card : ℝ) ≥ C * (A.card : ℝ) ^ (2 - ε) := by
   sorry
 
+/--
+The $k$-fold iterated Erdős–Szemerédi sum–product conjecture for integers ($k \ge 2$):
+for every $k \ge 2$ and $\epsilon > 0$, every nonempty finite set $A \subset \mathbb{Z}$ satisfies
+$$\max(\lvert kA \rvert, \lvert A^k \rvert) \gg_{k,\epsilon} \lvert A \rvert^{k-\epsilon}.$$
+-/
+@[category research solved, AMS 11]
+theorem erdos_52.variants.iterated :
+    ∀ (k : ℕ), 2 ≤ k → ∀ (ε : ℝ), 0 < ε →
+      ∃ (C : ℝ), 0 < C ∧ ∀ (A : Finset ℤ), A.Nonempty →
+        (max (k • A).card (A ^ k).card : ℝ) ≥ C * (A.card : ℝ) ^ ((k : ℝ) - ε) := by
+  sorry
+
 open scoped Classical in
 /-- The **sum-product exponent for the reals**: the largest `s` such that
 `max |A + A| |A * A| ≫_ε |A| ^ (s - ε)` for every `ε > 0` and every finite nonempty `A ⊆ ℝ`.
