@@ -102,7 +102,12 @@ theorem kahn_permanent_conjecture.variants.two_matrices :
   sorry
 
 /-- A nonsingular $n \times n$ matrix has a $k \times k$ submatrix with nonzero permanent for
-some $k \ge n/2$ [Yu99, Theorem 1.3]. -/
+some $k \ge n/2$ [Yu99, Theorem 1.3].
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/kahn-permanent-half-lean` (commit `dea647a`).
+-/
 @[category research solved, AMS 5 15]
 theorem kahn_permanent_conjecture.variants.half (F : Type) [Field F] (n : ℕ)
     (A : Matrix (Fin n) (Fin n) F) (hA : A.det ≠ 0) :
