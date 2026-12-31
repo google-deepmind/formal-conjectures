@@ -80,6 +80,10 @@ Asked by Erdős and Nešetřil, who also ask whether $c(3m+2)=3^m$.
 
 Note that the lower bound $1.4457\leq \alpha$ of Gaspers and Mackenzie [GaMa18] provides a
 negative answer to the above question of Erdős and Nešetřil.
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/erdos-150-erdos-nesetril-lean` (commit `a3a6f96`).
 -/
 @[category research solved, question, AMS 5]
 theorem erdos_150.variants.erdos_nesetril :
