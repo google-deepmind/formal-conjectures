@@ -74,6 +74,10 @@ theorem cereceda_conjecture :
 /--
 Any two proper $(d+2)$-colourings of a $d$-degenerate graph are joined by some sequence of
 recolouring steps.
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/cereceda-recoloring-connected-lean` (commit `b242fbd`).
 -/
 @[category research solved, AMS 5]
 theorem cereceda_conjecture.variants.connected :
