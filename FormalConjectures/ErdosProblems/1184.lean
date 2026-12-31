@@ -22,8 +22,14 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/1184](https://www.erdosproblems.com/1184)
+- [Al26] L. Alpöge, [Note on the Riemann Hypothesis](https://alpo.ge/remark.pdf) (2026).
 - [Er76e] Erdős, P., *Problems and results on consecutive integers*. Publ. Math. Debrecen 23
   (1976), 271-282. [DOI](https://doi.org/10.5486/PMD.1976.23.3-4.15)
+- [Hi86] Hildebrand, A., *On the number of positive integers $\leq x$ and free of prime factors
+  $>y$*. J. Number Theory 22 (1986), 289-307.
+  [DOI](https://doi.org/10.1016/0022-314X(86)90013-2)
+- [Yo24] Younis, K., *Asymptotics for smooth numbers in short intervals*. Preprint (2024).
+  [arXiv:2409.05761](https://arxiv.org/abs/2409.05761)
 -/
 
 @[expose] public section
@@ -111,5 +117,36 @@ theorem erdos_1184.variants.upper (α : ℝ) (k n : ℕ) (hk : 2 ≤ k)
     (hn : (n : ℝ) ≤ (k : ℝ) ^ α - k) :
     (f n k : ℝ) < k * (α - 1) + k / Real.log k := by
   sorry
+
+/--
+The conjecture holds for $1<\alpha<2$.
+
+Let $\Psi(x,y)$ count the $m\leq x$ with $P(m)\leq y$, so $f(n,k)=k-(\Psi(n+k,k)-\Psi(n,k))$.
+Assuming the Riemann Hypothesis, which is proved [Al26], Younis [Yo24, Theorem 1.3] shows that
+for fixed $\theta>1/2$ there is $K=K(\theta)$ with
+$$\frac{\Psi(x+h,y)-\Psi(x,y)}{h}=\sigma\,\frac{\Psi(x,y)}{x}\left(1+O_\theta\left(\frac{\log(u+1)}
+{\log y}\right)\right),\qquad u=\frac{\log x}{\log y},$$
+uniformly for $x^\theta\leq h\leq x$ and $(\log x)^K\leq y\leq 2x$. Here $\sigma=\sigma(x,y)$ is the
+saddle point, $\sigma=1-(\log(u\log(u+1))+O(1))/\log y$ [Yo24, §1].
+Take $x=n$, $h=y=k$ and $1/2<\theta<1/\alpha$: since $\log k/\log n\to 1/\alpha$, eventually
+$k\geq n^\theta$; and $u\to\alpha$, so $\sigma\to1$ and the error term tends to $0$. Then
+$\Psi(n,k)/n\to\rho(\alpha)$ by $\Psi(x,y)\sim x\rho(u)$ [Hi86] and the continuity of $\rho$.
+Without the Riemann Hypothesis, [Yo24, Theorem 1.1] (for $\theta>17/30$) gives $1<\alpha<30/17$
+the same way. For $\alpha\geq2$ there is no fixed $\theta$ with $1/2<\theta<1/\alpha$, so
+[Yo24, Theorem 1.3] no longer gives the asymptotic, and the problem is open.
+-/
+@[category research solved, AMS 11]
+theorem erdos_1184.variants.alpha_lt_two :
+    ∀ ρ : ℝ → ℝ, IsDickman ρ → ∀ α : ℝ, 1 < α → α < 2 → ∀ n : ℕ → ℕ,
+      Tendsto (fun k : ℕ => Real.log (n k) / Real.log k) atTop (𝓝 α) →
+        Tendsto (fun k : ℕ => (f (n k) k : ℝ) / k) atTop (𝓝 (1 - ρ α)) := by
+  sorry
+
+/-- `erdos_1184` implies `erdos_1184.variants.alpha_lt_two`: the variant is the conjecture
+restricted to $\alpha<2$. -/
+@[category test, AMS 11]
+theorem erdos_1184.variants.alpha_lt_two_of_erdos_1184 :
+    type_of% erdos_1184 → type_of% erdos_1184.variants.alpha_lt_two :=
+  fun h ρ hρ α hα _ n hn => h ρ hρ α hα n hn
 
 end Erdos1184
