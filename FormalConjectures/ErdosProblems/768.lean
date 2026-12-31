@@ -25,6 +25,8 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/768](https://www.erdosproblems.com/768)
 - [Er74b] Erdős, P., *Remarks on some problems in number theory*.
   Math. Balkanica (1974), 197–202.
+- [Li26] Li, E., *A Resolution of Erdős Problem 768: the Sylow Divisor Condition*.
+  [arXiv:2606.24872v2](https://arxiv.org/abs/2606.24872v2) (2026).
 -/
 
 @[expose] public section
@@ -78,6 +80,16 @@ $$\frac{\lvert A\cap[1,N]\rvert}{N}=
 theorem erdos_768 : ∃ c > 0, ∃ error : ℕ → ℝ,
     error =o[atTop] (fun _ ↦ (1 : ℝ)) ∧ ∀ᶠ N in atTop,
       erdos768Density N = Real.exp (-(c + error N) * erdos768Scale N) := by
+  sorry
+
+/-- Li [Li26, Theorem 1.1] claims the exact constant $1/(2\sqrt{\log 2})$.
+This records the stronger proposed conclusion using the counting function above. -/
+@[category research open, question, AMS 11]
+theorem erdos_768.variants.explicit_constant :
+    Tendsto (fun x : ℝ =>
+      Real.log (x / (erdos768Count ⌊x⌋₊ : ℝ)) /
+        (Real.sqrt (Real.log x) * Real.log (Real.log x)))
+      atTop (nhds (1 / (2 * Real.sqrt (Real.log 2)))) := by
   sorry
 
 end Erdos768
