@@ -44,7 +44,9 @@ is the maximum distance between two maximum-degree vertices (DeLaVina's
 `dist_max(M)`). Proven by Benny John (Feb. 2006), generalizing Schindl's proof
 of conjecture 17.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000051"]
 theorem conjecture18 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected) :
     let M : Set α := {v | G.degree v = G.maxDegree}
     (G.indepNum : ℝ) + ⌈Real.sqrt (distMaxSet G M : ℝ)⌉ ≤ b G := by

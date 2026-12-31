@@ -57,14 +57,18 @@ theorem erdos_399 :
   exact ⟨10, 48, 36, 4, by decide⟩
 
 /-- Erdős and Obláth [ErOb37] proved this is true when $(x,y)=1$ and $k\neq 4$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000010&version=1"]
 theorem erdos_399.variants.erdos_oblath {n x y k : ℕ} :
     x.Coprime y → 1 < x * y → 2 < k → k ≠ 4 →
       n ! ≠ x ^ k + y ^ k ∧ n ! + y ^ k ≠ x ^ k := by
   sorry
 
 /-- Pollack and Shapiro [PoSh73] proved there are no solutions to $n!=x^4-1$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000058"]
 theorem erdos_399.variants.pollack_shapiro (n x : ℕ) : n ! + 1 ≠ x ^ 4 := by
   sorry
 
@@ -126,7 +130,9 @@ $q_i$ is the sequence of primes congruent to $3\pmod{4}$ then $q_{i+1}<2q_i$ exc
 together with Fermat's theorem on the sums of two squares implies that the only solution to
 $n!=x^2+y^2$ is $6!=12^2+24^2$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000058"]
 theorem erdos_399.variants.sum_two_squares :
     ∀ {n x y : ℕ}, 1 < x * y → n ! = x ^ 2 + y ^ 2 →
       n = 6 ∧ (x = 12 ∧ y = 24 ∨ x = 24 ∧ y = 12) := by

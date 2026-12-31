@@ -38,6 +38,12 @@ number fields.
 - [Wikipedia: Dedekind zeta function](https://en.wikipedia.org/wiki/Dedekind_zeta_function)
 - J. Neukirch, *Algebraic Number Theory*, Springer (Grundlehren 322), 1999, Chapter VII, §5.
 - D. A. Marcus, *Number Fields*, Springer (GTM 81), 1977, Chapter VII.
+
+OpenAI has announced a proof: *The extended Riemann hypothesis for Dedekind zeta functions*,
+OpenAI Math Release preprint, 11 December 2026, not yet refereed
+([preprint](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf)).
+Its [Lean development](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean)
+claims a Lean proof of `OAI.NumberTheory.ERH.extended_riemann_hypothesis` with the statement given here.
 -/
 
 @[expose] public section
@@ -69,7 +75,7 @@ Dirichlet $L$-function of $\chi$ which is always a set of non-positive integers.
   zeroes at all negative even integers (exclude $0$).
 - $\chi$ is odd, then the trivial zeroes are the negative odd integers.
 - $\chi \neq 1$ is even, then the trivial zeroes are the non-positive even integers. -/
-def trivialZeros {q : ℕ} (χ : DirichletCharacter ℂ q) : Set ℤ :=
+noncomputable def trivialZeros {q : ℕ} (χ : DirichletCharacter ℂ q) : Set ℤ :=
   if q = 1 then {-2 * (n + 1) | (n : ℕ) } else
     if χ.Odd then { -2 * n - 1 | (n : ℕ) } else
       { - 2 * n | (n : ℕ) }

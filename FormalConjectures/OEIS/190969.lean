@@ -80,7 +80,8 @@ Conjecture: Let $S(p) := \sum_{k=0}^{p-1} a(4k) \binom{2k}{k}^3 / (-4096)^k$.
 Then $S(p) \equiv 0 \pmod{p^3}$ for any odd prime $p \equiv 1, 2, 4 \pmod 7$.
 - _Zhi-Wei Sun_, Mar 13 2013
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000075&version=1"]
 theorem conjecture_2 (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2)
     (h7 : p % 7 ∈ ({1, 2, 4} : Finset ℕ)) :
     sMod p 3 = 0 := by

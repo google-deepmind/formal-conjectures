@@ -176,7 +176,9 @@ Klazar–Luca counting bound (2007, Theorem 1.2): there exists a constant $C > 0
 integer $x \ge 2$, the number of base-$10$ Keith integers at most $x$ satisfies
 $$\#\{N \le x : N \text{ is a Keith number}\} \le \frac{C x}{\sqrt{\log x}}.$$
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000059"]
 theorem klazar_luca_keith_counting_bound :
     ∃ C : ℝ, 0 < C ∧ ∀ x : ℕ, 2 ≤ x →
       ({N : ℕ | N ≤ x ∧ IsKeithNumber N}.ncard : ℝ) ≤

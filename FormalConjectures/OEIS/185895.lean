@@ -51,7 +51,7 @@ private lemma C_mul_X_pow_mul (a b : ℚ) (n m : ℕ) :
 /-- The sequence $a(n) = n! [x^n] \prod_{k=1}^n (1 - x^k / k!)$. -/
 noncomputable def a (n : ℕ) : ℤ :=
   if n = 0 then 1
-  else (coeff (p n) n * (n.factorial : ℚ)).floor
+  else ((p n).coeff n * (n.factorial : ℚ)).floor
 
 @[category test, AMS 11]
 theorem a_0 : a 0 = 1 := by rfl

@@ -48,7 +48,9 @@ $\frac{3}{4}n$ distinct distances to the other points. This gives infinitely man
 enough to refute the statement with $\varepsilon = 1/8$. See `Erdos654.erdos_654.variants.feng`.
 -/
 @[category research solved, question, AMS 52, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-02-000006"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-02-000006",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-03-000009"]
 theorem erdos_654.parts.i :
     ¬ ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop, ∀ A : Finset ℝ², #A = n → NoFourConcyclic A →
       ∃ x ∈ A, (1 - ε) * (n : ℝ) < (distinctDistancesFrom A x : ℝ) := by
@@ -57,8 +59,12 @@ theorem erdos_654.parts.i :
 /--
 Let $f(n)$ be as in `erdos_654.parts.i`. Is it true that $f(n) > (\frac{1}{3}+c)n$ for some
 constant $c>0$ and all large $n$?
+
+Yes. The [Solved Conjectures project](https://github.com/1337isnot1337/solved-conjectures/pull/968)
+proved the stronger bound for the average over all pins, allowing arbitrary collinearities.
 -/
-@[category research open, question, AMS 52]
+@[category research solved, question, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000013&version=1"]
 theorem erdos_654.parts.ii :
     ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, ∀ A : Finset ℝ², #A = n → NoFourConcyclic A →
       ∃ x ∈ A, (1 / 3 + c) * (n : ℝ) < (distinctDistancesFrom A x : ℝ) := by
@@ -105,7 +111,9 @@ The construction places $2m$ points on each of two perpendicular lines, so it is
 position. Each point has at most $3m - 1$ distinct distances to the other points.
 -/
 @[category research solved, AMS 52, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-02-000006"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-02-000006",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-03-000009"]
 theorem erdos_654.variants.feng (m : ℕ) (hm : 10 ≤ m) :
     ∃ A : Finset ℝ², #A = 4 * m ∧ NoFourConcyclic A ∧
       ∀ x ∈ A, distinctDistancesFrom A x < 3 * m := by
@@ -117,8 +125,12 @@ additional assumption that no three points are on a line. Let $x_1,\ldots,x_n\in
 no three points on a line and no four points on a circle. Is there some $x_i$ with at least
 $(\frac{1}{3}+c)n$ distinct distances to the other $x_j$, for some constant $c>0$ and all large
 $n$?
+
+Yes. The bound in `erdos_654.parts.ii` holds even when three points are collinear, so the
+same constant and threshold work in general position.
 -/
-@[category research open, question, AMS 52]
+@[category research solved, question, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000013&version=1"]
 theorem erdos_654.variants.general_position :
     ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, ∀ A : Finset ℝ², #A = n → InGeneralPosition A →
       ∃ x ∈ A, (1 / 3 + c) * (n : ℝ) < (distinctDistancesFrom A x : ℝ) := by

@@ -105,7 +105,8 @@ theorem erdos_867.variants.adenwalla (ε : ℝ) (hε : 0 < ε) :
 /--
 Freud [Fr93] constructed a sequence with density $\geq 19/36$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem erdos_867.variants.freud :
     ∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in atTop, ∃ A ⊆ Finset.Icc 1 N, ConsecutiveSumFree A ∧
       (((19 / 36 : ℝ) - ε) * (N : ℝ) ≤ (A.card : ℝ)) := by
@@ -116,7 +117,8 @@ The current best bounds are due to Coppersmith and Phillips [CoPh96], who prove 
 maximal size of such an $A$ satisfies
 $$\frac{13}{24}N -O(1)\leq \lvert A\rvert.$$
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem erdos_867.variants.coppersmith_phillips_lower_bound :
     ∃ C : ℝ, ∀ N : ℕ, ∃ A ⊆ Finset.Icc 1 N, ConsecutiveSumFree A ∧
       ((13 / 24 : ℝ) * (N : ℝ) - C ≤ (A.card : ℝ)) := by

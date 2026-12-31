@@ -44,4 +44,53 @@ theorem erdos_243 (a : ℕ → ℕ) (ha₀ : StrictMono a)
       ∀ᶠ n in atTop, a n = a (n - 1) ^ 2 - a (n - 1) + 1 := by
   sorry
 
+/--
+Sublinear positive variation of the inverse product ratio forces eventual
+Sylvester rigidity, under the hypotheses of Erdős Problem 243.
+-/
+@[category research solved, AMS 40, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000039&version=1"]
+theorem erdos_243.variants.eventually_sylvester_of_sublinear_pos_var
+    (a : ℕ → ℕ) (ha : StrictMono a) (_hpos : ∀ n, 0 < a n)
+    (htend : Tendsto (fun n => (a n : ℝ) / (a (n - 1) : ℝ) ^ 2) atTop (𝓝 1))
+    (hsum : Summable (fun n => (1 : ℚ) / (a n : ℚ)))
+    (N0 : ℕ)
+    (hvar : ∀ M : ℕ, ∃ n, M ≤ n ∧ 0 < n ∧
+      (M : ℚ) * (∑ k ∈ Finset.range n,
+        max 0 ((∏ i ∈ Finset.range (k + 1), ((a (N0 + i) : ℚ) ^ 2 / (a (N0 + i + 1) : ℚ))) -
+               (∏ i ∈ Finset.range k, ((a (N0 + i) : ℚ) ^ 2 / (a (N0 + i + 1) : ℚ))))) ≤ (n : ℚ)) :
+    ∀ᶠ n in atTop, a n = a (n - 1) ^ 2 - a (n - 1) + 1 := by
+  sorry
+
+/--
+Exponential repulsion dichotomy: under the hypotheses of Erdős Problem 243,
+either the sequence is eventually Sylvester, or
+$|a_{n+1}/a_n^2 - 1| > q^{-n}$ eventually for every rational $q > 1$.
+-/
+@[category research solved, AMS 40, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000039&version=1"]
+theorem erdos_243.variants.eventually_sylvester_or_exp_repulsion
+    (a : ℕ → ℕ) (ha : StrictMono a) (_hpos : ∀ n, 0 < a n)
+    (htend : Tendsto (fun n => (a n : ℝ) / (a (n - 1) : ℝ) ^ 2) atTop (𝓝 1))
+    (hsum : Summable (fun n => (1 : ℚ) / (a n : ℚ))) :
+    (∀ᶠ n in atTop, a n = a (n - 1) ^ 2 - a (n - 1) + 1) ∨
+    (∀ q : ℚ, 1 < q → ∀ᶠ n in atTop,
+      (1 : ℚ) / q ^ n < |(a (n + 1) : ℚ) / (a n : ℚ) ^ 2 - 1|) := by
+  sorry
+
+/--
+Sharp floor-shift classification: for $c \ge 0$, there exist $\alpha > 1$
+with $\sum_n 1/\lfloor \alpha^{2^n} + c \rfloor$ rational (summable over
+$\mathbb{Q}$) if and only if $1/2 \le c < 3/2$.
+-/
+@[category research solved, AMS 40, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000039&version=1"]
+theorem erdos_243.variants.exists_rational_intFloor_add_const_iff_nonneg
+    (c : ℝ) (hc0 : 0 ≤ c) :
+    (∃ α : ℝ, 1 < α ∧
+      Summable (fun n : ℕ =>
+        (1 : ℚ) / ((Int.floor (α ^ (2 ^ n) + c) : ℤ) : ℚ))) ↔
+    1 / 2 ≤ c ∧ c < 3 / 2 := by
+  sorry
+
 end Erdos243

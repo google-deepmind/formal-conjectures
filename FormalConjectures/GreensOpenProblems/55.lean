@@ -62,7 +62,8 @@ $e_p(t) = \exp(2\pi i t/p)$?
 
 NOTE: here "correlate" means that the inner product is at least $C(\delta) > 0$, see [GTZ12, Conjecture 1.2].
 -/
-@[category research open, question, AMS 5 11]
+@[category research solved, question, AMS 5 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000065&version=1"]
 theorem green_55 :
     ∀ (p : ℕ) [Fact p.Prime] (hp : p ≠ 2), ∃ C : ℝ → ℝ, (∀ δ > 0, 0 < C δ) ∧
       ∀ (δ : ℝ) (hδ : 0 < δ) (n : ℕ)

@@ -69,7 +69,8 @@ theorem rowlandDiff_small_witnesses :
 Rowland's theorem (2008): for every $n \ge 2$, the step $d(n) = a(n) - a(n - 1)$ equals $1$ or is
 prime.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000157"]
 theorem rowland_diff_eq_one_or_prime {n : ℕ} (hn : 2 ≤ n) :
     rowlandDiff n = 1 ∨ (rowlandDiff n).Prime := by
   sorry

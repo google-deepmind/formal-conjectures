@@ -60,7 +60,8 @@ theorem not_isZNumber_one : ¬ IsZNumber 1 := by
 /--
 Mahler [Mah68] proved that the set of Z-numbers has Lebesgue measure zero.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000157"]
 theorem problem_10_9.variants.measure_zero :
     MeasureTheory.volume {ξ : ℝ | IsZNumber ξ} = 0 := by
   sorry
@@ -69,7 +70,8 @@ theorem problem_10_9.variants.measure_zero :
 Flatto, Lagarias, and Pollington [FLP95] proved that the set of Z-numbers has
 Hausdorff dimension strictly less than $1$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000157"]
 theorem problem_10_9.variants.dimH_lt_one :
     dimH {ξ : ℝ | IsZNumber ξ} < 1 := by
   sorry

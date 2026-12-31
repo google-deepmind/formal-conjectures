@@ -44,7 +44,9 @@ theorem erdos_4 : (∀ C > 0, Erdos4For C) := by
   sorry
 
 /-- Rankin's theorem: there exists a positive constant $C$ such that `Erdos4For C` holds. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000058"]
 theorem erdos_4.variants.rankin :
     ∃ C > 0, Erdos4For C := by
   sorry
