@@ -24,8 +24,16 @@ Score at stage $n$ in "tug of war" between prime gap increases vs. prime gap dec
 start with score $= 0$ at $n = 1$ and at stage $k > 1$, increase (resp. decrease) the score by $1$
 if the $k$-th prime gap is greater (resp. less) than the previous prime gap.
 
+For every $m \ge 2$ there are $m$ consecutive prime gaps $\delta_1 < \dots < \delta_m$
+[BFT15, Corollary 1], and the score increases by $m - 1$ along them. So the score is not
+bounded from both sides: `conjecture2` and `conjecture3` do not both have a positive answer.
+
 *References:*
-- [A092243](https://oeis.org/A092243)-/
+- [A092243](https://oeis.org/A092243)
+- [BFT15] W. D. Banks, T. Freiberg and C. L. Turnage-Butterbaugh, *Consecutive primes in tuples*,
+  Acta Arith. 167 (2015), 261–266, [doi:10.4064/aa167-3-4](https://doi.org/10.4064/aa167-3-4),
+  [arXiv:1311.7003](https://arxiv.org/abs/1311.7003).
+-/
 
 @[expose] public section
 
