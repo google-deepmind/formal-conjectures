@@ -81,6 +81,10 @@ theorem erdos_132.parts.ii :
 /--
 Hopf and Pannwitz [HoPa34] proved that the largest distance between points of $A$ can occur at
 most $n$ times.
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/erdos-132-hopf-pannwitz-lean` (commit `01cdaf2`).
 -/
 @[category research solved, AMS 52]
 theorem erdos_132.variants.hopf_pannwitz (P : Finset ℝ²) (hP : P.Nonempty) :
