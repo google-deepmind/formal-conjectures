@@ -40,6 +40,10 @@ theorem erdos_723 :
 
 /--
 These always exist if $n$ is a prime power.
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/prime-power-projective-plane-lean` (commit `d0baf7b`).
 -/
 @[category research solved, AMS 5]
 theorem erdos_723.variants.prime_power_is_projplane_order :
