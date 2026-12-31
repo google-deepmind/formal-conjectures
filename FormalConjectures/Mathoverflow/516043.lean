@@ -35,10 +35,15 @@ Schanuel's conjecture. The question concerns only finite sums.
 namespace Mathoverflow516043
 
 /-- Are there finite, disjoint, nonempty sets $A,B$ of positive integers for which the sums of
-$n^{-\sqrt{2}}$ over $A$ and over $B$ are equal? -/
-@[category research open, question, AMS 11]
+$n^{-\sqrt{2}}$ over $A$ and over $B$ are equal?
+
+The answer is no: this follows from Schanuel's conjecture (proved in Lean 4 in
+`openai/math@0a7d702b`, independently verified at `https://math.mit.edu/~drew/schanuel/`), with
+a verbatim Lean 4 disproof verified in
+`https://github.com/Magicalliuning/mathoverflow-516043-lean` (commit `ae21db7`). -/
+@[category research solved, question, AMS 11]
 theorem mathoverflow_516043 :
-    ∃ A B : Finset ℕ, A.Nonempty ∧ B.Nonempty ∧ Disjoint A B ∧ 0 ∉ A ∧ 0 ∉ B ∧
+    ¬ ∃ A B : Finset ℕ, A.Nonempty ∧ B.Nonempty ∧ Disjoint A B ∧ 0 ∉ A ∧ 0 ∉ B ∧
       (∑ n ∈ A, 1 / (n : ℝ) ^ Real.sqrt 2) = ∑ n ∈ B, 1 / (n : ℝ) ^ Real.sqrt 2 := by
   sorry
 
