@@ -100,7 +100,8 @@ primitive elements of the field $F$ (i.e., generators of the multiplicative grou
 $F \setminus \{0\}$).
 - _Zhi-Wei Sun_
 -/
-@[category research open, AMS 11 12]
+@[category research solved, AMS 11 12,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000074&version=1"]
 theorem conjecture_4 (F : Type*) [Field F] [Fintype F] (hF : Fintype.card F > 7) :
     let m := Fintype.card F - 1
     ∃ a : Fin m ≃ Fˣ,
@@ -115,7 +116,8 @@ $b_1 b_2 + 1, b_2 b_3 + 1, \dots, b_{q-2} b_{q-1} + 1, b_{q-1} b_1 + 1$ are prim
 of the field $F$ (i.e., generators of the multiplicative group $F \setminus \{0\}$).
 - _Zhi-Wei Sun_
 -/
-@[category research open, AMS 11 12]
+@[category research solved, AMS 11 12,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000074&version=1"]
 theorem conjecture_5 (F : Type*) [Field F] [Fintype F] (hF : Fintype.card F > 7) :
     let m := Fintype.card F - 1
     ∃ b : Fin m ≃ Fˣ,
