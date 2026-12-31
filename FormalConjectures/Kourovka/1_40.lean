@@ -35,20 +35,16 @@ guarantees that the product of two normal nilpotent subgroups is nilpotent.
 
 open scoped commutatorElement
 
+open Group
+
 namespace Kourovka.«1.40»
 
 variable {G : Type*} [Group G]
 
-/-- The iterated commutator $[x,\, {}_n y]$, defined by $[x,\, {}_0 y] = x$ and
-$[x,\, {}_{n+1} y] = [[x,\, {}_n y], y]$. -/
-def engelCommutator (x y : G) : ℕ → G
-  | 0 => x
-  | n + 1 => ⁅engelCommutator x y n, y⁆
-
 /-- An element $y$ of a group $G$ is a (left) Engel element if for every
 $x \in G$ there is some $n$ with $[x,\, {}_n y] = 1$. -/
 def IsEngelElement (y : G) : Prop :=
-  ∀ x : G, ∃ n : ℕ, engelCommutator x y n = 1
+  ∀ x : G, ∃ n : ℕ, engelCommutator' x y n = 1
 
 /-- A nilgroup (Engel group) is a group in which every element is an Engel
 element. -/
