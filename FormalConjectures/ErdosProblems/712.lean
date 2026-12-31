@@ -60,7 +60,11 @@ theorem erdos_712.variants.limit_exists (r k : ℕ) :
   sorry
 
 /-- Turán's theorem gives the graph case:
-$\mathrm{ex}_2(n,K_k)/\binom{n}{2}\to 1-1/(k-1)$. -/
+$\mathrm{ex}_2(n,K_k)/\binom{n}{2}\to 1-1/(k-1)$.
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/erdos-712-turan-graph-limit-lean` (commit `7e6ff92`). -/
 @[category research solved, AMS 5]
 theorem erdos_712.variants.graph_case (k : ℕ) (hk : 2 ≤ k) :
     Tendsto (fun n : ℕ ↦ (Hypergraph.cliqueExtremalNumber n 2 k : ℝ) / n.choose 2)
@@ -68,7 +72,11 @@ theorem erdos_712.variants.graph_case (k : ℕ) (hk : 2 ≤ k) :
   sorry
 
 /-- With denominator $n^2$, Turán's graph limit is
-$\frac12(1-1/(k-1))$. The factor $\frac12$ comes from the normalization. -/
+$\frac12(1-1/(k-1))$. The factor $\frac12$ comes from the normalization.
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/erdos-712-turan-graph-limit-lean` (commit `7e6ff92`). -/
 @[category research solved, AMS 5]
 theorem erdos_712.variants.graph_case_div_sq (k : ℕ) (hk : 2 ≤ k) :
     Tendsto (fun n : ℕ ↦ (Hypergraph.cliqueExtremalNumber n 2 k : ℝ) / (n : ℝ) ^ 2)
