@@ -42,6 +42,11 @@ the vertex connectivity.
 The claim is false. Take two copies of the $8$-cycle $u_0 \dots u_7$ with the chords $u_1 u_7$ and
 $u_3 u_5$. Join the two copies of $u_0$ by a path of length $2$, and do the same for the two copies
 of $u_4$ ($18$ vertices). This graph has no Hamiltonian path. Here $\lambda_{\max} = 2 = \kappa$.
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/wowii-202-hamiltonian-counterexample-lean`
+(commit `61ef15a2568f226e72ab374890bff54fe0493263`).
 -/
 @[category research solved, AMS 5]
 theorem conjecture202 :
