@@ -81,6 +81,10 @@ theorem erdos_644.variants.r_eq_three (k : ℕ) (hk : 1 ≤ k) :
 /--
 Erdős, Fon-Der-Flaass, Kostochka, and Tuza [EFKT92] proved that
 $f(k, 4) = \lceil \frac{3}{2}k \rceil$ for all $k \geq 2$.
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/erdos-644-hypergraph-transversal-four-lean` (commit `5d2f202`).
 -/
 @[category research solved, AMS 5]
 theorem erdos_644.variants.r_eq_four (k : ℕ) (hk : 2 ≤ k) :
