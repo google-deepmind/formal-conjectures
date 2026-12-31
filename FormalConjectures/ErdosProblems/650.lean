@@ -161,4 +161,19 @@ theorem windowMatching_real_iff_event_starts (A : Finset ℕ) (r w : ℕ)
         (x = 1 ∨ ∃ a ∈ A, a ∣ x) → WindowMatching A r w (x : ℝ) := by
   sorry
 
+/-- At width $2N$, it suffices to test the first start and multiples of labels
+with fewer than $r-1$ remaining multiples and no replacement at the entering endpoint.
+If all $r-1$ remaining multiples of a departing label are occupied, another label
+can move off this grid and free a witness. -/
+@[category API, AMS 5 11,
+  formal_proof using lean4 at
+  "https://github.com/Svyable/erdos-650/blob/4190bc0b1a00dc754a4525d22a9f281ca7900280/research/critical-starts/Bridge.lean#L105"]
+theorem windowMatching_real_iff_sparse (A : Finset ℕ) (r N : ℕ)
+    (ha : A ⊆ Finset.Icc 1 N) :
+    (∀ x : ℝ, 1 ≤ x → WindowMatching A r (2 * N) x) ↔
+      ∀ x : ℕ, x ∈ Finset.Icc 1 (A.lcm id) →
+        (x = 1 ∨ ∃ d ∈ A, d ∣ x ∧ 2 * N ≤ d * (r - 1) ∧ ¬ d ∣ 2 * N - 1) →
+          WindowMatching A r (2 * N) x := by
+  sorry
+
 end Erdos650
