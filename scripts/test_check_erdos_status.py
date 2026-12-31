@@ -16,13 +16,14 @@
 
 import contextlib
 import io
-import os
-import tempfile
 import unittest
-from unittest import mock
 
-import check_erdos_status
-from check_erdos_status import issues_to_close, problem_status, yaml_status_to_category
+from check_erdos_status import (
+    issues_to_close,
+    problem_status,
+    scan_lean_content,
+    yaml_status_to_category,
+)
 
 
 def issue(number, problem, repo="solved", site="formally solved"):
@@ -182,47 +183,92 @@ class IssuesToCloseTest(unittest.TestCase):
             issues_to_close(issues, still_open={"209"}, known={"71", "209"}), [1])
 
 
-LINK = 'formal_proof using lean4 at "https://example.com/proof"'
+class ScanLeanContentTest(unittest.TestCase):
+    def test_multiline_attribute_and_formal_proof(self):
+        content = (
+            "@[category research solved,\n"
+            '  formal_proof using lean4 at "https://example.com/1",\n'
+            "  AMS 5 11]\n"
+            "theorem erdos_1 (n : Nat) : True := by sorry\n"
+        )
+        self.assertEqual(scan_lean_content(content, "1"), "formally solved")
 
+    def test_inline_comment_after_attribute(self):
+        content = (
+            "@[category research solved, AMS 5] -- TODO(someone): verify\n"
+            "theorem erdos_228 : True := by sorry\n"
+        )
+        self.assertEqual(scan_lean_content(content, "228"), "solved")
 
-def theorem(name, category="solved", link=False):
-    """A Lean theorem with a category attribute and, if `link`, a `formal_proof` link."""
-    attributes = f"category research {category}, AMS 5" + (f", {LINK}" if link else "")
-    return f"@[{attributes}]\ntheorem {name} : True := by\n  sorry\n"
+    def test_lemma_without_underscore(self):
+        content = (
+            "@[category research open, AMS 5]\n"
+            "lemma erdos170 : True := by sorry\n"
+        )
+        self.assertEqual(scan_lean_content(content, "170"), "open")
 
+    def test_category_not_first_and_stacked_attributes(self):
+        content = (
+            "@[AMS 11,\n"
+            "  category research open]\n"
+            '@[formal_proof using lean4 at "https://example.com/99"]\n'
+            "noncomputable theorem erdos_99.parts.i : True := by sorry\n"
+        )
+        self.assertEqual(scan_lean_content(content, "99"), "open")
 
-class ScanLeanFilesTest(unittest.TestCase):
+    def test_ignores_variants_only_and_other_problem_numbers(self):
+        content = (
+            "@[category research open, AMS 5]\n"
+            "theorem erdos_42.variants.weak : True := by sorry\n"
+            "@[category research solved, AMS 5]\n"
+            "theorem erdos_43 : True := by sorry\n"
+        )
+        self.assertIsNone(scan_lean_content(content, "42"))
 
-    def scan(self, *theorems):
-        """The status the script reads for problem 71 from a file with these theorems."""
-        with tempfile.TemporaryDirectory() as directory:
-            with open(os.path.join(directory, "71.lean"), "w") as f:
-                f.write("\n".join(theorems))
-            with mock.patch.object(check_erdos_status, "ERDOS_DIR", directory):
-                return check_erdos_status.scan_lean_files()["71"]
+    def test_does_not_confuse_erdos_1_with_erdos_10(self):
+        content = (
+            "@[category research solved, AMS 5]\n"
+            "theorem erdos_10 : True := by sorry\n"
+        )
+        self.assertIsNone(scan_lean_content(content, "1"))
 
-    def test_a_link_on_the_main_theorem_counts(self):
-        self.assertEqual(self.scan(theorem("erdos_71", link=True)), "formally solved")
+    def test_ignores_comments_between_and_inside_attributes(self):
+        content = (
+            "@[simp] -- Previously category research open\n"
+            "@[category research solved, AMS 5]\n"
+            "theorem erdos_42 : True := by trivial\n"
+        )
+        self.assertEqual(scan_lean_content(content, "42"), "solved")
 
-    def test_a_link_on_a_variant_does_not_count_for_the_main_theorem(self):
-        # Erdős 1015 has this shape: only its variants have a `formal_proof` link.
-        self.assertEqual(
-            self.scan(theorem("erdos_71"), theorem("erdos_71.variants.weak", link=True)),
-            "solved")
+        multiline = (
+            "@[simp, -- category research open\n"
+            "  category research solved,\n"
+            '  formal_proof using lean4 at "https://example.com/category research open"]\n'
+            "theorem erdos_43 : True := by trivial\n"
+        )
+        self.assertEqual(scan_lean_content(multiline, "43"), "formally solved")
 
-    def test_a_link_on_one_part_does_not_count_for_the_others(self):
-        self.assertEqual(
-            self.scan(theorem("erdos_71.parts.i", link=True), theorem("erdos_71.parts.ii")),
-            "solved")
+    def test_ignores_attribute_and_bracket_syntax_in_comments(self):
+        inter_attr = (
+            "@[simp] -- Previously @[category research open]\n"
+            "@[category research solved, AMS 5]\n"
+            "theorem erdos_42 : True := by trivial\n"
+        )
+        self.assertEqual(scan_lean_content(inter_attr, "42"), "solved")
 
-    def test_links_on_every_part_count(self):
-        self.assertEqual(
-            self.scan(theorem("erdos_71.parts.i", link=True),
-                      theorem("erdos_71.parts.ii", link=True)),
-            "formally solved")
+        closing_bracket_in_comment = (
+            "@[category research solved, -- closing ]\n"
+            "  AMS 5]\n"
+            "theorem erdos_42 : True := by trivial\n"
+        )
+        self.assertEqual(scan_lean_content(closing_bracket_in_comment, "42"), "solved")
 
-    def test_a_link_does_not_upgrade_an_open_theorem(self):
-        self.assertEqual(self.scan(theorem("erdos_71", "open", link=True)), "open")
+        nested_block = (
+            "/- outer /- @[category research open] -/ [still comment] -/\n"
+            '@[category research solved, formal_proof using lean4 at "https://example.com/--]"]\n'
+            "theorem erdos_44 : True := by trivial\n"
+        )
+        self.assertEqual(scan_lean_content(nested_block, "44"), "formally solved")
 
 
 if __name__ == "__main__":

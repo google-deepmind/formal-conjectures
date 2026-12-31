@@ -29,13 +29,17 @@ The main theorems are:
 - `DeGiorgi_ge_nine`: the conclusion of the conjecture does not hold if $n ≥ 9$.
 
 The cases $1 ≤ n ≤ 8$ are also listed individually to enable partial solutions.
-The cases $1 ≤ n ≤ 3$ are solved, while $4 ≤ n ≤ 8$ remains open.
+The cases $1 ≤ n ≤ 4$ are solved, while $5 ≤ n ≤ 8$ remains open.
 
 ## Existing results
 - The case $n = 1$ trivially holds ($u$ is injective since $∂_1 u > 0$).
 - The case $n = 2$ was proven by Ghoussoub and Gui.
 - The case $n = 3$ was proven by Ambrosio and Cabré.
+- The case $n = 4$ was proven independently by Liu, Luo, Wang, Wei, Wei, and Wu, and by Chan,
+  Fernández-Real, Figalli, Florit-Simon, and Serra.
 - The case $4 ≤ n ≤ 8$ was proven under an extra assumption by Savin.
+- OpenAI claims a proof of the case $n = 8$, which would also give $5 ≤ n ≤ 7$. The proof is in an
+  unrefereed preprint, so these cases are still tagged open.
 - The counterexample for $n ≥ 9$ was proven by Del Pino, Kowalczyk, and Wei.
 
 ## References
@@ -43,8 +47,18 @@ The cases $1 ≤ n ≤ 3$ are solved, while $4 ≤ n ≤ 8$ remains open.
   Mathematische Annalen 311 (1998) proves the conjecture for $n = 2$.
 * [Ambrosio, Cabré](https://doi.org/10.1090/S0894-0347-00-00345-3),
   Journal of the American Mathematical Society 13 (2000) proves the conjecture for $n = 3$.
+* Y. Liu, T. Luo, K. Wang, J. Wei, Y. Wei, and K. Wu, *Stable De Giorgi conjecture of the
+  Allen–Cahn equation in $ℝ^3$*, [arXiv:2609.21680](https://arxiv.org/abs/2609.21680) (2026),
+  Theorem 1.2, proves the conjecture for $n = 4$.
+* H. Chan, X. Fernández-Real, A. Figalli, E. Florit-Simon, and J. Serra, *Stable solutions of the
+  Allen–Cahn equation in dimension three are one-dimensional*,
+  [arXiv:2609.30194](https://arxiv.org/abs/2609.30194) (2026), Corollary 1.2, proves the
+  conjecture for $n = 4$.
 * [Savin](https://doi.org/10.4007/annals.2009.169.41),
   Annals of Mathematics 169 (2009) proves the case $4 ≤ n ≤ 8$ under an additional assumption.
+* OpenAI, *A positive resolution of De Giorgi's conjecture in dimension eight*,
+  [PDF](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/De-Giorgis-conjecture-in-dimension-eight-September-26-2026/article.pdf)
+  (2026), Theorem 1.1, claims a proof of the conjecture for $n = 8$.
 * [Del Pino, Kowalczyk, Wei](http://dx.doi.org/10.4007/annals.2011.174.3.3),
   Annals of Mathematics 174 (2011) shows that the condition $n ≤ 8$ is sharp.
 -/
@@ -137,8 +151,12 @@ theorem DeGiorgi_three : (DeGiorgi_conclusion 3) := by
 
 /--
 De Giorgi's conjecture holds in dimension $n = 4$.
+
+This was proven independently by Liu, Luo, Wang, Wei, Wei, and Wu (arXiv:2609.21680, Theorem 1.2)
+and by Chan, Fernández-Real, Figalli, Florit-Simon, and Serra (arXiv:2609.30194, Corollary 1.2).
+Both show that bounded stable solutions in $ℝ^3$ are one-dimensional, which gives the case $n = 4$.
 -/
-@[category research open, AMS 35]
+@[category research solved, AMS 35]
 theorem DeGiorgi_four : (DeGiorgi_conclusion 4) := by
   sorry
 
@@ -165,6 +183,10 @@ theorem DeGiorgi_seven : (DeGiorgi_conclusion 7) := by
 
 /--
 De Giorgi's conjecture holds in dimension $n = 8$.
+
+OpenAI claims a proof in an unrefereed preprint ("A positive resolution of De Giorgi's conjecture in
+dimension eight", 2026, Theorem 1.1). If it holds, it also gives the cases $5 ≤ n ≤ 7$: a solution
+on $ℝ^n$ extends to $ℝ^8$ by making it constant in the extra variables.
 -/
 @[category research open, AMS 35]
 theorem DeGiorgi_eight : (DeGiorgi_conclusion 8) := by
