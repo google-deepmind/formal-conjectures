@@ -43,6 +43,10 @@ namespace Hilbert7
 Hilbert's seventh problem, also known as the Gelfond–Schneider theorem: If $a$ is algebraic with
 $a \neq 0, 1$ and if $b$ is algebraic and irrational, then every value of the complex power $a^b$
 is transcendental.
+
+A verbatim Lean 4 reduction from Schanuel's conjecture (proved in `openai/math@0a7d702b`,
+independently verified at `https://math.mit.edu/~drew/schanuel/`) is verified in
+`https://github.com/Magicalliuning/hilbert-7th-problem-schanuel-lean` (commit `62c31f5`).
 -/
 @[category research solved, AMS 11]
 theorem hilbert_7th_problem
@@ -57,6 +61,10 @@ Real form of Hilbert's seventh problem: If $a$ is algebraic with $0 < a$, $a \ne
 algebraic and irrational, then the real power $a^b$ is transcendental.
 
 For irrational $b$, a negative $a$ has no real power $a^b$, so the real statement needs $0 < a$.
+
+A verbatim Lean 4 reduction from Schanuel's conjecture (proved in `openai/math@0a7d702b`,
+independently verified at `https://math.mit.edu/~drew/schanuel/`) is verified in
+`https://github.com/Magicalliuning/hilbert-7th-problem-schanuel-lean` (commit `62c31f5`).
 -/
 @[category research solved, AMS 11]
 theorem hilbert_7th_problem_real
