@@ -128,6 +128,10 @@ lemma grothendieck_set_nonempty : grothendieckSet.Nonempty :=
 /--
 There exists a finite bound in the Grothendieck inequality that is universal in dimension.
 This can be quickly deduced from the real bound established in [Gro53], see [Pis12].
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/grothendieck-inequality-bounded-lean` (commit `029a4f9`).
 -/
 @[category research solved, AMS 42 46 47]
 theorem grothendieck_set_bounded : BddAbove grothendieckSet := by
