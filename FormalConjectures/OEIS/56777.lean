@@ -18,7 +18,7 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# Divisibility of $2^n + 1$ by $n$
+# Composite $n$ with $\varphi(n+12) = \varphi(n) + 12$ and $\sigma(n+12) = \sigma(n) + 12$
 
 A56777 lists composite numbers $n$ satisfying both $\varphi(n+12) = \varphi(n) + 12$ and
 $\sigma(n+12) = \sigma(n) + 12$.
@@ -119,7 +119,12 @@ theorem a_11009 : A 11009 := by
   apply a_of_comesFromPrimeQuadruple
   exact ⟨101, by decide, by decide, by decide, by decide, by rfl⟩
 
-/-- All members of the sequence A56777 come from prime quadruples. -/
+/--
+All members of the sequence A56777 come from prime quadruples.
+- Jud McCranie, Oct 11 2000
+
+This has been verified up to $10^{12}$ (Himaghna Roy Choudhury, Jun 05 2026).
+-/
 @[category research open, AMS 11]
 theorem comesFromPrimeQuadruple_of_a {n : ℕ} (h : A n) : ComesFromPrimeQuadruple n := by
   sorry
