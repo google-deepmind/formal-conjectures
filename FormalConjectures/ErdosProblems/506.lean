@@ -105,6 +105,10 @@ theorem erdos_506.variants.small_n (n : ℕ) (hn : 4 ≤ n) (hn' : n ≤ 393) :
 Segre's observation: the lower bound $\binom{n-1}{2}$ (without the correction of [PuSm]) is
 already false for $n = 8$, as witnessed by the projection of a cube onto a plane. Hence the minimum
 number of circles determined by $8$ such points is strictly less than $\binom{7}{2} = 21$.
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/erdos-506-segre-eight-points-lean` (commit `62cd3ac`).
 -/
 @[category research solved, AMS 51 52]
 theorem erdos_506.variants.segre_n_eq_eight :
