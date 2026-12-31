@@ -77,7 +77,6 @@ theorem totient_N_pos (k : ℕ) : 0 < (N k).totient := by
   rw [Nat.totient_pos]
   exact primorial_pos (Nat.nth Nat.Prime k)
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Let $N_k=2\cdot 3\cdots p_k$ and $\{a_1<a_2<\cdots <a_{\phi(N_k)}\}$ be the integers $<N_k$ which
 are relatively prime to $N_k$. Then, for any $c\geq 0$, the limit
@@ -93,13 +92,14 @@ See also [234](https://www.erdosproblems.com/234) for a more difficult version o
 actual primes.
 -/
 @[category research solved, AMS 11,
-  formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos235.lean#L4266"]
+  formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos235.lean#L4266",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000145"]
 theorem erdos_235 :
     ∃ f : ℝ → ℝ, ContinuousOn f (Set.Ici (0 : ℝ)) ∧
       ∀ c, 0 ≤ c → Tendsto (fun k ↦ proportion k c) atTop (𝓝 (f c)) := by
   sorry
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Hooley [Ho65] proved that the limit in `erdos_235` is $1-e^{-c}$.
 For each fixed $c\geq 0$,
@@ -107,7 +107,9 @@ $$f(c)=(1+o(1))(1-e^{-c})$$
 as $k\to\infty$.
 -/
 @[category research solved, AMS 11,
-  formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos235.lean#L4266"]
+  formal_proof using lean4 at "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos235.lean#L4266",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000145"]
 theorem erdos_235.variants.hooley (c : ℝ) (hc : 0 ≤ c) :
     Tendsto (fun k ↦ proportion k c) atTop (𝓝 (1 - Real.exp (-c))) := by
   sorry
