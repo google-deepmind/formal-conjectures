@@ -157,7 +157,8 @@ theorem descartes_non_example_factor_gt_ten_pow_twelve (m w : ℕ)
 /-- **Banks–Güloğlu–Nevans–Saidak Uniqueness Theorem** [BGNS08] (see also [To21, §1]):
 $198{,}585{,}576{,}189$ is the unique cube-free Descartes integer with fewer than seven distinct
 prime divisors. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000157"]
 theorem descartes_cubeFree_lt_seven_primeFactors_unique (n : ℕ)
     (hd : IsDescartesNumber n) (hcf : Powerfree 3 n) (hcard : n.primeFactors.card < 7) :
     n = descartesExample := by
