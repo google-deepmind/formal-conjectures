@@ -101,7 +101,52 @@ $K_q$ does not have the rainbow property.
 @[category research solved, AMS 5]
 theorem erdos_811.variants.cliques (q : ℕ) (hq : 10 ≤ q) (hq4 : q % 4 = 2 ∨ q % 4 = 3) :
     ¬ HasRainbowProperty (⊤ : SimpleGraph (Fin q)) := by
-  sorry
+  unfold HasRainbowProperty; set m := (⊤ : SimpleGraph (Fin q)).edgeSet.ncard
+  have hm : m = q * (q - 1) / 2 := by simp [m, Sym2.ncard_diagSet_compl, Nat.choose_two_right]
+  have ho : Nat.Coprime 2 m := by
+    rw [Nat.coprime_two_left, Nat.odd_iff, hm]; grind [Nat.mul_mod q (q - 1) 4]
+  have : NeZero m := ⟨by obtain ⟨k, hk⟩ := Nat.coprime_two_left.mp ho; omega⟩
+  let d := (ZMod.unitOfCoprime 2 ho).mulLeft; let r := Fintype.equivFinOfCardEq (ZMod.card m)
+  rw [eventually_atTop]; rintro ⟨t, ht⟩; let V := Option (ZMod m × Fin t); let u (x : V) := (x.map Prod.fst).getD 0
+  let e : Fin (m * t + 1) ≃ V := Fintype.equivOfCardEq (by simp [V, ZMod.card])
+  let row (x : V) := (Equiv.swap x none).trans (Equiv.optionCongr
+    ((x.elim d (fun y => Equiv.addLeft y.1)).prodCongr (Equiv.refl (Fin t))))
+  let C : TopEdgeLabeling (Fin (m * t + 1)) (Fin m) := EdgeLabeling.mk (fun x y _ => r (u (row (e x) (e y)))) (by
+    intro x y h; simp [row, Equiv.swap_apply_def, h.ne, h.ne.symm, Equiv.optionCongr, u]
+    cases e x <;> cases e y <;> simp [d, two_mul, add_comm])
+  obtain ⟨f, hf⟩ := ht (m * t + 1) (by nlinarith [NeZero.pos m]) (by simp [Nat.ModEq]) C (by
+    intro i v; let g := e.trans (row (e v))
+    have h : g '' (C.labelGraph i).neighborSet v = (fun j : Fin t => some (r.symm i, j)) '' Set.univ := by
+      ext y; obtain ⟨w, rfl⟩ := g.surjective y
+      simp only [Set.mem_image, g.injective.eq_iff, exists_eq_right, mem_neighborSet, EdgeLabeling.labelGraph_adj]
+      change (∃ _ : v ≠ w, r (u (g w)) = i) ↔ _
+      rw [ne_eq, ← g.injective.eq_iff, show g v = none by simp [g, row, Equiv.optionCongr]]
+      rcases g w with _ | ⟨a, b⟩ <;> simp [u, ← r.eq_symm_apply, eq_comm]
+    rw [← Set.ncard_image_of_injective _ g.injective, h, Set.ncard_image_of_injective _ (by simp [Function.Injective])]
+    simp [Nat.mul_div_cancel_left _ (NeZero.pos m)])
+  have : Nonempty (Fin q) := ⟨⟨0, by omega⟩⟩; let z := e ∘ f.toHom; let S := Finset.univ.erase (Function.invFun z none)
+  have : Nonempty (⊤ : SimpleGraph (Fin q)).edgeSet := (Set.nonempty_of_ncard_ne_zero (NeZero.ne m)).to_subtype
+  have hz : Function.Injective z := e.injective.comp f.injective; let p := u ∘ z
+  let E (a : ZMod m) := (Function.invFun (EdgeLabeling.pullback C f.toHom) (r a)).val
+  have pair (i j) (hi : i ∈ S) (hj : j ∈ S) (h : i ≠ j) : E (p i + p j) = s(i, j) := by
+    have hn (k) (hk : k ∈ S) : z k ≠ none := by have := Function.leftInverse_invFun hz k; grind
+    suffices u (row (z i) (z j)) = p i + p j by
+      rw [← this]; exact congrArg Subtype.val (Function.leftInverse_invFun hf ⟨s(i, j), (top_adj _ _).mpr h⟩)
+    simp only [row, Equiv.trans_apply, Equiv.swap_apply_def, ite_eq_right (hz.ne h.symm), ite_eq_right (hn j hj)]
+    unfold p Function.comp; cases hi' : z i <;> cases hj' : z j <;> first | rfl | grind
+  let T i := S \ insert i (E (p i + p i)).toFinset
+  have bound : (S.sigma (α := fun _ => Fin q) T).card ≤ m := by
+    rw [← ZMod.card m, ← Finset.card_univ]
+    refine Finset.card_le_card_of_injOn (fun a => p a.1 - p a.2) (fun _ _ => Finset.mem_univ _) ?_
+    rintro ⟨a, b⟩ hab ⟨c, y⟩ hcy h; simp [T, Sym2.mem_toFinset] at hab hcy
+    have hd (x y : ZMod m) (hxy : x + x = y + y) : x = y := d.injective (by simpa [d, two_mul] using hxy)
+    have hs : p a + p y = p c + p b := sub_eq_sub_iff_add_eq_add.mp h; clear_value E p S
+    clear * - pair hd hab hcy hs; grind only [Sym2.eq_iff, Sym2.mem_iff]
+  rw [Finset.card_sigma] at bound; have hs : S.card = q - 1 := by simp [S]
+  have hle := (S.card_nsmul_le_sum (fun i => (T i).card) (q - 4) (by
+    intro i _; apply le_trans _ (Finset.le_card_sdiff _ _); have h := Finset.card_insert_le i (E (p i + p i)).toFinset
+    rw [Sym2.card_toFinset] at h; split at h <;> omega)).trans bound
+  rw [smul_eq_mul, hs, hm] at hle; nlinarith [Nat.div_mul_le_self (q * (q - 1)) 2, show q < 2 * (q - 4) by omega, show 0 < q - 1 by omega]
 
 /-- Axenovich and Clemen [AxCl24] conjecture that no complete graph $K_q$ with $q \ge 4$ has the
 rainbow property. -/
