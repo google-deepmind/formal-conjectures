@@ -45,8 +45,16 @@ largest induced bipartite subgraph, $\alpha(G)$ is the independence number and $
 the second smallest degree.
 
 The source notes that Waller proved $L_s(G) + b(G) \ge 2\alpha(G) + 1$.
+
+A Lean 4 proof of this statement exists, checked against formal-conjectures
+commit e7cc25ef; a link to it will be added through the `formal_proof` attribute
+once it is registered in the format required by this repository.
+
+**Provenance.** Earlier candidate proofs are recorded, not reviewed, in the WOWII register
+(Riku Sakaguchi, 20 November 2026).
+The work was assisted by AI models.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5]
 theorem conjecture177 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected) :
     2 * (G.indepNum : ℝ) + secondSmallestDegree G ≤ Ls G + b G := by
   sorry
