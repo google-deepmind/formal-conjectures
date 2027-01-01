@@ -61,11 +61,13 @@ theorem erdos_105.variants.hickerson : ¬ ∀ A B : Finset ℝ², Disjoint A B �
     ∃ p ∈ A, ∃ q ∈ A, p ≠ q ∧ ∀ b ∈ B, b ∉ line[ℝ, p, q] := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 A result independently proved by Beck [Be83] and Szemerédi and Trotter [SzTr83] (see [211])
 implies it is true with $n-3$ replaced by $cn$ for some constant $c>0$.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos105_Beck_PaperLib/Bridge_Erdos105_Beck.lean#L37"]
 theorem erdos_105.variants.beck_szemeredi_trotter : ∃ c > (0 : ℝ),
     ∀ A B : Finset ℝ², Disjoint A B → (B.card : ℝ) ≤ c * A.card →
       ¬ Collinear ℝ (A : Set ℝ²) →
