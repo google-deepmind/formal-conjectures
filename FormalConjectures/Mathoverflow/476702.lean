@@ -25,15 +25,17 @@ prime divisor of $A(n)$, then the $p$-adic valuation of $A(n)$ is 1.
 
 *References:*
 - [mathoverflow/476702](https://mathoverflow.net/questions/476702), asked by user
-  [*user21616*](https://mathoverflow.net/users/21616/user21616).
+  [*Marc*](https://mathoverflow.net/users/479534/marc).
 -/
 
 @[expose] public section
 
 namespace Mathoverflow476702
 
+open scoped BigOperators
+
 /-- The sum of factorials $A(n) = \sum_{k=1}^n k!$. -/
-def A (n : ℕ) : ℕ := (List.range n).map (fun k => Nat.factorial (k + 1)) |>.sum
+def A (n : ℕ) : ℕ := ∑ k ∈ Finset.Icc 1 n, k.factorial
 
 /-- Conjecture: For $n > 3$, let $p$ be the largest prime factor of $A(n)$.
 Then the $p$-adic valuation of $A(n)$ is equal to 1. -/
