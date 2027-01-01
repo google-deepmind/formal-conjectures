@@ -29,7 +29,6 @@ public import FormalConjecturesUtil
 
 namespace RiemannZetaValues
 
-set_option linter.style.formal_proof_palomar false in
 /--
 $\zeta(5)$ is irrational.
 
@@ -40,7 +39,9 @@ Preprint, 17 September 2026.
 @[category research solved, AMS 11 33, formal_proof using formal_conjectures at
 "https://github.com/mo271/formal-conjectures/blob/a14b09f420e81b662b9b3e18d0b9b7ccefbdbeef/FormalConjectures/Wikipedia/RiemannZetaValues.lean#L38",
 formal_proof using lean4 at
-"https://github.com/mo271/Zeta5/blob/2c80b320d06b4395605edbd413649d19094507af/Apery/Main.lean#L26"]
+"https://github.com/mo271/Zeta5/blob/2c80b320d06b4395605edbd413649d19094507af/Apery/Main.lean#L26",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-25-000018"]
 theorem irrational_five : ∃ x, Irrational x ∧ riemannZeta 5 = x := by
   sorry
 
@@ -99,7 +100,9 @@ At least one of $\zeta(5), \zeta(7), \zeta(9)$ or $\zeta(11)$ is irrational.
 
 [Zu01]  W. Zudilin (2001). _One of the numbers ζ(5), ζ(7), ζ(9), ζ(11) is irrational_. Russ. Math. Surv. 56 (4): 774–776.
 -/
-@[category research solved, AMS 11 33]
+@[category research solved, AMS 11 33,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-25-000018"]
 theorem exists_irrational_of_five_seven_nine_eleven :
     {5, 7, 9, 11} ∩ { a | ∃ x, Irrational x ∧ riemannZeta a = x} |>.Nonempty := by
   sorry
