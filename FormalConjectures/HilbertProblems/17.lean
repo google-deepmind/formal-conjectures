@@ -35,11 +35,13 @@ open Real MvPolynomial
 
 namespace Hilbert17
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Hilbert's 17th problem: every non-negative multivariate polynomial is a sum of
 squares of rational functions.
 -/
-@[category research solved, AMS 12]
+@[category research solved, AMS 12, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Hilbert17_PaperLib/Bridge_Hilbert17.lean#L61"]
 theorem hilbert_17th_problem {n : ℕ} (hn : 0 < n) (f : MvPolynomial (Fin n) ℝ)
     (h : ∀ x : Fin n → ℝ, 0 ≤ f.eval x) :
     ∃ (m : ℕ) (g : Fin m → MvRatFunc (Fin n) ℝ), algebraMap _ _ f = ∑ i, (g i) ^ 2 := by
