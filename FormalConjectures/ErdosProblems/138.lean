@@ -76,15 +76,44 @@ must contain a monochromatic arithmetic progression of length `k`.
 -/
 noncomputable abbrev W : ℕ → ℕ := monoAPNumber 2
 
-@[category test, AMS 11,
-formal_proof using formal_conjectures at "https://github.com/XC0R/formal-conjectures/blob/55a6458d655c56201904e417d25d7289dc7c5306/FormalConjectures/ErdosProblems/138.lean#L79"]
+@[category test, AMS 11]
 theorem monoAPNumber_two_one : W 1 = 1 := by
-  sorry
+  have h1 : 1 ∈ monoAP_guarantee_set 2 1 := fun c =>
+    ⟨c ⟨1, by simp⟩, {⟨1, by simp⟩}, ⟨1, 0, by simp⟩, by simp⟩
+  refine le_antisymm (Nat.sInf_le h1) (le_csInf ⟨1, h1⟩ fun N hN => Nat.one_le_iff_ne_zero.2 ?_)
+  rintro rfl
+  obtain ⟨_, ap, ⟨a, d, hap⟩, -⟩ := hN fun _ => 0
+  simp only [Nat.cast_one, Set.IsAPOfLengthWith.one] at hap
+  obtain ⟨⟨x, hx⟩, -, -⟩ := hap ▸ Set.mem_singleton a
+  simp at hx
 
-@[category test, AMS 11,
-formal_proof using formal_conjectures at "https://github.com/XC0R/formal-conjectures/blob/55a6458d655c56201904e417d25d7289dc7c5306/FormalConjectures/ErdosProblems/138.lean#L142"]
+@[category test, AMS 11]
 theorem monoAPNumber_two_two : W 2 = 3 := by
-  sorry
+  have h3 : 3 ∈ monoAP_guarantee_set 2 2 := by
+    intro c
+    have key (x y : Finset.Icc 1 3) (hxy : x.1 < y.1) (hc : c x = c y) :
+        ContainsMonoAPofLength c 2 :=
+      ⟨c x, {x, y}, ⟨x.1, y.1 - x.1, by simpa [Set.image_pair] using Nat.isAPOfLengthWith_pair hxy⟩,
+        by rintro m (rfl | rfl) <;> simp [hc]⟩
+    by_cases h12 : c ⟨1, by simp⟩ = c ⟨2, by simp⟩
+    · exact key _ _ (by simp) h12
+    by_cases h13 : c ⟨1, by simp⟩ = c ⟨3, by simp⟩
+    · exact key _ _ (by simp) h13
+    · exact key ⟨2, by simp⟩ ⟨3, by simp⟩ (by simp) (by omega)
+  refine le_antisymm (Nat.sInf_le h3) (le_csInf ⟨3, h3⟩ fun N hN => ?_)
+  by_contra! hN3
+  -- Colour `1` with `0` and every other point with `1`: no two points get the same colour.
+  obtain ⟨_, ap, ⟨a, d, hap, -⟩, hcol⟩ := hN fun x => if x.1 = 1 then 0 else 1
+  have hs : ((·.1) '' ap).Subsingleton := by
+    rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
+    have hxy := (hcol x hx).trans (hcol y hy).symm
+    have := Finset.mem_Icc.1 (Finset.mem_coe.1 x.2)
+    have := Finset.mem_Icc.1 (Finset.mem_coe.1 y.2)
+    dsimp only at hxy ⊢
+    split_ifs at hxy <;> omega
+  have := Set.encard_le_one_iff_subsingleton.2 hs
+  rw [Set.encard, hap] at this
+  exact absurd this (by decide)
 
 set_option linter.style.formal_proof_palomar false in
 /--
