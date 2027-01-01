@@ -17,6 +17,7 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Tactic.FinCases
 
 @[expose] public section
 
@@ -72,5 +73,96 @@ theorem totalColorable_card_add_card :
 theorem totalChromaticNumber_le_card_add_card :
     G.totalChromaticNumber ≤ Fintype.card V + Fintype.card G.edgeSet :=
   Nat.sInf_le G.totalColorable_card_add_card
+
+variable [DecidableEq V]
+
+/-- The edge of `G` underlying an incident edge. -/
+def incidentEdge (v : V) (e : {e // e ∈ G.incidenceFinset v}) : G.edgeSet :=
+  ⟨e.1, G.incidenceSet_subset v ((mem_incidenceFinset (G := G)).1 e.2)⟩
+
+/-- The color set of `v` under a total coloring: its vertex color together with the colors of its
+incident edges. -/
+def totalColorSet {ι : Type*} [DecidableEq ι] (c : V ⊕ G.edgeSet → ι) (v : V) : Finset ι :=
+  insert (c (Sum.inl v))
+    ((G.incidenceFinset v).attach.image fun e => c (Sum.inr (G.incidentEdge v e)))
+
+/-- Under a proper total coloring, the color set of `v` has size `deg(v) + 1`. -/
+theorem card_totalColorSet_eq_degree_succ {ι : Type*} [DecidableEq ι]
+    {c : V ⊕ G.edgeSet → ι} (hc : G.IsTotalColoring c) (v : V) :
+    (G.totalColorSet c v).card = G.degree v + 1 := by
+  let edgeColor : {e // e ∈ G.incidenceFinset v} → ι :=
+    fun e => c (Sum.inr (G.incidentEdge v e))
+  have hinj : Function.Injective edgeColor := by
+    intro e f hef
+    by_contra hne
+    have hne' : G.incidentEdge v e ≠ G.incidentEdge v f := by
+      intro h
+      exact hne (Subtype.ext (congrArg (fun x : G.edgeSet => (x : Sym2 V)) h))
+    have hadj : ∃ w, w ∈ (G.incidentEdge v e : Sym2 V) ∧ w ∈ (G.incidentEdge v f : Sym2 V) :=
+      ⟨v, ((mem_incidenceFinset (G := G)).1 e.2).2, ((mem_incidenceFinset (G := G)).1 f.2).2⟩
+    exact hc.2.1 _ _ hne' hadj hef
+  have hnot : c (Sum.inl v) ∉ (G.incidenceFinset v).attach.image edgeColor := by
+    intro hmem
+    obtain ⟨e, _, he⟩ := Finset.mem_image.mp hmem
+    exact hc.2.2 v (G.incidentEdge v e) ((mem_incidenceFinset (G := G)).1 e.2).2 he.symm
+  rw [totalColorSet, Finset.card_insert_of_notMem hnot, Finset.card_image_of_injective _ hinj,
+    Finset.card_attach, card_incidenceFinset_eq_degree]
+
+/-- A proper total coloring of a nonempty graph needs at least `Δ(G) + 1` colors. -/
+theorem succ_maxDegree_le_of_isTotalColoring [Nonempty V] {k : ℕ}
+    {c : V ⊕ G.edgeSet → Fin k} (hc : G.IsTotalColoring c) :
+    G.maxDegree + 1 ≤ k := by
+  obtain ⟨v, hv⟩ := G.exists_maximal_degree_vertex
+  have hcard : (G.totalColorSet c v).card = G.degree v + 1 :=
+    G.card_totalColorSet_eq_degree_succ hc v
+  have hle : (G.totalColorSet c v).card ≤ k := by
+    simpa using Finset.card_le_univ (G.totalColorSet c v)
+  omega
+
+/-- The unique edge of `K₂`. -/
+lemma completeGraph_two_edgeSet_eq (e : (completeGraph (Fin 2)).edgeSet) :
+    (e : Sym2 (Fin 2)) = s(0, 1) := by
+  rcases e with ⟨e, he⟩
+  induction e with
+  | h a b =>
+    rw [mem_edgeSet, completeGraph_eq_top, top_adj] at he
+    fin_cases a <;> fin_cases b <;> first | exact absurd rfl he | rfl | exact Sym2.eq_swap
+
+/-- The two endpoints of `K₂` are incident with the same unique edge. -/
+lemma completeGraph_two_incidenceFinset (v : Fin 2) :
+    (completeGraph (Fin 2)).incidenceFinset v = {s(0, 1)} := by
+  ext e
+  rw [mem_incidenceFinset, Finset.mem_singleton]
+  constructor
+  · intro ⟨he, _⟩
+    induction e with
+    | h a b =>
+      rw [mem_edgeSet, completeGraph_eq_top, top_adj] at he
+      fin_cases a <;> fin_cases b <;> first | exact absurd rfl he | rfl | exact Sym2.eq_swap
+  · intro he
+    subst he
+    refine ⟨?_, ?_⟩
+    · rw [mem_edgeSet, completeGraph_eq_top, top_adj]
+      decide
+    · fin_cases v <;> simp
+
+/-- The total coloring of `K₂` with vertex colors `0`, `1` and edge color `2`. -/
+def completeGraphTwoTotalColoring :
+    Fin 2 ⊕ (completeGraph (Fin 2)).edgeSet → Fin 3
+  | Sum.inl v => if v = 0 then 0 else 1
+  | Sum.inr _ => 2
+
+/-- `completeGraphTwoTotalColoring` is a proper total coloring of `K₂`. -/
+lemma isTotalColoring_completeGraphTwoTotalColoring :
+    (completeGraph (Fin 2)).IsTotalColoring completeGraphTwoTotalColoring := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro u v huv
+    fin_cases u <;> fin_cases v <;>
+      simp [completeGraph_eq_top, completeGraphTwoTotalColoring] at huv ⊢
+  · intro e f hef _
+    exact (hef (Subtype.ext ((completeGraph_two_edgeSet_eq e).trans
+      (completeGraph_two_edgeSet_eq f).symm))).elim
+  · intro v e _
+    fin_cases v <;> simp [completeGraphTwoTotalColoring]
 
 end SimpleGraph
