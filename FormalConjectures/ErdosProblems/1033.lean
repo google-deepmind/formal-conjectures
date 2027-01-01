@@ -52,7 +52,8 @@ arbitrarily large graphs with more than $n^2/4$ edges in which every triangle ha
 most $1.464n$, which is less than $2(\sqrt{3}-1)n$. Estimating the optimal value of $h(n)$ is
 still open.
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-03-000006"]
 theorem erdos_1033 :
     ¬ ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop, ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],
       n ^ 2 < 4 * #G.edgeFinset →
@@ -65,7 +66,8 @@ In [Er82e] it is asked whether $h(n)\geq \frac{3}{2}n$. The answer is no, since 
 of Erdős and Laskar [ErLa85] gives $h(n) \leq 2(\sqrt{3}-1)n+O(1)$ and
 $2(\sqrt{3}-1) < \frac{3}{2}$.
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000069"]
 theorem erdos_1033.variants.three_halves :
     ¬ ∀ n : ℕ, ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj], n ^ 2 < 4 * #G.edgeFinset →
       ∃ t, G.IsNClique 3 t ∧ 3 * n ≤ 2 * ∑ v ∈ t, G.degree v := by
@@ -74,11 +76,48 @@ theorem erdos_1033.variants.three_halves :
 /--
 Fan [Fa88] proved that $h(n) \geq \frac{21}{16}n$: every graph on $n$ vertices with $>n^2/4$
 edges contains a triangle whose degrees sum to at least $\frac{21}{16}n$.
+
+The linked proof is not Fan's. It proves the stronger bound
+`erdos_1033.variants.lower_4574_3125`, which implies this one.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000012&version=2"]
 theorem erdos_1033.variants.fan (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
     (hG : n ^ 2 < 4 * #G.edgeFinset) :
     ∃ t, G.IsNClique 3 t ∧ 21 * n ≤ 16 * ∑ v ∈ t, G.degree v := by
+  sorry
+
+/--
+For every $n \geq 2000$, every graph on $n$ vertices with $>n^2/4$ edges contains a triangle
+whose degrees sum to at least $\frac{7}{5}n$. For these $n$ this improves the bound of Fan [Fa88].
+
+The linked proof checks a 5-vertex flag-algebra certificate in the Lean kernel and combines it
+with a vertex-deletion argument. The best possible constant is not known.
+-/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000048"]
+theorem erdos_1033.variants.seven_fifths (n : ℕ) (hn : 2000 ≤ n) (G : SimpleGraph (Fin n))
+    [DecidableRel G.Adj] (hG : n ^ 2 < 4 * #G.edgeFinset) :
+    ∃ t, G.IsNClique 3 t ∧ 7 * n ≤ 5 * ∑ v ∈ t, G.degree v := by
+  sorry
+
+/--
+For every $n$, every graph on $n$ vertices with $>n^2/4$ edges contains a triangle whose degrees
+sum to more than $\frac{4574}{3125}n = 1.46368n$. This improves the bound of Fan [Fa88] and
+`erdos_1033.variants.seven_fifths`, and it has no hypothesis on $n$. The best known upper bound,
+from the construction in the note cited at `erdos_1033`, is about $1.46388n$.
+
+The linked proof checks a 7-vertex flag-algebra certificate in the Lean kernel. The certificate
+uses the formulation of L. Eriksson's
+[preprint](https://airr.science/papers/ARR-2026-4T0M5SNG8C9DWSBK/), and its inequality is summed
+over all maps from a 7-element set to the vertex set, which leaves no error term. The best
+possible constant is not known.
+-/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000012&version=2"]
+theorem erdos_1033.variants.lower_4574_3125 (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
+    (hG : n ^ 2 < 4 * #G.edgeFinset) :
+    ∃ t, G.IsNClique 3 t ∧ 4574 * n < 3125 * ∑ v ∈ t, G.degree v := by
   sorry
 
 open scoped Classical in

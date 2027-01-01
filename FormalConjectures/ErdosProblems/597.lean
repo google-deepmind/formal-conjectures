@@ -36,24 +36,6 @@ open scoped Cardinal Ordinal
 namespace Erdos597
 
 /--
-The graph-target ordinal partition relation $\alpha \to (\beta, G)^2$: for every red/blue
-colouring of the edges of the complete graph on $\alpha$, either there is a red clique of
-order type $\beta$, or there is a blue copy of the graph $G$ (an injective map sending the
-edges of $G$ to blue edges).
-
-This generalises `OrdinalCardinalRamsey`, replacing the blue clique of cardinality $c$
-(i.e. a blue copy of $K_c$) by a blue copy of an arbitrary graph $G$.
-
-Will be moved to `FormalConjecturesForMathlib/SetTheory/Ordinal/PartitionRelation.lean`
-once the shared home for ordinal partition relations lands (see PR #4195).
--/
-def OrdinalGraphRamsey {W : Type*} (α β : Ordinal.{0}) (G : SimpleGraph W) : Prop :=
-  ∀ red blue : SimpleGraph α.ToType, IsCompl red blue →
-    (∃ s, red.IsClique s ∧ typeLT s = β) ∨
-    (∃ f : W → α.ToType, Function.Injective f ∧
-      ∀ a b, G.Adj a b → blue.Adj (f a) (f b))
-
-/--
 **Erdős Problem 597** [Er87]. Let $G$ be a graph on at most $\aleph_1$
 vertices which contains no $K_4$ and no $K_{\aleph_0,\aleph_0}$ (the complete bipartite
 graph with $\aleph_0$ vertices in each class). Is it true that
@@ -90,10 +72,19 @@ theorem erdos_597.variants.erdos_hajnal :
 
 /--
 Erdős originally asked Problem 597 with just the assumption that $G$ is $K_4$-free, but
-Baumgartner proved that $\omega_1^2 \not\to (\omega_1 \omega, K_{\aleph_0,\aleph_0})^2$.
+Baumgartner proved that $\omega_1^2 \not\to (\omega_1 \omega, K_{\aleph_0,\aleph_0})^2$
+[Er87, p. 224].
+
+This negative relation is **independent of ZFC**, so it is stated here under the continuum
+hypothesis. Under CH it holds (see the formal proof). Under $\mathsf{MA}_{\aleph_1}$ the
+positive relation $\omega_1^2 \to (\omega_1 \omega, K_{\aleph_0,\aleph_0})^2$ holds: for a
+$K_{\aleph_0,\aleph_0}$-free blue graph the finite red sets form a ccc poset, and a generic filter
+gives a red set of order type $\omega_1 \omega$. Both directions are formalized in Palomar entry
+PALOMAR-2026-12-06-000080.
 -/
-@[category research solved, AMS 3 5]
-theorem erdos_597.variants.baumgartner :
+@[category research solved, AMS 3 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000080&version=1"]
+theorem erdos_597.variants.baumgartner (hCH : 𝔠 = (ℵ_ 1 : Cardinal.{0})) :
     ¬ OrdinalGraphRamsey ((ω_ 1) ^ (2 : ℕ)) ((ω_ 1) * ω) (completeBipartiteGraph ℕ ℕ) := by
   sorry
 

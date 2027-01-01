@@ -32,7 +32,7 @@ open scoped Asymptotics
 -- TODO(Paul-Lez): add this to ForMathlib. I suspect this is the right generalisation from the natural number case?
 /-- A set is primitive if no non-associated elements of the set divide each other. -/
 def IsPrimitive {M : Type*} [CommMonoid M] (A : Set M) : Prop :=
-  ∀ᵉ (x ∈ A) (y ∈ A), x ∣ y → Associated x y
+  ∀ x ∈ A, ∀ y ∈ A, x ∣ y → Associated x y
 
 set_option linter.style.formal_proof_palomar false in
 /--

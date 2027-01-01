@@ -36,7 +36,7 @@ for all $\varepsilon > 0$?
 -/
 @[category research open, question, AMS 11]
 theorem erdos_39 : ∃ (A : Set ℕ), A.Infinite ∧ IsSidon A ∧
-    ∀ᵉ  (ε  > (0 : ℝ)),
+    ∀ ε  > (0 : ℝ),
     (· ^ (1 / 2 - ε) : ℕ → ℝ) =O[atTop] fun N => (((Set.Icc 1 N) ∩ A).ncard : ℝ) := by
   sorry
 

@@ -77,7 +77,8 @@ The exact maximum number of uncovered edges is $\binom{n}{2}$ for $n\leq 5$, $10
 $n=6$, and $\lfloor n^2/4\rfloor$ for $n\geq 7$ [KeSu04, Theorem 1.1].
 `IsGreatest` states both the upper bound and its attainment by a colouring.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000155"]
 theorem erdos_639.variants.exact :
     ∀ n : ℕ, IsGreatest
       (Set.range fun C : Sym2 (Fin n) → Fin 2 => (uncoveredEdges C).ncard)

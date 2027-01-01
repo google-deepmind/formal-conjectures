@@ -24,6 +24,9 @@ References:
 - [Gr24] [Green, Ben. "100 open problems." (2024).](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.9)
 - [BlSi20] Bloom, Thomas F., and Olof Sisask. "Breaking the logarithmic barrier in Roth's theorem on
   arithmetic progressions." arXiv preprint arXiv:2007.03528 (2020).
+- [OAI26] OpenAI, *Quasipolynomial Bounds for Arithmetic Progressions*. OpenAI Math Release
+  preprint (2026).
+  https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Quasipolynomial-Bounds-for-Arithmetic-Progressions-September-23-2026/paper.pdf
 -/
 
 @[expose] public section
@@ -50,6 +53,15 @@ theorem green_9_i :
 
 /--
 Problem 9 (ii): is $r_5(N) \ll N(\log N)^{-c}$?
+
+OpenAI [OAI26, Theorem 1.1] gives a positive answer in an unrefereed preprint: for each $k \ge 3$
+there are constants $C_k, c_k, \varepsilon_k > 0$ with
+$r_k(N) \le C_k N \exp(-c_k (\log N)^{\varepsilon_k})$ for all $N \ge 2$. For $k = 5$ this is
+$\ll N(\log N)^{-c}$ for every $c > 0$. OpenAI's Lean library proves a weaker bound
+(`OAI.Erdos3.manuscriptQuantitativeDensityTheorem`): for each $k \ge 3$ there are constants
+$C, c, \eta > 0$ with $r_k(N) \le C N \exp(-c (\log \log N)^{1+\eta})$ for all $N \ge 3$. Since
+$(\log \log N)^{\eta} \to \infty$, this still gives $r_5(N) \ll N(\log N)^{-c}$ for every $c > 0$.
+The Lean proof has no Palomar entry yet.
 -/
 @[category research open, question, AMS 5]
 theorem green_9_ii :

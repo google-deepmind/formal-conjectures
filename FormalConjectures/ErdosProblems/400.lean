@@ -42,7 +42,7 @@ Can one show that $\sum_{n\leq x}g_k(n) \sim c_k x\log x$ for some constant $c_k
 -/
 @[category research open, question, AMS 11]
 theorem erdos_400.parts.i :
-    ∀ᵉ (k ≥ 2), ∃ c : ℝ,
+    ∀ k ≥ 2, ∃ c : ℝ,
       (fun x : ℕ ↦ (∑ n ∈ Icc 1 x, (g k n : ℝ))) ~[atTop]
       (fun x : ℕ ↦ c * x * Real.log x) := by
   sorry
@@ -53,7 +53,7 @@ $g_k(n)=c_k\log x+o(\log x)$?
 -/
 @[category research open, question, AMS 11]
 theorem erdos_400.parts.ii :
-    ∀ᵉ (k ≥ 2), ∃ c : ℝ, ∀ ε > 0,
+    ∀ k ≥ 2, ∃ c : ℝ, ∀ ε > 0,
       Tendsto (fun x : ℕ ↦
         (((Icc 1 x).filter (fun n ↦
           |(g k n : ℝ) - c * Real.log x| ≤ ε * Real.log x)).card : ℝ) / x)
@@ -96,7 +96,7 @@ theorem erdos_400.variants.g_pos (k n : ℕ) (h: k ≥ 2) : 0 < g k n := by
           Finset.sum_le_sum fun i _ => Nat.self_le_factorial _
       _ ≤ Finset.univ.card • n ! := by
           apply Finset.sum_le_card_nsmul; intro i _
-          exact le_trans (Finset.single_le_prod' (fun j _ =>
+          exact le_trans (Finset.single_le_prod (fun j _ =>
             Nat.one_le_iff_ne_zero.mpr (Nat.factorial_ne_zero _))
             (Finset.mem_univ i)) (Nat.le_of_dvd (Nat.factorial_pos n) hb)
       _ = (k' + 2) * n ! := by simp [smul_eq_mul]

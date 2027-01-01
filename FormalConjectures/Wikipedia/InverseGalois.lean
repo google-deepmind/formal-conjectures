@@ -57,7 +57,8 @@ theorem inverse_galois_problem {G : Type*} [Fintype G] [Group G] :
 /--
 Every finite cyclic group is realizable.
 -/
-@[category research solved, AMS 12]
+@[category research solved, AMS 12, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000039"]
 theorem inverse_galois_problem.variants.cyclic
     {G : Type*} [Fintype G] [Group G] [IsCyclic G] :
     IsRealizable ℚ G := by
@@ -66,7 +67,8 @@ theorem inverse_galois_problem.variants.cyclic
 /--
 Every finite abelian group is realizable.
 -/
-@[category research solved, AMS 12]
+@[category research solved, AMS 12, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000039"]
 theorem inverse_galois_problem.variants.abelian
     {G : Type*} [Fintype G] [CommGroup G] :
     IsRealizable ℚ G := by

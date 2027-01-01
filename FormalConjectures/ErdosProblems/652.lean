@@ -65,13 +65,15 @@ with $R(x_k)<\alpha_kn^{1/2}$. Is it true that $\alpha_k\to \infty$ as $k\to \in
 Mathialagan [Ma21] proved that given a set $P$ of $k$ points and a set $Q$ of $n$ points,
 with $2\leq k\leq n^{1/3}$, there exists a point in $P$ which determines
 $\gg (kn)^{1/2}$ distances to points in $Q$. -/
-@[category research solved, question, AMS 5 52]
+@[category research solved, question, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem erdos_652 : Tendsto alpha atTop atTop := by
   sorry
 
 /-- It is trivial that $R(x_1)=1$ is possible.
 We require $n\geq 2$ because a singleton determines no distances to other points. -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem erdos_652.variants.first (n : ℕ) (hn : 2 ≤ n) :
     ∃ points : Finset ℝ², points.card = n ∧
       ∃ point ∈ points, distinctDistancesFrom points point = 1 := by
@@ -79,7 +81,8 @@ theorem erdos_652.variants.first (n : ℕ) (hn : 2 ≤ n) :
 
 /-- We always have $R(x_1)R(x_2)\gg n$.
 Equivalently, the same bound holds for any two distinct points of the set. -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem erdos_652.variants.product :
     ∃ c : ℝ, 0 < c ∧ ∀ points : Finset ℝ²,
       ∀ p ∈ points, ∀ q ∈ points, p ≠ q →
@@ -89,7 +92,8 @@ theorem erdos_652.variants.product :
 
 /-- Elekes proved that for every $k$ and $n$ sufficiently large there exists some set of
 $n$ points with $R(x_k)\ll_k n^{1/2}$. -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem erdos_652.variants.elekes :
     ∀ k : ℕ, ∃ a : ℝ, AdmissibleConstant k a := by
   sorry
@@ -98,7 +102,8 @@ open scoped Classical in
 /-- Mathialagan [Ma21, Theorem 14] proved that given a set $P$ of $k$ points and a set $Q$
 of $n$ points, with $2\leq k\leq n^{1/3}$, there exists a point in $P$ which determines
 $\gg (kn)^{1/2}$ distances to points in $Q$. -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem erdos_652.variants.mathialagan :
     ∃ c : ℝ, 0 < c ∧ ∀ P Q : Finset ℝ²,
       2 ≤ P.card → P.card ^ 3 ≤ Q.card →
@@ -109,7 +114,8 @@ theorem erdos_652.variants.mathialagan :
 open scoped Classical in
 /-- Mathialagan's bound immediately implies $R(x_k)\gg (kn)^{1/2}$ for
 $2\leq k\leq n^{1/3}$: fewer than $k$ points have distance count below the bound. -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem erdos_652.variants.kth_lower_bound :
     ∃ c : ℝ, 0 < c ∧ ∀ points : Finset ℝ², ∀ k : ℕ,
       2 ≤ k → k ^ 3 ≤ points.card →
@@ -119,7 +125,8 @@ theorem erdos_652.variants.kth_lower_bound :
 
 /-- Elekes' construction and Mathialagan's lower bound give
 $\alpha_k=\Theta(\sqrt k)$, as noted by Zach Hunter in the discussion. -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem erdos_652.variants.order_sqrt :
     ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ᶠ k : ℕ in atTop,
       c * Real.sqrt k ≤ alpha k ∧ alpha k ≤ C * Real.sqrt k := by
