@@ -38,12 +38,14 @@ namespace Erdos1168
 $$\aleph_{\omega+1} \not\to (\aleph_{\omega+1}, \underbrace{3, 3, \ldots}_{\aleph_0})^2_{\aleph_0}$$
 without assuming the generalized continuum hypothesis.
 
-A problem of Erdős, Hajnal, and Rado [EHR65]. It is solved. See the
+A problem of Erdős, Hajnal, and Rado [EHR65]: the negative arrow is known under GCH;
+the open problem asks for a ZFC proof. Here `ω = Ordinal.omega0`, so `ℵ_ (ω + 1)` is
+the successor cardinal of the singular `ℵ_ω`.
+
+This is solved. See the
 [Lean proof of `Erdos1168.erdos_1168`](https://github.com/tokengr1nder/Erdos1168/blob/b4d96b6b55bfcd3bbf798eb72dad67c7bd564210/Erdos1168Proof.lean#L5128-L5137)
 in *A negative partition relation at the successor of $\aleph_\omega$* (2027). It also answers
 Question 0.2 of [Garti, Hayut, and Shelah](https://arxiv.org/abs/2502.16625).
-
-Here `ω = Ordinal.omega0`, so `ℵ_ (ω + 1)` is the successor cardinal of the singular `ℵ_ω`.
 -/
 @[category research solved, AMS 5]
 theorem erdos_1168 : ¬ CardinalCountableColorRamsey (ℵ_ (ω + 1)) := by
