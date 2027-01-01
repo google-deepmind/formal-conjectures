@@ -38,7 +38,7 @@ theorem mathoverflow_401841 :
     Set.Infinite {n : ℕ | Nat.Prime (n.factorial - 1) ∧ Nat.Prime (n.factorial + 1)} := by
   sorry
 
-/-- Test case: n = 3, 3! - 1 = 5 (prime) and 3! + 1 = 7 (prime). -/
+/-- Test case: $n = 3$, $3! - 1 = 5$ (prime) and $3! + 1 = 7$ (prime). -/
 @[category test, AMS 11]
 theorem test_n_three :
     Nat.Prime (Nat.factorial 3 - 1) ∧ Nat.Prime (Nat.factorial 3 + 1) := by
