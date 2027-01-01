@@ -95,7 +95,16 @@ a winning strategy. -/
 @[category research solved, AMS 5 91]
 theorem rect_winning (m n : ℕ) (hm : 1 ≤ m) (hn : 1 ≤ n) (hne : (m, n) ≠ (1, 1)) :
     Winning (rect m n) := by
-  sorry
+  rw [Winning]
+  by_cases h : Winning (chomp (rect m n) (m - 1, n - 1))
+  · rw [Winning] at h
+    obtain ⟨sq, hs, hne', hw⟩ := h
+    have hsq := (Finset.mem_filter.mp hs).1
+    rw [chomp_idem_top m n sq hsq] at hw
+    exact ⟨sq, hsq, hne', hw⟩
+  · refine ⟨(m - 1, n - 1), by simp [rect]; omega, ?_, h⟩
+    simp only [ne_eq, Prod.mk.injEq] at hne ⊢
+    omega
 
 /-- For any $n \times n$ Chomp board with $n \ge 2$, removing $(1, 1)$ (leaving an L-shaped board
 of two equal arms) is a winning opening move. -/
@@ -118,12 +127,107 @@ theorem not_unique_winning_move_8_10 :
     ¬ ∃! sq : ℕ × ℕ, sq ∈ rect 8 10 ∧ sq ≠ (0, 0) ∧ ¬ Winning (chomp (rect 8 10) sq) := by
   sorry
 
-/-- Every $3 \times n$ Chomp rectangle ($n \ge 1$) has a unique winning opening move (observed by
-Gale in 1974; a preprint proof is given in [Sheiner, 2026](https://arxiv.org/abs/2605.23837)). -/
-@[category research open, AMS 5 91]
+/-- Every legal move from a losing board gives a winning board. -/
+@[category API, AMS 5 91]
+theorem winning_of_move {B C : Finset (ℕ × ℕ)} (h : ¬ Winning B) (sq : ℕ × ℕ)
+    (hs : sq ∈ B) (hne : sq ≠ (0, 0)) (he : chomp B sq = C) : Winning C := by
+  by_contra hc
+  apply h
+  rw [Winning]
+  exact ⟨sq, hs, hne, he.symm ▸ hc⟩
+
+/-- Three rows of lengths $n$, $t$, $c$ when $c \le t \le n$. -/
+private def rows (n t c : ℕ) := chomp (chomp (rect 3 n) (1, t)) (2, c)
+
+-- Reduce board membership and equality to inequalities on row and column indices.
+local macro "board_arith" : tactic => `(tactic|
+  (try apply Finset.ext
+   intros
+   simp only [rows, chomp, rect, Finset.mem_filter, Finset.mem_product, Finset.mem_range,
+     Finset.mem_Ioc, Finset.mem_Ioo, ne_eq, Prod.mk.injEq] at * <;> omega))
+
+/-- If cutting the second row to $a$ wins, cutting the third row to $b < a$ leaves a
+winning position for the opponent. The argument adapts the counting method from
+[Sheiner, Sections 3 and 4](https://arxiv.org/abs/2605.23837). -/
+@[category API, AMS 5 91]
+theorem winning_after_third_row_cut {n a b : ℕ} (ha : a < n) (hb : b < a)
+    (h : ¬ Winning (chomp (rect 3 n) (1, a))) : Winning (chomp (rect 3 n) (2, b)) := by
+  classical
+  by_contra h'
+  -- Find the largest q for which every board (n, q, c) with c ≤ b is winning.
+  let gap (t : ℕ) := ∀ c ≤ b, Winning (rows n t c)
+  have hg : gap a := by
+    intro c hc
+    apply winning_of_move h (2, c) <;> board_arith
+  let q := Nat.findGreatest gap n
+  have haq : a ≤ q := Nat.le_findGreatest ha.le hg
+  have hq : gap q := Nat.findGreatest_spec ha.le hg
+  have hqn : q < n := by
+    refine lt_of_le_of_ne (Nat.findGreatest_le n) fun he ↦ h' ?_
+    convert hq b le_rfl using 1; board_arith
+  -- Each t in (q,n] forces a losing board with a distinct first row length in (q,n).
+  have step (t : ↥(Finset.Ioc q n)) : ∃ c m : ℕ, m ∈ Finset.Ioo q n ∧
+      c ≤ b ∧ ¬ Winning (rows n t c) ∧ ¬ Winning (rows m q c) := by
+    obtain ⟨ht, htn⟩ := Finset.mem_Ioc.mp t.property
+    have ht' : ¬ gap t := Nat.findGreatest_is_greatest ht htn
+    simp only [gap, not_forall] at ht'
+    obtain ⟨c, hc, hl⟩ := ht'
+    have hw := hq c hc
+    rw [Winning] at hw
+    obtain ⟨⟨r, m⟩, hs, hne, hw⟩ := hw
+    -- A third-row cut stays in the gap. A cut reaching q also works on (n, t, c).
+    by_cases hr : r = 2
+    · refine (hw ?_).elim
+      convert hq m (by board_arith) using 1; board_arith
+    by_cases hm : r = 1 ∨ m ≤ q
+    · refine (hw ?_).elim
+      apply winning_of_move hl (r, m) <;> board_arith
+    refine ⟨c, m, by board_arith, hc, hl, ?_⟩
+    convert hw using 2; board_arith
+  choose c m hm hs using step
+  obtain ⟨i, j, hij, he⟩ := Fintype.exists_ne_map_eq_of_card_lt
+    (fun t => (⟨m t, hm t⟩ : ↥(Finset.Ioo q n))) (by simp; omega)
+  -- Equal first rows force equal third rows, which in turn force equal middle rows.
+  have heq : m i = m j := congrArg Subtype.val he
+  obtain ⟨hci, hli, hwi⟩ := hs i
+  obtain ⟨hcj, hlj, hwj⟩ := hs j
+  have hi := i.property
+  have hj := j.property
+  have hmi := hm i
+  rcases lt_trichotomy (c i) (c j) with hlt | hec | hgt
+  · refine hwi (winning_of_move hwj (2, c i) ?_ ?_ ?_) <;> board_arith
+  · rcases lt_or_gt_of_ne (mt Subtype.ext hij) with hlt | hgt
+    · refine hli (winning_of_move hlj (1, i.val) ?_ ?_ ?_) <;> board_arith
+    · refine hlj (winning_of_move hli (1, j.val) ?_ ?_ ?_) <;> board_arith
+  · refine hwj (winning_of_move hwi (2, c j) ?_ ?_ ?_) <;> board_arith
+
+/-- Every $3 \times n$ Chomp rectangle ($n \ge 1$) has a unique winning opening move.
+Gale reported this for $n \le 100$ in 1974. The general three-row result is
+[Sheiner, Theorem 1.1](https://arxiv.org/abs/2605.23837). -/
+@[category research solved, AMS 5 91]
 theorem three_row_unique_winning_move (n : ℕ) (hn : 1 ≤ n) :
     ∃! sq : ℕ × ℕ, sq ∈ rect 3 n ∧ sq ≠ (0, 0) ∧ ¬ Winning (chomp (rect 3 n) sq) := by
-  sorry
+  have hw := rect_winning 3 n (by decide) hn (by simp)
+  rw [Winning] at hw
+  obtain ⟨⟨t, b⟩, hb, hnb, hlb⟩ := hw
+  refine ⟨(t, b), ⟨hb, hnb, hlb⟩, ?_⟩
+  rintro ⟨r, a⟩ ⟨ha, hna, hla⟩
+  wlog hrt : r ≤ t generalizing r a t b
+  · exact (this r a ha hna hla t b hb hnb hlb (by omega)).symm
+  by_contra hne
+  by_cases hr : r = 0
+  · apply hla
+    convert rect_winning 3 a (by decide) (by board_arith) (by simp) using 1
+    board_arith
+  by_cases hab : a ≤ b
+  · apply hla
+    apply winning_of_move hlb (r, a) <;> board_arith
+  by_cases ht : r = t
+  · apply hlb
+    apply winning_of_move hla (t, b) <;> board_arith
+  obtain rfl : r = 1 := by board_arith
+  obtain rfl : t = 2 := by board_arith
+  exact hlb (winning_after_third_row_cut (by board_arith) (by omega) hla)
 
 /-- First-player winning position in infinite 3D Chomp on $\mathbb{N}^3$ after removing the
 upper cones above all points in `S`. Since every play terminates in finitely many steps by
