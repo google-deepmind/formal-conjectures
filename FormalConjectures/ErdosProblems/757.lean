@@ -42,10 +42,15 @@ of size at least `c * A.ncard`. The difference condition is equivalent to
 def IsAdmissible (c : ℝ) : Prop := ∀ {A : Set ℝ}, A.Finite → (∀ B ⊆ A,
   B.ncard = 4 → 11 ≤ (B - B).ncard) → ∃ S ⊆ A, IsSidon S ∧ c * A.ncard ≤ (S.ncard : ℝ)
 
-def erdos_757.answer : ℝ := sorry
+noncomputable def erdos_757.answer : ℝ := 5 / 9
 
-/-- What is the supremum of the set of admissible numbers? -/
-@[category research open, question value, AMS 5]
+/-- What is the supremum of the set of admissible numbers?
+
+The supremum is $5/9$: An gave a Lean proof, registered as
+[PALOMAR-2026-12-22-000012](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000012).
+-/
+@[category research solved, question value, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000012"]
 theorem erdos_757 :
     erdos_757.answer = sSup {c | IsAdmissible c} := by
   sorry
