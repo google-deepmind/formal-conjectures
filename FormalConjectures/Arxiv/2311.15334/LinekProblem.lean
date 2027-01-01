@@ -54,4 +54,39 @@ theorem conjecture_1 :
       ¬ ∃ (m : ℕ) (T : SimpleGraph (Fin m)), T.IsTree ∧ indepCount T = n}.Finite := by
   sorry
 
+/-- The finite set of positive integers `n ≤ N` realized as `indepCount T` for some finite
+tree `T`. -/
+noncomputable def treeIndepCountsUpTo (N : ℕ) : Finset ℕ :=
+  open scoped Classical in
+  (Finset.Icc 1 N).filter fun n =>
+    ∃ (m : ℕ) (T : SimpleGraph (Fin m)), T.IsTree ∧ indepCount T = n
+
+/-- Unconditional $\Omega(N^{5/8})$ polynomial-form lower bound on the number of integers in
+$[1, N]$ realized as the independent-set count of a tree: for every $N \ge 84$,
+$(N / 84)^5 \le |\text{treeIndepCountsUpTo}(N)|^8$.
+
+Proved and formalized in Lean 4 by Scott Brown
+([PALOMAR-2026-12-25-000135](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000135)),
+improving the prior unconditional $N^{0.1966}$ and conditional $N^{1/2}$ bounds of Chan, Heilman,
+and Panova ([arXiv:2604.19094](https://arxiv.org/abs/2604.19094)). -/
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000135"]
+theorem conjecture_1.variants.lower_bound_pow8 (N : ℕ) (hN : 84 ≤ N) :
+    ((N : ℝ) / 84) ^ 5 ≤ ((treeIndepCountsUpTo N).card : ℝ) ^ 8 := by
+  sorry
+
+/-- Unconditional $\Omega(N^{5/8})$ real-power lower bound on the number of integers in $[1, N]$
+realized as the independent-set count of a tree: for every $N \ge 84$,
+$\frac{1}{16} N^{5/8} \le |\text{treeIndepCountsUpTo}(N)|$.
+
+Proved and formalized in Lean 4 by Scott Brown
+([PALOMAR-2026-12-25-000135](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000135)). -/
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000135"]
+theorem conjecture_1.variants.lower_bound_rpow (N : ℕ) (hN : 84 ≤ N) :
+    (1 / 16 : ℝ) * (N : ℝ) ^ ((5 : ℝ) / 8) ≤ ((treeIndepCountsUpTo N).card : ℝ) := by
+  sorry
+
 end Arxiv.«2311.15334»
