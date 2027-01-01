@@ -166,4 +166,10 @@ example : (⊤ : SimpleGraph (Fin 4)).szekeresWilfNumber = 3 := by decide +kerne
 
 example : (⊥ : SimpleGraph (Fin 4)).szekeresWilfNumber = 0 := by decide +kernel
 
+omit [DecidableEq α] in
+/-- The **weighted degree** of a vertex `v` under an edge weighting `w`: the sum of the
+weights of the edges incident to `v`. -/
+def weightedDegree (G : SimpleGraph α) [DecidableRel G.Adj] (w : Sym2 α → ℕ) (v : α) : ℕ :=
+  ∑ e ∈ G.incidenceFinset v, w e
+
 end SimpleGraph
