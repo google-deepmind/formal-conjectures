@@ -280,7 +280,9 @@ def PPTSquareConjecture (d : ℕ) : Prop :=
 /-- The original entanglement-swapping conjecture is false. A maximally entangled measurement
 on the middle systems of the dimension-ten Choi pair yields an entangled output, by
 `swappedUnnormalized_choiMatrix` and OpenAI, Theorem 1.2. -/
-@[category research solved, AMS 15 47 81 94]
+@[category research solved, AMS 15 47 81 94,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000080"]
 theorem ppt_squared_conjecture : ¬ PPTSwappingConjecture := by
   sorry
 
