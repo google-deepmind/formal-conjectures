@@ -25,7 +25,7 @@ For any integer $n > 7$, $p(n) \not\equiv 0, \pm 1 \pmod{q(n)}$.
 
 *References:*
 - [mathoverflow/498447](https://mathoverflow.net/questions/498447), asked by 
-  [*E.M.R.*](https://mathoverflow.net/users/35850/e-m-r).
+  [*Zhi-Wei Sun*](https://mathoverflow.net/users/124654/zhi-wei-sun).
 -/
 
 @[expose] public section
