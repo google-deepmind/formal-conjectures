@@ -75,9 +75,15 @@ $a_1=1$ is inserted unconditionally; subsequent candidates must pass the gcd tes
 theorem erdos_460.parts.i : Filter.Tendsto (totalSum true) Filter.atTop Filter.atTop := by sorry
 
 /-- Does the sum restricted to those $a_i$ for which $n-a_i$ is divisible by some
-prime $\leq a_i$ tend to infinity as $n\to\infty$? -/
-@[category research open, AMS 11, question]
-theorem erdos_460.parts.ii : Filter.Tendsto (properSum true) Filter.atTop Filter.atTop := by sorry
+prime $\leq a_i$ tend to infinity as $n\to\infty$?
+
+The answer is no. Sven Hardy Benson's registered Lean proof gives arbitrarily late
+values at most $B$ for every $B > 42$. -/
+@[category research solved, AMS 11, question,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000019&version=1"]
+theorem erdos_460.parts.ii :
+    ¬ Filter.Tendsto (properSum true) Filter.atTop Filter.atTop := by sorry
 
 /-- Does the complementary reciprocal subsum tend to infinity as $n\to\infty$? -/
 @[category research open, AMS 11, question]
