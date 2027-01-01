@@ -32,7 +32,7 @@ discrete valued fields and fields of Hahn series (arXiv:2204.10146, updated Augu
 
 *References:*
 - [MathOverflow 171797](https://mathoverflow.net/questions/171797), asked by
-  [*Sunil*](https://mathoverflow.net/users/2841/sunil).
+  [*Sunil*](https://mathoverflow.net/users/2209/chebolu).
 - [CL14] S. K. Chebolu and K. Lockridge, *When is the multiplicative group of a field
   indecomposable?*, [arXiv:1407.3481](https://arxiv.org/abs/1407.3481).
 - [CL22] S. K. Chebolu and K. Lockridge, *Is there an infinite field whose multiplicative group is
@@ -51,8 +51,7 @@ products, so `IsCompl H K` expresses that the group is the internal direct sum o
 def IsDirectSumIndecomposable (G : Type*) [CommGroup G] : Prop :=
   ∀ H K : Subgroup G, IsCompl H K → H = ⊥ ∨ K = ⊥
 
-/-- The multiplicative group of a field with at least three elements is nontrivial, since it
-contains $-1 \ne 1$. -/
+/-- The multiplicative group $\mathbb{Q}^\times$ is nontrivial, since it contains $-1 \ne 1$. -/
 @[category test, AMS 12 20]
 theorem units_rat_ne_bot : (⊥ : Subgroup ℚˣ) ≠ ⊤ := by
   intro h
