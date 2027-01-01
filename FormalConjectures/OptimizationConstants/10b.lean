@@ -146,7 +146,9 @@ theorem c10b_lower_bound : 1.35584631827168 < C10b := by
   sorry
 
 /-- An upper bound, proven by Uffe Haagerup in [Haa87]. -/
-@[category research solved, AMS 42 46 47]
+@[category research solved, AMS 42 46 47,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000141"]
 theorem c10b_upper_bound : C10b < 1.40491 := by
   sorry
 
