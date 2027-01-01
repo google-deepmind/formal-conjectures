@@ -26,18 +26,16 @@ $a_i + b_j$ is prime if and only if $i < j$?
 
 *References:*
 - [mathoverflow/496898](https://mathoverflow.net/questions/496898), asked by user
-  [*user202729*](https://mathoverflow.net/users/202729/user202729).
+  [*DimensionalBeing*](https://mathoverflow.net/users/567208/dimensionalbeing).
 -/
 
 @[expose] public section
 
 namespace Mathoverflow496898
 
-/-- The conjecture states that there exist strictly increasing functions
-$a, b: \mathbb{N} \to \mathbb{N}$
-such that for all $i, j \in \mathbb{N}$, the sum $a_i + b_j$ is prime if and only if $i < j$.
-Note: Indices are 1-based to match the problem description. -/
-@[category research open, AMS 5 11]
+/-- Do there exist strictly increasing functions $a, b : \mathbb{N} \to \mathbb{N}$ such that
+for all $i, j \ge 1$, the sum $a_i + b_j$ is prime if and only if $i < j$? -/
+@[category research open, question, AMS 5 11]
 theorem mathoverflow_496898 :
     ∃ (a b : ℕ → ℕ),
       (StrictMono a) ∧ (StrictMono b) ∧
