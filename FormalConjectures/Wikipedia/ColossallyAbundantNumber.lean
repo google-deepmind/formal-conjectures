@@ -176,8 +176,13 @@ theorem alaoglu_erdos_colossally_abundant_prime_ratio_conjecture (m n : ℕ)
 
 /-- **Alaoglu–Erdős Rational Prime-Powers Conjecture** [AE44]: if $p \ne q$ are primes and
 $x \in \mathbb{R}$ satisfies $p^x \in \mathbb{Q}$ and $q^x \in \mathbb{Q}$, then
-$x \in \mathbb{Z}$. -/
-@[category research open, AMS 11]
+$x \in \mathbb{Z}$.
+
+The conjecture holds: Smith gave a Lean proof, registered as
+[PALOMAR-2026-12-19-000097](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000097).
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000097"]
 theorem alaoglu_erdos_prime_powers_rational_conjecture (p q : ℕ) (x : ℝ)
     (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
     (hr₁ : ∃ r₁ : ℚ, (p : ℝ) ^ x = r₁) (hr₂ : ∃ r₂ : ℚ, (q : ℝ) ^ x = r₂) :
