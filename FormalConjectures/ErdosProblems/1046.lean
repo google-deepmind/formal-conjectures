@@ -92,6 +92,56 @@ $E \subseteq \mathbb{C}$, see [BPS02, (1.2)]. Hence the diameter is at least $2$
 @[category research solved, question, AMS 30]
 theorem erdos_1046.variants.diameter : ∀ f : ℂ[X], f.Monic →
     IsConnected (closedLemniscate f) → 2 ≤ Metric.ediam (closedLemniscate f) := by
-  sorry
+  refine fun f hf _ => le_of_not_gt fun h => ?_
+  have hn := mt (eq_one_of_monic_natDegree_zero hf) (fun e => by simp [e, closedLemniscate] at h)
+  let F := (f.map (C.comp C)).scaleRoots (C X)
+  let P := resultant (F - C X) (F.comp (X - C 2) - C ((-1)^f.natDegree * X)) f.natDegree f.natDegree
+  have key (a t : ℂ) : P.evalEval t a = 0 ↔ ∃ z : ℂ, (f.scaleRoots t).eval z = a ∧
+      (f.scaleRoots t).eval (z - 2) = (-1) ^ f.natDegree * a := by
+    have m : (evalEvalRingHom t a).comp (C.comp C) = RingHom.id ℂ := RingHom.ext fun x => by simp
+    have nz : f.scaleRoots t - C a ≠ 0 := fun h => hn (by simpa using congrArg natDegree h)
+    have e := resultant_eq_prod_eval (f.scaleRoots t - C a)
+      ((f.scaleRoots t).comp (X - C 2) - C ((-1) ^ f.natDegree * a)) f.natDegree
+      (by simp [-map_mul, natDegree_comp]) (IsAlgClosed.splits _)
+    rw [resultant, natDegree_sub_C, natDegree_scaleRoots] at e
+    rw [← coe_evalEvalRingHom, ← resultant_map_map, resultant]
+    simp [-map_mul, F, Polynomial.map_comp, map_scaleRoots, (hf.map (C.comp C)).leadingCoeff, m,
+      map_map, e, nz, Multiset.prod_eq_zero_iff, Multiset.mem_map, IsRoot, eval_comp, sub_eq_zero]
+  let g (a t : ℂ) := ‖P.evalEval t a‖
+  have c : Continuous (fun p : ℂ × ℂ => g p.1 p.2) := by
+    simp [g, evalEval, eval_eq_sum (p := P), Polynomial.sum, eval_finsetSum]
+    fun_prop
+  have K := isCompact_closedBall (0 : ℂ) 1
+  have no (a t : ℂ) (ha : ‖a‖ ≤ 1) (ht : ‖t‖ ≤ 1) (he : a = 0 ∨ ‖t‖ = 1) :
+      0 < g a t := norm_pos_iff.mpr fun hp => ((key a t).mp hp).elim fun z ⟨hz, hw⟩ => by
+    have tn : 0 < ‖t‖ := norm_pos_iff.mpr fun _ => by simp_all [sub_eq_zero]
+    have mem (x : ℂ) (hx : ‖(f.scaleRoots t).eval x‖ = ‖a‖) : x / t ∈ closedLemniscate f := by
+      apply (mul_le_mul_iff_right₀ (pow_pos tn f.natDegree)).mp
+      rw [← norm_pow, ← norm_mul, ← scaleRoots_eval_mul, mul_div_cancel₀ _ (norm_pos_iff.mp tn), hx]
+      exact he.elim (fun e => by simp [e]) fun e => by simpa [norm_pow, e]
+    have l := (edist_le_ediam_of_mem (mem z (by rw [hz])) (mem (z - 2) (by simp [hw]))).trans_lt h
+    rw [edist_dist, dist_eq_norm, ← sub_div, sub_sub_cancel, norm_div, Complex.norm_ofNat] at l
+    exact l.not_ge (by simpa using ENNReal.ofReal_le_ofReal (le_div_self zero_le_two tn ht))
+  have pos (a : ℂ) := K.lt_sInf_iff_of_continuous ⟨0, by simp⟩ (f := g a)
+    (c.comp (Continuous.prodMk_right a)).continuousOn
+  obtain ⟨r, hr, lb⟩ := (K.prod (isCompact_sphere (0 : ℂ) 1)).exists_forall_le'
+    c.continuousOn (a := 0) fun ⟨a, t⟩ ⟨u, v⟩ => no a t (by simpa using u)
+      (by simpa using sphere_subset_closedBall v) (.inr (by simpa using v))
+  have j := (pos 0 0).mpr fun t ht => no 0 t (by simp) (by simpa using ht) (.inl rfl)
+  obtain ⟨s, hs, hs'⟩ := exists_between (lt_min hr j)
+  have start : P.evalEval 0 1 = 0 := (key 1 0).mpr ⟨1, by norm_num [hf.leadingCoeff]⟩
+  obtain ⟨a, ha, e⟩ := (isPreconnected_closedBall (x := (0:ℂ)) (r := 1)).intermediate_value (a := 1)
+    (by simp) (b := 0) (by simp) (K.continuous_sInf (f := g) c).continuousOn (show s ∈ _ from
+    ⟨le_of_not_gt fun h' => by simpa [g, start, hs.not_gt] using (pos 1 s).mp h' 0 (by simp),
+      (lt_min_iff.mp hs').2.le⟩)
+  have l := (pos a 0).mp (hs.trans_eq e.symm)
+  obtain ⟨w, hw, hw'⟩ := Complex.exists_mem_frontier_isMaxOn_norm K.isBounded ⟨0, by simp⟩
+    ((P.eval (C a)).differentiable.diffContOnCl.inv fun x hx =>
+      norm_pos_iff.mp (l x (K.isClosed.closure_eq ▸ hx)))
+  rw [frontier_closedBall _ one_ne_zero] at hw
+  have b : s < g a w := (lt_min_iff.mp hs').1.trans_le (lb (a, w) ⟨ha, hw⟩)
+  refine (lt_irrefl s) (e ▸ (pos a s).mpr fun t ht => b.trans_le ?_)
+  exact (inv_le_inv₀ (l t ht) (l w (sphere_subset_closedBall hw))).mp
+    (by simpa [g, evalEval] using hw' (subset_closure ht))
 
 end Erdos1046
