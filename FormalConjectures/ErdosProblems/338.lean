@@ -127,6 +127,8 @@ theorem erdos_338.variants.eq_order :
 /--
 Is it true that if $A \setminus F$ is a basis for all finite sets $F$ then $A$ must have a
 restricted order?
+
+Chen, Yang, and Zhao [CYZ26, Theorem 1] showed that the answer is yes.
 -/
 @[category research solved, question, AMS 11, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000029&version=1"]
@@ -143,6 +145,9 @@ We read "the same order" literally: every $A \setminus F$ has the same exact ord
 equivalent to asking that the orders of the sets $A \setminus F$ are bounded. Removing elements can
 only raise the order, so if the orders are bounded, their maximum is attained at some $F_0$, and
 $A \setminus F_0 \subseteq A$ satisfies the literal hypothesis.
+
+This follows from `Erdos338.erdos_338.variants.basis_after_finite_removal` (Chen, Yang, and Zhao
+[CYZ26, Theorem 1]), since finite exact order implies that each $A \setminus F$ is a basis.
 -/
 @[category research solved, question, AMS 11, formal_proof using lean4 at
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000029&version=1"]
