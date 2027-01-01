@@ -125,7 +125,9 @@ theorem example_sidon_set : IsSidon ({1, 2, 4, 8, 13} : Set ℕ) := by
 /--
 For any `N`, there exists a Sidon set of size at least `√N/2`.
 -/
-@[category textbook, AMS 5 11]
+@[category textbook, AMS 5 11,
+  formal_proof using lean4 at
+    "https://github.com/liuhua3251/erdos-44-sidon-lower-bound/blob/a2c4008fa7eb2aa4665e33328febfb6033aef13e/Erdos44Sidon.lean#L26"]
 theorem sidon_set_lower_bound (N : ℕ) (hN : 1 ≤ N) :
     ∃ A ⊆ Finset.Icc 1 N, IsSidon (A : Set ℕ) ∧ Real.sqrt N / 2 ≤ A.card := by
   sorry

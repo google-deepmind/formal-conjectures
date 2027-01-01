@@ -50,8 +50,12 @@ $$Q_2(n(n+1)\cdots(n+\ell))<n^{2+\epsilon}?$$
 
 A problem of Erdős [Er76d, p. 32], who writes that if this is true then it seems very difficult to
 prove. This is the first part.
+
+The answer is yes: Kearney gave a Lean proof, registered as
+[PALOMAR-2026-12-18-000130](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000130).
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000130"]
 theorem erdos_935.parts.i :
     ∀ ε : ℝ, 0 < ε → ∀ ℓ : ℕ, 1 ≤ ℓ → ∀ᶠ n : ℕ in atTop,
       ((Erdos367.B 2 (∏ m ∈ Finset.Icc n (n + ℓ), m) : ℕ) : ℝ) < (n : ℝ) ^ (2 + ε) := by
@@ -98,8 +102,12 @@ $$\lim_{n\to \infty}\frac{Q_2(n(n+1)\cdots(n+\ell))}{n^{\ell+1}}=0?$$
 
 This is the third part. The restriction $\ell \geq 2$ is needed: for $\ell = 1$ the Pell solutions of
 `erdos_935.variants.mahler` give $Q_2(n(n+1)) = n(n+1)$ infinitely often.
+
+The answer is yes: Kearney gave a Lean proof, registered as
+[PALOMAR-2026-12-18-000130](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000130).
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000130"]
 theorem erdos_935.parts.iii :
     ∀ ℓ : ℕ, 2 ≤ ℓ → Tendsto
       (fun n : ℕ ↦ ((Erdos367.B 2 (∏ m ∈ Finset.Icc n (n + ℓ), m) : ℕ) : ℝ) / (n : ℝ) ^ (ℓ + 1))

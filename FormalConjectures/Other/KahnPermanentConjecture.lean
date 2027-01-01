@@ -76,7 +76,13 @@ determinant. -/
 theorem kahn_permanent_conjecture.variants.char_two (F : Type) [Field F] [CharP F 2] (n : ℕ)
     (A : Matrix (Fin n) (Fin n) F) (hA : A.det ≠ 0) :
     ∃ c : Fin n ↪ Fin n ⊕ Fin n, ((fromCols A A).submatrix id c).permanent ≠ 0 := by
-  sorry
+  have h : A.permanent = A.det := by
+    rw [permanent, det_apply]
+    refine Finset.sum_congr rfl fun σ _ => ?_
+    rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> simp [h, CharTwo.neg_eq]
+  refine ⟨.inl, ?_⟩
+  rw [← h] at hA
+  exact hA
 
 /-- In characteristic $3$ the conjecture holds. Yu credits this case to the method of [AT89];
 it also follows from [Ki08, Proposition 20]. -/

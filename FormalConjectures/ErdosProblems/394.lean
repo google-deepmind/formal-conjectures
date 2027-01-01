@@ -125,9 +125,36 @@ theorem erdos_394.variants.factorial_gap_conjecture :
     t k (n !) < t (k - 1) (n !) - 1 } := by
   sorry
 
-set_option maxRecDepth 20000 in
+/-- `t k n = v` when `v` works and a residue-class exhaustion modulo `M ∣ n` finds nothing
+positive below `v`: writing `m = M * j + r`, only a residue `r` of `R` can work, since the product
+from `m` is congruent modulo `M` to the product from `m % M`. -/
+@[category API, AMS 11]
+theorem t_eq_of_mod {n k v M : ℕ} (R : List ℕ) (hM : 0 < M) (hMn : M ∣ n) (hv : 0 < v)
+    (hdvd : n ∣ ∏ i ∈ range k, (v + i))
+    (hR : ∀ r ∈ range M, M ∣ ∏ i ∈ range k, (r + i) → r ∈ R)
+    (hlt : ∀ r ∈ R, ∀ j, j < v / M + 1 → 0 < M * j + r → M * j + r < v →
+      ¬ (n ∣ ∏ i ∈ range k, (M * j + r + i))) :
+    t k n = v := by
+  have prod_mod (m k : ℕ) : (∏ i ∈ range k, (m % M + i)) ≡ ∏ i ∈ range k, (m + i) [MOD M] := by
+    induction k with
+    | zero => exact Nat.ModEq.refl _
+    | succ k ih =>
+        rw [prod_range_succ, prod_range_succ]
+        exact Nat.ModEq.mul ih ((Nat.mod_modEq m M).add (Nat.ModEq.refl _))
+  refine t_eq_of hv hdvd fun m hm hpos hprod => ?_
+  have hm' : m < v := Finset.mem_range.1 hm
+  have hdvd' : M ∣ ∏ i ∈ range k, (m % M + i) :=
+    Nat.modEq_zero_iff_dvd.1 ((prod_mod m k).trans (Nat.modEq_zero_iff_dvd.2 (hMn.trans hprod)))
+  have hr : m % M ∈ R := hR _ (Finset.mem_range.2 (Nat.mod_lt _ hM)) hdvd'
+  have hj : m / M < v / M + 1 := Nat.lt_succ_of_le (Nat.div_le_div_right (le_of_lt hm'))
+  have hval : M * (m / M) + m % M = m := Nat.div_add_mod m M
+  exact hlt _ hr (m / M) hj (by rw [hval]; exact hpos) (by rw [hval]; exact hm')
+    (by rw [hval]; exact hprod)
+
 /--
-They proved (with Selfridge) that this holds for $n=10$.
+They proved (with Selfridge) that this holds for $n=10$. The proof uses the kernel only: the
+exhaustions for $k = 2, 3, 4$ are decided by the kernel modulo $2025 = 3^4 \cdot 5^2$, a
+divisor of $10!$, and need neither `native_decide` nor `set_option`.
 -/
 @[category research solved, AMS 11]
 theorem erdos_394.variants.factorial_gap_10 :
@@ -135,16 +162,21 @@ theorem erdos_394.variants.factorial_gap_10 :
     t k (10 !) <
     t (k - 1) (10 !) - 1 := by
   have h1 : t 1 (10 !) = 3628800 := by rw [t_one] <;> norm_num [Nat.factorial]
-  have h2 : t 2 (10 !) = 512000 := by
-    norm_num [Nat.factorial]; exact t_eq_of (by norm_num) (by native_decide) (by native_decide)
-  have h3 : t 3 (10 !) = 6398 := by
-    norm_num [Nat.factorial]; exact t_eq_of (by norm_num) (by native_decide) (by native_decide)
-  have h4 : t 4 (10 !) = 5373 := by
-    norm_num [Nat.factorial]; exact t_eq_of (by norm_num) (by native_decide) (by native_decide)
+  have h2 : t 2 (10 !) = 512000 :=
+    t_eq_of_mod (M := 2025) (R := [0, 324, 1700, 2024]) (by decide) (by decide) (by decide)
+      (by decide) (by decide +kernel) (by decide +kernel)
+  have h3 : t 3 (10 !) = 6398 :=
+    t_eq_of_mod (M := 2025) (R := [0, 323, 324, 648, 1375, 1699, 1700, 2023, 2024]) (by decide)
+      (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+  have h4 : t 4 (10 !) = 5373 :=
+    t_eq_of_mod (M := 2025) (R := [0, 24, 297, 322, 323, 324, 348, 375, 647, 648, 672, 675, 699,
+      972, 999, 1023, 1050, 1323, 1347, 1350, 1374, 1375, 1647, 1674, 1698, 1699, 1700, 1725, 1998,
+      2022, 2023, 2024]) (by decide) (by decide) (by decide) (by decide) (by decide +kernel)
+      (by decide +kernel)
   have h5 : t 5 (10 !) = 348 := by
-    norm_num [Nat.factorial]; exact t_eq_of (by norm_num) (by decide) (by decide)
+    norm_num [Nat.factorial]; exact t_eq_of (by norm_num) (by decide) (by decide +kernel)
   have h6 : t 6 (10 !) = 160 := by
-    norm_num [Nat.factorial]; exact t_eq_of (by norm_num) (by decide) (by decide)
+    norm_num [Nat.factorial]; exact t_eq_of (by norm_num) (by decide) (by decide +kernel)
   have h7 : t 7 (10 !) = 30 := by
     norm_num [Nat.factorial]; exact t_eq_of (by norm_num) (by decide) (by decide)
   have h8 : t 8 (10 !) = 9 := by
