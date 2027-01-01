@@ -30,7 +30,7 @@ Do there exist positive integers $x, y, z, t$ satisfying $x^4 + 3y^4 = z^4 + t^4
 
 namespace Mathoverflow514297
 
-/-- Do there exist positive integers x, y, z, t satisfying x^4 + 3*y^4 = z^4 + t^4? -/
+/-- Do there exist positive integers $x, y, z, t$ satisfying $x^4 + 3y^4 = z^4 + t^4$? -/
 @[category research open, question, AMS 11]
 theorem mathoverflow_514297 :
     ∃ x y z t : ℕ, 0 < x ∧ 0 < y ∧ 0 < z ∧ 0 < t ∧ x^4 + 3 * y^4 = z^4 + t^4 := by
