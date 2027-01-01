@@ -35,7 +35,7 @@ namespace Mathoverflow289554
 /--
 The set of quadruplets $(x, y, z, t)$ such that $x^3 + y^3 + z^3 + t^3 = N$.
 -/
-def FourCubes (N : ℤ) : Set (ℤ × ℤ × ℤ × ℤ) :=
+def fourCubes (N : ℤ) : Set (ℤ × ℤ × ℤ × ℤ) :=
   {v | let (x, y, z, t) := v; x^3 + y^3 + z^3 + t^3 = N}
 
 /--
@@ -44,7 +44,7 @@ has infinitely many integer solutions.
 -/
 @[category research open, AMS 11]
 theorem infinitely_many_four_cubes :
-    ∀ N : ℤ, (∃ a b c : ℤ, a^3 + b^3 + c^3 = N) → (FourCubes N).Infinite := by
+    ∀ N : ℤ, (∃ a b c : ℤ, a^3 + b^3 + c^3 = N) → (fourCubes N).Infinite := by
   sorry
 
 end Mathoverflow289554
