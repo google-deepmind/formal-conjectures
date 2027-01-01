@@ -24,6 +24,11 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/918](https://www.erdosproblems.com/918)
 - [ErHa68b] Erdős, P. and Hajnal, A., On chromatic number of infinite graphs. (1968), 83--98.
 - [Er69b] Erdős, P., Problems and results in chromatic graph theory. Proof Techniques in Graph Theory (Proc. Second Ann Arbor Graph Theory Conf., Ann Arbor, Mich., 1968) (1969), 27-35.
+- [Ba84] Baumgartner, J. E., Generic graph construction. J. Symbolic Logic (1984), 234--240.
+- [FoLa88] Foreman, M. and Laver, R., Some downwards transfer properties for $\aleph_2$.
+  Adv. in Math. (1988), 230--238.
+- [LaRi19] Lambie-Hanson, C. and Rinot, A., Reflection on the coloring and chromatic numbers.
+  Combinatorica (2019), 165--214. [arXiv:1708.06929](https://arxiv.org/abs/1708.06929)
 -/
 
 @[expose] public section
@@ -35,7 +40,13 @@ open scoped Cardinal Ordinal
 namespace Erdos918
 
 /-- Is there a graph with $\aleph_2$ vertices and chromatic number $\aleph_2$ such that every
-subgraph on $\aleph_1$ vertices has chromatic number $\leq\aleph_0$? -/
+subgraph on $\aleph_1$ vertices has chromatic number $\leq\aleph_0$?
+
+Baumgartner [Ba84] showed that it is consistent with GCH that such a graph exists. Foreman and
+Laver [FoLa88] showed, starting from a huge cardinal, that it is consistent with GCH that no such
+graph exists; see also [LaRi19, Section 2.1]. So the question is **independent of ZFC** if a huge
+cardinal is consistent. The first question of Problem 919 (`Erdos919.erdos_919`) is equivalent to
+this one, see `Erdos919.erdos_919.variants.iff_erdos_918_i`. -/
 -- Formalisation note: source material [ErHa68b] uses only induced subgraphs
 @[category research open, question, AMS 5]
 theorem erdos_918.parts.i :
@@ -60,7 +71,10 @@ theorem erdos_918.parts.ii :
   sorry
 
 /-- Is there a graph with $\aleph_2$ vertices and chromatic number $\aleph_2$ such that every
-subgraph on $\aleph_1$ vertices has chromatic number $\leq\aleph_0$? -/
+subgraph on $\aleph_1$ vertices has chromatic number $\leq\aleph_0$?
+
+This is equivalent to `erdos_918.parts.i`, so the independence result recorded there applies here
+too. -/
 -- Formalisation note: for the `≤ ℵ₀` direction this is the same question as `parts.i`, not a
 -- separate one. Every subgraph on `W` is contained in the induced subgraph on `W`, so its
 -- chromatic cardinal is no larger; and the top subgraph induced on `W` has `coe` equal to

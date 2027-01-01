@@ -57,7 +57,7 @@ vertices have chromatic number $\leq \aleph_0$? Such a graph exists if $V = L$ [
 model of GCH due to Baumgartner [Ba84]. Foreman and Laver [FoLa88] showed, starting from a huge
 cardinal, that it is consistent with GCH that no such graph exists.
 -/
-@[category research solved, question, AMS 3 5]
+@[category research open, question, AMS 3 5]
 theorem erdos_919 :
     ∃ G : SimpleGraph (ω_ 2 ^ 2 : Ordinal.{u}).ToType, G.chromaticCardinal = ℵ_ 2 ∧
       ∀ X : Set (ω_ 2 ^ 2 : Ordinal.{u}).ToType, typeLT X < ω_ 2 ^ 2 →
