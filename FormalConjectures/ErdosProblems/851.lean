@@ -38,10 +38,11 @@ def TwoPowAddSet (r : ℕ) := {(2 ^ k + n) | (k : ℕ) (n : ℕ) (_ : n.primeFac
 /-- The set of integers of the form `2^k+p`, where `k ≥ 0` and `p` is prime. -/
 def twoPowAddPrimeSet : Set ℕ := {(2 ^ k + p) | (k : ℕ) (p : ℕ) (_ : p.Prime)}
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The set of integers of the form `2^k+p` (where `p` is prime) has positive lower density.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos16_244_851_Romanoff/Bridge_Romanoff.lean"]
 theorem erdos_851.variants.romanoff : 0 < Set.lowerDensity twoPowAddPrimeSet := by
   sorry
 
