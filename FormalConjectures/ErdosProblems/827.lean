@@ -103,6 +103,11 @@ position convention used here (no three collinear, no four concyclic), the exact
 was later established computationally and independently machine-checked in Lean 4 (see
 [erdosproblems.com/forum/thread/827](https://www.erdosproblems.com/forum/thread/827) and
 [Kiichi's Lean 4 write-up](https://computoergosum.com/en/principia/erdos-827-n4.html)).
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/erdos-827-distinct-circumradii-nine-lean`
+(commit `730c5c7a3b4a246a4c7690c3e2da6afcd92ad206`).
 -/
 @[category research solved, AMS 52]
 theorem erdos_827.variants.n_four_le : n 4 ≤ 9 := by
