@@ -174,7 +174,8 @@ For every odd $k \geq 3$, there exists a graph with chromatic cardinal $\aleph_1
 contains no cycle of length $k$. This shows the class of obligatory graphs is strictly
 smaller than all finite graphs.
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://github.com/MelQiao/lean-proofs/blob/ea0ab1ec82973075f0a8ec7293263f004931c799/Erdos593Odd/Solution.lean#L175"]
 theorem erdos_593.variants.graph_case_no_odd_cycle :
     ∀ k : ℕ, Odd k → 3 ≤ k →
       ∃ (V : Type*) (G : SimpleGraph V),
