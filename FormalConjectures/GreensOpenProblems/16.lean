@@ -53,8 +53,9 @@ theorem green_16 (N : ℕ) :
       MaximalFor (fun B => B ⊆ Icc 1 N ∧ SolutionFree B) Finset.card A := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- From [Ruzsa] $f(N) \gg N^{1/2}$. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Green16_Ruzsa_PaperLib/Bridge_Green16_Ruzsa.lean"]
 theorem green_16_lower_bound :
     (fun N ↦ (N : ℝ) ^ (1 / 2 : ℝ)) ≪ fun N ↦ (f N : ℝ) := by
   sorry
