@@ -53,6 +53,47 @@ theorem conjecture26 :
       G.Connected →
       ⌈1 + ((Finset.univ.image fun v => G.degree v).card : ℝ) ^ (1 / 4 : ℝ)⌉ ≤
         (G.largestInducedBipartiteSubgraphSize : ℤ) := by
-  sorry
+  intro h
+  -- In the complement of H, each side is a clique and (false, 0) is universal.
+  let H := fromRel fun u v : Bool × Fin 82 => u.1 = false ∧ v.1 = true ∧ v.2 < u.2
+  have hc : Hᶜ.Connected := by
+    refine Hᶜ.connected_iff_exists_forall_reachable.mpr ⟨(false, 0), fun v => ?_⟩
+    by_cases hv : (false, (0 : Fin 82)) = v
+    · subst v
+      exact .rfl
+    · exact Adj.reachable ⟨hv, by simp [H]⟩
+  have hd (i : Fin 82) : H.degree (false, i) = i.val := by
+    have he : H.neighborFinset (false, i) = (Finset.Iio i).image (Prod.mk true) := by
+      ext ⟨b, j⟩
+      cases b <;> simp [H]
+    rw [degree, he, Finset.card_image_of_injective _ (Prod.mk_right_injective true), Fin.card_Iio]
+  have hcard : 82 ≤ (Finset.univ.image fun v => Hᶜ.degree v).card := by
+    suffices (Finset.univ : Finset (Fin 82)).card ≤ _ by simpa using this
+    refine Finset.card_le_card_of_injOn (fun i => Hᶜ.degree (false, i))
+      (fun i _ => Finset.mem_image.mpr ⟨(false, i), Finset.mem_univ _, rfl⟩) ?_
+    intro i _ j _ hij
+    simp only [degree_compl, hd, Fintype.card_prod, Fintype.card_bool, Fintype.card_fin] at hij
+    omega
+  have hb : Hᶜ.largestInducedBipartiteSubgraphSize ≤ 4 := by
+    apply csSup_le'
+    rintro _ ⟨s, ⟨c⟩, rfl⟩
+    -- The side and the color together determine each vertex.
+    have hi : Function.Injective (fun v : ↥s => (v.val.1, c v)) := by
+      intro u v huv
+      obtain ⟨he, he'⟩ := Prod.mk.inj huv
+      by_contra hne
+      apply c.valid _ he'
+      exact ⟨mt Subtype.ext hne, by cases hv : v.val.1 <;> simp [H, he, hv]⟩
+    simpa using Fintype.card_le_of_injective _ hi
+  have hu := Int.ceil_le.mp (le_trans (h _ Hᶜ hc) (show (_ : ℤ) ≤ 4 by exact_mod_cast hb))
+  have hl : (3 : ℝ) < (82 : ℝ) ^ (1 / 4 : ℝ) := by
+    rw [one_div, Real.lt_rpow_inv_iff_of_pos (by norm_num) (by norm_num) (by norm_num)]
+    norm_num
+  rw [Int.cast_ofNat] at hu
+  apply hu.not_gt
+  calc
+    (4 : ℝ) = 1 + 3 := by norm_num
+    _ < 1 + (82 : ℝ) ^ (1 / 4 : ℝ) := by gcongr
+    _ ≤ _ := by gcongr; exact_mod_cast hcard
 
 end WrittenOnTheWallII.GraphConjecture26
