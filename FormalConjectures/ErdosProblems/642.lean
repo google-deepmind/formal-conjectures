@@ -51,16 +51,21 @@ noncomputable def maxEdges (n : ℕ) : ℕ :=
   (Finset.univ.filter fun G : SimpleGraph (Fin n) => CyclesHaveMoreVerticesThanChords G).sup
     fun G => G.edgeSet.ncard
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $f(n)$ be the maximal number of edges in a graph on $n$ vertices such that all cycles have more
 vertices than chords. Is it true that $f(n)\ll n$?
 
 A problem of Hamburger and Szegedy. A chord is an edge between two vertices of the cycle which are
 not consecutive in the cycle.
+
+Disproved: $(f(n) : \mathbb{R}) / n \to +\infty$ as $n \to \infty$, so $f(n)$ is not $O(n)$, even
+for finite simple bipartite graphs of arbitrarily large minimum degree and arbitrarily large girth.
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://github.com/shubhamphal/erdos-642/blob/c5de51e822b34a7128a7620ee8d7655c32449dd3/Erdos642.lean#L8803"]
 theorem erdos_642 :
-    (fun n : ℕ => (maxEdges n : ℝ)) =O[atTop] (fun n : ℕ => (n : ℝ)) := by
+    ¬ ((fun n : ℕ => (maxEdges n : ℝ)) =O[atTop] (fun n : ℕ => (n : ℝ))) := by
   sorry
 
 /-- Chen, Erdős, and Staton [CES96] proved $f(n) \ll n^{3/2}$. -/
