@@ -209,13 +209,13 @@ end
 run_cmd
   StubLinter.stubLinter.run (Lean.mkNode ``Lean.Parser.Command.eoi #[Lean.mkAtom ""])
 
--- A `private def foo.answer` paired with a public `@[question value] theorem foo` is allowed.
+-- A `private def foo.answer` paired with a `private @[question value] theorem foo` is allowed.
 #guard_msgs in
 private def priv_stub.answer : Nat := sorry
 
-/-- Public value question paired with a private `.answer` stub. -/
+/-- Private value question paired with a private `.answer` stub. -/
 @[category research open, question value]
-theorem priv_stub : priv_stub.answer = 0 := by
+private theorem priv_stub : priv_stub.answer = 0 := by
   sorry
 
 #guard_msgs in
