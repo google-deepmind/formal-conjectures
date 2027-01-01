@@ -105,8 +105,10 @@ This project follows
 3. Fork the
    [repository](https://github.com/google-deepmind/formal-conjectures) and
    create a branch.
-4. Add your formalised conjecture(s) in `FormalConjectures` in the appropriate
-   subdirectory.
+4. Add your formalised conjecture in the appropriate subdirectory of
+   `FormalConjectures/`. Use `FormalConjecturesExperimental/` for your own
+   conjectures or `FormalConjecturesFrontier/` for statements that require
+   dependencies beyond Mathlib.
 5. Definitions and results which are needed to formulate the conjecture should
    be added in a separate file in `FormalConjecturesForMathlib` in the
    appropriate subdirectory.
@@ -135,6 +137,10 @@ for help and discussion.
 ## Choosing a folder and category
 
 ### Folder
+
+Use `FormalConjecturesExperimental/` to propose conjectures you find interesting.
+Experimental files may import other experimental modules and follow the same
+import rules as core files for all other dependencies.
 
 Each top-level directory under `FormalConjectures/` corresponds to where the
 conjecture was sourced from. Place your file in the directory that matches the

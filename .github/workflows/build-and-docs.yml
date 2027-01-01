@@ -343,7 +343,12 @@ jobs:
       # in the run summary without blocking.
       - name: Check category warnings
         if: steps.mode.outputs.website_only != 'true'
-        run: python3 scripts/check_category_warnings.py site/data/conjectures.json
+        run: |
+          python3 scripts/check_category_warnings.py site/data/conjectures.json
+          lake exe extract_names FormalConjecturesExperimental \
+            --exclude=statement,docstring,moduleDocstrings,fileFirstAdded,fileLastModified \
+            > "$RUNNER_TEMP/experimental.json"
+          python3 scripts/check_category_warnings.py "$RUNNER_TEMP/experimental.json"
 
       - name: Extract Verso fragments for website
         if: steps.mode.outputs.website_only != 'true' && steps.mode.outputs.site == 'true'

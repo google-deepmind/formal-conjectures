@@ -29,6 +29,8 @@ formalized mathematical conjectures in the repository.
 ### Usage
 
 The script reads the compiled `.olean` files, so build the problems first.
+By default it scans `FormalConjectures/`. To scan experimental problems, pass
+`FormalConjecturesExperimental` or a file in that directory.
 ```bash
 lake build
 lake exe extract_names [directory-or-file] [--exclude=key1,key2] [--no-docstrings]
@@ -41,15 +43,15 @@ open Lean ProblemAttributes
 
 def getModuleNameFromFile (file : System.FilePath) : IO Name := do
   let components := file.withExtension "" |>.components
-  -- Assuming the file is under FormalConjectures/
   let mut moduleComponents := []
   let mut found := false
   for c in components do
-    if c == "FormalConjectures" || found then
+    if found || c == "FormalConjectures" || c == "FormalConjecturesExperimental" then
       found := true
       moduleComponents := moduleComponents ++ [c]
   if moduleComponents.isEmpty then
-    throw <| IO.userError s!"Could not determine module name for {file}. Is it under FormalConjectures/?"
+    throw <| IO.userError s!"Could not determine module name for {file}. \
+      Expected FormalConjectures/ or FormalConjecturesExperimental/."
   return moduleComponents.foldl (fun n s => Name.mkStr n s) Name.anonymous
 
 -- Helper to format Category as string
@@ -205,7 +207,9 @@ unsafe def main (args : List String) : IO Unit := do
         fileTimestamps := fileTimestamps.insert modName (firstAdded, lastModified)
     catch _ => pure ()
 
-  runWithImports moduleNames do
+  -- An empty directory has no modules from which to load the attribute extensions.
+  let imports := if moduleNames.isEmpty then #[`FormalConjecturesUtil.Attributes.Basic] else moduleNames
+  runWithImports imports do
     let env ← getEnv
     let tags ← getTags
     let subjectTags ← getSubjectTags
