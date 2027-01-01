@@ -69,19 +69,30 @@ theorem erdos_439.variants.pow (k : ℕ) (hk : 1 ≤ k) :
       ∃ z : ℕ, x + y = z ^ k := by
   sorry
 
-/-- The three-colour case of [ESS89], with a uniform bound on both summands.
-The four vertices below form a clique in the square-sum graph. -/
+/-- The three-colour case of [ESS89], with both summands at most $480$.
+In a proper colouring of the square-sum graph, the adjacent vertices $45$ and $396$
+force their common neighbours $4$ and $180$ to have the same colour. Likewise $96$
+and $480$ force $4$ and $304$ to agree. But $180 + 304 = 22^2$. -/
 @[category research solved, AMS 5 11]
 theorem erdos_439.variants.three_colours (c : ℕ → Fin 3) :
-    ∃ x y : ℕ, 0 < x ∧ x < y ∧ y ≤ 6722 ∧ c x = c y ∧ IsSquare (x + y) := by
-  have h : c 2 = c 167 ∨ c 2 = c 674 ∨ c 2 = c 6722 ∨
-      c 167 = c 674 ∨ c 167 = c 6722 ∨ c 674 = c 6722 := by omega
-  rcases h with h | h | h | h | h | h
-  · exact ⟨2, 167, by decide, by decide, by decide, h, 13, rfl⟩
-  · exact ⟨2, 674, by decide, by decide, by decide, h, 26, rfl⟩
-  · exact ⟨2, 6722, by decide, by decide, by decide, h, 82, rfl⟩
-  · exact ⟨167, 674, by decide, by decide, by decide, h, 29, rfl⟩
-  · exact ⟨167, 6722, by decide, by decide, by decide, h, 83, rfl⟩
-  · exact ⟨674, 6722, by decide, by decide, by decide, h, 86, rfl⟩
+    ∃ x y : ℕ, 0 < x ∧ x < y ∧ y ≤ 480 ∧ c x = c y ∧ IsSquare (x + y) := by
+  refine Classical.byContradiction fun h ↦ ?_
+  have ne (x y z : ℕ) (hw : 0 < x ∧ x < y ∧ y ≤ 480 ∧ x + y = z * z) :
+      c x ≠ c y := fun he ↦ h ⟨x, y, hw.1, hw.2.1, hw.2.2.1, he, z, hw.2.2.2⟩
+  have diamond (a b p q : Fin 3) (hap : a ≠ p) (haq : a ≠ q) (hbp : b ≠ p) (hbq : b ≠ q)
+      (hpq : p ≠ q) : a = b := by omega
+  have h₁ := diamond (c 4) (c 180) (c 45) (c 396)
+    (ne 4 45 7 (by decide))
+    (ne 4 396 20 (by decide))
+    (ne 45 180 15 (by decide)).symm
+    (ne 180 396 24 (by decide))
+    (ne 45 396 21 (by decide))
+  have h₂ := diamond (c 4) (c 304) (c 96) (c 480)
+    (ne 4 96 10 (by decide))
+    (ne 4 480 22 (by decide))
+    (ne 96 304 20 (by decide)).symm
+    (ne 304 480 28 (by decide))
+    (ne 96 480 24 (by decide))
+  exact ne 180 304 22 (by decide) (h₁.symm.trans h₂)
 
 end Erdos439
