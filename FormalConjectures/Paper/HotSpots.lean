@@ -93,9 +93,7 @@ For a bounded Lipschitz domain, such as a bounded convex open set, this agrees w
 $H^1$ definition.
 -/
 noncomputable def secondNeumannEigenvalue (Ω : Set (ℝ^d)) : ℝ :=
-  sInf {q | ∃ f : ℝ^d → ℝ, ContDiff ℝ ∞ f ∧ ∫ x in Ω, f x = 0 ∧
-    ¬ (f =ᵐ[volume.restrict Ω] 0) ∧
-    q = (∫ x in Ω, ‖gradient f x‖ ^ 2) / ∫ x in Ω, f x ^ 2}
+  Spectral.secondNeumannEigenvalue Ω
 
 /--
 The function $u$ is an eigenfunction for the first nonzero Neumann eigenvalue $\mu_2(\Omega)$

@@ -112,7 +112,8 @@ theorem erdos_576.variants.sudakov_tomon (k : ℕ) (hk : 3 ≤ k) :
 Janzer and Sudakov [JaSu22] proved that
 $\mathrm{ex}(n;Q_k)\ll_k n^{2-1/(k-1)+1/((k-1)2^{k-1})}$ for $k\geq 3$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000055"]
 theorem erdos_576.variants.janzer_sudakov (k : ℕ) (hk : 3 ≤ k) :
     (fun n : ℕ => (extremalNumber n (hypercube k) : ℝ)) =O[atTop]
       (fun n : ℕ => (n : ℝ) ^
