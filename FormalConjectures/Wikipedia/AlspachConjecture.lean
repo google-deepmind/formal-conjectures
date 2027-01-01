@@ -30,6 +30,10 @@ public import FormalConjecturesUtil
 * [GJKKO21] Glock, S., Joos, F., Kim, J., Kühn, D. and Osthus, D. (2021). "Resolution of the
   Oberwolfach problem." *J. Eur. Math. Soc.* 23, pp. 2511--2547.
   [arXiv:1806.04644](https://arxiv.org/abs/1806.04644)
+* [HKR79] Huang, C., Kotzig, A. and Rosa, A. (1979). "On a variation of the Oberwolfach problem."
+  *Discrete Math.* 27, pp. 261--277.
+* [Me24] Meszka, M. (2024). "Solutions to the Oberwolfach problem for orders up to 100."
+  *Australas. J. Combin.* 89, pp. 243--248.
 -/
 
 @[expose] public section
@@ -188,5 +192,85 @@ theorem alspach_conjecture.variants.oberwolfach :
         (∀ i, Nonempty (D i ≃g F)) ∧
         ∀ u v, (completeGraph (Fin n)).Adj u v ↔ ∃! i, (D i).Adj u v := by
   sorry
+
+/-- The graph $G$ decomposes into copies of $F$: there are spanning subgraphs of $G$, each
+isomorphic to $F$, such that every edge of $G$ lies in exactly one of them. -/
+def DecomposesInto {V W : Type} (G : SimpleGraph V) (F : SimpleGraph W) : Prop :=
+  ∃ (ι : Type) (H : ι → SimpleGraph V), (∀ i, H i ≤ G ∧ Nonempty (H i ≃g F)) ∧
+    ∀ u v, G.Adj u v → ∃! i, (H i).Adj u v
+
+/--
+**The Oberwolfach problem for even $n$** (Huang, Kotzig and Rosa [HKR79]).
+
+Let $I$ be a perfect matching of $K_n$, given as a $1$-regular graph on the same $n$ vertices (so
+$n$ is even), and let $F$ be a $2$-regular graph on $n$ vertices. Can $K_n - I$ be decomposed into
+copies of $F$? This is known to be impossible for exactly two graphs, $C_3 + C_3$ and
+$C_3 + C_3 + C_3 + C_3$ [Me24], and is conjectured to be possible in every other case. It is known
+for all sufficiently large $n$ [GJKKO21] and for $n \le 100$ ([Me24] and the references there).
+-/
+@[category research open, AMS 5]
+theorem alspach_conjecture.variants.oberwolfach_even (n : ℕ) (I F : SimpleGraph (Fin n))
+    [I.LocallyFinite] [F.LocallyFinite] (hI : I.IsRegularOfDegree 1) (hF : F.IsRegularOfDegree 2)
+    (h₁ : IsEmpty (F ≃g cycleGraph 3 ⊕g cycleGraph 3))
+    (h₂ : IsEmpty (F ≃g (cycleGraph 3 ⊕g cycleGraph 3) ⊕g (cycleGraph 3 ⊕g cycleGraph 3))) :
+    DecomposesInto (⊤ \ I) F := by
+  sorry
+
+/-- Glock, Joos, Kim, Kühn and Osthus [GJKKO21, Theorem 1.2] solved the Oberwolfach problem for all
+sufficiently large odd $n$. The proof gives no explicit bound. -/
+@[category research solved, AMS 5]
+theorem alspach_conjecture.variants.oberwolfach_eventually :
+    ∃ n₀ : ℕ, ∀ n ≥ n₀, Odd n → ∀ (F : SimpleGraph (Fin n)) [F.LocallyFinite],
+      F.IsRegularOfDegree 2 → DecomposesInto (⊤ : SimpleGraph (Fin n)) F := by
+  sorry
+
+/-- The version of `alspach_conjecture.variants.oberwolfach_eventually` for even $n$, which follows
+from [GJKKO21, Theorem 1.3]. -/
+@[category research solved, AMS 5]
+theorem alspach_conjecture.variants.oberwolfach_even_eventually :
+    ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ (I F : SimpleGraph (Fin n)) [I.LocallyFinite] [F.LocallyFinite],
+      I.IsRegularOfDegree 1 → F.IsRegularOfDegree 2 → DecomposesInto (⊤ \ I) F := by
+  sorry
+
+/-- $K_9$ does not decompose into copies of $C_4 + C_5$, see [Me24]. -/
+@[category research solved, AMS 5]
+theorem alspach_conjecture.variants.oberwolfach_exception9 :
+    ¬ DecomposesInto (⊤ : SimpleGraph (Fin 9)) oberwolfachException9 := by
+  sorry
+
+/-- $K_{11}$ does not decompose into copies of $C_3 + C_3 + C_5$, see [Me24]. -/
+@[category research solved, AMS 5]
+theorem alspach_conjecture.variants.oberwolfach_exception11 :
+    ¬ DecomposesInto (⊤ : SimpleGraph (Fin 11)) oberwolfachException11 := by
+  sorry
+
+/-- A graph decomposes into one copy of itself. -/
+@[category test, AMS 5]
+theorem decomposesInto_self {V : Type} (G : SimpleGraph V) : DecomposesInto G G :=
+  ⟨Unit, fun _ => G, fun _ => ⟨le_rfl, ⟨Iso.refl⟩⟩, fun _ _ h => ⟨(), h, fun _ _ => rfl⟩⟩
+
+/-- The edges of $K_5$ split into two copies of $C_5$, the pentagon and the pentagram. -/
+@[category test, AMS 5]
+theorem decomposesInto_cycleGraph_five :
+    DecomposesInto (⊤ : SimpleGraph (Fin 5)) (cycleGraph 5) := by
+  let e : Fin 5 ≃ Fin 5 := ⟨fun x => 2 * x, fun x => 3 * x, by decide, by decide⟩
+  refine ⟨Fin 2, ![cycleGraph 5, (cycleGraph 5).comap e], ?_, ?_⟩
+  · intro i
+    fin_cases i
+    · exact ⟨le_top, ⟨Iso.refl⟩⟩
+    · exact ⟨le_top, ⟨Iso.comap e _⟩⟩
+  · have h : ∀ u v : Fin 5, u ≠ v →
+        ((cycleGraph 5).Adj u v ∧ ¬ (cycleGraph 5).Adj (e u) (e v)) ∨
+        (¬ (cycleGraph 5).Adj u v ∧ (cycleGraph 5).Adj (e u) (e v)) := by decide
+    intro u v huv
+    rcases h u v huv with ⟨h₁, h₂⟩ | ⟨h₁, h₂⟩
+    · refine ⟨0, h₁, fun j hj => ?_⟩
+      fin_cases j
+      · rfl
+      · exact absurd hj h₂
+    · refine ⟨1, h₂, fun j hj => ?_⟩
+      fin_cases j
+      · exact absurd hj h₁
+      · rfl
 
 end AlspachConjecture
