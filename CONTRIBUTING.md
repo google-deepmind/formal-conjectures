@@ -321,7 +321,7 @@ Put statements that use dependencies beyond Mathlib in `FormalConjecturesFrontie
 its [README](FormalConjecturesFrontier/README.md). This is a separate Lake library
 with the same statement attributes and linters as `FormalConjectures`.
 
-Tau Ceti is currently available. To propose a new dependency, open a
+Tau Ceti and Physlib are currently available. To propose a new dependency, open a
 [GitHub issue](https://github.com/google-deepmind/formal-conjectures/issues/new) or start a
 thread in the [Formal Conjectures Zulip channel](https://leanprover.zulipchat.com/#narrow/channel/524981-Formal-conjectures)
 to discuss it.
