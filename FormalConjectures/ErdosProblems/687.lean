@@ -44,6 +44,11 @@ public import FormalConjectures.GreensOpenProblems.«46»
 - [OAI26a] OpenAI, *A quadratic bound for Jacobsthal's function*. OpenAI Math Release preprint
   (2026).
   https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf
+- [XQQ26] xiao-qiu-qiu, *An effective superlogarithmic saving for Jacobsthal's function* (2026).
+  https://github.com/xiao-qiu-qiu/jacobsthal-superlogarithmic-lean/releases/tag/v2.0.0
+- [Ban26b] Rahil Banthia, *A quantitative lower bound for the interval sieve of Banks, Ford
+  and Tao* (2026).
+  https://github.com/anotb/erdos-687-log-gain/releases/tag/v0.3.0
 - [Ban26] Rahil Banthia, *A logarithmic gain for unrestricted prime coverings* (2026).
   https://github.com/anotb/erdos-687-log-gain/releases/tag/v0.2.1
 -/
@@ -191,6 +196,19 @@ $\varepsilon > 0$.
 @[category research open, question, AMS 11]
 theorem erdos_687.parts.iii :
     ∀ ε > (0 : ℝ), (fun x : ℕ ↦ (Y x : ℝ)) =O[atTop] (fun x : ℕ ↦ (x : ℝ) ^ (1 + ε)) := by
+  sorry
+
+/--
+For some $c>0$ and all sufficiently large $x$,
+$$Y(x) \le x^2 \exp(-c(\log\log x)^2).$$
+This follows from the Jacobsthal bound of [XQQ26]. The linked proof deduces it from
+Banthia's count of uncovered integers [Ban26b, (3)].
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000097&version=1"]
+theorem erdos_687.variants.superlogarithmic_gain :
+    ∃ c : ℝ, 0 < c ∧ ∀ᶠ x : ℕ in Filter.atTop,
+      (Y x : ℝ) ≤ (x : ℝ) ^ 2 * Real.exp (-c * Real.log (Real.log x) ^ 2) := by
   sorry
 
 /--

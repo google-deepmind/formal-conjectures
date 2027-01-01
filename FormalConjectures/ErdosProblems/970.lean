@@ -28,6 +28,11 @@ public import FormalConjecturesUtil
 - [OAI26a] OpenAI, *A quadratic bound for Jacobsthal's function*. OpenAI Math Release preprint
   (2026).
   https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf
+- [XQQ26] xiao-qiu-qiu, *An effective superlogarithmic saving for Jacobsthal's function* (2026).
+  https://github.com/xiao-qiu-qiu/jacobsthal-superlogarithmic-lean/releases/tag/v2.0.0
+- [Ban26b] Rahil Banthia, *A quantitative lower bound for the interval sieve of Banks, Ford
+  and Tao* (2026).
+  https://github.com/anotb/erdos-687-log-gain/releases/tag/v0.3.0
 - [Ban26] Rahil Banthia, *A logarithmic gain for unrestricted prime coverings* (2026).
   https://github.com/anotb/erdos-687-log-gain/releases/tag/v0.2.1
 -/
@@ -61,6 +66,19 @@ the linked Lean proof. The order of magnitude of $h(k)$ remains open.
   "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/Jacobsthal/Conclusions/QuadraticBound.lean#L13"]
 theorem erdos_970 :
     ∃ C > (0 : ℝ), ∀ k : ℕ, 0 < k → (jacobsthalFunction k : ℝ) ≤ C * k ^ 2 := by
+  sorry
+
+/--
+For some $c>0$ and all sufficiently large $k$,
+$$h(k) \le k^2 \exp(-c(\log\log k)^2).$$
+This bound is due to [XQQ26]. The linked proof deduces it from Banthia's count of
+uncovered integers [Ban26b, (3)].
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000097&version=1"]
+theorem erdos_970.variants.superlogarithmic_gain :
+    ∃ c : ℝ, 0 < c ∧ ∀ᶠ k : ℕ in Filter.atTop,
+      (jacobsthalFunction k : ℝ) ≤ (k : ℝ) ^ 2 * Real.exp (-c * Real.log (Real.log k) ^ 2) := by
   sorry
 
 set_option linter.style.formal_proof_palomar false in
