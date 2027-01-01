@@ -27,6 +27,11 @@ Theory. Monographies de L'Enseignement Mathématique, 28. Université de Genève
 sections on Egyptian fractions or practical numbers).
 * [Er81h] Erdős, P., *Some problems and results on additive and multiplicative number theory*.
   Analytic number theory (Philadelphia, Pa., 1980) (1981), 171–182.
+* [HHKK26] W. Howe, G. Huffman, J. Kohlmeyer and L. Kruer,
+  *Harmonic dyadic shifts and short sums of factorial divisors* (2026), Theorem 1 and Corollary 6.
+  [Hexagon 2611.00748](https://hexagonmath.org/2611.00748v1).
+* [Vi26] vinnor, *An elementary carry-free proof for Erdős Problem 18* (2026).
+  [Hexagon 2611.01177](https://hexagonmath.org/2611.01177v1).
 * [Vo85] Vose, Michael D., Egyptian fractions. Bull. London Math. Soc. (1985), 21-24.
 -/
 
@@ -225,6 +230,7 @@ theorem factorial_isPractical (n : ℕ) : Nat.IsPractical n.factorial := by
 
 /- ### Erdős's Conjectures -/
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Conjecture 1.**
 Are there infinitely many practical numbers $m$ such that $h(m) < (\log \log m)^{O(1)}$?
@@ -233,28 +239,44 @@ More precisely: does there exist a constant $C > 0$ such that for infinitely man
 practical numbers $m$, we have $h(m) < (\log \log m)^C$?
 
 Erdős [Er81h] offered \$250 for a proof or disproof of this question.
+
+Yes. By [HHKK26, Corollary 6], factorials give infinitely many witnesses.
+See also `erdos_18a_of_erdos_18c`.
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://github.com/Ghuffy1/erdos18-harmonic-shifts/blob/4b2ed2d07693602fa3b87fb5aa72fe16933f98af/lean/Erdos18c/OriginalStatement.lean#L57"]
 theorem erdos_18a :
     ∃ C : ℝ, 0 < C ∧ ∃ᶠ m in atTop, Nat.IsPractical m ∧
       (practicalH m : ℝ) < (log (log m)) ^ C := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Conjecture 2.**
 Is it true that $h(n!) < n^{o(1)}$? That is, for all $\varepsilon > 0$,
 is $h(n!) < n^\varepsilon$ for sufficiently large $n$?
+
+Yes. The polylogarithmic bound of [HHKK26, Theorem 1] suffices for every fixed
+$\varepsilon > 0$. See `erdos_18b_of_erdos_18c`.
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://github.com/Ghuffy1/erdos18-harmonic-shifts/blob/4b2ed2d07693602fa3b87fb5aa72fe16933f98af/lean/Erdos18c/OriginalStatement.lean#L64"]
 theorem erdos_18b :
     ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, (practicalH n.factorial : ℝ) < (n : ℝ) ^ ε := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Conjecture 3.**
 Or perhaps even $h(n!) < (\log n)^{O(1)}$?
+
+Yes. Howe, Huffman, Kohlmeyer and Kruer [HHKK26, Theorem 1] prove
+$h(n!) = O((\log n)^9)$. Taking the exponent $10$ absorbs the implied constant
+and gives the strict inequality for all sufficiently large $n$. See also [Vi26]
+for the stronger $O((\log n)^3 \log\log(n+16))$ bound.
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://github.com/Ghuffy1/erdos18-harmonic-shifts/blob/4b2ed2d07693602fa3b87fb5aa72fe16933f98af/lean/Erdos18c/OriginalStatement.lean#L69"]
 theorem erdos_18c :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop, (practicalH n.factorial : ℝ) < (log n) ^ C := by
   sorry
