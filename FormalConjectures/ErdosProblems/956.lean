@@ -119,7 +119,8 @@ theorem erdos_956.variants.eventual_two_fifths :
 /--
 Erdős and Pach [ErPa90] proved the upper bound $h(n) = O(n^{4/3})$.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://github.com/MelQiao/lean-proofs/blob/ea0ab1ec82973075f0a8ec7293263f004931c799/Erdos956Upper/Solution.lean#L114"]
 theorem erdos_956.variants.erdos_pach_upper :
     (fun n : ℕ ↦ (h n : ℝ)) =O[atTop] fun n : ℕ ↦ (n : ℝ) ^ ((4 : ℝ) / 3) := by
   sorry
