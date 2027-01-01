@@ -38,13 +38,10 @@ namespace Mathoverflow22
 /--
 Is there a positive integer $N$, not of the form $10^k$, such that the decimal digits of $N^2$
 are all $0$'s and $1$'s?
-
-The statement below is the expected negative answer: if $N > 0$ and every decimal digit of
-$N^2$ is $0$ or $1$, then $N = 10^k$ for some $k$.
 -/
 @[category research open, question, AMS 11]
 theorem mathoverflow_22 :
-    ∀ N : ℕ, 0 < N → (∀ d ∈ Nat.digits 10 (N ^ 2), d = 0 ∨ d = 1) → ∃ k : ℕ, N = 10 ^ k := by
+    ∃ N : ℕ, 0 < N ∧ (∀ k : ℕ, N ≠ 10 ^ k) ∧ ∀ d ∈ Nat.digits 10 (N ^ 2), d = 0 ∨ d = 1 := by
   sorry
 
 end Mathoverflow22
