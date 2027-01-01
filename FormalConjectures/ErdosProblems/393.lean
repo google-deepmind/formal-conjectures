@@ -32,6 +32,9 @@ public import FormalConjectures.Wikipedia.ABC
   [arXiv:2204.08423](https://arxiv.org/abs/2204.08423)
 - [Lu02] Luca, Florian, *The Diophantine equation $P(x)=n!$ and a result of M. Overholt*.
   Glas. Mat. Ser. III 37 (2002), 269-273.
+- [OAI26] OpenAI, *The abc conjecture*, OpenAI Math Release preprint (11 December 2026, not
+  yet refereed), [preprint](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf),
+  [Lean development](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean).
 - [OEIS A388302](https://oeis.org/A388302): the values $f(n)$ for $n \geq 2$.
 -/
 
@@ -118,10 +121,12 @@ Let $f(n)$ denote the minimal $m\geq 1$ such that
 $$n! = a_1\cdots a_t$$
 with $a_1<\cdots <a_t=a_1+m$. What is the behaviour of $f(n)$?
 
-We formalise the question as: does $f(n) \to \infty$? A result of Luca [Lu02] implies a positive
-answer, conditional on the $abc$ conjecture (see `Erdos393.erdos_393.variants.luca`).
+We formalise the question as: does $f(n) \to \infty$? The answer is yes. A result of Luca [Lu02]
+shows that this follows from the $abc$ conjecture (see `Erdos393.erdos_393.variants.luca`). The
+linked Lean proof combines that implication with OpenAI's Lean proof of `ABC.abc` [OAI26].
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000042"]
 theorem erdos_393 : Tendsto f atTop atTop := by
   sorry
 
@@ -129,10 +134,14 @@ theorem erdos_393 : Tendsto f atTop atTop := by
 Erdős and Graham [ErGr80, p. 76] write that they do not even know whether $f(n) = 1$ for infinitely
 many $n$, that is, whether a factorial is the product of two consecutive integers infinitely
 often.
+
+The answer is no. By Luca [Lu02], the $abc$ conjecture implies that $x(x + 1) = n!$ has only
+finitely many solutions. The linked Lean proof uses OpenAI's Lean proof of `ABC.abc` [OAI26].
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000042"]
 theorem erdos_393.variants.infinitely_often_one :
-    {n : ℕ | f n = 1}.Infinite := by
+    ¬ {n : ℕ | f n = 1}.Infinite := by
   sorry
 
 /--
