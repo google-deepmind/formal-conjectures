@@ -22,7 +22,7 @@ public import FormalConjecturesUtil
 
 Let $W_p = \frac{2^p + 1}{3}$ where $p$ is an odd prime. Let $T_n(x)$ be the $n$-th Chebyshev
 polynomial of the first kind. It is conjectured that for any odd prime $p$, $W_p$ is prime if
-and only if $T_{W_p - 2}(3) \equiv 0 \pmod{W_p}$.
+and only if $T_{W_{p-2}}(3) \equiv 0 \pmod{W_p}$.
 
 *References:*
 - [mathoverflow/498971](https://mathoverflow.net/questions/498971)
@@ -39,12 +39,12 @@ noncomputable def T (n : ℕ) : Polynomial ℤ := Chebyshev.T ℤ (n : ℤ)
 
 /--
 The conjecture states that for an odd prime $p$, $W_p = (2^p + 1) / 3$ is prime if and only if
-the evaluation of the $(W_p - 2)$-th Chebyshev polynomial at 3 is divisible by $W_p$.
+$T_{W_{p-2}}(3) \equiv 0 \pmod{W_p}$, where $W_n = (2^n + 1) / 3$.
 -/
 @[category research open, AMS 11]
 theorem wagstaff_primality_criterion (p : ℕ) (hp : p.Prime) (hodd : p ≠ 2) :
-    let W := (2 ^ p + 1) / 3
-    Nat.Prime W ↔ (T (W - 2)).eval 3 ≡ 0 [ZMOD W] := by
+    let W (n : ℕ) := (2 ^ n + 1) / 3
+    Nat.Prime (W p) ↔ (T (W (p - 2))).eval 3 ≡ 0 [ZMOD W p] := by
   sorry
 
 end Mathoverflow498971
