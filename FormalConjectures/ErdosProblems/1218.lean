@@ -82,7 +82,7 @@ Assume the Generalised Continuum Hypothesis and let $\beta=\omega_{\omega+1}$. I
 $$\aleph_{\beta+1} \not\to (\aleph_\beta,4,\ldots,4)^3$$
 (where there are countably infinitely many copies of $4$)?
 
-The answer is yes under GCH. See the [Lean proof of `Erdos1218.erdos_1218`](https://github.com/tokengr1nder/Erdos1218/blob/75031a0c31ad96045de1eed8d2a62eadde6c14ff/Erdos1218Proof.lean#L2915-L2921)
+The answer is yes. See the [Lean proof of `Erdos1218.erdos_1218`](https://github.com/tokengr1nder/Erdos1218/blob/75031a0c31ad96045de1eed8d2a62eadde6c14ff/Erdos1218Proof.lean#L2915-L2921)
 in *A countable triple colouring for Erdős 1218* (2026).
 
 In [ErHa71] Erdős and Hajnal identified this as the last open problem of its type under GCH
