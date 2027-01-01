@@ -160,7 +160,8 @@ theorem green_89 :
   sorry
 
 /-- Manners' exponential upper bound, as reported in [Gr26, Problem 89]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://github.com/MelQiao/lean-proofs/blob/ea0ab1ec82973075f0a8ec7293263f004931c799/Green89Exponential/Solution.lean#L355"]
 theorem green_89.variants.exponential :
     ∃ C > (0 : ℝ), ∃ k : ℕ, 0 < k ∧ ∀ ε ∈ Set.Ioo (0 : ℝ) 1,
       IsCodimBound ε ((2 : ℝ) ^ (C * ε⁻¹ ^ k)) := by
