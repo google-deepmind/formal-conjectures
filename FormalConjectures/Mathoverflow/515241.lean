@@ -36,21 +36,14 @@ open Matrix
 namespace Mathoverflow515241
 
 /--
-An $n \times n$ Latin square: each row and each column contains every symbol of `Fin n`
-exactly once.
--/
-def IsLatinSquare {n : ℕ} (L : Matrix (Fin n) (Fin n) (Fin n)) : Prop :=
-  (∀ i, Function.Bijective (L i)) ∧ (∀ j, Function.Bijective (fun i => L i j))
-
-/--
 Are there arbitrarily large $n$ for which the minimum rank of an $n \times n$ Latin square is
 bounded by a constant? Equivalently, does there exist $C$ such that for arbitrarily large $n$
 some $n \times n$ Latin square, viewed as a real matrix, has rank at most $C$?
 -/
 @[category research open, question, AMS 5 15]
 theorem mathoverflow_515241 :
-    ∃ C : ℕ, ∀ N : ℕ, ∃ n : ℕ, N < n ∧ ∃ L : Matrix (Fin n) (Fin n) (Fin n),
-      IsLatinSquare L ∧ (L.map (fun x : Fin n => ((x : ℕ) + 1 : ℝ))).rank ≤ C := by
+    ∃ C : ℕ, ∀ N : ℕ, ∃ n : ℕ, N < n ∧ ∃ L : LatinSquare n,
+      (L.mat.map (fun x : Fin n => ((x : ℕ) + 1 : ℝ))).rank ≤ C := by
   sorry
 
 end Mathoverflow515241
