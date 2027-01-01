@@ -26,7 +26,7 @@ $k$-fold iteration of $f$.
 
 *References:*
 - [mathoverflow/515397](https://mathoverflow.net/questions/515397), asked by user
-  [*user654497*](https://mathoverflow.net/users/654497/user654497).
+  [*Arli*](https://mathoverflow.net/users/599783/arli).
 -/
 
 @[expose] public section
