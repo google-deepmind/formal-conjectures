@@ -120,7 +120,7 @@ the factor $(2\pi)^{-1}$, the denominator is $\log(1/(1-r))$, and the spectrum i
 namespace IntegralMeans
 
 /-- The open unit disk, as defined in [OAI26a]. -/
-def disk : Set ℂ := Metric.ball 0 1
+noncomputable def disk : Set ℂ := Metric.ball 0 1
 
 /-- Holomorphic and injective on `U`, as defined in [OAI26a]. -/
 def UnivalentOn (f : ℂ → ℂ) (U : Set ℂ) : Prop :=
