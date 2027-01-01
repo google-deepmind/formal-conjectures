@@ -70,7 +70,7 @@ theorem observationMass_mul_observe (prior : PMF M) (act : M → PMF A) (a : A)
   by_cases h : observationMass prior act a = 0
   · have hm : prior m * act m a = 0 := by
       have ht : (∑' x, prior x * act x a) = 0 := h
-      exact ENNReal.tsum_eq_zero.mp ht m
+      exact tsum_eq_zero_iff.mp ht m
     simp [h, hm]
   · rw [observe_apply_of_mass_ne_zero prior act a fallback m h]
     calc
@@ -116,7 +116,7 @@ theorem observationMass_mul_observeUpdate (prior : PMF M) (act : M → PMF A) (a
   classical
   by_cases h : observationMass prior act a = 0
   · have hz (m : M) : prior m * act m a = 0 :=
-      ENNReal.tsum_eq_zero.mp h m
+      tsum_eq_zero_iff.mp h m
     simp [h, hz]
   · obtain ⟨m, _⟩ := prior.support_nonempty
     rw [observeUpdate_of_mass_ne_zero prior act a fallback update m h]
@@ -143,7 +143,7 @@ theorem exists_observationJoint_support (prior : PMF M) (act : M → PMF A) (a :
   classical
   have he : ∃ m, prior m * act m a ≠ 0 := by
     by_contra! he
-    exact h (ENNReal.tsum_eq_zero.mpr he)
+    exact h (tsum_eq_zero_iff.mpr he)
   obtain ⟨m, hm⟩ := he
   exact ⟨(m, a), rfl, by simpa [PMF.mem_support_iff] using hm⟩
 
@@ -156,10 +156,10 @@ theorem observe_eq_filter_observationJoint (prior : PMF M) (act : M → PMF A) (
   classical
   ext m
   rw [observe_apply_of_mass_ne_zero prior act a fallback m h, map_apply]
-  simp only [filter_apply, ENNReal.tsum_prod', Set.indicator_apply, Set.mem_ofPred_eq,
+  simp only [filter_apply, tsum_prod', Set.indicator_apply, Set.mem_ofPred_eq,
     observationJoint_apply]
   rw [tsum_eq_single m]
-  · simp only [if_true]
+  · simp only [ite_true]
     rw [ENNReal.tsum_mul_right, tsum_ite_eq]
     simp only [tsum_ite_eq]
     rfl
