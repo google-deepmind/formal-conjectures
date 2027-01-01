@@ -132,9 +132,11 @@ theorem cramer_conjecture.variants.conditional_rh (hRH : RiemannHypothesis) :
       (fun n : ℕ => Real.sqrt (Nat.nth Nat.Prime n) * Real.log (Nat.nth Nat.Prime n)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- **Westzynthius's Theorem** [We31] (cf. `Erdos5.erdos_5.variants.westzynthius`): for every real
 $M$, infinitely many indices $n$ satisfy $p_{n+1} - p_n \ge M \log p_n$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Westzynthius_PrimeGaps/Bridge_Westzynthius.lean#L91"]
 theorem cramer_conjecture.variants.westzynthius (M : ℝ) :
     ∃ᶠ n : ℕ in Filter.atTop,
       M * Real.log (Nat.nth Nat.Prime n : ℝ) ≤ (primeGap n : ℝ) := by
