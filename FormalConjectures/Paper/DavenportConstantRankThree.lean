@@ -99,7 +99,8 @@ $$
   \mathsf{D}(\mathbb{Z}/n_1\mathbb{Z} \times \mathbb{Z}/n_2\mathbb{Z}) = n_1 + n_2 - 1.
 $$
 -/
-@[category research solved, AMS 11 20]
+@[category research solved, AMS 11 20, formal_proof using lean4 at
+  "https://github.com/MelQiao/lean-proofs/blob/ea0ab1ec82973075f0a8ec7293263f004931c799/DavenportRankTwo/Solution.lean#L278"]
 theorem davenport_constant_rank_three.variants.rank_two (n₁ n₂ : ℕ)
     (hn₁ : 1 ≤ n₁) (hn₂ : 1 ≤ n₂) (h12 : n₁ ∣ n₂) :
     davenportConstant (ZMod n₁ × ZMod n₂) = n₁ + n₂ - 1 := by
