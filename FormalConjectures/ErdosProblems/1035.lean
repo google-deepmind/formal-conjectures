@@ -37,14 +37,17 @@ namespace Erdos1035
 Is there a constant $c > 0$ such that every graph on $2^n$ vertices with minimum degree
 $> (1-c) \cdot 2^n$ contains the $n$-dimensional hypercube $Q_n$?
 
-Howe, Huffman, Kohlmeyer and Kruer [HHKK26, Theorem 1] answered this question of Erdős
-[Er93, p. 345] affirmatively with $c = 1/(2 \cdot 10^{250})$. Their
-[Lean proof](https://github.com/Ghuffy1/erdos-1035/blob/c57dc858acc3aa88cf3f04f3a9c6166065d920a5/Erdos1035.lean#L5994-L6025)
-proves the statement for all $n$.
+This is Erdős's question [Er93, p. 345].
 
 See also [576] for the extremal number of edges that guarantee a $Q_n$.
+
+The answer is yes, with $c = 1/(2 \cdot 10^{250})$, by Howe, Huffman, Kohlmeyer and Kruer
+[HHKK26, Theorem 1]. Their
+[Lean proof](https://github.com/Ghuffy1/erdos-1035/blob/c57dc858acc3aa88cf3f04f3a9c6166065d920a5/Erdos1035.lean#L5994-L6025)
+proves the statement for all $n$.
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000201"]
 theorem erdos_1035 :
     ∃ c > 0, ∀ n : ℕ, ∀ (G : SimpleGraph (Fin (2 ^ n))) [DecidableRel G.Adj],
       (∀ v, (G.degree v : ℝ) > (1 - c) * 2 ^ n) →
