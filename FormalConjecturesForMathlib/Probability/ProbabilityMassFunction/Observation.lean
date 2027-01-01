@@ -106,7 +106,7 @@ theorem observeUpdate_of_mass_ne_zero (prior : PMF M) (act : M → PMF A) (a : A
     (fallback : M') (update : M → PMF M') (hiddenFallback : M)
     (h : observationMass prior act a ≠ 0) :
     observeUpdate prior act a fallback update = (observe prior act a hiddenFallback).bind update := by
-  simp only [observeUpdate, observe, dif_neg h]
+  simp only [observeUpdate, observe, dite_eq_right h]
 
 /-- The observe-update reconstruction identity includes zero-probability observations. -/
 theorem observationMass_mul_observeUpdate (prior : PMF M) (act : M → PMF A) (a : A)

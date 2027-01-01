@@ -283,7 +283,7 @@ theorem abel_mixture_le {x : ℕ → ℝ} {B δ rate : ℝ} (K : ℕ)
     (∑' n, abelWeight rate n * x n) ≤
       δ + B * ∑ n ∈ range K, abelWeight rate n := by
   let c : ℕ → ℝ := fun n ↦ if n ∈ range K then B * abelWeight rate n else 0
-  have hc0 : ∀ n ∉ range K, c n = 0 := by intro n hn; simp only [c, if_neg hn]
+  have hc0 : ∀ n ∉ range K, c n = 0 := by intro n hn; simp only [c, ite_eq_right hn]
   have hc : Summable c := summable_of_ne_finset_zero hc0
   have hw := hasSum_abelWeight hrate hrate'
   have h : (∑' n, abelWeight rate n * x n) ≤
@@ -293,10 +293,10 @@ theorem abel_mixture_le {x : ℕ → ℝ} {B δ rate : ℝ} (K : ℕ)
     intro n
     have hw0 := abelWeight_nonneg hrate.le hrate'.le n
     by_cases hn : n ∈ range K
-    · simp only [c, if_pos hn]
+    · simp only [c, ite_eq_left hn]
       have hx' : x n ≤ B := (abs_le.mp (hx n)).2
       nlinarith
-    · simp only [c, if_neg hn, add_zero]
+    · simp only [c, ite_eq_right hn, add_zero]
       exact mul_le_mul_of_nonneg_left (htail n (by simpa using hn)) hw0
   calc
     (∑' n, abelWeight rate n * x n) ≤ ∑' n, (abelWeight rate n * δ + c n) := h
@@ -306,7 +306,7 @@ theorem abel_mixture_le {x : ℕ → ℝ} {B δ rate : ℝ} (K : ℕ)
       congr 1
       apply Finset.sum_congr rfl
       intro n hn
-      simp only [c, if_pos hn]
+      simp only [c, ite_eq_left hn]
 
 /-- One rate threshold works for every bounded sequence with the same eventual upper bound. -/
 theorem exists_abel_mixture_bound {B δ : ℝ} (hδ : 0 < δ) (K : ℕ) :

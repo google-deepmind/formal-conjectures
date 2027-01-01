@@ -23,6 +23,7 @@ public import FormalConjecturesUtil
 *References:*
 - [erdosproblems.com/800](https://www.erdosproblems.com/800)
 - [Al94] Alon, N., Subdivided graphs have linear Ramsey numbers. J. Graph Theory (1994), 343-347.
+- [Palomar proof](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000091)
 -/
 
 @[expose] public section
@@ -36,7 +37,8 @@ where the implied constant is absolute.
 
 A problem of Burr and Erdős. Solved in the affirmative by Alon [Al94].
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000091"]
 theorem erdos_800 :
     ∃ C > (0 : ℝ), ∀ (n : ℕ) (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
       Fintype.card V = n →

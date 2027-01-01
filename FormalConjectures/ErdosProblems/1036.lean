@@ -74,7 +74,8 @@ Alon and Hajnal [AlHa91] proved that $G$ must contain at least
 $$\exp\left(n(\log n)^{-O(\log\log n)}\right)$$
 many non-isomorphic induced subgraphs.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000011"]
 theorem erdos_1036.variants.alon_hajnal :
     ∀ c : ℝ, 0 < c → ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop, ∀ G : SimpleGraph (Fin n),
       G.IsCRamsey c →
@@ -87,7 +88,8 @@ Erdős and Hajnal [ErHa89b] proved that if neither $G$ nor its complement contai
 complete bipartite graph $K_{k,k}$ on more than $c\log n$ vertices (as a not necessarily induced
 subgraph) then $G$ contains at least $2^{\Omega_c(n)}$ many non-isomorphic induced subgraphs.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000011"]
 theorem erdos_1036.variants.erdos_hajnal :
     ∀ c : ℝ, 0 < c → ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ n : ℕ in atTop, ∀ G : SimpleGraph (Fin n),
       NoLargeBiclique G (c * Real.log (n : ℝ)) →

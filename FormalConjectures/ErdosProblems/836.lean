@@ -43,7 +43,9 @@ Alon has provided a counterexample to the first question: this hypergraph is int
 its chromatic number is $3$, and it has $\asymp 4^r/\sqrt{r}$ many vertices.
 -/
 @[category research solved, question, AMS 5, formal_proof using lean4 at
-  "https://github.com/linrock/math-proofs/blob/ad12db51383ed41ec8b6b54e0ffabfa828773d38/erdos-836/Solution.lean#L33"]
+  "https://github.com/linrock/math-proofs/blob/ad12db51383ed41ec8b6b54e0ffabfa828773d38/erdos-836/Solution.lean#L33",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-14-000004"]
 theorem erdos_836.parts.i :
     ¬ ∃ C : ℝ, 0 < C ∧ ∀ r : ℕ, 2 ≤ r →
     ∀ (n : ℕ) (H : Finset (Finset (Fin n))),
@@ -57,7 +59,9 @@ In an intersecting $r$-uniform hypergraph with chromatic number $3$, must there 
 distinct edges which meet in $\gg r$ many vertices?
 -/
 @[category research solved, question, AMS 5, formal_proof using lean4 at
-  "https://github.com/linrock/math-proofs/blob/ad12db51383ed41ec8b6b54e0ffabfa828773d38/erdos-836/Solution.lean#L41"]
+  "https://github.com/linrock/math-proofs/blob/ad12db51383ed41ec8b6b54e0ffabfa828773d38/erdos-836/Solution.lean#L41",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-14-000004"]
 theorem erdos_836.parts.ii :
     ∃ c : ℝ, 0 < c ∧ ∀ r : ℕ, 2 ≤ r →
     ∀ (n : ℕ) (H : Finset (Finset (Fin n))),

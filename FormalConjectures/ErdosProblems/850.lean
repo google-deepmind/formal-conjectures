@@ -37,6 +37,32 @@ theorem erdos_850 :
       ∧ (x + 2).primeFactors = (y + 2).primeFactors := by
     sorry
 
--- TODO(Paul-Lez): formalise remaining problems
+/--
+For two consecutive values the answer is yes: Makowski observed that $x = 75$ and $y = 1215$
+work, since $75 = 3 \cdot 5^2$, $1215 = 3^5 \cdot 5$, $76 = 2^2 \cdot 19$ and
+$1216 = 2^6 \cdot 19$.
+
+[Ma68] Makowski, A., _On a problem of Erdős_. Enseign. Math. (2) (1968), 193.
+-/
+@[category research solved, AMS 11]
+theorem erdos_850.variants.two_consecutive :
+    ∃ x y : ℕ, x ≠ y ∧ x.primeFactors = y.primeFactors
+      ∧ (x + 1).primeFactors = (y + 1).primeFactors :=
+  ⟨75, 1215, by decide, by decide +kernel, by decide +kernel⟩
+
+/--
+**Erdős–Woods conjecture.** There is a $k$ such that if $x, y$ are positive integers and
+$x + i$ and $y + i$ have the same prime factors for every $0 \le i < k$, then $x = y$.
+A negative answer to the main problem is this statement with $k = 3$. Shorey and Tijdeman
+show that the explicit abc-conjecture implies it.
+
+[ShTi16] Shorey, T. N. and Tijdeman, R., _Arithmetic properties of blocks of consecutive
+integers_. arXiv:1612.05438 (2016), Section 7.
+-/
+@[category research open, AMS 11]
+theorem erdos_850.variants.erdos_woods :
+    ∃ k : ℕ, ∀ x y : ℕ, 0 < x → 0 < y →
+      (∀ i < k, (x + i).primeFactors = (y + i).primeFactors) → x = y := by
+  sorry
 
 end Erdos850

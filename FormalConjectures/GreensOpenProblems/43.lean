@@ -179,7 +179,9 @@ theorem green_43.variants.general_exponent :
 straightforward (by an inclusion–exclusion or Cauchy–Schwarz argument). This is the solved
 special case of `green_43.variants.general_exponent`.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000059"]
 theorem green_43.variants.general_exponent_lt_half :
     ∀ α : ℝ, 0 < α → α < 1 / 2 → SievedLowerBoundExp α := by
   sorry

@@ -57,7 +57,8 @@ Conjecture (i): For any prime $p > 3$ and positive integer $n$, the number
 $(a(pn)-a(n))/(pn)^3$ is always a $p$-adic integer.
 - _Zhi-Wei Sun_, Nov 12 2016
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000046&version=1"]
 theorem conjecture_1 (p : ℕ) (hp : p.Prime) (hpgt3 : 3 < p) (n : ℕ) (hn : 0 < n) :
     0 ≤ padicValRat p (((a (p * n) : ℚ) - (a n : ℚ)) / ((p * n : ℚ) ^ 3)) := by
   sorry

@@ -968,6 +968,38 @@ a.sibling-item__name:hover { color: var(--color-link); text-decoration: none; }
   margin: 1rem 0;
 }
 
+.prose .team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+.team-grid li {
+  display: grid;
+  grid-template-rows: 6rem minmax(1lh, auto);
+  justify-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg-alt);
+  text-align: center;
+}
+
+.team-grid img {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.team-grid .team-portrait--top {
+  object-position: center 20%;
+}
+
 /* ============================================================
    Empty / loading states
    ============================================================ */

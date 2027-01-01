@@ -93,7 +93,8 @@ Let `F` be a finite field of characteristic `p ∈ {3, 5, 7, 11}`, and set
 Then there exists `z : SL₄(K)/Γ` such that the `D`-orbit of `z` has compact
 closure but is not closed.
 -/
-@[category research solved, AMS 11 15 22]
+@[category research solved, AMS 11 15 22, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000147&version=1"]
 theorem huang_shi_theorem_1_2
     (hchar : ringChar F ∈ ({3, 5, 7, 11} : Finset ℕ)) :
     ∃ z : SL(4, F⸨X⸩) ⧸ (  Matrix.SpecialLinearGroup.map

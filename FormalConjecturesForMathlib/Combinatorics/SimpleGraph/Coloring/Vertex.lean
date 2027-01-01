@@ -20,6 +20,7 @@ public import Mathlib.Data.NNRat.Floor
 public import Mathlib.Combinatorics.Enumerative.DoubleCounting
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.EdgeLabeling
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
+public import Mathlib.Combinatorics.SimpleGraph.Finsubgraph
 public import Mathlib.Data.Set.Card
 
 @[expose] public section
@@ -130,6 +131,92 @@ noncomputable def cochromaticNumber (G : SimpleGraph V) : ℕ∞ := ⨅ n ∈ Se
 returns a `Cardinal` and can therefore distinguish between different infinite chromatic numbers. -/
 noncomputable def chromaticCardinal.{u} {V : Type u} (G : SimpleGraph V) : Cardinal :=
   sInf {κ : Cardinal | ∃ (C : Type u) (_ : Cardinal.mk C = κ), Nonempty (G.Coloring C)}
+
+section
+
+open scoped Cardinal
+
+theorem chromaticCardinal_le_of_colorable {V : Type} (G : SimpleGraph V) {n : ℕ}
+    (h : G.Colorable n) : G.chromaticCardinal ≤ n := by
+  obtain ⟨c⟩ := h
+  apply csInf_le (OrderBot.bddBelow _)
+  exact ⟨Fin n, by simp, ⟨c⟩⟩
+
+theorem colorable_of_chromaticCardinal_lt {V : Type} (G : SimpleGraph V) {n : ℕ}
+    (h : G.chromaticCardinal < (n + 1 : ℕ)) : G.Colorable n := by
+  have hne : {κ : Cardinal | ∃ (C : Type) (_ : #C = κ), Nonempty (G.Coloring C)}.Nonempty :=
+    ⟨#V, V, rfl, ⟨Coloring.mk id fun h => G.ne_of_adj h⟩⟩
+  obtain ⟨α, hα, ⟨c⟩⟩ := csInf_mem hne
+  have hlt : #α < (n + 1 : ℕ) := by
+    rw [hα]
+    exact h
+  rw [Nat.cast_succ, ← Cardinal.succ_natCast, Order.lt_succ_iff] at hlt
+  have : #α ≤ #(Fin n) := by simpa using hlt
+  obtain ⟨e⟩ := this
+  exact ⟨(Embedding.completeGraph e).toHom.comp c⟩
+
+theorem chromaticCardinal_eq_natCast {V : Type} (G : SimpleGraph V) (n : ℕ)
+    (h₁ : G.Colorable (n + 1)) (h₂ : ¬ G.Colorable n) :
+    G.chromaticCardinal = (n + 1 : ℕ) :=
+  le_antisymm (chromaticCardinal_le_of_colorable G h₁)
+    (not_lt.1 fun h => h₂ (colorable_of_chromaticCardinal_lt G h))
+
+/-- A graph which is not `3`-colourable contains a finite induced subgraph of chromatic
+number `4`. -/
+theorem exists_isContained_chromaticCardinal_eq_four {V : Type} (G : SimpleGraph V)
+    (hG : ¬ G.Colorable 3) :
+    ∃ (W : Type) (H : SimpleGraph W), H.chromaticCardinal = 4 ∧ H ⊑ G := by
+  -- By compactness, some finite induced subgraph is not `3`-colourable.
+  have hex : ∃ n, ∃ S : Set V, S.Finite ∧ S.ncard = n ∧ ¬ (G.induce S).Colorable 3 := by
+    by_contra hcon
+    push Not at hcon
+    apply hG
+    obtain ⟨f⟩ := nonempty_hom_of_forall_finite_subgraph_hom
+      (F := (⊤ : SimpleGraph (Fin 3))) (G := G) fun G' hG' =>
+        (hcon _ G'.verts hG' rfl).some.comp ⟨id, fun h => G'.adj_sub h⟩
+    exact ⟨f⟩
+  classical
+  obtain ⟨S, hSfin, hScard, hSnot⟩ := Nat.find_spec hex
+  have hmin : ∀ T : Set V, T.Finite → T.ncard < Nat.find hex → (G.induce T).Colorable 3 :=
+    fun T hT hlt => by
+      by_contra hc
+      exact Nat.find_min hex hlt ⟨T, hT, rfl, hc⟩
+  have hSne : S.Nonempty := by
+    by_contra he
+    rw [Set.not_nonempty_iff_eq_empty] at he
+    subst he
+    exact hSnot ⟨Coloring.mk (fun w => absurd w.2 (Set.notMem_empty _))
+      fun {a} _ => absurd a.2 (Set.notMem_empty _)⟩
+  obtain ⟨v, hv⟩ := hSne
+  obtain ⟨c⟩ := hmin (S \ {v}) hSfin.sdiff (by
+    rw [← hScard]
+    exact Set.ncard_sdiff_singleton_lt_of_mem hv hSfin)
+  have h4 : (G.induce S).Colorable 4 := by
+    refine ⟨Coloring.mk
+      (fun w => if h : (w : V) = v then 3 else (c ⟨w, w.2, h⟩).castSucc) ?_⟩
+    intro a b hab
+    by_cases ha : (a : V) = v <;> by_cases hb : (b : V) = v
+    · exact absurd (ha.trans hb.symm) (G.ne_of_adj hab)
+    · simp only [ha, hb, dite_true, dite_false]
+      exact (Fin.castSucc_lt_last _).ne'
+    · simp only [ha, hb, dite_true, dite_false]
+      exact (Fin.castSucc_lt_last _).ne
+    · simp only [ha, hb, dite_false]
+      intro heq
+      exact c.valid (show (G.induce (S \ {v})).Adj ⟨a, a.2, ha⟩ ⟨b, b.2, hb⟩ from hab)
+        (Fin.castSucc_injective _ heq)
+  refine ⟨S, G.induce S, ?_, ⟨⟨(Embedding.induce (G := G) S).toHom,
+    (Embedding.induce (G := G) S).injective⟩⟩⟩
+  rw [chromaticCardinal_eq_natCast (G.induce S) 3 h4 hSnot]
+  norm_num
+
+theorem not_colorable_three_of_chromaticCardinal_eq_aleph0 {V : Type} {G : SimpleGraph V}
+    (h : G.chromaticCardinal = ℵ₀) : ¬ G.Colorable 3 := fun hc => by
+  have := chromaticCardinal_le_of_colorable G hc
+  rw [h] at this
+  exact absurd this (not_le.2 (Cardinal.natCast_lt_aleph0 (n := 3)))
+
+end
 
 /-- The maximum size of the union of k finite independent sets. -/
 noncomputable def indepNumK (G : SimpleGraph V) (k : ℕ) : ℕ :=
