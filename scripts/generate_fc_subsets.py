@@ -50,7 +50,7 @@ def generate_lean_file(
 ) -> str:
     """Generate a Lean file with a `problems : List Name` definition."""
     modules = sorted(set(p["module"] for p in sample))
-    imports = "\n".join(f"import {m}" for m in modules)
+    imports = "\n".join(f"public import {m}" for m in modules)
 
     entries = []
     for i, p in enumerate(sample):
@@ -60,13 +60,19 @@ def generate_lean_file(
 
     return (
         f"{COPYRIGHT}\n"
+        f"module\n"
         f"\n"
-        f"import FormalConjecturesUtil.DeclName\n"
+        f"public import FormalConjecturesUtil.DeclName\n"
+        f"public import FormalConjecturesUtil\n"
         f"{imports}\n"
         f"\n"
         f"/-!\n"
         f"# {description}\n"
         f"-/\n"
+        f"\n"
+        f"@[expose] public section\n"
+        f"\n"
+        f"set_option linter.style.imports false\n"
         f"\n"
         f"namespace Subsets.{namespace}\n"
         f"\n"
