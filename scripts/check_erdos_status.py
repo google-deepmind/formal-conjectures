@@ -141,12 +141,25 @@ def is_variant(suffix):
     return ".variants." in suffix
 
 
+CHAR_LITERAL = re.compile(
+    r"'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|[^\n])|[^'\\\n])'"
+)
+
+
 def strip_lean_comments(content):
-    """Replace Lean line and block comments with whitespace while preserving strings."""
+    """Replace Lean line and block comments with whitespace while preserving strings and char literals."""
     out = []
     i = 0
     n = len(content)
     while i < n:
+        if content[i] == "'" and (
+            i == 0 or not (content[i - 1].isalnum() or content[i - 1] in "_'")
+        ):
+            m = CHAR_LITERAL.match(content, i)
+            if m:
+                out.append(m.group(0))
+                i = m.end()
+                continue
         if content[i] == '"':
             j = i + 1
             while j < n:
