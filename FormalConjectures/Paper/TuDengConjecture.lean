@@ -55,6 +55,7 @@ namespace TuDengConjecture
 /-- The binary weight of a natural number: the number of ones in its binary expansion. -/
 def binaryWeight (n : ℕ) : ℕ := (Nat.digits 2 n).sum
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **The Tu-Deng conjecture.** For $k \ge 2$ and a nonzero residue $t$ modulo $2^k - 1$, there
 are at most $2^{k-1}$ pairs of residues $(a, b)$ with $a + b = t$ whose binary weights
@@ -62,7 +63,8 @@ are at most $2^{k-1}$ pairs of residues $(a, b)$ with $a + b = t$ whose binary w
 
 Proved in [LLX26] and independently in [Cu26]; see also the Lean development [Lean26].
 -/
-@[category research solved, AMS 5 11 94]
+@[category research solved, AMS 5 11 94,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/a158eb0860b8c708930f1e0cb24e6f7cd46ba519/proofs/TuDengConjecture_PureMathlib/Bridge_TuDengConjecture.lean"]
 theorem tu_deng_conjecture (k : ℕ) (hk : 2 ≤ k) (t : ZMod (2 ^ k - 1)) (ht : t ≠ 0) :
     {p : ZMod (2 ^ k - 1) × ZMod (2 ^ k - 1) |
         p.1 + p.2 = t ∧ binaryWeight p.1.val + binaryWeight p.2.val ≤ k - 1}.ncard
