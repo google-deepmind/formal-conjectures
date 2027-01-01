@@ -25,7 +25,9 @@ elementary symmetric polynomial $e_j$ evaluated at the parts of $\lambda$. It is
 of products of $j$ parts of $\lambda$ taken from distinct positions. The paper conjectures that
 $o_3(n) \ge d_3(n)$ for $n \ge 21$ (Conjecture 1 (ii)), where $o_j(n)$ and $d_j(n)$ count the
 elements of $\mathrm{pre}_j(\mathcal P(n))$ with only odd parts and with distinct parts. This is the
-open conjecture formalized below.
+conjecture formalized below. It is proved in Lean for all $n \ge 21$ in the Palomar entry linked
+below, using the proof outline of [partitions_e3](https://github.com/n1ghtr1der365/partitions_e3),
+which also has a Lean proof for all $n \ge 21$.
 
 The other conjectures of the paper are resolved. Injectivity of $\mathrm{pre}_2$ on the partitions
 of $n$ (Conjecture 2) was proved for positive $n$ by Li
@@ -37,7 +39,9 @@ for $j \ge 3$ (Conjecture 3) is false: Theorem 1.2 and Remark 4.11 of
 a collision at $j = 3$, $n = 234$, between the partitions $(90, 50, 45, 25, 12, 12)$ and
 $(75, 75, 36, 20, 18, 10)$.
 
-*Reference:* [Partitions and elementary symmetric polynomials - an experimental approach](https://arxiv.org/abs/2408.13346)
+*References:*
+- [Partitions and elementary symmetric polynomials - an experimental approach](https://arxiv.org/abs/2408.13346)
+- [Palomar proof](https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000009)
 
 **Partitions and elementary symmetric polynomials - an experimental approach**
 by *Cristina Ballantine, George Beck, Mircea Merca*
@@ -61,7 +65,8 @@ noncomputable def distinctCount (j n : ℕ) : ℕ :=
   {m : Multiset ℕ | (∃ p : Nat.Partition n, pre j p = m) ∧ m.Nodup}.ncard
 
 /-- **Conjecture 1 (ii).** $o_3(n) \ge d_3(n)$ for $n \ge 21$. -/
-@[category research open, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000009"]
 theorem oddCount_three_ge_distinctCount_three (n : ℕ) (hn : 21 ≤ n) :
     distinctCount 3 n ≤ oddCount 3 n := by
   sorry
