@@ -64,7 +64,8 @@ We aim to prove that the statements of `kourovka_11_8b` and `kourovka_11_8b'` ar
 correspond bijectively to the irreducible complex characters of $G$.
 The size of each block is the degree of its corresponding character.
 The nonzero-size hypothesis excludes empty matrix blocks. -/
-@[category textbook, AMS 20]
+@[category textbook, AMS 20, formal_proof using lean4 at
+  "https://github.com/Theodore-Liu/kourovka-11-8b-lean/blob/912021611cc817edd8bcfe5ef7e622e3a9a1b28a/Kourovka118bLean/Basic.lean#L185"]
 theorem irr_equiv_blocks (G : Type) [Group G] [Finite G] (n : ℕ)
   (d : Fin n → ℕ)(hd : ∀ i, NeZero (d i)):
   Nonempty (MonoidAlgebra ℂ G ≃ₐ[ℂ] Π i, Matrix (Fin (d i)) (Fin (d i)) ℂ)
