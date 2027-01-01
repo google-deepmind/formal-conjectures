@@ -92,7 +92,9 @@ theorem erdos_761.parts.ii :
 A positive answer to the second question implies a positive answer to the first via the bound
 mentioned in [760].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000052"]
 theorem erdos_761.variants.parts_ii_imp_i :
     (∀ k : ℕ, ∃ m : ℕ, ∀ (V : Type u) [Finite V] (G : SimpleGraph V),
       (m : ℕ∞) ≤ G.cochromaticNumber →

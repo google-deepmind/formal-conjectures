@@ -115,7 +115,7 @@ def load_extraction(path):
     """Classify the `extract_names` output at `path`."""
     try:
         text = pathlib.Path(path).read_text(encoding="utf-8")
-    except OSError as error:
+    except (OSError, UnicodeDecodeError) as error:
         raise DataError(f"cannot read {path}: {error}")
     try:
         raw = json.loads(text)

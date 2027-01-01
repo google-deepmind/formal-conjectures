@@ -526,11 +526,11 @@ lemma diagonalState_combineFirst_one {n d : ℕ} (hn : 1 ≤ n)
           (combineFirst (n := n) (d := d) 1 hn x (constantCompletion (n := n) (d := d) x)) := by
       exact (isConstantConfig_combineFirst_one_iff hn x
         (constantCompletion (n := n) (d := d) x)).2 rfl
-    rw [diagonalState_apply, if_pos hconst, if_pos rfl]
+    rw [diagonalState_apply, ite_eq_left hconst, ite_eq_left rfl]
   · have h' : ¬ IsConstantConfig (combineFirst (n := n) (d := d) 1 hn x z) := by
       intro hx
       exact h ((isConstantConfig_combineFirst_one_iff hn x z).1 hx)
-    rw [diagonalState_apply, if_neg h', if_neg h]
+    rw [diagonalState_apply, ite_eq_right h', ite_eq_right h]
 
 /- ## Generic completion criterion -/
 
@@ -773,6 +773,14 @@ set_option linter.style.formal_proof_palomar false in
 theorem ame_4_6_exists : ExistsAME 4 6 := by
   sorry
 
+/-- An $\mathrm{AME}(4,d)$ state exists for every odd local dimension $d$. A witness is the
+uniform superposition over the code $\{(s, t, s+t, s+2t) : s, t \in \mathbb{Z}/d\}$, i.e. the pair
+of orthogonal Latin squares $s + t$ and $s + 2t$, which is an MDS code because $2$ is invertible
+modulo an odd $d$; see Goyeneche et al. (2015). The case $d = 3$ is `ame_4_3_exists`. -/
+@[category research solved, AMS 5 15 81 94]
+theorem ame_4_exists_of_odd {d : ℕ} (hodd : Odd d) : ExistsAME 4 d := by
+  sorry
+
 /- ## Open benchmark cases -/
 
 /-- An $\mathrm{AME}(7,6)$ state exists, by the complete seven-party classification of
@@ -902,12 +910,16 @@ theorem ame_11_10_open :
     ExistsAME 11 10 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Does an $\mathrm{AME}(12,5)$ state exist?
 
 The answer is yes. Bevins and Bidav construct an explicit Hermitian self-dual MDS code with
 parameters $[12,6,7]_{25}$, whose associated nonbinary stabilizer state is an
 $\mathrm{AME}(12,5)$ state. -/
-@[category research solved, question, AMS 5 15 81 94]
+@[category research solved, question, AMS 5 15 81 94, formal_proof using lean4 at
+"https://github.com/KitaKen1/ame-11-10-lean/blob/6b7d009a43970587a3386b690221bec4339ce271/lean/QuinaryParent.lean#L21-L22",
+formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-02-000014"]
 theorem ame_12_5_open :
     ExistsAME 12 5 := by
   sorry

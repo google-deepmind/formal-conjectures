@@ -89,7 +89,9 @@ theorem erdos_611.parts.ii :
 Bollobás and Erdős proved that if every maximal clique of a graph $G$ on $n$ vertices has at
 least $n + 3 - 2\sqrt{n}$ vertices then $\tau(G) = 1$ (as reported on erdosproblems.com).
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000071"]
 theorem erdos_611.variants.bollobas_erdos :
     ∀ n : ℕ, ∀ G : SimpleGraph (Fin n),
       AllMaximalCliquesAtLeast G ((n : ℝ) + 3 - 2 * Real.sqrt (n : ℝ)) →
@@ -101,7 +103,9 @@ The threshold $n + 3 - 2\sqrt{n}$ of Bollobás and Erdős is best possible. We f
 for every $n = m^2$ with $m \geq 2$ there is a graph on $n$ vertices whose maximal cliques all
 have at least $n + 2 - 2\sqrt{n} = m^2 + 2 - 2m$ vertices and with $\tau(G) \geq 2$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000071"]
 theorem erdos_611.variants.bollobas_erdos_sharp :
     ∀ m : ℕ, 2 ≤ m → ∃ G : SimpleGraph (Fin (m ^ 2)),
       AllMaximalCliquesAtLeast G ((m : ℝ) ^ 2 + 2 - 2 * (m : ℝ)) ∧

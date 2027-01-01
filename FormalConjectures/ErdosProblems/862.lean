@@ -82,7 +82,8 @@ Sidon set is contained in a maximal Sidon set, and each maximal Sidon set contai
 $2^{(1+o(1))N^{1/2}}$ Sidon sets, it follows that
 $$A_1(N) \geq 2^{(0.16+o(1))N^{1/2}}.$$
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000047"]
 theorem erdos_862.variants.lower_bound (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ N : ℕ in atTop,
       (2 : ℝ) ^ (((0.16 : ℝ) - ε) * (N : ℝ) ^ (1 / 2 : ℝ)) ≤ (numMaximalSidonSets N : ℝ) := by

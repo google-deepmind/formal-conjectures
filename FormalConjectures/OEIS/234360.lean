@@ -72,7 +72,8 @@ Disproved for $n = 1408$ in the OEIS Open project, see T. Adamczewski, OEIS Open
 conjectures can language models turn into theorems?,
 [arXiv:2608.11941](https://arxiv.org/abs/2608.11941).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000005"]
 theorem conjecture_2 :
     ¬ ∀ n : ℕ, 5 < n →
       ∃ k, 0 < k ∧ k < n ∧
