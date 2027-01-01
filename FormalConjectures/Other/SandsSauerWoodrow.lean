@@ -52,6 +52,8 @@ equivalent by reversing all arcs. Here the first form is used throughout.
   monochromatic paths." *Contrib. Discrete Math.* 7(2).
 * [AB19] Aikin, J., Bland, A. (2019). "Monochromatic sinks in 3-switched tournaments."
   *Australas. J. Combin.* 73(1), pp. 71--83.
+* [Po27] Ponce Cerón, J. A. (2027). "Refutation of DeVos's rainbow directed cycle question in
+  Lean 4." [GitHub repository](https://github.com/jose-ponce-1/ssw-rainbow-cycle-lean)
 -/
 
 @[expose] public section
@@ -215,10 +217,14 @@ theorem sands_sauer_woodrow.variants.two_colours_at_each_vertex {V : Type} [Fint
 /-- The second question on the Open Problem Garden page, due to DeVos: for any number of colours,
 if a finite tournament has no rainbow directed cycle of any length, is there a vertex that
 reaches every other vertex by a monochromatic directed path? For three colours this is
-`sands_sauer_woodrow`. -/
-@[category research open, question, AMS 5]
+`sands_sauer_woodrow`.
+
+The answer is no: Ponce Cerón [Po27] gives a tournament on six vertices with four colours as a
+counterexample, checked in Lean. The case with three colours stays open. -/
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000027"]
 theorem sands_sauer_woodrow.variants.rainbow_cycle :
-    ∀ {V C : Type} [Fintype V] [Nonempty V] (G : Digraph V) (c : V → V → C), G.IsTournament →
+    ¬ ∀ {V C : Type} [Fintype V] [Nonempty V] (G : Digraph V) (c : V → V → C), G.IsTournament →
       (¬ ∃ (n : ℕ) (p : Fin (n + 3) → V), Function.Injective p ∧
         (∀ i, G.Adj (p i) (p (i + 1))) ∧ Function.Injective fun i ↦ c (p i) (p (i + 1))) →
       ∃ v, ∀ w, MonoReachable G c v w := by
