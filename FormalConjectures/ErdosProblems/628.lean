@@ -57,7 +57,9 @@ theorem erdos_628 (V : Type*) [Fintype V] (G : SimpleGraph V) (k : ℕ)
 /--
 Erdős [Er68b] originally asked about $a=b=3$ which was proved by Brown and Jung [BrJu69] (who in fact prove that $G$ must contain two vertex disjoint odd cycles)..
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000029&version=1"]
 theorem erdos_628.variants.k_5_a_3_b_3 (V : Type*) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (hG_chrom : G.chromaticNumber = (5 : ℕ∞))
     (hG_clique : G.CliqueFree 5) :
@@ -84,7 +86,9 @@ theorem erdos_628.variants.quasi_line (V : Type*) [Fintype V] (G : SimpleGraph V
 /--
 Balogh, Kostochka, Prince, and Stiebitz [BKPS09] proved the conjecture for graphs with independence number 2.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000032&version=1"]
 theorem erdos_628.variants.independence_number_2 (V : Type*) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (hG_indep : G.indepNum = 2)
     (k : ℕ)

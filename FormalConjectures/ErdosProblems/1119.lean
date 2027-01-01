@@ -101,7 +101,8 @@ Erdős's theorem [Er64g], answering a question of Wetzel: if $\mathfrak{c} > \al
 then every family of entire functions taking only countably many distinct values at each
 point $z_0 \in \mathbb{C}$ is itself countable.
 -/
-@[category research solved, AMS 3 30]
+@[category research solved, AMS 3 30, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem erdos_1119.variants.erdos_wetzel (h : ℵ_ 1 < 𝔠) (F : Set (ℂ → ℂ))
     (hF : ∀ f ∈ F, Differentiable ℂ f)
     (hval : ∀ z₀ : ℂ, {y : ℂ | ∃ f ∈ F, f z₀ = y}.Countable) :
@@ -114,7 +115,8 @@ hypothesis: if $\mathfrak{c} = \aleph_1$, then there is an **uncountable** famil
 entire functions taking only countably many distinct values at each point
 $z_0 \in \mathbb{C}$.
 -/
-@[category research solved, AMS 3 30]
+@[category research solved, AMS 3 30, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem erdos_1119.variants.erdos_wetzel_ch (h : 𝔠 = ℵ_ 1) :
     ∃ F : Set (ℂ → ℂ), (∀ f ∈ F, Differentiable ℂ f) ∧
       (∀ z₀ : ℂ, {y : ℂ | ∃ f ∈ F, f z₀ = y}.Countable) ∧

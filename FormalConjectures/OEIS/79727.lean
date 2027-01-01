@@ -82,7 +82,8 @@ theorem conjecture2 (p : ℕ) (hp : OeisA3625.A p) :
 Conjecture 3 (Peter Bala, 2024):
 If prime $p$ is in A003625 then $a((p^2-1)/2) \equiv p^2 \pmod{p^4}$.
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000044&version=1"]
 theorem conjecture3 (p : ℕ) (hp : OeisA3625.A p) :
     a ((p ^ 2 - 1) / 2) ≡ p ^ 2 [MOD p ^ 4] := by
   sorry

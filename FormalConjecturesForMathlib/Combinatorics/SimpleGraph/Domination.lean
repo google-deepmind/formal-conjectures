@@ -35,6 +35,8 @@ Main definitions
 * `SimpleGraph.IsTotalDominating` : A total dominating set.
 * `SimpleGraph.IsTotalNDominatingSet` : A total dominating set with `n` vertices.
 * `SimpleGraph.totalDominationNumber` : The total domination number.
+* `SimpleGraph.IsKDominating` : A set such that every vertex outside it has `k` neighbours in it.
+* `SimpleGraph.kDominationNumber` : The `k`-domination number.
 
 Future work should extend this file with connected, independent, and power
 variants as well as domination-related lemmas.
@@ -114,6 +116,37 @@ structure IsNIndepDominatingSet (n : ℕ) (D : Finset α) : Prop where
 
 noncomputable def indepDominationNumber (G : SimpleGraph α) : ℕ :=
   sInf {n | ∃ D : Finset α, G.IsNIndepDominatingSet n D}
+
+/-! ### `k`-domination -/
+
+/-- A set `D` is `k`-dominating for `G` if every vertex outside `D` has at least `k`
+neighbours in `D`. -/
+def IsKDominating (G : SimpleGraph α) [DecidableRel G.Adj] (k : ℕ) (D : Finset α) : Prop :=
+  ∀ v ∉ D, k ≤ (D.filter (G.Adj v)).card
+
+instance (G : SimpleGraph α) [DecidableRel G.Adj] (k : ℕ) (D : Finset α) :
+    Decidable (G.IsKDominating k D) := by
+  unfold IsKDominating; infer_instance
+
+/-- The `k`-domination number of `G`: the minimum size of a `k`-dominating set. -/
+noncomputable def kDominationNumber (G : SimpleGraph α) [DecidableRel G.Adj] (k : ℕ) : ℕ :=
+  sInf {n | ∃ D : Finset α, G.IsKDominating k D ∧ D.card = n}
+
+omit [Fintype α] [DecidableEq α] in
+/-- A `k`-dominating set bounds the `k`-domination number. -/
+lemma kDominationNumber_le_of_isKDominating (G : SimpleGraph α) [DecidableRel G.Adj] {k : ℕ}
+    {D : Finset α} (hD : G.IsKDominating k D) : G.kDominationNumber k ≤ D.card :=
+  Nat.sInf_le ⟨D, hD, rfl⟩
+
+omit [DecidableEq α] in
+/-- The vertex set is `k`-dominating, so the `k`-domination number is at most the order. -/
+lemma kDominationNumber_le_card (G : SimpleGraph α) [DecidableRel G.Adj] (k : ℕ) :
+    G.kDominationNumber k ≤ Fintype.card α :=
+  kDominationNumber_le_of_isKDominating G (D := Finset.univ) (by simp [IsKDominating])
+
+example : (⊤ : SimpleGraph (Fin 3)).IsKDominating 2 {0, 1} := by decide
+
+example : ¬ (⊤ : SimpleGraph (Fin 3)).IsKDominating 2 {0} := by decide
 
 /-! ### Vertex and edge covers -/
 

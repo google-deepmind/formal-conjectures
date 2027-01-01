@@ -76,7 +76,7 @@ of integers not representable as the sum of finitely many elements from $A$ (wit
 allowed), as proved by Kiss [Ki02].
 -/
 @[category research solved, question, AMS 11, formal_proof using lean4 at "https://www.erdosproblems.com/forum/thread/434#post-4437"]
-theorem erdos_434.parts.ii : ∀ᵉ (n ≥ 1) (k ≥ 2), k ≤ n →
+theorem erdos_434.parts.ii : ∀ n ≥ 1, ∀ k ≥ 2, k ≤ n →
     IsGreatest
       { Nat.NcardUnrepresentable S | (S : Finset ℕ) (_ : S ⊆ Finset.Icc 1 n)
         (_ : #S = k) (_ : S.gcd id = 1)}
