@@ -35,29 +35,29 @@ namespace Mathoverflow511771
 
 /-- The binary digits of $n$, most significant digit first. By convention $0$ is written as
 $[0]$. -/
-def binaryDigits (n : ℕ) : List ℕ :=
-  if n = 0 then [0] else (Nat.digits 2 n).reverse
+def binaryDigits (n : ℕ) : List (Fin 2) :=
+  if n = 0 then [0] else (Nat.digits 2 n).reverse.map (Fin.ofNat 2)
 
 /-- The concatenation of the binary expansions of $0, 1, \dots, n$. -/
-def champernownePrefix : ℕ → List ℕ
+def champernownePrefix : ℕ → List (Fin 2)
   | 0 => binaryDigits 0
   | n + 1 => champernownePrefix n ++ binaryDigits (n + 1)
 
 /-- The Champernowne sequence in base two: the $i$-th term is the $i$-th digit of the
 concatenation of the binary expansions of $0, 1, 2, \dots$ -/
-def champernowne (i : ℕ) : ℕ :=
+def champernowne (i : ℕ) : Fin 2 :=
   (champernownePrefix i).getD i 0
 
 /-- A sequence $s$ is disjunctive if every finite word occurs as a block of consecutive terms. -/
-def Disjunctive (s : ℕ → ℕ) : Prop :=
-  ∀ w : List ℕ, ∃ i : ℕ, ∀ j : ℕ, j < w.length → s (i + j) = w.getD j 0
+def Disjunctive {α : Type*} (s : ℕ → α) : Prop :=
+  ∀ w : List α, ∃ i : ℕ, ∀ (j : ℕ) (hj : j < w.length), s (i + j) = w[j]
 
-/-- For every strictly increasing polynomial $p$ with natural coefficients, the subsequence
+/-- For every strictly increasing polynomial $p$, the subsequence
 $c \circ p$ of the binary Champernowne sequence is disjunctive. -/
 @[category research open, question, AMS 11 68]
 theorem mathoverflow_511771 :
-    ∀ P : Polynomial ℕ, 1 ≤ P.natDegree → StrictMono (fun n : ℕ => P.eval n) →
-      Disjunctive (fun n : ℕ => champernowne (P.eval n)) := by
+    ∀ (P : Polynomial ℚ) (p : ℕ → ℕ), (∀ n : ℕ, P.eval (n : ℚ) = (p n : ℚ)) →
+      StrictMono p → Disjunctive (champernowne ∘ p) := by
   sorry
 
 /-- The sequence begins $0, 1, 1, 0, 1, 1, 1, 0, 0, \dots$ -/
