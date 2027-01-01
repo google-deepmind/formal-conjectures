@@ -62,13 +62,23 @@ theorem conjecture389a (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connecte
 /--
 WOWII Conjecture 389a for every $n > 2$, with the first quartile $q = d_k$ for
 $k = \max(1, \lfloor n/4 \rfloor)$.
+
+This variant is false. A counterexample is the connected graph on $11$ vertices with graph6 code
+`J??FFfwt{__` and degree sequence $1, 1, 3, 3, 4, 4, 5, 5, 6, 6, 8$. Here $k = 2$, $q = d_2 = 1$,
+$|A_2| = 2$ and the largest degree multiplicity is $2$, so the right-hand side is
+$2 \cdot (1 + 2) - 1 = 5$, while $\gamma_2 = 6$. Found by Juan Oliver. A separate exhaustive
+search found no counterexample on at most $10$ vertices; see
+[issue #10188](https://github.com/google-deepmind/formal-conjectures/issues/10188).
 -/
-@[category research open, AMS 5]
-theorem conjecture389a.variants.floor (G : SimpleGraph α) [DecidableRel G.Adj]
-    (h : G.Connected) (hn : 2 < Fintype.card α) :
-    let A2 := Finset.univ.filter fun v => G.degree v ≤ 2
-    (G.kDominationNumber 2 : ℤ) ≤ degreeSequenceMultiplicity G *
-      (sortedDegree G (max 1 (Fintype.card α / 4)) + A2.card) - 1 := by
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000020"]
+theorem conjecture389a.variants.floor :
+    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
+      G.Connected → 2 < Fintype.card α →
+      let A2 := Finset.univ.filter fun v => G.degree v ≤ 2
+      (G.kDominationNumber 2 : ℤ) ≤ degreeSequenceMultiplicity G *
+        (sortedDegree G (max 1 (Fintype.card α / 4)) + A2.card) - 1 := by
   sorry
 
 /--

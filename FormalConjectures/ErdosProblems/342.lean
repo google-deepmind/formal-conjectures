@@ -20,11 +20,18 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 342
 
+Ulam introduced this sequence in 1964. The conjecture that it has zero density is attributed to
+Ulam in OEIS, but the cited Ulam source only asks for the density without proposing a value;
+see [Wikipedia, note 3](https://en.wikipedia.org/wiki/Ulam_number#cite_note-3). Numerical evidence
+suggests that the sequence has positive natural density around $0.07398$.
+
 *References:*
 - [erdosproblems.com/342](https://www.erdosproblems.com/342)
 - [Ben Green's Open Problem 7](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.7)
 - [OEIS A002858](https://oeis.org/A002858)
 - [Gu04] Guy, Richard K., *Unsolved problems in number theory* (2004), xviii+437.
+- [Wikipedia - Ulam number](https://en.wikipedia.org/wiki/Ulam_number)
+- S. M. Ulam, *Problems in Modern Mathematics*, Interscience, 1964.
 -/
 
 @[expose] public section
@@ -134,6 +141,17 @@ Part (iii), is the density of the sequence 0?
 theorem erdos_342.parts.iii :
     ∀ a : ℕ → ℕ, IsUlamSequence a →
       Set.upperDensity (Set.range a) = 0 := by
+  sorry
+
+/--
+Does Ulam's sequence have a positive natural density? That is, does its natural density exist
+and is it positive?
+See [Wikipedia](https://en.wikipedia.org/wiki/Ulam_number).
+-/
+@[category research open, question, AMS 5 11 40]
+theorem erdos_342.parts.iii.variants.positive_density :
+    ∀ a : ℕ → ℕ, IsUlamSequence a →
+      (Set.range a).HasPosDensity := by
   sorry
 
 end Erdos342
