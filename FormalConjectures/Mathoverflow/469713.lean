@@ -34,20 +34,34 @@ The question asks whether this statement remains true for $p=6$, which is not a 
 
 namespace Mathoverflow469713
 
+open scoped Graph in
 /--
-A loopless graph $G = (V, E)$ contains a 6-regular subgraph if the average degree is greater than 10
-and the maximum degree is at most 11.
+Does every finite loopless graph $G = (V, E)$ with average degree greater than $10$ and maximum
+degree at most $11$ contain a $6$-regular subgraph?
 -/
-@[category research open, AMS 5]
-theorem mathoverflow_469713 {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
-    [DecidableRel G.Adj] :
-    (2 * G.edgeFinset.card > 10 * Fintype.card V) ∧
-    (∀ v : V, G.degree v ≤ 11) →
-    ∃ (s : Finset V) (H : SimpleGraph V),
-      s.Nonempty ∧
-      H ≤ G ∧
-      (∀ v ∈ s, (H.neighborSet v).ncard = 6) ∧
-      (∀ v ∉ s, ∀ w, ¬ H.Adj v w) := by
+@[category research open, question, AMS 5]
+theorem mathoverflow_469713 :
+    ∀ (α β : Type) (G : Graph α β) [G.Loopless],
+      V(G).Finite → E(G).Finite →
+      2 * E(G).ncard > 10 * V(G).ncard →
+      (∀ v ∈ V(G), (G.incidenceSet v).ncard ≤ 11) →
+      ∃ H ≤ G, V(H).Nonempty ∧ ∀ v ∈ V(H), (H.incidenceSet v).ncard = 6 := by
+  sorry
+
+/--
+Does every finite simple graph $G = (V, E)$ with average degree greater than $10$ and maximum
+degree at most $11$ contain a $6$-regular subgraph?
+-/
+@[category research open, question, AMS 5]
+theorem mathoverflow_469713.variants.simple :
+    ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
+      (2 * G.edgeFinset.card > 10 * Fintype.card V) ∧
+      (∀ v : V, G.degree v ≤ 11) →
+      ∃ (s : Finset V) (H : SimpleGraph V),
+        s.Nonempty ∧
+        H ≤ G ∧
+        (∀ v ∈ s, (H.neighborSet v).ncard = 6) ∧
+        (∀ v ∉ s, ∀ w, ¬ H.Adj v w) := by
   sorry
 
 end Mathoverflow469713
