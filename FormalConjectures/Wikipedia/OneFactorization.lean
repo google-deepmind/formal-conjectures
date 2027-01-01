@@ -163,6 +163,87 @@ $K_{2p}$ has a perfect 1-factorization for every odd prime $p$ (Anderson; Nakamu
 @[category research solved, AMS 5]
 theorem perfect_one_factorization_conjecture.variants.two_mul_prime (p : ℕ) (hp : p.Prime)
     (hodd : Odd p) : ∃ c : Sym2 (Fin (2 * p)) → Fin (2 * p - 1), IsPerfectOneFactorization c := by
-  sorry
+  -- Vertices `ZMod p × Bool`. An edge inside a layer, or a vertical edge `(x, a)(x, b)`, has colour
+  -- `inl (x + y)`; any other edge between the layers has colour `inr (y - x)`, where `x` is the
+  -- coordinate of its end in the layer `false`.
+  have : Fact p.Prime := ⟨hp⟩
+  have h2 : (2 : ZMod p) ≠ 0 := by
+    exact_mod_cast CharP.cast_ne_zero_of_ne_of_prime (ZMod p) Nat.prime_two
+      (hodd.ne_two_of_dvd_nat (dvd_refl p))
+  have hp1 := hp.one_lt
+  let f (u v : ZMod p × Bool) : ZMod p ⊕ {d : ZMod p // d ≠ 0} :=
+    if h : u.2 = v.2 ∨ u.1 = v.1 then .inl (u.1 + v.1)
+    else if u.2 then .inr ⟨u.1 - v.1, sub_ne_zero.2 fun e ↦ h (.inr e)⟩
+    else .inr ⟨v.1 - u.1, sub_ne_zero.2 fun e ↦ h (.inr e.symm)⟩
+  have hs (u v) : f u v = f v u := by
+    obtain ⟨x, _ | _⟩ := u <;> obtain ⟨y, _ | _⟩ := v <;> simp [f, add_comm, @eq_comm _ y x]
+  let e : ZMod p × Bool ≃ Fin (2 * p) := Fintype.equivFinOfCardEq (by simp [ZMod.card, mul_comm])
+  let k : ZMod p ⊕ {d : ZMod p // d ≠ 0} ≃ Fin (2 * p - 1) := Fintype.equivFinOfCardEq (by
+    rw [Fintype.card_sum, Fintype.card_subtype_compl, Fintype.card_subtype_eq, ZMod.card]; omega)
+  let c := Sym2.lift ⟨fun u v ↦ k (f (e.symm u) (e.symm v)), fun _ _ ↦ congrArg k (hs _ _)⟩
+  refine ⟨c, ?_, ?_⟩
+  · unfold IsOneFactorization
+    rw [e.surjective.forall₃]
+    rintro ⟨x, _ | _⟩ ⟨y, _ | _⟩ ⟨z, _ | _⟩ h h' h'' <;> by_cases hy : x = y <;>
+      by_cases hz : x = z <;> simp_all [c, f] <;> exact fun e ↦ h e.symm
+  intro i j
+  obtain ⟨i, rfl⟩ := k.surjective i
+  obtain ⟨j, rfl⟩ := k.surjective j
+  intro hij
+  replace hij : i ≠ j := fun h ↦ hij (congrArg k h)
+  let G := SimpleGraph.fromRel fun u v ↦ c s(u, v) = k i ∨ c s(u, v) = k j
+  -- It suffices that a set closed under the edges of colours `i` and `j` is everything.
+  suffices H : ∀ S : ZMod p × Bool → Prop,
+      (∀ u v, u ≠ v → (f u v = i ∨ f u v = j) → S u → S v) → ∀ u v, S u → S v by
+    refine (connected_iff _).2 ⟨fun u v ↦ ?_, ⟨e (0, false)⟩⟩
+    simpa using H (fun x ↦ G.Reachable u (e x)) (fun x y hxy hc hx ↦ hx.trans (Adj.reachable
+      ⟨e.injective.ne hxy, Or.inl (by rcases hc with h | h <;> simp [c, h])⟩)) (e.symm u) (e.symm v)
+      (by simp)
+  intro S hS
+  -- a set of `ZMod p` closed under a nonzero translation is everything or empty
+  have shift {d : ZMod p} (hd : d ≠ 0) (T : ZMod p → Prop) (h : ∀ x, T x → T (x + d)) (x y)
+      (hx : T x) : T y := by
+    have h' (n : ℕ) : T (x + n * d) := by
+      induction n with
+      | zero => simpa using hx
+      | succ n ih => convert h _ ih using 1; push_cast; ring
+    simpa [ZMod.natCast_zmod_val, div_mul_cancel₀ _ hd] using h' ((y - x) / d).val
+  have refl (c) (hc : .inl c = i ∨ .inl c = j) (x a) (hx : S (x, a)) : S (c - x, a) := by
+    by_cases hxc : x = c - x
+    · rwa [← hxc]
+    · exact hS _ _ (by simpa using hxc) (by simpa [f] using hc) hx
+  have up (d) (hd : .inr d = i ∨ .inr d = j) (x) (hx : S (x, false)) : S (x + d.1, true) :=
+    hS _ _ (by simp) (by simpa [f, d.2] using hd) hx
+  have down (d) (hd : .inr d = i ∨ .inr d = j) (x) (hx : S (x, true)) : S (x - d.1, false) := by
+    refine hS _ _ (by simp) ?_ hx
+    have : x ≠ x - d.1 := fun h ↦ d.2 (by linear_combination h)
+    simpa [f, this] using hd
+  -- one colour of type `inr` and a connected bottom layer suffice
+  have fin (d) (hd : .inr d = i ∨ .inr d = j) (hb : ∀ x y, S (x, false) → S (y, false)) :
+      ∀ u v, S u → S v := by
+    have h0 (u) (h : S u) : S (0, false) := by
+      obtain ⟨x, _ | _⟩ := u
+      exacts [hb _ _ h, hb _ _ (down d hd _ h)]
+    rintro u ⟨y, _ | _⟩ h
+    · exact hb _ _ (h0 u h)
+    · simpa using up d hd _ (hb _ (y - d.1) (h0 u h))
+  have mixed (c d) (hc : .inl c = i ∨ .inl c = j) (hd : .inr d = i ∨ .inr d = j) :
+      ∀ u v, S u → S v :=
+    fin d hd (shift (mul_ne_zero h2 d.2) _ fun x hx ↦ by
+      convert refl c hc _ _ (down d hd _ (refl c hc _ _ (up d hd x hx))) using 2; ring)
+  rcases i with i | i <;> rcases j with j | j
+  · have hsh (a) : ∀ x y, S (x, a) → S (y, a) := shift (d := j - i) (sub_ne_zero.2 fun h ↦ hij (by rw [h]))
+      (fun x ↦ S (x, a)) fun x hx ↦ by
+        convert refl j (.inr rfl) _ _ (refl i (.inl rfl) x a hx) using 2; ring
+    rintro ⟨x, a⟩ ⟨y, b⟩ h
+    refine hsh b (i / 2) y ?_
+    have hc : i / 2 + i / 2 = i := by rw [← two_mul, mul_div_cancel₀ _ h2]
+    by_cases hab : a = b
+    · exact hab ▸ hsh a x (i / 2) h
+    · exact hS _ _ (by simpa using hab) (by simp [f, hc]) (hsh a x (i / 2) h)
+  · exact mixed i j (.inl rfl) (.inr rfl)
+  · exact mixed j i (.inr rfl) (.inl rfl)
+  · exact fin i (.inl rfl) (shift (d := i.1 - j.1) (sub_ne_zero.2 fun h ↦ hij (by rw [Subtype.ext h])) _
+      fun x hx ↦ by convert down j (.inr rfl) _ (up i (.inl rfl) x hx) using 2; ring)
 
 end OneFactorization
