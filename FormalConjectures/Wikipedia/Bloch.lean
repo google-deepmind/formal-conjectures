@@ -184,7 +184,9 @@ noncomputable def univalentBlochConstant : ℝ :=
       ∃ x, f '' S = ball x B ∧ InjOn f S}
 
 /-- It is proved in [Skin2009] that the Univalent Bloch constant is bounded below by $0.5708858$. -/
-@[category research solved, AMS 30]
+@[category research solved, AMS 30,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000129"]
 theorem univalentBlochConstant_lower_bound : 0.5708858 ≤ univalentBlochConstant := by
   sorry
 
