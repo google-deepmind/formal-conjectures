@@ -28,7 +28,8 @@ The game starts from the set of all permutations of length $n$.
 
 The paper shows that the second player wins by replying with the reverse of the last pattern when
 $k = 3$ or $k = 4$ and $n \ge 10$, and conjectures that the second player wins for every $k \ge 3$
-once $n$ is large enough.
+once $n$ is large enough. Scott Brown proved both Conjecture 2.9 and its consequence for all
+$k \ge 3$ ([PALOMAR-2026-12-25-000073](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000073)).
 
 *Reference:* [arxiv/2603.16004](https://arxiv.org/abs/2603.16004)
 **A Permutation Avoidance Game with Reverse Replies and Monotone Traps**
@@ -89,16 +90,24 @@ reverse strategy wins for Player II in the game started from all permutations of
 whatever pattern Player I chooses, Player II may answer with its reverse. This is stronger than the
 statement that the starting position is a $P$-position, since Player II is allowed any winning reply
 there. By Proposition 2.7, at $k = 4$ and $n = 5$ the starting position is a $P$-position but the
-reverse strategy fails. -/
-@[category research open, AMS 5 91]
+reverse strategy fails.
+
+Proved and formalized in Lean 4 by Scott Brown
+([PALOMAR-2026-12-25-000073](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000073)). -/
+@[category research solved, AMS 5 91, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000073"]
 theorem reverse_strategy_wins (k : ℕ) (hk : 3 ≤ k) :
     ∃ n₀, ∀ n ≥ n₀, ReverseStrategyWins n k Set.univ := by
   sorry
 
 /-- For every pattern length $k \ge 3$, the second player wins the game started from all
 permutations of length $n$, for all sufficiently large $n$. The paper gives this as a consequence of
-Conjecture 2.9 (`reverse_strategy_wins`). -/
-@[category research open, AMS 5 91]
+Conjecture 2.9 (`reverse_strategy_wins`).
+
+Proved and formalized in Lean 4 by Scott Brown
+([PALOMAR-2026-12-25-000073](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000073)). -/
+@[category research solved, AMS 5 91, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000073"]
 theorem second_player_wins (k : ℕ) (hk : 3 ≤ k) :
     ∃ n₀, ∀ n ≥ n₀, IsPPosition n k Set.univ := by
   sorry
