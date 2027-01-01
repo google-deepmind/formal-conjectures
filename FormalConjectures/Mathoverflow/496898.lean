@@ -1,0 +1,45 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+module
+
+public import FormalConjecturesUtil
+
+/-!
+# Mathoverflow 496898
+
+Let $A = \{a_1, a_2, \ldots\}$ and $B = \{b_1, b_2, \ldots\}$ be infinite, strictly increasing
+sequences of natural numbers. Does there exist a pair of such sequences such that the sum
+$a_i + b_j$ is prime if and only if $i < j$?
+
+*References:*
+- [mathoverflow/496898](https://mathoverflow.net/questions/496898), asked by user
+  [*DimensionalBeing*](https://mathoverflow.net/users/567208/dimensionalbeing).
+-/
+
+@[expose] public section
+
+namespace Mathoverflow496898
+
+/-- Do there exist strictly increasing functions $a, b : \mathbb{N} \to \mathbb{N}$ such that
+for all $i, j \ge 1$, the sum $a_i + b_j$ is prime if and only if $i < j$? -/
+@[category research open, question, AMS 5 11]
+theorem mathoverflow_496898 :
+    ∃ (a b : ℕ → ℕ),
+      (StrictMono a) ∧ (StrictMono b) ∧
+      (∀ i j : ℕ, 1 ≤ i ∧ 1 ≤ j → (Nat.Prime (a i + b j) ↔ i < j)) := by
+  sorry
+
+end Mathoverflow496898
