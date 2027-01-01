@@ -37,10 +37,13 @@ Can the product of an arithmetic progression of positive integers $n, n + d, ...
 of length $k ≥ 4$, with $(n, d) = 1$, be a perfect power?
 
 Erdős believed not, i.e. that `Erdos672With k l` holds for all $k ≥ 4$ and $l > 1$.
+
+The answer is no. See [Xiru An's Lean proof](https://github.com/dawncx0825/JSP-000546/blob/dd98d13275dcf6375532dc907b1ec586c449e864/lean/JSP546/Erdos672.lean#L18-L30)
+for all lengths $k \ge 4$ and exponents $l > 1$.
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11]
 theorem erdos_672 :
-    ∃ k ≥ 4, ∃ l > 1, ¬ Erdos672With k l := by
+    ¬ (∃ k ≥ 4, ∃ l > 1, ¬ Erdos672With k l) := by
   sorry
 
 set_option linter.style.formal_proof_palomar false in
