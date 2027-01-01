@@ -52,7 +52,6 @@ produces vectors of Euclidean norm at most $1$.
 
 namespace BeckFiala
 
-set_option linter.style.formal_proof_palomar false in
 /--
 **The Beck–Fiala theorem**
 
@@ -69,7 +68,9 @@ Discrete Applied Mathematics **3** (1981), 1–8.]
 -/
 @[category research solved, AMS 5,
   formal_proof using lean4 at
-    "https://github.com/Lemmy00/beck-fiala-lean/blob/19334973121b07e428c51e15b914e9ca4921fbb9/BeckFialaProof/BeckFiala.lean#L35"]
+    "https://github.com/Lemmy00/beck-fiala-lean/blob/19334973121b07e428c51e15b914e9ca4921fbb9/BeckFialaProof/BeckFiala.lean#L35",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-15-000009"]
 theorem beck_fiala_theorem (n m t : ℕ) (ht : 1 ≤ t) (S : Fin m → Finset (Fin n))
     (hdeg : ∀ j, (Finset.univ.filter fun i => j ∈ S i).card ≤ t) :
     ∃ χ : Fin n → ℝ, (∀ j, χ j = 1 ∨ χ j = -1) ∧
