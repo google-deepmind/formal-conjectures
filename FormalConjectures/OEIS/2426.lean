@@ -30,30 +30,25 @@ of $x^n$ in the expansion of $(1 + x + x^2)^n$.
 
 namespace OeisA2426
 
-/-- Central trinomial coefficients:
-$a(n) = \sum_{k=0}^{\lfloor n/2 \rfloor} \binom{n}{2k} \binom{2k}{k}$. -/
-def a (n : ℕ) : ℕ :=
-  ∑ k ∈ Finset.range (n / 2 + 1), n.choose (2 * k) * (2 * k).choose k
-
-/-- Value of the sequence `a` at 0. -/
+/-- Value of the sequence `Nat.centralTrinomial` at 0. -/
 @[category test, AMS 11]
-theorem a_0 : a 0 = 1 := by rfl
+theorem a_0 : Nat.centralTrinomial 0 = 1 := by rfl
 
-/-- Value of the sequence `a` at 1. -/
+/-- Value of the sequence `Nat.centralTrinomial` at 1. -/
 @[category test, AMS 11]
-theorem a_1 : a 1 = 1 := by rfl
+theorem a_1 : Nat.centralTrinomial 1 = 1 := by rfl
 
-/-- Value of the sequence `a` at 2. -/
+/-- Value of the sequence `Nat.centralTrinomial` at 2. -/
 @[category test, AMS 11]
-theorem a_2 : a 2 = 3 := by rfl
+theorem a_2 : Nat.centralTrinomial 2 = 3 := by rfl
 
-/-- Value of the sequence `a` at 3. -/
+/-- Value of the sequence `Nat.centralTrinomial` at 3. -/
 @[category test, AMS 11]
-theorem a_3 : a 3 = 7 := by rfl
+theorem a_3 : Nat.centralTrinomial 3 = 7 := by rfl
 
-/-- Value of the sequence `a` at 4. -/
+/-- Value of the sequence `Nat.centralTrinomial` at 4. -/
 @[category test, AMS 11]
-theorem a_4 : a 4 = 19 := by rfl
+theorem a_4 : Nat.centralTrinomial 4 = 19 := by rfl
 
 /--
 An integer $n > 3$ is prime if and only if $a(n) \equiv 1 \pmod{n^2}$.
@@ -62,7 +57,7 @@ for any prime $p > 3$ (cf. A277640).
 - Zhi-Wei Sun, Nov 30 2016-/
 @[category research open, AMS 11]
 theorem conjecture (n : ℕ) (hn : 3 < n) :
-    n.Prime ↔ a n ≡ 1 [MOD n ^ 2] := by
+    n.Prime ↔ Nat.centralTrinomial n ≡ 1 [MOD n ^ 2] := by
   sorry
 
 end OeisA2426
