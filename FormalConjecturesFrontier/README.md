@@ -1,7 +1,10 @@
 # Formal Conjectures Frontier
 
 This library allows conjecture statements to use dependencies beyond Mathlib.
-Tau Ceti is currently available. Follow the source folders, statement conventions,
+[Tau Ceti](https://github.com/TauCetiProject/TauCeti) and
+[Physlib](https://github.com/leanprover-community/physlib) are available.
+Physlib includes the `QuantumInfo` library for quantum information theory.
+Follow the source folders, statement conventions,
 and attributes described in [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 Prefer a simple statement using Mathlib in `FormalConjectures/` when it expresses the
