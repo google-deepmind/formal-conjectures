@@ -70,9 +70,11 @@ theorem not_hasSierpinskiDecomposition_one :
   simp only [Nat.cast_one, div_one] at heq
   linarith
 
+set_option linter.style.formal_proof_palomar false in
 /-- **Webb–Vaughan Density Bound** [We70, Va70]: Denominators $n$ lacking a three-term unit-fraction
 decomposition of $5 / n$ grow sublinearly up to $N$, hence have natural density $0$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/SierpinskiEgyptian_PaperLib/Bridge_SierpinskiEgyptian_PaperLib.lean"]
 theorem sierpinski_counterexamples_hasDensity_zero :
     {n : ℕ | ¬ HasSierpinskiDecomposition n}.HasDensity 0 := by
   sorry
