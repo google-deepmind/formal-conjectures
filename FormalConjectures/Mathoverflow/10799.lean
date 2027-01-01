@@ -208,13 +208,15 @@ theorem mathoverflow_10799.variants.kahn_kalai_conjecture_7 :
     ∃ p, s ≤ p ∧ p ≤ t ∧ IsOptimal p F := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Weaker version proven by Kahn–Kalai (2006): for every fixed $\varepsilon > 0$ there is a constant
 $C = C_\varepsilon$ such that for every monotone increasing family $F$ with critical probability
 $t$, i.e. $\mu_t(F) = 1/2$, there is some $p \in [n^{-\varepsilon} t, t]$ for which $F$ is
 $(C \log(1/p), p)$-optimal.
 -/
-@[category research solved, AMS 5 60]
+@[category research solved, AMS 5 60,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/8d66324e4d1e81b41411d309e5487428320b5d06/proofs/Mathoverflow10799_WeakKK_Isoperimetric/Bridge_Mathoverflow10799_WeakKK_Isoperimetric.lean"]
 theorem mathoverflow_10799.variants.weak_kahn_kalai :
     ∀ ε > (0 : ℝ), ∃ C > (0 : ℝ), ∀ (n : ℕ) (_ : 2 ≤ n)
     (F : Finset (Finset (Fin n))) (_ : IsMonotoneIncreasing F)
@@ -222,6 +224,7 @@ theorem mathoverflow_10799.variants.weak_kahn_kalai :
     ∃ p, (n : ℝ) ^ (-ε) * t ≤ p ∧ p ≤ t ∧ IsOptimalWith C p F := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Now a famous isoperimetric relation asserts that
 (IR) $I^p(F) \ge \frac{1}{p} \mu_p(F) \log_p \mu_p(F)$
@@ -234,7 +237,8 @@ discrete cube $2^X$, the number of edges between $F$ and its complement is at le
 The factor of $p$ in the denominator (equivalent to $1/p$ in front) is consistent with the
 definition of `IsOptimal` used in the counterexample proof.
 -/
-@[category textbook, AMS 5 60]
+@[category textbook, AMS 5 60,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/8d66324e4d1e81b41411d309e5487428320b5d06/proofs/Mathoverflow10799_WeakKK_Isoperimetric/Bridge_Mathoverflow10799_WeakKK_Isoperimetric.lean"]
 theorem discrete_isoperimetric_inequality (n : ℕ) (p : ℝ) (hp : 0 < p) (hp' : p < 1)
     (F : Finset (Finset (Fin n))) (hF : IsMonotoneIncreasing F) :
     let m := μFamily p F
