@@ -16,10 +16,13 @@
 
 import contextlib
 import io
+import json
 import unittest
+from unittest.mock import patch
 
 from check_erdos_status import (
     issues_to_close,
+    main,
     problem_status,
     scan_lean_content,
     yaml_status_to_category,
@@ -152,6 +155,27 @@ class YamlStatusToCategoryTest(unittest.TestCase):
 
 class IssuesToCloseTest(unittest.TestCase):
 
+    def test_closes_only_issues_compared_in_the_same_run(self):
+        # 71 agrees, 209 was skipped by the Lean scan, and 353 is missing from YAML.
+        problems = [{"number": n, "informal_status": {"state": "open"}} for n in (71, 209)]
+        lean = {"71": "open", "353": "open"}
+        issues = [issue(1, "71"), issue(2, "209"), issue(3, "353")]
+        with (
+            patch("check_erdos_status.fetch_yaml", return_value=problems) as fetch,
+            patch("check_erdos_status.scan_lean_files", return_value=lean),
+            patch("check_erdos_status.subprocess.run") as gh,
+            patch("sys.argv", ["check_erdos_status.py", "--create-issues"]),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            gh.return_value.returncode = 0
+            gh.return_value.stdout = json.dumps(issues)
+            self.assertEqual(main(), 0)
+
+        commands = [call.args[0] for call in gh.call_args_list]
+        closed = [cmd[3] for cmd in commands if cmd[:3] == ["gh", "issue", "close"]]
+        self.assertEqual(closed, ["1"])
+        fetch.assert_called_once_with()
+
     def test_closes_when_the_mismatch_is_gone(self):
         self.assertEqual(
             issues_to_close([issue(100, "71")], still_open=set(), known={"71"}), [100])
@@ -167,7 +191,7 @@ class IssuesToCloseTest(unittest.TestCase):
             issues_to_close([issue(100, "71")], still_open=set(), known=set()), [])
 
     def test_compares_problem_numbers_as_strings(self):
-        # `find_mismatches` keys problems by string; comparing an int against that set
+        # `compare_statuses` keys problems by string; comparing an int against that set
         # silently matches nothing and would close everything.
         self.assertEqual(
             issues_to_close([issue(100, "71")], still_open={"71"}, known={"71"}), [])

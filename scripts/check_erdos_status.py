@@ -265,20 +265,8 @@ def scan_lean_files():
     return result
 
 
-def classifiable():
-    """Problems the YAML gives a status this script understands.
-
-    A problem missing from this set is not agreeing with us, it is one we cannot read, which
-    is a different thing and must not be treated as resolved.
-    """
-    return {
-        str(p["number"])
-        for p in fetch_yaml()
-        if yaml_status_to_category(*problem_status(p)) is not None
-    }
-
-
-def find_mismatches():
+def compare_statuses():
+    """Return mismatches and the problem numbers we could compare on both sides."""
     problems = fetch_yaml()
     yaml_statuses = {}
     for p in problems:
@@ -288,12 +276,12 @@ def find_mismatches():
             yaml_statuses[num] = cat
 
     lean_statuses = scan_lean_files()
+    compared = lean_statuses.keys() & yaml_statuses.keys()
 
     mismatches = []
-    for num, lean_cat in sorted(lean_statuses.items(), key=lambda x: int(x[0])):
-        yaml_cat = yaml_statuses.get(num)
-        if yaml_cat is None:
-            continue  # problem not in YAML or has unrecognized status, skip
+    for num in sorted(compared, key=int):
+        lean_cat = lean_statuses[num]
+        yaml_cat = yaml_statuses[num]
         if lean_cat != yaml_cat:
             mismatches.append(
                 {
@@ -302,7 +290,7 @@ def find_mismatches():
                     "yaml_status": yaml_cat,
                 }
             )
-    return mismatches
+    return mismatches, compared
 
 
 def create_issues(mismatches):
@@ -375,25 +363,16 @@ def issues_to_close(issues, still_open, known):
         if not match:
             continue
         num = match.group(1)
-        # Still mismatched, or a YAML state we cannot read. Either way, leave it alone:
-        # "we cannot tell" is not the same as "resolved".
+        # A missing status on either side leaves the issue unresolved.
         if num in still_open or num not in known:
             continue
         out.append(issue["number"])
     return out
 
 
-def close_resolved_issues(mismatches):
-    """Close open sync issues whose mismatch has gone away.
-
-    The script opens an issue when this repository and erdosproblems.com disagree, but
-    nothing ever closed them, so the label accumulates issues describing a state that no
-    longer holds. `mismatches` is everything still disagreeing, so any other open issue under
-    the label has been overtaken by a merge.
-    """
-    # `find_mismatches` keys problems by string, so compare as strings.
-    still_open = {str(m["number"]) for m in mismatches}
-    known = classifiable()
+def close_resolved_issues(mismatches, compared):
+    """Close sync issues only when both statuses agreed in this run."""
+    still_open = {m["number"] for m in mismatches}
     result = subprocess.run(
         [
             "gh", "issue", "list",
@@ -413,7 +392,7 @@ def close_resolved_issues(mismatches):
         )
         return
     issues = json.loads(result.stdout) if result.stdout.strip() else []
-    for number in issues_to_close(issues, still_open, known):
+    for number in issues_to_close(issues, still_open, compared):
         subprocess.run([
             "gh", "issue", "close", str(number),
             "--comment",
@@ -423,7 +402,7 @@ def close_resolved_issues(mismatches):
 
 
 def main():
-    mismatches = find_mismatches()
+    mismatches, compared = compare_statuses()
     json.dump(mismatches, sys.stdout, indent=2)
     print()  # trailing newline
 
@@ -431,7 +410,7 @@ def main():
         if mismatches:
             create_issues(mismatches)
         # Runs even when nothing mismatches, which is exactly when there is most to close.
-        close_resolved_issues(mismatches)
+        close_resolved_issues(mismatches, compared)
 
     return 1 if mismatches else 0
 
