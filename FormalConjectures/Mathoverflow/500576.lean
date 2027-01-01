@@ -29,7 +29,7 @@ $\{j_k\}_{k \in \mathbb{N}}$ such that:
 
 *References:*
 - [mathoverflow/500576](https://mathoverflow.net/questions/500576), asked by user
-  [*user535560*](https://mathoverflow.net/users/535560).
+  [*Xueping*](https://mathoverflow.net/users/42397/xueping).
 -/
 
 @[expose] public section
@@ -38,9 +38,9 @@ namespace Mathoverflow500576
 
 open Real
 
-/-- The conjecture states that there exists an infinite strictly increasing sequence of 
-positive odd integers satisfying the specific fractional part and divisor conditions. -/
-@[category research open, AMS 11 37]
+/-- Does there exist an infinite strictly increasing sequence of positive odd integers
+satisfying the specific fractional part and divisor conditions? -/
+@[category research open, question, AMS 11 37]
 theorem mathoverflow_500576_exists_sequence :
     ∃ j : ℕ → ℕ, StrictMono j ∧ (∀ k, Odd (j k) ∧ 0 < j k) ∧
       (∀ k, (1 / 4 : ℝ) ≤ Int.fract (j k * sqrt 2) ∧ Int.fract (j k * sqrt 2) ≤ 3 / 4) ∧
