@@ -73,11 +73,9 @@ open scoped Matrix Kronecker ComplexOrder
 
 namespace OpenQuantumProblem15
 
-variable {n m : Type*} [Fintype n] [Fintype m]
+open Matrix (IsDensityMatrix)
 
-/-- A density matrix is a positive semidefinite complex matrix with trace `1`. -/
-def IsDensityMatrix {ι : Type*} [Fintype ι] (ρ : Matrix ι ι ℂ) : Prop :=
-  ρ.PosSemidef ∧ ρ.trace = 1
+variable {n m : Type*} [Fintype n] [Fintype m]
 
 /-- The partial transpose $\rho^\Gamma$ on the second factor, defined by
 $(X \otimes Y)^\Gamma = X \otimes Y^\intercal$ on simple tensors and extended linearly. -/
@@ -144,11 +142,8 @@ theorem IsAbsolutelySeparable.isAbsolutelyPPT {ρ : Matrix (n × m) (n × m) ℂ
 /-- The projector onto a coordinate basis vector is a density matrix. -/
 @[category API, AMS 15 81]
 theorem isDensityMatrix_single_diag_one {ι : Type*} [Fintype ι] [DecidableEq ι] (u : ι) :
-    IsDensityMatrix (Matrix.single u u (1 : ℂ)) := by
-  refine ⟨?_, Matrix.trace_single_eq_same _ _⟩
-  rw [← Matrix.diagonal_single]
-  exact Matrix.posSemidef_diagonal_iff.mpr fun j => by
-    by_cases h : u = j <;> simp [h, eq_comm]
+    IsDensityMatrix (Matrix.single u u (1 : ℂ)) :=
+  Matrix.isDensityMatrix_single_diag_one u
 
 /-- A diagonal density matrix in a product basis is separable. -/
 @[category API, AMS 15 81]
@@ -183,7 +178,7 @@ theorem IsDensityMatrix.isAbsolutelySeparable_smul_one {c : ℝ}
     ext i j
     by_cases h : i = j <;> simp [Complex.real_smul, h]
   rw [he] at hρ ⊢
-  exact hρ.isSeparable_diagonal
+  exact OpenQuantumProblem15.IsDensityMatrix.isSeparable_diagonal hρ
 
 /--
 **Open Quantum Problem 15, absolute PPT versus absolute separability.** Is every absolutely PPT

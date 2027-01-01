@@ -90,7 +90,6 @@ end Converse
 
 section ArtinAlgebra
 
-set_option linter.style.formal_proof_palomar false in
 /--
 **The Auslander-Reiten conjecture** [AR75] is false. The conjecture states: let $\Lambda$ be an
 Artin algebra and $M$ a finitely generated $\Lambda$-module with
@@ -105,7 +104,9 @@ proof. The counterexample is a finite-dimensional algebra over the field
 $\mathbb{F}_2(q, H_1, H_2)$, which is the ring `A` there.
 -/
 @[category research solved, AMS 13 16 18, formal_proof using lean4 at
-  "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Algebra/AuslanderReiten/All.lean#L738"]
+  "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Algebra/AuslanderReiten/All.lean#L738",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000158"]
 theorem auslander_reiten :
     ¬ ∀ (Λ : Type) [Ring Λ] (M : Type) [AddCommGroup M] [Module Λ M] [Module.Finite Λ M]
       (A : Type) [CommRing A] [IsArtinianRing A] [Algebra A Λ] [Module.Finite A Λ],
