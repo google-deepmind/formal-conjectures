@@ -99,6 +99,41 @@ class BuildOutputProcessorTest(unittest.TestCase):
         )
         self.assertIsNone(summary["infos"][0]["file_info"]["file"])
 
+    def test_guillemet_colon_and_spaces(self):
+        self.assertEqual(
+            self.processor.extract_file_info(
+                "✔ [1/3] Built FormalConjectures.Erdos.«a:b»"
+            ),
+            {
+                "current": 1,
+                "total": 3,
+                "target": "FormalConjectures.Erdos.«a:b»",
+                "file": "FormalConjectures/Erdos/a:b.lean",
+            },
+        )
+        self.assertEqual(
+            self.processor.extract_file_info(
+                "✔ [2/3] Built FormalConjectures.Erdos.«foo bar» (1.2s)"
+            ),
+            {
+                "current": 2,
+                "total": 3,
+                "target": "FormalConjectures.Erdos.«foo bar»",
+                "file": "FormalConjectures/Erdos/foo bar.lean",
+            },
+        )
+        self.assertEqual(
+            self.processor.extract_file_info(
+                "ℹ [3/3] Building FormalConjectures.Erdos.«foo bar»:o"
+            ),
+            {
+                "current": 3,
+                "total": 3,
+                "target": "FormalConjectures.Erdos.«foo bar»:o",
+                "file": None,
+            },
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
