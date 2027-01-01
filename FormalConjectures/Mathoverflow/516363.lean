@@ -38,10 +38,10 @@ theorem mathoverflow_516363 :
 
 /-- $1^3 + 1^5 = 2$ is prime. -/
 @[category test, AMS 11]
-theorem example_one_one : (1 ^ 3 + 1 ^ 5).Prime := by norm_num
+theorem example_one_one : Nat.Prime (1 ^ 3 + 1 ^ 5) := by norm_num
 
 /-- $3^3 + 2^5 = 59$ is prime. -/
 @[category test, AMS 11]
-theorem example_three_two : (3 ^ 3 + 2 ^ 5).Prime := by norm_num
+theorem example_three_two : Nat.Prime (3 ^ 3 + 2 ^ 5) := by norm_num
 
 end Mathoverflow516363
