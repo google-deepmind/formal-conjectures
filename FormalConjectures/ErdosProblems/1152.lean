@@ -26,6 +26,8 @@ public import FormalConjecturesUtil
   J. Approx. Theory 58 (1989), 232-241. [PDF](https://www.renyi.hu/~p_erdos/1989-16.pdf)
 - [Va99] Various, *Some of Paul's favorite problems*. Booklet produced for the conference
   "Paul Erdős and his mathematics", Budapest, July 1999 (1999).
+- [Wi27] Wiesenthal, M., *Divergence of polynomial interpolation with sublinear excess degree*
+  (2027), [GitHub repository](https://github.com/wiesenthal/erdos-1152).
 -/
 
 @[expose] public section
@@ -56,8 +58,11 @@ and Szabados [EKS89, pp. 232-233] give necessary and sufficient conditions on th
 which, for every continuous $f$ and every fixed $\epsilon>0$, there are interpolating polynomials
 of degree at most $\lfloor n(1+\epsilon)\rfloor$ approximating $f$ at the rate of the best
 uniform approximation (in particular converging uniformly to $f$).
+
+The answer is yes, proved by Wiesenthal [Wi27] with a proof formalised in Lean.
 -/
-@[category research open, question, AMS 41]
+@[category research solved, question, AMS 41, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000087"]
 theorem erdos_1152 :
     ∀ nodes : ℕ → Finset ℝ, (∀ n, (nodes n).card = n) →
       (∀ n, ∀ x ∈ nodes n, x ∈ Set.Icc (-1 : ℝ) 1) →
