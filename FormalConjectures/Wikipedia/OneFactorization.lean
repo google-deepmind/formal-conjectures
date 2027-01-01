@@ -61,7 +61,9 @@ theorem one_factorization_conjecture (n k : ℕ) (G : SimpleGraph (Fin (2 * n)))
 /--
 Chetwynd and Hilton proved the 1-factorization conjecture when $k \ge 12n/7$ [CH85].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-12-000006"]
 theorem one_factorization_conjecture.variants.chetwynd_hilton (n k : ℕ)
     (G : SimpleGraph (Fin (2 * n))) [DecidableRel G.Adj] (hG : G.IsRegularOfDegree k)
     (hk : 12 * n ≤ 7 * k) : G.lineGraph.Colorable k := by
