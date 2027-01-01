@@ -69,6 +69,29 @@ theorem lagrangeBasis_self {n : ℕ} {x : ℕ → ℝ} (hx : Set.InjOn x (Set.Ii
   rw [Finset.mem_erase, Finset.mem_range] at hi
   exact sub_ne_zero.mpr fun h => hi.1 (hx (Set.mem_Iio.mpr hk) (Set.mem_Iio.mpr hi.2) h).symm
 
+/-- The fundamental Lagrange function vanishes at every other interpolation node
+(cf. [Er67, p. 65]). -/
+@[category API, AMS 41]
+theorem lagrangeBasis_other {n : ℕ} {x : ℕ → ℝ} {j k : ℕ} (hj : j < n) (hjk : j ≠ k) :
+    lagrangeBasis n x k (x j) = 0 := by
+  have hmem : j ∈ (Finset.range n).erase k := Finset.mem_erase.mpr ⟨hjk, Finset.mem_range.mpr hj⟩
+  have hzero : (∏ i ∈ (Finset.range n).erase k, (x j - x i)) = 0 :=
+    Finset.prod_eq_zero hmem (sub_self _)
+  simp [lagrangeBasis, hzero]
+
+/-- The Lebesgue function is exactly one at each interpolation node when the nodes are distinct. -/
+@[category API, AMS 41]
+theorem lebesgueFunction_at_node {n : ℕ} {x : ℕ → ℝ} (hx : Set.InjOn x (Set.Iio n)) {j : ℕ}
+    (hj : j < n) : lebesgueFunction n x (x j) = 1 := by
+  unfold lebesgueFunction
+  calc
+    _ = |lagrangeBasis n x j (x j)| := by
+      apply Finset.sum_eq_single j
+      · intro k _ hkj
+        simp [lagrangeBasis_other hj hkj.symm]
+      · exact fun h ↦ (h (Finset.mem_range.mpr hj)).elim
+    _ = 1 := by rw [lagrangeBasis_self hx hj, abs_one]
+
 /--
 For $x_1,\ldots,x_n\in [-1,1]$ let
 $$l_k(x)=\frac{\prod_{i\neq k}(x-x_i)}{\prod_{i\neq k}(x_k-x_i)},$$
