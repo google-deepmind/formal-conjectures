@@ -74,12 +74,14 @@ Theorem (1.1)] gives a positive answer.
 theorem erdos_790.parts.ii :
     Tendsto (fun n : ℕ ↦ (l n : ℝ) / Real.sqrt (n : ℝ)) atTop atTop := by sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Is it true that $l(n)<n^{1-c}$ for some $c>0$?
 The inequality is interpreted as holding for all sufficiently large $n$.
 -/
-@[category research open, question, AMS 5 11]
+@[category research solved, question, AMS 5 11,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/e9d5fe02a609187db84fd7e2d27c0199b09d4fd0/erdos-790"]
 theorem erdos_790.parts.iii :
-    ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,
+    ¬ ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,
       (l n : ℝ) < (n : ℝ) ^ (1 - c) := by sorry
 
 /-- Choi, Komlós and Szemerédi [CKS75, Theorem (1.1)] proved
@@ -97,10 +99,12 @@ $l(n)\ll n/\log n$.
 theorem erdos_790.variants.upper_bound :
     (fun n ↦ (l n : ℝ)) =O[atTop] (fun n : ℕ ↦ (n : ℝ) / Real.log n) := by sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Choi, Komlós and Szemerédi suggest in the closing paragraph of [CKS75]
 that $l(n)\geq n^{1-o(1)}$.
 -/
-@[category research open, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at "https://github.com/miraleung/formal-conjectures-proofs/tree/e9d5fe02a609187db84fd7e2d27c0199b09d4fd0/erdos-790"]
 theorem erdos_790.variants.near_linear :
     ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
       (n : ℝ) ^ (1 - ε) ≤ (l n : ℝ) := by sorry
