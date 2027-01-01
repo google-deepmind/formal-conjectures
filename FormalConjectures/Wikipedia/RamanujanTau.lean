@@ -29,6 +29,26 @@ There are two conjectures related to the Ramanujan τ-function:
 *References:*
 - [Ramanujan-Petersson conjecture](https://en.wikipedia.org/wiki/Ramanujan%E2%80%93Petersson_conjecture)
 - [Lehmer's conjecture](https://en.wikipedia.org/wiki/Ramanujan_tau_function#Conjectures_on_the_tau_function)
+
+## Atkin–Serre conjecture
+
+The Atkin–Serre conjecture gives a sharp asymptotic lower bound for the prime Fourier coefficients
+of non-CM cuspidal Hecke eigenforms of even weight $k \ge 4$. For the Ramanujan $\Delta$-function
+(weight $k = 12$, whose Fourier coefficients are the Ramanujan $\tau$-function `RamanujanTau.τ`),
+it states that for every $\varepsilon > 0$,
+$$|\tau(p)| \gg_\varepsilon p^{9/2 - \varepsilon}$$
+for all sufficiently large primes $p$.
+
+Together with Deligne's theorem ($|\tau(p)| \le 2 p^{11/2}$), this predicts that $|\tau(p)|$
+cannot be unusually small at primes; in particular, it implies that $\tau(p) \ne 0$ for all
+sufficiently large primes $p$ (an asymptotic prime case of Lehmer's conjecture).
+
+*References:*
+- J.-P. Serre, *Divisibilité de certaines fonctions arithmétiques*, Enseign. Math. (2) **22**
+  (1976), 227–260.
+- A. Gafni, J. Thorner, and P.-J. Wong, *Almost all primes satisfy the Atkin–Serre conjecture
+  and are not extremal*, Res. Number Theory **7** (2021), Paper No. 31,
+  [arXiv:2003.09026](https://arxiv.org/abs/2003.09026).
 -/
 
 @[expose] public section
@@ -88,5 +108,113 @@ theorem ramanujan_petersson : ∀ p : ℕ, Prime p → abs (τ p) ≤ 2 * (p : �
 @[category research open, AMS 11]
 theorem lehmer_ramanujan_tau : ∀ n > 0, τ n ≠ 0 := by
   sorry
+
+namespace AtkinSerreConjecture
+
+open Filter
+
+/--
+The Atkin–Serre conjecture for the Ramanujan $\tau$-function: for every $\varepsilon > 0$,
+there exists a constant $C > 0$ such that $|\tau(p)| \ge C \cdot p^{9/2 - \varepsilon}$ for all
+sufficiently large primes $p$.
+-/
+@[category research open, AMS 11]
+theorem atkin_serre_conjecture :
+    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧
+      ∀ᶠ p : ℕ in atTop, p.Prime → C * (p : ℝ) ^ ((9 : ℝ) / 2 - ε) ≤ |(τ p : ℝ)| := by
+  sorry
+
+/--
+The Atkin–Serre conjecture is equivalent to its constant-free asymptotic formulation:
+for every $\varepsilon > 0$, $|\tau(p)| \ge p^{9/2 - \varepsilon}$ for all sufficiently large
+primes $p$.
+-/
+@[category API, AMS 11]
+theorem atkin_serre_iff_const_free :
+    (∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧
+      ∀ᶠ p : ℕ in atTop, p.Prime → C * (p : ℝ) ^ ((9 : ℝ) / 2 - ε) ≤ |(τ p : ℝ)|) ↔
+    (∀ ε : ℝ, 0 < ε →
+      ∀ᶠ p : ℕ in atTop, p.Prime → (p : ℝ) ^ ((9 : ℝ) / 2 - ε) ≤ |(τ p : ℝ)|) := by
+  constructor
+  · intro h ε hε
+    obtain ⟨C, hC, hbound⟩ := h (ε / 2) (by linarith)
+    have htend : Tendsto (fun p : ℕ => (p : ℝ) ^ (ε / 2)) atTop atTop :=
+      (tendsto_rpow_atTop (by linarith : (0 : ℝ) < ε / 2)).comp tendsto_natCast_atTop_atTop
+    have hlarge : ∀ᶠ p : ℕ in atTop, C⁻¹ ≤ (p : ℝ) ^ (ε / 2) :=
+      htend.eventually (eventually_ge_atTop C⁻¹)
+    filter_upwards [hbound, hlarge, eventually_gt_atTop 0] with p hp hC' hp0 hprime
+    have hp_pos : (0 : ℝ) < (p : ℝ) := Nat.cast_pos.mpr hp0
+    have h1 : (1 : ℝ) ≤ C * (p : ℝ) ^ (ε / 2) := by
+      have := mul_le_mul_of_nonneg_left hC' hC.le
+      rwa [mul_inv_cancel₀ hC.ne'] at this
+    calc
+      (p : ℝ) ^ ((9 : ℝ) / 2 - ε)
+          = (p : ℝ) ^ ((9 : ℝ) / 2 - ε) * 1 := (mul_one _).symm
+      _ ≤ (p : ℝ) ^ ((9 : ℝ) / 2 - ε) * (C * (p : ℝ) ^ (ε / 2)) :=
+          mul_le_mul_of_nonneg_left h1 (Real.rpow_nonneg hp_pos.le _)
+      _ = C * ((p : ℝ) ^ ((9 : ℝ) / 2 - ε) * (p : ℝ) ^ (ε / 2)) := by ring
+      _ = C * (p : ℝ) ^ ((9 : ℝ) / 2 - ε / 2) := by
+          rw [← Real.rpow_add hp_pos]
+          congr 2
+          ring
+      _ ≤ |(τ p : ℝ)| := hp hprime
+  · intro h ε hε
+    refine ⟨1, one_pos, ?_⟩
+    filter_upwards [h ε hε] with p hp hprime
+    simpa using hp hprime
+
+/--
+The Atkin–Serre bound implies that $\tau(p) \ne 0$ for all sufficiently large primes $p$.
+-/
+@[category test, AMS 11]
+theorem atkin_serre_implies_eventually_tau_ne_zero
+    (h : ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧
+      ∀ᶠ p : ℕ in atTop, p.Prime → C * (p : ℝ) ^ ((9 : ℝ) / 2 - ε) ≤ |(τ p : ℝ)|) :
+    ∀ᶠ p : ℕ in atTop, p.Prime → τ p ≠ 0 := by
+  obtain ⟨C, hC, hbound⟩ := h 1 one_pos
+  filter_upwards [hbound, eventually_gt_atTop 0] with p hp hp0 hprime hzero
+  have hp_pos : (0 : ℝ) < (p : ℝ) := Nat.cast_pos.mpr hp0
+  have hpos : 0 < C * (p : ℝ) ^ ((9 : ℝ) / 2 - 1) :=
+    mul_pos hC (Real.rpow_pos_of_pos hp_pos _)
+  have hle := hp hprime
+  rw [hzero] at hle
+  simp at hle
+  linarith
+
+/--
+The Atkin–Serre bound implies that $|\tau(p)|$ is unbounded over primes $p$.
+-/
+@[category test, AMS 11]
+theorem atkin_serre_implies_unbounded
+    (h : ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧
+      ∀ᶠ p : ℕ in atTop, p.Prime → C * (p : ℝ) ^ ((9 : ℝ) / 2 - ε) ≤ |(τ p : ℝ)|) :
+    ∀ M : ℝ, ∃ p : ℕ, p.Prime ∧ M ≤ |(τ p : ℝ)| := by
+  have hcf := (atkin_serre_iff_const_free.mp h) (7 / 2) (by norm_num)
+  rw [eventually_atTop] at hcf
+  obtain ⟨N, hN⟩ := hcf
+  intro M
+  obtain ⟨p, hpge, hprime⟩ := Nat.exists_infinite_primes (max N (Nat.ceil (max M 0)))
+  refine ⟨p, hprime, ?_⟩
+  have h1 : (p : ℝ) ^ ((9 : ℝ) / 2 - 7 / 2) ≤ |(τ p : ℝ)| :=
+    hN p (le_trans (le_max_left _ _) hpge) hprime
+  have hexp : (9 : ℝ) / 2 - 7 / 2 = 1 := by norm_num
+  rw [hexp, Real.rpow_one] at h1
+  have h2 : max M 0 ≤ (p : ℝ) := by
+    exact le_trans (Nat.le_ceil _) (Nat.cast_le.mpr (le_trans (le_max_right _ _) hpge))
+  linarith [le_max_left M 0]
+
+/--
+At the first prime $p = 2$, $|\tau(2)| = 24$ already exceeds $2^{9/2} \approx 22.63$.
+-/
+@[category test, AMS 11]
+theorem abs_tau_two_ge_rpow : (2 : ℝ) ^ ((9 : ℝ) / 2) ≤ |(τ 2 : ℝ)| := by
+  rw [τ_two]
+  norm_num
+  have hsq : ((2 : ℝ) ^ ((9 : ℝ) / 2)) ^ 2 ≤ (24 : ℝ) ^ 2 := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2)]
+    norm_num
+  nlinarith [Real.rpow_nonneg (by norm_num : (0 : ℝ) ≤ 2) ((9 : ℝ) / 2)]
+
+end AtkinSerreConjecture
 
 end RamanujanTau

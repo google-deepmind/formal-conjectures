@@ -43,8 +43,13 @@ theorem erdos_217 : erdos_217.answer = {n : ℕ | 0 < n ∧ ∃ P : Finset ℝ²
       (distanceSet P).image (distanceMultiplicity P) = Finset.Icc 1 (n - 1)} := by
   sorry
 
-/-- Erdős believed that crescent configurations do not exist for all sufficiently large $n$. -/
-@[category research open, AMS 5 52]
+/-- Erdős believed that crescent configurations do not exist for all sufficiently large $n$.
+
+David Avezzano gave a Lean proof, registered as
+[PALOMAR-2026-12-24-000240](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000240). -/
+@[category research solved, AMS 5 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000240"]
 theorem erdos_217.variants.eventually_impossible :
     ∃ N : ℕ, ∀ n ≥ N, ¬ (0 < n ∧ ∃ P : Finset ℝ²,
       P.card = n ∧ InGeneralPosition (P : Set ℝ²) ∧
