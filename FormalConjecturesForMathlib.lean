@@ -43,6 +43,7 @@ public import FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.TateSh
 public import FormalConjecturesForMathlib.AlgebraicGeometry.ProjectiveSpace
 public import FormalConjecturesForMathlib.AlgebraicGeometry.VectorBundle
 public import FormalConjecturesForMathlib.Analysis.Asymptotics.Basic
+public import FormalConjecturesForMathlib.Analysis.CStarAlgebra.State
 public import FormalConjecturesForMathlib.Analysis.Complex.MaximumTerm
 public import FormalConjecturesForMathlib.Analysis.Convex.Majorization
 public import FormalConjecturesForMathlib.Analysis.Equidistribution.ModOne
