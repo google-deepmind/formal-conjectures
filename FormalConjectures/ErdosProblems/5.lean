@@ -106,10 +106,12 @@ theorem erdos_5.variants.westzynthius :
     ∃ n : ℕ → ℕ, StrictMono n ∧ Tendsto (fun i => normalizedGap (n i)) atTop atTop := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 $0\in S$ by the work of Goldston, Pintz, and Yildirim [GPY09] on small prime gaps.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos5_GPY_PaperLib/Bridge_Erdos5_GPY.lean#L44"]
 theorem erdos_5.variants.goldston_pintz_yildirim : (0 : ℝ) ∈ limitPointSet := by
   sorry
 
