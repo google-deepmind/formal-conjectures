@@ -24,6 +24,8 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/471](https://www.erdosproblems.com/471)
 - [ErGr80] Erdős, P. and Graham, R., *Old and new problems and results in combinatorial
   number theory*. Monographies de L'Enseignement Mathematique (1980), p. 94.
+- [Ma26] Martini, N. F., *Unbounded Prime Growth from Ulam's Seed $\{3, 5, 7, 11\}$*.
+  [aiXiv:2612.08215v3](https://aixiv.online/abs/2612.08215v3) (2026).
 -/
 
 @[expose] public section
@@ -54,8 +56,21 @@ primes. One can start with all primes up to a sufficiently large threshold.
 theorem erdos_471 : ∃ Q : Finset ℕ, (∀ p ∈ Q, Nat.Prime p) ∧
       ∀ B : ℕ, ∃ i : ℕ, B < (stage Q i).card := by sorry
 
-/-- In particular, what about $Q=\{3,5,7,11\}$? -/
-@[category research open, AMS 11, question]
+/--
+In particular, what about $Q=\{3,5,7,11\}$?
+
+Martini [Ma26] shows that every prime outside $\{2, 13, 17\}$ belongs to some stage,
+so the stage sizes are unbounded.
+
+The Lean 4 formalization in PALOMAR-2026-12-21-000132
+[version 1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-21-000132&version=1)
+verifies the finite base through $40\,000$ and reduces unbounded growth to two inputs.
+For $D = 4 \times 10^{18}$, these are bounded even Goldbach on $(21\,000, D)$ and a
+representation of each prime $N > D$ as a sum of three distinct primes outside $\{2, 13, 17\}$.
+In [Ma26], §2 invokes Oliveira e Silva, Herzog and Pardi for the first input.
+Sections 3–7 prove the second, with an alternative argument in §§8–9.
+-/
+@[category research solved, AMS 11, question]
 theorem erdos_471.variants.ulam_seed : ∀ B : ℕ, ∃ i : ℕ, B < (stage {3, 5, 7, 11} i).card := by sorry
 
 /-- The first stage for Ulam's seed adds $19$ and $23$. -/
