@@ -23,8 +23,9 @@ public import FormalConjecturesUtil
 *Reference:*
 [E. DeLaVina, Written on the Wall II, Conjectures of Graffiti.pc](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
 
-The register (last updated 2 December 2026) lists this conjecture as open. A proof was submitted on
-20 November 2026 and has not been reviewed.
+The register (last updated 2 December 2026) lists this conjecture as open and notes that a proof
+submitted on 20 November 2026 had not been reviewed. That note concerns the earlier submission;
+the present status update is based on Humza Anwar's separately registered Lean 4 proof in Palomar.
 -/
 
 @[expose] public section
@@ -45,8 +46,12 @@ largest induced bipartite subgraph, $\alpha(G)$ is the independence number and $
 the second smallest degree.
 
 The source notes that Waller proved $L_s(G) + b(G) \ge 2\alpha(G) + 1$.
+
+A formal proof by Humza Anwar, developed with AI assistance, is registered in
+[Palomar (PALOMAR-2026-12-24-000154, version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000154&version=1).
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000154"]
 theorem conjecture177 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected) :
     2 * (G.indepNum : ℝ) + secondSmallestDegree G ≤ Ls G + b G := by
   sorry
