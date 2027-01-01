@@ -85,7 +85,8 @@ theorem cereceda_conjecture.variants.connected :
 /--
 Bousquet and Heinrich [BH19] proved a polynomial bound: $O(n^{d+1})$ recolouring steps suffice.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/MelQiao/lean-proofs/blob/2844d5f33e59831b752dcf1f43d982823c92da26/Cereceda/Solution/CerecedaPolynomial.lean#L711"]
 theorem cereceda_conjecture.variants.polynomial :
     ∀ d : ℕ, ∃ C : ℕ, ∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.IsDegenerate d →
       ∀ α β : Fin n → Fin (d + 2), IsProper G α → IsProper G β →
@@ -97,7 +98,8 @@ Bousquet and Heinrich [BH19, Theorem 1] proved that $O(n^2)$ recolouring steps s
 number $\ell$ of colours is at least $(3d+3)/2$. The constant is uniform: it depends on neither
 $d$ nor $\ell$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/MelQiao/lean-proofs/blob/2844d5f33e59831b752dcf1f43d982823c92da26/Cereceda/Solution/CerecedaMany.lean#L844"]
 theorem cereceda_conjecture.variants.many_colours :
     ∃ C : ℕ, ∀ d ℓ : ℕ, 3 * d + 3 ≤ 2 * ℓ → ∀ (n : ℕ) (G : SimpleGraph (Fin n)),
       G.IsDegenerate d → ∀ α β : Fin n → Fin ℓ, IsProper G α → IsProper G β →
