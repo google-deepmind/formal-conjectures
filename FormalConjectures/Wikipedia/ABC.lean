@@ -21,6 +21,13 @@ public import FormalConjecturesUtil
 # *abc* conjecture
 
 *Reference:* [Wikipedia](https://en.wikipedia.org/wiki/Abc_conjecture)
+
+*Claimed proof:*
+- [OAI26] OpenAI, *The abc conjecture*, OpenAI Math Release preprint (December 2026, not yet
+  refereed), [preprint](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf).
+  Its [Lean development](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean)
+  states and proves `abc`, `abc.variants.lt_constant_mul` and `abc.variants.quality` with the
+  statements given here.
 -/
 
 @[expose] public section
@@ -58,6 +65,8 @@ noncomputable def quality (a b c : ℕ) : ℝ := (c : ℝ).log / (radical <| a *
 
 /--
 For every positive real number `ε`, there exist only finitely many triples `(a, b, c)` of coprime positive integers, with `a + b = c`, such that `c > rad(abc)^(1+ε)`
+
+OpenAI has announced a proof [OAI26] (preprint, not yet refereed).
 -/
 @[category research open, AMS 11]
 theorem abc (ε : ℝ) (hε : 0 < ε) :
@@ -67,6 +76,8 @@ theorem abc (ε : ℝ) (hε : 0 < ε) :
 
 /--
 For every positive real number ε, there exists a constant `K_ε` such that for all triples (a, b, c) of coprime positive integers, with a + b = c we have `c < K_ε rad(abc)^(1+ε)`.
+
+OpenAI has announced a proof [OAI26] (preprint, not yet refereed).
 -/
 @[category research open, AMS 11]
 theorem abc.variants.lt_constant_mul (ε : ℝ) (hε : 0 < ε) : ∃ K,
@@ -76,6 +87,8 @@ theorem abc.variants.lt_constant_mul (ε : ℝ) (hε : 0 < ε) : ∃ K,
 
 /--
 For every positive real number ε, there exist only finitely many triples `(a, b, c)` of coprime positive integers with `a + b = c` such that `q(a, b, c) > 1 + ε`.
+
+OpenAI has announced a proof [OAI26] (preprint, not yet refereed).
 -/
 @[category research open, AMS 11]
 theorem abc.variants.quality (ε : ℝ) (hε : 0 < ε) :
