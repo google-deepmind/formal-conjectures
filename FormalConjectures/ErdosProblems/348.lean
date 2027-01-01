@@ -43,7 +43,8 @@ $A = \{a_1 \leq a_2 \leq \cdots\}$ of integers such that
 Geneson [Ge26, Theorem 1] proved that the pairs are exactly those with $m \leq 1$.
 Completeness allows finitely many exceptions, and deletions remove indexed occurrences.
 -/
-@[category research solved, question value, AMS 11]
+@[category research solved, question value, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000045"]
 theorem erdos_348 :
     { (m, n) | (m) (n) (_ : m < n) (a : ℕ → ℕ) (_ : Monotone a)
       (_ : ∀ s, s.card = m → IsAddCompleteNatSeq' (Function.updateFinset a s 0))
