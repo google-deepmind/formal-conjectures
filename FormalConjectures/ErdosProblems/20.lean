@@ -47,10 +47,12 @@ theorem f_0_1 : f 0 1 = 1 := by
   · obtain ⟨S, hS⟩ := (hn (α := ℕ) {} (by simpa))
     simp_all [bot_unique hS.1]
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Is it true that $f(n,k) < c_k^n$ for some constant $c_k>0$ and for all $n > 0$?
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos20_Sunflower/Bridge_Erdos20_Sunflower.lean#L134"]
 theorem erdos_20 : ∃ (c : ℕ → ℕ), ∀ n k, n > 0 → f n k < (c k) ^ n := by
   sorry
 
