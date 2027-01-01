@@ -45,7 +45,8 @@ theorem erdos_233 :
 /--
 Cramér proved an upper bound of $O(N(\log N)^4)$ conditional on the Riemann hypothesis.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000052"]
 theorem erdos_233.variants.upper_bound (h : RiemannHypothesis) :
     (fun N => ((∑ n ∈ Finset.range N, (primeGap n) ^ 2) : ℝ)) =O[atTop] fun N => N * (log N)^4 := by
   sorry

@@ -65,7 +65,7 @@ def IsSyndetic (A : Set ℕ) : Prop := ∃ p, ∀ n, (A ∩ .Icc n (n + p)).None
 
 /-- A Sidon set is a set, such that such that all pairwise sums of elements are distinct apart from
 coincidences forced by the commutativity of addition. -/
-def IsSidon (A : Set α) : Prop := ∀ᵉ (i₁ ∈ A) (j₁ ∈ A) (i₂ ∈ A) (j₂ ∈ A),
+def IsSidon (A : Set α) : Prop := ∀ i₁ ∈ A, ∀ j₁ ∈ A, ∀ i₂ ∈ A, ∀ j₂ ∈ A,
   i₁ + i₂ = j₁ + j₂ → (i₁ = j₁ ∧ i₂ = j₂) ∨ (i₁ = j₂ ∧ i₂ = j₁)
 
 namespace Set
@@ -93,7 +93,7 @@ theorem IsSidon.subset {A B : Set α} (hB : IsSidon B) (hAB : A ⊆ B) : IsSidon
 
 theorem IsSidon.insert {A : Set α} {m : α} [IsRightCancelAdd α] [IsLeftCancelAdd α]
     (hA : IsSidon A) :
-    IsSidon (A ∪ {m}) ↔ (m ∈ A ∨ ∀ᵉ (a ∈ A) (b ∈ A), m + m ≠ a + b ∧ ∀ c ∈ A, m + a ≠ b + c) := by
+    IsSidon (A ∪ {m}) ↔ (m ∈ A ∨ ∀ a ∈ A, ∀ b ∈ A, m + m ≠ a + b ∧ ∀ c ∈ A, m + a ≠ b + c) := by
   by_cases h_mem : m ∈ A
   · exact ⟨fun _ ↦ .inl h_mem, fun _ ↦ by rwa [union_singleton, insert_eq_of_mem h_mem]⟩
   refine ⟨fun h ↦ .inr fun a ha b hb ↦ ⟨fun hc ↦ ?_, fun c hc h_contr ↦ ?_⟩, fun hm ↦ ?_⟩
@@ -178,7 +178,7 @@ end Set
 namespace Finset
 
 instance (A : Finset α) [DecidableEq α] : Decidable (IsSidon (A : Set α)) := by
-  refine decidable_of_iff (∀ᵉ (i₁ ∈ A) (j₁ ∈ A) (i₂ ∈ A) (j₂ ∈ A),
+  refine decidable_of_iff (∀ i₁ ∈ A, ∀ j₁ ∈ A, ∀ i₂ ∈ A, ∀ j₂ ∈ A,
     i₁ + i₂ = j₁ + j₂ → (i₁ = j₁ ∧ i₂ = j₂) ∨ (i₁ = j₂ ∧ i₂ = j₁)) ?_
   rfl
 
@@ -202,6 +202,20 @@ theorem IsSidon.eq_of_tsub {β : Type*} [AddCommMonoid β] [PartialOrder β]
 /-- The maximum size of a Sidon set in the supplied `Finset`. -/
 def maxSidonSubsetCard (A : Finset α) [DecidableEq α] : ℕ :=
   (A.powerset.filter fun B : Finset α ↦ IsSidon (B : Set α)).sup Finset.card
+
+/-- A finite set has a Sidon subset of size at least $n > 0$ iff it has one of size exactly $n$. -/
+theorem le_maxSidonSubsetCard_iff [DecidableEq α] (n : ℕ) (hn : 0 < n) (A : Finset α) :
+    n ≤ A.maxSidonSubsetCard ↔
+      ∃ B ⊆ A, B.card = n ∧ IsSidon (B : Set α) := by
+  rw [Finset.maxSidonSubsetCard, Finset.le_sup_iff hn]
+  constructor
+  · rintro ⟨B, hB, hnB⟩
+    obtain ⟨C, hCB, hC⟩ := Finset.exists_subset_card_eq hnB
+    obtain ⟨hBA, hB⟩ := Finset.mem_filter.mp hB
+    exact ⟨C, hCB.trans (Finset.mem_powerset.mp hBA), hC,
+      Set.IsSidon.subset hB (Finset.coe_subset.mpr hCB)⟩
+  · rintro ⟨B, hBA, rfl, hB⟩
+    exact ⟨B, Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr hBA, hB⟩, le_rfl⟩
 
 /-- If `A` is finite Sidon, then `A ∪ {s}` is also Sidon provided `s ≥ A.max + 1`. -/
 theorem IsSidon.insert_ge_max' {A : Finset ℕ} (h : A.Nonempty) (hA : IsSidon (A : Set ℕ)) {s : ℕ}

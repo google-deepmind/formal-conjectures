@@ -72,7 +72,9 @@ theorem erdos_798 :
 /--
 A problem of Erdős and Purdy, who proved $t(n) \gg n^{2/3}$.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000054"]
 theorem erdos_798.variants.lower_bound :
     (fun n : ℕ => (n : ℝ) ^ (2 / 3 : ℝ)) =O[atTop] (fun n : ℕ => (t n : ℝ)) := by
   sorry

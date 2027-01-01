@@ -118,7 +118,9 @@ theorem card_alternatingGroup_fin_five :
 The alternating group on five letters has exactly $32$ cyclic subgroups: the trivial one,
 $15$ of order $2$, $10$ of order $3$ and $6$ of order $5$.
 -/
-@[category test, AMS 20]
+@[category test, AMS 20,
+  formal_proof using lean4 at
+    "https://github.com/YuguangTong/formal-conjectures-proofs/blob/c6e4b131d584b2ea3cf4d2a8510c80ccc1cbacda/FormalConjecturesProofs/Arxiv2604_08040/CycA5.lean#L30"]
 theorem cyc_alternatingGroup_five : cyc (alternatingGroup (Fin 5)) = 32 := by
   sorry
 

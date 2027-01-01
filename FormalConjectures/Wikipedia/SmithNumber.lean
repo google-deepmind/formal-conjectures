@@ -96,7 +96,9 @@ theorem not_isSmithNumber_of_prime (b : ℕ) {p : ℕ} (hp : p.Prime) :
 /--
 **McDaniel's Theorem (1987)**: Infinitely many base-$10$ Smith numbers exist.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000053"]
 theorem mcdaniel_infinitely_many_smith_numbers :
     {n : ℕ | IsSmithNumber 10 n}.Infinite := by
   sorry

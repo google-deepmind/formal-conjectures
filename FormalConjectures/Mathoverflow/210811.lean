@@ -138,10 +138,36 @@ theorem kriesell_conjecture (V : Type) [Fintype V] (G : SimpleGraph V) [Decidabl
 Katona, Soltész and Varga [KSV18, Theorem 1.7] proved that every minimally $1$-tough graph on
 $n$ vertices has a vertex of degree at most $\frac{n}{3} + 1$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem kriesell_conjecture.variants.katona_soltesz_varga (V : Type) [Fintype V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (hG : IsMinimallyTough G 1) :
     ∃ v, (G.degree v : ℝ) ≤ (Fintype.card V : ℝ) / 3 + 1 := by
+  sorry
+
+/--
+Every minimally $1$-tough finite simple graph on $n$ vertices has a vertex of degree strictly
+less than $\frac{33}{100} n + 6$, lowering the universal asymptotic minimum-degree slope of
+Katona, Soltész and Varga (`kriesell_conjecture.variants.katona_soltesz_varga`) from
+$\frac{1}{3}$ to $\frac{33}{100}$.
+-/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000009&version=1"]
+theorem kriesell_conjecture.variants.minDegree_lt_33_over_100 (V : Type) [Fintype V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hG : IsMinimallyTough G 1) :
+    ∃ v, (G.degree v : ℝ) < (33 / 100 : ℝ) * (Fintype.card V : ℝ) + 6 := by
+  sorry
+
+/--
+Kriesell's conjecture holds for regular graphs of degree at most $4$: every regular minimally
+$1$-tough finite simple graph of degree $r \leq 4$ has a vertex of degree $2$ (in particular,
+no $3$-regular or $4$-regular graph is minimally $1$-tough).
+-/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000009&version=1"]
+theorem kriesell_conjecture.variants.regular_degree_le_four (V : Type) [Fintype V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℕ) (hr : r ≤ 4) (hReg : G.IsRegularOfDegree r)
+    (hG : IsMinimallyTough G 1) : ∃ v, G.degree v = 2 := by
   sorry
 
 /--
@@ -151,7 +177,8 @@ $t$-tough graph has a vertex of degree $\lceil 2t \rceil$, for every $t > 0$. Zh
 $\left(1 + \frac{1}{2k - 1}\right)$-tough graph, while $\lceil 2t \rceil = 3$ for
 $1 < t \leq 3/2$. See also [Ha25].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem generalized_kriesell_conjecture_false :
     ¬ ∀ t : ℝ, 0 < t → ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
       IsMinimallyTough G t → ∃ v, G.degree v = ⌈2 * t⌉₊ := by

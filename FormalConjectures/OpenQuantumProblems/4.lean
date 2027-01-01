@@ -75,6 +75,8 @@ open scoped BigOperators Matrix
 
 namespace OpenQuantumProblem4
 
+open Majorization (Majorized)
+
 /-- A finite real vector is a probability vector if its entries are nonnegative and sum to `1`. -/
 def IsProbabilityVector {ι : Type*} [Fintype ι] (p : ι → ℝ) : Prop :=
   (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1
@@ -82,11 +84,6 @@ def IsProbabilityVector {ι : Type*} [Fintype ι] (p : ι → ℝ) : Prop :=
 /-- The Kronecker (tensor) product of two vectors. -/
 def tensorProd {ι κ : Type*} (p : ι → ℝ) (r : κ → ℝ) : ι × κ → ℝ :=
   fun x => p x.1 * r x.2
-
-/-- Majorization of finite real vectors via the Hardy–Littlewood–Pólya characterization:
-`p ≺ q` iff `p = D *ᵥ q` for some doubly stochastic matrix `D`. -/
-def Majorized {ι : Type*} [Fintype ι] [DecidableEq ι] (p q : ι → ℝ) : Prop :=
-  ∃ D ∈ doublyStochastic ℝ ι, D *ᵥ q = p
 
 /-- Catalytic majorization (trumping): `p ≺_T q` iff there exists a finite probability vector
 `r : Fin c → ℝ` such that `p ⊗ r ≺ q ⊗ r`. -/
@@ -144,22 +141,52 @@ theorem isProbabilityVector_tensorProd {ι κ : Type*} [Fintype ι] [Fintype κ]
 @[category API, AMS 15 81 94]
 theorem majorized_refl {ι : Type*} [Fintype ι] [DecidableEq ι] (p : ι → ℝ) :
     Majorized p p :=
-  ⟨1, one_mem _, Matrix.one_mulVec p⟩
+  Majorized.refl p
 
 /-- Majorization is transitive. -/
 @[category API, AMS 15 81 94]
 theorem majorized_trans {ι : Type*} [Fintype ι] [DecidableEq ι] {p q s : ι → ℝ}
-    (hpq : Majorized p q) (hqs : Majorized q s) : Majorized p s := by
-  rcases hpq with ⟨D₁, hD₁, h₁⟩
-  rcases hqs with ⟨D₂, hD₂, h₂⟩
-  exact ⟨D₁ * D₂, mul_mem hD₁ hD₂, by rw [← Matrix.mulVec_mulVec, h₂, h₁]⟩
+    (hpq : Majorized p q) (hqs : Majorized q s) : Majorized p s :=
+  Majorized.trans hpq hqs
 
 /-- Permutation-equivalent vectors majorize each other. -/
 @[category API, AMS 15 81 94]
 theorem majorized_of_isPermEquivalent {ι : Type*} [Fintype ι] [DecidableEq ι] {p q : ι → ℝ}
     (h : IsPermEquivalent p q) : Majorized p q := by
-  rcases h with ⟨σ, rfl⟩
-  exact ⟨σ.permMatrix ℝ, permMatrix_mem_doublyStochastic, Matrix.permMatrix_mulVec σ⟩
+  rcases h with ⟨σ, hσ⟩
+  exact Majorized.of_perm hσ
+
+/-- Majorization cannot increase the sum of a convex function of the entries. -/
+@[category API, AMS 15 81 94]
+theorem majorized_sum_convex_le {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {p q : ι → ℝ} (h : Majorized p q) {f : ℝ → ℝ} (hf : ConvexOn ℝ Set.univ f) :
+    (∑ i, f (p i)) ≤ ∑ i, f (q i) :=
+  Majorized.sum_convex_le h hf
+
+/-- A catalyst returned unchanged cannot reverse the ordering of the squared
+Euclidean norms of the two vectors. -/
+@[category API, AMS 15 81 94]
+theorem catalyticallyMajorized_sum_sq_le {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {p q : ι → ℝ} (h : CatalyticallyMajorized p q) :
+    (∑ i, (p i) ^ 2) ≤ ∑ i, (q i) ^ 2 := by
+  obtain ⟨c, r, hr, hpr⟩ := h
+  have hf : ConvexOn ℝ Set.univ (fun x : ℝ => x ^ (2 : ℕ)) :=
+    (show Even (2 : ℕ) by decide).convexOn_pow
+  have hprod := majorized_sum_convex_le hpr hf
+  simp only [tensorProd, Fintype.sum_prod_type, mul_pow, ← Finset.mul_sum,
+    ← Finset.sum_mul] at hprod
+  have hpos : 0 < ∑ j, (r j) ^ 2 := by
+    by_contra! hnonpos
+    have hzero : ∑ j, (r j) ^ 2 = 0 :=
+      le_antisymm hnonpos (Finset.sum_nonneg fun j _ => sq_nonneg (r j))
+    have hz (j : Fin c) : r j = 0 := by
+      have hle : (r j) ^ 2 ≤ ∑ k, (r k) ^ 2 :=
+        Finset.single_le_sum (fun k _ => sq_nonneg (r k)) (Finset.mem_univ j)
+      rw [hzero] at hle
+      nlinarith
+    have hs := hr.2
+    simp [hz] at hs
+  exact (mul_le_mul_iff_of_pos_right hpos).mp hprod
 
 /-- Ordinary majorization implies catalytic majorization (using a trivial 1-dimensional catalyst). -/
 @[category API, AMS 15 81 94]
@@ -193,7 +220,8 @@ $r \in \mathbb{R}$, where $f_r$ is Klimesh's one-parameter family of Rényi/Burg
 Proved independently by Turgut ([arXiv:0707.0444](https://arxiv.org/abs/0707.0444)) and
 Klimesh ([arXiv:0709.3680](https://arxiv.org/abs/0709.3680), Theorem 2).
 -/
-@[category research solved, AMS 15 81 94]
+@[category research solved, AMS 15 81 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem catalytic_majorization_positive {d : ℕ} {p q : Fin d → ℝ}
     (hp : IsProbabilityVector p) (hq : IsProbabilityVector q)
     (hp_pos : ∀ i, 0 < p i) (hq_pos : ∀ i, 0 < q i)
@@ -210,7 +238,8 @@ $f_r(p) < f_r(q)$ in $\overline{\mathbb{R}}$ for every $r \in \mathbb{R}$.
 Proved by Klimesh ([arXiv:0709.3680](https://arxiv.org/abs/0709.3680), Theorem 2) and
 Turgut ([arXiv:0707.0444](https://arxiv.org/abs/0707.0444)).
 -/
-@[category research solved, AMS 15 81 94]
+@[category research solved, AMS 15 81 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem catalytic_majorization {d : ℕ} {p q : Fin d → ℝ}
     (hp : IsProbabilityVector p) (hq : IsProbabilityVector q)
     (hzero : ¬ ((∃ i, p i = 0) ∧ (∃ i, q i = 0)))
@@ -229,7 +258,8 @@ $r \in \mathbb{R}$.
 Proved by Brandão, Horodecki, Ng, Oppenheim, and Wehner
 ([arXiv:1305.5278](https://arxiv.org/abs/1305.5278), Appendix B, Proposition 5).
 -/
-@[category research solved, AMS 15 81 94]
+@[category research solved, AMS 15 81 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem catalytic_majorization.variants.approximate {d : ℕ} {p q : Fin d → ℝ}
     (hp : IsProbabilityVector p) (hq : IsProbabilityVector q) :
     (∀ ε : ℝ, 0 < ε → ∃ p' : Fin d → ℝ, IsProbabilityVector p' ∧
@@ -247,7 +277,8 @@ The hypothesis that $p$ and $q$ do not both contain a zero entry excludes the ca
 vectors share the same positive number of zero entries, where $f_r(p) = f_r(q) = \infty$ for all
 $r \le 0$ even if the positive-support subvectors fail $f_r(p_0) \le f_r(q_0)$ for some $r < 0$.
 -/
-@[category research solved, AMS 15 81 94]
+@[category research solved, AMS 15 81 94, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem catalytic_majorization.variants.approximate_majorizing {d : ℕ} {p q : Fin d → ℝ}
     (hp : IsProbabilityVector p) (hq : IsProbabilityVector q)
     (hzero : ¬ ((∃ i, p i = 0) ∧ (∃ i, q i = 0))) :

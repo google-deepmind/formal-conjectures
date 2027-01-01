@@ -224,7 +224,8 @@ theorem agoh_giuga.variants.isStrongGiuga_implies_isCarmichael
 Giuga showed that a Giuga number has at least 9 prime factors.
 Ref: G. Giuga, _Su una presumibile proprieta caratteristica dei numeri primi_
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000291"]
 theorem agoh_giuga.variants.le_primeFactors_card_of_isStrongGiuga
     (a : ℕ) (ha : IsStrongGiuga a) : 9 ≤ a.primeFactors.card := by
   sorry

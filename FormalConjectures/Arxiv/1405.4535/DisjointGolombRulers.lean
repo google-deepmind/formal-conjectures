@@ -30,7 +30,11 @@ $H(I,J)$ positive integers contains such a family.
   [On Disjoint Golomb Rulers](https://arxiv.org/abs/1405.4535), Conjecture 1.
 * X. Xu, B. Xiu, C. Fan and M. Liang,
   [Some constructive results on Disjoint Golomb Rulers](https://arxiv.org/abs/2409.14409),
-  Conjecture 1.
+  Conjectures 1, 2, 3 and 5.
+
+The declarations for Conjectures 2, 3 and 5 below share the predicates of Conjecture 1. A family
+is *regular* when the ambient interval of the family has size $I \cdot J$, so the equality
+$H(I,J) = I \cdot J$ says that a regular family exists.
 -/
 
 @[expose] public section
@@ -62,6 +66,28 @@ def IsLeastDGRScope (I J N : ℕ) : Prop :=
 theorem member_card {I J : ℕ} {A : Finset ℕ} {R : Finset (Finset ℕ)}
     (h : IsDGRFamily I J A R) {r : Finset ℕ} (hr : r ∈ R) : r.card = J :=
   (h.2.1 r hr).2.1
+
+/-- The $I$ disjoint rulers use exactly $IJ$ distinct marks in the ambient set. -/
+@[category API, AMS 5 11 94]
+theorem IsDGRFamily.mul_le_card {I J : ℕ} {A : Finset ℕ} {R : Finset (Finset ℕ)}
+    (h : IsDGRFamily I J A R) : I * J ≤ A.card := by
+  have hd : (R : Set (Finset ℕ)).PairwiseDisjoint id :=
+    fun r hr s hs hrs => h.2.2 r hr s hs hrs
+  calc
+    I * J = ∑ _r ∈ R, J := by simp [h.1]
+    _ = ∑ r ∈ R, r.card := Finset.sum_congr rfl fun r hr => (member_card h hr).symm
+    _ = (R.biUnion id).card := (Finset.card_biUnion hd).symm
+    _ ≤ A.card := by
+      apply Finset.card_le_card
+      intro a ha
+      obtain ⟨r, hr, har⟩ := Finset.mem_biUnion.mp ha
+      exact (h.2.1 r hr).1 har
+
+/-- Two disjoint three-mark rulers attain the lower bound of six marks. -/
+@[category test, AMS 5 11 94]
+theorem two_three_mark_rulers :
+    IsDGRFamily 2 3 (Finset.Icc 1 6) {{1, 2, 4}, {3, 5, 6}} := by
+  decide
 
 /-- The familiar ruler $\{1,2,5,7\}$ has four distinct marks and unique differences. -/
 @[category test, AMS 5 11 94]
@@ -112,6 +138,28 @@ theorem disjoint_golomb_rulers :
     ∀ I J : ℕ, 0 < I → 0 < J →
       ∃ N : ℕ, IsLeastDGRScope I J N ∧
         ∀ A : Finset ℕ, (∀ a ∈ A, 0 < a) → A.card = N → HasDGRIn I J A := by
+  sorry
+
+/-- **Conjecture 2** of Xu, Xiu, Fan and Liang. $H(I+1,J) \le H(I,J) + J$ for $I \ge 1$ and
+$J \ge 3$. -/
+@[category research open, AMS 5 11]
+theorem H_succ_le (I J N M : ℕ) (hI : 1 ≤ I) (hJ : 3 ≤ J)
+    (hN : IsLeastDGRScope I J N) (hM : IsLeastDGRScope (I + 1) J M) :
+    M ≤ N + J := by
+  sorry
+
+/-- **Conjecture 3** of Xu, Xiu, Fan and Liang. If $H(I_0,J) = I_0 J$, that is, a regular family
+exists for $(I_0,J)$, then $H(I,J) = IJ$ for every $I > I_0$. -/
+@[category research open, AMS 5 11]
+theorem regular_of_regular (I₀ J I : ℕ) (h₀ : IsLeastDGRScope I₀ J (I₀ * J)) (hI : I₀ < I) :
+    IsLeastDGRScope I J (I * J) := by
+  sorry
+
+/-- **Conjecture 5** of Xu, Xiu, Fan and Liang. $H(I, I+2) = I(I+2)$ for every $I \ge 4$. The paper
+notes that it holds for $I \in \{4,5,6,7\}$. -/
+@[category research open, AMS 5 11]
+theorem H_eq_mul_add_two (I : ℕ) (hI : 4 ≤ I) :
+    IsLeastDGRScope I (I + 2) (I * (I + 2)) := by
   sorry
 
 end Arxiv.«1405.4535»

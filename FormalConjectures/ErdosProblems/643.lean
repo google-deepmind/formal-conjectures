@@ -34,6 +34,8 @@ public import FormalConjecturesUtil
   and [Lean formalization](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-23-000012&version=1).
 - [Zh26] Zhang, Leilei, *Extremal 3-uniform hypergraphs without generalized 4-cycles*.
   [arXiv:2610.34038](https://arxiv.org/abs/2610.34038) (2026), Theorem 1.4.
+- [Ov26] Ovul, Tuna, *Distinct unions of disjoint pairs, for all n at once* (2026).
+  [Manuscript and Lean proof](https://github.com/tunaovul/erdos643-uniform).
 -/
 
 @[expose] public section
@@ -47,7 +49,13 @@ It is one more than the maximum size of an avoiding family. -/
 noncomputable def forcingThreshold (n t : ℕ) : ℕ :=
   Hypergraph.extremalNumber n t (fun H ↦ ¬ H.HasRepeatedDisjointUnion) + 1
 
-def erdos_643.parts.i.answer : ℕ → ℕ → ℝ := sorry
+/-- Closed-form asymptotic answer for `erdos_643.parts.i`:
+$n$ for $t = 1$, $\frac{1}{2} n^{3/2}$ for $t = 2$, and $\binom{n}{t - 1}$ for $t \ge 3$. -/
+noncomputable def erdos_643.parts.i.answer (t n : ℕ) : ℝ :=
+  match t with
+  | 1 => (n : ℝ)
+  | 2 => (1 / 2 : ℝ) * (n : ℝ) ^ (3 / 2 : ℝ)
+  | _ => (n.choose (t - 1) : ℝ)
 
 /--
 Let $f(n;t)$ be minimal such that if a $t$-uniform hypergraph on $n$ vertices contains at least
@@ -58,7 +66,9 @@ $$A\cap B=C\cap D=\emptyset.$$
 Estimate $f(n;t)$ - in particular, is it true that for $t\geq 3$
 $$f(n;t)=(1+o(1))\binom{n}{t-1}?$$
 -/
-@[category research open, question value, AMS 5]
+@[category research solved, question value, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000039&version=1"]
 theorem erdos_643.parts.i :
     ∀ t : ℕ, 1 ≤ t →
       (fun n ↦ (forcingThreshold n t : ℝ)) ~[atTop] erdos_643.parts.i.answer t := by
@@ -88,6 +98,16 @@ The forcing threshold is one larger. The linked Lean proof is Liu's. -/
   "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-23-000012&version=1"]
 theorem erdos_643.variants.exact_t_ge_four :
     ∀ t : ℕ, 4 ≤ t → ∀ᶠ n : ℕ in atTop,
+      Hypergraph.extremalNumber n t (fun H ↦ ¬ H.HasRepeatedDisjointUnion) =
+        (n - 1).choose (t - 1) + (n - 1) / t := by
+  sorry
+
+/-- The formula in `erdos_643.variants.exact_t_ge_four` holds for every $n\geq 2t+1$, with no
+"sufficiently large" [Ov26]. For $t=3$ it fails for infinitely many $n$ [Zh26]. -/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000035&version=1"]
+theorem erdos_643.variants.exact_t_ge_four_all_n :
+    ∀ t : ℕ, 4 ≤ t → ∀ n : ℕ, 2 * t + 1 ≤ n →
       Hypergraph.extremalNumber n t (fun H ↦ ¬ H.HasRepeatedDisjointUnion) =
         (n - 1).choose (t - 1) + (n - 1) / t := by
   sorry

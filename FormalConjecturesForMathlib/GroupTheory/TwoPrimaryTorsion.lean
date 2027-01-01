@@ -184,7 +184,7 @@ section TwoPrimaryTorsion
 
 variable {G : Type*} [Monoid G]
 
-/-- Iterating the power endomorphism `x ↦ x ^ k` `n` times sends `g` to `g ^ (k ^ n)`. -/
+/-- Iterating the power map `x ↦ x ^ k` `n` times sends `g` to `g ^ (k ^ n)`. -/
 @[to_additive AddMonoid.nsmul_iterate_eq_pow_nsmul
   /-- Iterating scalar multiplication `x ↦ k • x` `n` times sends `g` to `(k ^ n) • g`. -/]
 theorem pow_iterate_eq_pow_pow (k n : ℕ) (g : G) :

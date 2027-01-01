@@ -125,7 +125,9 @@ theorem conjecture_1.variants.rank_2_2 :
 /--
 It is known that $\Gamma_{3 \oplus 3}$ has rank $3$: it is not $2$-generated.
 -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000054"]
 theorem conjecture_1.variants.rank_3_3 :
     ∀ h₁ h₂ : gammaSubgroup 3 3, Subgroup.closure {h₁, h₂} ≠ ⊤ := by
   sorry
@@ -133,7 +135,9 @@ theorem conjecture_1.variants.rank_3_3 :
 /--
 It is known that $\Gamma_{4 \oplus 3}$ has rank $3$: it is not $2$-generated.
 -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000054"]
 theorem conjecture_1.variants.rank_4_3 :
     ∀ h₁ h₂ : gammaSubgroup 4 3, Subgroup.closure {h₁, h₂} ≠ ⊤ := by
   sorry
@@ -141,7 +145,9 @@ theorem conjecture_1.variants.rank_4_3 :
 /--
 It is known that $\Gamma_{4 \oplus 4}$ has rank $3$: it is not $2$-generated.
 -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000054"]
 theorem conjecture_1.variants.rank_4_4 :
     ∀ h₁ h₂ : gammaSubgroup 4 4, Subgroup.closure {h₁, h₂} ≠ ⊤ := by
   sorry

@@ -106,7 +106,9 @@ The case $q = 1$ is the classical Ramsey problem, giving the bounds
 $\tfrac{1}{p-1} \leq c(p, 1) \leq \tfrac{2}{p+1}$ for $p \geq 3$. (For $p = 2$ the condition
 forces $G$ to be complete, so $c(2, 1) = 1$ and the upper bound fails.)
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000055"]
 theorem erdos_667.variants.ramsey_bounds (p : ℕ) (hp : 3 ≤ p) :
     1 / ((p : ℝ) - 1) ≤ c p 1 ∧ c p 1 ≤ 2 / ((p : ℝ) + 1) := by
   sorry

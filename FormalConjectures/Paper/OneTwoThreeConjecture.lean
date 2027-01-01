@@ -62,7 +62,8 @@ def NoIsolatedEdge (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
 Every finite simple graph with no isolated edge admits an edge weighting with weights in
 $\{1, 2, 3\}$ such that adjacent vertices have different weighted degrees.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem one_two_three_conjecture :
     ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
       NoIsolatedEdge G →

@@ -50,23 +50,49 @@ noncomputable def a (m : ℕ) : ℚ :=
 
 @[category test, AMS 11]
 theorem a_0 : a 0 = 1 := by
-  sorry
+  have ha : MvPowerSeries.constantCoeff
+      (hannaLog fun n k => ((n + k - 1).choose k : ℤ) ^ (n + k - 1)) = 0 := by
+    change constantCoeff _ = 0
+    simp [hannaLog]
+  rw [a, hannaExp, coeff_zero_eq_constantCoeff_apply]
+  change MvPowerSeries.constantCoeff _ = 1
+  rw [constantCoeff_subst (HasSubst.of_constantCoeff_zero ha), finsum_eq_single _ 0]
+  · simp
+  · intro d hd
+    simp [map_pow, ha, zero_pow hd]
 
 @[category test, AMS 11]
 theorem a_1 : a 1 = 1 := by
-  sorry
+  rw [a, hannaExp, coeff_subst_exp (by simp [hannaLog])]
+  simp [Finset.sum_range_succ, hannaLog]
 
 @[category test, AMS 11]
 theorem a_2 : a 2 = 2 := by
-  sorry
+  rw [a, hannaExp, coeff_subst_exp (by simp [hannaLog])]
+  simp [Finset.sum_range_succ, pow_succ, coeff_mul, Finset.Nat.antidiagonal_succ, hannaLog,
+    Finset.sum_Icc_succ_top]
+  norm_num
 
 @[category test, AMS 11]
 theorem a_3 : a 3 = 5 := by
-  sorry
+  rw [a, hannaExp, coeff_subst_exp (by simp [hannaLog])]
+  simp [Finset.sum_range_succ, pow_succ, coeff_mul, Finset.Nat.antidiagonal_succ, hannaLog,
+    Finset.sum_Icc_succ_top]
+  norm_num
 
 @[category test, AMS 11]
 theorem a_4 : a 4 = 29 := by
-  sorry
+  let L := hannaLog fun n k => ((n + k - 1).choose k : ℤ) ^ (n + k - 1)
+  have h0 : coeff 0 L = 0 := by simp [L, hannaLog]
+  have h1 : coeff 1 L = 1 := by simp [L, hannaLog]
+  have h2 : coeff 2 L = 3 / 2 := by simp [L, hannaLog, Finset.sum_Icc_succ_top]; norm_num
+  have h3 : coeff 3 L = 10 / 3 := by simp [L, hannaLog, Finset.sum_Icc_succ_top]; norm_num
+  have h4 : coeff 4 L = 95 / 4 := by simp [L, hannaLog, Finset.sum_Icc_succ_top]; norm_num
+  rw [a, hannaExp, coeff_subst_exp (by simpa [L] using h0)]
+  change ∑ d ∈ Finset.range 5, (d.factorial : ℚ)⁻¹ * coeff 4 (L ^ d) = 29
+  simp [Finset.sum_range_succ, pow_succ, coeff_mul, Finset.Nat.antidiagonal_succ,
+    h0, h1, h2, h3, h4]
+  norm_num
 
 /--
 "Conjecture: this sequence consists entirely of integers."

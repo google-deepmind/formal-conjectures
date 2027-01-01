@@ -146,7 +146,7 @@ theorem cohenLenstraWeight_three_zero_unit_bounds :
     | empty => simp
     | insert a s ha ih =>
       rw [Finset.sum_insert ha, Finset.prod_insert ha]
-      have hp1 : ∏ k ∈ s, (1 - g k) ≤ 1 := Finset.prod_le_one (fun k _ => h0 k)
+      have hp1 : ∏ k ∈ s, (1 - g k) ≤ 1 := Finset.prod_le_one₀ (fun k _ => h0 k)
         (fun k _ => sub_le_self 1 (by dsimp [g]; positivity))
       nlinarith [show 0 ≤ g a by dsimp [g]; positivity]
   have hbdd : BddBelow (Set.range fun s : Finset ℕ => ∏ k ∈ s, (1 - g k)) :=
@@ -155,7 +155,7 @@ theorem cohenLenstraWeight_three_zero_unit_bounds :
     classical dsimp only
     rw [← Finset.sdiff_union_of_subset hst, Finset.prod_union Finset.sdiff_disjoint]
     exact mul_le_of_le_one_left (Finset.prod_nonneg fun k _ => h0 k)
-      (Finset.prod_le_one (fun k _ => h0 k) fun k _ => sub_le_self 1 (by dsimp [g]; positivity))
+      (Finset.prod_le_one₀ (fun k _ => h0 k) fun k _ => sub_le_self 1 (by dsimp [g]; positivity))
   rw [hunit, (show HasProd (fun k => 1 - g k) _ from tendsto_atTop_ciInf hanti hbdd).tprod_eq]
   refine ⟨le_ciInf fun s => ?_, (ciInf_le hbdd {0}).trans (by norm_num [g])⟩
   have hg_sum := hasSum_geometric_of_lt_one (by norm_num : (0 : ℝ) ≤ 1 / 3) (by norm_num)

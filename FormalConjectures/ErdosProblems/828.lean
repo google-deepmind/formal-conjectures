@@ -51,7 +51,7 @@ some $a > 0$.
 @[category textbook, AMS 11, formal_proof using formal_conjectures at
 "https://github.com/XC0R/formal-conjectures/blob/d252395a9c80fc8eca30d9e5feb6e3b0bc7fc612/FormalConjectures/ErdosProblems/828.lean#L49"]
 theorem erdos_828.variants.phi_dvd_self_iff_pow2_pow3 {n : ℕ} :
-    φ n ∣ n ↔ n ≤ 1 ∨ ∃ᵉ (a > 0) (b), n = 2 ^ a * 3 ^ b := by
+    φ n ∣ n ↔ n ≤ 1 ∨ ∃ a > 0, ∃ b, n = 2 ^ a * 3 ^ b := by
   sorry
 
 end Erdos828

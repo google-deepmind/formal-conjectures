@@ -97,11 +97,17 @@ $$
 $$
 valid for any $k \ge 4$ with $\log_k N \ge k$ and any $r \ge 1$ with $\log_{2r} N \ge 1$. (In these bounds $\log_i n$ denotes the $i$-fold iterated logarithm.)
 
+Since `Real.log` is defined on all of $\mathbb{R}$, the condition $\log_k N \ge k$ is
+formalised together with $\log_i N \ge 1$ for all $i < k$; for the genuine iterated
+logarithm the latter follows from the former, and it ensures that every intermediate iterate
+is positive.
+
 [BlEr75] Bleicher, M. N. and Erdős, P., _The number of distinct subsums of $\sum_{1}^{N}\,1/i$_. Math. Comp. (1975), 29-42.
 [BlEr76b] Bleicher, Michael N. and Erdős, Paul, _Denominators of Egyptian fractions. II_. Illinois J. Math. (1976), 598-613.
 -/
 @[category research solved, AMS 11]
-theorem erdos_321.variants.lower (N k : ℕ) (hk : 4 ≤ k) (hkN : k ≤ log^[k] N) :
+theorem erdos_321.variants.lower (N k : ℕ) (hk : 4 ≤ k) (hpos : ∀ i < k, 1 ≤ log^[i] N)
+    (hkN : k ≤ log^[k] N) :
     N / log N * ∏ i ∈ Finset.Icc 3 k, (log^[i] N) ≤ R N := by
   sorry
 
