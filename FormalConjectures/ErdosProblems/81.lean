@@ -36,8 +36,18 @@ namespace Erdos81
 open SimpleGraph
 
 /-- Let $G$ be a chordal graph on $n$ vertices - that is, $G$ has no induced cycles of
-length greater than $3$. Can the edges of $G$ be partitioned into $n^2/6+O(n)$ many cliques? -/
-@[category research open, question, AMS 5]
+length greater than $3$. Can the edges of $G$ be partitioned into $n^2/6+O(n)$ many cliques?
+
+The answer is yes: in fact $\lfloor n(n+1)/6\rfloor$ cliques suffice for all sufficiently
+large $n$ (see [erdosproblems.com/81](https://www.erdosproblems.com/81)). The corollary gives
+the $n^2/6+Cn$ bound for every $n$, which is the statement below.
+
+The linked Lean 4 formalisation (`erdos81_of_inputs`) is conditional on Vizing's theorem, the
+Häggkvist–Janssen list-edge-colouring bound, and a packing-transfer interface that includes
+LP attainment; see
+[ExternalInputs.lean](https://github.com/N0zoM1z0/erdos-81/blob/cbde8a0a0563372b23b1b39a44180d2c0fb02f44/lean/Erdos81/ExternalInputs.lean).
+-/
+@[category research solved, question, AMS 5]
 theorem erdos_81 :
     ∃ C : ℝ, ∀ n : ℕ, ∀ G : SimpleGraph (Fin n), G.IsChordal →
       ∃ P : Finset (Finset (Fin n)), G.IsCliqueEdgePartition P ∧

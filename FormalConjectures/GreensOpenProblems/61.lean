@@ -20,9 +20,12 @@ public import FormalConjecturesUtil
 /-!
 # Ben Green's Open Problem 61
 
-*Reference:* [Ben Green's Open Problem 61](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#section.8 Problem 61)
+*Reference:* [Ben Green's Open Problem 61](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#section.8)
 
 This problem was originally considered by Erdős and Newman.
+[MathOverflow 473086](https://mathoverflow.net/questions/473086), asked by
+[*Curious*](https://mathoverflow.net/users/529553/curious), asks the same question for sets of
+integers, allowing negative elements.
 -/
 
 @[expose] public section
@@ -44,6 +47,18 @@ theorem green_61 :
       ∀ n : ℕ, n ≥ 1 → ∀ (A : Finset ℕ),
         (Finset.Icc 1 n).image (· ^ 2) ⊆ A + A →
           (n : ℝ) ^ (1 - f n) ≤ A.card := by
+  sorry
+
+/-- [MathOverflow 473086](https://mathoverflow.net/questions/473086):
+is it true that for every $\varepsilon > 0$, for all sufficiently large $n$, every finite
+set $A$ of integers such that $A + A$ contains $1^2, \ldots, n^2$ has more than
+$n^{1-\varepsilon}$ elements? -/
+@[category research open, question, AMS 5 11]
+theorem green_61.variants.integers :
+    ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      ∀ A : Finset ℤ,
+        (∀ k : ℕ, 1 ≤ k → k ≤ n → (k : ℤ) ^ 2 ∈ A + A) →
+          (n : ℝ) ^ (1 - ε) < (A.card : ℝ) := by
   sorry
 
 end Green61
