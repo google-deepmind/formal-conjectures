@@ -55,6 +55,44 @@ theorem conjecture21 :
       let PB := (B ×ˢ Finset.univ).filter fun p => 0 < G.dist p.1 p.2
       let avgB := (∑ p ∈ PB, (G.dist p.1 p.2 : ℝ)) / PB.card
       ⌈2 * avgB⌉ ≤ (G.largestInducedBipartiteSubgraphSize : ℤ) := by
-  sorry
+  intro h
+  -- A path with cliques on vertices 1–4 and 7–9.
+  let G := fromRel fun u v : Fin 10 =>
+    u.val + 1 = v.val ∨ (1 ≤ u ∧ v ≤ 4 ∧ u < v) ∨ (7 ≤ u ∧ u < v)
+  have hc : G.Connected := by decide +kernel
+  have hb : G.largestInducedBipartiteSubgraphSize ≤ 7 := by
+    apply csSup_le'
+    rintro _ ⟨s, ⟨c⟩, rfl⟩
+    -- Reserve two slots per clique, one for each color, and one per remaining vertex.
+    let slot (v : Fin 10) (i : Fin 2) : Fin 7 :=
+      if i = 0 then ![0, 1, 1, 1, 1, 3, 4, 5, 5, 5] v else ![0, 2, 2, 2, 2, 3, 4, 6, 6, 6] v
+    have sep : ∀ u v i j, slot u i = slot v j → u = v ∨ G.Adj u v ∧ i = j := by decide +kernel
+    have hi : Function.Injective (fun v : ↥s => slot v.val (c v)) := by
+      intro u v huv
+      rcases sep u.val v.val (c u) (c v) huv with he | ⟨ha, he⟩
+      · exact Subtype.ext he
+      · exact (c.valid ha he).elim
+    simpa using Fintype.card_le_of_injective _ hi
+  specialize h _ G hc
+  extract_lets B PB avgB at h
+  have hB : B = {0, 8, 9} := by
+    ext v
+    simp only [B, Finset.mem_filter, Finset.mem_univ, true_and, maxEccentricityVertices,
+      Set.mem_ofPred_eq, G.eccent_eq_computable hc, G.ediam_eq_computable hc, Nat.cast_inj]
+    revert v
+    decide +kernel
+  have havg : avgB = 95 / 27 := by
+    unfold avgB PB
+    rw [hB, ← Nat.cast_sum]
+    simp_rw [dist_eq_computable]
+    let P := (({0, 8, 9} : Finset (Fin 10)) ×ˢ Finset.univ).filter
+      (fun p => 0 < G.computable_dist p.1 p.2)
+    have hsum : ∑ p ∈ P, G.computable_dist p.1 p.2 = 95 := by decide +kernel
+    have hcard : P.card = 27 := by decide +kernel
+    rw [hsum, hcard]
+    norm_num
+  have hu := Int.ceil_le.mp (le_trans h (show (_ : ℤ) ≤ 7 by exact_mod_cast hb))
+  rw [havg] at hu
+  norm_num at hu
 
 end WrittenOnTheWallII.GraphConjecture21
