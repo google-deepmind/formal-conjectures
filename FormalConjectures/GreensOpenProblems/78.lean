@@ -63,7 +63,8 @@ simple Lie group of dimension at most $d$ and $A \subset G$ is compact with $0 <
 then $\mu_G(A^2) > (2 + \eta)\mu_G(A)$. We state the case $G = SO(3)$ (connected, compact,
 simple, of dimension $3$). For open sets it is superseded by `green_78`.
 -/
-@[category research solved, AMS 20 22 28]
+@[category research solved, AMS 20 22 28, formal_proof using lean4 at
+  "https://github.com/MelQiao/lean-proofs/blob/ea0ab1ec82973075f0a8ec7293263f004931c799/Green78Compact/Solution.lean#L67"]
 theorem green_78.variants.jing_tran (μ : Measure SO3)
     [IsProbabilityMeasure μ] [μ.IsMulLeftInvariant] :
     ∃ η : ℝ, 10 ^ (-12 : ℤ) ≤ η ∧ ∃ C : ℝ, 0 < C ∧ ∀ A : Set SO3, IsCompact A →
