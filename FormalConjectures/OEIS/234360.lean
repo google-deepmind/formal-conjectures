@@ -59,9 +59,20 @@ theorem a_5 : a 5 = 3 := by decide
 
 /--
 Conjecture (i): $a(n) > 0$ for all $n > 1$.
+
+Disproved: $a(4722) = 0$, that is, $(k + 1)^{\phi(4722 - k)} + k$ is composite for every
+$0 < k < 4722$. This refutation is proved in Lean, depending only on the standard axioms, at
+[`OeisA234360/Main.lean`](https://github.com/DevSingh05/oeis-a234360/blob/ef2af3d6014de0b5598e11057345de6cc2a947d3/OeisA234360/Main.lean).
+
+That $4722$ is the *least* counterexample is a separate claim and is **not** part of the
+Lean proof: for every $1 < n < 4722$ a prime witness $k$ (certifying $a(n) > 0$) is exhibited
+by the bounded primality computation [`scripts/minimality.py`](https://github.com/DevSingh05/oeis-a234360/blob/ef2af3d6014de0b5598e11057345de6cc2a947d3/scripts/minimality.py), each witness certified
+by deterministic Miller-Rabin to the first $13$ prime bases $(2, \dots, 41)$, rigorous below
+$\psi_{13} = 3317044064679887385961981$ (Sorenson-Webster,
+[arXiv:1509.00864](https://arxiv.org/abs/1509.00864), Theorem 1.1).
 -/
-@[category research open, AMS 11]
-theorem conjecture_1 (n : ℕ) (hn : 1 < n) : 0 < a n := by
+@[category research solved, AMS 11]
+theorem conjecture_1 : ¬ ∀ n : ℕ, 1 < n → 0 < a n := by
   sorry
 
 /--
@@ -82,19 +93,40 @@ theorem conjecture_2 :
 
 /--
 Conjecture (ii): If $n > 1$, then $k(k + 1)^{\phi(n - k)} + 1$ is prime for some $0 < k < n$.
+
+Disproved: for $n = 7588$ the number $k(k + 1)^{\phi(n - k)} + 1$ is composite for every
+$0 < k < n$. This refutation is proved in Lean, depending only on the standard axioms, at
+[`OeisA234360/Main.lean`](https://github.com/DevSingh05/oeis-a234360/blob/ef2af3d6014de0b5598e11057345de6cc2a947d3/OeisA234360/Main.lean).
+
+That $7588$ is the *least* counterexample is a separate claim and is **not** part of the
+Lean proof: for every $1 < n < 7588$ a prime witness $k$ (certifying the conjecture at $n$) is
+exhibited by the same bounded primality computation [`scripts/minimality.py`](https://github.com/DevSingh05/oeis-a234360/blob/ef2af3d6014de0b5598e11057345de6cc2a947d3/scripts/minimality.py), certified
+to the first $13$ prime bases as described for `conjecture_1`.
 -/
-@[category research open, AMS 11]
-theorem conjecture_3 (n : ℕ) (hn : 1 < n) :
-    ∃ k, 0 < k ∧ k < n ∧ Nat.Prime (k * (k + 1) ^ (n - k).totient + 1) := by
+@[category research solved, AMS 11]
+theorem conjecture_3 :
+    ¬ ∀ n : ℕ, 1 < n →
+      ∃ k, 0 < k ∧ k < n ∧ Nat.Prime (k * (k + 1) ^ (n - k).totient + 1) := by
   sorry
 
 /--
 Conjecture (ii): If $n > 3$, then $k(k + 1)^{\phi(n - k) / 2} - 1$ is prime for some $0 < k < n$.
+
+Disproved: for $n = 3998$ the number $k(k + 1)^{\phi(n - k) / 2} - 1$ is composite for every
+$0 < k < n - 2$, and for $k = n - 2, n - 1$ (where $\phi(n - k) = 1$) the right-hand side below is
+not a perfect square. This refutation is proved in Lean, depending only on the standard axioms, at
+[`OeisA234360/Main.lean`](https://github.com/DevSingh05/oeis-a234360/blob/ef2af3d6014de0b5598e11057345de6cc2a947d3/OeisA234360/Main.lean).
+
+That $3998$ is the *least* counterexample is a separate claim and is **not** part of the
+Lean proof: for every $3 < n < 3998$ a witness $k$ (certifying the conjecture at $n$) is
+exhibited by the same bounded primality computation [`scripts/minimality.py`](https://github.com/DevSingh05/oeis-a234360/blob/ef2af3d6014de0b5598e11057345de6cc2a947d3/scripts/minimality.py), certified
+to the first $13$ prime bases as described for `conjecture_1`.
 -/
-@[category research open, AMS 11]
-theorem conjecture_4 (n : ℕ) (hn : 3 < n) :
-    ∃ k, 0 < k ∧ k < n ∧
-      ∃ p : ℕ, p.Prime ∧ (p + 1) ^ 2 = k ^ 2 * (k + 1) ^ (n - k).totient := by
+@[category research solved, AMS 11]
+theorem conjecture_4 :
+    ¬ ∀ n : ℕ, 3 < n →
+      ∃ k, 0 < k ∧ k < n ∧
+        ∃ p : ℕ, p.Prime ∧ (p + 1) ^ 2 = k ^ 2 * (k + 1) ^ (n - k).totient := by
   sorry
 
 end OeisA234360
