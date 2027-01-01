@@ -32,6 +32,7 @@ asked by user [*Sil*](https://mathoverflow.net/users/136794/sil)
 @[expose] public section
 
 open scoped Polynomial
+open Polynomial
 namespace Mathoverflow339137
 
 /--
@@ -41,6 +42,14 @@ So `IsZeroOne P` means that every nonzero coefficient of `P` is equal to 1.
 Note that zero coefficients are not included in `P.coeffs`.
 -/
 def IsZeroOne (P : ℝ[X]) := P.coeffs ⊆ {1}
+
+/-- `P` is self-reciprocal: `P.reverse = P`, i.e. palindromic at its own degree. -/
+def IsPalindromic (P : ℝ[X]) : Prop := P.reverse = P
+
+/-- The geometric (arithmetic-progression-uniform) polynomial
+`geom d t = 1 + X^d + ⋯ + X^((t-1)·d)`; in particular `geom 1 k` is the all-ones
+polynomial `1 + X + ⋯ + X^(k-1)`. -/
+noncomputable def geom (d t : ℕ) : ℝ[X] := ∑ i ∈ Finset.range t, X ^ (d * i)
 
 /-- A polynomial is 0-1 exactly when every nonzero coefficient is `1`. -/
 @[category API, AMS 12]
@@ -138,6 +147,38 @@ shifting the support to $\mathbb{N}$, and appropriately scaling the coefficients
   "https://github.com/lefttosolve2/open-math-agents/blob/c74058345499a062db36b5cae304204e71fa674f/proofs/Mathoverflow339137.mathoverflow_339137_probabilistic.lean#L317"]
 theorem mathoverflow_339137_probabilistic :
     type_of% Mathoverflow339137.mathoverflow_339137 ↔ type_of% Green28.green_28 := by
+  sorry
+
+/--
+The palindromic case of Mathoverflow question 339137, settled by Luca Ghidelli in the
+discussion: if monic $P,Q\in\mathbb{R}[x]$ with nonnegative coefficients satisfy
+$R=P\cdot Q$ with $R$ palindromic (`R.reverse = R`) and with coefficients in $\{0,1\}$,
+then $P$ and $Q$ have coefficients in $\{0,1\}$. In the linked formal development the
+1937 Krasner–Ranulac theorem is derived from this result.
+-/
+@[category research solved, AMS 12, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000193"]
+theorem mathoverflow_339137_palindromic_factorization (P Q R : ℝ[X])
+    (hP : P.Monic) (hQ : Q.Monic)
+    (hPn : ∀ c ∈ P.coeffs, 0 ≤ c) (hQn : ∀ c ∈ Q.coeffs, 0 ≤ c)
+    (hR : R = P * Q) (hR01 : IsZeroOne R) (hRpal : IsPalindromic R) :
+    IsZeroOne P ∧ IsZeroOne Q := by
+  sorry
+
+/--
+The theorem of Marc Krasner and B. Ranulac (*C. R. Acad. Sci. Paris* 204 (1937)
+397–399): if monic $P,Q\in\mathbb{R}[x]$ with nonnegative coefficients satisfy
+$P\cdot Q=1+X+\dots+X^{k-1}$, then $P$ and $Q$ have coefficients in $\{0,1\}$.
+In the linked formal development it is a corollary of
+`mathoverflow_339137_palindromic_factorization`.
+-/
+@[category research solved, AMS 12, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000193"]
+theorem mathoverflow_339137_krasner_ranulac (k : ℕ) (hk1 : 1 ≤ k) (P Q : ℝ[X])
+    (hP : P.Monic) (hQ : Q.Monic)
+    (hPn : ∀ c ∈ P.coeffs, 0 ≤ c) (hQn : ∀ c ∈ Q.coeffs, 0 ≤ c)
+    (hPQ : P * Q = geom 1 k) :
+    IsZeroOne P ∧ IsZeroOne Q := by
   sorry
 
 end Mathoverflow339137
