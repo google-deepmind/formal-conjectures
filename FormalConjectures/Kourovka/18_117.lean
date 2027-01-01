@@ -59,7 +59,8 @@ Every element of the alternating group $A_n$ with $n \ge 5$ is a commutator of t
 coprime orders [Sh15, Theorem 3.1]. The paper proves more: one element has odd order and the
 other has order dividing $4$.
 -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000112"]
 theorem kourovka_18_117.variants.alternating (n : ℕ) (hn : 5 ≤ n) :
     ∀ g : alternatingGroup (Fin n), ∃ x y : alternatingGroup (Fin n),
       g = ⁅x, y⁆ ∧ Nat.Coprime (orderOf x) (orderOf y) := by

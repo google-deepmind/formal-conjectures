@@ -103,7 +103,8 @@ def omegaSuperlinear (ω : Nat.Primes → ℤ) : Prop :=
 Eisenstein's theorem (1852): an algebraic power series over $\mathbb{Q}[z]$ has bounded
 denominators, i.e., there exists $N$ such that all coefficients lie in $\mathbb{Z}[1/N]$.
 -/
-@[category research solved, AMS 12 13]
+@[category research solved, AMS 12 13, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000113"]
 theorem lam_litt.variants.eisenstein (f : PowerSeries ℚ) (hAlg : IsAlgebraic (Polynomial ℚ) f) :
     ∃ N : ℕ, IsCoeffIntegralAdjointInvNat f N := by
   sorry

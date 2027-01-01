@@ -79,6 +79,53 @@ It is a classical fact that $\limsup_{n\to \infty}\omega(n)\frac{\log\log n}{\lo
 @[category research solved, AMS 11]
 theorem erdos_890.variants.omega_limsup :
     limsup (fun n ↦ (ω n : EReal) * (log (log n) / log n)) atTop = 1 := by
-  sorry
+  simp only [ArithmeticFunction.cardDistinctFactors_eq_card_primeFactors,
+    ← EReal.coe_natCast, ← EReal.coe_div, ← EReal.coe_mul]
+  have ht := tendsto_natCast_atTop_atTop (R := ℝ)
+  apply le_antisymm
+  · have h := Chebyshev.isLittleO_primeCounting_mul_log_sub_theta.tendsto_div_nhds_zero
+    have H := (h.comp (tendsto_log_atTop.comp ht)).const_add 1
+    rw [add_zero] at H
+    refine le_trans (limsup_le_limsup ?_) (EReal.tendsto_coe.mpr H).limsup_eq.le
+    filter_upwards [eventually_gt_atTop 1] with n hn
+    have hx := log_pos (show 1 < (n : ℝ) by exact_mod_cast hn)
+    let x := log n
+    have hp (p) (h : p ∈ n.primeFactors) : 0 < (p : ℝ) :=
+      Nat.cast_pos.mpr (Nat.pos_of_mem_primeFactors h)
+    have hsum : ∑ p ∈ n.primeFactors, log p ≤ x := by
+      rw [← log_prod (fun p h ↦ (hp p h).ne')]
+      apply log_le_log (prod_pos hp)
+      rw [← Nat.cast_prod]
+      exact_mod_cast Nat.le_of_dvd (by omega : 0 < n) n.prod_primeFactors_dvd
+    have hd : ∑ p ∈ n.primeFactors, (log x - log p) ≤
+        ∑ p ∈ Nat.primesLE ⌊x⌋₊, (log x - log p) := by
+      refine le_trans (sum_le_sum_of_subset_of_nonpos inter_subset_left ?_)
+        (sum_le_sum_of_subset_of_nonneg inter_subset_right ?_)
+      · intro p h hp'
+        apply sub_nonpos.mpr
+        exact log_le_log hx (le_of_not_ge fun he ↦ hp' (mem_inter.mpr
+          ⟨h, Nat.mem_primesLE.mpr ⟨Nat.le_floor he, Nat.prime_of_mem_primeFactors h⟩⟩))
+      · intro p h _
+        obtain ⟨hle, hpr⟩ := Nat.mem_primesLE.mp h
+        exact sub_nonneg.mpr (log_le_log (by exact_mod_cast hpr.pos)
+          ((Nat.le_floor_iff hx.le).mp hle))
+    simp only [sum_sub_distrib, sum_const, nsmul_eq_mul, Nat.primesLE_card_eq_primeCounting,
+      ← Chebyshev.theta_eq_sum_primesLE] at hd
+    simp only [EReal.coe_le_coe_iff, Function.comp_apply, id_eq, ← mul_div_assoc]
+    rw [div_le_iff₀ hx, add_mul, div_mul_cancel₀ _ hx.ne']
+    dsimp [x] at hd hsum
+    linarith only [hd, hsum]
+  · have hp : Tendsto primorial atTop atTop :=
+      tendsto_atTop_mono (fun _ ↦ le_primorial_self) tendsto_id
+    refine le_trans ?_ hp.limsup_comp_le_limsup
+    have h := Nat.isEquivalent_log_primorial_id
+    have h' := (Nat.isEquivalent_primeCounting.comp_tendsto ht).trans
+      (h.div (h.log ht)).symm
+    rw [Asymptotics.isEquivalent_iff_tendsto_one] at h'
+    swap
+    · filter_upwards [(h.symm.tendsto_atTop ht).eventually (eventually_gt_atTop 1)] with n hn
+      exact div_ne_zero (zero_lt_one.trans hn).ne' (log_pos hn).ne'
+    simpa [Function.comp_def, primeFactors_primorial, div_div_eq_mul_div,
+      mul_div_assoc] using (EReal.tendsto_coe.mpr h').limsup_eq.ge
 
 end Erdos890

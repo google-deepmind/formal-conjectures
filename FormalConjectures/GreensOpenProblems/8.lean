@@ -113,6 +113,51 @@ theorem green_8.variants.behrend_lower :
     ∃ C > (0 : ℝ), ∀ M : ℕ, ∃ N ≥ max M 2, ∃ A ⊆ Finset.Icc 1 N,
       schurCount A ≤ N ∧
         (N : ℝ) * Real.exp (-C * Real.sqrt (Real.log (N : ℝ))) ≤ (minDeletions A : ℝ) := by
-  sorry
+  refine ⟨11, by norm_num, fun M ↦ ?_⟩
+  let n := M + 3
+  obtain ⟨S, hS, hcard, hfree⟩ := rothNumberNat_spec n
+  let A := S.biUnion fun i ↦ {4 * i + 1, 8 * i + 2}
+  have mem {x} : x ∈ A ↔ ∃ i ∈ S, x = 4 * i + 1 ∨ x = 8 * i + 2 := by simp [A]
+  have hA : A ⊆ Finset.Icc 1 (8 * n) := by
+    intro x hx
+    obtain ⟨i, hi, he⟩ := mem.mp hx
+    have := Finset.mem_range.mp (hS hi)
+    rw [Finset.mem_Icc]; omega
+  refine ⟨8 * n, by omega, A, hA, ?_, ?_⟩
+  · have hsize : A.diag.card ≤ 8 * n := by simpa using Finset.card_le_card hA
+    apply le_trans (Finset.card_le_card ?_) hsize
+    rintro ⟨x, y⟩ hp
+    obtain ⟨hx, hy⟩ := Finset.mem_product.mp (Finset.mem_filter.mp hp).1
+    refine Finset.mem_diag.mpr ⟨hx, ?_⟩
+    obtain ⟨i, hi, hx⟩ := mem.mp hx
+    obtain ⟨j, hj, hy⟩ := mem.mp hy
+    obtain ⟨k, hk, hz⟩ := mem.mp (Finset.mem_filter.mp hp).2
+    have := threeAPFree_iff_eq_right.mp hfree hi hk hj (by omega)
+    omega
+  have hn : (3 : ℝ) ≤ n := by exact_mod_cast (show 3 ≤ n by omega)
+  have hlog := Real.log_le_log (by linarith : (0 : ℝ) < n) (show (n : ℝ) ≤ n * 8 by linarith)
+  have hs := Real.one_le_sqrt.mpr ((Real.le_log_iff_exp_le (by linarith : (0 : ℝ) < n)).mpr
+    (Real.exp_one_lt_three.le.trans hn))
+  refine le_trans ?_ ((Behrend.roth_lower_bound (N := n)).trans ?_)
+  · push_cast
+    rw [mul_comm (8 : ℝ) _, mul_assoc, ← Real.exp_log (by norm_num : (0 : ℝ) < 8), ← Real.exp_add]
+    rw [Real.exp_log (by norm_num : (0 : ℝ) < 8)]
+    gcongr
+    linarith [Real.sqrt_le_sqrt hlog, Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 8)]
+  rw [← hcard, minDeletions, Nat.cast_le]
+  obtain ⟨B, hB, he⟩ := Finset.exists_mem_eq_sup (A.powerset.filter fun B ↦ schurCount B = 0)
+    ⟨∅, Finset.mem_filter.mpr ⟨Finset.empty_mem_powerset _, rfl⟩⟩ Finset.card
+  rw [Finset.mem_filter, Finset.mem_powerset, schurCount_eq_zero_iff, isSumFree_iff] at hB
+  rw [he, ← Finset.card_sdiff_of_subset hB.1]
+  refine Finset.card_le_card_of_injOn (fun i ↦ if 4 * i + 1 ∈ B then 8 * i + 2 else 4 * i + 1)
+    ?_ (fun i _ j _ hij ↦ by grind)
+  intro i hi
+  dsimp only
+  split
+  next h =>
+    refine Finset.mem_sdiff.mpr ⟨mem.mpr ⟨i, hi, .inr rfl⟩, ?_⟩
+    rw [show 8 * i + 2 = 4 * i + 1 + (4 * i + 1) by omega]
+    exact hB.2 _ h _ h
+  · exact Finset.mem_sdiff.mpr ⟨mem.mpr ⟨i, hi, .inl rfl⟩, by assumption⟩
 
 end Green8
