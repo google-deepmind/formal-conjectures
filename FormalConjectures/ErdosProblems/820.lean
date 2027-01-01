@@ -157,8 +157,12 @@ for all large enough $n$?
 
 We read "similar" as an upper bound of the same shape, with its own constant $c$, which need
 not be the same as in `Erdos820.erdos_820.variants.log_log_exponent`.
+
+The answer is yes, with $c = \log 2$.
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000072&version=1"]
 theorem erdos_820.variants.two_pow_upper :
     ∃ c > (0 : ℝ), ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       (K n : ℝ) < Real.exp ((n : ℝ) ^ ((c + ε) / Real.log (Real.log (n : ℝ)))) := by
