@@ -27,16 +27,12 @@ $A^C \cong B^C$ implies $A \cong B$.
 
 *References:*
 - [mathoverflow/497841](https://mathoverflow.net/questions/497841), asked by user 
-  [*user21820*](https://mathoverflow.net/users/21820/user21820).
+  [*Tri*](https://mathoverflow.net/users/51389/tri).
 -/
 
 @[expose] public section
 
 namespace Mathoverflow497841
-
-/-- The poset of monotone functions from `X` to `E` with the pointwise partial order. -/
-abbrev Exp (E X : Type*) [PartialOrder E] [PartialOrder X] : Type _ :=
-  { f : X → E // Monotone f }
 
 /-- 
 If $A, B$, and $C$ are bounded posets and every totally-ordered subset of $C$ is finite,
@@ -48,7 +44,7 @@ theorem mathoverflow_497841 :
       [PartialOrder B] [OrderBot B] [OrderTop B]
       [PartialOrder C] [OrderBot C] [OrderTop C],
       (∀ s : Set C, IsChain (· ≤ ·) s → s.Finite) →
-      Nonempty (Exp A C ≃o Exp B C) →
+      Nonempty ((C →o A) ≃o (C →o B)) →
       Nonempty (A ≃o B) := by
   sorry
 
