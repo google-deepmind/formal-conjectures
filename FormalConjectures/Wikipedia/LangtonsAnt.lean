@@ -169,7 +169,8 @@ theorem step_bijective : Function.Bijective step := by
 
 /-- **Unboundedness (Bunimovich–Troubetzkoy).** From any initial configuration (finite or
 infinite), Langton's ant visits cells arbitrarily far from the origin ([BuTr92]). -/
-@[category textbook, AMS 37 68]
+@[category textbook, AMS 37 68, formal_proof using lean4 at
+  "https://github.com/KAI-YUE/langtons-ant-unbounded/blob/b37852cddb3915e9d1c8052f9643fcd0b45328ee/LangtonsAntUnbounded.lean#L33"]
 theorem trajectory_unbounded (init : State) (B : ℕ) :
     ∃ t : ℕ, B < (run init t).pos.1.natAbs + (run init t).pos.2.natAbs := by
   sorry
