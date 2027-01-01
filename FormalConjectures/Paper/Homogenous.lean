@@ -146,11 +146,17 @@ instance SecondCountableTopology.toMonolithicSpace (X : Type*) [TopologicalSpace
 Is it true that every nonempty monolithic compact hausdorff space contains a point with a
 first countable neighborhood basis?
 
+The answer is no. Left to Solve has a
+[Lean proof](https://github.com/lefttosolve2/open-math-agents/blob/8bd6caa301f3abf2c2e19b0ae6e9a8a634ddd986/proofs/Homogeneous.monolithicSpace_exists_nhds_generated_countable.lean#L471)
+of the negation, by shakayami with Claude. The counterexample is the space of downward closed
+chains in the tree of sequences $\alpha + 1 \to \omega_1$ with $\alpha < \omega_1$, a closed
+subspace of a Cantor cube.
+
 Note: `Nonempty X` is required since the conclusion asserts the existence of a point.
 -/
-@[category research open, question, AMS 54]
+@[category research solved, question, AMS 54]
 theorem monolithicSpace_exists_nhds_generated_countable :
-    ∀ (X : Type) (_ : TopologicalSpace X), T2Space X → CompactSpace X →
+    ¬ ∀ (X : Type) (_ : TopologicalSpace X), T2Space X → CompactSpace X →
       Nonempty X → MonolithicSpace X → ∃ x : X, (𝓝 x).IsCountablyGenerated := by
   sorry
 
