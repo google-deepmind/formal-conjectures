@@ -20,6 +20,14 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 212
 
+## Negative answer via strong Bombieri–Lang
+
+[Xiru An's Lean proof](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000131&version=1)
+rules out a dense subset of the complex plane with all pairwise distances rational.
+Six points of a hypothetical set determine a double cover of a product of projective
+lines. The proof establishes that the surface is of general type and applies
+[OpenAI's strong Bombieri–Lang theorem](https://github.com/openai/math).
+
 *Reference:* [erdosproblems.com/212](https://www.erdosproblems.com/212)
 -/
 
