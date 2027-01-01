@@ -35,7 +35,7 @@ Are there infinitely many primes of the form $x^4 + y^4$ for $x, y \in \mathbb{Q
 -/
 @[category research open, question, AMS 11]
 theorem mathoverflow_513347 :
-  Set.Infinite {p : ℕ | Nat.Prime p ∧ ∃ x y : ℚ, (p : ℚ) = x ^ 4 + y ^ 4 } := by
+  Set.Infinite {p : ℕ | p.Prime ∧ ∃ x y : ℚ, (p : ℚ) = x ^ 4 + y ^ 4 } := by
   sorry
 
 end Mathoverflow513347
