@@ -171,15 +171,25 @@ theorem isAccumulationPoint_three_halves_pow_infinite :
     {x | IsAccumulationPoint x (fun n => Int.fract <| (3 / 2 : ℝ)^n)}.Infinite := by
   sorry
 
-def isAccumulationPoint_three_halves_pow.answer : ℝ := sorry
+/-- A computable sequence of numerators $a_n \in \mathbb{N}$ whose dyadic rationals
+$a_n / 2^n$ approximate an accumulation point of $((3/2)^n) \bmod 1$ within $2^{-n}$. -/
+def isAccumulationPoint_three_halves_pow.answer : ℕ → ℕ := sorry
 
-/--
-Find an accumulation point of the sequence `(3/2)^n` modulo `1`.
--/
+/-- Find an explicit (computable) accumulation point of the sequence $(3/2)^n$ modulo $1$.
+
+While an accumulation point exists non-constructively by compactness of $[0, 1]$ (see
+`isAccumulationPoint_three_halves_pow_exists`) and in fact there are infinitely many
+(Pisot 1938, Vijayaraghavan 1940), no explicit real number is known to be an accumulation
+point. Requiring a computable sequence of dyadic approximations $a_n / 2^n$ with error at
+most $2^{-n}$ captures exhibiting an explicit real number in $[0, 1]$ and rules out
+non-constructive witnesses via `Classical.choose`. -/
 @[category research open, question value, AMS 11]
 theorem isAccumulationPoint_three_halves_pow :
-    IsAccumulationPoint isAccumulationPoint_three_halves_pow.answer
-      (fun n => Int.fract <| (3 / 2 : ℝ)^n) := by
+    Computable isAccumulationPoint_three_halves_pow.answer ∧
+      ∃ x : ℝ,
+        (∀ n : ℕ, |x - (isAccumulationPoint_three_halves_pow.answer n : ℝ) / 2 ^ n| ≤
+          1 / (2 : ℝ) ^ n) ∧
+        IsAccumulationPoint x (fun n => Int.fract <| (3 / 2 : ℝ)^n) := by
   sorry
 
 /-- The values of `(3/2)^n` modulo `1` are pairwise distinct: if `(3/2)^n - (3/2)^m` were an
