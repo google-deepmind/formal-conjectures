@@ -51,6 +51,7 @@ def ShiuTheorem : Prop := ∀ (k a q : ℕ), 1 ≤ k → 1 ≤ q → a.gcd q = 1
     { m : ℕ | ∀ p ∈ (Finset.Ico m (m + k)).image (Nat.nth Nat.Prime), p ≡ a [MOD q]}.Infinite
 
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Shiu's theorem**: for any $k \geq 1$ and $(a, q) = 1$ there exist infinitely many $k$-tuples of consecutive primes
 $p_m, \dots, p_{m + k - 1}$ all of which are congruent to $a$ modulo $q$.
@@ -60,7 +61,8 @@ This is stated ahead of `erdos_427` because the formal proof linked there assume
 
 [Sh00] Shiu, D. K. L., _Strings of congruent primes_. J. London Math. Soc. (2) (2000), 359-373.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos427_Shiu_PaperLib/Bridge_Erdos427_Shiu.lean#L29"]
 theorem erdos_427.variants.shiu : ShiuTheorem := by
   sorry
 
