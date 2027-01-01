@@ -53,4 +53,20 @@ theorem k4_free_balanced_bipartition (ε : ℝ) (hε : 0 < ε) :
         (innerEdges G Aᶜ : ℝ) ≤ (425 / 6498 + ε) * n ^ 2 := by
   sorry
 
+/--
+Every sufficiently large $K_4$-free graph on $n$ vertices has a balanced bipartition
+in which each part contains strictly fewer than $(671 / 10000)n^2$ edges.
+The [Lean proof archive](https://doi.org/10.5281/zenodo.25446410) certifies an asymptotic
+coefficient strictly below $671 / 10000$.
+See the [concept DOI](https://doi.org/10.5281/zenodo.25416057) and the
+[v0.5.0 release](https://github.com/shaivsaga/formal-math-shelf/releases/tag/v0.5.0).
+-/
+@[category research solved, AMS 5]
+theorem k4_free_balanced_bipartition.variants.below_0671 :
+    ∃ N : ℕ, ∀ n ≥ N, ∀ G : SimpleGraph (Fin n), G.CliqueFree 4 →
+      ∃ A : Finset (Fin n), |(A.card : ℤ) - (Aᶜ.card : ℤ)| ≤ 1 ∧
+        (innerEdges G A : ℝ) < (671 / 10000 : ℝ) * n ^ 2 ∧
+        (innerEdges G Aᶜ : ℝ) < (671 / 10000 : ℝ) * n ^ 2 := by
+  sorry
+
 end Arxiv.«2611.07082»
