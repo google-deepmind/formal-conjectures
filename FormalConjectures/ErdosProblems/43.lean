@@ -62,9 +62,10 @@ for some constant $c>0$?
 
 The answer is no; the Erdős Problems page records a negative answer due to Barreto.
 -/
-@[category research solved, question, AMS 5 11]
+@[category research solved, question, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000071"]
 theorem erdos_43.parts.ii :
-    ¬ ∃ᵉ (c > 0), ∃ o : ℕ → ℝ, o =o[Filter.atTop] (1 : ℕ → ℝ) ∧
+    ¬ ∃ c > 0, ∃ o : ℕ → ℝ, o =o[Filter.atTop] (1 : ℕ → ℝ) ∧
     ∀ᶠ N in Filter.atTop, ∀ (A B : Finset ℕ),
       A ⊆ Finset.Icc 1 N →
       B ⊆ Finset.Icc 1 N →

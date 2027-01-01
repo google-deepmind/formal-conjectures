@@ -59,9 +59,10 @@ ideal of pure powers `MvPolynomial.purePowersIdeal` are defined in
   Amer. Math. Soc. 33 (1996), 295-324.
   [PDF](https://www.ams.org/journals/bull/1996-33-03/S0273-0979-96-00666-0/S0273-0979-96-00666-0.pdf)
 - [CS18] G. Caviglia, A. Sammartano, *On the Lex-plus-powers conjecture*, Adv. Math. 340 (2018),
-  1148-1163. [arXiv:1802.03035](https://arxiv.org/abs/1802.03035), Conjecture 1.1.
+  284-299. [arXiv:1802.03035](https://arxiv.org/abs/1802.03035), Conjecture 1.1.
 - [CDS20] G. Caviglia, A. De Stefani, *The Eisenbud-Green-Harris conjecture for fast-growing
-  degree sequences*, Trans. Amer. Math. Soc. 375 (2022), 2777-2792.
+  degree sequences*, Ann. Sc. Norm. Super. Pisa Cl. Sci., 1753-1762 (published online 2024),
+  [doi:10.2422/2036-2145.202203_025](https://doi.org/10.2422/2036-2145.202203_025).
   [arXiv:2007.15467](https://arxiv.org/abs/2007.15467), Definition 2.1, Conjecture 2.3 and
   Theorem A. The statement formalised below is Conjecture 2.3.
 - [CM08] G. Caviglia, D. Maclagan, *Some cases of the Eisenbud-Green-Harris conjecture*, Math.
@@ -71,6 +72,9 @@ ideal of pure powers `MvPolynomial.purePowersIdeal` are defined in
 - [FR12] C. A. Francisco, B. P. Richert, *Lex-plus-powers ideals*, in Syzygies and Hilbert
   functions, Lect. Notes Pure Appl. Math. 254, 113-144.
   [PDF](https://math.okstate.edu/people/chris/lpp-updated-final.pdf)
+- [OAI26] OpenAI, *Commuting Division-Coefficient Forms and the Artinian Eisenbud-Green-Harris
+  Conjecture*, OpenAI Math Release preprint (2026).
+  https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Commuting-Division-Coefficient-Forms-and-the-Artinian-Eisenbud-Green-Harris-Conjecture-September-23-2026/paper.pdf
 -/
 
 @[expose] public section
@@ -87,6 +91,12 @@ variable {n : ℕ} {k : Type*} [Field k]
 **The Eisenbud-Green-Harris conjecture.** Let $I \subseteq k[x_1, \dots, x_n]$ be a homogeneous
 ideal containing a regular sequence of forms of degrees $d_1 \le \dots \le d_c$. Then there is a
 lex ideal $L$ such that $I$ has the same Hilbert function as $L + (x_1^{d_1}, \dots, x_c^{d_c})$.
+
+The statement below allows an arbitrary field and degrees $d_i \ge 0$. A preprint of September
+2026 [OAI26, Corollary 1.3] claims the conjecture over every characteristic-zero field for a
+regular sequence of any positive length whose degrees are all at least two. That preprint is not
+refereed and carries no formal proof, so this statement stays `research open`. The claimed case
+does not cover positive characteristic, nor degrees below two.
 -/
 @[category research open, AMS 13]
 theorem eisenbud_green_harris {c : ℕ} (hc : c ≤ n) (d : Fin c → ℕ) (hd : Monotone d)
@@ -104,7 +114,8 @@ theorem eisenbud_green_harris {c : ℕ} (hc : c ≤ n) (d : Fin c → ℕ) (hd :
 This is the case $c = 0$ of `eisenbud_green_harris`, where the ideal of pure powers is zero
 (`MvPolynomial.purePowersIdeal_zero`).
 -/
-@[category research solved, AMS 13]
+@[category research solved, AMS 13, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000157"]
 theorem eisenbud_green_harris.variants.macaulay (I : Ideal (MvPolynomial (Fin n) k))
     (hI : I.IsHomogeneous (homogeneousSubmodule (Fin n) k)) :
     ∃ L : Ideal (MvPolynomial (Fin n) k), IsLexIdeal L ∧
@@ -115,7 +126,8 @@ theorem eisenbud_green_harris.variants.macaulay (I : Ideal (MvPolynomial (Fin n)
 **The Clements-Lindström theorem** [CL69]: the conjecture holds for an ideal that already
 contains the pure powers $x_1^{d_1}, \dots, x_c^{d_c}$.
 -/
-@[category research solved, AMS 13]
+@[category research solved, AMS 13, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000175"]
 theorem eisenbud_green_harris.variants.clements_lindstrom {c : ℕ} (hc : c ≤ n) (d : Fin c → ℕ)
     (hd : Monotone d) (I : Ideal (MvPolynomial (Fin n) k))
     (hI : I.IsHomogeneous (homogeneousSubmodule (Fin n) k)) (hIp : purePowersIdeal hc d ≤ I) :

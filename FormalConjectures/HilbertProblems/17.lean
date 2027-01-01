@@ -108,6 +108,18 @@ theorem Hilbert17thProblemHomogenousPoly_zero_right (n : ℕ) :
   simpa using hfd
 
 /--
+A nonnegative homogeneous quadratic over the reals is a sum of polynomial squares.
+
+The [Lean proof at the pinned revision](https://github.com/AItoBit/formal-conjectures/blob/abd0ef9bd15853380491bc1ec2621ab232a8c070/FormalConjectures/HilbertProblems/17.lean#L186)
+uses a symmetric matrix representation and a Gram factorization of its positive semidefinite
+matrix.
+-/
+@[category textbook, AMS 12]
+theorem Hilbert17thProblemHomogenousPoly_degree_two (n : ℕ) :
+    Hilbert17thProblemHomogenousPoly n 1 := by
+  sorry
+
+/--
 Hilbert's 17th problem for homogeneous polynomials: characterization of dimensions and degrees
 where non-negative polynomials are sums of squares of polynomials.
 -/

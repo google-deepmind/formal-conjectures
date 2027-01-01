@@ -73,7 +73,8 @@ open scoped Classical in
 /--
 Erdős and Gallai [EGP66] proved that $O(n \log n)$ many cycles and edges suffices.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem erdos_184.variants.n_log_n :
     ∃ f : ℕ → ℝ,
       (f =O[atTop] fun n : ℕ ↦ (n : ℝ) * Real.log (n : ℝ)) ∧

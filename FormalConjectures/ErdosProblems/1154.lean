@@ -63,7 +63,8 @@ theorem erdos_1154.parts.ii :
 For every $\alpha \in [0, 1]$, there exists an additive group in $\mathbb{R}$ with Hausdorff
 dimension $\alpha$. This is proved in [ErVo66].
 -/
-@[category research solved, AMS 28]
+@[category research solved, AMS 28, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000005"]
 theorem erdos_1154.variants.group {a : ℝ≥0∞} (ha : a ∈ Icc 0 1) :
     ∃ R : AddSubgroup ℝ, dimH (R : Set ℝ) = a := by
   sorry
@@ -82,7 +83,8 @@ theorem erdos_1154.variants.analytic_ring {R : Subring ℝ} (hR : AnalyticSet (R
 Assume the continuum hypothesis, then for every $\alpha \in [0, 1]$, there exists a field in
 $\mathbb{R}$ with Hausdorff dimension $\alpha$. This is proved in [Ma16b].
 -/
-@[category research solved, AMS 28]
+@[category research solved, AMS 28, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000005"]
 theorem erdos_1154.variants.continuumHypothesis_field {a : ℝ≥0∞} (ha : a ∈ Icc 0 1)
     [Fact (ℵ₁ = 𝔠)] :
     ∃ R : Subfield ℝ, dimH (R : Set ℝ) = a := by

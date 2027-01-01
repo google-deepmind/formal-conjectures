@@ -160,7 +160,7 @@ theorem Reachable.complexity_eq {m n : ℕ} (h : Reachable m n)
 @[category test, AMS 11]
 theorem Reachable.complexity {n : ℕ} (hn : 0 < n) : Reachable n (complexity n) := by
   unfold Mathoverflow75792.complexity
-  rw [dif_neg (ne_of_gt hn)]
+  rw [dite_eq_right (ne_of_gt hn)]
   exact Nat.find_spec _
 
 @[category test, AMS 11]
@@ -209,7 +209,8 @@ theorem complexity_five_pow : ¬ ∀ n : ℕ, 0 < n → complexity (5 ^ n) = 5 *
 
 Reference: https://arxiv.org/abs/1207.4841
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000154"]
 theorem complexity_three_pow : ∀ n : ℕ, 0 < n → complexity (3 ^ n) = 3 * n := by
   sorry
 

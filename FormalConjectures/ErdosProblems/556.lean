@@ -86,7 +86,9 @@ theorem erdos_556.variants.luczak_asymptotic_even :
 For odd $n$ the bound $4n - 3$ is best possible: the $3$-colour Ramsey number is at least
 $4n - 3$, so equality holds whenever the conjectured upper bound does.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000055"]
 theorem erdos_556.variants.odd_lower_bound (n : ℕ) (hn : 3 ≤ n) (hodd : Odd n) :
     4 * n - 3 ≤ multicolourRamsey (cycleGraph n) 3 := by
   sorry

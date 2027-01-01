@@ -19,7 +19,10 @@ public import FormalConjecturesUtil
 
 /-! # Erdős Problem 349
 
-*Reference:* [erdosproblems.com/349](https://www.erdosproblems.com/349)
+*References:*
+- [erdosproblems.com/349](https://www.erdosproblems.com/349)
+- [Ge26] Geneson, J., *Deletion thresholds and exponential examples for complete sequences*.
+  [arXiv:2609.25107](https://arxiv.org/abs/2609.25107) (2026).
 -/
 
 @[expose] public section
@@ -48,12 +51,15 @@ theorem erdos_349 :
   sorry
 
 /--
-It seems likely that the sequence is complete for all
-for all $t>0$ and all $1 < \alpha < \frac{1+\sqrt{5}}{2}$.
+Graham suggested that the sequence is complete for all $t>0$ and all
+$1 < \alpha < \frac{1+\sqrt{5}}{2}$. Geneson [Ge26, Theorem 9] disproved this: for the Salem number
+$\alpha$ with minimal polynomial $x^{18} - x^{12} - x^{11} - x^{10} - x^9 - x^8 - x^7 - x^6 + 1$,
+which satisfies $6/5 < \alpha < 13/10$, there are arbitrarily large $t > 0$ such that
+$\lfloor t\alpha^n\rfloor$ is even for every $n \geq 0$, so no odd integer is a sum of terms.
 -/
-@[category research open, AMS 11]
-theorem complete_for_alpha_in_Ioo_one_to_goldenRatio (t α : ℝ) (ht : 0 < t)
-    (hα : α ∈ Set.Ioo 1 ((1 + √5) / 2)) : IsGoodPair t α := by
+@[category research solved, AMS 11]
+theorem complete_for_alpha_in_Ioo_one_to_goldenRatio :
+    ¬ ∀ t α : ℝ, 0 < t → α ∈ Set.Ioo 1 ((1 + √5) / 2) → IsGoodPair t α := by
   sorry
 
 /--
@@ -169,9 +175,9 @@ theorem integer_isGoodPair_iff (t α : ℤ) (ht : 1 ≤ t) (hα : 1 ≤ α) :
   sorry
 
 set_option linter.style.formal_proof_palomar false in
-/-- **The pair $(3/2, 2)$ is NOT good.** The negative companion of `dyadic_two_isGoodPair`:
-while every dyadic coefficient $1/2^k$ gives a good pair at $\alpha = 2$, the non-dyadic rational
-$t = 3/2$ does not. The sequence $\lfloor (3/2)\cdot 2^n\rfloor = 1, 3, 6, 12, 24, \ldots$ is not
+/-- The dyadic rational $3/2$ lies outside the family $1/2^k$ of good coefficients at
+$\alpha = 2$. The pair $(3/2, 2)$ is not good. The sequence
+$\lfloor (3/2)\cdot 2^n\rfloor = 1, 3, 6, 12, 24, \ldots$ is not
 additively complete because every term but the first $\lfloor 3/2\rfloor = 1$ is a multiple of
 $3$ (namely $\lfloor (3/2)\cdot 2^{n+1}\rfloor = 3\cdot 2^n$), so every subset sum is
 $\equiv 0$ or $1 \pmod 3$; the infinitely many integers $\equiv 2 \pmod 3$ are never reached.

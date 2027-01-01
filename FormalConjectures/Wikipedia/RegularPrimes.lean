@@ -66,7 +66,8 @@ theorem isRegularPrime_iff_Bernoulli (p : ℕ) [Fact p.Prime] :
   sorry
 
 /-- The set of irregular primes is infinite. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000075"]
 theorem infinitude_of_irregularprimes : irregularPrimes.Infinite := by
   sorry
 

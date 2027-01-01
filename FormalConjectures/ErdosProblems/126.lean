@@ -57,7 +57,8 @@ $$
 
 [ErTu34] Erdős, Paul and Turan, Paul, _On a Problem in the Elementary Theory of Numbers_. Amer. Math. Monthly (1934), 608-611.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000005"]
 theorem erdos_126.variants.IsBigO
     (f : ℕ → ℕ)
     (hf : IsMaximalAddFactorsCard f) :

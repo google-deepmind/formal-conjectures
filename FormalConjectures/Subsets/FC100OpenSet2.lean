@@ -65,6 +65,7 @@ public import FormalConjectures.Wikipedia.Bunyakovsky
 public import FormalConjectures.Wikipedia.Catalan
 public import FormalConjectures.Wikipedia.ClassNumberProblem
 public import FormalConjectures.Wikipedia.CollatzConjecture
+public import FormalConjectures.Wikipedia.ComplexityClasses
 public import FormalConjectures.Wikipedia.DiameterSimpleFiniteGroups
 public import FormalConjectures.Wikipedia.Dickson
 public import FormalConjectures.Wikipedia.ElliottHalberstamConjecture
@@ -238,6 +239,6 @@ end Subsets.FC100OpenSet2
 
 open Lean Meta ProblemAttributes in
 #eval verifyCategoryCounts Subsets.FC100OpenSet2.problems [
-  ("research open", 99),
-  ("research solved", 1)
+  ("research open", 84),
+  ("research solved", 16)
 ]
