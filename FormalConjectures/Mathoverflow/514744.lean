@@ -20,13 +20,13 @@ public import FormalConjecturesUtil
 /-!
 # Mathoverflow 514744
 
-Let $T(m, n)$ be the number of spanning trees of the $m \times n$ grid graph.
+For $m, n > 1$, let $T(m, n)$ be the number of spanning trees of the $m \times n$ grid graph.
 It is conjectured that the only cases where $T(m, n)$ is a perfect square occur
 when $m = n$ and $n$ is either an odd square or twice a square.
 
 *References:*
 - [mathoverflow/514744](https://mathoverflow.net/questions/514744), asked by user
-  [*S. S. S.*](https://mathoverflow.net/users/120671/s-s-s).
+  [*Philip Weiss*](https://mathoverflow.net/users/477593/philip-weiss).
 -/
 
 @[expose] public section
