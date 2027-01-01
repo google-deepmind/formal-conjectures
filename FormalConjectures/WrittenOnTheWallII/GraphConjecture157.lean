@@ -54,8 +54,11 @@ spanning tree $T$ rooted at a center $v_0$ maximizing $|E(R(v_0))|$: all pendant
 all non-isolated vertices $U \subseteq R(v_0)$ are disjoint leaves of $T$, and
 $2|E(R(v_0))| \le |U|^2$.
 -/
-@[category research solved, AMS 5, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000163&version=1"]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000163&version=1",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000189&version=1"]
 theorem conjecture157 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected) :
     let R (v : α) := Finset.univ.filter fun w => (G.dist v w : ℕ∞) = G.radius
     let maxE := (Finset.univ.filter fun v => G.eccent v = G.radius).sup
