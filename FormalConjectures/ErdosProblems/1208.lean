@@ -91,7 +91,8 @@ Is $F_2(n) = n^{1/2-o(1)}$, as asked in [CFGHUZ15]?
 Lee, Pohoata and Zhu [LPZ26, Corollary 3] answered this question negatively.
 This does not settle the problem of estimating $F_d(n)$.
 -/
-@[category research solved, question, AMS 52]
+@[category research solved, question, AMS 52, formal_proof using lean4 at
+  "https://github.com/MelQiao/lean-proofs/blob/ea0ab1ec82973075f0a8ec7293263f004931c799/Erdos1208Plane/Solution.lean#L488"]
 theorem erdos_1208.variants.planar_exponent :
     ¬ ∃ o : ℕ → ℝ, o =o[atTop] (fun _ => (1 : ℝ)) ∧
       (fun n => (F 2 n : ℝ)) =ᶠ[atTop] fun n => (n : ℝ) ^ ((1 : ℝ) / 2 - o n) := by
@@ -154,7 +155,8 @@ theorem erdos_1208.upper_bound_plane :
 Lee, Pohoata and Zhu [LPZ26, Corollary 3] proved that there is an absolute constant
 $\delta>0$ such that $F_2(n) \ll n^{1/2-\delta}$.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://github.com/MelQiao/lean-proofs/blob/ea0ab1ec82973075f0a8ec7293263f004931c799/Erdos1208Plane/Solution.lean#L222"]
 theorem erdos_1208.variants.upper_bound_plane_lpz :
     ∃ δ : ℝ, 0 < δ ∧
       (fun n => (F 2 n : ℝ)) =O[atTop] fun n => (n : ℝ) ^ ((1 : ℝ) / 2 - δ) := by
