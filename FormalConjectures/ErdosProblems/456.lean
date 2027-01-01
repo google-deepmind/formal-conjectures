@@ -71,10 +71,12 @@ theorem erdos_456.parts.iii :
     { q | q.Prime ∧ ∀ n, m n = q ↔ n = q - 1 }.Infinite := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Linnik's theorem implies that $p_n\leq n^{O(1)}$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/b2f0597fc73eebe5633759f52fab3b76aa4358f6/proofs/Erdos456_Linnik/Bridge_Erdos456_Linnik.lean"]
 theorem erdos_456.variants.linniks_theorem :
     ∃ L : ℝ, (fun n ↦ (p n : ℝ)) =O[atTop] (fun n ↦ (n : ℝ) ^ L) := by
   sorry
