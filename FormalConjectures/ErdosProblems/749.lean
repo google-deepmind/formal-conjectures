@@ -20,7 +20,10 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 749
 
-*Reference:* [erdosproblems.com/749](https://www.erdosproblems.com/749)
+*References:*
+- [erdosproblems.com/749](https://www.erdosproblems.com/749)
+- [Bh26] Bhalla, Aron, *On an Upper-Density Variant of an Erdős Problem* (2026).
+  [PDF](https://drive.google.com/file/d/1ygE9Gqiev9TsEsYZ1ZY5ba5ZS9mJOO6Y/view)
 -/
 
 @[expose] public section
@@ -40,6 +43,20 @@ theorem erdos_749 : ∀ ε > (0 : ℝ),
     ((Nat.cast (R := ℝ) ∘ sumRep A) ≪ (fun n => (1: ℝ))) := by
   sorry
 
+/--
+Let $\epsilon>0$. Does there exist $A\subseteq \mathbb{N}$
+such that the upper density of $A+A$ is at least $1-\epsilon$
+and yet $1_A\ast 1_A(n) \ll_\epsilon 1$ for all $n$?
 
--- TODO(firsching): add a "similar question" for the upper density.
+Erdős also asked this upper density version, and seemed more certain that the answer is yes.
+Bhalla [Bh26], with the assistance of GPT-5.4, proved that it is: for every integer $k \geq 1$
+with $1/(2k) < \epsilon$ there is such a set $A$ with $1_A\ast 1_A(n) \leq 144k + 72$ for all
+$n$.
+-/
+@[category research solved, question, AMS 11]
+theorem erdos_749.variants.upper_density : ∀ ε > (0 : ℝ),
+    ∃ A : Set ℕ, 1 - ε ≤ upperDensity (A + A) ∧
+    ((Nat.cast (R := ℝ) ∘ sumRep A) ≪ (fun n => (1: ℝ))) := by
+  sorry
+
 end Erdos749
