@@ -57,8 +57,7 @@ theorem erdos_712.variants.limit_exists (r k : ℕ) :
     ∃ π ∈ Set.Icc (0 : ℝ) 1,
       Tendsto (fun n : ℕ ↦ (Hypergraph.cliqueExtremalNumber n r k : ℝ) / n.choose r)
         atTop (𝓝 π) := by
-  sorry
-
+  exact Hypergraph.exists_tendsto_cliqueExtremalNumber_div_choose r k
 /-- Turán's theorem gives the graph case:
 $\mathrm{ex}_2(n,K_k)/\binom{n}{2}\to 1-1/(k-1)$. -/
 @[category research solved, AMS 5]
