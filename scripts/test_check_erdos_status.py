@@ -236,7 +236,7 @@ class ScanLeanContentTest(unittest.TestCase):
         content = (
             "@[simp] -- Previously category research open\n"
             "@[category research solved, AMS 5]\n"
-            "theorem erdos_42 : True := by trivial\n"
+            "theorem erdos_42 : True := by sorry\n"
         )
         self.assertEqual(scan_lean_content(content, "42"), "solved")
 
@@ -244,7 +244,7 @@ class ScanLeanContentTest(unittest.TestCase):
             "@[simp, -- category research open\n"
             "  category research solved,\n"
             '  formal_proof using lean4 at "https://example.com/category research open"]\n'
-            "theorem erdos_43 : True := by trivial\n"
+            "theorem erdos_43 : True := by sorry\n"
         )
         self.assertEqual(scan_lean_content(multiline, "43"), "formally solved")
 
@@ -252,23 +252,134 @@ class ScanLeanContentTest(unittest.TestCase):
         inter_attr = (
             "@[simp] -- Previously @[category research open]\n"
             "@[category research solved, AMS 5]\n"
-            "theorem erdos_42 : True := by trivial\n"
+            "theorem erdos_42 : True := by sorry\n"
         )
         self.assertEqual(scan_lean_content(inter_attr, "42"), "solved")
 
         closing_bracket_in_comment = (
             "@[category research solved, -- closing ]\n"
             "  AMS 5]\n"
-            "theorem erdos_42 : True := by trivial\n"
+            "theorem erdos_42 : True := by sorry\n"
         )
         self.assertEqual(scan_lean_content(closing_bracket_in_comment, "42"), "solved")
 
         nested_block = (
             "/- outer /- @[category research open] -/ [still comment] -/\n"
             '@[category research solved, formal_proof using lean4 at "https://example.com/--]"]\n'
-            "theorem erdos_44 : True := by trivial\n"
+            "theorem erdos_44 : True := by sorry\n"
         )
         self.assertEqual(scan_lean_content(nested_block, "44"), "formally solved")
+
+
+LINK = 'formal_proof using lean4 at "https://example.com/proof"'
+
+
+def theorem(name, category="solved", link=False, proof="by\n  sorry"):
+    """A Lean theorem with a category attribute and, if `link`, a `formal_proof` link."""
+    attributes = f"category research {category}, AMS 5" + (f",\n  {LINK}" if link else "")
+    return f"@[{attributes}]\ntheorem {name} : True := {proof}\n"
+
+
+class FormalProofScopeTest(unittest.TestCase):
+    """Only a theorem's own formal proof, linked or inline, makes it 'formally solved'."""
+
+    def scan(self, *declarations):
+        """The status the script reads for problem 71 from a file with these declarations."""
+        return scan_lean_content("\n".join(declarations), "71")
+
+    def test_a_link_on_a_variant_does_not_count_for_the_main_theorem(self):
+        # Erdős 1015 had this shape: only its variants had a `formal_proof` link.
+        self.assertEqual(
+            self.scan(theorem("erdos_71"), theorem("erdos_71.variants.weak", link=True)),
+            "solved")
+
+    def test_a_multiline_link_on_the_main_theorem_counts_before_an_unlinked_one(self):
+        # Erdős 505 has this shape. A scanner that skips the multiline block reads only
+        # `small_dim` and reports 'solved'.
+        content = (
+            "@[category research solved, AMS 52,\n"
+            "  formal_proof using lean4 at\n"
+            '    "https://example.com/Erdos505.lean#L1153"]\n'
+            "theorem erdos_505 : type_of% borsuk_conjecture.not_forall := by\n"
+            "  sorry\n\n"
+            "@[category research solved, AMS 52]\n"
+            "theorem erdos_505.small_dim (n : ℕ) (hn : n ≤ 3) : BorsukConjecture n := by\n"
+            "  sorry\n"
+        )
+        self.assertEqual(scan_lean_content(content, "505"), "formally solved")
+
+    def test_a_link_on_one_part_does_not_count_for_the_others(self):
+        self.assertEqual(
+            self.scan(theorem("erdos_71.parts.i", link=True), theorem("erdos_71.parts.ii")),
+            "solved")
+
+    def test_links_on_every_part_count(self):
+        self.assertEqual(
+            self.scan(theorem("erdos_71.parts.i", link=True),
+                      theorem("erdos_71.parts.ii", link=True)),
+            "formally solved")
+
+    def test_a_formal_proof_does_not_upgrade_an_open_theorem(self):
+        self.assertEqual(self.scan(theorem("erdos_71", "open", link=True)), "open")
+        self.assertEqual(self.scan(theorem("erdos_71", "open", proof="trivial")), "open")
+
+    def test_an_inline_proof_counts(self):
+        # Erdős 399 has this shape: no link, a complete proof, and `sorry` in a variant.
+        content = (
+            "@[category research solved, AMS 11]\n"
+            "theorem erdos_399 :\n"
+            "    ∃ (n x y k : ℕ), 1 < x * y ∧ 2 < k ∧ n ! + y ^ k = x ^ k := by\n"
+            "  exact ⟨10, 48, 36, 4, by decide⟩\n\n"
+            "/-- A variant. -/\n"
+            "@[category research solved, AMS 11]\n"
+            "theorem erdos_399.variants.cambie : True := by\n"
+            "  sorry\n"
+        )
+        self.assertEqual(scan_lean_content(content, "399"), "formally solved")
+
+    def test_a_partial_inline_proof_does_not_count(self):
+        proof = "by\n  have h : True := by sorry\n  exact h"
+        self.assertEqual(self.scan(theorem("erdos_71", proof=proof)), "solved")
+
+    def test_sorry_in_a_comment_does_not_make_a_proof_partial(self):
+        proof = "by\n  -- no sorry here\n  trivial"
+        self.assertEqual(self.scan(theorem("erdos_71", proof=proof)), "formally solved")
+
+    def test_an_inline_proof_from_an_unproved_theorem_does_not_count(self):
+        # Erdős 131 has this shape: its proof uses a variant that is `sorry`.
+        self.assertEqual(
+            self.scan(theorem("erdos_71.variants.bound"),
+                      theorem("erdos_71", proof="erdos_71.variants.bound")),
+            "solved")
+
+    def test_an_unproved_theorem_counts_through_a_helper(self):
+        self.assertEqual(
+            self.scan(theorem("erdos_71.variants.bound"),
+                      "private lemma helper : True := erdos_71.variants.bound.trans\n",
+                      theorem("erdos_71", proof="by\n  exact helper")),
+            "solved")
+
+    def test_an_inline_proof_from_a_linked_theorem_counts(self):
+        # Erdős 1128 has this shape: its proof uses a `sorry` lemma that has a link.
+        self.assertEqual(
+            self.scan(theorem("erdos_71.key", link=True),
+                      theorem("erdos_71", proof="erdos_71.key")),
+            "formally solved")
+
+    def test_a_statement_with_an_unknown_answer_has_no_inline_proof(self):
+        self.assertEqual(
+            self.scan("def erdos_71.answer : Prop := sorry\n",
+                      "@[category research solved, AMS 5]\n"
+                      "theorem erdos_71 : erdos_71.answer ↔ True := by simp\n"),
+            "solved")
+
+    def test_an_inline_proof_does_not_count_when_another_problem_file_is_imported(self):
+        # The imported theorem may be `sorry`, and this scan cannot see it.
+        main = theorem("erdos_71", proof="Other.theorem")
+        problem_import = "public import FormalConjectures.Wikipedia.Other\n"
+        self.assertEqual(self.scan(problem_import, main), "solved")
+        self.assertEqual(
+            self.scan("public import FormalConjecturesUtil\n", main), "formally solved")
 
 
 if __name__ == "__main__":

@@ -55,6 +55,30 @@ FORMAL_PROOF_ATTR = re.compile(
     re.MULTILINE,
 )
 
+# Matches the start of a top-level declaration, after comments are stripped.
+# Captures its attributes and its name, which is empty for an anonymous instance.
+DECLARATION = re.compile(
+    r'^((?:@\[(?:"[^"\\]*(?:\\.[^"\\]*)*"|[^\]"])*\]\s+)*)'
+    r"(?:(?:public|private|protected|noncomputable|unsafe|partial|local|scoped)\s+)*"
+    r"(?:theorem|lemma|def|abbrev|instance|opaque|axiom|structure|class|inductive)\b"
+    r"[ \t]*([\w.']*)",
+    re.MULTILINE,
+)
+
+# Matches the start of a top-level command, which ends the declaration before it.
+COMMAND = re.compile(
+    r"^(?:@\[|(?:public|private|protected|noncomputable|unsafe|partial|local|scoped|theorem"
+    r"|lemma|def|abbrev|instance|opaque|axiom|structure|class|inductive|example|namespace"
+    r"|section|end|open|variable|universe|set_option|attribute|notation)\b)",
+    re.MULTILINE,
+)
+
+# A declaration that contains one of these has no complete proof in the file.
+INCOMPLETE_PROOF = re.compile(r"\b(?:sorry|admit|sorryAx)\b")
+
+# Matches an import of another problem file, whose theorems may be unproved.
+PROBLEM_IMPORT = re.compile(r"^(?:public\s+)?import\s+FormalConjectures\.", re.MULTILINE)
+
 # `informal_status.state` is the mathematical status, and these two sets are the whole of its
 # vocabulary. `formal_status.state` separately says whether a machine-checked proof exists.
 # Upstream also publishes the two joined into `status.state` ("proved (Lean)"), but that is a
@@ -199,6 +223,45 @@ def extract_research_category(attr_header):
     return None
 
 
+def formally_proved_declarations(stripped):
+    """Names of the declarations in a comment-stripped file that have a formal proof.
+
+    A declaration has a formal proof if its own attributes include `formal_proof`, or if it
+    is proved inline. An inline proof must be complete: it has no `sorry`, and it does not
+    mention a declaration in the same file that lacks a formal proof.
+
+    This reads text and does not run Lean, so it prefers to miss an inline proof than to
+    invent one. In a file that imports another problem file, only links count, because the
+    imported theorems may be unproved.
+    """
+    links_only = PROBLEM_IMPORT.search(stripped)
+    proved = set()
+    unproved = []
+    inline = {}  # name -> text of the declaration, for candidate inline proofs
+    for m in DECLARATION.finditer(stripped):
+        name = m.group(2)
+        end = COMMAND.search(stripped, m.end())
+        body = stripped[m.end():end.start() if end else len(stripped)]
+        if FORMAL_PROOF_ATTR.search(m.group(1)):
+            proved.add(name)
+        elif links_only or INCOMPLETE_PROOF.search(body):
+            unproved.append(name)
+        else:
+            inline[name] = inline.get(name, "") + body
+
+    # An inline proof that uses an unproved declaration is itself unproved.
+    while unproved:
+        name = unproved.pop()
+        inline.pop(name, None)
+        if not name:
+            continue
+        mention = re.compile(rf"(?<![\w']){re.escape(name)}(?![\w'])")
+        for user in [u for u, body in inline.items() if mention.search(body)]:
+            del inline[user]
+            unproved.append(user)
+    return proved | inline.keys()
+
+
 def scan_lean_content(content, file_number):
     """Classify a single Lean file's problem content as 'open', 'solved', 'formally solved', or None.
 
@@ -206,11 +269,12 @@ def scan_lean_content(content, file_number):
     non-variant declarations. The problem is 'open' if any part is open,
     'formally solved' if all parts are formally solved, and 'solved' otherwise.
 
-    A problem is 'formally solved' if its category is 'solved' and it has a
-    @[formal_proof ...] attribute.
+    A theorem is 'formally solved' if its category is 'solved' and it has its own formal
+    proof, either linked or inline (see `formally_proved_declarations`). A proof of another
+    theorem in the file, such as a variant, does not count.
     """
     stripped = strip_lean_comments(content)
-    has_formal_proof = bool(FORMAL_PROOF_ATTR.search(stripped))
+    formally_proved = formally_proved_declarations(stripped)
 
     main_categories = []
     has_exact_main = False
@@ -222,7 +286,8 @@ def scan_lean_content(content, file_number):
         if cat is None:
             continue
         suffix = m.group(3)  # e.g. "", "_cycles", ".parts.i", ".variants.foo"
-        if cat == "solved" and has_formal_proof:
+        name = m.group(0).split()[-1]  # the match ends with the declaration name
+        if cat == "solved" and name in formally_proved:
             cat = "formally solved"
         if suffix == "":
             # Exact match: `erdos_{N}` or `erdos{N}` with no suffix
