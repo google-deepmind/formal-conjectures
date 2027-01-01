@@ -23,7 +23,7 @@ public import FormalConjecturesUtil
 Let $R(s, t)$ be the Ramsey number for $K_s$ and $K_t$, the minimum integer $n$ such that every
 (red, blue)-edge-coloring of $K_n$ contains either a red $K_s$ or a blue $K_t$. The question asks
 if the sequence of differences $R(a, t) - R(a-1, t)$ is non-decreasing with respect to $a$
-for $3 \leq a \leq t-1$.
+for $3 \leq a \leq t$.
 
 *References:*
 - [mathoverflow/500021](https://mathoverflow.net/questions/500021)
