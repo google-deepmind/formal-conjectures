@@ -93,6 +93,7 @@ theorem sumner_conjecture.variants.el_sahili (n : ℕ) (hn : 2 ≤ n)
     (hV : Fintype.card V = 3 * n - 3) (hG : G.IsTournament) : Embeds D G := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **The bound $2n - 2$ would be sharp.**
 
@@ -100,7 +101,8 @@ For every $n \ge 2$ there is an oriented tree on $n$ vertices — the out-star, 
 centre to the $n - 1$ other vertices — that embeds in no regular tournament on $2n - 3$ vertices:
 every vertex of such a tournament has out-degree $n - 2 < n - 1$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Sumner_Sharp/Bridge_Sumner_Sharp.lean#L230"]
 theorem sumner_conjecture.variants.sharp (n : ℕ) (hn : 2 ≤ n) :
     ∃ (W : Type) (_ : Fintype W) (_ : DecidableEq W) (D : Digraph W) (_ : DecidableRel D.Adj),
       Fintype.card W = n ∧ IsOrientedTree D ∧
