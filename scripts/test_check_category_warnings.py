@@ -149,6 +149,15 @@ class MainTest(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("::error::", out)
 
+    def test_invalid_utf8_reports_input_error(self):
+        path = self.dir / "conjectures.json"
+        path.write_bytes(b'{"problems": ["\xff"]}')
+        code, out, summary = self.run_main([str(path)])
+        self.assertEqual(code, 2)
+        self.assertIn("::error::", out)
+        self.assertIn(str(path), out)
+        self.assertEqual(summary, "")
+
     def test_missing_file_fails_loudly(self):
         code, out, _ = self.run_main([str(self.dir / "absent.json")])
         self.assertEqual(code, 2)

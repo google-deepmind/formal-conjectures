@@ -47,7 +47,30 @@ Let $g(k)>k+1$ be the smallest $n$ such that all prime factors of $\binom{n}{k}$
 -/
 noncomputable def g (k : ℕ) : ℕ := sInf {m | k + 1 < m ∧ k < (m.choose k).minFac}
 
--- TODO: Add erdos_1095.
+def erdos_1095.answer : ℕ → ℝ := by sorry
+
+/--
+Let $g(k)>k+1$ be the smallest $n$ such that all prime factors of $\binom{n}{k}$ are $>k$.
+Estimate $g(k)$.
+-/
+@[category research open, question value, AMS 11]
+theorem erdos_1095 :
+    (fun k ↦ (g k : ℝ)) =Θ[atTop] erdos_1095.answer := by
+  sorry
+
+/-- Ecklund, Erdős, and Selfridge [EES74] conjectured that
+$\limsup_{k\to\infty} g(k+1)/g(k)=\infty$. -/
+@[category research open, AMS 11]
+theorem erdos_1095.variants.ratio_limsup :
+    ∀ M : ℝ, ∃ᶠ k in atTop, M < (g (k + 1) : ℝ) / g k := by
+  sorry
+
+/-- Ecklund, Erdős, and Selfridge [EES74] conjectured that
+$\liminf_{k\to\infty} g(k+1)/g(k)=0$. -/
+@[category research open, AMS 11]
+theorem erdos_1095.variants.ratio_liminf :
+    ∀ ε > (0 : ℝ), ∃ᶠ k in atTop, (g (k + 1) : ℝ) / g k < ε := by
+  sorry
 
 /-- The current record is $g(k) \gg \exp(c(\log k)^2)$ for some $c>0$, due to Konyagin [Ko99b]. --/
 @[category research solved, AMS 11]

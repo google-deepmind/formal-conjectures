@@ -36,7 +36,7 @@ $$
 have the same prime factors?
 -/
 @[category research open, question, AMS 11]
-theorem erdos_931 : ∀ᵉ (k₁ : ℕ) (k₂ ≥ 3), k₂ ≤ k₁ →
+theorem erdos_931 : ∀ k₁ : ℕ, ∀ k₂ ≥ 3, k₂ ≤ k₁ →
     { (n₁, n₂) | n₁ + k₁ ≤ n₂ ∧
       (∏ i ∈ Finset.Icc 1 k₁, (n₁ + i)).primeFactors =
       (∏ j ∈ Finset.Icc 1 k₂, (n₂ + j)).primeFactors }.Finite := by
@@ -48,7 +48,7 @@ $n_2 > 2(n_1 + k_1)$.
 It is an open question whether this is true when allowing a finite number of counterexamples.
 -/
 @[category research open, question, AMS 11]
-theorem erdos_931.variants.additional_condition : ∀ᵉ (k₁ : ℕ) (k₂ ≥ 3), k₂ ≤ k₁ →
+theorem erdos_931.variants.additional_condition : ∀ k₁ : ℕ, ∀ k₂ ≥ 3, k₂ ≤ k₁ →
     {(n₁, n₂) | n₁ + k₁ ≤ n₂ ∧ n₂ ≤ 2 * (n₁ + k₁) ∧
       (∏ i ∈ Finset.Icc 1 k₁, (n₁ + i)).primeFactors =
       (∏ j ∈ Finset.Icc 1 k₂, (n₂ + j)).primeFactors}.Finite := by
@@ -64,8 +64,7 @@ theorem erdos_931.variants.additional_condition_nonempty : ∃ (k₁ k₂ : ℕ)
       (∏ j ∈ Finset.Icc 1 k₂, (n₂ + j)).primeFactors}.Nonempty := by
   use 10, 3, (by norm_num), (by norm_num)
   use (0, 13)
-  norm_num [Finset.prod_Icc_succ_top]
-  norm_num +decide [Nat.primeFactors, Nat.primeFactorsList]
+  decide +kernel
 
 /--
 Erdős was unable to prove that if the two products have the same factors

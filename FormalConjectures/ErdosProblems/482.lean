@@ -135,7 +135,8 @@ $-1/g \le \varepsilon < (g+1)(g-2)/g$ gives the same significant digits of $t$.
 The sequence is indexed from zero, so the difference at $2n+2$ and $2n$ gives digit $n$,
 including the leading digit at $n=0$. The floor difference uses the terminating expansion
 when $t$ has two base-$g$ expansions. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000005"]
 theorem erdos_482.variants.stoll_explicit (g : ℕ) (hg : 2 ≤ g) (t : ℝ)
     (ht : 1 ≤ t) (htg : t < g) (ε : ℝ)
     (hεlo : -1 / (g : ℝ) ≤ ε)

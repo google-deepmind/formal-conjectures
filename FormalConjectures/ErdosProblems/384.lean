@@ -48,7 +48,9 @@ symmetry $\binom{n}{k} = \binom{n}{n-k}$ this is the form above, where $\binom{7
 second exception. The prime bound is $p \leq n/2$ (that is, $2p \leq n$); see
 `erdos_384.variants.strict` for the strict inequality.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000087"]
 theorem erdos_384 (n k : ℕ) (hk : 1 < k) (hkn : k < n - 1) (h₃ : (n, k) ≠ (7, 3))
     (h₄ : (n, k) ≠ (7, 4)) :
     ∃ p : ℕ, p.Prime ∧ p ∣ n.choose k ∧ 2 * p ≤ n := by

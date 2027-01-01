@@ -139,7 +139,8 @@ Does the set of squares excluding 1 have property `P₁`?
 
 Larsen [La26] proved that this set does have property `P₁`.
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000040"]
 theorem erdos_318.parts.ii : P₁ ({n | IsSquare n} \ {1}) := by
   sorry
 

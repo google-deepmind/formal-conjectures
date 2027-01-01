@@ -40,10 +40,14 @@ theorem andrica_conjecture (n : ℕ) :
   sorry
 
 /--
-Ferreira proved that Andrica's conjecture is true for sufficiently large n.
+Andrica's conjecture holds for all sufficiently large $n$: $\sqrt{p_{n+1}} - \sqrt{p_n} < 1$,
+where $p_n$ is the $n$-th prime number.
+
+Ferreira claimed this in arXiv:2307.08725v4, but Proposition 2.18 fails at $\lambda = 1/2$, so
+the asymptotic statement remains open.
 -/
-@[category research solved, AMS 11]
-theorem andrica_conjecture.ferreira_large_n :
+@[category research open, AMS 11]
+theorem andrica_conjecture.large_n :
     ∀ᶠ n in atTop, Real.sqrt ((n+1).nth Nat.Prime) - Real.sqrt (n.nth Nat.Prime) < 1 := by
   sorry
 
