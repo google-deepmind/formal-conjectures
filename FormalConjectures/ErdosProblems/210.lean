@@ -60,8 +60,10 @@ Only $n\geq3$ have noncollinear configurations. -/
 theorem erdos_210.lower_bound : ∀ n : ℕ, 3 ≤ n → 3 * n ≤ 7 * f n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Csima and Sawyer [CsSa93] proved $f(n)\geq6n/13$ when $n\geq8$. -/
-@[category research solved, AMS 5 51]
+@[category research solved, AMS 5 51, formal_proof using lean4 at
+  "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Erdos210_CsimaSawyer_PaperLib/Bridge_Erdos210_CsimaSawyer.lean#L348"]
 theorem erdos_210.variants.csima_sawyer : ∀ n : ℕ, 8 ≤ n → 6 * n ≤ 13 * f n := by
   sorry
 
