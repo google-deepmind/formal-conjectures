@@ -20,7 +20,7 @@ public import FormalConjecturesUtil
 /-!
 # MathOverflow 306174: The equations $x^n + n = y^m$ and $x^n - n = y^m$
 
-Zhi-Hong Sun asked whether the equation $x^n + n = y^m$, with integers $m, n, x, y \ge 2$, has any
+Zhi-Wei Sun asked whether the equation $x^n + n = y^m$, with integers $m, n, x, y \ge 2$, has any
 solutions besides $5^2 + 2 = 3^3$ and $5^3 + 3 = 2^7$, and whether $x^n - n = y^m$ has any solutions
 besides $2^5 - 5 = 3^3$ and $2^7 - 7 = 11^2$. He conjectured in 2013 that there are no other
 solutions.
@@ -30,7 +30,7 @@ solutions.
 
 *References:*
 - [MathOverflow 306174](https://mathoverflow.net/questions/306174).
-- [Su14] Z.-H. Sun, *On the density of the sumsets $\{a^n + bn\}$ and related questions*,
+- [Su14] Z.-W. Sun, *On $a^n + bn$ modulo $m$*,
   [arXiv:1312.1166](https://arxiv.org/abs/1312.1166), Conjecture 1.2.
 -/
 
@@ -55,20 +55,21 @@ theorem solution_minus_one : 2 ^ 5 - 5 = 3 ^ 3 := by norm_num
 theorem solution_minus_two : 2 ^ 7 - 7 = 11 ^ 2 := by norm_num
 
 /--
-Are $5^2 + 2 = 3^3$ and $5^3 + 3 = 2^7$ the only solutions of $x^n + n = y^m$ in integers
-$m, n, x, y \ge 2$?
+It is conjectured that $5^2 + 2 = 3^3$ and $5^3 + 3 = 2^7$ are the only solutions of
+$x^n + n = y^m$ in integers $m, n, x, y \ge 2$.
 -/
-@[category research open, question, AMS 11]
+@[category research open, AMS 11]
 theorem mathoverflow_306174 :
     ∀ x n y m : ℕ, 2 ≤ x → 2 ≤ n → 2 ≤ y → 2 ≤ m → x ^ n + n = y ^ m →
       (x = 5 ∧ n = 2 ∧ y = 3 ∧ m = 3) ∨ (x = 5 ∧ n = 3 ∧ y = 2 ∧ m = 7) := by
   sorry
 
 /--
-Are $2^5 - 5 = 3^3$ and $2^7 - 7 = 11^2$ the only solutions of $x^n - n = y^m$ in integers
-$m, n, x, y \ge 2$? The equation is written as $x^n = y^m + n$ to avoid truncated subtraction.
+It is conjectured that $2^5 - 5 = 3^3$ and $2^7 - 7 = 11^2$ are the only solutions of
+$x^n - n = y^m$ in integers $m, n, x, y \ge 2$.
+The equation is written as $x^n = y^m + n$ to avoid truncated subtraction.
 -/
-@[category research open, question, AMS 11]
+@[category research open, AMS 11]
 theorem mathoverflow_306174.variants.minus :
     ∀ x n y m : ℕ, 2 ≤ x → 2 ≤ n → 2 ≤ y → 2 ≤ m → x ^ n = y ^ m + n →
       (x = 2 ∧ n = 5 ∧ y = 3 ∧ m = 3) ∨ (x = 2 ∧ n = 7 ∧ y = 11 ∧ m = 2) := by
