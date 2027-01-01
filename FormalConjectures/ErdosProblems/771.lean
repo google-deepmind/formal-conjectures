@@ -79,6 +79,7 @@ theorem erdos_771 :
     (fun n : ℕ ↦ (f n : ℝ)) ~[atTop] fun n : ℕ ↦ (n : ℝ) / (2 * Real.log n) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős and Graham proved the lower bound
 $$f(n)\geq \left(\frac{1}{2}+o(1)\right)\frac{n}{\log n}.$$
@@ -86,7 +87,8 @@ Their proof is to note that we can assume that $m< \binom{n+1}{2}$ and then, for
 $S=\{ kp : 1\leq k<\frac{n}{p}\}$ where $p$ is the least prime that does not divide $m$
 (so $p<(2+o(1))\log n$).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/Erdos771_ErdosGrahamLower_PaperLib/Bridge_Erdos771_ErdosGrahamLower.lean"]
 theorem erdos_771.variants.erdos_graham_lower :
     ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, (1 / 2 - ε) * ((n : ℝ) / Real.log n) ≤ f n := by
   sorry
