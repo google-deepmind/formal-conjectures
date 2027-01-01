@@ -78,6 +78,7 @@ Conjecture (i): $a(n) > 0$ for all $n > 0$.
 theorem conjecture_1 (n : ℕ) (hn : 0 < n) : 0 < a n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Conjecture (i): $a(n) = 1$ only for $n = 4^k m$ ($k = 0, 1, 2, \dots$ and
 $m \in \{1, 7, 23, 647, 863\}$).
@@ -85,7 +86,8 @@ $m \in \{1, 7, 23, 647, 863\}$).
 Disproved in [arXiv:2608.11941](https://arxiv.org/abs/2608.11941) at $n = 69383$, where
 $(x, y, z, w) = (187, 147, 6, 113)$ is the unique representation, so $a(69383) = 1$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/883e29492912af79e9c65380917a4216c9146457/proofs/OEIS_261876/Bridge_OEIS_261876.lean"]
 theorem conjecture_2 :
     ¬ ∀ n : ℕ, (a n = 1 ↔ ∃ k : ℕ, ∃ m ∈ specialSet, n = 4 ^ k * m) := by
   sorry
