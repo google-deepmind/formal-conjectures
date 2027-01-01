@@ -100,8 +100,9 @@ theorem green_42 :
     CohnElkiesOptimal 2 (Real.sqrt 3 / 6) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- [CoEl03] proved this when $d = 1$. -/
-@[category research solved, AMS 51 52]
+@[category research solved, AMS 51 52, formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/affe99b1a63317c82ee51d388142d1a00949022c/proofs/Green42_DimensionOne/Bridge_Green42_DimensionOne.lean"]
 theorem green_42.variants.dimension_one :
     CohnElkiesOptimal 1 (1 / 2) := by
   sorry
