@@ -46,7 +46,8 @@ $c$ a leaf and a path with two new vertices ($10$ vertices). Three branches meet
 no Hamiltonian path. The lower median degree of the complement is $3$ and
 $\lambda_{\min}(\overline{G}) = 2$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000111"]
 theorem conjecture210 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.Connected → 1 < Fintype.card α →

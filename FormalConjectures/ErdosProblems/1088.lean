@@ -20,7 +20,13 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 1088
 
-*Reference:* [erdosproblems.com/1088](https://www.erdosproblems.com/1088)
+*References:*
+- [erdosproblems.com/1088](https://www.erdosproblems.com/1088)
+- [HHKK26] W. Howe, G. Huffman, J. Kohlmeyer and L. Kruer, *Subexponential bounds for
+  distinct-distance subsets*. Hexagon preprint 2611.00766 (2026).
+- [Ei26] F. Eibl, *Distinct distances in high dimension: a square-root bound for Erdős problem
+  1088* (2026).
+  https://github.com/friedrich-eibl/math/tree/c2a54916a1a28c0a976295b43a87c046ef9e7064/erdos-1088
 -/
 
 @[expose] public section
@@ -68,11 +74,24 @@ $$
 as $d \to \infty$?
 
 The little-$o$ condition is stated after taking the base-$2$ logarithm.
+
+Yes. Howe, Huffman, Kohlmeyer and Kruer proved $f_d(n) \leq 2^{O_n(\sqrt{d} \log d)}$ [HHKK26].
 -/
-@[category research open, question, AMS 51]
+@[category research solved, question, AMS 51]
 theorem erdos_1088 :
     ∀ n ≥ 3,
       (fun d : ℕ ↦ Real.logb 2 (f d n : ℝ)) =o[atTop] (fun d : ℕ ↦ (d : ℝ)) := by
+  sorry
+
+/--
+For every fixed $n \geq 3$ there is a constant $C_n$ such that $f_d(n) \leq 2^{C_n \sqrt{d}}$
+for all $d \geq 1$.
+
+This was proved in [Ei26]. It removes the $\log d$ factor from the bound of [HHKK26].
+-/
+@[category research solved, AMS 51]
+theorem erdos_1088.variants.sqrt_bound :
+    ∀ n ≥ 3, ∃ C : ℝ, ∀ d ≥ 1, (f d n : ℝ) ≤ 2 ^ (C * Real.sqrt d) := by
   sorry
 
 end Erdos1088

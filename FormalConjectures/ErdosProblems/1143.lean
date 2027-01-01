@@ -125,7 +125,8 @@ Erdős and Selfridge proved the square case in [Er78, Theorem 1]. The same const
 rectangular array of primes for general $u$ [Pl26]. The array can also be obtained from an
 arithmetic progression of primes [GrTa08].
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000002"]
 theorem erdos_1143.variants.short (α : ℝ) (hα : 2 ≤ α) (hα' : α < 3)
     (u : ℕ) (hu : 0 < u) : extremal α u = ⌈2 * Real.sqrt u⌉₊ := by
   sorry
@@ -135,7 +136,8 @@ Ruzsa [Ru95] gives an upper bound of order $(u\log u)^{1-1/r}$ for the minimum o
 of `u` primes at any fixed integer ratio $r\ge 3$. This bound is $o(u)$, which answers Erdős's
 question about sparse blocks of arbitrarily large fixed ratio [Er78, p. 36].
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000002"]
 theorem erdos_1143.variants.ruzsa (r : ℕ) (hr : 3 ≤ r) :
     (fun u ↦ (extremal r u : ℝ)) =O[atTop]
       fun u ↦ ((u : ℝ) * Real.log u) ^ (1 - (r : ℝ)⁻¹) := by

@@ -20,7 +20,12 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 389
 
-*Reference:* [erdosproblems.com/389](https://www.erdosproblems.com/389)
+*References:*
+- [erdosproblems.com/389](https://www.erdosproblems.com/389)
+- [Eli26] Elias, *Erdős problem 389* (2026).
+  https://conjectures.io/results/fcadfefc-1bc3-42d7-8ef2-a8f94fdc6cd5
+- [Ban26] Rahil Banthia, *Runs of central binomial coefficients with the same prime divisors*
+  (2026). https://github.com/anotb/central-binomial-runs/releases/tag/v1.0.0
 -/
 
 @[expose] public section
@@ -32,8 +37,12 @@ Is it true that for every $n \geq 1$ there is a $k$ such that
 $$
   n(n + 1) \cdots (n + k - 1) \mid (n + k) \cdots (n + 2k - 1)?
 $$
+
+Elias [Eli26] proved this in Lean. Rahil Banthia [Ban26] proved that the set of such
+$k$ has positive lower density in each arithmetic progression.
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000124&version=1"]
 theorem erdos_389 :
     ∀ n ≥ 1, ∃ k ≥ 1, ∏ i ∈ Finset.range k, (n + i) ∣ ∏ i ∈ Finset.range k, (n + k + i) := by
   sorry
