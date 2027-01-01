@@ -106,7 +106,8 @@ vertices $v$ with $T(v) = T_{\min}(G)$ (the frequency reading). The variant
 The conjecture is false. The graph `I?bnVrwyW` gives $4 \le 2 + 0 + 1$. Under this reading it
 is the unique smallest counterexample up to isomorphism.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000025"]
 theorem conjecture431a :
     ¬ ∀ (V : Type) [Fintype V] [DecidableEq V] [Nonempty V]
       (G : SimpleGraph V) [DecidableRel G.Adj],
@@ -125,7 +126,8 @@ This reading already fails on six vertices. Attach a pendant vertex to a vertex 
 part of size three of $K_{2,3}$. The result has $i(G) = 3$, but the bound is $2 + 0 + 0$.
 The graph `I?bnVrwyW` also refutes this reading, with $4 \le 2 + 0 + 0$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000025"]
 theorem conjecture431a.variants.min_value :
     ¬ ∀ (V : Type) [Fintype V] [DecidableEq V] [Nonempty V]
       (G : SimpleGraph V) [DecidableRel G.Adj],
