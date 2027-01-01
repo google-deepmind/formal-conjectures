@@ -59,6 +59,53 @@ theorem conjecture22 :
       let PB := (B ×ˢ Finset.univ).filter fun p => 0 < G.dist p.1 p.2
       let avgB := (∑ p ∈ PB, (G.dist p.1 p.2 : ℝ)) / PB.card
       ⌈2 * G.averageDistance⌉ ≤ ⌈2 * avgB⌉ := by
-  sorry
+  intro h
+  -- Distances in the graph described above, with the smaller vertex listed first.
+  let f (i j : ℕ) :=
+    if i = j then 0 else if i < 2 then
+      if j < 2 then 4 else if 12 ≤ j then 2 else if (j - 2) / 5 = i then 1 else 3
+    else if j < 7 then 1 else if 12 ≤ i then (if i % 5 = j % 5 then 2 else 3)
+    else if j < 12 then (if 7 ≤ i ∨ i % 5 = j % 5 then 2 else 3)
+    else if i % 5 = j % 5 then 1 else if i < 7 then 2 else 3
+  let d (u v : Fin 42) := f (min u.val v.val) (max u.val v.val)
+  let G := fromRel fun u v => d u v = 1
+  -- A step toward the target reduces d by one, and no edge can reduce it by more.
+  have diag : ∀ u, d u u = 0 := by decide +kernel
+  have step : ∀ u v, u = v ∨ ∃ w, G.Adj u w ∧ d u v = 1 + d w v := by decide +kernel
+  have lip : ∀ u w, G.Adj u w → ∀ v, d u v ≤ 1 + d w v := by decide +kernel
+  have hd (u v) : G.edist u v = ↑(d u v) := by
+    apply le_antisymm
+    · induction u using WellFounded.induction (measure fun x => d x v).wf with
+      | h u ih =>
+        rcases step u v with rfl | ⟨w, hw, he⟩
+        · simp
+        rw [he, Nat.cast_add, Nat.cast_one]
+        exact G.edist_triangle.trans (add_le_add (edist_eq_one_iff_adj.mpr hw).le
+          (ih w (show d w v < d u v by omega)))
+    · refine le_iInf fun p => ENat.natCast_le_natCast.mpr ?_
+      induction p with
+      | nil => simp [diag]
+      | cons a p ih => simpa [add_comm] using (lip _ _ a _).trans (Nat.add_le_add_left ih 1)
+  have hc : G.Connected := ⟨fun u v => reachable_of_edist_ne_top (by simp [hd])⟩
+  have hd' (u v) : G.computable_dist u v = d u v := by
+    simp [← dist_eq_computable, SimpleGraph.dist, hd]
+  -- Count positive ordered pairs from the two peripheral vertices.
+  let P := (({0, 1} : Finset (Fin 42)) ×ˢ Finset.univ).filter fun p => 0 < d p.1 p.2
+  have hs : (∑ u, ∑ v, d u v) = 4308 := by decide +kernel
+  have hp : (∑ p ∈ P, d p.1 p.2) = 168 := by decide +kernel
+  have hn : P.card = 82 := by decide +kernel
+  have hb : (Finset.univ.filter fun v => v ∈ G.maxEccentricityVertices) =
+      ({0, 1} : Finset (Fin 42)) := by
+    ext v
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, maxEccentricityVertices,
+      Set.mem_ofPred_eq, eccent_eq_computable G hc, ediam_eq_computable G hc,
+      Nat.cast_inj, computable_eccent, computable_ediam, hd', Finset.mem_insert,
+      Finset.mem_singleton]
+    revert v
+    decide +kernel
+  specialize h (Fin 42) G hc
+  simp only [hb, averageDistance, Fintype.card_fin, dist_eq_computable, hd', ← Nat.cast_sum] at h
+  rw [hs, hp, hn] at h
+  norm_num at h
 
 end WrittenOnTheWallII.GraphConjecture22
