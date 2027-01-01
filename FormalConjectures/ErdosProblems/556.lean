@@ -24,10 +24,11 @@ public import FormalConjecturesUtil
 A problem of Bondy and Erdős: for the cycle $C_n$ with $n \ge 4$, the $3$-colour Ramsey number
 satisfies
 $$R(C_n; 3) \le 4n - 3.$$
-The triangle is excluded: $C_3 = K_3$ and $R(K_3; 3) = 17 > 9$ [Rad]. The bound is best possible for odd $n$, where equality is conjectured (and known for large odd
-$n$). Łuczak proved the asymptotic bound $R(C_n; 3) \le (4 + o(1))n$, and $(3 + o(1))n$ for even
-$n$; Kohayakawa, Simonovits and Skokan settled large odd $n$, and Benevides and Skokan large even
-$n$, but the inequality for all $n$ remains open.
+The triangle is excluded: $C_3 = K_3$ and $R(K_3; 3) = 17 > 9$ [Rad]. The bound is best possible for
+odd $n$, where equality holds. Łuczak proved the asymptotic bound $R(C_n; 3) \le (4 + o(1))n$, and
+$(3 + o(1))n$ for even $n$; Kohayakawa, Simonovits and Skokan settled large odd $n$, and Benevides
+and Skokan large even $n$. Russell [Ru27] proved the inequality for all $n \ge 4$, with a proof
+formalised in Lean.
 
 *References:*
 - [erdosproblems.com/556](https://www.erdosproblems.com/556)
@@ -41,6 +42,8 @@ $n$, but the inequality for all $n$ remains open.
   Theory Ser. B 99 (2009), 690-708.
 - [Rad] S. P. Radziszowski, *Small Ramsey Numbers*, Electron. J. Combin. Dynamic Survey DS1,
   revision 18, [p. 61](https://www.combinatorics.org/ojs/index.php/eljc/article/download/DS1/pdf/#page=61).
+- [Ru27] A. J. D. Russell, *A Regularity-Free Resolution of the Bondy–Erdős Three-Color Cycle Ramsey
+  Conjecture* (2027), [GitHub repository](https://github.com/AlexxRussell/erdos-556).
 -/
 
 @[expose] public section
@@ -55,8 +58,11 @@ open SimpleGraph
 Erdős Problem 556 (Bondy–Erdős): for all $n \ge 4$,
 $$R(C_n; 3) \le 4n - 3.$$
 The case $n = 3$ is excluded since $R(K_3; 3) = 17$.
+
+This was proved by Russell [Ru27], with a proof formalised in Lean.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000101"]
 theorem erdos_556 (n : ℕ) (hn : 4 ≤ n) :
     multicolourRamsey (cycleGraph n) 3 ≤ 4 * n - 3 := by
   sorry
@@ -98,7 +104,8 @@ Kohayakawa, Simonovits and Skokan [KSS05] settled the conjecture for large odd $
 sufficiently large odd $n$,
 $$R(C_n; 3) = 4n - 3.$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000101"]
 theorem erdos_556.variants.kss_large_odd :
     ∀ᶠ n : ℕ in atTop, Odd n → multicolourRamsey (cycleGraph n) 3 = 4 * n - 3 := by
   sorry
