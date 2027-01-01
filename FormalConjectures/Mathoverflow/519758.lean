@@ -27,7 +27,7 @@ $k$ is prime is essential.
 
 *References:*
 - [mathoverflow/519758](https://mathoverflow.net/questions/519758), asked by user
-  [*user13437*](https://mathoverflow.net/users/13437/user13437).
+  [*MaximkaRpeka123*](https://mathoverflow.net/users/561042/maximkarpeka123).
 -/
 
 @[expose] public section
@@ -39,8 +39,8 @@ Let $k$ be a prime number and $n > 1$. Then $n$ is prime if and only if
 $(n - \varphi(n))^k \equiv 1 \pmod{n \cdot \varphi(n)}$.
 -/
 @[category research open, AMS 11]
-theorem mathoverflow_519758 (k n : ℕ) (hk : Nat.Prime k) (hn : 1 < n) :
-    Nat.Prime n ↔ (n - Nat.totient n) ^ k ≡ 1 [MOD (n * Nat.totient n)] := by
+theorem mathoverflow_519758 (k n : ℕ) (hk : k.Prime) (hn : 1 < n) :
+    n.Prime ↔ (n - Nat.totient n) ^ k ≡ 1 [MOD (n * Nat.totient n)] := by
   sorry
 
 @[category test, AMS 11]
