@@ -45,9 +45,11 @@ independent set on
 $$\gg_r \frac{\log t}{t}n$$
 many vertices?
 
-A conjecture of Ajtai, Erdős, Komlós, and Szemerédi [AEKS81].
+A conjecture of Ajtai, Erdős, Komlós, and Szemerédi [AEKS81], proved in
+[A logarithmic independence bound for clique-free graphs](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/A-Logarithmic-Independence-Bound-for-Clique-Free-Graphs-September-25-2026/paper.pdf),
+Theorem 1.1.
 -/
-@[category research open, question, AMS 5]
+@[category research solved, question, AMS 5]
 theorem erdos_802 : ∀ r : ℕ, ∃ c > (0 : ℝ), ∀ n : ℕ, ∀ G : SimpleGraph (Fin n),
     G.CliqueFree r →
       c * (log G.averageDegree / G.averageDegree) * n ≤ G.indepNum := by
