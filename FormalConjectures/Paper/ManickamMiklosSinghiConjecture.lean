@@ -31,6 +31,8 @@ public import FormalConjecturesUtil
   [arXiv:1309.2212](https://arxiv.org/abs/1309.2212)
 * [Po15] Pokrovskiy, A. (2015). "A linear bound on the Manickam–Miklós–Singhi conjecture."
   *J. Combin. Theory Ser. A* 133, pp. 280--306. [arXiv:1308.2176](https://arxiv.org/abs/1308.2176)
+* [FC26] Fan, L. and Chen, Y. (2026). "A proof of the Manickam–Miklós–Singhi conjecture."
+  Preprint, not yet refereed. [arXiv:2611.41040](https://arxiv.org/abs/2611.41040)
 -/
 
 @[expose] public section
@@ -51,6 +53,9 @@ If $n \ge 4k$ and $x_1, \dots, x_n$ are real numbers with $x_1 + \dots + x_n = 0
 $\binom{n-1}{k-1}$ of the $k$-element subsets $S \subseteq \{1, \dots, n\}$ have
 $\sum_{i \in S} x_i \ge 0$. (The bound is attained by $x = (n-1, -1, \dots, -1)$; the
 condition $n \ge 4k$ cannot be weakened to $n \ge 3k + 1$ in general.)
+
+Fan and Chen [FC26, Theorem 1.1] claim a proof. The preprint has not yet been refereed, so the
+problem is kept open here.
 -/
 @[category research open, AMS 5]
 theorem manickam_miklos_singhi_conjecture :

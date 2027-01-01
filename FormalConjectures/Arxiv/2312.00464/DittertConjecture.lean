@@ -25,6 +25,11 @@ public import FormalConjecturesUtil
 - [Divya, K. U. and Somasundaram, K., *Lih Wang and Dittert Conjectures on Permanents*]
   (https://arxiv.org/abs/2312.00464)
 - [Wikipedia: Dittert conjecture](https://en.wikipedia.org/wiki/Dittert_conjecture)
+- [Pa26] Pang, Z., *Proof of Dittert's conjecture for dimensions $n \ge 17$*. Preprint (2026), not
+  yet refereed. [arXiv:2606.01531](https://arxiv.org/abs/2606.01531)
+- [DDSWY26] Dai, X., Deng, W., Shi, Y., Wu, T. and Yang, Y., *A Proof of the Dittert Conjecture via
+  Boundary Rigidity*. Preprint (2026), not yet refereed.
+  [arXiv:2610.10545](https://arxiv.org/abs/2610.10545)
 -/
 
 @[expose] public section
@@ -76,6 +81,9 @@ theorem phi_J_one : phi (J 1) = 1 := by
 /--
 **Dittert conjecture.** For every positive $n$, $J_n$ belongs to $K_n$ and is the unique
 maximizer of $\varphi$ on $K_n$. The conjecture is known for $n = 2$, $n = 3$, and $n = 4$.
+
+Pang [Pa26] claims a proof for $n \ge 17$, and Dai, Deng, Shi, Wu and Yang [DDSWY26] claim one for all
+$n \ge 2$. The preprints have not yet been refereed, so the problem is kept open here.
 -/
 @[category research open, AMS 5 15]
 theorem dittert_conjecture (n : ℕ) (hn : 1 ≤ n) :

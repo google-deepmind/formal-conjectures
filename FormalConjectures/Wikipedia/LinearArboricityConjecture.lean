@@ -29,6 +29,9 @@ public import FormalConjecturesUtil
   *J. Graph Theory* 8, pp. 309--324.
 * [Al88] Alon, N. (1988). "The linear arboricity of graphs." *Israel J. Math.* 62,
   pp. 311--325.
+* [CFS26] Chen, G., Folz, F. and Shan, S. (2026). "A Proof of the Linear Arboricity Conjecture for
+  Graphs with Large Constant Maximum Degree." Preprint, not yet refereed.
+  [arXiv:2612.40224](https://arxiv.org/abs/2612.40224)
 -/
 
 @[expose] public section
@@ -72,6 +75,9 @@ lemma isLinearForest_bot : IsLinearForest (⊥ : SimpleGraph V) := by
 
 The edges of every graph of maximum degree `Δ` can be partitioned into at most `⌈(Δ + 1) / 2⌉`
 linear forests.
+
+Chen, Folz and Shan [CFS26, Theorem 1.2] claim a proof for all graphs whose maximum degree is at
+least some constant. The preprint has not yet been refereed.
 -/
 @[category research open, AMS 5]
 theorem linear_arboricity_conjecture {V : Type} [Fintype V] (G : SimpleGraph V)
