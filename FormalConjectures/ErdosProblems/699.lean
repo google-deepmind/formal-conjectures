@@ -28,6 +28,7 @@ public import FormalConjecturesUtil
    $n \le j^2$_ (2026).
    [github.com/Paulee314/erdos699-lean](https://github.com/Paulee314/erdos699-lean)
  * [PALOMAR-2026-10-27-000020](https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-27-000020&version=1)
+ * [Sh26] Shaik, A., _Erdős 699, $i = 3$: counterexamples need a large power of 2 at $n$, $n - 1$, or $n - 2$_ (2026). [doi:10.5281/zenodo.25439464](https://doi.org/10.5281/zenodo.25439464), [github.com/arshad3e/erdos-699-index-3](https://github.com/arshad3e/erdos-699-index-3)
 -/
 
 @[expose] public section
@@ -85,6 +86,21 @@ theorem erdos_szekeres_strengthening :
       j ≤ n / 2 →
       (n, i, j) ∉ E →
       ∃ p : ℕ, p.Prime ∧ i < p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/--
+For $i = 3$, any counterexample $(n, 3, j)$ to Erdős Problem 699 with $3 < j \le n / 2$ must have
+a large power of $2$ dividing one of $n$, $n - 1$, or $n - 2$: specifically, there exists $e$ such
+that $2^e \mid n$, $2^e \mid n - 1$, or $2^e \mid n - 2$ and $16(n - 1)^3 \le 27(2^e)^4$.
+See [Sh26].
+-/
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/arshad3e/erdos-699-index-3/blob/4aeea26a23bcfc5eeb54d11247fbb6c90242ed29/lean/Erdos699/Shape.lean#L253"]
+theorem erdos_699.variants.three_shape (n j : ℕ) (hj : 3 < j) (hjn : j ≤ n / 2)
+    (hce : ¬ ∃ p : ℕ, p.Prime ∧ 3 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 3) (Nat.choose n j)) :
+    ∃ e, (2 ^ e ∣ n ∨ 2 ^ e ∣ n - 1 ∨ 2 ^ e ∣ n - 2) ∧ 16 * (n - 1) ^ 3 ≤ 27 * (2 ^ e) ^ 4 := by
   sorry
 
 end Erdos699
