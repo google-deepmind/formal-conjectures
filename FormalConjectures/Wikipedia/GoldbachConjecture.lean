@@ -67,13 +67,14 @@ end GoldbachConjecture
 namespace TernaryGoldbachConjecture
 
 /--
-Can every odd integer greater than 5 be written as the sum of three primes?
-(A prime may be used more than once.)
+Every odd integer greater than $5$ can be written as the sum of three primes,
+with repetitions allowed.
 
-NB. While Harald Helfgott's solution is not published in a peer-reviewed journal yet,
-his results seem generally accepted. See his [paper](https://arxiv.org/abs/1312.7748).
+[Harald Helfgott](https://arxiv.org/abs/1312.7748) proved the theorem.
+Elliot Glazer formalized it in Lean using a different argument.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000074&version=1"]
 theorem ternaryGoldbach (n : ℕ) (hn : 5 < n) (hn_odd : Odd n) :
     ∃ p q r, Nat.Prime p ∧ Nat.Prime q ∧ Nat.Prime r ∧ n = p + q + r := by
   sorry

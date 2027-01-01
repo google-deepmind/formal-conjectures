@@ -71,7 +71,8 @@ theorem rainbow_turan_density_algebraic (k : ℕ) (hk : 0 < k) {W : Type} [Finit
   sorry
 
 /-- The conjecture holds when $H$ is a tree. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000086"]
 theorem rainbow_turan_density_tree_algebraic (k : ℕ) (hk : 0 < k) {W : Type} [Finite W]
     (T : SimpleGraph W) (hT : T.IsTree) : RainbowTuranDensityAlgebraic k T := by
   sorry

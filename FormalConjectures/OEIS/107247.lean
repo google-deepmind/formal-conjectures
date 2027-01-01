@@ -124,14 +124,19 @@ theorem known_prime_and_semiprimes :
     Nat.Prime.mul_isAlmostPrime_two (by norm_num) (by norm_num),
     Nat.Prime.mul_isAlmostPrime_two (by norm_num) prime_5045088967⟩
 
-def conjecture.answer : ℕ := sorry
+def conjecture.answer : Option ℕ := sorry
 
+open scoped Classical in
 /--
 Primes in this sequence include: $a(8) = 2$, which is next?
 -/
 @[category research open, question value, AMS 11]
 theorem conjecture :
-    conjecture.answer = a (sInf {n : ℕ | 8 < n ∧ (a n).Prime}) := by
+    conjecture.answer =
+      if ∃ n, 8 < n ∧ (a n).Prime then
+        some (a (sInf {n : ℕ | 8 < n ∧ (a n).Prime}))
+      else
+        none := by
   sorry
 
 end OeisA107247

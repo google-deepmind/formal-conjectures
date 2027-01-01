@@ -25,9 +25,12 @@ For even $n$, let $h(n)$ be the maximum number of halving lines determined by $n
 in the plane with no three collinear. In the notation of [ELSS73, Definition 4.4],
 $h(2m) = e_m$.
 
-*Reference:* [ELSS73](https://users.renyi.hu/~p_erdos/1973-07.pdf#page=7)
-P. Erdős, L. Lovász, A. Simmons and E. G. Straus, *Dissection graphs of planar point sets*,
-in *A Survey of Combinatorial Theory* (1973), 139–149, §§4–5.
+*References:*
+- [ELSS73](https://users.renyi.hu/~p_erdos/1973-07.pdf#page=7)
+  P. Erdős, L. Lovász, A. Simmons and E. G. Straus, *Dissection graphs of planar point sets*,
+  in *A Survey of Combinatorial Theory* (1973), 139–149, §§4–5.
+- [Gu26](https://hexagonmath.org/2612.02442) Q. Gu, *Almost-linear upper bounds for halving
+  lines and planar $k$-sets*, Hexagon 2612.02442 (2026).
 -/
 
 @[expose] public section
@@ -35,7 +38,7 @@ in *A Survey of Combinatorial Theory* (1973), 139–149, §§4–5.
 namespace Halving
 
 open Filter
-open scoped Asymptotics
+open scoped Asymptotics Topology
 
 /-- A point in the plane. -/
 abbrev Pt := ℝ × ℝ
@@ -92,6 +95,17 @@ determined by $2m$ points in the plane with no three collinear?
 @[category research open, question value, AMS 5 52]
 theorem halving_lines :
     (fun m : ℕ ↦ (h (2 * m) : ℝ)) =Θ[atTop] halving_lines.answer := by
+  sorry
+
+/--
+The maximum number of halving lines satisfies $h(n) = n^{1+o(1)}$ along even $n$
+[Gu26, Theorem 1.2]. In particular, $h(2m) = o(m^{1+\varepsilon})$ for every
+$\varepsilon > 0$, as conjectured in [ELSS73, Conjecture 5.2].
+-/
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000083&version=1"]
+theorem h_exponent :
+    Tendsto (fun k : ℕ => Real.log (h (2 * k)) / Real.log (2 * k)) atTop (𝓝 1) := by
   sorry
 
 end Halving
