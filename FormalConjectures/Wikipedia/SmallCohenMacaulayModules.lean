@@ -143,13 +143,15 @@ theorem isBalancedBigCohenMacaulay_iff_isSmallCohenMacaulay [Module.Finite R M] 
     IsBalancedBigCohenMacaulay R M ↔ IsSmallCohenMacaulay R M := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Existence of balanced big Cohen-Macaulay modules.** Every Noetherian local ring has a balanced
 big Cohen-Macaulay module: conjecture 8 of the Wikipedia list, and Theorem CMM of [Ho17]. Proved
 by Hochster in equal characteristic [Ho75a], and, using perfectoid methods, by André in mixed
 characteristic [An18].
 -/
-@[category research solved, AMS 13]
+@[category research solved, AMS 13,
+  formal_proof using lean4 at "https://github.com/synsis/CanonLeanBridge/blob/55b698cef228cf9a08ed854adb76b810a23a7694/proofs/SmallCohenMacaulay_BigCM/Bridge_SmallCohenMacaulay_BigCM.lean"]
 theorem exists_isBalancedBigCohenMacaulay :
     ∃ (W : Type u) (_ : AddCommGroup W) (_ : Module R W), IsBalancedBigCohenMacaulay R W := by
   sorry
