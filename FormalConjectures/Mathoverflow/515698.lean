@@ -20,15 +20,15 @@ public import FormalConjecturesUtil
 /-!
 # MathOverflow 515698
 
-Let $A = \{0,1,4,43,54,71,74,85,98,100\}$ and $B = \{0,2,10,22,34,40,47,55,66,89\}$ be subsets of the cyclic group `ℤ/102ℤ` (implemented as `ZMod 102`).  
-For a shift `s : ZMod 102` we write `A + s` (resp. `B + s`) for the translate
-`{a + s | a ∈ A}` (resp. `{b + s | b ∈ B}`).
+Let $A = \{0,1,4,43,54,71,74,85,98,100\}$ and $B = \{0,2,10,22,34,40,47,55,66,89\}$ be subsets of the cyclic group $\mathbb{Z}/102\mathbb{Z}$ (implemented as `ZMod 102`).
+For a shift `s : ZMod 102` we write $A + s$ (resp. $B + s$) for the translate
+$\{a + s \mid a \in A\}$ (resp. $\{b + s \mid b \in B\}$).
 
-A family `𝔉 = {S₁,…,S₁₉}` of such translates is **separating** if the map  
+A family $\mathfrak{F} = \{S_1, \dots, S_{19}\}$ of such translates is **separating** if the map
 
-$x \mapsto \{ i \mid x \in S_i \}$  
+$x \mapsto \{ i \mid x \in S_i \}$
 
-is injective; equivalently, the 102 subsets `{ i | x ∈ S_i }` of `{1,…,19}`
+is injective; equivalently, the 102 subsets $\{ i \mid x \in S_i \}$ of $\{1, \dots, 19\}$
 are pairwise distinct.
 
 The question asks whether a separating family of 19 translates exists.
@@ -55,7 +55,7 @@ def translate (C : Finset (ZMod 102)) (s : ZMod 102) : Finset (ZMod 102) :=
 
 /-- A family of 19 translates of `A` or `B` is separating if the incidence vectors of the
 points of `ZMod 102` are pairwise distinct. -/
-def separating (F : Finset (Finset (ZMod 102))) : Prop :=
+def IsSeparating (F : Finset (Finset (ZMod 102))) : Prop :=
   (∀ x y : ZMod 102,
       (∀ S ∈ F, (x ∈ S) ↔ (y ∈ S)) → x = y)
 
@@ -67,7 +67,7 @@ theorem mathoverflow_515698 :
         (∀ S ∈ F,
             ∃ (C : Finset (ZMod 102)) (s : ZMod 102),
               (C = A ∨ C = B) ∧ S = translate C s) ∧
-        separating F := by
+        IsSeparating F := by
   sorry
 
 end Mathoverflow515698
