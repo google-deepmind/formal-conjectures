@@ -203,4 +203,21 @@ theorem block_not_superstable : ¬ IsSuperstable block block := by
   obtain ⟨t, ht, hmatch⟩ := h (boardOf disturbed) hstart
   exact disturbed_no_return t ht hmatch
 
+/-- No superstable window is contained in a translate of the $5 \times 5$ square: the smallest
+axis-aligned rectangle containing a superstable window has width or height at least six.
+This is a partial result on Question 1, which remains open.
+
+A Lean 4 proof is in the public repository
+[seryn33/palomar-life-box55](https://github.com/seryn33/palomar-life-box55) at commit
+`e45fc66` (theorem `Mathoverflow132687.no_superstable_in_box55`). Its registration on
+Palomar was requested on 30 December 2026 and is pending; the Palomar link will be added
+through the `formal_proof` attribute once the entry is published.
+
+The work was assisted by AI models. -/
+@[category research solved, AMS 37 68]
+theorem mathoverflow_132687.variants.no_superstable_in_box55 (v : Cell) (W L : Finset Cell)
+    (hW : W ⊆ ((Finset.Icc (0 : ℤ) 4) ×ˢ (Finset.Icc (0 : ℤ) 4)).image (· + v)) :
+    ¬ IsSuperstable W L := by
+  sorry
+
 end Mathoverflow132687
