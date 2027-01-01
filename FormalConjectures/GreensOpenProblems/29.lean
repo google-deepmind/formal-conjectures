@@ -85,6 +85,56 @@ theorem green_29.variant :
             ∃ S : Finset G, -- No S ⊆ A requirement in this variant.
               c * (A.card : ℝ) ≤ (S.card : ℝ) ∧
               S ^ 8 ⊆ A ^ 4 := by
-  sorry
+  open Finset in
+  refine fun K _ => (exists_nat_gt K).elim fun L hL => ?_
+  have aux (m k : ℕ) : ∃ d : ℕ, ∀ {G : Type _} [Group G] [DecidableEq G] (A B : Finset G),
+      A⁻¹ = A → #(A * A) ≤ L * #A → B ⊆ A → #A ≤ k * #B → 9 * #(B * A) < m * #A →
+      ∃ S : Finset G, #A ≤ d * #S ∧ S ^ 8 ⊆ A ^ 4 := by
+    induction m generalizing k with | zero => exact ⟨1, by simp⟩ | succ m ih =>
+      let t := (L + 1) * k ^ 2
+      refine (ih t).elim fun d ih => ⟨d + t, fun {G} _ _ A B hi hA hB hk hm => ?_⟩
+      let C := B * A
+      let S := (A * A).filter fun x => #A ≤ t * B.convolution B⁻¹ x
+      have ha := Nat.pos_of_mul_pos_left ((Nat.zero_le _).trans_lt hm)
+      have hb : #A ≤ #C := card_le_card_mul_left (card_pos.mp (by nlinarith))
+      rcases em (∃ x ∈ S, #A < 9 * #(C \ x • C)) with ⟨x, hx, h⟩ | h
+      · have hc : (B ∩ x • B) * A ⊆ C ∩ x • C := by
+          simpa only [smul_mul_assoc] using inter_mul_subset (s₁ := B) (s₂ := x • B) (t := A)
+        obtain ⟨T, hT, ht⟩ := ih A (B ∩ x • B) hi hA (inter_subset_left.trans hB)
+          (by simpa only [card_inter_smul] using (mem_filter.mp hx).2)
+          (by nlinarith [card_le_card hc, card_sdiff_add_card_inter C (x • C)])
+        exact ⟨T, by nlinarith, ht⟩
+      refine ⟨S, le_trans (b := t * #S) (Nat.le_of_mul_le_mul_right ?_ ha) (by nlinarith), ?_⟩
+      · have he := sum_le_sum (s := A * A) fun x _ => show t * B.convolution B⁻¹ x ≤
+            A.card + if #A ≤ t * B.convolution B⁻¹ x then t * #A else 0 from by
+          have := Nat.mul_le_mul_left t ((@convolution_le_card_left _ _ _ B B⁻¹ x).trans
+            (card_le_card hB))
+          grind only
+        have hh := card_eq_sum_card_fiberwise (s := B ×ˢ B⁻¹) (t := A * A) (f := fun p => p.1 * p.2)
+          fun p hp => mul_mem_mul (hB (mem_product.mp hp).1)
+            (hi ▸ inv_subset_inv hB (mem_product.mp hp).2)
+        simp only [card_product, card_inv, card_mul_eq] at hh
+        rw [sum_add_distrib, ← sum_filter, sum_const, sum_const, ← mul_sum, ← hh,
+          smul_eq_mul, smul_eq_mul] at he
+        unfold S t at *
+        linarith [Nat.mul_le_mul_right #A hA, Nat.mul_le_mul_left (L+1) (Nat.pow_le_pow_left hk 2)]
+      · have bound (n : ℕ) : ∀ y ∈ S ^ n, 9 * #(C \ y • C) ≤ n * #A := by
+          induction n with | zero => simp | succ n ih =>
+            simp only [pow_succ', mem_mul, forall_exists_index, and_imp]
+            rintro _ a ha b hb rfl
+            have e := (card_le_card (sdiff_triangle C (a • C) (a • b • C))).trans (card_union_le ..)
+            rw [← smul_finset_sdiff, card_smul_finset, ← mul_smul] at e
+            nlinarith [le_of_not_gt (fun e => h ⟨a, ha, e⟩), ih b hb]
+        have hc : C ⊆ A * A := mul_subset_mul_right hB
+        rw [show A ^ 4 = A * A * (A * A)⁻¹ by rw [mul_inv_rev, hi, ← sq A, ← pow_add]]
+        refine fun x hx => mul_subset_mul hc (inv_subset_inv hc) (convolution_pos.mp ?_)
+        linarith [bound 8 x hx, card_sdiff_add_card_inter C (x • C), card_inter_smul C C x]
+  refine (aux (9 * L + 1) 1).elim fun d hd => ⟨(↑d + 1)⁻¹, by positivity, fun {G} _ _ A hA => ?_⟩
+  have h : #(A * A) ≤ L * #A := by
+    exact_mod_cast hA.card_mul_self_le.trans (mul_le_mul_of_nonneg_right hL.le (by positivity))
+  obtain ⟨S, hs, hS⟩ := hd A A (coe_injective (by rw [coe_inv, hA.inv_eq_self])) h
+    (by rfl) (by simp) (by nlinarith [card_pos.mpr (show A.Nonempty from ⟨1, hA.one_mem⟩)])
+  exact ⟨S, (inv_mul_le_iff₀ (by positivity : (0 : ℝ) < ↑d + 1)).mpr
+    (by exact_mod_cast hs.trans (Nat.mul_le_mul_right _ (Nat.le_succ d))), hS⟩
 
 end Green29
