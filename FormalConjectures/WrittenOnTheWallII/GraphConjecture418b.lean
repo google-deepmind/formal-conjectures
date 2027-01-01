@@ -41,7 +41,8 @@ where $i(G)$ is the independent domination number (the minimum size of an indepe
 set), $\alpha(H)$ is the independence number of $H$, $A$ is the set of vertices of minimum degree,
 $N(S)$ is the set of vertices adjacent to a vertex of $S$, and $p(G)$ is the path covering number.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://doi.org/10.5281/zenodo.25133514"]
 theorem conjecture418b (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected)
     (hn : 3 < Fintype.card α) :
     let A := Finset.univ.filter fun v => G.degree v = G.minDegree
