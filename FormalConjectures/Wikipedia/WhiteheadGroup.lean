@@ -146,7 +146,8 @@ theorem transvection_mem_whiteheadTrivialGenerators (G : Type*) [Group G]
 **Trivial group case**: $\operatorname{Wh}(G) = 0$ when $G$ is trivial, via Euclidean row and
 column reduction over $\mathbb{Z}$.
 -/
-@[category textbook, AMS 19 20]
+@[category textbook, AMS 19 20, formal_proof using lean4 at
+  "https://github.com/JimmyHungX/formal-proofs/blob/5e2f4870fdd9c52ba1591db5d6e257b010940fe9/FormalProofs/WhiteheadGroup.lean#L581"]
 theorem hasTrivialWhiteheadGroup_of_subsingleton (G : Type*) [Group G] [Subsingleton G] :
     HasTrivialWhiteheadGroup G := by
   sorry
