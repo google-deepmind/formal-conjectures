@@ -67,9 +67,7 @@ def InLocalMaxIdeal (P : Ideal AlgIntRing) (z : ℂ) : Prop :=
 
 /-- Predicate that $\chi : G \to \mathbb{C}$ is the character of a finite-dimensional irreducible
 complex representation of $G$. -/
-def IsIrrCharacter (G : Type*) [Group G] [Fintype G] (χ : G → ℂ) : Prop :=
-  ∃ (d : ℕ) (ρ : Representation ℂ G (Fin d → ℂ)),
-    Representation.IsIrreducible ρ ∧ χ = ρ.character
+abbrev IsIrrCharacter := Representation.IsIrrCharacter
 
 open scoped Classical in
 /-- Group-algebra coefficient at $g \in G$ of the central idempotent
