@@ -87,6 +87,16 @@ theorem green_74.variants.order :
   sorry
 
 /--
+For $d = 4$, the answer to `green_74.variants.order` is $f(4, N) = \Theta(N^2)$ as $N \to \infty$.
+See `Green74.order_dim_four` in the linked Lean proof.
+-/
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-02-000062&version=1"]
+theorem green_74.variants.order_dim_four :
+    (fun N : ℕ ↦ (maxNoFiveCoplanar 4 N : ℝ)) =Θ[atTop] (fun N : ℕ ↦ (N : ℝ) ^ 2) := by
+  sorry
+
+/--
 [Gr24] writes: "I do not know if there can be such a set of size $N^{d-100}$." We read this as
 the question whether, for every $d$, $f(d, N) \ge N^{d - 100}$ for all sufficiently large $N$.
 
