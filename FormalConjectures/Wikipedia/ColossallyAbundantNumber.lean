@@ -167,8 +167,16 @@ theorem areConsecutiveColossallyAbundant_bounds {m n : ℕ}
     fun h5 => not_isColossallyAbundant_three_and_five.2 (h5 ▸ hn)⟩
 
 /-- **Alaoglu–Erdős Prime-Ratio Conjecture** [AE44]: whenever $m < n$ satisfy
-`AreConsecutiveColossallyAbundant m n`, $n = p m$ for some prime $p$. -/
-@[category research open, AMS 11]
+`AreConsecutiveColossallyAbundant m n`, $n = p m$ for some prime $p$.
+
+The conjecture holds: it follows from `alaoglu_erdos_prime_powers_rational_conjecture` (proved from
+the Four Exponentials Conjecture, registered as
+[PALOMAR-2026-12-19-000097](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000097)).
+Independent Lean 4 formalizations include
+[`kimihiro64/alaoglu-erdos-lean`](https://github.com/kimihiro64/alaoglu-erdos-lean) and
+[`Magicalliuning/colossally-abundant-prime-ratio-lean`](https://github.com/Magicalliuning/colossally-abundant-prime-ratio-lean).
+-/
+@[category research solved, AMS 11]
 theorem alaoglu_erdos_colossally_abundant_prime_ratio_conjecture (m n : ℕ)
     (h : AreConsecutiveColossallyAbundant m n) :
     ∃ p : ℕ, p.Prime ∧ n = p * m := by
