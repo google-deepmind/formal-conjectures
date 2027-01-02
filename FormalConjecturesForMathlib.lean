@@ -196,6 +196,8 @@ public import FormalConjecturesForMathlib.Dynamics.SymbolicDynamics.BlockComplex
 public import FormalConjecturesForMathlib.Economics.AdditiveAuction
 public import FormalConjecturesForMathlib.Economics.LotteryUtility
 public import FormalConjecturesForMathlib.Economics.PlanarScreening
+public import FormalConjecturesForMathlib.FieldTheory.CyclotomicClosure
+public import FormalConjecturesForMathlib.FieldTheory.Hilbertian
 public import FormalConjecturesForMathlib.FieldTheory.MilnorKTheory
 public import FormalConjecturesForMathlib.FieldTheory.MvRatFunc.Defs
 public import FormalConjecturesForMathlib.Geometry.Euclidean
@@ -208,6 +210,7 @@ public import FormalConjecturesForMathlib.Geometry.«2d»
 public import FormalConjecturesForMathlib.Geometry.«3d»
 public import FormalConjecturesForMathlib.GroupTheory.DerivedLength
 public import FormalConjecturesForMathlib.GroupTheory.ElementOrders
+public import FormalConjecturesForMathlib.GroupTheory.EmbeddingProblem
 public import FormalConjecturesForMathlib.GroupTheory.GroupAction.InvolutionFixedPoints
 public import FormalConjecturesForMathlib.GroupTheory.GroupAction.MovedPoints
 public import FormalConjecturesForMathlib.GroupTheory.GroupAction.OrbitCounts
