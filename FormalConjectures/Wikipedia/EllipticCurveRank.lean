@@ -34,6 +34,11 @@ public import FormalConjecturesUtil
 - [OAI26] OpenAI. The two-primary Birch–Swinnerton-Dyer formula in Selmer corank at most one,
    OpenAI Math Release preprint (2026),
    https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-two-primary-Birch-Swinnerton-Dyer-formula-in-Selmer-corank-at-most-one-September-24-2026/paper.pdf
+- [OAIMath] OpenAI. math, a Lean development,
+   https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15
+- [Li27] Yifeng Li. Goldfeld's conjecture over every number field: ranks of quadratic twists in
+   discriminant order with prescribed local classes, Zenodo preprint (2027),
+   https://doi.org/10.5281/zenodo.25857822
 - [Wikipedia](https://en.wikipedia.org/wiki/Rank_of_an_elliptic_curve)
 - [ICARM](https://elliptic-rank.icarm.cloud/curve/273)
 - [Stoll] Michael Stoll. EllipticCurves, a Lean 4 formalization of the Mordell–Weil theorem
@@ -202,7 +207,16 @@ family of $E$ implies Goldfeld's conjecture for $E$.
 OpenAI proposes a proof in an unrefereed preprint. By [OAI26, Theorem 1.1], an elliptic curve
 over $\mathbb{Q}$ whose $2^\infty$-Selmer group has corank at most $1$ has Mordell–Weil rank and
 analytic rank equal to that corank. By [Smith2025, Theorem 1.1], ordered by $|d|$, 50% of the
-twists $E^d$ have $2^\infty$-Selmer corank $0$ and 50% have corank $1$. -/
+twists $E^d$ have $2^\infty$-Selmer corank $0$ and 50% have corank $1$.
+
+[Li27, Theorem B] proves in Lean, over every number field and for twists with prescribed local
+classes ordered by the norm of the relative discriminant, that ranks $0$ and $1$ have densities
+$1 - \rho_-$ and $\rho_-$ for an explicit local weight $\rho_-$, with $\rho_- = 1/2$ over a field
+with a real place when the family is free there. The proof is relative to hypotheses that include
+the rank part of the Birch–Swinnerton-Dyer conjecture over number fields (see
+`FormalConjectures/Millennium/BSD.lean`) and finiteness of Tate–Shafarevich groups, which OpenAI's
+unrefereed Lean development [OAIMath] claims to prove. Over $\mathbb{Q}$ this ordering is by the
+absolute value of the discriminant of $\mathbb{Q}(\sqrt d)$, not by $|d|$. -/
 @[category research open, AMS 11 14]
 theorem goldfeld_conjecture (E : RatEllipticCurve) (r : ℕ) (hr : r = 0 ∨ r = 1) :
     atTop.Tendsto
@@ -218,7 +232,12 @@ For the Mordell–Weil rank used here this is an unconditional theorem: by Theor
 [Smith2025], $100\%$ of the twists $E^d$ have $2^\infty$-Selmer corank $0$ or $1$, and the
 Mordell–Weil rank is at most the $2^\infty$-Selmer corank (equation (1.1) there), so the twists
 of rank at least $2$ have density $0$. The corresponding statement for the analytic rank is
-open. -/
+open.
+
+[Li27, Theorem E(b)] proves in Lean, relative to classical theorems on abelian varieties taken as
+hypotheses, the analogue over every number field in the ordering by the norm of the relative
+discriminant: in every set of twists of positive lower density, all positive integer moments of
+$\max(\operatorname{rank} E^d - 1, 0)$ tend to $0$. -/
 @[category research solved, AMS 11 14]
 theorem goldfeld_conjecture.variants.two_le (E : RatEllipticCurve) (r : ℕ) (hr : 2 ≤ r) :
     atTop.Tendsto
@@ -234,7 +253,12 @@ non-isomorphic curves: if $B = 0$ then $E^{-d} = E^d$.)
 
 OpenAI states this as [OAI26, Corollary 16.1] in an unrefereed preprint: among the squarefree
 $d$ with $0 < |d| \le X$, the twists of $2^\infty$-Selmer corank $j$ have density $1/2$ for
-$j = 0, 1$, and they have rank $j$. -/
+$j = 0, 1$, and they have rank $j$.
+
+[Li27, Corollary 1.1] proves in Lean that ranks $0$ and $1$ each have density $1/2$ among the
+squarefree $d \neq 1$ ordered by the absolute value of the discriminant of $\mathbb{Q}(\sqrt d)$
+instead of $|d|$, relative to the hypotheses of [Li27, Theorem B] (see `goldfeld_conjecture`) and
+the value $-1$ of the local root number at the real place. -/
 @[category research open, AMS 11 14]
 theorem goldfeld_conjecture.variants.squarefree (E : RatEllipticCurve) (r : ℕ)
     (hr : r = 0 ∨ r = 1) :
