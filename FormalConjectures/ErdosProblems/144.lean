@@ -81,7 +81,8 @@ theorem erdos_144.variants.maier_tenenbaum (β : ℝ) (hβ : β < Real.log 3 - 1
 Erdős–Hall [ErHa79]: if $\beta > \log 3 - 1$, the set of $n$ with divisors
 $d_1 < d_2 < d_1 (1 + (\log n)^{-\beta})$ has density $0$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000136"]
 theorem erdos_144.variants.erdos_hall (β : ℝ) (hβ : Real.log 3 - 1 < β) :
     (veryCloseDivisorSet β).HasDensity 0 := by
   sorry

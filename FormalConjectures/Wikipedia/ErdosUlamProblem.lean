@@ -23,6 +23,7 @@ public import FormalConjecturesUtil
 
 *References:*
 * [Wikipedia](https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93Ulam_problem)
+* [Erdős Problem 212](https://www.erdosproblems.com/212)
 * [Ul60] Ulam, S. M. (1960). *A Collection of Mathematical Problems.* Interscience, p. 40.
 * [SdZ10] Solymosi, J. and de Zeeuw, F. (2010). "On a question of Erdős and Ulam."
   *Discrete Comput. Geom.* 43, pp. 393--401. [arXiv:0806.3095](https://arxiv.org/abs/0806.3095)
@@ -48,13 +49,14 @@ def PairwiseRationalDistances (S : Set (EuclideanSpace ℝ (Fin 2))) : Prop :=
 **The Erdős–Ulam problem (Ulam 1945).**
 
 Is there a dense subset of the plane whose points are at pairwise rational distances?
-Conjecturally, no such set exists. Solymosi and de Zeeuw [SdZ10] proved that if a
-rational-distance set has infinitely many points on a line or circle, all but finitely many
-points lie on that line or circle.
+The answer is no. Guillabert gave a Lean proof for the complex-plane formulation
+(`Erdos212.erdos_212`), registered as
+[PALOMAR-2026-12-19-000062](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000062).
+The real and imaginary coordinate map preserves distances and density.
 -/
-@[category research open, question, AMS 51 52]
+@[category research solved, question, AMS 51 52]
 theorem erdos_ulam_problem :
-    ∃ S : Set (EuclideanSpace ℝ (Fin 2)), Dense S ∧ PairwiseRationalDistances S := by
+    ¬ ∃ S : Set (EuclideanSpace ℝ (Fin 2)), Dense S ∧ PairwiseRationalDistances S := by
   sorry
 
 /--

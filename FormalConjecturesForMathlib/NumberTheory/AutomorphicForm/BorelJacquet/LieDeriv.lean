@@ -466,8 +466,8 @@ lemma lieDerivC_smul (c : ℂ) (Z : Matrix n n ℂ) : lieDerivC (c • Z) = c �
       Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im]
     match_scalars
     all_goals ring_nf
-    all_goals (try simp only [Complex.I_sq])
-    all_goals ring
+    simp only [Complex.I_sq]
+    ring
   simpa [Complex.re_add_im] using key c.re c.im Z
 
 lemma lieDerivC_bracket (Z W : Matrix n n ℂ) :
@@ -480,8 +480,8 @@ lemma lieDerivC_bracket (Z W : Matrix n n ℂ) :
     mul_smul_comm, smul_smul, smul_add]
   match_scalars
   all_goals ring_nf
-  all_goals (try simp only [Complex.I_sq])
-  all_goals ring
+  all_goals simp only [Complex.I_sq]
+  ring
 
 end Smooth
 

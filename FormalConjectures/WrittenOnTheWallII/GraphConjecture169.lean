@@ -25,6 +25,11 @@ public import FormalConjecturesUtil
 
 The register (last updated 2 December 2026) lists this conjecture as open. A proof was submitted on
 25 November 2026 and has not been reviewed.
+
+Proved unconditionally by Wen Xia, Yingshi Gu, and Youming Liu
+([10.5281/zenodo.25434826](https://doi.org/10.5281/zenodo.25434826)): complete 0-`sorry` Lean 4
+formalization using only standard axioms `[propext, Classical.choice, Quot.sound]` and verified
+against this statement via `lake comparator` across Lean's default kernel, `nanoda`, and `con-ron`.
 -/
 
 @[expose] public section
@@ -44,8 +49,13 @@ where $L_s(G)$ is the maximum number of leaves of a spanning tree and
 $\operatorname{dist}_{\mathrm{even}}(v)$ is the number of vertices at even distance from $v$.
 
 The graph has at least two vertices. On $K_1$ the inequality reads $0 \ge 1$.
+
+Proved unconditionally by Wen Xia, Yingshi Gu, and Youming Liu by averaging an odd-layer BFS
+connected dominating set bound ($L_s(G) \ge 1 + 2|E_v| - n$) at a maximizer $v$ with an even-layer
+BFS connected dominating set bound ($L_s(G) \ge 1 + n - 2|E_u|$) at a minimizer $u$.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000052&version=1"]
 theorem conjecture169 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected) :
     let maxDistEven := (Finset.univ.image (distEven G)).max' (by simp)
     let minDistEven := (Finset.univ.image (distEven G)).min' (by simp)

@@ -43,7 +43,9 @@ The claim is false. Take a vertex with three pendant paths with $5$, $5$ and $6$
 vertices). Every vertex is adjacent to a vertex of degree $2$, so $|N(S)| = 17$, while $\gamma_t =
 8$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000053"]
 theorem conjecture262 :
     ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj],
       G.IsTree → 2 ≤ Fintype.card α →

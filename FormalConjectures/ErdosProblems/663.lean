@@ -50,10 +50,16 @@ theorem erdos_663 : ∀ k ≥ 2, ∃ error : ℕ → ℝ,
 /--
 The stronger conjecture is that $q(n,k(n))<(1+o(1))\log n$ whenever
 $k(n)=o(\log n)$ and $k(n)\geq 2$ for all sufficiently large $n$.
+
+Nicolas Fernando Martini disproved this variant (Palomar PALOMAR-2026-12-19-000156, v1).
+With $k(n) = \max(2, \lfloor 30 \log n / \log \log n \rfloor)$, there are arbitrarily large $n$
+for which every prime not dividing $\prod_{1 \leq i \leq k(n)} (n + i)$ exceeds $2 \log n$.
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000156&version=1"]
 theorem erdos_663.variants.growing_k :
-    ∀ k : ℕ → ℕ, (∀ᶠ n in atTop, 2 ≤ k n) →
+    ¬ ∀ k : ℕ → ℕ, (∀ᶠ n in atTop, 2 ≤ k n) →
       (fun n ↦ (k n : ℝ)) =o[atTop] (fun n ↦ Real.log n) →
         ∃ error : ℕ → ℝ, error =o[atTop] (fun _ ↦ (1 : ℝ)) ∧ ∀ᶠ n in atTop,
           let P : ℕ := ∏ i ∈ Finset.Icc 1 (k n), (n + i)
@@ -61,12 +67,14 @@ theorem erdos_663.variants.growing_k :
             (q : ℝ) < (1 + error n) * Real.log n := by
   sorry
 
-/-- The varying parameter question includes every constant choice of $k\geq 2$. -/
+/-- A counterexample for a fixed $k \geq 2$ would also refute the varying parameter conjecture
+by taking the constant function with value $k$. -/
 @[category test, AMS 11]
-theorem erdos_663_of_growing_k (h : type_of% erdos_663.variants.growing_k) :
-    type_of% erdos_663 := by
-  intro k hk
-  exact h (fun _ ↦ k) (Eventually.of_forall fun _ ↦ hk) Real.isLittleO_const_log_atTop.natCast_atTop
+theorem growing_k_of_not_erdos_663 (h : ¬ type_of% erdos_663) :
+    type_of% erdos_663.variants.growing_k := by
+  intro hgrow
+  exact h fun k hk ↦ hgrow (fun _ ↦ k) (Eventually.of_forall fun _ ↦ hk)
+    Real.isLittleO_const_log_atTop.natCast_atTop
 
 -- TODO: Formalize the easy bound $q(n,k) < (1+o(1))k\log n$ recorded in the source.
 

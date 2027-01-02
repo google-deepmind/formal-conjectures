@@ -314,6 +314,17 @@ theorem minimum_overlap.variants.lower.white_2022 :
     0.379005 ≤ atTop.liminf MinOverlapQuotient := by
   sorry
 
+/--
+A lower bound of $38058 / 100000 = 0.380580$: the minimum overlap constant is at least $0.380580$
+(holding uniformly as $M(N) / N \ge 0.380580$ for every integer $N \ge 1$).
+See [PALOMAR-2026-12-05-000043](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000043&version=1).
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000043&version=1"]
+theorem minimum_overlap.variants.lower.bound_38058_100000 :
+    (38058 : ℝ) / 100000 ≤ atTop.liminf MinOverlapQuotient := by
+  sorry
+
 set_option linter.style.formal_proof_palomar false in
 /--
 The example (with $N$ even), $A = \{\frac N 2 + 1, \dots, \frac{3N}{2}\}$
@@ -362,7 +373,7 @@ Find a better lower bound!
 -/
 @[category research open, question value, AMS 5 11]
 theorem erdos_36.variants.lower:
-    ∃ (c : ℝ), 0.379005 < c ∧ c ≤ atTop.liminf MinOverlapQuotient ∧ c =
+    ∃ (c : ℝ), 0.380580 < c ∧ c ≤ atTop.liminf MinOverlapQuotient ∧ c =
       erdos_36.variants.lower.answer := by
   sorry
 

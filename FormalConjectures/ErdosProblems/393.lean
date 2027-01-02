@@ -224,7 +224,8 @@ theorem f_le_of_hasWidth {n m : ℕ} (hm : HasWidth n m) : f n ≤ m :=
 /-- The infimum is attained, so it is a genuine admissible minimum. -/
 @[category API, AMS 11]
 theorem f_hasWidth (n : ℕ) (hn : 2 ≤ n) : HasWidth n (f n) := by
-  exact Nat.sInf_mem (hasWidth_exists n hn)
+  obtain ⟨m, hm⟩ := hasWidth_exists n hn
+  exact Nat.sInf_mem (s := {m | HasWidth n m}) ⟨m, hm⟩
 
 /-- The factorization `2! = 1 * 2` has diameter one. -/
 @[category test, AMS 11]

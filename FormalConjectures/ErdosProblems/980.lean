@@ -37,27 +37,9 @@ open Filter Asymptotics
 
 namespace Erdos980
 
-/-- $n_k(p)$: the least positive integer which is not a $k$-th power residue modulo $p$. If every
-integer is a $k$-th power residue (for example if $\gcd(k, p - 1) = 1$) the value is $0$; this
-does not happen for the primes $p \equiv 1 \pmod k$ with $k \geq 2$ used below. -/
-noncomputable def leastNonresidue (k p : ℕ) : ℕ :=
-  sInf {n : ℕ | 0 < n ∧ ¬ ∃ x : ZMod p, x ^ k = (n : ZMod p)}
-
 /-- $\sum n_k(p)$ over the primes $p < x$ with $p \equiv 1 \pmod k$. -/
 noncomputable def residueSum (k : ℕ) (x : ℝ) : ℝ :=
-  ∑ p ∈ (Nat.primesBelow ⌈x⌉₊).filter (fun p ↦ p % k = 1), (leastNonresidue k p : ℝ)
-
-/-- $2$ is the least quadratic nonresidue modulo $3$. -/
-@[category test, AMS 11]
-theorem leastNonresidue_two_three : leastNonresidue 2 3 = 2 := by
-  have h2 : 2 ∈ {n : ℕ | 0 < n ∧ ¬ ∃ x : ZMod 3, x ^ 2 = (n : ZMod 3)} :=
-    ⟨by norm_num, by decide⟩
-  refine le_antisymm (Nat.sInf_le h2) (le_csInf ⟨2, h2⟩ ?_)
-  rintro n ⟨hn, hn'⟩
-  by_contra! h
-  have h1 : n = 1 := by omega
-  subst h1
-  exact hn' ⟨1, by decide⟩
+  ∑ p ∈ (Nat.primesBelow ⌈x⌉₊).filter (fun p ↦ p % k = 1), (Nat.leastNonresidue k p : ℝ)
 
 /--
 Let $k\geq 2$ and $n_k(p)$ denote the least $k$th power nonresidue of $p$. Is it true that

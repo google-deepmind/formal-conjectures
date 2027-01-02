@@ -36,7 +36,9 @@ The following identity holds:
 $\sum_{n=0}^{\infty} \frac{1 + 14 n + 76 n^2 + 168 n^3}{2^{20 n}} \binom{2n}{n}^7 = \frac{32}{\pi^3}.$
 This was originally conjectured in [G2003] by Guillera and proven in [A2025] by Au.
 -/
-@[category research solved, AMS 11 33]
+@[category research solved, AMS 11 33,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000007&version=1"]
 theorem gourevitch_series_identity :
     ∑' n : ℕ, ((1 + 14 * n + 76 * n ^ 2 + 168 * n ^ 3) / (2 ^ (20 * n)) : ℝ)
       * Nat.centralBinom n ^ 7 = 32 / (Real.pi ^ 3) := by

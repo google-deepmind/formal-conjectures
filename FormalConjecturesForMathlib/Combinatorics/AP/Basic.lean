@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import Mathlib.Algebra.Module.NatInt
+public import Mathlib.Combinatorics.Additive.AP.Three.Defs
 public import Mathlib.Data.ENat.Lattice
 public import Mathlib.Data.Set.Card
 import Mathlib.Tactic.IntervalCases
@@ -228,6 +229,88 @@ theorem Set.IsAPOfLengthFree.maxCard_zero (N : ℕ) : maxCard 0 N = N := by
 theorem Set.IsAPOfLengthFree.maxCard_one (N : ℕ) : maxCard 1 N = N := by
   nth_rw 2 [← maxCard_zero N]
   simp [maxCard, isAPOfLengthFree_one, isAPOfLengthFree_zero]
+
+section
+
+open Set
+
+/-- The general arithmetic-progression predicate at length three agrees with Mathlib's
+three-term progression predicate on natural numbers. -/
+theorem Set.isAPOfLengthFree_three_iff_threeAPFree {s : Set ℕ} :
+    s.IsAPOfLengthFree 3 ↔ ThreeAPFree s := by
+  rw [threeAPFree_iff_eq_right]
+  constructor
+  · intro hf a ha b hb c hc habc
+    have eliminate (x y z : ℕ) (hx : x ∈ s) (hy : y ∈ s) (hz : z ∈ s)
+        (h : x + z = y + y) (hlt : x < z) : False := by
+      have hxy : x < y := by omega
+      have hyz : y < z := by omega
+      have hcard : ({x, y, z} : Set ℕ).encard = 3 := by
+        rw [encard_insert_of_notMem (by simp [hxy.ne, hlt.ne]),
+          encard_insert_of_notMem (by simp [hyz.ne]), encard_singleton]
+        rfl
+      have hAP : ({x, y, z} : Set ℕ).IsAPOfLength 3 := by
+        refine ⟨x, y - x, hcard, ?_⟩
+        ext w
+        simp only [mem_insert_iff, mem_singleton_iff, mem_ofPred_eq, nsmul_eq_mul]
+        constructor
+        · rintro (rfl | rfl | rfl)
+          · exact ⟨0, by decide, by simp⟩
+          · exact ⟨1, by decide, by omega⟩
+          · exact ⟨2, by decide, by omega⟩
+        · rintro ⟨n, hn, rfl⟩
+          have hn' : n < 3 := by exact_mod_cast hn
+          interval_cases n <;> omega
+      have hs : ({x, y, z} : Set ℕ) ⊆ s :=
+        insert_subset hx (insert_subset hy (singleton_subset_iff.mpr hz))
+      exact (by decide : ¬ (3 : ℕ∞) ≤ 1) (hf _ hs hAP)
+    rcases lt_trichotomy a c with h | h | h
+    · exact (eliminate a b c ha hb hc habc h).elim
+    · exact h
+    · exact (eliminate c b a hc hb ha (by omega) h).elim
+  · intro h t hts ht
+    obtain ⟨a, d, hcard, heq⟩ := ht
+    have hm (n : ℕ) (hn : n < 3) : a + n • d ∈ s := hts <| by
+      rw [heq]
+      exact ⟨n, by exact_mod_cast hn, rfl⟩
+    have he := h (hm 0 (by decide)) (hm 1 (by decide)) (hm 2 (by decide)) (by
+      simp
+      omega)
+    simp only [nsmul_eq_mul] at he
+    have hd : d = 0 := by omega
+    have ht' : t = {a} := by
+      rw [heq, hd]
+      ext w
+      simp only [nsmul_zero, add_zero, mem_ofPred_eq, mem_singleton_iff]
+      exact ⟨fun ⟨_, _, h⟩ => h.symm, fun h => ⟨0, by decide, h.symm⟩⟩
+    have : t.encard = 3 := hcard
+    simp [ht'] at this
+
+/-- For three-term progressions, the extremal cardinality in the interval $\{1, \ldots, N\}$
+equals the Roth number on $\{0, \ldots, N - 1\}$. -/
+theorem Set.IsAPOfLengthFree.maxCard_three_eq_rothNumberNat (N : ℕ) :
+    Set.IsAPOfLengthFree.maxCard 3 N = rothNumberNat N := by
+  have hI : Finset.Icc 1 N = Finset.Ico 1 (N + 1) := by
+    ext n
+    simp only [Finset.mem_Icc, Finset.mem_Ico]
+    omega
+  have hR : addRothNumber (Finset.Icc 1 N) = rothNumberNat N := by
+    rw [hI, addRothNumber_Ico, Nat.add_sub_cancel]
+  rw [← hR]
+  unfold Set.IsAPOfLengthFree.maxCard
+  apply le_antisymm
+  · apply csSup_le
+    · exact ⟨0, ⟨∅, Finset.empty_subset _, by simp [Set.isAPOfLengthFree_three_iff_threeAPFree], rfl⟩⟩
+    · rintro _ ⟨t, ht, hfree, rfl⟩
+      exact (Set.isAPOfLengthFree_three_iff_threeAPFree.mp hfree).le_addRothNumber ht
+  · obtain ⟨t, ht, hcard, hfree⟩ := addRothNumber_spec (Finset.Icc 1 N)
+    apply le_csSup
+    · refine ⟨N, ?_⟩
+      rintro _ ⟨u, hu, -, rfl⟩
+      simpa using Finset.card_le_card hu
+    · exact ⟨t, ht, Set.isAPOfLengthFree_three_iff_threeAPFree.mpr hfree, hcard⟩
+
+end
 
 /-- A set `A` contains an arithmetic progression of length `k` with difference `d`. -/
 def Set.ContainsAP (A : Set α) (k : ℕ) (d : α) : Prop :=

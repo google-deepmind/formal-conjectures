@@ -135,12 +135,37 @@ theorem blank_positions_prefix :
 @[category API, AMS 37 68]
 theorem step_parity (s : State) :
     ((step s).pos.1 + (step s).pos.2) % 2 ≠ (s.pos.1 + s.pos.2) % 2 := by
-  sorry
+  obtain ⟨g, ⟨x, y⟩, d⟩ := s
+  cases d <;> cases h : g (x, y) <;>
+    simp [step, h, Dir.turnLeft, Dir.turnRight, Dir.delta] <;> omega
 
 /-- Langton's ant is time-reversible: `step` is a bijection on `State`. -/
 @[category API, AMS 37 68]
 theorem step_bijective : Function.Bijective step := by
-  sorry
+  constructor
+  · rintro ⟨g, ⟨x, y⟩, d⟩ ⟨g', ⟨x', y'⟩, d'⟩ h
+    simp only [step, State.mk.injEq, Prod.mk.injEq] at h
+    obtain ⟨hg, ⟨hx, hy⟩, hd⟩ := h
+    rw [hd] at hx hy
+    obtain rfl : x = x' := by omega
+    obtain rfl : y = y' := by omega
+    have hc : g = g' := by
+      funext p
+      have := congrFun hg p
+      by_cases hp : p = (x, y) <;> simp_all
+    subst hc
+    cases h : g (x, y) <;> cases d <;> cases d' <;> simp_all [Dir.turnLeft, Dir.turnRight]
+  · rintro ⟨g, ⟨x, y⟩, d⟩
+    -- the ant came from the cell `q` behind it, and the colour left at `q` tells how it turned
+    let q : ℤ × ℤ := (x - d.delta.1, y - d.delta.2)
+    refine ⟨⟨fun p ↦ if p = q then !g q else g p, q,
+      if g q then d.turnLeft else d.turnRight⟩, ?_⟩
+    have hd : (if !g q then (if g q then d.turnLeft else d.turnRight).turnLeft
+        else (if g q then d.turnLeft else d.turnRight).turnRight) = d := by
+      cases g q <;> cases d <;> rfl
+    simp only [step, ite_true, hd, State.mk.injEq, and_true, Bool.not_not]
+    refine ⟨funext fun p ↦ ?_, by simp [q]⟩
+    by_cases hp : p = q <;> simp [hp]
 
 /-- **Unboundedness (Bunimovich–Troubetzkoy).** From any initial configuration (finite or
 infinite), Langton's ant visits cells arbitrarily far from the origin ([BuTr92]). -/

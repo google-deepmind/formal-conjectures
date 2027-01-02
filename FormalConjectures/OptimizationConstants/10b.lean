@@ -101,7 +101,7 @@ example {m : ℕ} (hm : m ≥ 2) : ¬hasMatrixProperty (1 : Matrix (Fin m) (Fin 
   specialize h s s ⟨hs, hs⟩
   have : (2 : ℝ) ≤ (1 : ℝ) := by calc
     (2 : ℝ) ≤ (m : ℝ) := by norm_cast -- hm
-    _ = ‖∑ i, ∑ j, (1 : Matrix (Fin m) (Fin m) ℂ) i j * s i * s j‖ := by unfold s; simp [one_apply]
+    _ = ‖∑ i, ∑ j, (1 : Matrix (Fin m) (Fin m) ℂ) i j * s i * s j‖ := by unfold s; simp [Matrix.one_apply]
     _ ≤ (1 : ℝ) := h
   exact absurd this (by norm_num)
 

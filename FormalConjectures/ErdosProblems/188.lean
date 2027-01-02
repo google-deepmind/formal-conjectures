@@ -38,7 +38,7 @@ points unit distance apart, and no $k$-term arithmetic progression of blue point
 -/
 def s := { k : ℕ | ∃ blue : Set ℂ,
   (Set.univ \ blue).Pairwise (fun c₁ c₂ => dist c₁ c₂ ≠ 1) ∧
-    ¬ (∃ᵉ (bs ⊆ blue) (z) (d), ‖d‖ = 1 ∧ bs.IsAPOfLengthWith k z d) }
+    ¬ (∃ bs ⊆ blue, ∃ z, ∃ d, ‖d‖ = 1 ∧ bs.IsAPOfLengthWith k z d) }
 
 def erdos_188.answer : ℕ := sorry
 

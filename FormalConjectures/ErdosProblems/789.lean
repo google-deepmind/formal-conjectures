@@ -55,7 +55,7 @@ size $\geq m$ such that subset sums of $B$ can only ever coincide when the
 subsets have the same cardinality. -/
 def IsSubsetSumSeparatingCard (n m : ℕ) : Prop :=
   ∀ A : Finset ℤ, #A = n → ∃ B : Finset ℤ, B ⊆ A ∧ m ≤ #B ∧
-    (∀ᵉ (T ⊆ B) (S ⊆ B), S.Nonempty → T.Nonempty → ∑ a ∈ T, a = ∑ b ∈ S, b → #T = #S)
+    (∀ T ⊆ B, ∀ S ⊆ B, S.Nonempty → T.Nonempty → ∑ a ∈ T, a = ∑ b ∈ S, b → #T = #S)
 
 /-- The subset sum threshold $h(n)$, for each positive $n$, is the maximal separating
 cardinality of subset sums for $n$. -/

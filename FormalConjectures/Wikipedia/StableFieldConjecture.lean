@@ -90,7 +90,7 @@ theorem not_isStableRing_real : ¬ FirstOrder.Ring.IsStableRing ℝ := by
 @[category test, AMS 3 12]
 theorem not_isSepClosed_real : ¬ IsSepClosed ℝ := by
   intro hsep
-  obtain ⟨z, hz⟩ := @IsSepClosed.exists_eq_mul_self ℝ _ hsep (-1) inferInstance
+  obtain ⟨z, hz⟩ := @IsSepClosed.isSquare ℝ _ hsep (-1) inferInstance
   nlinarith [sq_nonneg z]
 
 /-- Every algebraically closed field is model-theoretically stable in `Language.ring`

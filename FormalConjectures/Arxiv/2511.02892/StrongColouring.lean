@@ -47,8 +47,12 @@ def cliquesOf {V ι : Type*} (p : V → ι) : SimpleGraph V :=
 Is $G \cup H$ $4$-colourable? ([Problem 3.1](https://arxiv.org/pdf/2511.02892#page=4))
 
 The graphs share the finite vertex set `V`, and every vertex lies in one copy of $K_4$. The
-cycles of $G$ need not cover `V`, so every vertex has degree $0$ or $2$ in $G$. -/
-@[category research open, question, AMS 5]
+cycles of $G$ need not cover `V`, so every vertex has degree $0$ or $2$ in $G$.
+
+The answer is yes. Proved and formalized in Lean 4 by Chris Heddon (with AI assistance); see
+[hexagon:2612.03958v1](https://hexagonmath.org/2612.03958v1). -/
+@[category research solved, question, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000231&version=1"]
 theorem strong_colouring_cycles_four :
     ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (p : V → V),
       (∀ v, G.degree v = 0 ∨ G.degree v = 2) →

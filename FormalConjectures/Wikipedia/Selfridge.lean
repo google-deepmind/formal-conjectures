@@ -92,7 +92,7 @@ Selfridge's test variant:
 Let $p$ be an odd number, with $p \equiv \pm 1 \pmod{5}$, $2^{p-1} \equiv 1 \pmod{p}$
 and $F_{p-1} \equiv 0 \pmod{p}$, then $p$ is a prime number.
 
-The number $6601$ is a conterexample to this test satisfying $6601 ≡ 1 \mod 5$
+The number $6601$ is a counterexample to this test satisfying $6601 ≡ 1 \mod 5$
 -/
 @[category textbook, AMS 11]
 theorem selfridge_conjecture.variants.pseudo_counterexample :
@@ -105,7 +105,7 @@ Selfridge's test variant:
 Let $p$ be an odd number, with $p \equiv \pm 1 \pmod{5}$, $2^{p-1} \equiv 1 \pmod{p}$
 and $F_{p-1} \equiv 0 \pmod{p}$, then $p$ is a prime number.
 
-The number $30889$ is a conterexample to this test satisfying $30889 ≡ - 1 \mod 5$
+The number $30889$ is a counterexample to this test satisfying $30889 ≡ - 1 \mod 5$
 -/
 @[category textbook, AMS 11]
 theorem selfridge_conjecture.variants.pseudo_counterexample' :

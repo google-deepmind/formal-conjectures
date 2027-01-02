@@ -50,7 +50,7 @@ def IsDeterminedBySpectrum {n : Nat} (G : SimpleGraph (Fin n)) : Prop :=
     adjacencyPolynomial G = adjacencyPolynomial H → Nonempty (SimpleGraph.Iso G H)
 
 /-- The adjacency spectra of graphs on `n` vertices that are determined by their spectra. -/
-def determinedSpectra (n : Nat) : Set (Polynomial Int) :=
+noncomputable def determinedSpectra (n : Nat) : Set (Polynomial Int) :=
   Set.image adjacencyPolynomial {G : SimpleGraph (Fin n) | IsDeterminedBySpectrum G}
 
 /-- The proportion of unlabelled graphs determined by their adjacency spectrum tends to one

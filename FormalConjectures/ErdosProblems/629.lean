@@ -124,7 +124,9 @@ Hanson, MacGillivray, and Toft [HMT96] proved
 $$n(k) \leq kn(k-2)+2^k.$$
 -/
 @[category research solved, AMS 5, formal_proof using lean4 at
-  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000006&version=1"]
 theorem erdos_629.variants.hmt_recursion (k : ℕ) (hk : 2 ≤ k) :
     n k ≤ k * n (k - 2) + 2 ^ k := by
   sorry

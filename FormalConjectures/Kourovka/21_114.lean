@@ -48,7 +48,7 @@ every finite weakly ab-maximal group is trivial.
 @[category research open, question, AMS 20]
 theorem kourovka_21_114 :
     ∃ N : ℕ, ∀ (G : Type) (_ : Group G), Finite G → IsWeaklyAbMaximal G →
-      derivedSeries G N = ⊥ := by
+      Subgroup.derivedSeries G N = ⊥ := by
   sorry
 
 end Kourovka.«21.114»

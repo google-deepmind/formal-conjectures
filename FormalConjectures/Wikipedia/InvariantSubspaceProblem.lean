@@ -70,7 +70,7 @@ theorem Invariant_subspace_problem_finite_dimensional [NormedSpace ℂ H] (h : F
     have := hdim
     rw [← Module.finrank_eq_rank] at this
     exact_mod_cast this
-  refine ⟨⟨Submodule.span ℂ {v}, ?_, ?_, Submodule.closed_of_finiteDimensional _, ?_⟩⟩
+  refine ⟨⟨Submodule.span ℂ {v}, ?_, ?_, Submodule.isClosed_of_finiteDimensional _, ?_⟩⟩
   · rw [Ne, Submodule.span_singleton_eq_bot]
     exact hv0
   · intro htop
@@ -89,8 +89,8 @@ theorem Invariant_subspace_problem_finite_dimensional [NormedSpace ℂ H] (h : F
 lemma TopologicalSpace.nontrivial_of_not_separableSpace {H : Type*} [TopologicalSpace H]
     (h : ¬ TopologicalSpace.SeparableSpace H) : Nontrivial H := by
   rw [← not_subsingleton_iff_nontrivial]
-  contrapose! h
-  infer_instance
+  intro hsub
+  exact h inferInstance
 
 /--
 Every bounded linear operator `T : H → H` on a non-separable Hilbert space `H` has a

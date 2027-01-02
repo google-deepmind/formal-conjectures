@@ -270,19 +270,22 @@ Use `@[formal_proof using <kind> at "link"]` where `<kind>` is one of:
 - `other_system` — formally proved in another formal system (Rocq, Isabelle,
   etc.).
 
-For a `research solved` problem, new `formal_proof` links must point to a Palomar entry at
-`https://palomar-registry.org/entry.html?id=...`. This requirement applies only to
-`formal_proof` links; the `research solved` category alone does not require an entry.
-If no entry exists, submit one and wait for it to be accepted before adding the link.
-The attribute checks the URL's shape, not whether the entry exists. This also applies to
-conditional formal proofs.
-Existing proofs without a Palomar entry can disable this check for one declaration
-with `set_option linter.style.formal_proof_palomar false in` before its docstring.
-The other formal proof checks remain enabled.
+For a `research solved` problem with `formal_proof` annotations, at least one link must point
+to a Palomar entry at `https://palomar-registry.org/entry.html?id=...`. This requirement
+applies only to `formal_proof` links; the `research solved` category alone does not require an
+entry. If no entry exists, submit one and wait for it to be accepted before adding the link.
+The linter checks the URL's shape, not whether the entry exists. Violations are errors. This
+also applies to conditional formal proofs, and a conditional Palomar link does not satisfy it
+for an unconditional `formal_proof`. Once a declaration has a matching Palomar entry link,
+sibling non-Palomar `formal_proof` links on the same declaration are accepted without disabling
+the linter. Do not disable this check for a new link. Existing proofs without a Palomar entry
+can disable this check for one declaration with
+`set_option linter.style.formal_proof_palomar false in` before its docstring. The other
+formal proof checks remain enabled.
 
 Do not replace an existing GitHub `formal_proof` link with a Palomar link. Add the Palomar
-`formal_proof` attribute in addition to it, and keep the declaration's existing
-`set_option linter.style.formal_proof_palomar false in` so the linter accepts the retained
+`formal_proof` attribute in addition to it. Once a matching Palomar link makes it redundant,
+remove any `set_option linter.style.formal_proof_palomar false in` that was only there for the
 GitHub link.
 
 ```lean
@@ -451,9 +454,28 @@ is outside of the scope of this repository.
 
   If the problem has been solved to the negative, then `P` should be replaced
   with `¬ P`.
-- Follow the same AI usage conventions as
-  [Mathlib](https://leanprover-community.github.io/contribute/index.html).
+- Follow the [AI contributions and disclosure](#ai-contributions-and-disclosure) guidelines.
 - Use tex for math in comments, e.g. `If $A \subset \mathbb{N}$ has $\sum_{n \in A}\frac 1 n = \infty$`
+
+## AI contributions and disclosure
+
+Contributions with or without AI assistance are welcome and useful to the repository.
+Use these PR labels to help reviewers understand who they are communicating with and
+choose an appropriate review approach:
+
+- `ai-generated`: AI had substantial input in writing the PR's code.
+- `human-checked`: a human has checked the PR after it was opened. A human must add this
+  label through GitHub's public web interface. AI agents must not add it.
+
+The labels are independent: a PR can have both.
+
+Start AI-generated GitHub communication with `🤖`. This includes issue bodies, PR
+descriptions, comments, and reviews. Do not add this prefix to PR or issue titles.
+
+Name the model when possible. You may omit its name if it is unknown or confidential,
+as may be the case for internal models. Put the model name at the end of PR descriptions.
+In comments and reviews, put it in italics immediately after the opening emoji,
+for example `🤖 *Model: GPT-6.*`.
 
 ## Code reviews
 

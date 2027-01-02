@@ -24,6 +24,9 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/293](https://www.erdosproblems.com/293)
 - Wouter van Doorn and Quanyu Tang, *The smallest denominator not contained in a unit fraction
   decomposition of 1 with fixed length*, [arXiv:2512.22083v2](https://arxiv.org/abs/2512.22083v2).
+- [BvD] T. F. Bloom and W. van Doorn, *Optimal bounds for the length and number of
+  unit fraction representations*, Theorem 3 and Appendix A.
+  [Paper](https://www.erdosproblems.com/static/UnitFractions.pdf).
 -/
 
 @[expose] public section
@@ -54,12 +57,32 @@ def VanDoornTangLowerBound : Prop :=
     ∃ m : ℕ, IsFirstMissing k m ∧
       Real.exp (c * (k : ℝ)^2) ≤ (m : ℝ)
 
-/-- One eventual interpretation of the stronger speculation: $v(k) \geq e^{e^{ck}}$.
-This is a statement only. The source does not select a unique growth target. -/
+/-- An eventual lower bound of the form $v(k)\geq\exp(\exp(ck))$ for a fixed $c>0$. -/
 def DoubleExponentialLowerBound : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∃ K : ℕ, 1 ≤ K ∧
     ∀ k : ℕ, K ≤ k → ∃ m : ℕ, IsFirstMissing k m ∧
       Real.exp (Real.exp (c * (k : ℝ))) ≤ (m : ℝ)
+
+/--
+Let $k\geq 1$ and let $v(k)$ be the minimal integer greater than $1$ which does not appear
+as some $n_i$ in a solution to
+$1=\frac{1}{n_1}+\cdots+\frac{1}{n_k}$
+with $1\leq n_1<\cdots<n_k$. Estimate the growth of $v(k)$.
+
+The restriction $v(k)>1$ follows [BvD, Theorem 3], since $1$ cannot occur for $k>1$.
+Bloom and van Doorn [BvD] give an exposition of OpenAI's proof that $\log\log v(k)\gg k$.
+-/
+@[category research solved, AMS 11]
+theorem erdos_293.lower_bound : DoubleExponentialLowerBound := by
+  sorry
+
+/-- The complementary classical bound $\log\log v(k)\ll k$ [BvD, Appendix A]. -/
+@[category research solved, AMS 11]
+theorem erdos_293.upper_bound :
+    ∃ C : ℝ, 0 < C ∧ ∃ K : ℕ, 1 ≤ K ∧
+      ∀ k : ℕ, K ≤ k → ∃ m : ℕ, IsFirstMissing k m ∧
+        (m : ℝ) ≤ Real.exp (Real.exp (C * (k : ℝ))) := by
+  sorry
 
 /-- Uniqueness of the relationally specified minimum; not its existence. -/
 @[category API, AMS 11]

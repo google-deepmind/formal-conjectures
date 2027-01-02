@@ -65,6 +65,28 @@ def IsSumOfGmPjPk (m n j k : ℕ) : Prop :=
   ∃ (z : ℤ) (x y : ℕ),
     Nat.generalizedPolygonalNumber m z + Nat.polygonalNumber j x + Nat.polygonalNumber k y = n
 
+/-- The finite ranges in $a(n)$ capture all representations for the pair $(8,9)$. -/
+@[category API, AMS 11]
+theorem a_pos_iff (n : ℕ) : 0 < a n ↔ IsSumOfGmPjPk 7 n 8 9 := by
+  have hsum (s : Finset ℕ) (g : ℕ → ℕ) :
+      0 < ∑ i ∈ s, g i ↔ ∃ i ∈ s, 0 < g i :=
+    Finset.sum_pos_iff_of_nonneg fun _ _ => Nat.zero_le _
+  have hite (p : Prop) [Decidable p] : (0 : ℕ) < (if p then 1 else 0) ↔ p := by
+    by_cases h : p <;> simp [h]
+  simp only [a, hsum, mem_range, hite]
+  constructor
+  · rintro ⟨i, -, x, -, y, -, h⟩
+    exact ⟨(i : ℤ) - (n + 1 : ℤ), x, y, h⟩
+  · rintro ⟨z, x, y, h⟩
+    have hb : -(n : ℤ) ≤ z ∧ z ≤ (n : ℤ) ∧ x ≤ n ∧ y ≤ n := by
+      have hz : 4 * z ≤ 4 * z ^ 2 + 1 := by nlinarith [sq_nonneg (2 * z - 1)]
+      have hz' := sq_nonneg z
+      norm_num [generalizedPolygonalNumber, polygonalNumber] at h
+      omega
+    refine ⟨(z + n + 1).toNat, by omega, x, by omega, y, by omega, ?_⟩
+    rw [show ((z + n + 1).toNat : ℤ) - (n + 1 : ℤ) = z by omega]
+    exact h
+
 /-- The set of ordered pairs $(j, k)$ from part (i) of Sun's conjecture. -/
 def sunPolygonalPairsSet1 : Finset (ℕ × ℕ) :=
   let kValsJ3 : Finset ℕ := (Icc 3 19) ∪ (Icc 21 24) ∪ {26, 27, 29, 30}
