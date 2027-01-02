@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 public import Mathlib.Tactic.Abel
 
@@ -126,5 +127,16 @@ theorem IsSplitGraph.isChordal {V : Type*} {G : SimpleGraph V} (hG : G.IsSplitGr
 /-- An edgeless graph is split, including when its vertex type is empty. -/
 theorem isSplitGraph_bot : (⊥ : SimpleGraph V).IsSplitGraph := by
   exact ⟨∅, by simp, by simp [IsIndepSet, Set.Pairwise]⟩
+
+/-- An acyclic graph is chordal. -/
+lemma isChordal_of_isAcyclic {G : SimpleGraph V} (h : G.IsAcyclic) : G.IsChordal := by
+  intro k hk ⟨f⟩
+  have hfree : (cycleGraph k).Free G := (isAcyclic_iff_free_cycleGraph.mp h) k (by omega)
+  exact hfree f.isContained
+
+/-- The $4$-cycle is not chordal. -/
+lemma not_isChordal_cycleGraph_four : ¬ (cycleGraph 4).IsChordal := by
+  intro h
+  exact h 4 (by decide) IsIndContained.rfl
 
 end SimpleGraph
