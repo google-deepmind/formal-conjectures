@@ -44,8 +44,12 @@ def solutions (t : ℕ) : Set (ℕ × ℕ) :=
 /--
 Singmaster's conjecture: the number of times any number $t > 1$ appears in
 Pascal's triangle is bounded.
+
+Sebastien Kawada proved the uniform bound $2^{10^{98}}$.
+See the [Lean proof](https://github.com/chreia/singmaster/blob/686b0d7e4a35041432e4e968a154fea43b363cf8f122db70f324fca8b3fff495/Singmaster.lean#L42-L52)
+and the [archived source and proof outline](https://doi.org/10.5281/zenodo.25804372).
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11]
 theorem singmaster: ∃ (C : ℕ), ∀ (t : ℕ), t > 1 →
     (Singmaster.solutions t).Finite ∧ (Singmaster.solutions t).ncard ≤ C := by
   sorry
