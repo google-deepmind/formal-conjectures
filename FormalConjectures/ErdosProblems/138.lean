@@ -137,90 +137,111 @@ lemma isAPOfLengthWith_of_pos {a d : ℕ} (k : ℕ) (hd : 0 < d) :
     Finset.card_image_of_injective _ (fun m n h => by simpa [hd.ne'] using h),
     Finset.card_range]
 
+/-- A progression with at least two elements has positive difference. -/
+@[category API, AMS 11]
+lemma pos_of_isAPOfLengthWith {s : Set ℕ} {a d k : ℕ} (hk : 2 ≤ k)
+    (h : Set.IsAPOfLengthWith s k a d) : 0 < d := by
+  obtain ⟨hcard, heq⟩ := h
+  refine Nat.pos_of_ne_zero fun hd0 => ?_
+  have hsingle : {a + n • d | (n : ℕ) (_ : n < (k : ℕ∞))} = {a} := by
+    ext x
+    simp only [hd0, smul_zero, add_zero, Set.mem_ofPred_eq, Set.mem_singleton_iff]
+    exact ⟨fun ⟨_, _, hx⟩ => hx.symm, fun hx => ⟨0, by exact_mod_cast (by omega : 0 < k),
+      hx.symm⟩⟩
+  rw [heq, hsingle, ENat.card_coe_set_eq, Set.encard_singleton] at hcard
+  have : k = 1 := by exact_mod_cast hcard.symm
+  omega
+
+/-- For `k ≥ 1`, the empty interval does not guarantee a progression. -/
+@[category API, AMS 11]
+lemma pos_of_mem_monoAP_guarantee_set {r k N : ℕ} (hk : 1 ≤ k)
+    (h : N ∈ monoAP_guarantee_set r k) : 0 < N := by
+  refine Nat.pos_of_ne_zero fun hN0 => ?_
+  subst hN0
+  obtain ⟨_, ap, ⟨a, d, -, heq⟩, -⟩ := h fun m => absurd m.2 (by
+    simp only [Finset.mem_Icc]; omega)
+  have : a + 0 • d ∈ (·.1) '' ap := by
+    rw [heq]
+    exact ⟨0, by exact_mod_cast (by omega : 0 < k), rfl⟩
+  obtain ⟨m, -, -⟩ := this
+  have := m.2
+  simp only [Finset.coe_Icc, Set.mem_Icc] at this
+  omega
+
+/-- One inclusion of `monoAP_guarantee_set_eq`: color `m ∈ {1, ..., N}` by `c (m - 1)`. -/
+@[category API, AMS 11]
+lemma isRamsey_of_mem_monoAP_guarantee_set {r k N : ℕ} (hk : 2 ≤ k)
+    (h : N ∈ monoAP_guarantee_set r k) : IsRamsey (Fin r) k N := by
+  intro c
+  obtain ⟨col, ap, hap, hcol⟩ := h fun m => c (m.1 - 1)
+  obtain ⟨a, d, hwith⟩ := hap
+  have hd : 0 < d := pos_of_isAPOfLengthWith hk hwith
+  have hmem : ∀ n < k, ∃ m ∈ ap, m.1 = a + n * d := by
+    intro n hn
+    have : a + n • d ∈ (·.1) '' ap := by
+      rw [hwith.2]
+      exact ⟨n, by exact_mod_cast hn, rfl⟩
+    obtain ⟨m, hm, hmx⟩ := this
+    exact ⟨m, hm, by simpa using hmx⟩
+  obtain ⟨m₀, hm₀, hm₀a⟩ := hmem 0 (by omega)
+  obtain ⟨m₁, hm₁, hm₁a⟩ := hmem (k - 1) (by omega)
+  have h₀ := m₀.2
+  have h₁ := m₁.2
+  simp only [Finset.coe_Icc, Set.mem_Icc] at h₀ h₁
+  refine ⟨a - 1, d, hd, by omega, fun j hj => ?_⟩
+  obtain ⟨m, hm, hma⟩ := hmem j hj
+  have e := hcol m hm
+  have e₀ := hcol m₀ hm₀
+  simp only [hma, hm₀a] at e e₀
+  rw [show a - 1 + j * d = a + j * d - 1 by omega, e, show a - 1 = a + 0 * d - 1 by omega, e₀]
+
+/-- The elements of a progression in `{0, ..., N - 1}`, shifted by one into `{1, ..., N}`. -/
+@[category API, AMS 11]
+lemma image_val_progression {a d k N : ℕ} (hlt : a + (k - 1) * d < N) :
+    (·.1) '' {m : (Finset.Icc 1 N : Set ℕ) | ∃ j < k, m.1 = a + 1 + j * d} =
+      {a + 1 + n • d | (n : ℕ) (_ : n < (k : ℕ∞))} := by
+  ext x
+  constructor
+  · rintro ⟨m, ⟨j, hj, hm⟩, rfl⟩
+    exact ⟨j, by exact_mod_cast hj, by simp [hm]⟩
+  · rintro ⟨j, hj, rfl⟩
+    have hj' : j < k := by exact_mod_cast hj
+    have : j * d ≤ (k - 1) * d := Nat.mul_le_mul_right d (by omega)
+    exact ⟨⟨a + 1 + j • d, by simp; omega⟩, ⟨j, hj', by simp⟩, rfl⟩
+
+/-- The other inclusion of `monoAP_guarantee_set_eq`: color `x ∈ {0, ..., N - 1}` by
+`coloring (x + 1)`. -/
+@[category API, AMS 11]
+lemma mem_monoAP_guarantee_set_of_isRamsey {r k N : ℕ} (hN : 0 < N)
+    (h : IsRamsey (Fin r) k N) : N ∈ monoAP_guarantee_set r k := by
+  intro coloring
+  let c : ℕ → Fin r := fun x =>
+    if hx : x + 1 ∈ Finset.Icc 1 N then coloring ⟨x + 1, by simpa using hx⟩
+    else coloring ⟨1, by simp; omega⟩
+  obtain ⟨a, d, hd, hlt, hmono⟩ := h c
+  refine ⟨c a, {m | ∃ j < k, m.1 = a + 1 + j * d}, ⟨a + 1, d, ?_⟩, ?_⟩
+  · rw [image_val_progression hlt]
+    exact isAPOfLengthWith_of_pos k hd
+  · rintro m ⟨j, hj, hm⟩
+    rw [← hmono j hj]
+    have hx : a + j * d + 1 ∈ Finset.Icc 1 N := by
+      have := m.2
+      simp only [Finset.coe_Icc, Set.mem_Icc] at this
+      simp only [Finset.mem_Icc]
+      omega
+    simp only [c, dite_eq_left hx]
+    congr 1
+    ext
+    simp only
+    omega
+
 /-- For `k ≥ 2`, `monoAP_guarantee_set` is the set used by the definition of `W` in [OAI26]. -/
 @[category API, AMS 11]
 lemma monoAP_guarantee_set_eq {r k : ℕ} (hk : 2 ≤ k) :
-    monoAP_guarantee_set r k = {N | 0 < N ∧ IsRamsey (Fin r) k N} := by
-  ext N
-  simp only [monoAP_guarantee_set, Set.mem_ofPred_eq]
-  constructor
-  · intro h
-    have hN : 0 < N := by
-      refine Nat.pos_of_ne_zero fun hN0 => ?_
-      subst hN0
-      obtain ⟨_, ap, ⟨a, d, -, heq⟩, -⟩ := h fun m => absurd m.2 (by
-        simp only [Finset.mem_Icc]; omega)
-      have : a + 0 • d ∈ (·.1) '' ap := by
-        rw [heq]
-        exact ⟨0, by exact_mod_cast (by omega : 0 < k), rfl⟩
-      obtain ⟨m, -, -⟩ := this
-      have := m.2
-      simp only [Finset.coe_Icc, Set.mem_Icc] at this
-      omega
-    -- Color `m ∈ {1, ..., N}` by `c (m - 1)`.
-    have key : ∀ c : ℕ → Fin r, HasMonoAP c k N := by
-      intro c
-      obtain ⟨col, ap, ⟨a, d, hcard, heq⟩, hcol⟩ := h fun m => c (m.1 - 1)
-      have hmem : ∀ n < k, ∃ m ∈ ap, m.1 = a + n * d := by
-        intro n hn
-        have : a + n • d ∈ (·.1) '' ap := by
-          rw [heq]
-          exact ⟨n, by exact_mod_cast hn, rfl⟩
-        obtain ⟨m, hm, hmx⟩ := this
-        exact ⟨m, hm, by simpa using hmx⟩
-      have hd : 0 < d := by
-        refine Nat.pos_of_ne_zero fun hd0 => ?_
-        have hsingle : {a + n • d | (n : ℕ) (_ : n < (k : ℕ∞))} = {a} := by
-          ext x
-          simp only [hd0, smul_zero, add_zero, Set.mem_ofPred_eq, Set.mem_singleton_iff]
-          exact ⟨fun ⟨_, _, hx⟩ => hx.symm, fun hx => ⟨0, by exact_mod_cast (by omega : 0 < k),
-            hx.symm⟩⟩
-        rw [heq, hsingle, ENat.card_coe_set_eq, Set.encard_singleton] at hcard
-        have : k = 1 := by exact_mod_cast hcard.symm
-        omega
-      obtain ⟨m₀, hm₀, hm₀a⟩ := hmem 0 (by omega)
-      obtain ⟨m₁, hm₁, hm₁a⟩ := hmem (k - 1) (by omega)
-      have h₀ := m₀.2
-      have h₁ := m₁.2
-      simp only [Finset.coe_Icc, Set.mem_Icc] at h₀ h₁
-      refine ⟨a - 1, d, hd, by omega, fun j hj => ?_⟩
-      obtain ⟨m, hm, hma⟩ := hmem j hj
-      have e := hcol m hm
-      have e₀ := hcol m₀ hm₀
-      simp only [hma, hm₀a] at e e₀
-      rw [show a - 1 + j * d = a + j * d - 1 by omega, e, show a - 1 = a + 0 * d - 1 by omega, e₀]
-    exact ⟨hN, key⟩
-  · rintro ⟨hN, h⟩ coloring
-    -- Color `x ∈ {0, ..., N - 1}` by `coloring (x + 1)`.
-    let c : ℕ → Fin r := fun x =>
-      if hx : x + 1 ∈ Finset.Icc 1 N then coloring ⟨x + 1, by simpa using hx⟩
-      else coloring ⟨1, by simp; omega⟩
-    obtain ⟨a, d, hd, hlt, hmono⟩ := h c
-    refine ⟨c a, {m | ∃ j < k, m.1 = a + 1 + j * d}, ⟨a + 1, d, ?_⟩, ?_⟩
-    · have himg : (·.1) '' {m : (Finset.Icc 1 N : Set ℕ) | ∃ j < k, m.1 = a + 1 + j * d} =
-          {a + 1 + n • d | (n : ℕ) (_ : n < (k : ℕ∞))} := by
-        ext x
-        constructor
-        · rintro ⟨m, ⟨j, hj, hm⟩, rfl⟩
-          exact ⟨j, by exact_mod_cast hj, by simp [hm]⟩
-        · rintro ⟨j, hj, rfl⟩
-          have hj' : j < k := by exact_mod_cast hj
-          have : j * d ≤ (k - 1) * d := Nat.mul_le_mul_right d (by omega)
-          exact ⟨⟨a + 1 + j • d, by simp; omega⟩, ⟨j, hj', by simp⟩, rfl⟩
-      rw [himg]
-      exact isAPOfLengthWith_of_pos k hd
-    · rintro m ⟨j, hj, hm⟩
-      rw [← hmono j hj]
-      have hx : a + j * d + 1 ∈ Finset.Icc 1 N := by
-        have := m.2
-        simp only [Finset.coe_Icc, Set.mem_Icc] at this
-        simp only [Finset.mem_Icc]
-        omega
-      simp only [c, dif_pos hx]
-      congr 1
-      ext
-      simp only
-      omega
+    monoAP_guarantee_set r k = {N | 0 < N ∧ IsRamsey (Fin r) k N} :=
+  Set.ext fun _ => ⟨fun h => ⟨pos_of_mem_monoAP_guarantee_set (by omega) h,
+    isRamsey_of_mem_monoAP_guarantee_set hk h⟩,
+    fun h => mem_monoAP_guarantee_set_of_isRamsey h.1 h.2⟩
 
 /-- For `k ≥ 2`, the definition of `W` in [OAI26] agrees with `monoAPNumber`. -/
 @[category API, AMS 11]
