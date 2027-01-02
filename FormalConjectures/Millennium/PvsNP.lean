@@ -34,6 +34,13 @@ length $m$, the encoded pair has length $6n + 3m + 1$
   [The P versus NP Problem](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf), §1.
 - [Wikipedia](https://en.wikipedia.org/wiki/P_versus_NP_problem)
 - [The Clay Institute](https://www.claymath.org/millennium/p-vs-np/)
+- Sanjeev Arora and Boaz Barak, *Computational Complexity: A Modern Approach*,
+  Cambridge University Press, 2009, Chapter 6 (§6.1–6.2, Definition 6.5, Theorem 6.6, and
+  Theorem 6.19).
+- Richard M. Karp and Richard J. Lipton, "Turing machines that take advice",
+  *L'Enseignement Mathématique* 28 (1982), 191–209.
+- Scott Aaronson, ["P =? NP"](https://www.scottaaronson.com/papers/pnp.pdf),
+  in *Open Problems in Mathematics*, Springer, 2016, §5.2.
 -/
 
 @[expose] public section
@@ -78,5 +85,46 @@ theorem p_ne_np_of_unary_verifier
     simp [L]
   have opposite := diagonal.trans accepted.symm
   cases h : L (List.replicate i false) <;> simp [h] at opposite
+
+/--
+**$\mathsf{NP} \not\subseteq \mathsf{P/poly}$**:
+
+The conjecture that not every problem in $\mathsf{NP}$ is decided by a polynomial-size family of
+straight-line Boolean circuits.
+
+Since $\mathsf{P} \subseteq \mathsf{P/poly}$ (`P_subset_InPPoly`), this is a stronger conjecture
+than $\mathsf{P} \neq \mathsf{NP}$ (`p_ne_np_of_np_not_subset_inPPoly`). By the Karp–Lipton
+theorem (1982; Arora–Barak Theorem 6.19), $\mathsf{NP} \subseteq \mathsf{P/poly}$ would collapse
+the polynomial hierarchy to its second level $\Sigma_2^{\mathrm{p}}$.
+-/
+@[category research open, AMS 68]
+theorem NP_not_subset_InPPoly : ¬ (NP ⊆ InPPoly) := by
+  sorry
+
+/--
+**$\mathsf{P} \subseteq \mathsf{P/poly}$**:
+
+Every language in $\mathsf{P}$ is decided by a polynomial-size family of straight-line Boolean
+circuits.
+
+A polynomial-time multi-stack machine yields, for each input length, one circuit on the basis
+of constants, inputs, negation, conjunction, and disjunction, with size bounded by a polynomial in
+the input length. See Arora–Barak, Definition 6.5 and Theorem 6.6, and
+[Wikipedia: P/poly](https://en.wikipedia.org/wiki/P/poly).
+-/
+@[category textbook, AMS 68, formal_proof using lean4 at
+  "https://github.com/mcmorrod-web/lean-complexity-theory/blob/a363f2a8a22cd6c554d1ba90d0cb723b3b5c752f/LeanComplexity/PSubsetInPPoly.lean#L3369"]
+theorem P_subset_InPPoly : P ⊆ InPPoly := by
+  sorry
+
+/-- Separating $\mathsf{NP}$ from $\mathsf{P/poly}$ implies $\mathsf{P} \neq \mathsf{NP}$,
+given the standard inclusion $\mathsf{P} \subseteq \mathsf{P/poly}$. -/
+@[category API, AMS 68]
+theorem p_ne_np_of_np_not_subset_inPPoly
+    (hP : P ⊆ InPPoly) (hNP : ¬ (NP ⊆ InPPoly)) : P ≠ NP := by
+  intro hEq
+  apply hNP
+  rw [← hEq]
+  exact hP
 
 end ComplexityTheory
