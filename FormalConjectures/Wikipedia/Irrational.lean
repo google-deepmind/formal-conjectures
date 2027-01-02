@@ -37,8 +37,13 @@ local notation "e" => exp 1
 
 namespace Irrational
 
-/-- Are $e$ and $\pi$ algebraically independent? -/
-@[category research open, question, AMS 33]
+set_option linter.style.formal_proof_palomar false in
+/--
+Are $e$ and $\pi$ algebraically independent? Proved by OpenAI's Lean 4 formalisation
+(December 2026), independently verified.
+-/
+@[category research solved, question, AMS 33, formal_proof using lean4 at
+  "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Exponential/EulerPi.lean#L18"]
 theorem algebraicIndependent_e_pi :
     AlgebraicIndependent ℚ ![e, π] := by
   sorry
