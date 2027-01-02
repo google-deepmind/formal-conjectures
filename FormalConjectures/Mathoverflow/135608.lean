@@ -27,6 +27,11 @@ $(2k - 1)^2 + 2p$, where $k$ is a positive integer and $p$ is a prime.
 *References:*
 - [mathoverflow/135608](https://mathoverflow.net/questions/135608), asked by user
   [*Ziang Chen*](https://mathoverflow.net/users/36421/ziang-chen).
+- L. Euler, *De inductione ad plenam certitudinem evehenda* (E566), Acta Academiae Scientiarum
+  Imperialis Petropolitanae 1780: II (1784), 38–48, §§6–8,
+  [Euler Archive](https://scholarlycommons.pacific.edu/euler-works/566/). Euler asks for a prime
+  $p \equiv 1 \pmod 4$, counting $1$ among them; the congruence holds automatically, since an odd
+  square is $1$ modulo $8$.
 -/
 
 @[expose] public section
