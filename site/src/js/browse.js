@@ -16,6 +16,8 @@ let allConjectures = [];
 let filtered       = [];
 let currentPage    = 1;
 let versoFragments = { moduleDocs: {}, constLinks: {} };
+const collectionAliases = new Map();
+let knownCollections = new Set();
 
 // Active filter state (driven by URL ↔ UI)
 const state = {
@@ -45,6 +47,25 @@ const paginationEl        = document.getElementById('pagination');
 // ---------------------------------------------------------------------------
 // URL state helpers
 // ---------------------------------------------------------------------------
+/** Map source folder keys (e.g. `OpenQuantumProblems`) to collection display names. */
+function buildCollectionAliases(conjectures) {
+  collectionAliases.clear();
+  for (const c of conjectures) {
+    if (typeof c.module !== 'string' || !c.collection) continue;
+    const parts = c.module.split('.');
+    if (parts[0] !== 'FormalConjectures') continue;
+    const key = parts[1];
+    if (key && key !== c.collection && !collectionAliases.has(key)) {
+      collectionAliases.set(key, c.collection);
+    }
+  }
+}
+
+function resolveCollection(value) {
+  if (knownCollections.has(value)) return value;
+  return collectionAliases.get(value) ?? value;
+}
+
 function readURL() {
   const params = new URLSearchParams(window.location.search);
   state.query = params.get('q') || '';
@@ -52,7 +73,9 @@ function readURL() {
   state.categories.clear();
   for (const v of params.getAll('category')) state.categories.add(v);
   state.collections.clear();
-  for (const v of params.getAll('collection')) state.collections.add(v);
+  for (const v of params.getAll('collection')) {
+    state.collections.add(resolveCollection(v));
+  }
   state.subjects.clear();
   for (const v of params.getAll('subject')) state.subjects.add(v);
   state.formalProofKinds.clear();
@@ -327,6 +350,8 @@ async function init() {
     allConjectures.flatMap(c => (c.formalProofs || []).map(p => p.kind)));
   const collections     = new Set(allConjectures.map(c => c.collection));
   const subjects        = new Set(allConjectures.flatMap(c => c.subjects.map(s => s.name)));
+  knownCollections = collections;
+  buildCollectionAliases(allConjectures);
 
   const update = () => {
     applyFilters();
