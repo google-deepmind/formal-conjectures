@@ -185,14 +185,12 @@ lemma tsum_norm_sq_eq_one_of_normal {M : VonNeumannAlgebra H}
     (τ : FaithfulNormalTracialState M) {ξ : ℕ → H}
     (hτ : ∀ x : M.toStarSubalgebra, τ x = ∑' n, ⟪ξ n, (x : H →L[ℂ] H) (ξ n)⟫_ℂ) :
     ∑' n, ‖ξ n‖ ^ 2 = 1 := by
-  have h1 : (1 : ℂ) = ∑' n, ((‖ξ n‖ ^ 2 : ℝ) : ℂ) := by
+  have h1 : (1 : ℂ) = ((∑' n, ‖ξ n‖ ^ 2 : ℝ) : ℂ) := by
     have := hτ 1
     rw [τ.map_one] at this
-    simpa [inner_self_eq_norm_sq_to_K] using this
-  have h2 : (1 : ℂ) = ((∑' n, ‖ξ n‖ ^ 2 : ℝ) : ℂ) := by
     rw [Complex.ofReal_tsum]
-    exact h1
-  exact_mod_cast h2.symm
+    simpa [inner_self_eq_norm_sq_to_K] using this
+  exact_mod_cast h1.symm
 
 @[category API, AMS 46]
 theorem FaithfulNormalTracialState.norm_apply_le {M : VonNeumannAlgebra H}
@@ -200,33 +198,28 @@ theorem FaithfulNormalTracialState.norm_apply_le {M : VonNeumannAlgebra H}
     ‖τ x‖ ≤ ‖(x : H →L[ℂ] H)‖ := by
   obtain ⟨ξ, hξ, hτ⟩ := τ.normal'
   have hτ' : ∀ z : M.toStarSubalgebra, τ z = ∑' n, ⟪ξ n, (z : H →L[ℂ] H) (ξ n)⟫_ℂ := hτ
-  have hsum1 := tsum_norm_sq_eq_one_of_normal τ hτ'
   rw [hτ' x]
   calc ‖∑' n, ⟪ξ n, (x : H →L[ℂ] H) (ξ n)⟫_ℂ‖
       ≤ ∑' n, ‖⟪ξ n, (x : H →L[ℂ] H) (ξ n)⟫_ℂ‖ :=
         norm_tsum_le_tsum_norm (summable_inner_apply hξ _).norm
-    _ ≤ ∑' n, ‖(x : H →L[ℂ] H)‖ * ‖ξ n‖ ^ 2 := by
-        refine Summable.tsum_le_tsum (fun n => ?_) (summable_inner_apply hξ _).norm
-          (hξ.mul_left _)
-        calc ‖⟪ξ n, (x : H →L[ℂ] H) (ξ n)⟫_ℂ‖
-            ≤ ‖ξ n‖ * ‖(x : H →L[ℂ] H) (ξ n)‖ := norm_inner_le_norm _ _
-          _ ≤ ‖ξ n‖ * (‖(x : H →L[ℂ] H)‖ * ‖ξ n‖) := by
-              gcongr; exact (x : H →L[ℂ] H).le_opNorm _
-          _ = ‖(x : H →L[ℂ] H)‖ * ‖ξ n‖ ^ 2 := by ring
-    _ = ‖(x : H →L[ℂ] H)‖ * ∑' n, ‖ξ n‖ ^ 2 := tsum_mul_left
-    _ = ‖(x : H →L[ℂ] H)‖ := by rw [hsum1, mul_one]
+    _ ≤ ∑' n, ‖(x : H →L[ℂ] H)‖ * ‖ξ n‖ ^ 2 :=
+        Summable.tsum_le_tsum (fun n => by
+          calc ‖⟪ξ n, (x : H →L[ℂ] H) (ξ n)⟫_ℂ‖ ≤ ‖ξ n‖ * ‖(x : H →L[ℂ] H) (ξ n)‖ :=
+                norm_inner_le_norm _ _
+            _ ≤ ‖ξ n‖ * (‖(x : H →L[ℂ] H)‖ * ‖ξ n‖) := by gcongr; exact (x : H →L[ℂ] H).le_opNorm _
+            _ = ‖(x : H →L[ℂ] H)‖ * ‖ξ n‖ ^ 2 := by ring)
+          (summable_inner_apply hξ _).norm (hξ.mul_left _)
+    _ = ‖(x : H →L[ℂ] H)‖ := by rw [tsum_mul_left, tsum_norm_sq_eq_one_of_normal τ hτ', mul_one]
 
 @[category API, AMS 46]
 theorem FaithfulNormalTracialState.map_star_mul_self_ofReal {M : VonNeumannAlgebra H}
     (τ : FaithfulNormalTracialState M) (x : M.toStarSubalgebra) :
     ∃ r : ℝ, 0 ≤ r ∧ τ (star x * x) = (r : ℂ) := by
   obtain ⟨ξ, _, hτ⟩ := τ.normal'
-  have hτ' : ∀ z : M.toStarSubalgebra, τ z = ∑' n, ⟪ξ n, (z : H →L[ℂ] H) (ξ n)⟫_ℂ := hτ
   refine ⟨∑' n, ‖(x : H →L[ℂ] H) (ξ n)‖ ^ 2, tsum_nonneg fun _ => sq_nonneg _, ?_⟩
-  rw [hτ' (star x * x), Complex.ofReal_tsum]
-  congr 1
-  ext n
-  exact inner_star_mul_self (x : H →L[ℂ] H) (ξ n)
+  change τ.toLinearMap (star x * x) = _
+  rw [hτ (star x * x), Complex.ofReal_tsum]
+  exact tsum_congr fun n => inner_star_mul_self (x : H →L[ℂ] H) (ξ n)
 
 @[category API, AMS 46]
 theorem FaithfulNormalTracialState.re_map_star_mul_self_nonneg {M : VonNeumannAlgebra H}
@@ -281,54 +274,38 @@ theorem FaithfulNormalTracialState.re_map_star_mul_self_add_le {M : VonNeumannAl
   linarith
 
 @[category API, AMS 46]
+theorem FaithfulNormalTracialState.map_star {M : VonNeumannAlgebra H}
+    (τ : FaithfulNormalTracialState M) (x : M.toStarSubalgebra) :
+    τ (star x) = star (τ x) := by
+  obtain ⟨ξ, _, hτ⟩ := τ.normal'
+  change τ.toLinearMap (star x) = star (τ.toLinearMap x)
+  rw [hτ (star x), hτ x, Complex.star_def, RCLike.conj_tsum]
+  exact tsum_congr fun n => by
+    change ⟪ξ n, (ContinuousLinearMap.adjoint (x : H →L[ℂ] H)) (ξ n)⟫_ℂ = _
+    rw [ContinuousLinearMap.adjoint_inner_right, inner_conj_symm]
+
+@[category API, AMS 46]
 theorem FaithfulNormalTracialState.norm_apply_sq_le {M : VonNeumannAlgebra H}
     (τ : FaithfulNormalTracialState M) (x : M.toStarSubalgebra) :
     ‖τ x‖ ^ 2 ≤ (τ (star x * x)).re := by
-  obtain ⟨ξ, hξ, hτ⟩ := τ.normal'
-  have hτ' : ∀ z : M.toStarSubalgebra, τ z = ∑' n, ⟪ξ n, (z : H →L[ℂ] H) (ξ n)⟫_ℂ := hτ
-  have hsum1 := tsum_norm_sq_eq_one_of_normal τ hτ'
-  have hre : (τ (star x * x)).re = ∑' n, ‖(x : H →L[ℂ] H) (ξ n)‖ ^ 2 := by
-    have h1 : τ (star x * x) = ((∑' n, ‖(x : H →L[ℂ] H) (ξ n)‖ ^ 2 : ℝ) : ℂ) := by
-      rw [hτ' (star x * x), Complex.ofReal_tsum]
-      congr 1; ext n; exact inner_star_mul_self _ _
-    simp [h1]
-  rw [hre, hτ' x]
-  have hprod : Summable (fun n => ‖ξ n‖ * ‖(x : H →L[ℂ] H) (ξ n)‖) := by
-    refine Summable.of_nonneg_of_le (fun _ => by positivity) (fun n => ?_)
-      (hξ.mul_left ‖(x : H →L[ℂ] H)‖)
-    calc ‖ξ n‖ * ‖(x : H →L[ℂ] H) (ξ n)‖
-        ≤ ‖ξ n‖ * (‖(x : H →L[ℂ] H)‖ * ‖ξ n‖) := by
-          gcongr; exact (x : H →L[ℂ] H).le_opNorm _
-      _ = ‖(x : H →L[ℂ] H)‖ * ‖ξ n‖ ^ 2 := by ring
-  have hnorm : ‖∑' n, ⟪ξ n, (x : H →L[ℂ] H) (ξ n)⟫_ℂ‖ ≤
-      ∑' n, ‖ξ n‖ * ‖(x : H →L[ℂ] H) (ξ n)‖ := by
-    calc ‖∑' n, ⟪ξ n, (x : H →L[ℂ] H) (ξ n)⟫_ℂ‖
-        ≤ ∑' n, ‖⟪ξ n, (x : H →L[ℂ] H) (ξ n)⟫_ℂ‖ :=
-          norm_tsum_le_tsum_norm (summable_inner_apply hξ _).norm
-      _ ≤ ∑' n, ‖ξ n‖ * ‖(x : H →L[ℂ] H) (ξ n)‖ :=
-          Summable.tsum_le_tsum (fun n => norm_inner_le_norm _ _)
-            (summable_inner_apply hξ _).norm hprod
-  have hcs : ∀ t : ℝ, 0 ≤ t ^ 2 * (∑' n, ‖ξ n‖ ^ 2) -
-      2 * t * (∑' n, ‖ξ n‖ * ‖(x : H →L[ℂ] H) (ξ n)‖) +
-      (∑' n, ‖(x : H →L[ℂ] H) (ξ n)‖ ^ 2) := by
-    intro t
-    have hnn : 0 ≤ ∑' n, (t * ‖ξ n‖ - ‖(x : H →L[ℂ] H) (ξ n)‖) ^ 2 :=
-      tsum_nonneg fun _ => sq_nonneg _
-    have hexp : (fun n => (t * ‖ξ n‖ - ‖(x : H →L[ℂ] H) (ξ n)‖) ^ 2) =
-        fun n => t ^ 2 * ‖ξ n‖ ^ 2 - 2 * t * (‖ξ n‖ * ‖(x : H →L[ℂ] H) (ξ n)‖) +
-          ‖(x : H →L[ℂ] H) (ξ n)‖ ^ 2 := by
-      ext n; ring
-    rw [hexp, Summable.tsum_add
-      ((hξ.mul_left (t ^ 2)).sub (hprod.mul_left (2 * t)))
-      (summable_norm_apply_sq hξ _),
-      Summable.tsum_sub (hξ.mul_left (t ^ 2)) (hprod.mul_left (2 * t)),
-      tsum_mul_left, tsum_mul_left] at hnn
-    exact hnn
-  have hspec := hcs (∑' n, ‖ξ n‖ * ‖(x : H →L[ℂ] H) (ξ n)‖)
-  rw [hsum1, mul_one] at hspec
-  have hsq : (∑' n, ‖ξ n‖ * ‖(x : H →L[ℂ] H) (ξ n)‖) ^ 2 ≤
-      ∑' n, ‖(x : H →L[ℂ] H) (ξ n)‖ ^ 2 := by linarith
-  exact (pow_le_pow_left₀ (norm_nonneg _) hnorm 2).trans hsq
+  set c := τ x
+  have h0 := τ.re_map_star_mul_self_nonneg (x - c • 1)
+  have hexp : star (x - c • 1) * (x - c • 1) =
+      star x * x - c • star x - star c • x + (star c * c) • 1 := by
+    simp only [star_sub, star_smul, star_one, mul_sub, sub_mul, mul_smul_comm, smul_mul_assoc,
+      mul_one, one_mul, smul_sub, smul_smul, mul_comm c (star c)]
+    abel
+  change 0 ≤ (τ.toLinearMap (star (x - c • 1) * (x - c • 1))).re at h0
+  rw [hexp, τ.toLinearMap.map_add, τ.toLinearMap.map_sub, τ.toLinearMap.map_sub,
+    τ.toLinearMap.map_smul, τ.toLinearMap.map_smul, τ.toLinearMap.map_smul, τ.map_one'] at h0
+  have hs : τ.toLinearMap (star x) = star c := τ.map_star x
+  have hnorm : star c * c = (‖c‖ ^ 2 : ℝ) := by
+    rw [Complex.star_def, mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq]
+  have hsimp : τ.toLinearMap (star x * x) - c • star c - star c • c + (star c * c) • (1 : ℂ) =
+      τ.toLinearMap (star x * x) - (‖c‖ ^ 2 : ℝ) := by
+    simp only [smul_eq_mul, mul_one]; rw [mul_comm c (star c), hnorm]; ring
+  rw [hs, show τ.toLinearMap x = c from rfl, hsimp, Complex.sub_re, Complex.ofReal_re] at h0
+  exact sub_nonneg.mp h0
 
 /-- A concrete von Neumann algebra $M \subseteq B(H)$ is a **type $\mathrm{II}_1$ factor** if it
 is an infinite-dimensional factor admitting a faithful normal tracial state.
@@ -660,13 +637,12 @@ lemma tendsto_trace_limUnder {M : VonNeumannAlgebra H} (τ : FaithfulNormalTraci
     Tendsto (fun n => τ (x.1 n)) (ω : Filter ℕ)
       (𝓝 (limUnder (ω : Filter ℕ) (fun n => τ (x.1 n)))) := by
   obtain ⟨C, hC⟩ := x.2
-  have hcomp : IsCompact (Metric.closedBall (0 : ℂ) (max C 0)) := isCompact_closedBall _ _
   have hmem : Metric.closedBall (0 : ℂ) (max C 0) ∈ (ω.map (fun n => τ (x.1 n)) : Filter ℂ) := by
     rw [Ultrafilter.mem_coe, Ultrafilter.mem_map]
     refine Filter.mem_of_superset Filter.univ_mem fun n _ => ?_
     simp only [Set.mem_preimage, Metric.mem_closedBall, dist_zero_right]
     exact (τ.norm_apply_le _).trans ((hC n).trans (le_max_left _ _))
-  obtain ⟨L, _, hL⟩ := isCompact_iff_ultrafilter_le_nhds.mp hcomp
+  obtain ⟨L, _, hL⟩ := isCompact_iff_ultrafilter_le_nhds.mp (isCompact_closedBall _ _)
     (ω.map (fun n => τ (x.1 n))) (Filter.le_principal_iff.mpr hmem)
   have ht : Tendsto (fun n => τ (x.1 n)) (ω : Filter ℕ) (𝓝 L) := hL
   rwa [ht.limUnder_eq]
@@ -935,105 +911,53 @@ normal tracial state. -/
 noncomputable def fullAlgebraEuclideanTrace (n : ℕ) (hn : 0 < n) :
     FaithfulNormalTracialState (fullAlgebra (EuclideanSpace ℂ (Fin n))) where
   toLinearMap :=
-    { toFun := fun T =>
-        normalizedTrace n ((Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ)).symm T.1)
-      map_add' := fun S T => by
-        let e := (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ)).symm
-        have hadd : e (S.1 + T.1) = e S.1 + e T.1 := e.map_add' S.1 T.1
-        change normalizedTrace n (e (S.1 + T.1)) =
-          normalizedTrace n (e S.1) + normalizedTrace n (e T.1)
-        unfold normalizedTrace
-        rw [hadd, Matrix.trace_add, mul_add]
-      map_smul' := fun c T => by
-        let e := (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ)).symm
-        have hsmul : e (c • T.1) = c • e T.1 := e.toAlgEquiv.toLinearEquiv.map_smul' c T.1
-        change normalizedTrace n (e (c • T.1)) = c * normalizedTrace n (e T.1)
-        unfold normalizedTrace
-        rw [hsmul, Matrix.trace_smul, smul_eq_mul]
-        ring }
+    ((n : ℂ)⁻¹ • (Matrix.traceLinearMap (Fin n) ℂ ℂ).comp
+      (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ)).symm.toAlgEquiv.toLinearMap).comp
+      (fullAlgebra (EuclideanSpace ℂ (Fin n))).toStarSubalgebra.toSubalgebra.val.toLinearMap
   map_one' := by
     have hn0 : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hn.ne'
-    let e := (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ)).symm
-    have hone : e 1 = 1 := e.toAlgEquiv.map_one
-    change normalizedTrace n (e 1) = 1
-    unfold normalizedTrace
-    rw [hone, Matrix.trace_one, Fintype.card_fin, inv_mul_cancel₀ hn0]
+    simp [Matrix.trace_one, inv_mul_cancel₀ hn0]
   map_mul_comm' S T := by
-    let e := (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ)).symm
-    have hmul : ∀ X Y, e (X * Y) = e X * e Y := fun X Y => e.map_mul' X Y
-    change normalizedTrace n (e (S.1 * T.1)) = normalizedTrace n (e (T.1 * S.1))
-    unfold normalizedTrace
-    rw [hmul, hmul, Matrix.trace_mul_comm]
+    change (n : ℂ)⁻¹ * ((Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ)).symm (S.1 * T.1)).trace =
+      (n : ℂ)⁻¹ * ((Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ)).symm (T.1 * S.1)).trace
+    simp only [map_mul]; rw [Matrix.trace_mul_comm]
   normal' := by
     let b := EuclideanSpace.basisFun (Fin n) ℂ
     let ξ : ℕ → EuclideanSpace ℂ (Fin n) := fun k =>
       if h : k < n then ((Real.sqrt (n : ℝ)⁻¹ : ℝ) : ℂ) • b ⟨k, h⟩ else 0
-    refine ⟨ξ, ?_, fun T => ?_⟩
-    · refine summable_of_ne_finset_zero (s := Finset.range n) fun k hk => ?_
-      have hkn : ¬ k < n := by simpa [Finset.mem_range] using hk
-      simp [ξ, hkn]
-    · rw [tsum_eq_sum (s := Finset.range n) (fun k hk => by
-        have hkn : ¬ k < n := by simpa [Finset.mem_range] using hk
-        simp [ξ, hkn])]
-      rw [Finset.sum_range]
-      have hterm : ∀ i : Fin n,
-          ⟪ξ i, T.1 (ξ i)⟫_ℂ = (n : ℂ)⁻¹ * ⟪b i, T.1 (b i)⟫_ℂ := fun i => by
-        simp only [ξ, Fin.is_lt, ↓reduceDIte, map_smul, inner_smul_left, inner_smul_right]
-        rw [← mul_assoc]
-        congr 1
-        rw [Complex.conj_ofReal, ← Complex.ofReal_mul,
-          Real.mul_self_sqrt (inv_nonneg.mpr (Nat.cast_nonneg n)),
-          Complex.ofReal_inv, Complex.ofReal_natCast]
-      simp_rw [hterm, ← Finset.mul_sum]
-      change normalizedTrace n
-        ((Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ)).symm T.1) = _
-      unfold normalizedTrace
-      congr 1
-      change ∑ i : Fin n,
-        ((Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ)).symm T.1) i i = _
-      refine Finset.sum_congr rfl fun i _ => ?_
-      set A := (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ)).symm T.1
-      have hTA : T.1 = Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ) A :=
-        ((Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ)).apply_symm_apply T.1).symm
-      rw [hTA]
-      simp [b, EuclideanSpace.basisFun_apply, Matrix.mulVec_single, PiLp.inner_apply]
-  faithful' T hT := by
-    have hn0 : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hn.ne'
-    let e := (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ)).symm
-    have hmul : ∀ X Y, e (X * Y) = e X * e Y := fun X Y => e.map_mul' X Y
-    have hstar : ∀ X, e (star X) = star (e X) := fun X => e.map_star' X
-    set A := e T.1
-    have htr : (Aᴴ * A).trace = 0 := by
-      have h1 : normalizedTrace n (e (star T.1 * T.1)) = 0 := hT
-      rw [hmul, hstar] at h1
-      change normalizedTrace n (Aᴴ * A) = 0 at h1
-      unfold normalizedTrace at h1
-      exact (mul_eq_zero.mp h1).resolve_left (inv_ne_zero hn0)
-    have hA : A = 0 := by
-      change ∑ i : Fin n, (Aᴴ * A) i i = 0 at htr
-      have hre : ∑ i : Fin n, ∑ j : Fin n, ‖A j i‖ ^ 2 = 0 := by
-        have h2 := congrArg Complex.re htr
-        simp only [Complex.zero_re, Matrix.mul_apply, Matrix.conjTranspose_apply] at h2
-        rw [← h2, Complex.re_sum]
-        refine Finset.sum_congr rfl fun i _ => ?_
-        rw [Complex.re_sum]
-        refine Finset.sum_congr rfl fun j _ => ?_
-        rw [Complex.star_def, mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq,
-          Complex.ofReal_re]
-      ext j i
-      have h0 : ∑ j' : Fin n, ‖A j' i‖ ^ 2 = 0 :=
-        (Finset.sum_eq_zero_iff_of_nonneg fun _ _ => Finset.sum_nonneg fun _ _ =>
-          sq_nonneg _).mp hre i (Finset.mem_univ _)
-      have h0' : ‖A j i‖ ^ 2 = 0 :=
-        (Finset.sum_eq_zero_iff_of_nonneg fun _ _ => sq_nonneg _).mp h0 j (Finset.mem_univ _)
-      exact norm_eq_zero.mp (sq_eq_zero_iff.mp h0')
-    apply Subtype.ext
+    refine ⟨ξ, summable_of_ne_finset_zero (s := Finset.range n) fun k hk => by
+      simp [ξ, Finset.mem_range.not.mp hk], fun T => ?_⟩
+    rw [tsum_eq_sum (s := Finset.range n) fun k hk => by simp [ξ, Finset.mem_range.not.mp hk],
+      Finset.sum_range]
+    have hterm : ∀ i : Fin n, ⟪ξ i, T.1 (ξ i)⟫_ℂ = (n : ℂ)⁻¹ * ⟪b i, T.1 (b i)⟫_ℂ := fun i => by
+      simp only [ξ, Fin.is_lt, ↓reduceDIte, map_smul, inner_smul_left, inner_smul_right,
+        Complex.conj_ofReal, ← mul_assoc, ← Complex.ofReal_mul, Complex.ofReal_inv,
+        Real.mul_self_sqrt (inv_nonneg.mpr (Nat.cast_nonneg n)), Complex.ofReal_natCast]
+    simp_rw [hterm, ← Finset.mul_sum]
+    set A := (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ)).symm T.1
+    change (n : ℂ)⁻¹ * ∑ i : Fin n, A i i = _; congr 1; refine Finset.sum_congr rfl fun i _ => ?_
     have hTA : T.1 = Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ) A :=
       ((Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ)).apply_symm_apply T.1).symm
-    have hzero : Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ) 0 = 0 :=
-      (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ)).toAlgEquiv.map_zero
-    change T.1 = 0
-    rw [hTA, hA, hzero]
+    rw [hTA]; simp [b, EuclideanSpace.basisFun_apply, Matrix.mulVec_single, PiLp.inner_apply]
+  faithful' T hT := by
+    let e := (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ)).symm; set A := e T.1
+    have h1 : (n : ℂ)⁻¹ * (Aᴴ * A).trace = 0 := by
+      have hm : e (star T.1 * T.1) = e (star T.1) * e T.1 := e.map_mul' (star T.1) T.1
+      have hs : e (star T.1) = star (e T.1) := e.map_star' T.1
+      change (n : ℂ)⁻¹ * (e (star T.1 * T.1)).trace = 0 at hT; rwa [hm, hs] at hT
+    have hre : ∑ i : Fin n, ∑ j : Fin n, ‖A j i‖ ^ 2 = 0 := by
+      have h2 := congrArg Complex.re
+        ((mul_eq_zero.mp h1).resolve_left (inv_ne_zero (Nat.cast_ne_zero.mpr hn.ne')))
+      simpa only [Matrix.trace, Matrix.diag, Complex.zero_re, Complex.re_sum, Matrix.mul_apply,
+        Matrix.conjTranspose_apply, Complex.star_def, mul_comm (starRingEnd ℂ _), Complex.mul_conj,
+        Complex.normSq_eq_norm_sq, Complex.ofReal_re] using h2
+    have hA : A = 0 := by
+      ext j i
+      have hi := (Finset.sum_eq_zero_iff_of_nonneg fun _ _ => Finset.sum_nonneg fun _ _ =>
+        sq_nonneg _).mp hre i (Finset.mem_univ _)
+      exact norm_eq_zero.mp (sq_eq_zero_iff.mp ((Finset.sum_eq_zero_iff_of_nonneg fun _ _ =>
+        sq_nonneg _).mp hi j (Finset.mem_univ _)))
+    exact Subtype.ext (e.injective (by simpa [A] using hA))
 
 /-- For every $n \ge 1$, the full matrix algebra $B(\mathbb{C}^n) \cong M_n(\mathbb{C})$ has
 finite-dimensional matricial microstates (witnessed immediately in dimension $d = n$). -/
@@ -1062,8 +986,14 @@ theorem fullAlgebra_euclidean_hasMatricialMicrostates (n : ℕ) (hn : 0 < n) :
         simp only [List.map_cons, List.prod_cons]
         change e ((x i).1 * ((ws.map x).prod).1) = e (x i).1 * (ws.map A).prod
         rw [hmul, ih]
-    change ‖normalizedTrace n (e ((w.map x).prod).1) - normalizedTrace n (w.map A).prod‖ < ε
-    rw [hprod w, sub_self, norm_zero]
+    have hval : (fullAlgebraEuclideanTrace n hn) (w.map x).prod =
+        normalizedTrace n (e ((w.map x).prod).1) := by
+      rw [← FaithfulNormalTracialState.coe_toLinearMap]
+      simp only [fullAlgebraEuclideanTrace, LinearMap.comp_apply, LinearMap.smul_apply,
+        Matrix.traceLinearMap_apply, AlgEquiv.toLinearMap_apply,
+        StarAlgEquiv.coe_toAlgEquiv, smul_eq_mul, normalizedTrace, e]
+      rfl
+    rw [hval, hprod w, sub_self, norm_zero]
     exact hε
 
 end Tests
