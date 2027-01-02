@@ -43,22 +43,6 @@ namespace HajosConjecture
 
 variable {V W : Type*}
 
-/-- A **subdivision model** of `H` in `G`: an injective map `f` of the vertices of `H` to
-*branch vertices* of `G`, together with, for each edge `w w'` of `H`, a path in `G` from
-`f w` to `f w'` whose internal vertices avoid all branch vertices and are disjoint from the
-internal vertices of the paths of all other edges. -/
-structure IsSubdivisionModel (H : SimpleGraph W) (G : SimpleGraph V) (f : W → V)
-    (P : ∀ w w', H.Adj w w' → G.Walk (f w) (f w')) : Prop where
-  injective : Function.Injective f
-  isPath : ∀ w w' h, (P w w' h).IsPath
-  internal_avoid : ∀ w w' h x, x ∈ (P w w' h).support.tail.dropLast → x ∉ Set.range f
-  internal_disjoint : ∀ w₁ w₁' h₁ w₂ w₂' h₂, s(w₁, w₁') ≠ s(w₂, w₂') →
-    ∀ x, x ∈ (P w₁ w₁' h₁).support.tail.dropLast → x ∉ (P w₂ w₂' h₂).support.tail.dropLast
-
-/-- `G` contains a **subdivision** of `H` (i.e. `H` is a topological minor of `G`). -/
-def ContainsSubdivision (H : SimpleGraph W) (G : SimpleGraph V) : Prop :=
-  ∃ (f : W → V) (P : ∀ w w', H.Adj w w' → G.Walk (f w) (f w')), IsSubdivisionModel H G f P
-
 /--
 **Hajós' conjecture (1961) — disproved.**
 
@@ -113,14 +97,5 @@ theorem hajos_conjecture.variants.catlin (k : ℕ) (hk : 7 ≤ k) :
     ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V),
       (k : ℕ∞) ≤ G.chromaticNumber ∧ ¬ ContainsSubdivision (completeGraph (Fin k)) G := by
   sorry
-
-/-- The identity map with trivial paths is a subdivision model of `G` in itself. -/
-@[category API, AMS 5]
-lemma containsSubdivision_self (G : SimpleGraph V) : ContainsSubdivision G G := by
-  refine ⟨id, fun u v h => Walk.cons h Walk.nil, ⟨Function.injective_id, fun u v h => ?_,
-    fun u v h x hx => ?_, fun u₁ v₁ h₁ u₂ v₂ h₂ _ x hx => ?_⟩⟩
-  · exact Walk.IsPath.cons Walk.IsPath.nil (by simpa using G.ne_of_adj h)
-  · simp at hx
-  · simp at hx
 
 end HajosConjecture
