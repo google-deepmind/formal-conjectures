@@ -61,8 +61,12 @@ noncomputable def lowerBound (n : ℕ) (x : ℝ) : ℝ :=
 **Conjecture 1.** For a graph $G$ on $n \ge 2$ vertices, with $D(G)$ the set of
 vertices of eccentricity at least $3$ and $k = |D(G)| / 2$, we have
 $\lambda_2(G) \ge \frac{n - k + 1 - \sqrt{(n - k + 1)^2 - 4(n - 2k)}}{2}$.
+
+Proved and formalized in Lean 4 by Scott Brown
+([PALOMAR-2026-12-24-000023](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000023)).
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000023"]
 theorem algebraic_connectivity_lower_bound {n : ℕ} (hn : 2 ≤ n) (G : SimpleGraph (Fin n)) :
     lowerBound n ((farVertices G).ncard / 2 : ℝ) ≤ algebraicConnectivity G := by
   sorry
