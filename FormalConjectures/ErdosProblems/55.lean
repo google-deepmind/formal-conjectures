@@ -130,7 +130,7 @@ theorem isRamseyComplete_one_powersOfTwo :
   refine eventually_atTop.mpr ⟨0, fun n _ ↦ ?_⟩
   clear ‹0 ≤ n›
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     rcases Nat.eq_zero_or_pos n with rfl | hn
     · exact zero_mem_subsetSums _
     · rcases Nat.even_or_odd n with ⟨m, hm⟩ | ⟨m, hm⟩
