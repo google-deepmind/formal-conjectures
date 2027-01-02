@@ -165,7 +165,10 @@ theorem transcendental_gompertzConstant : Transcendental ℚ gompertzConstant :=
 /--
 $\Gamma(1/2)$ is transcendental.
 
-[Ch84] Chudnovsky, G. (1984). Contributions to the theory of transcendental numbers.
+Since $\Gamma(1/2) = \sqrt{\pi}$ (`Real.Gamma_one_half_eq`), this follows from the
+transcendence of $\pi$ [Li1882].
+
+[Li1882] Lindemann, F. (1882). Über die Zahl π. Mathematische Annalen 20, 213–225.
 -/
 @[category research solved, AMS 33]
 theorem transcendental_gamma_one_div_two : Transcendental ℚ (1 / 2 : ℝ).Gamma := by
