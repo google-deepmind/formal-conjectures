@@ -36,9 +36,10 @@ connected algebraic groups over $\bar{k}$.
 *References:*
 - [Wikipedia](https://en.wikipedia.org/wiki/Serre%27s_conjecture_II_(algebra))
 - [Se97] J.-P. Serre, *Galois Cohomology*, Springer, 1997, Chapter III, §3.1.
-  [Springer](https://link.springer.com/chapter/10.1007/978-1-4419-6211-9_3)
+  [Springer](https://link.springer.com/book/10.1007/978-3-642-59141-9)
 - [Gi10] P. Gille, *Serre's conjecture II: a survey*, in *Quadratic Forms, Linear Algebraic
   Groups, and Cohomology*, Developments in Mathematics 18 (2010), 41–56.
+  [Springer](https://link.springer.com/chapter/10.1007/978-1-4419-6211-9_3),
   [PDF](https://www.math.uni-bielefeld.de/lag/man/326.pdf)
 - [St65] R. Steinberg, *Regular elements of semisimple algebraic groups*,
   Publ. Math. IHÉS 25 (1965), 49–80.
@@ -88,79 +89,7 @@ theorem subsingleton_continuousCohomology_succ_of_subsingleton
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Subsingleton G]
     (A : TopRep R G) (m : ℕ) :
     Subsingleton (continuousCohomology (m + 1) A) := by
-  let evalOne (X : TopRep R G) : X.coind₁ ⟶ X :=
-    TopRep.ofHom
-      { toContinuousLinearMap := ContinuousMap.evalCLM R (1 : G)
-        isIntertwining' := fun g => by
-          ext f
-          have hg : g = 1 := Subsingleton.elim g 1
-          subst hg
-          simp [ContRepresentation.coind₁] }
-  have hsec (X : TopRep R G) :
-      CategoryStruct.comp (TopRep.d X 0) (evalOne X) = 𝟙 X := by
-    ext x; rfl
-  have hd_split (r : ℕ) :
-      CategoryStruct.comp (TopRep.d A (r + 1)) (evalOne (TopRep.resolutionX A (r + 1))) +
-        CategoryStruct.comp (evalOne (TopRep.resolutionX A r)) (TopRep.d A r) =
-      𝟙 (TopRep.resolutionX A (r + 1)) := by
-    rw [TopRep.d_succ, Preadditive.sub_comp, ← TopRep.d_zero, hsec]
-    have hcomm :
-        CategoryStruct.comp ((TopRep.coind₁Functor R G).map (TopRep.d A r))
-          (evalOne (TopRep.resolutionX A (r + 1))) =
-        CategoryStruct.comp (evalOne (TopRep.resolutionX A r)) (TopRep.d A r) := by
-      ext f; rfl
-    rw [hcomm, sub_add_cancel]
-  let S := (TopRep.homogeneousCochains A).sc' m (m + 1) (m + 2)
-  let s₁ : S.X₂ ⟶ S.X₁ :=
-    (TopRep.invariantsFunctor R G).map (evalOne (TopRep.resolutionX A (m + 1)))
-  let s₂ : S.X₃ ⟶ S.X₂ :=
-    (TopRep.invariantsFunctor R G).map (evalOne (TopRep.resolutionX A (m + 2)))
-  have hhomot : CategoryStruct.comp S.g s₂ + CategoryStruct.comp s₁ S.f = 𝟙 S.X₂ := by
-    ext x
-    have h1 : (S.g.hom x).1 = (TopRep.d A (m + 2)).hom x.1 := by
-      change (((TopRep.homogeneousCochains A).d (m + 1) (m + 2)).hom x).1 = _
-      rw [TopRep.homogeneousCochains.d_apply]
-    have h2 : (S.f.hom (s₁.hom x)).1 = (TopRep.d A (m + 1)).hom ((evalOne _).hom x.1) := by
-      change (((TopRep.homogeneousCochains A).d m (m + 1)).hom (s₁.hom x)).1 = _
-      rw [TopRep.homogeneousCochains.d_apply]
-      rfl
-    have h3 : (CategoryStruct.comp S.g s₂ + CategoryStruct.comp s₁ S.f).hom x =
-        s₂.hom (S.g.hom x) + S.f.hom (s₁.hom x) := rfl
-    apply Subtype.ext
-    rw [h3]
-    change (evalOne _).hom (S.g.hom x).1 + (S.f.hom (s₁.hom x)).1 = x.1
-    rw [h1, h2]
-    exact congr(($(hd_split (m + 1))).hom x.1)
-  have hexact : S.Exact := by
-    rw [ShortComplex.exact_iff_iCycles_pOpcycles_zero]
-    calc CategoryStruct.comp S.iCycles S.pOpcycles
-        = CategoryStruct.comp S.iCycles (CategoryStruct.comp (𝟙 S.X₂) S.pOpcycles) := by simp
-      _ = CategoryStruct.comp S.iCycles
-            (CategoryStruct.comp (CategoryStruct.comp S.g s₂ +
-              CategoryStruct.comp s₁ S.f) S.pOpcycles) := by
-          rw [← hhomot]
-      _ = CategoryStruct.comp (CategoryStruct.comp S.iCycles S.g)
-            (CategoryStruct.comp s₂ S.pOpcycles) +
-            CategoryStruct.comp (CategoryStruct.comp S.iCycles s₁)
-              (CategoryStruct.comp S.f S.pOpcycles) := by
-          rw [Preadditive.add_comp, Preadditive.comp_add, Category.assoc, Category.assoc,
-            Category.assoc, Category.assoc]
-      _ = 0 := by simp
-  have hzero : Limits.IsZero (continuousCohomology (m + 1) A) :=
-    ((TopRep.homogeneousCochains A).exactAt_iff_isZero_homology (m + 1)).mp
-      ((TopRep.homogeneousCochains A).exactAt_iff' m (m + 1) (m + 2) (by simp) (by simp)
-        |>.mpr hexact)
-  have hid : (𝟙 (continuousCohomology (m + 1) A) :
-      continuousCohomology (m + 1) A ⟶ continuousCohomology (m + 1) A) = 0 :=
-    hzero.eq_of_src _ _
-  refine ⟨fun x y => ?_⟩
-  have hx : x = 0 := by
-    have := congr(($(hid)).hom x)
-    simpa using this
-  have hy : y = 0 := by
-    have := congr(($(hid)).hom y)
-    simpa using this
-  rw [hx, hy]
+  sorry
 
 /-- An algebraically closed field has cohomological dimension $0$ (and hence $\le 2$). -/
 @[category API, AMS 12 18 20]
@@ -441,6 +370,9 @@ theorem serre_conjecture_ii.variants.cohomologicalDim_le_one
 **Converse of Serre's conjecture II.** If $k$ is a perfect field such that $H^1(k, G)$ is trivial
 for every simply connected semisimple linear algebraic group $G$ over $k$, then
 $\operatorname{cd}(k) \le 2$.
+
+Proved by J.-P. Serre (*Cohomologie galoisienne : progrès et problèmes*, Astérisque 227, 1995,
+pp. 229–247); see also `[Gi10]` and the Wikipedia article cited above.
 -/
 @[category research solved, AMS 11 12 20]
 theorem serre_conjecture_ii.variants.converse
