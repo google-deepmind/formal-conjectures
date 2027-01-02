@@ -93,6 +93,13 @@ $$\sum_{i=1}^{n - 1}i^{n - 1} \equiv -1\pmod{n}$$-/
 def IsStrongGiuga (n : ℕ) : Prop :=
     n.Composite ∧ n ∣ 1 + ∑ i ∈ Finset.Ioo 0 n, i ^ (n - 1)
 
+/-- The weak and strong Giuga conditions differ at `30`: the totient exponent passes the
+divisibility test, but the exponent `30 - 1` does not. -/
+@[category test, AMS 11]
+theorem weakGiuga_30_not_strong : IsWeakGiuga 30 ∧ ¬ IsStrongGiuga 30 := by
+  unfold IsWeakGiuga IsStrongGiuga
+  decide +kernel
+
 set_option linter.style.formal_proof_palomar false in
 /--
 A composite number $n$ is weak Giuga if and only if $p \mid (\frac{n}{p} - 1)$ for all
