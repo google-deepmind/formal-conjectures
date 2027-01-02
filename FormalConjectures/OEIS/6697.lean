@@ -53,14 +53,17 @@ def finiteWord : ℕ → List Bool
   | 0 => [false]
   | n + 1 => (finiteWord n).flatMap morphism
 
+/-- The image of `a` contains two copies of `a`, and the image of `b` contains none. -/
 @[simp, category API, AMS 68]
 lemma count_false_morphism (b : Bool) : count false (morphism b) = if b then 0 else 2 := by
   cases b <;> simp [morphism]
 
+/-- The image of each letter contains exactly one `b`. -/
 @[simp, category API, AMS 68]
 lemma count_true_morphism (b : Bool) : count true (morphism b) = 1 := by
   cases b <;> simp [morphism]
 
+/-- The $n$-th iterate contains $2^n$ copies of `a`. -/
 @[simp, category API, AMS 68]
 lemma count_false_finiteWord : ∀ n, (finiteWord n).count false = 2 ^ n
   | 0 => rfl
@@ -68,6 +71,7 @@ lemma count_false_finiteWord : ∀ n, (finiteWord n).count false = 2 ^ n
     simp [finiteWord, count_flatMap, Function.comp_def, sum_map_ite, ← Bool.beq_eq_decide_eq,
       -beq_false, ← count_eq_length_filter, count_false_finiteWord, pow_succ]
 
+/-- The $n$-th iterate contains $2^n - 1$ copies of `b`. -/
 @[simp, category API, AMS 68]
 lemma count_true_finiteWord : ∀ n, (finiteWord n).count true = 2 ^ n - 1
   | 0 => rfl
@@ -75,6 +79,7 @@ lemma count_true_finiteWord : ∀ n, (finiteWord n).count true = 2 ^ n - 1
     simp [finiteWord, List.count_flatMap, Function.comp_def, ← count_true_add_count_false,
       count_true_finiteWord, pow_succ]; omega
 
+/-- The $n$-th iterate has length $2^{n+1} - 1$. -/
 @[simp, category API, AMS 68]
 lemma length_finiteWord (n : ℕ) : (finiteWord n).length = 2 ^ (n + 1) - 1 := by
   simp [← count_true_add_count_false, count_true_finiteWord, pow_succ]; omega

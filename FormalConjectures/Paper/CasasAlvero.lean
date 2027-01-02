@@ -63,6 +63,7 @@ The subscript `r` indicates "root" in the definition. -/
 def HasCasasAlveroPropᵣ (P : K[X]) : Prop :=
   ∀ i ∈ Finset.range P.natDegree, ∃ α : K, IsRoot P α ∧ IsRoot (P.hasseDeriv i) α
 
+/-- The root version of the Casas-Alvero property implies the coprimality version. -/
 @[category API, AMS 12]
 theorem HasCasasAlveroPropᵣ.hasCasasAlveroProp {P : K[X]}
     (hca : HasCasasAlveroPropᵣ P) : HasCasasAlveroProp P := by
@@ -71,11 +72,14 @@ theorem HasCasasAlveroPropᵣ.hasCasasAlveroProp {P : K[X]}
   have ⟨α, hα, hαi⟩ := hca i hi
   exact not_isUnit_X_sub_C _ (coprime.isUnit_of_dvd' hα hαi)
 
+/-- Mapping a polynomial along a field homomorphism preserves and reflects the Casas-Alvero
+property. -/
 @[category API, AMS 12]
 theorem HasCasasAlveroProp.map_iff {P : K[X]} :
     HasCasasAlveroProp (P.map f) ↔ HasCasasAlveroProp P := by
   simp [HasCasasAlveroProp, P.natDegree_map f, hasseDeriv_map, isCoprime_map]
 
+/-- Over an algebraically closed field, the two versions of the Casas-Alvero property agree. -/
 @[category API, AMS 12]
 theorem hasCasasAlveroProp_iffᵣ {P : K[X]} [IsAlgClosed K] :
     HasCasasAlveroProp P ↔ HasCasasAlveroPropᵣ P := by

@@ -35,6 +35,7 @@ of `A` are not relatively prime.
 def WeaklyDivisible (k : ℕ) (A : Finset ℕ) : Prop :=
     ∀ s ∈ A.powersetCard (k + 1), ¬ Set.Pairwise s Nat.Coprime
 
+/-- The empty set is `k`-weakly divisible for every `k`. -/
 @[category API, AMS 11]
 lemma weaklyDivisible_empty (k : ℕ): WeaklyDivisible k {} := by
   simp [WeaklyDivisible]
@@ -49,6 +50,7 @@ lemma weaklyDivisible_singleton {k : ℕ} (hk : k ≠ 0) (l : ℕ) : WeaklyDivis
 lemma not_weaklyDivisible_zero {A : _} (h : A.Nonempty) : ¬WeaklyDivisible 0 A := by
   simpa [WeaklyDivisible] using ⟨{_}, by simpa using h.choose_spec⟩
 
+/-- A set is `0`-weakly divisible if and only if it is empty. -/
 @[category API, AMS 11]
 lemma empty_iff_weaklyDivisible_zero {A : _} : WeaklyDivisible 0 A ↔ A = ∅ :=
   ⟨fun h ↦ Finset.not_nonempty_iff_eq_empty.1 <| mt not_weaklyDivisible_zero (not_not.2 h),
@@ -60,11 +62,13 @@ lemma empty_iff_weaklyDivisible_zero {A : _} : WeaklyDivisible 0 A ↔ A = ∅ :
 noncomputable def MaxWeaklyDivisible (N : ℕ) (k : ℕ) : ℕ :=
   sSup {#A | (A : Finset ℕ) (_ : A ⊆ Finset.Icc 1 N) (_ : WeaklyDivisible k A)}
 
+/-- Every `k`-weakly divisible subset of $\{1, \dots, 0\}$ is empty. -/
 @[category test, AMS 11]
 theorem maxWeaklyDivisible_zero : ∀ k : ℕ, MaxWeaklyDivisible 0 k = 0 := by
   intro k
   simp [MaxWeaklyDivisible, Nat.sSup_def]
 
+/-- For `k ≠ 0`, the largest `k`-weakly divisible subset of $\{1\}$ has size $1$. -/
 @[category test, AMS 11]
 theorem maxWeaklyDivisible_one {k : ℕ} (hk : k ≠ 0) : MaxWeaklyDivisible 1 k = 1 := by
   have : {x | ∃ A, WeaklyDivisible k A ∧ (A = ∅ ∨ A = {1}) ∧ #A = x} = {0, 1} := by
@@ -74,6 +78,7 @@ theorem maxWeaklyDivisible_one {k : ℕ} (hk : k ≠ 0) : MaxWeaklyDivisible 1 k
     · exact ⟨{1}, by simp_all [weaklyDivisible_singleton hk 1]⟩
   simp_all [MaxWeaklyDivisible]
 
+/-- Only the empty set is `0`-weakly divisible, so `MaxWeaklyDivisible N 0 = 0`. -/
 @[category test, AMS 11]
 theorem maxWeaklyDivisible_zero_k (N : ℕ) : MaxWeaklyDivisible N 0 = 0 := by
   simp [empty_iff_weaklyDivisible_zero, MaxWeaklyDivisible]
@@ -85,6 +90,8 @@ a multiple of one of the first `k` primes.
 noncomputable def FirstPrimesMultiples (N k : ℕ) : Finset ℕ :=
     (Finset.Icc 1 N).filter fun i => ∃ j < k, (j.nth Nat.Prime ∣ i)
 
+/-- The only element of $\{1\}$ is not a multiple of a prime, so `FirstPrimesMultiples 1 k`
+is empty. -/
 @[category test, AMS 11]
 theorem firstPrimesMultiples_one_card_zero (k : ℕ) : (FirstPrimesMultiples 1 k).card = 0 := by
   simp [FirstPrimesMultiples, Finset.filter_singleton]
@@ -95,6 +102,7 @@ theorem firstPrimesMultiples_one_card_zero (k : ℕ) : (FirstPrimesMultiples 1 k
     exact hprime.symm
   tauto
 
+/-- With no primes to divide by, `FirstPrimesMultiples N 0` is empty. -/
 @[category test, AMS 11]
 theorem firstPrimesMultiples_zero_k_card_zero (N : ℕ) : (FirstPrimesMultiples N 0).card = 0 := by
   simp [FirstPrimesMultiples]

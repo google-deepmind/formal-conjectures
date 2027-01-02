@@ -83,24 +83,31 @@ def M' (n : ℕ) : ℕ :=
 @[category test, AMS 5]
 theorem M_zero : M 0 = 2 := by native_decide
 
+/-- There are $3$ monotone Boolean functions on $1$ variable. -/
 @[category test, AMS 5]
 theorem M_one : M 1 = 3 := by native_decide
 
+/-- There are $6$ monotone Boolean functions on $2$ variables. -/
 @[category test, AMS 5]
 theorem M_two : M 2 = 6 := by native_decide
 
+/-- There are $20$ monotone Boolean functions on $3$ variables. -/
 @[category test, AMS 5]
 theorem M_three : M 3 = 20 := by native_decide
 
+/-- The subsets of `Fin 0` have $2$ antichains: the empty family and the family $\{\emptyset\}$. -/
 @[category test, AMS 6]
 theorem M'_zero : M' 0 = 2 := by native_decide
 
+/-- The subsets of `Fin 1` have $3$ antichains. -/
 @[category test, AMS 6]
 theorem M'_one : M' 1 = 3 := by native_decide
 
+/-- The subsets of `Fin 2` have $6$ antichains. -/
 @[category test, AMS 6]
 theorem M'_two : M' 2 = 6 := by native_decide
 
+/-- The subsets of `Fin 3` have $20$ antichains. -/
 @[category test, AMS 6]
 theorem M'_three : M' 3 = 20 := by native_decide
 
@@ -126,29 +133,36 @@ def fromSperner {n : ℕ} (A : Finset (Finset (Fin n))) (v : Fin n → Bool) : B
 
 /-  ### Helper lemmas about χ and supp -/
 
+/-- The indicator function of the support of `v` is `v`. -/
 @[category API, AMS 5]
 lemma χ_supp {n : ℕ} (v : Fin n → Bool) : χ (supp v) = v := by
   funext i; simp [χ, supp]
 
+/-- The support of the indicator function of `s` is `s`. -/
 @[category API, AMS 6]
 lemma supp_χ {n : ℕ} (s : Finset (Fin n)) : supp (χ s) = s := by
   ext i
   simp [χ, supp]
 
+/-- `χ s ≤ χ t` holds exactly when `s ⊆ t`. -/
 @[category API, AMS 6]
 lemma χ_le_iff {n : ℕ} (s t : Finset (Fin n)) : χ s ≤ χ t ↔ s ⊆ t := by
   simp [χ, Pi.le_def, Finset.subset_iff, Bool.le_iff_imp]
 
+/-- `i` lies in the support of `v` exactly when `v i = true`. -/
 @[category API, AMS 6]
 lemma mem_supp_iff {n : ℕ} (v : Fin n → Bool) (i : Fin n) : i ∈ supp v ↔ v i = true := by
   simp [supp]
 
+/-- The minimal true sets of a monotone Boolean function form a Sperner family. -/
 @[category API, AMS 6]
 lemma toSperner_isSperner {n : ℕ} (f : (Fin n → Bool) → Bool) (_ : Monotone f) :
     IsSperner (toSperner f) := by
   intro s hs t ht hst; simp_all +decide [ Finset.ext_iff]
   contrapose! hst; unfold toSperner at *; aesop
 
+/-- The Boolean function that is true exactly on the supersets of members of a Sperner family
+is monotone. -/
 @[category API, AMS 6]
 lemma fromSperner_monotone {n : ℕ} (A : Finset (Finset (Fin n))) (_ : IsSperner A) :
     Monotone (fromSperner A) := by
@@ -224,6 +238,8 @@ def equivMonotoneSperner (n : ℕ) :
   left_inv := fun ⟨f, hf⟩ => Subtype.ext (fromSperner_toSperner f hf)
   right_inv := fun ⟨A, hA⟩ => Subtype.ext (toSperner_fromSperner A hA)
 
+/-- Monotone Boolean functions on $n$ variables correspond to antichains of subsets of `Fin n`,
+so $M(n) = M'(n)$. -/
 @[category test, AMS 5 6]
 theorem M_eq_M' : M  = M' := by
   ext n

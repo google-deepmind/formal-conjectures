@@ -33,6 +33,7 @@ The set of odd numbers that cannot be expressed as a prime plus two powers of 2.
 def Erdos9A : Set ℕ := { n | Odd n ∧ ¬ ∃ (p k l : ℕ), (Nat.Prime p) ∧ n = p + 2 ^ k + 2 ^ l }
 
 
+/-- $1$ lies in `Erdos9A`: a prime plus two powers of $2$ is at least $4$. -/
 @[category test, AMS 5 11]
 theorem erdos9A_contains_one : 1 ∈ Erdos9A := by
   constructor
@@ -41,6 +42,7 @@ theorem erdos9A_contains_one : 1 ∈ Erdos9A := by
     intro p k l hp
     linarith [Nat.Prime.two_le hp, @Nat.one_le_two_pow k, @Nat.one_le_two_pow l]
 
+/-- $3$ lies in `Erdos9A`: a prime plus two powers of $2$ is at least $4$. -/
 @[category test, AMS 5 11]
 theorem erdos9A_contains_three : 3 ∈ Erdos9A := by
   constructor
@@ -49,6 +51,7 @@ theorem erdos9A_contains_three : 3 ∈ Erdos9A := by
     intro p k l hp
     linarith [Nat.Prime.two_le hp, @Nat.one_le_two_pow k, @Nat.one_le_two_pow l]
 
+/-- $5 = 3 + 2^0 + 2^0$, so $5$ does not lie in `Erdos9A`. -/
 @[category test, AMS 5 11]
 theorem erdos9A_not_contains_five : 5 ∉ Erdos9A := by
   unfold Erdos9A

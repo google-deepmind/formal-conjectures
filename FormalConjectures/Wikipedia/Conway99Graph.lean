@@ -97,6 +97,8 @@ and it is also isomorphic to it and to the Paley graph and the graph of the
 -/
 abbrev Conway9 := completeGraph (Fin 3) □ completeGraph (Fin 3)
 
+/-- In the box product of two triangles, every two non-adjacent vertices have exactly two
+common neighbours. -/
 @[category test, AMS 5]
 theorem conway9_nonEdgesAreDiagonals : NonEdgesAreDiagonals Conway9 := by
   simp only [NonEdgesAreDiagonals]
@@ -112,6 +114,8 @@ theorem conway9_nonEdgesAreDiagonals : NonEdgesAreDiagonals Conway9 := by
   simp only [Conway9, completeGraph_eq_top, boxProd_adj, top_adj, neighborFinset_boxProd]
   fin_cases x1 <;> fin_cases x2 <;> fin_cases y1 <;> fin_cases y2 <;> decide
 
+/-- The $3$-cliques of the box product of two triangles are its six lines: for each `q`, the set
+of the `(p, q)` and the set of the `(q, p)`. -/
 @[category API, AMS 5]
 lemma completeGraph_boxProd_completeGraph_cliqueSet :
     ((completeGraph (Fin 3)) □ (completeGraph (Fin 3))).cliqueSet 3 =
@@ -122,6 +126,8 @@ lemma completeGraph_boxProd_completeGraph_cliqueSet :
   revert s
   decide +kernel
 
+/-- The box product of two triangles is locally linear: every edge lies in exactly one
+triangle. -/
 @[category test, AMS 5]
 theorem conway9_locallyLinear : Conway9.LocallyLinear := by
   dsimp [LocallyLinear]

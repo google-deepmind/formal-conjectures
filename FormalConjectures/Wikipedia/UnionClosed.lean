@@ -40,11 +40,13 @@ namespace UnionClosed
 abbrev IsUnionClosed (A : Finset (Finset n)) : Prop :=
   ∀ X ∈ A, ∀ Y ∈ A, X ∪ Y ∈ A
 
+/-- The family of all subsets of a finite type is union-closed. -/
 @[category API, AMS 5]
 lemma isUnionClosed_univ (n : Type*) [DecidableEq n] [Fintype n] :
     IsUnionClosed (univ (α := Finset n)) := by
   simp [IsUnionClosed]
 
+/-- The power set of a finite set is union-closed. -/
 @[category API, AMS 5]
 lemma isUnionClosed_powerset (S : Finset n) : IsUnionClosed S.powerset := by
   intro X hX Y hY
