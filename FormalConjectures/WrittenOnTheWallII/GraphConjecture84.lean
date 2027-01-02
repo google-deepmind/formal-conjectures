@@ -53,8 +53,18 @@ where `tree(G)` is the number of vertices in a largest induced subtree,
 The hypothesis `0 < G.minDegree` follows from connectedness on a nontrivial
 vertex set, but is stated explicitly so the theorem reads as a real-valued
 inequality without `x / 0` corner cases.
+
+The conjecture holds. J. J. Gebendorfer gave a written proof
+([issue 7663](https://github.com/google-deepmind/formal-conjectures/issues/7663)), and Yixing Zhang
+formalised it in Lean, registered as
+[PALOMAR-2026-11-03-000005](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-03-000005).
+The second link is a separate Lean proof.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-03-000005",
+  formal_proof using lean4 at
+    "https://github.com/JimmyHungX/formal-proofs/blob/5e2f4870fdd9c52ba1591db5d6e257b010940fe9/FormalProofs/GraphConjecture84.lean#L1060"]
 theorem conjecture84 (G : SimpleGraph α) [DecidableRel G.Adj]
     (h : G.Connected) (hδ : 0 < G.minDegree) :
     2 * (G.radius.toNat : ℝ) / (G.minDegree : ℝ) ≤ (largestInducedTreeSize G : ℝ) := by
