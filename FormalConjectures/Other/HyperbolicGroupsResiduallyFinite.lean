@@ -326,7 +326,7 @@ theorem isHyperbolic_of_wordHyperbolic (h : WordHyperbolic G) : Group.IsHyperbol
   have hcl := closure_eq_top_of_connected hS
   let _ := hfin.fintype
   let P : Group.Generators G (Fin (Fintype.card S)) :=
-    (Group.Generators.ofSet hcl).reindex (Fintype.equivFin S).symm
+    (Group.Generators.ofSet hcl).reindex (Fintype.equivFin S).symm.surjective
   have hP : Set.range P.val = S := by
     ext g
     constructor
