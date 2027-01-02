@@ -92,6 +92,7 @@ public import FormalConjecturesForMathlib.Combinatorics.SetTheory.PartitionRelat
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Balanced
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Boundary
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cage
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Chordal
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.ChromaticIndex
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference
