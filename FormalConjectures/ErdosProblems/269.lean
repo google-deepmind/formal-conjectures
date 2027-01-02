@@ -57,20 +57,15 @@ Let $P$ be a finite set of primes with $|P| \ge 2$ and let
 $\{a_1 < a_2 < \dots\}$ be the set of positive integers whose prime factors
 are all in $P$. Is the sum
 $$ \sum_{n=1}^\infty \frac{1}{[a_1,\ldots,a_n]} $$
-rational?
--/
-@[category research open, question, AMS 11]
-theorem erdos_269.variants.rational :
-    ∀ P : Finset ℕ, ∀ h : ∀ p ∈ P, p.Prime, ∀ h_card : P.card ≥ 2,
-    ∃ (q : ℚ), q = (series (P : Set ℕ)) := by
-  sorry
-
-/--
-Let $P$ be a finite set of primes with $|P| \ge 2$ and let
-$\{a_1 < a_2 < \dots\}$ be the set of positive integers whose prime factors
-are all in $P$. Is the sum
-$$ \sum_{n=1}^\infty \frac{1}{[a_1,\ldots,a_n]} $$
 irrational?
+
+The sum is known to be transcendental, hence irrational, for $P = \{2, 3\}$ (Fan, using a
+result of Loxton and van der Poorten; see Bugeaud and Laurent, Theorem 1.1). The general
+statement is open. Note that `series` has an extra term $1 / [\,] = 1$ at $n = 0$, which does
+not affect irrationality.
+
+*Reference:* [Fan's argument](https://www.erdosproblems.com/forum/thread/269#post-7218),
+[Bugeaud--Laurent](https://arxiv.org/abs/2203.12901).
 -/
 @[category research open, question, AMS 11]
 theorem erdos_269.variants.irrational :
