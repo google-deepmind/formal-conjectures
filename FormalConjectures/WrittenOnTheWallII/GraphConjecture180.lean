@@ -47,4 +47,27 @@ theorem conjecture180 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected
     1 + (G.indepNum : ℝ) + maxDistEven ≤ Ls G + b G := by
   sorry
 
+/--
+WOWII Conjecture 180 for finite connected bipartite graphs on at least two vertices.
+-/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000167&version=1"]
+theorem conjecture180.variants.isBipartite
+    (G : SimpleGraph α) [DecidableRel G.Adj]
+    (h : G.Connected) (hbip : G.IsBipartite) :
+    let maxDistEven := (Finset.univ.image (distEven G)).max' (by simp)
+    1 + (G.indepNum : ℝ) + maxDistEven ≤ Ls G + b G := by
+  sorry
+
+/--
+WOWII Conjecture 180 for finite trees on at least two vertices.
+-/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000167&version=1"]
+theorem conjecture180.variants.isTree
+    (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.IsTree) :
+    let maxDistEven := (Finset.univ.image (distEven G)).max' (by simp)
+    1 + (G.indepNum : ℝ) + maxDistEven ≤ Ls G + b G := by
+  sorry
+
 end WrittenOnTheWallII.GraphConjecture180
