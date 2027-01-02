@@ -72,7 +72,7 @@ theorem isPolycyclic_of_subsingleton (G : Type*) [Group G] [Subsingleton G] :
   ext x
   simp [Subsingleton.elim x 1]
 
-/-- Base case: every finite group is residually finite, Noetherian, and virtually polycyclic. -/
+/-- Base case: every finite group is Noetherian and virtually polycyclic. -/
 @[category test, AMS 20]
 theorem finite_group_satisfies_kourovka_1_31 (G : Type) [Group G] [Finite G] :
     IsNoetherianGroup G ∧ IsVirtuallyPolycyclic G := by
