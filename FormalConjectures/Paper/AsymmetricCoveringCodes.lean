@@ -27,6 +27,8 @@ with at most two such errors?
 
 * P. Gaur, [Formal weight-profile bounds and small binary asymmetric covering codes](https://github.com/pragyaangaur/discrete-geometry/blob/df24597384c5a9907beaff6f8a0f1f95416c1658/finite-geometry/manuscripts/asymmetric-cover-profiles/paper.pdf),
   Theorems 1 and 2.
+* D. Anikait, [A hybrid verification of $D(8,2)=23$ for radius-two binary asymmetric covering codes](https://github.com/pragyaangaur/discrete-geometry/blob/748a417258f51a0aa277b40270f67b12c62f2866/finite-geometry/manuscripts/asymmetric-cover-profile-exact-eight/paper.pdf),
+  Theorem 1 and Corollary 1.
 * J. Cooper, R. Ellis and A. Kahng,
   [Asymmetric binary covering codes](https://arxiv.org/abs/math/0309081), Table 1.
 -/
@@ -62,6 +64,23 @@ theorem rank_bound {n : ℕ} {C : Finset (Finset (Fin n))} (h : Covers C) (r : �
   have bound := (Finset.card_le_card sub).trans Finset.card_biUnion_le
   simpa [layer, Finset.card_powersetCard, apply_ite Finset.card] using bound
 
+/-- The length-eight witness from Gaur, Theorem 2, also used by Anikait, Theorem 1. -/
+private def code8 : Finset (Finset (Fin 8)) :=
+  let words : Finset ℕ :=
+    {31, 41, 46, 66, 79, 101, 111, 115, 124, 143, 147, 148, 189, 190, 216,
+     221, 222, 227, 236, 240, 247, 251, 255}
+  words.image fun w => Finset.univ.filter fun i : Fin 8 => w.testBit i.val
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 4000000 in
+/-- The upper bound in $D(8,2)=23$. Anikait's matching lower bound uses external
+SAT certificates in addition to Lean. -/
+@[category test, AMS 5 94]
+theorem twenty_three_suffice : ∃ C : Finset (Finset (Fin 8)), Covers C ∧ C.card = 23 := by
+  refine ⟨code8, ?_, by decide⟩
+  unfold Covers
+  decide
+
 /-- The length-nine witness from Theorem 2. Bit $i$ records membership of coordinate $i$. -/
 private def code9 : Finset (Finset (Fin 9)) :=
   let words : Finset ℕ :=
@@ -83,7 +102,8 @@ theorem forty_suffice : ∃ C : Finset (Finset (Fin 9)), Covers C ∧ C.card = 4
 def length_nine.answer : ℕ := by sorry
 
 /-- Determine $D(9,2)$, the minimum size of a binary downward cover of length
-nine and radius two. Theorem 2 gives $33 ≤ D(9,2) ≤ 40$. -/
+nine and radius two. Anikait, Corollary 1, gives the lower bound in
+$36 ≤ D(9,2) ≤ 40$. The upper bound follows from the witness above. -/
 @[category research open, question value, AMS 5 94]
 theorem length_nine :
     IsLeast {m : ℕ | ∃ C : Finset (Finset (Fin 9)), Covers C ∧ C.card = m}
