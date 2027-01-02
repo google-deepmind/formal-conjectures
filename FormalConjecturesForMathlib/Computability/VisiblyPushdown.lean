@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import Mathlib.Computability.DFA
+import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.Data.Nat.Factorial.Basic
 
