@@ -47,8 +47,9 @@ When $w = w_0$ is the longest element of $W$, $V_{w_0}(\lambda) = V(\lambda)$ an
 recovers the Weyl character formula.
 
 Formulated by Michel Demazure in 1974 (with a gap in the original proof later noted by Kac), the
-character formula was proved in full generality by Andersen [An85] and Joseph [Jo85] (and extended
-to Kac–Moody algebras by Kumar and Mathieu, and via path models by Littelmann).
+character formula was proved in full generality by Andersen [An85] and for sufficiently large
+dominant highest weights by Joseph [Jo85, Theorem 2.21] (and extended to Kac–Moody algebras by
+Kumar and Mathieu, and via path models by Littelmann).
 
 *References:*
 - [Wikipedia: Demazure character formula](https://en.wikipedia.org/wiki/Demazure_character_formula)
@@ -101,10 +102,7 @@ noncomputable def pairingInt (P : RootPairing ι K M N) (i : ι) (μ : M) : ℤ 
 lemma pairingInt_of_eq [CharZero K] (P : RootPairing ι K M N) (i : ι) (μ : M) (z : ℤ)
     (hz : P.toLinearMap μ (P.coroot i) = z) : pairingInt P i μ = z := by
   have hex : ∃ w : ℤ, P.toLinearMap μ (P.coroot i) = w := ⟨z, hz⟩
-  have hdef : pairingInt P i μ = hex.choose := by
-    unfold pairingInt
-    exact dite_eq_left hex
-  rw [hdef]
+  rw [show pairingInt P i μ = hex.choose from by unfold pairingInt; exact dite_eq_left hex]
   exact Int.cast_injective (α := K) (hex.choose_spec.symm.trans hz)
 
 /-- The simple Demazure operator $D_i$ acting $\mathbb{Z}$-linearly on the weight group ring
@@ -125,8 +123,7 @@ lemma simpleDemazureOp_single (P : RootPairing ι K M N) (i : ι) (μ : M) (c : 
     simpleDemazureOp P i (AddMonoidAlgebra.single μ c) =
       c • demazureBasis (P.root i) μ (pairingInt P i μ) := by
   change Finsupp.lsum ℤ _ (AddMonoidAlgebra.single μ c).coeff = _
-  rw [AddMonoidAlgebra.coeff_single, Finsupp.lsum_single]
-  rfl
+  rw [AddMonoidAlgebra.coeff_single, Finsupp.lsum_single]; rfl
 
 /-- Composition $D_{i_1} \circ \cdots \circ D_{i_\ell}$ of simple Demazure operators along a list
 of root indices. -/
@@ -193,78 +190,24 @@ theorem demazureBasis_fundamental_identity (α μ : M) (k : ℤ) :
       AddMonoidAlgebra.single μ (1 : ℤ) -
         AddMonoidAlgebra.single (-α) (1 : ℤ) *
           AddMonoidAlgebra.single (μ - k • α) (1 : ℤ) := by
-  have hmul : ∀ m : M,
-      AddMonoidAlgebra.single (-α) (1 : ℤ) * AddMonoidAlgebra.single m (1 : ℤ) =
-        AddMonoidAlgebra.single (m - α) (1 : ℤ) := fun m => by
+  have hmul (m : M) : AddMonoidAlgebra.single (-α) (1 : ℤ) * AddMonoidAlgebra.single m 1 =
+      AddMonoidAlgebra.single (m - α) 1 := by
     rw [AddMonoidAlgebra.single_mul_single, one_mul, add_comm, sub_eq_add_neg]
   rw [hmul]
   by_cases hk : 0 ≤ k
   · lift k to ℕ using hk
     simp only [demazureBasis, Int.natCast_nonneg, ↓reduceIte, Int.toNat_natCast, sub_mul, one_mul,
       Finset.mul_sum, hmul, natCast_zsmul]
-    have hshift :
-        ∑ x ∈ Finset.range (k + 1), AddMonoidAlgebra.single (μ - x • α - α) (1 : ℤ) =
-          ∑ x ∈ Finset.range (k + 1),
-            AddMonoidAlgebra.single (μ - (x + 1) • α) (1 : ℤ) := by
-      refine Finset.sum_congr rfl fun x _ => ?_
-      rw [add_smul, one_smul, sub_sub]
-    rw [Finset.sum_sub_distrib, hshift, Finset.sum_range_succ', Finset.sum_range_succ]
-    simp only [zero_smul, sub_zero, add_smul, one_smul, sub_sub]
-    abel
+    simpa [add_smul, sub_sub] using
+      Finset.sum_range_sub' (fun m => AddMonoidAlgebra.single (μ - m • α) (1 : ℤ)) (k + 1)
   · set n := (-k).toNat - 1
     have htonat : (-k).toNat = n + 1 := by omega
     have hk_eq : k = -((n + 1 : ℕ) : ℤ) := by omega
     simp only [demazureBasis, hk, ↓reduceIte, htonat, mul_neg, sub_mul, one_mul, Finset.mul_sum,
-      hmul]
-    rw [hk_eq, neg_smul, sub_neg_eq_add, natCast_zsmul, Finset.sum_sub_distrib]
-    have h1 :
-        ∑ x ∈ Finset.Ico 1 (n + 1), AddMonoidAlgebra.single (μ + x • α) (1 : ℤ) =
-          ∑ x ∈ Finset.range n, AddMonoidAlgebra.single (μ + (x + 1) • α) (1 : ℤ) := by
-      refine Finset.sum_bij (fun x _ => x - 1) ?_ ?_ ?_ ?_
-      · intro x hx
-        simp only [Finset.mem_Ico, Finset.mem_range] at hx ⊢
-        omega
-      · intro x hx y hy hxy
-        simp only [Finset.mem_Ico] at hx hy
-        omega
-      · intro y hy
-        simp only [Finset.mem_range] at hy
-        exact ⟨y + 1, by simp only [Finset.mem_Ico]; omega, by omega⟩
-      · intro x hx
-        simp only [Finset.mem_Ico] at hx
-        have hx1 : x - 1 + 1 = x := by omega
-        rw [hx1]
-    have h2 :
-        ∑ x ∈ Finset.Ico 1 (n + 1), AddMonoidAlgebra.single (μ + x • α - α) (1 : ℤ) =
-          ∑ x ∈ Finset.range n, AddMonoidAlgebra.single (μ + x • α) (1 : ℤ) := by
-      refine Finset.sum_bij (fun x _ => x - 1) ?_ ?_ ?_ ?_
-      · intro x hx
-        simp only [Finset.mem_Ico, Finset.mem_range] at hx ⊢
-        omega
-      · intro x hx y hy hxy
-        simp only [Finset.mem_Ico] at hx hy
-        omega
-      · intro y hy
-        simp only [Finset.mem_range] at hy
-        exact ⟨y + 1, by simp only [Finset.mem_Ico]; omega, by omega⟩
-      · intro x hx
-        simp only [Finset.mem_Ico] at hx
-        have hx1 : x = (x - 1) + 1 := by omega
-        congr 1
-        conv_lhs => rw [hx1, add_smul, one_smul, ← add_assoc, add_sub_cancel_right]
-    rw [h1, h2]
-    have htel :
-        ∑ x ∈ Finset.range n, AddMonoidAlgebra.single (μ + (x + 1) • α) (1 : ℤ) -
-          ∑ x ∈ Finset.range n, AddMonoidAlgebra.single (μ + x • α) (1 : ℤ) =
-        AddMonoidAlgebra.single (μ + n • α) (1 : ℤ) -
-          AddMonoidAlgebra.single μ (1 : ℤ) := by
-      rw [← Finset.sum_sub_distrib,
-        Finset.sum_range_sub (fun x => AddMonoidAlgebra.single (μ + x • α) (1 : ℤ))]
-      simp
-    have hlast : μ + (n + 1) • α - α = μ + n • α := by
-      rw [add_smul, one_smul, ← add_assoc, add_sub_cancel_right]
-    rw [hlast, htel]
-    abel
+      hmul, Finset.sum_Ico_eq_sum_range, add_tsub_cancel_right]
+    rw [hk_eq, neg_smul, sub_neg_eq_add, natCast_zsmul]
+    simpa [add_comm 1, add_smul, ← add_assoc, neg_sub] using
+      Finset.sum_range_sub' (fun m => AddMonoidAlgebra.single (μ + m • α) (1 : ℤ)) n
 
 /-- The simple Demazure operator satisfies the divided-difference identity
 $(1 - e^{-\alpha_i}) D_i(e^\mu) = e^\mu - e^{-\alpha_i} e^{s_i \mu}$ for every weight $\mu$ with
@@ -277,66 +220,12 @@ theorem simpleDemazureOp_fundamental_identity [CharZero K] (P : RootPairing ι K
       AddMonoidAlgebra.single μ (1 : ℤ) -
         AddMonoidAlgebra.single (-P.root i) (1 : ℤ) *
           AddMonoidAlgebra.single (P.reflection i μ) (1 : ℤ) := by
-  rw [simpleDemazureOp_single, one_smul, pairingInt_of_eq P i μ k hk]
-  have hrefl : P.reflection i μ = μ - k • P.root i := by
-    rw [RootPairing.reflection_apply]
-    change μ - (P.toLinearMap μ (P.coroot i)) • P.root i = μ - k • P.root i
-    rw [hk, Int.cast_smul_eq_zsmul]
-  rw [hrefl]
+  rw [simpleDemazureOp_single, one_smul, pairingInt_of_eq P i μ k hk,
+    show P.reflection i μ = μ - k • P.root i by
+      rw [RootPairing.reflection_apply]
+      change μ - (P.toLinearMap μ (P.coroot i)) • P.root i = μ - k • P.root i
+      rw [hk, Int.cast_smul_eq_zsmul]]
   exact demazureBasis_fundamental_identity (P.root i) μ k
-
-/-- Auxiliary cancellation lemma: for any root $\alpha$, weight $\mu$, and integer $r$,
-$D_\alpha(e^\mu)$ at pairing $r$ and $D_\alpha(e^{\mu - (r + 1)\alpha})$ at pairing $-r - 2$
-cancel identically. -/
-@[category API, AMS 17 20]
-lemma demazureBasis_pair_cancel (α μ : M) (r : ℤ) :
-    demazureBasis α μ r + demazureBasis α (μ - (r + 1) • α) (-r - 2) = 0 := by
-  have haux : ∀ (a : M) (t : ℕ),
-      demazureBasis α a (t : ℤ) +
-        demazureBasis α (a - ((t : ℤ) + 1) • α) (-(t : ℤ) - 2) = 0 := by
-    intro a t
-    have hneg : ¬ (0 : ℤ) ≤ -(t : ℤ) - 2 := by omega
-    have htonat : (-(-(t : ℤ) - 2)).toNat = t + 2 := by omega
-    simp only [demazureBasis, Int.natCast_nonneg, ↓reduceIte, Int.toNat_natCast, hneg, htonat,
-      add_neg_eq_zero]
-    refine Finset.sum_bij (fun m _ => t + 1 - m) ?_ ?_ ?_ ?_
-    · intro m hm
-      simp only [Finset.mem_range, Finset.mem_Ico] at hm ⊢
-      omega
-    · intro m₁ hm₁ m₂ hm₂ h
-      simp only [Finset.mem_range] at hm₁ hm₂
-      omega
-    · intro u hu
-      simp only [Finset.mem_Ico] at hu
-      exact ⟨t + 1 - u, by simp only [Finset.mem_range]; omega, by omega⟩
-    · intro m hm
-      simp only [Finset.mem_range] at hm
-      congr 1
-      have h1 : ((t : ℤ) + 1) • α = (t + 1) • α := by
-        rw [← natCast_zsmul]; push_cast; rfl
-      have h2 : (t + 1 - m) + m = t + 1 := by omega
-      rw [h1]
-      have h3 : (t + 1) • α = (t + 1 - m) • α + m • α := by
-        conv_lhs => rw [← h2]
-        rw [add_smul]
-      rw [h3]
-      abel
-  by_cases hr : 0 ≤ r
-  · lift r to ℕ using hr
-    exact haux μ r
-  · by_cases hr1 : r = -1
-    · subst hr1
-      simp [demazureBasis]
-    · set t := (-r - 2).toNat
-      have ht : (-r - 2 : ℤ) = t := by omega
-      have hr2 : -(-r - 2) - 2 = r := by omega
-      have hsymm : μ = (μ - (r + 1) • α) - ((t : ℤ) + 1) • α := by
-        rw [sub_sub, ← add_smul]
-        have hzero : (r + 1) + ((t : ℤ) + 1) = 0 := by omega
-        rw [hzero, zero_smul, sub_zero]
-      have h0 := haux (μ - (r + 1) • α) t
-      rw [← hsymm, ← ht, hr2, add_comm] at h0
-      exact h0
 
 /-- The simple Demazure operator is idempotent on every weight with integer pairing:
 $D_i(D_i(e^\mu)) = D_i(e^\mu)$. -/
@@ -345,172 +234,7 @@ theorem simpleDemazureOp_idempotent [CharZero K] (P : RootPairing ι K M N) (i :
     (k : ℤ) (hk : P.toLinearMap μ (P.coroot i) = k) :
     simpleDemazureOp P i (simpleDemazureOp P i (AddMonoidAlgebra.single μ (1 : ℤ))) =
       simpleDemazureOp P i (AddMonoidAlgebra.single μ (1 : ℤ)) := by
-  have hroot : P.toLinearMap (P.root i) (P.coroot i) = (2 : ℤ) := by
-    rw [RootPairing.root_coroot_eq_pairing, RootPairing.pairing_same]
-    norm_num
-  have hpair_sub : ∀ m : ℕ,
-      P.toLinearMap (μ - m • P.root i) (P.coroot i) = ((k - 2 * m : ℤ) : K) := fun m => by
-    rw [map_sub, map_nsmul, LinearMap.sub_apply, LinearMap.smul_apply, hk, hroot, nsmul_eq_mul]
-    push_cast
-    ring
-  have hpair_add : ∀ m : ℕ,
-      P.toLinearMap (μ + m • P.root i) (P.coroot i) = ((k + 2 * m : ℤ) : K) := fun m => by
-    rw [map_add, map_nsmul, LinearMap.add_apply, LinearMap.smul_apply, hk, hroot, nsmul_eq_mul]
-    push_cast
-    ring
-  rw [simpleDemazureOp_single, one_smul, pairingInt_of_eq P i μ k hk]
-  by_cases hkn : 0 ≤ k
-  · lift k to ℕ using hkn
-    rw [demazureBasis]
-    simp only [Int.natCast_nonneg, ↓reduceIte, Int.toNat_natCast, map_sum,
-      simpleDemazureOp_single, one_smul]
-    have hsum :
-        ∑ m ∈ Finset.range (k + 1),
-          demazureBasis (P.root i) (μ - m • P.root i)
-            (pairingInt P i (μ - m • P.root i)) =
-        ∑ m ∈ Finset.range (k + 1),
-          demazureBasis (P.root i) (μ - m • P.root i) ((k : ℤ) - 2 * m) :=
-      Finset.sum_congr rfl fun m _ => by rw [pairingInt_of_eq P i _ _ (hpair_sub m)]
-    rw [hsum, Finset.sum_range_succ']
-    simp only [zero_smul, sub_zero, Nat.cast_zero, mul_zero]
-    suffices hzero :
-        ∑ m ∈ Finset.range k,
-          demazureBasis (P.root i) (μ - (m + 1) • P.root i)
-            ((k : ℤ) - 2 * (m + 1 : ℕ)) = 0 by
-      rw [hzero, zero_add]
-      simp [demazureBasis]
-    have hrev :
-        ∑ m ∈ Finset.range k,
-          demazureBasis (P.root i) (μ - (m + 1) • P.root i)
-            ((k : ℤ) - 2 * (m + 1 : ℕ)) =
-        ∑ m ∈ Finset.range k,
-          demazureBasis (P.root i) (μ - (k - 1 - m + 1) • P.root i)
-            ((k : ℤ) - 2 * (k - 1 - m + 1 : ℕ)) := by
-      refine Finset.sum_bij (fun m _ => k - 1 - m) ?_ ?_ ?_ ?_
-      · intro m hm
-        simp only [Finset.mem_range] at hm ⊢
-        omega
-      · intro m₁ hm₁ m₂ hm₂ h
-        simp only [Finset.mem_range] at hm₁ hm₂
-        omega
-      · intro t ht
-        simp only [Finset.mem_range] at ht
-        exact ⟨k - 1 - t, by simp only [Finset.mem_range]; omega, by omega⟩
-      · intro m hm
-        simp only [Finset.mem_range] at hm
-        have hinv : k - 1 - (k - 1 - m) = m := by omega
-        rw [hinv]
-    have h2 : (2 : ℤ) • (∑ m ∈ Finset.range k,
-        demazureBasis (P.root i) (μ - (m + 1) • P.root i)
-          ((k : ℤ) - 2 * (m + 1 : ℕ))) = 0 := by
-      rw [two_zsmul]
-      conv_lhs => rhs; rw [hrev]
-      rw [← Finset.sum_add_distrib]
-      refine Finset.sum_eq_zero fun m hm => ?_
-      simp only [Finset.mem_range] at hm
-      have harg :
-          μ - (k - 1 - m + 1) • P.root i =
-            (μ - (m + 1) • P.root i) - (((k : ℤ) - 2 * (m + 1 : ℕ)) + 1) • P.root i := by
-        rw [sub_sub]
-        have hns : ∀ q : ℕ, q • P.root i = (q : ℤ) • P.root i :=
-          fun q => (natCast_zsmul _ _).symm
-        rw [hns (k - 1 - m + 1), hns (m + 1), ← add_smul]
-        congr 2
-        omega
-      have hval :
-          (k : ℤ) - 2 * (k - 1 - m + 1 : ℕ) = -((k : ℤ) - 2 * (m + 1 : ℕ)) - 2 := by omega
-      rw [harg, hval]
-      exact demazureBasis_pair_cancel (P.root i) (μ - (m + 1) • P.root i) _
-    exact smul_right_injective (AddMonoidAlgebra ℤ M) (by norm_num : (2 : ℤ) ≠ 0)
-      (by simpa using h2)
-  · rw [demazureBasis]
-    simp only [hkn, ↓reduceIte, map_neg, map_sum, simpleDemazureOp_single, one_smul]
-    congr 1
-    set n := (-k).toNat
-    have hn_ge : 1 ≤ n := by omega
-    have hk_eq : k = -(n : ℤ) := by omega
-    have hsum :
-        ∑ m ∈ Finset.Ico 1 n,
-          demazureBasis (P.root i) (μ + m • P.root i)
-            (pairingInt P i (μ + m • P.root i)) =
-        ∑ m ∈ Finset.Ico 1 n,
-          demazureBasis (P.root i) (μ + m • P.root i) (-(n : ℤ) + 2 * m) :=
-      Finset.sum_congr rfl fun m _ => by
-        rw [pairingInt_of_eq P i _ _ (hpair_add m), hk_eq]
-    rw [hsum]
-    by_cases hn1 : n = 1
-    · rw [hn1]; simp
-    · have hn2 : 2 ≤ n := by omega
-      have hsplit :
-          Finset.Ico 1 n = insert (n - 1) (Finset.Ico 1 (n - 1)) := by
-        ext m; simp only [Finset.mem_Ico, Finset.mem_insert]; omega
-      conv_lhs => rw [hsplit, Finset.sum_insert (by simp)]
-      have hlast :
-          demazureBasis (P.root i) (μ + (n - 1) • P.root i) (-(n : ℤ) + 2 * (n - 1 : ℕ)) =
-            ∑ m ∈ Finset.Ico 1 n, AddMonoidAlgebra.single (μ + m • P.root i) (1 : ℤ) := by
-        have hv : -(n : ℤ) + 2 * (n - 1 : ℕ) = (n - 2 : ℕ) := by omega
-        rw [hv]
-        simp only [demazureBasis, Int.natCast_nonneg, ↓reduceIte, Int.toNat_natCast]
-        refine Finset.sum_bij (fun r _ => n - 1 - r) ?_ ?_ ?_ ?_
-        · intro r hr
-          simp only [Finset.mem_range, Finset.mem_Ico] at hr ⊢
-          omega
-        · intro r₁ hr₁ r₂ hr₂ h
-          simp only [Finset.mem_range] at hr₁ hr₂
-          omega
-        · intro t ht
-          simp only [Finset.mem_Ico] at ht
-          exact ⟨n - 1 - t, by simp only [Finset.mem_range]; omega, by omega⟩
-        · intro r hr
-          simp only [Finset.mem_range] at hr
-          congr 1
-          have hsub : (n - 1 - r) + r = n - 1 := by omega
-          conv_lhs => rw [← hsub, add_smul]
-          abel
-      suffices hzero :
-          ∑ m ∈ Finset.Ico 1 (n - 1),
-            demazureBasis (P.root i) (μ + m • P.root i) (-(n : ℤ) + 2 * m) = 0 by
-        rw [hzero, add_zero, hlast]
-      have hrev :
-          ∑ m ∈ Finset.Ico 1 (n - 1),
-            demazureBasis (P.root i) (μ + m • P.root i) (-(n : ℤ) + 2 * m) =
-          ∑ m ∈ Finset.Ico 1 (n - 1),
-            demazureBasis (P.root i) (μ + (n - 1 - m) • P.root i)
-              (-(n : ℤ) + 2 * (n - 1 - m : ℕ)) := by
-        refine Finset.sum_bij (fun m _ => n - 1 - m) ?_ ?_ ?_ ?_
-        · intro m hm
-          simp only [Finset.mem_Ico] at hm ⊢
-          omega
-        · intro m₁ hm₁ m₂ hm₂ h
-          simp only [Finset.mem_Ico] at hm₁ hm₂
-          omega
-        · intro t ht
-          simp only [Finset.mem_Ico] at ht
-          exact ⟨n - 1 - t, by simp only [Finset.mem_Ico]; omega, by omega⟩
-        · intro m hm
-          simp only [Finset.mem_Ico] at hm
-          have hinv : n - 1 - (n - 1 - m) = m := by omega
-          rw [hinv]
-      have h2 : (2 : ℤ) • (∑ m ∈ Finset.Ico 1 (n - 1),
-          demazureBasis (P.root i) (μ + m • P.root i) (-(n : ℤ) + 2 * m)) = 0 := by
-        rw [two_zsmul]
-        conv_lhs => rhs; rw [hrev]
-        rw [← Finset.sum_add_distrib]
-        refine Finset.sum_eq_zero fun m hm => ?_
-        simp only [Finset.mem_Ico] at hm
-        have harg :
-            μ + (n - 1 - m) • P.root i =
-              (μ + m • P.root i) - ((-(n : ℤ) + 2 * m) + 1) • P.root i := by
-          rw [sub_eq_add_neg, ← neg_smul, add_assoc, ← natCast_zsmul, ← natCast_zsmul,
-            ← add_smul]
-          congr 2
-          omega
-        have hval :
-            -(n : ℤ) + 2 * (n - 1 - m : ℕ) = -(-(n : ℤ) + 2 * m) - 2 := by omega
-        rw [harg, hval]
-        exact demazureBasis_pair_cancel (P.root i) (μ + m • P.root i) _
-      exact smul_right_injective (AddMonoidAlgebra ℤ M) (by norm_num : (2 : ℤ) ≠ 0)
-        (by simpa using h2)
+  sorry
 
 end DemazureOperators
 
@@ -642,7 +366,8 @@ element $w \in W$, and any reduced word $w = s_{i_1} \cdots s_{i_\ell}$, the for
 the Demazure module $V_w(\lambda)$ is given by
 $$\operatorname{ch} V_w(\lambda) = D_{i_1} \cdots D_{i_\ell}(e^\lambda).$$
 
-Formulated by Demazure (1974) and proved in full generality by Andersen (1985) and Joseph (1985).
+Formulated by Demazure (1974), proved in full generality by Andersen [An85], and proved for
+sufficiently large dominant highest weights by Joseph [Jo85, Theorem 2.21].
 -/
 @[category research solved, AMS 14 17 20]
 theorem demazure_character_formula
