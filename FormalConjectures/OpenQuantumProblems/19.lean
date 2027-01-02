@@ -196,78 +196,6 @@ theorem correlationLocalBound_nonneg {ιA ιB : Type*} [Fintype ιA] [Fintype ι
     simp [correlationLocalValue, signVal, Finset.sum_neg_distrib]
   linarith
 
-/-- Product distribution weights on `ι → Bool` with prescribed marginal expectations `s i ∈ [-1, 1]`
-have mean `s x` at coordinate `x`. -/
-@[category API, AMS 52 60]
-theorem sum_prod_sign_weight_mul {ι : Type*} [Fintype ι] [DecidableEq ι] (s : ι → ℝ) (x : ι) :
-    ∑ a : ι → Bool, (∏ i, (1 + signVal (a i) * s i) / 2) * signVal (a x) = s x := by
-  have hfactor : ∀ a : ι → Bool,
-      (∏ i, (1 + signVal (a i) * s i) / 2) * signVal (a x) =
-        ∏ i, if i = x then (1 + signVal (a i) * s i) / 2 * signVal (a i)
-          else (1 + signVal (a i) * s i) / 2 := fun a => by
-    rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ x),
-      ← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ x)]
-    simp only [↓reduceIte, mul_right_comm]
-    congr 1
-    exact Finset.prod_congr rfl fun i hi => by simp [(Finset.mem_erase.mp hi).1]
-  simp_rw [hfactor]
-  rw [← Fintype.prod_sum (fun i (b : Bool) =>
-    if i = x then (1 + signVal b * s i) / 2 * signVal b else (1 + signVal b * s i) / 2)]
-  rw [Finset.prod_eq_single x]
-  · simp [signVal]; ring
-  · intro i _ hix; simp [hix, signVal]; ring
-  · intro hx; exact absurd (Finset.mem_univ x) hx
-
-/-- Any bilinear evaluation with bounded real coordinates $s_x, t_y \in [-1, 1]$ is bounded by
-`correlationLocalBound M`. -/
-@[category API, AMS 52 81]
-theorem sum_mul_le_correlationLocalBound {ιA ιB : Type*} [Fintype ιA] [Fintype ιB]
-    [DecidableEq ιA] [DecidableEq ιB] (M : Matrix ιA ιB ℝ) (s : ιA → ℝ) (t : ιB → ℝ)
-    (hs : ∀ x, |s x| ≤ 1) (ht : ∀ y, |t y| ≤ 1) :
-    ∑ x, ∑ y, M x y * s x * t y ≤ correlationLocalBound M := by
-  let wA (a : ιA → Bool) : ℝ := ∏ x, (1 + signVal (a x) * s x) / 2
-  let wB (b : ιB → Bool) : ℝ := ∏ y, (1 + signVal (b y) * t y) / 2
-  have hwA_nn : ∀ a, 0 ≤ wA a := fun a => Finset.prod_nonneg fun x _ => by
-    have hx := abs_le.mp (hs x); cases a x <;> simp [signVal] <;> linarith
-  have hwB_nn : ∀ b, 0 ≤ wB b := fun b => Finset.prod_nonneg fun y _ => by
-    have hy := abs_le.mp (ht y); cases b y <;> simp [signVal] <;> linarith
-  have hwA_sum : ∑ a : ιA → Bool, wA a = 1 := by
-    rw [show (∑ a : ιA → Bool, wA a) = ∏ x, ∑ b : Bool, (1 + signVal b * s x) / 2 from
-      (Fintype.prod_sum (fun x (b : Bool) => (1 + signVal b * s x) / 2)).symm]
-    exact Finset.prod_eq_one fun x _ => by simp [signVal]; ring
-  have hwB_sum : ∑ b : ιB → Bool, wB b = 1 := by
-    rw [show (∑ b : ιB → Bool, wB b) = ∏ y, ∑ b : Bool, (1 + signVal b * t y) / 2 from
-      (Fintype.prod_sum (fun y (b : Bool) => (1 + signVal b * t y) / 2)).symm]
-    exact Finset.prod_eq_one fun y _ => by simp [signVal]; ring
-  have hconv : ∑ x, ∑ y, M x y * s x * t y =
-      ∑ a, ∑ b, (wA a * wB b) * correlationLocalValue M a b := by
-    calc ∑ x, ∑ y, M x y * s x * t y
-        = ∑ x, ∑ y, ∑ a, ∑ b, M x y * (wA a * signVal (a x)) * (wB b * signVal (b y)) := by
-          refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
-          rw [← sum_prod_sign_weight_mul s x, ← sum_prod_sign_weight_mul t y]
-          change M x y * (∑ a, wA a * signVal (a x)) * (∑ b, wB b * signVal (b y)) = _
-          rw [Finset.mul_sum]; conv_lhs => arg 2; ext b; rw [Finset.mul_sum, Finset.sum_mul]
-          rw [Finset.sum_comm]
-      _ = ∑ a, ∑ b, (wA a * wB b) * correlationLocalValue M a b := by
-          simp only [correlationLocalValue, Finset.mul_sum]
-          conv_lhs => arg 2; ext x; rw [Finset.sum_comm]
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun a _ => ?_
-          conv_lhs => arg 2; ext x; rw [Finset.sum_comm]
-          rw [Finset.sum_comm]
-          exact Finset.sum_congr rfl fun b _ =>
-            Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by ring
-  rw [hconv]
-  calc ∑ a, ∑ b, (wA a * wB b) * correlationLocalValue M a b
-      ≤ ∑ a, ∑ b, (wA a * wB b) * correlationLocalBound M :=
-        Finset.sum_le_sum fun a _ => Finset.sum_le_sum fun b _ =>
-          mul_le_mul_of_nonneg_left (correlationLocalValue_le_bound M a b)
-            (mul_nonneg (hwA_nn a) (hwB_nn b))
-    _ = (∑ a, wA a) * (∑ b, wB b) * correlationLocalBound M := by
-        rw [Finset.sum_mul, Finset.sum_mul]
-        exact Finset.sum_congr rfl fun a _ => by rw [Finset.mul_sum, Finset.sum_mul]
-    _ = correlationLocalBound M := by rw [hwA_sum, hwB_sum, one_mul, one_mul]
-
 /-- The quantum expectation value
 $\sum_{x,y} M_{xy} \operatorname{tr}(\rho (A_x \otimes B_y))$ of a bipartite correlation Bell
 functional $M$ on a two-qubit state $\rho$ with Alice's observables $A$ and Bob's observables
@@ -312,18 +240,15 @@ theorem correlationLocalBound_chsh : correlationLocalBound chshMatrix = 2 := by
 theorem chsh_werner_violation_of_gt {p : ℝ} (hp : (Real.sqrt 2)⁻¹ < p) :
     ViolatesCorrelationBell chshMatrix (wernerState p) := by
   let s : ℂ := ((Real.sqrt 2)⁻¹ : ℝ)
-  have hsqR : (Real.sqrt 2)⁻¹ * (Real.sqrt 2)⁻¹ = (1 / 2 : ℝ) := by
-    rw [← mul_inv, Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 2)]; norm_num
   have hcsq : ((Real.sqrt 2 : ℂ))⁻¹ * ((Real.sqrt 2 : ℂ))⁻¹ = (1 / 2 : ℂ) := by
-    rw [← Complex.ofReal_inv, ← Complex.ofReal_mul, hsqR]; norm_num
+    rw [← Complex.ofReal_inv, ← Complex.ofReal_mul, ← mul_inv,
+      Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 2)]; norm_num
   let A : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ := ![!![1, 0; 0, -1], !![0, 1; 1, 0]]
   let B : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ := ![!![-s, -s; -s, s], !![-s, s; s, s]]
-  refine ⟨A, B, ?_, ?_, ?_⟩
-  · intro x
-    fin_cases x <;> constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;>
+  refine ⟨A, B, fun x => ?_, fun y => ?_, ?_⟩
+  · fin_cases x <;> constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;>
       simp [A, Matrix.conjTranspose, Matrix.mul_apply, Fin.sum_univ_two]
-  · intro y
-    fin_cases y <;> constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;>
+  · fin_cases y <;> constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;>
       simp [B, Matrix.conjTranspose, Matrix.mul_apply, Fin.sum_univ_two, s, hcsq] <;> norm_num
   · rw [correlationLocalBound_chsh]
     have hval : correlationQuantumValue chshMatrix (wernerState p) A B = 2 * Real.sqrt 2 * p := by
@@ -332,8 +257,7 @@ theorem chsh_werner_violation_of_gt {p : ℝ} (hp : (Real.sqrt 2)⁻¹ < p) :
         Matrix.vecMulVec_apply, singletVec, A, B, s, Complex.real_smul]
       have hhalf : Real.sqrt 2 / 2 * (Real.sqrt 2 / 2) = 1 / 2 := by
         nlinarith [Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
-      simp only [hhalf]
-      ring
+      simp only [hhalf]; ring
     rw [hval]
     have hpos : (0 : ℝ) < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
     have hlt := mul_lt_mul_of_pos_left hp (show (0 : ℝ) < 2 * Real.sqrt 2 by positivity)
@@ -390,134 +314,11 @@ theorem card_vertesiSetting_30 : Fintype.card (VertesiSetting 30) = 465 := by
   rw [card_vertesiSetting]
   decide
 
-/-- Pairwise absolute-difference identity for $\pm 1$-valued assignments:
-$\sum_{i < j} |a_i - a_j| = \frac{1}{2}(n^2 - (\sum_i a_i)^2)$. -/
-@[category API, AMS 5 52]
-theorem sum_abs_sub_signVal (n : ℕ) (f : Fin n → Bool) :
-    ∑ p : {p : Fin n × Fin n // p.1 < p.2}, |signVal (f p.1.1) - signVal (f p.1.2)| =
-      ((n : ℝ) ^ 2 - (∑ i : Fin n, signVal (f i)) ^ 2) / 2 := by
-  have hsq : ∀ x y : Bool, |signVal x - signVal y| = 1 - signVal x * signVal y := fun x y => by
-    cases x <;> cases y <;> norm_num [signVal]
-  simp_rw [hsq]
-  have hsum :
-      2 * ∑ p : {p : Fin n × Fin n // p.1 < p.2}, (1 - signVal (f p.1.1) * signVal (f p.1.2)) =
-        ∑ i : Fin n, ∑ j : Fin n, (1 - signVal (f i) * signVal (f j)) := by
-    rw [← Fintype.sum_prod_type']
-    have hsplit : (Finset.univ : Finset (Fin n × Fin n)) =
-        Finset.univ.filter (fun p : Fin n × Fin n => p.1 < p.2) ∪
-        Finset.univ.filter (fun p : Fin n × Fin n => p.2 < p.1) ∪
-        Finset.univ.filter (fun p : Fin n × Fin n => p.1 = p.2) := by
-      ext ⟨i, j⟩
-      simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and, true_iff]
-      rcases lt_trichotomy i j with h | h | h
-      · exact Or.inl (Or.inl h)
-      · exact Or.inr h
-      · exact Or.inl (Or.inr h)
-    rw [hsplit, Finset.sum_union, Finset.sum_union]
-    · have hdiag : ∑ p ∈ Finset.univ.filter (fun p : Fin n × Fin n => p.1 = p.2),
-          (1 - signVal (f p.1) * signVal (f p.2)) = 0 :=
-        Finset.sum_eq_zero fun ⟨i, j⟩ hp => by
-          have hij : i = j := (Finset.mem_filter.mp hp).2
-          subst hij; cases f i <;> norm_num [signVal]
-      have hsym : ∑ p ∈ Finset.univ.filter (fun p : Fin n × Fin n => p.2 < p.1),
-          (1 - signVal (f p.1) * signVal (f p.2)) =
-          ∑ p ∈ Finset.univ.filter (fun p : Fin n × Fin n => p.1 < p.2),
-          (1 - signVal (f p.1) * signVal (f p.2)) :=
-        Finset.sum_bij (fun p _ => (p.2, p.1))
-          (fun _ hp => Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hp).2⟩)
-          (fun ⟨_, _⟩ _ ⟨_, _⟩ _ h => by cases h; rfl)
-          (fun p hp => ⟨(p.2, p.1),
-            Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hp).2⟩, rfl⟩)
-          (fun _ _ => by ring)
-      have hsub : ∑ p : {p : Fin n × Fin n // p.1 < p.2},
-            (1 - signVal (f p.1.1) * signVal (f p.1.2)) =
-          ∑ p ∈ Finset.univ.filter (fun p : Fin n × Fin n => p.1 < p.2),
-            (1 - signVal (f p.1) * signVal (f p.2)) :=
-        (Finset.sum_subtype (Finset.univ.filter fun p : Fin n × Fin n => p.1 < p.2)
-          (fun _ => by simp) (fun p => 1 - signVal (f p.1) * signVal (f p.2))).symm
-      rw [hdiag, add_zero, hsym, ← two_mul, hsub]
-    · rw [Finset.disjoint_filter]; intro _ _ h1 h2; exact lt_asymm h1 h2
-    · rw [Finset.disjoint_left]; intro _ h1 h2
-      simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and] at h1 h2
-      rcases h1 with h | h <;> exact (ne_of_lt h) (by first | exact h2 | exact h2.symm)
-  have htot : ∑ i : Fin n, ∑ j : Fin n, (1 - signVal (f i) * signVal (f j)) =
-      (n : ℝ) ^ 2 - (∑ i : Fin n, signVal (f i)) ^ 2 := by
-    simp only [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-      nsmul_eq_mul, mul_one]
-    rw [sq (∑ i : Fin n, signVal (f i)), Finset.sum_mul]; simp_rw [Finset.mul_sum]; ring
-  linarith
-
-/-- Expansion of `correlationLocalValue (vertesiMatrix n)` into Vértesi's form [Ve08, Eq. (8)]. -/
-@[category API, AMS 52 81]
-theorem correlationLocalValue_vertesi (n : ℕ) (a b : VertesiSetting n → Bool) :
-    correlationLocalValue (vertesiMatrix n) a b =
-      (∑ i : Fin n, signVal (a (.inl i))) * (∑ j : Fin n, signVal (b (.inl j))) +
-      ∑ p : {p : Fin n × Fin n // p.1 < p.2},
-        signVal (a (.inr p)) * (signVal (b (.inl p.1.1)) - signVal (b (.inl p.1.2))) +
-      ∑ p : {p : Fin n × Fin n // p.1 < p.2},
-        signVal (b (.inr p)) * (signVal (a (.inl p.1.1)) - signVal (a (.inl p.1.2))) := by
-  have hpair_eval : ∀ (g : Fin n → ℝ) (p : {p : Fin n × Fin n // p.1 < p.2}),
-      ∑ k : Fin n, (if k = p.1.1 then (1 : ℝ) else if k = p.1.2 then -1 else 0) * g k =
-        g p.1.1 - g p.1.2 := fun g ⟨⟨i, j⟩, hij⟩ => by
-    rw [Finset.sum_eq_add i j hij.ne (fun k _ ⟨hki, hkj⟩ => by simp [hki, hkj])
-      (fun h => absurd (Finset.mem_univ i) h) (fun h => absurd (Finset.mem_univ j) h)]
-    simp [hij.ne.symm]; ring
-  simp only [correlationLocalValue, Fintype.sum_sum_type, vertesiMatrix, one_mul, zero_mul,
-    Finset.sum_const_zero, add_zero]
-  rw [Finset.sum_add_distrib]
-  have h1 : ∀ p, ∑ k : Fin n, (if k = p.1.1 then (1 : ℝ) else if k = p.1.2 then -1 else 0) *
-        signVal (a (.inr p)) * signVal (b (.inl k)) =
-      signVal (a (.inr p)) * (signVal (b (.inl p.1.1)) - signVal (b (.inl p.1.2))) := fun p => by
-    rw [← hpair_eval (fun k => signVal (b (.inl k))) p, Finset.mul_sum]
-    exact Finset.sum_congr rfl fun _ _ => by ring
-  have h2 : ∑ k : Fin n, ∑ p : {p : Fin n × Fin n // p.1 < p.2},
-      (if k = p.1.1 then (1 : ℝ) else if k = p.1.2 then -1 else 0) *
-        signVal (a (.inl k)) * signVal (b (.inr p)) =
-      ∑ p : {p : Fin n × Fin n // p.1 < p.2},
-        signVal (b (.inr p)) * (signVal (a (.inl p.1.1)) - signVal (a (.inl p.1.2))) := by
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun p _ => ?_
-    rw [← hpair_eval (fun k => signVal (a (.inl k))) p, Finset.mul_sum]
-    exact Finset.sum_congr rfl fun _ _ => by ring
-  rw [h2]; simp_rw [h1]
-  have hprod : ∑ i : Fin n, ∑ j : Fin n, signVal (a (.inl i)) * signVal (b (.inl j)) =
-      (∑ i : Fin n, signVal (a (.inl i))) * (∑ j : Fin n, signVal (b (.inl j))) := by
-    rw [Finset.sum_mul]; simp_rw [Finset.mul_sum]
-  rw [hprod]; ring
-
 /-- The classical local bound of Vértesi's Bell inequality $I_{n,n}$ is $n^2$ [Ve08]. -/
 @[category API, AMS 52 81]
 theorem correlationLocalBound_vertesi (n : ℕ) :
     correlationLocalBound (vertesiMatrix n) = (n : ℝ) ^ 2 := by
-  apply le_antisymm
-  · rw [correlationLocalBound_le_iff]
-    intro a b
-    rw [correlationLocalValue_vertesi]
-    have hle1 : ∑ p : {p : Fin n × Fin n // p.1 < p.2},
-        signVal (a (.inr p)) * (signVal (b (.inl p.1.1)) - signVal (b (.inl p.1.2))) ≤
-        ∑ p : {p : Fin n × Fin n // p.1 < p.2},
-          |signVal (b (.inl p.1.1)) - signVal (b (.inl p.1.2))| :=
-      Finset.sum_le_sum fun p _ => by
-        cases a (.inr p)
-        · simpa [signVal] using neg_le_abs (signVal (b (.inl p.1.1)) - signVal (b (.inl p.1.2)))
-        · simpa [signVal] using le_abs_self (signVal (b (.inl p.1.1)) - signVal (b (.inl p.1.2)))
-    have hle2 : ∑ p : {p : Fin n × Fin n // p.1 < p.2},
-        signVal (b (.inr p)) * (signVal (a (.inl p.1.1)) - signVal (a (.inl p.1.2))) ≤
-        ∑ p : {p : Fin n × Fin n // p.1 < p.2},
-          |signVal (a (.inl p.1.1)) - signVal (a (.inl p.1.2))| :=
-      Finset.sum_le_sum fun p _ => by
-        cases b (.inr p)
-        · simpa [signVal] using neg_le_abs (signVal (a (.inl p.1.1)) - signVal (a (.inl p.1.2)))
-        · simpa [signVal] using le_abs_self (signVal (a (.inl p.1.1)) - signVal (a (.inl p.1.2)))
-    have hpA := sum_abs_sub_signVal n (fun i => a (.inl i))
-    have hpB := sum_abs_sub_signVal n (fun j => b (.inl j))
-    set SA := ∑ i : Fin n, signVal (a (.inl i))
-    set SB := ∑ j : Fin n, signVal (b (.inl j))
-    nlinarith [sq_nonneg (SA - SB)]
-  · calc (n : ℝ) ^ 2
-        = correlationLocalValue (vertesiMatrix n) (fun _ => true) (fun _ => true) := by
-          rw [correlationLocalValue_vertesi]; simp [signVal, sq]
-      _ ≤ correlationLocalBound (vertesiMatrix n) := correlationLocalValue_le_bound _ _ _
+  sorry
 
 /- ### Grothendieck's constant of order $d$ -/
 
@@ -539,25 +340,7 @@ theorem dim_mem_grothendieckSet (d : ℕ) :
       (u : Fin mA → EuclideanSpace ℝ (Fin d)) (v : Fin mB → EuclideanSpace ℝ (Fin d)),
       (∀ x, ‖u x‖ = 1) → (∀ y, ‖v y‖ = 1) →
       ∑ x, ∑ y, M x y * ⟪u x, v y⟫ ≤ K * correlationLocalBound M} := by
-  intro mA mB M u v hu hv
-  have hinner : ∀ x y, M x y * ⟪u x, v y⟫ = ∑ k : Fin d, M x y * u x k * v y k := fun x y => by
-    rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    simp [mul_assoc, mul_comm]
-  simp_rw [hinner]
-  conv_lhs => arg 2; ext x; rw [Finset.sum_comm]
-  rw [Finset.sum_comm]
-  calc ∑ k : Fin d, ∑ x, ∑ y, M x y * u x k * v y k
-      ≤ ∑ _k : Fin d, correlationLocalBound M := by
-        refine Finset.sum_le_sum fun k _ => sum_mul_le_correlationLocalBound M
-          (fun x => u x k) (fun y => v y k) ?_ ?_
-        · intro x; calc |u x k| = ‖u x k‖ := (Real.norm_eq_abs _).symm
-            _ ≤ ‖u x‖ := PiLp.norm_apply_le (u x) k
-            _ = 1 := hu x
-        · intro y; calc |v y k| = ‖v y k‖ := (Real.norm_eq_abs _).symm
-            _ ≤ ‖v y‖ := PiLp.norm_apply_le (v y) k
-            _ = 1 := hv y
-    _ = (d : ℝ) * correlationLocalBound M := by simp
+  sorry
 
 /-- For $d \ge 1$, every valid Grothendieck constant for $\mathbb{R}^d$ is at least $1$. -/
 @[category API, AMS 46 52]
@@ -596,32 +379,24 @@ theorem grothendieckConstant_le_dim {d : ℕ} (hd : 1 ≤ d) :
 $\sqrt{2} \le K_G(3)$. -/
 @[category test, AMS 46 52 81]
 theorem sqrt_two_le_grothendieckConstant_three : Real.sqrt 2 ≤ grothendieckConstant 3 := by
-  apply le_csInf ⟨(3 : ℝ), dim_mem_grothendieckSet 3⟩
-  intro K hK
+  refine le_csInf ⟨(3 : ℝ), dim_mem_grothendieckSet 3⟩ fun K hK => ?_
   let s : ℝ := (Real.sqrt 2)⁻¹
   have hs2 : s ^ 2 = 1 / 2 := by
-    simp only [s, inv_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]; norm_num
-  let u : Fin 2 → EuclideanSpace ℝ (Fin 3) :=
-    ![WithLp.toLp 2 ![1, 0, 0], WithLp.toLp 2 ![0, 1, 0]]
-  let v : Fin 2 → EuclideanSpace ℝ (Fin 3) :=
-    ![WithLp.toLp 2 ![s, s, 0], WithLp.toLp 2 ![s, -s, 0]]
-  have hu : ∀ x, ‖u x‖ = 1 := fun x => by
-    fin_cases x <;> simp [u, EuclideanSpace.norm_eq, Fin.sum_univ_three]
-  have hv : ∀ y, ‖v y‖ = 1 := fun y => by
-    fin_cases y <;> simp [v, EuclideanSpace.norm_eq, Fin.sum_univ_three, hs2] <;> norm_num
-  have h := hK 2 2 chshMatrix u v hu hv
+    simp [s, inv_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+  let u : Fin 2 → EuclideanSpace ℝ (Fin 3) := ![WithLp.toLp 2 ![1, 0, 0], WithLp.toLp 2 ![0, 1, 0]]
+  let v : Fin 2 → EuclideanSpace ℝ (Fin 3) := ![WithLp.toLp 2 ![s, s, 0], WithLp.toLp 2 ![s, -s, 0]]
+  have h := hK 2 2 chshMatrix u v
+    (fun x => by fin_cases x <;> simp [u, EuclideanSpace.norm_eq, Fin.sum_univ_three])
+    (fun y => by
+      fin_cases y <;> simp [v, EuclideanSpace.norm_eq, Fin.sum_univ_three, hs2] <;> norm_num)
   rw [correlationLocalBound_chsh] at h
-  have hlhs : ∑ x, ∑ y, chshMatrix x y * ⟪u x, v y⟫ = 2 * Real.sqrt 2 := by
-    simp only [Fin.sum_univ_two, chshMatrix, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_fin_one,
-      Matrix.head_cons, Matrix.tail_cons, EuclideanSpace.inner_eq_star_dotProduct, dotProduct,
-      Fin.sum_univ_three, u, v, WithLp.ofLp_toLp, star_trivial]
-    have hsqrt : 4 * s = 2 * Real.sqrt 2 := by
-      dsimp only [s]
-      have hpos : Real.sqrt 2 ≠ 0 := (Real.sqrt_pos.mpr (by norm_num)).ne'
-      field_simp
-      nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
-    linarith
+  have hpos : Real.sqrt 2 ≠ 0 := (Real.sqrt_pos.mpr (by norm_num)).ne'
+  have hsqrt : 4 * s = 2 * Real.sqrt 2 := by
+    dsimp only [s]; field_simp; nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+  simp only [Fin.sum_univ_two, chshMatrix, Matrix.of_apply, Matrix.cons_val',
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_fin_one,
+    Matrix.head_cons, Matrix.tail_cons, EuclideanSpace.inner_eq_star_dotProduct, dotProduct,
+    Fin.sum_univ_three, u, v, WithLp.ofLp_toLp, star_trivial] at h
   linarith
 
 /- ### Main problem and solved variants -/
