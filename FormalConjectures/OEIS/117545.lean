@@ -113,7 +113,7 @@ theorem a_4 : a 4 = 1 := by
 /--
 Is $a(n)$ defined for all $n \ge 1$?
 That is, for every $n \ge 1$, does there exist $k > 0$ such that $|\Phi_k(n)|$ is prime?-/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem conjecture (n : ℕ) (hn : 0 < n) :
     ∃ k > 0, ((Polynomial.cyclotomic k ℤ).eval (n : ℤ)).natAbs.Prime := by
   sorry

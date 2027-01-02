@@ -125,8 +125,9 @@ theorem a_6 : a 6 = 1 := by
   exact h_least.csInf_eq
 
 /--
-Is $a(n)$ defined for all $n \ge 2$?
-That is, does there exist $k > 0$ such that $2 \cdot n^k - 1$ is prime?-/
+"Conjecture: a(n) is defined for all n." — [A119591](https://oeis.org/A119591).
+That is, for every $n \ge 2$ there is $k > 0$ such that $2 \cdot n^k - 1$ is prime.
+-/
 @[category research open, AMS 11]
 theorem conjecture (n : ℕ) (hn : 2 ≤ n) : ∃ k > 0, (2 * n ^ k - 1).Prime := by
   sorry

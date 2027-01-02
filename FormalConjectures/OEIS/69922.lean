@@ -75,7 +75,7 @@ theorem a_5 : a 5 = 1 := by
 Question: for any $n > 0$, is there at least one prime $p$ such that $n^n \le p \le n^n + n^2$?
 In this case, that would be stronger than the Schinzel conjecture: "for $m > 1$ there's at least
 one prime $p$ such that $m \le p \le m + \log(m)^2$" since $n^2 < \log(n^n)^2 = n^2 \log(n)^2$.-/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem conjecture (n : ℕ) (hn : 0 < n) : 1 ≤ a n := by
   sorry
 

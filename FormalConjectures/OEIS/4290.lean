@@ -125,7 +125,7 @@ It is known that $a(10^k - 1) = (10^{9k} - 1) / 9$ for all $k$.
 Is $a(n) < a(10^k - 1)$ for all $n < 10^k - 1$?
 - David Radcliffe, Aug 01 2025
 -/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem conjecture (k : ℕ) :
     ∀ n < 10 ^ k - 1, a n < a (10 ^ k - 1) := by
   sorry

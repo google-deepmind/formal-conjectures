@@ -75,7 +75,7 @@ $2^n \le p \le 2^n + \mathrm{prime}(n)$?
 (checked up to $n = 250$). In this case, that would be stronger than the Schinzel conjecture:
 "for $m > 1$ there's at least one prime $p$ such that $m \le p \le m + \log(m)^2$" since,
 for $n > 2$, $\mathrm{prime}(n) < \log(2^n)^2 = n^2 \log(2)$.-/
-@[category research open, AMS 11]
+@[category research open, question, AMS 11]
 theorem conjecture (n : ℕ) (hn : 0 < n) : 1 ≤ a n := by
   sorry
 
