@@ -38,9 +38,8 @@ by *Andrey V. Vasil'ev*
 
 namespace Arxiv.«2608.12783»
 
-/-- The set of sizes of conjugacy classes of a group. -/
-def conjClassSizes (G : Type*) [Group G] : Set ℕ :=
-  {n | ∃ g : G, n = Nat.card (ConjClasses.mk g).carrier}
+open Group (conjClassSizes)
+
 
 /-- **Thompson's conjecture.** Let $L$ be a nonabelian finite simple group and $G$ a finite group
 with trivial center and the same set of conjugacy class sizes as $L$. Then $G \simeq L$. -/
