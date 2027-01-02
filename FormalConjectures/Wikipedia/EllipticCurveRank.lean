@@ -17,7 +17,7 @@ module
 
 public import FormalConjecturesUtil
 /-!
-# Some conjectures about ranks of elliptic curves over ℚ
+# Some conjectures about ranks of elliptic curves over ℚ and number fields
 
 
 *References:*
@@ -34,6 +34,15 @@ public import FormalConjecturesUtil
 - [OAI26] OpenAI. The two-primary Birch–Swinnerton-Dyer formula in Selmer corank at most one,
    OpenAI Math Release preprint (2026),
    https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-two-primary-Birch-Swinnerton-Dyer-formula-in-Selmer-corank-at-most-one-September-24-2026/paper.pdf
+- [OAIMath] OpenAI. math, a Lean development,
+   https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15
+- [KMR2022] Zev Klagsbrun, Barry Mazur and Karl Rubin. Disparity in Selmer ranks of quadratic
+   twists of elliptic curves, https://arxiv.org/abs/1111.2321v4
+- [BurungaleTian2021] Ashay Burungale and Ye Tian. The even parity Goldfeld conjecture: congruent
+   number elliptic curves, https://arxiv.org/abs/2104.06732v2
+- [Li27] Yifeng Li. Goldfeld's conjecture over every number field: ranks of quadratic twists in
+   discriminant order with prescribed local classes, Zenodo preprint (2027),
+   https://doi.org/10.5281/zenodo.25857822
 - [Wikipedia](https://en.wikipedia.org/wiki/Rank_of_an_elliptic_curve)
 - [ICARM](https://elliptic-rank.icarm.cloud/curve/273)
 - [Stoll] Michael Stoll. EllipticCurves, a Lean 4 formalization of the Mordell–Weil theorem
@@ -202,7 +211,17 @@ family of $E$ implies Goldfeld's conjecture for $E$.
 OpenAI proposes a proof in an unrefereed preprint. By [OAI26, Theorem 1.1], an elliptic curve
 over $\mathbb{Q}$ whose $2^\infty$-Selmer group has corank at most $1$ has Mordell–Weil rank and
 analytic rank equal to that corank. By [Smith2025, Theorem 1.1], ordered by $|d|$, 50% of the
-twists $E^d$ have $2^\infty$-Selmer corank $0$ and 50% have corank $1$. -/
+twists $E^d$ have $2^\infty$-Selmer corank $0$ and 50% have corank $1$.
+
+[Li27, Theorem B] proves in Lean, over every number field and for twists with prescribed local
+classes ordered by the norm of the relative discriminant, that ranks $0$ and $1$ have densities
+$1 - \rho_-$ and $\rho_-$ for an explicit local weight $\rho_-$, with $\rho_- = 1/2$ over a field
+with a real place when the family is free there. The proof is relative to hypotheses that include
+the rank part of the Birch–Swinnerton-Dyer conjecture over number fields (see
+`FormalConjectures/Millennium/BSD.lean`) and finiteness of Tate–Shafarevich groups, which OpenAI's
+unrefereed Lean development [OAIMath] claims to prove. Over $\mathbb{Q}$ this ordering is by the
+absolute value of the discriminant of $\mathbb{Q}(\sqrt d)$, not by $|d|$; see
+`goldfeld_conjecture.variants.number_field`. -/
 @[category research open, AMS 11 14]
 theorem goldfeld_conjecture (E : RatEllipticCurve) (r : ℕ) (hr : r = 0 ∨ r = 1) :
     atTop.Tendsto
@@ -218,7 +237,13 @@ For the Mordell–Weil rank used here this is an unconditional theorem: by Theor
 [Smith2025], $100\%$ of the twists $E^d$ have $2^\infty$-Selmer corank $0$ or $1$, and the
 Mordell–Weil rank is at most the $2^\infty$-Selmer corank (equation (1.1) there), so the twists
 of rank at least $2$ have density $0$. The corresponding statement for the analytic rank is
-open. -/
+open.
+
+[Li27, Theorem E(b)] proves in Lean, relative to classical theorems on abelian varieties taken as
+hypotheses, the analogue over every number field in the ordering by the norm of the relative
+discriminant: in every set of twists of positive lower density, all positive integer moments of
+$\max(\operatorname{rank} E^d - 1, 0)$ tend to $0$. See
+`goldfeld_conjecture.variants.rank_sub_one_moment`. -/
 @[category research solved, AMS 11 14]
 theorem goldfeld_conjecture.variants.two_le (E : RatEllipticCurve) (r : ℕ) (hr : 2 ≤ r) :
     atTop.Tendsto
@@ -234,7 +259,12 @@ non-isomorphic curves: if $B = 0$ then $E^{-d} = E^d$.)
 
 OpenAI states this as [OAI26, Corollary 16.1] in an unrefereed preprint: among the squarefree
 $d$ with $0 < |d| \le X$, the twists of $2^\infty$-Selmer corank $j$ have density $1/2$ for
-$j = 0, 1$, and they have rank $j$. -/
+$j = 0, 1$, and they have rank $j$.
+
+[Li27, Corollary 1.1] proves in Lean that ranks $0$ and $1$ each have density $1/2$ among the
+squarefree $d \neq 1$ ordered by the absolute value of the discriminant of $\mathbb{Q}(\sqrt d)$
+instead of $|d|$, relative to the hypotheses of [Li27, Theorem B] (see `goldfeld_conjecture`) and
+the value $-1$ of the local root number at the real place. -/
 @[category research open, AMS 11 14]
 theorem goldfeld_conjecture.variants.squarefree (E : RatEllipticCurve) (r : ℕ)
     (hr : r = 0 ∨ r = 1) :
@@ -243,6 +273,127 @@ theorem goldfeld_conjecture.variants.squarefree (E : RatEllipticCurve) (r : ℕ)
         {d ∈ twistIndexLE H | Squarefree d}.ncard : ℝ))
       (𝓝 (1 / 2)) := by
   sorry
+
+/-! ### Quadratic twists over number fields
+
+Following [Li27], the quadratic twists of an elliptic curve $E$ over a number field $K$ are indexed
+by the square classes $a \in K^\times / K^{\times 2}$, the trivial class included, and ordered by
+the absolute norm of the relative discriminant of $K(\sqrt a)/K$. Over $\mathbb{Q}$ this norm is
+$|D|$ for the discriminant $D$ of $\mathbb{Q}(\sqrt a)$. [Goldfeld1979, Conjecture B] orders the
+twists of a curve over $\mathbb{Q}$ by $|D|$ and predicts average analytic rank $1/2$;
+`goldfeld_conjecture` follows [Smith2025] and orders them by $|d|$.
+
+Over a number field, [KMR2022, Conjecture 7.12] predicts the average rank of the twists ordered by
+the largest norm of a ramified prime. [BurungaleTian2021, Conjecture 2.8] predicts that the twists
+with prescribed local characters at a finite set and a prescribed sign $\epsilon$ have central
+order $(1 - \epsilon)/2$ with density $1$, without fixing an ordering. The statements below are
+forms of these predictions for the Mordell–Weil rank in the ordering of [Li27].
+
+[Li27, Theorem B] proves the statements below other than
+`goldfeld_conjecture.variants.rank_sub_one_moment` in Lean, relative to hypotheses that include
+the rank part of the Birch–Swinnerton-Dyer conjecture over number fields (see
+`FormalConjectures/Millennium/BSD.lean`) and finiteness of Tate–Shafarevich groups, which OpenAI's
+unrefereed Lean development [OAIMath] claims to prove. The statements that assume a real place
+also use that the local root number at a real place is $-1$. -/
+
+section NumberField
+
+open scoped NumberField
+open NumberField (InfinitePlace)
+open IsDedekindDomain (HeightOneSpectrum)
+open Field (SquareClass)
+open Field.SquareClass (discriminantLE localFamily archimedeanFamily)
+
+/-- Over $\mathbb{Q}$, the twist of $y^2 = x^3 + Ax + B$ by an integer $d$ is
+`RatEllipticCurve.quadraticTwist`. -/
+@[category test, AMS 11 14]
+theorem quadraticTwist_toWeierstrass (E : RatEllipticCurve) (d : ℤ) :
+    WeierstrassCurve.quadraticTwist E.toWeierstrass d = E.quadraticTwist d := by
+  ext <;> simp [WeierstrassCurve.quadraticTwist, quadraticTwist, toWeierstrass, b₂, b₄, b₆] <;>
+    ring
+
+/-- **Goldfeld's conjecture over a number field** $K$ with a real place, in the ordering of
+[Li27]: count each square class $a \in K^\times / K^{\times 2}$ once, the trivial class included,
+and order the twists $E^a$ by the absolute norm of the relative discriminant of $K(\sqrt a)/K$.
+Then 50% of the twists have rank $0$ and 50% have rank $1$. Some real place is needed: over
+$\mathbb{Q}(i)$ the twists of $y^2 = x^3 - x$ have rank $0$ with density $1$
+[Li27, Theorem E(a)]. See [Li27, Theorem B(iii),(iv)]. -/
+@[category research open, AMS 11 14]
+theorem goldfeld_conjecture.variants.number_field {K : Type} [Field K] [NumberField K]
+    (hK : ∃ v : InfinitePlace K, v.IsReal) (E : WeierstrassCurve K) [E.IsElliptic] (r : ℕ)
+    (hr : r = 0 ∨ r = 1) :
+    atTop.Tendsto (fun X ↦ ({a ∈ discriminantLE K X | E.twistRank a = r}.ncard /
+      (discriminantLE K X).ncard : ℝ)) (𝓝 (1 / 2)) := by
+  sorry
+
+/-- Goldfeld's conjecture over a number field $K$ with a real place, for all moments of the rank:
+in the ordering of `goldfeld_conjecture.variants.number_field`, the average of
+$(\operatorname{rank} E^a)^h$ tends to $1/2$ for every integer $h \ge 1$. For $h = 1$ and
+$K = \mathbb{Q}$ this is the average rank $1/2$ of [Goldfeld1979], Conjecture B, for the
+Mordell–Weil rank. See [Li27, Theorem B(ii),(iv)]. -/
+@[category research open, AMS 11 14]
+theorem goldfeld_conjecture.variants.number_field_moment {K : Type} [Field K] [NumberField K]
+    (hK : ∃ v : InfinitePlace K, v.IsReal) (E : WeierstrassCurve K) [E.IsElliptic] (h : ℕ)
+    (hh : 0 < h) :
+    atTop.Tendsto (fun X ↦ (∑ᶠ a ∈ discriminantLE K X, (E.twistRank a : ℝ) ^ h) /
+      (discriminantLE K X).ncard) (𝓝 (1 / 2)) := by
+  sorry
+
+/-- Goldfeld's conjecture with prescribed local classes, over a number field $K$ with a real place:
+let $S$ be a finite set of primes of $K$ containing the primes above $2$ and the primes at which
+the model $E$ is not integral with unit discriminant. Among the twists $E^a$ whose class $a$ has
+the same image as $a_0$ in the square classes of $K_{\mathfrak p}$ for every $\mathfrak p \in S$,
+in the ordering of `goldfeld_conjecture.variants.number_field`, 50% have rank $0$ and 50% have
+rank $1$. See [Li27, Theorem B(iii),(iv)]. -/
+@[category research open, AMS 11 14]
+theorem goldfeld_conjecture.variants.local_classes {K : Type} [Field K] [NumberField K]
+    (hK : ∃ v : InfinitePlace K, v.IsReal) (E : WeierstrassCurve K) [E.IsElliptic]
+    (S : Finset (HeightOneSpectrum (𝓞 K))) (hS : Covers E S) (a₀ : SquareClass K) (r : ℕ)
+    (hr : r = 0 ∨ r = 1) :
+    atTop.Tendsto (fun X ↦ ({a ∈ localFamily S a₀ ∩ discriminantLE K X |
+        E.twistRank a = r}.ncard /
+      (localFamily S a₀ ∩ discriminantLE K X).ncard : ℝ)) (𝓝 (1 / 2)) := by
+  sorry
+
+/-- Twists with prescribed local classes at a finite set $S$ of primes and at all infinite places
+of a number field $K$, where $S$ contains the primes above $2$ and the primes at which the model
+$E$ is not integral with unit discriminant: among the twists $E^a$ whose class $a$ has the same
+image as $a_0$ in the square classes of $K_v$ for every $v \in S$ and every infinite place $v$, in
+the ordering of `goldfeld_conjecture.variants.number_field`, one of the ranks $0$ and $1$ has
+density $1$, as predicted by the root number. This is the case of one tuple of local classes in
+[Li27, Theorem B(iii)], whose weight $\rho_-$ is $0$ or $1$. -/
+@[category research open, AMS 11 14]
+theorem goldfeld_conjecture.variants.local_classes_archimedean {K : Type} [Field K]
+    [NumberField K] (E : WeierstrassCurve K) [E.IsElliptic] (S : Finset (HeightOneSpectrum (𝓞 K)))
+    (hS : Covers E S) (a₀ : SquareClass K) :
+    ∃ r : ℕ, r ≤ 1 ∧ atTop.Tendsto (fun X ↦
+      ({a ∈ localFamily S a₀ ∩ archimedeanFamily a₀ ∩ discriminantLE K X |
+          E.twistRank a = r}.ncard /
+        (localFamily S a₀ ∩ archimedeanFamily a₀ ∩ discriminantLE K X).ncard : ℝ)) (𝓝 1) := by
+  sorry
+
+/-- An analogue of `goldfeld_conjecture.variants.two_le` over every number field $K$, in a stronger
+form: in the ordering of `goldfeld_conjecture.variants.number_field`, in every set $U$ of square
+classes of positive lower density, the average over $U$ of $\max(\operatorname{rank} E^a - 1, 0)^h$
+tends to $0$ for every integer $h \ge 1$. In particular the twists of rank at least $2$ have
+density $0$ in $U$.
+
+[Li27, Theorem E(b)] proves this in Lean relative to classical theorems on abelian varieties taken
+as hypotheses: the Mordell–Weil theorem, the Weil pairing and the positivity of the Rosati
+involution, the Néron–Ogg–Shafarevich criterion, the Weil bound, Faltings's theorem, Kummer theory,
+Tate local duality and the endomorphisms of elliptic curves. -/
+@[category research open, AMS 11 14]
+theorem goldfeld_conjecture.variants.rank_sub_one_moment {K : Type} [Field K] [NumberField K]
+    (E : WeierstrassCurve K) [E.IsElliptic] (U : Set (SquareClass K))
+    (hU : ∃ c : ℝ, 0 < c ∧ ∀ᶠ X in atTop,
+      c ≤ ((U ∩ discriminantLE K X).ncard / (discriminantLE K X).ncard : ℝ))
+    (h : ℕ) (hh : 0 < h) :
+    atTop.Tendsto (fun X ↦ (∑ᶠ a ∈ U ∩ discriminantLE K X,
+      ((E.twistRank a - 1 : ℕ) : ℝ) ^ h) / (U ∩ discriminantLE K X).ncard)
+      (𝓝 0) := by
+  sorry
+
+end NumberField
 
 /-- From [PPVW2016], Section 3.1: "from the mid-1960s to the present,
 it seems that most experts conjectured unboundedness." -/
