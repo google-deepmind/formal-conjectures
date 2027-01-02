@@ -345,6 +345,10 @@ jobs:
         if: steps.mode.outputs.website_only != 'true'
         run: python3 scripts/check_category_warnings.py site/data/conjectures.json
 
+      - name: Check metadata integrity
+        if: steps.mode.outputs.website_only != 'true'
+        run: python3 scripts/check_metadata_integrity.py --repo-root . site/data/conjectures.json
+
       - name: Extract Verso fragments for website
         if: steps.mode.outputs.website_only != 'true' && steps.mode.outputs.site == 'true'
         run: |
