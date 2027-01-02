@@ -270,6 +270,31 @@ class ScanLeanContentTest(unittest.TestCase):
         )
         self.assertEqual(scan_lean_content(nested_block, "44"), "formally solved")
 
+    def test_handles_double_quote_char_literal_before_comment(self):
+        content = (
+            "def quoteChar : Char := '\"'\n"
+            "/- @[category research open, AMS 5]\n"
+            "theorem erdos_999 : True := by sorry -/\n"
+            "@[category research solved, AMS 5]\n"
+            "theorem erdos_999 : True := by trivial\n"
+            'def after : String := "ok"\n'
+        )
+        self.assertEqual(scan_lean_content(content, "999"), "solved")
+
+    def test_handles_escaped_char_literals_and_prime_identifiers(self):
+        content = (
+            "def sq : Char := '\\''\n"
+            "def dq : Char := '\\\"'\n"
+            "def hexq : Char := '\\x22'\n"
+            "def uni : Char := '\\u0022'\n"
+            "def primed (x' : Nat) (y' : Nat) : Nat := x' + y'\n"
+            "-- @[category research open, AMS 5]\n"
+            "-- theorem erdos_998 : True := by sorry\n"
+            "@[category research solved, AMS 5]\n"
+            "theorem erdos_998 : True := by trivial\n"
+        )
+        self.assertEqual(scan_lean_content(content, "998"), "solved")
+
 
 if __name__ == "__main__":
     unittest.main()
