@@ -150,4 +150,58 @@ theorem quantum_mds (p : ℕ) [Finite F] [Algebra (ZMod p) F] [DecidableEq F]
     p.Prime → 3 ≤ d → IsStabilizerQMDS p C k d → WithinBound (Nat.card F) n k d := by
   sorry
 
+/-- **Huber–Grassl, Conjecture 12 (`d = 3`).** Unconditional proof for arbitrary additive
+stabilizer QMDS codes (`AddSubgroup (PauliWord F n)`, without assuming $\mathbb{F}_q$-linearity)
+over every finite field of prime-power order $q = p^h$.
+
+Archived Lean 4.37.0 formalization (with `0 sorry` and standard axioms only):
+[doi:10.5281/zenodo.25888605](https://doi.org/10.5281/zenodo.25888605)
+(`QuantumMDS_Part1.lean`, `quantum_mds_d3`). -/
+@[category research solved, AMS 81 94]
+theorem quantum_mds.variants.d3 (p : ℕ) [Finite F] [Algebra (ZMod p) F] [DecidableEq F]
+    (C : AddSubgroup (PauliWord F n)) (k : ℕ) :
+    p.Prime → IsStabilizerQMDS p C k 3 → WithinBound (Nat.card F) n k 3 := by
+  sorry
+
+/-- **Huber–Grassl, Conjecture 12 (`d = 4`).** Unconditional proof for arbitrary additive
+stabilizer QMDS codes over every finite field of prime-power order $q = p^h$, establishing
+$n \le q^2 + 1$ for odd $q$ and restricting even-$q$ codes with $n > q^2 + 1$ to the
+exceptional family $[[q^2 + 2, q^2 - 4, 4]]_q$.
+
+Archived Lean 4.37.0 formalization (with `0 sorry` and standard axioms only):
+[doi:10.5281/zenodo.25888605](https://doi.org/10.5281/zenodo.25888605)
+(`QuantumMDS_Final.lean`, `quantum_mds_d4`). -/
+@[category research solved, AMS 81 94]
+theorem quantum_mds.variants.d4 (p : ℕ) [Finite F] [Algebra (ZMod p) F] [DecidableEq F]
+    (C : AddSubgroup (PauliWord F n)) (k : ℕ) :
+    p.Prime → IsStabilizerQMDS p C k 4 → WithinBound (Nat.card F) n k 4 := by
+  sorry
+
+/-- **Huber–Grassl, Conjecture 12 (`d = 5`, even $q$).** Unconditional proof for arbitrary
+additive stabilizer QMDS codes over every finite field of even order $q = 2^h$, via the
+strengthened bound $n \le q^2 + d - 4$ for even $q$ and $d \ge 5$.
+
+Archived Lean 4.37.0 formalization (with `0 sorry` and standard axioms only):
+[doi:10.5281/zenodo.25888605](https://doi.org/10.5281/zenodo.25888605)
+(`QuantumMDS_Final.lean`, `quantum_mds_d5_even`). -/
+@[category research solved, AMS 81 94]
+theorem quantum_mds.variants.d5_even (p : ℕ) [Finite F] [Algebra (ZMod p) F] [DecidableEq F]
+    (C : AddSubgroup (PauliWord F n)) (k : ℕ) :
+    p.Prime → Even (Nat.card F) → IsStabilizerQMDS p C k 5 →
+      WithinBound (Nat.card F) n k 5 := by
+  sorry
+
+/-- **Huber–Grassl, Conjecture 12 (`q = 2`).** Unconditional proof for arbitrary additive
+stabilizer qubit QMDS codes (`Nat.card F = 2`) for all distances $d \ge 3$.
+
+Archived Lean 4.37.0 formalization (with `0 sorry` and standard axioms only):
+[doi:10.5281/zenodo.25888605](https://doi.org/10.5281/zenodo.25888605)
+(`QuantumMDS_Part1.lean`, `quantum_mds_q2`). -/
+@[category research solved, AMS 81 94]
+theorem quantum_mds.variants.q2 (p : ℕ) [Finite F] [Algebra (ZMod p) F] [DecidableEq F]
+    (C : AddSubgroup (PauliWord F n)) (k d : ℕ) :
+    p.Prime → Nat.card F = 2 → 3 ≤ d → IsStabilizerQMDS p C k d →
+      WithinBound 2 n k d := by
+  sorry
+
 end Arxiv.«1907.07733».QuantumMDS
