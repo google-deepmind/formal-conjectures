@@ -38,8 +38,8 @@ contains an elementary abelian subgroup of order $2^{85} > 2^{84}$.
 -/
 @[category research solved, question, AMS 20]
 theorem kourovka_20_76 :
-    ¬ (∀ᵉ (p : ℕ) (hp : p.Prime) (G : Type) (_ : Group G) (hg : IsPGroup p G) (_ : Finite G) (k : ℕ)
-    (h : ∀ H: Subgroup G, H.Normal ∧ IsMulCommutative H → Nat.card H ≤ p ^ k),
+    ¬ (∀ p : ℕ, ∀ hp : p.Prime, ∀ G : Type, ∀ _ : Group G, ∀ hg : IsPGroup p G, ∀ _ : Finite G, ∀ k : ℕ,
+    ∀ h : ∀ H: Subgroup G, H.Normal ∧ IsMulCommutative H → Nat.card H ≤ p ^ k,
     (∀ H : Subgroup G, IsMulCommutative H → Nat.card H ≤ p ^ (2 * k))) := by
   sorry
 

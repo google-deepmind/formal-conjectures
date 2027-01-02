@@ -25,6 +25,9 @@ public import FormalConjecturesUtil
  - [ClHa64] Clunie, J. and Hayman, W. K., The maximum term of a power series. J. Analyse Math.
   (1964), 143-186.
  - [Tao's optimization constant 51a](https://teorth.github.io/optimizationproblems/constants/51a.html)
+ - [Palomar] [PALOMAR-2026-12-05-000047](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000047&version=1),
+  *A Certified Upper Bound of 31/50 = 0.62000 for Erdős Problem #513 (Maximum Term of a Power
+  Series)* (2026).
 -/
 
 @[expose] public section
@@ -53,9 +56,18 @@ def erdos_513.answer : ℝ := sorry
 theorem erdos_513 : maxTermConstant = erdos_513.answer := by
   sorry
 
-/-- There is `c > 0` such that `maxTermConstant ≤ 2 / π - c`. This is proved in [ClHa64]. -/
-@[category research solved, AMS 30]
+/-- There is `c > 0` such that `maxTermConstant ≤ 2 / π - c`. This is proved in [ClHa64], and
+established quantitatively with `maxTermConstant ≤ 31 / 50 = 0.62` in [Palomar]. -/
+@[category research solved, AMS 30, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000047&version=1"]
 theorem erdos_513.variants.upper_bound : ∃ c > 0, maxTermConstant ≤ 2 / π - c := by
+  sorry
+
+/-- Quantitative upper bound `maxTermConstant ≤ 31 / 50 = 0.62` (improving on $2 / \pi \approx
+0.63662$ [ClHa64]). Proved and formally verified in [Palomar]. -/
+@[category research solved, AMS 30, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000047&version=1"]
+theorem erdos_513.variants.upper_bound_31_50 : maxTermConstant ≤ (31 : ℝ) / 50 := by
   sorry
 
 /-- `maxTermConstant > 1 / 2`: there is a transcendental entire `f` with

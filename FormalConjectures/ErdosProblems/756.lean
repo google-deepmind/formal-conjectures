@@ -55,7 +55,8 @@ each of which occurs for more than $n$ many pairs from $A$?
 The answer is yes: Bhowmick [Bh24] constructs a set of $n$ points in $\mathbb{R}^2$ such that
 $\lfloor\frac{n}{4}\rfloor$ distances occur at least $n+1$ times.
 -/
-@[category research solved, question, AMS 52]
+@[category research solved, question, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000013"]
 theorem erdos_756 :
     (fun n : ℕ => (n : ℝ)) =O[atTop] (fun n : ℕ => (maxRichDistances n : ℝ)) := by
   sorry
@@ -75,7 +76,8 @@ More generally, they construct, for any positive integer $m$ and large $n$, a se
 such that
 $\lfloor \frac{n}{2(m+1)}\rfloor$ distances occur at least $n+m$ times.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000013"]
 theorem erdos_756.variants.bhowmick_general (m : ℕ) (hm : 1 ≤ m) :
     ∀ᶠ n : ℕ in atTop, ∃ A : Finset ℝ², A.card = n ∧
       n / (2 * (m + 1)) ≤ (richDistances A (n + m)).card := by

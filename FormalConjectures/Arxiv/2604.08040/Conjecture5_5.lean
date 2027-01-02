@@ -86,7 +86,8 @@ theorem solvable_of_cyc_lt :
 /--
 **Theorem 3.1.** Below $5 \cdot 2^{t-2}$ cyclic subgroups, the group is nilpotent.
 -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000036"]
 theorem nilpotent_of_cyc_lt (h : cyc G < 5 * 2 ^ (numPrimeFactors G - 2)) :
     Group.IsNilpotent G := by
   sorry
@@ -97,7 +98,8 @@ theorem nilpotent_of_cyc_lt (h : cyc G < 5 * 2 ^ (numPrimeFactors G - 2)) :
 Stated here as solvability, which supersolvability implies, since Mathlib does not
 currently have a standalone `IsSupersolvable` class.
 -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000036"]
 theorem solvable_of_cyc_lt_two_pow_succ (h : cyc G < 2 ^ (numPrimeFactors G + 1)) :
     Group.IsSolvable G := by
   sorry
@@ -116,7 +118,9 @@ theorem card_alternatingGroup_fin_five :
 The alternating group on five letters has exactly $32$ cyclic subgroups: the trivial one,
 $15$ of order $2$, $10$ of order $3$ and $6$ of order $5$.
 -/
-@[category test, AMS 20]
+@[category test, AMS 20,
+  formal_proof using lean4 at
+    "https://github.com/YuguangTong/formal-conjectures-proofs/blob/c6e4b131d584b2ea3cf4d2a8510c80ccc1cbacda/FormalConjecturesProofs/Arxiv2604_08040/CycA5.lean#L30"]
 theorem cyc_alternatingGroup_five : cyc (alternatingGroup (Fin 5)) = 32 := by
   sorry
 

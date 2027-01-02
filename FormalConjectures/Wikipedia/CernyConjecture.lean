@@ -30,10 +30,10 @@ The **Černý conjecture** asserts that every synchronizing DFA with $n$ states 
 synchronizing word of length at most $(n - 1)^2$. This bound is sharp: the family of Černý
 automata $C_n$ witnesses it, requiring exactly $(n - 1)^2$ steps.
 
-**Status:** Open. The best known upper bound is
-$\left(\frac{7}{48} + \frac{2 \cdot 15625}{1597536}\right) n^3 + o(n^3) \approx 0.1654\,n^3$
-(Shitov, 2019). The bound $(n - 1)^2$ has been verified for small $n$ and for special classes of
-automata (e.g., Eulerian, aperiodic, cyclic automata).
+**Status:** Open. Shitov (2019) proved the upper bound
+$\left(\frac{7}{48} + \frac{2 \cdot 15625}{1597536}\right) n^3 + o(n^3) \approx 0.1654\,n^3$.
+The bound $(n - 1)^2$ has been verified for small $n$ and for special classes of automata
+(e.g., Eulerian, aperiodic, cyclic automata).
 
 We use Mathlib's `DFA α σ` (from `Mathlib.Computability.DFA`), together with the auxiliary
 `DFA.IsSynchronizingWord` and `DFA.IsSynchronizing` predicates defined in
@@ -64,10 +64,10 @@ theorem cerny_conjecture :
 
 /-- **Shitov's bound (2019)**: Every synchronizing DFA with $n$ states admits a synchronizing
 word of length at most $\left(\frac{7}{48} + \frac{2 \cdot 15625}{1597536}\right) n^3 + o(n^3)$,
-where the $o(n^3)$ term is uniform over all alphabets. This is the best known upper bound
-towards the Černý conjecture.
+where the $o(n^3)$ term is uniform over all alphabets.
 -/
-@[category research solved, AMS 68]
+@[category research solved, AMS 68, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000042"]
 theorem shitov_upper_bound :
     ∃ f : ℝ → ℝ, f =o[atTop] (fun n : ℝ => n ^ 3) ∧
     ∀ {α : Type*} {σ : Type*} [Fintype σ] (M : DFA α σ) (hM : M.IsSynchronizing) ,

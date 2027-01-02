@@ -54,7 +54,9 @@ Originally asked by Bollobás and Erdős in 'a colloquium on graph theory at Tih
 replaced by $m^{3/4}$. Folkman showed this is false with the counterexample $K_{n,n^2}$, which has
 $n^3$ edges, and yet every subgraph with $>n^2+\binom{n}{2}$ edges contains a $C_4$.
 -/
-@[category research solved, question, AMS 5]
+@[category research solved, question, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000055"]
 theorem erdos_1008.variants.three_quarters :
     ¬ ∃ c > (0 : ℝ), ∀ (V : Type) [Fintype V] (G : SimpleGraph V),
       ∃ H ≤ G, (cycleGraph 4).Free H ∧
@@ -75,7 +77,9 @@ theorem erdos_1008.variants.folkman (n : ℕ) :
 /--
 In [Er71] Erdős revises the conjecture to $m^{2/3}$, and notes $\gg m^{1/2}$ is trivial.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000055"]
 theorem erdos_1008.variants.lower_bound :
     ∃ c > (0 : ℝ), ∀ (V : Type) [Fintype V] (G : SimpleGraph V),
       ∃ H ≤ G, (cycleGraph 4).Free H ∧

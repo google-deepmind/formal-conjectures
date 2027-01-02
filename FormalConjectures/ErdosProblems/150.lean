@@ -90,7 +90,9 @@ theorem erdos_150.variants.erdos_nesetril :
 Seymour observed that $c(3m+2)\geq 3^m$, as seen by the graph of $m$ independent paths of length
 $4$ joining two vertices.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000148&version=1"]
 theorem erdos_150.variants.seymour (m : ℕ) : 3 ^ m ≤ maxMinimalCuts (3 * m + 2) := by
   sorry
 

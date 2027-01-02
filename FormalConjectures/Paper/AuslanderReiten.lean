@@ -90,7 +90,6 @@ end Converse
 
 section ArtinAlgebra
 
-set_option linter.style.formal_proof_palomar false in
 /--
 **The Auslander-Reiten conjecture** [AR75] is false. The conjecture states: let $\Lambda$ be an
 Artin algebra and $M$ a finitely generated $\Lambda$-module with
@@ -105,7 +104,9 @@ proof. The counterexample is a finite-dimensional algebra over the field
 $\mathbb{F}_2(q, H_1, H_2)$, which is the ring `A` there.
 -/
 @[category research solved, AMS 13 16 18, formal_proof using lean4 at
-  "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Algebra/AuslanderReiten/All.lean#L738"]
+  "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Algebra/AuslanderReiten/All.lean#L738",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000158"]
 theorem auslander_reiten :
     ¬ ∀ (Λ : Type) [Ring Λ] (M : Type) [AddCommGroup M] [Module Λ M] [Module.Finite Λ M]
       (A : Type) [CommRing A] [IsArtinianRing A] [Algebra A Λ] [Module.Finite A Λ],
@@ -113,6 +114,42 @@ theorem auslander_reiten :
       (∀ i > 0, Subsingleton (Abelian.Ext (ModuleCat.of Λ M) (ModuleCat.of Λ M) i)) →
       Module.Projective Λ M := by
   sorry
+
+/-- The field $\mathbb{F}_2(q, H_1, H_2)$ over which [OAI26] builds its counterexample. -/
+abbrev counterexampleField : Type := FractionRing (MvPolynomial (Fin 3) (ZMod 2))
+
+/--
+The counterexample of [OAI26]: a finite-dimensional algebra $\Lambda$ over
+$K = \mathbb{F}_2(q, H_1, H_2)$ and a finite-dimensional $\Lambda$-module $M$ that is not
+projective, with $\operatorname{Ext}^i_\Lambda(M, M) = 0$ and
+$\operatorname{Ext}^i_\Lambda(M, \Lambda) = 0$ for all $i > 0$.
+
+The linked theorem states more: $M$ also has a totally acyclic complete resolution, the
+quotient of $\Lambda$ by its Jacobson radical is $K^8$, and all of this survives every base
+change to a field extension of $K$.
+-/
+@[category research solved, AMS 13 16 18]
+theorem auslander_reiten.variants.explicit :
+    ∃ (Λ : Type) (_ : Ring Λ) (_ : Algebra counterexampleField Λ)
+      (M : Type) (_ : AddCommGroup M) (_ : Module Λ M) (_ : Module counterexampleField M)
+      (_ : IsScalarTower counterexampleField Λ M),
+      FiniteDimensional counterexampleField Λ ∧ FiniteDimensional counterexampleField M ∧
+      ¬ Module.Projective Λ M ∧
+      (∀ i : ℕ, 0 < i →
+        Subsingleton (Abelian.Ext (ModuleCat.of Λ M) (ModuleCat.of Λ M) i)) ∧
+      (∀ i : ℕ, 0 < i →
+        Subsingleton (Abelian.Ext (ModuleCat.of Λ M) (ModuleCat.of Λ Λ) i)) := by
+  sorry
+
+/-- The counterexample of [OAI26] refutes `auslander_reiten`: a finite-dimensional algebra over
+a field is an Artin algebra, and a module that is finite-dimensional over the field is finitely
+generated over the algebra. -/
+@[category test, AMS 13 16 18]
+theorem auslander_reiten_of_explicit (h : type_of% auslander_reiten.variants.explicit) :
+    type_of% auslander_reiten := by
+  obtain ⟨Λ, _, _, M, _, _, _, _, _, _, hproj, hMM, hMΛ⟩ := h
+  have : Module.Finite Λ M := Module.Finite.of_restrictScalars_finite counterexampleField Λ M
+  exact fun hAR => hproj (hAR Λ M counterexampleField hMΛ hMM)
 
 end ArtinAlgebra
 
@@ -149,7 +186,8 @@ The conjecture holds for normal rings [Ki23, Corollary 1.2]. Stated here for nor
 since Mathlib does not currently have a standalone class for normal rings, which are the rings
 whose localizations at all primes are normal domains.
 -/
-@[category research solved, AMS 13 18]
+@[category research solved, AMS 13 18, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000081&version=1"]
 theorem auslander_reiten.variants.normal [IsDomain R] [IsIntegrallyClosed R]
     (hMR : ∀ i > 0, Subsingleton (Abelian.Ext (ModuleCat.of R M) (ModuleCat.of R R) i))
     (hMM : ∀ i > 0, Subsingleton (Abelian.Ext (ModuleCat.of R M) (ModuleCat.of R M) i)) :

@@ -69,7 +69,7 @@ def AdmissibleIndex : List ℕ → Prop
   | s₁ :: rest => 1 < s₁ ∧ ∀ sᵢ ∈ rest, 0 < sᵢ
 
 /-- The set of all MZV values of weight $n$. -/
-def mzvSetOfWeight (n : ℕ) : Set ℝ :=
+noncomputable def mzvSetOfWeight (n : ℕ) : Set ℝ :=
   multiZeta '' {s | AdmissibleIndex s ∧ weight s = n}
 
 /-- The $\mathbb{Q}$-submodule of $\mathbb{R}$ spanned by all MZVs of weight $n$. -/
