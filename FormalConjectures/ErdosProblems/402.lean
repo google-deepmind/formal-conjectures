@@ -35,7 +35,7 @@ $$
   \gcd(a, b)\leq a/|A|.
 $$ -/
 @[category research solved, AMS 11]
-theorem erdos_402 (A : Finset ℕ) (h₁ : 0 ∉ A) (h₂ : A.Nonempty) : ∃ᵉ (a ∈ A) (b ∈ A),
+theorem erdos_402 (A : Finset ℕ) (h₁ : 0 ∉ A) (h₂ : A.Nonempty) : ∃ a ∈ A, ∃ b ∈ A,
     a.gcd b ≤ (a / A.card : ℚ) := by
   sorry
 
@@ -52,7 +52,7 @@ an iff statement.
 @[category research solved, AMS 11]
 theorem erdos_402.variants.equality (A : Finset ℕ) (h₁ : 0 ∉ A) (h₂ : A.Nonempty)
     (h₃ : A.gcd id = 1)
-    (h : ∀ᵉ (a ∈ A) (b ∈ A), (a / A.card : ℚ) ≤ a.gcd b) :
+    (h : ∀ a ∈ A, ∀ b ∈ A, (a / A.card : ℚ) ≤ a.gcd b) :
     A = Finset.Icc 1 A.card ∨
     A = (Finset.Icc 1 A.card).image ((Finset.Icc 1 A.card).lcm id / ·) ∨
     A = {2, 3, 4, 6} := by

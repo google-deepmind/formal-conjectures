@@ -69,7 +69,7 @@ theorem a_7 : a 7 = -1 := by
          0, 0, 1, 0, 0, 0, 0;
          0, 1, 0, 0, 0, 0, 0] := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp <;> try norm_num
+    fin_cases i <;> fin_cases j <;> simp <;> norm_num
   rw [a, hM]
   eval_det
 

@@ -34,7 +34,7 @@ A set `A` is "good" if it is infinite and there are no distinct `a,b,c` in `A`
 such that `a ∣ (b+c)` and `b > a`, `c > a`.
 -/
 abbrev IsGood (A : Set ℕ) : Prop := A.Infinite ∧
-  ∀ᵉ (a ∈ A) (b ∈ A) (c ∈ A), a ∣ b + c → a < b →
+  ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a ∣ b + c → a < b →
   a < c → b = c
 
 /-- The set of $p ^ 2$ where $p \cong 3 \mod 4$ is prime is an example of a good set.

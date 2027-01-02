@@ -54,8 +54,12 @@ def IsTriangulation (n : ℕ) (T : Finset (ℕ × ℕ)) : Prop :=
 Kalai's conjecture: an intersecting family of triangulations of an $n$-gon has at most $T_{n-1}$
 members, where $T_{n-1} = C_{n-3}$ is the number of triangulations of an $(n - 1)$-gon, and
 $C_k$ is the $k$-th Catalan number.
+
+Proved (together with ear-star uniqueness) in a Lean 4 formalization registered as
+`PALOMAR-2026-12-19-000246`.
 -/
-@[category research open, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000246&version=1"]
 theorem kalai_triangulations (n : ℕ) (hn : 4 ≤ n) (𝒯 : Finset (Finset (ℕ × ℕ)))
     (h𝒯 : ∀ T ∈ 𝒯, IsTriangulation n T) (hint : ∀ T ∈ 𝒯, ∀ S ∈ 𝒯, (T ∩ S).Nonempty) :
     𝒯.card ≤ catalan (n - 3) := by

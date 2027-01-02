@@ -66,7 +66,8 @@ theorem erdos_762.variants.bounded_clique_number (n : ℕ) (hn : 2 < n) :
 This has been disproved by Steiner [St24b], who constructed a graph $G$ with $\omega(G)=4$,
 $\zeta(G)=4$, and $\chi(G)=7$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000239"]
 theorem erdos_762.variants.steiner :
     ∃ (n : ℕ) (G : SimpleGraph (Fin n)),
       G.cliqueNum = 4 ∧ G.cochromaticNumber = 4 ∧ G.chromaticNumber = 7 := by

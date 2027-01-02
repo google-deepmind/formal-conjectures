@@ -36,7 +36,7 @@ attain it. Conjecture 5 asks whether they are the only bodies that do.
 
 open MeasureTheory Real
 
-open scoped EuclideanGeometry
+open scoped EuclideanGeometry Pointwise
 
 namespace Arxiv.«2607.03582»
 

@@ -24,6 +24,10 @@ public import FormalConjecturesUtil
 of Men and Women](https://arxiv.org/abs/1701.08900) (2017), unnumbered conjecture on
 [page 7](https://arxiv.org/pdf/1701.08900#page=7), following Theorem 1.3.
 
+Tohid Atashbar, *Pittel's second-moment conjecture for nearly balanced stable matching markets is
+false, and with one extra worker the true order is* $(\log n)^2$,
+[Section 8](https://hexagonmath.org/pdf/2611.01507v1#page=20).
+
 There are $n$ firms and $n+d_n$ workers with complete independent uniform strict preferences.
 Every partner is preferable to being unmatched.
 -/
@@ -38,23 +42,29 @@ namespace Arxiv.«1701.08900»
 open StableMarriage.Unbalanced
 
 /--
-Pittel conjectures that if $d_n \ge 1$ and $d_n/n \to 0$, then the second moment of the number
-$S_n$ of stable matchings is $O((\mathbb{E}[S_n])^2)$. The bound may depend on the sequence $d_n$.
+Pittel conjectured that if $d_n \ge 1$ and $d_n/n \to 0$, then the second moment of the number
+$S_n$ of stable matchings is $O((\mathbb{E}[S_n])^2)$, with a bound that may depend on the
+sequence $d_n$. Tohid Atashbar refuted the conjecture by taking $d_n=1$ for all $n$.
 -/
-@[category research open, AMS 5 60 91]
-theorem second_moment (d : ℕ → ℕ) (hd : ∀ n, 1 ≤ d n)
-    (hd_limit : Tendsto (fun n ↦ (d n : ℝ) / n) atTop (𝓝 0)) :
-    ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,
-      secondMomentNumStableMatchings n (n + d n) ≤
-        C * (expectedNumStableMatchings n (n + d n)) ^ 2 := by
+@[category research solved, AMS 5 60 91]
+theorem second_moment :
+    ¬ (∀ (d : ℕ → ℕ), (∀ n, 1 ≤ d n) →
+      Tendsto (fun n ↦ (d n : ℝ) / n) atTop (𝓝 0) →
+      ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,
+        secondMomentNumStableMatchings n (n + d n) ≤
+          C * (expectedNumStableMatchings n (n + d n)) ^ 2) := by
   sorry
 
-/-- Pittel's second-moment conjecture for a market with exactly one more worker than firm. -/
-@[category research open, AMS 5 60 91]
+/--
+With exactly one more worker than firm, the ratio of the second moment of the number of stable
+matchings to the square of its mean is unbounded along arbitrarily large market sizes, as
+proved by Atashbar in Section 8 of the cited paper.
+-/
+@[category research solved, AMS 5 60 91]
 theorem second_moment_one_extra_worker :
-    ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,
+    ¬ (∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,
       secondMomentNumStableMatchings n (n + 1) ≤
-        C * (expectedNumStableMatchings n (n + 1)) ^ 2 := by
+        C * (expectedNumStableMatchings n (n + 1)) ^ 2) := by
   sorry
 
 end Arxiv.«1701.08900»

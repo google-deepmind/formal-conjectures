@@ -45,11 +45,9 @@ open scoped Matrix ComplexOrder
 
 namespace OpenQuantumProblem18
 
-variable {n m : Type*}
+open Matrix (IsDensityMatrix)
 
-/-- A density matrix is a positive semidefinite complex matrix with trace `1`. -/
-def IsDensityMatrix {ι : Type*} [Fintype ι] (ρ : Matrix ι ι ℂ) : Prop :=
-  ρ.PosSemidef ∧ ρ.trace = 1
+variable {n m : Type*}
 
 /-- The partial transpose $X^{T_2}$ on the second factor, defined by
 $(A \otimes B)^{T_2} = A \otimes B^\intercal$ on simple tensors and extended linearly. -/

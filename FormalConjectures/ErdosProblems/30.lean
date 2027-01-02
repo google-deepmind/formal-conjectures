@@ -57,7 +57,7 @@ Is it true that, for every $\varepsilon > 0$, $h(N) = \sqrt N + O_{\varepsilon}(
 -/
 @[category research open, question, AMS 11]
 theorem erdos_30 :
-    ∀ᵉ (ε > 0), (fun N => h N - (N : Real).sqrt) =O[atTop] fun N => (N : ℝ)^(ε : ℝ) := by
+    ∀ ε > 0, (fun N => h N - (N : Real).sqrt) =O[atTop] fun N => (N : ℝ)^(ε : ℝ) := by
   sorry
 
 /--

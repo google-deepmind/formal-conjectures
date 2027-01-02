@@ -47,11 +47,10 @@ $SO(3)$ is compact, this is the normalised Haar measure, and it is unique. "Suff
 is $\mu(A) < \delta$ with $\delta$ depending only on $\varepsilon$. The answer is yes
 [JTZ23, Theorem 1.1].
 
-The Borel $\sigma$-algebra of `SO3` is taken as an instance argument (`MeasurableSpace` with
-`BorelSpace`), since Mathlib has no measurable space instance for this subtype.
+The measurable space on `SO3` is its Borel $\sigma$-algebra.
 -/
 @[category research solved, question, AMS 20 22 28]
-theorem green_78 [MeasurableSpace SO3] [BorelSpace SO3] (μ : Measure SO3)
+theorem green_78 (μ : Measure SO3)
     [IsProbabilityMeasure μ] [μ.IsMulLeftInvariant] :
     ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ A : Set SO3, IsOpen A → μ.real A < δ →
       (4 - ε) * μ.real A ≤ μ.real (A * A) := by
@@ -65,7 +64,7 @@ then $\mu_G(A^2) > (2 + \eta)\mu_G(A)$. We state the case $G = SO(3)$ (connected
 simple, of dimension $3$). For open sets it is superseded by `green_78`.
 -/
 @[category research solved, AMS 20 22 28]
-theorem green_78.variants.jing_tran [MeasurableSpace SO3] [BorelSpace SO3] (μ : Measure SO3)
+theorem green_78.variants.jing_tran (μ : Measure SO3)
     [IsProbabilityMeasure μ] [μ.IsMulLeftInvariant] :
     ∃ η : ℝ, 10 ^ (-12 : ℤ) ≤ η ∧ ∃ C : ℝ, 0 < C ∧ ∀ A : Set SO3, IsCompact A →
       0 < μ.real A → μ.real A < C → (2 + η) * μ.real A < μ.real (A * A) := by
@@ -77,8 +76,8 @@ then $\mu(A^2) \ge \min\{1, 4\mu(A)(1 - \mu(A))\}$. The conjecture in [JTZ23] al
 sets for which equality holds; only the inequality is stated here.
 -/
 @[category research open, AMS 20 22 28]
-theorem green_78.variants.strong_breuillard_green [MeasurableSpace SO3] [BorelSpace SO3]
-    (μ : Measure SO3) [IsProbabilityMeasure μ] [μ.IsMulLeftInvariant] :
+theorem green_78.variants.strong_breuillard_green (μ : Measure SO3)
+    [IsProbabilityMeasure μ] [μ.IsMulLeftInvariant] :
     ∀ A : Set SO3, IsOpen A →
       min 1 (4 * μ.real A * (1 - μ.real A)) ≤ μ.real (A * A) := by
   sorry

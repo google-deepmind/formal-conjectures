@@ -75,7 +75,8 @@ theorem erdos_1076 :
 Glock [Gl19] proved that the maximum number of edges of a $3$-uniform hypergraph on $n$ vertices
 in which no three edges span at most five vertices is $(1+o(1))\frac{n^2}{5}$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000045"]
 theorem erdos_1076.variants.five :
     (fun n : ℕ ↦ (ex n 5 : ℝ)) ~[atTop] fun n ↦ (n : ℝ) ^ 2 / 5 := by
   sorry

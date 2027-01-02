@@ -114,7 +114,7 @@ theorem configuration_exists {d n : ℕ} (hd : 0 < d) (hn : 2 ≤ n) :
   have hpinj : Function.Injective p := by
     intro i j hij
     have heq := axis_injective hd hij
-    have hcast : (i : ℝ) = (j : ℝ) := (div_left_inj' hnpos.ne').mp heq
+    have hcast : (i : ℝ) = (j : ℝ) := (div_left_inj₀ hnpos.ne').mp heq
     exact_mod_cast hcast
   have hq (i : ℕ) (hi : i < n) : 0 ≤ q i ∧ q i ≤ 1 := by
     constructor
@@ -248,7 +248,8 @@ For $n \geq 3$, the maximum number of diameter pairs among $n$ points in the pla
 is $n$. This result is attributed to Erdős in [Sw07, §1.2]. The restriction excludes
 $n = 2$, where there is only one pair.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000326"]
 theorem erdos_223.variants.planar :
     ∀ n : ℕ, 3 ≤ n → extremal 2 n = n := by
   sorry

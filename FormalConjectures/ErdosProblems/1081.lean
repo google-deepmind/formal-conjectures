@@ -63,7 +63,9 @@ for some $c>0$?
 
 Odoni [Od81] proved this is false.
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000096"]
 theorem erdos_1081 :
     ¬ ∃ c > (0 : ℝ),
       (fun x : ℝ ↦ (A x : ℝ)) ~[atTop] fun x ↦ c * x / Real.sqrt (Real.log x) := by

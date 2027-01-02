@@ -30,6 +30,7 @@ public import FormalConjecturesUtil
 * J. Zhang, *Finite groups with many conjugate elements*, J. Algebra **170** (1994), 608–624.
 * Z. Arad, M. Muzychuk, A. Oliver, *On groups with conjugacy classes of distinct sizes*,
   J. Algebra **280** (2004), 537–576.
+* [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), Problem 16.3 (Z. Arad).
 * [Conjugacy class](https://en.wikipedia.org/wiki/Conjugacy_class)
 
 A finite group in which distinct conjugacy classes have distinct cardinalities is called an
@@ -130,6 +131,7 @@ theorem hasDistinctConjClassSizes_perm_fin_three :
 
 /--
 **Markel's $S_3$-conjecture** (1973): any nontrivial finite ah-group is isomorphic to $S_3$.
+This is also Problem 16.3 of the Kourovka Notebook.
 
 The solvable case is known. Damele's preprint claims the general case.
 -/

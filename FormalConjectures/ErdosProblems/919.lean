@@ -67,12 +67,17 @@ theorem erdos_919 :
 /--
 What if instead we ask for $G$ to have chromatic number $\aleph_1$?
 
+The answer is yes: DotCSV gave a Lean proof, registered as
+[PALOMAR-2026-12-22-000194](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000194).
+
 By `erdos_919.variants.aleph_1_iff` this asks whether there is a graph on $\aleph_2$ vertices with
 uncountable chromatic number all of whose subgraphs on $\aleph_1$ vertices have chromatic number
-$\leq \aleph_0$. The answer is yes under CH (`erdos_919.variants.aleph_1_of_CH`) and whenever
-the $\aleph_2$ question has a positive answer (`erdos_919.variants.aleph_2_imp_aleph_1`).
+$\leq \aleph_0$. The answer was known to be yes under CH (`erdos_919.variants.aleph_1_of_CH`) and
+whenever the $\aleph_2$ question has a positive answer (`erdos_919.variants.aleph_2_imp_aleph_1`).
 -/
-@[category research open, question, AMS 3 5]
+@[category research solved, question, AMS 3 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000194"]
 theorem erdos_919.variants.aleph_1 :
     ∃ G : SimpleGraph (ω_ 2 ^ 2 : Ordinal.{u}).ToType, G.chromaticCardinal = ℵ₁ ∧
       ∀ X : Set (ω_ 2 ^ 2 : Ordinal.{u}).ToType, typeLT X < ω_ 2 ^ 2 →

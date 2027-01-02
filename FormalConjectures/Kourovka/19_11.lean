@@ -40,9 +40,10 @@ is always at least $c\log_{2}|G|$?
 
 The constant is required to be positive: the bound is trivial for $c \leqslant 0$.
 
-The Editors' comment of 2021 in the notebook gives two weaker bounds. Every finite group $G$ has
-at least $\varepsilon\log|G|/(\log\log|G|)^{8}$ conjugacy classes for some fixed
-$\varepsilon>0$ [Py92]. For every $\varepsilon>0$ there exists $\delta>0$ such that every finite
+The Editors' comment of 2021 in the notebook gives two weaker bounds. For some absolute
+$\varepsilon>0$, every finite group $G$ of order at least $3$ has at least
+$\varepsilon\log_{2}|G|/(\log_{2}\log_{2}|G|)^{8}$ conjugacy classes [Py92].
+For every $\varepsilon>0$ there exists $\delta>0$ such that every finite
 group $G$ of order at least $3$ has at least
 $\delta\log_{2}|G|/(\log_{2}\log_{2}|G|)^{3+\varepsilon}$ conjugacy classes [BMT17].
 -/

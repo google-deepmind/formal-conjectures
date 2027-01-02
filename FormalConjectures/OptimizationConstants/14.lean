@@ -377,7 +377,7 @@ section freeVariables
 variable [DecidableEq ξ]
 
 /--
-The set of free variables occuring in a semiterm.
+The set of free variables occurring in a semiterm.
 -/
 def freeVariables : Semiterm L ξ n → Finset ξ
   |       #_ => ∅
@@ -1306,14 +1306,14 @@ abbrev Eq.relExt {k : ℕ} (r : L.Rel k) : Sentence L :=
 
 variable (L)
 
-inductive eqAxiom : Theory L
+inductive eqAxiom : Sentence L → Prop
   | refl : eqAxiom (Eq.refl L)
   | symm : eqAxiom (Eq.symm L)
   | trans : eqAxiom (Eq.trans L)
   | funcExt {k : ℕ} (f : L.Func k) : eqAxiom (Eq.funcExt f)
   | relExt {k : ℕ} (r : L.Rel k) : eqAxiom (Eq.relExt r)
 
-notation "𝗘𝗤" => eqAxiom
+notation "𝗘𝗤" L:max => Set.ofPred (eqAxiom L)
 
 end Eq
 
@@ -1457,7 +1457,7 @@ def choice : SetTheorySentence :=
 end Axiom
 
 /-- Zermelo-Fraenkel set theory. -/
-inductive ZermeloFraenkel : SetTheory
+inductive ZermeloFraenkel : SetTheorySentence → Prop
   /-- Axiom of equality. -/
   | axiom_of_equality : ∀ φ ∈ 𝗘𝗤 ℒₛₑₜ, ZermeloFraenkel φ
   /-- Axiom of empty set. -/
@@ -1479,7 +1479,7 @@ inductive ZermeloFraenkel : SetTheory
   /-- Axiom schema of replacement. -/
   | axiom_of_replacement (φ : SetTheorySemiproposition 2) : ZermeloFraenkel (Axiom.replacementSchema φ)
 
-notation "𝗭𝗙" => ZermeloFraenkel
+notation "𝗭𝗙" => Set.ofPred ZermeloFraenkel
 
 /-- AC: Axiom of choice. -/
 def AxiomOfChoice : SetTheory := {Axiom.choice}
@@ -1659,7 +1659,7 @@ def transitionCodomain (n : ℕ) : SetTheorySemisentence 1 :=
 def instructionTable {n : ℕ} [NeZero n] (M : Machine (Fin 2) (Fin n)) : SetTheorySemisentence 1 :=
   finiteSet (transitionEntries M)
 
-/-- Given some configuration, the next configuartion of a Turing machine (abstractified). -/
+/-- Given some configuration, the next configuration of a Turing machine (abstractified). -/
 def nextConfig (n : ℕ) (instructions : SetTheorySemisentence 1) : SetTheorySemisentence 2 :=
   f“z' z.
     -- both z and z' are configurations
@@ -1733,7 +1733,7 @@ $BB(4) = 107$. -/
 @[category research solved, AMS 3 68]
 theorem c14_ge_5 : 5 ≤ C14 := by sorry
 
-/-- The current best known lower bound, proved by Blanchard et al. in [BB2025] by explcitily computing
+/-- The current best known lower bound, proved by Blanchard et al. in [BB2025] by explicitly computing
 $BB(5) = 47176870$.
 
 Note $BB(5) = 47176870$ (as well as the values below) has been formally proven in Rocq as part of

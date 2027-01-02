@@ -34,7 +34,7 @@ positive integer $k \leq N$ can be measured, that is, expressed as a difference 
 with $a_0, a_1 \in A$. The set $A$ is then also called a difference basis w.r.t. $N$. -/
 @[reducible]
 def PerfectRuler (N : ℕ) (A : Finset ℕ) : Prop :=
-  ∀ k ∈ Finset.range (N + 1), ∃ᵉ (a₀ ∈ A) (a₁ ∈ A), k = a₁ - a₀
+  ∀ k ∈ Finset.range (N + 1), ∃ a₀ ∈ A, ∃ a₁ ∈ A, k = a₁ - a₀
 
 /-- We define the set of all $N$-perfect rulers $A$ of length $N$, i.e.
 subsets $A \subseteq \{0, \dots, N\}$, s.t. $A$ is $N$-perfect.

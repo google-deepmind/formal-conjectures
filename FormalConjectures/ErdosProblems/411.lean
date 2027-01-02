@@ -80,7 +80,7 @@ theorem erdos_411.variants.cambie : {p : ℕ × ℕ | 0 < p.1 ∧ 0 < p.2 ∧ �
 @[category API, AMS 11]
 theorem g_two_mul {a : ℕ} (ha : 2 ∣ a) : g (2 * a) = 2 * g a := by
   unfold g
-  rw [totient_mul_of_prime_of_dvd prime_two ha]
+  rw [totient_mul_of_dvd ha]
   ring
 
 /-- For `2 < m`, `g m` is even iff `m` is even, since `φ m` is even. -/
