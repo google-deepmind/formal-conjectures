@@ -44,4 +44,19 @@ theorem erdos_410 : ∀ n > 1,
     Tendsto (fun k : ℕ ↦ ((sigma 1)^[k] n : ℝ) ^ (1 / (k : ℝ))) atTop atTop := by
   sorry
 
+/--
+Uniform superpolynomial lower bound for iterates of $\sigma$: for every $d \in \mathbb{N}$, there
+exists $N \in \mathbb{N}$ depending only on $d$ such that $k^d < \sigma_k(n)$ for all $k \ge N$
+and every integer $n > 1$.
+
+This is a partial result toward `erdos_410`, which remains open. A Lean 4 formal proof (by Gabriel
+Chan, developed and formalized with AI assistance) is registered as
+[PALOMAR-2027-01-01-000245](https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000245&version=1).
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000245&version=1"]
+theorem erdos_410.variants.uniform_superpolynomial :
+    ∀ d : ℕ, ∃ N : ℕ, ∀ k ≥ N, ∀ n > 1, k ^ d < (sigma 1)^[k] n := by
+  sorry
+
 end Erdos410
