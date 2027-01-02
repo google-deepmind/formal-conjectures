@@ -29,14 +29,19 @@ weights $\lambda_n$.
 This file formalises two open problems from [Da26] (Section 10 in v7, formerly Section 8 in v6):
 Conjecture 8.1 on coefficientwise Hankel-total positivity in the spectral variables $(a, b, c, e)$,
 and the threshold-cube question on whether $R_k = m_k / m_{k-1}^2$ is decreasing in each of the
-six variables on $[t^*, 1]^6$ for all $k \ge 3$, together with the solved $k = 3$ case on
-$[17/80, 1]^6$.
+six variables on $[t^*, 1]^6$ for all $k \ge 3$.
 
 *References:*
 - [Da26] J. W. Davis, *A monotonicity property of the six-variable Dumont–Foata polynomials:
-  certificates, proofs and computations*, preprint, Zenodo (2026),
-  [doi:10.5281/zenodo.23827461](https://doi.org/10.5281/zenodo.23827461), Conjecture 8.1 and
-  Section 10 (Section 8 in v6).
+  certificates, proofs and computations*, preprint v7, Zenodo (2026),
+  [Zenodo 24900864](https://zenodo.org/records/24900864) (concept DOI `10.5281/zenodo.23827461`),
+  Conjecture 8.1 and Section 10 (Section 8 in v6).
+- [Da26b] J. W. Davis, *Monotonicity thresholds for the six-variable Dumont–Foata ratios*,
+  unrefereed preprint, Zenodo (2026),
+  [Zenodo 24423914](https://zenodo.org/records/24423914).
+- [Da26c] J. W. Davis, *The four faces of the Dumont–Foata cube: the first failure lies below the
+  corner threshold for every $k$*, unrefereed preprint, Zenodo (2026),
+  [Zenodo 24845525](https://zenodo.org/records/24845525).
 - [GZ22] I. M. Gessel and J. Zeng, *Moments of orthogonal polynomials and exponential generating
   functions*, Ramanujan J. 61 (2023), no. 2, 675–700,
   [arXiv:2107.00255](https://arxiv.org/abs/2107.00255).
@@ -183,17 +188,17 @@ def tStarPoly (t : ℝ) : ℝ :=
 theorem ratio_three_ones : ratio 3 (fun _ => 1) = 155 / 289 := by
   norm_num [ratio, moment, walk, bReal, lamReal, bigX, bigY, bigZ, delta]
 
-/-- `tStarPoly` has a root in $(0, 17/80) \subset (0, 1/2)$, so the quantification in
-`threshold_cube` is non-vacuous. -/
+/-- `tStarPoly` has a root in $(0, 1/2)$, so the quantification in `threshold_cube` is
+non-vacuous. -/
 @[category test, AMS 26]
-theorem exists_root_tStarPoly : ∃ t : ℝ, 0 < t ∧ t < 17 / 80 ∧ tStarPoly t = 0 := by
-  have hcont : ContinuousOn tStarPoly (Set.Icc 0 (17 / 80)) := by
+theorem exists_root_tStarPoly : ∃ t : ℝ, 0 < t ∧ t < 1 / 2 ∧ tStarPoly t = 0 := by
+  have hcont : ContinuousOn tStarPoly (Set.Icc 0 (1 / 2)) := by
     unfold tStarPoly
     fun_prop
   have h0 : tStarPoly 0 < 0 := by norm_num [tStarPoly]
-  have h1 : 0 < tStarPoly (17 / 80) := by norm_num [tStarPoly]
-  have hmem : (0 : ℝ) ∈ Set.Ioo (tStarPoly 0) (tStarPoly (17 / 80)) := ⟨h0, h1⟩
-  obtain ⟨t, ht, hroot⟩ := intermediate_value_Ioo (by norm_num : (0 : ℝ) ≤ 17 / 80) hcont hmem
+  have h1 : 0 < tStarPoly (1 / 2) := by norm_num [tStarPoly]
+  have hmem : (0 : ℝ) ∈ Set.Ioo (tStarPoly 0) (tStarPoly (1 / 2)) := ⟨h0, h1⟩
+  obtain ⟨t, ht, hroot⟩ := intermediate_value_Ioo (by norm_num : (0 : ℝ) ≤ 1 / 2) hcont hmem
   exact ⟨t, ht.1, ht.2, hroot⟩
 
 /-- Monotonicity fails at $k = 2$ on $[1/2, 1]^6$: at $(1/2, 1, 1, 1/2, 1, 1)$, $R_2$ increases
@@ -209,20 +214,20 @@ theorem not_antitoneInEachCoord_ratio_two : ¬ AntitoneInEachCoord (ratio 2) (1 
   norm_num [ratio, moment, walk, bReal, lamReal, bigX, bigY, bigZ, delta, p,
     Function.update] at hle
 
-/-- **The threshold cube ([Da26], Section 10).** For $k = 3$, $R_3$ is decreasing in each variable
-on $[t, 1]^6$ for $t \ge 17/80$ (exact certificate) and fails to be for every $t < t^*$, where
-$t^*$ is the root of `tStarPoly` in $(0, 1/2)$. Numerically the thresholds for $k = 4, 5, 6$ are
-much smaller (about $0.056$, $0.014$, below $0.01$). Is $k = 3$ the binding case, i.e. is every
-$R_k$, $k \ge 3$, decreasing in each of the six variables on $[t^*, 1]^6$? -/
+/-- **The threshold cube ([Da26], Section 10).** For $k = 3$, $R_3$ fails to be decreasing on
+$[t, 1]^6$ for every $t < t^*$, where $t^* \approx 0.212467$ is the root of `tStarPoly` in
+$(0, 1/2)$. Is $k = 3$ the binding case, i.e., is every $R_k$, $k \ge 3$, decreasing in each of
+the six variables on $[t^*, 1]^6$?
+
+This remains open: the unrefereed follow-up preprint [Da26b] reports whole-cube threshold
+certificates only for $k = 3, \dots, 9$ and explicitly leaves whole-cube monotonicity away from
+the faces open for $k \ge 10$, while [Da26c] treats only the $63$ corner patterns $\{t, 1\}^6$
+rather than interior points of $[t^*, 1]^6$ (and neither preprint has been independently
+refereed). -/
 @[category research open, question, AMS 5 26]
 theorem threshold_cube :
     ∀ t : ℝ, 0 < t → t < 1 / 2 → tStarPoly t = 0 →
       ∀ k ≥ 3, AntitoneInEachCoord (ratio k) t := by
-  sorry
-
-/-- The case $k = 3$ on $[17/80, 1]^6$, established in [Da26] by an exact Bernstein certificate. -/
-@[category research solved, AMS 5 26]
-theorem threshold_cube.variants.k_three : AntitoneInEachCoord (ratio 3) (17 / 80) := by
   sorry
 
 end DumontFoataSixVariable
