@@ -34,6 +34,20 @@ public import FormalConjecturesUtil
 - [OAI26] OpenAI. The two-primary Birch–Swinnerton-Dyer formula in Selmer corank at most one,
    OpenAI Math Release preprint (2026),
    https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-two-primary-Birch-Swinnerton-Dyer-formula-in-Selmer-corank-at-most-one-September-24-2026/paper.pdf
+- [OAI26b] OpenAI. On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q,
+   OpenAI Math Release preprint (2026),
+   [preprint](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf)
+- [OAI26c] OpenAI. The Riemann hypothesis for elliptic curves over Q and their symmetric powers,
+   OpenAI Math Release preprint (2026),
+   [preprint](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf)
+- [OAI26d] OpenAI. The extended Riemann hypothesis for Dedekind zeta functions,
+   OpenAI Math Release preprint (2026),
+   [preprint](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf)
+- [Bober2013] Jonathan W. Bober. Conditionally bounding analytic ranks of elliptic curves,
+   ANTS X, Open Book Series 1 (2013), 135–144, [arXiv:1112.1503](https://arxiv.org/abs/1112.1503)
+- [KSW2019] Zev Klagsbrun, Travis Sherman, and James Weigandt. The Elkies curve has rank 28
+   subject only to GRH, Math. Comp. 88 (2019), 837–846,
+   [arXiv:1606.07178](https://arxiv.org/abs/1606.07178)
 - [Wikipedia](https://en.wikipedia.org/wiki/Rank_of_an_elliptic_curve)
 - [ICARM](https://elliptic-rank.icarm.cloud/curve/273)
 - [Stoll] Michael Stoll. EllipticCurves, a Lean 4 formalization of the Mordell–Weil theorem
@@ -343,6 +357,11 @@ theorem thirtyone_le_rank_claudeAlpogeHowell31 : 31 ≤ finrank ℤ claudeAlpoge
 /-- The rank of the Claude–Alpöge–Howell curve is exactly 31.
 It has rank exactly 31 assuming the generalized Riemann hypothesis and the
 Birch and Swinnerton-Dyer conjecture.
+
+OpenAI proposes proofs, in unrefereed preprints, of the Riemann hypothesis for $L(E, s)$
+[OAI26c] and of the equality of rank and analytic rank [OAI26b] for every elliptic curve $E$
+over $\mathbb{Q}$. OpenAI also proposes a proof of the extended Riemann
+hypothesis for Dedekind zeta functions [OAI26d]. These would remove the hypotheses above.
 -/
 @[category research open, AMS 11 14]
 theorem rank_claudeAlpogeHowell31 : finrank ℤ claudeAlpogeHowell31.Point = 31 := by
@@ -376,7 +395,15 @@ instance : ranksunbounded30.IsElliptic where
 theorem thirty_le_rank_ranksunbounded30 : 30 ≤ finrank ℤ ranksunbounded30.Point := by
   sorry
 
-/-- The rank of the ranksunbounded curve is exactly 30. -/
+/-- The rank of the ranksunbounded curve is exactly 30.
+
+Bober's method [Bober2013] with $\Delta = 4.25$ bounds the analytic rank by $31$, assuming the
+Riemann hypothesis for $L(E, s)$. The root number is $+1$ [ICARM]. So the rank is exactly 30
+assuming the Riemann hypothesis for $L(E, s)$ and the Birch and Swinnerton-Dyer rank
+conjecture. OpenAI proposes proofs, in unrefereed preprints, of the Riemann hypothesis for
+$L(E, s)$ [OAI26c] and of the equality of rank and analytic rank [OAI26b] for every elliptic
+curve $E$ over $\mathbb{Q}$. These would remove both hypotheses.
+-/
 @[category research open, AMS 11 14]
 theorem rank_ranksunbounded30 : finrank ℤ ranksunbounded30.Point = 30 := by
   sorry
@@ -408,7 +435,13 @@ instance elkiesKlagsbrun29IsElliptic : elkiesKlagsbrun29.IsElliptic where
 theorem twentynine_le_rank_elkiesKlagsbrun29 : 29 ≤ finrank ℤ elkiesKlagsbrun29.Point := by
   sorry
 
-/-- The rank of the Elkies-Klagsbrun curve is exactly 29. -/
+/-- The rank of the Elkies-Klagsbrun curve is exactly 29.
+
+The rank is exactly 29 assuming the generalized Riemann hypothesis. OpenAI proposes a proof,
+in an unrefereed preprint, of the extended Riemann hypothesis for Dedekind zeta functions
+[OAI26d], which covers class group computations. OpenAI also proposes proofs of the Riemann
+hypothesis for $L(E, s)$ [OAI26c] and of the equality of rank and analytic rank [OAI26b].
+-/
 @[category research open, AMS 11 14]
 theorem rank_elkiesKlagsbrun29 : finrank ℤ elkiesKlagsbrun29.Point = 29 := by
   sorry
@@ -439,7 +472,14 @@ instance elkies28IsElliptic : elkies28.IsElliptic where
 theorem twentyeight_le_rank_elkies28 : 28 ≤ finrank ℤ elkies28.Point := by
   sorry
 
-/-- The rank of the Elkies curve is exactly 28. -/
+/-- The rank of the Elkies curve is exactly 28.
+
+[KSW2019] prove that the rank is exactly 28 assuming the generalized Riemann hypothesis for the
+Dedekind zeta function of the cubic subfield of the 2-division field, through the 2-rank of its
+class group. They also prove, assuming the Riemann hypothesis for $L(E, s)$, that the analytic
+rank is at most 28. OpenAI proposes a proof of the extended Riemann hypothesis for Dedekind zeta
+functions [OAI26d] in an unrefereed preprint. This would remove the hypothesis of [KSW2019].
+-/
 @[category research open, AMS 11 14]
 theorem rank_elkies28 : finrank ℤ elkies28.Point = 28 := by
   sorry
