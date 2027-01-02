@@ -58,11 +58,11 @@ theorem practicalH_two : practicalH 2 = 1 := by
   have h1 : sInf {k | ∃ D : Finset ℕ, D ⊆ {1, 2} ∧ D.card = k ∧ 1 ∈ subsetSums D} = 1 :=
     le_antisymm (Nat.sInf_le ⟨{1}, by simp, rfl, {1}, rfl.subset, by simp⟩)
       (le_csInf ⟨1, {1}, by simp, rfl, {1}, rfl.subset, by simp⟩ fun k ⟨D, _, hD, B, hB, hm⟩ =>
-        hD ▸ Finset.one_le_card.mpr ((Finset.nonempty_iff_ne_empty.mpr fun h => by simp [h] at hm).mono hB))
+        hD ▸ Finset.one_le_card.mpr ((Finset.ne_empty_iff_nonempty.mp fun h => by simp [h] at hm).mono hB))
   have h2 : sInf {k | ∃ D : Finset ℕ, D ⊆ {1, 2} ∧ D.card = k ∧ 2 ∈ subsetSums D} = 1 :=
     le_antisymm (Nat.sInf_le ⟨{2}, by simp, rfl, {2}, rfl.subset, by simp⟩)
       (le_csInf ⟨1, {2}, by simp, rfl, {2}, rfl.subset, by simp⟩ fun k ⟨D, _, hD, B, hB, hm⟩ =>
-        hD ▸ Finset.one_le_card.mpr ((Finset.nonempty_iff_ne_empty.mpr fun h => by simp [h] at hm).mono hB))
+        hD ▸ Finset.one_le_card.mpr ((Finset.ne_empty_iff_nonempty.mp fun h => by simp [h] at hm).mono hB))
   simp [h1, h2]
 
 /-- $h(6) = 2$: divisors are {1, 2, 3, 6}. The hardest m to represent is
@@ -282,7 +282,7 @@ theorem erdos_18a_of_erdos_18c (h : type_of% erdos_18c) : type_of% erdos_18a := 
   have hn' : 1 ≤ (n : ℝ) := by exact_mod_cast hn₁
   have he : exp n < (n.factorial : ℝ) := by
     have hp : (0 : ℝ) < n.factorial := by exact_mod_cast n.factorial_pos
-    simpa only [← Real.exp_nat_mul, mul_one] using (div_lt_one hp).mp hfact
+    simpa only [← Real.exp_natCast_mul, mul_one] using (div_lt_one hp).mp hfact
   refine ⟨n.factorial, hn.trans n.self_le_factorial, factorial_isPractical n, hb.trans_le ?_⟩
   have hlog : (n : ℝ) < log n.factorial :=
     (Real.lt_log_iff_exp_lt ((Real.exp_pos _).trans he)).mpr he

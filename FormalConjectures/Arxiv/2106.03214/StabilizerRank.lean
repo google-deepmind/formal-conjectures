@@ -93,7 +93,7 @@ theorem magic_state_cons {n : ℕ} (b : ZMod 2) (x : BitVector n) :
 
 @[category test, AMS 15 81]
 theorem magic_phase_fourth_power : magicPhase ^ 4 = -1 := by
-  rw [magicPhase, ← Complex.exp_nat_mul]
+  rw [magicPhase, ← Complex.exp_natCast_mul]
   convert Complex.exp_pi_mul_I using 1
   congr 1
   ring

@@ -84,7 +84,7 @@ theorem fourierWeightLE_one_one : fourierWeightLE 1 (fun _ : 𝔽₂ n ↦ (1 : 
   have hS (S : Finset (Fin n)) : fourierCoeff (fun _ ↦ 1) S = if S = ∅ then 1 else 0 := by
     split_ifs with hS
     · simp [fourierCoeff, hS]
-    obtain ⟨i, hi⟩ := Finset.nonempty_iff_ne_empty.2 hS
+    obtain ⟨i, hi⟩ := Finset.ne_empty_iff_nonempty.1 hS
     -- Flipping the bit `i` changes the sign of the character.
     have hflip (x : 𝔽₂ n) : ∏ j ∈ S, (-1 : ℝ) ^ ((x + Pi.single i 1 : 𝔽₂ n) j).val =
         -∏ j ∈ S, (-1 : ℝ) ^ (x j).val := by

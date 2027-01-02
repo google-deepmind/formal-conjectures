@@ -75,7 +75,7 @@ theorem a_2 : a 2 = 6 := by
 theorem a_3 : a 3 = 691 := by
   delta and a
   norm_num [bernoulli_eq_bernoulli'_of_ne_one, two_mul, Nat.cast_choose]
-  rw [bernoulli'_def, bernoulli'_def]
+  rw [bernoulli'_def]
   have := sum_bernoulli'
   have R M := this (M+1) ▸ Finset.sum_range_succ _ _
   norm_num only

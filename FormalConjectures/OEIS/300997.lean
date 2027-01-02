@@ -88,7 +88,7 @@ lemma a_2 : a 2 = 1 := by
     rcases Nat.sInf_eq_zero.mp h with h0 | h0
     · simp only [Set.mem_ofPred_eq] at h0
       exact absurd h0 (by decide)
-    · exact absurd h0 (Set.nonempty_iff_ne_empty.mp ⟨1, by simp only [Set.mem_ofPred_eq]; decide⟩)
+    · exact absurd h0 (Set.ne_empty_iff_nonempty.mpr ⟨1, by simp only [Set.mem_ofPred_eq]; decide⟩)
 
 @[category test, AMS 11]
 lemma a_3 : a 3 = 3 := by

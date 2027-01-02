@@ -55,7 +55,7 @@ theorem a_2 : a 2 = 5 := by
     have hlt := Real.exp_one_lt_d9
     have hpos : 0 < Real.exp (3 / 2) := Real.exp_pos _
     have hsq : (Real.exp (3 / 2)) ^ 2 = (Real.exp 1) ^ 3 := by
-      rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
       ring_nf
     constructor
     · nlinarith [sq_nonneg (Real.exp 1 - 2.7182818283)]
@@ -76,7 +76,7 @@ theorem a_3 : a 3 = 8 := by
     have hlt := Real.exp_one_lt_d9
     have hpos : 0 < Real.exp (11 / 6) := Real.exp_pos _
     have hpow : (Real.exp (11 / 6)) ^ 6 = (Real.exp 1) ^ 11 := by
-      rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
       ring_nf
     constructor
     · have : (6 : ℝ) ^ 6 < (Real.exp (11 / 6)) ^ 6 := by
@@ -105,7 +105,7 @@ theorem a_4 : a 4 = 11 := by
     have hlt := Real.exp_one_lt_d9
     have hpos : 0 < Real.exp (25 / 12) := Real.exp_pos _
     have hpow : (Real.exp (25 / 12)) ^ 12 = (Real.exp 1) ^ 25 := by
-      rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
       ring_nf
     constructor
     · have : (8 : ℝ) ^ 12 < (Real.exp (25 / 12)) ^ 12 := by
@@ -134,7 +134,7 @@ theorem a_5 : a 5 = 13 := by
     have hlt := Real.exp_one_lt_d9
     have hpos : 0 < Real.exp (137 / 60) := Real.exp_pos _
     have hpow : (Real.exp (137 / 60)) ^ 60 = (Real.exp 1) ^ 137 := by
-      rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
       ring_nf
     constructor
     · have : (9 : ℝ) ^ 60 < (Real.exp (137 / 60)) ^ 60 := by
