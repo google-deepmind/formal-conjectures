@@ -206,7 +206,8 @@ theorem oqp_34 :
 projective measurements on a pure state of qubits, and the Tarski–Seidenberg theorem gives a
 semialgebraic description. This says nothing about the problem page's stricter form, a finite list
 of inequalities $f_i \ge 0$. -/
-@[category research solved, AMS 14 46 81]
+@[category research solved, AMS 14 46 81, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000032"]
 theorem oqp_34.variants.two_binary_settings (n : ℕ) :
     IsSemialgebraicTables (Cqa (fun _ : Fin n => Fin 2) (fun _ : Fin n => Fin 2)) := by
   sorry
