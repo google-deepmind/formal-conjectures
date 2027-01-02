@@ -67,7 +67,9 @@ theorem erdos_242.variants.schinzel_generalization
 Mordell [Mo69] showed that the Erdős–Straus conjecture holds for every $n > 2$ unless
 $n \equiv 1, 121, 169, 289, 361$ or $529 \pmod{840}$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000089"]
 theorem erdos_242.variants.mordell (n : ℕ) (hn : 2 < n)
     (h : n % 840 ∉ ({1, 121, 169, 289, 361, 529} : Finset ℕ)) :
     ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
