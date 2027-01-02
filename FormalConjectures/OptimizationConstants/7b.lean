@@ -31,6 +31,8 @@ public import FormalConjecturesUtil
   d'irrationalité :
   le cas de $\Gamma(1/4)$ et $\Gamma(1/3)$*](https://doi.org/10.4064/aa104-3-3).
   Acta Arith. **104** (2002), 243–281.
+- [Lit2026] Litsey, S., *Irrationality exponents of Gamma values at rational points*.
+  Hexagon 2612.01831v1 (2026).
 -/
 
 @[expose] public section
@@ -60,15 +62,31 @@ theorem c7b_lower_bound : 2 ≤ C7b :=
 theorem c7b_lower_bound_improved : 2 < C7b := by
   sorry
 
-/-- The first and current best known upper bound, proved by Bruiltet in [Bru2002]. It follows from
+/-- The first upper bound, proved by Bruiltet in [Bru2002]. It follows from
 an explicit lower bound on $|\Gamma(1/4) - p/q|$ for rational $p/q$ of sufficiently large height. -/
 @[category research solved, AMS 11 33]
 theorem c7b_upper_bound : C7b ≤ 10 ^ 143 := by
   sorry
 
-/-- Can the current best upper bound be improved? -/
-@[category research open, question, AMS 11 33]
+/-- Can Bruiltet's upper bound $C_{7b} \le 10^{143}$ be improved?
+
+Yes: by [Lit2026] (via curve-period approximation from `openai/math@0a7d702b`, independently
+verified at `https://math.mit.edu/~drew/leopoldt/`), one has $C_{7b} \le 8 < 10^{143}$.
+A verbatim Lean 4 reduction is verified in
+`https://github.com/Magicalliuning/gamma-quarter-irrationality-exponent-lean`
+(commit `10de15d`). -/
+@[category research solved, question, AMS 11 33]
 theorem c7b_upper_bound_improved : C7b < 10 ^ 143 := by
+  sorry
+
+/-- Improved upper bound $C_{7b} \le 8$ from [Lit2026] via curve-period approximation
+(`OAI.NumberTheory.Transcendence.CurvePeriods.irrationality_exponent` in `openai/math@0a7d702b`,
+independently verified at `https://math.mit.edu/~drew/leopoldt/`).
+A verbatim Lean 4 formalization is verified in
+`https://github.com/Magicalliuning/gamma-quarter-irrationality-exponent-lean`
+(commit `10de15d`). -/
+@[category research solved, AMS 11 33]
+theorem c7b_upper_bound_eight : C7b ≤ 8 := by
   sorry
 
 end Constant7b
