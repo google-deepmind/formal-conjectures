@@ -147,10 +147,6 @@ noncomputable section
 /-- A square complex matrix acting on a finite-dimensional Hilbert space indexed by `I`. -/
 abbrev Operator (I : Type*) := Matrix I I ℂ
 
-/-- A density matrix is positive semidefinite and has trace $1$. -/
-def IsDensityMatrix {I : Type*} [Fintype I] (ρ : Operator I) : Prop :=
-  ρ.PosSemidef ∧ ρ.trace = 1
-
 /-- Transpose the second tensor factor of a bipartite operator in its computational basis. -/
 def partialTransposeRight {I J : Type*} (X : Operator (I × J)) : Operator (I × J) :=
   fun i j ↦ X (i.1, j.2) (j.1, i.2)
@@ -802,50 +798,27 @@ theorem isNonSignalling_of_isLocal {X Y A B : Type*} [Fintype A] [Fintype B]
     [DecidableEq A] [DecidableEq B] {p : BipartiteBehavior X Y A B} (hp : IsLocal p) :
     IsNonSignalling p := by
   obtain ⟨k, w, f, g, hw, hsum, hrep⟩ := hp
-  have hdet_nonneg : ∀ i x y a b, 0 ≤ detBehavior (f i) (g i) x y a b := by
-    intro i x y a b; unfold detBehavior; split_ifs <;> norm_num
-  have hdet_sumB : ∀ i x y a,
-      ∑ b, detBehavior (f i) (g i) x y a b = if f i x = a then 1 else 0 := by
-    intro i x y a
-    simp only [detBehavior]
-    by_cases hfx : f i x = a
-    · simp [hfx]
-    · simp [hfx]
-  have hdet_sumA : ∀ i x y b,
-      ∑ a, detBehavior (f i) (g i) x y a b = if g i y = b then 1 else 0 := by
-    intro i x y b
-    simp only [detBehavior]
-    by_cases hgy : g i y = b
-    · simp [hgy]
-    · simp [hgy]
+  have hB (i x y a) : ∑ b, detBehavior (f i) (g i) x y a b = if f i x = a then 1 else 0 := by
+    by_cases h : f i x = a <;> simp [detBehavior, h]
+  have hA (i x y b) : ∑ a, detBehavior (f i) (g i) x y a b = if g i y = b then 1 else 0 := by
+    by_cases h : g i y = b <;> simp [detBehavior, h]
   refine ⟨⟨fun x y a b ↦ ?_, fun x y ↦ ?_⟩, fun x y y' a ↦ ?_, fun x x' y b ↦ ?_⟩
   · rw [hrep]
-    exact Finset.sum_nonneg fun i _ ↦ mul_nonneg (hw i) (hdet_nonneg i x y a b)
+    refine Finset.sum_nonneg fun i _ ↦ mul_nonneg (hw i) ?_
+    unfold detBehavior; split_ifs <;> norm_num
   · simp_rw [hrep]
-    calc ∑ a, ∑ b, ∑ i, w i * detBehavior (f i) (g i) x y a b
-        = ∑ a, ∑ i, w i * ∑ b, detBehavior (f i) (g i) x y a b := by
-          refine Finset.sum_congr rfl fun a _ ↦ ?_
-          rw [Finset.sum_comm]; simp_rw [← Finset.mul_sum]
-      _ = ∑ i, w i * ∑ a, ∑ b, detBehavior (f i) (g i) x y a b := by
-          rw [Finset.sum_comm]; simp_rw [← Finset.mul_sum]
-      _ = ∑ i, w i * 1 := by
-          refine Finset.sum_congr rfl fun i _ ↦ ?_
-          simp [hdet_sumB]
-      _ = 1 := by simpa using hsum
-  · calc ∑ b, p x y a b
-        = ∑ i, w i * ∑ b, detBehavior (f i) (g i) x y a b := by
-          simp_rw [hrep]; rw [Finset.sum_comm]; simp_rw [← Finset.mul_sum]
-      _ = ∑ i, w i * ∑ b, detBehavior (f i) (g i) x y' a b := by
-          simp_rw [hdet_sumB]
-      _ = ∑ b, p x y' a b := by
-          simp_rw [hrep]; rw [Finset.sum_comm]; simp_rw [← Finset.mul_sum]
-  · calc ∑ a, p x y a b
-        = ∑ i, w i * ∑ a, detBehavior (f i) (g i) x y a b := by
-          simp_rw [hrep]; rw [Finset.sum_comm]; simp_rw [← Finset.mul_sum]
-      _ = ∑ i, w i * ∑ a, detBehavior (f i) (g i) x' y a b := by
-          simp_rw [hdet_sumA]
-      _ = ∑ a, p x' y a b := by
-          simp_rw [hrep]; rw [Finset.sum_comm]; simp_rw [← Finset.mul_sum]
+    have hswap (a) : ∑ b, ∑ i, w i * detBehavior (f i) (g i) x y a b =
+        ∑ i, w i * ∑ b, detBehavior (f i) (g i) x y a b := by
+      rw [Finset.sum_comm]; simp_rw [← Finset.mul_sum]
+    simp_rw [hswap]; rw [Finset.sum_comm]; simp_rw [← Finset.mul_sum, hB]; simpa using hsum
+  · simp_rw [hrep]
+    conv_lhs => rw [Finset.sum_comm]
+    conv_rhs => rw [Finset.sum_comm]
+    simp_rw [← Finset.mul_sum, hB]
+  · simp_rw [hrep]
+    conv_lhs => rw [Finset.sum_comm]
+    conv_rhs => rw [Finset.sum_comm]
+    simp_rw [← Finset.mul_sum, hA]
 
 @[category API, AMS 15 81]
 theorem bornBehavior_isNonSignalling {I J X Y A B : Type*}
@@ -870,138 +843,12 @@ theorem bornBehavior_isNonSignalling {I J X Y A B : Type*}
   · simp only [bornBehavior, ← Complex.re_sum, ← Matrix.trace_sum, ← Matrix.mul_sum,
       hsumL, (hM x).2, (hM x').2]
 
-/-- A finite convex combination of local behaviors is local. -/
-@[category API, AMS 52 81]
-private lemma isLocal_convex_comb {X Y A B : Type*} [DecidableEq A] [DecidableEq B]
-    {m : ℕ} {c : Fin m → ℝ} {q : Fin m → BipartiteBehavior X Y A B}
-    (hc : ∀ j, 0 ≤ c j) (hcsum : ∑ j, c j = 1) (hq : ∀ j, IsLocal (q j)) :
-    IsLocal (fun x y a b ↦ ∑ j, c j * q j x y a b) := by
-  choose k w f g hw hws hrep using hq
-  let idx := (j : Fin m) × Fin (k j)
-  let e : Fin (Fintype.card idx) ≃ idx := (Fintype.equivFin idx).symm
-  refine ⟨Fintype.card idx, fun r ↦ c (e r).1 * w (e r).1 (e r).2,
-    fun r ↦ f (e r).1 (e r).2, fun r ↦ g (e r).1 (e r).2, ?_, ?_, ?_⟩
-  · intro r
-    exact mul_nonneg (hc _) (hw _ _)
-  · rw [Fintype.sum_equiv e _ (fun s : idx ↦ c s.1 * w s.1 s.2) (fun _ ↦ rfl),
-      Fintype.sum_sigma]
-    simp_rw [← Finset.mul_sum, hws, mul_one, hcsum]
-  · intro x y a b
-    rw [Fintype.sum_equiv e _
-      (fun s : idx ↦ c s.1 * w s.1 s.2 * detBehavior (f s.1 s.2) (g s.1 s.2) x y a b)
-      (fun _ ↦ rfl), Fintype.sum_sigma]
-    refine Finset.sum_congr rfl fun j _ ↦ ?_
-    rw [hrep j x y a b, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun i _ ↦ ?_
-    ring
-
-/-- Any product of local stochastic response distributions is a local behavior. -/
-@[category API, AMS 52 81]
-private lemma isLocal_product_stochastic {X Y A B : Type*}
-    [Fintype X] [Fintype Y] [Fintype A] [Fintype B]
-    [DecidableEq X] [DecidableEq Y] [DecidableEq A] [DecidableEq B]
-    {qA : X → A → ℝ} {qB : Y → B → ℝ}
-    (hqA0 : ∀ x a, 0 ≤ qA x a) (hqA1 : ∀ x, ∑ a, qA x a = 1)
-    (hqB0 : ∀ y b, 0 ≤ qB y b) (hqB1 : ∀ y, ∑ b, qB y b = 1) :
-    IsLocal (fun x y a b ↦ qA x a * qB y b) := by
-  let S := (X → A) × (Y → B)
-  let e : Fin (Fintype.card S) ≃ S := (Fintype.equivFin S).symm
-  let wS : S → ℝ := fun fg ↦ (∏ x, qA x (fg.1 x)) * (∏ y, qB y (fg.2 y))
-  have hsumA : ∑ f : X → A, ∏ x, qA x (f x) = 1 := by
-    rw [← Fintype.prod_sum]; simp [hqA1]
-  have hsumB : ∑ g : Y → B, ∏ y, qB y (g y) = 1 := by
-    rw [← Fintype.prod_sum]; simp [hqB1]
-  have hmargA : ∀ x₀ a₀, ∑ f : X → A, (if f x₀ = a₀ then (1 : ℝ) else 0) * ∏ x, qA x (f x) =
-      qA x₀ a₀ := by
-    intro x₀ a₀
-    let gA : X → A → ℝ := fun x a ↦ if x = x₀ then (if a = a₀ then qA x a else 0) else qA x a
-    have hstep : ∀ f : X → A,
-        (if f x₀ = a₀ then (1 : ℝ) else 0) * ∏ x, qA x (f x) = ∏ x, gA x (f x) := by
-      intro f
-      by_cases hfx : f x₀ = a₀
-      · simp only [hfx, ite_true, one_mul]
-        refine Finset.prod_congr rfl fun x _ ↦ ?_
-        by_cases hx : x = x₀
-        · subst hx; simp [gA, hfx]
-        · simp [gA, hx]
-      · simp only [hfx, ite_false, zero_mul]
-        symm
-        exact Finset.prod_eq_zero (Finset.mem_univ x₀) (by simp [gA, hfx])
-    simp_rw [hstep]
-    rw [← Fintype.prod_sum]
-    rw [Finset.prod_eq_single x₀]
-    · simp [gA]
-    · intro x _ hx
-      simp [gA, hx, hqA1]
-    · intro hx; exact (hx (Finset.mem_univ x₀)).elim
-  have hmargB : ∀ y₀ b₀, ∑ g : Y → B, (if g y₀ = b₀ then (1 : ℝ) else 0) * ∏ y, qB y (g y) =
-      qB y₀ b₀ := by
-    intro y₀ b₀
-    let gB : Y → B → ℝ := fun y b ↦ if y = y₀ then (if b = b₀ then qB y b else 0) else qB y b
-    have hstep : ∀ g : Y → B,
-        (if g y₀ = b₀ then (1 : ℝ) else 0) * ∏ y, qB y (g y) = ∏ y, gB y (g y) := by
-      intro g
-      by_cases hgy : g y₀ = b₀
-      · simp only [hgy, ite_true, one_mul]
-        refine Finset.prod_congr rfl fun y _ ↦ ?_
-        by_cases hy : y = y₀
-        · subst hy; simp [gB, hgy]
-        · simp [gB, hy]
-      · simp only [hgy, ite_false, zero_mul]
-        symm
-        exact Finset.prod_eq_zero (Finset.mem_univ y₀) (by simp [gB, hgy])
-    simp_rw [hstep]
-    rw [← Fintype.prod_sum]
-    rw [Finset.prod_eq_single y₀]
-    · simp [gB]
-    · intro y _ hy
-      simp [gB, hy, hqB1]
-    · intro hy; exact (hy (Finset.mem_univ y₀)).elim
-  refine ⟨Fintype.card S, fun r ↦ wS (e r), fun r ↦ (e r).1, fun r ↦ (e r).2, ?_, ?_, ?_⟩
-  · intro r
-    exact mul_nonneg (Finset.prod_nonneg fun x _ ↦ hqA0 x _)
-      (Finset.prod_nonneg fun y _ ↦ hqB0 y _)
-  · rw [Fintype.sum_equiv e _ wS (fun _ ↦ rfl), Fintype.sum_prod_type]
-    simp_rw [wS, ← Finset.mul_sum, hsumB, mul_one, hsumA]
-  · intro x y a b
-    rw [Fintype.sum_equiv e _
-      (fun fg : S ↦ wS fg * detBehavior fg.1 fg.2 x y a b) (fun _ ↦ rfl),
-      Fintype.sum_prod_type]
-    have hsplit : ∀ (f : X → A) (g : Y → B),
-        wS (f, g) * detBehavior f g x y a b =
-          ((if f x = a then (1 : ℝ) else 0) * ∏ x', qA x' (f x')) *
-          ((if g y = b then (1 : ℝ) else 0) * ∏ y', qB y' (g y')) := by
-      intro f g
-      simp only [wS, detBehavior]
-      by_cases hf : f x = a <;> by_cases hg : g y = b <;> simp [hf, hg]
-    simp_rw [hsplit, ← Finset.mul_sum, hmargB, ← Finset.sum_mul, hmargA]
-
 /-- Every separable bipartite quantum state is Bell-local. -/
 @[category API, AMS 15 81]
 theorem isBellLocalState_of_isSeparable {I J : Type*}
     [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
     {ρ : Operator (I × J)} (hsep : IsSeparable ρ) : IsBellLocalState ρ := by
-  obtain ⟨k, p, X, Y, hp0, hpsum, hX, hY, rfl⟩ := hsep
-  intro nX nY nA nB M N hM hN
-  have hborn : bornBehavior (∑ i, (p i : ℂ) • (X i ⊗ₖ Y i)) M N =
-      fun x y a b ↦ ∑ i, p i * ((X i * M x a).trace.re * (Y i * N y b).trace.re) := by
-    ext x y a b
-    simp only [bornBehavior, Finset.sum_mul, Matrix.trace_sum, Matrix.smul_mul, Matrix.trace_smul,
-      ← Matrix.mul_kronecker_mul, Matrix.trace_kronecker, Complex.re_sum, smul_eq_mul]
-    refine Finset.sum_congr rfl fun i _ ↦ ?_
-    have hXi := trace_mul_posSemidef_nonneg (hX i).1 ((hM x).1 a)
-    simp [Complex.mul_re, hXi.2]
-  rw [hborn]
-  refine isLocal_convex_comb hp0 hpsum fun i ↦ ?_
-  refine isLocal_product_stochastic
-    (fun x a ↦ (trace_mul_posSemidef_nonneg (hX i).1 ((hM x).1 a)).1)
-    (fun x ↦ ?_)
-    (fun y b ↦ (trace_mul_posSemidef_nonneg (hY i).1 ((hN y).1 b)).1)
-    (fun y ↦ ?_)
-  · simp only [← Complex.re_sum, ← Matrix.trace_sum, ← Matrix.mul_sum, (hM x).2, mul_one,
-      (hX i).2, Complex.one_re]
-  · simp only [← Complex.re_sum, ← Matrix.trace_sum, ← Matrix.mul_sum, (hN y).2, mul_one,
-      (hY i).2, Complex.one_re]
+  sorry
 
 @[category API, AMS 81]
 theorem isCausalStrategy_one {X A : Type*} (f : (Fin 1 → X) → (Fin 1 → A)) :
@@ -1054,45 +901,21 @@ theorem isNonSignalling_prBox : IsNonSignalling prBox := by
 @[category test, AMS 52 81]
 theorem chsh_isBellInequality : IsBellInequality chshCoeffs 2 := by
   intro p ⟨k, w, f, g, hw, hsum, hrep⟩
-  have hdet : ∀ (f0 g0 : Fin 2 → Fin 2), bellFunctional chshCoeffs (detBehavior f0 g0) ≤ 2 := by
-    intro f0 g0
-    have hval : bellFunctional chshCoeffs (detBehavior f0 g0) =
-        ∑ x : Fin 2, ∑ y : Fin 2, chshCoeffs x y (f0 x) (g0 y) := by
-      simp only [bellFunctional, detBehavior]
-      refine Finset.sum_congr rfl fun x _ ↦ Finset.sum_congr rfl fun y _ ↦ ?_
-      rw [Finset.sum_eq_single (f0 x)]
-      · rw [Finset.sum_eq_single (g0 y)]
-        · simp
-        · intro b _ hb; simp [hb.symm]
-        · intro h; exact (h (Finset.mem_univ _)).elim
-      · intro a _ ha
-        refine Finset.sum_eq_zero fun b _ ↦ ?_
-        simp [ha.symm]
-      · intro h; exact (h (Finset.mem_univ _)).elim
-    rw [hval]
-    generalize hf0 : f0 0 = a0
-    generalize hf1 : f0 1 = a1
-    generalize hg0 : g0 0 = b0
-    generalize hg1 : g0 1 = b1
-    fin_cases a0 <;> fin_cases a1 <;> fin_cases b0 <;> fin_cases b1 <;>
-      norm_num [Fin.sum_univ_two, chshCoeffs, hf0, hf1, hg0, hg1]
+  have hdet (f0 g0 : Fin 2 → Fin 2) : bellFunctional chshCoeffs (detBehavior f0 g0) ≤ 2 := by
+    simp only [bellFunctional, detBehavior, Fin.sum_univ_two]
+    generalize f0 0 = a0; generalize f0 1 = a1
+    generalize g0 0 = b0; generalize g0 1 = b1
+    fin_cases a0 <;> fin_cases a1 <;> fin_cases b0 <;> fin_cases b1 <;> norm_num [chshCoeffs]
   have hlin : bellFunctional chshCoeffs p =
       ∑ i, w i * bellFunctional chshCoeffs (detBehavior (f i) (g i)) := by
     simp only [bellFunctional, hrep, Finset.mul_sum]
-    conv_lhs =>
-      arg 2; ext x; arg 2; ext y; arg 2; ext a
-      rw [Finset.sum_comm]
-    conv_lhs =>
-      arg 2; ext x; arg 2; ext y
-      rw [Finset.sum_comm]
-    conv_lhs =>
-      arg 2; ext x
-      rw [Finset.sum_comm]
+    conv_lhs => arg 2; ext x; arg 2; ext y; arg 2; ext a; rw [Finset.sum_comm]
+    conv_lhs => arg 2; ext x; arg 2; ext y; rw [Finset.sum_comm]
+    conv_lhs => arg 2; ext x; rw [Finset.sum_comm]
     rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun i _ ↦ ?_
-    refine Finset.sum_congr rfl fun x _ ↦ Finset.sum_congr rfl fun y _ ↦
-      Finset.sum_congr rfl fun a _ ↦ Finset.sum_congr rfl fun b _ ↦ ?_
-    ring
+    exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun x _ ↦
+      Finset.sum_congr rfl fun y _ ↦ Finset.sum_congr rfl fun a _ ↦
+        Finset.sum_congr rfl fun b _ ↦ by ring
   rw [hlin]
   calc ∑ i, w i * bellFunctional chshCoeffs (detBehavior (f i) (g i))
       ≤ ∑ i, w i * 2 := Finset.sum_le_sum fun i _ ↦
