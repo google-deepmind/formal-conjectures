@@ -52,34 +52,6 @@ conclusion holds in the right-angled case ($m_{ij} \in \{2, \infty\}$ for $i \ne
 
 namespace ArtinTitsGroup
 
-/-- Alternating word $a b a b \cdots$ of length $m$ on generators $a, b \in B$ inside
-`FreeGroup B`. -/
-def alternatingBraidWord {B : Type*} (a b : B) : ℕ → FreeGroup B
-  | 0 => 1
-  | m + 1 => FreeGroup.of a * alternatingBraidWord b a m
-
-/-- Defining relators of the Artin–Tits group attached to `M : CoxeterMatrix B`, where `M i j = 0`
-represents $m_{ij} = \infty$ and imposes no braid relation. -/
-def relators {B : Type*} (M : CoxeterMatrix B) : Set (FreeGroup B) :=
-  {r | ∃ i j : B, 2 ≤ M i j ∧
-    r = alternatingBraidWord i j (M i j) * (alternatingBraidWord j i (M i j))⁻¹}
-
-/-- The Artin–Tits group $A(M)$ presented by the braid relations of `M : CoxeterMatrix B`. -/
-abbrev ofMatrix {B : Type*} (M : CoxeterMatrix B) : Type _ :=
-  PresentedGroup (relators M)
-
-/-- The alternating braid word of length $2$ equals $a b$. -/
-@[category API, AMS 20]
-theorem alternatingBraidWord_two {B : Type*} (a b : B) :
-    alternatingBraidWord a b 2 = FreeGroup.of a * FreeGroup.of b := by
-  simp [alternatingBraidWord]
-
-/-- The alternating braid word of length $3$ equals $a b a$. -/
-@[category test, AMS 20]
-theorem alternatingBraidWord_three {B : Type*} (a b : B) :
-    alternatingBraidWord a b 3 = FreeGroup.of a * FreeGroup.of b * FreeGroup.of a := by
-  simp [alternatingBraidWord, mul_assoc]
-
 /-- On `Fin 0`, the set of Artin–Tits defining relators is empty. -/
 @[category API, AMS 20]
 theorem relators_fin_zero (M : CoxeterMatrix (Fin 0)) :
