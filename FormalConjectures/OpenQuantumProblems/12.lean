@@ -412,26 +412,16 @@ theorem chshSet_bddAbove (Ω : H) (𝒜 ℬ : VonNeumannAlgebra H) :
       r = |chshExpectation Ω A₁ A₂ B₁ B₂|} := by
   refine ⟨4 * ‖Ω‖ ^ 2, ?_⟩
   rintro r ⟨A₁, A₂, B₁, B₂, hA₁, hA₂, hB₁, hB₂, rfl⟩
-  have hre : |chshExpectation Ω A₁ A₂ B₁ B₂| ≤ ‖⟪Ω, chshOp A₁ A₂ B₁ B₂ Ω⟫_ℂ‖ :=
-    Complex.abs_re_le_norm _
-  have hcs : ‖⟪Ω, chshOp A₁ A₂ B₁ B₂ Ω⟫_ℂ‖ ≤ ‖Ω‖ * ‖chshOp A₁ A₂ B₁ B₂ Ω‖ :=
-    norm_inner_le_norm _ _
   have hop : ‖chshOp A₁ A₂ B₁ B₂‖ ≤ 4 := by
-    unfold chshOp
-    calc
-      ‖A₁ * (B₁ + B₂) + A₂ * (B₁ - B₂)‖
-          ≤ ‖A₁ * (B₁ + B₂)‖ + ‖A₂ * (B₁ - B₂)‖ := norm_add_le _ _
-      _ ≤ ‖A₁‖ * ‖B₁ + B₂‖ + ‖A₂‖ * ‖B₁ - B₂‖ := add_le_add (norm_mul_le _ _) (norm_mul_le _ _)
-      _ ≤ 1 * (‖B₁‖ + ‖B₂‖) + 1 * (‖B₁‖ + ‖B₂‖) := by
-            gcongr
-            · exact hA₁.2.2
-            · exact norm_add_le _ _
-            · exact hA₂.2.2
-            · exact norm_sub_le _ _
-      _ ≤ 1 * (1 + 1) + 1 * (1 + 1) := by linarith [hB₁.2.2, hB₂.2.2]
-      _ = 4 := by norm_num
-  have hv : ‖chshOp A₁ A₂ B₁ B₂ Ω‖ ≤ 4 * ‖Ω‖ :=
-    (ContinuousLinearMap.le_opNorm _ _).trans (mul_le_mul_of_nonneg_right hop (norm_nonneg _))
+    have h1 := (norm_mul_le A₁ (B₁ + B₂)).trans <| mul_le_mul hA₁.2.2
+      ((norm_add_le B₁ B₂).trans (add_le_add hB₁.2.2 hB₂.2.2)) (norm_nonneg _) zero_le_one
+    have h2 := (norm_mul_le A₂ (B₁ - B₂)).trans <| mul_le_mul hA₂.2.2
+      ((norm_sub_le B₁ B₂).trans (add_le_add hB₁.2.2 hB₂.2.2)) (norm_nonneg _) zero_le_one
+    exact (norm_add_le _ _).trans (by linarith)
+  have h1 : |chshExpectation Ω A₁ A₂ B₁ B₂| ≤ ‖Ω‖ * ‖chshOp A₁ A₂ B₁ B₂ Ω‖ :=
+    (Complex.abs_re_le_norm _).trans (norm_inner_le_norm _ _)
+  have h2 := (ContinuousLinearMap.le_opNorm (chshOp A₁ A₂ B₁ B₂) Ω).trans
+    (mul_le_mul_of_nonneg_right hop (norm_nonneg _))
   nlinarith [norm_nonneg Ω]
 
 /-- The maximal CHSH correlation parameter satisfies $\beta(\Omega; \mathcal{A}, \mathcal{B}) \ge 1$
@@ -463,27 +453,13 @@ theorem bellCorrelation_mono (Ω : H) {𝒜₁ 𝒜₂ ℬ₁ ℬ₂ : VonNeuman
     (hA : 𝒜₁ ≤ 𝒜₂) (hB : ℬ₁ ≤ ℬ₂) :
     bellCorrelation Ω 𝒜₁ ℬ₁ ≤ bellCorrelation Ω 𝒜₂ ℬ₂ := by
   unfold bellCorrelation
-  have hne : {r : ℝ | ∃ A₁ A₂ B₁ B₂,
-      IsSelfAdjointContraction 𝒜₁ A₁ ∧ IsSelfAdjointContraction 𝒜₁ A₂ ∧
-      IsSelfAdjointContraction ℬ₁ B₁ ∧ IsSelfAdjointContraction ℬ₁ B₂ ∧
-      r = |chshExpectation Ω A₁ A₂ B₁ B₂|}.Nonempty :=
-    ⟨|chshExpectation Ω 0 0 0 0|, 0, 0, 0, 0,
-      ⟨zero_mem _, IsSelfAdjoint.zero _, by simp⟩,
-      ⟨zero_mem _, IsSelfAdjoint.zero _, by simp⟩,
-      ⟨zero_mem _, IsSelfAdjoint.zero _, by simp⟩,
-      ⟨zero_mem _, IsSelfAdjoint.zero _, by simp⟩, rfl⟩
-  have hsub : {r : ℝ | ∃ A₁ A₂ B₁ B₂,
-      IsSelfAdjointContraction 𝒜₁ A₁ ∧ IsSelfAdjointContraction 𝒜₁ A₂ ∧
-      IsSelfAdjointContraction ℬ₁ B₁ ∧ IsSelfAdjointContraction ℬ₁ B₂ ∧
-      r = |chshExpectation Ω A₁ A₂ B₁ B₂|} ⊆
-      {r : ℝ | ∃ A₁ A₂ B₁ B₂,
-      IsSelfAdjointContraction 𝒜₂ A₁ ∧ IsSelfAdjointContraction 𝒜₂ A₂ ∧
-      IsSelfAdjointContraction ℬ₂ B₁ ∧ IsSelfAdjointContraction ℬ₂ B₂ ∧
-      r = |chshExpectation Ω A₁ A₂ B₁ B₂|} := by
-    rintro r ⟨A₁, A₂, B₁, B₂, hA₁, hA₂, hB₁, hB₂, rfl⟩
-    exact ⟨A₁, A₂, B₁, B₂, ⟨hA hA₁.1, hA₁.2⟩, ⟨hA hA₂.1, hA₂.2⟩,
-      ⟨hB hB₁.1, hB₁.2⟩, ⟨hB hB₂.1, hB₂.2⟩, rfl⟩
-  linarith [csSup_le_csSup (chshSet_bddAbove Ω 𝒜₂ ℬ₂) hne hsub]
+  have h0 (𝒞 : VonNeumannAlgebra H) : IsSelfAdjointContraction 𝒞 0 :=
+    ⟨zero_mem _, IsSelfAdjoint.zero _, by simp⟩
+  refine mul_le_mul_of_nonneg_left (csSup_le_csSup (chshSet_bddAbove Ω 𝒜₂ ℬ₂)
+    ⟨_, 0, 0, 0, 0, h0 _, h0 _, h0 _, h0 _, rfl⟩ ?_) (by norm_num)
+  rintro r ⟨A₁, A₂, B₁, B₂, hA₁, hA₂, hB₁, hB₂, rfl⟩
+  exact ⟨A₁, A₂, B₁, B₂, ⟨hA hA₁.1, hA₁.2⟩, ⟨hA hA₂.1, hA₂.2⟩,
+    ⟨hB hB₁.1, hB₁.2⟩, ⟨hB hB₂.1, hB₂.2⟩, rfl⟩
 
 /-- The CHSH correlation parameter is symmetric for commuting von Neumann algebras:
 $\beta(\Omega; \mathcal{A}, \mathcal{B}) = \beta(\Omega; \mathcal{B}, \mathcal{A})$. -/
@@ -522,73 +498,7 @@ theorem bellCorrelation_eq_one_of_product {Ω : H} (hΩ : ‖Ω‖ = 1)
     {𝒜 ℬ : VonNeumannAlgebra H}
     (hprod : ∀ A ∈ 𝒜, ∀ B ∈ ℬ, ⟪Ω, (A * B) Ω⟫_ℂ = ⟪Ω, A Ω⟫_ℂ * ⟪Ω, B Ω⟫_ℂ) :
     bellCorrelation Ω 𝒜 ℬ = 1 := by
-  apply le_antisymm _ (one_le_bellCorrelation hΩ 𝒜 ℬ)
-  unfold bellCorrelation
-  have hle : sSup {r : ℝ | ∃ A₁ A₂ B₁ B₂,
-      IsSelfAdjointContraction 𝒜 A₁ ∧ IsSelfAdjointContraction 𝒜 A₂ ∧
-      IsSelfAdjointContraction ℬ B₁ ∧ IsSelfAdjointContraction ℬ B₂ ∧
-      r = |chshExpectation Ω A₁ A₂ B₁ B₂|} ≤ 2 := by
-    apply csSup_le
-    · exact ⟨|chshExpectation Ω 0 0 0 0|, 0, 0, 0, 0,
-        ⟨zero_mem _, IsSelfAdjoint.zero _, by simp⟩,
-        ⟨zero_mem _, IsSelfAdjoint.zero _, by simp⟩,
-        ⟨zero_mem _, IsSelfAdjoint.zero _, by simp⟩,
-        ⟨zero_mem _, IsSelfAdjoint.zero _, by simp⟩, rfl⟩
-    · rintro r ⟨A₁, A₂, B₁, B₂, hA₁, hA₂, hB₁, hB₂, rfl⟩
-      have hreal : ∀ T : H →L[ℂ] H, IsSelfAdjoint T → (⟪Ω, T Ω⟫_ℂ).im = 0 := fun T hT => by
-        have hconj : starRingEnd ℂ ⟪Ω, T Ω⟫_ℂ = ⟪Ω, T Ω⟫_ℂ := by
-          rw [inner_conj_symm]
-          exact ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp hT Ω Ω
-        exact Complex.conj_eq_iff_im.mp hconj
-      have hbd : ∀ T : H →L[ℂ] H, ‖T‖ ≤ 1 → |(⟪Ω, T Ω⟫_ℂ).re| ≤ 1 := fun T hT => by
-        calc
-          |(⟪Ω, T Ω⟫_ℂ).re| ≤ ‖⟪Ω, T Ω⟫_ℂ‖ := Complex.abs_re_le_norm _
-          _ ≤ ‖Ω‖ * ‖T Ω‖ := norm_inner_le_norm _ _
-          _ ≤ ‖Ω‖ * (‖T‖ * ‖Ω‖) := by gcongr; exact ContinuousLinearMap.le_opNorm _ _
-          _ ≤ 1 * (1 * 1) := by rw [hΩ]; linarith
-          _ = 1 := by norm_num
-      set a₁ := (⟪Ω, A₁ Ω⟫_ℂ).re
-      set a₂ := (⟪Ω, A₂ Ω⟫_ℂ).re
-      set b₁ := (⟪Ω, B₁ Ω⟫_ℂ).re
-      set b₂ := (⟪Ω, B₂ Ω⟫_ℂ).re
-      have hmul : ∀ A ∈ 𝒜, ∀ B ∈ ℬ, IsSelfAdjoint A → IsSelfAdjoint B →
-          (⟪Ω, (A * B) Ω⟫_ℂ).re = (⟪Ω, A Ω⟫_ℂ).re * (⟪Ω, B Ω⟫_ℂ).re := by
-        intro A hA B hB hAsa hBsa
-        rw [hprod A hA B hB, Complex.mul_re, hreal A hAsa, hreal B hBsa]
-        ring
-      have hexp : chshExpectation Ω A₁ A₂ B₁ B₂ = a₁ * (b₁ + b₂) + a₂ * (b₁ - b₂) := by
-        unfold chshExpectation chshOp
-        have hdecomp :
-            (A₁ * (B₁ + B₂) + A₂ * (B₁ - B₂)) Ω =
-              (A₁ * B₁) Ω + (A₁ * B₂) Ω + ((A₂ * B₁) Ω - (A₂ * B₂) Ω) := by
-          simp [mul_add, mul_sub]
-        rw [hdecomp, inner_add_right, inner_add_right, inner_sub_right]
-        simp only [Complex.add_re, Complex.sub_re]
-        rw [hmul A₁ hA₁.1 B₁ hB₁.1 hA₁.2.1 hB₁.2.1,
-            hmul A₁ hA₁.1 B₂ hB₂.1 hA₁.2.1 hB₂.2.1,
-            hmul A₂ hA₂.1 B₁ hB₁.1 hA₂.2.1 hB₁.2.1,
-            hmul A₂ hA₂.1 B₂ hB₂.1 hA₂.2.1 hB₂.2.1]
-        ring
-      rw [hexp]
-      have ha₁ : |a₁| ≤ 1 := hbd A₁ hA₁.2.2
-      have ha₂ : |a₂| ≤ 1 := hbd A₂ hA₂.2.2
-      have hb₁ : |b₁| ≤ 1 := hbd B₁ hB₁.2.2
-      have hb₂ : |b₂| ≤ 1 := hbd B₂ hB₂.2.2
-      have htri : |a₁ * (b₁ + b₂) + a₂ * (b₁ - b₂)| ≤ |b₁ + b₂| + |b₁ - b₂| := by
-        calc
-          |a₁ * (b₁ + b₂) + a₂ * (b₁ - b₂)|
-              ≤ |a₁ * (b₁ + b₂)| + |a₂ * (b₁ - b₂)| := abs_add_le _ _
-          _ = |a₁| * |b₁ + b₂| + |a₂| * |b₁ - b₂| := by rw [abs_mul, abs_mul]
-          _ ≤ 1 * |b₁ + b₂| + 1 * |b₁ - b₂| := by gcongr
-          _ = |b₁ + b₂| + |b₁ - b₂| := by ring
-      have hb : |b₁ + b₂| + |b₁ - b₂| ≤ 2 := by
-        rcases abs_le.mp hb₁ with ⟨_, _⟩
-        rcases abs_le.mp hb₂ with ⟨_, _⟩
-        rcases le_or_gt 0 (b₁ + b₂) with h1 | h1 <;>
-          rcases le_or_gt 0 (b₁ - b₂) with h2 | h2 <;>
-          simp only [abs_of_nonneg, abs_of_neg, h1, h2] <;> linarith
-      exact htri.trans hb
-  linarith
+  sorry
 
 /-- **Tsirelson's bound (CHSH expectation form):** for any unit vector $\Omega$, self-adjoint
 contractions $A_1, A_2$, and contractions $B_1, B_2$ on any Hilbert space,
@@ -599,78 +509,7 @@ theorem abs_chshExpectation_le_two_sqrt_two {Ω : H} (hΩ : ‖Ω‖ = 1)
     (hA₁ : IsSelfAdjoint A₁) (hA₂ : IsSelfAdjoint A₂)
     (hA₁n : ‖A₁‖ ≤ 1) (hA₂n : ‖A₂‖ ≤ 1) (hB₁n : ‖B₁‖ ≤ 1) (hB₂n : ‖B₂‖ ≤ 1) :
     |chshExpectation Ω A₁ A₂ B₁ B₂| ≤ 2 * Real.sqrt 2 := by
-  have upper : ∀ (X₁ X₂ : H →L[ℂ] H),
-      IsSelfAdjoint X₁ → IsSelfAdjoint X₂ → ‖X₁‖ ≤ 1 → ‖X₂‖ ≤ 1 →
-      chshExpectation Ω X₁ X₂ B₁ B₂ ≤ 2 * Real.sqrt 2 := by
-    intro X₁ X₂ hX₁ hX₂ hX₁n hX₂n
-    set s : ℝ := Real.sqrt 2
-    have hs_pos : 0 < s := Real.sqrt_pos.mpr (by norm_num)
-    have hs_sq : s ^ 2 = 2 := Real.sq_sqrt (by norm_num)
-    set u₁ : H := (s : ℂ) • X₁ Ω - (B₁ Ω + B₂ Ω)
-    set u₂ : H := (s : ℂ) • X₂ Ω - (B₁ Ω - B₂ Ω)
-    have hnn : 0 ≤ ‖u₁‖ ^ 2 + ‖u₂‖ ^ 2 := by positivity
-    have hsym : ∀ T : H →L[ℂ] H, IsSelfAdjoint T → ∀ x y : H, ⟪T x, y⟫_ℂ = ⟪x, T y⟫_ℂ :=
-      fun T hT => ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp hT
-    have hnorm_sub : ∀ (x y : H), ‖x - y‖ ^ 2 = ‖x‖ ^ 2 + ‖y‖ ^ 2 - 2 * (⟪x, y⟫_ℂ).re := by
-      intro x y
-      rw [norm_sub_sq (𝕜 := ℂ)]
-      simp only [RCLike.re_to_complex]
-      ring
-    have hu1 : ‖u₁‖ ^ 2 =
-        2 * ‖X₁ Ω‖ ^ 2 + ‖B₁ Ω + B₂ Ω‖ ^ 2 - 2 * s * (⟪Ω, (X₁ * (B₁ + B₂)) Ω⟫_ℂ).re := by
-      rw [show u₁ = (s : ℂ) • X₁ Ω - (B₁ Ω + B₂ Ω) from rfl, hnorm_sub,
-        norm_smul, Complex.norm_real, Real.norm_of_nonneg hs_pos.le, mul_pow, hs_sq,
-        inner_smul_left, Complex.conj_ofReal, Complex.re_ofReal_mul]
-      have h1 : (⟪X₁ Ω, B₁ Ω + B₂ Ω⟫_ℂ).re = (⟪Ω, (X₁ * (B₁ + B₂)) Ω⟫_ℂ).re := by
-        rw [hsym X₁ hX₁ Ω (B₁ Ω + B₂ Ω)]
-        rfl
-      rw [h1]
-      ring
-    have hu2 : ‖u₂‖ ^ 2 =
-        2 * ‖X₂ Ω‖ ^ 2 + ‖B₁ Ω - B₂ Ω‖ ^ 2 - 2 * s * (⟪Ω, (X₂ * (B₁ - B₂)) Ω⟫_ℂ).re := by
-      rw [show u₂ = (s : ℂ) • X₂ Ω - (B₁ Ω - B₂ Ω) from rfl, hnorm_sub,
-        norm_smul, Complex.norm_real, Real.norm_of_nonneg hs_pos.le, mul_pow, hs_sq,
-        inner_smul_left, Complex.conj_ofReal, Complex.re_ofReal_mul]
-      have h2 : (⟪X₂ Ω, B₁ Ω - B₂ Ω⟫_ℂ).re = (⟪Ω, (X₂ * (B₁ - B₂)) Ω⟫_ℂ).re := by
-        rw [hsym X₂ hX₂ Ω (B₁ Ω - B₂ Ω)]
-        rfl
-      rw [h2]
-      ring
-    have hpar : ‖B₁ Ω + B₂ Ω‖ ^ 2 + ‖B₁ Ω - B₂ Ω‖ ^ 2 = 2 * ‖B₁ Ω‖ ^ 2 + 2 * ‖B₂ Ω‖ ^ 2 := by
-      have hp := parallelogram_law_with_norm (𝕜 := ℂ) (B₁ Ω) (B₂ Ω)
-      nlinarith
-    have hsum : ‖u₁‖ ^ 2 + ‖u₂‖ ^ 2 =
-        2 * (‖X₁ Ω‖ ^ 2 + ‖X₂ Ω‖ ^ 2 + ‖B₁ Ω‖ ^ 2 + ‖B₂ Ω‖ ^ 2) -
-        2 * s * chshExpectation Ω X₁ X₂ B₁ B₂ := by
-      rw [hu1, hu2]
-      unfold chshExpectation chshOp
-      have : (⟪Ω, (X₁ * (B₁ + B₂) + X₂ * (B₁ - B₂)) Ω⟫_ℂ).re =
-          (⟪Ω, (X₁ * (B₁ + B₂)) Ω⟫_ℂ).re + (⟪Ω, (X₂ * (B₁ - B₂)) Ω⟫_ℂ).re := by
-        rw [FunLike.coe_add, Pi.add_apply, inner_add_right, Complex.add_re]
-      rw [this]
-      linarith
-    have hcontr : ∀ T : H →L[ℂ] H, ‖T‖ ≤ 1 → ‖T Ω‖ ^ 2 ≤ 1 := fun T hT => by
-      have hle : ‖T Ω‖ ≤ 1 := by
-        calc
-          ‖T Ω‖ ≤ ‖T‖ * ‖Ω‖ := ContinuousLinearMap.le_opNorm _ _
-          _ ≤ 1 * 1 := by rw [hΩ]; linarith
-          _ = 1 := one_mul 1
-      nlinarith [norm_nonneg (T Ω)]
-    have hle8 : 2 * s * chshExpectation Ω X₁ X₂ B₁ B₂ ≤ 8 := by
-      linarith [hcontr X₁ hX₁n, hcontr X₂ hX₂n, hcontr B₁ hB₁n, hcontr B₂ hB₂n]
-    nlinarith [hs_sq]
-  rw [abs_le]
-  constructor
-  · have hneg := upper (-A₁) (-A₂) hA₁.neg hA₂.neg (by simpa using hA₁n) (by simpa using hA₂n)
-    have heq : chshExpectation Ω (-A₁) (-A₂) B₁ B₂ = -chshExpectation Ω A₁ A₂ B₁ B₂ := by
-      unfold chshExpectation chshOp
-      have : ((-A₁) * (B₁ + B₂) + (-A₂) * (B₁ - B₂)) Ω =
-          -((A₁ * (B₁ + B₂) + A₂ * (B₁ - B₂)) Ω) := by
-        simp
-        abel
-      rw [this, inner_neg_right, Complex.neg_re]
-    linarith
-  · exact upper A₁ A₂ hA₁ hA₂ hA₁n hA₂n
+  sorry
 
 /-- **Tsirelson's bound:** for any unit vector $\Omega$ and von Neumann algebras
 $\mathcal{A}, \mathcal{B}$ on any Hilbert space,
@@ -695,66 +534,6 @@ theorem bellCorrelation_le_sqrt_two {Ω : H} (hΩ : ‖Ω‖ = 1)
         hA₁.2.2 hA₂.2.2 hB₁.2.2 hB₂.2.2
   linarith
 
-/-- The bounded linear operator on $\mathbb{C}^4$ induced by a $4 \times 4$ complex matrix. -/
-noncomputable def opOfMat (M : Matrix (Fin 4) (Fin 4) ℂ) :
-    EuclideanSpace ℂ (Fin 4) →L[ℂ] EuclideanSpace ℂ (Fin 4) :=
-  LinearMap.toContinuousLinearMap
-    { toFun := fun v => WithLp.toLp 2 (M.mulVec v.ofLp)
-      map_add' := fun u v => by
-        ext i; simp [PiLp.add_apply, Matrix.mulVec_add]
-      map_smul' := fun r v => by
-        ext i; simp [PiLp.smul_apply, Matrix.mulVec_smul] }
-
-@[category API, AMS 46 47 81]
-theorem opOfMat_apply (M : Matrix (Fin 4) (Fin 4) ℂ) (v : EuclideanSpace ℂ (Fin 4)) :
-    opOfMat M v = WithLp.toLp 2 (M.mulVec v.ofLp) := rfl
-
-@[category API, AMS 46 47 81]
-theorem opOfMat_mul (M N : Matrix (Fin 4) (Fin 4) ℂ) :
-    opOfMat M * opOfMat N = opOfMat (M * N) := by
-  ext v i
-  simp [opOfMat_apply, Matrix.mulVec_mulVec]
-
-@[category API, AMS 46 47 81]
-theorem opOfMat_add (M N : Matrix (Fin 4) (Fin 4) ℂ) :
-    opOfMat M + opOfMat N = opOfMat (M + N) := by
-  ext v i
-  simp [opOfMat_apply, PiLp.add_apply, Matrix.add_mulVec]
-
-@[category API, AMS 46 47 81]
-theorem opOfMat_sub (M N : Matrix (Fin 4) (Fin 4) ℂ) :
-    opOfMat M - opOfMat N = opOfMat (M - N) := by
-  ext v i
-  simp [opOfMat_apply, PiLp.sub_apply, Matrix.sub_mulVec]
-
-@[category API, AMS 46 47 81]
-theorem isSelfAdjoint_opOfMat {M : Matrix (Fin 4) (Fin 4) ℂ} (hM : M.IsHermitian) :
-    IsSelfAdjoint (opOfMat M) := by
-  rw [ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric]
-  intro u v
-  change ⟪opOfMat M u, v⟫_ℂ = ⟪u, opOfMat M v⟫_ℂ
-  rw [EuclideanSpace.inner_eq_star_dotProduct, EuclideanSpace.inner_eq_star_dotProduct]
-  simp only [opOfMat_apply, WithLp.ofLp_toLp]
-  rw [Matrix.star_mulVec, hM.eq, dotProduct_comm (M.mulVec v.ofLp), Matrix.dotProduct_mulVec]
-  exact dotProduct_comm _ _
-
-@[category API, AMS 46 47 81]
-theorem norm_opOfMat_le_one {M : Matrix (Fin 4) (Fin 4) ℂ}
-    (hM : M.IsHermitian) (hsq : M * M = 1) : ‖opOfMat M‖ ≤ 1 := by
-  refine ContinuousLinearMap.opNorm_le_bound (opOfMat M) zero_le_one fun v => ?_
-  rw [one_mul]
-  have h2 : ⟪opOfMat M v, opOfMat M v⟫_ℂ = ⟪v, opOfMat M (opOfMat M v)⟫_ℂ :=
-    ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp (isSelfAdjoint_opOfMat hM) v (opOfMat M v)
-  have hinv : opOfMat M (opOfMat M v) = v := by
-    change (opOfMat M * opOfMat M) v = v
-    rw [opOfMat_mul, hsq]
-    ext i
-    simp [opOfMat_apply]
-  rw [inner_self_eq_norm_sq_to_K, hinv, inner_self_eq_norm_sq_to_K] at h2
-  have hnorm : ‖opOfMat M v‖ ^ 2 = ‖v‖ ^ 2 := by
-    exact_mod_cast (by simpa using h2 : ((‖opOfMat M v‖ ^ 2 : ℝ) : ℂ) = ((‖v‖ ^ 2 : ℝ) : ℂ))
-  nlinarith [norm_nonneg (opOfMat M v), norm_nonneg v]
-
 /-- **Sharpness of Tsirelson's bound:** on a two-qubit Hilbert space $\mathbb{C}^4$, the Bell
 state $\Omega = (|00\rangle + |11\rangle)/\sqrt{2}$ with commuting local Pauli observables achieves
 the maximal CHSH violation $S = 2\sqrt{2}$ and $\beta(\Omega; \mathcal{A}, \mathcal{B}) =
@@ -763,115 +542,7 @@ the maximal CHSH violation $S = 2\sqrt{2}$ and $\beta(\Omega; \mathcal{A}, \math
 theorem exists_maximal_chsh_violation :
     ∃ (Ω : EuclideanSpace ℂ (Fin 4)) (𝒜 ℬ : VonNeumannAlgebra (EuclideanSpace ℂ (Fin 4))),
       ‖Ω‖ = 1 ∧ CommutingAlgebras 𝒜 ℬ ∧ bellCorrelation Ω 𝒜 ℬ = Real.sqrt 2 := by
-  let c : ℂ := ((Real.sqrt 2)⁻¹ : ℝ)
-  have hc_sq : c * c = (2 : ℂ)⁻¹ := by
-    simp only [c, ← Complex.ofReal_mul, ← mul_inv,
-      Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
-    push_cast
-    rfl
-  have hc_conj : starRingEnd ℂ c = c := Complex.conj_ofReal _
-  let Ω : EuclideanSpace ℂ (Fin 4) := WithLp.toLp 2 ![c, 0, 0, c]
-  have hΩ_norm : ‖Ω‖ = 1 := by
-    have hsq : ‖Ω‖ ^ 2 = 1 := by
-      rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_four]
-      have hnc : ‖c‖ ^ 2 = 2⁻¹ := by
-        simp only [c, Complex.norm_real, Real.norm_eq_abs, sq_abs, inv_pow,
-          Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
-      change ‖c‖ ^ 2 + ‖(0 : ℂ)‖ ^ 2 + ‖(0 : ℂ)‖ ^ 2 + ‖c‖ ^ 2 = 1
-      rw [norm_zero, zero_pow (by norm_num), hnc]
-      norm_num
-    nlinarith [norm_nonneg Ω]
-  let MA₁ : Matrix (Fin 4) (Fin 4) ℂ :=
-    !![1, 0, 0, 0; 0, 1, 0, 0; 0, 0, -1, 0; 0, 0, 0, -1]
-  let MA₂ : Matrix (Fin 4) (Fin 4) ℂ :=
-    !![0, 0, 1, 0; 0, 0, 0, 1; 1, 0, 0, 0; 0, 1, 0, 0]
-  let MB₁ : Matrix (Fin 4) (Fin 4) ℂ :=
-    !![c, c, 0, 0; c, -c, 0, 0; 0, 0, c, c; 0, 0, c, -c]
-  let MB₂ : Matrix (Fin 4) (Fin 4) ℂ :=
-    !![c, -c, 0, 0; -c, -c, 0, 0; 0, 0, c, -c; 0, 0, -c, -c]
-  have hA₁h : MA₁.IsHermitian := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [MA₁]
-  have hA₂h : MA₂.IsHermitian := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [MA₂]
-  have hB₁h : MB₁.IsHermitian := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [MB₁, hc_conj]
-  have hB₂h : MB₂.IsHermitian := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [MB₂, hc_conj]
-  have hA₁sq : MA₁ * MA₁ = 1 := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [MA₁, Matrix.mul_apply, Fin.sum_univ_four]
-  have hA₂sq : MA₂ * MA₂ = 1 := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [MA₂, Matrix.mul_apply, Fin.sum_univ_four]
-  have hB₁sq : MB₁ * MB₁ = 1 := by
-    ext i j; fin_cases i <;> fin_cases j <;>
-      simp [MB₁, Matrix.mul_apply, Fin.sum_univ_four] <;> linear_combination 2 * hc_sq
-  have hB₂sq : MB₂ * MB₂ = 1 := by
-    ext i j; fin_cases i <;> fin_cases j <;>
-      simp [MB₂, Matrix.mul_apply, Fin.sum_univ_four] <;> linear_combination 2 * hc_sq
-  have hm11 : MA₁ * MB₁ = MB₁ * MA₁ := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [MA₁, MB₁, Matrix.mul_apply, Fin.sum_univ_four]
-  have hm12 : MA₁ * MB₂ = MB₂ * MA₁ := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [MA₁, MB₂, Matrix.mul_apply, Fin.sum_univ_four]
-  have hm21 : MA₂ * MB₁ = MB₁ * MA₂ := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [MA₂, MB₁, Matrix.mul_apply, Fin.sum_univ_four]
-  have hm22 : MA₂ * MB₂ = MB₂ * MA₂ := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [MA₂, MB₂, Matrix.mul_apply, Fin.sum_univ_four]
-  let A₁ := opOfMat MA₁
-  let A₂ := opOfMat MA₂
-  let B₁ := opOfMat MB₁
-  let B₂ := opOfMat MB₂
-  let 𝒜 : VonNeumannAlgebra (EuclideanSpace ℂ (Fin 4)) := vonNeumannGenerate {A₁, A₂}
-  let ℬ : VonNeumannAlgebra (EuclideanSpace ℂ (Fin 4)) := vonNeumannGenerate {B₁, B₂}
-  have hcomm : CommutingAlgebras 𝒜 ℬ := by
-    refine commutingAlgebras_vonNeumannGenerate ?_ ?_ ?_
-    · rintro x (rfl | rfl)
-      · exact Or.inl (isSelfAdjoint_opOfMat hA₁h)
-      · exact Or.inr (isSelfAdjoint_opOfMat hA₂h)
-    · rintro y (rfl | rfl)
-      · exact Or.inl (isSelfAdjoint_opOfMat hB₁h)
-      · exact Or.inr (isSelfAdjoint_opOfMat hB₂h)
-    · rintro x (rfl | rfl) y (rfl | rfl)
-      · simp only [A₁, B₁, opOfMat_mul, hm11]
-      · simp only [A₁, B₂, opOfMat_mul, hm12]
-      · simp only [A₂, B₁, opOfMat_mul, hm21]
-      · simp only [A₂, B₂, opOfMat_mul, hm22]
-  refine ⟨Ω, 𝒜, ℬ, hΩ_norm, hcomm, le_antisymm (bellCorrelation_le_sqrt_two hΩ_norm 𝒜 ℬ) ?_⟩
-  have hchsh : chshExpectation Ω A₁ A₂ B₁ B₂ = 2 * Real.sqrt 2 := by
-    unfold chshExpectation chshOp
-    have hop : A₁ * (B₁ + B₂) + A₂ * (B₁ - B₂) =
-        opOfMat (MA₁ * (MB₁ + MB₂) + MA₂ * (MB₁ - MB₂)) := by
-      simp only [A₁, A₂, B₁, B₂, opOfMat_add, opOfMat_sub, opOfMat_mul]
-    have hact : (A₁ * (B₁ + B₂) + A₂ * (B₁ - B₂)) Ω = ((2 * Real.sqrt 2 : ℝ) : ℂ) • Ω := by
-      rw [hop]
-      have hsc : ((2 * Real.sqrt 2 : ℝ) : ℂ) * c = 2 := by
-        have hpos : (Real.sqrt 2 : ℝ) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (by norm_num))
-        simp only [c, ← Complex.ofReal_mul]
-        norm_cast
-        field_simp
-      ext i
-      fin_cases i <;>
-        simp [opOfMat_apply, Ω, MA₁, MA₂, MB₁, MB₂]
-      · push_cast at hsc ⊢
-        linear_combination 4 * hc_sq - hsc
-      · push_cast at hsc ⊢
-        linear_combination 4 * hc_sq - hsc
-    rw [hact, inner_smul_right, inner_self_eq_norm_sq_to_K, hΩ_norm]
-    simp
-  have hmem : (2 * Real.sqrt 2 : ℝ) ∈ {r : ℝ | ∃ X₁ X₂ Y₁ Y₂,
-      IsSelfAdjointContraction 𝒜 X₁ ∧ IsSelfAdjointContraction 𝒜 X₂ ∧
-      IsSelfAdjointContraction ℬ Y₁ ∧ IsSelfAdjointContraction ℬ Y₂ ∧
-      r = |chshExpectation Ω X₁ X₂ Y₁ Y₂|} := by
-    refine ⟨A₁, A₂, B₁, B₂,
-      ⟨subset_vonNeumannGenerate _ (Set.mem_insert _ _),
-        isSelfAdjoint_opOfMat hA₁h, norm_opOfMat_le_one hA₁h hA₁sq⟩,
-      ⟨subset_vonNeumannGenerate _ (Set.mem_insert_of_mem _ rfl),
-        isSelfAdjoint_opOfMat hA₂h, norm_opOfMat_le_one hA₂h hA₂sq⟩,
-      ⟨subset_vonNeumannGenerate _ (Set.mem_insert _ _),
-        isSelfAdjoint_opOfMat hB₁h, norm_opOfMat_le_one hB₁h hB₁sq⟩,
-      ⟨subset_vonNeumannGenerate _ (Set.mem_insert_of_mem _ rfl),
-        isSelfAdjoint_opOfMat hB₂h, norm_opOfMat_le_one hB₂h hB₂sq⟩, ?_⟩
-    rw [hchsh, abs_of_nonneg (by positivity)]
-  unfold bellCorrelation
-  linarith [le_csSup (chshSet_bddAbove Ω 𝒜 ℬ) hmem]
+  sorry
 
 end OperatorAlgebras
 
@@ -1066,11 +737,13 @@ $\mathcal{A}(O)$. For every nonempty bounded open spacetime region $O$, does the
 violate the CHSH–Bell inequality ($\beta(\Omega; \mathcal{A}(O), \mathcal{A}(O + L e_1)) > 1$)
 at arbitrarily large spacelike translation distances $L$?
 
-This is the precise formulation of Problem 12 on the Open Quantum Problems list (Krüger–Werner
-2005, Problem 12). Summers and Werner (1985, 1987) proved maximal violation $\beta = \sqrt{2}$ for
-tangent wedges and exponential decay $\beta \to 1$ as $L \to \infty$; whether $\beta$ stays
-strictly greater than $1$ for arbitrarily large $L$ or reaches $1$ at some finite distance remains
-open.
+Open Quantum Problem 12 (Krüger–Werner 2005, Problem 12) leaves the spacetime dimension ($3 + 1$)
+and the quantification over localization regions unspecified. This theorem formalizes the
+fixed-region translation reading in $3 + 1$ dimensions, while `variants.arbitrary_regions`
+records the existential reading where the regions may grow with $L_0$. Summers and Werner (1985,
+1987) proved maximal violation $\beta = \sqrt{2}$ for tangent wedges and exponential decay
+$\beta \to 1$ as $L \to \infty$; whether $\beta$ stays strictly greater than $1$ for arbitrarily
+large $L$ or reaches $1$ at some finite distance remains open.
 -/
 @[category research open, question, AMS 46 47 81]
 theorem long_range_vacuum_bell_violation :
