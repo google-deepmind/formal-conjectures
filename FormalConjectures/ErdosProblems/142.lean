@@ -22,6 +22,14 @@ public import FormalConjecturesUtil
 
 *References:*
 - [erdosproblems.com/142](https://www.erdosproblems.com/142)
+- [BS20] T. F. Bloom and O. Sisask, *Breaking the logarithmic barrier in Roth's theorem on
+  arithmetic progressions*, [arXiv:2007.03528](https://arxiv.org/abs/2007.03528) (2020).
+- [KM23] Z. Kelley and R. Meka, *Strong bounds for 3-progressions*,
+  [arXiv:2302.05537](https://arxiv.org/abs/2302.05537) (2023).
+- [BS23] T. F. Bloom and O. Sisask, *An improvement to the Kelley-Meka bounds on three-term
+  arithmetic progressions*, [arXiv:2309.02353](https://arxiv.org/abs/2309.02353) (2023).
+- [Rag26] R. Raghavan, *Improved Bounds for 3-Progressions*,
+  [arXiv:2603.27045](https://arxiv.org/abs/2603.27045) (2026).
 - [OAI26] OpenAI, *Quasipolynomial Bounds for Arithmetic Progressions* (2026).
   [Quantitative bound](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/Progressions/Model.lean#L31-L38)
   and [theorem](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/Progressions/Results/Conclusions.lean#L35-L36).
@@ -74,7 +82,33 @@ theorem erdos_142.variants.isTheta (k : ℕ) :
   sorry
 
 
--- TODO(firsching): at known upper bounds for small k
+/--
+The $k = 3$ case of `erdos_142.variants.lower`: $r_3(N) = o(N / \log N)$ as $N \to \infty$
+(first proved by Bloom and Sisask [BS20] and sharpened to quasi-polynomial bounds in [KM23],
+[BS23], [Rag26]).
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000128&version=1"]
+theorem erdos_142.variants.lower_three :
+    (fun N : ℕ => (r 3 N : ℝ)) =o[atTop] (fun N : ℕ => (N : ℝ) / Real.log N) := by
+  sorry
+
+/--
+Quasi-polynomial upper bound with exponent $\gamma = 1/7$ for $3$-AP-free subsets of
+$\{1, \dots, N\}$ (strictly sharpening the $\gamma = 1/9$ bound of [BS23] over $\mathbb{Z}$
+within the [KM23]/[BS23] framework via iterative re-sifting inspired by [Rag26]):
+there exists $C > 0$ such that for all $N \ge 2$ with $r_3(N) > 0$,
+$\log N \le C (1 + \log((2N + 1) / r_3(N)))^7$
+(equivalently, $r_3(N) \ll N \exp(-c (\log N)^{1/7})$ for some $c > 0$).
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000128&version=1"]
+theorem erdos_142.variants.kelley_meka_seven :
+    ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ), 2 ≤ N → 0 < r 3 N →
+      Real.log N ≤ C * (1 + Real.log (((2 * N + 1 : ℕ) : ℝ) / r 3 N)) ^ 7 := by
+  sorry
+
+-- TODO(firsching): add known upper bounds for small k >= 4
 
 def erdos_142.variants.three.answer : ℕ → ℝ := sorry
 
