@@ -158,7 +158,8 @@ theorem erdos_132.variants.four_points :
 Erdős and Fishburn [ErFi95] proved that there are at least two distances occurring at least
 once but between at most $n$ pairs of points, for $n = 5$ and $n = 6$.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-22-000019"]
 theorem erdos_132.variants.erdos_fishburn (P : Finset ℝ²)
     (hP : P.card = 5 ∨ P.card = 6) :
     2 ≤ (lowMultiplicityDistances P).ncard := by
