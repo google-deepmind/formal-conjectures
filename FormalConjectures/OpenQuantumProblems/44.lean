@@ -47,9 +47,11 @@ $\mathrm{QMA}(2) \subseteq \mathrm{PSPACE}$).
 ## Known partial results
 
 - **Strong NP-hardness for inverse-polynomial $\varepsilon$:** Gurvits [Gu03] proved NP-hardness
-  for inverse-exponential $\varepsilon$, and Gharibian [Gh10] strengthened this to strong
-  NP-hardness for $\varepsilon = 1 / \operatorname{poly}(d)$ (in Euclidean norm, hence also in trace
-  distance). We state this as `separability_poly_time.variants.strong_np_hard`.
+  under polynomial-time Turing reductions for inverse-exponential $\varepsilon$, and Gharibian
+  [Gh10] strengthened this to strong NP-hardness (again under polynomial-time Turing reductions,
+  via Liu's `WOPT ≤_T WMEM` reduction; many-one NP-hardness remains open [Io07, Gh10]) for
+  $\varepsilon = 1 / \operatorname{poly}(d)$ (in Euclidean norm, hence also in trace distance). We
+  state this as `separability_poly_time.variants.strong_np_hard`.
 - **Quasipolynomial-time algorithm in Frobenius and LOCC norms:** Brandão, Christandl and Yard
   [BCY11] gave a quasipolynomial-time ($\exp(O(\varepsilon^{-2} \log^2 d))$) algorithm for the
   $\varepsilon$-weak membership problem when distance is measured in the Frobenius (Euclidean) norm
@@ -200,12 +202,64 @@ every YES instance and `false` on every NO instance. -/
 def PromiseProblem.Solves {α : Type*} (P : PromiseProblem α) (f : α → Bool) : Prop :=
   (∀ x ∈ P.yes, f x = true) ∧ (∀ x ∈ P.no, f x = false)
 
-/-- A promise problem `P` is NP-hard (under polynomial-time Karp reductions) if every language in
-`NP` admits a polynomial-time reduction mapping YES instances into `P.yes` and NO instances into
-`P.no`. -/
-def PromiseProblem.IsNPHard {α : Type} [BitstringEncoding α] (P : PromiseProblem α) : Prop :=
-  ∀ L ∈ NP, ∃ r : List Bool → α, IsPolyTime r ∧
-    (∀ x, L x = true → r x ∈ P.yes) ∧ (∀ x, L x = false → r x ∈ P.no)
+/-- One step of a deterministic adaptive oracle machine querying a Boolean oracle over `α`:
+either submit a query `q : α` or halt with Boolean output `b : Bool`. -/
+inductive OracleStep (α : Type) where
+  | query (q : α)
+  | halt (b : Bool)
+
+instance {α : Type} [BitstringEncoding α] : BitstringEncoding (OracleStep α) :=
+  BitstringEncoding.ofLeftInverse
+    (fun s => match s with | .query q => ([q], false) | .halt b => ([], b))
+    (fun p => match p with
+      | ([q], false) => some (.query q)
+      | ([], b) => some (.halt b)
+      | _ => none)
+    (fun s => by cases s <;> rfl)
+
+/-- A deterministic adaptive oracle machine querying a Boolean oracle over `α`. Given the original
+input `x : List Bool` and the list `answers : List Bool` of oracle responses received so far,
+`step (x, answers)` computes either the next query `OracleStep.query q` or the final Boolean
+decision `OracleStep.halt b`. Execution performs at most `queryBound.eval x.length` adaptive
+queries, halting with `false` if the bound is exceeded. -/
+structure PolyTimeOracleMachine (α : Type) where
+  /-- Polynomial upper bound on the number of adaptive oracle queries. -/
+  queryBound : Polynomial ℕ
+  /-- Step function mapping `(input, oracleAnswersSoFar)` to the next query or halting output. -/
+  step : (List Bool × List Bool) → OracleStep α
+
+/-- Execute `M` with oracle `O : α → Bool` on input `x` for at most `rem` remaining queries,
+given oracle answers `answers` received so far. -/
+def PolyTimeOracleMachine.runAux {α : Type} (M : PolyTimeOracleMachine α) (O : α → Bool)
+    (x : List Bool) : ℕ → List Bool → Bool
+  | 0, answers =>
+    match M.step (x, answers) with
+    | .halt b => b
+    | .query _ => false
+  | rem + 1, answers =>
+    match M.step (x, answers) with
+    | .halt b => b
+    | .query q => M.runAux O x rem (answers ++ [O q])
+
+/-- Output of oracle machine `M` on input `x` with oracle `O : α → Bool`. -/
+def PolyTimeOracleMachine.eval {α : Type} (M : PolyTimeOracleMachine α) (O : α → Bool)
+    (x : List Bool) : Bool :=
+  M.runAux O x (M.queryBound.eval x.length) []
+
+/-- A decision problem `L` is polynomial-time Turing (Cook) reducible to a promise problem `P` if
+there is a deterministic polynomial-time adaptive oracle machine `M` that decides `L` whenever
+given access to any total solver `O` for `P` (whose outputs outside `P.yes ∪ P.no` are arbitrary).
+-/
+def PolyTimeTuringReducible {α : Type} [BitstringEncoding α]
+    (L : DecisionProblem) (P : PromiseProblem α) : Prop :=
+  ∃ M : PolyTimeOracleMachine α, IsPolyTime M.step ∧
+    ∀ O : α → Bool, P.Solves O → ∀ x : List Bool, M.eval O x = L x
+
+/-- A promise problem `P` is NP-hard under polynomial-time Turing (Cook) reductions if every
+language in `NP` is polynomial-time Turing reducible to `P`. -/
+def PromiseProblem.IsTuringNPHard {α : Type} [BitstringEncoding α]
+    (P : PromiseProblem α) : Prop :=
+  ∀ L ∈ NP, PolyTimeTuringReducible L P
 
 /-- A function is computable in *quasipolynomial time* if there is a deterministic Turing machine
 computing it in time at most $c (n + 2)^{c (\lfloor \log_2 (n + 2) \rfloor + 1)^k}$ on inputs of
@@ -502,6 +556,42 @@ theorem traceWeakSepProblem_mono {ε₁ ε₂ : ℝ} (h₁ : 0 < ε₁) (h₂ : 
     (traceWeakSepProblem ε₂ h₂).Solves f :=
   ⟨hf.1, fun x hx => hf.2 x ⟨hx.1, le_trans hle hx.2⟩⟩
 
+/-- Monotonicity of Turing NP-hardness in $\varepsilon$: if the $\varepsilon_2$-weak membership
+problem is Turing NP-hard and $\varepsilon_1 \le \varepsilon_2$, then so is the
+$\varepsilon_1$-weak membership problem. -/
+@[category API, AMS 68 81]
+theorem traceWeakSepProblem_isTuringNPHard_mono {ε₁ ε₂ : ℝ} (h₁ : 0 < ε₁) (h₂ : 0 < ε₂)
+    (hle : ε₁ ≤ ε₂) (h : (traceWeakSepProblem ε₂ h₂).IsTuringNPHard) :
+    (traceWeakSepProblem ε₁ h₁).IsTuringNPHard := by
+  intro L hL
+  obtain ⟨M, hM, hrun⟩ := h L hL
+  exact ⟨M, hM, fun O hO => hrun O (traceWeakSepProblem_mono h₁ h₂ hle hO)⟩
+
+/-- Sanity test: a 1-query oracle machine querying `r x` and returning the oracle's answer
+evaluates to `O (r x)` (capturing Karp reductions as a special case). -/
+@[category test, AMS 68]
+theorem oracleMachine_single_query {α : Type} (r : List Bool → α) (O : α → Bool)
+    (x : List Bool) :
+    (PolyTimeOracleMachine.mk 1 fun p =>
+      match p.2 with
+      | [] => .query (r p.1)
+      | b :: _ => .halt b).eval O x = O (r x) := by
+  simp [PolyTimeOracleMachine.eval, PolyTimeOracleMachine.runAux]
+
+/-- Sanity test: a 2-query adaptive oracle machine whose second query depends on the first
+oracle answer evaluates to `if O (q₁ x) then O (q₂ x) else false`. -/
+@[category test, AMS 68]
+theorem oracleMachine_adaptive_two_queries {α : Type} (q₁ q₂ : List Bool → α) (O : α → Bool)
+    (x : List Bool) :
+    (PolyTimeOracleMachine.mk 2 fun p =>
+      match p.2 with
+      | [] => .query (q₁ p.1)
+      | [true] => .query (q₂ p.1)
+      | [false] => .halt false
+      | _ :: b :: _ => .halt b).eval O x =
+      if O (q₁ x) then O (q₂ x) else false := by
+  cases h : O (q₁ x) <;> simp [PolyTimeOracleMachine.eval, PolyTimeOracleMachine.runAux, h]
+
 /-- Sanity test: the trivial $1 \times 1$ state with $\varepsilon = 1/2$ is a YES instance of
 `generalTraceWeakSepProblem`. -/
 @[category test, AMS 15 81]
@@ -538,32 +628,36 @@ theorem separability_quasipoly_time :
 /--
 **Open Quantum Problem 44 (NP-hardness for constant accuracy).**
 Does there exist a constant $\varepsilon > 0$ for which the $\varepsilon$-weak membership problem
-for $\operatorname{Sep}(d, d)$ in trace distance is NP-hard?
+for $\operatorname{Sep}(d, d)$ in trace distance is NP-hard under polynomial-time Turing (Cook)
+reductions?
 -/
 @[category research open, question, AMS 52 68 81 94]
 theorem separability_np_hard_const :
-    ∃ (ε : ℝ) (hε : 0 < ε), (traceWeakSepProblem ε hε).IsNPHard := by
+    ∃ (ε : ℝ) (hε : 0 < ε), (traceWeakSepProblem ε hε).IsTuringNPHard := by
   sorry
 
 /--
 **NP-hardness of general weak separability (Gurvits [Gu03], Gharibian [Gh10]).**
 When the accuracy parameter $\varepsilon > 0$ is given as part of the input, the $\varepsilon$-weak
-membership problem for $\operatorname{Sep}(d, d)$ in trace distance is NP-hard.
+membership problem for $\operatorname{Sep}(d, d)$ in trace distance is NP-hard under
+polynomial-time Turing (Cook) reductions. (Many-one / Karp NP-hardness remains open [Io07, Gh10].)
 -/
 @[category research solved, AMS 52 68 81 94]
 theorem separability_poly_time.variants.general_np_hard :
-    generalTraceWeakSepProblem.IsNPHard := by
+    generalTraceWeakSepProblem.IsTuringNPHard := by
   sorry
 
 /--
 **Strong NP-hardness of weak separability (Gurvits [Gu03], Gharibian [Gh10]).**
 There exists a strictly positive polynomial $p \in \mathbb{N}[X]$ such that the
-$1 / p(d)$-weak membership problem for $\operatorname{Sep}(d, d)$ in trace distance is NP-hard.
+$1 / p(d)$-weak membership problem for $\operatorname{Sep}(d, d)$ in trace distance is NP-hard
+under polynomial-time Turing (Cook) reductions (established in [Gh10] via Liu's reduction
+`WOPT ≤_T WMEM`).
 -/
 @[category research solved, AMS 52 68 81 94]
 theorem separability_poly_time.variants.strong_np_hard :
     ∃ (p : Polynomial ℕ) (hp : ∀ d, 0 < p.eval d),
-      (invPolyTraceWeakSepProblem p hp).IsNPHard := by
+      (invPolyTraceWeakSepProblem p hp).IsTuringNPHard := by
   sorry
 
 /--
