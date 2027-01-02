@@ -53,8 +53,8 @@ def IsVertexColouringWeighting (G : SimpleGraph V) [DecidableRel G.Adj] (w : Sym
 
 /-- `G` has **no isolated edge**: no edge has both endpoints of degree `1` (equivalently, no
 connected component is a single edge). -/
-def NoIsolatedEdge (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
-  ∀ u v, G.Adj u v → 2 ≤ G.degree u ∨ 2 ≤ G.degree v
+abbrev NoIsolatedEdge (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
+  G.NoIsolatedEdge
 
 /--
 **The 1-2-3 conjecture (Karoński–Łuczak–Thomason 2004), proved by Keusch (2024).**
