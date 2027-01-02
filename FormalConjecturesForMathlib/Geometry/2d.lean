@@ -94,6 +94,29 @@ theorem HasEmptyConvexNGon.hasConvexNGon {n : ℕ} {P : Set ℝ²}
   obtain ⟨S, hcard, hsub, hconv, _⟩ := h
   exact ⟨S, hcard, hsub, hconv⟩
 
+/-- `ConvexEmptyIn S P` means that `S` is the vertex set of an empty convex polygon
+(a "hole") of `P`: `S` is in convex position and no point of `P` lies in the interior
+of its convex hull. This is the predicate inside `HasEmptyConvexNGon`, exposed so that
+holes can be counted (`numKHoles`). -/
+def ConvexEmptyIn (S P : Set ℝ²) : Prop :=
+  ConvexIndep S ∧ ∀ p ∈ P, p ∉ interior (convexHull ℝ S)
+
+theorem hasEmptyConvexNGon_iff {n : ℕ} {P : Set ℝ²} :
+    HasEmptyConvexNGon n P ↔ ∃ S : Finset ℝ², S.card = n ∧ ↑S ⊆ P ∧ ConvexEmptyIn ↑S P :=
+  Iff.rfl
+
+open Classical in
+/-- The number of `k`-holes of a finite point set `P`: the number of `k`-element
+subsets of `P` that are in convex position and empty in `P`. Written `h_k` for a
+fixed set; the extremal quantity `h_k(n)` is `minKHoles` below. -/
+noncomputable def numKHoles (k : ℕ) (P : Finset ℝ²) : ℕ :=
+  ((P.powersetCard k).filter (fun S : Finset ℝ² => ConvexEmptyIn ↑S ↑P)).card
+
+/-- `minKHoles k n` is the classical function `h_k(n)`: the minimum number of
+`k`-holes over all sets of `n` points in the plane with no three on a line. -/
+noncomputable def minKHoles (k n : ℕ) : ℕ :=
+  sInf {m | ∃ P : Finset ℝ², P.card = n ∧ NonTrilinear (P : Set ℝ²) ∧ numKHoles k P = m}
+
 /-- The statement that a sequence of points form a counter-clockwise convex polygon. -/
 def IsCcwConvexPolygon (p : Fin n → P) : Prop :=
   ∀ ⦃i j k⦄, i < j → j < k → (∡ (p i) (p j) (p k)).sign = 1
