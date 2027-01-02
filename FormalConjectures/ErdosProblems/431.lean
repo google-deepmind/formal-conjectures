@@ -64,7 +64,7 @@ theorem erdos_431_of_eventually_prime (h : type_of% erdos_431.variants.eventuall
   rintro ⟨A, B, hA, hB, hAB⟩
   rw [Nat.cofinite_eq_atTop] at hAB
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp hAB
-  exact h A B hA hB ⟨N, fun n hn => Iff.of_eq (hN n hn)⟩
+  exact h A B hA hB ⟨N, hN⟩
 
 set_option linter.style.formal_proof_palomar false in
 /-- Ostmann's inverse Goldbach conjecture: if $A$ and $B$ each have at least two elements, then
