@@ -85,8 +85,13 @@ theorem erdos_1044.variants.infimum_eq_two :
 /--
 Tang also suggests that, if the degree $n$ is fixed, then the infimum over all such $f$ of
 degree $n$ is attained by $f_n(z)=z^n-1$.
+
+Sepehr Karimi directed the work. OpenAI Codex developed the argument and formalized the proof
+for every positive degree in Lean. See
+[PALOMAR-2027-01-02-000028](https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-02-000028).
 -/
-@[category research open, AMS 30]
+@[category research solved, AMS 30, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-02-000028"]
 theorem erdos_1044.variants.fixed_degree (n : ℕ) (hn : 0 < n) :
     IsLeast {L : ℝ≥0∞ | ∃ f : ℂ[X], IsAdmissible f ∧ f.natDegree = n ∧ maxBoundaryLength f = L}
       (maxBoundaryLength (X ^ n - 1)) := by
