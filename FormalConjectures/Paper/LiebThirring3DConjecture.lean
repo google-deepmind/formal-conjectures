@@ -114,6 +114,28 @@ theorem lieb_thirring_3d_zero
     simp [hdens, Real.zero_rpow (by norm_num : ((5 : ℝ) / 3) ≠ 0)]
   simp [hpow, hkin]
 
+/-- A normalized bump function satisfies the hypotheses of the conjecture for `N = 1`. This needs
+`ContDiff ℝ ∞`: only the zero function is both analytic and compactly supported. -/
+@[category test, AMS 35]
+theorem exists_smooth_compactSupport_isL2Orthonormal :
+    ∃ ψ : Fin 1 → EuclideanSpace ℝ (Fin 3) → ℂ,
+      (∀ i, ContDiff ℝ ∞ (ψ i) ∧ HasCompactSupport (ψ i)) ∧ IsL2Orthonormal ψ := by
+  let f : ContDiffBump (0 : EuclideanSpace ℝ (Fin 3)) := ⟨1, 2, one_pos, one_lt_two⟩
+  have hf : Continuous fun x ↦ f x ^ 2 := f.continuous.pow 2
+  have hI : 0 < ∫ x, f x ^ 2 := by
+    refine hf.integral_pos_of_hasCompactSupport_nonneg_ne_zero
+      (f.hasCompactSupport.comp_left (g := (· ^ 2)) (by simp)) (fun x ↦ sq_nonneg _) (x := 0) ?_
+    simp [f.one_of_mem_closedBall (Metric.mem_closedBall_self f.rIn_pos.le)]
+  refine ⟨fun _ x ↦ ((√(∫ x, f x ^ 2))⁻¹ * f x : ℝ), fun _ ↦ ⟨?_, ?_⟩, fun i j ↦ ?_⟩
+  · exact Complex.ofRealCLM.contDiff.comp (contDiff_const.mul f.contDiff)
+  · exact f.hasCompactSupport.comp_left (g := fun y ↦ (((√(∫ x, f x ^ 2))⁻¹ * y : ℝ) : ℂ)) (by simp)
+  · simp only [Subsingleton.elim i j, ite_true, Complex.star_def, Complex.conj_ofReal,
+      ← Complex.ofReal_mul, integral_complex_ofReal]
+    rw [show (fun x ↦ (√(∫ x, f x ^ 2))⁻¹ * f x * ((√(∫ x, f x ^ 2))⁻¹ * f x)) =
+        fun x ↦ (∫ x, f x ^ 2)⁻¹ * f x ^ 2 by
+      ext x; rw [mul_mul_mul_comm, ← mul_inv, Real.mul_self_sqrt hI.le, ← sq]]
+    rw [integral_const_mul, inv_mul_cancel₀ hI.ne', Complex.ofReal_one]
+
 /-- The kinetic constant is dual to $L_{1,3}^{\mathrm{cl}} = 1/(15\pi^2)$. -/
 @[category test, AMS 35]
 theorem dual_constant_identity :
@@ -133,7 +155,7 @@ $K_3^{\mathrm{cl}} \int \rho^{5/3} \le T(\psi)$.
 @[category research open, AMS 35]
 theorem lieb_thirring_3d_conjecture :
     ∀ (N : ℕ) (ψ : Fin N → EuclideanSpace ℝ (Fin 3) → ℂ),
-      (∀ i, ContDiff ℝ ⊤ (ψ i) ∧ HasCompactSupport (ψ i)) →
+      (∀ i, ContDiff ℝ ∞ (ψ i) ∧ HasCompactSupport (ψ i)) →
         IsL2Orthonormal ψ →
           thomasFermiConstant3D * ∫ x, totalDensity ψ x ^ ((5 : ℝ) / 3) ≤
             kineticEnergy ψ := by
