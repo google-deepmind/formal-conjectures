@@ -40,13 +40,6 @@ namespace AlspachConjecture
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
-open Classical in
-/-- A multiset of cycles `C` is a **cycle decomposition** of `G` if every edge of `G` lies on
-exactly one of the cycles. -/
-def IsCycleDecomposition (G : SimpleGraph V) [DecidableRel G.Adj] (C : Multiset (Cycle G)) :
-    Prop :=
-  ∀ e ∈ G.edgeFinset, (C.filter fun c => e ∈ c.edges).card = 1
-
 /-- The multiset of cycle lengths of a family of cycles. -/
 def lengths {G : SimpleGraph V} (C : Multiset (Cycle G)) : Multiset ℕ :=
   C.map SimpleGraph.Cycle.length
@@ -98,12 +91,6 @@ theorem alspach_conjecture.variants.long_cycles (n : ℕ) (hn : Odd n) (m : Mult
       IsCycleDecomposition (completeGraph (Fin n)) C ∧ lengths C = m := by
   sorry
 
-/-- The empty family decomposes an edgeless graph. -/
-@[category API, AMS 5]
-lemma isCycleDecomposition_zero {G : SimpleGraph V} [DecidableRel G.Adj]
-    (h : G.edgeFinset = ∅) : IsCycleDecomposition G 0 :=
-  fun e he => by simp [h] at he
-
 /--
 **The case $n = 1$.**
 
@@ -121,7 +108,7 @@ theorem alspach_conjecture.variants.one (m : Multiset ℕ) (hm : ∀ x ∈ m, 3 
     have := hm x hx
     omega
   subst hm0
-  refine ⟨0, isCycleDecomposition_zero ?_, Multiset.map_zero _⟩
+  refine ⟨0, SimpleGraph.isCycleDecomposition_zero ?_, Multiset.map_zero _⟩
   decide
 
 /-- The triangle `0 → 1 → 2 → 0` as a cycle of `K₃`. -/
