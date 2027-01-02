@@ -17,6 +17,7 @@ module
 
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
+public import Mathlib.Combinatorics.SimpleGraph.Diam
 public import Mathlib.Combinatorics.SimpleGraph.Metric
 public import Mathlib.Tactic.IntervalCases
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity
@@ -117,6 +118,38 @@ theorem path_le_of_not_exists_inducedPath_succ (G : SimpleGraph α) (k : ℕ)
   · intro i j
     simpa only [e] using
       hl.2 ⟨i.val, lt_of_lt_of_le i.isLt hprefix⟩ ⟨j.val, lt_of_lt_of_le j.isLt hprefix⟩
+
+/-- A shortest walk to a vertex at distance equal to the radius gives an induced path
+with one more vertex than the radius. -/
+theorem radius_succ_le_path (G : SimpleGraph α) (h : G.Connected) :
+    G.radius.toNat + 1 ≤ path G := by
+  have : Nonempty α := h.nonempty
+  obtain ⟨u, v, hr⟩ := G.exists_edist_eq_radius_of_finite
+  obtain ⟨p, hpath, hp⟩ := h.exists_path_of_dist u v
+  have dist_getVert (k : ℕ) (hk : k ≤ p.length) : G.dist u (p.getVert k) = k := by
+    simpa only [Walk.take_length, inf_eq_left.mpr hk] using
+      (length_eq_dist_of_subwalk hp (p.isSubwalk_take k)).symm
+  have induced : G.isInducedPath p.support := by
+    refine ⟨hpath.support_nodup, ?_⟩
+    intro i j
+    have hi : i.val ≤ p.length := by simpa only [Walk.length_support, Nat.lt_succ_iff] using i.isLt
+    have hj : j.val ≤ p.length := by simpa only [Walk.length_support, Nat.lt_succ_iff] using j.isLt
+    change G.Adj p.support[i.val] p.support[j.val] ↔ _
+    rw [p.support_getElem_eq_getVert, p.support_getElem_eq_getVert]
+    constructor
+    · intro he
+      have hne : i.val ≠ j.val := fun hij ↦ he.ne (congrArg p.getVert hij)
+      have hd := he.diff_dist_adj (u := u)
+      rw [dist_getVert _ hi, dist_getVert _ hj] at hd
+      omega
+    · rintro (he | he)
+      · rw [← he]
+        exact p.adj_getVert_succ (by omega)
+      · rw [← he]
+        exact (p.adj_getVert_succ (by omega)).symm
+  rw [← hr]
+  change G.dist u v + 1 ≤ path G
+  simpa only [Walk.length_support, hp] using length_le_path_of_isInducedPath G p.support induced
 
 /-- Auxiliary quantity `ecc` used in conjecture 34. -/
 noncomputable def ecc (G : SimpleGraph α) (S : Set α) : ℕ :=
