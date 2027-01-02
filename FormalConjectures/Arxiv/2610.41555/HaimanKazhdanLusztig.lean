@@ -18,52 +18,75 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# Kazhdan–Lusztig Conjecture
+# Haiman's Conjecture and the Kazhdan–Lusztig Conjecture
 
-Let $\mathfrak{g}$ be a finite-dimensional complex semisimple Lie algebra with Cartan subalgebra
-$\mathfrak{h}$, root system $\Phi$, base $\Delta$, and Weyl group $W$. To any Coxeter system
-$(W, S)$ one associates the Iwahori–Hecke algebra $\mathcal{H}(W)$ over $\mathbb{Z}[q, q^{-1}]$,
-the Bruhat partial order $\le$ on $W$, the $R$-polynomials $R_{x, y}(q) \in \mathbb{Z}[q]$, and
-the Kazhdan–Lusztig polynomials $P_{y, w}(q) \in \mathbb{Z}[q]$ (Kazhdan and Lusztig, 1979).
+To any Coxeter system $(W, S)$ one associates the Iwahori–Hecke algebra $\mathcal{H}(W)$ over
+$\mathbb{Z}[q, q^{-1}]$, the Bruhat partial order $\le$ on $W$, the $R$-polynomials
+$R_{x, y}(q) \in \mathbb{Z}[q]$, the Kazhdan–Lusztig polynomials $P_{y, w}(q) \in \mathbb{Z}[q]$,
+and the rescaled Kazhdan–Lusztig basis elements
+$K_w = q^{\ell(w)/2} C'_w = \sum_{x \le w} P_{x, w}(q) T_x \in \mathcal{H}(W)$
+(Kazhdan and Lusztig, 1979).
 
-For each $w \in W$, let $w \cdot 0 = w(\rho) - \rho \in \mathfrak{h}^*$ denote the dot action of
-$W$ on the zero weight, where $\rho = \frac{1}{2} \sum_{\alpha \in \Phi^+} \alpha$ is the half-sum
-of the positive roots. Let $M(w \cdot 0)$ be the Verma module of highest weight $w \cdot 0$ and
-$L(w \cdot 0)$ its unique simple quotient in the principal block of the BGG category $\mathcal{O}$.
+## Haiman's Conjecture (open)
 
-The Kazhdan–Lusztig conjecture asserts that for all $w', w \in W$, the Jordan–Hölder composition
-multiplicity of $L(w \cdot 0)$ in $M(w' \cdot 0)$ equals the evaluation of the Kazhdan–Lusztig
-polynomial $P_{w', w}(q)$ at $q = 1$:
-$$[M(w' \cdot 0) : L(w \cdot 0)] = P_{w', w}(1).$$
-Equivalently, via the longest element $w_0 \in W$ (where $w_0 \cdot 0 = -2\rho$ and
-$P_{w_0 x w_0, w_0 y w_0} = P_{x, y}$), the formal character of $L(w \cdot (-2\rho))$ is
-$\sum_{y \le w} (-1)^{\ell(w) - \ell(y)} P_{y, w}(1) \operatorname{ch} M(y \cdot (-2\rho))$.
+For the symmetric group $S_n$ with Hecke algebra $\mathcal{H}_n = \mathcal{H}(S_n)$, the
+monomial characters $\phi^\lambda_q$ ($\lambda \vdash n$) are the $\mathbb{Z}[q, q^{-1}]$-linear
+traces on $\mathcal{H}_n$ corresponding under the Frobenius characteristic to the monomial
+symmetric functions $m_\lambda$; equivalently, $\phi^\lambda_q$ is uniquely characterized among
+traces on $\mathcal{H}_n$ by its values
+$\phi^\lambda_q(K_{w_0(\mu)}) = \delta_{\lambda, \mu} \sum_{v \in S_\mu} q^{\ell(v)}$ on the
+parabolic Kazhdan–Lusztig sums of Young subgroups $S_\mu \le S_n$.
 
-The conjecture was proved independently in 1981 by Beilinson and Bernstein (using $D$-module
-localization on the flag variety) and by Brylinski and Kashiwara (using perverse sheaves and
-intersection cohomology).
+**Haiman's conjecture** (Haiman 1993, Conjecture 2.1; McNulty `arXiv:2610.41555`, Conjecture 1.1)
+asserts that for every partition $\lambda \vdash n$ and every permutation $w \in S_n$, the
+Laurent polynomial
+$$c_{\lambda, w}(q) = \phi^\lambda_q(K_w) = \sum_{v \le w} P_{v, w}(q) \phi^\lambda_q(T_v)$$
+is a polynomial in $q$ with non-negative integer coefficients that are symmetric and unimodal
+about $q^{\ell(w)/2}$. At $q = 1$ (Conjecture 1.2 of `arXiv:2610.41555`), this specializes to
+$c_{\lambda, w}(1) = \sum_{v \le w} P_{v, w}(1) \phi^\lambda(v) \ge 0$, meaning that every
+monomial immanant is a non-negative integer combination of Kazhdan–Lusztig immanants (implying
+Stembridge's monomial immanant conjecture on totally non-negative matrices). Haiman verified the
+conjecture for $n \le 7$; McNulty (2026) verified it for $n \le 10$ and proved it for all hook
+shapes $\lambda = (a, 1^{n-a})$, leaving the general conjecture open.
+
+## Kazhdan–Lusztig Conjecture (solved)
+
+Alongside Haiman's open conjecture, this file formalizes the foundational **Kazhdan–Lusztig
+conjecture** built on the same Bruhat order and `klPoly` definitions. Let $\mathfrak{g}$ be a
+finite-dimensional complex semisimple Lie algebra with Cartan subalgebra $\mathfrak{h}$, root
+system $\Phi$, base $\Delta$, and Weyl group $W$. For $w \in W$, let
+$w \cdot 0 = w(\rho) - \rho \in \mathfrak{h}^*$ denote the dot action, $M(w \cdot 0)$ the Verma
+module, and $L(w \cdot 0)$ its unique simple quotient in BGG category $\mathcal{O}$. The
+Kazhdan–Lusztig conjecture asserts that $[M(w' \cdot 0) : L(w \cdot 0)] = P_{w', w}(1)$ for all
+$w', w \in W$, proved independently in 1981 by Beilinson–Bernstein and Brylinski–Kashiwara.
 
 *References:*
-- [Wikipedia](https://en.wikipedia.org/wiki/Kazhdan%E2%80%93Lusztig_polynomial)
-  (*Kazhdan–Lusztig polynomial*).
+- M. Haiman, *Hecke algebra characters and immanant conjectures*,
+  J. Amer. Math. Soc. **6** (1993), 569–595 (Conjecture 2.1).
+- K. McNulty, *Haiman's conjecture for $n \le 10$: Kazhdan–Lusztig positivity of monomial
+  immanants*, [arXiv:2610.41555](https://arxiv.org/abs/2610.41555) (Conjectures 1.1 and 1.2).
+- K. McNulty, *A proof of Haiman's conjecture for hook shapes*,
+  [arXiv:2612.11330](https://arxiv.org/abs/2612.11330) (Conjecture 1.1).
 - D. Kazhdan and G. Lusztig, *Representations of Coxeter groups and Hecke algebras*,
   Invent. Math. **53** (1979), 165–184. https://doi.org/10.1007/BF01390031
 - A. Beilinson and J. Bernstein, *Localisation de $\mathfrak{g}$-modules*,
   C. R. Acad. Sci. Paris Sér. I Math. **292** (1981), 15–18.
 - J.-L. Brylinski and M. Kashiwara, *Kazhdan–Lusztig conjecture and holonomic systems*,
-  Invent. Math. **64** (1981), 387–410. https://doi.org/10.1007/BF01389132
+  Invent. Math. **64** (1981), 387–410. https://doi.org/10.1007/BF01389272
 - J. E. Humphreys, *Representations of Semisimple Lie Algebras in the BGG Category $\mathcal{O}$*,
   Graduate Studies in Mathematics **94**, AMS (2008), Chapter 8.
+- [Wikipedia](https://en.wikipedia.org/wiki/Kazhdan%E2%80%93Lusztig_polynomial)
+  (*Kazhdan–Lusztig polynomial*).
 - Y. Sun, *The Kazhdan–Lusztig Conjecture* (notes). https://yisun.io/notes/klconj.pdf
 -/
 
 @[expose] public section
 
-namespace KazhdanLusztigConjecture
+namespace Arxiv.«2610.41555»
 
 open Polynomial LaurentPolynomial
 
-/-! ### Bruhat order on a Coxeter system -/
+/- ### Bruhat order on a Coxeter system -/
 
 section Bruhat
 
@@ -142,7 +165,7 @@ theorem bruhatLT_one_simple (i : B) : BruhatLT cs 1 (cs.simple i) :=
 
 end Bruhat
 
-/-! ### Iwahori–Hecke algebra -/
+/- ### Iwahori–Hecke algebra -/
 
 section HeckeAlgebra
 
@@ -204,7 +227,7 @@ theorem heckeGen_mul_inv (M : CoxeterMatrix B) (i : B) :
 
 end HeckeAlgebra
 
-/-! ### Kazhdan–Lusztig $R$-polynomials and $P$-polynomials -/
+/- ### Kazhdan–Lusztig $R$-polynomials, $P$-polynomials, and basis elements -/
 
 section KLPolynomials
 
@@ -317,9 +340,216 @@ theorem klPoly_A1_test
   have hlen := length_le_of_bruhatLE cs hle
   simp at hlen
 
+open scoped Classical in
+/-- The standard basis element $T_w \in \mathcal{H}(M)$, defined recursively on $\ell(w)$ by
+$T_1 = 1$ and $T_w = T_i T_{s_i w}$ for a left descent $s_i$ of $w$. By Matsumoto's theorem and
+the braid relations in $\mathcal{H}(M)$, $T_w = T_{i_1} \cdots T_{i_r}$ for every reduced
+expression $w = s_{i_1} \cdots s_{i_r}$. -/
+noncomputable def heckeBasis (w : W) : HeckeAlgebra M :=
+  if hw : w = 1 then 1
+  else
+    let i := (cs.exists_leftDescent_of_ne_one hw).choose
+    heckeGen M i * heckeBasis (cs.simple i * w)
+termination_by cs.length w
+decreasing_by exact (cs.exists_leftDescent_of_ne_one hw).choose_spec
+
+@[category API, AMS 5 20]
+theorem heckeBasis_one : heckeBasis cs 1 = 1 := by
+  rw [heckeBasis]; simp
+
+/-- For every simple reflection $s_i$, $T_{s_i}$ equals the canonical generator `heckeGen M i`. -/
+@[category API, AMS 5 20]
+theorem heckeBasis_simple (i : B) : heckeBasis cs (cs.simple i) = heckeGen M i := by
+  sorry
+
+open scoped Classical in
+/-- The rescaled Kazhdan–Lusztig basis element
+$K_w = q^{\ell(w)/2} C'_w = \sum_{x \le w} P_{x, w}(q) T_x \in \mathcal{H}(M)$ for a finite
+Coxeter system `cs`. (Terms with $x \not\le w$ vanish because `klPoly cs x w = 0`.) -/
+noncomputable def klBasis [Finite W] (w : W) : HeckeAlgebra M :=
+  letI := Fintype.ofFinite W
+  ∑ x : W, Polynomial.toLaurent (klPoly cs x w) • heckeBasis cs x
+
+@[category API, AMS 5 20]
+theorem klBasis_one [Finite W] : klBasis cs 1 = 1 := by
+  let _ := Fintype.ofFinite W
+  unfold klBasis
+  rw [Finset.sum_eq_single 1]
+  · simp [klPoly_self, heckeBasis_one]
+  · intro x _ hx
+    have hnotle : ¬ BruhatLE cs x 1 := fun h => by
+      have hlen := length_le_of_bruhatLE cs h
+      exact hx (cs.length_eq_zero_iff.mp (by simpa using hlen))
+    simp [klPoly_of_not_bruhatLE cs hnotle]
+  · intro h; exact absurd (Finset.mem_univ 1) h
+
 end KLPolynomials
 
-/-! ### Verma modules, simple quotients, and Jordan–Hölder multiplicity -/
+/- ### Haiman's Conjecture on Kazhdan–Lusztig positivity of monomial characters -/
+
+section HaimanConjecture
+
+/-- Index of the consecutive block of sizes given by `l` containing `k`. -/
+def blockIndex : List ℕ → ℕ → ℕ
+  | [], _ => 0
+  | a :: rest, k => if k < a then 0 else 1 + blockIndex rest (k - a)
+
+/-- The Young subgroup $S_\mu \le S_n$ preserving the consecutive blocks of `Fin n` whose sizes
+are the parts of `μ` sorted in weakly decreasing order. -/
+def youngSubgroup {n : ℕ} (μ : Nat.Partition n) : Subgroup (Equiv.Perm (Fin n)) where
+  carrier := {σ | ∀ i : Fin n,
+    blockIndex (μ.parts.sort (· ≥ ·)) (σ i).1 = blockIndex (μ.parts.sort (· ≥ ·)) i.1}
+  mul_mem' := fun {σ τ} hσ hτ i => by rw [Equiv.Perm.mul_apply, hσ (τ i), hτ i]
+  one_mem' := fun _ => rfl
+  inv_mem' := fun {σ} hσ i => by simpa using (hσ (σ⁻¹ i)).symm
+
+/-- A trace on the Iwahori–Hecke algebra $\mathcal{H}(M)$: a $\mathbb{Z}[q, q^{-1}]$-linear map
+$\tau : \mathcal{H}(M) \to \mathbb{Z}[q, q^{-1}]$ satisfying $\tau(a b) = \tau(b a)$ for all
+$a, b \in \mathcal{H}(M)$. -/
+def IsHeckeTrace {B : Type*} (M : CoxeterMatrix B)
+    (τ : HeckeAlgebra M →ₗ[ℤ[T;T⁻¹]] ℤ[T;T⁻¹]) : Prop :=
+  ∀ a b : HeckeAlgebra M, τ (a * b) = τ (b * a)
+
+open scoped Classical in
+/-- Characterization of the Hecke algebra monomial character $\phi^\lambda_q$ for a partition
+$\lambda \vdash n$: it is the unique $\mathbb{Z}[q, q^{-1}]$-linear trace on $\mathcal{H}(S_n)$
+whose value on each parabolic Kazhdan–Lusztig sum $K_{w_0(\mu)} = \sum_{v \in S_\mu} T_v$ equals
+the Poincaré polynomial $[\mu]_q! = \sum_{v \in S_\mu} q^{\ell(v)}$ when $\mu = \lambda$ and $0$
+otherwise. -/
+def IsHeckeMonomialCharacter {n : ℕ}
+    (cs : CoxeterSystem (CoxeterMatrix.A (n - 1)) (Equiv.Perm (Fin n)))
+    (lam : Nat.Partition n)
+    (τ : HeckeAlgebra (CoxeterMatrix.A (n - 1)) →ₗ[ℤ[T;T⁻¹]] ℤ[T;T⁻¹]) : Prop :=
+  IsHeckeTrace (CoxeterMatrix.A (n - 1)) τ ∧
+  ∀ μ : Nat.Partition n,
+    τ (∑ v ∈ Finset.univ.filter (· ∈ youngSubgroup μ), heckeBasis cs v) =
+      if μ = lam then
+        ∑ v ∈ Finset.univ.filter (· ∈ youngSubgroup μ),
+          (LaurentPolynomial.T (cs.length v : ℤ) : ℤ[T;T⁻¹])
+      else 0
+
+/-- A class function on $S_n$: a function constant on conjugacy classes. -/
+def IsClassFunction {n : ℕ} (φ : Equiv.Perm (Fin n) → ℤ) : Prop :=
+  ∀ τ σ : Equiv.Perm (Fin n), φ (τ * σ * τ⁻¹) = φ σ
+
+open scoped Classical in
+/-- Characterization of the monomial virtual character $\phi^\lambda : S_n \to \mathbb{Z}$ for a
+partition $\lambda \vdash n$: it is the unique class function dual to the induced trivial (Young)
+characters $\eta^\mu = \operatorname{Ind}_{S_\mu}^{S_n} 1$, equivalently satisfying
+$\sum_{\sigma \in S_\mu} \phi^\lambda(\sigma) = |S_\mu| \cdot \delta_{\lambda, \mu}$ for every
+partition $\mu \vdash n$. -/
+def IsMonomialCharacter {n : ℕ} (lam : Nat.Partition n)
+    (φ : Equiv.Perm (Fin n) → ℤ) : Prop :=
+  IsClassFunction φ ∧
+  ∀ μ : Nat.Partition n,
+    ∑ σ ∈ Finset.univ.filter (· ∈ youngSubgroup μ), φ σ =
+      if μ = lam then ((Finset.univ.filter (· ∈ youngSubgroup μ)).card : ℤ) else 0
+
+open scoped Classical in
+/-- For $n = 2$, the sign character $\operatorname{sgn} : S_2 \to \mathbb{Z}$ is the monomial
+character $\phi^{(1, 1)}$ associated to the all-ones partition $(1, 1) \vdash 2$. -/
+@[category test, AMS 5 20]
+theorem isMonomialCharacter_sign_two :
+    IsMonomialCharacter ⟨{1, 1}, by decide, by decide⟩
+      (fun σ : Equiv.Perm (Fin 2) => (Equiv.Perm.sign σ : ℤ)) := by
+  refine ⟨fun τ σ => congrArg Units.val ?_, fun μ => ?_⟩
+  · rw [map_mul, map_mul, map_inv, mul_comm (Equiv.Perm.sign τ), mul_assoc,
+      mul_inv_cancel, mul_one]
+  · have hcoe : (μ.parts.sort (· ≥ ·) : Multiset ℕ) = μ.parts := Multiset.sort_eq _ _
+    have hsum : (μ.parts.sort (· ≥ ·)).sum = 2 := by rw [← Multiset.sum_coe, hcoe, μ.parts_sum]
+    have hpos : ∀ x ∈ μ.parts.sort (· ≥ ·), 0 < x := fun x hx =>
+      μ.parts_pos ((Multiset.mem_sort (· ≥ ·)).mp hx)
+    match hs : μ.parts.sort (· ≥ ·) with
+    | [] => simp [hs] at hsum
+    | [a] =>
+      simp [hs] at hsum; subst hsum
+      have hne : μ ≠ ⟨{1, 1}, by decide, by decide⟩ := fun h => by
+        have hp := congrArg Nat.Partition.parts h
+        rw [← hcoe, hs] at hp
+        exact absurd hp (by decide)
+      have hfilt : Finset.univ.filter (· ∈ youngSubgroup μ) = Finset.univ := by
+        ext σ; simp only [Finset.mem_filter, Finset.mem_univ, true_and, iff_true]
+        intro i; change blockIndex (μ.parts.sort (· ≥ ·)) (σ i).1 =
+          blockIndex (μ.parts.sort (· ≥ ·)) i.1
+        rw [hs]; fin_cases i <;> (generalize σ _ = x; fin_cases x <;> simp [blockIndex])
+      rw [hfilt]; simp only [hne, ↓reduceIte]
+      have hneg : ∑ σ : Equiv.Perm (Fin 2), (Equiv.Perm.sign σ : ℤ) =
+          ∑ σ : Equiv.Perm (Fin 2), -(Equiv.Perm.sign σ : ℤ) := by
+        conv_lhs => rw [← Equiv.sum_comp (Equiv.mulLeft (Equiv.swap (0 : Fin 2) 1))]
+        refine Finset.sum_congr rfl fun σ _ => ?_
+        simp [Equiv.Perm.sign_swap (show (0 : Fin 2) ≠ 1 by decide)]
+      rw [Finset.sum_neg_distrib] at hneg
+      change ∑ σ : Equiv.Perm (Fin 2), (Equiv.Perm.sign σ : ℤ) = 0
+      omega
+    | [a, b] =>
+      have ha := hpos a (by simp [hs]); have hb := hpos b (by simp [hs])
+      simp [hs] at hsum; obtain ⟨rfl, rfl⟩ : a = 1 ∧ b = 1 := by omega
+      have hμ : μ = ⟨{1, 1}, by decide, by decide⟩ := by
+        apply Nat.Partition.ext; rw [← hcoe, hs]; rfl
+      have hfilt : Finset.univ.filter (· ∈ youngSubgroup μ) = {1} := by
+        ext σ; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+        refine ⟨fun h => ?_, fun h => h ▸ (youngSubgroup μ).one_mem⟩
+        ext i
+        have hi : blockIndex [1, 1] (σ i).1 = blockIndex [1, 1] i.1 := by simpa [hs] using h i
+        generalize σ i = x at hi ⊢
+        fin_cases i <;> fin_cases x <;> simp [blockIndex] at hi ⊢
+      rw [hfilt]; simp [hμ]
+    | a :: b :: c :: rest =>
+      have ha := hpos a (by simp [hs]); have hb := hpos b (by simp [hs])
+      have hc := hpos c (by simp [hs]); simp [hs] at hsum; omega
+
+/-- **Haiman's Conjecture** (Haiman 1993, Conjecture 2.1; McNulty `arXiv:2610.41555`,
+Conjecture 1.1; `arXiv:2612.11330`, Conjecture 1.1):
+
+For every $n \in \mathbb{N}$, every partition $\lambda \vdash n$, and every permutation
+$w \in S_n$, the monomial character $\phi^\lambda_q$ of the Iwahori–Hecke algebra
+$\mathcal{H}(S_n)$ exists as a $\mathbb{Z}[q, q^{-1}]$-linear trace, and its evaluation
+$c_{\lambda, w}(q) = \phi^\lambda_q(K_w) = \sum_{x \le w} P_{x, w}(q) \phi^\lambda_q(T_x)$
+at the rescaled Kazhdan–Lusztig basis element $K_w = q^{\ell(w)/2} C'_w$ is a polynomial in $q$
+with non-negative integer coefficients that are symmetric and unimodal about $q^{\ell(w)/2}$.
+
+Verified computationally for $n \le 7$ by Haiman (1993) and for $n \le 10$ by McNulty (2026),
+and proved for all hook shapes $\lambda = (a, 1^{n-a})$ by McNulty (2026); open in general. -/
+@[category research open, AMS 5 20]
+theorem haiman_conjecture (n : ℕ)
+    (cs : CoxeterSystem (CoxeterMatrix.A (n - 1)) (Equiv.Perm (Fin n)))
+    (hcs : ∀ i : Fin (n - 1),
+      cs.simple i = Equiv.swap ⟨i.1, by omega⟩ ⟨i.1 + 1, by omega⟩)
+    (lam : Nat.Partition n) (w : Equiv.Perm (Fin n)) :
+    (∃ τ : HeckeAlgebra (CoxeterMatrix.A (n - 1)) →ₗ[ℤ[T;T⁻¹]] ℤ[T;T⁻¹],
+      IsHeckeMonomialCharacter cs lam τ) ∧
+    ∀ τ : HeckeAlgebra (CoxeterMatrix.A (n - 1)) →ₗ[ℤ[T;T⁻¹]] ℤ[T;T⁻¹],
+      IsHeckeMonomialCharacter cs lam τ →
+      let c : ℤ[T;T⁻¹] := τ (klBasis cs w)
+      (∀ k : ℤ, k < 0 → c.coeff k = 0) ∧
+      (∀ k : ℤ, 0 ≤ c.coeff k) ∧
+      (∀ k : ℤ, c.coeff ((cs.length w : ℤ) - k) = c.coeff k) ∧
+      (∀ k : ℤ, 2 * (k + 1) ≤ (cs.length w : ℤ) → c.coeff k ≤ c.coeff (k + 1)) := by
+  sorry
+
+/-- **Haiman's Conjecture at $q = 1$** (Haiman 1993, Conjecture 2.1 at $q = 1$; McNulty
+`arXiv:2610.41555`, Conjecture 1.2):
+
+For every $n \in \mathbb{N}$, every partition $\lambda \vdash n$, and every permutation
+$w \in S_n$, the monomial virtual character $\phi^\lambda$ of $S_n$ satisfies
+$$c_{\lambda, w} = \sum_{v \le w} P_{v, w}(1) \phi^\lambda(v) \ge 0.$$
+Equivalently (by Rhoades–Skandera 2006), every monomial immanant $\operatorname{Imm}_\lambda$ is
+a non-negative integer linear combination of Kazhdan–Lusztig immanants, which implies
+Stembridge's monomial immanant conjecture on totally non-negative matrices. -/
+@[category research open, AMS 5 20]
+theorem haiman_conjecture.variants.q_eq_one (n : ℕ)
+    (cs : CoxeterSystem (CoxeterMatrix.A (n - 1)) (Equiv.Perm (Fin n)))
+    (hcs : ∀ i : Fin (n - 1),
+      cs.simple i = Equiv.swap ⟨i.1, by omega⟩ ⟨i.1 + 1, by omega⟩)
+    (lam : Nat.Partition n) (w : Equiv.Perm (Fin n)) :
+    (∃ φ : Equiv.Perm (Fin n) → ℤ, IsMonomialCharacter lam φ) ∧
+    ∀ φ : Equiv.Perm (Fin n) → ℤ, IsMonomialCharacter lam φ →
+      0 ≤ ∑ v : Equiv.Perm (Fin n), (klPoly cs v w).eval 1 * φ v := by
+  sorry
+
+end HaimanConjecture
+
+/- ### Verma modules, simple quotients, and Jordan–Hölder multiplicity -/
 
 section CategoryO
 
@@ -451,7 +681,7 @@ theorem compositionMultiplicity_eq_of_head_eq_of_last_eq
 
 end CategoryO
 
-/-! ### The Kazhdan–Lusztig Conjecture -/
+/- ### The Kazhdan–Lusztig Conjecture -/
 
 /-- **Kazhdan–Lusztig Conjecture** (Kazhdan–Lusztig 1979; proved independently by
 Beilinson–Bernstein 1981 and Brylinski–Kashiwara 1981):
@@ -484,4 +714,4 @@ theorem kazhdan_lusztig_conjecture
       (klPoly cs w' w).eval 1 := by
   sorry
 
-end KazhdanLusztigConjecture
+end Arxiv.«2610.41555»
