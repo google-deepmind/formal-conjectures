@@ -34,6 +34,9 @@ public import FormalConjecturesUtil
 - [OpenAI26] OpenAI, *Weighted dilation graphs, smooth shifted primes and totient fibers*.
   OpenAI Math Release preprint (September 2026).
   [github.com/openai/math](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Weighted-Dilation-Graphs-Smooth-Shifted-Primes-and-Totient-Fibers-September-24-2026/paper.pdf)
+- [Pr26] Prizmic, Mark Vladimir, *erdos824-squarefree-lean*. Lean formalization (December 2026),
+  building on Yao Xu's formalization of `erdos_824`.
+  [Erdos824/Squarefree.lean](https://github.com/markprizmic1-source/erdos824-squarefree-lean/blob/6d9089d05d2c46720454f819ec6a034be5751024/Erdos824/Squarefree.lean#L43)
 -/
 
 @[expose] public section
@@ -87,6 +90,10 @@ theorem erdos_824.variants.pollack_pomerance :
 A similar question can be asked if the condition $(a,b)=1$ is replaced by the condition that $a$
 and $b$ are squarefree. Let $h'(x)$ count the number of squarefree integers $1\leq a<b<x$ with
 $\sigma(a)=\sigma(b)$. Is it true that $h'(x)>x^{2-o(1)}$?
+
+Li and Zhuang [LiZh26, Theorems 1.3 and 1.4] claim that this follows from a hypothesis on smooth
+shifted primes. OpenAI [OpenAI26] claims a proof of the hypothesis. A Lean proof that combines
+these results is claimed in [Pr26].
 -/
 @[category research open, question, AMS 11]
 theorem erdos_824.variants.squarefree :
