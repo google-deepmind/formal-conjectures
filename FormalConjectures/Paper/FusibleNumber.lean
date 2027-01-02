@@ -25,6 +25,8 @@ public import FormalConjecturesUtil
   by Jeff Erickson, Gabriel Nivasch, and Junyan Xu.
 - [Fusible numbers and Peano Arithmetic](https://doi.org/10.46298/lmcs-18%283%3A6%292022),
   Logical Methods in Computer Science, Volume 18, Issue 3 (July 28, 2022).
+- [On Fusible Numbers](https://hexagonmath.org/2612.02813v2), by Alon Amit (2026), Theorem 1.2.
+- [Lean proof of Conjecture 7.1](https://github.com/wispiANt/lean-proofs), by wispiANt (2027).
 -/
 
 @[expose] public section
@@ -67,8 +69,12 @@ This formalization differs from Conjecture 7.1 in the paper in four ways:
 (3) instead of defining `y` to be the successor of `x`, we assert that there is no fusible number
   strictly between `x` and `y`;
 (4) instead of using `∃ z, IsFusible z ∧ q = s^(n+1)(x) ~ z` we use the value of `z` determined by the equality,
-  namely `z = 2 * q - 1 - s^(n+1)(x)`, and it is easy to see `z ∈ [x + 1 - m / 2 ^ n, x + 1)` as required. -/
-@[category research open, AMS 5]
+  namely `z = 2 * q - 1 - s^(n+1)(x)`, and it is easy to see `z ∈ [x + 1 - m / 2 ^ n, x + 1)` as required.
+
+Conjecture 7.1 is true. Alon Amit gives a proof in *On Fusible Numbers*, and wispiANt gives an
+independent proof formalised in Lean. -/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000286"]
 theorem conj_7_1 (x y q : ℚ) (n : ℕ) (fus_x : IsFusible x) (fus_y : IsFusible y) (lt : x < y)
     (nmem_Ioo : ∀ z, IsFusible z → z ∉ Set.Ioo x y) :
     let m := y - x
