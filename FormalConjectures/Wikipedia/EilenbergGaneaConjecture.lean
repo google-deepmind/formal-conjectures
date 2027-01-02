@@ -34,10 +34,11 @@ $2$ admits a $2$-dimensional Eilenberg–MacLane space $K(G, 1)$, i.e., $\operat
 
 In 1997, Bestvina and Brady constructed a finitely generated group $G$ of cohomological dimension
 $2$ such that either $G$ is a counterexample to the Eilenberg–Ganea conjecture, or J. H. C.
-Whitehead's asphericity conjecture (1941) is false. In December 2026, L. Bartholdi, V. Ionin,
-A. Kuzminskiy, and R. Mikhailov proved and formally verified in Lean 4 the Whitehead asphericity
-conjecture, thereby disproving the Eilenberg–Ganea conjecture and yielding a finitely generated
-group $G$ with $\operatorname{cd}(G) = 2$ and $\operatorname{gd}(G) = 3$.
+Whitehead's asphericity conjecture (1941) is false. A December 2026 preprint by L. Bartholdi,
+V. Ionin, A. Kuzminskiy, and R. Mikhailov claims a proof (with a Lean 4 formalization on Palomar)
+of Whitehead's asphericity conjecture, which combined with the Bestvina–Brady dichotomy would
+disprove the Eilenberg–Ganea conjecture; pending wide acceptance of the preprint and formal
+verification of the Bestvina–Brady reduction, the conjecture is kept here as open.
 
 *References:*
 - Wikipedia:
@@ -112,22 +113,14 @@ theorem HasCohomologicalDimLE.mono {G : Type} [Group G] {m n : ℕ} (hmn : m ≤
 @[category API, AMS 18 20]
 theorem cohomologicalDim_le_iff (G : Type) [Group G] (n : ℕ) :
     cohomologicalDim G ≤ n ↔ HasCohomologicalDimLE G n := by
-  constructor
-  · intro h
-    set S : Set ℕ∞ := (Nat.cast : ℕ → ℕ∞) '' {m : ℕ | HasCohomologicalDimLE G m}
-    have hne : S.Nonempty := by
-      by_contra hempty
-      rw [Set.not_nonempty_iff_eq_empty] at hempty
-      have htop : cohomologicalDim G = ⊤ := by simp [cohomologicalDim, S, hempty]
-      rw [htop] at h
-      exact (WithTop.coe_lt_top n).not_ge h
-    have hmem : sInf S ∈ S := csInf_mem hne
-    rcases hmem with ⟨m, hm, hmeq⟩
-    have hmn : m ≤ n := by
-      exact_mod_cast (hmeq.le.trans h)
-    exact hm.mono hmn
-  · intro h
-    exact sInf_le ⟨n, h, rfl⟩
+  refine ⟨fun h => ?_, fun h => sInf_le ⟨n, h, rfl⟩⟩
+  set S : Set ℕ∞ := (Nat.cast : ℕ → ℕ∞) '' {m : ℕ | HasCohomologicalDimLE G m}
+  have hne : S.Nonempty := by
+    by_contra hempty
+    rw [Set.not_nonempty_iff_eq_empty] at hempty
+    simp [cohomologicalDim, S, hempty] at h
+  rcases csInf_mem hne with ⟨m, hm, hmeq⟩
+  exact hm.mono (by exact_mod_cast (hmeq.le.trans h))
 
 /-- For any `n : ℕ`, `cohomologicalDim G = n + 1` iff `cd(G) ≤ n + 1` and `¬ cd(G) ≤ n`. -/
 @[category API, AMS 18 20]
@@ -282,23 +275,20 @@ theorem cohomologicalDim_zmod_two :
     cohomologicalDim (Multiplicative (ZMod 2)) = ⊤ := by
   by_contra hne
   obtain ⟨n, hn⟩ : ∃ n : ℕ, cohomologicalDim (Multiplicative (ZMod 2)) = n :=
-    WithTop.ne_top_iff_exists.mp hne |>.imp fun _ h => h.symm
-  have hle : HasCohomologicalDimLE (Multiplicative (ZMod 2)) n :=
-    (cohomologicalDim_le_iff _ n).mp hn.le
+    (WithTop.ne_top_iff_exists.mp hne).imp fun _ h => h.symm
+  have hle := (cohomologicalDim_le_iff _ n).mp hn.le
   let g : Multiplicative (ZMod 2) := Multiplicative.ofAdd (1 : ZMod 2)
-  have hg : ∀ x : Multiplicative (ZMod 2), x ∈ Subgroup.zpowers g := by
-    intro x
+  have hg : ∀ x : Multiplicative (ZMod 2), x ∈ Subgroup.zpowers g := fun x => by
     rcases (show x = 1 ∨ x = g by revert x; decide) with rfl | rfl
     · exact ⟨0, rfl⟩
     · exact ⟨1, by simp⟩
   let A : Rep ℤ (Multiplicative (ZMod 2)) := Rep.trivial ℤ (Multiplicative (ZMod 2)) ℤ
   let k : ℕ := 2 * (n + 1)
-  have hk_gt : n < k := by omega
-  have hk_even : Even k := ⟨n + 1, by omega⟩
   have : NeZero k := ⟨by omega⟩
-  have hzero : Limits.IsZero (groupCohomology A k) := hle A k hk_gt
+  have hzero : Limits.IsZero (groupCohomology A k) := hle A k (by omega)
   have hker : (1 : ℤ) ∈ LinearMap.ker (Rep.applyAsHom A g - 𝟙 A).hom.toLinearMap := by
     simp [A, Rep.applyAsHom, Rep.sub_hom]
+  have hk_even : Even k := ⟨n + 1, by omega⟩
   have hpi : Rep.FiniteCyclicGroup.groupCohomologyπEven A g hg k hk_even ⟨1, hker⟩ = 0 := by
     have hmap : Rep.FiniteCyclicGroup.groupCohomologyπEven A g hg k hk_even = 0 :=
       hzero.eq_of_tgt _ _
@@ -317,40 +307,31 @@ theorem cohomologicalDim_zmod_two :
 theorem dim_punit : cohomologicalDim PUnit = 0 ∧ geometricDim PUnit = 0 :=
   ⟨cohomologicalDim_eq_zero_of_subsingleton PUnit, geometricDim_eq_zero_of_subsingleton PUnit⟩
 
-/- ### Main conjecture, counterexamples, and Eilenberg–Ganea theorem -/
+/- ### Main conjecture and Eilenberg–Ganea theorem -/
 
 /-- **Eilenberg–Ganea conjecture** (Eilenberg–Ganea, 1957): every group $G$ of integral
 cohomological dimension $2$ admits a $2$-dimensional aspherical CW complex $K(G, 1)$.
 
-**Status: Disproved.** Bestvina and Brady (1997) constructed a finitely generated group $G$ with
+Bestvina and Brady (1997) constructed a finitely generated group $G$ with
 $\operatorname{cd}(G) = 2$ such that either $G$ is a counterexample to the Eilenberg–Ganea
-conjecture or the Whitehead asphericity conjecture fails. In December 2026, Bartholdi, Ionin,
-Kuzminskiy, and Mikhailov ([arXiv:2612.22493](https://arxiv.org/abs/2612.22493)) proved and
-formally verified in Lean 4 the Whitehead asphericity conjecture, disproving the Eilenberg–Ganea
-conjecture. -/
-@[category research solved, AMS 18 20 55]
+conjecture or the Whitehead asphericity conjecture fails. A December 2026 preprint by Bartholdi,
+Ionin, Kuzminskiy, and Mikhailov ([arXiv:2612.22493](https://arxiv.org/abs/2612.22493)) claims a
+proof (with Lean 4 formalization `PALOMAR-2026-12-19-000080`) of the Whitehead asphericity
+conjecture; this statement is kept as `research open` pending wide acceptance of the preprint and
+formal verification of the Bestvina–Brady reduction. -/
+@[category research open, AMS 18 20 55]
 theorem eilenberg_ganea_conjecture :
-    ¬ ∀ (G : Type) [Group G], cohomologicalDim G = 2 →
+    ∀ (G : Type) [Group G], cohomologicalDim G = 2 →
       HasClassifyingSpaceOfDimLE G 2 := by
   sorry
 
-/-- Equivalent $\operatorname{cd}(G) \le 2$ formulation of the disproved Eilenberg–Ganea
-conjecture: it is false that every group with integral cohomological dimension at most $2$ admits
-a $2$-dimensional aspherical CW complex $K(G, 1)$. -/
-@[category research solved, AMS 18 20 55]
+/-- Equivalent $\operatorname{cd}(G) \le 2$ formulation of the Eilenberg–Ganea conjecture: every
+group with integral cohomological dimension at most $2$ admits a $2$-dimensional aspherical CW
+complex $K(G, 1)$. -/
+@[category research open, AMS 18 20 55]
 theorem eilenberg_ganea_conjecture.variants.le_two :
-    ¬ ∀ (G : Type) [Group G], HasCohomologicalDimLE G 2 →
+    ∀ (G : Type) [Group G], HasCohomologicalDimLE G 2 →
       HasClassifyingSpaceOfDimLE G 2 := by
-  sorry
-
-/-- **Counterexample to the Eilenberg–Ganea conjecture** (Bestvina–Brady 1997; Bartholdi, Ionin,
-Kuzminskiy, and Mikhailov, [arXiv:2612.22493](https://arxiv.org/abs/2612.22493)): there exists a
-finitely generated group $G$ with integral cohomological dimension $2$ and geometric dimension
-$3$. -/
-@[category research solved, AMS 18 20 55]
-theorem eilenberg_ganea_conjecture.variants.finitely_generated :
-    ∃ (G : Type) (_ : Group G), Group.FG G ∧
-      cohomologicalDim G = 2 ∧ geometricDim G = 3 := by
   sorry
 
 /-- **Eilenberg–Ganea theorem** (Eilenberg–Ganea, 1957), case $n \ge 3$: every group $G$ of
@@ -375,25 +356,12 @@ theorem cohomologicalDim_le_geometricDim (G : Type) [Group G] :
     cohomologicalDim G ≤ geometricDim G := by
   sorry
 
-/-- Consistency check: the disproof of the $\operatorname{cd}(G) = 2$ form implies the disproof
-of the $\operatorname{cd}(G) \le 2$ form. -/
+/-- Consistency check: the $\operatorname{cd}(G) \le 2$ form of the Eilenberg–Ganea conjecture
+implies the $\operatorname{cd}(G) = 2$ form. -/
 @[category test, AMS 18 20 55]
-theorem eilenberg_ganea_le_two_of_eq_two
-    (h : type_of% eilenberg_ganea_conjecture) :
-    type_of% eilenberg_ganea_conjecture.variants.le_two := by
-  intro hall
-  exact h fun G _ hcd => hall G ((cohomologicalDim_le_iff G 2).mp hcd.le)
-
-/-- Consistency check: a finitely generated group with $\operatorname{cd}(G) = 2$ and
-$\operatorname{gd}(G) = 3$ refutes the Eilenberg–Ganea conjecture. -/
-@[category test, AMS 18 20 55]
-theorem eilenberg_ganea_of_finitely_generated
-    (h : type_of% eilenberg_ganea_conjecture.variants.finitely_generated) :
-    type_of% eilenberg_ganea_conjecture := by
-  rcases h with ⟨G, _, _, hcd, hgd⟩
-  intro hall
-  have hle : geometricDim G ≤ 2 := (geometricDim_le_iff G 2).mpr (hall G hcd)
-  rw [hgd] at hle
-  exact absurd (show (3 : ℕ) ≤ 2 from by exact_mod_cast hle) (by decide)
+theorem eilenberg_ganea_eq_two_of_le_two
+    (h : type_of% eilenberg_ganea_conjecture.variants.le_two) :
+    type_of% eilenberg_ganea_conjecture :=
+  fun G _ hcd => h G ((cohomologicalDim_le_iff G 2).mp hcd.le)
 
 end EilenbergGaneaConjecture
