@@ -30,6 +30,9 @@ This file formalizes some conjectures and theorems around latin squares.
 * [EMM19] Eberhard, Sean, Freddie Manners, and Rudi Mrazović. "Additive triples of bijections, or
   the toroidal semiqueens problem." J. Eur. Math. Soc. 21 (2019), no. 2, pp. 441–463.
   https://arxiv.org/abs/1510.05987
+* [St84] Stinson, D. R. "A short proof of the nonexistence of a pair of orthogonal Latin squares
+  of order six." J. Combin. Theory Ser. A 36 (1984), 373–376.
+  https://doi.org/10.1016/0097-3165(84)90044-X
 * https://en.wikipedia.org/wiki/Problems_in_Latin_squares
 -/
 
@@ -228,6 +231,16 @@ for prime-power orders; the smallest currently unresolved order is `12`.
 -/
 @[category research open, question value, AMS 5]
 theorem molsExistenceProblem : molsExistenceProblem.answer = {n : ℕ | HasCompleteMOLS n} := by
+  sorry
+
+/--
+No two Latin squares of order $6$ are orthogonal (Euler's 36 officers problem).
+In particular, a complete set of $5$ mutually orthogonal Latin squares of order $6$ cannot
+exist. Stinson [St84] proved this by ruling out a transversal design $\mathrm{TD}(4,6)$.
+-/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-02-000064&version=1"]
+theorem noOrthogonalPairOrderSix : ¬ ∃ L M : LatinSquare 6, Orthogonal L M := by
   sorry
 
 /--
