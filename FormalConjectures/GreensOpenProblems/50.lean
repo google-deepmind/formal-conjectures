@@ -60,4 +60,44 @@ theorem green_50 :
       (n : ℝ) - C * Real.logb 2 (1 / α) ≤ Module.finrank (ZMod 2) W := by
   sorry
 
+/-- A downset is closed under setting any selection of coordinates to zero. -/
+def IsDownset {n : ℕ} (A : Finset (𝔽₂ n)) : Prop :=
+  ∀ x ∈ A, ∀ y : 𝔽₂ n, (∀ i, y i ≠ 0 → x i ≠ 0) → y ∈ A
+
+@[category API, AMS 5 11]
+theorem IsDownset.zero_mem {n : ℕ} {A : Finset (𝔽₂ n)} (h : IsDownset A) (hA : A.Nonempty) :
+    (0 : 𝔽₂ n) ∈ A := by
+  obtain ⟨x, hx⟩ := hA
+  exact h x hx 0 (by simp)
+
+/--
+If $A \subseteq \mathbb{F}_2^n$ is a nonempty downset of density $\alpha$, then $3A$ contains
+a linear subspace of dimension at least $n - \frac{3}{2}\log_2(1/\alpha)$.
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000169&version=1"]
+theorem green_50.variants.downset_three :
+    ∀ n : ℕ, ∀ A : Finset (𝔽₂ n),
+    A.Nonempty → IsDownset A →
+    let α : ℝ := A.dens
+    ∃ W : Submodule (ZMod 2) (𝔽₂ n),
+      (W : Set (𝔽₂ n)) ⊆ ↑(3 • A) ∧
+      (n : ℝ) - (3 / 2 : ℝ) * Real.logb 2 (1 / α) ≤ Module.finrank (ZMod 2) W := by
+  sorry
+
+/--
+Green's Problem 50 holds for nonempty downsets. Since $0 \in A$, the subspace in $3A$ from
+`green_50.variants.downset_three` also lies in $10A$, so $C = 3/2$ and $v = 0$ suffice.
+-/
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000169&version=1"]
+theorem green_50.variants.downset :
+    ∃ C > (0 : ℝ), ∀ n : ℕ, ∀ A : Finset (𝔽₂ n),
+    A.Nonempty → IsDownset A →
+    let α : ℝ := A.dens
+    ∃ (W : Submodule (ZMod 2) (𝔽₂ n)) (v : 𝔽₂ n),
+      v +ᵥ (W : Set (𝔽₂ n)) ⊆ ↑(10 • A) ∧
+      (n : ℝ) - C * Real.logb 2 (1 / α) ≤ Module.finrank (ZMod 2) W := by
+  sorry
+
 end Green50
