@@ -77,11 +77,13 @@ theorem W_id : W id 4 = 5 := by
   exact ⟨Fin.castLE hN4 u, Fin.castLE hN4 v, fun e => huv (Fin.castLE_injective hN4 e), hc, d,
     by simpa using hd⟩
 
-def optimal_coefficient.answer : ℝ := sorry
+/-- The optimal linear coefficient is $57$. -/
+def optimal_coefficient.answer : ℝ := 57
 
 /-- What is the least $C_4$ such that $W(ex^2 + fx; 4) \le C_4(|e| + |f|) + 1$ for every
 nonzero polynomial $ex^2 + fx$? -/
-@[category research open, question value, AMS 5 11]
+@[category research solved, question value, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000035&version=1"]
 theorem optimal_coefficient :
     IsLeast {C : ℝ | IsLinearCoefficient C} optimal_coefficient.answer := by
   sorry
