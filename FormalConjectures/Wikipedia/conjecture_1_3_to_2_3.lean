@@ -20,7 +20,10 @@ public import FormalConjecturesUtil
 /-!
 # The $\frac 1 3$–$\frac 2 3$ conjecture
 
-*Reference:* [Wikipedia](https://en.wikipedia.org/wiki/1/3%E2%80%932/3_conjecture)
+*References:*
+- [Wikipedia](https://en.wikipedia.org/wiki/1/3%E2%80%932/3_conjecture)
+- [He26] S. Heilman, *The 1/3–2/3 conjecture by early prefixes and conditional insertion* (2026),
+  [Hexagon 2612.02085](https://hexagonmath.org/2612.02085v2), Theorem 1.
 -/
 
 @[expose] public section
@@ -34,8 +37,11 @@ $x$ appears before $y$ in a random linear extension is between $\frac 1 3$ and $
 
 The set of all total order extensions is represented as order preserving
 bijections $P$ of $1, ..., n$.
+
+The answer is yes: Heilman [He26] gives a proof, formalised in Lean.
 -/
-@[category research open, question, AMS 6]
+@[category research solved, question, AMS 6, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-02-000034"]
 theorem conjecture_1_3_to_2_3 : ∀ (P : Type) [Finite P] [PartialOrder P]
     (not_total : ¬ Std.Total (α := P) (· ≤ ·)) (total_ext : Set <| OrderHom P ℕ)
     (total_ext_def : ∀ σ, σ ∈ total_ext ↔ Set.range σ = Set.Icc 1 (Nat.card P)),
