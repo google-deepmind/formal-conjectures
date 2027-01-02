@@ -118,4 +118,12 @@ def BPP : DecisionComplexityClass :=
         ((Finset.univ.filter fun r : Fin (p.eval x.length) → Bool =>
           R (x, List.ofFn r) = L x).card : ℚ) / 2 ^ p.eval x.length }
 
+/-- `A` many-one reduces to `B` in polynomial time. -/
+def ManyOneReducible (A B : DecisionProblem) : Prop :=
+  ∃ f : List Bool → List Bool, IsPolyTime f ∧ ∀ x, A x = B (f x)
+
+/-- `L` is NP-complete under polynomial-time many-one reductions. -/
+def IsNPComplete (L : DecisionProblem) : Prop :=
+  L ∈ NP ∧ ∀ L' ∈ NP, ManyOneReducible L' L
+
 end ComplexityTheory
