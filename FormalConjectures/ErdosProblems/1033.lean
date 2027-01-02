@@ -132,4 +132,35 @@ theorem erdos_1033.variants.erdos_laskar :
       ∀ t, G.IsNClique 3 t → ∑ v ∈ t, (G.degree v : ℝ) ≤ 2 * (Real.sqrt 3 - 1) * n + C := by
   sorry
 
+open scoped Classical in
+/--
+For every $k \geq 1$ there is a graph on $n = 3682k$ vertices with $>n^2/4$ edges in which every
+triangle has degree sum at most $5390k = \frac{385}{263}n$. Hence $h(3682k) \leq 5390k$. Note that
+$\frac{385}{263} = 1.4638783\ldots$ is less than $2(\sqrt{3}-1) = 1.4641016\ldots$.
+
+The graph is the butterfly blow-up of the note cited at `erdos_1033`, with integer part sizes and
+circulant bipartite graphs. The best constant that this shape gives is about $1.4638772$.
+-/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000012&version=3"]
+theorem erdos_1033.variants.upper_385_263 (k : ℕ) (hk : 0 < k) :
+    ∃ G : SimpleGraph (Fin (3682 * k)), (3682 * k) ^ 2 < 4 * #G.edgeFinset ∧
+      ∀ t, G.IsNClique 3 t → ∑ v ∈ t, G.degree v ≤ 5390 * k := by
+  sorry
+
+/--
+$h(3682) = 5390$: the largest $h$ such that every graph on $3682$ vertices with $>3682^2/4$ edges
+contains a triangle whose degrees sum to at least $h$ is $5390$.
+
+The lower bound is `erdos_1033.variants.lower_4574_3125` for $n = 3682$, because
+$\frac{4574}{3125} \cdot 3682 > 5389$. The upper bound is `erdos_1033.variants.upper_385_263` for
+$k = 1$. This does not determine the optimal constant in $h(n) \geq cn$.
+-/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000012&version=3"]
+theorem erdos_1033.variants.exact_3682 :
+    IsGreatest {h : ℕ | ∀ (G : SimpleGraph (Fin 3682)) [DecidableRel G.Adj],
+      3682 ^ 2 < 4 * #G.edgeFinset → ∃ t, G.IsNClique 3 t ∧ h ≤ ∑ v ∈ t, G.degree v} 5390 := by
+  sorry
+
 end Erdos1033
