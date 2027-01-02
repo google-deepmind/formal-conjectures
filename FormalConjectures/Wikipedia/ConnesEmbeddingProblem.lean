@@ -39,6 +39,17 @@ refuting Tsirelson's problem and Kirchberg's QWEP conjecture, and thereby resolv
 embedding problem in the **negative**: there exist type $\mathrm{II}_1$ factors on a separable
 Hilbert space that do not embed into $R^\omega$.
 
+The failure of Connes' embedding problem directly motivates several closely related **open**
+questions about characterizations of the hyperfinite factor $R$ via tracial ultrapower embeddings.
+By a theorem of Jung (2007), $R$ has the **Jung property**: every trace-preserving embedding
+$R \to R^\omega$ is unitarily conjugate in $R^\omega$ to the diagonal embedding. Atkinson and
+Kunnawalkam Elayavalli (2021) and Atkinson, Goldbring, and Kunnawalkam Elayavalli (2022) proved
+that $R$ is the unique $R^\omega$-embeddable separable type $\mathrm{II}_1$ factor with the Jung
+property, and likewise the unique $R^\omega$-embeddable separable **self-tracially stable** type
+$\mathrm{II}_1$ factor. Since non-embeddable type $\mathrm{II}_1$ factors exist, it remains open
+whether every separable type $\mathrm{II}_1$ factor with the Jung property—or more generally every
+self-tracially stable separable type $\mathrm{II}_1$ factor—must be hyperfinite.
+
 *References:*
 - [Wikipedia: Connes embedding problem](https://en.wikipedia.org/wiki/Connes_embedding_problem)
 - A. Connes, *Classification of injective factors. Cases $\mathrm{II}_1$, $\mathrm{II}_\infty$,
@@ -50,6 +61,19 @@ Hilbert space that do not embed into $R^\omega$.
   [arXiv:1309.2034](https://arxiv.org/abs/1309.2034).
 - N. Ozawa, *About the Connes embedding conjecture: algebraic approaches*, Jpn. J. Math. **8**
   (2013), 147–183. [arXiv:1212.1700](https://arxiv.org/abs/1212.1700).
+- I. Goldbring, *The Connes Embedding Problem: A guided tour*, Bull. Amer. Math. Soc. (N.S.)
+  **59** (2022), 503–560. [arXiv:2109.12682](https://arxiv.org/abs/2109.12682).
+- K. Jung, *Amenability, tubularity, and embeddings into $\mathcal{R}^\omega$*, Math. Ann.
+  **338** (2007), 241–248. [arXiv:math/0506108](https://arxiv.org/abs/math/0506108).
+- S. Atkinson and S. Kunnawalkam Elayavalli, *On ultraproduct embeddings and amenability for
+  tracial von Neumann algebras*, Int. Math. Res. Not. IMRN (2021), 2882–2918.
+  [arXiv:1907.03359](https://arxiv.org/abs/1907.03359).
+- S. Atkinson, I. Goldbring, and S. Kunnawalkam Elayavalli, *Factorial relative commutants and the
+  generalized Jung property for $\mathrm{II}_1$ factors*, Adv. Math. **396** (2022), 108107.
+  [arXiv:2004.02293](https://arxiv.org/abs/2004.02293).
+- I. Goldbring, *Non-embeddable $\mathrm{II}_1$ factors resembling the hyperfinite $\mathrm{II}_1$
+  factor*, J. Noncommut. Geom. **17** (2023), 233–239.
+  [arXiv:2101.10467](https://arxiv.org/abs/2101.10467).
 -/
 
 @[expose] public section
@@ -760,33 +784,80 @@ theorem injective_of_ultrapowerTrace_eq
     rw [← hφ, map_mul, map_star, hsub, mul_zero, map_zero]
   exact sub_eq_zero.mp (τM.faithful h0)
 
+/-- The constant sequence in $\ell^\infty(\mathbb{N}, M)$ at $x \in M$. -/
+def constBoundedSeq {M : VonNeumannAlgebra H} (x : M.toStarSubalgebra) : BoundedSeq M :=
+  ⟨fun _ => x, ⟨‖(x : H →L[ℂ] H)‖, fun _ => le_rfl⟩⟩
+
+/-- The canonical diagonal (constant sequence) unital $*$-homomorphism $M \to M^\omega$. -/
+noncomputable def diagEmbedding (M : VonNeumannAlgebra H) (τ : FaithfulNormalTracialState M)
+    (ω : Ultrafilter ℕ) : M.toStarSubalgebra →⋆ₐ[ℂ] TracialUltrapower M τ ω where
+  toFun x := ultrapowerMk τ ω (constBoundedSeq x)
+  map_one' := ultrapowerMk_one τ ω
+  map_mul' x y := ultrapowerMk_mul τ ω (constBoundedSeq x) (constBoundedSeq y)
+  map_zero' := ultrapowerMk_zero τ ω
+  map_add' x y := ultrapowerMk_add τ ω (constBoundedSeq x) (constBoundedSeq y)
+  commutes' c := by
+    show ultrapowerMk τ ω (constBoundedSeq (algebraMap ℂ M.toStarSubalgebra c)) =
+      algebraMap ℂ (TracialUltrapower M τ ω) c
+    rw [Algebra.algebraMap_eq_smul_one (A := TracialUltrapower M τ ω),
+      ← ultrapowerMk_one τ ω, ultrapowerMk_smul]
+    congr 1
+  map_star' _ := by
+    rw [ultrapowerMk_star]
+    rfl
+
+/-- The diagonal embedding $M \to M^\omega$ preserves the trace. -/
+@[category API, AMS 46]
+theorem ultrapowerTrace_diagEmbedding (M : VonNeumannAlgebra H) (τ : FaithfulNormalTracialState M)
+    (ω : Ultrafilter ℕ) (x : M.toStarSubalgebra) :
+    ultrapowerTrace τ ω (diagEmbedding M τ ω x) = τ x := by
+  change ultrapowerTrace τ ω (ultrapowerMk τ ω (constBoundedSeq x)) = τ x
+  rw [ultrapowerTrace_mk]
+  change limUnder (ω : Filter ℕ) (fun _ => τ x) = τ x
+  exact tendsto_const_nhds.limUnder_eq
+
 /-- Every tracial von Neumann algebra $(M, \tau)$ embeds into its own tracial ultrapower $M^\omega$
 via the diagonal (constant sequence) embedding. -/
 @[category API, AMS 46]
 theorem embedsIntoUltrapower_self (M : VonNeumannAlgebra H) (τ : FaithfulNormalTracialState M)
-    (ω : Ultrafilter ℕ) : EmbedsIntoUltrapower M τ M τ ω := by
-  let constSeq : M.toStarSubalgebra → BoundedSeq M :=
-    fun x => ⟨fun _ => x, ⟨‖(x : H →L[ℂ] H)‖, fun _ => le_rfl⟩⟩
-  let diag : M.toStarSubalgebra →⋆ₐ[ℂ] TracialUltrapower M τ ω :=
-    { toFun := fun x => ultrapowerMk τ ω (constSeq x)
-      map_one' := ultrapowerMk_one τ ω
-      map_mul' := fun x y => ultrapowerMk_mul τ ω (constSeq x) (constSeq y)
-      map_zero' := ultrapowerMk_zero τ ω
-      map_add' := fun x y => ultrapowerMk_add τ ω (constSeq x) (constSeq y)
-      commutes' := fun c => by
-        show ultrapowerMk τ ω (constSeq (algebraMap ℂ M.toStarSubalgebra c)) =
-          algebraMap ℂ (TracialUltrapower M τ ω) c
-        rw [Algebra.algebraMap_eq_smul_one (A := TracialUltrapower M τ ω),
-          ← ultrapowerMk_one τ ω, ultrapowerMk_smul]
-        congr 1
-      map_star' := fun x => by
-        rw [ultrapowerMk_star]
-        rfl }
-  refine ⟨diag, fun x => ?_⟩
-  change ultrapowerTrace τ ω (ultrapowerMk τ ω (constSeq x)) = τ x
-  rw [ultrapowerTrace_mk]
-  change limUnder (ω : Filter ℕ) (fun _ => τ x) = τ x
-  exact tendsto_const_nhds.limUnder_eq
+    (ω : Ultrafilter ℕ) : EmbedsIntoUltrapower M τ M τ ω :=
+  ⟨diagEmbedding M τ ω, ultrapowerTrace_diagEmbedding M τ ω⟩
+
+/-- A tracial von Neumann algebra $(M, \tau)$ has the **Jung property** (with respect to an
+ultrafilter $\omega$ on $\mathbb{N}$) if every trace-preserving unital $*$-homomorphism
+$\varphi : M \to M^\omega$ is unitarily conjugate in $M^\omega$ to the canonical diagonal
+embedding `diagEmbedding M τ ω`.
+
+By Jung (2007), the hyperfinite type $\mathrm{II}_1$ factor $R$ has the Jung property, and by
+Atkinson–Kunnawalkam Elayavalli (2021) (see also Atkinson–Goldbring–Kunnawalkam Elayavalli,
+*Adv. Math.* **396** (2022), Theorem 3.1.3), $R$ is the unique $R^\omega$-embeddable separable
+type $\mathrm{II}_1$ factor with this property. -/
+def HasJungProperty (M : VonNeumannAlgebra H) (τ : FaithfulNormalTracialState M)
+    (ω : Ultrafilter ℕ) : Prop :=
+  ∀ φ : M.toStarSubalgebra →⋆ₐ[ℂ] TracialUltrapower M τ ω,
+    (∀ x, ultrapowerTrace τ ω (φ x) = τ x) →
+    ∃ u : TracialUltrapower M τ ω,
+      star u * u = 1 ∧ u * star u = 1 ∧
+      ∀ x, φ x = u * diagEmbedding M τ ω x * star u
+
+/-- A tracial von Neumann algebra $(M, \tau)$ is **self-tracially stable** (with respect to an
+ultrafilter $\omega$ on $\mathbb{N}$) if every trace-preserving unital $*$-homomorphism
+$\varphi : M \to M^\omega$ lifts to a sequence of trace-preserving unital $*$-endomorphisms
+$\pi_n : M \to M$ such that $\varphi(x) = [(\pi_n(x))_n]_\omega$ for all $x \in M$.
+
+Every type $\mathrm{II}_1$ factor with the Jung property is self-tracially stable (Proposition
+3.3.14 of [arXiv:2004.02293](https://arxiv.org/abs/2004.02293)), and $R$ is the unique
+$R^\omega$-embeddable separable self-tracially stable type $\mathrm{II}_1$ factor (Theorem 2.4 of
+[arXiv:1907.03359](https://arxiv.org/abs/1907.03359)). -/
+def IsSelfTraciallyStable (M : VonNeumannAlgebra H) (τ : FaithfulNormalTracialState M)
+    (ω : Ultrafilter ℕ) : Prop :=
+  ∀ φ : M.toStarSubalgebra →⋆ₐ[ℂ] TracialUltrapower M τ ω,
+    (∀ x, ultrapowerTrace τ ω (φ x) = τ x) →
+    ∃ π : ℕ → (M.toStarSubalgebra →⋆ₐ[ℂ] M.toStarSubalgebra),
+      (∀ n x, τ (π n x) = τ x) ∧
+      ∀ x : M.toStarSubalgebra,
+        ∃ hx : (fun n => π n x) ∈ BoundedSeq M,
+          φ x = ultrapowerMk τ ω ⟨fun n => π n x, hx⟩
 
 end TracialUltrapower
 
@@ -872,6 +943,57 @@ theorem connes_embedding_problem.variants.matricial_microstates :
       [TopologicalSpace.SeparableSpace H] (M : VonNeumannAlgebra H),
       IsTypeII1Factor M →
       ∀ (τM : FaithfulNormalTracialState M), HasMatricialMicrostates M τM := by
+  sorry
+
+/--
+**Uniqueness of the hyperfinite $\mathrm{II}_1$ factor among Jung factors (open).**
+
+Is every type $\mathrm{II}_1$ factor $M$ on a separable Hilbert space with the Jung property
+(every trace-preserving embedding $M \to M^\omega$ is unitarily conjugate to the diagonal
+embedding) necessarily hyperfinite?
+
+By Atkinson–Kunnawalkam Elayavalli ([arXiv:1907.03359](https://arxiv.org/abs/1907.03359)) and
+Atkinson–Goldbring–Kunnawalkam Elayavalli (Theorem 3.1.3 of
+[arXiv:2004.02293](https://arxiv.org/abs/2004.02293)), the hyperfinite factor $R$ is the unique
+$R^\omega$-embeddable separable type $\mathrm{II}_1$ factor with the Jung property. Following the
+negative solution of Connes' embedding problem, this question is equivalent to Question 3.3.12 of
+[arXiv:2004.02293](https://arxiv.org/abs/2004.02293) (does there exist a non-embeddable separable
+type $\mathrm{II}_1$ factor with the Jung property?); see also
+[arXiv:2101.10467](https://arxiv.org/abs/2101.10467).
+-/
+@[category research open, question, AMS 46]
+theorem jung_property_implies_isHyperfinite :
+    ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+      [TopologicalSpace.SeparableSpace H] (M : VonNeumannAlgebra H)
+      (τM : FaithfulNormalTracialState M),
+      IsTypeII1Factor M →
+      (∀ ω : Ultrafilter ℕ, (ω : Filter ℕ) ≤ cofinite → HasJungProperty M τM ω) →
+      IsHyperfinite M := by
+  sorry
+
+/--
+**Uniqueness of the hyperfinite $\mathrm{II}_1$ factor among self-tracially stable factors
+(open).**
+
+Is every self-tracially stable type $\mathrm{II}_1$ factor $M$ on a separable Hilbert space
+necessarily hyperfinite?
+
+By Theorem 2.4 of Atkinson–Kunnawalkam Elayavalli
+([arXiv:1907.03359](https://arxiv.org/abs/1907.03359)), $R$ is the unique $R^\omega$-embeddable
+separable self-tracially stable type $\mathrm{II}_1$ factor. Following the negative solution of
+Connes' embedding problem, this asks whether any non-embeddable self-tracially stable separable
+type $\mathrm{II}_1$ factor exists; see Section 3.3 of
+[arXiv:2004.02293](https://arxiv.org/abs/2004.02293) and
+[arXiv:2101.10467](https://arxiv.org/abs/2101.10467).
+-/
+@[category research open, question, AMS 46]
+theorem selfTraciallyStable_implies_isHyperfinite :
+    ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+      [TopologicalSpace.SeparableSpace H] (M : VonNeumannAlgebra H)
+      (τM : FaithfulNormalTracialState M),
+      IsTypeII1Factor M →
+      (∀ ω : Ultrafilter ℕ, (ω : Filter ℕ) ≤ cofinite → IsSelfTraciallyStable M τM ω) →
+      IsHyperfinite M := by
   sorry
 
 end Conjecture
@@ -995,6 +1117,34 @@ theorem fullAlgebra_euclidean_hasMatricialMicrostates (n : ℕ) (hn : 0 < n) :
       rfl
     rw [hval, hprod w, sub_self, norm_zero]
     exact hε
+
+/-- Every unital $*$-homomorphism out of $B(\mathbb{C}) \cong \mathbb{C}$ into its tracial
+ultrapower coincides with the diagonal embedding, so $B(\mathbb{C})$ has the Jung property. -/
+@[category test, AMS 46]
+theorem fullAlgebra_complex_hasJungProperty (τ : FaithfulNormalTracialState (fullAlgebra ℂ))
+    (ω : Ultrafilter ℕ) : HasJungProperty (fullAlgebra ℂ) τ ω := by
+  intro φ _
+  refine ⟨1, by simp, by simp, fun x => ?_⟩
+  have hx : x = (x.1 1) • (1 : (fullAlgebra ℂ).toStarSubalgebra) := by
+    apply Subtype.ext; ext; simp
+  conv_lhs => rw [hx]
+  conv_rhs => rw [hx]
+  simp [map_smul]
+
+/-- The one-dimensional algebra $B(\mathbb{C}) \cong \mathbb{C}$ is self-tracially stable
+(witnessed by the constant sequence of identity endomorphisms). -/
+@[category test, AMS 46]
+theorem fullAlgebra_complex_isSelfTraciallyStable (τ : FaithfulNormalTracialState (fullAlgebra ℂ))
+    (ω : Ultrafilter ℕ) : IsSelfTraciallyStable (fullAlgebra ℂ) τ ω := by
+  intro φ _
+  refine ⟨fun _ => StarAlgHom.id ℂ _, fun _ _ => rfl, fun x => ?_⟩
+  refine ⟨⟨‖(x : ℂ →L[ℂ] ℂ)‖, fun _ => le_rfl⟩, ?_⟩
+  have hx : x = (x.1 1) • (1 : (fullAlgebra ℂ).toStarSubalgebra) := by
+    apply Subtype.ext; ext; simp
+  calc φ x = φ ((x.1 1) • 1) := by rw [← hx]
+    _ = diagEmbedding (fullAlgebra ℂ) τ ω ((x.1 1) • 1) := by simp [map_smul]
+    _ = diagEmbedding (fullAlgebra ℂ) τ ω x := by rw [← hx]
+    _ = ultrapowerMk τ ω ⟨fun _ => x, _⟩ := rfl
 
 end Tests
 
