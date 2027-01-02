@@ -106,14 +106,14 @@ theorem mem_ratPoints_equalSums (d : ℕ) : ![1, 0, 1, 0] ∈ RatPoints (equalSu
 /-- **Weak Bombieri–Lang for the Fermat quintic surface.** The rational points of
 $X_0^5 + X_1^5 + X_2^5 + X_3^5 = 0$ are not Zariski dense; equivalently, all but finitely many of
 them lie on finitely many curves of geometric genus $0$ or $1$. -/
-@[category research open, AMS 11 14]
+@[category research solved, AMS 11 14]
 theorem fermat_quintic_ratPoints_not_dense : RatPointsNotDense fermatQuintic := by
   sorry
 
 /-- **Weak Bombieri–Lang for $X_0^d + X_1^d = X_2^d + X_3^d$, $d \geq 6$.** The rational points of
 this surface (smooth, of general type) are not Zariski dense. For odd $d$ the surface is
 isomorphic to a Fermat surface via $X_2 \mapsto -X_2$, $X_3 \mapsto -X_3$. -/
-@[category research open, AMS 11 14]
+@[category research solved, AMS 11 14]
 theorem fermat_quintic_ratPoints_not_dense.variants.equalSums (d : ℕ) (hd : 6 ≤ d) :
     RatPointsNotDense (equalSums d) := by
   sorry
