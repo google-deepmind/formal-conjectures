@@ -93,7 +93,8 @@ The **Erdős–Hanani conjecture**, packing version, proved by Rödl [Ro85]: for
 $2 \leq r < k$,
 $$\lim_{n \to \infty} \frac{m(n, k, r)}{\binom{n}{r}/\binom{k}{r}} = 1.$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000049"]
 theorem erdos_hanani_packing (k r : ℕ) (hr : 2 ≤ r) (hk : r < k) :
     Filter.Tendsto
       (fun n => (maxPacking n k r : ℝ) / ((n.choose r : ℝ) / (k.choose r : ℝ)))
@@ -105,7 +106,8 @@ The **Erdős–Hanani conjecture**, covering version, proved by Rödl [Ro85]: fo
 $2 \leq r < k$,
 $$\lim_{n \to \infty} \frac{M(n, k, r)}{\binom{n}{r}/\binom{k}{r}} = 1.$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000049"]
 theorem erdos_hanani_covering (k r : ℕ) (hr : 2 ≤ r) (hk : r < k) :
     Filter.Tendsto
       (fun n => (minCovering n k r : ℝ) / ((n.choose r : ℝ) / (k.choose r : ℝ)))
