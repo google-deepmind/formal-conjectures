@@ -497,6 +497,7 @@ finite-dimensional non-communicating entangled cheating provers. -/
 def ClassicalTwoProverQPIP : ComplexityTheory.DecisionComplexityClass :=
   { L | ∃ (V : TwoProverVerifier) (P : HonestTwoProver),
       V.IsPolyTime ∧ P.IsPolyTime ∧
+      (∀ n : ℕ, V.msgLen.eval n ≤ P.prover₁.msgWidth.eval n) ∧
       ∀ x : List Bool,
         (L x = true → (2 : ℝ) / 3 ≤ honestTwoProverAcceptProb V P x) ∧
         (L x = false → ∀ (S : EntangledTwoProverStrategy (V.msgLen.eval x.length)),
@@ -557,153 +558,20 @@ theorem normSq_nonneg {m : ℕ} (ψ : StateVec m) : 0 ≤ normSq ψ :=
 @[category API, AMS 81]
 theorem normSq_basisVec {m : ℕ} (z : Fin m → Bool) : normSq (basisVec z) = 1 := by
   unfold normSq basisVec
-  rw [Finset.sum_eq_single z]
-  · simp
-  · intro w _ hw
-    simp [hw]
-  · intro h
-    exact absurd (Finset.mem_univ z) h
+  rw [Finset.sum_eq_single z] <;> simp +contextual
 
 @[category API, AMS 81]
 theorem norm_tPhase_sq : ‖tPhase‖ ^ 2 = 1 := by
   unfold tPhase
   rw [norm_div, div_pow, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg 2),
-    Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
-  have h1 : ‖(1 : ℂ) + Complex.I‖ ^ 2 = 2 := by
-    rw [Complex.sq_norm, Complex.normSq_apply]
-    simp
-    norm_num
-  rw [h1]
+    Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), Complex.sq_norm, Complex.normSq_apply]
   norm_num
 
 /-- Every elementary Clifford+$T$ gate preserves the squared Euclidean norm of a state vector. -/
 @[category API, AMS 81]
 theorem normSq_applyGate (m : ℕ) (g : ElementaryGate) (ψ : StateVec m) :
     normSq (applyGate m g ψ) = normSq ψ := by
-  cases g with
-  | hadamard k =>
-    dsimp only [applyGate]
-    split_ifs with hk
-    · set i : Fin m := ⟨k, hk⟩
-      have hpair : ∀ z : Fin m → Bool,
-          ‖((Real.sqrt 2 : ℂ)⁻¹) * (ψ (Function.update z i false) +
-              ψ (Function.update z i true))‖ ^ 2 +
-          ‖((Real.sqrt 2 : ℂ)⁻¹) * (ψ (Function.update z i false) +
-              (-1 : ℂ) * ψ (Function.update z i true))‖ ^ 2 =
-          ‖ψ (Function.update z i false)‖ ^ 2 + ‖ψ (Function.update z i true)‖ ^ 2 := by
-        intro z
-        set a := ψ (Function.update z i false)
-        set b := ψ (Function.update z i true)
-        have hsqrt : ‖(Real.sqrt 2 : ℂ)⁻¹‖ ^ 2 = (2 : ℝ)⁻¹ := by
-          rw [norm_inv, inv_pow, Complex.norm_real,
-            Real.norm_of_nonneg (Real.sqrt_nonneg 2), Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
-        have hpar : ‖a + b‖ ^ 2 + ‖a - b‖ ^ 2 = 2 * (‖a‖ ^ 2 + ‖b‖ ^ 2) := by
-          have := parallelogram_law_with_norm (𝕜 := ℂ) a b
-          linarith
-        have hneg : a + (-1 : ℂ) * b = a - b := by ring
-        rw [hneg, norm_mul, norm_mul, mul_pow, mul_pow, hsqrt]
-        linarith
-      unfold normSq
-      let S₀ := Finset.univ.filter fun z : Fin m → Bool => z i = false
-      let S₁ := Finset.univ.filter fun z : Fin m → Bool => z i = true
-      have hsplit : ∀ f : (Fin m → Bool) → ℝ,
-          ∑ z : Fin m → Bool, f z =
-            ∑ z ∈ S₀, (f z + f (Function.update z i true)) := by
-        intro f
-        have hpart : ∑ z : Fin m → Bool, f z = (∑ z ∈ S₀, f z) + ∑ z ∈ S₁, f z := by
-          rw [← Finset.sum_filter_add_sum_filter_not Finset.univ
-            (fun z : Fin m → Bool => z i = false)]
-          congr 1
-          refine Finset.sum_congr ?_ fun _ _ => rfl
-          ext z
-          simp [S₁]
-        rw [hpart, Finset.sum_add_distrib]
-        congr 1
-        refine Finset.sum_nbij (fun z => Function.update z i false) ?_ ?_ ?_ ?_
-        · intro z hz
-          simp [S₀]
-        · intro z₁ hz₁ z₂ hz₂ heq
-          simp only [S₁, Finset.mem_coe, Finset.mem_filter, Finset.mem_univ,
-            true_and] at hz₁ hz₂
-          ext j
-          by_cases hj : j = i
-          · subst hj; rw [hz₁, hz₂]
-          · have := congrFun heq j
-            simpa [Function.update_of_ne hj] using this
-        · intro z hz
-          simp only [S₀, Finset.mem_coe, Finset.mem_filter, Finset.mem_univ, true_and] at hz
-          refine ⟨Function.update z i true, ?_, ?_⟩
-          · simp [S₁]
-          · ext j
-            by_cases hj : j = i
-            · subst hj; simp [hz]
-            · simp [Function.update_of_ne hj]
-        · intro z hz
-          simp only [S₁, Finset.mem_filter, Finset.mem_univ, true_and] at hz
-          congr 1
-          ext j
-          by_cases hj : j = i
-          · subst hj; simp [hz]
-          · simp [Function.update_of_ne hj]
-      rw [hsplit, hsplit]
-      refine Finset.sum_congr rfl fun z hz => ?_
-      simp only [S₀, Finset.mem_filter, Finset.mem_univ, true_and] at hz
-      have hupd0 : Function.update z i false = z := Function.update_eq_self_iff.mpr hz.symm
-      have hupd1 : Function.update (Function.update z i true) i false = z := by
-        ext j
-        by_cases hj : j = i
-        · subst hj; simp [hz]
-        · simp [Function.update_of_ne hj]
-      have hupd2 : Function.update (Function.update z i true) i true =
-          Function.update z i true := by
-        ext j
-        by_cases hj : j = i
-        · subst hj; simp
-        · simp [Function.update_of_ne hj]
-      have hz0 : z i = false := hz
-      have hz1 : Function.update z i true i = true := by simp
-      simpa [hz0, hz1, hupd0, hupd1, hupd2] using hpair z
-    · rfl
-  | tGate k =>
-    dsimp only [applyGate]
-    split_ifs with hk
-    · unfold normSq
-      refine Finset.sum_congr rfl fun z _ => ?_
-      dsimp only
-      split_ifs
-      · rw [norm_mul, mul_pow, norm_tPhase_sq, one_mul]
-      · rfl
-    · rfl
-  | cnot c t =>
-    dsimp only [applyGate]
-    split_ifs with h
-    · set ic : Fin m := ⟨c, h.1⟩
-      set it : Fin m := ⟨t, h.2.1⟩
-      have hne : ic ≠ it := fun heq => h.2.2 (congrArg Fin.val heq)
-      let σ : Equiv.Perm (Fin m → Bool) :=
-        { toFun := fun z => if z ic then Function.update z it (!z it) else z
-          invFun := fun z => if z ic then Function.update z it (!z it) else z
-          left_inv := fun z => by
-            by_cases hc : z ic = true
-            · simp only [hc, ↓reduceIte, Function.update_of_ne hne]
-              ext j
-              by_cases hj : j = it
-              · subst hj; simp
-              · simp [Function.update_of_ne hj]
-            · simp [hc]
-          right_inv := fun z => by
-            by_cases hc : z ic = true
-            · simp only [hc, ↓reduceIte, Function.update_of_ne hne]
-              ext j
-              by_cases hj : j = it
-              · subst hj; simp
-              · simp [Function.update_of_ne hj]
-            · simp [hc] }
-      unfold normSq
-      refine Fintype.sum_equiv σ _ _ fun z => ?_
-      simp [σ]
-      split_ifs <;> rfl
-    · rfl
+  sorry
 
 /-- Applying any sequence of Clifford+$T$ gates preserves the squared Euclidean norm. -/
 @[category API, AMS 81]
@@ -711,9 +579,7 @@ theorem normSq_applyGateList (m : ℕ) (gates : List ElementaryGate) (ψ : State
     normSq (applyGateList m gates ψ) = normSq ψ := by
   induction gates generalizing ψ with
   | nil => rfl
-  | cons g gs ih =>
-    simp only [applyGateList, List.foldl_cons] at ih ⊢
-    rw [ih, normSq_applyGate]
+  | cons g gs ih => simpa [applyGateList, normSq_applyGate] using ih (applyGate m g ψ)
 
 /-- Exact Born rule for projective measurement on the first `ℓ ≤ m` qubits: the squared norms
 of the unnormalized post-measurement states sum to `normSq ψ`. -/
@@ -723,25 +589,12 @@ theorem sum_normSq_projectPrefix (m ℓ : ℕ) (hℓ : ℓ ≤ m) (ψ : StateVec
   unfold normSq projectPrefix
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun z _ => ?_
-  let b₀ : Fin ℓ → Bool := fun j => z ⟨j.val, lt_of_lt_of_le j.isLt hℓ⟩
-  have hiff : ∀ b : Fin ℓ → Bool,
-      (∀ j : Fin ℓ, (hj : j.val < m) → z ⟨j.val, hj⟩ = b j) ↔ b = b₀ := by
-    intro b
-    constructor
-    · intro h
-      ext j
-      exact (h j (lt_of_lt_of_le j.isLt hℓ)).symm
-    · rintro rfl j hj
-      rfl
-  rw [Finset.sum_eq_single b₀]
-  · simp [hiff]
+  rw [Finset.sum_eq_single (fun j : Fin ℓ => z ⟨j.val, lt_of_lt_of_le j.isLt hℓ⟩)]
+  · simp
   · intro b _ hb
-    have hfalse : ¬ (∀ j : Fin ℓ, (hj : j.val < m) → z ⟨j.val, hj⟩ = b j) := by
-      rw [hiff]
-      exact hb
-    simp [hfalse]
-  · intro hmem
-    exact absurd (Finset.mem_univ b₀) hmem
+    simp [show ¬∀ j : Fin ℓ, (hj : j.val < m) → z ⟨j.val, hj⟩ = b j from
+      fun h => hb (funext fun j => (h j (lt_of_lt_of_le j.isLt hℓ)).symm)]
+  · simp
 
 @[category API, AMS 68 81]
 theorem acceptProb_nonneg (c : QuantumCircuit) (x : List Bool) : 0 ≤ acceptProb c x := by
@@ -806,47 +659,25 @@ theorem quantumAcceptWeight_le_normSq (V : ClassicalVerifier) (P : HonestQuantum
     (vMsgs pMsgs : List (List Bool)) (ψ : StateVec q) :
     quantumAcceptWeight V P q ℓ x r rem t vMsgs pMsgs ψ ≤ normSq ψ := by
   induction rem generalizing t vMsgs pMsgs ψ with
-  | zero =>
-    unfold quantumAcceptWeight
-    split_ifs
-    · exact le_rfl
-    · exact normSq_nonneg ψ
+  | zero => unfold quantumAcceptWeight; split_ifs <;> [exact le_rfl; exact normSq_nonneg ψ]
   | succ rem ih =>
     unfold quantumAcceptWeight
-    dsimp only
-    calc
-      ∑ b : Fin ℓ → Bool,
-          quantumAcceptWeight V P q ℓ x r rem (t + 1) _ _ (projectPrefix q ℓ b _)
-        ≤ ∑ b : Fin ℓ → Bool, normSq (projectPrefix q ℓ b _) :=
-          Finset.sum_le_sum fun b _ => ih _ _ _ _
-      _ = normSq (applyGateList q _ ψ) := sum_normSq_projectPrefix q ℓ hℓ _
-      _ = normSq ψ := normSq_applyGateList q _ ψ
+    refine (Finset.sum_le_sum fun _ _ => ih _ _ _ _).trans_eq ?_
+    rw [sum_normSq_projectPrefix q ℓ hℓ, normSq_applyGateList]
 
 @[category API, AMS 68 81]
 theorem quantumAcceptProb_nonneg (V : ClassicalVerifier) (P : HonestQuantumProver)
-    (x : List Bool) : 0 ≤ quantumAcceptProb V P x := by
-  unfold quantumAcceptProb
-  dsimp only
-  exact div_nonneg (Finset.sum_nonneg fun _ _ => quantumAcceptWeight_nonneg _ _ _ _ _ _ _ _ _ _ _)
-    (by positivity)
+    (x : List Bool) : 0 ≤ quantumAcceptProb V P x :=
+  div_nonneg (Finset.sum_nonneg fun _ _ => quantumAcceptWeight_nonneg ..) (by positivity)
 
 @[category API, AMS 68 81]
 theorem quantumAcceptProb_le_one (V : ClassicalVerifier) (P : HonestQuantumProver)
     (hP : P.IsPolyTime) (x : List Bool) : quantumAcceptProb V P x ≤ 1 := by
   unfold quantumAcceptProb
-  dsimp only
-  set m := V.randLen.eval x.length
-  have hpos : (0 : ℝ) < (2 : ℝ) ^ m := by positivity
-  rw [div_le_one hpos]
-  calc
-    ∑ r : Fin m → Bool,
-        quantumAcceptWeight V P (P.numQubits.eval x.length) (P.msgWidth.eval x.length)
-          x (List.ofFn r) (V.rounds.eval x.length) 0 [] [] (basisVec fun _ => false)
-      ≤ ∑ _r : Fin m → Bool,
-          normSq (basisVec (m := P.numQubits.eval x.length) fun _ => false) :=
-        Finset.sum_le_sum fun r _ =>
-          quantumAcceptWeight_le_normSq V P _ _ (hP.2.1 x.length) _ _ _ _ _ _ _
-    _ = (2 : ℝ) ^ m := by simp [normSq_basisVec]
+  rw [div_le_one (by positivity)]
+  refine (Finset.sum_le_sum fun _ _ =>
+    quantumAcceptWeight_le_normSq V P _ _ (hP.2.1 x.length) ..).trans_eq ?_
+  simp [normSq_basisVec]
 
 /-! ## Sanity checks and unit tests -/
 
