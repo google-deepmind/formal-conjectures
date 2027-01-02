@@ -18,30 +18,69 @@ module
 public import FormalConjecturesUtil
 
 /-!
-# OEIS A029790
+# Numbers whose decimal digits are absent from their square and cube
 
-Numbers `k` such that none of the digits of `k` appear in `k^2` or `k^3`.
-It is conjectured that there are at most 27 such numbers.
+The sequence lists the positive integers $k$ such that none of the decimal digits of $k$ appear
+in $k^2$ or in $k^3$.
 
 *References:*
-- [OEIS A029790](https://oeis.org/A029790)
+- [A029790](https://oeis.org/A029790)
 -/
 
 @[expose] public section
 
-namespace OeisA029790
+namespace OeisA29790
 
-/-- A number `k` is "Good" if none of the digits of `k` appear in `k^2` or `k^3`. -/
-def Good (k : ℕ) : Prop :=
-  0 < k ∧ ∀ d, d ∈ (k.digits 10) → d ∉ (k^2).digits 10 ∧ d ∉ (k^3).digits 10
+/-- A positive integer $k$ such that none of the decimal digits of $k$ appear in $k^2$ or in $k^3$. -/
+def A (k : ℕ) : Prop :=
+  0 < k ∧ ∀ d ∈ Nat.digits 10 k, d ∉ Nat.digits 10 (k ^ 2) ∧ d ∉ Nat.digits 10 (k ^ 3)
+
+@[category test, AMS 11]
+theorem a_2 : A 2 := by
+  unfold A
+  decide
+
+@[category test, AMS 11]
+theorem a_3 : A 3 := by
+  unfold A
+  decide
+
+@[category test, AMS 11]
+theorem a_7 : A 7 := by
+  unfold A
+  decide
+
+@[category test, AMS 11]
+theorem a_8 : A 8 := by
+  unfold A
+  decide
+
+@[category test, AMS 11]
+theorem a_22 : A 22 := by
+  unfold A
+  decide
+
+@[category test, AMS 11]
+theorem not_a_0 : ¬ A 0 := by
+  unfold A
+  decide
+
+@[category test, AMS 11]
+theorem not_a_4 : ¬ A 4 := by
+  unfold A
+  decide
 
 /--
-There are fewer than 28 positive integers `k` such that none of the
-digits of `k` appear in the decimal representations of `k^2` and `k^3`.
+There are fewer than $28$ positive integers $k$ such that none of the decimal digits of $k$
+appear in $k^2$ or in $k^3$.
+
+"I strongly conjecture that a(28) does not exist.
+If a(28) exists, then a(28) > 10^20."
+- Manfred Scheucher, [A029790](https://oeis.org/A029790), Jul 23 2015
 -/
 @[category research open, AMS 11]
 theorem fewer_than_28_digit_avoiding :
-    ∃ (s : Finset ℕ), (∀ k, k ∈ s ↔ Good k) ∧ s.card < 28 := by
+    ∃ (s : Finset ℕ), (∀ k, k ∈ s ↔ A k) ∧ s.card < 28 := by
   sorry
 
-end OeisA029790
+end OeisA29790
