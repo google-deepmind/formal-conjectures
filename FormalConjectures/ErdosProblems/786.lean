@@ -20,7 +20,12 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 786
 
-*Reference:* [erdosproblems.com/786](https://www.erdosproblems.com/786)
+*References:*
+- [erdosproblems.com/786](https://www.erdosproblems.com/786)
+- [Ge26] Gessel, D., research note (2026).
+  [Gist](https://gist.github.com/declangessel/f807fd0a11bea766cd1d2e7ae717b7a3/5c39c80c3e68b334b39ae24c1807eefc14ea68ed#file-manuscript-md)
+- [Li26] Li, S., *A negative answer to Erdős Problem #786*.
+  [arXiv:2609.37471](https://arxiv.org/abs/2609.37471) (2026).
 -/
 
 @[expose] public section
@@ -35,7 +40,7 @@ open Erdos786
 
 -- TODO : add variants that allow repetition.
 -- According to the updated website, Erdos likely intended repetitions to be allowed here
--- however, the analogous questions without repetition are also open.
+-- however, the analogous questions without repetition have negative answers [Li26].
 /--
 `Nat.IsMulCardSet A` means that `A` is a set of natural numbers that
 satisfies the property that $a_1\cdots a_r = b_1\cdots b_s$ with $a_i, b_j\in A$
@@ -45,24 +50,32 @@ def Set.IsMulCardSet {α : Type*} [CommMonoid α] (A : Set α) :=
   ∀ (a b : Finset α) (_ :↑a ⊆ A) (_ : ↑b ⊆ A) (_ : a.prod id = b.prod id),
     a.card = b.card
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $\epsilon > 0$. Is there some set $A\subset\mathbb{N}$ of density $> 1 - \epsilon$
 such that $a_1\cdots a_r = b_1\cdots b_s$ with $a_i, b_j\in A$ can only hold when
 $r = s$?
+
+The answer is no: such a set has density at most $7/8$ [Ge26]. See also [Li26].
 -/
-@[category research open, question, AMS 11]
-theorem erdos_786.parts.i : ∀ ε > 0, ε ≤ 1 →
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://github.com/WoshuaJolk/jig-verifier/blob/f8b1f084d62fcfa81ae9c26000cd04da51a865a4/Submissions/Erdos786DistinctDensityRefuted/BadPrimes.lean"]
+theorem erdos_786.parts.i : ¬ ∀ ε > 0, ε ≤ 1 →
     ∃ (A : Set ℕ) (δ : ℝ), 0 ∉ A ∧ 1 - ε < δ ∧ A.HasDensity δ ∧ A.IsMulCardSet := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Is there some set $A\subset\{1, ..., N\}$ of size $\geq (1 - o(1))N$ such that
 $a_1\cdots a_r = b_1\cdots b_s$ with $a_i, b_j\in A$ can only hold when
 $r = s$?
+
+The answer is no [Li26].
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://github.com/daizisheng/erdos-786/blob/496a7cc69e5d2c5c113e08ca184b706e1dd7d76f/lean/Erdos786/Final.lean#L11"]
 theorem erdos_786.parts.ii :
-    ∃ (A : ℕ → Set ℕ) (f : ℕ → ℝ) (_ : f =o[atTop] (1 : ℕ → ℝ)),
+    ¬ ∃ (A : ℕ → Set ℕ) (f : ℕ → ℝ) (_ : f =o[atTop] (1 : ℕ → ℝ)),
     ∀ N, A N ⊆ Set.Icc 1 (N + 1) ∧ (1 - f N) * N ≤ (A N).ncard ∧ (A N).IsMulCardSet := by
   sorry
 
