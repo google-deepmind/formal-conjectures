@@ -120,22 +120,26 @@ theorem erdos_78.variants.little_o_sqrt :
         ∀ᶠ n in atTop, NoHomogeneousSet (explicitGraph adj n) ⌈f n⌉₊ := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Cohen [Co15] constructed explicit graphs on $n$ vertices with no clique and no independent set
 of size $2^{(\log \log n)^C}$, for some constant $C > 0$.
 -/
-@[category research solved, AMS 5 68]
+@[category research solved, AMS 5 68, formal_proof using lean4 at
+  "https://github.com/ztian9959-cmd/erdos78-formalization/blob/6358f21babe9599de94afac58efb44781b059aa5/Solution.lean#L83"]
 theorem erdos_78.variants.cohen :
     ∃ C > (0 : ℝ), ∃ adj : List Bool × ℕ × ℕ → Bool, IsPolyTime adj ∧
       ∀ᶠ n in atTop,
         NoHomogeneousSet (explicitGraph adj n) ⌈(2 : ℝ) ^ (log (log n)) ^ C⌉₊ := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Li [Li23b] improved this to explicit graphs on $n$ vertices with no clique and no independent set
 of size $(\log n)^C$, for some constant $C > 0$.
 -/
-@[category research solved, AMS 5 68]
+@[category research solved, AMS 5 68, formal_proof using lean4 at
+  "https://github.com/ztian9959-cmd/erdos78-formalization/blob/6358f21babe9599de94afac58efb44781b059aa5/Solution.lean#L93"]
 theorem erdos_78.variants.li :
     ∃ C > (0 : ℝ), ∃ adj : List Bool × ℕ × ℕ → Bool, IsPolyTime adj ∧
       ∀ᶠ n in atTop, NoHomogeneousSet (explicitGraph adj n) ⌈(log n) ^ C⌉₊ := by
@@ -152,12 +156,14 @@ theorem erdos_78.variants.strongly_explicit :
       ∀ᶠ n in atTop, NoHomogeneousSet (stronglyExplicitGraph adj n) ⌈c * log n⌉₊ := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The construction of Li [Li23b] is strongly explicit: there are graphs on $n$ vertices with no
 clique and no independent set of size $(\log n)^C$, for some constant $C > 0$, whose adjacency
 queries are answered in time polynomial in $\log n$.
 -/
-@[category research solved, AMS 5 68]
+@[category research solved, AMS 5 68, formal_proof using lean4 at
+  "https://github.com/ztian9959-cmd/erdos78-formalization/blob/6358f21babe9599de94afac58efb44781b059aa5/Solution.lean#L102"]
 theorem erdos_78.variants.li_strongly_explicit :
     ∃ C > (0 : ℝ), ∃ adj : ℕ × ℕ × ℕ → Bool, IsPolyTime adj ∧
       ∀ᶠ n in atTop, NoHomogeneousSet (stronglyExplicitGraph adj n) ⌈(log n) ^ C⌉₊ := by
