@@ -123,7 +123,8 @@ fields recalled in the introduction of [LSZ25], here for one form over $K = \mat
 notes that the first explicit values of $\nu(d)$, of tower type, are due to Wooley [Wo98], see
 `green_98.variants.wooley`.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000019"]
 theorem green_98.variants.birch :
     ∀ d : ℕ, Odd d → ∃ ν : ℕ, ∀ n : ℕ, ν < n → HasNontrivialZero d n := by
   sorry
