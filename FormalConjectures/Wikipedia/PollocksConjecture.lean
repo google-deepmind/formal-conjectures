@@ -29,6 +29,11 @@ Every positive integer is the sum of at most 5 tetrahedral numbers.
 - Frederick Pollock, *On the extension of the principle of Fermat's theorem on the polygonal numbers to the higher order of series whose ultimate differences are constant*, Abstracts of the Papers Communicated to the Royal Society of London **5** (1850), 922–924
 - H. E. Salzer and N. Levine, *Table of integers not exceeding 100000 that are not expressible as the sum of four tetrahedral numbers*, Math. Comp. **12** (1958), 141–144
 - [MathWorld: Pollock's Conjecture](https://mathworld.wolfram.com/PollocksConjecture.html)
+- L. Euler, *Proposita quacunque progressione ab vnitate incipiente, quaeritur, quot eius terminos
+  ad minimum addi oporteat, vt omnes numeri producantur* (E558), Opuscula analytica **1** (1783),
+  296–309, [Euler Archive](https://scholarlycommons.pacific.edu/euler-works/558/). On p. 297
+  Euler reports a rule of Béguelin for the figurate numbers, whose case $1, 4, 10, 20, 35, \dots$
+  is this conjecture.
 -/
 
 @[expose] public section
