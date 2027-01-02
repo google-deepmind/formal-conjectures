@@ -70,6 +70,20 @@ theorem erdos_617.variants.r_eq_4 {V : Type} [Fintype V] [DecidableEq V]
   sorry
 
 /--
+Qiankai Tong formalised the case $r=12$ in Lean. Sneiderman and Astra give
+an independent proof of this case in Theorem B of
+[their paper](https://github.com/Robby955/erdos-617-fixed-cases/releases/tag/cutoff-2026-11-25-v3).
+-/
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000100"]
+theorem erdos_617.variants.r_eq_12 {V : Type} [Fintype V] [DecidableEq V]
+    (hV : Fintype.card V = 12^2 + 1) (coloring : Sym2 V → Fin 12) :
+    ∃ (S : Finset V) (k : Fin 12),
+      S.card = 12 + 1 ∧
+      ∀ u ∈ S, ∀ v ∈ S, u ≠ v → coloring s(u, v) ≠ k := by
+  sorry
+
+/--
 Erdős and Gyárfás [ErGy99] showed this property fails for infinitely many $r$ if we replace $r^2+1$
 by $r^2$.
 -/
