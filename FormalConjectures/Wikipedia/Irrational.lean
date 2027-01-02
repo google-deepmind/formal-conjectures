@@ -45,8 +45,14 @@ theorem algebraicIndependent_e_pi :
 
 /--
 Is $e + \pi$ irrational?
+
+The answer is yes: Shumar gave a Lean proof, which also bounds the irrationality exponent,
+registered as
+[PALOMAR-2027-01-02-000043](https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-02-000043).
+It adapts OpenAI's Lean sources on transcendence.
 -/
-@[category research open, question, AMS 33]
+@[category research solved, question, AMS 33, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-02-000043"]
 theorem irrational_e_plus_pi :
     Irrational (e + π) := by
   sorry
