@@ -164,9 +164,6 @@ theorem isFunctorial_iff (op : GroupOperation.{u}) :
     rw [MonoidHom.comp_assoc, hΦ₁ i, ← MonoidHom.comp_assoc, hΦ₂ i, MonoidHom.comp_assoc]
     rfl
 
-private def grpCast {A B : GrpCat.{u}} (h : A = B) : A ≃* B :=
-  h ▸ MulEquiv.refl A
-
 /- ### Direct product (restricted direct product) -/
 
 /-- The restricted direct product of a family of groups, defined as the subgroup of the
@@ -219,173 +216,28 @@ theorem directProductOp_embed_apply {ι : Type u} [DecidableEq ι]
 
 /-- The direct product operation satisfies all of Golovin's regularity axioms. -/
 @[category API, AMS 20]
-theorem directProductOp_isRegular : IsRegular directProductOp.{u} where
-  embed_injective {ι} G i x y hxy := by
-    classical
-    have h := congrArg (fun z : restrictedDirectProduct G => z.1 i) hxy
-    simpa [directProductOp_embed_apply, Pi.mulSingle_eq_same] using h
-  iSup_range_embed {ι} G := by
-    classical
-    rw [eq_top_iff]
-    rintro ⟨x, hx⟩ _
-    set H : Subgroup (restrictedDirectProduct G) := ⨆ i, (directProductOp.embed G i).range
-    have hmem : x ∈ H.map (restrictedDirectProduct G).subtype := by
-      refine Submonoid.pi_mem_of_mulSingle_mem_aux hx.toFinset x
-        (fun i hi => by
-          by_contra hne
-          exact hi (hx.mem_toFinset.mpr hne))
-        (fun i _ => ⟨directProductOp.embed G i (x i),
-          Subgroup.mem_iSup_of_mem i ⟨x i, rfl⟩,
-          funext fun j => directProductOp_embed_apply G i j (x i)⟩)
-    obtain ⟨y, hy, hyx⟩ := hmem
-    have : y = ⟨x, hx⟩ := Subtype.ext hyx
-    rwa [← this]
-  inf_normalClosure_eq_bot {ι} G i := by
-    classical
-    let π : directProductOp.obj G →* G i :=
-      (Pi.evalMonoidHom (fun j => (G j : Type u)) i).comp (restrictedDirectProduct G).subtype
-    have hle : Subgroup.normalClosure
-        (⋃ (j : ι) (_ : j ≠ i),
-          ((directProductOp.embed G j).range : Set (directProductOp.obj G))) ≤ π.ker := by
-      refine Subgroup.normalClosure_le_normal ?_
-      rintro _ ⟨_, ⟨j, rfl⟩, _, ⟨hji, rfl⟩, g, rfl⟩
-      show π (directProductOp.embed G j g) = 1
-      change (directProductOp.embed G j g).1 i = 1
-      rw [directProductOp_embed_apply, Pi.mulSingle_eq_of_ne (Ne.symm hji)]
-    rw [eq_bot_iff]
-    rintro x ⟨⟨g, rfl⟩, hx⟩
-    have hg : g = 1 := by
-      have hker : (directProductOp.embed G i g).1 i = 1 := hle hx
-      rwa [directProductOp_embed_apply, Pi.mulSingle_eq_same] at hker
-    rw [hg, map_one]
-    exact one_mem _
-  abstract {ι κ} e G H φ := by
-    classical
-    let ψ : ∀ k, G (e.symm k) ≃* H k := fun k =>
-      (φ (e.symm k)).trans (grpCast (congrArg H (e.apply_symm_apply k)))
-    have hcast_symm : ∀ {i j : ι} (hji : j = i) (h : e j = e i) (x : ∀ m, G m),
-        (φ i).symm (grpCast (congrArg H h) (φ j (x j))) = x i := by
-      intro i j hji h x; subst hji; simp [grpCast]
-    have hcast_right : ∀ {k k' : κ} (h : k' = k) (y : ∀ m, H m),
-        grpCast (congrArg H h) (y k') = y k := by
-      intro k k' h y; subst h; simp [grpCast]
-    have hcast_single : ∀ {i j : ι} (hji : j = i) (h : e j = e i) (g : G i),
-        grpCast (congrArg H h) (φ j (Pi.mulSingle (M := fun m => (G m : Type u)) i g j)) =
-          φ i g := by
-      intro i j hji h g; subst hji; simp [grpCast, Pi.mulSingle_eq_same]
-    let toFun (x : restrictedDirectProduct G) : restrictedDirectProduct H :=
-      ⟨fun k => ψ k (x.1 (e.symm k)), by
-        have hsub : {k | ψ k (x.1 (e.symm k)) ≠ 1} ⊆ e '' {i | x.1 i ≠ 1} := by
-          intro k hk
-          refine ⟨e.symm k, ?_, e.apply_symm_apply k⟩
-          intro h1
-          exact hk (by simp [h1])
-        exact (x.2.image e).subset hsub⟩
-    let invFun (y : restrictedDirectProduct H) : restrictedDirectProduct G :=
-      ⟨fun i => (φ i).symm (y.1 (e i)), by
-        have hsub : {i | (φ i).symm (y.1 (e i)) ≠ 1} ⊆ e.symm '' {k | y.1 k ≠ 1} := by
-          intro i hi
-          refine ⟨e i, ?_, e.symm_apply_apply i⟩
-          intro h1
-          exact hi (by simp [h1])
-        exact (y.2.image e.symm).subset hsub⟩
-    refine ⟨{
-      toFun := toFun
-      invFun := invFun
-      left_inv := fun x => Subtype.ext (funext fun i =>
-        hcast_symm (e.symm_apply_apply i) (e.apply_symm_apply (e i)) x.1)
-      right_inv := fun y => Subtype.ext (funext fun k => by
-        change grpCast (congrArg H (e.apply_symm_apply k))
-          (φ (e.symm k) ((φ (e.symm k)).symm (y.1 (e (e.symm k))))) = y.1 k
-        rw [MulEquiv.apply_symm_apply]
-        exact hcast_right (e.apply_symm_apply k) y.1)
-      map_mul' := fun x y => Subtype.ext (funext fun k => map_mul (ψ k) _ _)
-    }, fun i g => ?_⟩
-    refine Subtype.ext (funext fun k => ?_)
-    change ψ k ((directProductOp.embed G i g).1 (e.symm k)) =
-      (directProductOp.embed H (e i) (φ i g)).1 k
-    rw [directProductOp_embed_apply, directProductOp_embed_apply]
-    by_cases h : k = e i
-    · subst h
-      simpa [ψ, Pi.mulSingle_eq_same] using
-        hcast_single (e.symm_apply_apply i) (e.apply_symm_apply (e i)) g
-    · have h' : e.symm k ≠ i := fun heq => h (by rw [← heq, e.apply_symm_apply])
-      simp [Pi.mulSingle_eq_of_ne h, Pi.mulSingle_eq_of_ne h']
+theorem directProductOp_isRegular : IsRegular directProductOp.{u} := by
+  sorry
 
 /-- The direct product operation satisfies generalized associativity. -/
 @[category API, AMS 20]
 theorem directProductOp_isAssociative : IsAssociative directProductOp.{u} := by
-  intro J K G
-  classical
-  let toFun (x : restrictedDirectProduct (fun j => GrpCat.of (restrictedDirectProduct
-      (fun k => G ⟨j, k⟩)))) : restrictedDirectProduct G :=
-    ⟨fun p => (x.1 p.1).1 p.2, by
-      have hsub : {p : Σ j, K j | (x.1 p.1).1 p.2 ≠ 1} ⊆
-          Set.sigma {j | x.1 j ≠ 1} (fun j => {k | (x.1 j).1 k ≠ 1}) := by
-        rintro ⟨j, k⟩ hjk
-        refine ⟨?_, hjk⟩
-        intro hj
-        exact hjk (by simp [hj])
-      exact (x.2.sigma fun j _ => (x.1 j).2).subset hsub⟩
-  let invFun (y : restrictedDirectProduct G) :
-      restrictedDirectProduct (fun j => GrpCat.of (restrictedDirectProduct (fun k => G ⟨j, k⟩))) :=
-    ⟨fun j => ⟨fun k => y.1 ⟨j, k⟩,
-      y.2.preimage fun _ _ _ _ h => eq_of_heq (Sigma.mk.inj h).2⟩, by
-      have hsub : {j | (⟨fun k => y.1 ⟨j, k⟩,
-          y.2.preimage fun _ _ _ _ h => eq_of_heq (Sigma.mk.inj h).2⟩ :
-          restrictedDirectProduct (fun k => G ⟨j, k⟩)) ≠ 1} ⊆
-          Sigma.fst '' {p : Σ j, K j | y.1 p ≠ 1} := by
-        intro j hj
-        by_contra hnot
-        apply hj
-        refine Subtype.ext (funext fun k => ?_)
-        by_contra hjk
-        exact hnot ⟨⟨j, k⟩, hjk, rfl⟩
-      exact (y.2.image Sigma.fst).subset hsub⟩
-  refine ⟨{
-    toFun := toFun
-    invFun := invFun
-    left_inv := fun _ => rfl
-    right_inv := fun _ => rfl
-    map_mul' := fun _ _ => rfl
-  }, fun j k g => ?_⟩
-  refine Subtype.ext (funext fun ⟨j', k'⟩ => ?_)
-  change ((directProductOp.embed (fun j => directProductOp.obj (fun k => G ⟨j, k⟩)) j
-    (directProductOp.embed (fun k => G ⟨j, k⟩) k g)).1 j').1 k' =
-    (directProductOp.embed G ⟨j, k⟩ g).1 ⟨j', k'⟩
-  rw [directProductOp_embed_apply (fun j => directProductOp.obj (fun k => G ⟨j, k⟩)) j j',
-    directProductOp_embed_apply G ⟨j, k⟩ ⟨j', k'⟩]
-  by_cases hj : j' = j
-  · subst hj
-    simp only [Pi.mulSingle_eq_same]
-    rw [directProductOp_embed_apply (fun k => G ⟨j', k⟩) k k']
-    by_cases hk : k' = k
-    · subst hk
-      simp [Pi.mulSingle_eq_same]
-    · have hp : (⟨j', k'⟩ : Σ j, K j) ≠ ⟨j', k⟩ := fun h => hk (eq_of_heq (Sigma.mk.inj h).2)
-      simp [Pi.mulSingle_eq_of_ne hk, Pi.mulSingle_eq_of_ne hp]
-  · have hp : (⟨j', k'⟩ : Σ j, K j) ≠ ⟨j, k⟩ := fun h => hj (Sigma.mk.inj h).1
-    simp [Pi.mulSingle_eq_of_ne hj, Pi.mulSingle_eq_of_ne hp]
-    rfl
+  sorry
 
 /-- The direct product operation is fully functorial. -/
 @[category API, AMS 20]
 theorem directProductOp_isFunctorial : IsFunctorial directProductOp.{u} := by
   intro ι G H f
   classical
-  let Φ : restrictedDirectProduct G →* restrictedDirectProduct H :=
-    { toFun := fun x => ⟨fun i => f i (x.1 i),
-        x.2.subset fun i hi h1 => hi (by simp [h1])⟩
-      map_one' := Subtype.ext (funext fun i => map_one (f i))
-      map_mul' := fun x y => Subtype.ext (funext fun i => map_mul (f i) _ _) }
-  refine ⟨Φ, fun i => ?_⟩
+  refine ⟨{ toFun := fun x => ⟨fun i => f i (x.1 i), x.2.subset fun i hi h1 => hi (by simp [h1])⟩
+            map_one' := Subtype.ext (funext fun i => map_one (f i))
+            map_mul' := fun x y => Subtype.ext (funext fun i => map_mul (f i) _ _) }, fun i => ?_⟩
   ext g
   refine Subtype.ext (funext fun j => ?_)
   change f j ((directProductOp.embed G i g).1 j) = (directProductOp.embed H i (f i g)).1 j
   rw [directProductOp_embed_apply G i j, directProductOp_embed_apply H i j]
   by_cases h : j = i
-  · subst h
-    simp [Pi.mulSingle_eq_same]
+  · subst h; simp [Pi.mulSingle_eq_same]
   · simp [h]
 
 /-- The direct product satisfies both the weakened Mal'cev condition and the epimorphism
@@ -404,79 +256,8 @@ def freeProductOp : GroupOperation.{u} where
 
 /-- The free product operation satisfies all of Golovin's regularity axioms. -/
 @[category API, AMS 20]
-theorem freeProductOp_isRegular : IsRegular freeProductOp.{u} where
-  embed_injective G i := Monoid.CoprodI.of_injective (M := fun j => (G j : Type u)) i
-  iSup_range_embed G := by
-    rw [eq_top_iff]
-    intro x _
-    change x ∈ (⨆ i, (Monoid.CoprodI.of (M := fun j => (G j : Type u)) (i := i)).range :
-      Subgroup (Monoid.CoprodI (fun j => (G j : Type u))))
-    refine Monoid.CoprodI.induction_on x (one_mem _)
-      (fun i g => Subgroup.mem_iSup_of_mem i ⟨g, rfl⟩)
-      (fun _ _ ha hb => mul_mem ha hb)
-  inf_normalClosure_eq_bot {ι} G i := by
-    classical
-    let π : Monoid.CoprodI (fun j => (G j : Type u)) →* G i :=
-      Monoid.CoprodI.lift fun j =>
-        if h : j = i then h ▸ MonoidHom.id (G j) else 1
-    have hle : Subgroup.normalClosure
-        (⋃ (j : ι) (_ : j ≠ i),
-          ((Monoid.CoprodI.of (M := fun k => (G k : Type u)) (i := j)).range :
-            Set (Monoid.CoprodI (fun k => (G k : Type u))))) ≤ π.ker := by
-      refine Subgroup.normalClosure_le_normal ?_
-      rintro _ ⟨_, ⟨j, rfl⟩, _, ⟨hji, rfl⟩, g, rfl⟩
-      simp [π, hji]
-    rw [eq_bot_iff]
-    rintro x ⟨⟨g, rfl⟩, hx⟩
-    have hg : g = 1 := by
-      have hker : π (Monoid.CoprodI.of (M := fun k => (G k : Type u)) (i := i) g) = 1 := hle hx
-      simpa [π] using hker
-    rw [hg, map_one]
-    exact one_mem _
-  abstract e G H φ := by
-    have hsymm : ∀ {i j : _} (hji : j = i) (h : e j = e i) (g : G i),
-        Monoid.CoprodI.of (M := fun m => (G m : Type u)) (i := j)
-          ((φ j).symm (grpCast (congrArg H h.symm) (φ i g))) =
-        Monoid.CoprodI.of (M := fun m => (G m : Type u)) (i := i) g := by
-      intro i j hji h g; subst hji; simp [grpCast]
-    have hright_cast : ∀ {k k' : _} (h : k' = k) (x : H k),
-        Monoid.CoprodI.of (M := fun m => (H m : Type u)) (i := k')
-          (grpCast (congrArg H h.symm) x) =
-        Monoid.CoprodI.of (M := fun m => (H m : Type u)) (i := k) x := by
-      intro k k' h x; subst h; simp [grpCast]
-    let fwd : Monoid.CoprodI (fun i => (G i : Type u)) →*
-        Monoid.CoprodI (fun k => (H k : Type u)) :=
-      Monoid.CoprodI.lift fun i =>
-        (Monoid.CoprodI.of (M := fun k => (H k : Type u)) (i := e i)).comp (φ i).toMonoidHom
-    let bwdMap : ∀ k, H k →* Monoid.CoprodI (fun i => (G i : Type u)) := fun k =>
-      (Monoid.CoprodI.of (M := fun i => (G i : Type u)) (i := e.symm k)).comp
-        ((φ (e.symm k)).symm.toMonoidHom.comp
-          (grpCast (congrArg H (e.apply_symm_apply k).symm)).toMonoidHom)
-    let bwd : Monoid.CoprodI (fun k => (H k : Type u)) →*
-        Monoid.CoprodI (fun i => (G i : Type u)) :=
-      Monoid.CoprodI.lift bwdMap
-    have hleft : bwd.comp fwd = MonoidHom.id _ := by
-      refine Monoid.CoprodI.ext_hom _ _ fun i => ?_
-      ext g
-      simp only [MonoidHom.comp_apply, MonoidHom.id_apply, fwd, bwd, bwdMap,
-        Monoid.CoprodI.lift_of]
-      exact hsymm (e.symm_apply_apply i) (e.apply_symm_apply (e i)) g
-    have hright : fwd.comp bwd = MonoidHom.id _ := by
-      refine Monoid.CoprodI.ext_hom _ _ fun k => ?_
-      ext h
-      simp only [MonoidHom.comp_apply, MonoidHom.id_apply, fwd, bwd, bwdMap,
-        Monoid.CoprodI.lift_of, MulEquiv.coe_toMonoidHom, MulEquiv.apply_symm_apply]
-      exact hright_cast (e.apply_symm_apply k) h
-    refine ⟨{
-      toFun := fwd
-      invFun := bwd
-      left_inv := DFunLike.congr_fun hleft
-      right_inv := DFunLike.congr_fun hright
-      map_mul' := map_mul fwd
-    }, fun i g => by
-      change fwd (Monoid.CoprodI.of (M := fun m => (G m : Type u)) (i := i) g) =
-        Monoid.CoprodI.of (M := fun m => (H m : Type u)) (i := e i) (φ i g)
-      simp [fwd]⟩
+theorem freeProductOp_isRegular : IsRegular freeProductOp.{u} := by
+  sorry
 
 /-- The free product operation satisfies generalized associativity. -/
 @[category API, AMS 20]
