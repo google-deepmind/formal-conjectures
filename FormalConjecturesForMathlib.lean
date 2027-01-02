@@ -69,6 +69,7 @@ public import FormalConjecturesForMathlib.Combinatorics.Additive.RestrictedSumse
 public import FormalConjecturesForMathlib.Combinatorics.Additive.VCDim
 public import FormalConjecturesForMathlib.Combinatorics.Basic
 public import FormalConjecturesForMathlib.Combinatorics.BoundaryWeightedGraph
+public import FormalConjecturesForMathlib.Combinatorics.CubeComplex.Special
 public import FormalConjecturesForMathlib.Combinatorics.Digraph.AcyclicSet
 public import FormalConjecturesForMathlib.Combinatorics.Digraph.Tournament
 public import FormalConjecturesForMathlib.Combinatorics.DistinctSubsetProducts
