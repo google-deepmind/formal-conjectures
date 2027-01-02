@@ -169,7 +169,8 @@ theorem green_89.variants.exponential :
 /-- For arbitrarily small $\varepsilon$, the strict majority set in an odd-dimensional
 binary cube forces every stable linear subspace to have codimension at least $c/\varepsilon$.
 This follows from [IW23, Lemma 4.11] for affine restrictions of the majority function. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-02-000026"]
 theorem green_89.variants.majority_lower_bound :
     ∃ c > (0 : ℝ), ∀ δ > (0 : ℝ), ∃ ε ∈ Set.Ioo (0 : ℝ) δ, ∃ n : ℕ, Odd n ∧
       ∀ V : Submodule (ZMod 2) (𝔽₂ n),
