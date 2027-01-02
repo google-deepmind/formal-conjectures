@@ -73,7 +73,8 @@ theorem erdos_589.variants.furedi_lower_bound :
 
 /-- Erdős thought that $g(n)\gg n$, but in fact $g(n)=o(n)$.
 Füredi [Fu91b] proved this using the density Hales–Jewett theorem. -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000047"]
 theorem erdos_589.variants.sublinear :
     (fun n => (g n : ℝ)) =o[atTop] (fun n : ℕ => (n : ℝ)) := by
   sorry
@@ -81,7 +82,8 @@ theorem erdos_589.variants.sublinear :
 /-- Balogh and Solymosi [BaSo18] improved the upper bound to
 $g(n)\ll n^{5/6+o(1)}$. Equivalently, for every $\varepsilon>0$,
 $g(n)\ll n^{5/6+\varepsilon}$. -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000047"]
 theorem erdos_589.variants.balogh_solymosi :
     ∀ ε : ℝ, 0 < ε → (fun n => (g n : ℝ)) =O[atTop]
       (fun n : ℕ => (n : ℝ) ^ (5 / 6 + ε : ℝ)) := by
