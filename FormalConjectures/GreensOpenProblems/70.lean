@@ -31,8 +31,14 @@ public import FormalConjecturesUtil
   [doi:10.1007/s00454-005-1177-z](https://doi.org/10.1007/s00454-005-1177-z)
 - [PoWo10] Pór, A. and Wood, D. R., *On visibility and blockers*. J. Comput. Geom. 1 (2010),
   29-40. [arXiv:0912.1150](https://arxiv.org/abs/0912.1150)
+- [Ko26] Kominers, S. D., *A Proof of the Big Line or Big Clique Conjecture*.
+  [Hexagon:2612.01532v1](https://hexagonmath.org/2612.01532v1) (2026).
+- [LiSu26] Li, Y. and Sun, T., *The big-line–big-clique conjecture for finite planar point sets*.
+  [Preprint](https://github.com/Dingmao-wx/big-line-big-clique/blob/54d389ea/paper/main.pdf) (2026).
 - [Sa26] Sarkar, S. (Neel), *The Big-Line-Big-Clique Conjecture is True*.
   [arXiv:2612.20478](https://arxiv.org/abs/2612.20478) (2026).
+- [Th26] Thrubwell, N., *Collinear triples, cubic curves and visibility Ramsey*.
+  [Hexagon:2612.01655v1](https://hexagonmath.org/2612.01655v1) (2026).
 -/
 
 @[expose] public section
@@ -79,10 +85,18 @@ conjecture [PoWo10, Conjecture 1]. We read "mutually visible" as "pairwise visib
 $k \leq 3$ are trivial: a set with no three collinear points has all pairs visible. For the
 cases $\ell \leq 5$, see `green_70.variants.five_visible`.
 
-The preprint [Sa26, Corollary 1.2] reports an affirmative answer for $k, \ell \geq 2$, with
-the roles of $k$ and $\ell$ interchanged.
+The conjecture was proved by Kominers [Ko26, Theorem 1], Li and Sun [LiSu26, Theorem 1],
+Sarkar [Sa26, Corollary 1.2], and Thrubwell [Th26, p. 1].
+
+Lean 4 formalizations of the proofs in [Ko26], [LiSu26], and [Sa26] are available.
 -/
-@[category research open, question, AMS 5 52]
+@[category research solved, question, AMS 5 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000076&version=1",
+  formal_proof using lean4 at
+    "https://github.com/Dingmao-wx/big-line-big-clique/blob/b3ac46d16b663ef2341963b47980e4fb93eb339c/Exact.lean#L4",
+  formal_proof using lean4 at
+    "https://github.com/n33levo/big-line-big-clique-lean/blob/d8521c537959cb4426e5559ac767d677ef0be043/Lean/BLBC.lean#L10"]
 theorem green_70 :
     ∀ k ℓ : ℕ, ∃ n₀ : ℕ, ∀ P : Finset (ℝ × ℝ),
       n₀ ≤ #P → HasCollinear k P ∨ HasMutuallyVisible ℓ P := by
