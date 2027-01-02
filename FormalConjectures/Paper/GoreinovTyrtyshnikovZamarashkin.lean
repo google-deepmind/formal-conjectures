@@ -72,4 +72,56 @@ theorem one_column {n : ℕ} (hn : 0 < n) (U : Matrix (Fin n) (Fin 1) ℝ)
     rw [Ring.inverse_eq_inv, norm_inv, Real.norm_eq_abs]
     exact (inv_le_comm₀ hpos (Real.sqrt_pos.2 hn')).2 hentry
 
+/-- For $n \ge 4$ and $r \in \{3,n-3\}$, some $r$ rows of a real $n \times r$ matrix
+with orthonormal columns form an invertible submatrix whose inverse has spectral norm
+at most $\sqrt{200/157}\,\sqrt n$. -/
+@[category research solved, AMS 15 65, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-02-000063&version=1"]
+theorem submatrix_inverse_bound.variants.rank_three {n r : ℕ}
+    (hn : 4 ≤ n) (hr : r = 3 ∨ r = n - 3)
+    (U : Matrix (Fin n) (Fin r) ℝ) (hU : U.transpose * U = 1) :
+    ∃ rows : Fin r ↪ Fin n,
+      let S := U.submatrix rows id
+      S.det ≠ 0 ∧ ‖S⁻¹‖ ≤ Real.sqrt (200 / 157) * Real.sqrt n := by
+  sorry
+
+/-- For $n \ge 5$ and $r \in \{4,n-4\}$, some $r$ rows of a real $n \times r$ matrix
+with orthonormal columns form an invertible submatrix whose inverse has spectral norm
+at most $\sqrt{100000/55202}\,\sqrt n$. -/
+@[category research solved, AMS 15 65, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-02-000063&version=1"]
+theorem submatrix_inverse_bound.variants.rank_four {n r : ℕ}
+    (hn : 5 ≤ n) (hr : r = 4 ∨ r = n - 4)
+    (U : Matrix (Fin n) (Fin r) ℝ) (hU : U.transpose * U = 1) :
+    ∃ rows : Fin r ↪ Fin n,
+      let S := U.submatrix rows id
+      S.det ≠ 0 ∧ ‖S⁻¹‖ ≤ Real.sqrt (100000 / 55202) * Real.sqrt n := by
+  sorry
+
+/-- For $n \ge 6$ and $r \in \{5,n-5\}$, some $r$ rows of a real $n \times r$ matrix
+with orthonormal columns form an invertible submatrix whose inverse has spectral norm
+at most $\sqrt{100000/36587}\,\sqrt n$. -/
+@[category research solved, AMS 15 65, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-02-000063&version=1"]
+theorem submatrix_inverse_bound.variants.rank_five {n r : ℕ}
+    (hn : 6 ≤ n) (hr : r = 5 ∨ r = n - 5)
+    (U : Matrix (Fin n) (Fin r) ℝ) (hU : U.transpose * U = 1) :
+    ∃ rows : Fin r ↪ Fin n,
+      let S := U.submatrix rows id
+      S.det ≠ 0 ∧ ‖S⁻¹‖ ≤ Real.sqrt (100000 / 36587) * Real.sqrt n := by
+  sorry
+
+/-- For $n \ge 7$ and $r \in \{6,n-6\}$, some $r$ rows of a real $n \times r$ matrix
+with orthonormal columns form an invertible submatrix whose inverse has spectral norm
+at most $\sqrt{100000/23279}\,\sqrt n$. -/
+@[category research solved, AMS 15 65, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-02-000063&version=1"]
+theorem submatrix_inverse_bound.variants.rank_six {n r : ℕ}
+    (hn : 7 ≤ n) (hr : r = 6 ∨ r = n - 6)
+    (U : Matrix (Fin n) (Fin r) ℝ) (hU : U.transpose * U = 1) :
+    ∃ rows : Fin r ↪ Fin n,
+      let S := U.submatrix rows id
+      S.det ≠ 0 ∧ ‖S⁻¹‖ ≤ Real.sqrt (100000 / 23279) * Real.sqrt n := by
+  sorry
+
 end GoreinovTyrtyshnikovZamarashkin
