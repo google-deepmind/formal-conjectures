@@ -43,6 +43,13 @@ Combinatorics 4 (1997), Research Paper 11.
 
 [BFL15] Bohman, T., Frieze, A., and Lubetzky, E., _Random triangle removal_,
 Advances in Mathematics 280 (2015), 379--438.
+
+[OAI26] OpenAI, [The sharp terminal leave in random triangle removal](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/188.md) (2026).
+
+[Ke26] P. Keevash, *The terminal leave in random greedy hypergraph matching*,
+[arXiv:2610.20414](https://arxiv.org/abs/2610.20414) (2026).
+
+[An26] X. An, [Bounds from the sharp terminal leave theorem](https://github.com/dawncx0825/JSP000960-triangle-removal/blob/1dc368365fa431367bf3eb484451c5f60e5d134e/lean/JSP960/Quantitative.lean) (2026).
 -/
 
 @[expose] public section
@@ -138,8 +145,12 @@ Erdős Problem #1155, Part 1 [Bo98, p.231]:
 
 $\mathbb{E}[f(n)] \asymp n^{3/2}$, i.e., there exist constants $c_1, c_2 > 0$ such that for all
 sufficiently large $n$, $c_1 \cdot n^{3/2} \leq \mathbb{E}[f(n)] \leq c_2 \cdot n^{3/2}$.
+
+Yes. OpenAI [OAI26] and Keevash [Ke26] proved that $f(n)/n^{3/2}$ converges in $L^2$ to
+$1/(2\sqrt{2})$. Its expectation therefore tends to the same positive constant. See also
+`expected_order` in [An26].
 -/
-@[category research open, question, AMS 5 60]
+@[category research solved, question, AMS 5 60]
 theorem erdos_1155.parts.i :
     ∃ c₁ c₂ : ℝ, 0 < c₁ ∧ 0 < c₂ ∧
       ∃ N₀ : ℕ, ∀ n : ℕ, n ≥ N₀ →
@@ -152,8 +163,11 @@ Erdős Problem #1155, Part 2 [Bo98, p.231]:
 
 $f(n) \ll n^{3/2}$ almost surely, i.e., there exists $C > 0$ such that with
 probability tending to $1$, $f(n) \leq C \cdot n^{3/2}$.
+
+Yes. The $L^2$ limit of OpenAI [OAI26] and Keevash [Ke26] implies convergence in probability,
+so any $C > 1/(2\sqrt{2})$ works. See also `terminal_tail` in [An26].
 -/
-@[category research open, question, AMS 5 60]
+@[category research solved, question, AMS 5 60]
 theorem erdos_1155.parts.ii :
     ∃ C : ℝ, 0 < C ∧
       Tendsto (fun n : ℕ =>
