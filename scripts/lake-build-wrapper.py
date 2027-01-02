@@ -196,13 +196,13 @@ class BuildOutputProcessor:
         If the target contains a colon (e.g. batteries:extraDep), it is treated
         as a non-file target and no filename is generated.
         """
-        match = re.search(r'\[(\d+)/(\d+)\]\s+(\S+)\s+([^\s]+)', line)
+        match = re.search(r'\[(\d+)/(\d+)\]\s+(\S+)\s+((?:«[^»]*»|[^\s«»])+)', line)
         if not match:
             return {}
 
         target = match.group(4)
-        # Non-file targets contain a colon (e.g., "batteries:extraDep").
-        if ':' in target:
+        # Non-file targets contain a colon outside guillemets (e.g., "batteries:extraDep").
+        if self._has_unquoted_colon(target):
             file_path = None
         else:
             file_path = self.module_to_path(target)
@@ -213,6 +213,19 @@ class BuildOutputProcessor:
             'target': target,
             'file': file_path,
         }
+
+    @staticmethod
+    def _has_unquoted_colon(target: str) -> bool:
+        """Return True if `target` contains a ':' outside `«...»` guillemets."""
+        depth = 0
+        for ch in target:
+            if ch == '«':
+                depth += 1
+            elif ch == '»':
+                depth = max(0, depth - 1)
+            elif ch == ':' and depth == 0:
+                return True
+        return False
 
     @staticmethod
     def module_to_path(target: str) -> str:
