@@ -31,6 +31,11 @@ or the [Golomb graph]
 
 - [OAI26] OpenAI, *The Euclidean plane is not five-colorable*. OpenAI Math Release preprint (2026).
   https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026/paper.pdf
+
+*Claimed proof that the answer is 7:*
+- [OAI26b] OpenAI, *The chromatic number of the Euclidean plane is seven*. OpenAI Math Release
+  preprint (December 2026, not yet refereed).
+  https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-chromatic-number-of-the-Euclidean-plane-is-seven-December-9-2026/paper.pdf
 -/
 
 @[expose] public section
@@ -57,6 +62,10 @@ such that no two points at distance 1 from each other have the same color?
 
 It is known that $6 \leq \chi(\mathbb{R}^2) \leq 7$; see `HadwigerNelsonAtLeastSix` and
 `HadwigerNelsonAtMostSeven`.
+
+OpenAI claims a proof that the answer is $7$ [OAI26b], with a
+[Lean proof](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/Geometry/PlaneColoring/Erdos508.lean#L52)
+of this statement. There is no Palomar entry for it yet.
 -/
 @[category research open, question value, AMS 52]
 theorem HadwigerNelsonProblem :
