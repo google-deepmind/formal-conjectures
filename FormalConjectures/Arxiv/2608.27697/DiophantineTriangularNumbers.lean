@@ -50,8 +50,12 @@ def HasTriangularPair (n : ℤ) : Prop :=
 /--
 **Sporadic values (Conjecture 12).** There are infinitely many integers
 $n \not\equiv 2, 5 \pmod{9}$ for which no $D(n)$ pair of triangular numbers exists.
+
+The conjecture holds: Brown gave a Lean proof, registered as
+[PALOMAR-2026-12-21-000069](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000069).
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000069"]
 theorem infinite_sporadic_no_triangular_pair :
     {n : ℤ | n % 9 ≠ 2 ∧ n % 9 ≠ 5 ∧ ¬ HasTriangularPair n}.Infinite := by
   sorry

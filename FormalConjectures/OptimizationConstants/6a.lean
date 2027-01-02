@@ -58,7 +58,9 @@ theorem c6a_eq_half : C6a = 1 / 2 := by
 
 /-- The upper bound $C_{6a} \le 1/2$ [F1995]. It holds because in the family of all subsets of a
 finite set, every element belongs to exactly half of the sets. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000160&version=1"]
 theorem c6a_upper_bound : C6a ≤ 1 / 2 := by
   sorry
 
@@ -69,7 +71,9 @@ theorem c6a_upper_bound_improved : C6a < 1 / 2 := by
 
 /-- The first lower bound, $(3 - \sqrt 5) / 2$, proved independently in [AHS2022], [CL2022] and
 [S2022]. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000160&version=1"]
 theorem c6a_lower_bound_first : (3 - Real.sqrt 5) / 2 ≤ C6a := by
   sorry
 

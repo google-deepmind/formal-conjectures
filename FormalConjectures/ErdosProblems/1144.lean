@@ -66,7 +66,8 @@ with probability 1?
 Gou and Xu [GoXu26] proved this holds almost surely in Theorem 1.1 using independent uniform prime
 signs extended completely multiplicatively.
 -/
-@[category research solved, question, AMS 11 60]
+@[category research solved, question, AMS 11 60, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000057"]
 theorem erdos_1144 {Ω : Type*} [MeasureSpace Ω] {f : Ω → ℕ → ℝ}
     (hf : RandomMultiplicative f) :
     ∀ᵐ ω ∂volume,
