@@ -95,7 +95,36 @@ a winning strategy. -/
 @[category research solved, AMS 5 91]
 theorem rect_winning (m n : ℕ) (hm : 1 ≤ m) (hn : 1 ≤ n) (hne : (m, n) ≠ (1, 1)) :
     Winning (rect m n) := by
-  sorry
+  have h_t_mem : (m - 1, n - 1) ∈ rect m n := by
+    have hm' : m - 1 < m := by omega
+    have hn' : n - 1 < n := by omega
+    show (m - 1, n - 1) ∈ Finset.range m ×ˢ Finset.range n
+    exact Finset.mem_product.mpr ⟨Finset.mem_range.mpr hm', Finset.mem_range.mpr hn'⟩
+
+  have h_t_ne_zero : (m - 1, n - 1) ≠ (0, 0) := by
+    intro h
+    have h1 : m - 1 = 0 := congrArg Prod.fst h
+    have h2 : n - 1 = 0 := congrArg Prod.snd h
+    apply hne
+    have hm1 : m = 1 := by omega
+    have hn1 : n = 1 := by omega
+    rw [hm1, hn1]
+
+  have h_main : Winning (rect m n) := by
+    by_cases h : Winning (chomp (rect m n) (m - 1, n - 1))
+    · rw [Winning] at h
+      obtain ⟨sq, hsq_mem, hsq_ne_zero, hsq_not_win⟩ := h
+      have hsq_rect : sq ∈ rect m n := (Finset.mem_filter.mp hsq_mem).1
+      have hsq_idem : chomp (chomp (rect m n) (m - 1, n - 1)) sq = chomp (rect m n) sq :=
+        chomp_idem_top m n sq hsq_rect
+      have hsq_not_win' : ¬ Winning (chomp (rect m n) sq) := by
+        rw [← hsq_idem]
+        exact hsq_not_win
+      rw [Winning]
+      exact ⟨sq, hsq_rect, hsq_ne_zero, hsq_not_win'⟩
+    · rw [Winning]
+      exact ⟨(m - 1, n - 1), h_t_mem, h_t_ne_zero, h⟩
+  exact h_main
 
 /-- For any $n \times n$ Chomp board with $n \ge 2$, removing $(1, 1)$ (leaving an L-shaped board
 of two equal arms) is a winning opening move. -/
