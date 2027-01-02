@@ -51,6 +51,18 @@ character formula was proved in full generality by Andersen [An85] and for suffi
 dominant highest weights by Joseph [Jo85, Theorem 2.21] (and extended to Kac–Moody algebras by
 Kumar and Mathieu, and via path models by Littelmann).
 
+A closely related open problem is the *saturation of Demazure characters* [BJK24]: let $Q \subseteq
+\mathfrak{h}^*$ be the root lattice and let $P_\lambda^w = \operatorname{conv}_{\mathbb{Q}}
+(\operatorname{wt} V_w(\lambda))$ be the Demazure weight polytope. The Demazure character
+$\operatorname{ch} V_w(\lambda)$ is *saturated* if every weight $\mu \in P_\lambda^w$ with
+$\lambda - \mu \in Q$ appears with nonzero coefficient in $\operatorname{ch} V_w(\lambda)$.
+Besson, Jeralds, and Kiers proved saturation for all classical Lie types ($A_r, B_r, C_r, D_r$)
+and exceptional types $F_4, G_2$ [BJK24, Theorem 1.1], and conjectured it for the remaining
+exceptional types $E_6, E_7, E_8$ [BJK24, Remark 1.2 & Conjecture 11.4] (and hence for all
+semisimple Lie algebras, since saturation is preserved under direct products). Type $E_6$ was
+subsequently verified by Kiers, while types $E_7$ and $E_8$—as well as a uniform proof across all
+types—remain open [BJK26].
+
 *References:*
 - [Wikipedia: Demazure character formula](https://en.wikipedia.org/wiki/Demazure_character_formula)
 - [Wikipedia: Demazure module](https://en.wikipedia.org/wiki/Demazure_module)
@@ -63,6 +75,11 @@ Kumar and Mathieu, and via path models by Littelmann).
   (1985), 389–419.
 - S. Kato, *Demazure character formula for semi-infinite flag varieties*, Math. Ann. **371**
   (2018), 1769–1801, https://arxiv.org/abs/1605.04953.
+- [BJK24] M. Besson, S. Jeralds, and J. Kiers, *Weight polytopes and saturation of Demazure
+  characters*, Math. Ann. **388** (2024), 4449–4486,
+  https://doi.org/10.1007/s00208-023-02624-8, https://arxiv.org/abs/2202.05405.
+- [BJK26] M. Besson, S. Jeralds, and J. Kiers, *Reduction rules for Demazure modules* (2026),
+  https://arxiv.org/abs/2602.13966.
 -/
 
 @[expose] public section
@@ -398,6 +415,85 @@ theorem demazure_character_formula_longest
     formalChar H (⊤ : Submodule K V) =
       demazureOp (LieAlgebra.IsKilling.rootSystem H) (l.map Subtype.val)
         (AddMonoidAlgebra.single lam (1 : ℤ)) := by
+  sorry
+
+/-! ### Saturation of Demazure characters -/
+
+/-- The *root lattice* $Q \subseteq \mathfrak{h}^*$ is the $\mathbb{Z}$-linear span of the roots
+of `L` relative to `H`. -/
+noncomputable def rootLattice (H : LieSubalgebra K L) [H.IsCartanSubalgebra]
+    [LieModule.IsTriangularizable K H L] : Submodule ℤ (Dual K H) :=
+  Submodule.span ℤ (Set.range (LieAlgebra.IsKilling.rootSystem H).root)
+
+/-- A formal character $f \in \mathbb{Z}[\mathfrak{h}^*]$ is *saturated* (with respect to the root
+lattice $Q$ and a reference weight $\lambda$) if every weight $\mu$ in the rational convex hull of
+the support of $f$ satisfying $\lambda - \mu \in Q$ appears with nonzero coefficient in $f$; see
+[BJK24, Definition 1.3]. -/
+def IsSaturatedCharacter (H : LieSubalgebra K L) [H.IsCartanSubalgebra]
+    [LieModule.IsTriangularizable K H L] (lam : Dual K H)
+    (f : AddMonoidAlgebra ℤ (Dual K H)) : Prop :=
+  ∀ μ : Dual K H, lam - μ ∈ rootLattice H →
+    μ ∈ convexHull ℚ (f.coeff.support : Set (Dual K H)) → μ ∈ f.coeff.support
+
+omit [CharZero K] [LieAlgebra.IsKilling K L] [FiniteDimensional K L]
+  [LieModule.IsTriangularizable K H L] in
+/-- Basic API: a weight $\mu$ lies in the support of `formalChar H M` if and only if the weight
+space $M_\mu = M \cap V_\mu$ is nonzero. -/
+@[category API, AMS 17 20]
+lemma mem_support_formalChar_iff
+    {V : Type*} [AddCommGroup V] [Module K V] [LieRingModule L V] [LieModule K L V]
+    [FiniteDimensional K V] (M : Submodule K V) (μ : Dual K H) :
+    μ ∈ (formalChar H M).coeff.support ↔
+      M ⊓ (LieModule.weightSpace (R := K) (L := H) V μ).toSubmodule ≠ ⊥ := by
+  simp only [formalChar, Finsupp.mem_support_iff, AddMonoidAlgebra.coeff_ofCoeff,
+    Finsupp.ofSupportFinite_coe, ne_eq, Int.natCast_eq_zero, Submodule.finrank_eq_zero]
+
+/-- Test case ($w = 1$): the single-weight character $e^\lambda$ is saturated. -/
+@[category test, AMS 17 20]
+theorem isSaturatedCharacter_single (lam : Dual K H) :
+    IsSaturatedCharacter H lam (AddMonoidAlgebra.single lam (1 : ℤ)) := by
+  intro μ _ hμ
+  have hsupp : ((AddMonoidAlgebra.single lam (1 : ℤ)).coeff.support : Set (Dual K H)) = {lam} := by
+    ext x
+    simp [AddMonoidAlgebra.coeff_single, eq_comm]
+  rw [hsupp, convexHull_singleton] at hμ
+  simpa [hsupp] using hμ
+
+/-- **Demazure character saturation conjecture** (Besson–Jeralds–Kiers [BJK24, Remark 1.2 &
+Conjecture 11.4]): for a finite-dimensional split semisimple Lie algebra $\mathfrak{g}$ over a
+field $K$ of characteristic $0$, a finite-dimensional irreducible module $V(\lambda)$ of highest
+weight $\lambda$, and any Weyl group element $w \in W$, the Demazure character
+$\operatorname{ch} V_w(\lambda)$ is saturated—that is, every weight $\mu$ in the rational convex
+hull $P_\lambda^w = \operatorname{conv}_{\mathbb{Q}}(\operatorname{wt} V_w(\lambda))$ with
+$\lambda - \mu \in Q$ has a nonzero weight space in $V_w(\lambda)$.
+
+Proved for classical types $A_r, B_r, C_r, D_r$ and exceptional types $F_4, G_2$ in
+[BJK24, Theorem 1.1], and verified for type $E_6$ by Kiers; types $E_7$ and $E_8$, as well as a
+uniform proof across all types, remain open [BJK26]. -/
+@[category research open, AMS 14 17 20]
+theorem demazure_character_saturation
+    (b : (LieAlgebra.IsKilling.rootSystem H).Base)
+    (V : Type*) [AddCommGroup V] [Module K V] [LieRingModule L V] [LieModule K L V]
+    [FiniteDimensional K V] [LieModule.IsIrreducible K L V]
+    (lam : Dual K H) (hV : IsHighestWeightModule b V lam)
+    (w : (LieAlgebra.IsKilling.rootSystem H).weylGroup) :
+    IsSaturatedCharacter H lam
+      (formalChar H (demazureModule b V lam w).toSubmodule) := by
+  sorry
+
+/-- Operator-level formulation of the Demazure character saturation conjecture [BJK24, Remark 1.2 &
+Conjecture 11.4]: for any dominant integral weight $\lambda$, any $w \in W$, and any reduced word
+$w = s_{i_1} \cdots s_{i_\ell}$, the character $D_{i_1} \cdots D_{i_\ell}(e^\lambda)$ produced by
+the Demazure divided-difference operators is saturated. -/
+@[category research open, AMS 14 17 20]
+theorem demazure_character_saturation.variants.demazureOp
+    (b : (LieAlgebra.IsKilling.rootSystem H).Base)
+    (lam : Dual K H) (hlam : IsDominantIntegralWeight b lam)
+    (w : (LieAlgebra.IsKilling.rootSystem H).weylGroup)
+    (l : List b.support) (hl : IsReducedWord b l w) :
+    IsSaturatedCharacter H lam
+      (demazureOp (LieAlgebra.IsKilling.rootSystem H) (l.map Subtype.val)
+        (AddMonoidAlgebra.single lam (1 : ℤ))) := by
   sorry
 
 end DemazureModules
