@@ -65,11 +65,11 @@ abbrev kerCommutator {F G : Type*} [Group F] [Group G] (φ : F →* G) : Subgrou
 
 /-- The factor-group $N / [F, N]$ associated with a homomorphism $\varphi : F \to G$ with kernel
 $N = \ker \varphi$. -/
-abbrev relatorQuotient {F G : Type*} [Group F] [Group G] (φ : F →* G) : Type _ :=
+abbrev RelatorQuotient {F G : Type*} [Group F] [Group G] (φ : F →* G) : Type _ :=
   φ.ker ⧸ kerCommutator φ
 
 /-- The Schur multiplier $M(G) = H_2(G, \mathbb{Z})$ of a group $G$. -/
-noncomputable abbrev schurMultiplier (G : Type) [Group G] : Type :=
+noncomputable abbrev SchurMultiplier (G : Type) [Group G] : Type :=
   groupHomology (Rep.trivial ℤ G ℤ) 2
 
 /-- The torsion-free rank $\operatorname{rank}(G^{\mathrm{ab}})$ of the abelianization of $G$. -/
@@ -83,7 +83,7 @@ def IsCanonicalInvariants (inv : ℕ × List ℕ) : Prop :=
 
 /-- The canonical finitely generated abelian group
 $\mathbb{Z}^r \times \prod_i \mathbb{Z}/d_i\mathbb{Z}$ determined by a pair `(r, d)`. -/
-abbrev fgAbelianOfInvariants (inv : ℕ × List ℕ) : Type :=
+abbrev FGAbelianOfInvariants (inv : ℕ × List ℕ) : Type :=
   (Fin inv.1 → ℤ) × ∀ i : Fin inv.2.length, ZMod (inv.2.get i)
 
 /-- The canonical invariant-factor pair `(r, [d₁, ..., dₜ])` of $N / [F, N]$ as an invariant of a
@@ -105,8 +105,8 @@ theorem kourovka_1_67 :
       (φ : FreeGroup (Fin (minGenCount G)) →* G),
       Function.Surjective φ →
       IsCanonicalInvariants (kourovka_1_67.answer G) ∧
-      Nonempty (Additive (relatorQuotient φ) ≃+
-        fgAbelianOfInvariants (kourovka_1_67.answer G)) := by
+      Nonempty (Additive (RelatorQuotient φ) ≃+
+        FGAbelianOfInvariants (kourovka_1_67.answer G)) := by
   sorry
 
 /--
@@ -121,8 +121,8 @@ theorem kourovka_1_67.variants.hopf_decomposition
     (G : Type) [Group G] [Group.IsFinitelyPresented G]
     (φ : FreeGroup (Fin (minGenCount G)) →* G)
     (hφ : Function.Surjective φ) :
-    Nonempty (Additive (relatorQuotient φ) ≃+
-      schurMultiplier G × (Fin (minGenCount G - abelianizationRank G) → ℤ)) := by
+    Nonempty (Additive (RelatorQuotient φ) ≃+
+      SchurMultiplier G × (Fin (minGenCount G - abelianizationRank G) → ℤ)) := by
   sorry
 
 /-- The commutator subgroup $[F, \ker \varphi]$ is contained in $\ker \varphi$. -/
@@ -134,7 +134,7 @@ theorem commutator_ker_le_ker {F G : Type*} [Group F] [Group G] (φ : F →* G) 
 /-- The factor-group $N / [F, N]$ is abelian. -/
 @[category API, AMS 20]
 theorem relatorQuotient_mul_comm {F G : Type*} [Group F] [Group G] (φ : F →* G)
-    (a b : relatorQuotient φ) : a * b = b * a := by
+    (a b : RelatorQuotient φ) : a * b = b * a := by
   induction a using QuotientGroup.induction_on with
   | H x =>
     induction b using QuotientGroup.induction_on with
@@ -153,7 +153,7 @@ theorem relatorQuotient_mul_comm {F G : Type*} [Group F] [Group G] (φ : F →* 
 /-- If $\varphi : F \to G$ is injective (so $N = 1$), then $N / [F, N]$ is trivial. -/
 @[category API, AMS 20]
 theorem relatorQuotient_subsingleton_of_injective {F G : Type*} [Group F] [Group G]
-    (φ : F →* G) (hφ : Function.Injective φ) : Subsingleton (relatorQuotient φ) := by
+    (φ : F →* G) (hφ : Function.Injective φ) : Subsingleton (RelatorQuotient φ) := by
   have hker : φ.ker = ⊥ := (MonoidHom.ker_eq_bot_iff φ).mpr hφ
   have hsub : Subsingleton φ.ker := by
     refine ⟨fun a b => ?_⟩
@@ -259,7 +259,7 @@ theorem minGenCount_multiplicative_int : minGenCount (Multiplicative ℤ) = 1 :=
 /-- For the identity presentation of a free group, $N / [F, N]$ is trivial. -/
 @[category test, AMS 20]
 theorem relatorQuotient_id_freeGroup (n : ℕ) :
-    Subsingleton (relatorQuotient (MonoidHom.id (FreeGroup (Fin n)))) :=
+    Subsingleton (RelatorQuotient (MonoidHom.id (FreeGroup (Fin n)))) :=
   relatorQuotient_subsingleton_of_injective _ Function.injective_id
 
 /-- Any free abelian group invariant `(r, [])` satisfies `IsCanonicalInvariants`. -/
@@ -269,7 +269,7 @@ theorem isCanonicalInvariants_free (r : ℕ) : IsCanonicalInvariants (r, []) := 
 
 /-- The canonical invariant `(0, [])` represents the trivial abelian group. -/
 @[category test, AMS 20]
-theorem fgAbelianOfInvariants_zero_nil : Subsingleton (fgAbelianOfInvariants (0, [])) := by
+theorem fgAbelianOfInvariants_zero_nil : Subsingleton (FGAbelianOfInvariants (0, [])) := by
   refine ⟨fun a b => ?_⟩
   ext i
   · exact Fin.elim0 i
