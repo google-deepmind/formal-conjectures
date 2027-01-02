@@ -44,6 +44,7 @@ def IsVertexRun {d : ℕ} (K : Set (E d)) (A : E d →ₗ[ℝ] E d) (x w : ℕ �
     let γ := 1 / ((n : ℝ) + 1)
     x (n + 1) = (1 - γ) • x n + γ • w n
 
+/-- At time zero the step size is one, so the first iterate is the first oracle answer. -/
 @[category test, AMS 90]
 theorem IsVertexRun.first_step {d : ℕ} {K : Set (E d)} {A : E d →ₗ[ℝ] E d} {x w : ℕ → E d}
     (h : IsVertexRun K A x w) : x 1 = w 0 := by
