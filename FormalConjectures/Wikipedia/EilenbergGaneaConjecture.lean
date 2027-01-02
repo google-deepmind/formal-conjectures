@@ -165,9 +165,7 @@ theorem cohomologicalDim_congr {G H : Type} [Group G] [Group H] (e : G ≃* H) :
 @[category API, AMS 18 20]
 theorem cohomologicalDim_eq_zero_of_subsingleton (G : Type) [Group G] [Subsingleton G] :
     cohomologicalDim G = 0 := by
-  refine le_antisymm ?_ bot_le
-  rw [show (0 : ℕ∞) = ((0 : ℕ) : ℕ∞) from rfl, cohomologicalDim_le_iff]
-  intro A k hk
+  refine le_antisymm (sInf_le ⟨0, fun A k hk => ?_, rfl⟩) bot_le
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hk)
   exact isZero_groupCohomology_succ_of_subsingleton A m
 
@@ -213,22 +211,14 @@ theorem HasClassifyingSpaceOfDimLE.mono {G : Type} [Group G] {m n : ℕ} (hmn : 
 @[category API, AMS 20 55]
 theorem geometricDim_le_iff (G : Type) [Group G] (d : ℕ) :
     geometricDim G ≤ d ↔ HasClassifyingSpaceOfDimLE G d := by
-  constructor
-  · intro h
-    set S : Set ℕ∞ := (Nat.cast : ℕ → ℕ∞) '' {m : ℕ | HasClassifyingSpaceOfDimLE G m}
-    have hne : S.Nonempty := by
-      by_contra hempty
-      rw [Set.not_nonempty_iff_eq_empty] at hempty
-      have htop : geometricDim G = ⊤ := by simp [geometricDim, S, hempty]
-      rw [htop] at h
-      exact (WithTop.coe_lt_top d).not_ge h
-    have hmem : sInf S ∈ S := csInf_mem hne
-    rcases hmem with ⟨m, hm, hmeq⟩
-    have hmd : m ≤ d := by
-      exact_mod_cast (hmeq.le.trans h)
-    exact hm.mono hmd
-  · intro h
-    exact sInf_le ⟨d, h, rfl⟩
+  refine ⟨fun h => ?_, fun h => sInf_le ⟨d, h, rfl⟩⟩
+  set S : Set ℕ∞ := (Nat.cast : ℕ → ℕ∞) '' {m : ℕ | HasClassifyingSpaceOfDimLE G m}
+  have hne : S.Nonempty := by
+    by_contra hempty
+    rw [Set.not_nonempty_iff_eq_empty] at hempty
+    simp [geometricDim, S, hempty] at h
+  rcases csInf_mem hne with ⟨m, hm, hmeq⟩
+  exact hm.mono (by exact_mod_cast (hmeq.le.trans h))
 
 /-- `HasClassifyingSpaceOfDimLE` is invariant under group isomorphism. -/
 @[category API, AMS 20 55]
@@ -250,22 +240,16 @@ theorem geometricDim_congr {G H : Type} [Group G] [Group H] (e : G ≃* H) :
 @[category API, AMS 20 55]
 theorem geometricDim_eq_zero_of_subsingleton (G : Type) [Group G] [Subsingleton G] :
     geometricDim G = 0 := by
-  refine le_antisymm ?_ bot_le
-  rw [show (0 : ℕ∞) = ((0 : ℕ) : ℕ∞) from rfl, geometricDim_le_iff]
+  refine le_antisymm (sInf_le ⟨0, ?_, rfl⟩) bot_le
   refine ⟨PUnit, inferInstance, inferInstance, inferInstance, inferInstance, PUnit.unit,
     dimLE_zero_of_discrete PUnit, isAspherical_of_subsingleton PUnit, ?_⟩
   have hsub : Subsingleton (FundamentalGroup PUnit PUnit.unit) := by
-    refine ⟨fun a b => ?_⟩
-    cases a with | of pa =>
-    cases b with | of pb =>
-    congr 1
+    refine ⟨fun ⟨pa⟩ ⟨pb⟩ => congrArg _ ?_⟩
     induction pa using Quotient.ind with | _ fa =>
     induction pb using Quotient.ind with | _ fb =>
     exact congrArg Quotient.mk'' (Path.ext (funext fun _ => Subsingleton.elim _ _))
-  exact ⟨{ toFun := fun _ => 1
-           invFun := fun _ => 1
-           left_inv := fun _ => Subsingleton.elim _ _
-           right_inv := fun _ => Subsingleton.elim _ _
+  exact ⟨{ toFun := fun _ => 1, invFun := fun _ => 1
+           left_inv := fun _ => Subsingleton.elim _ _, right_inv := fun _ => Subsingleton.elim _ _
            map_mul' := fun _ _ => Subsingleton.elim _ _ }⟩
 
 /-- The cyclic group of order $2$ has infinite integral cohomological dimension, since
