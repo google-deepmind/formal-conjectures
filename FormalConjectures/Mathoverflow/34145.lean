@@ -67,7 +67,7 @@ def unitSquare : Set (ℝ × ℝ) :=
   { p | 0 ≤ p.1 ∧ p.1 ≤ 1 ∧ 0 ≤ p.2 ∧ p.2 ≤ 1 }
 
 /-- Converts a rectangle to a set in `ℝ × ℝ`. -/
-def Rectangle.toSet (r : Rectangle) : Set (ℝ × ℝ) :=
+noncomputable def Rectangle.toSet (r : Rectangle) : Set (ℝ × ℝ) :=
   rigidMotion r.start r.rotation '' (scale r.width r.height '' unitSquare)
 
 /-- The standard Lebesgue measure on `ℝ²`. -/
@@ -158,7 +158,8 @@ theorem rectangles_pack_unit_square :
 
 Reference: https://www.sciencedirect.com/science/article/pii/0097316594901163
 -/
-@[category research solved, AMS 51]
+@[category research solved, AMS 51, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000005"]
 theorem rectangles_pack_square_133_div_132 :
     (∃ c : Configuration,
       (∀ n, (c.rect n).toSet ⊆ Rectangle.toSet ⟨133/132, 133/132, (0, 0), 0⟩) ∧
@@ -169,7 +170,8 @@ theorem rectangles_pack_square_133_div_132 :
 
 Reference: https://www.sciencedirect.com/science/article/pii/S0167506008706009
 -/
-@[category research solved, AMS 51]
+@[category research solved, AMS 51, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000005"]
 theorem rectangles_pack_square_501_div_500 :
     (∃ c : Configuration,
       (∀ n, (c.rect n).toSet ⊆ Rectangle.toSet ⟨501/500, 501/500, (0, 0), 0⟩) ∧

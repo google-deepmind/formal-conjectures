@@ -32,18 +32,47 @@ open Algebra (IsQuadraticExtension)
 open NumberField
 
 namespace QuadraticAlgebra
+
+/-- A number field isomorphic to `QuadraticAlgebra ℚ a b` has discriminant `b ^ 2 + 4 * a`, if that
+is a fundamental discriminant. -/
+@[category API, AMS 11]
+lemma numberField_discr_eq {K : Type*} [Field K] [NumberField K] {a b : ℤ}
+    (h : _root_.Int.IsFundamentalDiscr (discr a b))
+    (e : QuadraticAlgebra ℚ (a : ℚ) (b : ℚ) ≃ₐ[ℚ] K) : NumberField.discr K = discr a b := by
+  let f : QuadraticAlgebra ℤ a b ≃ₐ[ℤ] 𝓞 K :=
+    (Int.algEquivIntegralClosure h).trans (e.restrictScalars ℤ).mapIntegralClosure
+  rw [← Algebra.discr_quadraticAlgebra, Algebra.discr_eq_discr_of_algEquiv _ f,
+    ← NumberField.discr_eq_discr K ((basis a b).map f.toLinearEquiv)]
+  rfl
+
 variable {d : ℤ} [Fact <| Squarefree d] [Fact <| d ≠ 1]
 
 /-- The discriminant of `ℚ[√d]` for `d ≥ 2` squarefree congruent to 1 mod 4 is `d`. -/
 @[category textbook, AMS 11, simp]
-lemma discr_rat_of_modEq_one (hd₄ : d ≡ 1 [ZMOD 4]) : discr (QuadraticAlgebra ℚ d 0) = d := by
-  sorry
+lemma discr_rat_of_modEq_one (hd₄ : d ≡ 1 [ZMOD 4]) :
+    NumberField.discr (QuadraticAlgebra ℚ d 0) = d := by
+  obtain ⟨k, rfl⟩ : ∃ k, d = 4 * k + 1 := ⟨d / 4, by rw [Int.ModEq] at hd₄; omega⟩
+  have hdisc : discr k 1 = 4 * k + 1 := by rw [discr_def]; ring
+  refine (numberField_discr_eq (a := k) (b := 1) ?_
+    (changeGeneratorEquiv _ 0 (Units.mk0 (1 / 2) (by norm_num)) (1 / 2) ?_ ?_)).trans hdisc
+  · rw [hdisc, _root_.Int.isFundamentalDiscr_iff_squarefree]
+    exact .inl ⟨hd₄, Fact.out⟩
+  · rw [Units.val_mk0]; push_cast; ring
+  · simp
 
 /-- The discriminant of `ℚ[√d]` for `d ≥ 2` squarefree not congruent to 1 mod 4 is `4 * d`. -/
 @[category textbook, AMS 11, simp]
 lemma discr_rat_of_not_modEq_one (hd₄ : ¬ d ≡ 1 [ZMOD 4]) :
-    discr (QuadraticAlgebra ℚ d 0) = 4 * d := by
-  sorry
+    NumberField.discr (QuadraticAlgebra ℚ d 0) = 4 * d := by
+  have hdisc : discr d 0 = 4 * d := by simp [discr_def]
+  refine (numberField_discr_eq (a := d) (b := 0) ?_
+    (changeGeneratorEquiv (d : ℚ) 0 1 0 (by simp) (by simp))).trans hdisc
+  have h4 : ¬ (2 * 2 : ℤ) ∣ d := fun h ↦
+    absurd ((Fact.out : Squarefree d) 2 h) (by rw [_root_.Int.isUnit_iff]; omega)
+  rw [hdisc, _root_.Int.isFundamentalDiscr_iff_squarefree]
+  refine .inr ⟨by omega, by simpa using Fact.out, ?_⟩
+  rw [Int.ModEq] at hd₄
+  omega
 
 end QuadraticAlgebra
 
@@ -64,7 +93,11 @@ algebra `QuadraticAlgebra K a b` for some `a b : K`. -/
 lemma isQuadraticExtension_iff_exists_quadraticAlgebra :
     IsQuadraticExtension K L ↔ ∃ a b, Nonempty (L ≃ₐ[K] QuadraticAlgebra K a b) where
   mp _ := exists_quadraticAlgebra_of_isQuadraticExtension ..
-  mpr := by rintro ⟨a, b, ⟨e⟩⟩; sorry
+  mpr := by
+    rintro ⟨a, b, ⟨e⟩⟩
+    have : Module.Free K L := Module.Free.of_equiv e.symm.toLinearEquiv
+    refine { finrank_eq_two' := ?_ }
+    rw [e.toLinearEquiv.finrank_eq, QuadraticAlgebra.finrank_eq_two]
 
 end Algebra
 
@@ -77,7 +110,16 @@ variable (K) in
 @[category textbook, AMS 11]
 lemma exists_quadraticAlgebra_of_isQuadraticExtension [IsQuadraticExtension ℚ K] :
     ∃ d ≠ (1 : ℤ), Squarefree d ∧ Nonempty (K ≃+* QuadraticAlgebra ℚ d 0) := by
-  sorry
+  have hsq {a b : ℚ} (e : K ≃ₐ[ℚ] QuadraticAlgebra ℚ a b) :
+      ¬ IsSquare (QuadraticAlgebra.discr a b) :=
+    QuadraticAlgebra.isField_iff_not_isSquare_discr.1
+      (e.symm.toMulEquiv.isField (Field.toIsField K))
+  obtain ⟨a, b, ⟨e⟩⟩ := IsQuadraticExtension.exists_algEquiv_quadraticAlgebra (R := ℚ) (A := K)
+  obtain ⟨d, hd, ⟨e'⟩⟩ := QuadraticAlgebra.Rat.exists_squarefree_algEquiv (a := a) (b := b)
+    fun h ↦ hsq e (h ▸ IsSquare.zero)
+  refine ⟨d, ?_, hd, ⟨(e.trans e').toRingEquiv⟩⟩
+  rintro rfl
+  exact hsq (e.trans e') ⟨2, by norm_num [QuadraticAlgebra.discr_def]⟩
 
 /-- A number field `K` is quadratic iff it is isomorphic to the explicit quadratic field
 `QuadraticAlgebra ℚ d 0` for some squarefree `d : ℤ` not equal to 1. -/
@@ -86,7 +128,11 @@ lemma isQuadraticExtension_iff_exists_quadraticAlgebra :
     IsQuadraticExtension ℚ K ↔
       ∃ d ≠ (1 : ℤ), Squarefree d ∧ Nonempty (K ≃+* QuadraticAlgebra ℚ d 0) where
   mp _ := exists_quadraticAlgebra_of_isQuadraticExtension _
-  mpr := by rintro ⟨d, hd₁, hd, ⟨e⟩⟩; sorry
+  mpr := by
+    rintro ⟨d, hd₁, hd, ⟨e⟩⟩
+    have : Module.Free ℚ K := Module.Free.of_equiv e.toRatAlgEquiv.symm.toLinearEquiv
+    refine { finrank_eq_two' := ?_ }
+    rw [e.toRatAlgEquiv.toLinearEquiv.finrank_eq, QuadraticAlgebra.finrank_eq_two]
 
 /-- An integer `D` is a fundamental discriminant iff it is the discriminant of the explicit
 quadratic field `QuadraticAlgebra ℚ d 0` for some squarefree `d : ℤ` not equal to 1. -/

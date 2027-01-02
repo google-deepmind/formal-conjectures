@@ -91,7 +91,8 @@ Mordell proved $\limsup_{n \to \infty} (1_A \ast 1_A)(n) = \infty$, where $A$ is
 perfect cubes.  Equivalently, the number of representations of $n$ as a sum of two cubes is
 unbounded.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem mordell : limsup (fun n : ℕ => (sumRep cubes n : ℕ∞)) atTop = (⊤ : ℕ∞) := by
   sorry
 
@@ -102,7 +103,8 @@ the set of perfect cubes.
 [Ma35b] Mahler, K., _On the lattice points on curves of genus 1_. Proc. London Math. Soc.
   (2) (1935), 431-466.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018"]
 theorem mahler : ∃ C > (0 : ℝ),
     ∃ᶠ (n : ℕ) in atTop, C * (Real.log n) ^ ((1 : ℝ) / 4) ≤ (sumRep cubes n : ℝ) := by
   sorry

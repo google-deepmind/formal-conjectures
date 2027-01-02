@@ -23,7 +23,7 @@ public import FormalConjecturesUtil
 Tarski proved that the first-order theory of the real ordered field
 $(\mathbb{R}, +, \cdot, -, 0, 1, \le)$ is decidable, and asked whether the same holds for the
 real exponential field $\mathbb{R}_{\exp} = (\mathbb{R}, +, \cdot, -, 0, 1, \le, \exp)$.
-The problem is open. Macintyre and Wilkie proved that the theory of $\mathbb{R}_{\exp}$ is
+Macintyre and Wilkie proved that the theory of $\mathbb{R}_{\exp}$ is
 decidable if the real version of Schanuel's conjecture holds.
 
 Decidability of a theory is formalised in `FirstOrder.Language.Theory.IsDecidable`: the set of
@@ -70,8 +70,12 @@ theorem isDecidable_completeTheory_real_orderedField :
 /--
 **Tarski's exponential function problem.** Is the first-order theory of the real exponential
 field $\mathbb{R}_{\exp} = (\mathbb{R}, +, \cdot, -, 0, 1, \le, \exp)$ decidable?
+
+The answer is yes: Smith gave a Lean proof, registered as
+[PALOMAR-2026-12-19-000024](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000024).
 -/
-@[category research open, question, AMS 3 12]
+@[category research solved, question, AMS 3 12, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000024"]
 theorem tarski_exponential_function_problem :
     (Language.orderedExpField.completeTheory ℝ).IsDecidable := by
   sorry

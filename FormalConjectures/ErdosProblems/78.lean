@@ -102,7 +102,8 @@ theorem erdos_78 :
 Erdős [Er47] gave a simple probabilistic, non-constructive proof that $R(k) > C^k$ for some
 constant $C > 1$. In fact $R(k) > 2^{k/2}$ for all $k \geq 3$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"]
 theorem erdos_78.variants.nonconstructive :
     ∃ C > (1 : ℝ), ∀ᶠ k in atTop, C ^ k < (SimpleGraph.diagonalRamsey k : ℝ) := by
   sorry

@@ -40,4 +40,17 @@ theorem erdos_128 :
         50 * (G.induce V').edgeSet.ncard > Fintype.card V ^ 2) → ¬ G.CliqueFree 3 := by
   sorry
 
+/--
+Unconditional all-$n$ $1/39$ sparse-halves theorem for Erdős Problem 128: if every induced
+subgraph of $G$ on at least $\lfloor n/2 \rfloor$ vertices has more than $n^2 / 39$ edges, then
+$G$ contains a triangle.
+-/
+@[category research solved, AMS 5,
+  formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000057&version=1"]
+theorem erdos_128.variants.constant_39 (V : Type) [Fintype V] (G : SimpleGraph V)
+    (hdense : ∀ V' : Set V, 2 * V'.ncard + 1 ≥ Fintype.card V →
+      39 * (G.induce V').edgeSet.ncard > Fintype.card V ^ 2) :
+    ¬ G.CliqueFree 3 := by
+  sorry
+
 end Erdos128

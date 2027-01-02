@@ -57,7 +57,6 @@ The smallest integer $m$ such that $\sum_{n\leq m} \left(\frac{n}{p}\right)<\eps
 noncomputable def f' (ε : ℝ) (p : ℕ) : ℕ :=
   sInf { m | Erdos981Property ε p m }
 
-set_option linter.style.formal_proof_palomar false in
 /--
 Let $\epsilon > 0$ and $f_\epsilon(p)$ be the smallest integer $m$
 such that $\sum_{n\leq N} \left(\frac{n}{p}\right)<\epsilon N$ for all $N\geq m$. Prove that
@@ -67,7 +66,9 @@ for some $c_\epsilon > 0$.
 Proved by Elliott [El69].
 -/
 @[category research solved, AMS 11, formal_proof using lean4 at
-  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos981.lean#L42"]
+  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos981.lean#L42",
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000141"]
 theorem erdos_981 (ε : ℝ) (hε : 0 < ε) :
     ∃ c > (0 : ℝ), Tendsto (fun x ↦ (∑ p : Nat.primesBelow ⌈x⌉₊, f ε p) * log x / x) atTop (𝓝 c) := by
   sorry
@@ -79,7 +80,9 @@ for some $c_\epsilon > 0$.
 
 Proved by Tang and Zhang [TaZh25].
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000141"]
 theorem erdos_981.variants.first_time (ε : ℝ) (hε : 0 < ε) :
     ∃ c > (0 : ℝ), Tendsto (fun x ↦ (∑ p : Nat.primesBelow ⌈x⌉₊, f' ε p) * log x / x) atTop (𝓝 c) := by
   sorry

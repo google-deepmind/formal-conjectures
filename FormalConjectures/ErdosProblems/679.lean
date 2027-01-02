@@ -56,7 +56,9 @@ DottedCalculator disproved this strengthening. For every additive constant $C$ a
 all sufficiently large $n$ admit $K<k<n$ violating the bound.
 -/
 @[category research solved, question, AMS 11,
-  formal_proof using lean4 at "https://github.com/AItoBit/erdos-679-additive-refutation/blob/4a53d358d1b7ade35d6f696f501c99b4d88c9e4c/Solution.lean"]
+  formal_proof using lean4 at "https://github.com/AItoBit/erdos-679-additive-refutation/blob/4a53d358d1b7ade35d6f696f501c99b4d88c9e4c/Solution.lean",
+  formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-18-000003"]
 theorem erdos_679.parts.ii (C : ℝ) (K : ℕ) :
     ∀ᶠ n : ℕ in atTop, ∃ k < n, K < k ∧
       log (k : ℝ) / log (log k) + C ≤

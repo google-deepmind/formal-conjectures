@@ -104,19 +104,22 @@ theorem erdos_441.variants.chen_dai_infinitely_often :
   sorry
 
 /-- Erdős' construction proves that $g(N) \geq \left(\tfrac{9}{8}N\right)^{1/2}+O(1)$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_441.variants.lower_bound :
     ∃ C : ℝ, ∀ N : ℕ, √(9 / 8 * N) - C ≤ g N := by
   sorry
 
 /-- Erdős [Er51b] proved $g(N) \leq (4N)^{1/2}+O(1)$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_441.variants.erdos_upper_bound :
     ∃ C : ℝ, ∀ N : ℕ, (g N : ℝ) ≤ √(4 * N) + C := by
   sorry
 
 /-- Chen [Ch98] established the asymptotic $g(N) \sim \left(\tfrac{9}{8}N\right)^{1/2}$. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_441.variants.chen :
     (fun N : ℕ ↦ (g N : ℝ)) ~[atTop] fun N ↦ √(9 / 8 * N) := by
   sorry
@@ -126,7 +129,8 @@ Chen and Dai [DaCh06] proved that
 $g(N)\leq \left(\tfrac{9}{8}N\right)^{1/2}+
 O\left(\left(\frac{N}{\log N}\right)^{1/2}\log\log N\right)$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008"]
 theorem erdos_441.variants.chen_dai_upper_bound :
     (fun N : ℕ ↦ (g N : ℝ) - √(9 / 8 * N)) =O[atTop]
       fun N ↦ √(N / Real.log N) * Real.log (Real.log N) := by
