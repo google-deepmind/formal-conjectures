@@ -97,10 +97,8 @@ theorem bootstrapIter_succ {W V : Type*} (H : SimpleGraph W) (G : SimpleGraph V)
 
 @[category API, AMS 5]
 theorem bootstrapIter_mono {W V : Type*} (H : SimpleGraph W) (G : SimpleGraph V) :
-    Monotone (bootstrapIter H G) := by
-  refine monotone_nat_of_le_succ fun t => ?_
-  rw [bootstrapIter_succ]
-  exact le_bootstrapStep H _
+    Monotone (bootstrapIter H G) :=
+  monotone_nat_of_le_succ fun t => bootstrapIter_succ H G t ▸ le_bootstrapStep H _
 
 @[category API, AMS 5]
 theorem bootstrapIter_eq_of_stabilizes {W V : Type*} (H : SimpleGraph W) (G : SimpleGraph V)
@@ -119,65 +117,50 @@ theorem exists_bootstrapIter_stabilizes {W V : Type*} [Fintype V]
     ∃ t ≤ Fintype.card (Sym2 V), bootstrapIter H G t = bootstrapIter H G (t + 1) := by
   by_contra h
   push Not at h
-  have hcard : ∀ t ≤ Fintype.card (Sym2 V) + 1,
-      t ≤ (bootstrapIter H G t).edgeFinset.card := by
+  have hcard : ∀ t ≤ Fintype.card (Sym2 V) + 1, t ≤ (bootstrapIter H G t).edgeFinset.card := by
     intro t ht
     induction t with
     | zero => exact Nat.zero_le _
     | succ s ih =>
       have hs : s ≤ Fintype.card (Sym2 V) := Nat.le_of_succ_le_succ ht
-      have hle : bootstrapIter H G s ≤ bootstrapIter H G (s + 1) :=
-        bootstrapIter_mono H G (Nat.le_succ s)
-      have hne : bootstrapIter H G s ≠ bootstrapIter H G (s + 1) := h s hs
-      have hsub : (bootstrapIter H G s).edgeFinset ⊂ (bootstrapIter H G (s + 1)).edgeFinset := by
-        rw [Finset.ssubset_iff_subset_ne]
-        refine ⟨fun e he => ?_, fun heq => hne ?_⟩
-        · rw [mem_edgeFinset] at he ⊢
-          exact edgeSet_mono hle he
-        · apply edgeSet_inj.mp
-          ext e
-          simpa only [mem_edgeFinset] using Finset.ext_iff.mp heq e
-      exact Nat.succ_le_of_lt (Nat.lt_of_le_of_lt (ih (Nat.le_trans hs (Nat.le_succ _)))
-        (Finset.card_lt_card hsub))
+      have hsub : (bootstrapIter H G s).edgeFinset ⊂ (bootstrapIter H G (s + 1)).edgeFinset :=
+        Finset.ssubset_iff_subset_ne.mpr
+          ⟨fun e he => mem_edgeFinset.mpr (edgeSet_mono
+              (bootstrapIter_mono H G (Nat.le_succ s)) (mem_edgeFinset.mp he)),
+           fun heq => h s hs <| edgeSet_inj.mp <| Set.ext fun e => by
+              simpa only [mem_edgeFinset] using Finset.ext_iff.mp heq e⟩
+      exact (ih (by omega)).trans_lt (Finset.card_lt_card hsub)
   have h1 := hcard (Fintype.card (Sym2 V) + 1) le_rfl
-  have h2 : (bootstrapIter H G (Fintype.card (Sym2 V) + 1)).edgeFinset.card ≤
-      Fintype.card (Sym2 V) := Finset.card_le_univ _
+  have h2 := Finset.card_le_univ (bootstrapIter H G (Fintype.card (Sym2 V) + 1)).edgeFinset
   omega
 
 @[category API, AMS 5]
 theorem runningTime_stabilizes {W V : Type*} [Fintype V]
     (H : SimpleGraph W) (G : SimpleGraph V) :
-    bootstrapIter H G (runningTime H G) = bootstrapIter H G (runningTime H G + 1) := by
-  obtain ⟨t, _, ht⟩ := exists_bootstrapIter_stabilizes H G
-  exact Nat.sInf_mem (s := {t : ℕ | bootstrapIter H G t = bootstrapIter H G (t + 1)}) ⟨t, ht⟩
+    bootstrapIter H G (runningTime H G) = bootstrapIter H G (runningTime H G + 1) :=
+  let ⟨t, _, ht⟩ := exists_bootstrapIter_stabilizes H G
+  Nat.sInf_mem (s := {t : ℕ | bootstrapIter H G t = bootstrapIter H G (t + 1)}) ⟨t, ht⟩
 
 @[category API, AMS 5]
 theorem runningTime_le_card_sym2 {W V : Type*} [Fintype V]
     (H : SimpleGraph W) (G : SimpleGraph V) :
-    runningTime H G ≤ Fintype.card (Sym2 V) := by
-  obtain ⟨t, htle, ht⟩ := exists_bootstrapIter_stabilizes H G
-  exact (Nat.sInf_le ht).trans htle
+    runningTime H G ≤ Fintype.card (Sym2 V) :=
+  let ⟨_, htle, ht⟩ := exists_bootstrapIter_stabilizes H G
+  (Nat.sInf_le ht).trans htle
 
 @[category API, AMS 5]
 theorem runningTime_le_maxRunningTime {W : Type*} (H : SimpleGraph W) {n : ℕ}
     (G : SimpleGraph (Fin n)) :
-    runningTime H G ≤ maxRunningTime H n := by
-  apply le_csSup
-  · refine ⟨Fintype.card (Sym2 (Fin n)), ?_⟩
-    rintro t ⟨G', rfl⟩
-    exact runningTime_le_card_sym2 H G'
-  · exact ⟨G, rfl⟩
+    runningTime H G ≤ maxRunningTime H n :=
+  le_csSup ⟨Fintype.card (Sym2 (Fin n)), fun _ ⟨G', hG'⟩ =>
+    hG' ▸ runningTime_le_card_sym2 H G'⟩ ⟨G, rfl⟩
 
 @[category API, AMS 5]
 theorem exists_runningTime_eq_maxRunningTime {W : Type*} (H : SimpleGraph W) (n : ℕ) :
-    ∃ G : SimpleGraph (Fin n), runningTime H G = maxRunningTime H n := by
-  have hne : {t : ℕ | ∃ G : SimpleGraph (Fin n), runningTime H G = t}.Nonempty :=
+    ∃ G : SimpleGraph (Fin n), runningTime H G = maxRunningTime H n :=
+  Nat.sSup_mem (s := {t : ℕ | ∃ G : SimpleGraph (Fin n), runningTime H G = t})
     ⟨runningTime H ⊥, ⊥, rfl⟩
-  have hbdd : BddAbove {t : ℕ | ∃ G : SimpleGraph (Fin n), runningTime H G = t} := by
-    refine ⟨Fintype.card (Sym2 (Fin n)), ?_⟩
-    rintro t ⟨G, rfl⟩
-    exact runningTime_le_card_sym2 H G
-  exact Nat.sSup_mem hne hbdd
+    ⟨Fintype.card (Sym2 (Fin n)), fun _ ⟨G, hG⟩ => hG ▸ runningTime_le_card_sym2 H G⟩
 
 @[category test, AMS 5]
 theorem bootstrapStep_top {W V : Type*} (H : SimpleGraph W) :
@@ -186,28 +169,27 @@ theorem bootstrapStep_top {W V : Type*} (H : SimpleGraph W) :
 
 @[category test, AMS 5]
 theorem runningTime_top {W V : Type*} (H : SimpleGraph W) :
-    runningTime H (⊤ : SimpleGraph V) = 0 := by
-  apply Nat.eq_zero_of_le_zero
-  apply Nat.sInf_le
-  simp [bootstrapIter_zero, bootstrapIter_succ, bootstrapStep_top]
+    runningTime H (⊤ : SimpleGraph V) = 0 :=
+  Nat.eq_zero_of_le_zero <| Nat.sInf_le <| by
+    simp [bootstrapIter_zero, bootstrapIter_succ, bootstrapStep_top]
 
 @[category test, AMS 5]
 theorem maxRunningTime_zero {W : Type*} (H : SimpleGraph W) :
     maxRunningTime H 0 = 0 := by
-  obtain ⟨G, hG⟩ := exists_runningTime_eq_maxRunningTime H 0
-  rw [← hG]
-  have htop : G = ⊤ := Subsingleton.elim G ⊤
-  rw [htop, runningTime_top]
+  have h : {t : ℕ | ∃ G : SimpleGraph (Fin 0), runningTime H G = t} = {0} := by
+    ext t
+    simp [Subsingleton.elim _ (⊤ : SimpleGraph (Fin 0)), runningTime_top, eq_comm]
+  simp [maxRunningTime, h]
 
 @[category test, AMS 5]
 theorem maxRunningTime_one {W : Type*} (H : SimpleGraph W) :
     maxRunningTime H 1 = 0 := by
-  obtain ⟨G, hG⟩ := exists_runningTime_eq_maxRunningTime H 1
-  rw [← hG]
-  have htop : G = ⊤ := by
-    ext u v
-    simp [Subsingleton.elim u v]
-  rw [htop, runningTime_top]
+  have h : {t : ℕ | ∃ G : SimpleGraph (Fin 1), runningTime H G = t} = {0} := by
+    ext t
+    refine ⟨fun ⟨G, hG⟩ => ?_, fun ht => ⟨⊤, by simpa [runningTime_top] using ht.symm⟩⟩
+    have htop : G = ⊤ := by ext u v; simp [Subsingleton.elim u v]
+    simpa [htop, runningTime_top] using hG.symm
+  simp [maxRunningTime, h]
 
 @[category test, AMS 5]
 theorem bootstrapStep_bot_K5 {V : Type*} :
@@ -224,42 +206,30 @@ theorem bootstrapStep_bot_K5 {V : Type*} :
 theorem runningTime_K3_pathGraph_three :
     runningTime (⊤ : SimpleGraph (Fin 3)) (pathGraph 3) = 1 := by
   have hstep : bootstrapStep (⊤ : SimpleGraph (Fin 3)) (pathGraph 3) = ⊤ := by
-    ext u v
-    simp only [bootstrapStep, top_adj]
-    refine ⟨fun h => ?_, fun huv => ?_⟩
-    · rcases h with h | ⟨f, a, b, hab, ha, hb, _⟩
-      · exact (pathGraph 3).ne_of_adj h
-      · exact fun heq => hab (f.injective (ha.trans (heq.trans hb.symm)))
-    · fin_cases u <;> fin_cases v
-      · exact absurd rfl huv
-      · exact Or.inl (by simp [pathGraph_adj])
-      · refine Or.inr ⟨Equiv.refl (Fin 3) |>.toEmbedding, 0, 2, by decide, rfl, rfl, ?_⟩
-        intro x y hxy hne
-        fin_cases x <;> fin_cases y <;> simp_all [pathGraph_adj]
-      · exact Or.inl (by simp [pathGraph_adj])
-      · exact absurd rfl huv
-      · exact Or.inl (by simp [pathGraph_adj])
-      · refine Or.inr ⟨Equiv.refl (Fin 3) |>.toEmbedding, 2, 0, by decide, rfl, rfl, ?_⟩
-        intro x y hxy hne
-        fin_cases x <;> fin_cases y <;> simp_all [pathGraph_adj]
-      · exact Or.inl (by simp [pathGraph_adj])
-      · exact absurd rfl huv
+    refine le_antisymm le_top fun u v huv => ?_
+    fin_cases u <;> fin_cases v
+    · exact absurd rfl huv
+    · exact Or.inl (by simp [pathGraph_adj])
+    · exact Or.inr ⟨Equiv.refl (Fin 3) |>.toEmbedding, 0, 2, by decide, rfl, rfl,
+        fun x y hxy hne => by fin_cases x <;> fin_cases y <;> simp_all [pathGraph_adj]⟩
+    · exact Or.inl (by simp [pathGraph_adj])
+    · exact absurd rfl huv
+    · exact Or.inl (by simp [pathGraph_adj])
+    · exact Or.inr ⟨Equiv.refl (Fin 3) |>.toEmbedding, 2, 0, by decide, rfl, rfl,
+        fun x y hxy hne => by fin_cases x <;> fin_cases y <;> simp_all [pathGraph_adj]⟩
+    · exact Or.inl (by simp [pathGraph_adj])
+    · exact absurd rfl huv
   have h0 : bootstrapIter (⊤ : SimpleGraph (Fin 3)) (pathGraph 3) 0 ≠
       bootstrapIter (⊤ : SimpleGraph (Fin 3)) (pathGraph 3) 1 := by
     rw [bootstrapIter_zero, bootstrapIter_succ, bootstrapIter_zero, hstep]
     intro heq
-    have h02 : (pathGraph 3).Adj 0 2 := by
-      rw [heq]
-      decide
+    have h02 : (pathGraph 3).Adj 0 2 := heq ▸ (by decide : (⊤ : SimpleGraph (Fin 3)).Adj 0 2)
     simp [pathGraph_adj] at h02
   have h1 : bootstrapIter (⊤ : SimpleGraph (Fin 3)) (pathGraph 3) 1 =
       bootstrapIter (⊤ : SimpleGraph (Fin 3)) (pathGraph 3) 2 := by
     simp only [bootstrapIter_succ, bootstrapIter_zero, hstep, bootstrapStep_top]
-  apply le_antisymm
-  · exact Nat.sInf_le h1
-  · refine le_csInf ⟨1, h1⟩ fun t ht => Nat.pos_of_ne_zero fun ht0 => ?_
-    rw [Set.mem_ofPred_eq, ht0] at ht
-    exact h0 ht
+  exact le_antisymm (Nat.sInf_le h1) <| le_csInf ⟨1, h1⟩ fun t ht =>
+    Nat.pos_of_ne_zero fun ht0 => h0 (by simpa [ht0] using ht)
 
 /-- Conjecture 2.5 of Fabian, Morris and Szabó (originally due to Bollobás, Przykucki,
 Riordan and Sahasrabudhe): the maximum running time for the $K_5$-bootstrap percolation
