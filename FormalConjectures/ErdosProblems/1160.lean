@@ -36,28 +36,15 @@ open Filter
 
 namespace Erdos1160
 
-/-- $g(n)$, the number of groups of order $n$ up to isomorphism: the number of isomorphism
-classes of finite groups $G$ with $\lvert G\rvert = n$.
-
-The groups are the objects of `FiniteGrp.{0}`, the category of finite groups in the lowest
-universe. Every finite group is isomorphic to one of them. Two objects are in the same class if
-`Nonempty (G ≅ H)` (`CategoryTheory.isIsomorphicSetoid`). We take the image of
-`{G | Nat.card G = n}` in the quotient by this relation and count it with `Set.ncard`.
-
-For $n\geq 1$ the number of classes is finite, because a group of order $n$ is determined up to
-isomorphism by a multiplication table on `Fin n`. So `Set.ncard` is the true count and not the
-junk value $0$ of an infinite set. For $n=0$ the set is empty (a group has an identity), so
-$g(0)=0$. -/
-noncomputable def g (n : ℕ) : ℕ :=
-  (Quotient.mk (CategoryTheory.isIsomorphicSetoid FiniteGrp.{0}) ''
-    {G : FiniteGrp.{0} | Nat.card G = n}).ncard
+/-- $g(n)$, the number of groups of order $n$ up to isomorphism. -/
+noncomputable abbrev g (n : ℕ) : ℕ := Group.numGroups n
 
 /-- There are no groups of order $0$. -/
 @[category test, AMS 20]
 theorem g_zero : g 0 = 0 := by
   have h : {G : FiniteGrp.{0} | Nat.card G = 0} = ∅ :=
     Set.eq_empty_of_forall_notMem fun G hG ↦ Nat.card_pos.ne' hG
-  simp [g, h]
+  simp [g, Group.numGroups, h]
 
 /-- Let $g(n)$ denote the number of groups of order $n$. If $n\leq 2^m$ then
 $g(n)\leq g(2^m)$.
