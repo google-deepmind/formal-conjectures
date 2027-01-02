@@ -27,8 +27,6 @@ public import FormalConjecturesUtil
 
 namespace Conway99Graph
 
--- TODO(firsching): Consider using SimpleGraph.IsSRGWith to formulate the conjecture.
-
 open SimpleGraph
 
 variable {V : Type} {G : SimpleGraph V}
@@ -54,6 +52,26 @@ Each two non-adjacent vertices have exactly two common neighbors.
 -/
 def NonEdgesAreDiagonals (G : SimpleGraph V) : Prop :=
    Pairwise fun i j => ¬ G.Adj i j → (G.neighborSet i ∩ G.neighborSet j).ncard = 2
+
+/-- The two conditions in Conway's question are equivalent to strong regularity
+with parameters $(99,14,1,2)$. In particular, degree $14$ follows from the conditions. -/
+@[category API, AMS 5]
+lemma conway99Graph_iff_isSRGWith (G : SimpleGraph (Fin 99)) [DecidableRel G.Adj] :
+    G.LocallyLinear ∧ NonEdgesAreDiagonals G ↔ G.IsSRGWith 99 14 1 2 := by
+  have hn : NonEdgesAreDiagonals G ↔
+      Pairwise fun i j ↦ ¬ G.Adj i j → Fintype.card (G.commonNeighbors i j) = 2 := by
+    simp only [NonEdgesAreDiagonals, Set.fintypeCard_eq_ncard]
+    rfl
+  have ha : G.LocallyLinear ↔ ∀ i j, G.Adj i j → Fintype.card (G.commonNeighbors i j) = 1 := by
+    simp only [locallyLinear_iff_ncard_commonNeighbors, Set.fintypeCard_eq_ncard]
+  refine ⟨fun ⟨hl, hd⟩ ↦ ?_, fun h ↦ ⟨ha.mpr h.of_adj, hn.mpr h.of_not_adj⟩⟩
+  have h : G.IsSRGWith 99 (G.degree 0) 1 2 :=
+    ⟨Fintype.card_fin _, fun x ↦ hl.degree_eq_of_two_commonNeighbors (hn.mp hd) x 0,
+      ha.mp hl, hn.mp hd⟩
+  have bound : G.degree 0 < 99 := by simpa using G.degree_lt_card_verts 0
+  have solve : ∀ k : Fin 99, k.val * (k.val - 1 - 1) = (99 - k.val - 1) * 2 → k.val = 14 := by
+    decide
+  rwa [show G.degree 0 = 14 from solve ⟨_, bound⟩ (h.param_eq G (by decide))] at h
 
 /--
 Does there exist an undirected graph with 99 vertices, in which each two adjacent vertices have
