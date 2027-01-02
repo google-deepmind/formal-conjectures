@@ -41,7 +41,7 @@ such that $[a_i,a_{i+1}, \dots ,a_{i+k−1}] < X$, where the left-hand side is t
 multiple. Is it true that, for every $\epsilon > 0$, there exists some $k$ such that
 $F(A,X,k) < X^\epsilon$?-/
 @[category research open, question, AMS 11]
-theorem erdos_873 : ∀ᵉ (a : ℕ → ℕ) (ε > (0 : ℝ)), 0 < a 0 → StrictMono a →
+theorem erdos_873 : ∀ a : ℕ → ℕ, ∀ ε > (0 : ℝ), 0 < a 0 → StrictMono a →
     ∃ k, ∀ X > 0, F a X k < (X^ε).toEReal := by
   sorry
 
@@ -52,7 +52,8 @@ The paper states (2), (3), and then conjectures an all-X strengthening of (3).
 -/
 
 /-- The upper bound (2). -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_873.variants.triple_upper_bound :
     ∃ C : ℝ, 0 < C ∧
       ∀ (a : ℕ → ℕ), 0 < a 0 → StrictMono a →
@@ -62,7 +63,8 @@ theorem erdos_873.variants.triple_upper_bound :
   sorry
 
 /-- The infinitely-often lower bound (3). -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"]
 theorem erdos_873.variants.triple_lower_bound_infinitely_often :
     ∃ (a : ℕ → ℕ) (c : ℝ),
       0 < a 0 ∧ StrictMono a ∧ 0 < c ∧

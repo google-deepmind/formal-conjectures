@@ -35,7 +35,6 @@ classical constants such as $\pi$, $e$, or $\sqrt{2}$ are normal in any base.
 
 *References*:
 - [Wikipedia, Normal number](https://en.wikipedia.org/wiki/Normal_number)
-- [Wikipedia, Borel normal number](https://en.wikipedia.org/wiki/Borel_normal_number)
 
 ## Main definitions
 

@@ -34,7 +34,8 @@ namespace Erdos372
 Let $P(n)$ denote the largest prime factor of $n$. There are infinitely many $n$ such that
 $P(n)>P(n+1)>P(n+2)$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000012"]
 theorem erdos_372 :
     {n : ℕ | Nat.maxPrimeFac n > Nat.maxPrimeFac (n + 1) ∧
       Nat.maxPrimeFac (n + 1) > Nat.maxPrimeFac (n + 2)}.Infinite := by

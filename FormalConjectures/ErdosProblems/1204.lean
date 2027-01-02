@@ -90,7 +90,8 @@ theorem erdos_1204.parts.ii : B ~[atTop] erdos_1204.parts.ii.answer := by
 It is known that $(1/2+o(1))k\log k \leq A(k)$. This lower bound is originally due to Elliott
 [El65], but was rediscovered by the Polymath project on bounded gaps between primes [Po14c].
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000013"]
 theorem erdos_1204.variants.A_lower :
     ∀ ε > (0 : ℝ), ∀ᶠ k : ℕ in atTop, (1 / 2 - ε) * k * Real.log k ≤ (A k : ℝ) := by
   sorry

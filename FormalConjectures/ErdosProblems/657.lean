@@ -46,8 +46,13 @@ Is it true that if $A\subset \mathbb{R}^2$ is a set of $n$ points such that ever
 points determines $3$ distinct distances (that is, $A$ has no isosceles triangles, degenerate
 ones included) then $A$ determines at least $f(n)n$ distinct distances, for some function $f$
 with $f(n)\to \infty$?
+
+The answer is yes: David Avezzano gave a Lean proof, registered as
+[PALOMAR-2026-12-24-000241](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000241).
 -/
-@[category research open, question, AMS 52]
+@[category research solved, question, AMS 52,
+  formal_proof using lean4 at
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000241"]
 theorem erdos_657 :
     ∃ f : ℕ → ℝ, Tendsto f atTop atTop ∧
       ∀ n : ℕ, ∀ A : Finset ℝ², A.card = n → (A : Set ℝ²).IsIsoscelesFree →
@@ -114,7 +119,8 @@ theorem erdos_657.variants.dim_one_upper :
 Straus observed that for every $k$ there is a set of $2^k$ points in $\mathbb{R}^k$ with no
 isosceles triangles which determines at most $2^k - 1$ distinct distances.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-02-000007"]
 theorem erdos_657.variants.straus (k : ℕ) :
     ∃ A : Finset (ℝ^k), A.card = 2 ^ k ∧ (A : Set (ℝ^k)).IsIsoscelesFree ∧
       distinctDistances A ≤ 2 ^ k - 1 := by

@@ -70,7 +70,8 @@ theorem erdos_162 (α : ℝ) (h0 : 0 ≤ α) (h1 : α < 1 / 2) :
 It is easy to show with the probabilistic method that there exist $c_1(\alpha), c_2(\alpha)$ such
 that $c_1(\alpha)\log n < F(n,\alpha) < c_2(\alpha)\log n$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000062"]
 theorem erdos_162.variants.bounds (α : ℝ) (h0 : 0 ≤ α) (h1 : α < 1 / 2) :
     ∃ c₁ c₂ : ℝ, 0 < c₁ ∧ c₁ < c₂ ∧ ∀ᶠ n : ℕ in atTop,
       c₁ * Real.log n < F n α ∧ (F n α : ℝ) < c₂ * Real.log n := by

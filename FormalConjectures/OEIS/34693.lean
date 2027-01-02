@@ -75,7 +75,7 @@ theorem exists_k_best_possible : ∃ n > (0 : ℕ), ∀ (k : ℕ),
   refine ⟨19, by norm_num, ?_⟩
   have hy : Real.nthRoot 100 ((19 : ℕ) : ℝ) = (19 : ℝ) ^ (((100 : ℕ) : ℝ))⁻¹ := by
     simp only [Real.nthRoot]
-    rw [if_pos (by decide : Even 100)]
+    rw [ite_eq_left (by decide : Even 100)]
     norm_num
   have h100 : (Real.nthRoot 100 ((19 : ℕ) : ℝ)) ^ (100 : ℕ) = 19 := by
     rw [hy]; exact Real.rpow_inv_natCast_pow (by norm_num) (by norm_num)
@@ -91,12 +91,12 @@ theorem exists_k_best_possible : ∃ n > (0 : ℕ), ∀ (k : ℕ),
   have hk10' : k < 10 := by exact_mod_cast hk10
   interval_cases k <;> norm_num
 
-/-- Conjecture: $a(n) = O(\log(n)\log(\log(n)))$. -/
+/-- Ordowski's conjecture: $a(n) = O(\log(n)\log(\log(n)))$. -/
 @[category research open, AMS 11]
 theorem a_isBigO : (fun n ↦ (a n : ℝ)) =O[atTop] (fun n ↦ Real.log n * Real.log (Real.log n)) := by
   sorry
 
-/-- Counter-conjecture to `a_isBigO`: $a(n) / (\log n \log \log n)$ is unbounded. -/
+/-- Greathouse's counter-conjecture to `a_isBigO`: $a(n) / (\log n \log \log n)$ is unbounded. -/
 @[category research open, AMS 11]
 theorem a_unbounded : ¬BddAbove (Set.range fun n ↦ a n / (Real.log n * Real.log (Real.log n))) := by
   sorry
