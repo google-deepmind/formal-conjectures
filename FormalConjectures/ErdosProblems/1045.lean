@@ -30,6 +30,8 @@ public import FormalConjecturesUtil
   distances for fixed diameter*, [arXiv:2512.14251](https://arxiv.org/abs/2512.14251) (2025).
 - [CDDHT26] S. Cambie, A. Decadt, Y. Dong, T. Hu and Q. Tang, *On the maximum product of distances
   of diameter $2$ point sets*, [arXiv:2603.07088](https://arxiv.org/abs/2603.07088) (2026).
+- [Yu27] B. Yu, *The maximum product of distances for planar sets of diameter two* (2027),
+  [GitHub repository](https://github.com/spiderduckpig/erdos-1045-lean).
 -/
 
 @[expose] public section
@@ -71,15 +73,21 @@ theorem erdos_1045.variants.even (n : ℕ) (hn : 4 ≤ n) (heven : Even n) :
 /--
 For odd $n$ the regular polygon of diameter $2$ gives $\Delta = \cos(\pi/2n)^{-n(n-1)} n^n$.
 Cambie, Decadt, Dong, Hu and Tang [CDDHT26] conjecture that it is a maximiser for odd $n$.
+
+This is true: Yu [Yu27] gives a proof formalised in Lean.
 -/
-@[category research open, AMS 30 52]
+@[category research solved, AMS 30 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000277"]
 theorem erdos_1045.variants.odd (n : ℕ) (hn : 3 ≤ n) (hodd : Odd n) :
     M n = Real.cos (Real.pi / (2 * n)) ^ (-((n : ℝ) * (n - 1))) * (n : ℝ) ^ n := by
   sorry
 
 /-- Is $\lim M(n) / n^n = e^{\pi^2/8}$ as $n \to \infty$ through odd $n$? This would follow from
-`erdos_1045.variants.odd`. -/
-@[category research open, question, AMS 30 52]
+`erdos_1045.variants.odd`.
+
+The answer is yes, with a proof formalised in Lean by Yu [Yu27]. -/
+@[category research solved, question, AMS 30 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000277"]
 theorem erdos_1045.variants.odd_limit :
     Tendsto (fun k : ℕ => M (2 * k + 1) / ((2 * k + 1 : ℕ) : ℝ) ^ (2 * k + 1)) atTop
       (𝓝 (Real.exp (Real.pi ^ 2 / 8))) := by
