@@ -28,6 +28,8 @@ See also:
   IEEE Trans. Inf. Theory 62 (2016), doi:10.1109/TIT.2016.2573834.
 * J. Duda, *Crystals, quasicrystals and autocrystals*, version 13, Section 17,
   [zenodo/23624259](https://zenodo.org/records/23624259).
+* J. Duda, *Through a 2×2 window: infinitely many crystals and one open question*,
+  [doi:10.5281/zenodo.25624022](https://doi.org/10.5281/zenodo.25624022).
 -/
 
 @[expose] public section
