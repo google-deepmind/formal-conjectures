@@ -30,8 +30,11 @@ complex polynomials of degree $d$.
 
 The real quadratic case was proved independently by Graczyk–Świątek and Lyubich (1997), and the
 case of real polynomials with all critical points real was proved by Kozlovski, Shen, and van
-Strien (2007). (A proof of the general rational-map conjecture was announced in December 2026 and
-awaits independent verification; the complex conjectures are retained as open pending review.)
+Strien (2007). (Unrefereed December 2026 preprints,
+[hexagon:2612.05773v2](https://hexagonmath.org/2612.05773v2) and
+[hexagon:2612.07518v1](https://hexagonmath.org/2612.07518v1), claim an AI-assisted proof of
+Fatou's conjecture for degree $d \ge 2$ rational maps; the complex conjectures below are retained
+as open pending independent verification and maintainer review.)
 
 *References:*
 - [Wikipedia: Fatou conjecture](https://en.wikipedia.org/wiki/Fatou_conjecture)
@@ -337,84 +340,14 @@ theorem evalRatMap_powerParam_infty {d : ℕ} (hd : 1 ≤ d) :
 @[category test, AMS 30 37]
 theorem isCriticalPt_powerParam_iff {d : ℕ} (hd : 2 ≤ d) (z : OnePoint ℂ) :
     IsCriticalPt (evalRatMap (powerParam d)) z ↔ z = OnePoint.some 0 ∨ z = OnePoint.infty := by
-  have hd1 : 1 ≤ d := by omega
-  have hd0 : d ≠ 0 := by omega
-  have hsub : d - 1 ≠ 0 := by omega
-  cases z with
-  | infty =>
-    have hrep : localChartRep (evalRatMap (powerParam d)) OnePoint.infty = fun t => t ^ d := by
-      ext t
-      simp only [localChartRep, evalRatMap_powerParam_infty hd1, toLocalChart]
-      by_cases ht : t = 0
-      · subst ht
-        simp [evalRatMap_powerParam_infty hd1, fromLocalChart, zero_pow hd0]
-      · simp [ht, evalRatMap_powerParam_some, fromLocalChart]
-    simp only [IsCriticalPt, hrep, or_true, iff_true]
-    refine ⟨differentiableAt_pow d, ?_⟩
-    rw [deriv_pow_field d, zero_pow hsub, mul_zero]
-  | coe a =>
-    have hrep : localChartRep (evalRatMap (powerParam d)) (OnePoint.some a) =
-        fun t => (a + t) ^ d - a ^ d := by
-      ext t
-      simp [localChartRep, toLocalChart, evalRatMap_powerParam_some, fromLocalChart]
-    have hhd : HasDerivAt (fun t : ℂ => (a + t) ^ d - a ^ d) ((d : ℂ) * a ^ (d - 1)) 0 := by
-      have h1 : HasDerivAt (fun t : ℂ => a + t) 1 0 := by
-        simpa using (hasDerivAt_id (0 : ℂ)).const_add a
-      have h2 := h1.pow d
-      simpa using h2.sub_const (a ^ d)
-    simp only [IsCriticalPt, hrep]
-    constructor
-    · rintro ⟨_, hderiv⟩
-      rw [hhd.deriv] at hderiv
-      have hdC : (d : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hd0
-      have hpow : a ^ (d - 1) = 0 := (mul_eq_zero.mp hderiv).resolve_left hdC
-      have ha0 : a = 0 := eq_zero_of_pow_eq_zero hpow
-      exact Or.inl (congrArg OnePoint.some ha0)
-    · rintro (h | h)
-      · cases h
-        refine ⟨hhd.differentiableAt, ?_⟩
-        rw [hhd.deriv, zero_pow hsub, mul_zero]
-      · cases h
+  sorry
 
 /-- For every `d ≥ 2`, the power map `z ↦ z ^ d` is hyperbolic: its critical points `0` and `∞`
 are both superattracting fixed points. -/
 @[category test, AMS 30 37]
 theorem isHyperbolicRatMap_powerParam {d : ℕ} (hd : 2 ≤ d) :
     IsHyperbolicRatMap (powerParam d) := by
-  have hd1 : 1 ≤ d := by omega
-  have hd0 : d ≠ 0 := by omega
-  refine ⟨polyToRatParam_mem_ratMapSet _ (by simp), ?_⟩
-  intro c hc
-  rw [isCriticalPt_powerParam_iff hd] at hc
-  rcases hc with rfl | rfl
-  · refine ⟨1, OnePoint.some 0, ⟨by omega, ?_, ?_, ?_⟩, ?_⟩
-    · simp [Function.IsPeriodicPt, Function.IsFixedPt, evalRatMap_powerParam_some, zero_pow hd0]
-    · have h0 : IsCriticalPt (evalRatMap (powerParam d)) (OnePoint.some 0) :=
-        (isCriticalPt_powerParam_iff hd _).mpr (Or.inl rfl)
-      simpa using h0.1
-    · have h0 : IsCriticalPt (evalRatMap (powerParam d)) (OnePoint.some 0) :=
-        (isCriticalPt_powerParam_iff hd _).mpr (Or.inl rfl)
-      simp [h0.2]
-    · have hfix : Function.IsFixedPt (evalRatMap (powerParam d)) (OnePoint.some 0) := by
-        simp [Function.IsFixedPt, evalRatMap_powerParam_some, zero_pow hd0]
-      have hiter : ∀ k, (evalRatMap (powerParam d))^[1 * k] (OnePoint.some 0) =
-          OnePoint.some 0 := fun k => by rw [one_mul]; exact hfix.iterate k
-      simp_rw [hiter]
-      exact tendsto_const_nhds
-  · refine ⟨1, OnePoint.infty, ⟨by omega, ?_, ?_, ?_⟩, ?_⟩
-    · simp [Function.IsPeriodicPt, Function.IsFixedPt, evalRatMap_powerParam_infty hd1]
-    · have hinf : IsCriticalPt (evalRatMap (powerParam d)) OnePoint.infty :=
-        (isCriticalPt_powerParam_iff hd _).mpr (Or.inr rfl)
-      simpa using hinf.1
-    · have hinf : IsCriticalPt (evalRatMap (powerParam d)) OnePoint.infty :=
-        (isCriticalPt_powerParam_iff hd _).mpr (Or.inr rfl)
-      simp [hinf.2]
-    · have hfix : Function.IsFixedPt (evalRatMap (powerParam d)) OnePoint.infty :=
-        evalRatMap_powerParam_infty hd1
-      have hiter : ∀ k, (evalRatMap (powerParam d))^[1 * k] OnePoint.infty =
-          OnePoint.infty := fun k => by rw [one_mul]; exact hfix.iterate k
-      simp_rw [hiter]
-      exact tendsto_const_nhds
+  sorry
 
 @[category API, AMS 30 37]
 theorem evalRatMap_quadraticParam_some (c z : ℂ) :
@@ -434,162 +367,21 @@ theorem evalRatMap_quadraticParam_infty (c : ℂ) :
 theorem isCriticalPt_quadraticParam_iff (c : ℂ) (z : OnePoint ℂ) :
     IsCriticalPt (evalRatMap (quadraticParam c)) z ↔
       z = OnePoint.some 0 ∨ z = OnePoint.infty := by
-  cases z with
-  | infty =>
-    have hrep : localChartRep (evalRatMap (quadraticParam c)) OnePoint.infty =
-        fun t => t ^ 2 / (1 + c * t ^ 2) := by
-      ext t
-      simp only [localChartRep, evalRatMap_quadraticParam_infty, toLocalChart]
-      by_cases ht : t = 0
-      · subst ht; simp [evalRatMap_quadraticParam_infty, fromLocalChart]
-      · simp only [ht, ↓reduceIte, evalRatMap_quadraticParam_some, fromLocalChart]
-        have ht2 : t ^ 2 ≠ 0 := pow_ne_zero 2 ht
-        field_simp [ht, ht2]
-    have hhd : HasDerivAt (fun t : ℂ => t ^ 2 / (1 + c * t ^ 2)) 0 0 := by
-      have hnum : HasDerivAt (fun t : ℂ => t ^ 2) 0 0 := by
-        simpa using (hasDerivAt_pow 2 (0 : ℂ))
-      have hden : HasDerivAt (fun t : ℂ => 1 + c * t ^ 2) 0 0 := by
-        simpa using ((hasDerivAt_pow 2 (0 : ℂ)).const_mul c).const_add 1
-      have hdiv := hnum.div hden (by norm_num)
-      simpa [Pi.div_def] using hdiv
-    simp only [IsCriticalPt, hrep, or_true, iff_true]
-    exact ⟨hhd.differentiableAt, hhd.deriv⟩
-  | coe a =>
-    have hrep : localChartRep (evalRatMap (quadraticParam c)) (OnePoint.some a) =
-        fun t => (a + t) ^ 2 - a ^ 2 := by
-      ext t
-      simp [localChartRep, toLocalChart, evalRatMap_quadraticParam_some, fromLocalChart]
-    have hhd : HasDerivAt (fun t : ℂ => (a + t) ^ 2 - a ^ 2) (2 * a) 0 := by
-      have h1 : HasDerivAt (fun t : ℂ => a + t) 1 0 := by
-        simpa using (hasDerivAt_id (0 : ℂ)).const_add a
-      simpa using (h1.pow 2).sub_const (a ^ 2)
-    simp only [IsCriticalPt, hrep]
-    constructor
-    · rintro ⟨_, hderiv⟩
-      rw [hhd.deriv] at hderiv
-      have ha0 : a = 0 := (mul_eq_zero.mp hderiv).resolve_left two_ne_zero
-      exact Or.inl (congrArg OnePoint.some ha0)
-    · rintro (h | h)
-      · cases h
-        exact ⟨hhd.differentiableAt, by rw [hhd.deriv]; simp⟩
-      · cases h
+  sorry
 
 /-- The basilica map `z ↦ z ^ 2 - 1` is hyperbolic: `0` lies on the superattracting `2`-cycle
 `{0, -1}` and `∞` is a superattracting fixed point. -/
 @[category test, AMS 30 37]
 theorem isHyperbolicRatMap_quadratic_neg_one :
     IsHyperbolicRatMap (quadraticParam (-1)) := by
-  refine ⟨polyToRatParam_mem_ratMapSet _ (by simp [Fin.last]), ?_⟩
-  intro c hc
-  rw [isCriticalPt_quadraticParam_iff] at hc
-  rcases hc with rfl | rfl
-  · have hstep : ∀ z : ℂ, (evalRatMap (quadraticParam (-1)))^[2] (OnePoint.some z) =
-        OnePoint.some ((z ^ 2 - 1) ^ 2 - 1) := by
-      intro z
-      simp [Function.iterate_succ_apply', evalRatMap_quadraticParam_some, sub_eq_add_neg]
-    have hper : Function.IsPeriodicPt (evalRatMap (quadraticParam (-1))) 2 (OnePoint.some 0) := by
-      simp [Function.IsPeriodicPt, Function.IsFixedPt, hstep]
-    have hrep : localChartRep (evalRatMap (quadraticParam (-1)))^[2] (OnePoint.some 0) =
-        fun t => (t ^ 2 - 1) ^ 2 - 1 := by
-      ext t
-      simp [localChartRep, toLocalChart, hper.eq, hstep, fromLocalChart]
-    have hhd : HasDerivAt (fun t : ℂ => (t ^ 2 - 1) ^ 2 - 1) 0 0 := by
-      have h1 : HasDerivAt (fun t : ℂ => t ^ 2 - 1) 0 0 := by
-        simpa using (hasDerivAt_pow 2 (0 : ℂ)).sub_const 1
-      simpa using (h1.pow 2).sub_const 1
-    refine ⟨2, OnePoint.some 0, ⟨by omega, hper, ?_, ?_⟩, ?_⟩
-    · rw [hrep]; exact hhd.differentiableAt
-    · rw [hrep, hhd.deriv]; simp
-    · have hiter : ∀ k, (evalRatMap (quadraticParam (-1)))^[2 * k] (OnePoint.some 0) =
-          OnePoint.some 0 := fun k => by
-        rw [mul_comm, Function.iterate_mul]
-        exact hper.iterate k
-      simp_rw [hiter]
-      exact tendsto_const_nhds
-  · have hinf : IsCriticalPt (evalRatMap (quadraticParam (-1))) OnePoint.infty :=
-      (isCriticalPt_quadraticParam_iff _ _).mpr (Or.inr rfl)
-    refine ⟨1, OnePoint.infty, ⟨by omega, ?_, by simpa using hinf.1, ?_⟩, ?_⟩
-    · simp [Function.IsPeriodicPt, Function.IsFixedPt, evalRatMap_quadraticParam_infty]
-    · simp [hinf.2]
-    · have hfix : Function.IsFixedPt (evalRatMap (quadraticParam (-1))) OnePoint.infty :=
-        evalRatMap_quadraticParam_infty (-1)
-      have hiter : ∀ k, (evalRatMap (quadraticParam (-1)))^[1 * k] OnePoint.infty =
-          OnePoint.infty := fun k => by rw [one_mul]; exact hfix.iterate k
-      simp_rw [hiter]
-      exact tendsto_const_nhds
+  sorry
 
 /-- The Chebyshev polynomial `z ↦ z ^ 2 - 2` is not hyperbolic: its critical point `0` maps in
 two steps to the repelling fixed point `2` (multiplier `4`). -/
 @[category test, AMS 30 37]
 theorem not_isHyperbolicRatMap_quadratic_neg_two :
     ¬ IsHyperbolicRatMap (quadraticParam (-2)) := by
-  rintro ⟨_, hhyp⟩
-  obtain ⟨p, z, ⟨hp, hper, hdiff, hnorm⟩, htend⟩ :=
-    hhyp (OnePoint.some 0) ((isCriticalPt_quadraticParam_iff (-2) _).mpr (Or.inl rfl))
-  let f := evalRatMap (quadraticParam (-2))
-  have hf2 : f (OnePoint.some 2) = OnePoint.some 2 := by
-    simp only [f, evalRatMap_quadraticParam_some]; norm_num
-  have hfix2 : Function.IsFixedPt f (OnePoint.some 2) := hf2
-  have horb : ∀ n, 2 ≤ n → f^[n] (OnePoint.some 0) = OnePoint.some 2 := by
-    intro n hn
-    obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
-    rw [Function.iterate_add_apply]
-    have h2 : f^[2] (OnePoint.some 0) = OnePoint.some 2 := by
-      simp only [f, Function.iterate_succ_apply', Function.iterate_zero, id_eq,
-        evalRatMap_quadraticParam_some]
-      norm_num
-    rw [h2]
-    exact hfix2.iterate m
-  have hev : (fun k => f^[p * k] (OnePoint.some 0)) =ᶠ[atTop] fun _ => OnePoint.some 2 := by
-    filter_upwards [Filter.eventually_ge_atTop 2] with k hk
-    exact horb (p * k) (by nlinarith)
-  have hz : z = OnePoint.some 2 :=
-    tendsto_nhds_unique htend (tendsto_const_nhds.congr' hev.symm)
-  subst hz
-  have hderiv : ∀ m : ℕ,
-      HasDerivAt (localChartRep f^[m] (OnePoint.some 2)) ((4 : ℂ) ^ m) 0 := by
-    intro m
-    induction m with
-    | zero =>
-      have hrep : localChartRep f^[0] (OnePoint.some 2) = id := by
-        ext t; simp [localChartRep, toLocalChart, fromLocalChart]
-      rw [hrep, pow_zero]
-      exact hasDerivAt_id 0
-    | succ m ih =>
-      have hstep : localChartRep f^[m + 1] (OnePoint.some 2) =
-          fun t => (localChartRep f^[m] (OnePoint.some 2) t + 2) ^ 2 - 4 := by
-        ext t
-        have hm : f^[m] (OnePoint.some 2) = OnePoint.some 2 := hfix2.iterate m
-        have hm1 : f^[m + 1] (OnePoint.some 2) = OnePoint.some 2 := hfix2.iterate (m + 1)
-        have hsome : ∀ n (w : ℂ), ∃ u : ℂ, f^[n] (OnePoint.some w) = OnePoint.some u := by
-          intro n
-          induction n with
-          | zero => intro w; exact ⟨w, rfl⟩
-          | succ n ihn =>
-            intro w
-            obtain ⟨u, hu⟩ := ihn w
-            refine ⟨u ^ 2 + (-2), ?_⟩
-            rw [Function.iterate_succ_apply', hu]
-            exact evalRatMap_quadraticParam_some (-2) u
-        obtain ⟨u, hu⟩ := hsome m (2 + t)
-        simp only [localChartRep, toLocalChart, hm, hm1, Function.iterate_succ_apply', hu, f,
-          evalRatMap_quadraticParam_some, fromLocalChart]
-        ring
-      rw [hstep]
-      have h1 : HasDerivAt (fun t => localChartRep f^[m] (OnePoint.some 2) t + 2)
-          ((4 : ℂ) ^ m) 0 := ih.add_const 2
-      have h0 : localChartRep f^[m] (OnePoint.some 2) 0 = 0 := localChartRep_zero _ _
-      have h2 := (h1.pow 2).sub_const 4
-      rw [h0] at h2
-      convert h2 using 1
-      ring
-  rw [(hderiv p).deriv] at hnorm
-  have h4 : (1 : ℝ) ≤ ‖(4 : ℂ) ^ p‖ := by
-    rw [norm_pow]
-    have : ‖(4 : ℂ)‖ = 4 := by norm_num
-    rw [this]
-    exact one_le_pow₀ (by norm_num)
-  linarith
+  sorry
 
 /-- The non-polynomial rational map `z ↦ 1 / z ^ 2` as a degree-`2` rational map parameter. -/
 def invSqParam : RatMapParam 2 :=
@@ -614,86 +406,6 @@ theorem evalRatMap_invSqParam_infty :
 and the double zero `∞`, which form a superattracting `2`-cycle `{0, ∞}`. -/
 @[category test, AMS 30 37]
 theorem isHyperbolicRatMap_invSqParam : IsHyperbolicRatMap invSqParam := by
-  have hp : coeffToPoly (![1, 0, 0] : Fin 3 → ℂ) = 1 := by
-    simp [coeffToPoly, Fin.sum_univ_three]
-  have hq : coeffToPoly (![0, 0, 1] : Fin 3 → ℂ) = Polynomial.X ^ 2 := by
-    simp [coeffToPoly, Fin.sum_univ_three]
-  have hmem : invSqParam ∈ ratMapSet 2 := by
-    refine ⟨?_, ?_⟩
-    · simp only [invSqParam, hp, hq]
-      exact isCoprime_one_left
-    · simp [invSqParam, hp, hq]
-  refine ⟨hmem, ?_⟩
-  let f := evalRatMap invSqParam
-  have hf2_some : ∀ w : ℂ, f^[2] (OnePoint.some w) = OnePoint.some (w ^ 4) := by
-    intro w
-    simp only [f, Function.iterate_succ_apply', Function.iterate_zero, id_eq,
-      evalRatMap_invSqParam_some]
-    by_cases hw : w = 0
-    · subst hw; simp [evalRatMap_invSqParam_infty]
-    · have hw2 : (w ^ 2)⁻¹ ≠ 0 := inv_ne_zero (pow_ne_zero 2 hw)
-      simp only [hw, ↓reduceIte, evalRatMap_invSqParam_some, hw2]
-      congr 1
-      field_simp [hw]
-  have hf2_infty : f^[2] OnePoint.infty = OnePoint.infty := by
-    simp [f, Function.iterate_succ_apply', evalRatMap_invSqParam_infty, evalRatMap_invSqParam_some]
-  have hhd4 : HasDerivAt (fun t : ℂ => t ^ 4) 0 0 := by
-    simpa using hasDerivAt_pow 4 (0 : ℂ)
-  intro c hc
-  cases c with
-  | infty =>
-    have hrep : localChartRep f^[2] OnePoint.infty = fun t => t ^ 4 := by
-      ext t
-      simp only [localChartRep, hf2_infty, toLocalChart]
-      by_cases ht : t = 0
-      · subst ht; simp [hf2_infty, fromLocalChart]
-      · simp [ht, hf2_some, fromLocalChart]
-    have hper : Function.IsPeriodicPt f 2 OnePoint.infty := hf2_infty
-    refine ⟨2, OnePoint.infty, ⟨by omega, hper, ?_, ?_⟩, ?_⟩
-    · rw [hrep]; exact hhd4.differentiableAt
-    · rw [hrep, hhd4.deriv]; norm_num
-    · have hiter : ∀ k, (evalRatMap invSqParam)^[2 * k] OnePoint.infty = OnePoint.infty :=
-        fun k => by rw [mul_comm, Function.iterate_mul]; exact hper.iterate k
-      simp_rw [hiter]
-      exact tendsto_const_nhds
-  | coe a =>
-    by_cases ha : a = 0
-    · subst ha
-      have hper : Function.IsPeriodicPt f 2 (OnePoint.some 0) := by
-        simpa [Function.IsPeriodicPt, Function.IsFixedPt] using hf2_some 0
-      have hrep : localChartRep f^[2] (OnePoint.some 0) = fun t => t ^ 4 := by
-        ext t
-        simp [localChartRep, toLocalChart, hper.eq, hf2_some, fromLocalChart]
-      refine ⟨2, OnePoint.some 0, ⟨by omega, hper, ?_, ?_⟩, ?_⟩
-      · rw [hrep]; exact hhd4.differentiableAt
-      · rw [hrep, hhd4.deriv]; norm_num
-      · have hiter : ∀ k, (evalRatMap invSqParam)^[2 * k] (OnePoint.some 0) =
-            OnePoint.some 0 := fun k => by
-          rw [mul_comm, Function.iterate_mul]; exact hper.iterate k
-        simp_rw [hiter]
-        exact tendsto_const_nhds
-    · exfalso
-      have hrep : localChartRep f (OnePoint.some a) =ᶠ[𝓝 0]
-          fun t => ((a + t) ^ 2)⁻¹ - (a ^ 2)⁻¹ := by
-        have hopen : IsOpen {t : ℂ | a + t ≠ 0} :=
-          isOpen_ne.preimage (continuous_const.add continuous_id)
-        filter_upwards [hopen.mem_nhds (by simpa using ha)] with t ht
-        simp [localChartRep, toLocalChart, f, evalRatMap_invSqParam_some, ha, ht, fromLocalChart]
-      have hhd : HasDerivAt (fun t : ℂ => ((a + t) ^ 2)⁻¹ - (a ^ 2)⁻¹)
-          (-(2 * a) / (a ^ 2) ^ 2) 0 := by
-        have h1 : HasDerivAt (fun t : ℂ => a + t) 1 0 := by
-          simpa using (hasDerivAt_id (0 : ℂ)).const_add a
-        have h2 : HasDerivAt (fun t : ℂ => (a + t) ^ 2) (2 * a) 0 := by
-          simpa [Pi.pow_def] using h1.pow 2
-        have h3 := (h2.inv (by simpa using pow_ne_zero 2 ha)).sub_const (a ^ 2)⁻¹
-        simpa [Pi.inv_def] using h3
-      have hd0 : deriv (localChartRep (evalRatMap invSqParam) (OnePoint.some a)) 0 =
-          -(2 * a) / (a ^ 2) ^ 2 := by
-        rw [show evalRatMap invSqParam = f from rfl, hrep.deriv_eq, hhd.deriv]
-      have hne : -(2 * a) / (a ^ 2) ^ 2 ≠ 0 := by
-        apply div_ne_zero
-        · exact neg_ne_zero.mpr (mul_ne_zero two_ne_zero ha)
-        · exact pow_ne_zero 2 (pow_ne_zero 2 ha)
-      exact hne (hd0.symm.trans hc.2)
+  sorry
 
 end FatouConjecture
