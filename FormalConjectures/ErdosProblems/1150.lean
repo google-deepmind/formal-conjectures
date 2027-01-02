@@ -85,7 +85,7 @@ theorem erdos_1150_of_signs (h : type_of% erdos_1150.variants.signs) :
     rw [hP, Polynomial.finsetSum_coeff, Finset.sum_eq_single ⟨i, Nat.lt_succ_of_le hi⟩]
     · simp
     · intro k _ hk
-      rw [Polynomial.coeff_C_mul_X_pow, if_neg fun h => hk (Fin.ext h.symm)]
+      rw [Polynomial.coeff_C_mul_X_pow, ite_eq_right fun h => hk (Fin.ext h.symm)]
     · simp
   have hpm (i : ℕ) (hi : i ≤ n) : P.coeff i = -1 ∨ P.coeff i = 1 := by
     rw [hcoeff i hi]
