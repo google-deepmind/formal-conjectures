@@ -94,6 +94,7 @@ theorem isPeriodic_const_false : IsPeriodic 1 (fun _ => false) := by
 @[category test, AMS 37]
 theorem periodicMarginal_const_false :
     periodicMarginal 1 (fun _ => false) (fun _ => false) = 1 := by
-  simp [periodicMarginal, window, shift]
+  have h : window (shift (0, 0) fun _ => false) = fun _ => false := rfl
+  simp [periodicMarginal, h]
 
 end Mathoverflow516372
