@@ -66,12 +66,11 @@ noncomputable def wheelSeven : Finset ℝ² :=
    !₂[1 / 2, 0],
    !₂[3 / 2, 0]}
 
-@[category test, AMS 52]
-lemma erdos_91.test.equiTriangle_optimal : IsOptimal equiTriangle 3 := by
-  have hcard : equiTriangle.card = 3 := by
-    simp [equiTriangle, Finset.mem_insert, Finset.mem_singleton]
-  have hdist : distinctDistances equiTriangle = 1 := by
-    unfold distinctDistances distanceSet equiTriangle
+@[category API, AMS 52]
+private lemma equiTriangle_spec : equiTriangle.card = 3 ∧ distanceSet equiTriangle = {1} := by
+  constructor
+  · simp [equiTriangle]
+  · unfold distanceSet equiTriangle
     have eucl_dist_one_of_sq : ∀ {x y : ℝ²}, dist x y ^ 2 = 1 → dist x y = 1 := by
       intro x y h; nlinarith [dist_nonneg (x := x) (y := y), sq_nonneg (dist x y)]
     have hd01 : dist (!₂[(0 : ℝ), 0]) (!₂[(1 : ℝ), 0]) = 1 := eucl_dist_one_of_sq <| by
@@ -88,9 +87,6 @@ lemma erdos_91.test.equiTriangle_optimal : IsOptimal equiTriangle 3 := by
         simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
         nlinarith [Real.sq_sqrt (show (3 : ℝ) ≥ 0 by norm_num), Real.sqrt_nonneg 3,
           sq_abs ((1 : ℝ) - 1 / 2), sq_abs ((0 : ℝ) - Real.sqrt 3 / 2)]
-    suffices h : ({!₂[(0 : ℝ), 0], !₂[(1 : ℝ), 0], !₂[(1 : ℝ) / 2, Real.sqrt 3 / 2]} :
-        Finset ℝ²).offDiag.image (fun (pair : ℝ² × ℝ²) => dist pair.1 pair.2) = {1} by
-      simp only [h, Finset.card_singleton]
     refine Finset.eq_singleton_iff_unique_mem.mpr ⟨Finset.mem_image.mpr
       ⟨⟨!₂[0, 0], !₂[1, 0]⟩, by simp [Finset.mem_offDiag], hd01⟩, fun d hd => ?_⟩
     obtain ⟨⟨a, b⟩, hab, rfl⟩ := Finset.mem_image.mp hd
@@ -99,6 +95,11 @@ lemma erdos_91.test.equiTriangle_optimal : IsOptimal equiTriangle 3 := by
     rcases ha with rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl <;> first
       | contradiction | exact hd01 | exact hd02 | exact hd12
       | (rw [dist_comm]; first | exact hd01 | exact hd02 | exact hd12)
+
+@[category test, AMS 52]
+lemma erdos_91.test.equiTriangle_optimal : IsOptimal equiTriangle 3 := by
+  obtain ⟨hcard, hset⟩ := equiTriangle_spec
+  have hdist : distinctDistances equiTriangle = 1 := by simp [distinctDistances, hset]
   have hmin : minimalDistinctDistances ℝ² 3 = 1 := by
     unfold minimalDistinctDistances
     apply le_antisymm
@@ -114,7 +115,45 @@ lemma erdos_91.test.equiTriangle_optimal : IsOptimal equiTriangle 3 := by
 @[category test, AMS 52]
 lemma erdos_91.test.equiTriangle_unique_optimal :
     ∀ A : Finset ℝ², IsOptimal A 3 → DilationEquivSimilar A equiTriangle := by
-  sorry
+  rintro A ⟨hcard, hmin⟩
+  let f := Finset.equivOfCardEq (hcard.trans equiTriangle_spec.1.symm)
+  rw [← erdos_91.test.equiTriangle_optimal.2, distinctDistances, distinctDistances,
+    equiTriangle_spec.2, Finset.card_singleton] at hmin
+  obtain ⟨d, hd⟩ := Finset.card_eq_one.mp hmin
+  have hdpos : 0 < d := by
+    obtain ⟨⟨x, y⟩, hxy, rfl⟩ := Finset.mem_image.mp (show d ∈ distanceSet A by simp [hd])
+    exact dist_pos.mpr (Finset.mem_offDiag.mp hxy).2.2
+  let g : ℝ² ≃ᵈ ℝ² := DilationEquiv.smulTorsor 0 (inv_ne_zero hdpos.ne')
+  have hdist (x y : A) : dist (g x) (g y) = dist (f x).val (f y).val := by
+    by_cases h : x = y
+    · simp [h]
+    have side {S : Finset ℝ²} {r : ℝ} (hs : distanceSet S = {r}) (a b : S) (hne : a ≠ b) :
+        dist a.val b.val = r := by
+      rw [← Finset.mem_singleton, ← hs]
+      exact Finset.mem_image.mpr ⟨(a.val, b.val), Finset.mem_offDiag.mpr
+        ⟨a.property, b.property, Subtype.val_injective.ne hne⟩, rfl⟩
+    simp only [g, DilationEquiv.smulTorsor_apply, vadd_eq_add, add_zero, dist_smul₀,
+      side hd x y h, side equiTriangle_spec.2 (f x) (f y) (f.injective.ne h)]
+    rw [norm_inv, Real.norm_of_nonneg hdpos.le, inv_mul_cancel₀ hdpos.ne']
+  -- Reflect each new vertex onto its target while fixing the vertices already matched.
+  have align (s : Finset A) : ∃ e : ℝ² ≃ᵢ ℝ², ∀ x ∈ s, e (g x) = (f x).val := by
+    induction s using Finset.induction_on with
+    | empty => exact ⟨IsometryEquiv.refl _, by simp⟩
+    | @insert x s _ ih =>
+      obtain ⟨e, he⟩ := ih
+      let r := reflection (AffineSubspace.perpBisector (e (g x)) (f x).val)
+      refine ⟨e.trans r.toIsometryEquiv, fun y hy => ?_⟩
+      simp only [IsometryEquiv.trans_apply, AffineIsometryEquiv.coe_toIsometryEquiv, r]
+      rcases Finset.mem_insert.mp hy with h | hy
+      · rw [h, reflection_perpBisector_left]
+      rw [← he y hy, reflection_eq_self_iff,
+        AffineSubspace.mem_perpBisector_iff_dist_eq, e.dist_eq, hdist, he y hy]
+  obtain ⟨e, he⟩ := align Finset.univ
+  refine ⟨g.trans e.toDilationEquiv, ?_⟩
+  rw [Set.image_eq_range]
+  change Set.range (fun x : A => e (g x)) = _
+  simp_rw [fun x => he x (Finset.mem_univ x)]
+  exact (f.surjective.range_comp Subtype.val).trans Subtype.range_coe_subtype
 
 @[category API, AMS 52]
 private lemma dist_sq_eq_coords (x y : ℝ²) :
