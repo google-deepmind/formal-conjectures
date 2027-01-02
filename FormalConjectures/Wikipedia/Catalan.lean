@@ -23,6 +23,8 @@ public import FormalConjecturesUtil
 *References:*
 - [Wikipedia - Catalan's conjecture](https://en.wikipedia.org/wiki/Catalan%27s_conjecture)
 - [arXiv:2507.12397](https://arxiv.org/abs/2507.12397) (Lebesgue-Nagell equation)
+- Pillai, S. S. (1936). "On the equation $x^a - y^b = c$". Journal of the Indian Mathematical
+  Society. 2: 119–122.
 -/
 
 @[expose] public section
@@ -56,6 +58,29 @@ theorem pillais_conjecture (a b c : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) 
       1 < x ∧ 1 < y ∧ 1 < m ∧ 1 < n ∧ (m, n) ≠ (2, 2) ∧
       a * x^n - b * y^m = c }.Finite := by
   sorry
+
+/--
+The fixed-gap form of Pillai's conjecture: for every positive integer $k$, the equation
+$x^a - y^b = k$ has only finitely many solutions in integers $x, a, y, b > 1$.
+Both exponents are unrestricted above $1$, including the case of two squares.
+See [Wikipedia](https://en.wikipedia.org/wiki/Catalan%27s_conjecture#Pillai's_conjecture).
+-/
+@[category research open, AMS 11]
+theorem pillais_conjecture.variants.fixed_gap :
+    ∀ k : ℕ, 0 < k →
+      { (x, a, y, b) : (ℕ × ℕ × ℕ × ℕ) |
+        1 < x ∧ 1 < a ∧ 1 < y ∧ 1 < b ∧ x ^ a = y ^ b + k }.Finite := by
+  sorry
+
+@[category test, AMS 11]
+theorem pillais_conjecture.variants.fixed_gap.test_one :
+    1 < 3 ∧ 1 < 2 ∧ 1 < 2 ∧ 1 < 3 ∧ (3 : ℕ) ^ 2 = 2 ^ 3 + 1 := by
+  norm_num
+
+@[category test, AMS 11]
+theorem pillais_conjecture.variants.fixed_gap.test_seven :
+    1 < 2 ∧ 1 < 4 ∧ 1 < 3 ∧ 1 < 2 ∧ (2 : ℕ) ^ 4 = 3 ^ 2 + 7 := by
+  norm_num
 
 end Catalan
 
