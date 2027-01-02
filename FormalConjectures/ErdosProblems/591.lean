@@ -33,13 +33,18 @@ namespace Erdos591
 
 universe u
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Let $α$ be the infinite ordinal $\omega^{\omega^2}$. Is it true that any red/blue colouring of the
 edges of $K_α$ there is either a red $K_α$ or a blue $K_3$?
 
-This is true and was proved independently by Schipperus [Sc10] and Darby.
+This is true and was proved independently by Schipperus [Sc10] and Darby. A Lean 4 formalisation
+is available at
+[plby/lean-proofs](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos591.lean#L35)
+(`erdos_591_counterexample.1`).
 -/
-@[category research solved, question, AMS 3]
+@[category research solved, question, AMS 3, formal_proof using lean4 at
+  "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos591.lean#L35"]
 theorem erdos_591 : OrdinalCardinalRamsey (ω ^ ω ^ 2) (ω ^ ω ^ 2) 3 := by
   sorry
 
