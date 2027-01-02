@@ -116,7 +116,8 @@ A copy of $A$ is a set congruent to $A$, as in [EGMRSS73, p. 344].
 [OAI26, Theorem 1.1] gives a necessary and sufficient condition over the coordinate
 field of an isometric copy in its affine span. The criterion uses the original scale.
 -/
-@[category research solved, question value, AMS 5 52]
+@[category research solved, question value, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000287"]
 theorem erdos_174 (n : ℕ) :
     {A : Set (EuclideanSpace ℝ (Fin n)) | IsRamsey A} = erdos_174.answer n := by
   sorry
@@ -150,7 +151,8 @@ The results of [OAI26, Corollaries 7.2, 7.4 and 7.5] prove sufficiency and dispr
 For transcendental $a$ in $(-1,1)$ the points $(\pm 1,0)$ and $(a,\pm\sqrt{1-a^2})$
 are Ramsey since they lie on a circle. They are not subtransitive by [LRW11, Corollary 2].
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000287"]
 theorem erdos_174.variants.leader_russell_walters :
     ¬ ∀ {n : ℕ} (A : Set (EuclideanSpace ℝ (Fin n))), A.Finite →
       (IsRamsey A ↔ IsSubtransitive A) := by
