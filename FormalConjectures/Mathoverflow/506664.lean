@@ -32,9 +32,15 @@ $$\left(a+\frac{2L}{3}\right)^2+c^2<1<\left(c+\frac{L}{3}\right)^2+(a+L)^2?$$
 An affirmative answer would imply that the unit circle contains uncountably many points whose
 coordinates are transcendental numbers in the middle-third Cantor set.
 
+The answer is yes. A computer-assisted proof, with a Lean 4 formalization of
+`mathoverflow_506664`, is given in [Ma26].
+
 *References:*
 - [mathoverflow/506664](https://mathoverflow.net/questions/506664), asked by user
   [*user109015*](https://mathoverflow.net/users/109015/user109015).
+- [Ma26] N. Mascort, *MathOverflow 506664: infinitely many Cantor squares crossed twice by the
+  unit circle (computer-assisted proof)*, Zenodo, 2026,
+  [doi:10.5281/zenodo.25841222](https://doi.org/10.5281/zenodo.25841222).
 -/
 
 @[expose] public section
@@ -59,8 +65,9 @@ def solutions : Set (ℚ × ℚ × ℚ) :=
     (t.1 + 2 * t.2.2 / 3) ^ 2 + t.2.1 ^ 2 < 1 ∧
     1 < (t.2.1 + t.2.2 / 3) ^ 2 + (t.1 + t.2.2) ^ 2}
 
-/-- Are there infinitely many triples $(a,c,L)$ satisfying the stated conditions? -/
-@[category research open, question, AMS 11]
+/-- Are there infinitely many triples $(a,c,L)$ satisfying the stated conditions?
+Yes: proved in [Ma26](https://doi.org/10.5281/zenodo.25841222). -/
+@[category research solved, question, AMS 11]
 theorem mathoverflow_506664 : solutions.Infinite := by
   sorry
 
