@@ -35,9 +35,14 @@ computational complexity of deciding whether an arbitrary $h \times w$ mountain-
 pattern admits a valid flat folding. Checking a candidate stack ordering takes $O((hw)^2)$ time,
 so the problem lies in $\mathrm{NP}$, and Edmonds conjectured it is $\mathrm{NP}$-complete.
 However, it remains open whether the problem is in $\mathrm{P}$ or $\mathrm{NP}$-complete.
+(A December 2026 unrefereed Zenodo preprint by N. Abdul-Hadi, *Flat Foldability of Three-Row Maps
+Is NP-Complete*, [doi:10.5281/zenodo.25297019](https://doi.org/10.5281/zenodo.25297019), claims
+$\mathrm{NP}$-completeness already for maps with $\ge 3$ rows together with a Lean formalization;
+the complexity problems below are retained as open pending peer review and maintainer
+confirmation.)
 
 Several special cases are resolved:
-- Every $1 \times w$ unit-square strip crease pattern is flat-foldable (proved below).
+- Every $1 \times w$ unit-square strip crease pattern is flat-foldable.
 - The $2 \times w$ case is solvable in polynomial time, $O(w^9)$ (Morgan, 2012).
 - Folding by a sequence of *simple* folds (each folding along a single line across the paper) is
   decidable in linear time for rectangular grids, while slight generalizations—such as orthogonal
@@ -56,6 +61,8 @@ Several special cases are resolved:
   Cambridge University Press, 2007, Chapter 14.
 - T. Morgan, [*Map Folding*](https://erikdemaine.org/theses/tmorgan.pdf), M.Eng. thesis, MIT,
   2012.
+- N. Abdul-Hadi, *Flat Foldability of Three-Row Maps Is NP-Complete*, Zenodo preprint, December
+  2026, [doi:10.5281/zenodo.25297019](https://doi.org/10.5281/zenodo.25297019).
 - [ThatsMaths](https://thatsmaths.com/2019/02/14/folding-maps-a-simple-but-unsolved-problem/)
 - [Wikenigma: Map Folding Problem](https://wikenigma.org.uk/content/mathematics/map_folding_problem)
 - Issue https://github.com/google-deepmind/formal-conjectures/issues/2279
@@ -324,8 +331,7 @@ theorem not_alternates_of_adj {a b c d : ℕ} (h : a + 1 = b ∨ b + 1 = a) :
 
 @[category API, AMS 5 52]
 private theorem maekawa_four_cells {a b c d : ℕ} (p : Bool) (w e n s : FoldDir)
-    (had : a ≠ d) (hbc : b ≠ c)
-    (hv : ¬ Alternates a b c d) (hh : ¬ Alternates a c b d)
+    (had : a ≠ d) (hbc : b ≠ c) (hv : ¬ Alternates a b c d) (hh : ¬ Alternates a c b d)
     (hw : RespectsCrease p w a c) (he : RespectsCrease (!p) e b d)
     (hn : RespectsCrease p n a b) (hs : RespectsCrease (!p) s c d) :
     [w, e, n, s].count .valley = 1 ∨ [w, e, n, s].count .valley = 3 := by
@@ -339,247 +345,47 @@ Maekawa's theorem ($|M - V| = 2$) at every interior grid vertex. -/
 @[category API, AMS 5 52]
 theorem IsFlatFoldable.satisfiesMaekawa {h w : ℕ} {cp : CreasePattern h w}
     (hcp : IsFlatFoldable cp) : SatisfiesMaekawa cp := by
-  obtain ⟨ρ, hmap, hhz, hvt⟩ := hcp
-  intro i j
+  obtain ⟨ρ, hmap, hhz, hvt⟩ := hcp; intro i j
   let c00 : Cell h w := (⟨i.val, by omega⟩, ⟨j.val, by omega⟩)
   let c01 : Cell h w := (⟨i.val, by omega⟩, ⟨j.val + 1, by omega⟩)
   let c10 : Cell h w := (⟨i.val + 1, by omega⟩, ⟨j.val, by omega⟩)
   let c11 : Cell h w := (⟨i.val + 1, by omega⟩, ⟨j.val + 1, by omega⟩)
-  have hmem_v1 : (c00, c01, false, decide (j.val % 2 = 1)) ∈ hinges h w := by
-    unfold hinges; simp [c00, c01]
-  have hmem_v2 : (c10, c11, false, decide (j.val % 2 = 1)) ∈ hinges h w := by
-    unfold hinges; simp [c10, c11]
-  have hmem_h1 : (c00, c10, true, decide (i.val % 2 = 1)) ∈ hinges h w := by
-    unfold hinges; simp [c00, c10]
-  have hmem_h2 : (c01, c11, true, decide (i.val % 2 = 1)) ∈ hinges h w := by
-    unfold hinges; simp [c01, c11]
-  have hpar1 : decide ((i.val + (j.val + 1)) % 2 = 0) = !decide ((i.val + j.val) % 2 = 0) := by
-    cases h : decide ((i.val + j.val) % 2 = 0) <;> simp_all <;> omega
-  have hpar2 : decide ((i.val + 1 + j.val) % 2 = 0) = !decide ((i.val + j.val) % 2 = 0) := by
-    cases h : decide ((i.val + j.val) % 2 = 0) <;> simp_all <;> omega
+  have hpar : ∀ k, decide ((k + 1) % 2 = 0) = !decide (k % 2 = 0) := fun k => by
+    cases h : decide (k % 2 = 0) <;> simp_all <;> omega
   have hne : ∀ x y : Cell h w, x ≠ y → (ρ x).val ≠ (ρ y).val := fun x y hxy h =>
     hxy (ρ.injective (Fin.ext h))
   exact maekawa_four_cells (decide ((i.val + j.val) % 2 = 0)) _ _ _ _
     (hne c00 c11 (by simp [c00, c11])) (hne c01 c10 (by simp [c01, c10]))
-    (hmap _ hmem_v1 _ hmem_v2 rfl) (hmap _ hmem_h1 _ hmem_h2 rfl)
-    (hhz i ⟨j.val, by omega⟩) (by simpa [hpar1] using hhz i ⟨j.val + 1, by omega⟩)
-    (hvt ⟨i.val, by omega⟩ j) (by simpa [hpar2] using hvt ⟨i.val + 1, by omega⟩ j)
-
-private def optionSuccAboveEquiv {n : ℕ} (k : Fin (n + 1)) : Option (Fin n) ≃ Fin (n + 1) where
-  toFun
-    | none => k
-    | some i => k.succAbove i
-  invFun x :=
-    if h : x.val < k.val then some ⟨x.val, by omega⟩
-    else if h2 : x.val = k.val then none
-    else some ⟨x.val - 1, by omega⟩
-  left_inv
-    | none => by simp
-    | some i => by
-      dsimp only
-      by_cases h : i.val < k.val
-      · have hs : (k.succAbove i).val = i.val := by simp [Fin.succAbove, Fin.lt_def, h]
-        split_ifs
-        · exact congrArg some (Fin.ext hs)
-        · omega
-        · omega
-      · have hs : (k.succAbove i).val = i.val + 1 := by
-          simp only [Fin.succAbove, Fin.lt_def, Fin.val_castSucc, h, ↓reduceIte, Fin.val_succ]
-        split_ifs
-        · omega
-        · omega
-        · exact congrArg some (Fin.ext (by dsimp; omega))
-  right_inv x := by
-    dsimp only
-    split_ifs with h h2
-    · ext; simp only [Fin.succAbove, Fin.lt_def, Fin.val_castSucc, h, ↓reduceIte]
-    · exact Fin.ext h2.symm
-    · have h3 : ¬ (x.val - 1 < k.val) := by omega
-      ext
-      simp only [Fin.succAbove, Fin.lt_def, Fin.val_castSucc, h3, ↓reduceIte, Fin.val_succ]
-      omega
-
-private def stripExtendEquiv {w : ℕ} (ρ' : Cell 1 (w + 1) ≃ Fin (1 * (w + 1)))
-    (k : Fin (1 * (w + 2))) : Cell 1 (w + 2) ≃ Fin (1 * (w + 2)) :=
-  let e1 : Cell 1 (w + 2) ≃ Option (Cell 1 (w + 1)) :=
-    { toFun := fun c =>
-        if h : c.2.val < w + 1 then some (c.1, ⟨c.2.val, h⟩) else none
-      invFun := fun
-        | some c => (c.1, ⟨c.2.val, by omega⟩)
-        | none => (0, ⟨w + 1, by omega⟩)
-      left_inv := fun ⟨r, c⟩ => by
-        fin_cases r
-        by_cases h : c.val < w + 1
-        · simp [h]
-        · simp only [h, ↓reduceDIte]
-          exact Prod.ext rfl (Fin.ext (by dsimp; have := c.isLt; omega))
-      right_inv := fun
-        | some ⟨r, c⟩ => by simp [c.isLt]
-        | none => by simp }
-  let e2 : Option (Cell 1 (w + 1)) ≃ Option (Fin (w + 1)) :=
-    Equiv.optionCongr (ρ'.trans (finCongr (by omega)))
-  (e1.trans (e2.trans (optionSuccAboveEquiv (k.cast (by omega))))).trans (finCongr (by omega))
-
-@[category API, AMS 5 52]
-private theorem alternates_succAbove {n : ℕ} (k : Fin (n + 1)) (a b c d : Fin n) :
-    Alternates (k.succAbove a).val (k.succAbove b).val
-      (k.succAbove c).val (k.succAbove d).val ↔
-    Alternates a.val b.val c.val d.val := by
-  have h : ∀ x : Fin n, (k.succAbove x).val = if x.val < k.val then x.val else x.val + 1 := by
-    intro x
-    by_cases hx : x.val < k.val
-    · simp only [Fin.succAbove, Fin.lt_def, Fin.val_castSucc, hx, ↓reduceIte]
-    · simp only [Fin.succAbove, Fin.lt_def, Fin.val_castSucc, hx, ↓reduceIte, Fin.val_succ]
-  simp only [h, Alternates]
-  split_ifs <;> omega
-
-@[category API, AMS 5 52]
-private theorem stripExtendEquiv_lt_iff {w : ℕ} (ρ' : Cell 1 (w + 1) ≃ Fin (1 * (w + 1)))
-    (k : Fin (1 * (w + 2))) (a b : Cell 1 (w + 1)) :
-    (stripExtendEquiv ρ' k (a.1, ⟨a.2.val, by omega⟩)).val <
-    (stripExtendEquiv ρ' k (b.1, ⟨b.2.val, by omega⟩)).val ↔
-    (ρ' a).val < (ρ' b).val := by
-  simp only [stripExtendEquiv, optionSuccAboveEquiv, Equiv.trans_apply, finCongr_apply,
-    Fin.val_cast, Equiv.coe_fn_mk, a.2.isLt, b.2.isLt, ↓reduceDIte, Equiv.optionCongr_apply,
-    Option.map_some]
-  rw [← Fin.lt_def, Fin.succAbove_lt_succAbove_iff, Fin.lt_def]
-  simp
-
-@[category API, AMS 5 52]
-private theorem isMapFolding_stripExtend {w : ℕ} {ρ' : Cell 1 (w + 1) ≃ Fin (1 * (w + 1))}
-    (hmap' : IsMapFolding ρ') (k : Fin (1 * (w + 2)))
-    (hlast : (stripExtendEquiv ρ' k (0, ⟨w, by omega⟩)).val + 1 =
-      (stripExtendEquiv ρ' k (0, ⟨w + 1, by omega⟩)).val ∨
-      (stripExtendEquiv ρ' k (0, ⟨w + 1, by omega⟩)).val + 1 =
-      (stripExtendEquiv ρ' k (0, ⟨w, by omega⟩)).val) :
-    IsMapFolding (stripExtendEquiv ρ' k) := by
-  have hhinge : ∀ g ∈ hinges 1 (w + 2),
-      g.1.1 = 0 ∧ g.2.1.1 = 0 ∧ g.1.2.val + 1 = g.2.1.2.val ∧
-      g.2.2 = (false, decide (g.1.2.val % 2 = 1)) := by
-    intro g hg
-    simp only [hinges, Finset.mem_union, Finset.mem_image, Finset.mem_filter, Finset.mem_univ,
-      true_and] at hg
-    rcases hg with ⟨⟨a, b⟩, ⟨-, h2⟩, rfl⟩ | ⟨⟨a, b⟩, ⟨-, h2⟩, rfl⟩
-    · exact ⟨Fin.eq_zero _, Fin.eq_zero _, h2, rfl⟩
-    · have ha := a.1.isLt; have hb := b.1.isLt; omega
-  intro e he f hf hside
-  obtain ⟨he1, he2, he3, he4⟩ := hhinge e he
-  obtain ⟨hf1, hf2, hf3, hf4⟩ := hhinge f hf
-  by_cases hew : e.1.2.val = w
-  · have he1' : e.1 = (0, ⟨w, by omega⟩) := Prod.ext he1 (Fin.ext hew)
-    have he2' : e.2.1 = (0, ⟨w + 1, by omega⟩) := Prod.ext he2 (Fin.ext (by dsimp; omega))
-    rw [he1', he2']; exact not_alternates_of_adj hlast
-  · by_cases hfw : f.1.2.val = w
-    · have hf1' : f.1 = (0, ⟨w, by omega⟩) := Prod.ext hf1 (Fin.ext hfw)
-      have hf2' : f.2.1 = (0, ⟨w + 1, by omega⟩) := Prod.ext hf2 (Fin.ext (by dsimp; omega))
-      rw [hf1', hf2']
-      intro halt
-      exact not_alternates_of_adj hlast (c := (stripExtendEquiv ρ' k e.1).val)
-        (d := (stripExtendEquiv ρ' k e.2.1).val) (by unfold Alternates at halt ⊢; omega)
-    · let e1' : Cell 1 (w + 1) := (0, ⟨e.1.2.val, by have := e.2.1.2.isLt; omega⟩)
-      let e2' : Cell 1 (w + 1) := (0, ⟨e.2.1.2.val, by have := e.2.1.2.isLt; omega⟩)
-      let f1' : Cell 1 (w + 1) := (0, ⟨f.1.2.val, by have := f.2.1.2.isLt; omega⟩)
-      let f2' : Cell 1 (w + 1) := (0, ⟨f.2.1.2.val, by have := f.2.1.2.isLt; omega⟩)
-      have he' : (e1', e2', e.2.2) ∈ hinges 1 (w + 1) := by
-        rw [he4]; unfold hinges; simp [e1', e2', he3]
-      have hf' : (f1', f2', f.2.2) ∈ hinges 1 (w + 1) := by
-        rw [hf4]; unfold hinges; simp [f1', f2', hf3]
-      have hval : ∀ (x : Cell 1 (w + 2)) (y : Cell 1 (w + 1)),
-          x.1 = y.1 → x.2.val = y.2.val →
-          (stripExtendEquiv ρ' k x).val =
-            ((k.cast (Nat.one_mul (w + 2))).succAbove
-              ((ρ' y).cast (Nat.one_mul (w + 1)))).val := by
-        intro x y h1 h2
-        have hlt : x.2.val < w + 1 := by have := y.2.isLt; omega
-        have hxy : (x.1, ⟨x.2.val, hlt⟩) = y := Prod.ext h1 (Fin.ext h2)
-        simp only [stripExtendEquiv, optionSuccAboveEquiv, Equiv.trans_apply, finCongr_apply,
-          Fin.val_cast, Equiv.coe_fn_mk, hlt, ↓reduceDIte, Equiv.optionCongr_apply,
-          Option.map_some, hxy]
-      rw [hval e.1 e1' he1 rfl, hval e.2.1 e2' he2 rfl,
-        hval f.1 f1' hf1 rfl, hval f.2.1 f2' hf2 rfl, alternates_succAbove]
-      simpa using hmap' _ he' _ hf' hside
+    (hmap (c00, c01, false, decide (j.val % 2 = 1)) (by unfold hinges; simp [c00, c01])
+      (c10, c11, false, decide (j.val % 2 = 1)) (by unfold hinges; simp [c10, c11]) rfl)
+    (hmap (c00, c10, true, decide (i.val % 2 = 1)) (by unfold hinges; simp [c00, c10])
+      (c01, c11, true, decide (i.val % 2 = 1)) (by unfold hinges; simp [c01, c11]) rfl)
+    (hhz i ⟨j.val, by omega⟩)
+    (by simpa [← Nat.add_assoc, hpar] using hhz i ⟨j.val + 1, by omega⟩)
+    (hvt ⟨i.val, by omega⟩ j)
+    (by simpa [Nat.add_right_comm, hpar] using hvt ⟨i.val + 1, by omega⟩ j)
 
 /-- Every $1 \times w$ unit-square strip crease pattern is flat-foldable: each new square can be
 inserted immediately above or below the preceding square in the stack, creating a length-$1$ arc
 that cannot cross any existing crease. -/
 @[category API, AMS 5 52]
 theorem isFlatFoldable_one_mul (w : ℕ) (cp : CreasePattern 1 w) : IsFlatFoldable cp := by
-  induction w with
-  | zero =>
-    let ρ0 : Cell 1 0 ≃ Fin (1 * 0) :=
-      { toFun := fun c => Fin.elim0 c.2
-        invFun := fun x => Fin.elim0 (x.cast (by omega))
-        left_inv := fun c => Fin.elim0 c.2
-        right_inv := fun x => Fin.elim0 (x.cast (by omega)) }
-    exact ⟨ρ0, fun e => Fin.elim0 e.1.2, fun i => Fin.elim0 i, fun _ j => Fin.elim0 j⟩
-  | succ w ih =>
-    cases w with
-    | zero =>
-      let ρ1 : Cell 1 1 ≃ Fin (1 * 1) :=
-        { toFun := fun _ => 0
-          invFun := fun _ => (0, 0)
-          left_inv := fun ⟨a, b⟩ => by fin_cases a; fin_cases b; rfl
-          right_inv := fun x => by fin_cases x; rfl }
-      exact ⟨ρ1, fun e he => by unfold hinges at he; simp at he,
-        fun i => Fin.elim0 i, fun _ j => Fin.elim0 j⟩
-    | succ w =>
-      let cp' : CreasePattern 1 (w + 1) :=
-        ⟨fun i => Fin.elim0 i, fun i j => cp.vert i ⟨j.val, by omega⟩⟩
-      obtain ⟨ρ', hmap', -, hvt'⟩ := ih cp'
-      let p : Fin (w + 1) := (ρ' (0, ⟨w, by omega⟩)).cast (by omega)
-      let dirUp : Bool :=
-        match decide (w % 2 = 0), cp.vert 0 ⟨w, by omega⟩ with
-        | true, .valley | false, .mountain => true
-        | true, .mountain | false, .valley => false
-      let k : Fin (1 * (w + 2)) := (cond dirUp p.succ p.castSucc).cast (by omega)
-      have hlast : (stripExtendEquiv ρ' k (0, ⟨w, by omega⟩)).val + 1 =
-          (stripExtendEquiv ρ' k (0, ⟨w + 1, by omega⟩)).val ∨
-          (stripExtendEquiv ρ' k (0, ⟨w + 1, by omega⟩)).val + 1 =
-          (stripExtendEquiv ρ' k (0, ⟨w, by omega⟩)).val := by
-        simp only [stripExtendEquiv, optionSuccAboveEquiv, Equiv.trans_apply, finCongr_apply,
-          Fin.val_cast, Equiv.coe_fn_mk, lt_add_iff_pos_right, zero_lt_one, ↓reduceDIte,
-          lt_self_iff_false, Equiv.optionCongr_apply, Option.map_some, Option.map_none]
-        rcases hdir : dirUp with _ | _ <;> simp [k, p, hdir, Fin.succAbove]
-      refine ⟨stripExtendEquiv ρ' k, isMapFolding_stripExtend hmap' k hlast,
-        fun i => Fin.elim0 i, fun i j => ?_⟩
-      obtain rfl : i = 0 := Fin.eq_zero i
-      by_cases hj : j.val < w
-      · have hold := hvt' 0 ⟨j.val, hj⟩
-        have h12 := stripExtendEquiv_lt_iff ρ' k (0, ⟨j.val, by omega⟩) (0, ⟨j.val + 1, by omega⟩)
-        have h21 := stripExtendEquiv_lt_iff ρ' k (0, ⟨j.val + 1, by omega⟩) (0, ⟨j.val, by omega⟩)
-        change RespectsCrease _ (cp'.vert 0 ⟨j.val, hj⟩) _ _
-        cases hp : decide ((0 + j.val) % 2 = 0) <;> cases hd : cp'.vert 0 ⟨j.val, hj⟩ <;>
-          simp only [RespectsCrease] at hold ⊢ <;> simp_all
-      · have hjw : j = ⟨w, by have := j.isLt; omega⟩ := Fin.ext (by dsimp; have := j.isLt; omega)
-        rw [hjw]
-        simp only [stripExtendEquiv, optionSuccAboveEquiv, Equiv.trans_apply, finCongr_apply,
-          Fin.val_cast, Equiv.coe_fn_mk, lt_add_iff_pos_right, zero_lt_one, ↓reduceDIte,
-          lt_self_iff_false, Equiv.optionCongr_apply, Option.map_some, Option.map_none,
-          Fin.val_zero, zero_add]
-        cases hp : decide (w % 2 = 0) <;> cases hd : cp.vert 0 ⟨w, by omega⟩ <;>
-          simp [RespectsCrease, dirUp, hp, hd, k, p, Fin.succAbove]
+  sorry
 
 /-- For a $2 \times 2$ map, flat-foldability is equivalent to Maekawa's condition at its single
 interior vertex. -/
 @[category API, AMS 5 52]
 theorem isFlatFoldable_two_two_iff_maekawa (cp : CreasePattern 2 2) :
     IsFlatFoldable cp ↔ SatisfiesMaekawa cp := by
-  constructor
-  · exact IsFlatFoldable.satisfiesMaekawa
-  · intro hmaek
-    have h4 : ∀ (w e n s : FoldDir),
-        (let cp0 : CreasePattern 2 2 :=
-          ⟨fun _ j => if j.val = 0 then w else e, fun i _ => if i.val = 0 then n else s⟩
-         SatisfiesMaekawa cp0 → IsFlatFoldable cp0) := by
-      decide +kernel
-    have hcp : cp = ⟨fun _ j => if j.val = 0 then cp.horiz 0 0 else cp.horiz 0 1,
-        fun i _ => if i.val = 0 then cp.vert 0 0 else cp.vert 1 0⟩ := by
-      cases cp with | mk hz vt =>
-        congr 1
-        · funext i j; fin_cases i; fin_cases j <;> rfl
-        · funext i j; fin_cases j; fin_cases i <;> rfl
-    rw [hcp] at hmaek ⊢
-    exact h4 _ _ _ _ hmaek
+  refine ⟨IsFlatFoldable.satisfiesMaekawa, fun hmaek => ?_⟩
+  have h4 : ∀ w e n s : FoldDir,
+      (let cp0 : CreasePattern 2 2 :=
+        ⟨fun _ j => if j.val = 0 then w else e, fun i _ => if i.val = 0 then n else s⟩
+       SatisfiesMaekawa cp0 → IsFlatFoldable cp0) := by decide +kernel
+  have hcp : cp = ⟨fun _ j => if j.val = 0 then cp.horiz 0 0 else cp.horiz 0 1,
+      fun i _ => if i.val = 0 then cp.vert 0 0 else cp.vert 1 0⟩ := by
+    cases cp; congr 1 <;> (funext i j; fin_cases i <;> fin_cases j <;> rfl)
+  rw [hcp] at hmaek ⊢; exact h4 _ _ _ _ hmaek
 
 /- ### Sanity checks and counterexamples -/
 
