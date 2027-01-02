@@ -20,7 +20,10 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 366
 
-*Reference:* [erdosproblems.com/366](https://www.erdosproblems.com/366)
+*References:*
+- [erdosproblems.com/366](https://www.erdosproblems.com/366)
+- [An26] X. An, [A weighted three-frequency bound for a cube-full successor of a powerful integer](https://github.com/dawncx0825/JSP000302-Erdos366/blob/8f76fe9ea60687d07f1788cf11fd544d833c522a/paper/Erdos-366.pdf) (2026).
+- [OAI26] OpenAI, [Absolute spectral height inequalities on the projective line](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf) (2026).
 -/
 
 @[expose] public section
@@ -29,9 +32,12 @@ namespace Erdos366
 
 /--
 Are there any $2$-full $n$ such that $n+1$ is $3$-full?
+
+The answer is no [An26, Theorem 1]. The argument uses the spectral height inequality
+[OAI26, Theorem 3.3] to bound $n+1$ and a finite computation to exclude the remaining cases.
 -/
-@[category research open, question, AMS 11]
-theorem erdos_366 : ∃ n > 0, (2).Full n ∧ (3).Full (n + 1) := by
+@[category research solved, question, AMS 11]
+theorem erdos_366 : ¬ ∃ n > 0, (2).Full n ∧ (3).Full (n + 1) := by
   sorry
 
 /--
@@ -55,10 +61,12 @@ theorem erdos_366.variants.three_two :
 
 /--
 Are there any consecutive pairs of $3$-full integers?
+
+No. Every $3$-full number is $2$-full, so this follows from [An26, Theorem 1].
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11]
 theorem erdos_366.variants.weaker :
-    ∃ n > 0, (3).Full n ∧ (3).Full (n + 1) := by
+    ¬ ∃ n > 0, (3).Full n ∧ (3).Full (n + 1) := by
   sorry
 
 
