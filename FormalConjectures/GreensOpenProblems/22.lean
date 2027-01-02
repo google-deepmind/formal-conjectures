@@ -116,7 +116,10 @@ latter is equivalent to the existence of such an $N$.
 @[category research solved, AMS 5 11]
 theorem green_22.variants.lower_nine : ∀ r : ℕ, r ≠ 0 →
     ∀ N : ℕ, (∀ c : Icc 1 N → Fin r, HasMonochromaticSumProduct N r c) → 9 ≤ N := by
-  sorry
+  intro r hr N hN
+  obtain ⟨x, y, hx, hy, -, h_prod, -⟩ := hN fun _ => ⟨0, Nat.pos_of_ne_zero hr⟩
+  have hle : x * y ≤ N := (Finset.mem_Icc.mp h_prod).2
+  nlinarith
 
 -- TODO(jeangud) Add Hindman's problem versions mentioned in [Gr26].
 
