@@ -20,6 +20,14 @@ public import FormalConjecturesUtil
 /-!
 # Erdős Problem 1075
 
+## Counterexample at uniformity five
+
+[Xiru An's Lean formalization](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000132&version=1)
+proves the negation of the assertion quantified over all $r \geq 3$. It specializes the
+assertion to $r = 5$ and uses the cyclic construction from the
+[anonymous archive](https://doi.org/10.5281/zenodo.22667633) to contradict the required
+edge bound for induced subhypergraphs on exactly $m(n)$ vertices.
+
 *References:*
 - [erdosproblems.com/1075](https://www.erdosproblems.com/1075)
 - [Er64f] Erdős, P., On extremal problems of graphs and generalized graphs. Israel J. Math. (1964),
