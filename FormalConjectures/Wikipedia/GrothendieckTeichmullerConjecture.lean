@@ -75,11 +75,209 @@ of the canonical Belyi–Drinfeld–Ihara embedding.
 
 @[expose] public section
 
-open CategoryTheory ProfiniteGrp
+open CategoryTheory
 
 namespace GrothendieckTeichmullerConjecture
 
-/-! ### Section 1: The free profinite group $\widehat{F}_2$ and its automorphisms -/
+/-! ### Section 1: Profinite integers $\widehat{\mathbb{Z}}$ and profinite exponentiation -/
+
+/-- The natural-number representative of `ZMod.castHom h (ZMod m) x` equals `x.val % m`. -/
+@[category API, AMS 11]
+theorem zmod_val_castHom {m n : ℕ+} (h : (m : ℕ) ∣ n) (x : ZMod n) :
+    (ZMod.castHom h (ZMod m) x).val = x.val % m := by
+  rw [ZMod.castHom_apply]
+  nth_rw 1 [← ZMod.natCast_zmod_val x]
+  rw [ZMod.cast_natCast h, ZMod.val_natCast]
+
+/-- The subring of $\prod_{n \in \mathbb{N}^+} \mathbb{Z}/n\mathbb{Z}$ consisting of compatible
+families under the canonical reduction maps $\mathbb{Z}/n\mathbb{Z} \to \mathbb{Z}/m\mathbb{Z}$
+for $m \mid n$. -/
+def profiniteIntSubring : Subring (∀ n : ℕ+, ZMod n) where
+  carrier := {a | ∀ (m n : ℕ+) (h : (m : ℕ) ∣ n), ZMod.castHom h (ZMod m) (a n) = a m}
+  mul_mem' ha hb m n h := by simp only [Pi.mul_apply, map_mul, ha m n h, hb m n h]
+  one_mem' _ _ _ := by simp only [Pi.one_apply, map_one]
+  add_mem' ha hb m n h := by simp only [Pi.add_apply, map_add, ha m n h, hb m n h]
+  zero_mem' _ _ _ := by simp only [Pi.zero_apply, map_zero]
+  neg_mem' ha m n h := by simp only [Pi.neg_apply, map_neg, ha m n h]
+
+/-- The ring of profinite integers $\widehat{\mathbb{Z}} = \varprojlim_n \mathbb{Z}/n\mathbb{Z}$. -/
+abbrev ProfiniteInt : Type := profiniteIntSubring
+
+/-- Every unit $\lambda \in \widehat{\mathbb{Z}}^\times$ reduces to $1 \pmod 2$. -/
+@[category API, AMS 11 20]
+theorem profiniteInt_unit_mod_two (lam : ProfiniteIntˣ) :
+    lam.val.val 2 = 1 := by
+  have hmul : lam.val.val 2 * lam.inv.val 2 = 1 :=
+    congrArg (fun x : ProfiniteInt => x.val 2) lam.val_inv
+  have hlt : (lam.val.val 2).val < 2 := ZMod.val_lt _
+  have hne : (lam.val.val 2).val ≠ 0 := by
+    intro h0
+    have hzero : lam.val.val 2 = 0 := by
+      rw [← ZMod.natCast_zmod_val (lam.val.val 2), h0, Nat.cast_zero]
+    rw [hzero, zero_mul] at hmul
+    exact zero_ne_one hmul
+  rw [← ZMod.natCast_zmod_val (lam.val.val 2), show (lam.val.val 2).val = 1 by omega, Nat.cast_one]
+
+/-- Compatibility of the coordinates $\lfloor \lambda_{2n} / 2 \rfloor \pmod n$ defining
+$(\lambda - 1)/2$ for $\lambda \in \widehat{\mathbb{Z}}^\times$. -/
+@[category API, AMS 11 20]
+theorem halfPred_mem (lam : ProfiniteIntˣ) :
+    (fun n : ℕ+ => (((lam.val.val (2 * n)).val) / 2 : ℕ) : ∀ n : ℕ+, ZMod n) ∈
+      profiniteIntSubring := by
+  sorry
+
+/-- For $\lambda \in \widehat{\mathbb{Z}}^\times$, the unique element
+$m = (\lambda - 1)/2 \in \widehat{\mathbb{Z}}$ satisfying $2m + 1 = \lambda$. -/
+def halfPred (lam : ProfiniteIntˣ) : ProfiniteInt :=
+  ⟨fun n => (((lam.val.val (2 * n)).val) / 2 : ℕ), halfPred_mem lam⟩
+
+/-- `halfPred lam` satisfies $2 \cdot \operatorname{halfPred}(\lambda) + 1 = \lambda$ in
+$\widehat{\mathbb{Z}}$. -/
+@[category API, AMS 11 20]
+theorem two_mul_halfPred_add_one (lam : ProfiniteIntˣ) :
+    2 * halfPred lam + 1 = lam.val := by
+  ext n
+  change (2 : ZMod n) * (((lam.val.val (2 * n)).val / 2 : ℕ) : ZMod n) + 1 = lam.val.val n
+  have hodd : (lam.val.val (2 * n)).val % 2 = 1 := by
+    have hc2 := lam.val.property 2 (2 * n) ⟨n, by simp⟩
+    rw [profiniteInt_unit_mod_two lam] at hc2
+    have hval := congrArg ZMod.val hc2
+    rwa [zmod_val_castHom, ZMod.val_one] at hval
+  have hk : 2 * ((lam.val.val (2 * n)).val / 2) + 1 = (lam.val.val (2 * n)).val := by omega
+  have hlhs : (2 : ZMod n) * (((lam.val.val (2 * n)).val / 2 : ℕ) : ZMod n) + 1 =
+      ((lam.val.val (2 * n)).val : ZMod n) := by
+    simpa [Nat.cast_add, Nat.cast_mul] using congrArg (Nat.cast (R := ZMod n)) hk
+  rw [hlhs, ← lam.val.property n (2 * n) ⟨2, by simp [mul_comm]⟩]
+  nth_rw 2 [← ZMod.natCast_zmod_val (lam.val.val (2 * n))]
+  rw [map_natCast]
+
+/-- `halfPred` at $1 \in \widehat{\mathbb{Z}}^\times$ equals $0$. -/
+@[category test, AMS 11 20]
+theorem halfPred_one : halfPred 1 = 0 := by
+  ext n
+  change (((1 : ZMod (2 * n)).val / 2 : ℕ) : ZMod n) = 0
+  have hlt : 1 < ((2 * n : ℕ+) : ℕ) := by have := n.pos; change 1 < 2 * (n : ℕ); omega
+  have : NeZero ((2 * n : ℕ+) : ℕ) := ⟨(2 * n).ne_zero⟩
+  have hval : (1 : ZMod (2 * n)).val = 1 := by
+    rw [ZMod.val_one_eq_one_mod]; exact Nat.mod_eq_of_lt hlt
+  rw [hval]; simp
+
+/-- `halfPred` at $-1 \in \widehat{\mathbb{Z}}^\times$ equals $-1$. -/
+@[category test, AMS 11 20]
+theorem halfPred_neg_one : halfPred (-1) = -1 := by
+  ext n
+  change ((((-1 : ZMod (2 * n)).val / 2 : ℕ) : ZMod n)) = -1
+  have hval : (-1 : ZMod (2 * n)).val = 2 * (n : ℕ) - 1 := by
+    rcases n with ⟨k, hk⟩; cases k with
+    | zero => exact absurd rfl (Nat.ne_of_gt hk)
+    | succ m => exact ZMod.val_neg_one (2 * m + 1)
+  have hn : 1 ≤ (n : ℕ) := n.pos
+  rw [hval, show (2 * (n : ℕ) - 1) / 2 = (n : ℕ) - 1 by omega, Nat.cast_sub hn,
+    ZMod.natCast_self, zero_sub, Nat.cast_one]
+
+/-- The compatible family in $\varprojlim_H (P / H)$ defining $g^a$ for $g \in P$ and
+$a \in \widehat{\mathbb{Z}}$. -/
+noncomputable def zhatPowLimitElem {P : ProfiniteGrp.{0}} (g : P) (a : ProfiniteInt) :
+    ProfiniteGrp.limit (ProfiniteGrp.diagram P) :=
+  ⟨fun H =>
+    let q : P ⧸ H.toSubgroup := QuotientGroup.mk g
+    q ^ (a.val ⟨orderOf q, orderOf_pos q⟩).val,
+  by
+    intro H₁ H₂ f
+    set φ : P ⧸ H₁.toSubgroup →* P ⧸ H₂.toSubgroup :=
+      QuotientGroup.map H₁.toSubgroup H₂.toSubgroup (MonoidHom.id P) f.le
+    set q₁ : P ⧸ H₁.toSubgroup := QuotientGroup.mk g
+    set q₂ : P ⧸ H₂.toSubgroup := QuotientGroup.mk g
+    change φ (q₁ ^ (a.val ⟨orderOf q₁, orderOf_pos q₁⟩).val) =
+      q₂ ^ (a.val ⟨orderOf q₂, orderOf_pos q₂⟩).val
+    have hφ : φ q₁ = q₂ := rfl
+    rw [map_pow, hφ]
+    set d₁ : ℕ+ := ⟨orderOf q₁, orderOf_pos q₁⟩
+    set d₂ : ℕ+ := ⟨orderOf q₂, orderOf_pos q₂⟩
+    have hdvd : (d₂ : ℕ) ∣ (d₁ : ℕ) := by simpa [d₁, d₂, hφ] using orderOf_map_dvd φ q₁
+    have hmod : (a.val d₁).val ≡ (a.val d₂).val [MOD orderOf q₂] := by
+      have hval := congrArg ZMod.val (a.property d₂ d₁ hdvd)
+      rw [zmod_val_castHom] at hval
+      change (a.val d₁).val % (d₂ : ℕ) = (a.val d₂).val % (d₂ : ℕ)
+      rw [hval, Nat.mod_eq_of_lt (ZMod.val_lt _)]
+    exact pow_eq_pow_iff_modEq.mpr hmod⟩
+
+/-- Continuous exponentiation $g \mapsto g^a$ of an element $g$ of a profinite group $P$ by a
+profinite integer $a \in \widehat{\mathbb{Z}}$, defined on each finite quotient $P / H$ via
+$q \mapsto q^{a \bmod \operatorname{ord}(q)}$. -/
+noncomputable def zhatPow {P : ProfiniteGrp.{0}} (g : P) (a : ProfiniteInt) : P :=
+  (ProfiniteGrp.continuousMulEquivLimittoFiniteQuotientFunctor P).symm (zhatPowLimitElem g a)
+
+/-- Quotient projection of `zhatPow g a` modulo any open normal subgroup $H$. -/
+@[category API, AMS 20]
+theorem mk_zhatPow {P : ProfiniteGrp.{0}} (g : P) (a : ProfiniteInt)
+    (H : OpenNormalSubgroup P) :
+    (QuotientGroup.mk (zhatPow g a) : P ⧸ H.toSubgroup) =
+      (QuotientGroup.mk g : P ⧸ H.toSubgroup) ^
+        (a.val ⟨orderOf (QuotientGroup.mk g : P ⧸ H.toSubgroup), orderOf_pos _⟩).val :=
+  congrArg (fun x => x.val H)
+    ((ProfiniteGrp.continuousMulEquivLimittoFiniteQuotientFunctor P).apply_symm_apply _)
+
+/-- Two elements of a profinite group are equal if their images in all quotients by open normal
+subgroups agree. -/
+@[category API, AMS 20]
+theorem profinite_eq_of_forall_mk_eq {P : ProfiniteGrp.{0}} {x y : P}
+    (h : ∀ H : OpenNormalSubgroup P,
+      (QuotientGroup.mk x : P ⧸ H.toSubgroup) = QuotientGroup.mk y) : x = y :=
+  ProfiniteGrp.toLimit_injective P (Subtype.ext (funext h))
+
+/-- $g^0 = 1$ in any profinite group. -/
+@[category API, AMS 20]
+theorem zhatPow_zero {P : ProfiniteGrp.{0}} (g : P) : zhatPow g 0 = 1 := by
+  apply profinite_eq_of_forall_mk_eq; intro H
+  rw [mk_zhatPow, QuotientGroup.mk_one]
+  change (QuotientGroup.mk g : P ⧸ H.toSubgroup) ^ (0 : ZMod _).val = 1
+  rw [ZMod.val_zero, pow_zero]
+
+/-- $g^1 = g$ in any profinite group. -/
+@[category API, AMS 20]
+theorem zhatPow_one {P : ProfiniteGrp.{0}} (g : P) : zhatPow g 1 = g := by
+  apply profinite_eq_of_forall_mk_eq; intro H
+  rw [mk_zhatPow]
+  set q : P ⧸ H.toSubgroup := QuotientGroup.mk g
+  set d : ℕ+ := ⟨orderOf q, orderOf_pos q⟩
+  have hmod : (1 : ZMod d).val ≡ 1 [MOD orderOf q] := by
+    change (1 : ZMod (orderOf q)).val % orderOf q = 1 % orderOf q
+    rw [ZMod.val_one_eq_one_mod, Nat.mod_mod]
+  simpa using (pow_eq_pow_iff_modEq.mpr hmod : q ^ (1 : ZMod d).val = q ^ 1)
+
+/-- $g^{-1} = g^{-1}$ for profinite exponent $-1 \in \widehat{\mathbb{Z}}$. -/
+@[category API, AMS 20]
+theorem zhatPow_neg_one {P : ProfiniteGrp.{0}} (g : P) : zhatPow g (-1) = g⁻¹ := by
+  sorry
+
+/-- $(g^a)^b = g^{ab}$ in any profinite group. -/
+@[category API, AMS 20]
+theorem zhatPow_mul {P : ProfiniteGrp.{0}} (g : P) (a b : ProfiniteInt) :
+    zhatPow g (a * b) = zhatPow (zhatPow g a) b := by
+  sorry
+
+/-- Continuous homomorphisms of profinite groups commute with profinite exponentiation. -/
+@[category API, AMS 20]
+theorem map_zhatPow {P Q : ProfiniteGrp.{0}} (φ : P ⟶ Q) (g : P) (a : ProfiniteInt) :
+    φ (zhatPow g a) = zhatPow (φ g) a := by
+  sorry
+
+/-- Continuous conjugation endomorphism $x \mapsto h^{-1} x h$ of a profinite group. -/
+def conjProfiniteHom {P : ProfiniteGrp.{0}} (h : P) : P ⟶ P :=
+  ProfiniteGrp.ofHom
+    { toFun := fun x : P => h⁻¹ * x * h
+      map_one' := by simp
+      map_mul' := fun x y => by group
+      continuous_toFun := by fun_prop }
+
+/-- Profinite exponentiation commutes with conjugation. -/
+@[category API, AMS 20]
+theorem zhatPow_conj {P : ProfiniteGrp.{0}} (g h : P) (a : ProfiniteInt) :
+    zhatPow (h⁻¹ * g * h) a = h⁻¹ * zhatPow g a * h :=
+  (map_zhatPow (conjProfiniteHom h) g a).symm
+
+/-! ### Section 2: The free profinite group $\widehat{F}_2$ and its automorphisms -/
 
 /-- The free profinite group $\widehat{F}_2$ on two generators, defined as the profinite
 completion of `FreeGroup (Fin 2)`. -/
@@ -196,7 +394,7 @@ theorem endoOfPair_comp (lam₁ lam₂ : ProfiniteIntˣ) (f₁ f₂ : FreeProfin
       endoOfPair lam₁ f₁ f₂ = _
     group
 
-/-! ### Section 2: The genus-$0$ mapping class group $M(0, 5)$ and pure subgroup $K(0, 5)$ -/
+/-! ### Section 3: The genus-$0$ mapping class group $M(0, 5)$ and pure subgroup $K(0, 5)$ -/
 
 /-- The defining relators of the genus-$0$ $5$-point mapping class group $M(0, 5)$ on the four
 Artin braid generators $\sigma_1, \sigma_2, \sigma_3, \sigma_4$ (indexed by `Fin 4`):
@@ -329,7 +527,7 @@ conjugation by $c$. -/
 noncomputable def rhoHat : K05Hat ⟶ K05Hat :=
   ProfiniteGrp.profiniteCompletion.map (GrpCat.ofHom rhoDiscrete)
 
-/-! ### Section 3: Drinfeld's defining relations and the group $\widehat{GT}$ -/
+/-! ### Section 4: Drinfeld's defining relations and the group $\widehat{GT}$ -/
 
 /-- Drinfeld's 2-cycle relation (I): $\theta(f) f = 1$ in $\widehat{F}_2$. -/
 def SatisfiesRelI (f : FreeProfiniteGroup2) : Prop :=
@@ -656,7 +854,7 @@ theorem complexConj_ne_one : complexConj ≠ 1 := by
   have h1 : (1 : ZMod 4) = -1 := by simpa using hmap
   exact absurd h1 (by decide)
 
-/-! ### Section 4: The Grothendieck–Teichmüller Conjecture -/
+/-! ### Section 5: The Grothendieck–Teichmüller Conjecture -/
 
 /-- **Grothendieck–Teichmüller Conjecture (abstract topological group isomorphism form)**: The
 absolute Galois group $\operatorname{Gal}(\overline{\mathbb{Q}}/\mathbb{Q})$ (with the Krull
