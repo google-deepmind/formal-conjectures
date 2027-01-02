@@ -47,6 +47,61 @@ theorem IsBinarySteinerSystem.eq_of_common_line {n : ℕ}
     (hb : B ∈ D) (hc : C ∈ D) (hlb : L ≤ B) (hlc : L ≤ C) : B = C :=
   (h.2 L hl).unique ⟨hb, hlb⟩ ⟨hc, hlc⟩
 
+/-- A binary Fano plane would have $381$ blocks (Kurz, §1). Count ordered pairs of
+distinct nonzero vectors. Each pair spans a line, so it occurs in exactly one block. -/
+@[category API, AMS 5 51]
+theorem IsBinarySteinerSystem.card_blocks
+    {D : Set (Submodule (ZMod 2) (Fin 7 → ZMod 2))} (h : IsBinarySteinerSystem 7 D) :
+    D.ncard = 381 := by
+  classical
+  let V := Fin 7 → ZMod 2
+  let pairs (B : Submodule (ZMod 2) V) := ((B : Set V).toFinset.erase 0).offDiag
+  have mem (B : Submodule (ZMod 2) V) (x y : V) :
+      (x, y) ∈ pairs B ↔ x ≠ 0 ∧ y ≠ 0 ∧ x ≠ y ∧ x ∈ B ∧ y ∈ B := by
+    simp only [pairs, Finset.mem_offDiag, Finset.mem_erase, Set.mem_toFinset, SetLike.mem_coe]
+    tauto
+  have count (B : Submodule (ZMod 2) V) {d : ℕ} (hd : Module.finrank (ZMod 2) B = d) :
+      (pairs B).card = (2 ^ d - 1) * (2 ^ d - 1) - (2 ^ d - 1) := by
+    have size : Fintype.card (B : Set V) = 2 ^ d := by
+      rw [Module.card_eq_pow_finrank (K := ZMod 2), ZMod.card, ← hd]
+      rfl
+    unfold pairs
+    rw [Finset.offDiag_card, Finset.card_erase_of_mem (by simp), Set.toFinset_card, size]
+  have unique (x y : V) (hx : x ≠ 0) (hy : y ≠ 0) (hne : x ≠ y) :
+      ∃! B ∈ D, x ∈ B ∧ y ∈ B := by
+    have hi : LinearIndependent (ZMod 2) ![x, y] := by
+      refine linearIndependent_fin2.mpr ⟨hy, fun a => ?_⟩
+      change a • y ≠ x
+      rcases (show ∀ a : ZMod 2, a = 0 ∨ a = 1 by decide) a with rfl | rfl
+      · rwa [zero_smul, ne_comm]
+      · rwa [one_smul, ne_comm]
+    simpa only [Matrix.range_cons_cons_empty, Submodule.span_le, Set.insert_subset_iff,
+      Set.singleton_subset_iff, SetLike.mem_coe] using
+      h.2 _ ((finrank_span_eq_card hi).trans (Fintype.card_fin 2))
+  have cover : D.toFinset.biUnion pairs = pairs ⊤ := by
+    ext ⟨x, y⟩
+    simp only [Finset.mem_biUnion, Set.mem_toFinset, mem, Submodule.mem_top, and_true]
+    exact ⟨fun ⟨_, _, hx, hy, hne, _⟩ => ⟨hx, hy, hne⟩, fun ⟨hx, hy, hne⟩ => by
+      obtain ⟨B, hB, hxy⟩ := (unique x y hx hy hne).exists
+      exact ⟨B, hB, hx, hy, hne, hxy⟩⟩
+  have disj : (D.toFinset : Set _).PairwiseDisjoint pairs := by
+    rw [Set.coe_toFinset]
+    intro B hB C hC hne
+    apply Finset.disjoint_left.mpr
+    rintro ⟨x, y⟩ hb hc
+    obtain ⟨hx, hy, hxy, hb'⟩ := (mem B x y).mp hb
+    obtain ⟨_, _, _, hc'⟩ := (mem C x y).mp hc
+    exact hne ((unique x y hx hy hxy).unique ⟨hB, hb'⟩ ⟨hC, hc'⟩)
+  have total := Finset.card_biUnion disj
+  have dim : Module.finrank (ZMod 2) (⊤ : Submodule (ZMod 2) V) = 7 := by
+    rw [finrank_top, Module.finrank_pi, Fintype.card_fin]
+  rw [cover, count ⊤ dim,
+    Finset.sum_congr rfl (g := fun _ => 42) (fun B hB => by
+      rw [count B (h.1 B (Set.mem_toFinset.mp hB))]
+      decide), Finset.sum_const, smul_eq_mul] at total
+  rw [Set.ncard_eq_toFinset_card']
+  omega
+
 /-- In dimension three the whole space is the only block needed. -/
 @[category test, AMS 5 51]
 theorem single_block : IsBinarySteinerSystem 3 {⊤} := by
