@@ -95,6 +95,7 @@ theorem erdos_182.variants.pyber :
         fun n : ℕ ↦ (n : ℝ) * Real.log (n : ℝ) := by
   sorry
 
+open scoped Classical in
 /--
 Pyber, Rödl, and Szemerédi [PRSz95] showed that there is an absolute constant $c > 0$ such that
 for all sufficiently large $n$ there exists an $n$-vertex graph with at least $c n \log\log n$
