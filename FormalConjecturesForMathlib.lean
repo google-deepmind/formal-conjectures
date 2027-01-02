@@ -133,6 +133,7 @@ public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathNumber
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Petersen
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Prod
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.QuasiLineGraph
+public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.RainbowTree
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue
 public import FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Saturation
