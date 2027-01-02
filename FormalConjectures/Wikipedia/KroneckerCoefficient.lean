@@ -33,13 +33,20 @@ $c_\mu = a_\mu b_\mu$ associated to the canonical lexicographic numbering of the
 
 Finding a positive combinatorial interpretation for $g(\lambda, \mu, \nu)$ has been a central open
 problem in algebraic combinatorics since Murnaghan (1938) (and Problem 10 on Stanley's list).
-Following Pak (2022) and Panova (2017), the rigorous complexity-theoretic formulation of a
+Following Pak (2022) and Panova (2015), the rigorous complexity-theoretic formulation of a
 combinatorial interpretation is membership in Valiant's counting class $\#\mathrm{P}$: there exists
 a polynomial-time verifiable witness relation whose number of accepting witnesses equals
 $g(\lambda, \mu, \nu)$. We state this open question for both unary (Young diagram) and binary
 (row-length list) encodings of partitions, together with the related open question of whether
 Kronecker positivity ($g(\lambda, \mu, \nu) > 0$) lies in $\mathrm{NP}$ (proven
 $\mathrm{NP}$-hard in unary by Ikenmeyer, Mulmuley, and Walter, 2017).
+
+*Note on recent literature:* An unrefereed December 2026 preprint by P. L. Guo, M. Kang, and
+R. Xiong (*Colored tableaux and Kronecker coefficients*,
+[arXiv:2612.26919](https://arxiv.org/abs/2612.26919)) claims a combinatorial interpretation of
+$g(\lambda, \mu, \nu)$. Per `CONTRIBUTING.md`, the problems below remain tagged
+`@[category research open]` pending peer review, community acceptance, and verification of any
+resulting $\#\mathrm{P}$ / $\mathrm{NP}$ complexity bounds.
 
 *References:*
 - [Wikipedia: Kronecker coefficient](https://en.wikipedia.org/wiki/Kronecker_coefficient)
@@ -48,13 +55,15 @@ $\mathrm{NP}$-hard in unary by Ikenmeyer, Mulmuley, and Walter, 2017).
 - F. D. Murnaghan, *The analysis of the Kronecker product of irreducible representations of the
   symmetric group*, Amer. J. Math. **60** (1938), 761–784.
   [DOI](https://doi.org/10.2307/2371464)
-- G. Panova, *Kronecker coefficients: combinatorics, complexity and beyond*, 2017.
+- G. Panova, *Kronecker coefficients: combinatorics, complexity and beyond*, 2015.
   [PDF](https://www.math.ucla.edu/~pak/hidden/papers/Panova_Porto_meeting.pdf)
 - I. Pak, *What is a combinatorial interpretation?*, 2022.
   [arXiv:2209.06142](https://arxiv.org/abs/2209.06142)
 - C. Ikenmeyer, K. D. Mulmuley, and M. Walter, *On vanishing of Kronecker coefficients*,
   Comput. Complexity **26** (2017), 949–992.
   [arXiv:1507.02955](https://arxiv.org/abs/1507.02955)
+- P. L. Guo, M. Kang, and R. Xiong, *Colored tableaux and Kronecker coefficients*, preprint
+  (December 2026). [arXiv:2612.26919](https://arxiv.org/abs/2612.26919)
 -/
 
 @[expose] public section
@@ -315,7 +324,7 @@ $\#\mathrm{P}$ relative to a bitstring encoding `e` of $\alpha$: there exist a p
 a polynomial-time computable verification predicate $R(x, w)$ such that $f(x)$ equals the number
 of bitstrings $w$ of length $p(|e(x)|)$ satisfying $R(x, w)$.
 
-Following Pak (2022) and Panova (2017), this is the standard rigorous formalization of $f$
+Following Pak (2022) and Panova (2015), this is the standard rigorous formalization of $f$
 admitting a combinatorial interpretation. -/
 def InSharpPWithEncoding {α : Type} (e : Computability.Encoding α Bool) (f : α → ℕ) : Prop :=
   ∃ (p : Polynomial ℕ) (R : α × List Bool → Bool),
@@ -340,9 +349,11 @@ Does the Kronecker coefficient function $(\lambda, \mu, \nu) \mapsto g(\lambda, 
 belong to $\#\mathrm{P}$ when the partitions $\lambda, \mu, \nu \vdash n$ are given in unary
 (via their Young diagrams)?
 
-Equivalently (Pak 2022, Panova 2017), does there exist a polynomial-time verifiable family of
+Equivalently (Pak 2022, Panova 2015), does there exist a polynomial-time verifiable family of
 combinatorial objects $\mathcal{O}_{\lambda,\mu,\nu}$ of size $\mathrm{poly}(n)$ whose cardinality
-equals $g(\lambda, \mu, \nu)$? -/
+equals $g(\lambda, \mu, \nu)$? (An unrefereed December 2026 preprint,
+[arXiv:2612.26919](https://arxiv.org/abs/2612.26919), claims a combinatorial interpretation; this
+remains tagged `research open` pending peer review and verification of `#P` membership.) -/
 @[category research open, question, AMS 5 20 68]
 theorem kronecker_in_sharpP_unary :
     InSharpPWithEncoding unaryKroneckerEncoding kroneckerCoeffTriple := by
@@ -369,55 +380,6 @@ theorem kroneckerPositivity_mem_NP :
   sorry
 
 /-! ### Basic API and verified test cases -/
-
-/-- Symmetry of the Kronecker coefficient in its first two arguments:
-$g(\lambda, \mu, \nu) = g(\mu, \lambda, \nu)$. -/
-@[category API, AMS 5 20]
-theorem kroneckerCoeff_comm {n : ℕ} (lam μ ν : YoungDiagram)
-    (hlam : lam.card = n) (hμ : μ.card = n) (hν : ν.card = n) :
-    kroneckerCoeff lam μ ν hlam hμ hν = kroneckerCoeff μ lam ν hμ hlam hν := by
-  unfold kroneckerCoeff
-  let e : Representation.IntertwiningMap (spechtRep ν hν)
-        ((spechtRep lam hlam).tprod (spechtRep μ hμ)) ≃ₗ[ℂ]
-      Representation.IntertwiningMap (spechtRep ν hν)
-        ((spechtRep μ hμ).tprod (spechtRep lam hlam)) :=
-    { toFun := fun f =>
-        { toLinearMap := (TensorProduct.comm ℂ _ _).toLinearMap ∘ₗ f.toLinearMap
-          isIntertwining' := fun g => by
-            ext x
-            have hf := congrArg (fun L => L x) (f.isIntertwining' g)
-            simp only [LinearMap.comp_apply] at hf ⊢
-            rw [hf]
-            change (TensorProduct.comm ℂ _ _)
-              (TensorProduct.map (spechtRep lam hlam g) (spechtRep μ hμ g) (f x)) =
-              TensorProduct.map (spechtRep μ hμ g) (spechtRep lam hlam g)
-                ((TensorProduct.comm ℂ _ _) (f x))
-            induction f x using TensorProduct.inductionOn with
-            | tmul a b => simp
-            | add u v hu hv =>
-              simp only [map_add]
-              rw [hu, hv] }
-      invFun := fun f =>
-        { toLinearMap := (TensorProduct.comm ℂ _ _).symm.toLinearMap ∘ₗ f.toLinearMap
-          isIntertwining' := fun g => by
-            ext x
-            have hf := congrArg (fun L => L x) (f.isIntertwining' g)
-            simp only [LinearMap.comp_apply] at hf ⊢
-            rw [hf]
-            change (TensorProduct.comm ℂ _ _).symm
-              (TensorProduct.map (spechtRep μ hμ g) (spechtRep lam hlam g) (f x)) =
-              TensorProduct.map (spechtRep lam hlam g) (spechtRep μ hμ g)
-                ((TensorProduct.comm ℂ _ _).symm (f x))
-            induction f x using TensorProduct.inductionOn with
-            | tmul a b => simp
-            | add u v hu hv =>
-              simp only [map_add]
-              rw [hu, hv] }
-      map_add' := fun _ _ => by ext x; simp
-      map_smul' := fun _ _ => by ext x; simp
-      left_inv := fun f => by ext x; simp
-      right_inv := fun f => by ext x; simp }
-  exact e.finrank_eq
 
 /-- The single-row Young diagram $(n)$ of size $n$. -/
 def rowDiagram (n : ℕ) : YoungDiagram where
@@ -462,60 +424,32 @@ lemma rowStabilizer_rowDiagram (n : ℕ) :
   ext σ
   simp only [rowStabilizer, Finset.mem_filter, Finset.mem_univ, true_and, iff_true]
   intro i
-  have h1 := (cellEquivOfCard (rowDiagram n) (card_rowDiagram n) (σ i)).2
-  have h2 := (cellEquivOfCard (rowDiagram n) (card_rowDiagram n) i).2
-  change (cellEquivOfCard (rowDiagram n) (card_rowDiagram n) (σ i)).1 ∈
-    ({0} : Finset ℕ) ×ˢ Finset.range n at h1
-  change (cellEquivOfCard (rowDiagram n) (card_rowDiagram n) i).1 ∈
-    ({0} : Finset ℕ) ×ˢ Finset.range n at h2
-  rw [Finset.mem_product, Finset.mem_singleton] at h1 h2
-  exact h1.1.trans h2.1.symm
+  have h : ∀ j, (cellEquivOfCard (rowDiagram n) (card_rowDiagram n) j).1.1 = 0 := fun j =>
+    Finset.mem_singleton.mp (Finset.mem_product.mp
+      (cellEquivOfCard (rowDiagram n) (card_rowDiagram n) j).2).1
+  rw [h (σ i), h i]
 
 @[category API, AMS 20]
 lemma colStabilizer_rowDiagram (n : ℕ) :
     colStabilizer (rowDiagram n) (card_rowDiagram n) = {1} := by
   ext σ
   simp only [colStabilizer, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
-  constructor
-  · intro h
-    refine Equiv.ext fun i => ?_
-    apply (cellEquivOfCard (rowDiagram n) (card_rowDiagram n)).injective
-    apply Subtype.ext
-    apply Prod.ext
-    · have h1 := (cellEquivOfCard (rowDiagram n) (card_rowDiagram n) (σ i)).2
-      have h2 := (cellEquivOfCard (rowDiagram n) (card_rowDiagram n) i).2
-      change (cellEquivOfCard (rowDiagram n) (card_rowDiagram n) (σ i)).1 ∈
-        ({0} : Finset ℕ) ×ˢ Finset.range n at h1
-      change (cellEquivOfCard (rowDiagram n) (card_rowDiagram n) i).1 ∈
-        ({0} : Finset ℕ) ×ˢ Finset.range n at h2
-      rw [Finset.mem_product, Finset.mem_singleton] at h1 h2
-      exact h1.1.trans h2.1.symm
-    · exact h i
-  · rintro rfl i
-    rfl
+  refine ⟨fun h => Equiv.ext fun i => (cellEquivOfCard _ _).injective
+      (Subtype.ext <| Prod.ext ?_ (h i)), by rintro rfl i; rfl⟩
+  have h0 : ∀ j, (cellEquivOfCard (rowDiagram n) (card_rowDiagram n) j).1.1 = 0 := fun j =>
+    Finset.mem_singleton.mp (Finset.mem_product.mp (cellEquivOfCard _ _ j).2).1
+  exact (h0 (σ i)).trans (h0 i).symm
 
 @[category API, AMS 20]
 lemma rowStabilizer_colDiagram (n : ℕ) :
     rowStabilizer (colDiagram n) (card_colDiagram n) = {1} := by
   ext σ
   simp only [rowStabilizer, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
-  constructor
-  · intro h
-    refine Equiv.ext fun i => ?_
-    apply (cellEquivOfCard (colDiagram n) (card_colDiagram n)).injective
-    apply Subtype.ext
-    apply Prod.ext
-    · exact h i
-    · have h1 := (cellEquivOfCard (colDiagram n) (card_colDiagram n) (σ i)).2
-      have h2 := (cellEquivOfCard (colDiagram n) (card_colDiagram n) i).2
-      change (cellEquivOfCard (colDiagram n) (card_colDiagram n) (σ i)).1 ∈
-        Finset.range n ×ˢ ({0} : Finset ℕ) at h1
-      change (cellEquivOfCard (colDiagram n) (card_colDiagram n) i).1 ∈
-        Finset.range n ×ˢ ({0} : Finset ℕ) at h2
-      rw [Finset.mem_product, Finset.mem_singleton] at h1 h2
-      exact h1.2.trans h2.2.symm
-  · rintro rfl i
-    rfl
+  refine ⟨fun h => Equiv.ext fun i => (cellEquivOfCard _ _).injective
+      (Subtype.ext <| Prod.ext (h i) ?_), by rintro rfl i; rfl⟩
+  have h0 : ∀ j, (cellEquivOfCard (colDiagram n) (card_colDiagram n) j).1.2 = 0 := fun j =>
+    Finset.mem_singleton.mp (Finset.mem_product.mp (cellEquivOfCard _ _ j).2).2
+  exact (h0 (σ i)).trans (h0 i).symm
 
 @[category API, AMS 20]
 lemma colStabilizer_colDiagram (n : ℕ) :
@@ -523,14 +457,10 @@ lemma colStabilizer_colDiagram (n : ℕ) :
   ext σ
   simp only [colStabilizer, Finset.mem_filter, Finset.mem_univ, true_and, iff_true]
   intro i
-  have h1 := (cellEquivOfCard (colDiagram n) (card_colDiagram n) (σ i)).2
-  have h2 := (cellEquivOfCard (colDiagram n) (card_colDiagram n) i).2
-  change (cellEquivOfCard (colDiagram n) (card_colDiagram n) (σ i)).1 ∈
-    Finset.range n ×ˢ ({0} : Finset ℕ) at h1
-  change (cellEquivOfCard (colDiagram n) (card_colDiagram n) i).1 ∈
-    Finset.range n ×ˢ ({0} : Finset ℕ) at h2
-  rw [Finset.mem_product, Finset.mem_singleton] at h1 h2
-  exact h1.2.trans h2.2.symm
+  have h : ∀ j, (cellEquivOfCard (colDiagram n) (card_colDiagram n) j).1.2 = 0 := fun j =>
+    Finset.mem_singleton.mp (Finset.mem_product.mp
+      (cellEquivOfCard (colDiagram n) (card_colDiagram n) j).2).2
+  rw [h (σ i), h i]
 
 @[category API, AMS 20]
 lemma youngSymmetrizer_rowDiagram (n : ℕ) :
@@ -560,14 +490,10 @@ lemma single_mul_youngSymmetrizer_colDiagram (n : ℕ) (σ : Equiv.Perm (Fin n))
       ((Equiv.Perm.sign σ : ℤ) : ℂ) • youngSymmetrizer (colDiagram n) (card_colDiagram n) := by
   rw [youngSymmetrizer_colDiagram, Finset.mul_sum, Finset.smul_sum]
   simp only [MonoidAlgebra.single_mul_single, one_mul, MonoidAlgebra.smul_single, smul_eq_mul]
-  refine Fintype.sum_equiv (Equiv.mulLeft σ) _ _ fun τ => ?_
-  change MonoidAlgebra.single (σ * τ) ((Equiv.Perm.sign τ : ℤ) : ℂ) =
-    MonoidAlgebra.single (σ * τ)
-      (((Equiv.Perm.sign σ : ℤ) : ℂ) * ((Equiv.Perm.sign (σ * τ) : ℤ) : ℂ))
-  congr 1
+  refine Fintype.sum_equiv (Equiv.mulLeft σ) _ _ fun τ => congrArg (MonoidAlgebra.single _) ?_
   have hsq : ((Equiv.Perm.sign σ : ℤ) : ℂ) * ((Equiv.Perm.sign σ : ℤ) : ℂ) = 1 := by
     rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> simp [h]
-  simp only [map_mul, Units.val_mul, Int.cast_mul]
+  simp only [Equiv.coe_mulLeft, map_mul, Units.val_mul, Int.cast_mul]
   linear_combination ((Equiv.Perm.sign τ : ℤ) : ℂ) * (-hsq)
 
 @[category API, AMS 20]
@@ -739,58 +665,61 @@ private noncomputable def signTprodSignEquivTrivial (n : ℕ) :
       rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> simp [h]
     simp [signRep, hsq]
 
+/-- Symmetry of the Kronecker coefficient in its first two arguments:
+$g(\lambda, \mu, \nu) = g(\mu, \lambda, \nu)$. -/
+@[category API, AMS 5 20]
+theorem kroneckerCoeff_comm {n : ℕ} (lam μ ν : YoungDiagram)
+    (hlam : lam.card = n) (hμ : μ.card = n) (hν : ν.card = n) :
+    kroneckerCoeff lam μ ν hlam hμ hν = kroneckerCoeff μ lam ν hμ hlam hν := by
+  unfold kroneckerCoeff
+  have eW : ((spechtRep lam hlam).tprod (spechtRep μ hμ)).Equiv
+      ((spechtRep μ hμ).tprod (spechtRep lam hlam)) :=
+    Representation.Equiv.mk (TensorProduct.comm ℂ _ _) fun g => by
+      ext a b; rfl
+  exact (intertwiningMapCongr (Representation.Equiv.refl _) eW).finrank_eq
+
 /-- Tensoring with the trivial representation $S^{(n)}$ leaves $S^\mu$ unchanged, so
 $g((n), \mu, \nu) = \dim_{\mathbb{C}} \operatorname{Hom}_{S_n}(S^\nu, S^\mu)$. -/
 @[category API, AMS 5 20]
 theorem kroneckerCoeff_row_left_eq_finrank_hom {n : ℕ} (μ ν : YoungDiagram)
     (hμ : μ.card = n) (hν : ν.card = n) :
     kroneckerCoeff (rowDiagram n) μ ν (card_rowDiagram n) hμ hν =
-      Module.finrank ℂ (Representation.IntertwiningMap (spechtRep ν hν) (spechtRep μ hμ)) := by
-  unfold kroneckerCoeff
-  have eW : ((spechtRep (rowDiagram n) (card_rowDiagram n)).tprod (spechtRep μ hμ)).Equiv
-      (spechtRep μ hμ) :=
-    (repEquivTprod (spechtRepRowEquivTrivial n) (Representation.Equiv.refl _)).trans
-      (trivialTprodEquiv (spechtRep μ hμ))
-  exact (intertwiningMapCongr (Representation.Equiv.refl _) eW).finrank_eq
+      Module.finrank ℂ (Representation.IntertwiningMap (spechtRep ν hν) (spechtRep μ hμ)) :=
+  (intertwiningMapCongr (Representation.Equiv.refl _)
+    ((repEquivTprod (spechtRepRowEquivTrivial n) (Representation.Equiv.refl _)).trans
+      (trivialTprodEquiv (spechtRep μ hμ)))).finrank_eq
+
+/-- Helper: any 1-dimensional representation on `ℂ` has 1-dimensional endomorphism ring. -/
+private noncomputable def intertwiningEndOneDimEquiv {G : Type*} [Monoid G]
+    (ρ : Representation ℂ G ℂ) :
+    Representation.IntertwiningMap ρ ρ ≃ₗ[ℂ] ℂ where
+  toFun f := f 1
+  invFun c :=
+    { toLinearMap := c • LinearMap.id
+      isIntertwining' := fun g => by
+        ext; simpa [smul_eq_mul] using (map_smul (ρ g) c (1 : ℂ)).symm }
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+  left_inv f := by ext; simp
+  right_inv c := by simp
 
 /-- For all $n$, $g((n), (n), (n)) = 1$. -/
 @[category API, AMS 5 20]
 theorem kroneckerCoeff_row_self (n : ℕ) :
     kroneckerCoeff (rowDiagram n) (rowDiagram n) (rowDiagram n)
       (card_rowDiagram n) (card_rowDiagram n) (card_rowDiagram n) = 1 := by
-  rw [kroneckerCoeff_row_left_eq_finrank_hom]
-  let e := intertwiningMapCongr (spechtRepRowEquivTrivial n) (spechtRepRowEquivTrivial n)
-  rw [e.finrank_eq]
-  let e2 : Representation.IntertwiningMap (Representation.trivial ℂ (Equiv.Perm (Fin n)) ℂ)
-      (Representation.trivial ℂ (Equiv.Perm (Fin n)) ℂ) ≃ₗ[ℂ] ℂ :=
-    { toFun := fun f => f 1
-      invFun := fun c =>
-        { toLinearMap := c • LinearMap.id
-          isIntertwining' := fun _ => by ext; simp }
-      map_add' := fun _ _ => rfl
-      map_smul' := fun _ _ => rfl
-      left_inv := fun f => by ext; simp
-      right_inv := fun c => by simp }
-  rw [e2.finrank_eq, Module.finrank_self]
+  rw [kroneckerCoeff_row_left_eq_finrank_hom,
+    (intertwiningMapCongr (spechtRepRowEquivTrivial n) (spechtRepRowEquivTrivial n)).finrank_eq,
+    (intertwiningEndOneDimEquiv _).finrank_eq, Module.finrank_self]
 
 /-- For all $n$, $g((n), (1^n), (1^n)) = 1$. -/
 @[category API, AMS 5 20]
 theorem kroneckerCoeff_row_col_col (n : ℕ) :
     kroneckerCoeff (rowDiagram n) (colDiagram n) (colDiagram n)
       (card_rowDiagram n) (card_colDiagram n) (card_colDiagram n) = 1 := by
-  rw [kroneckerCoeff_row_left_eq_finrank_hom]
-  let e := intertwiningMapCongr (spechtRepColEquivSign n) (spechtRepColEquivSign n)
-  rw [e.finrank_eq]
-  let e2 : Representation.IntertwiningMap (signRep n) (signRep n) ≃ₗ[ℂ] ℂ :=
-    { toFun := fun f => f 1
-      invFun := fun c =>
-        { toLinearMap := c • LinearMap.id
-          isIntertwining' := fun σ => by ext; simp [signRep, mul_comm] }
-      map_add' := fun _ _ => rfl
-      map_smul' := fun _ _ => rfl
-      left_inv := fun f => by ext; simp
-      right_inv := fun c => by simp }
-  rw [e2.finrank_eq, Module.finrank_self]
+  rw [kroneckerCoeff_row_left_eq_finrank_hom,
+    (intertwiningMapCongr (spechtRepColEquivSign n) (spechtRepColEquivSign n)).finrank_eq,
+    (intertwiningEndOneDimEquiv _).finrank_eq, Module.finrank_self]
 
 /-- For all $n \ge 2$, there is no nonzero $S_n$-intertwining map between the trivial and sign
 representations, so $g((n), (n), (1^n)) = 0$. -/
@@ -798,31 +727,21 @@ representations, so $g((n), (n), (1^n)) = 0$. -/
 theorem kroneckerCoeff_row_row_col {n : ℕ} (hn : 2 ≤ n) :
     kroneckerCoeff (rowDiagram n) (rowDiagram n) (colDiagram n)
       (card_rowDiagram n) (card_rowDiagram n) (card_colDiagram n) = 0 := by
-  rw [kroneckerCoeff_row_left_eq_finrank_hom]
-  let e := intertwiningMapCongr (spechtRepColEquivSign n) (spechtRepRowEquivTrivial n)
-  rw [e.finrank_eq]
+  rw [kroneckerCoeff_row_left_eq_finrank_hom,
+    (intertwiningMapCongr (spechtRepColEquivSign n) (spechtRepRowEquivTrivial n)).finrank_eq]
   have : Subsingleton (Representation.IntertwiningMap (signRep n)
-      (Representation.trivial ℂ (Equiv.Perm (Fin n)) ℂ)) := by
-    refine ⟨fun f g => ?_⟩
-    have hzero : ∀ h : Representation.IntertwiningMap (signRep n)
-        (Representation.trivial ℂ (Equiv.Perm (Fin n)) ℂ), h = 0 := by
-      intro h
-      let i0 : Fin n := ⟨0, by omega⟩
-      let i1 : Fin n := ⟨1, by omega⟩
-      have hne : i0 ≠ i1 := by simp [i0, i1, Fin.ext_iff]
-      let τ : Equiv.Perm (Fin n) := Equiv.swap i0 i1
-      have hτ : Equiv.Perm.sign τ = -1 := Equiv.Perm.sign_swap hne
-      have h1 := congrArg (fun L => L (1 : ℂ)) (h.isIntertwining' τ)
-      change h (signRep n τ 1) = h 1 at h1
-      have hsign : signRep n τ (1 : ℂ) = -1 := by
-        simp [signRep, hτ]
-      rw [hsign, map_neg] at h1
-      have hf1 : h 1 = 0 := by
-        have : (2 : ℂ) * h 1 = 0 := by linear_combination -h1
-        exact (mul_eq_zero.mp this).resolve_left (by norm_num)
-      ext
-      exact hf1
-    rw [hzero f, hzero g]
+      (Representation.trivial ℂ (Equiv.Perm (Fin n)) ℂ)) :=
+    ⟨fun f g => by
+      have hzero : ∀ h : Representation.IntertwiningMap (signRep n)
+          (Representation.trivial ℂ (Equiv.Perm (Fin n)) ℂ), h = 0 := fun h => by
+        let τ := Equiv.swap (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩
+        have h1 := congrArg (fun L => L (1 : ℂ)) (h.isIntertwining' τ)
+        have hτ : Equiv.Perm.sign τ = -1 := Equiv.Perm.sign_swap (by simp [Fin.ext_iff])
+        change h (((Equiv.Perm.sign τ : ℤ) : ℂ) • (1 : ℂ)) = h 1 at h1
+        rw [hτ] at h1; norm_num at h1
+        ext; exact (mul_eq_zero.mp (show (2 : ℂ) * h 1 = 0 by
+          linear_combination -h1)).resolve_left (by norm_num)
+      rw [hzero f, hzero g]⟩
   exact Module.finrank_zero_of_subsingleton
 
 /-- For all $n \ge 2$, $g((1^n), (1^n), (1^n)) = 0$ since
@@ -831,18 +750,12 @@ $\operatorname{sgn} \otimes \operatorname{sgn} \cong \mathbf{1} \not\cong \opera
 theorem kroneckerCoeff_col_col_col {n : ℕ} (hn : 2 ≤ n) :
     kroneckerCoeff (colDiagram n) (colDiagram n) (colDiagram n)
       (card_colDiagram n) (card_colDiagram n) (card_colDiagram n) = 0 := by
-  unfold kroneckerCoeff
-  have eW : ((spechtRep (colDiagram n) (card_colDiagram n)).tprod
-      (spechtRep (colDiagram n) (card_colDiagram n))).Equiv
-      (Representation.trivial ℂ (Equiv.Perm (Fin n)) ℂ) :=
-    (repEquivTprod (spechtRepColEquivSign n) (spechtRepColEquivSign n)).trans
-      (signTprodSignEquivTrivial n)
-  let e := intertwiningMapCongr (spechtRepColEquivSign n) eW
-  rw [e.finrank_eq]
   have hrr := kroneckerCoeff_row_row_col hn
-  rw [kroneckerCoeff_row_left_eq_finrank_hom] at hrr
-  let e' := intertwiningMapCongr (spechtRepColEquivSign n) (spechtRepRowEquivTrivial n)
-  rwa [e'.finrank_eq] at hrr
+  rw [kroneckerCoeff_row_left_eq_finrank_hom,
+    (intertwiningMapCongr (spechtRepColEquivSign n) (spechtRepRowEquivTrivial n)).finrank_eq] at hrr
+  exact ((intertwiningMapCongr (spechtRepColEquivSign n)
+    ((repEquivTprod (spechtRepColEquivSign n) (spechtRepColEquivSign n)).trans
+      (signTprodSignEquivTrivial n))).finrank_eq).trans hrr
 
 /-- For all $n$, $g((1^n), (1^n), (n)) = 1$ since
 $\operatorname{sgn} \otimes \operatorname{sgn} \cong \mathbf{1}$. -/
@@ -850,35 +763,31 @@ $\operatorname{sgn} \otimes \operatorname{sgn} \cong \mathbf{1}$. -/
 theorem kroneckerCoeff_col_col_row (n : ℕ) :
     kroneckerCoeff (colDiagram n) (colDiagram n) (rowDiagram n)
       (card_colDiagram n) (card_colDiagram n) (card_rowDiagram n) = 1 := by
-  unfold kroneckerCoeff
-  have eW : ((spechtRep (colDiagram n) (card_colDiagram n)).tprod
-      (spechtRep (colDiagram n) (card_colDiagram n))).Equiv
-      (Representation.trivial ℂ (Equiv.Perm (Fin n)) ℂ) :=
-    (repEquivTprod (spechtRepColEquivSign n) (spechtRepColEquivSign n)).trans
-      (signTprodSignEquivTrivial n)
-  let e := intertwiningMapCongr (spechtRepRowEquivTrivial n) eW
-  rw [e.finrank_eq]
-  have hrr := kroneckerCoeff_row_self n
-  rw [kroneckerCoeff_row_left_eq_finrank_hom] at hrr
-  let e' := intertwiningMapCongr (spechtRepRowEquivTrivial n) (spechtRepRowEquivTrivial n)
-  rwa [e'.finrank_eq] at hrr
+  rw [kroneckerCoeff, (intertwiningMapCongr (spechtRepRowEquivTrivial n)
+    ((repEquivTprod (spechtRepColEquivSign n) (spechtRepColEquivSign n)).trans
+      (signTprodSignEquivTrivial n))).finrank_eq,
+    (intertwiningEndOneDimEquiv _).finrank_eq, Module.finrank_self]
 
-/-- Sanity test for $n = 2$: $g((2), (2), (2)) = 1$, $g((2), (1,1), (1,1)) = 1$,
-$g((1,1), (1,1), (2)) = 1$, $g((2), (2), (1,1)) = 0$, and $g((1,1), (1,1), (1,1)) = 0$. -/
+/-- Sanity test for $n = 2$: $g((2), (2), (2)) = 1$, $g((2), (1,1), (1,1)) = 1$, and
+$g((1,1), (1,1), (2)) = 1$. -/
 @[category test, AMS 5 20]
-theorem kroneckerCoeff_two_tests :
+theorem kroneckerCoeff_two_pos_tests :
     kroneckerCoeff (rowDiagram 2) (rowDiagram 2) (rowDiagram 2)
       (card_rowDiagram 2) (card_rowDiagram 2) (card_rowDiagram 2) = 1 ∧
     kroneckerCoeff (rowDiagram 2) (colDiagram 2) (colDiagram 2)
       (card_rowDiagram 2) (card_colDiagram 2) (card_colDiagram 2) = 1 ∧
     kroneckerCoeff (colDiagram 2) (colDiagram 2) (rowDiagram 2)
-      (card_colDiagram 2) (card_colDiagram 2) (card_rowDiagram 2) = 1 ∧
+      (card_colDiagram 2) (card_colDiagram 2) (card_rowDiagram 2) = 1 :=
+  ⟨kroneckerCoeff_row_self 2, kroneckerCoeff_row_col_col 2, kroneckerCoeff_col_col_row 2⟩
+
+/-- Sanity test for $n = 2$: $g((2), (2), (1,1)) = 0$ and $g((1,1), (1,1), (1,1)) = 0$. -/
+@[category test, AMS 5 20]
+theorem kroneckerCoeff_two_zero_tests :
     kroneckerCoeff (rowDiagram 2) (rowDiagram 2) (colDiagram 2)
       (card_rowDiagram 2) (card_rowDiagram 2) (card_colDiagram 2) = 0 ∧
     kroneckerCoeff (colDiagram 2) (colDiagram 2) (colDiagram 2)
       (card_colDiagram 2) (card_colDiagram 2) (card_colDiagram 2) = 0 :=
-  ⟨kroneckerCoeff_row_self 2, kroneckerCoeff_row_col_col 2, kroneckerCoeff_col_col_row 2,
-    kroneckerCoeff_row_row_col (by omega), kroneckerCoeff_col_col_col (by omega)⟩
+  ⟨kroneckerCoeff_row_row_col (by omega), kroneckerCoeff_col_col_col (by omega)⟩
 
 /-- Sanity test: unary and binary encodings round-trip on the staircase partition $(2, 1)$
 and on `KroneckerTriple`. -/
@@ -894,17 +803,14 @@ theorem encodings_roundtrip_two_one :
     unaryKroneckerEncoding.decode_encode _, binaryKroneckerEncoding.decode_encode _⟩
 
 /-- Sanity test for $n = 3$: commutativity and sign/trivial Kronecker coefficients,
-$g((1,1,1), (3), (1,1,1)) = 1$, $g((1,1,1), (1,1,1), (3)) = 1$, and
-$g((1,1,1), (1,1,1), (1,1,1)) = 0$. -/
+$g((1,1,1), (3), (1,1,1)) = 1$ and $g((1,1,1), (1,1,1), (3)) = 1$. -/
 @[category test, AMS 5 20]
 theorem kroneckerCoeff_three_tests :
     kroneckerCoeff (colDiagram 3) (rowDiagram 3) (colDiagram 3)
       (card_colDiagram 3) (card_rowDiagram 3) (card_colDiagram 3) = 1 ∧
     kroneckerCoeff (colDiagram 3) (colDiagram 3) (rowDiagram 3)
-      (card_colDiagram 3) (card_colDiagram 3) (card_rowDiagram 3) = 1 ∧
-    kroneckerCoeff (colDiagram 3) (colDiagram 3) (colDiagram 3)
-      (card_colDiagram 3) (card_colDiagram 3) (card_colDiagram 3) = 0 :=
+      (card_colDiagram 3) (card_colDiagram 3) (card_rowDiagram 3) = 1 :=
   ⟨by rw [kroneckerCoeff_comm]; exact kroneckerCoeff_row_col_col 3,
-    kroneckerCoeff_col_col_row 3, kroneckerCoeff_col_col_col (by omega)⟩
+    kroneckerCoeff_col_col_row 3⟩
 
 end KroneckerCoefficient
