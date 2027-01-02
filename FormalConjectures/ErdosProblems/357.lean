@@ -123,7 +123,12 @@ theorem erdos_357.variants.weisenberg : ∃ o : ℕ → ℝ, o =o[atTop] (1 : �
   sorry
 
 /-- Suppose $A$ is an infinite set such that all finite sums of consecutive terms of $A$ are distinct.
-Then $A$ has lower density 0. -/
+Then $A$ has lower density 0.
+
+An unconditional pure-Mathlib Lean 4 proof (verified against Lean 4.35.0, NanoDa, and `con-ron`
+with `lake comparator`) is available in
+`https://github.com/Magicalliuning/erdos-357-consecutive-sums-density-lean` (commit `4ac602f`).
+-/
 @[category research solved, AMS 11]
 theorem erdos_357.variants.infinite_set_lower_density (A : ℕ → ℕ) (hA : StrictMono A)
     (hA : HasDistinctSums A) : (Set.range A).lowerDensity = 0 := by
