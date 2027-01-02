@@ -85,4 +85,35 @@ theorem erdos_41.variants.even (k : ℕ) (hk : 1 ≤ k) (A : Set ℕ)
     Filter.atTop.liminf (fun N => (A ∩ Icc 1 N).ncard / (N : ℝ) ^ (1 / (2 * k : ℝ))) = 0 := by
   sorry
 
+/--
+For every infinite $B_3$ set $A \subseteq \mathbb{N}$,
+$$\liminf_{N \to \infty} \frac{\lvert A \cap \{1, \ldots, N\}\rvert}{N^{1/3}} < \frac{53}{46}.$$
+
+See Theorem 2 of the companion paper
+[doi:10.5281/zenodo.25465347](https://doi.org/10.5281/zenodo.25465347).
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000017"]
+theorem erdos_41.variants.liminf_lt_53_div_46 (A : Set ℕ)
+    (h_triple : NtupleCondition A 3) (h_infinite : A.Infinite) :
+    Filter.atTop.liminf (fun N ↦ ((A ∩ Icc 1 N).ncard : ℝ) / (N : ℝ) ^ (1 / 3 : ℝ)) <
+      53 / 46 := by
+  sorry
+
+/--
+No infinite $B_3$ set $A \subseteq \mathbb{N}$ can have positive regular asymptotic growth
+$\lvert A \cap \{1, \ldots, N\}\rvert / N^{1/3} \to c > 0$.
+
+See Theorem 1(b) of the companion paper
+[doi:10.5281/zenodo.25465347](https://doi.org/10.5281/zenodo.25465347).
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000017"]
+theorem erdos_41.variants.no_positive_regular_limit (A : Set ℕ)
+    (h_triple : NtupleCondition A 3) (h_infinite : A.Infinite) {c : ℝ}
+    (hlim : Tendsto (fun N ↦ ((A ∩ Icc 1 N).ncard : ℝ) / (N : ℝ) ^ (1 / 3 : ℝ))
+      atTop (nhds c)) :
+    c = 0 := by
+  sorry
+
 end Erdos41
