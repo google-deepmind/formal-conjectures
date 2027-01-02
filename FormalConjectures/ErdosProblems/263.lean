@@ -38,7 +38,7 @@ the sum $\sum \frac{1}{b_n}$ converges to an irrational number.
 
 Note: erdosproblems.com/263 was corrected on 2026-04-02 to require the sequence
 to be increasing; the pre-correction statement (no monotonicity hypothesis) had a
-counterexample to Q2 that is not increasing (see `erdos_263.parts.ii` below).
+counterexample to Q2 that is not increasing.
 
 Note: This is one of many possible notions of "irrationality sequences". See
 FormalConjectures/ErdosProblems/264.lean for another possible definition.
@@ -71,18 +71,15 @@ theorem erdos_263.parts.i : IsIrrationalitySequence (fun n : ℕ => 2 ^ 2 ^ n) :
 Must every irrationality sequence $a_n$ in the above sense
 satisfy $a_n^{1/n} \to \infty$ as $n \to \infty$?
 
-Note: this was answered **false** for the *pre-correction* statement, which did not
-require monotonicity — the counterexample sequence is not increasing. The problem
-was corrected on erdosproblems.com on 2026-04-02 to require increasing sequences;
-for the corrected statement this question is **open**. The earlier formal proof
-(for the pre-correction definition) is preserved at
-https://github.com/google-deepmind/formal-conjectures/blob/c8cf651906abe91051cf835d4232ad5648412113/FormalConjectures/ErdosProblems/263.lean#L298
+The answer is no. [Liam Price's construction](https://www.erdosproblems.com/forum/thread/263#post-6338)
+gives a strictly increasing irrationality sequence with $\liminf a_n^{1/n} = 1$.
 -/
-@[category research open, question, AMS 11]
+@[category research solved, question, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000015"]
 theorem erdos_263.parts.ii :
-    ∀ a : ℕ → ℕ,
+    ¬ (∀ a : ℕ → ℕ,
       IsIrrationalitySequence a →
-        atTop.Tendsto (fun n : ℕ => (a n : ℝ) ^ (1 / (n : ℝ))) atTop := by
+        atTop.Tendsto (fun n : ℕ => (a n : ℝ) ^ (1 / (n : ℝ))) atTop) := by
   sorry
 
 set_option linter.style.formal_proof_palomar false in
@@ -104,7 +101,8 @@ an irrationality sequence in the above sense.
 [KoTa24] Kovač, V. and Tao T., On several irrationality problems for Ahmes series.
          arXiv:2406.17593 (2024).
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"]
 theorem erdos_263.variants.sub_doubly_exponential (a: ℕ -> ℕ)
     (ha' : StrictMono a)
     (ha'' : Summable (fun n : ℕ => 1 / (a n : ℝ)))
@@ -158,6 +156,41 @@ $a_0 = a_1 = 1$.
 theorem erdos_263.variants.doubly_exponential_all_but_countable :
     ∀ᶠ (α : ℝ) in .cocountable, α > 1 →
       IsWeakIrrationalitySequence (fun n : ℕ => ⌊α ^ 2 ^ n⌋₊) := by
+  sorry
+
+/--
+For every real $c$ and positive integers $b_n$ with
+$b_n = \lfloor 2^{2^n} (1 + c/(n+1)) \rfloor$ for all sufficiently large $n$,
+the reciprocal sum is irrational. The eventual qualification also covers
+negative $c$ with arbitrary positive initial terms.
+
+Formalised in E. Jongsma, *Harmonic, Sub-Harmonic, Logarithmic, and
+Curvature-Band Irrationality Criteria for Erdős Problem #263*,
+Palomar Registry, Dec. 12, 2026.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000071&version=1"]
+theorem erdos_263.variants.harmonic_floor_all_real (b : ℕ → ℕ) (hpos : ∀ n, 0 < b n) (c : ℝ)
+    (hfloor : ∀ᶠ n in Filter.atTop,
+      b n = Nat.floor ((2 : ℝ) ^ (2 ^ n) * (1 + c / ((n : ℝ) + 1)))) :
+    Irrational (∑' n : ℕ, (1 : ℝ) / (b n : ℝ)) := by
+  sorry
+
+/--
+For every real $c$, a logarithmic perturbation of $2^{2^n}$ at scale
+$c/(\lfloor\log_2(n+2)\rfloor+1)$, with exponentially small relative error,
+has irrational reciprocal sum. The floor and the added 1 give the constant
+plateaus used by the logarithmic criterion.
+
+Formalised in E. Jongsma, Palomar Registry, Dec. 12, 2026 (see above).
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000071&version=1"]
+theorem erdos_263.variants.log2_perturbation_all_real (b : ℕ → ℕ)
+    (hpos : ∀ n, 0 < b n) {c C ρ : ℝ} (hρ0 : 0 < ρ) (hρ1 : ρ < 1)
+    (happrox : ∀ n, |(b n : ℝ) / (2 : ℝ) ^ (2 ^ n) -
+      (1 + c / ((Nat.log 2 (n + 2) + 1 : ℕ) : ℝ))| ≤ C * ρ ^ n) :
+    Irrational (∑' n : ℕ, (1 : ℝ) / (b n : ℝ)) := by
   sorry
 
 end Erdos263

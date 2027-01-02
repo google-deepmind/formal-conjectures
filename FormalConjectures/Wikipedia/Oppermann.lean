@@ -111,10 +111,14 @@ theorem oppermann_implies_legendre (n : ℕ) (hn : 1 ≤ n) (P : type_of% opperm
   push_cast [sq, add_one_mul,le_self_add]
 
 /--
-Ferreira proved that Oppermann's conjecture is true for sufficiently large x.
+Oppermann's conjecture holds for all sufficiently large $x$: there is a prime between
+$x(x - 1)$ and $x^2$, and a prime between $x^2$ and $x(x + 1)$.
+
+Ferreira claimed this in arXiv:2307.08725v4, but Proposition 2.18 fails at $\lambda = 1/2$, so
+the asymptotic statement remains open.
 -/
-@[category research solved, AMS 11]
-theorem oppermann_conjecture.ferreira_large_x : ∀ᶠ x in atTop,
+@[category research open, AMS 11]
+theorem oppermann_conjecture.large_x : ∀ᶠ x in atTop,
     (∃ p ∈ Ioo (x * (x - 1)) (x^2), p.Prime) ∧
     (∃ p ∈ Ioo (x^2) (x * (x + 1)), p.Prime) := by
   sorry

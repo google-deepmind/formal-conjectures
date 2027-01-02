@@ -30,10 +30,10 @@ open Real
 
 /--
 **Gompertz constant**
-$$\delta = -e * \int_1^∞ e^{-t}/t dt \approx 0.59634$$
+$$\delta = e \int_1^\infty \frac{e^{-t}}{t}\,dt \approx 0.59634$$
 -/
 noncomputable def gompertzConstant : ℝ :=
-  -exp 1 * ∫ (t:ℝ) in Set.Ioi 1, exp (-t) / t
+  exp 1 * ∫ (t:ℝ) in Set.Ioi 1, exp (-t) / t
 
 /--
 **Catalan's constant**
