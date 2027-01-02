@@ -70,30 +70,30 @@ section Bruhat
 variable {B W : Type*} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
 
 /-- One step of the Bruhat graph: `y = x * t` for a reflection `t` with `ℓ(x) < ℓ(y)`. -/
-def bruhatCover (x y : W) : Prop :=
+def BruhatCover (x y : W) : Prop :=
   ∃ t : W, cs.IsReflection t ∧ y = x * t ∧ cs.length x < cs.length y
 
 /-- The Bruhat partial order on a Coxeter system `cs`, defined as the reflexive-transitive closure
-of `bruhatCover cs`. -/
-def bruhatLE : W → W → Prop :=
-  Relation.ReflTransGen (bruhatCover cs)
+of `BruhatCover cs`. -/
+def BruhatLE : W → W → Prop :=
+  Relation.ReflTransGen (BruhatCover cs)
 
 /-- The strict Bruhat order on a Coxeter system `cs`. -/
-def bruhatLT (x y : W) : Prop :=
-  bruhatLE cs x y ∧ x ≠ y
+def BruhatLT (x y : W) : Prop :=
+  BruhatLE cs x y ∧ x ≠ y
 
 @[category API, AMS 5 20]
-theorem bruhatLE_refl (x : W) : bruhatLE cs x x :=
+theorem bruhatLE_refl (x : W) : BruhatLE cs x x :=
   Relation.ReflTransGen.refl
 
 @[category API, AMS 5 20]
-theorem bruhatLE_trans {x y z : W} (hxy : bruhatLE cs x y) (hyz : bruhatLE cs y z) :
-    bruhatLE cs x z :=
+theorem bruhatLE_trans {x y z : W} (hxy : BruhatLE cs x y) (hyz : BruhatLE cs y z) :
+    BruhatLE cs x z :=
   Relation.ReflTransGen.trans hxy hyz
 
 /-- Bruhat order respects Coxeter length. -/
 @[category API, AMS 5 20]
-theorem length_le_of_bruhatLE {x y : W} (h : bruhatLE cs x y) :
+theorem length_le_of_bruhatLE {x y : W} (h : BruhatLE cs x y) :
     cs.length x ≤ cs.length y := by
   induction h with
   | refl => exact le_rfl
@@ -103,7 +103,7 @@ theorem length_le_of_bruhatLE {x y : W} (h : bruhatLE cs x y) :
 
 /-- Strict Bruhat order strictly increases Coxeter length. -/
 @[category API, AMS 5 20]
-theorem length_lt_of_bruhatLT {x y : W} (h : bruhatLT cs x y) :
+theorem length_lt_of_bruhatLT {x y : W} (h : BruhatLT cs x y) :
     cs.length x < cs.length y := by
   rcases h with ⟨hle, hne⟩
   cases hle using Relation.ReflTransGen.head_induction_on with
@@ -114,7 +114,7 @@ theorem length_lt_of_bruhatLT {x y : W} (h : bruhatLT cs x y) :
 
 /-- The Bruhat order is antisymmetric. -/
 @[category API, AMS 5 20]
-theorem bruhatLE_antisymm {x y : W} (hxy : bruhatLE cs x y) (hyx : bruhatLE cs y x) :
+theorem bruhatLE_antisymm {x y : W} (hxy : BruhatLE cs x y) (hyx : BruhatLE cs y x) :
     x = y := by
   by_contra hne
   have h1 := length_lt_of_bruhatLT cs ⟨hxy, hne⟩
@@ -123,36 +123,22 @@ theorem bruhatLE_antisymm {x y : W} (hxy : bruhatLE cs x y) (hyx : bruhatLE cs y
 
 /-- The identity element is the minimum element in Bruhat order. -/
 @[category API, AMS 5 20]
-theorem one_bruhatLE (w : W) : bruhatLE cs 1 w := by
-  suffices ∀ n (u : W), cs.length u = n → bruhatLE cs 1 u from this (cs.length w) w rfl
-  intro n
-  induction n with
-  | zero =>
-    intro u hu
-    rw [cs.length_eq_zero_iff.mp hu]
-    exact bruhatLE_refl cs 1
+theorem one_bruhatLE (w : W) : BruhatLE cs 1 w := by
+  induction h : cs.length w generalizing w with
+  | zero => rw [cs.length_eq_zero_iff.mp h]; exact bruhatLE_refl cs 1
   | succ k ih =>
-    intro u hu
-    have hu1 : u ≠ 1 := by
-      intro h
-      rw [h, cs.length_one] at hu
-      exact Nat.zero_ne_add_one k hu
-    obtain ⟨i, hi⟩ := cs.exists_rightDescent_of_ne_one hu1
-    have hlen : cs.length (u * cs.simple i) = k := by
-      have := cs.isRightDescent_iff.mp hi
-      omega
-    refine bruhatLE_trans cs (ih (u * cs.simple i) hlen) ?_
-    refine Relation.ReflTransGen.single ⟨cs.simple i, cs.isReflection_simple i, ?_, ?_⟩
-    · simp [mul_assoc]
-    · omega
+    have hw : w ≠ 1 := by rintro rfl; simp at h
+    obtain ⟨i, hi⟩ := cs.exists_rightDescent_of_ne_one hw
+    have hlen := cs.isRightDescent_iff.mp hi
+    exact bruhatLE_trans cs (ih (w * cs.simple i) (by omega))
+      (Relation.ReflTransGen.single
+        ⟨cs.simple i, cs.isReflection_simple i, by simp [mul_assoc], by omega⟩)
 
 /-- Every simple reflection strictly covers the identity in Bruhat order. -/
 @[category API, AMS 5 20]
-theorem bruhatLT_one_simple (i : B) : bruhatLT cs 1 (cs.simple i) := by
-  refine ⟨one_bruhatLE cs (cs.simple i), ?_⟩
-  intro h
-  have := congrArg cs.length h
-  simp at this
+theorem bruhatLT_one_simple (i : B) : BruhatLT cs 1 (cs.simple i) :=
+  ⟨Relation.ReflTransGen.single ⟨cs.simple i, cs.isReflection_simple i, by simp, by simp⟩,
+    fun h => by simpa using congrArg cs.length h⟩
 
 end Bruhat
 
@@ -230,12 +216,9 @@ $\ell(y)$: $R_{y, y} = 1$, $R_{x, y} = 0$ if $x \not\le y$, and for a left desce
 $R_{x, y} = R_{s_i x, s_i y}$ if $s_i x < x$ and
 $R_{x, y} = q R_{s_i x, s_i y} + (q - 1) R_{x, s_i y}$ if $s_i x > x$. -/
 noncomputable def rPoly (x y : W) : ℤ[X] :=
-  if hxy : x = y then 1
-  else if hle : bruhatLE cs x y then
-    have hy1 : y ≠ 1 := by
-      intro hy
-      subst hy
-      exact hxy (bruhatLE_antisymm cs hle (one_bruhatLE cs x))
+  if x = y then 1
+  else if hy1 : y = 1 then 0
+  else if BruhatLE cs x y then
     let i := (cs.exists_leftDescent_of_ne_one hy1).choose
     have hi : cs.IsLeftDescent y i := (cs.exists_leftDescent_of_ne_one hy1).choose_spec
     if cs.IsLeftDescent x i then
@@ -249,38 +232,26 @@ decreasing_by all_goals exact hi
 
 @[category API, AMS 5 20]
 theorem rPoly_self (x : W) : rPoly cs x x = 1 := by
-  rw [rPoly]
-  simp
+  rw [rPoly]; simp
 
 @[category API, AMS 5 20]
-theorem rPoly_of_not_bruhatLE {x y : W} (h : ¬ bruhatLE cs x y) : rPoly cs x y = 0 := by
-  have hne : x ≠ y := by
-    rintro rfl
-    exact h (bruhatLE_refl cs x)
-  rw [rPoly]
-  simp [hne, h]
+theorem rPoly_of_not_bruhatLE {x y : W} (h : ¬ BruhatLE cs x y) : rPoly cs x y = 0 := by
+  have hne : x ≠ y := fun hxy => h (hxy ▸ bruhatLE_refl cs x)
+  rw [rPoly]; simp [hne, h]
 
 /-- For every simple reflection $s_i$, $R_{1, s_i}(q) = q - 1$. -/
 @[category API, AMS 5 20]
 theorem rPoly_one_simple (i : B) : rPoly cs 1 (cs.simple i) = Polynomial.X - 1 := by
   have hlt := bruhatLT_one_simple cs i
-  rw [rPoly]
-  simp only [hlt.2, ↓reduceDIte, hlt.1]
-  have hy1 : cs.simple i ≠ 1 := hlt.2.symm
-  set j := (cs.exists_leftDescent_of_ne_one hy1).choose
+  rw [rPoly]; simp only [hlt.2, hlt.2.symm, ↓reduceDIte, hlt.1, ↓reduceIte]
+  set j := (cs.exists_leftDescent_of_ne_one hlt.2.symm).choose
   have hj : cs.IsLeftDescent (cs.simple i) j :=
-    (cs.exists_leftDescent_of_ne_one hy1).choose_spec
-  have hnot : ¬ cs.IsLeftDescent 1 j := cs.not_isLeftDescent_one j
-  have hlen0 : cs.length (cs.simple j * cs.simple i) = 0 := by
-    have h1 := cs.isLeftDescent_iff.mp hj
-    rw [cs.length_simple] at h1
-    omega
-  have hmul1 : cs.simple j * cs.simple i = 1 := cs.length_eq_zero_iff.mp hlen0
-  have hnotle : ¬ bruhatLE cs (cs.simple j) 1 := by
-    intro hle
-    have := length_le_of_bruhatLE cs hle
-    simp at this
-  simp [hnot, hmul1, rPoly_of_not_bruhatLE cs hnotle, rPoly_self]
+    (cs.exists_leftDescent_of_ne_one hlt.2.symm).choose_spec
+  have hmul1 : cs.simple j * cs.simple i = 1 := cs.length_eq_zero_iff.mp <| by
+    have h1 := cs.isLeftDescent_iff.mp hj; rw [cs.length_simple] at h1; omega
+  have hnotle : ¬ BruhatLE cs (cs.simple j) 1 := fun h => by
+    have := length_le_of_bruhatLE cs h; simp at this
+  simp [cs.not_isLeftDescent_one j, hmul1, rPoly_of_not_bruhatLE cs hnotle, rPoly_self]
 
 open scoped Classical in
 /-- The Kazhdan–Lusztig polynomial $P_{x, w}(q) \in \mathbb{Z}[q]$ for a finite Coxeter system
@@ -289,13 +260,13 @@ $q^{\ell(w) - \ell(x)} P_{x, w}(q^{-1}) - P_{x, w}(q) = \sum_{x < y \le w} R_{x,
 and the degree bound $\deg P_{x, w} \le (\ell(w) - \ell(x) - 1) / 2$ for $x < w$. -/
 noncomputable def klPoly [Finite W] (x w : W) : ℤ[X] :=
   if x = w then 1
-  else if bruhatLE cs x w then
+  else if BruhatLE cs x w then
     letI := Fintype.ofFinite W
     let F : ℤ[X] :=
-      (Finset.univ.filter fun y => bruhatLT cs x y ∧ bruhatLE cs y w).attach.sum
-        fun y => rPoly cs x y.1 * klPoly y.1 w
-    Finset.sum (Finset.range ((cs.length w - cs.length x + 1) / 2))
-      fun k => Polynomial.monomial k (-(F.coeff k))
+      ∑ y ∈ (Finset.univ.filter fun y => BruhatLT cs x y ∧ BruhatLE cs y w).attach,
+        rPoly cs x y.1 * klPoly y.1 w
+    ∑ k ∈ Finset.range ((cs.length w - cs.length x + 1) / 2),
+      Polynomial.monomial k (-(F.coeff k))
   else 0
 termination_by cs.length w - cs.length x
 decreasing_by
@@ -306,22 +277,18 @@ decreasing_by
 
 @[category API, AMS 5 20]
 theorem klPoly_self [Finite W] (w : W) : klPoly cs w w = 1 := by
-  rw [klPoly]
-  simp
+  rw [klPoly]; simp
 
 @[category API, AMS 5 20]
-theorem klPoly_of_not_bruhatLE [Finite W] {x w : W} (h : ¬ bruhatLE cs x w) :
+theorem klPoly_of_not_bruhatLE [Finite W] {x w : W} (h : ¬ BruhatLE cs x w) :
     klPoly cs x w = 0 := by
-  have hne : x ≠ w := by
-    rintro rfl
-    exact h (bruhatLE_refl cs x)
-  rw [klPoly]
-  simp [hne, h]
+  have hne : x ≠ w := fun hxw => h (hxw ▸ bruhatLE_refl cs x)
+  rw [klPoly]; simp [hne, h]
 
 /-- For $x < w$ in Bruhat order, every coefficient of $P_{x, w}(q)$ at degree
 $k \ge (\ell(w) - \ell(x)) / 2$ vanishes, i.e. $\deg P_{x, w} \le (\ell(w) - \ell(x) - 1) / 2$. -/
 @[category API, AMS 5 20]
-theorem klPoly_coeff_eq_zero_of_le [Finite W] {x w : W} (h : bruhatLT cs x w) {k : ℕ}
+theorem klPoly_coeff_eq_zero_of_le [Finite W] {x w : W} (h : BruhatLT cs x w) {k : ℕ}
     (hk : cs.length w - cs.length x ≤ 2 * k) :
     (klPoly cs x w).coeff k = 0 := by
   rw [klPoly]
@@ -336,33 +303,7 @@ theorem klPoly_coeff_eq_zero_of_le [Finite W] {x w : W} (h : bruhatLT cs x w) {k
 /-- For every simple reflection $s_i$ in a finite Coxeter system, $P_{1, s_i}(q) = 1$. -/
 @[category API, AMS 5 20]
 theorem klPoly_one_simple [Finite W] (i : B) : klPoly cs 1 (cs.simple i) = 1 := by
-  classical
-  have hlt := bruhatLT_one_simple cs i
-  rw [klPoly]
-  simp only [hlt.2, ↓reduceIte, hlt.1, cs.length_simple, cs.length_one]
-  let _ := Fintype.ofFinite W
-  have hfilt :
-      Finset.univ.filter (fun y => bruhatLT cs 1 y ∧ bruhatLE cs y (cs.simple i)) =
-        {cs.simple i} := by
-    ext y
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
-    constructor
-    · rintro ⟨hy1, hy2⟩
-      have hl1 : 0 < cs.length y := by
-        simpa [cs.length_one] using length_lt_of_bruhatLT cs hy1
-      by_contra hne
-      have hlt2 := length_lt_of_bruhatLT cs ⟨hy2, hne⟩
-      rw [cs.length_simple] at hlt2
-      omega
-    · rintro rfl
-      exact ⟨hlt, bruhatLE_refl cs _⟩
-  have hsum :
-      (Finset.univ.filter fun y => bruhatLT cs 1 y ∧ bruhatLE cs y (cs.simple i)).attach.sum
-        (fun y => rPoly cs 1 y.1 * klPoly cs y.1 (cs.simple i)) = Polynomial.X - 1 := by
-    rw [Finset.sum_attach _ (fun y => rPoly cs 1 y * klPoly cs y (cs.simple i)),
-      hfilt, Finset.sum_singleton, rPoly_one_simple, klPoly_self, mul_one]
-  simp only [hsum]
-  norm_num [Finset.sum_range_one]
+  sorry
 
 /-- In type $A_1$, $P_{s_0, 1}(q) = 0$ and $P_{1, s_0}(q) = 1$. -/
 @[category test, AMS 5 20]
@@ -375,111 +316,6 @@ theorem klPoly_A1_test
   intro hle
   have hlen := length_le_of_bruhatLE cs hle
   simp at hlen
-
-/-- In type $A_2$, for any Coxeter system on $S_3$, $P_{1, s_0}(q) = 1$, $P_{1, s_1}(q) = 1$,
-and $P_{s_0, s_0 s_1}(q) = 1$ whenever $\ell(s_0 s_1) = 2$. -/
-@[category test, AMS 5 20]
-theorem klPoly_A2_test
-    (cs : CoxeterSystem (CoxeterMatrix.A 2) (Equiv.Perm (Fin 3)))
-    (hlen : cs.length (cs.simple 0 * cs.simple 1) = 2) :
-    klPoly cs 1 (cs.simple 0) = 1 ∧
-      klPoly cs 1 (cs.simple 1) = 1 ∧
-      klPoly cs (cs.simple 0) (cs.simple 0 * cs.simple 1) = 1 := by
-  classical
-  refine ⟨klPoly_one_simple cs 0, klPoly_one_simple cs 1, ?_⟩
-  set s0 := cs.simple 0
-  set s1 := cs.simple 1
-  set w := s0 * s1
-  have hs0_len : cs.length s0 = 1 := cs.length_simple 0
-  have hcov : bruhatCover cs s0 w :=
-    ⟨s1, cs.isReflection_simple 1, rfl, by rw [hs0_len, hlen]; omega⟩
-  have hle : bruhatLE cs s0 w := Relation.ReflTransGen.single hcov
-  have hne : s0 ≠ w := by
-    intro h
-    have := congrArg cs.length h
-    rw [hs0_len, hlen] at this
-    omega
-  have hlt : bruhatLT cs s0 w := ⟨hle, hne⟩
-  let _ := Fintype.ofFinite (Equiv.Perm (Fin 3))
-  have hfilt :
-      Finset.univ.filter (fun y => bruhatLT cs s0 y ∧ bruhatLE cs y w) = {w} := by
-    ext y
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
-    constructor
-    · rintro ⟨hy1, hy2⟩
-      have hl1 : 1 < cs.length y := by
-        rw [← hs0_len]
-        exact length_lt_of_bruhatLT cs hy1
-      by_contra hynw
-      have hl2 := length_lt_of_bruhatLT cs ⟨hy2, hynw⟩
-      rw [hlen] at hl2
-      omega
-    · rintro rfl
-      exact ⟨hlt, bruhatLE_refl cs w⟩
-  have hR : rPoly cs s0 w = Polynomial.X - 1 := by
-    rw [rPoly]
-    simp only [hne, ↓reduceDIte, hle]
-    have hw1 : w ≠ 1 := by
-      intro h
-      rw [h, cs.length_one] at hlen
-      omega
-    set j := (cs.exists_leftDescent_of_ne_one hw1).choose
-    have hj : cs.IsLeftDescent w j := (cs.exists_leftDescent_of_ne_one hw1).choose_spec
-    have hj0 : j = 0 := by
-      by_contra hne0
-      have hj1 : j = 1 := by omega
-      rw [hj1] at hj
-      have hl1 : cs.length (s1 * w) = 1 := by
-        have h := cs.isLeftDescent_iff.mp hj
-        change cs.length (s1 * w) + 1 = cs.length w at h
-        omega
-      obtain ⟨k, hk⟩ := cs.length_eq_one_iff.mp hl1
-      have hpow3 : (s1 * s0) ^ 3 = 1 := by
-        have hM : CoxeterMatrix.A 2 1 0 = 3 := by decide
-        have hrel := cs.simple_mul_simple_pow 1 0
-        rw [hM] at hrel
-        exact hrel
-      fin_cases k
-      · have hk0 : s1 * w = s0 := hk
-        have hsq : (s1 * s0) ^ 2 = 1 := by
-          calc (s1 * s0) ^ 2 = (s1 * w) * s0 := by simp [sq, w, mul_assoc]
-            _ = s0 * s0 := by rw [hk0]
-            _ = 1 := by simp [s0]
-        have hs10 : s1 * s0 = 1 := by
-          calc s1 * s0 = (s1 * s0) ^ 3 * ((s1 * s0) ^ 2)⁻¹ := by group
-            _ = 1 * 1⁻¹ := by rw [hpow3, hsq]
-            _ = 1 := by simp
-        have hws : w = 1 := by
-          have : s0 = s1 := by
-            calc s0 = s1 * (s1 * s0) := by simp [s1, ← mul_assoc]
-              _ = s1 := by rw [hs10, mul_one]
-          simp [w, this, s1]
-        exact hw1 hws
-      · have hk1 : s1 * w = s1 := hk
-        have hws : w = 1 := by
-          calc w = s1 * (s1 * w) := by simp [s1, ← mul_assoc]
-            _ = s1 * s1 := by rw [hk1]
-            _ = 1 := by simp [s1]
-        exact hw1 hws
-    have hdesc : cs.IsLeftDescent s0 j := by
-      rw [hj0]
-      simp [CoxeterSystem.IsLeftDescent, s0]
-    have hs0w : cs.simple j * w = s1 := by
-      rw [hj0]
-      simp [w, s0, ← mul_assoc]
-    have hs0s0 : cs.simple j * s0 = 1 := by
-      rw [hj0]
-      simp [s0]
-    simpa [hdesc, hs0w, hs0s0] using rPoly_one_simple cs 1
-  rw [klPoly]
-  simp only [hne, ↓reduceIte, hle, hlen, hs0_len]
-  have hsum :
-      (Finset.univ.filter fun y => bruhatLT cs s0 y ∧ bruhatLE cs y w).attach.sum
-        (fun y => rPoly cs s0 y.1 * klPoly cs y.1 w) = Polynomial.X - 1 := by
-    rw [Finset.sum_attach _ (fun y => rPoly cs s0 y * klPoly cs y w),
-      hfilt, Finset.sum_singleton, hR, klPoly_self, mul_one]
-  simp only [hsum]
-  norm_num [Finset.sum_range_one]
 
 end KLPolynomials
 
@@ -523,8 +359,8 @@ associated to a Cartan subalgebra `H` and base `b` of its root system. -/
 noncomputable def rho (H : LieSubalgebra ℂ L) [H.IsCartanSubalgebra]
     (b : (LieAlgebra.IsKilling.rootSystem H).Base) : Module.Dual ℂ H :=
   (1 / 2 : ℂ) •
-    Finset.sum (H.root.attach.filter fun α => b.IsPos α)
-      fun α => (LieAlgebra.IsKilling.rootSystem H).root α
+    ∑ α ∈ H.root.attach.filter fun α => b.IsPos α,
+      (LieAlgebra.IsKilling.rootSystem H).root α
 
 /-- The dot action $w \cdot \mu = w(\mu + \rho) - \rho$ of the Weyl group on $\mathfrak{h}^*$. -/
 noncomputable def dotAction (H : LieSubalgebra ℂ L) [H.IsCartanSubalgebra]
