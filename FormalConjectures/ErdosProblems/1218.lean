@@ -92,7 +92,8 @@ negative relation, also present in the earlier wording of the problem page, is t
 The answer is yes. See the [Lean proof of `Erdos1218.erdos_1218`](https://github.com/tokengr1nder/Erdos1218/blob/75031a0c31ad96045de1eed8d2a62eadde6c14ff/Erdos1218Proof.lean#L2915-L2921)
 in *A countable triple colouring for Erdős 1218* (2026).
 -/
-@[category research solved, question, AMS 3 5]
+@[category research solved, question, AMS 3 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-02-000040&version=1"]
 theorem erdos_1218 :
     GCH → ¬ cardinalPartitionRel (ℵ_ (ω_ (ω + 1) + 1)) 3 ω (targets (ℵ_ (ω_ (ω + 1))) 4) := by
   sorry
