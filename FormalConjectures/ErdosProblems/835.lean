@@ -118,7 +118,8 @@ theorem erdos_835.variants.johnson : ∃ l,
 It is known that for $3 \leq k \leq 8$, the chromatic number of $J(2k, k)$ is greater than $k+1$,
 see [Johnson graphs](https://aeb.win.tue.nl/graphs/Johnson.html).
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000039"]
 theorem johnsonGraph_2k_k_chromaticNumber_known_cases (k : ℕ) (hk : 3 ≤ k) (hk' : k ≤ 8) :
     J(2 * k, k).chromaticNumber > k + 1 := by
   sorry
@@ -160,7 +161,8 @@ lemma div_johnsonBound_le_chromaticNum_johnson :
 
 /-- It is known that for $3 \leq k \leq 8$, the chromatic number of $J(2k, k)$ is greater than
 $k+1$, see [Johnson graphs](https://aeb.win.tue.nl/graphs/Johnson.html). -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000039"]
 theorem chromaticNumber_johnson_2k_k_lower_bound (hk : 3 ≤ k) (hk' : k ≤ 8) :
     k + 1 < J(2 * k, k).chromaticNumber := by
   sorry
